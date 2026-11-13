@@ -100,6 +100,7 @@
   --color-favorite: #EF9F27;      /* 收藏星號，只當圖示色 */
 
   /* 字級：text-ink(顏色)與 text-body(字級)分開命名，舊的 text-body 色已改名 text-ink */
+  --text-caption: 0.6875rem; --text-caption--line-height: 1.3; /* 11 只給手機底部頁籤文字(iOS tab bar) */
   --text-meta: 0.8125rem;   --text-meta--line-height: 1.4;   /* 13 來源、標籤、輔助說明 */
   --text-ui: 0.9375rem;     --text-ui--line-height: 1.45;    /* 15 按鈕、清單、表單 */
   --text-body: 1.0625rem;   --text-body--line-height: 1.7;   /* 17 題幹、詳解、知識頁內文 */

@@ -18,7 +18,7 @@ export function DesktopBackLink({ className = "" }: { className?: string }) {
       href={parent.href}
       onClick={onClick}
       title="回到上一頁"
-      className={`flex w-fit items-center gap-0.5 rounded-lg py-1 pr-2.5 pl-1 text-[0.9375rem] text-deep hover:bg-surface-hover active:opacity-60 ${className}`}
+      className={`flex w-fit items-center gap-0.5 rounded-btn py-1 pr-2.5 pl-1 text-ui text-blue-deep hover:bg-hover active:opacity-60 ${className}`}
     >
       <ChevronLeft size={20} strokeWidth={2.2} className="shrink-0" />
       返回
@@ -39,7 +39,7 @@ export function DesktopBackBar() {
   return (
     <div
       data-side-toc={sideToc ? "" : undefined}
-      className={`desk-back-bar sticky top-0 z-30 hidden h-(--desk-bar-h) items-center border-b border-card-border/70 bg-card/85 px-3 backdrop-blur-xl backdrop-saturate-150 md:flex ${
+      className={`desk-back-bar sticky top-0 z-30 hidden h-(--desk-bar-h) items-center border-b border-line/70 bg-card/85 px-3 backdrop-blur-xl backdrop-saturate-150 md:flex ${
         sideToc ? "lg:hidden" : ""
       }`}
     >

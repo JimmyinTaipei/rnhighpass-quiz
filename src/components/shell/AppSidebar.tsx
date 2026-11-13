@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
 import { PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
+import { IconButton } from "@/components/ui/primitives";
 import {
   activeItemHref,
   NAV_SECTIONS,
@@ -89,7 +90,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
   return (
     <>
       <aside
-        className={`sticky top-0 hidden h-dvh shrink-0 border-r border-card-border bg-sidebar/80 transition-[width] duration-200 ease-out motion-reduce:transition-none md:block ${
+        className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar/80 transition-[width] duration-200 ease-out motion-reduce:transition-none md:block ${
           pinned ? "w-[68px] lg:w-60" : "w-[68px]"
         }`}
       >
@@ -107,10 +108,10 @@ export function AppSidebar({ account }: AppSidebarProps) {
           <button
             type="button"
             aria-label="關閉側邊欄"
-            className="absolute inset-0 bg-black/20"
+            className="absolute inset-0 bg-(--scrim)"
             onClick={() => setOverlay(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-64 border-r border-card-border bg-card shadow-2xl">
+          <div className="absolute inset-y-0 left-0 w-64 border-r border-line bg-card shadow-pop">
             <SidebarBody
               expanded="always"
               section={section}
@@ -155,16 +156,10 @@ function SidebarBody({
   return (
     <nav aria-label="主選單" className="flex h-full flex-col gap-1 overflow-y-auto px-2.5 py-3">
       <div className={`mb-2 flex items-center gap-2 px-1 ${row}`}>
-        <Link href="/" className={`${showWhen(expanded)} flex-1 truncate text-lg font-bold tracking-wide text-deep`}>
+        <Link href="/" className={`${showWhen(expanded)} flex-1 truncate text-title font-bold tracking-wide text-blue-deep`}>
           多保命
         </Link>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label={toggleLabel}
-          title={toggleLabel}
-          className="rounded-lg p-2 text-muted transition-colors hover:bg-surface-hover hover:text-deep active:scale-95"
-        >
+        <IconButton label={toggleLabel} onClick={onToggle} className="text-ink-muted hover:text-blue-deep">
           {expanded === "lg" ? (
             <>
               <PanelLeftOpen size={20} className="lg:hidden" />
@@ -175,7 +170,7 @@ function SidebarBody({
           ) : (
             <PanelLeftClose size={20} />
           )}
-        </button>
+        </IconButton>
       </div>
 
       {NAV_SECTIONS.map((s) =>
@@ -191,14 +186,14 @@ function SidebarBody({
         ),
       )}
 
-      <div className="mt-auto border-t border-card-border pt-3">
+      <div className="mt-auto border-t border-line pt-3">
         <div className={showWhen(expanded, "block")}>{account}</div>
         {/* 收合時帳號區放不下，改成連到「我的」 */}
         <Link
           href="/me"
           title="我的"
           aria-label="我的"
-          className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "flex lg:hidden" : "flex"} justify-center rounded-lg p-2 text-muted hover:bg-surface-hover hover:text-deep`}
+          className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "flex lg:hidden" : "flex"} justify-center rounded-btn p-2 text-ink-muted hover:bg-hover hover:text-blue-deep`}
         >
           <UserRound size={20} />
         </Link>
@@ -218,12 +213,12 @@ function SidebarGroup({
 }) {
   return (
     <div className="mt-3">
-      <p className={`${showWhen(expanded, "block")} mb-1 px-3 text-xs font-semibold tracking-wide text-muted`}>
+      <p className={`${showWhen(expanded, "block")} mb-1 px-3 text-meta font-semibold tracking-wide text-ink-muted`}>
         {section.label}
       </p>
       {/* 收合時用一條細線分隔群組，取代群組標題 */}
       <div
-        className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "block lg:hidden" : "block"} mx-3 mb-2 border-t border-card-border`}
+        className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "block lg:hidden" : "block"} mx-3 mb-2 border-t border-line`}
       />
       <div className="flex flex-col gap-0.5">
         {section.items.map((item) => (
@@ -250,8 +245,8 @@ function SidebarLink({
       href={item.href}
       title={item.label}
       aria-current={active ? "page" : undefined}
-      className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
-        active ? "bg-deep font-semibold text-on-accent" : "text-ink hover:bg-surface-hover hover:text-deep"
+      className={`flex items-center gap-3 rounded-btn px-3 py-2 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
+        active ? "bg-blue-deep font-semibold text-on-deep" : "text-ink hover:bg-hover hover:text-blue-deep"
       }`}
     >
       <Icon size={19} strokeWidth={active ? 2.3 : 1.9} className="shrink-0" />

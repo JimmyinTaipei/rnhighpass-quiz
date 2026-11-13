@@ -9,6 +9,7 @@ import { MobileTopBar } from "@/components/shell/MobileTopBar";
 import { NavHistoryTracker } from "@/components/shell/NavHistoryTracker";
 import { ScrollTopButton } from "@/components/shell/ScrollTopButton";
 import { UserStatus } from "@/components/ui/UserStatus";
+import { ToastProvider } from "@/components/ui/overlays";
 import { ViewerProvider } from "@/components/viewer/ViewerProvider";
 
 // 主站外框：md 以上是左側分區側邊欄(iPad 的 sidebar)，手機是頂部標題列＋底部頁籤(iPhone 的
@@ -31,25 +32,28 @@ export default function SiteLayout({
       <FavoritesProvider>
         {/* data-ui="apple":主站的 Apple 風格 token(globals.css)，模擬考與列印頁不受影響 */}
         <div data-ui="apple" className="flex flex-1 flex-col">
-          {/* 外框不讀 cookie：登入狀態與 dev mode 由 ViewerProvider 在瀏覽器端讀 /api/me，
-              知識頁才能預先產生成靜態頁(docs/deploy-size-plan.md) */}
-          <DevBanner />
-          <div className="flex flex-1">
-            <AppSidebar account={<UserStatus />} />
-            <div className="flex min-w-0 flex-1 flex-col">
-              <MobileTopBar trailing={<UserStatus variant="mobile" />} />
-              {/* 電腦版左上角返回(手機用上面 MobileTopBar 的返回鍵) */}
-              <DesktopBackBar />
-              {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}
-              <div className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
-                {children}
+          {/* 提示訊息(useToast)：浮層掛在這個外框底下，才拿得到 Apple 風格的 token */}
+          <ToastProvider>
+            {/* 外框不讀 cookie：登入狀態與 dev mode 由 ViewerProvider 在瀏覽器端讀 /api/me，
+                知識頁才能預先產生成靜態頁(docs/deploy-size-plan.md) */}
+            <DevBanner />
+            <div className="flex flex-1">
+              <AppSidebar account={<UserStatus />} />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <MobileTopBar trailing={<UserStatus variant="mobile" />} />
+                {/* 電腦版左上角返回(手機用上面 MobileTopBar 的返回鍵) */}
+                <DesktopBackBar />
+                {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}
+                <div className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+                  {children}
+                </div>
               </div>
             </div>
-          </div>
-          <MobileTabBar />
-          <ScrollTopButton />
-          <NavHistoryTracker />
-          {panel}
+            <MobileTabBar />
+            <ScrollTopButton />
+            <NavHistoryTracker />
+            {panel}
+          </ToastProvider>
         </div>
       </FavoritesProvider>
     </ViewerProvider>

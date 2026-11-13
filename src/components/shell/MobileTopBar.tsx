@@ -21,24 +21,24 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
   const segments = segmentsFor(pathname);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-card-border/70 bg-card/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
+    <header className="sticky top-0 z-30 border-b border-line/70 bg-card/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
       <div className="flex h-12 items-center gap-1 px-2">
         {parent ? (
           <Link
             href={parent.href}
             onClick={goBack}
-            className="flex min-w-0 items-center rounded-lg py-1.5 pr-2 text-deep active:opacity-60"
+            className="flex min-w-0 items-center rounded-btn py-1.5 pr-2 text-blue-deep active:opacity-60"
           >
             <ChevronLeft size={26} strokeWidth={2.2} className="shrink-0" />
             {/* 回上一頁(不一定是上一層)，所以不寫上一層的名稱 */}
-            <span className="truncate text-[0.9375rem]">返回</span>
+            <span className="truncate text-ui">返回</span>
           </Link>
         ) : (
           <span className="w-2" />
         )}
         {/* 分區首頁：標題在這裡(頁面內的大標題在手機上隱藏)。
             深層頁只有返回鍵：頁面本身就有章節名、文章名等標題，這裡再寫一次只是重複 */}
-        <p className="min-w-0 flex-1 truncate text-lg font-semibold text-strong">
+        <p className="min-w-0 flex-1 truncate text-body font-semibold text-ink-strong">
           {parent ? "" : titleOf(pathname)}
         </p>
         {/* 「我的」頁的帳號卡片、首頁的大按鈕已經有登入鈕，右上角不再重複 */}

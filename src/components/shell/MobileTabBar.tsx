@@ -16,7 +16,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="主選單"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-card-border/70 bg-card/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-card/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden"
     >
       <div className="flex h-14">
         {NAV_SECTIONS.map((s) => {
@@ -28,11 +28,11 @@ export function MobileTabBar() {
               href={s.href}
               aria-current={active ? "page" : undefined}
               className={`flex flex-1 flex-col items-center justify-center gap-0.5 active:opacity-60 ${
-                active ? "text-deep" : "text-muted"
+                active ? "text-blue-deep" : "text-ink-muted"
               }`}
             >
               <Icon size={23} strokeWidth={active ? 2.3 : 1.8} />
-              <span className={`text-[0.6875rem] ${active ? "font-semibold" : ""}`}>{s.label}</span>
+              <span className={`text-caption ${active ? "font-semibold" : ""}`}>{s.label}</span>
             </Link>
           );
         })}

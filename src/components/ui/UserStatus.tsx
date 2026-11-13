@@ -14,7 +14,7 @@ export function UserStatus({ variant = 'sidebar' }: { variant?: 'sidebar' | 'mob
   const viewer = useViewer()
 
   if (viewer.loading) {
-    return variant === 'mobile' ? null : <Skeleton className="h-9 w-full rounded-lg" />
+    return variant === 'mobile' ? null : <Skeleton className="h-9 w-full rounded-btn" />
   }
   if (!viewer.loggedIn) {
     return <GoogleLoginButton compact />
@@ -22,7 +22,7 @@ export function UserStatus({ variant = 'sidebar' }: { variant?: 'sidebar' | 'mob
   if (variant === 'mobile') return null
 
   return (
-    <div className="flex flex-col gap-2 px-1 text-sm">
+    <div className="flex flex-col gap-2 px-1 text-meta">
       <div className="flex items-center justify-between gap-2">
         <span className="min-w-0 truncate font-medium text-ink">{viewer.displayName}</span>
         <LogoutButton />

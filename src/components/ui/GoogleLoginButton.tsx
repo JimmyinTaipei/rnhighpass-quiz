@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { buttonClass } from '@/components/ui/primitives'
 
 interface GoogleLoginButtonProps {
   /** 登入完成後要回到的站內路徑，會交給 /auth/callback 處理 */
@@ -62,16 +63,16 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary' }: G
         onClick={handleLogin}
         className={
           compact
-            ? 'rounded-full bg-mid px-4 py-2 text-sm font-semibold text-on-mid transition-colors hover:bg-accent'
+            ? buttonClass({ variant: 'primary' })
             : tone === 'secondary'
-              ? 'flex h-12 w-full items-center justify-center gap-2 rounded-full border border-card-border bg-card px-5 font-medium text-deep transition-colors hover:bg-surface-hover md:w-[220px]'
-              : 'flex h-12 w-full items-center justify-center gap-2 rounded-full bg-mid px-5 font-semibold text-on-mid transition-colors hover:bg-accent md:w-[220px]'
+              ? 'flex h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card px-5 text-ui font-medium text-blue-deep transition-colors hover:bg-hover md:w-[220px]'
+              : buttonClass({ variant: 'primary', size: 'lg', className: 'h-12 w-full md:w-[220px]' })
         }
       >
         {pending ? '開啟登入中…' : compact ? '登入' : '使用 Google 登入'}
       </button>
       {error && (
-        <span id={errorId} role="alert" className="absolute top-full right-0 z-50 mt-2 w-64 rounded-btn border border-card-border bg-card p-3 text-left text-sm text-incorrect shadow-md">
+        <span id={errorId} role="alert" className="absolute top-full right-0 z-50 mt-2 w-64 rounded-btn bg-card p-3 text-left text-meta text-incorrect-ink shadow-pop">
           {error}
         </span>
       )}

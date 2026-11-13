@@ -15,8 +15,8 @@ export function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="text-sm underline"
-      style={{ color: 'var(--color-deep)' }}
+      type="button"
+      className="relative text-meta text-blue-deep underline after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']"
     >
       登出
     </button>

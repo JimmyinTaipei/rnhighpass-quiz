@@ -6,7 +6,7 @@
 //   node scripts/check-ui.mjs --update   數字減少後，把基準更新成目前的值
 //   node scripts/check-ui.mjs --files hex  列出某一項的出處(項目代號見下方 RULES)
 //
-// 排除歷年考題模擬(刻意仿考選部介面，不套 UI system)。
+// 排除歷年考題模擬(刻意仿考選部介面，不套 UI system)與 /dev 展示頁(要並排示範舊寫法)。
 
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(fileURLToPath(import.meta.url), "..", "..");
 const SRC = join(ROOT, "src");
 const BASELINE = join(ROOT, "scripts", "ui-baseline.json");
-const EXCLUDE = ["src/components/mock-exam/", "src/app/(exam)/"];
+const EXCLUDE = ["src/components/mock-exam/", "src/app/(exam)/", "src/components/dev/", "src/app/(site)/dev/"];
 
 const PALETTE = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
 const PREFIX = "bg|text|border(?:-[trblxyse])?|ring|ring-offset|from|via|to|fill|stroke|outline|decoration|divide|shadow|accent|caret|placeholder";

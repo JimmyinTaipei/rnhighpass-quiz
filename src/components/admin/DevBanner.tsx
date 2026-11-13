@@ -8,7 +8,7 @@ export function DevBanner() {
   const { devMode } = useViewer();
   if (!devMode) return null;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-4 bg-warning px-4 py-0.5 text-xs font-bold tracking-wider text-white">
+    <div className="flex flex-wrap items-center justify-center gap-x-4 bg-warning-bg px-4 py-0.5 text-meta font-bold tracking-wider text-warning-ink">
       <span>DEV MODE・編輯會直接寫入正式資料庫</span>
       <Link href="/admin/reports" className="underline">
         回報管理

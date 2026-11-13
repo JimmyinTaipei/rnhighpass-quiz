@@ -30,10 +30,10 @@ export function DevToggle({ enabled, onChanged }: { enabled: boolean; onChanged?
       disabled={isPending}
       aria-pressed={enabled}
       title={error ?? (enabled ? "關閉 DEV mode" : "開啟 DEV mode")}
-      className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold transition-colors disabled:opacity-50 ${
+      className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-meta font-bold transition-colors disabled:opacity-50 ${
         enabled
-          ? "border-warning bg-warning text-white"
-          : "border-card-border bg-card text-muted hover:border-warning hover:text-warning"
+          ? "border-warning bg-warning-bg text-warning-ink"
+          : "border-line bg-card text-ink-muted hover:border-warning hover:text-warning-ink"
       }`}
     >
       <Wrench size={12} />

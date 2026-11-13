@@ -186,3 +186,36 @@ export default async function MistakesPage() {
   2. `rounded-card`／`rounded-btn` 在主站維持 Apple 值 16／10（規格表寫後醫的 12／8，但要求「畫面不應有可見變化」）
   3. 多一個 `controls.tsx`（Segmented、Tabs 需要鍵盤處理，必須是 client 元件）；`Checkbox`、`Switch` 用原生 input 放在 primitives，server 頁面的表單也能用
   4. 護欄基準是實測值（色碼 31、任意字級 31、預設字級 524、預設圓角 49、shadow 41、預設色盤 40、pill 字串 26、div onClick 0），規格的數字是粗估
+
+## 十、待決定的建議（未套用，2026-11-13）
+
+都還沒改到正式頁面。`/dev/ui` 最上面「待決定的建議」區有每一項的「現在／建議」並排。使用者看完回覆要套哪幾項，B2 逐頁套用時一起換；決定後在這裡標 ✅ 或 ✗
+
+| # | 建議 | 理由 | 影響範圍 | 決定 |
+|---|---|---|---|---|
+| P1 | 圓角收小：卡片 16→12、按鈕與選項列 10→8 | 規格與後醫用 12／8；比較方正、資訊密度感高。按鈕仍是膠囊 | 全站，只改 `globals.css` 兩個值 | 待定 |
+| P2 | 題幹 16→17px、詳解 15→17px（選項維持 15） | 規格的 `text-body` 給題幹、詳解、知識頁內文；同時處理 UI 體檢 M4 | 題卡、知識頁內文（B2 第 4、6 組） | 待定 |
+| P3 | 側欄目前所在：深藍底白字 → 淺藍底深藍字 | 深藍實心塊會和頁面裡的主要按鈕搶注意力；後醫與 iPadOS 側欄做法 | 側欄（B2 第 1 組，改一行） | 待定 |
+| P4 | 淡色科目按鈕的字由 `subj-deep` 改 `subj-ink` | 對比修正：基醫、基護、內外只有 4.15–4.46:1 | 所有 `pillSubjectSoft`（換成 `Button variant="soft"` 時自動套用） | 待定（建議要） |
+| P5 | 選錯的 ✕ 圖示由 `incorrect` 改 `incorrect-ink` | 對比修正：2.87:1 低於圖示的 3:1 | 題卡（B2 第 4 組，換成 `OptionRow` 時自動套用） | 待定（建議要） |
+| P6 | 頁面大標 30px 只留首頁與章節頁，其他頁 24px | 知識庫、系統、類型、比較表頁的標題和首頁同級 | 約 8 頁的 h1（換成 `PageHeader` 時） | 待定 |
+| P7 | 白色面板（`Panel`）拿掉極淡陰影 | 規格：卡片不加陰影，只有浮層有 | 知識頁、出題頁的白色面板 | 待定 |
+
+## 十一、B2 套用紀錄
+
+### 第 1 組：外框（2026-11-13）
+
+範圍：側欄 `AppSidebar`、手機頁籤 `MobileTabBar`、手機頂欄 `MobileTopBar`、電腦返回列 `DesktopBackBar`、回到頂端 `ScrollTopButton`、帳號區（`UserStatus`、`GoogleLoginButton`、`LogoutButton`）、DEV 色帶與開關、主站 404 頁；`ToastProvider` 掛進 `(site)/layout`
+
+- 新增 token `text-caption`（11px），只給手機底部頁籤文字（iOS tab bar 的字級，原本寫 `text-[0.6875rem]`）
+- 側欄收合鈕改用 `IconButton`；404 頁改用 `EmptyState`＋`LinkButton`
+- 可見變化：
+  1. 側欄連結 14→15px、群組小標 12→13px、品牌字 18→20px；手機頂欄標題 18→17px
+  2. 圓角 `rounded-lg`（8）→ `rounded-btn`（主站 10）；側欄浮層與回到頂端按鈕的陰影改 `shadow-pop`；側欄浮層的暗幕由 20% 黑改 `--scrim`（40%，與其他浮層一致）
+  3. 手機右上「登入」按鈕由約 36px 高的膠囊改成標準 `Button`（32px，點擊範圍 44）
+  4. DEV 色帶與開關由橘底白字（2.1:1）改淺橘底深字（`warning-bg`／`warning-ink`），只有管理者看得到
+  5. 404 頁拿掉大字「404」，改成圖示＋標題＋說明＋兩顆按鈕
+- 沒有改路由、資料查詢、server action、網址參數
+- `check-ui`：任意字級 31→28、預設字級 524→511、圓角 49→43、shadow 41→38、預設色盤 40→37、pill 字串 26→24（之後護欄排除 `/dev` 展示頁，基準重算）
+- 截圖：首頁、科目、章節、知識頁、我的、404，各 1440 與 390，套用前後並排比對
+- 鍵盤：側欄收合鈕、頁籤、返回列都可用 Tab 到達，焦點框可見；Esc 不適用（外框沒有浮層，側欄浮層維持原行為）

@@ -3,7 +3,7 @@
 > 建立：2026-11-13（Fable 規劃）｜總規劃見 [launch-plan.md](../launch-plan.md)
 > 參考：後醫 `postmed-qbank/docs/UI規範.md`、`postmed-qbank/app/src/ui/`（`tokens.css`、`primitives.tsx`、`overlays.tsx`、`shell.tsx`、`templates.tsx`、`pages/UiGallery.tsx`）
 > 對應 backlog：備忘錄 4、P4、P9；既有的 [ui-library.md](../ui-library.md) 併入本系統
-> 進度：**B1 完成（2026-11-13）**，規範與驗收紀錄見 [docs/ui-system.md](../ui-system.md)；下一步 B2 第 1 組（外框）
+> 進度：**B1 完成、B2 第 1 組完成（2026-11-13）**，紀錄見 [docs/ui-system.md](../ui-system.md) 第九、十一節；待使用者決定第十節 P1–P7 建議；下一步 B2 第 2 組
 > 原則：**只換皮，不換骨**。路由、資料流程、操作方式都不改；這不是重構
 
 ## 一、要解決的問題
