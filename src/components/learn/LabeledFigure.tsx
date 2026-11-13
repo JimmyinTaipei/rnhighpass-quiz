@@ -90,7 +90,7 @@ function ModeSwitch({ mode, onChange, dark = false }: { mode: Mode; onChange: (m
             : "text-white/90 hover:bg-white/15"
           : active
             ? "bg-accent text-white"
-            : "text-body hover:bg-surface-hover";
+            : "text-ink hover:bg-surface-hover";
         return (
           <button key={m.id} type="button" role="radio" aria-checked={active} onClick={() => onChange(m.id)} className={`px-2.5 py-1.5 ${cls}`}>
             {m.label}

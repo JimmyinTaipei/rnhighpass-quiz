@@ -37,7 +37,7 @@ export function LoginScreen({ next }: { next: string }) {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <section className="rounded-card border border-card-border bg-card p-5 shadow-sm sm:p-8">
-        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-body sm:text-base">
+        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink sm:text-base">
           {NOTICES.map((n, i) => (
             <li key={i}>{n}</li>
           ))}
@@ -103,7 +103,7 @@ export function LoginScreen({ next }: { next: string }) {
             }}
           />
 
-          <p id="mock-id-note" className="rounded-btn bg-light/60 px-3 py-2 text-xs leading-relaxed text-body">
+          <p id="mock-id-note" className="rounded-btn bg-light/60 px-3 py-2 text-xs leading-relaxed text-ink">
             ※ 本頁僅為模擬登入流程，只檢查格式（1 個英文字母加 9 碼數字），不會儲存或傳送你輸入的資料。
             請用上方畫面鍵盤點選輸入。
           </p>

@@ -23,7 +23,7 @@ export function PrintToolbar({ title, options = [] }: { title: string; options?:
                 href={c.href}
                 replace
                 className={`rounded-full border px-2.5 py-0.5 ${
-                  c.active ? "border-accent bg-light font-bold text-deep" : "border-card-border text-body"
+                  c.active ? "border-accent bg-light font-bold text-deep" : "border-card-border text-ink"
                 }`}
               >
                 {c.label}

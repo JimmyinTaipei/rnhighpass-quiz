@@ -22,7 +22,7 @@ export function ExpandableSummary({ text }: { text: string }) {
 
   return (
     <div className="mt-2">
-      <p ref={ref} className={`whitespace-pre-line text-sm text-body ${open ? "" : "line-clamp-3 sm:line-clamp-4"}`}>
+      <p ref={ref} className={`whitespace-pre-line text-sm text-ink ${open ? "" : "line-clamp-3 sm:line-clamp-4"}`}>
         {text}
       </p>
       {(overflow || open) && (

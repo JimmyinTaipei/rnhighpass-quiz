@@ -32,7 +32,7 @@ export default async function Home(props: PageProps<"/">) {
         </p>
 
         {wasRedirected && (
-          <div className="w-full max-w-md rounded-card bg-card p-4 text-sm text-body shadow-sm">
+          <div className="w-full max-w-md rounded-card bg-card p-4 text-sm text-ink shadow-sm">
             <p className="font-medium text-deep">這個功能需要登入</p>
             <p className="mt-1 text-muted">
               測驗模式與錯題本需要記錄你的作答，登入後會直接回到剛才要去的頁面。

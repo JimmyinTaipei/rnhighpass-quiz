@@ -29,7 +29,7 @@ export default async function QuizPage() {
               <MonitorCheck size={30} className="shrink-0 text-deep" />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold text-deep">歷年考題模擬</span>
-                <span className="block text-sm text-body">選一次歷屆國考，比照考選部電腦化測驗作答，成績記錄到帳號</span>
+                <span className="block text-sm text-ink">選一次歷屆國考，比照考選部電腦化測驗作答，成績記錄到帳號</span>
               </span>
               <ChevronRight className="shrink-0 text-deep transition-transform group-hover:translate-x-1" />
             </Link>
@@ -37,7 +37,7 @@ export default async function QuizPage() {
               <AlertCircle size={30} className="shrink-0 text-incorrect" />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold text-strong">錯題重做</span>
-                <span className="block text-sm text-body">
+                <span className="block text-sm text-ink">
                   {mistakes > 0 ? `題本裡有 ${mistakes} 題錯題` : "答錯的題目會自動收進題本"}
                 </span>
               </span>

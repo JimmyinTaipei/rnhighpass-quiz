@@ -50,8 +50,8 @@ export function ScoreOptionsScreen({ onConfirm }: { onConfirm: (showScore: boole
 
         <div className="mt-5 space-y-1 text-center text-sm">
           <p className="font-bold text-incorrect">提醒您！</p>
-          <p className="text-body">*1. 如果選擇不顯示考試成績，事後不得要求提供！</p>
-          <p className="text-body">*2. 正式考試成績將以考選部榜示後之成績通知為準！</p>
+          <p className="text-ink">*1. 如果選擇不顯示考試成績，事後不得要求提供！</p>
+          <p className="text-ink">*2. 正式考試成績將以考選部榜示後之成績通知為準！</p>
         </div>
 
         <NoteBox className="mt-5">

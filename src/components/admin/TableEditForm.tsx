@@ -89,15 +89,15 @@ export function TableEditForm({ table }: { table: ComparisonTable }) {
     <div className="mb-6 rounded-card border border-warning/50 bg-warning/5 p-4">
       <div className="mb-3 flex items-center justify-between">
         <h4 className="text-sm font-bold text-warning">編輯比較表・{table.id}</h4>
-        <button onClick={reset} aria-label="取消" className="rounded p-1 text-muted hover:text-body">
+        <button onClick={reset} aria-label="取消" className="rounded p-1 text-muted hover:text-ink">
           <X size={16} />
         </button>
       </div>
 
-      <label className="mb-1 block text-xs font-medium text-body">標題</label>
+      <label className="mb-1 block text-xs font-medium text-ink">標題</label>
       <input value={title} onChange={(e) => setTitle(e.target.value)} className={`${input} mb-3`} />
 
-      <label className="mb-1 block text-xs font-medium text-body">說明（為何值得比較）</label>
+      <label className="mb-1 block text-xs font-medium text-ink">說明（為何值得比較）</label>
       <textarea
         value={reason}
         onChange={(e) => setReason(e.target.value)}
@@ -184,7 +184,7 @@ export function TableEditForm({ table }: { table: ComparisonTable }) {
         </button>
         <button
           onClick={reset}
-          className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-body"
+          className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-ink"
         >
           取消
         </button>

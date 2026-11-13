@@ -38,7 +38,7 @@ export function DailyChart({ days }: { days: Day[] }) {
 
   return (
     <figure className="m-0">
-      <div className="mb-2 flex items-center gap-4 text-xs text-body">
+      <div className="mb-2 flex items-center gap-4 text-xs text-ink">
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm" style={{ background: CORRECT }} />
           答對

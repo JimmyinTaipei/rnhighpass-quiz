@@ -10,7 +10,7 @@ const pillBase =
   "relative inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.8125rem] whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-['']";
 
 /** 次要動作：灰底 */
-export const pillGray = `${pillBase} bg-fill font-medium text-body hover:bg-fill-strong`;
+export const pillGray = `${pillBase} bg-fill font-medium text-ink hover:bg-fill-strong`;
 
 /**
  * 主要動作：品牌藍。粉彩 mid 底＋深色字(不用白字，白字在粉彩底上對比不足)，

@@ -44,7 +44,7 @@ export function PreviewCard({ preview, className = "" }: { preview: KnowledgePre
         {preview.title}
       </p>
       {preview.summary && (
-        <p className="mt-1.5 line-clamp-4 text-sm leading-relaxed text-body">{preview.summary}</p>
+        <p className="mt-1.5 line-clamp-4 text-sm leading-relaxed text-ink">{preview.summary}</p>
       )}
     </div>
   );

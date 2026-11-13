@@ -22,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/learn/type/[type]">): 
 
 const chipClass = (active: boolean) =>
   `rounded-full px-3 py-1 ${
-    active ? "bg-deep text-on-accent" : "border border-card-border bg-card text-body hover:bg-surface-hover"
+    active ? "bg-deep text-on-accent" : "border border-card-border bg-card text-ink hover:bg-surface-hover"
   }`;
 
 /** 檢驗列:依題數排序,小標籤標出所屬系統(不依系統分組) */

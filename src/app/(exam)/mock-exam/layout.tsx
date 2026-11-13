@@ -22,14 +22,14 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-baseline gap-3">
             <span className="shrink-0 text-lg font-bold tracking-wide text-deep">多保命</span>
-            <span className="truncate text-sm text-body">
+            <span className="truncate text-sm text-ink">
               {mockSite ? "護理師線上模擬考・電腦化測驗練習" : "歷年考題模擬・電腦化測驗介面"}
             </span>
           </div>
           {home && (
             <a
               href={home.href}
-              className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-body transition-colors hover:border-accent hover:text-deep"
+              className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:text-deep"
             >
               <House size={16} />
               {home.label}

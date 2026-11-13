@@ -12,7 +12,7 @@ export function SearchPagination({ state, total, page, size = SEARCH_PAGE_SIZE, 
       <p className="text-sm text-muted" aria-live="polite">第 {(page - 1) * size + 1}–{Math.min(page * size, total)} {unit}，共 {total} {unit}</p>
       {pages > 1 && <div className="flex items-center gap-2">
         {page > 1 ? <Link rel="prev" className={linkClass} href={searchHref({ ...state, page: page - 1 })}>上一頁</Link> : <span aria-disabled="true" className="px-4 text-sm text-muted">上一頁</span>}
-        <span className="text-sm tabular-nums text-body">{page} / {pages}</span>
+        <span className="text-sm tabular-nums text-ink">{page} / {pages}</span>
         {page < pages ? <Link rel="next" className={linkClass} href={searchHref({ ...state, page: page + 1 })}>下一頁</Link> : <span aria-disabled="true" className="px-4 text-sm text-muted">下一頁</span>}
       </div>}
     </nav>

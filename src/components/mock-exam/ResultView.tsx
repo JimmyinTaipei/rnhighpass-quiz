@@ -59,8 +59,8 @@ export function ResultView({
             <dt className="text-muted">作答時間</dt>
             <dd className="font-bold text-correct-text">{result.correct}</dd>
             <dd className="font-bold text-incorrect-text">{result.wrong}</dd>
-            <dd className="font-bold text-body">{result.unanswered}</dd>
-            <dd className="font-bold text-body">{usedMinutes} 分</dd>
+            <dd className="font-bold text-ink">{result.unanswered}</dd>
+            <dd className="font-bold text-ink">{usedMinutes} 分</dd>
           </dl>
         </div>
         <p className="mt-4 text-xs text-muted">
@@ -107,7 +107,7 @@ export function ResultView({
                       ? "border-correct bg-correct-bg text-correct-text"
                       : isMine
                         ? "border-incorrect bg-incorrect-bg text-incorrect-text"
-                        : "border-card-border text-body"
+                        : "border-card-border text-ink"
                   }`}
                 >
                   <span className="shrink-0 font-medium">({key})</span>
@@ -141,7 +141,7 @@ export function ResultView({
         </button>
         <Link
           href="/mock-exam/select"
-          className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-body hover:bg-page"
+          className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
         >
           選擇其他考卷
         </Link>

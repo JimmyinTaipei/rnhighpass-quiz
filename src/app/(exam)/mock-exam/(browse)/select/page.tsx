@@ -26,7 +26,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
     sittings[0];
 
   if (!current) {
-    return <p className="text-body">目前沒有可用的考卷。</p>;
+    return <p className="text-ink">目前沒有可用的考卷。</p>;
   }
 
   const slug = paperSlug(current);
@@ -45,7 +45,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
             <span className="ml-1 text-base font-medium text-warning">（考試當天不會有此頁面）</span>
           )}
         </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-body">
+        <p className="max-w-3xl text-sm leading-relaxed text-ink">
           以國考歷屆試題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
           {mockSite
             ? "不需要登入，作答進度保存在這台裝置的瀏覽器。"
@@ -71,7 +71,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
         </select>
         <button
           type="submit"
-          className="rounded-btn border border-card-border bg-card px-3 py-1.5 font-medium text-body hover:border-accent"
+          className="rounded-btn border border-card-border bg-card px-3 py-1.5 font-medium text-ink hover:border-accent"
         >
           切換
         </button>
@@ -114,7 +114,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
         </div>
       </section>
 
-      <section className="rounded-card border border-card-border bg-card px-5 py-4 text-base leading-relaxed text-body">
+      <section className="rounded-card border border-card-border bg-card px-5 py-4 text-base leading-relaxed text-ink">
         <h2 className="mb-2 font-bold text-deep">作答說明</h2>
         <ol className="list-decimal space-y-1 pl-5">
           <li>

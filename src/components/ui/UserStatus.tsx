@@ -24,7 +24,7 @@ export function UserStatus({ variant = 'sidebar' }: { variant?: 'sidebar' | 'mob
   return (
     <div className="flex flex-col gap-2 px-1 text-sm">
       <div className="flex items-center justify-between gap-2">
-        <span className="min-w-0 truncate font-medium text-body">{viewer.displayName}</span>
+        <span className="min-w-0 truncate font-medium text-ink">{viewer.displayName}</span>
         <LogoutButton />
       </div>
       {viewer.admin && <DevToggle enabled={viewer.devMode} onChanged={viewer.refresh} />}

@@ -27,7 +27,7 @@ export function UsageChart({ points, title }: { points: Point[]; title: string }
   return (
     <figure className="m-0">
       <div className="mb-1 flex items-center justify-between text-xs">
-        <span className="font-medium text-body">{title}</span>
+        <span className="font-medium text-ink">{title}</span>
         <span className="h-4 text-muted" aria-live="polite">
           {hover != null && `${points[hover].label}：${points[hover].detail}`}
         </span>

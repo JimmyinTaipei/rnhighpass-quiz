@@ -42,7 +42,7 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-baseline gap-1.5">
           <span className="text-2xl font-bold tabular-nums text-deep">{stats.total}</span>
-          <span className="text-sm text-body">題相關考題</span>
+          <span className="text-sm text-ink">題相關考題</span>
         </p>
         {stats.total > 0 && (
           <Link

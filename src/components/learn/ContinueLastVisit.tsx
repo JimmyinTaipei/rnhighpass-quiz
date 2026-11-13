@@ -17,7 +17,7 @@ export async function ContinueLastVisit() {
       <BookOpen size={18} className="shrink-0 text-muted" />
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-muted">繼續閱讀</span>
-        <span className="block truncate text-sm font-medium text-body">{last.title}</span>
+        <span className="block truncate text-sm font-medium text-ink">{last.title}</span>
       </span>
       <ArrowRight size={16} className="shrink-0 text-muted" />
     </Link>

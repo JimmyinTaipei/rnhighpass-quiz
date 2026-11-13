@@ -35,7 +35,7 @@ export function ReportAdminRow({
     <li className="rounded-card border border-card-border bg-page p-4 text-sm">
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
         <ReportStatusBadge status={report.status} />
-        <span className="font-medium text-body">{REPORT_CATEGORIES[report.category]}</span>
+        <span className="font-medium text-ink">{REPORT_CATEGORIES[report.category]}</span>
         <span>#{report.id}</span>
         <span>{new Date(report.created_at).toLocaleString("zh-TW")}</span>
         {report.question_id &&

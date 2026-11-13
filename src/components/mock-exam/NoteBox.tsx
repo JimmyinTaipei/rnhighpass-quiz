@@ -4,7 +4,7 @@
 export function NoteBox({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <aside
-      className={`rounded-btn border border-dashed border-warning bg-warning/10 p-4 text-left text-sm leading-relaxed text-body ${className}`}
+      className={`rounded-btn border border-dashed border-warning bg-warning/10 p-4 text-left text-sm leading-relaxed text-ink ${className}`}
     >
       <p className="mb-1 font-bold text-warning">本站備註</p>
       {children}

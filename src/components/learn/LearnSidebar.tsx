@@ -24,7 +24,7 @@ function Group({ group, pathname }: { group: LearnNavGroup; pathname: string }) 
                     ? "bg-light font-semibold text-deep"
                     : e.soon
                       ? "text-muted/70 hover:bg-surface-hover"
-                      : "text-body hover:bg-surface-hover"
+                      : "text-ink hover:bg-surface-hover"
                 }`}
               >
                 <span className="min-w-0 flex-1 truncate">{e.name}</span>

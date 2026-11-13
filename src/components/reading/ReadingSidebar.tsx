@@ -171,7 +171,7 @@ export function ReadingSidebar({
                     className={`flex items-center rounded text-sm transition-colors duration-150 motion-reduce:transition-none ${
                       isCurrent
                         ? "bg-subj-light font-medium text-subj-deep"
-                        : "text-body hover:bg-surface-hover"
+                        : "text-ink hover:bg-surface-hover"
                     }`}
                   >
                     <button
@@ -180,7 +180,7 @@ export function ReadingSidebar({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       aria-label={`${isOpen ? "收合" : "展開"} ${c.chapterNo} ${c.title}`}
-                      className={`flex size-6 shrink-0 items-center justify-center rounded transition-colors duration-150 hover:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
+                      className={`flex size-6 shrink-0 items-center justify-center rounded transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
                         isCurrent ? "text-subj-deep" : "text-muted"
                       }`}
                     >

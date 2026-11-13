@@ -341,7 +341,7 @@ export function ChapterQuizRunner({
     return (
       <div>
         <h1 className="mb-1 text-3xl font-bold text-strong">測驗結束</h1>
-        <p className="mb-1 text-lg text-body">
+        <p className="mb-1 text-lg text-ink">
           正確率 {accuracy}%（{correctCount} / {total} 題）
           {unanswered > 0 && <span className="text-muted">・未答 {unanswered} 題</span>}
         </p>
@@ -510,7 +510,7 @@ export function ChapterQuizRunner({
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-body">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ink">
         <label htmlFor="quiz-jump">目前在第</label>
         <select
           id="quiz-jump"

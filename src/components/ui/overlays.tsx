@@ -1,0 +1,323 @@
+"use client";
+
+// 浮層(docs/ui-system.md)：Dialog、Sheet、Menu、Toast。
+// Dialog 與 Sheet 用原生 <dialog>.showModal()：Esc、焦點移進去、焦點鎖在裡面、背景不能點，都由瀏覽器處理；
+// 這裡補上背景不捲動、點背景關閉、關閉後焦點回到觸發的按鈕、進出場動畫(globals.css 的 .ui-dialog、.ui-sheet)。
+
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { Check, X, type LucideIcon } from "lucide-react";
+import { useIsClient } from "@/lib/use-is-client";
+import { cn } from "@/lib/utils";
+import { Button, FOCUS, IconButton } from "./primitives";
+
+/** 浮層要掛在主站外框底下，才拿得到 [data-ui="apple"] 的 token 值(掛 body 會變回全域預設值) */
+function portalRoot() {
+  return document.querySelector<HTMLElement>('[data-ui="apple"]') ?? document.body;
+}
+
+// 鎖背景捲動用計數：兩個浮層同時關掉時，後還原的不會把「鎖住」寫回去(後醫 2026-11-11 的教訓)
+let scrollLocks = 0;
+function lockScroll() {
+  scrollLocks++;
+  document.documentElement.style.overflow = "hidden";
+  let done = false;
+  return () => {
+    if (done) return;
+    done = true;
+    scrollLocks = Math.max(0, scrollLocks - 1);
+    if (!scrollLocks) document.documentElement.style.overflow = "";
+  };
+}
+
+const EXIT_MS = 200;
+
+/**
+ * open 變 false 時先播出場動畫再卸載。回傳的 close 給元件內部(Esc、點背景、關閉鈕)用，
+ * 實際關閉交給呼叫端的 onClose(呼叫端把 open 設成 false)。
+ */
+function useNativeDialog(open: boolean, onClose: () => void) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [mounted, setMounted] = useState(open);
+  const [closing, setClosing] = useState(false);
+
+  // 依 open 調整卸載時機(React 文件「依 props 調整 state」的寫法，不用 effect)
+  if (open && (!mounted || closing)) {
+    setMounted(true);
+    setClosing(false);
+  } else if (!open && mounted && !closing) {
+    setClosing(true);
+  }
+
+  useEffect(() => {
+    if (!closing) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => setMounted(false), reduce ? 0 : EXIT_MS);
+    return () => window.clearTimeout(t);
+  }, [closing]);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!mounted || !dialog) return;
+    const trigger = document.activeElement;
+    dialog.showModal();
+    const unlock = lockScroll();
+    return () => {
+      dialog.close();
+      unlock();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
+    };
+  }, [mounted]);
+
+  const handlers = {
+    onCancel(e: React.SyntheticEvent) {
+      e.preventDefault(); // 不讓瀏覽器直接關掉，先播出場動畫
+      onClose();
+    },
+    onKeyDown(e: React.KeyboardEvent) {
+      // 知識面板在 window 上也聽 Esc；這裡只關自己
+      if (e.key === "Escape") e.stopPropagation();
+    },
+    onMouseDown(e: React.MouseEvent<HTMLDialogElement>) {
+      // 點在 dialog 方框外 = 點背景
+      if (e.target !== e.currentTarget) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose();
+    },
+  };
+
+  return { ref, mounted, closing, handlers };
+}
+
+// ---------- 對話框 ----------
+
+interface DialogProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children?: ReactNode;
+  /** 按鈕列；主要動作放最後(右邊) */
+  actions: ReactNode;
+}
+
+/** 需要使用者決定才能繼續的事(交卷、清除、刪除)。一般訊息不要用它 */
+export function Dialog({ open, onClose, title, children, actions }: DialogProps) {
+  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
+  const id = useId();
+  if (!mounted) return null;
+  return createPortal(
+    <dialog ref={ref} aria-labelledby={id} data-closing={closing || undefined} className="ui-dialog on-white w-[calc(100%-2rem)] max-w-sm rounded-card bg-card p-5 text-ink shadow-pop" {...handlers}>
+      <h2 id={id} className="text-title font-semibold text-ink-strong">
+        {title}
+      </h2>
+      {children && <div className="mt-2 text-ui">{children}</div>}
+      <div className="mt-5 flex flex-wrap justify-end gap-2">{actions}</div>
+    </dialog>,
+    portalRoot(),
+  );
+}
+
+// ---------- 面板 ----------
+
+interface SheetProps {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  footer?: ReactNode;
+}
+
+/** 手機從底部升起、md(768px)以上從右側滑入。內容自己捲動，不帶動背後的頁面 */
+export function Sheet({ open, onClose, title, children, footer }: SheetProps) {
+  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
+  const id = useId();
+  if (!mounted) return null;
+  return createPortal(
+    <dialog ref={ref} aria-labelledby={id} data-closing={closing || undefined} className="ui-sheet on-white bg-card text-ink shadow-pop" {...handlers}>
+      <div className="flex h-full max-h-[inherit] flex-col">
+        <header className="flex min-h-14 shrink-0 items-center gap-2 border-b border-line pr-2 pl-4">
+          <h2 id={id} className="min-w-0 flex-1 truncate text-ui font-semibold text-ink-strong">
+            {title}
+          </h2>
+          <IconButton label="關閉" onClick={onClose}>
+            <X size={20} aria-hidden />
+          </IconButton>
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        {footer && <footer className="flex shrink-0 justify-end gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</footer>}
+      </div>
+    </dialog>,
+    portalRoot(),
+  );
+}
+
+// ---------- 選單 ----------
+
+export interface MenuItem {
+  label: string;
+  icon?: LucideIcon;
+  onSelect?: () => void;
+  /** 還不能用的項目：顯示但不能按，並說明原因 */
+  disabledReason?: string;
+  checked?: boolean;
+  danger?: boolean;
+}
+
+/** ⋯ 選單：貼著按鈕往下展開。Esc、點外面關閉；上下鍵移動；關閉後焦點回到按鈕 */
+export function Menu({ label, items, children, align = "end" }: { label: string; items: MenuItem[]; children: ReactNode; align?: "start" | "end" }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+
+  const close = useCallback((refocus: boolean) => {
+    setOpen(false);
+    if (refocus) trigger.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    list.current?.querySelector<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')?.focus();
+    const outside = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) close(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open, close]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      close(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      close(false);
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    const nodes = [...(list.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])];
+    if (!nodes.length) return;
+    const i = nodes.indexOf(document.activeElement as HTMLElement);
+    const j = e.key === "Home" ? 0 : e.key === "End" ? nodes.length - 1 : (i + (e.key === "ArrowDown" ? 1 : nodes.length - 1)) % nodes.length;
+    nodes[j].focus();
+  };
+
+  return (
+    <div ref={wrap} className="relative inline-flex" onKeyDown={onKeyDown}>
+      <IconButton ref={trigger} label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {children}
+      </IconButton>
+      {open && (
+        <div
+          ref={list}
+          role="menu"
+          aria-label={label}
+          className={cn(
+            "ui-pop absolute top-full z-50 mt-1 w-64 max-w-[calc(100vw-2rem)] rounded-card bg-card py-1.5 shadow-pop",
+            align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
+          )}
+        >
+          {items.map((it) => {
+            const disabled = !!it.disabledReason;
+            const ItemIcon = it.icon;
+            return (
+              <button
+                key={it.label}
+                type="button"
+                role={it.checked == null ? "menuitem" : "menuitemcheckbox"}
+                aria-checked={it.checked}
+                aria-disabled={disabled || undefined}
+                tabIndex={-1}
+                onClick={() => {
+                  if (disabled) return;
+                  close(true);
+                  it.onSelect?.();
+                }}
+                className={cn(
+                  "flex min-h-(--tap) w-full items-center gap-3 px-4 py-2 text-left text-ui",
+                  FOCUS,
+                  "focus-visible:-outline-offset-2",
+                  disabled ? "cursor-default text-ink-muted" : it.danger ? "text-incorrect-ink hover:bg-hover" : "text-ink-strong hover:bg-hover",
+                )}
+              >
+                {ItemIcon && <ItemIcon size={18} aria-hidden className="shrink-0" />}
+                <span className="min-w-0 flex-1">
+                  {it.label}
+                  {disabled && <span className="block text-meta">{it.disabledReason}</span>}
+                </span>
+                {it.checked && <Check size={18} aria-hidden className="shrink-0 text-blue-deep" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- 提示訊息 ----------
+
+interface ToastItem {
+  id: number;
+  text: string;
+  tone: "neutral" | "error";
+  action?: { label: string; run: () => void };
+}
+type PushToast = (text: string, opts?: { tone?: ToastItem["tone"]; action?: ToastItem["action"] }) => void;
+
+const ToastContext = createContext<PushToast>(() => {});
+
+/** 短暫的結果回報(「已收藏」＋復原)。需要使用者處理的錯誤不要用它，用 Notice 或 EmptyState */
+export const useToast = () => useContext(ToastContext);
+
+/** 掛在外框一次(B2 第 1 組掛進 (site)/layout)。沒有 Provider 時 useToast 什麼都不做 */
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [list, setList] = useState<ToastItem[]>([]);
+  const isClient = useIsClient();
+  const seq = useRef(0);
+
+  const push = useCallback<PushToast>((text, opts) => {
+    const id = ++seq.current;
+    setList((l) => [...l.slice(-2), { id, text, tone: opts?.tone ?? "neutral", action: opts?.action }]);
+    window.setTimeout(() => setList((l) => l.filter((t) => t.id !== id)), opts?.action ? 6000 : 3200);
+  }, []);
+  const value = useMemo(() => push, [push]);
+
+  return (
+    <ToastContext.Provider value={value}>
+      {children}
+      {isClient &&
+        createPortal(
+          // 手機在底部頁籤上方，電腦在右下
+          <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-60 flex flex-col items-center gap-2 px-4 pb-[calc(env(safe-area-inset-bottom)+4.5rem)] md:items-end md:pb-6">
+            {list.map((t) => (
+              <div
+                key={t.id}
+                className={cn(
+                  "ui-pop pointer-events-auto flex max-w-md items-center gap-3 rounded-card px-4 py-2.5 text-ui shadow-pop",
+                  t.tone === "error" ? "bg-incorrect-bg text-incorrect-ink" : "bg-card text-ink-strong",
+                )}
+              >
+                <span className="min-w-0 flex-1">{t.text}</span>
+                {t.action && (
+                  <Button
+                    variant="plain"
+                    className="-my-1 -mr-2"
+                    onClick={() => {
+                      t.action!.run();
+                      setList((l) => l.filter((x) => x.id !== t.id));
+                    }}
+                  >
+                    {t.action.label}
+                  </Button>
+                )}
+              </div>
+            ))}
+          </div>,
+          portalRoot(),
+        )}
+    </ToastContext.Provider>
+  );
+}

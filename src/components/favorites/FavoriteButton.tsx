@@ -51,7 +51,7 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
         aria-label={active ? `取消收藏${label}` : `收藏${label}`}
         title={active ? `取消收藏${label}` : `收藏${label}`}
         className={`favorite-button relative rounded-btn p-1 transition-colors after:absolute after:-inset-2.5 after:content-[''] ${
-          active ? "text-warning" : "text-muted hover:text-warning"
+          active ? "text-favorite" : "text-ink-muted hover:text-favorite"
         } ${className}`}
         data-active={active || undefined}
       >
@@ -67,7 +67,7 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
             animate={{ opacity: 1, transform: "translateY(0px)" }}
             exit={{ opacity: 0, transform: reduce ? "none" : "translateY(4px)" }}
             transition={{ duration: 0.15, ease: EASE_OUT }}
-            className="absolute top-full right-0 z-10 mt-1 whitespace-nowrap rounded-btn bg-strong px-2 py-1 text-xs text-white shadow"
+            className="absolute top-full right-0 z-10 mt-1 whitespace-nowrap rounded-btn bg-ink-strong px-2 py-1 text-meta text-on-deep shadow-pop"
           >
             {hint}
           </motion.span>

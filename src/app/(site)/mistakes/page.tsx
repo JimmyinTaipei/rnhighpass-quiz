@@ -130,7 +130,7 @@ export default async function NotebookPage(props: PageProps<"/mistakes">) {
           >
             <span>
               <span className="font-semibold">今天該複習 {schedule.due.length} 題</span>
-              <span className="ml-2 text-xs text-body">錯題與收藏依記憶間隔排程</span>
+              <span className="ml-2 text-xs text-ink">錯題與收藏依記憶間隔排程</span>
             </span>
             <span className="shrink-0 font-semibold">開始 →</span>
           </Link>
@@ -146,7 +146,7 @@ export default async function NotebookPage(props: PageProps<"/mistakes">) {
               className={`-mb-px shrink-0 border-b-2 px-3 py-3 text-sm transition-colors ${
                 activeTab === t.key
                   ? "border-accent font-bold text-deep"
-                  : "border-transparent text-muted hover:text-body"
+                  : "border-transparent text-muted hover:text-ink"
               }`}
             >
               {t.label} <span className="text-xs">{t.count}</span>

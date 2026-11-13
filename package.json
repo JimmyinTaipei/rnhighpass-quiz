@@ -11,7 +11,8 @@
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf:preview:exam": "SITE_MODE=mock opennextjs-cloudflare build && SITE_MODE=mock CLOUDFLARE_ACCOUNT_ID=966575298a7a680846a981e76ecbf7d4 wrangler dev --env exam",
     "cf:deploy:exam": "SITE_MODE=mock opennextjs-cloudflare build && SITE_MODE=mock CLOUDFLARE_ACCOUNT_ID=966575298a7a680846a981e76ecbf7d4 opennextjs-cloudflare deploy -- --env exam",
-    "knowledge:build": "node scripts/build-knowledge.mjs"
+    "knowledge:build": "node scripts/build-knowledge.mjs",
+    "check:ui": "node scripts/check-ui.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

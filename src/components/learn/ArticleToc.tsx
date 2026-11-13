@@ -30,7 +30,7 @@ function TocList({ nodes, level }: { nodes: TocNode[]; level: number }) {
                   ? "bg-light font-semibold text-deep"
                   : onPath
                     ? "font-medium text-deep"
-                    : "text-body"
+                    : "text-ink"
               }`}
             >
               <span className="shrink-0 tabular-nums text-muted">{n.number}</span>

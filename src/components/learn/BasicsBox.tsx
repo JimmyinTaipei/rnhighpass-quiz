@@ -22,7 +22,7 @@ export function BasicsBox({
   return (
     // key 讓切換模式時重設展開狀態;展開後仍可自己收起
     <details key={mode} open={mode === "expanded"} className="kb-basics group my-4 rounded-btn border border-card-border bg-page/70">
-      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-sm text-body [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-sm text-ink [&::-webkit-details-marker]:hidden">
         <ChevronRight size={15} className="shrink-0 text-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" />
         <Sprout size={15} className="shrink-0 text-correct" aria-hidden />
         <span className="font-medium text-muted">想打好基礎：</span>

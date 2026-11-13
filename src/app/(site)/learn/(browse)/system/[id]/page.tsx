@@ -43,7 +43,7 @@ function Rows({ items, showDraft, withType }: { items: Item[]; showDraft: boolea
 
 const chipClass = (active: boolean) =>
   `rounded-full px-3 py-1 ${
-    active ? "bg-deep text-on-accent" : "border border-card-border bg-card text-body hover:bg-surface-hover"
+    active ? "bg-deep text-on-accent" : "border border-card-border bg-card text-ink hover:bg-surface-hover"
   }`;
 
 /**
@@ -76,7 +76,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           <span>{DOMAIN_KIND_LABELS.cross}</span>
         </nav>
         <h1 className="mb-1 text-3xl font-bold text-strong">{domain.name}</h1>
-        {domain.description && <p className="mb-1 text-sm text-body">{domain.description}</p>}
+        {domain.description && <p className="mb-1 text-sm text-ink">{domain.description}</p>}
         <p className="mb-6 text-sm text-muted">{primary.length} 篇</p>
         {all.length === 0 ? (
           <ComingSoon description={domain.description} />
@@ -144,7 +144,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           </nav>
         )}
       </div>
-      {domain.description && items.length > 0 && <p className="mb-1 text-sm text-body">{domain.description}</p>}
+      {domain.description && items.length > 0 && <p className="mb-1 text-sm text-ink">{domain.description}</p>}
       {items.length > 0 && <p className="mb-4 text-sm text-muted">{primary.length} 篇</p>}
 
       {items.length === 0 && <ComingSoon description={domain.description} />}
@@ -184,7 +184,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
               scroll={false}
               aria-pressed={pedsOnly}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${
-                pedsOnly ? "border-deep bg-light font-medium text-deep" : "border-dashed border-card-border text-body hover:bg-surface-hover"
+                pedsOnly ? "border-deep bg-light font-medium text-deep" : "border-dashed border-card-border text-ink hover:bg-surface-hover"
               }`}
             >
               <span aria-hidden>{pedsOnly ? "✓" : "＋"}</span> 只看小兒

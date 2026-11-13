@@ -87,7 +87,7 @@ export function SubjectSwitcher({ subjects, current }: SubjectSwitcherProps) {
                       data-group={subjectGroup(s)}
                       onClick={() => setOpen(false)}
                       className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
-                        isCurrent ? "font-medium text-subj-deep" : "text-body"
+                        isCurrent ? "font-medium text-subj-deep" : "text-ink"
                       }`}
                     >
                       <span className="min-w-0 flex-1 truncate">{s.name}</span>
@@ -104,7 +104,7 @@ export function SubjectSwitcher({ subjects, current }: SubjectSwitcherProps) {
               <Link
                 href="/diseases"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2 rounded px-2 py-1.5 text-sm text-body transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
+                className="flex items-center gap-2 rounded px-2 py-1.5 text-sm text-ink transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
               >
                 <Stethoscope size={14} className="shrink-0 text-muted" />
                 <span className="min-w-0 flex-1 truncate">依疾病瀏覽</span>

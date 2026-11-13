@@ -46,7 +46,7 @@ export function SearchBox({
       className={className}
     >
       {Array.from(filters, ([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
-      <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-body">{label ?? (scope === "knowledge" ? "搜尋範圍：知識庫文字與表格" : "搜尋範圍：全站")}</label>
+      <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-ink">{label ?? (scope === "knowledge" ? "搜尋範圍：知識庫文字與表格" : "搜尋範圍：全站")}</label>
       <div className="flex gap-2">
         <div className="relative min-w-0 flex-1">
           <Search

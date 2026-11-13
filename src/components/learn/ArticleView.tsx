@@ -248,7 +248,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
           </div>
         </div>
-        {article.subtitle && <p className="mt-1 text-lg text-body">{article.subtitle}</p>}
+        {article.subtitle && <p className="mt-1 text-lg text-ink">{article.subtitle}</p>}
         {ctx.editSlug && (
           <div className="mt-2">
             <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />
@@ -311,7 +311,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
       )}
 
       {article.references.length > 0 && (
-        <footer className="mt-10 border-t border-card-border pt-5 text-sm text-body">
+        <footer className="mt-10 border-t border-card-border pt-5 text-sm text-ink">
           <h2 className="mb-2 font-semibold text-deep">參考資料</h2>
           <ol className="list-decimal space-y-1 pl-5">
             {article.references.map((r) => (

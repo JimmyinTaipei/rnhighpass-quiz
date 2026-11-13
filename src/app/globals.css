@@ -64,7 +64,7 @@
   --color-incorrect: #E24B4A;
   --color-warning: #EF9F27;
 
-  --color-body: #444441;
+  --color-ink: #444441;
   --color-strong: #26262B;   /* 詳解區塊內文用，對比 ~14:1 */
   --color-muted: #888780;    /* ~3.4:1，只可用於非必要的輔助字，不可用於正文 */
   --color-on-accent: #FFFFFF;   /* 只配 deep 底(7:1)；淺色 accent 底上白字只有 3.2:1 */
@@ -92,7 +92,63 @@
   --color-incorrect-bg: #FCEBEB;
   --color-incorrect-bg-strong: #F7D4D3; /* 自己選錯的選項：比 incorrect-bg 深，和灰色選項分得開 */
   --color-incorrect-text: #791F1F;
+
+  /* ===== UI system 新增(docs/ui-system.md、docs/specs/ui-system.md 第四節) ===== */
+  --color-line-strong: #868C99;   /* 輸入框、勾選框外框：白底 3.4:1 */
+  --color-warning-bg: #FCF1DC;
+  --color-warning-ink: #6B4406;
+  --color-favorite: #EF9F27;      /* 收藏星號，只當圖示色 */
+
+  /* 字級：text-ink(顏色)與 text-body(字級)分開命名，舊的 text-body 色已改名 text-ink */
+  --text-meta: 0.8125rem;   --text-meta--line-height: 1.4;   /* 13 來源、標籤、輔助說明 */
+  --text-ui: 0.9375rem;     --text-ui--line-height: 1.45;    /* 15 按鈕、清單、表單 */
+  --text-body: 1.0625rem;   --text-body--line-height: 1.7;   /* 17 題幹、詳解、知識頁內文 */
+  --text-title: 1.25rem;    --text-title--line-height: 1.35; /* 20 區塊標題 */
+  --text-display: 1.5rem;   --text-display--line-height: 1.25; /* 24 頁面標題、大數字 */
+  --text-hero: 1.875rem;    --text-hero--line-height: 1.2;   /* 30 只給首頁與章節頁大標 */
+
+  --radius-chip: 6px;
+  --shadow-pop: 0 8px 28px rgb(14 20 32 / 0.16);  /* 只給浮層；卡片不加陰影 */
 }
+
+/* 新 token 名稱(名稱比照後醫 postmed-qbank 的 tokens.css)。
+   用 @theme inline 指回舊變數：utility 產生的是 var(--color-strong) 這類參照，
+   所以主站 [data-ui="apple"] 覆寫的舊值會照常生效，套用新名稱不會有可見變化。
+   B2 逐頁套用完、舊名不再被引用後，再把值搬過來、刪掉舊名。 */
+@theme inline {
+  --color-hover: var(--color-surface-hover);
+  --color-inset: var(--surface-inset, var(--color-card));
+  --color-row: var(--surface-row, var(--color-card));
+  --color-line: var(--color-card-border);
+
+  --color-ink-strong: var(--color-strong);
+  --color-ink-muted: var(--color-muted);
+
+  --color-blue-light: var(--color-light);
+  --color-blue-mid: var(--color-mid);
+  --color-blue-accent: var(--color-accent);
+  --color-blue-deep: var(--color-deep);
+  --color-blue-ink: var(--color-on-mid);
+  --color-on-deep: var(--color-on-accent);
+
+  --color-correct-ink: var(--color-correct-text);
+  --color-incorrect-ink: var(--color-incorrect-text);
+  --color-incorrect-strong: var(--color-incorrect-bg-strong);
+}
+
+/* 尺寸 token(不是 Tailwind 主題值，用 min-h-(--tap) 這種寫法引用) */
+:root {
+  --tap: 44px;        /* 可點區域下限 */
+  --option-h: 56px;   /* 選項列、清單列下限 */
+  --measure: 40rem;   /* 內文欄寬 */
+}
+@media (pointer: coarse) {
+  :root {
+    --tap: 48px;
+    --option-h: 60px;
+  }
+}
+
 
 /* 動態 token(docs/motion-audit-2026-10-28.md)：JS 那邊同一組值在 src/lib/motion.ts */
 :root {
@@ -100,8 +156,11 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* iOS 抽屜：底部、側邊面板 */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* 畫面上的東西移到另一個位置 */
   --dur-fast: 150ms;   /* 小提示、小選單、按壓 */
-  --dur-base: 200ms;   /* 對話框、暗幕 */
-  --dur-panel: 300ms;  /* 底部面板 */
+  --dur: 200ms;        /* 對話框、暗幕 */
+  --dur-slow: 300ms;   /* 底部面板 */
+  /* 舊名(B2 套用完再刪) */
+  --dur-base: var(--dur);
+  --dur-panel: var(--dur-slow);
 }
 
 /* 收藏的星星：從 60% 放大到原尺寸(不從 0 長出來、不彈過頭) */
@@ -296,7 +355,7 @@ body {
 .kb-table-expand, .kb-table-icon-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
   min-height: 2.75rem; min-width: 2.75rem; padding: 0.5rem;
-  border-radius: var(--radius-btn); color: var(--color-body); cursor: pointer;
+  border-radius: var(--radius-btn); color: var(--color-ink); cursor: pointer;
 }
 .kb-table-expand { display: none; font-size: 0.75rem; }
 .kb-table-toolbar .kb-table-favorite {
@@ -306,7 +365,7 @@ body {
 .kb-table-favorite { min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
 .kb-table-favorite::after { display: none; }
 .kb-table-toolbar .kb-table-favorite::after { display: block; inset: -0.5rem -0.25rem; }
-.favorite-button[data-active] { color: var(--color-warning); }
+.favorite-button[data-active] { color: var(--color-favorite); }
 .kb-table-inline-favorite { display: inline-flex; }
 .kb-table-expand:focus-visible, .kb-table-icon-button:focus-visible, .kb-table-favorite:focus-visible, .kb-table-wrap:focus-visible {
   outline: 2px solid var(--color-accent); outline-offset: 2px;
@@ -444,8 +503,8 @@ nav[aria-label="麵包屑"] a {
   --color-card-border: rgba(60, 60, 67, 0.13);
   --color-surface-hover: rgba(120, 120, 128, 0.12);
   --color-strong: #1C1C1E;
-  --color-body: #3A3A3C;
-  --color-muted: #6E6E73; /* 白底約 4.9:1，原本的 #888780 只有 3.4:1 */
+  --color-ink: #3A3A3C;
+  --color-muted: #6B6B70; /* 白底 5.3:1、頁面灰 #F2F2F7 上 4.8:1(UI system 統一取後醫值；原本 #6E6E73 在頁面灰上只剩 4.6:1) */
   --radius-card: 16px;
   --radius-btn: 10px;
 
@@ -561,7 +620,7 @@ nav[aria-label="麵包屑"] a {
   padding: 0.3rem 0.85rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--color-body);
+  color: var(--color-ink);
   transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
 }
 /* 外觀約 28px 高，上下各擴 8px 讓可點範圍到 44px(HIG)，外觀不變 */
@@ -571,9 +630,73 @@ nav[aria-label="麵包屑"] a {
   inset: -8px 0;
 }
 [data-ui="apple"] .segmented > [aria-current],
-[data-ui="apple"] .segmented > [aria-pressed="true"] {
+[data-ui="apple"] .segmented > [aria-pressed="true"],
+[data-ui="apple"] .segmented > [aria-checked="true"] {
   background: #fff;
   color: var(--color-strong);
   font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== UI system 浮層(src/components/ui/overlays.tsx) =====
+   原生 <dialog>：清掉瀏覽器預設的框線、內距與尺寸，位置與進出場在這裡。
+   出場：元件加 data-closing，200ms 後卸載。減少動態時只淡入淡出。 */
+:root {
+  --scrim: rgb(14 20 32 / 0.4);
+}
+/* 放在 base 層：元件上的 p-5、max-w-sm 這些 utility 才蓋得過(不在 layer 裡的規則永遠比 utility 優先) */
+@layer base {
+  .ui-dialog, .ui-sheet {
+    border: 0; padding: 0; margin: 0; max-width: none; max-height: none;
+    overflow: hidden;
+  }
+}
+.ui-dialog::backdrop, .ui-sheet::backdrop {
+  background: var(--scrim);
+  animation: ui-fade-in var(--dur) var(--ease-out);
+}
+.ui-dialog[data-closing]::backdrop, .ui-sheet[data-closing]::backdrop {
+  animation: ui-fade-out var(--dur) var(--ease-out) forwards;
+}
+.ui-dialog {
+  margin: auto;
+  overflow-y: auto;
+  max-height: calc(100dvh - 2rem);
+  animation: ui-dialog-in var(--dur) var(--ease-out);
+}
+.ui-dialog[data-closing] { animation: ui-dialog-out 150ms var(--ease-out) forwards; }
+
+/* 手機：底部面板 */
+.ui-sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%;
+  max-height: 92dvh;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  animation: ui-sheet-up var(--dur-slow) var(--ease-drawer);
+}
+.ui-sheet[data-closing] { animation: ui-sheet-down var(--dur) var(--ease-drawer) forwards; }
+/* md 以上：右側面板 */
+@media (min-width: 48rem) {
+  .ui-sheet {
+    inset: 0 0 0 auto; width: min(26rem, 100vw); height: 100dvh; max-height: none;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
+    animation-name: ui-sheet-left;
+  }
+  .ui-sheet[data-closing] { animation-name: ui-sheet-right; }
+}
+/* 小選單、提示訊息 */
+.ui-pop { animation: ui-pop-in var(--dur-fast) var(--ease-out); }
+
+@keyframes ui-fade-in { from { opacity: 0; } }
+@keyframes ui-fade-out { to { opacity: 0; } }
+@keyframes ui-dialog-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes ui-dialog-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes ui-sheet-up { from { transform: translateY(100%); } }
+@keyframes ui-sheet-down { to { transform: translateY(100%); } }
+@keyframes ui-sheet-left { from { transform: translateX(100%); } }
+@keyframes ui-sheet-right { to { transform: translateX(100%); } }
+@keyframes ui-pop-in { from { opacity: 0; transform: scale(0.95); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog, .ui-sheet, .ui-pop { animation: ui-fade-in var(--dur-fast) var(--ease-out) !important; }
+  .ui-dialog[data-closing], .ui-sheet[data-closing] { animation: ui-fade-out var(--dur-fast) var(--ease-out) forwards !important; }
 }

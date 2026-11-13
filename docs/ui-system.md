@@ -1,0 +1,188 @@
+# UI system 規範
+
+> 建立：2026-11-13（B1 基礎）｜規格與施工順序：[specs/ui-system.md](specs/ui-system.md)｜仿後醫 `postmed-qbank/docs/UI規範.md`
+> 給之後接手做畫面的模型看。讀完這份，再開本機 `/dev/ui` 看一遍，就能做出和現有畫面一致的新頁面
+> 舊的 [ui-library.md](ui-library.md)（下拉選單對照）已併入本文件第八節
+
+## 一、三條硬性規則
+
+1. **數值只出自 token**。顏色、字級、圓角、陰影、動畫時間都用 `src/app/globals.css` 的 `@theme` 代碼；不寫色碼、px 字級、任意圓角（`text-[15px]`、`rounded-[10px]`、`#3A3A3C`），不用 Tailwind 預設色盤（`bg-red-500`、`text-white`）
+2. **畫面用 `src/components/ui/` 的元件組**。不要自己刻長得像的按鈕、卡片、清單列。缺元件時：先加進 `src/components/ui/`、加到 `/dev/ui`、在本文件第三節補一列，再拿去用
+3. **題數、來源的文字只從 `src/lib/question-sets.ts`、`src/lib/question-label.ts` 取**（後者由規格 A 建立）。畫面上不自己拼「N 題」
+
+護欄：`pnpm check:ui`（`node scripts/check-ui.mjs`）。和 `scripts/ui-baseline.json` 比，**任何一項增加就失敗**；減少後跑 `node scripts/check-ui.mjs --update` 更新基準；`--files <代號>` 列出處。每次部署前、每個 UI 改動都跑
+
+不套 UI system 的地方：歷年考題模擬（`src/components/mock-exam/`、`src/app/(exam)/`，刻意仿考選部介面）、首頁背景插畫 `HomeBackdrop`
+
+## 二、Token
+
+主站外框是 `[data-ui="apple"]`（`src/app/(site)/layout.tsx`），裡面的值是 Apple 風格（卡片圓角 16、頁面灰 `#F2F2F7`）。新名稱用 `@theme inline` 指回舊變數，所以在主站外框底下自動拿到 Apple 值；浮層一律掛在外框底下（`overlays.tsx` 已處理），掛到 `body` 會變回全域預設值
+
+### 顏色
+
+| 用途 | 寫法 | 說明 |
+|---|---|---|
+| 頁面底／卡片／側欄 | `bg-page` `bg-card` `bg-sidebar` | |
+| 滑過、按下 | `bg-hover` | |
+| 卡片裡的內嵌區塊／列 | `bg-inset` `bg-row` | 自動和外層反差（`.on-white`、`.surface-white` 會翻轉）。不再寫 `bg-(--surface-inset)` |
+| 灰底按鈕、標籤 | `bg-fill` `bg-fill-strong` | |
+| 分隔線、卡片邊線 | `border-line` `divide-line` | 裝飾用 |
+| 輸入框、勾選框外框 | `border-line-strong` | 白底 3.4:1 |
+| 標題、題幹 | `text-ink-strong` | |
+| 一般文字 | `text-ink` | 2026-11-13 由舊的 `text-body` 改名（`text-body` 現在是 17px 字級） |
+| 輔助字 | `text-ink-muted` | `#6B6B70`：白底 5.3、頁面灰 4.75 |
+| 品牌藍五階 | `blue-light` `blue-mid` `blue-accent` `blue-deep` `blue-ink` | 白字（`text-on-deep`）只放 `bg-blue-deep`；淺藍底上只放 `text-blue-ink` 或 `text-blue-deep` |
+| 考科色五階 | `subj-light` `subj-mid` `subj-accent` `subj-deep` `subj-ink` | 依最近的 `[data-group]`（BM／FA／MS／OP／PC），沒有時是品牌藍。**淺色底上的字用 `subj-ink`**：`subj-deep` 在 BM／FA／MS 的 `subj-light` 上只有 4.2–4.5:1 |
+| 答對／答錯／警示 | `correct`、`correct-bg`、`correct-ink`；`incorrect`、`incorrect-bg`、`incorrect-strong`、`incorrect-ink`；`warning`、`warning-bg`、`warning-ink` | 只代表這三種意思；一定搭配圖示或文字。色塊色（`correct`、`incorrect`、`warning`）不單獨當文字 |
+| 收藏星號 | `text-favorite` | |
+
+舊名（`text-strong`、`text-muted`、`bg-light`、`text-deep`、`bg-surface-hover`、`border-card-border`、`text-correct-text`、`text-on-mid`、`text-on-accent`…）還能用，B2 逐頁套用時換成新名，全部換完再刪
+
+### 字級、形狀、尺寸、動態
+
+| 用途 | 寫法 | 值 |
+|---|---|---|
+| 來源、標籤、輔助說明 | `text-meta` | 13px |
+| 按鈕、清單、表單 | `text-ui` | 15px |
+| 輸入框 | `text-base` | 16px（低於 16px iOS 會放大頁面） |
+| 題幹、詳解、知識頁內文 | `text-body` | 17px |
+| 區塊標題 | `text-title` | 20px |
+| 頁面標題、大數字 | `text-display` | 24px |
+| 首頁與章節頁大標 | `text-hero` | 30px |
+| 字重 | `font-normal` `font-medium` `font-semibold`；頁面標題 `font-bold` | |
+| 圓角 | `rounded-card`（主站 16）`rounded-btn`（主站 10）`rounded-chip`（6）`rounded-full`（按鈕、膠囊） | |
+| 陰影 | `shadow-pop` | 只給浮層；卡片不加陰影 |
+| 可點區域 | `min-h-(--tap)` `size-(--tap)` | 44px，觸控裝置 48px |
+| 選項列、清單列 | `min-h-(--option-h)` | 56px，觸控裝置 60px |
+| 內文欄寬 | `max-w-(--measure)` | 40rem |
+| 動畫時間 | `duration-(--dur-fast)` 150、`duration-(--dur)` 200、`duration-(--dur-slow)` 300；`ease-(--ease-out)`、`ease-(--ease-drawer)` | 舊名 `--dur-base`、`--dur-panel` 是別名 |
+
+間距用 Tailwind 的 4px 級距（`gap-2`、`p-4`、`space-y-6`）。卡片內距 `p-4 sm:p-6`（`<Card>` 預設），區塊之間 `space-y-6`
+
+`cn()`（`src/lib/utils.ts`）已登記自訂字級、圓角、陰影，`cn("text-meta", "text-ink")` 兩個都會留下
+
+改顏色的流程：改 `globals.css` → 開 `/dev/ui`「色彩與對比」，確認全部合格 → 更新本節表格
+
+## 三、元件（`src/components/ui/`）
+
+| 元件 | 檔案 | 用在 |
+|---|---|---|
+| `Button` `LinkButton` | primitives.tsx | `variant`：`primary`（品牌藍主要）、`subject`（科目色主要）、`soft`（科目淡色）、`gray`（次要）、`danger`（刪除、清除）、`plain`（取消、文字按鈕）；`size`：`md`（32px 膠囊，點擊範圍 44）、`lg`（首頁、空狀態）。**一個畫面只有一顆 primary 或 subject**。動作用 `Button`、跳頁用 `LinkButton`；要套在別的元素上用 `buttonClass()` |
+| `IconButton` | primitives.tsx | 只有圖示的按鈕，`label` 必填；切換型用 `pressed` |
+| `FavoriteButton` | favorites/FavoriteButton.tsx | 收藏星號，行為不變 |
+| `Badge` | primitives.tsx | 不能點的短詞：小兒、類型、草稿、來源。`tone`：neutral／blue／subject／correct／incorrect／warning／outline |
+| `Card` | primitives.tsx | 白底卡片；`outline` 放在白色容器裡時加細框線；`padding` none／sm／md |
+| `SectionTitle` | primitives.tsx | 區塊小標，右側可放動作 |
+| `ListCard` + `ListRow` | primitives.tsx | 清單。`href` 是連結、`onClick` 是按鈕、都不給是純顯示；`current` 標目前所在。`ListRow` 自己會包 `<li>` |
+| `Disclosure` | primitives.tsx | 原生 `details`＋`summary`，server 元件可用 |
+| `OptionRow` | primitives.tsx | 題目選項：`idle`／`selected`／`correct`／`incorrect`／`missed`（沒選到的正解）／`dimmed`；`multi` 複選、`locked` 作答後 |
+| `Chip` | primitives.tsx | 篩選膠囊。`href` 用網址篩選（server 頁面），`onToggle` 是按鈕 |
+| `Checkbox` `Switch` | primitives.tsx | 原生 `input`，表單送出、server action 都能用 |
+| `TextField` `SearchField` `Select` | primitives.tsx | `label` 必填（放不下用 `hideLabel`），錯誤用 `error`。`Select` 是使用者選定的原生白底選單（取代 `NativeSelect` 加外框 label 的寫法；只要一個欄位不要 label 時仍可用 `NativeSelect`） |
+| `ProgressBar` `Stat` `Spinner` | primitives.tsx | 進度；大數字；按鈕內的等待 |
+| `EmptyState` | primitives.tsx | 空白、錯誤（`tone="error"`）、尚未開放。一定給下一步（`action`） |
+| `Notice` | primitives.tsx | 頁面內提示條：blue／warning／incorrect／correct |
+| `Segmented` `Tabs` | controls.tsx | 分段控制（2–5 個互斥選項）、並列檢視。選項可給 `href` 用網址切換；左右方向鍵可移動 |
+| `Dialog` | overlays.tsx | 需要使用者決定才能繼續（交卷、清除、刪除）。主要動作放最右 |
+| `Sheet` | overlays.tsx | 面板：手機從底部、md 以上從右側。目錄、出題設定、篩選 |
+| `Menu` | overlays.tsx | ⋯ 選單；還不能用的項目給 `disabledReason` |
+| `ToastProvider` `useToast` | overlays.tsx | 短暫的結果回報，可帶「復原」。**Provider 還沒掛進 `(site)/layout`**（B2 第 1 組掛），在那之前 `useToast()` 什麼都不做 |
+| `PageHeader` | page.tsx | 每頁頂端：麵包屑、h1、說明、`meta`、右側動作。`size="hero"` 只給首頁與章節頁 |
+| `CountLabel` | page.tsx | 題數文字：`<CountLabel count={47} cross={103} />` →「主章 47 題・跨章收錄 103 題」；`set="S6"` →「相關考題 N 題」 |
+| `Skeleton` `SkeletonCard` `PageLoader` | Skeleton.tsx、PageLoader.tsx | 載入（已有） |
+| `Hint` | Hint.tsx | 名詞解釋、操作提示（已有，見 [hint-system.md](hint-system.md)） |
+
+元件分檔：`primitives.tsx`、`page.tsx` 沒有 `"use client"`，章節頁、知識頁這類 server 元件可以直接用；`controls.tsx`、`overlays.tsx` 是 client 元件
+
+`Dialog`、`Sheet` 用原生 `<dialog>.showModal()`：Esc 關閉、焦點移進去並鎖在裡面、關閉後焦點回到觸發的按鈕、背景不捲動（計數式鎖定，兩個浮層同時關也不會卡住）、點背景關閉、Esc 不會傳到知識面板
+
+內容類元件（`QuestionCard`、`ArticleRenderer`、`ScrollableTable`、`ChapterMap`）不重寫，B2 時只把內部的按鈕、標籤、框換成上表元件，`.kb-*` 類別裡的色碼與尺寸改吃 token
+
+## 四、新畫面怎麼組
+
+```tsx
+import { PageHeader, CountLabel } from "@/components/ui/page";
+import { Card, EmptyState, LinkButton, ListCard, ListRow } from "@/components/ui/primitives";
+
+export default async function MistakesPage() {
+  const list = await getMistakes();                       // 資料流程照舊
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-6">
+      <PageHeader title="錯題本" meta={<CountLabel set="P1" count={list.length} />} />
+      {list.length === 0 ? (
+        <Card padding="none">
+          <EmptyState title="還沒有錯題" action={<LinkButton href="/quiz" variant="primary">去做題</LinkButton>}>
+            答錯的題目會自動收進這裡
+          </EmptyState>
+        </Card>
+      ) : (
+        <ListCard label="錯題">
+          {list.map((q) => <ListRow key={q.id} href={`/q/${q.id}`} title={q.stem} meta={q.source} />)}
+        </ListCard>
+      )}
+    </main>
+  );
+}
+```
+
+每個畫面都要處理四種狀態：載入中（`loading.tsx` 或 `Skeleton`）、空白、錯誤（說明原因與下一步）、有內容
+
+## 五、文字
+
+- 繁體中文，標點用全形；句尾不加句號
+- 按鈕用動詞：「開始測驗」「匯出 PDF」「再試一次」。不用「確定」「OK」
+- 錯誤訊息說發生什麼事＋接下來怎麼辦：「讀不到題目。請確認網路連線，或稍後再試」。不寫「發生錯誤」
+- 題數與來源用語依 [question-sources](specs/question-sources.md) 第三節；數字旁一律有單位
+- 空狀態給下一步，不只寫「沒有資料」
+
+## 六、什麼不准做
+
+- 不寫色碼、px 字級、任意圓角；不用 Tailwind 預設色盤、預設字級（`text-sm`、`text-xs`…）、預設圓角與陰影
+- 卡片不加陰影、不卡片套卡片；陰影只有浮層（`shadow-pop`）
+- 綠、紅、橘只代表答對、答錯、警示；考科色只用來表示考科
+- 一個畫面不放兩顆主要按鈕
+- 可點的東西不小於 44×44px（外觀可以小，用 `::after` 外擴）；不用 `<div onClick>`、`<span onClick>`
+- 不用 `100vh`（用 `dvh`）；不關閉縮放；輸入框不小於 16px
+- 動畫只用在換題、面板開合、作答回饋，150–300ms，只動 transform 與 opacity（[motion-audit](motion-audit-2026-10-28.md)）
+- 不改路由、資料查詢、server action、網址參數來配合外觀
+
+## 七、`/dev/ui`
+
+本機 `pnpm dev` 後開 `http://localhost:3000/dev/ui`（正式環境回 404）
+
+- 「全部」：色彩（即時算出的對比數字與合格標記）、字級、形狀、每個元件的每種狀態
+- 「390px 並排」：同一頁放進 390px 與寬版兩個 iframe，媒體查詢照各自寬度生效
+- `?frame=1`：不含標題與目錄，給 iframe 用
+- `?style=outlined|soft|toolbar|searchable`：舊的下拉選單對照（第八節）
+
+新增元件時在 `src/components/dev/UiGallery.tsx` 加一個區塊，所有狀態都要擺出來
+
+## 八、下拉選單對照（原 ui-library.md，2026-11-02）
+
+四款都以同一組科目／梯次資料比較，選單與套用按鈕採相同控制高度；可切窄版、停用狀態及實際套用預覽選擇
+
+| 樣式 | 入口 | 設計方向 | 取捨 |
+|---|---|---|---|
+| 原生白底 | `/dev/ui?style=outlined` | 獨立白底欄位、細框線，搭配白底套用按鈕 | 開啟後使用裝置原生選單，展開樣式依系統而異 |
+| 柔和填色 | `/dev/ui?style=soft` | 灰底圓潤欄位、淡藍主要按鈕 | 邊界較輕，需要留出欄位間距 |
+| 整合工具列 | `/dev/ui?style=toolbar` | 選單與動作集中在一組連續工具列 | 窄版改為垂直排列，適合一組共同套用的條件 |
+| 可搜尋清單 | `/dev/ui?style=searchable` | 展開後可打字找選項，選取後收合 | 互動較多，手機不呼叫系統原生選取器 |
+
+- 2026-11-02 使用者選定**原生白底**，已套用搜尋頁科目與梯次；可搜尋清單暫不全站套用
+- 正式元件：`Select`（本文件第三節）；`NativeSelect` 與對照庫共用 `src/lib/ui.ts` 的 `nativeSelectClass`
+- 新增樣式：在 `src/lib/ui-library.ts` 的 `SELECT_STYLES` 加一列，在 `src/components/dev/SelectLibrary.tsx` 加外觀；使用者選定後才移進正式元件
+
+## 九、B1 驗收紀錄（2026-11-13）
+
+- token、元件、`/dev/ui`、本文件、護欄腳本完成；尚未替換任何頁面（B2 才逐頁套用）
+- 可見變化只有兩處：`text-ink-muted`（舊 `text-muted`）由 `#6E6E73` 加深為 `#6B6B70`；收藏提示泡泡改用 token（字 12→13px、陰影改 `shadow-pop`）
+- `text-body` 色名全站改為 `text-ink`（73 檔、148 處），瀏覽器量測舊頁面顏色不變
+- 浮層以 Chrome DevTools Protocol 實測：開啟時焦點進入、Tab 不離開、Esc 關閉後焦點回到按鈕、背景解鎖；Menu 上下鍵與 Esc 正常
+- `/dev/ui` 的對比表抓到的既有問題（B2 處理）：
+  1. `pillSubjectSoft` 的 `subj-deep` 字在 BM／FA／MS 淺色底上 4.15–4.46:1（新 `soft` 按鈕已改用 `subj-ink`）
+  2. 題卡選錯的 ✕ 圖示 `text-incorrect` 在 `incorrect-strong` 底上 2.87:1（新 `OptionRow` 已改用 `incorrect-ink`）
+- 與規格不同的決定：
+  1. 減少動態效果時 `--dur-*` 不歸零：沿用 [motion-audit](motion-audit-2026-10-28.md) 的決定（保留淡入淡出，只拿掉位移）
+  2. `rounded-card`／`rounded-btn` 在主站維持 Apple 值 16／10（規格表寫後醫的 12／8，但要求「畫面不應有可見變化」）
+  3. 多一個 `controls.tsx`（Segmented、Tabs 需要鍵盤處理，必須是 client 元件）；`Checkbox`、`Switch` 用原生 input 放在 primitives，server 頁面的表單也能用
+  4. 護欄基準是實測值（色碼 31、任意字級 31、預設字級 524、預設圓角 49、shadow 41、預設色盤 40、pill 字串 26、div onClick 0），規格的數字是粗估

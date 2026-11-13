@@ -27,7 +27,7 @@ export function QuestionResults({ items, isLoggedIn, query = "" }: {
             <ChevronRight size={16} aria-hidden className="mt-0.5 shrink-0 text-muted transition-transform group-open/search-question:rotate-90 motion-reduce:transition-none" />
             <span className="min-w-0 flex-1">
               <span className="mb-1 flex flex-wrap items-center gap-2 text-xs text-muted">
-                <span className="rounded bg-page px-2 py-0.5 font-medium text-body">{question.source_text}</span>
+                <span className="rounded bg-page px-2 py-0.5 font-medium text-ink">{question.source_text}</span>
                 {chapterLabel && <span>{chapterLabel}</span>}
               </span>
               <span className="block line-clamp-2 text-sm leading-relaxed text-strong group-open/search-question:line-clamp-none"><HighlightText text={question.stem} query={query} /></span>

@@ -79,7 +79,7 @@ export function QuestionEditForm({ question }: { question: Question }) {
         <button
           onClick={() => setOpen(false)}
           aria-label="取消"
-          className="rounded p-1 text-muted hover:text-body"
+          className="rounded p-1 text-muted hover:text-ink"
         >
           <X size={16} />
         </button>
@@ -88,7 +88,7 @@ export function QuestionEditForm({ question }: { question: Question }) {
       <div className="space-y-3">
         {EDITABLE_QUESTION_FIELDS.map((field) => (
           <div key={field}>
-            <label className="mb-1 block text-xs font-medium text-body">
+            <label className="mb-1 block text-xs font-medium text-ink">
               {FIELD_LABELS[field]}
               {field === "answer" && (
                 // answer 在 DB 是自由文字：可能是 'B or D'、'送分'、'A(原為C)'，
@@ -128,7 +128,7 @@ export function QuestionEditForm({ question }: { question: Question }) {
         </button>
         <button
           onClick={() => setOpen(false)}
-          className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-body"
+          className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-ink"
         >
           取消
         </button>

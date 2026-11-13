@@ -22,7 +22,7 @@ export function ContinueReading() {
       <BookOpen size={18} className="shrink-0 text-muted" />
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-muted">繼續上次</span>
-        <span className="block truncate text-sm font-medium text-body">{pos.label}</span>
+        <span className="block truncate text-sm font-medium text-ink">{pos.label}</span>
       </span>
       <ArrowRight size={16} className="shrink-0 text-muted" />
     </a>

@@ -97,7 +97,7 @@ export function CollapsibleSection({
             type="button"
             onClick={jumpToQuestions}
             title="跳到這一段的考題"
-            className="relative mt-1 shrink-0 rounded-full bg-fill px-2 py-0.5 text-xs font-medium whitespace-nowrap text-body tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
+            className="relative mt-1 shrink-0 rounded-full bg-fill px-2 py-0.5 text-xs font-medium whitespace-nowrap text-ink tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
           >
             {questionCount} 題 ↓
           </button>

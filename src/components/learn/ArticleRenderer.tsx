@@ -72,7 +72,7 @@ function Figure({ src, alt, labels }: { src: string; alt: string; labels?: strin
   return (
     <figure className="my-5">
       {parsed ? <LabeledFigure src={src} alt={alt} labels={parsed} /> : <ZoomableFigureImage src={src} alt={alt} />}
-      <figcaption className="mt-2 text-center text-sm text-body">
+      <figcaption className="mt-2 text-center text-sm text-ink">
         {alt}
         {credit && (
           <span className="mt-0.5 block text-xs text-muted">

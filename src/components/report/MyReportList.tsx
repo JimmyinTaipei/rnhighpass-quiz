@@ -18,7 +18,7 @@ export function MyReportList({ reports }: { reports: ErrorReport[] }) {
           </div>
           <p className="whitespace-pre-wrap leading-relaxed text-strong">{r.message}</p>
           {r.admin_note && (
-            <p className="mt-2 rounded-btn border-l-4 border-l-subj-accent bg-card p-2 text-xs leading-relaxed text-body">
+            <p className="mt-2 rounded-btn border-l-4 border-l-subj-accent bg-card p-2 text-xs leading-relaxed text-ink">
               站長回覆：{r.admin_note}
             </p>
           )}

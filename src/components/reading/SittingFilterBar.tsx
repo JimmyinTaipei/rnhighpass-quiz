@@ -41,7 +41,7 @@ export function SittingFilterBar({ sittings, shown, total }: { sittings: string[
         </span>
       </div>
       {shown === 0 && (
-        <p className="rounded-card bg-(--surface-inset) px-4 py-3 text-sm text-body">
+        <p className="rounded-card bg-(--surface-inset) px-4 py-3 text-sm text-ink">
           這個範圍沒有題目，換一個範圍試試。
         </p>
       )}

@@ -53,7 +53,7 @@ export function WaitingScreen({
     <div className="space-y-5">
       <header className="overflow-hidden rounded-card border border-card-border bg-card shadow-sm">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
-        <div className="grid gap-x-6 gap-y-1 px-4 py-3 text-sm text-body sm:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-1 px-4 py-3 text-sm text-ink sm:grid-cols-3">
           <p>類科：護理師</p>
           <p>姓名：{MOCK_CANDIDATE.name}</p>
           <p>應試座位：{MOCK_CANDIDATE.seat}</p>
@@ -72,7 +72,7 @@ export function WaitingScreen({
 
       <section className="rounded-card border border-card-border bg-card p-6 text-center shadow-sm">
         <h1 className="mb-4 text-xl font-bold text-strong">歡迎參加國家考試！</h1>
-        <ol className="mx-auto max-w-xl list-inside list-decimal space-y-1 text-left text-sm leading-relaxed text-body sm:text-base">
+        <ol className="mx-auto max-w-xl list-inside list-decimal space-y-1 text-left text-sm leading-relaxed text-ink sm:text-base">
           <li>考試開始前，應考人可瀏覽「試場規則」，或「靜候考試開始」。</li>
           <li>倒數結束時，系統將自動切換進入應試畫面。</li>
         </ol>
@@ -91,7 +91,7 @@ export function WaitingScreen({
         </div>
       </section>
 
-      <section className="rounded-card border border-card-border bg-card p-5 text-sm leading-relaxed text-body shadow-sm">
+      <section className="rounded-card border border-card-border bg-card p-5 text-sm leading-relaxed text-ink shadow-sm">
         <h2 className="mb-2 font-bold text-deep">試場規則</h2>
         <p>
           正式考試時可在這一頁瀏覽「試場規則」全文（考試院發布的法規）。建議考前先到考選部網站看過一次，
@@ -122,7 +122,7 @@ export function WaitingScreen({
             <button
               type="button"
               onClick={() => setReminderDismissed(true)}
-              className="mt-5 min-w-24 rounded-btn border border-card-border bg-card px-5 py-2 text-sm font-medium text-body hover:bg-page"
+              className="mt-5 min-w-24 rounded-btn border border-card-border bg-card px-5 py-2 text-sm font-medium text-ink hover:bg-page"
             >
               關閉
             </button>

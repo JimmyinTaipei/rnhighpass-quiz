@@ -82,32 +82,32 @@ export default async function SearchPage(props: PageProps<"/search">) {
   const sittingDescription = from || to ? `${from ? sittingLabel(from) : "最早"} 至 ${to ? sittingLabel(to) : "最新"}` : "";
   const activeRangeLabel = sittingDescription ? `${subject || chapter ? `${rangeLabel} 或 ` : ""}考試 ${sittingDescription}` : rangeLabel;
   const more = (target: SearchScope, count: number) => scope === "all" && count > (target === "questions" ? SEARCH_QUESTION_PREVIEW_SIZE : SEARCH_PREVIEW_SIZE) ? <Link href={change({ scope: target })} className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">查看全部 {count} 筆 →</Link> : null;
-  const unavailable = (result: PromiseSettledResult<unknown>, label: string) => result.status === "rejected" ? <p role="alert" className="my-4 rounded-btn border border-card-border bg-card p-4 text-sm text-body">{label}暫時無法載入，請<SearchRetryButton /></p> : null;
+  const unavailable = (result: PromiseSettledResult<unknown>, label: string) => result.status === "rejected" ? <p role="alert" className="my-4 rounded-btn border border-card-border bg-card p-4 text-sm text-ink">{label}暫時無法載入，請<SearchRetryButton /></p> : null;
 
   return <SearchExperience stateKey={searchHref(state)}><main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
     <Panel className="flex-1">
       <h1 className="mb-4 text-3xl font-bold text-strong">搜尋</h1>
       <SearchBox key={searchHref(state)} initialQuery={q} scope={scope} subject={subject} chapter={chapter} type={type ?? undefined} resultKind={resultKind} label={`搜尋範圍：${activeRangeLabel}`} from={from} to={to} autoFocus={!q} className="mb-4" />
       <nav aria-label="搜尋內容種類" className="mb-4 flex flex-wrap gap-1.5">
-        {SEARCH_SCOPES.map((s) => <Link key={s.key} href={change({ scope: s.key, type: undefined })} aria-current={scope === s.key ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${scope === s.key ? "border-transparent bg-deep font-medium text-on-accent" : "border-card-border bg-card text-body hover:bg-surface-hover"}`}>{s.label}</Link>)}
+        {SEARCH_SCOPES.map((s) => <Link key={s.key} href={change({ scope: s.key, type: undefined })} aria-current={scope === s.key ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${scope === s.key ? "border-transparent bg-deep font-medium text-on-accent" : "border-card-border bg-card text-ink hover:bg-surface-hover"}`}>{s.label}</Link>)}
       </nav>
       {scope !== "knowledge" && <form key={`${subject}|${chapter}|${from}|${to}`} action="/search" className="mb-4 flex flex-wrap items-end gap-2">
         <input type="hidden" name="q" value={q} />
         <input type="hidden" name="scope" value={scope} />
-        <label className="flex min-w-0 flex-col gap-0.5 text-xs text-body">科目範圍
+        <label className="flex min-w-0 flex-col gap-0.5 text-xs text-ink">科目範圍
           <NativeSelect density="compact" name="subject" defaultValue={subject}>
             <option value="">{from || to ? "未限定科目（僅依梯次）" : "所有科目"}</option>
             {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </NativeSelect>
         </label>
         {(scope === "all" || scope === "questions") && <>
-          <label className="flex flex-col gap-0.5 text-xs text-body">考試梯次：從
+          <label className="flex flex-col gap-0.5 text-xs text-ink">考試梯次：從
             <NativeSelect density="compact" name="from" defaultValue={from ?? ""}>
               <option value="">不限起點</option>
               {sittings.map((key) => <option key={key} value={key}>{sittingLabel(key)}</option>)}
             </NativeSelect>
           </label>
-          <label className="flex flex-col gap-0.5 text-xs text-body">到
+          <label className="flex flex-col gap-0.5 text-xs text-ink">到
             <NativeSelect density="compact" name="to" defaultValue={to ?? ""}>
               <option value="">不限終點</option>
               {[...sittings].reverse().map((key) => <option key={key} value={key}>{sittingLabel(key)}</option>)}
@@ -117,30 +117,30 @@ export default async function SearchPage(props: PageProps<"/search">) {
         <button type="submit" className="min-h-9 rounded-btn border border-card-border bg-card px-3 text-sm font-medium text-deep hover:bg-surface-hover">套用範圍</button>
         {(from || to) && <Link href={change({ from: undefined, to: undefined })} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">清除梯次</Link>}
         {subject && <Link href={change({ subject: "", chapter: "" })} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">取消科目限制</Link>}
-        {subject && !chapter && <details data-search-detail="chapter-range" className="w-full text-sm text-body"><summary className="cursor-pointer py-2">限定章節（選填）</summary><div className="mt-1 flex flex-wrap gap-2">{chapters.filter((c) => c.subject_id === subject).map((c) => <Link key={c.id} className="inline-flex min-h-11 items-center rounded-btn border border-card-border px-3 hover:bg-surface-hover" href={change({ chapter: String(c.id) })}>{c.chapter_no} {c.title}</Link>)}</div></details>}
+        {subject && !chapter && <details data-search-detail="chapter-range" className="w-full text-sm text-ink"><summary className="cursor-pointer py-2">限定章節（選填）</summary><div className="mt-1 flex flex-wrap gap-2">{chapters.filter((c) => c.subject_id === subject).map((c) => <Link key={c.id} className="inline-flex min-h-11 items-center rounded-btn border border-card-border px-3 hover:bg-surface-hover" href={change({ chapter: String(c.id) })}>{c.chapter_no} {c.title}</Link>)}</div></details>}
         {chapter && <Link href={change({ chapter: "" })} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">取消章節限制</Link>}
       </form>}
-      {(scope === "all" || scope === "questions") && <p className="mb-4 text-sm leading-relaxed text-body">
+      {(scope === "all" || scope === "questions") && <p className="mb-4 text-sm leading-relaxed text-ink">
         {sittingDescription && (subject || chapter) ? `考古題符合關鍵字，且符合「${rangeLabel}」或「${sittingDescription}」其中之一即列入，同一題只列一次。` : "考古題可依科目或考試梯次篩選；兩者都有設定時使用 OR（符合任一範圍）。"}
         {scope === "all" && " 梯次只篩選考古題；筆記與表格仍依科目範圍搜尋。"}
       </p>}
       {scope === "knowledge" && <div className="mb-5">
-        <p className="mb-2 text-sm font-medium text-body">顯示內容</p>
+        <p className="mb-2 text-sm font-medium text-ink">顯示內容</p>
         <nav aria-label="知識庫結果種類" className="flex flex-wrap gap-2">
-          {KNOWLEDGE_RESULT_KINDS.map((kind) => <Link key={kind.key} href={change({ resultKind: kind.key })} aria-current={resultKind === kind.key ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${resultKind === kind.key ? "border-transparent bg-deep text-on-accent" : "border-card-border bg-card text-body hover:bg-surface-hover"}`}>{kind.label}</Link>)}
+          {KNOWLEDGE_RESULT_KINDS.map((kind) => <Link key={kind.key} href={change({ resultKind: kind.key })} aria-current={resultKind === kind.key ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${resultKind === kind.key ? "border-transparent bg-deep text-on-accent" : "border-card-border bg-card text-ink hover:bg-surface-hover"}`}>{kind.label}</Link>)}
         </nav>
       </div>}
       {scope === "knowledge" && <div className="mb-5">
-        <p id="knowledge-type-label" className="mb-2 text-sm font-medium text-body">類型篩選</p>
+        <p id="knowledge-type-label" className="mb-2 text-sm font-medium text-ink">類型篩選</p>
         <nav aria-labelledby="knowledge-type-label" className="flex flex-wrap gap-2">
-        {[null, ...TYPES].map((t) => <Link key={t ?? "all"} href={change({ type: t ?? undefined })} aria-current={type === t ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${type === t ? "border-transparent bg-deep text-on-accent" : "border-card-border bg-card text-body hover:bg-surface-hover"}`}>{t ? CATEGORY_LABELS[t] : "全部類型"}</Link>)}
+        {[null, ...TYPES].map((t) => <Link key={t ?? "all"} href={change({ type: t ?? undefined })} aria-current={type === t ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${type === t ? "border-transparent bg-deep text-on-accent" : "border-card-border bg-card text-ink hover:bg-surface-hover"}`}>{t ? CATEGORY_LABELS[t] : "全部類型"}</Link>)}
         </nav>
       </div>}
       <SearchLoadingIndicator />
       {(scope === "notes" || scope === "tables") && <p className="mb-6 text-sm leading-relaxed text-muted">{subject || chapter ? "搜尋此範圍的題目與解答、章節筆記、比較表；題目依章節閱讀的歸屬計算，同一題只列一次。" : scope === "notes" ? "搜尋章節筆記的標題與條目，同一則筆記只列一次。" : "搜尋知識庫表格與比較表的名稱、表頭及內容。"} 每頁最多顯示 15 筆。</p>}
-      {!q && <p className="text-sm leading-relaxed text-body">輸入關鍵字開始搜尋。也可輸入題號，例如 {SOURCE_EXAMPLE}；只寫到科目（113-1-基醫）可查整卷。</p>}
-      {invalidRange && <p role="alert" className="my-4 text-sm text-body">指定的科目或章節不存在，或範圍資料暫時無法載入。請<Link className="text-accent underline" href={change({ subject: "", chapter: "" })}>取消範圍限制</Link>後重試。</p>}
-      {q && scope === "knowledge" && ref && <p className="mb-4 text-sm text-body">你輸入的內容像是題號。<Link href={change({ scope: "questions", type: undefined })} className="text-accent underline">改查考古題</Link></p>}
+      {!q && <p className="text-sm leading-relaxed text-ink">輸入關鍵字開始搜尋。也可輸入題號，例如 {SOURCE_EXAMPLE}；只寫到科目（113-1-基醫）可查整卷。</p>}
+      {invalidRange && <p role="alert" className="my-4 text-sm text-ink">指定的科目或章節不存在，或範圍資料暫時無法載入。請<Link className="text-accent underline" href={change({ subject: "", chapter: "" })}>取消範圍限制</Link>後重試。</p>}
+      {q && scope === "knowledge" && ref && <p className="mb-4 text-sm text-ink">你輸入的內容像是題號。<Link href={change({ scope: "questions", type: undefined })} className="text-accent underline">改查考古題</Link></p>}
       {unavailable(contextResult, "科目與章節範圍")}{unavailable(sittingsResult, "考試梯次選項")}{unavailable(knowledgeResult, "知識庫結果")}{unavailable(questionResult, "考古題結果")}{unavailable(noteResult, "章節筆記結果")}{unavailable(tableResult, "表格結果")}
       {q && !invalidRange && showKnowledge && knowledgePage.total > 0 && <section className="mb-8" aria-labelledby="knowledge-results">
         <h2 id="knowledge-results" className="mb-3 text-xl font-bold text-deep">知識庫 <span className="text-sm font-normal text-muted">{knowledgePage.total} 篇文章 · {knowledge.length} 項符合</span></h2>
@@ -162,7 +162,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
         <TextResultList items={tables.items} state={state} />
         {scope !== "all" && <SearchPagination state={state} total={tables.total} page={tables.page} />}{more("tables", tables.total)}
       </section>}
-      {q && !invalidRange && !failures && total === 0 && <div className="rounded-card border border-card-border bg-card p-5 text-sm text-body">
+      {q && !invalidRange && !failures && total === 0 && <div className="rounded-card border border-card-border bg-card p-5 text-sm text-ink">
         <p className="font-medium text-strong">目前範圍{type ? `（${CATEGORY_LABELS[type]}）` : ""}找不到「{q}」</p>
         <p className="mt-2">試試較短的關鍵字、英文或縮寫，也可以調整上方的篩選。</p>
         <div className="mt-3 flex flex-wrap gap-4">{resultKind !== "all" && <Link href={change({ resultKind: "all" })} className="inline-flex min-h-11 items-center text-accent underline">顯示全部內容種類</Link>}{type && <Link href={change({ type: undefined })} className="inline-flex min-h-11 items-center text-accent underline">清除類型篩選</Link>}<Link href={searchHref({ q, scope: "all" })} className="inline-flex min-h-11 items-center text-accent underline">改搜全站</Link></div>

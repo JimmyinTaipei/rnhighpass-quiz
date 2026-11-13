@@ -41,7 +41,7 @@ export function CitingReferenceRow({ article, showDraft = false }: { article: Ci
         <ul id={id} hidden={!open} className="mx-3 mb-2 border-l border-card-border pl-3 text-sm">
           {sections.map((p) => (
             <li key={p.key}>
-              <Link href={p.href} className="inline-block px-2 py-1 text-body hover:bg-surface-hover hover:text-deep">
+              <Link href={p.href} className="inline-block px-2 py-1 text-ink hover:bg-surface-hover hover:text-deep">
                 {p.number}{p.title}
               </Link>
               {p.embedded && <span className="ml-1 text-xs text-accent">嵌入</span>}

@@ -20,10 +20,10 @@ export function ArticleRowLabel({ article, typeLabel, note, showDraft = false }:
           {tags.map((t) => (
             <span key={t} className="shrink-0 rounded bg-sidebar px-1.5 text-xs text-muted">{t}</span>
           ))}
-          {article.subtitle && <span className="hidden min-w-0 truncate text-sm text-body md:block">{article.subtitle}</span>}
+          {article.subtitle && <span className="hidden min-w-0 truncate text-sm text-ink md:block">{article.subtitle}</span>}
         </span>
       </span>
-      {article.subtitle && <span className="block truncate text-sm text-body md:hidden">{article.subtitle}</span>}
+      {article.subtitle && <span className="block truncate text-sm text-ink md:hidden">{article.subtitle}</span>}
       {meta.length > 0 && <span className="block text-xs text-muted">{meta.join("・")}</span>}
     </span>
   );

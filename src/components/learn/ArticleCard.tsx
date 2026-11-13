@@ -29,7 +29,7 @@ export function ArticleCard({
             <span className="block text-[1.0625rem] font-semibold text-strong group-hover:text-deep group-hover:underline md:min-w-0 md:max-w-full md:truncate">
               {article.title}
             </span>
-            {article.subtitle && <span className="block min-w-0 text-sm text-body md:max-w-full md:truncate">{article.subtitle}</span>}
+            {article.subtitle && <span className="block min-w-0 text-sm text-ink md:max-w-full md:truncate">{article.subtitle}</span>}
           </span>
         </Link>
         <ExamPill count={article.examCount} />

@@ -9,7 +9,7 @@ import { getMetaSource, getSectionSource, saveKnowledgeEdit } from "@/lib/knowle
 
 const BTN = "inline-flex items-center gap-1 rounded-btn border px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50";
 const BTN_SAVE = `${BTN} border-accent bg-accent text-white hover:bg-deep`;
-const BTN_CANCEL = `${BTN} border-card-border bg-card text-body hover:bg-surface-hover`;
+const BTN_CANCEL = `${BTN} border-card-border bg-card text-ink hover:bg-surface-hover`;
 const BTN_DEV = `${BTN} border-warning/50 bg-warning/10 text-warning hover:bg-warning/20`;
 const INPUT = "w-full rounded-btn border border-card-border bg-card px-2 py-1 text-base font-normal text-strong focus:border-accent focus:outline-none";
 

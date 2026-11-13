@@ -61,7 +61,7 @@ export default async function AdminAnalyticsPage(props: PageProps<"/admin/analyt
                 key={r}
                 href={`/admin/analytics?days=${r}`}
                 className={`rounded-full border px-3 py-1 text-xs ${
-                  days === r ? "border-accent bg-light font-bold text-deep" : "border-card-border text-body"
+                  days === r ? "border-accent bg-light font-bold text-deep" : "border-card-border text-ink"
                 }`}
               >
                 近 {r} 天
@@ -116,7 +116,7 @@ export default async function AdminAnalyticsPage(props: PageProps<"/admin/analyt
           <ul className="space-y-1.5">
             {subjectRows.map((r) => (
               <li key={r.name} className="flex items-center gap-2 text-sm">
-                <span className="w-12 shrink-0 text-body">{r.name}</span>
+                <span className="w-12 shrink-0 text-ink">{r.name}</span>
                 <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-page">
                   <span className="block h-full rounded-full bg-accent" style={{ width: `${(r.answers / maxSubject) * 100}%` }} />
                 </span>

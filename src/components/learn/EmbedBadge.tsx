@@ -53,7 +53,7 @@ export function EmbedBadge({ places }: { places: KnowledgePreview[] }) {
                 <li key={p.key}>
                   <Link
                     href={p.href}
-                    className="block rounded px-2 py-1.5 text-sm text-body hover:bg-surface-hover"
+                    className="block rounded px-2 py-1.5 text-sm text-ink hover:bg-surface-hover"
                   >
                     <span className="font-medium text-deep">{p.articleTitle}</span>
                     {p.number !== null && (

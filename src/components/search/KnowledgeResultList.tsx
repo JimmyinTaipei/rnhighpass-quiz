@@ -45,7 +45,7 @@ export function KnowledgeResultList({ groups, domainName, state }: {
           </div>
           <span className="shrink-0 pt-1 text-xs tabular-nums text-muted">{group.matchCount} 項符合</span>
         </div>
-        {group.articleHit && <div className="mt-2 text-sm text-body">
+        {group.articleHit && <div className="mt-2 text-sm text-ink">
           <span className="text-xs text-muted">{group.title.toLowerCase().includes(state.q.toLowerCase()) ? "篇名符合" : "文章符合"}</span>
           <MatchSnippet snippet={group.articleHit.snippet} label={state.resultKind === "body" ? "內文" : undefined} />
         </div>}

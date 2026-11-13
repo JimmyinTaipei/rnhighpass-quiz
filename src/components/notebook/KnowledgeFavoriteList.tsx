@@ -28,7 +28,7 @@ export function KnowledgeFavoriteList({ groups }: { groups: KnowledgeFavoriteGro
             <ul className="mt-1.5 space-y-1 border-l border-card-border pl-3">
               {g.sections.map((s) => (
                 <li key={s.key} className="flex items-center gap-2 text-sm">
-                  <Link href={s.href} className="flex min-w-0 flex-1 items-start gap-1 text-body hover:text-deep hover:underline">
+                  <Link href={s.href} className="flex min-w-0 flex-1 items-start gap-1 text-ink hover:text-deep hover:underline">
                     <ChevronRight size={14} className="mt-[0.2em] shrink-0 text-muted" />
                     <span className="min-w-0">
                       {s.path.length > 0 && <span className="text-muted">{s.path.join(" › ")} › </span>}

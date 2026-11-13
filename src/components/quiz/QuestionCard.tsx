@@ -155,7 +155,7 @@ export function QuestionCard({
     if (browseMode) {
       return accepted.length === 0 || accepted.includes(key)
         ? "bg-correct-bg text-correct-text font-medium"
-        : "bg-(--surface-row) text-body";
+        : "bg-(--surface-row) text-ink";
     }
     if (!revealed) {
       return selected === key
@@ -175,7 +175,7 @@ export function QuestionCard({
     // 一律白底＋細框線(globals.css 的 .surface-white)，選項與詳解段落是卡裡的灰色列
     <div id={mode === "chapter" ? `question-${question.id}` : undefined} className="surface-white mb-4 scroll-mt-4 rounded-card p-4 sm:p-5">
       <div className="mb-3 flex items-start justify-between gap-2">
-        <span className="rounded-full bg-fill px-2.5 py-0.5 text-xs font-medium text-body">
+        <span className="rounded-full bg-fill px-2.5 py-0.5 text-xs font-medium text-ink">
           {question.source_text}
         </span>
         <div className="flex shrink-0 items-center gap-5">
@@ -297,7 +297,7 @@ export function QuestionCard({
                   <Link
                     key={c.id}
                     href={`/chapters/${c.id}`}
-                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-body transition-colors hover:bg-subj-light hover:text-subj-deep"
+                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-ink transition-colors hover:bg-subj-light hover:text-subj-deep"
                   >
                     <BookOpen size={12} className="text-subj-accent" />
                     {c.subjectName} {c.chapter_no} {c.title}
@@ -313,7 +313,7 @@ export function QuestionCard({
               {diseaseTags.map((t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-card-border px-2 py-0.5 text-xs text-body"
+                  className="rounded-full border border-card-border px-2 py-0.5 text-xs text-ink"
                 >
                   {t}
                 </span>

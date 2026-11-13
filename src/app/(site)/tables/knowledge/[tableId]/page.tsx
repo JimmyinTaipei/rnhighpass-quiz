@@ -38,7 +38,7 @@ export default async function KnowledgeTablePage({ params }: Props) {
         <h1 className="min-w-0 text-2xl font-bold text-deep">{ref.title}</h1>
         <FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite shrink-0" />
       </div>
-      <p className="mt-2 text-sm text-body">
+      <p className="mt-2 text-sm text-ink">
         來源：<Link href={sourceHref} className="text-accent hover:underline">{ref.articleTitle}</Link>
       </p>
       <div className="kb-prose">

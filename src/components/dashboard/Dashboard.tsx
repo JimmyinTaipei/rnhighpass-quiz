@@ -43,7 +43,7 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
             className={`rounded-full border px-3 py-1 text-xs ${
               data.range === r
                 ? "border-accent bg-light font-bold text-deep"
-                : "border-card-border bg-card text-body hover:bg-surface-hover"
+                : "border-card-border bg-card text-ink hover:bg-surface-hover"
             }`}
           >
             {RANGE_LABELS[r]}
@@ -123,7 +123,7 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
                   </>
                 );
                 const cls =
-                  "flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-body";
+                  "flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-ink";
                 // 只有疾病標籤有對應頁面
                 return t.type === "dz" ? (
                   <Link
@@ -172,7 +172,7 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
                     href={`/mistakes?tab=mistakes&subject=${encodeURIComponent(s.subjectId)}`}
                     className="flex items-center gap-2 text-sm hover:underline"
                   >
-                    <span className="w-12 shrink-0 text-body">{s.name}</span>
+                    <span className="w-12 shrink-0 text-ink">{s.name}</span>
                     <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-card">
                       <span
                         className="block h-full rounded-full bg-accent"

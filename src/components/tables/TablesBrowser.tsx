@@ -82,7 +82,7 @@ export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowse
                     flashTable(t.id, "smooth");
                   }}
                   title={`這張表主要放在 ${t.primaryLabel}`}
-                  className="flex items-start gap-2 rounded-card border border-dashed border-card-border bg-card p-3 text-sm text-body transition-colors hover:bg-surface-hover hover:text-subj-deep"
+                  className="flex items-start gap-2 rounded-card border border-dashed border-card-border bg-card p-3 text-sm text-ink transition-colors hover:bg-surface-hover hover:text-subj-deep"
                 >
                   <Link2 size={16} className="mt-0.5 shrink-0 text-muted" />
                   <span className="min-w-0 flex-1">

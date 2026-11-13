@@ -43,7 +43,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
           <Link
             href={`/print/tables?subject=${encodeURIComponent(subjectId)}`}
             target="_blank"
-            className="flex items-center gap-1 self-end rounded-full bg-fill px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-fill-strong"
+            className="flex items-center gap-1 self-end rounded-full bg-fill px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-fill-strong"
           >
             <FileDown size={12} />
             匯出本科比較表 PDF

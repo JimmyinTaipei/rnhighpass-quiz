@@ -61,7 +61,7 @@ export function NotebookList({
   const exportSelectedHref = `/print/questions?source=ids&ids=${encodeURIComponent(selectedIds.join(","))}`;
 
   const btn =
-    "flex items-center gap-1.5 rounded-full bg-fill px-3 py-1.5 text-xs font-medium text-body transition-colors hover:bg-fill-strong";
+    "flex items-center gap-1.5 rounded-full bg-fill px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-fill-strong";
 
   return (
     <div>
@@ -127,7 +127,7 @@ export function NotebookList({
             open={gi < 2}
             className="group rounded-card bg-(--surface-inset)"
           >
-            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold text-body">
+            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold text-ink">
               <ChevronRight
                 size={16}
                 className="shrink-0 text-muted transition-transform group-open:rotate-90"

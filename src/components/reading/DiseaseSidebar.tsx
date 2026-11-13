@@ -35,7 +35,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
 
       <a
         href={backHref}
-        className="mb-2 flex items-center gap-2 rounded px-2 py-1.5 text-sm text-body transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
+        className="mb-2 flex items-center gap-2 rounded px-2 py-1.5 text-sm text-ink transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <BookOpen size={14} className="shrink-0 text-muted" />
         <span className="min-w-0 flex-1 truncate">回科目瀏覽</span>
@@ -52,7 +52,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
                 className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
                   isCurrent
                     ? "bg-subj-light font-medium text-subj-deep"
-                    : "text-body hover:bg-surface-hover"
+                    : "text-ink hover:bg-surface-hover"
                 }`}
               >
                 <span className="min-w-0 flex-1 truncate">{t.tag}</span>

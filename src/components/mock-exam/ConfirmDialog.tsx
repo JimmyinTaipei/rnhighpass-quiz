@@ -46,7 +46,7 @@ export function ConfirmDialog({
             <h2 id="mock-confirm-title" className="mb-3 text-lg font-bold text-deep">
               {title}
             </h2>
-            <div className="mb-6 text-sm leading-relaxed text-body">{message}</div>
+            <div className="mb-6 text-sm leading-relaxed text-ink">{message}</div>
             <div className="flex justify-center gap-3">
               <button
                 type="button"
@@ -58,7 +58,7 @@ export function ConfirmDialog({
               <button
                 type="button"
                 onClick={onCancel}
-                className="min-w-24 rounded-btn border border-card-border bg-card px-5 py-2 text-sm font-medium text-body hover:bg-page"
+                className="min-w-24 rounded-btn border border-card-border bg-card px-5 py-2 text-sm font-medium text-ink hover:bg-page"
               >
                 {cancelLabel}
               </button>

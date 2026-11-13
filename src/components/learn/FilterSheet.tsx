@@ -18,7 +18,7 @@ export function FilterSheet({ label, options }: { label: string; options: Filter
   const router = useRouter();
   const current = options.find((o) => o.active) ?? options[0];
   return (
-    <label className="relative inline-flex items-center gap-1 rounded-full border border-card-border bg-card px-3 py-1 text-body focus-within:ring-2 focus-within:ring-accent/40 md:hidden">
+    <label className="relative inline-flex items-center gap-1 rounded-full border border-card-border bg-card px-3 py-1 text-ink focus-within:ring-2 focus-within:ring-accent/40 md:hidden">
       {label}：<span className="font-medium text-deep">{current?.label}</span>
       <ChevronDown size={15} className="text-muted" />
       {/* 透明的原生 select 蓋在整顆按鈕上，點哪裡都會打開系統選單；字級 16px 避免 iOS 放大頁面 */}

@@ -269,11 +269,11 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
           </button>
         ) : (
           <>
-            <p className="text-sm text-body">依你考前的選擇，本節不顯示成績。</p>
+            <p className="text-sm text-ink">依你考前的選擇，本節不顯示成績。</p>
             <button
               type="button"
               onClick={() => setPhase("result")}
-              className="rounded-btn border border-card-border bg-card px-5 py-2 text-sm text-body hover:bg-page"
+              className="rounded-btn border border-card-border bg-card px-5 py-2 text-sm text-ink hover:bg-page"
             >
               仍要查看成績
               <span className="block text-xs text-warning">
@@ -352,7 +352,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
       <header className="overflow-hidden rounded-card border border-card-border bg-card shadow-sm">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
         <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
-          <div className="space-y-2 text-sm text-body">
+          <div className="space-y-2 text-sm text-ink">
             <p className="flex flex-wrap gap-x-8 gap-y-1">
               <span>姓名：{MOCK_CANDIDATE.name}</span>
               <span>應試座位：{MOCK_CANDIDATE.seat}</span>
@@ -407,7 +407,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
             <button
               type="button"
               onClick={() => setDialog("early")}
-              className="flex items-center gap-1 rounded-full border border-dashed border-warning px-2.5 py-0.5 text-xs text-body hover:bg-warning/10"
+              className="flex items-center gap-1 rounded-full border border-dashed border-warning px-2.5 py-0.5 text-xs text-ink hover:bg-warning/10"
             >
               <Flag size={12} className="text-warning" />
               提前交卷
@@ -447,7 +447,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
           {/* 工具列 */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             {navButtons}
-            <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-body">
+            <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink">
               <legend className="sr-only">輔助作答註記</legend>
               <span className="text-strong">輔助作答註記</span>
               {MARK_OPTIONS.map((m) => (
@@ -492,7 +492,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
             </label>
           </div>
 
-          <p className="text-sm text-body">
+          <p className="text-sm text-ink">
             本科目測驗試題為單一選擇題，請就各選項中選出一個正確或最適當的答案，複選作答者，該題不予計分！
           </p>
 
@@ -574,7 +574,7 @@ function ToolButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex items-center gap-1 rounded-btn border border-card-border bg-card px-3 py-1.5 text-sm font-medium text-body shadow-sm transition-colors hover:border-accent hover:text-deep disabled:cursor-not-allowed disabled:opacity-40"
+      className="flex items-center gap-1 rounded-btn border border-card-border bg-card px-3 py-1.5 text-sm font-medium text-ink shadow-sm transition-colors hover:border-accent hover:text-deep disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>
@@ -633,7 +633,7 @@ function ConfirmScreen({
         </dl>
 
         {/* 考選部模擬系統的操作說明(文字稍作改寫，意思不變) */}
-        <ol className="mt-6 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-body">
+        <ol className="mt-6 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink">
           <li>
             應試作答時，每位應考人電腦螢幕畫面顯示的題號、選項順序均不相同（即 (A)、(B)、(C)、(D)
             四個選項次序不同）。<span className="text-muted">（選項順序已打亂，與題本不同）</span>
@@ -650,7 +650,7 @@ function ConfirmScreen({
         </NoteBox>
 
         {saved && (
-          <div className="mt-6 rounded-btn border border-accent bg-light/60 p-4 text-sm text-body">
+          <div className="mt-6 rounded-btn border border-accent bg-light/60 p-4 text-sm text-ink">
             你有一份還沒交卷的作答（已作答 {savedAnswered} / {count} 題，剩餘{" "}
             {formatClock(remainingMs(saved, now))}）。
           </div>
@@ -671,7 +671,7 @@ function ConfirmScreen({
             onClick={onStart}
             className={
               saved
-                ? "min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-sm font-medium text-body hover:bg-page"
+                ? "min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-sm font-medium text-ink hover:bg-page"
                 : "min-w-28 rounded-btn bg-deep px-6 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
             }
           >
@@ -679,7 +679,7 @@ function ConfirmScreen({
           </button>
           <Link
             href="/mock-exam/select"
-            className="min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-center text-sm font-medium text-body hover:bg-page"
+            className="min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-center text-sm font-medium text-ink hover:bg-page"
           >
             取消
           </Link>

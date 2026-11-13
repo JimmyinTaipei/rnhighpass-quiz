@@ -46,7 +46,7 @@ export function ReportForm({
 
   if (loggedIn === false) {
     return (
-      <div className="text-sm text-body">
+      <div className="text-sm text-ink">
         <p className="mb-3">登入後就能直接在網站上回報，並追蹤處理進度。</p>
         <a
           href={GOOGLE_FORM_URL}
@@ -63,7 +63,7 @@ export function ReportForm({
 
   if (result?.ok) {
     return (
-      <div className="text-sm text-body">
+      <div className="text-sm text-ink">
         <p className="mb-3 font-medium text-correct-text">{result.text}</p>
         {onDone && (
           <button
@@ -107,7 +107,7 @@ export function ReportForm({
         <p className="mb-3 rounded-btn bg-page px-3 py-2 text-xs text-muted">回報對象：{targetLabel}</p>
       )}
       <fieldset className="mb-3">
-        <legend className="mb-1.5 text-xs font-medium text-body">類型</legend>
+        <legend className="mb-1.5 text-xs font-medium text-ink">類型</legend>
         <div className="flex flex-wrap gap-1.5">
           {(categories ?? (Object.keys(REPORT_CATEGORIES) as ReportCategory[])).map((key) => (
             <button
@@ -118,7 +118,7 @@ export function ReportForm({
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 category === key
                   ? "border-subj-accent bg-subj-light font-medium text-subj-deep"
-                  : "border-card-border bg-card text-body hover:bg-surface-hover"
+                  : "border-card-border bg-card text-ink hover:bg-surface-hover"
               }`}
             >
               {REPORT_CATEGORIES[key]}
@@ -126,7 +126,7 @@ export function ReportForm({
           ))}
         </div>
       </fieldset>
-      <label className="mb-1 block text-xs font-medium text-body" htmlFor="report-message">
+      <label className="mb-1 block text-xs font-medium text-ink" htmlFor="report-message">
         說明
       </label>
       <textarea

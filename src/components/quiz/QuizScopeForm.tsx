@@ -71,13 +71,13 @@ export function QuizScopeForm({
           <h2 className="text-lg font-bold text-subj-deep">選擇章節</h2>
           <button
             onClick={() => setSelected(new Set(chapters.map((c) => c.id)))}
-            className="rounded-full bg-fill px-3 py-1 text-xs font-medium text-body transition-colors hover:bg-fill-strong"
+            className="rounded-full bg-fill px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-fill-strong"
           >
             整科全選
           </button>
           <button
             onClick={() => setSelected(new Set())}
-            className="rounded-full bg-fill px-3 py-1 text-xs font-medium text-body transition-colors hover:bg-fill-strong"
+            className="rounded-full bg-fill px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-fill-strong"
           >
             全不選
           </button>
