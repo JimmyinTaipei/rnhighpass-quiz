@@ -6,10 +6,14 @@
 
 | 檔案 | 做什麼 |
 |---|---|
+| [launch-plan.md](launch-plan.md) | **發布前總規劃**（目標 2026-12 底）：功能定位、工作包與時程、成本護欄、新功能建議、需要你決定的 8 題 |
+| [specs/](specs/) | **各工作包規格**（交給實作的模型）：[題目來源與數字口徑](specs/question-sources.md)、[UI system](specs/ui-system.md)、[考點筆記整合](specs/chapter-notes-merge.md)、[表格合併步驟](specs/table-merge.md)、[國考／期中期末模式](specs/study-modes.md) |
+| [test-walkthrough.md](test-walkthrough.md) | **實測流程**：你親自走的步驟——每個工作包做完的檢查、發布前完整劇本、每次部署後 5 分鐘檢查 |
+| [supabase-budget.md](supabase-budget.md) | **Supabase 額度與功能分級**：哪些功能不影響、輕微、會超過（畫線、加註）；超過時的三條路與監控門檻 |
 | [review-checklist.md](review-checklist.md) | **需確認總表**：圖片待審、待核對、國考與現行不同，勾選或在行尾留意見 |
-| [feature-backlog.md](feature-backlog.md) | **功能列表**：「功能備忘錄」放你的想法，討論後才移到下面的表格 |
+| [feature-backlog.md](feature-backlog.md) | **功能列表**：發布前／發布後／先不做／已完成；新想法寫在最下面的「備忘錄」，討論後才排進表格 |
 | [search-audit.md](search-audit.md) | **搜尋盤查**：所有入口、實際搜尋欄位、範圍與操作一致性方案及待決事項 |
-| [ui-library.md](ui-library.md) | **UI 對照庫**：本機可操作的下拉選單樣式、取捨與後續新增方式 |
+| [ui-system.md](ui-system.md) | **UI 規範**：token、元件、`/dev/ui` 展示頁、護欄腳本 `pnpm check:ui`；做新畫面前先讀（舊的 ui-library.md 已併入） |
 | [guideline-watchlist.md](guideline-watchlist.md) | **指引追蹤清單**：每年或 2–3 年改版的指引、頁面目前版本、下次要查什麼(AI 定期檢查用) |
 
 ## Claude 工作用(你不用看)
