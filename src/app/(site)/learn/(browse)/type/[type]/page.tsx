@@ -111,7 +111,7 @@ export default async function LearnTypePage(props: PageProps<"/learn/type/[type]
         <ChevronRight size={14} />
         <span>速查</span>
       </nav>
-      <h1 className="mb-1 text-3xl font-bold text-strong">{t.label}</h1>
+      <h1 className="mb-1 text-display font-bold text-strong">{t.label}</h1>
       {articles.length > 0 && <p className="mb-6 text-sm text-muted">{articles.length} 篇</p>}
 
       {articles.length === 0 ? (

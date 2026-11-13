@@ -33,7 +33,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8">
       <Panel className="flex-1">
-        <h1 className="max-md:sr-only mb-2 text-3xl font-bold text-strong">比較表</h1>
+        <h1 className="max-md:sr-only mb-2 text-display font-bold text-strong">比較表</h1>
         <p className="mb-6 text-sm text-muted">
           共 {tables.length} 張，依「最常出題的章節」歸類；其他相關章節會以
           <span className="mx-1 rounded border border-dashed border-card-border px-1">連結卡</span>

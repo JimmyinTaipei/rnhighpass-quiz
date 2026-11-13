@@ -33,7 +33,7 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
         aria-current={active ? "page" : undefined}
         className={`flex items-center gap-1.5 rounded-btn border px-2.5 py-1.5 text-sm transition-colors ${
           active
-            ? "border-subj-accent bg-subj-light font-bold text-subj-deep"
+            ? "border-subj-accent bg-subj-light font-bold text-subj-ink"
             : count === 0
               ? "border-card-border bg-card text-muted opacity-60 hover:opacity-100"
               : "border-card-border bg-card text-ink hover:bg-surface-hover"

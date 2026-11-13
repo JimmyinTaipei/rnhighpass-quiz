@@ -40,7 +40,7 @@ export default async function AdminReportsPage(props: PageProps<"/admin/reports"
               href={`/admin/reports?status=${f.key}`}
               className={`rounded-full border px-3 py-1 text-xs ${
                 (status ?? "all") === f.key
-                  ? "border-subj-accent bg-subj-light font-medium text-subj-deep"
+                  ? "border-subj-accent bg-subj-light font-medium text-subj-ink"
                   : "border-card-border text-ink"
               }`}
             >

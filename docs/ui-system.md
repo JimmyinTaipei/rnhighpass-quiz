@@ -48,7 +48,7 @@
 | 題幹、詳解、知識頁內文 | `text-body` | 17px |
 | 區塊標題 | `text-title` | 20px |
 | 頁面標題、大數字 | `text-display` | 24px |
-| 首頁與章節頁大標 | `text-hero` | 30px |
+| 首頁、章節頁、疾病題目頁、知識頁大標 | `text-hero` | 30px |
 | 字重 | `font-normal` `font-medium` `font-semibold`；頁面標題 `font-bold` | |
 | 圓角 | `rounded-card`（主站 16）`rounded-btn`（主站 10）`rounded-chip`（6）`rounded-full`（按鈕、膠囊） | |
 | 陰影 | `shadow-pop` | 只給浮層；卡片不加陰影 |
@@ -183,23 +183,23 @@ export default async function MistakesPage() {
   2. 題卡選錯的 ✕ 圖示 `text-incorrect` 在 `incorrect-strong` 底上 2.87:1（新 `OptionRow` 已改用 `incorrect-ink`）
 - 與規格不同的決定：
   1. 減少動態效果時 `--dur-*` 不歸零：沿用 [motion-audit](motion-audit-2026-10-28.md) 的決定（保留淡入淡出，只拿掉位移）
-  2. `rounded-card`／`rounded-btn` 在主站維持 Apple 值 16／10（規格表寫後醫的 12／8，但要求「畫面不應有可見變化」）
+  2. `rounded-card`／`rounded-btn` 在主站維持 Apple 值 16／10（規格表寫後醫的 12／8，但要求「畫面不應有可見變化」）；2026-11-13 採用 P1 後改成 12／8
   3. 多一個 `controls.tsx`（Segmented、Tabs 需要鍵盤處理，必須是 client 元件）；`Checkbox`、`Switch` 用原生 input 放在 primitives，server 頁面的表單也能用
   4. 護欄基準是實測值（色碼 31、任意字級 31、預設字級 524、預設圓角 49、shadow 41、預設色盤 40、pill 字串 26、div onClick 0），規格的數字是粗估
 
-## 十、待決定的建議（未套用，2026-11-13）
+## 十、建議修改與決定（2026-11-13 全部採用）
 
-都還沒改到正式頁面。`/dev/ui` 最上面「待決定的建議」區有每一項的「現在／建議」並排。使用者看完回覆要套哪幾項，B2 逐頁套用時一起換；決定後在這裡標 ✅ 或 ✗
+使用者在比對頁（claude.ai artifact，現在／建議並排）逐項選擇：P1–P7 全部採用，第 1 組已套用的可見變化（側欄字級、手機登入鈕、404 頁、DEV 色帶、輔助文字色）全部保留。`/dev/ui` 的比對區已移除
 
 | # | 建議 | 理由 | 影響範圍 | 決定 |
 |---|---|---|---|---|
-| P1 | 圓角收小：卡片 16→12、按鈕與選項列 10→8 | 規格與後醫用 12／8；比較方正、資訊密度感高。按鈕仍是膠囊 | 全站，只改 `globals.css` 兩個值 | 待定 |
-| P2 | 題幹 16→17px、詳解 15→17px（選項維持 15） | 規格的 `text-body` 給題幹、詳解、知識頁內文；同時處理 UI 體檢 M4 | 題卡、知識頁內文（B2 第 4、6 組） | 待定 |
-| P3 | 側欄目前所在：深藍底白字 → 淺藍底深藍字 | 深藍實心塊會和頁面裡的主要按鈕搶注意力；後醫與 iPadOS 側欄做法 | 側欄（B2 第 1 組，改一行） | 待定 |
-| P4 | 淡色科目按鈕的字由 `subj-deep` 改 `subj-ink` | 對比修正：基醫、基護、內外只有 4.15–4.46:1 | 所有 `pillSubjectSoft`（換成 `Button variant="soft"` 時自動套用） | 待定（建議要） |
-| P5 | 選錯的 ✕ 圖示由 `incorrect` 改 `incorrect-ink` | 對比修正：2.87:1 低於圖示的 3:1 | 題卡（B2 第 4 組，換成 `OptionRow` 時自動套用） | 待定（建議要） |
-| P6 | 頁面大標 30px 只留首頁與章節頁，其他頁 24px | 知識庫、系統、類型、比較表頁的標題和首頁同級 | 約 8 頁的 h1（換成 `PageHeader` 時） | 待定 |
-| P7 | 白色面板（`Panel`）拿掉極淡陰影 | 規格：卡片不加陰影，只有浮層有 | 知識頁、出題頁的白色面板 | 待定 |
+| P1 | 圓角收小：卡片 16→12、按鈕與選項列 10→8 | 規格與後醫用 12／8；比較方正、資訊密度感高。按鈕仍是膠囊 | 全站，只改 `globals.css` 兩個值 | ✅ `[data-ui="apple"]` 的兩個值改 12／8 |
+| P2 | 題幹 16→17px、詳解 15→17px（選項維持 15） | 規格的 `text-body` 給題幹、詳解、知識頁內文；同時處理 UI 體檢 M4 | 題卡、知識頁內文（B2 第 4、6 組） | ✅ 題卡題幹、詳解改 `text-body`；知識頁內文留到第 6 組 |
+| P3 | 側欄目前所在：深藍底白字 → 淺藍底深藍字 | 深藍實心塊會和頁面裡的主要按鈕搶注意力；後醫與 iPadOS 側欄做法 | 側欄（B2 第 1 組，改一行） | ✅ `bg-blue-light text-blue-ink` |
+| P4 | 淡色科目按鈕的字由 `subj-deep` 改 `subj-ink` | 對比修正：基醫、基護、內外只有 4.15–4.46:1 | 所有 `pillSubjectSoft`（換成 `Button variant="soft"` 時自動套用） | ✅ `pillSubjectSoft` 與 9 處淺科目底的選中、標籤字一起改 |
+| P5 | 選錯的 ✕ 圖示由 `incorrect` 改 `incorrect-ink` | 對比修正：2.87:1 低於圖示的 3:1 | 題卡（B2 第 4 組，換成 `OptionRow` 時自動套用） | ✅ 題卡 `XCircle` 改 `text-incorrect-ink` |
+| P6 | 頁面大標 30px 只留首頁與章節頁，其他頁 24px | 知識庫、系統、類型、比較表頁的標題和首頁同級 | 約 8 頁的 h1（換成 `PageHeader` 時） | ✅ 30px 保留首頁、章節頁、疾病題目頁、知識頁（`text-hero`），其餘 20 處 h1 改 `text-display` |
+| P7 | 白色面板（`Panel`）拿掉極淡陰影 | 規格：卡片不加陰影，只有浮層有 | 知識頁、出題頁的白色面板 | ✅ `Panel`、`ReadingFrame`、`ArticleView`、`ArticleCard`；可點的連結卡（科目、章節、比較表）保留 hover 浮起陰影 |
 
 ## 十一、B2 套用紀錄
 

@@ -86,7 +86,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
 
   return <SearchExperience stateKey={searchHref(state)}><main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
     <Panel className="flex-1">
-      <h1 className="mb-4 text-3xl font-bold text-strong">搜尋</h1>
+      <h1 className="mb-4 text-display font-bold text-strong">搜尋</h1>
       <SearchBox key={searchHref(state)} initialQuery={q} scope={scope} subject={subject} chapter={chapter} type={type ?? undefined} resultKind={resultKind} label={`搜尋範圍：${activeRangeLabel}`} from={from} to={to} autoFocus={!q} className="mb-4" />
       <nav aria-label="搜尋內容種類" className="mb-4 flex flex-wrap gap-1.5">
         {SEARCH_SCOPES.map((s) => <Link key={s.key} href={change({ scope: s.key, type: undefined })} aria-current={scope === s.key ? "page" : undefined} className={`inline-flex items-center rounded-full border px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-accent ${scope === s.key ? "border-transparent bg-deep font-medium text-on-accent" : "border-card-border bg-card text-ink hover:bg-surface-hover"}`}>{s.label}</Link>)}

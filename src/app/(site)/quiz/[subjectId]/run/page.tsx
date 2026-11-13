@@ -85,7 +85,7 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
     >
       {questions.length === 0 ? (
         <div>
-          <h1 className="mb-2 text-3xl font-bold text-subj-deep">沒有符合條件的題目</h1>
+          <h1 className="mb-2 text-display font-bold text-subj-deep">沒有符合條件的題目</h1>
           <p className="mb-4 text-sm text-muted">
             {pool === "new"
               ? "這個範圍的題目你都做過了。"

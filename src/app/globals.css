@@ -506,8 +506,8 @@ nav[aria-label="麵包屑"] a {
   --color-strong: #1C1C1E;
   --color-ink: #3A3A3C;
   --color-muted: #6B6B70; /* 白底 5.3:1、頁面灰 #F2F2F7 上 4.8:1(UI system 統一取後醫值；原本 #6E6E73 在頁面灰上只剩 4.6:1) */
-  --radius-card: 16px;
-  --radius-btn: 10px;
+  --radius-card: 12px; /* P1(2026-11-13)：16/10 收成規格的 12/8 */
+  --radius-btn: 8px;
 
   /* 「內嵌表面」：卡片裡的卡片要跟外層反差。預設外層是灰色頁面，
      所以內嵌卡是白底、卡裡的列(選項、詳解段落)是半透明灰。 */

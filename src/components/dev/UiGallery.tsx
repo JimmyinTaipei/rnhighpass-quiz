@@ -50,7 +50,6 @@ const SUBJECT_GROUPS_DEMO = [
 const SUBJ_SWATCH = ["bg-subj-light", "bg-subj-mid", "bg-subj-accent", "bg-subj-deep", "bg-subj-ink"];
 
 const SECTIONS = [
-  ["proposals", "待決定的建議"],
   ["colors", "色彩與對比"],
   ["type", "字級"],
   ["shape", "形狀與尺寸"],
@@ -147,7 +146,6 @@ function Demo({ label, children, className }: { label: string; children: ReactNo
 function AllSections() {
   return (
     <>
-      <ProposalsSection />
       <ColorsSection />
       <TypeSection />
       <ShapeSection />
@@ -162,145 +160,6 @@ function AllSections() {
       <OverlaysSection />
       <PageSection />
     </>
-  );
-}
-
-// ---------- 待決定的建議(docs/ui-system.md 第十節) ----------
-
-/** 左「現在」右「建議」。建議版用 style 暫時覆寫 token，不影響正式頁面 */
-function Compare({ n, title, why, now, next }: { n: number; title: string; why: ReactNode; now: ReactNode; next: ReactNode }) {
-  return (
-    <Card padding="sm">
-      <div className="mb-3 flex items-baseline gap-2">
-        <Badge tone="blue">P{n}</Badge>
-        <h3 className="text-ui font-semibold text-ink-strong">{title}</h3>
-      </div>
-      <p className="mb-4 max-w-(--measure) text-meta text-ink-muted">{why}</p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="min-w-0">
-          <div className="mb-2 text-meta font-medium text-ink-muted">現在</div>
-          {now}
-        </div>
-        <div className="min-w-0">
-          <div className="mb-2 text-meta font-medium text-blue-deep">建議</div>
-          {next}
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-function SampleQuestion({ stem = "text-ink-strong font-medium text-[1rem]", option = "text-[0.9375rem]" }: { stem?: string; option?: string }) {
-  return (
-    <div className="surface-white space-y-1.5 rounded-card p-4">
-      <p className={`mb-3 leading-relaxed ${stem}`}>病人服用 ACE 抑制劑後出現乾咳，最可能的原因是？</p>
-      {["緩激肽(bradykinin)累積", "血鉀過低", "支氣管痙攣"].map((t, i) => (
-        <div key={t} className={`flex items-center gap-3 rounded-btn bg-row px-3.5 py-3 text-ink-strong ${option}`}>
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fill text-meta font-semibold">{"ABC"[i]}</span>
-          {t}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function SampleSidebar({ active }: { active: string }) {
-  return (
-    <div className="w-56 space-y-0.5 rounded-card bg-sidebar p-2">
-      {["首頁", "科目", "知識庫"].map((t) => (
-        <div key={t} className={`flex items-center gap-3 rounded-btn px-3 py-2 text-ui ${t === "科目" ? active : "text-ink"}`}>
-          <BookOpen size={19} aria-hidden />
-          {t}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ProposalsSection() {
-  const small = { "--radius-card": "12px", "--radius-btn": "8px" } as React.CSSProperties;
-  return (
-    <Section id="proposals" title="待決定的建議" note="都還沒套用到正式頁面。看完告訴我要套哪幾項(例如「P1、P3 要，P2 不要」)，B2 逐頁套用時一起換">
-      <div className="space-y-4">
-        <Compare
-          n={1}
-          title="圓角收小：卡片 16→12、按鈕與選項列 10→8"
-          why="規格與後醫用 12／8；現在主站是 Apple 風格的 16／10。收小後卡片比較方正、資訊密度感較高；按鈕仍是膠囊不受影響"
-          now={<SampleQuestion />}
-          next={
-            <div style={small}>
-              <SampleQuestion />
-            </div>
-          }
-        />
-        <Compare
-          n={2}
-          title="題幹與選項字級：16／15 → 17／15，詳解 15 → 17"
-          why="規格的 text-body(17px)給題幹、詳解、知識頁內文，同時處理 UI 體檢 M4(詳解偏小)。手機上一行少 1–2 字"
-          now={<SampleQuestion />}
-          next={<SampleQuestion stem="text-ink-strong font-medium text-body" option="text-ui" />}
-        />
-        <Compare
-          n={3}
-          title="側欄目前所在：深藍底白字 → 淺藍底深藍字"
-          why="深藍實心塊是整個畫面最重的顏色，會和頁面裡的主要按鈕搶注意力；淺藍底是後醫與 iPadOS 側欄的做法"
-          now={<SampleSidebar active="bg-blue-deep font-semibold text-on-deep" />}
-          next={<SampleSidebar active="bg-blue-light font-semibold text-blue-ink" />}
-        />
-        <Compare
-          n={4}
-          title="淡色科目按鈕的字加深(對比修正)"
-          why="現在 subj-deep 字在基醫、基護、內外的淺色底上只有 4.15–4.46:1，低於 4.5。改用 subj-ink 後 8:1 以上；顏色看起來會深一些"
-          now={
-            <div className="flex flex-wrap gap-2">
-              {["BM", "FA", "MS"].map((g) => (
-                <span key={g} data-group={g} className="rounded-full bg-subj-light px-3.5 py-1.5 text-meta font-medium text-subj-deep">
-                  看考點地圖
-                </span>
-              ))}
-            </div>
-          }
-          next={
-            <div className="flex flex-wrap gap-2">
-              {["BM", "FA", "MS"].map((g) => (
-                <span key={g} data-group={g}>
-                  <Button variant="soft">看考點地圖</Button>
-                </span>
-              ))}
-            </div>
-          }
-        />
-        <Compare
-          n={5}
-          title="選錯的 ✕ 圖示加深(對比修正)"
-          why="紅色 ✕ 在自己選錯的粉紅底上只有 2.87:1，低於圖示需要的 3:1"
-          now={
-            <div className="flex items-center justify-between rounded-btn bg-incorrect-strong px-3.5 py-3 text-ui font-medium text-incorrect-ink">
-              血鉀過低 <span className="text-incorrect">✕</span>
-            </div>
-          }
-          next={
-            <OptionRow letter="B" state="incorrect" locked>
-              血鉀過低
-            </OptionRow>
-          }
-        />
-        <Compare
-          n={6}
-          title="頁面大標：30px 只留給首頁與章節頁，其他頁 24px"
-          why="知識庫、系統、類型、比較表頁的標題現在都是 30px，和首頁同級。規格把 30px(text-hero)只給首頁與章節頁，其他頁用 24px(text-display)，層級比較清楚"
-          now={<div className="text-3xl font-bold text-ink-strong">心臟血管</div>}
-          next={<div className="text-display font-bold text-ink-strong">心臟血管</div>}
-        />
-        <Compare
-          n={7}
-          title="白色面板拿掉陰影"
-          why="Panel(知識頁、出題頁的白色面板)現在有一層極淡的陰影；規格是「卡片不加陰影，只有浮層有」。在灰色頁面上靠白底就分得開"
-          now={<div className="rounded-card bg-card p-6 text-ui text-ink shadow-[0_1px_2px_rgba(0,0,0,0.04)]">白色面板</div>}
-          next={<div className="rounded-card bg-card p-6 text-ui text-ink">白色面板</div>}
-        />
-      </div>
-    </Section>
   );
 }
 

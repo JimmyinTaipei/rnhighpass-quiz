@@ -50,7 +50,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
         / {table.scope === "shared" ? "跨科共用" : (ownSubject?.name ?? table.subject_id)}
       </p>
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-3xl font-bold text-subj-deep">{table.title}</h1>
+        <h1 className="text-display font-bold text-subj-deep">{table.title}</h1>
         <div className="flex items-center gap-5">
           <Link
             href={`/print/tables/${encodeURIComponent(table.id)}`}
@@ -88,7 +88,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
                     {chapter!.chapter_no} {chapter!.title}
                   </span>
                 </span>
-                <span className="shrink-0 rounded-full bg-subj-light px-2 py-0.5 text-xs font-medium text-subj-deep">
+                <span className="shrink-0 rounded-full bg-subj-light px-2 py-0.5 text-xs font-medium text-subj-ink">
                   {count} 題
                 </span>
               </Link>

@@ -200,7 +200,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
     <article
       className={
         // 手機與桌機皆使用白色閱讀底；手機不額外增加卡片 padding
-        isPanel ? "px-4 pb-8 sm:px-6" : "on-white bg-card md:rounded-card md:p-8 md:shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+        isPanel ? "px-4 pb-8 sm:px-6" : "on-white bg-card md:rounded-card md:p-8"
       }
     >
       <nav aria-label="麵包屑" className="mb-2 flex flex-wrap items-center gap-1 text-sm text-muted">
@@ -236,7 +236,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
       <header className="mb-6">
         {/* 全站同一規則：標題右邊依序是回報(旗子)、收藏(星號)，同題目卡 */}
         <div className="flex items-start justify-between gap-3">
-          <h1 className={`${isPanel ? "text-2xl" : "text-3xl"} min-w-0 font-bold text-deep`}>{article.title}</h1>
+          <h1 className={`${isPanel ? "text-display" : "text-hero"} min-w-0 font-bold text-deep`}>{article.title}</h1>
           <div className={`flex shrink-0 items-center gap-5 ${isPanel ? "pt-1" : "pt-2"}`}>
             <ReportButton
               title="建議改進"

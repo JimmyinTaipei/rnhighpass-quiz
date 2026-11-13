@@ -170,7 +170,7 @@ export function ReadingSidebar({
                   <div
                     className={`flex items-center rounded text-sm transition-colors duration-150 motion-reduce:transition-none ${
                       isCurrent
-                        ? "bg-subj-light font-medium text-subj-deep"
+                        ? "bg-subj-light font-medium text-subj-ink"
                         : "text-ink hover:bg-surface-hover"
                     }`}
                   >

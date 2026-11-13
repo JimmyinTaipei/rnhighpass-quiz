@@ -66,7 +66,7 @@ export default async function MePage() {
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
-      <h1 className="mb-5 hidden text-3xl font-bold text-strong md:block">我的</h1>
+      <h1 className="mb-5 hidden text-display font-bold text-strong md:block">我的</h1>
 
       <section className="mb-6 flex items-center gap-4 rounded-2xl bg-card p-4 shadow-sm">
         <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-light text-deep">

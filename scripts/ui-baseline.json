@@ -2,10 +2,10 @@
   "updated": "2026-11-13",
   "counts": {
     "hex": 31,
-    "arbitraryText": 28,
-    "defaultText": 489,
+    "arbitraryText": 25,
+    "defaultText": 463,
     "defaultRadius": 43,
-    "shadow": 37,
+    "shadow": 33,
     "palette": 37,
     "pill": 24,
     "clickDiv": 0

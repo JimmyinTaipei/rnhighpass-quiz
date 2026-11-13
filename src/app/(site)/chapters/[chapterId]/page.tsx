@@ -97,7 +97,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           {chapter.chapter_no}
         </Link>
       </p>
-      <h1 className="mb-4 flex items-center gap-2 text-3xl font-bold text-subj-deep">
+      <h1 className="mb-4 flex items-center gap-2 text-hero font-bold text-subj-deep">
         <BookOpen className="text-subj-accent" />
         {chapter.chapter_no} {chapter.title}
       </h1>

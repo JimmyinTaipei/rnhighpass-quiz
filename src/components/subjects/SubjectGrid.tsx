@@ -48,7 +48,7 @@ export function SubjectGrid({
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
-      <h1 className="max-md:sr-only mb-4 text-3xl font-bold text-strong">{title}</h1>
+      <h1 className="max-md:sr-only mb-4 text-display font-bold text-strong">{title}</h1>
       {intro}
       {groups.map((g) => (
         <section key={g.id} data-group={g.id} className="mb-5">

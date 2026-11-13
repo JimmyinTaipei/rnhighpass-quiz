@@ -43,7 +43,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       {questions.length === 0 ? (
         <div>
-          <h1 className="mb-2 text-3xl font-bold text-strong">
+          <h1 className="mb-2 text-display font-bold text-strong">
             {wrongOnly ? "這篇已經沒有錯題了" : "這個主題還沒有相關考題"}
           </h1>
           <p className="mb-4 text-sm text-muted">

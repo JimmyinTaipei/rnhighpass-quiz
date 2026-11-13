@@ -48,7 +48,7 @@ export default async function LearnPage(props: PageProps<"/learn">) {
 
   return (
     <div>
-      <h1 className="max-md:sr-only mb-1 flex items-center gap-2 text-3xl font-bold text-strong">
+      <h1 className="max-md:sr-only mb-1 flex items-center gap-2 text-display font-bold text-strong">
         <Library className="text-accent" /> 知識庫
       </h1>
       <p className="mb-6 text-sm text-ink">以知識點為單位整理、依系統分類，彼此互相連結。每一列標出知識頁篇數與相關國考題數。</p>

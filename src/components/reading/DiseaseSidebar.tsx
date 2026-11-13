@@ -51,7 +51,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
                 href={`/diseases/${encodeURIComponent(t.tag)}`}
                 className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
                   isCurrent
-                    ? "bg-subj-light font-medium text-subj-deep"
+                    ? "bg-subj-light font-medium text-subj-ink"
                     : "text-ink hover:bg-surface-hover"
                 }`}
               >

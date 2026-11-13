@@ -64,7 +64,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         </Link>{" "}
         / 疾病 / {tag}
       </p>
-      <h1 className="mb-4 flex items-center gap-2 text-3xl font-bold text-subj-deep">
+      <h1 className="mb-4 flex items-center gap-2 text-hero font-bold text-subj-deep">
         <Stethoscope className="text-subj-accent" />
         {tag}
       </h1>

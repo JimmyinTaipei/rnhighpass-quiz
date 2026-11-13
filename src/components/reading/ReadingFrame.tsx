@@ -26,7 +26,7 @@ export function ReadingFrame({ sidebar, children }: ReadingFrameProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* md 以上是白色面板；手機上不包面板，省下兩層內距讓題目與選項有足夠寬度
             (iOS 的內容就是直接貼著 16px 頁邊) */}
-        <div className="md-on-white flex-1 md:rounded-card md:bg-card md:p-6 md:shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+        <div className="md-on-white flex-1 md:rounded-card md:bg-card md:p-6">
           {children}
         </div>
       </div>

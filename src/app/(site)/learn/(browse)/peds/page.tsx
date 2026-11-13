@@ -31,7 +31,7 @@ export default async function LearnPedsPage() {
         <ChevronRight size={14} />
         <span>{DOMAIN_KIND_LABELS.cross}</span>
       </nav>
-      <h1 className="mb-1 text-3xl font-bold text-strong">{PEDS_NAV.label}</h1>
+      <h1 className="mb-1 text-display font-bold text-strong">{PEDS_NAV.label}</h1>
       {articles.length === 0 ? (
         <ComingSoon description={PEDS_NAV.description} />
       ) : (

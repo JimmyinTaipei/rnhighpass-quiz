@@ -117,7 +117,7 @@ export function ReportForm({
               aria-pressed={category === key}
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 category === key
-                  ? "border-subj-accent bg-subj-light font-medium text-subj-deep"
+                  ? "border-subj-accent bg-subj-light font-medium text-subj-ink"
                   : "border-card-border bg-card text-ink hover:bg-surface-hover"
               }`}
             >

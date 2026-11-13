@@ -21,7 +21,7 @@ export function ArticleCard({
   showDraft?: boolean;
 }) {
   return (
-    <div className="rounded-card bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+    <div className="rounded-card bg-card p-4">
       <div className="flex items-start gap-2">
         <Link href={`/learn/${article.slug}`} className="group min-w-0 flex-1">
           {/* 電腦版：中文標題不換行;英文放得下就接在右側，放不下自動掉到第二行(手機一律在第二行) */}

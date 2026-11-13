@@ -184,7 +184,7 @@ export function QuestionCard({
         </div>
       </div>
 
-      <p className="mb-4 text-[1rem] whitespace-pre-wrap leading-relaxed font-medium text-strong [overflow-wrap:anywhere]">
+      <p className="mb-4 text-body whitespace-pre-wrap leading-relaxed font-medium text-strong [overflow-wrap:anywhere]">
         {question.stem}
       </p>
 
@@ -210,7 +210,7 @@ export function QuestionCard({
                 <CheckCircle2 size={20} className="icon-pop shrink-0 text-correct" />
               )}
               {revealed && selected === key && !accepted.includes(key) && accepted.length > 0 && (
-                <XCircle size={20} strokeWidth={2.25} className="icon-pop shrink-0 text-incorrect" />
+                <XCircle size={20} strokeWidth={2.25} className="icon-pop shrink-0 text-incorrect-ink" />
               )}
             </button>
           );
@@ -251,14 +251,14 @@ export function QuestionCard({
                   <h4 className="mb-1 text-[0.8125rem] font-semibold text-subj-deep">
                     {section.label}
                   </h4>
-                  <p className="whitespace-pre-wrap text-[0.9375rem] leading-[1.7] text-strong [overflow-wrap:anywhere]">
+                  <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
                     {section.text}
                   </p>
                 </section>
               ))}
             </div>
           ) : (
-            <p className="whitespace-pre-wrap text-[0.9375rem] leading-[1.7] text-strong [overflow-wrap:anywhere]">
+            <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
               {question.explanation_text}
             </p>
           )}
@@ -297,7 +297,7 @@ export function QuestionCard({
                   <Link
                     key={c.id}
                     href={`/chapters/${c.id}`}
-                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-ink transition-colors hover:bg-subj-light hover:text-subj-deep"
+                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-ink transition-colors hover:bg-subj-light hover:text-subj-ink"
                   >
                     <BookOpen size={12} className="text-subj-accent" />
                     {c.subjectName} {c.chapter_no} {c.title}

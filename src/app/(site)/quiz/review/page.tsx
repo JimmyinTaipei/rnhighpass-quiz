@@ -46,7 +46,7 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
     >
       {questions.length === 0 ? (
         <div>
-          <h1 className="mb-2 text-3xl font-bold text-subj-deep">沒有可以重做的題目</h1>
+          <h1 className="mb-2 text-display font-bold text-subj-deep">沒有可以重做的題目</h1>
           <p className="mb-4 text-sm text-muted">這一科目前沒有{source === "mistakes" ? "錯題" : "收藏"}。</p>
           <Link
             href="/mistakes"
@@ -80,7 +80,7 @@ async function DueReview() {
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       {questions.length === 0 ? (
         <div>
-          <h1 className="mb-2 text-3xl font-bold text-strong">今天的複習都做完了</h1>
+          <h1 className="mb-2 text-display font-bold text-strong">今天的複習都做完了</h1>
           <p className="mb-4 text-sm text-muted">
             {schedule.upcoming[0] ? `明天有 ${schedule.upcoming[0]} 題要複習。` : "錯題與收藏會依記憶間隔自動排進來。"}
           </p>

@@ -246,7 +246,7 @@ function SidebarLink({
       title={item.label}
       aria-current={active ? "page" : undefined}
       className={`flex items-center gap-3 rounded-btn px-3 py-2 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
-        active ? "bg-blue-deep font-semibold text-on-deep" : "text-ink hover:bg-hover hover:text-blue-deep"
+        active ? "bg-blue-light font-semibold text-blue-ink" : "text-ink hover:bg-hover hover:text-blue-deep"
       }`}
     >
       <Icon size={19} strokeWidth={active ? 2.3 : 1.9} className="shrink-0" />

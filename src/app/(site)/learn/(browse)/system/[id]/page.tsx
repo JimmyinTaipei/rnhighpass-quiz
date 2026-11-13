@@ -75,7 +75,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           <ChevronRight size={14} />
           <span>{DOMAIN_KIND_LABELS.cross}</span>
         </nav>
-        <h1 className="mb-1 text-3xl font-bold text-strong">{domain.name}</h1>
+        <h1 className="mb-1 text-display font-bold text-strong">{domain.name}</h1>
         {domain.description && <p className="mb-1 text-sm text-ink">{domain.description}</p>}
         <p className="mb-6 text-sm text-muted">{primary.length} 篇</p>
         {all.length === 0 ? (
@@ -125,7 +125,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
         <span>{DOMAIN_KIND_LABELS[domain.kind]}</span>
       </nav>
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-3xl font-bold text-strong">{domain.name}</h1>
+        <h1 className="text-display font-bold text-strong">{domain.name}</h1>
         {!isNursing && items.length > 0 && (
           <nav aria-label="排序" className="segmented">
             {[

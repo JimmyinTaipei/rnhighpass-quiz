@@ -340,7 +340,7 @@ export function ChapterQuizRunner({
 
     return (
       <div>
-        <h1 className="mb-1 text-3xl font-bold text-strong">測驗結束</h1>
+        <h1 className="mb-1 text-display font-bold text-strong">測驗結束</h1>
         <p className="mb-1 text-lg text-ink">
           正確率 {accuracy}%（{correctCount} / {total} 題）
           {unanswered > 0 && <span className="text-muted">・未答 {unanswered} 題</span>}

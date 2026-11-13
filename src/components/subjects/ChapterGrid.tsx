@@ -40,7 +40,7 @@ export function ChapterGrid({
         / {subject.name}
       </p>
       <div className="mb-6 flex flex-wrap items-baseline gap-3">
-        <h1 className="text-3xl font-bold text-subj-deep">{subject.name}</h1>
+        <h1 className="text-display font-bold text-subj-deep">{subject.name}</h1>
         <span className="text-sm text-muted">
           {chapters.length} 章・共 {total} 題
         </span>
@@ -62,7 +62,7 @@ export function ChapterGrid({
                 </span>
                 <span className="block font-medium text-subj-deep">{c.title}</span>
               </span>
-              <span className="shrink-0 rounded-full bg-subj-light px-2 py-0.5 text-xs font-medium text-subj-deep">
+              <span className="shrink-0 rounded-full bg-subj-light px-2 py-0.5 text-xs font-medium text-subj-ink">
                 {count} 題
               </span>
             </Link>

@@ -22,7 +22,7 @@ export const pillTint = `${pillBase} bg-mid font-semibold text-on-mid hover:bg-a
 export const pillSubject = `${pillBase} bg-subj-mid font-semibold text-subj-ink hover:bg-subj-accent`;
 
 /** 淡色強調：科目淺色底 */
-export const pillSubjectSoft = `${pillBase} bg-subj-light font-medium text-subj-deep hover:bg-subj-mid`;
+export const pillSubjectSoft = `${pillBase} bg-subj-light font-medium text-subj-ink hover:bg-subj-mid`;
 
 /** 大顆主要按鈕(首頁、空狀態) */
 export const buttonLarge =

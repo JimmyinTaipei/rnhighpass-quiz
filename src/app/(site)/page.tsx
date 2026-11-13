@@ -26,7 +26,7 @@ export default async function Home(props: PageProps<"/">) {
     <main className="relative isolate flex w-full flex-1 flex-col overflow-hidden">
       <HomeBackdrop />
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pt-16 pb-44 text-center md:pb-56">
-        <h1 className="text-3xl font-bold tracking-tight text-deep">多保命 護理國考題庫</h1>
+        <h1 className="text-hero font-bold tracking-tight text-deep">多保命 護理國考題庫</h1>
         <p className="max-w-md text-muted">
           分章筆記 + 線上測驗，答錯自動收錄到我的題本，可依章節查看正確率。
         </p>
