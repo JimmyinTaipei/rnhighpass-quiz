@@ -1,4 +1,10 @@
 {
+  "accreditation-evaluation#pfm": {
+    "auto": []
+  },
+  "accreditation-evaluation#nursing-audit": {
+    "auto": []
+  },
   "accreditation-evaluation#questions": {
     "auto": [
       "111-2_FA_074",
@@ -14,8 +20,21 @@
       "105-1_FA_065"
     ]
   },
+  "clinical-ladder-training#clinical-ladder": {
+    "auto": []
+  },
+  "clinical-ladder-training#benner": {
+    "auto": []
+  },
+  "clinical-ladder-training#inservice-education": {
+    "auto": []
+  },
+  "clinical-ladder-training#career": {
+    "auto": []
+  },
   "clinical-ladder-training#questions": {
     "auto": [
+      "115-3_FA_041",
       "114-2_FA_043",
       "114-2_FA_041",
       "114-2_FA_037",
@@ -70,6 +89,27 @@
       "105-2_FA_068",
       "105-1_FA_068"
     ]
+  },
+  "conflict-change-management#concept": {
+    "auto": []
+  },
+  "conflict-change-management#types": {
+    "auto": []
+  },
+  "conflict-change-management#process": {
+    "auto": []
+  },
+  "conflict-change-management#thomas": {
+    "auto": []
+  },
+  "conflict-change-management#change": {
+    "auto": []
+  },
+  "conflict-change-management#crisis": {
+    "auto": []
+  },
+  "conflict-change-management#frustration": {
+    "auto": []
   },
   "conflict-change-management#questions": {
     "auto": [
@@ -126,6 +166,24 @@
       "105-1_FA_067"
     ]
   },
+  "decision-making#process": {
+    "auto": []
+  },
+  "decision-making#vroom-yetton": {
+    "auto": []
+  },
+  "decision-making#models": {
+    "auto": []
+  },
+  "decision-making#intuition": {
+    "auto": []
+  },
+  "decision-making#traps": {
+    "auto": []
+  },
+  "decision-making#tools": {
+    "auto": []
+  },
   "decision-making#questions": {
     "auto": [
       "115-1_FA_049",
@@ -180,8 +238,18 @@
       "105-2_FA_057"
     ]
   },
+  "delegation-empowerment#delegation": {
+    "auto": []
+  },
+  "delegation-empowerment#compare": {
+    "auto": []
+  },
+  "delegation-empowerment#empowerment": {
+    "auto": []
+  },
   "delegation-empowerment#questions": {
     "auto": [
+      "115-3_FA_042",
       "115-2_FA_039",
       "115-1_FA_044",
       "114-3_FA_039",
@@ -221,6 +289,21 @@
       "105-2_FA_074",
       "105-1_FA_064"
     ]
+  },
+  "hospital-safety-environment#environment-system": {
+    "auto": []
+  },
+  "hospital-safety-environment#disaster-response": {
+    "auto": []
+  },
+  "hospital-safety-environment#medical-waste": {
+    "auto": []
+  },
+  "hospital-safety-environment#hazard-types": {
+    "auto": []
+  },
+  "hospital-safety-environment#health-exam": {
+    "auto": []
   },
   "hospital-safety-environment#questions": {
     "auto": [
@@ -278,8 +361,21 @@
       "105-2_FA_079"
     ]
   },
+  "hr-management-recruitment#concepts": {
+    "auto": []
+  },
+  "hr-management-recruitment#recruitment": {
+    "auto": []
+  },
+  "hr-management-recruitment#job-analysis": {
+    "auto": []
+  },
+  "hr-management-recruitment#nurse-practitioner": {
+    "auto": []
+  },
   "hr-management-recruitment#questions": {
     "auto": [
+      "115-3_FA_041",
       "115-2_FA_044",
       "115-2_FA_043",
       "115-2_FA_042",
@@ -328,8 +424,20 @@
       "105-2_FA_066"
     ]
   },
+  "infection-control-administration#reporting-duty": {
+    "auto": []
+  },
+  "infection-control-administration#hiv": {
+    "auto": []
+  },
+  "infection-control-administration#cleaning": {
+    "auto": []
+  },
   "infection-control-administration#questions": {
     "auto": [
+      "115-3_FA_040",
+      "115-3_FA_033",
+      "115-3_FA_004",
       "115-2_FA_047",
       "115-2_FA_046",
       "114-2_FA_046",
@@ -349,8 +457,21 @@
       "108-2_MS_005"
     ]
   },
+  "leadership-power-styles#power-bases": {
+    "auto": []
+  },
+  "leadership-power-styles#styles": {
+    "auto": []
+  },
+  "leadership-power-styles#manager-leader": {
+    "auto": []
+  },
+  "leadership-power-styles#roles": {
+    "auto": []
+  },
   "leadership-power-styles#questions": {
     "auto": [
+      "115-3_FA_050",
       "115-2_FA_038",
       "114-3_FA_047",
       "114-3_FA_046",
@@ -402,6 +523,18 @@
       "105-1_FA_078"
     ]
   },
+  "leadership-theories#behavior": {
+    "auto": []
+  },
+  "leadership-theories#hersey": {
+    "auto": []
+  },
+  "leadership-theories#path-goal": {
+    "auto": []
+  },
+  "leadership-theories#modern": {
+    "auto": []
+  },
   "leadership-theories#questions": {
     "auto": [
       "114-2_FA_048",
@@ -439,8 +572,21 @@
       "105-1_FA_077"
     ]
   },
+  "legal-liability-disputes#three-liabilities": {
+    "auto": []
+  },
+  "legal-liability-disputes#prevention": {
+    "auto": []
+  },
+  "legal-liability-disputes#handling": {
+    "auto": []
+  },
+  "legal-liability-disputes#child-protection": {
+    "auto": []
+  },
   "legal-liability-disputes#questions": {
     "auto": [
+      "115-3_FA_049",
       "115-2_FA_048",
       "115-1_FA_001",
       "114-1_FA_050",
@@ -468,8 +614,22 @@
       "105-1_FA_058"
     ]
   },
+  "management-theories#periods": {
+    "auto": []
+  },
+  "management-theories#classical": {
+    "auto": []
+  },
+  "management-theories#neoclassical": {
+    "auto": []
+  },
+  "management-theories#modern": {
+    "auto": []
+  },
   "management-theories#questions": {
     "auto": [
+      "115-3_FA_045",
+      "115-3_FA_039",
       "115-1_FA_038",
       "114-3_FA_036",
       "114-1_FA_038",
@@ -523,8 +683,21 @@
       "105-1_FA_061"
     ]
   },
+  "medical-records-consent#retention": {
+    "auto": []
+  },
+  "medical-records-consent#custody-privacy": {
+    "auto": []
+  },
+  "medical-records-consent#informed-consent": {
+    "auto": []
+  },
+  "medical-records-consent#patient-rights": {
+    "auto": []
+  },
   "medical-records-consent#questions": {
     "auto": [
+      "115-3_FA_047",
       "115-2_FA_049",
       "115-2_FA_048",
       "113-2_FA_046",
@@ -556,6 +729,24 @@
       "107-2_FA_078",
       "106-2_FA_054"
     ]
+  },
+  "motivation-theories#classification": {
+    "auto": []
+  },
+  "motivation-theories#maslow": {
+    "auto": []
+  },
+  "motivation-theories#herzberg": {
+    "auto": []
+  },
+  "motivation-theories#jaques": {
+    "auto": []
+  },
+  "motivation-theories#others": {
+    "auto": []
+  },
+  "motivation-theories#techniques": {
+    "auto": []
   },
   "motivation-theories#questions": {
     "auto": [
@@ -597,8 +788,18 @@
       "105-1_FA_070"
     ]
   },
+  "nurse-scheduling#principles": {
+    "auto": []
+  },
+  "nurse-scheduling#types": {
+    "auto": []
+  },
+  "nurse-scheduling#labor-law": {
+    "auto": []
+  },
   "nurse-scheduling#questions": {
     "auto": [
+      "115-3_FA_042",
       "115-1_FA_043",
       "114-2_FA_050",
       "113-3_FA_041",
@@ -626,6 +827,18 @@
       "105-2_FA_058"
     ]
   },
+  "nurse-staffing-policy#two-ratios": {
+    "auto": []
+  },
+  "nurse-staffing-policy#timeline": {
+    "auto": []
+  },
+  "nurse-staffing-policy#shift-ratio": {
+    "auto": []
+  },
+  "nurse-staffing-policy#shortage": {
+    "auto": []
+  },
   "nurse-staffing-policy#questions": {
     "auto": [
       "115-2_FA_036",
@@ -646,8 +859,21 @@
       "106-2_makeup_FA_057"
     ]
   },
+  "nursing-administration-overview#process": {
+    "auto": []
+  },
+  "nursing-administration-overview#roles": {
+    "auto": []
+  },
+  "nursing-administration-overview#image": {
+    "auto": []
+  },
+  "nursing-administration-overview#health-admin": {
+    "auto": []
+  },
   "nursing-administration-overview#questions": {
     "auto": [
+      "115-3_FA_037",
       "115-1_FA_040",
       "113-1_FA_038",
       "112-3_FA_038",
@@ -676,6 +902,18 @@
       "105-2_FA_059",
       "105-1_FA_076"
     ]
+  },
+  "nursing-budgeting-drg#purpose": {
+    "auto": []
+  },
+  "nursing-budgeting-drg#content": {
+    "auto": []
+  },
+  "nursing-budgeting-drg#types": {
+    "auto": []
+  },
+  "nursing-budgeting-drg#drg": {
+    "auto": []
   },
   "nursing-budgeting-drg#questions": {
     "auto": [
@@ -707,6 +945,15 @@
       "106-2_makeup_FA_077",
       "105-1_FA_059"
     ]
+  },
+  "nursing-care-models#models": {
+    "auto": []
+  },
+  "nursing-care-models#choose": {
+    "auto": []
+  },
+  "nursing-care-models#case-management": {
+    "auto": []
   },
   "nursing-care-models#questions": {
     "auto": [
@@ -749,8 +996,21 @@
       "105-1_FA_066"
     ]
   },
+  "nursing-cost-analysis#classification": {
+    "auto": []
+  },
+  "nursing-cost-analysis#cost-control": {
+    "auto": []
+  },
+  "nursing-cost-analysis#labor-cost": {
+    "auto": []
+  },
+  "nursing-cost-analysis#bep": {
+    "auto": []
+  },
   "nursing-cost-analysis#questions": {
     "auto": [
+      "115-3_FA_046",
       "115-1_FA_037",
       "114-3_FA_050",
       "114-3_FA_049",
@@ -803,8 +1063,15 @@
       "105-1_FA_071"
     ]
   },
+  "nursing-ethics-principles#four-principles": {
+    "auto": []
+  },
+  "nursing-ethics-principles#code": {
+    "auto": []
+  },
   "nursing-ethics-principles#questions": {
     "auto": [
+      "115-3_FA_032",
       "115-2_FA_049",
       "115-1_PC_027",
       "114-3_FA_004",
@@ -847,8 +1114,25 @@
       "105-1_FA_002"
     ]
   },
+  "nursing-information-systems#concept": {
+    "auto": []
+  },
+  "nursing-information-systems#safety": {
+    "auto": []
+  },
+  "nursing-information-systems#emr": {
+    "auto": []
+  },
+  "nursing-information-systems#security": {
+    "auto": []
+  },
+  "nursing-information-systems#incidents": {
+    "auto": []
+  },
   "nursing-information-systems#questions": {
     "auto": [
+      "115-3_FA_049",
+      "115-3_FA_047",
       "115-2_FA_049",
       "115-1_FA_050",
       "115-1_FA_042",
@@ -911,8 +1195,24 @@
       "105-1_FA_079"
     ]
   },
+  "nursing-personnel-act#license-vs-certificate": {
+    "auto": []
+  },
+  "nursing-personnel-act#practice-rules": {
+    "auto": []
+  },
+  "nursing-personnel-act#continuing-education": {
+    "auto": []
+  },
+  "nursing-personnel-act#duties": {
+    "auto": []
+  },
+  "nursing-personnel-act#nurse-practitioner": {
+    "auto": []
+  },
   "nursing-personnel-act#questions": {
     "auto": [
+      "115-3_FA_013",
       "115-2_FA_002",
       "114-3_FA_024",
       "113-1_FA_004",
@@ -936,7 +1236,19 @@
       "105-1_FA_007"
     ]
   },
+  "nursing-workload-productivity#formulas": {
+    "auto": []
+  },
+  "nursing-workload-productivity#hppd-examples": {
+    "auto": []
+  },
+  "nursing-workload-productivity#pcs": {
+    "auto": []
+  },
   "nursing-workload-productivity#productivity": {
+    "auto": []
+  },
+  "nursing-workload-productivity#productivity~2": {
     "auto": []
   },
   "nursing-workload-productivity#questions": {
@@ -1003,6 +1315,24 @@
       "105-1_FA_060"
     ]
   },
+  "objectives-time-management#mbo": {
+    "auto": []
+  },
+  "objectives-time-management#smart": {
+    "auto": []
+  },
+  "objectives-time-management#time": {
+    "auto": []
+  },
+  "objectives-time-management#priority": {
+    "auto": []
+  },
+  "objectives-time-management#waste": {
+    "auto": []
+  },
+  "objectives-time-management#pareto": {
+    "auto": []
+  },
   "objectives-time-management#questions": {
     "auto": [
       "114-3_FA_040",
@@ -1057,8 +1387,28 @@
       "105-1_FA_072"
     ]
   },
+  "organization-structure#formal-informal": {
+    "auto": []
+  },
+  "organization-structure#types": {
+    "auto": []
+  },
+  "organization-structure#span": {
+    "auto": []
+  },
+  "organization-structure#principles": {
+    "auto": []
+  },
+  "organization-structure#centralization": {
+    "auto": []
+  },
+  "organization-structure#culture": {
+    "auto": []
+  },
   "organization-structure#questions": {
     "auto": [
+      "115-3_FA_044",
+      "115-3_FA_042",
       "115-2_FA_040",
       "115-1_FA_044",
       "114-3_FA_039",
@@ -1122,6 +1472,21 @@
       "105-1_FA_064"
     ]
   },
+  "organizational-communication#models": {
+    "auto": []
+  },
+  "organizational-communication#channels": {
+    "auto": []
+  },
+  "organizational-communication#skills": {
+    "auto": []
+  },
+  "organizational-communication#barriers": {
+    "auto": []
+  },
+  "organizational-communication#social-media": {
+    "auto": []
+  },
   "organizational-communication#questions": {
     "auto": [
       "115-2_FA_049",
@@ -1170,8 +1535,24 @@
       "105-1_FA_036"
     ]
   },
+  "patient-safety-reporting#reporting-principles": {
+    "auto": []
+  },
+  "patient-safety-reporting#event-classification": {
+    "auto": []
+  },
+  "patient-safety-reporting#reporting-levels": {
+    "auto": []
+  },
+  "patient-safety-reporting#tpr-categories": {
+    "auto": []
+  },
+  "patient-safety-reporting#national-goals": {
+    "auto": []
+  },
   "patient-safety-reporting#questions": {
     "auto": [
+      "115-3_FA_049",
       "115-1_FA_042",
       "115-1_FA_041",
       "114-3_FA_045",
@@ -1206,8 +1587,24 @@
       "106-2_FA_079"
     ]
   },
+  "performance-appraisal#purpose": {
+    "auto": []
+  },
+  "performance-appraisal#principles": {
+    "auto": []
+  },
+  "performance-appraisal#standards": {
+    "auto": []
+  },
+  "performance-appraisal#methods": {
+    "auto": []
+  },
+  "performance-appraisal#biases": {
+    "auto": []
+  },
   "performance-appraisal#questions": {
     "auto": [
+      "115-3_FA_041",
       "114-3_FA_048",
       "114-1_FA_040",
       "113-3_FA_047",
@@ -1260,11 +1657,25 @@
       "105-1_FA_073"
     ]
   },
+  "planning-strategy#concept": {
+    "auto": []
+  },
+  "planning-strategy#types": {
+    "auto": []
+  },
   "planning-strategy#vision": {
+    "auto": []
+  },
+  "planning-strategy#vision~2": {
+    "auto": []
+  },
+  "planning-strategy#swot": {
     "auto": []
   },
   "planning-strategy#questions": {
     "auto": [
+      "115-3_FA_043",
+      "115-3_FA_038",
       "115-2_FA_037",
       "115-1_FA_040",
       "115-1_FA_036",
@@ -1308,8 +1719,31 @@
       "105-2_FA_062"
     ]
   },
+  "quality-improvement-tools#pdca": {
+    "auto": []
+  },
+  "quality-improvement-tools#qcc": {
+    "auto": []
+  },
+  "quality-improvement-tools#seven-tools": {
+    "auto": []
+  },
+  "quality-improvement-tools#new-seven": {
+    "auto": []
+  },
+  "quality-improvement-tools#rca-fmea": {
+    "auto": []
+  },
+  "quality-improvement-tools#lean": {
+    "auto": []
+  },
+  "quality-improvement-tools#bsc": {
+    "auto": []
+  },
   "quality-improvement-tools#questions": {
     "auto": [
+      "115-3_FA_048",
+      "115-3_FA_036",
       "114-2_FA_049",
       "114-1_FA_048",
       "112-2_FA_077",
@@ -1357,8 +1791,30 @@
       "106-1_FA_080"
     ]
   },
+  "quality-management-concepts#qa": {
+    "auto": []
+  },
+  "quality-management-concepts#evolution": {
+    "auto": []
+  },
+  "quality-management-concepts#cqi": {
+    "auto": []
+  },
+  "quality-management-concepts#donabedian": {
+    "auto": []
+  },
+  "quality-management-concepts#efficiency": {
+    "auto": []
+  },
+  "quality-management-concepts#control": {
+    "auto": []
+  },
+  "quality-management-concepts#topic-selection": {
+    "auto": []
+  },
   "quality-management-concepts#questions": {
     "auto": [
+      "115-3_FA_048",
       "115-2_FA_050",
       "115-1_FA_048",
       "113-3_FA_049",
@@ -1402,6 +1858,18 @@
       "105-1_FA_080",
       "105-1_FA_062"
     ]
+  },
+  "turnover-absenteeism#formulas": {
+    "auto": []
+  },
+  "turnover-absenteeism#ideal-turnover": {
+    "auto": []
+  },
+  "turnover-absenteeism#burnout-management": {
+    "auto": []
+  },
+  "turnover-absenteeism#labor-law": {
+    "auto": []
   },
   "turnover-absenteeism#questions": {
     "auto": [
@@ -1452,6 +1920,24 @@
       "107-2_FA_043",
       "113-2_FA_029"
     ]
+  },
+  "asepsis-sterilization#medical-surgical-asepsis": {
+    "auto": []
+  },
+  "asepsis-sterilization#sterile-field": {
+    "auto": []
+  },
+  "asepsis-sterilization#physical-methods": {
+    "auto": []
+  },
+  "asepsis-sterilization#chemical-disinfectants": {
+    "auto": []
+  },
+  "asepsis-sterilization#terminal-disinfection": {
+    "auto": []
+  },
+  "asepsis-sterilization#water-disinfection": {
+    "auto": []
   },
   "asepsis-sterilization#questions": {
     "auto": [],
@@ -1526,6 +2012,7 @@
   },
   "breastfeeding#questions": {
     "auto": [
+      "115-3_OP_012",
       "115-2_OP_014",
       "114-2_OP_016",
       "112-3_OP_014",
@@ -1542,7 +2029,31 @@
       "106-2_makeup_OP_021"
     ]
   },
+  "cancer-treatment-toxicities#myelosuppression": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#infection-prevention": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#thrombocytopenia": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#anemia-fatigue": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#mucositis": {
+    "auto": []
+  },
   "cancer-treatment-toxicities#xerostomia": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#other-toxicities": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#alopecia": {
+    "auto": []
+  },
+  "cancer-treatment-toxicities#nutrition": {
     "auto": []
   },
   "cancer-treatment-toxicities#questions": {
@@ -1597,6 +2108,27 @@
       "111-1_MS_040"
     ]
   },
+  "child-adolescent-mental-health#classification": {
+    "auto": []
+  },
+  "child-adolescent-mental-health#principles": {
+    "auto": []
+  },
+  "child-adolescent-mental-health#learning-disorder": {
+    "auto": []
+  },
+  "child-adolescent-mental-health#tic-disorders": {
+    "auto": []
+  },
+  "child-adolescent-mental-health#conduct-disorder": {
+    "auto": []
+  },
+  "child-adolescent-mental-health#bullying": {
+    "auto": []
+  },
+  "child-adolescent-mental-health#chronic-illness": {
+    "auto": []
+  },
   "child-adolescent-mental-health#questions": {
     "auto": [],
     "excluded": [
@@ -1612,13 +2144,22 @@
       "114-1_OP_031"
     ]
   },
+  "child-growth-development#physical-growth": {
+    "auto": []
+  },
   "child-growth-development#principles": {
     "auto": []
   },
   "child-growth-development#weight-height": {
     "auto": []
   },
+  "child-growth-development#weight-height~2": {
+    "auto": []
+  },
   "child-growth-development#head-proportions": {
+    "auto": []
+  },
+  "child-growth-development#head-proportions~2": {
     "auto": []
   },
   "child-growth-development#teeth": {
@@ -1656,6 +2197,8 @@
   },
   "child-growth-development#questions": {
     "auto": [
+      "115-3_OP_031",
+      "115-3_OP_028",
       "115-2_OP_049",
       "115-2_OP_032",
       "115-2_OP_021",
@@ -1663,9 +2206,7 @@
       "115-1_OP_031",
       "115-1_OP_030",
       "114-3_OP_029",
-      "114-3_OP_009",
-      "114-2_OP_048",
-      "114-2_OP_030"
+      "114-3_OP_009"
     ],
     "excluded": [
       "115-2_OP_049",
@@ -1702,6 +2243,42 @@
       "112-2_OP_053",
       "112-1_OP_056"
     ]
+  },
+  "community-assessment#community": {
+    "auto": []
+  },
+  "community-assessment#definition": {
+    "auto": []
+  },
+  "community-assessment#community-types": {
+    "auto": []
+  },
+  "community-assessment#functions": {
+    "auto": []
+  },
+  "community-assessment#assessment": {
+    "auto": []
+  },
+  "community-assessment#content": {
+    "auto": []
+  },
+  "community-assessment#community-as-partner": {
+    "auto": []
+  },
+  "community-assessment#steps": {
+    "auto": []
+  },
+  "community-assessment#holistic-methods": {
+    "auto": []
+  },
+  "community-assessment#resources": {
+    "auto": []
+  },
+  "community-assessment#tangible-intangible": {
+    "auto": []
+  },
+  "community-assessment#resource-attributes": {
+    "auto": []
   },
   "community-assessment#questions": {
     "auto": [],
@@ -1753,6 +2330,30 @@
       "109-2_PC_050"
     ]
   },
+  "community-health-nursing-intro#history": {
+    "auto": []
+  },
+  "community-health-nursing-intro#characteristics": {
+    "auto": []
+  },
+  "community-health-nursing-intro#generalized-specialized": {
+    "auto": []
+  },
+  "community-health-nursing-intro#roles": {
+    "auto": []
+  },
+  "community-health-nursing-intro#competencies": {
+    "auto": []
+  },
+  "community-health-nursing-intro#primary-health-care": {
+    "auto": []
+  },
+  "community-health-nursing-intro#policy-definition": {
+    "auto": []
+  },
+  "community-health-nursing-intro#policy-process": {
+    "auto": []
+  },
   "community-health-nursing-intro#questions": {
     "auto": [],
     "excluded": [
@@ -1782,6 +2383,30 @@
       "105-1_PC_043",
       "109-2_PC_055"
     ]
+  },
+  "community-mental-health#history": {
+    "auto": []
+  },
+  "community-mental-health#deinstitutionalization": {
+    "auto": []
+  },
+  "community-mental-health#prevention-levels": {
+    "auto": []
+  },
+  "community-mental-health#resources": {
+    "auto": []
+  },
+  "community-mental-health#facilities": {
+    "auto": []
+  },
+  "community-mental-health#community-mh-center": {
+    "auto": []
+  },
+  "community-mental-health#recovery": {
+    "auto": []
+  },
+  "community-mental-health#nursing-roles": {
+    "auto": []
   },
   "community-mental-health#questions": {
     "auto": [],
@@ -1825,6 +2450,27 @@
       "107-1_PC_034",
       "112-1_PC_039"
     ]
+  },
+  "community-nursing-process#nursing-process": {
+    "auto": []
+  },
+  "community-nursing-process#priority": {
+    "auto": []
+  },
+  "community-nursing-process#planning": {
+    "auto": []
+  },
+  "community-nursing-process#partnership-empowerment": {
+    "auto": []
+  },
+  "community-nursing-process#health-making": {
+    "auto": []
+  },
+  "community-nursing-process#spirit": {
+    "auto": []
+  },
+  "community-nursing-process#strategies": {
+    "auto": []
   },
   "community-nursing-process#questions": {
     "auto": [],
@@ -1899,16 +2545,6 @@
   "documentation-orders#record-abbreviations": {
     "auto": []
   },
-  "documentation-orders#questions": {
-    "auto": [],
-    "excluded": [
-      "111-1_FA_009",
-      "109-2_FA_007",
-      "108-1_FA_014",
-      "105-1_FA_014",
-      "110-2_FA_002"
-    ]
-  },
   "emergency-nursing#exam-points": {
     "auto": []
   },
@@ -1919,6 +2555,9 @@
     "auto": []
   },
   "emergency-nursing#ed-management": {
+    "auto": []
+  },
+  "emergency-nursing#drowning": {
     "auto": []
   },
   "emergency-nursing#drowning-ed": {
@@ -1952,6 +2591,15 @@
       "106-1_MS_076",
       "105-2_MS_076"
     ]
+  },
+  "end-of-life-care#physical-changes": {
+    "auto": []
+  },
+  "end-of-life-care#death-rattle": {
+    "auto": []
+  },
+  "end-of-life-care#last-days": {
+    "auto": []
   },
   "end-of-life-care#other-psych": {
     "auto": []
@@ -1995,16 +2643,16 @@
   },
   "end-of-life-care#questions-postmortem-children~2": {
     "auto": [
+      "115-3_OP_035",
+      "115-3_FA_033",
+      "115-3_FA_032",
       "115-1_OP_036",
       "113-1_FA_035",
       "112-1_OP_058",
       "111-1_OP_053",
       "110-2_MS_040",
       "110-1_FA_054",
-      "109-2_FA_056",
-      "109-2_FA_055",
-      "109-1_OP_046",
-      "109-1_FA_051"
+      "109-2_FA_056"
     ]
   },
   "environmental-food-hygiene#sewage": {
@@ -2027,6 +2675,7 @@
   },
   "environmental-food-hygiene#questions": {
     "auto": [
+      "115-3_PC_038",
       "109-1_PC_065",
       "109-1_PC_064"
     ],
@@ -2113,14 +2762,22 @@
   "family-planning#bbt": {
     "auto": []
   },
+  "family-planning#iud": {
+    "auto": []
+  },
   "family-planning#sterilization": {
     "auto": []
   },
   "family-planning#postpartum": {
     "auto": []
   },
+  "family-planning#postpartum~2": {
+    "auto": []
+  },
   "family-planning#questions": {
     "auto": [
+      "115-3_PC_041",
+      "115-3_OP_014",
       "113-3_OP_013",
       "112-2_BM_038",
       "112-1_OP_025",
@@ -2128,9 +2785,7 @@
       "111-1_OP_023",
       "110-2_OP_021",
       "110-2_OP_020",
-      "109-2_PC_065",
-      "107-1_OP_037",
-      "107-1_OP_024"
+      "109-2_PC_065"
     ],
     "excluded": [
       "113-3_OP_013",
@@ -2140,67 +2795,86 @@
       "107-1_OP_024"
     ]
   },
-  "family-violence#questions": {
-    "auto": [],
-    "excluded": [
-      "114-3_PC_021",
-      "113-2_PC_001",
-      "108-2_PC_039",
-      "108-2_PC_040",
-      "106-2_makeup_PC_039",
-      "111-1_PC_034",
-      "113-2_PC_024",
-      "106-2_PC_048",
-      "108-2_PC_052",
-      "107-2_OP_054",
-      "108-2_OP_052",
-      "109-2_OP_042",
-      "110-1_OP_041",
-      "110-2_OP_047",
-      "111-1_OP_043",
-      "111-1_OP_044",
-      "112-1_OP_046",
-      "114-1_OP_027",
-      "115-2_OP_028",
-      "106-1_FA_058"
-    ]
+  "family-violence#definitions": {
+    "auto": []
   },
-  "group-family-therapy#questions": {
-    "auto": [],
-    "excluded": [
-      "107-1_PC_027",
-      "115-1_PC_008",
-      "113-2_PC_007",
-      "106-1_PC_008",
-      "105-1_PC_012",
-      "112-2_PC_016",
-      "111-2_PC_020",
-      "109-2_PC_008",
-      "108-2_PC_013",
-      "108-1_PC_010",
-      "105-2_PC_010",
-      "113-1_PC_003",
-      "115-2_PC_007",
-      "114-2_PC_008",
-      "113-3_PC_007",
-      "111-2_PC_011",
-      "109-2_PC_010",
-      "108-2_PC_011",
-      "107-2_PC_009",
-      "106-2_PC_005",
-      "106-2_PC_010",
-      "105-2_PC_014",
-      "115-1_PC_007",
-      "108-2_PC_022",
-      "106-1_PC_030",
-      "105-2_PC_013",
-      "105-1_PC_038",
-      "106-1_PC_002",
-      "112-1_PC_012",
-      "109-1_PC_004",
-      "106-2_makeup_PC_009",
-      "107-1_PC_009"
-    ]
+  "family-violence#causes": {
+    "auto": []
+  },
+  "family-violence#myths": {
+    "auto": []
+  },
+  "family-violence#child-abuse": {
+    "auto": []
+  },
+  "family-violence#child-abuse-signs": {
+    "auto": []
+  },
+  "family-violence#shaken-baby": {
+    "auto": []
+  },
+  "family-violence#child-abuse-nursing": {
+    "auto": []
+  },
+  "family-violence#sexual-assault": {
+    "auto": []
+  },
+  "family-violence#mandatory-reporting": {
+    "auto": []
+  },
+  "family-violence#nursing-principles": {
+    "auto": []
+  },
+  "group-family-therapy#group-therapy": {
+    "auto": []
+  },
+  "group-family-therapy#group-principles": {
+    "auto": []
+  },
+  "group-family-therapy#curative-factors": {
+    "auto": []
+  },
+  "group-family-therapy#stages": {
+    "auto": []
+  },
+  "group-family-therapy#group-types": {
+    "auto": []
+  },
+  "group-family-therapy#family-therapy": {
+    "auto": []
+  },
+  "group-family-therapy#family-concepts": {
+    "auto": []
+  },
+  "group-family-therapy#family-assessment": {
+    "auto": []
+  },
+  "group-family-therapy#family-nursing": {
+    "auto": []
+  },
+  "health-administration-system#central": {
+    "auto": []
+  },
+  "health-administration-system#departments": {
+    "auto": []
+  },
+  "health-administration-system#health-station": {
+    "auto": []
+  },
+  "health-administration-system#group-practice-center": {
+    "auto": []
+  },
+  "health-administration-system#community-medical-group": {
+    "auto": []
+  },
+  "health-administration-system#care-system": {
+    "auto": []
+  },
+  "health-administration-system#subsystems": {
+    "auto": []
+  },
+  "health-administration-system#rural-island": {
+    "auto": []
   },
   "health-administration-system#questions": {
     "auto": [],
@@ -2222,6 +2896,9 @@
     ]
   },
   "health-education#concepts": {
+    "auto": []
+  },
+  "health-education#concepts~2": {
     "auto": []
   },
   "health-education#domains": {
@@ -2256,6 +2933,27 @@
       "112-2_PC_059",
       "112-2_PC_057"
     ]
+  },
+  "health-equity#health-inequity": {
+    "auto": []
+  },
+  "health-equity#access": {
+    "auto": []
+  },
+  "health-equity#indigenous": {
+    "auto": []
+  },
+  "health-equity#immigrants": {
+    "auto": []
+  },
+  "health-equity#disability": {
+    "auto": []
+  },
+  "health-equity#who": {
+    "auto": []
+  },
+  "health-equity#sdgs": {
+    "auto": []
   },
   "health-equity#questions": {
     "auto": [],
@@ -2317,8 +3015,12 @@
   "health-promotion#applications": {
     "auto": []
   },
+  "health-promotion#applications~2": {
+    "auto": []
+  },
   "health-promotion#questions": {
     "auto": [
+      "115-3_PC_026",
       "115-2_PC_035",
       "115-1_PC_050",
       "114-3_PC_049",
@@ -2327,8 +3029,7 @@
       "113-3_PC_031",
       "112-2_PC_040",
       "112-1_PC_038",
-      "111-1_PC_079",
-      "111-1_PC_078"
+      "111-1_PC_079"
     ],
     "excluded": [
       "115-2_PC_035",
@@ -2336,6 +3037,33 @@
       "112-1_PC_038",
       "111-1_PC_078"
     ]
+  },
+  "home-care-discharge-planning#home-care": {
+    "auto": []
+  },
+  "home-care-discharge-planning#home-care-agencies": {
+    "auto": []
+  },
+  "home-care-discharge-planning#home-nursing": {
+    "auto": []
+  },
+  "home-care-discharge-planning#home-nurse-role": {
+    "auto": []
+  },
+  "home-care-discharge-planning#discharge-planning": {
+    "auto": []
+  },
+  "home-care-discharge-planning#discharge-support": {
+    "auto": []
+  },
+  "home-care-discharge-planning#roles": {
+    "auto": []
+  },
+  "home-care-discharge-planning#care-manager": {
+    "auto": []
+  },
+  "home-care-discharge-planning#case-management": {
+    "auto": []
   },
   "home-care-discharge-planning#questions": {
     "auto": [],
@@ -2382,6 +3110,9 @@
   "hospitalized-child#therapeutic-play": {
     "auto": []
   },
+  "hospitalized-child#therapeutic-play~2": {
+    "auto": []
+  },
   "hospitalized-child#pain-concepts": {
     "auto": []
   },
@@ -2411,6 +3142,24 @@
       "112-1_OP_049",
       "111-1_OP_060"
     ]
+  },
+  "immunization#immunity-types": {
+    "auto": []
+  },
+  "immunization#vaccine-types": {
+    "auto": []
+  },
+  "immunization#childhood-schedule": {
+    "auto": []
+  },
+  "immunization#contraindications": {
+    "auto": []
+  },
+  "immunization#vaccine-specific-contraindications": {
+    "auto": []
+  },
+  "immunization#administration": {
+    "auto": []
   },
   "immunization#questions": {
     "auto": [],
@@ -2443,6 +3192,48 @@
       "108-2_MS_046",
       "109-2_PC_060"
     ]
+  },
+  "individual-cognitive-behavioral-therapy#individual-psychotherapy": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#types": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#ipt": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#motivational-interviewing": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#nursing-role": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#behavior-therapy": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#reinforcement": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#exposure-techniques": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#cognitive-therapy": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#beck": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#cognitive-distortions": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#cbt": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#rebt": {
+    "auto": []
+  },
+  "individual-cognitive-behavioral-therapy#reality-therapy": {
+    "auto": []
   },
   "individual-cognitive-behavioral-therapy#questions": {
     "auto": [],
@@ -2494,10 +3285,34 @@
   "infection-control#chain-of-infection": {
     "auto": []
   },
+  "infection-control#hai": {
+    "auto": []
+  },
   "infection-control#hand-hygiene": {
     "auto": []
   },
+  "infection-control#hand-hygiene~2": {
+    "auto": []
+  },
+  "infection-control#standard-precautions": {
+    "auto": []
+  },
   "infection-control#transmission-based-precautions": {
+    "auto": []
+  },
+  "infection-control#transmission-based-precautions~2": {
+    "auto": []
+  },
+  "infection-control#protective-isolation": {
+    "auto": []
+  },
+  "infection-control#ppe": {
+    "auto": []
+  },
+  "infection-control#bundles": {
+    "auto": []
+  },
+  "infection-control#mdro-occupational": {
     "auto": []
   },
   "infection-control#questions": {
@@ -2538,10 +3353,16 @@
   "infertility#iui": {
     "auto": []
   },
+  "infertility#iui~2": {
+    "auto": []
+  },
   "infertility#art": {
     "auto": []
   },
   "infertility#law": {
+    "auto": []
+  },
+  "infertility#law~2": {
     "auto": []
   },
   "infertility#nursing": {
@@ -2571,6 +3392,9 @@
       "109-2_OP_034"
     ]
   },
+  "intrapartum-care#when-to-go": {
+    "auto": []
+  },
   "intrapartum-care#evidence-based-care": {
     "auto": []
   },
@@ -2589,10 +3413,16 @@
   "intrapartum-care#first-stage-care": {
     "auto": []
   },
+  "intrapartum-care#first-stage-care~2": {
+    "auto": []
+  },
   "intrapartum-care#rupture-of-membranes": {
     "auto": []
   },
   "intrapartum-care#second-stage-care": {
+    "auto": []
+  },
+  "intrapartum-care#second-stage-care~2": {
     "auto": []
   },
   "intrapartum-care#episiotomy": {
@@ -2612,6 +3442,9 @@
   },
   "intrapartum-care#questions": {
     "auto": [
+      "115-3_OP_013",
+      "115-3_OP_009",
+      "115-3_OP_008",
       "115-2_OP_016",
       "115-2_OP_009",
       "115-2_OP_008",
@@ -2628,10 +3461,7 @@
       "114-1_OP_009",
       "113-3_OP_009",
       "113-3_OP_007",
-      "113-2_OP_011",
-      "113-2_OP_007",
-      "113-1_OP_010",
-      "112-3_OP_016"
+      "113-2_OP_011"
     ],
     "excluded": [
       "115-2_OP_016",
@@ -2651,7 +3481,13 @@
   "labor-pain-relief#pain-sources": {
     "auto": []
   },
+  "labor-pain-relief#pain-sources~2": {
+    "auto": []
+  },
   "labor-pain-relief#theories": {
+    "auto": []
+  },
+  "labor-pain-relief#theories~2": {
     "auto": []
   },
   "labor-pain-relief#non-pharmacologic": {
@@ -2660,7 +3496,13 @@
   "labor-pain-relief#hyperventilation": {
     "auto": []
   },
+  "labor-pain-relief#hyperventilation~2": {
+    "auto": []
+  },
   "labor-pain-relief#pharmacologic": {
+    "auto": []
+  },
+  "labor-pain-relief#pharmacologic~2": {
     "auto": []
   },
   "labor-pain-relief#questions": {
@@ -2705,6 +3547,33 @@
       "107-1_OP_007"
     ]
   },
+  "long-term-care-services#eligibility": {
+    "auto": []
+  },
+  "long-term-care-services#abc": {
+    "auto": []
+  },
+  "long-term-care-services#benefits": {
+    "auto": []
+  },
+  "long-term-care-services#small-multifunction": {
+    "auto": []
+  },
+  "long-term-care-services#dementia-services": {
+    "auto": []
+  },
+  "long-term-care-services#prevention": {
+    "auto": []
+  },
+  "long-term-care-services#caregiver-support": {
+    "auto": []
+  },
+  "long-term-care-services#indigenous": {
+    "auto": []
+  },
+  "long-term-care-services#referral-scenarios": {
+    "auto": []
+  },
   "long-term-care-services#questions": {
     "auto": [],
     "excluded": [
@@ -2732,6 +3601,30 @@
       "111-1_PC_075",
       "110-2_PC_076"
     ]
+  },
+  "long-term-care#concepts": {
+    "auto": []
+  },
+  "long-term-care#definition": {
+    "auto": []
+  },
+  "long-term-care#features": {
+    "auto": []
+  },
+  "long-term-care#assessment": {
+    "auto": []
+  },
+  "long-term-care#service-types": {
+    "auto": []
+  },
+  "long-term-care#home-based": {
+    "auto": []
+  },
+  "long-term-care#community-based": {
+    "auto": []
+  },
+  "long-term-care#institutional": {
+    "auto": []
   },
   "long-term-care#questions": {
     "auto": [],
@@ -2811,6 +3704,30 @@
       "113-1_PC_042"
     ]
   },
+  "milieu-therapy#principles": {
+    "auto": []
+  },
+  "milieu-therapy#design": {
+    "auto": []
+  },
+  "milieu-therapy#hardware": {
+    "auto": []
+  },
+  "milieu-therapy#activity-principles": {
+    "auto": []
+  },
+  "milieu-therapy#by-condition": {
+    "auto": []
+  },
+  "milieu-therapy#attitude-therapy": {
+    "auto": []
+  },
+  "milieu-therapy#rehabilitation": {
+    "auto": []
+  },
+  "milieu-therapy#settings": {
+    "auto": []
+  },
   "milieu-therapy#questions": {
     "auto": [],
     "excluded": [
@@ -2837,6 +3754,30 @@
       "105-2_PC_035",
       "107-1_PC_012"
     ]
+  },
+  "national-health-insurance#nature": {
+    "auto": []
+  },
+  "national-health-insurance#premium-calc": {
+    "auto": []
+  },
+  "national-health-insurance#benefits": {
+    "auto": []
+  },
+  "national-health-insurance#reimbursement": {
+    "auto": []
+  },
+  "national-health-insurance#payment": {
+    "auto": []
+  },
+  "national-health-insurance#preventive-services": {
+    "auto": []
+  },
+  "national-health-insurance#health-economics": {
+    "auto": []
+  },
+  "national-health-insurance#insurance-problems": {
+    "auto": []
   },
   "national-health-insurance#questions": {
     "auto": [],
@@ -2871,10 +3812,16 @@
   "neuro-assessment#pupils": {
     "auto": []
   },
+  "neuro-assessment#pupils~2": {
+    "auto": []
+  },
   "neuro-assessment#muscle-strength": {
     "auto": []
   },
   "neuro-assessment#reflexes": {
+    "auto": []
+  },
+  "neuro-assessment#reflexes~2": {
     "auto": []
   },
   "neuro-assessment#cerebellum-meninges": {
@@ -2883,16 +3830,19 @@
   "neuro-assessment#diagnostics": {
     "auto": []
   },
+  "neuro-assessment#diagnostics~2": {
+    "auto": []
+  },
   "neuro-assessment#questions": {
     "auto": [
+      "115-3_OP_030",
+      "115-3_MS_039",
+      "115-3_BM_003",
       "115-2_MS_050",
       "115-2_MS_048",
       "115-2_MS_004",
       "115-2_FA_008",
-      "115-1_MS_009",
-      "115-1_MS_003",
-      "114-3_OP_049",
-      "114-3_OP_042"
+      "115-1_MS_009"
     ],
     "excluded": [
       "115-2_MS_048",
@@ -2955,7 +3905,13 @@
   "newborn-care#immediate-care": {
     "auto": []
   },
+  "newborn-care#cord-care": {
+    "auto": []
+  },
   "newborn-care#diaper-rash": {
+    "auto": []
+  },
+  "newborn-care#diaper-rash~2": {
     "auto": []
   },
   "newborn-care#weight-feeding": {
@@ -2969,6 +3925,7 @@
   },
   "newborn-care#questions": {
     "auto": [
+      "115-3_OP_017",
       "114-1_OP_019",
       "114-1_OP_017",
       "113-1_OP_036",
@@ -2986,7 +3943,16 @@
       "105-1_OP_028"
     ]
   },
+  "notifiable-diseases#categories": {
+    "auto": []
+  },
+  "notifiable-diseases#epidemiology-terms": {
+    "auto": []
+  },
   "notifiable-diseases#control-principles": {
+    "auto": []
+  },
+  "notifiable-diseases#control-principles~2": {
     "auto": []
   },
   "notifiable-diseases#questions": {
@@ -3050,16 +4016,6 @@
   },
   "nursing-concepts-health#profession": {
     "auto": []
-  },
-  "nursing-concepts-health#questions": {
-    "auto": [],
-    "excluded": [
-      "105-1_FA_006",
-      "113-3_FA_002",
-      "115-1_FA_003",
-      "110-2_FA_016",
-      "107-2_FA_003"
-    ]
   },
   "nursing-process#characteristics": {
     "auto": []
@@ -3169,23 +4125,19 @@
   "observation-communication#phases": {
     "auto": []
   },
-  "observation-communication#questions": {
-    "auto": [],
-    "excluded": [
-      "111-2_FA_010",
-      "106-2_FA_007",
-      "114-1_FA_009",
-      "112-3_FA_005",
-      "106-1_FA_010"
-    ]
-  },
   "obstetric-nursing-foundations#history": {
     "auto": []
   },
   "obstetric-nursing-foundations#family-centered": {
     "auto": []
   },
+  "obstetric-nursing-foundations#family-centered~2": {
+    "auto": []
+  },
   "obstetric-nursing-foundations#gentle-birth": {
+    "auto": []
+  },
+  "obstetric-nursing-foundations#gentle-birth~2": {
     "auto": []
   },
   "obstetric-nursing-foundations#childbirth-education": {
@@ -3202,6 +4154,7 @@
   },
   "obstetric-nursing-foundations#questions": {
     "auto": [
+      "115-3_OP_001",
       "115-2_OP_035",
       "115-1_OP_035",
       "115-1_OP_004",
@@ -3210,8 +4163,7 @@
       "113-2_OP_001",
       "112-3_OP_002",
       "111-1_OP_046",
-      "111-1_OP_045",
-      "111-1_OP_001"
+      "111-1_OP_045"
     ],
     "excluded": [
       "115-2_OP_035",
@@ -3223,6 +4175,39 @@
       "111-1_OP_045",
       "111-1_OP_001"
     ]
+  },
+  "occupational-health-nursing#administration": {
+    "auto": []
+  },
+  "occupational-health-nursing#staffing": {
+    "auto": []
+  },
+  "occupational-health-nursing#injury": {
+    "auto": []
+  },
+  "occupational-health-nursing#disease": {
+    "auto": []
+  },
+  "occupational-health-nursing#work": {
+    "auto": []
+  },
+  "occupational-health-nursing#hazards": {
+    "auto": []
+  },
+  "occupational-health-nursing#health-exam": {
+    "auto": []
+  },
+  "occupational-health-nursing#health-management": {
+    "auto": []
+  },
+  "occupational-health-nursing#maternal-protection": {
+    "auto": []
+  },
+  "occupational-health-nursing#admin": {
+    "auto": []
+  },
+  "occupational-health-nursing#roles": {
+    "auto": []
   },
   "occupational-health-nursing#questions": {
     "auto": [],
@@ -3273,6 +4258,9 @@
   "older-adult-chronic-disease#frailty": {
     "auto": []
   },
+  "older-adult-chronic-disease#frailty~2": {
+    "auto": []
+  },
   "older-adult-chronic-disease#osteoporosis": {
     "auto": []
   },
@@ -3303,10 +4291,49 @@
       "111-1_PC_073"
     ]
   },
+  "pain-management#gate-control": {
+    "auto": []
+  },
+  "pain-management#types": {
+    "auto": []
+  },
+  "pain-management#assessment": {
+    "auto": []
+  },
   "pain-management#assessment-principles": {
     "auto": []
   },
+  "pain-management#assessment-principles~2": {
+    "auto": []
+  },
+  "pain-management#pqrst": {
+    "auto": []
+  },
+  "pain-management#scales": {
+    "auto": []
+  },
+  "pain-management#analgesic-principles": {
+    "auto": []
+  },
+  "pain-management#ladder": {
+    "auto": []
+  },
+  "pain-management#breakthrough": {
+    "auto": []
+  },
+  "pain-management#routes": {
+    "auto": []
+  },
+  "pain-management#pca": {
+    "auto": []
+  },
   "pain-management#non-pharmacologic": {
+    "auto": []
+  },
+  "pain-management#end-of-life": {
+    "auto": []
+  },
+  "pain-management#evaluation": {
     "auto": []
   },
   "pain-management#questions": {
@@ -3341,16 +4368,16 @@
   },
   "pain-management#questions~2": {
     "auto": [
+      "115-3_MS_020",
+      "115-3_FA_020",
+      "115-3_BM_033",
+      "115-3_BM_004",
       "115-2_OP_033",
       "115-2_FA_032",
       "114-3_OP_032",
       "114-3_FA_017",
       "114-3_BM_033",
-      "114-2_FA_018",
-      "114-2_FA_009",
-      "114-1_PC_017",
-      "114-1_OP_032",
-      "114-1_FA_033"
+      "114-2_FA_018"
     ],
     "excluded": [
       "115-2_OP_033",
@@ -3370,6 +4397,9 @@
     "auto": []
   },
   "patient-safety-environment#fall-prevention": {
+    "auto": []
+  },
+  "patient-safety-environment#fall-prevention~2": {
     "auto": []
   },
   "patient-safety-environment#restraint": {
@@ -3422,6 +4452,9 @@
   "pediatric-injuries#home-safety": {
     "auto": []
   },
+  "pediatric-injuries#poisoning": {
+    "auto": []
+  },
   "pediatric-injuries#antidotes": {
     "auto": []
   },
@@ -3466,11 +4499,15 @@
   "pediatric-nursing-foundations#family-centered": {
     "auto": []
   },
+  "pediatric-nursing-foundations#family-centered~2": {
+    "auto": []
+  },
   "pediatric-nursing-foundations#policy": {
     "auto": []
   },
   "pediatric-nursing-foundations#questions": {
     "auto": [
+      "115-3_OP_001",
       "115-2_OP_035",
       "115-1_OP_035",
       "114-2_OP_013",
@@ -3479,8 +4516,7 @@
       "112-3_PC_032",
       "112-3_OP_028",
       "111-2_PC_058",
-      "111-2_FA_073",
-      "111-1_OP_046"
+      "111-2_FA_073"
     ],
     "excluded": [
       "115-2_OP_035",
@@ -3510,6 +4546,9 @@
   "postpartum-care#perineal-care": {
     "auto": []
   },
+  "postpartum-care#perineal-care~2": {
+    "auto": []
+  },
   "postpartum-care#afterpain-care": {
     "auto": []
   },
@@ -3517,6 +4556,9 @@
     "auto": []
   },
   "postpartum-care#cesarean-care": {
+    "auto": []
+  },
+  "postpartum-care#cesarean-care~2": {
     "auto": []
   },
   "postpartum-care#sexuality-contraception": {
@@ -3561,6 +4603,9 @@
   "postpartum-psychosocial-adaptation#rooming-in": {
     "auto": []
   },
+  "postpartum-psychosocial-adaptation#rooming-in~2": {
+    "auto": []
+  },
   "postpartum-psychosocial-adaptation#separated": {
     "auto": []
   },
@@ -3603,6 +4648,9 @@
       "113-2_OP_017"
     ]
   },
+  "prenatal-care#discomforts": {
+    "auto": []
+  },
   "prenatal-care#first-trimester": {
     "auto": []
   },
@@ -3622,6 +4670,9 @@
     "auto": []
   },
   "prenatal-care#diet-principles": {
+    "auto": []
+  },
+  "prenatal-care#diet-principles~2": {
     "auto": []
   },
   "prenatal-care#weight-gain": {
@@ -3655,59 +4706,44 @@
       "107-1_OP_005"
     ]
   },
-  "psychiatric-nursing-foundations#questions": {
-    "auto": [],
-    "excluded": [
-      "114-1_PC_002",
-      "106-2_PC_002",
-      "105-1_PC_003",
-      "111-2_PC_003",
-      "109-1_PC_015",
-      "112-1_PC_001",
-      "112-2_PC_001",
-      "112-1_PC_004",
-      "111-2_PC_037",
-      "106-1_PC_002",
-      "109-1_PC_004",
-      "105-2_PC_004"
-    ]
+  "psychiatric-nursing-foundations#history": {
+    "auto": []
   },
-  "psychodynamic-theories#questions": {
-    "auto": [],
-    "excluded": [
-      "114-3_PC_008",
-      "114-1_PC_001",
-      "113-2_PC_015",
-      "112-3_PC_022",
-      "112-2_PC_003",
-      "110-1_PC_018",
-      "109-2_PC_001",
-      "109-2_PC_004",
-      "108-2_PC_009",
-      "108-1_PC_002",
-      "108-1_PC_003",
-      "107-2_PC_001",
-      "107-2_PC_002",
-      "107-2_PC_022",
-      "107-1_PC_003",
-      "107-1_PC_023",
-      "106-2_PC_003",
-      "106-2_makeup_PC_001",
-      "106-2_makeup_PC_022",
-      "106-2_makeup_PC_026",
-      "106-1_PC_003",
-      "105-1_PC_022",
-      "105-1_PC_024",
-      "115-1_PC_004",
-      "112-2_PC_006",
-      "106-2_makeup_PC_012",
-      "105-1_PC_007",
-      "105-2_PC_002",
-      "106-1_PC_002",
-      "105-2_PC_004",
-      "109-1_PC_004",
-      "113-1_PC_013"
-    ]
+  "psychiatric-nursing-foundations#revolutions": {
+    "auto": []
+  },
+  "psychiatric-nursing-foundations#taiwan": {
+    "auto": []
+  },
+  "psychiatric-nursing-foundations#basic-concepts": {
+    "auto": []
+  },
+  "psychiatric-nursing-foundations#models": {
+    "auto": []
+  },
+  "psychiatric-nursing-foundations#care-delivery": {
+    "auto": []
+  },
+  "psychiatric-nursing-foundations#nurse-roles": {
+    "auto": []
+  },
+  "psychodynamic-theories#etiology-models": {
+    "auto": []
+  },
+  "psychodynamic-theories#three-factors": {
+    "auto": []
+  },
+  "psychodynamic-theories#psychosexual": {
+    "auto": []
+  },
+  "psychodynamic-theories#defense-mechanisms": {
+    "auto": []
+  },
+  "psychodynamic-theories#mechanism-table": {
+    "auto": []
+  },
+  "psychodynamic-theories#nursing-models": {
+    "auto": []
   },
   "respiratory-assessment#measurement": {
     "auto": []
@@ -3716,6 +4752,15 @@
     "auto": []
   },
   "respiratory-assessment#patterns": {
+    "auto": []
+  },
+  "respiratory-assessment#patterns~2": {
+    "auto": []
+  },
+  "respiratory-assessment#physical-exam": {
+    "auto": []
+  },
+  "respiratory-assessment#palpation-percussion": {
     "auto": []
   },
   "respiratory-assessment#voice-sounds": {
@@ -3727,7 +4772,13 @@
   "respiratory-assessment#pulse-oximetry": {
     "auto": []
   },
+  "respiratory-assessment#pulse-oximetry~2": {
+    "auto": []
+  },
   "respiratory-assessment#bronchoscopy": {
+    "auto": []
+  },
+  "respiratory-assessment#bronchoscopy~2": {
     "auto": []
   },
   "respiratory-assessment#thoracentesis": {
@@ -3738,14 +4789,14 @@
   },
   "respiratory-assessment#questions": {
     "auto": [
+      "115-3_FA_024",
       "115-1_OP_035",
       "115-1_OP_034",
       "115-1_MS_032",
       "115-1_MS_010",
       "115-1_FA_008",
       "114-3_MS_033",
-      "114-3_MS_032",
-      "114-3_FA_025"
+      "114-3_MS_032"
     ],
     "excluded": [
       "115-1_OP_034",
@@ -3795,15 +4846,14 @@
   "sleep-rest#measures": {
     "auto": []
   },
-  "sleep-rest#questions": {
-    "auto": [],
-    "excluded": [
-      "109-2_FA_045",
-      "105-1_FA_050",
-      "106-2_FA_050",
-      "110-2_FA_047",
-      "108-1_FA_045"
-    ]
+  "stem-cell-transplant#cell-sources": {
+    "auto": []
+  },
+  "stem-cell-transplant#vod": {
+    "auto": []
+  },
+  "stem-cell-transplant#gvhd": {
+    "auto": []
   },
   "stem-cell-transplant#questions": {
     "auto": [],
@@ -3822,6 +4872,7 @@
   },
   "stem-cell-transplant#questions~2": {
     "auto": [
+      "115-3_MS_018",
       "113-1_MS_025",
       "112-2_OP_072",
       "112-2_MS_033",
@@ -3830,8 +4881,7 @@
       "111-1_MS_037",
       "110-1_MS_041",
       "110-1_BM_073",
-      "109-1_BM_041",
-      "108-2_MS_035"
+      "109-1_BM_041"
     ],
     "excluded": [
       "112-2_MS_033",
@@ -3843,7 +4893,25 @@
       "108-2_MS_035"
     ]
   },
+  "transfusion-reactions#products": {
+    "auto": []
+  },
   "transfusion-reactions#before": {
+    "auto": []
+  },
+  "transfusion-reactions#before~2": {
+    "auto": []
+  },
+  "transfusion-reactions#during": {
+    "auto": []
+  },
+  "transfusion-reactions#reaction-response": {
+    "auto": []
+  },
+  "transfusion-reactions#reactions": {
+    "auto": []
+  },
+  "transfusion-reactions#rhig": {
     "auto": []
   },
   "transfusion-reactions#questions": {
@@ -3875,6 +4943,45 @@
       "106-2_makeup_BM_077",
       "115-2_OP_042"
     ]
+  },
+  "vital-statistics#ratio-proportion-rate": {
+    "auto": []
+  },
+  "vital-statistics#incidence-prevalence": {
+    "auto": []
+  },
+  "vital-statistics#prevalence": {
+    "auto": []
+  },
+  "vital-statistics#incidence-prevalence-examples": {
+    "auto": []
+  },
+  "vital-statistics#maternal-infant": {
+    "auto": []
+  },
+  "vital-statistics#standardization": {
+    "auto": []
+  },
+  "vital-statistics#fertility": {
+    "auto": []
+  },
+  "vital-statistics#natural-social-increase": {
+    "auto": []
+  },
+  "vital-statistics#dependency": {
+    "auto": []
+  },
+  "vital-statistics#aging-society": {
+    "auto": []
+  },
+  "vital-statistics#population-pyramid": {
+    "auto": []
+  },
+  "vital-statistics#life-expectancy": {
+    "auto": []
+  },
+  "vital-statistics#data-sources": {
+    "auto": []
   },
   "vital-statistics#questions": {
     "auto": [],
@@ -3937,6 +5044,9 @@
   "arterial-line#exam-points": {
     "auto": []
   },
+  "arterial-line#allen-test": {
+    "auto": []
+  },
   "arterial-line#questions": {
     "auto": [
       "115-2_MS_020",
@@ -3960,19 +5070,25 @@
   "artificial-airway#nursing": {
     "auto": []
   },
+  "artificial-airway#nursing~2": {
+    "auto": []
+  },
+  "artificial-airway#tracheostomy": {
+    "auto": []
+  },
   "artificial-airway#bag-valve-mask": {
     "auto": []
   },
   "artificial-airway#questions": {
     "auto": [
+      "115-3_MS_046",
+      "115-3_FA_009",
       "115-2_MS_015",
       "115-1_OP_034",
       "115-1_MS_035",
       "114-3_MS_008",
       "114-3_FA_034",
-      "114-2_PC_047",
-      "114-2_FA_004",
-      "113-3_OP_036"
+      "114-2_PC_047"
     ],
     "excluded": [
       "115-2_MS_015",
@@ -3982,11 +5098,18 @@
   "central-venous-catheter#exam-points": {
     "auto": []
   },
+  "central-venous-catheter#cvp": {
+    "auto": []
+  },
   "central-venous-catheter#pulmonary-artery-catheter": {
+    "auto": []
+  },
+  "central-venous-catheter#alarms": {
     "auto": []
   },
   "central-venous-catheter#questions": {
     "auto": [
+      "115-3_MS_050",
       "115-2_FA_030",
       "115-2_FA_016",
       "114-2_MS_016",
@@ -3997,8 +5120,7 @@
       "111-1_FA_044",
       "110-1_MS_033",
       "110-1_MS_032",
-      "110-1_FA_062",
-      "110-1_FA_015"
+      "110-1_FA_062"
     ],
     "excluded": [
       "115-2_FA_030",
@@ -4023,14 +5145,14 @@
   },
   "chest-tube#questions": {
     "auto": [
+      "115-3_MS_022",
       "115-2_OP_040",
       "115-2_MS_033",
       "113-2_MS_031",
       "112-3_MS_034",
       "112-2_MS_051",
       "112-1_MS_056",
-      "112-1_MS_051",
-      "111-2_MS_054"
+      "112-1_MS_051"
     ],
     "excluded": [
       "115-2_MS_033",
@@ -4109,14 +5231,14 @@
   },
   "mechanical-ventilation#questions": {
     "auto": [
+      "115-3_OP_049",
+      "115-3_OP_035",
       "115-1_OP_034",
       "115-1_MS_033",
       "114-3_MS_048",
       "113-2_MS_036",
       "112-3_FA_032",
-      "112-1_OP_054",
-      "111-2_OP_054",
-      "111-1_OP_057"
+      "112-1_OP_054"
     ]
   },
   "acute-kidney-injury#causes": {
@@ -4129,6 +5251,18 @@
     "auto": []
   },
   "acute-kidney-injury#dialysis-indications": {
+    "auto": []
+  },
+  "adhd#manifestations": {
+    "auto": []
+  },
+  "adhd#treatment": {
+    "auto": []
+  },
+  "adhd#nursing": {
+    "auto": []
+  },
+  "adhd#nursing-principles": {
     "auto": []
   },
   "adhd#questions": {
@@ -4153,14 +5287,14 @@
   },
   "adrenal-insufficiency#questions": {
     "auto": [
+      "115-3_BM_039",
       "113-3_MS_042",
       "113-2_MS_042",
       "112-2_MS_069",
       "110-1_MS_068",
       "109-2_BM_024",
       "109-1_MS_065",
-      "106-2_makeup_MS_071",
-      "106-2_makeup_MS_070"
+      "106-2_makeup_MS_071"
     ],
     "excluded": [
       "112-2_MS_069",
@@ -4168,6 +5302,21 @@
       "106-2_makeup_MS_071",
       "106-2_makeup_MS_070"
     ]
+  },
+  "alcohol-use-disorder#pharmacology": {
+    "auto": []
+  },
+  "alcohol-use-disorder#intoxication": {
+    "auto": []
+  },
+  "alcohol-use-disorder#withdrawal": {
+    "auto": []
+  },
+  "alcohol-use-disorder#wernicke-korsakoff": {
+    "auto": []
+  },
+  "alcohol-use-disorder#nursing-goals": {
+    "auto": []
   },
   "alcohol-use-disorder#questions": {
     "auto": [],
@@ -4182,6 +5331,9 @@
       "115-1_BM_036"
     ]
   },
+  "allergic-contact-dermatitis-latex#acd": {
+    "auto": []
+  },
   "allergic-contact-dermatitis-latex#questions": {
     "auto": [],
     "excluded": [
@@ -4194,6 +5346,12 @@
   "allergic-rhinitis#clinical": {
     "auto": []
   },
+  "allergic-rhinitis#antihistamine-choice": {
+    "auto": []
+  },
+  "allergic-rhinitis#environment": {
+    "auto": []
+  },
   "allergic-rhinitis#questions": {
     "auto": [],
     "excluded": [
@@ -4202,6 +5360,15 @@
       "107-1_MS_049",
       "115-1_BM_037"
     ]
+  },
+  "anaphylaxis#pathophysiology": {
+    "auto": []
+  },
+  "anaphylaxis#emergency-treatment": {
+    "auto": []
+  },
+  "anaphylaxis#nursing": {
+    "auto": []
   },
   "anaphylaxis#questions": {
     "auto": [],
@@ -4239,11 +5406,53 @@
   "anemias#polycythemia": {
     "auto": []
   },
+  "anemias#polycythemia~2": {
+    "auto": []
+  },
   "anemias#questions": {
     "auto": [],
     "excluded": [
       "113-1_OP_005"
     ]
+  },
+  "anxiety-disorders#levels": {
+    "auto": []
+  },
+  "anxiety-disorders#peplau-levels": {
+    "auto": []
+  },
+  "anxiety-disorders#types": {
+    "auto": []
+  },
+  "anxiety-disorders#assessment": {
+    "auto": []
+  },
+  "anxiety-disorders#etiology": {
+    "auto": []
+  },
+  "anxiety-disorders#disorders": {
+    "auto": []
+  },
+  "anxiety-disorders#panic-disorder": {
+    "auto": []
+  },
+  "anxiety-disorders#phobias": {
+    "auto": []
+  },
+  "anxiety-disorders#gad": {
+    "auto": []
+  },
+  "anxiety-disorders#separation-anxiety": {
+    "auto": []
+  },
+  "anxiety-disorders#nursing": {
+    "auto": []
+  },
+  "anxiety-disorders#nursing-principles": {
+    "auto": []
+  },
+  "anxiety-disorders#panic-nursing": {
+    "auto": []
   },
   "anxiety-disorders#questions": {
     "auto": [],
@@ -4275,6 +5484,12 @@
   "ards-respiratory-failure#respiratory-failure": {
     "auto": []
   },
+  "ards-respiratory-failure#respiratory-failure~2": {
+    "auto": []
+  },
+  "ards-respiratory-failure#ards": {
+    "auto": []
+  },
   "ards-respiratory-failure#ards-pathophysiology": {
     "auto": []
   },
@@ -4290,8 +5505,12 @@
   "ards-respiratory-failure#neonatal-rds": {
     "auto": []
   },
+  "ards-respiratory-failure#neonatal-rds~2": {
+    "auto": []
+  },
   "ards-respiratory-failure#questions": {
     "auto": [
+      "115-3_MS_047",
       "115-2_MS_036",
       "115-1_OP_034",
       "115-1_MS_033",
@@ -4300,8 +5519,7 @@
       "114-2_MS_034",
       "114-1_MS_033",
       "113-2_MS_036",
-      "112-3_OP_036",
-      "112-2_MS_056"
+      "112-3_OP_036"
     ],
     "excluded": [
       "115-1_OP_034",
@@ -4316,10 +5534,16 @@
   "arrhythmias#sinus": {
     "auto": []
   },
+  "arrhythmias#flutter": {
+    "auto": []
+  },
   "arrhythmias#af": {
     "auto": []
   },
   "arrhythmias#psvt": {
+    "auto": []
+  },
+  "arrhythmias#psvt~2": {
     "auto": []
   },
   "arrhythmias#vf": {
@@ -4337,8 +5561,13 @@
   "arrhythmias#icd": {
     "auto": []
   },
+  "arrhythmias#icd~2": {
+    "auto": []
+  },
   "arrhythmias#questions": {
     "auto": [
+      "115-3_BM_036",
+      "115-3_BM_035",
       "115-2_MS_019",
       "115-2_BM_037",
       "114-2_MS_019",
@@ -4348,9 +5577,7 @@
       "113-2_FA_017",
       "113-1_MS_049",
       "113-1_MS_019",
-      "113-1_FA_024",
-      "112-3_MS_018",
-      "112-3_BM_037"
+      "113-1_FA_024"
     ],
     "excluded": [
       "114-2_MS_019",
@@ -4361,10 +5588,28 @@
       "112-3_BM_037"
     ]
   },
+  "asthma#inflammation": {
+    "auto": []
+  },
+  "asthma#pathology": {
+    "auto": []
+  },
   "asthma#pef": {
     "auto": []
   },
+  "asthma#pef~2": {
+    "auto": []
+  },
+  "asthma#symptom-control": {
+    "auto": []
+  },
   "asthma#pediatric": {
+    "auto": []
+  },
+  "asthma#pediatric~2": {
+    "auto": []
+  },
+  "asthma#nursing": {
     "auto": []
   },
   "asthma#questions": {
@@ -4383,6 +5628,24 @@
       "107-1_BM_039",
       "115-2_MS_030"
     ]
+  },
+  "autism-spectrum-disorder#manifestations": {
+    "auto": []
+  },
+  "autism-spectrum-disorder#core-symptoms": {
+    "auto": []
+  },
+  "autism-spectrum-disorder#etiology-prognosis": {
+    "auto": []
+  },
+  "autism-spectrum-disorder#nursing": {
+    "auto": []
+  },
+  "autism-spectrum-disorder#nursing-principles": {
+    "auto": []
+  },
+  "autism-spectrum-disorder#parent-education": {
+    "auto": []
   },
   "autism-spectrum-disorder#questions": {
     "auto": [],
@@ -4407,6 +5670,21 @@
       "107-2_OP_053",
       "107-1_OP_057"
     ]
+  },
+  "autoimmune-diseases#tolerance": {
+    "auto": []
+  },
+  "autoimmune-diseases#disease-table": {
+    "auto": []
+  },
+  "autoimmune-diseases#scleroderma": {
+    "auto": []
+  },
+  "autoimmune-diseases#sjogren": {
+    "auto": []
+  },
+  "autoimmune-diseases#amyloidosis": {
+    "auto": []
   },
   "autoimmune-diseases#questions": {
     "auto": [],
@@ -4440,6 +5718,9 @@
   "benign-gynecologic-disorders#endometriosis": {
     "auto": []
   },
+  "benign-gynecologic-disorders#endometriosis~2": {
+    "auto": []
+  },
   "benign-gynecologic-disorders#prolapse": {
     "auto": []
   },
@@ -4456,6 +5737,9 @@
     "auto": []
   },
   "benign-gynecologic-disorders#ovarian-benign": {
+    "auto": []
+  },
+  "benign-gynecologic-disorders#ovarian-benign~2": {
     "auto": []
   },
   "benign-gynecologic-disorders#breast": {
@@ -4515,6 +5799,8 @@
   },
   "biliary-pancreatic#questions": {
     "auto": [
+      "115-3_MS_008",
+      "115-3_MS_007",
       "115-2_MS_007",
       "115-1_MS_007",
       "115-1_MS_006",
@@ -4522,9 +5808,7 @@
       "114-3_MS_050",
       "114-3_MS_010",
       "114-2_MS_006",
-      "114-1_MS_009",
-      "113-3_MS_010",
-      "113-3_MS_003"
+      "114-1_MS_009"
     ],
     "excluded": [
       "115-2_MS_007",
@@ -4567,6 +5851,9 @@
   "bleeding-disorders#hemophilia": {
     "auto": []
   },
+  "bleeding-disorders#hemophilia~2": {
+    "auto": []
+  },
   "bleeding-disorders#vitamin-k": {
     "auto": []
   },
@@ -4583,29 +5870,62 @@
   "brain-tumors#manifestations": {
     "auto": []
   },
+  "brain-tumors#manifestations~2": {
+    "auto": []
+  },
   "brain-tumors#treatment": {
     "auto": []
   },
   "brain-tumors#craniotomy-care": {
     "auto": []
   },
+  "brain-tumors#spinal-cord-tumors": {
+    "auto": []
+  },
   "brain-tumors#questions": {
     "auto": [
+      "115-3_OP_035",
       "115-2_OP_049",
       "115-2_MS_024",
       "115-2_MS_005",
       "115-2_BM_030",
       "114-3_OP_045",
       "114-3_FA_033",
-      "114-2_MS_002",
-      "114-1_MS_024"
+      "114-2_MS_002"
     ],
     "excluded": [
       "114-3_OP_045",
       "114-1_MS_024"
     ]
   },
+  "breast-cancer#risk-factors": {
+    "auto": []
+  },
   "breast-cancer#pathology": {
+    "auto": []
+  },
+  "breast-cancer#pathology~2": {
+    "auto": []
+  },
+  "breast-cancer#manifestations": {
+    "auto": []
+  },
+  "breast-cancer#screening": {
+    "auto": []
+  },
+  "breast-cancer#staging": {
+    "auto": []
+  },
+  "breast-cancer#adjuvant": {
+    "auto": []
+  },
+  "breast-cancer#nursing-postop": {
+    "auto": []
+  },
+  "breast-cancer#arm-exercise": {
+    "auto": []
+  },
+  "breast-cancer#lymphedema": {
     "auto": []
   },
   "breast-cancer#questions": {
@@ -4635,6 +5955,8 @@
   },
   "breast-cancer#questions~2": {
     "auto": [
+      "115-3_MS_042",
+      "115-3_BM_029",
       "115-2_MS_026",
       "114-2_BM_040",
       "114-1_PC_042",
@@ -4642,9 +5964,7 @@
       "113-2_MS_033",
       "113-2_FA_015",
       "113-2_BM_024",
-      "113-1_MS_021",
-      "113-1_BM_028",
-      "112-3_MS_024"
+      "113-1_MS_021"
     ],
     "excluded": [
       "114-1_BM_029",
@@ -4665,6 +5985,9 @@
   "burns#systemic": {
     "auto": []
   },
+  "burns#systemic~2": {
+    "auto": []
+  },
   "burns#five-steps": {
     "auto": []
   },
@@ -4675,6 +5998,9 @@
     "auto": []
   },
   "burns#inhalation": {
+    "auto": []
+  },
+  "burns#management": {
     "auto": []
   },
   "burns#resuscitation": {
@@ -4703,6 +6029,9 @@
   },
   "burns#questions": {
     "auto": [
+      "115-3_MS_020",
+      "115-3_FA_026",
+      "115-3_FA_009",
       "115-2_MS_029",
       "114-3_MS_027",
       "114-1_MS_029",
@@ -4711,10 +6040,7 @@
       "113-2_MS_028",
       "113-1_MS_028",
       "112-3_OP_026",
-      "112-2_MS_046",
-      "112-2_MS_045",
-      "112-1_MS_044",
-      "111-2_OP_041"
+      "112-2_MS_046"
     ],
     "excluded": [
       "115-2_MS_029",
@@ -4727,6 +6053,33 @@
       "112-1_MS_044",
       "111-2_OP_041"
     ]
+  },
+  "cancer#prevention-levels": {
+    "auto": []
+  },
+  "cancer#screening": {
+    "auto": []
+  },
+  "cancer#treatment": {
+    "auto": []
+  },
+  "cancer#surgery": {
+    "auto": []
+  },
+  "cancer#radiotherapy": {
+    "auto": []
+  },
+  "cancer#external-beam": {
+    "auto": []
+  },
+  "cancer#brachytherapy": {
+    "auto": []
+  },
+  "cancer#vascular-access": {
+    "auto": []
+  },
+  "cancer#general-care": {
+    "auto": []
   },
   "cancer#questions": {
     "auto": [],
@@ -4764,21 +6117,45 @@
   },
   "cancer#questions~2": {
     "auto": [
+      "115-3_MS_043",
+      "115-3_MS_016",
+      "115-3_MS_015",
+      "115-3_BM_040",
+      "115-3_BM_025",
       "115-2_MS_025",
       "115-2_MS_023",
       "115-2_MS_022",
       "115-2_MS_021",
-      "115-1_MS_025",
-      "115-1_MS_021",
-      "115-1_BM_048",
-      "114-3_PC_041",
-      "114-3_MS_022",
-      "114-3_MS_019"
+      "115-1_MS_025"
     ],
     "excluded": [
       "115-2_MS_022",
       "114-3_PC_041"
     ]
+  },
+  "childhood-infectious-diseases#exanthem-comparison": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#measles-virus": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#rubella-virus": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#congenital-rubella": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#mumps-virus": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#enteroviruses": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#enterovirus-warning-signs": {
+    "auto": []
+  },
+  "childhood-infectious-diseases#enterovirus-care": {
+    "auto": []
   },
   "childhood-infectious-diseases#questions": {
     "auto": [],
@@ -4825,6 +6202,9 @@
     ]
   },
   "chromosomal-disorders#down-syndrome": {
+    "auto": []
+  },
+  "chromosomal-disorders#down-syndrome~2": {
     "auto": []
   },
   "chromosomal-disorders#edwards-patau": {
@@ -4879,6 +6259,33 @@
   "chronic-kidney-disease#nursing-community": {
     "auto": []
   },
+  "cns-infections#csf-physiology": {
+    "auto": []
+  },
+  "cns-infections#csf": {
+    "auto": []
+  },
+  "cns-infections#pathogens": {
+    "auto": []
+  },
+  "cns-infections#meningococcal": {
+    "auto": []
+  },
+  "cns-infections#manifestations": {
+    "auto": []
+  },
+  "cns-infections#lumbar-puncture": {
+    "auto": []
+  },
+  "cns-infections#viral-treatment": {
+    "auto": []
+  },
+  "cns-infections#encephalitis-abscess": {
+    "auto": []
+  },
+  "cns-infections#nursing": {
+    "auto": []
+  },
   "cns-infections#questions": {
     "auto": [],
     "excluded": [
@@ -4919,6 +6326,36 @@
       "113-3_FA_040",
       "111-1_BM_078"
     ]
+  },
+  "colorectal-cancer#risk-factors": {
+    "auto": []
+  },
+  "colorectal-cancer#manifestations": {
+    "auto": []
+  },
+  "colorectal-cancer#screening": {
+    "auto": []
+  },
+  "colorectal-cancer#guaiac-fobt": {
+    "auto": []
+  },
+  "colorectal-cancer#colonoscopy": {
+    "auto": []
+  },
+  "colorectal-cancer#postop": {
+    "auto": []
+  },
+  "colorectal-cancer#ostomy": {
+    "auto": []
+  },
+  "colorectal-cancer#ostomy-types": {
+    "auto": []
+  },
+  "colorectal-cancer#stoma-assessment": {
+    "auto": []
+  },
+  "colorectal-cancer#irrigation": {
+    "auto": []
   },
   "colorectal-cancer#questions": {
     "auto": [],
@@ -4980,6 +6417,9 @@
   "congenital-heart-disease#left-to-right": {
     "auto": []
   },
+  "congenital-heart-disease#tof": {
+    "auto": []
+  },
   "congenital-heart-disease#tof-surgery": {
     "auto": []
   },
@@ -5004,6 +6444,7 @@
   },
   "congenital-heart-disease#questions": {
     "auto": [
+      "115-3_PC_044",
       "115-2_OP_040",
       "115-1_OP_040",
       "114-3_OP_041",
@@ -5022,8 +6463,7 @@
       "111-1_OP_066",
       "111-1_OP_065",
       "111-1_OP_064",
-      "110-2_OP_066",
-      "110-2_OP_065"
+      "110-2_OP_066"
     ],
     "excluded": [
       "115-1_OP_040",
@@ -5039,6 +6479,9 @@
   "copd#bronchitis-vs-emphysema": {
     "auto": []
   },
+  "copd#bronchitis-vs-emphysema~2": {
+    "auto": []
+  },
   "copd#manifestations": {
     "auto": []
   },
@@ -5046,6 +6489,9 @@
     "auto": []
   },
   "copd#drugs": {
+    "auto": []
+  },
+  "copd#drugs~2": {
     "auto": []
   },
   "copd#oxygen": {
@@ -5060,11 +6506,15 @@
   "copd#nursing-community": {
     "auto": []
   },
+  "copd#nursing-community~2": {
+    "auto": []
+  },
   "copd#bronchiectasis": {
     "auto": []
   },
   "copd#questions": {
     "auto": [
+      "115-3_MS_047",
       "115-2_PC_042",
       "114-3_BM_023",
       "114-2_MS_036",
@@ -5073,8 +6523,7 @@
       "113-3_MS_036",
       "113-2_MS_035",
       "113-1_MS_036",
-      "113-1_BM_031",
-      "112-3_MS_037"
+      "113-1_BM_031"
     ],
     "excluded": [
       "115-2_PC_042",
@@ -5180,14 +6629,14 @@
   },
   "coronary-artery-disease#drug-classes": {
     "auto": [
+      "115-3_MS_038",
       "115-1_BM_038",
       "114-2_FA_013",
       "112-1_BM_036",
       "110-1_BM_059",
       "109-2_MS_031",
       "109-1_BM_056",
-      "108-2_MS_025",
-      "108-1_MS_029"
+      "108-2_MS_025"
     ]
   },
   "coronary-artery-disease#drug-classes~2": {
@@ -5228,19 +6677,22 @@
   "cranial-nerve-spine-disorders#headache": {
     "auto": []
   },
+  "cranial-nerve-spine-disorders#headache~2": {
+    "auto": []
+  },
   "cranial-nerve-spine-disorders#disc-surgery-nursing": {
     "auto": []
   },
   "cranial-nerve-spine-disorders#questions": {
     "auto": [
+      "115-3_PC_030",
+      "115-3_MS_029",
+      "115-3_MS_011",
       "115-2_MS_044",
       "115-2_MS_001",
       "115-1_MS_004",
       "114-3_PC_037",
-      "114-3_OP_045",
-      "114-3_FA_006",
-      "114-2_OP_031",
-      "114-2_OP_026"
+      "114-3_OP_045"
     ],
     "excluded": [
       "115-2_MS_044",
@@ -5278,6 +6730,24 @@
       "109-2_MS_068"
     ]
   },
+  "delirium#core-features": {
+    "auto": []
+  },
+  "delirium#etiology": {
+    "auto": []
+  },
+  "delirium#differential": {
+    "auto": []
+  },
+  "delirium#nursing": {
+    "auto": []
+  },
+  "delirium#nursing-priorities": {
+    "auto": []
+  },
+  "delirium#restraint": {
+    "auto": []
+  },
   "delirium#questions": {
     "auto": [],
     "excluded": [
@@ -5294,6 +6764,36 @@
       "105-1_MS_009",
       "110-2_FA_049"
     ]
+  },
+  "dementia#domains": {
+    "auto": []
+  },
+  "dementia#ad-pathology": {
+    "auto": []
+  },
+  "dementia#manifestations": {
+    "auto": []
+  },
+  "dementia#stages": {
+    "auto": []
+  },
+  "dementia#differential": {
+    "auto": []
+  },
+  "dementia#assessment-tools": {
+    "auto": []
+  },
+  "dementia#nursing": {
+    "auto": []
+  },
+  "dementia#communication": {
+    "auto": []
+  },
+  "dementia#taiwan-resources": {
+    "auto": []
+  },
+  "dementia#geriatric-mental-health": {
+    "auto": []
   },
   "dementia#questions": {
     "auto": [],
@@ -5373,6 +6873,9 @@
   "diabetes-insipidus-siadh#comparison": {
     "auto": []
   },
+  "diabetes-insipidus-siadh#diabetes-insipidus": {
+    "auto": []
+  },
   "diabetes-insipidus-siadh#di-nursing": {
     "auto": []
   },
@@ -5427,14 +6930,14 @@
   },
   "diabetes#type1": {
     "auto": [
+      "115-3_OP_033",
       "115-2_OP_045",
       "115-1_OP_044",
       "115-1_BM_029",
       "114-3_OP_044",
       "114-1_OP_033",
       "113-3_FA_025",
-      "112-2_MS_073",
-      "112-1_OP_072"
+      "112-2_MS_073"
     ]
   },
   "diabetes#type2": {
@@ -5483,6 +6986,7 @@
   },
   "diabetes#hypoglycemia": {
     "auto": [
+      "115-3_MS_030",
       "115-2_MS_044",
       "114-2_BM_038",
       "112-1_MS_067",
@@ -5491,8 +6995,7 @@
       "109-2_MS_071",
       "109-1_BM_045",
       "108-1_BM_027",
-      "107-1_MS_027",
-      "106-2_PC_071"
+      "107-1_MS_027"
     ]
   },
   "diabetes#hypoglycemia~2": {
@@ -5500,6 +7003,7 @@
   },
   "diabetes#dka": {
     "auto": [
+      "115-3_FA_024",
       "115-2_OP_045",
       "114-2_FA_027",
       "114-1_MS_042",
@@ -5510,8 +7014,7 @@
       "110-1_MS_072",
       "110-1_MS_023",
       "109-1_OP_076",
-      "109-1_MS_068",
-      "108-2_MS_067"
+      "109-1_MS_068"
     ]
   },
   "diabetes#dka~2": {
@@ -5552,6 +7055,8 @@
   },
   "diabetes#diabetic-foot": {
     "auto": [
+      "115-3_PC_049",
+      "115-3_FA_008",
       "115-1_PC_049",
       "114-2_PC_046",
       "114-2_MS_045",
@@ -5559,9 +7064,7 @@
       "113-3_MS_044",
       "113-2_PC_049",
       "113-2_MS_043",
-      "112-2_PC_080",
-      "111-1_MS_071",
-      "110-2_FA_040"
+      "112-2_PC_080"
     ]
   },
   "diabetes#diabetic-foot~2": {
@@ -5569,6 +7072,8 @@
   },
   "diabetes#drug-classes": {
     "auto": [
+      "115-3_OP_033",
+      "115-3_MS_030",
       "115-1_OP_044",
       "114-3_OP_044",
       "114-3_MS_045",
@@ -5576,9 +7081,7 @@
       "114-1_MS_042",
       "113-3_FA_010",
       "113-2_MS_045",
-      "113-1_MS_044",
-      "113-1_BM_038",
-      "112-3_BM_033"
+      "113-1_MS_044"
     ]
   },
   "diabetes#sick-day": {
@@ -5636,14 +7139,14 @@
   },
   "diabetes#exercise": {
     "auto": [
+      "115-3_PC_049",
+      "115-3_MS_030",
       "115-2_PC_036",
       "115-1_OP_044",
       "114-3_OP_044",
       "114-3_MS_045",
       "112-3_PC_048",
-      "112-2_MS_071",
-      "112-2_MS_003",
-      "112-2_FA_009"
+      "112-2_MS_071"
     ]
   },
   "diabetes#exercise~2": {
@@ -5663,6 +7166,9 @@
   "diabetes#prevention~2": {
     "auto": []
   },
+  "ear-disorders#hearing-loss": {
+    "auto": []
+  },
   "ear-disorders#communication": {
     "auto": []
   },
@@ -5675,16 +7181,19 @@
   "ear-disorders#ear-drops": {
     "auto": []
   },
+  "ear-disorders#ear-drops~2": {
+    "auto": []
+  },
   "ear-disorders#questions": {
     "auto": [
+      "115-3_PC_043",
+      "115-3_MS_041",
+      "115-3_MS_010",
       "115-2_MS_014",
       "115-1_MS_030",
       "114-3_OP_043",
       "114-3_OP_030",
-      "114-3_MS_014",
-      "114-2_PC_043",
-      "114-2_OP_031",
-      "114-2_MS_015"
+      "114-3_MS_014"
     ],
     "excluded": [
       "115-2_MS_014",
@@ -5693,6 +7202,15 @@
       "114-3_MS_014",
       "114-2_MS_015"
     ]
+  },
+  "eating-disorders#manifestations": {
+    "auto": []
+  },
+  "eating-disorders#treatment": {
+    "auto": []
+  },
+  "eating-disorders#acute-nursing": {
+    "auto": []
   },
   "eating-disorders#questions": {
     "auto": [],
@@ -5717,14 +7235,14 @@
   },
   "epilepsy#questions": {
     "auto": [
+      "115-3_FA_001",
       "115-1_OP_048",
       "114-3_PC_045",
       "114-3_MS_001",
       "114-2_MS_004",
       "114-2_BM_031",
       "114-1_PC_004",
-      "114-1_MS_004",
-      "114-1_MS_003"
+      "114-1_MS_004"
     ]
   },
   "eye-disorders#cataract": {
@@ -5742,22 +7260,31 @@
   "eye-disorders#rop": {
     "auto": []
   },
+  "eye-disorders#conjunctivitis": {
+    "auto": []
+  },
   "eye-disorders#childhood-vision": {
+    "auto": []
+  },
+  "eye-disorders#childhood-vision~2": {
     "auto": []
   },
   "eye-disorders#eye-medication": {
     "auto": []
   },
+  "eye-disorders#eye-medication~2": {
+    "auto": []
+  },
   "eye-disorders#questions": {
     "auto": [
+      "115-3_PC_030",
+      "115-3_MS_037",
       "115-2_PC_045",
       "115-2_OP_041",
       "115-2_MS_013",
       "115-2_FA_010",
       "115-2_BM_032",
-      "115-1_OP_030",
-      "115-1_OP_029",
-      "115-1_MS_015"
+      "115-1_OP_030"
     ],
     "excluded": [
       "115-2_PC_045",
@@ -5785,6 +7312,9 @@
   "fractures#compartment-syndrome": {
     "auto": []
   },
+  "fractures#cast": {
+    "auto": []
+  },
   "fractures#cast-removal": {
     "auto": []
   },
@@ -5803,8 +7333,13 @@
   "fractures#clavicle-newborn": {
     "auto": []
   },
+  "fractures#clavicle-newborn~2": {
+    "auto": []
+  },
   "fractures#questions": {
     "auto": [
+      "115-3_MS_036",
+      "115-3_FA_023",
       "115-2_OP_050",
       "115-2_OP_030",
       "115-2_MS_011",
@@ -5814,9 +7349,7 @@
       "114-3_OP_032",
       "114-3_MS_013",
       "114-3_MS_012",
-      "114-2_MS_013",
-      "114-2_FA_031",
-      "114-1_PC_048"
+      "114-2_MS_013"
     ],
     "excluded": [
       "115-2_OP_030",
@@ -5830,6 +7363,9 @@
   "glomerular-diseases#exam-points": {
     "auto": []
   },
+  "glomerular-diseases#agn": {
+    "auto": []
+  },
   "glomerular-diseases#agn-diagnosis": {
     "auto": []
   },
@@ -5837,6 +7373,9 @@
     "auto": []
   },
   "glomerular-diseases#cgn": {
+    "auto": []
+  },
+  "glomerular-diseases#nephrotic": {
     "auto": []
   },
   "glomerular-diseases#nephrotic-diagnosis": {
@@ -5851,20 +7390,34 @@
   "glomerular-diseases#polycystic": {
     "auto": []
   },
-  "glomerular-diseases#questions": {
-    "auto": [],
-    "excluded": [
-      "105-1_MS_062",
-      "108-1_MS_064",
-      "110-2_OP_076",
-      "108-2_OP_066",
-      "108-2_OP_077"
-    ]
+  "gynecologic-cancers#cervical": {
+    "auto": []
+  },
+  "gynecologic-cancers#cervical-risk": {
+    "auto": []
+  },
+  "gynecologic-cancers#cervical-screening": {
+    "auto": []
+  },
+  "gynecologic-cancers#cervical-treatment": {
+    "auto": []
   },
   "gynecologic-cancers#endometrial": {
     "auto": []
   },
+  "gynecologic-cancers#endometrial~2": {
+    "auto": []
+  },
+  "gynecologic-cancers#ovarian": {
+    "auto": []
+  },
+  "gynecologic-cancers#vulvar": {
+    "auto": []
+  },
   "gynecologic-cancers#vaginal": {
+    "auto": []
+  },
+  "gynecologic-cancers#gtd": {
     "auto": []
   },
   "gynecologic-cancers#questions": {
@@ -5904,6 +7457,7 @@
   },
   "gynecologic-cancers#questions~2": {
     "auto": [
+      "115-3_OP_025",
       "115-2_OP_024",
       "115-1_OP_025",
       "114-3_OP_024",
@@ -5912,8 +7466,7 @@
       "113-3_FA_027",
       "113-2_OP_025",
       "113-2_BM_024",
-      "113-1_BM_049",
-      "112-3_BM_047"
+      "113-1_BM_049"
     ],
     "excluded": [
       "115-2_OP_024",
@@ -5946,14 +7499,14 @@
   },
   "head-injury#questions": {
     "auto": [
+      "115-3_MS_032",
       "114-1_MS_003",
       "113-2_MS_005",
       "113-2_MS_002",
       "113-1_MS_003",
       "111-2_MS_001",
       "111-2_FA_027",
-      "111-1_MS_006",
-      "110-2_MS_001"
+      "111-1_MS_006"
     ],
     "excluded": [
       "114-1_MS_003",
@@ -5962,6 +7515,27 @@
       "111-1_MS_006",
       "110-2_MS_001"
     ]
+  },
+  "head-neck-cancers#npc": {
+    "auto": []
+  },
+  "head-neck-cancers#npc-radiotherapy": {
+    "auto": []
+  },
+  "head-neck-cancers#oral": {
+    "auto": []
+  },
+  "head-neck-cancers#oral-postop": {
+    "auto": []
+  },
+  "head-neck-cancers#laryngeal": {
+    "auto": []
+  },
+  "head-neck-cancers#laryngectomy-types": {
+    "auto": []
+  },
+  "head-neck-cancers#laryngectomy-care": {
+    "auto": []
   },
   "head-neck-cancers#questions": {
     "auto": [],
@@ -6025,14 +7599,14 @@
   },
   "heart-failure#ejection-fraction": {
     "auto": [
+      "115-3_MS_011",
+      "115-3_BM_008",
+      "115-3_BM_006",
       "115-2_MS_016",
       "115-1_MS_019",
       "115-1_BM_038",
       "114-3_MS_037",
-      "114-3_MS_024",
-      "114-3_BM_011",
-      "114-1_MS_019",
-      "113-3_FA_024"
+      "114-3_MS_024"
     ]
   },
   "heart-failure#causes": {
@@ -6066,12 +7640,12 @@
   },
   "heart-failure#physical-assessment": {
     "auto": [
+      "115-3_MS_050",
       "115-2_FA_016",
       "114-2_MS_016",
       "114-1_MS_018",
       "113-3_FA_015",
-      "113-2_MS_020",
-      "113-2_MS_017"
+      "113-2_MS_020"
     ]
   },
   "heart-failure#physical-assessment~2": {
@@ -6123,6 +7697,7 @@
   },
   "heart-failure#other-drugs": {
     "auto": [
+      "115-3_OP_040",
       "114-3_OP_040",
       "114-3_FA_011",
       "114-2_FA_007",
@@ -6131,12 +7706,12 @@
       "114-1_MS_019",
       "114-1_BM_035",
       "113-3_OP_040",
-      "113-2_FA_024",
-      "113-2_FA_017"
+      "113-2_FA_024"
     ]
   },
   "heart-failure#activity": {
     "auto": [
+      "115-3_OP_040",
       "115-2_MS_017",
       "114-3_MS_024",
       "114-1_OP_040",
@@ -6145,8 +7720,7 @@
       "112-1_MS_057",
       "111-1_OP_065",
       "110-2_OP_064",
-      "110-1_MS_049",
-      "110-1_FA_021"
+      "110-1_MS_049"
     ]
   },
   "heart-failure#prevent-exacerbation": {
@@ -6160,6 +7734,9 @@
     "auto": []
   },
   "high-risk-pregnancy#cardiac": {
+    "auto": []
+  },
+  "high-risk-pregnancy#cardiac~2": {
     "auto": []
   },
   "high-risk-pregnancy#diabetes": {
@@ -6180,6 +7757,9 @@
   "high-risk-pregnancy#late-bleeding": {
     "auto": []
   },
+  "high-risk-pregnancy#late-bleeding~2": {
+    "auto": []
+  },
   "high-risk-pregnancy#hypertensive-disorders": {
     "auto": []
   },
@@ -6191,6 +7771,9 @@
   },
   "high-risk-pregnancy#questions": {
     "auto": [
+      "115-3_OP_023",
+      "115-3_OP_022",
+      "115-3_OP_020",
       "115-2_OP_020",
       "115-2_OP_019",
       "115-1_OP_020",
@@ -6207,10 +7790,7 @@
       "112-2_OP_011",
       "112-1_OP_035",
       "112-1_OP_034",
-      "111-2_OP_032",
-      "111-1_OP_031",
-      "111-1_OP_030",
-      "111-1_OP_011"
+      "111-2_OP_032"
     ],
     "excluded": [
       "115-2_OP_020",
@@ -6227,6 +7807,36 @@
       "111-2_OP_032",
       "111-1_OP_031"
     ]
+  },
+  "hiv-aids#human-immunodeficiency-virus": {
+    "auto": []
+  },
+  "hiv-aids#transmission": {
+    "auto": []
+  },
+  "hiv-aids#stages": {
+    "auto": []
+  },
+  "hiv-aids#diagnosis": {
+    "auto": []
+  },
+  "hiv-aids#opportunistic-infections": {
+    "auto": []
+  },
+  "hiv-aids#art": {
+    "auto": []
+  },
+  "hiv-aids#occupational-exposure": {
+    "auto": []
+  },
+  "hiv-aids#vertical-transmission": {
+    "auto": []
+  },
+  "hiv-aids#vaccination": {
+    "auto": []
+  },
+  "hiv-aids#nursing": {
+    "auto": []
   },
   "hiv-aids#questions": {
     "auto": [],
@@ -6279,6 +7889,8 @@
   },
   "hypertension#secondary-causes": {
     "auto": [
+      "115-3_MS_028",
+      "115-3_MS_011",
       "114-3_BM_017",
       "113-3_MS_018",
       "109-1_BM_049",
@@ -6304,18 +7916,19 @@
   },
   "hypertension#target-organ-damage": {
     "auto": [
+      "115-3_MS_028",
       "114-2_BM_033",
       "113-3_MS_018",
       "112-3_BM_040",
       "111-2_BM_035",
       "110-2_BM_059",
       "109-1_MS_062",
-      "109-1_FA_040",
-      "107-1_MS_025"
+      "109-1_FA_040"
     ]
   },
   "hypertension#hypertensive-crisis": {
     "auto": [
+      "115-3_MS_011",
       "113-3_MS_018",
       "113-1_FA_012",
       "112-3_FA_011",
@@ -6330,6 +7943,8 @@
   },
   "hypertension#drug-classes": {
     "auto": [
+      "115-3_MS_013",
+      "115-3_FA_006",
       "115-2_PC_049",
       "115-2_BM_036",
       "114-3_MS_017",
@@ -6337,9 +7952,7 @@
       "114-3_BM_032",
       "114-3_BM_017",
       "114-2_BM_033",
-      "114-1_MS_037",
-      "113-3_BM_035",
-      "113-3_BM_031"
+      "114-1_MS_037"
     ]
   },
   "hypertension#drug-classes~2": {
@@ -6347,16 +7960,16 @@
   },
   "hypertension#medication-education": {
     "auto": [
+      "115-3_MS_012",
+      "115-3_FA_006",
+      "115-3_FA_005",
       "115-2_PC_049",
       "114-3_MS_023",
       "113-3_PC_032",
       "113-2_PC_050",
       "113-1_PC_035",
       "112-3_FA_011",
-      "112-2_PC_079",
-      "110-2_MS_027",
-      "110-1_PC_077",
-      "110-1_PC_054"
+      "112-2_PC_079"
     ]
   },
   "hypertension#weight-alcohol": {
@@ -6364,6 +7977,8 @@
   },
   "hypertension#other-lifestyle": {
     "auto": [
+      "115-3_MS_012",
+      "115-3_MS_011",
       "115-2_PC_049",
       "114-3_MS_017",
       "113-3_MS_018",
@@ -6371,9 +7986,7 @@
       "110-2_MS_027",
       "110-2_FA_045",
       "110-2_BM_059",
-      "110-1_PC_077",
-      "110-1_PC_054",
-      "110-1_MS_027"
+      "110-1_PC_077"
     ]
   },
   "hypertension#prevention": {
@@ -6388,6 +8001,9 @@
     ]
   },
   "hyperthyroidism#causes": {
+    "auto": []
+  },
+  "hyperthyroidism#causes~2": {
     "auto": []
   },
   "hyperthyroidism#manifestations": {
@@ -6410,14 +8026,14 @@
   },
   "hyperthyroidism#questions": {
     "auto": [
+      "115-3_MS_039",
       "115-1_MS_046",
       "114-1_MS_043",
       "113-3_OP_044",
       "113-1_MS_046",
       "112-3_MS_047",
       "112-3_FA_024",
-      "112-3_BM_034",
-      "112-1_MS_071"
+      "112-3_BM_034"
     ],
     "excluded": [
       "114-1_MS_043",
@@ -6458,6 +8074,7 @@
   },
   "hypotension#neuraxial-anesthesia~2": {
     "auto": [
+      "115-3_OP_011",
       "112-2_OP_013",
       "111-1_OP_012",
       "110-1_OP_002",
@@ -6467,12 +8084,12 @@
   },
   "hypotension#shock": {
     "auto": [
+      "115-3_MS_050",
       "115-2_FA_025",
       "114-2_FA_026",
       "113-1_BM_022",
       "112-2_MS_078",
-      "111-2_MS_078",
-      "109-1_OP_016"
+      "111-2_MS_078"
     ]
   },
   "hypothyroidism#manifestations": {
@@ -6487,16 +8104,19 @@
   "hypothyroidism#myxedema-coma": {
     "auto": []
   },
+  "hypothyroidism#myxedema-coma~2": {
+    "auto": []
+  },
   "hypothyroidism#questions": {
     "auto": [
+      "115-3_MS_031",
       "115-2_OP_046",
       "112-3_BM_038",
       "112-2_MS_074",
       "111-1_MS_073",
       "111-1_MS_069",
       "110-2_MS_069",
-      "109-2_MS_069",
-      "109-1_BM_023"
+      "109-2_MS_069"
     ],
     "excluded": [
       "111-1_MS_069",
@@ -6511,6 +8131,9 @@
     "auto": []
   },
   "increased-icp#manifestations": {
+    "auto": []
+  },
+  "increased-icp#manifestations~2": {
     "auto": []
   },
   "increased-icp#herniation": {
@@ -6530,20 +8153,29 @@
   },
   "increased-icp#questions": {
     "auto": [
+      "115-3_OP_050",
+      "115-3_MS_040",
       "115-2_OP_049",
       "115-2_MS_003",
       "115-2_MS_001",
       "115-1_MS_003",
       "114-3_OP_045",
-      "114-3_MS_005",
-      "114-3_FA_025",
-      "114-2_MS_002"
+      "114-3_MS_005"
     ],
     "excluded": [
       "114-3_OP_045",
       "114-3_MS_005",
       "114-3_FA_025"
     ]
+  },
+  "infectious-diarrhea#food-poisoning": {
+    "auto": []
+  },
+  "infectious-diarrhea#dehydration": {
+    "auto": []
+  },
+  "infectious-diarrhea#nursing": {
+    "auto": []
   },
   "infectious-diarrhea#questions": {
     "auto": [],
@@ -6563,6 +8195,27 @@
       "115-1_PC_039",
       "108-1_OP_057"
     ]
+  },
+  "infective-endocarditis#infective-endocarditis": {
+    "auto": []
+  },
+  "infective-endocarditis#ie-causes": {
+    "auto": []
+  },
+  "infective-endocarditis#ie-mechanism": {
+    "auto": []
+  },
+  "infective-endocarditis#rheumatic-heart-disease": {
+    "auto": []
+  },
+  "infective-endocarditis#myocarditis": {
+    "auto": []
+  },
+  "infective-endocarditis#pericarditis": {
+    "auto": []
+  },
+  "infective-endocarditis#cardiac-tamponade": {
+    "auto": []
   },
   "infective-endocarditis#questions": {
     "auto": [],
@@ -6596,6 +8249,15 @@
       "106-1_MS_025"
     ]
   },
+  "intellectual-disability#diagnosis": {
+    "auto": []
+  },
+  "intellectual-disability#management": {
+    "auto": []
+  },
+  "intellectual-disability#early-intervention": {
+    "auto": []
+  },
   "intellectual-disability#questions": {
     "auto": [],
     "excluded": [
@@ -6606,6 +8268,15 @@
       "107-1_PC_046",
       "109-2_OP_043"
     ]
+  },
+  "kawasaki-disease#clinical": {
+    "auto": []
+  },
+  "kawasaki-disease#criteria": {
+    "auto": []
+  },
+  "kawasaki-disease#ivig-aspirin": {
+    "auto": []
   },
   "kawasaki-disease#questions": {
     "auto": [],
@@ -6618,10 +8289,19 @@
   "labor-complications#dysfunctional-labor": {
     "auto": []
   },
+  "labor-complications#dysfunctional-labor~2": {
+    "auto": []
+  },
   "labor-complications#precipitate-labor": {
     "auto": []
   },
+  "labor-complications#malpresentation": {
+    "auto": []
+  },
   "labor-complications#occiput-posterior": {
+    "auto": []
+  },
+  "labor-complications#occiput-posterior~2": {
     "auto": []
   },
   "labor-complications#shoulder-dystocia": {
@@ -6645,6 +8325,9 @@
       "108-1_OP_062"
     ]
   },
+  "labor-complications#induction": {
+    "auto": []
+  },
   "labor-complications#bishop-score": {
     "auto": []
   },
@@ -6657,11 +8340,19 @@
   "labor-complications#cesarean": {
     "auto": []
   },
+  "labor-complications#cesarean~2": {
+    "auto": []
+  },
   "labor-complications#vbac": {
+    "auto": []
+  },
+  "labor-complications#vbac~2": {
     "auto": []
   },
   "labor-complications#questions": {
     "auto": [
+      "115-3_OP_021",
+      "115-3_OP_007",
       "115-2_OP_021",
       "115-2_OP_007",
       "114-3_OP_018",
@@ -6679,9 +8370,7 @@
       "111-2_OP_017",
       "111-2_FA_034",
       "111-1_OP_016",
-      "111-1_OP_015",
-      "110-2_OP_011",
-      "109-2_OP_038"
+      "111-1_OP_015"
     ],
     "excluded": [
       "115-2_OP_021",
@@ -6700,6 +8389,15 @@
       "111-1_OP_015",
       "110-2_OP_011"
     ]
+  },
+  "leukemia#bone-marrow-aspiration": {
+    "auto": []
+  },
+  "leukemia#all-phases": {
+    "auto": []
+  },
+  "leukemia#nursing-cytopenia": {
+    "auto": []
   },
   "leukemia#prognosis": {
     "auto": []
@@ -6724,6 +8422,7 @@
   },
   "leukemia#questions~2": {
     "auto": [
+      "115-3_OP_042",
       "114-3_MS_018",
       "114-2_OP_044",
       "114-1_OP_043",
@@ -6732,8 +8431,7 @@
       "113-3_BM_023",
       "113-2_OP_044",
       "113-2_OP_041",
-      "113-2_MS_025",
-      "113-1_OP_034"
+      "113-2_MS_025"
     ],
     "excluded": [
       "114-3_MS_018",
@@ -6745,6 +8443,12 @@
       "113-2_MS_025",
       "113-1_OP_034"
     ]
+  },
+  "liver-cancer#risk-factors": {
+    "auto": []
+  },
+  "liver-cancer#tace": {
+    "auto": []
   },
   "liver-cancer#questions": {
     "auto": [],
@@ -6786,6 +8490,9 @@
   "liver-cirrhosis#ascites": {
     "auto": []
   },
+  "liver-cirrhosis#ascites~2": {
+    "auto": []
+  },
   "liver-cirrhosis#varices": {
     "auto": []
   },
@@ -6797,6 +8504,7 @@
   },
   "liver-cirrhosis#questions": {
     "auto": [
+      "115-3_MS_006",
       "115-2_BM_027",
       "115-1_MS_009",
       "115-1_FA_023",
@@ -6805,8 +8513,7 @@
       "114-1_MS_008",
       "114-1_BM_011",
       "113-3_BM_027",
-      "113-3_BM_022",
-      "113-2_BM_022"
+      "113-3_BM_022"
     ],
     "excluded": [
       "115-1_MS_009",
@@ -6843,6 +8550,9 @@
   "lower-gi-disorders#hemorrhoids": {
     "auto": []
   },
+  "lower-gi-disorders#hemorrhoids~2": {
+    "auto": []
+  },
   "lower-gi-disorders#anal-fissure-fistula": {
     "auto": []
   },
@@ -6871,7 +8581,28 @@
       "113-2_BM_040"
     ]
   },
+  "lung-cancer#risk-factors": {
+    "auto": []
+  },
   "lung-cancer#types": {
+    "auto": []
+  },
+  "lung-cancer#types~2": {
+    "auto": []
+  },
+  "lung-cancer#manifestations": {
+    "auto": []
+  },
+  "lung-cancer#diagnosis": {
+    "auto": []
+  },
+  "lung-cancer#treatment": {
+    "auto": []
+  },
+  "lung-cancer#postop": {
+    "auto": []
+  },
+  "lung-cancer#respiratory-care": {
     "auto": []
   },
   "lung-cancer#questions": {
@@ -6894,6 +8625,8 @@
   },
   "lung-cancer#questions~2": {
     "auto": [
+      "115-3_FA_032",
+      "115-3_BM_027",
       "115-2_MS_033",
       "115-2_BM_024",
       "114-3_PC_044",
@@ -6901,9 +8634,7 @@
       "113-3_MS_032",
       "113-2_MS_031",
       "112-1_PC_049",
-      "112-1_PC_043",
-      "112-1_FA_055",
-      "112-1_FA_054"
+      "112-1_PC_043"
     ],
     "excluded": [
       "115-2_MS_033",
@@ -6911,14 +8642,37 @@
       "112-1_PC_043"
     ]
   },
+  "lymphoma-myeloma#hodgkin-vs-nhl": {
+    "auto": []
+  },
   "lymphoma-myeloma#lymphoma-symptoms": {
     "auto": []
   },
   "lymphoma-myeloma#nhl-subtypes": {
     "auto": []
   },
+  "lymphoma-myeloma#staging": {
+    "auto": []
+  },
+  "lymphoma-myeloma#ipi": {
+    "auto": []
+  },
+  "lymphoma-myeloma#myeloma": {
+    "auto": []
+  },
   "lymphoma-myeloma#questions": {
-    "auto": [],
+    "auto": [
+      "115-1_MS_026",
+      "115-1_MS_024",
+      "115-1_MS_022",
+      "114-3_BM_025",
+      "114-1_BM_026",
+      "113-3_MS_026",
+      "113-3_BM_023",
+      "113-2_MS_022",
+      "113-1_MS_023",
+      "112-3_MS_025"
+    ],
     "excluded": [
       "114-3_BM_025",
       "114-1_BM_026",
@@ -6945,35 +8699,22 @@
       "105-1_BM_035"
     ]
   },
-  "lymphoma-myeloma#questions~2": {
-    "auto": [
-      "115-1_MS_026",
-      "115-1_MS_024",
-      "115-1_MS_022",
-      "114-3_BM_025",
-      "114-1_BM_026",
-      "113-3_MS_026",
-      "113-3_BM_023",
-      "113-2_MS_022",
-      "113-1_MS_023",
-      "112-3_MS_025"
-    ],
-    "excluded": [
-      "115-1_MS_026",
-      "115-1_MS_022",
-      "114-3_BM_025",
-      "114-1_BM_026",
-      "113-3_MS_026",
-      "113-3_BM_023",
-      "113-2_MS_022",
-      "113-1_MS_023",
-      "112-3_MS_025"
-    ]
-  },
   "male-reproductive-disorders#testicular-tumors": {
     "auto": []
   },
+  "male-reproductive-disorders#testicular-tumors~2": {
+    "auto": []
+  },
+  "male-reproductive-disorders#varicocele": {
+    "auto": []
+  },
   "male-reproductive-disorders#penis": {
+    "auto": []
+  },
+  "male-reproductive-disorders#penis~2": {
+    "auto": []
+  },
+  "male-reproductive-disorders#ejaculation": {
     "auto": []
   },
   "male-reproductive-disorders#questions": {
@@ -7007,13 +8748,22 @@
   "menstrual-disorders#pcos": {
     "auto": []
   },
+  "menstrual-disorders#pcos~2": {
+    "auto": []
+  },
   "menstrual-disorders#dysmenorrhea": {
     "auto": []
   },
   "menstrual-disorders#pms": {
     "auto": []
   },
+  "menstrual-disorders#pms~2": {
+    "auto": []
+  },
   "menstrual-disorders#menopause": {
+    "auto": []
+  },
+  "menstrual-disorders#menopause~2": {
     "auto": []
   },
   "menstrual-disorders#questions": {
@@ -7051,7 +8801,16 @@
       "110-2_OP_034"
     ]
   },
+  "neonatal-disorders#hyperbilirubinemia": {
+    "auto": []
+  },
   "neonatal-disorders#jaundice-types": {
+    "auto": []
+  },
+  "neonatal-disorders#jaundice-types~2": {
+    "auto": []
+  },
+  "neonatal-disorders#hemolytic-disease": {
     "auto": []
   },
   "neonatal-disorders#kernicterus": {
@@ -7060,10 +8819,19 @@
   "neonatal-disorders#phototherapy": {
     "auto": []
   },
+  "neonatal-disorders#phototherapy~2": {
+    "auto": []
+  },
   "neonatal-disorders#hypoglycemia": {
     "auto": []
   },
+  "neonatal-disorders#hypoglycemia~2": {
+    "auto": []
+  },
   "neonatal-disorders#meconium-aspiration": {
+    "auto": []
+  },
+  "neonatal-disorders#meconium-aspiration~2": {
     "auto": []
   },
   "neonatal-disorders#birth-injuries": {
@@ -7110,6 +8878,9 @@
   "neuromuscular-demyelinating#botulism": {
     "auto": []
   },
+  "neuromuscular-demyelinating#botulism~2": {
+    "auto": []
+  },
   "neuromuscular-demyelinating#guillain-barre": {
     "auto": []
   },
@@ -7119,16 +8890,19 @@
   "neuromuscular-demyelinating#multiple-sclerosis": {
     "auto": []
   },
+  "neuromuscular-demyelinating#multiple-sclerosis~2": {
+    "auto": []
+  },
   "neuromuscular-demyelinating#questions": {
     "auto": [
+      "115-3_MS_003",
       "115-2_PC_038",
       "115-2_MS_048",
       "115-2_BM_044",
       "115-1_MS_002",
       "114-3_PC_037",
       "114-2_PC_037",
-      "114-1_MS_002",
-      "114-1_BM_030"
+      "114-1_MS_002"
     ],
     "excluded": [
       "115-2_PC_038",
@@ -7139,6 +8913,24 @@
       "114-2_PC_037",
       "114-1_MS_002"
     ]
+  },
+  "obsessive-compulsive-disorder#manifestations": {
+    "auto": []
+  },
+  "obsessive-compulsive-disorder#obsessions-compulsions": {
+    "auto": []
+  },
+  "obsessive-compulsive-disorder#etiology": {
+    "auto": []
+  },
+  "obsessive-compulsive-disorder#defenses": {
+    "auto": []
+  },
+  "obsessive-compulsive-disorder#treatment": {
+    "auto": []
+  },
+  "obsessive-compulsive-disorder#nursing-principles": {
+    "auto": []
   },
   "obsessive-compulsive-disorder#questions": {
     "auto": [],
@@ -7195,11 +8987,24 @@
   "osteoporosis#risk-factors": {
     "auto": []
   },
+  "osteoporosis#risk-factors~2": {
+    "auto": []
+  },
   "osteoporosis#clinical": {
+    "auto": []
+  },
+  "osteoporosis#clinical~2": {
+    "auto": []
+  },
+  "osteoporosis#diagnosis": {
+    "auto": []
+  },
+  "osteoporosis#treatment": {
     "auto": []
   },
   "osteoporosis#questions": {
     "auto": [
+      "115-3_BM_030",
       "115-2_BM_039",
       "114-3_OP_003",
       "114-2_MS_011",
@@ -7210,8 +9015,7 @@
       "113-2_MS_019",
       "113-2_BM_038",
       "112-3_BM_016",
-      "112-2_MS_017",
-      "112-1_MS_020"
+      "112-2_MS_017"
     ],
     "excluded": [
       "114-3_OP_003",
@@ -7271,22 +9075,58 @@
   "parkinson-disease#huntington": {
     "auto": []
   },
+  "parkinson-disease#huntington~2": {
+    "auto": []
+  },
   "parkinson-disease#questions": {
     "auto": [
+      "115-3_MS_035",
+      "115-3_BM_032",
       "114-3_BM_034",
       "114-2_MS_001",
       "114-2_BM_032",
       "114-1_MS_001",
       "114-1_FA_017",
-      "113-1_PC_002",
-      "113-1_OP_040",
-      "113-1_BM_004"
+      "113-1_PC_002"
     ],
     "excluded": [
       "113-1_OP_040"
     ]
   },
+  "pediatric-cancers#brain-tumors": {
+    "auto": []
+  },
+  "pediatric-cancers#icp": {
+    "auto": []
+  },
+  "pediatric-cancers#brain-postop": {
+    "auto": []
+  },
+  "pediatric-cancers#neuroblastoma": {
+    "auto": []
+  },
+  "pediatric-cancers#wilms": {
+    "auto": []
+  },
   "pediatric-cancers#bone-tumors": {
+    "auto": []
+  },
+  "pediatric-cancers#bone-tumors~2": {
+    "auto": []
+  },
+  "pediatric-cancers#amputation": {
+    "auto": []
+  },
+  "pediatric-cancers#retinoblastoma": {
+    "auto": []
+  },
+  "pediatric-cancers#nursing": {
+    "auto": []
+  },
+  "pediatric-cancers#vaccination": {
+    "auto": []
+  },
+  "pediatric-cancers#family": {
     "auto": []
   },
   "pediatric-cancers#questions": {
@@ -7320,6 +9160,8 @@
   },
   "pediatric-cancers#questions~2": {
     "auto": [
+      "115-3_OP_044",
+      "115-3_OP_035",
       "115-2_MS_005",
       "115-1_OP_042",
       "114-3_OP_045",
@@ -7327,9 +9169,7 @@
       "114-2_OP_045",
       "114-2_OP_042",
       "114-2_MS_002",
-      "114-1_OP_044",
-      "114-1_MS_023",
-      "113-3_OP_043"
+      "114-1_OP_044"
     ],
     "excluded": [
       "115-2_MS_005",
@@ -7346,6 +9186,9 @@
     "auto": []
   },
   "pediatric-endocrine#congenital-hypothyroidism": {
+    "auto": []
+  },
+  "pediatric-endocrine#congenital-hypothyroidism~2": {
     "auto": []
   },
   "pediatric-endocrine#cah": {
@@ -7368,14 +9211,14 @@
   },
   "pediatric-endocrine#questions": {
     "auto": [
+      "115-3_PC_043",
+      "115-3_OP_019",
       "114-3_OP_043",
       "114-2_OP_046",
       "114-1_OP_042",
       "113-2_OP_043",
       "113-1_OP_044",
-      "113-1_OP_043",
-      "112-2_OP_071",
-      "112-1_OP_048"
+      "113-1_OP_043"
     ],
     "excluded": [
       "114-3_OP_043",
@@ -7393,6 +9236,12 @@
   "pediatric-genitourinary#physiology": {
     "auto": []
   },
+  "pediatric-genitourinary#procedures": {
+    "auto": []
+  },
+  "pediatric-genitourinary#vur": {
+    "auto": []
+  },
   "pediatric-genitourinary#cryptorchidism": {
     "auto": []
   },
@@ -7401,14 +9250,6 @@
   },
   "pediatric-genitourinary#wilms": {
     "auto": []
-  },
-  "pediatric-genitourinary#questions": {
-    "auto": [],
-    "excluded": [
-      "105-2_OP_076",
-      "111-1_OP_074",
-      "110-1_OP_076"
-    ]
   },
   "pediatric-gi#infant-physiology": {
     "auto": []
@@ -7455,6 +9296,7 @@
   },
   "pediatric-gi#questions": {
     "auto": [
+      "115-3_PC_043",
       "115-2_OP_047",
       "115-1_OP_047",
       "115-1_OP_045",
@@ -7463,8 +9305,7 @@
       "114-1_OP_046",
       "113-3_OP_026",
       "113-2_OP_046",
-      "113-1_OP_046",
-      "113-1_OP_045"
+      "113-1_OP_046"
     ],
     "excluded": [
       "115-1_OP_047",
@@ -7540,19 +9381,25 @@
   "pediatric-neuro#reye-syndrome": {
     "auto": []
   },
+  "pediatric-neuro#reye-syndrome~2": {
+    "auto": []
+  },
   "pediatric-neuro#newborn-reflexes": {
+    "auto": []
+  },
+  "pediatric-neuro#newborn-reflexes~2": {
     "auto": []
   },
   "pediatric-neuro#questions": {
     "auto": [
+      "115-3_BM_009",
       "115-1_OP_050",
       "115-1_MS_046",
       "115-1_MS_009",
       "114-2_OP_019",
       "113-3_OP_048",
       "113-2_OP_034",
-      "113-2_MS_036",
-      "113-1_OP_017"
+      "113-2_MS_036"
     ],
     "excluded": [
       "115-1_OP_050",
@@ -7565,6 +9412,30 @@
     ]
   },
   "pediatric-respiratory-infections#nasopharyngitis": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#tonsillitis": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#otitis-media": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#ear-drops": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#ear-surgery": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#sinusitis": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#croup-epiglottitis-bronchiolitis": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#febrile-seizure": {
+    "auto": []
+  },
+  "pediatric-respiratory-infections#family-centered-care": {
     "auto": []
   },
   "pediatric-respiratory-infections#questions": {
@@ -7630,6 +9501,30 @@
       "106-1_OP_080"
     ]
   },
+  "perinatal-infections#prenatal-screening": {
+    "auto": []
+  },
+  "perinatal-infections#torch": {
+    "auto": []
+  },
+  "perinatal-infections#prom-chorioamnionitis": {
+    "auto": []
+  },
+  "perinatal-infections#puerperal-infection": {
+    "auto": []
+  },
+  "perinatal-infections#perineal-care": {
+    "auto": []
+  },
+  "perinatal-infections#mastitis": {
+    "auto": []
+  },
+  "perinatal-infections#neonatal-infections": {
+    "auto": []
+  },
+  "perinatal-infections#pregnancy-vaccines": {
+    "auto": []
+  },
   "perinatal-infections#questions": {
     "auto": [],
     "excluded": [
@@ -7675,6 +9570,9 @@
   "peripheral-vascular-disease#takayasu": {
     "auto": []
   },
+  "peripheral-vascular-disease#varicose-veins": {
+    "auto": []
+  },
   "peripheral-vascular-disease#venous-thrombosis": {
     "auto": []
   },
@@ -7715,6 +9613,30 @@
       "105-2_MS_027"
     ]
   },
+  "personality-disorders#general-features": {
+    "auto": []
+  },
+  "personality-disorders#etiology": {
+    "auto": []
+  },
+  "personality-disorders#types": {
+    "auto": []
+  },
+  "personality-disorders#cluster-a": {
+    "auto": []
+  },
+  "personality-disorders#borderline": {
+    "auto": []
+  },
+  "personality-disorders#cluster-c": {
+    "auto": []
+  },
+  "personality-disorders#treatment": {
+    "auto": []
+  },
+  "personality-disorders#nursing": {
+    "auto": []
+  },
   "personality-disorders#questions": {
     "auto": [],
     "excluded": [
@@ -7753,14 +9675,14 @@
   },
   "pheochromocytoma-aldosteronism#questions": {
     "auto": [
+      "115-3_MS_028",
       "115-1_MS_043",
       "114-3_MS_043",
       "114-2_MS_032",
       "113-2_BM_029",
       "113-1_MS_042",
       "112-2_MS_068",
-      "112-1_MS_069",
-      "110-2_MS_070"
+      "112-1_MS_069"
     ],
     "excluded": [
       "115-1_MS_043",
@@ -7775,7 +9697,13 @@
   "pituitary-disorders#adenoma": {
     "auto": []
   },
+  "pituitary-disorders#adenoma~2": {
+    "auto": []
+  },
   "pituitary-disorders#gh-excess": {
+    "auto": []
+  },
+  "pituitary-disorders#gh-excess~2": {
     "auto": []
   },
   "pituitary-disorders#hypopituitarism": {
@@ -7795,14 +9723,14 @@
   },
   "pituitary-disorders#questions": {
     "auto": [
+      "115-3_MS_029",
       "115-2_MS_001",
       "115-1_MS_044",
       "114-1_MS_044",
       "113-3_MS_046",
       "112-1_MS_001",
       "112-1_BM_030",
-      "112-1_BM_001",
-      "111-2_MS_004"
+      "112-1_BM_001"
     ],
     "excluded": [
       "115-2_MS_001",
@@ -7827,6 +9755,9 @@
   "pleural-chest-trauma#tension-pneumothorax": {
     "auto": []
   },
+  "pleural-chest-trauma#tension-pneumothorax~2": {
+    "auto": []
+  },
   "pleural-chest-trauma#rib-fracture": {
     "auto": []
   },
@@ -7838,14 +9769,14 @@
   },
   "pleural-chest-trauma#questions": {
     "auto": [
+      "115-3_MS_022",
       "115-2_MS_034",
       "115-1_MS_033",
       "114-1_MS_032",
       "113-3_MS_034",
       "113-3_BM_019",
       "113-1_MS_034",
-      "112-2_MS_057",
-      "112-2_MS_053"
+      "112-2_MS_057"
     ],
     "excluded": [
       "115-2_MS_034",
@@ -7856,6 +9787,30 @@
       "112-2_MS_057",
       "112-2_MS_053"
     ]
+  },
+  "pneumonia#types": {
+    "auto": []
+  },
+  "pneumonia#pathology": {
+    "auto": []
+  },
+  "pneumonia#manifestations": {
+    "auto": []
+  },
+  "pneumonia#diagnosis": {
+    "auto": []
+  },
+  "pneumonia#treatment": {
+    "auto": []
+  },
+  "pneumonia#aspiration": {
+    "auto": []
+  },
+  "pneumonia#nursing": {
+    "auto": []
+  },
+  "pneumonia#chest-physiotherapy": {
+    "auto": []
   },
   "pneumonia#questions": {
     "auto": [],
@@ -7894,6 +9849,9 @@
       "106-2_makeup_OP_077",
       "107-2_FA_045"
     ]
+  },
+  "postpartum-complications#pph": {
+    "auto": []
   },
   "postpartum-complications#pph-definition": {
     "auto": []
@@ -7940,6 +9898,9 @@
     ]
   },
   "postpartum-complications#postpartum-mood": {
+    "auto": []
+  },
+  "postpartum-complications#postpartum-mood~2": {
     "auto": []
   },
   "postpartum-complications#questions": {
@@ -8005,7 +9966,13 @@
   "preterm-infant#features": {
     "auto": []
   },
+  "preterm-infant#features~2": {
+    "auto": []
+  },
   "preterm-infant#systems": {
+    "auto": []
+  },
+  "preterm-infant#rds": {
     "auto": []
   },
   "preterm-infant#nec": {
@@ -8015,6 +9982,9 @@
     "auto": []
   },
   "preterm-infant#feeding": {
+    "auto": []
+  },
+  "preterm-infant#feeding~2": {
     "auto": []
   },
   "preterm-infant#developmental-care": {
@@ -8057,6 +10027,9 @@
   "primary-immunodeficiency#questions": {
     "auto": []
   },
+  "pulmonary-embolism-hypertension#pulmonary-embolism": {
+    "auto": []
+  },
   "pulmonary-embolism-hypertension#pe-manifestations": {
     "auto": []
   },
@@ -8066,7 +10039,13 @@
   "pulmonary-embolism-hypertension#pe-nursing": {
     "auto": []
   },
+  "pulmonary-embolism-hypertension#pe-nursing~2": {
+    "auto": []
+  },
   "pulmonary-embolism-hypertension#pulmonary-edema": {
+    "auto": []
+  },
+  "pulmonary-embolism-hypertension#pulmonary-edema~2": {
     "auto": []
   },
   "pulmonary-embolism-hypertension#pulmonary-hypertension": {
@@ -8074,6 +10053,7 @@
   },
   "pulmonary-embolism-hypertension#questions": {
     "auto": [
+      "115-3_MS_023",
       "115-2_MS_037",
       "115-2_MS_035",
       "115-1_MS_036",
@@ -8082,8 +10062,7 @@
       "114-2_OP_021",
       "114-2_BM_022",
       "112-2_MS_052",
-      "112-1_FA_035",
-      "111-2_MS_053"
+      "112-1_FA_035"
     ],
     "excluded": [
       "115-2_MS_037",
@@ -8095,6 +10074,18 @@
       "112-1_FA_035",
       "111-2_MS_053"
     ]
+  },
+  "respiratory-viral-infections#influenza-virus": {
+    "auto": []
+  },
+  "respiratory-viral-infections#novel-influenza-a": {
+    "auto": []
+  },
+  "respiratory-viral-infections#sars-cov-2": {
+    "auto": []
+  },
+  "respiratory-viral-infections#sars-cov": {
+    "auto": []
   },
   "respiratory-viral-infections#questions": {
     "auto": [],
@@ -8121,6 +10112,9 @@
   "restrictive-lung-diseases#atelectasis": {
     "auto": []
   },
+  "restrictive-lung-diseases#atelectasis~2": {
+    "auto": []
+  },
   "restrictive-lung-diseases#questions": {
     "auto": [
       "114-2_MS_034",
@@ -8139,6 +10133,21 @@
       "111-1_MS_055",
       "109-2_PC_072"
     ]
+  },
+  "rheumatoid-arthritis#clinical": {
+    "auto": []
+  },
+  "rheumatoid-arthritis#ra-vs-oa": {
+    "auto": []
+  },
+  "rheumatoid-arthritis#drugs": {
+    "auto": []
+  },
+  "rheumatoid-arthritis#principles": {
+    "auto": []
+  },
+  "rheumatoid-arthritis#dmards": {
+    "auto": []
   },
   "rheumatoid-arthritis#questions": {
     "auto": [],
@@ -8177,12 +10186,12 @@
   },
   "schizophrenia#drugs": {
     "auto": [
+      "115-3_PC_009",
       "115-2_BM_033",
       "113-1_PC_012",
       "113-1_PC_002",
       "112-2_PC_039",
-      "112-2_PC_021",
-      "111-1_PC_038"
+      "112-2_PC_021"
     ]
   },
   "schizophrenia#psychosocial-treatment": {
@@ -8204,6 +10213,27 @@
     "auto": []
   },
   "schizophrenia#patient-rights": {
+    "auto": []
+  },
+  "sepsis#pathophysiology": {
+    "auto": []
+  },
+  "sepsis#mechanism": {
+    "auto": []
+  },
+  "sepsis#hemodynamics": {
+    "auto": []
+  },
+  "sepsis#manifestations": {
+    "auto": []
+  },
+  "sepsis#diagnosis": {
+    "auto": []
+  },
+  "sepsis#hour-1-bundle": {
+    "auto": []
+  },
+  "sepsis#nursing": {
     "auto": []
   },
   "sepsis#questions": {
@@ -8229,6 +10259,33 @@
       "114-2_FA_023",
       "109-1_OP_045"
     ]
+  },
+  "sexually-transmitted-infections#treponema-pallidum": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#syphilis-stages": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#congenital-syphilis": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#neisseria-gonorrhoeae": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#chlamydia": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#pelvic-inflammatory-disease": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#herpes-warts": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#vaginitis": {
+    "auto": []
+  },
+  "sexually-transmitted-infections#nursing": {
+    "auto": []
   },
   "sexually-transmitted-infections#questions": {
     "auto": [],
@@ -8276,6 +10333,9 @@
   "shock#types": {
     "auto": []
   },
+  "shock#hypovolemic": {
+    "auto": []
+  },
   "shock#distributive": {
     "auto": []
   },
@@ -8284,6 +10344,7 @@
   },
   "shock#questions": {
     "auto": [
+      "115-3_MS_050",
       "115-2_MS_050",
       "115-2_FA_024",
       "115-1_MS_019",
@@ -8302,8 +10363,7 @@
       "112-1_MS_078",
       "112-1_MS_077",
       "111-2_MS_078",
-      "111-1_MS_077",
-      "111-1_MS_076"
+      "111-1_MS_077"
     ],
     "excluded": [
       "115-1_MS_019",
@@ -8315,6 +10375,9 @@
     ]
   },
   "single-gene-disorders#thalassemia": {
+    "auto": []
+  },
+  "single-gene-disorders#thalassemia~2": {
     "auto": []
   },
   "single-gene-disorders#sickle-cell": {
@@ -8344,11 +10407,19 @@
   "single-gene-disorders#g6pd": {
     "auto": []
   },
+  "single-gene-disorders#g6pd~2": {
+    "auto": []
+  },
   "single-gene-disorders#duchenne": {
+    "auto": []
+  },
+  "single-gene-disorders#duchenne~2": {
     "auto": []
   },
   "single-gene-disorders#questions": {
     "auto": [
+      "115-3_OP_049",
+      "115-3_BM_028",
       "115-2_OP_042",
       "115-1_PC_043",
       "115-1_OP_035",
@@ -8358,9 +10429,7 @@
       "114-2_OP_049",
       "114-1_OP_049",
       "114-1_OP_041",
-      "114-1_OP_006",
-      "114-1_BM_022",
-      "113-3_OP_028"
+      "114-1_OP_006"
     ],
     "excluded": [
       "115-2_OP_042",
@@ -8374,6 +10443,24 @@
       "114-1_OP_006",
       "113-3_OP_028"
     ]
+  },
+  "skin-bone-infections#bacterial-skin": {
+    "auto": []
+  },
+  "skin-bone-infections#wound-infection": {
+    "auto": []
+  },
+  "skin-bone-infections#cellulitis": {
+    "auto": []
+  },
+  "skin-bone-infections#other-skin-infections": {
+    "auto": []
+  },
+  "skin-bone-infections#osteomyelitis": {
+    "auto": []
+  },
+  "skin-bone-infections#septic-arthritis": {
+    "auto": []
   },
   "skin-bone-infections#questions": {
     "auto": [],
@@ -8434,6 +10521,24 @@
       "105-1_MS_045"
     ]
   },
+  "sle#clinical": {
+    "auto": []
+  },
+  "sle#diagnosis": {
+    "auto": []
+  },
+  "sle#treatment": {
+    "auto": []
+  },
+  "sle#pregnancy": {
+    "auto": []
+  },
+  "sle#drug-induced": {
+    "auto": []
+  },
+  "sle#nursing": {
+    "auto": []
+  },
   "sle#questions": {
     "auto": [],
     "excluded": [
@@ -8453,6 +10558,24 @@
       "113-2_MS_029"
     ]
   },
+  "somatic-dissociative-disorders#somatic": {
+    "auto": []
+  },
+  "somatic-dissociative-disorders#somatic-comparison": {
+    "auto": []
+  },
+  "somatic-dissociative-disorders#somatic-mechanism": {
+    "auto": []
+  },
+  "somatic-dissociative-disorders#dissociative": {
+    "auto": []
+  },
+  "somatic-dissociative-disorders#somatic-nursing-principles": {
+    "auto": []
+  },
+  "somatic-dissociative-disorders#somatic-goals": {
+    "auto": []
+  },
   "somatic-dissociative-disorders#questions": {
     "auto": [],
     "excluded": [
@@ -8469,10 +10592,16 @@
       "114-3_PC_010"
     ]
   },
+  "spinal-cord-injury#levels": {
+    "auto": []
+  },
   "spinal-cord-injury#complete-incomplete": {
     "auto": []
   },
   "spinal-cord-injury#spinal-neurogenic-shock": {
+    "auto": []
+  },
+  "spinal-cord-injury#spinal-neurogenic-shock~2": {
     "auto": []
   },
   "spinal-cord-injury#immobilization": {
@@ -8492,14 +10621,14 @@
   },
   "spinal-cord-injury#questions": {
     "auto": [
+      "115-3_MS_001",
       "115-1_MS_001",
       "114-3_MS_002",
       "114-2_MS_005",
       "113-1_OP_024",
       "113-1_FA_019",
       "112-3_MS_049",
-      "112-3_MS_004",
-      "112-3_MS_001"
+      "112-3_MS_004"
     ],
     "excluded": [
       "115-1_MS_001",
@@ -8520,7 +10649,13 @@
   "stroke#acute-treatment": {
     "auto": []
   },
+  "stroke#acute-treatment~2": {
+    "auto": []
+  },
   "stroke#hemorrhagic": {
+    "auto": []
+  },
+  "stroke#nursing": {
     "auto": []
   },
   "stroke#dysphagia": {
@@ -8537,20 +10672,59 @@
   },
   "stroke#questions": {
     "auto": [
+      "115-3_PC_005",
+      "115-3_MS_040",
+      "115-3_FA_029",
       "115-2_PC_007",
       "115-2_FA_029",
       "115-2_BM_035",
       "115-1_MS_004",
-      "115-1_FA_021",
-      "115-1_BM_030",
-      "114-3_MS_034",
-      "114-3_MS_004"
+      "115-1_FA_021"
     ],
     "excluded": [
       "115-2_FA_029",
       "115-1_FA_021",
       "114-3_MS_034"
     ]
+  },
+  "substance-use-disorders#definitions": {
+    "auto": []
+  },
+  "substance-use-disorders#etiology": {
+    "auto": []
+  },
+  "substance-use-disorders#substances": {
+    "auto": []
+  },
+  "substance-use-disorders#opioids": {
+    "auto": []
+  },
+  "substance-use-disorders#stimulants": {
+    "auto": []
+  },
+  "substance-use-disorders#dissociatives": {
+    "auto": []
+  },
+  "substance-use-disorders#hallucinogens": {
+    "auto": []
+  },
+  "substance-use-disorders#nps": {
+    "auto": []
+  },
+  "substance-use-disorders#treatment-phases": {
+    "auto": []
+  },
+  "substance-use-disorders#psychosocial": {
+    "auto": []
+  },
+  "substance-use-disorders#assessment": {
+    "auto": []
+  },
+  "substance-use-disorders#nursing-principles": {
+    "auto": []
+  },
+  "substance-use-disorders#nursing-phases": {
+    "auto": []
   },
   "substance-use-disorders#questions": {
     "auto": [],
@@ -8612,6 +10786,36 @@
       "106-2_makeup_BM_048"
     ]
   },
+  "trauma-stress-disorders#stress-response": {
+    "auto": []
+  },
+  "trauma-stress-disorders#physiology": {
+    "auto": []
+  },
+  "trauma-stress-disorders#gas": {
+    "auto": []
+  },
+  "trauma-stress-disorders#coping": {
+    "auto": []
+  },
+  "trauma-stress-disorders#ptsd": {
+    "auto": []
+  },
+  "trauma-stress-disorders#asd-adjustment": {
+    "auto": []
+  },
+  "trauma-stress-disorders#treatment": {
+    "auto": []
+  },
+  "trauma-stress-disorders#trauma-informed-care": {
+    "auto": []
+  },
+  "trauma-stress-disorders#nursing-interventions": {
+    "auto": []
+  },
+  "trauma-stress-disorders#survivor-reactions": {
+    "auto": []
+  },
   "trauma-stress-disorders#questions": {
     "auto": [],
     "excluded": [
@@ -8639,6 +10843,36 @@
       "114-3_FA_002",
       "115-1_FA_002"
     ]
+  },
+  "tuberculosis#mycobacterium-tuberculosis": {
+    "auto": []
+  },
+  "tuberculosis#pathology": {
+    "auto": []
+  },
+  "tuberculosis#transmission": {
+    "auto": []
+  },
+  "tuberculosis#clinical-features": {
+    "auto": []
+  },
+  "tuberculosis#diagnosis": {
+    "auto": []
+  },
+  "tuberculosis#infection-tests": {
+    "auto": []
+  },
+  "tuberculosis#isolation": {
+    "auto": []
+  },
+  "tuberculosis#children-bcg": {
+    "auto": []
+  },
+  "tuberculosis#public-health": {
+    "auto": []
+  },
+  "tuberculosis#nursing": {
+    "auto": []
   },
   "tuberculosis#questions": {
     "auto": [],
@@ -8682,10 +10916,16 @@
   "upper-gi-disorders#esophageal-cancer": {
     "auto": []
   },
+  "upper-gi-disorders#esophageal-cancer~2": {
+    "auto": []
+  },
   "upper-gi-disorders#corrosive": {
     "auto": []
   },
   "upper-gi-disorders#gastritis": {
+    "auto": []
+  },
+  "upper-gi-disorders#peptic-ulcer": {
     "auto": []
   },
   "upper-gi-disorders#stress-ulcer": {
@@ -8702,6 +10942,7 @@
   },
   "upper-gi-disorders#questions": {
     "auto": [
+      "115-3_MS_005",
       "115-2_MS_009",
       "115-2_BM_035",
       "115-1_FA_034",
@@ -8710,8 +10951,7 @@
       "114-2_MS_008",
       "114-2_MS_007",
       "114-1_MS_026",
-      "114-1_MS_006",
-      "113-2_MS_007"
+      "114-1_MS_006"
     ],
     "excluded": [
       "115-2_MS_009",
@@ -8725,6 +10965,30 @@
       "114-1_MS_006",
       "113-2_MS_007"
     ]
+  },
+  "urinary-tract-infection#causes": {
+    "auto": []
+  },
+  "urinary-tract-infection#diagnosis": {
+    "auto": []
+  },
+  "urinary-tract-infection#pyelonephritis": {
+    "auto": []
+  },
+  "urinary-tract-infection#cauti": {
+    "auto": []
+  },
+  "urinary-tract-infection#catheter-care": {
+    "auto": []
+  },
+  "urinary-tract-infection#children": {
+    "auto": []
+  },
+  "urinary-tract-infection#prevention": {
+    "auto": []
+  },
+  "urinary-tract-infection#urine-acidification": {
+    "auto": []
   },
   "urinary-tract-infection#questions": {
     "auto": [],
@@ -8773,6 +11037,9 @@
   "urologic-disorders#bph": {
     "auto": []
   },
+  "urologic-disorders#bph~2": {
+    "auto": []
+  },
   "urologic-disorders#turp-postop": {
     "auto": []
   },
@@ -8809,6 +11076,9 @@
       "108-2_MS_061"
     ]
   },
+  "urticaria-angioedema#urticaria": {
+    "auto": []
+  },
   "urticaria-angioedema#questions": {
     "auto": [],
     "excluded": [
@@ -8844,6 +11114,15 @@
       "108-1_MS_031"
     ]
   },
+  "vector-borne-zoonotic#dengue-virus": {
+    "auto": []
+  },
+  "vector-borne-zoonotic#japanese-encephalitis-virus": {
+    "auto": []
+  },
+  "vector-borne-zoonotic#zika-virus": {
+    "auto": []
+  },
   "vector-borne-zoonotic#questions": {
     "auto": [],
     "excluded": [
@@ -8872,6 +11151,18 @@
       "110-1_BM_071"
     ]
   },
+  "viral-hepatitis#viruses": {
+    "auto": []
+  },
+  "viral-hepatitis#hepatitis-a-virus": {
+    "auto": []
+  },
+  "viral-hepatitis#vertical-transmission": {
+    "auto": []
+  },
+  "viral-hepatitis#hepatitis-d-virus": {
+    "auto": []
+  },
   "viral-hepatitis#questions": {
     "auto": [],
     "excluded": [
@@ -8889,8 +11180,15 @@
   "ace-inhibitors#mechanism": {
     "auto": []
   },
+  "ace-inhibitors#mechanism~2": {
+    "auto": []
+  },
+  "ace-inhibitors#adverse-effects": {
+    "auto": []
+  },
   "ace-inhibitors#questions": {
     "auto": [
+      "115-3_BM_037",
       "114-3_BM_017",
       "114-2_BM_036",
       "114-1_MS_037",
@@ -8899,8 +11197,7 @@
       "111-2_MS_060",
       "111-2_BM_035",
       "111-1_MS_063",
-      "111-1_BM_058",
-      "109-2_BM_059"
+      "111-1_BM_058"
     ],
     "excluded": [
       "114-3_BM_017",
@@ -8911,6 +11208,18 @@
       "111-2_BM_035",
       "111-1_BM_058"
     ]
+  },
+  "addiction-treatment-drugs#methadone": {
+    "auto": []
+  },
+  "addiction-treatment-drugs#methadone-rationale": {
+    "auto": []
+  },
+  "addiction-treatment-drugs#alcohol-drugs": {
+    "auto": []
+  },
+  "addiction-treatment-drugs#smoking-cessation": {
+    "auto": []
   },
   "addiction-treatment-drugs#questions": {
     "auto": [],
@@ -8943,34 +11252,43 @@
   },
   "adrenergic-agonists#questions": {
     "auto": [
+      "115-3_PC_012",
+      "115-3_BM_031",
+      "115-3_BM_004",
+      "115-3_BM_001",
       "115-2_MS_050",
       "115-2_MS_002",
       "115-2_BM_036",
-      "115-2_BM_013",
-      "115-1_MS_047",
-      "115-1_BM_035",
-      "114-3_OP_018",
-      "114-3_MS_044"
+      "115-2_BM_013"
     ]
+  },
+  "alpha-blockers#mechanism": {
+    "auto": []
+  },
+  "alpha-blockers#adverse-effects": {
+    "auto": []
   },
   "alpha-blockers#questions": {
     "auto": []
   },
   "alpha-blockers#questions~2": {
     "auto": [
+      "115-3_MS_013",
       "115-1_BM_034",
       "114-3_BM_032",
       "113-3_BM_031",
       "111-2_BM_032",
       "111-1_BM_059",
       "109-2_BM_059",
-      "109-1_BM_050",
-      "109-1_BM_049"
+      "109-1_BM_050"
     ],
     "excluded": [
       "113-3_BM_031",
       "109-1_BM_049"
     ]
+  },
+  "alpha-glucosidase-inhibitors#mechanism": {
+    "auto": []
   },
   "alpha-glucosidase-inhibitors#questions": {
     "auto": [
@@ -8984,6 +11302,21 @@
       "109-1_MS_067",
       "108-2_BM_054"
     ]
+  },
+  "aminoglycosides#mechanism": {
+    "auto": []
+  },
+  "aminoglycosides#monitoring": {
+    "auto": []
+  },
+  "aminoglycosides#adverse-effects": {
+    "auto": []
+  },
+  "aminoglycosides#interactions": {
+    "auto": []
+  },
+  "aminoglycosides#nursing": {
+    "auto": []
   },
   "aminoglycosides#questions": {
     "auto": [],
@@ -9007,24 +11340,30 @@
   "anesthetics#local-mechanism": {
     "auto": []
   },
+  "anesthetics#neuraxial": {
+    "auto": []
+  },
   "anesthetics#pdph": {
     "auto": []
   },
   "anesthetics#questions": {
     "auto": [
+      "115-3_OP_011",
+      "115-3_FA_025",
+      "115-3_BM_043",
+      "115-3_BM_036",
+      "115-3_BM_035",
+      "115-3_BM_022",
       "115-2_MS_040",
-      "115-2_MS_010",
-      "115-2_FA_021",
-      "115-2_BM_037",
-      "115-1_PC_018",
-      "115-1_OP_014",
-      "115-1_MS_041",
-      "115-1_BM_042"
+      "115-2_MS_010"
     ],
     "excluded": [
       "115-1_PC_018",
       "115-1_OP_014"
     ]
+  },
+  "anti-dementia-drugs#mechanism": {
+    "auto": []
   },
   "anti-dementia-drugs#questions": {
     "auto": [],
@@ -9044,6 +11383,8 @@
   },
   "antiarrhythmics#questions": {
     "auto": [
+      "115-3_BM_036",
+      "115-3_BM_035",
       "115-2_BM_037",
       "115-1_MS_047",
       "113-2_MS_018",
@@ -9053,9 +11394,7 @@
       "110-2_MS_079",
       "109-2_MS_032",
       "109-2_BM_058",
-      "109-2_BM_050",
-      "108-2_BM_059",
-      "108-1_MS_027"
+      "109-2_BM_050"
     ],
     "excluded": [
       "112-3_BM_037",
@@ -9063,6 +11402,33 @@
       "111-1_BM_051",
       "110-2_MS_079"
     ]
+  },
+  "antibiotics-overview#mechanism": {
+    "auto": []
+  },
+  "antibiotics-overview#pk-pd": {
+    "auto": []
+  },
+  "antibiotics-overview#principles": {
+    "auto": []
+  },
+  "antibiotics-overview#culture-first": {
+    "auto": []
+  },
+  "antibiotics-overview#prophylaxis": {
+    "auto": []
+  },
+  "antibiotics-overview#mdro": {
+    "auto": []
+  },
+  "antibiotics-overview#normal-flora": {
+    "auto": []
+  },
+  "antibiotics-overview#c-difficile": {
+    "auto": []
+  },
+  "antibiotics-overview#combinations": {
+    "auto": []
   },
   "antibiotics-overview#questions": {
     "auto": [],
@@ -9087,10 +11453,22 @@
       "112-2_MS_077"
     ]
   },
+  "anticoagulants#mechanism": {
+    "auto": []
+  },
   "anticoagulants#parenteral-others": {
     "auto": []
   },
   "anticoagulants#indications": {
+    "auto": []
+  },
+  "anticoagulants#indications~2": {
+    "auto": []
+  },
+  "anticoagulants#warfarin-food": {
+    "auto": []
+  },
+  "anticoagulants#nursing": {
     "auto": []
   },
   "anticoagulants#warfarin-teaching": {
@@ -9099,8 +11477,12 @@
   "anticoagulants#dvt-assessment": {
     "auto": []
   },
+  "anticoagulants#dvt-assessment~2": {
+    "auto": []
+  },
   "anticoagulants#questions": {
     "auto": [
+      "115-3_FA_010",
       "115-2_MS_035",
       "115-2_FA_012",
       "115-1_MS_017",
@@ -9111,8 +11493,7 @@
       "114-2_OP_021",
       "113-3_MS_020",
       "113-3_BM_036",
-      "113-2_BM_016",
-      "113-1_MS_020"
+      "113-2_BM_016"
     ],
     "excluded": [
       "115-2_MS_035",
@@ -9140,11 +11521,18 @@
       "114-2_OP_021"
     ]
   },
+  "antidepressants#adverse-effects": {
+    "auto": []
+  },
+  "antidepressants#tca-overdose": {
+    "auto": []
+  },
   "antidepressants#nursing-education": {
     "auto": []
   },
   "antidepressants#questions": {
     "auto": [
+      "115-3_PC_004",
       "115-2_PC_004",
       "115-2_BM_034",
       "115-1_BM_035",
@@ -9155,8 +11543,7 @@
       "112-2_PC_033",
       "112-2_BM_034",
       "111-2_PC_032",
-      "111-2_PC_009",
-      "111-1_PC_024"
+      "111-2_PC_009"
     ],
     "excluded": [
       "115-2_PC_004",
@@ -9216,6 +11603,9 @@
   "antiepileptics#nursing": {
     "auto": []
   },
+  "antiepileptics#nursing~2": {
+    "auto": []
+  },
   "antiepileptics#status-epilepticus": {
     "auto": []
   },
@@ -9236,6 +11626,15 @@
       "113-3_MS_004"
     ]
   },
+  "antifungals#mechanisms": {
+    "auto": []
+  },
+  "antifungals#nystatin": {
+    "auto": []
+  },
+  "antifungals#nursing": {
+    "auto": []
+  },
   "antifungals#questions": {
     "auto": [],
     "excluded": [
@@ -9252,6 +11651,21 @@
       "109-1_OP_037",
       "112-2_MS_050"
     ]
+  },
+  "antihistamines-autacoids#h1-blockers": {
+    "auto": []
+  },
+  "antihistamines-autacoids#generations": {
+    "auto": []
+  },
+  "antihistamines-autacoids#h1-uses": {
+    "auto": []
+  },
+  "antihistamines-autacoids#eicosanoid-synthesis": {
+    "auto": []
+  },
+  "antihistamines-autacoids#prostaglandin-drugs": {
+    "auto": []
   },
   "antihistamines-autacoids#questions": {
     "auto": [],
@@ -9272,6 +11686,33 @@
       "106-1_BM_055",
       "105-2_BM_053"
     ]
+  },
+  "antineoplastics#cell-cycle": {
+    "auto": []
+  },
+  "antineoplastics#intent": {
+    "auto": []
+  },
+  "antineoplastics#routes": {
+    "auto": []
+  },
+  "antineoplastics#classes": {
+    "auto": []
+  },
+  "antineoplastics#hormonal": {
+    "auto": []
+  },
+  "antineoplastics#targeted": {
+    "auto": []
+  },
+  "antineoplastics#other-agents": {
+    "auto": []
+  },
+  "antineoplastics#adverse-effects": {
+    "auto": []
+  },
+  "antineoplastics#cinv": {
+    "auto": []
   },
   "antineoplastics#questions": {
     "auto": [],
@@ -9322,6 +11763,9 @@
   },
   "antineoplastics#questions-extravasation~2": {
     "auto": [
+      "115-3_MS_017",
+      "115-3_MS_015",
+      "115-3_BM_040",
       "115-2_MS_026",
       "115-2_MS_025",
       "115-2_BM_040",
@@ -9330,11 +11774,20 @@
       "114-2_MS_022",
       "114-2_BM_040",
       "114-1_MS_023",
-      "114-1_BM_040",
-      "114-1_BM_039",
-      "113-3_MS_021",
-      "113-3_BM_040"
+      "114-1_BM_040"
     ]
+  },
+  "antiparasitics#antimalarials": {
+    "auto": []
+  },
+  "antiparasitics#antiprotozoals": {
+    "auto": []
+  },
+  "antiparasitics#anthelmintics": {
+    "auto": []
+  },
+  "antiparasitics#scabicides": {
+    "auto": []
   },
   "antiparasitics#questions": {
     "auto": [],
@@ -9377,21 +11830,33 @@
   },
   "antiparkinson-drugs#questions": {
     "auto": [
+      "115-3_MS_035",
+      "115-3_BM_032",
       "114-3_BM_034",
       "114-2_MS_001",
       "114-2_BM_032",
       "114-1_MS_001",
       "113-1_PC_002",
-      "113-1_BM_004",
-      "112-3_PC_008",
-      "112-3_MS_005"
+      "113-1_BM_004"
     ],
     "excluded": [
       "114-1_MS_001",
       "112-3_MS_005"
     ]
   },
+  "antiplatelets#mechanism": {
+    "auto": []
+  },
   "antiplatelets#others": {
+    "auto": []
+  },
+  "antiplatelets#indications": {
+    "auto": []
+  },
+  "antiplatelets#interactions": {
+    "auto": []
+  },
+  "antiplatelets#nursing": {
     "auto": []
   },
   "antiplatelets#questions": {
@@ -9428,6 +11893,9 @@
   "antipsychotics#sga": {
     "auto": []
   },
+  "antipsychotics#adverse-effects": {
+    "auto": []
+  },
   "antipsychotics#eps": {
     "auto": []
   },
@@ -9446,11 +11914,15 @@
   "antipsychotics#lai-technique": {
     "auto": []
   },
+  "antipsychotics#nursing": {
+    "auto": []
+  },
   "antipsychotics#nursing-education": {
     "auto": []
   },
   "antipsychotics#questions": {
     "auto": [
+      "115-3_PC_009",
       "115-2_BM_033",
       "115-1_PC_006",
       "114-3_PC_025",
@@ -9461,8 +11933,7 @@
       "112-3_PC_011",
       "112-3_PC_008",
       "112-2_PC_040",
-      "112-2_PC_039",
-      "112-2_PC_021"
+      "112-2_PC_039"
     ],
     "excluded": [
       "113-1_PC_002",
@@ -9472,6 +11943,24 @@
       "112-2_PC_039",
       "112-2_PC_021"
     ]
+  },
+  "antituberculars#principles": {
+    "auto": []
+  },
+  "antituberculars#first-line": {
+    "auto": []
+  },
+  "antituberculars#rifampin-interactions": {
+    "auto": []
+  },
+  "antituberculars#drug-resistant": {
+    "auto": []
+  },
+  "antituberculars#ltbi": {
+    "auto": []
+  },
+  "antituberculars#nursing": {
+    "auto": []
   },
   "antituberculars#questions": {
     "auto": [],
@@ -9491,6 +11980,27 @@
       "108-1_PC_046"
     ]
   },
+  "antivirals#overview": {
+    "auto": []
+  },
+  "antivirals#anti-herpes": {
+    "auto": []
+  },
+  "antivirals#anti-influenza": {
+    "auto": []
+  },
+  "antivirals#anti-rsv": {
+    "auto": []
+  },
+  "antivirals#anti-hbv": {
+    "auto": []
+  },
+  "antivirals#interferon": {
+    "auto": []
+  },
+  "antivirals#nursing": {
+    "auto": []
+  },
   "antivirals#questions": {
     "auto": [],
     "excluded": [
@@ -9508,6 +12018,33 @@
       "108-2_MS_031",
       "112-3_MS_007"
     ]
+  },
+  "anxiolytics-hypnotics#mechanism": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#agents": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#bzd-classes": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#non-bzd-hypnotics": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#barbiturates": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#controlled-class": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#indications": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#adverse-effects": {
+    "auto": []
+  },
+  "anxiolytics-hypnotics#nursing-administration": {
+    "auto": []
   },
   "anxiolytics-hypnotics#questions": {
     "auto": [],
@@ -9530,6 +12067,9 @@
       "112-2_PC_010"
     ]
   },
+  "arb#mechanism": {
+    "auto": []
+  },
   "arb#questions": {
     "auto": [
       "114-3_BM_037",
@@ -9549,6 +12089,9 @@
       "108-1_BM_061"
     ]
   },
+  "arni#mechanism": {
+    "auto": []
+  },
   "arni#questions": {
     "auto": [],
     "excluded": [
@@ -9557,6 +12100,42 @@
       "112-3_BM_036",
       "110-2_BM_059"
     ]
+  },
+  "asthma-drugs#beta2-mechanism": {
+    "auto": []
+  },
+  "asthma-drugs#beta2-classes": {
+    "auto": []
+  },
+  "asthma-drugs#ics": {
+    "auto": []
+  },
+  "asthma-drugs#ltra": {
+    "auto": []
+  },
+  "asthma-drugs#xanthines": {
+    "auto": []
+  },
+  "asthma-drugs#anticholinergics": {
+    "auto": []
+  },
+  "asthma-drugs#cromolyn": {
+    "auto": []
+  },
+  "asthma-drugs#biologics": {
+    "auto": []
+  },
+  "asthma-drugs#inhalers": {
+    "auto": []
+  },
+  "asthma-drugs#mdi-steps": {
+    "auto": []
+  },
+  "asthma-drugs#decongestants": {
+    "auto": []
+  },
+  "asthma-drugs#cough-drugs": {
+    "auto": []
   },
   "asthma-drugs#questions": {
     "auto": [],
@@ -9586,6 +12165,15 @@
       "105-1_BM_054"
     ]
   },
+  "beta-blockers#mechanism": {
+    "auto": []
+  },
+  "beta-blockers#adverse-effects": {
+    "auto": []
+  },
+  "beta-blockers#nursing": {
+    "auto": []
+  },
   "beta-blockers#questions": {
     "auto": [],
     "excluded": [
@@ -9604,6 +12192,27 @@
       "110-2_BM_058",
       "108-2_BM_057"
     ]
+  },
+  "beta-lactams#mechanism": {
+    "auto": []
+  },
+  "beta-lactams#resistance": {
+    "auto": []
+  },
+  "beta-lactams#penicillins": {
+    "auto": []
+  },
+  "beta-lactams#adverse-effects": {
+    "auto": []
+  },
+  "beta-lactams#skin-test": {
+    "auto": []
+  },
+  "beta-lactams#interactions": {
+    "auto": []
+  },
+  "beta-lactams#nursing": {
+    "auto": []
   },
   "beta-lactams#questions": {
     "auto": [],
@@ -9631,18 +12240,29 @@
   },
   "bone-calcium-drugs#questions": {
     "auto": [
+      "115-3_BM_030",
       "115-2_MS_031",
       "115-2_BM_039",
       "114-3_OP_003",
       "114-2_MS_011",
       "114-2_BM_039",
       "114-1_PC_043",
-      "114-1_MS_013",
-      "114-1_BM_038"
+      "114-1_MS_013"
     ]
+  },
+  "calcium-channel-blockers#mechanism": {
+    "auto": []
+  },
+  "calcium-channel-blockers#adverse-effects": {
+    "auto": []
+  },
+  "calcium-channel-blockers#nursing": {
+    "auto": []
   },
   "calcium-channel-blockers#questions": {
     "auto": [
+      "115-3_MS_013",
+      "115-3_BM_035",
       "114-3_BM_032",
       "113-3_FA_020",
       "113-3_BM_035",
@@ -9650,9 +12270,7 @@
       "113-2_FA_013",
       "113-1_FA_012",
       "112-3_FA_011",
-      "112-3_BM_036",
-      "112-1_BM_036",
-      "111-2_FA_020"
+      "112-3_BM_036"
     ],
     "excluded": [
       "113-3_BM_035",
@@ -9661,16 +12279,19 @@
       "112-1_BM_036"
     ]
   },
+  "central-alpha2-agonists#mechanism": {
+    "auto": []
+  },
   "central-alpha2-agonists#questions": {
     "auto": [
+      "115-3_BM_031",
       "114-3_BM_037",
       "114-3_BM_032",
       "113-3_BM_035",
       "113-3_BM_031",
       "109-2_BM_054",
       "109-1_BM_053",
-      "108-2_BM_060",
-      "106-2_BM_050"
+      "108-2_BM_060"
     ],
     "excluded": [
       "114-3_BM_037",
@@ -9699,20 +12320,26 @@
   },
   "cholinergic-drugs#questions": {
     "auto": [
+      "115-3_PC_012",
+      "115-3_BM_035",
+      "115-3_BM_004",
+      "115-3_BM_001",
       "115-2_MS_050",
       "115-2_MS_010",
       "115-2_BM_036",
-      "115-2_BM_032",
-      "115-2_BM_013",
-      "115-1_MS_048",
-      "115-1_MS_032",
-      "115-1_BM_034"
+      "115-2_BM_032"
     ],
     "excluded": [
       "115-2_BM_032",
       "115-1_MS_048",
       "115-1_BM_034"
     ]
+  },
+  "cns-stimulants#mechanism": {
+    "auto": []
+  },
+  "cns-stimulants#nursing": {
+    "auto": []
   },
   "cns-stimulants#questions": {
     "auto": [],
@@ -9731,6 +12358,9 @@
   "corticosteroids#adverse-effects": {
     "auto": []
   },
+  "corticosteroids#adverse-effects~2": {
+    "auto": []
+  },
   "corticosteroids#nursing": {
     "auto": []
   },
@@ -9739,20 +12369,32 @@
   },
   "corticosteroids#questions": {
     "auto": [
+      "115-3_BM_039",
+      "115-3_BM_030",
       "115-2_OP_038",
       "115-2_FA_025",
       "115-2_FA_018",
       "115-1_OP_034",
       "114-3_OP_021",
-      "114-3_OP_018",
-      "114-3_FA_022",
-      "114-3_FA_012"
+      "114-3_OP_018"
     ],
     "excluded": [
       "114-3_FA_012"
     ]
   },
+  "digoxin#adverse-effects": {
+    "auto": []
+  },
   "digoxin#toxicity": {
+    "auto": []
+  },
+  "digoxin#toxicity~2": {
+    "auto": []
+  },
+  "digoxin#nursing": {
+    "auto": []
+  },
+  "digoxin#pre-administration": {
     "auto": []
   },
   "digoxin#pediatric": {
@@ -9760,6 +12402,7 @@
   },
   "digoxin#questions": {
     "auto": [
+      "115-3_OP_040",
       "114-3_OP_040",
       "114-3_FA_011",
       "114-2_OP_041",
@@ -9770,8 +12413,7 @@
       "113-2_FA_017",
       "113-1_MS_016",
       "112-2_OP_065",
-      "112-2_MS_059",
-      "112-1_OP_065"
+      "112-2_MS_059"
     ],
     "excluded": [
       "114-3_OP_040",
@@ -9784,6 +12426,12 @@
       "112-2_MS_059",
       "112-1_OP_065"
     ]
+  },
+  "direct-vasodilators#mechanism": {
+    "auto": []
+  },
+  "direct-vasodilators#nitroprusside-nursing": {
+    "auto": []
   },
   "direct-vasodilators#questions": {
     "auto": [
@@ -9807,6 +12455,18 @@
       "112-3_BM_033"
     ]
   },
+  "fluoroquinolones-sulfonamides#fluoroquinolones": {
+    "auto": []
+  },
+  "fluoroquinolones-sulfonamides#sulfa-adverse": {
+    "auto": []
+  },
+  "fluoroquinolones-sulfonamides#burn-topicals": {
+    "auto": []
+  },
+  "fluoroquinolones-sulfonamides#metronidazole": {
+    "auto": []
+  },
   "fluoroquinolones-sulfonamides#questions": {
     "auto": [],
     "excluded": [
@@ -9817,6 +12477,12 @@
       "110-2_MS_047",
       "106-1_MS_045"
     ]
+  },
+  "gi-drugs#h2": {
+    "auto": []
+  },
+  "gi-drugs#antacids": {
+    "auto": []
   },
   "gi-drugs#mucosal-protectants": {
     "auto": []
@@ -9858,6 +12524,9 @@
       "112-2_MS_059"
     ]
   },
+  "glp1-receptor-agonists#mechanism": {
+    "auto": []
+  },
   "glp1-receptor-agonists#questions": {
     "auto": [
       "112-2_BM_020",
@@ -9868,6 +12537,15 @@
       "109-1_MS_067",
       "108-1_BM_063"
     ]
+  },
+  "glycopeptides#mechanism": {
+    "auto": []
+  },
+  "glycopeptides#adverse-effects": {
+    "auto": []
+  },
+  "glycopeptides#nursing": {
+    "auto": []
   },
   "glycopeptides#questions": {
     "auto": [],
@@ -9918,6 +12596,7 @@
   },
   "hematinics#questions": {
     "auto": [
+      "115-3_OP_041",
       "115-2_OP_042",
       "115-1_OP_041",
       "114-1_OP_041",
@@ -9926,8 +12605,7 @@
       "112-3_MS_023",
       "111-2_OP_068",
       "111-2_MS_039",
-      "111-1_MS_064",
-      "111-1_MS_035"
+      "111-1_MS_064"
     ],
     "excluded": [
       "115-2_OP_042",
@@ -9941,6 +12619,27 @@
       "111-1_MS_064",
       "111-1_MS_035"
     ]
+  },
+  "immunosuppressants#tissue-typing": {
+    "auto": []
+  },
+  "immunosuppressants#rejection": {
+    "auto": []
+  },
+  "immunosuppressants#kidney-transplant": {
+    "auto": []
+  },
+  "immunosuppressants#classes": {
+    "auto": []
+  },
+  "immunosuppressants#cni": {
+    "auto": []
+  },
+  "immunosuppressants#biologics": {
+    "auto": []
+  },
+  "immunosuppressants#nursing": {
+    "auto": []
   },
   "immunosuppressants#questions": {
     "auto": [],
@@ -9977,6 +12676,8 @@
   },
   "immunosuppressants#questions~2": {
     "auto": [
+      "115-3_OP_020",
+      "115-3_OP_003",
       "115-1_MS_030",
       "115-1_FA_013",
       "114-3_BM_040",
@@ -9984,9 +12685,7 @@
       "113-2_MS_029",
       "113-2_MS_026",
       "113-2_BM_040",
-      "112-3_MS_042",
-      "112-3_MS_032",
-      "112-3_FA_009"
+      "112-3_MS_042"
     ],
     "excluded": [
       "115-1_MS_030",
@@ -9998,11 +12697,28 @@
       "112-3_FA_009"
     ]
   },
+  "inotropes#mechanism": {
+    "auto": []
+  },
   "inotropes#others": {
+    "auto": []
+  },
+  "inotropes#cardiogenic-shock": {
+    "auto": []
+  },
+  "inotropes#nursing": {
+    "auto": []
+  },
+  "inotropes#administration": {
+    "auto": []
+  },
+  "inotropes#calculation": {
     "auto": []
   },
   "inotropes#questions": {
     "auto": [
+      "115-3_MS_050",
+      "115-3_BM_001",
       "115-2_BM_013",
       "114-2_FA_007",
       "114-2_BM_034",
@@ -10010,9 +12726,7 @@
       "113-1_BM_037",
       "112-3_MS_019",
       "112-3_BM_015",
-      "111-2_MS_028",
-      "111-1_MS_033",
-      "111-1_BM_049"
+      "111-2_MS_028"
     ],
     "excluded": [
       "114-2_FA_007",
@@ -10040,14 +12754,14 @@
   },
   "insulin#types": {
     "auto": [
-      "115-2_PC_017",
-      "115-2_OP_048",
-      "115-2_OP_033",
-      "115-2_OP_032",
-      "115-2_MS_035",
-      "115-2_MS_016",
-      "115-2_FA_032",
-      "115-2_FA_012"
+      "115-3_PC_009",
+      "115-3_PC_004",
+      "115-3_OP_050",
+      "115-3_OP_043",
+      "115-3_OP_038",
+      "115-3_OP_014",
+      "115-3_OP_005",
+      "115-3_MS_038"
     ]
   },
   "insulin#mixing": {
@@ -10065,6 +12779,8 @@
   },
   "insulin#injection-sites": {
     "auto": [
+      "115-3_OP_033",
+      "115-3_MS_030",
       "115-2_MS_044",
       "115-1_OP_044",
       "114-3_OP_044",
@@ -10072,9 +12788,7 @@
       "113-2_MS_045",
       "113-2_FA_019",
       "112-3_MS_045",
-      "112-2_MS_071",
-      "112-2_MS_003",
-      "112-2_FA_017"
+      "112-2_MS_071"
     ]
   },
   "insulin#injection-sites~2": {
@@ -10089,6 +12803,8 @@
   },
   "insulin#questions": {
     "auto": [
+      "115-3_OP_033",
+      "115-3_MS_030",
       "115-2_MS_046",
       "115-2_BM_029",
       "115-1_OP_044",
@@ -10096,9 +12812,7 @@
       "114-3_OP_044",
       "113-2_MS_045",
       "112-2_MS_071",
-      "112-2_MS_070",
-      "112-2_MS_003",
-      "112-2_FA_017"
+      "112-2_MS_070"
     ],
     "excluded": [
       "115-1_OP_044",
@@ -10106,6 +12820,15 @@
       "112-2_MS_071",
       "112-2_MS_070"
     ]
+  },
+  "loop-diuretics#mechanism": {
+    "auto": []
+  },
+  "loop-diuretics#adverse-effects": {
+    "auto": []
+  },
+  "loop-diuretics#nursing": {
+    "auto": []
   },
   "loop-diuretics#questions": {
     "auto": [],
@@ -10119,6 +12842,9 @@
       "111-2_MS_028"
     ]
   },
+  "meglitinides#mechanism": {
+    "auto": []
+  },
   "meglitinides#questions": {
     "auto": [
       "108-2_BM_054",
@@ -10127,6 +12853,12 @@
     "excluded": [
       "108-2_BM_054"
     ]
+  },
+  "metformin#mechanism": {
+    "auto": []
+  },
+  "metformin#adverse-effects": {
+    "auto": []
   },
   "metformin#questions": {
     "auto": [
@@ -10150,7 +12882,13 @@
   "monoclonal-antibodies#questions": {
     "auto": []
   },
+  "mood-stabilizers#lithium": {
+    "auto": []
+  },
   "mood-stabilizers#lithium-nursing": {
+    "auto": []
+  },
+  "mood-stabilizers#lithium-nursing~2": {
     "auto": []
   },
   "mood-stabilizers#carbamazepine": {
@@ -10180,22 +12918,40 @@
       "109-2_PC_019"
     ]
   },
+  "nitrates#mechanism": {
+    "auto": []
+  },
+  "nitrates#route": {
+    "auto": []
+  },
+  "nitrates#adverse-effects": {
+    "auto": []
+  },
+  "nitrates#nursing": {
+    "auto": []
+  },
   "nitrates#assessment": {
+    "auto": []
+  },
+  "nitrates#assessment~2": {
     "auto": []
   },
   "nitrates#storage": {
     "auto": []
   },
+  "nitrates#lifestyle": {
+    "auto": []
+  },
   "nitrates#questions": {
     "auto": [
+      "115-3_MS_038",
       "115-1_BM_038",
       "114-2_FA_013",
       "112-1_BM_036",
       "110-1_BM_059",
       "109-2_MS_031",
       "109-1_BM_056",
-      "108-2_MS_025",
-      "108-1_MS_029"
+      "108-2_MS_025"
     ],
     "excluded": [
       "115-1_BM_038",
@@ -10208,6 +12964,7 @@
   },
   "nitrates#questions~2": {
     "auto": [
+      "115-3_MS_038",
       "114-2_FA_013",
       "114-1_MS_019",
       "113-1_MS_017",
@@ -10216,8 +12973,7 @@
       "111-1_MS_033",
       "110-2_MS_028",
       "110-1_BM_059",
-      "109-2_MS_031",
-      "109-1_MS_048"
+      "109-2_MS_031"
     ],
     "excluded": [
       "114-1_MS_019",
@@ -10229,6 +12985,27 @@
       "109-2_MS_031",
       "109-1_MS_048"
     ]
+  },
+  "nsaids-acetaminophen#mechanism": {
+    "auto": []
+  },
+  "nsaids-acetaminophen#agents": {
+    "auto": []
+  },
+  "nsaids-acetaminophen#aspirin-dose": {
+    "auto": []
+  },
+  "nsaids-acetaminophen#reye-syndrome": {
+    "auto": []
+  },
+  "nsaids-acetaminophen#aspirin-interactions": {
+    "auto": []
+  },
+  "nsaids-acetaminophen#acetaminophen": {
+    "auto": []
+  },
+  "nsaids-acetaminophen#nursing": {
+    "auto": []
   },
   "nsaids-acetaminophen#questions": {
     "auto": [],
@@ -10274,8 +13051,15 @@
       "109-1_BM_058"
     ]
   },
+  "obstetric-drugs#uterotonics": {
+    "auto": []
+  },
+  "obstetric-drugs#tocolytics": {
+    "auto": []
+  },
   "obstetric-drugs#questions": {
     "auto": [
+      "115-3_OP_021",
       "114-3_OP_018",
       "114-2_OP_023",
       "114-1_OP_020",
@@ -10286,8 +13070,7 @@
       "112-1_OP_019",
       "111-2_OP_017",
       "110-2_OP_032",
-      "110-1_OP_033",
-      "110-1_OP_032"
+      "110-1_OP_033"
     ],
     "excluded": [
       "114-3_OP_018",
@@ -10300,6 +13083,36 @@
       "110-1_OP_033",
       "110-1_OP_032"
     ]
+  },
+  "opioids#mechanism": {
+    "auto": []
+  },
+  "opioids#agents": {
+    "auto": []
+  },
+  "opioids#fentanyl-patch": {
+    "auto": []
+  },
+  "opioids#indications": {
+    "auto": []
+  },
+  "opioids#adverse-effects": {
+    "auto": []
+  },
+  "opioids#toxicity": {
+    "auto": []
+  },
+  "opioids#withdrawal": {
+    "auto": []
+  },
+  "opioids#nursing": {
+    "auto": []
+  },
+  "opioids#nursing-administration": {
+    "auto": []
+  },
+  "opioids#controlled-drugs": {
+    "auto": []
   },
   "opioids#questions": {
     "auto": [],
@@ -10333,6 +13146,8 @@
   },
   "opioids#questions~3": {
     "auto": [
+      "115-3_OP_035",
+      "115-3_BM_033",
       "115-2_MS_007",
       "115-2_FA_032",
       "114-3_BM_033",
@@ -10340,9 +13155,7 @@
       "113-2_MS_009",
       "113-2_FA_019",
       "113-1_MS_009",
-      "112-3_OP_031",
-      "112-2_OP_018",
-      "111-2_OP_049"
+      "112-3_OP_031"
     ],
     "excluded": [
       "115-2_FA_032",
@@ -10374,6 +13187,9 @@
   "pharmacokinetics-pharmacodynamics#elimination": {
     "auto": []
   },
+  "pharmacokinetics-pharmacodynamics#elimination~2": {
+    "auto": []
+  },
   "pharmacokinetics-pharmacodynamics#interactions": {
     "auto": []
   },
@@ -10382,6 +13198,7 @@
   },
   "pharmacokinetics-pharmacodynamics#questions": {
     "auto": [
+      "115-3_PC_004",
       "115-2_BM_035",
       "115-2_BM_033",
       "115-1_MS_048",
@@ -10390,8 +13207,7 @@
       "115-1_BM_009",
       "114-3_MS_048",
       "114-3_BM_036",
-      "114-3_BM_015",
-      "114-2_MS_004"
+      "114-3_BM_015"
     ],
     "excluded": [
       "114-3_BM_015",
@@ -10399,6 +13215,9 @@
     ]
   },
   "pituitary-hormones#growth-hormone": {
+    "auto": []
+  },
+  "pituitary-hormones#growth-hormone~2": {
     "auto": []
   },
   "pituitary-hormones#dopamine-agonists": {
@@ -10416,16 +13235,19 @@
   "pituitary-hormones#gonadotropins": {
     "auto": []
   },
+  "pituitary-hormones#gonadotropins~2": {
+    "auto": []
+  },
   "pituitary-hormones#questions": {
     "auto": [
+      "115-3_OP_021",
       "115-1_MS_044",
       "115-1_BM_008",
       "114-3_OP_016",
       "114-3_BM_039",
       "114-2_MS_042",
       "114-1_OP_020",
-      "114-1_MS_045",
-      "113-3_OP_011"
+      "114-1_MS_045"
     ],
     "excluded": [
       "115-1_MS_044",
@@ -10433,6 +13255,12 @@
       "114-1_MS_045",
       "113-3_OP_011"
     ]
+  },
+  "potassium-sparing-diuretics#mechanism": {
+    "auto": []
+  },
+  "potassium-sparing-diuretics#adverse-effects": {
+    "auto": []
   },
   "potassium-sparing-diuretics#questions": {
     "auto": [
@@ -10454,6 +13282,24 @@
       "114-2_BM_033"
     ]
   },
+  "protein-synthesis-inhibitors#mechanism": {
+    "auto": []
+  },
+  "protein-synthesis-inhibitors#tetracyclines": {
+    "auto": []
+  },
+  "protein-synthesis-inhibitors#tetracycline-administration": {
+    "auto": []
+  },
+  "protein-synthesis-inhibitors#macrolides": {
+    "auto": []
+  },
+  "protein-synthesis-inhibitors#chloramphenicol": {
+    "auto": []
+  },
+  "protein-synthesis-inhibitors#nursing": {
+    "auto": []
+  },
   "protein-synthesis-inhibitors#questions": {
     "auto": [],
     "excluded": [
@@ -10469,6 +13315,9 @@
     ]
   },
   "sex-hormones#estrogen-progestin": {
+    "auto": []
+  },
+  "sex-hormones#contraceptives": {
     "auto": []
   },
   "sex-hormones#contraceptive-types": {
@@ -10491,18 +13340,21 @@
   },
   "sex-hormones#questions": {
     "auto": [
+      "115-3_PC_041",
+      "115-3_OP_014",
+      "115-3_BM_030",
       "115-2_OP_017",
       "115-2_MS_026",
       "115-1_OP_002",
       "115-1_BM_039",
-      "115-1_BM_008",
-      "114-3_OP_025",
-      "114-3_MS_016",
-      "114-3_BM_006"
+      "115-1_BM_008"
     ],
     "excluded": [
       "114-3_MS_016"
     ]
+  },
+  "sglt2-inhibitors#mechanism": {
+    "auto": []
   },
   "sglt2-inhibitors#questions": {
     "auto": [
@@ -10516,6 +13368,15 @@
       "110-2_BM_051",
       "108-1_BM_063"
     ]
+  },
+  "statins#other-lipid-drugs": {
+    "auto": []
+  },
+  "statins#nursing": {
+    "auto": []
+  },
+  "statins#lifestyle": {
+    "auto": []
   },
   "statins#questions": {
     "auto": [
@@ -10537,6 +13398,9 @@
       "112-1_BM_037"
     ]
   },
+  "sulfonylureas#mechanism": {
+    "auto": []
+  },
   "sulfonylureas#questions": {
     "auto": [
       "114-2_BM_038",
@@ -10553,6 +13417,18 @@
     ]
   },
   "thiazide-diuretics#questions": {
+    "auto": []
+  },
+  "thrombolytics#mechanism": {
+    "auto": []
+  },
+  "thrombolytics#stemi": {
+    "auto": []
+  },
+  "thrombolytics#pe": {
+    "auto": []
+  },
+  "thrombolytics#adverse-effects": {
     "auto": []
   },
   "thrombolytics#questions": {
@@ -10583,20 +13459,23 @@
   },
   "thyroid-drugs#questions": {
     "auto": [
+      "115-3_MS_039",
       "115-2_OP_046",
       "114-1_MS_043",
       "113-1_MS_046",
       "112-3_BM_038",
       "112-1_MS_070",
       "111-2_MS_068",
-      "111-2_BM_038",
-      "111-1_MS_073"
+      "111-2_BM_038"
     ],
     "excluded": [
       "114-1_MS_043",
       "112-1_MS_070",
       "111-2_BM_038"
     ]
+  },
+  "tzd#mechanism": {
+    "auto": []
   },
   "tzd#questions": {
     "auto": [
@@ -10618,10 +13497,16 @@
   "abg#respiratory-alkalosis-care": {
     "auto": []
   },
+  "abg#metabolic": {
+    "auto": []
+  },
   "abg#metabolic-examples": {
     "auto": []
   },
   "abg#oxygenation": {
+    "auto": []
+  },
+  "abg#dka-pattern": {
     "auto": []
   },
   "abg#nursing": {
@@ -10629,12 +13514,12 @@
   },
   "abg#questions": {
     "auto": [
+      "115-3_FA_024",
       "115-2_OP_045",
       "114-1_MS_042",
       "113-3_FA_025",
       "111-2_MS_071",
-      "111-1_MS_074",
-      "110-2_MS_066"
+      "111-1_MS_074"
     ],
     "excluded": [
       "113-3_FA_025",
@@ -10642,6 +13527,12 @@
       "111-1_MS_074",
       "110-2_MS_066"
     ]
+  },
+  "blood-glucose#random": {
+    "auto": []
+  },
+  "blood-glucose#increased": {
+    "auto": []
   },
   "blood-glucose#questions": {
     "auto": [
@@ -10676,6 +13567,9 @@
   "calcium-phosphate#reference-range": {
     "auto": []
   },
+  "calcium-phosphate#low": {
+    "auto": []
+  },
   "calcium-phosphate#low-causes": {
     "auto": []
   },
@@ -10693,14 +13587,14 @@
   },
   "calcium-phosphate#questions": {
     "auto": [
+      "115-3_MS_008",
+      "115-3_BM_027",
       "115-2_MS_045",
       "115-1_MS_042",
       "115-1_MS_024",
       "115-1_MS_023",
       "114-3_OP_003",
-      "114-3_MS_040",
-      "113-2_BM_035",
-      "112-3_MS_024"
+      "114-3_MS_040"
     ],
     "excluded": [
       "115-1_MS_042",
@@ -10733,6 +13627,21 @@
   "coagulation-tests#interpretation": {
     "auto": []
   },
+  "complete-blood-count#anc": {
+    "auto": []
+  },
+  "complete-blood-count#anemia": {
+    "auto": []
+  },
+  "complete-blood-count#hematocrit": {
+    "auto": []
+  },
+  "complete-blood-count#platelets": {
+    "auto": []
+  },
+  "complete-blood-count#nursing": {
+    "auto": []
+  },
   "complete-blood-count#questions": {
     "auto": [],
     "excluded": [
@@ -10753,6 +13662,33 @@
       "109-1_MS_063",
       "111-1_FA_014"
     ]
+  },
+  "culture-and-sensitivity#interpretation": {
+    "auto": []
+  },
+  "culture-and-sensitivity#urine-colony-count": {
+    "auto": []
+  },
+  "culture-and-sensitivity#blood-culture": {
+    "auto": []
+  },
+  "culture-and-sensitivity#urine-culture": {
+    "auto": []
+  },
+  "culture-and-sensitivity#midstream": {
+    "auto": []
+  },
+  "culture-and-sensitivity#catheter-specimen": {
+    "auto": []
+  },
+  "culture-and-sensitivity#sputum-culture": {
+    "auto": []
+  },
+  "culture-and-sensitivity#stool": {
+    "auto": []
+  },
+  "culture-and-sensitivity#other-specimens": {
+    "auto": []
   },
   "culture-and-sensitivity#questions": {
     "auto": [],
@@ -10791,6 +13727,9 @@
       "113-2_MS_040"
     ]
   },
+  "ecg#waves": {
+    "auto": []
+  },
   "ecg#other-changes": {
     "auto": []
   },
@@ -10808,6 +13747,9 @@
       "106-2_MS_025",
       "106-2_makeup_MS_027"
     ]
+  },
+  "ecg#stemi-nursing": {
+    "auto": []
   },
   "ecg#questions": {
     "auto": [],
@@ -10835,10 +13777,10 @@
   },
   "echocardiography#related": {
     "auto": [
+      "115-3_BM_008",
+      "115-3_BM_006",
       "115-1_MS_019",
-      "115-1_BM_038",
-      "114-3_MS_037",
-      "114-1_MS_019"
+      "115-1_BM_038"
     ]
   },
   "gi-diagnostic-procedures#comparison": {
@@ -10875,6 +13817,15 @@
   "hba1c#targets~2": {
     "auto": []
   },
+  "immunology-labs#immunoglobulins": {
+    "auto": []
+  },
+  "immunology-labs#allergy-tests": {
+    "auto": []
+  },
+  "immunology-labs#ana": {
+    "auto": []
+  },
   "immunology-labs#questions": {
     "auto": [],
     "excluded": [
@@ -10886,6 +13837,18 @@
       "115-2_MS_030",
       "106-2_makeup_OP_061"
     ]
+  },
+  "inflammatory-markers#esr-high": {
+    "auto": []
+  },
+  "inflammatory-markers#wbc": {
+    "auto": []
+  },
+  "inflammatory-markers#clinical-use": {
+    "auto": []
+  },
+  "inflammatory-markers#nursing": {
+    "auto": []
   },
   "inflammatory-markers#questions": {
     "auto": [],
@@ -10916,6 +13879,9 @@
     "auto": []
   },
   "intrapartum-fetal-monitoring#intrauterine-resuscitation": {
+    "auto": []
+  },
+  "intrapartum-fetal-monitoring#intrauterine-resuscitation~2": {
     "auto": []
   },
   "intrapartum-fetal-monitoring#questions": {
@@ -10956,6 +13922,9 @@
       "105-2_OP_016"
     ]
   },
+  "ketones#increased": {
+    "auto": []
+  },
   "ketones#questions": {
     "auto": [
       "115-2_OP_045",
@@ -10971,7 +13940,16 @@
       "113-3_FA_019"
     ]
   },
+  "lipid-profile#triglyceride": {
+    "auto": []
+  },
+  "lipid-profile#targets": {
+    "auto": []
+  },
   "lipid-profile#metabolic-syndrome": {
+    "auto": []
+  },
+  "lipid-profile#metabolic-syndrome~2": {
     "auto": []
   },
   "lipid-profile#questions": {
@@ -10994,6 +13972,12 @@
       "112-1_PC_038"
     ]
   },
+  "lithium-level#high": {
+    "auto": []
+  },
+  "lithium-level#high-symptoms": {
+    "auto": []
+  },
   "lithium-level#questions": {
     "auto": [],
     "excluded": [
@@ -11002,6 +13986,9 @@
     ]
   },
   "liver-function#tests": {
+    "auto": []
+  },
+  "ogtt#gdm-criteria": {
     "auto": []
   },
   "ogtt#gdm-timing": {
@@ -11013,6 +14000,9 @@
       "107-2_OP_034",
       "105-2_OP_030"
     ]
+  },
+  "ogtt#nursing": {
+    "auto": []
   },
   "ogtt#questions": {
     "auto": [
@@ -11032,6 +14022,21 @@
       "110-1_MS_071"
     ]
   },
+  "potassium#ecg": {
+    "auto": []
+  },
+  "potassium#high-cardiac": {
+    "auto": []
+  },
+  "potassium#high-noncardiac": {
+    "auto": []
+  },
+  "potassium#nursing": {
+    "auto": []
+  },
+  "potassium#iv-replacement": {
+    "auto": []
+  },
   "potassium#hyperkalemia-treatment": {
     "auto": []
   },
@@ -11049,14 +14054,14 @@
   },
   "potassium#questions~2": {
     "auto": [
+      "115-3_FA_012",
+      "115-3_BM_010",
       "115-1_MS_040",
       "114-3_MS_043",
       "114-3_MS_023",
       "114-2_MS_027",
       "114-1_MS_037",
-      "113-3_MS_042",
-      "113-2_FA_015",
-      "112-3_FA_012"
+      "113-3_MS_042"
     ],
     "excluded": [
       "115-1_MS_040",
@@ -11069,6 +14074,9 @@
   "prenatal-assessment#signs": {
     "auto": []
   },
+  "prenatal-assessment#signs~2": {
+    "auto": []
+  },
   "prenatal-assessment#pregnancy-test": {
     "auto": []
   },
@@ -11076,6 +14084,9 @@
     "auto": []
   },
   "prenatal-assessment#due-date": {
+    "auto": []
+  },
+  "prenatal-assessment#due-date~2": {
     "auto": []
   },
   "prenatal-assessment#leopold": {
@@ -11094,6 +14105,9 @@
     "auto": []
   },
   "prenatal-assessment#bpp": {
+    "auto": []
+  },
+  "prenatal-assessment#genetic-screening": {
     "auto": []
   },
   "prenatal-assessment#screening": {
@@ -11169,6 +14183,9 @@
       "106-2_makeup_BM_025"
     ]
   },
+  "tumor-markers#common-markers": {
+    "auto": []
+  },
   "tumor-markers#questions": {
     "auto": [],
     "excluded": [
@@ -11217,6 +14234,15 @@
   "urologic-diagnostic-procedures#uroflowmetry": {
     "auto": []
   },
+  "anaerobes#clostridioides-difficile": {
+    "auto": []
+  },
+  "anaerobes#clostridium-perfringens": {
+    "auto": []
+  },
+  "anaerobes#bacteroides-fragilis": {
+    "auto": []
+  },
   "anaerobes#questions": {
     "auto": [],
     "excluded": [
@@ -11227,6 +14253,39 @@
       "112-2_BM_047",
       "115-2_BM_046"
     ]
+  },
+  "atypical-bacteria#overview": {
+    "auto": []
+  },
+  "atypical-bacteria#borrelia-burgdorferi": {
+    "auto": []
+  },
+  "atypical-bacteria#borrelia-recurrentis": {
+    "auto": []
+  },
+  "atypical-bacteria#leptospira": {
+    "auto": []
+  },
+  "atypical-bacteria#mycoplasma-pneumoniae": {
+    "auto": []
+  },
+  "atypical-bacteria#rickettsiae": {
+    "auto": []
+  },
+  "atypical-bacteria#orientia-tsutsugamushi": {
+    "auto": []
+  },
+  "atypical-bacteria#rickettsia-typhi": {
+    "auto": []
+  },
+  "atypical-bacteria#chlamydiae": {
+    "auto": []
+  },
+  "atypical-bacteria#chlamydia-trachomatis": {
+    "auto": []
+  },
+  "atypical-bacteria#chlamydophila-pneumoniae": {
+    "auto": []
   },
   "atypical-bacteria#questions": {
     "auto": [],
@@ -11263,6 +14322,12 @@
   "candida#candida-albicans": {
     "auto": []
   },
+  "candida#candida-albicans~2": {
+    "auto": []
+  },
+  "candida#diseases": {
+    "auto": []
+  },
   "candida#questions": {
     "auto": [],
     "excluded": [
@@ -11277,6 +14342,12 @@
       "109-1_OP_037",
       "111-2_OP_039"
     ]
+  },
+  "clostridium-botulinum-tetani#clostridium-botulinum": {
+    "auto": []
+  },
+  "clostridium-botulinum-tetani#clostridium-tetani": {
+    "auto": []
   },
   "clostridium-botulinum-tetani#questions": {
     "auto": [],
@@ -11302,6 +14373,15 @@
       "111-2_OP_046"
     ]
   },
+  "dna-viruses#adenovirus": {
+    "auto": []
+  },
+  "dna-viruses#variola-virus": {
+    "auto": []
+  },
+  "dna-viruses#molluscum-contagiosum-virus": {
+    "auto": []
+  },
   "dna-viruses#questions": {
     "auto": [],
     "excluded": [
@@ -11312,6 +14392,27 @@
       "110-1_BM_070",
       "113-2_BM_048"
     ]
+  },
+  "fungi#overview": {
+    "auto": []
+  },
+  "fungi#dermatophytes": {
+    "auto": []
+  },
+  "fungi#malassezia": {
+    "auto": []
+  },
+  "fungi#cryptococcus-neoformans": {
+    "auto": []
+  },
+  "fungi#aspergillus": {
+    "auto": []
+  },
+  "fungi#mucorales": {
+    "auto": []
+  },
+  "fungi#pneumocystis-jirovecii": {
+    "auto": []
   },
   "fungi#questions": {
     "auto": [],
@@ -11332,6 +14433,57 @@
       "109-1_MS_047",
       "107-2_OP_038"
     ]
+  },
+  "gram-negative-bacteria#neisseria": {
+    "auto": []
+  },
+  "gram-negative-bacteria#enterobacteriaceae": {
+    "auto": []
+  },
+  "gram-negative-bacteria#escherichia-coli": {
+    "auto": []
+  },
+  "gram-negative-bacteria#salmonella": {
+    "auto": []
+  },
+  "gram-negative-bacteria#shigella": {
+    "auto": []
+  },
+  "gram-negative-bacteria#klebsiella-pneumoniae": {
+    "auto": []
+  },
+  "gram-negative-bacteria#proteus-mirabilis": {
+    "auto": []
+  },
+  "gram-negative-bacteria#pseudomonas-aeruginosa": {
+    "auto": []
+  },
+  "gram-negative-bacteria#vibrio-cholerae": {
+    "auto": []
+  },
+  "gram-negative-bacteria#haemophilus-influenzae": {
+    "auto": []
+  },
+  "gram-negative-bacteria#haemophilus-ducreyi": {
+    "auto": []
+  },
+  "gram-negative-bacteria#bordetella-pertussis": {
+    "auto": []
+  },
+  "gram-negative-bacteria#legionella-pneumophila": {
+    "auto": []
+  },
+  "gram-negative-bacteria#francisella-tularensis": {
+    "auto": []
+  },
+  "gram-negative-bacteria#brucella": {
+    "auto": []
+  },
+  "gram-negative-bacteria#bartonella-henselae": {
+    "auto": []
+  },
+  "gram-negative-bacteria#rat-bite-fever": {
+    "auto": []
   },
   "gram-negative-bacteria#questions": {
     "auto": [],
@@ -11373,6 +14525,24 @@
       "107-1_BM_073"
     ]
   },
+  "gram-positive-bacteria#enterococcus": {
+    "auto": []
+  },
+  "gram-positive-bacteria#corynebacterium-diphtheriae": {
+    "auto": []
+  },
+  "gram-positive-bacteria#listeria-monocytogenes": {
+    "auto": []
+  },
+  "gram-positive-bacteria#bacillus-anthracis": {
+    "auto": []
+  },
+  "gram-positive-bacteria#bacillus-cereus": {
+    "auto": []
+  },
+  "gram-positive-bacteria#mycobacterium-leprae": {
+    "auto": []
+  },
   "gram-positive-bacteria#questions": {
     "auto": [],
     "excluded": [
@@ -11392,6 +14562,9 @@
       "106-2_makeup_MS_080"
     ]
   },
+  "helicobacter-pylori#diseases": {
+    "auto": []
+  },
   "helicobacter-pylori#questions": {
     "auto": [],
     "excluded": [
@@ -11401,6 +14574,39 @@
       "110-2_BM_046",
       "106-2_BM_062"
     ]
+  },
+  "helminths-ectoparasites#enterobius-vermicularis": {
+    "auto": []
+  },
+  "helminths-ectoparasites#hookworm": {
+    "auto": []
+  },
+  "helminths-ectoparasites#toxocara-canis": {
+    "auto": []
+  },
+  "helminths-ectoparasites#angiostrongylus-cantonensis": {
+    "auto": []
+  },
+  "helminths-ectoparasites#trichinella-spiralis": {
+    "auto": []
+  },
+  "helminths-ectoparasites#clonorchis-sinensis": {
+    "auto": []
+  },
+  "helminths-ectoparasites#schistosoma": {
+    "auto": []
+  },
+  "helminths-ectoparasites#taenia": {
+    "auto": []
+  },
+  "helminths-ectoparasites#ectoparasites": {
+    "auto": []
+  },
+  "helminths-ectoparasites#sarcoptes-scabiei": {
+    "auto": []
+  },
+  "helminths-ectoparasites#arthropod-vectors": {
+    "auto": []
   },
   "helminths-ectoparasites#questions": {
     "auto": [],
@@ -11433,6 +14639,21 @@
       "112-1_PC_044",
       "107-1_PC_045"
     ]
+  },
+  "herpesviruses#herpes-simplex-virus": {
+    "auto": []
+  },
+  "herpesviruses#varicella-zoster-virus": {
+    "auto": []
+  },
+  "herpesviruses#epstein-barr-virus": {
+    "auto": []
+  },
+  "herpesviruses#cytomegalovirus": {
+    "auto": []
+  },
+  "herpesviruses#human-herpesvirus-6": {
+    "auto": []
   },
   "herpesviruses#questions": {
     "auto": [],
@@ -11470,6 +14691,15 @@
       "112-2_OP_059"
     ]
   },
+  "human-papillomavirus#human-papillomavirus": {
+    "auto": []
+  },
+  "human-papillomavirus#transmission": {
+    "auto": []
+  },
+  "human-papillomavirus#condyloma": {
+    "auto": []
+  },
   "human-papillomavirus#questions": {
     "auto": [],
     "excluded": [
@@ -11479,6 +14709,15 @@
       "112-1_OP_039",
       "106-2_makeup_OP_036"
     ]
+  },
+  "prions#prion": {
+    "auto": []
+  },
+  "prions#diseases": {
+    "auto": []
+  },
+  "prions#infection-control": {
+    "auto": []
   },
   "prions#questions": {
     "auto": [],
@@ -11491,6 +14730,21 @@
       "115-2_FA_047",
       "109-1_PC_048"
     ]
+  },
+  "protozoa#entamoeba-histolytica": {
+    "auto": []
+  },
+  "protozoa#trichomonas-vaginalis": {
+    "auto": []
+  },
+  "protozoa#toxoplasma-gondii": {
+    "auto": []
+  },
+  "protozoa#plasmodium": {
+    "auto": []
+  },
+  "protozoa#trypanosoma": {
+    "auto": []
   },
   "protozoa#questions": {
     "auto": [],
@@ -11512,6 +14766,30 @@
       "114-1_BM_050"
     ]
   },
+  "rna-viruses#overview": {
+    "auto": []
+  },
+  "rna-viruses#rotavirus": {
+    "auto": []
+  },
+  "rna-viruses#norovirus": {
+    "auto": []
+  },
+  "rna-viruses#poliovirus": {
+    "auto": []
+  },
+  "rna-viruses#hantavirus": {
+    "auto": []
+  },
+  "rna-viruses#ebola-virus": {
+    "auto": []
+  },
+  "rna-viruses#respiratory-syncytial-virus": {
+    "auto": []
+  },
+  "rna-viruses#human-t-lymphotropic-virus": {
+    "auto": []
+  },
   "rna-viruses#questions": {
     "auto": [],
     "excluded": [
@@ -11531,6 +14809,24 @@
       "109-2_OP_060",
       "113-3_BM_023"
     ]
+  },
+  "staphylococcus-aureus#virulence": {
+    "auto": []
+  },
+  "staphylococcus-aureus#diseases": {
+    "auto": []
+  },
+  "staphylococcus-aureus#food-poisoning": {
+    "auto": []
+  },
+  "staphylococcus-aureus#toxic-shock-syndrome": {
+    "auto": []
+  },
+  "staphylococcus-aureus#mrsa": {
+    "auto": []
+  },
+  "staphylococcus-aureus#prevention": {
+    "auto": []
   },
   "staphylococcus-aureus#questions": {
     "auto": [],
@@ -11552,6 +14848,18 @@
       "106-2_makeup_FA_005",
       "108-1_MS_044"
     ]
+  },
+  "streptococci#classification": {
+    "auto": []
+  },
+  "streptococci#streptococcus-pyogenes": {
+    "auto": []
+  },
+  "streptococci#streptococcus-agalactiae": {
+    "auto": []
+  },
+  "streptococci#streptococcus-pneumoniae": {
+    "auto": []
   },
   "streptococci#questions": {
     "auto": [],
@@ -11588,10 +14896,16 @@
   "adrenal-glands#aldosterone": {
     "auto": []
   },
+  "adrenal-glands#aldosterone~2": {
+    "auto": []
+  },
   "adrenal-glands#cortisol": {
     "auto": []
   },
   "adrenal-glands#cortical-insufficiency": {
+    "auto": []
+  },
+  "adrenal-glands#cortical-insufficiency~2": {
     "auto": []
   },
   "adrenal-glands#medulla": {
@@ -11602,14 +14916,14 @@
   },
   "adrenal-glands#questions": {
     "auto": [
-      "115-2_MS_002",
-      "115-1_MS_043",
-      "115-1_BM_035",
-      "115-1_BM_011",
-      "115-1_BM_009",
-      "114-3_MS_044",
-      "114-3_MS_043",
-      "114-3_BM_036"
+      "115-3_MS_031",
+      "115-3_MS_028",
+      "115-3_MS_006",
+      "115-3_BM_036",
+      "115-3_BM_031",
+      "115-3_BM_005",
+      "115-3_BM_001",
+      "115-2_MS_002"
     ],
     "excluded": [
       "115-1_MS_043",
@@ -11617,6 +14931,9 @@
     ]
   },
   "autonomic-nervous-system#overview": {
+    "auto": []
+  },
+  "autonomic-nervous-system#origins": {
     "auto": []
   },
   "autonomic-nervous-system#parasympathetic-route": {
@@ -11631,25 +14948,43 @@
   "autonomic-nervous-system#stress": {
     "auto": []
   },
+  "autonomic-nervous-system#neurogenic-bladder": {
+    "auto": []
+  },
   "autonomic-nervous-system#autonomic-dysreflexia": {
     "auto": []
   },
   "autonomic-nervous-system#questions": {
     "auto": [
+      "115-3_BM_020",
+      "115-3_BM_019",
+      "115-3_BM_003",
       "115-2_PC_017",
       "115-2_MS_008",
       "115-2_BM_020",
       "115-2_BM_018",
-      "115-2_BM_016",
-      "115-2_BM_014",
-      "115-2_BM_013",
-      "115-1_MS_001"
+      "115-2_BM_016"
     ],
     "excluded": [
       "115-2_MS_008",
       "115-2_BM_013",
       "115-1_MS_001"
     ]
+  },
+  "b-lymphocytes#development": {
+    "auto": []
+  },
+  "b-lymphocytes#activation": {
+    "auto": []
+  },
+  "b-lymphocytes#t-independent": {
+    "auto": []
+  },
+  "b-lymphocytes#humoral-vs-cellular": {
+    "auto": []
+  },
+  "b-lymphocytes#clinical": {
+    "auto": []
   },
   "b-lymphocytes#questions": {
     "auto": [],
@@ -11695,29 +15030,32 @@
   },
   "blood-pressure-regulation#determinants": {
     "auto": [
+      "115-3_BM_006",
       "115-2_FA_025",
       "113-3_MS_038",
       "113-3_FA_024",
       "112-3_MS_020",
       "112-2_PC_039",
       "112-2_MS_074",
-      "112-1_BM_036",
-      "111-2_FA_041"
+      "112-1_BM_036"
     ]
   },
   "blood-pressure-regulation#determinants~2": {
     "auto": []
   },
+  "blood-pressure-regulation#determinants~3": {
+    "auto": []
+  },
   "blood-pressure-regulation#map": {
     "auto": [
+      "115-3_MS_050",
+      "115-3_MS_006",
       "114-2_MS_016",
       "113-3_FA_024",
       "113-2_MS_020",
       "113-2_BM_017",
       "112-3_PC_041",
-      "112-3_FA_025",
-      "112-3_BM_030",
-      "112-2_MS_077"
+      "112-3_FA_025"
     ]
   },
   "blood-pressure-regulation#map~2": {
@@ -11725,24 +15063,24 @@
   },
   "blood-pressure-regulation#chemoreceptor": {
     "auto": [
+      "115-3_BM_020",
       "115-2_MS_019",
       "115-2_MS_005",
       "115-1_FA_023",
       "115-1_FA_016",
-      "113-2_MS_018",
-      "112-1_FA_039"
+      "113-2_MS_018"
     ]
   },
   "blood-pressure-regulation#raas": {
     "auto": [
+      "115-3_MS_006",
+      "115-3_FA_015",
+      "115-3_BM_005",
       "115-1_BM_009",
       "114-3_MS_043",
       "114-3_BM_036",
       "114-3_BM_017",
-      "114-2_MS_032",
-      "114-2_BM_037",
-      "114-2_BM_036",
-      "114-2_BM_033"
+      "114-2_MS_032"
     ]
   },
   "blood-pressure-regulation#adh": {
@@ -11758,13 +15096,16 @@
   },
   "blood-pressure-regulation#autonomic-receptors": {
     "auto": [
+      "115-3_BM_031",
       "114-3_BM_037",
       "114-3_BM_013",
       "114-2_BM_034",
       "113-3_BM_031",
-      "113-2_BM_012",
-      "112-1_BM_036"
+      "113-2_BM_012"
     ]
+  },
+  "blood-pressure-regulation#physiologic-factors": {
+    "auto": []
   },
   "blood-pressure-regulation#questions": {
     "auto": [],
@@ -11783,20 +15124,37 @@
   "blood-vessels#arteries": {
     "auto": []
   },
+  "blood-vessels#arteries~2": {
+    "auto": []
+  },
   "blood-vessels#veins": {
+    "auto": []
+  },
+  "blood-vessels#veins~2": {
     "auto": []
   },
   "blood-vessels#portal": {
     "auto": []
   },
+  "blood-vessels#portal~2": {
+    "auto": []
+  },
   "blood-vessels#cvp": {
+    "auto": []
+  },
+  "blood-vessels#fetal-circulation": {
     "auto": []
   },
   "blood-vessels#transition": {
     "auto": []
   },
+  "blood-vessels#transition~2": {
+    "auto": []
+  },
   "blood-vessels#questions": {
     "auto": [
+      "115-3_MS_006",
+      "115-3_BM_009",
       "115-2_FA_034",
       "115-2_BM_027",
       "115-1_BM_015",
@@ -11804,9 +15162,7 @@
       "114-3_BM_009",
       "114-2_OP_005",
       "114-2_BM_009",
-      "114-1_OP_036",
-      "114-1_BM_015",
-      "114-1_BM_014"
+      "114-1_OP_036"
     ],
     "excluded": [
       "115-2_FA_034",
@@ -11835,6 +15191,12 @@
   "brain-anatomy#cerebellum": {
     "auto": []
   },
+  "brain-anatomy#meninges-csf": {
+    "auto": []
+  },
+  "brain-anatomy#csf-flow": {
+    "auto": []
+  },
   "brain-anatomy#icp-compensation": {
     "auto": []
   },
@@ -11844,16 +15206,19 @@
   "brain-anatomy#sleep-cycle": {
     "auto": []
   },
+  "brain-anatomy#sleep-cycle~2": {
+    "auto": []
+  },
   "brain-anatomy#questions": {
     "auto": [
+      "115-3_MS_029",
+      "115-3_FA_017",
+      "115-3_FA_015",
+      "115-3_BM_020",
       "115-2_MS_005",
       "115-2_MS_003",
       "115-2_MS_002",
-      "115-2_MS_001",
-      "115-1_MS_005",
-      "115-1_MS_003",
-      "115-1_FA_030",
-      "115-1_BM_003"
+      "115-2_MS_001"
     ],
     "excluded": [
       "115-2_MS_005",
@@ -11888,14 +15253,14 @@
   },
   "cardiac-output#determinants": {
     "auto": [
+      "115-3_BM_008",
+      "115-3_BM_006",
       "115-1_MS_019",
       "115-1_BM_038",
       "114-3_MS_037",
       "114-1_MS_019",
       "113-3_FA_024",
-      "113-2_MS_020",
-      "113-1_OP_005",
-      "112-3_FA_025"
+      "113-2_MS_020"
     ]
   },
   "cardiac-output#determinants~2": {
@@ -11903,14 +15268,14 @@
   },
   "cardiac-output#afterload": {
     "auto": [
+      "115-3_MS_011",
       "115-2_MS_016",
       "115-1_BM_038",
       "114-3_MS_024",
       "114-1_MS_019",
       "113-1_MS_016",
       "112-3_MS_020",
-      "111-2_MS_053",
-      "111-2_MS_028"
+      "111-2_MS_053"
     ]
   },
   "cardiac-output#myocyte": {
@@ -11923,12 +15288,12 @@
   },
   "cardiac-output#conduction": {
     "auto": [
+      "115-3_BM_013",
       "109-2_BM_010",
       "108-1_BM_060",
       "107-2_BM_006",
       "107-1_BM_027",
-      "106-2_BM_057",
-      "106-2_BM_026"
+      "106-2_BM_057"
     ]
   },
   "cardiac-output#autonomic": {
@@ -11936,12 +15301,12 @@
   },
   "cardiac-output#autonomic~2": {
     "auto": [
+      "115-3_BM_003",
       "115-2_BM_016",
       "113-2_BM_012",
       "112-2_OP_034",
       "112-1_BM_019",
-      "110-1_MS_079",
-      "108-2_FA_038"
+      "110-1_MS_079"
     ]
   },
   "cell-injury-adaptation#adaptation": {
@@ -11959,6 +15324,9 @@
   "cell-injury-adaptation#necrosis": {
     "auto": []
   },
+  "cell-injury-adaptation#necrosis~2": {
+    "auto": []
+  },
   "cell-injury-adaptation#apoptosis": {
     "auto": []
   },
@@ -11967,6 +15335,7 @@
   },
   "cell-injury-adaptation#questions": {
     "auto": [
+      "115-3_BM_024",
       "115-2_BM_021",
       "113-3_BM_021",
       "113-2_BM_021",
@@ -12000,6 +15369,9 @@
   "cell-structure-function#organelles": {
     "auto": []
   },
+  "cell-structure-function#organelles~2": {
+    "auto": []
+  },
   "cell-structure-function#nucleus": {
     "auto": []
   },
@@ -12013,6 +15385,9 @@
     "auto": []
   },
   "cell-structure-function#epithelium": {
+    "auto": []
+  },
+  "cell-structure-function#epithelium~2": {
     "auto": []
   },
   "cell-structure-function#questions": {
@@ -12038,6 +15413,21 @@
       "113-1_BM_001"
     ]
   },
+  "complement-system#pathways": {
+    "auto": []
+  },
+  "complement-system#lectin-pathway": {
+    "auto": []
+  },
+  "complement-system#terminal-pathway": {
+    "auto": []
+  },
+  "complement-system#c3-c4": {
+    "auto": []
+  },
+  "complement-system#clinical": {
+    "auto": []
+  },
   "complement-system#questions": {
     "auto": [],
     "excluded": [
@@ -12057,18 +15447,24 @@
   },
   "coronary-circulation#anatomy": {
     "auto": [
+      "115-3_BM_013",
       "114-2_BM_004",
       "111-1_BM_008",
       "110-1_BM_004",
       "109-2_BM_011",
-      "109-1_BM_009",
-      "107-2_BM_006"
+      "109-1_BM_009"
     ]
   },
   "coronary-circulation#anatomy~2": {
     "auto": []
   },
+  "coronary-circulation#oxygen-demand": {
+    "auto": []
+  },
   "coronary-circulation#antianginal": {
+    "auto": []
+  },
+  "coronary-circulation#ischemia-timeline": {
     "auto": []
   },
   "coronary-circulation#questions": {
@@ -12093,14 +15489,14 @@
   },
   "cranial-nerves#questions": {
     "auto": [
+      "115-3_BM_019",
       "115-2_BM_020",
       "115-2_BM_014",
       "115-2_BM_008",
       "115-1_OP_028",
       "114-3_BM_010",
       "114-2_PC_043",
-      "114-2_PC_006",
-      "114-2_MS_014"
+      "114-2_PC_006"
     ],
     "excluded": [
       "115-2_BM_014",
@@ -12117,13 +15513,25 @@
   "edema-shock#nephrotic-edema": {
     "auto": []
   },
+  "edema-shock#nephrotic-edema~2": {
+    "auto": []
+  },
   "edema-shock#cirrhosis-ascites": {
     "auto": []
   },
   "edema-shock#hyperemia-congestion": {
     "auto": []
   },
+  "edema-shock#hyperemia-congestion~2": {
+    "auto": []
+  },
+  "edema-shock#shock": {
+    "auto": []
+  },
   "edema-shock#shock-types": {
+    "auto": []
+  },
+  "edema-shock#shock-types~2": {
     "auto": []
   },
   "edema-shock#compensation": {
@@ -12132,11 +15540,19 @@
   "edema-shock#shock-stages": {
     "auto": []
   },
+  "edema-shock#shock-stages~2": {
+    "auto": []
+  },
   "edema-shock#hemorrhage-class": {
+    "auto": []
+  },
+  "edema-shock#hemorrhage-class~2": {
     "auto": []
   },
   "edema-shock#questions": {
     "auto": [
+      "115-3_MS_050",
+      "115-3_MS_048",
       "115-2_MS_050",
       "115-2_FA_024",
       "115-2_BM_004",
@@ -12146,9 +15562,7 @@
       "114-3_MS_024",
       "114-3_FA_017",
       "114-3_BM_011",
-      "114-2_FA_026",
-      "114-1_MS_019",
-      "113-3_MS_050"
+      "114-2_FA_026"
     ],
     "excluded": [
       "115-2_MS_050",
@@ -12165,6 +15579,9 @@
   "endocrine-overview#hormone-types": {
     "auto": []
   },
+  "endocrine-overview#hormone-types~2": {
+    "auto": []
+  },
   "endocrine-overview#glands": {
     "auto": []
   },
@@ -12172,6 +15589,9 @@
     "auto": []
   },
   "endocrine-overview#pineal": {
+    "auto": []
+  },
+  "endocrine-overview#gonads-placenta": {
     "auto": []
   },
   "endocrine-overview#testis": {
@@ -12188,14 +15608,14 @@
   },
   "endocrine-overview#questions": {
     "auto": [
+      "115-3_PC_012",
+      "115-3_OP_005",
+      "115-3_MS_006",
+      "115-3_FA_015",
+      "115-3_BM_045",
       "115-2_OP_017",
       "115-2_BM_017",
-      "115-2_BM_001",
-      "115-1_OP_005",
-      "115-1_OP_003",
-      "115-1_BM_008",
-      "114-3_OP_016",
-      "114-3_MS_044"
+      "115-2_BM_001"
     ],
     "excluded": [
       "115-2_OP_017",
@@ -12216,6 +15636,9 @@
   "environmental-injury#carbon-monoxide": {
     "auto": []
   },
+  "environmental-injury#carbon-monoxide~2": {
+    "auto": []
+  },
   "environmental-injury#lead": {
     "auto": []
   },
@@ -12233,6 +15656,7 @@
   },
   "environmental-injury#questions": {
     "auto": [
+      "115-3_MS_033",
       "115-2_PC_037",
       "115-2_MS_048",
       "115-1_BM_005",
@@ -12243,8 +15667,7 @@
       "112-2_PC_060",
       "112-1_OP_045",
       "112-1_BM_026",
-      "111-2_PC_044",
-      "110-2_FA_015"
+      "111-2_PC_044"
     ],
     "excluded": [
       "115-2_PC_037",
@@ -12268,6 +15691,9 @@
   "female-reproductive-system#uterus": {
     "auto": []
   },
+  "female-reproductive-system#uterus~2": {
+    "auto": []
+  },
   "female-reproductive-system#fallopian-tube": {
     "auto": []
   },
@@ -12278,6 +15704,9 @@
     "auto": []
   },
   "female-reproductive-system#menstrual-cycle": {
+    "auto": []
+  },
+  "female-reproductive-system#menstrual-cycle~2": {
     "auto": []
   },
   "female-reproductive-system#ovulation-signs": {
@@ -12291,6 +15720,8 @@
   },
   "female-reproductive-system#questions": {
     "auto": [
+      "115-3_OP_014",
+      "115-3_BM_007",
       "115-2_BM_017",
       "115-1_BM_039",
       "115-1_BM_017",
@@ -12298,9 +15729,7 @@
       "114-3_PC_012",
       "114-3_OP_025",
       "114-3_OP_017",
-      "114-3_OP_013",
-      "114-3_BM_007",
-      "114-3_BM_006"
+      "114-3_OP_013"
     ],
     "excluded": [
       "115-1_BM_017",
@@ -12330,7 +15759,13 @@
   "fertilization-embryology#fetal-development": {
     "auto": []
   },
+  "fertilization-embryology#fetal-development~2": {
+    "auto": []
+  },
   "fertilization-embryology#lung-maturity": {
+    "auto": []
+  },
+  "fertilization-embryology#twins": {
     "auto": []
   },
   "fertilization-embryology#questions": {
@@ -12479,6 +15914,9 @@
   "glucose-homeostasis#counter-hormones": {
     "auto": []
   },
+  "glucose-homeostasis#counter-hormones~2": {
+    "auto": []
+  },
   "glucose-homeostasis#questions": {
     "auto": [
       "115-2_BM_015",
@@ -12499,7 +15937,31 @@
       "113-1_BM_005"
     ]
   },
+  "hypersensitivity-reactions#gell-coombs": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#type-1": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#mediators": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#type-2": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#type-3": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#type-4": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#atopy": {
+    "auto": []
+  },
   "hypersensitivity-reactions#testing": {
+    "auto": []
+  },
+  "hypersensitivity-reactions#testing~2": {
     "auto": []
   },
   "hypersensitivity-reactions#questions": {
@@ -12545,25 +16007,61 @@
   "hypothalamus-pituitary#lactation": {
     "auto": []
   },
+  "hypothalamus-pituitary#lactation~2": {
+    "auto": []
+  },
   "hypothalamus-pituitary#posterior-lobe": {
     "auto": []
   },
   "hypothalamus-pituitary#questions": {
     "auto": [
+      "115-3_MS_029",
+      "115-3_FA_017",
+      "115-3_FA_015",
       "115-2_MS_005",
       "115-2_MS_001",
       "115-2_BM_020",
       "115-2_BM_001",
-      "115-1_MS_044",
-      "115-1_BM_011",
-      "115-1_BM_008",
-      "114-3_OP_016"
+      "115-1_MS_044"
     ],
     "excluded": [
       "115-2_BM_001",
       "115-1_BM_008",
       "114-3_OP_016"
     ]
+  },
+  "immune-system-basics#primary-secondary": {
+    "auto": []
+  },
+  "immune-system-basics#lymphatic-circulation": {
+    "auto": []
+  },
+  "immune-system-basics#leukocytes": {
+    "auto": []
+  },
+  "immune-system-basics#innate-cells": {
+    "auto": []
+  },
+  "immune-system-basics#tissue-macrophages": {
+    "auto": []
+  },
+  "immune-system-basics#innate-response": {
+    "auto": []
+  },
+  "immune-system-basics#barriers": {
+    "auto": []
+  },
+  "immune-system-basics#microbiota": {
+    "auto": []
+  },
+  "immune-system-basics#pattern-recognition": {
+    "auto": []
+  },
+  "immune-system-basics#acute-phase": {
+    "auto": []
+  },
+  "immune-system-basics#newborn": {
+    "auto": []
   },
   "immune-system-basics#questions": {
     "auto": [],
@@ -12599,6 +16097,24 @@
       "110-1_BM_029"
     ]
   },
+  "immunoglobulins-hla#isotypes": {
+    "auto": []
+  },
+  "immunoglobulins-hla#diversity": {
+    "auto": []
+  },
+  "immunoglobulins-hla#hla-disease": {
+    "auto": []
+  },
+  "immunoglobulins-hla#transplant-matching": {
+    "auto": []
+  },
+  "immunoglobulins-hla#abo": {
+    "auto": []
+  },
+  "immunoglobulins-hla#rh": {
+    "auto": []
+  },
   "immunoglobulins-hla#questions": {
     "auto": [],
     "excluded": [
@@ -12620,6 +16136,33 @@
       "110-2_BM_039",
       "112-1_BM_022"
     ]
+  },
+  "inflammation-repair#acute-inflammation": {
+    "auto": []
+  },
+  "inflammation-repair#leukocyte-extravasation": {
+    "auto": []
+  },
+  "inflammation-repair#mediators": {
+    "auto": []
+  },
+  "inflammation-repair#systemic-response": {
+    "auto": []
+  },
+  "inflammation-repair#types": {
+    "auto": []
+  },
+  "inflammation-repair#morphology": {
+    "auto": []
+  },
+  "inflammation-repair#granulomatous-inflammation": {
+    "auto": []
+  },
+  "inflammation-repair#repair": {
+    "auto": []
+  },
+  "inflammation-repair#healing-factors": {
+    "auto": []
   },
   "inflammation-repair#questions": {
     "auto": [],
@@ -12690,6 +16233,9 @@
   "labor-process#rupture-tests": {
     "auto": []
   },
+  "labor-process#four-ps": {
+    "auto": []
+  },
   "labor-process#passage": {
     "auto": []
   },
@@ -12697,6 +16243,9 @@
     "auto": []
   },
   "labor-process#fetal-position-terms": {
+    "auto": []
+  },
+  "labor-process#fetal-position-terms~2": {
     "auto": []
   },
   "labor-process#powers": {
@@ -12722,6 +16271,8 @@
   },
   "labor-process#questions": {
     "auto": [
+      "115-3_OP_009",
+      "115-3_OP_008",
       "115-2_OP_009",
       "115-2_OP_008",
       "115-2_OP_001",
@@ -12739,9 +16290,7 @@
       "113-2_OP_007",
       "113-1_OP_010",
       "112-3_OP_009",
-      "112-3_OP_008",
-      "112-2_OP_017",
-      "112-2_OP_016"
+      "112-3_OP_008"
     ],
     "excluded": [
       "115-2_OP_009",
@@ -12793,6 +16342,9 @@
   "male-reproductive-system#penis": {
     "auto": []
   },
+  "male-reproductive-system#semen-analysis": {
+    "auto": []
+  },
   "male-reproductive-system#semen-collection": {
     "auto": []
   },
@@ -12816,6 +16368,9 @@
     "auto": []
   },
   "maternal-adaptation#cardiovascular": {
+    "auto": []
+  },
+  "maternal-adaptation#cardiovascular~2": {
     "auto": []
   },
   "maternal-adaptation#other-systems": {
@@ -12863,6 +16418,54 @@
       "107-2_OP_003",
       "106-1_OP_034"
     ]
+  },
+  "microbial-pathogenesis#bacteria-vs-fungi": {
+    "auto": []
+  },
+  "microbial-pathogenesis#koch-postulates": {
+    "auto": []
+  },
+  "microbial-pathogenesis#bacterial-structure": {
+    "auto": []
+  },
+  "microbial-pathogenesis#gram-stain": {
+    "auto": []
+  },
+  "microbial-pathogenesis#surface-structures": {
+    "auto": []
+  },
+  "microbial-pathogenesis#gene-transfer": {
+    "auto": []
+  },
+  "microbial-pathogenesis#pathogenesis": {
+    "auto": []
+  },
+  "microbial-pathogenesis#toxins": {
+    "auto": []
+  },
+  "microbial-pathogenesis#viruses": {
+    "auto": []
+  },
+  "microbial-pathogenesis#virus-structure": {
+    "auto": []
+  },
+  "microbial-pathogenesis#replication": {
+    "auto": []
+  },
+  "microbial-pathogenesis#tropism": {
+    "auto": []
+  },
+  "microbial-pathogenesis#infection-patterns": {
+    "auto": []
+  },
+  "microbial-pathogenesis#virus-transmission": {
+    "auto": []
+  },
+  "microbial-pathogenesis#host-defense": {
+    "auto": []
+  },
+  "microbial-pathogenesis#microbial-control": {
+    "auto": []
   },
   "microbial-pathogenesis#questions": {
     "auto": [],
@@ -12946,7 +16549,40 @@
   "muscular-system#lower-limb": {
     "auto": []
   },
+  "neoplasia#abnormal-growth": {
+    "auto": []
+  },
+  "neoplasia#nomenclature": {
+    "auto": []
+  },
   "neoplasia#benign-vs-malignant": {
+    "auto": []
+  },
+  "neoplasia#benign-vs-malignant~2": {
+    "auto": []
+  },
+  "neoplasia#metastasis-routes": {
+    "auto": []
+  },
+  "neoplasia#bone-metastasis": {
+    "auto": []
+  },
+  "neoplasia#grading-staging": {
+    "auto": []
+  },
+  "neoplasia#tnm": {
+    "auto": []
+  },
+  "neoplasia#molecular": {
+    "auto": []
+  },
+  "neoplasia#gene-types": {
+    "auto": []
+  },
+  "neoplasia#key-genes": {
+    "auto": []
+  },
+  "neoplasia#tumor-immunity": {
     "auto": []
   },
   "neoplasia#questions": {
@@ -12984,6 +16620,9 @@
   "neuron-synapse#divisions": {
     "auto": []
   },
+  "neuron-synapse#divisions~2": {
+    "auto": []
+  },
   "neuron-synapse#neuron-types": {
     "auto": []
   },
@@ -12997,6 +16636,9 @@
     "auto": []
   },
   "neuron-synapse#resting-potential": {
+    "auto": []
+  },
+  "neuron-synapse#resting-potential~2": {
     "auto": []
   },
   "neuron-synapse#na-channel-blockers": {
@@ -13013,14 +16655,14 @@
   },
   "neuron-synapse#questions": {
     "auto": [
+      "115-3_BM_004",
+      "115-3_BM_002",
+      "115-3_BM_001",
       "115-2_MS_002",
       "115-2_BM_013",
       "115-1_OP_028",
       "115-1_BM_020",
-      "115-1_BM_006",
-      "115-1_BM_004",
-      "114-3_BM_020",
-      "114-2_PC_043"
+      "115-1_BM_006"
     ],
     "excluded": [
       "115-2_BM_013",
@@ -13082,10 +16724,16 @@
   "nutritional-disorders#protein-energy-malnutrition": {
     "auto": []
   },
+  "nutritional-disorders#protein-energy-malnutrition~2": {
+    "auto": []
+  },
   "nutritional-disorders#fat-soluble": {
     "auto": []
   },
   "nutritional-disorders#water-soluble": {
+    "auto": []
+  },
+  "nutritional-disorders#water-soluble~2": {
     "auto": []
   },
   "nutritional-disorders#questions": {
@@ -13119,7 +16767,13 @@
   "postpartum-adaptation#afterpains": {
     "auto": []
   },
+  "postpartum-adaptation#afterpains~2": {
+    "auto": []
+  },
   "postpartum-adaptation#lochia": {
+    "auto": []
+  },
+  "postpartum-adaptation#lochia~2": {
     "auto": []
   },
   "postpartum-adaptation#cervix-vagina-perineum": {
@@ -13172,10 +16826,16 @@
   "respiratory-anatomy#bronchial-tree": {
     "auto": []
   },
+  "respiratory-anatomy#bronchial-tree~2": {
+    "auto": []
+  },
   "respiratory-anatomy#lungs": {
     "auto": []
   },
   "respiratory-anatomy#alveoli": {
+    "auto": []
+  },
+  "respiratory-anatomy#alveoli~2": {
     "auto": []
   },
   "respiratory-anatomy#pleura": {
@@ -13189,14 +16849,14 @@
   },
   "respiratory-anatomy#questions": {
     "auto": [
-      "115-2_MS_015",
-      "115-2_MS_010",
-      "115-2_MS_004",
-      "115-2_FA_013",
-      "115-1_OP_034",
-      "115-1_MS_047",
-      "115-1_MS_036",
-      "115-1_MS_033"
+      "115-3_OP_039",
+      "115-3_MS_032",
+      "115-3_MS_022",
+      "115-3_MS_019",
+      "115-3_FA_009",
+      "115-3_BM_047",
+      "115-3_BM_023",
+      "115-3_BM_018"
     ],
     "excluded": [
       "115-1_OP_034",
@@ -13260,6 +16920,9 @@
   "special-senses#taste-smell": {
     "auto": []
   },
+  "special-senses#taste-smell~2": {
+    "auto": []
+  },
   "special-senses#aqueous-humor": {
     "auto": []
   },
@@ -13286,14 +16949,14 @@
   },
   "special-senses#questions": {
     "auto": [
+      "115-3_OP_043",
+      "115-3_MS_010",
       "115-2_MS_015",
       "115-2_FA_010",
       "115-1_MS_046",
       "115-1_MS_035",
       "115-1_MS_015",
-      "115-1_MS_013",
-      "115-1_BM_019",
-      "114-3_OP_033"
+      "115-1_MS_013"
     ],
     "excluded": [
       "115-2_MS_015"
@@ -13302,7 +16965,13 @@
   "spinal-cord-spinal-nerves#lumbar-puncture-site": {
     "auto": []
   },
+  "spinal-cord-spinal-nerves#lumbar-puncture-site~2": {
+    "auto": []
+  },
   "spinal-cord-spinal-nerves#cross-section": {
+    "auto": []
+  },
+  "spinal-cord-spinal-nerves#brown-sequard": {
     "auto": []
   },
   "spinal-cord-spinal-nerves#umn-lmn": {
@@ -13320,16 +16989,19 @@
   "spinal-cord-spinal-nerves#spinal-shock": {
     "auto": []
   },
+  "spinal-cord-spinal-nerves#spinal-shock~2": {
+    "auto": []
+  },
   "spinal-cord-spinal-nerves#questions": {
     "auto": [
+      "115-3_OP_048",
+      "115-3_MS_029",
+      "115-3_MS_001",
+      "115-3_BM_012",
+      "115-3_BM_004",
       "115-2_MS_024",
       "115-2_MS_003",
-      "115-2_BM_050",
-      "115-1_MS_003",
-      "115-1_MS_001",
-      "114-3_OP_049",
-      "114-3_MS_002",
-      "114-2_MS_005"
+      "115-2_BM_050"
     ],
     "excluded": [
       "115-1_MS_003",
@@ -13337,6 +17009,27 @@
       "114-3_MS_002",
       "114-2_MS_005"
     ]
+  },
+  "t-lymphocytes#thymic-development": {
+    "auto": []
+  },
+  "t-lymphocytes#mhc": {
+    "auto": []
+  },
+  "t-lymphocytes#apc": {
+    "auto": []
+  },
+  "t-lymphocytes#activation": {
+    "auto": []
+  },
+  "t-lymphocytes#th-subsets": {
+    "auto": []
+  },
+  "t-lymphocytes#cytokines": {
+    "auto": []
+  },
+  "t-lymphocytes#cytokine-table": {
+    "auto": []
   },
   "t-lymphocytes#questions": {
     "auto": [],
@@ -13381,6 +17074,9 @@
   "thrombosis-embolism-infarction#dic": {
     "auto": []
   },
+  "thrombosis-embolism-infarction#dic~2": {
+    "auto": []
+  },
   "thrombosis-embolism-infarction#embolism": {
     "auto": []
   },
@@ -13395,6 +17091,7 @@
   },
   "thrombosis-embolism-infarction#questions": {
     "auto": [
+      "115-3_BM_021",
       "115-2_MS_048",
       "115-2_FA_012",
       "115-1_BM_021",
@@ -13405,8 +17102,7 @@
       "113-2_BM_036",
       "112-2_BM_026",
       "112-1_OP_033",
-      "112-1_MS_035",
-      "112-1_MS_017"
+      "112-1_MS_035"
     ],
     "excluded": [
       "115-1_BM_021",
@@ -13437,16 +17133,19 @@
   "thyroid-parathyroid#parathyroid-disorders": {
     "auto": []
   },
+  "thyroid-parathyroid#parathyroid-disorders~2": {
+    "auto": []
+  },
   "thyroid-parathyroid#questions": {
     "auto": [
-      "115-2_OP_046",
-      "115-2_MS_045",
-      "115-2_FA_028",
-      "115-2_BM_017",
-      "115-2_BM_001",
-      "115-1_OP_024",
-      "115-1_MS_042",
-      "115-1_MS_001"
+      "115-3_MS_049",
+      "115-3_MS_039",
+      "115-3_MS_031",
+      "115-3_MS_006",
+      "115-3_BM_035",
+      "115-3_BM_030",
+      "115-3_BM_016",
+      "115-2_OP_046"
     ],
     "excluded": [
       "115-2_OP_046",
@@ -13477,14 +17176,14 @@
   },
   "ventilation-mechanics#questions": {
     "auto": [
+      "115-3_BM_014",
       "115-2_MS_034",
       "115-1_MS_002",
       "114-3_BM_023",
       "114-1_PC_050",
       "114-1_BM_009",
       "113-3_BM_019",
-      "113-2_BM_019",
-      "113-2_BM_009"
+      "113-2_BM_019"
     ],
     "excluded": [
       "114-3_BM_023",
@@ -13520,16 +17219,6 @@
   "admission-discharge-specimens#hemolysis": {
     "auto": []
   },
-  "admission-discharge-specimens#questions": {
-    "auto": [],
-    "excluded": [
-      "115-2_FA_033",
-      "114-2_FA_032",
-      "112-2_FA_052",
-      "115-2_FA_034",
-      "112-2_FA_051"
-    ]
-  },
   "airway-clearance#aerosol": {
     "auto": []
   },
@@ -13541,14 +17230,14 @@
   },
   "airway-clearance#questions": {
     "auto": [
+      "115-3_OP_035",
+      "115-3_OP_027",
+      "115-3_MS_046",
+      "115-3_MS_040",
+      "115-3_FA_032",
       "115-2_PC_017",
       "115-2_MS_001",
-      "115-1_PC_018",
-      "115-1_OP_034",
-      "115-1_MS_026",
-      "115-1_MS_009",
-      "114-3_OP_035",
-      "114-3_MS_048"
+      "115-1_PC_018"
     ]
   },
   "bandaging#materials": {
@@ -13563,15 +17252,8 @@
   "bandaging#arm-sling": {
     "auto": []
   },
-  "bandaging#questions": {
-    "auto": [],
-    "excluded": [
-      "112-3_FA_031",
-      "110-1_FA_044",
-      "112-1_FA_050",
-      "114-1_FA_028",
-      "113-2_FA_027"
-    ]
+  "body-temperature#regulation": {
+    "auto": []
   },
   "body-temperature#heat-loss": {
     "auto": []
@@ -13580,6 +17262,12 @@
     "auto": []
   },
   "body-temperature#measurement": {
+    "auto": []
+  },
+  "body-temperature#measurement~2": {
+    "auto": []
+  },
+  "body-temperature#fever-patterns": {
     "auto": []
   },
   "body-temperature#fever-care": {
@@ -13593,16 +17281,16 @@
   },
   "body-temperature#questions": {
     "auto": [
+      "115-3_FA_025",
+      "115-3_FA_018",
+      "115-3_FA_017",
+      "115-3_FA_003",
       "115-2_FA_026",
       "115-2_FA_023",
       "115-1_FA_025",
       "114-3_FA_023",
       "114-2_FA_023",
-      "114-1_OP_018",
-      "114-1_FA_024",
-      "114-1_FA_011",
-      "113-3_FA_017",
-      "113-2_OP_030"
+      "114-1_OP_018"
     ],
     "excluded": [
       "115-2_FA_026",
@@ -13693,6 +17381,8 @@
   },
   "cpr#questions": {
     "auto": [
+      "115-3_OP_027",
+      "115-3_MS_032",
       "115-1_OP_026",
       "114-2_OP_029",
       "114-2_MS_049",
@@ -13702,9 +17392,7 @@
       "113-3_MS_048",
       "113-3_FA_007",
       "113-2_MS_047",
-      "112-3_MS_050",
-      "112-3_MS_048",
-      "112-1_MS_076"
+      "112-3_MS_050"
     ],
     "excluded": [
       "114-2_MS_049",
@@ -13807,20 +17495,16 @@
   "hygiene-comfort-care#perineal-care": {
     "auto": []
   },
-  "hygiene-comfort-care#questions": {
-    "auto": [],
-    "excluded": [
-      "111-2_FA_033",
-      "112-1_FA_034",
-      "110-1_FA_027",
-      "107-2_FA_030",
-      "115-2_FA_022"
-    ]
-  },
   "injections#drawing-up": {
     "auto": []
   },
+  "injections#intramuscular": {
+    "auto": []
+  },
   "injections#im-sites": {
+    "auto": []
+  },
+  "injections#im-sites~2": {
     "auto": []
   },
   "injections#im-steps": {
@@ -13832,21 +17516,24 @@
   "injections#subcutaneous": {
     "auto": []
   },
+  "injections#intradermal": {
+    "auto": []
+  },
   "injections#pediatric-injection": {
     "auto": []
   },
   "injections#questions": {
     "auto": [
+      "115-3_OP_041",
+      "115-3_OP_029",
+      "115-3_OP_020",
+      "115-3_MS_015",
+      "115-3_FA_011",
       "115-2_OP_043",
       "115-2_OP_042",
       "115-2_FA_011",
       "115-2_FA_009",
-      "115-1_OP_034",
-      "115-1_OP_029",
-      "115-1_FA_010",
-      "115-1_BM_013",
-      "114-2_OP_038",
-      "114-2_OP_031"
+      "115-1_OP_034"
     ],
     "excluded": [
       "115-2_FA_009",
@@ -13874,6 +17561,9 @@
   "iv-therapy#complications": {
     "auto": []
   },
+  "iv-therapy#complications~2": {
+    "auto": []
+  },
   "iv-therapy#burn-fluids": {
     "auto": []
   },
@@ -13882,6 +17572,7 @@
   },
   "iv-therapy#questions": {
     "auto": [
+      "115-3_FA_015",
       "115-1_OP_022",
       "115-1_MS_017",
       "114-3_FA_016",
@@ -13890,8 +17581,7 @@
       "113-2_FA_016",
       "112-3_FA_014",
       "112-2_FA_022",
-      "112-1_MS_031",
-      "112-1_FA_048"
+      "112-1_MS_031"
     ],
     "excluded": [
       "114-3_FA_016",
@@ -13934,21 +17624,27 @@
   "medication-administration-principles#safety-role": {
     "auto": []
   },
+  "medication-administration-principles#safety-role~2": {
+    "auto": []
+  },
   "medication-administration-principles#nursing-process": {
+    "auto": []
+  },
+  "medication-administration-principles#nursing-process~2": {
     "auto": []
   },
   "medication-administration-principles#questions": {
     "auto": [
+      "115-3_OP_040",
+      "115-3_OP_035",
+      "115-3_MS_001",
+      "115-3_FA_016",
+      "115-3_FA_012",
+      "115-3_FA_007",
+      "115-3_BM_041",
       "115-2_FA_032",
       "115-2_FA_013",
-      "115-2_FA_011",
-      "115-2_FA_010",
-      "115-2_FA_006",
-      "115-1_PC_022",
-      "115-1_PC_021",
-      "115-1_PC_010",
-      "115-1_OP_041",
-      "115-1_MS_043"
+      "115-2_FA_011"
     ],
     "excluded": [
       "115-2_FA_006",
@@ -13958,7 +17654,19 @@
   "non-parenteral-medication#oral": {
     "auto": []
   },
+  "non-parenteral-medication#oral~2": {
+    "auto": []
+  },
   "non-parenteral-medication#pediatric-oral": {
+    "auto": []
+  },
+  "non-parenteral-medication#pediatric-oral~2": {
+    "auto": []
+  },
+  "non-parenteral-medication#ng-tube-medication": {
+    "auto": []
+  },
+  "non-parenteral-medication#suppository": {
     "auto": []
   },
   "non-parenteral-medication#rectal": {
@@ -13966,16 +17674,16 @@
   },
   "non-parenteral-medication#questions": {
     "auto": [
+      "115-3_PC_041",
+      "115-3_PC_014",
+      "115-3_OP_041",
+      "115-3_OP_035",
+      "115-3_MS_038",
+      "115-3_MS_015",
+      "115-3_BM_019",
       "115-2_MS_014",
       "115-2_FA_010",
-      "115-2_BM_039",
-      "115-2_BM_014",
-      "115-2_BM_008",
-      "115-1_OP_041",
-      "115-1_OP_029",
-      "115-1_MS_017",
-      "115-1_MS_007",
-      "115-1_FA_012"
+      "115-2_BM_039"
     ],
     "excluded": [
       "115-2_MS_014",
@@ -14036,6 +17744,9 @@
   "pulse-blood-pressure#pulse-technique": {
     "auto": []
   },
+  "pulse-blood-pressure#blood-pressure": {
+    "auto": []
+  },
   "pulse-blood-pressure#bp-basics": {
     "auto": []
   },
@@ -14048,21 +17759,27 @@
   "pulse-blood-pressure#pediatric-vital-signs": {
     "auto": []
   },
+  "pulse-blood-pressure#pediatric-vital-signs~2": {
+    "auto": []
+  },
   "pulse-blood-pressure#integrated": {
+    "auto": []
+  },
+  "pulse-blood-pressure#integrated~2": {
     "auto": []
   },
   "pulse-blood-pressure#questions": {
     "auto": [
-      "115-2_PC_049",
-      "115-2_PC_004",
-      "115-2_OP_049",
-      "115-2_OP_022",
-      "115-2_OP_012",
-      "115-2_OP_010",
-      "115-2_OP_007",
-      "115-2_MS_024",
-      "115-2_MS_006",
-      "115-2_FA_028"
+      "115-3_PC_004",
+      "115-3_OP_050",
+      "115-3_OP_044",
+      "115-3_OP_040",
+      "115-3_OP_022",
+      "115-3_OP_011",
+      "115-3_MS_050",
+      "115-3_MS_048",
+      "115-3_MS_027",
+      "115-3_MS_026"
     ],
     "excluded": [
       "115-2_OP_012",

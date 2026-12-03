@@ -22,7 +22,7 @@ from lib.common import IMAGES_DIR  # noqa: E402
 from lib.db import get_connection  # noqa: E402
 
 # 要放上模擬考站的考卷(民國年-梯次)，只取正式考試、不含補考
-SITTINGS = ["115-2", "115-1", "114-3"]
+SITTINGS = ["115-3", "115-2", "115-1"]
 GROUP_IDS = ["BM", "FA", "MS", "OP", "PC"]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
