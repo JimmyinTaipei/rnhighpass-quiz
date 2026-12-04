@@ -1,1 +1,97 @@
-{}
+{
+  "tbl_admin_appraisal_biases": {
+    "kb": "kb-performance-appraisal-biases-c9c48123",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_admin_benner_stages": {
+    "kb": "kb-clinical-ladder-training-benner-7415731b",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_admin_bsc_dimensions": {
+    "kb": "kb-quality-improvement-tools-bsc-c9794dae",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_admin_budgeting_systems": {
+    "kb": "kb-nursing-budgeting-drg-types-4ebdfb76",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_admin_classical_theories": {
+    "kb": "kb-management-theories-classical-c1030e26",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_admin_communication_directions": {
+    "kb": "kb-organizational-communication-channels-532ed273",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_admin_cost_classification": {
+    "kb": "kb-nursing-cost-analysis-classification-2231025a",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_admin_donabedian_model": {
+    "kb": "kb-quality-management-concepts-donabedian-04a6ae02",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_admin_evolution_stages": {
+    "kb": "kb-management-theories-periods-553cc368",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_admin_group_decision_techniques": {
+    "kb": "kb-decision-making-tools-f75629d0",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_admin_herzberg_two_factor": {
+    "kb": "kb-motivation-theories-herzberg-bc83d0d8",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_admin_management_levels_planning": {
+    "kb": "kb-planning-strategy-types-2dda0c43",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_admin_nursing_care_models": {
+    "kb": "kb-nursing-care-models-models-7c820f76",
+    "primary": "kb",
+    "questions": 17
+  },
+  "tbl_admin_org_structures": {
+    "kb": "kb-organization-structure-types-344518d6",
+    "primary": "kb",
+    "questions": 19
+  },
+  "tbl_admin_patient_safety_events": {
+    "kb": "kb-patient-safety-reporting-event-classification-26918048",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_admin_planning_concepts": {
+    "kb": "kb-planning-strategy-vision-ec318bb9",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_admin_power_types": {
+    "kb": "kb-leadership-power-styles-power-bases-ef108b31",
+    "primary": "kb",
+    "questions": 13
+  },
+  "tbl_admin_scheduling_types": {
+    "kb": "kb-nurse-scheduling-types-0d648ab3",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_admin_situational_leadership": {
+    "kb": "kb-leadership-theories-hersey-6a716ef5",
+    "primary": "pdf",
+    "questions": 5
+  }
+}

@@ -30,6 +30,7 @@ import {
   loadLedger,
   loadLinkTitles,
   loadPdfTables,
+  saveLedger,
   normalizeCell,
   overlap,
   pdfCellToKb,
@@ -226,6 +227,14 @@ function apply() {
     }
     if (write) fs.writeFileSync(k.file, text.join("\n"));
   } else die(`primary 必須是 kb 或 pdf：${pair.primary}`);
+  if (write && pair.status !== "merged") {
+    // 寫入後把對照表狀態改成 merged（check 會逐格驗兩邊一致）
+    const ledger = loadLedger();
+    const entry = pairFor(ledger, pdfId);
+    entry.status = "merged";
+    entry.merged = new Date().toISOString().slice(0, 10);
+    saveLedger(ledger);
+  }
   if (!write) console.log("（dry-run，加 --write 才寫入）");
 }
 
