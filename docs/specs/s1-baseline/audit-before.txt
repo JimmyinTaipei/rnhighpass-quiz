@@ -1,0 +1,155 @@
+Supabase 查詢盤點（src/）
+========================
+總計：76 處呼叫（橫跨 6 個檔案）｜內容表 42｜個人資料 26｜管理 8
+
+## 1. 內容表（content） — 15 項、42 處
+
+card_bullets (.from, 1 處)
+  card_bullets → src/lib/data.ts:670  [searchContent]
+
+chapter_card_counts (.from, 2 處)
+  chapter_card_counts → src/lib/data.ts:104  [getCardCountsByChapter]
+  chapter_card_counts → src/lib/data.ts:142  [getAllChapterCardCounts]
+
+chapter_question_counts (.from, 2 處)
+  chapter_question_counts → src/lib/data.ts:80  [getQuestionCountsByChapter]
+  chapter_question_counts → src/lib/data.ts:128  [getAllChapterQuestionCounts]
+
+chapters (.from, 4 處)
+  chapters → src/lib/data.ts:43  [getChapters]
+  chapters → src/lib/data.ts:54  [getAllChapters]
+  chapters → src/lib/data.ts:156  [getChapter]
+  chapters → src/lib/data.ts:193  [getTopicLinks]
+
+exam_papers (.from, 2 處)
+  exam_papers → src/lib/data.ts:828  [getExamSittings]
+  exam_papers → src/lib/mock-exam/data.ts:57  [getExamPapersFromDb]
+
+images (.from, 1 處)
+  images → src/lib/mock-exam/data.ts:88  [getMockExamPaperFromDb]
+
+knowledge_cards (.from, 2 處)
+  knowledge_cards → src/lib/data.ts:281  [getCardsByChapter]
+  knowledge_cards → src/lib/data.ts:665  [searchContent]
+
+question_chapters (.from, 1 處)
+  question_chapters → src/lib/data.ts:488  [getOtherChaptersForQuestions]
+
+question_tables (.from, 2 處)
+  question_tables → src/lib/data.ts:393  [getTablesForQuestions]
+  question_tables → src/lib/data.ts:448  [getQuestionsForTable]
+
+question_tags (.from, 3 處)
+  question_tags → src/lib/data.ts:266  [getTagsForQuestions]
+  question_tags → src/lib/data.ts:574  [getDiseaseTagSample]
+  question_tags → src/lib/data.ts:602  [getQuestionsByDiseaseTag]
+
+questions (.from, 12 處)
+  questions → src/lib/actions.ts:177  [updateQuestion]
+  questions → src/lib/actions.ts:201  [updateQuestion]
+  questions → src/lib/data.ts:224  [getQuestionsByTopicIds]
+  questions → src/lib/data.ts:250  [getQuestionRefsByTopicIds]
+  questions → src/lib/data.ts:346  [getQuestionsByIds]
+  questions → src/lib/data.ts:366  [getQuestionMetaByIds]
+  questions → src/lib/data.ts:662  [searchContent]
+  questions → src/lib/data.ts:663  [searchContent]
+  questions → src/lib/data.ts:744  [searchQuestionsByRef]
+  questions → src/lib/data.ts:746  [searchQuestionsByRef]
+  questions → src/lib/data.ts:792  [getQuestionsForScope]
+  questions → src/lib/mock-exam/data.ts:76  [getMockExamPaperFromDb]
+
+subjects (.from, 2 處)
+  subjects → src/lib/data.ts:23  [getSubjects]
+  subjects → src/lib/data.ts:33  [getSubject]
+
+table_chapter_counts (.from, 1 處)
+  table_chapter_counts → src/lib/data.ts:1036  [getTableChapterCounts]
+
+tables_ (.from, 4 處)
+  tables_ → src/lib/actions.ts:236  [updateTable]
+  tables_ → src/lib/actions.ts:256  [updateTable]
+  tables_ → src/lib/data.ts:421  [getTable]
+  tables_ → src/lib/data.ts:431  [getAllTables]
+
+topics (.from, 3 處)
+  topics → src/lib/data.ts:166  [getTopics]
+  topics → src/lib/data.ts:201  [getTopicLinks]
+  topics → src/lib/data.ts:956  [getTopicChapterMap]
+
+## 2. 個人資料表／函式（user） — 9 項、26 處
+
+error_reports (.from, 4 處)
+  error_reports → src/lib/actions.ts:420  [submitReport]
+  error_reports → src/lib/actions.ts:450  [updateReportStatus]
+  error_reports → src/lib/data.ts:875  [getMyReports]
+  error_reports → src/lib/data.ts:889  [getAllReports]
+
+record_answers (.rpc, 1 處)
+  record_answers → src/lib/actions.ts:63  [submitAnswers]
+
+user_activity (.from, 2 處)
+  user_activity → src/lib/actions.ts:482  [deleteMyData]
+  user_activity → src/lib/data.ts:322  [getAnswerData]
+
+user_answers (.from, 1 處)
+  user_answers → src/lib/actions.ts:480  [deleteMyData]
+
+user_favorites (.from, 5 處)
+  user_favorites → src/lib/actions.ts:294  [setFavorite]
+  user_favorites → src/lib/actions.ts:300  [setFavorite]
+  user_favorites → src/lib/actions.ts:325  [listFavoriteIds]
+  user_favorites → src/lib/actions.ts:483  [deleteMyData]
+  user_favorites → src/lib/data.ts:912  [getFavorites]
+
+user_knowledge_favorites (.from, 5 處)
+  user_knowledge_favorites → src/lib/actions.ts:326  [listFavoriteIds]
+  user_knowledge_favorites → src/lib/actions.ts:380  [setKnowledgeFavorite]
+  user_knowledge_favorites → src/lib/actions.ts:382  [setKnowledgeFavorite]
+  user_knowledge_favorites → src/lib/actions.ts:484  [deleteMyData]
+  user_knowledge_favorites → src/lib/data.ts:929  [getKnowledgeFavorites]
+
+user_last_visit (.from, 2 處)
+  user_last_visit → src/lib/last-visit-actions.ts:14  [recordLastVisit]
+  user_last_visit → src/lib/last-visit.ts:19  [getLastVisit]
+
+user_paper_state (.from, 2 處)
+  user_paper_state → src/lib/actions.ts:481  [deleteMyData]
+  user_paper_state → src/lib/data.ts:320  [getAnswerData]
+
+user_table_favorites (.from, 4 處)
+  user_table_favorites → src/lib/actions.ts:327  [listFavoriteIds]
+  user_table_favorites → src/lib/actions.ts:352  [setTableFavorite]
+  user_table_favorites → src/lib/actions.ts:353  [setTableFavorite]
+  user_table_favorites → src/lib/data.ts:942  [getTableFavorites]
+
+## 3. 管理（admin） — 7 項、8 處
+
+admin_content_heat (.rpc, 1 處)
+  admin_content_heat → src/lib/data.ts:1009  [getAdminAnalytics]
+
+admin_edit_log (.from, 1 處)
+  admin_edit_log → src/lib/actions.ts:105  [logAdminEdit]
+
+admin_hardest_questions (.rpc, 1 處)
+  admin_hardest_questions → src/lib/data.ts:1011  [getAdminAnalytics]
+
+admin_site_totals (.rpc, 1 處)
+  admin_site_totals → src/lib/data.ts:1007  [getAdminAnalytics]
+
+admin_usage_daily (.rpc, 1 處)
+  admin_usage_daily → src/lib/data.ts:1008  [getAdminAnalytics]
+
+admin_user_summary (.rpc, 1 處)
+  admin_user_summary → src/lib/data.ts:1010  [getAdminAnalytics]
+
+admins (.from, 2 處)
+  admins → src/lib/actions.ts:85  [requireAdmin]
+  admins → src/lib/auth.ts:40  [isAdmin]
+
+## 檔案彙總
+  src/lib/actions.ts（內容表 4、個人資料 17、管理 2）
+  src/lib/auth.ts（管理 1）
+  src/lib/data.ts（內容表 35、個人資料 7、管理 5）
+  src/lib/last-visit-actions.ts（個人資料 1）
+  src/lib/last-visit.ts（個人資料 1）
+  src/lib/mock-exam/data.ts（內容表 3）
