@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import {
   getChapter,
+  getQuestionsByIds,
   getQuestionsByTopicIds,
   getSubject,
   getTopics,
@@ -9,16 +10,20 @@ import {
 import { requireUser } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
+import { crossIdsByTopic } from "@/lib/cross-placement";
 
 export default async function ChapterQuizPage(
   props: PageProps<"/chapters/[chapterId]/quiz">,
 ) {
   const [{ chapterId }, searchParams] = await Promise.all([props.params, props.searchParams]);
-  // ?topic=<id>:只練某一節(考點地圖的「練這節」)，含它底下的子段落
+  // ?topic=<id>:只練某一節(考點總覽的「練這節」)，含它底下的子段落
   const topicParam = typeof searchParams.topic === "string" ? Number(searchParams.topic) : null;
-  const user = await requireUser(
-    `/chapters/${chapterId}/quiz${topicParam ? `?topic=${topicParam}` : ""}`,
-  );
+  // ?xchap=1:含跨章收錄題(章節頁勾「含跨章收錄」)；預設只有主章題(規格 A 第六節)
+  const withCross = searchParams.xchap === "1";
+  const selfQuery = new URLSearchParams();
+  if (topicParam) selfQuery.set("topic", String(topicParam));
+  if (withCross) selfQuery.set("xchap", "1");
+  const user = await requireUser(`/chapters/${chapterId}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`);
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) notFound();
 
@@ -35,7 +40,12 @@ export default async function ChapterQuizPage(
   const scopeTopics = scopeTopic
     ? topics.filter((t) => t.id === scopeTopic.id || t.parent_topic_id === scopeTopic.id)
     : topics;
-  const questions = await getQuestionsByTopicIds(scopeTopics.map((t) => t.id));
+  const crossIds = withCross ? crossIdsByTopic(chapter.full_title, scopeTopics) : new Map<number, string[]>();
+  const [questions, crossPool] = await Promise.all([
+    getQuestionsByTopicIds(scopeTopics.map((t) => t.id)),
+    getQuestionsByIds([...crossIds.values()].flat()),
+  ]);
+  const crossById = new Map(crossPool.map((q) => [q.id, q]));
   const byTopic = new Map<number, typeof questions>();
   for (const q of questions) {
     if (q.topic_id == null) continue;
@@ -43,7 +53,14 @@ export default async function ChapterQuizPage(
     list.push(q);
     byTopic.set(q.topic_id, list);
   }
-  const orderedQuestions = scopeTopics.flatMap((t) => byTopic.get(t.id) ?? []);
+  // 每節先主章題、再跨章收錄題；同一題只出一次
+  const seen = new Set<string>();
+  const orderedQuestions = scopeTopics
+    .flatMap((t) => [
+      ...(byTopic.get(t.id) ?? []),
+      ...(crossIds.get(t.id) ?? []).flatMap((id) => crossById.get(id) ?? []),
+    ])
+    .filter((q) => !seen.has(q.id) && (seen.add(q.id), true));
 
   if (orderedQuestions.length === 0) notFound();
 
@@ -52,7 +69,7 @@ export default async function ChapterQuizPage(
       <ChapterQuizRunner
         scopeLabel={`${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
           scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
-        }`}
+        }${withCross ? "（含跨章收錄）" : ""}`}
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}

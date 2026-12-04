@@ -46,6 +46,8 @@ export interface TreeNode {
   id: number;
   label: string;
   questionCount: number;
+  /** 跨章收錄題數(規格 A 的 S3)；沒有主章題、只有跨章題的節也要列出來 */
+  crossCount: number;
   noteCount: number;
   children: TreeNode[];
 }
@@ -53,11 +55,12 @@ export interface TreeNode {
 /** TopicNode[] -> TreeNode[]，並丟掉沒有任何內容的分支(與內容區的 hasContent 一致) */
 export function toTreeNodes(nodes: TopicNode[]): TreeNode[] {
   return nodes
-    .filter((n) => n.totalQuestions > 0 || n.totalCards > 0)
+    .filter((n) => n.totalQuestions > 0 || n.totalCross > 0 || n.totalCards > 0)
     .map((n) => ({
       id: n.topic.id,
       label: n.topic.heading_text,
       questionCount: n.totalQuestions,
+      crossCount: n.totalCross,
       noteCount: n.totalCards,
       children: toTreeNodes(n.children),
     }));
@@ -112,6 +115,8 @@ export function buildTreeNodesFromRefs(
   topics: Topic[],
   refs: QuestionRef[],
   cards: NoteCardData[],
+  /** topic id → 跨章收錄題數(cross-placement.ts) */
+  crossCount: Map<number, number> = new Map(),
 ): TreeNode[] {
   const questionCount = new Map<number, number>();
   for (const r of refs) {
@@ -148,6 +153,7 @@ export function buildTreeNodesFromRefs(
       id: draft.topic.id,
       label: draft.topic.heading_text,
       questionCount: children.reduce((sum, c) => sum + c.questionCount, own),
+      crossCount: children.reduce((sum, c) => sum + c.crossCount, crossCount.get(draft.topic.id) ?? 0),
       noteCount: children.reduce((sum, c) => sum + c.noteCount, ownCards),
       children,
     };
@@ -160,6 +166,6 @@ export function buildTreeNodesFromRefs(
 /** 丟掉整支都沒有內容的分支，規則與 toTreeNodes / hasContent 相同 */
 function prune(nodes: TreeNode[]): TreeNode[] {
   return nodes
-    .filter((n) => n.questionCount > 0 || n.noteCount > 0)
+    .filter((n) => n.questionCount > 0 || n.crossCount > 0 || n.noteCount > 0)
     .map((n) => ({ ...n, children: prune(n.children) }));
 }

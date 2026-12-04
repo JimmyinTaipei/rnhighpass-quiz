@@ -6,10 +6,14 @@ import type { ViewMode } from "@/lib/view-mode";
 import type { ComparisonTable } from "@/lib/types";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { ChapterRef } from "@/lib/data";
+import type { Question } from "@/lib/types";
+import { chapterCountText, questionCountText } from "@/lib/question-sets";
 
 interface TopicSectionProps {
   node: TopicNode;
   depth: number;
+  /** topic id → 編號(一、(一)…)，與左側目錄同一套(topic-number.ts) */
+  numbers?: Map<number, string>;
   view: ViewMode;
   reveal: boolean;
   isLoggedIn: boolean;
@@ -32,12 +36,13 @@ interface TopicSectionProps {
  * 避免深層題目被「框中框中框」包住。只有題目卡/筆記卡自己有一層淡框。
  *
  * 用原生 <details> 而非 useState，這樣整棵樹可以留在 server component；
- * 「全部展開/收合」由 ReadingControls 透過 details[data-topic] 批次切換。
+ * 「全部展開/收合」由左側目錄的 ⌃⌄(ReadingControls 的 setAllTopics)透過 details[data-topic] 批次切換。
  * 預設不加 open —— 使用者要的是進章節頁時全部收合。
  */
 export function TopicSection({
   node,
   depth,
+  numbers,
   view,
   reveal,
   isLoggedIn,
@@ -47,7 +52,7 @@ export function TopicSection({
   knowledgeByQuestion,
   devMode,
 }: TopicSectionProps) {
-  const { topic, questions, cards, children, totalQuestions, totalCards } = node;
+  const { topic, questions, crossQuestions, cards, children, totalQuestions, totalCross } = node;
 
   return (
     <details
@@ -71,12 +76,14 @@ export function TopicSection({
               : "text-[1rem] font-semibold text-subj-deep"
           }
         >
+          {numbers?.get(topic.id) && <span className="mr-1.5 tabular-nums">{numbers.get(topic.id)}</span>}
           {topic.heading_text}
         </span>
-        <span className="text-xs text-muted">
+        {/* 只放得下一個數字：主章題數；跨章收錄寫在滑過說明與下方區塊(規格 A 口徑規則 2) */}
+        <span className="text-xs text-muted" title={totalQuestions + totalCross > 0 ? chapterCountText(totalQuestions, totalCross) : undefined}>
           {totalQuestions > 0 && `${totalQuestions} 題`}
-          {totalQuestions > 0 && totalCards > 0 && "・"}
-          {totalCards > 0 && `${totalCards} 筆記`}
+          {totalQuestions === 0 && totalCross > 0 && questionCountText("S3", totalCross)}
+          {/* 2026-12-04 使用者：小節標題只留題數，不寫筆記數 */}
         </span>
       </summary>
 
@@ -102,11 +109,25 @@ export function TopicSection({
             />
           ))}
 
+        {crossQuestions.length > 0 && view === "quiz" && (
+          <CrossBlock
+            questions={crossQuestions}
+            isLoggedIn={isLoggedIn}
+            reveal={reveal}
+            tablesByQuestion={tablesByQuestion}
+            otherChaptersByQuestion={otherChaptersByQuestion}
+            diseaseTagsByQuestion={diseaseTagsByQuestion}
+            knowledgeByQuestion={knowledgeByQuestion}
+            devMode={devMode}
+          />
+        )}
+
         {children.filter(hasContent).map((child) => (
           <TopicSection
             key={child.topic.id}
             node={child}
             depth={depth + 1}
+            numbers={numbers}
             view={view}
             reveal={reveal}
             isLoggedIn={isLoggedIn}
@@ -116,6 +137,71 @@ export function TopicSection({
             knowledgeByQuestion={knowledgeByQuestion}
             devMode={devMode}
           />
+        ))}
+      </div>
+    </details>
+  );
+}
+
+/**
+ * 本節的跨章收錄題(規格 A 第六節第 1 點)：預設收合，依主章分組，組標題寫主章。
+ * 不掛 data-topic，「全部展開」只展開主章題。
+ */
+function CrossBlock({
+  questions,
+  isLoggedIn,
+  reveal,
+  tablesByQuestion,
+  otherChaptersByQuestion,
+  diseaseTagsByQuestion,
+  knowledgeByQuestion,
+  devMode,
+}: {
+  questions: Question[];
+  isLoggedIn: boolean;
+  reveal: boolean;
+  tablesByQuestion: Map<string, ComparisonTable[]>;
+  otherChaptersByQuestion: Map<string, ChapterRef[]>;
+  diseaseTagsByQuestion: Map<string, string[]>;
+  knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
+  devMode: boolean;
+}) {
+  const groups = new Map<string, { label: string; items: Question[] }>();
+  for (const q of questions) {
+    const home = otherChaptersByQuestion.get(q.id)?.find((c) => c.id === q.primary_chapter_id);
+    const key = home ? String(home.id) : "?";
+    const label = home ? `${home.subjectName} ${home.chapter_no} ${home.title}` : "其他章節";
+    const g = groups.get(key) ?? { label, items: [] };
+    g.items.push(q);
+    groups.set(key, g);
+  }
+
+  return (
+    <details className="group/cross mt-1 mb-3">
+      <summary className="-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn px-2 py-1.5 text-ui font-medium text-ink transition-colors hover:bg-surface-hover/60">
+        <ChevronRight size={14} className="shrink-0 text-muted transition-transform group-open/cross:rotate-90" />
+        {questionCountText("S3", questions.length)}
+        <span className="text-meta font-normal text-muted">主章在其他章節、這一節也收錄的題目</span>
+      </summary>
+      <div className="mt-2">
+        {[...groups.values()].map((g) => (
+          <div key={g.label} className="mb-3">
+            <p className="mb-1.5 text-meta font-medium text-muted">主章：{g.label}</p>
+            {g.items.map((q) => (
+              <QuestionCard
+                key={q.id}
+                question={q}
+                mode="chapter"
+                isLoggedIn={isLoggedIn}
+                browseMode={reveal}
+                tables={tablesByQuestion.get(q.id)}
+                otherChapters={otherChaptersByQuestion.get(q.id)}
+                diseaseTags={diseaseTagsByQuestion.get(q.id)}
+                knowledge={knowledgeByQuestion?.[q.id]}
+                devMode={devMode}
+              />
+            ))}
+          </div>
         ))}
       </div>
     </details>

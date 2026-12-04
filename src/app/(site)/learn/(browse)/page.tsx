@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unionCountText } from "@/lib/question-sets";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronRight, Library } from "lucide-react";
@@ -25,7 +26,7 @@ function RowList({ group }: { group: LearnNavGroup }) {
                 <SoonBadge />
               ) : (
                 <span className="shrink-0 text-sm tabular-nums text-muted">
-                  {r.pages} 篇{r.questions > 0 && ` · ${r.questions} 題`}
+                  {r.pages} 篇{r.questions > 0 && `・${unionCountText(r.questions)}`}
                 </span>
               )}
               <ChevronRight size={16} className="shrink-0 text-muted" />

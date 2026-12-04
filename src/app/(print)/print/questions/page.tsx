@@ -9,6 +9,7 @@ import {
   getTopics,
 } from "@/lib/data";
 import { requireUser } from "@/lib/auth";
+import { crossIdsByTopic } from "@/lib/cross-placement";
 import { parseNotebookSource, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex } from "@/lib/notebook-data";
 import type { Question } from "@/lib/types";
@@ -52,13 +53,25 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
     const chapter = await getChapter(chapterId);
     if (!chapter) notFound();
     const [subject, topics] = await Promise.all([getSubject(chapter.subject_id), getTopics(chapterId)]);
-    const all = await getQuestionsByTopicIds(topics.map((t) => t.id));
+    // xchap=1:含跨章收錄題(規格 A 第六節)，每節接在主章題後面
+    const withCross = str(sp.xchap) === "1";
+    const crossIds = withCross ? crossIdsByTopic(chapter.full_title, topics) : new Map<number, string[]>();
+    const [all, crossPool] = await Promise.all([
+      getQuestionsByTopicIds(topics.map((t) => t.id)),
+      getQuestionsByIds([...crossIds.values()].flat()),
+    ]);
+    const crossById = new Map(crossPool.map((q) => [q.id, q]));
     // 依章節內的主題順序，與閱讀頁一致
-    const order = new Map(topics.map((t, i) => [t.id, i]));
-    questions = all.sort(
-      (a, b) => (order.get(a.topic_id ?? -1) ?? 0) - (order.get(b.topic_id ?? -1) ?? 0) || a.id.localeCompare(b.id),
-    );
-    title = `${subject?.name ?? ""} ${chapter.chapter_no} ${chapter.title}`;
+    const mainByTopic = new Map<number, Question[]>();
+    for (const q of [...all].sort((a, b) => a.id.localeCompare(b.id))) {
+      if (q.topic_id == null) continue;
+      mainByTopic.set(q.topic_id, [...(mainByTopic.get(q.topic_id) ?? []), q]);
+    }
+    const seen = new Set<string>();
+    questions = topics
+      .flatMap((t) => [...(mainByTopic.get(t.id) ?? []), ...(crossIds.get(t.id) ?? []).flatMap((id) => crossById.get(id) ?? [])])
+      .filter((q) => !seen.has(q.id) && (seen.add(q.id), true));
+    title = `${subject?.name ?? ""} ${chapter.chapter_no} ${chapter.title}${withCross ? "（含跨章收錄）" : ""}`;
   } else if (source === "ids") {
     // 題目本身是公開內容，不需要登入；只做格式與數量限制
     const ids = (str(sp.ids) ?? "")

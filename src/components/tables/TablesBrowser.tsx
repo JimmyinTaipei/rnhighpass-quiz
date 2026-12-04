@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { questionCountText } from "@/lib/question-sets";
 import Link from "next/link";
 import { Link2, Table2 } from "lucide-react";
 import type { TableChapterSection } from "@/lib/table-placement";
@@ -69,7 +70,7 @@ export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowse
                 >
                   <Table2 size={16} className="mt-0.5 shrink-0 text-subj-accent" />
                   <span className="min-w-0 flex-1">{t.title}</span>
-                  {t.count > 0 && <span className="shrink-0 text-xs font-normal text-muted">{t.count} 題</span>}
+                  {t.count > 0 && <span className="shrink-0 text-xs font-normal text-muted" title={questionCountText("S8", t.count)}>{t.count} 題</span>}
                 </Link>
               ))}
               {s.secondary.map((t) => (

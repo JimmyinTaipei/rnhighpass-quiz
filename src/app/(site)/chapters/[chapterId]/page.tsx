@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, ChevronRight, FileDown } from "lucide-react";
-import { SearchBox } from "@/components/search/SearchBox";
+import { BookOpen, ChevronRight } from "lucide-react";
 import { NoteCard } from "@/components/notes/NoteCard";
 import { ChapterMap } from "@/components/reading/ChapterMap";
-import { ReadingControls } from "@/components/reading/ReadingControls";
+import { TopicHashOpener } from "@/components/reading/ReadingControls";
+import { numberTopics } from "@/lib/topic-number";
 import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
 import {
@@ -14,6 +14,7 @@ import {
   getCurrentUser,
   getDiseaseTagsForQuestions,
   getOtherChaptersForQuestions,
+  getQuestionsByIds,
   getQuestionsByTopicIds,
   getSubject,
   getTablesForQuestions,
@@ -26,7 +27,10 @@ import { subjectGroup } from "@/lib/subject-groups";
 import { parseViewMode } from "@/lib/view-mode";
 import { isFiltering, matchesSitting, parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
-import { pillGray, pillSubject } from "@/lib/ui";
+import { ChapterActionsProvider, ExportChapterPdf, StartChapterQuiz } from "@/components/reading/ChapterActions";
+import { crossIdsByTopic } from "@/lib/cross-placement";
+import { chapterCountText, rangeChapterCountText } from "@/lib/question-sets";
+import type { Question } from "@/lib/types";
 import { chapterMapFor } from "@/lib/knowledge/chapter-map";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 
@@ -51,9 +55,22 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     getDevMode(),
   ]);
 
-  const questions = await getQuestionsByTopicIds(topics.map((t) => t.id));
+  // 跨章收錄題(規格 A 的 S3)：收在本章哪一節由建置期資料決定，題目本身另外查
+  const crossIdMap = crossIdsByTopic(chapter.full_title, topics);
+  const [questions, crossPool] = await Promise.all([
+    getQuestionsByTopicIds(topics.map((t) => t.id)),
+    getQuestionsByIds([...crossIdMap.values()].flat()),
+  ]);
+  const crossById = new Map(crossPool.map((q) => [q.id, q]));
+  const mainIds = new Set(questions.map((q) => q.id));
+  const crossQuestions: Question[] = [...new Map(
+    [...crossIdMap.values()].flat().flatMap((id) => {
+      const q = crossById.get(id);
+      return q && !mainIds.has(id) ? [[id, q] as const] : [];
+    }),
+  ).values()];
   // 比較表整章查一次，往下傳給每個主題；匯總區則是把它去重攤平
-  const questionIds = questions.map((q) => q.id);
+  const questionIds = [...questions, ...crossQuestions].map((q) => q.id);
   const [tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] = await Promise.all([
     getTablesForQuestions(questionIds),
     // 「其他章節」= question_chapters 扣掉當前這一章
@@ -63,10 +80,31 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const chapterTables = dedupeTables(tablesByQuestion);
   const knowledgeByQuestion = knowledgeForQuestions(questionIds);
   const sittingFilter = parseSittingFilter(searchParams);
-  const shownQuestions = isFiltering(sittingFilter)
-    ? questions.filter((q) => matchesSitting(q, sittingFilter))
-    : questions;
-  const content = buildChapterContent(chapter, topics, shownQuestions, cards);
+  const inRange = (q: Question) => !isFiltering(sittingFilter) || matchesSitting(q, sittingFilter);
+  const shownQuestions = questions.filter(inRange);
+  const shownCross = crossQuestions.filter(inRange);
+  const crossByTopic = new Map<number, Question[]>();
+  for (const [topicId, ids] of crossIdMap) {
+    const list = ids.flatMap((id) => {
+      const q = crossById.get(id);
+      return q && !mainIds.has(id) && inRange(q) ? [q] : [];
+    });
+    if (list.length) crossByTopic.set(topicId, list);
+  }
+  const content = buildChapterContent(chapter, topics, shownQuestions, cards, crossByTopic);
+  // 小節編號(一、(一)…)跟左側目錄一致：用沒篩梯次的整章樹編，篩選後編號不跳動
+  const fullCross = new Map<number, Question[]>();
+  for (const [topicId, ids] of crossIdMap) {
+    const list = ids.flatMap((id) => (crossById.has(id) && !mainIds.has(id) ? [crossById.get(id)!] : []));
+    if (list.length) fullCross.set(topicId, list);
+  }
+  const prune = (nodes: typeof content.tree): typeof content.tree =>
+    nodes.filter(hasContent).map((n) => ({ ...n, children: prune(n.children) }));
+  const topicNumbers = numberTopics(prune(buildChapterContent(chapter, topics, questions, cards, fullCross).tree), (n) => n.topic.id);
+  // 頁首：主章 47 題・跨章收錄 103 題；篩梯次時改寫範圍內(兩段都照篩過的數)
+  const countLabel = isFiltering(sittingFilter)
+    ? rangeChapterCountText(shownQuestions.length, crossQuestions.length ? shownCross.length : 0)
+    : chapterCountText(questions.length, crossQuestions.length);
   const visibleTopics = content.tree.filter(hasContent);
 
   const mapData = chapterMapFor(chapter.full_title);
@@ -80,7 +118,6 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   return (
     <div data-group={group} className="min-w-0">
-      <SearchBox subject={chapter.subject_id} label={`搜尋範圍：${subject?.name ?? "本科"}（全科）`} className="mb-4 max-w-xl" />
       <p className="mb-1 text-sm text-muted">
         <Link href="/subjects" className="hover:text-subj-deep">
           科目
@@ -97,37 +134,30 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           {chapter.chapter_no}
         </Link>
       </p>
-      <h1 className="mb-4 flex items-center gap-2 text-hero font-bold text-subj-deep">
-        <BookOpen className="text-subj-accent" />
-        {chapter.chapter_no} {chapter.title}
-      </h1>
+      <ChapterActionsProvider chapterId={chapter.id} hasMain={questions.length > 0} crossCount={crossQuestions.length}>
+        {/* 測驗在標題同一行右側(2026-12-04：刷題、測驗一律在右上角) */}
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
+            <BookOpen className="shrink-0 text-subj-accent" />
+            {chapter.chapter_no} {chapter.title}
+          </h1>
+          <StartChapterQuiz />
+        </div>
 
-      <div className="mb-6 flex flex-wrap items-center gap-2">
-        <ViewControls view={view} reveal={reveal} defaultView={defaultView} />
-        {/* 展開/收合只作用在題目瀏覽的小節(details)，地圖沒有 */}
-        {view !== "map" && <ReadingControls />}
-        {questions.length > 0 && (
-          <Link
-            href={`/chapters/${chapter.id}/quiz`}
-            className={pillSubject}
-          >
-            開始測驗
-          </Link>
-        )}
-        {questions.length > 0 && (
-          <Link
-            href={`/print/questions?source=chapter&chapter=${chapter.id}`}
-            target="_blank"
-            className={pillGray}
-          >
-            <FileDown size={14} />
-            匯出本章 PDF
-          </Link>
-        )}
-      </div>
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <ViewControls view={view} reveal={reveal} defaultView={defaultView} />
+          {/* 全部展開／收合在左側目錄標題的 ⌃⌄；這裡只負責帶 #topic-… 進來時打開目標 */}
+          <TopicHashOpener />
+          <ExportChapterPdf />
+        </div>
+      </ChapterActionsProvider>
 
-      {view !== "map" && questions.length > 0 && (
-        <SittingFilterBar sittings={sittingsOf(questions)} shown={shownQuestions.length} total={questions.length} />
+      {view !== "map" && questions.length + crossQuestions.length > 0 && (
+        <SittingFilterBar
+          sittings={sittingsOf([...questions, ...crossQuestions])}
+          shown={shownQuestions.length + shownCross.length}
+          label={countLabel}
+        />
       )}
 
       {view === "map" && mapData && (
@@ -139,6 +169,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           key={node.topic.id}
           node={node}
           depth={0}
+          numbers={topicNumbers}
           view={view}
           reveal={reveal}
           isLoggedIn={!!user}

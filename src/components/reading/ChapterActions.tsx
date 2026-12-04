@@ -1,0 +1,70 @@
+"use client";
+
+import { createContext, useContext, useState } from "react";
+import Link from "next/link";
+import { FileDown, ListChecks } from "lucide-react";
+import { buttonClass } from "@/components/ui/primitives";
+import { pillGray } from "@/lib/ui";
+
+/**
+ * 章節頁的「開始測驗」「匯出本章 PDF」(規格 A 第六節第 3 點)：
+ * 預設只含主章題，勾「含跨章收錄」後兩個連結都加 xchap=1。
+ *
+ * 2026-12-04 使用者：刷題、測驗一律在標題同一行的右上角(同科目總覽的「前往刷題」)，
+ * 所以「開始測驗＋含跨章收錄」放標題列，「匯出本章 PDF」留在下方工具列；兩處共用勾選狀態。
+ */
+interface Ctx {
+  chapterId: number;
+  hasMain: boolean;
+  crossCount: number;
+  withCross: boolean;
+  setWithCross: (v: boolean) => void;
+}
+
+const ChapterActionsContext = createContext<Ctx | null>(null);
+
+export function ChapterActionsProvider({ chapterId, hasMain, crossCount, children }: { chapterId: number; hasMain: boolean; crossCount: number; children: React.ReactNode }) {
+  const [withCross, setWithCross] = useState(false);
+  return <ChapterActionsContext.Provider value={{ chapterId, hasMain, crossCount, withCross, setWithCross }}>{children}</ChapterActionsContext.Provider>;
+}
+
+/** 只有跨章題、沒有主章題的章：一定要含跨章才有題目可做 */
+function includeCross(ctx: Ctx) {
+  return !ctx.hasMain || ctx.withCross;
+}
+
+export function StartChapterQuiz() {
+  const ctx = useContext(ChapterActionsContext);
+  if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
+  const x = includeCross(ctx);
+  return (
+    <div className="flex shrink-0 flex-wrap items-center gap-3">
+      {ctx.crossCount > 0 && ctx.hasMain && (
+        <label className="flex min-h-9 cursor-pointer items-center gap-1.5 text-meta text-ink">
+          <input
+            type="checkbox"
+            checked={ctx.withCross}
+            onChange={(e) => ctx.setWithCross(e.target.checked)}
+            className="size-4 accent-(--color-blue-deep)"
+          />
+          含跨章收錄
+        </label>
+      )}
+      <Link href={`/chapters/${ctx.chapterId}/quiz${x ? "?xchap=1" : ""}`} className={buttonClass({ variant: "subject", size: "lg" })}>
+        <ListChecks size={18} /> 開始測驗
+      </Link>
+    </div>
+  );
+}
+
+export function ExportChapterPdf() {
+  const ctx = useContext(ChapterActionsContext);
+  if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
+  const x = includeCross(ctx);
+  return (
+    <Link href={`/print/questions?source=chapter&chapter=${ctx.chapterId}${x ? "&xchap=1" : ""}`} target="_blank" className={pillGray}>
+      <FileDown size={14} />
+      匯出本章 PDF
+    </Link>
+  );
+}

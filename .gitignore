@@ -50,3 +50,6 @@ database/__pycache__
 database/**/__pycache__
 batch/knowledge-review/requests/
 batch/knowledge-review/responses/
+
+# 交辦審核用截圖(不進 repo)
+/.review/

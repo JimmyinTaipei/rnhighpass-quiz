@@ -1,28 +1,21 @@
-import { notFound, redirect } from "next/navigation";
-import { getChapters, getSubject } from "@/lib/data";
+import { notFound } from "next/navigation";
+import { getChapters, getQuestionCountsByChapter, getSubject } from "@/lib/data";
+import { ChapterGrid } from "@/components/subjects/ChapterGrid";
 
 /**
- * 舊的「Ch 選單頁」。
- *
- * 閱讀流程已經改成「科目頁 -> 雙欄閱讀頁」，章節切換收進閱讀頁側邊欄了，
- * 所以這一層不再有自己的畫面。但舊網址(書籤、分享出去的連結)不能 404，
- * 這裡轉址到該科第一個章節。
- *
- * 「上次讀到的 Ch」讀不到——位置存在 localStorage，而這是 server render。
- * 科目頁的卡片會在 client 端把連結改寫成記住的章節(見 SubjectLink)，這裡
- * 只負責「直接打這個網址進來」時的預設落點。
+ * 科目總覽(2026-12-04 方案 A)。原本這裡轉址到第一章，現在是章節格＋進度；
+ * 科目頁的卡片、章節頁麵包屑的科名都連到這裡。
  */
 export default async function SubjectPage(props: PageProps<"/subjects/[subjectId]">) {
   const params = await props.params;
-  // App Router 不會自動 decode 動態路由參數,科目 ID 含中文字,
-  // 瀏覽器網址列會是 %E5%85%A7%E5%A4%96 這種編碼過的字串,要手動解碼才能查資料庫
+  // App Router 不會自動 decode 動態路由參數，科目 ID 含中文字，要手動解碼才能查資料庫
   const subjectId = decodeURIComponent(params.subjectId);
   const subject = await getSubject(subjectId);
   if (!subject) notFound();
 
   const chapters = await getChapters(subjectId);
   if (chapters.length === 0) notFound();
+  const counts = await getQuestionCountsByChapter(chapters.map((c) => c.id));
 
-  // redirect 靠 throw 中斷渲染，所以不能包在 try/catch 裡
-  redirect(`/chapters/${chapters[0].id}`);
+  return <ChapterGrid subject={subject} chapters={chapters} questionCounts={counts} />;
 }

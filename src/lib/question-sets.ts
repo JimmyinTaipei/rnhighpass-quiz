@@ -30,3 +30,30 @@ export function questionCountText(set: QuestionSetCode, count: number): string {
 export function chapterCountText(main: number, cross: number): string {
   return cross > 0 ? `${questionCountText("S2", main)}・${questionCountText("S3", cross)}` : questionCountText("S2", main);
 }
+
+/** 只放得下一個數字的地方(章節格、側欄)顯示主章題數，科目頁標題列放這句說明(口徑規則 2) */
+export const MAIN_COUNT_NOTE = "題數為主章題；跨章收錄的題目在章節內另列";
+
+/** 知識頁頁首下方的說明(規格第五節第 1 段) */
+export const ARTICLE_SLOT_NOTE = "段落練習是從相關考題挑出與該段最接近的題目，兩邊題目不完全相同";
+
+/** 受梯次範圍影響的數字：「範圍內 12 題／主章 47 題」(口徑規則 5)；範圍等於全部時只寫後半 */
+export function rangeCountText(set: QuestionSetCode, shown: number, total: number): string {
+  const full = questionCountText(set, total);
+  return shown === total ? full : `範圍內 ${shown.toLocaleString("zh-TW")} 題／${full}`;
+}
+
+/** 章節頁篩梯次後的頁首：「範圍內：主章 8 題・跨章收錄 23 題」(兩個數都是篩過的；2026-12-04 使用者決定不附全部的數字) */
+export function rangeChapterCountText(main: number, cross: number): string {
+  return `範圍內：${chapterCountText(main, cross)}`;
+}
+
+/** 考點總覽章頁首：「歷年 150 題（含跨章收錄）」(口徑規則 3) */
+export function chapterFrequencyText(count: number): string {
+  return `${questionCountText("S4", count)}（含跨章收錄）`;
+}
+
+/** 知識庫首頁、系統頁的聯集數字：「相關考題 340 題（不重複）」(口徑規則 6) */
+export function unionCountText(count: number): string {
+  return `${questionCountText("S6", count)}（不重複）`;
+}

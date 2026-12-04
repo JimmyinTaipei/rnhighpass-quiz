@@ -121,10 +121,12 @@ export interface ParentLink {
  * 返回鍵優先用瀏覽器上一頁(保留捲動位置)，站外進來或第一頁時才用這裡的連結。
  */
 /**
- * 電腦版左上角「返回」只在閱讀內容的頁面出現：章節頁(含做題)與知識頁(含練相關題)。
- * 系統頁、速查頁、科目頁等清單頁不顯示(左側欄就能切換)。
+ * 電腦版左上角「返回」只在閱讀內容的頁面出現：科目總覽(/subjects/病理，回科目頁)、
+ * 章節頁(含做題)與知識頁(含練相關題)。
+ * 系統頁、速查頁、科目清單頁等分區首頁不顯示(左側欄就能切換)。
  */
 export function hasDesktopBack(pathname: string): boolean {
+  if (/^\/subjects\/[^/]+/.test(pathname)) return true;
   if (/^\/chapters\/\d+/.test(pathname)) return true;
   const m = pathname.match(/^\/learn\/([^/]+)/);
   return !!m && !["system", "type", "peds"].includes(m[1]);

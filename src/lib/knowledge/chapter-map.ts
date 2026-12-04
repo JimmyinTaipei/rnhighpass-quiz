@@ -5,7 +5,7 @@ import chapterPointsJson from "@/data/knowledge/chapter-points.json";
 import { examStatsFor } from "./exam";
 import { knowledgeIndex } from "./index";
 
-// 章節頁「考點地圖」的資料:分章題本大綱(題數)、知識頁對照、考點精華。
+// 章節頁「考點總覽」的資料:分章題本大綱(題數)、知識頁對照、考點精華。
 // 全部是建置期產生的 JSON,只在 server 端使用。
 
 interface OutlineH3 {
@@ -36,7 +36,7 @@ const chapterMap = chapterMapJson as unknown as {
 };
 const chapterPoints = chapterPointsJson as unknown as Record<string, Record<string, Root[]>>;
 
-// 各章末尾的混合題集合，不是一個主題，地圖上不列
+// 各章末尾的混合題集合，不是一個主題，考點總覽不列
 const SKIP = new Set(["綜合題型"]);
 
 export interface MapArticle {
@@ -62,7 +62,7 @@ export interface MapBlock {
 export interface ChapterMapData {
   count: number;
   blocks: MapBlock[];
-  /** 每個有題目的 H2 都有知識頁：可以預設顯示考點地圖 */
+  /** 每個有題目的 H2 都有知識頁：可以預設顯示考點總覽 */
   fullyCovered: boolean;
   hasPoints: boolean;
 }

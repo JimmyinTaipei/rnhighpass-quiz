@@ -5,9 +5,12 @@ export interface TopicNode {
   topic: Topic;
   children: TopicNode[];
   questions: Question[];
+  /** 跨章收錄題(主章在別處、這一節也收的題；規格 A 的 S3)，只放本節自己的 */
+  crossQuestions: Question[];
   cards: NoteCardData[];
   /** 含所有子孫的累計數量，用於標題旁的計數與「是否整個隱藏」判斷 */
   totalQuestions: number;
+  totalCross: number;
   totalCards: number;
 }
 
@@ -30,6 +33,8 @@ export function buildChapterContent(
   topics: Topic[],
   questions: Question[],
   cards: NoteCardData[],
+  /** topic id → 跨章收錄題；不傳就不顯示跨章區塊 */
+  crossByTopic: Map<number, Question[]> = new Map(),
 ): ChapterContent {
   const questionsByTopic = new Map<number, Question[]>();
   for (const q of questions) {
@@ -47,8 +52,10 @@ export function buildChapterContent(
       topic,
       children: [],
       questions: questionsByTopic.get(topic.id) ?? [],
+      crossQuestions: crossByTopic.get(topic.id) ?? [],
       cards: cardsByTopic.get(topic.id) ?? [],
       totalQuestions: 0,
+      totalCross: 0,
       totalCards: 0,
     });
   }
@@ -69,10 +76,12 @@ export function buildChapterContent(
   const rollUp = (node: TopicNode): void => {
     node.children.sort(byOrder);
     node.totalQuestions = node.questions.length;
+    node.totalCross = node.crossQuestions.length;
     node.totalCards = node.cards.length;
     for (const child of node.children) {
       rollUp(child);
       node.totalQuestions += child.totalQuestions;
+      node.totalCross += child.totalCross;
       node.totalCards += child.totalCards;
     }
   };
@@ -84,7 +93,7 @@ export function buildChapterContent(
 
 /** 有題目或有筆記才值得顯示。原本只看題目數，會讓「只有筆記」的主題整個消失。 */
 export function hasContent(node: TopicNode): boolean {
-  return node.totalQuestions > 0 || node.totalCards > 0;
+  return node.totalQuestions > 0 || node.totalCross > 0 || node.totalCards > 0;
 }
 
 /** 供 <details id> 與大綱的 anchor 共用，兩邊一定要一致 */

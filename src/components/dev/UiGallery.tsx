@@ -409,7 +409,7 @@ function ShapeSection() {
 const VARIANTS: [ButtonVariant, string][] = [
   ["primary", "開始測驗"],
   ["subject", "練本章"],
-  ["soft", "看考點地圖"],
+  ["soft", "看考點總覽"],
   ["gray", "匯出 PDF"],
   ["danger", "清除紀錄"],
   ["plain", "取消"],
@@ -642,7 +642,7 @@ function SwitchesSection() {
               onChange={setSeg}
               options={[
                 { value: "list", label: "題目瀏覽" },
-                { value: "map", label: "考點地圖" },
+                { value: "map", label: "考點總覽" },
                 { value: "notes", label: "重點" },
               ]}
             />

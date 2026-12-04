@@ -164,7 +164,7 @@ function QuestionBlock({
 function RelatedQuestions({ qkey, ctx }: { qkey: string; ctx: RenderContext }) {
   if (ctx.hoistQuestions) return null;
   const questions = ctx.questions.get(qkey) ?? [];
-  return <QuestionBlock questions={questions} label={`${questions.length} 題`} ctx={ctx} />;
+  return <QuestionBlock questions={questions} label={`綜合考題・${questions.length} 題`} ctx={ctx} />;
 }
 
 function EmbeddedBlock({ target, mode, ctx }: { target: string; mode?: string; ctx: RenderContext }) {

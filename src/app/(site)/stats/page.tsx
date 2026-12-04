@@ -116,8 +116,8 @@ export default async function StatsPage(props: PageProps<"/stats">) {
                     <span className="h-2 flex-1 overflow-hidden rounded-full bg-page" title={`涵蓋率 ${coverage}%`}>
                       <span className="block h-full rounded-full bg-subj-accent" style={{ width: `${coverage}%` }} />
                     </span>
-                    <span className="w-24 shrink-0 text-right text-xs text-muted">
-                      {s?.answered ?? 0} / {total} 題
+                    <span className="w-32 shrink-0 text-right text-xs text-muted">
+                      已做 {s?.answered ?? 0}／主章 {total} 題
                     </span>
                   </span>
                   <span

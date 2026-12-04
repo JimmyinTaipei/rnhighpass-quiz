@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { questionCountText } from "@/lib/question-sets";
 import { TableBackLink } from "@/components/search/TableBackLink";
 import Link from "next/link";
 import { FileDown } from "lucide-react";
@@ -71,7 +72,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
       {chapterRows.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 text-lg font-bold text-subj-deep">
-            相關考題分佈・共 {questions.length} 題
+            {questionCountText("S8", questions.length)}・各章分佈
           </h2>
           <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
             {chapterRows.map(({ chapter, count }) => (

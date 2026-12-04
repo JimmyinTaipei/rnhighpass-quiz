@@ -76,7 +76,7 @@ export function LearnSidebar({ groups }: { groups: LearnNavGroup[] }) {
         </div>
       </details>
 
-      <aside className="hidden lg:block">
+      <aside className="hidden lg:block xl:col-start-1 xl:w-[240px] xl:justify-self-end">
         <nav aria-label="知識庫分類" className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100vh-2rem-var(--desk-bar))] overflow-y-auto pr-1">
           {header}
           {list}

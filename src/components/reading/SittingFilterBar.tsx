@@ -8,7 +8,16 @@ import { SittingRangeSelect } from "./SittingControls";
  * 題目瀏覽的篩選：梯次區間(從…到…，下拉選單)。
  * 改網址參數，由 server 端篩題。刷題頁(PracticeSetup)用同一組控制項。
  */
-export function SittingFilterBar({ sittings, shown, total }: { sittings: string[]; shown: number; total: number }) {
+export function SittingFilterBar({
+  sittings,
+  shown,
+  label,
+}: {
+  sittings: string[];
+  shown: number;
+  /** 題數文字由頁面用 question-sets 組好傳進來(規格 A：主章／跨章收錄／範圍內) */
+  label: string;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -37,7 +46,7 @@ export function SittingFilterBar({ sittings, shown, total }: { sittings: string[
           onChange={(from, to) => replace({ from: from === first ? null : from, to: to === last ? null : to })}
         />
         <span className="ml-auto text-sm text-muted tabular-nums">
-          {shown === total ? `${total} 題` : `${shown} / ${total} 題`}
+          {label}
         </span>
       </div>
       {shown === 0 && (

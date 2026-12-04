@@ -36,7 +36,8 @@ export function PageHeader({ title, crumbs, description, actions, meta, size = "
       )}
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere]", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>
-        {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        {/* max-w-full：窄螢幕兩顆鈕放不下時換行，不要擠出畫面 */}
+        {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>
       {meta && <div className="mt-1 text-meta text-ink-muted">{meta}</div>}
       {description && <p className="mt-2 max-w-(--measure) text-ui text-ink">{description}</p>}

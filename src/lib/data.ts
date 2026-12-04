@@ -1,4 +1,5 @@
 import { buildTreeNodesFromRefs, type TreeNode } from "./reading-nav";
+import { crossIdsByTopic } from "./cross-placement";
 import { createClient } from "./supabase-server";
 import type { ErrorReport, ReportStatus } from "./report-fields";
 import type { QuestionRef as QuestionNumberRef } from "./question-ref";
@@ -865,7 +866,8 @@ export async function getChapterTreeNodes(
     getCardsByChapter(chapterId),
   ]);
   const refs = await getQuestionRefsByTopicIds(topics.map((t) => t.id));
-  return buildTreeNodesFromRefs(chapter, topics, refs, cards);
+  const cross = new Map([...crossIdsByTopic(chapter.full_title, topics)].map(([id, ids]) => [id, ids.length]));
+  return buildTreeNodesFromRefs(chapter, topics, refs, cards, cross);
 }
 
 // ===== 錯誤回報(migration 0011) =====

@@ -18,15 +18,19 @@ export function ReadingFrame({ sidebar, children }: ReadingFrameProps) {
   const pathname = usePathname();
   if (pathname.endsWith("/quiz")) return <>{children}</>;
 
+  // 2026-12-04 跟知識頁(ArticleShell)同一套欄位：目錄＋內容兩欄；夠寬時內容欄固定寬度放在正中央，
+  // 目錄靠在內容左邊(第三欄留白與第一欄對稱)。
+  // 欄數看「內容區」的寬度(容器查詢)而不是視窗寬度：右側知識面板打開、左側導覽展開時內容區會變窄，
+  // 用視窗寬度判斷會在窄的內容區硬排三欄(2026-12-04 使用者回報擠成一條)。
+  // @3xl = 48rem 起兩欄；@6xl = 72rem(240 目錄＋54rem 內容＋間距)起三欄
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 py-4 md:gap-6 md:py-8 lg:flex-row">
-      {sidebar}
-      {/* flex-1 一路從 html.h-full → body.min-h-full → (site) → 這裡傳下來，
-          所以內容少的章節面板也會填滿視窗高度，不會是一小塊白的浮在灰底上。 */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* md 以上是白色面板；手機上不包面板，省下兩層內距讓題目與選項有足夠寬度
+    <div className="@container flex w-full flex-1 flex-col">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-4 px-4 py-4 md:gap-6 md:py-8 @3xl:grid-cols-[240px_minmax(0,1fr)] @6xl:max-w-none @6xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
+        {sidebar}
+        {/* 內容固定放第二欄：就算目錄沒畫出來也不會掉進窄的第一欄
+            md 以上是白色面板；手機上不包面板，省下兩層內距讓題目與選項有足夠寬度
             (iOS 的內容就是直接貼著 16px 頁邊) */}
-        <div className="md-on-white flex-1 md:rounded-card md:border md:border-line md:bg-card md:p-6">
+        <div className="md-on-white min-w-0 @3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6">
           {children}
         </div>
       </div>

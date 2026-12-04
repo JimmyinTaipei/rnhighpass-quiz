@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ListChecks } from "lucide-react";
 import { parseChapterKey, type ArticleExamStats } from "@/lib/knowledge/exam";
 import { pillTint } from "@/lib/ui";
+import { ARTICLE_SLOT_NOTE } from "@/lib/question-sets";
 import { ExamPlaceList, type ExamPlace } from "@/components/learn/ExamPlaceList";
 
 interface ExamPresenceProps {
@@ -40,9 +41,12 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
       className="mt-4 rounded-card bg-(--surface-inset) p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* 規格 A 第五節第 1 段：頁首是 S6(依章節對照)，跟段落的「本段練習」是兩套 */}
         <p className="flex items-baseline gap-1.5">
+          <span className="text-ui text-ink">相關考題</span>
           <span className="text-2xl font-bold tabular-nums text-deep">{stats.total}</span>
-          <span className="text-sm text-ink">題相關考題</span>
+          <span className="text-ui text-ink">題</span>
+          <span className="text-meta text-muted">（依章節對照）</span>
         </p>
         {stats.total > 0 && (
           <Link
@@ -53,6 +57,7 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
           </Link>
         )}
       </div>
+      {stats.total > 0 && <p className="mt-1 text-meta text-muted">{ARTICLE_SLOT_NOTE}</p>}
       {stats.total === 0 && (
         <p className="mt-1 text-xs text-muted">分章題本裡還沒有直接考這個主題的題目。</p>
       )}

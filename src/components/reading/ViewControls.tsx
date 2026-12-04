@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, List, Map as MapIcon } from "lucide-react";
+import { Eye, LayoutGrid, List } from "lucide-react";
 import { VIEW_MODES, type ViewMode } from "@/lib/view-mode";
 import { pillGray, pillSubjectSoft } from "@/lib/ui";
 
 const VIEW_LABELS: Record<ViewMode, { label: string; Icon: typeof List }> = {
-  map: { label: "考點地圖", Icon: MapIcon },
+  // 2026-12-04 改名：它是各節考頻＋對到的知識頁＋練這節，不是「地圖」
+  map: { label: "考點總覽", Icon: LayoutGrid },
   quiz: { label: "題目瀏覽", Icon: List },
 };
 
@@ -64,7 +65,7 @@ export function ViewControls({
         </div>
       )}
 
-      {/* 地圖不直接顯示題目，這個開關沒有作用 */}
+      {/* 考點總覽不直接顯示題目，這個開關沒有作用 */}
       {view !== "map" && (
         <button
           onClick={() => update({ reveal: reveal ? null : "1" })}

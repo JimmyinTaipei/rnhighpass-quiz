@@ -4,6 +4,8 @@ import { pillSubjectSoft } from "@/lib/ui";
 import type { Subject } from "@/lib/types";
 import { groupSubjects, subjectGroup } from "@/lib/subject-groups";
 import { subjectIcon } from "./subject-icons";
+import { ProgressMeter } from "./ProgressMeter";
+import { MAIN_COUNT_NOTE, questionCountText } from "@/lib/question-sets";
 import { SubjectLink } from "./SubjectLink";
 
 interface SubjectGridProps {
@@ -19,10 +21,12 @@ interface SubjectGridProps {
    */
   rememberPosition?: boolean;
   /**
-   * 科目頁用：卡片右側多一個「練習」鈕(到該科刷題設定)。
+   * 科目頁用：卡片右側多一個「刷題」鈕(到刷題頁並選好該科)。
    * 同一科「讀」與「練」只有一個入口，不必再去另一頁找同一張科目格子。
    */
   practiceHrefFor?: (subject: Subject) => string;
+  /** 科目頁用：每科章數與主章題數(規格 A 的 S2)，卡片顯示一行＋登入後的進度條 */
+  stats?: Record<string, { chapters: number; questions: number }>;
 }
 
 /**
@@ -43,12 +47,15 @@ export function SubjectGrid({
   intro,
   rememberPosition = false,
   practiceHrefFor,
+  stats,
 }: SubjectGridProps) {
   const groups = groupSubjects(subjects);
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
-      <h1 className="max-md:sr-only mb-4 text-display font-bold text-strong">{title}</h1>
+      <h1 className="max-md:sr-only mb-1 text-display font-bold text-strong">{title}</h1>
+      {stats && <p className="mb-4 text-meta text-ink-muted">{MAIN_COUNT_NOTE}</p>}
+      {!stats && <div className="mb-3" />}
       {intro}
       {groups.map((g) => (
         <section key={g.id} data-group={g.id} className="mb-5">
@@ -61,8 +68,9 @@ export function SubjectGrid({
             {g.subjects.map((s) => {
               const Icon = subjectIcon(s.name);
               // 不放大、不浮起：hover 只加深陰影，按下時變淡(iOS 的按壓回饋)
-              const cardClass = `group flex items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5 transition-colors duration-200 hover:bg-hover active:opacity-70 ${
-                practiceHrefFor ? "pr-24" : ""
+              // 有統計時卡片三行(科名／章數題數／進度)，「刷題」只佔科名那一行的右側，下面兩行用滿寬度
+              const cardClass = `group flex ${stats ? "items-start" : "items-center"} gap-3 rounded-card border border-line bg-card px-3 py-2.5 transition-colors duration-200 hover:bg-hover active:opacity-70 ${
+                practiceHrefFor && !stats ? "pr-24" : ""
               }`;
               const inner = (
                 <>
@@ -77,7 +85,17 @@ export function SubjectGrid({
                       className="relative text-subj-deep transition-colors duration-300 group-hover:text-white"
                     />
                   </span>
-                  <span className="text-[1.0625rem] font-semibold text-strong">{s.name}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`block text-[1.0625rem] font-semibold text-strong ${practiceHrefFor && stats ? "min-h-8 pr-20 leading-8" : ""}`}>{s.name}</span>
+                    {stats?.[s.id] && (
+                      <>
+                        <span className="block text-meta text-ink-muted tabular-nums">
+                          {stats[s.id].chapters} 章・{questionCountText("S2", stats[s.id].questions)}
+                        </span>
+                        <ProgressMeter subjectId={s.id} total={stats[s.id].questions} label={s.name} className="mt-1" />
+                      </>
+                    )}
+                  </span>
                 </>
               );
 
@@ -102,16 +120,16 @@ export function SubjectGrid({
                 </Link>
               );
               if (!practiceHrefFor) return card;
-              // 兩個連結不能巢狀，所以「練習」疊在卡片右側，而不是放在卡片連結裡面
+              // 兩個連結不能巢狀，所以「刷題」疊在卡片右側，而不是放在卡片連結裡面
               return (
                 <div key={s.id} data-group={subjectGroup(s)} className="relative">
                   {card}
                   <Link
                     href={practiceHrefFor(s)}
                     // pillBase 帶 relative(擴點擊範圍用)，這裡要蓋過成 absolute
-                    className={`${pillSubjectSoft} absolute! top-1/2 right-3 -translate-y-1/2`}
+                    className={`${pillSubjectSoft} absolute! right-3 ${stats ? "top-2.5" : "top-1/2 -translate-y-1/2"}`}
                   >
-                    <ListChecks size={14} /> 練習
+                    <ListChecks size={14} /> 刷題
                   </Link>
                 </div>
               );

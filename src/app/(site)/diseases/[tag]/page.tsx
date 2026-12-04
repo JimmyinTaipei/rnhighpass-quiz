@@ -5,6 +5,7 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
 import { isFiltering, matchesSitting, parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
+import { rangeCountText } from "@/lib/question-sets";
 import {
   getCurrentUser,
   getDiseaseTagsForQuestions,
@@ -92,7 +93,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         {/* 疾病頁只有題目瀏覽：只剩「直接顯示答案」開關 */}
         <ViewControls view="quiz" reveal={reveal} modes={["quiz"]} />
       </div>
-      <SittingFilterBar sittings={sittingsOf(questions)} shown={shown.length} total={questions.length} />
+      <SittingFilterBar sittings={sittingsOf(questions)} shown={shown.length} label={rangeCountText("S5", shown.length, questions.length)} />
 
       {shown.map((q) => (
         <QuestionCard

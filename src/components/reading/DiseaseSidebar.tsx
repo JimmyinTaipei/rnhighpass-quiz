@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { questionCountText } from "@/lib/question-sets";
 import { usePathname } from "next/navigation";
 import { BookOpen, Stethoscope } from "lucide-react";
 import { entryHref, lastPosition, useReadingStore } from "@/lib/reading-position";
@@ -56,7 +57,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
                 }`}
               >
                 <span className="min-w-0 flex-1 truncate">{t.tag}</span>
-                <span className="shrink-0 text-xs font-normal text-muted">
+                <span className="shrink-0 text-xs font-normal text-muted" title={questionCountText("S5", t.questionCount)}>
                   {t.questionCount} 題
                 </span>
               </Link>

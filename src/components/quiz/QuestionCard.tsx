@@ -2,8 +2,8 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { BookOpen, BookOpenCheck, BookOpenText } from "lucide-react";
-import { Badge, OptionRow, type OptionState } from "@/components/ui/primitives";
+import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
+import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
 import {
   OPTION_KEYS,
@@ -112,10 +112,14 @@ export function QuestionCard({
   };
 
   const isAnswered = selected !== null;
+  // 章節頁題目瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
+  const [peek, setPeek] = useState(false);
+  const canPeek = mode === "chapter" && !browseMode && !controlled && !isAnswered;
+  const showAll = browseMode || (canPeek && peek);
   // 是否顯示對錯與詳解。非受控時「選了就揭曉」(原本的行為)
-  const revealed = browseMode || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
+  const revealed = showAll || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
   // 是否不能再改答：揭曉之後就鎖住(受控的交卷後對答模式在交卷前可以一直改)
-  const locked = browseMode || (isAnswered && revealed);
+  const locked = showAll || (isAnswered && revealed);
   const accepted = parseAcceptedAnswers(question.answer);
 
   // 詳解四個欄位各自獨立成區塊。用陣列組裝避免同一段 markup 重複四次，
@@ -156,7 +160,7 @@ export function QuestionCard({
   function optionState(key: OptionKey): OptionState {
     const isKey = accepted.length === 0 || accepted.includes(key);
     // 純瀏覽：沒有作答，正解標「正解」(空心字母)，其他選項照常可讀、不淡化
-    if (browseMode) return isKey ? "missed" : "idle";
+    if (showAll) return isKey ? "missed" : "idle";
     if (!revealed) return selected === key ? "selected" : "idle";
     if (isKey) return selected === key ? "correct" : "missed";
     if (selected === key) return "incorrect";
@@ -192,8 +196,20 @@ export function QuestionCard({
         })}
       </div>
 
-      {(browseMode || (revealed && !(hideExplanationWhenCorrect && isCorrect))) && (
-        // 作答後詳解淡入(不動高度)；純瀏覽一開始就在，不需要
+      {canPeek && (
+        <button
+          type="button"
+          onClick={() => setPeek((v) => !v)}
+          aria-expanded={peek}
+          className={buttonClass({ variant: "plain", className: "-ml-2" })}
+        >
+          {peek ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
+          {peek ? "收起答案與詳解" : "看這一題的答案與詳解"}
+        </button>
+      )}
+
+      {(showAll || (revealed && !(hideExplanationWhenCorrect && isCorrect))) && (
+        // 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要
         <div className={`mt-5 ${browseMode ? "" : "fade-in"}`}>
           <div className="mb-2 flex items-center gap-2 font-bold text-deep">
             <BookOpenCheck size={18} />
@@ -204,7 +220,7 @@ export function QuestionCard({
             {accepted.length > 1 && (
               <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
             )}
-            {!browseMode && !isCorrect && accepted.length <= 1 && (
+            {!showAll && !isCorrect && accepted.length <= 1 && (
               <span className="rounded-md bg-correct-bg px-1.5 py-0.5 text-sm font-semibold text-correct-text">
                 正解 {question.answer}
               </span>

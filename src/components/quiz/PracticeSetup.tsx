@@ -7,7 +7,7 @@ import type { Chapter, Subject } from "@/lib/types";
 import { setPreference, usePreferences } from "@/lib/preferences";
 import { listAnswerStatus } from "@/lib/actions";
 import { sittingLabel } from "@/lib/sitting-filter";
-import { QUIZ_INDEX_VERSION } from "@/data/quiz-index-version";
+import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { useIsClient } from "@/lib/use-is-client";
 import { SittingRangeSelect } from "@/components/reading/SittingControls";
 import { Button, Card, Checkbox, Chip, Disclosure, Notice, TextField } from "@/components/ui/primitives";
@@ -40,12 +40,6 @@ interface Saved {
   pool?: Pool;
 }
 
-interface QuizIndex {
-  sittings: string[];
-  /** 科目 id → [題目 id, 章節 id, 梯次序號] */
-  subjects: Record<string, [string, number, number][]>;
-}
-
 const SAVE_KEY = "practice:last:v1";
 const DEFAULTS = { count: "50" as Count, order: "random" as Order, pool: "all" as Pool };
 
@@ -70,16 +64,6 @@ function writeSaved(s: Saved) {
   } catch {
     // 私密瀏覽或空間滿：不記也能用
   }
-}
-
-let indexPromise: Promise<QuizIndex> | null = null;
-function loadIndex(): Promise<QuizIndex> {
-  indexPromise ??= fetch(`/quiz-index.json?v=${QUIZ_INDEX_VERSION}`).then((r) => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.json() as Promise<QuizIndex>;
-  });
-  indexPromise.catch(() => (indexPromise = null));
-  return indexPromise;
 }
 
 interface Props {

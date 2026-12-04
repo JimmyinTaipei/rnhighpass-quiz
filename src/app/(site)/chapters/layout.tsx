@@ -1,7 +1,6 @@
 import { ReadingFrame } from "@/components/reading/ReadingFrame";
 import { ReadingSidebar } from "@/components/reading/ReadingSidebar";
 import {
-  getAllChapterCardCounts,
   getAllChapterQuestionCounts,
   getAllChapters,
   getSubjects,
@@ -12,7 +11,7 @@ import {
  *
  * 側邊欄刻意放在這一層而不是 page：這個 layout 段沒有動態參數，是
  * /chapters/1 與 /chapters/2 的共用段，client 導航時 Next 不會重繪它。
- * 於是換章時左側的科目切換器與 Ch 列表原地不動(連展開狀態、捲動位置都保住)，
+ * 於是換章時左側目錄的外框(章名下拉、⌃⌄)原地不動，
  * 只有右側的 page 與 @tree slot 被換掉——loading.tsx 也是包在 layout 裡面的，
  * 所以載入骨架只會蓋住右欄。
  *
@@ -20,11 +19,10 @@ import {
  * (都走 0008 的 view，一章一列)，由 ReadingSidebar 依 pathname 取用。
  */
 export default async function ChaptersLayout(props: LayoutProps<"/chapters">) {
-  const [subjects, chapters, questionCounts, cardCounts] = await Promise.all([
+  const [subjects, chapters, questionCounts] = await Promise.all([
     getSubjects(),
     getAllChapters(),
     getAllChapterQuestionCounts(),
-    getAllChapterCardCounts(),
   ]);
 
   return (
@@ -34,7 +32,6 @@ export default async function ChaptersLayout(props: LayoutProps<"/chapters">) {
           subjects={subjects}
           chapters={chapters}
           questionCounts={[...questionCounts]}
-          cardCounts={[...cardCounts]}
         >
           {props.tree}
         </ReadingSidebar>
