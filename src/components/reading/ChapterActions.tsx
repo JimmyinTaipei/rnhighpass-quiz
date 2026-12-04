@@ -17,15 +17,37 @@ interface Ctx {
   chapterId: number;
   hasMain: boolean;
   crossCount: number;
+  from: string | null;
+  to: string | null;
   withCross: boolean;
   setWithCross: (v: boolean) => void;
 }
 
 const ChapterActionsContext = createContext<Ctx | null>(null);
 
-export function ChapterActionsProvider({ chapterId, hasMain, crossCount, children }: { chapterId: number; hasMain: boolean; crossCount: number; children: React.ReactNode }) {
+export function ChapterActionsProvider({
+  chapterId,
+  hasMain,
+  crossCount,
+  from = null,
+  to = null,
+  children,
+}: {
+  chapterId: number;
+  hasMain: boolean;
+  crossCount: number;
+  from?: string | null;
+  to?: string | null;
+  children: React.ReactNode;
+}) {
   const [withCross, setWithCross] = useState(false);
-  return <ChapterActionsContext.Provider value={{ chapterId, hasMain, crossCount, withCross, setWithCross }}>{children}</ChapterActionsContext.Provider>;
+  return (
+    <ChapterActionsContext.Provider
+      value={{ chapterId, hasMain, crossCount, from, to, withCross, setWithCross }}
+    >
+      {children}
+    </ChapterActionsContext.Provider>
+  );
 }
 
 /** 只有跨章題、沒有主章題的章：一定要含跨章才有題目可做 */
@@ -37,6 +59,11 @@ export function StartChapterQuiz() {
   const ctx = useContext(ChapterActionsContext);
   if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
   const x = includeCross(ctx);
+  const qs = new URLSearchParams();
+  if (x) qs.set("xchap", "1");
+  if (ctx.from) qs.set("from", ctx.from);
+  if (ctx.to) qs.set("to", ctx.to);
+  const quizHref = `/chapters/${ctx.chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-3">
       {ctx.crossCount > 0 && ctx.hasMain && (
@@ -50,7 +77,7 @@ export function StartChapterQuiz() {
           含跨章收錄
         </label>
       )}
-      <Link href={`/chapters/${ctx.chapterId}/quiz${x ? "?xchap=1" : ""}`} className={buttonClass({ variant: "subject", size: "lg" })}>
+      <Link href={quizHref} className={buttonClass({ variant: "subject", size: "lg" })}>
         <ListChecks size={18} /> 開始測驗
       </Link>
     </div>

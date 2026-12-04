@@ -2,11 +2,15 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { HomeDashboardCard } from "@/components/dashboard/HomeDashboardCard";
 import { HomeReviewCard } from "@/components/dashboard/HomeReviewCard";
+import { HomePlanCard } from "@/components/plan/HomePlanCard";
+import { HomePlanCardEmpty, HomePlanCardView } from "@/components/plan/HomePlanCardView";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Card, FOCUS, LinkButton, Notice } from "@/components/ui/primitives";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
+import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getCurrentUser } from "@/lib/data";
+import { DEFAULT_NATIONAL_PLAN_TITLE, defaultNationalScope, type UserPlan } from "@/lib/plans";
 import { safeNextPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +25,30 @@ export default async function Home(props: PageProps<"/">) {
   // 有 next 代表使用者是被 proxy/requireUser 從受保護頁面導回來的
   const wasRedirected = nextPath !== "/" && !user;
   const authError = searchParams.error === "auth";
+  // 僅限本機開發預覽（正式環境永遠無效）：方便免登入截圖與檢查有／沒目標兩種卡片外觀
+  const demoPlanParam =
+    process.env.NODE_ENV === "development" && typeof searchParams["demo-plan"] === "string"
+      ? searchParams["demo-plan"]
+      : null;
+  const todayIso = todayTaipeiIso();
+  const demoPlan: UserPlan | null =
+    demoPlanParam === "active"
+      ? {
+          id: "demo-national-plan",
+          kind: "national",
+          title: DEFAULT_NATIONAL_PLAN_TITLE,
+          examDate: getNextNationalExam(todayIso)?.date ?? "2027-02-20",
+          scope: defaultNationalScope(),
+          status: "active",
+          createdAt: `${todayIso}T00:00:00Z`,
+          updatedAt: `${todayIso}T00:00:00Z`,
+        }
+      : null;
+  // 本機預覽用假已作答題號（真實存在於 quiz-index.json 的 115-3 題目，供驗收進度計算）
+  const demoAnsweredIds =
+    demoPlanParam === "active"
+      ? Array.from({ length: 12 }, (_, i) => `115-3_BM_${String(i + 1).padStart(3, "0")}`)
+      : [];
 
   return (
     // 背景要鋪滿整個寬度，所以外層不設 max-w；內容區再收回 max-w-3xl。
@@ -70,6 +98,17 @@ export default async function Home(props: PageProps<"/">) {
           )}
         </div>
         {!user && !wasRedirected && <p className="-mt-3 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>}
+
+        {/* 我的目標卡放現有首頁卡片最上面；未登入不顯示也不報錯（開發模式可用 ?demo-plan=active|empty 預覽） */}
+        {!wasRedirected && demoPlanParam === "empty" && <HomePlanCardEmpty />}
+        {!wasRedirected && demoPlan && (
+          <HomePlanCardView plan={demoPlan} answeredIds={demoAnsweredIds} todayIso={todayIso} />
+        )}
+        {!wasRedirected && !demoPlanParam && user && (
+          <Suspense fallback={null}>
+            <HomePlanCard />
+          </Suspense>
+        )}
 
         {/* 閱讀位置存在這台裝置上，未登入也有；沒有紀錄時整列不出現 */}
         {!wasRedirected && (

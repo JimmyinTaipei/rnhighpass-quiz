@@ -1,5 +1,16 @@
 import { TopicTree } from "@/components/reading/TopicTree";
-import { getChapterTreeNodes } from "@/lib/data";
+import { crossIdsByTopic } from "@/lib/cross-placement";
+import {
+  getCardsByChapter,
+  getChapter,
+  getQuestionRefsByTopicIds,
+  getTopics,
+} from "@/lib/data";
+import { resolveSittingFilter } from "@/lib/global-scope";
+import { getGlobalScope } from "@/lib/global-scope-server";
+import { buildTreeNodesFromRefs } from "@/lib/reading-nav";
+import { isFiltering, matchesSittingId } from "@/lib/sitting-filter";
+import { numberTopics } from "@/lib/topic-number";
 
 /**
  * 側邊欄的節點樹，獨立成平行路由 slot。
@@ -7,18 +18,58 @@ import { getChapterTreeNodes } from "@/lib/data";
  * 樹是唯一「跟著章節換」的側邊欄內容，切出來之後它可以自己 stream(見同層的
  * loading.tsx)，而外圈的 Ch 列表留在 chapters/layout.tsx 不重繪。
  *
- * 組樹的部分在 data.ts 的 getChapterTreeNodes，與 /api/chapters/[chapterId]/tree
- * 共用 —— 側邊欄展開其他章節時走那支 API，規則必須跟這裡一致。
+ * 套用「網址 from/to ＞ 全域範圍 ＞ 全部」，讓左側目錄題數與右側主欄一致；
+ * 小節編號仍以未篩選整章樹編，篩選後編號不跳動。
  */
 export default async function ChapterTreeSlot(
   props: PageProps<"/chapters/[chapterId]">,
 ) {
-  const { chapterId } = await props.params;
+  const [{ chapterId }, searchParams] = await Promise.all([
+    props.params,
+    props.searchParams,
+  ]);
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) return null;
 
-  const nodes = await getChapterTreeNodes(chapterIdNum);
-  if (!nodes) return null;
+  const [chapter, globalScope] = await Promise.all([
+    getChapter(chapterIdNum),
+    getGlobalScope(),
+  ]);
+  if (!chapter) return null;
 
-  return <TopicTree nodes={nodes} />;
+  const [topics, cards] = await Promise.all([
+    getTopics(chapterIdNum),
+    getCardsByChapter(chapterIdNum),
+  ]);
+  const refs = await getQuestionRefsByTopicIds(topics.map((t) => t.id));
+  const mainIds = new Set(refs.map((r) => r.id));
+  const crossIdMap = crossIdsByTopic(chapter.full_title, topics);
+
+  const fullCross = new Map(
+    [...crossIdMap].map(([id, ids]) => [id, ids.filter((qid) => !mainIds.has(qid)).length]),
+  );
+  const fullNodes = buildTreeNodesFromRefs(chapter, topics, refs, cards, fullCross);
+
+  const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
+  if (!isFiltering(sittingFilter)) {
+    return <TopicTree nodes={fullNodes} />;
+  }
+
+  const numbers = Object.fromEntries(numberTopics(fullNodes, (n) => n.id));
+  const filteredRefs = refs.filter((r) => matchesSittingId(r.id, sittingFilter));
+  const filteredCross = new Map(
+    [...crossIdMap].map(([id, ids]) => [
+      id,
+      ids.filter((qid) => !mainIds.has(qid) && matchesSittingId(qid, sittingFilter)).length,
+    ]),
+  );
+  const filteredNodes = buildTreeNodesFromRefs(
+    chapter,
+    topics,
+    filteredRefs,
+    cards,
+    filteredCross,
+  );
+
+  return <TopicTree nodes={filteredNodes} numbers={numbers} />;
 }

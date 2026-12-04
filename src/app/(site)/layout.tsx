@@ -7,6 +7,7 @@ import { DesktopBackBar } from "@/components/shell/DesktopBackBar";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
 import { NavHistoryTracker } from "@/components/shell/NavHistoryTracker";
+import { ScopeCookieSync } from "@/components/shell/ScopeCookieSync";
 import { ScrollTopButton } from "@/components/shell/ScrollTopButton";
 import { UserStatus } from "@/components/ui/UserStatus";
 import { ToastProvider } from "@/components/ui/overlays";
@@ -54,6 +55,7 @@ export default function SiteLayout({
             <MobileTabBar />
             <ScrollTopButton />
             <NavHistoryTracker />
+            <ScopeCookieSync />
             {panel}
           </ToastProvider>
         </div>

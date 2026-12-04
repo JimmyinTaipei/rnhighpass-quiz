@@ -8,6 +8,8 @@ import { openTopic } from "./ReadingControls";
 
 interface TopicTreeProps {
   nodes: TreeNode[];
+  /** 預先以未篩選樹算好的小節編號（topic id → 一、(一)…），套用梯次範圍時編號不跳動 */
+  numbers?: Record<number, string>;
   /** 目前讀到的節點(側邊欄的 scroll-spy 提供) */
   activeId?: number | null;
   /** 點了節點之後要做的事，例如窄螢幕把抽屜關掉 */
@@ -24,9 +26,17 @@ export const TopicNavContext = createContext<{ activeId: number | null; onNaviga
  *
  * 不設寬度、不 sticky、不管捲動，那些都是容器(ReadingSidebar)的事。
  */
-export function TopicTree({ nodes, activeId, onNavigate }: TopicTreeProps) {
+export function TopicTree({ nodes, numbers, activeId, onNavigate }: TopicTreeProps) {
   const ctx = useContext(TopicNavContext);
-  return <TreeLevel nodes={nodes} depth={0} activeId={activeId ?? ctx.activeId} onNavigate={onNavigate ?? ctx.onNavigate} />;
+  return (
+    <TreeLevel
+      nodes={nodes}
+      numbers={numbers}
+      depth={0}
+      activeId={activeId ?? ctx.activeId}
+      onNavigate={onNavigate ?? ctx.onNavigate}
+    />
+  );
 }
 
 function contains(node: TreeNode, id: number | null): boolean {
@@ -34,7 +44,19 @@ function contains(node: TreeNode, id: number | null): boolean {
   return node.id === id || node.children.some((c) => contains(c, id));
 }
 
-function TreeLevel({ nodes, depth, activeId, onNavigate }: { nodes: TreeNode[]; depth: number; activeId: number | null; onNavigate?: () => void }) {
+function TreeLevel({
+  nodes,
+  numbers,
+  depth,
+  activeId,
+  onNavigate,
+}: {
+  nodes: TreeNode[];
+  numbers?: Record<number, string>;
+  depth: number;
+  activeId: number | null;
+  onNavigate?: () => void;
+}) {
   if (nodes.length === 0) return null;
   return (
     <ul className={depth > 0 ? "ml-3 border-l border-card-border pl-2" : ""}>
@@ -58,7 +80,9 @@ function TreeLevel({ nodes, depth, activeId, onNavigate }: { nodes: TreeNode[]; 
                 active ? "bg-subj-light font-semibold text-subj-deep" : onPath ? "font-medium text-subj-deep" : "text-ink"
               }`}
             >
-              <span className="shrink-0 tabular-nums text-muted">{topicNumber(depth, i)}</span>
+              <span className="shrink-0 tabular-nums text-muted">
+                {numbers?.[node.id] ?? topicNumber(depth, i)}
+              </span>
               <span className="min-w-0 flex-1">{node.label}</span>
               {node.questionCount > 0 && (
                 <span className="shrink-0 text-meta font-normal text-muted tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
@@ -66,7 +90,7 @@ function TreeLevel({ nodes, depth, activeId, onNavigate }: { nodes: TreeNode[]; 
                 </span>
               )}
             </a>
-            <TreeLevel nodes={node.children} depth={depth + 1} activeId={activeId} onNavigate={onNavigate} />
+            <TreeLevel nodes={node.children} numbers={numbers} depth={depth + 1} activeId={activeId} onNavigate={onNavigate} />
           </li>
         );
       })}

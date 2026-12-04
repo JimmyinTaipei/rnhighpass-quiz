@@ -41,6 +41,17 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
   const globalWouldNarrow =
     total > 0 && Boolean(prefs.scope && isScopeNarrowerThan(prefs.scope, allKeys));
 
+  const quizQs = new URLSearchParams();
+  if (isFiltering(filter)) {
+    if (filter.from) quizQs.set("from", filter.from);
+    if (filter.to) quizQs.set("to", filter.to);
+  } else if (article?.hasGlobalScope && allKeys.length > 0) {
+    // 使用者在知識頁點了「看全部」覆蓋全域範圍：把本篇完整區間帶進網址，避免測驗頁又退回全域範圍
+    quizQs.set("from", allKeys[0]);
+    quizQs.set("to", allKeys[allKeys.length - 1]);
+  }
+  const quizHref = `/learn/${slug}/quiz${quizQs.size ? `?${quizQs}` : ""}`;
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -52,7 +63,7 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
           <span className="text-meta text-ink-muted">（依章節對照）</span>
         </p>
         {total > 0 && (
-          <LinkButton href={`/learn/${slug}/quiz`} variant="primary" icon={ListChecks}>
+          <LinkButton href={quizHref} variant="primary" icon={ListChecks}>
             練本篇相關考題
           </LinkButton>
         )}
