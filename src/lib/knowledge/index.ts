@@ -4,8 +4,6 @@ import questionMapJson from "@/data/knowledge/question-map.json";
 import questionSlotsJson from "@/data/knowledge/question-slots.json";
 import taxonomyJson from "@/data/knowledge/taxonomy.json";
 import { ARTICLE_SLUGS } from "@/data/knowledge/article-slugs";
-import type { KnowledgeResultKind } from "../search";
-import { matchKnowledgeEntry } from "./search-matching";
 import { readKnowledgeData } from "./data-files";
 import { examCountFor, examStatsFor } from "./exam";
 import type {
@@ -16,8 +14,6 @@ import type {
   KnowledgePreview,
   KnowledgeCategory,
   RelatedKey,
-  SearchEntry,
-  SearchResult,
   Taxonomy,
   TaxonomyDomain,
   TaxonomyGroup,
@@ -73,23 +69,6 @@ export async function loadArticle(slug: string): Promise<KnowledgeArticle | null
   }
   articleCache.set(slug, article);
   return article;
-}
-
-// 搜尋索引約 5 MB,第一次搜尋才讀,之後留在記憶體;讀取失敗不快取,下次再試
-let searchEntriesPromise: Promise<SearchEntry[] | null> | null = null;
-
-async function loadSearchEntries(): Promise<SearchEntry[]> {
-  searchEntriesPromise ??= readKnowledgeData<SearchEntry[]>("search.json");
-  let entries: SearchEntry[] | null;
-  try {
-    entries = await searchEntriesPromise;
-  } catch (error) {
-    searchEntriesPromise = null;
-    throw error;
-  }
-  if (!entries) searchEntriesPromise = null;
-  if (!entries) throw new Error("知識庫搜尋索引暫時無法讀取");
-  return entries;
 }
 
 let summaries: ArticleSummary[] | null = null;
@@ -246,23 +225,4 @@ export function siblingArticles(article: { slug: string; group: string | null })
     .sort((a, b) => a.title.localeCompare(b.title, "zh-Hant"));
 }
 
-// ===== 全文搜尋(server 端;內容成長到上千個知識點也不必把全文送到瀏覽器) =====
-
-const SEARCH_LIMIT = 60;
-/** Match only an entry's own title/body, plus aliases on article entries. */
-export async function searchKnowledge(query: string, type: KnowledgeCategory | null, options?: { tablesOnly?: boolean; all?: boolean; resultKind?: KnowledgeResultKind }): Promise<SearchResult[]> {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  const searchEntries = await loadSearchEntries();
-  const hits: { rank: number; result: SearchResult }[] = [];
-  for (const e of searchEntries) {
-    if (options?.tablesOnly && !e.tableId) continue;
-    if (type && e.c !== type) continue;
-    const hit = matchKnowledgeEntry(e, q, options?.resultKind);
-    if (hit) hits.push(hit);
-  }
-  return hits
-    .sort((a, b) => a.rank - b.rank)
-    .slice(0, options?.all ? undefined : SEARCH_LIMIT)
-    .map((h) => h.result);
-}
+// 全文搜尋改在瀏覽器裡跑(src/lib/local-search/)，直接讀 public/knowledge-data/search.json

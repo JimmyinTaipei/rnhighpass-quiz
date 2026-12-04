@@ -1,122 +1,78 @@
+// 搜尋：本機比對規則(src/lib/local-search/match.ts)與網址規則(src/lib/search.ts)
+// 執行：node --test scripts/lib/search.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import ts from "typescript";
-import { createRequire } from "node:module";
-import React from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 
-const exports = {};
-runInNewContext(ts.transpileModule(readFileSync(new URL("../../src/lib/search.ts", import.meta.url), "utf8"), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-}).outputText, { exports, URLSearchParams });
-const { searchHref, pageOf, pageNumber, searchFilter, matchSnippet } = exports;
+function load(file) {
+  const exports = {};
+  runInNewContext(ts.transpileModule(readFileSync(new URL(`../../${file}`, import.meta.url), "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText, { exports, URLSearchParams });
+  return exports;
+}
+const m = load("src/lib/local-search/match.ts");
+const s = load("src/lib/search.ts");
 
-const require = createRequire(import.meta.url);
-const component = {};
-runInNewContext(ts.transpileModule(readFileSync(new URL("../../src/components/search/SearchBox.tsx", import.meta.url), "utf8"), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
-}).outputText, {
-  exports: component,
-  require: (name) => name === "@/lib/search" ? exports : name === "./SearchExperience" ? { useSearchPending: () => false } : name === "@/lib/question-ref" ? { SOURCE_EXAMPLE: "113-1-基醫-4" } : require(name),
+const row = (id, source, sitting, stem, opts = ["", "", "", ""], explain = "") =>
+  [id, source, 1, sitting, stem, ...opts, "A", "", "", "", "", explain];
+
+test("NFKC：全半形、大小寫視為相同", () => {
+  assert.equal(JSON.stringify(m.queryTerms("ＤＫＡ　胰島素")), JSON.stringify(["dka", "胰島素"]));
+  assert.equal(m.norm("（Ａ）"), "(a)");
 });
 
-test("native search submission carries the typed query and filters before JavaScript is ready", () => {
-  for (const state of [
-    { scope: "all" },
-    { scope: "all", subject: "07_內外", chapter: "42" },
-    { scope: "questions", subject: "07_內外", from: "106-2", to: "106-2m" },
-    { scope: "knowledge", type: "lab", resultKind: "tables", subject: "07_內外", from: "106-2", to: "106-2m" },
-    { scope: "tables", subject: "07_內外" },
-  ]) {
-    const html = renderToStaticMarkup(React.createElement(component.SearchBox, { ...state, initialQuery: "舊關鍵字" }));
-    assert.match(html, /<form\b[^>]*action="\/search"/);
-    assert.doesNotMatch(html, /method="post"/);
-    const fields = new URLSearchParams();
-    for (const input of html.matchAll(/<input\b[^>]*>/g)) {
-      const name = input[0].match(/\bname="([^"]*)"/)?.[1];
-      const value = input[0].match(/\bvalue="([^"]*)"/)?.[1] ?? "";
-      if (name) fields.append(name, value);
-    }
-    assert.equal(fields.get("q"), "舊關鍵字");
-    // A user types into the DOM before hydration; native GET must serialize it.
-    fields.set("q", "糖尿病 (DM), 100%_");
-    const expected = new URL(searchHref({ ...state, q: fields.get("q") }), "http://localhost");
-    assert.deepEqual([...fields].sort(), [...expected.searchParams].sort());
-    assert.equal(fields.has("page"), false);
-  }
+test("多個關鍵字＝同時含有(AND)", () => {
+  const doc = m.questionDoc(row("113-1_MS_001", "113-1-內外-1", 5, "胰島素注射後發生低血糖"));
+  assert.ok(m.matchQuestion(doc, m.queryTerms("胰島素 低血糖")));
+  assert.equal(m.matchQuestion(doc, m.queryTerms("胰島素 高血壓")), null);
 });
 
-test("knowledge result kinds separate tables from pages and require a real body match", () => {
-  const article = { b: "血糖偏高，需要追蹤", tableId: undefined };
-  const table = { b: "Diabetes diagnostic thresholds", tableId: "kb-diagnosis" };
-  const titleOnly = { b: "這一段沒有目標詞" };
-  assert.equal(exports.matchesKnowledgeResultKind(article, "pages", "糖"), true);
-  assert.equal(exports.matchesKnowledgeResultKind(table, "pages", "糖"), false);
-  assert.equal(exports.matchesKnowledgeResultKind(table, "tables", "diabetes"), true);
-  assert.equal(exports.matchesKnowledgeResultKind(article, "tables", "糖"), false);
-  assert.equal(exports.matchesKnowledgeResultKind(table, "body", "DIABETES"), true);
-  assert.equal(exports.matchesKnowledgeResultKind(titleOnly, "body", "糖尿病"), false);
-  const state = { q: "糖尿病", scope: "knowledge", type: "lab", resultKind: "tables", page: 2 };
-  const url = new URL(searchHref(state), "http://localhost");
-  assert.equal(url.searchParams.get("result"), "tables");
-  assert.equal(url.searchParams.get("type"), "lab");
-  assert.equal(url.searchParams.get("page"), "2");
-  assert.equal(new URL(searchHref({ ...state, scope: "questions" }), "http://localhost").searchParams.has("result"), false);
+test("題目排序：題號 → 題幹 → 選項 → 詳解，同一級新梯次在前", () => {
+  const terms = m.queryTerms("胰島素");
+  const docs = [
+    m.questionDoc(row("110-1_MS_003", "110-1-內外-3", 1, "其他", ["", "", "", ""], "考點：胰島素")),
+    m.questionDoc(row("110-1_MS_002", "110-1-內外-2", 1, "下列何者", ["", "", "胰島素", ""])),
+    m.questionDoc(row("110-1_MS_001", "110-1-內外-1", 1, "胰島素的作用")),
+    m.questionDoc(row("115-1_MS_001", "115-1-內外-1", 9, "胰島素的作用")),
+  ];
+  const hits = docs.map((d) => {
+    const h = m.matchQuestion(d, terms);
+    return { id: d.row[0], sitting: d.row[3], rank: m.QUESTION_RANK[h.where], where: h.where, option: h.option };
+  }).sort(m.compareQuestionHits);
+  assert.equal(JSON.stringify(hits.map((h) => h.id)), JSON.stringify(["115-1_MS_001", "110-1_MS_001", "110-1_MS_002", "110-1_MS_003"]));
+  assert.equal(hits[2].option, "C");
+  assert.equal(hits[3].where, "詳解");
 });
 
-test("paging visits all 31 matches exactly once, with at most 15 per page", () => {
-  const source = Array.from({ length: 31 }, (_, i) => `question-${i}`);
-  const pages = [1, 2, 3].map((page) => pageOf(source, page));
-  assert.deepEqual(pages.map((p) => p.items.length), [15, 15, 1]);
-  assert.deepEqual(pages.flatMap((p) => p.items), source);
-  assert.equal(pageOf(source, 999).page, 3);
-  assert.equal(pageOf([], 999).page, 1);
-  for (const invalid of ["-2", "0", "1.5", "NaN", "Infinity", "1e99"]) assert.equal(pageNumber(invalid), 1);
+test("題號只找那一題(-4 不帶出 -40)，只寫到科目找整卷", () => {
+  const four = m.questionDoc(row("113-1_BM_004", "113-1-基醫-4", 1, "a"));
+  const forty = m.questionDoc(row("113-1_BM_040", "113-1-基醫-40", 1, "b"));
+  assert.equal(m.matchQuestion(four, [], "113-1_BM_004", null).where, "題號");
+  assert.equal(m.matchQuestion(forty, [], "113-1_BM_004", null), null);
+  assert.ok(m.matchQuestion(forty, [], null, "113-1-基醫-"));
 });
 
-test("page links preserve subject and chapter; a knowledge switch removes unrelated ranges", () => {
-  const state = { q: "糖尿病 (DM), 100%_", scope: "questions", subject: "07_內外", chapter: "42", page: 2 };
-  const link = new URL(searchHref(state), "http://localhost");
-  assert.equal(link.searchParams.get("q"), state.q);
-  assert.equal(link.searchParams.get("subject"), state.subject);
-  assert.equal(link.searchParams.get("chapter"), "42");
-  assert.equal(link.searchParams.get("page"), "2");
-  const knowledge = new URL(searchHref({ ...state, scope: "knowledge", type: "lab", page: 1 }), "http://localhost");
-  assert.equal(knowledge.searchParams.has("subject"), false);
-  assert.equal(knowledge.searchParams.has("chapter"), false);
-  assert.equal(knowledge.searchParams.has("page"), false);
-  assert.equal(knowledge.searchParams.get("type"), "lab");
+test("反白：正規化後的位置對回原文", () => {
+  const parts = m.highlightSegments("服用ＤＫＡ藥物", m.queryTerms("dka"));
+  assert.equal(JSON.stringify(parts.filter((p) => p.match).map((p) => p.text)), JSON.stringify(["ＤＫＡ"]));
+  const mg = m.highlightSegments("劑量5㎎每天", m.queryTerms("每天"));
+  assert.equal(JSON.stringify(mg.filter((p) => p.match).map((p) => p.text)), JSON.stringify(["每天"]));
 });
 
-test("commas, parentheses, quotes and wildcard characters remain literal filter values", () => {
-  const query = 'a,b(c)"d\\e%_';
-  const filter = searchFilter(["stem", "key_point"], query);
-  // Each field value must stay a single quoted PostgREST literal.
-  const parts = filter.match(/(?:stem|key_point)\.ilike\."(?:\\.|[^"\\])*"/g);
-  assert.equal(parts?.length, 2);
-  assert.equal(parts.join(","), filter);
-  const pattern = JSON.parse(parts[0].slice("stem.ilike.".length));
-  assert.equal(pattern, '%a,b(c)"d\\\\e\\%\\_%');
+test("知識庫：篇名優先，麵包屑不算命中", () => {
+  const article = m.knowledgeDoc({ k: "diabetes", t: "糖尿病", s: "DM", c: "disease", d: "endo", b: "" });
+  const section = m.knowledgeDoc({ k: "x#y", t: "治療", s: "糖尿病 › 藥物", c: "disease", d: "endo", b: "使用胰島素" });
+  assert.equal(m.matchKnowledge(article, ["糖尿病"]).rank, 0);
+  assert.equal(m.matchKnowledge(section, ["糖尿病"]), null);
+  assert.equal(m.matchKnowledge(section, ["胰島素"]).where, "內文");
 });
 
-test("a case-insensitive explanation match keeps the original text and compact context", () => {
-  const text = "x".repeat(100) + "Diabetes" + "y".repeat(200);
-  const snippet = matchSnippet(text, "diabetes");
-  assert.equal(snippet[1], "Diabetes");
-  assert.ok(snippet.join("").length < 120);
-  assert.equal(matchSnippet(text, "missing"), null);
-});
-
-test("every knowledge table has its own searchable title and a unique stable destination", () => {
-  const entries = JSON.parse(readFileSync(new URL("../../public/knowledge-data/search.json", import.meta.url), "utf8"));
-  const tables = JSON.parse(readFileSync(new URL("../../public/knowledge-data/table-index.json", import.meta.url), "utf8"));
-  const tableEntries = entries.filter((e) => e.tableId);
-  assert.equal(tableEntries.length, Object.keys(tables).length);
-  assert.equal(new Set(tableEntries.map((e) => e.tableId)).size, tableEntries.length);
-  for (const entry of tableEntries) {
-    assert.equal(entry.t, tables[entry.tableId].title);
-    assert.ok(entry.b.trim());
-  }
+test("網址：選了科目才帶章節，知識庫類型只在全部科目", () => {
+  assert.equal(s.searchHref({ q: "心衰", scope: "questions", subject: "07_內外", chapter: "42", from: "113-1" }), "/search?q=%E5%BF%83%E8%A1%B0&scope=questions&subject=07_%E5%85%A7%E5%A4%96&chapter=42&from=113-1");
+  assert.equal(s.searchHref({ q: "", scope: "all", chapter: "42", type: "drug" }), "/search?type=drug");
+  assert.equal(s.searchReturnHref("https://evil.example/search"), "/search");
+  assert.equal(s.withSearchReturn("/tables/abc", "/search?q=a"), "/tables/abc?returnTo=%2Fsearch%3Fq%3Da");
 });

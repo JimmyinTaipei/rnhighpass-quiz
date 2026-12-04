@@ -89,7 +89,10 @@ cd database && .venv/bin/python scripts/sync_all.py && cd ..                    
 database/.venv/bin/python database/scripts/resolve_knowledge_questions.py        # 知識頁各段落的規則重查(新題會進來)
 database/.venv/bin/python database/scripts/export_knowledge_questions.py         # 知識頁「N 題相關考題」
 database/.venv/bin/python database/scripts/export_quiz_index.py                 # 刷題頁的題數索引(public/quiz-index.json)，沒跑新題不會出現在刷題頁的題數與梯次選單
+database/.venv/bin/python database/scripts/export_search_index.py               # 搜尋頁的本機搜尋包(public/search-data/)，沒跑新題搜不到、梯次篩選也沒有新梯次
 ```
+
+搜尋包在瀏覽器裡查，不打 Supabase。題目改詳解、改章節，或筆記、比較表改過之後也要重跑；跑完會印出各包大小(內外最大，壓縮後約 0.8 MB)。知識頁改過則由 `node scripts/build-knowledge.mjs` 重產 `public/knowledge-data/search.json`，搜尋頁直接讀它
 
 新題被規則抓到頁尾「綜合考題」的，分進段落：
 

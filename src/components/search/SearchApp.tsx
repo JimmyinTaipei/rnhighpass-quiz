@@ -1,0 +1,504 @@
+"use client";
+
+// 搜尋頁(2026-12-04 搜尋整合，docs/specs/search-comparison.md)：
+// 本機索引＋Web Worker、邊打邊出(中文輸入法選字中不送出)、科目膠囊＋各科命中數、
+// 分類標籤寫命中數(一頁多類)、結果列精簡且答案不露、再顯示更多、梯次收進「更多篩選」。
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ChevronRight, History, Search, SlidersHorizontal, X } from "lucide-react";
+import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { Badge, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
+import { SOURCE_EXAMPLE } from "@/lib/question-ref";
+import { sittingLabel } from "@/lib/sitting-filter";
+import { searchHref, withSearchReturn, type SearchScope, type SearchState } from "@/lib/search";
+import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
+import { searchMeta } from "@/lib/local-search/meta";
+import { highlightSegments, queryTerms, type QuestionRow } from "@/lib/local-search/match";
+import type { KnowledgeGroup, NoteHit, QuestionHit, SearchResults, TableHit } from "@/lib/local-search/protocol";
+import type { Question } from "@/lib/types";
+
+const STEP = 40;
+const MANY = 200;
+const PREVIEW = { knowledge: 3, questions: 5, notes: 3, tables: 3 } as const;
+type Kind = Exclude<SearchScope, "all">;
+const KINDS: { key: Kind; label: string }[] = [
+  { key: "knowledge", label: "知識庫" },
+  { key: "questions", label: "考古題" },
+  { key: "notes", label: "章節筆記" },
+  { key: "tables", label: "表格" },
+];
+const RECENT_KEY = "search:recent:v1";
+const RETURN_KEY = "search:return:v2";
+
+const subjectName = new Map(searchMeta.subjects.map(([id, name]) => [id, name]));
+function chapterLabel(chapterId: number) {
+  const c = searchMeta.chapters[String(chapterId)];
+  return c ? `${subjectName.get(c[0]) ?? ""} ${c[1]} ${c[2]}`.trim() : "";
+}
+
+function readStorage<T>(storage: "local" | "session", key: string): T | null {
+  try {
+    const raw = (storage === "local" ? window.localStorage : window.sessionStorage).getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+function writeStorage(storage: "local" | "session", key: string, value: unknown) {
+  try {
+    const s = storage === "local" ? window.localStorage : window.sessionStorage;
+    if (value === null) s.removeItem(key);
+    else s.setItem(key, JSON.stringify(value));
+  } catch { /* 無痕模式等存不了就算了 */ }
+}
+
+function Highlight({ text, terms }: { text: string; terms: string[] }) {
+  return highlightSegments(text, terms).map((part, i) => part.match
+    ? <mark key={i} className="rounded bg-blue-light px-0.5 text-blue-ink">{part.text}</mark>
+    : part.text);
+}
+
+export function SearchApp({ initial, domains, categories }: {
+  initial: SearchState;
+  domains: Record<string, string>;
+  categories: Record<string, string>;
+}) {
+  const [text, setText] = useState(initial.q);
+  const [q, setQ] = useState(initial.q);
+  const composing = useRef(false);
+  const [scope, setScope] = useState<SearchScope>(initial.scope);
+  const [subject, setSubject] = useState(initial.subject ?? "");
+  const [chapter, setChapter] = useState(initial.chapter ?? "");
+  const [from, setFrom] = useState(initial.from ?? "");
+  const [to, setTo] = useState(initial.to ?? "");
+  const [type, setType] = useState(initial.type ?? "");
+  const [limits, setLimits] = useState<Record<Kind, number>>({ knowledge: STEP, questions: STEP, notes: STEP, tables: STEP });
+  const [recent, setRecent] = useState<string[]>([]);
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  const restoreY = useRef<number | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const pills = useRef<HTMLElement>(null);
+
+  // 選中的科目膠囊捲進畫面(手機一排放不下)
+  useEffect(() => {
+    const nav = pills.current;
+    const on = nav?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (nav && on) nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "instant" });
+  }, [subject]);
+
+  const state: SearchState = { q: q.trim(), scope, subject, chapter, from, to, type };
+  const href = searchHref(state);
+
+  // 從結果頁按上一頁回來：還原顯示筆數、展開的題目與捲動位置
+  useEffect(() => {
+    const saved = readStorage<{ href: string; y: number; limits: Record<Kind, number>; open: string[] }>("session", RETURN_KEY);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 只在載入時讀一次瀏覽器儲存
+    setRecent(readStorage<string[]>("local", RECENT_KEY) ?? []);
+    if (saved && saved.href === href) {
+      setLimits(saved.limits);
+      setOpen(new Set(saved.open));
+      restoreY.current = saved.y;
+    }
+    writeStorage("session", RETURN_KEY, null);
+    if (!initial.q) input.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 網址跟著狀態走(可分享、上一頁回得來)，不重新產生頁面
+  useEffect(() => {
+    if (`${window.location.pathname}${window.location.search}` !== href) window.history.replaceState(null, "", href);
+  }, [href]);
+
+  const sittingIndex = (key: string) => (key ? searchMeta.sittings.indexOf(key) : -1);
+  const fromIndex = sittingIndex(from);
+  const toIndex = sittingIndex(to);
+  const activeLimits = scope === "all" ? PREVIEW : { knowledge: 0, questions: 0, notes: 0, tables: 0, [scope]: limits[scope] };
+  const search = useLocalSearch({
+    q,
+    subject,
+    chapter: subject && chapter ? Number(chapter) : null,
+    from: fromIndex >= 0 ? fromIndex : null,
+    to: toIndex >= 0 ? toIndex : null,
+    knowledgeType: type || null,
+    limits: activeLimits,
+  });
+  const results = search.results;
+  const terms = useMemo(() => queryTerms(search.q), [search.q]);
+
+  // 結果出來後才捲回原位
+  useEffect(() => {
+    if (restoreY.current == null || !search.complete) return;
+    const y = restoreY.current;
+    restoreY.current = null;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+  }, [search.complete]);
+
+  // 最近搜尋：停下來 1.5 秒且有結果才記
+  useEffect(() => {
+    const k = search.q.trim();
+    if (!k || !search.complete || !results) return;
+    const total = results.knowledge.total + results.questions.total + results.notes.total + results.tables.total;
+    if (!total) return;
+    const timer = setTimeout(() => {
+      setRecent((list) => {
+        const next = [k, ...list.filter((x) => x !== k)].slice(0, 6);
+        writeStorage("local", RECENT_KEY, next);
+        return next;
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [search.q, search.complete, results]);
+
+  const rememberPosition = () => writeStorage("session", RETURN_KEY, { href, y: window.scrollY, limits, open: [...open] });
+  const resetLimits = () => setLimits({ knowledge: STEP, questions: STEP, notes: STEP, tables: STEP });
+  const changeScope = (next: SearchScope) => { setScope(next); resetLimits(); window.scrollTo({ top: 0, behavior: "instant" }); };
+  const changeSubject = (next: string) => { setSubject(next); setChapter(""); resetLimits(); if (next && scope === "knowledge") setScope("all"); };
+  const typed = (value: string) => {
+    setText(value);
+    if (!composing.current) { setQ(value); resetLimits(); }
+  };
+  const clearFilters = () => { setSubject(""); setChapter(""); setFrom(""); setTo(""); setType(""); };
+
+  const count = (kind: Kind) => results?.[kind].total ?? 0;
+  const knowledgeShown = !subject;
+  const kinds = KINDS.filter((k) => k.key !== "knowledge" || knowledgeShown);
+  const grandTotal = kinds.reduce((n, k) => n + count(k.key), 0);
+  const loading = search.loading && search.loading.total > 0 ? search.loading : null;
+  const filtersActive = !!(from || to || chapter || type);
+  const hasQuery = !!q.trim();
+
+  return (
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6 sm:py-8" onClickCapture={(e) => {
+      if ((e.target as Element).closest?.("a[href]")) rememberPosition();
+    }}>
+      <h1 className="mb-4 text-display font-bold text-ink-strong">搜尋</h1>
+
+      {/* 搜尋框：邊打邊出；中文輸入法選字中不送出 */}
+      <form role="search" onSubmit={(e) => { e.preventDefault(); setQ(text); input.current?.blur(); }} className="relative">
+        <label htmlFor="search-input" className="sr-only">搜尋關鍵字</label>
+        <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
+        <input
+          ref={input}
+          id="search-input"
+          type="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          value={text}
+          onChange={(e) => typed(e.target.value)}
+          onCompositionStart={() => { composing.current = true; }}
+          onCompositionEnd={(e) => { composing.current = false; typed(e.currentTarget.value); }}
+          placeholder={subject ? `搜尋${subjectName.get(subject)}的題目、筆記與表格…` : "輸入關鍵字或題號"}
+          className="min-h-12 w-full rounded-full border border-line bg-card py-2 pr-11 pl-10 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 [&::-webkit-search-cancel-button]:hidden"
+        />
+        {text && <button type="button" aria-label="清除關鍵字" onClick={() => { setText(""); setQ(""); input.current?.focus(); }} className={cn("absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-hover", FOCUS)}><X size={18} aria-hidden /></button>}
+      </form>
+
+      {/* 科目膠囊＋各科命中數 */}
+      <nav ref={pills} aria-label="科目範圍" className="-mx-4 mt-4 overflow-x-auto px-4 pb-1">
+        <div className="flex w-max gap-2">
+          <SubjectPill selected={!subject} onClick={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</SubjectPill>
+          {searchMeta.subjects.map(([id, name]) => (
+            <SubjectPill key={id} selected={subject === id} onClick={() => changeSubject(id)} count={hasQuery && results ? results.bySubject[id] : undefined}>{name}</SubjectPill>
+          ))}
+        </div>
+      </nav>
+
+      {/* 分類標籤＋命中數(維持一頁多類) */}
+      <div role="tablist" aria-label="內容種類" className="mt-3 flex gap-1 overflow-x-auto border-b border-line">
+        {[{ key: "all" as SearchScope, label: "全部" }, ...kinds].map((k) => {
+          const on = scope === k.key;
+          const n = k.key === "all" ? grandTotal : count(k.key as Kind);
+          return (
+            <button key={k.key} type="button" role="tab" aria-selected={on} onClick={() => changeScope(k.key)} className={cn("-mb-px inline-flex min-h-(--tap) shrink-0 items-center gap-1.5 border-b-2 px-3 text-ui whitespace-nowrap transition-colors duration-(--dur-fast)", FOCUS, "focus-visible:-outline-offset-2", on ? "border-blue-accent font-semibold text-blue-deep" : "border-transparent text-ink-muted hover:text-ink-strong")}>
+              {k.label}
+              {hasQuery && results && <span className={cn("tabular-nums text-meta", on ? "text-blue-deep" : "text-ink-muted")}>{(k.key === "all" ? results.pending.length > 0 : results.pending.includes(k.key as Kind)) ? `${n ? n.toLocaleString() : ""}…` : n.toLocaleString()}</span>}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 更多篩選：梯次、章節、知識庫類型 */}
+      <details className="group/filters mt-3" open={filtersActive || undefined}>
+        <summary className={cn("inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-2 text-meta font-medium text-ink-muted hover:bg-hover [&::-webkit-details-marker]:hidden", FOCUS)}>
+          <SlidersHorizontal size={14} aria-hidden />更多篩選
+          {filtersActive && <Badge tone="blue">已設定</Badge>}
+          <ChevronRight size={14} aria-hidden className="transition-transform group-open/filters:rotate-90 motion-reduce:transition-none" />
+        </summary>
+        <div className="mt-2 flex flex-wrap items-end gap-3 rounded-card border border-line bg-card p-3">
+          <FilterSelect label="考試梯次：從" value={from} onChange={setFrom}>
+            <option value="">不限</option>
+            {searchMeta.sittings.map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
+          </FilterSelect>
+          <FilterSelect label="到" value={to} onChange={setTo}>
+            <option value="">不限</option>
+            {[...searchMeta.sittings].reverse().map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
+          </FilterSelect>
+          {subject && <FilterSelect label="章節" value={chapter} onChange={setChapter} className="min-w-0 flex-1 basis-48">
+            <option value="">本科全部章節</option>
+            {Object.entries(searchMeta.chapters).filter(([, c]) => c[0] === subject).map(([id, c]) => <option key={id} value={id}>{c[1]} {c[2]}</option>)}
+          </FilterSelect>}
+          {!subject && <FilterSelect label="知識庫類型" value={type} onChange={setType}>
+            <option value="">全部類型</option>
+            {Object.entries(categories).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+          </FilterSelect>}
+          {filtersActive && <button type="button" onClick={() => { setFrom(""); setTo(""); setChapter(""); setType(""); }} className={buttonClass({ variant: "plain" })}>清除篩選</button>}
+          <p className="w-full text-meta text-ink-muted">梯次只篩選考古題；選了科目時不搜知識庫</p>
+        </div>
+      </details>
+
+      {/* 第一次載入的進度條 */}
+      {hasQuery && loading && (
+        <div role="status" aria-live="polite" className="mt-4 rounded-card border border-line bg-card p-3">
+          <p className="mb-2 text-meta text-ink">正在準備搜尋資料（{loading.done} / {loading.total} 包），第一次比較久，之後會直接出結果</p>
+          <ProgressBar value={loading.done} max={loading.total} label="搜尋資料下載進度" />
+        </div>
+      )}
+      {search.error && <Notice tone="incorrect" className="mt-4" action={<button type="button" className={buttonClass({ variant: "plain" })} onClick={() => { setQ(""); setTimeout(() => setQ(text), 0); }}>重試</button>}>部分搜尋資料下載失敗（{search.error}），結果可能不完整</Notice>}
+
+      <div className="mt-5 flex-1">
+        {!hasQuery && <EmptyHelp recent={recent} onPick={(k) => { setText(k); setQ(k); }} onClear={() => { setRecent([]); writeStorage("local", RECENT_KEY, null); }} />}
+        {hasQuery && results && (
+          <ResultsView
+            results={results}
+            scope={scope}
+            kinds={kinds}
+            terms={terms}
+            href={href}
+            domains={domains}
+            categories={categories}
+            open={open}
+            setOpen={setOpen}
+            onMore={(k) => setLimits((l) => ({ ...l, [k]: l[k] + STEP }))}
+            onScope={changeScope}
+          />
+        )}
+        {hasQuery && results && search.complete && grandTotal === 0 && (
+          <NoResults q={search.q} filtered={!!(subject || filtersActive)} onClear={clearFilters} />
+        )}
+      </div>
+    </main>
+  );
+}
+
+function SubjectPill({ selected, onClick, count, children }: { selected: boolean; onClick: () => void; count?: number; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={selected} onClick={onClick} className={cn(
+      "relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-meta whitespace-nowrap transition-colors duration-(--dur-fast)",
+      FOCUS,
+      selected ? "bg-blue-deep font-medium text-on-deep" : "border border-line bg-card text-ink hover:bg-hover",
+      count === 0 && !selected && "text-ink-muted",
+    )}>
+      {children}
+      {count != null && <span className={cn("tabular-nums", selected ? "text-on-deep" : "text-ink-muted")}>{count.toLocaleString()}</span>}
+    </button>
+  );
+}
+
+function FilterSelect({ label, value, onChange, children, className }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode; className?: string }) {
+  return (
+    <label className={cn("flex flex-col gap-1 text-meta text-ink", className)}>
+      {label}
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-ui text-ink-strong">{children}</select>
+    </label>
+  );
+}
+
+function EmptyHelp({ recent, onPick, onClear }: { recent: string[]; onPick: (k: string) => void; onClear: () => void }) {
+  return (
+    <div className="text-ui text-ink">
+      {recent.length > 0 && (
+        <section aria-labelledby="recent-title" className="mb-5">
+          <div className="mb-2 flex items-center justify-between">
+            <h2 id="recent-title" className="flex items-center gap-1.5 text-meta font-medium text-ink-muted"><History size={14} aria-hidden />最近搜尋</h2>
+            <button type="button" onClick={onClear} className={buttonClass({ variant: "plain" })}>清除</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {recent.map((k) => <button key={k} type="button" onClick={() => onPick(k)} className={cn("min-h-9 rounded-full border border-line bg-card px-3.5 text-meta text-ink hover:bg-hover", FOCUS)}>{k}</button>)}
+          </div>
+        </section>
+      )}
+      <ul className="space-y-1.5 text-meta leading-relaxed text-ink-muted">
+        <li>一邊打字一邊出結果，同時搜知識庫、考古題、章節筆記與表格</li>
+        <li>多個關鍵字用空白分開，會找同時含有的結果（例：胰島素 低血糖）</li>
+        <li>輸入題號直接找題目（例：{SOURCE_EXAMPLE}）；只寫到科目（113-1-基醫）可查整卷</li>
+      </ul>
+    </div>
+  );
+}
+
+function NoResults({ q, filtered, onClear }: { q: string; filtered: boolean; onClear: () => void }) {
+  return (
+    <div className="rounded-card border border-line bg-card p-5 text-ui text-ink">
+      <p className="font-medium text-ink-strong">找不到「{q}」</p>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-meta text-ink-muted">
+        <li>試試較短的關鍵字、英文或縮寫</li>
+        <li>多個關鍵字要全部出現才算符合，少打一個試試</li>
+        <li>題號要有連字號，例如 {SOURCE_EXAMPLE}、113-1-基醫</li>
+      </ul>
+      {filtered && <button type="button" onClick={onClear} className={cn(buttonClass({ variant: "gray" }), "mt-3")}>清除科目與篩選，搜全部</button>}
+    </div>
+  );
+}
+
+function ResultsView({ results, scope, kinds, terms, href, domains, categories, open, setOpen, onMore, onScope }: {
+  results: SearchResults;
+  scope: SearchScope;
+  kinds: { key: Kind; label: string }[];
+  terms: string[];
+  href: string;
+  domains: Record<string, string>;
+  categories: Record<string, string>;
+  open: Set<string>;
+  setOpen: (fn: (s: Set<string>) => Set<string>) => void;
+  onMore: (k: Kind) => void;
+  onScope: (s: SearchScope) => void;
+}) {
+  const shown = scope === "all" ? kinds : kinds.filter((k) => k.key === scope);
+  return (
+    <div className="space-y-8">
+      {shown.map(({ key, label }) => {
+        const total = results[key].total;
+        if (!total) return scope === "all" ? null : <p key={key} className="text-ui text-ink-muted">這個分類沒有符合的結果</p>;
+        const items = results[key].items;
+        return (
+          <section key={key} aria-labelledby={`results-${key}`}>
+            <h2 id={`results-${key}`} className="mb-2 flex items-baseline gap-2 text-title font-bold text-ink-strong">
+              {results.isRef && key === "questions" ? "題號查詢" : label}
+              <span className="text-meta font-normal text-ink-muted tabular-nums">{key === "knowledge" ? `${total} 篇 · ${results.knowledge.sections} 處符合` : `${total.toLocaleString()} 筆`}</span>
+            </h2>
+            {scope !== "all" && total > MANY && <p className="mb-2 text-meta text-ink-muted">結果很多，加一個關鍵字（空白分開）可以縮小範圍</p>}
+            <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-card">
+              {key === "knowledge" && (items as KnowledgeGroup[]).map((g) => <KnowledgeRow key={g.slug} group={g} terms={terms} domains={domains} categories={categories} />)}
+              {key === "questions" && (items as QuestionHit[]).map((h) => <QuestionRowItem key={h.id} hit={h} terms={terms} open={open.has(h.id) || (results.isRef && total === 1 && !open.has(`closed:${h.id}`))} onToggle={(on) => setOpen((s) => { const n = new Set(s); if (on) { n.add(h.id); n.delete(`closed:${h.id}`); } else { n.delete(h.id); n.add(`closed:${h.id}`); } return n; })} />)}
+              {key === "notes" && (items as NoteHit[]).map((h) => <TextRow key={h.id} href={`/chapters/${h.chapterId}?view=quiz#note-${encodeURIComponent(h.id)}`} title={h.title} location={chapterLabel(h.chapterId)} where={h.where} snippet={h.snippet} terms={terms} />)}
+              {key === "tables" && (items as TableHit[]).map((h) => <TextRow key={`${h.kind}:${h.id}`} href={withSearchReturn(h.kind === "knowledge" ? `/tables/knowledge/${encodeURIComponent(h.id)}` : `/tables/${encodeURIComponent(h.id)}`, href)} title={h.title} location={h.kind === "knowledge" ? `${h.article} · 知識庫表格` : `${subjectName.get(h.subject ?? "") ?? "跨科共用"} · 比較表`} where={h.where} snippet={h.snippet} terms={terms} />)}
+            </ul>
+            {scope === "all" && total > items.length && (
+              <button type="button" onClick={() => onScope(key)} className={cn(buttonClass({ variant: "plain" }), "mt-2")}>看全部 {total.toLocaleString()} 筆{key === "knowledge" ? "（篇）" : ""} →</button>
+            )}
+            {scope !== "all" && total > items.length && (
+              <div className="mt-3 flex flex-col items-center gap-1">
+                <button type="button" onClick={() => onMore(key)} className={buttonClass({ variant: "gray", size: "lg" })}>再顯示 {Math.min(STEP, total - items.length)} 筆</button>
+                <p className="text-meta text-ink-muted tabular-nums">已顯示 {items.length.toLocaleString()} / {total.toLocaleString()}</p>
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+const WHERE_TONE = "shrink-0";
+
+function TextRow({ href, title, location, where, snippet, terms }: { href: string; title: string; location: string; where: string; snippet: string | null; terms: string[] }) {
+  return (
+    <li>
+      <Link href={href} className={cn("block px-4 py-3 hover:bg-hover", FOCUS, "focus-visible:-outline-offset-2")}>
+        <span className="flex items-start justify-between gap-3">
+          <span className="min-w-0 font-medium break-words text-ink-strong"><Highlight text={title} terms={terms} /></span>
+          <Badge tone="outline" className={WHERE_TONE}>{where}</Badge>
+        </span>
+        <span className="mt-0.5 block text-meta text-ink-muted">{location}</span>
+        {snippet && <span className="mt-1 block line-clamp-2 text-meta leading-relaxed break-words text-ink"><Highlight text={snippet} terms={terms} /></span>}
+      </Link>
+    </li>
+  );
+}
+
+/** 一篇一列：篇名＋命中最好的段落路徑與片段；其餘段落收合，點段落直接跳到錨點 */
+function KnowledgeRow({ group, terms, domains, categories }: { group: KnowledgeGroup; terms: string[]; domains: Record<string, string>; categories: Record<string, string> }) {
+  const [best, ...rest] = group.sections;
+  const sectionHref = (key: string) => `/learn/${group.slug}#${key.split("#")[1]}`;
+  const path = (s: KnowledgeGroup["sections"][number]) => [...s.path, s.title].join(" › ");
+  const lead = group.articleHit && (!best || best.rank > 2) ? null : best;
+  return (
+    <li className="px-4 py-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <Link href={`/learn/${group.slug}`} className={cn("font-semibold break-words text-blue-deep hover:underline", FOCUS)}><Highlight text={group.title} terms={terms} /></Link>
+          <p className="mt-0.5 text-meta text-ink-muted">{domains[group.domain] ?? group.domain} › {categories[group.category] ?? group.category}</p>
+        </div>
+        <Badge tone="outline" className={WHERE_TONE}>{group.articleHit ? group.articleHit.where : best?.where ?? "內文"}</Badge>
+      </div>
+      {group.articleHit?.snippet && !lead && <p className="mt-1 line-clamp-2 text-meta leading-relaxed text-ink"><Highlight text={group.articleHit.snippet} terms={terms} /></p>}
+      {(lead ?? (group.articleHit ? best : null)) && (() => {
+        const s = (lead ?? best)!;
+        return (
+          <Link href={sectionHref(s.key)} className={cn("mt-1.5 block rounded-btn bg-inset px-3 py-2 hover:bg-hover", FOCUS)}>
+            <span className="block text-meta font-medium text-ink-strong"><Highlight text={path(s)} terms={terms} /></span>
+            {s.snippet && <span className="mt-0.5 block line-clamp-2 text-meta leading-relaxed text-ink"><Highlight text={s.snippet} terms={terms} /></span>}
+          </Link>
+        );
+      })()}
+      {rest.length > 0 && (
+        <details className="group/more mt-1">
+          <summary className={cn("inline-flex min-h-9 cursor-pointer list-none items-center gap-1 rounded-full px-2 text-meta font-medium text-blue-deep hover:bg-hover [&::-webkit-details-marker]:hidden", FOCUS)}>
+            <ChevronRight size={14} aria-hidden className="transition-transform group-open/more:rotate-90 motion-reduce:transition-none" />其他 {rest.length} 個段落
+          </summary>
+          <ul className="mt-1 space-y-0.5 border-l border-line pl-3">
+            {rest.slice(0, 30).map((s) => (
+              <li key={s.key}>
+                <Link href={sectionHref(s.key)} className={cn("block rounded-btn px-2 py-1.5 hover:bg-hover", FOCUS)}>
+                  <span className="block text-meta text-ink-strong"><Highlight text={path(s)} terms={terms} /></span>
+                  {s.snippet && <span className="block line-clamp-1 text-meta text-ink-muted"><Highlight text={s.snippet} terms={terms} /></span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </li>
+  );
+}
+
+function rowToQuestion(row: QuestionRow): Question {
+  const [id, source, chapterId, , stem, a, b, c, d, answer, keyPoint, correct, wrong, extra, explanation] = row;
+  const [, sitting, makeup] = /^(\d{3}-\d)(_makeup)?/.exec(id) ?? [];
+  return {
+    id, source_text: source, exam_sitting: sitting ?? "", is_makeup: !!makeup, exam_group_id: "", question_no: Number(id.slice(-3)),
+    primary_chapter_id: chapterId, topic_id: null, stem, option_a: a, option_b: b, option_c: c, option_d: d, answer,
+    explanation_text: explanation || [keyPoint && `考點：${keyPoint}`, correct && `正解為何對：${correct}`, wrong && `其餘選項為何錯：${wrong}`, extra && `延伸提醒：${extra}`].filter(Boolean).join("\n"),
+    key_point: keyPoint || null, correct_reason: correct || null, wrong_options_reason: wrong || null, extra_notes: extra || null, ref: null,
+  };
+}
+
+/** 題目一列：題號・章節＋命中片段，答案不露；點了展開整題(可作答或看答案) */
+function QuestionRowItem({ hit, terms, open, onToggle }: { hit: QuestionHit; terms: string[]; open: boolean; onToggle: (open: boolean) => void }) {
+  const [question, setQuestion] = useState<Question | null>(null);
+  useEffect(() => {
+    if (!open || question) return;
+    let live = true;
+    void fetchQuestionRow(hit.id).then((row) => { if (live && row) setQuestion(rowToQuestion(row)); });
+    return () => { live = false; };
+  }, [open, question, hit.id]);
+  return (
+    <li>
+      <details open={open} onToggle={(e) => { if (e.currentTarget.open !== open) onToggle(e.currentTarget.open); }} className="group/q">
+        <summary className={cn("flex cursor-pointer list-none items-start gap-2 px-4 py-3 hover:bg-hover [&::-webkit-details-marker]:hidden", FOCUS, "focus-visible:-outline-offset-2")}>
+          <ChevronRight size={16} aria-hidden className="mt-0.5 shrink-0 text-ink-muted transition-transform group-open/q:rotate-90 motion-reduce:transition-none" />
+          <span className="min-w-0 flex-1">
+            <span className="flex items-start justify-between gap-3">
+              <span className="min-w-0 text-meta text-ink-muted">
+                <span className="font-medium text-ink-strong"><Highlight text={hit.source} terms={terms} /></span>
+                {" · "}{chapterLabel(hit.chapterId)}
+              </span>
+              <Badge tone={hit.where === "題號" || hit.where === "題幹" ? "blue" : "outline"} className={WHERE_TONE}>{hit.where === "選項" && hit.option ? `選項 ${hit.option}` : hit.where}</Badge>
+            </span>
+            <span className="mt-1 block line-clamp-2 text-ui leading-relaxed break-words text-ink group-open/q:hidden"><Highlight text={hit.snippet} terms={terms} /></span>
+          </span>
+        </summary>
+        {open && (
+          <div className="px-4 pb-4">
+            {question
+              ? <QuestionCard question={question} mode="chapter" shuffleOptions={false} isLoggedIn={false} />
+              : <p className="py-4 text-meta text-ink-muted">載入題目中…</p>}
+            <Link href={`/chapters/${hit.chapterId}?view=quiz#question-${hit.id}`} className={buttonClass({ variant: "gray" })}>前往此題所在章節</Link>
+          </div>
+        )}
+      </details>
+    </li>
+  );
+}
