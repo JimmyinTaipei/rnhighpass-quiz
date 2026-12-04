@@ -1,4 +1,19 @@
 {
+  "tbl_acid_base_disorders": {
+    "kb": "kb-abg-interpretation-777c1d75",
+    "primary": "kb",
+    "questions": 26
+  },
+  "tbl_activity_isometric_vs_isotonic": {
+    "kb": "kb-activity-immobility-isometric-isotonic-b4530241",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_activity_muscle_strength_grades": {
+    "kb": "kb-activity-immobility-muscle-strength-2075d432",
+    "primary": "kb",
+    "questions": 7
+  },
   "tbl_activity_pressure_injury_sites": {
     "kb": "kb-pressure-injury-sites-c036c6bc",
     "primary": "kb",
@@ -64,6 +79,11 @@
     "primary": "kb",
     "questions": 4
   },
+  "tbl_admin_medical_waste_management": {
+    "kb": "kb-hospital-safety-environment-medical-waste-757f0d95",
+    "primary": "kb",
+    "questions": 13
+  },
   "tbl_admin_nursing_care_models": {
     "kb": "kb-nursing-care-models-models-7c820f76",
     "primary": "kb",
@@ -119,6 +139,11 @@
     "primary": "kb",
     "questions": 8
   },
+  "tbl_bact_endo_vs_exo": {
+    "kb": "kb-microbial-pathogenesis-toxins-09dd0ac9",
+    "primary": "kb",
+    "questions": 4
+  },
   "tbl_bact_gene_transfer": {
     "kb": "kb-microbial-pathogenesis-gene-transfer-81da3806",
     "primary": "kb",
@@ -138,6 +163,11 @@
     "kb": "kb-hematinics-iron-81961a7b",
     "primary": "kb",
     "questions": 12
+  },
+  "tbl_blood_transfusion_reactions": {
+    "kb": "kb-transfusion-reactions-reactions-5a727c3d",
+    "primary": "kb",
+    "questions": 14
   },
   "tbl_ch06_apgar_assessment": {
     "kb": "kb-family-nursing-function-e3494fed",
@@ -164,6 +194,11 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_ch17_kubler_ross_stages": {
+    "kb": "kb-end-of-life-care-kubler-ross-7cea9dc0",
+    "primary": "kb",
+    "questions": 8
+  },
   "tbl_ch17_postmortem_changes": {
     "kb": "kb-end-of-life-care-postmortem-changes-3f9750fe",
     "primary": "kb",
@@ -184,6 +219,16 @@
     "primary": "kb",
     "questions": 10
   },
+  "tbl_comm_mental_health_rehab_facilities": {
+    "kb": "kb-milieu-therapy-settings-9d25d07f",
+    "primary": "kb",
+    "questions": 13
+  },
+  "tbl_comm_mental_health_three_levels_prevention": {
+    "kb": "kb-community-mental-health-prevention-levels-8042e846",
+    "primary": "kb",
+    "questions": 23
+  },
   "tbl_comm_notifiable_diseases": {
     "kb": "kb-notifiable-diseases-categories-4148b8fd",
     "primary": "kb",
@@ -198,6 +243,11 @@
     "kb": "kb-observation-communication-symptoms-signs-ba3a6aa2",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_comm_therapeutic_phases": {
+    "kb": "kb-observation-communication-phases-6b62a2e1",
+    "primary": "kb",
+    "questions": 11
   },
   "tbl_comm_warren_functions": {
     "kb": "kb-community-assessment-functions-3b54ff89",
@@ -249,6 +299,11 @@
     "primary": "kb",
     "questions": 9
   },
+  "tbl_cv_cardiac_biomarkers": {
+    "kb": "kb-cardiac-biomarkers-timeline-c5d5696d",
+    "primary": "kb",
+    "questions": 4
+  },
   "tbl_cv_dopamine_dosage": {
     "kb": "kb-inotropes-dopamine-f1377837",
     "primary": "kb",
@@ -294,10 +349,20 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_elimination_urinary_incontinence": {
+    "kb": "kb-urologic-disorders-incontinence-7329f23c",
+    "primary": "kb",
+    "questions": 20
+  },
   "tbl_emer_cpr_age_comparison": {
     "kb": "kb-cpr-pediatric-0effdb80",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_emer_shock_classification": {
+    "kb": "kb-shock-types-61e64fd6",
+    "primary": "kb",
+    "questions": 16
   },
   "tbl_endo_antithyroid_drugs": {
     "kb": "kb-thyroid-drugs-summary-892e4b1d",
@@ -324,6 +389,16 @@
     "primary": "kb",
     "questions": 4
   },
+  "tbl_endo_pth_hyper_vs_hypo": {
+    "kb": "kb-thyroid-parathyroid-parathyroid-disorders-f31495c6",
+    "primary": "kb",
+    "questions": 20
+  },
+  "tbl_endo_thyroid_hyper_vs_hypo": {
+    "kb": "kb-thyroid-parathyroid-actions-431a7590",
+    "primary": "kb",
+    "questions": 36
+  },
   "tbl_endocrine_adrenal_cortex_layers": {
     "kb": "kb-adrenal-glands-structure-2f76babf",
     "primary": "kb",
@@ -344,10 +419,25 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_ent_hearing_tests": {
+    "kb": "kb-special-senses-hearing-loss-f8915d73",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_env_metal_poisoning": {
+    "kb": "kb-environmental-injury-heavy-metals-0d7f1dd1",
+    "primary": "kb",
+    "questions": 9
+  },
   "tbl_epidem_causal_models": {
     "kb": "kb-epidemiology-causation-models-ca4d85bb",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_epidem_prevention_levels": {
+    "kb": "kb-epidemiology-prevention-levels-fb558f16",
+    "primary": "kb",
+    "questions": 26
   },
   "tbl_epidem_screening_indices": {
     "kb": "kb-epidemiology-screening-indices-7e17ad0a",
@@ -358,6 +448,11 @@
     "kb": "kb-bandaging-techniques-c63f2a18",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_fluid_iv_tonicity": {
+    "kb": "kb-iv-therapy-tonicity-1568dd47",
+    "primary": "kb",
+    "questions": 13
   },
   "tbl_fluid_local_complications": {
     "kb": "kb-iv-therapy-complications-5c73e257",
@@ -399,6 +494,11 @@
     "primary": "kb",
     "questions": 7
   },
+  "tbl_GI_IBDComparison": {
+    "kb": "kb-lower-gi-disorders-ibd-d39c135c",
+    "primary": "kb",
+    "questions": 7
+  },
   "tbl_GI_JaundiceComparison": {
     "kb": "kb-biliary-pancreatic-obstructive-jaundice-405d153c",
     "primary": "kb",
@@ -418,6 +518,11 @@
     "kb": "kb-gi-anatomy-physiology-saliva-440cef5e",
     "primary": "kb",
     "questions": 5
+  },
+  "tbl_glaucoma_drugs": {
+    "kb": "kb-cholinergic-drugs-glaucoma-drugs-00b557a0",
+    "primary": "kb",
+    "questions": 9
   },
   "tbl_gp_cocci_rf_vs_psgn": {
     "kb": "kb-streptococci-streptococcus-pyogenes-6148c024",
@@ -449,6 +554,11 @@
     "primary": "kb",
     "questions": 3
   },
+  "tbl_imm_immunoglobulin_comparison": {
+    "kb": "kb-immunoglobulins-hla-isotypes-dfb61839",
+    "primary": "kb",
+    "questions": 19
+  },
   "tbl_imm_mhc_class_comparison": {
     "kb": "kb-t-lymphocytes-mhc-comparison-f5685f04",
     "primary": "kb",
@@ -464,10 +574,20 @@
     "primary": "kb",
     "questions": 12
   },
+  "tbl_immunology_hypersensitivity_types": {
+    "kb": "kb-hypersensitivity-reactions-gell-coombs-1d6d5672",
+    "primary": "kb",
+    "questions": 30
+  },
   "tbl_inf_dengue_summary": {
     "kb": "kb-vector-borne-zoonotic-dengue-exam-comparison",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_inf_transmission_isolation": {
+    "kb": "kb-infection-control-transmission-based-precautions-6f384d7d",
+    "primary": "kb",
+    "questions": 18
   },
   "tbl_labor_fetal_head_diameters": {
     "kb": "kb-labor-process-fetal-position-terms-fa2fd1bd",
@@ -504,6 +624,16 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_med_pediatric_dose_rules": {
+    "kb": "kb-medication-administration-principles-dose-factors-694dede0",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_mg_vs_cholinergic_crisis": {
+    "kb": "kb-cholinergic-drugs-myasthenia-gravis-9de0f5e9",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_micro_neisseria_comparison": {
     "kb": "kb-gram-negative-bacteria-neisseria-comparison",
     "primary": "kb",
@@ -518,6 +648,11 @@
     "kb": "kb-atypical-bacteria-overview-5a371308",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_micro_syphilis_stages": {
+    "kb": "kb-sexually-transmitted-infections-syphilis-stages-d360c630",
+    "primary": "kb",
+    "questions": 7
   },
   "tbl_micro_vibrio_comparison": {
     "kb": "kb-gram-negative-bacteria-vibrio-comparison",
@@ -543,6 +678,16 @@
     "kb": "kb-gram-positive-bacteria-mycobacterium-leprae-8a4daa45",
     "primary": "kb",
     "questions": 2
+  },
+  "tbl_myco_tb_ltbi_vs_active": {
+    "kb": "kb-tuberculosis-latent-vs-active",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_mycology_antifungal_drugs": {
+    "kb": "kb-antifungals-mechanisms-bf340a36",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_mycology_opportunistic_fungi": {
     "kb": "kb-fungi-opportunistic-comparison",
@@ -603,6 +748,11 @@
     "kb": "kb-obstetric-nursing-foundations-care-models-comparison",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_obs_head_trauma_comparison": {
+    "kb": "kb-newborn-assessment-head-f38a05bb",
+    "primary": "kb",
+    "questions": 6
   },
   "tbl_obs_pregnancy_signs": {
     "kb": "kb-prenatal-assessment-signs-fa263f4d",
@@ -784,6 +934,16 @@
     "primary": "kb",
     "questions": 12
   },
+  "tbl_PC15_food_poisoning": {
+    "kb": "kb-infectious-diarrhea-pathogens-ea7422fe",
+    "primary": "kb",
+    "questions": 18
+  },
+  "tbl_ped_breastmilk_vs_formula": {
+    "kb": "kb-breastfeeding-human-milk-cow-milk",
+    "primary": "kb",
+    "questions": 7
+  },
   "tbl_ped_hypospadias_postop_care": {
     "kb": "kb-pediatric-genitourinary-hypospadias-postop-care",
     "primary": "kb",
@@ -808,6 +968,11 @@
     "kb": "kb-adhd-neurodevelopmental-comparison",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_ped_resp_anatomy_diff": {
+    "kb": "kb-respiratory-anatomy-infant-f2e260d6",
+    "primary": "kb",
+    "questions": 7
   },
   "tbl_ped_stages_of_play": {
     "kb": "kb-child-growth-development-play-07589629",
@@ -928,6 +1093,11 @@
     "kb": "kb-antineoplastics-classes-0c6764de",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_pharm_firstline_anti_tb_drugs": {
+    "kb": "kb-antituberculars-first-line-5f47819a",
+    "primary": "kb",
+    "questions": 9
   },
   "tbl_pharm_immunosuppressants_mechanism": {
     "kb": "kb-immunosuppressants-classes-3c3554ca",
@@ -1084,10 +1254,20 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_renal_nephrotic_vs_nephritic": {
+    "kb": "kb-glomerular-diseases-comparison-348dd04a",
+    "primary": "kb",
+    "questions": 24
+  },
   "tbl_renal_tubule_segments": {
     "kb": "kb-kidney-urinary-physiology-tubular-function-737264f7",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_renal_urinary_calculi": {
+    "kb": "kb-urologic-disorders-stone-types-4ee702ee",
+    "primary": "kb",
+    "questions": 9
   },
   "tbl_repro_breast_cancer_hormone_therapy": {
     "kb": "kb-antineoplastics-hormonal-64d9564e",
@@ -1159,10 +1339,20 @@
     "primary": "kb",
     "questions": 11
   },
+  "tbl_tumor_markers": {
+    "kb": "kb-tumor-markers-common-markers-176f3cdd",
+    "primary": "kb",
+    "questions": 10
+  },
   "tbl_virology_enveloped_vs_naked": {
     "kb": "kb-microbial-pathogenesis-virus-structure-ef05b549",
     "primary": "kb",
     "questions": 4
+  },
+  "tbl_virology_hepatitis_comparison": {
+    "kb": "kb-viral-hepatitis-comparison-f04db569",
+    "primary": "kb",
+    "questions": 15
   },
   "tbl_virology_oncogenic_viruses": {
     "kb": "kb-neoplasia-biological-bf081d76",
@@ -1194,10 +1384,20 @@
     "primary": "kb",
     "questions": 4
   },
+  "tbl_vitals_heat_loss_mechanisms": {
+    "kb": "kb-body-temperature-heat-loss-96cbdc5b",
+    "primary": "kb",
+    "questions": 11
+  },
   "tbl_生解_心臟瓣膜聽診區": {
     "kb": "kb-cardiac-output-heart-sounds-21fcea2e",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_生解_胎兒循環演變": {
+    "kb": "kb-blood-vessels-fetal-circulation-a4443a8d",
+    "primary": "kb",
+    "questions": 12
   },
   "tbl_生解Ch01_epithelial_tissue": {
     "kb": "kb-cell-structure-function-epithelium-1645c7f0",

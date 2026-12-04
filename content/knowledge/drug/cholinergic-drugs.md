@@ -202,7 +202,7 @@ references:
 |---|---|---|
 | 擬膽鹼藥（**縮瞳劑**） | **Pilocarpine**、carbachol | 睫狀肌收縮、小樑網打開 → **房水排出增加** |
 | 抗膽鹼酯酶藥 | Physostigmine、echothiophate | 同上（間接） |
-| **β 阻斷劑** | **Timolol** | **減少房水生成**；**不是縮瞳劑**；氣喘禁用、注意心搏過緩（見 [[beta-blockers]]） |
+| **β 阻斷劑** | **Timolol** | **減少房水生成**；**不是縮瞳劑**；氣喘禁用、注意心搏過緩（見 [[beta-blockers]]）；點藥後輕壓淚囊，減少全身吸收 |
 | **碳酸酐酶抑制劑** | **Acetazolamide(Diamox)**、dorzolamide | **減少房水生成** |
 | α2 致效劑 | Brimonidine | 減少房水生成、增加排出 |
 | 前列腺素類似物 | Latanoprost | 增加葡萄膜鞏膜途徑的**排出**（不是抑制生成） |
