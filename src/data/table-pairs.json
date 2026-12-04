@@ -174,6 +174,106 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_psy_anxiety_levels": {
+    "kb": "kb-anxiety-disorders-peplau-levels-6b0de59a",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_psy_asd_vs_ptsd": {
+    "kb": "kb-trauma-stress-disorders-asd-adjustment-bb09a430",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_psy_bipolar_mania_vs_depression": {
+    "kb": "kb-bipolar-disorder-mania-depression-nursing",
+    "primary": "kb",
+    "questions": 23
+  },
+  "tbl_psy_caplan_crisis_stages": {
+    "kb": "kb-depressive-disorder-caplan-4f1fe3c1",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_psy_compulsory_treatment": {
+    "kb": "kb-schizophrenia-compulsory-treatment-39ff17be",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_psy_defense_mechanisms": {
+    "kb": "kb-psychodynamic-theories-mechanism-table-75c40dcb",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_psy_delirium_dementia_pseudodementia": {
+    "kb": "kb-delirium-differential-7953cf35",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_psy_dopamine_pathways": {
+    "kb": "kb-neurotransmitters-psychiatry-dopamine-pathways-a51106da",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_psy_durkheim_suicide_types": {
+    "kb": "kb-depressive-disorder-durkheim-19812cd2",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_psy_ect_overview": {
+    "kb": "kb-depressive-disorder-ect-overview",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_psy_etiology_3factors": {
+    "kb": "kb-schizophrenia-stress-vulnerability-a9ffd129",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_psy_history_revolutions": {
+    "kb": "kb-psychiatric-nursing-foundations-revolutions-1549467f",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_psy_operant_conditioning_techniques": {
+    "kb": "kb-individual-cognitive-behavioral-therapy-reinforcement-945718f2",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_psy_pos_vs_neg_symptoms": {
+    "kb": "kb-schizophrenia-symptom-domains-9c583858",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_psy_primary_vs_secondary_gain": {
+    "kb": "kb-somatic-dissociative-disorders-gain-comparison",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_psy_restraint_isolation": {
+    "kb": "kb-schizophrenia-restraint-isolation-rules",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_psy_thought_disorders_diff": {
+    "kb": "kb-schizophrenia-spectrum-dca06ecf",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_psy_transactional_analysis_communication": {
+    "kb": "kb-observation-communication-berne-transactions",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_psy_transference_vs_countertransference": {
+    "kb": "kb-psychodynamic-theories-transference-comparison",
+    "primary": "kb",
+    "questions": 10
+  },
+  "tbl_psy_yalom_curative_factors": {
+    "kb": "kb-group-family-therapy-curative-factors-24b9836c",
+    "primary": "kb",
+    "questions": 9
+  },
   "tbl_virology_enveloped_vs_naked": {
     "kb": "kb-microbial-pathogenesis-virus-structure-ef05b549",
     "primary": "kb",
