@@ -739,10 +739,140 @@
     "primary": "kb",
     "questions": 12
   },
+  "tbl_ped_hypospadias_postop_care": {
+    "kb": "kb-pediatric-genitourinary-hypospadias-postop-care",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_ped_newborn_metabolic_disorders": {
+    "kb": "kb-pediatric-endocrine-inborn-errors-385789a2",
+    "primary": "kb",
+    "questions": 9
+  },
+  "tbl_ped_pefr_zones": {
+    "kb": "kb-asthma-pef-zones",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_ped_piaget_cognitive_disease_death": {
+    "kb": "kb-child-growth-development-illness-concepts-77bf9b12",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_ped_psych_neurodevelopmental_disorders": {
+    "kb": "kb-adhd-neurodevelopmental-comparison",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_ped_stages_of_play": {
+    "kb": "kb-child-growth-development-play-07589629",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_ped_temperament_dimensions": {
+    "kb": "kb-child-growth-development-temperament-20ca00c2",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_ped_tonsillectomy_postop": {
+    "kb": "kb-pediatric-respiratory-infections-tonsillectomy-postop",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_ped_upper_airway_infection": {
+    "kb": "kb-pediatric-respiratory-infections-croup-epiglottitis-bronchiolitis-5f58551a",
+    "primary": "kb",
+    "questions": 7
+  },
   "tbl_pediatric_gastroenteritis_viruses": {
     "kb": "kb-rna-viruses-gastroenteritis-comparison",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_peds_abd_tumors": {
+    "kb": "kb-pediatric-cancers-abdominal-tumors-comparison",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_peds_cleft_lip_vs_palate_care": {
+    "kb": "kb-pediatric-gi-cleft-12c6783f",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_peds_ddh_assessment": {
+    "kb": "kb-pediatric-musculoskeletal-ddh-assessment-1e020729",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_peds_death_concept_by_age": {
+    "kb": "kb-end-of-life-care-death-concept-505feb6c",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_peds_developmental_hospital_stress": {
+    "kb": "kb-hospitalized-child-age-responses-edfc4a2b",
+    "primary": "kb",
+    "questions": 9
+  },
+  "tbl_peds_gi_dehydration_grading": {
+    "kb": "kb-fluid-electrolytes-pediatric-dehydration-8bcaa291",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_peds_intro_fcc_concepts": {
+    "kb": "kb-pediatric-nursing-foundations-family-centered-3b4cf05e",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_peds_kawasaki_vs_rheumatic": {
+    "kb": "kb-kawasaki-disease-comparison-b01ee2a3",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_peds_major_gi_surgical_disorders": {
+    "kb": "kb-pediatric-gi-surgical-disorders-comparison",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_peds_microcytic_anemia": {
+    "kb": "kb-single-gene-disorders-thalassemia-d9abce93",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_peds_neuro_cerebral_palsy_types": {
+    "kb": "kb-pediatric-neuro-cerebral-palsy-58727fe8",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_peds_neuro_csf_comparison": {
+    "kb": "kb-cns-infections-csf-8a55b26e",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_peds_oral_lesions_diff": {
+    "kb": "kb-childhood-infectious-diseases-oral-lesions-comparison",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_peds_pain_assessment_tools": {
+    "kb": "kb-pain-management-scales-03fa4033",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_peds_preterm_complications": {
+    "kb": "kb-preterm-infant-complications-comparison",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_peds_scoliosis_management": {
+    "kb": "kb-pediatric-musculoskeletal-scoliosis-9bc40871",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_peds_separation_anxiety": {
+    "kb": "kb-hospitalized-child-separation-anxiety-92088416",
+    "primary": "kb",
+    "questions": 5
   },
   "tbl_pharm_chemo_extravasation": {
     "kb": "kb-antineoplastics-extravasation-management-9ad40285",
