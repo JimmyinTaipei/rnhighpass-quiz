@@ -20,6 +20,9 @@ export async function HomePlanCard() {
     getAnswerData(),
   ]);
 
+  // 0018 還沒套用（user_plans 不存在）時整張卡不顯示，避免引導到存不了的表單
+  if (activeResult.unavailable) return null;
+
   if (!activeResult.plan) {
     return <HomePlanCardEmpty />;
   }
