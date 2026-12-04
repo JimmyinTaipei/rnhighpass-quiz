@@ -133,7 +133,7 @@ PY=/Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/database/.venv/bin/pyth
 
 ### P2　後台改題走「待套用修改」（約 1 天，發布後做也可以）
 
-1. 新 migration `0017_content_edits.sql`：
+1. 新 migration `0019_content_edits.sql`：
    ```sql
    create table content_edits (
      id bigserial primary key,
@@ -156,11 +156,11 @@ PY=/Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/database/.venv/bin/pyth
 
 1. `export_static_content.py` 加 `--from-source`：改用 `database/scripts/lib/parse_*.py` 直接從分章題本產生，不連資料庫
 2. 比對：`--from-source` 的輸出和 P1（從 Supabase）的輸出逐檔相同。不同的地方要逐條列出原因；只接受「Supabase 有未拉回的網頁修改」這一種差異，其他都要修到相同
-3. 新 migration `0018_slim_content.sql`：
+3. 新 migration `0020_slim_content.sql`：
    1. `questions` 只留 `id`、`exam_group_id`、`primary_chapter_id`、`topic_id`（和 `record_answers`、管理統計、外鍵要用的欄），刪掉題幹、選項、詳解等文字欄與全文搜尋索引
    2. 刪 `concepts`、`concept_questions`、`concept_nodes`、`knowledge_cards`、`card_bullets`、`question_tags`、`question_chapters`、`question_tables`、`images`、`textbook_refs`
    3. `tables_` 只留 `id`、`subject_id`（回報的外鍵要用）
-   4. 先寫一份 `0018_slim_content_down.sql`：重建欄位與表，跑一次 `sync_all.py` 就能完整回來
+   4. 先寫一份 `0020_slim_content_down.sql`：重建欄位與表，跑一次 `sync_all.py` 就能完整回來
    5. 檢查：0016 的函式、管理統計函式、view 在刪欄後都還能跑（交易內測試）
 4. `sync_all.py` 只同步瘦身後的欄與表；`export_static_content.py` 預設改成 `--from-source`
 5. 移除 `CONTENT_SOURCE`、`supabase-source.ts`（D4 的退路到這裡結束）
