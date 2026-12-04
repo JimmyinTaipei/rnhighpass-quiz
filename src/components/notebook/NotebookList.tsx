@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronRight, FileDown, ListChecks, RotateCcw, SquareCheck } from "lucide-react";
+import { ChevronRight, FileDown, ListChecks, RotateCcw } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { Badge, Button, Checkbox, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { questionCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 export interface NotebookItem {
   question: Question;
@@ -49,6 +52,7 @@ export function NotebookList({
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
 
   const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const setCode = source === "mistakes" ? "P1" : "P2";
 
   const toggleIn = (set: Set<string>, id: string) => {
     const next = new Set(set);
@@ -60,62 +64,60 @@ export function NotebookList({
   const selectedIds = [...selected].slice(0, MAX_SELECTED);
   const exportSelectedHref = `/print/questions?source=ids&ids=${encodeURIComponent(selectedIds.join(","))}`;
 
-  const btn =
-    "flex items-center gap-1.5 rounded-full bg-fill px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-fill-strong";
-
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-subj-deep">
-          {subjectName}・{total} 題{source === "mistakes" ? "錯題" : "收藏"}
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          <Link href={reviewHref} className={btn}>
-            <RotateCcw size={12} />
-            重做本科{source === "mistakes" ? "錯題" : "收藏"}
-          </Link>
-          <Link href={exportHref} className={btn} target="_blank">
-            <FileDown size={12} />
-            匯出本科 PDF
-          </Link>
-          <button
-            type="button"
-            onClick={() => {
-              setSelecting((v) => !v);
-              setSelected(new Set());
-            }}
-            aria-pressed={selecting}
-            className={`${btn} ${selecting ? "border-subj-accent text-subj-deep" : ""}`}
-          >
-            <ListChecks size={12} />
-            {selecting ? "取消選取" : "選取題目"}
-          </button>
-        </div>
-      </div>
+      <SectionTitle
+        className="mb-4 flex-wrap"
+        action={
+          <div className="flex flex-wrap gap-2">
+            <LinkButton href={reviewHref} variant="gray" icon={RotateCcw}>
+              重做本科{source === "mistakes" ? "錯題" : "收藏"}
+            </LinkButton>
+            <LinkButton href={exportHref} target="_blank" variant="gray" icon={FileDown}>
+              匯出本科 PDF
+            </LinkButton>
+            <Button
+              variant={selecting ? "soft" : "gray"}
+              icon={ListChecks}
+              aria-pressed={selecting}
+              onClick={() => {
+                setSelecting((v) => !v);
+                setSelected(new Set());
+              }}
+            >
+              {selecting ? "取消選取" : "選取題目"}
+            </Button>
+          </div>
+        }
+      >
+        <span className="text-title font-bold text-subj-deep">
+          {subjectName}・{questionCountText(setCode, total)}
+        </span>
+      </SectionTitle>
 
       {selecting && (
-        <div className="sticky top-0 z-10 mb-3 md:top-(--desk-bar) flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-sm">
-          <span className="text-subj-deep">
+        <div className="sticky top-0 z-10 mb-3 flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-ui md:top-(--desk-bar)">
+          <span className="text-subj-ink tabular-nums">
             已選 {selected.size} 題{selected.size > MAX_SELECTED && `（最多匯出 ${MAX_SELECTED} 題）`}
           </span>
-          <button
-            type="button"
+          <Button
+            variant="plain"
             onClick={() =>
               setSelected(new Set(groups.flatMap((g) => g.items.map((i) => i.question.id))))
             }
-            className="text-xs text-subj-deep underline"
           >
             全選
-          </button>
+          </Button>
           {selected.size > 0 && (
-            <Link
+            <LinkButton
               href={exportSelectedHref}
               target="_blank"
-              className="ml-auto flex items-center gap-1 rounded-btn bg-subj-deep px-3 py-1 text-xs font-semibold text-on-accent hover:opacity-90"
+              variant="subject"
+              icon={FileDown}
+              className="ml-auto"
             >
-              <FileDown size={12} />
               匯出選取的題目
-            </Link>
+            </LinkButton>
           )}
         </div>
       )}
@@ -125,26 +127,34 @@ export function NotebookList({
           <details
             key={g.chapterId ?? "none"}
             open={gi < 2}
-            className="group rounded-card bg-(--surface-inset)"
+            className="group rounded-card border border-line bg-inset"
           >
-            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold text-ink">
+            <summary
+              className={cn(
+                "flex min-h-(--tap) cursor-pointer list-none items-center gap-2 rounded-card px-4 py-3 text-ui font-semibold text-ink-strong [&::-webkit-details-marker]:hidden",
+                FOCUS,
+              )}
+            >
               <ChevronRight
                 size={16}
-                className="shrink-0 text-muted transition-transform group-open:rotate-90"
+                aria-hidden
+                className="shrink-0 text-ink-muted transition-transform duration-(--dur-fast) group-open:rotate-90"
               />
               <span className="min-w-0 flex-1">{g.label}</span>
-              <span className="text-xs font-normal text-muted">{g.items.length} 題</span>
+              <span className="text-meta font-normal text-ink-muted tabular-nums" title={questionCountText(setCode, g.items.length)}>
+                {g.items.length} 題
+              </span>
               {g.chapterId != null && (
                 <Link
                   href={`/chapters/${g.chapterId}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="text-xs font-normal text-subj-deep hover:underline"
+                  className={cn("rounded-chip text-meta font-normal text-subj-deep hover:underline", FOCUS)}
                 >
                   看章節
                 </Link>
               )}
             </summary>
-            <ul className="divide-y divide-card-border border-t border-card-border">
+            <ul className="divide-y divide-line border-t border-line">
               {g.items.map(({ question, wrongCount, date }) => {
                 const isOpen = expanded.has(question.id);
                 const isSelected = selected.has(question.id);
@@ -152,37 +162,33 @@ export function NotebookList({
                   <li key={question.id} className="px-2 py-1">
                     <div className="flex items-start gap-2">
                       {selecting && (
-                        <button
-                          type="button"
-                          onClick={() => setSelected((s) => toggleIn(s, question.id))}
-                          aria-pressed={isSelected}
-                          aria-label="選取這一題"
-                          className={`mt-2 shrink-0 ${isSelected ? "text-subj-accent" : "text-muted"}`}
-                        >
-                          <SquareCheck size={18} />
-                        </button>
+                        <Checkbox
+                          label={<span className="sr-only">選取這一題</span>}
+                          checked={isSelected}
+                          onChange={() => setSelected((s) => toggleIn(s, question.id))}
+                          className="shrink-0 px-1"
+                        />
                       )}
                       <button
                         type="button"
                         onClick={() => setExpanded((s) => toggleIn(s, question.id))}
                         aria-expanded={isOpen}
-                        className="flex min-w-0 flex-1 items-center gap-2 rounded-btn px-2 py-2 text-left text-sm transition-colors hover:bg-surface-hover"
+                        className={cn(
+                          "flex min-h-(--tap) min-w-0 flex-1 items-center gap-2 rounded-btn px-2 py-2 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
+                          FOCUS,
+                        )}
                       >
-                        <span className="shrink-0 font-mono text-xs text-muted">
+                        <span className="shrink-0 font-mono text-meta text-ink-muted">
                           {question.source_text}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-strong">{question.stem}</span>
+                        <span className="min-w-0 flex-1 truncate text-ink-strong">{question.stem}</span>
                         {wrongCount > 0 && (
-                          <span
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${
-                              wrongCount >= 2 ? "bg-incorrect-bg text-incorrect-text" : "bg-card text-muted"
-                            }`}
-                          >
+                          <Badge tone={wrongCount >= 2 ? "incorrect" : "outline"} className="shrink-0 tabular-nums">
                             錯 {wrongCount} 次
-                          </span>
+                          </Badge>
                         )}
                         {date && (
-                          <span className="hidden shrink-0 text-xs text-muted sm:inline">
+                          <span className="hidden shrink-0 text-meta text-ink-muted tabular-nums sm:inline">
                             {new Date(date).toLocaleDateString("zh-TW", { month: "numeric", day: "numeric" })}
                           </span>
                         )}

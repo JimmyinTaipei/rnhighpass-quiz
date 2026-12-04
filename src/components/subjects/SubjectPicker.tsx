@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { FOCUS } from "@/components/ui/primitives";
 import { groupSubjects } from "@/lib/subject-groups";
 import { UNCATEGORIZED } from "@/lib/notebook";
 import type { Subject } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface SubjectPickerProps {
   subjects: Subject[];
@@ -31,16 +33,18 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
         scroll={false}
         data-group={group}
         aria-current={active ? "page" : undefined}
-        className={`flex items-center gap-1.5 rounded-btn border px-2.5 py-1.5 text-sm transition-colors ${
+        className={cn(
+          "flex items-center gap-1.5 rounded-btn border px-2.5 py-1.5 text-ui transition-colors duration-(--dur-fast)",
+          FOCUS,
           active
             ? "border-subj-accent bg-subj-light font-bold text-subj-ink"
             : count === 0
-              ? "border-card-border bg-card text-muted opacity-60 hover:opacity-100"
-              : "border-card-border bg-card text-ink hover:bg-surface-hover"
-        }`}
+              ? "border-line bg-card text-ink-muted opacity-60 hover:opacity-100"
+              : "border-line bg-card text-ink hover:bg-hover",
+        )}
       >
         <span>{name}</span>
-        <span className={`text-xs ${active ? "text-subj-deep" : "text-muted"}`}>
+        <span className={cn("text-meta tabular-nums", active ? "text-subj-ink" : "text-ink-muted")}>
           {count}
           {unit}
         </span>
@@ -52,13 +56,13 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
     <nav aria-label="選擇科目" className="flex flex-col gap-2">
       {groups.map((g) => (
         <div key={g.id} className="flex flex-wrap items-center gap-1.5">
-          <span className="w-16 shrink-0 text-xs text-muted">{g.label}</span>
+          <span className="w-18 shrink-0 text-meta text-ink-muted">{g.label}</span>
           {g.subjects.map((s) => chip(s.id, s.name, g.id))}
         </div>
       ))}
       {uncategorized > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="w-16 shrink-0 text-xs text-muted">其他</span>
+          <span className="w-18 shrink-0 text-meta text-ink-muted">其他</span>
           {chip(UNCATEGORIZED, "未分類")}
         </div>
       )}

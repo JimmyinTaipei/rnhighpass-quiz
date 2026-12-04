@@ -31,17 +31,17 @@ export default async function PrintSubjectTablesPage(props: PageProps<"/print/ta
       <style>{`@page { size: A4 landscape; margin: 12mm; }`}</style>
       <PrintToolbar title={`匯出 PDF・${name}比較表 ${total} 張`} />
       <div className="mx-auto max-w-6xl px-4 py-6 print:max-w-none print:p-0">
-        <h1 className="mb-4 text-xl font-bold text-deep">{name}・比較表</h1>
+        <h1 className="mb-4 text-title font-bold text-blue-deep">{name}・比較表</h1>
         {sections.map((s) => (
           <section key={s.chapterId ?? "none"} className="mb-6">
-            <h2 className="mb-2 border-b border-card-border pb-1 font-bold text-deep">{s.label}</h2>
+            <h2 className="mb-2 border-b border-line pb-1 text-ui font-bold text-blue-deep">{s.label}</h2>
             <div className="space-y-5">
               {s.primary.map((ref) => {
                 const t = tableById.get(ref.id);
                 if (!t) return null;
                 return (
                   <div key={t.id} className="break-inside-avoid">
-                    <h3 className="mb-1.5 text-sm font-bold text-deep">{t.title}</h3>
+                    <h3 className="mb-1.5 text-sm font-bold text-blue-deep">{t.title}</h3>
                     <ComparisonTableView table={t} showReason={false} />
                   </div>
                 );

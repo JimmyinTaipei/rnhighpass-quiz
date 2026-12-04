@@ -1,27 +1,50 @@
 "use client";
 
 import Link from "next/link";
+import { Table2 } from "lucide-react";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
+import { EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
 import type { KnowledgeTableRef } from "@/lib/knowledge/tables";
+import { cn } from "@/lib/utils";
 
 export function TableFavoriteList({ items }: {
   items: { id: string; table: KnowledgeTableRef | null }[];
 }) {
   const favorites = useFavorites();
   const visible = items.filter((item) => favorites?.loggedIn !== true || favorites.isFavorite(item.id, "table") || favorites.isPending(item.id, "table"));
-  if (!visible.length) return <p className="text-muted">還沒有收藏的表格。</p>;
+  if (!visible.length) {
+    return (
+      <EmptyState
+        icon={Table2}
+        title="還沒有收藏的表格"
+        action={
+          <LinkButton href="/tables" variant="primary">
+            去看比較表
+          </LinkButton>
+        }
+      >
+        在知識頁表格旁按星號，就能收進這裡方便複習
+      </EmptyState>
+    );
+  }
   return (
-    <ul className="divide-y divide-card-border">
+    <ul className="divide-y divide-line">
       {visible.map(({ id, table }) => (
         <li key={id} className="flex items-center gap-3 py-3">
           <div className="min-w-0 flex-1">
             {table ? (
               <>
-                <Link href={`/tables/knowledge/${id}`} className="block text-sm font-medium text-deep hover:underline">{table.title}</Link>
-                <Link href={`/learn/${table.articleSlug}${table.sectionId ? `#${table.sectionId}` : ""}`} className="mt-1 block text-xs text-muted hover:underline">來源：{table.articleTitle}</Link>
+                <Link href={`/tables/knowledge/${id}`} className={cn("block rounded-chip text-ui font-medium text-blue-deep hover:underline", FOCUS)}>
+                  {table.title}
+                </Link>
+                <Link href={`/learn/${table.articleSlug}${table.sectionId ? `#${table.sectionId}` : ""}`} className={cn("mt-1 block rounded-chip text-meta text-ink-muted hover:underline", FOCUS)}>
+                  來源：{table.articleTitle}
+                </Link>
               </>
-            ) : <p className="text-sm text-muted">此表格已移除，可取消收藏</p>}
+            ) : (
+              <p className="text-ui text-ink-muted">此表格已移除，可取消收藏</p>
+            )}
           </div>
           <FavoriteButton questionId={id} kind="table" label="這張表格" className="kb-table-favorite" />
         </li>

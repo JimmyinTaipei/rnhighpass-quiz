@@ -25,10 +25,10 @@
 | 3 | 科目、章節、考點地圖、側欄樹 | 規格 A 那一輪已大部分改完；`ChapterMap`、`TopicSection` 還有舊字級 | Opus（併在第 2 項 commit 後順手收） | 第 1 批同時 |
 | 4 | 題卡、刷題設定、作答、結果 | 作答頁與刷題頁 2026-12-03 已仿後醫；**作答頁工具列、下方按鈕、結果頁還在討論** | Opus（作答流程改什麼要先問使用者） | 使用者決定後 |
 | 5 | 知識庫列表、系統頁、類型頁 | ✅ Neon 做完、Opus 審過（五之三）、使用者確認（2026-12-04 commit） | **Neon** | 第 2 批 |
-| 6a | 比較表清單、表格頁、表格彈窗 | 第 3 批已交 Neon（五之四） | **Neon** | 第 3 批 |
+| 6a | 比較表清單、表格頁、表格彈窗 | ✅ Neon 做完、Opus 審過（五之五），兩處修正併第 4 批 | **Neon** | 第 3 批 |
 | 6b | 知識頁、知識面板、延伸學習、`.kb-*` | 未做 | Opus（核心閱讀頁；`LabeledFigure` 標籤位置不能動） | 第 3 批同時 |
 | 7 | 搜尋 | ✅ 搜尋整合已用新元件重寫（6bb00ef） | — | — |
-| 8 | 我的題本、收藏、列印頁 | 未做 | **Neon**（列印頁要附 PDF 預覽截圖） | 第 4 批 |
+| 8 | 我的題本、收藏、列印頁 | ✅ Neon 做完、Opus 審過（五之七） | **Neon**（列印頁要附 PDF 預覽截圖） | 第 4 批 |
 | — | 管理者頁（`/admin`、編輯表單） | 只有管理者看得到 | 不做，發布後再說 | — |
 
 估計工作量：Neon 四批各約半天到一天；Opus 審核每批約 30 分鐘
@@ -207,6 +207,67 @@ Neon 回報第 4 點的決定：
 - 鍵盤：清單、表格彈窗（Esc 關閉、焦點回到觸發處）
 - 照 docs/specs/b2-plan.md 第三節第 10 點格式寫中文回報，做完停下，不要 commit
 ```
+
+## 五之五、第 3 批審核紀錄（2026-12-04，Opus）
+
+結果：**通過，附兩個小修正（併進第 4 批第 0 部分）**。11 檔都在範圍內；`TableModalLink` 只換 token 並補 Esc 不冒泡、焦點回到觸發鈕，載入邏輯不動；表格本體欄寬與手機橫捲不變（原本就沒有凍結第一欄，prompt 寫錯）；`check:ui` 預設字級 258→227、任意字級 15→13
+
+| # | 問題 | 決定 |
+|---|---|---|
+| 1 | 表格彈窗沒改用 Dialog（太窄） | 同意保留寬版浮層；之後若要收斂再給 `Dialog` 加 `size="wide"`（Opus 做） |
+| 2 | 表格本體 2 處 `text-sm` | 保留 |
+| 3 | 比較表單頁、知識表格頁大標變中性深色 | **改回**：比較表單頁用考科色（同章節頁、科目總覽），知識表格頁用知識庫藍（同知識頁標題） |
+| 3 | 清單頁「匯出本科比較表 PDF」手機版跑到說明上方 | **改回**說明下方（不要放 PageHeader actions，放在說明之後） |
+| 4 | TableBackLink、SubjectPicker | 併進第 4 批 |
+
+## 五之六、第 4 批 prompt：第 3 批修正＋B2 第 8 組（給 Antigravity Neon）
+
+```text
+你在 rnhighpass-quiz。前三批（B2 第 2、5、6a 組）已審過；第 6a 組還在工作區沒 commit，這次第 0 部分要在那幾個檔上小修。
+這次做兩件事：第 0 部分修第 3 批的兩處，第 1 部分是「UI system B2 第 8 組」：我的題本、收藏、列印頁。只換皮，不換骨。
+
+## 開工前必讀
+同前幾批：AGENTS.md、docs/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）與五之一、五之三、五之五（前幾批的決定）、docs/specs/question-sources.md 第〇節
+
+## 第 0 部分：第 3 批修正
+1. src/app/(site)/tables/[tableId]/page.tsx：PageHeader 的 title 包一層 <span className="text-subj-deep">（照 src/components/subjects/ChapterGrid.tsx 的寫法），大標恢復考科色
+2. src/app/(site)/tables/knowledge/[tableId]/page.tsx：大標恢復知識庫藍（用與知識頁標題相同的 token，先看 src/components/learn/ArticleView.tsx 的 h1 用哪個色，照用）
+3. src/app/(site)/tables/page.tsx：「匯出本科比較表 PDF」移出 PageHeader 的 actions，放在說明文字之後（手機與電腦都在說明下方），仍用 LinkButton variant="gray"
+4. 這三處各補一張 390 與 1440 的改後截圖到 .review/b2-g6a/，檔名加「-修」
+
+## 第 1 部分：範圍（只改這些檔）
+- src/app/(site)/mistakes/page.tsx（我的題本，含錯題、收藏、知識頁、表格各分頁）
+- src/components/notebook/NotebookList.tsx、KnowledgeFavoriteList.tsx、TableFavoriteList.tsx
+- src/app/(print)/print/questions/page.tsx、print/tables/page.tsx、print/tables/[tableId]/page.tsx、src/components/print/PrintQuestion.tsx、PrintToolbar.tsx
+- src/components/search/TableBackLink.tsx、src/components/subjects/SubjectPicker.tsx
+不要改：src/components/notes/NoteCard.tsx（考點筆記網頁之後要下架，見 C1）、作答頁與刷題相關（src/components/quiz/、/quiz 底下的頁面，作答流程要使用者先決定）、src/components/ui/、globals.css 的 @media print 規則、上一批以前已改過的檔案（第 0 部分除外）
+
+## 要做的事
+1. 替換原則同前幾批：按鈕 → Button／LinkButton；分頁 → Tabs（若是連結切換就用帶 href 的寫法，不要改成 client）；清單 → ListCard／ListRow（放不下就保留結構只換 token）；標題列 → PageHeader；區塊標題 → SectionTitle；空狀態 → EmptyState（要給下一步按鈕）；提示 → Notice；小標籤 → Badge；勾選 → Checkbox；字級、色盤、色碼、圓角、shadow → token
+2. 題數：錯題、收藏、待複習用 questionCountText("P1"/"P2"/"P3", n)；「今天該複習 N 題」維持原字串；其他對不到集合的維持原樣並列出
+3. 列印頁（print/）是給瀏覽器列印成 PDF 用的：
+   1. 只換畫面上的工具列（PrintToolbar）與頁首的 token；題目本體（PrintQuestion）只換色碼與字級 token，**列印時的字級、行距、分頁、欄寬不能變**
+   2. 不要拿掉任何 print: 前綴的 class
+   3. 驗收要附 Chrome「列印預覽」或 CDP Page.printToPDF 產出的 PDF 前兩頁截圖，改前改後各一（/print/questions?ids=任選 5 題、/print/tables/tbl_immune_sle_vs_ra）
+4. 我的題本要登入才看得到內容：未登入狀態截圖即可，登入後的畫面在回報裡列出「哪些元件換了、預期長什麼樣」，由使用者登入確認
+5. 備忘錄 21（收藏庫整理）不在這批，不要改分頁結構或排序
+
+## 驗收
+- pnpm check:ui 每一項不高於現在（列前後數字）；pnpm lint 只允許 ViewerProvider.tsx 既有錯誤；pnpm build 通過
+- 截圖存 .review/b2-g8/：/mistakes（未登入）、/print/questions、/print/tables、/print/tables/tbl_immune_sle_vs_ra、搜尋結果點進表格頁的「返回搜尋結果」、出現 SubjectPicker 的頁面，各 390 與 1440、改前與改後；加上第 3 點的 PDF 截圖
+- 鍵盤：我的題本分頁、列印工具列
+- 照 docs/specs/b2-plan.md 第三節第 10 點格式寫中文回報，做完停下，不要 commit
+```
+
+## 五之七、第 4 批審核紀錄（2026-12-04，Opus）
+
+結果：**通過**。第 0 部分三處修正確認（考科色大標、知識庫藍大標、手機版匯出鈕回到說明下方）；第 8 組 11 檔都在範圍內，我的題本的分頁、科目篩選、空狀態文字、WeakArticles 都保留；列印 PDF 前後逐頁比對：有墨的列數相同、版面重疊 96–99.9%，差異只在顏色與頁首 1–2px，分頁不變；`check:ui` 預設字級 227→189
+
+| # | 問題 | 決定 |
+|---|---|---|
+| 1 | 列印本體保留 text-sm／text-xs 共 10 處 | 保留（列印字級不能動）；之後可在 check-ui 排除 (print) |
+| 2 | 對不到集合的題數 | 維持原樣 |
+| 3 | PrintToolbar 的 Chip 由 replace 變 push | 接受（列印頁在新分頁開） |
 
 ## 六、之後各批的重點（交出前 Opus 再補成完整 prompt）
 

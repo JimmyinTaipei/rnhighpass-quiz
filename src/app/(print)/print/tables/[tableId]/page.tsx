@@ -16,9 +16,9 @@ export default async function PrintTablePage(props: PageProps<"/print/tables/[ta
       <style>{`@page { size: A4 landscape; margin: 12mm; }`}</style>
       <PrintToolbar title={`匯出 PDF・${table.title}`} />
       <div className="mx-auto max-w-6xl px-4 py-6 print:max-w-none print:p-0">
-        <h1 className="mb-3 text-xl font-bold text-deep">{table.title}</h1>
+        <h1 className="mb-3 text-title font-bold text-blue-deep">{table.title}</h1>
         <ComparisonTableView table={table} />
-        <p className="mt-3 text-xs text-muted">多保命 護理國考題庫</p>
+        <p className="mt-3 text-xs text-ink-muted">多保命 護理國考題庫</p>
       </div>
     </>
   );

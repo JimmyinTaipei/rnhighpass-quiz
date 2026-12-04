@@ -20,10 +20,10 @@ export function answerLabel(q: Question): string {
 
 export function PrintExplanation({ question }: { question: Question }) {
   return (
-    <div className="mt-2 space-y-1 border-l-2 border-card-border pl-3 text-xs leading-relaxed">
+    <div className="mt-2 space-y-1 border-l-2 border-line pl-3 text-xs leading-relaxed">
       {explanationParts(question).map((p) => (
         <p key={p.label} className="whitespace-pre-wrap">
-          <strong className="text-deep">{p.label}：</strong>
+          <strong className="text-blue-deep">{p.label}：</strong>
           {p.text}
         </p>
       ))}
@@ -44,18 +44,18 @@ export function PrintQuestion({
   const options = [question.option_a, question.option_b, question.option_c, question.option_d];
   const accepted = parseAcceptedAnswers(question.answer);
   return (
-    <article className="break-inside-avoid border-b border-card-border py-3 text-sm">
+    <article className="break-inside-avoid border-b border-line py-3 text-sm">
       <div className="mb-1 flex items-baseline gap-2">
-        <span className="font-bold text-deep">{no}.</span>
-        <span className="text-xs text-muted">{question.source_text}</span>
+        <span className="font-bold text-blue-deep tabular-nums">{no}.</span>
+        <span className="text-xs text-ink-muted">{question.source_text}</span>
       </div>
-      <p className="mb-2 whitespace-pre-wrap leading-relaxed text-strong">{question.stem}</p>
+      <p className="mb-2 whitespace-pre-wrap leading-relaxed text-ink-strong">{question.stem}</p>
       <ol className="space-y-0.5 pl-1">
         {OPTION_KEYS.map((key, i) =>
           options[i] ? (
             <li
               key={key}
-              className={showAnswer && accepted.includes(key) ? "font-bold text-correct-text" : "text-strong"}
+              className={showAnswer && accepted.includes(key) ? "font-bold text-correct-ink" : "text-ink-strong"}
             >
               ({key}) {options[i]}
             </li>
@@ -64,7 +64,7 @@ export function PrintQuestion({
       </ol>
       {showAnswer && (
         <>
-          <p className="mt-2 text-xs font-bold text-deep">答案：{answerLabel(question)}</p>
+          <p className="mt-2 text-xs font-bold text-blue-deep">答案：{answerLabel(question)}</p>
           <PrintExplanation question={question} />
         </>
       )}

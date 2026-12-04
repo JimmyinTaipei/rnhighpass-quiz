@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Flag } from "lucide-react";
+import { BookOpen, CheckCircle2, Flag, Star } from "lucide-react";
 import { getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
@@ -18,10 +18,13 @@ import {
 } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { subjectGroup } from "@/lib/subject-groups";
-import { Panel } from "@/components/ui/Panel";
+import { Tabs } from "@/components/ui/controls";
+import { PageHeader } from "@/components/ui/page";
+import { Card, EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { NotebookList, type NotebookItem } from "@/components/notebook/NotebookList";
 import { KnowledgeFavoriteList, type KnowledgeFavoriteGroup } from "@/components/notebook/KnowledgeFavoriteList";
+import { cn } from "@/lib/utils";
 
 /** 收藏的知識頁依頁分組(最近收藏的頁在前)，段落依頁內順序 */
 function groupKnowledgeFavorites(rows: { target: string }[]): KnowledgeFavoriteGroup[] {
@@ -102,113 +105,133 @@ export default async function NotebookPage(props: PageProps<"/mistakes">) {
     : "";
 
   const tabs = [
-    { key: "mistakes", label: "錯題", count: totals.mistakes },
-    { key: "favorites", label: "收藏", count: totals.favorites },
-    { key: "knowledge", label: "知識頁", count: knowledgeRows.length },
-    { key: "tables", label: "表格", count: <FavoriteCount kind="table" initialCount={tableRows.length} /> },
+    { key: "mistakes" as const, label: "錯題", count: totals.mistakes },
+    { key: "favorites" as const, label: "收藏", count: totals.favorites },
+    { key: "knowledge" as const, label: "知識頁", count: knowledgeRows.length },
+    { key: "tables" as const, label: "表格", count: <FavoriteCount kind="table" initialCount={tableRows.length} /> },
   ];
   const activeTab = showTables ? "tables" : showKnowledge ? "knowledge" : source;
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
-      <Panel className="flex-1">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <h1 className="max-md:sr-only text-display font-bold text-strong">我的題本</h1>
-          <Link
-            href="/report"
-            className="flex items-center gap-1 text-xs text-muted hover:text-subj-deep"
-          >
-            <Flag size={12} />
-            我的回報進度
-          </Link>
-        </div>
+      <Card as="div" className="flex-1">
+        <PageHeader
+          title="我的題本"
+          className="mb-4 [&_h1]:max-md:sr-only"
+          actions={
+            <LinkButton href="/report" variant="plain" icon={Flag} className="ml-auto">
+              我的回報進度
+            </LinkButton>
+          }
+        />
 
         {schedule.due.length > 0 && (
           <Link
             href="/quiz/review?source=due"
-            className="mb-4 flex items-center justify-between gap-3 rounded-card bg-light px-4 py-3 text-sm text-deep hover:bg-mid"
+            className={cn(
+              "mb-4 flex items-center justify-between gap-3 rounded-card bg-blue-light px-4 py-3 text-ui text-blue-ink transition-colors duration-(--dur-fast) hover:bg-blue-mid",
+              FOCUS,
+            )}
           >
             <span>
               <span className="font-semibold">今天該複習 {schedule.due.length} 題</span>
-              <span className="ml-2 text-xs text-ink">錯題與收藏依記憶間隔排程</span>
+              <span className="ml-2 text-meta text-ink">錯題與收藏依記憶間隔排程</span>
             </span>
             <span className="shrink-0 font-semibold">開始 →</span>
           </Link>
         )}
 
-        <div role="tablist" className="mb-4 flex gap-1 overflow-x-auto border-b border-card-border">
-          {tabs.map((t) => (
-            <Link
-              key={t.key}
-              href={tabHref(t.key)}
-              role="tab"
-              aria-selected={activeTab === t.key}
-              className={`-mb-px shrink-0 border-b-2 px-3 py-3 text-sm transition-colors ${
-                activeTab === t.key
-                  ? "border-accent font-bold text-deep"
-                  : "border-transparent text-muted hover:text-ink"
-              }`}
-            >
-              {t.label} <span className="text-xs">{t.count}</span>
-            </Link>
-          ))}
-        </div>
-
-        {showTables ? (
-          <>
-            <p className="mb-4 text-sm text-muted">收藏常用的表格，方便隨時回來複習。手機可在「放大閱讀」中按星號收藏。</p>
-            <TableFavoriteList items={tableRows.map(({ table_id }) => ({ id: table_id, table: tableIndex?.[table_id] ?? null }))} />
-          </>
-        ) : showKnowledge ? (
-          <>
-            <p className="mb-4 text-sm text-muted">在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。</p>
-            {knowledgeGroups.length === 0 ? (
-              <p className="text-muted">還沒有收藏的知識頁。</p>
-            ) : (
-              <KnowledgeFavoriteList groups={knowledgeGroups} />
-            )}
-          </>
-        ) : (
-          <>
-            <p className="mb-4 text-sm text-muted">
-              {source === "mistakes"
-                ? "答錯自動收錄，答對後自動移出。"
-                : "在任何題目右上角按星號就能收藏。"}
-            </p>
-
-            {!subjectId ? (
-              <p className="text-muted">
-                {source === "mistakes"
-                  ? "目前沒有錯題，繼續保持！"
-                  : "還沒有收藏的題目。"}
-              </p>
-            ) : (
+        <Tabs
+          label="題本分頁"
+          idPrefix="notebook-tab"
+          value={activeTab}
+          className="mb-4"
+          tabs={tabs.map((t) => ({
+            value: t.key,
+            href: tabHref(t.key),
+            label: (
               <>
-                {source === "mistakes" && <WeakArticles articles={weakArticles([...index.dateById.keys()])} />}
-                <div className="mb-6">
-                  <SubjectPicker
-                    subjects={subjects}
-                    counts={countsBySubject}
-                    selected={subjectId}
-                    hrefFor={subjectHref}
-                  />
-                </div>
-                <div data-group={subject ? subjectGroup(subject) : undefined}>
-                  <NotebookList
-                    key={`${source}-${subjectId}`}
-                    source={source}
-                    subjectName={subjectName}
-                    groups={groups}
-                    reviewHref={`/quiz/review?${scopeQuery}`}
-                    exportHref={`/print/questions?${scopeQuery}`}
-                    devMode={devMode}
-                  />
-                </div>
+                {t.label} <span className="ml-1 text-meta font-normal tabular-nums">{t.count}</span>
               </>
-            )}
-          </>
-        )}
-      </Panel>
+            ),
+          }))}
+        />
+
+        <div role="tabpanel" aria-labelledby={`notebook-tab-${activeTab}`}>
+          {showTables ? (
+            <>
+              <p className="mb-4 text-meta text-ink-muted">收藏常用的表格，方便隨時回來複習。手機可在「放大閱讀」中按星號收藏。</p>
+              <TableFavoriteList items={tableRows.map(({ table_id }) => ({ id: table_id, table: tableIndex?.[table_id] ?? null }))} />
+            </>
+          ) : showKnowledge ? (
+            <>
+              <p className="mb-4 text-meta text-ink-muted">在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。</p>
+              {knowledgeGroups.length === 0 ? (
+                <EmptyState
+                  icon={BookOpen}
+                  title="還沒有收藏的知識頁"
+                  action={
+                    <LinkButton href="/learn" variant="primary">
+                      去逛知識庫
+                    </LinkButton>
+                  }
+                >
+                  在知識頁標題旁按星號，就能收進這裡方便複習
+                </EmptyState>
+              ) : (
+                <KnowledgeFavoriteList groups={knowledgeGroups} />
+              )}
+            </>
+          ) : (
+            <>
+              <p className="mb-4 text-meta text-ink-muted">
+                {source === "mistakes"
+                  ? "答錯自動收錄，答對後自動移出。"
+                  : "在任何題目右上角按星號就能收藏。"}
+              </p>
+
+              {!subjectId ? (
+                <EmptyState
+                  icon={source === "mistakes" ? CheckCircle2 : Star}
+                  title={source === "mistakes" ? "目前沒有錯題，繼續保持" : "還沒有收藏的題目"}
+                  action={
+                    <LinkButton href="/quiz" variant="primary">
+                      去做題
+                    </LinkButton>
+                  }
+                >
+                  {source === "mistakes"
+                    ? "答錯的題目會自動收錄到這裡，答對後自動移出"
+                    : "在任何題目右上角按星號就能收藏"}
+                </EmptyState>
+              ) : (
+                <>
+                  {source === "mistakes" && <WeakArticles articles={weakArticles([...index.dateById.keys()])} />}
+                  <div className="mb-6">
+                    <SubjectPicker
+                      subjects={subjects}
+                      counts={countsBySubject}
+                      selected={subjectId}
+                      hrefFor={subjectHref}
+                    />
+                  </div>
+                  <div data-group={subject ? subjectGroup(subject) : undefined}>
+                    <NotebookList
+                      key={`${source}-${subjectId}`}
+                      source={source}
+                      subjectName={subjectName}
+                      groups={groups}
+                      reviewHref={`/quiz/review?${scopeQuery}`}
+                      exportHref={`/print/questions?${scopeQuery}`}
+                      devMode={devMode}
+                    />
+                  </div>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      </Card>
     </main>
   );
 }

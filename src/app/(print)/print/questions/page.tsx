@@ -16,6 +16,7 @@ import type { Question } from "@/lib/types";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
 import { answerLabel, PrintExplanation, PrintQuestion } from "@/components/print/PrintQuestion";
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
+import { EmptyState, LinkButton } from "@/components/ui/primitives";
 
 export const metadata = { title: "匯出題目 | 多保命" };
 
@@ -123,15 +124,24 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
         ]}
       />
       <div className="mx-auto max-w-4xl px-4 py-6 print:max-w-none print:p-0">
-        <header className="mb-4 border-b-2 border-deep pb-2">
-          <h1 className="text-xl font-bold text-deep">{title}</h1>
-          <p className="text-xs text-muted">
+        <header className="mb-4 border-b-2 border-blue-deep pb-2">
+          <h1 className="text-title font-bold text-blue-deep">{title}</h1>
+          <p className="text-xs text-ink-muted">
             多保命 護理國考題庫・共 {questions.length} 題・{today}
           </p>
         </header>
 
         {questions.length === 0 ? (
-          <p className="text-sm text-muted">沒有題目可以匯出。</p>
+          <EmptyState
+            title="沒有題目可以匯出"
+            action={
+              <LinkButton href="/mistakes" variant="gray">
+                回我的題本
+              </LinkButton>
+            }
+          >
+            請重新從章節頁或我的題本選擇要匯出的題目
+          </EmptyState>
         ) : (
           questions.map((q, i) => (
             <PrintQuestion key={q.id} question={q} no={i + 1} showAnswer={answerMode === "inline"} />
@@ -140,20 +150,20 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
 
         {answerMode === "end" && questions.length > 0 && (
           <section className="break-before-page pt-4">
-            <h2 className="mb-3 text-lg font-bold text-deep">答案</h2>
-            <div className="mb-6 grid grid-cols-5 gap-x-4 gap-y-1 text-sm sm:grid-cols-10">
+            <h2 className="mb-3 text-title font-bold text-blue-deep">答案</h2>
+            <div className="mb-6 grid grid-cols-5 gap-x-4 gap-y-1 text-sm tabular-nums sm:grid-cols-10">
               {questions.map((q, i) => (
                 <span key={q.id}>
-                  <span className="text-muted">{i + 1}.</span> {answerLabel(q)}
+                  <span className="text-ink-muted">{i + 1}.</span> {answerLabel(q)}
                 </span>
               ))}
             </div>
-            <h2 className="mb-2 text-lg font-bold text-deep">詳解</h2>
+            <h2 className="mb-2 text-title font-bold text-blue-deep">詳解</h2>
             {questions.map((q, i) => (
-              <div key={q.id} className="break-inside-avoid border-b border-card-border py-2 text-sm">
-                <p className="font-bold text-deep">
+              <div key={q.id} className="break-inside-avoid border-b border-line py-2 text-sm">
+                <p className="font-bold text-blue-deep">
                   {i + 1}. 答案 {answerLabel(q)}
-                  <span className="ml-2 text-xs font-normal text-muted">{q.source_text}</span>
+                  <span className="ml-2 text-xs font-normal text-ink-muted">{q.source_text}</span>
                 </p>
                 <PrintExplanation question={q} />
               </div>
@@ -163,11 +173,11 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
 
         {tables.length > 0 && (
           <section className="break-before-page pt-4">
-            <h2 className="mb-3 text-lg font-bold text-deep">相關比較表</h2>
+            <h2 className="mb-3 text-title font-bold text-blue-deep">相關比較表</h2>
             <div className="space-y-6">
               {tables.map((t) => (
                 <div key={t.id} className="break-inside-avoid">
-                  <h3 className="mb-2 font-bold text-deep">{t.title}</h3>
+                  <h3 className="mb-2 text-ui font-bold text-blue-deep">{t.title}</h3>
                   <ComparisonTableView table={t} />
                 </div>
               ))}
