@@ -16,10 +16,8 @@ export function sittingKey(q: { exam_sitting: string; is_makeup: boolean }): str
   return q.is_makeup ? `${q.exam_sitting}m` : q.exam_sitting;
 }
 
-/** 選單上的寫法：115-1、106-2 補 */
-export function sittingLabel(key: string): string {
-  return key.endsWith("m") ? `${key.slice(0, -1)} 補` : key;
-}
+/** 選單上的寫法：115-1、106-2 補(定義在 question-label.ts，這裡轉出給舊的 import) */
+export { sittingLabel } from "./question-label";
 
 export function parseSittingFilter(sp: Record<string, string | string[] | undefined>): SittingFilter {
   const key = (v: string | string[] | undefined) => (typeof v === "string" && KEY_RE.test(v) ? v : null);

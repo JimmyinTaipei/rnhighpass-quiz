@@ -171,7 +171,7 @@ export function QuestionCard({
     // 一律白底＋細框線(globals.css 的 .surface-white)，選項與詳解段落是卡裡的灰色列
     <div id={mode === "chapter" ? `question-${question.id}` : undefined} className="surface-white mb-4 scroll-mt-4 rounded-card p-4 sm:p-5">
       <div className="mb-3 flex items-start justify-between gap-2">
-        <span className="rounded-full bg-fill px-2.5 py-0.5 text-xs font-medium text-ink">
+        <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
           {question.source_text}
         </span>
         <div className="flex shrink-0 items-center gap-5">
@@ -221,7 +221,7 @@ export function QuestionCard({
               <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
             )}
             {!showAll && !isCorrect && accepted.length <= 1 && (
-              <span className="rounded-md bg-correct-bg px-1.5 py-0.5 text-sm font-semibold text-correct-text">
+              <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-text">
                 正解 {question.answer}
               </span>
             )}
@@ -278,7 +278,7 @@ export function QuestionCard({
                   <Link
                     key={c.id}
                     href={`/chapters/${c.id}`}
-                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-ink transition-colors hover:bg-subj-light hover:text-subj-ink"
+                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-meta text-ink transition-colors hover:bg-subj-light hover:text-subj-ink"
                   >
                     <BookOpen size={12} className="text-subj-accent" />
                     {c.subjectName} {c.chapter_no} {c.title}
@@ -290,7 +290,7 @@ export function QuestionCard({
 
           {diseaseTags && diseaseTags.length > 0 && (
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-muted">疾病標籤</span>
+              <span className="text-meta text-ink-muted">疾病標籤</span>
               {diseaseTags.map((t) => (
                 <Badge key={t} tone="outline">
                   {t}
@@ -299,8 +299,8 @@ export function QuestionCard({
             </div>
           )}
 
-          {isPending && <p className="mt-1 text-xs text-muted">儲存中...</p>}
-          {saveNote && <p className="mt-1 text-xs text-muted">{saveNote}</p>}
+          {isPending && <p className="mt-1 text-meta text-ink-muted">儲存中...</p>}
+          {saveNote && <p className="mt-1 text-meta text-ink-muted">{saveNote}</p>}
         </div>
       )}
 

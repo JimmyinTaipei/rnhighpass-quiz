@@ -1,6 +1,7 @@
 import { Flag } from "lucide-react";
 import { EmptyState, LinkButton } from "@/components/ui/primitives";
 import { REPORT_CATEGORIES, type ErrorReport } from "@/lib/report-fields";
+import { sourceFromId } from "@/lib/question-label";
 import { ReportStatusBadge } from "./ReportStatusBadge";
 
 /** 使用者自己的回報與處理進度。/report 頁與我的題本共用。 */
@@ -27,7 +28,7 @@ export function MyReportList({ reports }: { reports: ErrorReport[] }) {
           <div className="mb-1 flex flex-wrap items-center gap-2 text-meta text-ink-muted">
             <ReportStatusBadge status={r.status} />
             <span>{REPORT_CATEGORIES[r.category]}</span>
-            {r.question_id && <span className="font-mono">{r.question_id}</span>}
+            {r.question_id && <span>{sourceFromId(r.question_id)}</span>}
             <span className="tabular-nums">{new Date(r.created_at).toLocaleDateString("zh-TW")}</span>
           </div>
           <p className="whitespace-pre-wrap leading-relaxed text-ink-strong">{r.message}</p>

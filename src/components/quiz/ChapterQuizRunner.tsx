@@ -24,7 +24,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
-import { Button, Checkbox, Switch, buttonClass } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, SectionTitle, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
@@ -345,20 +345,31 @@ export function ChapterQuizRunner({
 
     return (
       <div>
-        <h1 className="mb-1 text-display font-bold text-strong">測驗結束</h1>
-        <p className="mb-1 text-lg text-ink">
-          正確率 {accuracy}%（{correctCount} / {total} 題）
-          {unanswered > 0 && <span className="text-muted">・未答 {unanswered} 題</span>}
-        </p>
-        {prefs.timer && (
-          <p className="mb-1 text-sm text-muted">
-            用時 {formatClock(spent)}
-            {total - unanswered > 0 && `・每題平均 ${Math.round(spent / 1000 / (total - unanswered))} 秒`}
+        <h1 className="mb-4 text-display font-bold text-ink-strong">測驗結束</h1>
+        {/* 2026-12-04 B2 第 4 組(使用者選 A)：成績放大成一張卡，數字用統計頁同一個 Stat */}
+        <Card className="mb-6">
+          <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+            <div>
+              <div className="text-hero font-bold leading-none text-blue-deep tabular-nums">{accuracy}%</div>
+              <div className="mt-1.5 text-meta text-ink-muted">正確率（{correctCount} / {total} 題）</div>
+            </div>
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <Stat value={correctCount} label="答對" />
+              <Stat value={wrong.length} label="答錯" />
+              {unanswered > 0 && <Stat value={unanswered} label="未答" />}
+              {prefs.timer && (
+                <Stat
+                  value={formatClock(spent)}
+                  label="用時"
+                  hint={total - unanswered > 0 ? `每題平均 ${Math.round(spent / 1000 / (total - unanswered))} 秒` : undefined}
+                />
+              )}
+            </div>
+          </div>
+          <p className="mt-4 border-t border-line pt-3 text-meta text-ink-muted">
+            {isLoggedIn ? "作答已記錄，答錯的題目已收進我的題本。" : "登入後作答會記錄下來，答錯的題目會自動收進題本。"}
           </p>
-        )}
-        <p className="mb-6 text-sm text-muted">
-          {isLoggedIn ? "作答已記錄，答錯的題目已收進我的題本。" : "登入後作答會記錄下來，答錯的題目會自動收進題本。"}
-        </p>
+        </Card>
 
         <div className="mb-6">
           <AnswerSheet
@@ -375,7 +386,7 @@ export function ChapterQuizRunner({
 
         {wrong.length > 0 && (
           <div className="mb-6">
-            <h2 className="mb-3 text-lg font-bold text-strong">答錯的題目</h2>
+            <SectionTitle>答錯的題目（{wrong.length} 題）</SectionTitle>
             {wrong.map(({ q, choice }) => (
               <div key={q.id} id={`result-${q.id}`} className="scroll-mt-20">
                 <QuestionCard
@@ -426,9 +437,9 @@ export function ChapterQuizRunner({
         <button type="button" onClick={() => setDialog("leave")} className={grayBtn}>
           <ChevronLeft size={15} /> 離開
         </button>
-        <p className="min-w-0 flex-1 truncate text-sm text-muted">{scopeLabel}</p>
+        <p className="min-w-0 flex-1 truncate text-ui text-ink-muted">{scopeLabel}</p>
         {prefs.timer && (
-          <span className="flex items-center gap-1 text-sm font-medium tabular-nums text-strong">
+          <span className="flex items-center gap-1 text-ui font-medium tabular-nums text-ink-strong">
             <Timer size={15} className="text-muted" />
             {formatClock(now - startedAt)}
           </span>
@@ -479,7 +490,7 @@ export function ChapterQuizRunner({
       </motion.div>
 
       {immediate && current.first !== null && current.selected !== current.first && (
-        <p className="-mt-2 mb-3 text-xs text-muted">
+        <p className="-mt-2 mb-3 text-meta text-ink-muted">
           已看過答案，紀錄以第一次作答（{current.first}）為準。
         </p>
       )}
@@ -672,8 +683,8 @@ function SettingRow({ label, hint, children }: { label: string; hint: string; ch
   return (
     <div className="flex items-center justify-between gap-4 border-b border-card-border py-3 last:border-0">
       <div className="min-w-0">
-        <p className="text-[0.9375rem] font-medium text-strong">{label}</p>
-        <p className="text-xs text-muted">{hint}</p>
+        <p className="text-ui font-medium text-ink-strong">{label}</p>
+        <p className="text-meta text-ink-muted">{hint}</p>
       </div>
       <div className="shrink-0">{children}</div>
     </div>

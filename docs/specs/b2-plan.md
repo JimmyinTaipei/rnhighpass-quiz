@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 1 | B1（token、元件、`/dev/ui`、規範、護欄） | ✅ 已 commit（14ac981、f4ac2a9） | — |
 | 2 | 規格 A（題數口徑、科目頁方案 A、章節頁跨章收錄、左側目錄改版） | 已實作、**未 commit**，等使用者看截圖挑退回項 | 使用者看截圖 → Opus commit |
-| 3 | 規格 A 第二節單題來源寫法（`question-label.ts`） | 未做，原定下一輪 | Opus，B2 第 4 組前做完 |
+| 3 | 規格 A 第二節單題來源寫法（`question-label.ts`） | ✅ 2026-12-04：`sourceLabel`、`sourceFromId`、`sittingLabel`、`groupLabel`；question-ref、sitting-filter 改從這裡取；我的回報改顯示 Source；模擬考 labels 刻意不併（整包可搬走）；承上題尚未實作（備忘錄 24） | Opus，B2 第 4 組前做完 |
 | 4 | `check:ui` 基準更新（目前各項都比基準少） | 未做 | Opus，隨第 2 項一起 commit |
 | 5 | 部署：f4ac2a9 之後的 UI 改動都還沒上線 | 未部署 | Opus，第 2 項 commit 後一起部署 |
 
@@ -23,7 +23,7 @@
 | 1 | 外框 | ✅ 完成（55283a3） | — | — |
 | 2 | 首頁、我的、統計、隱私、回報 | ✅ Neon 做完、Opus 審過、使用者登入確認（2026-12-04 commit） | **Neon** | 第 1 批 |
 | 3 | 科目、章節、考點地圖、側欄樹 | ✅ 2026-12-04 Opus 收尾（SubjectGrid、ChapterMap、TopicSection、章節頁、疾病頁、DiseaseSidebar）；目錄類（TopicTree、ChapterPicker、TocDrawer、ReadingSidebar）跟知識頁目錄 ArticleToc 一起在 6b 改 | Opus | — |
-| 4 | 題卡、刷題設定、作答、結果 | 作答頁與刷題頁 2026-12-03 已仿後醫；**作答頁工具列、下方按鈕、結果頁還在討論** | Opus（作答流程改什麼要先問使用者） | 使用者決定後 |
+| 4 | 題卡、刷題設定、作答、結果 | 作答頁與刷題頁 2026-12-03 已仿後醫；2026-12-04 Opus 收尾：結果頁成績卡（使用者選 A）、作答頁與題卡剩下的舊字級、灰按鈕維持 `buttonClass gray` 外觀不變 | Opus（作答流程改什麼要先問使用者） | 使用者決定後 |
 | 5 | 知識庫列表、系統頁、類型頁 | ✅ Neon 做完、Opus 審過（五之三）、使用者確認（2026-12-04 commit） | **Neon** | 第 2 批 |
 | 6a | 比較表清單、表格頁、表格彈窗 | ✅ Neon 做完、Opus 審過（五之五），兩處修正併第 4 批 | **Neon** | 第 3 批 |
 | 6b | 知識頁、知識面板、延伸學習、`.kb-*` | ✅ 2026-12-04 Opus 完成：21 個檔換 token、目錄 15px、知識頁內文 17px（P2）、使用者確認 | Opus（核心閱讀頁；`LabeledFigure` 標籤位置不能動） | 第 3 批同時 |

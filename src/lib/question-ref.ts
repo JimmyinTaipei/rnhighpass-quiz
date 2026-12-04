@@ -3,14 +3,7 @@
 //   Source 113-1-基醫-4、106-2-補考-基醫-34(考卷上的寫法，讀者看得懂)
 // Source 可以只寫到科目(113-1-基醫)，列出那一卷全部題目。
 
-const SUBJECT_CODES: Record<string, string> = {
-  基醫: "BM",
-  基護行政: "FA",
-  內外: "MS",
-  產兒: "OP",
-  精社: "PC",
-};
-const CODE_SUBJECTS = Object.fromEntries(Object.entries(SUBJECT_CODES).map(([k, v]) => [v, k]));
+import { GROUP_CODES, groupCode, groupLabel } from "./question-label";
 
 export type QuestionRef =
   /** 一題：用 id 查 */
@@ -27,8 +20,8 @@ export function parseQuestionRef(raw: string): QuestionRef | null {
   const id = /^(\d{3})-(\d)(?:[-_](makeup))?[-_]([A-Za-z]{2})[-_](\d{1,3})$/i.exec(q);
   if (id) {
     const [, year, no, makeup, code, num] = id;
-    const subject = CODE_SUBJECTS[code.toUpperCase()];
-    if (!subject) return null;
+    const subject = groupLabel(code);
+    if (!(subject in GROUP_CODES)) return null;
     return build(year, no, !!makeup, subject, Number(num));
   }
 
@@ -50,7 +43,7 @@ export function parseQuestionRef(raw: string): QuestionRef | null {
 }
 
 function build(year: string, no: string, makeup: boolean, subject: string, num: number): QuestionRef {
-  const code = SUBJECT_CODES[subject];
+  const code = groupCode(subject);
   return {
     kind: "id",
     id: `${year}-${no}${makeup ? "_makeup" : ""}_${code}_${String(num).padStart(3, "0")}`,

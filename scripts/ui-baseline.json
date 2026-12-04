@@ -2,9 +2,9 @@
   "updated": "2026-12-04",
   "counts": {
     "hex": 21,
-    "arbitraryText": 8,
-    "defaultText": 113,
-    "defaultRadius": 7,
+    "arbitraryText": 7,
+    "defaultText": 99,
+    "defaultRadius": 6,
     "shadow": 1,
     "palette": 27,
     "pill": 4,

@@ -48,7 +48,7 @@
 | 題幹、詳解、知識頁內文 | `text-body` | 17px |
 | 區塊標題 | `text-title` | 20px |
 | 頁面標題、大數字 | `text-display` | 24px |
-| 首頁、章節頁、疾病題目頁、知識頁大標 | `text-hero` | 30px |
+| 首頁、章節頁、疾病題目頁、知識頁大標；作答結果頁的正確率數字 | `text-hero` | 30px |
 | 字重 | `font-normal` `font-medium` `font-semibold`；頁面標題 `font-bold` | |
 | 圓角 | `rounded-card`（主站 16）`rounded-btn`（主站 10）`rounded-chip`（6）`rounded-full`（按鈕、膠囊） | |
 | 陰影 | `shadow-pop` | 只給浮層；卡片不加陰影 |
