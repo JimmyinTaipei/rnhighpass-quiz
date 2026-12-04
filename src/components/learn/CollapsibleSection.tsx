@@ -28,7 +28,7 @@ const HEADING_STYLE: Record<number, string> = {
 };
 
 /**
- * 一個知識點。標題列整條可點來摺疊;內容用 hidden 藏起來而不是卸載,
+ * 一個知識點。標題按鈕可點來摺疊，旁邊題數可跳題；內容用 hidden 藏起來而不是卸載,
  * 讓 server 渲染好的內容(含考題)不必重新產生。
  */
 export function CollapsibleSection({
@@ -71,7 +71,7 @@ export function CollapsibleSection({
         <Heading
           id={id}
           data-kb-heading=""
-          className={`kb-heading group min-w-0 flex-1 scroll-mt-4 ${HEADING_STYLE[depth] ?? HEADING_STYLE[5]}`}
+          className={`kb-heading group flex min-w-0 flex-1 flex-wrap items-start gap-x-2 gap-y-1 scroll-mt-4 ${HEADING_STYLE[depth] ?? HEADING_STYLE[5]}`}
         >
           <button
             type="button"
@@ -80,7 +80,7 @@ export function CollapsibleSection({
               ctx?.toggle(id);
             }}
             aria-expanded={!collapsed}
-            className="-ml-1 flex w-full items-start gap-1.5 rounded px-1 py-0.5 text-left hover:bg-surface-hover"
+            className="-ml-1 flex min-w-0 max-w-full items-start gap-1.5 rounded px-1 py-0.5 text-left hover:bg-surface-hover"
           >
             <ChevronRight
               size={depth === 2 ? 20 : 16}
@@ -91,21 +91,21 @@ export function CollapsibleSection({
             <span className="shrink-0 tabular-nums">{number}</span>
             <span className="min-w-0">{title}</span>
           </button>
+          {questionCount > 0 && questionsAnchor && (
+            <button
+              type="button"
+              onClick={jumpToQuestions}
+              title="跳到這一段的考題"
+              className="relative shrink-0 self-center rounded-full bg-fill px-2 py-0.5 text-xs font-medium whitespace-nowrap text-ink tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
+            >
+              {questionCount} 題 ↓
+            </button>
+          )}
         </Heading>
-        {questionCount > 0 && questionsAnchor && (
-          <button
-            type="button"
-            onClick={jumpToQuestions}
-            title="跳到這一段的考題"
-            className="relative mt-1 shrink-0 rounded-full bg-fill px-2 py-0.5 text-xs font-medium whitespace-nowrap text-ink tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
-          >
-            {questionCount} 題 ↓
-          </button>
-        )}
         {canFavorite && (
           // 回報(旗子)、收藏(星號)，順序同題目卡。星號一直顯示；旗子在有滑鼠的裝置滑到標題才出現
           // (每段都有一面旗子太吵)，觸控裝置沒有滑過的動作，所以一直顯示
-          <div className="mt-1 flex shrink-0 items-center gap-4">
+          <div className="kb-section-actions flex shrink-0 items-center gap-4">
             <span className="inline-flex [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/heading:opacity-100 [@media(hover:hover)]:focus-within:opacity-100">
               <ReportButton
               title="建議改進"
@@ -119,7 +119,7 @@ export function CollapsibleSection({
               questionId={`${ctx.slug}#${id}`}
               kind="knowledge"
               label="這一段"
-              size={depth === 2 ? 17 : 15}
+              className="kb-content-favorite"
             />
           </div>
         )}

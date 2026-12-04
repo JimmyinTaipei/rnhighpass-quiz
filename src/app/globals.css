@@ -349,8 +349,28 @@ body {
   background-color: var(--color-card);
 }
 
+/* 段落與正文表格共用收藏尺寸、右側軸線；頁首與放大閱讀標題列維持原樣。
+   各層內容只增加左縮排，右邊界相同；星號中心都距內容右緣 inset + size / 2。 */
+:root {
+  --kb-content-favorite-icon-size: 18px;
+  --kb-content-favorite-size: 28px;
+  --kb-content-action-inset: 6px;
+  --kb-section-action-offset: 2px;
+  --kb-content-favorite-hit-block: 8px;
+  --kb-content-favorite-hit-inline: 4px;
+}
+.kb-section-actions { margin-block-start: var(--kb-section-action-offset); padding-inline-end: var(--kb-content-action-inset); }
+.kb-content-favorite {
+  width: var(--kb-content-favorite-size); height: var(--kb-content-favorite-size);
+  min-width: var(--kb-content-favorite-size); min-height: var(--kb-content-favorite-size);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.kb-content-favorite > svg { width: var(--kb-content-favorite-icon-size); height: var(--kb-content-favorite-icon-size); flex-shrink: 0; }
+.kb-content-favorite::after { inset: calc(-1 * var(--kb-content-favorite-hit-block)) calc(-1 * var(--kb-content-favorite-hit-inline)); }
+.kb-content-favorite:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
 /* Controls sit on the tinted header, rather than above the table. */
-.kb-table-toolbar { position: absolute; right: 0.375rem; top: 0.375rem; z-index: 2; display: flex; align-items: center; gap: 0.25rem; }
+.kb-table-toolbar { position: absolute; right: var(--kb-content-action-inset); top: var(--kb-content-action-inset); z-index: 2; display: flex; align-items: center; gap: 0.25rem; }
 .kb-table-with-actions th:last-child { padding-inline-end: 3.75rem; }
 .kb-table-expand, .kb-table-icon-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
@@ -359,12 +379,12 @@ body {
 }
 .kb-table-expand { display: none; font-size: 0.75rem; }
 .kb-table-toolbar .kb-table-favorite {
-  min-height: 1.75rem; min-width: 1.75rem; padding: 0.25rem;
+  min-height: var(--kb-content-favorite-size); min-width: var(--kb-content-favorite-size); padding: 0.25rem;
   background: var(--color-page); border: 1px solid var(--color-card-border);
 }
 .kb-table-favorite { min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
 .kb-table-favorite::after { display: none; }
-.kb-table-toolbar .kb-table-favorite::after { display: block; inset: -0.5rem -0.25rem; }
+.kb-table-toolbar .kb-table-favorite::after { display: block; inset: calc(-1 * var(--kb-content-favorite-hit-block)) calc(-1 * var(--kb-content-favorite-hit-inline)); }
 .favorite-button[data-active] { color: var(--color-favorite); }
 .kb-table-inline-favorite { display: inline-flex; }
 .kb-table-expand:focus-visible, .kb-table-icon-button:focus-visible, .kb-table-favorite:focus-visible, .kb-table-wrap:focus-visible {
@@ -373,7 +393,7 @@ body {
 @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
   .kb-table-with-actions th:last-child { padding-inline-end: 9rem; }
   .kb-table-expand { display: inline-flex; }
-  .kb-table-toolbar .kb-table-expand, .kb-table-toolbar .kb-table-favorite {
+  .kb-table-toolbar .kb-table-expand {
     min-height: 1.75rem; min-width: 1.75rem; padding: 0.25rem;
     background: var(--color-page); border: 1px solid var(--color-card-border);
   }

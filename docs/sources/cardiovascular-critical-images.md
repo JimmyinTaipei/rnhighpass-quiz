@@ -1,5 +1,7 @@
 # 第 15 輪圖片盤點(15-0，2026-10-26)
 
+> **2026-11-01 流程補充**：下文「等使用者提供 AI 底圖／建完再做」為當時紀錄；新批次由 Codex 直接生成、整理版本與初查，使用者確認底圖及標籤後才整合，不需使用者另到外部生成；尚未排定本系統批次，見 [首批 AI 圖片製作與審核紀錄](ai-image-pilot-2026-11-01.md)
+
 > 規則：圖優先 PD／CC0／CC BY(／CC BY-SA)或原創；NC、ND、OpenStax 不可用。人體姿勢類先用表格(「圖先用表格」)，需要的圖寫到時回報，等知識庫建完再做 AI 底圖
 > 已有可直接用：`heart-blood-flow.svg`(Blausen CC BY 3.0，心腔與瓣膜)、`heart-conduction-system.svg`(CC BY 3.0)、`coronary-arteries.svg`、`ecg-normal-complex.svg`、`potassium-ecg-changes.svg`、`ecg-ptbxl-*.svg`(CC BY 4.0)
 

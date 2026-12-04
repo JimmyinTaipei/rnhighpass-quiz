@@ -1,20 +1,27 @@
 # 第 14 輪肌骨皮膚：圖片盤點(14-0)
 
 > 2026-10-23 建立。依「圖先用表格」：14a、14b **先用表格寫完**，圖等知識庫全部建完(第 17 輪後)再做
-> 三種來源：**S**＝Servier 現成向量圖＋中文標籤(不需要 AI)；**O**＝原創 SVG(我畫，簡單切面或流程)；**AI**＝人體姿勢、技術手勢，請使用者用 AI 生成底圖，之後照 im-injection-sites 做法疊中文標籤
-> AI 底圖流程(記憶「解剖圖標籤準確度」)：AI 生成 → 裁外框、轉 JPG、英文檔名放 `public/knowledge-images/`，原圖移到 `相關資源/AI底圖/` → labels JSON 疊中文標籤＋格線核對；底圖畫錯的地方在圖說註明
+> 三種來源：**S**＝Servier 現成向量圖＋中文標籤(不需要 AI)；**O**＝原創 SVG(我畫，簡單切面或流程)；**AI**＝人體姿勢、技術手勢，由 Codex 用內建 imagegen 生成、使用者確認底圖，之後照 im-injection-sites 做法疊中文標籤
+> AI 底圖流程(記憶「解剖圖標籤準確度」)：Codex 生成 → 原圖與版本保存到 `相關資源/AI底圖/` → 初查與使用者確認 → labels JSON 疊中文標籤＋格線核對 → 標籤確認後才輸出網站圖放 `public/knowledge-images/`；依內容選壓縮格式，不強制轉 JPG，關鍵錯誤須修正而非僅在圖說註明
 > 縮圖在本 session scratchpad `r14/servier/sheet-*.png`
 
 > **2026-10-27 已先做簡易示意圖**(使用者要求，AI 版還在製作)：`public/knowledge-images/msk-*.svg`＋`labels/msk-*.json`，由 `scripts/msk-sketch-figures.py` 產生，已放進頁面
 > 對照：AI-1 msk-tha-precautions、AI-2 msk-burn-positioning、AI-3 msk-bucks-traction、AI-4 msk-rule-of-nines、AI-5 msk-pavlik-harness、AI-6 msk-scoliosis-adams、AI-7 msk-barlow-ortolani、AI-8 msk-exam-tests
 > 換成 AI 圖時：AI 圖放 `public/knowledge-images/`，改頁面 `src` 與 labels 的 `image`，標籤沿用、依新底圖調座標(放大格線逐點核對)，圖說拿掉「簡易示意圖」字樣
 
+> **2026-11-01 流程更新**：Codex 直接使用內建 imagegen 生成底圖 → AI 初查 → 使用者確認底圖 → 中文標籤逐點核對 → 使用者確認標籤 → 整合頁面；未通過圖片不放入 public，既有授權圖保留，見 [首批 AI 圖片製作與審核紀錄](ai-image-pilot-2026-11-01.md)
+> 首批：膝關節獨立樣張與 AI-3 勃克式牽引，v1 畫風過於寫實已否定；v2 改為線稿淡彩教材插畫，仍有內容疑點、待修改及使用者確認畫風；尚未替換頁面
+> 本次為跨輪補圖，無新增知識篇；原跨輪移交清單的內容撰寫項目不在本輪範圍
+
 ## 一、給 AI 的共通指示(每張都貼在最前面)
 
 ```
 Medical education illustration for a nursing exam study site.
-Clean flat vector style, thin dark outlines, soft muted colors, plain white background.
-NO text, NO letters, NO numbers, NO arrows with words anywhere in the image (labels will be added later).
+Clearly drawn 2D medical textbook illustration: fine dark-gray contour lines, pale color washes, simple color areas, selective details, minimal soft shading, plain white background.
+For people: simplified outlined facial features, smooth skin color, visibly illustrated rather than a lifelike portrait.
+Independent composition based on anatomical facts; do not reproduce a published illustration.
+No photorealism, lifelike skin or faces, dense anatomical microtexture, glossy 3D surfaces or photographic lighting.
+NO text, NO letters, NO numbers, NO arrows anywhere in the image (labels and leaders will be added later).
 Anatomically correct proportions, adult East Asian patient unless stated, hospital gown or plain clothes.
 Landscape 16:9, subjects centered with empty margin around them for labels.
 ```
@@ -57,16 +64,16 @@ Hips straight (0 degrees flexion) and slightly apart, knees fully straight with 
 Body covered with light dressings, face visible. Neutral, calm expression.
 ```
 
-### AI-3 勃克式牽引
+### AI-3 ㄏ
 
 ```
 Side view of an adult patient lying supine in a hospital bed with Buck's skin traction on the right lower leg.
 A foam traction boot wraps the lower leg from below the knee to the ankle, with a spreader bar at the sole.
 A rope runs straight from the boot, parallel to the long axis of the leg, over a pulley at the foot of the bed, and a cylindrical weight hangs freely in the air, not touching the floor or the bed frame.
-The left leg rests normally on the mattress. The bed is flat.
+The left leg rests normally on the mattress. The bed is flat. Support the right calf with a broad soft pad to offload the heel, leaving the heel clear of the mattress and avoiding pressure behind the knee.
 ```
 
-> 足跟與膝窩要不要懸空，課本與題目(107-2_MS_017)待我核對；AI 圖先讓腿自然平放在床上就好
+> 2026-11-01 擺位規格更新：依 [AO 直線皮膚牽引](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/proximal-femur/basic-technique/basic-technique-skin-traction)，小腿下加墊避免足跟壓床，不在膝窩集中施壓；這是本圖採用的配置。題目(107-2_MS_017)的題意仍另行核對，不將此來源當成該題已核對完成
 
 ### AI-4 九法則底圖
 
@@ -157,4 +164,4 @@ Panel 4 (anterior drawer test): patient supine with knee bent 90 degrees and foo
 ## 六、待使用者確認
 
 1. 上面 AI-1 到 AI-8 要不要都做、優先順序對不對
-2. 生成後放 `相關資源/AI底圖/`，告訴我檔名，我再疊標籤(等知識庫建完)
+2. Codex 負責生成並保存到 `相關資源/AI底圖/`；使用者確認底圖後再疊標籤，標籤另行確認，審核狀態見 [首批 AI 圖片製作與審核紀錄](ai-image-pilot-2026-11-01.md)

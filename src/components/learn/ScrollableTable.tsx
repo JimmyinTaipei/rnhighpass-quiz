@@ -54,7 +54,7 @@ export function ScrollableTable({
             <Maximize2 size={14} aria-hidden /> 放大閱讀
           </button>
           <span className="kb-table-inline-favorite">
-            <FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite" />
+            <FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite kb-content-favorite" />
           </span>
         </div>
       )}

@@ -1,5 +1,7 @@
 # 第 16 輪圖片盤點(16-0，2026-10-27)
 
+> **2026-11-01 流程補充**：下文「等使用者提供 AI 底圖／建完再做」為當時紀錄；新批次由 Codex 直接生成、整理版本與初查，使用者確認底圖及標籤後才整合，不需使用者另到外部生成；尚未排定本系統批次，見 [首批 AI 圖片製作與審核紀錄](ai-image-pilot-2026-11-01.md)
+
 > 規則：圖優先用 PD、CC0、CC BY(或 CC BY-SA)，不然就原創；NC、ND、OpenStax 的圖不可用(OpenStax Maternal-Newborn Nursing 只能參考)。WHO Labour Care Guide 與多數 WHO 圖是 CC BY-NC-SA 3.0 IGO，**不能用**
 > 人體姿勢類(Leopold 手法、哺乳姿勢、產後運動、待產姿勢)先用表格(記憶規則「圖先用表格」)，寫到時回報建議，等知識庫建完再決定 AI 底圖
 > 已有可直接用：`pedigree-*.svg`、`nondisjunction.svg`、`servier-karyotype.svg`(第 5 輪)；兒科、心血管的胎兒循環在 blood-vessels 用流程表
