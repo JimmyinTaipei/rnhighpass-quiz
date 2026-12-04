@@ -284,6 +284,11 @@
     "primary": "kb",
     "questions": 7
   },
+  "tbl_electrolyte_imbalances": {
+    "kb": "kb-fluid-electrolytes-electrolytes-7d9e2e1a",
+    "primary": "kb",
+    "questions": 13
+  },
   "tbl_elimination_catheterization_gender": {
     "kb": "kb-urinary-elimination-catheter-numbers-a7e08007",
     "primary": "kb",
@@ -318,6 +323,26 @@
     "kb": "kb-bone-calcium-drugs-summary-74cf2168",
     "primary": "kb",
     "questions": 4
+  },
+  "tbl_endocrine_adrenal_cortex_layers": {
+    "kb": "kb-adrenal-glands-structure-2f76babf",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_endocrine_calcium_regulation": {
+    "kb": "kb-thyroid-parathyroid-calcium-regulation-a0e4b7cb",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_endocrine_pituitary_lobes": {
+    "kb": "kb-hypothalamus-pituitary-structure-9ec769f4",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_endocrine_prolactin_vs_oxytocin": {
+    "kb": "kb-hypothalamus-pituitary-lactation-dfabaac1",
+    "primary": "kb",
+    "questions": 6
   },
   "tbl_epidem_causal_models": {
     "kb": "kb-epidemiology-causation-models-ca4d85bb",
@@ -364,6 +389,16 @@
     "primary": "kb",
     "questions": 8
   },
+  "tbl_GI_arterial_supply": {
+    "kb": "kb-gi-anatomy-physiology-blood-supply-dc6ee24e",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_GI_gastric_gland_cells": {
+    "kb": "kb-gi-anatomy-physiology-gastric-glands-96ea1e37",
+    "primary": "kb",
+    "questions": 7
+  },
   "tbl_GI_JaundiceComparison": {
     "kb": "kb-biliary-pancreatic-obstructive-jaundice-405d153c",
     "primary": "kb",
@@ -378,6 +413,11 @@
     "kb": "kb-upper-gi-disorders-peptic-ulcer-19e38c3a",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_GI_salivary_glands": {
+    "kb": "kb-gi-anatomy-physiology-saliva-440cef5e",
+    "primary": "kb",
+    "questions": 5
   },
   "tbl_gp_cocci_rf_vs_psgn": {
     "kb": "kb-streptococci-streptococcus-pyogenes-6148c024",
@@ -483,6 +523,11 @@
     "kb": "kb-gram-negative-bacteria-vibrio-comparison",
     "primary": "kb",
     "questions": 5
+  },
+  "tbl_micturition_innervation": {
+    "kb": "kb-kidney-urinary-physiology-micturition-91fcf10d",
+    "primary": "kb",
+    "questions": 6
   },
   "tbl_MS_normal_aging_changes": {
     "kb": "kb-older-adult-chronic-disease-aging-ef2e1645",
@@ -1039,6 +1084,11 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_renal_tubule_segments": {
+    "kb": "kb-kidney-urinary-physiology-tubular-function-737264f7",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_repro_breast_cancer_hormone_therapy": {
     "kb": "kb-antineoplastics-hormonal-64d9564e",
     "primary": "kb",
@@ -1046,6 +1096,21 @@
   },
   "tbl_repro_breast_cancer_postop_rehab": {
     "kb": "kb-breast-cancer-arm-exercise-1e015ce8",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_repro_homologous_structures": {
+    "kb": "kb-male-reproductive-system-sexual-differentiation-fa5c954c",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_repro_uterine_ligaments": {
+    "kb": "kb-female-reproductive-system-uterus-6da39bb8",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_resp_curve_shift": {
+    "kb": "kb-gas-exchange-transport-oxygen-transport-6636468c",
     "primary": "kb",
     "questions": 3
   },
@@ -1058,6 +1123,11 @@
     "kb": "kb-respiratory-assessment-chest-findings-comparison",
     "primary": "kb",
     "questions": 7
+  },
+  "tbl_sensory_lingual_papillae": {
+    "kb": "kb-special-senses-taste-smell-bc1d11b9",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_skin_burn_depth_classification": {
     "kb": "kb-burns-depth-34df62fb",
@@ -1123,5 +1193,80 @@
     "kb": "kb-body-temperature-heat-illness-cb0ba12c",
     "primary": "kb",
     "questions": 4
+  },
+  "tbl_生解_心臟瓣膜聽診區": {
+    "kb": "kb-cardiac-output-heart-sounds-21fcea2e",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_生解Ch01_epithelial_tissue": {
+    "kb": "kb-cell-structure-function-epithelium-1645c7f0",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_生解Ch01_membrane_transport": {
+    "kb": "kb-cell-structure-function-membrane-transport-da298044",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_生解Ch01_organelles_classification": {
+    "kb": "kb-cell-structure-function-organelles-09085933",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_生解Ch01_prokaryote_vs_eukaryote": {
+    "kb": "kb-cell-structure-function-prokaryote-eukaryote",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_生解Ch02_sensory_receptors": {
+    "kb": "kb-skin-cutaneous-receptors",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_生解Ch02_skin_glands": {
+    "kb": "kb-skin-glands-244f94d0",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_生解Ch03_hormonal_regulation_of_bone": {
+    "kb": "kb-skeletal-system-ossification-90a9c3b8",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_生解Ch03_male_vs_female_pelvis": {
+    "kb": "kb-skeletal-system-pelvis-61363e7d",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_生解Ch03_spinal_curvatures": {
+    "kb": "kb-skeletal-system-curves-5354bfd3",
+    "primary": "pdf",
+    "questions": 3
+  },
+  "tbl_生解Ch04_muscle_types_comparison": {
+    "kb": "kb-muscular-system-muscle-types-b52bfd00",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_生解Ch04_red_vs_white_muscle": {
+    "kb": "kb-muscular-system-fiber-types-f99dde91",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_生解Ch05_brain_lobes_and_aphasia": {
+    "kb": "kb-brain-anatomy-lobes-724c674e",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_生解Ch05_cranial_parasympathetic": {
+    "kb": "kb-cranial-nerves-parasympathetic-glands-dab240c8",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_生解Ch05_neuroglia_classification": {
+    "kb": "kb-neuron-synapse-glia-7eadd818",
+    "primary": "kb",
+    "questions": 8
   }
 }

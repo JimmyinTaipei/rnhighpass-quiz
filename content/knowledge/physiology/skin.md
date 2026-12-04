@@ -107,6 +107,17 @@ references:
 
 ::questions{ids="115-2_MS_027,115-2_BM_002,112-1_BM_005"}
 
+:::table{#kb-skin-cutaneous-receptors title="皮膚的構造與功能｜感覺受器：受器／主要位置／適應／刺激"}
+
+| 受器 | 主要位置 | 適應 | 刺激 |
+| --- | --- | --- | --- |
+| 牟克耳氏盤(Merkel disc) | 表皮基底層 | 慢 | 輕觸、持續壓覺與表面紋理 |
+| 梅斯納小體(Meissner corpuscle) | 真皮乳頭層 | 快 | 輕觸、低頻振動 |
+| 巴齊尼小體(Pacinian corpuscle) | 真皮深層與皮下 | 快 | 深部壓覺、高頻振動 |
+| 游離神經末梢 | 分布於皮膚等組織 | 依受器而異 | 可感受冷、熱與痛 |
+
+:::
+
 ## 表皮衍生物 {#appendages}
 
 ### 毛髮與指甲 {#hair-nails}
