@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   diffTables,
   kbToPdf,
+  lintCell,
   normalizeCell,
   parseKbTablesInText,
   pdfToKbLines,
@@ -92,4 +93,18 @@ test("pdfToKbLines：文字沒變的格保留原連結與粗體，變了的格�
   text.splice(kb.tableStart, kb.tableEnd - kb.tableStart, ...lines);
   const [again] = parseKbTablesInText(text.join("\n"));
   assert.equal(diffTables(pdf, again, titles).same, true);
+});
+
+test("lintCell：抓出 PDF 寫法，知識庫寫法通過", () => {
+  assert.deepEqual(lintCell("**告知型**(telling/directing)"), []);
+  assert.deepEqual(lintCell("**M1/R1**（低）"), []);
+  assert.deepEqual(lintCell("看 [[motivation-theories#techniques|激勵(技巧)]]"), []);
+  assert.deepEqual(lintCell("高任務、低關係：制訂規則"), []);
+  assert.ok(lintCell("命令型 (Telling)").includes("中文和括號之間有空白"));
+  assert.ok(lintCell("輕度(暫時)").includes("括號內有中文卻用半形()"));
+  assert.ok(lintCell("簡稱（BSC）").includes("括號內只有英數卻用全形（）"));
+  assert.ok(lintCell("意願低/缺乏信心").includes("中文之間用半形 /（改「／」）"));
+  assert.ok(lintCell("特徵:能力").includes("中文旁用半形 , ; :"));
+  assert.ok(lintCell("完整的一句。").includes("句尾有「。」"));
+  assert.ok(lintCell("上級 ➔ 下級").includes("有 ➔（知識庫用 →）"));
 });

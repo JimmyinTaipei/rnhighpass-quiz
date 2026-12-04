@@ -371,3 +371,22 @@ export function firstColOverlap(pdfRows, kbRows) {
   }
   return sum / pdfRows.length;
 }
+
+// ===== 知識庫寫作規則(驗收用，只看表格儲存格) =====
+
+const CJK = "\\u3400-\\u9fff";
+export function lintCell(cell) {
+  const problems = [];
+  // 程式碼、連結目標、{#id} 不檢查
+  const t = cell.replace(/`[^`]*`/g, "").replace(/\[\[[^\]]*\]\]/g, "連結").replace(/\]\([^)]*\)/g, "]").replace(/\{#[^}]*\}/g, "");
+  if (/。\s*$/.test(t)) problems.push("句尾有「。」");
+  if (new RegExp(`\\([^()]*[${CJK}][^()]*\\)`).test(t)) problems.push("括號內有中文卻用半形()");
+  if (/（[\x20-\x7e]*）/.test(t)) problems.push("括號內只有英數卻用全形（）");
+  if (new RegExp(`[${CJK}] +[（(]`).test(t)) problems.push("中文和括號之間有空白");
+  if (new RegExp(`[${CJK}][,;:]|[,;:][${CJK}]`).test(t)) problems.push("中文旁用半形 , ; :");
+  if (new RegExp(`[${CJK}] ?/ ?[${CJK}]`).test(t)) problems.push("中文之間用半形 /（改「／」）");
+  if (/[Ѐ-ӿ԰-֏]/.test(t)) problems.push("有西里爾或亞美尼亞字元（貼上痕跡）");
+  if (/\\n/.test(t)) problems.push("有字面的 \\n（知識頁換行用 <br>）");
+  if (/➔/.test(t)) problems.push("有 ➔（知識庫用 →）");
+  return problems;
+}
