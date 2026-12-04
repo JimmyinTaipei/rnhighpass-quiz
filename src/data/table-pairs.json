@@ -134,6 +134,76 @@
     "primary": "kb",
     "questions": 12
   },
+  "tbl_ch06_apgar_assessment": {
+    "kb": "kb-family-nursing-function-e3494fed",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_ch06_duvall_stages": {
+    "kb": "kb-family-nursing-development-507a3c24",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_ch06_family_assessment_tools": {
+    "kb": "kb-family-nursing-tools-4e0de065",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_comm_cpam_subsystems": {
+    "kb": "kb-community-assessment-community-as-partner-617cb449",
+    "primary": "kb",
+    "questions": 10
+  },
+  "tbl_comm_notifiable_diseases": {
+    "kb": "kb-notifiable-diseases-categories-4148b8fd",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_comm_warren_functions": {
+    "kb": "kb-community-assessment-functions-3b54ff89",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_community_aging_stages": {
+    "kb": "kb-vital-statistics-aging-society-48fef876",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_community_cancer_screening": {
+    "kb": "kb-national-health-insurance-preventive-services-6598c54e",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_community_ckd_diet": {
+    "kb": "kb-chronic-kidney-disease-diet-8cc71267",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_community_frailty_tools": {
+    "kb": "kb-older-adult-chronic-disease-frailty-25f569da",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_community_ltc_abc_model": {
+    "kb": "kb-long-term-care-services-abc-febd5221",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_community_ltc_target_population": {
+    "kb": "kb-long-term-care-services-eligibility-89ce927b",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_community_metabolic_syndrome": {
+    "kb": "kb-lipid-profile-metabolic-syndrome-6c5f34d8",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_community_nurse_roles": {
+    "kb": "kb-community-health-nursing-intro-roles-9c543155",
+    "primary": "kb",
+    "questions": 10
+  },
   "tbl_cv_dopamine_dosage": {
     "kb": "kb-inotropes-dopamine-f1377837",
     "primary": "kb",
@@ -163,6 +233,16 @@
     "kb": "kb-bone-calcium-drugs-summary-74cf2168",
     "primary": "kb",
     "questions": 4
+  },
+  "tbl_epidem_causal_models": {
+    "kb": "kb-epidemiology-causation-models-ca4d85bb",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_epidem_screening_indices": {
+    "kb": "kb-epidemiology-screening-indices-7e17ad0a",
+    "primary": "kb",
+    "questions": 11
   },
   "tbl_GI_antiemetic_agents": {
     "kb": "kb-gi-drugs-antiemetics-777cc2ce",
@@ -223,6 +303,11 @@
     "kb": "kb-labor-process-true-false-labor-60845eba",
     "primary": "kb",
     "questions": 4
+  },
+  "tbl_mch_bfhi_criteria": {
+    "kb": "kb-maternal-child-health-breastfeeding-c3eb11ae",
+    "primary": "kb",
+    "questions": 5
   },
   "tbl_micro_neisseria_comparison": {
     "kb": "kb-gram-negative-bacteria-neisseria-comparison",
@@ -293,6 +378,21 @@
     "kb": "kb-female-reproductive-system-oogenesis-b820a988",
     "primary": "kb",
     "questions": 2
+  },
+  "tbl_occ_hazard_types": {
+    "kb": "kb-occupational-health-nursing-hazards-ac053997",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_occ_health_exam": {
+    "kb": "kb-occupational-health-nursing-health-exam-3b946e36",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_occ_toxin_diseases": {
+    "kb": "kb-occupational-health-nursing-disease-8019f2e3",
+    "primary": "kb",
+    "questions": 5
   },
   "tbl_OP_gestational_weight_gain": {
     "kb": "kb-prenatal-care-weight-gain-29557f4b",
@@ -423,6 +523,21 @@
     "kb": "kb-thyroid-nodules-cancer-types-eed5873b",
     "primary": "kb",
     "questions": 5
+  },
+  "tbl_pc_evaluation_types": {
+    "kb": "kb-health-education-program-evaluation-7ed34488",
+    "primary": "kb",
+    "questions": 13
+  },
+  "tbl_pc_hbm_components": {
+    "kb": "kb-health-promotion-hbm-6aa5c4ce",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_pc_ottawa_charter": {
+    "kb": "kb-health-promotion-ottawa-b6fa3503",
+    "primary": "kb",
+    "questions": 12
   },
   "tbl_pediatric_gastroenteritis_viruses": {
     "kb": "kb-rna-viruses-gastroenteritis-comparison",
@@ -608,5 +723,10 @@
     "kb": "kb-prions-prion-bd384146",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_vital_statistics_population_dependency": {
+    "kb": "kb-vital-statistics-dependency-dd01e9bb",
+    "primary": "kb",
+    "questions": 6
   }
 }
