@@ -88,11 +88,10 @@ cd rnhighpass-quiz
 cd database && .venv/bin/python scripts/sync_all.py && cd ..                    # 題目、標籤、小節寫進 Supabase
 database/.venv/bin/python database/scripts/resolve_knowledge_questions.py        # 知識頁各段落的規則重查(新題會進來)
 database/.venv/bin/python database/scripts/export_knowledge_questions.py         # 知識頁「N 題相關考題」
-database/.venv/bin/python database/scripts/export_quiz_index.py                 # 刷題頁的題數索引(public/quiz-index.json)，沒跑新題不會出現在刷題頁的題數與梯次選單
-database/.venv/bin/python database/scripts/export_search_index.py               # 搜尋頁的本機搜尋包(public/search-data/)，沒跑新題搜不到、梯次篩選也沒有新梯次
+./database/scripts/export_all_static.sh                                          # 依序重跑 export_quiz_index、export_search_index、export_mock_papers、export_static_content
 ```
 
-搜尋包在瀏覽器裡查，不打 Supabase。題目改詳解、改章節，或筆記、比較表改過之後也要重跑；跑完會印出各包大小(內外最大，壓縮後約 0.8 MB)。知識頁改過則由 `node scripts/build-knowledge.mjs` 重產 `public/knowledge-data/search.json`，搜尋頁直接讀它
+`export_all_static.sh` 會一次更新刷題索引(`public/quiz-index.json`)、本機搜尋包(`public/search-data/`)、模擬考卷(`src/data/mock-exam/`)與網站內容靜態檔(`public/content-data/`)。題目改詳解、改章節，或筆記、比較表改過之後都要重跑這支並重新部署，網站才會顯示最新內容（建置時會核對 `public/content-data/version.json` 與 `public/quiz-index.json` 題數是否一致）。知識頁改過則由 `node scripts/build-knowledge.mjs` 重產 `public/knowledge-data/search.json`，搜尋頁直接讀它
 
 新題被規則抓到頁尾「綜合考題」的，分進段落：
 
@@ -108,8 +107,8 @@ node scripts/build-knowledge.mjs
 
 ## 6. 模擬考站與部署
 
-- 主站「歷年考題模擬」直接讀 Supabase，不用改
-- 模擬考站(exam.rnhighpass.com)：`database/scripts/export_mock_papers.py` 的 `SITTINGS` 加新梯次(目前放最近 3 梯)，跑完另外部署 exam 站
+- 主站「歷年考題模擬」改讀 `public/content-data/` 靜態檔，跑完 `export_all_static.sh` 並部署主站就會出現新梯次
+- 模擬考站(exam.rnhighpass.com)：`database/scripts/export_mock_papers.py` 的 `SITTINGS` 加新梯次(目前放最近 3 梯)，跑完 `export_all_static.sh` 後另外部署 exam 站
 - 主站部署照 [deploy-size-plan.md](deploy-size-plan.md)，commit 網站 repo
 - 更新 [knowledge-progress.md](knowledge-progress.md) 的「目前狀態」(題數、涵蓋)
 
