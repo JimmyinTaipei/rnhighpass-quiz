@@ -17,7 +17,7 @@ export function RelatedCards({ groups, usedBy, showDraft }: RelatedCardsProps) {
       {groups.map((g) => (
         <div key={g.key}>
           <h3 className="mb-1 text-base font-semibold text-deep">
-            {g.label} <span className="text-sm font-normal text-muted">{g.articles.length}</span>
+            {g.label} <span className="text-meta font-normal text-muted">{g.articles.length}</span>
           </h3>
           <ReferenceArticles articles={g.articles} showDraft={showDraft} />
         </div>
@@ -25,7 +25,7 @@ export function RelatedCards({ groups, usedBy, showDraft }: RelatedCardsProps) {
       {usedBy.length > 0 && (
         <div>
           <h3 className="mb-1 text-base font-semibold text-deep">
-            相關疾病 <span className="text-sm font-normal text-muted">{usedBy.length}</span>
+            相關疾病 <span className="text-meta font-normal text-muted">{usedBy.length}</span>
           </h3>
           <ReferenceArticles articles={usedBy} showDraft={showDraft} />
         </div>

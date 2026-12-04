@@ -203,7 +203,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
         isPanel ? "px-4 pb-8 sm:px-6" : "on-white bg-card md:rounded-card md:border md:border-line md:p-8"
       }
     >
-      <nav aria-label="麵包屑" className="mb-2 flex flex-wrap items-center gap-1 text-sm text-muted">
+      <nav aria-label="麵包屑" className="mb-2 flex flex-wrap items-center gap-1 text-meta text-muted">
         <Link href="/learn" className="hover:text-deep">
           知識庫
         </Link>
@@ -248,14 +248,14 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
           </div>
         </div>
-        {article.subtitle && <p className="mt-1 text-lg text-ink">{article.subtitle}</p>}
+        {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
         {ctx.editSlug && (
           <div className="mt-2">
             <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />
           </div>
         )}
         {summaryBits.length > 0 && (
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-2 text-meta text-muted">
             {summaryBits.join("・")}・
             <a href={`#extended-learning-${variant}-${slug}`} className="font-medium text-accent hover:text-deep hover:underline">
               延伸學習 ↓
@@ -264,9 +264,9 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
         )}
         {/* 草稿標記只給管理者看,學生端不出現這個字樣 */}
         {admin && !article.reviewed && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-meta">
             <span
-              className="inline-flex items-center gap-1 rounded-full bg-[#FDF3E3] px-2.5 py-1 font-medium text-[#8A5200]"
+              className="inline-flex items-center gap-1 rounded-full bg-warning-bg px-2.5 py-1 font-medium text-warning-ink"
               title="內容由 AI 協助整理,尚待人工審閱"
             >
               <FilePenLine size={13} /> 草稿・待審閱
@@ -275,7 +275,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
         )}
         {examStats && <ExamPresence slug={slug} stats={examStats} links={topicLinks} />}
         {basicsUsers.length > 0 && (
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-meta text-muted">
             這頁是以下頁面的「想打好基礎」：
             {basicsUsers.map((a, i) => (
               <span key={a.slug}>
@@ -302,7 +302,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
           aria-labelledby={`extended-learning-${variant}-${slug}`}
           className="mt-8 border-t-2 border-card-border pt-5"
         >
-          <h2 id={`extended-learning-${variant}-${slug}`} className="mb-4 text-lg font-bold text-deep">延伸學習</h2>
+          <h2 id={`extended-learning-${variant}-${slug}`} className="mb-4 text-title font-bold text-deep">延伸學習</h2>
           <div className="space-y-4">
             <RelatedCards groups={relatedGroups} usedBy={relatedDiseases} showDraft={admin} />
             <SeeAlso citing={groupCitingBySystem(citing)} group={group} siblings={siblings} alsoIn={alsoIn} showDraft={admin} />
@@ -311,7 +311,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
       )}
 
       {article.references.length > 0 && (
-        <footer className="mt-10 border-t border-card-border pt-5 text-sm text-ink">
+        <footer className="mt-10 border-t border-card-border pt-5 text-ui text-ink">
           <h2 className="mb-2 font-semibold text-deep">參考資料</h2>
           <ol className="list-decimal space-y-1 pl-5">
             {article.references.map((r) => (
@@ -327,7 +327,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-xs text-muted">
+          <p className="mt-4 text-meta text-muted">
             本頁內容依上列指引與教科書重新整理撰寫,僅供國考複習,不可取代臨床判斷與最新指引。
             {article.updated && ` 最後更新:${article.updated}。`}
           </p>

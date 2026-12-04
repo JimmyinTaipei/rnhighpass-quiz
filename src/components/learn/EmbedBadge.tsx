@@ -35,7 +35,7 @@ export function EmbedBadge({ places }: { places: KnowledgePreview[] }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         title={`這段內容被 ${places.length} 處引用`}
-        className="min-w-6 rounded bg-sidebar px-1.5 py-0.5 text-xs font-semibold tabular-nums text-muted hover:bg-mid hover:text-deep"
+        className="min-w-6 rounded-chip bg-sidebar px-1.5 py-0.5 text-meta font-semibold tabular-nums text-muted hover:bg-mid hover:text-deep"
       >
         {places.length}
       </button>
@@ -45,15 +45,15 @@ export function EmbedBadge({ places }: { places: KnowledgePreview[] }) {
           <motion.div
             key="places"
             {...overlayMotion("popover", reduce)}
-            className="absolute right-0 z-30 mt-1 w-64 origin-top-right rounded-card border border-card-border bg-card p-2 shadow-lg"
+            className="absolute right-0 z-30 mt-1 w-64 origin-top-right rounded-card border border-card-border bg-card p-2 shadow-pop"
           >
-            <p className="px-2 py-1 text-xs text-muted">引用這段內容的地方</p>
+            <p className="px-2 py-1 text-meta text-muted">引用這段內容的地方</p>
             <ul>
               {places.map((p) => (
                 <li key={p.key}>
                   <Link
                     href={p.href}
-                    className="block rounded px-2 py-1.5 text-sm text-ink hover:bg-surface-hover"
+                    className="block rounded-chip px-2 py-1.5 text-ui text-ink hover:bg-surface-hover"
                   >
                     <span className="font-medium text-deep">{p.articleTitle}</span>
                     {p.number !== null && (

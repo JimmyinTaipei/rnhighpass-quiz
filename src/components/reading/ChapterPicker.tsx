@@ -46,7 +46,7 @@ export function ChapterPicker({
   }, [open]);
 
   const itemClass =
-    "flex items-baseline gap-2 rounded px-2 py-1.5 text-sm transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none";
+    "flex items-baseline gap-2 rounded-chip px-2 py-1.5 text-ui transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none";
 
   return (
     <div ref={rootRef} className="relative min-w-0 flex-1">
@@ -56,7 +56,7 @@ export function ChapterPicker({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`換章節，目前是 ${current?.chapterNo ?? ""} ${current?.title ?? ""}`}
-        className="flex w-full items-start gap-1 rounded px-2 py-1 text-left text-sm font-semibold text-subj-deep transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
+        className="flex w-full items-start gap-1 rounded-chip px-2 py-1 text-left text-ui font-semibold text-subj-deep transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <span className="min-w-0 flex-1">
           {current?.chapterNo} {current?.title}
@@ -73,7 +73,7 @@ export function ChapterPicker({
             key="menu"
             {...overlayMotion("popover", reduce)}
             id={menuId}
-            className="absolute left-0 z-20 mt-1 max-h-[60vh] w-[calc(100%+5.25rem)] origin-top overflow-y-auto rounded-card bg-card p-1.5 shadow-lg ring-1 ring-card-border"
+            className="absolute left-0 z-20 mt-1 max-h-[60vh] w-[calc(100%+5.25rem)] origin-top overflow-y-auto rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
           >
             <Link href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
               <LayoutGrid size={14} className="shrink-0 self-center text-muted" />
@@ -95,7 +95,7 @@ export function ChapterPicker({
                   {isCurrent ? (
                     <Check size={14} className="shrink-0 self-center text-subj-accent" />
                   ) : (
-                    c.questionCount > 0 && <span className="shrink-0 text-xs text-muted tabular-nums">{c.questionCount} 題</span>
+                    c.questionCount > 0 && <span className="shrink-0 text-meta text-muted tabular-nums">{c.questionCount} 題</span>
                   )}
                 </Link>
               );

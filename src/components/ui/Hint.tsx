@@ -138,7 +138,7 @@ export function Hint({ content, children, onClick, onFocus, onBlur, onPointerDow
           ref={bubble}
           id={id}
           role="tooltip"
-          className="fixed z-50 w-max max-w-[min(20rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto break-words rounded-card border border-card-border bg-card px-3 py-2 text-sm leading-relaxed text-ink shadow-lg"
+          className="fixed z-50 w-max max-w-[min(20rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto break-words rounded-card border border-card-border bg-card px-3 py-2 text-ui leading-relaxed text-ink shadow-pop"
           // 動態座標是浮層定位所需；外觀全部沿用既有 tokens
           style={{ left: position?.left ?? 0, top: position?.top ?? 0, visibility: position ? "visible" : "hidden" }}
           onPointerEnter={clearTimer}

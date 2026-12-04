@@ -21,7 +21,7 @@ export function TocDrawer({ open, onOpen, onClose, children, hideAt = "lg" }: { 
       <button
         type="button"
         onClick={onOpen}
-        className={`fixed right-4 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+1rem+2.75rem+0.75rem)] z-30 flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-sm font-medium text-on-accent shadow-md transition-[opacity,translate] duration-200 ease-out hover:opacity-90 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 md:right-6 md:bottom-[calc(1.5rem+2.75rem+0.75rem)] ${HIDE[hideAt]} ${
+        className={`fixed right-4 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+1rem+2.75rem+0.75rem)] z-30 flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-ui font-medium text-on-accent shadow-pop transition-[opacity,translate] duration-200 ease-out hover:opacity-90 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 md:right-6 md:bottom-[calc(1.5rem+2.75rem+0.75rem)] ${HIDE[hideAt]} ${
           hidden ? "pointer-events-none translate-y-3 opacity-0" : ""
         }`}
       >
@@ -35,15 +35,15 @@ export function TocDrawer({ open, onOpen, onClose, children, hideAt = "lg" }: { 
               {...overlayMotion("scrim", reduce)}
               type="button"
               aria-label="關閉"
-              className="absolute inset-0 bg-black/30"
+              className="absolute inset-0 bg-(--scrim)"
               onClick={onClose}
             />
             <motion.div
               {...overlayMotion("sheet", reduce)}
-              className="absolute inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto rounded-t-2xl bg-card p-4 pb-8 shadow-xl"
+              className="absolute inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto rounded-t-card bg-card p-4 pb-8 shadow-pop"
             >
               <div className="mb-2 flex justify-end">
-                <button type="button" onClick={onClose} className="rounded p-1 text-muted hover:bg-surface-hover" aria-label="關閉">
+                <button type="button" onClick={onClose} className="rounded-chip p-1 text-muted hover:bg-surface-hover" aria-label="關閉">
                   <X size={18} />
                 </button>
               </div>

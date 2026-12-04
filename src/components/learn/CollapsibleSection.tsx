@@ -21,8 +21,8 @@ interface CollapsibleSectionProps {
 }
 
 const HEADING_STYLE: Record<number, string> = {
-  2: "text-xl font-bold text-deep",
-  3: "text-lg font-semibold text-deep",
+  2: "text-title font-bold text-deep",
+  3: "text-body font-semibold text-deep",
   4: "text-base font-semibold text-strong",
   5: "text-base font-medium text-strong",
 };
@@ -80,7 +80,7 @@ export function CollapsibleSection({
               ctx?.toggle(id);
             }}
             aria-expanded={!collapsed}
-            className="-ml-1 flex min-w-0 max-w-full items-start gap-1.5 rounded px-1 py-0.5 text-left hover:bg-surface-hover"
+            className="-ml-1 flex min-w-0 max-w-full items-start gap-1.5 rounded-chip px-1 py-0.5 text-left hover:bg-surface-hover"
           >
             <ChevronRight
               size={depth === 2 ? 20 : 16}
@@ -96,7 +96,7 @@ export function CollapsibleSection({
               type="button"
               onClick={jumpToQuestions}
               title="跳到這一段的考題"
-              className="relative shrink-0 self-center rounded-full bg-fill px-2 py-0.5 text-xs font-medium whitespace-nowrap text-ink tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
+              className="relative shrink-0 self-center rounded-full bg-fill px-2 py-0.5 text-meta font-medium whitespace-nowrap text-ink tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
             >
               {questionCount} 題 ↓
             </button>

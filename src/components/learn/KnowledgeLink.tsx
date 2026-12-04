@@ -37,14 +37,14 @@ export function PreviewCard({ preview, className = "" }: { preview: KnowledgePre
   return (
     <div className={className}>
       {showCrumbs && (
-        <p className="mb-1 truncate text-xs text-muted">{crumbs.join(" › ")}</p>
+        <p className="mb-1 truncate text-meta text-muted">{crumbs.join(" › ")}</p>
       )}
       <p className="font-semibold text-deep">
         {preview.number && <span className="mr-1 tabular-nums">{preview.number}</span>}
         {preview.title}
       </p>
       {preview.summary && (
-        <p className="mt-1.5 line-clamp-4 text-sm leading-relaxed text-ink">{preview.summary}</p>
+        <p className="mt-1.5 line-clamp-4 text-ui leading-relaxed text-ink">{preview.summary}</p>
       )}
     </div>
   );
@@ -184,13 +184,13 @@ export function KnowledgeLink({ href, target, preview, children }: KnowledgeLink
               width: CARD_WIDTH,
               transform: pos.placement === "above" ? "translateY(-100%)" : undefined,
             }}
-            className="fixed z-50 rounded-card border border-card-border bg-card p-3.5 shadow-lg"
+            className="fixed z-50 rounded-card border border-card-border bg-card p-3.5 shadow-pop"
           >
             <PreviewCard preview={preview} />
             <Link
               href={href}
               onClick={navigate}
-              className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-deep"
+              className="mt-2.5 inline-flex items-center gap-1 text-ui font-medium text-accent hover:text-deep"
             >
               前往 <ArrowRight size={14} />
             </Link>

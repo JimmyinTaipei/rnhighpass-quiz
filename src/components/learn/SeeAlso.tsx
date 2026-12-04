@@ -80,7 +80,7 @@ export function SeeAlso({ citing, group, siblings, alsoIn, showDraft = false }: 
                 <li key={d.id}>
                   <Link
                     href={`/learn/system/${d.id}`}
-                    className="inline-block px-3 py-2 text-sm font-medium text-deep hover:bg-surface-hover"
+                    className="inline-block px-3 py-2 text-ui font-medium text-deep hover:bg-surface-hover"
                   >
                     {d.name}
                   </Link>

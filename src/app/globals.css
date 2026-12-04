@@ -311,7 +311,7 @@ body {
    內文排版。沒有引入 @tailwindcss/typography:只需要少數元素,
    而且表格/清單要跟站內既有 token 一致。 */
 /* 內文深灰、粗體黑色加粗：靠深淺＋粗細區分重點，藍色只留給連結(UI 體檢第 2 輪 N2 方案 B) */
-.kb-prose { color: #48484A; line-height: 1.85; overflow-wrap: break-word; } /* 長英文字、網址必要時斷行 */
+.kb-prose { color: #48484A; font-size: var(--text-body); line-height: 1.85; overflow-wrap: break-word; } /* 長英文字、網址必要時斷行 */
 .kb-prose > * + *, .kb-callout-body > * + * { margin-top: 0.75rem; }
 .kb-prose p, .kb-callout-body p { margin-top: 0.6rem; }
 .kb-prose ul, .kb-callout-body ul { list-style: disc; padding-left: 1.4rem; margin-top: 0.5rem; }

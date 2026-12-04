@@ -83,7 +83,7 @@ export function KnowledgePanel({ title, fullHref, children }: KnowledgePanelProp
         type="button"
         aria-label="關閉知識面板"
         onClick={close}
-        className="fixed inset-0 z-40 bg-black/30 md:hidden"
+        className="fixed inset-0 z-40 bg-(--scrim) md:hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: closing ? 0 : 1 }}
         transition={{ duration: reduce ? 0.15 : 0.2 }}
@@ -93,7 +93,7 @@ export function KnowledgePanel({ title, fullHref, children }: KnowledgePanelProp
         tabIndex={-1}
         role="dialog"
         aria-label={title}
-        className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] flex-col overflow-hidden rounded-t-2xl bg-card shadow-2xl outline-none md:inset-y-0 md:right-0 md:left-auto md:h-auto md:pt-(--safe-top) md:w-[min(560px,48vw)] md:rounded-none md:border-l md:border-card-border"
+        className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] flex-col overflow-hidden rounded-t-card bg-card shadow-pop outline-none md:inset-y-0 md:right-0 md:left-auto md:h-auto md:pt-(--safe-top) md:w-[min(560px,48vw)] md:rounded-none md:border-l md:border-card-border"
         initial={hidden}
         animate={shown}
         transition={transition}
@@ -122,10 +122,10 @@ export function KnowledgePanel({ title, fullHref, children }: KnowledgePanelProp
           >
             <X size={18} />
           </button>
-          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-deep">{title}</p>
+          <p className="min-w-0 flex-1 truncate text-ui font-semibold text-deep">{title}</p>
           <Link
             href={fullHref}
-            className="flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-surface-hover hover:text-deep"
+            className="flex items-center gap-1 rounded-full px-3 py-1.5 text-meta font-medium text-accent transition-colors hover:bg-surface-hover hover:text-deep"
           >
             <Maximize2 size={13} /> 完整頁面
           </Link>

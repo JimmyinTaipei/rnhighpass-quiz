@@ -22,7 +22,7 @@ export function ExpandableSummary({ text }: { text: string }) {
 
   return (
     <div className="mt-2">
-      <p ref={ref} className={`whitespace-pre-line text-sm text-ink ${open ? "" : "line-clamp-3 sm:line-clamp-4"}`}>
+      <p ref={ref} className={`whitespace-pre-line text-ui text-ink ${open ? "" : "line-clamp-3 sm:line-clamp-4"}`}>
         {text}
       </p>
       {(overflow || open) && (
@@ -30,7 +30,7 @@ export function ExpandableSummary({ text }: { text: string }) {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="mt-1 text-xs font-medium text-accent hover:text-deep hover:underline"
+          className="mt-1 text-meta font-medium text-accent hover:text-deep hover:underline"
         >
           {open ? "收合" : "展開"}
         </button>

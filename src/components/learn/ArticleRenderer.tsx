@@ -42,7 +42,7 @@ const MAX_EMBED_DEPTH = 2;
 const CALLOUT_STYLE = {
   exam: { icon: BookMarked, label: "國考重點", cls: "border-accent bg-light/60" },
   tip: { icon: Lightbulb, label: "小技巧", cls: "border-correct bg-correct-bg/60" },
-  warning: { icon: AlertTriangle, label: "注意", cls: "border-warning bg-[#FDF3E3]" },
+  warning: { icon: AlertTriangle, label: "注意", cls: "border-warning bg-warning-bg" },
   note: { icon: Info, label: "補充", cls: "border-card-border bg-page" },
 } as const;
 
@@ -55,7 +55,7 @@ function Callout({ kind, title, children }: { kind: CalloutKind; title?: string;
   const Icon = style.icon;
   return (
     <aside className={`kb-callout my-4 rounded-r-btn border-l-4 px-4 py-3 ${style.cls}`}>
-      <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-strong">
+      <p className="mb-1 flex items-center gap-1.5 text-ui font-semibold text-strong">
         <Icon size={16} className="shrink-0" />
         {title || style.label}
       </p>
@@ -72,10 +72,10 @@ function Figure({ src, alt, labels }: { src: string; alt: string; labels?: strin
   return (
     <figure className="my-5">
       {parsed ? <LabeledFigure src={src} alt={alt} labels={parsed} /> : <ZoomableFigureImage src={src} alt={alt} />}
-      <figcaption className="mt-2 text-center text-sm text-ink">
+      <figcaption className="mt-2 text-center text-ui text-ink">
         {alt}
         {credit && (
-          <span className="mt-0.5 block text-xs text-muted">
+          <span className="mt-0.5 block text-meta text-muted">
             圖:{credit.sourceUrl ? (
               <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-deep">
                 {credit.author}
@@ -137,11 +137,11 @@ function QuestionBlock({
     Object.fromEntries(questions.flatMap((q) => (m.has(q.id) ? [[q.id, m.get(q.id) as T]] : [])));
   return (
     <details id={anchor} className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card">
-      <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-sm font-semibold text-deep md:px-4 select-none hover:bg-surface-hover [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-ui font-semibold text-deep md:px-4 select-none hover:bg-surface-hover [&::-webkit-details-marker]:hidden">
         <ListChecks size={16} className="shrink-0 text-accent" />
         <span className="min-w-0">{label}</span>
-        <span className="ml-auto shrink-0 text-xs font-normal text-muted group-open:hidden">展開練習</span>
-        <span className="ml-auto hidden shrink-0 text-xs font-normal text-muted group-open:inline">收起</span>
+        <span className="ml-auto shrink-0 text-meta font-normal text-muted group-open:hidden">展開練習</span>
+        <span className="ml-auto hidden shrink-0 text-meta font-normal text-muted group-open:inline">收起</span>
       </summary>
       <div className="border-t border-card-border pt-3 md:p-4">
         <QuestionList
@@ -205,9 +205,9 @@ function EmbeddedBlock({ target, mode, ctx }: { target: string; mode?: string; c
   return (
     <div className="kb-embed my-4 border-l-[3px] border-accent py-1 pl-4">
       <div className="mb-1.5 flex items-start justify-between gap-3">
-        <Link href={hrefFor(target)} className="group min-w-0 text-sm">
+        <Link href={hrefFor(target)} className="group min-w-0 text-ui">
           <span className="font-semibold text-deep group-hover:underline">{embed.section.title}</span>
-          <span className="ml-2 text-xs text-muted">來自〈{embed.articleTitle}〉›</span>
+          <span className="ml-2 text-meta text-muted">來自〈{embed.articleTitle}〉›</span>
         </Link>
         <EmbedBadge places={places} />
       </div>
@@ -278,7 +278,7 @@ export function SectionView({ section, ctx }: { section: KnowledgeSection; ctx: 
       titleEditor={slug ? <SectionTitleEditor key={section.title} slug={slug} id={section.id} /> : undefined}    >
       {slug && <SectionBodyEditor slug={slug} id={section.id} />}
       {ctx.embedDepth === 0 && section.id === "questions" && (
-        <p className="mb-3 text-sm text-muted">尚未分配至個別段落的相關考題</p>
+        <p className="mb-3 text-meta text-muted">尚未分配至個別段落的相關考題</p>
       )}
       <div className="kb-prose">{renderHast(section.content, inner)}</div>
       {section.children.map((c) =>

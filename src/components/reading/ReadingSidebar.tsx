@@ -78,7 +78,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
             href={`/search?subject=${encodeURIComponent(subject.id)}`}
             title={`搜尋${subject.name}`}
             aria-label={`搜尋${subject.name}`}
-            className="rounded p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
+            className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
           >
             <Search size={16} />
           </Link>
@@ -87,7 +87,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
             onClick={() => setAllTopics(true)}
             title="全部展開"
             aria-label="全部展開"
-            className="rounded p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
+            className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
           >
             <ChevronsUpDown size={16} />
           </button>
@@ -96,7 +96,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
             onClick={() => setAllTopics(false)}
             title="全部收合"
             aria-label="全部收合"
-            className="rounded p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
+            className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
           >
             <ChevronsDownUp size={16} />
           </button>

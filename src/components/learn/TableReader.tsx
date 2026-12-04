@@ -62,7 +62,7 @@ export function TableReader({ tableId, title, onClose, children }: {
             </button>
           </header>
           <div className="kb-table-reader-content kb-prose">{children}</div>
-          <footer className="shrink-0 border-t border-card-border px-4 py-3 text-sm">
+          <footer className="shrink-0 border-t border-card-border px-4 py-3 text-ui">
             <Link href={`/tables/knowledge/${tableId}`} className="text-accent hover:underline" onClick={onClose}>開啟獨立頁面</Link>
           </footer>
         </div>

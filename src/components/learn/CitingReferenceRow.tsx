@@ -30,7 +30,7 @@ export function CitingReferenceRow({ article, showDraft = false }: { article: Ci
             aria-controls={id}
             aria-label={`${open ? "收起" : "展開"}${article.title}的引用段落（${sections.length}）`}
             onClick={() => setOpen(!open)}
-            className="flex shrink-0 items-center gap-1 px-2 py-2 text-sm text-muted hover:text-deep"
+            className="flex shrink-0 items-center gap-1 px-2 py-2 text-meta text-muted hover:text-deep"
           >
             段落 {sections.length}
             <ChevronDown size={14} aria-hidden className={open ? "rotate-180" : ""} />
@@ -38,13 +38,13 @@ export function CitingReferenceRow({ article, showDraft = false }: { article: Ci
         )}
       </div>
       {sections.length > 0 && (
-        <ul id={id} hidden={!open} className="mx-3 mb-2 border-l border-card-border pl-3 text-sm">
+        <ul id={id} hidden={!open} className="mx-3 mb-2 border-l border-card-border pl-3 text-ui">
           {sections.map((p) => (
             <li key={p.key}>
               <Link href={p.href} className="inline-block px-2 py-1 text-ink hover:bg-surface-hover hover:text-deep">
                 {p.number}{p.title}
               </Link>
-              {p.embedded && <span className="ml-1 text-xs text-accent">嵌入</span>}
+              {p.embedded && <span className="ml-1 text-meta text-accent">嵌入</span>}
             </li>
           ))}
         </ul>

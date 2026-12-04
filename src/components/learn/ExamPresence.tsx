@@ -44,7 +44,7 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
         {/* 規格 A 第五節第 1 段：頁首是 S6(依章節對照)，跟段落的「本段練習」是兩套 */}
         <p className="flex items-baseline gap-1.5">
           <span className="text-ui text-ink">相關考題</span>
-          <span className="text-2xl font-bold tabular-nums text-deep">{stats.total}</span>
+          <span className="text-display font-bold tabular-nums text-deep">{stats.total}</span>
           <span className="text-ui text-ink">題</span>
           <span className="text-meta text-muted">（依章節對照）</span>
         </p>
@@ -59,10 +59,10 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
       </div>
       {stats.total > 0 && <p className="mt-1 text-meta text-muted">{ARTICLE_SLOT_NOTE}</p>}
       {stats.total === 0 && (
-        <p className="mt-1 text-xs text-muted">分章題本裡還沒有直接考這個主題的題目。</p>
+        <p className="mt-1 text-meta text-muted">分章題本裡還沒有直接考這個主題的題目。</p>
       )}
 
-      <p className="mt-3 mb-1.5 text-xs font-medium text-muted">出現在</p>
+      <p className="mt-3 mb-1.5 text-meta font-medium text-muted">出現在</p>
       <ExamPlaceList places={places} />
     </section>
   );
