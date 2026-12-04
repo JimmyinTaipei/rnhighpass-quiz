@@ -48,6 +48,23 @@ export function rangeChapterCountText(main: number, cross: number): string {
   return `範圍內：${chapterCountText(main, cross)}`;
 }
 
+/** 全域範圍篩選後的兩段題數：「範圍內 X 題／歷年 Y 題」(規格 D 第五節) */
+export function scopeCountText(shown: number, total: number): string {
+  return `範圍內 ${shown.toLocaleString("zh-TW")} 題／歷年 ${total.toLocaleString("zh-TW")} 題`;
+}
+
+/** 章節頁套用梯次範圍時的題數：「範圍內 X 題／歷年 Y 題（主章）・跨章收錄 A／B 題」(沒有跨章時只寫前段) */
+export function scopeChapterCountText(
+  shownMain: number,
+  totalMain: number,
+  shownCross: number,
+  totalCross: number,
+): string {
+  const mainPart = scopeCountText(shownMain, totalMain);
+  if (totalCross === 0) return mainPart;
+  return `${mainPart}（主章）・跨章收錄 ${shownCross.toLocaleString("zh-TW")}／${totalCross.toLocaleString("zh-TW")} 題`;
+}
+
 /** 考點總覽章頁首：「歷年 150 題（含跨章收錄）」(口徑規則 3) */
 export function chapterFrequencyText(count: number): string {
   return `${questionCountText("S4", count)}（含跨章收錄）`;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { toJsxRuntime, type Components } from "hast-util-to-jsx-runtime";
 import type { Root } from "hast";
 import { visit } from "unist-util-visit";
-import { AlertTriangle, BookMarked, Info, Lightbulb, ListChecks } from "lucide-react";
+import { AlertTriangle, BookMarked, Info, Lightbulb } from "lucide-react";
 import type { ChapterRef } from "@/lib/data";
 import { hrefFor, imageCredits, knowledgeIndex, previewFor } from "@/lib/knowledge";
 import type { FigureLabel, KnowledgeArticle, KnowledgeSection, KnowledgePreview } from "@/lib/knowledge/types";
@@ -14,7 +14,7 @@ import { BasicsBox } from "./BasicsBox";
 import { EmbedBadge } from "./EmbedBadge";
 import { KnowledgeLink } from "./KnowledgeLink";
 import { LabeledFigure } from "./LabeledFigure";
-import { QuestionList } from "./QuestionList";
+import { ScopedQuestionBlock } from "./ScopedQuestionBlock";
 import { ScrollableTable } from "./ScrollableTable";
 import { ZoomableFigureImage } from "./ZoomableFigureImage";
 import { isMergedExamPoints } from "./toc";
@@ -122,12 +122,12 @@ export const questionsAnchor = (sectionId: string) => `${sectionId}--questions`;
 
 function QuestionBlock({
   questions,
-  label,
+  titlePrefix,
   anchor,
   ctx,
 }: {
   questions: Question[];
-  label: string;
+  titlePrefix: string;
   anchor?: string;
   ctx: RenderContext;
 }) {
@@ -136,27 +136,19 @@ function QuestionBlock({
   const pick = <T,>(m: Map<string, T>) =>
     Object.fromEntries(questions.flatMap((q) => (m.has(q.id) ? [[q.id, m.get(q.id) as T]] : [])));
   return (
-    <details id={anchor} className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card">
-      <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-ui font-semibold text-deep md:px-4 select-none hover:bg-surface-hover [&::-webkit-details-marker]:hidden">
-        <ListChecks size={16} className="shrink-0 text-accent" />
-        <span className="min-w-0">{label}</span>
-        <span className="ml-auto shrink-0 text-meta font-normal text-muted group-open:hidden">展開練習</span>
-        <span className="ml-auto hidden shrink-0 text-meta font-normal text-muted group-open:inline">收起</span>
-      </summary>
-      <div className="border-t border-card-border pt-3 md:p-4">
-        <QuestionList
-          questions={questions}
-          isLoggedIn={ctx.isLoggedIn}
-          devMode={ctx.devMode}
-          // 比較表內容由 modal 按需載入，只傳 id 與標題給 client
-          tables={Object.fromEntries(
-            Object.entries(pick(ctx.tablesByQuestion)).map(([id, ts]) => [id, ts.map((t) => ({ id: t.id, title: t.title }))]),
-          )}
-          otherChapters={pick(ctx.otherChaptersByQuestion)}
-          diseaseTags={pick(ctx.diseaseTagsByQuestion)}
-        />
-      </div>
-    </details>
+    <ScopedQuestionBlock
+      questions={questions}
+      titlePrefix={titlePrefix}
+      anchor={anchor}
+      isLoggedIn={ctx.isLoggedIn}
+      devMode={ctx.devMode}
+      // 比較表內容由 modal 按需載入，只傳 id 與標題給 client
+      tables={Object.fromEntries(
+        Object.entries(pick(ctx.tablesByQuestion)).map(([id, ts]) => [id, ts.map((t) => ({ id: t.id, title: t.title }))]),
+      )}
+      otherChapters={pick(ctx.otherChaptersByQuestion)}
+      diseaseTags={pick(ctx.diseaseTagsByQuestion)}
+    />
   );
 }
 
@@ -164,7 +156,7 @@ function QuestionBlock({
 function RelatedQuestions({ qkey, ctx }: { qkey: string; ctx: RenderContext }) {
   if (ctx.hoistQuestions) return null;
   const questions = ctx.questions.get(qkey) ?? [];
-  return <QuestionBlock questions={questions} label={`綜合考題・${questions.length} 題`} ctx={ctx} />;
+  return <QuestionBlock questions={questions} titlePrefix="綜合考題" ctx={ctx} />;
 }
 
 function EmbeddedBlock({ target, mode, ctx }: { target: string; mode?: string; ctx: RenderContext }) {
@@ -274,6 +266,7 @@ export function SectionView({ section, ctx }: { section: KnowledgeSection; ctx: 
       number={section.number}
       title={section.title}
       questionCount={own.length}
+      questionIds={own.length > 0 ? own.map((q) => q.id) : undefined}
       questionsAnchor={questionsAnchor(section.id)}
       titleEditor={slug ? <SectionTitleEditor key={section.title} slug={slug} id={section.id} /> : undefined}    >
       {slug && <SectionBodyEditor slug={slug} id={section.id} />}
@@ -293,7 +286,7 @@ export function SectionView({ section, ctx }: { section: KnowledgeSection; ctx: 
       )}
       <QuestionBlock
         questions={own}
-        label={`本段練習・${own.length} 題`}
+        titlePrefix="本段練習"
         anchor={questionsAnchor(section.id)}
         ctx={ctx}
       />

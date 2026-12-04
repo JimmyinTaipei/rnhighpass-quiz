@@ -8,10 +8,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronRight, History, Search, SlidersHorizontal, X } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
-import { Badge, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
+import { Badge, Button, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
+import { scopeRangeLabel } from "@/lib/global-scope";
+import { usePreferences } from "@/lib/preferences";
 import { SOURCE_EXAMPLE } from "@/lib/question-ref";
-import { sittingLabel } from "@/lib/sitting-filter";
+import { isFiltering, sittingLabel } from "@/lib/sitting-filter";
 import { searchHref, withSearchReturn, type SearchScope, type SearchState } from "@/lib/search";
 import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
 import { searchMeta } from "@/lib/local-search/meta";
@@ -65,6 +67,8 @@ export function SearchApp({ initial, domains, categories }: {
   domains: Record<string, string>;
   categories: Record<string, string>;
 }) {
+  const prefs = usePreferences();
+  const globalScope = prefs.scope && isFiltering(prefs.scope) ? prefs.scope : null;
   const [text, setText] = useState(initial.q);
   const [q, setQ] = useState(initial.q);
   const composing = useRef(false);
@@ -235,6 +239,18 @@ export function SearchApp({ initial, domains, categories }: {
             <option value="">不限</option>
             {[...searchMeta.sittings].reverse().map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
           </FilterSelect>
+          {globalScope && (
+            <Button
+              variant="gray"
+              onClick={() => {
+                setFrom(globalScope.from ?? "");
+                setTo(globalScope.to ?? "");
+              }}
+              title={`套用全域範圍（${scopeRangeLabel(globalScope)}）`}
+            >
+              用我的範圍
+            </Button>
+          )}
           {subject && <FilterSelect label="章節" value={chapter} onChange={setChapter} className="min-w-0 flex-1 basis-48">
             <option value="">本科全部章節</option>
             {Object.entries(searchMeta.chapters).filter(([, c]) => c[0] === subject).map(([id, c]) => <option key={id} value={id}>{c[1]} {c[2]}</option>)}

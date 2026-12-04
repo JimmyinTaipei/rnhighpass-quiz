@@ -1,0 +1,100 @@
+"use client";
+
+import { useMemo } from "react";
+import { ListChecks } from "lucide-react";
+import { Button, LinkButton } from "@/components/ui/primitives";
+import { useArticle } from "@/components/learn/ArticleShell";
+import { QuestionList } from "@/components/learn/QuestionList";
+import { isScopeNarrowerThan } from "@/lib/global-scope";
+import type { ChapterRef } from "@/lib/data";
+import { scopeCountText } from "@/lib/question-sets";
+import { isFiltering, matchesSittingId, sittingsOf, type SittingFilter } from "@/lib/sitting-filter";
+import type { ComparisonTable, Question } from "@/lib/types";
+
+const EMPTY_FILTER: SittingFilter = { from: null, to: null };
+
+interface ScopedQuestionBlockProps {
+  questions: Question[];
+  /** 區塊前綴：「本段練習」或「綜合考題」 */
+  titlePrefix: string;
+  anchor?: string;
+  isLoggedIn: boolean;
+  devMode: boolean;
+  tables: Record<string, Pick<ComparisonTable, "id" | "title">[]>;
+  otherChapters: Record<string, ChapterRef[]>;
+  diseaseTags: Record<string, string[]>;
+}
+
+/**
+ * 知識頁段落與頁尾的考題折疊區塊：依 ArticleShell 的梯次範圍（網址 ＞ 全域 ＞ 全部）直接用題目 ID 篩選。
+ */
+export function ScopedQuestionBlock({
+  questions,
+  titlePrefix,
+  anchor,
+  isLoggedIn,
+  devMode,
+  tables,
+  otherChapters,
+  diseaseTags,
+}: ScopedQuestionBlockProps) {
+  const article = useArticle();
+  const filter = article?.examFilter ?? EMPTY_FILTER;
+
+  const allSittings = useMemo(() => sittingsOf(questions), [questions]);
+  const shown = useMemo(
+    () => (isFiltering(filter) ? questions.filter((q) => matchesSittingId(q.id, filter)) : questions),
+    [questions, filter],
+  );
+  const isNarrowed =
+    isScopeNarrowerThan(filter, allSittings) ||
+    (isFiltering(filter) && shown.length < questions.length);
+
+  const label = isNarrowed
+    ? `${titlePrefix}・${scopeCountText(shown.length, questions.length)}`
+    : `${titlePrefix}・${questions.length} 題`;
+
+  return (
+    <details id={anchor} className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card">
+      <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-ui font-semibold text-blue-deep select-none hover:bg-hover md:px-4 [&::-webkit-details-marker]:hidden">
+        <ListChecks size={16} aria-hidden className="shrink-0 text-blue-accent" />
+        <span className="min-w-0 tabular-nums">{label}</span>
+        <span className="ml-auto shrink-0 text-meta font-normal text-ink-muted group-open:hidden">
+          展開練習
+        </span>
+        <span className="ml-auto hidden shrink-0 text-meta font-normal text-ink-muted group-open:inline">
+          收起
+        </span>
+      </summary>
+      <div className="border-t border-line pt-3 md:p-4">
+        {isNarrowed && (
+          <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-meta text-ink-muted tabular-nums">
+              {scopeCountText(shown.length, questions.length)}
+            </span>
+            <LinkButton href="/me#scope" variant="plain">
+              改範圍
+            </LinkButton>
+            <Button variant="plain" onClick={article?.showAllExams}>
+              看全部
+            </Button>
+          </div>
+        )}
+        {shown.length === 0 ? (
+          <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
+            目前範圍內沒有這一段的題目
+          </p>
+        ) : (
+          <QuestionList
+            questions={shown}
+            isLoggedIn={isLoggedIn}
+            devMode={devMode}
+            tables={tables}
+            otherChapters={otherChapters}
+            diseaseTags={diseaseTags}
+          />
+        )}
+      </div>
+    </details>
+  );
+}

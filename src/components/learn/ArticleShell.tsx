@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
@@ -8,9 +9,14 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useSearchParams } from "next/navigation";
 import { DesktopBackLink } from "@/components/shell/DesktopBackBar";
 import { TocDrawer } from "@/components/shell/TocDrawer";
+import { usePreferences } from "@/lib/preferences";
+import { isFiltering, parseSittingFilter, type SittingFilter } from "@/lib/sitting-filter";
 import type { TocNode } from "./toc";
+
+const EMPTY_FILTER: SittingFilter = { from: null, to: null };
 
 interface ArticleContextValue {
   slug: string;
@@ -21,6 +27,14 @@ interface ArticleContextValue {
   collapseAll: () => void;
   /** 展開祖先、捲過去、閃一下,並把 #id 寫進網址 */
   reveal: (id: string, opts?: { push?: boolean }) => void;
+  /** 知識頁考題區目前生效的梯次範圍（網址 from/to ＞ 全域範圍 ＞ 全部） */
+  examFilter: SittingFilter;
+  /** 使用者是否設定了全域範圍 */
+  hasGlobalScope: boolean;
+  /** 本頁考題暫時顯示全部歷年 */
+  showAllExams: () => void;
+  /** 恢復套用全域範圍 */
+  restoreExamScope: () => void;
 }
 
 const ArticleContext = createContext<ArticleContextValue | null>(null);
@@ -60,6 +74,16 @@ interface ArticleShellProps {
  * 摺疊狀態放這裡而不是各段落自己記:「全部收合」與「跳到某段要先展開祖先」
  * 都需要一個看得到整棵樹的地方。
  */
+function UrlSittingSync({ onChange }: { onChange: (filter: SittingFilter) => void }) {
+  const sp = useSearchParams();
+  const rawFrom = sp.get("from") ?? undefined;
+  const rawTo = sp.get("to") ?? undefined;
+  useEffect(() => {
+    onChange(parseSittingFilter({ from: rawFrom, to: rawTo }));
+  }, [rawFrom, rawTo, onChange]);
+  return null;
+}
+
 export function ArticleShell({
   slug,
   toc,
@@ -69,7 +93,47 @@ export function ArticleShell({
   initialId,
 }: ArticleShellProps) {
   const isPanel = variant === "panel";
+  const prefs = usePreferences();
+  const [urlFilter, setUrlFilter] = useState<SittingFilter>(EMPTY_FILTER);
+  const [showAllOverride, setShowAllOverride] = useState(false);
   const parentOf = useMemo(() => flatten(toc, null, new Map()), [toc]);
+
+  const handleUrlFilter = useCallback((next: SittingFilter) => {
+    setUrlFilter((prev) => (prev.from === next.from && prev.to === next.to ? prev : next));
+    setShowAllOverride(false);
+  }, []);
+
+  const hasUrlFilter = !isPanel && isFiltering(urlFilter);
+  const hasGlobalScope = Boolean(prefs.scope && isFiltering(prefs.scope));
+  const examFilter: SittingFilter = showAllOverride
+    ? EMPTY_FILTER
+    : hasUrlFilter
+      ? urlFilter
+      : hasGlobalScope
+        ? prefs.scope!
+        : EMPTY_FILTER;
+
+  const showAllExams = useCallback(() => {
+    setShowAllOverride(true);
+    if (!isPanel && typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("from") || params.has("to")) {
+        params.delete("from");
+        params.delete("to");
+        const qs = params.toString();
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`,
+        );
+        setUrlFilter(EMPTY_FILTER);
+      }
+    }
+  }, [isPanel]);
+
+  const restoreExamScope = useCallback(() => {
+    setShowAllOverride(false);
+  }, []);
   // 重點摘要預設收合(帶 #summary 進頁時 reveal 會展開)
   const [collapsed, setCollapsed] = useState<Set<string>>(
     () => new Set(toc.some((n) => n.id === "summary") ? ["summary"] : []),
@@ -173,8 +237,12 @@ export function ArticleShell({
       // 收合全部 = 只留下最上層標題(子段落跟著父段落一起藏起來)
       collapseAll: () => setCollapsed(new Set(toc.map((n) => n.id))),
       reveal,
+      examFilter,
+      hasGlobalScope,
+      showAllExams,
+      restoreExamScope,
     }),
-    [slug, activeId, collapsed, reveal, toc],
+    [slug, activeId, collapsed, reveal, toc, examFilter, hasGlobalScope, showAllExams, restoreExamScope],
   );
 
   if (isPanel) {
@@ -183,6 +251,9 @@ export function ArticleShell({
 
   return (
     <ArticleContext.Provider value={value}>
+      <Suspense fallback={null}>
+        <UrlSittingSync onChange={handleUrlFilter} />
+      </Suspense>
       {/* lg：目錄＋內文兩欄。xl 以上內文欄固定寬度、放在畫面正中央，目錄靠在內文左邊(第三欄留白與第一欄對稱) */}
       <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 bg-card px-4 py-6 md:bg-transparent lg:grid-cols-[240px_minmax(0,1fr)] xl:max-w-none xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
         <aside className="hidden lg:block xl:w-[240px] xl:justify-self-end">

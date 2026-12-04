@@ -1,9 +1,7 @@
-import Link from "next/link";
-import { ListChecks } from "lucide-react";
 import { parseChapterKey, type ArticleExamStats } from "@/lib/knowledge/exam";
-import { pillTint } from "@/lib/ui";
-import { ARTICLE_SLOT_NOTE } from "@/lib/question-sets";
+import { sittingKeyFromId } from "@/lib/sitting-filter";
 import { ExamPlaceList, type ExamPlace } from "@/components/learn/ExamPlaceList";
+import { ExamPresenceHeader } from "@/components/learn/ExamPresenceHeader";
 
 interface ExamPresenceProps {
   slug: string;
@@ -19,6 +17,12 @@ interface ExamPresenceProps {
  * 段落依相關題數排序，最常考的在前面；收合規則見 ExamPlaceList。
  */
 export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
+  const sittingCounts: Record<string, number> = {};
+  for (const id of stats.ids) {
+    const k = sittingKeyFromId(id);
+    if (k) sittingCounts[k] = (sittingCounts[k] ?? 0) + 1;
+  }
+
   const places: ExamPlace[] = [...stats.chapters]
     .sort((a, b) => b.count - a.count)
     .map((p) => {
@@ -38,31 +42,11 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
   return (
     <section
       aria-label="考題"
-      className="mt-4 rounded-card bg-(--surface-inset) p-4"
+      className="mt-4 rounded-card bg-inset p-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* 規格 A 第五節第 1 段：頁首是 S6(依章節對照)，跟段落的「本段練習」是兩套 */}
-        <p className="flex items-baseline gap-1.5">
-          <span className="text-ui text-ink">相關考題</span>
-          <span className="text-display font-bold tabular-nums text-deep">{stats.total}</span>
-          <span className="text-ui text-ink">題</span>
-          <span className="text-meta text-muted">（依章節對照）</span>
-        </p>
-        {stats.total > 0 && (
-          <Link
-            href={`/learn/${slug}/quiz`}
-            className={pillTint}
-          >
-            <ListChecks size={16} /> 練本篇相關考題
-          </Link>
-        )}
-      </div>
-      {stats.total > 0 && <p className="mt-1 text-meta text-muted">{ARTICLE_SLOT_NOTE}</p>}
-      {stats.total === 0 && (
-        <p className="mt-1 text-meta text-muted">分章題本裡還沒有直接考這個主題的題目。</p>
-      )}
+      <ExamPresenceHeader slug={slug} total={stats.total} sittingCounts={sittingCounts} />
 
-      <p className="mt-3 mb-1.5 text-meta font-medium text-muted">出現在</p>
+      <p className="mt-3 mb-1.5 text-meta font-medium text-ink-muted">出現在</p>
       <ExamPlaceList places={places} />
     </section>
   );

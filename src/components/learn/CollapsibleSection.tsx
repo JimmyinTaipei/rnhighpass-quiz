@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ReportButton } from "@/components/report/ReportButton";
 import { KNOWLEDGE_REPORT_CATEGORIES } from "@/lib/report-fields";
+import { isFiltering, matchesSittingId } from "@/lib/sitting-filter";
 import { useArticle } from "./ArticleShell";
 
 interface CollapsibleSectionProps {
@@ -17,6 +18,8 @@ interface CollapsibleSectionProps {
   titleEditor?: React.ReactNode;
   /** 這一段的考題數(考題區塊在整個階層最後)；>0 時標題旁顯示「N 題 ↓」 */
   questionCount?: number;
+  /** 這一段的題目 ID，供套用梯次範圍時更新標題旁題數 */
+  questionIds?: string[];
   questionsAnchor?: string;
 }
 
@@ -39,10 +42,15 @@ export function CollapsibleSection({
   children,
   titleEditor,
   questionCount = 0,
+  questionIds,
   questionsAnchor,
 }: CollapsibleSectionProps) {
   const ctx = useArticle();
   const collapsed = ctx?.isCollapsed(id) ?? false;
+  const shownQuestionCount =
+    questionIds && ctx && isFiltering(ctx.examFilter)
+      ? questionIds.filter((qid) => matchesSittingId(qid, ctx.examFilter)).length
+      : questionCount;
   // 使用者點過才加淡入：頁面剛載入時展開的段落不要整頁一起淡入
   const [touched, setTouched] = useState(false);
   const Heading = `h${Math.min(depth, 6)}` as "h2";
@@ -98,7 +106,9 @@ export function CollapsibleSection({
               title="跳到這一段的考題"
               className="relative shrink-0 self-center rounded-full bg-fill px-2 py-0.5 text-meta font-medium whitespace-nowrap text-ink tabular-nums transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-fill-strong"
             >
-              {questionCount} 題 ↓
+              {shownQuestionCount === questionCount
+                ? `${questionCount} 題 ↓`
+                : `${shownQuestionCount}／${questionCount} 題 ↓`}
             </button>
           )}
         </Heading>
