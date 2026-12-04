@@ -94,7 +94,7 @@ references:
 
 徒手肌力測試(manual muscle test)0–5 分，國考也稱 Lovett 量表
 
-:::table{#kb-activity-immobility-muscle-strength-2075d432 title="活動與制動：分數與 Lovett 名稱／表現／建議運動"}
+:::table{#kb-activity-immobility-muscle-strength-2075d432 title="活動與制動：運動種類、全關節運動、輔具與長期臥床的影響｜肌力分級：分數與 Lovett 名稱／表現／建議運動"}
 
 | 分數與 Lovett 名稱 | 表現 | 建議運動 |
 | --- | --- | --- |
