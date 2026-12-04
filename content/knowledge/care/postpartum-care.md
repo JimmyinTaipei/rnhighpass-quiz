@@ -179,15 +179,15 @@ references:
 
 - **REEDA** 評估（每天）
 
-:::table{#kb-postpartum-care-perineal-care-8a950df3 title="產後護理｜會陰護理：字母／項目"}
+:::table{#kb-postpartum-care-perineal-care-8a950df3 title="產後護理｜會陰護理：字母／項目／觀察重點"}
 
-| 字母 | 項目 |
-|---|---|
-| **R** | Redness 發紅 |
-| **E** | Edema 水腫 |
-| **E** | Ecchymosis 瘀斑 |
-| **D** | Discharge 分泌物 |
-| **A** | **Approximation** 傷口邊緣**密合度** |
+| 字母 | 項目 | 觀察重點 |
+| --- | --- | --- |
+| **R** | Redness 發紅 | 傷口邊緣與周圍是否發紅 |
+| **E** | Edema 水腫 | 會陰組織是否腫脹 |
+| **E** | Ecchymosis 瘀斑 | 是否有瘀青或血腫 |
+| **D** | Discharge 分泌物 | 是否有異常滲液或膿液 |
+| **A** | **Approximation** 傷口邊緣**密合度** | 傷口邊緣是否對合、有無裂開 |
 
 :::
 

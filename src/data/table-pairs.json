@@ -119,6 +119,16 @@
     "primary": "kb",
     "questions": 10
   },
+  "tbl_gyn_dysmenorrhea_comparison": {
+    "kb": "kb-menstrual-disorders-dysmenorrhea-49d38cf3",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_gyn_vaginitis_comparison": {
+    "kb": "kb-sexually-transmitted-infections-vaginitis-1a0ad68b",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_imm_immunity_types": {
     "kb": "kb-immunization-immunity-types-3f89671e",
     "primary": "kb",
@@ -133,6 +143,21 @@
     "kb": "kb-t-lymphocytes-th-subsets-24a1277e",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_labor_fetal_head_diameters": {
+    "kb": "kb-labor-process-fetal-position-terms-fa2fd1bd",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_labor_placenta_delivery_mechanisms": {
+    "kb": "kb-labor-process-third-stage-cef370b4",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_labor_true_vs_false": {
+    "kb": "kb-labor-process-true-false-labor-60845eba",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_micro_neisseria_comparison": {
     "kb": "kb-gram-negative-bacteria-neisseria-comparison",
@@ -164,6 +189,76 @@
     "primary": "kb",
     "questions": 9
   },
+  "tbl_OB04_blood_changes": {
+    "kb": "kb-maternal-adaptation-cardiovascular-e7746a3c",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_OB04_pregnancy_hormones": {
+    "kb": "kb-maternal-adaptation-pregnancy-hormones",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_OB04_rubin_maternal_tasks": {
+    "kb": "kb-maternal-adaptation-rubin-tasks-4f3c4e13",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_OB10_antepartum_hemorrhage": {
+    "kb": "kb-high-risk-pregnancy-late-bleeding-787ff0c3",
+    "primary": "kb",
+    "questions": 10
+  },
+  "tbl_obs_ch01_care_models": {
+    "kb": "kb-obstetric-nursing-foundations-care-models-comparison",
+    "primary": "kb",
+    "questions": 9
+  },
+  "tbl_obs_pregnancy_signs": {
+    "kb": "kb-prenatal-assessment-signs-fa263f4d",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_obstetrics_bishop_score": {
+    "kb": "kb-labor-complications-bishop-score-2f2cb689",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_obstetrics_oogenesis_meiosis": {
+    "kb": "kb-female-reproductive-system-oogenesis-b820a988",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_OP_gestational_weight_gain": {
+    "kb": "kb-prenatal-care-weight-gain-29557f4b",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_OP_pregnancy_nutrition": {
+    "kb": "kb-prenatal-care-nutrient-needs-8046b2f7",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_OP_prenatal_exercises": {
+    "kb": "kb-prenatal-care-exercise-51c65fa6",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_OP07_deceleration_comparison": {
+    "kb": "kb-intrapartum-fetal-monitoring-periodic-changes-1481f7a6",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_OP07_first_stage_labor_phases": {
+    "kb": "kb-labor-process-first-stage-8297616b",
+    "primary": "kb",
+    "questions": 10
+  },
+  "tbl_OP07_perineal_laceration_degrees": {
+    "kb": "kb-intrapartum-care-perineal-lacerations-e8cfe06c",
+    "primary": "kb",
+    "questions": 2
+  },
   "tbl_parasite_arthropod_vectors": {
     "kb": "kb-helminths-ectoparasites-arthropod-vectors-927f7636",
     "primary": "kb",
@@ -173,6 +268,36 @@
     "kb": "kb-rna-viruses-gastroenteritis-comparison",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_postpartum_hemorrhage_diff": {
+    "kb": "kb-postpartum-complications-early-late-hemorrhage",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_postpartum_lochia": {
+    "kb": "kb-postpartum-adaptation-lochia-fd4df787",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_postpartum_mood_disorders": {
+    "kb": "kb-postpartum-complications-postpartum-mood-8e7cfaf3",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_postpartum_reeda_scale": {
+    "kb": "kb-postpartum-care-perineal-care-8a950df3",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_postpartum_rubin_phases": {
+    "kb": "kb-postpartum-psychosocial-adaptation-rubin-phases-4dab0a40",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_postpartum_uterotonics": {
+    "kb": "kb-postpartum-complications-uterine-atony-4a4cb4bc",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_psy_anxiety_levels": {
     "kb": "kb-anxiety-disorders-peplau-levels-6b0de59a",

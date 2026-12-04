@@ -121,6 +121,16 @@ references:
    6. **母嬰在一起**，不分離，有助哺乳
 - 拉梅茲呼吸法等減痛技巧見 [[pain-management]]
 
+:::table{#kb-obstetric-nursing-foundations-care-models-comparison title="產科護理概論｜生產與母嬰照護：模式／支持措施／避免例行處置"}
+
+| 模式 | 支持措施 | 避免例行處置 |
+| --- | --- | --- |
+| **以家庭為中心的產科照護**(family-centered maternity care, FCMC) | 家庭參與、尊重產婦意願，維持母嬰在一起，鼓勵採待產、生產、恢復同室(LDR) | 不必要的母嬰分離，或排除家屬參與 |
+| **友善生產** | 共同擬定生產計畫、自由走動、自選陪伴者、非藥物減痛 | 無適應症時避免例行剃毛、灌腸、禁食與會陰切開 |
+| **母嬰親善醫院**(Baby-Friendly Hospital Initiative, BFHI) | 早期肌膚接觸、親子同室、**依嬰兒需求哺餵**與母乳支持 | 無醫療適應症時避免補充配方奶或水；避免強制以固定間隔哺餵 |
+
+:::
+
 ::questions{ids="112-3_OP_002,110-2_OP_001,108-1_OP_001,105-2_OP_011"}
 
 ::questions{ids="115-1_OP_004"}
