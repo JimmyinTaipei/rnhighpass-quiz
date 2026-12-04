@@ -264,6 +264,101 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_patho_acute_vs_chronic_inflammation": {
+    "kb": "kb-inflammation-repair-acute-vs-chronic-83b8d722",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_patho_bph_vs_prostate_ca": {
+    "kb": "kb-urologic-disorders-bph-vs-prostate-cancer",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_patho_cardiomyopathy_types": {
+    "kb": "kb-heart-failure-causes-1ffe85be",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_patho_chronic_gastritis": {
+    "kb": "kb-upper-gi-disorders-gastritis-a01861e5",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_patho_edema_mechanisms": {
+    "kb": "kb-edema-shock-edema-ae8d1918",
+    "primary": "kb",
+    "questions": 9
+  },
+  "tbl_patho_exudate_vs_transudate": {
+    "kb": "kb-inflammation-repair-exudate-transudate-ef25ff1e",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_patho_inflammatory_mediators": {
+    "kb": "kb-inflammation-repair-mediators-cacce449",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_patho_jaundice_types": {
+    "kb": "kb-liver-biliary-pancreas-bilirubin-4fd779e8",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_patho_lung_cancer_types": {
+    "kb": "kb-lung-cancer-types-a385daec",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_patho_lymphoma_comparison": {
+    "kb": "kb-lymphoma-myeloma-hodgkin-vs-nhl-ba253117",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_patho_mi_timeline": {
+    "kb": "kb-coronary-artery-disease-pathology-timeline-eb798ba6",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_patho_sex_chrom_barr_body": {
+    "kb": "kb-chromosomal-disorders-barr-body-9405d4b6",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_patho_testicular_tumors": {
+    "kb": "kb-male-reproductive-disorders-testicular-tumors-46d47dd0",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_patho_transplant_rejection": {
+    "kb": "kb-immunosuppressants-rejection-e746542b",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_pathology_apoptosis_vs_necrosis": {
+    "kb": "kb-cell-injury-adaptation-apoptosis-7e270ba6",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_pathology_calcification": {
+    "kb": "kb-cell-injury-adaptation-accumulations-c0326be2",
+    "primary": "kb",
+    "questions": 1
+  },
+  "tbl_pathology_cellular_adaptation": {
+    "kb": "kb-neoplasia-abnormal-growth-34df7885",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_pathology_dm_type1_vs_type2": {
+    "kb": "kb-diabetes-type1-vs-type2-pathology",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_pathology_thyroid_carcinoma": {
+    "kb": "kb-thyroid-nodules-cancer-types-eed5873b",
+    "primary": "kb",
+    "questions": 5
+  },
   "tbl_pediatric_gastroenteritis_viruses": {
     "kb": "kb-rna-viruses-gastroenteritis-comparison",
     "primary": "kb",
@@ -398,6 +493,11 @@
     "kb": "kb-group-family-therapy-curative-factors-24b9836c",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_tumor_benign_vs_malignant": {
+    "kb": "kb-neoplasia-benign-vs-malignant-52e99dd0",
+    "primary": "kb",
+    "questions": 11
   },
   "tbl_virology_enveloped_vs_naked": {
     "kb": "kb-microbial-pathogenesis-virus-structure-ef05b549",
