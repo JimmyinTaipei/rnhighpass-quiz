@@ -10,8 +10,11 @@ interface Day {
 }
 
 // 答對用品牌藍而不是綠：綠/紅對紅綠色盲幾乎無法分辨(驗證 ΔE 2.1)，藍/紅是 19.5
-const CORRECT = "#6592CD";
-const WRONG = "#E24B4A";
+const CORRECT = "var(--color-blue-accent)";
+const WRONG = "var(--color-incorrect)";
+const GRID_LINE = "var(--color-line)";
+const AXIS_TEXT = "var(--color-ink-muted)";
+const HOVER_BG = "var(--color-hover)";
 
 const W = 560;
 const H = 160;
@@ -38,16 +41,16 @@ export function DailyChart({ days }: { days: Day[] }) {
 
   return (
     <figure className="m-0">
-      <div className="mb-2 flex items-center gap-4 text-xs text-ink">
+      <div className="mb-2 flex items-center gap-4 text-meta text-ink">
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm" style={{ background: CORRECT }} />
+          <span className="h-2.5 w-2.5 rounded-chip" style={{ background: CORRECT }} />
           答對
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm" style={{ background: WRONG }} />
+          <span className="h-2.5 w-2.5 rounded-chip" style={{ background: WRONG }} />
           答錯
         </span>
-        <span className="ml-auto h-4 text-muted" aria-live="polite">
+        <span className="ml-auto min-h-5 text-ink-muted tabular-nums" aria-live="polite">
           {hovered &&
             `${hovered.label}：${total} 題，答對 ${hovered.correct}・答錯 ${hovered.wrong}${
               total ? `（${Math.round((hovered.correct / total) * 100)}%）` : ""
@@ -68,10 +71,10 @@ export function DailyChart({ days }: { days: Day[] }) {
               x2={W - PAD.right}
               y1={baseY - y(v)}
               y2={baseY - y(v)}
-              stroke="#E3E6EC"
+              stroke={GRID_LINE}
               strokeWidth={1}
             />
-            <text x={PAD.left - 6} y={baseY - y(v) + 3} textAnchor="end" fontSize={10} fill="#888780">
+            <text x={PAD.left - 6} y={baseY - y(v) + 3} textAnchor="end" fontSize={10} fill={AXIS_TEXT}>
               {v}
             </text>
           </g>
@@ -90,7 +93,7 @@ export function DailyChart({ days }: { days: Day[] }) {
                 y={PAD.top}
                 width={slot}
                 height={innerH}
-                fill={hover === i ? "#ECEEF3" : "transparent"}
+                fill={hover === i ? HOVER_BG : "transparent"}
                 onMouseEnter={() => setHover(i)}
                 onClick={() => setHover(i)}
               />
@@ -109,7 +112,7 @@ export function DailyChart({ days }: { days: Day[] }) {
                 />
               )}
               {showLabel && (
-                <text x={cx} y={H - 6} textAnchor="middle" fontSize={10} fill="#888780">
+                <text x={cx} y={H - 6} textAnchor="middle" fontSize={10} fill={AXIS_TEXT}>
                   {d.label}
                 </text>
               )}

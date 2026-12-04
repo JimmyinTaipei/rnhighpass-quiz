@@ -1,13 +1,13 @@
 {
   "updated": "2026-12-04",
   "counts": {
-    "hex": 30,
-    "arbitraryText": 18,
-    "defaultText": 369,
-    "defaultRadius": 37,
-    "shadow": 10,
-    "palette": 35,
-    "pill": 8,
+    "hex": 24,
+    "arbitraryText": 16,
+    "defaultText": 295,
+    "defaultRadius": 30,
+    "shadow": 9,
+    "palette": 32,
+    "pill": 7,
     "clickDiv": 0
   }
 }

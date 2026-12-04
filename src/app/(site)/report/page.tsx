@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { getCurrentUser, getMyReports } from "@/lib/data";
-import { Panel } from "@/components/ui/Panel";
+import { PageHeader } from "@/components/ui/page";
+import { Card, FOCUS, SectionTitle } from "@/components/ui/primitives";
 import { ReportForm } from "@/components/report/ReportForm";
 import { MyReportList } from "@/components/report/MyReportList";
+import { cn } from "@/lib/utils";
 
 export const metadata = { title: "回報錯誤 | 多保命" };
 
@@ -12,27 +14,26 @@ export default async function ReportPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8">
-      <Panel>
-        <h1 className="mb-2 text-display font-bold text-strong">回報錯誤</h1>
-        <p className="mb-6 text-sm text-muted">
-          題目、答案或詳解有問題，建議直接按題目右上角的旗子圖示回報，會自動附上題號。
-          這裡適合回報網站問題或提供建議。
-        </p>
+      <Card>
+        <PageHeader
+          title="回報錯誤"
+          description="題目、答案或詳解有問題，建議直接按題目右上角的旗子圖示回報，會自動附上題號。這裡適合回報網站問題或提供建議。"
+        />
         <ReportForm loggedIn={!!user} defaultCategory="site" />
-        <p className="mt-6 text-xs text-muted">
+        <p className="mt-6 text-meta text-ink-muted">
           想了解我們收集哪些資料？請看
-          <Link href="/privacy" className="ml-1 text-deep underline">
+          <Link href="/privacy" className={cn("ml-1 rounded-chip text-blue-deep underline", FOCUS)}>
             隱私說明
           </Link>
           。
         </p>
-      </Panel>
+      </Card>
 
       {user && (
-        <Panel>
-          <h2 className="mb-3 text-lg font-bold text-deep">我的回報</h2>
+        <Card>
+          <SectionTitle className="mb-3">我的回報</SectionTitle>
           <MyReportList reports={reports} />
-        </Panel>
+        </Card>
       )}
     </main>
   );

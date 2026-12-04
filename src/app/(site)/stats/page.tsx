@@ -1,16 +1,20 @@
 import Link from "next/link";
+import { BarChart3 } from "lucide-react";
 import { getAllChapterQuestionCounts, getTopicChapterMap } from "@/lib/data";
 import { computeChapterStats } from "@/lib/quiz-utils";
 import { requireUser } from "@/lib/auth";
 import { parseRange, type DashboardRange } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
 import { busiestSubject, currentMistakeIds } from "@/lib/notebook";
+import { questionCountText } from "@/lib/question-sets";
 import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { subjectGroup } from "@/lib/subject-groups";
-import { Panel } from "@/components/ui/Panel";
+import { PageHeader } from "@/components/ui/page";
+import { Card, EmptyState, FOCUS, LinkButton, ProgressBar, SectionTitle } from "@/components/ui/primitives";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
+import { cn } from "@/lib/utils";
 
 export const metadata = { title: "統計 | 多保命" };
 
@@ -69,25 +73,35 @@ export default async function StatsPage(props: PageProps<"/stats">) {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
-      <Panel>
-        <h1 className="max-md:sr-only mb-4 text-display font-bold text-strong">統計</h1>
+      <Card>
+        <PageHeader title="統計" className="max-md:sr-only mb-4" />
         {answers.length === 0 ? (
-          <p className="text-muted">還沒有作答紀錄，去練習題目吧！</p>
+          <EmptyState
+            icon={BarChart3}
+            title="還沒有作答紀錄"
+            action={
+              <LinkButton href="/quiz" variant="primary">
+                開始刷題
+              </LinkButton>
+            }
+          >
+            完成測驗後，這裡會整理你的正確率、弱點章節與每日進度
+          </EmptyState>
         ) : (
           <Dashboard data={dashboard} rangeHref={(r) => href({ range: r })} />
         )}
-      </Panel>
+      </Card>
 
       {answers.length > 0 && weak.length > 0 && (
-        <Panel>
+        <Card>
           <WeakArticles articles={weak} />
-        </Panel>
+        </Card>
       )}
 
       {answers.length > 0 && subjectId && (
-        <Panel>
-          <h2 className="mb-1 text-lg font-bold text-deep">各章正確率與涵蓋率</h2>
-          <p className="mb-4 text-xs text-muted">
+        <Card>
+          <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
+          <p className="mb-4 text-meta text-ink-muted">
             正確率以每題最近一次作答為準；涵蓋率 = 已作答題數 / 該章總題數。
           </p>
           <div className="mb-6">
@@ -102,28 +116,37 @@ export default async function StatsPage(props: PageProps<"/stats">) {
             {subjectChapters.map((c) => {
               const s = statByChapter.get(c.id);
               const total = totalByChapter.get(c.id) ?? 0;
-              const coverage = total === 0 ? 0 : Math.min(100, Math.round(((s?.answered ?? 0) / total) * 100));
+              const answered = s?.answered ?? 0;
+              const coverage = total === 0 ? 0 : Math.min(100, Math.round((answered / total) * 100));
               return (
                 <Link
                   key={c.id}
                   href={`/chapters/${c.id}`}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-btn px-2 py-2 transition-colors hover:bg-surface-hover sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto]"
+                  className={cn(
+                    "grid min-h-(--tap) grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-btn px-2 py-2 no-underline transition-colors duration-(--dur-fast) hover:bg-hover sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto]",
+                    FOCUS,
+                  )}
                 >
-                  <span className="truncate text-sm text-strong">
+                  <span className="truncate text-ui text-ink-strong">
                     {c.chapter_no} {c.title}
                   </span>
-                  <span className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
-                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-page" title={`涵蓋率 ${coverage}%`}>
-                      <span className="block h-full rounded-full bg-subj-accent" style={{ width: `${coverage}%` }} />
+                  <div className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
+                    <ProgressBar
+                      value={answered}
+                      max={total}
+                      label={`${c.chapter_no} ${c.title} 涵蓋率 ${coverage}%`}
+                      tone="subject"
+                      className="flex-1"
+                    />
+                    <span className="w-36 shrink-0 text-right text-meta text-ink-muted tabular-nums">
+                      已做 {answered.toLocaleString("zh-TW")}／{questionCountText("S2", total)}
                     </span>
-                    <span className="w-32 shrink-0 text-right text-xs text-muted">
-                      已做 {s?.answered ?? 0}／主章 {total} 題
-                    </span>
-                  </span>
+                  </div>
                   <span
-                    className={`w-12 text-right text-sm font-bold ${
-                      !s ? "text-muted" : s.accuracy < 60 ? "text-incorrect-text" : "text-subj-deep"
-                    }`}
+                    className={cn(
+                      "w-12 text-right text-ui font-semibold tabular-nums",
+                      !s ? "text-ink-muted" : s.accuracy < 60 ? "text-incorrect-ink" : "text-subj-deep",
+                    )}
                   >
                     {s ? `${s.accuracy}%` : "—"}
                   </span>
@@ -131,7 +154,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
               );
             })}
           </div>
-        </Panel>
+        </Card>
       )}
     </main>
   );

@@ -21,10 +21,10 @@
 | 組 | 頁面 | 現況 | 交給 | 順序 |
 |---|---|---|---|---|
 | 1 | 外框 | ✅ 完成（55283a3） | — | — |
-| 2 | 首頁、我的、統計、隱私、回報 | 未做 | **Neon** | 第 1 批 |
+| 2 | 首頁、我的、統計、隱私、回報 | ✅ Neon 做完、Opus 審過、使用者登入確認（2026-12-04 commit） | **Neon** | 第 1 批 |
 | 3 | 科目、章節、考點地圖、側欄樹 | 規格 A 那一輪已大部分改完；`ChapterMap`、`TopicSection` 還有舊字級 | Opus（併在第 2 項 commit 後順手收） | 第 1 批同時 |
 | 4 | 題卡、刷題設定、作答、結果 | 作答頁與刷題頁 2026-12-03 已仿後醫；**作答頁工具列、下方按鈕、結果頁還在討論** | Opus（作答流程改什麼要先問使用者） | 使用者決定後 |
-| 5 | 知識庫列表、系統頁、類型頁 | 未做 | **Neon** | 第 2 批 |
+| 5 | 知識庫列表、系統頁、類型頁 | 第 2 批 prompt 已寫（五之二） | **Neon** | 第 2 批 |
 | 6a | 比較表清單、表格頁、表格彈窗 | 未做 | **Neon** | 第 3 批 |
 | 6b | 知識頁、知識面板、延伸學習、`.kb-*` | 未做 | Opus（核心閱讀頁；`LabeledFigure` 標籤位置不能動） | 第 3 批同時 |
 | 7 | 搜尋 | ✅ 搜尋整合已用新元件重寫（6bb00ef） | — | — |
@@ -107,6 +107,61 @@
 - 截圖存 .review/b2-g2/：首頁、我的、統計、隱私、回報，各 390 與 1440、改前與改後；統計與我的加一組未登入（空狀態）
 - 同一頁的操作步驟與網址完全不變
 - 照 docs/specs/b2-plan.md 第三節第 10 點的格式寫中文回報，做完停下，不要 commit
+```
+
+## 五之一、第 1 批審核紀錄（2026-12-04，Opus）
+
+結果：**通過**，14 檔都在範圍內；`check:ui` 七項減少（預設字級 369→295、色碼 30→24、圓角 37→30）；邏輯沒動（`deleteMyData`、`submitReport`、統計資料、網址都相同）；`ReportButton` 換成 `Sheet` 後題卡與表格頁的旗子外觀與原本相同（Opus 實測截圖）
+
+回報第 4 點的決定：
+
+| # | Neon 的問題 | 決定 |
+|---|---|---|
+| 1 | 多行輸入沒有元件 | 第 2 批先補 `Textarea`（允許改 `primitives.tsx` 這一處），`ReportForm` 改用 |
+| 2 | 對不到集合的題數文字 | 維持原樣；「今天該複習 N 題」是 P3 的長寫法，之後在 `question-sets.ts` 補常數 |
+| 3 | 我的頁名稱 20px、隱私 h2 20px 藍字 | 照 Neon 的做法 |
+| 3 | 我的頁四色圖示方塊 | 保留（iOS 設定的慣例，不是答對答錯的語意） |
+| 3 | 首頁兩顆 primary | 保留（改之前就是兩顆深藍，不是這批造成的） |
+| 3 | 回報改 `Sheet` | 保留（12-03 已決定作答頁的面板換 Sheet／Dialog） |
+| — | 統計時間範圍用 `Chip`（選中變深藍） | 保留：那是連結（`?range=`）、server 元件，改 `Segmented` 要改成 client 導頁，超出「只換皮」 |
+
+使用者 2026-12-04 登入看過首頁、統計、我的、隱私、回報，全部沒問題，已 commit
+
+## 五之二、第 2 批 prompt：Textarea＋B2 第 5 組（給 Antigravity Neon）
+
+```text
+你在 rnhighpass-quiz。上一批（B2 第 2 組）已經審過、通過，改動還在工作區（不要動那 14 個檔案，除了下面第 0 部分指定的 ReportForm.tsx）。
+這次做兩件事：第 0 部分補一個元件，第 1 部分是「UI system B2 第 5 組」：知識庫列表、系統頁、類型頁。只換皮，不換骨。
+
+## 開工前必讀
+同上一批：AGENTS.md、docs/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）、docs/specs/question-sources.md 第〇節「知識庫」表
+
+## 第 0 部分：Textarea（這次允許改 src/components/ui/primitives.tsx，只能加這個元件）
+1. 在 primitives.tsx 的 TextField 旁新增 Textarea：props 與 TextField 對齊（label 必填、hideLabel、hint、error、rows），外觀與 TextField 相同（16px text-base、border-line-strong、bg-card、FOCUS、rounded-btn），錯誤時與 TextField 同樣的紅框與說明
+2. src/components/dev/UiGallery.tsx 的表單區塊加 Textarea 的一般、有提示、錯誤、停用四種狀態
+3. docs/ui-system.md 元件表 TextField 那一列加上 Textarea
+4. src/components/report/ReportForm.tsx 的原生 <textarea> 換成 Textarea，送出流程不動
+
+## 第 1 部分：範圍（只改這些檔）
+- src/app/(site)/learn/(browse)/layout.tsx、page.tsx、peds/page.tsx、system/[id]/page.tsx、type/[type]/page.tsx
+- src/components/learn/LearnSidebar.tsx、ArticleRow.tsx、ArticleRowLabel.tsx、ArticleCard.tsx、ExamPill.tsx、OrganGroups.tsx、ReferenceArticles.tsx、WeakArticles.tsx
+不要改：知識頁本身（src/app/(site)/learn/[slug]/、ArticleView、ArticleRenderer、ArticleShell、CollapsibleSection、KnowledgePanel、.kb-* CSS）、SeeAlso.tsx、CitingReferenceRow.tsx、搜尋相關元件、src/components/ui/（第 0 部分除外）
+
+## 要做的事
+1. 跟上一批同樣的替換原則：按鈕 → Button／LinkButton；清單 → ListCard／ListRow（若 ListRow 放不下現有的「中文標題＋英文副標＋小標籤＋題數膠囊」排版，就保留原本的列結構，只換 token，並在回報說明）；標題列 → PageHeader（頁面大標 text-display）；區塊標題 → SectionTitle；空狀態 → EmptyState；預設字級、色盤、色碼、圓角 → token
+2. 不能壞的排版（a87b364、1f17cef 決定的）：
+   1. 列表的中文標題固定一行；英文放不下時自動換到第二行，小標籤跟英文同一行
+   2. 電腦版英文放在中文右側
+   3. 小兒標籤（`小兒`）的位置與顏色維持
+3. 題數：知識庫首頁、系統頁用 unionCountText（已經是），文章的題數膠囊用 ExamPill（滑過提示「相關考題 N 題」）；不要新增其他寫法
+4. WeakArticles 也出現在統計頁與我的題本：只換 token，不改結構
+5. LearnSidebar 與章節頁左側目錄（src/components/reading/TopicTree.tsx）現在是不同樣式；這批不要統一，只換 token，差異寫進回報
+
+## 驗收
+- pnpm check:ui 每一項不高於現在（列前後數字）；pnpm lint 只允許 ViewerProvider.tsx 那個既有錯誤；pnpm build 通過
+- 截圖存 .review/b2-g5/：/learn、/learn/system/ 任一系統、/learn/type/ 任一類型、/learn/peds，各 390 與 1440、改前與改後；/dev/ui 的 Textarea 區塊一張；回報頁（/report）390 一張
+- 鍵盤走一遍：側欄、列表、題數膠囊
+- 照 docs/specs/b2-plan.md 第三節第 10 點格式寫中文回報，做完停下，不要 commit
 ```
 
 ## 六、之後各批的重點（交出前 Opus 再補成完整 prompt）

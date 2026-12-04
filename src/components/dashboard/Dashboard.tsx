@@ -1,24 +1,24 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Flame, RotateCcw, Tag } from "lucide-react";
+import { Badge, Chip, FOCUS, LinkButton, ProgressBar, SectionTitle, Stat } from "@/components/ui/primitives";
 import { WEAK_SPOT_MIN, type DashboardData, type DashboardRange } from "@/lib/dashboard";
+import { cn } from "@/lib/utils";
 import { DailyChart } from "./DailyChart";
 
 const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "30": "近 30 天", all: "全部" };
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: React.ReactNode }) {
   return (
-    <div className="rounded-card bg-(--surface-inset) p-3">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-deep">{value}</p>
-      {sub && <div className="mt-0.5 text-xs text-muted">{sub}</div>}
+    <div className="rounded-card bg-inset p-3">
+      <Stat value={value} label={label} hint={sub} />
     </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-card bg-(--surface-inset) p-4">
-      <h3 className="mb-3 text-sm font-bold text-deep">{title}</h3>
+    <section className="rounded-card bg-inset p-4">
+      <SectionTitle className="mb-3">{title}</SectionTitle>
       {children}
     </section>
   );
@@ -33,21 +33,11 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-2">
         {(Object.keys(RANGE_LABELS) as DashboardRange[]).map((r) => (
-          <Link
-            key={r}
-            href={rangeHref(r)}
-            scroll={false}
-            aria-current={data.range === r ? "true" : undefined}
-            className={`rounded-full border px-3 py-1 text-xs ${
-              data.range === r
-                ? "border-accent bg-light font-bold text-deep"
-                : "border-card-border bg-card text-ink hover:bg-surface-hover"
-            }`}
-          >
+          <Chip key={r} href={rangeHref(r)} selected={data.range === r}>
             {RANGE_LABELS[r]}
-          </Link>
+          </Chip>
         ))}
       </div>
 
@@ -61,7 +51,7 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
               "沒有可比較的前期資料"
             ) : (
               <span className="flex items-center gap-0.5">
-                {delta >= 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
+                {delta >= 0 ? <ArrowUpRight size={12} aria-hidden /> : <ArrowDownRight size={12} aria-hidden />}
                 比前一段 {delta >= 0 ? "+" : ""}
                 {delta} 個百分點
               </span>
@@ -71,12 +61,25 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
         <Tile
           label="目前錯題"
           value={`${kpi.currentMistakes}`}
-          sub={<Link href="/mistakes" className="text-deep hover:underline">去我的題本 →</Link>}
+          sub={
+            <Link href="/mistakes" className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
+              去我的題本 →
+            </Link>
+          }
         />
         <Tile
           label="連續學習"
           value={`${kpi.streakDays} 天`}
-          sub={kpi.streakDays > 0 ? <span className="flex items-center gap-0.5"><Flame size={12} />保持下去</span> : "今天做一題開始"}
+          sub={
+            kpi.streakDays > 0 ? (
+              <span className="flex items-center gap-0.5">
+                <Flame size={12} aria-hidden />
+                保持下去
+              </span>
+            ) : (
+              "今天做一題開始"
+            )
+          }
         />
       </div>
 
@@ -87,21 +90,24 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
       <div className="grid gap-4 md:grid-cols-2">
         <Section title={`弱點章節（${rangeLabel}答錯 ≥ ${WEAK_SPOT_MIN} 題）`}>
           {data.weakChapters.length === 0 ? (
-            <p className="text-sm text-muted">目前沒有明顯集中的弱點章節。</p>
+            <p className="text-ui text-ink-muted">目前沒有明顯集中的弱點章節。</p>
           ) : (
-            <ul className="space-y-1.5">
+            <ul className="space-y-1">
               {data.weakChapters.map((c) => (
                 <li key={c.chapterId}>
                   <Link
                     href={`/chapters/${c.chapterId}`}
-                    className="flex items-center gap-2 rounded-btn px-2 py-1.5 text-sm transition-colors hover:bg-surface-hover"
+                    className={cn(
+                      "flex min-h-(--tap) items-center gap-2 rounded-btn px-2 py-1.5 text-ui no-underline transition-colors duration-(--dur-fast) hover:bg-hover",
+                      FOCUS,
+                    )}
                   >
                     <span className="min-w-0 flex-1 truncate">
-                      <span className="text-xs text-muted">{c.subjectName} </span>
-                      <span className="text-strong">{c.label}</span>
+                      <span className="text-meta text-ink-muted">{c.subjectName} </span>
+                      <span className="text-ink-strong">{c.label}</span>
                     </span>
-                    <span className="shrink-0 text-xs text-incorrect-text">錯 {c.wrongQuestions} 題</span>
-                    <span className="w-10 shrink-0 text-right text-xs text-muted">{c.accuracy}%</span>
+                    <span className="shrink-0 text-meta text-incorrect-ink tabular-nums">錯 {c.wrongQuestions} 題</span>
+                    <span className="w-10 shrink-0 text-right text-meta text-ink-muted tabular-nums">{c.accuracy}%</span>
                   </Link>
                 </li>
               ))}
@@ -111,25 +117,25 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
 
         <Section title={`弱點標籤（${rangeLabel}答錯 ≥ ${WEAK_SPOT_MIN} 題）`}>
           {data.weakTags.length === 0 ? (
-            <p className="text-sm text-muted">目前沒有明顯集中的弱點標籤。</p>
+            <p className="text-ui text-ink-muted">目前沒有明顯集中的弱點標籤。</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {data.weakTags.map((t) => {
                 const chip = (
                   <>
-                    <Tag size={12} className="text-incorrect" />
+                    <Tag size={12} aria-hidden className="text-incorrect" />
                     {t.value}
-                    <span className="text-muted">{t.wrongQuestions}</span>
+                    <span className="text-ink-muted tabular-nums">{t.wrongQuestions}</span>
                   </>
                 );
                 const cls =
-                  "flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs text-ink";
+                  "inline-flex items-center gap-1 rounded-full bg-row px-2.5 py-1 text-meta text-ink";
                 // 只有疾病標籤有對應頁面
                 return t.type === "dz" ? (
                   <Link
                     key={`${t.type}:${t.value}`}
                     href={`/diseases/${encodeURIComponent(t.value)}`}
-                    className={`${cls} hover:border-incorrect`}
+                    className={cn(cls, "no-underline transition-colors duration-(--dur-fast) hover:bg-hover", FOCUS)}
                   >
                     {chip}
                   </Link>
@@ -145,16 +151,16 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
 
         <Section title="頑固題（錯 2 次以上、還沒訂正）">
           {data.stubborn.length === 0 ? (
-            <p className="text-sm text-muted">沒有反覆答錯的題目。</p>
+            <p className="text-ui text-ink-muted">沒有反覆答錯的題目。</p>
           ) : (
             <ul className="space-y-1.5">
               {data.stubborn.map((q) => (
-                <li key={q.id} className="flex items-center gap-2 text-sm">
-                  <span className="shrink-0 font-mono text-xs text-muted">{q.source}</span>
-                  <span className="min-w-0 flex-1 truncate text-strong">{q.stem}</span>
-                  <span className="shrink-0 rounded-full bg-incorrect-bg px-2 py-0.5 text-xs text-incorrect-text">
+                <li key={q.id} className="flex items-center gap-2 text-ui">
+                  <span className="shrink-0 font-mono text-meta text-ink-muted">{q.source}</span>
+                  <span className="min-w-0 flex-1 truncate text-ink-strong">{q.stem}</span>
+                  <Badge tone="incorrect" className="shrink-0">
                     錯 {q.wrongCount} 次
-                  </span>
+                  </Badge>
                 </li>
               ))}
             </ul>
@@ -163,36 +169,33 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
 
         <Section title="各科目前錯題">
           {data.mistakesBySubject.length === 0 ? (
-            <p className="text-sm text-muted">目前沒有錯題。</p>
+            <p className="text-ui text-ink-muted">目前沒有錯題。</p>
           ) : (
             <ul className="space-y-1.5">
               {data.mistakesBySubject.map((s) => (
                 <li key={s.subjectId}>
                   <Link
                     href={`/mistakes?tab=mistakes&subject=${encodeURIComponent(s.subjectId)}`}
-                    className="flex items-center gap-2 text-sm hover:underline"
+                    className={cn("flex min-h-8 items-center gap-2 rounded-btn px-1 text-ui no-underline hover:underline", FOCUS)}
                   >
                     <span className="w-12 shrink-0 text-ink">{s.name}</span>
-                    <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-card">
-                      <span
-                        className="block h-full rounded-full bg-accent"
-                        style={{ width: `${(s.count / maxSubject) * 100}%` }}
-                      />
-                    </span>
-                    <span className="w-10 shrink-0 text-right text-xs text-muted">{s.count}</span>
+                    <ProgressBar
+                      value={s.count}
+                      max={maxSubject}
+                      label={`${s.name} 目前錯題 ${s.count} 題`}
+                      tone="blue"
+                      className="flex-1 bg-card"
+                    />
+                    <span className="w-10 shrink-0 text-right text-meta text-ink-muted tabular-nums">{s.count}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           )}
           {data.mistakesBySubject.length > 0 && (
-            <Link
-              href="/mistakes"
-              className="mt-3 inline-flex items-center gap-1 text-xs text-deep hover:underline"
-            >
-              <RotateCcw size={12} />
+            <LinkButton href="/mistakes" variant="plain" icon={RotateCcw} className="mt-3 -ml-3.5">
               到我的題本重做
-            </Link>
+            </LinkButton>
           )}
         </Section>
       </div>

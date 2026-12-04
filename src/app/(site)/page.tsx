@@ -3,10 +3,12 @@ import { Suspense } from "react";
 import { HomeDashboardCard } from "@/components/dashboard/HomeDashboardCard";
 import { HomeReviewCard } from "@/components/dashboard/HomeReviewCard";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
+import { Card, FOCUS, LinkButton, Notice } from "@/components/ui/primitives";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
 import { getCurrentUser } from "@/lib/data";
 import { safeNextPath } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 export default async function Home(props: PageProps<"/">) {
   const [user, searchParams] = await Promise.all([
@@ -26,37 +28,40 @@ export default async function Home(props: PageProps<"/">) {
     <main className="relative isolate flex w-full flex-1 flex-col overflow-hidden">
       <HomeBackdrop />
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pt-16 pb-44 text-center md:pb-56">
-        <h1 className="text-hero font-bold tracking-tight text-deep">多保命 護理國考題庫</h1>
-        <p className="max-w-md text-muted">
+        <h1 className="text-hero font-bold tracking-tight text-blue-deep">多保命 護理國考題庫</h1>
+        <p className="max-w-md text-ui text-ink-muted">
           分章筆記 + 線上測驗，答錯自動收錄到我的題本，可依章節查看正確率。
         </p>
 
         {wasRedirected && (
-          <div className="w-full max-w-md rounded-card border border-line bg-card p-4 text-sm text-ink">
-            <p className="font-medium text-deep">這個功能需要登入</p>
-            <p className="mt-1 text-muted">
+          <Card as="div" padding="sm" className="w-full max-w-md text-ui text-ink">
+            <p className="font-semibold text-blue-deep">這個功能需要登入</p>
+            <p className="mt-1 text-meta text-ink-muted">
               測驗模式與錯題本需要記錄你的作答，登入後會直接回到剛才要去的頁面。
             </p>
-          </div>
+          </Card>
         )}
 
         {authError && (
-          <p className="text-sm text-incorrect">登入沒有完成，請再試一次。</p>
+          <Notice tone="incorrect" className="w-full max-w-md text-left">
+            登入沒有完成，請再試一次。
+          </Notice>
         )}
 
         {/* 主次：一般情況「開始讀書」是主要動作、登入是次要；從需要登入的頁面被導回來時反過來。
             手機上下排、同寬，電腦版並排 */}
         <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-none md:flex-row md:justify-center">
-          <Link
+          <LinkButton
             href="/subjects"
-            className={`flex h-12 w-full items-center justify-center rounded-full px-6 text-[0.9375rem] transition-colors md:w-[220px] ${
-              wasRedirected
-                ? "border border-card-border bg-card font-medium text-deep hover:bg-surface-hover"
-                : "bg-deep font-semibold text-on-accent hover:opacity-90"
-            }`}
+            variant={wasRedirected ? "plain" : "primary"}
+            size="lg"
+            className={cn(
+              "h-12 w-full md:w-[220px]",
+              wasRedirected && "border border-line bg-card",
+            )}
           >
             {wasRedirected ? "先去閱讀模式" : "開始讀書"}
-          </Link>
+          </LinkButton>
           {!user && (
             <GoogleLoginButton
               next={wasRedirected ? nextPath : undefined}
@@ -64,7 +69,7 @@ export default async function Home(props: PageProps<"/">) {
             />
           )}
         </div>
-        {!user && !wasRedirected && <p className="-mt-3 text-xs text-muted">登入後才會記錄作答與錯題</p>}
+        {!user && !wasRedirected && <p className="-mt-3 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>}
 
         {/* 閱讀位置存在這台裝置上，未登入也有；沒有紀錄時整列不出現 */}
         {!wasRedirected && (
@@ -85,7 +90,10 @@ export default async function Home(props: PageProps<"/">) {
           </>
         )}
 
-        <Link href="/privacy" className="-my-2 px-3 py-3 text-xs text-muted hover:text-deep">
+        <Link
+          href="/privacy"
+          className={cn("-my-2 rounded-btn px-3 py-3 text-meta text-ink-muted hover:text-blue-deep", FOCUS)}
+        >
           隱私說明
         </Link>
       </div>

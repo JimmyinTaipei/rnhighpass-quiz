@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { ExternalLink, Send } from "lucide-react";
+import { Button, Chip, FOCUS, Notice } from "@/components/ui/primitives";
 import { submitReport } from "@/lib/actions";
 import {
   GOOGLE_FORM_URL,
@@ -10,6 +11,7 @@ import {
   REPORT_MESSAGE_MIN,
   type ReportCategory,
 } from "@/lib/report-fields";
+import { cn } from "@/lib/utils";
 
 interface ReportFormProps {
   questionId?: string;
@@ -46,32 +48,29 @@ export function ReportForm({
 
   if (loggedIn === false) {
     return (
-      <div className="text-sm text-ink">
-        <p className="mb-3">登入後就能直接在網站上回報，並追蹤處理進度。</p>
+      <Notice tone="blue">
+        <p>登入後就能直接在網站上回報，並追蹤處理進度。</p>
         <a
           href={GOOGLE_FORM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-subj-deep hover:underline"
+          className={cn("mt-2 inline-flex items-center gap-1 rounded-chip font-medium text-blue-deep underline", FOCUS)}
         >
           不想登入？改用 Google 表單回報
-          <ExternalLink size={14} />
+          <ExternalLink size={14} aria-hidden />
         </a>
-      </div>
+      </Notice>
     );
   }
 
   if (result?.ok) {
     return (
-      <div className="text-sm text-ink">
-        <p className="mb-3 font-medium text-correct-text">{result.text}</p>
+      <div className="space-y-3">
+        <Notice tone="correct">{result.text}</Notice>
         {onDone && (
-          <button
-            onClick={onDone}
-            className="rounded-btn bg-fill px-4 py-2 text-sm font-medium"
-          >
+          <Button variant="gray" onClick={onDone}>
             關閉
-          </button>
+          </Button>
         )}
       </div>
     );
@@ -102,31 +101,21 @@ export function ReportForm({
   const length = message.trim().length;
 
   return (
-    <div className="text-sm">
+    <div className="text-ui">
       {targetLabel && (
-        <p className="mb-3 rounded-btn bg-page px-3 py-2 text-xs text-muted">回報對象：{targetLabel}</p>
+        <p className="mb-3 rounded-btn bg-inset px-3 py-2 text-meta text-ink-muted">回報對象：{targetLabel}</p>
       )}
-      <fieldset className="mb-3">
-        <legend className="mb-1.5 text-xs font-medium text-ink">類型</legend>
-        <div className="flex flex-wrap gap-1.5">
+      <fieldset className="mb-4">
+        <legend className="mb-2 text-ui font-medium text-ink-strong">類型</legend>
+        <div className="flex flex-wrap gap-2">
           {(categories ?? (Object.keys(REPORT_CATEGORIES) as ReportCategory[])).map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setCategory(key)}
-              aria-pressed={category === key}
-              className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                category === key
-                  ? "border-subj-accent bg-subj-light font-medium text-subj-ink"
-                  : "border-card-border bg-card text-ink hover:bg-surface-hover"
-              }`}
-            >
+            <Chip key={key} selected={category === key} onToggle={() => setCategory(key)}>
               {REPORT_CATEGORIES[key]}
-            </button>
+            </Chip>
           ))}
         </div>
       </fieldset>
-      <label className="mb-1 block text-xs font-medium text-ink" htmlFor="report-message">
+      <label className="mb-1.5 block text-ui font-medium text-ink-strong" htmlFor="report-message">
         說明
       </label>
       <textarea
@@ -136,23 +125,32 @@ export function ReportForm({
         maxLength={REPORT_MESSAGE_MAX}
         rows={4}
         placeholder={questionId ? "例如：答案應該是 C，依據是…" : "例如：這段的劑量和最新指引不同，依據是…"}
-        className="w-full rounded-btn bg-fill px-3 py-2 leading-relaxed text-strong focus:outline-none focus:ring-2 focus:ring-subj-accent/40"
+        className={cn(
+          "w-full min-w-0 rounded-btn border border-line-strong bg-card px-3 py-2 text-base leading-relaxed text-ink-strong placeholder:text-ink-muted",
+          FOCUS,
+          "focus-visible:outline-offset-0",
+        )}
       />
-      <div className="mt-1 mb-3 text-right text-xs text-muted">
+      <div className="mt-1 mb-3 text-right text-meta text-ink-muted tabular-nums">
         {length} / {REPORT_MESSAGE_MAX}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <button
+        <Button
           type="button"
+          variant="primary"
+          icon={Send}
+          loading={isPending}
           onClick={submit}
-          disabled={isPending || loggedIn === null || length < REPORT_MESSAGE_MIN}
-          className="flex items-center gap-1.5 rounded-btn bg-subj-deep px-4 py-2 font-semibold text-on-accent transition-opacity hover:opacity-90 disabled:opacity-50"
+          disabled={loggedIn === null || length < REPORT_MESSAGE_MIN}
         >
-          <Send size={14} />
           {isPending ? "送出中…" : "送出回報"}
-        </button>
-        {result && !result.ok && <span className="text-xs text-incorrect">{result.text}</span>}
+        </Button>
       </div>
+      {result && !result.ok && (
+        <Notice tone="incorrect" className="mt-3">
+          {result.text}
+        </Notice>
+      )}
     </div>
   );
 }
