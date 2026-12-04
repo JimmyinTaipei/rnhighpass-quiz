@@ -30,6 +30,7 @@
 - 進度（2026-12-04 收工）：A ✅、B1 ✅、**B2 全部 ✅**（第 1–8 組，最後 commit 318bb30，含 `question-label.ts`）；**D1 ✅**（2026-12-04，見 [d1-plan](specs/d1-plan.md)；`user_answers` 12-11 後刪除）；下一步 C2
 - C2 全量合併外包給 Codex 6.2 sol：Opus 先做共用機制、入口合併、一科試辦，使用者看品質後外包（約幾天到一週），回來由 Opus 審
 - 可外包的組（B2 第 2、5、6a、8 組）交 Antigravity Neon，Opus 寫 prompt、做完覆核
+- **S1 題目靜態化（方案三，2026-12-04 使用者決定）**：題目、章節、比較表改讀建置時輸出的靜態檔，Supabase 只留登入與個人資料；交 Neon high／extra high 實作、Opus 規劃審核部署。規格 [s1-static-content](specs/s1-static-content.md)，白話背景 [database-guide](database-guide.md)。12 月做 P0、P1、P4，P2、P3 可發布後
 
 使用者規模假設（所有容量估算以此為準）：
 
