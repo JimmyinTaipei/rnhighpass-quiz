@@ -78,7 +78,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
               <Link
                 key={chapter!.id}
                 href={`/chapters/${chapter!.id}`}
-                className="flex items-center justify-between gap-2 rounded-card bg-(--surface-inset) p-3 text-sm shadow-sm transition-colors hover:bg-surface-hover"
+                className="flex items-center justify-between gap-2 rounded-card bg-(--surface-inset) p-3 text-sm transition-colors hover:bg-surface-hover"
               >
                 <span className="min-w-0">
                   <span className="block text-xs text-muted">

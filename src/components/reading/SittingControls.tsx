@@ -2,7 +2,7 @@
 
 import { sittingLabel } from "@/lib/sitting-filter";
 
-// 梯次區間選單，題目瀏覽(SittingFilterBar)與測驗設定(QuizScopeForm)共用。
+// 梯次區間選單，題目瀏覽(SittingFilterBar)與刷題頁(PracticeSetup)共用。
 
 // 觸控裝置字小於 16px 會放大頁面，所以下拉選單用 max(16px, 1rem)(同輸入框)
 const selectClass =

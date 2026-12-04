@@ -150,7 +150,6 @@
   }
 }
 
-
 /* 動態 token(docs/motion-audit-2026-10-28.md)：JS 那邊同一組值在 src/lib/motion.ts */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* 先快後慢：出現、消失、一般介面 */
@@ -425,24 +424,43 @@ body {
    點擊時不閃灰底、不等 300ms 雙擊判定；按鈕文字不會被長按選取。 */
 html {
   -webkit-tap-highlight-color: transparent;
+  /* 2026-12-04：一律預留捲軸的位置。頁面從不用捲動變成要捲動(例如作答後出現詳解)時，
+     置中的內容才不會因為捲軸出現而往左偏(Windows、或 Mac 設成「永遠顯示捲軸」時才看得到差別) */
+  scrollbar-gutter: stable;
 }
 
 /* 電腦版返回列(components/shell/DesktopBackBar.tsx)：出現時 --desk-bar 等於它的高度，
    頂端 sticky 的側欄、目錄與錨點跳轉都往下讓開；手機與沒有返回列的頁面是 0。 */
+/* iPad 從主畫面開啟(web app)或 Safari 頂端工具列半透明時，畫面最上方有一段狀態列區域(--safe-top)。
+   md 以上(iPad 版面)的 --desk-bar 一律把它算進去，頂端 sticky 的東西才不會躲到狀態列的模糊底下；
+   手機的頂欄 MobileTopBar 自己讓開，所以手機的 --desk-bar 維持 0 */
 :root {
+  --safe-top: env(safe-area-inset-top, 0px);
   --desk-bar-h: 2.75rem;
   --desk-bar: 0px;
 }
 @media (min-width: 48rem) {
+  :root {
+    --desk-bar: var(--safe-top);
+  }
   :root:has(.desk-back-bar) {
-    --desk-bar: var(--desk-bar-h);
+    --desk-bar: calc(var(--desk-bar-h) + var(--safe-top));
   }
 }
 /* 有目錄欄的頁面在 lg 以上返回改放目錄欄上方，返回列藏起來 */
 @media (min-width: 64rem) {
   :root:has(.desk-back-bar[data-side-toc]) {
-    --desk-bar: 0px;
+    --desk-bar: var(--safe-top);
   }
+}
+/* 沒有返回列時，內容欄頂端的狀態列底(app/(site)/layout.tsx)：佔掉 --safe-top 的高度並黏在頂端 */
+.safe-top-strip { display: none; }
+@media (min-width: 48rem) {
+  .safe-top-strip { display: block; }
+  :root:has(.desk-back-bar) .safe-top-strip { display: none; }
+}
+@media (min-width: 64rem) {
+  :root:has(.desk-back-bar[data-side-toc]) .safe-top-strip { display: block; }
 }
 html {
   scroll-padding-top: var(--desk-bar);
@@ -497,15 +515,16 @@ nav[aria-label="麵包屑"] a {
    bg-card、rounded-card 這些 class 在主站底下會自動拿到這裡的值。
    要做深色模式時，只要在這一塊加一組 @media (prefers-color-scheme: dark)。 */
 [data-ui="apple"] {
-  /* iOS 的分組清單底色、label 與分隔線顏色 */
-  --color-page: #F2F2F7;
-  --color-sidebar: #EBEBF0;
+  /* 頁面底與側欄：2026-12-03 改用後醫題庫的值(原本 iOS 分組清單的 #F2F2F7／#EBEBF0，使用者覺得太深)；
+     label 與分隔線顏色仍是 iOS 的 */
+  --color-page: #F7F8FB;
+  --color-sidebar: #F1F3F8;
   --color-card: #FFFFFF;
   --color-card-border: rgba(60, 60, 67, 0.13);
   --color-surface-hover: rgba(120, 120, 128, 0.12);
   --color-strong: #1C1C1E;
   --color-ink: #3A3A3C;
-  --color-muted: #6B6B70; /* 白底 5.3:1、頁面灰 #F2F2F7 上 4.8:1(UI system 統一取後醫值；原本 #6E6E73 在頁面灰上只剩 4.6:1) */
+  --color-muted: #6B6B70; /* 白底 5.3:1、頁面底 #F7F8FB 上約 5:1(UI system 統一取後醫值；原本 #6E6E73 在頁面灰上只剩 4.6:1) */
   --radius-card: 12px; /* P1(2026-11-13)：16/10 收成規格的 12/8 */
   --radius-btn: 8px;
 
@@ -597,7 +616,7 @@ nav[aria-label="麵包屑"] a {
 }
 @media (prefers-reduced-transparency: reduce) and (min-width: 48rem) {
   [data-ui="apple"] .quiz-answer-bar {
-    background-color: transparent !important; /* 電腦版作答列在題卡下方，本來就沒有底色 */
+    background-color: var(--color-page) !important; /* 電腦版作答列黏在視窗底部(2026-12-04)，不透明時用頁面底色 */
   }
 }
 /* 增加對比：分隔線與卡片邊框加深 */
@@ -607,36 +626,64 @@ nav[aria-label="麵包屑"] a {
   }
 }
 
-/* iOS 的分段控制(segmented control)：灰底膠囊、選中的一格是白底加陰影 */
+/* 分段控制(segmented control)：2026-12-03 改成後醫題庫的樣子。灰底、選中的一格白底＋細框、深藍粗字。
+   用 <Segmented>(controls.tsx)時多一塊會滑動的白底(.seg-thumb，最後一個子元素)，
+   系統開「減少動態效果」時 --dur 歸零，就直接跳過去 */
 [data-ui="apple"] .segmented {
+  position: relative;
   display: inline-flex;
   gap: 2px;
-  border-radius: 9px;
-  background: rgba(118, 118, 128, 0.12);
-  padding: 2px;
+  border-radius: var(--radius-btn);
+  background: var(--color-surface-hover);
+  padding: 3px;
 }
-[data-ui="apple"] .segmented > * {
+[data-ui="apple"] .segmented > :not(.seg-thumb) {
   position: relative;
-  border-radius: 7px;
-  padding: 0.3rem 0.85rem;
-  font-size: 0.8125rem;
+  z-index: 1;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  border-radius: 6px;
+  padding: 0 0.625rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-ink);
-  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+  transition: background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out;
 }
-/* 外觀約 28px 高，上下各擴 8px 讓可點範圍到 44px(HIG)，外觀不變 */
-[data-ui="apple"] .segmented > *::after {
+/* 外觀約 36px 高，上下各擴 4px 讓可點範圍到 44px(HIG)，外觀不變 */
+[data-ui="apple"] .segmented > :not(.seg-thumb)::after {
   content: "";
   position: absolute;
-  inset: -8px 0;
+  inset: -4px 0;
 }
 [data-ui="apple"] .segmented > [aria-current],
 [data-ui="apple"] .segmented > [aria-pressed="true"],
 [data-ui="apple"] .segmented > [aria-checked="true"] {
-  background: #fff;
-  color: var(--color-strong);
+  background: var(--color-card);
+  color: var(--color-blue-deep);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+[data-ui="apple"] .segmented > :disabled { color: var(--color-ink-muted); cursor: default; }
+/* 有滑動白底時，選中那格本身透明，白底由 .seg-thumb 畫 */
+[data-ui="apple"] .segmented[data-thumb] > [aria-checked="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+[data-ui="apple"] .seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 6px;
+  background: var(--color-card);
+  box-shadow: 0 0 0 1px var(--color-line);
+  pointer-events: none;
+}
+[data-ui="apple"] .seg-thumb[data-animate] {
+  transition: transform var(--dur) var(--ease-out), width var(--dur) var(--ease-out);
 }
 
 /* ===== UI system 浮層(src/components/ui/overlays.tsx) =====
@@ -679,6 +726,7 @@ nav[aria-label="麵包屑"] a {
 @media (min-width: 48rem) {
   .ui-sheet {
     inset: 0 0 0 auto; width: min(26rem, 100vw); height: 100dvh; max-height: none;
+    padding-top: var(--safe-top); /* 標題列讓開 iPad 狀態列 */
     border-radius: var(--radius-card) 0 0 var(--radius-card);
     animation-name: ui-sheet-left;
   }

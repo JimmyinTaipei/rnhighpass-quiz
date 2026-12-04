@@ -33,7 +33,7 @@ export function PrintToolbar({ title, options = [] }: { title: string; options?:
         ))}
         <button
           onClick={() => window.print()}
-          className="ml-auto flex items-center gap-1.5 rounded-btn bg-mid px-4 py-2 text-sm font-semibold text-on-mid hover:bg-accent"
+          className="ml-auto flex items-center gap-1.5 rounded-btn bg-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90"
         >
           <Printer size={16} />
           列印 / 另存 PDF

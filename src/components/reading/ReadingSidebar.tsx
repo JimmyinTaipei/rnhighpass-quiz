@@ -142,12 +142,12 @@ export function ReadingSidebar({
         current={{ kind: "subject", id: subject.id, label: subject.name }}
       />
 
-      {/* 同一科的「練」：跨章自選範圍出題(單章做題在章節頁的「開始測驗」、考點地圖的「練這節」) */}
+      {/* 同一科的「練」：跨章自選範圍刷題(單章做題在章節頁的「開始測驗」、考點地圖的「練這節」) */}
       <Link
         href={`/quiz/${encodeURIComponent(subject.id)}`}
         className="mt-1 flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium text-subj-deep transition-colors hover:bg-surface-hover"
       >
-        <ListChecks size={14} /> 本科自選範圍出題
+        <ListChecks size={14} /> 本科自選範圍刷題
       </Link>
 
       <div className="mt-2">
@@ -232,7 +232,7 @@ export function ReadingSidebar({
     <div data-group={subjectGroup(subject)} className="contents">
       <nav
         aria-label="章節目錄"
-        className="sticky top-[calc(var(--desk-bar)+1rem)] hidden h-[calc(100vh-2rem-var(--desk-bar))] w-64 shrink-0 self-start overflow-y-auto rounded-card bg-card p-3 shadow-sm lg:block"
+        className="sticky top-[calc(var(--desk-bar)+1rem)] hidden h-[calc(100vh-2rem-var(--desk-bar))] w-64 shrink-0 self-start overflow-y-auto rounded-card border border-line bg-card p-3 lg:block"
       >
         <DesktopBackLink className="mb-2" />
         {body}
@@ -240,7 +240,7 @@ export function ReadingSidebar({
 
       {/* 窄螢幕：先用可展開區塊頂著，階段 3 會換成頂端 sticky 的「目前章節」+ 抽屜。
           共用的是同一份 body，不會有兩套樹的邏輯。 */}
-      <details className="mb-4 rounded-card bg-card px-3 py-2 shadow-sm lg:hidden">
+      <details className="mb-4 rounded-card border border-line bg-card px-3 py-2 lg:hidden">
         <summary className="cursor-pointer list-none py-1 text-sm font-medium text-subj-deep">
           {currentChapterLabel}
         </summary>

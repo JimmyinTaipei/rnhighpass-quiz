@@ -255,7 +255,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
   // ===== 本節考試結束 =====
   if (phase === "ended") {
     return (
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-6 rounded-card border border-card-border bg-card px-6 py-16 text-center shadow-sm">
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-6 rounded-card border border-card-border bg-card px-6 py-16 text-center">
         <FileCheck2 size={40} className="text-deep" />
         <h1 className="text-2xl font-bold text-strong">本節考試結束！</h1>
         <p className="text-sm text-muted">{subjectName}</p>
@@ -349,7 +349,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
   return (
     <div className="space-y-4">
       {/* 頂部資訊列 */}
-      <header className="overflow-hidden rounded-card border border-card-border bg-card shadow-sm">
+      <header className="overflow-hidden rounded-card border border-card-border bg-card">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
         <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
           <div className="space-y-2 text-sm text-ink">
@@ -418,7 +418,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
       </header>
 
       {phase === "overview" ? (
-        <section className="rounded-card border border-card-border bg-card p-4 shadow-sm">
+        <section className="rounded-card border border-card-border bg-card p-4">
           <AnswerSheet
             activeId={question.id}
             onSelect={(id) => {
@@ -496,7 +496,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
             本科目測驗試題為單一選擇題，請就各選項中選出一個正確或最適當的答案，複選作答者，該題不予計分！
           </p>
 
-          <div className="rounded-card border border-card-border bg-card p-5 shadow-sm">
+          <div className="rounded-card border border-card-border bg-card p-5">
             <QuestionView
               question={question}
               number={index + 1}
@@ -574,7 +574,7 @@ function ToolButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex items-center gap-1 rounded-btn border border-card-border bg-card px-3 py-1.5 text-sm font-medium text-ink shadow-sm transition-colors hover:border-accent hover:text-deep disabled:cursor-not-allowed disabled:opacity-40"
+      className="flex items-center gap-1 rounded-btn border border-card-border bg-card px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-deep disabled:cursor-not-allowed disabled:opacity-40"
     >
       {children}
     </button>
@@ -607,7 +607,7 @@ function ConfirmScreen({
   const savedAnswered = saved ? Object.keys(saved.answers).length : 0;
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="rounded-card border border-card-border bg-card p-6 shadow-sm sm:p-8">
+      <div className="rounded-card border border-card-border bg-card p-6 sm:p-8">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-strong">
           <dt className="text-muted">考試名稱</dt>
           <dd className="font-medium">{title}</dd>

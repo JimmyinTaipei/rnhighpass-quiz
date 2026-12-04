@@ -19,7 +19,7 @@ interface TopicSectionProps {
   otherChaptersByQuestion: Map<string, ChapterRef[]>;
   /** 題目 id -> 疾病標籤 */
   diseaseTagsByQuestion: Map<string, string[]>;
-  /** 題目 id -> 相關知識頁(詳解底下的「複習知識點」) */
+  /** 題目 id -> 相關知識頁(詳解底下的「相關知識點」) */
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
   devMode: boolean;
 }

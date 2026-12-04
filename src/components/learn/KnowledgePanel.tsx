@@ -93,7 +93,7 @@ export function KnowledgePanel({ title, fullHref, children }: KnowledgePanelProp
         tabIndex={-1}
         role="dialog"
         aria-label={title}
-        className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] flex-col overflow-hidden rounded-t-2xl bg-card shadow-2xl outline-none md:inset-y-0 md:right-0 md:left-auto md:h-auto md:w-[min(560px,48vw)] md:rounded-none md:border-l md:border-card-border"
+        className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] flex-col overflow-hidden rounded-t-2xl bg-card shadow-2xl outline-none md:inset-y-0 md:right-0 md:left-auto md:h-auto md:pt-(--safe-top) md:w-[min(560px,48vw)] md:rounded-none md:border-l md:border-card-border"
         initial={hidden}
         animate={shown}
         transition={transition}

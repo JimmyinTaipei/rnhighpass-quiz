@@ -32,7 +32,7 @@ export default async function Home(props: PageProps<"/">) {
         </p>
 
         {wasRedirected && (
-          <div className="w-full max-w-md rounded-card bg-card p-4 text-sm text-ink shadow-sm">
+          <div className="w-full max-w-md rounded-card border border-line bg-card p-4 text-sm text-ink">
             <p className="font-medium text-deep">這個功能需要登入</p>
             <p className="mt-1 text-muted">
               測驗模式與錯題本需要記錄你的作答，登入後會直接回到剛才要去的頁面。
@@ -52,7 +52,7 @@ export default async function Home(props: PageProps<"/">) {
             className={`flex h-12 w-full items-center justify-center rounded-full px-6 text-[0.9375rem] transition-colors md:w-[220px] ${
               wasRedirected
                 ? "border border-card-border bg-card font-medium text-deep hover:bg-surface-hover"
-                : "bg-mid font-semibold text-on-mid hover:bg-accent"
+                : "bg-deep font-semibold text-on-accent hover:opacity-90"
             }`}
           >
             {wasRedirected ? "先去閱讀模式" : "開始讀書"}

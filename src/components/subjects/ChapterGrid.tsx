@@ -54,7 +54,7 @@ export function ChapterGrid({
             <Link
               key={c.id}
               href={hrefFor(c)}
-              className="flex items-start justify-between gap-3 rounded-card bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-md active:opacity-70"
+              className="flex items-start justify-between gap-3 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70"
             >
               <span className="min-w-0">
                 <span className="block text-xs font-medium text-subj-accent">

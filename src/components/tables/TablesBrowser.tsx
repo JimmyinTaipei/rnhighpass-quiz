@@ -65,7 +65,7 @@ export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowse
                   key={t.id}
                   id={`tbl-${t.id}`}
                   href={tableHref(t.id)}
-                  className="table-card flex scroll-mt-24 items-start gap-2 rounded-card bg-card p-3.5 text-sm font-medium text-subj-deep shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-md active:opacity-70"
+                  className="table-card flex scroll-mt-24 items-start gap-2 rounded-card border border-line bg-card p-3.5 text-sm font-medium text-subj-deep transition-colors hover:bg-hover active:opacity-70"
                 >
                   <Table2 size={16} className="mt-0.5 shrink-0 text-subj-accent" />
                   <span className="min-w-0 flex-1">{t.title}</span>

@@ -19,7 +19,7 @@ export function ScoreOptionsScreen({ onConfirm }: { onConfirm: (showScore: boole
 
   return (
     <div className="mx-auto max-w-2xl">
-      <section className="rounded-card border border-card-border bg-card p-6 shadow-sm sm:p-8">
+      <section className="rounded-card border border-card-border bg-card p-6 sm:p-8">
         <div className="space-y-4">
           {QUESTIONS.map((q) => (
             <fieldset

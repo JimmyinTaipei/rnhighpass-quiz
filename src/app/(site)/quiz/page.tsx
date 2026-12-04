@@ -1,52 +1,48 @@
 import Link from "next/link";
-import { AlertCircle, ChevronRight, MonitorCheck } from "lucide-react";
-import { getSubjects } from "@/lib/data";
-import { SubjectGrid } from "@/components/subjects/SubjectGrid";
+import { AlertCircle, ChevronRight } from "lucide-react";
+import { getAllChapters, getSubjects } from "@/lib/data";
 import { requireUser } from "@/lib/auth";
 import { loadNotebookIndex } from "@/lib/notebook-data";
+import { PracticeSetup } from "@/components/quiz/PracticeSetup";
 
 /**
- * 「練習」分區首頁：跨章節的練習入口。
- * 單章的「讀」與「練」在科目頁與章節頁，這裡放模擬考、錯題重做、自選範圍出題。
+ * 「刷題」(2026-12-03 由「練習／出題設定」改成仿後醫的刷題頁)。
+ * 上面保留「錯題重做」入口卡(歷年考題模擬 2026-12-03 移出，側欄有自己的入口)；下面一頁選科目與條件，即時顯示符合題數。
+ * 單章的「讀」與「練」仍在科目頁與章節頁。
  */
-export default async function QuizPage() {
+export default async function QuizPage(props: PageProps<"/quiz">) {
   await requireUser("/quiz");
-  const [subjects, notebook] = await Promise.all([getSubjects(), loadNotebookIndex("mistakes")]);
+  const searchParams = await props.searchParams;
+  const [subjects, chapters, notebook] = await Promise.all([getSubjects(), getAllChapters(), loadNotebookIndex("mistakes")]);
   const mistakes = notebook.totals.mistakes;
+  const wanted = typeof searchParams.subject === "string" ? searchParams.subject : undefined;
+  const initialSubject = wanted && subjects.some((s) => s.id === wanted) ? wanted : undefined;
 
   const cardClass =
-    "group flex items-center gap-4 rounded-card bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-md active:opacity-70";
+    "group flex items-center gap-4 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70";
 
   return (
-    <SubjectGrid
-      subjects={subjects}
-      title="練習"
-      hrefFor={(s) => `/quiz/${s.id}`}
-      intro={
-        <>
-          <div className="mb-6 grid gap-3 md:grid-cols-2">
-            <Link href="/mock-exam" className={cardClass}>
-              <MonitorCheck size={30} className="shrink-0 text-deep" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-deep">歷年考題模擬</span>
-                <span className="block text-sm text-ink">選一次歷屆國考，比照考選部電腦化測驗作答，成績記錄到帳號</span>
-              </span>
-              <ChevronRight className="shrink-0 text-deep transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link href="/mistakes" className={cardClass}>
-              <AlertCircle size={30} className="shrink-0 text-incorrect" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-strong">錯題重做</span>
-                <span className="block text-sm text-ink">
-                  {mistakes > 0 ? `題本裡有 ${mistakes} 題錯題` : "答錯的題目會自動收進題本"}
-                </span>
-              </span>
-              <ChevronRight className="shrink-0 text-muted transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-          <h2 className="mb-3 text-lg font-bold text-strong">自選範圍出題</h2>
-        </>
-      }
-    />
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <h1 className="text-display font-bold text-ink-strong">刷題</h1>
+      <p className="mt-1 mb-5 text-ui text-ink-muted">
+        選好條件，<span className="lg:hidden">下方</span>
+        <span className="hidden lg:inline">右邊</span>會即時顯示符合的題數
+      </p>
+
+      <div className="mb-6 grid gap-3 md:grid-cols-2">
+        <Link href="/mistakes" className={cardClass}>
+          <AlertCircle size={30} className="shrink-0 text-incorrect" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold text-ink-strong">錯題重做</span>
+            <span className="block text-meta text-ink">
+              {mistakes > 0 ? `題本裡有 ${mistakes} 題錯題` : "答錯的題目會自動收進題本"}
+            </span>
+          </span>
+          <ChevronRight className="shrink-0 text-ink-muted transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
+
+      <PracticeSetup subjects={subjects} chapters={chapters} initialSubject={initialSubject} />
+    </main>
   );
 }

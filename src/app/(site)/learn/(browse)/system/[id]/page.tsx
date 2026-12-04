@@ -194,7 +194,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
       )}
 
       {visible.length === 0 && items.length > 0 && (
-        <p className="rounded-card bg-card p-6 text-sm text-muted">這個篩選沒有頁面。</p>
+        <p className="rounded-card border border-line bg-card p-6 text-sm text-muted">這個篩選沒有頁面。</p>
       )}
 
       {isNursing || byExam ? (

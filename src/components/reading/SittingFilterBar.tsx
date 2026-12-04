@@ -6,7 +6,7 @@ import { SittingRangeSelect } from "./SittingControls";
 
 /**
  * 題目瀏覽的篩選：梯次區間(從…到…，下拉選單)。
- * 改網址參數，由 server 端篩題。測驗設定(QuizScopeForm)用同一組控制項。
+ * 改網址參數，由 server 端篩題。刷題頁(PracticeSetup)用同一組控制項。
  */
 export function SittingFilterBar({ sittings, shown, total }: { sittings: string[]; shown: number; total: number }) {
   const router = useRouter();

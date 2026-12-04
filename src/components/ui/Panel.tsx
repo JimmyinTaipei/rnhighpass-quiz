@@ -17,8 +17,8 @@ export function Panel({
   return (
     <div
       className={cn(
-        // 無外框：靠白底與 #F2F2F7 頁面底色的反差分層(iOS 的 inset grouped)
-        "on-white rounded-card bg-card p-4 sm:p-6",
+        // 白底＋細框線(2026-12-03 頁面底改淺後加上，和後醫一樣)
+        "on-white rounded-card border border-line bg-card p-4 sm:p-6",
         className,
       )}
     >

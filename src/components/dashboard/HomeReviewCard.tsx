@@ -13,7 +13,7 @@ export async function HomeReviewCard() {
   if (due.length === 0 && tomorrow === 0 && graduated === 0) return null;
 
   return (
-    <section className="w-full max-w-md rounded-card bg-card p-4 text-left shadow-sm">
+    <section className="w-full max-w-md rounded-card border border-line bg-card p-4 text-left">
       <div className="flex items-center gap-3">
         <CalendarCheck size={22} className="shrink-0 text-accent" />
         <div className="min-w-0 flex-1">

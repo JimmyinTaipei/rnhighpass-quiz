@@ -36,7 +36,7 @@ export function LoginScreen({ next }: { next: string }) {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <section className="rounded-card border border-card-border bg-card p-5 shadow-sm sm:p-8">
+      <section className="rounded-card border border-card-border bg-card p-5 sm:p-8">
         <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink sm:text-base">
           {NOTICES.map((n, i) => (
             <li key={i}>{n}</li>

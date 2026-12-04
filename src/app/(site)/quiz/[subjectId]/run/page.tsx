@@ -12,7 +12,7 @@ import { requireUser } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
-import { pillGray, pillSubject } from "@/lib/ui";
+import { buttonClass } from "@/components/ui/primitives";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 
 export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/run">) {
@@ -95,12 +95,12 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
           </p>
           <div className="flex flex-wrap gap-2">
             {pool !== "all" && (
-              <Link href={allPoolHref} className={pillSubject}>
+              <Link href={allPoolHref} className={buttonClass({ variant: "subject", size: "lg" })}>
                 改出全部題目
               </Link>
             )}
-            <Link href={`/quiz/${params.subjectId}`} className={pillGray}>
-              回到出題設定
+            <Link href={`/quiz/${params.subjectId}`} className={buttonClass({ variant: "gray", size: "lg" })}>
+              回到刷題設定
             </Link>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
           isLoggedIn={!!user}
           devMode={devMode}
           reviewHref={`/quiz/${params.subjectId}`}
-          reviewLabel="回到出題設定"
+          reviewLabel="回到刷題設定"
         />
       )}
     </main>

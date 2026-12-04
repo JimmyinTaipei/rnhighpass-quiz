@@ -88,6 +88,7 @@ cd rnhighpass-quiz
 cd database && .venv/bin/python scripts/sync_all.py && cd ..                    # 題目、標籤、小節寫進 Supabase
 database/.venv/bin/python database/scripts/resolve_knowledge_questions.py        # 知識頁各段落的規則重查(新題會進來)
 database/.venv/bin/python database/scripts/export_knowledge_questions.py         # 知識頁「N 題相關考題」
+database/.venv/bin/python database/scripts/export_quiz_index.py                 # 刷題頁的題數索引(public/quiz-index.json)，沒跑新題不會出現在刷題頁的題數與梯次選單
 ```
 
 新題被規則抓到頁尾「綜合考題」的，分進段落：

@@ -2,19 +2,19 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
   Eraser,
-  Settings2,
+  Ellipsis,
   Timer,
 } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
-import { ConfirmDialog } from "@/components/mock-exam/ConfirmDialog";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
 import {
@@ -23,15 +23,20 @@ import {
   shuffledOptionOrder,
   type OptionKey,
 } from "@/lib/quiz-utils";
-import { pillGray, pillTint } from "@/lib/ui";
-import { EASE_OUT, overlayMotion } from "@/lib/motion";
-import { useMediaQuery } from "@/lib/use-media-query";
+import { EASE_OUT } from "@/lib/motion";
+import { Button, Checkbox, Switch, buttonClass } from "@/components/ui/primitives";
+import { Dialog, Sheet } from "@/components/ui/overlays";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
 
 const AUTO_ADVANCE_DELAY_MS = 700;
 /** 作答列按鈕：手機三顆平分寬度、44px 高、15px 字；md 以上回到一般膠囊大小 */
-const answerBarButton = "min-h-11 min-w-0 flex-1 max-md:gap-1 max-md:px-2 max-md:whitespace-normal max-md:leading-tight text-[0.9375rem] md:min-h-0 md:flex-none md:text-[0.8125rem]";
+// 2026-12-03 元件對照：作答頁的按鈕一律 44px 高(--tap，觸控螢幕 48)、15px 字，iPad 與電腦也不再縮小
+const answerBarLayout = "min-w-0 flex-1 px-4 max-md:gap-1 max-md:px-2 md:flex-none";
+const grayBtn = buttonClass({ variant: "gray", size: "lg", className: "px-4" });
+const primaryBtn = buttonClass({ variant: "primary", size: "lg", className: "px-5" });
+const grayBarBtn = buttonClass({ variant: "gray", size: "lg", className: answerBarLayout });
+const primaryBarBtn = buttonClass({ variant: "primary", size: "lg", className: answerBarLayout });
 /** 左右滑動換題：水平位移至少這麼多，而且要比垂直位移大(避免跟上下捲動衝突) */
 const SWIPE_MIN_PX = 60;
 
@@ -386,10 +391,10 @@ export function ChapterQuizRunner({
           </div>
         )}
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={retry} className={`${pillGray} px-5 py-2.5 text-[0.9375rem]`}>
+          <button type="button" onClick={retry} className={grayBtn}>
             重測一次
           </button>
-          <Link href={reviewHref} className={`${pillTint} px-5 py-2.5 text-[0.9375rem]`}>
+          <Link href={reviewHref} className={primaryBtn}>
             {reviewLabel}
           </Link>
         </div>
@@ -418,7 +423,7 @@ export function ChapterQuizRunner({
     <div>
       {/* 工具列：離開｜範圍｜計時｜作答情形｜設定。手機上黏在標題列下方 */}
       <div className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-20 -mx-4 mb-2 flex items-center gap-2 bg-page/85 px-4 py-2 backdrop-blur-xl md:top-(--desk-bar)">
-        <button type="button" onClick={() => setDialog("leave")} className={pillGray}>
+        <button type="button" onClick={() => setDialog("leave")} className={grayBtn}>
           <ChevronLeft size={15} /> 離開
         </button>
         <p className="min-w-0 flex-1 truncate text-sm text-muted">{scopeLabel}</p>
@@ -428,12 +433,12 @@ export function ChapterQuizRunner({
             {formatClock(now - startedAt)}
           </span>
         )}
-        <button type="button" onClick={() => setDialog("sheet")} className={pillGray} aria-label="瀏覽作答情形">
+        <button type="button" onClick={() => setDialog("sheet")} className={grayBtn} aria-label="瀏覽作答情形">
           <ClipboardList size={15} />
           <span className="hidden sm:inline">瀏覽作答情形</span>
         </button>
-        <button type="button" onClick={() => setDialog("settings")} className={pillGray} aria-label="作答設定">
-          <Settings2 size={15} />
+        <button type="button" onClick={() => setDialog("settings")} className={grayBtn} aria-label="更多：作答設定" title="作答設定">
+          <Ellipsis size={18} />
         </button>
       </div>
 
@@ -480,13 +485,14 @@ export function ChapterQuizRunner({
       )}
 
       {/* 作答列。手機固定在螢幕底部(取代底部頁籤的位置，見 globals.css 的 .quiz-answer-bar)，
-          三顆一樣大、至少 44px 高，詳解再長都按得到；md 以上維持在題卡下方 */}
-      <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-card-border/70 bg-card/85 px-4 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur-xl backdrop-saturate-150 md:static md:z-auto md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none md:backdrop-saturate-100">
+          三顆一樣大、至少 44px 高，詳解再長都按得到；md 以上接在題卡下方，
+          題卡＋詳解比視窗長時黏在視窗底部(2026-12-04，原本要捲到最下面才按得到) */}
+      <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-card-border/70 bg-card/85 px-4 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur-xl backdrop-saturate-150 md:sticky md:-mx-4 md:mt-1 md:z-20 md:border-line md:bg-page/85 md:py-3">
         <button
           type="button"
           onClick={() => goTo(index - 1)}
           disabled={index === 0}
-          className={`${pillGray} ${answerBarButton} disabled:opacity-40`}
+          className={grayBarBtn}
         >
           <ChevronLeft size={16} /> 上一題
         </button>
@@ -494,70 +500,88 @@ export function ChapterQuizRunner({
           type="button"
           onClick={clearAnswer}
           disabled={current.selected === null}
-          className={`${pillGray} ${answerBarButton} disabled:opacity-40`}
+          aria-label="取消作答"
+          className={`${grayBarBtn} max-md:flex-none max-md:px-3.5`}
         >
-          <Eraser size={15} /> 取消作答
+          {/* 手機上加了題號後放不下四個字，只留圖示(aria-label 念「取消作答」) */}
+          <Eraser size={15} aria-hidden /> <span className="max-md:hidden">取消作答</span>
         </button>
-        <span className="hidden flex-1 md:block" />
+        {/* 2026-12-04：「目前在第 N 題」嵌進作答列中間。外觀是一顆膠囊，上面疊一個透明的原生 select，
+            點下去開系統的選單(手機是滾輪)；未答的題號在選單裡標「未答」。快捷鍵說明的小字拿掉，之後放進導覽／小提示 */}
+        <div className="flex shrink-0 justify-center md:flex-1">
+          <label className="relative inline-flex min-h-(--tap) items-center gap-1 rounded-full px-2 text-ui text-ink hover:bg-hover has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-deep md:px-3.5">
+            <span className="tabular-nums">
+              <span className="hidden md:inline">第 </span>
+              <span className="font-semibold text-ink-strong">{index + 1}</span>
+              <span className="text-ink-muted">
+                <span className="md:hidden"> / {questions.length}</span>
+                <span className="hidden md:inline"> 題・共 {questions.length} 題</span>
+              </span>
+              {recordedChoice(current) === null && <span className="ml-1 hidden text-meta text-ink-muted md:inline">未答</span>}
+            </span>
+            <ChevronDown size={16} aria-hidden className="text-ink-muted" />
+            <select
+              aria-label={`跳到第幾題，目前第 ${index + 1} 題，共 ${questions.length} 題`}
+              value={index}
+              onChange={(e) => goTo(Number(e.target.value))}
+              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+            >
+              {questions.map((q, i) => (
+                <option key={q.id} value={i}>
+                  第 {i + 1} 題{recordedChoice(answers[q.id]) === null ? "（未答）" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         {isLast ? (
-          <button type="button" onClick={requestSubmit} className={`${pillTint} ${answerBarButton}`}>
+          <button type="button" onClick={requestSubmit} className={primaryBarBtn}>
             交卷
           </button>
         ) : (
-          <button type="button" onClick={() => goTo(index + 1)} className={`${pillTint} ${answerBarButton}`}>
+          <button type="button" onClick={() => goTo(index + 1)} className={primaryBarBtn}>
             下一題 <ChevronRight size={16} />
           </button>
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ink">
-        <label htmlFor="quiz-jump">目前在第</label>
-        <select
-          id="quiz-jump"
-          value={index}
-          onChange={(e) => goTo(Number(e.target.value))}
-          className="rounded-btn bg-fill px-2 py-1 text-sm font-medium text-strong"
-        >
-          {questions.map((q, i) => (
-            <option key={q.id} value={i}>
-              {i + 1}
-              {recordedChoice(answers[q.id]) === null ? "（未答）" : ""}
-            </option>
-          ))}
-        </select>
-        <span>題，共 {questions.length} 題</span>
-        {recordedChoice(current) === null && <span className="text-muted">（未答）</span>}
-      </div>
-      <p className="mt-2 hidden text-center text-xs text-muted md:block">
-        快捷鍵：1–4 或 A–D 作答・← → 換題・Backspace 取消作答・Enter 下一題
-      </p>
 
-      <Sheet open={dialog === "sheet"} title="瀏覽作答情形" onClose={() => setDialog(null)}>
-        <p className="mb-3 text-sm text-muted">
-          已作答 {answeredCount} 題・未作答 {questions.length - answeredCount} 題（粉紅色格子）。點題號可以跳到該題。
-        </p>
-        <AnswerSheet
-          cells={sheetCells}
-          activeId={question.id}
-          onSelect={(id) => {
-            goTo(questions.findIndex((q) => q.id === id));
-            setDialog(null);
-          }}
-        />
-        <div className="mt-4 flex justify-end gap-2">
-          <button type="button" onClick={() => setDialog(null)} className={pillGray}>
-            繼續作答
-          </button>
-          <button type="button" onClick={requestSubmit} className={pillTint}>
-            交卷
-          </button>
+      {/* 2026-12-04 元件對照：面板與確認框改用全站的 Sheet／Dialog(原生 dialog：Esc、焦點鎖定、關閉後焦點回到按鈕) */}
+      <Sheet
+        open={dialog === "sheet"}
+        title="瀏覽作答情形"
+        onClose={() => setDialog(null)}
+        footer={
+          <>
+            <Button size="lg" onClick={() => setDialog(null)}>
+              繼續作答
+            </Button>
+            <Button variant="primary" size="lg" onClick={requestSubmit}>
+              交卷
+            </Button>
+          </>
+        }
+      >
+        <div className="p-4">
+          <p className="mb-3 text-meta text-ink-muted">
+            已作答 {answeredCount} 題・未作答 {questions.length - answeredCount} 題（粉紅色格子）。點題號可以跳到該題。
+          </p>
+          <AnswerSheet
+            cells={sheetCells}
+            activeId={question.id}
+            onSelect={(id) => {
+              goTo(questions.findIndex((q) => q.id === id));
+              setDialog(null);
+            }}
+          />
         </div>
       </Sheet>
 
       <Sheet open={dialog === "settings"} title="作答設定" onClose={() => setDialog(null)}>
+        <div className="px-4 pb-4">
         <SettingRow
-          label="對答時機"
-          hint={lockedFeedback ? "已開始作答，這一輪不能切換" : "立即對答：選了馬上看詳解；交卷後對答：像模擬考，交卷前可以改答"}
+          label="答案顯示"
+          hint={lockedFeedback ? "已開始作答，這一輪不能切換" : "立即顯示：選了馬上看答案與詳解；交卷後顯示：像模擬考，交卷前可以改答"}
         >
           <div className="segmented">
             {(["immediate", "end"] as const).map((f) => (
@@ -569,102 +593,80 @@ export function ChapterQuizRunner({
                 onClick={() => setPreference("feedback", f)}
                 className="disabled:opacity-50"
               >
-                {f === "immediate" ? "立即對答" : "交卷後對答"}
+                {f === "immediate" ? "立即顯示" : "交卷後顯示"}
               </button>
             ))}
           </div>
         </SettingRow>
-        <SettingRow label="計時" hint="在上方顯示已用時間，結果頁會列出每題平均">
-          <Toggle checked={prefs.timer} onChange={(v) => setPreference("timer", v)} />
-        </SettingRow>
-        <SettingRow label="選項打亂" hint="作答前打亂 A–D 的順序，避免記位置">
-          <Toggle checked={prefs.shuffleOptions} onChange={(v) => setPreference("shuffleOptions", v)} />
-        </SettingRow>
-        <p className="mt-3 text-xs text-muted">設定會記在這台裝置上，下次練習沿用。</p>
+        {/* 2026-12-03：開關改用全站共用的 Switch(原本是這個檔自己畫的 iOS 綠色開關) */}
+        <div className="-mx-2 border-b border-card-border py-1 last:border-0">
+          <Switch
+            label="計時"
+            hint="在上方顯示已用時間，結果頁會列出每題平均"
+            checked={prefs.timer}
+            onChange={(e) => setPreference("timer", e.currentTarget.checked)}
+          />
+        </div>
+        <div className="-mx-2 py-1">
+          <Switch
+            label="選項打亂"
+            hint="作答前打亂 A–D 的順序，避免記位置"
+            checked={prefs.shuffleOptions}
+            onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
+          />
+        </div>
+        <p className="mt-3 text-meta text-ink-muted">設定會記在這台裝置上，下次練習沿用。</p>
+        </div>
       </Sheet>
 
-      <ConfirmDialog
+      <Dialog
         open={dialog === "submit"}
         title="確定要交卷嗎？"
-        message={`還有 ${questions.length - answeredCount} 題沒有作答，未答的題目不會記錄。`}
-        confirmLabel="交卷"
-        cancelLabel="繼續作答"
-        onConfirm={submit}
-        onCancel={() => setDialog(null)}
-      />
+        onClose={() => setDialog(null)}
+        actions={
+          <>
+            <Button size="lg" onClick={() => setDialog(null)}>
+              繼續作答
+            </Button>
+            <Button variant="primary" size="lg" onClick={submit}>
+              交卷
+            </Button>
+          </>
+        }
+      >
+        還有 {questions.length - answeredCount} 題沒有作答，未答的題目不會記錄。
+      </Dialog>
 
-      <ConfirmDialog
+      <Dialog
         open={dialog === "leave"}
         title="要離開這次練習嗎？"
-        message={
-          answeredCount === 0 ? (
-            "還沒有作答，離開後不會留下紀錄。"
-          ) : (
-            <label className="flex items-center justify-center gap-2 text-strong">
-              <input
-                type="checkbox"
-                checked={recordOnLeave}
-                onChange={(e) => setRecordOnLeave(e.target.checked)}
-                className="size-4 accent-[var(--color-accent)]"
-              />
-              記錄已作答的 {answeredCount} 題{isLoggedIn ? "（答錯的會收進題本）" : "（需登入）"}
-            </label>
-          )
+        onClose={() => setDialog(null)}
+        actions={
+          <>
+            <Button size="lg" onClick={() => setDialog(null)}>
+              繼續作答
+            </Button>
+            <Button variant="primary" size="lg" onClick={() => leave(recordOnLeave)}>
+              離開
+            </Button>
+          </>
         }
-        confirmLabel="離開"
-        cancelLabel="繼續作答"
-        onConfirm={() => leave(recordOnLeave)}
-        onCancel={() => setDialog(null)}
-      />
+      >
+        {answeredCount === 0 ? (
+          "還沒有作答，離開後不會留下紀錄。"
+        ) : (
+          <Checkbox
+            className="-mx-2"
+            label={`記錄已作答的 ${answeredCount} 題${isLoggedIn ? "（答錯的會收進題本）" : "（需登入）"}`}
+            checked={recordOnLeave}
+            onChange={(e) => setRecordOnLeave(e.currentTarget.checked)}
+          />
+        )}
+      </Dialog>
     </div>
   );
 }
 
-/** 底部拉起(手機)／置中(桌機)的面板。開關都有轉場：手機從底部滑上來、滑回去；桌機縮放淡入淡出 */
-function Sheet({
-  open,
-  title,
-  onClose,
-  children,
-}: {
-  open: boolean;
-  title: string;
-  onClose: () => void;
-  children: React.ReactNode;
-}) {
-  const reduce = useReducedMotion();
-  const wide = useMediaQuery("(min-width: 48rem)");
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
-  return (
-    <AnimatePresence>
-      {open && (
-        <div key="sheet" role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-50 flex items-end justify-center md:items-center">
-          <motion.button
-            {...overlayMotion("scrim", reduce)}
-            type="button"
-            aria-label="關閉"
-            onClick={onClose}
-            className="absolute inset-0 bg-black/30"
-          />
-          <motion.div
-            {...overlayMotion(wide ? "dialog" : "sheet", reduce)}
-            className="relative max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl md:max-w-2xl md:rounded-2xl md:pb-5"
-          >
-            <h2 className="mb-3 text-lg font-bold text-strong">{title}</h2>
-            {children}
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
-  );
-}
 
 function SettingRow({ label, hint, children }: { label: string; hint: string; children: React.ReactNode }) {
   return (
@@ -678,21 +680,3 @@ function SettingRow({ label, hint, children }: { label: string; hint: string; ch
   );
 }
 
-/** iOS 的開關 */
-function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={`relative h-[31px] w-[51px] rounded-full transition-colors ${checked ? "bg-correct" : "bg-fill-strong"}`}
-    >
-      <span
-        className={`absolute top-[2px] left-[2px] size-[27px] rounded-full bg-white shadow transition-transform ${
-          checked ? "translate-x-5" : ""
-        }`}
-      />
-    </button>
-  );
-}

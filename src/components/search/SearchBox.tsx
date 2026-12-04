@@ -72,7 +72,7 @@ export function SearchBox({
         <button
           type="submit"
           disabled={pending}
-          className="shrink-0 rounded-btn bg-subj-mid px-4 py-2 text-sm font-semibold text-subj-ink transition-colors hover:bg-subj-accent disabled:cursor-wait"
+          className="shrink-0 rounded-btn bg-subj-deep px-4 py-2 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90 disabled:cursor-wait"
         >
           {pending ? "搜尋中…" : "搜尋"}
         </button>

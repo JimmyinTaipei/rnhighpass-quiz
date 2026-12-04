@@ -1,0 +1,449 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Play } from "lucide-react";
+import type { Chapter, Subject } from "@/lib/types";
+import { setPreference, usePreferences } from "@/lib/preferences";
+import { listAnswerStatus } from "@/lib/actions";
+import { sittingLabel } from "@/lib/sitting-filter";
+import { QUIZ_INDEX_VERSION } from "@/data/quiz-index-version";
+import { useIsClient } from "@/lib/use-is-client";
+import { SittingRangeSelect } from "@/components/reading/SittingControls";
+import { Button, Card, Checkbox, Chip, Disclosure, Notice, TextField } from "@/components/ui/primitives";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Segmented } from "@/components/ui/controls";
+
+/**
+ * 刷題頁(2026-12-03 仿後醫「刷題」)：一頁選科目與條件，改條件就即時算出「符合 N 題」。
+ *
+ * - 題數從靜態索引 /quiz-index.json 算(database/scripts/export_quiz_index.py 產生)，不查 Supabase
+ * - 「沒做過／曾答錯」要作答紀錄，只有選到時才呼叫 listAnswerStatus
+ * - 條件記在這台裝置(localStorage)，下次進來沿用；選項打亂、對答時機沿用 preferences
+ * - 開始後照舊進 /quiz/[subjectId]/run，網址參數與原本的出題設定相同
+ */
+
+type Pool = "all" | "new" | "wrong";
+type Order = "random" | "original";
+type Count = "20" | "50" | "100" | "all" | "custom";
+
+interface Saved {
+  subject?: string;
+  /** 每科各自記住勾了哪幾章；空陣列＝全部章節 */
+  chapters?: Record<string, number[]>;
+  from?: string;
+  to?: string;
+  count?: Count;
+  /** 題數選「自訂」時的數字 */
+  customCount?: number;
+  order?: Order;
+  pool?: Pool;
+}
+
+interface QuizIndex {
+  sittings: string[];
+  /** 科目 id → [題目 id, 章節 id, 梯次序號] */
+  subjects: Record<string, [string, number, number][]>;
+}
+
+const SAVE_KEY = "practice:last:v1";
+const DEFAULTS = { count: "50" as Count, order: "random" as Order, pool: "all" as Pool };
+
+const POOL_OPTIONS: { value: Pool; label: string }[] = [
+  { value: "all", label: "全部" },
+  { value: "new", label: "沒做過" },
+  { value: "wrong", label: "曾答錯" },
+];
+
+function readSaved(): Saved {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    return raw ? (JSON.parse(raw) as Saved) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeSaved(s: Saved) {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(s));
+  } catch {
+    // 私密瀏覽或空間滿：不記也能用
+  }
+}
+
+let indexPromise: Promise<QuizIndex> | null = null;
+function loadIndex(): Promise<QuizIndex> {
+  indexPromise ??= fetch(`/quiz-index.json?v=${QUIZ_INDEX_VERSION}`).then((r) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json() as Promise<QuizIndex>;
+  });
+  indexPromise.catch(() => (indexPromise = null));
+  return indexPromise;
+}
+
+interface Props {
+  subjects: Subject[];
+  /** 所有科目的章節 */
+  chapters: Chapter[];
+  /** 網址 ?subject= 或舊網址 /quiz/[subjectId] 轉過來的科目 */
+  initialSubject?: string;
+}
+
+/** 上次的條件存在 localStorage，伺服器端讀不到：等到瀏覽器端才畫，初始值直接用記住的條件 */
+export function PracticeSetup(props: Props) {
+  const isClient = useIsClient();
+  if (!isClient)
+    return (
+      <Card padding="sm">
+        <div className="space-y-3">
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-4/5" />
+        </div>
+      </Card>
+    );
+  return <PracticeSetupForm {...props} />;
+}
+
+function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
+  const router = useRouter();
+  const prefs = usePreferences();
+  const [index, setIndex] = useState<QuizIndex | null>(null);
+  const [indexError, setIndexError] = useState(false);
+  // 第一次進來：沿用上次的條件(網址指定的科目優先)
+  const [saved] = useState(readSaved);
+  const [subject, setSubject] = useState(
+    initialSubject ?? (saved.subject && subjects.some((x) => x.id === saved.subject) ? saved.subject : (subjects[0]?.id ?? "")),
+  );
+  const [picked, setPicked] = useState<Record<string, number[]>>(saved.chapters ?? {});
+  const [from, setFrom] = useState(saved.from ?? "");
+  const [to, setTo] = useState(saved.to ?? "");
+  const [count, setCount] = useState<Count>(saved.count ?? DEFAULTS.count);
+  const [customCount, setCustomCount] = useState<number>(saved.customCount ?? 30);
+  const [order, setOrder] = useState<Order>(saved.order ?? DEFAULTS.order);
+  const [pool, setPoolState] = useState<Pool>(saved.pool ?? DEFAULTS.pool);
+  const [status, setStatus] = useState<{ answered: Set<string>; wrong: Set<string> } | null>(null);
+  const [statusError, setStatusError] = useState(false);
+  const [starting, setStarting] = useState(false);
+
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    loadIndex().then(setIndex, () => setIndexError(true));
+  }, [attempt]);
+  const retryIndex = () => {
+    setIndexError(false);
+    setAttempt((n) => n + 1);
+  };
+
+  const setPool = (p: Pool) => {
+    setStatusError(false);
+    setPoolState(p);
+  };
+
+  // 條件一改就記下來
+  useEffect(() => {
+    writeSaved({ subject, chapters: picked, from, to, count, customCount, order, pool });
+  }, [subject, picked, from, to, count, customCount, order, pool]);
+
+  // 網址跟著科目走(重新整理、分享連結都停在同一科)，不重新載入頁面
+  useEffect(() => {
+    const url = `${window.location.pathname}?subject=${encodeURIComponent(subject)}`;
+    if (window.location.pathname + window.location.search !== url) window.history.replaceState(null, "", url);
+  }, [subject]);
+
+  // 選了「沒做過／曾答錯」才抓作答紀錄
+  useEffect(() => {
+    if (pool === "all" || status) return;
+    let alive = true;
+    listAnswerStatus().then(
+      (r) => alive && setStatus({ answered: new Set(r.answered), wrong: new Set(r.wrong) }),
+      () => alive && setStatusError(true),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [pool, status]);
+
+  const sittings = index?.sittings ?? [];
+  // 記住的梯次在題庫裡不存在時(例如換了範圍)退回頭尾
+  const fromKey = sittings.includes(from) ? from : (sittings[0] ?? "");
+  const toKey = sittings.includes(to) ? to : (sittings[sittings.length - 1] ?? "");
+  const fromIdx = sittings.indexOf(fromKey);
+  const toIdx = sittings.indexOf(toKey);
+
+  const subjectChapters = useMemo(() => chapters.filter((c) => c.subject_id === subject), [chapters, subject]);
+  const chosen = (picked[subject] ?? []).filter((id) => subjectChapters.some((c) => c.id === id));
+  const poolReady = pool === "all" || status !== null;
+
+  /** 梯次與題目來源都符合的題目(不管章節) */
+  const inRange = useMemo(() => {
+    if (!index) return null;
+    const keep = (id: string) =>
+      pool === "all" || !status ? true : pool === "new" ? !status.answered.has(id) : status.wrong.has(id);
+    const bySubject = new Map<string, number>();
+    const byChapter = new Map<number, number>();
+    const rows: Record<string, [string, number, number][]> = {};
+    for (const [sid, list] of Object.entries(index.subjects)) {
+      const kept = list.filter(([id, , s]) => s >= fromIdx && s <= toIdx && keep(id));
+      rows[sid] = kept;
+      bySubject.set(sid, kept.length);
+      for (const [, ch] of kept) byChapter.set(ch, (byChapter.get(ch) ?? 0) + 1);
+    }
+    return { bySubject, byChapter, rows };
+  }, [index, fromIdx, toIdx, pool, status]);
+
+  const total = inRange
+    ? chosen.length === 0
+      ? (inRange.bySubject.get(subject) ?? 0)
+      : chosen.reduce((sum, id) => sum + (inRange.byChapter.get(id) ?? 0), 0)
+    : null;
+  const limit = count === "all" ? null : count === "custom" ? customCount : Number(count);
+  const willPick = total == null || !poolReady ? 0 : limit == null ? total : Math.min(limit, total);
+
+  const toggleChapter = (id: number) =>
+    setPicked((prev) => {
+      const cur = prev[subject] ?? [];
+      return { ...prev, [subject]: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] };
+    });
+
+  const reset = () => {
+    setPicked((prev) => ({ ...prev, [subject]: [] }));
+    setFrom(sittings[0] ?? "");
+    setTo(sittings[sittings.length - 1] ?? "");
+    setCount(DEFAULTS.count);
+    setOrder(DEFAULTS.order);
+    setPool(DEFAULTS.pool);
+  };
+
+  const start = () => {
+    if (!willPick) return;
+    setStarting(true);
+    const params = new URLSearchParams();
+    // 沒勾章節＝整科
+    params.set("chapters", (chosen.length ? chosen : subjectChapters.map((c) => c.id)).join(","));
+    params.set("from", fromKey);
+    params.set("to", toKey);
+    if (limit != null) params.set("count", String(limit));
+    params.set("order", order);
+    if (pool !== "all") params.set("pool", pool);
+    router.push(`/quiz/${encodeURIComponent(subject)}/run?${params}`);
+  };
+
+  const rangeSummary = fromKey && toKey ? `${sittingLabel(fromKey)} – ${sittingLabel(toKey)}` : "";
+  const chapterSummary = chosen.length ? `已選 ${chosen.length} 章` : "全部章節";
+  const poolSummary = POOL_OPTIONS.find((o) => o.value === pool)?.label ?? "";
+
+  const extras = (
+    <div className="space-y-4">
+      <div>
+        <div className="mb-1.5 text-ui font-medium text-ink-strong">題數</div>
+        <Segmented
+          label="題數"
+          className="w-full"
+          value={count}
+          onChange={setCount}
+          options={[
+            { value: "20", label: "20" },
+            { value: "50", label: "50" },
+            { value: "100", label: "100" },
+            { value: "all", label: "全部" },
+            { value: "custom", label: "自訂" },
+          ]}
+        />
+        {count === "custom" && (
+          <div className="mt-2 flex items-center gap-2">
+            <TextField
+              label="自訂題數"
+              hideLabel
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={999}
+              value={customCount || ""}
+              onChange={(e) => setCustomCount(Math.max(0, Math.min(999, Math.floor(Number(e.target.value) || 0))))}
+              className="w-28"
+            />
+            <span className="text-ui text-ink">題</span>
+          </div>
+        )}
+      </div>
+      <div>
+        <div className="mb-1.5 text-ui font-medium text-ink-strong">題目順序</div>
+        <Segmented
+          label="題目順序"
+          className="w-full"
+          value={order}
+          onChange={setOrder}
+          options={[
+            { value: "random", label: "隨機" },
+            { value: "original", label: "依原始順序" },
+          ]}
+        />
+      </div>
+      <div>
+        <div className="mb-1.5 text-ui font-medium text-ink-strong">選項打亂</div>
+        <Segmented
+          label="選項打亂"
+          className="w-full"
+          value={prefs.shuffleOptions ? "on" : "off"}
+          onChange={(v) => setPreference("shuffleOptions", v === "on")}
+          options={[
+            { value: "on", label: "打亂" },
+            { value: "off", label: "原始順序" },
+          ]}
+        />
+      </div>
+      <div>
+        <div className="mb-1.5 text-ui font-medium text-ink-strong">答案顯示</div>
+        <Segmented
+          label="答案顯示"
+          className="w-full"
+          value={prefs.feedback}
+          onChange={(v) => setPreference("feedback", v)}
+          options={[
+            { value: "immediate", label: "立即顯示" },
+            { value: "end", label: "交卷後顯示" },
+          ]}
+        />
+      </div>
+    </div>
+  );
+
+  const startButton = (block?: boolean) => (
+    <Button variant="primary" size="lg" block={block} icon={Play} disabled={!willPick} loading={starting} onClick={start}>
+      開始（{willPick} 題）
+    </Button>
+  );
+
+  if (indexError)
+    return (
+      <Notice tone="incorrect" action={<Button size="lg" onClick={retryIndex}>再試一次</Button>}>
+        讀不到題目索引，請確認網路後再試一次
+      </Notice>
+    );
+
+  return (
+    <>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-4">
+          <Card padding="sm">
+            <h2 className="mb-2 text-ui font-semibold text-ink-strong">科目</h2>
+            <div role="group" aria-label="科目" className="flex flex-wrap gap-2">
+              {subjects.map((s) => (
+                <Chip key={s.id} selected={s.id === subject} onToggle={() => setSubject(s.id)} count={inRange?.bySubject.get(s.id)}>
+                  {s.name}
+                </Chip>
+              ))}
+            </div>
+          </Card>
+
+          {!index || !inRange ? (
+            <Card padding="sm">
+              <div className="space-y-3">
+                <Skeleton className="h-5 w-24" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-4/5" />
+              </div>
+            </Card>
+          ) : (
+            <Card padding="sm" className="divide-y divide-line [&>details]:py-1">
+              <Disclosure title="章節" meta={chapterSummary} defaultOpen key={`ch-${subject}`}>
+                <div className="mb-1 flex flex-wrap gap-2">
+                  <Button size="lg" onClick={() => setPicked((p) => ({ ...p, [subject]: subjectChapters.map((c) => c.id) }))}>整科全選</Button>
+                  <Button variant="plain" size="lg" disabled={chosen.length === 0} onClick={() => setPicked((p) => ({ ...p, [subject]: [] }))}>
+                    清除
+                  </Button>
+                </div>
+                <p className="mb-1 text-meta text-ink-muted">沒有勾選時，出整科的題目</p>
+                <div className="grid gap-x-4 md:grid-cols-2">
+                  {subjectChapters.map((c) => (
+                    <Checkbox
+                      key={c.id}
+                      checked={chosen.includes(c.id)}
+                      onChange={() => toggleChapter(c.id)}
+                      label={
+                        <>
+                          <span className="mr-1.5 text-meta text-ink-muted">{c.chapter_no}</span>
+                          {c.title}
+                        </>
+                      }
+                      count={inRange.byChapter.get(c.id) ?? 0}
+                    />
+                  ))}
+                </div>
+              </Disclosure>
+              <Disclosure title="考試範圍" meta={rangeSummary}>
+                <SittingRangeSelect
+                  sittings={sittings}
+                  from={fromKey}
+                  to={toKey}
+                  onChange={(f, t) => {
+                    setFrom(f);
+                    setTo(t);
+                  }}
+                />
+              </Disclosure>
+              <Disclosure title="做題狀態" meta={poolSummary} defaultOpen={pool !== "all"}>
+                <Segmented label="做題狀態" value={pool} onChange={setPool} options={POOL_OPTIONS} />
+                <p className="mt-1.5 text-meta text-ink-muted">依你的作答紀錄篩選，篩完才套用題數</p>
+                {statusError && <p className="mt-1.5 text-meta text-incorrect-ink">讀不到作答紀錄，請重新整理頁面再試一次</p>}
+              </Disclosure>
+            </Card>
+          )}
+        </div>
+
+        {/* 寬螢幕：摘要與開始固定在右邊 */}
+        <aside className="hidden lg:sticky lg:top-[calc(var(--desk-bar)+1rem)] lg:block">
+          <Card padding="sm" className="space-y-4 p-5">
+            <Summary total={poolReady ? total : null} />
+            {extras}
+            {startButton(true)}
+            <Button variant="plain" size="lg" block onClick={reset}>
+              還原預設條件
+            </Button>
+          </Card>
+        </aside>
+      </div>
+
+      {/* 窄螢幕：其他設定放下面，摘要與開始黏在底部(手機在頁籤上方) */}
+      <div className="mt-4 space-y-4 lg:hidden">
+        <Card padding="sm" className="space-y-4">
+          {extras}
+          <Button variant="plain" size="lg" block onClick={reset}>
+            還原預設條件
+          </Button>
+        </Card>
+      </div>
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-4 border-t border-line bg-card/90 px-4 py-2.5 backdrop-blur-xl md:bottom-0 md:pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <Summary total={poolReady ? total : null} compact />
+          </div>
+          {startButton()}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Summary({ total, compact }: { total: number | null; compact?: boolean }) {
+  if (total == null) return <Skeleton className="h-6 w-32" />;
+  return (
+    <div aria-live="polite">
+      <p className={compact ? "text-ui text-ink-strong" : "text-ui text-ink-muted"}>
+        符合{" "}
+        <strong className={compact ? "text-title tabular-nums text-ink-strong" : "text-display font-semibold tabular-nums text-ink-strong"}>
+          {total.toLocaleString()}
+        </strong>{" "}
+        題
+      </p>
+      {!compact && total === 0 && (
+        <Notice tone="warning" className="mt-2">
+          沒有符合的題目，請放寬範圍或多選幾章
+        </Notice>
+      )}
+    </div>
+  );
+}

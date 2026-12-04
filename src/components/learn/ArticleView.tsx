@@ -200,7 +200,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
     <article
       className={
         // 手機與桌機皆使用白色閱讀底；手機不額外增加卡片 padding
-        isPanel ? "px-4 pb-8 sm:px-6" : "on-white bg-card md:rounded-card md:p-8"
+        isPanel ? "px-4 pb-8 sm:px-6" : "on-white bg-card md:rounded-card md:border md:border-line md:p-8"
       }
     >
       <nav aria-label="麵包屑" className="mb-2 flex flex-wrap items-center gap-1 text-sm text-muted">

@@ -90,7 +90,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
   return (
     <>
       <aside
-        className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar/80 transition-[width] duration-200 ease-out motion-reduce:transition-none md:block ${
+        className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar transition-[width] duration-200 ease-out motion-reduce:transition-none md:block ${
           pinned ? "w-[68px] lg:w-60" : "w-[68px]"
         }`}
       >
@@ -111,7 +111,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
             className="absolute inset-0 bg-(--scrim)"
             onClick={() => setOverlay(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-64 border-r border-line bg-card shadow-pop">
+          <div className="absolute inset-y-0 left-0 w-64 border-r border-line bg-sidebar shadow-pop">
             <SidebarBody
               expanded="always"
               section={section}
@@ -154,11 +154,9 @@ function SidebarBody({
   const row = expanded === "always" ? "justify-start" : expanded === "lg" ? "justify-center lg:justify-start" : "justify-center";
 
   return (
-    <nav aria-label="主選單" className="flex h-full flex-col gap-1 overflow-y-auto px-2.5 py-3">
-      <div className={`mb-2 flex items-center gap-2 px-1 ${row}`}>
-        <Link href="/" className={`${showWhen(expanded)} flex-1 truncate text-title font-bold tracking-wide text-blue-deep`}>
-          多保命
-        </Link>
+    <nav aria-label="主選單" className="flex h-full flex-col gap-1 overflow-y-auto px-2.5 pt-[calc(0.75rem+var(--safe-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      {/* 2026-12-04：切換鈕放在最左邊(Logo 前面)，收合與展開時都在同一個位置，滑鼠不用移動就能再按一次 */}
+      <div className={`mb-2 flex items-center gap-1 px-1 ${row}`}>
         <IconButton label={toggleLabel} onClick={onToggle} className="text-ink-muted hover:text-blue-deep">
           {expanded === "lg" ? (
             <>
@@ -171,6 +169,9 @@ function SidebarBody({
             <PanelLeftClose size={20} />
           )}
         </IconButton>
+        <Link href="/" className={`${showWhen(expanded)} min-w-0 flex-1 truncate text-title font-bold tracking-wide text-blue-deep`}>
+          多保命
+        </Link>
       </div>
 
       {NAV_SECTIONS.map((s) =>

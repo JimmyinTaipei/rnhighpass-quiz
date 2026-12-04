@@ -87,7 +87,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
               <Link
                 key={g.id}
                 href={`/mock-exam/${slug}/${g.id}`}
-                className="group rounded-card border border-card-border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
+                className="group rounded-card border border-card-border bg-card p-5 transition-colors hover:border-accent hover:bg-hover"
               >
                 <p className="mb-3 font-bold text-deep group-hover:text-accent">{g.name}</p>
                 <p className="flex items-center gap-4 text-xs text-muted">

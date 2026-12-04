@@ -75,7 +75,7 @@ export function ReportButton({
           <motion.div
             key="report"
             {...overlayMotion("scrim", reduce)}
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 pt-[calc(1rem+var(--safe-top))] sm:p-8 sm:pt-[calc(2rem+var(--safe-top))]"
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false);
             }}

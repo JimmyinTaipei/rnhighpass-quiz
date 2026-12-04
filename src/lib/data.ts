@@ -788,21 +788,28 @@ export async function getQuestionsForScope(scope: QuizScope): Promise<Question[]
   if (scope.chapterIds.length === 0) return [];
   const supabase = await createClient();
 
-  let query = supabase
-    .from("questions")
-    .select("*, topics!inner(chapter_id)")
-    .in("topics.chapter_id", scope.chapterIds);
+  // PostgREST 一次最多回 1000 列：整科全選內外(1,860 題)時，沒分頁會只拿到 id 排前面的 1000 題，
+  // 後面的題目永遠抽不到(2026-12-03 修)。所以和 getUserAnswers 一樣用 .range() 抓到底
+  const PAGE = 1000;
+  let questions: Question[] = [];
+  for (let from = 0; ; from += PAGE) {
+    let query = supabase
+      .from("questions")
+      .select("*, topics!inner(chapter_id)")
+      .in("topics.chapter_id", scope.chapterIds);
 
-  // exam_sitting 是固定寬度的 'NNN-N'(實際資料是 105-1 ~ 115-2)，
-  // 所以字串比較剛好等於年份/梯次的大小比較。
-  // 前提是格式不變——哪天年份變四位數或梯次變兩位數，這裡就要改成拆開比數字。
-  if (scope.sittingFrom) query = query.gte("exam_sitting", scope.sittingFrom);
-  if (scope.sittingTo) query = query.lte("exam_sitting", scope.sittingTo);
+    // exam_sitting 是固定寬度的 'NNN-N'(實際資料是 105-1 ~ 115-2)，
+    // 所以字串比較剛好等於年份/梯次的大小比較。
+    // 前提是格式不變——哪天年份變四位數或梯次變兩位數，這裡就要改成拆開比數字。
+    if (scope.sittingFrom) query = query.gte("exam_sitting", scope.sittingFrom);
+    if (scope.sittingTo) query = query.lte("exam_sitting", scope.sittingTo);
 
-  const { data, error } = await query.order("id");
-  if (error) throw error;
+    const { data, error } = await query.order("id").range(from, from + PAGE - 1);
+    if (error) throw error;
+    questions.push(...((data ?? []) as Question[]));
+    if (!data || data.length < PAGE) break;
+  }
 
-  let questions = (data ?? []) as Question[];
   if (scope.sittingKeys) questions = questions.filter((q) => matchesSitting(q, scope.sittingKeys!));
   if (scope.include) questions = questions.filter((q) => scope.include!(q.id));
 

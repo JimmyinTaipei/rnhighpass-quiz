@@ -16,7 +16,7 @@
 
 ## 二、Token
 
-主站外框是 `[data-ui="apple"]`（`src/app/(site)/layout.tsx`），裡面的值是 Apple 風格（卡片圓角 16、頁面灰 `#F2F2F7`）。新名稱用 `@theme inline` 指回舊變數，所以在主站外框底下自動拿到 Apple 值；浮層一律掛在外框底下（`overlays.tsx` 已處理），掛到 `body` 會變回全域預設值
+主站外框是 `[data-ui="apple"]`（`src/app/(site)/layout.tsx`），裡面的值是 Apple 風格（卡片圓角 12；頁面底 `#F7F8FB`、側欄 `#F1F3F8`，2026-12-03 起改用後醫的值）。新名稱用 `@theme inline` 指回舊變數，所以在主站外框底下自動拿到 Apple 值；浮層一律掛在外框底下（`overlays.tsx` 已處理），掛到 `body` 會變回全域預設值
 
 ### 顏色
 
@@ -54,6 +54,7 @@
 | 陰影 | `shadow-pop` | 只給浮層；卡片不加陰影 |
 | 可點區域 | `min-h-(--tap)` `size-(--tap)` | 44px，觸控裝置 48px |
 | 選項列、清單列 | `min-h-(--option-h)` | 56px，觸控裝置 60px |
+| 頂端安全區 | `pt-(--safe-top)`、`top-(--desk-bar)` | iPad 加到主畫面（web app）時狀態列的高度，一般瀏覽器是 0。md 以上的 `--desk-bar` 已經含它；**貼在畫面頂端的東西（sticky、fixed、全螢幕面板）一律要讓開**，手機頂欄自己處理（2026-12-03） |
 | 內文欄寬 | `max-w-(--measure)` | 40rem |
 | 動畫時間 | `duration-(--dur-fast)` 150、`duration-(--dur)` 200、`duration-(--dur-slow)` 300；`ease-(--ease-out)`、`ease-(--ease-drawer)` | 舊名 `--dur-base`、`--dur-panel` 是別名 |
 
@@ -67,15 +68,15 @@
 
 | 元件 | 檔案 | 用在 |
 |---|---|---|
-| `Button` `LinkButton` | primitives.tsx | `variant`：`primary`（品牌藍主要）、`subject`（科目色主要）、`soft`（科目淡色）、`gray`（次要）、`danger`（刪除、清除）、`plain`（取消、文字按鈕）；`size`：`md`（32px 膠囊，點擊範圍 44）、`lg`（首頁、空狀態）。**一個畫面只有一顆 primary 或 subject**。動作用 `Button`、跳頁用 `LinkButton`；要套在別的元素上用 `buttonClass()` |
+| `Button` `LinkButton` | primitives.tsx | `variant`：`primary`（深藍底白字主要，2026-12-03 起）、`strong`（同 primary）、`subject`（深考科色底白字主要）、`soft`（科目淡色）、`gray`（次要）、`danger`（刪除、清除）、`plain`（取消、文字按鈕）；`size`：`md`（32px 膠囊，點擊範圍 44）、`lg`（首頁、空狀態）。**一個畫面只有一顆 primary 或 subject**。動作用 `Button`、跳頁用 `LinkButton`；要套在別的元素上用 `buttonClass()` |
 | `IconButton` | primitives.tsx | 只有圖示的按鈕，`label` 必填；切換型用 `pressed` |
 | `FavoriteButton` | favorites/FavoriteButton.tsx | 收藏星號，行為不變 |
 | `Badge` | primitives.tsx | 不能點的短詞：小兒、類型、草稿、來源。`tone`：neutral／blue／subject／correct／incorrect／warning／outline |
-| `Card` | primitives.tsx | 白底卡片；`outline` 放在白色容器裡時加細框線；`padding` none／sm／md |
+| `Card` | primitives.tsx | 白底＋細框線 `border-line`（2026-12-03 頁面底改淺後一律加框，手寫的白卡也要加）；`padding` none／sm／md |
 | `SectionTitle` | primitives.tsx | 區塊小標，右側可放動作 |
 | `ListCard` + `ListRow` | primitives.tsx | 清單。`href` 是連結、`onClick` 是按鈕、都不給是純顯示；`current` 標目前所在。`ListRow` 自己會包 `<li>` |
 | `Disclosure` | primitives.tsx | 原生 `details`＋`summary`，server 元件可用 |
-| `OptionRow` | primitives.tsx | 題目選項：`idle`／`selected`／`correct`／`incorrect`／`missed`（沒選到的正解）／`dimmed`；`multi` 複選、`locked` 作答後 |
+| `OptionRow` | primitives.tsx | 題目選項，外觀同後醫（2026-12-03）：白底細框；`selected` 品牌藍框＋實心字母；`correct`／`incorrect` 綠／紅框＋右邊「✓ 正解」「✕ 你的答案」；`missed`（沒選到的正解）綠框空心字母；`dimmed` 淡化。`multi` 複選、`locked` 作答後。`QuestionCard` 已改用它 |
 | `Chip` | primitives.tsx | 篩選膠囊。`href` 用網址篩選（server 頁面），`onToggle` 是按鈕 |
 | `Checkbox` `Switch` | primitives.tsx | 原生 `input`，表單送出、server action 都能用 |
 | `TextField` `SearchField` `Select` | primitives.tsx | `label` 必填（放不下用 `hideLabel`），錯誤用 `error`。`Select` 是使用者選定的原生白底選單（取代 `NativeSelect` 加外框 label 的寫法；只要一個欄位不要 label 時仍可用 `NativeSelect`） |
@@ -219,3 +220,20 @@ export default async function MistakesPage() {
 - `check-ui`：任意字級 31→28、預設字級 524→511、圓角 49→43、shadow 41→38、預設色盤 40→37、pill 字串 26→24（之後護欄排除 `/dev` 展示頁，基準重算）
 - 截圖：首頁、科目、章節、知識頁、我的、404，各 1440 與 390，套用前後並排比對
 - 鍵盤：側欄收合鈕、頁籤、返回列都可用 Tab 到達，焦點框可見；Esc 不適用（外框沒有浮層，側欄浮層維持原行為）
+
+### 作答頁與刷題頁（2026-12-03，仿後醫）
+
+- 選項改用 `OptionRow`（`QuestionCard`）；作答頁右上角設定改 ⋯，其他作答功能不動
+- 刷題頁 `/quiz`（`src/components/quiz/PracticeSetup.tsx`）：科目膠囊＋可收合條件（章節、考試範圍、題目來源）＋即時「符合 N 題」（寬螢幕右側、窄螢幕黏在底部）＋記住上次條件。題數來自靜態檔 `public/quiz-index.json`（`database/scripts/export_quiz_index.py`），不查 Supabase；「沒做過／曾答錯」選到時才呼叫 `listAnswerStatus`。舊網址 `/quiz/[subjectId]` 轉到 `/quiz?subject=`。本機預覽 `/dev/practice`
+- 頁面底改後醫 `#F7F8FB`／側欄 `#F1F3F8`，白卡一律加 `border-line`
+
+### 元件對照決定（2026-12-03）
+
+逐項決定紀錄在元件對照表（claude.ai artifact「測驗網元件對照」）。已套用：
+
+- 主要按鈕全站深藍底白字（`primary`、`pillTint`、`buttonLarge` 與手寫的 bg-mid 按鈕）；考科色主要按鈕改深考科色底白字（`subject`、`pillSubject`）
+- 卡片不加陰影（只有浮層用 `shadow-pop`），hover 改底色
+- 作答頁、刷題頁按鈕一律 `size="lg"`（44px，觸控 48）
+- 作答設定面板的開關改用 `Switch`
+- 送分題、爭議題用 `Badge tone="warning"`，疾病標籤用 `Badge tone="outline"`
+- 不改：字級、膠囊按鈕形狀、文字／刪除／圖示按鈕、Chip、勾選框、輸入框、考試範圍選單、題卡外框、詳解旁「正解 A」

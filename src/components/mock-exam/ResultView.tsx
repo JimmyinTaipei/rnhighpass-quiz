@@ -44,7 +44,7 @@ export function ResultView({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-card border border-card-border bg-card p-6 shadow-sm">
+      <section className="rounded-card border border-card-border bg-card p-6">
         <p className="mb-1 text-sm text-muted">{title}</p>
         <h1 className="mb-4 text-xl font-bold text-deep">{subjectName}・成績</h1>
         <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
@@ -88,7 +88,7 @@ export function ResultView({
       </section>
 
       {openQuestion && (
-        <section className="rounded-card border border-card-border bg-card p-5 shadow-sm">
+        <section className="rounded-card border border-card-border bg-card p-5">
           <p className="mb-3 text-sm text-strong">
             第 <span className="font-bold text-incorrect">{openIndex + 1}</span> 題
           </p>

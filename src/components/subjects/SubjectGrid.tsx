@@ -19,7 +19,7 @@ interface SubjectGridProps {
    */
   rememberPosition?: boolean;
   /**
-   * 科目頁用：卡片右側多一個「練習」鈕(到該科出題設定)。
+   * 科目頁用：卡片右側多一個「練習」鈕(到該科刷題設定)。
    * 同一科「讀」與「練」只有一個入口，不必再去另一頁找同一張科目格子。
    */
   practiceHrefFor?: (subject: Subject) => string;
@@ -61,7 +61,7 @@ export function SubjectGrid({
             {g.subjects.map((s) => {
               const Icon = subjectIcon(s.name);
               // 不放大、不浮起：hover 只加深陰影，按下時變淡(iOS 的按壓回饋)
-              const cardClass = `group flex items-center gap-3 rounded-card bg-card px-3 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow duration-200 hover:shadow-md active:opacity-70 ${
+              const cardClass = `group flex items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5 transition-colors duration-200 hover:bg-hover active:opacity-70 ${
                 practiceHrefFor ? "pr-24" : ""
               }`;
               const inner = (

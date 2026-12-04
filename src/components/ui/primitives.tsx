@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from "react";
-import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronRight, Info, Search, XCircle, type LucideIcon } from "lucide-react";
+import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronRight, Info, Search, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** 鍵盤焦點：所有可點元件共用 */
@@ -15,14 +15,16 @@ export const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 foc
 
 // ---------- 按鈕 ----------
 
-export type ButtonVariant = "primary" | "subject" | "soft" | "gray" | "danger" | "plain";
+export type ButtonVariant = "primary" | "strong" | "subject" | "soft" | "gray" | "danger" | "plain";
 export type ButtonSize = "md" | "lg";
 
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
-  /** 主要動作(品牌藍)。一個畫面只有一顆 primary 或 subject */
-  primary: "bg-blue-mid font-semibold text-blue-ink hover:bg-blue-accent",
-  /** 主要動作(科目色，放在 [data-group] 底下) */
-  subject: "bg-subj-mid font-semibold text-subj-ink hover:bg-subj-accent",
+  /** 主要動作：深藍底白字(2026-12-03 元件對照決定，仿後醫)。一個畫面只有一顆 primary 或 subject */
+  primary: "bg-blue-deep font-semibold text-on-deep hover:opacity-90",
+  /** 和 primary 相同(刷題頁「開始」先用了這個名字，保留) */
+  strong: "bg-blue-deep font-semibold text-on-deep hover:opacity-90",
+  /** 主要動作：深考科色底＋白字(放在 [data-group] 底下，2026-12-03 決定) */
+  subject: "bg-subj-deep font-semibold text-on-deep hover:opacity-90",
   /** 淡色強調(科目淺色底)。字用 subj-ink：subj-deep 在 BM／FA／MS 的淺色底上只有 4.2–4.5:1(/dev/ui 量測) */
   soft: "bg-subj-light font-medium text-subj-ink hover:bg-subj-mid",
   /** 次要動作(灰底) */
@@ -152,12 +154,12 @@ type CardTag = "section" | "div" | "article" | "aside" | "form";
 
 /**
  * 白底卡片。不加陰影、不卡片套卡片。
- * 在灰色頁面上不需要框線；放在白色容器裡時用 outline(細框線)。
+ * 一律白底＋細框線(2026-12-03 頁面底改成後醫的淺色後加上)。
  * 卡片內部的內嵌區塊請用 bg-inset、列用 bg-row，會自動和卡片反差。
  */
-export function Card({ as: Tag = "section", padding = "md", outline, className, children, ...rest }: { as?: CardTag; padding?: "none" | "sm" | "md"; outline?: boolean; className?: string; children: ReactNode; id?: string; "aria-label"?: string; "aria-labelledby"?: string }) {
+export function Card({ as: Tag = "section", padding = "md", className, children, ...rest }: { as?: CardTag; padding?: "none" | "sm" | "md"; className?: string; children: ReactNode; id?: string; "aria-label"?: string; "aria-labelledby"?: string }) {
   return (
-    <Tag className={cn("on-white rounded-card bg-card", outline && "border border-line", padding === "md" && "p-4 sm:p-6", padding === "sm" && "p-4", className)} {...rest}>
+    <Tag className={cn("on-white rounded-card border border-line bg-card", padding === "md" && "p-4 sm:p-6", padding === "sm" && "p-4", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -229,7 +231,7 @@ export function ListRow({ title, meta, leading, trailing, href, onClick, chevron
 /** 把多列 ListRow 包成一張卡，列與列之間有分隔線 */
 export function ListCard({ children, label, className }: { children: ReactNode; label?: string; className?: string }) {
   return (
-    <ul aria-label={label} className={cn("divide-y divide-line overflow-hidden rounded-card bg-card", className)}>
+    <ul aria-label={label} className={cn("divide-y divide-line overflow-hidden rounded-card border border-line bg-card", className)}>
       {children}
     </ul>
   );
@@ -255,16 +257,27 @@ export function Disclosure({ title, meta, defaultOpen, children, className, id }
 
 export type OptionState = "idle" | "selected" | "correct" | "incorrect" | "missed" | "dimmed";
 
+// 2026-12-03 改成後醫題庫的樣子：白底＋細框線，狀態用框線色＋淡底＋字母圈表示
 const OPTION: Record<OptionState, string> = {
-  idle: "bg-row text-ink-strong hover:bg-hover",
-  selected: "bg-blue-light text-blue-deep",
-  correct: "bg-correct-bg font-medium text-correct-ink",
-  incorrect: "bg-incorrect-strong font-medium text-incorrect-ink",
-  missed: "bg-correct-bg font-medium text-correct-ink",
-  dimmed: "bg-row text-ink-muted",
+  idle: "border-line bg-card hover:bg-hover",
+  selected: "border-blue-deep bg-blue-light",
+  correct: "border-correct bg-correct-bg",
+  incorrect: "border-incorrect bg-incorrect-bg",
+  // 正解但沒選到：底色和答對一樣，字母圈維持空心，和「選了、答對」區分
+  missed: "border-correct bg-correct-bg",
+  dimmed: "border-line bg-card opacity-60",
 };
-/** 螢幕報讀與「正解提示」的文字：狀態不只靠顏色 */
-const OPTION_NOTE: Partial<Record<OptionState, string>> = { selected: "已選", correct: "答對", incorrect: "你的答案，答錯", missed: "正解" };
+/** 字母圈：未選空心灰框；選了的實心；沒選到的正解空心綠框 */
+const OPTION_LETTER: Record<OptionState, string> = {
+  idle: "border-line-strong text-ink",
+  selected: "border-blue-deep bg-blue-deep text-on-deep",
+  correct: "border-correct-ink bg-correct-ink text-correct-bg",
+  incorrect: "border-incorrect-ink bg-incorrect-ink text-incorrect-bg",
+  missed: "border-correct-ink text-correct-ink",
+  dimmed: "border-line-strong text-ink-muted",
+};
+/** 右邊看得到的文字：狀態不只靠顏色 */
+const OPTION_NOTE: Partial<Record<OptionState, string>> = { correct: "正解", incorrect: "你的答案", missed: "正解" };
 
 interface OptionRowProps {
   letter: string;
@@ -277,7 +290,7 @@ interface OptionRowProps {
   children: ReactNode;
 }
 
-/** 題目選項。整列可點，高度 ≥ --option-h；答對、答錯除了顏色還有圖示 */
+/** 題目選項。整列可點，高度 ≥ --option-h；答對、答錯除了顏色還有圖示與文字(不只靠紅綠) */
 export function OptionRow({ letter, state, multi, locked, onSelect, children }: OptionRowProps) {
   const chosen = state === "selected" || state === "correct" || state === "incorrect";
   const note = OPTION_NOTE[state];
@@ -290,26 +303,28 @@ export function OptionRow({ letter, state, multi, locked, onSelect, children }: 
       data-state={state}
       onClick={locked ? undefined : onSelect}
       className={cn(
-        "flex min-h-(--option-h) w-full items-center gap-3 rounded-btn px-3.5 py-3 text-left text-ui transition-colors duration-(--dur-fast)",
+        "flex min-h-(--option-h) w-full items-start gap-3 rounded-btn border px-3 py-3 text-left text-ui text-ink-strong",
+        "transition-[background-color,border-color,opacity] duration-(--dur-fast) ease-out",
         FOCUS,
         OPTION[state],
-        locked && "cursor-default",
-        locked && state === "idle" && "hover:bg-row",
+        locked ? "cursor-default" : "active:bg-hover",
+        locked && state === "idle" && "hover:bg-card",
       )}
     >
-      <span aria-hidden className={cn("flex size-6 shrink-0 items-center justify-center bg-fill text-meta font-semibold", multi ? "rounded-chip" : "rounded-full")}>
+      <span
+        aria-hidden
+        className={cn("flex size-7 shrink-0 items-center justify-center border text-ui font-semibold", multi ? "rounded-chip" : "rounded-full", OPTION_LETTER[state])}
+      >
         {letter}
       </span>
-      <span className="min-w-0 flex-1 leading-relaxed [overflow-wrap:anywhere]">{children}</span>
-      {note && <span className="sr-only">（{note}）</span>}
-      {state === "missed" && (
-        <span aria-hidden className="shrink-0 text-meta">
-          正解
+      <span className="sr-only">選項 {letter}：</span>
+      <span className="min-w-0 flex-1 self-center leading-relaxed [overflow-wrap:anywhere]">{children}</span>
+      {note && (
+        <span className={cn("icon-pop mt-1 flex shrink-0 items-center gap-1 text-meta font-medium", state === "incorrect" ? "text-incorrect-ink" : "text-correct-ink")}>
+          {state === "incorrect" ? <X size={16} aria-hidden /> : <Check size={16} aria-hidden />}
+          {note}
         </span>
       )}
-      {(state === "correct" || state === "missed") && <CheckCircle2 size={20} aria-hidden className="icon-pop shrink-0 text-correct" />}
-      {/* 圖示用 incorrect-ink：text-incorrect 在 incorrect-strong 底上只有 2.9:1 */}
-      {state === "incorrect" && <XCircle size={20} strokeWidth={2.25} aria-hidden className="icon-pop shrink-0 text-incorrect-ink" />}
     </button>
   );
 }

@@ -554,7 +554,7 @@ function CardsSection() {
         </Demo>
         <Demo label="Card outline(放在白色容器裡時)">
           <div className="rounded-card bg-card p-4">
-            <Card outline padding="sm">
+            <Card padding="sm">
               <p className="text-ui text-ink">白底上加細框線分開</p>
             </Card>
           </div>
@@ -844,7 +844,7 @@ function OverlaysSection() {
       <Sheet
         open={sheet}
         onClose={() => setSheet(false)}
-        title="出題設定"
+        title="刷題設定"
         footer={
           <>
             <Button variant="plain" onClick={() => setSheet(false)}>

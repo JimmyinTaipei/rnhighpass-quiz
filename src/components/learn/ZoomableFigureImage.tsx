@@ -161,7 +161,7 @@ export function ZoomableFigureImage({
               <motion.div
                 key="zoom"
                 {...overlayMotion("fade", reduce)}
-                className="fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm"
+                className="fixed inset-0 z-50 flex flex-col bg-black/90 pt-(--safe-top) pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
                 role="dialog"
                 aria-modal="true"
                 aria-label={alt}

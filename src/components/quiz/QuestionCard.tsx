@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { BookOpen, BookOpenCheck, BookOpenText, CheckCircle2, XCircle } from "lucide-react";
+import { BookOpen, BookOpenCheck, BookOpenText } from "lucide-react";
+import { Badge, OptionRow, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
 import {
   OPTION_KEYS,
@@ -42,7 +43,7 @@ interface QuestionCardProps {
   otherChapters?: ChapterRef[];
   /** 疾病標籤(tag_type='dz') */
   diseaseTags?: string[];
-  /** 相關知識頁(knowledgeForQuestions)，作答後在詳解底下列「複習知識點」，點開是知識面板 */
+  /** 相關知識頁(knowledgeForQuestions)，作答後在詳解底下列「相關知識點」，點開是知識面板 */
   knowledge?: KnowledgeRef[];
   /**
    * dev mode：由 server 端 getDevMode()(admin 且開關打開)決定；靜態頁傳 false，改看 useViewer()。
@@ -151,24 +152,15 @@ export function QuestionCard({
     }
   }
 
-  function optionStyle(key: OptionKey) {
-    if (browseMode) {
-      return accepted.length === 0 || accepted.includes(key)
-        ? "bg-correct-bg text-correct-text font-medium"
-        : "bg-(--surface-row) text-ink";
-    }
-    if (!revealed) {
-      return selected === key
-        ? "bg-light text-deep"
-        : "bg-(--surface-row) text-strong hover:bg-surface-hover";
-    }
-    if (accepted.length === 0 || accepted.includes(key)) {
-      return "bg-correct-bg text-correct-text font-medium";
-    }
-    if (selected === key) {
-      return "bg-incorrect-bg-strong text-incorrect-text font-medium";
-    }
-    return "bg-(--surface-row) text-muted";
+  // 選項狀態(外觀在 OptionRow)。送分題 accepted 是空的，每個選項都算正解
+  function optionState(key: OptionKey): OptionState {
+    const isKey = accepted.length === 0 || accepted.includes(key);
+    // 純瀏覽：沒有作答，正解標「正解」(空心字母)，其他選項照常可讀、不淡化
+    if (browseMode) return isKey ? "missed" : "idle";
+    if (!revealed) return selected === key ? "selected" : "idle";
+    if (isKey) return selected === key ? "correct" : "missed";
+    if (selected === key) return "incorrect";
+    return "dimmed";
   }
 
   return (
@@ -188,31 +180,14 @@ export function QuestionCard({
         {question.stem}
       </p>
 
-      <div className={`mb-4 space-y-1.5 ${optionsHidden ? "invisible" : ""}`}>
+      <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
         {displayOrder.map((key, position) => {
           if (!options[key]) return null;
           const label = revealed ? key : OPTION_KEYS[position];
           return (
-            <button
-              key={key}
-              type="button"
-              disabled={locked}
-              onClick={() => handleSelect(key)}
-              className={`flex w-full items-center justify-between gap-3 rounded-btn px-3.5 py-3 text-left text-[0.9375rem] transition-colors duration-150 ${optionStyle(key)}`}
-            >
-              <div className="flex min-w-0 items-start gap-3">
-                <span className="mt-px flex size-6 shrink-0 items-center justify-center rounded-full bg-fill text-xs font-semibold">
-                  {label}
-                </span>
-                <span className="min-w-0 leading-relaxed [overflow-wrap:anywhere]">{options[key]}</span>
-              </div>
-              {revealed && (accepted.length === 0 || accepted.includes(key)) && (
-                <CheckCircle2 size={20} className="icon-pop shrink-0 text-correct" />
-              )}
-              {revealed && selected === key && !accepted.includes(key) && accepted.length > 0 && (
-                <XCircle size={20} strokeWidth={2.25} className="icon-pop shrink-0 text-incorrect-ink" />
-              )}
-            </button>
+            <OptionRow key={key} letter={label} state={optionState(key)} locked={locked} onSelect={() => handleSelect(key)}>
+              {options[key]}
+            </OptionRow>
           );
         })}
       </div>
@@ -224,14 +199,10 @@ export function QuestionCard({
             <BookOpenCheck size={18} />
             <span>詳解</span>
             {accepted.length === 0 && (
-              <span className="rounded-full bg-warning/10 px-2 py-0.5 text-xs font-normal text-warning">
-                送分題
-              </span>
+              <Badge tone="warning">送分題</Badge>
             )}
             {accepted.length > 1 && (
-              <span className="rounded-full bg-warning/10 px-2 py-0.5 text-xs font-normal text-warning">
-                爭議題・正解 {accepted.join("、")}
-              </span>
+              <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
             )}
             {!browseMode && !isCorrect && accepted.length <= 1 && (
               <span className="rounded-md bg-correct-bg px-1.5 py-0.5 text-sm font-semibold text-correct-text">
@@ -242,15 +213,9 @@ export function QuestionCard({
           {explanationSections.length > 0 ? (
             <div className="space-y-2">
               {explanationSections.map((section) => (
-                <section
-                  key={section.label}
-                  className={`rounded-btn px-3.5 py-3 ${
-                    section.emphasis ? "bg-subj-light/70" : "bg-(--surface-row)"
-                  }`}
-                >
-                  <h4 className="mb-1 text-[0.8125rem] font-semibold text-subj-deep">
-                    {section.label}
-                  </h4>
+                // 2026-12-03：四段都不加底框，標題寫成【考點】；內文縮排和原本有框時差不多(px-3.5)
+                <section key={section.label} className="px-3.5 py-1.5">
+                  <h4 className="mb-1 text-ui font-bold text-subj-deep">【{section.label}】</h4>
                   <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
                     {section.text}
                   </p>
@@ -272,16 +237,16 @@ export function QuestionCard({
 
           {knowledge && knowledge.length > 0 && (
             <div className="mt-3 border-t border-card-border pt-3">
-              <h4 className="mb-1.5 text-xs font-bold text-subj-deep">複習知識點</h4>
-              <div className="flex flex-wrap gap-1.5">
+              <h4 className="mb-2 text-ui font-bold text-subj-deep">相關知識點</h4>
+              <div className="flex flex-wrap gap-2">
                 {knowledge.map((k) => (
                   <Link
                     key={k.slug}
                     href={`/k/${k.slug}`}
                     scroll={false}
-                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-xs font-medium text-deep transition-colors hover:bg-light"
+                    className="flex min-h-9 items-center gap-1.5 rounded-full bg-(--surface-row) px-3 py-1.5 text-ui font-medium text-deep transition-colors hover:bg-light"
                   >
-                    <BookOpenText size={12} className="text-accent" />
+                    <BookOpenText size={16} className="text-accent" />
                     {k.title}
                   </Link>
                 ))}
@@ -291,7 +256,7 @@ export function QuestionCard({
 
           {otherChapters && otherChapters.length > 0 && (
             <div className="mt-3 border-t border-card-border pt-3">
-              <h4 className="mb-1.5 text-xs font-bold text-subj-deep">也出現在其他章節</h4>
+              <h4 className="mb-2 text-ui font-bold text-subj-deep">也出現在其他章節</h4>
               <div className="flex flex-wrap gap-1.5">
                 {otherChapters.map((c) => (
                   <Link
@@ -311,12 +276,9 @@ export function QuestionCard({
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted">疾病標籤</span>
               {diseaseTags.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-card-border px-2 py-0.5 text-xs text-ink"
-                >
+                <Badge key={t} tone="outline">
                   {t}
-                </span>
+                </Badge>
               ))}
             </div>
           )}

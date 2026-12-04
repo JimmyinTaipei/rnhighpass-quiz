@@ -82,7 +82,7 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
           <motion.div
             key="table"
             {...overlayMotion("scrim", reduce)}
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 pt-[calc(1rem+var(--safe-top))] sm:p-8 sm:pt-[calc(2rem+var(--safe-top))]"
             // 點背景關閉；用 e.target === e.currentTarget 避免點到內容也被關掉
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false);

@@ -3,7 +3,7 @@
 // 需要鍵盤操作的切換元件(docs/ui-system.md)。沒有狀態的元件在 primitives.tsx。
 
 import Link from "next/link";
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { FOCUS } from "./primitives";
 
@@ -38,8 +38,41 @@ function useArrowKeys<T extends string>(items: Choice<T>[], value: T, onChange?:
  */
 export function Segmented<T extends string>({ label, options, value, onChange, className }: { label: string; options: Choice<T>[]; value: T; onChange?: (v: T) => void; className?: string }) {
   const { group, onKeyDown } = useArrowKeys(options, value, onChange);
+  const thumb = useRef<HTMLSpanElement>(null);
+  const selected = options.findIndex((o) => o.value === value);
+
+  // 滑動白底：量選中那格的位置直接寫進 style(不經過 state)。第一次定位不加動畫，之後才滑動；
+  // 寬度變了(旋轉螢幕、字型載入)也跟著重量
+  useLayoutEffect(() => {
+    const box = group.current;
+    const el = thumb.current;
+    if (!box || !el) return;
+    const place = () => {
+      const target = box.children[selected] as HTMLElement | undefined;
+      if (!target) {
+        el.style.opacity = "0";
+        return;
+      }
+      el.style.opacity = "1";
+      el.style.width = `${target.offsetWidth}px`;
+      el.style.transform = `translateX(${target.offsetLeft}px)`;
+    };
+    place();
+    const raf = requestAnimationFrame(() => el.setAttribute("data-animate", ""));
+    const ro = new ResizeObserver(() => {
+      el.removeAttribute("data-animate");
+      place();
+      requestAnimationFrame(() => el.setAttribute("data-animate", ""));
+    });
+    ro.observe(box);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [group, selected, options.length]);
+
   return (
-    <div ref={group} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn("segmented max-w-full", className)}>
+    <div ref={group} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} data-thumb="" className={cn("segmented max-w-full", className)}>
       {options.map((o) => {
         const on = o.value === value;
         const cls = cn("whitespace-nowrap no-underline", FOCUS);
@@ -53,6 +86,8 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
           </button>
         );
       })}
+      {/* 放最後：方向鍵用 children[i] 找選項，白底不能插在前面 */}
+      <span ref={thumb} aria-hidden className="seg-thumb" />
     </div>
   );
 }

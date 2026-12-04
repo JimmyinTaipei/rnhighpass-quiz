@@ -51,7 +51,7 @@ export function parseChapterKey(key: string): ChapterKeyParts {
   return { fullTitle, subject, chapterNo, path };
 }
 
-/** 題目詳解底下「複習知識點」的一項 */
+/** 題目詳解底下「相關知識點」的一項 */
 export interface KnowledgeRef {
   slug: string;
   title: string;

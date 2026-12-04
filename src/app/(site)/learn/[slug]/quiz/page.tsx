@@ -53,7 +53,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
           </p>
           <Link
             href={backHref}
-            className="rounded-btn bg-mid px-4 py-2 text-sm font-semibold text-on-mid"
+            className="rounded-btn bg-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90"
           >
             回到知識頁
           </Link>

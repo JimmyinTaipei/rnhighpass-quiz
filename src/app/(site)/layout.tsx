@@ -41,6 +41,8 @@ export default function SiteLayout({
               <AppSidebar account={<UserStatus />} />
               <div className="flex min-w-0 flex-1 flex-col">
                 <MobileTopBar trailing={<UserStatus variant="mobile" />} />
+                {/* iPad 狀態列底：沒有返回列的頁面才出現(globals.css .safe-top-strip)，高度是 --safe-top，一般瀏覽器是 0 */}
+                <div aria-hidden className="safe-top-strip sticky top-0 z-30 h-(--safe-top) shrink-0 bg-page/85 backdrop-blur-xl backdrop-saturate-150" />
                 {/* 電腦版左上角返回(手機用上面 MobileTopBar 的返回鍵) */}
                 <DesktopBackBar />
                 {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}

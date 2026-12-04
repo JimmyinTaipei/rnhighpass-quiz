@@ -54,11 +54,11 @@ export const NAV_SECTIONS: NavSection[] = [
   },
   {
     key: "practice",
-    label: "練習",
+    label: "刷題", // 2026-12-04 手機頁籤與分區名「練習」改「刷題」
     icon: ListChecks,
     href: "/quiz",
     items: [
-      { href: "/quiz", label: "出題", icon: ListChecks },
+      { href: "/quiz", label: "刷題", icon: ListChecks },
       { href: "/mistakes", label: "我的題本", icon: AlertCircle, prefixes: ["/mistakes", "/quiz/review"] },
       { href: "/mock-exam", label: "歷年考題模擬", icon: MonitorCheck },
     ],
@@ -80,7 +80,7 @@ export const NAV_SECTIONS: NavSection[] = [
 const under = (pathname: string, prefix: string) =>
   prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`);
 
-/** 做題頁：不論從哪裡進來(章節、知識頁)，都屬於「練習」；/dev/quiz 是只在 next dev 存在的預覽 */
+/** 做題頁：不論從哪裡進來(章節、知識頁)，都屬於「刷題」；/dev/quiz 是只在 next dev 存在的預覽 */
 const isQuizPath = (pathname: string) =>
   /^\/(chapters|learn)\/[^/]+\/quiz$/.test(pathname) || pathname === "/dev/quiz";
 
@@ -97,7 +97,7 @@ export function sectionOf(pathname: string): SectionKey {
   return "home";
 }
 
-/** 目前網址對應的側邊欄項目 href(最長前綴優先，/quiz/review 算題本而不是出題) */
+/** 目前網址對應的側邊欄項目 href(最長前綴優先，/quiz/review 算題本而不是刷題) */
 export function activeItemHref(pathname: string): string | null {
   if (isQuizPath(pathname)) return null;
   let best: { href: string; len: number } | null = null;
@@ -160,8 +160,8 @@ export function parentOf(pathname: string): ParentLink | null {
       return b ? { href: "/tables", label: "比較表" } : null;
     case "quiz":
       if (b === "review") return { href: "/mistakes", label: "我的題本" };
-      if (c === "run") return { href: `/quiz/${b}`, label: "出題設定" };
-      return b ? { href: "/quiz", label: "練習" } : null;
+      if (c === "run") return { href: `/quiz/${b}`, label: "刷題設定" };
+      return b ? { href: "/quiz", label: "刷題" } : null;
     case "stats":
     case "report":
     case "privacy":
@@ -180,7 +180,7 @@ export function titleOf(pathname: string): string {
     const item = s.items.find((i) => i.href === href);
     if (item) return item.label;
   }
-  if (isQuizPath(pathname)) return "練習";
+  if (isQuizPath(pathname)) return "刷題";
   return NAV_SECTIONS.find((s) => s.key === sectionOf(pathname))?.label ?? "多保命";
 }
 

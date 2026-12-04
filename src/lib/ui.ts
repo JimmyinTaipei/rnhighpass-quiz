@@ -13,17 +13,17 @@ const pillBase =
 export const pillGray = `${pillBase} bg-fill font-medium text-ink hover:bg-fill-strong`;
 
 /**
- * 主要動作：品牌藍。粉彩 mid 底＋深色字(不用白字，白字在粉彩底上對比不足)，
- * 加粗和淡色的 pillSubjectSoft 區分主次；hover 深一階，字色不變。
+ * 主要動作：深藍底白字(2026-12-03 元件對照決定，仿後醫；原本是粉彩 mid 底＋深色字)。
+ * 白字在 deep 底 7:1；hover 稍微變淡。
  */
-export const pillTint = `${pillBase} bg-mid font-semibold text-on-mid hover:bg-accent`;
+export const pillTint = `${pillBase} bg-deep font-semibold text-on-accent hover:opacity-90`;
 
-/** 主要動作：科目色(在 [data-group] 底下)，規則同 pillTint */
-export const pillSubject = `${pillBase} bg-subj-mid font-semibold text-subj-ink hover:bg-subj-accent`;
+/** 主要動作：深考科色底＋白字(在 [data-group] 底下，2026-12-03 決定)。白字在五科 subj-deep 底 4.8–7:1 */
+export const pillSubject = `${pillBase} bg-subj-deep font-semibold text-on-accent hover:opacity-90`;
 
 /** 淡色強調：科目淺色底 */
 export const pillSubjectSoft = `${pillBase} bg-subj-light font-medium text-subj-ink hover:bg-subj-mid`;
 
 /** 大顆主要按鈕(首頁、空狀態) */
 export const buttonLarge =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-mid px-6 py-3 text-[0.9375rem] font-semibold text-on-mid transition-colors hover:bg-accent";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-deep px-6 py-3 text-[0.9375rem] font-semibold text-on-accent transition-opacity hover:opacity-90";

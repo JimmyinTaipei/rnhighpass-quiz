@@ -39,7 +39,7 @@ export function DesktopBackBar() {
   return (
     <div
       data-side-toc={sideToc ? "" : undefined}
-      className={`desk-back-bar sticky top-0 z-30 hidden h-(--desk-bar-h) items-center border-b border-line/70 bg-card/85 px-3 backdrop-blur-xl backdrop-saturate-150 md:flex ${
+      className={`desk-back-bar sticky top-0 z-30 hidden box-content h-(--desk-bar-h) items-center pt-(--safe-top) border-b border-line/70 bg-card/85 px-3 backdrop-blur-xl backdrop-saturate-150 md:flex ${
         sideToc ? "lg:hidden" : ""
       }`}
     >

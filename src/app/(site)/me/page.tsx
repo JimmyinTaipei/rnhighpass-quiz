@@ -68,7 +68,7 @@ export default async function MePage() {
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
       <h1 className="mb-5 hidden text-display font-bold text-strong md:block">我的</h1>
 
-      <section className="mb-6 flex items-center gap-4 rounded-2xl bg-card p-4 shadow-sm">
+      <section className="mb-6 flex items-center gap-4 rounded-2xl border border-line bg-card p-4">
         <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-light text-deep">
           <UserRound size={28} />
         </span>
@@ -88,14 +88,14 @@ export default async function MePage() {
       </section>
 
       {admin && (
-        <div className="mb-6 rounded-2xl bg-card px-4 py-3 shadow-sm">
+        <div className="mb-6 rounded-2xl border border-line bg-card px-4 py-3">
           <DevToggle enabled={devMode} />
         </div>
       )}
 
       <section className="mb-6">
         <h2 className="mb-1.5 px-4 text-xs font-medium text-muted">閱讀</h2>
-        <div className="overflow-hidden rounded-2xl bg-card shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-line bg-card">
           <BasicsModeSetting />
         </div>
         <p className="mt-1.5 px-4 text-xs text-muted">知識頁裡補背景知識的收合區塊。設定只存在這台裝置。</p>
@@ -104,7 +104,7 @@ export default async function MePage() {
       {groups.map((g) => (
         <section key={g.title} className="mb-6">
           <h2 className="mb-1.5 px-4 text-xs font-medium text-muted">{g.title}</h2>
-          <ul className="overflow-hidden rounded-2xl bg-card shadow-sm">
+          <ul className="overflow-hidden rounded-2xl border border-line bg-card">
             {g.rows.map((r, i) => {
               const Icon = r.icon;
               return (

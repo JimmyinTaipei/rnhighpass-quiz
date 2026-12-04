@@ -315,6 +315,35 @@ export async function setFavorite(
   return { ok: true };
 }
 
+/**
+ * 刷題頁「題目來源：沒做過／曾答錯」算題數用：做過的題目 id、答錯過的題目 id。
+ * 只在使用者選了這兩項時才呼叫，而且只取兩個欄位(不取 * )，作答紀錄多的人也不會太重。
+ * 判定與作答頁 run/page.tsx 相同：任何一次答錯都算「曾答錯」
+ */
+export async function listAnswerStatus(): Promise<{ loggedIn: boolean; answered: string[]; wrong: string[] }> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) return { loggedIn: false, answered: [], wrong: [] };
+  const PAGE = 1000;
+  const answered = new Set<string>();
+  const wrong = new Set<string>();
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from("user_answers")
+      .select("question_id, is_correct")
+      .eq("user_id", userData.user.id)
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (error) throw error;
+    for (const r of data ?? []) {
+      answered.add(r.question_id);
+      if (!r.is_correct) wrong.add(r.question_id);
+    }
+    if (!data || data.length < PAGE) break;
+  }
+  return { loggedIn: true, answered: [...answered], wrong: [...wrong] };
+}
+
 /** 目前使用者收藏的題目 id 與知識頁(給 FavoritesProvider 在 client 掛載後抓一次) */
 export async function listFavoriteIds(): Promise<{ loggedIn: boolean; ids: string[]; knowledge: string[]; tables: string[] }> {
   const supabase = await createClient();
