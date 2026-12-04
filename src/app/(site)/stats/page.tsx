@@ -24,7 +24,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
   const range = parseRange(typeof searchParams.range === "string" ? searchParams.range : undefined);
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
 
-  const [{ dashboard, answers, questions, chapters, subjects }, totalByChapter] = await Promise.all([
+  const [{ dashboard, states, questions, chapters, subjects }, totalByChapter] = await Promise.all([
     loadDashboard(range),
     getAllChapterQuestionCounts(),
   ]);
@@ -39,7 +39,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
     if (!q) return null;
     return (q.topic_id != null ? topicChapter.get(q.topic_id) : undefined) ?? q.primary_chapter_id;
   };
-  const stats = computeChapterStats([...questionById.keys()], answers, chapterOf);
+  const stats = computeChapterStats([...questionById.keys()], states, chapterOf);
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
 
   // 科目選擇器上的數字 = 該科已作答的題目數
@@ -54,7 +54,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
       : busiestSubject(answeredBySubject, subjects);
   const subject = subjects.find((s) => s.id === subjectId);
 
-  const weak = weakArticles(currentMistakeIds(answers));
+  const weak = weakArticles(currentMistakeIds(states));
 
   const statByChapter = new Map(stats.map((s) => [s.chapterId, s]));
   const subjectChapters = chapters
@@ -75,7 +75,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
         <PageHeader title="統計" className="max-md:sr-only mb-4" />
-        {answers.length === 0 ? (
+        {states.length === 0 ? (
           <EmptyState
             icon={BarChart3}
             title="還沒有作答紀錄"
@@ -92,13 +92,13 @@ export default async function StatsPage(props: PageProps<"/stats">) {
         )}
       </Card>
 
-      {answers.length > 0 && weak.length > 0 && (
+      {states.length > 0 && weak.length > 0 && (
         <Card>
           <WeakArticles articles={weak} />
         </Card>
       )}
 
-      {answers.length > 0 && subjectId && (
+      {states.length > 0 && subjectId && (
         <Card>
           <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
           <p className="mb-4 text-meta text-ink-muted">

@@ -3,10 +3,10 @@
 
 import {
   getAllChapters,
+  getAnswerData,
   getFavorites,
   getQuestionMetaByIds,
   getSubjects,
-  getUserAnswers,
   type QuestionMeta,
 } from "./data";
 import {
@@ -34,15 +34,15 @@ export interface NotebookIndex {
 }
 
 export async function loadNotebookIndex(source: NotebookSource): Promise<NotebookIndex> {
-  const [answers, favorites, chapters, subjects] = await Promise.all([
-    getUserAnswers(),
+  const [{ states }, favorites, chapters, subjects] = await Promise.all([
+    getAnswerData(),
     getFavorites(),
     getAllChapters(),
     getSubjects(),
   ]);
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
-  const history = answerHistoryByQuestion(answers);
-  const mistakeIds = currentMistakeIds(answers);
+  const history = answerHistoryByQuestion(states);
+  const mistakeIds = currentMistakeIds(states);
 
   const dateById = new Map<string, string | null>();
   if (source === "mistakes") {
@@ -76,6 +76,6 @@ export function idsForSubject(index: NotebookIndex, subjectId: string): string[]
 
 /** 間隔複習的排程(首頁卡片、今日複習、我的題本共用)。未登入時是空的 */
 export async function loadReviewSchedule(): Promise<ReviewSchedule> {
-  const [answers, favorites] = await Promise.all([getUserAnswers(), getFavorites()]);
-  return reviewSchedule(answers, favorites.map((f) => f.question_id));
+  const [{ states }, favorites] = await Promise.all([getAnswerData(), getFavorites()]);
+  return reviewSchedule(states, favorites.map((f) => f.question_id));
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { requireUser } from "@/lib/auth";
-import { getQuestionsByIds, getUserAnswers } from "@/lib/data";
+import { getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { currentMistakeIds } from "@/lib/notebook";
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeIndex } from "@/lib/knowledge";
@@ -31,7 +31,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
   const stats = examStatsFor(slug);
   let ids = stats?.ids ?? [];
   if (wrongOnly) {
-    const mistakes = new Set(currentMistakeIds(await getUserAnswers()));
+    const mistakes = new Set(currentMistakeIds((await getAnswerData()).states));
     ids = ids.filter((id) => mistakes.has(id));
   }
   const [devMode, list] = await Promise.all([getDevMode(), getQuestionsByIds(ids)]);

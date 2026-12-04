@@ -1,4 +1,5 @@
-// 間隔複習：從作答紀錄算出每題下次該複習的日子(不另存狀態，作答紀錄就是唯一依據)。
+// 間隔複習：從作答狀態(answer-state.ts)算出每題下次該複習的日子。
+// 連續答對天數在寫入時由資料庫算好(migration 0016 的 apply_answer)，這裡只排日期。
 // 純函式，不 import server-only 模組。
 //
 // 規則：
@@ -8,7 +9,7 @@
 // - 收藏但還沒做過的題目：今天就該複習
 // 日期以台灣時間的「日」為單位，當天任何時候作答都算同一天。
 
-import type { UserAnswer } from "./types";
+import type { QuestionState } from "./answer-state";
 
 export const REVIEW_INTERVALS = [1, 3, 7, 14, 30] as const;
 const DAY_MS = 86_400_000;
@@ -36,41 +37,26 @@ export interface ReviewSchedule {
   graduated: number;
 }
 
-export function reviewSchedule(answers: UserAnswer[], favoriteIds: string[], now = new Date()): ReviewSchedule {
+export function reviewSchedule(states: QuestionState[], favoriteIds: string[], now = new Date()): ReviewSchedule {
   const today = taipeiDay(now);
-  const byQuestion = new Map<string, UserAnswer[]>();
-  for (const a of answers) {
-    const list = byQuestion.get(a.question_id) ?? [];
-    list.push(a);
-    byQuestion.set(a.question_id, list);
-  }
+  const byQuestion = new Map(states.map((s) => [s.questionId, s]));
 
   const items: ReviewItem[] = [];
   let graduated = 0;
   const consider = new Set<string>(favoriteIds);
-  for (const [qid, list] of byQuestion) if (list.some((a) => !a.is_correct)) consider.add(qid);
+  for (const s of states) if (s.wrongCount > 0) consider.add(s.questionId);
 
   for (const qid of consider) {
-    const list = (byQuestion.get(qid) ?? []).slice().sort((a, b) => a.answered_at.localeCompare(b.answered_at));
-    if (list.length === 0) {
+    const s = byQuestion.get(qid);
+    if (!s) {
       items.push({ questionId: qid, dueDay: today, streak: 0 });
       continue;
     }
-    // 一天算一次：當天只要答錯過就算錯(當天重做到對不等於記住了)
-    const daily = new Map<number, boolean>();
-    for (const a of list) {
-      const d = taipeiDay(a.answered_at);
-      daily.set(d, (daily.get(d) ?? true) && a.is_correct);
-    }
-    const days = [...daily.entries()].sort((a, b) => a[0] - b[0]);
-    let streak = 0;
-    for (let i = days.length - 1; i >= 0 && days[i][1]; i--) streak++;
-    const lastDay = days[days.length - 1][0];
-    if (streak >= REVIEW_INTERVALS.length) {
+    if (s.streak >= REVIEW_INTERVALS.length) {
       graduated++;
       continue;
     }
-    items.push({ questionId: qid, dueDay: lastDay + REVIEW_INTERVALS[streak], streak });
+    items.push({ questionId: qid, dueDay: s.lastDay + REVIEW_INTERVALS[s.streak], streak: s.streak });
   }
 
   const due = items.filter((i) => i.dueDay <= today).sort((a, b) => a.dueDay - b.dueDay);

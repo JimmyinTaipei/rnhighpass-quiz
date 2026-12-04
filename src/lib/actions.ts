@@ -3,6 +3,8 @@
 import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
+import { getAnswerData, getCurrentUser } from "./data";
+import { answeredIds, everWrongIds } from "./answer-state";
 import { DEV_MODE_COOKIE } from "./dev-mode";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
@@ -20,30 +22,16 @@ import {
   type EditableQuestionField,
 } from "./question-fields";
 
+/**
+ * 單題作答(題卡模式)。quizMode 保留在介面上方便日後統計，D1 起不再存。
+ */
 export async function submitAnswer(
   questionId: string,
   selectedOption: string,
   isCorrect: boolean,
   quizMode: string,
 ): Promise<{ ok: boolean; reason?: string }> {
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
-    return { ok: false, reason: "not_logged_in" };
-  }
-
-  const { error } = await supabase.from("user_answers").insert({
-    user_id: userData.user.id,
-    question_id: questionId,
-    selected_option: selectedOption,
-    is_correct: isCorrect,
-    quiz_mode: quizMode,
-  });
-
-  if (error) {
-    return { ok: false, reason: error.message };
-  }
-  return { ok: true };
+  return submitAnswers([{ questionId, selectedOption, isCorrect }], quizMode);
 }
 
 export interface AnswerRow {
@@ -55,10 +43,14 @@ export interface AnswerRow {
 /**
  * 一次寫入多筆作答(做題頁交卷或中途離開時)。
  * 做題頁的作答先留在畫面上，讓使用者能取消、改答，交卷或離開時才記錄；
- * 錯題本是從 user_answers 算出來的，所以寫進來的錯題會自動進題本。
+ * 錯題本是從作答狀態算出來的，所以寫進來的錯題會自動進題本。
+ *
+ * 寫入走資料庫函式 record_answers(migration 0016)：身分與日期由資料庫決定，
+ * 每題只保留最新狀態，同一卷在資料庫內合併，兩個分頁同時交卷不會互相覆蓋。
  */
 export async function submitAnswers(
   rows: AnswerRow[],
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   quizMode: string,
 ): Promise<{ ok: boolean; reason?: string }> {
   if (rows.length === 0) return { ok: true };
@@ -66,16 +58,14 @@ export async function submitAnswers(
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
 
-  const { error } = await supabase.from("user_answers").insert(
-    rows.map((r) => ({
-      user_id: userData.user.id,
-      question_id: r.questionId,
-      selected_option: r.selectedOption,
-      is_correct: r.isCorrect,
-      quiz_mode: quizMode,
-    })),
-  );
-  return error ? { ok: false, reason: error.message } : { ok: true };
+  // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內
+  for (let i = 0; i < rows.length; i += 500) {
+    const { error } = await supabase.rpc("record_answers", {
+      rows: rows.slice(i, i + 500).map((r) => ({ q: r.questionId, o: r.selectedOption, c: r.isCorrect })),
+    });
+    if (error) return { ok: false, reason: error.message };
+  }
+  return { ok: true };
 }
 
 type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
@@ -317,31 +307,13 @@ export async function setFavorite(
 
 /**
  * 刷題頁「題目來源：沒做過／曾答錯」算題數用：做過的題目 id、答錯過的題目 id。
- * 只在使用者選了這兩項時才呼叫，而且只取兩個欄位(不取 * )，作答紀錄多的人也不會太重。
  * 判定與作答頁 run/page.tsx 相同：任何一次答錯都算「曾答錯」
  */
 export async function listAnswerStatus(): Promise<{ loggedIn: boolean; answered: string[]; wrong: string[] }> {
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { loggedIn: false, answered: [], wrong: [] };
-  const PAGE = 1000;
-  const answered = new Set<string>();
-  const wrong = new Set<string>();
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase
-      .from("user_answers")
-      .select("question_id, is_correct")
-      .eq("user_id", userData.user.id)
-      .order("id")
-      .range(from, from + PAGE - 1);
-    if (error) throw error;
-    for (const r of data ?? []) {
-      answered.add(r.question_id);
-      if (!r.is_correct) wrong.add(r.question_id);
-    }
-    if (!data || data.length < PAGE) break;
-  }
-  return { loggedIn: true, answered: [...answered], wrong: [...wrong] };
+  const user = await getCurrentUser();
+  if (!user) return { loggedIn: false, answered: [], wrong: [] };
+  const { states } = await getAnswerData();
+  return { loggedIn: true, answered: answeredIds(states), wrong: everWrongIds(states) };
 }
 
 /** 目前使用者收藏的題目 id 與知識頁(給 FavoritesProvider 在 client 掛載後抓一次) */
@@ -503,12 +475,15 @@ export async function deleteMyData(confirmText: string): Promise<{ ok: boolean; 
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
   const userId = userData.user.id;
 
-  const [answers, favorites, knowledge] = await Promise.all([
+  // user_answers 是 D1 之前的舊表(只剩備份、不再寫入)，一併刪除
+  const [answers, papers, activity, favorites, knowledge] = await Promise.all([
     supabase.from("user_answers").delete().eq("user_id", userId),
+    supabase.from("user_paper_state").delete().eq("user_id", userId),
+    supabase.from("user_activity").delete().eq("user_id", userId),
     supabase.from("user_favorites").delete().eq("user_id", userId),
     supabase.from("user_knowledge_favorites").delete().eq("user_id", userId),
   ]);
-  const error = answers.error ?? favorites.error ?? knowledge.error;
+  const error = answers.error ?? papers.error ?? activity.error ?? favorites.error ?? knowledge.error;
   if (error) return { ok: false, reason: error.message };
   refresh();
   return { ok: true };

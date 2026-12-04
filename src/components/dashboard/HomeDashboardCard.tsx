@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 export async function HomeDashboardCard() {
   const user = await getCurrentUser();
   if (!user) return null;
-  const { dashboard, answers } = await loadDashboard("7");
-  if (answers.length === 0) return null;
+  const { dashboard, states } = await loadDashboard("7");
+  if (states.length === 0) return null;
 
   const { kpi } = dashboard;
   const weakSpots = [

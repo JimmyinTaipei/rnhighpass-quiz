@@ -54,7 +54,7 @@ interface ChapterQuizRunnerProps {
   reviewHref?: string;
   /** 上面那顆按鈕的文字，要跟 reviewHref 指的地方一致 */
   reviewLabel?: string;
-  /** 寫進 user_answers.quiz_mode；重做錯題時是 "mistakes" */
+  /** 作答模式(重做錯題時是 "mistakes")；D1 起不存進資料庫，保留給日後統計 */
   mode?: string;
   /** 題目 id -> 相關知識頁，看詳解時可以直接打開知識面板 */
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
@@ -79,7 +79,7 @@ function formatClock(ms: number) {
 /**
  * 做題頁。操作參考模擬考(上一題、下一題、取消作答、瀏覽作答情形、跳題)，外觀維持主站樣式。
  *
- * 作答先留在畫面上，交卷或離開時才寫入 user_answers(錯題本由它算出)：
+ * 作答先留在畫面上，交卷或離開時才寫入作答狀態(錯題本由它算出)：
  * - 立即對答：選了馬上看詳解，紀錄以「第一次」作答為準。
  * - 交卷後對答：像模擬考，交卷前可以自由改答，紀錄最後的答案。
  * 離開時詢問要不要記錄(預設要)；從側邊欄等攔不到的連結離開時，卸載時照預設記錄。

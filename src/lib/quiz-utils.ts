@@ -1,4 +1,5 @@
-import type { Question, UserAnswer } from "./types";
+import type { Question } from "./types";
+import type { QuestionState } from "./answer-state";
 
 // 少數題目的 answer 欄位不是單一字母，例如 "B or D"（爭議題）、
 // "A(原為C)"（更正題，A 才是現在的正解）、"送分"（送分題，沒有正解）。
@@ -15,19 +16,6 @@ export function isAnswerCorrect(answer: string, selected: string): boolean {
   return accepted.includes(selected);
 }
 
-// answers 需已依 answered_at 由新到舊排序（getUserAnswers 已經這樣排）
-export function latestAnswerPerQuestion(
-  answers: UserAnswer[],
-): Map<string, UserAnswer> {
-  const map = new Map<string, UserAnswer>();
-  for (const a of answers) {
-    if (!map.has(a.question_id)) {
-      map.set(a.question_id, a);
-    }
-  }
-  return map;
-}
-
 export interface ChapterStat {
   chapterId: number;
   answered: number;
@@ -42,10 +30,10 @@ export interface ChapterStat {
  */
 export function computeChapterStats(
   questionIds: string[],
-  answers: UserAnswer[],
+  states: QuestionState[],
   chapterOf: (questionId: string) => number | null,
 ): ChapterStat[] {
-  const latest = latestAnswerPerQuestion(answers);
+  const latest = new Map(states.map((s) => [s.questionId, s]));
   const byChapter = new Map<number, { answered: number; correct: number }>();
 
   for (const id of questionIds) {
@@ -54,7 +42,7 @@ export function computeChapterStats(
     if (chapterId == null || !answer) continue;
     const bucket = byChapter.get(chapterId) ?? { answered: 0, correct: 0 };
     bucket.answered += 1;
-    if (answer.is_correct) bucket.correct += 1;
+    if (answer.lastCorrect) bucket.correct += 1;
     byChapter.set(chapterId, bucket);
   }
 

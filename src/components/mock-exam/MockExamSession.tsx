@@ -44,7 +44,7 @@ interface MockExamSessionProps {
   questions: MockQuestion[];
   /**
    * 主站的「歷年考題模擬」：已用網站帳號登入，確認後直接開始作答(跳過成績選項與考前等候)，
-   * 交卷後直接看成績，並把作答寫進 user_answers(錯題自動進題本)。
+   * 交卷後直接看成績，並把作答寫進作答狀態(錯題自動進題本)。
    * 模擬考站(exam.rnhighpass.com)不傳，維持完整的考場流程、只存在瀏覽器。
    */
   simplified?: boolean;

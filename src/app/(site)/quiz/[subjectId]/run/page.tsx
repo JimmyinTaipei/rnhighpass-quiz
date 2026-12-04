@@ -5,10 +5,11 @@ import {
   getChapters,
   getQuestionsForScope,
   getSubject,
-  getUserAnswers,
+  getAnswerData,
   yearToSittingBounds,
 } from "@/lib/data";
 import { requireUser } from "@/lib/auth";
+import { answeredIds, EMPTY_ANSWER_DATA, everWrongIds } from "@/lib/answer-state";
 import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
@@ -53,10 +54,10 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
 
   const [devMode, history] = await Promise.all([
     getDevMode(),
-    pool === "all" ? Promise.resolve([]) : getUserAnswers(),
+    pool === "all" ? Promise.resolve(EMPTY_ANSWER_DATA) : getAnswerData(),
   ]);
-  const answered = new Set(history.map((a) => a.question_id));
-  const wrong = new Set(history.filter((a) => !a.is_correct).map((a) => a.question_id));
+  const answered = new Set(answeredIds(history.states));
+  const wrong = new Set(everWrongIds(history.states));
   const questions = await getQuestionsForScope({
     chapterIds,
     ...bounds,

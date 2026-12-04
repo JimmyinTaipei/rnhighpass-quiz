@@ -11,9 +11,9 @@ import { useSyncExternalStore } from "react";
  *
  * 所有讀寫都收在這個檔，介面就是之後搬到帳號時的形狀。要搬的時候只改這裡 +
  * 新增一張 user_reading_position(user_id, subject_id, chapter_id, topic_id)
- * 表(一 user 一 subject 一列、upsert，RLS 同 user_answers)。
+ * 表(一 user 一 subject 一列、upsert，RLS 同 user_paper_state)。
  *
- * 另有一條零 schema 改動的 fallback：登入者可以用 user_answers 最新一筆
+ * 另有一條零 schema 改動的 fallback：登入者可以用 user_paper_state 最後作答日
  * answered_at -> question.topic_id -> chapter 推出位置。本次未實作。
  *
  * 讀取一律透過 useReadingStore(useSyncExternalStore)：它有 server snapshot，

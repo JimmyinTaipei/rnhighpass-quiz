@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { buildTreeNodesFromRefs, type TreeNode } from "./reading-nav";
 import { crossIdsByTopic } from "./cross-placement";
 import { createClient } from "./supabase-server";
@@ -13,8 +14,8 @@ import type {
   QuestionTag,
   Subject,
   Topic,
-  UserAnswer,
 } from "./types";
+import { EMPTY_ANSWER_DATA, parseActivity, parsePaperStates, type AnswerData } from "./answer-state";
 
 export async function getSubjects(): Promise<Subject[]> {
   const supabase = await createClient();
@@ -308,32 +309,25 @@ export async function getCurrentUser() {
 }
 
 /**
- * 使用者全部作答紀錄(新到舊)。
- *
- * PostgREST 預設一次最多回 1000 列，常用的使用者很快就會超過，
- * 所以用 .range() 分頁抓到底。沒分頁的話錯題本與統計會靜默少算。
+ * 目前使用者的作答狀態(D1，migration 0016)：每卷一列的題目狀態＋一列活動紀錄。
+ * 每人最多約 135 列，一次讀完；同一個 request 裡多處呼叫只查一次。未登入回空的。
  */
-export async function getUserAnswers(): Promise<UserAnswer[]> {
+export const getAnswerData = cache(async (): Promise<AnswerData> => {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return [];
-  const PAGE = 1000;
-  const all: UserAnswer[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase
-      .from("user_answers")
-      .select("*")
+  if (!userData.user) return EMPTY_ANSWER_DATA;
+  const [papers, activity] = await Promise.all([
+    supabase.from("user_paper_state").select("paper, state").eq("user_id", userData.user.id),
+    supabase
+      .from("user_activity")
+      .select("first_day, last_day, active_days, total_correct, total_wrong, days")
       .eq("user_id", userData.user.id)
-      // id 當第二排序鍵，確保分頁邊界上同一時間的紀錄不會重複或漏掉
-      .order("answered_at", { ascending: false })
-      .order("id", { ascending: false })
-      .range(from, from + PAGE - 1);
-    if (error) throw error;
-    all.push(...(data ?? []));
-    if (!data || data.length < PAGE) break;
-  }
-  return all;
-}
+      .maybeSingle(),
+  ]);
+  if (papers.error) throw papers.error;
+  if (activity.error) throw activity.error;
+  return { states: parsePaperStates(papers.data ?? []), activity: parseActivity(activity.data) };
+});
 
 /** .in() 的 id 清單會被放進 URL，太長會被拒絕，所以切批查詢 */
 const IN_CHUNK = 200;
@@ -790,7 +784,7 @@ export async function getQuestionsForScope(scope: QuizScope): Promise<Question[]
   const supabase = await createClient();
 
   // PostgREST 一次最多回 1000 列：整科全選內外(1,860 題)時，沒分頁會只拿到 id 排前面的 1000 題，
-  // 後面的題目永遠抽不到(2026-12-03 修)。所以和 getUserAnswers 一樣用 .range() 抓到底
+  // 後面的題目永遠抽不到(2026-12-03 修)。所以用 .range() 抓到底
   const PAGE = 1000;
   let questions: Question[] = [];
   for (let from = 0; ; from += PAGE) {

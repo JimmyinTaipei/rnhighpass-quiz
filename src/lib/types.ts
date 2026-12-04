@@ -106,16 +106,6 @@ export interface QuestionImage {
 
 export type QuizMode = "practice" | "chapter" | "tag" | "mistakes" | "quiz";
 
-export interface UserAnswer {
-  id: number;
-  user_id: string;
-  question_id: string;
-  selected_option: string;
-  is_correct: boolean;
-  quiz_mode: string;
-  answered_at: string;
-}
-
 // 前端組出來的複合視圖：一個主題底下的筆記卡 + 相關題目
 export interface TopicWithContent extends Topic {
   cards: (KnowledgeCard & { bullets: string[] })[];

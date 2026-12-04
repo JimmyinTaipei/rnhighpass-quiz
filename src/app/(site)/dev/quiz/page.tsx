@@ -12,7 +12,7 @@ import { knowledgeForQuestions } from "@/lib/knowledge/exam";
  * 開發用作答頁預覽：/dev/quiz?chapter=411(&topic=<id>)
  *
  * 只在 next dev 存在，上線版本一律 404。用真實題目載入同一個 ChapterQuizRunner，
- * 但固定 isLoggedIn={false}：runner 未登入時不寫 user_answers，所以不用登入、
+ * 但固定 isLoggedIn={false}：runner 未登入時不寫作答狀態，所以不用登入、
  * 也不會動到任何人的作答紀錄。給截圖與改 UI 時檢查作答頁用(docs/ui-audit-2026-10-28.md)。
  */
 export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) {

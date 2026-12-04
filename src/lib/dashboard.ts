@@ -1,9 +1,16 @@
-// 錯題分析儀表板的計算。純函式：輸入作答紀錄與題目資料，輸出儀表板要畫的數字。
+// 錯題分析儀表板的計算。純函式：輸入作答狀態與題目資料，輸出儀表板要畫的數字。
 // 不碰資料庫，方便單獨測試與在首頁精簡卡片重用。
+//
+// D1(作答狀態)之後的資料來源：
+// - 作答數、正確率、連續天數、每日長條：user_activity 的每日數字(作答次數口徑)
+// - 弱點章節／標籤：最後作答日在期間內的題，以每題最近一次作答判斷對錯(題數口徑；
+//   同一題期間內做很多次只算一次)
+// - 目前錯題、頑固題、各科錯題：每題最新狀態
 
-import type { Chapter, QuestionTag, Subject, UserAnswer } from "./types";
-import { latestAnswerPerQuestion } from "./quiz-utils";
+import type { Chapter, QuestionTag, Subject } from "./types";
+import type { QuestionState, UserActivity } from "./answer-state";
 import { answerHistoryByQuestion, subjectIdOf, UNCATEGORIZED } from "./notebook";
+import { taipeiDay } from "./spaced-review";
 
 /** 弱點章節 / 標籤至少要錯幾題才顯示；只錯 1、2 題的不算趨勢 */
 export const WEAK_SPOT_MIN = 3;
@@ -15,16 +22,16 @@ export function parseRange(raw: string | undefined): DashboardRange {
   return raw === "7" || raw === "all" ? raw : "30";
 }
 
-// 使用者都在台灣；server 跑在 UTC，所以日期一律用台北時區切
-const dayKey = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Taipei",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
-export const toDayKey = (d: Date | string) => dayKey.format(new Date(d));
-
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** 台北日序號 → "YYYY-MM-DD" */
+const dayKeyOf = (day: number) => new Date(day * DAY_MS).toISOString().slice(0, 10);
+
+/** 期間的第一天(含)；range=all 時是 null。7 天＝含今天的最近 7 天 */
+function rangeStart(range: DashboardRange, today: number): number | null {
+  const days = DASHBOARD_RANGES[range];
+  return days == null ? null : today - days + 1;
+}
 
 interface QuestionLite {
   id: string;
@@ -34,7 +41,8 @@ interface QuestionLite {
 }
 
 export interface DashboardInput {
-  answers: UserAnswer[]; // 新到舊
+  states: QuestionState[];
+  activity: UserActivity | null;
   questions: QuestionLite[]; // 至少涵蓋所有作答過的題目
   tags: QuestionTag[]; // 至少涵蓋期間內答錯的題目
   chapters: Chapter[];
@@ -86,68 +94,69 @@ const pct = (correct: number, total: number) =>
   total === 0 ? null : Math.round((correct / total) * 100);
 
 export function computeDashboard(input: DashboardInput): DashboardData {
-  const { answers, questions, tags, chapters, subjects, range } = input;
+  const { states, activity, questions, tags, chapters, subjects, range } = input;
   const now = input.now ?? new Date();
+  const today = taipeiDay(now);
   const days = DASHBOARD_RANGES[range];
-  const since = days == null ? null : now.getTime() - days * DAY_MS;
-  const prevSince = days == null ? null : now.getTime() - 2 * days * DAY_MS;
+  const since = rangeStart(range, today);
+  const prevSince = days == null ? null : today - 2 * days + 1;
 
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
   const subjectById = new Map(subjects.map((s) => [s.id, s]));
   const questionById = new Map(questions.map((q) => [q.id, q]));
+  const daily = activity?.days ?? new Map<number, { correct: number; wrong: number }>();
 
-  const inRange = since == null ? answers : answers.filter((a) => Date.parse(a.answered_at) >= since);
-  const prev =
-    since == null || prevSince == null
-      ? []
-      : answers.filter((a) => {
-          const t = Date.parse(a.answered_at);
-          return t >= prevSince && t < since;
-        });
+  const sumDays = (from: number, to: number) => {
+    let correct = 0;
+    let wrong = 0;
+    for (const [d, v] of daily) {
+      if (d < from || d > to) continue;
+      correct += v.correct;
+      wrong += v.wrong;
+    }
+    return { correct, wrong };
+  };
 
   // ===== KPI =====
-  const correctInRange = inRange.filter((a) => a.is_correct).length;
-  const accuracy = pct(correctInRange, inRange.length);
-  const prevAccuracy = pct(prev.filter((a) => a.is_correct).length, prev.length);
-  const latest = latestAnswerPerQuestion(answers);
-  const currentMistakeIds = [...latest.values()].filter((a) => !a.is_correct).map((a) => a.question_id);
+  const cur =
+    since == null
+      ? { correct: activity?.totalCorrect ?? 0, wrong: activity?.totalWrong ?? 0 }
+      : sumDays(since, today);
+  const answered = cur.correct + cur.wrong;
+  const accuracy = pct(cur.correct, answered);
+  const prev = since == null || prevSince == null ? { correct: 0, wrong: 0 } : sumDays(prevSince, since - 1);
+  const prevAccuracy = pct(prev.correct, prev.correct + prev.wrong);
+  const currentMistakeIds = states.filter((s) => !s.lastCorrect).map((s) => s.questionId);
 
-  const activeDays = new Set(answers.map((a) => toDayKey(a.answered_at)));
+  const activeDay = (d: number) => {
+    const v = daily.get(d);
+    return !!v && v.correct + v.wrong > 0;
+  };
   let streakDays = 0;
   // 今天還沒做題不算斷：從今天或昨天開始往回數
-  let cursor = activeDays.has(toDayKey(now)) ? now.getTime() : now.getTime() - DAY_MS;
-  while (activeDays.has(toDayKey(new Date(cursor)))) {
-    streakDays += 1;
-    cursor -= DAY_MS;
-  }
+  for (let d = activeDay(today) ? today : today - 1; activeDay(d); d--) streakDays += 1;
 
   // ===== 近 14 天每日作答 =====
-  const byDay = new Map<string, { correct: number; wrong: number }>();
-  for (const a of answers) {
-    const k = toDayKey(a.answered_at);
-    const b = byDay.get(k) ?? { correct: 0, wrong: 0 };
-    if (a.is_correct) b.correct += 1;
-    else b.wrong += 1;
-    byDay.set(k, b);
-  }
-  const daily = Array.from({ length: 14 }, (_, i) => {
-    const day = toDayKey(new Date(now.getTime() - (13 - i) * DAY_MS));
-    const b = byDay.get(day) ?? { correct: 0, wrong: 0 };
-    const [, m, d] = day.split("-");
-    return { day, label: `${Number(m)}/${Number(d)}`, ...b };
+  const dailyBars = Array.from({ length: 14 }, (_, i) => {
+    const d = today - 13 + i;
+    const v = daily.get(d) ?? { correct: 0, wrong: 0 };
+    const day = dayKeyOf(d);
+    const [, m, dd] = day.split("-");
+    return { day, label: `${Number(m)}/${Number(dd)}`, correct: v.correct, wrong: v.wrong };
   });
 
-  // ===== 弱點章節：期間內答錯過的「題目」數 >= WEAK_SPOT_MIN =====
+  // ===== 弱點章節：期間內做過、最近一次答錯的題數 >= WEAK_SPOT_MIN =====
+  const inRange = since == null ? states : states.filter((s) => s.lastDay >= since);
   const chapterAgg = new Map<number, { wrongIds: Set<string>; correct: number; total: number }>();
   const wrongIdsInRange = new Set<string>();
-  for (const a of inRange) {
-    const q = questionById.get(a.question_id);
-    if (!a.is_correct) wrongIdsInRange.add(a.question_id);
+  for (const s of inRange) {
+    const q = questionById.get(s.questionId);
+    if (!s.lastCorrect) wrongIdsInRange.add(s.questionId);
     if (!q || q.primary_chapter_id == null) continue;
     const agg = chapterAgg.get(q.primary_chapter_id) ?? { wrongIds: new Set(), correct: 0, total: 0 };
     agg.total += 1;
-    if (a.is_correct) agg.correct += 1;
-    else agg.wrongIds.add(a.question_id);
+    if (s.lastCorrect) agg.correct += 1;
+    else agg.wrongIds.add(s.questionId);
     chapterAgg.set(q.primary_chapter_id, agg);
   }
   const weakChapters: WeakChapter[] = [...chapterAgg.entries()]
@@ -184,11 +193,13 @@ export function computeDashboard(input: DashboardInput): DashboardData {
     .slice(0, 10);
 
   // ===== 頑固題：累計錯 >= 2 次而且最近一次仍然錯 =====
-  const history = answerHistoryByQuestion(answers);
+  const history = answerHistoryByQuestion(states);
+  const lastDayOf = new Map(states.map((s) => [s.questionId, s.lastDay]));
   const stubborn: StubbornQuestion[] = currentMistakeIds
     .map((id) => ({ id, wrongCount: history.get(id)?.wrongCount ?? 0 }))
     .filter((x) => x.wrongCount >= 2)
-    .sort((a, b) => b.wrongCount - a.wrongCount)
+    // 同樣次數時最近做過的在前
+    .sort((a, b) => b.wrongCount - a.wrongCount || (lastDayOf.get(b.id) ?? 0) - (lastDayOf.get(a.id) ?? 0))
     .slice(0, 5)
     .map(({ id, wrongCount }) => {
       const q = questionById.get(id);
@@ -219,13 +230,13 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   return {
     range,
     kpi: {
-      answered: inRange.length,
+      answered,
       accuracy,
       accuracyDelta: accuracy != null && prevAccuracy != null ? accuracy - prevAccuracy : null,
       currentMistakes: currentMistakeIds.length,
       streakDays,
     },
-    daily,
+    daily: dailyBars,
     weakChapters,
     weakTags,
     stubborn,
@@ -233,15 +244,10 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   };
 }
 
-/** 給 loader 用：期間內答錯過的題目 id(只需要查這些題的 tags) */
-export function wrongIdsInRange(answers: UserAnswer[], range: DashboardRange, now = new Date()) {
-  const days = DASHBOARD_RANGES[range];
-  const since = days == null ? null : now.getTime() - days * DAY_MS;
-  return [
-    ...new Set(
-      answers
-        .filter((a) => !a.is_correct && (since == null || Date.parse(a.answered_at) >= since))
-        .map((a) => a.question_id),
-    ),
-  ];
+/** 給 loader 用：期間內做過、最近一次答錯的題目 id(只需要查這些題的 tags) */
+export function wrongIdsInRange(states: QuestionState[], range: DashboardRange, now = new Date()) {
+  const since = rangeStart(range, taipeiDay(now));
+  return states
+    .filter((s) => !s.lastCorrect && (since == null || s.lastDay >= since))
+    .map((s) => s.questionId);
 }

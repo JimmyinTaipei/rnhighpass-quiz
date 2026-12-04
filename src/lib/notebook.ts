@@ -1,8 +1,8 @@
 // 「我的題本」(錯題 / 收藏)與統計頁共用的純函式：把題目依 科目 → 章節 分組。
 // 不 import 任何 server-only 模組，方便之後單獨測試。
 
-import type { Chapter, Subject, UserAnswer } from "./types";
-import { latestAnswerPerQuestion } from "./quiz-utils";
+import type { Chapter, Subject } from "./types";
+import { currentMistakeIds, dayToIso, type QuestionState } from "./answer-state";
 
 /** 沒有 primary_chapter_id 的題目歸到這個虛擬科目 */
 export const UNCATEGORIZED = "none";
@@ -53,28 +53,24 @@ export function busiestSubject(counts: Map<string, number>, subjects: Subject[])
 
 export interface AnswerHistory {
   wrongCount: number;
+  /** 目前仍是錯題時的最後作答日(就是最後一次答錯)；只顯示月／日，不需要時間 */
   lastWrongAt: string | null;
 }
 
-/** 每題累計答錯幾次、最後一次答錯的時間 */
-export function answerHistoryByQuestion(answers: UserAnswer[]): Map<string, AnswerHistory> {
+/** 每題累計答錯幾次；目前還錯的題附上最後答錯日 */
+export function answerHistoryByQuestion(states: QuestionState[]): Map<string, AnswerHistory> {
   const map = new Map<string, AnswerHistory>();
-  for (const a of answers) {
-    if (a.is_correct) continue;
-    const h = map.get(a.question_id) ?? { wrongCount: 0, lastWrongAt: null };
-    h.wrongCount += 1;
-    if (!h.lastWrongAt || a.answered_at > h.lastWrongAt) h.lastWrongAt = a.answered_at;
-    map.set(a.question_id, h);
+  for (const s of states) {
+    if (s.wrongCount === 0) continue;
+    map.set(s.questionId, {
+      wrongCount: s.wrongCount,
+      lastWrongAt: s.lastCorrect ? null : dayToIso(s.lastDay),
+    });
   }
   return map;
 }
 
-/** 目前的錯題 = 最近一次作答是錯的題目(答對後自動移出) */
-export function currentMistakeIds(answers: UserAnswer[]): string[] {
-  return [...latestAnswerPerQuestion(answers).values()]
-    .filter((a) => !a.is_correct)
-    .map((a) => a.question_id);
-}
+export { currentMistakeIds };
 
 export interface ChapterGroup<T> {
   chapterId: number | null;

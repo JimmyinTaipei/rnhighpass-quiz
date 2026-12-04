@@ -149,6 +149,10 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
           )}
         </Section>
 
+        <p className="-mt-2 text-meta text-ink-muted md:col-span-2">
+          弱點章節與標籤以每題最近一次作答為準，同一題期間內做很多次只算一次
+        </p>
+
         <Section title="頑固題（錯 2 次以上、還沒訂正）">
           {data.stubborn.length === 0 ? (
             <p className="text-ui text-ink-muted">沒有反覆答錯的題目。</p>

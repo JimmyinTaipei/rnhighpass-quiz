@@ -5,22 +5,22 @@ import {
   getQuestionMetaByIds,
   getSubjects,
   getTagsForQuestions,
-  getUserAnswers,
+  getAnswerData,
 } from "./data";
 import { computeDashboard, wrongIdsInRange, type DashboardRange } from "./dashboard";
 
 export async function loadDashboard(range: DashboardRange) {
-  const [answers, chapters, subjects] = await Promise.all([
-    getUserAnswers(),
+  const [{ states, activity }, chapters, subjects] = await Promise.all([
+    getAnswerData(),
     getAllChapters(),
     getSubjects(),
   ]);
-  const answeredIds = [...new Set(answers.map((a) => a.question_id))];
+  const answeredIds = states.map((s) => s.questionId);
   const [questions, tags] = await Promise.all([
     getQuestionMetaByIds(answeredIds),
     // tags 只查期間內答錯的題目，不需要整個作答歷史
-    getTagsForQuestions(wrongIdsInRange(answers, range)),
+    getTagsForQuestions(wrongIdsInRange(states, range)),
   ]);
-  const dashboard = computeDashboard({ answers, questions, tags, chapters, subjects, range });
-  return { dashboard, answers, questions, chapters, subjects };
+  const dashboard = computeDashboard({ states, activity, questions, tags, chapters, subjects, range });
+  return { dashboard, states, activity, questions, chapters, subjects };
 }
