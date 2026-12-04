@@ -7,7 +7,7 @@ import { ReferenceArticles } from "@/components/learn/ReferenceArticles";
 import { getArticleSummaries } from "@/lib/knowledge";
 import { frequencyLevel, type ChapterMapData, type MapArticle, type MapBlock } from "@/lib/knowledge/chapter-map";
 import type { Topic } from "@/lib/types";
-import { pillSubjectSoft } from "@/lib/ui";
+import { buttonClass } from "@/components/ui/primitives";
 import { chapterFrequencyText, questionCountText } from "@/lib/question-sets";
 
 interface ChapterMapProps {
@@ -33,7 +33,7 @@ export function ChapterMap({ chapterId, data, topics }: ChapterMapProps) {
 
   return (
     <div>
-      <p className="mb-4 text-sm text-muted">
+      <p className="mb-4 text-meta text-ink-muted">
         {chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withArticles}/{data.blocks.length} 節有知識頁      </p>
       {data.blocks.map((b) => (
         <Block key={b.key} block={b} chapterId={chapterId} topicId={topicId} level={2} />
@@ -68,7 +68,7 @@ function Block({
       {/* 手機上標題獨佔一行，考頻與「練這節」放下一行，長標題才不會被擠成直的 */}
       <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
         <Heading
-          className={`min-w-0 sm:flex-1 ${level === 2 ? "text-lg font-bold text-subj-deep" : "text-ui font-semibold text-ink-strong"}`}
+          className={`min-w-0 sm:flex-1 ${level === 2 ? "text-title font-bold text-subj-deep" : "text-ui font-semibold text-ink-strong"}`}
         >
           {block.title}
         </Heading>
@@ -78,7 +78,7 @@ function Block({
           {tid && (
             <Link
               href={`/chapters/${chapterId}/quiz?topic=${tid}`}
-              className={pillSubjectSoft}
+              className={buttonClass({ variant: "soft" })}
             >
               <ListChecks size={13} /> 練這節
             </Link>
@@ -87,7 +87,7 @@ function Block({
       </div>
 
       {block.points.length > 0 && (
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-strong marker:text-subj-accent">
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-ui leading-relaxed text-ink-strong marker:text-subj-accent">
           {block.points.map((p, i) => (
             <li key={i}>{renderPoint(p)}</li>
           ))}
@@ -110,14 +110,14 @@ function Block({
       {block.articles.length > 0 ? (
         <div className="mt-4">
           <h4 className="mb-1 text-base font-semibold text-deep">
-            知識庫頁面 <span className="text-sm font-normal text-muted">{block.articles.length}</span>
+            知識庫頁面 <span className="text-meta font-normal text-ink-muted">{block.articles.length}</span>
           </h4>
           <ReferenceArticles articles={summariesFor(block.articles)} showDraft={false} />
         </div>
       ) : (
         level === 2 &&
         block.children.every((c) => c.articles.length === 0) && (
-          <p className="mt-3 text-xs text-muted">這一節還沒有對應的知識頁。</p>
+          <p className="mt-3 text-meta text-ink-muted">這一節還沒有對應的知識頁。</p>
         )
       )}
     </section>
@@ -143,7 +143,7 @@ function Frequency({ count, short = false }: { count: number; short?: boolean })
           />
         ))}
       </span>
-      <span className="text-xs tabular-nums text-muted">{short ? `${count} 題` : questionCountText("S4", count)}</span>
+      <span className="text-meta tabular-nums text-ink-muted">{short ? `${count} 題` : questionCountText("S4", count)}</span>
     </span>
   );
 }

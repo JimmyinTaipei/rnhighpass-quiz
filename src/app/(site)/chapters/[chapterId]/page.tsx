@@ -118,7 +118,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   return (
     <div data-group={group} className="min-w-0">
-      <p className="mb-1 text-sm text-muted">
+      <p className="mb-1 text-meta text-ink-muted">
         <Link href="/subjects" className="hover:text-subj-deep">
           科目
         </Link>{" "}
@@ -188,8 +188,8 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               size={16}
               className="shrink-0 text-muted transition-transform group-open:rotate-90"
             />
-            <span className="text-xl font-bold text-subj-deep">本章相關比較表</span>
-            <span className="text-xs text-muted">{chapterTables.length} 張</span>
+            <span className="text-title font-bold text-subj-deep">本章相關比較表</span>
+            <span className="text-meta text-ink-muted">{chapterTables.length} 張</span>
           </summary>
           <div className="mt-2 ml-2 grid gap-2 border-l border-card-border pl-4 transition-colors md:grid-cols-2 hover:border-subj-mid">
             {chapterTables.map((t) => (
@@ -207,8 +207,8 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               size={16}
               className="shrink-0 text-muted transition-transform group-open:rotate-90"
             />
-            <span className="text-xl font-bold text-subj-deep">其他筆記</span>
-            <span className="text-xs text-muted">
+            <span className="text-title font-bold text-subj-deep">其他筆記</span>
+            <span className="text-meta text-ink-muted">
               {content.orphanCards.length} 筆記
             </span>
           </summary>
@@ -223,7 +223,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       {visibleTopics.length === 0 &&
         content.orphanCards.length === 0 &&
         chapterTables.length === 0 && (
-        <p className="text-sm text-muted">這個章節還沒有題目或筆記。</p>
+        <p className="text-ui text-ink-muted">這個章節還沒有題目或筆記。</p>
       )}
     </div>
   );

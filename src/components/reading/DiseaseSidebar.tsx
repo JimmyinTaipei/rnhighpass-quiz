@@ -36,13 +36,13 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
 
       <a
         href={backHref}
-        className="mb-2 flex items-center gap-2 rounded px-2 py-1.5 text-sm text-ink transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
+        className="mb-2 flex items-center gap-2 rounded-chip px-2 py-1.5 text-ui text-ink transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <BookOpen size={14} className="shrink-0 text-muted" />
         <span className="min-w-0 flex-1 truncate">回科目瀏覽</span>
       </a>
 
-      <p className="px-2 py-1 text-xs text-muted">示範清單（部分標籤）</p>
+      <p className="px-2 py-1 text-meta text-ink-muted">示範清單（部分標籤）</p>
       <ul>
         {tags.map((t) => {
           const isCurrent = t.tag === current;
@@ -50,14 +50,14 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
             <li key={t.tag}>
               <Link
                 href={`/diseases/${encodeURIComponent(t.tag)}`}
-                className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
+                className={`flex items-center gap-2 rounded-chip px-2 py-1.5 text-ui transition-colors duration-(--dur-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none ${
                   isCurrent
                     ? "bg-subj-light font-medium text-subj-ink"
                     : "text-ink hover:bg-surface-hover"
                 }`}
               >
                 <span className="min-w-0 flex-1 truncate">{t.tag}</span>
-                <span className="shrink-0 text-xs font-normal text-muted" title={questionCountText("S5", t.questionCount)}>
+                <span className="shrink-0 text-meta font-normal text-ink-muted" title={questionCountText("S5", t.questionCount)}>
                   {t.questionCount} 題
                 </span>
               </Link>
@@ -78,7 +78,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
       </nav>
 
       <details className="mb-4 rounded-card bg-sidebar px-3 py-2 lg:hidden">
-        <summary className="cursor-pointer list-none py-1 text-sm font-medium text-subj-deep">
+        <summary className="cursor-pointer list-none py-1 text-ui font-medium text-subj-deep">
           {current || "疾病標籤"}
         </summary>
         <div className="pb-2 pt-1">{body}</div>

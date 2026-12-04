@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ListChecks } from "lucide-react";
-import { pillSubjectSoft } from "@/lib/ui";
+import { buttonClass } from "@/components/ui/primitives";
 import type { Subject } from "@/lib/types";
 import { groupSubjects, subjectGroup } from "@/lib/subject-groups";
 import { subjectIcon } from "./subject-icons";
@@ -61,8 +61,8 @@ export function SubjectGrid({
         <section key={g.id} data-group={g.id} className="mb-5">
           <div className="mb-2 flex items-center gap-3">
             <span className="h-6 w-1.5 rounded-full bg-subj-accent" />
-            <h2 className="text-xl font-bold text-subj-deep">{g.label}</h2>
-            <span className="text-sm text-muted">{g.subjects.length} 科</span>
+            <h2 className="text-title font-bold text-subj-deep">{g.label}</h2>
+            <span className="text-meta text-ink-muted">{g.subjects.length} 科</span>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {g.subjects.map((s) => {
@@ -77,16 +77,16 @@ export function SubjectGrid({
                   {/* icon 方塊：平時淺色底＋深色線條；hover 時疊上的漸層層淡入、線條轉白。
                       漸層放在獨立的一層用 opacity 切換，因為背景色無法直接過渡成漸層 */}
                   {/* iOS app 圖示的圓角方塊(約 22.5% 圓角) */}
-                  <span className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-subj-light">
+                  <span className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-btn bg-subj-light">
                     <span className="absolute inset-0 bg-linear-to-b from-subj-mid to-subj-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     <Icon
                       size={22}
                       strokeWidth={1.75}
-                      className="relative text-subj-deep transition-colors duration-300 group-hover:text-white"
+                      className="relative text-subj-deep transition-colors duration-300 group-hover:text-on-deep"
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className={`block text-[1.0625rem] font-semibold text-strong ${practiceHrefFor && stats ? "min-h-8 pr-20 leading-8" : ""}`}>{s.name}</span>
+                    <span className={`block text-body font-semibold text-ink-strong ${practiceHrefFor && stats ? "min-h-8 pr-20 leading-8" : ""}`}>{s.name}</span>
                     {stats?.[s.id] && (
                       <>
                         <span className="block text-meta text-ink-muted tabular-nums">
@@ -127,7 +127,7 @@ export function SubjectGrid({
                   <Link
                     href={practiceHrefFor(s)}
                     // pillBase 帶 relative(擴點擊範圍用)，這裡要蓋過成 absolute
-                    className={`${pillSubjectSoft} absolute! right-3 ${stats ? "top-2.5" : "top-1/2 -translate-y-1/2"}`}
+                    className={`${buttonClass({ variant: "soft" })} absolute! right-3 ${stats ? "top-2.5" : "top-1/2 -translate-y-1/2"}`}
                   >
                     <ListChecks size={14} /> 刷題
                   </Link>

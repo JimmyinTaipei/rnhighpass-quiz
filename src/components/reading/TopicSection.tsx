@@ -72,15 +72,15 @@ export function TopicSection({
         <span
           className={
             depth === 0
-              ? "text-xl font-bold tracking-tight text-subj-deep"
-              : "text-[1rem] font-semibold text-subj-deep"
+              ? "text-title font-bold tracking-tight text-subj-deep"
+              : "text-base font-semibold text-subj-deep"
           }
         >
           {numbers?.get(topic.id) && <span className="mr-1.5 tabular-nums">{numbers.get(topic.id)}</span>}
           {topic.heading_text}
         </span>
         {/* 只放得下一個數字：主章題數；跨章收錄寫在滑過說明與下方區塊(規格 A 口徑規則 2) */}
-        <span className="text-xs text-muted" title={totalQuestions + totalCross > 0 ? chapterCountText(totalQuestions, totalCross) : undefined}>
+        <span className="text-meta text-ink-muted" title={totalQuestions + totalCross > 0 ? chapterCountText(totalQuestions, totalCross) : undefined}>
           {totalQuestions > 0 && `${totalQuestions} 題`}
           {totalQuestions === 0 && totalCross > 0 && questionCountText("S3", totalCross)}
           {/* 2026-12-04 使用者：小節標題只留題數，不寫筆記數 */}

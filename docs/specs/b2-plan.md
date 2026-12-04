@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | 1 | 外框 | ✅ 完成（55283a3） | — | — |
 | 2 | 首頁、我的、統計、隱私、回報 | ✅ Neon 做完、Opus 審過、使用者登入確認（2026-12-04 commit） | **Neon** | 第 1 批 |
-| 3 | 科目、章節、考點地圖、側欄樹 | 規格 A 那一輪已大部分改完；`ChapterMap`、`TopicSection` 還有舊字級 | Opus（併在第 2 項 commit 後順手收） | 第 1 批同時 |
+| 3 | 科目、章節、考點地圖、側欄樹 | ✅ 2026-12-04 Opus 收尾（SubjectGrid、ChapterMap、TopicSection、章節頁、疾病頁、DiseaseSidebar）；目錄類（TopicTree、ChapterPicker、TocDrawer、ReadingSidebar）跟知識頁目錄 ArticleToc 一起在 6b 改 | Opus | — |
 | 4 | 題卡、刷題設定、作答、結果 | 作答頁與刷題頁 2026-12-03 已仿後醫；**作答頁工具列、下方按鈕、結果頁還在討論** | Opus（作答流程改什麼要先問使用者） | 使用者決定後 |
 | 5 | 知識庫列表、系統頁、類型頁 | ✅ Neon 做完、Opus 審過（五之三）、使用者確認（2026-12-04 commit） | **Neon** | 第 2 批 |
 | 6a | 比較表清單、表格頁、表格彈窗 | ✅ Neon 做完、Opus 審過（五之五），兩處修正併第 4 批 | **Neon** | 第 3 批 |

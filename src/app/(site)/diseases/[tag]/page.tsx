@@ -59,7 +59,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
 
   return (
     <div className="min-w-0">
-      <p className="mb-1 text-sm text-muted">
+      <p className="mb-1 text-meta text-ink-muted">
         <Link href="/subjects" className="hover:text-subj-deep">
           科目
         </Link>{" "}
@@ -76,13 +76,13 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
             <Link
               key={a.slug}
               href={`/learn/${a.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-light px-3 py-1 text-sm font-medium text-deep hover:bg-mid"
+              className="inline-flex items-center gap-1.5 rounded-full bg-blue-light px-3 py-1 text-ui font-medium text-blue-ink hover:bg-blue-mid"
             >
               <Library size={14} /> 知識庫:{a.title}
             </Link>
           ))}
           {kbOther.length > 0 && (
-            <Link href="/learn" className="text-sm text-muted hover:text-deep hover:underline">
+            <Link href="/learn" className="text-ui text-ink-muted hover:text-blue-deep hover:underline">
               另有 {kbOther.length} 篇相關知識頁(藥物、檢驗)
             </Link>
           )}
