@@ -24,8 +24,8 @@
 | 2 | 首頁、我的、統計、隱私、回報 | ✅ Neon 做完、Opus 審過、使用者登入確認（2026-12-04 commit） | **Neon** | 第 1 批 |
 | 3 | 科目、章節、考點地圖、側欄樹 | 規格 A 那一輪已大部分改完；`ChapterMap`、`TopicSection` 還有舊字級 | Opus（併在第 2 項 commit 後順手收） | 第 1 批同時 |
 | 4 | 題卡、刷題設定、作答、結果 | 作答頁與刷題頁 2026-12-03 已仿後醫；**作答頁工具列、下方按鈕、結果頁還在討論** | Opus（作答流程改什麼要先問使用者） | 使用者決定後 |
-| 5 | 知識庫列表、系統頁、類型頁 | 第 2 批 prompt 已寫（五之二） | **Neon** | 第 2 批 |
-| 6a | 比較表清單、表格頁、表格彈窗 | 未做 | **Neon** | 第 3 批 |
+| 5 | 知識庫列表、系統頁、類型頁 | ✅ Neon 做完、Opus 審過（五之三）、使用者確認（2026-12-04 commit） | **Neon** | 第 2 批 |
+| 6a | 比較表清單、表格頁、表格彈窗 | 第 3 批已交 Neon（五之四） | **Neon** | 第 3 批 |
 | 6b | 知識頁、知識面板、延伸學習、`.kb-*` | 未做 | Opus（核心閱讀頁；`LabeledFigure` 標籤位置不能動） | 第 3 批同時 |
 | 7 | 搜尋 | ✅ 搜尋整合已用新元件重寫（6bb00ef） | — | — |
 | 8 | 我的題本、收藏、列印頁 | 未做 | **Neon**（列印頁要附 PDF 預覽截圖） | 第 4 批 |
@@ -161,6 +161,50 @@
 - pnpm check:ui 每一項不高於現在（列前後數字）；pnpm lint 只允許 ViewerProvider.tsx 那個既有錯誤；pnpm build 通過
 - 截圖存 .review/b2-g5/：/learn、/learn/system/ 任一系統、/learn/type/ 任一類型、/learn/peds，各 390 與 1440、改前與改後；/dev/ui 的 Textarea 區塊一張；回報頁（/report）390 一張
 - 鍵盤走一遍：側欄、列表、題數膠囊
+- 照 docs/specs/b2-plan.md 第三節第 10 點格式寫中文回報，做完停下，不要 commit
+```
+
+## 五之三、第 2 批審核紀錄（2026-12-04，Opus）
+
+結果：**通過**。16 檔都在範圍內，`primitives.tsx` 只加了 `Textarea`；`/learn?q=` 轉搜尋頁、系統頁 `isNursing` 判斷、排序與篩選網址都保留（`Segmented`、`Chip` 本來就支援 `href`，沒有改成 client）；`check:ui` 預設字級 295→258、圓角 30→27、pill 字串 7→6；中文標題一行、英文換行、小兒標籤位置都對（Opus 看過 1440、390 截圖）
+
+可見變化裡要使用者看一眼的：知識庫首頁系統名稱由藍字改深色、白卡加框；系統頁類型分組標題（「疾病 16」）由藍色大字加底線改成灰色小標；「只看小兒」選中改深藍底白字
+
+Neon 回報第 4 點的決定：
+
+| # | 問題 | 決定 |
+|---|---|---|
+| 1 | LearnSidebar 與章節頁目錄樣式不同 | 這輪不統一（一個是分類清單、一個是章內目錄，用途不同）；發布後再看 |
+| 2 | 「只看小兒」選中色 | 照 Chip 預設（深藍），與其他篩選一致 |
+| 3 | 範圍外的 SoonBadge、FilterSheet、ComingSoon、PediatricBadge、ContinueLastVisit | 併進第 3 批 |
+
+## 五之四、第 3 批 prompt：B2 第 6a 組（比較表）＋知識庫零件（給 Antigravity Neon）
+
+```text
+你在 rnhighpass-quiz。前兩批（B2 第 2、5 組）已審過；第 5 組可能還在工作區沒 commit，不要動那些檔案。
+這次是「UI system B2 第 6a 組」：比較表清單、表格頁，加上上一批剩下的知識庫小零件。只換皮，不換骨。
+
+## 開工前必讀
+同前兩批：AGENTS.md、docs/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）與五之一、五之三（前兩批的決定，照同樣原則）、docs/specs/question-sources.md 第〇節「其他」表
+
+## 範圍（只改這些檔）
+- src/app/(site)/tables/page.tsx、tables/[tableId]/page.tsx、tables/knowledge/[tableId]/page.tsx
+- src/components/tables/TablesBrowser.tsx、TableModalLink.tsx、ComparisonTableView.tsx
+- src/components/learn/SoonBadge.tsx、FilterSheet.tsx、ComingSoon.tsx、PediatricBadge.tsx、ContinueLastVisit.tsx
+不要改：src/components/learn/ScrollableTable.tsx（知識頁表格的橫捲與欄寬邏輯）、知識頁本身、globals.css 的 .kb-* 與表格樣式、src/components/ui/、ReportButton（上一批已改）
+
+## 要做的事
+1. 替換原則同前兩批：按鈕 → Button／LinkButton；清單 → ListCard／ListRow（放不下就保留結構只換 token）；標題列 → PageHeader（text-display）；區塊標題 → SectionTitle；篩選膠囊 → Chip；空狀態 → EmptyState；小標籤 → Badge；預設字級、色盤、色碼、圓角、shadow → token
+2. 題數：比較表清單每張表 `N 題`（滑過提示用 questionCountText("S8", n)）、表格頁題目區「用到這張表的題 N 題・各章分佈」照現在，不新增寫法；表格頁各章分佈裡的 `{count} 題`（tables/[tableId]/page.tsx 約第 93 行）如果是 S8 的子集合，改用 questionCountText 並在回報說明
+3. 比較表內容（ComparisonTableView）只換外框、標題、按鈕、標籤的 token；表格本身的欄寬、凍結第一欄、手機橫捲、字級都不動
+4. TableModalLink 是彈出看表的入口：浮層若是手寫的，改用 src/components/ui/overlays.tsx 的 Dialog 或 Sheet（照上一批 ReportButton 的做法，Esc、焦點回到觸發鈕），沒把握就保留並在回報說明
+5. FilterSheet 若已經是浮層，比照第 4 點；它的 text-[16px] 換 text-base
+6. SoonBadge 的 text-[0.6875rem]：換成 Badge（或 text-meta），在回報寫出前後字級
+
+## 驗收
+- pnpm check:ui 每一項不高於現在（列前後數字）；pnpm lint 只允許 ViewerProvider.tsx 既有錯誤；pnpm build 通過
+- 截圖存 .review/b2-g6a/：/tables（清單）、/tables/tbl_immune_sle_vs_ra（表格頁，捲到題目區再一張）、任一 /tables/knowledge/... 表格頁、知識頁裡點開一張表的彈窗、/learn/system/cardiovascular 手機版篩選，各 390 與 1440、改前與改後；表格頁 390 要有一張橫捲到右側的
+- 鍵盤：清單、表格彈窗（Esc 關閉、焦點回到觸發處）
 - 照 docs/specs/b2-plan.md 第三節第 10 點格式寫中文回報，做完停下，不要 commit
 ```
 

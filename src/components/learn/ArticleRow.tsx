@@ -3,6 +3,8 @@ import { ExamPill } from "@/components/learn/ExamPill";
 import type { ArticleSummary } from "@/lib/knowledge/types";
 import { ArticleRowLabel } from "@/components/learn/ArticleRowLabel";
 import { hasPediatricContent, PediatricBadge } from "@/components/learn/PediatricBadge";
+import { FOCUS, ListCard } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 
 export interface ArticleRowProps {
   article: ArticleSummary;
@@ -29,7 +31,12 @@ export function ArticleRow({ article, typeLabel, note, related, showDraft = fals
     <li>
       <Link
         href={`/learn/${article.slug}`}
-        className={`flex items-start gap-3 transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none ${variant === "reference" ? "px-3 py-2" : "px-4 py-2.5"}`}
+        className={cn(
+          "flex items-start gap-3 transition-colors duration-(--dur-fast) hover:bg-hover motion-reduce:transition-none",
+          FOCUS,
+          "focus-visible:-outline-offset-2",
+          variant === "reference" ? "px-3 py-2" : "px-4 py-2.5",
+        )}
       >
         <ArticleRowLabel article={article} typeLabel={typeLabel} note={note} showDraft={showDraft} />
         {(showExamCount || relatedText || hasPediatricContent(article)) && (
@@ -38,7 +45,7 @@ export function ArticleRow({ article, typeLabel, note, related, showDraft = fals
               <PediatricBadge article={article} />
               {showExamCount && <ExamPill count={article.examCount} />}
             </span>
-            {relatedText && <span className="text-xs text-muted">{relatedText}</span>}
+            {relatedText && <span className="text-meta text-ink-muted tabular-nums">{relatedText}</span>}
           </span>
         )}
       </Link>
@@ -47,5 +54,6 @@ export function ArticleRow({ article, typeLabel, note, related, showDraft = fals
 }
 
 export function ArticleRowList({ children, variant = "default" }: { children: React.ReactNode; variant?: "default" | "reference" }) {
-  return <ul className={`divide-y divide-card-border ${variant === "reference" ? "" : "rounded-card bg-card"}`}>{children}</ul>;
+  if (variant === "reference") return <ul className="divide-y divide-line">{children}</ul>;
+  return <ListCard>{children}</ListCard>;
 }

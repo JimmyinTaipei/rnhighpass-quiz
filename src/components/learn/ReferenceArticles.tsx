@@ -6,7 +6,7 @@ import type { ArticleSummary } from "@/lib/knowledge/types";
 export function ReferenceSystemGroup({ name, count, children }: { name: string; count: number; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="px-3 text-xs font-medium text-muted">
+      <h4 className="px-3 text-meta font-medium text-ink-muted">
         {name}<span className="ml-1 font-normal tabular-nums">{count}</span>
       </h4>
       <ArticleRowList variant="reference">{children}</ArticleRowList>

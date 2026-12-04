@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { unionCountText } from "@/lib/question-sets";
-import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight, Library } from "lucide-react";
+import { redirect } from "next/navigation";
+import { Library } from "lucide-react";
 import { ContinueLastVisit } from "@/components/learn/ContinueLastVisit";
 import { SoonBadge } from "@/components/learn/SoonBadge";
-import { redirect } from "next/navigation";
+import { PageHeader } from "@/components/ui/page";
+import { ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
 import { learnNavGroups, type LearnNavGroup } from "@/lib/knowledge/nav";
+import { unionCountText } from "@/lib/question-sets";
 
 export const metadata: Metadata = { title: "知識庫" };
 
@@ -14,26 +15,25 @@ export const metadata: Metadata = { title: "知識庫" };
 function RowList({ group }: { group: LearnNavGroup }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-2 px-1 text-sm font-semibold tracking-wide text-muted">{group.label}</h2>
-      <ul className="divide-y divide-card-border rounded-card bg-card">
+      <SectionTitle className="px-1">{group.label}</SectionTitle>
+      <ListCard label={group.label}>
         {group.entries.map((r) => (
-          <li key={r.href}>
-            <Link href={r.href} className="flex items-center gap-2 px-4 py-3 hover:bg-surface-hover">
-              <span className={`min-w-0 flex-1 truncate font-medium ${r.soon ? "text-muted/70" : "text-deep"}`}>
-                {r.name}
-              </span>
-              {r.soon ? (
+          <ListRow
+            key={r.href}
+            href={r.href}
+            title={r.soon ? <span className="text-ink-muted">{r.name}</span> : <span className="font-medium">{r.name}</span>}
+            trailing={
+              r.soon ? (
                 <SoonBadge />
               ) : (
-                <span className="shrink-0 text-sm tabular-nums text-muted">
+                <>
                   {r.pages} 篇{r.questions > 0 && `・${unionCountText(r.questions)}`}
-                </span>
-              )}
-              <ChevronRight size={16} className="shrink-0 text-muted" />
-            </Link>
-          </li>
+                </>
+              )
+            }
+          />
         ))}
-      </ul>
+      </ListCard>
     </section>
   );
 }
@@ -49,11 +49,16 @@ export default async function LearnPage(props: PageProps<"/learn">) {
 
   return (
     <div>
-      <h1 className="max-md:sr-only mb-1 flex items-center gap-2 text-display font-bold text-strong">
-        <Library className="text-accent" /> 知識庫
-      </h1>
-      <p className="mb-6 text-sm text-ink">以知識點為單位整理、依系統分類，彼此互相連結。每一列標出知識頁篇數與相關國考題數。</p>
-      <div className="mt-6">
+      <PageHeader
+        title={
+          <span className="inline-flex items-center gap-2">
+            <Library className="text-blue-accent" aria-hidden /> 知識庫
+          </span>
+        }
+        description="以知識點為單位整理、依系統分類，彼此互相連結。每一列標出知識頁篇數與相關國考題數。"
+        className="[&_h1]:max-md:sr-only"
+      />
+      <div>
         <Suspense fallback={null}>
           <ContinueLastVisit />
         </Suspense>

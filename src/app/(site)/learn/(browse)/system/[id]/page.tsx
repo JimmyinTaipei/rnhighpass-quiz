@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { isAdmin } from "@/lib/auth";
 import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { FilterSheet } from "@/components/learn/FilterSheet";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { Segmented } from "@/components/ui/controls";
+import { PageHeader } from "@/components/ui/page";
+import { Card, Chip, EmptyState, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { groupByOrgan } from "@/lib/knowledge/grouping";
 import { isPeds } from "@/lib/knowledge/nav";
 import { articlesInDomain, byExamCount, getDomain, relatedCountsFor } from "@/lib/knowledge";
@@ -41,11 +42,6 @@ function Rows({ items, showDraft, withType }: { items: Item[]; showDraft: boolea
   );
 }
 
-const chipClass = (active: boolean) =>
-  `rounded-full px-3 py-1 ${
-    active ? "bg-deep text-on-accent" : "border border-card-border bg-card text-ink hover:bg-surface-hover"
-  }`;
-
 /**
  * 一個系統(或護理專業)底下的頁面。
  * 系統:上方類型 chips(?type=，手機版收成 FilterSheet 底部選單)與右上排序切換(預設依類型分區塊;?sort=exam 混成一個清單)。
@@ -68,16 +64,12 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
       a.system === id ? undefined : `主分類:${getDomain(a.system)?.name ?? a.system}`;
     return (
       <div>
-        <nav aria-label="麵包屑" className="mb-1 flex items-center gap-1 text-sm text-muted">
-          <Link href="/learn" className="hover:text-deep">
-            知識庫
-          </Link>
-          <ChevronRight size={14} />
-          <span>{DOMAIN_KIND_LABELS.cross}</span>
-        </nav>
-        <h1 className="mb-1 text-display font-bold text-strong">{domain.name}</h1>
-        {domain.description && <p className="mb-1 text-sm text-ink">{domain.description}</p>}
-        <p className="mb-6 text-sm text-muted">{primary.length} 篇</p>
+        <PageHeader
+          crumbs={[{ label: "知識庫", href: "/learn" }, { label: DOMAIN_KIND_LABELS.cross }]}
+          title={domain.name}
+          meta={`${primary.length} 篇`}
+          description={domain.description ?? undefined}
+        />
         {all.length === 0 ? (
           <ComingSoon description={domain.description} />
         ) : (
@@ -117,40 +109,29 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
 
   return (
     <div>
-      <nav aria-label="麵包屑" className="mb-1 flex items-center gap-1 text-sm text-muted">
-        <Link href="/learn" className="hover:text-deep">
-          知識庫
-        </Link>
-        <ChevronRight size={14} />
-        <span>{DOMAIN_KIND_LABELS[domain.kind]}</span>
-      </nav>
-      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-display font-bold text-strong">{domain.name}</h1>
-        {!isNursing && items.length > 0 && (
-          <nav aria-label="排序" className="segmented">
-            {[
-              { label: "依類型", exam: false },
-              { label: "依考題數", exam: true },
-            ].map((o) => (
-              <Link
-                key={o.label}
-                href={href(chip?.key ?? null, o.exam)}
-                scroll={false}
-                aria-current={byExam === o.exam ? "true" : undefined}
-              >
-                {o.label}
-              </Link>
-            ))}
-          </nav>
-        )}
-      </div>
-      {domain.description && items.length > 0 && <p className="mb-1 text-sm text-ink">{domain.description}</p>}
-      {items.length > 0 && <p className="mb-4 text-sm text-muted">{primary.length} 篇</p>}
+      <PageHeader
+        crumbs={[{ label: "知識庫", href: "/learn" }, { label: DOMAIN_KIND_LABELS[domain.kind] }]}
+        title={domain.name}
+        meta={items.length > 0 ? `${primary.length} 篇` : undefined}
+        description={items.length > 0 ? (domain.description ?? undefined) : undefined}
+        actions={
+          !isNursing && items.length > 0 ? (
+            <Segmented
+              label="排序"
+              value={byExam ? "exam" : "type"}
+              options={[
+                { value: "type", label: "依類型", href: href(chip?.key ?? null, false) },
+                { value: "exam", label: "依考題數", href: href(chip?.key ?? null, true) },
+              ]}
+            />
+          ) : undefined
+        }
+      />
 
       {items.length === 0 && <ComingSoon description={domain.description} />}
 
       {!isNursing && (chips.length > 1 || hasPeds) && (
-        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-meta">
           {chips.length > 1 && (
             <FilterSheet
               label="分類"
@@ -162,39 +143,41 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           )}
           {chips.length > 1 && (
             <nav aria-label="類型篩選" className="hidden flex-wrap gap-2 md:flex">
-              <Link href={href(null, byExam)} scroll={false} aria-current={!chip ? "true" : undefined} className={chipClass(!chip)}>
+              <Chip selected={!chip} href={href(null, byExam)}>
                 全部
-              </Link>
+              </Chip>
               {chips.map((c) => (
-                <Link
-                  key={c.key}
-                  href={href(c.key, byExam)}
-                  scroll={false}
-                  aria-current={chip?.key === c.key ? "true" : undefined}
-                  className={chipClass(chip?.key === c.key)}
-                >
+                <Chip key={c.key} selected={chip?.key === c.key} href={href(c.key, byExam)}>
                   {c.label}
-                </Link>
+                </Chip>
               ))}
             </nav>
           )}
           {hasPeds && (
-            <Link
+            <Chip
+              selected={pedsOnly}
               href={href(chip?.key ?? null, byExam, !pedsOnly)}
-              scroll={false}
-              aria-pressed={pedsOnly}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${
-                pedsOnly ? "border-deep bg-light font-medium text-deep" : "border-dashed border-card-border text-ink hover:bg-surface-hover"
-              }`}
+              className={pedsOnly ? undefined : "border-dashed"}
             >
               <span aria-hidden>{pedsOnly ? "✓" : "＋"}</span> 只看小兒
-            </Link>
+            </Chip>
           )}
         </div>
       )}
 
       {visible.length === 0 && items.length > 0 && (
-        <p className="rounded-card border border-line bg-card p-6 text-sm text-muted">這個篩選沒有頁面。</p>
+        <Card padding="none">
+          <EmptyState
+            title="這個篩選沒有頁面"
+            action={
+              <LinkButton href={href(null, byExam, false)} variant="gray">
+                顯示全部
+              </LinkButton>
+            }
+          >
+            可以切換其他類型，或取消小兒篩選
+          </EmptyState>
+        </Card>
       )}
 
       {isNursing || byExam ? (
@@ -207,9 +190,9 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
             if (list.length === 0) return null;
             return (
               <section key={c.key} className="mb-8">
-                <h2 className="mb-3 border-b border-card-border pb-1 text-xl font-bold text-deep">
-                  {c.label} <span className="text-sm font-normal text-muted">{list.length}</span>
-                </h2>
+                <SectionTitle className="px-1">
+                  {c.label} <span className="ml-1 text-meta font-normal tabular-nums">{list.length}</span>
+                </SectionTitle>
                 <Rows items={list} showDraft={showDraft} />
               </section>
             );

@@ -4,14 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Library } from "lucide-react";
 import { SoonBadge } from "@/components/learn/SoonBadge";
+import { FOCUS } from "@/components/ui/primitives";
 import type { LearnNavGroup } from "@/lib/knowledge/nav";
+import { cn } from "@/lib/utils";
 
 const under = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 function Group({ group, pathname }: { group: LearnNavGroup; pathname: string }) {
   return (
     <div className="mb-3">
-      <p className="px-2 py-1 text-xs font-semibold tracking-wide text-muted">{group.label}</p>
+      <p className="px-2 py-1 text-meta font-semibold tracking-wide text-ink-muted">{group.label}</p>
       <ul>
         {group.entries.map((e) => {
           const active = under(pathname, e.href);
@@ -19,19 +21,22 @@ function Group({ group, pathname }: { group: LearnNavGroup; pathname: string }) 
             <li key={e.href}>
               <Link
                 href={e.href}
-                className={`flex items-center gap-2 rounded px-2 py-1.5 text-sm transition-colors duration-150 motion-reduce:transition-none ${
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex items-center gap-2 rounded-btn px-2 py-1.5 text-ui transition-colors duration-(--dur-fast) motion-reduce:transition-none",
+                  FOCUS,
                   active
-                    ? "bg-light font-semibold text-deep"
+                    ? "bg-blue-light font-semibold text-blue-ink"
                     : e.soon
-                      ? "text-muted/70 hover:bg-surface-hover"
-                      : "text-ink hover:bg-surface-hover"
-                }`}
+                      ? "text-ink-muted hover:bg-hover"
+                      : "text-ink hover:bg-hover",
+                )}
               >
                 <span className="min-w-0 flex-1 truncate">{e.name}</span>
                 {e.soon ? (
                   <SoonBadge />
                 ) : (
-                  e.pages > 0 && <span className="shrink-0 text-xs font-normal text-muted">{e.pages} 篇</span>
+                  e.pages > 0 && <span className="shrink-0 text-meta font-normal text-ink-muted tabular-nums">{e.pages} 篇</span>
                 )}
               </Link>
             </li>
@@ -53,11 +58,14 @@ export function LearnSidebar({ groups }: { groups: LearnNavGroup[] }) {
   const header = (
     <Link
       href="/learn"
-      className={`mb-2 flex items-center gap-1.5 rounded px-2 py-1.5 text-base font-semibold ${
-        pathname === "/learn" ? "text-deep" : "text-deep hover:bg-surface-hover"
-      }`}
+      aria-current={pathname === "/learn" ? "page" : undefined}
+      className={cn(
+        "mb-2 flex items-center gap-1.5 rounded-btn px-2 py-1.5 text-ui font-semibold text-blue-deep",
+        FOCUS,
+        pathname !== "/learn" && "hover:bg-hover",
+      )}
     >
-      <Library size={16} className="text-accent" /> 知識庫
+      <Library size={16} className="text-blue-accent" aria-hidden /> 知識庫
     </Link>
   );
 
@@ -66,9 +74,14 @@ export function LearnSidebar({ groups }: { groups: LearnNavGroup[] }) {
   return (
     <>
       <details className="group rounded-card border border-line bg-card p-2 lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-2 py-1 text-sm font-semibold text-deep [&::-webkit-details-marker]:hidden">
+        <summary
+          className={cn(
+            "flex min-h-(--tap) cursor-pointer list-none items-center justify-between rounded-btn px-2 py-1 text-ui font-semibold text-blue-deep [&::-webkit-details-marker]:hidden",
+            FOCUS,
+          )}
+        >
           瀏覽分類{currentName && `:${currentName}`}
-          <ChevronDown size={16} className="transition-transform group-open:rotate-180" />
+          <ChevronDown size={16} aria-hidden className="transition-transform duration-(--dur-fast) group-open:rotate-180" />
         </summary>
         <div className="mt-2">
           {header}
@@ -77,7 +90,7 @@ export function LearnSidebar({ groups }: { groups: LearnNavGroup[] }) {
       </details>
 
       <aside className="hidden lg:block xl:col-start-1 xl:w-[240px] xl:justify-self-end">
-        <nav aria-label="知識庫分類" className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100vh-2rem-var(--desk-bar))] overflow-y-auto pr-1">
+        <nav aria-label="知識庫分類" className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pr-1">
           {header}
           {list}
         </nav>

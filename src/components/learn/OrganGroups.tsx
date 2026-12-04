@@ -1,4 +1,5 @@
 import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
+import { SectionTitle } from "@/components/ui/primitives";
 import { relatedCountsFor } from "@/lib/knowledge";
 import type { OrganGroup } from "@/lib/knowledge/grouping";
 
@@ -8,9 +9,9 @@ export function OrganGroups({ groups, showDraft }: { groups: OrganGroup[]; showD
     <>
       {groups.map((g) => (
         <section key={g.id} className="mb-6">
-          <h2 className="mb-2 flex items-baseline gap-2 px-1 text-base font-bold text-deep">
-            {g.name} <span className="text-sm font-normal text-muted">{g.items.length}</span>
-          </h2>
+          <SectionTitle className="px-1">
+            {g.name} <span className="ml-1 text-meta font-normal tabular-nums">{g.items.length}</span>
+          </SectionTitle>
           <ArticleRowList>
             {g.items.map(({ article, note }) => (
               <ArticleRow

@@ -6,7 +6,7 @@
 // 圓角 rounded-card／btn／chip／full。每個元件的每種狀態都在 /dev/ui 展示。
 
 import Link from "next/link";
-import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from "react";
+import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronRight, Info, Search, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -473,6 +473,32 @@ export function TextField({ label, hideLabel, hint, error, leading, className, i
           {...rest}
         />
       </div>
+    </FieldFrame>
+  );
+}
+
+interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** 必填；版面放不下時用 hideLabel 只給螢幕報讀 */
+  label: string;
+  hideLabel?: boolean;
+  hint?: ReactNode;
+  error?: string;
+  ref?: Ref<HTMLTextAreaElement>;
+}
+
+export function Textarea({ label, hideLabel, hint, error, rows = 4, className, id: givenId, ...rest }: TextareaProps) {
+  const auto = useId();
+  const id = givenId ?? auto;
+  return (
+    <FieldFrame id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} className={className}>
+      <textarea
+        id={id}
+        rows={rows}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error || hint ? `${id}-msg` : undefined}
+        className={cn(FIELD, "py-2 leading-relaxed", error && "border-incorrect")}
+        {...rest}
+      />
     </FieldFrame>
   );
 }

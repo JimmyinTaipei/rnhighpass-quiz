@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ExamPill } from "@/components/learn/ExamPill";
 import { ExpandableSummary } from "@/components/learn/ExpandableSummary";
+import { Card, FOCUS } from "@/components/ui/primitives";
 import type { ArticleSummary } from "@/lib/knowledge/types";
+import { cn } from "@/lib/utils";
 
 /**
  * 文章卡(疾病頁的相關藥理、檢驗等):標題連到該頁、右上題數膠囊、
@@ -21,26 +23,26 @@ export function ArticleCard({
   showDraft?: boolean;
 }) {
   return (
-    <div className="rounded-card border border-line bg-card p-4">
+    <Card as="div" padding="sm">
       <div className="flex items-start gap-2">
-        <Link href={`/learn/${article.slug}`} className="group min-w-0 flex-1">
+        <Link href={`/learn/${article.slug}`} className={cn("group min-w-0 flex-1 rounded-chip", FOCUS)}>
           {/* 電腦版：中文標題不換行;英文放得下就接在右側，放不下自動掉到第二行(手機一律在第二行) */}
           <span className="block md:flex md:flex-wrap md:items-baseline md:gap-x-2">
-            <span className="block text-[1.0625rem] font-semibold text-strong group-hover:text-deep group-hover:underline md:min-w-0 md:max-w-full md:truncate">
+            <span className="block text-body font-semibold text-ink-strong group-hover:text-blue-deep group-hover:underline md:min-w-0 md:max-w-full md:truncate">
               {article.title}
             </span>
-            {article.subtitle && <span className="block min-w-0 text-sm text-ink md:max-w-full md:truncate">{article.subtitle}</span>}
+            {article.subtitle && <span className="block min-w-0 text-meta text-ink md:max-w-full md:truncate">{article.subtitle}</span>}
           </span>
         </Link>
         <ExamPill count={article.examCount} />
       </div>
       {article.summary && <ExpandableSummary text={article.summary} />}
-      <p className="mt-2 text-xs text-muted">
+      <p className="mt-2 text-meta text-ink-muted">
         {article.sectionCount} 個知識點
         {showDraft && !article.reviewed && "・草稿"}
         {groupLabel && `・${groupLabel}`}
         {note && `・${note}`}
       </p>
-    </div>
+    </Card>
   );
 }

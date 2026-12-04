@@ -33,6 +33,7 @@ import {
   Spinner,
   Stat,
   Switch,
+  Textarea,
   TextField,
   type ButtonVariant,
   type OptionState,
@@ -673,13 +674,17 @@ function SwitchesSection() {
 
 function FormsSection() {
   return (
-    <Section id="forms" title="表單" note="原生 input／select，表單送出與 server action 都能用。輸入框一律 16px；label 必填(版面放不下用 hideLabel)">
+    <Section id="forms" title="表單" note="原生 input／textarea／select，表單送出與 server action 都能用。輸入框一律 16px；label 必填(版面放不下用 hideLabel)">
       <Card padding="sm">
         <div className="grid gap-5 sm:grid-cols-2">
           <TextField label="暱稱" placeholder="例如：小護士" hint="會顯示在回報紀錄" />
           <TextField label="題號" defaultValue="BM-1234" error="找不到這一題，請確認題號" />
           <TextField label="停用欄位" defaultValue="無法修改" disabled />
           <SearchField placeholder="搜尋題目、知識頁、表格" />
+          <Textarea label="說明" placeholder="輸入補充說明或修正依據" rows={3} />
+          <Textarea label="備註" placeholder="選填" hint="最多 500 字，會附在回報紀錄裡" rows={3} />
+          <Textarea label="修正理由" defaultValue="答案錯了" error="請再補充具體依據（至少 5 字）" rows={3} />
+          <Textarea label="已鎖定說明" defaultValue="送出後無法修改" disabled rows={3} />
           <Select
             label="科目"
             defaultValue="07"

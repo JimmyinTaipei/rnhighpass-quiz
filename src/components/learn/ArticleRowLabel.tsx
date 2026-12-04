@@ -15,16 +15,16 @@ export function ArticleRowLabel({ article, typeLabel, note, showDraft = false }:
     <span className="min-w-0 flex-1">
       {/* 桌面中英文可同行；手機英文另起一行 */}
       <span className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-semibold text-strong md:min-w-0 md:max-w-full md:truncate">{article.title}</span>
+        <span className="text-ui font-semibold text-ink-strong md:min-w-0 md:max-w-full md:truncate">{article.title}</span>
         <span className="flex min-w-0 max-w-full items-baseline gap-x-2">
           {tags.map((t) => (
-            <span key={t} className="shrink-0 rounded bg-sidebar px-1.5 text-xs text-muted">{t}</span>
+            <span key={t} className="shrink-0 rounded-chip bg-sidebar px-1.5 text-meta text-ink-muted">{t}</span>
           ))}
-          {article.subtitle && <span className="hidden min-w-0 truncate text-sm text-ink md:block">{article.subtitle}</span>}
+          {article.subtitle && <span className="hidden min-w-0 truncate text-meta text-ink md:block">{article.subtitle}</span>}
         </span>
       </span>
-      {article.subtitle && <span className="block truncate text-sm text-ink md:hidden">{article.subtitle}</span>}
-      {meta.length > 0 && <span className="block text-xs text-muted">{meta.join("・")}</span>}
+      {article.subtitle && <span className="block truncate text-meta text-ink md:hidden">{article.subtitle}</span>}
+      {meta.length > 0 && <span className="block text-meta text-ink-muted">{meta.join("・")}</span>}
     </span>
   );
 }

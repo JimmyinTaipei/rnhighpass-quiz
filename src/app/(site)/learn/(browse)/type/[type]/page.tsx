@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { isAdmin } from "@/lib/auth";
 import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { PageHeader } from "@/components/ui/page";
+import { Chip, SectionTitle } from "@/components/ui/primitives";
 import { articlesOfType, byExamCount, getDomain } from "@/lib/knowledge";
 import { groupByOrgan } from "@/lib/knowledge/grouping";
 import { BLOOD_GROUPS, BROWSE_TYPES, LAB_METHODS, type ArticleSummary } from "@/lib/knowledge/types";
@@ -19,11 +19,6 @@ export async function generateMetadata(props: PageProps<"/learn/type/[type]">): 
   const t = browseType(type);
   return { title: t ? `${t.label}|知識庫` : "知識庫" };
 }
-
-const chipClass = (active: boolean) =>
-  `rounded-full px-3 py-1 ${
-    active ? "bg-deep text-on-accent" : "border border-card-border bg-card text-ink hover:bg-surface-hover"
-  }`;
 
 /** 檢驗列:依題數排序,小標籤標出所屬系統(不依系統分組) */
 function LabRows({ articles, showDraft }: { articles: ArticleSummary[]; showDraft: boolean }) {
@@ -56,17 +51,15 @@ function LabByMethod({
 
   return (
     <>
-      <nav aria-label="檢查方式" className="mb-6 flex flex-wrap gap-2 text-sm">
+      <nav aria-label="檢查方式" className="mb-6 flex flex-wrap gap-2">
         {methods.map((m, i) => (
-          <Link
+          <Chip
             key={m.key}
+            selected={m.key === current.key}
             href={i === 0 ? "/learn/type/lab" : `/learn/type/lab?method=${m.key}`}
-            scroll={false}
-            aria-current={m.key === current.key ? "true" : undefined}
-            className={chipClass(m.key === current.key)}
           >
             {m.label}
-          </Link>
+          </Chip>
         ))}
       </nav>
       {current.key === "blood" ? (
@@ -75,9 +68,9 @@ function LabByMethod({
           if (sub.length === 0) return null;
           return (
             <section key={g.key} className="mb-6">
-              <h2 className="mb-2 px-1 text-base font-bold text-deep">
-                {g.label} <span className="text-sm font-normal text-muted">{sub.length}</span>
-              </h2>
+              <SectionTitle className="px-1">
+                {g.label} <span className="ml-1 text-meta font-normal tabular-nums">{sub.length}</span>
+              </SectionTitle>
               <LabRows articles={sub} showDraft={showDraft} />
             </section>
           );
@@ -104,15 +97,11 @@ export default async function LearnTypePage(props: PageProps<"/learn/type/[type]
 
   return (
     <div>
-      <nav aria-label="麵包屑" className="mb-1 flex items-center gap-1 text-sm text-muted">
-        <Link href="/learn" className="hover:text-deep">
-          知識庫
-        </Link>
-        <ChevronRight size={14} />
-        <span>速查</span>
-      </nav>
-      <h1 className="mb-1 text-display font-bold text-strong">{t.label}</h1>
-      {articles.length > 0 && <p className="mb-6 text-sm text-muted">{articles.length} 篇</p>}
+      <PageHeader
+        crumbs={[{ label: "知識庫", href: "/learn" }, { label: "速查" }]}
+        title={t.label}
+        meta={articles.length > 0 ? `${articles.length} 篇` : undefined}
+      />
 
       {articles.length === 0 ? (
         <ComingSoon description={t.description} />

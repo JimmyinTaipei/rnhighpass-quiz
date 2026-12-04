@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { isAdmin } from "@/lib/auth";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { PageHeader } from "@/components/ui/page";
 import { byExamCount } from "@/lib/knowledge";
 import { groupByOrgan } from "@/lib/knowledge/grouping";
 import { pedsArticles } from "@/lib/knowledge/nav";
@@ -24,23 +23,19 @@ export default async function LearnPedsPage() {
   const articles = pedsArticles();
   return (
     <div>
-      <nav aria-label="麵包屑" className="mb-1 flex items-center gap-1 text-sm text-muted">
-        <Link href="/learn" className="hover:text-deep">
-          知識庫
-        </Link>
-        <ChevronRight size={14} />
-        <span>{DOMAIN_KIND_LABELS.cross}</span>
-      </nav>
-      <h1 className="mb-1 text-display font-bold text-strong">{PEDS_NAV.label}</h1>
+      <PageHeader
+        crumbs={[{ label: "知識庫", href: "/learn" }, { label: DOMAIN_KIND_LABELS.cross }]}
+        title={PEDS_NAV.label}
+        meta={
+          articles.length > 0
+            ? `${articles.length} 篇・小兒專屬 ${articles.filter((a) => a.peds).length} 篇，其餘是含小兒段落的頁面`
+            : undefined
+        }
+      />
       {articles.length === 0 ? (
         <ComingSoon description={PEDS_NAV.description} />
       ) : (
-        <>
-          <p className="mb-6 text-sm text-muted">
-            {articles.length} 篇・小兒專屬 {articles.filter((a) => a.peds).length} 篇，其餘是含小兒段落的頁面
-          </p>
-          <OrganGroups groups={groupByOrgan(articles, byExamCount, sectionNote)} showDraft={showDraft} />
-        </>
+        <OrganGroups groups={groupByOrgan(articles, byExamCount, sectionNote)} showDraft={showDraft} />
       )}
     </div>
   );

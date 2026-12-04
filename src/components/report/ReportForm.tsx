@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { ExternalLink, Send } from "lucide-react";
-import { Button, Chip, FOCUS, Notice } from "@/components/ui/primitives";
+import { Button, Chip, FOCUS, Notice, Textarea } from "@/components/ui/primitives";
 import { submitReport } from "@/lib/actions";
 import {
   GOOGLE_FORM_URL,
@@ -115,21 +115,14 @@ export function ReportForm({
           ))}
         </div>
       </fieldset>
-      <label className="mb-1.5 block text-ui font-medium text-ink-strong" htmlFor="report-message">
-        說明
-      </label>
-      <textarea
+      <Textarea
         id="report-message"
+        label="說明"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         maxLength={REPORT_MESSAGE_MAX}
         rows={4}
         placeholder={questionId ? "例如：答案應該是 C，依據是…" : "例如：這段的劑量和最新指引不同，依據是…"}
-        className={cn(
-          "w-full min-w-0 rounded-btn border border-line-strong bg-card px-3 py-2 text-base leading-relaxed text-ink-strong placeholder:text-ink-muted",
-          FOCUS,
-          "focus-visible:outline-offset-0",
-        )}
       />
       <div className="mt-1 mb-3 text-right text-meta text-ink-muted tabular-nums">
         {length} / {REPORT_MESSAGE_MAX}

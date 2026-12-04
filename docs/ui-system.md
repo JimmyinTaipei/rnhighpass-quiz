@@ -79,7 +79,7 @@
 | `OptionRow` | primitives.tsx | 題目選項，外觀同後醫（2026-12-03）：白底細框；`selected` 品牌藍框＋實心字母；`correct`／`incorrect` 綠／紅框＋右邊「✓ 正解」「✕ 你的答案」；`missed`（沒選到的正解）綠框空心字母；`dimmed` 淡化。`multi` 複選、`locked` 作答後。`QuestionCard` 已改用它 |
 | `Chip` | primitives.tsx | 篩選膠囊。`href` 用網址篩選（server 頁面），`onToggle` 是按鈕 |
 | `Checkbox` `Switch` | primitives.tsx | 原生 `input`，表單送出、server action 都能用 |
-| `TextField` `SearchField` `Select` | primitives.tsx | `label` 必填（放不下用 `hideLabel`），錯誤用 `error`。`Select` 是使用者選定的原生白底選單（取代 `NativeSelect` 加外框 label 的寫法；只要一個欄位不要 label 時仍可用 `NativeSelect`） |
+| `TextField` `Textarea` `SearchField` `Select` | primitives.tsx | `label` 必填（放不下用 `hideLabel`），錯誤用 `error`。`Select` 是使用者選定的原生白底選單（取代 `NativeSelect` 加外框 label 的寫法；只要一個欄位不要 label 時仍可用 `NativeSelect`） |
 | `ProgressBar` `Stat` `Spinner` | primitives.tsx | 進度；大數字；按鈕內的等待 |
 | `EmptyState` | primitives.tsx | 空白、錯誤（`tone="error"`）、尚未開放。一定給下一步（`action`） |
 | `Notice` | primitives.tsx | 頁面內提示條：blue／warning／incorrect／correct |

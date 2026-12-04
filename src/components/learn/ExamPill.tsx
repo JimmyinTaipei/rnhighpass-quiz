@@ -4,7 +4,7 @@ import { questionCountText } from "@/lib/question-sets";
 export function ExamPill({ count }: { count?: number }) {
   if (!count) return null;
   return (
-    <span title={questionCountText("S6", count)} className="shrink-0 whitespace-nowrap rounded-full bg-deep px-2 py-0.5 text-xs font-medium tabular-nums text-on-accent">
+    <span title={questionCountText("S6", count)} className="shrink-0 whitespace-nowrap rounded-full bg-blue-deep px-2 py-0.5 text-meta font-medium tabular-nums text-on-deep">
       {count} 題
     </span>
   );
