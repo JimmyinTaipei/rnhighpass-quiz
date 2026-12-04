@@ -93,5 +93,100 @@
     "kb": "kb-leadership-theories-hersey-6a716ef5",
     "primary": "pdf",
     "questions": 5
+  },
+  "tbl_anaerobes_clostridium_comparison": {
+    "kb": "kb-anaerobes-overview-6627d8bf",
+    "primary": "kb",
+    "questions": 14
+  },
+  "tbl_bact_gene_transfer": {
+    "kb": "kb-microbial-pathogenesis-gene-transfer-81da3806",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_bact_gram_pos_vs_neg": {
+    "kb": "kb-microbial-pathogenesis-gram-stain-2820dca5",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_gp_cocci_rf_vs_psgn": {
+    "kb": "kb-streptococci-streptococcus-pyogenes-6148c024",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_gp_cocci_saureus_toxins": {
+    "kb": "kb-staphylococcus-aureus-virulence-a1db7aaa",
+    "primary": "kb",
+    "questions": 10
+  },
+  "tbl_imm_immunity_types": {
+    "kb": "kb-immunization-immunity-types-3f89671e",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_imm_mhc_class_comparison": {
+    "kb": "kb-t-lymphocytes-mhc-comparison-f5685f04",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_imm_th_subsets": {
+    "kb": "kb-t-lymphocytes-th-subsets-24a1277e",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_micro_neisseria_comparison": {
+    "kb": "kb-gram-negative-bacteria-neisseria-comparison",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_micro_pertussis_stages": {
+    "kb": "kb-gram-negative-bacteria-bordetella-pertussis-41e3700b",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_micro_special_bacteria_comparison": {
+    "kb": "kb-atypical-bacteria-overview-5a371308",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_micro_vibrio_comparison": {
+    "kb": "kb-gram-negative-bacteria-vibrio-comparison",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_myco_leprosy_classification": {
+    "kb": "kb-gram-positive-bacteria-mycobacterium-leprae-8a4daa45",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_mycology_opportunistic_fungi": {
+    "kb": "kb-fungi-opportunistic-comparison",
+    "primary": "kb",
+    "questions": 9
+  },
+  "tbl_parasite_arthropod_vectors": {
+    "kb": "kb-helminths-ectoparasites-arthropod-vectors-927f7636",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_pediatric_gastroenteritis_viruses": {
+    "kb": "kb-rna-viruses-gastroenteritis-comparison",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_virology_enveloped_vs_naked": {
+    "kb": "kb-microbial-pathogenesis-virus-structure-ef05b549",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_virology_oncogenic_viruses": {
+    "kb": "kb-neoplasia-biological-bf081d76",
+    "primary": "kb",
+    "questions": 21
+  },
+  "tbl_virology_prion_characteristics": {
+    "kb": "kb-prions-prion-bd384146",
+    "primary": "kb",
+    "questions": 11
   }
 }
