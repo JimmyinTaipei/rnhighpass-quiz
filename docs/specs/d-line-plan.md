@@ -107,7 +107,7 @@ pnpm dev -p 3200      # 3000、3100 留給別人
 
 1. 結束：考試日過後第一次進站問一次「考完了嗎？」→ 封存，或改成下一次考試日；不回答就維持原狀，不擋畫面
 2. 未登入：目標存 localStorage，看得到倒數與範圍，進度處顯示「登入後開始記錄進度」；登入時寫進資料庫（已有資料庫目標時以資料庫為準，不覆蓋）
-3. `deleteMyData`（`src/lib/actions.ts`）加刪 `user_plans`
+3. `deleteMyData`（`src/lib/actions.ts`）加刪 `user_plans`；順便補上原本漏掉的 `user_table_favorites`、`user_last_visit`（S1 P0 盤點發現；`user_last_visit` 若正式庫還沒建表，刪除失敗要忽略，不能讓整個刪除失敗）
 4. 隱私頁加「考試目標（日期、範圍）」
 5. `docs/test-walkthrough.md` 加國考模式的實測步驟
 6. 驗收：刪除個人資料後目標清空；把系統時間或測試資料設成考試日已過，能看到詢問、封存後回到一般瀏覽
