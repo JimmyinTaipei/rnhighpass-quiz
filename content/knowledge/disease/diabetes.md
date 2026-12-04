@@ -507,18 +507,18 @@ references:
 
 ### 分類總覽 {#drug-classes}
 
-:::table{#kb-diabetes-drug-classes-36e0f613 title="糖尿病｜分類總覽：類別／代表藥／主要作用／單用低血糖／體重"}
+:::table{#kb-diabetes-drug-classes-36e0f613 title="糖尿病｜分類總覽：類別／代表藥／主要作用與部分注意事項／單用低血糖／體重"}
 
-| 類別 | 代表藥 | 主要作用 | 單用低血糖 | 體重 |
-|---|---|---|---|---|
-| [[metformin\|雙胍類]] | Metformin | ↓肝臟產糖 | 少 | 中性/略降 |
+| 類別 | 代表藥 | 主要作用與部分注意事項 | 單用低血糖 | 體重 |
+| --- | --- | --- | --- | --- |
+| [[metformin\|雙胍類]] | Metformin | ↓肝臟產糖；常見腸胃不適 | 少 | 中性或略降 |
 | [[sulfonylureas\|磺醯脲類]] | Glyburide、Glipizide、Gliclazide、Glimepiride | ↑胰島素分泌（不論血糖高低） | **高** | ↑ |
 | [[meglitinides\|Meglitinide 類]] | Repaglinide、Nateglinide | 短效 ↑胰島素分泌 | 中 | ↑ |
 | [[tzd\|TZD 類]] | Pioglitazone | ↑胰島素敏感性 | 少 | ↑（水腫） |
 | [[alpha-glucosidase-inhibitors\|α-葡萄糖苷酶抑制劑]] | Acarbose、Miglitol | 延緩醣類吸收 | 少 | 中性 |
 | [[dpp4-inhibitors\|DPP-4 抑制劑]] | Sitagliptin、Linagliptin | ↑自身腸泌素 | 少 | 中性 |
-| [[sglt2-inhibitors\|SGLT2 抑制劑]] | Empagliflozin、Dapagliflozin | ↑尿糖排出 | 少 | ↓ |
-| [[glp1-receptor-agonists\|GLP-1 受體促效劑]] | Liraglutide、Semaglutide、Dulaglutide | ↑胰島素、↓升糖素、延緩胃排空 | 少 | **↓↓** |
+| [[sglt2-inhibitors\|SGLT2 抑制劑]] | Empagliflozin、Dapagliflozin | ↑尿糖排出；須留意泌尿生殖不適與感染 | 少 | ↓ |
+| [[glp1-receptor-agonists\|GLP-1 受體促效劑]] | Liraglutide、Semaglutide、Dulaglutide | ↑胰島素、↓升糖素、延緩胃排空；常見噁心等腸胃道反應 | 少 | **↓↓** |
 | [[insulin\|胰島素]] | RI、NPH、Glargine 等 | 直接補充 | **高** | ↑ |
 
 :::

@@ -63,8 +63,8 @@ references:
 | 訊號 | 藥物 | 說明 |
 |---|---|---|
 | COX-1 → **TXA₂**（促凝集、血管收縮） | **Aspirin** | 將 COX-1 **乙醯化、不可逆**；血小板沒有細胞核，無法再製造酵素 → 效果持續到血小板壽命結束（**7–10 天**） |
-| ADP → **P2Y12 受體** | Clopidogrel、prasugrel、ticlopidine（不可逆）；**ticagrelor**、cangrelor（可逆） | 阻斷 ADP 誘導的活化 |
-| 磷酸雙酯酶(PDE)分解 cAMP | **Dipyridamole**、**cilostazol**(PDE3) | 血小板內 cAMP↑ → 抑制凝集，並擴張血管 |
+| ADP → **P2Y12 受體** | Clopidogrel、prasugrel、ticlopidine（不可逆）；**ticagrelor**、cangrelor（可逆） | 阻斷 ADP 誘導的活化；clopidogrel 是前驅藥，需經 **CYP2C19** 活化 |
+| 磷酸雙酯酶(PDE)分解 cAMP | **Dipyridamole**、**cilostazol**(PDE3) | 血小板內 cAMP↑ → 抑制凝集，並擴張血管；cilostazol 也用於間歇性跛行 |
 | **GP IIb/IIIa 受體**（纖維蛋白原把血小板連起來） | Abciximab、eptifibatide、tirofiban | 阻斷**凝集的最後共同路徑**，最強、只能靜脈 |
 
 :::

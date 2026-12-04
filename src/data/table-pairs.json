@@ -99,6 +99,21 @@
     "primary": "kb",
     "questions": 14
   },
+  "tbl_analgesia_opioid_toxicity_vs_withdrawal": {
+    "kb": "kb-opioids-toxicity-withdrawal-comparison",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_analgesia_spinal_vs_epidural": {
+    "kb": "kb-anesthetics-neuraxial-eb62b292",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_autacoids_antihistamines_generation": {
+    "kb": "kb-antihistamines-autacoids-generations-15fc6350",
+    "primary": "kb",
+    "questions": 8
+  },
   "tbl_bact_gene_transfer": {
     "kb": "kb-microbial-pathogenesis-gene-transfer-81da3806",
     "primary": "kb",
@@ -108,6 +123,56 @@
     "kb": "kb-microbial-pathogenesis-gram-stain-2820dca5",
     "primary": "kb",
     "questions": 3
+  },
+  "tbl_blood_antiplatelet_agents": {
+    "kb": "kb-antiplatelets-mechanism-25c3c49a",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_blood_iron_administration": {
+    "kb": "kb-hematinics-iron-81961a7b",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_cv_dopamine_dosage": {
+    "kb": "kb-inotropes-dopamine-f1377837",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_cv_raas_inhibitors": {
+    "kb": "kb-hypertension-drug-classes-5b52ebc6",
+    "primary": "kb",
+    "questions": 16
+  },
+  "tbl_dopamine_dose_effects": {
+    "kb": "kb-adrenergic-agonists-pressors-701425ce",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_endo_antithyroid_drugs": {
+    "kb": "kb-thyroid-drugs-summary-892e4b1d",
+    "primary": "kb",
+    "questions": 9
+  },
+  "tbl_endo_oral_hypoglycemic_agents": {
+    "kb": "kb-diabetes-drug-classes-36e0f613",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_endo_osteoporosis_drugs": {
+    "kb": "kb-bone-calcium-drugs-summary-74cf2168",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_GI_antiemetic_agents": {
+    "kb": "kb-gi-drugs-antiemetics-777cc2ce",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_GI_antiulcer_agents": {
+    "kb": "kb-gi-drugs-peptic-ulcer-comparison",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_gp_cocci_rf_vs_psgn": {
     "kb": "kb-streptococci-streptococcus-pyogenes-6148c024",
@@ -363,6 +428,36 @@
     "kb": "kb-rna-viruses-gastroenteritis-comparison",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_pharm_chemo_extravasation": {
+    "kb": "kb-antineoplastics-extravasation-management-9ad40285",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_pharm_chemo_toxicity_antidotes": {
+    "kb": "kb-antineoplastics-classes-0c6764de",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_pharm_immunosuppressants_mechanism": {
+    "kb": "kb-immunosuppressants-classes-3c3554ca",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_pharm_metabolism_phases": {
+    "kb": "kb-pharmacokinetics-pharmacodynamics-phase-comparison",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_pharm_receptor_types": {
+    "kb": "kb-pharmacokinetics-pharmacodynamics-receptors-70736d3c",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_pharmacology_aldosterone_antagonists": {
+    "kb": "kb-potassium-sparing-diuretics-agents-1dd4d71d",
+    "primary": "kb",
+    "questions": 3
   },
   "tbl_postpartum_hemorrhage_diff": {
     "kb": "kb-postpartum-complications-early-late-hemorrhage",

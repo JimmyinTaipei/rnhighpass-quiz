@@ -181,6 +181,18 @@ WHO 最早把 codeine 列為第二階的「弱效」鴉片類，現在認為這�
 
 ::questions{ids="113-1_BM_034"}
 
+:::table{#kb-opioids-toxicity-withdrawal-comparison title="鴉片類止痛藥｜急性中毒與戒斷：項目／急性中毒／戒斷"}
+
+| 項目 | 急性中毒 | 戒斷 |
+| --- | --- | --- |
+| 瞳孔 | **針尖樣縮小** | **放大** |
+| 呼吸與精神 | **呼吸慢淺**、嗜睡或昏迷 | 焦慮、失眠、打呵欠、流鼻水 |
+| 體溫與皮膚 | 可見低體溫 | 可見冒汗、畏寒、雞皮疙瘩或發燒 |
+| 腸胃 | 腸蠕動下降、便秘 | **腹瀉**、腹絞痛、噁心嘔吐 |
+| 處置方向 | 支持呼吸與通氣，**naloxone** 拮抗藥物 | 臨床依評估用 methadone 或 buprenorphine 等治療依賴與戒斷 |
+
+:::
+
 ### 名詞區別 {#dependence-terms}
 
 :::table{#kb-opioids-dependence-terms-abc8e1cc title="鴉片類止痛藥｜名詞區別：名詞／意義"}

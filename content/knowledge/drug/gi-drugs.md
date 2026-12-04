@@ -107,6 +107,17 @@ references:
 
 ::questions{ids="115-2_BM_035"}
 
+:::table{#kb-gi-drugs-peptic-ulcer-comparison title="消化系統用藥｜消化性潰瘍用藥：類別／代表藥／機轉／重點"}
+
+| 類別 | 代表藥 | 機轉 | 重點 |
+| --- | --- | --- | --- |
+| **H2 受體拮抗劑** | Cimetidine、famotidine | 阻斷胃壁細胞 H2 受體，降低胃酸分泌 | Cimetidine 的交互作用較多，可有抗雄性素作用 |
+| **質子幫浦抑制劑**(proton pump inhibitor, PPI) | Omeprazole、pantoprazole | 不可逆抑制 **H⁺／K⁺-ATPase** | 通常飯前服用；omeprazole 可能影響 clopidogrel 活化 |
+| 前列腺素類似物 | **Misoprostol** | 減少胃酸、增加胃黏液與碳酸氫鹽 | 預防非類固醇抗發炎藥(NSAID)相關潰瘍；用於此目的時孕婦禁用 |
+| 黏膜保護劑 | **Sucralfate** | 在**酸性環境**形成保護層 | 空腹用，可與其他藥物發生吸收交互作用 |
+
+:::
+
 ### 制酸劑 {#antacids}
 
 :::table{#kb-gi-drugs-antacids-b48114db title="消化系統用藥｜制酸劑：制酸劑／副作用與注意事項"}
@@ -140,10 +151,10 @@ references:
 | 類別 | 藥物 | 用途與重點 |
 |---|---|---|
 | **5-HT3 拮抗劑** | **ondansetron**、granisetron、**palonosetron** | **化療與術後嘔吐**的強力止吐劑；palonosetron 作用時間長、心臟影響較小；副作用頭痛、便秘、QT 延長 |
-| **D2 拮抗劑** | **metoclopramide**、**prochlorperazine**、domperidone | 抑制延腦化學受器激發區；metoclopramide 會進入中樞 → **錐體外徑症狀**，domperidone 較少進入中樞 |
+| **D2 拮抗劑** | **metoclopramide**、**prochlorperazine**、domperidone | 抑制延腦化學受器激發區；metoclopramide 會進入中樞 → **錐體外徑症狀**，domperidone 較少進入中樞；metoclopramide 也促進腸胃蠕動 |
 | NK1 拮抗劑 | **aprepitant** | 化療**延遲性**嘔吐，常合併 5-HT3 拮抗劑與 dexamethasone |
 | 類固醇 | **dexamethasone** | 增強其他止吐藥（常與 metoclopramide 或 5-HT3 拮抗劑合用） |
-| 抗組織胺、抗膽鹼 | meclizine、dimenhydrinate、**scopolamine** | **動暈症** |
+| 抗組織胺、抗膽鹼 | meclizine、dimenhydrinate、**scopolamine** | **動暈症**，主要阻斷前庭相關訊號 |
 
 :::
 

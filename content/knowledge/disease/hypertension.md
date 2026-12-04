@@ -489,8 +489,8 @@ references:
 
 | 類別 | 代表藥 | 主要作用 | 重要副作用 |
 |---|---|---|---|
-| [[ace-inhibitors\|ACE 抑制劑]] | Captopril、Enalapril、Lisinopril、Ramipril | ↓ Angiotensin II、↓ 醛固酮 | **乾咳**、血管性水腫、**高血鉀**、懷孕禁忌 |
-| [[arb\|ARB]] | Losartan、Valsartan、Irbesartan、Telmisartan | 阻斷 AT₁ 受體 | 高血鉀、懷孕禁忌（不咳） |
+| [[ace-inhibitors\|ACE 抑制劑]] | Captopril、Enalapril、Lisinopril、Ramipril | ↓ Angiotensin II、↓ 醛固酮；減少緩激肽分解 | **乾咳**、血管性水腫、**高血鉀**、懷孕禁忌 |
+| [[arb\|ARB]] | Losartan、Valsartan、Irbesartan、Telmisartan | 阻斷 AT₁ 受體；不抑制緩激肽分解 | 高血鉀、懷孕禁忌（不咳） |
 | [[calcium-channel-blockers\|鈣離子阻斷劑]] | Amlodipine、Nifedipine;Diltiazem、Verapamil | 血管平滑肌放鬆；非 DHP 類減慢心跳 | 下肢水腫、頭痛潮紅、牙齦增生；非 DHP：心搏過緩、便秘 |
 | [[thiazide-diuretics\|Thiazide 類利尿劑]] | Hydrochlorothiazide、Indapamide、Chlorthalidone | 排鈉利尿 → 血管阻力下降 | **低血鉀**、低血鈉、高血糖、高尿酸 |
 | [[beta-blockers\|β 阻斷劑]] | Metoprolol、Bisoprolol、Atenolol、Carvedilol、Labetalol | ↓心跳、↓心收縮力、↓腎素 | 心搏過緩、疲倦、支氣管收縮、遮蔽低血糖 |
