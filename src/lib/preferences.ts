@@ -41,6 +41,10 @@ function writeScopeCookie(scope: SittingFilter | null) {
   }
 }
 
+export function syncScopeCookie(scope: SittingFilter | null) {
+  writeScopeCookie(scope);
+}
+
 function read(): Preferences {
   if (cache) return cache;
   try {
@@ -56,6 +60,10 @@ function read(): Preferences {
     cache = DEFAULT_PREFERENCES;
   }
   return cache;
+}
+
+export function readPreferences(): Preferences {
+  return read();
 }
 
 export function setPreference<K extends keyof Preferences>(key: K, value: Preferences[K]) {

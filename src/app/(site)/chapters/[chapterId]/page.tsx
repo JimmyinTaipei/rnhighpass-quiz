@@ -144,7 +144,13 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           {chapter.chapter_no}
         </Link>
       </p>
-      <ChapterActionsProvider chapterId={chapter.id} hasMain={questions.length > 0} crossCount={crossQuestions.length}>
+      <ChapterActionsProvider
+        chapterId={chapter.id}
+        hasMain={questions.length > 0}
+        crossCount={crossQuestions.length}
+        from={sittingFilter.from}
+        to={sittingFilter.to}
+      >
         {/* 測驗在標題同一行右側(2026-12-04：刷題、測驗一律在右上角) */}
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
