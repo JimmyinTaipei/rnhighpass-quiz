@@ -244,8 +244,23 @@
     "primary": "kb",
     "questions": 10
   },
+  "tbl_cv_angina_vs_ami": {
+    "kb": "kb-coronary-artery-disease-angina-vs-mi-ec6c1fbc",
+    "primary": "kb",
+    "questions": 9
+  },
   "tbl_cv_dopamine_dosage": {
     "kb": "kb-inotropes-dopamine-f1377837",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_cv_left_vs_right_hf": {
+    "kb": "kb-heart-failure-left-vs-right-14b52cbb",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_cv_pad_vs_pvd": {
+    "kb": "kb-peripheral-vascular-disease-arterial-vs-venous-7fff05ed",
     "primary": "kb",
     "questions": 5
   },
@@ -254,20 +269,45 @@
     "primary": "kb",
     "questions": 16
   },
+  "tbl_cv_valve_replacement": {
+    "kb": "kb-valvular-heart-disease-valve-types-15ad2d23",
+    "primary": "kb",
+    "questions": 5
+  },
   "tbl_dopamine_dose_effects": {
     "kb": "kb-adrenergic-agonists-pressors-701425ce",
     "primary": "kb",
     "questions": 3
+  },
+  "tbl_electrolyte_calcium_disorders": {
+    "kb": "kb-calcium-phosphate-calcium-disorders-comparison",
+    "primary": "kb",
+    "questions": 7
   },
   "tbl_elimination_catheterization_gender": {
     "kb": "kb-urinary-elimination-catheter-numbers-a7e08007",
     "primary": "kb",
     "questions": 6
   },
+  "tbl_emer_cpr_age_comparison": {
+    "kb": "kb-cpr-pediatric-0effdb80",
+    "primary": "kb",
+    "questions": 8
+  },
   "tbl_endo_antithyroid_drugs": {
     "kb": "kb-thyroid-drugs-summary-892e4b1d",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_endo_cushing_vs_addison": {
+    "kb": "kb-adrenal-insufficiency-cushing-addison-comparison",
+    "primary": "kb",
+    "questions": 17
+  },
+  "tbl_endo_di_vs_siadh": {
+    "kb": "kb-diabetes-insipidus-siadh-comparison-ef7c5727",
+    "primary": "kb",
+    "questions": 21
   },
   "tbl_endo_oral_hypoglycemic_agents": {
     "kb": "kb-diabetes-drug-classes-36e0f613",
@@ -309,6 +349,11 @@
     "primary": "kb",
     "questions": 8
   },
+  "tbl_GI_AbdominalSigns": {
+    "kb": "kb-lower-gi-disorders-appendicitis-3081721a",
+    "primary": "kb",
+    "questions": 13
+  },
   "tbl_GI_antiemetic_agents": {
     "kb": "kb-gi-drugs-antiemetics-777cc2ce",
     "primary": "kb",
@@ -316,6 +361,21 @@
   },
   "tbl_GI_antiulcer_agents": {
     "kb": "kb-gi-drugs-peptic-ulcer-comparison",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_GI_JaundiceComparison": {
+    "kb": "kb-biliary-pancreatic-obstructive-jaundice-405d153c",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_GI_OstomyComparison": {
+    "kb": "kb-colorectal-cancer-ostomy-types-c1d4d136",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_GI_PepticUlcerComparison": {
+    "kb": "kb-upper-gi-disorders-peptic-ulcer-19e38c3a",
     "primary": "kb",
     "questions": 8
   },
@@ -358,6 +418,16 @@
     "kb": "kb-t-lymphocytes-th-subsets-24a1277e",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_immune_sle_vs_ra": {
+    "kb": "kb-sle-sle-ra-comparison",
+    "primary": "kb",
+    "questions": 12
+  },
+  "tbl_inf_dengue_summary": {
+    "kb": "kb-vector-borne-zoonotic-dengue-exam-comparison",
+    "primary": "kb",
+    "questions": 11
   },
   "tbl_labor_fetal_head_diameters": {
     "kb": "kb-labor-process-fetal-position-terms-fa2fd1bd",
@@ -414,6 +484,16 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_MS_normal_aging_changes": {
+    "kb": "kb-older-adult-chronic-disease-aging-ef2e1645",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_ms_ortho_physical_exam": {
+    "kb": "kb-osteoarthritis-physical-exam-5e26fcb3",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_myco_leprosy_classification": {
     "kb": "kb-gram-positive-bacteria-mycobacterium-leprae-8a4daa45",
     "primary": "kb",
@@ -423,6 +503,11 @@
     "kb": "kb-fungi-opportunistic-comparison",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_neuro_bladder_types": {
+    "kb": "kb-spinal-cord-injury-bladder-bowel-3dbbf1e3",
+    "primary": "kb",
+    "questions": 7
   },
   "tbl_nur_rec_order_types": {
     "kb": "kb-documentation-orders-order-types-778dcf01",
@@ -503,6 +588,11 @@
     "kb": "kb-occupational-health-nursing-disease-8019f2e3",
     "primary": "kb",
     "questions": 5
+  },
+  "tbl_onco_emergencies": {
+    "kb": "kb-cancer-treatment-toxicities-oncologic-emergencies-b656af66",
+    "primary": "kb",
+    "questions": 12
   },
   "tbl_OP_gestational_weight_gain": {
     "kb": "kb-prenatal-care-weight-gain-29557f4b",
@@ -813,6 +903,46 @@
     "kb": "kb-group-family-therapy-curative-factors-24b9836c",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_renal_hd_vs_pd": {
+    "kb": "kb-dialysis-crrt-comparison-1ded19fd",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_repro_breast_cancer_hormone_therapy": {
+    "kb": "kb-antineoplastics-hormonal-64d9564e",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_repro_breast_cancer_postop_rehab": {
+    "kb": "kb-breast-cancer-arm-exercise-1e015ce8",
+    "primary": "kb",
+    "questions": 3
+  },
+  "tbl_resp_oxygen_devices": {
+    "kb": "kb-oxygen-therapy-devices-aa8c3701",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_resp_physical_exam": {
+    "kb": "kb-respiratory-assessment-chest-findings-comparison",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_skin_burn_depth_classification": {
+    "kb": "kb-burns-depth-34df62fb",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_skin_burn_phases_pathophysiology": {
+    "kb": "kb-burns-systemic-5ff2bea1",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_skin_malignant_tumors_comparison": {
+    "kb": "kb-skin-diseases-skin-cancer-7d389b26",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_sleep_stages_comparison": {
     "kb": "kb-sleep-rest-sleep-stages-25ec66a7",
