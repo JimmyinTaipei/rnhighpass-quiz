@@ -3,6 +3,7 @@ import { AlertCircle, ChevronRight } from "lucide-react";
 import { getAllChapters, getSubjects } from "@/lib/data";
 import { requireUser } from "@/lib/auth";
 import { loadNotebookIndex } from "@/lib/notebook-data";
+import { parseSittingFilter } from "@/lib/sitting-filter";
 import { PracticeSetup } from "@/components/quiz/PracticeSetup";
 
 /**
@@ -17,6 +18,7 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
   const mistakes = notebook.totals.mistakes;
   const wanted = typeof searchParams.subject === "string" ? searchParams.subject : undefined;
   const initialSubject = wanted && subjects.some((s) => s.id === wanted) ? wanted : undefined;
+  const initialFilter = parseSittingFilter(searchParams);
 
   const cardClass =
     "group flex items-center gap-4 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70";
@@ -42,7 +44,7 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
         </Link>
       </div>
 
-      <PracticeSetup subjects={subjects} chapters={chapters} initialSubject={initialSubject} />
+      <PracticeSetup subjects={subjects} chapters={chapters} initialSubject={initialSubject} initialFilter={initialFilter} />
     </main>
   );
 }

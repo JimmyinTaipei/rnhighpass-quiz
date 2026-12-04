@@ -4,8 +4,10 @@ import { Library, Stethoscope } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
-import { isFiltering, matchesSitting, parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
-import { rangeCountText } from "@/lib/question-sets";
+import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
+import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
+import { getGlobalScope } from "@/lib/global-scope-server";
+import { questionCountText, scopeCountText } from "@/lib/question-sets";
 import {
   getCurrentUser,
   getDiseaseTagsForQuestions,
@@ -36,10 +38,11 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   questions.sort((a, b) => a.id.localeCompare(b.id));
 
   const questionIds = questions.map((q) => q.id);
-  const [user, devMode, tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] =
+  const [user, devMode, globalScope, tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] =
     await Promise.all([
       getCurrentUser(),
       getDevMode(),
+      getGlobalScope(),
       getTablesForQuestions(questionIds),
       // 沒有「當前章節」可扣，所以這裡列出該題所有相關章節
       getOtherChaptersForQuestions(questionIds, null),
@@ -52,10 +55,15 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   const kbOther = kbArticles.filter((a) => a.category !== "disease");
 
   const reveal = searchParams.reveal === "1";
-  const sittingFilter = parseSittingFilter(searchParams);
+  const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
+  const tagSittings = sittingsOf(questions);
+  const isNarrowed = isScopeNarrowerThan(sittingFilter, tagSittings);
   const shown = isFiltering(sittingFilter)
     ? questions.filter((q) => matchesSitting(q, sittingFilter))
     : questions;
+  const countLabel = isNarrowed
+    ? scopeCountText(shown.length, questions.length)
+    : questionCountText("S5", questions.length);
 
   return (
     <div className="min-w-0">
@@ -93,7 +101,15 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         {/* 疾病頁只有題目瀏覽：只剩「直接顯示答案」開關 */}
         <ViewControls view="quiz" reveal={reveal} modes={["quiz"]} />
       </div>
-      <SittingFilterBar sittings={sittingsOf(questions)} shown={shown.length} label={rangeCountText("S5", shown.length, questions.length)} />
+      <SittingFilterBar
+        sittings={tagSittings}
+        shown={shown.length}
+        label={countLabel}
+        effectiveFrom={sittingFilter.from}
+        effectiveTo={sittingFilter.to}
+        hasGlobalScope={globalScope !== null}
+        isNarrowed={isNarrowed}
+      />
 
       {shown.map((q) => (
         <QuestionCard

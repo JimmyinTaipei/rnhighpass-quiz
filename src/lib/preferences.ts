@@ -1,6 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { GLOBAL_SCOPE_COOKIE, normalizeScope, serializeScopeCookie } from "@/lib/global-scope";
+import type { SittingFilter } from "@/lib/sitting-filter";
 
 // 使用者偏好設定。目前存在這台裝置(localStorage)，之後做設定頁時直接沿用：
 // 新增一項 = 在 Preferences 加欄位、在 DEFAULTS 給預設值。
@@ -13,24 +15,43 @@ export interface Preferences {
   timer: boolean;
   /** 作答前打亂選項順序 */
   shuffleOptions: boolean;
+  /** 全域題目範圍（固定起訖梯次）；null＝全部 */
+  scope: SittingFilter | null;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
   feedback: "immediate",
   timer: false,
   shuffleOptions: true,
+  scope: null,
 };
 
 const KEY = "prefs:v1";
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const listeners = new Set<() => void>();
 let cache: Preferences | null = null;
+
+function writeScopeCookie(scope: SittingFilter | null) {
+  if (typeof document === "undefined") return;
+  const val = serializeScopeCookie(scope);
+  if (val) {
+    document.cookie = `${GLOBAL_SCOPE_COOKIE}=${encodeURIComponent(val)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+  } else {
+    document.cookie = `${GLOBAL_SCOPE_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  }
+}
 
 function read(): Preferences {
   if (cache) return cache;
   try {
     const raw = localStorage.getItem(KEY);
     // 合併預設值：舊版存的資料少了新欄位時，新欄位用預設
-    cache = { ...DEFAULT_PREFERENCES, ...(raw ? (JSON.parse(raw) as Partial<Preferences>) : {}) };
+    const parsed = raw ? (JSON.parse(raw) as Partial<Preferences>) : {};
+    cache = {
+      ...DEFAULT_PREFERENCES,
+      ...parsed,
+      scope: normalizeScope(parsed.scope),
+    };
   } catch {
     cache = DEFAULT_PREFERENCES;
   }
@@ -38,12 +59,14 @@ function read(): Preferences {
 }
 
 export function setPreference<K extends keyof Preferences>(key: K, value: Preferences[K]) {
-  cache = { ...read(), [key]: value };
+  const nextVal = key === "scope" ? (normalizeScope(value) as Preferences[K]) : value;
+  cache = { ...read(), [key]: nextVal };
   try {
     localStorage.setItem(KEY, JSON.stringify(cache));
   } catch {
     // 存不了就只在這次瀏覽有效
   }
+  if (key === "scope") writeScopeCookie(cache.scope);
   listeners.forEach((l) => l());
 }
 

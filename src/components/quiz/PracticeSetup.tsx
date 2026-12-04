@@ -6,11 +6,12 @@ import { Play } from "lucide-react";
 import type { Chapter, Subject } from "@/lib/types";
 import { setPreference, usePreferences } from "@/lib/preferences";
 import { listAnswerStatus } from "@/lib/actions";
-import { sittingLabel } from "@/lib/sitting-filter";
+import { isFiltering, sittingLabel, type SittingFilter } from "@/lib/sitting-filter";
+import { scopeCountText } from "@/lib/question-sets";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { useIsClient } from "@/lib/use-is-client";
 import { SittingRangeSelect } from "@/components/reading/SittingControls";
-import { Button, Card, Checkbox, Chip, Disclosure, Notice, TextField } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, Chip, Disclosure, LinkButton, Notice, TextField } from "@/components/ui/primitives";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/controls";
 
@@ -72,6 +73,8 @@ interface Props {
   chapters: Chapter[];
   /** 網址 ?subject= 或舊網址 /quiz/[subjectId] 轉過來的科目 */
   initialSubject?: string;
+  /** 網址 ?from=&to= 指定的範圍（優先於全域範圍） */
+  initialFilter?: SittingFilter;
 }
 
 /** 上次的條件存在 localStorage，伺服器端讀不到：等到瀏覽器端才畫，初始值直接用記住的條件 */
@@ -90,19 +93,19 @@ export function PracticeSetup(props: Props) {
   return <PracticeSetupForm {...props} />;
 }
 
-function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
+function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }: Props) {
   const router = useRouter();
   const prefs = usePreferences();
   const [index, setIndex] = useState<QuizIndex | null>(null);
   const [indexError, setIndexError] = useState(false);
-  // 第一次進來：沿用上次的條件(網址指定的科目優先)
+  // 第一次進來：沿用上次的條件(網址指定的科目優先)；梯次範圍則依「網址 > 全域範圍 > 全部」
   const [saved] = useState(readSaved);
   const [subject, setSubject] = useState(
     initialSubject ?? (saved.subject && subjects.some((x) => x.id === saved.subject) ? saved.subject : (subjects[0]?.id ?? "")),
   );
   const [picked, setPicked] = useState<Record<string, number[]>>(saved.chapters ?? {});
-  const [from, setFrom] = useState(saved.from ?? "");
-  const [to, setTo] = useState(saved.to ?? "");
+  // null = 跟隨預設優先順序（網址 from/to > 全域範圍 > 全部）；使用者在頁面上改動時才覆蓋
+  const [localRange, setLocalRange] = useState<{ from: string; to: string } | null>(null);
   const [count, setCount] = useState<Count>(saved.count ?? DEFAULTS.count);
   const [customCount, setCustomCount] = useState<number>(saved.customCount ?? 30);
   const [order, setOrder] = useState<Order>(saved.order ?? DEFAULTS.order);
@@ -125,15 +128,17 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
     setPoolState(p);
   };
 
-  // 條件一改就記下來
+  // 條件一改就記下來（梯次範圍走全域範圍，不寫死在 practice:last:v1 以免蓋過新設定的全域範圍）
   useEffect(() => {
-    writeSaved({ subject, chapters: picked, from, to, count, customCount, order, pool });
-  }, [subject, picked, from, to, count, customCount, order, pool]);
+    writeSaved({ subject, chapters: picked, count, customCount, order, pool });
+  }, [subject, picked, count, customCount, order, pool]);
 
-  // 網址跟著科目走(重新整理、分享連結都停在同一科)，不重新載入頁面
+  // 網址跟著科目走(重新整理、分享連結都停在同一科)，保留網址上的 from/to，不重新載入頁面
   useEffect(() => {
-    const url = `${window.location.pathname}?subject=${encodeURIComponent(subject)}`;
-    if (window.location.pathname + window.location.search !== url) window.history.replaceState(null, "", url);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("subject") === subject) return;
+    params.set("subject", subject);
+    window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
   }, [subject]);
 
   // 選了「沒做過／曾答錯」才抓作答紀錄
@@ -150,37 +155,58 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
   }, [pool, status]);
 
   const sittings = index?.sittings ?? [];
-  // 記住的梯次在題庫裡不存在時(例如換了範圍)退回頭尾
-  const fromKey = sittings.includes(from) ? from : (sittings[0] ?? "");
-  const toKey = sittings.includes(to) ? to : (sittings[sittings.length - 1] ?? "");
+  const firstSitting = sittings[0] ?? "";
+  const lastSitting = sittings[sittings.length - 1] ?? "";
+  const urlFilter = initialFilter && isFiltering(initialFilter) ? initialFilter : null;
+  const globalScope = prefs.scope && isFiltering(prefs.scope) ? prefs.scope : null;
+  const activeFilter: SittingFilter = localRange ?? urlFilter ?? globalScope ?? { from: null, to: null };
+
+  // 對齊實際存在的梯次（起點對到之後最近、終點對到之前最近）
+  const fromKey = activeFilter.from
+    ? (sittings.find((s) => s >= activeFilter.from!) ?? lastSitting)
+    : firstSitting;
+  const toKey = activeFilter.to
+    ? ([...sittings].reverse().find((s) => s <= activeFilter.to!) ?? firstSitting)
+    : lastSitting;
   const fromIdx = sittings.indexOf(fromKey);
   const toIdx = sittings.indexOf(toKey);
+  const isNarrowed = sittings.length > 0 && (fromIdx > 0 || toIdx < sittings.length - 1);
 
   const subjectChapters = useMemo(() => chapters.filter((c) => c.subject_id === subject), [chapters, subject]);
   const chosen = (picked[subject] ?? []).filter((id) => subjectChapters.some((c) => c.id === id));
   const poolReady = pool === "all" || status !== null;
 
-  /** 梯次與題目來源都符合的題目(不管章節) */
+  /** 梯次與題目來源都符合的題目（以及不限梯次的歷年題數） */
   const inRange = useMemo(() => {
     if (!index) return null;
     const keep = (id: string) =>
       pool === "all" || !status ? true : pool === "new" ? !status.answered.has(id) : status.wrong.has(id);
     const bySubject = new Map<string, number>();
     const byChapter = new Map<number, number>();
+    const allBySubject = new Map<string, number>();
+    const allByChapter = new Map<number, number>();
     const rows: Record<string, [string, number, number][]> = {};
     for (const [sid, list] of Object.entries(index.subjects)) {
-      const kept = list.filter(([id, , s]) => s >= fromIdx && s <= toIdx && keep(id));
+      const poolKept = list.filter(([id]) => keep(id));
+      allBySubject.set(sid, poolKept.length);
+      for (const [, ch] of poolKept) allByChapter.set(ch, (allByChapter.get(ch) ?? 0) + 1);
+      const kept = poolKept.filter(([, , s]) => s >= fromIdx && s <= toIdx);
       rows[sid] = kept;
       bySubject.set(sid, kept.length);
       for (const [, ch] of kept) byChapter.set(ch, (byChapter.get(ch) ?? 0) + 1);
     }
-    return { bySubject, byChapter, rows };
+    return { bySubject, byChapter, allBySubject, allByChapter, rows };
   }, [index, fromIdx, toIdx, pool, status]);
 
   const total = inRange
     ? chosen.length === 0
       ? (inRange.bySubject.get(subject) ?? 0)
       : chosen.reduce((sum, id) => sum + (inRange.byChapter.get(id) ?? 0), 0)
+    : null;
+  const allTimeTotal = inRange
+    ? chosen.length === 0
+      ? (inRange.allBySubject.get(subject) ?? 0)
+      : chosen.reduce((sum, id) => sum + (inRange.allByChapter.get(id) ?? 0), 0)
     : null;
   const limit = count === "all" ? null : count === "custom" ? customCount : Number(count);
   const willPick = total == null || !poolReady ? 0 : limit == null ? total : Math.min(limit, total);
@@ -191,10 +217,18 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
       return { ...prev, [subject]: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] };
     });
 
+  const showAll = () => {
+    if (firstSitting && lastSitting) setLocalRange({ from: firstSitting, to: lastSitting });
+  };
+
+  const applyGlobalScope = () => {
+    if (!globalScope) return;
+    setLocalRange({ from: globalScope.from ?? firstSitting, to: globalScope.to ?? lastSitting });
+  };
+
   const reset = () => {
     setPicked((prev) => ({ ...prev, [subject]: [] }));
-    setFrom(sittings[0] ?? "");
-    setTo(sittings[sittings.length - 1] ?? "");
+    setLocalRange(null);
     setCount(DEFAULTS.count);
     setOrder(DEFAULTS.order);
     setPool(DEFAULTS.pool);
@@ -358,16 +392,37 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
                   ))}
                 </div>
               </Disclosure>
-              <Disclosure title="考試範圍" meta={rangeSummary}>
-                <SittingRangeSelect
-                  sittings={sittings}
-                  from={fromKey}
-                  to={toKey}
-                  onChange={(f, t) => {
-                    setFrom(f);
-                    setTo(t);
-                  }}
-                />
+              <Disclosure title="考試範圍" meta={rangeSummary} defaultOpen={isNarrowed}>
+                <div className="space-y-2">
+                  <SittingRangeSelect
+                    sittings={sittings}
+                    from={fromKey}
+                    to={toKey}
+                    onChange={(f, t) => setLocalRange({ from: f, to: t })}
+                  />
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {isNarrowed && poolReady && total != null && allTimeTotal != null && (
+                      <span className="text-meta text-ink-muted tabular-nums">
+                        {scopeCountText(total, allTimeTotal)}
+                      </span>
+                    )}
+                    {(isNarrowed || globalScope) && (
+                      <LinkButton href="/me#scope" variant="plain">
+                        改範圍
+                      </LinkButton>
+                    )}
+                    {isNarrowed && (
+                      <Button variant="plain" onClick={showAll}>
+                        看全部
+                      </Button>
+                    )}
+                    {!isNarrowed && globalScope && (
+                      <Button variant="plain" onClick={applyGlobalScope}>
+                        套用我的範圍
+                      </Button>
+                    )}
+                  </div>
+                </div>
               </Disclosure>
               <Disclosure title="做題狀態" meta={poolSummary} defaultOpen={pool !== "all"}>
                 <Segmented label="做題狀態" value={pool} onChange={setPool} options={POOL_OPTIONS} />
@@ -381,7 +436,10 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
         {/* 寬螢幕：摘要與開始固定在右邊 */}
         <aside className="hidden lg:sticky lg:top-[calc(var(--desk-bar)+1rem)] lg:block">
           <Card padding="sm" className="space-y-4 p-5">
-            <Summary total={poolReady ? total : null} />
+            <Summary
+              total={poolReady ? total : null}
+              allTimeTotal={poolReady && isNarrowed ? allTimeTotal : null}
+            />
             {extras}
             {startButton(true)}
             <Button variant="plain" size="lg" block onClick={reset}>
@@ -403,7 +461,11 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
       <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-4 border-t border-line bg-card/90 px-4 py-2.5 backdrop-blur-xl md:bottom-0 md:pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <Summary total={poolReady ? total : null} compact />
+            <Summary
+              total={poolReady ? total : null}
+              allTimeTotal={poolReady && isNarrowed ? allTimeTotal : null}
+              compact
+            />
           </div>
           {startButton()}
         </div>
@@ -412,7 +474,15 @@ function PracticeSetupForm({ subjects, chapters, initialSubject }: Props) {
   );
 }
 
-function Summary({ total, compact }: { total: number | null; compact?: boolean }) {
+function Summary({
+  total,
+  allTimeTotal,
+  compact,
+}: {
+  total: number | null;
+  allTimeTotal?: number | null;
+  compact?: boolean;
+}) {
   if (total == null) return <Skeleton className="h-6 w-32" />;
   return (
     <div aria-live="polite">
@@ -423,6 +493,11 @@ function Summary({ total, compact }: { total: number | null; compact?: boolean }
         </strong>{" "}
         題
       </p>
+      {allTimeTotal != null && (
+        <p className="mt-0.5 text-meta text-ink-muted tabular-nums">
+          {scopeCountText(total, allTimeTotal)}
+        </p>
+      )}
       {!compact && total === 0 && (
         <Notice tone="warning" className="mt-2">
           沒有符合的題目，請放寬範圍或多選幾章

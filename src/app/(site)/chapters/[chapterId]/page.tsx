@@ -25,11 +25,13 @@ import { buildChapterContent, hasContent } from "@/lib/topic-tree";
 import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
 import { parseViewMode } from "@/lib/view-mode";
-import { isFiltering, matchesSitting, parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
+import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
+import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
+import { getGlobalScope } from "@/lib/global-scope-server";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
 import { ChapterActionsProvider, ExportChapterPdf, StartChapterQuiz } from "@/components/reading/ChapterActions";
 import { crossIdsByTopic } from "@/lib/cross-placement";
-import { chapterCountText, rangeChapterCountText } from "@/lib/question-sets";
+import { chapterCountText, scopeChapterCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
 import { chapterMapFor } from "@/lib/knowledge/chapter-map";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
@@ -47,12 +49,13 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   // 側邊欄(科目切換 + Ch 列表 + 節點樹)在 chapters/layout.tsx 與 @tree slot，
   // 這一頁只負責右欄內容，所以不再查 subjects / siblingChapters / 章節計數。
-  const [subject, topics, cards, user, devMode] = await Promise.all([
+  const [subject, topics, cards, user, devMode, globalScope] = await Promise.all([
     getSubject(chapter.subject_id),
     getTopics(chapterIdNum),
     getCardsByChapter(chapterIdNum),
     getCurrentUser(),
     getDevMode(),
+    getGlobalScope(),
   ]);
 
   // 跨章收錄題(規格 A 的 S3)：收在本章哪一節由建置期資料決定，題目本身另外查
@@ -79,7 +82,9 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   ]);
   const chapterTables = dedupeTables(tablesByQuestion);
   const knowledgeByQuestion = knowledgeForQuestions(questionIds);
-  const sittingFilter = parseSittingFilter(searchParams);
+  const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
+  const allChapterSittings = sittingsOf([...questions, ...crossQuestions]);
+  const isNarrowed = isScopeNarrowerThan(sittingFilter, allChapterSittings);
   const inRange = (q: Question) => !isFiltering(sittingFilter) || matchesSitting(q, sittingFilter);
   const shownQuestions = questions.filter(inRange);
   const shownCross = crossQuestions.filter(inRange);
@@ -101,9 +106,14 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const prune = (nodes: typeof content.tree): typeof content.tree =>
     nodes.filter(hasContent).map((n) => ({ ...n, children: prune(n.children) }));
   const topicNumbers = numberTopics(prune(buildChapterContent(chapter, topics, questions, cards, fullCross).tree), (n) => n.topic.id);
-  // 頁首：主章 47 題・跨章收錄 103 題；篩梯次時改寫範圍內(兩段都照篩過的數)
-  const countLabel = isFiltering(sittingFilter)
-    ? rangeChapterCountText(shownQuestions.length, crossQuestions.length ? shownCross.length : 0)
+  // 頁首：主章 47 題・跨章收錄 103 題；套用梯次範圍時顯示範圍內／歷年兩個數字
+  const countLabel = isNarrowed
+    ? scopeChapterCountText(
+        shownQuestions.length,
+        questions.length,
+        shownCross.length,
+        crossQuestions.length,
+      )
     : chapterCountText(questions.length, crossQuestions.length);
   const visibleTopics = content.tree.filter(hasContent);
 
@@ -154,9 +164,13 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
       {view !== "map" && questions.length + crossQuestions.length > 0 && (
         <SittingFilterBar
-          sittings={sittingsOf([...questions, ...crossQuestions])}
+          sittings={allChapterSittings}
           shown={shownQuestions.length + shownCross.length}
           label={countLabel}
+          effectiveFrom={sittingFilter.from}
+          effectiveTo={sittingFilter.to}
+          hasGlobalScope={globalScope !== null}
+          isNarrowed={isNarrowed}
         />
       )}
 

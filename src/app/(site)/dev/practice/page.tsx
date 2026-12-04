@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAllChapters, getSubjects } from "@/lib/data";
+import { parseSittingFilter } from "@/lib/sitting-filter";
 import { PracticeSetup } from "@/components/quiz/PracticeSetup";
 
 /**
@@ -12,6 +13,7 @@ export default async function DevPracticePreviewPage(props: PageProps<"/dev/prac
   const searchParams = await props.searchParams;
   const [subjects, chapters] = await Promise.all([getSubjects(), getAllChapters()]);
   const wanted = typeof searchParams.subject === "string" ? searchParams.subject : undefined;
+  const initialFilter = parseSittingFilter(searchParams);
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <p className="mb-4 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">開發用預覽：不登入</p>
@@ -20,7 +22,12 @@ export default async function DevPracticePreviewPage(props: PageProps<"/dev/prac
         選好條件，<span className="lg:hidden">下方</span>
         <span className="hidden lg:inline">右邊</span>會即時顯示符合的題數
       </p>
-      <PracticeSetup subjects={subjects} chapters={chapters} initialSubject={subjects.some((s) => s.id === wanted) ? wanted : undefined} />
+      <PracticeSetup
+        subjects={subjects}
+        chapters={chapters}
+        initialSubject={subjects.some((s) => s.id === wanted) ? wanted : undefined}
+        initialFilter={initialFilter}
+      />
     </main>
   );
 }
