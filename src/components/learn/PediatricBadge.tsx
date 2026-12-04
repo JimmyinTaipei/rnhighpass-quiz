@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/primitives";
 import type { ArticleSummary } from "@/lib/knowledge/types";
 
 type PediatricMetadata = Pick<ArticleSummary, "peds" | "pedsSections">;
@@ -10,6 +11,8 @@ export function hasPediatricContent(article: PediatricMetadata): boolean {
 export function PediatricBadge({ article }: { article: PediatricMetadata }) {
   if (!hasPediatricContent(article)) return null;
   return (
-    <span className="shrink-0 rounded-full bg-light px-1.5 text-xs font-medium text-deep" title="小兒專屬或含小兒段落">小兒</span>
+    <span title="小兒專屬或含小兒段落" className="shrink-0">
+      <Badge tone="blue">小兒</Badge>
+    </span>
   );
 }

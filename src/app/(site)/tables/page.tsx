@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { FileDown } from "lucide-react";
 import { getAllChapters, getAllTables, getSubjects, getTableChapterCounts } from "@/lib/data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { busiestSubject, UNCATEGORIZED } from "@/lib/notebook";
 import { placeTables, sectionsForSubject, tableCountsBySubject } from "@/lib/table-placement";
-import { Panel } from "@/components/ui/Panel";
+import { PageHeader } from "@/components/ui/page";
+import { Card, LinkButton } from "@/components/ui/primitives";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { TablesBrowser } from "@/components/tables/TablesBrowser";
 
@@ -32,22 +32,30 @@ export default async function TablesPage(props: PageProps<"/tables">) {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8">
-      <Panel className="flex-1">
-        <h1 className="max-md:sr-only mb-2 text-display font-bold text-strong">比較表</h1>
-        <p className="mb-6 text-sm text-muted">
-          共 {tables.length} 張，依「最常出題的章節」歸類；其他相關章節會以
-          <span className="mx-1 rounded border border-dashed border-card-border px-1">連結卡</span>
-          連回主要位置。
-        </p>
+      <Card as="div" className="flex-1">
+        <PageHeader
+          title="比較表"
+          className="mb-4 [&_h1]:max-md:sr-only"
+          description={
+            <>
+              共 {tables.length} 張，依「最常出題的章節」歸類；其他相關章節會以
+              <span className="mx-1 rounded-chip border border-dashed border-line px-1.5 text-meta text-ink-muted">
+                連結卡
+              </span>
+              連回主要位置。
+            </>
+          }
+        />
         <div className="mb-6 flex flex-col gap-3">
-          <Link
+          <LinkButton
             href={`/print/tables?subject=${encodeURIComponent(subjectId)}`}
             target="_blank"
-            className="flex items-center gap-1 self-end rounded-full bg-fill px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-fill-strong"
+            variant="gray"
+            icon={FileDown}
+            className="self-end"
           >
-            <FileDown size={12} />
             匯出本科比較表 PDF
-          </Link>
+          </LinkButton>
           <SubjectPicker
             subjects={subjects}
             counts={countBySubject}
@@ -64,7 +72,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
             subjectName={subjectName(subjectId)}
           />
         </div>
-      </Panel>
+      </Card>
     </main>
   );
 }

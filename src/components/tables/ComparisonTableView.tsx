@@ -14,19 +14,19 @@ export function ComparisonTableView({
   return (
     <div>
       {showReason && table.reason && (
-        <p className="mb-3 rounded-btn border-l-4 border-l-subj-accent bg-subj-light/50 p-3 text-sm leading-relaxed text-strong">
+        <p className="mb-3 rounded-btn border-l-4 border-l-subj-accent bg-subj-light/50 p-3 text-ui leading-relaxed text-ink-strong">
           {table.reason}
         </p>
       )}
       {/* 比較表通常有 5~6 欄中文，手機一定放不下 → 水平捲動而不是硬擠 */}
-      <div className="overflow-x-auto rounded-card border border-card-border print:overflow-visible">
+      <div className="overflow-x-auto rounded-card border border-line print:overflow-visible">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm print:min-w-0 print:text-xs">
           <thead>
             <tr className="bg-subj-light">
               {table.headers.map((h, i) => (
                 <th
                   key={i}
-                  className="border-r border-b border-card-border px-3 py-2 font-bold text-subj-deep last:border-r-0"
+                  className="border-r border-b border-line px-3 py-2 font-bold text-subj-ink last:border-r-0"
                 >
                   {h}
                 </th>
@@ -39,7 +39,7 @@ export function ComparisonTableView({
                 {row.map((cell, ci) => (
                   <td
                     key={ci}
-                    className={`border-r border-b border-card-border px-3 py-2 leading-relaxed text-strong last:border-r-0 ${
+                    className={`border-r border-b border-line px-3 py-2 leading-relaxed text-ink-strong last:border-r-0 ${
                       ci === 0 ? "font-medium whitespace-nowrap" : ""
                     }`}
                   >

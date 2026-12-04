@@ -5,7 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { renderHast } from "@/components/learn/ArticleRenderer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+import { PageHeader } from "@/components/ui/page";
+import { FOCUS } from "@/components/ui/primitives";
 import { loadKnowledgeTable, loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -33,14 +36,27 @@ export default async function KnowledgeTablePage({ params }: Props) {
 
   return (
     <main className="on-white mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8">
-      <Suspense fallback={<Link href="/search" className="mb-4 inline-flex min-h-11 items-center px-2 text-sm text-deep">← 返回搜尋結果</Link>}><TableBackLink /></Suspense>
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="min-w-0 text-2xl font-bold text-deep">{ref.title}</h1>
-        <FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite shrink-0" />
-      </div>
-      <p className="mt-2 text-sm text-ink">
-        來源：<Link href={sourceHref} className="text-accent hover:underline">{ref.articleTitle}</Link>
-      </p>
+      <Suspense
+        fallback={
+          <Link href="/search" className={cn("mb-4 inline-flex min-h-(--tap) items-center rounded-btn px-2 text-ui text-blue-deep", FOCUS)}>
+            ← 返回搜尋結果
+          </Link>
+        }
+      >
+        <TableBackLink />
+      </Suspense>
+      <PageHeader
+        title={<span className="text-blue-deep">{ref.title}</span>}
+        actions={<FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite shrink-0" />}
+        meta={
+          <>
+            來源：
+            <Link href={sourceHref} className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
+              {ref.articleTitle}
+            </Link>
+          </>
+        }
+      />
       <div className="kb-prose">
         {renderHast(content, {
           article,

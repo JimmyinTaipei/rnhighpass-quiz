@@ -7,6 +7,8 @@ import { Link2, Table2 } from "lucide-react";
 import type { TableChapterSection } from "@/lib/table-placement";
 import { UNCATEGORIZED } from "@/lib/notebook";
 import { SearchBox } from "@/components/search/SearchBox";
+import { EmptyState, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 
 interface TablesBrowserProps {
   subjectId: string;
@@ -48,29 +50,44 @@ export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowse
       <div className="flex flex-col gap-8">
         {sections.map((s) => (
           <section key={s.chapterId ?? "none"} id={s.chapterId != null ? `ch-${s.chapterId}` : undefined} className="scroll-mt-4">
-            <div className="mb-3 flex flex-wrap items-center gap-3">
-              <span className="h-5 w-1.5 rounded-full bg-subj-accent" />
-              <h2 className="text-lg font-bold text-subj-deep">{s.label}</h2>
-              <span className="text-xs text-muted">
-                {s.primary.length} 張{s.secondary.length > 0 && `・另有 ${s.secondary.length} 張相關`}
+            <SectionTitle
+              className="mb-3"
+              action={
+                s.chapterId != null ? (
+                  <LinkButton href={`/chapters/${s.chapterId}`} variant="plain">
+                    看章節
+                  </LinkButton>
+                ) : undefined
+              }
+            >
+              <span className="flex items-start gap-2.5">
+                <span className="mt-1 h-5 w-1.5 shrink-0 rounded-full bg-subj-accent" aria-hidden />
+                <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <span className="text-title font-bold text-subj-deep">{s.label}</span>
+                  <span className="text-meta font-normal text-ink-muted tabular-nums">
+                    {s.primary.length} 張{s.secondary.length > 0 && `・另有 ${s.secondary.length} 張相關`}
+                  </span>
+                </span>
               </span>
-              {s.chapterId != null && (
-                <Link href={`/chapters/${s.chapterId}`} className="ml-auto text-xs text-subj-deep hover:underline">
-                  看章節
-                </Link>
-              )}
-            </div>
+            </SectionTitle>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {s.primary.map((t) => (
                 <Link
                   key={t.id}
                   id={`tbl-${t.id}`}
                   href={tableHref(t.id)}
-                  className="table-card flex scroll-mt-24 items-start gap-2 rounded-card border border-line bg-card p-3.5 text-sm font-medium text-subj-deep transition-colors hover:bg-hover active:opacity-70"
+                  className={cn(
+                    "table-card flex scroll-mt-24 items-start gap-2 rounded-card border border-line bg-card p-3.5 text-ui font-medium text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover active:opacity-70",
+                    FOCUS,
+                  )}
                 >
-                  <Table2 size={16} className="mt-0.5 shrink-0 text-subj-accent" />
+                  <Table2 size={16} aria-hidden className="mt-0.5 shrink-0 text-subj-accent" />
                   <span className="min-w-0 flex-1">{t.title}</span>
-                  {t.count > 0 && <span className="shrink-0 text-xs font-normal text-muted" title={questionCountText("S8", t.count)}>{t.count} 題</span>}
+                  {t.count > 0 && (
+                    <span className="shrink-0 text-meta font-normal text-ink-muted tabular-nums" title={questionCountText("S8", t.count)}>
+                      {t.count} 題
+                    </span>
+                  )}
                 </Link>
               ))}
               {s.secondary.map((t) => (
@@ -83,19 +100,34 @@ export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowse
                     flashTable(t.id, "smooth");
                   }}
                   title={`這張表主要放在 ${t.primaryLabel}`}
-                  className="flex items-start gap-2 rounded-card border border-dashed border-card-border bg-card p-3 text-sm text-ink transition-colors hover:bg-surface-hover hover:text-subj-deep"
+                  className={cn(
+                    "flex items-start gap-2 rounded-card border border-dashed border-line bg-card p-3 text-ui text-ink transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
+                    FOCUS,
+                  )}
                 >
-                  <Link2 size={16} className="mt-0.5 shrink-0 text-muted" />
+                  <Link2 size={16} aria-hidden className="mt-0.5 shrink-0 text-ink-muted" />
                   <span className="min-w-0 flex-1">
                     {t.title}
-                    <span className="mt-0.5 block text-xs text-muted">主要在 {t.primaryLabel}</span>
+                    <span className="mt-0.5 block text-meta text-ink-muted">主要在 {t.primaryLabel}</span>
                   </span>
                 </Link>
               ))}
             </div>
           </section>
         ))}
-        {sections.length === 0 && subjectId && <p className="text-sm text-muted">這一科沒有比較表。</p>}
+        {sections.length === 0 && subjectId && (
+          <EmptyState
+            icon={Table2}
+            title="這一科還沒有比較表"
+            action={
+              <LinkButton href="/tables" variant="gray">
+                看其他科目
+              </LinkButton>
+            }
+          >
+            可切換上方科目，或使用搜尋找跨科比較表
+          </EmptyState>
+        )}
       </div>
     </div>
   );

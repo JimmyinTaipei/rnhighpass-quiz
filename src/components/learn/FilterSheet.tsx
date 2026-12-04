@@ -18,9 +18,9 @@ export function FilterSheet({ label, options }: { label: string; options: Filter
   const router = useRouter();
   const current = options.find((o) => o.active) ?? options[0];
   return (
-    <label className="relative inline-flex items-center gap-1 rounded-full border border-card-border bg-card px-3 py-1 text-ink focus-within:ring-2 focus-within:ring-accent/40 md:hidden">
-      {label}：<span className="font-medium text-deep">{current?.label}</span>
-      <ChevronDown size={15} className="text-muted" />
+    <label className="relative inline-flex min-h-8 items-center gap-1 rounded-full border border-line bg-card px-3 text-meta text-ink transition-colors duration-(--dur-fast) hover:bg-hover focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-deep after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] md:hidden">
+      {label}：<span className="font-medium text-blue-deep">{current?.label}</span>
+      <ChevronDown size={15} aria-hidden className="text-ink-muted" />
       {/* 透明的原生 select 蓋在整顆按鈕上，點哪裡都會打開系統選單；字級 16px 避免 iOS 放大頁面 */}
       <select
         aria-label={label}
@@ -29,7 +29,7 @@ export function FilterSheet({ label, options }: { label: string; options: Filter
           const next = options.find((o) => o.key === e.target.value);
           if (next) router.push(next.href, { scroll: false });
         }}
-        className="absolute inset-0 cursor-pointer appearance-none opacity-0 text-[16px]"
+        className="absolute inset-0 cursor-pointer appearance-none text-base opacity-0"
       >
         {options.map((o) => (
           <option key={o.key} value={o.key}>
