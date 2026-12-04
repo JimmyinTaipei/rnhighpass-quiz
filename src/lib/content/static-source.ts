@@ -194,15 +194,20 @@ const loadTags = cache(async (): Promise<TagsIndex> => {
   if (!raw) throw new Error("缺少靜態檔 public/content-data/tags.json，請先執行 export_static_content.py");
 
   const dzTagsByQuestion = new Map<string, string[]>();
-  // 依 Postgres ORDER BY tag_value 順序走訪，讓每題的疾病標籤順序與 question_tags 索引一致
-  const tagOrder = raw.by_tag_order?.length ? raw.by_tag_order : Object.keys(raw.by_tag);
-  for (const tag of tagOrder) {
-    const qids = raw.by_tag[tag];
-    if (!qids) continue;
-    for (const qid of qids) {
-      const list = dzTagsByQuestion.get(qid) ?? [];
-      list.push(tag);
-      dzTagsByQuestion.set(qid, list);
+  if (raw.by_question) {
+    for (const [qid, tags] of Object.entries(raw.by_question)) {
+      dzTagsByQuestion.set(qid, tags);
+    }
+  } else {
+    const tagOrder = raw.by_tag_order?.length ? raw.by_tag_order : Object.keys(raw.by_tag);
+    for (const tag of tagOrder) {
+      const qids = raw.by_tag[tag];
+      if (!qids) continue;
+      for (const qid of qids) {
+        const list = dzTagsByQuestion.get(qid) ?? [];
+        list.push(tag);
+        dzTagsByQuestion.set(qid, list);
+      }
     }
   }
 
@@ -274,7 +279,12 @@ async function loadQuestionEntriesByIds(ids: string[]): Promise<StaticQuestionEn
     if (p) missingPapers.add(p);
   }
   if (missingPapers.size > 0) {
-    await Promise.all([...missingPapers].map((p) => loadPaperFile(p)));
+    const loaded = await Promise.all([...missingPapers].map((p) => loadPaperFile(p)));
+    // 獨立腳本（非 RSC render）下 React cache() 不會跨呼叫共用 store，這裡把回傳內容也收進本函式的 store
+    for (const file of loaded) {
+      if (!file) continue;
+      for (const q of file.questions) store.byId.set(q.id, q);
+    }
   }
 
   const entries: StaticQuestionEntry[] = [];
@@ -427,8 +437,7 @@ export const staticSource: ContentSource = {
   async getTagsForQuestions(questionIds: string[]): Promise<QuestionTag[]> {
     if (questionIds.length === 0) return [];
     const entries = await loadQuestionEntriesByIds(questionIds);
-    entries.sort((a, b) => comparePgId(a.id, b.id));
-    return entries.flatMap((e) => e.tags);
+    return entries.flatMap((e) => e.tags).sort((a, b) => a.id - b.id);
   },
 
   async getCardsByChapter(chapterId: number): Promise<KnowledgeCardWithBullets[]> {
@@ -592,11 +601,22 @@ export const staticSource: ContentSource = {
     // 挑選讀取檔數較少的策略：少量章節且多題時讀章節檔，否則依題號讀考卷檔
     const neededChapters = new Set(picked.map((p) => p.chapterId));
     const neededPapers = new Set(picked.map((p) => paperOf(p.id)).filter((p): p is string => !!p));
+    const byId = new Map<string, Question>();
     if (neededChapters.size < neededPapers.size) {
-      await Promise.all([...neededChapters].map((cid) => loadChapterFile(cid)));
+      const files = await Promise.all([...neededChapters].map((cid) => loadChapterFile(cid)));
+      for (const file of files) {
+        if (!file) continue;
+        for (const q of file.questions) byId.set(q.id, toQuestion(q));
+      }
+      const missingIds = picked.map((p) => p.id).filter((id) => !byId.has(id));
+      if (missingIds.length > 0) {
+        const extra = await loadQuestionEntriesByIds(missingIds);
+        for (const e of extra) byId.set(e.id, toQuestion(e));
+      }
+    } else {
+      const entries = await loadQuestionEntriesByIds(picked.map((p) => p.id));
+      for (const e of entries) byId.set(e.id, toQuestion(e));
     }
-    const entries = await loadQuestionEntriesByIds(picked.map((p) => p.id));
-    const byId = new Map(entries.map((e) => [e.id, toQuestion(e)]));
     return picked.map((p) => byId.get(p.id)).filter((q): q is Question => q !== undefined);
   },
 

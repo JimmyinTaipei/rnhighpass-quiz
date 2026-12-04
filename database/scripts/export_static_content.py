@@ -150,11 +150,11 @@ def main() -> None:
                 "SELECT row_to_json(t) FROM (SELECT * FROM questions ORDER BY id) t",
             )
 
-            # question_tags 照唯一索引 (question_id, tag_type, tag_value) 排序
+            # question_tags 照插入序 id 排序（與分章題本原始標籤順序及 Postgres Bitmap Heap Scan 一致）
             all_tags = fetch_json_rows(
                 cur,
                 "SELECT row_to_json(t) FROM ("
-                "  SELECT * FROM question_tags ORDER BY question_id, tag_type, tag_value, id"
+                "  SELECT * FROM question_tags ORDER BY id"
                 ") t",
             )
 
@@ -398,7 +398,7 @@ def main() -> None:
         table_entries.append({**tbl, "question_ids": qids})
     emit("tables.json", {"tables": table_entries})
 
-    # 5. tags.json
+    # 5. tags.json（另存每題的 dz 標籤清單，維持 question_tags.id 原始順序以逐字對齊 Supabase）
     dz_by_tag: dict[str, list[str]] = {}
     dz_tag_order: list[str] = []
     for tag_value, qid in dz_rows:
@@ -407,10 +407,16 @@ def main() -> None:
             dz_tag_order.append(tag_value)
         dz_by_tag[tag_value].append(qid)
 
+    dz_by_question: dict[str, list[str]] = {}
+    for tag in all_tags:
+        if tag["tag_type"] == "dz":
+            dz_by_question.setdefault(tag["question_id"], []).append(tag["tag_value"])
+
     dz_sample = [[tag, cnt] for tag, cnt in sorted(dz_sample_counter.items())]
     emit(
         "tags.json",
         {
+            "by_question": dz_by_question,
             "by_tag": dz_by_tag,
             "by_tag_order": dz_tag_order,
             "sample": dz_sample,

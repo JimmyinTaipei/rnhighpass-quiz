@@ -121,6 +121,7 @@ export interface StaticTablesFile {
 }
 
 export interface StaticTagsFile {
+  by_question?: Record<string, string[]>;
   by_tag: Record<string, string[]>;
   by_tag_order: string[];
   sample: [string, number][];
