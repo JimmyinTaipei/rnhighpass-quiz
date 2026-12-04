@@ -1,4 +1,9 @@
 {
+  "tbl_activity_pressure_injury_sites": {
+    "kb": "kb-pressure-injury-sites-c036c6bc",
+    "primary": "kb",
+    "questions": 7
+  },
   "tbl_admin_appraisal_biases": {
     "kb": "kb-performance-appraisal-biases-c9c48123",
     "primary": "kb",
@@ -149,6 +154,31 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_ch17_death_rattle_care": {
+    "kb": "kb-end-of-life-care-death-rattle-care",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_ch17_dnr_surrogate_order": {
+    "kb": "kb-end-of-life-care-hospice-act-28603a20",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_ch17_postmortem_changes": {
+    "kb": "kb-end-of-life-care-postmortem-changes-3f9750fe",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_cold_vs_heat_effects": {
+    "kb": "kb-heat-cold-therapy-local-effects-59f34ee4",
+    "primary": "kb",
+    "questions": 11
+  },
+  "tbl_comfort_oral_care_solutions": {
+    "kb": "kb-hygiene-comfort-care-oral-solutions-a399e096",
+    "primary": "kb",
+    "questions": 13
+  },
   "tbl_comm_cpam_subsystems": {
     "kb": "kb-community-assessment-community-as-partner-617cb449",
     "primary": "kb",
@@ -158,6 +188,16 @@
     "kb": "kb-notifiable-diseases-categories-4148b8fd",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_comm_sputum_characteristics": {
+    "kb": "kb-respiratory-assessment-sputum-f3860a18",
+    "primary": "kb",
+    "questions": 2
+  },
+  "tbl_comm_symptom_vs_sign": {
+    "kb": "kb-observation-communication-symptoms-signs-ba3a6aa2",
+    "primary": "kb",
+    "questions": 9
   },
   "tbl_comm_warren_functions": {
     "kb": "kb-community-assessment-functions-3b54ff89",
@@ -219,6 +259,11 @@
     "primary": "kb",
     "questions": 3
   },
+  "tbl_elimination_catheterization_gender": {
+    "kb": "kb-urinary-elimination-catheter-numbers-a7e08007",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_endo_antithyroid_drugs": {
     "kb": "kb-thyroid-drugs-summary-892e4b1d",
     "primary": "kb",
@@ -243,6 +288,26 @@
     "kb": "kb-epidemiology-screening-indices-7e17ad0a",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_FA_bandage_techniques": {
+    "kb": "kb-bandaging-techniques-c63f2a18",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_fluid_local_complications": {
+    "kb": "kb-iv-therapy-complications-5c73e257",
+    "primary": "kb",
+    "questions": 13
+  },
+  "tbl_fund_nursing_ethics_principles": {
+    "kb": "kb-nursing-ethics-principles-four-principles-1e413ce2",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_fund_nursing_functions": {
+    "kb": "kb-nursing-concepts-health-functions-59d44bff",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_GI_antiemetic_agents": {
     "kb": "kb-gi-drugs-antiemetics-777cc2ce",
@@ -273,6 +338,11 @@
     "kb": "kb-sexually-transmitted-infections-vaginitis-1a0ad68b",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_IC_medical_vs_surgical_asepsis": {
+    "kb": "kb-asepsis-sterilization-medical-surgical-asepsis-204c0121",
+    "primary": "kb",
+    "questions": 10
   },
   "tbl_imm_immunity_types": {
     "kb": "kb-immunization-immunity-types-3f89671e",
@@ -309,6 +379,21 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_med_abbreviations_eyes_ears": {
+    "kb": "kb-medication-administration-principles-abbreviations-0a48952f",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_med_injection_routes_comparison": {
+    "kb": "kb-injections-comparison-d8c028fb",
+    "primary": "kb",
+    "questions": 6
+  },
+  "tbl_med_orders_prn_sos_stat": {
+    "kb": "kb-medication-administration-principles-order-types-2cb33de9",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_micro_neisseria_comparison": {
     "kb": "kb-gram-negative-bacteria-neisseria-comparison",
     "primary": "kb",
@@ -338,6 +423,31 @@
     "kb": "kb-fungi-opportunistic-comparison",
     "primary": "kb",
     "questions": 9
+  },
+  "tbl_nur_rec_order_types": {
+    "kb": "kb-documentation-orders-order-types-778dcf01",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_nur_rec_retention_period": {
+    "kb": "kb-medical-records-consent-retention-a559d627",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_nurproc_data_types": {
+    "kb": "kb-nursing-process-data-types-6d786a99",
+    "primary": "kb",
+    "questions": 16
+  },
+  "tbl_nurproc_nursing_functions": {
+    "kb": "kb-nursing-process-interventions-dc674d28",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_nutri_parenteral_nutrition": {
+    "kb": "kb-enteral-parenteral-nutrition-central-peripheral-comparison",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_OB04_blood_changes": {
     "kb": "kb-maternal-adaptation-cardiovascular-e7746a3c",
@@ -704,6 +814,16 @@
     "primary": "kb",
     "questions": 9
   },
+  "tbl_sleep_stages_comparison": {
+    "kb": "kb-sleep-rest-sleep-stages-25ec66a7",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_thermo_special_responses": {
+    "kb": "kb-heat-cold-therapy-response-types",
+    "primary": "kb",
+    "questions": 5
+  },
   "tbl_tumor_benign_vs_malignant": {
     "kb": "kb-neoplasia-benign-vs-malignant-52e99dd0",
     "primary": "kb",
@@ -728,5 +848,20 @@
     "kb": "kb-vital-statistics-dependency-dd01e9bb",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_vitals_abnormal_respirations": {
+    "kb": "kb-respiratory-assessment-patterns-3817a2ce",
+    "primary": "kb",
+    "questions": 7
+  },
+  "tbl_vitals_fever_types": {
+    "kb": "kb-body-temperature-fever-patterns-1a6aa51b",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_vitals_heat_illnesses": {
+    "kb": "kb-body-temperature-heat-illness-cb0ba12c",
+    "primary": "kb",
+    "questions": 4
   }
 }
