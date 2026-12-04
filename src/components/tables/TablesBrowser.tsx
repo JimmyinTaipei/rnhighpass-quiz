@@ -14,6 +14,8 @@ interface TablesBrowserProps {
   subjectId: string;
   sections: TableChapterSection[];
   subjectName: string;
+  /** 已和知識庫表格合併的比較表：table_id → 知識頁名(C2) */
+  origins?: Record<string, string>;
 }
 
 /**
@@ -37,7 +39,7 @@ const anchorHref = (subjectId: string, id: string) =>
  * 比較表的章節分組清單 + 共用的本科表格全文搜尋入口。
  * 主要章節顯示一般卡片；次要章節顯示同一張表的「連結卡」，點下去跳回主要章節那張(並高亮)。
  */
-export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowserProps) {
+export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }: TablesBrowserProps) {
   // 從別科的連結卡跳過來：元件以 subjectId 為 key 重新掛載，這裡讀網址的 #tbl-xxx
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash);
@@ -82,7 +84,10 @@ export function TablesBrowser({ subjectId, sections, subjectName }: TablesBrowse
                   )}
                 >
                   <Table2 size={16} aria-hidden className="mt-0.5 shrink-0 text-subj-accent" />
-                  <span className="min-w-0 flex-1">{t.title}</span>
+                  <span className="min-w-0 flex-1">
+                    {t.title}
+                    {origins[t.id] && <span className="mt-0.5 block text-meta font-normal text-ink-muted">出自〈{origins[t.id]}〉</span>}
+                  </span>
                   {t.count > 0 && (
                     <span className="shrink-0 text-meta font-normal text-ink-muted tabular-nums" title={questionCountText("S8", t.count)}>
                       {t.count} 題

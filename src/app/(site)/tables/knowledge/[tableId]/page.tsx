@@ -8,6 +8,7 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { PageHeader } from "@/components/ui/page";
 import { FOCUS } from "@/components/ui/primitives";
 import { loadKnowledgeTable, loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { pairForKb } from "@/lib/table-pairs";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -33,6 +34,8 @@ export default async function KnowledgeTablePage({ params }: Props) {
   if (!table) notFound();
   const { ref, article, content } = table;
   const sourceHref = `/learn/${ref.articleSlug}${ref.sectionId ? `#${ref.sectionId}` : ""}`;
+  // 已合併(C2)：PDF 比較表的內容和這張表相同，題目掛在那張表上
+  const pair = pairForKb(tableId);
 
   return (
     <main className="on-white mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8">
@@ -54,6 +57,14 @@ export default async function KnowledgeTablePage({ params }: Props) {
             <Link href={sourceHref} className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
               {ref.articleTitle}
             </Link>
+            {pair && pair.questions > 0 && (
+              <>
+                ・
+                <Link href={`/tables/${encodeURIComponent(pair.pdf)}`} className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
+                  用到這張表的題目（{pair.questions} 題）
+                </Link>
+              </>
+            )}
           </>
         }
       />

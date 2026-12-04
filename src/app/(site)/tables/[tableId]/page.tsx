@@ -11,6 +11,8 @@ import { PageHeader } from "@/components/ui/page";
 import { Badge, Card, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { getDevMode } from "@/lib/dev-mode";
 import { getAllChapters, getQuestionsForTable, getSubjects, getTable } from "@/lib/data";
+import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { pairForPdf } from "@/lib/table-pairs";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
 
@@ -19,12 +21,17 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
   const table = await getTable(decodeURIComponent(tableId));
   if (!table) notFound();
 
-  const [questions, chapters, subjects, devMode] = await Promise.all([
+  const pair = pairForPdf(table.id);
+  const [questions, chapters, subjects, devMode, kbIndex] = await Promise.all([
     getQuestionsForTable(table.id),
     getAllChapters(),
     getSubjects(),
     getDevMode(),
+    pair ? loadKnowledgeTableIndex() : Promise.resolve(null),
   ]);
+  // 已合併(C2)：內容和知識庫表格相同；主檔在知識頁時不能在這裡編輯
+  const kbRef = pair ? kbIndex?.[pair.kb] : undefined;
+  const editable = devMode && pair?.primary !== "kb";
 
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
   const subjectById = new Map(subjects.map((s) => [s.id, s]));
@@ -75,7 +82,17 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
           }
         />
 
-        {devMode && <TableEditForm key={table.edited_at ?? "orig"} table={table} />}
+        {kbRef && (
+          <p className="mb-4 text-ui text-ink-muted">
+            出自
+            <Link href={`/learn/${kbRef.articleSlug}${kbRef.sectionId ? `#${kbRef.sectionId}` : ""}`} className={cn("mx-1 rounded-chip text-blue-deep hover:underline", FOCUS)}>
+              〈{kbRef.articleTitle}〉
+            </Link>
+            ，與知識頁的表格內容相同
+            {devMode && pair?.primary === "kb" && "；這張表的內容在知識頁維護，這裡不能編輯"}
+          </p>
+        )}
+        {editable && <TableEditForm key={table.edited_at ?? "orig"} table={table} />}
         <ComparisonTableView table={table} />
 
         {chapterRows.length > 0 && (

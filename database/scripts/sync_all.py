@@ -23,8 +23,23 @@ from lib.parse_images import parse_all_images
 from lib.parse_tables import parse_all_tables
 
 
+def check_table_merge():
+    """C2：已合併的表格對必須逐格相同，否則不同步(docs/specs/table-merge.md 3.3)"""
+    import shutil
+    import subprocess
+    from pathlib import Path
+    if not shutil.which("node"):
+        print("⚠ 找不到 node，略過表格合併檢查")
+        return
+    quiz_root = Path(__file__).resolve().parents[2]
+    r = subprocess.run(["node", "scripts/table-merge.mjs", "check"], cwd=quiz_root)
+    if r.returncode != 0:
+        raise SystemExit("表格合併檢查失敗，先修正再同步(node scripts/table-merge.mjs check)")
+
+
 def main():
     validate_source_paths()
+    check_table_merge()
     counts = {}
     conn = get_connection()
     cur = conn.cursor()

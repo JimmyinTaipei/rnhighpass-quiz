@@ -133,6 +133,15 @@ def matches(parsed: dict, row: dict) -> bool:
     return True
 
 
+def merged_kb_primary() -> dict[str, str]:
+    """merge-ledger.json 裡已合併、主檔在知識頁的 PDF 表：table_id → kb 表 ID"""
+    ledger = TABLES_DIR / "merge-ledger.json"
+    if not ledger.exists():
+        return {}
+    pairs = json.loads(ledger.read_text(encoding="utf-8")).get("pairs", [])
+    return {p["pdf"]: p["kb"] for p in pairs if p.get("status") == "merged" and p.get("primary") == "kb"}
+
+
 def table_files() -> dict[str, Path]:
     out = {}
     for p in TABLES_DIR.rglob("*.json"):
@@ -177,11 +186,16 @@ def main():
     copies, failures = rewrite_files(questions, args.write)
     missing = sorted(set(questions) - set(copies))
     tfiles = table_files()
+    kb_primary = merged_kb_primary()
     for tid, r in tables.items():
         p = tfiles.get(tid)
         if not p:
             failures.append(f"比較表 {tid}：找不到本地 JSON")
             continue
+        if tid in kb_primary and {"headers", "rows"} & set(r["edited_fields"]):
+            # C2：內容主檔在知識頁，網頁上對表格內容的修改不寫回(網頁也已關閉這類表的編輯)
+            failures.append(f"比較表 {tid}：已和知識庫表格 {kb_primary[tid]} 合併、主檔在知識頁，表格內容的修改請改在知識頁")
+            r["edited_fields"] = [f for f in r["edited_fields"] if f not in ("headers", "rows")]
         data = json.loads(p.read_text(encoding="utf-8"))
         for f in r["edited_fields"]:
             data[f] = r[f]

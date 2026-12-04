@@ -8,6 +8,7 @@ import {
   compareQuestionHits, knowledgeDoc, matchKnowledge, matchQuestion, matchTitled, norm, queryTerms, questionDoc,
   type KnowledgeDoc, type KnowledgeEntry, type NoteRow, type QuestionDoc, type QuestionRow, type TableRow,
 } from "./match";
+import { tablePairKey } from "../table-pairs";
 import type { KnowledgeGroup, PackRef, SearchQuery, SearchResponse, SearchRequest, SearchResults, NoteHit, QuestionHit, TableHit, PackName } from "./protocol";
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
@@ -153,6 +154,12 @@ function run(q: SearchQuery): SearchResults {
       knowledge.push(group);
     }
     knowledge.sort((a, b) => (a as KnowledgeGroup & { rank: number }).rank - (b as KnowledgeGroup & { rank: number }).rank || b.count - a.count || a.title.localeCompare(b.title, "zh-Hant"));
+  }
+  // 已合併的一對(C2)只列一次：兩張都命中時留知識庫表格(連到網頁表格頁)
+  const kbHits = new Set(tables.filter((t) => t.kind === "knowledge").map((t) => t.id));
+  for (let i = tables.length - 1; i >= 0; i--) {
+    const t = tables[i];
+    if (t.kind === "comparison" && kbHits.has(tablePairKey(t.id))) tables.splice(i, 1);
   }
   tables.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, "zh-Hant"));
 

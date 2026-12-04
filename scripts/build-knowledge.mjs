@@ -1157,12 +1157,26 @@ function searchOutput(articles, index) {
   return out;
 }
 
+// ---------- C2 表格合併對照 ----------
+
+// src/data/table-pairs.json(由 table-merge.mjs pairs 產生)裡的知識庫表格必須存在。
+// 逐格相同的完整檢查需要分章專案，在 table-merge.mjs check(sync_all、02_apply_table 會先跑)
+function validateTablePairs(tableIndex) {
+  const file = path.join(ROOT, "src/data/table-pairs.json");
+  if (!fs.existsSync(file)) return;
+  const pairs = JSON.parse(fs.readFileSync(file, "utf8"));
+  for (const [pdf, p] of Object.entries(pairs)) {
+    if (!tableIndex[p.kb]) fail(file, `${pdf} 對到的知識庫表格 ${p.kb} 不存在（改了表格 ID 要同步 merge-ledger.json 並重跑 table-merge.mjs pairs）`);
+  }
+}
+
 // ---------- main ----------
 
 function main() {
   const files = listMarkdown(CONTENT_DIR);
   const articles = files.map(parseArticle);
   const tableIndex = buildTableIndex(articles, fail);
+  validateTablePairs(tableIndex);
   const taxonomy = loadTaxonomy();
   validateClassification(articles, taxonomy);
   validateField(articles);
