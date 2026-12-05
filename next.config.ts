@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // 【發布當天拿掉】封測期間不讓搜尋引擎收錄（public/_headers 也要一起刪）
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
     ];
