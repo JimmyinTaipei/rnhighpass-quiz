@@ -3,7 +3,7 @@ import { BarChart3 } from "lucide-react";
 import { getAllChapterQuestionCounts, getTopicChapterMap } from "@/lib/data";
 import { computeChapterStats } from "@/lib/quiz-utils";
 import { requireUser } from "@/lib/auth";
-import { parseRange, type DashboardRange } from "@/lib/dashboard";
+import { dayInputValue, parsePeriod, type DashboardRange } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
 import { busiestSubject, currentMistakeIds } from "@/lib/notebook";
 import { questionCountText } from "@/lib/question-sets";
@@ -21,11 +21,13 @@ export const metadata = { title: "統計" };
 export default async function StatsPage(props: PageProps<"/stats">) {
   await requireUser("/stats");
   const searchParams = await props.searchParams;
-  const range = parseRange(typeof searchParams.range === "string" ? searchParams.range : undefined);
+  const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
+  const period = parsePeriod({ range: str(searchParams.range), from: str(searchParams.from), to: str(searchParams.to) });
+  const range = period.range;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
 
   const [{ dashboard, states, questions, chapters, subjects }, totalByChapter] = await Promise.all([
-    loadDashboard(range),
+    loadDashboard(period),
     getAllChapterQuestionCounts(),
   ]);
   const topicChapter = await getTopicChapterMap(
@@ -65,6 +67,11 @@ export default async function StatsPage(props: PageProps<"/stats">) {
     const q = new URLSearchParams();
     const r = params.range ?? range;
     if (r !== "30") q.set("range", r);
+    // 自訂期間：換科目時保留起訖日；從其他期間切到「自訂」時預設帶目前期間
+    if (r === "custom") {
+      q.set("from", dayInputValue(period.from ?? period.to - 29));
+      q.set("to", dayInputValue(period.to));
+    }
     const s = params.subject === undefined ? subjectId : params.subject;
     if (s) q.set("subject", s);
     const qs = q.toString();
@@ -88,7 +95,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
             完成測驗後，這裡會整理你的正確率、弱點章節與每日進度
           </EmptyState>
         ) : (
-          <Dashboard data={dashboard} rangeHref={(r) => href({ range: r })} />
+          <Dashboard data={dashboard} rangeHref={(r) => href({ range: r })} subjectId={subjectId} />
         )}
       </Card>
 

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Flame, RotateCcw, Tag } from "lucide-react";
-import { Badge, Chip, FOCUS, LinkButton, ProgressBar, SectionTitle, Stat } from "@/components/ui/primitives";
-import { WEAK_SPOT_MIN, type DashboardData, type DashboardRange } from "@/lib/dashboard";
+import { Badge, Button, Chip, FOCUS, LinkButton, ProgressBar, SectionTitle, Stat, TextField } from "@/components/ui/primitives";
+import { CUSTOM_MAX_DAYS, WEAK_SPOT_MIN, dayInputValue, type DashboardData, type DashboardRange } from "@/lib/dashboard";
 import { cn } from "@/lib/utils";
 import { DailyChart } from "./DailyChart";
+import { taipeiDay } from "@/lib/spaced-review";
 import { stripQuestionLinks } from "@/components/mock-exam/RichText";
 
-const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部" };
+const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部", custom: "自訂" };
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: React.ReactNode }) {
   return (
@@ -26,11 +27,13 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 /** 統計頁頂端的錯題分析儀表板 */
-export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref: (r: DashboardRange) => string }) {
+export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData; rangeHref: (r: DashboardRange) => string; subjectId?: string | null }) {
   const { kpi } = data;
   const delta = kpi.accuracyDelta;
   const maxSubject = Math.max(1, ...data.mistakesBySubject.map((s) => s.count));
-  const rangeLabel = RANGE_LABELS[data.range];
+  // 自訂期間是日期（11/20–12/5），後面接中文時空一格
+  const rangeLabel = data.range === "custom" ? `${data.periodLabel} ` : data.periodLabel;
+  const today = taipeiDay(new Date());
 
   return (
     <div className="flex flex-col gap-4">
@@ -41,6 +44,38 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
           </Chip>
         ))}
       </div>
+
+      {/* 自訂期間：一般的 GET 表單，不用 JS；超出範圍的日期由 parsePeriod 收回 */}
+      {data.range === "custom" && (
+        <form action="/stats" method="get" className="flex flex-wrap items-end gap-3 rounded-card bg-inset p-3">
+          <input type="hidden" name="range" value="custom" />
+          {subjectId && <input type="hidden" name="subject" value={subjectId} />}
+          <TextField
+            type="date"
+            name="from"
+            label="從"
+            defaultValue={dayInputValue(data.period.from ?? today)}
+            min={dayInputValue(today - CUSTOM_MAX_DAYS + 1)}
+            max={dayInputValue(today)}
+            className="w-44"
+          />
+          <TextField
+            type="date"
+            name="to"
+            label="到"
+            defaultValue={dayInputValue(data.period.to)}
+            min={dayInputValue(today - CUSTOM_MAX_DAYS + 1)}
+            max={dayInputValue(today)}
+            className="w-44"
+          />
+          <Button type="submit" variant="primary">
+            套用
+          </Button>
+          <p className="w-full text-meta text-ink-muted">
+            最早可選到 {CUSTOM_MAX_DAYS} 天前。弱點章節與標籤算的是「最後一次作答落在這段期間」的題
+          </p>
+        </form>
+      )}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Tile label={`${rangeLabel}作答`} value={`${kpi.answered}`} sub="題次" />

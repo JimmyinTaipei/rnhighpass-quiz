@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Card, FOCUS, SectionTitle, Stat } from "@/components/ui/primitives";
 import { getCurrentUser } from "@/lib/data";
+import { parsePeriod } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 export async function HomeDashboardCard() {
   const user = await getCurrentUser();
   if (!user) return null;
-  const { dashboard, states } = await loadDashboard("7");
+  const { dashboard, states } = await loadDashboard(parsePeriod({ range: "7" }));
   if (states.length === 0) return null;
 
   const { kpi } = dashboard;

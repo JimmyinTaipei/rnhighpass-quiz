@@ -7,9 +7,9 @@ import {
   getTagsForQuestions,
   getAnswerData,
 } from "./data";
-import { computeDashboard, wrongIdsInRange, type DashboardRange } from "./dashboard";
+import { computeDashboard, wrongIdsInRange, type DashboardPeriod } from "./dashboard";
 
-export async function loadDashboard(range: DashboardRange) {
+export async function loadDashboard(period: DashboardPeriod) {
   const [{ states, activity }, chapters, subjects] = await Promise.all([
     getAnswerData(),
     getAllChapters(),
@@ -19,8 +19,8 @@ export async function loadDashboard(range: DashboardRange) {
   const [questions, tags] = await Promise.all([
     getQuestionMetaByIds(answeredIds),
     // tags 只查期間內答錯的題目，不需要整個作答歷史
-    getTagsForQuestions(wrongIdsInRange(states, range)),
+    getTagsForQuestions(wrongIdsInRange(states, period)),
   ]);
-  const dashboard = computeDashboard({ states, activity, questions, tags, chapters, subjects, range });
+  const dashboard = computeDashboard({ states, activity, questions, tags, chapters, subjects, period });
   return { dashboard, states, activity, questions, chapters, subjects };
 }

@@ -16,10 +16,17 @@ import { taipeiDay } from "./spaced-review";
 export const WEAK_SPOT_MIN = 3;
 
 export const DASHBOARD_RANGES = { "7": 7, "14": 14, "30": 30, all: null } as const;
-export type DashboardRange = keyof typeof DASHBOARD_RANGES;
+/** custom：使用者自訂起訖日（網址 from、to，YYYY-MM-DD） */
+export type DashboardRange = keyof typeof DASHBOARD_RANGES | "custom";
 
-export function parseRange(raw: string | undefined): DashboardRange {
-  return raw === "7" || raw === "14" || raw === "all" ? raw : "30";
+/** 每日作答只留最近 400 天（user_activity.days），自訂期間最早到這裡 */
+export const CUSTOM_MAX_DAYS = 400;
+
+/** 統計期間：from～to 都是台北日序號（含）；from 為 null 表示「全部」 */
+export interface DashboardPeriod {
+  range: DashboardRange;
+  from: number | null;
+  to: number;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -27,11 +34,57 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** 台北日序號 → "YYYY-MM-DD" */
 const dayKeyOf = (day: number) => new Date(day * DAY_MS).toISOString().slice(0, 10);
 
-/** 期間的第一天(含)；range=all 時是 null。7 天＝含今天的最近 7 天 */
-function rangeStart(range: DashboardRange, today: number): number | null {
-  const days = DASHBOARD_RANGES[range];
-  return days == null ? null : today - days + 1;
+/** "YYYY-MM-DD" → 台北日序號；格式不對回 null */
+function dayOfKey(raw: string | undefined): number | null {
+  if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+  const ms = Date.parse(`${raw}T00:00:00Z`);
+  return Number.isNaN(ms) ? null : Math.round(ms / DAY_MS);
 }
+
+export function parseRange(raw: string | undefined): DashboardRange {
+  return raw === "7" || raw === "14" || raw === "all" || raw === "custom" ? raw : "30";
+}
+
+/**
+ * 網址參數 → 期間。自訂期間：結束日不晚於今天、開始日不早於 400 天前、起訖顛倒時對調；
+ * 沒給日期時預設最近 30 天。
+ */
+export function parsePeriod(
+  params: { range?: string; from?: string; to?: string },
+  now = new Date(),
+): DashboardPeriod {
+  const today = taipeiDay(now);
+  const range = parseRange(params.range);
+  if (range !== "custom") {
+    const days = DASHBOARD_RANGES[range];
+    return { range, from: days == null ? null : today - days + 1, to: today };
+  }
+  const earliest = today - CUSTOM_MAX_DAYS + 1;
+  const clamp = (d: number) => Math.min(today, Math.max(earliest, d));
+  let from = clamp(dayOfKey(params.from) ?? today - 29);
+  let to = clamp(dayOfKey(params.to) ?? today);
+  if (from > to) [from, to] = [to, from];
+  return { range, from, to };
+}
+
+const RANGE_TEXT = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部" } as const;
+
+/** 期間的文字：「近 7 天」「全部」或「11/20–12/5」（跨年時寫年份） */
+export function periodLabel(p: DashboardPeriod): string {
+  if (p.range !== "custom") return RANGE_TEXT[p.range];
+  const md = (d: number) => {
+    const [y, m, dd] = dayKeyOf(d).split("-");
+    return { y, text: `${Number(m)}/${Number(dd)}` };
+  };
+  const a = md(p.from ?? p.to);
+  const b = md(p.to);
+  if (p.from === p.to) return a.text;
+  return a.y === b.y ? `${a.text}–${b.text}` : `${a.y}/${a.text}–${b.y}/${b.text}`;
+}
+
+/** 日期欄用的 YYYY-MM-DD */
+export const dayInputValue = (day: number) => dayKeyOf(day);
+
 
 interface QuestionLite {
   id: string;
@@ -47,7 +100,7 @@ export interface DashboardInput {
   tags: QuestionTag[]; // 至少涵蓋期間內答錯的題目
   chapters: Chapter[];
   subjects: Subject[];
-  range: DashboardRange;
+  period: DashboardPeriod;
   now?: Date;
 }
 
@@ -75,6 +128,9 @@ export interface StubbornQuestion {
 
 export interface DashboardData {
   range: DashboardRange;
+  period: DashboardPeriod;
+  /** 「近 7 天」「全部」或「11/20–12/5」 */
+  periodLabel: string;
   kpi: {
     answered: number;
     accuracy: number | null;
@@ -96,12 +152,14 @@ const pct = (correct: number, total: number) =>
   total === 0 ? null : Math.round((correct / total) * 100);
 
 export function computeDashboard(input: DashboardInput): DashboardData {
-  const { states, activity, questions, tags, chapters, subjects, range } = input;
+  const { states, activity, questions, tags, chapters, subjects, period } = input;
+  const range = period.range;
   const now = input.now ?? new Date();
   const today = taipeiDay(now);
-  const days = DASHBOARD_RANGES[range];
-  const since = rangeStart(range, today);
-  const prevSince = days == null ? null : today - 2 * days + 1;
+  const since = period.from;
+  const until = period.to;
+  // 前一段＝緊接在前、同樣長度的期間
+  const prevSince = since == null ? null : since - (until - since + 1);
 
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
   const subjectById = new Map(subjects.map((s) => [s.id, s]));
@@ -123,7 +181,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   const cur =
     since == null
       ? { correct: activity?.totalCorrect ?? 0, wrong: activity?.totalWrong ?? 0 }
-      : sumDays(since, today);
+      : sumDays(since, until);
   const answered = cur.correct + cur.wrong;
   const accuracy = pct(cur.correct, answered);
   const prev = since == null || prevSince == null ? { correct: 0, wrong: 0 } : sumDays(prevSince, since - 1);
@@ -142,12 +200,12 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   // 全部：從第一次作答那天畫起（days 只留最近 400 天）；超過 60 天改成每週一根，不然長條太細
   const chartFrom =
     since ?? Math.max(Math.min(activity?.firstDay ?? today, today - 13), today - 399);
-  const chartLen = today - chartFrom + 1;
+  const chartLen = until - chartFrom + 1;
   const bucket = chartLen > 60 ? 7 : 1;
   const bars = Math.ceil(chartLen / bucket);
   const dailyBars = Array.from({ length: bars }, (_, i) => {
-    // 最後一根對齊今天，第一根可能不滿一週
-    const end = today - (bars - 1 - i) * bucket;
+    // 最後一根對齊期間最後一天，第一根可能不滿一週
+    const end = until - (bars - 1 - i) * bucket;
     const start = Math.max(chartFrom, end - bucket + 1);
     const v = sumDays(start, end);
     const day = dayKeyOf(start);
@@ -157,7 +215,8 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   const dailyUnit: "day" | "week" = bucket === 7 ? "week" : "day";
 
   // ===== 弱點章節：期間內做過、最近一次答錯的題數 >= WEAK_SPOT_MIN =====
-  const inRange = since == null ? states : states.filter((s) => s.lastDay >= since);
+  // 作答狀態只記每題最後一次作答日：期間＝最後一次作答落在期間內的題
+  const inRange = states.filter((s) => (since == null || s.lastDay >= since) && s.lastDay <= until);
   const chapterAgg = new Map<number, { wrongIds: Set<string>; correct: number; total: number }>();
   const wrongIdsInRange = new Set<string>();
   for (const s of inRange) {
@@ -240,6 +299,8 @@ export function computeDashboard(input: DashboardInput): DashboardData {
 
   return {
     range,
+    period,
+    periodLabel: periodLabel(period),
     kpi: {
       answered,
       accuracy,
@@ -257,9 +318,8 @@ export function computeDashboard(input: DashboardInput): DashboardData {
 }
 
 /** 給 loader 用：期間內做過、最近一次答錯的題目 id(只需要查這些題的 tags) */
-export function wrongIdsInRange(states: QuestionState[], range: DashboardRange, now = new Date()) {
-  const since = rangeStart(range, taipeiDay(now));
+export function wrongIdsInRange(states: QuestionState[], period: DashboardPeriod) {
   return states
-    .filter((s) => !s.lastCorrect && (since == null || s.lastDay >= since))
+    .filter((s) => !s.lastCorrect && (period.from == null || s.lastDay >= period.from) && s.lastDay <= period.to)
     .map((s) => s.questionId);
 }
