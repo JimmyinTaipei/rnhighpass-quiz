@@ -15,11 +15,11 @@ import { taipeiDay } from "./spaced-review";
 /** 弱點章節 / 標籤至少要錯幾題才顯示；只錯 1、2 題的不算趨勢 */
 export const WEAK_SPOT_MIN = 3;
 
-export const DASHBOARD_RANGES = { "7": 7, "30": 30, all: null } as const;
+export const DASHBOARD_RANGES = { "7": 7, "14": 14, "30": 30, all: null } as const;
 export type DashboardRange = keyof typeof DASHBOARD_RANGES;
 
 export function parseRange(raw: string | undefined): DashboardRange {
-  return raw === "7" || raw === "all" ? raw : "30";
+  return raw === "7" || raw === "14" || raw === "all" ? raw : "30";
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;

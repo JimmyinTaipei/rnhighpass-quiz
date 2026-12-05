@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { DailyChart } from "./DailyChart";
 import { stripQuestionLinks } from "@/components/mock-exam/RichText";
 
-const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "30": "近 30 天", all: "全部" };
+const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部" };
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: React.ReactNode }) {
   return (
