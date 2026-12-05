@@ -75,21 +75,15 @@ const ADMIN_TABLES = new Set([
 
 /**
  * --strict 模式下，允許直接存取「內容表」的檔案白名單。
- * - src/lib/content/supabase-source.ts：P1 新增的 Supabase 來源層（D4 退路／D5 dev mode），P3 移除
- * - src/lib/actions.ts：僅限管理後台編輯題目與比較表的兩個 action，P2 改寫 content_edits 後移除
+ * - src/lib/content/supabase-source.ts：P1 新增的 Supabase 來源層（D4 退路），P3 移除
+ * （src/lib/actions.ts 的 updateQuestion／updateTable 已於 P2 改寫 content_edits，不再存取內容表）
  */
 const CONTENT_ALLOWLIST = [
   {
     file: "src/lib/content/supabase-source.ts",
     tables: null, // null 代表全部內容表皆允許
     functions: null,
-    reason: "P1 內容讀取層，供 CONTENT_SOURCE=supabase 或 dev mode 使用；P3 移除",
-  },
-  {
-    file: "src/lib/actions.ts",
-    tables: new Set(["questions", "tables_"]),
-    functions: new Set(["updateQuestion", "updateTable"]),
-    reason: "管理後台編輯題目與比較表；P2 改寫 content_edits 後移除",
+    reason: "P1 內容讀取層，供 CONTENT_SOURCE=supabase 退路使用；P3 移除",
   },
 ];
 

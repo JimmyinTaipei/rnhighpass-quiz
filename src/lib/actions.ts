@@ -21,6 +21,15 @@ import {
   REQUIRED_QUESTION_FIELDS,
   type EditableQuestionField,
 } from "./question-fields";
+import { staticSource } from "./content/static-source";
+import {
+  applyQuestionEdit,
+  applyTableEdit,
+  CONTENT_EDITS_TABLE_MISSING_REASON,
+  isContentEditsTableMissingError,
+  isPlainObject,
+  type ContentEditKind,
+} from "./content/content-edits";
 
 /**
  * 單題作答(題卡模式)。quizMode 保留在介面上方便日後統計，D1 起不再存。
@@ -134,17 +143,110 @@ export async function setDevMode(on: boolean): Promise<{ ok: boolean; reason?: s
   return { ok: true };
 }
 
+interface PendingEditRow {
+  id: number;
+  fields: Record<string, unknown>;
+  createdAt: string;
+}
+
 /**
- * dev mode：更新一題的內容。
+ * 查詢某一 target 尚未套用（applied_at is null）的待套用修改。
+ * 0019 尚未套用時回傳清楚的錯誤訊息「待套用修改表尚未建立」，讓前端表單優雅提示且畫面不壞。
+ */
+async function readPendingContentEdit(
+  supabase: SupabaseServer,
+  kind: ContentEditKind,
+  targetId: string,
+): Promise<{ ok: true; pending: PendingEditRow | null } | { ok: false; reason: string }> {
+  const { data, error } = await supabase
+    .from("content_edits")
+    .select("id, fields, created_at")
+    .eq("kind", kind)
+    .eq("target_id", targetId)
+    .is("applied_at", null)
+    .order("id", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    if (isContentEditsTableMissingError(error)) {
+      return { ok: false, reason: CONTENT_EDITS_TABLE_MISSING_REASON };
+    }
+    return { ok: false, reason: error.message };
+  }
+  if (!data) return { ok: true, pending: null };
+  return {
+    ok: true,
+    pending: {
+      id: data.id as number,
+      fields: isPlainObject(data.fields) ? data.fields : {},
+      createdAt:
+        typeof data.created_at === "string" ? data.created_at : new Date().toISOString(),
+    },
+  };
+}
+
+/**
+ * 寫入 content_edits：同一 target 還有未套用的那筆就合併 fields（新值覆蓋舊值），沒有就新增。
+ */
+async function writePendingContentEdit(
+  supabase: SupabaseServer,
+  userId: string,
+  kind: ContentEditKind,
+  targetId: string,
+  pending: PendingEditRow | null,
+  mergedFields: Record<string, unknown>,
+): Promise<{ ok: true } | { ok: false; reason: string }> {
+  if (pending) {
+    const { data: updated, error } = await supabase
+      .from("content_edits")
+      .update({
+        fields: mergedFields,
+        user_id: userId,
+        created_at: new Date().toISOString(),
+      })
+      .eq("id", pending.id)
+      .is("applied_at", null)
+      .select("id");
+    if (error) {
+      if (isContentEditsTableMissingError(error)) {
+        return { ok: false, reason: CONTENT_EDITS_TABLE_MISSING_REASON };
+      }
+      return { ok: false, reason: error.message };
+    }
+    // RLS 擋下的 update 不會回錯誤，只會是 0 列——要自己檢查
+    if (!updated || updated.length === 0) return { ok: false, reason: "沒有寫入權限" };
+    return { ok: true };
+  }
+
+  const { data: inserted, error } = await supabase
+    .from("content_edits")
+    .insert({
+      kind,
+      target_id: targetId,
+      fields: mergedFields,
+      user_id: userId,
+    })
+    .select("id");
+  if (error) {
+    if (isContentEditsTableMissingError(error)) {
+      return { ok: false, reason: CONTENT_EDITS_TABLE_MISSING_REASON };
+    }
+    return { ok: false, reason: error.message };
+  }
+  if (!inserted || inserted.length === 0) return { ok: false, reason: "沒有寫入權限" };
+  return { ok: true };
+}
+
+/**
+ * dev mode：更新一題的內容（S1 P2：改寫 content_edits 待套用修改，不再直接 UPDATE questions）。
  *
- * 三層防護，缺一不可：
- *  1. 這裡自己驗 admin —— Server Action 是公開的 POST 端點，Next 16 文件明講
- *     「只在已登入頁面渲染表單」不是安全邊界，所以不能只靠沒渲染按鈕。
- *  2. Postgres RLS 的 "admin can update questions" policy(migration 0005)。
- *  3. GRANT 只開放內容欄位的 update，結構性欄位連授權都沒有。
+ * 雙層防護：
+ *  1. 這裡自己驗 admin —— Server Action 是公開的 POST 端點，不能只靠前端不渲染按鈕。
+ *  2. Postgres RLS（migration 0019）：只有 admins 表內的人能讀寫 content_edits。
  *
- * 另外會把「真的有變動」的欄位記進 edited_fields，讓 sync_all.py 之後不要用
- * markdown 把它蓋回去(見 database/scripts/lib/db.py 的 protect_columns)。
+ * 同一題若已有未套用的待套用修改，將新值合併進該筆的 fields（新值覆蓋舊值），否則新增一筆；
+ * 寫入前照舊記錄一筆 admin_edit_log。
  */
 export async function updateQuestion(
   questionId: string,
@@ -158,7 +260,7 @@ export async function updateQuestion(
   }
 
   // 只信任白名單欄位，其餘一律丟掉
-  const clean: Record<string, string | null> = {};
+  const clean: Partial<Record<EditableQuestionField, string | null>> = {};
   for (const field of EDITABLE_QUESTION_FIELDS) {
     const value = patch[field];
     if (typeof value !== "string") continue;
@@ -170,41 +272,42 @@ export async function updateQuestion(
     // 「四欄都空就 fallback 到 explanation_text」的邏輯會失準
     clean[field] = trimmed === "" ? null : trimmed;
   }
-  if (Object.keys(clean).length === 0) return { ok: false, reason: "沒有要更新的欄位" };
+  const cleanEntries = Object.entries(clean) as [EditableQuestionField, string | null][];
+  if (cleanEntries.length === 0) return { ok: false, reason: "沒有要更新的欄位" };
 
-  // 跟現值比對，只把「真的改了」的欄位記進 edited_fields
-  const { data: current, error: readError } = await supabase
-    .from("questions")
-    .select("*")
-    .eq("id", questionId)
-    .maybeSingle();
-  if (readError) return { ok: false, reason: readError.message };
-  if (!current) return { ok: false, reason: "找不到這一題" };
+  // 基準內容來自靜態檔，再疊加既有未套用的 content_edits，比對出真正有變動的欄位
+  const [baseQuestion] = await staticSource.getQuestionsByIds([questionId]);
+  if (!baseQuestion) return { ok: false, reason: "找不到這一題" };
 
-  const changed: string[] = [];
-  for (const [field, value] of Object.entries(clean)) {
-    if ((current as Record<string, unknown>)[field] !== value) changed.push(field);
+  const pendingRes = await readPendingContentEdit(supabase, "question", questionId);
+  if (!pendingRes.ok) return { ok: false, reason: pendingRes.reason };
+  const { pending } = pendingRes;
+
+  const current = pending
+    ? applyQuestionEdit(baseQuestion, { fields: pending.fields, createdAt: pending.createdAt })
+    : baseQuestion;
+
+  const changed: EditableQuestionField[] = [];
+  for (const [field, value] of cleanEntries) {
+    if (current[field] !== value) changed.push(field);
   }
   if (changed.length === 0) return { ok: true };
 
-  const previous: string[] = Array.isArray(current.edited_fields) ? current.edited_fields : [];
-  const edited_fields = [...new Set([...previous, ...changed])];
-
-  const before = Object.fromEntries(
-    changed.map((f) => [f, (current as Record<string, unknown>)[f]]),
-  );
-  const after = Object.fromEntries(changed.map((f) => [f, clean[f]]));
+  const before = Object.fromEntries(changed.map((f) => [f, current[f]]));
+  const after = Object.fromEntries(changed.map((f) => [f, clean[f] ?? null]));
   const logError = await logAdminEdit(supabase, userId, "question", questionId, before, after);
   if (logError) return { ok: false, reason: `編輯紀錄寫入失敗：${logError}` };
 
-  const { data: updated, error } = await supabase
-    .from("questions")
-    .update({ ...clean, edited_fields, edited_at: new Date().toISOString() })
-    .eq("id", questionId)
-    .select("id");
-  if (error) return { ok: false, reason: error.message };
-  // RLS 擋下的 update 不會回錯誤，只會是 0 列——要自己檢查
-  if (!updated || updated.length === 0) return { ok: false, reason: "沒有寫入權限" };
+  const mergedFields: Record<string, unknown> = { ...(pending?.fields ?? {}), ...after };
+  const writeRes = await writePendingContentEdit(
+    supabase,
+    userId,
+    "question",
+    questionId,
+    pending,
+    mergedFields,
+  );
+  if (!writeRes.ok) return { ok: false, reason: writeRes.reason };
 
   // Next 16：用 refresh() 而不是 revalidatePath()。本專案每頁都讀 cookies()，
   // 都是 dynamic、Data Cache 裡沒東西，revalidateTag 會是 no-op；
@@ -215,9 +318,9 @@ export async function updateQuestion(
 }
 
 /**
- * dev mode：更新一張比較表(標題、說明、表頭、內容)。
- * 防護與 updateQuestion 相同：action 驗 admin → 資料形狀驗證 → RLS / 欄位 GRANT
- * (migration 0010)。改過的欄位記進 tables_.edited_fields，sync 時不會被蓋掉。
+ * dev mode：更新一張比較表（標題、說明、表頭、內容）。
+ * S1 P2：改寫 content_edits（同一表未套用就合併 fields，沒有就新增），不再直接 UPDATE tables_；
+ * admin_edit_log 照寫。
  */
 export async function updateTable(
   tableId: string,
@@ -232,13 +335,16 @@ export async function updateTable(
   if (!parsed.ok) return { ok: false, reason: parsed.reason };
   const next = parsed.value;
 
-  const { data: current, error: readError } = await supabase
-    .from("tables_")
-    .select("title, reason, headers, rows, edited_fields")
-    .eq("id", tableId)
-    .maybeSingle();
-  if (readError) return { ok: false, reason: readError.message };
-  if (!current) return { ok: false, reason: "找不到這張表" };
+  const baseTable = await staticSource.getTable(tableId);
+  if (!baseTable) return { ok: false, reason: "找不到這張表" };
+
+  const pendingRes = await readPendingContentEdit(supabase, "table", tableId);
+  if (!pendingRes.ok) return { ok: false, reason: pendingRes.reason };
+  const { pending } = pendingRes;
+
+  const current = pending
+    ? applyTableEdit(baseTable, { fields: pending.fields, createdAt: pending.createdAt })
+    : baseTable;
 
   const fields = ["title", "reason", "headers", "rows"] as const;
   const changed = fields.filter(
@@ -251,18 +357,16 @@ export async function updateTable(
   const logError = await logAdminEdit(supabase, userId, "table", tableId, before, after);
   if (logError) return { ok: false, reason: `編輯紀錄寫入失敗：${logError}` };
 
-  const previous: string[] = Array.isArray(current.edited_fields) ? current.edited_fields : [];
-  const { data: updated, error } = await supabase
-    .from("tables_")
-    .update({
-      ...after,
-      edited_fields: [...new Set([...previous, ...changed])],
-      edited_at: new Date().toISOString(),
-    })
-    .eq("id", tableId)
-    .select("id");
-  if (error) return { ok: false, reason: error.message };
-  if (!updated || updated.length === 0) return { ok: false, reason: "沒有寫入權限" };
+  const mergedFields: Record<string, unknown> = { ...(pending?.fields ?? {}), ...after };
+  const writeRes = await writePendingContentEdit(
+    supabase,
+    userId,
+    "table",
+    tableId,
+    pending,
+    mergedFields,
+  );
+  if (!writeRes.ok) return { ok: false, reason: writeRes.reason };
 
   refresh();
   return { ok: true };
