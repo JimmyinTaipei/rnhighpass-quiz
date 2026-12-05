@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone Cloudflare Workers have their own package.json and typecheck
+    "workers/**",
   ]),
 ]);
 

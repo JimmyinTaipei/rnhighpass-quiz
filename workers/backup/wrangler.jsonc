@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rnhighpass-backup",
+  "account_id": "966575298a7a680846a981e76ecbf7d4",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-05",
+  // 純排程備份 Worker，不對外開公開網址
+  "workers_dev": false,
+  "preview_urls": false,
+  // 每天 18:00 UTC = 台北時間 02:00 執行
+  "triggers": {
+    "crons": ["0 18 * * *"]
+  },
+  // 私有 R2 bucket（獨立於下載檔，不開公開網域，30 天生命週期見 README.md）
+  "r2_buckets": [
+    {
+      "binding": "BACKUP_BUCKET",
+      "bucket_name": "rnhighpass-backup"
+    }
+  ],
+  // 非機密設定放 vars；機密金鑰 SUPABASE_SERVICE_KEY 由使用者以 wrangler secret put 設定
+  "vars": {
+    "SUPABASE_URL": "https://pmeiwcksmjjnihyvuqqt.supabase.co"
+  },
+  "secrets": {
+    "required": ["SUPABASE_SERVICE_KEY"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}
