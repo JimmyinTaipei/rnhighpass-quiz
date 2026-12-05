@@ -11,7 +11,7 @@
 --   3. 管理統計函式（0016 版）：admin_site_totals、admin_usage_daily、admin_content_heat、
 --      admin_user_summary、admin_hardest_questions 全數正常回傳；非 admin 呼叫被 42501 擋下
 --   4. View：chapter_question_counts（162 章、合計 9,210 題）與改寫後的 exam_papers（135 卷、合計 9,210 題）正常查詢
---   5. 外鍵插入與刪除：user_favorites、error_reports（question_id 與 table_id）、user_answers、
+--   5. 外鍵插入與刪除：user_favorites、error_reports（question_id 與 table_id）、user_answers（0017 已刪則略過）、
 --      slim questions、slim tables_ 正向插入／刪除與無效外鍵 23503 阻擋
 
 begin;
@@ -202,19 +202,23 @@ begin
   end;
 
   -- 4c. user_answers 正向新增與刪除 + 無效 question_id 被 FK 擋
-  insert into user_answers (user_id, question_id, selected_option, is_correct)
-  values (uid_user, sample_q1, 'A', true)
-  returning id into ans_id;
-  delete from user_answers where id = ans_id;
+  --     0017 已刪 user_answers 時略過（窗口依序套 0017 → 0020）
+  if to_regclass('public.user_answers') is null then
+    raise notice 'PASS 7: user_answers already dropped by 0017 — FK check skipped';
+  else
+    execute format('insert into user_answers (user_id, question_id, selected_option, is_correct) values (%L, %L, %L, true) returning id',
+                   uid_user, sample_q1, 'A') into ans_id;
+    execute format('delete from user_answers where id = %s', ans_id);
 
-  begin
-    insert into user_answers (user_id, question_id, selected_option, is_correct)
-    values (uid_user, '999-9_NO_SUCH_Q', 'A', false);
-    raise exception 'FAIL: invalid question_id in user_answers should fail FK';
-  exception
-    when foreign_key_violation then
-      raise notice 'PASS 7: user_answers FK insert/delete & invalid FK blocked (SQLSTATE %)', sqlstate;
-  end;
+    begin
+      execute format('insert into user_answers (user_id, question_id, selected_option, is_correct) values (%L, %L, %L, false)',
+                     uid_user, '999-9_NO_SUCH_Q', 'A');
+      raise exception 'FAIL: invalid question_id in user_answers should fail FK';
+    exception
+      when foreign_key_violation then
+        raise notice 'PASS 7: user_answers FK insert/delete & invalid FK blocked (SQLSTATE %)', sqlstate;
+    end;
+  end if;
 
   -- ===== 5. 管理統計函式測試（5 支 RPC 全部驗證） =====
   perform set_config('request.jwt.claim.sub', uid_admin::text, true);

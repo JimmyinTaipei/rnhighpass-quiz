@@ -580,10 +580,8 @@ export async function deleteMyData(confirmText: string): Promise<{ ok: boolean; 
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
   const userId = userData.user.id;
 
-  // user_answers 是 D1 之前的舊表(只剩備份、不再寫入)，0017 套用前保留一併刪除
-  const [answers, papers, activity, favorites, knowledge, tables, lastVisit, plans] =
+  const [papers, activity, favorites, knowledge, tables, lastVisit, plans] =
     await Promise.all([
-      supabase.from("user_answers").delete().eq("user_id", userId),
       supabase.from("user_paper_state").delete().eq("user_id", userId),
       supabase.from("user_activity").delete().eq("user_id", userId),
       supabase.from("user_favorites").delete().eq("user_id", userId),
@@ -600,7 +598,6 @@ export async function deleteMyData(confirmText: string): Promise<{ ok: boolean; 
   const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
 
   const error =
-    answers.error ??
     papers.error ??
     activity.error ??
     favorites.error ??
