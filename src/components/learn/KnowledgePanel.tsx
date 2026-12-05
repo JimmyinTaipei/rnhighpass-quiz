@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { animate, motion, useDragControls, useReducedMotion, type PanInfo } from "motion/react";
 import { Maximize2, X } from "lucide-react";
 import { EASE_DRAWER } from "@/lib/motion";
@@ -32,7 +32,19 @@ const DISMISS_VELOCITY = 400;
  * 點關閉或背景時先播退場(手機滑回底部、md 以上滑回右邊)再 router.back();
  * 手機可以抓著上方標題列往下拉關閉。Esc 是鍵盤操作，直接關、不播動畫。
  */
-export function KnowledgePanel({ title, fullHref, children }: KnowledgePanelProps) {
+/**
+ * 外層依目前路徑決定要不要顯示面板：
+ * 取代原本的 `@panel/[...catchAll]/page.tsx`（那個根層 catch-all 會攔截全站未匹配網址，
+ * 導致不存在的頁面回傳 HTTP 200 Soft-404）。當使用者從面板點連結離開 `/k/...` 時，
+ * 這裡立即卸載面板，保留正確的 HTTP 404 與平滑的導航收合。
+ */
+export function KnowledgePanel(props: KnowledgePanelProps) {
+  const pathname = usePathname();
+  if (!pathname.startsWith("/k/")) return null;
+  return <KnowledgePanelSheet key={pathname} {...props} />;
+}
+
+function KnowledgePanelSheet({ title, fullHref, children }: KnowledgePanelProps) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
