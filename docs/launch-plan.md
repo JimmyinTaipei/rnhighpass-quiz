@@ -55,7 +55,7 @@
 | M2 | S1 P0、P1：題目改讀靜態檔 | Neon（S1 線）→ Opus | ✅ 12-05 合併部署（CPU 與舊版相當、章節頁快 2–3 倍） |
 | M3 | S1 P4：每日備份 | Neon（S1 線）→ Opus；使用者貼金鑰 | 🟡 程式已合併、R2 bucket `rnhighpass-backup`＋30 天生命週期已建；**等使用者帶金鑰部署 Worker** |
 | M5 | 全域題目範圍（D-1） | Neon（D 線）→ Opus | ✅ 12-04 部署 |
-| M6 | 國考模式精簡版（D-2～D-4），12/24 停損 | Neon（D 線）→ Opus | 🟡 D-2、D-3 已合併（等 0018 才會顯示）；剩 D-4 |
+| M6 | 國考模式精簡版（D-2～D-4），12/24 停損 | Neon（D 線）→ Opus | ✅ 12-05 D-2～D-4 部署 519b5b86（登入後的目標等 0018 才會顯示） |
 | M7 | 115-3 OP、PC 詳解 | — | ✅ 12-03 已審並套進 01／02；12-04 補 ref「AI生成」 |
 | M9 | **Supabase 窗口**：一次套用 0017–0020（見下） | Opus | ⬜ |
 | M8 | 發布檢查：`quiz.rnhighpass.com`、OAuth 發布、隱私頁、手機實機走查、用量觀察 | Opus＋使用者 | ⬜ |
@@ -88,6 +88,7 @@
 
 | migration | 內容 | 來自 | 前提 |
 |---|---|---|---|
+| `0013_user_last_visit.sql`（補 delete policy 與 grant） | 「上次看到哪裡」的表，**正式庫從沒套過**（D-4 發現；程式已在讀寫） | 既有 | 先補 delete 再套 |
 | `0017_drop_user_answers.sql` | 刪舊作答表，`deleteMyData` 拿掉那一行（原 M4） | D1 收尾 | 12/11 之後 |
 | `0018_user_plans.sql` | 國考目標表 | D 線 D-2 | D-2 審過 |
 | `0019_content_edits.sql` | 後台改題的「待套用修改」 | S1 P2 | P2 審過 |
