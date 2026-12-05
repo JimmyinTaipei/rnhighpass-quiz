@@ -1,35 +1,38 @@
-"""把網站讀取題目、章節、標籤、比較表、考點筆記所需的靜態 JSON 從 Supabase 匯出。
+"""把網站讀取題目、章節、標籤、比較表、考點筆記所需的靜態 JSON 匯出至 public/content-data/。
 
-對應規格：docs/specs/s1-static-content.md 第四節、第五節 P1。
-P1 先從 Supabase 唯讀匯出（D6），保證輸出與線上資料庫逐字相同；P3 再改為直接讀分章題本。
+對應規格：docs/specs/s1-static-content.md 第四節、第五節 P1／P3。
+P3 起預設改為 --from-source：直接用 database/scripts/lib/parse_*.py 從「多保命護理分章」
+來源檔產生，完全不連資料庫；同時暫時保留 --from-supabase 選項作為過渡期備援（預定發布
+後一週移除）。
 
-輸出目錄：public/content-data/
+輸出目錄：public/content-data/（可用 --out-dir 指定其他目錄做比對）
   - meta.json                subjects、chapters、exam_groups、exam_papers、topics、三個題數 view、sittings
   - papers/<考卷>.json        每份考卷的完整題目（questions 全部欄位 + tags、chapters、table_ids、images）
   - chapters/<chapter_id>.json 該章 topics、主章題目、跨章收錄題（加速章節頁讀取）、考點筆記（cards + bullets）
   - tables.json              全部比較表（tables_ 全部欄位 + question_ids）
-  - tags.json                疾病標籤（dz）→ 題號清單、Postgres 排序順序、limit 1000 標籤樣本
+  - tags.json                疾病標籤（dz）→ 題號清單、en_US 排序順序、limit 1000 標籤樣本
   - version.json             匯出時間、各檔 SHA-256 雜湊、題數與各類筆數（內容沒變時逐位元穩定，D7）
 
 用法（在 rnhighpass-quiz/ 底下）：
-    database/.venv/bin/python database/scripts/export_static_content.py
+    database/.venv/bin/python database/scripts/export_static_content.py                # 預設 --from-source
+    database/.venv/bin/python database/scripts/export_static_content.py --from-source  # 明確指定從分章題本匯出
+    database/.venv/bin/python database/scripts/export_static_content.py --from-supabase # 過渡期備援：從 Supabase 唯讀匯出
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lib.db import get_connection  # noqa: E402
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = PROJECT_ROOT / "public" / "content-data"
+DEFAULT_OUT_DIR = PROJECT_ROOT / "public" / "content-data"
 CROSS_PLACEMENT_FILE = PROJECT_ROOT / "src" / "data" / "cross-placement.json"
 MAX_SINGLE_FILE_BYTES = 5 * 1024 * 1024  # 規格第四節規則 2：單檔不超過 5 MB
 
@@ -63,11 +66,12 @@ def load_cross_placement() -> dict[str, dict[str, list[str]]]:
     return json.loads(CROSS_PLACEMENT_FILE.read_text(encoding="utf-8"))
 
 
-def write_if_changed(path: Path, content: str) -> tuple[int, str]:
+def write_if_changed(path: Path, content: str, base_root: Path) -> tuple[int, str]:
     raw = content.encode("utf-8")
     if len(raw) > MAX_SINGLE_FILE_BYTES:
+        rel = path.relative_to(base_root) if path.is_relative_to(base_root) else path
         raise RuntimeError(
-            f"單檔超過 5 MB 上限：{path.relative_to(PROJECT_ROOT)} = {len(raw) / (1024 * 1024):.2f} MB"
+            f"單檔超過 5 MB 上限：{rel} = {len(raw) / (1024 * 1024):.2f} MB"
         )
     digest = hashlib.sha256(raw).hexdigest()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -92,7 +96,10 @@ def fetch_json_rows(cur, sql: str) -> list[dict]:
     return [row[0] for row in cur.fetchall()]
 
 
-def main() -> None:
+def load_dataset_from_supabase() -> dict:
+    """過渡期備援（P1 原路徑）：從 Supabase 唯讀查詢全部靜態內容。"""
+    from lib.db import get_connection  # 延遲載入，確保 --from-source 完全不依賴 psycopg2/.env
+
     conn = get_connection()
     # 嚴格唯讀，絕不對正式資料庫寫入；UTC 與 PostgREST 一致，確保 timestamptz 序列化逐字相同
     conn.set_session(readonly=True, autocommit=True)
@@ -144,22 +151,15 @@ def main() -> None:
                 for tid, cid, cnt in cur.fetchall()
             ]
 
-            # 照 Postgres 預設 en_US.UTF-8 排序取全部題目（與 data.ts 的 .order("id") 完全一致）
             questions = fetch_json_rows(
                 cur,
                 "SELECT row_to_json(t) FROM (SELECT * FROM questions ORDER BY id) t",
             )
-
-            # question_tags 照插入序 id 排序（與分章題本原始標籤順序及 Postgres Bitmap Heap Scan 一致）
             all_tags = fetch_json_rows(
                 cur,
-                "SELECT row_to_json(t) FROM ("
-                "  SELECT * FROM question_tags ORDER BY id"
-                ") t",
+                "SELECT row_to_json(t) FROM (SELECT * FROM question_tags ORDER BY id) t",
             )
 
-            # 疾病標籤索引：照 idx_question_tags_value (tag_type, tag_value) + ctid，
-            # 與 PostgREST .eq("tag_type", "dz").eq("tag_value", tag).limit(max) 順序一致
             cur.execute(
                 "SELECT tag_value, question_id FROM question_tags"
                 " WHERE tag_type = 'dz'"
@@ -167,33 +167,27 @@ def main() -> None:
             )
             dz_rows = cur.fetchall()
 
-            # 疾病標籤示範樣本：與 getDiseaseTagSample 的 limit(1000) 查詢完全一致
             cur.execute(
                 "SELECT tag_value FROM question_tags WHERE tag_type = 'dz' LIMIT 1000"
             )
             dz_sample_counter = Counter(r[0] for r in cur.fetchall())
 
-            # question_chapters 照 PK (question_id, chapter_id) 排序
             cur.execute(
                 "SELECT question_id, chapter_id FROM question_chapters ORDER BY question_id, chapter_id"
             )
             q_chapter_rows = cur.fetchall()
 
-            # question_tables 照 PK (question_id, table_id) 排序
             cur.execute(
                 "SELECT question_id, table_id FROM question_tables ORDER BY question_id, table_id"
             )
             q_table_rows = cur.fetchall()
 
-            # tables_ 照 getAllTables 的 order("scope").order("subject_id").order("title") 排序
             tables = fetch_json_rows(
                 cur,
                 "SELECT row_to_json(t) FROM ("
                 "  SELECT * FROM tables_ ORDER BY scope, subject_id, title, id"
                 ") t",
             )
-
-            # images 照 (question_id, filename, id) 排序
             images = fetch_json_rows(
                 cur,
                 "SELECT row_to_json(t) FROM ("
@@ -202,8 +196,6 @@ def main() -> None:
                 "  ORDER BY question_id, filename, id"
                 ") t",
             )
-
-            # knowledge_cards + card_bullets 照 getCardsByChapter 排序
             cards = fetch_json_rows(
                 cur,
                 "SELECT row_to_json(t) FROM (SELECT * FROM knowledge_cards ORDER BY node_id) t",
@@ -214,6 +206,385 @@ def main() -> None:
             bullet_rows = cur.fetchall()
     finally:
         conn.close()
+
+    return {
+        "subjects": subjects,
+        "chapters": chapters,
+        "exam_groups": exam_groups,
+        "exam_papers": exam_papers,
+        "topics": topics,
+        "chapter_question_counts": chapter_question_counts,
+        "chapter_card_counts": chapter_card_counts,
+        "table_chapter_counts": table_chapter_counts,
+        "questions": questions,
+        "all_tags": all_tags,
+        "dz_rows": dz_rows,
+        "dz_sample_counter": dz_sample_counter,
+        "q_chapter_rows": q_chapter_rows,
+        "q_table_rows": q_table_rows,
+        "tables": tables,
+        "images": images,
+        "cards": cards,
+        "bullet_rows": bullet_rows,
+    }
+
+
+def load_dataset_from_source(id_map_meta_path: Path) -> dict:
+    """直接從「多保命護理分章」解析全部靜態內容（S1 P3，完全不連資料庫）。"""
+    from lib.collation import en_us_nullable_sort_key, en_us_sort_key
+    from lib.common import EXAM_GROUPS, list_subject_dirs, validate_source_paths
+    from lib.id_allocator import allocate_chapter_ids, allocate_topic_ids, load_existing_id_maps
+    from lib.parse_cards import parse_all_cards
+    from lib.parse_chapters import natural_key_from, parse_all_chapters
+    from lib.parse_images import parse_all_images
+    from lib.parse_tables import parse_all_tables
+
+    validate_source_paths()
+
+    subjects_raw = list_subject_dirs()
+    _subjects2, chapters_raw, topics_by_chapter, questions_raw = parse_all_chapters()
+    cards_raw, bullets_raw, _concept_nodes, _concepts, _concept_questions = parse_all_cards()
+    tables_raw, question_tables_from_apply, _seen_qt, ref_to_table_id = parse_all_tables()
+    images_raw = parse_all_images()
+
+    existing_chapter_ids, existing_topic_ids = load_existing_id_maps(id_map_meta_path)
+    chapter_pk_by_subj_no = allocate_chapter_ids(chapters_raw, existing_chapter_ids)
+    topic_pk = allocate_topic_ids(topics_by_chapter, chapter_pk_by_subj_no, existing_topic_ids)
+
+    # ---------- subjects / exam_groups ----------
+    subjects = sorted(
+        [
+            {"id": s["id"], "name": s["name"], "order_index": int(s["order_index"])}
+            for s in subjects_raw
+        ],
+        key=lambda s: (s["order_index"], en_us_sort_key(s["id"])),
+    )
+
+    exam_groups = sorted(
+        [{"id": k, "name": v} for k, v in EXAM_GROUPS.items()],
+        key=lambda g: en_us_sort_key(g["id"]),
+    )
+
+    # ---------- chapters ----------
+    chapters = []
+    chapter_pk_by_full_title: dict[str, int] = {}
+    chapter_key_to_full_title: dict[tuple[str, str], str] = {}
+    for ch in chapters_raw:
+        ck = (ch["subject_id"], ch["chapter_no"])
+        cid = chapter_pk_by_subj_no[ck]
+        chapter_pk_by_full_title[ch["full_title"]] = cid
+        chapter_key_to_full_title[ck] = ch["full_title"]
+        chapters.append(
+            {
+                "id": cid,
+                "subject_id": ch["subject_id"],
+                "chapter_no": ch["chapter_no"],
+                "title": ch["title"],
+                "full_title": ch["full_title"],
+                "order_index": int(ch["order_index"]),
+            }
+        )
+    chapters.sort(key=lambda c: (en_us_sort_key(c["subject_id"]), c["order_index"], c["id"]))
+
+    # ---------- topics ----------
+    topics = []
+    topic_to_chapter: dict[int, int] = {}
+    for ck, ts in topics_by_chapter.items():
+        cid = chapter_pk_by_subj_no[ck]
+        for t in ts:
+            tid = topic_pk[(cid, t["natural_key"])]
+            parent_id = (
+                topic_pk.get((cid, natural_key_from(t["parent_key"])))
+                if t["level"] == 3
+                else None
+            )
+            topic_to_chapter[tid] = cid
+            topics.append(
+                {
+                    "id": tid,
+                    "chapter_id": cid,
+                    "parent_topic_id": parent_id,
+                    "level": int(t["level"]),
+                    "heading_text": t["heading_text"],
+                    "is_empty": bool(t["is_empty"]),
+                    "order_index": int(t["order_index"]),
+                    "natural_key": t["natural_key"],
+                }
+            )
+    topics.sort(key=lambda t: (t["chapter_id"], t["order_index"], t["id"]))
+
+    # ---------- questions（主章挑選規則與 sync_all.py 完全相同） ----------
+    occurrences_by_id: dict[str, list[dict]] = defaultdict(list)
+    for q in questions_raw:
+        occurrences_by_id[q["id"]].append(q)
+
+    canonical: dict[str, dict] = {}
+    for qid, occs in occurrences_by_id.items():
+        home = None
+        for occ in occs:
+            ft = chapter_key_to_full_title.get((occ["_subject_id"], occ["_chapter_no"]))
+            if ft == occ["chap"]:
+                home = occ
+                break
+        canonical[qid] = home or occs[0]
+
+    known_question_ids = set(canonical.keys())
+
+    questions = []
+    question_topic_id: dict[str, int | None] = {}
+    for qid, occ in canonical.items():
+        cid = chapter_pk_by_subj_no.get((occ["_subject_id"], occ["_chapter_no"]))
+        tid = None
+        if occ.get("topic_key") is not None and cid is not None:
+            tid = topic_pk.get((cid, natural_key_from(occ["topic_key"])))
+        question_topic_id[qid] = tid
+        questions.append(
+            {
+                "id": qid,
+                "source_text": occ["source_text"],
+                "exam_sitting": occ["exam_sitting"],
+                "is_makeup": bool(occ["is_makeup"]),
+                "exam_group_id": occ["exam_group_id"],
+                "question_no": int(occ["question_no"]),
+                "primary_chapter_id": cid,
+                "topic_id": tid,
+                "stem": occ["stem"],
+                "option_a": occ["option_a"],
+                "option_b": occ["option_b"],
+                "option_c": occ["option_c"],
+                "option_d": occ["option_d"],
+                "answer": occ["answer"],
+                "explanation_text": occ["explanation_text"],
+                "ref": occ["ref"],
+                "key_point": occ["key_point"],
+                "correct_reason": occ["correct_reason"],
+                "wrong_options_reason": occ["wrong_options_reason"],
+                "extra_notes": occ["extra_notes"],
+                "edited_fields": [],
+                "edited_at": None,
+            }
+        )
+    questions.sort(key=lambda q: en_us_sort_key(q["id"]))
+
+    # ---------- exam_papers / chapter_question_counts ----------
+    paper_counter: Counter[tuple[str, str, bool]] = Counter()
+    ch_q_counter: Counter[int] = Counter()
+    for q in questions:
+        paper_counter[(q["exam_sitting"], q["exam_group_id"], q["is_makeup"])] += 1
+        tid = q["topic_id"]
+        if tid is not None and tid in topic_to_chapter:
+            ch_q_counter[topic_to_chapter[tid]] += 1
+
+    exam_papers = [
+        {
+            "exam_sitting": sitting,
+            "exam_group_id": group_id,
+            "is_makeup": is_makeup,
+            "question_count": cnt,
+        }
+        for (sitting, group_id, is_makeup), cnt in sorted(
+            paper_counter.items(),
+            key=lambda item: (
+                en_us_sort_key(item[0][0]),
+                item[0][2],
+                en_us_sort_key(item[0][1]),
+            ),
+        )
+    ]
+
+    chapter_question_counts = [
+        [cid, cnt] for cid, cnt in sorted(ch_q_counter.items())
+    ]
+
+    # ---------- question_chapters / question_tags / question_tables ----------
+    qc_pairs: set[tuple[str, int]] = set()
+    qt_pairs: set[tuple[str, str]] = {
+        (r["question_id"], r["table_id"])
+        for r in question_tables_from_apply
+        if r["question_id"] in known_question_ids
+    }
+
+    all_tags: list[dict] = []
+    dz_pairs: list[tuple[str, str]] = []
+    tag_seq = 0
+
+    for q in questions:
+        qid = q["id"]
+        occs = occurrences_by_id[qid]
+
+        seen_tags_for_q: set[tuple[str, str]] = set()
+        for occ in occs:
+            for name in occ["xchap"]:
+                cid = chapter_pk_by_full_title.get(name)
+                if cid is not None:
+                    qc_pairs.add((qid, cid))
+
+            for tag_type, tag_value in occ["tags"]:
+                pair = (tag_type, tag_value)
+                if pair in seen_tags_for_q:
+                    continue
+                seen_tags_for_q.add(pair)
+                tag_seq += 1
+                all_tags.append(
+                    {
+                        "id": tag_seq,
+                        "question_id": qid,
+                        "tag_type": tag_type,
+                        "tag_value": tag_value,
+                    }
+                )
+                if tag_type == "dz":
+                    dz_pairs.append((tag_value, qid))
+
+            if occ["table_path"]:
+                tid = ref_to_table_id.get(occ["table_path"])
+                if tid:
+                    qt_pairs.add((qid, tid))
+
+    q_chapter_rows = sorted(qc_pairs, key=lambda p: (en_us_sort_key(p[0]), p[1]))
+    q_table_rows = sorted(qt_pairs, key=lambda p: (en_us_sort_key(p[0]), en_us_sort_key(p[1])))
+
+    # 疾病標籤索引：對齊 en_US 順序，同標籤內依題號 en_US 確定排序（不再依賴 Postgres heap ctid）
+    dz_rows = sorted(dz_pairs, key=lambda p: (en_us_sort_key(p[0]), en_us_sort_key(p[1])))
+    # 示範樣本：依 idx_question_tags_value (tag_type='dz', tag_value) 索引前 1000 筆統計，與 P1 一致
+    dz_sample_counter = Counter(tag_val for tag_val, _qid in dz_rows[:1000])
+
+    # ---------- tables_ & table_chapter_counts ----------
+    tables = sorted(
+        [
+            {
+                "id": t["id"],
+                "title": t["title"],
+                "reason": t["reason"],
+                "scope": t["scope"],
+                "subject_id": t["subject_id"],
+                "headers": t["headers"],
+                "rows": t["rows"],
+                "edited_fields": [],
+                "edited_at": None,
+            }
+            for t in tables_raw
+        ],
+        key=lambda t: (
+            en_us_sort_key(t["scope"]),
+            en_us_nullable_sort_key(t["subject_id"]),
+            en_us_sort_key(t["title"]),
+            en_us_sort_key(t["id"]),
+        ),
+    )
+
+    tc_counter: Counter[tuple[str, int]] = Counter()
+    for qid, table_id in q_table_rows:
+        tid = question_topic_id.get(qid)
+        if tid is not None and tid in topic_to_chapter:
+            tc_counter[(table_id, topic_to_chapter[tid])] += 1
+
+    table_chapter_counts = [
+        {"chapter_id": cid, "question_count": cnt, "table_id": table_id}
+        for (table_id, cid), cnt in sorted(
+            tc_counter.items(),
+            key=lambda item: (en_us_sort_key(item[0][0]), item[0][1]),
+        )
+    ]
+
+    # ---------- images ----------
+    images = []
+    for idx, img in enumerate(images_raw, start=1):
+        qid = img["question_id"]
+        if qid is not None and qid not in known_question_ids:
+            qid = None
+        images.append(
+            {
+                "id": idx,
+                "filename": img["filename"],
+                "question_id": qid,
+                "option_letter": img["option_letter"],
+                "caption": img["caption"],
+                "image_type": img["image_type"],
+                "source_kind": img["source_kind"],
+                "storage_path": img["storage_path"],
+            }
+        )
+    images.sort(
+        key=lambda im: (
+            en_us_nullable_sort_key(im["question_id"]),
+            en_us_sort_key(im["filename"]),
+            im["id"],
+        )
+    )
+
+    # ---------- knowledge_cards / card_bullets / chapter_card_counts ----------
+    cards = []
+    ch_card_counter: Counter[int] = Counter()
+    for c in cards_raw:
+        cid = chapter_pk_by_subj_no.get((c["subject_id"], c["_chapter_no"]))
+        if cid is not None:
+            ch_card_counter[cid] += 1
+        cards.append(
+            {
+                "node_id": c["node_id"],
+                "subject_id": c["subject_id"],
+                "chapter_id": cid,
+                "card_title": c["card_title"],
+                "card_subtitle": c["card_subtitle"],
+                "status": c["status"],
+            }
+        )
+    cards.sort(key=lambda c: en_us_sort_key(c["node_id"]))
+
+    chapter_card_counts = [
+        [cid, cnt] for cid, cnt in sorted(ch_card_counter.items())
+    ]
+
+    bullet_rows = [
+        (b["card_node_id"], int(b["ordinal"]), b["bullet_text"])
+        for b in sorted(
+            bullets_raw,
+            key=lambda b: (en_us_sort_key(b["card_node_id"]), int(b["ordinal"])),
+        )
+    ]
+
+    return {
+        "subjects": subjects,
+        "chapters": chapters,
+        "exam_groups": exam_groups,
+        "exam_papers": exam_papers,
+        "topics": topics,
+        "chapter_question_counts": chapter_question_counts,
+        "chapter_card_counts": chapter_card_counts,
+        "table_chapter_counts": table_chapter_counts,
+        "questions": questions,
+        "all_tags": all_tags,
+        "dz_rows": dz_rows,
+        "dz_sample_counter": dz_sample_counter,
+        "q_chapter_rows": q_chapter_rows,
+        "q_table_rows": q_table_rows,
+        "tables": tables,
+        "images": images,
+        "cards": cards,
+        "bullet_rows": bullet_rows,
+    }
+
+
+def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None:
+    subjects = dataset["subjects"]
+    chapters = dataset["chapters"]
+    exam_groups = dataset["exam_groups"]
+    exam_papers = dataset["exam_papers"]
+    topics = dataset["topics"]
+    chapter_question_counts = dataset["chapter_question_counts"]
+    chapter_card_counts = dataset["chapter_card_counts"]
+    table_chapter_counts = dataset["table_chapter_counts"]
+    questions = dataset["questions"]
+    all_tags = dataset["all_tags"]
+    dz_rows = dataset["dz_rows"]
+    dz_sample_counter = dataset["dz_sample_counter"]
+    q_chapter_rows = dataset["q_chapter_rows"]
+    q_table_rows = dataset["q_table_rows"]
+    tables = dataset["tables"]
+    images = dataset["images"]
+    cards = dataset["cards"]
+    bullet_rows = dataset["bullet_rows"]
 
     # ---------- 整理關聯資料 ----------
 
@@ -266,7 +637,7 @@ def main() -> None:
         topic_to_chapter[int(topic["id"])] = cid
 
     # 組合每題完整資料（保留 questions 全部欄位 + tags、chapters、table_ids、images）
-    # 並記錄在 Postgres ORDER BY id 下的名次，供後續保持一致順序
+    # 並記錄在 en_US ORDER BY id 下的名次，供後續保持一致順序
     enriched_by_id: dict[str, dict] = {}
     pg_id_rank: dict[str, int] = {}
     questions_by_paper: dict[str, list[dict]] = {}
@@ -291,7 +662,7 @@ def main() -> None:
         if tid is not None and int(tid) in topic_to_chapter:
             questions_by_chapter.setdefault(topic_to_chapter[int(tid)], []).append(entry)
 
-    # 驗證每份考卷對應規則與 exam_papers view 一致
+    # 驗證每份考卷對應規則與 exam_papers 一致
     expected_papers_from_view = {
         (f"{p['exam_sitting']}_makeup_{p['exam_group_id']}" if p["is_makeup"] else f"{p['exam_sitting']}_{p['exam_group_id']}")
         for p in exam_papers
@@ -308,13 +679,13 @@ def main() -> None:
 
     # ---------- 寫入各靜態檔 ----------
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     file_hashes: dict[str, str] = {}
     file_sizes: list[tuple[str, int]] = []
 
     def emit(rel: str, obj: object, *, pretty: bool = False) -> None:
         text = dump_pretty(obj) if pretty else dump_compact(obj)
-        size, digest = write_if_changed(OUT_DIR / rel, text)
+        size, digest = write_if_changed(out_dir / rel, text, PROJECT_ROOT)
         file_hashes[rel] = digest
         file_sizes.append((rel, size))
 
@@ -350,16 +721,14 @@ def main() -> None:
                 "questions": paper_questions,
             },
         )
-    removed_papers = remove_stale_json(OUT_DIR / "papers", expected_paper_files)
+    removed_papers = remove_stale_json(out_dir / "papers", expected_paper_files)
 
     # 3. chapters/<chapter_id>.json
-    # 主章題目依 Postgres ORDER BY id 排序；另附該章 cross-placement.json 參照到的跨章題
-    # （加速章節頁讀取，避免額外展開幾十份考卷檔；若跨章對照更新而未重匯仍會退回讀 papers/）
     cross_placement = load_cross_placement()
     expected_chapter_files: set[str] = set()
     for ch in sorted(chapters, key=lambda c: int(c["id"])):
         cid = int(ch["id"])
-        main_qs = questions_by_chapter.get(cid, [])  # 已依 Postgres ORDER BY id 排序
+        main_qs = questions_by_chapter.get(cid, [])
         main_ids = {q["id"] for q in main_qs}
 
         cross_map = cross_placement.get(ch["full_title"], {})
@@ -386,9 +755,9 @@ def main() -> None:
                 "cards": cards_by_chapter.get(cid, []),
             },
         )
-    removed_chapters = remove_stale_json(OUT_DIR / "chapters", expected_chapter_files)
+    removed_chapters = remove_stale_json(out_dir / "chapters", expected_chapter_files)
 
-    # 4. tables.json（順序維持 Postgres ORDER BY scope, subject_id, title, id）
+    # 4. tables.json
     table_entries = []
     for tbl in tables:
         qids = sorted(
@@ -398,7 +767,7 @@ def main() -> None:
         table_entries.append({**tbl, "question_ids": qids})
     emit("tables.json", {"tables": table_entries})
 
-    # 5. tags.json（另存每題的 dz 標籤清單，維持 question_tags.id 原始順序以逐字對齊 Supabase）
+    # 5. tags.json
     dz_by_tag: dict[str, list[str]] = {}
     dz_tag_order: list[str] = []
     for tag_value, qid in dz_rows:
@@ -406,6 +775,18 @@ def main() -> None:
             dz_by_tag[tag_value] = []
             dz_tag_order.append(tag_value)
         dz_by_tag[tag_value].append(qid)
+
+    # 疾病頁（/diseases/<tag>）最多顯示 60 題：最新梯次在前，同梯次依題號升冪
+    def _newest_first(qid: str) -> tuple[int, int, str]:
+        sitting = qid.split("_", 1)[0]
+        year, _, num = sitting.partition("-")
+        try:
+            return (-int(year), -int(num or 0), qid)
+        except ValueError:
+            return (0, 0, qid)
+
+    for tag_value in dz_by_tag:
+        dz_by_tag[tag_value].sort(key=_newest_first)
 
     dz_by_question: dict[str, list[str]] = {}
     for tag in all_tags:
@@ -434,7 +815,7 @@ def main() -> None:
         "cards": len(cards),
         "disease_tags": len(dz_by_tag),
     }
-    version_path = OUT_DIR / "version.json"
+    version_path = out_dir / "version.json"
     exported_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if version_path.exists():
         try:
@@ -455,15 +836,16 @@ def main() -> None:
         "counts": counts,
         "files": file_hashes,
     }
-    v_size, _ = write_if_changed(version_path, dump_pretty(version_payload))
+    v_size, _ = write_if_changed(version_path, dump_pretty(version_payload), PROJECT_ROOT)
     file_sizes.append(("version.json", v_size))
 
     # ---------- 摘要輸出 ----------
 
     total_bytes = sum(sz for _, sz in file_sizes)
     largest = sorted(file_sizes, key=lambda x: (-x[1], x[0]))[:5]
+    rel_out = out_dir.relative_to(PROJECT_ROOT) if out_dir.is_relative_to(PROJECT_ROOT) else out_dir
     print(
-        f"匯出完成 → {OUT_DIR.relative_to(PROJECT_ROOT)}/\n"
+        f"匯出完成（來源：{source_label}）→ {rel_out}/\n"
         f"  檔案數：{len(file_sizes)} 個（papers {len(expected_paper_files)}、chapters {len(expected_chapter_files)}、其餘 4）\n"
         f"  總大小：{total_bytes / (1024 * 1024):.2f} MB（{total_bytes:,} bytes）\n"
         f"  題數：{len(questions)}、章節：{len(chapters)}、主題：{len(topics)}、比較表：{len(tables)}、筆記卡：{len(cards)}、疾病標籤：{len(dz_by_tag)}"
@@ -473,6 +855,53 @@ def main() -> None:
     print("  最大 5 個檔案：")
     for rel, sz in largest:
         print(f"    {rel:<32} {sz / 1024:>8.1f} KB ({sz / (1024 * 1024):.2f} MB)")
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(
+        description="匯出網站靜態內容檔至 public/content-data/（預設直接從分章題本產生，不連資料庫）。",
+    )
+    src = ap.add_mutually_exclusive_group()
+    src.add_argument(
+        "--from-source",
+        action="store_true",
+        help="從「多保命護理分章」來源檔產生，不連資料庫（預設）",
+    )
+    src.add_argument(
+        "--from-supabase",
+        action="store_true",
+        help="過渡期備援：從 Supabase 唯讀查詢匯出（僅 0020 尚未套用時可用）",
+    )
+    ap.add_argument(
+        "--out-dir",
+        type=Path,
+        default=DEFAULT_OUT_DIR,
+        help="輸出目錄（預設 public/content-data）",
+    )
+    ap.add_argument(
+        "--id-map-from",
+        type=Path,
+        default=None,
+        help="沿用既有 chapters/topics ID 的 meta.json 路徑（預設 public/content-data/meta.json）",
+    )
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    out_dir = args.out_dir.resolve()
+
+    if args.from_supabase:
+        dataset = load_dataset_from_supabase()
+        write_static_bundle(dataset, out_dir, "Supabase（--from-supabase）")
+    else:
+        id_map_path = (
+            args.id_map_from.resolve()
+            if args.id_map_from is not None
+            else (DEFAULT_OUT_DIR / "meta.json")
+        )
+        dataset = load_dataset_from_source(id_map_path)
+        write_static_bundle(dataset, out_dir, "分章題本（--from-source）")
 
 
 if __name__ == "__main__":

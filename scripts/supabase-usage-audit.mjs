@@ -75,17 +75,10 @@ const ADMIN_TABLES = new Set([
 
 /**
  * --strict 模式下，允許直接存取「內容表」的檔案白名單。
- * - src/lib/content/supabase-source.ts：P1 新增的 Supabase 來源層（D4 退路），P3 移除
- * （src/lib/actions.ts 的 updateQuestion／updateTable 已於 P2 改寫 content_edits，不再存取內容表）
+ * S1 P3 起已移除 src/lib/content/supabase-source.ts（D4 退路），
+ * src/ 內不應再有任何內容表查詢（個人資料表歸 user、管理與 content_edits 歸 admin）。
  */
-const CONTENT_ALLOWLIST = [
-  {
-    file: "src/lib/content/supabase-source.ts",
-    tables: null, // null 代表全部內容表皆允許
-    functions: null,
-    reason: "P1 內容讀取層，供 CONTENT_SOURCE=supabase 退路使用；P3 移除",
-  },
-];
+const CONTENT_ALLOWLIST = [];
 
 const CATEGORIES = [
   { id: "content", title: "1. 內容表（content）" },

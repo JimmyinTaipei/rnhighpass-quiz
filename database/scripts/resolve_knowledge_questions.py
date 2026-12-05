@@ -1,8 +1,11 @@
 """知識庫段落 → 相關考題的對應表。
 
 讀 src/data/knowledge/question-slots.json(由 scripts/build-knowledge.mjs 從
-每篇文章的 ::questions{...} 產生),依規則查一次資料庫,把題號寫進
-src/data/knowledge/question-map.json。
+每篇文章的 ::questions{...} 產生)，依規則比對 public/content-data/papers/*.json
+靜態題庫，把題號寫進 src/data/knowledge/question-map.json。
+
+S1 P3 起改讀 public/content-data/papers/（由 export_static_content.py --from-source 產生），
+完全不連資料庫，0020 刪欄刪表後照常運作。
 
 為什麼不在網頁執行期查:知識頁的考題是「編輯過的清單」,需要人工增刪
 (pinned / excluded),而且每次開頁都跑正規表示式比對整個題庫太浪費。
@@ -10,8 +13,8 @@ src/data/knowledge/question-map.json。
 規則:
   tag     題庫 dz 標籤,用 | 分隔表示「任一」
   adm     題庫 adm 標籤(護理行政:理論、公式、制度),用 | 分隔表示「任一」
-  keyword 比對題幹與選項的正規表示式(Postgres ~*,不分大小寫)
-  drug    題庫 drug 標籤(資料庫存為 tag_type='other'),任一符合;
+  keyword 比對題幹與選項的正規表示式(不分大小寫)
+  drug    題庫 drug 標籤(存為 tag_type='other'),任一符合;
           文章裡寫 group="..." 時,建置腳本已展開成 taxonomy.yml 登記的同義詞
   寫了多種規則時必須全部符合;新到舊排序,取 limit 題(預設 8)。
 
@@ -22,20 +25,65 @@ question-map.json 每個欄位的 pinned(手動加入)與 excluded(手動排除)
   database/.venv/bin/python database/scripts/resolve_knowledge_questions.py
 """
 
+from __future__ import annotations
+
 import json
 import os
+import re
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
-from lib.db import get_connection  # noqa: E402
+from lib.collation import en_us_sort_key  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-SLOTS_FILE = os.path.join(ROOT, "src", "data", "knowledge", "question-slots.json")
-MAP_FILE = os.path.join(ROOT, "src", "data", "knowledge", "question-map.json")
+ROOT = Path(__file__).resolve().parents[2]
+PAPERS_DIR = ROOT / "public" / "content-data" / "papers"
+SLOTS_FILE = ROOT / "src" / "data" / "knowledge" / "question-slots.json"
+MAP_FILE = ROOT / "src" / "data" / "knowledge" / "question-map.json"
 DEFAULT_LIMIT = 8
 
 
-def resolve(cur, slot: dict) -> list[str]:
+def load_questions() -> list[tuple[str, set[str], set[str], set[str], str]]:
+    if not PAPERS_DIR.is_dir():
+        raise FileNotFoundError("找不到 public/content-data/papers/，請先執行 export_static_content.py")
+    raw_questions: list[dict] = []
+    for pf in sorted(PAPERS_DIR.glob("*.json")):
+        raw_questions.extend(json.loads(pf.read_text(encoding="utf-8")).get("questions", []))
+
+    # 與原 Postgres ORDER BY q.exam_sitting desc, q.id desc 一致
+    raw_questions.sort(
+        key=lambda q: (en_us_sort_key(q["exam_sitting"]), en_us_sort_key(q["id"])),
+        reverse=True,
+    )
+
+    prepared: list[tuple[str, set[str], set[str], set[str], str]] = []
+    for q in raw_questions:
+        # 送分題沒有標準答案,放在知識頁當練習會讓人困惑
+        if q.get("answer") == "送分":
+            continue
+        dz: set[str] = set()
+        adm: set[str] = set()
+        other: set[str] = set()
+        for t in q.get("tags", []):
+            tt = t.get("tag_type")
+            tv = t.get("tag_value")
+            if not tv:
+                continue
+            if tt == "dz":
+                dz.add(tv)
+            elif tt == "adm":
+                adm.add(tv)
+            elif tt == "other":
+                other.add(tv)
+        text = f"{q['stem']} {q['option_a']} {q['option_b']} {q['option_c']} {q['option_d']}"
+        prepared.append((q["id"], dz, adm, other, text))
+    return prepared
+
+
+def resolve(
+    prepared: list[tuple[str, set[str], set[str], set[str], str]],
+    slot: dict,
+) -> list[str]:
     tag = slot.get("tag")
     adm = slot.get("adm")
     keyword = slot.get("keyword")
@@ -43,62 +91,39 @@ def resolve(cur, slot: dict) -> list[str]:
     if not tag and not adm and not keyword and not drug:
         return []
 
-    where = []
-    params: list = []
-    if tag:
-        where.append(
-            "exists (select 1 from question_tags t where t.question_id = q.id "
-            "and t.tag_type = 'dz' and t.tag_value = any(%s))"
-        )
-        params.append([t.strip() for t in tag.split("|") if t.strip()])
-    if adm:
-        where.append(
-            "exists (select 1 from question_tags t where t.question_id = q.id "
-            "and t.tag_type = 'adm' and t.tag_value = any(%s))"
-        )
-        params.append([t.strip() for t in adm.split("|") if t.strip()])
-    if drug:
-        where.append(
-            "exists (select 1 from question_tags t where t.question_id = q.id "
-            "and t.tag_type = 'other' and t.tag_value = any(%s))"
-        )
-        params.append(drug)
-    if keyword:
-        where.append(
-            "(q.stem || ' ' || q.option_a || ' ' || q.option_b || ' ' || "
-            "q.option_c || ' ' || q.option_d) ~* %s"
-        )
-        params.append(keyword)
-
-    # 送分題沒有標準答案,放在知識頁當練習會讓人困惑
-    where.append("q.answer <> '送分'")
-
+    tag_set = {t.strip() for t in tag.split("|") if t.strip()} if tag else None
+    adm_set = {t.strip() for t in adm.split("|") if t.strip()} if adm else None
+    drug_set = set(drug) if drug else None
+    kw_re = re.compile(keyword.replace(r"\y", r"\b"), re.IGNORECASE) if keyword else None
     limit = slot.get("limit") or DEFAULT_LIMIT
-    sql = (
-        "select q.id from questions q where "
-        + " and ".join(where)
-        + " order by q.exam_sitting desc, q.id desc limit %s"
-    )
-    cur.execute(sql, [*params, limit])
-    return [r[0] for r in cur.fetchall()]
+
+    out: list[str] = []
+    for qid, q_dz, q_adm, q_other, text in prepared:
+        if tag_set is not None and not (q_dz & tag_set):
+            continue
+        if adm_set is not None and not (q_adm & adm_set):
+            continue
+        if drug_set is not None and not (q_other & drug_set):
+            continue
+        if kw_re is not None and not kw_re.search(text):
+            continue
+        out.append(qid)
+        if len(out) >= limit:
+            break
+    return out
 
 
 def main():
-    with open(SLOTS_FILE, encoding="utf-8") as f:
-        slots = json.load(f)
-    existing = {}
-    if os.path.exists(MAP_FILE):
-        with open(MAP_FILE, encoding="utf-8") as f:
-            existing = json.load(f)
+    slots = json.loads(SLOTS_FILE.read_text(encoding="utf-8"))
+    existing = json.loads(MAP_FILE.read_text(encoding="utf-8")) if MAP_FILE.exists() else {}
 
-    conn = get_connection()
-    cur = conn.cursor()
+    prepared = load_questions()
     result = {}
     empty = []
     for slot in slots:
         key = slot["qkey"]
         prev = existing.get(key, {})
-        auto = resolve(cur, slot)
+        auto = resolve(prepared, slot)
         entry = {"auto": auto}
         if prev.get("pinned"):
             entry["pinned"] = prev["pinned"]
@@ -109,12 +134,12 @@ def main():
         if total == 0:
             empty.append(key)
         print(f"{key:48s} {len(auto):3d} 題")
-    conn.close()
 
     dropped = sorted(set(existing) - set(result))
-    with open(MAP_FILE, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    MAP_FILE.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
     print(f"\n寫入 {MAP_FILE}:{len(result)} 個欄位")
     if empty:

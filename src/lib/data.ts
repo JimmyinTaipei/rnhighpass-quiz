@@ -30,7 +30,7 @@ export type {
   QuizScope,
 };
 
-// ===== 內容查詢（透過 src/lib/content 依 D4/D5 選靜態檔或 Supabase） =====
+// ===== 內容查詢（透過 src/lib/content 讀靜態檔，管理者 dev mode 疊加 content_edits） =====
 
 export async function getSubjects(): Promise<Subject[]> {
   return (await getContentSource()).getSubjects();

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# 依序重新匯出網站所需的全部靜態題庫資料（S1 P1）。
-# 同步完 Supabase（sync_all.py）或修改題目、比較表後執行這支，再重新建置部署。
+# 依序重新匯出網站所需的全部靜態題庫資料（S1 P3 起全離線，不連資料庫）。
+# 先由 export_static_content.py（預設 --from-source）從分章題本產生 public/content-data/，
+# 再依序由靜態內容衍生刷題索引、本機搜尋包與模擬考卷。
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -31,20 +32,20 @@ fi
 
 cd "$REPO_ROOT"
 
-echo "=== [1/4] export_quiz_index.py ==="
+echo "=== [1/4] export_static_content.py ==="
+"$PYTHON" database/scripts/export_static_content.py "$@"
+
+echo ""
+echo "=== [2/4] export_quiz_index.py ==="
 "$PYTHON" database/scripts/export_quiz_index.py
 
 echo ""
-echo "=== [2/4] export_search_index.py ==="
+echo "=== [3/4] export_search_index.py ==="
 "$PYTHON" database/scripts/export_search_index.py
 
 echo ""
-echo "=== [3/4] export_mock_papers.py ==="
+echo "=== [4/4] export_mock_papers.py ==="
 "$PYTHON" database/scripts/export_mock_papers.py
-
-echo ""
-echo "=== [4/4] export_static_content.py ==="
-"$PYTHON" database/scripts/export_static_content.py
 
 echo ""
 echo "全部靜態檔匯出完成。請確認 git diff，重新建置驗證後再部署。"

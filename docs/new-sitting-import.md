@@ -10,8 +10,8 @@
 
 ```sh
 cd rnhighpass-quiz
-database/.venv/bin/python database/scripts/pull_web_edits.py          # 預覽
-database/.venv/bin/python database/scripts/pull_web_edits.py --write  # 寫回 01、02、tables，清掉 edited_fields
+database/.venv/bin/python database/scripts/pull_web_edits.py          # 預覽 content_edits 待套用修改
+database/.venv/bin/python database/scripts/pull_web_edits.py --write  # 寫回 01、02、tables，並在 content_edits 填入 applied_at
 ```
 
 寫回的紀錄在 `多保命護理分章/analysis/題目修正紀錄.md`。
@@ -83,21 +83,34 @@ cd 多保命護理分章
 
 ## 5. 寫進網站(網站)
 
+S1 P3 起，網站全部題目、章節、標籤、比較表、考點筆記皆由本地分章題本直接匯出成靜態檔（`public/content-data/`）；Supabase 僅留精簡後的 ID 與關聯欄（`subjects`、`exam_groups`、`chapters`、`topics`、`questions` 4 欄、`tables_` 2 欄），供 `record_answers`、外鍵與管理統計使用。
+
 ```sh
 cd rnhighpass-quiz
-cd database && .venv/bin/python scripts/sync_all.py && cd ..                    # 題目、標籤、小節寫進 Supabase
-database/.venv/bin/python database/scripts/resolve_knowledge_questions.py        # 知識頁各段落的規則重查(新題會進來)
+cd database && .venv/bin/python scripts/sync_all.py && cd ..                    # 同步精簡後的 ID／關聯欄進 Supabase（0020 之後）
+./database/scripts/export_all_static.sh                                          # 全離線：先從分章題本匯出 public/content-data/，再依序產出 quiz-index、search-data、mock-exam
+database/.venv/bin/python database/scripts/resolve_knowledge_questions.py        # 從 public/content-data/ 重查知識頁各段落的規則(新題會進來)
 database/.venv/bin/python database/scripts/export_knowledge_questions.py         # 知識頁「N 題相關考題」
-./database/scripts/export_all_static.sh                                          # 依序重跑 export_quiz_index、export_search_index、export_mock_papers、export_static_content
 ```
 
-`export_all_static.sh` 會一次更新刷題索引(`public/quiz-index.json`)、本機搜尋包(`public/search-data/`)、模擬考卷(`src/data/mock-exam/`)與網站內容靜態檔(`public/content-data/`)。題目改詳解、改章節，或筆記、比較表改過之後都要重跑這支並重新部署，網站才會顯示最新內容（建置時會核對 `public/content-data/version.json` 與 `public/quiz-index.json` 題數是否一致）。知識頁改過則由 `node scripts/build-knowledge.mjs` 重產 `public/knowledge-data/search.json`，搜尋頁直接讀它
+`export_all_static.sh` 全程離線執行（不連資料庫），依序先由 `export_static_content.py`（預設 `--from-source`）直接讀分章題本產生網站內容靜態檔（`public/content-data/`），再從 `public/content-data/` 產生刷題索引（`public/quiz-index.json`）、本機搜尋包（`public/search-data/`）與模擬考卷（`src/data/mock-exam/`）。題目改詳解、改章節，或筆記、比較表改過之後都要重跑這支並重新部署，網站才會顯示最新內容（建置時會核對 `public/content-data/version.json` 與 `public/quiz-index.json` 題數是否一致）。知識頁改過則由 `node scripts/build-knowledge.mjs` 重產 `public/knowledge-data/search.json`，搜尋頁直接讀它。
+
+### S1 P3（`0020_slim_content.sql`）首次上線順序
+
+> 首次套用 `0020_slim_content.sql` 縮減資料庫時，務必照以下順序執行，不可跳步：
+
+1. **先部署 P3 程式**：合併並部署移除 `CONTENT_SOURCE` 與 `supabase-source.ts` 後的新版網站。此時「程式已部署、0020 還沒套用」的空窗期網站完全正常（網站只讀靜態檔、`content_edits`、個人資料表與 `admin_*` RPC，完全不讀將被刪除的欄位與表）。
+2. **維護窗口套用 `0020_slim_content.sql`**：在 Supabase 執行 `database/migrations/0020_slim_content.sql`（瘦身 `questions`／`tables_`、刪除 10 張舊內容表與 `chapter_card_counts`／`table_chapter_counts`、改寫 `exam_papers` view，並以 `CLUSTER` 立即回收磁碟空間至 30 MB 以下）。
+3. **用新版 `sync_all.py` 同步一次**：確認精簡同步可正常寫入（`0020` 套用前新版 `sync_all.py` 會自動擋下並提示，避免誤跑）。
+4. **執行 `./database/scripts/export_all_static.sh` 匯出**：從分章題本直接重匯全部靜態檔，確認 `git diff` 並跑 `node scripts/verify-static-content.mjs --compare-source --quick` 驗收。
+5. **重新建置並部署網站**。
+- **退回方式**：若需還原完整資料庫結構，執行 `database/migrations/0020_slim_content_down.sql`，再跑 `database/.venv/bin/python database/scripts/sync_all.py --full` 即可完整回補所有欄位、表、索引與 view。
 
 新題被規則抓到頁尾「綜合考題」的，分進段落：
 
 ```sh
 W=<暫存資料夾>
-database/.venv/bin/python scripts/section-questions/export_questions.py $W
+database/.venv/bin/python scripts/section-questions/export_questions.py $W   # 改讀 public/content-data/（離線）
 python3 scripts/section-questions/classify.py $PWD $W     # scores.json，可抽查
 python3 scripts/section-questions/apply.py $PWD $W
 node scripts/build-knowledge.mjs
