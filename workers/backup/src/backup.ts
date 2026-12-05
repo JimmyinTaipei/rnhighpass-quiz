@@ -255,17 +255,25 @@ function isTableNotFound(status: number, parsed: ParsedErrorCode): boolean {
   return status === 404 && parsed.isJson;
 }
 
-function supabaseHeaders(serviceKey: string): HeadersInit {
-  // 新版 secret key（sb_secret_…）不是 JWT，只能放 apikey 標頭；
-  // 舊版 service_role（JWT）兩個標頭都放（舊版金鑰 2027 年初停用）
-  if (serviceKey.startsWith("sb_")) {
-    return { apikey: serviceKey, Accept: "application/json" };
-  }
+function supabaseHeaders(serviceKey: string, apikeyOnly = false): HeadersInit {
+  // 舊版 service_role（JWT）：apikey＋Authorization 都放
+  // 新版 secret key（sb_secret_…）不是 JWT：先試兩個都放，401 時改只放 apikey（見 supabaseGet）
+  if (apikeyOnly) return { apikey: serviceKey, Accept: "application/json" };
   return {
     apikey: serviceKey,
     Authorization: `Bearer ${serviceKey}`,
     Accept: "application/json",
   };
+}
+
+/** GET Supabase：新版 sb_ 金鑰遇到 401 時改用「只放 apikey」再試一次 */
+async function supabaseGet(url: string, serviceKey: string, stage: string): Promise<Response> {
+  const res = await fetchWithRetry(url, { method: "GET", headers: supabaseHeaders(serviceKey) }, stage);
+  if (res.status === 401 && serviceKey.startsWith("sb_")) {
+    await res.body?.cancel();
+    return fetchWithRetry(url, { method: "GET", headers: supabaseHeaders(serviceKey, true) }, stage);
+  }
+  return res;
 }
 
 function normalizeBaseUrl(url: string): string {
@@ -291,11 +299,7 @@ async function dumpTable(
       offset: String(offset),
     });
     const url = `${baseUrl}/rest/v1/${encodeURIComponent(table.name)}?${params.toString()}`;
-    const res = await fetchWithRetry(
-      url,
-      { method: "GET", headers: supabaseHeaders(serviceKey) },
-      stage,
-    );
+    const res = await supabaseGet(url, serviceKey, stage);
 
     if (!res.ok) {
       const parsed = await readSafeErrorCode(res);
@@ -369,11 +373,7 @@ async function dumpAuthUsers(
       per_page: String(AUTH_PAGE_SIZE),
     });
     const url = `${baseUrl}/auth/v1/admin/users?${params.toString()}`;
-    const res = await fetchWithRetry(
-      url,
-      { method: "GET", headers: supabaseHeaders(serviceKey) },
-      stage,
-    );
+    const res = await supabaseGet(url, serviceKey, stage);
 
     if (!res.ok) {
       const parsed = await readSafeErrorCode(res);
