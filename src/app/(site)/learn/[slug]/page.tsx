@@ -20,7 +20,10 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/learn/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const a = knowledgeIndex.articles[slug];
-  return { title: a ? `${a.title}|知識庫` : "知識庫" };
+  return {
+    title: a ? a.title : "知識庫",
+    description: a?.summary || undefined,
+  };
 }
 
 export default async function LearnArticlePage(props: PageProps<"/learn/[slug]">) {

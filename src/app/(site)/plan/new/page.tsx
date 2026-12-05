@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/data";
 import { getActiveNationalPlan } from "@/lib/plan-data";
 
 export const metadata: Metadata = {
-  title: "設定國考目標｜多保命護理國考題庫",
+  title: "設定國考目標",
 };
 
 /**

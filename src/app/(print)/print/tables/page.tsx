@@ -5,7 +5,7 @@ import { UNCATEGORIZED } from "@/lib/notebook";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
 
-export const metadata = { title: "匯出比較表 | 多保命" };
+export const metadata = { title: "匯出比較表" };
 
 /** 一次匯出某一科「主要歸屬」在該科的所有比較表，依章節排序 */
 export default async function PrintSubjectTablesPage(props: PageProps<"/print/tables">) {

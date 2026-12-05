@@ -3,7 +3,7 @@ import { SelectLibrary } from "@/components/dev/SelectLibrary";
 import { UiGallery } from "@/components/dev/UiGallery";
 import { SELECT_STYLES } from "@/lib/ui-library";
 
-export const metadata = { title: "UI 對照庫 | 多保命" };
+export const metadata = { title: "UI 對照庫" };
 
 // /dev/ui：UI system 展示頁(docs/ui-system.md)。?style= 保留舊的下拉選單對照；?frame=1 給「390px 並排」的 iframe 用
 export default async function UILibraryPage({ searchParams }: { searchParams: Promise<{ style?: string; frame?: string }> }) {

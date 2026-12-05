@@ -3,7 +3,7 @@ import { getTable } from "@/lib/data";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
 
-export const metadata = { title: "匯出比較表 | 多保命" };
+export const metadata = { title: "匯出比較表" };
 
 export default async function PrintTablePage(props: PageProps<"/print/tables/[tableId]">) {
   const { tableId } = await props.params;

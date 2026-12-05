@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/ui/page";
 import { Card } from "@/components/ui/primitives";
 import { DeleteMyData } from "@/components/ui/DeleteMyData";
 
-export const metadata = { title: "隱私與資料 | 多保命" };
+export const metadata = { title: "隱私與資料" };
 
 export default async function PrivacyPage() {
   const user = await getCurrentUser();

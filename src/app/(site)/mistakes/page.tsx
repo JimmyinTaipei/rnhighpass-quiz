@@ -47,7 +47,7 @@ function groupKnowledgeFavorites(rows: { target: string }[]): KnowledgeFavoriteG
   return [...groups.values()];
 }
 
-export const metadata = { title: "我的題本 | 多保命" };
+export const metadata = { title: "我的題本" };
 
 export default async function NotebookPage(props: PageProps<"/mistakes">) {
   await requireUser("/mistakes");

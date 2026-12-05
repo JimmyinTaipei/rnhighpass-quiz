@@ -6,7 +6,7 @@ import { ReportForm } from "@/components/report/ReportForm";
 import { MyReportList } from "@/components/report/MyReportList";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "回報問題 | 多保命" };
+export const metadata = { title: "回報問題" };
 
 export default async function ReportPage() {
   const user = await getCurrentUser();

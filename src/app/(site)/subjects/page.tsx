@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { getAllChapterQuestionCounts, getAllChapters, getSubjects } from "@/lib/data";
 import { SubjectGrid } from "@/components/subjects/SubjectGrid";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
+
+export const metadata: Metadata = {
+  title: "科目",
+  description: "依護理國考科目與章節瀏覽歷屆考題與考點整理",
+};
 
 /**
  * 科目頁。2026-12-04(規格 A＋科目頁改善，方案 A)：點卡片進科目總覽 /subjects/[id]，

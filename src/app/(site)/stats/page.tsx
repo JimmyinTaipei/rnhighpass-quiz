@@ -16,7 +16,7 @@ import { Dashboard } from "@/components/dashboard/Dashboard";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "統計 | 多保命" };
+export const metadata = { title: "統計" };
 
 export default async function StatsPage(props: PageProps<"/stats">) {
   await requireUser("/stats");

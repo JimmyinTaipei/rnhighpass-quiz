@@ -24,10 +24,10 @@ export async function generateMetadata(
   const paper = decodeURIComponent(params.paper);
   const group = decodeURIComponent(params.group);
   if (!isValidSittingKey(paper) || !isExamGroupId(group)) {
-    return { title: "單卷練習｜多保命護理國考題庫" };
+    return { title: "單卷練習" };
   }
   return {
-    title: `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]} 未作答題｜多保命護理國考題庫`,
+    title: `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]} 未作答題`,
   };
 }
 

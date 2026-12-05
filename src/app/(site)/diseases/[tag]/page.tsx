@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Library, Stethoscope } from "lucide-react";
@@ -17,6 +18,17 @@ import {
 } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 import { articlesForDiseaseTag } from "@/lib/knowledge";
+
+export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
+  const { tag: rawTag } = await props.params;
+  const tag = decodeURIComponent(rawTag);
+  const questions = await getQuestionsByDiseaseTag(tag);
+  if (questions.length === 0) return { title: "疾病" };
+  return {
+    title: tag,
+    description: `${tag}相關護理國考歷屆考題與知識庫整理`,
+  };
+}
 
 /**
  * 單一疾病標籤的題目(demo)。

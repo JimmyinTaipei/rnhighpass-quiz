@@ -14,7 +14,7 @@ import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { CATEGORY_LABELS, type KnowledgeCategory } from "@/lib/knowledge/types";
 import { pairForKb, pairForPdf } from "@/lib/table-pairs";
 
-export const metadata = { title: "比較表 | 多保命" };
+export const metadata = { title: "比較表" };
 
 export default async function TablesPage(props: PageProps<"/tables">) {
   const [searchParams, tables, subjects, chapters, counts, kbIndex] = await Promise.all([

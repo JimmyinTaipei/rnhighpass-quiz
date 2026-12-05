@@ -25,7 +25,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tableId } = await params;
   const ref = (await loadKnowledgeTableIndex())?.[tableId];
-  return { title: ref ? `${ref.title} | 多保命` : "表格不存在 | 多保命" };
+  return { title: ref ? ref.title : "表格不存在" };
 }
 
 export default async function KnowledgeTablePage({ params }: Props) {
