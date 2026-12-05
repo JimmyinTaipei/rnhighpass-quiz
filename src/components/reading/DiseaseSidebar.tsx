@@ -42,7 +42,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
         <span className="min-w-0 flex-1 truncate">回科目瀏覽</span>
       </a>
 
-      <p className="px-2 py-1 text-meta text-ink-muted">示範清單（部分標籤）</p>
+      <p className="px-2 py-1 text-meta text-ink-muted">常見疾病</p>
       <ul>
         {tags.map((t) => {
           const isCurrent = t.tag === current;

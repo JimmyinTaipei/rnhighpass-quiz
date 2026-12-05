@@ -18,6 +18,7 @@ import {
 } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 import { articlesForDiseaseTag } from "@/lib/knowledge";
+import { searchHref } from "@/lib/search";
 
 export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
   const { tag: rawTag } = await props.params;
@@ -102,7 +103,10 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
             </Link>
           ))}
           {kbOther.length > 0 && (
-            <Link href="/learn" className="text-ui text-ink-muted hover:text-blue-deep hover:underline">
+            <Link
+              href={searchHref({ q: tag, scope: "knowledge" })}
+              className="text-ui text-ink-muted hover:text-blue-deep hover:underline"
+            >
               另有 {kbOther.length} 篇相關知識頁(藥物、檢驗)
             </Link>
           )}
