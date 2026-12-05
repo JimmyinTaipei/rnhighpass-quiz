@@ -1,11 +1,12 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
 import { getAnswerData, getCurrentUser } from "./data";
 import { answeredIds, everWrongIds } from "./answer-state";
 import { DEV_MODE_COOKIE } from "./dev-mode";
+import { isMissingTableError } from "./plans";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
 import {
@@ -464,7 +465,7 @@ export async function updateReportStatus(
 // ===== 隱私：刪除自己的紀錄 =====
 
 /**
- * 刪除目前使用者的作答紀錄與收藏。RLS 本來就只允許刪自己的列，
+ * 刪除目前使用者的作答紀錄、收藏、瀏覽紀錄與考試目標。RLS 本來就只允許刪自己的列，
  * 這裡另外加 user_id 條件，讓意圖明確、也不依賴 policy 的寫法。
  * 錯誤回報不在這裡刪：那是給站長的訊息，使用者沒有刪除權限(migration 0011)。
  */
@@ -475,16 +476,38 @@ export async function deleteMyData(confirmText: string): Promise<{ ok: boolean; 
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
   const userId = userData.user.id;
 
-  // user_answers 是 D1 之前的舊表(只剩備份、不再寫入)，一併刪除
-  const [answers, papers, activity, favorites, knowledge] = await Promise.all([
-    supabase.from("user_answers").delete().eq("user_id", userId),
-    supabase.from("user_paper_state").delete().eq("user_id", userId),
-    supabase.from("user_activity").delete().eq("user_id", userId),
-    supabase.from("user_favorites").delete().eq("user_id", userId),
-    supabase.from("user_knowledge_favorites").delete().eq("user_id", userId),
-  ]);
-  const error = answers.error ?? papers.error ?? activity.error ?? favorites.error ?? knowledge.error;
+  // user_answers 是 D1 之前的舊表(只剩備份、不再寫入)，0017 套用前保留一併刪除
+  const [answers, papers, activity, favorites, knowledge, tables, lastVisit, plans] =
+    await Promise.all([
+      supabase.from("user_answers").delete().eq("user_id", userId),
+      supabase.from("user_paper_state").delete().eq("user_id", userId),
+      supabase.from("user_activity").delete().eq("user_id", userId),
+      supabase.from("user_favorites").delete().eq("user_id", userId),
+      supabase.from("user_knowledge_favorites").delete().eq("user_id", userId),
+      supabase.from("user_table_favorites").delete().eq("user_id", userId),
+      supabase.from("user_last_visit").delete().eq("user_id", userId),
+      supabase.from("user_plans").delete().eq("user_id", userId),
+    ]);
+
+  // user_last_visit、user_plans 表不存在時忽略該錯誤，不能讓整個刪除失敗
+  const lastVisitError = isMissingTableError(lastVisit.error, "user_last_visit")
+    ? null
+    : lastVisit.error;
+  const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
+
+  const error =
+    answers.error ??
+    papers.error ??
+    activity.error ??
+    favorites.error ??
+    knowledge.error ??
+    tables.error ??
+    lastVisitError ??
+    plansError;
   if (error) return { ok: false, reason: error.message };
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
   refresh();
   return { ok: true };
 }

@@ -19,6 +19,7 @@ import {
   type ExamCalendarEntry,
 } from "@/data/exam-calendar";
 import { ALL_SITTINGS } from "@/lib/global-scope";
+import { saveGuestPlan, useGuestPlan } from "@/lib/guest-plan";
 import { saveNationalPlan } from "@/lib/plan-actions";
 import {
   countNationalPlanScope,
@@ -31,6 +32,7 @@ import { setPreference } from "@/lib/preferences";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import type { SittingFilter } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/subject-groups";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 
 interface NationalPlanFormProps {
   /** 若使用者已有進行中的國考目標，帶入後為修改模式 */
@@ -53,18 +55,30 @@ function initialSittingFilter(plan: UserPlan | null): SittingFilter | null {
 }
 
 /**
- * 建立／修改國考目標表單（D-2，/plan/new 共用）。
+ * 建立／修改國考目標表單（D-2／D-4，/plan/new 共用）。
  * - 預設下一次考選部公告日期（沒有則空白必填）、最近 5 年、5 科全選
+ * - 未登入時目標存在本機 localStorage，登入後自動同步到帳號
  * - 即時從 public/quiz-index.json 計算「共 N 題、M 卷」，不查 Supabase
  * - 全程不需打字就能建立
  */
-export function NationalPlanForm({
+export function NationalPlanForm(props: NationalPlanFormProps) {
+  const guestPlan = useGuestPlan();
+  const effectivePlan = props.isLoggedIn ? props.existingPlan : guestPlan;
+  const formKey = props.isLoggedIn
+    ? (props.existingPlan?.id ?? "authed-new")
+    : (guestPlan?.id ?? "guest-new");
+
+  return <NationalPlanFormInner key={formKey} {...props} existingPlan={effectivePlan} />;
+}
+
+function NationalPlanFormInner({
   existingPlan,
   todayIso,
   isLoggedIn,
   tableUnavailable = false,
 }: NationalPlanFormProps) {
   const router = useRouter();
+  const viewer = useViewer();
   const [pending, startTransition] = useTransition();
 
   const upcomingExams = useMemo(() => getUpcomingNationalExams(todayIso), [todayIso]);
@@ -147,7 +161,14 @@ export function NationalPlanForm({
       return;
     }
     if (!isLoggedIn) {
-      setSubmitError("請先登入帳號再儲存國考目標");
+      saveGuestPlan({
+        examDate,
+        scope: currentScope,
+      });
+      if (syncGlobal) {
+        setPreference("scope", sittingScope);
+      }
+      router.push("/");
       return;
     }
 
@@ -164,6 +185,7 @@ export function NationalPlanForm({
       if (syncGlobal) {
         setPreference("scope", sittingScope);
       }
+      await viewer.refresh();
       router.push("/");
       router.refresh();
     });
@@ -180,7 +202,7 @@ export function NationalPlanForm({
             </LinkButton>
           }
         >
-          登入後即可儲存國考目標，並在首頁追蹤完成進度
+          目前未登入，目標會先存在這台裝置；登入後會自動同步到帳號並開始記錄進度
         </Notice>
       )}
 

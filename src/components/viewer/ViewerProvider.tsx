@@ -3,11 +3,18 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase";
 
+export type ViewerActivePlan = {
+  id: string;
+  title: string;
+  examDate: string | null;
+};
+
 export type Viewer = {
   loggedIn: boolean;
   displayName: string | null;
   admin: boolean;
   devMode: boolean;
+  activePlan: ViewerActivePlan | null;
 };
 
 type ViewerState = Viewer & {
@@ -17,7 +24,13 @@ type ViewerState = Viewer & {
   refresh: () => Promise<void>;
 };
 
-const anonymous: Viewer = { loggedIn: false, displayName: null, admin: false, devMode: false };
+const anonymous: Viewer = {
+  loggedIn: false,
+  displayName: null,
+  admin: false,
+  devMode: false,
+  activePlan: null,
+};
 
 const ViewerContext = createContext<ViewerState>({ ...anonymous, loading: true, refresh: async () => {} });
 

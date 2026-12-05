@@ -562,3 +562,61 @@ export function planContinueHref(target: ContinuePaperTarget | null): string {
   if (!target) return "/plan";
   return paperUnansweredQuizHref(target.sitting, target.group);
 }
+
+// ===== D-4：考試結束判斷與未登入本機目標解析 =====
+
+/** 考試日期是否已過（嚴格小於台北今日；當天不算已過） */
+export function isExamDatePast(examDate: string | null, todayIso: string): boolean {
+  return typeof examDate === "string" && isValidIsoDate(examDate) && examDate < todayIso;
+}
+
+/** 「考完了嗎？」已詢問紀錄的鍵值（同一個目標＋同一個考試日只問一次） */
+export function endedPromptKey(planId: string, examDate: string): string {
+  return `${planId}:${examDate}`;
+}
+
+/** 解析存在 localStorage 的未登入國考目標；格式不合法時回 null */
+export function parseGuestPlanPayload(raw: unknown): UserPlan | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Record<string, unknown>;
+  const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
+  if (!isValidIsoDate(examDate)) return null;
+  const scope = normalizeNationalScope(obj.scope);
+  if (scope.groups.length === 0) return null;
+
+  const id =
+    typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.length <= 80
+      ? obj.id.trim()
+      : "local-national-plan";
+  const nowIso = new Date().toISOString();
+  const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
+  const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
+
+  return {
+    id,
+    kind: "national",
+    title:
+      typeof obj.title === "string" && obj.title.trim()
+        ? obj.title.trim()
+        : DEFAULT_NATIONAL_PLAN_TITLE,
+    examDate,
+    scope,
+    status: "active",
+    createdAt,
+    updatedAt,
+  };
+}
+
+/** 判斷 PostgREST／PostgreSQL 錯誤是否為指定資料表尚未建立（42P01／PGRST205） */
+export function isMissingTableError(
+  error: { code?: string; message?: string } | null | undefined,
+  tableName: string,
+): boolean {
+  if (!error) return false;
+  if (error.code === "42P01" || error.code === "PGRST205") return true;
+  const msg = (error.message ?? "").toLowerCase();
+  return (
+    msg.includes(tableName.toLowerCase()) &&
+    (msg.includes("does not exist") || msg.includes("could not find"))
+  );
+}

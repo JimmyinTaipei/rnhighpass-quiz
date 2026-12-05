@@ -2,11 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { deleteMyData } from "@/lib/actions";
+import { clearEndedPromptHistory, clearGuestPlan } from "@/lib/guest-plan";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
 import { Button, Notice, TextField } from "./primitives";
 
-/** 刪除自己所有作答紀錄與收藏。要手動輸入「刪除」才會送出。 */
+/** 刪除自己所有作答紀錄、收藏與考試目標。要手動輸入「刪除」才會送出。 */
 export function DeleteMyData() {
+  const viewer = useViewer();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -44,6 +47,9 @@ export function DeleteMyData() {
                   const res = await deleteMyData(text);
                   setMsg(res.ok ? "已刪除。" : `刪除失敗：${res.reason}`);
                   if (res.ok) {
+                    clearGuestPlan();
+                    clearEndedPromptHistory();
+                    await viewer.refresh();
                     setText("");
                     setOpen(false);
                   }
@@ -56,7 +62,11 @@ export function DeleteMyData() {
         }
       >
         <p className="text-ui text-ink">
-          會永久刪除你的<strong className="font-semibold text-ink-strong">作答紀錄、錯題本與收藏</strong>，無法復原。確定的話請輸入「刪除」。
+          會永久刪除你的
+          <strong className="font-semibold text-ink-strong">
+            作答紀錄、錯題本、收藏與考試目標
+          </strong>
+          ，無法復原。確定的話請輸入「刪除」。
         </p>
         <TextField
           label="輸入「刪除」確認"

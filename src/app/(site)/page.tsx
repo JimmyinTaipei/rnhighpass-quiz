@@ -111,7 +111,7 @@ export default async function Home(props: PageProps<"/">) {
         </div>
         {!user && !wasRedirected && <p className="-mt-3 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>}
 
-        {/* 我的目標卡放現有首頁卡片最上面；未登入不顯示也不報錯（開發模式可用 ?demo-plan=active|empty 預覽） */}
+        {/* 我的目標卡放現有首頁卡片最上面；未登入讀本機 localStorage（開發模式可用 ?demo-plan=active|empty 預覽） */}
         {!wasRedirected && demoPlanParam === "empty" && <HomePlanCardEmpty />}
         {!wasRedirected && demoPlan && (
           <HomePlanCardView
@@ -120,7 +120,7 @@ export default async function Home(props: PageProps<"/">) {
             todayIso={todayIso}
           />
         )}
-        {!wasRedirected && !demoPlanParam && user && (
+        {!wasRedirected && !demoPlanParam && (
           <Suspense fallback={null}>
             <HomePlanCard />
           </Suspense>
