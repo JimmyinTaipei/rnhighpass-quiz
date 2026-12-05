@@ -242,7 +242,8 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
       {visibleTopics.length === 0 &&
         content.orphanCards.length === 0 &&
-        chapterTables.length === 0 && (
+        chapterTables.length === 0 &&
+        questions.length + crossQuestions.length === 0 && (
         <p className="text-ui text-ink-muted">這個章節還沒有題目或筆記。</p>
       )}
     </div>
