@@ -58,7 +58,7 @@
 | M6 | 國考模式精簡版（D-2～D-4），12/24 停損 | Neon（D 線）→ Opus | ✅ 12-05 D-2～D-4 部署 519b5b86（登入後的目標等 0018 才會顯示） |
 | M7 | 115-3 OP、PC 詳解 | — | ✅ 12-03 已審並套進 01／02；12-04 補 ref「AI生成」 |
 | M9 | **Supabase 窗口**：一次套用 0017–0020（見下） | Opus | ⬜ |
-| M8 | 發布檢查：`quiz.rnhighpass.com`、OAuth 發布、隱私頁、手機實機走查、用量觀察 | Opus＋使用者 | ⬜ |
+| M8 | 發布檢查：`quiz.rnhighpass.com` ✅、Google 品牌驗證並發布 ✅（12-05）、OAuth 目標對象改正式版、隱私頁、手機實機走查、用量觀察；**發布當天拿掉 noindex**（`next.config.ts` 的 X-Robots-Tag＋刪 `public/_headers`，ab3467a 加的），再到 Search Console 送網址 | Opus＋使用者 | 🟡 |
 
 兩條 Neon 線各自在 worktree 做，互不干擾：
 
