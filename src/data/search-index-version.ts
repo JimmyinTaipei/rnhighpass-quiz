@@ -1,7 +1,7 @@
 // 由 database/scripts/export_search_index.py 產生，不要手改
 export const SEARCH_INDEX_VERSIONS: Record<string, string> = {
   "q-01.json": "8f70f0f419",
-  "q-02.json": "cdc9e13e74",
+  "q-02.json": "1e1f4b9a1e",
   "q-03.json": "f05708c701",
   "q-04.json": "8345bd84da",
   "q-05.json": "2d57c50e95",
