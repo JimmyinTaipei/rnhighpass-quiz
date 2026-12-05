@@ -92,7 +92,7 @@ references:
 
 :::
 
-- **FSH 低於正常**（下視丘或腦下垂體問題）會讓精子生成不足(115-2_BM_017)；睪丸本身受損時 FSH 反而**升高**；精液分析判讀見 [[male-reproductive-system#semen-values]]
+- **FSH 低於正常**（下視丘或腦下垂體問題）會讓精子生成不足（115-2-基醫-17）；睪丸本身受損時 FSH 反而**升高**；精液分析判讀見 [[male-reproductive-system#semen-values]]
 
 ::questions{ids="115-2_BM_017"}
 

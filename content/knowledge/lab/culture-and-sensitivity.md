@@ -121,7 +121,7 @@ references:
 :::
 
 :::note[換針頭嗎？新舊做法]
-舊教材與國考答案：抽血後**換一支無菌針頭**再注入培養瓶(109-1_FA_045)
+舊教材與國考答案：抽血後**換一支無菌針頭**再注入培養瓶（109-1-基護行政-45）
 現行做法：UpToDate 與國內醫院檢驗科都建議**注入培養瓶時不必換針頭**，因為換針頭沒有降低污染，反而**增加針扎風險**；只有穿刺失敗要重新扎針時才換新針（[UpToDate](https://www.uptodate.com/contents/detection-of-bacteremia-blood-cultures-and-other-diagnostic-tests)、[嘉義基督教醫院檢驗科](https://www.cych.org.tw/lab/2_%E6%AA%A2%E9%AB%94%E6%8E%A1%E9%9B%86/procedure_bacteria.htm)）。考題依舊答案作答，臨床依醫院規範
 :::
 

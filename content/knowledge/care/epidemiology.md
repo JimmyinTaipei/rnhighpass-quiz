@@ -23,7 +23,7 @@ references:
   - title: Leavell HR, Clark EG. Preventive Medicine for the Doctor in His Community(1965)
     note: 三段五級預防架構的出處(國考與課本說法)
   - title: 國考歷屆題與 AI 詳解
-    note: 只用來判斷考點；106-1_PC_044 依考選部答案(「具高的相對危險性」判為錯誤)
+    note: 只用來判斷考點；106-1-精社-44 依考選部答案(「具高的相對危險性」判為錯誤)
 ---
 流行病學研究**族群**的健康狀態與疾病分布（誰、在哪裡、什麼時候）以及造成這些分布的因素，目的是找出原因、擬定與評價預防措施。社區衛生護理師用它判斷高危險群、選擇介入層次（三段五級）、判讀研究與篩檢結果。率的公式（發生率、盛行率、死亡率）在 [[vital-statistics]]；傳染病的流行名詞在 [[notifiable-diseases#epidemiology-terms]]
 

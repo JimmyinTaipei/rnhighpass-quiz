@@ -33,7 +33,7 @@ references:
     url: https://news.pts.org.tw/article/694771
     note: 空氣品質標準 2024-09-30 修正，PM2.5 年平均 15 → 12、日平均 35 → 30 μg/m³(二手報導，附表原文待核對)
   - title: 國考歷屆題與 AI 詳解
-    note: 只用來判斷考點；115-1_PC_038(B、C、D 都給分)、110-2_PC_069(C 或 D)、114-2_PC_039(送分)依考選部答案
+    note: 只用來判斷考點；115-1-精社-38(B、C、D 都給分)、110-2-精社-69(C 或 D)、114-2-精社-39(送分)依考選部答案
 ---
 環境衛生是控制人類生活環境中可能危害健康的因素：水、廢棄物、病媒、住屋、空氣、食品與各種公害。社區衛生護理師要能判讀水質與空氣品質指標、指導民眾面對空汙與食物中毒，並參與學校、社區的環境改善。重金屬中毒與一氧化碳、紫外線見 [[environmental-injury]]；職場的噪音與粉塵見 [[occupational-health-nursing#hazards]]；醫院內的廢棄物分類見 [[hospital-safety-environment#medical-waste]]
 

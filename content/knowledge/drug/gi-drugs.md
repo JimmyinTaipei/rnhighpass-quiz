@@ -223,7 +223,7 @@ references:
    1. 急性出血：**vasopressin**（血管收縮，出血停止後**逐漸減量**）、**octreotide(Sandostatin)**、terlipressin
    2. 預防出血：**非選擇性 β 阻斷劑**（propranolol、carvedilol）降低門脈壓
    3. **Furosemide 不是**靜脈曲張用藥（是腹水利尿劑）
-- 檢查用藥：ERCP 導管不易進入總膽管時，國考答案用 **MgSO₄（硫酸鎂）** 鬆弛歐迪氏括約肌(112-1_MS_010)；Buscopan 等抗膽鹼解痙劑是減少腸胃蠕動（見 [[cholinergic-drugs]]），Xylocaine 是咽喉局部麻醉；臨床上各醫院做法不同（待核對）
+- 檢查用藥：ERCP 導管不易進入總膽管時，國考答案用 **MgSO₄（硫酸鎂）** 鬆弛歐迪氏括約肌（112-1-內外-10）；Buscopan 等抗膽鹼解痙劑是減少腸胃蠕動（見 [[cholinergic-drugs]]），Xylocaine 是咽喉局部麻醉；臨床上各醫院做法不同（待核對）
 
 ::questions{ids="108-1_MS_012,107-2_MS_009,110-1_MS_011,114-1_MS_008,109-1_MS_038,112-1_MS_010"}
 
