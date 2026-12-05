@@ -2,7 +2,7 @@
 
 > 建立：2026-12-04（Opus 規劃、審核）｜實作：Antigravity Neon（high／extra high）
 > 功能定義以 [study-modes.md](study-modes.md) 第二、四、五節為準；本文件只寫**這次做哪些、怎麼分包、怎麼驗收**
-> 總規劃：[launch-plan.md](../launch-plan.md) 第〇節「12 月底前的範圍（第二版）」M5、M6
+> 總規劃：[launch-plan.md](../launch-plan.md)（舊版第〇節 M5、M6 見 [archive](../archive/launch-plan-2026-11-to-12-05.md)）
 > 寫給實作的模型：照第四節的包順序做，每包做完照第六節回報，**等 Opus 審過才做下一包**
 
 ## 一、範圍

@@ -1,6 +1,6 @@
 # D1 作答紀錄瘦身：讀寫對照與測試清單
 
-> 建立：2026-12-04（Opus）｜上層：[study-modes](study-modes.md) 第六節、[launch-plan](../launch-plan.md) 第〇節使用者規模
+> 建立：2026-12-04（Opus）｜上層：[study-modes](study-modes.md) 第六節、[launch-plan](../launch-plan.md) 第六節使用者規模
 > **狀態（2026-12-04）**：0016 已套用到正式 Supabase（43 筆重播成 26 卷 34 題）、程式改完並部署；`user_answers` 保留到 2026-12-11 後刪除（另開 migration，並移除 `deleteMyData` 裡刪舊表那行）
 > 動工前現況：`user_answers` 43 筆、使用者 1 人、表 80 kB；資料庫 120 MB；題庫 9,210 題、135 卷（每卷最多 80 題）
 
