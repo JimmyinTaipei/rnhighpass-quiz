@@ -10,7 +10,12 @@ import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getCurrentUser } from "@/lib/data";
-import { DEFAULT_NATIONAL_PLAN_TITLE, defaultNationalScope, type UserPlan } from "@/lib/plans";
+import {
+  DEFAULT_NATIONAL_PLAN_TITLE,
+  defaultNationalScope,
+  type CompactAnswerEntry,
+  type UserPlan,
+} from "@/lib/plans";
 import { safeNextPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -44,10 +49,17 @@ export default async function Home(props: PageProps<"/">) {
           updatedAt: `${todayIso}T00:00:00Z`,
         }
       : null;
-  // 本機預覽用假已作答題號（真實存在於 quiz-index.json 的 115-3 題目，供驗收進度計算）
-  const demoAnsweredIds =
+  // 本機預覽用假已作答狀態（真實存在於 quiz-index.json 的 115-3 題目，供驗收進度與「繼續」去處）
+  const demoAnswerEntries: CompactAnswerEntry[] =
     demoPlanParam === "active"
-      ? Array.from({ length: 12 }, (_, i) => `115-3_BM_${String(i + 1).padStart(3, "0")}`)
+      ? Array.from(
+          { length: 12 },
+          (_, i): CompactAnswerEntry => [
+            `115-3_BM_${String(i + 1).padStart(3, "0")}`,
+            i % 4 === 0 ? 0 : 1,
+            20425,
+          ],
+        )
       : [];
 
   return (
@@ -102,7 +114,11 @@ export default async function Home(props: PageProps<"/">) {
         {/* 我的目標卡放現有首頁卡片最上面；未登入不顯示也不報錯（開發模式可用 ?demo-plan=active|empty 預覽） */}
         {!wasRedirected && demoPlanParam === "empty" && <HomePlanCardEmpty />}
         {!wasRedirected && demoPlan && (
-          <HomePlanCardView plan={demoPlan} answeredIds={demoAnsweredIds} todayIso={todayIso} />
+          <HomePlanCardView
+            plan={demoPlan}
+            answerEntries={demoAnswerEntries}
+            todayIso={todayIso}
+          />
         )}
         {!wasRedirected && !demoPlanParam && user && (
           <Suspense fallback={null}>

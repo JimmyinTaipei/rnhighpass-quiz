@@ -106,6 +106,7 @@ export async function saveNationalPlan(
     }
 
     revalidatePath("/");
+    revalidatePath("/plan");
     revalidatePath("/plan/new");
     return { ok: true, plan: parseUserPlanRow(data) };
   }
@@ -151,6 +152,7 @@ export async function saveNationalPlan(
   }
 
   revalidatePath("/");
+  revalidatePath("/plan");
   revalidatePath("/plan/new");
   return { ok: true, plan: parseUserPlanRow(data) };
 }

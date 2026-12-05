@@ -7,12 +7,16 @@ import { Card, FOCUS, LinkButton, ProgressBar, SectionTitle } from "@/components
 import { daysUntilExam } from "@/data/exam-calendar";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import {
-  computeNationalPlanProgress,
+  computeNationalPlanAnalytics,
+  fromCompactAnswerEntries,
+  pickContinuePaper,
   planContinueHref,
+  type CompactAnswerEntry,
   type UserPlan,
 } from "@/lib/plans";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
-import { EXAM_GROUP_ORDER } from "@/lib/subject-groups";
+import { sittingLabel } from "@/lib/sitting-filter";
+import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
 
 /** 已登入、尚未建立目標時：首頁只顯示一行引導，連到 /plan/new */
@@ -39,17 +43,18 @@ export function HomePlanCardEmpty() {
 
 interface HomePlanCardViewProps {
   plan: UserPlan;
-  /** 來自 answer-state.ts 的 answeredIds（server 端已先依目標範圍過濾，減少傳遞量） */
-  answeredIds: string[];
+  /** 來自 getAnswerData().states 的精簡紀錄（server 端已先依目標範圍過濾） */
+  answerEntries: CompactAnswerEntry[];
   /** 由 server 傳入台北今日 YYYY-MM-DD */
   todayIso: string;
 }
 
 /**
  * 首頁「我的目標」卡片（有進行中目標時）。
- * 總題數與完成題數以 public/quiz-index.json × answeredIds（不重複題數）計算，不新增題目查詢。
+ * - 標題「我的目標」連到 /plan 查看考科進度與考卷方格
+ * - 進度與「繼續」去處皆以 public/quiz-index.json × answer-state.ts 計算，與 /plan 共用同一函式
  */
-export function HomePlanCardView({ plan, answeredIds, todayIso }: HomePlanCardViewProps) {
+export function HomePlanCardView({ plan, answerEntries, todayIso }: HomePlanCardViewProps) {
   const [index, setIndex] = useState<QuizIndex | null>(null);
   const [indexError, setIndexError] = useState(false);
 
@@ -68,10 +73,19 @@ export function HomePlanCardView({ plan, answeredIds, todayIso }: HomePlanCardVi
     };
   }, []);
 
-  const progress = useMemo(
-    () => (index ? computeNationalPlanProgress(index, plan.scope, answeredIds) : null),
-    [index, plan.scope, answeredIds],
+  const records = useMemo(() => fromCompactAnswerEntries(answerEntries), [answerEntries]);
+
+  const analytics = useMemo(
+    () => (index ? computeNationalPlanAnalytics(index, plan.scope, records) : null),
+    [index, plan.scope, records],
   );
+
+  const continueTarget = useMemo(
+    () => (analytics ? pickContinuePaper(analytics) : null),
+    [analytics],
+  );
+
+  const progress = analytics?.overall ?? null;
 
   const days = plan.examDate ? daysUntilExam(plan.examDate, todayIso) : null;
   const countdownText =
@@ -88,7 +102,7 @@ export function HomePlanCardView({ plan, answeredIds, todayIso }: HomePlanCardVi
     plan.scope.groups.length === EXAM_GROUP_ORDER.length
       ? "5 考科"
       : `${plan.scope.groups.length} 考科`;
-  const continueHref = planContinueHref(plan.scope);
+  const continueHref = planContinueHref(continueTarget);
 
   return (
     <Card padding="sm" className="w-full max-w-md space-y-3 text-left">
@@ -100,11 +114,28 @@ export function HomePlanCardView({ plan, answeredIds, todayIso }: HomePlanCardVi
           </LinkButton>
         }
       >
-        我的目標
+        <Link
+          href="/plan"
+          className={cn(
+            "inline-flex items-center gap-1 rounded-btn text-ink-muted no-underline transition-colors duration-(--dur-fast) hover:text-blue-deep",
+            FOCUS,
+          )}
+        >
+          <span>我的目標</span>
+          <ChevronRight size={15} aria-hidden />
+        </Link>
       </SectionTitle>
 
       <div>
-        <p className="text-ui font-semibold text-ink-strong tabular-nums">{countdownText}</p>
+        <Link
+          href="/plan"
+          className={cn(
+            "inline-block rounded-btn text-ui font-semibold text-ink-strong tabular-nums no-underline transition-colors duration-(--dur-fast) hover:text-blue-deep",
+            FOCUS,
+          )}
+        >
+          {countdownText}
+        </Link>
         <p className="mt-0.5 text-meta text-ink-muted tabular-nums">
           {plan.examDate ? `${plan.examDate}・` : ""}
           {rangeText}・{groupText}
@@ -119,15 +150,23 @@ export function HomePlanCardView({ plan, answeredIds, todayIso }: HomePlanCardVi
           tone="blue"
         />
         <div className="flex items-center justify-between gap-3">
-          <p className="text-meta text-ink-muted tabular-nums">
-            {indexError
-              ? "讀不到題庫索引，請重新整理再試"
-              : progress
-                ? `已完成 ${progress.answeredCount.toLocaleString("zh-TW")}／${progress.questionCount.toLocaleString("zh-TW")} 題`
-                : "計算進度中…"}
-          </p>
+          <div className="min-w-0">
+            <p className="text-meta text-ink-muted tabular-nums">
+              {indexError
+                ? "讀不到題庫索引，請重新整理再試"
+                : progress
+                  ? `已完成 ${progress.answeredCount.toLocaleString("zh-TW")}／${progress.questionCount.toLocaleString("zh-TW")} 題`
+                  : "計算進度中…"}
+            </p>
+            {continueTarget && (
+              <p className="truncate text-meta text-ink-muted tabular-nums">
+                下一卷：{sittingLabel(continueTarget.sitting)}{" "}
+                {EXAM_GROUP_LABELS[continueTarget.group]}
+              </p>
+            )}
+          </div>
           <LinkButton href={continueHref} variant="primary">
-            繼續
+            {analytics && !continueTarget ? "看目標" : "繼續"}
           </LinkButton>
         </div>
       </div>
