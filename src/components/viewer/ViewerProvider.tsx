@@ -34,6 +34,16 @@ const anonymous: Viewer = {
 
 const ViewerContext = createContext<ViewerState>({ ...anonymous, loading: true, refresh: async () => {} });
 
+async function fetchViewer(): Promise<Viewer | null> {
+  try {
+    const res = await fetch("/api/me", { cache: "no-store" });
+    if (res.ok) return (await res.json()) as Viewer;
+  } catch {
+    // 網路失敗就維持目前狀態
+  }
+  return null;
+}
+
 /**
  * 目前使用者，在瀏覽器端讀 /api/me。
  * 知識頁是預先產生的靜態頁(伺服器端不知道是誰在看)，登入狀態、admin 與 dev mode 都從這裡拿。
@@ -44,22 +54,25 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    try {
-      const res = await fetch("/api/me", { cache: "no-store" });
-      if (res.ok) setViewer((await res.json()) as Viewer);
-    } catch {
-      // 網路失敗就維持目前狀態
-    } finally {
-      setLoading(false);
-    }
+    const next = await fetchViewer();
+    if (next) setViewer(next);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
-    void refresh();
+    let active = true;
+    void fetchViewer().then((next) => {
+      if (!active) return;
+      if (next) setViewer(next);
+      setLoading(false);
+    });
     const { data } = createClient().auth.onAuthStateChange((event) => {
       if (event === "SIGNED_IN" || event === "SIGNED_OUT") void refresh();
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, [refresh]);
 
   return <ViewerContext.Provider value={{ ...viewer, loading, refresh }}>{children}</ViewerContext.Provider>;
