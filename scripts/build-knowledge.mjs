@@ -1268,6 +1268,33 @@ function main() {
       `涵蓋 ${cs.coveredH2}/${cs.totalH2} 個有題目的 H2、${cs.fullChapters}/${cs.totalChapters} 章全部涵蓋、` +
       `${Object.keys(chapterPoints).length} 章有考點精華`,
   );
+
+  // S1 防呆：檢查 public/content-data/version.json 題數是否與 public/quiz-index.json 一致
+  verifyStaticContentSync();
+}
+
+function verifyStaticContentSync() {
+  const versionPath = path.join(ROOT, "public/content-data/version.json");
+  const quizIndexPath = path.join(ROOT, "public/quiz-index.json");
+  if (!fs.existsSync(versionPath)) {
+    console.error("\n✗ 缺少 public/content-data/version.json，請先執行 database/scripts/export_all_static.sh");
+    process.exit(1);
+  }
+  if (!fs.existsSync(quizIndexPath)) {
+    console.error("\n✗ 缺少 public/quiz-index.json，請先執行 database/scripts/export_all_static.sh");
+    process.exit(1);
+  }
+  const version = JSON.parse(fs.readFileSync(versionPath, "utf8"));
+  const quizIndex = JSON.parse(fs.readFileSync(quizIndexPath, "utf8"));
+  const quizIndexCount = Object.values(quizIndex.subjects ?? {}).reduce((sum, arr) => sum + arr.length, 0);
+  if (version.question_count !== quizIndexCount) {
+    console.error(
+      `\n✗ 靜態檔題數不一致：public/content-data/version.json (${version.question_count}) ≠ public/quiz-index.json (${quizIndexCount})，` +
+        `請重跑 database/scripts/export_all_static.sh`,
+    );
+    process.exit(1);
+  }
+  console.log(`靜態內容檢查:version.json 與 quiz-index.json 題數一致(${quizIndexCount} 題)`);
 }
 
 main();

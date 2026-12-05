@@ -1,0 +1,88 @@
+S1 P1 靜態內容驗證報告
+======================
+模式：full（完整驗證）｜執行範圍：data + pages
+備註：為避免重複消耗 Supabase 免費流量，31 個函式（4,181 組）為第一次全量執行通過結果；
+      getQuestionsForScope（30 組，改 concurrency=1 避開 Supabase 8 秒 statement timeout 57014）
+      與全部 38 頁比對為修正腳本後立即執行通過結果，中間未變更任何靜態資料或資料讀取邏輯。
+
+## 一、資料層函式逐項比對（mode=full）
+
+  [PASS] getSubjects                      1/1 相同
+  [PASS] getSubject                       12/12 相同
+  [PASS] getChapters                      11/11 相同
+  [PASS] getAllChapters                   1/1 相同
+  [PASS] getQuestionCountsByChapter       12/12 相同
+  [PASS] getCardCountsByChapter           12/12 相同
+  [PASS] getAllChapterQuestionCounts      1/1 相同
+  [PASS] getAllChapterCardCounts          1/1 相同
+  [PASS] getExamSittings                  1/1 相同
+  [PASS] getTableChapterCounts            1/1 相同
+  [PASS] getExamPapers                    1/1 相同（含 1 組無 ORDER BY 查詢已依主鍵正規化順序）
+  [PASS] getChapter                       163/163 相同
+  [PASS] getTopics                        162/162 相同
+  [PASS] getTopicLinks                    162/162 相同
+  [PASS] getTopicChapterMap               11/11 相同
+  [PASS] getQuestionsByTopicIds           162/162 相同
+  [PASS] getQuestionRefsByTopicIds        162/162 相同
+  [PASS] getCardsByChapter                162/162 相同
+  [PASS] getChapterTreeNodes              162/162 相同
+  [PASS] getTagsForQuestions              162/162 相同（含 131 組無 ORDER BY 查詢已依主鍵正規化順序）
+  [PASS] getDiseaseTagsForQuestions       162/162 相同（含 112 組無 ORDER BY 查詢已依主鍵正規化順序）
+  [PASS] getOtherChaptersForQuestions     162/162 相同
+  [PASS] getTablesForQuestions            162/162 相同
+  [PASS] getQuestionsByIds (by paper)     135/135 相同
+  [PASS] getQuestionMetaByIds (by paper)  135/135 相同
+  [PASS] getMockExamPaper (all papers)    135/135 相同
+  [PASS] getAllTables                     1/1 相同
+  [PASS] getTable                         385/385 相同
+  [PASS] getQuestionsForTable             384/384 相同
+  [PASS] getDiseaseTagSample              3/3 相同
+  [PASS] getQuestionsByDiseaseTag         1155/1155 相同
+  [PASS] getQuestionsForScope             30/30 相同
+
+資料層總計：32 個函式、4211/4211 組通過、0 組失敗
+
+## 二、頁面 HTML 逐頁比對（38 頁，port 3100，依序啟動 CONTENT_SOURCE=supabase 與 static）
+
+  [PASS] /  — 200 (DOM 35867B + Flight 40026B)
+  [PASS] /subjects/07_%E5%85%A7%E5%A4%96  — 200 (DOM 32873B + Flight 45404B)
+  [PASS] /subjects/08_%E7%94%A2%E7%A7%91  — 200 (DOM 30820B + Flight 41046B)
+  [PASS] /subjects/01_%E7%94%9F%E8%A7%A3  — 200 (DOM 31296B + Flight 42064B)
+  [PASS] /chapters/417  — 200 (DOM 74715B + Flight 98727B)
+  [PASS] /chapters/423  — 200 (DOM 92986B + Flight 119080B)
+  [PASS] /chapters/418  — 200 (DOM 90383B + Flight 119462B)
+  [PASS] /chapters/417?view=quiz  — 200 (DOM 1472018B + Flight 489306B)
+  [PASS] /chapters/423?view=quiz  — 200 (DOM 1561711B + Flight 546666B)
+  [PASS] /chapters/418?view=quiz  — 200 (DOM 1635652B + Flight 613711B)
+  [PASS] /chapters/325  — 200 (DOM 57700B + Flight 81101B)
+  [PASS] /chapters/339  — 200 (DOM 47588B + Flight 71581B)
+  [PASS] /chapters/357  — 200 (DOM 54624B + Flight 76888B)
+  [PASS] /chapters/370  — 200 (DOM 55186B + Flight 81406B)
+  [PASS] /chapters/385  — 200 (DOM 55459B + Flight 80202B)
+  [PASS] /chapters/403  — 200 (DOM 60260B + Flight 84709B)
+  [PASS] /chapters/411  — 200 (DOM 45616B + Flight 72277B)
+  [PASS] /chapters/417/quiz  — 307 → /?next=%2Fchapters%2F417%2Fquiz (final 200, DOM 36271B + Flight 40165B)
+  [PASS] /chapters/423/quiz  — 307 → /?next=%2Fchapters%2F423%2Fquiz (final 200, DOM 36271B + Flight 40165B)
+  [PASS] /chapters/418/quiz  — 307 → /?next=%2Fchapters%2F418%2Fquiz (final 200, DOM 36271B + Flight 40165B)
+  [PASS] /tables  — 200 (DOM 209353B + Flight 68843B)
+  [PASS] /tables/tbl_virology_hepatitis_comparison  — 200 (DOM 31026B + Flight 37456B)
+  [PASS] /tables/tbl_%E7%94%9F%E8%A7%A3Ch05_neurotransmitters_and_diseases  — 200 (DOM 31719B + Flight 38522B)
+  [PASS] /tables/tbl_virology_herpesviridae_family  — 200 (DOM 35174B + Flight 43729B)
+  [PASS] /tables/tbl_GI_AbdominalSigns  — 200 (DOM 29755B + Flight 35457B)
+  [PASS] /tables/tbl_psy_bipolar_mania_vs_depression  — 200 (DOM 28466B + Flight 33916B)
+  [PASS] /diseases/%E7%B3%96%E5%B0%BF%E7%97%85  — 200 (DOM 371170B + Flight 137195B)
+  [PASS] /diseases/%E4%BE%BF%E7%A7%98  — 200 (DOM 344017B + Flight 118747B)
+  [PASS] /diseases/%E4%B9%B3%E7%99%8C  — 200 (DOM 318802B + Flight 127252B)
+  [PASS] /learn/schizophrenia  — 200 (DOM 1623710B + Flight 490967B)
+  [PASS] /learn/diabetes  — 200 (DOM 1262013B + Flight 498890B)
+  [PASS] /learn/non-parenteral-medication  — 200 (DOM 282883B + Flight 124873B)
+  [PASS] /learn/labor-process  — 200 (DOM 429328B + Flight 194753B)
+  [PASS] /learn/medication-administration-principles  — 200 (DOM 639650B + Flight 244698B)
+  [PASS] /print/questions?source=chapter&chapter=417&xchap=1&tables=1  — 200 (DOM 403825B + Flight 540981B)
+  [PASS] /print/tables?subject=07_%E5%85%A7%E5%A4%96  — 200 (DOM 254132B + Flight 332817B)
+  [PASS] /quiz  — 307 → /?next=%2Fquiz (final 200, DOM 36271B + Flight 40105B)
+  [PASS] /api/tables/tbl_virology_hepatitis_comparison  — 200 (DOM 1033B + Flight 0B)
+
+頁面比對總計：38/38 頁完全相同、0 頁不同
+
+✓ 全部驗證通過（0 差異）

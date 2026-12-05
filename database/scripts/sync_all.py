@@ -357,6 +357,7 @@ def main():
         print("\n同步完成，各表寫入筆數：")
         for k, v in counts.items():
             print(f"  {k}: {v}")
+        print("\n下一步：執行 ./database/scripts/export_all_static.sh 重新匯出靜態檔，再重新建置部署網站。")
 
     except Exception:
         conn.rollback()
