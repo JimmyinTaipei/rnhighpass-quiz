@@ -1,5 +1,6 @@
 import { OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
 import type { Question } from "@/lib/types";
+import { RichText } from "@/components/mock-exam/RichText";
 
 /** 詳解四欄(沒有就用 explanation_text)，與 QuestionCard 的顯示規則一致 */
 export function explanationParts(q: Question): { label: string; text: string }[] {
@@ -49,7 +50,9 @@ export function PrintQuestion({
         <span className="font-bold text-blue-deep tabular-nums">{no}.</span>
         <span className="text-xs text-ink-muted">{question.source_text}</span>
       </div>
-      <p className="mb-2 whitespace-pre-wrap leading-relaxed text-ink-strong">{question.stem}</p>
+      <p className="mb-2 whitespace-pre-wrap leading-relaxed text-ink-strong">
+        <RichText text={question.stem} />
+      </p>
       <ol className="space-y-0.5 pl-1">
         {OPTION_KEYS.map((key, i) =>
           options[i] ? (
@@ -57,7 +60,7 @@ export function PrintQuestion({
               key={key}
               className={showAnswer && accepted.includes(key) ? "font-bold text-correct-ink" : "text-ink-strong"}
             >
-              ({key}) {options[i]}
+              ({key}) <RichText text={options[i]} />
             </li>
           ) : null,
         )}

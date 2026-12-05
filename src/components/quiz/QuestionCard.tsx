@@ -15,6 +15,7 @@ import {
 import { useIsClient } from "@/lib/use-is-client";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { TableModalLink } from "@/components/tables/TableModalLink";
+import { RichText } from "@/components/mock-exam/RichText";
 import { QuestionEditForm } from "@/components/admin/QuestionEditForm";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ReportButton } from "@/components/report/ReportButton";
@@ -181,7 +182,7 @@ export function QuestionCard({
       </div>
 
       <p className="mb-4 text-body whitespace-pre-wrap leading-relaxed font-medium text-strong [overflow-wrap:anywhere]">
-        {question.stem}
+        <RichText text={question.stem} />
       </p>
 
       <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
@@ -190,7 +191,7 @@ export function QuestionCard({
           const label = revealed ? key : OPTION_KEYS[position];
           return (
             <OptionRow key={key} letter={label} state={optionState(key)} locked={locked} onSelect={() => handleSelect(key)}>
-              {options[key]}
+              <RichText text={options[key]} />
             </OptionRow>
           );
         })}
