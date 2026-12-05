@@ -142,6 +142,13 @@ export function PaperGrid({
             </span>
             已完成
           </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted"
+            />
+            不計入目標
+          </span>
         </div>
         <span>點任一考卷可選「整卷模擬」或「只做還沒做的題」</span>
       </div>
@@ -455,7 +462,8 @@ function PaperCellButton({
           "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-btn border px-2 py-1.5 text-meta font-semibold tabular-nums transition-colors duration-(--dur-fast)",
           FOCUS,
           CELL_STYLE[state],
-          muted && "opacity-75",
+          // 不計入目標（範圍外梯次、未納入的考科）：虛線框、不填底色、字變淡，一眼和範圍內的實心格分開
+          muted && "border-dashed bg-transparent font-normal text-ink-muted hover:bg-hover",
           highlighted && "ring-2 ring-blue-deep ring-offset-1",
         )}
       >
