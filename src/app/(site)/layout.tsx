@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { isMockOnly } from "@/lib/site-mode";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { DevBanner } from "@/components/admin/DevBanner";
+import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AppSidebar } from "@/components/shell/AppSidebar";
 import { DesktopBackBar } from "@/components/shell/DesktopBackBar";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
@@ -46,6 +47,8 @@ export default function SiteLayout({
                 <div aria-hidden className="safe-top-strip sticky top-0 z-30 h-(--safe-top) shrink-0 bg-page/85 backdrop-blur-xl backdrop-saturate-150" />
                 {/* 電腦版左上角返回(手機用上面 MobileTopBar 的返回鍵) */}
                 <DesktopBackBar />
+                {/* 國考目標生命週期：登入同步本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
+                <PlanLifecycle />
                 {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}
                 <div className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
                   {children}

@@ -2,7 +2,7 @@
 
 import { cache } from "react";
 import { createClient } from "./supabase-server";
-import { parseUserPlanRow, type UserPlan } from "./plans";
+import { isMissingTableError, parseUserPlanRow, type UserPlan } from "./plans";
 
 export interface ActivePlanResult {
   plan: UserPlan | null;
@@ -13,10 +13,7 @@ export interface ActivePlanResult {
 export function isPlanTableMissingError(
   error: { code?: string; message?: string } | null | undefined,
 ): boolean {
-  if (!error) return false;
-  if (error.code === "42P01" || error.code === "PGRST205") return true;
-  const msg = (error.message ?? "").toLowerCase();
-  return msg.includes("user_plans") && (msg.includes("does not exist") || msg.includes("could not find"));
+  return isMissingTableError(error, "user_plans");
 }
 
 /**

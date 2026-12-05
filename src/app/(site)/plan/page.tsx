@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Target } from "lucide-react";
+import { GuestPlanPageView } from "@/components/plan/GuestPlanPageView";
 import { PlanDashboardView } from "@/components/plan/PlanDashboardView";
-import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { PageHeader } from "@/components/ui/page";
-import { Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
+import { LinkButton, Notice } from "@/components/ui/primitives";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getAnswerData, getCurrentUser } from "@/lib/data";
 import { getActiveNationalPlan } from "@/lib/plan-data";
@@ -119,30 +118,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return (
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <PageHeader
-          crumbs={[{ label: "首頁", href: "/" }, { label: "國考目標" }]}
-          title="國考目標"
-        />
-        <Card padding="none">
-          <EmptyState
-            icon={Target}
-            title="登入後即可追蹤國考目標與進度"
-            action={
-              <>
-                <GoogleLoginButton next="/plan" tone="primary" />
-                <LinkButton href="/plan/new" variant="gray" size="lg">
-                  先看目標設定
-                </LinkButton>
-              </>
-            }
-          >
-            設定考試日期與題目範圍後，這裡會整理五科進度、正確率與每一張考卷的完成情形
-          </EmptyState>
-        </Card>
-      </main>
-    );
+    return <GuestPlanPageView todayIso={todayIso} />;
   }
 
   const [activeResult, answerData] = await Promise.all([

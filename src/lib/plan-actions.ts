@@ -156,3 +156,201 @@ export async function saveNationalPlan(
   revalidatePath("/plan/new");
   return { ok: true, plan: parseUserPlanRow(data) };
 }
+
+export type ArchiveNationalPlanResult =
+  | { ok: true }
+  | {
+      ok: false;
+      code: "not_logged_in" | "invalid" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/**
+ * 封存進行中的國考目標（D-4：考試日過後選「考完了」或於 /plan 手動封存）。
+ * 只把 status 改成 archived，作答紀錄與歷史資料一律保留。
+ */
+export async function archiveNationalPlan(
+  planId: string,
+): Promise<ArchiveNationalPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "請先登入再封存國考目標" };
+  }
+  const targetId = typeof planId === "string" ? planId.trim() : "";
+  if (!targetId) {
+    return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .update({ status: "archived" })
+    .eq("id", targetId)
+    .eq("user_id", userData.user.id)
+    .eq("kind", "national")
+    .eq("status", "active")
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    if (isPlanTableMissingError(error)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用（0018 尚未套用到資料庫），請稍後再試",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "封存目標失敗，請稍後再試" };
+  }
+  if (!data) {
+    return { ok: false, code: "invalid", reason: "找不到進行中的國考目標，請重新整理" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true };
+}
+
+/**
+ * 更改進行中國考目標的考試日期（D-4：考試日過後選「改成下一次考試」）。
+ */
+export async function updateNationalPlanDate(
+  planId: string,
+  examDate: string,
+): Promise<SaveNationalPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "請先登入再更新考試日期" };
+  }
+  const targetId = typeof planId === "string" ? planId.trim() : "";
+  const cleanDate = typeof examDate === "string" ? examDate.trim() : "";
+  if (!targetId) {
+    return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
+  }
+  if (!isValidIsoDate(cleanDate)) {
+    return { ok: false, code: "invalid", reason: "請選擇正確的考試日期" };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .update({ exam_date: cleanDate })
+    .eq("id", targetId)
+    .eq("user_id", userData.user.id)
+    .eq("kind", "national")
+    .eq("status", "active")
+    .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
+    .maybeSingle();
+
+  if (error) {
+    if (isPlanTableMissingError(error)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用（0018 尚未套用到資料庫），請稍後再試",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "更新考試日期失敗，請稍後再試" };
+  }
+  if (!data) {
+    return { ok: false, code: "invalid", reason: "找不到進行中的國考目標，請重新整理" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true, plan: parseUserPlanRow(data) };
+}
+
+export type SyncGuestPlanResult =
+  | { ok: true; outcome: "imported"; plan: UserPlan }
+  | { ok: true; outcome: "kept_existing" }
+  | {
+      ok: false;
+      code: "not_logged_in" | "invalid" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/**
+ * 登入時同步未登入階段存在 localStorage 的國考目標（D-4）：
+ * - 資料庫已有進行中國考目標 → 以資料庫為準、不覆蓋，回傳 kept_existing（由前端清除 localStorage）
+ * - 資料庫尚無進行中國考目標 → 寫入 user_plans，回傳 imported（由前端清除 localStorage）
+ * - 雙分頁併發撞到 unique index（23505）時同樣視為 kept_existing，確保冪等
+ */
+export async function syncGuestNationalPlan(input: {
+  examDate: string;
+  scope: NationalPlanScope;
+}): Promise<SyncGuestPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "尚未登入" };
+  }
+  const userId = userData.user.id;
+
+  const examDate = typeof input?.examDate === "string" ? input.examDate.trim() : "";
+  if (!isValidIsoDate(examDate)) {
+    return { ok: false, code: "invalid", reason: "本機目標日期格式不正確" };
+  }
+  const scope = normalizeNationalScope(input?.scope);
+  if (scope.groups.length === 0) {
+    return { ok: false, code: "invalid", reason: "本機目標未選任何考科" };
+  }
+
+  const { data: existing, error: lookupError } = await supabase
+    .from("user_plans")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("kind", "national")
+    .eq("status", "active")
+    .limit(1)
+    .maybeSingle();
+
+  if (lookupError) {
+    if (isPlanTableMissingError(lookupError)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "讀取帳號目標失敗" };
+  }
+
+  if (existing) {
+    return { ok: true, outcome: "kept_existing" };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .insert({
+      user_id: userId,
+      kind: "national",
+      title: DEFAULT_NATIONAL_PLAN_TITLE,
+      exam_date: examDate,
+      scope,
+      status: "active",
+    })
+    .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
+    .single();
+
+  if (error) {
+    if (error.code === "23505") {
+      return { ok: true, outcome: "kept_existing" };
+    }
+    if (isPlanTableMissingError(error)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "同步本機目標失敗" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true, outcome: "imported", plan: parseUserPlanRow(data) };
+}
