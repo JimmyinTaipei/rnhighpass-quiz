@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { TitleBack } from "@/components/shell/TitleBack";
 import { visit } from "unist-util-visit";
 import type { Root } from "hast";
-import { ChevronRight, FilePenLine } from "lucide-react";
+import { FilePenLine } from "lucide-react";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ExamPresence } from "@/components/learn/ExamPresence";
 import { ReportButton } from "@/components/report/ReportButton";
@@ -203,90 +204,94 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
         isPanel ? "px-4 pb-8 sm:px-6" : "on-white bg-card md:rounded-card md:border md:border-line md:p-8"
       }
     >
-      <nav aria-label="麵包屑" className="mb-2 flex flex-wrap items-center gap-1 text-meta text-muted">
-        <Link href="/learn" className="hover:text-deep">
-          知識庫
-        </Link>
-        {domain && (
-          <>
-            <ChevronRight size={14} />
-            <Link href={`/learn/system/${domain.id}`} className="hover:text-deep">
-              {domain.name}
+      <header className="mb-6 flex items-start gap-2">
+        {!isPanel && <TitleBack className="mt-1.5" />}
+        <div className="min-w-0 flex-1">
+          {/* 全站同一規則：標題右邊依序是回報(旗子)、收藏(星號)，同題目卡 */}
+          <div className="flex items-start justify-between gap-3">
+            <h1 className={`${isPanel ? "text-display" : "text-hero"} min-w-0 font-bold text-deep`}>{article.title}</h1>
+            <div className={`flex shrink-0 items-center gap-5 ${isPanel ? "pt-1" : "pt-2"}`}>
+              <ReportButton
+                title="建議改進"
+                targetLabel={`知識頁「${article.title}」`}
+                defaultCategory="suggestion"
+                categories={KNOWLEDGE_REPORT_CATEGORIES}
+                pagePath={`/learn/${slug}`}
+              />
+              <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
+            </div>
+          </div>
+          {/* 位置（原本的路徑列，2026-12-05 改成標題下一行的小字） */}
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1 text-ui text-muted">
+            <Link href="/learn" className="hover:text-deep">
+              知識庫
             </Link>
-          </>
-        )}
-        <ChevronRight size={14} />
-        <span>{CATEGORY_LABELS[article.category]}</span>
-        {group && domain && (
-          <>
-            <ChevronRight size={14} />
-            <Link
-              href={
-                domain.kind === "system" && chipKeyOf(article.category)
-                  ? `/learn/system/${domain.id}?type=${chipKeyOf(article.category)}`
-                  : `/learn/system/${domain.id}`
-              }
-              className="hover:text-deep"
-            >
-              {group.name}
-            </Link>
-          </>
-        )}
-      </nav>
-      <header className="mb-6">
-        {/* 全站同一規則：標題右邊依序是回報(旗子)、收藏(星號)，同題目卡 */}
-        <div className="flex items-start justify-between gap-3">
-          <h1 className={`${isPanel ? "text-display" : "text-hero"} min-w-0 font-bold text-deep`}>{article.title}</h1>
-          <div className={`flex shrink-0 items-center gap-5 ${isPanel ? "pt-1" : "pt-2"}`}>
-            <ReportButton
-              title="建議改進"
-              targetLabel={`知識頁「${article.title}」`}
-              defaultCategory="suggestion"
-              categories={KNOWLEDGE_REPORT_CATEGORIES}
-              pagePath={`/learn/${slug}`}
-            />
-            <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
-          </div>
-        </div>
-        {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
-        {ctx.editSlug && (
-          <div className="mt-2">
-            <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />
-          </div>
-        )}
-        {summaryBits.length > 0 && (
-          <p className="mt-2 text-meta text-muted">
-            {summaryBits.join("・")}・
-            <a href={`#extended-learning-${variant}-${slug}`} className="font-medium text-accent hover:text-deep hover:underline">
-              延伸學習 ↓
-            </a>
-          </p>
-        )}
-        {/* 草稿標記只給管理者看,學生端不出現這個字樣 */}
-        {admin && !article.reviewed && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-meta">
-            <span
-              className="inline-flex items-center gap-1 rounded-full bg-warning-bg px-2.5 py-1 font-medium text-warning-ink"
-              title="內容由 AI 協助整理,尚待人工審閱"
-            >
-              <FilePenLine size={13} /> 草稿・待審閱
-            </span>
-          </div>
-        )}
-        {examStats && <ExamPresence slug={slug} stats={examStats} links={topicLinks} />}
-        {basicsUsers.length > 0 && (
-          <p className="mt-3 text-meta text-muted">
-            這頁是以下頁面的「想打好基礎」：
-            {basicsUsers.map((a, i) => (
-              <span key={a.slug}>
-                {i > 0 && "、"}
-                <Link href={`/learn/${a.slug}`} className="font-medium text-accent hover:text-deep hover:underline">
-                  {a.title}
+            {domain && (
+              <>
+                <span aria-hidden>・</span>
+                <Link href={`/learn/system/${domain.id}`} className="hover:text-deep">
+                  {domain.name}
                 </Link>
-              </span>
-            ))}
+              </>
+            )}
+            <span aria-hidden>・</span>
+            <span>{CATEGORY_LABELS[article.category]}</span>
+            {group && domain && (
+              <>
+                <span aria-hidden>・</span>
+                <Link
+                  href={
+                    domain.kind === "system" && chipKeyOf(article.category)
+                      ? `/learn/system/${domain.id}?type=${chipKeyOf(article.category)}`
+                      : `/learn/system/${domain.id}`
+                  }
+                  className="hover:text-deep"
+                >
+                  {group.name}
+                </Link>
+              </>
+            )}
           </p>
-        )}
+          {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
+          {ctx.editSlug && (
+            <div className="mt-2">
+              <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />
+            </div>
+          )}
+          {summaryBits.length > 0 && (
+            <p className="mt-2 text-meta text-muted">
+              {summaryBits.join("・")}・
+              <a href={`#extended-learning-${variant}-${slug}`} className="font-medium text-accent hover:text-deep hover:underline">
+                延伸學習 ↓
+              </a>
+            </p>
+          )}
+          {/* 草稿標記只給管理者看,學生端不出現這個字樣 */}
+          {admin && !article.reviewed && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-meta">
+              <span
+                className="inline-flex items-center gap-1 rounded-full bg-warning-bg px-2.5 py-1 font-medium text-warning-ink"
+                title="內容由 AI 協助整理,尚待人工審閱"
+              >
+                <FilePenLine size={13} /> 草稿・待審閱
+              </span>
+            </div>
+          )}
+          {examStats && <ExamPresence slug={slug} stats={examStats} links={topicLinks} />}
+          {basicsUsers.length > 0 && (
+            <p className="mt-3 text-meta text-muted">
+              這頁是以下頁面的「想打好基礎」：
+              {basicsUsers.map((a, i) => (
+                <span key={a.slug}>
+                  {i > 0 && "、"}
+                  <Link href={`/learn/${a.slug}`} className="font-medium text-accent hover:text-deep hover:underline">
+                    {a.title}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
       </header>
 
       <div className="kb-prose">{renderHast(article.intro, ctx)}</div>

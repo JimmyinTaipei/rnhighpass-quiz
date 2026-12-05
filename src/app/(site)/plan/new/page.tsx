@@ -24,15 +24,7 @@ export default async function NewPlanPage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <PageHeader
-        crumbs={
-          isEdit
-            ? [
-                { label: "首頁", href: "/" },
-                { label: "國考目標", href: "/plan" },
-                { label: "修改國考目標" },
-              ]
-            : [{ label: "首頁", href: "/" }, { label: "設定國考目標" }]
-        }
+        subtitle="國考目標"
         title={isEdit ? "修改國考目標" : "設定國考目標"}
         description="選好考試日期與題目範圍，首頁會顯示倒數天數與已完成題數"
       />

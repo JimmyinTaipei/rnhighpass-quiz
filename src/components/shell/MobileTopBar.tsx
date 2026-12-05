@@ -14,7 +14,7 @@ interface MobileTopBarProps {
  * 手機頂部的標題列，對應 iOS 的 navigation bar：
  * 深層頁左上角有返回鍵，分區首頁則在標題下方放分段切換(取代電腦版側邊欄的第二層)。
  *
- * 返回鍵的行為見 useBackLink(電腦版左上角的 DesktopBackBar 共用)。
+ * 返回鍵的行為見 useBackLink(電腦版標題左邊的 TitleBack 共用)。
  */
 export function MobileTopBar({ trailing }: MobileTopBarProps) {
   const { pathname, parent, onClick: goBack } = useBackLink();

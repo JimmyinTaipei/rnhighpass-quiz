@@ -11,7 +11,6 @@ import { writePosition } from "@/lib/reading-position";
 import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
-import { DesktopBackLink } from "@/components/shell/DesktopBackBar";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 
 interface ReadingSidebarProps {
@@ -113,7 +112,6 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
           aria-label="章節目錄"
           className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100vh-2rem-var(--desk-bar))] overflow-y-auto pr-1"
         >
-          <DesktopBackLink className="-ml-1 mb-2" />
           {body}
         </nav>
       </aside>

@@ -15,7 +15,7 @@ export function TableBackLink() {
       href={searchReturnHref(returnTo)}
       scroll={false}
       className={cn(
-        "mb-4 inline-flex min-h-(--tap) items-center gap-1 rounded-btn px-2 text-ui font-medium text-blue-deep transition-colors duration-(--dur-fast) hover:bg-hover",
+        "mb-4 inline-flex min-h-(--tap) md:hidden items-center gap-1 rounded-btn px-2 text-ui font-medium text-blue-deep transition-colors duration-(--dur-fast) hover:bg-hover",
         FOCUS,
       )}
     >

@@ -136,7 +136,7 @@ export function PlanDashboardView({
 
       <PageHeader
         className="mb-0"
-        crumbs={[{ label: "首頁", href: "/" }, { label: "國考目標" }]}
+        subtitle="國考目標"
         title={plan.title}
         meta={
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-ink-muted tabular-nums">

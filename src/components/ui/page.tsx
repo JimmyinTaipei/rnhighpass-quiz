@@ -1,46 +1,31 @@
 // 頁面骨架(docs/ui-system.md)：頁首與題數文字。沒有狀態，server 元件可用。
 
-import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { TitleBack } from "@/components/shell/TitleBack";
 import { chapterCountText, questionCountText, type QuestionSetCode } from "@/lib/question-sets";
 import { cn } from "@/lib/utils";
 
-export interface Crumb {
-  label: string;
-  href?: string;
-}
-
 /**
- * 每頁頂端：麵包屑、標題、說明、右側動作。標題是這一頁唯一的 h1。
+ * 每頁頂端：← 返回、標題、位置小字、說明、右側動作。標題是這一頁唯一的 h1。
  * size="hero" 只給首頁與章節頁大標，其他頁用預設 display。
+ *
+ * 2026-12-05 使用者：返回改成後醫的樣子（標題左邊 ←，取代頂端白色返回列），路徑列拿掉，
+ * 改成標題下一行的小字（subtitle，例如「知識庫・跨系統」）。← 只在 md 以上、非分區首頁出現（TitleBack）。
  */
-export function PageHeader({ title, crumbs, description, actions, meta, size = "display", className }: { title: ReactNode; crumbs?: Crumb[]; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; size?: "display" | "hero"; className?: string }) {
+export function PageHeader({ title, subtitle, description, actions, meta, size = "display", className }: { title: ReactNode; subtitle?: ReactNode; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; size?: "display" | "hero"; className?: string }) {
   return (
-    <header className={cn("mb-6", className)}>
-      {crumbs && crumbs.length > 0 && (
-        <nav aria-label="麵包屑" className="mb-1 flex flex-wrap items-center gap-1 text-meta text-ink-muted">
-          {crumbs.map((c, i) => (
-            <Fragment key={`${c.label}-${i}`}>
-              {i > 0 && <ChevronRight size={14} aria-hidden />}
-              {c.href ? (
-                <Link href={c.href} className="no-underline hover:text-blue-deep">
-                  {c.label}
-                </Link>
-              ) : (
-                <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c.label}</span>
-              )}
-            </Fragment>
-          ))}
-        </nav>
-      )}
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere]", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>
-        {/* max-w-full：窄螢幕兩顆鈕放不下時換行，不要擠出畫面 */}
-        {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+    <header className={cn("mb-6 flex items-start gap-2", className)}>
+      <TitleBack className={size === "hero" ? "mt-1" : "-mt-0.5"} />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere]", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>
+          {/* max-w-full：窄螢幕兩顆鈕放不下時換行，不要擠出畫面 */}
+          {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        </div>
+        {subtitle && <p className="mt-0.5 text-ui text-ink-muted">{subtitle}</p>}
+        {meta && <div className="mt-1 text-meta text-ink-muted">{meta}</div>}
+        {description && <p className="mt-2 max-w-(--measure) text-ui text-ink">{description}</p>}
       </div>
-      {meta && <div className="mt-1 text-meta text-ink-muted">{meta}</div>}
-      {description && <p className="mt-2 max-w-(--measure) text-ui text-ink">{description}</p>}
     </header>
   );
 }

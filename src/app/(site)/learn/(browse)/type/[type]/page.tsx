@@ -101,7 +101,7 @@ export default async function LearnTypePage(props: PageProps<"/learn/type/[type]
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: "知識庫", href: "/learn" }, { label: "速查" }]}
+        subtitle="知識庫・速查"
         title={t.label}
         meta={articles.length > 0 ? `${articles.length} 篇` : undefined}
       />

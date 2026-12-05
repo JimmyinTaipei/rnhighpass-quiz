@@ -85,7 +85,6 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     return (
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <PageHeader
-          crumbs={[{ label: "首頁", href: "/" }, { label: "國考目標" }]}
           title="國考目標"
         />
         <Notice
@@ -130,7 +129,6 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     return (
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <PageHeader
-          crumbs={[{ label: "首頁", href: "/" }, { label: "國考目標" }]}
           title="國考目標"
         />
         <Notice

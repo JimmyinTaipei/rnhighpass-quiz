@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TitleBack } from "@/components/shell/TitleBack";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { NoteCard } from "@/components/notes/NoteCard";
@@ -143,22 +144,6 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   return (
     <div data-group={group} className="min-w-0">
-      <p className="mb-1 text-meta text-ink-muted">
-        <Link href="/subjects" className="hover:text-subj-deep">
-          科目
-        </Link>{" "}
-        /{" "}
-        <Link
-          href={`/subjects/${encodeURIComponent(chapter.subject_id)}`}
-          className="hover:text-subj-deep"
-        >
-          {subject?.name}
-        </Link>{" "}
-        /{" "}
-        <Link href={`/chapters/${chapter.id}`} className="hover:text-subj-deep">
-          {chapter.chapter_no}
-        </Link>
-      </p>
       <ChapterActionsProvider
         chapterId={chapter.id}
         hasMain={questions.length > 0}
@@ -167,12 +152,25 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         to={sittingFilter.to}
       >
         {/* 測驗在標題同一行右側(2026-12-04：刷題、測驗一律在右上角) */}
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
-            <BookOpen className="shrink-0 text-subj-accent" />
-            {chapter.chapter_no} {chapter.title}
-          </h1>
-          <StartChapterQuiz />
+        {/* 2026-12-05：返回改成標題左邊的 ←（後醫樣式），路徑列改成標題下一行的科目名 */}
+        <div className="mb-4 flex items-start gap-2">
+          <TitleBack className="mt-1" />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+              <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
+                <BookOpen className="shrink-0 text-subj-accent" />
+                {chapter.chapter_no} {chapter.title}
+              </h1>
+              <StartChapterQuiz />
+            </div>
+            {subject && (
+              <p className="mt-0.5 text-ui text-ink-muted">
+                <Link href={`/subjects/${encodeURIComponent(chapter.subject_id)}`} className="hover:text-subj-deep">
+                  {subject.name}
+                </Link>
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="mb-6 flex flex-wrap items-center gap-2">

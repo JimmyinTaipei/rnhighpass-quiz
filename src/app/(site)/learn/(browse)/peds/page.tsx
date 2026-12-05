@@ -24,7 +24,7 @@ export default async function LearnPedsPage() {
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: "知識庫", href: "/learn" }, { label: DOMAIN_KIND_LABELS.cross }]}
+        subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}
         title={PEDS_NAV.label}
         meta={
           articles.length > 0

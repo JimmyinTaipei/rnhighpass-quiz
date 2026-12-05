@@ -122,29 +122,6 @@ export interface ParentLink {
  * 手機頂部返回鍵的去處。分區首頁(頁籤直接到得了的頁)回傳 null、不顯示返回鍵。
  * 返回鍵優先用瀏覽器上一頁(保留捲動位置)，站外進來或第一頁時才用這裡的連結。
  */
-/**
- * 電腦版左上角「返回」只在閱讀內容的頁面出現：科目總覽(/subjects/病理，回科目頁)、
- * 章節頁(含做題)、知識頁(含練相關題)與國考目標的設定／修改頁。
- * 系統頁、速查頁、科目清單頁等分區首頁不顯示(左側欄就能切換)。
- */
-export function hasDesktopBack(pathname: string): boolean {
-  if (/^\/subjects\/[^/]+/.test(pathname)) return true;
-  if (/^\/chapters\/\d+/.test(pathname)) return true;
-  if (pathname === "/plan/new") return true; // 修改國考目標：不改也要能回去
-  const m = pathname.match(/^\/learn\/([^/]+)/);
-  return !!m && !["system", "type", "peds"].includes(m[1]);
-}
-
-/**
- * 有左側目錄欄的閱讀頁(章節頁、知識頁，不含做題)：lg 以上返回放在目錄欄上方，
- * 頂端返回列只在 md–lg(目錄收成抽屜時)出現。
- */
-export function hasSideToc(pathname: string): boolean {
-  if (/^\/chapters\/\d+\/?$/.test(pathname)) return true;
-  const m = pathname.match(/^\/learn\/([^/]+)\/?$/);
-  return !!m && !["system", "type", "peds"].includes(m[1]);
-}
-
 export function parentOf(pathname: string): ParentLink | null {
   const seg = pathname.split("/").filter(Boolean);
   const [a, b, c] = seg;

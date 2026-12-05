@@ -68,7 +68,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
     return (
       <div>
         <PageHeader
-          crumbs={[{ label: "知識庫", href: "/learn" }, { label: DOMAIN_KIND_LABELS.cross }]}
+          subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}
           title={domain.name}
           meta={`${primary.length} 篇`}
           description={domain.description ?? undefined}
@@ -113,7 +113,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
   return (
     <div>
       <PageHeader
-        crumbs={[{ label: "知識庫", href: "/learn" }, { label: DOMAIN_KIND_LABELS[domain.kind] }]}
+        subtitle={`知識庫・${DOMAIN_KIND_LABELS[domain.kind]}`}
         title={domain.name}
         meta={items.length > 0 ? `${primary.length} 篇` : undefined}
         description={items.length > 0 ? (domain.description ?? undefined) : undefined}

@@ -4,7 +4,6 @@ import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { DevBanner } from "@/components/admin/DevBanner";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AppSidebar } from "@/components/shell/AppSidebar";
-import { DesktopBackBar } from "@/components/shell/DesktopBackBar";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
 import { NavHistoryTracker } from "@/components/shell/NavHistoryTracker";
@@ -43,10 +42,9 @@ export default function SiteLayout({
               <AppSidebar account={<UserStatus />} />
               <div className="flex min-w-0 flex-1 flex-col">
                 <MobileTopBar trailing={<UserStatus variant="mobile" />} />
-                {/* iPad 狀態列底：沒有返回列的頁面才出現(globals.css .safe-top-strip)，高度是 --safe-top，一般瀏覽器是 0 */}
+                {/* iPad 狀態列底(globals.css .safe-top-strip)，高度是 --safe-top，一般瀏覽器是 0 */}
                 <div aria-hidden className="safe-top-strip sticky top-0 z-30 h-(--safe-top) shrink-0 bg-page/85 backdrop-blur-xl backdrop-saturate-150" />
-                {/* 電腦版左上角返回(手機用上面 MobileTopBar 的返回鍵) */}
-                <DesktopBackBar />
+                {/* 電腦版的返回在各頁標題左邊(TitleBack)，手機用上面 MobileTopBar 的返回鍵 */}
                 {/* 國考目標生命週期：登入同步本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
                 <PlanLifecycle />
                 {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}

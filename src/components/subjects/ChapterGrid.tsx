@@ -28,7 +28,7 @@ export function ChapterGrid({ subject, chapters, questionCounts }: ChapterGridPr
   return (
     <main data-group={group} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <PageHeader
-        crumbs={[{ label: "科目", href: "/subjects" }, { label: subject.name }]}
+        subtitle="科目"
         title={<span className="text-subj-deep">{subject.name}</span>}
         // 2026-12-04 使用者：總覽不寫「N 章・主章 N 題」；兩顆鈕放標題同一行右側，「前往刷題」用考科深色底
         actions={

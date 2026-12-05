@@ -449,38 +449,23 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* 電腦版返回列(components/shell/DesktopBackBar.tsx)：出現時 --desk-bar 等於它的高度，
-   頂端 sticky 的側欄、目錄與錨點跳轉都往下讓開；手機與沒有返回列的頁面是 0。 */
 /* iPad 從主畫面開啟(web app)或 Safari 頂端工具列半透明時，畫面最上方有一段狀態列區域(--safe-top)。
-   md 以上(iPad 版面)的 --desk-bar 一律把它算進去，頂端 sticky 的東西才不會躲到狀態列的模糊底下；
-   手機的頂欄 MobileTopBar 自己讓開，所以手機的 --desk-bar 維持 0 */
+   md 以上(iPad 版面)的 --desk-bar 等於它，頂端 sticky 的側欄、目錄與錨點跳轉才不會躲到狀態列的模糊底下；
+   手機的頂欄 MobileTopBar 自己讓開，所以手機的 --desk-bar 維持 0。
+   2026-12-05 頂端白色返回列(DesktopBackBar)拿掉，返回改在標題左邊(components/shell/TitleBack.tsx) */
 :root {
   --safe-top: env(safe-area-inset-top, 0px);
-  --desk-bar-h: 2.75rem;
   --desk-bar: 0px;
 }
 @media (min-width: 48rem) {
   :root {
     --desk-bar: var(--safe-top);
   }
-  :root:has(.desk-back-bar) {
-    --desk-bar: calc(var(--desk-bar-h) + var(--safe-top));
-  }
 }
-/* 有目錄欄的頁面在 lg 以上返回改放目錄欄上方，返回列藏起來 */
-@media (min-width: 64rem) {
-  :root:has(.desk-back-bar[data-side-toc]) {
-    --desk-bar: var(--safe-top);
-  }
-}
-/* 沒有返回列時，內容欄頂端的狀態列底(app/(site)/layout.tsx)：佔掉 --safe-top 的高度並黏在頂端 */
+/* 內容欄頂端的狀態列底(app/(site)/layout.tsx)：佔掉 --safe-top 的高度並黏在頂端 */
 .safe-top-strip { display: none; }
 @media (min-width: 48rem) {
   .safe-top-strip { display: block; }
-  :root:has(.desk-back-bar) .safe-top-strip { display: none; }
-}
-@media (min-width: 64rem) {
-  :root:has(.desk-back-bar[data-side-toc]) .safe-top-strip { display: block; }
 }
 html {
   scroll-padding-top: var(--desk-bar);

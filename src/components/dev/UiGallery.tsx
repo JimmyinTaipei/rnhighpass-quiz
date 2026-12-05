@@ -75,7 +75,7 @@ export function UiGallery({ frame }: { frame: boolean }) {
           <>
             <PageHeader
               title="UI 對照庫"
-              crumbs={[{ label: "開發" }, { label: "UI system" }]}
+              subtitle="開發・UI system"
               description="UI system 的所有 token 與元件。新畫面只用這裡有的元件組；缺元件時先加元件、加到這一頁、在 docs/ui-system.md 補一列，再拿去用"
               actions={
                 <Segmented
@@ -882,7 +882,7 @@ function PageSection() {
         <Card>
           <PageHeader
             className="mb-0"
-            crumbs={[{ label: "科目", href: "/dev/ui#page" }, { label: "內外科護理", href: "/dev/ui#page" }, { label: "Ch03" }]}
+            subtitle="內外科護理・Ch03"
             title="Ch03 心臟血管系統"
             meta={<CountLabel count={47} cross={103} />}
             description="章節頁大標可用 size=hero；其他頁用預設 display"

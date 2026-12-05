@@ -69,7 +69,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
           <TableBackLink />
         </Suspense>
         <PageHeader
-          crumbs={[{ label: "比較表", href: "/tables" }, { label: scopeLabel }]}
+          subtitle={`比較表・${scopeLabel}`}
           title={<span className="text-subj-deep">{table.title}</span>}
           actions={
             <>

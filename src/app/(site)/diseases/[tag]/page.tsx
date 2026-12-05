@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TitleBack } from "@/components/shell/TitleBack";
 import { notFound } from "next/navigation";
 import { Library, Stethoscope } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
@@ -80,16 +81,20 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
 
   return (
     <div className="min-w-0">
-      <p className="mb-1 text-meta text-ink-muted">
-        <Link href="/subjects" className="hover:text-subj-deep">
-          科目
-        </Link>{" "}
-        / 疾病 / {tag}
-      </p>
-      <h1 className="mb-4 flex items-center gap-2 text-hero font-bold text-subj-deep">
-        <Stethoscope className="text-subj-accent" />
-        {tag}
-      </h1>
+      <div className="mb-4 flex items-start gap-2">
+        <TitleBack className="mt-1" />
+        <div className="min-w-0 flex-1">
+          <h1 className="flex items-center gap-2 text-hero font-bold text-subj-deep">
+            <Stethoscope className="text-subj-accent" />
+            {tag}
+          </h1>
+          <p className="mt-0.5 text-ui text-ink-muted">
+            <Link href="/diseases" className="hover:text-subj-deep">
+              疾病索引
+            </Link>
+          </p>
+        </div>
+      </div>
 
       {kbMain.length + kbOther.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center gap-2">

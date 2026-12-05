@@ -54,7 +54,6 @@ export function GuestPlanPageView({ todayIso }: { todayIso: string }) {
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <PageHeader
-          crumbs={[{ label: "首頁", href: "/" }, { label: "國考目標" }]}
           title="國考目標"
         />
         <Card padding="none">
@@ -96,7 +95,7 @@ export function GuestPlanPageView({ todayIso }: { todayIso: string }) {
     <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-8">
       <PageHeader
         className="mb-0"
-        crumbs={[{ label: "首頁", href: "/" }, { label: "國考目標" }]}
+        subtitle="國考目標"
         title={guestPlan.title}
         meta={
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-ink-muted tabular-nums">
