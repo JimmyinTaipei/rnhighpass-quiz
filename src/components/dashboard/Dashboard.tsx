@@ -4,6 +4,7 @@ import { Badge, Chip, FOCUS, LinkButton, ProgressBar, SectionTitle, Stat } from 
 import { WEAK_SPOT_MIN, type DashboardData, type DashboardRange } from "@/lib/dashboard";
 import { cn } from "@/lib/utils";
 import { DailyChart } from "./DailyChart";
+import { stripQuestionLinks } from "@/components/mock-exam/RichText";
 
 const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "30": "近 30 天", all: "全部" };
 
@@ -161,7 +162,7 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
               {data.stubborn.map((q) => (
                 <li key={q.id} className="flex items-center gap-2 text-ui">
                   <span className="shrink-0 font-mono text-meta text-ink-muted">{q.source}</span>
-                  <span className="min-w-0 flex-1 truncate text-ink-strong">{q.stem}</span>
+                  <span className="min-w-0 flex-1 truncate text-ink-strong">{stripQuestionLinks(q.stem)}</span>
                   <Badge tone="incorrect" className="shrink-0">
                     錯 {q.wrongCount} 次
                   </Badge>
