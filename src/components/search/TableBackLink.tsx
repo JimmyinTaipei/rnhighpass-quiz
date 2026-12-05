@@ -8,9 +8,11 @@ import { cn } from "@/lib/utils";
 
 export function TableBackLink() {
   const params = useSearchParams();
+  const returnTo = params.get("returnTo");
+  if (!returnTo) return null;
   return (
     <Link
-      href={searchReturnHref(params.get("returnTo"))}
+      href={searchReturnHref(returnTo)}
       scroll={false}
       className={cn(
         "mb-4 inline-flex min-h-(--tap) items-center gap-1 rounded-btn px-2 text-ui font-medium text-blue-deep transition-colors duration-(--dur-fast) hover:bg-hover",
