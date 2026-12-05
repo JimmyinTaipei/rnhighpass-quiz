@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/ui/page";
 import { Card } from "@/components/ui/primitives";
 import { DeleteMyData } from "@/components/ui/DeleteMyData";
 
-export const metadata = { title: "隱私說明 | 多保命" };
+export const metadata = { title: "隱私與資料 | 多保命" };
 
 export default async function PrivacyPage() {
   const user = await getCurrentUser();
@@ -11,7 +11,7 @@ export default async function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <Card>
-        <PageHeader title="隱私說明" className="mb-4" />
+        <PageHeader title="隱私與資料" className="mb-4" />
         <div className="space-y-2 text-ui leading-relaxed text-ink-strong">
           <p>多保命題庫只收集提供功能所需的最少資料，不要求填寫生日、電話等個人資料。</p>
 
