@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Stethoscope,
   Table2,
+  Target,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -70,6 +71,7 @@ export const NAV_SECTIONS: NavSection[] = [
     icon: UserRound,
     href: "/me",
     items: [
+      { href: "/plan", label: "國考目標", icon: Target },
       { href: "/stats", label: "統計", icon: BarChart3 },
       { href: "/report", label: "回報問題", icon: Flag },
       { href: "/privacy", label: "隱私與資料", icon: ShieldCheck },
@@ -164,6 +166,8 @@ export function parentOf(pathname: string): ParentLink | null {
       if (b === "review") return { href: "/mistakes", label: "我的題本" };
       if (c === "run") return { href: `/quiz/${b}`, label: "刷題設定" };
       return b ? { href: "/quiz", label: "刷題" } : null;
+    case "plan":
+      return b ? { href: "/plan", label: "國考目標" } : { href: "/me", label: "我的" };
     case "stats":
     case "report":
     case "privacy":
