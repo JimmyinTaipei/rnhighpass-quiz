@@ -84,8 +84,14 @@ export function Dashboard({ data, rangeHref }: { data: DashboardData; rangeHref:
         />
       </div>
 
-      <Section title="近 14 天每日作答">
-        <DailyChart days={data.daily} />
+      <Section
+        title={
+          data.range === "all"
+            ? `${data.dailyUnit === "week" ? "每週" : "每日"}作答（全部）`
+            : `${rangeLabel}每日作答`
+        }
+      >
+        <DailyChart days={data.daily} unit={data.dailyUnit} />
       </Section>
 
       <div className="grid gap-4 md:grid-cols-2">

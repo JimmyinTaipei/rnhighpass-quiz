@@ -84,6 +84,8 @@ export interface DashboardData {
     streakDays: number;
   };
   daily: { day: string; label: string; correct: number; wrong: number }[];
+  /** daily 每根是一天或一週（「全部」超過 60 天時） */
+  dailyUnit: "day" | "week";
   weakChapters: WeakChapter[];
   weakTags: WeakTag[];
   stubborn: StubbornQuestion[];
@@ -136,14 +138,23 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   // 今天還沒做題不算斷：從今天或昨天開始往回數
   for (let d = activeDay(today) ? today : today - 1; activeDay(d); d--) streakDays += 1;
 
-  // ===== 近 14 天每日作答 =====
-  const dailyBars = Array.from({ length: 14 }, (_, i) => {
-    const d = today - 13 + i;
-    const v = daily.get(d) ?? { correct: 0, wrong: 0 };
-    const day = dayKeyOf(d);
+  // ===== 期間內每日作答（跟著 7／30／全部切換）=====
+  // 全部：從第一次作答那天畫起（days 只留最近 400 天）；超過 60 天改成每週一根，不然長條太細
+  const chartFrom =
+    since ?? Math.max(Math.min(activity?.firstDay ?? today, today - 13), today - 399);
+  const chartLen = today - chartFrom + 1;
+  const bucket = chartLen > 60 ? 7 : 1;
+  const bars = Math.ceil(chartLen / bucket);
+  const dailyBars = Array.from({ length: bars }, (_, i) => {
+    // 最後一根對齊今天，第一根可能不滿一週
+    const end = today - (bars - 1 - i) * bucket;
+    const start = Math.max(chartFrom, end - bucket + 1);
+    const v = sumDays(start, end);
+    const day = dayKeyOf(start);
     const [, m, dd] = day.split("-");
     return { day, label: `${Number(m)}/${Number(dd)}`, correct: v.correct, wrong: v.wrong };
   });
+  const dailyUnit: "day" | "week" = bucket === 7 ? "week" : "day";
 
   // ===== 弱點章節：期間內做過、最近一次答錯的題數 >= WEAK_SPOT_MIN =====
   const inRange = since == null ? states : states.filter((s) => s.lastDay >= since);
@@ -237,6 +248,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
       streakDays,
     },
     daily: dailyBars,
+    dailyUnit,
     weakChapters,
     weakTags,
     stubborn,

@@ -22,10 +22,13 @@ const PAD = { top: 12, right: 4, bottom: 22, left: 28 };
 const GAP = 2; // 堆疊段之間的間隙
 
 /**
- * 近 14 天每日作答：答對 / 答錯堆疊長條，單一 y 軸(題數)。
+ * 期間內每日(或每週)作答：答對 / 答錯堆疊長條，單一 y 軸(題數)。
  * 正確率不另外疊一條線(那會變成雙 y 軸)，放在 hover 提示裡。
  */
-export function DailyChart({ days }: { days: Day[] }) {
+export function DailyChart({ days, unit = "day" }: { days: Day[]; unit?: "day" | "week" }) {
+  const unitLabel = unit === "week" ? "每週" : "每日";
+  // x 軸最多約 10 個日期，避免 30 根以上時字擠在一起
+  const labelStep = Math.max(1, Math.ceil(days.length / 10));
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(1, ...days.map((d) => d.correct + d.wrong));
   const niceMax = max <= 5 ? 5 : Math.ceil(max / 10) * 10;
@@ -52,7 +55,7 @@ export function DailyChart({ days }: { days: Day[] }) {
         </span>
         <span className="ml-auto min-h-5 text-ink-muted tabular-nums" aria-live="polite">
           {hovered &&
-            `${hovered.label}：${total} 題，答對 ${hovered.correct}・答錯 ${hovered.wrong}${
+            `${hovered.label}${unit === "week" ? " 起一週" : ""}：${total} 題，答對 ${hovered.correct}・答錯 ${hovered.wrong}${
               total ? `（${Math.round((hovered.correct / total) * 100)}%）` : ""
             }`}
         </span>
@@ -61,7 +64,7 @@ export function DailyChart({ days }: { days: Day[] }) {
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full"
         role="img"
-        aria-label="近 14 天每日作答題數"
+        aria-label={`${unitLabel}作答題數`}
         onMouseLeave={() => setHover(null)}
       >
         {[0, niceMax / 2, niceMax].map((v) => (
@@ -84,7 +87,7 @@ export function DailyChart({ days }: { days: Day[] }) {
           const hc = y(d.correct);
           const hw = y(d.wrong);
           const gap = d.correct > 0 && d.wrong > 0 ? GAP : 0;
-          const showLabel = i % 2 === 1 || days.length <= 7;
+          const showLabel = days.length <= 7 || (days.length - 1 - i) % labelStep === 0;
           return (
             <g key={d.day}>
               {/* 命中區比長條大，方便滑鼠與手指點 */}
@@ -122,7 +125,7 @@ export function DailyChart({ days }: { days: Day[] }) {
       </svg>
       {/* 螢幕閱讀器用的表格版本 */}
       <table className="sr-only">
-        <caption>近 14 天每日作答</caption>
+        <caption>{unitLabel}作答</caption>
         <thead>
           <tr>
             <th>日期</th>

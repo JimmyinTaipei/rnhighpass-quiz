@@ -186,7 +186,8 @@ function NationalPlanFormInner({
         setPreference("scope", sittingScope);
       }
       await viewer.refresh();
-      router.push("/");
+      // 修改：回國考目標頁看結果；第一次建立：回首頁看新的目標卡
+      router.push(isEdit ? "/plan" : "/");
       router.refresh();
     });
   };
@@ -357,8 +358,8 @@ function NationalPlanFormInner({
           <Button type="submit" variant="primary" size="lg" loading={pending}>
             {isEdit ? "儲存修改" : "建立目標"}
           </Button>
-          <LinkButton href="/" variant="plain" size="lg">
-            返回首頁
+          <LinkButton href={isEdit ? "/plan" : "/"} variant="plain" size="lg">
+            {isEdit ? "返回國考目標" : "返回首頁"}
           </LinkButton>
         </div>
       </Card>
