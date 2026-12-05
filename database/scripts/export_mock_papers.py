@@ -155,7 +155,10 @@ export const MOCK_PAPER_LOADERS: Record<string, () => Promise<MockQuestionData[]
 
 
 def sync_images(used_images: set[str]) -> None:
-    """只保留這幾份考卷用得到的圖片，其餘從 public/ 移除(來源檔仍在 IMAGES_DIR)。"""
+    """把模擬考卷用到的圖片複製到 public/exam-images/。
+
+    不刪除其他圖片：主站題目（含舊梯次題幹圖與選項圖）也放在同一個資料夾。
+    """
     for filename in sorted(used_images):
         source = IMAGES_DIR / filename
         if not source.exists():
@@ -163,11 +166,6 @@ def sync_images(used_images: set[str]) -> None:
             continue
         shutil.copy2(source, PUBLIC_IMAGES_DIR / filename)
         print(f"圖片：{filename}")
-
-    for existing in sorted(PUBLIC_IMAGES_DIR.glob("*.png")):
-        if existing.name not in used_images:
-            existing.unlink()
-            print(f"移除不相關的圖片：{existing.name}")
 
 
 if __name__ == "__main__":
