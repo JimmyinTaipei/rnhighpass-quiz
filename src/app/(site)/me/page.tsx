@@ -20,7 +20,7 @@ import { isAdmin } from "@/lib/auth";
 import { getCurrentUser } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 
-export const metadata: Metadata = { title: "我的|多保命" };
+export const metadata: Metadata = { title: "我的" };
 
 interface Row {
   href: string;

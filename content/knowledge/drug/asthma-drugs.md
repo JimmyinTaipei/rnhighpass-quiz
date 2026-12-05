@@ -161,7 +161,7 @@ references:
 
 1. **副作用**：**口乾、苦味**、**尿滯留**（攝護腺肥大）、**閉鎖角青光眼**（噴霧時避免接觸眼睛，使用面罩要注意）
 2. **不可單獨用**於氣喘（要有 ICS），除非是特殊替代(GINA)
-3. 醫囑「**Ipratropium 2 puffs QD**」(108-1_FA_021)：照題目是每日一次、每次 2 下；ipratropium 是短效，臨床通常一天 3–4 次（每日一次的是 LAMA，如 tiotropium）
+3. 醫囑「**Ipratropium 2 puffs QD**」（108-1-基護行政-21）：照題目是每日一次、每次 2 下；ipratropium 是短效，臨床通常一天 3–4 次（每日一次的是 LAMA，如 tiotropium）
 4. **COPD** 的藥物：**LAMA、LABA 為首選**，有發炎表現時可加 ICS
 
 ::questions{ids="111-1_BM_061"}

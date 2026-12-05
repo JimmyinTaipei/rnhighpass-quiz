@@ -110,7 +110,7 @@ references:
 - 心電圖的「**毛地黃效應**」（ST 段勺狀下降、QT 縮短）是正常用藥表現，不等於中毒
 - **高危險族群**：腎功能不全、老人、**低血鉀**（利尿劑、嘔吐腹瀉、甘草）、低血鎂、高血鈣、甲狀腺功能低下、低氧、急性心肌梗塞，以及併用 amiodarone/verapamil 等提高濃度的藥物
 - 兒童中毒常以**噁心嘔吐、食慾差、心跳變慢**表現；抽搐、痙攣**不是**典型症狀
-- **懷孕可以使用**：digoxin 不是致畸藥，臨床上甚至讓孕婦服用來治療胎兒心搏過速（來源：[AHA 2014 Diagnosis and Treatment of Fetal Cardiac Disease](https://doi.org/10.1161/01.cir.0000437597.44550.5d)）；「孕期應避免 digitalis 以免致畸」是錯的(108-2_OP_036)
+- **懷孕可以使用**：digoxin 不是致畸藥，臨床上甚至讓孕婦服用來治療胎兒心搏過速（來源：[AHA 2014 Diagnosis and Treatment of Fetal Cardiac Disease](https://doi.org/10.1161/01.cir.0000437597.44550.5d)）；「孕期應避免 digitalis 以免致畸」是錯的（108-2-產兒-36）
 
 ::questions{ids="108-1_MS_030,106-2_MS_027,106-2_makeup_MS_025,105-1_BM_058,108-2_OP_036"}
 

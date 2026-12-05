@@ -18,7 +18,7 @@ import { answerLabel, PrintExplanation, PrintQuestion } from "@/components/print
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
 import { EmptyState, LinkButton } from "@/components/ui/primitives";
 
-export const metadata = { title: "匯出題目 | 多保命" };
+export const metadata = { title: "匯出題目" };
 
 /** 勾選匯出的上限；也避免有人丟一個超長 id 清單進來 */
 const MAX_IDS = 100;

@@ -16,7 +16,10 @@ import { DOMAIN_KIND_LABELS, SYSTEM_TYPE_CHIPS, type ArticleSummary } from "@/li
 export async function generateMetadata(props: PageProps<"/learn/system/[id]">): Promise<Metadata> {
   const { id } = await props.params;
   const d = getDomain(id);
-  return { title: d ? `${d.name}|知識庫` : "知識庫" };
+  return {
+    title: d ? `${d.name}・知識庫` : "知識庫",
+    description: d?.description ?? undefined,
+  };
 }
 
 interface Item {

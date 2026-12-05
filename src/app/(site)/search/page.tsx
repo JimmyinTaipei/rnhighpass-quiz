@@ -5,7 +5,7 @@ import { searchMeta } from "@/lib/local-search/meta";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 import { SEARCH_SCOPES, type SearchState } from "@/lib/search";
 
-export const metadata = { title: "搜尋 | 多保命" };
+export const metadata = { title: "搜尋" };
 
 // 搜尋在瀏覽器裡跑(本機索引＋Web Worker，src/lib/local-search/)；這裡只把網址上的條件交給畫面
 export default async function SearchPage(props: PageProps<"/search">) {

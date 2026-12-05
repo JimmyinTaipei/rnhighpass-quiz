@@ -6,7 +6,7 @@ import { ReportForm } from "@/components/report/ReportForm";
 import { MyReportList } from "@/components/report/MyReportList";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "回報錯誤 | 多保命" };
+export const metadata = { title: "回報問題" };
 
 export default async function ReportPage() {
   const user = await getCurrentUser();
@@ -16,7 +16,7 @@ export default async function ReportPage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
         <PageHeader
-          title="回報錯誤"
+          title="回報問題"
           description="題目、答案或詳解有問題，建議直接按題目右上角的旗子圖示回報，會自動附上題號。這裡適合回報網站問題或提供建議。"
         />
         <ReportForm loggedIn={!!user} defaultCategory="site" />

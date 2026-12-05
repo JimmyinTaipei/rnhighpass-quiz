@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getChapters, getQuestionCountsByChapter, getSubject } from "@/lib/data";
 import { ChapterGrid } from "@/components/subjects/ChapterGrid";
+
+export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">): Promise<Metadata> {
+  const { subjectId } = await props.params;
+  const subject = await getSubject(decodeURIComponent(subjectId));
+  if (!subject) return { title: "科目" };
+  return {
+    title: subject.name,
+    description: `${subject.name}各章節護理國考題目與考點整理`,
+  };
+}
 
 /**
  * 科目總覽(2026-12-04 方案 A)。原本這裡轉址到第一章，現在是章節格＋進度；

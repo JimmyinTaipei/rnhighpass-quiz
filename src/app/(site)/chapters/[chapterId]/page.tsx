@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
@@ -35,6 +36,20 @@ import { chapterCountText, scopeChapterCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
 import { chapterMapFor } from "@/lib/knowledge/chapter-map";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
+
+export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">): Promise<Metadata> {
+  const { chapterId } = await props.params;
+  const chapterIdNum = Number(chapterId);
+  if (!Number.isInteger(chapterIdNum)) return { title: "章節" };
+  const chapter = await getChapter(chapterIdNum);
+  if (!chapter) return { title: "章節" };
+  const subject = await getSubject(chapter.subject_id);
+  const label = `${subject ? `${subject.name} ` : ""}${chapter.chapter_no} ${chapter.title}`;
+  return {
+    title: label,
+    description: `${label}護理國考考點地圖與歷屆題目整理`,
+  };
+}
 
 export default async function ChapterPage(props: PageProps<"/chapters/[chapterId]">) {
   const [{ chapterId }, searchParams] = await Promise.all([

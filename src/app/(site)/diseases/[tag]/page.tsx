@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Library, Stethoscope } from "lucide-react";
@@ -17,6 +18,18 @@ import {
 } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 import { articlesForDiseaseTag } from "@/lib/knowledge";
+import { searchHref } from "@/lib/search";
+
+export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
+  const { tag: rawTag } = await props.params;
+  const tag = decodeURIComponent(rawTag);
+  const questions = await getQuestionsByDiseaseTag(tag);
+  if (questions.length === 0) return { title: "疾病" };
+  return {
+    title: tag,
+    description: `${tag}相關護理國考歷屆考題與知識庫整理`,
+  };
+}
 
 /**
  * 單一疾病標籤的題目(demo)。
@@ -90,7 +103,10 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
             </Link>
           ))}
           {kbOther.length > 0 && (
-            <Link href="/learn" className="text-ui text-ink-muted hover:text-blue-deep hover:underline">
+            <Link
+              href={searchHref({ q: tag, scope: "knowledge" })}
+              className="text-ui text-ink-muted hover:text-blue-deep hover:underline"
+            >
               另有 {kbOther.length} 篇相關知識頁(藥物、檢驗)
             </Link>
           )}

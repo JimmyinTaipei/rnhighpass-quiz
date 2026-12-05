@@ -9,7 +9,7 @@ import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/note
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 
-export const metadata = { title: "重做題本 | 多保命" };
+export const metadata = { title: "重做題本" };
 
 /** 今日複習一次最多出幾題(逾期最久的先出)，做完還有就再按一次 */
 const DUE_LIMIT = 50;

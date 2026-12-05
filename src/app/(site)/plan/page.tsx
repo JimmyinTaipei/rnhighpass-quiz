@@ -16,7 +16,7 @@ import {
 } from "@/lib/plans";
 
 export const metadata: Metadata = {
-  title: "國考目標｜多保命護理國考題庫",
+  title: "國考目標",
 };
 
 /** 僅限本機開發預覽（正式環境永遠無效）：建立含空白／部分／完成三種狀態的假作答紀錄供截圖與驗收 */

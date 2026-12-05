@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { questionCountText } from "@/lib/question-sets";
 import { TableBackLink } from "@/components/search/TableBackLink";
@@ -15,6 +16,16 @@ import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { pairForPdf } from "@/lib/table-pairs";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
+
+export async function generateMetadata(props: PageProps<"/tables/[tableId]">): Promise<Metadata> {
+  const { tableId } = await props.params;
+  const table = await getTable(decodeURIComponent(tableId));
+  if (!table) return { title: "比較表" };
+  return {
+    title: table.title,
+    description: table.reason || `${table.title}護理國考比較表整理`,
+  };
+}
 
 export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
   const { tableId } = await props.params;

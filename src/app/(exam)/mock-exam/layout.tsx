@@ -4,7 +4,7 @@ import { SITE_HOME } from "@/lib/mock-exam/labels";
 import { isMockOnly } from "@/lib/site-mode";
 
 export const metadata: Metadata = {
-  title: "多保命 護理師線上模擬考",
+  title: { absolute: "多保命 護理師線上模擬考" },
   description: "比照考選部國家考試電腦化測驗介面的護理師國考模擬測驗",
 };
 

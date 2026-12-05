@@ -8,7 +8,7 @@ import { groupByOrgan } from "@/lib/knowledge/grouping";
 import { pedsArticles } from "@/lib/knowledge/nav";
 import { DOMAIN_KIND_LABELS, PEDS_NAV, type ArticleSummary } from "@/lib/knowledge/types";
 
-export const metadata: Metadata = { title: `${PEDS_NAV.label}|知識庫` };
+export const metadata: Metadata = { title: `${PEDS_NAV.label}・知識庫` };
 
 /** 專屬頁不加註;一般頁標出是哪幾段小兒內容 */
 const sectionNote = (a: ArticleSummary) =>

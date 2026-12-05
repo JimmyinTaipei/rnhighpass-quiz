@@ -21,7 +21,7 @@ references:
   - title: OpenStax. Psychiatric-Mental Health Nursing, Ch.1 Foundations of Psychiatric-Mental Health Nursing(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考；本頁文字為重新整理撰寫
   - title: 中華民國精神衛生護理學會 相關資料
-    note: 學會推動的認證與能力鑑定項目(依歷屆題 112-1_PC_001 的公告答案整理，學會網站未核對)
+    note: 學會推動的認證與能力鑑定項目(依歷屆題 112-1-精社-1 的公告答案整理，學會網站未核對)
   - title: 國考書《精神科護理》與歷屆題目
     note: 只用來核對考點；四次革新的分法、人物年代、角色分類依教科書通則；歷屆題的 AI 詳解只用來判斷考點
 ---

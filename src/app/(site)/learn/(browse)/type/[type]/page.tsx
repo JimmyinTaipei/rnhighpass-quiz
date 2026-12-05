@@ -17,7 +17,10 @@ function browseType(type: string) {
 export async function generateMetadata(props: PageProps<"/learn/type/[type]">): Promise<Metadata> {
   const { type } = await props.params;
   const t = browseType(type);
-  return { title: t ? `${t.label}|知識庫` : "知識庫" };
+  return {
+    title: t ? `${t.label}・知識庫` : "知識庫",
+    description: t?.description ?? undefined,
+  };
 }
 
 /** 檢驗列:依題數排序,小標籤標出所屬系統(不依系統分組) */

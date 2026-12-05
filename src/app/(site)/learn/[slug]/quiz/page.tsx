@@ -16,7 +16,7 @@ import { isFiltering, matchesSittingId, parseSittingFilter, sittingKeyFromId } f
 export async function generateMetadata(props: PageProps<"/learn/[slug]/quiz">): Promise<Metadata> {
   const { slug } = await props.params;
   const a = knowledgeIndex.articles[slug];
-  return { title: a ? `練習:${a.title}|知識庫` : "知識庫" };
+  return { title: a ? `練習：${a.title}` : "知識庫" };
 }
 
 /**
