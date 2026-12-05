@@ -65,7 +65,7 @@ npx wrangler r2 bucket lifecycle list rnhighpass-backup
 # 部署 Worker（建立 cron trigger 與 R2 binding）
 pnpm deploy
 
-# 以互動方式貼上 Supabase service_role key（不要把金鑰寫在指令參數或檔案裡）
+# 以互動方式貼上 Supabase secret key（sb_secret_…，或舊版 service_role）（不要把金鑰寫在指令參數或檔案裡）
 npx wrangler secret put SUPABASE_SERVICE_KEY
 ```
 
@@ -94,7 +94,7 @@ pnpm install
 
 # 1. 建立本機暫時金鑰檔（勿進 git）
 cat > .dev.vars <<'EOF'
-SUPABASE_SERVICE_KEY=<貼上 Supabase service_role key>
+SUPABASE_SERVICE_KEY=<貼上 Supabase secret key（sb_secret_…，或舊版 service_role）>
 EOF
 
 # 2. 啟動本機 Worker（開啟 --test-scheduled）

@@ -256,6 +256,11 @@ function isTableNotFound(status: number, parsed: ParsedErrorCode): boolean {
 }
 
 function supabaseHeaders(serviceKey: string): HeadersInit {
+  // 新版 secret key（sb_secret_…）不是 JWT，只能放 apikey 標頭；
+  // 舊版 service_role（JWT）兩個標頭都放（舊版金鑰 2027 年初停用）
+  if (serviceKey.startsWith("sb_")) {
+    return { apikey: serviceKey, Accept: "application/json" };
+  }
   return {
     apikey: serviceKey,
     Authorization: `Bearer ${serviceKey}`,
