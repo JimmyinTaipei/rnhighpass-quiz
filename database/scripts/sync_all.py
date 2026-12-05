@@ -196,20 +196,10 @@ def main():
                 "extra_notes": occ["extra_notes"],
                 "ref": occ["ref"],
             })
-        # 網頁 dev mode 改過的欄位不要被 markdown 蓋回去。
-        # questions.edited_fields 記錄了哪些欄位被手動編輯過(見 migration 0005)，
-        # db.upsert 會針對這些欄位改用 CASE WHEN 保留資料庫現值。
-        # 沒被標記的欄位、以及不在這份清單裡的結構性欄位(exam_sitting、
-        # primary_chapter_id、topic_id 等)，一律照舊以來源檔案為準。
+        # S1 P2（migration 0019）起，網頁 dev mode 修改改存 content_edits，
+        # 由 pull_web_edits.py 寫回分章題本，sync_all.py 一律以來源檔案為準，不再看 edited_fields。
         counts["questions"] = upsert(
             cur, "questions", question_rows, conflict_cols=["id"],
-            protect_columns=(
-                "stem",
-                "option_a", "option_b", "option_c", "option_d",
-                "answer",
-                "explanation_text",
-                "key_point", "correct_reason", "wrong_options_reason", "extra_notes",
-            ),
         )
 
         # ---------- question_chapters / question_tags / question_tables (from table:) ----------
@@ -262,6 +252,7 @@ def main():
         )
 
         # ---------- tables ----------
+        # S1 P2（migration 0019）起，比較表網頁修改改存 content_edits，sync_all.py 不再看 edited_fields。
         counts["tables_"] = upsert(
             cur, "tables_",
             [{
@@ -270,9 +261,6 @@ def main():
                 "headers": t["headers"], "rows": t["rows"],
             } for t in tables],
             conflict_cols=["id"], json_cols=("headers", "rows"),
-            # 網頁 dev mode 改過的比較表欄位(tables_.edited_fields，見 migration 0010)
-            # 不要被來源 JSON 蓋回去；scope / subject_id 仍以來源檔案為準。
-            protect_columns=("title", "reason", "headers", "rows"),
         )
         counts["question_tables"] = upsert(
             cur, "question_tables", question_table_rows,
