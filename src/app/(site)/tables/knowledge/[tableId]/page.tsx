@@ -39,13 +39,7 @@ export default async function KnowledgeTablePage({ params }: Props) {
 
   return (
     <main className="on-white mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8">
-      <Suspense
-        fallback={
-          <Link href="/search" className={cn("mb-4 inline-flex min-h-(--tap) items-center rounded-btn px-2 text-ui text-blue-deep", FOCUS)}>
-            ← 返回搜尋結果
-          </Link>
-        }
-      >
+      <Suspense fallback={null}>
         <TableBackLink />
       </Suspense>
       <PageHeader

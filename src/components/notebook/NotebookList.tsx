@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, FileDown, ListChecks, RotateCcw } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { stripQuestionLinks } from "@/components/mock-exam/RichText";
 import { Badge, Button, Checkbox, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { questionCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
@@ -181,7 +182,7 @@ export function NotebookList({
                         <span className="shrink-0 font-mono text-meta text-ink-muted">
                           {question.source_text}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-ink-strong">{question.stem}</span>
+                        <span className="min-w-0 flex-1 truncate text-ink-strong">{stripQuestionLinks(question.stem)}</span>
                         {wrongCount > 0 && (
                           <Badge tone={wrongCount >= 2 ? "incorrect" : "outline"} className="shrink-0 tabular-nums">
                             錯 {wrongCount} 次

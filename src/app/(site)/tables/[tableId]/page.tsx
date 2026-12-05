@@ -54,13 +54,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
   return (
     <main data-group={group} className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8">
       <Card as="div" className="flex-1">
-        <Suspense
-          fallback={
-            <Link href="/search" className={cn("mb-4 inline-flex min-h-(--tap) items-center rounded-btn px-2 text-ui text-blue-deep", FOCUS)}>
-              ← 返回搜尋結果
-            </Link>
-          }
-        >
+        <Suspense fallback={null}>
           <TableBackLink />
         </Suspense>
         <PageHeader

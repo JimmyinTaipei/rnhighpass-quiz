@@ -1,4 +1,37 @@
+import { Fragment } from "react";
 import type { ComparisonTable } from "@/lib/types";
+
+const BOLD_RE = /\*\*([^*]+)\*\*/g;
+const LINE_BREAK_RE = /<br\s*\/?>|\r?\n/gi;
+
+/**
+ * 解析比較表儲存格與標題中的簡易 Markdown（**粗體**）與換行（<br> / \n）。
+ * 以純 React 節點輸出，不使用 dangerouslySetInnerHTML。
+ */
+function renderFormattedCell(text: string): React.ReactNode {
+  const lines = text.split(LINE_BREAK_RE);
+  return lines.map((line, li) => {
+    const parts: React.ReactNode[] = [];
+    let last = 0;
+    for (const m of line.matchAll(BOLD_RE)) {
+      const start = m.index ?? 0;
+      if (start > last) parts.push(line.slice(last, start));
+      parts.push(
+        <strong key={start} className="font-semibold">
+          {m[1]}
+        </strong>,
+      );
+      last = start + m[0].length;
+    }
+    if (last < line.length) parts.push(line.slice(last));
+    return (
+      <Fragment key={li}>
+        {li > 0 && <br />}
+        {parts}
+      </Fragment>
+    );
+  });
+}
 
 /**
  * 比較表的純渲染元件。modal 與 /tables/[tableId] 共用同一份，
@@ -28,7 +61,7 @@ export function ComparisonTableView({
                   key={i}
                   className="border-r border-b border-line px-3 py-2 font-bold text-subj-ink last:border-r-0"
                 >
-                  {h}
+                  {renderFormattedCell(h)}
                 </th>
               ))}
             </tr>
@@ -43,7 +76,7 @@ export function ComparisonTableView({
                       ci === 0 ? "font-medium whitespace-nowrap" : ""
                     }`}
                   >
-                    {cell}
+                    {renderFormattedCell(cell)}
                   </td>
                 ))}
               </tr>

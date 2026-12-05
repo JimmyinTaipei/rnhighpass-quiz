@@ -30,9 +30,9 @@ export function ReadingFrame({ sidebar, children }: ReadingFrameProps) {
         {/* 內容固定放第二欄：就算目錄沒畫出來也不會掉進窄的第一欄
             md 以上是白色面板；手機上不包面板，省下兩層內距讓題目與選項有足夠寬度
             (iOS 的內容就是直接貼著 16px 頁邊) */}
-        <div className="md-on-white min-w-0 @3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6">
+        <main className="md-on-white min-w-0 @3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6">
           {children}
-        </div>
+        </main>
       </div>
     </div>
   );
