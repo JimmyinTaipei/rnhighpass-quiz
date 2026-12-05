@@ -776,6 +776,18 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
             dz_tag_order.append(tag_value)
         dz_by_tag[tag_value].append(qid)
 
+    # 疾病頁（/diseases/<tag>）最多顯示 60 題：最新梯次在前，同梯次依題號升冪
+    def _newest_first(qid: str) -> tuple[int, int, str]:
+        sitting = qid.split("_", 1)[0]
+        year, _, num = sitting.partition("-")
+        try:
+            return (-int(year), -int(num or 0), qid)
+        except ValueError:
+            return (0, 0, qid)
+
+    for tag_value in dz_by_tag:
+        dz_by_tag[tag_value].sort(key=_newest_first)
+
     dz_by_question: dict[str, list[str]] = {}
     for tag in all_tags:
         if tag["tag_type"] == "dz":
