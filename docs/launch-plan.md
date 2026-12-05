@@ -4,28 +4,28 @@
 > 用途：發布前後功能調整的唯一入口。接手的模型先讀這份，再讀對應規格
 > 狀態標記同 [feature-backlog.md](feature-backlog.md)
 
-## 一、現在在哪（2026-12-05 夜）
+## 一、現在在哪（2026-12-05 夜，窗口完成）
 
 | 項目 | 狀態 |
 |---|---|
 | 發布日 | **最早 12/23–12/25（12/25 當聖誕禮物），最晚 2027-01-01 00:00**；不訂中間的固定日期：一件做完、還有額度就接下一件 |
-| 正式網址 | `quiz.rnhighpass.com` 已綁定（workers.dev 與預覽網址照常可用）；線上版本 2b27fbeb |
+| 正式網址 | `quiz.rnhighpass.com` 已綁定（workers.dev 與預覽網址照常可用）；線上版本 **0f7366e4**（12-05 窗口後） |
 | 搜尋收錄 | 封測期間 **noindex**（見第四節，發布當天拿掉） |
 | Google 登入 | 品牌已驗證並發布（登入畫面顯示「多保命護理測驗」）、目標對象已改正式版 |
 | 網頁 App 名稱 | 「多保命護理測驗」（短名）／「多保命護理測驗網」；下載檔案的網站維持「多保命」 |
 | S1 題目靜態化 | P0–P4 全部上線：題目、章節、比較表改讀靜態檔；**改題只要跑 `database/scripts/export_all_static.sh` 再部署**，不用 sync_all |
 | D 線 | 全域題目範圍（D-1）、國考模式（D-2～D-4）、既有功能總檢查（QA-1、QA-2）全部上線 |
 | 每日備份 | 備份 Worker 每天台北 02:00 寫 R2（保留 30 天），還原 dry-run 驗過 |
-| Supabase | **窗口還沒做**：0013、0017–0020 未套；登入後的國考目標要等 0018 才會出現 |
+| Supabase | **窗口完成（12-05）**：0013、0017–0020 已套，Database size 121 MB → 17 MB；國考目標、上次閱讀、後台改題（content_edits）都已上線 |
 | 兩條 Neon 線 | 收工，之後只接修錯；新功能開新對話規劃 |
 
 ## 二、接下來（依序）
 
 | # | 什麼時候 | 誰 | 做什麼 |
 |---|---|---|---|
-| 1 | 現在（新對話） | Opus | 窗口準備（第三節「準備」） |
-| 2 | 準備完、使用者說「可以套用」 | Opus | **Supabase 窗口**（第三節）；12-05 使用者決定不等 12/11、12/12，0017 可刪（只有使用者一人的紀錄） |
-| 3 | 窗口後 | 使用者 | **封測**：邀大學學弟妹（12 月底考試）用正式網址；問題走站內「回報問題」；封測期間只修錯 |
+| 1 | ✅ 12-05 | Opus | 窗口準備＋套用＋部署 0f7366e4（第三節） |
+| 2 | 封測期間 | Opus | 統計「自訂期間」＋返回鍵改成後醫樣式（標題左邊 ←、拿掉頂端白條與路徑列，先改電腦與平板），下一次部署一起上 |
+| 3 | 窗口後 | 使用者 | **封測**（路徑表見 [test-walkthrough](test-walkthrough.md) 第七節）：邀大學學弟妹（12 月底考試）用正式網址；問題走站內「回報問題」；封測期間只修錯 |
 | 4 | 封測期間 | Opus／Neon | 修錯；有額度時做第五節「發布前可加」 |
 | 5 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
 
@@ -37,11 +37,19 @@
 
 | migration | 內容 | 前提 | 狀態 |
 |---|---|---|---|
-| `0013_user_last_visit.sql` | 「上次看到哪裡」的表；**正式庫從沒套過**（程式已在讀寫） | 先補 delete policy 與 grant delete | 檔案要補 |
-| `0017_drop_user_answers.sql` | 刪 D1 之前的舊作答表 | 使用者已同意刪（12-05） | **檔案還沒寫** |
-| `0018_user_plans.sql` | 國考目標表 | D-2 審過 ✅ | 有交易測試檔 |
-| `0019_content_edits.sql` | 後台改題的「待套用修改」 | P2 審過 ✅ | 有交易測試檔 |
-| `0020_slim_content.sql` | 刪題目全文等內容表與欄（約 108 MB → 4 MB） | 不必等一週（P3 已無 Supabase 退路，有 down） | 有交易測試檔與 down |
+| `0013_user_last_visit.sql` | 「上次看到哪裡」的表 | 已補 delete policy、grant delete、service_role 讀取 | ✅ 12-05 |
+| `0017_drop_user_answers.sql` | 刪 D1 之前的舊作答表 | 使用者已同意刪（12-05）；正式庫沒有函式讀它 | ✅ 12-05 |
+| `0018_user_plans.sql` | 國考目標表 | D-2 審過 ✅ | ✅ 12-05 |
+| `0019_content_edits.sql` | 後台改題的「待套用修改」 | P2 審過 ✅ | ✅ 12-05 |
+| `0020_slim_content.sql` | 刪題目全文等內容表與欄（約 108 MB → 4 MB） | 不必等一週（P3 已無 Supabase 退路，有 down） | ✅ 12-05 |
+
+**12-05 執行紀錄**
+
+1. 交易疊加測試：`database/scripts/test_window_migrations.py`（一個交易依序套 0013→0020＋各自測試，最後 rollback）；套用用 `database/scripts/apply_migration.py <migration> <test>`
+2. 套用前備份：R2 `backup/pre-window-2026-12-05.ndjson.gz`（當天 18:30 排程檔的複本）＋本機直連匯出 `/Users/jimmy/Projects/多保命測驗/backups/2026-12-05-pre-window/`（含 user_answers 43 列）；套用後 `backups/2026-12-05-post-window/`
+3. **手動觸發備份 Worker 沒做成**：`database/.env` 的 `SUPABASE_SERVICE_ROLE_KEY` 其實是 publishable key（sb_publishable_），secret 只在 Worker 上。之後要本機觸發，使用者要把 secret key 貼進 `workers/backup/.dev.vars`（不進 git）
+4. 每支套完的測試全過（0013 6、0017 6、0018 11、0019 13、0020 10），`supabase-usage-audit --strict` 通過
+5. 部署 0f7366e4：「我的」頁與側邊欄加「國考目標」、修改目標返回 /plan、統計每日作答跟著期間切換、網頁改題 106-1_BM_042／107-1_BM_033 拉回並匯出；Cloudflare 0 錯誤
 
 **準備（Opus）**
 
