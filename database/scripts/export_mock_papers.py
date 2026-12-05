@@ -1,15 +1,19 @@
-"""把模擬考要用的考卷從 Supabase 匯出成 JSON，一起打包進網站。
+"""把模擬考要用的考卷從 public/content-data/ 靜態內容匯出成 JSON，一起打包進模擬考站。
 
 為什麼要匯出而不是線上查資料庫：
 模擬考站(exam.rnhighpass.com)是公開、免登入的，如果它直接連 Supabase，
 anon key 會出現在前端，任何人都能反過來把整個題庫(含詳解、筆記卡)抓走。
 匯出成 JSON 之後，模擬考站只帶著這幾份考卷的題目與選項，沒有資料庫連線。
 
+S1 P3 起改讀 public/content-data/papers/（由 export_static_content.py --from-source 產生），
+完全不連資料庫，0020 刪欄刪表後照常運作。
 只匯出模擬考用得到的欄位：**不含**詳解、考點、章節、標籤。
 
-用法(在 database/ 底下)：
-    .venv/bin/python scripts/export_mock_papers.py
+用法(在 rnhighpass-quiz/ 底下)：
+    database/.venv/bin/python database/scripts/export_mock_papers.py
 """
+
+from __future__ import annotations
 
 import json
 import shutil
@@ -18,83 +22,84 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from lib.collation import en_us_sort_key  # noqa: E402
 from lib.common import IMAGES_DIR  # noqa: E402
-from lib.db import get_connection  # noqa: E402
 
 # 要放上模擬考站的考卷(民國年-梯次)，只取正式考試、不含補考
 SITTINGS = ["115-3", "115-2", "115-1"]
 GROUP_IDS = ["BM", "FA", "MS", "OP", "PC"]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PAPERS_DIR = PROJECT_ROOT / "public" / "content-data" / "papers"
 DATA_DIR = PROJECT_ROOT / "src" / "data" / "mock-exam"
 PUBLIC_IMAGES_DIR = PROJECT_ROOT / "public" / "exam-images"
 
-QUESTION_SQL = """
-    select id, question_no, stem, option_a, option_b, option_c, option_d, answer
-    from questions
-    where exam_sitting = %s and exam_group_id = %s and is_makeup = false
-    order by question_no
-"""
 
-# 題幹附圖(考卷掃描圖)。選項圖已經以 markdown 語法寫在選項文字裡，不必另外帶。
-IMAGE_SQL = """
-    select question_id, filename
-    from images
-    where source_kind = 'scanned_exam'
-      and option_letter is null
-      and question_id = any(%s)
-    order by filename
-"""
-
-
-def export_paper(cur, sitting: str, group_id: str) -> tuple[list[dict], set[str]]:
-    cur.execute(QUESTION_SQL, (sitting, group_id))
-    columns = [d.name for d in cur.description]
-    questions = [dict(zip(columns, row)) for row in cur.fetchall()]
-    if not questions:
+def export_paper(sitting: str, group_id: str) -> tuple[list[dict], set[str]]:
+    paper_path = PAPERS_DIR / f"{sitting}_{group_id}.json"
+    if not paper_path.exists():
         return [], set()
 
-    cur.execute(IMAGE_SQL, ([q["id"] for q in questions],))
-    images: dict[str, list[str]] = {}
-    for question_id, filename in cur.fetchall():
-        images.setdefault(question_id, []).append(filename)
-
+    raw = json.loads(paper_path.read_text(encoding="utf-8"))
+    questions: list[dict] = []
     used: set[str] = set()
-    for q in questions:
-        q["images"] = images.get(q["id"], [])
-        used.update(q["images"])
+    for q in sorted(raw.get("questions", []), key=lambda x: int(x["question_no"])):
+        # 題幹附圖(考卷掃描圖)。選項圖已經以 markdown 語法寫在選項文字裡，不必另外帶。
+        imgs = sorted(
+            [
+                im["filename"]
+                for im in q.get("images", [])
+                if im.get("source_kind") == "scanned_exam" and im.get("option_letter") is None
+            ],
+            key=en_us_sort_key,
+        )
+        used.update(imgs)
+        questions.append(
+            {
+                "id": q["id"],
+                "question_no": int(q["question_no"]),
+                "stem": q["stem"],
+                "option_a": q["option_a"],
+                "option_b": q["option_b"],
+                "option_c": q["option_c"],
+                "option_d": q["option_d"],
+                "answer": q["answer"],
+                "images": imgs,
+            }
+        )
     return questions, used
 
 
 def main() -> None:
+    if not PAPERS_DIR.is_dir():
+        raise FileNotFoundError("找不到 public/content-data/papers/，請先執行 export_static_content.py")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
     papers: list[dict] = []
     used_images: set[str] = set()
 
-    with get_connection() as conn, conn.cursor() as cur:
-        for sitting in SITTINGS:
-            for group_id in GROUP_IDS:
-                questions, images = export_paper(cur, sitting, group_id)
-                if not questions:
-                    print(f"跳過 {sitting} {group_id}：沒有題目")
-                    continue
-                used_images |= images
+    for sitting in SITTINGS:
+        for group_id in GROUP_IDS:
+            questions, images = export_paper(sitting, group_id)
+            if not questions:
+                print(f"跳過 {sitting} {group_id}：沒有題目")
+                continue
+            used_images |= images
 
-                path = DATA_DIR / f"{sitting}_{group_id}.json"
-                path.write_text(
-                    json.dumps(questions, ensure_ascii=False, indent=1) + "\n",
-                    encoding="utf-8",
-                )
-                papers.append(
-                    {
-                        "sitting": sitting,
-                        "groupId": group_id,
-                        "questionCount": len(questions),
-                    }
-                )
-                print(f"{path.relative_to(PROJECT_ROOT)}：{len(questions)} 題")
+            path = DATA_DIR / f"{sitting}_{group_id}.json"
+            path.write_text(
+                json.dumps(questions, ensure_ascii=False, indent=1) + "\n",
+                encoding="utf-8",
+            )
+            papers.append(
+                {
+                    "sitting": sitting,
+                    "groupId": group_id,
+                    "questionCount": len(questions),
+                }
+            )
+            print(f"{path.relative_to(PROJECT_ROOT)}：{len(questions)} 題")
 
     write_index(papers)
     sync_images(used_images)

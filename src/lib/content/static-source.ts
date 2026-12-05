@@ -96,6 +96,8 @@ function toTable(entry: { question_ids: string[] } & ComparisonTable): Compariso
 
 // ===== 單一請求內的快取與索引（React cache()） =====
 
+export type StaticDataReader = <T>(base: string, rel: string) => Promise<T | null>;
+
 interface MetaIndex {
   raw: StaticMetaFile;
   subjectById: Map<string, Subject>;
@@ -108,47 +110,6 @@ interface MetaIndex {
   cardCounts: Map<number, number>;
 }
 
-const loadMeta = cache(async (): Promise<MetaIndex> => {
-  const raw = await readPublicData<StaticMetaFile>(CONTENT_BASE, "meta.json");
-  if (!raw) throw new Error("缺少靜態檔 public/content-data/meta.json，請先執行 export_static_content.py");
-
-  const subjectById = new Map<string, Subject>();
-  for (const s of raw.subjects) subjectById.set(s.id, s);
-
-  const chapterById = new Map<number, Chapter>();
-  const chapterByFullTitle = new Map<string, number>();
-  for (const c of raw.chapters) {
-    chapterById.set(c.id, c);
-    chapterByFullTitle.set(c.full_title, c.id);
-  }
-
-  const topicsByChapter = new Map<number, Topic[]>();
-  const topicById = new Map<number, Topic>();
-  const topicByChapterAndNaturalKey = new Map<string, number>();
-  for (const t of raw.topics) {
-    topicById.set(t.id, t);
-    const list = topicsByChapter.get(t.chapter_id) ?? [];
-    list.push(t);
-    topicsByChapter.set(t.chapter_id, list);
-    topicByChapterAndNaturalKey.set(`${t.chapter_id}|${t.natural_key}`, t.id);
-  }
-
-  const questionCounts = new Map<number, number>(raw.chapter_question_counts);
-  const cardCounts = new Map<number, number>(raw.chapter_card_counts);
-
-  return {
-    raw,
-    subjectById,
-    chapterById,
-    chapterByFullTitle,
-    topicsByChapter,
-    topicById,
-    topicByChapterAndNaturalKey,
-    questionCounts,
-    cardCounts,
-  };
-});
-
 interface TablesIndex {
   all: ComparisonTable[];
   tableById: Map<string, ComparisonTable>;
@@ -156,148 +117,194 @@ interface TablesIndex {
   tablesByQuestion: Map<string, ComparisonTable[]>;
 }
 
-const loadTables = cache(async (): Promise<TablesIndex> => {
-  const raw = await readPublicData<StaticTablesFile>(CONTENT_BASE, "tables.json");
-  if (!raw) throw new Error("缺少靜態檔 public/content-data/tables.json，請先執行 export_static_content.py");
-
-  const all: ComparisonTable[] = [];
-  const tableById = new Map<string, ComparisonTable>();
-  const questionIdsByTable = new Map<string, string[]>();
-  const tablesByQuestion = new Map<string, ComparisonTable[]>();
-
-  for (const entry of raw.tables) {
-    const tbl = toTable(entry);
-    all.push(tbl);
-    tableById.set(tbl.id, tbl);
-    questionIdsByTable.set(tbl.id, entry.question_ids);
-    for (const qid of entry.question_ids) {
-      const list = tablesByQuestion.get(qid) ?? [];
-      list.push(tbl);
-      tablesByQuestion.set(qid, list);
-    }
-  }
-  // 與 question_tables PK (question_id, table_id) 的回傳順序對齊
-  for (const list of tablesByQuestion.values()) {
-    list.sort((a, b) => comparePgId(a.id, b.id));
-  }
-
-  return { all, tableById, questionIdsByTable, tablesByQuestion };
-});
-
 interface TagsIndex {
   raw: StaticTagsFile;
   dzTagsByQuestion: Map<string, string[]>;
 }
-
-const loadTags = cache(async (): Promise<TagsIndex> => {
-  const raw = await readPublicData<StaticTagsFile>(CONTENT_BASE, "tags.json");
-  if (!raw) throw new Error("缺少靜態檔 public/content-data/tags.json，請先執行 export_static_content.py");
-
-  const dzTagsByQuestion = new Map<string, string[]>();
-  if (raw.by_question) {
-    for (const [qid, tags] of Object.entries(raw.by_question)) {
-      dzTagsByQuestion.set(qid, tags);
-    }
-  } else {
-    const tagOrder = raw.by_tag_order?.length ? raw.by_tag_order : Object.keys(raw.by_tag);
-    for (const tag of tagOrder) {
-      const qids = raw.by_tag[tag];
-      if (!qids) continue;
-      for (const qid of qids) {
-        const list = dzTagsByQuestion.get(qid) ?? [];
-        list.push(tag);
-        dzTagsByQuestion.set(qid, list);
-      }
-    }
-  }
-
-  return { raw, dzTagsByQuestion };
-});
-
-const loadQuizIndex = cache(async (): Promise<QuizIndexData> => {
-  const raw = await readPublicData<QuizIndexData>("/", "quiz-index.json");
-  if (!raw) throw new Error("缺少靜態檔 public/quiz-index.json，請先執行 export_quiz_index.py");
-  return raw;
-});
 
 interface RequestQuestionStore {
   byId: Map<string, StaticQuestionEntry>;
   inFlightChapters: Set<Promise<StaticChapterFile | null>>;
 }
 
-/** 同一請求內共用已讀進來的題目（章節檔與考卷檔共享），避免重複讀檔 */
-const getQuestionStore = cache(
-  (): RequestQuestionStore => ({
-    byId: new Map(),
-    inFlightChapters: new Set(),
-  }),
-);
+/**
+ * 建立靜態內容資料來源（預設讀 public/content-data/，並以 React cache() 單請求去重）。
+ * 接受自訂 reader 讓驗證腳本可直接對任意暫存匯出目錄呼叫全部 32 個 ContentSource 函式。
+ */
+export function createStaticSource(reader: StaticDataReader = readPublicData): ContentSource {
+  const loadMeta = cache(async (): Promise<MetaIndex> => {
+    const raw = await reader<StaticMetaFile>(CONTENT_BASE, "meta.json");
+    if (!raw) throw new Error("缺少靜態檔 public/content-data/meta.json，請先執行 export_static_content.py");
 
-const loadChapterFile = cache(async (chapterId: number): Promise<StaticChapterFile | null> => {
-  const store = getQuestionStore();
-  const promise = readPublicData<StaticChapterFile>(CONTENT_BASE, `chapters/${chapterId}.json`);
-  store.inFlightChapters.add(promise);
-  try {
-    const data = await promise;
-    if (data) {
-      for (const q of data.questions) store.byId.set(q.id, q);
-      if (data.cross_questions) {
-        for (const q of data.cross_questions) store.byId.set(q.id, q);
+    const subjectById = new Map<string, Subject>();
+    for (const s of raw.subjects) subjectById.set(s.id, s);
+
+    const chapterById = new Map<number, Chapter>();
+    const chapterByFullTitle = new Map<string, number>();
+    for (const c of raw.chapters) {
+      chapterById.set(c.id, c);
+      chapterByFullTitle.set(c.full_title, c.id);
+    }
+
+    const topicsByChapter = new Map<number, Topic[]>();
+    const topicById = new Map<number, Topic>();
+    const topicByChapterAndNaturalKey = new Map<string, number>();
+    for (const t of raw.topics) {
+      topicById.set(t.id, t);
+      const list = topicsByChapter.get(t.chapter_id) ?? [];
+      list.push(t);
+      topicsByChapter.set(t.chapter_id, list);
+      topicByChapterAndNaturalKey.set(`${t.chapter_id}|${t.natural_key}`, t.id);
+    }
+
+    const questionCounts = new Map<number, number>(raw.chapter_question_counts);
+    const cardCounts = new Map<number, number>(raw.chapter_card_counts);
+
+    return {
+      raw,
+      subjectById,
+      chapterById,
+      chapterByFullTitle,
+      topicsByChapter,
+      topicById,
+      topicByChapterAndNaturalKey,
+      questionCounts,
+      cardCounts,
+    };
+  });
+
+  const loadTables = cache(async (): Promise<TablesIndex> => {
+    const raw = await reader<StaticTablesFile>(CONTENT_BASE, "tables.json");
+    if (!raw) throw new Error("缺少靜態檔 public/content-data/tables.json，請先執行 export_static_content.py");
+
+    const all: ComparisonTable[] = [];
+    const tableById = new Map<string, ComparisonTable>();
+    const questionIdsByTable = new Map<string, string[]>();
+    const tablesByQuestion = new Map<string, ComparisonTable[]>();
+
+    for (const entry of raw.tables) {
+      const tbl = toTable(entry);
+      all.push(tbl);
+      tableById.set(tbl.id, tbl);
+      questionIdsByTable.set(tbl.id, entry.question_ids);
+      for (const qid of entry.question_ids) {
+        const list = tablesByQuestion.get(qid) ?? [];
+        list.push(tbl);
+        tablesByQuestion.set(qid, list);
       }
     }
-    return data;
-  } finally {
-    store.inFlightChapters.delete(promise);
-  }
-});
-
-const loadPaperFile = cache(async (paper: string): Promise<StaticPaperFile | null> => {
-  const store = getQuestionStore();
-  const data = await readPublicData<StaticPaperFile>(CONTENT_BASE, `papers/${paper}.json`);
-  if (data) {
-    for (const q of data.questions) store.byId.set(q.id, q);
-  }
-  return data;
-});
-
-/** 依題號批次取得完整靜態題目條目；優先重用本請求已載入的章節／考卷快取 */
-async function loadQuestionEntriesByIds(ids: string[]): Promise<StaticQuestionEntry[]> {
-  if (ids.length === 0) return [];
-  const uniqueIds = [...new Set(ids)];
-  const store = getQuestionStore();
-
-  // 若同請求有正在讀取中的章節檔（例如 Promise.all 同時讀主章與跨章題），先等它落袋，
-  // 常能省掉數十份考卷檔的讀取。
-  if (store.inFlightChapters.size > 0) {
-    await Promise.all([...store.inFlightChapters]);
-  }
-
-  const missingPapers = new Set<string>();
-  for (const id of uniqueIds) {
-    if (store.byId.has(id)) continue;
-    const p = paperOf(id);
-    if (p) missingPapers.add(p);
-  }
-  if (missingPapers.size > 0) {
-    const loaded = await Promise.all([...missingPapers].map((p) => loadPaperFile(p)));
-    // 獨立腳本（非 RSC render）下 React cache() 不會跨呼叫共用 store，這裡把回傳內容也收進本函式的 store
-    for (const file of loaded) {
-      if (!file) continue;
-      for (const q of file.questions) store.byId.set(q.id, q);
+    // 與 question_tables PK (question_id, table_id) 的回傳順序對齊
+    for (const list of tablesByQuestion.values()) {
+      list.sort((a, b) => comparePgId(a.id, b.id));
     }
+
+    return { all, tableById, questionIdsByTable, tablesByQuestion };
+  });
+
+  const loadTags = cache(async (): Promise<TagsIndex> => {
+    const raw = await reader<StaticTagsFile>(CONTENT_BASE, "tags.json");
+    if (!raw) throw new Error("缺少靜態檔 public/content-data/tags.json，請先執行 export_static_content.py");
+
+    const dzTagsByQuestion = new Map<string, string[]>();
+    if (raw.by_question) {
+      for (const [qid, tags] of Object.entries(raw.by_question)) {
+        dzTagsByQuestion.set(qid, tags);
+      }
+    } else {
+      const tagOrder = raw.by_tag_order?.length ? raw.by_tag_order : Object.keys(raw.by_tag);
+      for (const tag of tagOrder) {
+        const qids = raw.by_tag[tag];
+        if (!qids) continue;
+        for (const qid of qids) {
+          const list = dzTagsByQuestion.get(qid) ?? [];
+          list.push(tag);
+          dzTagsByQuestion.set(qid, list);
+        }
+      }
+    }
+
+    return { raw, dzTagsByQuestion };
+  });
+
+  const loadQuizIndex = cache(async (): Promise<QuizIndexData> => {
+    const raw = await reader<QuizIndexData>("/", "quiz-index.json");
+    if (!raw) throw new Error("缺少靜態檔 public/quiz-index.json，請先執行 export_quiz_index.py");
+    return raw;
+  });
+
+  /** 同一請求內共用已讀進來的題目（章節檔與考卷檔共享），避免重複讀檔 */
+  const getQuestionStore = cache(
+    (): RequestQuestionStore => ({
+      byId: new Map(),
+      inFlightChapters: new Set(),
+    }),
+  );
+
+  const loadChapterFile = cache(async (chapterId: number): Promise<StaticChapterFile | null> => {
+    const store = getQuestionStore();
+    const promise = reader<StaticChapterFile>(CONTENT_BASE, `chapters/${chapterId}.json`);
+    store.inFlightChapters.add(promise);
+    try {
+      const data = await promise;
+      if (data) {
+        for (const q of data.questions) store.byId.set(q.id, q);
+        if (data.cross_questions) {
+          for (const q of data.cross_questions) store.byId.set(q.id, q);
+        }
+      }
+      return data;
+    } finally {
+      store.inFlightChapters.delete(promise);
+    }
+  });
+
+  const loadPaperFile = cache(async (paper: string): Promise<StaticPaperFile | null> => {
+    const store = getQuestionStore();
+    const data = await reader<StaticPaperFile>(CONTENT_BASE, `papers/${paper}.json`);
+    if (data) {
+      for (const q of data.questions) store.byId.set(q.id, q);
+    }
+    return data;
+  });
+
+  /** 依題號批次取得完整靜態題目條目；優先重用本請求已載入的章節／考卷快取 */
+  async function loadQuestionEntriesByIds(ids: string[]): Promise<StaticQuestionEntry[]> {
+    if (ids.length === 0) return [];
+    const uniqueIds = [...new Set(ids)];
+    const store = getQuestionStore();
+
+    // 若同請求有正在讀取中的章節檔（例如 Promise.all 同時讀主章與跨章題），先等它落袋，
+    // 常能省掉數十份考卷檔的讀取。
+    if (store.inFlightChapters.size > 0) {
+      await Promise.all([...store.inFlightChapters]);
+    }
+
+    const missingPapers = new Set<string>();
+    for (const id of uniqueIds) {
+      if (store.byId.has(id)) continue;
+      const p = paperOf(id);
+      if (p) missingPapers.add(p);
+    }
+    if (missingPapers.size > 0) {
+      const loaded = await Promise.all([...missingPapers].map((p) => loadPaperFile(p)));
+      // 獨立腳本（非 RSC render）下 React cache() 不會跨呼叫共用 store，這裡把回傳內容也收進本函式的 store
+      for (const file of loaded) {
+        if (!file) continue;
+        for (const q of file.questions) store.byId.set(q.id, q);
+      }
+    }
+
+    const entries: StaticQuestionEntry[] = [];
+    for (const id of uniqueIds) {
+      const entry = store.byId.get(id);
+      if (entry) entries.push(entry);
+    }
+    return entries;
   }
 
-  const entries: StaticQuestionEntry[] = [];
-  for (const id of uniqueIds) {
-    const entry = store.byId.get(id);
-    if (entry) entries.push(entry);
-  }
-  return entries;
-}
+  // ===== ContentSource 實作 =====
 
-// ===== ContentSource 實作 =====
-
-export const staticSource: ContentSource = {
+  return {
   async getSubjects(): Promise<Subject[]> {
     const { raw } = await loadMeta();
     return [...raw.subjects];
@@ -675,4 +682,7 @@ export const staticSource: ContentSource = {
         .sort((a, b) => comparePgId(a, b)),
     }));
   },
-};
+  };
+}
+
+export const staticSource: ContentSource = createStaticSource();
