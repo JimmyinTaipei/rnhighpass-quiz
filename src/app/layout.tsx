@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "多保命 護理國考題庫",
   description: "護理國考分章筆記與線上測驗",
   // 從 iOS 主畫面開啟時以全螢幕 app 的樣子呈現
-  appleWebApp: { capable: true, title: "多保命", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "多保命護理測驗", statusBarStyle: "default" },
 };
 
 // viewport-fit=cover:讓頁面延伸到瀏海與 Home 指示條底下，再由各處用 env(safe-area-inset-*) 讓開。

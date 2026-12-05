@@ -9,8 +9,13 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // 正式網址（2026-12-05 綁定）；workers.dev 網址保留給自己測試與預覽版
+  "routes": [{ "pattern": "quiz.rnhighpass.com", "custom_domain": true }],
+  // 有 routes 時 wrangler 預設關掉 workers.dev 與預覽版網址，要明確開著（自己測試、部署前預覽要用）
+  "workers_dev": true,
+  "preview_urls": true,
   // 模擬考站(exam.rnhighpass.com)：同一份程式碼，但 SITE_MODE=mock 只露出 /mock-exam。
-  // 部署指令 pnpm cf:deploy:exam。主站 rnhighpass.com 與 quiz.rnhighpass.com 不受影響。
+  // 部署指令 pnpm cf:deploy:exam。主站 rnhighpass.com 與 quiz.rnhighpass.com(上面的 routes)不受影響。
   "env": {
     "exam": {
       "name": "rnhighpass-exam",
