@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { getQuestionsByIds } from "@/lib/data";
@@ -9,7 +10,12 @@ import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/note
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 
-export const metadata = { title: "重做題本" };
+export async function generateMetadata(props: PageProps<"/quiz/review">): Promise<Metadata> {
+  const sp = await props.searchParams;
+  if (sp.source === "due") return { title: "今日複習" };
+  if (sp.source === "favorites") return { title: "重做收藏題" };
+  return { title: "重做錯題" };
+}
 
 /** 今日複習一次最多出幾題(逾期最久的先出)，做完還有就再按一次 */
 const DUE_LIMIT = 50;
@@ -37,7 +43,12 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
 
   const subject = index.subjects.find((s) => s.id === subjectId);
   const subjectName = subjectId === UNCATEGORIZED ? "未分類" : (subject?.name ?? "");
-  const backHref = `/mistakes?tab=${source}&subject=${encodeURIComponent(subjectId)}`;
+  const isFavorites = source === "favorites";
+  const backHref = isFavorites
+    ? `/favorites?tab=questions&subject=${encodeURIComponent(subjectId)}`
+    : `/mistakes?subject=${encodeURIComponent(subjectId)}`;
+  const emptyBackHref = isFavorites ? "/favorites" : "/mistakes";
+  const backLabel = isFavorites ? "回收藏本" : "回錯題管理";
 
   return (
     <main
@@ -47,24 +58,25 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
       {questions.length === 0 ? (
         <div>
           <h1 className="mb-2 text-display font-bold text-subj-deep">沒有可以重做的題目</h1>
-          <p className="mb-4 text-sm text-muted">這一科目前沒有{source === "mistakes" ? "錯題" : "收藏"}。</p>
+          <p className="mb-4 text-sm text-muted">這一科目前沒有{isFavorites ? "收藏" : "錯題"}。</p>
           <Link
-            href="/mistakes"
+            href={emptyBackHref}
             className="rounded-btn bg-subj-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90"
           >
-            回我的題本
+            {backLabel}
           </Link>
         </div>
       ) : (
         <ChapterQuizRunner
-          scopeLabel={`${source === "mistakes" ? "重做錯題" : "重做收藏"} / ${subjectName}・${questions.length} 題`}
+          scopeLabel={`${isFavorites ? "重做收藏題" : "重做錯題"} / ${subjectName}・${questions.length} 題`}
           questions={questions}
           knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
           isLoggedIn={!!user}
           userId={user.id}
           devMode={devMode}
           reviewHref={backHref}
-          mode={source === "mistakes" ? "mistakes" : "quiz"}
+          reviewLabel={backLabel}
+          mode={isFavorites ? "quiz" : "mistakes"}
         />
       )}
     </main>
@@ -83,7 +95,7 @@ async function DueReview() {
         <div>
           <h1 className="mb-2 text-display font-bold text-strong">今天的複習都做完了</h1>
           <p className="mb-4 text-sm text-muted">
-            {schedule.upcoming[0] ? `明天有 ${schedule.upcoming[0]} 題要複習。` : "錯題與收藏會依記憶間隔自動排進來。"}
+            {schedule.upcoming[0] ? `明天有 ${schedule.upcoming[0]} 題要複習。` : "錯題會依記憶間隔自動排進來。"}
           </p>
           <Link href="/" className="rounded-btn bg-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90">
             回首頁

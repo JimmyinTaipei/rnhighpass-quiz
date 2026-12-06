@@ -99,7 +99,7 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
           value={`${kpi.currentMistakes}`}
           sub={
             <Link href="/mistakes" className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
-              去我的題本 →
+              去錯題管理 →
             </Link>
           }
         />
@@ -221,7 +221,7 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
               {data.mistakesBySubject.map((s) => (
                 <li key={s.subjectId}>
                   <Link
-                    href={`/mistakes?tab=mistakes&subject=${encodeURIComponent(s.subjectId)}`}
+                    href={`/mistakes?subject=${encodeURIComponent(s.subjectId)}`}
                     className={cn("flex min-h-8 items-center gap-2 rounded-btn px-1 text-ui no-underline hover:underline", FOCUS)}
                   >
                     <span className="w-12 shrink-0 text-ink">{s.name}</span>
@@ -240,7 +240,7 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
           )}
           {data.mistakesBySubject.length > 0 && (
             <LinkButton href="/mistakes" variant="plain" icon={RotateCcw} className="mt-3 -ml-3.5">
-              到我的題本重做
+              到錯題管理重做
             </LinkButton>
           )}
         </Section>

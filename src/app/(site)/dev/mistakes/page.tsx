@@ -1,19 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "lucide-react";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { NotebookList, type NotebookGroup } from "@/components/notebook/NotebookList";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
-import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS, LinkButton } from "@/components/ui/primitives";
 import { getAllChapters, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
 
+export const metadata: Metadata = { title: "錯題管理" };
+
 /**
- * 開發用我的題本預覽：/dev/mistakes
- * 只在 next dev 存在，上線一律 404。正式 /mistakes 要登入，這裡用靜態考題組出範例錯題本，
+ * 開發用錯題管理預覽：/dev/mistakes
+ * 只在 next dev 存在，上線一律 404。正式 /mistakes 要登入，這裡用靜態考題組出範例錯題管理頁，
  * 供淺色／深色模式檢查與截圖用，不查個人資料表。
  */
 export default async function DevMistakesPreviewPage() {
@@ -56,7 +58,7 @@ export default async function DevMistakesPreviewPage() {
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
       <Card as="div" className="flex-1">
         <PageHeader
-          title="我的題本"
+          title="錯題管理"
           className="mb-4 [&_h1]:max-md:sr-only"
           actions={
             <LinkButton href="/report" variant="plain" icon={Flag} className="ml-auto">
@@ -74,45 +76,30 @@ export default async function DevMistakesPreviewPage() {
         >
           <span>
             <span className="font-semibold">今天該複習 8 題</span>
-            <span className="ml-2 text-meta text-ink">錯題與收藏依記憶間隔排程</span>
+            <span className="ml-2 text-meta text-ink">錯題依記憶間隔排程</span>
           </span>
           <span className="shrink-0 font-semibold">開始 →</span>
         </Link>
 
-        <Tabs
-          label="題本分頁"
-          idPrefix="dev-notebook-tab"
-          value="mistakes"
-          className="mb-4"
-          tabs={[
-            { value: "mistakes", href: "/dev/mistakes", label: <>錯題 <span className="ml-1 text-meta font-normal tabular-nums">18</span></> },
-            { value: "favorites", href: "/dev/mistakes", label: <>收藏 <span className="ml-1 text-meta font-normal tabular-nums">12</span></> },
-            { value: "knowledge", href: "/dev/mistakes", label: <>知識頁 <span className="ml-1 text-meta font-normal tabular-nums">5</span></> },
-            { value: "tables", href: "/dev/mistakes", label: <>表格 <span className="ml-1 text-meta font-normal tabular-nums">4</span></> },
-          ]}
-        />
-
-        <div role="tabpanel" aria-labelledby="dev-notebook-tab-mistakes">
-          <p className="mb-4 text-meta text-ink-muted">答錯自動收錄，答對後自動移出。</p>
-          <WeakArticles articles={demoWeakArticles} />
-          <div className="mb-6">
-            <SubjectPicker
-              subjects={subjects}
-              counts={countsBySubject}
-              selected={subject.id}
-              hrefFor={() => "/dev/mistakes"}
-            />
-          </div>
-          <div data-group={subjectGroup(subject)}>
-            <NotebookList
-              source="mistakes"
-              subjectName={subject.name}
-              groups={groups}
-              reviewHref="/dev/quiz?chapter=412"
-              exportHref="/print/questions?source=chapter&chapter=412"
-              devMode={false}
-            />
-          </div>
+        <p className="mb-4 text-meta text-ink-muted">答錯自動收錄，答對後自動移出。</p>
+        <WeakArticles articles={demoWeakArticles} />
+        <div className="mb-6">
+          <SubjectPicker
+            subjects={subjects}
+            counts={countsBySubject}
+            selected={subject.id}
+            hrefFor={() => "/dev/mistakes"}
+          />
+        </div>
+        <div data-group={subjectGroup(subject)}>
+          <NotebookList
+            source="mistakes"
+            subjectName={subject.name}
+            groups={groups}
+            reviewHref="/dev/quiz?chapter=412"
+            exportHref="/print/questions?source=chapter&chapter=412"
+            devMode={false}
+          />
         </div>
       </Card>
     </main>

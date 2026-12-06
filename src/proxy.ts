@@ -1,6 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
-import { isProtectedPath, loginRedirectPath } from '@/lib/routes'
+import { isProtectedPath, legacyMistakesRedirect, loginRedirectPath } from '@/lib/routes'
 import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
 
@@ -62,9 +62,19 @@ export async function proxy(request: NextRequest) {
   const { data } = await supabase.auth.getClaims()
   const isLoggedIn = !!data?.claims
 
-  // 未登入就擋掉測驗模式與錯題本/統計。這裡是 optimistic check,
+  // 舊版「我的題本」收藏分頁網址轉到「收藏本」(未登入也會先轉成新網址，登入後直接落到新頁)
+  const { pathname, search, searchParams } = request.nextUrl
+  const legacyTarget = legacyMistakesRedirect(pathname, searchParams)
+  if (legacyTarget) {
+    const redirectResponse = redirectFromProxy(legacyTarget, request)
+    response.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie)
+    })
+    return redirectResponse
+  }
+
+  // 未登入就擋掉測驗模式、錯題管理、收藏本與統計。這裡是 optimistic check,
   // 真正的門檻在各頁的 requireUser()(見 src/lib/auth.ts)。
-  const { pathname, search } = request.nextUrl
   if (!isLoggedIn && isProtectedPath(pathname)) {
     const redirectResponse = redirectFromProxy(loginRedirectPath(pathname + search), request)
     // 關鍵:上面 getClaims() 可能剛刷新了 token 並把新 cookie 寫在 response 上。

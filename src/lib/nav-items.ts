@@ -11,6 +11,7 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  Star,
   Stethoscope,
   Table2,
   Target,
@@ -65,7 +66,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/quiz", label: "刷題", icon: ListChecks },
       { href: "/mock-exam", label: "國考模擬", icon: MonitorCheck },
-      { href: "/mistakes", label: "我的題本", icon: AlertCircle, prefixes: ["/mistakes", "/quiz/review"] },
+      { href: "/mistakes", label: "錯題管理", icon: AlertCircle, prefixes: ["/mistakes", "/quiz/review"] },
     ],
   },
   {
@@ -75,6 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
     href: "/me",
     items: [
       { href: "/plan", label: "考試目標", icon: Target },
+      { href: "/favorites", label: "收藏本", icon: Star },
       { href: "/stats", label: "統計", icon: BarChart3 },
       { href: "/report", label: "問題回報", icon: Flag },
       { href: "/settings", label: "設定", icon: Settings },
@@ -103,7 +105,7 @@ export function sectionOf(pathname: string): SectionKey {
   return "home";
 }
 
-/** 目前網址對應的側邊欄項目 href(最長前綴優先，/quiz/review 算題本而不是刷題) */
+/** 目前網址對應的側邊欄項目 href(最長前綴優先，/quiz/review 算錯題管理而不是刷題) */
 export function activeItemHref(pathname: string): string | null {
   if (isQuizPath(pathname)) return null;
   let best: { href: string; len: number } | null = null;
@@ -147,11 +149,12 @@ export function parentOf(pathname: string): ParentLink | null {
     case "exams":
       return b ? { href: "/exams", label: "歷年考題瀏覽" } : null;
     case "quiz":
-      if (b === "review") return { href: "/mistakes", label: "我的題本" };
+      if (b === "review") return { href: "/mistakes", label: "錯題管理" };
       if (c === "run") return { href: `/quiz/${b}`, label: "刷題設定" };
       return b ? { href: "/quiz", label: "刷題" } : null;
     case "plan":
       return b ? { href: "/plan", label: "考試目標" } : { href: "/me", label: "我的" };
+    case "favorites":
     case "stats":
     case "report":
     case "settings":

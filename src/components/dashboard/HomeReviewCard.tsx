@@ -3,7 +3,7 @@ import { Card, LinkButton } from "@/components/ui/primitives";
 import { getCurrentUser } from "@/lib/data";
 import { loadReviewSchedule } from "@/lib/notebook-data";
 
-/** 首頁「今天該複習 N 題」(間隔複習)。未登入、沒有錯題與收藏時不顯示 */
+/** 首頁「今天該複習 N 題」(間隔複習，只算錯題)。未登入、沒有錯題排程時不顯示 */
 export async function HomeReviewCard() {
   const user = await getCurrentUser();
   if (!user) return null;
@@ -20,7 +20,7 @@ export async function HomeReviewCard() {
             {due.length > 0 ? `今天該複習 ${due.length} 題` : "今天的複習都做完了"}
           </h2>
           <p className="text-meta text-ink-muted">
-            錯題與收藏依記憶間隔排程{tomorrow > 0 && `・明天 ${tomorrow} 題`}
+            錯題依記憶間隔排程{tomorrow > 0 && `・明天 ${tomorrow} 題`}
             {graduated > 0 && `・已熟記 ${graduated} 題`}
           </p>
         </div>

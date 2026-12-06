@@ -79,9 +79,31 @@ function proxy({ loggedIn = false, mock = false } = {}) {
 }
 
 test("protected-page redirects preserve the path and refreshed cookies", async () => {
-  const response = await proxy()(request("/mistakes?tab=tables"));
-  assert.equal(response.headers.get("location"), "http://macbook-air.local:3000/?next=%2Fmistakes%3Ftab%3Dtables");
+  const response = await proxy()(request("/favorites?tab=tables"));
+  assert.equal(response.headers.get("location"), "http://macbook-air.local:3000/?next=%2Ffavorites%3Ftab%3Dtables");
   assert.equal(response.cookies.get("test-session")?.value, "refreshed");
+});
+
+test("legacy /mistakes favorite tabs redirect to /favorites and preserve refreshed cookies", async () => {
+  for (const [from, to] of [
+    ["/mistakes?tab=favorites", "http://macbook-air.local:3000/favorites?tab=questions"],
+    ["/mistakes?tab=favorites&subject=07_%E5%85%A7%E5%A4%96", "http://macbook-air.local:3000/favorites?tab=questions&subject=07_%E5%85%A7%E5%A4%96"],
+    ["/mistakes?tab=knowledge", "http://macbook-air.local:3000/favorites?tab=knowledge"],
+    ["/mistakes?tab=tables", "http://macbook-air.local:3000/favorites?tab=tables"],
+  ]) {
+    const unauth = await proxy()(request(from));
+    assert.equal(unauth.status, 307, from);
+    assert.equal(unauth.headers.get("location"), to, from);
+    assert.equal(unauth.cookies.get("test-session")?.value, "refreshed", from);
+
+    const auth = await proxy({ loggedIn: true })(request(from));
+    assert.equal(auth.status, 307, from);
+    assert.equal(auth.headers.get("location"), to, from);
+    assert.equal(auth.cookies.get("test-session")?.value, "refreshed", from);
+  }
+  const mistakesKeep = await proxy({ loggedIn: true })(request("/mistakes?tab=mistakes&subject=07_%E5%85%A7%E5%A4%96"));
+  assert.equal(mistakesKeep.status, 200);
+  assert.equal(mistakesKeep.headers.get("location"), null);
 });
 
 test("authenticated pages remain accessible and mock-site redirects retain the browser host", async () => {

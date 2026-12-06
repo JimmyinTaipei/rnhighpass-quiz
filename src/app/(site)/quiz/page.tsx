@@ -37,7 +37,7 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
           <span className="min-w-0 flex-1">
             <span className="block font-bold text-ink-strong">錯題重做</span>
             <span className="block text-meta text-ink">
-              {mistakes > 0 ? `題本裡有 ${mistakes} 題錯題` : "答錯的題目會自動收進題本"}
+              {mistakes > 0 ? `錯題管理裡有 ${mistakes} 題錯題` : "答錯的題目會自動收進錯題管理"}
             </span>
           </span>
           <ChevronRight className="shrink-0 text-ink-muted transition-transform group-hover:translate-x-1" />

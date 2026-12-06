@@ -116,7 +116,7 @@ function formatClock(ms: number) {
 export function ChapterQuizRunner(props: ChapterQuizRunnerProps) {
   if (props.questions.length === 0) {
     const reviewHref = props.reviewHref ?? "/mistakes";
-    const reviewLabel = props.reviewLabel ?? "回我的題本複習";
+    const reviewLabel = props.reviewLabel ?? "回錯題管理複習";
     return (
       <Card padding="none">
         <EmptyState
@@ -145,7 +145,7 @@ function ChapterQuizRunnerInner({
   userId: userIdProp,
   devMode = false,
   reviewHref = "/mistakes",
-  reviewLabel = "回我的題本複習",
+  reviewLabel = "回錯題管理複習",
   mode = "quiz",
   knowledgeByQuestion,
   recentActivity,
@@ -912,7 +912,7 @@ function ChapterQuizRunnerInner({
         ) : (
           <Checkbox
             className="-mx-2"
-            label={`記錄已作答的 ${answeredCount} 題${isLoggedIn ? "（答錯的會收進題本）" : "（需登入）"}`}
+            label={`記錄已作答的 ${answeredCount} 題${isLoggedIn ? "（答錯的會收進錯題管理）" : "（需登入）"}`}
             checked={recordOnLeave}
             onChange={(e) => setRecordOnLeave(e.currentTarget.checked)}
           />

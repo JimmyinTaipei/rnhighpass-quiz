@@ -1,5 +1,5 @@
-// 「我的題本」的 server 端資料組裝。題本頁、重做(/quiz/review)、列印頁共用，
-// 確保三邊對「這一科有哪些錯題 / 收藏」的判定完全一致。
+// 「錯題管理」與「收藏本」的 server 端資料組裝。兩頁、重做(/quiz/review)、列印頁共用，
+// 確保對「這一科有哪些錯題 / 收藏」的判定完全一致。
 
 import {
   getAllChapters,
@@ -36,7 +36,7 @@ export interface NotebookIndex {
 export async function loadNotebookIndex(source: NotebookSource): Promise<NotebookIndex> {
   const [{ states }, favorites, chapters, subjects] = await Promise.all([
     getAnswerData(),
-    getFavorites(),
+    source === "favorites" ? getFavorites() : Promise.resolve([]),
     getAllChapters(),
     getSubjects(),
   ]);
@@ -74,8 +74,8 @@ export function idsForSubject(index: NotebookIndex, subjectId: string): string[]
     );
 }
 
-/** 間隔複習的排程(首頁卡片、今日複習、我的題本共用)。未登入時是空的 */
+/** 間隔複習的排程(首頁卡片、今日複習、錯題管理共用；只算錯題)。未登入時是空的 */
 export async function loadReviewSchedule(): Promise<ReviewSchedule> {
-  const [{ states }, favorites] = await Promise.all([getAnswerData(), getFavorites()]);
-  return reviewSchedule(states, favorites.map((f) => f.question_id));
+  const { states } = await getAnswerData();
+  return reviewSchedule(states);
 }
