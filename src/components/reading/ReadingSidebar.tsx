@@ -115,8 +115,8 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
         </nav>
       </aside>
 
-      <TocDrawer open={drawer} onOpen={() => setDrawer(true)} onClose={() => setDrawer(false)} hideAt="container">
-        {body}
+      <TocDrawer open={drawer} onOpen={() => setDrawer(true)} onClose={() => setDrawer(false)} hideAt="container" title="章節目錄">
+        <div data-group={subjectGroup(subject)}>{body}</div>
       </TocDrawer>
     </div>
   );
