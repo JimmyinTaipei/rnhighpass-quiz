@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { isMockOnly } from "@/lib/site-mode";
 import { THEME_COLOR_DARK, THEME_COLOR_LIGHT, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { ThemeColorSync } from "@/components/shell/ThemeColorSync";
+import { StandaloneSimSync } from "@/components/shell/StandaloneSimSync";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-page">
         <ThemeColorSync />
+        <StandaloneSimSync />
         {children}
       </body>
     </html>

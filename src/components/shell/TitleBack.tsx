@@ -59,7 +59,7 @@ export function TitleBack({ className }: { className?: string }) {
       {out && (
         <div
           className="ui-pop fixed z-40 rounded-full border border-line bg-card px-1 py-0.5 shadow-pop"
-          style={{ top: "calc(var(--safe-top) + 8px)", left }}
+          style={{ top: "calc(var(--chrome-top) + 8px)", left }}
         >
           {button}
         </div>

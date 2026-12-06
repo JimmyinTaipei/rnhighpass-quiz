@@ -20,7 +20,7 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
 
   return (
     <>
-      <header className="border-b border-card-border bg-card">
+      <header className="sticky top-0 z-30 border-b border-card-border bg-card pt-(--chrome-top)">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-baseline gap-3">
             <span className="shrink-0 text-lg font-bold tracking-wide text-deep">多保命</span>

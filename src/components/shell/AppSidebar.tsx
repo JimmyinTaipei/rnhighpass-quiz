@@ -169,7 +169,7 @@ function SidebarBody({
   const row = expanded === "always" ? "justify-start" : expanded === "lg" ? "justify-center lg:justify-start" : "justify-center";
 
   return (
-    <nav aria-label="主選單" className="flex h-full flex-col gap-1 px-2.5 pt-[calc(0.75rem+var(--safe-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <nav aria-label="主選單" className="flex h-full flex-col gap-1 px-2.5 pt-[calc(0.75rem+var(--chrome-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       {/* 2026-12-04：切換鈕放在最左邊(Logo 前面)，收合與展開時都在同一個位置，滑鼠不用移動就能再按一次 */}
       <div className={`mb-2 flex shrink-0 items-center gap-1 px-1 ${row}`}>
         <IconButton label={toggleLabel} onClick={onToggle} className="text-ink-muted hover:text-blue-deep">
