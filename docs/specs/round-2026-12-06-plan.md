@@ -269,9 +269,32 @@ Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標�
 5. 驗收：`grep -rnE "書頁|(上|下)冊 ?p\.|》 ?p\.? ?[0-9]|課本(上|下)冊 ?[0-9]" content/knowledge` 應為 0 筆（剩下的逐條說明為什麼保留）；dry-run 輸出存 `docs/specs/round-1206/h6-dryrun.txt`；抽 3 篇（`anemias`、`chronic-kidney-disease`、`fractures`）知識頁電腦版截圖，參考資料區與內文都看得到改後的樣子；`pnpm lint`、`npx tsc --noEmit`
 6. 不改 PDF 題本（分章專案）；不改知識頁其他內容
 
-### E-1　網頁操作檢測（每次部署後）　Antigravity 電腦版
+### H-7　題庫詳解與比較表標點：括號全形、句尾句號刪除（比照後醫）　hydrogen medium
 
-網頁版 AI 不能操作瀏覽器（12-06 確認），網頁操作改由電腦版 Antigravity 做；網頁版只看 code。prompt 見 [external-review](../external-review.md) 第三節 B、C（C 用使用者另一個 Google 帳號，當全新使用者）。回報寫 `docs/specs/round-1206/report-E-1-<日期>.md`，只記錄不改程式；Opus 分類成工作包。和使用者自己的實測（test-walkthrough）分開，可重疊
+使用者 12-06：題庫比照後醫題庫，大多括號用全形「（」、句尾句號刪除；**只交 hydrogen**。知識頁已經是這個規則（`scripts/normalize-punctuation.py`），這包處理題庫
+
+**改哪裡**：題庫 repo `/Users/jimmy/Projects/多保命護理分章/`（本地檔案是唯一真實來源），不是網站資料庫
+
+1. 範圍（比照後醫 `BANK_FIELDS` 只改詳解、不改考題原文）：
+   1. `01_exam_papers/*/*.md` 的 `sol:` 欄位（含續行）
+   2. `tables/` 比較表內文（表頭、欄位名稱照改；表格語法 `|` 不動）
+   3. **不改**：`ques:`、選項 `（A）…`、`ans:`、`ID`、`source`、`chap`、`tag`、`ref`（考選部原文與資料欄位）；`02_chaptered/` 不直接改，用 `scripts/02_sync_01_to_02.py` 同步
+2. 規則照後醫 `/Users/jimmy/Projects/postmed-qbank/tools/pmq/pmq/punctuation.py`（讀它的規則與保護條件，移植成 `scripts/_tools/normalize_bank_punct.py`，不要 import 後醫的程式）：
+   1. 括號：中文語境（括號內或緊鄰有中文）半形 `()` → 全形 `（）`；括號內只有英文、縮寫、數字維持半形（例 `(SLE)`、`(n=12)`）；保護算式、單位、數字組、化學標記（`(E)-`、`(R)-`、`(+)-`）、網址、Markdown 連結
+   2. 冒號：中文旁的半形 `:` → `：`（`ID:`、`sol:` 這類欄位名稱不動）
+   3. 句尾句號：**一行一行判斷**，行尾「。」刪掉；行內兩句以上時句間「。」保留
+3. 腳本預設 dry-run：輸出每類改動數與隨機 50 處改前改後到 `docs/specs/round-1206/h7-dryrun.txt`（存在網站 repo），`--write` 才寫入
+4. 寫入後：`02_sync_01_to_02.py` 同步；題庫 repo 照它的習慣 commit（各科分開 commit，訊息「標點：括號全形、句尾句號（比照後醫）」）；網站 repo 跑 `database/scripts/export_all_static.sh` 重出靜態檔（**不用 sync_all**），commit 靜態檔
+5. 驗收：
+   1. 每題 `ID` 數量、`ans` 前後完全一致（寫一段比對，0 差異）
+   2. 抽 10 題（各科 2 題）改前改後對照表
+   3. 網站 `node --experimental-strip-types scripts/test-quiz-utils.ts` 仍全過；`/chapters/412?view=quiz` 電腦版截圖 1 張看詳解
+   4. Word／PDF 這次不重出
+6. **開工前**：題庫 repo `git status --short` 必須是空的。12-06 Opus 看到有使用者未 commit 的改動（`106-1`、`107-1` basic_med、病理 Ch02、`analysis/題目修正紀錄.md`、`考畢題答-2/`），不是你的，**不要動也不要 commit**，停下來回報等使用者處理
+
+### E-1　網頁操作檢測（使用者說要跑才跑）　Antigravity 電腦版
+
+不是每次部署都跑：等使用者確定想要的功能都做完、而且有額度時，使用者說了才跑。網頁版 AI 不能操作瀏覽器（12-06 確認），網頁操作改由電腦版 Antigravity 做；網頁版只看 code。prompt 見 [external-review](../external-review.md) 第三節 B、C（C 用使用者另一個 Google 帳號，當全新使用者）。回報寫 `docs/specs/round-1206/report-E-1-<日期>.md`，只記錄不改程式；Opus 分類成工作包。和使用者自己的實測（test-walkthrough）分開，可重疊
 
 ## 五之二、進度（12-06 收工）
 
@@ -283,7 +306,7 @@ Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標�
 | S-1 外部檢測修補 | ✅ 12-06 審過、合併 main 414ec59，部署 20c54723 |
 | 待下次資料庫維護 | `sync_runs` 開 RLS＋revoke anon／authenticated；`admins` revoke anon（S-1 回報第六節） |
 | A-2 首次進站三選一 | ✅ 12-06 審過、合併 main 67780e0；未部署（等下一批） |
-| B-3 → H-4、H-5 → H-6 → A-3 → A-4 | ⬜ 單線順序（H-6 課本頁碼 12-06 加入）；E-1 網頁操作檢測每次部署後做 |
+| B-3（進行中）→ H-4、H-5 → H-6 → H-7 → A-3 → A-4 | ⬜ 單線順序（H-6 課本頁碼、H-7 題庫標點 12-06 加入）；E-1 網頁操作檢測等使用者說才跑 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
 
