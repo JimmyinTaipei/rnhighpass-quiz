@@ -25,7 +25,18 @@
 
 ### 瀏覽器／截圖驗收
 
-- **未完成項目**：嘗試透過 Chrome DevTools 連線擷取 `/dev/ui` 實測畫面及電腦版（1440 寬，淺／深色 × dev mode 開／關）、手機版（390 寬）截圖時，因本機 Chrome 未開啟遠端偵錯（找不到 `DevToolsActivePort`），無法自動連線瀏覽器。待啟用 `chrome://inspect/#remote-debugging` 後可補測並截圖。
+以本機 `pnpm dev -p 3400` 搭配 Headless Chrome CDP 補拍完成（全程 Console 錯誤 **0**、Uncaught 例外 **0**）：
+- **Dev mode 關閉（淺／深色，電腦版 1440×900）**：使用 `shot.mjs` 擷取，側欄僅顯示公開分區，「Dev mode」區塊完全不出現（截圖：`h9-desktop-off-light.png`、`h9-desktop-off-dark.png`）。
+- **Dev mode 開啟（淺／深色，電腦版 1440×900）**：透過 CDP `Page.addScriptToEvaluateOnNewDocument` 在瀏覽器端攔截 `/api/me` 回傳 `{ loggedIn: true, admin: true, devMode: true, ... }`（不修改任何應用程式碼），確認側欄「我的」下方顯示 `Dev mode`（`text-warning-ink`）、提醒字「編輯會直接寫入正式資料庫」與「使用統計」「回報管理」兩列，淺／深色皆清晰可讀（截圖：`h9-desktop-on-light.png`、`h9-desktop-on-dark.png`）。
+- **手機版頂欄 DEV 標記（390×844，淺色）**：同上模擬 `/api/me` 回傳 `devMode: true`，頂部標題列右側顯示 `DEV` 警示色膠囊標記（截圖：`h9-mobile-on-light.png`）。
+
+#### 截圖清單（皆位於 `docs/specs/round-1206/`）
+
+- `h9-desktop-off-light.png`：1440×900 淺色・dev mode 關閉
+- `h9-desktop-off-dark.png`：1440×900 深色・dev mode 關閉
+- `h9-desktop-on-light.png`：1440×900 淺色・dev mode 開啟（側欄 `Dev mode` 區塊）
+- `h9-desktop-on-dark.png`：1440×900 深色・dev mode 開啟（側欄 `Dev mode` 區塊）
+- `h9-mobile-on-light.png`：390×844 手機淺色・頂欄右側 `DEV` 標記
 
 ## 3. 檢查指令輸出摘要
 
@@ -45,4 +56,4 @@
 
 ## 6. 需要 Opus 或使用者決定的事
 
-- 無程式規格歧義。僅需於本機開啟 Chrome 遠端偵錯（或手動登入管理員帳號）後，補截 H-9 要求的電腦版／手機版驗收截圖。
+- 無程式規格歧義；所有電腦版／手機版截圖已完成補拍（`devMode: true` 狀態透過 Chrome CDP 攔截 `/api/me` 呈現，未改動任何應用程式碼）。
