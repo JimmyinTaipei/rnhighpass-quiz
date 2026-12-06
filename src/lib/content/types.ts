@@ -90,6 +90,37 @@ export interface StaticQuestionEntry extends Omit<Question, "images"> {
   images: QuestionImage[];
 }
 
+export interface StaticChapterTrendEntry {
+  total: number;
+  recent5: number;
+  prev5: number;
+  by_year: number[];
+}
+
+export interface StaticChapterTrends {
+  years: number[];
+  recent_years: [number, number];
+  prev_years: [number, number];
+  chapters: Record<string, StaticChapterTrendEntry>;
+}
+
+/** 單章主章題國考出題趨勢（A-4，匯出靜態檔時預先算好，不查資料庫） */
+export interface ChapterTrend {
+  chapterId: number;
+  /** 歷年主章題數（同 chapter_question_counts） */
+  total: number;
+  /** 近 5 年主章題數 */
+  recent5: number;
+  /** 前 5 年主章題數 */
+  prev5: number;
+  /** 近 5 年年份區間（例：[111, 115]） */
+  recentYears: readonly [number, number];
+  /** 前 5 年年份區間（例：[106, 110]） */
+  prevYears: readonly [number, number];
+  /** 逐年主章題數（由舊到新） */
+  yearly: readonly { year: number; count: number }[];
+}
+
 export interface StaticMetaFile {
   subjects: Subject[];
   chapters: Chapter[];
@@ -99,6 +130,7 @@ export interface StaticMetaFile {
   chapter_question_counts: [number, number][];
   table_chapter_counts: TableChapterCount[];
   sittings: string[];
+  chapter_trends?: StaticChapterTrends;
 }
 
 export interface StaticPaperFile {
@@ -137,6 +169,8 @@ export interface ContentSource {
   getAllChapters(): Promise<Chapter[]>;
   getQuestionCountsByChapter(chapterIds: number[]): Promise<Map<number, number>>;
   getAllChapterQuestionCounts(): Promise<Map<number, number>>;
+  getChapterTrend(chapterId: number): Promise<ChapterTrend | null>;
+  getChapterTrendsByIds(chapterIds: number[]): Promise<Map<number, ChapterTrend>>;
   getChapter(chapterId: number): Promise<Chapter | null>;
   getTopics(chapterId: number): Promise<Topic[]>;
   getTopicLinks(keys: string[]): Promise<Map<string, { chapterId: number; topicId: number | null }>>;

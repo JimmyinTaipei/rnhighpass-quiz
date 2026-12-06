@@ -11,6 +11,7 @@ import { ViewControls } from "@/components/reading/ViewControls";
 import {
   dedupeTables,
   getChapter,
+  getChapterTrend,
   getCurrentUser,
   getDiseaseTagsForQuestions,
   getOtherChaptersForQuestions,
@@ -63,9 +64,10 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   // 側邊欄(科目切換 + Ch 列表 + 節點樹)在 chapters/layout.tsx 與 @tree slot，
   // 這一頁只負責右欄內容，所以不再查 subjects / siblingChapters / 章節計數。
-  const [subject, topics, user, devMode, globalScope] = await Promise.all([
+  const [subject, topics, chapterTrend, user, devMode, globalScope] = await Promise.all([
     getSubject(chapter.subject_id),
     getTopics(chapterIdNum),
+    getChapterTrend(chapterIdNum),
     getCurrentUser(),
     getDevMode(),
     getGlobalScope(),
@@ -192,7 +194,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       )}
 
       {view === "map" && mapData && (
-        <ChapterMap chapterId={chapter.id} data={mapData} topics={topics} />
+        <ChapterMap chapterId={chapter.id} data={mapData} topics={topics} trend={chapterTrend} />
       )}
 
       {view !== "map" && visibleTopics.map((node) => (

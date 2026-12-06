@@ -8,6 +8,7 @@ const devOverlaySource = createDevOverlaySource(staticSource);
 
 export type {
   ChapterRef,
+  ChapterTrend,
   ContentSource,
   DiseaseTagSummary,
   ExamPaper,

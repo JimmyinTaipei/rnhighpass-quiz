@@ -15,6 +15,7 @@ import { EMPTY_ANSWER_DATA, parseActivity, parsePaperStates, type AnswerData } f
 import {
   getContentSource,
   type ChapterRef,
+  type ChapterTrend,
   type DiseaseTagSummary,
   type ExamPaper,
   type PaperBrowseQuestion,
@@ -25,6 +26,7 @@ import {
 
 export type {
   ChapterRef,
+  ChapterTrend,
   DiseaseTagSummary,
   ExamPaper,
   PaperBrowseQuestion,
@@ -59,6 +61,16 @@ export async function getQuestionCountsByChapter(
 
 export async function getAllChapterQuestionCounts(): Promise<Map<number, number>> {
   return (await getContentSource()).getAllChapterQuestionCounts();
+}
+
+export async function getChapterTrend(chapterId: number): Promise<ChapterTrend | null> {
+  return (await getContentSource()).getChapterTrend(chapterId);
+}
+
+export async function getChapterTrendsByIds(
+  chapterIds: number[],
+): Promise<Map<number, ChapterTrend>> {
+  return (await getContentSource()).getChapterTrendsByIds(chapterIds);
 }
 
 export async function getChapter(chapterId: number): Promise<Chapter | null> {

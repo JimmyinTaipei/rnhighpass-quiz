@@ -2,33 +2,76 @@
 
 import { ProgressBar } from "@/components/ui/primitives";
 import { useAnswerProgress } from "@/lib/quiz-index";
+import { cn } from "@/lib/utils";
 
 /**
  * 科目卡與科目總覽的進度條：已做的主章題／主章題(規格 A：進度只算主章)。
  * 沒登入或還沒讀到作答紀錄時不畫，版面不留空位以外的東西。
+ * showStats=true（A-4 科目頁章節列）：顯示「已做 N／M 題」與「正確率 XX%」。
  */
 export function ProgressMeter({
   subjectId,
   chapterId,
   total,
   label,
+  showStats = false,
   className,
 }: {
   subjectId?: string;
   chapterId?: number;
   total: number;
   label: string;
+  showStats?: boolean;
   className?: string;
 }) {
   const progress = useAnswerProgress();
   if (!progress || total === 0) return null;
   const done = Math.min(
     total,
-    chapterId != null ? (progress.byChapter.get(chapterId) ?? 0) : (progress.bySubject.get(subjectId ?? "") ?? 0),
+    chapterId != null
+      ? (progress.byChapter.get(chapterId) ?? 0)
+      : (progress.bySubject.get(subjectId ?? "") ?? 0),
+  );
+  const correct = Math.min(
+    done,
+    chapterId != null
+      ? (progress.correctByChapter.get(chapterId) ?? 0)
+      : (progress.correctBySubject.get(subjectId ?? "") ?? 0),
   );
   const pct = Math.round((done / total) * 100);
+  const accuracy = done > 0 ? Math.round((correct / done) * 100) : null;
+
+  if (showStats) {
+    return (
+      <span className={cn("flex flex-col gap-1.5", className)}>
+        <ProgressBar
+          value={done}
+          max={total}
+          label={`${label} 已做 ${done}／${total} 題（${pct}%）`}
+          tone="subject"
+        />
+        <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-meta tabular-nums">
+          <span className="text-ink-muted">
+            已做 {done.toLocaleString("zh-TW")}／{total.toLocaleString("zh-TW")} 題
+          </span>
+          <span
+            className={cn(
+              accuracy === null
+                ? "text-ink-muted"
+                : accuracy < 60
+                  ? "font-semibold text-incorrect-ink"
+                  : "font-medium text-ink-strong",
+            )}
+          >
+            {accuracy !== null ? `正確率 ${accuracy}%` : "尚未作答"}
+          </span>
+        </span>
+      </span>
+    );
+  }
+
   return (
-    <span className={`flex items-center gap-2 ${className ?? ""}`}>
+    <span className={cn("flex items-center gap-2", className)}>
       <ProgressBar value={done} max={total} label={`${label} 已做 ${pct}%`} tone="subject" className="flex-1" />
       <span className="shrink-0 text-meta tabular-nums text-ink-muted" title={`已做 ${done}／主章 ${total} 題`}>
         已做 {pct}%

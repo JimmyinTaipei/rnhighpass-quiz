@@ -13,6 +13,7 @@ import type {
 } from "../types";
 import type {
   ChapterRef,
+  ChapterTrend,
   ContentSource,
   DiseaseTagSummary,
   ExamPaper,
@@ -118,6 +119,7 @@ interface MetaIndex {
   topicById: Map<number, Topic>;
   topicByChapterAndNaturalKey: Map<string, number>;
   questionCounts: Map<number, number>;
+  chapterTrends: Map<number, ChapterTrend>;
 }
 
 interface TablesIndex {
@@ -168,6 +170,23 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     }
 
     const questionCounts = new Map<number, number>(raw.chapter_question_counts);
+    const chapterTrends = new Map<number, ChapterTrend>();
+    if (raw.chapter_trends) {
+      const { years, recent_years, prev_years, chapters } = raw.chapter_trends;
+      for (const [cidStr, entry] of Object.entries(chapters)) {
+        const chapterId = Number(cidStr);
+        if (!Number.isInteger(chapterId)) continue;
+        chapterTrends.set(chapterId, {
+          chapterId,
+          total: entry.total,
+          recent5: entry.recent5,
+          prev5: entry.prev5,
+          recentYears: recent_years,
+          prevYears: prev_years,
+          yearly: years.map((year, i) => ({ year, count: entry.by_year[i] ?? 0 })),
+        });
+      }
+    }
 
     return {
       raw,
@@ -178,6 +197,7 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
       topicById,
       topicByChapterAndNaturalKey,
       questionCounts,
+      chapterTrends,
     };
   });
 
@@ -347,6 +367,22 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
   async getAllChapterQuestionCounts(): Promise<Map<number, number>> {
     const { questionCounts } = await loadMeta();
     return new Map(questionCounts);
+  },
+
+  async getChapterTrend(chapterId: number): Promise<ChapterTrend | null> {
+    const { chapterTrends } = await loadMeta();
+    return chapterTrends.get(chapterId) ?? null;
+  },
+
+  async getChapterTrendsByIds(chapterIds: number[]): Promise<Map<number, ChapterTrend>> {
+    const out = new Map<number, ChapterTrend>();
+    if (chapterIds.length === 0) return out;
+    const { chapterTrends } = await loadMeta();
+    for (const cid of chapterIds) {
+      const t = chapterTrends.get(cid);
+      if (t) out.set(cid, t);
+    }
+    return out;
   },
 
   async getChapter(chapterId: number): Promise<Chapter | null> {
