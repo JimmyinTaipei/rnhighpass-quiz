@@ -259,8 +259,9 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 |---|---|
 | A-1、B-1、C-1 | ✅ 部署 c77bbdf5 |
 | B-2、H-1、H-1b、H-2、H-3（含修正） | ✅ 合併 main，12-06 部署（版本見 launch-plan 第一節） |
-| C-2 深色模式（含修正） | ✅ 12-06 審過、合併 main 748b2f3；**未部署**（硬碟 9.7 GB，等下次一起部署） |
-| S-1 外部檢測修補 | ⬜ 下一包（Neon high），在 A-2 之前 |
+| C-2 深色模式（含修正） | ✅ 12-06 審過、合併 main 748b2f3，部署 20c54723 |
+| S-1 外部檢測修補 | ✅ 12-06 審過、合併 main 414ec59，部署 20c54723 |
+| 待下次資料庫維護 | `sync_runs` 開 RLS＋revoke anon／authenticated；`admins` revoke anon（S-1 回報第六節） |
 | A-2、B-3、H-4、H-5、A-3、A-4 | ⬜ 依第一節單線順序 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
