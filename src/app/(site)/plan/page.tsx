@@ -34,23 +34,42 @@ function addDaysIso(baseIso: string, deltaDays: number): string {
 async function buildDevDemoPlans(
   todayIso: string,
   chapters: Chapter[],
-  includeSchools: boolean,
+  mode: "active" | "mixed" | "archived",
 ): Promise<{
-  national: NationalPlan;
+  national: NationalPlan | null;
+  archivedNational: NationalPlan[];
   activeSchool: SchoolPlan[];
   archivedSchool: SchoolPlan[];
   answerEntries: CompactAnswerEntry[];
 }> {
-  const national: NationalPlan = {
-    id: "demo-national-plan",
-    kind: "national",
-    title: DEFAULT_NATIONAL_PLAN_TITLE,
-    examDate: getNextNationalExam(todayIso)?.date ?? "2027-02-20",
-    scope: defaultNationalScope(),
-    status: "active",
-    createdAt: `${todayIso}T00:00:00Z`,
-    updatedAt: `${todayIso}T00:00:00Z`,
-  };
+  const national: NationalPlan | null =
+    mode === "archived"
+      ? null
+      : {
+          id: "demo-national-plan",
+          kind: "national",
+          title: DEFAULT_NATIONAL_PLAN_TITLE,
+          examDate: getNextNationalExam(todayIso)?.date ?? "2027-02-20",
+          scope: defaultNationalScope(),
+          status: "active",
+          createdAt: `${todayIso}T00:00:00Z`,
+          updatedAt: `${todayIso}T00:00:00Z`,
+        };
+  const archivedNational: NationalPlan[] =
+    mode === "active"
+      ? []
+      : [
+          {
+            id: "demo-national-archived-1",
+            kind: "national",
+            title: DEFAULT_NATIONAL_PLAN_TITLE,
+            examDate: addDaysIso(todayIso, -120),
+            scope: defaultNationalScope(),
+            status: "archived",
+            createdAt: `${todayIso}T00:00:00Z`,
+            updatedAt: `${todayIso}T00:00:00Z`,
+          },
+        ];
   const answerEntries: CompactAnswerEntry[] = [];
   // 115-3 BM：全部完成 50/50（42 題答對 → 84%）
   for (let i = 1; i <= 50; i++) {
@@ -81,8 +100,8 @@ async function buildDevDemoPlans(
     answerEntries.push([`110-2_BM_${String(i).padStart(3, "0")}`, i % 3 === 0 ? 0 : 1, 20410]);
   }
 
-  if (!includeSchools) {
-    return { national, activeSchool: [], archivedSchool: [], answerEntries };
+  if (mode === "active") {
+    return { national, archivedNational, activeSchool: [], archivedSchool: [], answerEntries };
   }
 
   const pickChapters = (sid: string, count: number) =>
@@ -169,7 +188,13 @@ async function buildDevDemoPlans(
     },
   ];
 
-  return { national, activeSchool, archivedSchool, answerEntries };
+  return {
+    national,
+    archivedNational,
+    activeSchool: mode === "archived" ? [] : activeSchool,
+    archivedSchool,
+    answerEntries,
+  };
 }
 
 /**
@@ -212,12 +237,13 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     );
   }
 
-  if (demoParam === "active" || demoParam === "mixed") {
-    const demo = await buildDevDemoPlans(todayIso, chapters, demoParam === "mixed");
+  if (demoParam === "active" || demoParam === "mixed" || demoParam === "archived") {
+    const demo = await buildDevDemoPlans(todayIso, chapters, demoParam);
     return (
       <PlanHubView
         initialTab={requestedTab ?? (demoParam === "mixed" ? "school" : "national")}
         nationalPlan={demo.national}
+        archivedNationalPlans={demo.archivedNational}
         activeSchoolPlans={demo.activeSchool}
         archivedSchoolPlans={demo.archivedSchool}
         subjects={subjects}
@@ -266,6 +292,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
 
   const hasAny =
     plansResult.national !== null ||
+    plansResult.archivedNational.length > 0 ||
     plansResult.activeSchool.length > 0 ||
     plansResult.archivedSchool.length > 0;
   if (!hasAny) {
@@ -273,7 +300,8 @@ export default async function PlanPage(props: PageProps<"/plan">) {
   }
 
   const initialTab: PlanKind =
-    requestedTab ?? (plansResult.national ? "national" : "school");
+    requestedTab ??
+    (plansResult.national || plansResult.archivedNational.length > 0 ? "national" : "school");
 
   return (
     <>
@@ -281,6 +309,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
       <PlanHubView
         initialTab={initialTab}
         nationalPlan={plansResult.national}
+        archivedNationalPlans={plansResult.archivedNational}
         activeSchoolPlans={plansResult.activeSchool}
         archivedSchoolPlans={plansResult.archivedSchool}
         subjects={subjects}

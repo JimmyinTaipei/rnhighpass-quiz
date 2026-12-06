@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Archive, Calendar, Pencil, Plus, Target } from "lucide-react";
+import { Archive, Calendar, Pencil, Plus, Target, Trash2 } from "lucide-react";
+import { ArchivedPlansSection } from "@/components/plan/ArchivedPlansSection";
 import { PlanDashboardView } from "@/components/plan/PlanDashboardView";
 import { SchoolPlanSection } from "@/components/plan/SchoolPlanSection";
 import { Tabs } from "@/components/ui/controls";
@@ -12,7 +12,7 @@ import { PageHeader } from "@/components/ui/page";
 import { Button, Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
 import { daysUntilExam } from "@/data/exam-calendar";
 import { scopeRangeLabel } from "@/lib/global-scope";
-import { clearGuestPlan } from "@/lib/guest-plan";
+import { archiveGuestPlan, deleteGuestNationalPlan } from "@/lib/guest-plan";
 import {
   countNationalPlanScope,
   type CompactAnswerEntry,
@@ -27,6 +27,7 @@ import type { Chapter, Subject } from "@/lib/types";
 interface PlanHubViewProps {
   initialTab: PlanKind;
   nationalPlan: NationalPlan | null;
+  archivedNationalPlans: NationalPlan[];
   activeSchoolPlans: SchoolPlan[];
   archivedSchoolPlans: SchoolPlan[];
   subjects: Subject[];
@@ -38,14 +39,16 @@ interface PlanHubViewProps {
 }
 
 /**
- * `/plan` 統一容器（A-1）：
+ * `/plan` 統一容器（A-1／A-6）：
  * - 以分頁（Tabs）並列「護理師國考」與「學校考試」，避免 1,700px 高的國考方格與多場學校考試上下互相擠壓
  * - 網址支援 ?tab=national|school 與 #school-plan-<id> 直達對應學校考試卡片
+ * - 下方「已結束」統一列出已封存的國考目標與已結束的學校考試（依考試日期新到舊）
  * - 登入與未登入（localStorage）共用同一套版面與操作
  */
 export function PlanHubView({
   initialTab,
   nationalPlan,
+  archivedNationalPlans,
   activeSchoolPlans,
   archivedSchoolPlans,
   subjects,
@@ -144,7 +147,6 @@ export function PlanHubView({
                 plan={nationalPlan}
                 index={index}
                 todayIso={todayIso}
-                hasAnySchool={hasAnySchool}
               />
             ) : (
               <PlanDashboardView
@@ -188,6 +190,28 @@ export function PlanHubView({
           />
         </section>
       )}
+      <ArchivedPlansSection
+        key={
+          (!nationalPlan && archivedNationalPlans.length > 0) ||
+          (activeSchoolPlans.length === 0 && archivedSchoolPlans.length > 0)
+            ? "archived-open"
+            : "archived-closed"
+        }
+        archivedNationalPlans={archivedNationalPlans}
+        archivedSchoolPlans={archivedSchoolPlans}
+        hasActiveNational={nationalPlan !== null}
+        subjects={subjects}
+        chapters={chapters}
+        answerEntries={answerEntries}
+        index={index}
+        todayIso={todayIso}
+        defaultOpen={
+          (!nationalPlan && archivedNationalPlans.length > 0) ||
+          (activeSchoolPlans.length === 0 && archivedSchoolPlans.length > 0)
+        }
+        isGuest={isGuest}
+        isDemo={isDemo}
+      />
     </main>
   );
 }
@@ -196,16 +220,14 @@ function GuestNationalTabContent({
   plan,
   index,
   todayIso,
-  hasAnySchool,
 }: {
   plan: NationalPlan;
   index: QuizIndex | null;
   todayIso: string;
-  hasAnySchool: boolean;
 }) {
-  const router = useRouter();
   const toast = useToast();
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const counts = useMemo(
     () => (index ? countNationalPlanScope(index, plan.scope) : null),
@@ -255,6 +277,14 @@ function GuestNationalTabContent({
           >
             封存目標
           </Button>
+          <Button
+            variant="danger"
+            size="lg"
+            icon={Trash2}
+            onClick={() => setDeleteOpen(true)}
+          >
+            刪除目標
+          </Button>
         </div>
       </div>
 
@@ -282,10 +312,9 @@ function GuestNationalTabContent({
             <Button
               variant="primary"
               onClick={() => {
-                clearGuestPlan();
+                archiveGuestPlan();
                 setArchiveOpen(false);
                 toast("已封存這次國考目標");
-                if (!hasAnySchool) router.push("/");
               }}
             >
               確定封存
@@ -294,7 +323,34 @@ function GuestNationalTabContent({
         }
       >
         <p className="text-ui text-ink">
-          會移除暫存在這台裝置的國考目標，隨時可以重新建立。
+          封存後會移到下方「已結束」，之後可以重新啟用或刪除。
+        </p>
+      </Dialog>
+
+      <Dialog
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        title="刪除國考目標"
+        actions={
+          <>
+            <Button variant="plain" onClick={() => setDeleteOpen(false)}>
+              取消
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => {
+                deleteGuestNationalPlan(plan.id);
+                setDeleteOpen(false);
+                toast("已刪除國考目標");
+              }}
+            >
+              確定刪除
+            </Button>
+          </>
+        }
+      >
+        <p className="text-ui text-ink">
+          刪除後無法復原，作答紀錄、錯題與收藏都會保留。
         </p>
       </Dialog>
     </div>

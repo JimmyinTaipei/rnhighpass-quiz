@@ -6,7 +6,11 @@ import { PlanHubView } from "@/components/plan/PlanHubView";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
-import { useGuestPlan, useGuestSchoolPlans } from "@/lib/guest-plan";
+import {
+  useGuestArchivedNationalPlans,
+  useGuestPlan,
+  useGuestSchoolPlans,
+} from "@/lib/guest-plan";
 import { partitionSchoolPlans, type PlanKind } from "@/lib/plans";
 import type { Chapter, Subject } from "@/lib/types";
 import { useIsClient } from "@/lib/use-is-client";
@@ -32,6 +36,7 @@ export function GuestPlanPageView({
 }: GuestPlanPageViewProps) {
   const isClient = useIsClient();
   const guestNational = useGuestPlan();
+  const guestArchivedNational = useGuestArchivedNationalPlans();
   const guestSchools = useGuestSchoolPlans();
 
   const { active: activeSchool, archived: archivedSchool } = useMemo(
@@ -40,7 +45,10 @@ export function GuestPlanPageView({
   );
 
   const hasAny =
-    guestNational !== null || activeSchool.length > 0 || archivedSchool.length > 0;
+    guestNational !== null ||
+    guestArchivedNational.length > 0 ||
+    activeSchool.length > 0 ||
+    archivedSchool.length > 0;
 
   if (!isClient || !hasAny) {
     return (
@@ -70,13 +78,15 @@ export function GuestPlanPageView({
   }
 
   const initialTab: PlanKind =
-    requestedTab ?? (guestNational ? "national" : "school");
+    requestedTab ??
+    (guestNational || guestArchivedNational.length > 0 ? "national" : "school");
 
   return (
     <PlanHubView
       key={`guest-${initialTab}`}
       initialTab={initialTab}
       nationalPlan={guestNational}
+      archivedNationalPlans={guestArchivedNational}
       activeSchoolPlans={activeSchool}
       archivedSchoolPlans={archivedSchool}
       subjects={subjects}
