@@ -35,6 +35,9 @@
 | 考科色五階 | `subj-light` `subj-mid` `subj-accent` `subj-deep` `subj-ink` | 依最近的 `[data-group]`（BM／FA／MS／OP／PC），沒有時是品牌藍。**淺色底上的字用 `subj-ink`**：`subj-deep` 在 BM／FA／MS 的 `subj-light` 上只有 4.2–4.5:1 |
 | 答對／答錯／警示 | `correct`、`correct-bg`、`correct-ink`；`incorrect`、`incorrect-bg`、`incorrect-strong`、`incorrect-ink`；`warning`、`warning-bg`、`warning-ink` | 只代表這三種意思；一定搭配圖示或文字。色塊色（`correct`、`incorrect`、`warning`）不單獨當文字 |
 | 收藏星號 | `text-favorite` | |
+| 圖片與燈箱 | `bg-figure` `text-figure-ink` `bg-figure-line` `ring-figure-ring`；`bg-lightbox` `text-lightbox-ink` | 白底醫學圖（心電圖、解剖圖、掃描附圖）在深色模式下維持淺色底圓角框，不反轉圖片；燈箱一律深底白字 |
+
+深色模式（C-2，2026-12-06）：主站 `[data-ui="apple"]` 透過 `[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)` 搭配 `:root:not([data-theme="light"])` 提供同一份深色 token（`(print)` 列印頁與 `(exam)` 模擬考場維持淺色）。深色模式下 `--color-on-accent`（`text-on-deep`）改為深墨色 `#0B111C`，與提亮後的品牌藍／五考科 `deep` 皆達 WCAG AA 以上對比。元件一律只寫 token，禁止 `bg-white`、`text-black`（由 `check-ui.mjs` 護欄攔截）。
 
 舊名（`text-strong`、`text-muted`、`bg-light`、`text-deep`、`bg-surface-hover`、`border-card-border`、`text-correct-text`、`text-on-mid`、`text-on-accent`…）還能用，B2 逐頁套用時換成新名，全部換完再刪
 
@@ -152,8 +155,9 @@ export default async function MistakesPage() {
 本機 `pnpm dev` 後開 `http://localhost:3000/dev/ui`（正式環境回 404）
 
 - 「全部」：色彩（即時算出的對比數字與合格標記）、字級、形狀、每個元件的每種狀態
+- 「淺／深並排」：左右兩個 iframe 分別鎖定淺色與深色，各自即時量測對比
 - 「390px 並排」：同一頁放進 390px 與寬版兩個 iframe，媒體查詢照各自寬度生效
-- `?frame=1`：不含標題與目錄，給 iframe 用
+- `?frame=1`：不含標題與目錄，給 iframe 用；`?theme=light|dark` 強制預覽框的外觀模式
 - `?style=outlined|soft|toolbar|searchable`：舊的下拉選單對照（第八節）
 
 新增元件時在 `src/components/dev/UiGallery.tsx` 加一個區塊，所有狀態都要擺出來

@@ -5,5 +5,5 @@ import { isMockOnly } from "@/lib/site-mode";
 // 不需要任何套件或伺服器運算，未來也不會有費用。
 export default function PrintLayout({ children }: { children: React.ReactNode }) {
   if (isMockOnly()) notFound();
-  return <div className="print-root flex-1 bg-white">{children}</div>;
+  return <div className="print-root flex-1 bg-card">{children}</div>;
 }

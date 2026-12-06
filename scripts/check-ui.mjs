@@ -28,6 +28,7 @@ const RULES = [
   { id: "defaultRadius", label: "預設或任意圓角(rounded、rounded-md、rounded-[…]…)", re: /(?<![\w-])rounded(?:-(?:[tblr]|[tb][lr]|[se]|s[se]|e[se]))?(?:(?:-(?:xs|sm|md|lg|xl|2xl|3xl|4xl))?(?![\w-])|-\[[^\]]+\])/g },
   { id: "shadow", label: "shadow-*(不含 shadow-pop、shadow-none)", re: /(?<![\w-])shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:(?![\w-])|-\[[^\]]+\])/g },
   { id: "palette", label: "Tailwind 預設色盤(含 white、black)", re: new RegExp(`(?<![\\w-])(?:${PREFIX})-(?:(?:${PALETTE})-\\d{2,3}|white|black)(?![\\w-])`, "g") },
+  { id: "hardcodedBW", label: "寫死白底／黑字(bg-white、text-black)", re: /(?<![\w-])(?:bg-white|text-black)(?![\w-])/g },
   { id: "pill", label: "引用 src/lib/ui.ts 的按鈕字串", re: /(?<![\w-])(?:pillGray|pillTint|pillSubjectSoft|pillSubject|buttonLarge)(?![\w-])/g, skipImports: true },
   { id: "clickDiv", label: "<div onClick>、<span onClick>", re: /<(?:div|span)\b[^>]*?\sonClick=/g },
 ];

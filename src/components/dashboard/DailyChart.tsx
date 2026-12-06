@@ -10,11 +10,12 @@ interface Day {
 }
 
 // 答對用品牌藍而不是綠：綠/紅對紅綠色盲幾乎無法分辨(驗證 ΔE 2.1)，藍/紅是 19.5
-const CORRECT = "var(--color-blue-accent)";
+// 直接寫底層 CSS 變數（非 @theme inline 別名），深色模式覆寫 [data-ui="apple"] 時才會即時更新
+const CORRECT = "var(--color-accent)";
 const WRONG = "var(--color-incorrect)";
-const GRID_LINE = "var(--color-line)";
-const AXIS_TEXT = "var(--color-ink-muted)";
-const HOVER_BG = "var(--color-hover)";
+const GRID_LINE = "var(--color-card-border)";
+const AXIS_TEXT = "var(--color-muted)";
+const HOVER_BG = "var(--color-surface-hover)";
 
 const W = 560;
 const H = 160;

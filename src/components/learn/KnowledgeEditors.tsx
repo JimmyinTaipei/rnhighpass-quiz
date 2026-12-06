@@ -8,7 +8,7 @@ import { getMetaSource, getSectionSource, saveKnowledgeEdit } from "@/lib/knowle
 // 所以編輯的是 Markdown 原文(含粗體、連結語法)，不是畫面上的純文字。
 
 const BTN = "inline-flex items-center gap-1 rounded-btn border px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50";
-const BTN_SAVE = `${BTN} border-accent bg-accent text-white hover:bg-deep`;
+const BTN_SAVE = `${BTN} border-blue-deep bg-blue-deep text-on-deep hover:opacity-90`;
 const BTN_CANCEL = `${BTN} border-card-border bg-card text-ink hover:bg-surface-hover`;
 const BTN_DEV = `${BTN} border-warning/50 bg-warning/10 text-warning hover:bg-warning/20`;
 const INPUT = "w-full rounded-btn border border-card-border bg-card px-2 py-1 text-base font-normal text-strong focus:border-accent focus:outline-none";
@@ -40,7 +40,7 @@ function useEditor<T>(load: () => Promise<{ ok: true; value: T } | { ok: false; 
 }
 
 function Note({ text }: { text: string | null }) {
-  return text ? <span className="text-xs text-wrong">{text}</span> : null;
+  return text ? <span className="text-xs text-incorrect-ink">{text}</span> : null;
 }
 
 /** 段落標題旁的鉛筆；開啟後在標題下方顯示輸入框(放在 <h*> 外面，form 不能放進標題元素) */

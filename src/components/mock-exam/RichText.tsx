@@ -31,7 +31,7 @@ export function RichText({ text }: { text: string }) {
         key={start}
         src={examImageSrc(m[3])}
         alt={m[1] || "題目附圖"}
-        className="mx-1 inline-block max-w-full align-middle"
+        className="exam-inline-img mx-1 inline-block max-w-full align-middle"
         style={widthCm ? { width: `${widthCm * PX_PER_CM}px` } : undefined}
       />,
     );

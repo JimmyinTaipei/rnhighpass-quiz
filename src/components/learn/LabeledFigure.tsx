@@ -80,16 +80,16 @@ function ModeSwitch({ mode, onChange, dark = false }: { mode: Mode; onChange: (m
     <div
       role="radiogroup"
       aria-label="標籤顯示方式"
-      className={`inline-flex shrink-0 overflow-hidden rounded-btn border text-xs ${dark ? "border-white/30" : "border-card-border"}`}
+      className={`inline-flex shrink-0 overflow-hidden rounded-btn border text-xs ${dark ? "border-lightbox-ink/30" : "border-card-border"}`}
     >
       {MODES.map((m) => {
         const active = m.id === mode;
         const cls = dark
           ? active
-            ? "bg-white/90 text-black"
-            : "text-white/90 hover:bg-white/15"
+            ? "bg-lightbox-ink/90 text-lightbox"
+            : "text-lightbox-ink/90 hover:bg-lightbox-ink/15"
           : active
-            ? "bg-accent text-white"
+            ? "bg-blue-deep text-on-deep"
             : "text-ink hover:bg-surface-hover";
         return (
           <button key={m.id} type="button" role="radio" aria-checked={active} onClick={() => onChange(m.id)} className={`px-2.5 py-1.5 ${cls}`}>
@@ -127,7 +127,7 @@ function LabelLayer({
               y1={l.y}
               x2={l.tx}
               y2={l.ty}
-              stroke="#334155"
+              stroke="var(--color-figure-line)"
               strokeWidth={1.2}
               vectorEffect="non-scaling-stroke"
             />
@@ -145,7 +145,7 @@ function LabelLayer({
             {hasLeader && (
               <span
                 aria-hidden="true"
-                className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-700 ring-1 ring-white"
+                className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-figure-line ring-1 ring-figure"
                 style={{ left: `${l.x}%`, top: `${l.y}%` }}
               />
             )}
@@ -160,7 +160,7 @@ function LabelLayer({
                     e.stopPropagation();
                     onToggle(l.id);
                   }}
-                  className="pointer-events-auto flex items-center gap-1 rounded-full bg-white/90 px-1.5 py-0.5 leading-none font-semibold whitespace-nowrap text-slate-800 shadow ring-1 ring-slate-400 hover:bg-white"
+                  className="pointer-events-auto flex items-center gap-1 rounded-full bg-figure/90 px-1.5 py-0.5 leading-none font-semibold whitespace-nowrap text-figure-ink shadow ring-1 ring-figure-ring hover:bg-figure"
                   aria-label={shown ? `${i + 1}:${l.zh}` : `顯示第 ${i + 1} 個標籤`}
                 >
                   <span className="tabular-nums">{i + 1}</span>
@@ -171,8 +171,8 @@ function LabelLayer({
                   <span
                     aria-hidden="true"
                     // 有指線的標籤加白底，指線的終點藏在字底下，不會穿過文字；只有往右延伸的標籤可以在圖邊換行
-                    className={`block leading-tight font-semibold text-slate-900 ${hasLeader ? "rounded-sm bg-white/90 px-1" : ""} ${l.align === "start" ? "" : "whitespace-nowrap"}`}
-                    style={{ textShadow: "0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff, 0 0 1px #fff" }}
+                    className={`block leading-tight font-semibold text-figure-ink ${hasLeader ? "rounded-sm bg-figure/90 px-1" : ""} ${l.align === "start" ? "" : "whitespace-nowrap"}`}
+                    style={{ textShadow: "0 0 3px var(--color-figure), 0 0 3px var(--color-figure), 0 0 2px var(--color-figure), 0 0 1px var(--color-figure)" }}
                   >
                     {text}
                   </span>

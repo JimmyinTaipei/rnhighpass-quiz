@@ -99,6 +99,15 @@
   --color-warning-ink: #6B4406;
   --color-favorite: #EF9F27;      /* 收藏星號，只當圖示色 */
 
+  /* 圖片與全螢幕燈箱 token：白底醫學圖（心電圖、解剖圖、考卷掃描圖）在深色模式下維持淺色底框，不反轉圖片本身；
+     全螢幕檢視燈箱（ZoomableFigureImage）在淺色／深色下皆為深底白字 */
+  --color-figure: #FFFFFF;
+  --color-figure-ink: #0F172A;
+  --color-figure-line: #334155;
+  --color-figure-ring: #94A3B8;
+  --color-lightbox: #000000;
+  --color-lightbox-ink: #FFFFFF;
+
   /* 字級：text-ink(顏色)與 text-body(字級)分開命名，舊的 text-body 色已改名 text-ink */
   --text-caption: 0.6875rem; --text-caption--line-height: 1.3; /* 11 只給手機底部頁籤文字(iOS tab bar) */
   --text-meta: 0.8125rem;   --text-meta--line-height: 1.4;   /* 13 來源、標籤、輔助說明 */
@@ -222,7 +231,21 @@ body {
 .home-backdrop {
   position: absolute; inset: 0; z-index: -10;
   overflow: hidden; pointer-events: none;
-  background: linear-gradient(180deg, #D7E1F2 0%, #EEF3FB 55%, #F7F9FD 100%);
+  --hb-sky-top: #D7E1F2;
+  --hb-sky-mid: #EEF3FB;
+  --hb-sky-bottom: #F7F9FD;
+  --hb-gold: #E3B04B;
+  --hb-mid: #B6CCF0;
+  --hb-paper: #F4F7FC;
+  --hb-scale-fill: #DCE6F6;
+  --hb-cloud-fill: #FFFFFF;
+  --hb-sun: #FCEFC7;
+  --hb-mtn-far: #CCD9EE;
+  --hb-mtn-main: #AFC4E6;
+  --hb-mtn-snow: #FFFFFF;
+  --hb-cover-border: #FFFFFF;
+  --hb-cover-shadow: rgba(31, 68, 116, .22);
+  background: linear-gradient(180deg, var(--hb-sky-top) 0%, var(--hb-sky-mid) 55%, var(--hb-sky-bottom) 100%);
   animation: hb-fade 900ms ease-out;
   --hb-wave-h: 140px;
 }
@@ -253,8 +276,8 @@ body {
 }
 .hb-cover img {
   display: block; width: 100%; height: auto;
-  border-radius: 8px; border: 3px solid #fff;
-  box-shadow: 0 10px 24px rgba(31, 68, 116, .22);
+  border-radius: 8px; border: 3px solid var(--hb-cover-border);
+  box-shadow: 0 10px 24px var(--hb-cover-shadow);
 }
 /* 平板：左右各一本，縮小貼邊 */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -298,10 +321,12 @@ body {
   .home-backdrop, .home-backdrop * { animation: none !important; }
 }
 
-/* 列印(匯出 PDF)：白底、保留表格底色 */
+/* 列印(匯出 PDF)：白底、保留表格底色，一律維持淺色 */
 @media print {
-  body {
+  html, body {
+    color-scheme: light;
     background: #fff;
+    color: #171717;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -310,8 +335,13 @@ body {
 /* ===== 知識庫(/learn) =====
    內文排版。沒有引入 @tailwindcss/typography:只需要少數元素,
    而且表格/清單要跟站內既有 token 一致。 */
+:root {
+  --kb-prose-color: #48484A;
+  --kb-prose-strong: #1C1C1E;
+  --kb-table-shadow: rgba(0, 0, 0, 0.14);
+}
 /* 內文深灰、粗體黑色加粗：靠深淺＋粗細區分重點，藍色只留給連結(UI 體檢第 2 輪 N2 方案 B) */
-.kb-prose { color: #48484A; font-size: var(--text-body); line-height: 1.85; overflow-wrap: break-word; } /* 長英文字、網址必要時斷行 */
+.kb-prose { color: var(--kb-prose-color); font-size: var(--text-body); line-height: 1.85; overflow-wrap: break-word; } /* 長英文字、網址必要時斷行 */
 .kb-prose > * + *, .kb-callout-body > * + * { margin-top: 0.75rem; }
 .kb-prose p, .kb-callout-body p { margin-top: 0.6rem; }
 .kb-prose ul, .kb-callout-body ul { list-style: disc; padding-left: 1.4rem; margin-top: 0.5rem; }
@@ -326,8 +356,11 @@ body {
 /* 重點摘要裡的國考常考點:沒有標題,條列緊接在重點後面,看起來是同一個清單 */
 .kb-merged-points { margin-top: 0.25rem; }
 .kb-merged-points > ul:first-child, .kb-merged-points > ol:first-child { margin-top: 0; }
-.kb-prose strong { color: #1C1C1E; font-weight: 700; }
+.kb-prose strong { color: var(--kb-prose-strong); font-weight: 700; }
 .kb-prose code { font-size: 0.9em; background: var(--color-page); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.kb-prose pre { background: var(--color-page); border: 1px solid var(--color-card-border); border-radius: var(--radius-btn); padding: 0.75rem 1rem; overflow-x: auto; font-size: 0.9em; }
+.kb-prose pre code { background: transparent; padding: 0; }
+.kb-prose blockquote { border-left: 3px solid var(--color-line-strong); padding-left: 0.9rem; color: var(--color-ink); }
 .kb-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.925rem; line-height: 1.6; }
 .kb-table-wrap th { background: var(--color-sidebar); color: var(--color-deep); font-weight: 600; text-align: left; white-space: nowrap; }
 .kb-table-wrap th, .kb-table-wrap td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-card-border); vertical-align: top; }
@@ -344,8 +377,8 @@ body {
   background:
     linear-gradient(to right, var(--color-card) 30%, transparent) left / 2rem 100% no-repeat local,
     linear-gradient(to left, var(--color-card) 30%, transparent) right / 2rem 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.14), transparent) left / 0.75rem 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.14), transparent) right / 0.75rem 100% no-repeat scroll;
+    radial-gradient(farthest-side at 0 50%, var(--kb-table-shadow), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--kb-table-shadow), transparent) right / 0.75rem 100% no-repeat scroll;
   background-color: var(--color-card);
 }
 
@@ -408,7 +441,7 @@ body {
   position: fixed; inset: 0; margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: 100dvh;
   padding: 0; border: 0; background: var(--color-card); color: var(--color-strong);
 }
-.kb-table-reader::backdrop { background: rgb(0 0 0 / 40%); }
+.kb-table-reader::backdrop { background: var(--scrim); }
 .kb-table-reader-layout { display: flex; flex-direction: column; height: 100%; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .kb-table-reader-header {
   display: flex; flex-shrink: 0; align-items: center; gap: 0.5rem;
@@ -535,7 +568,7 @@ nav[aria-label="麵包屑"] a {
 
   /* 「內嵌表面」：卡片裡的卡片要跟外層反差。預設外層是灰色頁面，
      所以內嵌卡是白底、卡裡的列(選項、詳解段落)是半透明灰。 */
-  --surface-inset: #FFFFFF;
+  --surface-inset: var(--color-card);
   --surface-row: var(--color-fill);
 
   /* 系統字型：Apple 裝置是 SF + 蘋方，與 iOS app 一致，也不必下載字型 */
@@ -549,7 +582,7 @@ nav[aria-label="麵包屑"] a {
 /* 白色容器(Panel、知識頁、知識面板)裡面反過來：內嵌卡灰底、列白底 */
 [data-ui="apple"] .on-white {
   --surface-inset: var(--color-page);
-  --surface-row: #FFFFFF;
+  --surface-row: var(--color-card);
 }
 
 /* 白底卡片(題目、段落考題)：不論外層是白是灰都用白底，靠細框線和內文分開；
@@ -667,11 +700,11 @@ nav[aria-label="麵包屑"] a {
 [data-ui="apple"] .segmented > [aria-pressed="true"],
 [data-ui="apple"] .segmented > [aria-checked="true"] {
   background: var(--color-card);
-  color: var(--color-blue-deep);
+  color: var(--color-deep);
   font-weight: 600;
-  box-shadow: 0 0 0 1px var(--color-line);
+  box-shadow: 0 0 0 1px var(--color-card-border);
 }
-[data-ui="apple"] .segmented > :disabled { color: var(--color-ink-muted); cursor: default; }
+[data-ui="apple"] .segmented > :disabled { color: var(--color-muted); cursor: default; }
 /* 有滑動白底時，選中那格本身透明，白底由 .seg-thumb 畫 */
 [data-ui="apple"] .segmented[data-thumb] > [aria-checked="true"] {
   background: transparent;
@@ -684,7 +717,7 @@ nav[aria-label="麵包屑"] a {
   left: 0;
   border-radius: 6px;
   background: var(--color-card);
-  box-shadow: 0 0 0 1px var(--color-line);
+  box-shadow: 0 0 0 1px var(--color-card-border);
   pointer-events: none;
 }
 [data-ui="apple"] .seg-thumb[data-animate] {
@@ -753,4 +786,258 @@ nav[aria-label="麵包屑"] a {
 @media (prefers-reduced-motion: reduce) {
   .ui-dialog, .ui-sheet, .ui-pop { animation: ui-fade-in var(--dur-fast) var(--ease-out) !important; }
   .ui-dialog[data-closing], .ui-sheet[data-closing] { animation: ui-fade-out var(--dur-fast) var(--ease-out) forwards !important; }
+}
+
+/* ===== 深色模式（C-2，只在主站 [data-ui="apple"] 生效；(print) 列印頁與 (exam) 模擬考場維持淺色） =====
+   兩組選擇器使用完全相同的色票值：
+   1. html[data-theme="dark"]（使用者於 /settings 手動切深色）
+   2. @media (prefers-color-scheme: dark) 搭配 :root:not([data-theme="light"])（跟隨系統）
+
+   對比設計（全部符合 WCAG 2.2 AA：正文 ≥ 4.5:1、大字與圖示／框線 ≥ 3:1）：
+   - 表面階梯：page #101217 → sidebar #14171E → card #181C24
+   - 品牌藍與五考科深色階（deep）提亮至亮度 ~0.38–0.50，確保在深色卡與淺底（light）上皆 ≥ 6.6:1；
+     --color-on-accent（text-on-deep）同步反轉為深墨色 #0B111C，讓主要按鈕與徽章對比達 8.6–10.2:1。
+   - 心電圖與醫學白底圖不反轉圖片，只在圖外補一層柔和淺色圓角框（--color-figure: #F4F6FA）。 */
+
+html[data-theme="dark"]:has([data-ui="apple"]) {
+  color-scheme: dark;
+  --color-page: #101217;
+  --foreground: #F0F3F8;
+  background: #101217;
+}
+
+[data-theme="dark"] [data-ui="apple"] {
+  color-scheme: dark;
+
+  --color-page: #101217;
+  --color-sidebar: #14171E;
+  --color-card: #181C24;
+  --color-card-border: rgba(235, 240, 250, 0.13);
+  --color-line-strong: #7C8598;
+  --color-surface-hover: rgba(235, 240, 255, 0.08);
+  --color-fill: rgba(235, 240, 255, 0.11);
+  --color-fill-strong: rgba(235, 240, 255, 0.19);
+
+  --color-strong: #F0F3F8;
+  --color-ink: #D3D8E2;
+  --color-muted: #9BA3B4;
+
+  --color-light: #1A2942;
+  --color-mid: #243A5E;
+  --color-accent: #386EB5;
+  --color-deep: #7DB2F7;
+  --color-on-mid: #EEF5FF;
+  --color-on-accent: #0B111C;
+
+  --subj-light: #1A2942;
+  --subj-mid: #243A5E;
+  --subj-accent: #386EB5;
+  --subj-deep: #7DB2F7;
+  --subj-ink: #EEF5FF;
+
+  --color-correct: #6DB847;
+  --color-correct-bg: #172C1A;
+  --color-correct-text: #C6F0B3;
+  --color-incorrect: #EF6C6B;
+  --color-incorrect-bg: #31181C;
+  --color-incorrect-bg-strong: #4A2026;
+  --color-incorrect-text: #FFD6D8;
+  --color-warning: #E6A23C;
+  --color-warning-bg: #332512;
+  --color-warning-ink: #FDE0A8;
+  --color-favorite: #F2B63D;
+
+  --color-figure: #F4F6FA;
+  --kb-prose-color: #D3D8E2;
+  --kb-prose-strong: #F0F3F8;
+  --kb-table-shadow: rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px rgba(235, 240, 250, 0.12);
+  --scrim: rgb(0 0 0 / 0.65);
+}
+
+[data-theme="dark"] [data-ui="apple"] [data-group="BM"] {
+  --subj-light: #321A22; --subj-mid: #4A2330; --subj-accent: #B6425A; --subj-deep: #F598AA; --subj-ink: #FFE8ED;
+}
+[data-theme="dark"] [data-ui="apple"] [data-group="FA"] {
+  --subj-light: #312116; --subj-mid: #49301E; --subj-accent: #A8592A; --subj-deep: #F4AE82; --subj-ink: #FFEEE2;
+}
+[data-theme="dark"] [data-ui="apple"] [data-group="MS"] {
+  --subj-light: #152B21; --subj-mid: #1F3F30; --subj-accent: #317A51; --subj-deep: #82CFA0; --subj-ink: #E3FAEC;
+}
+[data-theme="dark"] [data-ui="apple"] [data-group="OP"] {
+  --subj-light: #1A2942; --subj-mid: #243A5E; --subj-accent: #386EB5; --subj-deep: #7DB2F7; --subj-ink: #EEF5FF;
+}
+[data-theme="dark"] [data-ui="apple"] [data-group="PC"] {
+  --subj-light: #2A1D35; --subj-mid: #3E2950; --subj-accent: #8A579C; --subj-deep: #D4A3E0; --subj-ink: #F7EAFC;
+}
+
+[data-theme="dark"] [data-ui="apple"] .home-backdrop {
+  --hb-sky-top: #0E1729;
+  --hb-sky-mid: #121825;
+  --hb-sky-bottom: #101217;
+  --hb-gold: #A98640;
+  --hb-mid: #263754;
+  --hb-paper: #131A29;
+  --hb-scale-fill: #182336;
+  --hb-cloud-fill: #1A2438;
+  --hb-sun: #3D3422;
+  --hb-mtn-far: #182338;
+  --hb-mtn-main: #20304B;
+  --hb-mtn-snow: #2E4264;
+  --hb-cover-border: rgba(235, 240, 250, 0.16);
+  --hb-cover-shadow: rgba(0, 0, 0, 0.55);
+}
+[data-theme="dark"] [data-ui="apple"] .hb-cover img {
+  filter: brightness(0.88);
+}
+
+/* 科目卡圖示方塊 hover：深色模式下由 subj-accent 漸層到 subj-deep，搭配深色 text-on-deep 保持高對比 */
+[data-theme="dark"] [data-ui="apple"] .subj-tile-hover {
+  background-image: linear-gradient(to bottom, var(--subj-accent), var(--subj-deep));
+}
+
+/* 心電圖與白底圖：不改圖，在圖外包一層淺色圓角框避免深底突兀 */
+[data-theme="dark"] [data-ui="apple"] .kb-figure-frame {
+  background: var(--color-figure);
+  padding: 0.5rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-card-border);
+}
+[data-theme="dark"] [data-ui="apple"] .exam-figure-img {
+  background: var(--color-figure);
+  padding: 0.375rem;
+  border-radius: var(--radius-card);
+}
+[data-theme="dark"] [data-ui="apple"] .exam-inline-img {
+  background: var(--color-figure);
+  padding: 0.2rem 0.35rem;
+  border-radius: var(--radius-btn);
+}
+
+@media (prefers-contrast: more) {
+  [data-theme="dark"] [data-ui="apple"] {
+    --color-card-border: rgba(235, 240, 250, 0.38);
+  }
+}
+
+/* 跟隨系統深色（未手動指定 data-theme="light" 時生效；與上面 [data-theme="dark"] 完全同一份值） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has([data-ui="apple"]) {
+    color-scheme: dark;
+    --color-page: #101217;
+    --foreground: #F0F3F8;
+    background: #101217;
+  }
+
+  :root:not([data-theme="light"]) [data-ui="apple"] {
+    color-scheme: dark;
+
+    --color-page: #101217;
+    --color-sidebar: #14171E;
+    --color-card: #181C24;
+    --color-card-border: rgba(235, 240, 250, 0.13);
+    --color-line-strong: #7C8598;
+    --color-surface-hover: rgba(235, 240, 255, 0.08);
+    --color-fill: rgba(235, 240, 255, 0.11);
+    --color-fill-strong: rgba(235, 240, 255, 0.19);
+
+    --color-strong: #F0F3F8;
+    --color-ink: #D3D8E2;
+    --color-muted: #9BA3B4;
+
+    --color-light: #1A2942;
+    --color-mid: #243A5E;
+    --color-accent: #386EB5;
+    --color-deep: #7DB2F7;
+    --color-on-mid: #EEF5FF;
+    --color-on-accent: #0B111C;
+
+    --subj-light: #1A2942;
+    --subj-mid: #243A5E;
+    --subj-accent: #386EB5;
+    --subj-deep: #7DB2F7;
+    --subj-ink: #EEF5FF;
+
+    --color-correct: #6DB847;
+    --color-correct-bg: #172C1A;
+    --color-correct-text: #C6F0B3;
+    --color-incorrect: #EF6C6B;
+    --color-incorrect-bg: #31181C;
+    --color-incorrect-bg-strong: #4A2026;
+    --color-incorrect-text: #FFD6D8;
+    --color-warning: #E6A23C;
+    --color-warning-bg: #332512;
+    --color-warning-ink: #FDE0A8;
+    --color-favorite: #F2B63D;
+
+    --color-figure: #F4F6FA;
+    --kb-prose-color: #D3D8E2;
+    --kb-prose-strong: #F0F3F8;
+    --kb-table-shadow: rgba(0, 0, 0, 0.45);
+    --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px rgba(235, 240, 250, 0.12);
+    --scrim: rgb(0 0 0 / 0.65);
+  }
+
+  :root:not([data-theme="light"]) [data-ui="apple"] [data-group="BM"] {
+    --subj-light: #321A22; --subj-mid: #4A2330; --subj-accent: #B6425A; --subj-deep: #F598AA; --subj-ink: #FFE8ED;
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] [data-group="FA"] {
+    --subj-light: #312116; --subj-mid: #49301E; --subj-accent: #A8592A; --subj-deep: #F4AE82; --subj-ink: #FFEEE2;
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] [data-group="MS"] {
+    --subj-light: #152B21; --subj-mid: #1F3F30; --subj-accent: #317A51; --subj-deep: #82CFA0; --subj-ink: #E3FAEC;
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] [data-group="OP"] {
+    --subj-light: #1A2942; --subj-mid: #243A5E; --subj-accent: #386EB5; --subj-deep: #7DB2F7; --subj-ink: #EEF5FF;
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] [data-group="PC"] {
+    --subj-light: #2A1D35; --subj-mid: #3E2950; --subj-accent: #8A579C; --subj-deep: #D4A3E0; --subj-ink: #F7EAFC;
+  }
+
+  :root:not([data-theme="light"]) [data-ui="apple"] .home-backdrop {
+    --hb-sky-top: #0E1729;
+    --hb-sky-mid: #121825;
+    --hb-sky-bottom: #101217;
+    --hb-gold: #A98640;
+    --hb-mid: #263754;
+    --hb-paper: #131A29;
+    --hb-scale-fill: #182336;
+    --hb-cloud-fill: #1A2438;
+    --hb-sun: #3D3422;
+    --hb-mtn-far: #182338;
+    --hb-mtn-main: #20304B;
+    --hb-mtn-snow: #2E4264;
+    --hb-cover-border: rgba(235, 240, 250, 0.16);
+    --hb-cover-shadow: rgba(0, 0, 0, 0.55);
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] .hb-cover img {
+    filter: brightness(0.88);
+  }
+
+  :root:not([data-theme="light"]) [data-ui="apple"] .subj-tile-hover {
+    background-image: linear-gradient(to bottom, var(--subj-accent), var(--subj-deep));
+  }
+
+  :root:not([data-theme="light"]) [data-ui="apple"] .kb-figure-frame {
+    background: var(--color-figure);
+    padding: 0.5rem;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-card-border);
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] .exam-figure-img {
+    background: var(--color-figure);
+    padding: 0.375rem;
+    border-radius: var(--radius-card);
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] .exam-inline-img {
+    background: var(--color-figure);
+    padding: 0.2rem 0.35rem;
+    border-radius: var(--radius-btn);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root:not([data-theme="light"]) [data-ui="apple"] {
+    --color-card-border: rgba(235, 240, 250, 0.38);
+  }
 }

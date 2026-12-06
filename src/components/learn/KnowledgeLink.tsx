@@ -83,7 +83,7 @@ export function KnowledgeLink({ href, target, preview, children }: KnowledgeLink
   };
   const open = useCallback(() => {
     if (anchorRef.current) {
-      setPreviewRoot(anchorRef.current.closest("dialog") ?? document.body);
+      setPreviewRoot(anchorRef.current.closest("dialog") ?? anchorRef.current.closest('[data-ui="apple"]') ?? document.body);
       setPos(place(anchorRef.current.getBoundingClientRect()));
     }
   }, []);
