@@ -228,6 +228,51 @@ pnpm dev -p 3200   # 線 A；線 B 用 3300、線 H 用 3400、線 C 用 3500；
    3. 模擬考：剩 5 秒時離開、等 10 秒再進，確認頁時間有在走、按繼續直接交卷
    4. `pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`、`node scripts/supabase-usage-audit.mjs --strict`（0 新增查詢）；寫 `report-S-2.md`
 
+### S-2 修正（12-06 審後）　Neon medium
+
+在 `s-2-answer-outbox` 分支（`../rnhighpass-quiz-c`，第一版 7233e7d）接著改，commit 訊息 `S-2 修正：…`。審核結論：快取、上限、送分判斷、模擬考計時、髒資料都通過；新加的 outbox 有三個邊界要補
+
+1. **共用電腦換帳號**：outbox 現在不分帳號，A 帳號送失敗暫存，B 帳號登入同一台會把 A 的作答補送進 B。改成 key 帶使用者 id（`answers:outbox:v1:<userId>`），只補送自己的；舊的無 id key 直接清掉（還沒上線，不用遷移）
+2. **送不進去的資料會一直重試**：`runFlushOutbox` 遇到 `!result.ok` 就停，下次載入再試；如果原因是永久性的（`too_many_rows`、`too_many_papers`、`invalid_quiz_mode`、資料庫 `bad_row`），那批永遠卡住、每次開頁都多一次請求。改法：每筆記 `tries`，補送失敗 +1，超過 5 次或 `at` 超過 30 天就丟掉；`not_logged_in` 與網路例外不算次數
+3. **舊答案蓋掉新答案**：同一題之後又成功送出時，outbox 裡那題舊的要拿掉（`submitAnswers` 成功後呼叫 `removeOutboxEntries(該批題號)`），避免之後補送把較新的狀態蓋回舊的
+4. 文案「答錯的題目已收進我的題本」先不改（A-5 會統一改名）
+5. 驗收：`scripts/test-answer-outbox.ts` 補這三種情況的測試；`pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`；寫 `report-S-2-fix.md`
+
+### H-9　Dev mode 改成側欄區塊　hydrogen medium
+
+使用者 12-06：不要頁面最上方的橫條（`src/components/admin/DevBanner.tsx`），改成側欄「我的」下面多一個區塊
+
+1. Dev mode 開啟時（`useViewer().devMode`），電腦版側欄在「我的」區塊下方多一組，標題「Dev mode」用警示色（`text-warning-ink` 或 `text-incorrect-ink`，選對比夠的那個，淺深色都要過 WCAG AA），底下兩列：**使用統計**（`/admin/analytics`）、**回報管理**（`/admin/reports`）；目前在那兩頁時照一般規則亮起來
+2. 關掉 dev mode 時整組不出現；開關照舊在 `/me` 的 `DevToggle`
+3. 拿掉 `DevBanner`（`(site)/layout.tsx` 不再掛）。橫條上的「編輯會直接寫入正式資料庫」提醒改放進側欄區塊標題的 `title`／說明一行（小字）
+4. 手機（沒有側欄）：頂部標題列右側放一個小的「DEV」警示色標記，點了到 `/me`；`/me` 的管理入口照舊
+5. 不改 `NAV_SECTIONS` 的公開分區（這組只給管理員，條件渲染在 `AppSidebar`）
+6. 驗收：dev mode 開／關各一張電腦版側欄截圖（淺、深）；手機寬 390 一張；`pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`
+
+### B-4　比較表收藏與「開啟獨立頁面」（規劃中，待使用者決定）　Neon high
+
+使用者 12-06 封測發現：(1) 比較表頁（`/tables/<tbl_…>`）的表格不能收藏；(2) 知識頁表格的「開啟獨立頁面」希望連到比較表頁，不要另一個獨立頁
+
+現況（Opus 查過）：
+
+| | PDF 比較表 | 知識頁表格 |
+|---|---|---|
+| ID | `tbl_…`（384 張） | `kb-…`（2,097 張） |
+| 詳細頁 | `/tables/<tbl_…>` | `/tables/knowledge/<kb-…>`（「開啟獨立頁面」連這裡） |
+| 收藏 | 沒有按鈕；資料庫 `user_table_favorites.table_id` 只收 `^kb-` | 有 |
+| 合併（C2） | 294 張已和知識頁表格合併成同一份內容（`merge-ledger.json` `merged`）；87 張不合併、3 張保留 | 294 張有對應 PDF 表，其餘 1,800 多張只在知識頁 |
+
+Opus 建議（等使用者決定）：
+
+1. **一張表只有一個「正式頁面」**：已合併的 294 對 → 正式頁是 `/tables/<tbl_…>`（比較表頁），知識頁的「開啟獨立頁面」改連這裡，`/tables/knowledge/<kb-…>` 轉址過去；只有知識頁有的表 → 維持 `/tables/knowledge/<kb-…>`，但版面改成和比較表頁一樣（同一個元件），學生看起來就是「比較表頁」
+2. **收藏用同一個 ID**：已合併的表一律存 `kb-…`（比較表頁的星號收藏它對應的 kb id），兩邊星號同步、不會重複；只有 PDF 有的 90 張 → 需要 migration 放寬 `table_id` 檢查（允許 `^tbl_`），**要使用者同意改資料庫**；不同意的話這 90 張先不給收藏
+3. 收藏本（A-5）的「表格」分頁兩種 ID 都要顯示得出標題與連結
+
+待決定：
+1. 上面第 1 點的「正式頁面」規則可以嗎？
+2. 90 張只有 PDF 的表要不要收藏（要 → 寫一個小 migration，正式資料庫要改一次）
+3. 順序：建議 A-5 之後（收藏本先拆好）
+
 ### H-1　分頁標題補完　hydrogen low
 
 `/k/[slug]` 知識卡、科目頁的 `<title>` 寫出具體名稱（例「心衰竭｜多保命護理測驗」「內外科護理學｜多保命護理測驗」），照其他頁現有的 `generateMetadata` 寫法。驗收：瀏覽器分頁標題截圖
@@ -312,7 +357,7 @@ Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標�
    2. 抽 10 題（各科 2 題）改前改後對照表
    3. 網站 `node --experimental-strip-types scripts/test-quiz-utils.ts` 仍全過；`/chapters/412?view=quiz` 電腦版截圖 1 張看詳解
    4. Word／PDF 這次不重出
-6. **開工前**：題庫 repo `git status --short` 必須是空的。12-06 Opus 看到有使用者未 commit 的改動（`106-1`、`107-1` basic_med、病理 Ch02、`analysis/題目修正紀錄.md`、`考畢題答-2/`），不是你的，**不要動也不要 commit**，停下來回報等使用者處理
+6. **開工前**：(1) 題庫 repo `git status --short` 必須是空的；(2) 再跑 `database/.venv/bin/python database/scripts/pull_web_edits.py`（預覽）→ `--write`，把網頁 dev mode 改過的題目寫回題庫（12-06 使用者封測改過 `115-3_BM_001` 刪一個句號），單獨 commit，之後才開始標點。12-06 Opus 看到有使用者未 commit 的改動（`106-1`、`107-1` basic_med、病理 Ch02、`analysis/題目修正紀錄.md`、`考畢題答-2/`），不是你的，**不要動也不要 commit**，停下來回報等使用者處理
 
 ### H-8　導覽改名與排序　hydrogen medium
 
@@ -372,7 +417,7 @@ Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標�
 | 待下次資料庫維護 | `sync_runs` 開 RLS＋revoke anon／authenticated；`admins` revoke anon（S-1 回報第六節） |
 | A-2 首次進站三選一 | ✅ 12-06 審過、合併 main 67780e0；未部署（等下一批） |
 | B-3 章節段落對照 | ✅ 12-06 審過、合併 main 6f60d1f；未部署（等下一批）；6 節待使用者確認見 `docs/specs/c1/unmapped.md` 第四節（不擋上線） |
-| S-2（進行中）→ H-8 → H-4、H-5 → H-6 → H-7 → A-5 → A-6 → A-3 → A-4 | ⬜ 單線順序（12-06 加入：S-2 外部檢測第 2 次、H-6 課本頁碼、H-7 題庫標點、H-8 導覽、A-5 題本拆分、A-6 國考目標封存與刪除；S-2 要在 H-4 前，兩包都改章節測驗結果頁）；E-1 網頁操作檢測等使用者說才跑 |
+| S-2 修正 → H-8 → H-9 → H-4、H-5 → H-6 → H-7 → A-5 → A-6 → B-4（待決定）→ A-3 → A-4 | ⬜ 單線順序（12-06 加入：S-2 外部檢測第 2 次、H-6 課本頁碼、H-7 題庫標點、H-8 導覽、A-5 題本拆分、A-6 國考目標封存與刪除、H-9 Dev mode 側欄、B-4 比較表收藏與正式頁；S-2 要在 H-4 前，兩包都改章節測驗結果頁）；E-1 網頁操作檢測等使用者說才跑 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
 
