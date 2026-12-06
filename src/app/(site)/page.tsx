@@ -10,6 +10,8 @@ import { Card, FOCUS, LinkButton, Notice } from "@/components/ui/primitives";
 import { FirstVisitCardView } from "@/components/home/FirstVisitCard";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
+import { HomeHeroActions } from "@/components/home/HomeHeroActions";
+import { HomeHeroActionsFallback, HomeHeroActionsView } from "@/components/home/HomeHeroActionsView";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getAllChapters, getCurrentUser } from "@/lib/data";
@@ -182,27 +184,33 @@ export default async function Home(props: PageProps<"/">) {
           </Notice>
         )}
 
-        {/* 主次：一般情況「開始讀書」是主要動作、登入是次要；從需要登入的頁面被導回來時反過來。
+        {/* 主次：一般情況「開始讀書」或「繼續」是主要動作、登入是次要；從需要登入的頁面被導回來時反過來。
             手機上下排、同寬，電腦版並排 */}
-        <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-none md:flex-row md:justify-center">
-          <LinkButton
-            href="/subjects"
-            variant={wasRedirected ? "plain" : "primary"}
-            size="lg"
-            className={cn(
-              "h-12 w-full md:w-[220px]",
-              wasRedirected && "border border-line bg-card",
-            )}
-          >
-            {wasRedirected ? "先去閱讀模式" : "開始讀書"}
-          </LinkButton>
-          {!user && (
-            <GoogleLoginButton
-              next={wasRedirected ? nextPath : undefined}
-              tone={wasRedirected ? "primary" : "secondary"}
-            />
-          )}
-        </div>
+        {wasRedirected ? (
+          <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-none md:flex-row md:justify-center">
+            <LinkButton
+              href="/subjects"
+              variant="plain"
+              size="lg"
+              className="h-12 w-full border border-line bg-card md:w-[220px]"
+            >
+              先去閱讀模式
+            </LinkButton>
+            {!user && <GoogleLoginButton next={nextPath} tone="primary" />}
+          </div>
+        ) : demoPlanParam ? (
+          <HomeHeroActionsView
+            isLoggedIn={Boolean(user)}
+            plan={demoPlan}
+            answerEntries={demoAnswerEntries}
+          />
+        ) : user ? (
+          <Suspense fallback={<HomeHeroActionsFallback isLoggedIn={true} />}>
+            <HomeHeroActions />
+          </Suspense>
+        ) : (
+          <HomeHeroActionsView isLoggedIn={false} plan={null} answerEntries={[]} />
+        )}
         {!user && !wasRedirected && <p className="-mt-3 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>}
 
         {/* 我的目標卡放現有首頁卡片最上面；未登入讀本機 localStorage（開發模式可用 ?demo-plan=active|mixed|empty 預覽） */}

@@ -11,6 +11,7 @@ import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import {
   isExamGroupId,
   mockExamPaperHref,
+  paperKeyFromSittingGroup,
   questionIdsForPaper,
 } from "@/lib/plans";
 import { getServerQuizIndex } from "@/lib/quiz-index-server";
@@ -107,6 +108,7 @@ export default async function PaperUnansweredQuizPage(
         devMode={devMode}
         reviewHref="/plan"
         reviewLabel="回目標頁"
+        recentActivity={{ kind: "paper", paper: paperKeyFromSittingGroup(paper, group) }}
       />
     </main>
   );

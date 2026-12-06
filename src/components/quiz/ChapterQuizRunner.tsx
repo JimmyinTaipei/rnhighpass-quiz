@@ -26,6 +26,7 @@ import {
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
+import { writeRecentChapterQuiz, writeRecentPaperQuiz } from "@/lib/recent-quiz";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
 import { useIsClient } from "@/lib/use-is-client";
@@ -81,6 +82,10 @@ interface ChapterQuizRunnerProps {
   mode?: string;
   /** 題目 id -> 相關知識頁，看詳解時可以直接打開知識面板 */
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
+  /** 供首頁「繼續」按鈕記錄最近測驗活動 */
+  recentActivity?:
+    | { kind: "chapter"; label: string; href?: string }
+    | { kind: "paper"; paper: string };
 }
 
 interface AnswerState {
@@ -142,6 +147,7 @@ function ChapterQuizRunnerInner({
   reviewLabel = "回我的題本複習",
   mode = "quiz",
   knowledgeByQuestion,
+  recentActivity,
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
   const viewer = useViewer();
@@ -181,6 +187,16 @@ function ChapterQuizRunnerInner({
     [immediate],
   );
   const answeredCount = questions.filter((q) => recordedChoice(answers[q.id]) !== null).length;
+
+  useEffect(() => {
+    if (!recentActivity) return;
+    if (recentActivity.kind === "chapter") {
+      const href = recentActivity.href ?? `${window.location.pathname}${window.location.search}`;
+      writeRecentChapterQuiz({ label: recentActivity.label, href });
+    } else {
+      writeRecentPaperQuiz(recentActivity.paper);
+    }
+  }, [recentActivity, answeredCount]);
 
   // ---- 記錄 ----
   const recordedRef = useRef<Set<string>>(new Set());

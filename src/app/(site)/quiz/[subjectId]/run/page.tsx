@@ -115,6 +115,7 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
           devMode={devMode}
           reviewHref={`/quiz/${params.subjectId}`}
           reviewLabel="回到刷題設定"
+          recentActivity={{ kind: "chapter", label: `${subject.name} ${chapterIds.length} 章刷題` }}
         />
       )}
     </main>
