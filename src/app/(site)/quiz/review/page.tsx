@@ -12,9 +12,13 @@ import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 
 export async function generateMetadata(props: PageProps<"/quiz/review">): Promise<Metadata> {
   const sp = await props.searchParams;
-  if (sp.source === "due") return { title: "今日複習" };
-  if (sp.source === "favorites") return { title: "重做收藏題" };
-  return { title: "重做錯題" };
+  if (sp.source === "due") {
+    return { title: "今日複習", description: "依間隔複習排程練習今日到期錯題，強化長期記憶" };
+  }
+  if (sp.source === "favorites") {
+    return { title: "重做收藏題", description: "重做已收藏的護理師國考歷屆試題與詳解" };
+  }
+  return { title: "重做錯題", description: "集中重做答錯過的護理師國考歷屆試題並檢視詳解" };
 }
 
 /** 今日複習一次最多出幾題(逾期最久的先出)，做完還有就再按一次 */

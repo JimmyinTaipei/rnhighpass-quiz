@@ -24,7 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tableId } = await params;
   const decodedId = decodeURIComponent(tableId);
   const ref = (await loadKnowledgeTableIndex())?.[decodedId];
-  return { title: ref ? ref.title : "表格不存在" };
+  return {
+    title: ref ? ref.title : "表格不存在",
+    description: ref
+      ? `護理國考知識庫表格〈${ref.title}〉，出自〈${ref.articleTitle}〉`
+      : "護理國考知識庫表格",
+  };
 }
 
 export default async function KnowledgeTablePage({ params }: Props) {

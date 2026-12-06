@@ -17,7 +17,10 @@ import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { NotebookList, type NotebookItem } from "@/components/notebook/NotebookList";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "錯題管理" };
+export const metadata: Metadata = {
+  title: "錯題管理",
+  description: "依間隔複習與科目章節整理答錯題目，集中重做並追蹤訂正進度",
+};
 
 export default async function MistakesPage(props: PageProps<"/mistakes">) {
   const searchParams = await props.searchParams;

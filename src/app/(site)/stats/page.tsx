@@ -16,7 +16,10 @@ import { Dashboard } from "@/components/dashboard/Dashboard";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "統計" };
+export const metadata = {
+  title: "統計",
+  description: "檢視各期間作答題數、正確率趨勢、弱點章節與各科涵蓋率統計",
+};
 
 export default async function StatsPage(props: PageProps<"/stats">) {
   await requireUser("/stats");

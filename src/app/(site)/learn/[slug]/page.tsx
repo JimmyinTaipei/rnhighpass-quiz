@@ -20,9 +20,14 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/learn/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const a = knowledgeIndex.articles[slug];
+  const summary = a?.summary?.trim();
   return {
     title: a ? a.title : "知識庫",
-    description: a?.summary || undefined,
+    description: summary
+      ? summary.slice(0, 80)
+      : a
+        ? `護理國考知識頁：${a.title}重點整理與相關歷屆考題`
+        : "護理師國考知識庫重點整理與相關考題",
   };
 }
 

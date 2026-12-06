@@ -5,7 +5,10 @@ import { ThemeSetting } from "@/components/settings/ThemeSetting";
 import { PageHeader } from "@/components/ui/page";
 import { Card, SectionTitle } from "@/components/ui/primitives";
 
-export const metadata: Metadata = { title: "設定" };
+export const metadata: Metadata = {
+  title: "設定",
+  description: "調整外觀深淺色模式與全域題目梯次範圍等個人偏好設定",
+};
 
 /**
  * 設定頁：集中管理只存在這台裝置的個人偏好（外觀、題目範圍、閱讀）。

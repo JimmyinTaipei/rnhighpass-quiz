@@ -27,8 +27,10 @@ export async function generateMetadata(
   if (!isValidSittingKey(paper) || !isExamGroupId(group)) {
     return { title: "單卷練習" };
   }
+  const label = `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]}`;
   return {
-    title: `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]} 未作答題`,
+    title: `${label} 未作答題`,
+    description: `練習 ${label} 尚未作答的護理師國考歷屆試題與詳解`,
   };
 }
 

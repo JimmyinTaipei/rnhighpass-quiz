@@ -23,7 +23,10 @@ import { isAdmin } from "@/lib/auth";
 import { getCurrentUser } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 
-export const metadata: Metadata = { title: "我的" };
+export const metadata: Metadata = {
+  title: "我的",
+  description: "管理個人帳號、考試目標、收藏本、作答統計、問題回報與偏好設定",
+};
 
 interface Row {
   href: string;
