@@ -12,11 +12,13 @@ import {
   Eraser,
   Ellipsis,
   Timer,
+  X,
 } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
+import { useIsClient } from "@/lib/use-is-client";
 import {
   isAnswerCorrect,
   OPTION_KEYS,
@@ -24,7 +26,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
-import { Button, Card, Checkbox, SectionTitle, Stat, Switch, buttonClass } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, IconButton, SectionTitle, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
@@ -39,6 +41,15 @@ const grayBarBtn = buttonClass({ variant: "gray", size: "lg", className: answerB
 const primaryBarBtn = buttonClass({ variant: "primary", size: "lg", className: answerBarLayout });
 /** 左右滑動換題：水平位移至少這麼多，而且要比垂直位移大(避免跟上下捲動衝突) */
 const SWIPE_MIN_PX = 60;
+const QUIZ_TIP_STORAGE_KEY = "quiz:tip-dismissed:v1";
+
+const SHORTCUT_ITEMS: { keys: string; label: string }[] = [
+  { keys: "1–4 / A–D", label: "作答" },
+  { keys: "← →", label: "換題" },
+  { keys: "Backspace", label: "取消作答" },
+  { keys: "Enter", label: "下一題（最後一題交卷）" },
+  { keys: "?", label: "開啟快捷鍵表" },
+];
 
 interface ChapterQuizRunnerProps {
   /**
@@ -67,7 +78,7 @@ interface AnswerState {
   first: OptionKey | null;
 }
 
-type Dialog = null | "leave" | "submit" | "sheet" | "settings";
+type Dialog = null | "leave" | "submit" | "sheet" | "settings" | "shortcuts";
 
 function formatClock(ms: number) {
   const total = Math.floor(ms / 1000);
@@ -101,8 +112,10 @@ export function ChapterQuizRunner({
   // 換題的方向與要不要播動畫：點按鈕、滑動才播(很輕的 8px 淡入)，鍵盤換題一天上百次，直接換
   const [nav, setNav] = useState<{ dir: 1 | -1; animate: boolean }>({ dir: 1, animate: false });
   const reduceMotion = useReducedMotion();
+  const isClient = useIsClient();
   const [finished, setFinished] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [tipDismissed, setTipDismissed] = useState(false);
   const [recordOnLeave, setRecordOnLeave] = useState(true);
   // 開始作答後就固定對答時機，避免中途切換讓「已看過詳解」的題目變得可以改答
   const [lockedFeedback, setLockedFeedback] = useState<Preferences["feedback"] | null>(null);
@@ -280,6 +293,27 @@ export function ChapterQuizRunner({
     [question, prefs.shuffleOptions, revealed, orders],
   );
 
+  // 第一次進作答頁顯示可關閉的操作提示小卡（關掉記在 localStorage，只出現一次）
+  const showTip =
+    isClient &&
+    !tipDismissed &&
+    (() => {
+      try {
+        return window.localStorage.getItem(QUIZ_TIP_STORAGE_KEY) !== "1";
+      } catch {
+        return false;
+      }
+    })();
+
+  const dismissTip = () => {
+    setTipDismissed(true);
+    try {
+      window.localStorage.setItem(QUIZ_TIP_STORAGE_KEY, "1");
+    } catch {
+      // ignore
+    }
+  };
+
   // ---- 快捷鍵 ----
   useEffect(() => {
     if (finished) return;
@@ -306,6 +340,9 @@ export function ChapterQuizRunner({
       } else if (e.key === "Backspace" || e.key === "Delete") {
         e.preventDefault();
         clearAnswer();
+      } else if (e.key === "?" || (e.key === "/" && e.shiftKey)) {
+        e.preventDefault();
+        setDialog("shortcuts");
       }
     };
     window.addEventListener("keydown", onKey);
@@ -460,6 +497,20 @@ export function ChapterQuizRunner({
           style={{ transform: `scaleX(${answeredCount / questions.length})` }}
         />
       </div>
+
+      {showTip && (
+        <Card padding="sm" className="mb-3 flex items-center justify-between gap-2">
+          <p className="min-w-0 text-meta text-ink-muted">
+            <span className="md:hidden">點「第 N 題」可跳題</span>
+            <span className="hidden md:inline">
+              1–4／A–D 作答・← → 換題・Backspace 取消・Enter 下一題・點「第 N 題」可跳題
+            </span>
+          </p>
+          <IconButton label="關閉操作提示" onClick={dismissTip}>
+            <X size={16} aria-hidden />
+          </IconButton>
+        </Card>
+      )}
 
       <motion.div
         key={`${round}-${question.id}`}
@@ -618,7 +669,7 @@ export function ChapterQuizRunner({
             onChange={(e) => setPreference("timer", e.currentTarget.checked)}
           />
         </div>
-        <div className="-mx-2 py-1">
+        <div className="-mx-2 border-b border-card-border py-1">
           <Switch
             label="選項打亂"
             hint="作答前打亂 A–D 的順序，避免記位置"
@@ -626,9 +677,40 @@ export function ChapterQuizRunner({
             onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
           />
         </div>
+        <SettingRow label="操作說明" hint="快捷鍵與跳題方式">
+          <Button size="md" onClick={() => setDialog("shortcuts")}>
+            查看
+          </Button>
+        </SettingRow>
         <p className="mt-3 text-meta text-ink-muted">設定會記在這台裝置上，下次練習沿用。</p>
         </div>
       </Sheet>
+
+      <Dialog
+        open={dialog === "shortcuts"}
+        title="操作說明"
+        onClose={() => setDialog(null)}
+        actions={
+          <Button variant="primary" size="lg" onClick={() => setDialog(null)}>
+            我知道了
+          </Button>
+        }
+      >
+        <ul className="divide-y divide-line">
+          {SHORTCUT_ITEMS.map((item) => (
+            <li key={item.keys} className="flex items-center justify-between gap-4 py-2">
+              <span className="text-ui text-ink">{item.label}</span>
+              <kbd className="rounded-chip border border-line bg-inset px-2 py-0.5 font-mono text-meta text-ink-strong">
+                {item.keys}
+              </kbd>
+            </li>
+          ))}
+          <li className="flex items-center justify-between gap-4 py-2">
+            <span className="text-ui text-ink">跳到指定題號</span>
+            <span className="text-meta text-ink-muted">點下方「第 N 題」</span>
+          </li>
+        </ul>
+      </Dialog>
 
       <Dialog
         open={dialog === "submit"}
