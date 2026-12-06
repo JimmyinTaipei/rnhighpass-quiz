@@ -592,3 +592,41 @@ commit 到自己的分支（訊息 `<包>：…`，例 `A-1：期中期末模式
 只做 A-4：趨勢（近 5 年 N 題、前 5 年 M 題＋小長條）放考點地圖頁首；科目頁章節列加歷年題數、近 5 年題數、我的作答數與正確率。題數在匯出靜態檔時算好，執行時不查資料庫；我的作答數沿用已讀進來的資料。
 先照建議做，畫面截圖給使用者看再調。截圖用 scripts/shot.mjs。做完寫 report-A-4.md 並 commit，停下來等審核。
 ```
+
+### 12-06 晚上起改成整批審核（使用者要求，減少 Opus 用量）
+
+剩下 5 包分兩批，一批做完才停下來給 Opus 審一次；審過 Opus 合併、部署。上面 3～7 的單包 prompt 留著當規格參考，改貼下面兩段
+
+一批內的做法：
+1. 同一個 worktree（../rnhighpass-quiz-d）、一條分支接一條：第一包從 main 開，後面每包從前一包的分支開（不等合併）
+2. 每包仍各自 commit、各自寫 report；最後再寫一份 `report-batch-<n>.md`（每包一段：改了什麼、驗收結果、跟規格不同處、要決定的事）
+3. 照樣要停下來的情況：要寫 migration 或改資料庫、規格寫不清楚會影響做法、要刪使用者資料（規格寫的除外）、lint／tsc／check-ui／supabase-usage-audit 有新錯誤修不掉。停下來時把已完成的包 commit 好，回報卡在哪
+
+#### 批次 1：A-5 → A-6 → B-4（Neon，high）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 A-5、A-6、B-4、第六節、第七節「12-06 下午之後的批次」共同規則、「12-06 晚上起改成整批審核」）
+2. docs/ui-system.md、src/lib/nav-items.ts、src/lib/spaced-review.ts、src/lib/plan-data.ts、src/app/(site)/mistakes/、src/app/(site)/plan/、src/app/(site)/tables/、FavoriteButton／FavoritesProvider
+3. 題庫 repo 的 merge-ledger.json（B-4 用，只讀；建置時產生 kb → tbl 對照 JSON）
+在 ../rnhighpass-quiz-d（git status --short 必須是空的），port 3200，依序做三包，中間不用停：
+1. git checkout -B a-5-favorites main → 做 A-5 → commit → report-A-5.md
+2. git checkout -B a-6-archived-plan a-5-favorites → 做 A-6 → commit → report-A-6.md
+3. git checkout -B b-4-table-canonical a-6-archived-plan → 做 B-4 → commit → report-B-4.md
+全程不寫 migration、不改資料庫、不新增查詢（supabase-usage-audit --strict 0 新增）。截圖用 scripts/shot.mjs。
+三包都做完寫 docs/specs/round-1206/report-batch-1.md，停下來等審核，不要合併、不要部署。
+遇到「整批審核」第 3 點的情況就先停，回報卡在哪。
+```
+
+#### 批次 2：A-3 → A-4（Neon，high；12/20 前做不完就移到發布後）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 A-3、A-4、第六節、第七節「12-06 下午之後的批次」共同規則、「12-06 晚上起改成整批審核」）、docs/ui-system.md、統計頁「弱點章節」算法、database/scripts/export_all_static.sh 與 public/content-data 格式。
+在 ../rnhighpass-quiz-d（git status --short 必須是空的），port 3200：
+1. git checkout -B a-3-chapter-weak main → 做 A-3 → commit → report-A-3.md
+2. git checkout -B a-4-trends a-3-chapter-weak → 做 A-4 → commit → report-A-4.md
+不寫 migration、不新增查詢；A-4 題數在匯出靜態檔時算好。截圖用 scripts/shot.mjs。
+兩包做完寫 report-batch-2.md，停下來等審核，不要合併、不要部署。
+```
