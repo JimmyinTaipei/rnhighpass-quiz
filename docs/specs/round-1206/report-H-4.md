@@ -45,10 +45,20 @@ node --experimental-strip-types scripts/test-login-hints.ts
   - `claimFirstWrongHintForScope` 同頁連錯僅計 1 次，換頁可再觸發至第 3 次、第 4 次回 `false`。
   - `localStorage` 非 JSON 或負數／型別錯誤髒資料自動復原為 0。
 
-### 2. 本機 dev server（port 3400）與瀏覽器限制說明
+### 2. 瀏覽器實測與截圖驗收（`shot.mjs`，port 3400，1440×900 淺色）
 
-- 以 `pnpm dev -p 3400` 啟動本機伺服器，`curl` 確認 `/` 與 `/dev/quiz?chapter=412` 皆回傳 HTTP `200`，且首頁仍保留「登入後才會記錄作答與錯題」。
-- **瀏覽器實測與截圖未完成（受環境限制）**：本機測試環境啟動 headless Chrome CDP（`--remote-debugging-port`）及呼叫 `browser` subagent 皆無法連線 Chrome DevTools port（`Could not find DevToolsActivePort`），故未產生螢幕截圖。
+以本機 `pnpm dev -p 3400` 搭配 `shot.mjs` Headless Chrome CDP 於 `/dev/quiz?chapter=412`（未登入狀態）實測完成，全程 Console 錯誤 **0**、Uncaught 例外 **0**：
+
+1. **立即對答首次答錯提示**：清空 `localStorage` 後選錯選項（`107-2-內外-52`），詳解下方正確顯示「登入後會記住這題，之後可以在錯題管理複習」，`login_hints:v1` 更新為 `{"result":0,"wrong":1}`（截圖：`h4-wrong-hint-light.png`）。
+2. **結果頁提示**：清空 `localStorage` 後作答並交卷，結果卡片下方顯示「登入後會記住錯題，之後可以在錯題管理複習」，`login_hints:v1` 更新為 `{"result":1,"wrong":0}`（截圖：`h4-result-hint-light.png`）。
+3. **達上限後不再出現**：將 `localStorage["login_hints:v1"]` 設為 `{"result":3,"wrong":3}` 後重測上述兩情境，答錯解析下方與結果頁皆不再渲染任何登入提示（截圖：`h4-suppressed-wrong-light.png`、`h4-suppressed-result-light.png`）。
+
+#### 截圖清單（電腦版 1440 寬，位於 `docs/specs/round-1206/`）
+
+- `h4-wrong-hint-light.png`：未登入立即對答答錯一題（解析下方顯示提示）
+- `h4-result-hint-light.png`：未登入做完一組交卷後（結果頁顯示提示）
+- `h4-suppressed-wrong-light.png`：`login_hints:v1 = {"result":3,"wrong":3}` 後答錯不顯示提示
+- `h4-suppressed-result-light.png`：`login_hints:v1 = {"result":3,"wrong":3}` 後結果頁不顯示提示
 
 ---
 
@@ -81,5 +91,5 @@ node scripts/check-ui.mjs
 
 ## 七、需要 Opus 或使用者決定的事
 
-1. 因本執行環境無法連線 Chrome DevTools，請於審核或本機瀏覽器開啟 `/dev/quiz?chapter=412`（或 `/chapters/412?view=quiz`）補驗收：未登入第一次答錯解析下方提示、做完一組題結果頁提示，以及第 4 次不再出現的實際畫面。
+1. 已透過 `shot.mjs` 補齊 `/dev/quiz?chapter=412` 瀏覽器實測與 4 張截圖，無待補驗項目。
 2. 本包已 commit 於 `h-4-login-hint`，等待審核（未合併、未部署）。
