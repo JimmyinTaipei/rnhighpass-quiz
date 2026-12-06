@@ -76,7 +76,7 @@ function TreeLevel({
                 onNavigate?.();
               }}
               title={node.questionCount + node.crossCount > 0 ? chapterCountText(node.questionCount, node.crossCount) : undefined}
-              className={`flex items-baseline gap-1 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent ${
+              className={`flex items-baseline gap-2 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent ${
                 active ? "bg-subj-light font-semibold text-subj-deep" : onPath ? "font-medium text-subj-deep" : "text-ink"
               }`}
             >

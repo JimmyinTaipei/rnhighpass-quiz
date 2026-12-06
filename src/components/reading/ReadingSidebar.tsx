@@ -109,7 +109,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
       <aside className="hidden @3xl:block @6xl:w-[240px] @6xl:justify-self-end">
         <nav
           aria-label="章節目錄"
-          className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100vh-2rem-var(--desk-bar))] overflow-y-auto pr-1"
+          className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pb-10 pr-1"
         >
           {body}
         </nav>

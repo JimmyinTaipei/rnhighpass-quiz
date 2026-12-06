@@ -35,7 +35,7 @@ export function TocDrawer({
         onClick={onOpen}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`fixed right-4 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+1rem+2.75rem+0.75rem)] z-30 flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-ui font-medium text-on-accent shadow-pop transition-[opacity,translate] duration-200 ease-out hover:opacity-90 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 md:right-6 md:bottom-[calc(1.5rem+2.75rem+0.75rem)] ${HIDE[hideAt]} ${
+        className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)] z-30 flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-ui font-medium text-on-accent shadow-pop transition-[opacity,translate] duration-200 ease-out hover:opacity-90 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 md:right-6 md:bottom-[calc(1.5rem+2.75rem+0.75rem)] ${HIDE[hideAt]} ${
           hidden ? "pointer-events-none translate-y-3 opacity-0" : ""
         }`}
       >
