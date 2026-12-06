@@ -25,7 +25,7 @@ interface ArticleContextValue {
   expandAll: () => void;
   collapseAll: () => void;
   /** 展開祖先、捲過去、閃一下,並把 #id 寫進網址 */
-  reveal: (id: string, opts?: { push?: boolean }) => void;
+  reveal: (id: string, opts?: { push?: boolean; instant?: boolean }) => void;
   /** 知識頁考題區目前生效的梯次範圍（網址 from/to ＞ 全域範圍 ＞ 全部） */
   examFilter: SittingFilter;
   /** 使用者是否設定了全域範圍 */
@@ -154,36 +154,78 @@ export function ArticleShell({
   );
 
   const reveal = useCallback(
-    (id: string, opts?: { push?: boolean }) => {
-      if (!parentOf.has(id)) return;
+    (id: string, opts?: { push?: boolean; instant?: boolean }) => {
+      // 「重點摘要 > 國考常考點」併入 #summary，沒有獨立 DOM id，自動導到 #summary
+      const targetId =
+        !parentOf.has(id) && id === "exam-points" && parentOf.has("summary") ? "summary" : id;
+      if (!parentOf.has(targetId)) return;
       setCollapsed((prev) => {
         const next = new Set(prev);
-        next.delete(id);
-        for (const a of ancestorsOf(id)) next.delete(a);
+        next.delete(targetId);
+        for (const a of ancestorsOf(targetId)) next.delete(a);
         return next;
       });
       setDrawer(false);
-      if (opts?.push && !isPanel) history.pushState(null, "", `#${id}`);
-      // 等展開後的版面算好再捲
+      if (opts?.push && !isPanel) history.pushState(null, "", `#${targetId}`);
+      // 等兩幀讓展開後的版面算好再捲；panel 模式直接捲面板內捲動容器，不影響底下章節頁位置
       requestAnimationFrame(() => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        el.removeAttribute("data-flash");
-        void el.offsetWidth; // 重新觸發動畫
-        el.setAttribute("data-flash", "");
+        requestAnimationFrame(() => {
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const behavior: ScrollBehavior = opts?.instant || reduced ? "auto" : "smooth";
+          if (isPanel) {
+            const scroller = document.querySelector<HTMLElement>("[data-panel-scroll]");
+            const el =
+              scroller?.querySelector<HTMLElement>(`#${CSS.escape(targetId)}`) ??
+              document.getElementById(targetId);
+            if (!el) return;
+            if (scroller) {
+              const top = Math.max(
+                0,
+                el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16,
+              );
+              scroller.scrollTo({ top, behavior });
+            } else {
+              el.scrollIntoView({ behavior, block: "start" });
+            }
+            el.removeAttribute("data-flash");
+            void el.offsetWidth;
+            el.setAttribute("data-flash", "");
+            return;
+          }
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          el.scrollIntoView({ behavior, block: "start" });
+          el.removeAttribute("data-flash");
+          void el.offsetWidth; // 重新觸發動畫
+          el.setAttribute("data-flash", "");
+        });
       });
     },
     [ancestorsOf, parentOf, isPanel],
   );
 
-  // 進頁時若帶 #id(從別頁的連結過來),展開並定位
+  // 進頁時若帶 ?s= 或 #id(從別頁的連結過來),展開並定位
   useEffect(() => {
     if (isPanel) {
-      if (!initialId) return;
-      // 等面板內容排好版再定位
-      const frame = requestAnimationFrame(() => reveal(initialId));
-      return () => cancelAnimationFrame(frame);
+      const fromPanelHash = () => {
+        if (!window.location.pathname.startsWith("/k/")) return;
+        const hashId = decodeURIComponent(window.location.hash.slice(1));
+        if (hashId) reveal(hashId);
+      };
+      const target =
+        initialId ||
+        (window.location.pathname.startsWith("/k/")
+          ? decodeURIComponent(window.location.hash.slice(1))
+          : "");
+      let frame = 0;
+      if (target) {
+        frame = requestAnimationFrame(() => reveal(target, { instant: true }));
+      }
+      window.addEventListener("hashchange", fromPanelHash);
+      return () => {
+        if (frame) cancelAnimationFrame(frame);
+        window.removeEventListener("hashchange", fromPanelHash);
+      };
     }
     const fromHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));

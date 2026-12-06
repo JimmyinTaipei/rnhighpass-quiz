@@ -142,7 +142,7 @@ function KnowledgePanelSheet({ title, fullHref, children }: KnowledgePanelProps)
             <Maximize2 size={13} /> 完整頁面
           </Link>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-4">{children}</div>
+        <div data-panel-scroll="" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-4">{children}</div>
       </motion.div>
     </>
   );

@@ -74,3 +74,8 @@ export function chapterFrequencyText(count: number): string {
 export function unionCountText(count: number): string {
   return `${questionCountText("S6", count)}（不重複）`;
 }
+
+/** 章節小節對應知識頁段落的題數：「相關 12 題」(B-3) */
+export function relatedSectionCountText(count: number): string {
+  return `相關 ${count.toLocaleString("zh-TW")} 題`;
+}

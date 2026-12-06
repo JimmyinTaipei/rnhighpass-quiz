@@ -23,7 +23,7 @@ export default async function KnowledgePanelPage(props: PageProps<"/k/[slug]">) 
   const section = typeof searchParams.s === "string" ? searchParams.s : undefined;
 
   return (
-    <KnowledgePanel title={article.title} fullHref={`/learn/${slug}${section ? `#${section}` : ""}`}>
+    <KnowledgePanel title={article.title} fullHref={`/learn/${slug}${section ? `#${encodeURIComponent(section)}` : ""}`}>
       <ArticleShell key={`${slug}#${section ?? ""}`} slug={slug} toc={buildToc(article.sections)} variant="panel" initialId={section}>
         <ArticleView slug={slug} article={article} variant="panel" />
       </ArticleShell>

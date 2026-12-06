@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ListChecks } from "lucide-react";
-import { ReferenceArticles } from "@/components/learn/ReferenceArticles";
-import { getArticleSummaries } from "@/lib/knowledge";
-import { frequencyLevel, type ChapterMapData, type MapArticle, type MapBlock } from "@/lib/knowledge/chapter-map";
+import { ChapterSectionList } from "@/components/reading/SectionLinks";
+import { frequencyLevel, type ChapterMapData, type MapBlock } from "@/lib/knowledge/chapter-map";
 import type { Topic } from "@/lib/types";
 import { buttonClass } from "@/components/ui/primitives";
 import { chapterFrequencyText, questionCountText } from "@/lib/question-sets";
@@ -15,23 +14,24 @@ interface ChapterMapProps {
 
 /**
  * 章節頁的「考點總覽」：以 H2 為單位(題數多的 H3 另成一塊)，
- * 每塊列考頻、對到的知識頁與「練這節」。
- *
- * 知識頁用 ReferenceArticles(同知識頁「相關疾病」的列)，直接連到 /learn/<slug> 整頁
- * (2026-12-04 使用者：列表式的連結直接跳頁；題目卡裡的標籤才開側邊面板)；
- * 詳細內容都在知識頁，這裡只放「這章考什麼」。
+ * 每塊列考頻、對應知識頁段落（「讀這幾段」，無段落時退回整篇膠囊）與「練這節」。
+ * 點段落連結直接開知識面板（/k/<slug>?s=<anchor>）並捲到該段。
  */
 export function ChapterMap({ chapterId, data, topics }: ChapterMapProps) {
   const topicId = new Map(topics.map((t) => [t.natural_key, t.id]));
-  const withArticles = data.blocks.filter(
-    (b) => b.articles.length > 0 || b.children.some((c) => c.articles.length > 0),
+  const withKnowledge = data.blocks.filter(
+    (b) =>
+      b.sections.length > 0 ||
+      b.articles.length > 0 ||
+      b.children.some((c) => c.sections.length > 0 || c.articles.length > 0),
   ).length;
   const blockCount = data.blocks.reduce((n, b) => n + 1 + b.children.length, 0);
 
   return (
     <div>
       <p className="mb-4 text-meta text-ink-muted">
-        {chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withArticles}/{data.blocks.length} 節有知識頁      </p>
+        {chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withKnowledge}/{data.blocks.length} 節有知識重點
+      </p>
       {data.blocks.map((b) => (
         <Block key={b.key} block={b} chapterId={chapterId} topicId={topicId} level={2} />
       ))}
@@ -52,13 +52,14 @@ function Block({
 }) {
   const tid = topicId.get(block.naturalKey);
   const Heading = level === 2 ? "h2" : "h3";
+  const hasLinks = block.sections.length > 0 || block.articles.length > 0;
 
   return (
     <section
       id={tid ? `map-${tid}` : undefined}
       className={
         level === 2
-          ? "mb-3 scroll-mt-4 rounded-card bg-(--surface-inset) p-4 sm:p-5"
+          ? "mb-3 scroll-mt-4 rounded-card bg-inset p-4 sm:p-5"
           : "scroll-mt-4 py-2.5 first:pt-1 last:pb-1"
       }
     >
@@ -83,7 +84,7 @@ function Block({
         </div>
       </div>
 
-      {/* 2026-12-04：題數多的小節收進「常考小節」框，看得出是這一節底下的一部分(原本只靠左邊一條線，像同一層) */}
+      {/* 2026-12-04：題數多的小節收進「常考小節」框，看得出是這一節底下的一部分 */}
       {block.children.length > 0 && (
         <div className="mt-4 rounded-card border border-line bg-card px-4 pt-2.5 pb-1.5">
           <p className="text-meta font-medium text-ink-muted">常考小節</p>
@@ -94,29 +95,21 @@ function Block({
           </div>
         </div>
       )}
-      {/* 2026-12-04 使用者：順序是節名 → 常考小節 → 知識庫頁面；清單跟知識頁「延伸學習」的列同一個元件，
-          點了直接進知識頁(不開側邊面板)。原本的膠囊＋數字看起來像標籤，數字也看不懂 */}
-      {block.articles.length > 0 ? (
-        <div className="mt-4">
-          <h4 className="mb-1 text-base font-semibold text-deep">
-            知識庫頁面 <span className="text-meta font-normal text-ink-muted">{block.articles.length}</span>
-          </h4>
-          <ReferenceArticles articles={summariesFor(block.articles)} showDraft={false} />
-        </div>
+
+      {hasLinks ? (
+        <ChapterSectionList
+          sections={block.sections}
+          articles={block.articles}
+          compact={level === 3}
+        />
       ) : (
         level === 2 &&
-        block.children.every((c) => c.articles.length === 0) && (
+        block.children.every((c) => c.sections.length === 0 && c.articles.length === 0) && (
           <p className="mt-3 text-meta text-ink-muted">這一節還沒有對應的知識頁。</p>
         )
       )}
     </section>
   );
-}
-
-/** 地圖資料只有 slug 與標題；清單列要完整摘要(英文名、系統、小兒標記) */
-function summariesFor(articles: MapArticle[]) {
-  const bySlug = new Map(getArticleSummaries().map((a) => [a.slug, a]));
-  return articles.flatMap((a) => bySlug.get(a.slug) ?? []);
 }
 
 /** 考頻：五格，題數越多亮越多格 */
@@ -128,7 +121,7 @@ function Frequency({ count, short = false }: { count: number; short?: boolean })
         {[1, 2, 3, 4, 5].map((i) => (
           <span
             key={i}
-            className={`h-2 w-2 rounded-full ${i <= level ? "bg-subj-accent" : "bg-card-border"}`}
+            className={`h-2 w-2 rounded-full ${i <= level ? "bg-subj-accent" : "bg-fill-strong"}`}
           />
         ))}
       </span>
