@@ -34,11 +34,11 @@ export async function generateMetadata(
   const sitting = resolveSittingKeyParam(decodeURIComponent(params.paper));
   const group = decodeURIComponent(params.group);
   if (!sitting || !isExamGroupId(group)) {
-    return { title: "歷年考題" };
+    return { title: "歷年考題瀏覽" };
   }
   const label = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
   return {
-    title: `${label}｜歷年考題`,
+    title: `${label}｜歷年考題瀏覽`,
     description: `${label}護理師國考歷年考題完整題目與詳解瀏覽`,
   };
 }
@@ -89,7 +89,7 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         title={paperTitle}
         subtitle={
           <Link href="/exams" className="hover:text-subj-deep">
-            歷年考題
+            歷年考題瀏覽
           </Link>
         }
         meta={

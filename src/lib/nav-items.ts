@@ -21,7 +21,7 @@ import {
 // 全站導覽的唯一設定：電腦版側邊欄、手機底部頁籤、手機頂部返回鍵都讀這一份。
 // 分區對應 iPadOS 的側邊欄群組與 iOS 的底部頁籤——同一個分區在兩種裝置上是同一個位置。
 
-export type SectionKey = "home" | "study" | "practice" | "search" | "me";
+export type SectionKey = "home" | "search" | "study" | "practice" | "me";
 
 export interface NavItem {
   href: string;
@@ -43,17 +43,18 @@ export interface NavSection {
 
 export const NAV_SECTIONS: NavSection[] = [
   { key: "home", label: "首頁", icon: House, href: "/", items: [] },
+  { key: "search", label: "搜尋", icon: Search, href: "/search", items: [] },
   {
     key: "study",
     label: "學習",
     icon: BookOpen,
-    href: "/subjects",
+    href: "/learn",
     items: [
-      { href: "/subjects", label: "科目", icon: BookOpen, prefixes: ["/subjects", "/chapters"] },
       { href: "/learn", label: "知識庫", icon: Library, prefixes: ["/learn", "/k"] },
+      { href: "/subjects", label: "科目", icon: BookOpen, prefixes: ["/subjects", "/chapters"] },
+      { href: "/exams", label: "歷年考題瀏覽", icon: FileText },
       { href: "/diseases", label: "疾病索引", icon: Stethoscope },
       { href: "/tables", label: "比較表", icon: Table2 },
-      { href: "/exams", label: "歷年考題", icon: FileText },
     ],
   },
   {
@@ -63,11 +64,10 @@ export const NAV_SECTIONS: NavSection[] = [
     href: "/quiz",
     items: [
       { href: "/quiz", label: "刷題", icon: ListChecks },
+      { href: "/mock-exam", label: "國考模擬", icon: MonitorCheck },
       { href: "/mistakes", label: "我的題本", icon: AlertCircle, prefixes: ["/mistakes", "/quiz/review"] },
-      { href: "/mock-exam", label: "歷年考題模擬", icon: MonitorCheck },
     ],
   },
-  { key: "search", label: "搜尋", icon: Search, href: "/search", items: [] },
   {
     key: "me",
     label: "我的",
@@ -76,7 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/plan", label: "考試目標", icon: Target },
       { href: "/stats", label: "統計", icon: BarChart3 },
-      { href: "/report", label: "回報問題", icon: Flag },
+      { href: "/report", label: "問題回報", icon: Flag },
       { href: "/settings", label: "設定", icon: Settings },
       { href: "/privacy", label: "隱私與資料", icon: ShieldCheck },
     ],
@@ -145,13 +145,13 @@ export function parentOf(pathname: string): ParentLink | null {
     case "tables":
       return b ? { href: "/tables", label: "比較表" } : null;
     case "exams":
-      return b ? { href: "/exams", label: "歷年考題" } : null;
+      return b ? { href: "/exams", label: "歷年考題瀏覽" } : null;
     case "quiz":
       if (b === "review") return { href: "/mistakes", label: "我的題本" };
       if (c === "run") return { href: `/quiz/${b}`, label: "刷題設定" };
       return b ? { href: "/quiz", label: "刷題" } : null;
     case "plan":
-      return b ? { href: "/plan", label: "國考目標" } : { href: "/me", label: "我的" };
+      return b ? { href: "/plan", label: "考試目標" } : { href: "/me", label: "我的" };
     case "stats":
     case "report":
     case "settings":

@@ -52,7 +52,7 @@ export default async function MePage() {
     {
       title: "協助",
       rows: [
-        { href: "/report", label: "回報問題", icon: Flag, tint: "bg-warning" },
+        { href: "/report", label: "問題回報", icon: Flag, tint: "bg-warning" },
         { href: "/privacy", label: "隱私與資料", icon: ShieldCheck, tint: "bg-correct" },
       ],
     },

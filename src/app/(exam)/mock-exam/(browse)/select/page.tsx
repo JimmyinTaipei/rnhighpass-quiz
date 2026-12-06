@@ -40,7 +40,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
     <div className="space-y-6">
       <section>
         <h1 className="mb-2 text-2xl font-bold text-deep">
-          {mockSite ? "護理師線上模擬考" : "歷年考題模擬"}
+          {mockSite ? "護理師線上模擬考" : "國考模擬"}
           {mockSite && (
             <span className="ml-1 text-base font-medium text-warning">（考試當天不會有此頁面）</span>
           )}
