@@ -15,7 +15,7 @@ import {
 import { useIsClient } from "@/lib/use-is-client";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { TableModalLink } from "@/components/tables/TableModalLink";
-import { RichText } from "@/components/mock-exam/RichText";
+import { RichText, examImageSrc } from "@/components/mock-exam/RichText";
 import { QuestionEditForm } from "@/components/admin/QuestionEditForm";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ReportButton } from "@/components/report/ReportButton";
@@ -46,6 +46,8 @@ interface QuestionCardProps {
   diseaseTags?: string[];
   /** 相關知識頁(knowledgeForQuestions)，作答後在詳解底下列「相關知識點」，點開是知識面板 */
   knowledge?: KnowledgeRef[];
+  /** 題幹附帶的考卷掃描圖檔名（public/exam-images/<filename>） */
+  images?: string[];
   /**
    * dev mode：由 server 端 getDevMode()(admin 且開關打開)決定；靜態頁傳 false，改看 useViewer()。
    * 只影響要不要渲染編輯工具，實際授權在 updateQuestion action 與 RLS。
@@ -81,6 +83,7 @@ export function QuestionCard({
   otherChapters,
   diseaseTags,
   knowledge,
+  images,
   devMode: devModeProp = false,
   shuffleOptions = true,
   selected: selectedProp,
@@ -113,10 +116,12 @@ export function QuestionCard({
   };
 
   const isAnswered = selected !== null;
-  // 章節頁題目瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
+  // 章節頁與歷年考題頁瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
   const [peek, setPeek] = useState(false);
-  const canPeek = mode === "chapter" && !browseMode && !controlled && !isAnswered;
+  const isBrowsePage = mode === "chapter" || mode === "exam";
+  const canPeek = isBrowsePage && !browseMode && !controlled && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
+  const hasNoOptions = OPTION_KEYS.every((k) => !options[k]);
   // 是否顯示對錯與詳解。非受控時「選了就揭曉」(原本的行為)
   const revealed = showAll || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
   // 是否不能再改答：揭曉之後就鎖住(受控的交卷後對答模式在交卷前可以一直改)
@@ -170,7 +175,7 @@ export function QuestionCard({
 
   return (
     // 一律白底＋細框線(globals.css 的 .surface-white)，選項與詳解段落是卡裡的灰色列
-    <div id={mode === "chapter" ? `question-${question.id}` : undefined} className="surface-white mb-4 scroll-mt-4 rounded-card p-4 sm:p-5">
+    <div id={isBrowsePage ? `question-${question.id}` : undefined} className="surface-white mb-4 scroll-mt-4 rounded-card p-4 sm:p-5">
       <div className="mb-3 flex items-start justify-between gap-2">
         <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
           {question.source_text}
@@ -185,17 +190,33 @@ export function QuestionCard({
         <RichText text={question.stem} />
       </p>
 
-      <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
-        {displayOrder.map((key, position) => {
-          if (!options[key]) return null;
-          const label = revealed ? key : OPTION_KEYS[position];
-          return (
-            <OptionRow key={key} letter={label} state={optionState(key)} locked={locked} onSelect={() => handleSelect(key)}>
-              <RichText text={options[key]} />
-            </OptionRow>
-          );
-        })}
-      </div>
+      {images && images.length > 0 && (
+        <div className="mb-4 space-y-2">
+          {images.map((filename) => (
+            // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
+            <img
+              key={filename}
+              src={examImageSrc(filename)}
+              alt="題目附圖"
+              className="max-h-96 max-w-full rounded-btn border border-line bg-card"
+            />
+          ))}
+        </div>
+      )}
+
+      {!hasNoOptions && (
+        <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
+          {displayOrder.map((key, position) => {
+            if (!options[key]) return null;
+            const label = revealed ? key : OPTION_KEYS[position];
+            return (
+              <OptionRow key={key} letter={label} state={optionState(key)} locked={locked} onSelect={() => handleSelect(key)}>
+                <RichText text={options[key]} />
+              </OptionRow>
+            );
+          })}
+        </div>
+      )}
 
       {canPeek && (
         <button
@@ -221,7 +242,7 @@ export function QuestionCard({
             {accepted.length > 1 && (
               <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
             )}
-            {!showAll && !isCorrect && accepted.length <= 1 && (
+            {((!showAll && !isCorrect) || (showAll && hasNoOptions)) && accepted.length <= 1 && (
               <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-text">
                 正解 {question.answer}
               </span>

@@ -2,6 +2,7 @@ import {
   AlertCircle,
   BarChart3,
   BookOpen,
+  FileText,
   Flag,
   House,
   Library,
@@ -51,6 +52,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/learn", label: "知識庫", icon: Library, prefixes: ["/learn", "/k"] },
       { href: "/diseases", label: "疾病索引", icon: Stethoscope },
       { href: "/tables", label: "比較表", icon: Table2 },
+      { href: "/exams", label: "歷年考題", icon: FileText },
     ],
   },
   {
@@ -140,6 +142,8 @@ export function parentOf(pathname: string): ParentLink | null {
       return b ? { href: "/diseases", label: "疾病索引" } : null;
     case "tables":
       return b ? { href: "/tables", label: "比較表" } : null;
+    case "exams":
+      return b ? { href: "/exams", label: "歷年考題" } : null;
     case "quiz":
       if (b === "review") return { href: "/mistakes", label: "我的題本" };
       if (c === "run") return { href: `/quiz/${b}`, label: "刷題設定" };
