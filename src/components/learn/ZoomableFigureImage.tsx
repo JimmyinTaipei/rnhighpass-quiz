@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ExternalLink, Maximize2, Minus, Plus, Shrink, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { overlayMotion } from "@/lib/motion";
 import { useIsClient } from "@/lib/use-is-client";
 
 const ZOOMS = [1, 1.5, 2, 3, 4];
@@ -30,7 +28,6 @@ export function ZoomableFigureImage({
 }) {
   const [open, setOpen] = useState(false);
   const isClient = useIsClient();
-  const reduce = useReducedMotion();
   const [zoomIndex, setZoomIndex] = useState(0);
   const [fitWidth, setFitWidth] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -155,19 +152,15 @@ export function ZoomableFigureImage({
         </div>
       </div>
 
-      {/* 全螢幕檢視淡入淡出(不縮放，避免和圖的倍率混在一起) */}
       {isClient &&
+        open &&
         createPortal(
-          <AnimatePresence>
-            {open && (
-              <motion.div
-                key="zoom"
-                {...overlayMotion("fade", reduce)}
-                className="fixed inset-0 z-50 flex flex-col bg-lightbox pt-(--chrome-top) pb-[env(safe-area-inset-bottom)]"
-                role="dialog"
-                aria-modal="true"
-                aria-label={alt}
-              >
+          <div
+            className="fixed inset-0 z-50 flex flex-col bg-lightbox pt-(--chrome-top) pb-[env(safe-area-inset-bottom)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
+          >
                 <div className="flex shrink-0 items-center gap-1 px-2 py-2 sm:px-4">
                   <p className="mr-auto line-clamp-1 min-w-0 px-1 text-sm text-lightbox-ink/90">{alt}</p>
                   {/* 手機寬度放不下:額外按鈕改到下一列 */}
@@ -263,9 +256,7 @@ export function ZoomableFigureImage({
                     />
                   )}
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>,
+              </div>,
           document.body,
         )}
     </>

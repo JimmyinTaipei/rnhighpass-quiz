@@ -1,11 +1,22 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { ListChecks } from "lucide-react";
-import { Button, LinkButton } from "@/components/ui/primitives";
+import { Button, LinkButton, Spinner } from "@/components/ui/primitives";
 import { useArticle } from "@/components/learn/ArticleShell";
-import { QuestionList } from "@/components/learn/QuestionList";
 import { isScopeNarrowerThan } from "@/lib/global-scope";
+
+const QuestionList = dynamic(
+  () => import("@/components/learn/QuestionList").then((m) => m.QuestionList),
+  {
+    loading: () => (
+      <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
+        <Spinner label="載入考題中" /> 載入考題中…
+      </div>
+    ),
+  },
+);
 import type { ChapterRef } from "@/lib/data";
 import { scopeCountText } from "@/lib/question-sets";
 import { isFiltering, matchesSittingId, sittingsOf, type SittingFilter } from "@/lib/sitting-filter";
@@ -39,6 +50,7 @@ export function ScopedQuestionBlock({
   diseaseTags,
 }: ScopedQuestionBlockProps) {
   const article = useArticle();
+  const [opened, setOpened] = useState(false);
   const filter = article?.examFilter ?? EMPTY_FILTER;
 
   const allSittings = useMemo(() => sittingsOf(questions), [questions]);
@@ -55,7 +67,13 @@ export function ScopedQuestionBlock({
     : `${titlePrefix}・${questions.length} 題`;
 
   return (
-    <details id={anchor} className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card">
+    <details
+      id={anchor}
+      onToggle={(e) => {
+        if (e.currentTarget.open && !opened) setOpened(true);
+      }}
+      className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card"
+    >
       <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-ui font-semibold text-blue-deep select-none hover:bg-hover md:px-4 [&::-webkit-details-marker]:hidden">
         <ListChecks size={16} aria-hidden className="shrink-0 text-blue-accent" />
         <span className="min-w-0 tabular-nums">{label}</span>
@@ -84,7 +102,7 @@ export function ScopedQuestionBlock({
           <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
             目前範圍內沒有這一段的題目
           </p>
-        ) : (
+        ) : opened ? (
           <QuestionList
             questions={shown}
             isLoggedIn={isLoggedIn}
@@ -93,7 +111,7 @@ export function ScopedQuestionBlock({
             otherChapters={otherChapters}
             diseaseTags={diseaseTags}
           />
-        )}
+        ) : null}
       </div>
     </details>
   );
