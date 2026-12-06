@@ -1,0 +1,92 @@
+# 交辦流程（Opus 規劃審核、Antigravity 製作）
+
+> 建立：2026-12-06（從 round-2026-12-06-plan 拆出長期有效的部分；該檔已刪，全文見 git 歷史 da8ce04 之前）
+> 用途：寫交辦 prompt、開工作環境、寫回報、審核合併部署時照這份。**要做什麼**看 [launch-plan](launch-plan.md) 第二節與 [feature-backlog](feature-backlog.md)
+
+## 一、分工
+
+| 誰 | 做什麼 |
+|---|---|
+| Opus | 規劃、寫規格與 prompt、審核、合併 main、部署；**不自己改程式** |
+| Antigravity Neon | 新路由、新的資料讀寫、牽涉登入與個人資料、多頁共用元件、要判斷醫學內容 |
+| Antigravity hydrogen | 規格已寫死做法、改 5 個檔以內、文案樣式與單一元件、驗收靠截圖與 lint |
+
+effort：**low** 只改文字或設定；**medium** 照規格做、有範例可抄；**high** 要自己找元件與資料、需要取捨；**extra high** 跨很多頁、含個人資料與邊界情況（未登入、過期、刪除）
+
+## 二、工作環境
+
+| worktree | 用途 | port |
+|---|---|---|
+| `../rnhighpass-quiz-d` | Neon 主要線 | 3200 |
+| `../rnhighpass-quiz-s1` | Neon 第二線 | 3300 |
+| `../rnhighpass-quiz-h` | hydrogen | 3400 |
+| `../rnhighpass-quiz-c` | 備用 | 3500 |
+| `../rnhighpass-quiz-deploy` | Opus 部署用（detached） | — |
+
+3000 留給使用者。新開 worktree 要 `ln -s` 主資料夾的 `.env.local`、`database/.env`
+
+```bash
+cd ../rnhighpass-quiz-d && git status --short   # 必須是空的
+git checkout -B <分支> main                     # 或從前一包的分支開（整批時）
+export PATH=$HOME/.nvm/versions/node/v22.19.0/bin:$PATH
+pnpm dev -p 3200
+```
+
+規則：
+
+1. **一次只跑一條線、只開一個 dev server**（8 GB Mac，12-06 曾當機重開）；Antigravity 不跑 build／deploy
+2. 正式 Supabase 只能讀；不寫 migration。真的需要改資料庫，停下來回報（之後的 migration 集中在發布後的維護窗口）
+3. 每個功能算 **3,000 位使用者**時的讀寫量；`node scripts/supabase-usage-audit.mjs --strict` 0 新增查詢
+4. 樣式只用 token（[ui-system](ui-system.md)），不寫死 `bg-white`、十六進位色
+5. 截圖用 `scripts/shot.mjs`（headless Chrome、獨立 profile，不接使用者的 Chrome），一律加 `--out docs/specs/reports`（腳本預設還是舊的 round-1206）；電腦版 1440 寬為主，手機版使用者自己測
+6. 收工關 dev server、刪 `.next`（每個 worktree 約 0.5 GB）
+7. 改題只跑 `database/scripts/export_all_static.sh`，不用 sync_all；題庫 repo（多保命護理分章）開工前 `git status --short` 要空，不是空的就停下來回報
+
+## 三、整批審核（12-06 起，減少 Opus 用量）
+
+1. 一批 2～4 包，同一個 worktree 分支接分支：第一包從 main 開，後面每包從前一包的分支開（不等合併）
+2. 每包各自 commit（訊息 `<包>：…`）、各寫 `docs/specs/reports/report-<包>.md`；整批做完寫 `report-batch-<n>.md`（每包一段：改了什麼、驗收、跟規格不同處、要決定的事）
+3. 只有這些情況要中途停下來：要寫 migration 或改資料庫、規格不清楚會影響做法、要刪使用者資料（規格寫的除外）、lint／tsc／check-ui／usage-audit 有修不掉的新錯誤。停下來時把已完成的包 commit 好
+4. 做完停下來等審核，**不合併、不部署**
+5. Opus 審核以抽查為主：總回報、規格逐項、diff 重點（資料讀寫、刪除、轉址）、幾張截圖；審過合併 main → 檢查 → 部署（發布前直接切正式）
+
+## 四、回報格式（`report-<包>.md`，中文）
+
+1. 改了哪些檔（一行一個，附一句為什麼）
+2. 驗收逐項結果（指令、輸出摘要、截圖檔名；截圖放同一資料夾）
+3. `pnpm lint`（`scripts/table-merge.mjs` 的 warning 是舊的）、`npx tsc --noEmit`、`node scripts/check-ui.mjs`
+4. 3,000 人時的讀寫量
+5. 跟規格不同的地方與原因
+6. 需要 Opus 或使用者決定的事
+
+## 五、部署（Opus）
+
+1. 確認沒有 `next dev`（`pgrep -fl "next dev"`）、硬碟 ≥ 9 GB（Mac 可用空間會自己浮動，看當下數字；先刪各 worktree 的 `.next`）
+2. `NODE_OPTIONS=--max-old-space-size=6144 pnpm cf:deploy`（node 22）
+3. curl 抽查：首頁、新功能頁、知識頁 200；需要登入的頁 307
+4. 版本寫進 launch-plan 第一節；封測表（test-walkthrough 第七節）加新功能的列
+
+## 六、檢測類工作（不改程式）
+
+| 代號 | 內容 | 誰 | 什麼時候 |
+|---|---|---|---|
+| E-1 | 網頁操作檢測：照 [external-review](external-review.md) 第三節 B、C 走站（C 用另一個 Google 帳號當全新使用者），只記錄不改程式 | Antigravity 電腦版 | 使用者說了才跑 |
+| E-2 | 全站截圖巡檢：主要路由 × 淺深色 × 1440／390，用 shot.mjs，列出跑版、看不清楚、空白頁 | hydrogen | 每批功能上線後一次 |
+| E-3 | 連結與效能：`scripts/check-links.mjs`、Lighthouse（首頁、知識頁、章節頁、做題頁） | hydrogen | 發布前一次 |
+
+回報寫 `docs/specs/reports/report-E-<n>-<日期>.md`；Opus 把問題分類成工作包。和使用者自己的封測（test-walkthrough）分開，可重疊
+
+## 七、prompt 範本
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
+2. 這批的規格：<檔名與章節>
+3. docs/ui-system.md、<相關程式>
+在 <worktree>（git status --short 必須是空的），port <port>，依序做：
+1. git checkout -B <分支1> main → 做 <包1> → commit → report-<包1>.md
+2. git checkout -B <分支2> <分支1> → 做 <包2> → commit → report-<包2>.md
+做完寫 docs/specs/reports/report-batch-<n>.md，停下來等審核，不要合併、不要部署。
+遇到 agent-workflow 第三節第 3 點的情況就先停，回報卡在哪。
+```

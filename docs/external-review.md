@@ -2,7 +2,7 @@
 
 和 [test-walkthrough](test-walkthrough.md)（使用者親自走）分開進行，可以重疊。外部檢測找「程式與邊界情況」，使用者實測找「好不好用」
 
-**分工（12-06 確認）**：網頁版 AI 不能操作瀏覽器，只做 A「看 code」；B、C「操作網頁」交給電腦版 Antigravity（round-2026-12-06-plan 的 E-1；不是每次部署都跑，使用者確定功能做完、有額度時說了才跑），回報寫 `docs/specs/round-1206/report-E-1-<日期>.md`
+**分工（12-06 確認）**：網頁版 AI 不能操作瀏覽器，只做 A「看 code」；B、C「操作網頁」交給電腦版 Antigravity（[agent-workflow](agent-workflow.md) 第六節 E-1；不是每次部署都跑，使用者確定功能做完、有額度時說了才跑），回報寫 `docs/specs/reports/report-E-1-<日期>.md`
 
 ## 一、看 code 還是看網頁：兩種都要，分工不同
 
