@@ -12,7 +12,6 @@ export type {
   DiseaseTagSummary,
   ExamPaper,
   ExamPaperRow,
-  KnowledgeCardWithBullets,
   MockQuestion,
   PaperBrowseQuestion,
   QuestionMeta,

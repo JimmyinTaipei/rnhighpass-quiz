@@ -1,4 +1,3 @@
-import { matchCardsToTopics, type NoteCardData } from "./card-topic-match";
 import type { QuestionRef } from "./data";
 import type { TopicNode } from "./topic-tree";
 import type { Chapter, Topic } from "./types";
@@ -48,20 +47,18 @@ export interface TreeNode {
   questionCount: number;
   /** 跨章收錄題數(規格 A 的 S3)；沒有主章題、只有跨章題的節也要列出來 */
   crossCount: number;
-  noteCount: number;
   children: TreeNode[];
 }
 
 /** TopicNode[] -> TreeNode[]，並丟掉沒有任何內容的分支(與內容區的 hasContent 一致) */
 export function toTreeNodes(nodes: TopicNode[]): TreeNode[] {
   return nodes
-    .filter((n) => n.totalQuestions > 0 || n.totalCross > 0 || n.totalCards > 0)
+    .filter((n) => n.totalQuestions > 0 || n.totalCross > 0)
     .map((n) => ({
       id: n.topic.id,
       label: n.topic.heading_text,
       questionCount: n.totalQuestions,
       crossCount: n.totalCross,
-      noteCount: n.totalCards,
       children: toTreeNodes(n.children),
     }));
 }
@@ -77,7 +74,6 @@ export interface SidebarChapter {
   chapterNo: string;
   title: string;
   questionCount: number;
-  noteCount: number;
 }
 
 export interface SidebarChapterGroup {
@@ -88,7 +84,6 @@ export interface SidebarChapterGroup {
 export function buildSidebarChapters(
   groups: ChapterGroup[],
   questionCounts: Map<number, number>,
-  cardCounts: Map<number, number>,
 ): SidebarChapterGroup[] {
   return groups.map((g) => ({
     label: g.label,
@@ -97,7 +92,6 @@ export function buildSidebarChapters(
       chapterNo: c.chapter_no,
       title: c.title,
       questionCount: questionCounts.get(c.id) ?? 0,
-      noteCount: cardCounts.get(c.id) ?? 0,
     })),
   }));
 }
@@ -107,14 +101,11 @@ export function buildSidebarChapters(
  *
  * 與 buildChapterContent + toTreeNodes 同一套規則(後序累計、只留有內容的分支)，
  * 差別只在不需要 Question 全文 —— 側邊樹是獨立的平行路由 slot，每次換章都會
- * 重跑，沒必要把整章的題幹與詳解再抓一遍。筆記數仍走 matchCardsToTopics，
- * 與內容區的掛法一致。
+ * 重跑，沒必要把整章的題幹與詳解再抓一遍。
  */
 export function buildTreeNodesFromRefs(
-  chapter: Chapter,
   topics: Topic[],
   refs: QuestionRef[],
-  cards: NoteCardData[],
   /** topic id → 跨章收錄題數(cross-placement.ts) */
   crossCount: Map<number, number> = new Map(),
 ): TreeNode[] {
@@ -123,7 +114,6 @@ export function buildTreeNodesFromRefs(
     if (r.topic_id == null) continue;
     questionCount.set(r.topic_id, (questionCount.get(r.topic_id) ?? 0) + 1);
   }
-  const { byTopic: cardsByTopic } = matchCardsToTopics(chapter, topics, cards);
 
   interface Draft {
     topic: Topic;
@@ -148,13 +138,11 @@ export function buildTreeNodesFromRefs(
     draft.children.sort(byOrder);
     const children = draft.children.map(toNode);
     const own = questionCount.get(draft.topic.id) ?? 0;
-    const ownCards = (cardsByTopic.get(draft.topic.id) ?? []).length;
     return {
       id: draft.topic.id,
       label: draft.topic.heading_text,
       questionCount: children.reduce((sum, c) => sum + c.questionCount, own),
       crossCount: children.reduce((sum, c) => sum + c.crossCount, crossCount.get(draft.topic.id) ?? 0),
-      noteCount: children.reduce((sum, c) => sum + c.noteCount, ownCards),
       children,
     };
   };
@@ -166,6 +154,6 @@ export function buildTreeNodesFromRefs(
 /** 丟掉整支都沒有內容的分支，規則與 toTreeNodes / hasContent 相同 */
 function prune(nodes: TreeNode[]): TreeNode[] {
   return nodes
-    .filter((n) => n.questionCount > 0 || n.crossCount > 0 || n.noteCount > 0)
+    .filter((n) => n.questionCount > 0 || n.crossCount > 0)
     .map((n) => ({ ...n, children: prune(n.children) }));
 }

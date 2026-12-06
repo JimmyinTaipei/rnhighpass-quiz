@@ -15,7 +15,6 @@ import type {
   ContentSource,
   DiseaseTagSummary,
   ExamPaper,
-  KnowledgeCardWithBullets,
   MockQuestion,
   PaperBrowseQuestion,
   QuestionMeta,
@@ -108,7 +107,6 @@ interface MetaIndex {
   topicById: Map<number, Topic>;
   topicByChapterAndNaturalKey: Map<string, number>;
   questionCounts: Map<number, number>;
-  cardCounts: Map<number, number>;
 }
 
 interface TablesIndex {
@@ -159,7 +157,6 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     }
 
     const questionCounts = new Map<number, number>(raw.chapter_question_counts);
-    const cardCounts = new Map<number, number>(raw.chapter_card_counts);
 
     return {
       raw,
@@ -170,7 +167,6 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
       topicById,
       topicByChapterAndNaturalKey,
       questionCounts,
-      cardCounts,
     };
   });
 
@@ -337,25 +333,9 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     return counts;
   },
 
-  async getCardCountsByChapter(chapterIds: number[]): Promise<Map<number, number>> {
-    const counts = new Map<number, number>();
-    if (chapterIds.length === 0) return counts;
-    const { cardCounts } = await loadMeta();
-    for (const cid of chapterIds) {
-      const n = cardCounts.get(cid);
-      if (n !== undefined) counts.set(cid, n);
-    }
-    return counts;
-  },
-
   async getAllChapterQuestionCounts(): Promise<Map<number, number>> {
     const { questionCounts } = await loadMeta();
     return new Map(questionCounts);
-  },
-
-  async getAllChapterCardCounts(): Promise<Map<number, number>> {
-    const { cardCounts } = await loadMeta();
-    return new Map(cardCounts);
   },
 
   async getChapter(chapterId: number): Promise<Chapter | null> {
@@ -446,11 +426,6 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     if (questionIds.length === 0) return [];
     const entries = await loadQuestionEntriesByIds(questionIds);
     return entries.flatMap((e) => e.tags).sort((a, b) => a.id - b.id);
-  },
-
-  async getCardsByChapter(chapterId: number): Promise<KnowledgeCardWithBullets[]> {
-    const file = await loadChapterFile(chapterId);
-    return file ? [...file.cards] : [];
   },
 
   async getQuestionsByIds(ids: string[]): Promise<Question[]> {

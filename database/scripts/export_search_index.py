@@ -9,7 +9,6 @@ S1 P3 起改讀 public/content-data/（由 export_static_content.py --from-sourc
 
 輸出(public/search-data/)：
     q-<科目序號>.json   題目：題號、來源、章節、梯次、題幹、選項、答案、詳解各欄(展開題目直接用，不再查資料庫)
-    notes.json          章節筆記：卡片標題＋條目純文字
     tables.json         比較表：標題、說明、表頭、內容，以及歸屬科目與章節(同 src/lib/table-placement.ts)
     src/data/search-meta.json         科目、章節名稱、梯次清單(畫面顯示用，打包進前端，不用另外下載)
     src/data/search-index-version.ts  各檔內容雜湊，前端用來避開瀏覽器快取
@@ -105,7 +104,6 @@ def main() -> None:
     chapter_subject = {c[0]: c[1] for c in chapters}
 
     questions = []
-    cards = []
     for cid, subject_id, *_ in chapters:
         ch_file = CONTENT_DIR / "chapters" / f"{cid}.json"
         if not ch_file.exists():
@@ -131,18 +129,8 @@ def main() -> None:
                 q["extra_notes"],
                 q["explanation_text"],
             ))
-        for card in ch_data["cards"]:
-            if card.get("chapter_id") is not None:
-                cards.append((
-                    card["node_id"],
-                    card["card_title"],
-                    int(card["chapter_id"]),
-                    card["subject_id"],
-                    card.get("bullets", []),
-                ))
 
     questions.sort(key=lambda r: (en_us_sort_key(r[0]), en_us_sort_key(r[1])))
-    cards.sort(key=lambda c: en_us_sort_key(c[0]))
 
     tables = sorted(
         [
@@ -180,12 +168,10 @@ def main() -> None:
         write(subject_file[subject_id], dump(rows), versions, sizes)
         counts_by_subject[subject_id] = len(rows)
 
-    # 章節筆記：一張卡一筆(標題＋條目接起來)
-    notes = [
-        [node_id, title, chapter_id, subject_id, "\n".join(b or "" for b in bullets)]
-        for node_id, title, chapter_id, subject_id, bullets in cards
-    ]
-    write("notes.json", dump(notes), versions, sizes)
+    # 移除舊版殘留的章節筆記搜尋包
+    stale_notes = OUT_DIR / "notes.json"
+    if stale_notes.exists():
+        stale_notes.unlink()
 
     # 比較表：歸屬同比較表頁(主章、次章)，一張表一筆
     placed = place_tables([(t[0], t[1], t[5]) for t in tables], counts, chapters, subjects)
@@ -211,7 +197,7 @@ def main() -> None:
 
     total_raw = sum(s[1] for s in sizes)
     total_gz = sum(s[2] for s in sizes)
-    print(f"{len(questions)} 題、{len(notes)} 則筆記、{len(table_rows)} 張比較表 → {OUT_DIR.relative_to(PROJECT_ROOT)}")
+    print(f"{len(questions)} 題、{len(table_rows)} 張比較表 → {OUT_DIR.relative_to(PROJECT_ROOT)}")
     for name, raw, gz in sizes:
         print(f"  {name:12} {raw / 1024:7.0f} KB(壓縮後 {gz / 1024:5.0f} KB)")
     print(f"  合計         {total_raw / 1024:7.0f} KB(壓縮後 {total_gz / 1024:5.0f} KB)")

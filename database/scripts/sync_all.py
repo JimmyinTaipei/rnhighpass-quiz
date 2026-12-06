@@ -90,13 +90,11 @@ def sync_in_cursor(cur, *, full: bool = False) -> dict[str, int]:
     tables, question_tables_from_apply, seen_qt, ref_to_table_id = parse_all_tables()
 
     if full:
-        from lib.parse_cards import parse_all_cards
         from lib.parse_images import parse_all_images
 
-        cards, bullets, concept_nodes, concepts, concept_questions = parse_all_cards()
         images = parse_all_images()
     else:
-        cards = bullets = concept_nodes = concepts = concept_questions = images = []
+        images = []
 
     # ---------- subjects / exam_groups ----------
     counts["subjects"] = upsert(
@@ -377,44 +375,6 @@ def sync_in_cursor(cur, *, full: bool = False) -> dict[str, int]:
         counts["images"] = upsert(
             cur, "images", image_rows, conflict_cols=["filename"],
         )
-
-        card_rows = []
-        for c in cards:
-            chapter_id = chapter_pk_by_subj_no.get((c["subject_id"], c["_chapter_no"]))
-            card_rows.append({
-                "node_id": c["node_id"], "subject_id": c["subject_id"],
-                "chapter_id": chapter_id, "card_title": c["card_title"],
-                "card_subtitle": c["card_subtitle"], "status": c["status"],
-            })
-        counts["knowledge_cards"] = upsert(
-            cur, "knowledge_cards", card_rows, conflict_cols=["node_id"],
-        )
-        counts["card_bullets"] = upsert(
-            cur, "card_bullets", bullets,
-            conflict_cols=["card_node_id", "ordinal"],
-        )
-
-        node_rows = []
-        for n in concept_nodes:
-            chapter_id = chapter_pk_by_subj_no.get((n["subject_id"], n["_chapter_no"]))
-            node_rows.append({
-                "node_id": n["node_id"], "node_path": n["node_path"],
-                "subject_id": n["subject_id"], "chapter_id": chapter_id,
-            })
-        counts["concept_nodes"] = upsert(
-            cur, "concept_nodes", node_rows, conflict_cols=["node_id"],
-        )
-        counts["concepts"] = upsert(
-            cur, "concepts", concepts, conflict_cols=["node_id", "concept_id"],
-        )
-        cq_rows = [cq for cq in concept_questions if cq["question_id"] in known_question_ids]
-        skipped_cq = len(concept_questions) - len(cq_rows)
-        counts["concept_questions"] = upsert(
-            cur, "concept_questions", cq_rows,
-            conflict_cols=["node_id", "concept_id", "question_id"],
-        )
-        if skipped_cq:
-            print(f"警告：{skipped_cq} 筆 concept_questions 的 question_id 在題庫中找不到，已略過")
 
     # ---------- sync_runs ----------
     cur.execute(

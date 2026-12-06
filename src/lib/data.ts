@@ -6,7 +6,6 @@ import type { ErrorReport, ReportStatus } from "./report-fields";
 import type {
   Chapter,
   ComparisonTable,
-  KnowledgeCard,
   Question,
   QuestionTag,
   Subject,
@@ -58,18 +57,8 @@ export async function getQuestionCountsByChapter(
   return (await getContentSource()).getQuestionCountsByChapter(chapterIds);
 }
 
-export async function getCardCountsByChapter(
-  chapterIds: number[],
-): Promise<Map<number, number>> {
-  return (await getContentSource()).getCardCountsByChapter(chapterIds);
-}
-
 export async function getAllChapterQuestionCounts(): Promise<Map<number, number>> {
   return (await getContentSource()).getAllChapterQuestionCounts();
-}
-
-export async function getAllChapterCardCounts(): Promise<Map<number, number>> {
-  return (await getContentSource()).getAllChapterCardCounts();
 }
 
 export async function getChapter(chapterId: number): Promise<Chapter | null> {
@@ -102,12 +91,6 @@ export async function getTagsForQuestions(
   questionIds: string[],
 ): Promise<QuestionTag[]> {
   return (await getContentSource()).getTagsForQuestions(questionIds);
-}
-
-export async function getCardsByChapter(
-  chapterId: number,
-): Promise<(KnowledgeCard & { bullets: string[] })[]> {
-  return (await getContentSource()).getCardsByChapter(chapterId);
 }
 
 export async function getQuestionsByIds(ids: string[]): Promise<Question[]> {
@@ -216,13 +199,10 @@ export async function getChapterTreeNodes(
   const chapter = await getChapter(chapterId);
   if (!chapter) return null;
 
-  const [topics, cards] = await Promise.all([
-    getTopics(chapterId),
-    getCardsByChapter(chapterId),
-  ]);
+  const topics = await getTopics(chapterId);
   const refs = await getQuestionRefsByTopicIds(topics.map((t) => t.id));
   const cross = new Map([...crossIdsByTopic(chapter.full_title, topics)].map(([id, ids]) => [id, ids.length]));
-  return buildTreeNodesFromRefs(chapter, topics, refs, cards, cross);
+  return buildTreeNodesFromRefs(topics, refs, cross);
 }
 
 export async function getTopicChapterMap(topicIds: number[]): Promise<Map<number, number>> {

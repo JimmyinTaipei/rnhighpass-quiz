@@ -39,7 +39,7 @@ export function SearchBox({
             required
             enterKeyHint="search"
             placeholder={
-              subject ? "搜尋本科題目、解答、筆記與表格…" : scope === "tables" ? "搜尋表格名稱、表頭與內容…" : scope === "knowledge"
+              subject ? "搜尋本科題目、解答與表格…" : scope === "tables" ? "搜尋表格名稱、表頭與內容…" : scope === "knowledge"
                 ? "搜尋知識庫：疾病、藥物、檢驗…"
                 : `搜尋知識庫、考古題，或輸入題號（例：${SOURCE_EXAMPLE}）`
             }

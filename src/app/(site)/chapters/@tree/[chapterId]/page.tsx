@@ -1,7 +1,6 @@
 import { TopicTree } from "@/components/reading/TopicTree";
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import {
-  getCardsByChapter,
   getChapter,
   getQuestionRefsByTopicIds,
   getTopics,
@@ -37,10 +36,7 @@ export default async function ChapterTreeSlot(
   ]);
   if (!chapter) return null;
 
-  const [topics, cards] = await Promise.all([
-    getTopics(chapterIdNum),
-    getCardsByChapter(chapterIdNum),
-  ]);
+  const topics = await getTopics(chapterIdNum);
   const refs = await getQuestionRefsByTopicIds(topics.map((t) => t.id));
   const mainIds = new Set(refs.map((r) => r.id));
   const crossIdMap = crossIdsByTopic(chapter.full_title, topics);
@@ -48,7 +44,7 @@ export default async function ChapterTreeSlot(
   const fullCross = new Map(
     [...crossIdMap].map(([id, ids]) => [id, ids.filter((qid) => !mainIds.has(qid)).length]),
   );
-  const fullNodes = buildTreeNodesFromRefs(chapter, topics, refs, cards, fullCross);
+  const fullNodes = buildTreeNodesFromRefs(topics, refs, fullCross);
 
   const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
   if (!isFiltering(sittingFilter)) {
@@ -64,10 +60,8 @@ export default async function ChapterTreeSlot(
     ]),
   );
   const filteredNodes = buildTreeNodesFromRefs(
-    chapter,
     topics,
     filteredRefs,
-    cards,
     filteredCross,
   );
 

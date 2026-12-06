@@ -18,17 +18,16 @@ import { searchHref, withSearchReturn, type SearchScope, type SearchState } from
 import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
 import { searchMeta } from "@/lib/local-search/meta";
 import { highlightSegments, queryTerms, type QuestionRow } from "@/lib/local-search/match";
-import type { KnowledgeGroup, NoteHit, QuestionHit, SearchResults, TableHit } from "@/lib/local-search/protocol";
+import type { KnowledgeGroup, QuestionHit, SearchResults, TableHit } from "@/lib/local-search/protocol";
 import type { Question } from "@/lib/types";
 
 const STEP = 40;
 const MANY = 200;
-const PREVIEW = { knowledge: 3, questions: 5, notes: 3, tables: 3 } as const;
+const PREVIEW = { knowledge: 3, questions: 5, tables: 3 } as const;
 type Kind = Exclude<SearchScope, "all">;
 const KINDS: { key: Kind; label: string }[] = [
   { key: "knowledge", label: "知識庫" },
   { key: "questions", label: "考古題" },
-  { key: "notes", label: "章節筆記" },
   { key: "tables", label: "表格" },
 ];
 const RECENT_KEY = "search:recent:v1";
@@ -78,7 +77,7 @@ export function SearchApp({ initial, domains, categories }: {
   const [from, setFrom] = useState(initial.from ?? "");
   const [to, setTo] = useState(initial.to ?? "");
   const [type, setType] = useState(initial.type ?? "");
-  const [limits, setLimits] = useState<Record<Kind, number>>({ knowledge: STEP, questions: STEP, notes: STEP, tables: STEP });
+  const [limits, setLimits] = useState<Record<Kind, number>>({ knowledge: STEP, questions: STEP, tables: STEP });
   const [recent, setRecent] = useState<string[]>([]);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const restoreY = useRef<number | null>(null);
@@ -118,7 +117,7 @@ export function SearchApp({ initial, domains, categories }: {
   const sittingIndex = (key: string) => (key ? searchMeta.sittings.indexOf(key) : -1);
   const fromIndex = sittingIndex(from);
   const toIndex = sittingIndex(to);
-  const activeLimits = scope === "all" ? PREVIEW : { knowledge: 0, questions: 0, notes: 0, tables: 0, [scope]: limits[scope] };
+  const activeLimits = scope === "all" ? PREVIEW : { knowledge: 0, questions: 0, tables: 0, [scope]: limits[scope] };
   const search = useLocalSearch({
     q,
     subject,
@@ -143,7 +142,7 @@ export function SearchApp({ initial, domains, categories }: {
   useEffect(() => {
     const k = search.q.trim();
     if (!k || !search.complete || !results) return;
-    const total = results.knowledge.total + results.questions.total + results.notes.total + results.tables.total;
+    const total = results.knowledge.total + results.questions.total + results.tables.total;
     if (!total) return;
     const timer = setTimeout(() => {
       setRecent((list) => {
@@ -156,7 +155,7 @@ export function SearchApp({ initial, domains, categories }: {
   }, [search.q, search.complete, results]);
 
   const rememberPosition = () => writeStorage("session", RETURN_KEY, { href, y: window.scrollY, limits, open: [...open] });
-  const resetLimits = () => setLimits({ knowledge: STEP, questions: STEP, notes: STEP, tables: STEP });
+  const resetLimits = () => setLimits({ knowledge: STEP, questions: STEP, tables: STEP });
   const changeScope = (next: SearchScope) => { setScope(next); resetLimits(); window.scrollTo({ top: 0, behavior: "instant" }); };
   const changeSubject = (next: string) => { setSubject(next); setChapter(""); resetLimits(); if (next && scope === "knowledge") setScope("all"); };
   const typed = (value: string) => {
@@ -193,7 +192,7 @@ export function SearchApp({ initial, domains, categories }: {
           onChange={(e) => typed(e.target.value)}
           onCompositionStart={() => { composing.current = true; }}
           onCompositionEnd={(e) => { composing.current = false; typed(e.currentTarget.value); }}
-          placeholder={subject ? `搜尋${subjectName.get(subject)}的題目、筆記與表格…` : "輸入關鍵字或題號"}
+          placeholder={subject ? `搜尋${subjectName.get(subject)}的題目與表格…` : "輸入關鍵字或題號"}
           className="min-h-12 w-full rounded-full border border-line bg-card py-2 pr-11 pl-10 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 [&::-webkit-search-cancel-button]:hidden"
         />
         {text && <button type="button" aria-label="清除關鍵字" onClick={() => { setText(""); setQ(""); input.current?.focus(); }} className={cn("absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-hover", FOCUS)}><X size={18} aria-hidden /></button>}
@@ -336,7 +335,7 @@ function EmptyHelp({ recent, onPick, onClear }: { recent: string[]; onPick: (k: 
         </section>
       )}
       <ul className="space-y-1.5 text-meta leading-relaxed text-ink-muted">
-        <li>一邊打字一邊出結果，同時搜知識庫、考古題、章節筆記與表格</li>
+        <li>一邊打字一邊出結果，同時搜知識庫、考古題與表格</li>
         <li>多個關鍵字用空白分開，會找同時含有的結果（例：胰島素 低血糖）</li>
         <li>輸入題號直接找題目（例：{SOURCE_EXAMPLE}）；只寫到科目（113-1-基醫）可查整卷</li>
       </ul>
@@ -388,7 +387,6 @@ function ResultsView({ results, scope, kinds, terms, href, domains, categories, 
             <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-card">
               {key === "knowledge" && (items as KnowledgeGroup[]).map((g) => <KnowledgeRow key={g.slug} group={g} terms={terms} domains={domains} categories={categories} />)}
               {key === "questions" && (items as QuestionHit[]).map((h) => <QuestionRowItem key={h.id} hit={h} terms={terms} open={open.has(h.id) || (results.isRef && total === 1 && !open.has(`closed:${h.id}`))} onToggle={(on) => setOpen((s) => { const n = new Set(s); if (on) { n.add(h.id); n.delete(`closed:${h.id}`); } else { n.delete(h.id); n.add(`closed:${h.id}`); } return n; })} />)}
-              {key === "notes" && (items as NoteHit[]).map((h) => <TextRow key={h.id} href={`/chapters/${h.chapterId}?view=quiz#note-${encodeURIComponent(h.id)}`} title={h.title} location={chapterLabel(h.chapterId)} where={h.where} snippet={h.snippet} terms={terms} />)}
               {key === "tables" && (items as TableHit[]).map((h) => <TextRow key={`${h.kind}:${h.id}`} href={withSearchReturn(h.kind === "knowledge" ? `/tables/knowledge/${encodeURIComponent(h.id)}` : `/tables/${encodeURIComponent(h.id)}`, href)} title={h.title} location={h.kind === "knowledge" ? `${h.article} · 知識庫表格` : `${subjectName.get(h.subject ?? "") ?? "跨科共用"} · 比較表`} where={h.where} snippet={h.snippet} terms={terms} />)}
             </ul>
             {scope === "all" && total > items.length && (

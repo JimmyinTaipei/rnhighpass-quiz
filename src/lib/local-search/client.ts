@@ -12,10 +12,9 @@ import type { PackRef, SearchQuery, SearchResponse, SearchResults } from "./prot
 
 const packUrl = (file: string) => `/search-data/${file}?v=${SEARCH_INDEX_VERSIONS[file] ?? "0"}`;
 
-/** 選了科目：只要該科題目、筆記、比較表；全部科目：再加各科題目與知識庫 */
+/** 選了科目：只要該科題目與比較表；全部科目：再加各科題目與知識庫 */
 export function packsFor(subject: string): PackRef[] {
   const shared: PackRef[] = [
-    { name: "notes", kind: "notes", url: packUrl("notes.json") },
     { name: "tables", kind: "tables", url: packUrl("tables.json") },
   ];
   const subjects = searchMeta.subjects.filter(([id]) => !subject || id === subject);

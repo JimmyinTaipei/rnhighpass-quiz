@@ -43,9 +43,6 @@ const LABELS_DIR = path.join(ROOT, "public/knowledge-images/labels");
 const TAXONOMY_FILE = path.join(CONTENT_DIR, "taxonomy.yml");
 // 由 database/scripts/export_chapter_outline.py 從分章題本產生、跟著 git 提交
 const OUTLINE_FILE = path.join(OUT_DIR, "chapter-outline.json");
-// 章節頁「考點地圖」的考點精華,一章一檔
-const POINTS_DIR = path.join(ROOT, "content/chapter-points");
-const MAX_POINTS = 5;
 // 與 /learn 底下的靜態路由撞名的 slug
 const RESERVED_SLUGS = new Set(["system"]);
 
@@ -1024,76 +1021,6 @@ function chapterMapOutput(articles, outline) {
   };
 }
 
-// ---------- 考點精華 ----------
-
-/**
- * content/chapter-points/*.md → { 章節全名: { 段落路徑: [hast, ...] } }
- *
- *   ---
- *   chapter: 精神-Ch08雙相情緒障礙症病人的護理
- *   ---
- *   ## 雙相情緒障礙症          ← 必須是這一章的 H2
- *   - 一條考點(可用粗體等行內語法)
- *   ### 某個 H3               ← 只能是可獨立的 H3(同 chapters 對照的門檻)
- *   - ...
- *
- * 只收條列,每段最多 MAX_POINTS 條:這裡是「這章考什麼」的精華,
- * 完整說明放知識頁。
- */
-function parseChapterPoints(outline) {
-  const out = {};
-  if (!outline || !fs.existsSync(POINTS_DIR)) return out;
-  const sep = outline.separator;
-  for (const file of listMarkdown(POINTS_DIR)) {
-    const { data, body } = splitFrontmatter(file, fs.readFileSync(file, "utf8"));
-    const chapter = outline.chapters.find((c) => c.fullTitle === data.chapter);
-    if (!chapter) {
-      fail(file, `chapter「${data.chapter ?? ""}」不存在於分章題本(寫章節全名,如 精神-Ch08雙相情緒障礙症病人的護理)`);
-      continue;
-    }
-    if (out[chapter.fullTitle]) {
-      fail(file, `${chapter.fullTitle} 已經有另一個考點檔`);
-      continue;
-    }
-    const tree = unified().use(remarkParse).use(remarkGfm).use(remarkCjkFriendly).parse(body);
-    const points = {};
-    let h2 = null;
-    let key = null;
-    for (const node of tree.children) {
-      if (node.type === "heading") {
-        const title = mdToString(node).trim();
-        if (node.depth === 2) {
-          h2 = chapter.topics.find((t) => t.title === title) ?? null;
-          key = h2 ? [chapter.fullTitle, title].join(sep) : null;
-          if (!h2) fail(file, `「${title}」不是本章的 H2`);
-        } else if (node.depth === 3) {
-          const h3 = h2?.children.find((c) => c.title === title);
-          key = null;
-          if (!h3) fail(file, `「${title}」不是「${h2?.title ?? "(前面沒有 H2)"}」底下的 H3`);
-          else if (!h3.block) fail(file, `「${title}」題數未達獨立門檻,考點請寫在它的 H2 底下`);
-          else key = [chapter.fullTitle, h2.title, title].join(sep);
-        } else {
-          fail(file, `只能用 ## 與 ### 標題:「${title}」`);
-        }
-        if (key && points[key]) fail(file, `段落重複:${title}`);
-        continue;
-      }
-      if (node.type !== "list") {
-        fail(file, `考點只能用條列(- ...),請把段落文字改成條列或移到知識頁`);
-        continue;
-      }
-      if (!key) continue; // 標題錯誤已回報
-      const items = node.children.map((li) => toHast(li.children));
-      points[key] = [...(points[key] ?? []), ...items];
-      if (points[key].length > MAX_POINTS) {
-        fail(file, `「${key.split(sep).at(-1)}」有 ${points[key].length} 條考點,最多 ${MAX_POINTS} 條(細節請放知識頁)`);
-      }
-    }
-    out[chapter.fullTitle] = points;
-  }
-  return out;
-}
-
 /** 給前端的分類表:名稱、排序、每個 domain / group 的頁數 */
 function taxonomyOutput(taxonomy, articles) {
   const count = (pred) => articles.filter(pred).length;
@@ -1215,7 +1142,6 @@ function main() {
   }));
 
   const chapterMap = outline && chapterMapOutput(articles, outline);
-  const chapterPoints = parseChapterPoints(outline);
 
   if (errors.length) {
     console.error(`\n知識庫建置失敗(${errors.length} 個錯誤):`);
@@ -1240,7 +1166,6 @@ function main() {
   fs.writeFileSync(path.join(DATA_DIR, "search.json"), JSON.stringify(searchOutput(articles, index)));
   fs.writeFileSync(path.join(OUT_DIR, "pathogen-index.json"), JSON.stringify(pathogenIndex, null, 2) + "\n");
   fs.writeFileSync(path.join(OUT_DIR, "chapter-map.json"), JSON.stringify(chapterMap.output, null, 1) + "\n");
-  fs.writeFileSync(path.join(OUT_DIR, "chapter-points.json"), JSON.stringify(chapterPoints));
 
   const mapFile = path.join(OUT_DIR, "question-map.json");
   if (!fs.existsSync(mapFile)) fs.writeFileSync(mapFile, "{}\n");
@@ -1265,8 +1190,7 @@ function main() {
   const cs = chapterMap.stats;
   console.log(
     `章節對照:${articles.filter((a) => a.chapters.length).length} 篇有寫、` +
-      `涵蓋 ${cs.coveredH2}/${cs.totalH2} 個有題目的 H2、${cs.fullChapters}/${cs.totalChapters} 章全部涵蓋、` +
-      `${Object.keys(chapterPoints).length} 章有考點精華`,
+      `涵蓋 ${cs.coveredH2}/${cs.totalH2} 個有題目的 H2、${cs.fullChapters}/${cs.totalChapters} 章全部涵蓋`,
   );
 
   // S1 防呆：檢查 public/content-data/version.json 題數是否與 public/quiz-index.json 一致

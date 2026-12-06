@@ -59,21 +59,6 @@ export interface QuestionTag {
   tag_value: string;
 }
 
-export interface KnowledgeCard {
-  node_id: string;
-  subject_id: string;
-  chapter_id: number | null;
-  card_title: string;
-  card_subtitle: string | null;
-  status: string | null;
-}
-
-export interface CardBullet {
-  card_node_id: string;
-  ordinal: number;
-  bullet_text: string;
-}
-
 /**
  * 比較表(DB 的 tables_)。來源是 多保命護理分章/tables/<科目>/*.json，
  * 由 sync_all.py 匯入；headers/rows 在 DB 是 jsonb，形狀是矩形字串矩陣。
@@ -105,9 +90,3 @@ export interface QuestionImage {
 }
 
 export type QuizMode = "practice" | "chapter" | "tag" | "mistakes" | "quiz";
-
-// 前端組出來的複合視圖：一個主題底下的筆記卡 + 相關題目
-export interface TopicWithContent extends Topic {
-  cards: (KnowledgeCard & { bullets: string[] })[];
-  questions: Question[];
-}
