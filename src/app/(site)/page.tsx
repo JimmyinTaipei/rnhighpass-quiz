@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { HomeDashboardCard } from "@/components/dashboard/HomeDashboardCard";
 import { HomeReviewCard } from "@/components/dashboard/HomeReviewCard";
+import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import { HomePlanCard } from "@/components/plan/HomePlanCard";
 import { HomePlanCardEmpty, HomePlanCardView } from "@/components/plan/HomePlanCardView";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
@@ -146,6 +147,7 @@ export default async function Home(props: PageProps<"/">) {
     // 背景要鋪滿整個寬度，所以外層不設 max-w；內容區再收回 max-w-3xl。
     // pb 留出海浪的高度，內容不會壓在波紋上。
     <main className="relative isolate flex w-full flex-1 flex-col overflow-hidden">
+      <AnswersRefreshOnMount />
       <HomeBackdrop />
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pt-16 pb-44 text-center md:pb-56">
         <h1 className="text-hero font-bold tracking-tight text-blue-deep">多保命 護理國考題庫</h1>

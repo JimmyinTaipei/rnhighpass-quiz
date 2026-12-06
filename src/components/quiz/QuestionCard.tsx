@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
+import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   OPTION_KEYS,
   isAnswerCorrect,
@@ -157,6 +158,7 @@ export function QuestionCard({
     if (isLoggedIn) {
       startTransition(async () => {
         const result = await submitAnswer(question.id, key, correct, mode);
+        if (result.ok) markAnswersDirty();
         setSaveNote(result.ok ? null : "作答紀錄儲存失敗，但不影響你看解析");
       });
     }
