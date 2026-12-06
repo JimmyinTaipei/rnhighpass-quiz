@@ -29,7 +29,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 14 章分娩期異常的護理(書頁 685–743)、第 10 章引產與催生(書頁 362–369)
+  - title: 華杏《產科護理學》第 14 章分娩期異常的護理、第 10 章引產與催生
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: ACOG／SMFM Obstetric Care Consensus No. 1：Safe Prevention of the Primary Cesarean Delivery. Obstet Gynecol 2014;123:693–711
     url: https://doi.org/10.1097/01.AOG.0000444441.04111.1d

@@ -19,7 +19,7 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 華杏《內外科護理學》下冊，第 17 章肌肉骨骼系統疾病之護理，第一節肌肉骨骼系統之基本概念(書頁 507–520)
+  - title: 華杏《內外科護理學》下冊，第 17 章肌肉骨骼系統疾病之護理，第一節肌肉骨骼系統之基本概念
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: OpenStax《Anatomy and Physiology 2e》Ch10 Muscle Tissue、Ch11 The Muscular System
     url: https://openstax.org/details/books/anatomy-and-physiology-2e

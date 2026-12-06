@@ -19,7 +19,7 @@ summary: |
   制酸劑鎂鹽腹瀉、鋁鹽便秘；sucralfate 在酸性環境作用；misoprostol 預防 NSAID 潰瘍、孕婦禁用
   止吐用 5-HT3 拮抗劑；瀉劑分容積、滲透、刺激、軟便、潤滑；loperamide 是不進中樞的類鴉片止瀉藥；lactulose 酸化腸道減少氨吸收
 references:
-  - title: 華杏《內外科護理學》下冊，第 16 章消化系統疾病之護理(書頁 344–389，胃食道逆流與消化性潰瘍醫療處置)
+  - title: 華杏《內外科護理學》下冊，第 16 章消化系統疾病之護理(胃食道逆流與消化性潰瘍醫療處置)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: OpenStax. Pharmacology，Gastrointestinal System Drugs 相關章節(CC BY 4.0)
     note: 僅作為撰寫參考

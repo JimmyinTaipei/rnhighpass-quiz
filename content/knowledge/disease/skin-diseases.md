@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-24
 references:
-  - title: 華杏《內外科護理學》下冊，第 21 章皮膚系統疾病之護理，皮膚評估、皮膚炎與乾癬、皮膚腫瘤(書頁 1039–1043、1072–、1091–)
+  - title: 華杏《內外科護理學》下冊，第 21 章皮膚系統疾病之護理，皮膚評估、皮膚炎與乾癬、皮膚腫瘤
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: American Academy of Dermatology, Sunscreen FAQs
     url: https://www.aad.org/sun-protection/sunscreen-faqs

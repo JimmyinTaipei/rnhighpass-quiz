@@ -24,7 +24,7 @@ references:
     url: https://www.cdc.gov.tw/Bulletin/Detail/cKtd2It31EpIrEFt2V-ZvQ?typeid=48
   - title: "UpToDate：Tuberculosis infection (latent tuberculosis) in adults: Approach to diagnosis (screening)(2026)"
     url: https://www.uptodate.com/contents/tuberculosis-infection-latent-tuberculosis-in-adults-approach-to-diagnosis-screening
-  - title: 衛生福利部疾病管制署《空氣傳染防護措施》(2013)
+  - title: 衛生福利部疾病管制署《空氣傳染防護措施》
     note: 使用者提供之 PDF
   - title: 衛生福利部疾病管制署：我國現行兒童預防接種時程(114 年 1 月)
     note: 使用者提供之 PDF

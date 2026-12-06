@@ -12,7 +12,7 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 10 章 流行病學於社區衛生護理之應用(書頁 243–264)
+  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 10 章 流行病學於社區衛生護理之應用
     note: 疾病自然史五期與圖 10-1 三段五級、篩檢指標公式、Gordon 三角、MacMahon 網狀(1970)、Mausner 輪狀、陳建仁螺狀(1999)、人時地、前瞻／回溯／橫斷、臨床與社區試驗優缺點、因果判定條件(強度、一致性、時序性、生物知識、特定性)；只用來核對，本頁敘述與表格為自行整理
   - title: CDC. Principles of Epidemiology in Public Health Practice, 3rd ed.(2012；美國政府出版品)
     url: https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/index.html
@@ -101,7 +101,7 @@ references:
 
 :::
 
-- 傳染病人早期診斷治療，對病人是**次段**，對社區其他易感者則有**初段**的效果（課本 p.248）
+- 傳染病人早期診斷治療，對病人是**次段**，對社區其他易感者則有**初段**的效果
 - 教導**已有高血壓**的老人按時服藥：國考 106-2 補考把它歸次段（控制疾病），嚴格說也可以算限制殘障；這題的答案是「逃生路徑屬次段」錯
 - **用字陷阱**：題目寫「三段五級的**第三級**」是指五級的第 3 級（早期診斷），不是「第三段（末段）預防」；108-2 青少女懷孕題答「早期發現懷孕青少女」
 - 五級的完整內容與「定期體檢屬第一級」的課本說法見 [[nursing-concepts-health#five-levels]]；各疾病的三段五級見 [[hypertension#prevention]]、[[diabetes#prevention]]、[[cancer#prevention-levels]]

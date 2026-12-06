@@ -22,7 +22,7 @@ references:
   - title: 學校衛生法施行細則第 14 條
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020051
     note: 健康促進活動內容
-  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 14 章 學校衛生護理(書頁 323–356)
+  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 14 章 學校衛生護理
     note: 行政組織、傳統學校衛生計畫與健康促進學校、學校護理角色(Wold 1981)；只用來核對，本頁為自行整理
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點

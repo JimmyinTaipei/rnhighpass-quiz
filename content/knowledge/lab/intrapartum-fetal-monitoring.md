@@ -17,7 +17,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 10 章待產及分娩的護理評估，胎心音的監測(書頁 355–360)
+  - title: 華杏《產科護理學》第 10 章待產及分娩的護理評估，胎心音的監測
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: Macones GA, et al. The 2008 National Institute of Child Health and Human Development workshop report on electronic fetal monitoring. Obstet Gynecol 2008;112:661–666
     url: https://doi.org/10.1097/AOG.0b013e3181841395

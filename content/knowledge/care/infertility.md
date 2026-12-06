@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 16 章不孕症護理(書頁 773–791)
+  - title: 華杏《產科護理學》第 16 章不孕症護理
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: Practice Committee of the American Society for Reproductive Medicine. Definitions of infertility and recurrent pregnancy loss：a committee opinion. Fertil Steril 2020;113:533–535
     url: https://doi.org/10.1016/j.fertnstert.2019.11.025

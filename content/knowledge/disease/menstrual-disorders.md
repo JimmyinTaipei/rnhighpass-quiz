@@ -17,7 +17,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 17 章第一節經期相關疾病、第二節停經與更年期相關症狀(書頁 795–800)
+  - title: 華杏《產科護理學》第 17 章第一節經期相關疾病、第二節停經與更年期相關症狀
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: Munro MG, et al. The two FIGO systems for normal and abnormal uterine bleeding symptoms and classification of causes of abnormal uterine bleeding in the reproductive years：2018 revisions. Int J Gynaecol Obstet 2018;143:393–408
     url: https://doi.org/10.1002/ijgo.12666

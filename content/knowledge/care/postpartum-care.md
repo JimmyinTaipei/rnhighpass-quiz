@@ -11,7 +11,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 12 章第三節 產後期婦女的照護(書頁 478–508：BUBBLEHE、表 12-3 產後運動、避孕、坐月子)、第四節 剖腹生產(書頁 514–521)
+  - title: 華杏《產科護理學》第 12 章第三節 產後期婦女的照護(BUBBLEHE、表 產後運動、避孕、坐月子)、第四節 剖腹生產
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: World Health Organization. WHO recommendations on maternal and newborn care for a positive postnatal experience(2022)
     url: https://www.who.int/publications/i/item/9789240045989

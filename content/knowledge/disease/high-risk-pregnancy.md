@@ -22,7 +22,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 13 章高危險孕婦的護理(書頁 599–683)
+  - title: 華杏《產科護理學》第 13 章高危險孕婦的護理
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: ACOG Practice Bulletin No. 222：Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020;135:e237–e260
     url: https://doi.org/10.1097/AOG.0000000000003891

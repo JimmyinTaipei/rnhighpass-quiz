@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 10 章待產及分娩的護理評估(書頁 347–373)、第 11 章待產及分娩的護理(書頁 375–457)
+  - title: 華杏《產科護理學》第 10 章待產及分娩的護理評估、第 11 章待產及分娩的護理
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: World Health Organization. WHO recommendations：Intrapartum care for a positive childbirth experience(2018)
     url: https://www.who.int/publications/i/item/9789241550215

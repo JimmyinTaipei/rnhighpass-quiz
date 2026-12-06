@@ -21,7 +21,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 3 章胚胎及胎兒的發育(書頁 77–119)
+  - title: 華杏《產科護理學》第 3 章胚胎及胎兒的發育
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: OpenStax《Anatomy and Physiology 2e》Ch28 Development and Inheritance
     url: https://openstax.org/details/books/anatomy-and-physiology-2e

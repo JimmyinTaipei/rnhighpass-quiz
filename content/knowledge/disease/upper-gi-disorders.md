@@ -20,8 +20,8 @@ chapters:
 reviewed: false
 updated: 2026-10-22
 references:
-  - title: 華杏《內外科護理學》下冊，第 16 章消化系統疾病之護理，第二節口腔及食道疾病(書頁 339–363)、第三節胃部及十二指腸疾病(書頁 364–389)
-    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；傾倒症候群時間與飲食依書頁 373–375
+  - title: 華杏《內外科護理學》下冊，第 16 章消化系統疾病之護理，第二節口腔及食道疾病、第三節胃部及十二指腸疾病
+    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；傾倒症候群時間與飲食依
   - title: Katz PO, et al. ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease. Am J Gastroenterol 2022;117:27–56
     url: https://pmc.ncbi.nlm.nih.gov/articles/8754510
     note: PPI 8 週試驗、餐前 30–60 分鐘服用、生活型態建議
@@ -156,7 +156,7 @@ references:
 ## 消化性潰瘍 {#peptic-ulcer}
 
 - 定義：胃或十二指腸黏膜缺損深達黏膜肌層以下；**消化性潰瘍＝胃潰瘍＋十二指腸潰瘍**（口腔、食道潰瘍不算）
-- 原因：**幽門螺旋桿菌**與**長期 aspirin、NSAID、類固醇**最常見；其他：胃泌素瘤、吸菸、壓力（《內外科護理學》下冊 p.368）
+- 原因：**幽門螺旋桿菌**與**長期 aspirin、NSAID、類固醇**最常見；其他：胃泌素瘤、吸菸、壓力（《內外科護理學》）
 
 :::table{#kb-upper-gi-disorders-peptic-ulcer-19e38c3a title="上消化道疾病：食道、胃與十二指腸｜消化性潰瘍：比較／胃潰瘍／十二指腸潰瘍"}
 
@@ -224,7 +224,7 @@ references:
 
 ## 傾倒症候群 {#dumping}
 
-- 胃切除（尤其 **Billroth II 胃空腸吻合**）後失去幽門控制，食物**快速進入空腸**；症狀可持續 6–12 個月（《內外科護理學》下冊 p.374–375）
+- 胃切除（尤其 **Billroth II 胃空腸吻合**）後失去幽門控制，食物**快速進入空腸**；症狀可持續 6–12 個月（《內外科護理學》）
 
 :::table{#kb-upper-gi-disorders-dumping-ea2ee350 title="上消化道疾病：食道、胃與十二指腸｜傾倒症候群：早期／晚期"}
 

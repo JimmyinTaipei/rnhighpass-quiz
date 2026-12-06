@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 華杏《內外科護理學》下冊，第 17 章：評估(書頁 515–)、關節成形術 561–571、退化性關節炎約 607–614、腕隧道症候群 652
+  - title: 華杏《內外科護理學》下冊，第 17 章：評估、關節成形術、退化性關節炎、腕隧道症候群
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Kolasinski SL, et al. 2019 ACR/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee(AAFP 2021 摘要)"
     url: https://www.aafp.org/pubs/afp/issues/2021/0115/p120.html

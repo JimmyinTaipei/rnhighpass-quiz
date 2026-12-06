@@ -15,7 +15,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 15 章 產後期異常的護理(書頁 745–771：產後出血 747、產後感染與乳腺炎 755–764、血栓性靜脈炎 766)；第 12 章第二節 產後情緒(書頁 475–476)
+  - title: 華杏《產科護理學》第 15 章 產後期異常的護理(產後出血、產後感染與乳腺炎、血栓性靜脈炎)；第 12 章第二節 產後情緒
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: ACOG Practice Bulletin No. 183：Postpartum Hemorrhage. Obstet Gynecol 2017;130:e168–e186
     url: https://doi.org/10.1097/AOG.0000000000002351

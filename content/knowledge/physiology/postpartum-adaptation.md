@@ -10,7 +10,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 12 章第一節 產後期婦女的生理變化(書頁 465–472)、第三節 產後期婦女的照護(書頁 478–488)
+  - title: 華杏《產科護理學》第 12 章第一節 產後期婦女的生理變化、第三節 產後期婦女的照護
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: World Health Organization. WHO recommendations on maternal and newborn care for a positive postnatal experience(2022)
     url: https://www.who.int/publications/i/item/9789240045989

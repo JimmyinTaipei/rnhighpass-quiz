@@ -13,7 +13,7 @@ alsoIn: [fundamentals]
 reviewed: false
 updated: 2026-09-28
 references:
-  - title: 衛生福利部疾病管制署《抗生素管理手冊》(防疫學苑系列 019，2015)
+  - title: 衛生福利部疾病管制署《抗生素管理手冊》(防疫學苑系列，2015)
     note: 使用者提供之 PDF
   - title: "UpToDate：Beta-lactam antibiotics: Mechanisms of action and resistance and adverse effects(2026)"
     url: https://www.uptodate.com/contents/beta-lactam-antibiotics-mechanisms-of-action-and-resistance-and-adverse-effects

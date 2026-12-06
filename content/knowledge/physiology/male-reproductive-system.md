@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 2 章第三節男性生殖系統(書頁 67–75)
+  - title: 華杏《產科護理學》第 2 章第三節男性生殖系統
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: OpenStax《Anatomy and Physiology 2e》Ch27.1 Anatomy and Physiology of the Male Reproductive System；Ch28 Development
     url: https://openstax.org/details/books/anatomy-and-physiology-2e
@@ -96,7 +96,7 @@ references:
 
 - 一個初級精母細胞產生 **4 個精子**；一個初級卵母細胞只產生 1 個卵（比較見 [[female-reproductive-system#oogenesis]]）
 - 全程約 **64–74 天**（約 2 個多月）；所以影響精子的因素（發燒、藥物、熱）要 2–3 個月後才反映在精液分析
-- 精子在女性生殖道約可存活 **3 天**（課本書頁約 496）
+- 精子在女性生殖道約可存活 **3 天**
 
 ::questions{ids="112-2_BM_015,107-1_BM_011,106-2_makeup_BM_027,105-1_BM_025"}
 

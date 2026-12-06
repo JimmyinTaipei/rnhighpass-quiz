@@ -22,7 +22,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 17 章第三節婦科腫瘤(子宮肌瘤 800–805)、第四節其他婦科疾病(子宮內膜異位症 832、器質性疾病與子宮脫垂 849–855)
+  - title: 華杏《產科護理學》第 17 章第三節婦科腫瘤(子宮肌瘤)、第四節其他婦科疾病(子宮內膜異位症、器質性疾病與子宮脫垂)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；子宮切除術前準備、術中姿勢與子宮托位置依課本(PDF 808、854)
   - title: Robbins Basic Pathology 9th ed., Ch19 Female Genital System and Breast
     note: 只用來核對病理定義(腺肌症、內膜異位、畸胎瘤、纖維腺瘤)，未使用其文字與圖

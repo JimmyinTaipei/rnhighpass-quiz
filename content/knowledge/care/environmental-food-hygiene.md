@@ -13,9 +13,9 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 25 章 環境及食品衛生(書頁 669–720)
+  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 25 章 環境及食品衛生
     note: 自來水處理程序與曝氣、汙水三級處理、5R 與垃圾前／中間／最終處理、醫療廢棄物表 25-5、房屋衛生(表 25-12 二氧化碳與生理反應、換氣、溫溼度、採光、表 25-16 噪音)、室內空氣品質與 SBS、食品衛生與食安五環、基因改造食品 FAO 評估原則、反式脂肪、公害四類與影響因素、PSI、PM2.5 十級、AQI 六級、酸雨 pH < 5.5、溫室效應與京都議定書；只用來核對，本頁表格與敘述為自行整理
-  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 14 章 學校衛生護理(書頁 323–356)
+  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 14 章 學校衛生護理
     note: 教室桌面照度不低於 500 Lux、黑板面不低於 750 Lux、窗戶至少占建坪 1/5、相對溼度 60–65%、噪音控制在 50 分貝以下
   - title: 室內空氣品質標準(2012-11-23)
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0130005
@@ -115,7 +115,7 @@ references:
 
 ## 垃圾與廢棄物處理 {#waste}
 
-- 原則「**減毒、減廢**」；5R：**減量**(reduce)、**再使用**(reuse)、**回收**(recycle)、**再生**(regeneration)、**拒絕**(refuse)（課本 p.679）；自備餐具＝再使用
+- 原則「**減毒、減廢**」；5R：**減量**(reduce)、**再使用**(reuse)、**回收**(recycle)、**再生**(regeneration)、**拒絕**(refuse)；自備餐具＝再使用
 
 :::table{#kb-environmental-food-hygiene-waste-27c77e4b title="環境與食品衛生｜垃圾與廢棄物處理：階段／方法"}
 
@@ -149,9 +149,9 @@ references:
 
 ### 房屋衛生條件 {#housing-conditions}
 
-:::table{#kb-environmental-food-hygiene-housing-conditions-040e5690 title="環境與食品衛生｜房屋衛生條件：條件／重點（課本 p.689–691）"}
+:::table{#kb-environmental-food-hygiene-housing-conditions-040e5690 title="環境與食品衛生｜房屋衛生條件：條件／重點"}
 
-| 條件 | 重點（課本 p.689–691） |
+| 條件 | 重點 |
 |---|---|
 | 空氣 | 室內 CO₂ 最大容許 **0.1%**；自然換氣開口 ≥ 地板面積 1/20 |
 | 溫度 | 夏 20–24 ℃、冬 16–20 ℃；冷暖氣室內外溫差 4–6 ℃ |
