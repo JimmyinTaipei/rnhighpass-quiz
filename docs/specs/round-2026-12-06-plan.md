@@ -435,7 +435,8 @@ Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標�
 | A-2 首次進站三選一 | ✅ 合併 67780e0，部署 eea47125 |
 | B-3 章節段落對照 | ✅ 12-06 審過、合併 main 6f60d1f，部署 eea47125；6 節待使用者確認見 `docs/specs/c1/unmapped.md` 第四節（不擋上線） |
 | H-8 導覽 | ✅ 合併 4548507，部署 eea47125 |
-| H-9 → H-4、H-5 → H-6 → H-7 → A-5 → A-6 → B-4 → A-3 → A-4 | ⬜ 單線順序（12-06 加入：S-2 外部檢測第 2 次、H-6 課本頁碼、H-7 題庫標點、H-8 導覽、A-5 題本拆分、A-6 國考目標封存與刪除、H-9 Dev mode 側欄、B-4 比較表收藏與正式頁；S-2 要在 H-4 前，兩包都改章節測驗結果頁）；E-1 網頁操作檢測等使用者說才跑 |
+| H-9、H-4、H-5（含 shot.mjs） | ✅ 12-06 審過、合併 main d73b0af，部署 798f5f7a |
+| H-6 → H-7 → A-5 → A-6 → B-4 → A-3 → A-4 | ⬜ 單線順序（12-06 加入：S-2 外部檢測第 2 次、H-6 課本頁碼、H-7 題庫標點、H-8 導覽、A-5 題本拆分、A-6 國考目標封存與刪除、H-9 Dev mode 側欄、B-4 比較表收藏與正式頁；S-2 要在 H-4 前，兩包都改章節測驗結果頁）；E-1 網頁操作檢測等使用者說才跑 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
 
@@ -501,4 +502,91 @@ commit 到自己的分支（訊息 `<包>：…`，例 `A-1：期中期末模式
 依序做 H-1、H-2、H-3，每包各一個 commit（訊息 H-1：…），各寫一份 docs/specs/round-1206/report-H-<n>.md。
 只照規格做，規格沒寫的做法不要自己擴充；遇到要改資料庫、要改作答流程或規格寫不清楚，停下來回報。
 三包做完停下來等審核。
+```
+
+### 12-06 下午之後的批次（單線，依序貼，一包審過再貼下一包）
+
+共同規則：一次只跑一條線、只開一個 dev server；Antigravity 不跑 build／deploy；截圖用 `scripts/shot.mjs`（H-5 起，headless Chrome，不接使用者的 Chrome）；做完照第六節寫 report、commit 到自己的分支，**停下來等審核，不要合併、不要部署**
+
+#### 1. H-6 課本頁碼（hydrogen，medium）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js）的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md 第三節、第五節 H-6、第六節、第七節「12-06 下午之後的批次」共同規則，以及 AGENTS.md 的知識庫寫作格式。
+在 ../rnhighpass-quiz-h：git status --short 必須是空的，然後 git checkout -B h-6-textbook-pages main，port 3400。
+只做 H-6：先寫 scripts/strip-textbook-pages.py 跑 dry-run，存 docs/specs/round-1206/h6-dryrun.txt，再 --write。
+只刪課本頁碼，指引與期刊頁碼不動，書名與章節保留，知識頁其他內容不動。腳本處理不了的列出來手改，判斷不了的列進 report 不要猜。
+截圖用 scripts/shot.mjs。做完寫 report-H-6.md 並 commit，停下來等審核。
+```
+
+#### 2. H-7 題庫標點（hydrogen，medium）
+
+開工條件：題庫 repo（多保命護理分章）`git status --short` 是空的。12-06 晚上 Opus 看到使用者自己的未 commit 改動還在（106-1、107-1 basic_med、病理 Ch02、題目修正紀錄、考畢題答-2/），**使用者先處理再貼**
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站）與題庫 repo 的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md 第五節 H-7、第六節、第七節「12-06 下午之後的批次」共同規則。
+題庫 repo：/Users/jimmy/Projects/多保命護理分章（本地檔案是唯一真實來源）。網站 repo 工作目錄 ../rnhighpass-quiz-h，分支 git checkout -B h-7-bank-punct main。
+開工前照 H-7 第 6 點：題庫 repo git status --short 不是空的就停下來回報，不要動也不要 commit 別人的改動；是空的才先跑 pull_web_edits.py（先預覽再 --write），單獨 commit。
+規則從後醫 punctuation.py 移植成 scripts/_tools/normalize_bank_punct.py，不要 import 後醫的程式。只改 sol: 與 tables/，不改 ques、選項、ans、ID 等欄位。
+先 dry-run 存 docs/specs/round-1206/h7-dryrun.txt，再 --write → 02_sync_01_to_02.py → 題庫各科分開 commit → 網站跑 database/scripts/export_all_static.sh（不用 sync_all）並 commit 靜態檔。
+驗收照 H-7 第 5 點，ID 與 ans 前後必須 0 差異。做完寫 report-H-7.md，停下來等審核。
+```
+
+#### 3. A-5 錯題管理與收藏本（Neon，high）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 A-5、第六節、第七節「12-06 下午之後的批次」共同規則）
+2. docs/ui-system.md、src/lib/nav-items.ts、src/lib/spaced-review.ts、src/app/(site)/mistakes/
+在 ../rnhighpass-quiz-d：git status --short 必須是空的，然後 git checkout -B a-5-favorites main，port 3200。
+只做 A-5。純畫面與路由拆分：不寫 migration、不改資料庫、不新增查詢（supabase-usage-audit --strict 要 0 新增）。
+站內連到 /mistakes 的地方逐一判斷，清單寫進 report。截圖用 scripts/shot.mjs。
+做完寫 docs/specs/round-1206/report-A-5.md 並 commit，停下來等審核。
+```
+
+#### 4. A-6 國考目標封存與刪除（Neon，medium）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 A-6、第六節、第七節「12-06 下午之後的批次」共同規則）、docs/ui-system.md、src/lib/plan-data.ts、src/app/(site)/plan/。
+在 ../rnhighpass-quiz-d：git status --short 必須是空的，然後 git checkout -B a-6-archived-plan main（A-5 已合併後才開始），port 3200。
+只做 A-6。不寫 migration、不新增查詢（封存的國考目標從同一次讀取保留下來）；刪除只刪 user_plans 那一筆，作答紀錄、錯題、收藏都不動。
+驗收照 A-6 第 6 點，已登入與未登入各跑一次流程。截圖用 scripts/shot.mjs。
+做完寫 report-A-6.md 並 commit，停下來等審核。
+```
+
+#### 5. B-4 比較表正式頁與收藏（Neon，high）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 B-4、第六節、第七節「12-06 下午之後的批次」共同規則）
+2. docs/ui-system.md、src/app/(site)/tables/、收藏相關元件（FavoriteButton、FavoritesProvider）
+3. 題庫 repo 的 merge-ledger.json（只讀，建置時產生 kb → tbl 對照 JSON，執行時不讀題庫 repo）
+在 ../rnhighpass-quiz-s1：git status --short 必須是空的，然後 git checkout -B b-4-table-canonical main（A-5 已合併後才開始，收藏本的表格分頁要一起改），port 3300。
+只做 B-4。不寫 migration、不改資料庫；只有 PDF 有的表不放收藏星號。
+驗收照 B-4 第 6 點，supabase-usage-audit --strict 要 0 新增。截圖用 scripts/shot.mjs。
+做完寫 report-B-4.md 並 commit，停下來等審核。
+```
+
+#### 6. A-3 章節弱點（Neon，high；12/20 前做不完就移到發布後）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 A-3、第六節、第七節「12-06 下午之後的批次」共同規則）、docs/ui-system.md、統計頁「弱點章節」的現有算法、src/app/(site)/plan/。
+在 ../rnhighpass-quiz-d：git status --short 必須是空的，然後 git checkout -B a-3-chapter-weak main，port 3200。
+只做 A-3：國考目標不加「依章節」；目標頁加「章節弱點」區塊（目標範圍內、作答 ≥ 5 題、正確率低到高前 5 名、每列「做錯題」「讀重點」），沿用現有算法與已讀進來的作答資料，不新增查詢。
+截圖用 scripts/shot.mjs（國考與學校考試目標各一張，淺深色）。做完寫 report-A-3.md 並 commit，停下來等審核。
+```
+
+#### 7. A-4 國考趨勢與章節統計（Neon，high；12/20 前做不完就移到發布後）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第三節、第五節 A-4、第六節、第七節「12-06 下午之後的批次」共同規則）、docs/ui-system.md、database/scripts/export_all_static.sh 與它產生的 public/content-data 格式。
+在 ../rnhighpass-quiz-d：git status --short 必須是空的，然後 git checkout -B a-4-trends main，port 3200。
+只做 A-4：趨勢（近 5 年 N 題、前 5 年 M 題＋小長條）放考點地圖頁首；科目頁章節列加歷年題數、近 5 年題數、我的作答數與正確率。題數在匯出靜態檔時算好，執行時不查資料庫；我的作答數沿用已讀進來的資料。
+先照建議做，畫面截圖給使用者看再調。截圖用 scripts/shot.mjs。做完寫 report-A-4.md 並 commit，停下來等審核。
 ```
