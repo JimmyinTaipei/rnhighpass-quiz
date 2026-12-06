@@ -17,6 +17,7 @@ import {
 import { QuestionCard } from "./QuestionCard";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
+import { markAnswersDirty } from "@/lib/answer-refresh";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
 import { useIsClient } from "@/lib/use-is-client";
 import {
@@ -162,7 +163,9 @@ export function ChapterQuizRunner({
     const rows = pendingRows();
     if (!latest.current.isLoggedIn || rows.length === 0) return;
     rows.forEach((r) => recordedRef.current.add(r.questionId));
-    void submitAnswers(rows, latest.current.mode);
+    void submitAnswers(rows, latest.current.mode).then((result) => {
+      if (result.ok) markAnswersDirty();
+    });
   }, [pendingRows]);
 
   // 從側邊欄、頁籤等攔不到的連結離開：照預設(記錄)寫入

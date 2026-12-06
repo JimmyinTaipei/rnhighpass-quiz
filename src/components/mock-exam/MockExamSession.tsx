@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { isAnswerCorrect, OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
 import { submitAnswers } from "@/lib/actions";
+import { markAnswersDirty } from "@/lib/answer-refresh";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
 import {
@@ -144,7 +145,9 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
       const selected = session.answers[q.id];
       return selected ? [{ questionId: q.id, selectedOption: selected, isCorrect: isAnswerCorrect(q.answer, selected) }] : [];
     });
-    void submitAnswers(rows, "mock");
+    void submitAnswers(rows, "mock").then((result) => {
+      if (result.ok) markAnswersDirty();
+    });
   }, [simplified, session, finishedAt, questions, paperSlug, groupId]);
 
   const inProgress = phase === "exam" || phase === "overview";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { GuestPlanPageView } from "@/components/plan/GuestPlanPageView";
+import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import { PlanHubView } from "@/components/plan/PlanHubView";
 import { PageHeader } from "@/components/ui/page";
 import { LinkButton, Notice } from "@/components/ui/primitives";
@@ -275,15 +276,18 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     requestedTab ?? (plansResult.national ? "national" : "school");
 
   return (
-    <PlanHubView
-      initialTab={initialTab}
-      nationalPlan={plansResult.national}
-      activeSchoolPlans={plansResult.activeSchool}
-      archivedSchoolPlans={plansResult.archivedSchool}
-      subjects={subjects}
-      chapters={chapters}
-      answerEntries={toCompactAnswerEntries(answerData.states)}
-      todayIso={todayIso}
-    />
+    <>
+      <AnswersRefreshOnMount />
+      <PlanHubView
+        initialTab={initialTab}
+        nationalPlan={plansResult.national}
+        activeSchoolPlans={plansResult.activeSchool}
+        archivedSchoolPlans={plansResult.archivedSchool}
+        subjects={subjects}
+        chapters={chapters}
+        answerEntries={toCompactAnswerEntries(answerData.states)}
+        todayIso={todayIso}
+      />
+    </>
   );
 }
