@@ -107,7 +107,7 @@ async function DueReview() {
         </div>
       ) : (
         <ChapterQuizRunner
-          scopeLabel={`今日複習・${questions.length} 題${schedule.due.length > DUE_LIMIT ? `(共 ${schedule.due.length} 題到期)` : ""}`}
+          scopeLabel={`今日複習・${questions.length} 題${schedule.due.length > DUE_LIMIT ? `（共 ${schedule.due.length} 題到期）` : ""}`}
           questions={questions}
           knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
           isLoggedIn={!!user}

@@ -10,7 +10,7 @@ type Mode = "zh" | "en" | "quiz";
 const MODES: { id: Mode; label: string }[] = [
   { id: "zh", label: "中文" },
   { id: "en", label: "English" },
-  { id: "quiz", label: "隱藏(自我測驗)" },
+  { id: "quiz", label: "隱藏（自我測驗）" },
 ];
 
 /**
