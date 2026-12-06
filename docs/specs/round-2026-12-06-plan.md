@@ -206,6 +206,28 @@ pnpm dev -p 3200   # 線 A；線 B 用 3300、線 H 用 3400、線 C 用 3500；
 6. 驗收：`node --experimental-strip-types scripts/test-quiz-utils.ts` 全過且「新舊判斷不一致 0 題」；在 `/dev/quiz?chapter=412` 用 console 呼叫 server action 傳 `isCorrect: true` 但選錯答案，說明寫進去的是錯（本機沒登入的話，寫一段說明＋用單元測試覆蓋重算函式即可）；`pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`、`node scripts/supabase-usage-audit.mjs --strict`（0 新增查詢）；寫 `report-S-1.md`
 7. 3,000 人用量：每次交卷多一次讀靜態答案（Worker 記憶體快取），Supabase 0 新增
 
+### S-2　外部檢測第 2 次修補（作答寫入失敗、Workers 快取）　Neon high
+
+來源：網頁版 AI 看 code（commit 0dd2924，重點區域「作答狀態」），8 條。Opus 12-06 對過 main：1～5 屬實（1、4 是 S-1 新引入），6～8 屬實但影響小、改法簡單，一起做
+
+1. **拿掉跨請求共用的讀取中 Promise**（`src/lib/answer-grading.ts` 的 `inFlight`）：模組層級 Map 讓 B 請求 await A 請求的 `ASSETS.fetch`，Workers 不允許跨請求共用 I/O（會警告或卡住）。原本 `static-source.ts` 刻意用 React `cache()` 只在單次請求內快取。改法：刪掉 `inFlight`；`paperCache` 只存解析完的純資料（Map）可以保留；同一次呼叫內的重複考卷用區域變數去重
+2. **作答送不出去時不能當成已記錄**（`ChapterQuizRunner` `flush()`、`MockExamSession` 交卷 effect；這是 S-1 之前就有的問題）：
+   1. 現在先把題號放進 `recordedRef`／寫 localStorage 旗標，再送出；送出失敗（`!result.ok` 或例外）就再也不補送，結果頁還寫「作答已記錄」
+   2. 改法：加一個「待送出」暫存（localStorage `answers:outbox:v1`，存 `{questionId, selectedOption, at}` 陣列，同題只留最新，上限 2,000 筆）。送出失敗或例外 → 放進 outbox，並把題號從 `recordedRef` 拿掉；成功才寫模擬考的「已記錄」旗標
+   3. 主站 layout 掛一個小 client 元件：已登入且 outbox 不是空的才送（頁面載入時、`online` 事件時各一次），成功就清掉；未登入不送、不清
+   4. 章節測驗結果頁文案依實際狀態：「儲存中…」→「作答已記錄…」／「網路不穩，作答先存在這台裝置，連上網路後會自動補送」；模擬考成績頁同樣一行
+   5. 3,000 人用量：只有失敗時才多送，正常路徑不變
+3. **`submitAnswers` 加上限**：單次 `rows` 最多 1,000 筆（超過回 `{ ok: false, reason: "too_many_rows" }`）；考卷代號先用 `meta.json` 的考卷清單過濾（不存在的不去讀檔），單次最多 60 份不同考卷
+4. **送分判斷統一**：`QuestionCard`（169、245 行附近）、`mock-exam/ResultView`（15、99 行附近）改用 `isBonusAnswer()`；解析不出且不是送分時，畫面顯示原始答案字串、不要四個選項全綠。管理員 `updateQuestion` 存檔時驗證 `answer` 必須是送分或解析得出字母
+5. **模擬考計時**：確認頁（有未交卷存檔）也要倒數；按「繼續作答」前先檢查剩餘時間 ≤ 0 就直接交卷；計時 effect 啟動時先同步 tick 一次；`restore()` 逾時自動交卷時依 `simplified` 決定進 `result` 還是 `ended`
+6. **localStorage 髒資料與共用電腦**：`PracticeSetup` `readSaved()` 補純物件檢查；`validateSession()` 濾掉不在本卷的 `answers`／`marks` 鍵、`zoom` 夾在 70–200；主站模擬考（`simplified`）的 storage key 加上使用者 id（未登入用 `guest`），避免 A 帳號的存檔被 B 帳號交卷
+7. **計時負數**：`formatClock` 與結果頁 `spent` 都 `Math.max(0, …)`
+8. 驗收：
+   1. 單元測試（沿用 `scripts/test-quiz-utils.ts` 的跑法，另開 `scripts/test-answer-outbox.ts`）：outbox 加入、同題覆蓋、上限、成功清除；`prepareGradedRows` 不存在考卷不讀檔、超過上限回錯
+   2. 本機：DevTools 切離線 → 章節測驗交卷 → 結果頁顯示「先存在這台裝置」→ 恢復連線 → outbox 清空（未登入的話用 mock 的 `submitAnswers` 失敗路徑，說明怎麼驗的）
+   3. 模擬考：剩 5 秒時離開、等 10 秒再進，確認頁時間有在走、按繼續直接交卷
+   4. `pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`、`node scripts/supabase-usage-audit.mjs --strict`（0 新增查詢）；寫 `report-S-2.md`
+
 ### H-1　分頁標題補完　hydrogen low
 
 `/k/[slug]` 知識卡、科目頁的 `<title>` 寫出具體名稱（例「心衰竭｜多保命護理測驗」「內外科護理學｜多保命護理測驗」），照其他頁現有的 `generateMetadata` 寫法。驗收：瀏覽器分頁標題截圖
@@ -306,7 +328,7 @@ Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標�
 | S-1 外部檢測修補 | ✅ 12-06 審過、合併 main 414ec59，部署 20c54723 |
 | 待下次資料庫維護 | `sync_runs` 開 RLS＋revoke anon／authenticated；`admins` revoke anon（S-1 回報第六節） |
 | A-2 首次進站三選一 | ✅ 12-06 審過、合併 main 67780e0；未部署（等下一批） |
-| B-3（進行中）→ H-4、H-5 → H-6 → H-7 → A-3 → A-4 | ⬜ 單線順序（H-6 課本頁碼、H-7 題庫標點 12-06 加入）；E-1 網頁操作檢測等使用者說才跑 |
+| B-3（進行中）→ S-2 → H-4、H-5 → H-6 → H-7 → A-3 → A-4 | ⬜ 單線順序（S-2 外部檢測第 2 次、H-6 課本頁碼、H-7 題庫標點 12-06 加入；S-2 要在 H-4 前，兩包都改章節測驗結果頁）；E-1 網頁操作檢測等使用者說才跑 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
 
