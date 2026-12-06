@@ -321,6 +321,21 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 
 12-06 補（A-2 已上線後）：「繼續」放在 hero 的按鈕列（現在「開始讀書」那一列），有「繼續」時它是唯一的 primary 按鈕、「開始讀書」改成 gray；首次進站三選一卡片（A-2）照舊在最上面，兩者同時出現時不要互相擋。未登入只用本機紀錄（知識頁閱讀、本機目標）；已登入沿用首頁現有的那次 `getAnswerData()`，**不新增查詢**。驗收：三種「最近一次」各造一次截圖（淺深色各一張即可）、三者都沒有時不顯示
 
+12-06 審 H-5（`h-5-continue` 370eb4f）後追加，使用者同意：
+
+1. 章節測驗要**至少答 1 題**才寫進「最近一次」（`ChapterQuizRunner` 的 `recentActivity` effect 加 `answeredCount >= 1` 條件；單卷練習 `quiz:last-paper:v1` 同樣規則）。只打開不作答不算；整組做完後仍指向它（點了重新開始），不另外清除
+2. 驗收：打開章節測驗不作答 → 回首頁不出現「繼續」；答 1 題 → 回首頁出現。電腦版淺色各一張
+3. commit 在同一分支 `h-5-continue`，訊息 `H-5：至少答 1 題才記為最近測驗`
+
+### H-9、H-4 截圖補拍　hydrogen medium
+
+H-9、H-4 兩包程式已審過通過，只缺截圖（當時連不上 Chrome）。H-5 用的 headless 腳本可行（自己開 Chrome 執行檔、獨立 `--user-data-dir`、自訂 `--remote-debugging-port`，不接使用者正在用的 Chrome）
+
+1. 把那支腳本整理成 repo 內共用的 `scripts/shot.mjs`（參數：網址清單、輸出資料夾、淺／深色、寬度；用 localStorage 預設值造狀態），之後每包截圖都用它。commit 在 `h-5-continue`
+2. H-9（切到 `h-9-dev-sidebar`）：電腦版 1440 寬，側欄 dev mode 開／關 × 淺／深，共 4 張，檔名 `h9-*.png`；手機 390 寬一張（頂欄 DEV 標記）。dev mode 要登入才開得了的話，用 `/dev/ui` 或 mock 狀態；做不到就說明，不要硬改程式
+3. H-4（切到 `h-4-login-hint`）：未登入，立即對答答錯一題的提示、做完一組的結果頁提示、localStorage `login_hints:v1` 設成 `{"result":3,"wrong":3}` 後兩處都不出現，電腦版淺色各一張，檔名 `h4-*.png`
+4. 截圖 commit 回各自分支、補進各自的 report；一次只開一個 dev server（port 3400），換分支前先關、刪 `.next`
+
 ### H-6　知識頁刪除課本頁碼（備忘錄 29）　hydrogen medium
 
 使用者 12-06 確定交給 hydrogen。範圍只在 `content/knowledge/`（103 篇）；題目詳解、比較表、章節頁沒有課本頁碼（Opus 已查）
