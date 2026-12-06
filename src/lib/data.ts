@@ -17,6 +17,8 @@ import {
   getContentSource,
   type ChapterRef,
   type DiseaseTagSummary,
+  type ExamPaper,
+  type PaperBrowseQuestion,
   type QuestionMeta,
   type QuestionRef,
   type QuizScope,
@@ -25,6 +27,8 @@ import {
 export type {
   ChapterRef,
   DiseaseTagSummary,
+  ExamPaper,
+  PaperBrowseQuestion,
   QuestionMeta,
   QuestionRef,
   QuizScope,
@@ -180,6 +184,14 @@ export async function getQuestionsForScope(scope: QuizScope): Promise<Question[]
 
 export async function getExamSittings(): Promise<string[]> {
   return (await getContentSource()).getExamSittings();
+}
+
+export async function getExamPapers(): Promise<ExamPaper[]> {
+  return (await getContentSource()).getExamPapers();
+}
+
+export async function getExamPaperQuestions(paperKey: string): Promise<PaperBrowseQuestion[] | null> {
+  return (await getContentSource()).getExamPaperQuestions(paperKey);
 }
 
 /**

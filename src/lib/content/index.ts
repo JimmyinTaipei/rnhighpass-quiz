@@ -14,6 +14,7 @@ export type {
   ExamPaperRow,
   KnowledgeCardWithBullets,
   MockQuestion,
+  PaperBrowseQuestion,
   QuestionMeta,
   QuestionRef,
   QuizScope,

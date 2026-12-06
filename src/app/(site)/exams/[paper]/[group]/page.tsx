@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Clock, Play } from "lucide-react";
+import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { ViewControls } from "@/components/reading/ViewControls";
+import { CountLabel, PageHeader } from "@/components/ui/page";
+import { LinkButton } from "@/components/ui/primitives";
+import { answeredIds } from "@/lib/answer-state";
+import {
+  getAnswerData,
+  getCurrentUser,
+  getDiseaseTagsForQuestions,
+  getExamPaperQuestions,
+  getOtherChaptersForQuestions,
+  getTablesForQuestions,
+} from "@/lib/data";
+import { getDevMode } from "@/lib/dev-mode";
+import { knowledgeForQuestions } from "@/lib/knowledge/exam";
+import {
+  isExamGroupId,
+  mockExamPaperHref,
+  paperKeyFromSittingGroup,
+  paperUnansweredQuizHref,
+  resolveSittingKeyParam,
+} from "@/lib/plans";
+import { sittingLabel } from "@/lib/sitting-filter";
+import { EXAM_GROUP_FULL_NAMES } from "@/lib/subject-groups";
+
+export async function generateMetadata(
+  props: PageProps<"/exams/[paper]/[group]">,
+): Promise<Metadata> {
+  const params = await props.params;
+  const sitting = resolveSittingKeyParam(decodeURIComponent(params.paper));
+  const group = decodeURIComponent(params.group);
+  if (!sitting || !isExamGroupId(group)) {
+    return { title: "歷年考題" };
+  }
+  const label = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
+  return {
+    title: `${label}｜歷年考題`,
+    description: `${label}護理師國考歷年考題完整題目與詳解瀏覽`,
+  };
+}
+
+/**
+ * 單張歷年考卷瀏覽頁 `/exams/[paper]/[group]`（B-1）：
+ * - 資料直接讀取 S1 靜態檔 public/content-data/papers/<梯次>_<考科>.json，不查 Supabase 題目
+ * - 依考卷題號順序顯示整卷，沿用章節頁題卡與「直接顯示答案」切換
+ * - 不計時、不交卷；直接顯示答案與「看這一題的答案與詳解」皆不記入作答紀錄（Q4）
+ * - 頁首提供「整卷模擬」與「只做還沒做的題」兩個入口
+ */
+export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[group]">) {
+  const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
+  const sitting = resolveSittingKeyParam(decodeURIComponent(params.paper));
+  const group = decodeURIComponent(params.group);
+  if (!sitting || !isExamGroupId(group)) notFound();
+
+  const paperKey = paperKeyFromSittingGroup(sitting, group);
+  const items = await getExamPaperQuestions(paperKey);
+  if (!items || items.length === 0) notFound();
+
+  const questionIds = items.map((item) => item.question.id);
+  const [user, devMode, tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] =
+    await Promise.all([
+      getCurrentUser(),
+      getDevMode(),
+      getTablesForQuestions(questionIds),
+      getOtherChaptersForQuestions(questionIds, null),
+      getDiseaseTagsForQuestions(questionIds),
+    ]);
+
+  const answerData = user ? await getAnswerData() : null;
+  let answeredCount = 0;
+  if (answerData) {
+    const answeredSet = new Set(answeredIds(answerData.states));
+    for (const qid of questionIds) {
+      if (answeredSet.has(qid)) answeredCount++;
+    }
+  }
+
+  const knowledgeByQuestion = knowledgeForQuestions(questionIds);
+  const reveal = searchParams.reveal === "1";
+  const paperTitle = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
+
+  return (
+    <main data-group={group} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <PageHeader
+        title={paperTitle}
+        subtitle={
+          <Link href="/exams" className="hover:text-subj-deep">
+            歷年考題
+          </Link>
+        }
+        meta={
+          <span className="tabular-nums">
+            <CountLabel set="S9" count={items.length} />
+            {user && `・已完成 ${answeredCount}／${items.length} 題`}
+          </span>
+        }
+        actions={
+          <>
+            <LinkButton
+              href={mockExamPaperHref(sitting, group)}
+              variant="gray"
+              size="lg"
+              icon={Clock}
+            >
+              整卷模擬
+            </LinkButton>
+            <LinkButton
+              href={paperUnansweredQuizHref(sitting, group)}
+              variant="primary"
+              size="lg"
+              icon={Play}
+            >
+              只做還沒做的題
+            </LinkButton>
+          </>
+        }
+      />
+
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <ViewControls view="quiz" reveal={reveal} modes={["quiz"]} />
+        <span className="text-meta text-ink-muted">
+          不計時、不交卷；看答案不記入作答紀錄
+        </span>
+      </div>
+
+      <div>
+        {items.map(({ question, images }) => (
+          <QuestionCard
+            key={question.id}
+            question={question}
+            images={images}
+            mode="exam"
+            isLoggedIn={!!user}
+            browseMode={reveal}
+            shuffleOptions={false}
+            tables={tablesByQuestion.get(question.id)}
+            otherChapters={otherChaptersByQuestion.get(question.id)}
+            diseaseTags={diseaseTagsByQuestion.get(question.id)}
+            knowledge={knowledgeByQuestion[question.id]}
+            devMode={devMode}
+          />
+        ))}
+      </div>
+    </main>
+  );
+}

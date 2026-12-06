@@ -70,6 +70,12 @@ export interface ExamPaper {
   questionCount: number;
 }
 
+export interface PaperBrowseQuestion {
+  question: Question;
+  /** 題幹附帶的考卷掃描圖檔名（public/exam-images/<filename>，已排除選項內嵌圖） */
+  images: string[];
+}
+
 export type MockQuestion = MockQuestionData;
 
 export type KnowledgeCardWithBullets = KnowledgeCard & { bullets: string[] };
@@ -163,5 +169,6 @@ export interface ContentSource {
   getTopicChapterMap(topicIds: number[]): Promise<Map<number, number>>;
   getTableChapterCounts(): Promise<TableChapterCount[]>;
   getExamPapers(): Promise<ExamPaper[]>;
+  getExamPaperQuestions(paperKey: string): Promise<PaperBrowseQuestion[] | null>;
   getMockExamPaper(paper: PaperKey, groupId: MockGroupId): Promise<MockQuestion[]>;
 }

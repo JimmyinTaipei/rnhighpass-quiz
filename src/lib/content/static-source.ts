@@ -17,6 +17,7 @@ import type {
   ExamPaper,
   KnowledgeCardWithBullets,
   MockQuestion,
+  PaperBrowseQuestion,
   QuestionMeta,
   QuestionRef,
   QuizScope,
@@ -659,6 +660,21 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
         questionCount: p.question_count,
       }))
       .sort((a, b) => b.sitting.localeCompare(a.sitting) || Number(a.isMakeup) - Number(b.isMakeup));
+  },
+
+  async getExamPaperQuestions(paperKey: string): Promise<PaperBrowseQuestion[] | null> {
+    const file = await loadPaperFile(paperKey);
+    if (!file || file.questions.length === 0) return null;
+    const sorted = [...file.questions].sort(
+      (a, b) => a.question_no - b.question_no || comparePgId(a.id, b.id),
+    );
+    return sorted.map((q) => ({
+      question: toQuestion(q),
+      images: q.images
+        .filter((img) => img.source_kind === "scanned_exam" && img.option_letter === null)
+        .map((img) => img.filename)
+        .sort((a, b) => comparePgId(a, b)),
+    }));
   },
 
   async getMockExamPaper(paper: PaperKey, groupId: MockGroupId): Promise<MockQuestion[]> {

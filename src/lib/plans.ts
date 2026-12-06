@@ -117,6 +117,63 @@ export function paperUnansweredQuizHref(sittingKey: string, group: ExamGroupId):
   return `/quiz/paper/${encodeURIComponent(sittingKey)}/${group}`;
 }
 
+/** 「歷年考題瀏覽」網址：/exams/[paper]/[group]（使用 sittingKey） */
+export function examPaperBrowseHref(sittingKey: string, group: ExamGroupId): string {
+  return `/exams/${encodeURIComponent(sittingKey)}/${group}`;
+}
+
+/** 解析路由參數為 sittingKey（支援 '115-3'、'106-2m' 與 mockSlug '106-2-makeup'） */
+export function resolveSittingKeyParam(raw: string): string | null {
+  if (isValidSittingKey(raw)) return raw;
+  return mockSlugToSittingKey(raw);
+}
+
+/** 從靜態考卷清單（meta.json exam_papers）與選填已作答題號，組出 PaperGrid 所需的梯次與格資料 */
+export function buildPaperGridData(
+  papers: readonly {
+    sitting: string;
+    isMakeup: boolean;
+    groupId: string;
+    questionCount: number;
+  }[],
+  answeredQuestionIds?: Iterable<string>,
+): {
+  sittingsDesc: string[];
+  cells: Record<string, { answered: number; total: number }>;
+} {
+  const answeredByPaper = new Map<string, Set<string>>();
+  if (answeredQuestionIds) {
+    for (const qid of answeredQuestionIds) {
+      const meta = parseQuestionIdMeta(qid);
+      if (!meta) continue;
+      let set = answeredByPaper.get(meta.paper);
+      if (!set) {
+        set = new Set<string>();
+        answeredByPaper.set(meta.paper, set);
+      }
+      set.add(qid);
+    }
+  }
+
+  const sittingSet = new Set<string>();
+  const cells: Record<string, { answered: number; total: number }> = {};
+
+  for (const p of papers) {
+    if (!isExamGroupId(p.groupId)) continue;
+    const sitting = p.isMakeup ? `${p.sitting}m` : p.sitting;
+    sittingSet.add(sitting);
+    const paperKey = paperKeyFromSittingGroup(sitting, p.groupId);
+    const answered = Math.min(p.questionCount, answeredByPaper.get(paperKey)?.size ?? 0);
+    cells[paperKey] = {
+      answered,
+      total: p.questionCount,
+    };
+  }
+
+  const sittingsDesc = [...sittingSet].sort((a, b) => b.localeCompare(a));
+  return { sittingsDesc, cells };
+}
+
 /** 預設國考範圍：最近 5 年、5 科全選 */
 export function defaultNationalScope(sittings: readonly string[] = ALL_SITTINGS): NationalPlanScope {
   const recent = recentYearsRange(sittings, 5);

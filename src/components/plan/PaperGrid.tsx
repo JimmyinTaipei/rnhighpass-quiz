@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, ChevronDown, ChevronUp, Clock, Play } from "lucide-react";
 import { Badge, Button, FOCUS } from "@/components/ui/primitives";
 import { paperKeyFromSittingGroup } from "@/lib/plans";
+import { questionCountText } from "@/lib/question-sets";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,8 @@ export function getPaperCellState(cell: PaperGridCell | undefined): PaperCellSta
   return "partial";
 }
 
+export type PaperGridMode = "plan" | "browse";
+
 export interface PaperGridProps {
   /** 梯次清單（新到舊，使用 sittingKey 如 '115-3'、'106-2m'） */
   sittings: readonly string[];
@@ -41,12 +44,29 @@ export interface PaperGridProps {
   inScopeSittings: ReadonlySet<string> | readonly string[];
   /** 落在範圍內的考科（省略＝全部皆在範圍內，方便 /exams 直接共用） */
   inScopeGroups?: ReadonlySet<ExamGroupId> | readonly ExamGroupId[];
-  /** 點格子選單的連結產生方式 */
-  getCellLinks: (
+  /**
+   * 互動模式：
+   * - "plan"（預設，/plan）：點格子開浮層選單（「整卷模擬」「只做還沒做的題」）
+   * - "browse"（/exams）：點格子直接連結進該卷瀏覽頁，不開選單
+   */
+  mode?: PaperGridMode;
+  /** mode="plan" 時點格子選單的連結產生方式 */
+  getCellLinks?: (
     sitting: string,
     group: ExamGroupId,
     cell: PaperGridCell,
   ) => PaperGridCellLinks;
+  /** mode="browse" 時點格子直接跳轉的連結產生方式（例如 /exams/115-3/PC） */
+  getBrowseHref?: (
+    sitting: string,
+    group: ExamGroupId,
+    cell: PaperGridCell,
+  ) => string;
+  /**
+   * mode="browse" 是否在格內疊加個人完成比例與狀態底色（登入後 true、未登入 false）；
+   * mode="plan" 固定顯示完成比例。
+   */
+  showProgress?: boolean;
   /** 選填：標示下一卷「繼續」會開的那一格（user_paper_state.paper） */
   highlightedPaper?: string | null;
 }
@@ -64,12 +84,13 @@ const STATE_LABEL: Record<PaperCellState, string> = {
 };
 
 /**
- * 考卷方格元件（D-3，之後 /exams 共用）：
+ * 考卷方格元件（D-3 /plan 與 B-1 /exams 共用）：
  * - 只吃資料、不自己抓資料
  * - 列＝梯次（新到舊）、欄＝5 考科，一格一卷
  * - 底色分空白／部分／完成三種，全部使用 UI system token
  * - 範圍外梯次預設收起、可展開
- * - 點格子開浮層選單（「整卷模擬」「只做還沒做的題」），完整支援方向鍵／Home／End／Esc／點外面關閉
+ * - mode="plan"：點格子開浮層選單（「整卷模擬」「只做還沒做的題」），完整支援鍵盤與焦點歸位
+ * - mode="browse"：點格子直接連結進該卷瀏覽頁；格內顯示題數，登入後加上完成比例
  */
 export function PaperGrid({
   sittings,
@@ -77,11 +98,16 @@ export function PaperGrid({
   cells,
   inScopeSittings,
   inScopeGroups,
+  mode = "plan",
   getCellLinks,
+  getBrowseHref,
+  showProgress,
   highlightedPaper,
 }: PaperGridProps) {
   const [showOutOfScope, setShowOutOfScope] = useState(false);
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const isBrowse = mode === "browse";
+  const displayProgress = isBrowse ? Boolean(showProgress) : true;
 
   const inScopeSittingSet = useMemo(
     () => (inScopeSittings instanceof Set ? inScopeSittings : new Set(inScopeSittings)),
@@ -116,41 +142,74 @@ export function PaperGrid({
 
   return (
     <div className="space-y-4">
-      {/* 圖例列：空白／部分／完成 */}
+      {/* 圖例列：plan 模式顯示完整進度圖例；browse 模式依登入狀態顯示 */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-meta text-ink-muted">
         <div className="flex flex-wrap items-center gap-3" aria-label="方格狀態圖例">
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className="inline-block size-3.5 rounded-chip border border-line bg-inset"
-            />
-            空白（未作答）
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className="inline-block size-3.5 rounded-chip border border-blue-accent bg-blue-light"
-            />
-            部分完成
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className="inline-flex size-3.5 items-center justify-center rounded-chip border border-correct bg-correct-bg text-correct-ink"
-            >
-              <Check size={10} />
-            </span>
-            已完成
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              aria-hidden
-              className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted"
-            />
-            不計入目標
-          </span>
+          {displayProgress ? (
+            <>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className="inline-block size-3.5 rounded-chip border border-line bg-inset"
+                />
+                空白（未作答）
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className="inline-block size-3.5 rounded-chip border border-blue-accent bg-blue-light"
+                />
+                部分完成
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className="inline-flex size-3.5 items-center justify-center rounded-chip border border-correct bg-correct-bg text-correct-ink"
+                >
+                  <Check size={10} />
+                </span>
+                已完成
+              </span>
+              {!isBrowse ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden
+                    className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted"
+                  />
+                  不計入目標
+                </span>
+              ) : (
+                collapsibleRows.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      aria-hidden
+                      className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted"
+                    />
+                    範圍外梯次
+                  </span>
+                )
+              )}
+            </>
+          ) : (
+            <>
+              {collapsibleRows.length > 0 && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden
+                    className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted"
+                  />
+                  範圍外梯次
+                </span>
+              )}
+              <span>登入後會在格內顯示各卷完成比例</span>
+            </>
+          )}
         </div>
-        <span>點任一考卷可選「整卷模擬」或「只做還沒做的題」</span>
+        <span>
+          {isBrowse
+            ? "點任一考卷直接瀏覽整卷題目與詳解"
+            : "點任一考卷可選「整卷模擬」或「只做還沒做的題」"}
+        </span>
       </div>
 
       {/* 方格表格：電腦版不截斷浮層選單；窄螢幕可橫向捲動 */}
@@ -205,10 +264,13 @@ export function PaperGrid({
                   primaryRows.length >= 4 &&
                   rowIdx >= primaryRows.length - 2
                 }
+                mode={mode}
+                displayProgress={displayProgress}
                 openKey={openKey}
                 onToggleOpen={setOpenKey}
                 onClose={handleClose}
                 getCellLinks={getCellLinks}
+                getBrowseHref={getBrowseHref}
                 highlightedPaper={highlightedPaper}
               />
             ))}
@@ -222,7 +284,11 @@ export function PaperGrid({
                   >
                     <div className="flex items-center gap-2">
                       <Badge tone="outline">範圍外梯次</Badge>
-                      <span>不計入目標進度，仍可點擊作答</span>
+                      <span>
+                        {isBrowse
+                          ? "目前全域題目範圍之外，仍可點擊瀏覽"
+                          : "不計入目標進度，仍可點擊作答"}
+                      </span>
                     </div>
                   </td>
                 </tr>
@@ -237,10 +303,13 @@ export function PaperGrid({
                     isNearBottom={
                       collapsibleRows.length >= 3 && rowIdx >= collapsibleRows.length - 2
                     }
+                    mode={mode}
+                    displayProgress={displayProgress}
                     openKey={openKey}
                     onToggleOpen={setOpenKey}
                     onClose={handleClose}
                     getCellLinks={getCellLinks}
+                    getBrowseHref={getBrowseHref}
                     highlightedPaper={highlightedPaper}
                   />
                 ))}
@@ -279,10 +348,13 @@ interface PaperGridRowProps {
   inScopeGroupSet: ReadonlySet<ExamGroupId> | null;
   isOutOfScopeRow: boolean;
   isNearBottom: boolean;
+  mode: PaperGridMode;
+  displayProgress: boolean;
   openKey: string | null;
   onToggleOpen: (key: string | null) => void;
   onClose: () => void;
-  getCellLinks: PaperGridProps["getCellLinks"];
+  getCellLinks?: PaperGridProps["getCellLinks"];
+  getBrowseHref?: PaperGridProps["getBrowseHref"];
   highlightedPaper?: string | null;
 }
 
@@ -293,10 +365,13 @@ function PaperGridRow({
   inScopeGroupSet,
   isOutOfScopeRow,
   isNearBottom,
+  mode,
+  displayProgress,
   openKey,
   onToggleOpen,
   onClose,
   getCellLinks,
+  getBrowseHref,
   highlightedPaper,
 }: PaperGridRowProps) {
   return (
@@ -316,24 +391,102 @@ function PaperGridRow({
         const muted = isOutOfScopeRow || (inScopeGroupSet !== null && !inScopeGroupSet.has(group));
         return (
           <td key={paperKey} className="p-0 align-middle">
-            <PaperCellButton
-              paperKey={paperKey}
-              sitting={sitting}
-              group={group}
-              cell={cell}
-              muted={muted}
-              highlighted={highlightedPaper === paperKey}
-              alignEnd={colIdx >= groups.length - 2}
-              openUp={isNearBottom}
-              isOpen={openKey === paperKey}
-              onToggle={() => onToggleOpen(openKey === paperKey ? null : paperKey)}
-              onClose={onClose}
-              getCellLinks={getCellLinks}
-            />
+            {mode === "browse" ? (
+              <PaperCellLink
+                paperKey={paperKey}
+                sitting={sitting}
+                group={group}
+                cell={cell}
+                muted={muted}
+                displayProgress={displayProgress}
+                getBrowseHref={getBrowseHref}
+              />
+            ) : (
+              <PaperCellButton
+                paperKey={paperKey}
+                sitting={sitting}
+                group={group}
+                cell={cell}
+                muted={muted}
+                highlighted={highlightedPaper === paperKey}
+                alignEnd={colIdx >= groups.length - 2}
+                openUp={isNearBottom}
+                isOpen={openKey === paperKey}
+                onToggle={() => onToggleOpen(openKey === paperKey ? null : paperKey)}
+                onClose={onClose}
+                getCellLinks={getCellLinks}
+              />
+            )}
           </td>
         );
       })}
     </tr>
+  );
+}
+
+interface PaperCellLinkProps {
+  paperKey: string;
+  sitting: string;
+  group: ExamGroupId;
+  cell: PaperGridCell | undefined;
+  muted: boolean;
+  displayProgress: boolean;
+  getBrowseHref?: PaperGridProps["getBrowseHref"];
+}
+
+function PaperCellLink({
+  paperKey,
+  sitting,
+  group,
+  cell,
+  muted,
+  displayProgress,
+  getBrowseHref,
+}: PaperCellLinkProps) {
+  if (!cell || cell.total <= 0) {
+    return (
+      <div
+        aria-label={`${sittingLabel(sitting)} ${EXAM_GROUP_LABELS[group]} 無題目資料`}
+        className="flex min-h-(--tap) w-full items-center justify-center rounded-btn border border-dashed border-line text-meta text-ink-muted"
+      >
+        —
+      </div>
+    );
+  }
+
+  const state = getPaperCellState(cell);
+  const href = getBrowseHref ? getBrowseHref(sitting, group, cell) : `/exams/${encodeURIComponent(sitting)}/${group}`;
+  const totalText = questionCountText("S9", cell.total);
+  const pct = Math.round((cell.answered / cell.total) * 100);
+  const labelText = displayProgress
+    ? `瀏覽 ${sittingLabel(sitting)} ${EXAM_GROUP_LABELS[group]}，共 ${totalText}，已完成 ${cell.answered}／${cell.total} 題（${pct}%，${STATE_LABEL[state]}）`
+    : `瀏覽 ${sittingLabel(sitting)} ${EXAM_GROUP_LABELS[group]}，共 ${totalText}`;
+
+  return (
+    <Link
+      href={href}
+      data-paper-cell={paperKey}
+      data-paper-state={displayProgress ? state : "browse"}
+      aria-label={labelText}
+      className={cn(
+        "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-btn border px-2 py-1.5 text-meta font-semibold tabular-nums no-underline transition-colors duration-(--dur-fast)",
+        FOCUS,
+        displayProgress
+          ? CELL_STYLE[state]
+          : "border-line bg-inset text-ink-strong hover:bg-hover",
+        muted && "border-dashed bg-transparent font-normal text-ink-muted hover:bg-hover",
+      )}
+    >
+      <span>{totalText}</span>
+      {displayProgress && (
+        <span className="inline-flex items-center gap-0.5 text-meta font-normal">
+          {state === "done" && <Check size={12} aria-hidden className="shrink-0" />}
+          <span>
+            {cell.answered}/{cell.total}
+          </span>
+        </span>
+      )}
+    </Link>
   );
 }
 
@@ -349,7 +502,7 @@ interface PaperCellButtonProps {
   isOpen: boolean;
   onToggle: () => void;
   onClose: () => void;
-  getCellLinks: PaperGridProps["getCellLinks"];
+  getCellLinks?: PaperGridProps["getCellLinks"];
 }
 
 function PaperCellButton({
@@ -403,7 +556,8 @@ function PaperCellButton({
 
   const state = getPaperCellState(cell);
   const unanswered = Math.max(0, cell.total - cell.answered);
-  const links = getCellLinks(sitting, group, cell);
+  const links = getCellLinks?.(sitting, group, cell);
+  if (!links) return null;
   const labelText = `${sittingLabel(sitting)} ${EXAM_GROUP_LABELS[group]}，已完成 ${cell.answered}／${cell.total} 題（${STATE_LABEL[state]}）`;
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

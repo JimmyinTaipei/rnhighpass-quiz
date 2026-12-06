@@ -354,6 +354,16 @@ export function createDevOverlaySource(
       return overlayQuestions(await base.getQuestionsForScope(scope));
     },
 
+    async getExamPaperQuestions(paperKey) {
+      const items = await base.getExamPaperQuestions(paperKey);
+      if (!items || items.length === 0) return items;
+      const overlaid = await overlayQuestions(items.map((item) => item.question));
+      return items.map((item, idx) => ({
+        question: overlaid[idx],
+        images: item.images,
+      }));
+    },
+
     async getMockExamPaper(paper, groupId) {
       const questions = await base.getMockExamPaper(paper, groupId);
       if (questions.length === 0) return questions;
