@@ -126,31 +126,33 @@ export function ZoomableFigureImage({
   }, [open]);
 
   const toolButton =
-    "flex h-9 min-w-9 items-center justify-center rounded-btn px-2 text-white/90 transition-colors hover:bg-white/15 disabled:opacity-40 disabled:hover:bg-transparent";
+    "flex h-9 min-w-9 items-center justify-center rounded-btn px-2 text-lightbox-ink/90 transition-colors hover:bg-lightbox-ink/15 disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
     <>
-      <div className="relative mx-auto w-fit max-w-full">
-        <button
-          ref={triggerRef}
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={`放大檢視:${alt}`}
-          className="group relative mx-auto block max-w-full cursor-zoom-in"
-        >
-          {/* 圖多為 SVG 圖解,next/image 對 SVG 沒有最佳化效果,直接用 img */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} loading="lazy" className="mx-auto max-h-[480px] w-auto max-w-full rounded-btn border border-card-border bg-white" />
-          {/* 有疊加層時角落常有標籤,提示改放在圖下方的切換列 */}
-          {!overlay && (
-            <span className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 rounded-btn bg-black/60 px-2 py-1 text-xs text-white opacity-80 transition-opacity group-hover:opacity-100">
-              <Maximize2 size={13} />
-              點擊放大
-            </span>
-          )}
-        </button>
-        {/* 疊加層放在按鈕外面:自我測驗的標記是按鈕,不能包在另一個按鈕裡 */}
-        {overlay?.("inline")}
+      <div className="kb-figure-frame mx-auto w-fit max-w-full">
+        <div className="relative mx-auto w-fit max-w-full">
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`放大檢視:${alt}`}
+            className="group relative mx-auto block max-w-full cursor-zoom-in"
+          >
+            {/* 圖多為 SVG 圖解,next/image 對 SVG 沒有最佳化效果,直接用 img */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} loading="lazy" className="mx-auto max-h-[480px] w-auto max-w-full rounded-btn border border-card-border bg-figure" />
+            {/* 有疊加層時角落常有標籤,提示改放在圖下方的切換列 */}
+            {!overlay && (
+              <span className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 rounded-btn bg-lightbox/60 px-2 py-1 text-xs text-lightbox-ink opacity-80 transition-opacity group-hover:opacity-100">
+                <Maximize2 size={13} />
+                點擊放大
+              </span>
+            )}
+          </button>
+          {/* 疊加層放在按鈕外面:自我測驗的標記是按鈕,不能包在另一個按鈕裡 */}
+          {overlay?.("inline")}
+        </div>
       </div>
 
       {/* 全螢幕檢視淡入淡出(不縮放，避免和圖的倍率混在一起) */}
@@ -161,19 +163,19 @@ export function ZoomableFigureImage({
               <motion.div
                 key="zoom"
                 {...overlayMotion("fade", reduce)}
-                className="fixed inset-0 z-50 flex flex-col bg-black/90 pt-(--safe-top) pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
+                className="fixed inset-0 z-50 flex flex-col bg-lightbox/90 pt-(--safe-top) pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
                 role="dialog"
                 aria-modal="true"
                 aria-label={alt}
               >
                 <div className="flex shrink-0 items-center gap-1 px-2 py-2 sm:px-4">
-                  <p className="mr-auto line-clamp-1 min-w-0 px-1 text-sm text-white/90">{alt}</p>
+                  <p className="mr-auto line-clamp-1 min-w-0 px-1 text-sm text-lightbox-ink/90">{alt}</p>
                   {/* 手機寬度放不下:額外按鈕改到下一列 */}
                   {toolbar && <div className="hidden sm:block">{toolbar}</div>}
                   <button type="button" className={toolButton} onClick={() => changeZoom(zoomIndex - 1)} disabled={zoomIndex === 0} aria-label="縮小">
                     <Minus size={18} />
                   </button>
-                  <span className="w-12 text-center text-sm text-white/90 tabular-nums">{Math.round(zoom * 100)}%</span>
+                  <span className="w-12 text-center text-sm text-lightbox-ink/90 tabular-nums">{Math.round(zoom * 100)}%</span>
                   <button
                     type="button"
                     className={toolButton}
@@ -240,7 +242,7 @@ export function ZoomableFigureImage({
                           if (drag.current?.moved) return;
                           changeZoom(zoom === 1 ? ZOOMS.indexOf(2) : 0);
                         }}
-                        className={`block h-auto w-full rounded-btn bg-white select-none ${zoom === 1 ? "cursor-zoom-in" : ""}`}
+                        className={`block h-auto w-full rounded-btn bg-figure select-none ${zoom === 1 ? "cursor-zoom-in" : ""}`}
                       />
                       {overlay("modal")}
                     </div>
@@ -257,7 +259,7 @@ export function ZoomableFigureImage({
                         changeZoom(zoom === 1 ? ZOOMS.indexOf(2) : 0);
                       }}
                       style={zoom > 1 && fitWidth ? { width: fitWidth * zoom, maxWidth: "none", maxHeight: "none" } : undefined}
-                      className={`m-auto max-h-full max-w-full rounded-btn bg-white select-none ${zoom === 1 ? "cursor-zoom-in" : ""}`}
+                      className={`m-auto max-h-full max-w-full rounded-btn bg-figure select-none ${zoom === 1 ? "cursor-zoom-in" : ""}`}
                     />
                   )}
                 </div>

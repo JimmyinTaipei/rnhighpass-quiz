@@ -37,7 +37,9 @@ export function ScopeCookieSync() {
     syncedRef.current = true;
 
     const { scope, theme } = readPreferences();
-    applyThemeAttribute(theme);
+    if (!document.documentElement.dataset.themePreview) {
+      applyThemeAttribute(theme);
+    }
 
     const cookieTheme = parseThemeCookie(readCookie(THEME_COOKIE));
     if (cookieTheme !== theme) {

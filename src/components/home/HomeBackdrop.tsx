@@ -8,10 +8,15 @@
  * 父層需要 relative + isolate + overflow-hidden，這裡用 -z-10 墊在內容底下。
  */
 
-const GOLD = "#E3B04B"; // 御守 logo 的金邊，跟社群圖同色
-const MID = "#B6CCF0";
-const PAPER = "#F4F7FC";
-const SCALE_FILL = "#DCE6F6";
+const GOLD = "var(--hb-gold)"; // 御守 logo 的金邊，淺／深色值定義於 globals.css .home-backdrop
+const MID = "var(--hb-mid)";
+const PAPER = "var(--hb-paper)";
+const SCALE_FILL = "var(--hb-scale-fill)";
+const CLOUD_FILL = "var(--hb-cloud-fill)";
+const SUN_FILL = "var(--hb-sun)";
+const MTN_FAR = "var(--hb-mtn-far)";
+const MTN_MAIN = "var(--hb-mtn-main)";
+const MTN_SNOW = "var(--hb-mtn-snow)";
 
 // 青海波：同心圓一列一列往下畫，後畫的列蓋住前一列，才有魚鱗疊壓的效果。
 // 水平週期 = DX，動畫往左平移剛好一個週期，就能無縫循環。
@@ -63,8 +68,8 @@ const CLOUD_BODY = (
 function Cloud({ className }: { className: string }) {
   return (
     <svg className={`hb-cloud ${className}`} viewBox="0 0 200 110">
-      <g fill="#fff" stroke={GOLD} strokeWidth="7">{CLOUD_BODY}</g>
-      <g fill="#fff">{CLOUD_BODY}</g>
+      <g fill={CLOUD_FILL} stroke={GOLD} strokeWidth="7">{CLOUD_BODY}</g>
+      <g fill={CLOUD_FILL}>{CLOUD_BODY}</g>
       <path
         d="M92 60 a13 13 0 1 1 13 13 a22 22 0 1 1 22 -22"
         fill="none"
@@ -80,16 +85,16 @@ function Cloud({ className }: { className: string }) {
 function Mountains() {
   return (
     <svg className="hb-mountains" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
-      <circle cx="1210" cy="62" r="40" fill="#FCEFC7" opacity="0.75" />
+      <circle cx="1210" cy="62" r="40" fill={SUN_FILL} opacity="0.75" />
       <path
         d="M0 190 C160 150 300 120 470 150 S760 196 900 170 S1240 120 1440 160 V260 H0 Z"
-        fill="#CCD9EE"
+        fill={MTN_FAR}
         opacity="0.6"
       />
-      <path d="M800 260 C900 220 985 150 1036 104 L1094 104 C1145 150 1230 220 1330 260 Z" fill="#AFC4E6" opacity="0.8" />
+      <path d="M800 260 C900 220 985 150 1036 104 L1094 104 C1145 150 1230 220 1330 260 Z" fill={MTN_MAIN} opacity="0.8" />
       <path
         d="M1036 104 L1094 104 C1106 115 1117 125 1128 135 Q1114 128 1104 138 Q1093 126 1081 136 Q1069 124 1058 138 Q1047 126 1035 134 Q1021 128 1003 133 C1014 122 1025 113 1036 104 Z"
-        fill="#fff"
+        fill={MTN_SNOW}
         stroke={GOLD}
         strokeWidth="1.5"
         strokeLinejoin="round"

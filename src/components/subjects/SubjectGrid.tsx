@@ -78,7 +78,7 @@ export function SubjectGrid({
                       漸層放在獨立的一層用 opacity 切換，因為背景色無法直接過渡成漸層 */}
                   {/* iOS app 圖示的圓角方塊(約 22.5% 圓角) */}
                   <span className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-btn bg-subj-light">
-                    <span className="absolute inset-0 bg-linear-to-b from-subj-mid to-subj-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <span className="subj-tile-hover absolute inset-0 bg-linear-to-b from-subj-mid to-subj-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     <Icon
                       size={22}
                       strokeWidth={1.75}

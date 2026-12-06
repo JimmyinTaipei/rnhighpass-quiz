@@ -4,7 +4,7 @@
 // 新增元件時先加到這裡，再拿去頁面用。只在本機 dev 開得到。
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, Copy, Download, FileText, Inbox, MoreHorizontal, Pencil, Play, Share2, Star, Trash2 } from "lucide-react";
 import { Hint } from "@/components/ui/Hint";
 import { PageLoader } from "@/components/ui/PageLoader";
@@ -66,11 +66,23 @@ const SECTIONS = [
   ["page", "頁首與題數"],
 ] as const;
 
-export function UiGallery({ frame }: { frame: boolean }) {
-  const [view, setView] = useState<"all" | "split">("all");
+export function UiGallery({ frame, previewTheme }: { frame: boolean; previewTheme?: "light" | "dark" }) {
+  const [view, setView] = useState<"all" | "theme" | "split">("all");
+
+  // iframe 並排預覽用：只覆寫這個 iframe 的 <html data-theme>，不動 localStorage／cookie
+  useLayoutEffect(() => {
+    if (!previewTheme) return;
+    const el = document.documentElement;
+    el.dataset.themePreview = previewTheme;
+    el.setAttribute("data-theme", previewTheme);
+    return () => {
+      delete el.dataset.themePreview;
+    };
+  }, [previewTheme]);
+
   return (
     <ToastProvider>
-      <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
+      <div className={view === "theme" && !frame ? "mx-auto w-full max-w-none px-4 py-6 sm:px-6" : "mx-auto w-full max-w-5xl px-4 py-6 sm:px-6"}>
         {!frame && (
           <>
             <PageHeader
@@ -84,26 +96,53 @@ export function UiGallery({ frame }: { frame: boolean }) {
                   onChange={setView}
                   options={[
                     { value: "all", label: "全部" },
+                    { value: "theme", label: "淺／深並排" },
                     { value: "split", label: "390px 並排" },
                   ]}
                 />
               }
             />
-            <nav aria-label="本頁目錄" className="mb-8 flex flex-wrap gap-2">
-              {SECTIONS.map(([id, label]) => (
-                <Chip key={id} selected={false} href={`#${id}`}>
-                  {label}
+            {view === "all" && (
+              <nav aria-label="本頁目錄" className="mb-8 flex flex-wrap gap-2">
+                {SECTIONS.map(([id, label]) => (
+                  <Chip key={id} selected={false} href={`#${id}`}>
+                    {label}
+                  </Chip>
+                ))}
+                <Chip selected={false} href="/dev/ui?style=outlined">
+                  下拉選單對照(舊)
                 </Chip>
-              ))}
-              <Chip selected={false} href="/dev/ui?style=outlined">
-                下拉選單對照(舊)
-              </Chip>
-            </nav>
+              </nav>
+            )}
           </>
         )}
-        {view === "split" && !frame ? <SplitView /> : <AllSections />}
+        {view === "theme" && !frame ? <ThemeSplitView /> : view === "split" && !frame ? <SplitView /> : <AllSections />}
       </div>
     </ToastProvider>
+  );
+}
+
+/** 淺色與深色各放進一個 iframe 並排比較，兩邊各自量測即時對比值 */
+function ThemeSplitView() {
+  return (
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <figure className="min-w-0">
+        <figcaption className="mb-2 text-meta font-medium text-ink-muted">淺色（data-theme=&quot;light&quot;）</figcaption>
+        <iframe
+          title="淺色預覽"
+          src="/dev/ui?frame=1&theme=light"
+          className="h-[80dvh] w-full rounded-card border border-line bg-page"
+        />
+      </figure>
+      <figure className="min-w-0">
+        <figcaption className="mb-2 text-meta font-medium text-ink-muted">深色（data-theme=&quot;dark&quot;）</figcaption>
+        <iframe
+          title="深色預覽"
+          src="/dev/ui?frame=1&theme=dark"
+          className="h-[80dvh] w-full rounded-card border border-line bg-page"
+        />
+      </figure>
+    </div>
   );
 }
 
@@ -197,22 +236,34 @@ function toHex([r, g, b]: Rgba) {
   return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
-/** 量一個元素實際的前景與底色(半透明的底疊在 base 上)，算對比 */
+/** 量一個元素實際的前景與底色(半透明的底疊在 base 上)，算對比；切換淺／深色時自動重量 */
 function useMeasured(base: "card" | "page" = "card") {
   const ref = useRef<HTMLDivElement>(null);
   const [result, setResult] = useState<{ ratio: number; fg: string; bg: string } | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const cs = getComputedStyle(el);
-    const baseColor = parseColor(getComputedStyle(document.querySelector('[data-ui="apple"]') ?? document.body).getPropertyValue(base === "card" ? "--color-card" : "--color-page")) ?? [255, 255, 255, 1];
-    const bg = parseColor(cs.backgroundColor);
-    const fgRaw = parseColor(el.dataset.measure === "border" ? cs.borderTopColor : cs.color);
-    if (!bg || !fgRaw) return;
-    const bgSolid = over(bg, baseColor);
-    const fg = over(fgRaw, bgSolid);
-    // 量測要在畫面算完樣式之後才做，所以放在 effect 裡更新
-    setResult({ ratio: contrast(fg, bgSolid), fg: toHex(fg), bg: toHex(bgSolid) });
+    const measure = () => {
+      const cs = getComputedStyle(el);
+      const appleRoot = el.closest<HTMLElement>('[data-ui="apple"]') ?? document.querySelector<HTMLElement>('[data-ui="apple"]') ?? document.body;
+      const baseColor = parseColor(getComputedStyle(appleRoot).getPropertyValue(base === "card" ? "--color-card" : "--color-page")) ?? [255, 255, 255, 1];
+      const bg = parseColor(cs.backgroundColor);
+      const fgRaw = parseColor(el.dataset.measure === "border" ? cs.borderTopColor : cs.color);
+      if (!bg || !fgRaw) return;
+      const bgSolid = over(bg, baseColor);
+      const fg = over(fgRaw, bgSolid);
+      setResult({ ratio: contrast(fg, bgSolid), fg: toHex(fg), bg: toHex(bgSolid) });
+    };
+    measure();
+    const mo = new MutationObserver(() => requestAnimationFrame(measure));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onMq = () => requestAnimationFrame(measure);
+    mq.addEventListener("change", onMq);
+    return () => {
+      mo.disconnect();
+      mq.removeEventListener("change", onMq);
+    };
   }, [base]);
   return { ref, result };
 }

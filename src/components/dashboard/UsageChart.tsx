@@ -8,6 +8,11 @@ interface Point {
   detail: string;
 }
 
+const GRID_LINE = "var(--color-card-border)";
+const AXIS_TEXT = "var(--color-muted)";
+const HOVER_BG = "var(--color-surface-hover)";
+const BAR_FILL = "var(--color-accent)";
+
 const W = 640;
 const H = 150;
 const PAD = { top: 10, right: 4, bottom: 20, left: 30 };
@@ -37,8 +42,8 @@ export function UsageChart({ points, title }: { points: Point[]; title: string }
           const y = baseY - (v / niceMax) * innerH;
           return (
             <g key={v}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y} y2={y} stroke="#E3E6EC" />
-              <text x={PAD.left - 6} y={y + 3} textAnchor="end" fontSize={10} fill="#888780">
+              <line x1={PAD.left} x2={W - PAD.right} y1={y} y2={y} stroke={GRID_LINE} />
+              <text x={PAD.left - 6} y={y + 3} textAnchor="end" fontSize={10} fill={AXIS_TEXT}>
                 {v}
               </text>
             </g>
@@ -55,19 +60,19 @@ export function UsageChart({ points, title }: { points: Point[]; title: string }
                 y={PAD.top}
                 width={slot}
                 height={innerH}
-                fill={hover === i ? "#ECEEF3" : "transparent"}
+                fill={hover === i ? HOVER_BG : "transparent"}
                 onMouseEnter={() => setHover(i)}
                 onClick={() => setHover(i)}
               />
               {h > 0 && (
                 <path
                   d={`M${x},${baseY} L${x},${baseY - h + r} Q${x},${baseY - h} ${x + r},${baseY - h} L${x + barW - r},${baseY - h} Q${x + barW},${baseY - h} ${x + barW},${baseY - h + r} L${x + barW},${baseY} Z`}
-                  fill="#6592CD"
+                  fill={BAR_FILL}
                   pointerEvents="none"
                 />
               )}
               {i % every === 0 && (
-                <text x={PAD.left + slot * i + slot / 2} y={H - 5} textAnchor="middle" fontSize={10} fill="#888780">
+                <text x={PAD.left + slot * i + slot / 2} y={H - 5} textAnchor="middle" fontSize={10} fill={AXIS_TEXT}>
                   {p.label}
                 </text>
               )}

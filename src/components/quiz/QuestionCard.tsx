@@ -203,7 +203,7 @@ export function QuestionCard({
                 key={filename}
                 src={examImageSrc(filename)}
                 alt="題目附圖"
-                className="max-h-96 max-w-full rounded-btn border border-line bg-card"
+                className="exam-figure-img max-h-96 max-w-full rounded-btn border border-line bg-figure"
               />
             ))}
           </div>

@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(import.meta.url), "..", "..");
 const SRC = join(ROOT, "src");
+const GLOBALS_CSS = join(ROOT, "src", "app", "globals.css");
 const BASELINE = join(ROOT, "scripts", "ui-baseline.json");
 const EXCLUDE = ["src/components/mock-exam/", "src/app/(exam)/", "src/components/dev/", "src/app/(site)/dev/"];
 
@@ -28,6 +29,7 @@ const RULES = [
   { id: "defaultRadius", label: "預設或任意圓角(rounded、rounded-md、rounded-[…]…)", re: /(?<![\w-])rounded(?:-(?:[tblr]|[tb][lr]|[se]|s[se]|e[se]))?(?:(?:-(?:xs|sm|md|lg|xl|2xl|3xl|4xl))?(?![\w-])|-\[[^\]]+\])/g },
   { id: "shadow", label: "shadow-*(不含 shadow-pop、shadow-none)", re: /(?<![\w-])shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?(?:(?![\w-])|-\[[^\]]+\])/g },
   { id: "palette", label: "Tailwind 預設色盤(含 white、black)", re: new RegExp(`(?<![\\w-])(?:${PREFIX})-(?:(?:${PALETTE})-\\d{2,3}|white|black)(?![\\w-])`, "g") },
+  { id: "hardcodedBW", label: "寫死白底／黑字(bg-white、text-black)", re: /(?<![\w-])(?:bg-white|text-black)(?![\w-])/g },
   { id: "pill", label: "引用 src/lib/ui.ts 的按鈕字串", re: /(?<![\w-])(?:pillGray|pillTint|pillSubjectSoft|pillSubject|buttonLarge)(?![\w-])/g, skipImports: true },
   { id: "clickDiv", label: "<div onClick>、<span onClick>", re: /<(?:div|span)\b[^>]*?\sonClick=/g },
 ];
@@ -103,5 +105,113 @@ if (failed) {
   console.error("\n有項目比基準多：改用 token 與 src/components/ui/ 的元件(docs/ui-system.md)。出處：node scripts/check-ui.mjs --files <代號>");
   process.exit(1);
 }
+function parseCssBlocks(css) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const blocks = [];
+  let i = 0;
+  while (i < clean.length) {
+    const open = clean.indexOf("{", i);
+    if (open === -1) break;
+    const header = clean.slice(i, open).replace(/\s+/g, " ").trim();
+    let depth = 1;
+    let j = open + 1;
+    while (j < clean.length && depth > 0) {
+      if (clean[j] === "{") depth++;
+      else if (clean[j] === "}") depth--;
+      j++;
+    }
+    const body = clean.slice(open + 1, j - 1);
+    if (header) blocks.push({ header, body });
+    i = j;
+  }
+  return blocks;
+}
+
+function parseDeclarations(body) {
+  const decls = new Map();
+  for (const part of body.split(";")) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const colon = trimmed.indexOf(":");
+    if (colon === -1) continue;
+    const prop = trimmed.slice(0, colon).trim();
+    const val = trimmed.slice(colon + 1).replace(/\s+/g, " ").trim();
+    decls.set(prop, val);
+  }
+  return decls;
+}
+
+function addRuleDecls(target, key, body) {
+  const existing = target.get(key) ?? new Map();
+  for (const [prop, val] of parseDeclarations(body)) {
+    existing.set(prop, val);
+  }
+  target.set(key, existing);
+}
+
+/** 比對 globals.css 的 [data-theme="dark"] 與 @media (prefers-color-scheme: dark) 兩組宣告是否完全一致 */
+function checkDarkThemeParity() {
+  const css = readFileSync(GLOBALS_CSS, "utf8");
+  const manual = new Map();
+  const system = new Map();
+
+  for (const block of parseCssBlocks(css)) {
+    if (block.header.startsWith("@media")) {
+      const hasDark = block.header.includes("prefers-color-scheme: dark");
+      const hasContrast = block.header.includes("prefers-contrast: more");
+      const mediaPrefix = hasContrast ? "@media (prefers-contrast: more) | " : "";
+      for (const inner of parseCssBlocks(block.body)) {
+        if (hasDark && inner.header.includes(':root:not([data-theme="light"])')) {
+          const norm = inner.header.replace(/:root:not\(\[data-theme="light"\]\)/g, "").replace(/\s+/g, " ").trim();
+          addRuleDecls(system, `${mediaPrefix}${norm}`, inner.body);
+        } else if (!hasDark && inner.header.includes('[data-theme="dark"]')) {
+          const norm = inner.header.replace(/(?:html)?\[data-theme="dark"\]/g, "").replace(/\s+/g, " ").trim();
+          addRuleDecls(manual, `${mediaPrefix}${norm}`, inner.body);
+        }
+      }
+    } else if (block.header.includes('[data-theme="dark"]')) {
+      const norm = block.header.replace(/(?:html)?\[data-theme="dark"\]/g, "").replace(/\s+/g, " ").trim();
+      addRuleDecls(manual, norm, block.body);
+    }
+  }
+
+  const diffs = [];
+  if (manual.size === 0 || system.size === 0) {
+    diffs.push(`無法解析深色規則（manual=${manual.size}、system=${system.size}）`);
+    return diffs;
+  }
+
+  const allKeys = new Set([...manual.keys(), ...system.keys()]);
+  for (const key of allKeys) {
+    const m = manual.get(key);
+    const s = system.get(key);
+    if (!m) {
+      diffs.push(`僅存在於 prefers-color-scheme: dark：${key}`);
+      continue;
+    }
+    if (!s) {
+      diffs.push(`僅存在於 [data-theme="dark"]：${key}`);
+      continue;
+    }
+    const allProps = new Set([...m.keys(), ...s.keys()]);
+    for (const prop of allProps) {
+      const mv = m.get(prop);
+      const sv = s.get(prop);
+      if (mv === undefined) diffs.push(`${key} → ${prop}：僅在 prefers-color-scheme: dark（${sv}）`);
+      else if (sv === undefined) diffs.push(`${key} → ${prop}：僅在 [data-theme="dark"]（${mv}）`);
+      else if (mv !== sv) diffs.push(`${key} → ${prop}：[data-theme="dark"]=${mv} ≠ prefers-color-scheme: dark=${sv}`);
+    }
+  }
+  return diffs;
+}
+
 if (lowered) console.log("\n有項目減少了，跑 node scripts/check-ui.mjs --update 更新基準");
 else console.log("\n沒有增加");
+
+const darkDiffs = checkDarkThemeParity();
+if (darkDiffs.length > 0) {
+  console.error("\nglobals.css 兩組深色模式宣告不一致（[data-theme=\"dark\"] vs @media (prefers-color-scheme: dark)）：");
+  for (const d of darkDiffs) console.error(`  ✗ ${d}`);
+  process.exit(1);
+}
+console.log("深色模式兩組宣告一致（[data-theme=\"dark\"] === @media (prefers-color-scheme: dark)）");
