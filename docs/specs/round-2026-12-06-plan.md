@@ -180,6 +180,32 @@ pnpm dev -p 3200   # 線 A；線 B 用 3300、線 H 用 3400、線 C 用 3500；
 
 上線後使用者自己確認（不擋合併，加進 test-walkthrough）：真實登入的 `/stats`、`/mistakes` 深色；`/mock-exam/select` 維持淺色；iPhone／iPad Safari 深色狀態列與頂欄銜接
 
+### S-1　外部檢測修補（12-06）　Neon high
+
+來源：使用者請網頁版 Neon 檢查 GitHub 上的 repo。**注意 GitHub `origin/main` 停在 11-03（690108d），之後都沒 push**，所以回報有幾條已過時。Opus 逐條對過現在的 main（748b2f3）：
+
+| 回報 | 判斷 | 處理 |
+|---|---|---|
+| `submitAnswer(s)` 信任前端 `isCorrect` | 屬實，但只能改**自己的**紀錄（`record_answers` 用 `auth.uid()`，沒有排行榜）；資料庫已擋 500 筆上限、題號格式、題目存在、選項長度 ≤ 4 | 修（第 1 點）。使用者直接打 RPC 仍可偽造自己的紀錄，接受，不寫 migration |
+| `SITE_MODE=mock` 隔離 | 實測 exam.rnhighpass.com：`/learn/*`、`/k/*` 404（`(site)/layout` 有擋），`/chapters`、`/content-data` 導回 `/mock-exam`；只有 `/knowledge-data/*.json` 回 200，但那是主站本來就公開的內容 | 不修 |
+| proxy 缺環境變數時放行 | 屬實；正式環境缺變數時各頁 `requireUser()` 也會失敗，不會真的漏資料，但會靜默壞掉 | 修（第 3 點，小） |
+| 答案解析（`quiz-utils.ts`） | 對過全部靜態題庫：只有單一字母、`送分`、`X or Y`、`X(原為Y)`／`X(原給Y)`，**現有資料不會誤判**；屬預防 | 修（第 2 點） |
+| 模擬考 `loadSession` 驗證 | 屬實，只會被自己的舊／壞存檔觸發 | 修（第 4 點） |
+| 搜尋高亮 `src/lib/search.ts` `highlightParts` | **已過時**：12-04 搜尋整合後改用 `src/lib/local-search/match.ts`，用位置對照表切回原文，沒有這個問題 | 不修 |
+| `/quiz` 預告頁、deploy-size-plan、search-audit 待驗收 | 文件舊；上線排程以 launch-plan 為準 | 不修 |
+
+要做的：
+
+1. **伺服器重算對錯**：`src/lib/actions.ts` 的 `submitAnswers` 不再信任 `rows[].isCorrect`，改用靜態題庫的答案欄位＋`isAnswerCorrect()` 重算（走 `staticSource` 或已有的題目答案讀取方式，**不新增 Supabase 查詢**；同一個 Worker 執行個體內快取答案表）。`selectedOption` 只收 `A`–`D`（正規化 `trim().toUpperCase()`），`questionId` 用資料庫同一個格式 `^\d{3}-\d(_makeup)?_[A-Z]{2}_\d{1,3}$`，不合的那一列丟掉、不讓整批失敗；找不到題目的列也丟掉。`quizMode` 只收現有的幾個值。呼叫端（`QuestionCard`、`ChapterQuizRunner`、`MockExamSession`）介面能不改就不改；`isCorrect` 欄位可保留但不再使用（加註解），畫面上的對錯照舊由前端算
+2. **答案解析加固**（`src/lib/quiz-utils.ts`）：先判斷 `送分`／`一律給分` 關鍵字（回傳「全對」）；更正題正則容許空白與全／半形括號 `^([A-D])\s*[(（]原`；`X or Y` 大小寫不分（現有 `B OR D`）；空字串或解析不出任何字母且不是送分 → `false`（並在開發模式 `console.warn`）；`selected` 先 `trim().toUpperCase()`。沒有測試框架，寫 `scripts/test-quiz-utils.ts` 用 `node --experimental-strip-types` 跑，涵蓋：單一字母、`送分`、`送分(原為C)`、`B or D`、`B OR D`、`A(原為C)`、`A (原為C)`、`A（原為C）`、`C(原給D)`、空字串、小寫與含空白的 selected；另外掃一遍 `public/content-data` 所有題目的 answer，確認新舊兩版判斷結果**完全一致**（輸出不一致的題號，應為 0）
+3. **proxy 缺變數**（`src/proxy.ts`）：`NODE_ENV === "production"` 且缺 Supabase 變數時 `console.error` 並回 500（純文字即可）；開發模式照舊放行
+4. **模擬考存檔驗證**（`src/lib/mock-exam/session.ts` `loadSession`）：`index` 不是整數就丟棄、超出範圍就 clamp 到 `[0, questions.length-1]`；`orders[q.id]` 必須是只含 `A`–`D` 的陣列；`answers`、`marks` 必須是物件且值的型別對（照 `ExamSession` 型別）；任何一項不合就回 `null`（等於重新開始，現有行為）
+5. **只讀檢查並回報（能小修就修，不能就列出）**：
+   1. 所有個人資料表（`user_paper_state`、`user_activity`、`user_plans`、收藏、回報、`admins`、`content_edits` 等，查 `database/migrations/` 最新定義）的 RLS：使用者只能讀刪自己的、不能直接寫走函式的表、不能改題庫與 `admins`。用表格列出每張表的 select／insert／update／delete 政策
+   2. `ChapterQuizRunner`：交卷或離開時會不會送兩次（`submitAnswers` 重複呼叫）；`MockExamSession`：計時歸零自動交卷和手動交卷同時發生會不會送兩次；換章或重做時狀態有沒有清乾淨；空題庫的畫面
+6. 驗收：`node --experimental-strip-types scripts/test-quiz-utils.ts` 全過且「新舊判斷不一致 0 題」；在 `/dev/quiz?chapter=412` 用 console 呼叫 server action 傳 `isCorrect: true` 但選錯答案，說明寫進去的是錯（本機沒登入的話，寫一段說明＋用單元測試覆蓋重算函式即可）；`pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`、`node scripts/supabase-usage-audit.mjs --strict`（0 新增查詢）；寫 `report-S-1.md`
+7. 3,000 人用量：每次交卷多一次讀靜態答案（Worker 記憶體快取），Supabase 0 新增
+
 ### H-1　分頁標題補完　hydrogen low
 
 `/k/[slug]` 知識卡、科目頁的 `<title>` 寫出具體名稱（例「心衰竭｜多保命護理測驗」「內外科護理學｜多保命護理測驗」），照其他頁現有的 `generateMetadata` 寫法。驗收：瀏覽器分頁標題截圖
@@ -233,7 +259,8 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 |---|---|
 | A-1、B-1、C-1 | ✅ 部署 c77bbdf5 |
 | B-2、H-1、H-1b、H-2、H-3（含修正） | ✅ 合併 main，12-06 部署（版本見 launch-plan 第一節） |
-| C-2 深色模式 | 🟡 12-06 審過第一版（e93ca32，分支 c-2-dark），待「C-2 修正」兩件做完再合併部署 |
+| C-2 深色模式（含修正） | ✅ 12-06 審過、合併 main 748b2f3；**未部署**（硬碟 9.7 GB，等下次一起部署） |
+| S-1 外部檢測修補 | ⬜ 下一包（Neon high），在 A-2 之前 |
 | A-2、B-3、H-4、H-5、A-3、A-4 | ⬜ 依第一節單線順序 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
