@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
-import { answeredIds, EMPTY_ANSWER_DATA } from "@/lib/answer-state";
+import { answeredIds, currentMistakeIds, EMPTY_ANSWER_DATA } from "@/lib/answer-state";
 import {
   getAnswerData,
   getChapter,
@@ -29,13 +29,18 @@ export default async function ChapterQuizPage(
   const withCross = searchParams.xchap === "1";
   // ?unanswered=1:只出還沒做過的題（A-1 學校考試目標頁「做題」入口，做法同 /quiz/paper/[paper]/[group]）
   const unansweredOnly = searchParams.unanswered === "1";
-  const returnToPlan = searchParams.return === "plan";
+  // ?wrong=1:只出目前錯題（最近一次答錯；A-3 目標頁「章節弱點」的「做錯題」入口）
+  const wrongOnly = !unansweredOnly && searchParams.wrong === "1";
+  const returnParam = typeof searchParams.return === "string" ? searchParams.return : null;
+  const returnToPlan =
+    returnParam === "plan" || returnParam === "plan-school" || returnParam === "plan-national";
   const urlFilter = parseSittingFilter(searchParams);
   const selfQuery = new URLSearchParams();
   if (topicParam) selfQuery.set("topic", String(topicParam));
   if (withCross) selfQuery.set("xchap", "1");
   if (unansweredOnly) selfQuery.set("unanswered", "1");
-  if (returnToPlan) selfQuery.set("return", "plan");
+  if (wrongOnly) selfQuery.set("wrong", "1");
+  if (returnToPlan && returnParam) selfQuery.set("return", returnParam);
   if (urlFilter.from) selfQuery.set("from", urlFilter.from);
   if (urlFilter.to) selfQuery.set("to", urlFilter.to);
   const user = await requireUser(`/chapters/${chapterId}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`);
@@ -50,7 +55,7 @@ export default async function ChapterQuizPage(
     getTopics(chapterIdNum),
     getDevMode(),
     getGlobalScope(),
-    unansweredOnly ? getAnswerData() : Promise.resolve(EMPTY_ANSWER_DATA),
+    unansweredOnly || wrongOnly ? getAnswerData() : Promise.resolve(EMPTY_ANSWER_DATA),
   ]);
   const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
 
@@ -87,7 +92,12 @@ export default async function ChapterQuizPage(
     : allOrderedQuestions;
 
   const chapterHref = `/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`;
-  const reviewHref = returnToPlan ? "/plan?tab=school" : chapterHref;
+  const reviewHref =
+    returnParam === "plan-national"
+      ? "/plan?tab=national"
+      : returnToPlan
+        ? "/plan?tab=school"
+        : chapterHref;
   const reviewLabel = returnToPlan ? "回目標頁" : "回到本章";
 
   if (scopedQuestions.length === 0) {
@@ -96,7 +106,8 @@ export default async function ChapterQuizPage(
     if (topicParam) allQs.set("topic", String(topicParam));
     if (withCross) allQs.set("xchap", "1");
     if (unansweredOnly) allQs.set("unanswered", "1");
-    if (returnToPlan) allQs.set("return", "plan");
+    if (wrongOnly) allQs.set("wrong", "1");
+    if (returnToPlan && returnParam) allQs.set("return", returnParam);
     if (globalScope && allSittings.length > 0) {
       allQs.set("from", allSittings[0]);
       allQs.set("to", allSittings[allSittings.length - 1]);
@@ -134,7 +145,7 @@ export default async function ChapterQuizPage(
       const redoQs = new URLSearchParams();
       if (topicParam) redoQs.set("topic", String(topicParam));
       if (withCross) redoQs.set("xchap", "1");
-      if (returnToPlan) redoQs.set("return", "plan");
+      if (returnToPlan && returnParam) redoQs.set("return", returnParam);
       if (urlFilter.from) redoQs.set("from", urlFilter.from);
       if (urlFilter.to) redoQs.set("to", urlFilter.to);
       const redoHref = `/chapters/${chapter.id}/quiz${redoQs.size ? `?${redoQs}` : ""}`;
@@ -161,6 +172,40 @@ export default async function ChapterQuizPage(
         </main>
       );
     }
+  } else if (wrongOnly) {
+    const mistakes = new Set(currentMistakeIds(answerData.states));
+    orderedQuestions = scopedQuestions.filter((q) => mistakes.has(q.id));
+    if (orderedQuestions.length === 0) {
+      const redoQs = new URLSearchParams();
+      if (topicParam) redoQs.set("topic", String(topicParam));
+      if (withCross) redoQs.set("xchap", "1");
+      if (returnToPlan && returnParam) redoQs.set("return", returnParam);
+      if (urlFilter.from) redoQs.set("from", urlFilter.from);
+      if (urlFilter.to) redoQs.set("to", urlFilter.to);
+      const redoHref = `/chapters/${chapter.id}/quiz${redoQs.size ? `?${redoQs}` : ""}`;
+      return (
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+          <Card padding="none">
+            <EmptyState
+              icon={CheckCircle2}
+              title="這一章目前沒有錯題"
+              action={
+                <>
+                  <LinkButton href={redoHref} variant="primary" size="lg">
+                    重做本章全部題目
+                  </LinkButton>
+                  <LinkButton href={reviewHref} variant="gray" size="lg">
+                    {reviewLabel}
+                  </LinkButton>
+                </>
+              }
+            >
+              {chapter.chapter_no} {chapter.title} 在目前範圍內的錯題都已訂正，可以重做全部題目或回到目標頁
+            </EmptyState>
+          </Card>
+        </main>
+      );
+    }
   }
 
   const baseLabel = `${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
@@ -175,7 +220,11 @@ export default async function ChapterQuizPage(
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <ChapterQuizRunner
         scopeLabel={
-          unansweredOnly ? `${baseLabel}・還沒做的 ${orderedQuestions.length} 題` : baseLabel
+          unansweredOnly
+            ? `${baseLabel}・還沒做的 ${orderedQuestions.length} 題`
+            : wrongOnly
+              ? `${baseLabel}・錯題 ${orderedQuestions.length} 題`
+              : baseLabel
         }
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
@@ -184,6 +233,7 @@ export default async function ChapterQuizPage(
         devMode={devMode}
         reviewHref={reviewHref}
         reviewLabel={reviewLabel}
+        mode={wrongOnly ? "mistakes" : undefined}
         recentActivity={{ kind: "chapter", label: continueLabel, href: continueHref }}
       />
     </main>

@@ -151,6 +151,8 @@ export function PlanHubView({
             ) : (
               <PlanDashboardView
                 plan={nationalPlan}
+                subjects={subjects}
+                chapters={chapters}
                 answerEntries={answerEntries}
                 todayIso={todayIso}
                 isDemo={isDemo}

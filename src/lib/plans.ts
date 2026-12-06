@@ -1044,6 +1044,155 @@ export function schoolChapterQuizHref(
   return `/chapters/${chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
 }
 
+// ===== A-3：目標頁「章節弱點」（沿用統計頁最近一次作答算法）=====
+
+/** 目標頁章節弱點最低作答題數門檻 */
+export const PLAN_WEAK_CHAPTER_MIN_ANSWERED = 5;
+/** 目標頁章節弱點最多顯示幾章 */
+export const PLAN_WEAK_CHAPTER_LIMIT = 5;
+
+export interface PlanWeakChapter {
+  chapterId: number;
+  /** 目標範圍內已作答題數（去重，>= 5） */
+  answered: number;
+  /** 最近一次答對題數 */
+  correct: number;
+  /** 最近一次答錯題數（= answered - correct，>= 1） */
+  wrongCount: number;
+  /** 正確率百分比（0–100，同統計頁算法） */
+  accuracy: number;
+}
+
+/**
+ * 依目標頁規則排序章節弱點：
+ * - 至少作答 minAnswered 題（預設 5）且至少有 1 題最近一次答錯（100% 無錯題不列為弱點）
+ * - 正確率由低到高（同正確率以錯題數多、作答數多、章節 id 小優先），取前 limit 名（預設 5）
+ */
+export function rankWeakChapters(
+  buckets: Iterable<{ chapterId: number; answered: number; correct: number }>,
+  minAnswered = PLAN_WEAK_CHAPTER_MIN_ANSWERED,
+  limit = PLAN_WEAK_CHAPTER_LIMIT,
+): PlanWeakChapter[] {
+  const ranked: (PlanWeakChapter & { ratio: number })[] = [];
+  for (const b of buckets) {
+    if (b.answered < minAnswered) continue;
+    const wrongCount = b.answered - b.correct;
+    if (wrongCount <= 0) continue;
+    ranked.push({
+      chapterId: b.chapterId,
+      answered: b.answered,
+      correct: b.correct,
+      wrongCount,
+      accuracy: Math.round((b.correct / b.answered) * 100),
+      ratio: b.correct / b.answered,
+    });
+  }
+
+  ranked.sort(
+    (a, b) =>
+      a.ratio - b.ratio ||
+      b.wrongCount - a.wrongCount ||
+      b.answered - a.answered ||
+      a.chapterId - b.chapterId,
+  );
+
+  return ranked.slice(0, limit).map((item) => ({
+    chapterId: item.chapterId,
+    answered: item.answered,
+    correct: item.correct,
+    wrongCount: item.wrongCount,
+    accuracy: item.accuracy,
+  }));
+}
+
+/**
+ * 計算國考目標範圍內的章節弱點（沿用統計頁「每題最近一次作答」口徑）：
+ * - 只算落在國考目標梯次與考科範圍內的主章題（讀 public/quiz-index.json，不新增查詢）
+ */
+export function computeNationalWeakChapters(
+  index: QuizIndex,
+  scope: NationalPlanScope,
+  records: readonly PlanAnswerRecord[],
+): PlanWeakChapter[] {
+  if (scope.groups.length === 0 || records.length === 0) return [];
+  const answerById = new Map<string, PlanAnswerRecord>();
+  for (const r of records) {
+    const prev = answerById.get(r.questionId);
+    if (!prev || r.lastDay >= prev.lastDay) answerById.set(r.questionId, r);
+  }
+
+  const groupSet = new Set<ExamGroupId>(scope.groups);
+  const filter: SittingFilter = { from: scope.from, to: scope.to };
+  const seen = new Set<string>();
+  const buckets = new Map<number, { chapterId: number; answered: number; correct: number }>();
+
+  for (const rows of Object.values(index.subjects)) {
+    for (const [id, chId] of rows) {
+      if (seen.has(id)) continue;
+      const meta = parseQuestionIdMeta(id);
+      if (!meta || !groupSet.has(meta.group)) continue;
+      if (!matchesSittingKey(meta.sitting, filter)) continue;
+      seen.add(id);
+
+      const ans = answerById.get(id);
+      if (!ans) continue;
+      let bucket = buckets.get(chId);
+      if (!bucket) {
+        bucket = { chapterId: chId, answered: 0, correct: 0 };
+        buckets.set(chId, bucket);
+      }
+      bucket.answered++;
+      if (ans.lastCorrect) bucket.correct++;
+    }
+  }
+
+  return rankWeakChapters(buckets.values());
+}
+
+/**
+ * 計算單場學校考試範圍內的章節弱點：
+ * 直接重用 computeSchoolPlanAnalytics 已算好的各章節統計（同梯次與章節範圍、不重複掃索引）。
+ */
+export function computeSchoolWeakChapters(analytics: SchoolPlanAnalytics): PlanWeakChapter[] {
+  return rankWeakChapters(analytics.chapters);
+}
+
+/**
+ * 目標頁章節弱點「做錯題」連結（/chapters/[id]/quiz?wrong=1）：
+ * - 國考目標：帶目標梯次區間（若目標為全部歷年，顯式帶全梯次頭尾避免被全域範圍蓋掉）
+ * - 學校考試：跟隨全域時省略 from/to 讓測驗頁讀全域範圍；固定範圍時帶 from/to
+ */
+export function planChapterWrongQuizHref(
+  chapterId: number,
+  opts: {
+    planKind: PlanKind;
+    from: string | null;
+    to: string | null;
+    sittings?: readonly string[];
+  },
+): string {
+  const qs = new URLSearchParams();
+  qs.set("wrong", "1");
+  if (opts.planKind === "national") {
+    if (opts.from || opts.to) {
+      if (opts.from) qs.set("from", opts.from);
+      if (opts.to) qs.set("to", opts.to);
+    } else {
+      const full = allSittingsRange(opts.sittings ?? ALL_SITTINGS);
+      if (full.from) qs.set("from", full.from);
+      if (full.to) qs.set("to", full.to);
+    }
+    qs.set("return", "plan-national");
+  } else {
+    if (!isSchoolScopeFollowGlobal({ from: opts.from, to: opts.to })) {
+      if (opts.from) qs.set("from", opts.from);
+      if (opts.to) qs.set("to", opts.to);
+    }
+    qs.set("return", "plan-school");
+  }
+  return `/chapters/${chapterId}/quiz?${qs}`;
+}
+
 /** 解析存在 localStorage 的未登入學校考試清單；格式不合法的單筆會略過 */
 export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
   if (!Array.isArray(raw)) return [];

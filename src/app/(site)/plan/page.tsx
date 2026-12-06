@@ -117,11 +117,16 @@ async function buildDevDemoPlans(
   const baseChs = pickChapters("05_基護", 2);
   const allRange = allSittingsRange();
 
-  // 從 quiz-index 幫內外前兩章與藥理第一章補真實已作答題，讓本機截圖看得到真實完成率與正確率
+  // 從 quiz-index 幫內外前三章與藥理前兩章補真實已作答題，讓本機截圖看得到真實完成率、正確率與章節弱點排序
   const quizIndex = await getServerQuizIndex();
   if (quizIndex) {
     const seen = new Set(answerEntries.map(([id]) => id));
-    const addChapterAnswers = (sid: string, chId: number | undefined, ratio: number) => {
+    const addChapterAnswers = (
+      sid: string,
+      chId: number | undefined,
+      ratio: number,
+      wrongEvery: number,
+    ) => {
       if (!chId) return;
       const rows = (quizIndex.subjects[sid] ?? []).filter(([, c]) => c === chId);
       const take = Math.round(rows.length * ratio);
@@ -129,12 +134,14 @@ async function buildDevDemoPlans(
         const qid = rows[i][0];
         if (seen.has(qid)) continue;
         seen.add(qid);
-        answerEntries.push([qid, i % 4 === 0 ? 0 : 1, 20426]);
+        answerEntries.push([qid, i % wrongEvery === 0 ? 0 : 1, 20426]);
       }
     };
-    addChapterAnswers("07_內外", msChs[0], 0.55);
-    addChapterAnswers("07_內外", msChs[1], 1.0);
-    addChapterAnswers("03_藥理", pharmChs[0], 0.35);
+    addChapterAnswers("07_內外", msChs[0], 0.55, 2); // ~50% 正確率（弱點）
+    addChapterAnswers("07_內外", msChs[1], 1.0, 4);  // ~75% 正確率
+    addChapterAnswers("07_內外", msChs[2], 0.4, 3);  // ~67% 正確率
+    addChapterAnswers("03_藥理", pharmChs[0], 0.35, 2); // ~50% 正確率（弱點）
+    addChapterAnswers("03_藥理", pharmChs[1], 0.3, 5);  // ~80% 正確率
   }
 
   const activeSchool: SchoolPlan[] = [
