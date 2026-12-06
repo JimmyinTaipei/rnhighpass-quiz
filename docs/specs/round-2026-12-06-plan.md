@@ -1,0 +1,267 @@
+# 12-06 起的程式工作：發布前可加（三條線）
+
+> 建立：2026-12-06（Opus 規劃）｜總規劃見 [launch-plan.md](../launch-plan.md)、清單見 [feature-backlog.md](../feature-backlog.md)
+> 分工：Opus 只規劃、審核、部署；程式一律交 Antigravity（Neon 或 hydrogen）
+> 全部**不改資料庫結構**（期中期末用現有 `user_plans` 的 `kind = 'school'`，0018 已預留）
+> 發布前可直接切正式（使用者用正式站測），見 launch-plan 第二節
+
+## 一、順序與分工
+
+| 線 | 順序 | 工作包 | 模型 | effort | 預估 | 前提 |
+|---|---|---|---|---|---|---|
+| A | A-1 | 期中期末模式（L5） | Neon | extra high | 1.5 天 | — |
+| A | A-2 | 首次進站三選一（N1） | Neon | high | 0.5 天 | A-1 合併 |
+| A | A-3 | 目標加「依章節」範圍＋章節弱點（備忘錄 3） | Neon | high | 1 天 | A-1 合併 |
+| A | A-4 | 國考趨勢與各章節統計（備忘錄 4） | Neon | high | 1 天 | — |
+| B | B-1 | 歷年考題頁 `/exams`（備忘錄 2） | Neon | high | 1 天 | — |
+| B | B-2 | 刪除網頁考點筆記與考點精華（C1 前半） | Neon | medium | 0.5 天 | — |
+| B | B-3 | 章節小節 → 知識頁段落對照（C1 後半，含知識判斷） | Neon | high | 1 天 | B-2 合併 |
+| C | C-1 | 設定頁 `/settings`＋外觀切換 | Neon | high | 0.5 天 | — |
+| C | C-2 | 深色模式（P1） | Neon | extra high | 1.5 天 | C-1 合併 |
+| H | H-1 | 分頁標題補完（QA-2 留下） | hydrogen | low | 1 小時 | — |
+| H | H-2 | 作答頁操作小提示（備忘錄 1） | hydrogen | medium | 0.5 天 | — |
+| H | H-3 | 作答後首頁完成數即時更新（備忘錄 5） | hydrogen | medium | 1 小時 | — |
+| H | H-4 | 登入提示時機（N3） | hydrogen | high | 0.5 天 | — |
+| H | H-5 | 首頁「繼續」主按鈕（N2） | hydrogen | high | 0.5 天 | A-1 合併（都改首頁） |
+
+1. 四條線可以同時跑（各自一個 worktree，見第三節）；Antigravity 一次只能跑一條時，順序是 **B-1 → A-1 → C-1 → B-2 → H-1～H-3 → C-2 → A-2 → B-3 → H-4、H-5 → A-3 → A-4**
+2. 每包做完停下來等 Opus 審；審過 Opus 合併 main、部署（發布前直接切正式）
+3. 12/20 前沒做完的移到發布後；A-3、A-4 最可能移
+
+## 二、Neon 還是 hydrogen
+
+| 用 hydrogen | 用 Neon |
+|---|---|
+| 規格已寫死做法、改 5 個檔以內、不新增資料流程 | 新路由、新的資料讀取或寫入、牽涉登入與個人資料 |
+| 文案、標題、樣式、單一元件的行為 | 多個頁面共用的元件、會影響既有頁面的重構 |
+| 驗收靠截圖與 lint 就夠 | 要判斷醫學內容（知識頁對照、內容缺漏） |
+
+effort：**low** 只改文字或設定；**medium** 照規格做、有現成範例可抄；**high** 要自己找現成元件與資料、需要取捨；**extra high** 跨很多頁、含個人資料與邊界情況（未登入、過期、刪除資料）
+
+## 三、工作環境
+
+```bash
+cd /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz
+# 線 A（沿用舊的 D 線資料夾）
+cd ../rnhighpass-quiz-d && git status --short   # 必須是空的
+git checkout -B a-school-plan main               # 線 A 的分支
+# 線 B（沿用舊的 S1 資料夾）
+cd ../rnhighpass-quiz-s1 && git status --short
+git checkout -B b-exams main
+# 線 C（新開）
+cd ../rnhighpass-quiz && git worktree add ../rnhighpass-quiz-c -b c-dark-mode main
+# 線 H（新開）
+cd ../rnhighpass-quiz && git worktree add ../rnhighpass-quiz-h -b h-small main
+cd ../rnhighpass-quiz-h
+ln -s /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/.env.local .env.local
+ln -s /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/database/.env database/.env
+
+export PATH=$HOME/.nvm/versions/node/v22.19.0/bin:$PATH
+pnpm install --frozen-lockfile
+pnpm dev -p 3200   # 線 A；線 B 用 3300、線 H 用 3400、線 C 用 3500；3000 留給使用者
+# 新開的 worktree（C、H）都要照 H 的做法建 .env.local、database/.env 的連結
+```
+
+1. 每包開始前 `git rebase main`
+2. 正式 Supabase 只能讀；不寫 migration。真的覺得需要改資料庫，停下來回報
+3. 側欄（導覽）B、C 兩條線都會動：只加自己那一列，不重排
+4. 首頁 `src/app/(site)/page.tsx`：A-1、H-4、H-5 會動，所以 H-5 排在 A-1 合併後
+5. 每個功能要算 3,000 位使用者時的讀寫量（寫在回報裡）
+6. C-2 會改很多元件的顏色寫法：其他線新寫的元件一律只用 token（`docs/ui-system.md`），不要寫死 `bg-white`、十六進位色
+
+## 四、決定：C1 改成「連到知識頁段落」，不做「就地展開重點摘要」
+
+使用者 12-06：現有考點筆記網頁上**直接刪**；章節頁改由知識頁提供重點。Opus 建議（取代 [chapter-notes-merge](chapter-notes-merge.md) 第三節的「展開重點」）：
+
+**考點地圖與題目檢視都改成連到知識頁的「段落」，點了開知識面板並捲到那一段；不在章節頁展開重點摘要**
+
+1. 重點摘要是整篇的摘要；章節的一個小節通常只對到那篇的一段（例：「心衰竭的藥物護理」對到心衰竭頁的藥物段）。連段落比整篇摘要準
+2. 知識面板 `/k/[slug]` 已經能在章節頁旁邊開，不用離開；再做就地展開等於第二個閱讀器，違反「一個功能一個存在理由」
+3. 不用新增 `summaries/*.json` 建置輸出，重點只在知識頁維護一處
+4. 段落對照大多可以機械算：`src/data/knowledge/question-slots.json` 已有 3,158 個段落各自的題目（K7），一個小節的題目落在哪些段落，就連哪些段落；只有對不到或明顯不對的小節要 Neon 判斷
+
+**使用者 12-06 同意**。網頁刪除考點筆記不影響 PDF 題本（分章專案 `05_knowledge_cards/*_cards.json` 不動）；PDF 這次不動。之後（不急、發布後）希望 PDF 的重點也改用知識頁重點摘要、蓋掉現有卡片，做到單一來源，記在 backlog X7
+
+## 五、工作包
+
+### A-1　期中期末模式（L5）　Neon extra high
+
+規格以 [study-modes](study-modes.md) 第三節為準；國考模式（D-2～D-4，報告在 `docs/specs/d-line/`）的資料與元件全部沿用
+
+1. 資料：`user_plans` 寫 `kind = 'school'`，`scope = {"subjectId":"07_內外","chapterIds":[101,102],"from":null,"to":null}`（`from`／`to` 為 null 表示跟隨全域範圍；選「全部」時寫最早、最新梯次）。進行中最多 12 筆，在 server action 檢查。不加 migration（0018 的 RLS、check 已允許）
+2. 設定：`/plan/new` 加「學校考試」，欄位：名稱（預設「科目名＋期中考」）、科目（11 個分章科目）、章節多選（沿用出題設定的章節勾選清單，顯示主章題數）、考試日期（必填）、梯次範圍（跟隨全域／全部）。可修改、可刪除
+3. 完成的定義同國考：範圍內的主章題，已作答的不重複題數；章節用 `public/quiz-index.json` 每題的章節欄算，不新增查詢（沿用首頁與 `/plan` 已有的那一次 `getAnswerData()`）
+4. 首頁：目標卡內國考一列＋學校考試每場一列「內外 期中考・還有 9 天・已完成 120／310 題」，依日期近到遠，最多 3 列，其餘收合
+5. `/plan`：國考與各場學校考試並列（分頁或區塊，選一種，回報理由）。學校考試：所選章節各一列（完成／題數、正確率），每列兩個入口「讀重點」（`/chapters/[id]?view=map`）、「做題」（該章，只出還沒做的優先；章節測驗沒有這個選項就照 `/quiz/paper/.../[group]` 的「只做還沒做的題」寫法加）
+6. 科目頁與側欄：目標內的章節加小標記，不改排序、不隱藏
+7. 考試日過後自動移到「已結束」（status 改 archived），不詢問；國考的「考試結束提示」不套到學校考試
+8. 未登入：存 localStorage，同國考的做法
+9. 「刪除我的資料」已刪 `user_plans`，確認學校考試也被刪
+10. 驗收：建 2 場（不同科目）→ 首頁兩列、日期排序 → 做該章幾題 → 數字更新 → 改日期為昨天 → 移到已結束；建第 13 場被擋；未登入流程一次；`pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`；電腦版截圖
+
+### A-2　首次進站三選一（N1）　Neon high
+
+1. 第一次進首頁（這台裝置沒選過）在首頁最上面顯示一張可關閉的卡：「準備國考」「準備學校考試」「先逛逛」
+2. 國考 → `/plan/new?kind=national`；學校考試 → `/plan/new?kind=school`；先逛逛 → 卡片消失
+3. 選過或關掉就記在 localStorage，不再出現；已有目標的人不出現
+4. 不用彈窗，不擋住首頁其他內容
+
+### A-3　目標加「依章節」範圍與章節弱點（備忘錄 3）　Neon high
+
+使用者 12-06 定案：
+
+1. 國考目標**不加**「依章節」，依章節只給學校考試（A-1 已有）；章節弱點兩種目標都顯示
+2. 章節與梯次範圍可以同時選（學校考試本來就是「章節＋梯次範圍」）
+
+做法：目標頁加「章節弱點」區塊，算法沿用統計頁的「弱點章節」，只算目標範圍內、至少作答 5 題的章節，正確率低到高列前 5 名，每列「做錯題」「讀重點」
+
+### A-4　國考趨勢與各章節統計（備忘錄 4）　Neon high
+
+使用者 12-06：先照建議做，看到實際畫面再調。**趨勢放考點地圖頁首**（「近 5 年 N 題，前 5 年 M 題」＋小長條）、**各章節統計放科目頁的章節列**（歷年題數、近 5 年題數、我的作答數與正確率）；趨勢在 `export_all_static.sh` 匯出時一起算進靜態檔，不查資料庫
+
+### B-1　歷年考題頁 `/exams`（備忘錄 2）　Neon high
+
+1. 側欄「學習」底下加「歷年考題」，網址 `/exams`
+2. 頁面：重用 `src/components/plan/PaperGrid.tsx`（列＝梯次新到舊、欄＝5 考科；範圍外梯次預設收起）。這頁的格子是**瀏覽**：點了直接進 `/exams/[paper]/[group]`（不開選單）；格內寫題數，登入後加自己的完成比例（同 `/plan` 的算法）。PaperGrid 要加「瀏覽模式」的參數，不能改壞 `/plan`
+3. 一卷的頁面：題目清單照考卷題號排，沿用章節頁題目檢視的題卡與「直接顯示答案」切換；頁首兩個按鈕「整卷模擬」（既有歷年考題模擬的網址）、「只做還沒做的題」（`/quiz/paper/[paper]/[group]`）
+4. 資料讀 `public/content-data/papers/<梯次>_<考科>.json`（S1 靜態檔），不查 Supabase 題目；吃全域題目範圍（D-3 的 `src/lib/plans.ts` 轉換函式）
+5. 不計時、不交卷；在這頁看答案不算作答（Q4）
+6. 驗收：方格與 `/plan` 同一元件、兩頁都正常；點 115-3 PC 看到整卷、題號順序對、承上題正常、圖片正常；切「直接顯示答案」；全域範圍改成近 3 年後方格跟著變；未登入可看；分頁標題「115-3 精神科護理學｜歷年考題」這種具體名稱
+
+### B-2　刪除網頁考點筆記與考點精華（C1 前半）　Neon medium
+
+1. 章節頁：移除 `NoteCard`、頁尾「其他筆記」、小節標題與側欄節點樹的「N 筆記」（只留題數）
+2. 考點地圖：移除考點精華條列與「考點精華整理中」；知識頁照現在的膠囊先保留（B-3 再改）
+3. 搜尋：移除「章節筆記」結果類型、查詢與篩選
+4. 資料：`export_static_content.py` 不再輸出 `cards`；`sync_all.py` 不再處理 knowledge_cards（表 0020 已刪）；刪 `NoteCard.tsx`、`card-topic-match.ts`、`getCardsByChapter` 等只給筆記用的函式與型別、`chapter-points.json` 與 `content/chapter-points/`、`build-knowledge.mjs` 對應檢查。`database/scripts/lib/parse_cards.py` 若 PDF 流程還在用就留著（先查，回報）
+5. 不動：migration 檔（包括 0020 down）、分章專案的 `_cards.json`
+6. 驗收：`export_all_static.sh` 後章節 JSON 變小（回報前後大小）；任一章兩個檢視都沒有筆記與「整理中」；搜尋沒有筆記類型；`pnpm build` 成功
+
+### B-3　章節小節 → 知識頁段落對照（C1 後半）　Neon high
+
+1. 寫 `scripts/chapter-section-map.mjs`：對每個章節小節（`chapter-outline.json` 的 H2／獨立 H3），把該小節的題目對到 `question-slots.json` 的段落（`slug#anchor`），依題數排序，輸出 `src/data/knowledge/chapter-section-map.json`：`{ "<章節全名 > H2>": [{ slug, anchor, title, count }] }`
+2. 對不到段落（0 題落在任何段落）或只對到 1 題的小節，列成 `docs/specs/c1/unmapped.md`；Neon 逐一判斷該連哪一段（看小節標題、題目、知識頁內容），判斷結果寫進 `content/knowledge/chapter-section-overrides.json`（人工覆寫，腳本合併）。不確定的列在檔尾等使用者看，不擋上線
+3. 畫面：考點地圖每小節列「讀這幾段：〈知識頁名 › 段落名〉相關 N 題」，最多 5 段、其餘收進「還有 N 段」；題目檢視的小節標題下一列「本節重點：…」同樣的連結。點了開知識面板並捲到那段（面板不支援 `#anchor` 就加上）
+4. 段落連不到時退回整篇（現在的膠囊）
+5. 驗收：抽 5 章（各科至少一章）截圖；回報對不到的小節數、人工覆寫數、待使用者確認數
+
+### C-1　設定頁 `/settings`＋外觀切換　Neon high
+
+現況：沒有獨立設定頁，設定散在「我的」頁的「設定」（題目範圍）、「閱讀」（基礎知識收合）兩區，側欄「我的」底下也沒有設定。使用者 12-06：之後調深淺等設定都要去同一個地方
+
+1. 新增 `/settings`「設定」頁，分三區：**外觀**（跟隨系統／淺色／深色，三選一的分段按鈕）、**題目範圍**（搬 `GlobalScopeSetting`，錨點 `#scope`）、**閱讀**（搬 `BasicsModeSetting`）
+2. 「我的」頁拿掉這兩區，改在「學習紀錄」前加一列「設定」連 `/settings`；側欄 `src/lib/nav-items.ts` 的「我的」群組加「設定」（放在「隱私與資料」前）
+3. 全站 `/me#scope` 的連結（`SittingFilterBar`、`ExamPresenceHeader`、`ScopedQuestionBlock`、`PracticeSetup` 等，grep 確認）改成 `/settings#scope`；`/me#scope` 舊連結仍要能用（`/me` 看到 `#scope` 就轉到 `/settings#scope`，用 client 判斷即可）
+4. 外觀設定：存 localStorage＋cookie（同題目範圍的做法）。`<html>` 上設 `data-theme="light|dark"`，跟隨系統時不設；要在第一次繪製前生效（`layout.tsx` 讀 cookie 設屬性，或 `<head>` 內一小段 inline script），不能閃白。這一包只做切換與屬性，顏色在 C-2
+5. 未登入也能用；不存 Supabase
+6. 驗收：三個入口都到得了設定頁；改題目範圍後各頁照舊生效；`/me#scope` 會轉過去；切外觀後重新整理 `<html>` 屬性正確且沒有閃爍
+
+### C-2　深色模式（P1）　Neon extra high
+
+使用者 12-06：發布前做。心電圖等白底圖**這次不處理**
+
+1. 在 `src/app/globals.css` 為所有色彩 token 加深色值：`[data-theme="dark"]` 一組，`@media (prefers-color-scheme: dark)` 搭配 `:root:not([data-theme="light"])` 再一組（同一份值）。五考科色、正確／錯誤／警告色都要有深色版，對比至少 WCAG AA（內文 4.5:1、大字與圖示 3:1）
+2. 找出寫死的顏色（`grep -rnE 'bg-white|text-black|#[0-9a-fA-F]{3,6}' src --include='*.tsx'`，現在約 23 處，另查 `style=`、`.css`、知識頁建置輸出的 class），改用 token；`scripts/check-ui.mjs` 加一條規則擋 `bg-white`、`text-black`
+3. 知識頁內容：表格、提示方塊、嵌入卡、考點地圖、程式碼塊、引用都要看；圖片外面加淺色底的圓角框（白底圖在深色頁上不突兀即可，不改圖）
+4. 不做深色：`(print)` 的 PDF 與列印頁、`(exam)` 模擬考場頁（仿考場，維持淺色；回報理由若你覺得該做）
+5. `<meta name="theme-color">` 跟著淺色／深色；手機頂部狀態列顏色要對
+6. `/dev/ui` 加淺色／深色並排預覽
+7. 驗收：淺色、深色各截一套（首頁、科目、章節考點地圖、題目檢視、作答中、作答結果、知識頁含表格與提示方塊、比較表、統計、國考目標、設定、我的題本），電腦版 1440 寬；淺色模式截圖和改動前比對沒有變化
+
+### H-1　分頁標題補完　hydrogen low
+
+`/k/[slug]` 知識卡、科目頁的 `<title>` 寫出具體名稱（例「心衰竭｜多保命護理測驗」「內外科護理學｜多保命護理測驗」），照其他頁現有的 `generateMetadata` 寫法。驗收：瀏覽器分頁標題截圖
+
+12-06 審 A-1、B-1 後追加（同一包）：
+
+1. 「國考目標」改名「考試目標」：`src/lib/nav-items.ts` 側欄、`src/app/(site)/me/page.tsx` 的列（`/plan` 頁內標題 A-1 已改）。C-1 若已把「我的」頁改版，就改在新版上
+2. 首頁 hero 說明「分章筆記＋線上測驗…」：考點筆記 B-2 會刪，改成「分章考題＋知識庫＋線上測驗，答錯自動收錄到我的題本，可依章節查看正確率」
+
+### H-1b　考卷掃描附圖在其他頁也要顯示　hydrogen medium
+
+B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在靜態檔的 `images` 欄位、不在題幹內文，B-1 只在 `/exams` 傳了 `QuestionCard` 的 `images`。查章節頁題目檢視、章節測驗、刷題、錯題本、知識頁小測驗、搜尋結果是否也要傳（`grep -rn "<QuestionCard" src`），有漏的都補上；模擬考場（`(exam)`）另有 RichText 圖片處理，確認有沒有顯示即可。驗收：`115-1_OP_013` 在每個入口截一張
+
+### H-2　作答頁操作小提示（備忘錄 1）　hydrogen medium
+
+照備忘錄 1 的建議（使用者 12-06 同意）：
+
+1. 第一次進作答頁時，作答區上方一張可關閉的小卡，列出 1–4／A–D 作答、← → 換題、Backspace 取消、Enter 下一題、點「第 N 題」可跳題；關掉記在 localStorage，只出現一次。手機版只寫「點第 N 題可跳題」
+2. ⋯ 選單（或作答設定）加「操作說明」可再打開
+3. 電腦版按 `?` 開快捷鍵表（用 B1 的 `Dialog`）
+4. 驗收：電腦版截圖三張（小卡、⋯ 打開、`?` 打開）；Esc 關閉、焦點回原處
+
+### H-3　作答後首頁完成數即時更新（備忘錄 5）　hydrogen medium
+
+不用 `revalidatePath`（每次交卷都重算頁面）。做法：作答送出成功後在 sessionStorage 設一個旗標；首頁與 `/plan` 掛一個小 client 元件，載入時看到旗標就 `router.refresh()` 一次並清掉旗標。驗收：做 3 題 → 點側欄回首頁 → 數字已更新；沒作答時回首頁不會多重新整理
+
+### H-4　登入提示時機（N3）　hydrogen high
+
+未登入時，現在的登入提示改成只在兩個時機出現：做完一組題（結果頁）、第一次答錯（解析下方一行）。文案講好處：「登入後會記住這題，之後可以在錯題本複習」。同一台裝置每種提示最多出現 3 次（localStorage 計數）。首頁那行「登入後才會記錄作答與錯題」保留
+
+### H-5　首頁「繼續」主按鈕（N2）　hydrogen high
+
+首頁最上面一顆主按鈕「繼續：〈名稱〉」，取最近一次的：知識頁閱讀（現有 `ContinueReading`）、做到一半的考卷（國考目標卡的「繼續」算法）、章節測驗。三者都沒有就不顯示。目標卡裡原本的「繼續」保留。A-1 合併後才做
+
+## 六、回報與審核
+
+每包做完寫 `docs/specs/round-1206/report-<包>.md`（中文）：
+
+1. 改了哪些檔（一行一個，附一句為什麼）
+2. 驗收逐項結果（指令、輸出摘要、截圖檔名；截圖放同一資料夾，電腦版 1440 寬）
+3. `pnpm lint`（`ViewerProvider.tsx`、`scripts/table-merge.mjs` 是舊的，不算）、`npx tsc --noEmit`、`node scripts/check-ui.mjs`
+4. 3,000 人時的讀寫量
+5. 跟本文件不同的地方與原因
+6. 需要 Opus 或使用者決定的事
+
+commit 到自己的分支（訊息 `<包>：…`，例 `A-1：期中期末模式`），**停下來等審核，不要合併、不要部署**
+
+## 七、交辦 prompt（貼給 Antigravity）
+
+### 線 A（Neon，extra high）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第一、三、五節 A-1、第六節）
+2. 同資料夾 study-modes.md 第三節、d-line/report-D2.md～report-D4.md
+3. docs/ui-system.md
+照第三節在 ../rnhighpass-quiz-d 開 a-school-plan 分支，用 port 3200。
+這次只做 A-1 期中期末模式。不寫 migration、不改正式資料庫；正式 Supabase 只能讀。
+做完照第六節寫 docs/specs/round-1206/report-A-1.md 並 commit，停下來等審核。
+```
+
+### 線 B（Neon，high）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第一、三、五節 B-1、第六節）
+2. 同資料夾 d-line/report-D3.md（PaperGrid 與梯次轉換函式）、s1-static-content.md（靜態檔格式）
+3. docs/ui-system.md
+照第三節在 ../rnhighpass-quiz-s1 開 b-exams 分支，用 port 3300。
+這次只做 B-1 歷年考題頁 /exams。PaperGrid 改成能共用時，/plan 不能壞（驗收要附 /plan 截圖）。
+做完照第六節寫 docs/specs/round-1206/report-B-1.md 並 commit，停下來等審核。
+```
+
+### 線 C（Neon，C-1 用 high；C-2 另開一次，用 extra high）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md（第一、三、五節 C-1、第六節）
+2. docs/ui-system.md、src/app/globals.css、src/app/(site)/me/page.tsx、src/lib/nav-items.ts
+照第三節開 ../rnhighpass-quiz-c worktree（分支 c-dark-mode），用 port 3500。
+這次只做 C-1 設定頁與外觀切換（只設 data-theme 屬性，深色的顏色值留給 C-2）。
+做完照第六節寫 docs/specs/round-1206/report-C-1.md 並 commit，停下來等審核。
+```
+
+### 線 H（hydrogen，H-1 用 low，H-2、H-3 用 medium）
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js）的開發者。
+先讀 /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/round-2026-12-06-plan.md 第三節、第五節 H-1、H-2、H-3、第六節，以及 docs/ui-system.md。
+照第三節開 ../rnhighpass-quiz-h worktree（分支 h-small），用 port 3400。
+依序做 H-1、H-2、H-3，每包各一個 commit（訊息 H-1：…），各寫一份 docs/specs/round-1206/report-H-<n>.md。
+只照規格做，規格沒寫的做法不要自己擴充；遇到要改資料庫、要改作答流程或規格寫不清楚，停下來回報。
+三包做完停下來等審核。
+```
