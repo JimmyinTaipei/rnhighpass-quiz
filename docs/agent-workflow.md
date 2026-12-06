@@ -64,7 +64,7 @@ pnpm dev -p 3200
 1. 確認沒有 `next dev`（`pgrep -fl "next dev"`）、硬碟 ≥ 9 GB（Mac 可用空間會自己浮動，看當下數字；先刪各 worktree 的 `.next`）
 2. `NODE_OPTIONS=--max-old-space-size=6144 pnpm cf:deploy`（node 22）
 3. curl 抽查：首頁、新功能頁、知識頁 200；需要登入的頁 307
-4. 版本寫進 launch-plan 第一節；封測表（test-walkthrough 第七節）加新功能的列
+4. 版本寫進 launch-plan 第一節；封測表（test-walkthrough 第七節）加新功能的列；`src/data/changelog.ts` 補一筆學生看得懂的更新紀錄（N8 上線後）
 
 ## 六、檢測類工作（不改程式）
 

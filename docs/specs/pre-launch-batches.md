@@ -47,6 +47,18 @@ worktree `../rnhighpass-quiz-h`，port 3400
 2. 沒換就換成 `Sheet`，Esc 關閉、焦點移入與還原、背景不捲動
 3. 驗收：鍵盤操作說明＋截圖
 
+### N8　更新紀錄頁（使用者 12-06：重要，併入批次 3）
+
+讓學生看到網站一直在更新、新功能在哪裡
+
+1. 新路由 `/changelog`「更新紀錄」，靜態頁（SSG，不查資料庫）
+2. 資料放 `src/data/changelog.ts`：陣列 `{ date: "2026-12-06", items: [{ text, href? }] }`，新到舊；一個日期 3～8 條，用學生看得懂的話（不寫內部代號、版本號、技術名詞），有對應頁面就附連結
+3. 先填 12-04～12-06 的內容：從 [launch-plan](../launch-plan.md) 第八節整理（例：「錯題和收藏分成『錯題管理』『收藏本』兩頁」「考試目標可以看到已封存的國考目標，也能刪除」「科目頁每章顯示歷年題數和近 5 年題數」「深色模式」「歷年考題瀏覽」）；只寫學生看得到的變化，內部修補（作答暫存、外部檢測）合併成一條「作答紀錄更穩定」
+4. 入口：「我的」頁列表一列「更新紀錄」；首頁底部「隱私說明」旁邊加「更新紀錄」；不放側欄
+5. `<title>`「更新紀錄｜多保命護理測驗」；`parentOf()` 返回到「我的」
+6. 之後每次部署由 Opus 在 `changelog.ts` 補一筆（寫進 agent-workflow 第五節）
+7. 驗收：電腦版淺深色截圖、手機 390 一張；lint、tsc、check-ui
+
 ### 批次 3 prompt
 
 ```
@@ -60,6 +72,7 @@ worktree `../rnhighpass-quiz-h`，port 3400
 2. git checkout -B h-11-viewer-ready h-10-sidebar-scroll → H-11 → commit → report-H-11.md
 3. git checkout -B h-12-privacy-local h-11-viewer-ready → H-12 → commit → report-H-12.md
 4. git checkout -B h-13-toc-sheet h-12-privacy-local → H-13 → commit → report-H-13.md
+5. git checkout -B n8-changelog h-13-toc-sheet → N8 → commit → report-N8.md
 回報放 docs/specs/reports/。做完寫 report-batch-3.md，停下來等審核，不要合併、不要部署。
 只照規格做；遇到 agent-workflow 第三節第 3 點的情況就先停。
 ```
@@ -91,13 +104,6 @@ worktree `../rnhighpass-quiz-h`，port 3400
 做完停下來等審核。
 ```
 
-## 批次 5：發布前功能（Neon；待使用者選）
+## 之後（發布後）
 
-候選（都不改資料庫；Opus 建議順序）：
-
-1. **N8 更新紀錄頁**：靜態頁列每次上線的新功能與修正（從 launch-plan 第八節整理），發布當天就有內容；側欄「我的」或頁尾入口
-2. **23a 知識頁兩套題數標示**（Q3）：頁首標「依章節對照」、段落標「本段練習」，避免兩個數字對不起來
-3. **N7 考前衝刺清單**：國考目標範圍內「答錯未複習＋高考頻未做的小節」，用已讀進來的作答資料＋A-4 的趨勢靜態檔，不新增查詢
-4. **8b③ 表格對照 178 筆 review 複核**：內容工作（醫學判斷），不改程式
-
-使用者選好後，Opus 補規格與 prompt
+個人筆記、AI 自備金鑰、螢光筆、留言的規劃見 [personal-notes-plan](personal-notes-plan.md)。批次 4 檢測出來的問題由 Opus 分類成批次 5（修錯）
