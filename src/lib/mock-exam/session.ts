@@ -1,5 +1,5 @@
 // 模擬考作答狀態：純資料 + 純函式，client 元件與測試都可以直接用。
-import { isAnswerCorrect, shuffledOptionOrder, type OptionKey } from "@/lib/quiz-utils";
+import { isAnswerCorrect, OPTION_KEYS, shuffledOptionOrder, type OptionKey } from "../quiz-utils";
 import { EXAM_DURATION_MS } from "./labels";
 import type { MockQuestion } from "./data";
 
@@ -50,6 +50,90 @@ export function remainingMs(session: ExamSession, now: number): number {
 const storageKey = (paperSlug: string, groupId: string) =>
   `mock-exam:v1:${paperSlug}:${groupId}`;
 
+const OPTION_KEY_SET: ReadonlySet<string> = new Set(OPTION_KEYS);
+const MARK_SET: ReadonlySet<string> = new Set<Mark>(["triangle", "circle", "square"]);
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isOptionKey(value: unknown): value is OptionKey {
+  return typeof value === "string" && OPTION_KEY_SET.has(value);
+}
+
+function isMark(value: unknown): value is Mark {
+  return typeof value === "string" && MARK_SET.has(value);
+}
+
+/**
+ * 驗證並正規化從 localStorage 讀出的模擬考存檔；任何欄位型別或內容不合回傳 null。
+ * 抽成純函式方便單元測試，也避免壞存檔讓作答畫面讀到 undefined。
+ */
+export function validateSession(
+  raw: unknown,
+  questions: MockQuestion[],
+): ExamSession | null {
+  if (questions.length === 0 || !isPlainRecord(raw)) return null;
+  if (raw.version !== 1) return null;
+  if (typeof raw.startedAt !== "number" || !Number.isFinite(raw.startedAt)) return null;
+  if (
+    raw.finishedAt !== null &&
+    (typeof raw.finishedAt !== "number" || !Number.isFinite(raw.finishedAt))
+  ) {
+    return null;
+  }
+  if (typeof raw.index !== "number" || !Number.isInteger(raw.index)) return null;
+  if (typeof raw.zoom !== "number" || !Number.isFinite(raw.zoom) || raw.zoom <= 0) return null;
+  if (raw.showScore !== undefined && typeof raw.showScore !== "boolean") return null;
+
+  if (!isPlainRecord(raw.orders) || !isPlainRecord(raw.answers) || !isPlainRecord(raw.marks)) {
+    return null;
+  }
+
+  // 題目在存檔之後有增減(資料更新)時，舊的作答無法對應，視為無效
+  const orderKeys = Object.keys(raw.orders);
+  if (orderKeys.length !== questions.length) return null;
+  const orders: Record<string, OptionKey[]> = {};
+  for (const q of questions) {
+    const order = raw.orders[q.id];
+    if (
+      !Array.isArray(order) ||
+      order.length !== OPTION_KEYS.length ||
+      !order.every(isOptionKey) ||
+      new Set(order).size !== OPTION_KEYS.length
+    ) {
+      return null;
+    }
+    orders[q.id] = [...order];
+  }
+
+  const answers: Record<string, OptionKey> = {};
+  for (const [k, v] of Object.entries(raw.answers)) {
+    if (!isOptionKey(v)) return null;
+    answers[k] = v;
+  }
+
+  const marks: Record<string, Mark> = {};
+  for (const [k, v] of Object.entries(raw.marks)) {
+    if (!isMark(v)) return null;
+    marks[k] = v;
+  }
+
+  const clampedIndex = Math.max(0, Math.min(questions.length - 1, raw.index));
+  const session: ExamSession = {
+    version: 1,
+    startedAt: raw.startedAt,
+    finishedAt: raw.finishedAt,
+    orders,
+    answers,
+    marks,
+    index: clampedIndex,
+    zoom: raw.zoom,
+  };
+  if (raw.showScore !== undefined) session.showScore = raw.showScore;
+  return session;
+}
+
 export function loadSession(
   paperSlug: string,
   groupId: string,
@@ -58,14 +142,7 @@ export function loadSession(
   try {
     const raw = localStorage.getItem(storageKey(paperSlug, groupId));
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as ExamSession;
-    if (parsed?.version !== 1 || typeof parsed.startedAt !== "number") return null;
-    // 題目在存檔之後有增減(資料更新)時，舊的作答無法對應，視為無效
-    const ids = Object.keys(parsed.orders ?? {});
-    if (ids.length !== questions.length || questions.some((q) => !parsed.orders[q.id])) {
-      return null;
-    }
-    return parsed;
+    return validateSession(JSON.parse(raw), questions);
   } catch {
     return null;
   }
