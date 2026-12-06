@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { questionCountText } from "@/lib/question-sets";
 import { usePathname } from "next/navigation";
-import { BookOpen, Stethoscope } from "lucide-react";
+import { BookOpen, ChevronDown, Stethoscope } from "lucide-react";
 import { entryHref, lastPosition, useReadingStore } from "@/lib/reading-position";
 import type { DiseaseTagSummary } from "@/lib/data";
 
@@ -77,11 +77,22 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
         {body}
       </nav>
 
-      <details className="mb-4 rounded-card bg-sidebar px-3 py-2 lg:hidden">
-        <summary className="cursor-pointer list-none py-1 text-ui font-medium text-subj-deep">
-          {current || "疾病標籤"}
+      <details className="group mb-4 rounded-card border border-line bg-card px-4 py-1.5 lg:hidden">
+        <summary
+          aria-label={`切換疾病，目前為 ${current || "疾病標籤"}`}
+          className="flex min-h-(--tap) cursor-pointer list-none items-center justify-between gap-2 text-ui font-medium text-subj-deep [&::-webkit-details-marker]:hidden"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="truncate">{current || "疾病標籤"}</span>
+            <span className="shrink-0 text-meta font-normal text-ink-muted">切換疾病</span>
+          </span>
+          <ChevronDown
+            size={18}
+            aria-hidden
+            className="shrink-0 text-subj-deep transition-transform duration-(--dur-fast) group-open:rotate-180 motion-reduce:transition-none"
+          />
         </summary>
-        <div className="pb-2 pt-1">{body}</div>
+        <div className="border-t border-line pb-2 pt-2">{body}</div>
       </details>
     </>
   );
