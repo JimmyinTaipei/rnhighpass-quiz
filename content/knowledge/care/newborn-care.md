@@ -14,9 +14,9 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 12 章第五、六節 新生兒護理與新生兒篩檢(書頁 522–565：立即護理、保暖、臍帶、眼藥、維生素 K 522–527、沐浴 548、新生兒篩檢 555)
+  - title: 華杏《產科護理學》第 12 章第五、六節 新生兒護理與新生兒篩檢(立即護理、保暖、臍帶、眼藥、維生素 K、沐浴、新生兒篩檢)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
-  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(書頁 37–112：餵食 67)
+  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(餵食)
     note: 僅作為撰寫參考
   - title: World Health Organization. WHO recommendations on maternal and newborn care for a positive postnatal experience(2022)
     url: https://www.who.int/publications/i/item/9789240045989

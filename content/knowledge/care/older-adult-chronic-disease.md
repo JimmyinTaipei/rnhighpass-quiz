@@ -17,7 +17,7 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 22 章 中老年保健與慢性病防治(書頁 587–612)
+  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 22 章 中老年保健與慢性病防治
     note: 只用來核對，本頁為自行整理
   - title: Fried LP, et al. Frailty in older adults：evidence for a phenotype(J Gerontol A Biol Sci Med Sci 2001;56:M146–M156)
     note: 衰弱五項指標，≥ 3 項衰弱、1–2 項衰弱前期

@@ -14,8 +14,8 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 華杏《兒科護理學》，第 14 章兒童肌肉骨骼系統疾病及其護理(書頁 733–)：脊柱側彎約 753–758、成骨不全約 757、髖關節發育不良約 760–764、馬蹄內翻足約 765、皮肌炎約 773、扁平足約 775–777、生長痛約 782
-    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；頁碼依 OCR 換算(PDF 頁＋5)，待逐頁核對
+  - title: 華杏《兒科護理學》，第 14 章兒童肌肉骨骼系統疾病及其護理：脊柱側彎、成骨不全、髖關節發育不良、馬蹄內翻足、皮肌炎、扁平足、生長痛
+    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Negrini S, et al. 2016 SOSORT guidelines: orthopaedic and rehabilitation treatment of idiopathic scoliosis during growth. Scoliosis Spinal Disord 2018"
     url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5795289/
     note: 背架可治療青少年特發性脊柱側彎(證據等級 I)；Cobb 角門檻與每日配戴時數原文待讀

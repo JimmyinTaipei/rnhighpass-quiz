@@ -26,7 +26,7 @@ references:
     note: 孕期降壓首選 labetalol 與長效 nifedipine、低劑量 aspirin，p.e171–e175
   - title: 2022 台灣高血壓治療指引
     url: https://doi.org/10.6515/ACS.202205_38%283%29.20220321A
-    note: 孕期降壓藥與致畸藥物、低劑量 aspirin 75–162 mg/天，p.293–297
+    note: 孕期降壓藥與致畸藥物、低劑量 aspirin 75–162 mg/天
   - title: 國考書《產科護理學》《藥理學》與歷屆題目
     note: 只用來核對考點
 ---

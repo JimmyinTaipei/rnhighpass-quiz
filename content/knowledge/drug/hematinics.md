@@ -17,9 +17,9 @@ summary: |
   惡性貧血終生補 B12；透析病人的葉酸與水溶性維生素在透析結束後吃；紅血球生成素要有足夠鐵存量，副作用高血壓與血栓，darbepoetin 半衰期較長
   排鐵劑 deferoxamine 皮下慢慢打（晚上），尿液橘紅是正常；兒童鐵劑中毒用 deferoxamine 靜脈輸注，打太快會低血壓休克
 references:
-  - title: 華杏《內外科護理學》上冊，第 12 章血液疾病之護理，貧血的治療與護理(書頁 961–968)
+  - title: 華杏《內外科護理學》上冊，第 12 章血液疾病之護理，貧血的治療與護理
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
-  - title: 華杏《兒科護理學》，第 9 章兒童血液疾病及其護理，海洋性貧血與缺鐵性貧血(書頁 492–502)
+  - title: 華杏《兒科護理學》，第 9 章兒童血液疾病及其護理，海洋性貧血與缺鐵性貧血
     note: 僅作為撰寫參考
   - title: "Ko CW, et al. AGA Clinical Practice Update on Management of Iron Deficiency Anemia: Expert Review. Gastroenterology 2020"
     note: 每天最多 1 次、隔日服用；本輪只讀到摘要與二手整理

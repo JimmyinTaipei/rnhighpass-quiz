@@ -13,9 +13,9 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 12 章第五節 新生兒護理(書頁 522–548：立即護理、評估 537、成熟度 543)
+  - title: 華杏《產科護理學》第 12 章第五節 新生兒護理(立即護理、評估、成熟度)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
-  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(書頁 37–75：特徵 39、評估與妊娠週數 53–62、生產損傷 72)
+  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(特徵、評估與妊娠週數、生產損傷)
     note: 僅作為撰寫參考
   - title: American Heart Association and American Academy of Pediatrics. 2025 Neonatal Resuscitation Algorithm(2025)
     note: 流程、心跳切點、3:1、目標血氧表(使用者提供 PDF，只引用數字與步驟，流程圖不重製)

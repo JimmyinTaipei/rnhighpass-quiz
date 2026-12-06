@@ -19,7 +19,7 @@ references:
     note: 使用者提供之 PDF
   - title: 衛生福利部疾病管制署《醫療機構環境清潔感染管制措施指引》(2024)
     note: 使用者提供之 PDF
-  - title: 衛生福利部疾病管制署《標準防護措施》(2015)
+  - title: 衛生福利部疾病管制署《標準防護措施》
     note: 使用者提供之 PDF
   - title: CDC. Guideline for Disinfection and Sterilization in Healthcare Facilities(2008，2024 更新)
     url: https://stacks.cdc.gov/view/cdc/252996

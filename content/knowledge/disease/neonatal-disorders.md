@@ -15,7 +15,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(生產損傷 72、鎖骨骨折 74)、第 3 章 高危險性新生兒(高膽紅素血症 154、TTN 167、胎便吸入 168)
+  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(生產損傷、鎖骨骨折)、第 3 章 高危險性新生兒(高膽紅素血症、TTN、胎便吸入)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: Kemper AR, et al. Clinical Practice Guideline Revision：Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. Pediatrics 2022;150(3):e2022058859
     url: https://doi.org/10.1542/peds.2022-058859

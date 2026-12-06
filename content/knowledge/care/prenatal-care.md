@@ -20,7 +20,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 8 章妊娠期間的護理(書頁 243–303)
+  - title: 華杏《產科護理學》第 8 章妊娠期間的護理
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: 臺北醫學大學附設醫院營養室衛教單張「孕乳婦飲食」
     url: https://www.tmuh.org.tw/UploadFile/files/%E7%87%9F%E9%A4%8A%E5%AE%A4%E8%A1%9B%E6%95%99%E5%96%AE%E5%BC%B5/%E5%AD%95%E4%B9%B3%E5%A9%A6%E9%A3%B2%E9%A3%9F.pdf

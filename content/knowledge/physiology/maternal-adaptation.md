@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 4 章妊娠期母體的生理變化(書頁 121–139)、第 5 章妊娠期婦女及其家庭成員的心理反應(書頁 141–167)
+  - title: 華杏《產科護理學》第 4 章妊娠期母體的生理變化、第 5 章妊娠期婦女及其家庭成員的心理反應
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: OpenStax《Maternal-Newborn Nursing》Ch10 Physiologic and Psychologic Changes of Pregnancy
     url: https://openstax.org/details/books/maternal-newborn-nursing

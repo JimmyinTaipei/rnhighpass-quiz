@@ -16,7 +16,7 @@ chapters:
 reviewed: false
 updated: 2026-10-22
 references:
-  - title: 華杏《內外科護理學》下冊，第 16 章消化系統疾病之護理，第六節膽管及胰臟疾病(書頁 484–)
+  - title: 華杏《內外科護理學》下冊，第 16 章消化系統疾病之護理，第六節膽管及胰臟疾病
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Yokoe M, et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholecystitis. J Hepatobiliary Pancreat Sci 2018;25:41–54"
     note: 局部發炎、全身發炎、影像三類診斷依據；本輪讀摘要

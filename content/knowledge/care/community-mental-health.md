@@ -31,7 +31,7 @@ references:
   - title: WHO. Comprehensive Mental Health Action Plan 2013–2030
     url: https://www.who.int/publications/i/item/9789240031029
     note: 只參考，用自己的話整理以社區為基礎的服務、人權與復元取向
-  - title: 國考書《社區衛生護理學》第 18 章 社區心理衛生護理(使用者提供，版本約 2020–2021 年)
+  - title: 國考書《社區衛生護理學》第 18 章 社區心理衛生護理(使用者提供，版本約 年)
     note: 三段預防與各段機構、就業服務三類、社區精神病人個案分級與訪視頻率(引衛福部手冊)、六大需求、個案管理實證原則、社區精神衛生護理實務能力鑑定項目、復元三要素；只用來核對，文字重新整理
   - title: OpenStax. Psychiatric-Mental Health Nursing, Ch.31 Community Mental Health(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考；本頁文字與表格為重新整理撰寫

@@ -17,7 +17,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 11 章待產及分娩的護理，生產疼痛(書頁 383–402、418–428)
+  - title: 華杏《產科護理學》第 11 章待產及分娩的護理，生產疼痛
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: ACOG Practice Bulletin No. 209：Obstetric Analgesia and Anesthesia. Obstet Gynecol 2019;133:e208–e225
     url: https://doi.org/10.1097/AOG.0000000000003132

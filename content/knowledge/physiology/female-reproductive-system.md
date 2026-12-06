@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 2 章生殖系統的解剖與生理(書頁 33–67)；第 12 章避孕措施的基礎體溫法(書頁約 497)
+  - title: 華杏《產科護理學》第 2 章生殖系統的解剖與生理；第 12 章避孕措施的基礎體溫法
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: OpenStax《Anatomy and Physiology 2e》Ch27 The Reproductive System
     url: https://openstax.org/details/books/anatomy-and-physiology-2e
@@ -214,7 +214,7 @@ references:
 
 :::
 
-- 基礎體溫每天**醒來尚未活動前**測量，需連續記錄 3–6 個月才準（課本書頁約 497）
+- 基礎體溫每天**醒來尚未活動前**測量，需連續記錄 3–6 個月才準
 - 用來避孕或助孕的算法見 [[family-planning#natural-methods]]、[[infertility#timing]]
 - 純哺餵母乳：嬰兒吸吮使**泌乳素**上升，抑制 GnRH → **延後排卵**；排卵可能在第一次月經**之前**就恢復，所以不能用「沒來月經」判斷沒排卵
 

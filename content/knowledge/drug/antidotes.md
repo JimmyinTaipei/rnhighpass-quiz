@@ -22,9 +22,9 @@ references:
   - title: Dart RC, et al. Expert Consensus Guidelines for Stocking of Antidotes in Hospitals That Provide Emergency Care. Ann Emerg Med 2018;71(3):314–325
     url: https://doi.org/10.1016/j.annemergmed.2017.05.021
     note: 解毒劑種類與適應症
-  - title: 華杏《實用兒科護理》第 16 章表 16-3 需立即給予解毒劑治療的毒物(書頁 850)
+  - title: 華杏《實用兒科護理》第 16 章表 16-3 需立即給予解毒劑治療的毒物
     note: 僅作為撰寫參考，表格重新整理
-  - title: 成人內外科護理(華杏)上冊 中毒的處置(書頁 472)
+  - title: 成人內外科護理(華杏)上冊 中毒的處置
     note: 處置順序參考
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
@@ -137,7 +137,7 @@ references:
 
 :::
 
-Dart 2018；華杏兒科書頁 850；各頁整理
+Dart 2018；華杏兒科；各頁整理
 
 1. **Apomorphine** 是催吐劑，不是有機磷的解毒劑；**morphine** 會抑制呼吸，有機磷中毒不用
 2. 有機磷給 atropine 的目標是「**阿托品化**」：分泌物乾、肺部清、心跳約 80 次/分以上；心跳 60 次/分表示不足

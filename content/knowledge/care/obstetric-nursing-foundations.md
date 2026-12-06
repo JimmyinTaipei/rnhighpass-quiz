@@ -18,7 +18,7 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 1 章產科護理概論(書頁 1–31)
+  - title: 華杏《產科護理學》第 1 章產科護理概論
     note: 僅作為撰寫參考，本頁文字為重新整理撰寫
   - title: Lamaze International. Six Healthy Birth Practices
     url: https://www.lamaze.org/healthy-birth-practices

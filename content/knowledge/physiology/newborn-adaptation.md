@@ -11,9 +11,9 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 12 章第五節 新生兒護理(書頁 522–548：生理調適 528、過渡期與行為)
+  - title: 華杏《產科護理學》第 12 章第五節 新生兒護理(生理調適、過渡期與行為)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
-  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理(書頁 37–62)
+  - title: 華杏《兒科護理學》第 2 章 新生兒及其護理
     note: 新生兒各系統特徵
   - title: Brazelton TB, Nugent JK. Neonatal Behavioral Assessment Scale. 4th ed(2011)
     note: 新生兒六種行為狀態

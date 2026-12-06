@@ -17,7 +17,7 @@ chapters:
 reviewed: false
 updated: 2026-10-24
 references:
-  - title: 華杏《內外科護理學》下冊，第 21 章皮膚系統疾病之護理，第一節皮膚的構造與功能(書頁 1035–1038)
+  - title: 華杏《內外科護理學》下冊，第 21 章皮膚系統疾病之護理，第一節皮膚的構造與功能
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；表皮分層、真皮與皮下組織、腺體與皮膚功能依此書
   - title: OpenStax《Anatomy and Physiology 2e》Ch5 The Integumentary System
     url: https://openstax.org/details/books/anatomy-and-physiology-2e
@@ -65,7 +65,7 @@ references:
 
 :::
 
-- 新細胞從基底層推到角質層再脫落，約需 4 週（書頁 1035，待核對）
+- 新細胞從基底層推到角質層再脫落，約需 4 週（待核對）
 - 表皮**沒有血管**，靠真皮乳頭層微血管擴散供應養分；所以只傷到表皮的擦傷不會流血
 
 ::questions{ids="110-2_BM_009,107-1_BM_001,106-1_BM_001,108-2_BM_002"}

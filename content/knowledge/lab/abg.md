@@ -17,7 +17,7 @@ chapters:
 reviewed: false
 updated: 2026-10-21
 references:
-  - title: 華杏《內外科護理學》上冊，第 3 章第二節 酸鹼平衡的改變(書頁 143–151)
+  - title: 華杏《內外科護理學》上冊，第 3 章第二節 酸鹼平衡的改變
     note: 緩衝系統與代謝性酸鹼不平衡依此書；文字重新撰寫
   - title: OpenStax. Anatomy and Physiology 2e, Acid–Base Balance(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考
@@ -85,7 +85,7 @@ references:
 
 ## 酸鹼的調節機轉 {#regulation}
 
-身體用三道防線把 pH 維持在 7.35–7.45（《內外科護理學》上冊 p.143–145）
+身體用三道防線把 pH 維持在 7.35–7.45（《內外科護理學》）
 
 :::table{#kb-abg-regulation-13df8b9a title="動脈血氣分析｜酸鹼的調節機轉：防線／速度／怎麼做"}
 
@@ -189,7 +189,7 @@ references:
 
 ## 代謝性酸中毒與代謝性鹼中毒 {#metabolic}
 
-依《內外科護理學》上冊 p.145–150 整理
+依《內外科護理學》整理
 
 :::table{#kb-abg-metabolic-a96e9f97 title="動脈血氣分析｜代謝性酸中毒與代謝性鹼中毒：代謝性酸中毒／代謝性鹼中毒"}
 

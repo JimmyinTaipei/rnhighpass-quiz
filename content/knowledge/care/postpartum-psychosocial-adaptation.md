@@ -11,8 +11,8 @@ chapters:
 reviewed: false
 updated: 2026-10-27
 references:
-  - title: 華杏《產科護理學》第 12 章第二節 產後期婦女的心理調適(書頁 472–477)、第八節 親子依附、角色調適與家庭適應(書頁 586–597)
-    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；產後壓力研究引自課本整理的 Hung(2005、2007)
+  - title: 華杏《產科護理學》第 12 章第二節 產後期婦女的心理調適、第八節 親子依附、角色調適與家庭適應
+    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；產後壓力研究引自課本整理的 Hung
   - title: Rubin R. Puerperal change. Nurs Outlook 1961;9:753–755
     note: 產後接受期、緊執期、放手期
   - title: Klaus MH, Kennell JH. Maternal-Infant Bonding(1976)

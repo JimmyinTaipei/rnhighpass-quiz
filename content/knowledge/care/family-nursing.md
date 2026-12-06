@@ -13,7 +13,7 @@ chapters:
 reviewed: false
 updated: 2026-10-23
 references:
-  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 19 章 以家庭為對象之護理過程(書頁 473–522)
+  - title: 陳靜敏總校閱《社區衛生護理學》(華杏，2021)第 19 章 以家庭為對象之護理過程
     note: 家庭定義(Burgess 等 1963、Friedman 1981、Stuart 1991)、社區護理人員 10 種角色、家系圖符號(圖 19-2)、家庭類型 14 種、Duvall 8 階段與簡化 5 期(表 19-2)、Bossard 關係複雜數、內在結構四要素、角色 6 種情況、權力類型與決策方式、家庭圈、有效溝通、PRACTICE 與 APGAR(計分 7–10、4–6、0–3)、家庭功能、成長性與情境性危機、生活改變單位、FAMLIS 與 SCREEEM、生態圖(Hartman 1978)、家庭長處(Otto 1963)、卡加利模式(圖 19-8)、家庭訪視階段與排程原則、賦權、護理契約(表 19-8)、共同設定目標；只用來核對，本頁表格與敘述為自行整理
   - title: Wright LM, Leahey M. Nurses and Families：A Guide to Family Assessment and Intervention(6th ed., 2012)
     note: 卡加利家庭評估模式結構、發展、功能三大類

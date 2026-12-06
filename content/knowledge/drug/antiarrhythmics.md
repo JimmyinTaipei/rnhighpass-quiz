@@ -15,7 +15,7 @@ references:
   - title: American Heart Association. 2025 Adult Cardiac Arrest、Bradycardia With a Pulse、Tachyarrhythmia With a Pulse Algorithms；Part 9 Adult Advanced Life Support. Circulation. 2025
     url: https://doi.org/10.1161/CIR.0000000000001376
     note: 急救劑量依原始流程圖 PDF(本機 相關資源/相關指引/)
-  - title: 華杏《內外科護理學》上冊，表 10-15 心律不整常用藥物之劑量及用藥注意事項(書頁約 815–816)
+  - title: 華杏《內外科護理學》上冊，表 10-15 心律不整常用藥物之劑量及用藥注意事項
     note: 僅作為撰寫參考，本頁表格為重新整理
   - title: Katzung BG. Basic and Clinical Pharmacology, Agents Used in Cardiac Arrhythmias
     note: 僅作為撰寫參考(Vaughan Williams 分類、amiodarone 副作用、adenosine 機轉)

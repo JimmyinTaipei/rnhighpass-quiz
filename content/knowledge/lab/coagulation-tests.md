@@ -15,8 +15,8 @@ summary: |
   出血時間看血小板與血管（血小板少、aspirin、類血友病延長）；凝血時間看凝血因子（血友病延長、出血時間正常）
   DIC：血小板與纖維蛋白原下降、PT／aPTT 延長、FDP 與 D-dimer 上升；D-dimer 陰性可幫忙排除深部靜脈血栓與肺栓塞
 references:
-  - title: 華杏《內外科護理學》上冊，第 12 章血液疾病之護理，評估與檢查(書頁 949–958)
-    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；纖維蛋白原 200–400 mg/dL 依此書表 12-1；其他參考值依各醫院檢驗室為準
+  - title: 華杏《內外科護理學》上冊，第 12 章血液疾病之護理，評估與檢查
+    note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Taylor FB Jr, et al. Towards definition, clinical and laboratory criteria, and a scoring system for disseminated intravascular coagulation. Thromb Haemost 2001;86:1327–1330"
     note: ISTH 明顯 DIC 計分
 ---
