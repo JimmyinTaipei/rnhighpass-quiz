@@ -101,7 +101,7 @@ export function sectionOf(pathname: string): SectionKey {
     if (under(pathname, s.href)) return s.key;
     if (s.items.some((i) => (i.prefixes ?? [i.href]).some((p) => under(pathname, p)))) return s.key;
   }
-  if (under(pathname, "/admin") || under(pathname, "/changelog")) return "me";
+  if (under(pathname, "/admin") || under(pathname, "/changelog") || under(pathname, "/guide")) return "me";
   return "home";
 }
 
@@ -154,6 +154,8 @@ export function parentOf(pathname: string): ParentLink | null {
       return b ? { href: "/quiz", label: "刷題" } : null;
     case "plan":
       return b ? { href: "/plan", label: "考試目標" } : { href: "/me", label: "我的" };
+    case "guide":
+      return b ? { href: "/guide", label: "使用說明" } : { href: "/me", label: "我的" };
     case "favorites":
     case "stats":
     case "report":
@@ -177,6 +179,7 @@ export function titleOf(pathname: string): string {
   }
   if (isQuizPath(pathname)) return "刷題";
   if (under(pathname, "/changelog")) return "更新紀錄";
+  if (under(pathname, "/guide")) return "使用說明";
   return NAV_SECTIONS.find((s) => s.key === sectionOf(pathname))?.label ?? "多保命";
 }
 
