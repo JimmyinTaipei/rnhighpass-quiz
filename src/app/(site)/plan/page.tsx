@@ -1,30 +1,46 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { GuestPlanPageView } from "@/components/plan/GuestPlanPageView";
-import { PlanDashboardView } from "@/components/plan/PlanDashboardView";
+import { PlanHubView } from "@/components/plan/PlanHubView";
 import { PageHeader } from "@/components/ui/page";
 import { LinkButton, Notice } from "@/components/ui/primitives";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
-import { getAnswerData, getCurrentUser } from "@/lib/data";
-import { getActiveNationalPlan } from "@/lib/plan-data";
+import { getAllChapters, getAnswerData, getCurrentUser, getSubjects } from "@/lib/data";
+import { getUserPlans } from "@/lib/plan-data";
 import {
   DEFAULT_NATIONAL_PLAN_TITLE,
+  allSittingsRange,
   defaultNationalScope,
   toCompactAnswerEntries,
   type CompactAnswerEntry,
-  type UserPlan,
+  type NationalPlan,
+  type PlanKind,
+  type SchoolPlan,
 } from "@/lib/plans";
+import { getServerQuizIndex } from "@/lib/quiz-index-server";
+import type { Chapter } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "國考目標",
+  title: "考試目標",
 };
 
-/** 僅限本機開發預覽（正式環境永遠無效）：建立含空白／部分／完成三種狀態的假作答紀錄供截圖與驗收 */
-function buildDevDemoPlan(todayIso: string): {
-  plan: UserPlan;
+function addDaysIso(baseIso: string, deltaDays: number): string {
+  const ms = Date.parse(`${baseIso}T00:00:00Z`) + deltaDays * 86_400_000;
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+/** 僅限本機開發預覽（正式環境永遠無效）：建立假國考＋學校考試＋假作答紀錄供截圖與驗收 */
+async function buildDevDemoPlans(
+  todayIso: string,
+  chapters: Chapter[],
+  includeSchools: boolean,
+): Promise<{
+  national: NationalPlan;
+  activeSchool: SchoolPlan[];
+  archivedSchool: SchoolPlan[];
   answerEntries: CompactAnswerEntry[];
-} {
-  const plan: UserPlan = {
+}> {
+  const national: NationalPlan = {
     id: "demo-national-plan",
     kind: "national",
     title: DEFAULT_NATIONAL_PLAN_TITLE,
@@ -59,23 +75,119 @@ function buildDevDemoPlan(todayIso: string): {
   for (let i = 1; i <= 12; i++) {
     answerEntries.push([`114-3_PC_${String(i).padStart(3, "0")}`, i % 4 === 0 ? 0 : 1, 20415]);
   }
-  // 範圍外 110-2 BM：部分完成 18/80（展開範圍外梯次時看得到進度，但不計入目標總進度）
+  // 範圍外 110-2 BM：部分完成 18/80
   for (let i = 1; i <= 18; i++) {
     answerEntries.push([`110-2_BM_${String(i).padStart(3, "0")}`, i % 3 === 0 ? 0 : 1, 20410]);
   }
-  return { plan, answerEntries };
+
+  if (!includeSchools) {
+    return { national, activeSchool: [], archivedSchool: [], answerEntries };
+  }
+
+  const pickChapters = (sid: string, count: number) =>
+    chapters
+      .filter((c) => c.subject_id === sid)
+      .sort((a, b) => a.order_index - b.order_index)
+      .slice(0, count)
+      .map((c) => c.id);
+
+  const msChs = pickChapters("07_內外", 3);
+  const pharmChs = pickChapters("03_藥理", 2);
+  const pedsChs = pickChapters("09_兒科", 2);
+  const baseChs = pickChapters("05_基護", 2);
+  const allRange = allSittingsRange();
+
+  // 從 quiz-index 幫內外前兩章與藥理第一章補真實已作答題，讓本機截圖看得到真實完成率與正確率
+  const quizIndex = await getServerQuizIndex();
+  if (quizIndex) {
+    const seen = new Set(answerEntries.map(([id]) => id));
+    const addChapterAnswers = (sid: string, chId: number | undefined, ratio: number) => {
+      if (!chId) return;
+      const rows = (quizIndex.subjects[sid] ?? []).filter(([, c]) => c === chId);
+      const take = Math.round(rows.length * ratio);
+      for (let i = 0; i < take; i++) {
+        const qid = rows[i][0];
+        if (seen.has(qid)) continue;
+        seen.add(qid);
+        answerEntries.push([qid, i % 4 === 0 ? 0 : 1, 20426]);
+      }
+    };
+    addChapterAnswers("07_內外", msChs[0], 0.55);
+    addChapterAnswers("07_內外", msChs[1], 1.0);
+    addChapterAnswers("03_藥理", pharmChs[0], 0.35);
+  }
+
+  const activeSchool: SchoolPlan[] = [
+    {
+      id: "demo-school-1",
+      kind: "school",
+      title: "內外 期中考",
+      examDate: addDaysIso(todayIso, 9),
+      scope: { subjectId: "07_內外", chapterIds: msChs, from: null, to: null },
+      status: "active",
+      createdAt: `${todayIso}T00:00:00Z`,
+      updatedAt: `${todayIso}T00:00:00Z`,
+    },
+    {
+      id: "demo-school-2",
+      kind: "school",
+      title: "藥理 期中考",
+      examDate: addDaysIso(todayIso, 14),
+      scope: {
+        subjectId: "03_藥理",
+        chapterIds: pharmChs,
+        from: allRange.from,
+        to: allRange.to,
+      },
+      status: "active",
+      createdAt: `${todayIso}T00:01:00Z`,
+      updatedAt: `${todayIso}T00:01:00Z`,
+    },
+    {
+      id: "demo-school-3",
+      kind: "school",
+      title: "兒科 期末考",
+      examDate: addDaysIso(todayIso, 28),
+      scope: { subjectId: "09_兒科", chapterIds: pedsChs, from: null, to: null },
+      status: "active",
+      createdAt: `${todayIso}T00:02:00Z`,
+      updatedAt: `${todayIso}T00:02:00Z`,
+    },
+  ];
+
+  const archivedSchool: SchoolPlan[] = [
+    {
+      id: "demo-school-ended-1",
+      kind: "school",
+      title: "基護 第一次小考",
+      examDate: addDaysIso(todayIso, -3),
+      scope: { subjectId: "05_基護", chapterIds: baseChs, from: null, to: null },
+      status: "archived",
+      createdAt: `${todayIso}T00:00:00Z`,
+      updatedAt: `${todayIso}T00:00:00Z`,
+    },
+  ];
+
+  return { national, activeSchool, archivedSchool, answerEntries };
 }
 
 /**
- * 國考目標頁 `/plan`（D-3）：
- * - 單次讀取 user_plans（cache）＋單次讀取作答狀態（getAnswerData cache），不逐卷查詢
- * - 未登入：友善顯示登入引導，不報錯（D-4 再補 localStorage 目標）
- * - user_plans 尚未建表（正式庫現況）：整頁顯示一行說明，不壞掉
- * - 已登入但沒有目標：導向 /plan/new
+ * 考試目標頁 `/plan`（D-3／D-4／A-1）：
+ * - 單次讀取 user_plans（getUserPlans cache）＋單次讀取作答狀態（getAnswerData cache），不逐卷／逐章查詢
+ * - 以分頁並列「護理師國考」與「學校考試」（含進行中與已結束）
+ * - 未登入：讀本機 localStorage 國考與學校考試目標
  */
 export default async function PlanPage(props: PageProps<"/plan">) {
-  const searchParams = await props.searchParams;
+  const [searchParams, subjects, chapters] = await Promise.all([
+    props.searchParams,
+    getSubjects(),
+    getAllChapters(),
+  ]);
   const todayIso = todayTaipeiIso();
+  const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : "";
+  const requestedTab: PlanKind | null =
+    rawTab === "school" ? "school" : rawTab === "national" ? "national" : null;
+
   const demoParam =
     process.env.NODE_ENV === "development" && typeof searchParams["demo-plan"] === "string"
       ? searchParams["demo-plan"]
@@ -84,9 +196,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
   if (demoParam === "unavailable") {
     return (
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <PageHeader
-          title="國考目標"
-        />
+        <PageHeader title="考試目標" />
         <Notice
           tone="warning"
           action={
@@ -95,42 +205,50 @@ export default async function PlanPage(props: PageProps<"/plan">) {
             </LinkButton>
           }
         >
-          國考目標功能準備中，待資料庫完成更新後即可使用
+          考試目標功能準備中，待資料庫完成更新後即可使用
         </Notice>
       </main>
     );
   }
 
-  if (demoParam === "active") {
-    const demo = buildDevDemoPlan(todayIso);
+  if (demoParam === "active" || demoParam === "mixed") {
+    const demo = await buildDevDemoPlans(todayIso, chapters, demoParam === "mixed");
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <PlanDashboardView
-          plan={demo.plan}
-          answerEntries={demo.answerEntries}
-          todayIso={todayIso}
-          isDemo
-        />
-      </main>
+      <PlanHubView
+        initialTab={requestedTab ?? (demoParam === "mixed" ? "school" : "national")}
+        nationalPlan={demo.national}
+        activeSchoolPlans={demo.activeSchool}
+        archivedSchoolPlans={demo.archivedSchool}
+        subjects={subjects}
+        chapters={chapters}
+        answerEntries={demo.answerEntries}
+        todayIso={todayIso}
+        isDemo
+      />
     );
   }
 
   const user = await getCurrentUser();
   if (!user) {
-    return <GuestPlanPageView todayIso={todayIso} />;
+    return (
+      <GuestPlanPageView
+        todayIso={todayIso}
+        requestedTab={requestedTab}
+        subjects={subjects}
+        chapters={chapters}
+      />
+    );
   }
 
-  const [activeResult, answerData] = await Promise.all([
-    getActiveNationalPlan(),
+  const [plansResult, answerData] = await Promise.all([
+    getUserPlans(),
     getAnswerData(),
   ]);
 
-  if (activeResult.unavailable) {
+  if (plansResult.unavailable) {
     return (
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <PageHeader
-          title="國考目標"
-        />
+        <PageHeader title="考試目標" />
         <Notice
           tone="warning"
           action={
@@ -139,23 +257,33 @@ export default async function PlanPage(props: PageProps<"/plan">) {
             </LinkButton>
           }
         >
-          國考目標功能準備中，待資料庫完成更新後即可使用
+          考試目標功能準備中，待資料庫完成更新後即可使用
         </Notice>
       </main>
     );
   }
 
-  if (!activeResult.plan) {
+  const hasAny =
+    plansResult.national !== null ||
+    plansResult.activeSchool.length > 0 ||
+    plansResult.archivedSchool.length > 0;
+  if (!hasAny) {
     redirect("/plan/new");
   }
 
+  const initialTab: PlanKind =
+    requestedTab ?? (plansResult.national ? "national" : "school");
+
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-      <PlanDashboardView
-        plan={activeResult.plan}
-        answerEntries={toCompactAnswerEntries(answerData.states)}
-        todayIso={todayIso}
-      />
-    </main>
+    <PlanHubView
+      initialTab={initialTab}
+      nationalPlan={plansResult.national}
+      activeSchoolPlans={plansResult.activeSchool}
+      archivedSchoolPlans={plansResult.archivedSchool}
+      subjects={subjects}
+      chapters={chapters}
+      answerEntries={toCompactAnswerEntries(answerData.states)}
+      todayIso={todayIso}
+    />
   );
 }

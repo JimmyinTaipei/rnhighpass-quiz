@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/data";
 import { isAdmin } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
-import { getActiveNationalPlan } from "@/lib/plan-data";
+import { getUserPlans } from "@/lib/plan-data";
 import type { Viewer } from "@/components/viewer/ViewerProvider";
 
 // 目前使用者(登入、名稱、admin、dev mode、進行中目標摘要)。外框與考題卡在瀏覽器端讀這支,
@@ -20,13 +20,15 @@ export async function GET() {
       admin: false,
       devMode: false,
       activePlan: null,
+      activeSchoolPlans: [],
+      hasExpiredSchoolPlans: false,
     };
     return NextResponse.json(body, { headers: noStore });
   }
-  const [admin, devMode, activePlanResult] = await Promise.all([
+  const [admin, devMode, plansResult] = await Promise.all([
     isAdmin(),
     getDevMode(),
-    getActiveNationalPlan(),
+    getUserPlans(),
   ]);
   // 顯示 Google 名稱而不是 email：截圖分享時不會把 email 露出去
   const meta = user.user_metadata as { full_name?: string; name?: string } | undefined;
@@ -35,13 +37,21 @@ export async function GET() {
     displayName: meta?.full_name ?? meta?.name ?? "已登入",
     admin,
     devMode,
-    activePlan: activePlanResult.plan
+    activePlan: plansResult.national
       ? {
-          id: activePlanResult.plan.id,
-          title: activePlanResult.plan.title,
-          examDate: activePlanResult.plan.examDate,
+          id: plansResult.national.id,
+          title: plansResult.national.title,
+          examDate: plansResult.national.examDate,
         }
       : null,
+    activeSchoolPlans: plansResult.activeSchool.map((p) => ({
+      id: p.id,
+      title: p.title,
+      examDate: p.examDate,
+      subjectId: p.scope.subjectId,
+      chapterIds: p.scope.chapterIds,
+    })),
+    hasExpiredSchoolPlans: plansResult.expiredActiveSchoolIds.length > 0,
   };
   return NextResponse.json(body, { headers: noStore });
 }

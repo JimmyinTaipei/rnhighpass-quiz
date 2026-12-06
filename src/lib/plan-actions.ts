@@ -1,14 +1,24 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { todayTaipeiIso } from "@/data/exam-calendar";
+import { getChapters, getSubject } from "./data";
 import { createClient } from "./supabase-server";
 import { isPlanTableMissingError } from "./plan-data";
 import {
   DEFAULT_NATIONAL_PLAN_TITLE,
+  MAX_ACTIVE_SCHOOL_PLANS,
+  MAX_SCHOOL_PLAN_TITLE_LEN,
+  isExamDatePast,
   isValidIsoDate,
   normalizeNationalScope,
+  normalizeSchoolScope,
+  parseSchoolPlanRow,
   parseUserPlanRow,
   type NationalPlanScope,
+  type RawUserPlanRow,
+  type SchoolPlan,
+  type SchoolPlanScope,
   type UserPlan,
 } from "./plans";
 
@@ -353,4 +363,401 @@ export async function syncGuestNationalPlan(input: {
   revalidatePath("/plan");
   revalidatePath("/plan/new");
   return { ok: true, outcome: "imported", plan: parseUserPlanRow(data) };
+}
+
+// ===== A-1：學校考試目標（kind = 'school'）=====
+
+export interface SaveSchoolPlanInput {
+  /** 有值＝修改該筆既有學校考試；省略或 null＝新增 */
+  planId?: string | null;
+  title: string;
+  examDate: string;
+  scope: SchoolPlanScope;
+}
+
+export type SaveSchoolPlanResult =
+  | { ok: true; plan: SchoolPlan }
+  | {
+      ok: false;
+      code: "not_logged_in" | "invalid" | "limit" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/**
+ * 建立或修改學校考試目標（A-1）：
+ * - 進行中最多 12 筆（此處先歸檔已過期場次再計數檢查）
+ * - 考試日已過時直接寫成 status = 'archived'（移到「已結束」）
+ * - 科目與章節以靜態檔校驗，不新增題目庫查詢
+ */
+export async function saveSchoolPlan(
+  input: SaveSchoolPlanInput,
+): Promise<SaveSchoolPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "請先登入再儲存學校考試目標" };
+  }
+  const userId = userData.user.id;
+
+  const title =
+    typeof input.title === "string"
+      ? input.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN)
+      : "";
+  if (!title) {
+    return { ok: false, code: "invalid", reason: "請填寫考試名稱" };
+  }
+
+  const examDate = typeof input.examDate === "string" ? input.examDate.trim() : "";
+  if (!isValidIsoDate(examDate)) {
+    return { ok: false, code: "invalid", reason: "請選擇正確的考試日期" };
+  }
+
+  const rawScope = normalizeSchoolScope(input.scope);
+  if (!rawScope.subjectId) {
+    return { ok: false, code: "invalid", reason: "請選擇科目" };
+  }
+
+  const [subject, subjectChapters] = await Promise.all([
+    getSubject(rawScope.subjectId),
+    getChapters(rawScope.subjectId),
+  ]);
+  if (!subject) {
+    return { ok: false, code: "invalid", reason: "找不到所選科目，請重新選擇" };
+  }
+  const validChapterIds = new Set(subjectChapters.map((c) => c.id));
+  const chapterIds = rawScope.chapterIds.filter((id) => validChapterIds.has(id));
+  if (chapterIds.length === 0) {
+    return { ok: false, code: "invalid", reason: "請至少選擇一個章節" };
+  }
+
+  const scope: SchoolPlanScope = {
+    subjectId: subject.id,
+    chapterIds,
+    from: rawScope.from,
+    to: rawScope.to,
+  };
+
+  const todayIso = todayTaipeiIso();
+  const nextStatus = isExamDatePast(examDate, todayIso) ? "archived" : "active";
+  const targetId =
+    typeof input.planId === "string" && input.planId.trim() ? input.planId.trim() : null;
+
+  // 先查目前進行中的學校考試，順手把已過期的歸檔並檢查 12 筆上限
+  const { data: activeRows, error: activeError } = await supabase
+    .from("user_plans")
+    .select("id, exam_date")
+    .eq("user_id", userId)
+    .eq("kind", "school")
+    .eq("status", "active");
+
+  if (activeError) {
+    if (isPlanTableMissingError(activeError)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "考試目標資料表尚未啟用，請稍後再試",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "無法讀取既有目標，請確認網路連線後再試一次" };
+  }
+
+  const expiredIds: string[] = [];
+  const validActiveIds = new Set<string>();
+  for (const row of activeRows ?? []) {
+    if (isExamDatePast(row.exam_date, todayIso)) {
+      expiredIds.push(row.id);
+    } else {
+      validActiveIds.add(row.id);
+    }
+  }
+
+  if (expiredIds.length > 0) {
+    await supabase
+      .from("user_plans")
+      .update({ status: "archived" })
+      .in("id", expiredIds)
+      .eq("user_id", userId)
+      .eq("kind", "school");
+  }
+
+  if (targetId) {
+    const alreadyCountedAsActive = validActiveIds.has(targetId);
+    if (nextStatus === "active" && !alreadyCountedAsActive && validActiveIds.size >= MAX_ACTIVE_SCHOOL_PLANS) {
+      return {
+        ok: false,
+        code: "limit",
+        reason: `進行中的學校考試最多 ${MAX_ACTIVE_SCHOOL_PLANS} 場，請先刪除其他場次再啟用`,
+      };
+    }
+
+    const { data, error } = await supabase
+      .from("user_plans")
+      .update({
+        title,
+        exam_date: examDate,
+        scope,
+        status: nextStatus,
+      })
+      .eq("id", targetId)
+      .eq("user_id", userId)
+      .eq("kind", "school")
+      .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
+      .maybeSingle();
+
+    if (error) {
+      if (isPlanTableMissingError(error)) {
+        return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用，請稍後再試" };
+      }
+      return { ok: false, code: "db_error", reason: "儲存學校考試失敗，請稍後再試" };
+    }
+    if (!data) {
+      return { ok: false, code: "invalid", reason: "找不到這場學校考試，請重新整理後再試" };
+    }
+
+    const parsed = parseSchoolPlanRow(data as RawUserPlanRow);
+    if (!parsed) {
+      return { ok: false, code: "db_error", reason: "儲存結果格式異常，請重新整理" };
+    }
+
+    revalidatePath("/");
+    revalidatePath("/plan");
+    revalidatePath("/plan/new");
+    return { ok: true, plan: parsed };
+  }
+
+  // 建立新場次：若為進行中，必須小於 12 筆上限
+  if (nextStatus === "active" && validActiveIds.size >= MAX_ACTIVE_SCHOOL_PLANS) {
+    return {
+      ok: false,
+      code: "limit",
+      reason: `進行中的學校考試最多 ${MAX_ACTIVE_SCHOOL_PLANS} 場，請先刪除不需要的場次再新增`,
+    };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .insert({
+      user_id: userId,
+      kind: "school",
+      title,
+      exam_date: examDate,
+      scope,
+      status: nextStatus,
+    })
+    .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
+    .single();
+
+  if (error) {
+    if (isPlanTableMissingError(error)) {
+      return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用，請稍後再試" };
+    }
+    return { ok: false, code: "db_error", reason: "建立學校考試失敗，請稍後再試" };
+  }
+
+  const parsed = parseSchoolPlanRow(data as RawUserPlanRow);
+  if (!parsed) {
+    return { ok: false, code: "db_error", reason: "建立結果格式異常，請重新整理" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true, plan: parsed };
+}
+
+export type DeleteSchoolPlanResult =
+  | { ok: true }
+  | {
+      ok: false;
+      code: "not_logged_in" | "invalid" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/** 刪除單筆學校考試目標（進行中或已結束皆可刪；作答紀錄保留） */
+export async function deleteSchoolPlan(planId: string): Promise<DeleteSchoolPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "請先登入再刪除學校考試目標" };
+  }
+  const targetId = typeof planId === "string" ? planId.trim() : "";
+  if (!targetId) {
+    return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .delete()
+    .eq("id", targetId)
+    .eq("user_id", userData.user.id)
+    .eq("kind", "school")
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    if (isPlanTableMissingError(error)) {
+      return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用，請稍後再試" };
+    }
+    return { ok: false, code: "db_error", reason: "刪除學校考試失敗，請稍後再試" };
+  }
+  if (!data) {
+    return { ok: false, code: "invalid", reason: "找不到這場學校考試，請重新整理" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true };
+}
+
+/**
+ * 考試日過後靜默將進行中的學校考試改為 status = 'archived'（不詢問）。
+ * 只在 /api/me 偵測到有過期未歸檔的學校考試時呼叫一次。
+ */
+export async function archiveExpiredSchoolPlans(): Promise<{ ok: boolean; archivedCount: number }> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) return { ok: false, archivedCount: 0 };
+
+  const todayIso = todayTaipeiIso();
+  const { data, error } = await supabase
+    .from("user_plans")
+    .update({ status: "archived" })
+    .eq("user_id", userData.user.id)
+    .eq("kind", "school")
+    .eq("status", "active")
+    .lt("exam_date", todayIso)
+    .select("id");
+
+  if (error) return { ok: false, archivedCount: 0 };
+  const archivedCount = data?.length ?? 0;
+  if (archivedCount > 0) {
+    revalidatePath("/");
+    revalidatePath("/plan");
+  }
+  return { ok: true, archivedCount };
+}
+
+export type SyncGuestSchoolPlansResult =
+  | { ok: true; importedCount: number; skippedCount: number }
+  | {
+      ok: false;
+      code: "not_logged_in" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/**
+ * 登入時同步未登入階段存在 localStorage 的學校考試目標（A-1）：
+ * - 自動歸檔已過期場次
+ * - 依 (title, examDate, subjectId, chapterIds) 去重，避免重複匯入
+ * - 遵守進行中最多 12 筆上限
+ */
+export async function syncGuestSchoolPlans(
+  plans: Array<{
+    title: string;
+    examDate: string | null;
+    scope: SchoolPlanScope;
+    status: "active" | "archived";
+  }>,
+): Promise<SyncGuestSchoolPlansResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "尚未登入" };
+  }
+  if (!Array.isArray(plans) || plans.length === 0) {
+    return { ok: true, importedCount: 0, skippedCount: 0 };
+  }
+
+  const userId = userData.user.id;
+  const todayIso = todayTaipeiIso();
+
+  const { data: existingRows, error: lookupError } = await supabase
+    .from("user_plans")
+    .select("id, title, exam_date, scope, status")
+    .eq("user_id", userId)
+    .eq("kind", "school");
+
+  if (lookupError) {
+    if (isPlanTableMissingError(lookupError)) {
+      return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用" };
+    }
+    return { ok: false, code: "db_error", reason: "讀取帳號學校考試失敗" };
+  }
+
+  const signature = (title: string, examDate: string, scope: SchoolPlanScope) =>
+    `${title}\0${examDate}\0${scope.subjectId}\0${scope.chapterIds.join(",")}`;
+
+  const existingSigs = new Set<string>();
+  let activeCount = 0;
+  for (const row of existingRows ?? []) {
+    const sc = normalizeSchoolScope(row.scope);
+    if (row.exam_date) existingSigs.add(signature(row.title.trim(), row.exam_date, sc));
+    if (row.status === "active" && !isExamDatePast(row.exam_date, todayIso)) {
+      activeCount++;
+    }
+  }
+
+  const toInsert: Array<{
+    user_id: string;
+    kind: "school";
+    title: string;
+    exam_date: string;
+    scope: SchoolPlanScope;
+    status: "active" | "archived";
+  }> = [];
+  let skippedCount = 0;
+
+  for (const raw of plans.slice(0, 30)) {
+    const title = typeof raw.title === "string" ? raw.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN) : "";
+    const examDate = typeof raw.examDate === "string" ? raw.examDate.trim() : "";
+    const scope = normalizeSchoolScope(raw.scope);
+    if (!title || !isValidIsoDate(examDate) || !scope.subjectId || scope.chapterIds.length === 0) {
+      skippedCount++;
+      continue;
+    }
+
+    const sig = signature(title, examDate, scope);
+    if (existingSigs.has(sig)) {
+      skippedCount++;
+      continue;
+    }
+
+    const status =
+      raw.status === "archived" || isExamDatePast(examDate, todayIso) ? "archived" : "active";
+    if (status === "active") {
+      if (activeCount >= MAX_ACTIVE_SCHOOL_PLANS) {
+        skippedCount++;
+        continue;
+      }
+      activeCount++;
+    }
+
+    existingSigs.add(sig);
+    toInsert.push({
+      user_id: userId,
+      kind: "school",
+      title,
+      exam_date: examDate,
+      scope,
+      status,
+    });
+  }
+
+  if (toInsert.length === 0) {
+    return { ok: true, importedCount: 0, skippedCount };
+  }
+
+  const { error: insertError } = await supabase.from("user_plans").insert(toInsert);
+  if (insertError) {
+    if (isPlanTableMissingError(insertError)) {
+      return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用" };
+    }
+    return { ok: false, code: "db_error", reason: "同步學校考試目標失敗" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true, importedCount: toInsert.length, skippedCount };
 }

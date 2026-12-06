@@ -1,39 +1,54 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/page";
-import { NationalPlanForm } from "@/components/plan/NationalPlanForm";
+import { PlanNewView } from "@/components/plan/PlanNewView";
 import { todayTaipeiIso } from "@/data/exam-calendar";
-import { getCurrentUser } from "@/lib/data";
-import { getActiveNationalPlan } from "@/lib/plan-data";
+import { getAllChapters, getCurrentUser, getSubjects } from "@/lib/data";
+import { getUserPlans } from "@/lib/plan-data";
+import type { PlanKind } from "@/lib/plans";
 
 export const metadata: Metadata = {
-  title: "設定國考目標",
+  title: "設定考試目標",
 };
 
 /**
- * 建立／修改國考目標（D-2，修改共用同一個表單）。
- * 未登入也可先瀏覽表單與即時題數，登入後即可儲存（D-4 再補未登入 localStorage 暫存）。
+ * 建立／修改考試目標（國考＋學校考試，D-2／D-4／A-1）。
+ * - 網址支援 ?kind=national|school、?kind=school&edit=<id>
+ * - 未登入可先存在本機 localStorage，登入後自動同步到帳號
  */
-export default async function NewPlanPage() {
-  const [user, activeResult] = await Promise.all([
+export default async function NewPlanPage(props: PageProps<"/plan/new">) {
+  const [searchParams, user, plansResult, subjects, chapters] = await Promise.all([
+    props.searchParams,
     getCurrentUser(),
-    getActiveNationalPlan(),
+    getUserPlans(),
+    getSubjects(),
+    getAllChapters(),
   ]);
-  const existingPlan = user ? activeResult.plan : null;
-  const isEdit = existingPlan !== null;
+
+  const rawEdit = typeof searchParams.edit === "string" ? searchParams.edit.trim() : "";
+  const editSchoolPlanId = rawEdit || null;
+  const rawKind = typeof searchParams.kind === "string" ? searchParams.kind : "";
+  const initialKind: PlanKind =
+    editSchoolPlanId || rawKind === "school" ? "school" : "national";
+
+  const existingNationalPlan = user ? plansResult.national : null;
+  const allUserSchools = user
+    ? [...plansResult.activeSchool, ...plansResult.archivedSchool]
+    : [];
+  const existingSchoolPlan = editSchoolPlanId
+    ? (allUserSchools.find((p) => p.id === editSchoolPlanId) ?? null)
+    : null;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-      <PageHeader
-        subtitle="國考目標"
-        title={isEdit ? "修改國考目標" : "設定國考目標"}
-        description="選好考試日期與題目範圍，首頁會顯示倒數天數與已完成題數"
-      />
-      <NationalPlanForm
-        existingPlan={existingPlan}
-        todayIso={todayTaipeiIso()}
-        isLoggedIn={!!user}
-        tableUnavailable={!!user && activeResult.unavailable}
-      />
-    </main>
+    <PlanNewView
+      initialKind={initialKind}
+      editSchoolPlanId={editSchoolPlanId}
+      existingNationalPlan={existingNationalPlan}
+      existingSchoolPlan={existingSchoolPlan}
+      activeSchoolCount={user ? plansResult.activeSchool.length : 0}
+      subjects={subjects}
+      chapters={chapters}
+      todayIso={todayTaipeiIso()}
+      isLoggedIn={!!user}
+      tableUnavailable={!!user && plansResult.unavailable}
+    />
   );
 }

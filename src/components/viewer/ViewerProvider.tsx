@@ -9,12 +9,22 @@ export type ViewerActivePlan = {
   examDate: string | null;
 };
 
+export type ViewerSchoolPlan = {
+  id: string;
+  title: string;
+  examDate: string | null;
+  subjectId: string;
+  chapterIds: number[];
+};
+
 export type Viewer = {
   loggedIn: boolean;
   displayName: string | null;
   admin: boolean;
   devMode: boolean;
   activePlan: ViewerActivePlan | null;
+  activeSchoolPlans: ViewerSchoolPlan[];
+  hasExpiredSchoolPlans: boolean;
 };
 
 type ViewerState = Viewer & {
@@ -30,6 +40,8 @@ const anonymous: Viewer = {
   admin: false,
   devMode: false,
   activePlan: null,
+  activeSchoolPlans: [],
+  hasExpiredSchoolPlans: false,
 };
 
 const ViewerContext = createContext<ViewerState>({ ...anonymous, loading: true, refresh: async () => {} });

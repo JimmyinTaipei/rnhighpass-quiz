@@ -1,12 +1,34 @@
-// 國考目標 server 端讀取層（不改動 src/lib/data.ts 既有函式）。
+// 考試目標 server 端讀取層（國考＋學校考試；不改動 src/lib/data.ts 既有函式）。
 
 import { cache } from "react";
+import { todayTaipeiIso } from "@/data/exam-calendar";
 import { createClient } from "./supabase-server";
-import { isMissingTableError, parseUserPlanRow, type UserPlan } from "./plans";
+import {
+  isMissingTableError,
+  parseSchoolPlanRow,
+  parseUserPlanRow,
+  partitionSchoolPlans,
+  type NationalPlan,
+  type RawUserPlanRow,
+  type SchoolPlan,
+  type UserPlan,
+} from "./plans";
 
 export interface ActivePlanResult {
   plan: UserPlan | null;
   /** 正式庫尚未套用 0018_user_plans.sql 或讀取失敗時為 true，讓畫面優雅降級不整頁壞掉 */
+  unavailable: boolean;
+}
+
+export interface UserPlansResult {
+  /** 目前進行中的國考目標（每人最多 1 筆） */
+  national: NationalPlan | null;
+  /** 進行中的學校考試（已排除過期、依考試日期由近到遠排序） */
+  activeSchool: SchoolPlan[];
+  /** 已結束的學校考試（status='archived' 或考試日已過、依考試日期新到舊排序） */
+  archivedSchool: SchoolPlan[];
+  /** 資料庫裡 status 仍為 active、但考試日已過的學校考試 ID（由生命週期元件靜默歸檔） */
+  expiredActiveSchoolIds: string[];
   unavailable: boolean;
 }
 
@@ -16,28 +38,65 @@ export function isPlanTableMissingError(
   return isMissingTableError(error, "user_plans");
 }
 
+const EMPTY_PLANS: UserPlansResult = {
+  national: null,
+  activeSchool: [],
+  archivedSchool: [],
+  expiredActiveSchoolIds: [],
+  unavailable: false,
+};
+
 /**
- * 讀取目前使用者進行中（未封存）的國考目標（每人最多 1 筆）。
- * 使用 React.cache() 確保同一請求只查一次 user_plans。
+ * 單次讀取目前使用者的全部考試目標（國考進行中＋學校考試進行中／已結束）。
+ * - 使用 React.cache() 確保同一請求只查一次 user_plans
+ * - 純讀取不寫資料庫；過期的進行中學校考試在記憶體內先歸入 archivedSchool，
+ *   再由 PlanLifecycle 靜默更新 status='archived'
  */
-export const getActiveNationalPlan = cache(async (): Promise<ActivePlanResult> => {
+export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { plan: null, unavailable: false };
+  if (!userData.user) return EMPTY_PLANS;
 
   const { data, error } = await supabase
     .from("user_plans")
     .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
     .eq("user_id", userData.user.id)
-    .eq("kind", "national")
-    .eq("status", "active")
     .order("updated_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .limit(100);
 
   if (error) {
-    return { plan: null, unavailable: true };
+    return { ...EMPTY_PLANS, unavailable: true };
   }
-  if (!data) return { plan: null, unavailable: false };
-  return { plan: parseUserPlanRow(data), unavailable: false };
+
+  const rows = (data ?? []) as RawUserPlanRow[];
+  let national: NationalPlan | null = null;
+  const rawSchools: SchoolPlan[] = [];
+
+  for (const row of rows) {
+    if (row.kind === "national" && row.status === "active") {
+      if (!national) national = parseUserPlanRow(row);
+    } else if (row.kind === "school") {
+      const parsed = parseSchoolPlanRow(row);
+      if (parsed) rawSchools.push(parsed);
+    }
+  }
+
+  const partitioned = partitionSchoolPlans(rawSchools, todayTaipeiIso());
+
+  return {
+    national,
+    activeSchool: partitioned.active,
+    archivedSchool: partitioned.archived,
+    expiredActiveSchoolIds: partitioned.expiredActiveIds,
+    unavailable: false,
+  };
+});
+
+/**
+ * 讀取目前使用者進行中（未封存）的國考目標（每人最多 1 筆）。
+ * 共用 getUserPlans() 的 React.cache()，同一請求不重複查詢。
+ */
+export const getActiveNationalPlan = cache(async (): Promise<ActivePlanResult> => {
+  const all = await getUserPlans();
+  return { plan: all.national, unavailable: all.unavailable };
 });

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { deleteMyData } from "@/lib/actions";
-import { clearEndedPromptHistory, clearGuestPlan } from "@/lib/guest-plan";
+import { clearEndedPromptHistory, clearGuestPlan, clearGuestSchoolPlans } from "@/lib/guest-plan";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
 import { Button, Notice, TextField } from "./primitives";
@@ -48,6 +48,7 @@ export function DeleteMyData() {
                   setMsg(res.ok ? "已刪除。" : `刪除失敗：${res.reason}`);
                   if (res.ok) {
                     clearGuestPlan();
+                    clearGuestSchoolPlans();
                     clearEndedPromptHistory();
                     await viewer.refresh();
                     setText("");
