@@ -2,10 +2,12 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
 import { ANSWER_SAVE_STATUS_COPY, enqueueOutbox, removeOutboxEntries } from "@/lib/answer-outbox";
+import { LOGIN_HINT_COPY, claimFirstWrongHintForScope } from "@/lib/login-hints";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   OPTION_KEYS,
@@ -72,6 +74,8 @@ interface QuestionCardProps {
   reveal?: boolean;
   /** 受控時的選項順序(外層要知道順序，快捷鍵 1–4 才對得到畫面上的位置) */
   optionOrder?: readonly OptionKey[];
+  /** 受控模式由外層決定的第一次答錯登入提示（H-4） */
+  showWrongLoginHint?: boolean;
 }
 
 export function QuestionCard({
@@ -93,9 +97,11 @@ export function QuestionCard({
   onSelect,
   reveal,
   optionOrder,
+  showWrongLoginHint: showWrongLoginHintProp = false,
 }: QuestionCardProps) {
   // 靜態頁(知識頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
   const viewer = useViewer();
+  const pathname = usePathname();
   const isLoggedIn = isLoggedInProp || viewer.loggedIn;
   const devMode = devModeProp || viewer.devMode;
   const controlled = onSelect !== undefined;
@@ -104,6 +110,7 @@ export function QuestionCard({
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected;
   const [saveNote, setSaveNote] = useState<string | null>(null);
+  const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
   const [isPending, startTransition] = useTransition();
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
   // 所以 hydration 完成(isClient)前不使用它，先把選項藏起來，避免先看到原順序再跳動。
@@ -178,6 +185,8 @@ export function QuestionCard({
           setSaveNote(ANSWER_SAVE_STATUS_COPY.queued);
         }
       });
+    } else if (!correct) {
+      setLocalWrongLoginHint(claimFirstWrongHintForScope(pathname));
     }
   }
 
@@ -349,6 +358,11 @@ export function QuestionCard({
 
           {isPending && <p className="mt-1 text-meta text-ink-muted">儲存中...</p>}
           {saveNote && <p className="mt-1 text-meta text-ink-muted">{saveNote}</p>}
+          {!isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
+            <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
+              {LOGIN_HINT_COPY.wrong}
+            </p>
+          )}
         </div>
       )}
 
