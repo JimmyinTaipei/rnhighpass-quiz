@@ -33,7 +33,7 @@ import { ChapterActionsProvider, ExportChapterPdf, StartChapterQuiz } from "@/co
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import { chapterCountText, scopeChapterCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
-import { chapterMapFor } from "@/lib/knowledge/chapter-map";
+import { chapterMapFor, topicKnowledgeFor } from "@/lib/knowledge/chapter-map";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 
 export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">): Promise<Metadata> {
@@ -131,6 +131,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const visibleTopics = content.tree.filter(hasContent);
 
   const mapData = chapterMapFor(chapter.full_title);
+  const topicKnowledge = topicKnowledgeFor(chapter.full_title);
   const defaultView = mapData?.fullyCovered ? "map" : "quiz";
   const view = parseViewMode(
     typeof searchParams.view === "string" ? searchParams.view : undefined,
@@ -207,6 +208,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           otherChaptersByQuestion={otherChaptersByQuestion}
           diseaseTagsByQuestion={diseaseTagsByQuestion}
           knowledgeByQuestion={knowledgeByQuestion}
+          topicKnowledge={topicKnowledge}
           devMode={devMode}
         />
       ))}

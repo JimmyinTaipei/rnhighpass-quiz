@@ -1,0 +1,142 @@
+{
+  "_comment": "章節小節 → 知識頁段落的人工覆寫。由 scripts/chapter-section-map.mjs 合併並驗證所有鍵與 slug#anchor。陣列表示取代機械結果；{ add: [...] } 表示在保留機械結果之前補上主段落。完整判斷理由見 docs/specs/c1/unmapped.md。",
+  "生解-Ch09消化系統 > 營養物質的代謝": [
+    { "slug": "nutrition-assessment-diets", "anchor": "composition" },
+    { "slug": "nutrition-assessment-diets", "anchor": "macronutrients" }
+  ],
+  "病理-Ch05免疫系統疾病 > 免疫系統基礎與免疫反應": [
+    { "slug": "t-lymphocytes", "anchor": "mhc" },
+    { "slug": "immune-system-basics", "anchor": "innate-cells" },
+    { "slug": "immune-system-basics", "anchor": "innate-vs-adaptive" },
+    { "slug": "t-lymphocytes", "anchor": "th-subsets" }
+  ],
+  "病理-Ch08感染性疾病 > 病原體總論與比較": [
+    { "slug": "microbial-pathogenesis", "anchor": "classification" },
+    { "slug": "prions", "anchor": "prion" },
+    { "slug": "prions", "anchor": "diseases" },
+    { "slug": "microbial-pathogenesis", "anchor": "prions" }
+  ],
+  "病理-Ch08感染性疾病 > 黴菌、立克次體與非典型病原體感染": [
+    { "slug": "fungi", "anchor": "pneumocystis-jirovecii" },
+    { "slug": "hiv-aids", "anchor": "opportunistic-infections" }
+  ],
+  "病理-Ch10血液、造血與淋巴系統疾病 > 白血球與骨髓增生性疾病": [
+    { "slug": "anemias", "anchor": "polycythemia" },
+    { "slug": "herpesviruses", "anchor": "epstein-barr-virus" }
+  ],
+  "病理-Ch16內分泌系統疾病 > 副甲狀腺疾病": [
+    { "slug": "parathyroid-disorders", "anchor": "hypo-manifestations" },
+    { "slug": "thyroid-parathyroid", "anchor": "parathyroid-disorders" },
+    { "slug": "lung-cancer", "anchor": "types" }
+  ],
+  "藥理-Ch01藥理學總論與藥物動力/藥效學 > 藥物法規與重要名詞解說": [
+    { "slug": "medication-administration-principles", "anchor": "drug-effects" },
+    { "slug": "anxiolytics-hypnotics", "anchor": "adverse-effects" }
+  ],
+  "微免-Ch01微生物學總論與微生物控制 > 微生物學基本概念": [
+    { "slug": "microbial-pathogenesis", "anchor": "koch-postulates" },
+    { "slug": "microbial-pathogenesis", "anchor": "classification" }
+  ],
+  "微免-Ch01微生物學總論與微生物控制 > 醫療照護相關感染與感染管制": [
+    { "slug": "infection-control", "anchor": "hai" },
+    { "slug": "infection-control", "anchor": "hand-hygiene" },
+    { "slug": "infection-control", "anchor": "mdro-occupational" },
+    { "slug": "culture-and-sensitivity", "anchor": "interpretation" }
+  ],
+  "微免-Ch08其他革蘭氏陰性桿菌與弧菌 > 綠膿桿菌": [
+    { "slug": "gram-negative-bacteria", "anchor": "pseudomonas-aeruginosa" },
+    { "slug": "infection-control", "anchor": "hai" }
+  ],
+  "基護-Ch06護理過程 > 護理計畫表單與記錄範例": [
+    { "slug": "documentation-orders", "anchor": "soapier" },
+    { "slug": "nursing-process", "anchor": "care-plan-form" }
+  ],
+  "基護-Ch17臨終病人的護理 > 瀕死與死亡的定義": [
+    { "slug": "end-of-life-care", "anchor": "brain-death" },
+    { "slug": "cranial-nerve-spine-disorders", "anchor": "brain-death" },
+    { "slug": "cranial-nerves", "anchor": "brainstem-reflexes" }
+  ],
+  "基護-Ch17臨終病人的護理 > 臨終病人之生、心理變化與護理 > 心理變化與護理措施": [
+    { "slug": "end-of-life-care", "anchor": "kubler-ross" },
+    { "slug": "end-of-life-care", "anchor": "grief" },
+    { "slug": "end-of-life-care", "anchor": "spiritual" },
+    { "slug": "end-of-life-care", "anchor": "other-psych" },
+    { "slug": "end-of-life-care", "anchor": "hospice-act" }
+  ],
+  "基護-Ch17臨終病人的護理 > 護理人員本身對死亡的反應": [
+    { "slug": "end-of-life-care", "anchor": "nurse-self-care" },
+    { "slug": "turnover-absenteeism", "anchor": "burnout-management" }
+  ],
+  "基護-Ch17臨終病人的護理 > 遺體護理": [
+    { "slug": "end-of-life-care", "anchor": "postmortem-changes" },
+    { "slug": "end-of-life-care", "anchor": "postmortem-steps" },
+    { "slug": "end-of-life-care", "anchor": "postmortem-care" }
+  ],
+  "內外-Ch01緒論、老年人與瀕死護理 > 失落、哀傷與瀕死照護": {
+    "add": [
+      { "slug": "end-of-life-care", "anchor": "kubler-ross" },
+      { "slug": "end-of-life-care", "anchor": "grief" },
+      { "slug": "end-of-life-care", "anchor": "hospice-act" },
+      { "slug": "end-of-life-care", "anchor": "patient-autonomy-act" }
+    ]
+  },
+  "內外-Ch03癌症護理 > 癌症常見問題照護 > 常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）": {
+    "add": [
+      { "slug": "cancer-treatment-toxicities", "anchor": "oncologic-emergencies" },
+      { "slug": "cancer-treatment-toxicities", "anchor": "svc-syndrome" },
+      { "slug": "cancer-treatment-toxicities", "anchor": "spinal-cord-compression" },
+      { "slug": "cancer-treatment-toxicities", "anchor": "tumor-lysis" },
+      { "slug": "cancer-treatment-toxicities", "anchor": "hypercalcemia" }
+    ]
+  },
+  "內外-Ch11生殖系統疾病 > 女性生殖系統疾病": [
+    { "slug": "protozoa", "anchor": "trichomonas-vaginalis" },
+    { "slug": "sexually-transmitted-infections", "anchor": "vaginitis" },
+    { "slug": "gynecologic-cancers", "anchor": "cervical-risk" },
+    { "slug": "gynecologic-cancers", "anchor": "cervical-screening" }
+  ],
+  "產科-Ch06分娩過程與娩出階段 > 母體與胎兒對分娩的反應": [
+    { "slug": "labor-process", "anchor": "responses" },
+    { "slug": "labor-process", "anchor": "second-stage" },
+    { "slug": "cardiac-output", "anchor": "determinants" }
+  ],
+  "產科-Ch11分娩期異常之護理 > 羊水方面的問題": [
+    { "slug": "labor-complications", "anchor": "amniotic-fluid-embolism" },
+    { "slug": "thrombosis-embolism-infarction", "anchor": "gas-amniotic-embolism" }
+  ],
+  "兒科-Ch06瀕死兒童之護理 > 兒童對死亡的概念": [
+    { "slug": "end-of-life-care", "anchor": "death-concept" },
+    { "slug": "end-of-life-care", "anchor": "talking-with-children" }
+  ],
+  "兒科-Ch06瀕死兒童之護理 > 兒童及家庭對瀕死的反應": [
+    { "slug": "end-of-life-care", "anchor": "physical-changes" },
+    { "slug": "end-of-life-care", "anchor": "death-concept" },
+    { "slug": "end-of-life-care", "anchor": "family-of-child" }
+  ],
+  "兒科-Ch06瀕死兒童之護理 > 對瀕死兒童及其家庭之護理": {
+    "add": [
+      { "slug": "end-of-life-care", "anchor": "talking-with-children" },
+      { "slug": "end-of-life-care", "anchor": "family-of-child" },
+      { "slug": "end-of-life-care", "anchor": "last-days" }
+    ]
+  },
+  "兒科-Ch10兒童血液疾病 > 血液系統腫瘤疾病": [
+    { "slug": "leukemia", "anchor": "types" },
+    { "slug": "leukemia", "anchor": "manifestations" },
+    { "slug": "leukemia", "anchor": "nursing-cytopenia" },
+    { "slug": "cancer-treatment-toxicities", "anchor": "infection-prevention" }
+  ],
+  "兒科-Ch14兒童免疫及肌肉骨骼系統疾病 > 兒童免疫系統疾病": [
+    { "slug": "sle", "anchor": "treatment" },
+    { "slug": "sle", "anchor": "nursing" },
+    { "slug": "child-adolescent-mental-health", "anchor": "chronic-illness" },
+    { "slug": "hospitalized-child", "anchor": "age-responses" }
+  ],
+  "精神-Ch05肌體治療 > 其他肌體治療": [
+    { "slug": "depressive-disorder", "anchor": "psychotherapy" },
+    { "slug": "special-senses", "anchor": "retina" }
+  ],
+  "精神-Ch07思考障礙病人的護理 > 情感思覺失調症": [
+    { "slug": "schizophrenia", "anchor": "spectrum" }
+  ]
+}

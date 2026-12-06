@@ -1,9 +1,11 @@
 import { ChevronRight } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { TopicSectionLinks } from "@/components/reading/SectionLinks";
 import { hasContent, topicAnchorId, type TopicNode } from "@/lib/topic-tree";
 import type { ViewMode } from "@/lib/view-mode";
 import type { ComparisonTable } from "@/lib/types";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
+import type { TopicKnowledgeLinks } from "@/lib/knowledge/chapter-map";
 import type { ChapterRef } from "@/lib/data";
 import type { Question } from "@/lib/types";
 import { chapterCountText, questionCountText } from "@/lib/question-sets";
@@ -24,6 +26,8 @@ interface TopicSectionProps {
   diseaseTagsByQuestion: Map<string, string[]>;
   /** 題目 id -> 相關知識頁(詳解底下的「相關知識點」) */
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
+  /** 小節 natural_key -> 本節重點知識頁段落（無段落時退回整篇） */
+  topicKnowledge?: Map<string, TopicKnowledgeLinks>;
   devMode: boolean;
 }
 
@@ -49,9 +53,11 @@ export function TopicSection({
   otherChaptersByQuestion,
   diseaseTagsByQuestion,
   knowledgeByQuestion,
+  topicKnowledge,
   devMode,
 }: TopicSectionProps) {
   const { topic, questions, crossQuestions, children, totalQuestions, totalCross } = node;
+  const sectionKnowledge = topicKnowledge?.get(topic.natural_key);
 
   return (
     <details
@@ -87,6 +93,12 @@ export function TopicSection({
       </summary>
 
       <div className="mt-3 ml-1 border-l border-card-border pl-3 transition-colors hover:border-subj-mid sm:ml-2 sm:pl-4">
+        {sectionKnowledge && (
+          <TopicSectionLinks
+            sections={sectionKnowledge.sections}
+            articles={sectionKnowledge.articles}
+          />
+        )}
         {questions.length > 0 && view === "quiz" &&
           questions.map((q) => (
             <QuestionCard
@@ -129,6 +141,7 @@ export function TopicSection({
             otherChaptersByQuestion={otherChaptersByQuestion}
             diseaseTagsByQuestion={diseaseTagsByQuestion}
             knowledgeByQuestion={knowledgeByQuestion}
+            topicKnowledge={topicKnowledge}
             devMode={devMode}
           />
         ))}
