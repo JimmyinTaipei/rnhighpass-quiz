@@ -7,7 +7,9 @@ import { HomePlanCard } from "@/components/plan/HomePlanCard";
 import { HomePlanCardEmpty, HomePlanCardView } from "@/components/plan/HomePlanCardView";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Card, FOCUS, LinkButton, Notice } from "@/components/ui/primitives";
+import { FirstVisitCardView } from "@/components/home/FirstVisitCard";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
+import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getAllChapters, getCurrentUser } from "@/lib/data";
@@ -150,6 +152,16 @@ export default async function Home(props: PageProps<"/">) {
       <AnswersRefreshOnMount />
       <HomeBackdrop />
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pt-16 pb-44 text-center md:pb-56">
+        {/* 首次進站三選一（A-2／N1）：這台裝置沒選過、且沒有任何進行中目標時才出現在首頁最上面 */}
+        {!wasRedirected && demoPlanParam === "empty" && (
+          <FirstVisitCardView hasServerPlan={false} todayIso={todayIso} />
+        )}
+        {!wasRedirected && !demoPlanParam && (
+          <Suspense fallback={null}>
+            <HomeFirstVisit isLoggedIn={Boolean(user)} todayIso={todayIso} />
+          </Suspense>
+        )}
+
         <h1 className="text-hero font-bold tracking-tight text-blue-deep">多保命 護理國考題庫</h1>
         <p className="max-w-md text-ui text-ink-muted">
           分章考題＋知識庫＋線上測驗，答錯自動收錄到我的題本，可依章節查看正確率
