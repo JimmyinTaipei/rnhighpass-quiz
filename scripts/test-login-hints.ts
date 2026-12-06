@@ -66,4 +66,14 @@ assert.deepEqual(JSON.parse(store.get("login_hints:v1")!), { result: 0, wrong: 1
 assert.ok(LOGIN_HINT_COPY.result.includes("錯題管理"));
 assert.ok(LOGIN_HINT_COPY.wrong.includes("錯題管理"));
 
+// 6. H-11：登入狀態未 ready 時不顯示、不消耗額度，也不鎖死同一頁面範圍
+store.clear();
+assert.equal(claimLoginHint("result", { ready: false }), false);
+assert.equal(claimLoginHint("wrong", { ready: false }), false);
+assert.equal(claimFirstWrongHintForScope("/learn/heart-failure", { ready: false }), false);
+assert.equal(store.get("login_hints:v1"), undefined);
+// ready 之後同一頁面範圍仍可正常領取一次
+assert.equal(claimFirstWrongHintForScope("/learn/heart-failure", { ready: true }), true);
+assert.deepEqual(JSON.parse(store.get("login_hints:v1")!), { result: 0, wrong: 1 });
+
 console.log("ALL login-hints tests passed!");

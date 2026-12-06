@@ -152,6 +152,7 @@ function ChapterQuizRunnerInner({
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
   const viewer = useViewer();
+  const viewerReady = !viewer.loading;
   const effectiveUserId = userIdProp ?? viewer.userId;
   const prefs = usePreferences();
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
@@ -383,8 +384,8 @@ function ChapterQuizRunnerInner({
     });
     // 立即對答：答對自動下一題，答錯停下來看詳解
     const correct = isAnswerCorrect(question.answer, key);
-    if (immediate && !isLoggedIn && !correct && wrongHintQuestionId === null) {
-      if (claimLoginHint("wrong")) {
+    if (immediate && viewerReady && !isLoggedIn && !viewer.loggedIn && !correct && wrongHintQuestionId === null) {
+      if (claimLoginHint("wrong", { ready: viewerReady })) {
         setWrongHintQuestionId(question.id);
       }
     }
@@ -406,8 +407,8 @@ function ChapterQuizRunnerInner({
   const submit = () => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     flush();
-    if (!isLoggedIn) {
-      setShowResultLoginHint(claimLoginHint("result"));
+    if (viewerReady && !isLoggedIn && !viewer.loggedIn) {
+      setShowResultLoginHint(claimLoginHint("result", { ready: viewerReady }));
     }
     setFinishedAt(Date.now());
     setFinished(true);
@@ -554,7 +555,7 @@ function ChapterQuizRunnerInner({
               )}
             </div>
           </div>
-          {(isLoggedIn || showResultLoginHint) && (
+          {(isLoggedIn || (viewerReady && !viewer.loggedIn && showResultLoginHint)) && (
             <p
               className={`mt-4 border-t border-line pt-3 text-meta ${
                 saveStatus === "queued" ? "text-warning-ink" : "text-ink-muted"
