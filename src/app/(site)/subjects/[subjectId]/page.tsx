@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getChapters, getQuestionCountsByChapter, getSubject } from "@/lib/data";
+import {
+  getChapters,
+  getChapterTrendsByIds,
+  getQuestionCountsByChapter,
+  getSubject,
+} from "@/lib/data";
 import { ChapterGrid } from "@/components/subjects/ChapterGrid";
 
 export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">): Promise<Metadata> {
@@ -14,7 +19,7 @@ export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">
 }
 
 /**
- * 科目總覽(2026-12-04 方案 A)。原本這裡轉址到第一章，現在是章節格＋進度；
+ * 科目總覽(2026-12-04 方案 A；A-4 補各章節歷年／近 5 年題數與作答正確率)。
  * 科目頁的卡片、章節頁麵包屑的科名都連到這裡。
  */
 export default async function SubjectPage(props: PageProps<"/subjects/[subjectId]">) {
@@ -26,7 +31,18 @@ export default async function SubjectPage(props: PageProps<"/subjects/[subjectId
 
   const chapters = await getChapters(subjectId);
   if (chapters.length === 0) notFound();
-  const counts = await getQuestionCountsByChapter(chapters.map((c) => c.id));
+  const chapterIds = chapters.map((c) => c.id);
+  const [counts, chapterTrends] = await Promise.all([
+    getQuestionCountsByChapter(chapterIds),
+    getChapterTrendsByIds(chapterIds),
+  ]);
 
-  return <ChapterGrid subject={subject} chapters={chapters} questionCounts={counts} />;
+  return (
+    <ChapterGrid
+      subject={subject}
+      chapters={chapters}
+      questionCounts={counts}
+      chapterTrends={chapterTrends}
+    />
+  );
 }

@@ -4,7 +4,7 @@ import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
 import { getAnswerData, getCurrentUser } from "./data";
-import { answeredIds, everWrongIds } from "./answer-state";
+import { answeredIds, currentMistakeIds, everWrongIds } from "./answer-state";
 import { DEV_MODE_COOKIE } from "./dev-mode";
 import { isMissingTableError } from "./plans";
 import { validateTablePatch } from "./table-fields";
@@ -457,11 +457,22 @@ export async function setFavorite(
  * 刷題頁「題目來源：沒做過／曾答錯」算題數用：做過的題目 id、答錯過的題目 id。
  * 判定與作答頁 run/page.tsx 相同：任何一次答錯都算「曾答錯」
  */
-export async function listAnswerStatus(): Promise<{ loggedIn: boolean; answered: string[]; wrong: string[] }> {
+export async function listAnswerStatus(): Promise<{
+  loggedIn: boolean;
+  answered: string[];
+  wrong: string[];
+  /** 目前錯題（最近一次作答答錯；沿用同一次 getAnswerData，供科目頁計算各章正確率） */
+  currentWrong: string[];
+}> {
   const user = await getCurrentUser();
-  if (!user) return { loggedIn: false, answered: [], wrong: [] };
+  if (!user) return { loggedIn: false, answered: [], wrong: [], currentWrong: [] };
   const { states } = await getAnswerData();
-  return { loggedIn: true, answered: answeredIds(states), wrong: everWrongIds(states) };
+  return {
+    loggedIn: true,
+    answered: answeredIds(states),
+    wrong: everWrongIds(states),
+    currentWrong: currentMistakeIds(states),
+  };
 }
 
 /** 目前使用者收藏的題目 id 與知識頁(給 FavoritesProvider 在 client 掛載後抓一次) */

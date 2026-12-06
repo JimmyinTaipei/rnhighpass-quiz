@@ -6,7 +6,7 @@ P3 起預設改為 --from-source：直接用 database/scripts/lib/parse_*.py 從
 後一週移除）。
 
 輸出目錄：public/content-data/（可用 --out-dir 指定其他目錄做比對）
-  - meta.json                subjects、chapters、exam_groups、exam_papers、topics、三個題數 view、sittings
+  - meta.json                subjects、chapters、exam_groups、exam_papers、topics、三個題數 view、sittings、chapter_trends
   - papers/<考卷>.json        每份考卷的完整題目（questions 全部欄位 + tags、chapters、table_ids、images）
   - chapters/<chapter_id>.json 該章 topics、主章題目、跨章收錄題（加速章節頁讀取）、考點筆記（cards + bullets）
   - tables.json              全部比較表（tables_ 全部欄位 + question_ids）
@@ -48,6 +48,50 @@ def paper_of(question_id: str) -> str:
 def sitting_key(exam_sitting: str, is_makeup: bool) -> str:
     """與 src/lib/sitting-filter.ts 的 sittingKey 一致：補考加 m。"""
     return f"{exam_sitting}m" if is_makeup else exam_sitting
+
+
+def sitting_year(exam_sitting: str) -> int:
+    """從梯次字串抽出民國年（如 '115-3' → 115）。"""
+    return int(exam_sitting.split("-", 1)[0])
+
+
+def build_chapter_trends(
+    chapters: list[dict],
+    questions_by_chapter: dict[int, list[dict]],
+    sittings: list[str],
+) -> dict:
+    """計算各章主章題的國考出題趨勢（A-4）：歷年、近 5 年、前 5 年與逐年題數。"""
+    years = sorted({sitting_year(s) for s in sittings})
+    if not years:
+        return {"years": [], "recent_years": [0, 0], "prev_years": [0, 0], "chapters": {}}
+
+    latest_year = years[-1]
+    recent_from = latest_year - 4
+    recent_to = latest_year
+    prev_from = latest_year - 9
+    prev_to = latest_year - 5
+
+    chapter_entries: dict[str, dict] = {}
+    for ch in sorted(chapters, key=lambda c: int(c["id"])):
+        cid = int(ch["id"])
+        main_qs = questions_by_chapter.get(cid, [])
+        per_year = Counter(sitting_year(q["exam_sitting"]) for q in main_qs)
+        by_year = [per_year.get(y, 0) for y in years]
+        recent5 = sum(cnt for y, cnt in per_year.items() if recent_from <= y <= recent_to)
+        prev5 = sum(cnt for y, cnt in per_year.items() if prev_from <= y <= prev_to)
+        chapter_entries[str(cid)] = {
+            "total": len(main_qs),
+            "recent5": recent5,
+            "prev5": prev5,
+            "by_year": by_year,
+        }
+
+    return {
+        "years": years,
+        "recent_years": [recent_from, recent_to],
+        "prev_years": [prev_from, prev_to],
+        "chapters": chapter_entries,
+    }
 
 
 def dump_compact(obj: object) -> str:
@@ -600,6 +644,7 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
         )
 
     sittings = sorted({sitting_key(p["exam_sitting"], bool(p["is_makeup"])) for p in exam_papers})
+    chapter_trends = build_chapter_trends(chapters, questions_by_chapter, sittings)
 
     # ---------- 寫入各靜態檔 ----------
 
@@ -625,6 +670,7 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
             "chapter_question_counts": chapter_question_counts,
             "table_chapter_counts": table_chapter_counts,
             "sittings": sittings,
+            "chapter_trends": chapter_trends,
         },
     )
 

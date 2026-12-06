@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ListChecks } from "lucide-react";
 import { ChapterSectionList } from "@/components/reading/SectionLinks";
+import { ChapterTrendBar } from "@/components/reading/ChapterTrendBar";
+import type { ChapterTrend } from "@/lib/content";
 import { frequencyLevel, type ChapterMapData, type MapBlock } from "@/lib/knowledge/chapter-map";
 import type { Topic } from "@/lib/types";
 import { buttonClass } from "@/components/ui/primitives";
@@ -10,6 +12,7 @@ interface ChapterMapProps {
   chapterId: number;
   data: ChapterMapData;
   topics: Topic[];
+  trend?: ChapterTrend | null;
 }
 
 /**
@@ -17,7 +20,7 @@ interface ChapterMapProps {
  * 每塊列考頻、對應知識頁段落（「讀這幾段」，無段落時退回整篇膠囊）與「練這節」。
  * 點段落連結直接開知識面板（/k/<slug>?s=<anchor>）並捲到該段。
  */
-export function ChapterMap({ chapterId, data, topics }: ChapterMapProps) {
+export function ChapterMap({ chapterId, data, topics, trend }: ChapterMapProps) {
   const topicId = new Map(topics.map((t) => [t.natural_key, t.id]));
   const withKnowledge = data.blocks.filter(
     (b) =>
@@ -29,6 +32,7 @@ export function ChapterMap({ chapterId, data, topics }: ChapterMapProps) {
 
   return (
     <div>
+      {trend && <ChapterTrendBar trend={trend} />}
       <p className="mb-4 text-meta text-ink-muted">
         {chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withKnowledge}/{data.blocks.length} 節有知識重點
       </p>

@@ -8,7 +8,7 @@
     "tables": 384,
     "topics": 2847
   },
-  "exported_at": "2026-12-06T08:54:50Z",
+  "exported_at": "2026-12-06T11:55:33Z",
   "files": {
     "chapters/325.json": "bba51201cb358e3dca606b52021a6bbe026fe40a3f2f5f75291affc26a72735a",
     "chapters/326.json": "e8eab8d0f51e42ca1ae418eaac643c4b920680a8ca579f5594deb49750f5d469",
@@ -172,7 +172,7 @@
     "chapters/484.json": "84e443fb38819f7d86ab46c5289d82b24bdbf203a3c7b04c98895ee5372ab0fc",
     "chapters/485.json": "9f7697b704e5b0efc1481923bac4e6915b06104e63951683f0420e736d1a814d",
     "chapters/486.json": "cff6b2bce9d2e065463c52b8126ec06bb6f8e58e8a695e51e774cbe649c72a6c",
-    "meta.json": "7b96d9aaa450438727d1a23d3937437656166ae0981123d83266bad25226f879",
+    "meta.json": "500d8d380ced4947aa01812a67e4898a233ea124fba909f05968117e4353a472",
     "papers/105-1_BM.json": "2b9d384d0f558b2ec6124e5456d61949df1466d49f77463864ce9d31b3a72a96",
     "papers/105-1_FA.json": "2b38ef923740e589cada2096c455644b8382c3fe8dc58ef7eb732c14ce520735",
     "papers/105-1_MS.json": "47d3c3a299629da82f9e14c2d1abdfe44fc4670b04b8b244b1266e0d5d00dec2",
