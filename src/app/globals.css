@@ -473,6 +473,14 @@ body {
   .kb-heading[data-flash] { animation: none; }
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ===== 手機的原生手感(見 skills-main/skills/mobile-native) =====
    點擊時不閃灰底、不等 300ms 雙擊判定；按鈕文字不會被長按選取。 */
 html {
