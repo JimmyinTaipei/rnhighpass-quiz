@@ -314,12 +314,12 @@ export function SchoolPlanCard({
               {subject && <Badge tone="subject">{subject.name}</Badge>}
               {archived && <Badge tone="neutral">已結束</Badge>}
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta text-ink-muted tabular-nums">
-              <span className="inline-flex items-center gap-1 font-medium text-ink-strong">
-                <Calendar size={14} aria-hidden className="text-subj-accent" />
+            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-meta text-ink-muted tabular-nums">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-ink-strong">
+                <Calendar size={14} aria-hidden className="shrink-0 text-subj-accent" />
                 {plan.examDate ? `${plan.examDate}・${countdownText}` : countdownText}
               </span>
-              <span aria-hidden>｜</span>
+              <span aria-hidden className="hidden sm:inline">・</span>
               <span>梯次：{scopeLabel}</span>
             </div>
           </div>
