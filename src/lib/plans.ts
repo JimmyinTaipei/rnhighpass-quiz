@@ -694,6 +694,49 @@ export function parseGuestPlanPayload(raw: unknown): UserPlan | null {
   };
 }
 
+/** 解析存在 localStorage 的未登入已封存國考目標清單；格式不合法的單筆會略過 */
+export function parseGuestArchivedNationalPlansPayload(raw: unknown): NationalPlan[] {
+  if (!Array.isArray(raw)) return [];
+  const out: NationalPlan[] = [];
+  const seenIds = new Set<string>();
+  const nowIso = new Date().toISOString();
+
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const obj = item as Record<string, unknown>;
+    const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
+    if (!isValidIsoDate(examDate)) continue;
+    const scope = normalizeNationalScope(obj.scope);
+    if (scope.groups.length === 0) continue;
+
+    const id =
+      typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.length <= 80
+        ? obj.id.trim()
+        : `local-national-archived-${out.length + 1}`;
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
+    const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
+
+    out.push({
+      id,
+      kind: "national",
+      title:
+        typeof obj.title === "string" && obj.title.trim()
+          ? obj.title.trim()
+          : DEFAULT_NATIONAL_PLAN_TITLE,
+      examDate,
+      scope,
+      status: "archived",
+      createdAt,
+      updatedAt,
+    });
+  }
+
+  return sortArchivedPlans(out);
+}
+
 /** 判斷 PostgREST／PostgreSQL 錯誤是否為指定資料表尚未建立（42P01／PGRST205） */
 export function isMissingTableError(
   error: { code?: string; message?: string } | null | undefined,
@@ -813,13 +856,20 @@ export function sortActiveSchoolPlans(plans: readonly SchoolPlan[]): SchoolPlan[
   });
 }
 
-/** 已結束學校考試排序：考試日期由近（剛考完）到遠 */
-export function sortArchivedSchoolPlans(plans: readonly SchoolPlan[]): SchoolPlan[] {
+/** 已結束／已封存目標排序（國考與學校考試共用）：考試日期新到舊，同日以更新時間新到舊 */
+export function sortArchivedPlans<T extends Pick<BasePlan, "examDate" | "updatedAt">>(
+  plans: readonly T[],
+): T[] {
   return [...plans].sort((a, b) => {
     const da = a.examDate ?? "0000-01-01";
     const db = b.examDate ?? "0000-01-01";
     return db.localeCompare(da) || b.updatedAt.localeCompare(a.updatedAt);
   });
+}
+
+/** 已結束學校考試排序：考試日期由近（剛考完）到遠 */
+export function sortArchivedSchoolPlans(plans: readonly SchoolPlan[]): SchoolPlan[] {
+  return sortArchivedPlans(plans);
 }
 
 export interface PartitionedSchoolPlans {

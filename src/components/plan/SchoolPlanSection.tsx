@@ -9,7 +9,6 @@ import {
   Badge,
   Button,
   Card,
-  Disclosure,
   EmptyState,
   LinkButton,
   Notice,
@@ -196,40 +195,6 @@ export function SchoolPlanSection({
         </Card>
       )}
 
-      {archivedPlans.length > 0 && (
-        <section aria-label="已結束的學校考試" className="border-t border-line pt-4">
-          <Disclosure
-            title="已結束的學校考試"
-            meta={`${archivedPlans.length} 場`}
-            defaultOpen={activePlans.length === 0}
-          >
-            <p className="mb-3 text-meta text-ink-muted">
-              考試日過後會自動移到這裡，不影響進行中上限，作答紀錄也會完整保留
-            </p>
-            <div className="space-y-4">
-              {archivedPlans.map((plan) => (
-                <SchoolPlanCard
-                  key={plan.id}
-                  plan={plan}
-                  subject={subjectById.get(plan.scope.subjectId) ?? null}
-                  chapterById={chapterById}
-                  index={index}
-                  globalScope={prefs.scope}
-                  records={records}
-                  todayIso={todayIso}
-                  isGuest={isGuest}
-                  archived
-                  onRequestDelete={() => {
-                    setDeleteError(null);
-                    setDeleteTarget(plan);
-                  }}
-                />
-              ))}
-            </div>
-          </Disclosure>
-        </section>
-      )}
-
       <Dialog
         open={deleteTarget !== null}
         onClose={() => {
@@ -248,7 +213,7 @@ export function SchoolPlanSection({
         }
       >
         <p className="text-ui text-ink">
-          會刪除「{deleteTarget?.title}」這筆考試目標，所有作答紀錄、錯題本與收藏都會保留。
+          會刪除「{deleteTarget?.title}」這筆考試目標。刪除後無法復原，作答紀錄、錯題與收藏都會保留。
         </p>
         {deleteError && (
           <Notice tone="incorrect" className="mt-3">
@@ -260,7 +225,7 @@ export function SchoolPlanSection({
   );
 }
 
-interface SchoolPlanCardProps {
+export interface SchoolPlanCardProps {
   plan: SchoolPlan;
   subject: Subject | null;
   chapterById: Map<number, Chapter>;
@@ -273,7 +238,7 @@ interface SchoolPlanCardProps {
   onRequestDelete: () => void;
 }
 
-function SchoolPlanCard({
+export function SchoolPlanCard({
   plan,
   subject,
   chapterById,

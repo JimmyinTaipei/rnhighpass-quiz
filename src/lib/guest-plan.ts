@@ -10,8 +10,11 @@ import {
   isValidIsoDate,
   normalizeNationalScope,
   normalizeSchoolScope,
+  parseGuestArchivedNationalPlansPayload,
   parseGuestPlanPayload,
   parseGuestSchoolPlansPayload,
+  sortArchivedPlans,
+  type NationalPlan,
   type NationalPlanScope,
   type SchoolPlan,
   type SchoolPlanScope,
@@ -19,15 +22,21 @@ import {
 } from "./plans";
 
 export const GUEST_PLAN_STORAGE_KEY = "guest-plan:v1";
+export const GUEST_ARCHIVED_NATIONAL_PLANS_STORAGE_KEY = "guest-archived-national-plans:v1";
 export const GUEST_SCHOOL_PLANS_STORAGE_KEY = "guest-school-plans:v1";
 export const ENDED_PROMPT_STORAGE_KEY = "plan:ended-prompt:v1";
 const MAX_ENDED_PROMPT_KEYS = 20;
 
+const EMPTY_ARCHIVED_NATIONAL_PLANS: NationalPlan[] = [];
 const EMPTY_SCHOOL_PLANS: SchoolPlan[] = [];
 
 const listeners = new Set<() => void>();
 let cachedRaw: string | null | undefined = undefined;
 let cachedPlan: UserPlan | null = null;
+
+const archivedNationalListeners = new Set<() => void>();
+let cachedArchivedNationalRaw: string | null | undefined = undefined;
+let cachedArchivedNationalPlans: NationalPlan[] = EMPTY_ARCHIVED_NATIONAL_PLANS;
 
 const schoolListeners = new Set<() => void>();
 let cachedSchoolRaw: string | null | undefined = undefined;
@@ -35,6 +44,10 @@ let cachedSchoolPlans: SchoolPlan[] = EMPTY_SCHOOL_PLANS;
 
 function notify() {
   listeners.forEach((l) => l());
+}
+
+function notifyArchivedNational() {
+  archivedNationalListeners.forEach((l) => l());
 }
 
 function notifySchool() {
@@ -124,6 +137,151 @@ function subscribe(listener: () => void) {
 /** 訂閱本機暫存的未登入國考目標（支援跨分頁同步，SSR 回 null） */
 export function useGuestPlan(): UserPlan | null {
   return useSyncExternalStore(subscribe, readGuestPlan, () => null);
+}
+
+// ===== A-6：未登入已封存國考目標清單（localStorage，可重新啟用與刪除） =====
+
+function writeGuestArchivedNationalPlans(list: NationalPlan[]): void {
+  const sorted = sortArchivedPlans(list);
+  const serialized = JSON.stringify(sorted);
+  cachedArchivedNationalRaw = serialized;
+  cachedArchivedNationalPlans = sorted;
+  try {
+    if (sorted.length === 0) {
+      window.localStorage.removeItem(GUEST_ARCHIVED_NATIONAL_PLANS_STORAGE_KEY);
+      cachedArchivedNationalRaw = null;
+      cachedArchivedNationalPlans = EMPTY_ARCHIVED_NATIONAL_PLANS;
+    } else {
+      window.localStorage.setItem(GUEST_ARCHIVED_NATIONAL_PLANS_STORAGE_KEY, serialized);
+    }
+  } catch {
+    // 無痕或儲存空間受限時仍維持記憶體內狀態
+  }
+  notifyArchivedNational();
+}
+
+/** 讀取本機暫存的已封存國考目標清單（依考試日期新到舊） */
+export function readGuestArchivedNationalPlans(): NationalPlan[] {
+  if (typeof window === "undefined") return EMPTY_ARCHIVED_NATIONAL_PLANS;
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(GUEST_ARCHIVED_NATIONAL_PLANS_STORAGE_KEY);
+  } catch {
+    return EMPTY_ARCHIVED_NATIONAL_PLANS;
+  }
+  if (raw === cachedArchivedNationalRaw) return cachedArchivedNationalPlans;
+  cachedArchivedNationalRaw = raw;
+  if (!raw) {
+    cachedArchivedNationalPlans = EMPTY_ARCHIVED_NATIONAL_PLANS;
+    return EMPTY_ARCHIVED_NATIONAL_PLANS;
+  }
+  try {
+    const parsed = parseGuestArchivedNationalPlansPayload(JSON.parse(raw));
+    cachedArchivedNationalPlans = parsed.length > 0 ? parsed : EMPTY_ARCHIVED_NATIONAL_PLANS;
+  } catch {
+    cachedArchivedNationalPlans = EMPTY_ARCHIVED_NATIONAL_PLANS;
+  }
+  return cachedArchivedNationalPlans;
+}
+
+/** 將目前進行中的本機國考目標封存並移入已封存清單 */
+export function archiveGuestPlan(): NationalPlan | null {
+  const active = readGuestPlan();
+  if (!active) return null;
+  const archived: NationalPlan = {
+    ...active,
+    status: "archived",
+    updatedAt: new Date().toISOString(),
+  };
+  const rest = readGuestArchivedNationalPlans().filter((p) => p.id !== archived.id);
+  writeGuestArchivedNationalPlans([archived, ...rest]);
+  clearGuestPlan();
+  return archived;
+}
+
+export type ReactivateGuestNationalPlanResult =
+  | { ok: true; plan: NationalPlan }
+  | { ok: false; code: "active_exists" | "invalid"; reason: string };
+
+/** 重新啟用一筆已封存的本機國考目標（若已有進行中目標則擋下） */
+export function reactivateGuestNationalPlan(planId: string): ReactivateGuestNationalPlanResult {
+  if (readGuestPlan() !== null) {
+    return {
+      ok: false,
+      code: "active_exists",
+      reason: "目前已有進行中的國考目標，請先封存目前的國考目標再重新啟用",
+    };
+  }
+  const archived = readGuestArchivedNationalPlans();
+  const target = archived.find((p) => p.id === planId);
+  if (!target) {
+    return { ok: false, code: "invalid", reason: "找不到這筆已封存的國考目標" };
+  }
+  const nowIso = new Date().toISOString();
+  const reactivated: NationalPlan = {
+    ...target,
+    status: "active",
+    updatedAt: nowIso,
+  };
+  const serialized = JSON.stringify(reactivated);
+  cachedRaw = serialized;
+  cachedPlan = reactivated;
+  try {
+    window.localStorage.setItem(GUEST_PLAN_STORAGE_KEY, serialized);
+  } catch {
+    // 忽略儲存限制
+  }
+  notify();
+  writeGuestArchivedNationalPlans(archived.filter((p) => p.id !== planId));
+  return { ok: true, plan: reactivated };
+}
+
+/** 刪除單筆本機國考目標（進行中或已封存皆可刪） */
+export function deleteGuestNationalPlan(planId: string): void {
+  const active = readGuestPlan();
+  if (active && active.id === planId) {
+    clearGuestPlan();
+  }
+  const archived = readGuestArchivedNationalPlans();
+  const next = archived.filter((p) => p.id !== planId);
+  if (next.length !== archived.length) {
+    writeGuestArchivedNationalPlans(next);
+  }
+}
+
+/** 清除所有本機暫存的已封存國考目標（刪除資料時呼叫） */
+export function clearGuestArchivedNationalPlans(): void {
+  cachedArchivedNationalRaw = null;
+  cachedArchivedNationalPlans = EMPTY_ARCHIVED_NATIONAL_PLANS;
+  try {
+    window.localStorage.removeItem(GUEST_ARCHIVED_NATIONAL_PLANS_STORAGE_KEY);
+  } catch {
+    // 忽略儲存限制
+  }
+  notifyArchivedNational();
+}
+
+function subscribeArchivedNational(listener: () => void) {
+  archivedNationalListeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== null && e.key !== GUEST_ARCHIVED_NATIONAL_PLANS_STORAGE_KEY) return;
+    cachedArchivedNationalRaw = undefined;
+    listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    archivedNationalListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+/** 訂閱本機暫存的已封存國考目標清單（支援跨分頁同步，SSR 回空陣列） */
+export function useGuestArchivedNationalPlans(): NationalPlan[] {
+  return useSyncExternalStore(
+    subscribeArchivedNational,
+    readGuestArchivedNationalPlans,
+    () => EMPTY_ARCHIVED_NATIONAL_PLANS,
+  );
 }
 
 // ===== 「考完了嗎？」已詢問紀錄（同一個目標只問一次，記在 localStorage） =====

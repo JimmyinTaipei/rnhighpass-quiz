@@ -9,6 +9,7 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { getNextNationalExam, todayTaipeiIso, type ExamCalendarEntry } from "@/data/exam-calendar";
 import {
   archiveExpiredGuestSchoolPlans,
+  archiveGuestPlan,
   clearGuestPlan,
   clearGuestSchoolPlans,
   hasEndedPromptBeenAsked,
@@ -280,7 +281,7 @@ export function PlanLifecycle() {
   const handleArchive = async () => {
     setErrorMessage(null);
     if (!viewer.loggedIn) {
-      clearGuestPlan();
+      archiveGuestPlan();
       dismiss();
       toast("已封存這次國考目標");
       return;

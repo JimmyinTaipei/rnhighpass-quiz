@@ -8,6 +8,7 @@ import {
   parseSchoolPlanRow,
   parseUserPlanRow,
   partitionSchoolPlans,
+  sortArchivedPlans,
   type NationalPlan,
   type RawUserPlanRow,
   type SchoolPlan,
@@ -23,6 +24,8 @@ export interface ActivePlanResult {
 export interface UserPlansResult {
   /** 目前進行中的國考目標（每人最多 1 筆） */
   national: NationalPlan | null;
+  /** 已封存的國考目標（status='archived'，依考試日期新到舊排序） */
+  archivedNational: NationalPlan[];
   /** 進行中的學校考試（已排除過期、依考試日期由近到遠排序） */
   activeSchool: SchoolPlan[];
   /** 已結束的學校考試（status='archived' 或考試日已過、依考試日期新到舊排序） */
@@ -40,6 +43,7 @@ export function isPlanTableMissingError(
 
 const EMPTY_PLANS: UserPlansResult = {
   national: null,
+  archivedNational: [],
   activeSchool: [],
   archivedSchool: [],
   expiredActiveSchoolIds: [],
@@ -70,11 +74,17 @@ export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
 
   const rows = (data ?? []) as RawUserPlanRow[];
   let national: NationalPlan | null = null;
+  const rawArchivedNational: NationalPlan[] = [];
   const rawSchools: SchoolPlan[] = [];
 
   for (const row of rows) {
-    if (row.kind === "national" && row.status === "active") {
-      if (!national) national = parseUserPlanRow(row);
+    if (row.kind === "national") {
+      const parsed = parseUserPlanRow(row);
+      if (parsed.status === "active") {
+        if (!national) national = parsed;
+      } else {
+        rawArchivedNational.push(parsed);
+      }
     } else if (row.kind === "school") {
       const parsed = parseSchoolPlanRow(row);
       if (parsed) rawSchools.push(parsed);
@@ -85,6 +95,7 @@ export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
 
   return {
     national,
+    archivedNational: sortArchivedPlans(rawArchivedNational),
     activeSchool: partitioned.active,
     archivedSchool: partitioned.archived,
     expiredActiveSchoolIds: partitioned.expiredActiveIds,

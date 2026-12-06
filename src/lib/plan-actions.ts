@@ -222,6 +222,150 @@ export async function archiveNationalPlan(
   return { ok: true };
 }
 
+export type ReactivateNationalPlanResult =
+  | { ok: true; plan: UserPlan }
+  | {
+      ok: false;
+      code: "not_logged_in" | "invalid" | "active_exists" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/**
+ * 重新啟用已封存的國考目標（A-6）：
+ * - 僅在目前沒有進行中國考目標時允許；若已有進行中目標則擋下（資料庫 partial unique index 亦把關）
+ */
+export async function reactivateNationalPlan(
+  planId: string,
+): Promise<ReactivateNationalPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "請先登入再重新啟用國考目標" };
+  }
+  const userId = userData.user.id;
+  const targetId = typeof planId === "string" ? planId.trim() : "";
+  if (!targetId) {
+    return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
+  }
+
+  const { data: existing, error: lookupError } = await supabase
+    .from("user_plans")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("kind", "national")
+    .eq("status", "active")
+    .limit(1)
+    .maybeSingle();
+
+  if (lookupError) {
+    if (isPlanTableMissingError(lookupError)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用，請稍後再試",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "無法確認既有國考目標，請稍後再試" };
+  }
+
+  if (existing) {
+    return {
+      ok: false,
+      code: "active_exists",
+      reason: "目前已有進行中的國考目標，請先封存目前的國考目標再重新啟用",
+    };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .update({ status: "active" })
+    .eq("id", targetId)
+    .eq("user_id", userId)
+    .eq("kind", "national")
+    .eq("status", "archived")
+    .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
+    .maybeSingle();
+
+  if (error) {
+    if (error.code === "23505") {
+      return {
+        ok: false,
+        code: "active_exists",
+        reason: "目前已有進行中的國考目標，請先封存目前的國考目標再重新啟用",
+      };
+    }
+    if (isPlanTableMissingError(error)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用，請稍後再試",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "重新啟用目標失敗，請稍後再試" };
+  }
+
+  if (!data) {
+    return { ok: false, code: "invalid", reason: "找不到這筆已封存的國考目標，請重新整理" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true, plan: parseUserPlanRow(data) };
+}
+
+export type DeleteNationalPlanResult =
+  | { ok: true }
+  | {
+      ok: false;
+      code: "not_logged_in" | "invalid" | "table_unavailable" | "db_error";
+      reason: string;
+    };
+
+/**
+ * 刪除單筆國考目標（A-6，進行中或已封存皆可刪）。
+ * 只刪除 user_plans 該筆資料，作答紀錄、錯題與收藏全部保留。
+ */
+export async function deleteNationalPlan(planId: string): Promise<DeleteNationalPlanResult> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) {
+    return { ok: false, code: "not_logged_in", reason: "請先登入再刪除國考目標" };
+  }
+  const targetId = typeof planId === "string" ? planId.trim() : "";
+  if (!targetId) {
+    return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
+  }
+
+  const { data, error } = await supabase
+    .from("user_plans")
+    .delete()
+    .eq("id", targetId)
+    .eq("user_id", userData.user.id)
+    .eq("kind", "national")
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    if (isPlanTableMissingError(error)) {
+      return {
+        ok: false,
+        code: "table_unavailable",
+        reason: "國考目標資料表尚未啟用，請稍後再試",
+      };
+    }
+    return { ok: false, code: "db_error", reason: "刪除國考目標失敗，請稍後再試" };
+  }
+  if (!data) {
+    return { ok: false, code: "invalid", reason: "找不到這筆國考目標，請重新整理" };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/plan");
+  revalidatePath("/plan/new");
+  return { ok: true };
+}
+
 /**
  * 更改進行中國考目標的考試日期（D-4：考試日過後選「改成下一次考試」）。
  */

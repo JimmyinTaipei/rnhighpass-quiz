@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, Calendar, Pencil, Play } from "lucide-react";
+import { Archive, Calendar, Pencil, Play, Trash2 } from "lucide-react";
 import { PaperGrid } from "@/components/plan/PaperGrid";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { PageHeader } from "@/components/ui/page";
@@ -19,7 +19,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { daysUntilExam } from "@/data/exam-calendar";
 import { scopeRangeLabel } from "@/lib/global-scope";
-import { archiveNationalPlan } from "@/lib/plan-actions";
+import { archiveNationalPlan, deleteNationalPlan } from "@/lib/plan-actions";
 import {
   computeNationalPlanAnalytics,
   fromCompactAnswerEntries,
@@ -69,6 +69,9 @@ export function PlanDashboardView({
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [archiveError, setArchiveError] = useState<string | null>(null);
   const [archiving, startArchive] = useTransition();
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [deleting, startDelete] = useTransition();
 
   useEffect(() => {
     let alive = true;
@@ -331,25 +334,37 @@ export function PlanDashboardView({
               />
             </Card>
           </section>
-
-          {/* 封存目標 */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <p className="text-meta text-ink-muted">
-              考完或暫時不需要追蹤這個目標時可以封存，所有作答紀錄與錯題本都會保留。
-            </p>
-            <Button
-              variant="plain"
-              icon={Archive}
-              onClick={() => {
-                setArchiveError(null);
-                setArchiveOpen(true);
-              }}
-            >
-              封存目標
-            </Button>
-          </div>
         </>
       )}
+
+      {/* 封存或刪除目標 */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <p className="text-meta text-ink-muted">
+          考完或暫時不需要追蹤這個目標時可以封存或刪除，所有作答紀錄、錯題與收藏都會保留
+        </p>
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <Button
+            variant="plain"
+            icon={Archive}
+            onClick={() => {
+              setArchiveError(null);
+              setArchiveOpen(true);
+            }}
+          >
+            封存目標
+          </Button>
+          <Button
+            variant="danger"
+            icon={Trash2}
+            onClick={() => {
+              setDeleteError(null);
+              setDeleteOpen(true);
+            }}
+          >
+            刪除目標
+          </Button>
+        </div>
+      </div>
 
       <Dialog
         open={archiveOpen}
@@ -384,7 +399,6 @@ export function PlanDashboardView({
                   setArchiveOpen(false);
                   toast("已封存這次國考目標，作答紀錄會保留");
                   await viewer.refresh();
-                  router.push("/");
                   router.refresh();
                 });
               }}
@@ -395,11 +409,63 @@ export function PlanDashboardView({
         }
       >
         <p className="text-ui text-ink">
-          封存後首頁會回到沒有目標的狀態，作答紀錄、錯題本與收藏都會保留，之後可隨時再建立新的目標。
+          封存後會移到下方「已結束」，作答紀錄、錯題與收藏都會保留，之後可重新啟用或建立新的目標。
         </p>
         {archiveError && (
           <Notice tone="incorrect" className="mt-3">
             {archiveError}
+          </Notice>
+        )}
+      </Dialog>
+
+      <Dialog
+        open={deleteOpen}
+        onClose={() => {
+          if (!deleting) setDeleteOpen(false);
+        }}
+        title="刪除國考目標"
+        actions={
+          <>
+            <Button
+              variant="plain"
+              disabled={deleting}
+              onClick={() => setDeleteOpen(false)}
+            >
+              取消
+            </Button>
+            <Button
+              variant="danger"
+              loading={deleting}
+              onClick={() => {
+                if (isDemo) {
+                  setDeleteOpen(false);
+                  toast("本機預覽模式不會寫入資料庫");
+                  return;
+                }
+                startDelete(async () => {
+                  const res = await deleteNationalPlan(plan.id);
+                  if (!res.ok) {
+                    setDeleteError(res.reason);
+                    return;
+                  }
+                  setDeleteOpen(false);
+                  toast("已刪除國考目標，作答紀錄、錯題與收藏都會保留");
+                  await viewer.refresh();
+                  router.refresh();
+                });
+              }}
+            >
+              確定刪除
+            </Button>
+          </>
+        }
+      >
+        <p className="text-ui text-ink">
+          刪除後無法復原，作答紀錄、錯題與收藏都會保留。
+        </p>
+        {deleteError && (
+          <Notice tone="incorrect" className="mt-3">
+            {deleteError}
           </Notice>
         )}
       </Dialog>
