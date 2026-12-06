@@ -30,6 +30,8 @@ export interface ReadingPosition {
   topicId?: number;
   /** 顯示用，例如「內外 Ch09 呼吸系統疾病」，避免「繼續上次」還要再查一次 DB */
   label: string;
+  /** 最後閱讀時間（epoch ms）；舊版無此欄時比較排序視為最早 */
+  updatedAt?: number;
 }
 
 export interface ReadingStore {
@@ -92,9 +94,10 @@ export function writePosition(pos: ReadingPosition): void {
   if (typeof window === "undefined") return;
   try {
     const current = snapshot();
+    const entry: ReadingPosition = { ...pos, updatedAt: pos.updatedAt ?? Date.now() };
     const next: ReadingStore = {
-      bySubject: { ...current.bySubject, [pos.subjectId]: pos },
-      last: pos,
+      bySubject: { ...current.bySubject, [pos.subjectId]: entry },
+      last: entry,
     };
     window.localStorage.setItem(KEY, JSON.stringify(next));
   } catch {

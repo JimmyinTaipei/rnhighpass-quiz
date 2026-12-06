@@ -62,6 +62,12 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
         isLoggedIn={false}
         reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
         reviewLabel="回到本章"
+        recentActivity={{
+          kind: "chapter",
+          label: `${subject?.name ?? ""} ${chapter.chapter_no} ${
+            scopeTopic ? scopeTopic.heading_text : chapter.title
+          }`.trim(),
+        }}
       />
     </main>
   );

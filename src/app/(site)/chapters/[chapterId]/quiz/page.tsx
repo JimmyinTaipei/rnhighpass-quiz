@@ -166,6 +166,10 @@ export default async function ChapterQuizPage(
   const baseLabel = `${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
     scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
   }${withCross ? "（含跨章收錄）" : ""}`;
+  const continueLabel = `${subject?.name ?? ""} ${chapter.chapter_no} ${
+    scopeTopic ? scopeTopic.heading_text : chapter.title
+  }`.trim();
+  const continueHref = `/chapters/${chapter.id}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`;
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
@@ -180,6 +184,7 @@ export default async function ChapterQuizPage(
         devMode={devMode}
         reviewHref={reviewHref}
         reviewLabel={reviewLabel}
+        recentActivity={{ kind: "chapter", label: continueLabel, href: continueHref }}
       />
     </main>
   );
