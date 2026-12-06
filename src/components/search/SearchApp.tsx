@@ -468,14 +468,30 @@ function KnowledgeRow({ group, terms, domains, categories }: { group: KnowledgeG
   );
 }
 
+/** 搜尋資料包不含 images 欄，補上全庫 10 題題幹掃描圖對照 */
+const SCANNED_STEM_IMAGES: Record<string, string[]> = {
+  "105-2_BM_024": ["105-2_BM_024.png"],
+  "105-2_BM_025": ["105-2_BM_025.png"],
+  "106-2_makeup_MS_030": ["106-2_makeup_MS_030.png"],
+  "108-2_OP_031": ["108-2_OP_031.png"],
+  "111-1_OP_014": ["111-1_OP_014.png"],
+  "112-1_BM_034": ["112-1_BM_034.png"],
+  "112-2_PC_063": ["112-2_PC_063.png"],
+  "113-1_OP_012": ["113-1_OP_012.png"],
+  "113-3_BM_017": ["113-3_BM_017.png"],
+  "115-1_OP_013": ["115-1_OP_013.png"],
+};
+
 function rowToQuestion(row: QuestionRow): Question {
   const [id, source, chapterId, , stem, a, b, c, d, answer, keyPoint, correct, wrong, extra, explanation] = row;
   const [, sitting, makeup] = /^(\d{3}-\d)(_makeup)?/.exec(id) ?? [];
+  const images = SCANNED_STEM_IMAGES[id];
   return {
     id, source_text: source, exam_sitting: sitting ?? "", is_makeup: !!makeup, exam_group_id: "", question_no: Number(id.slice(-3)),
     primary_chapter_id: chapterId, topic_id: null, stem, option_a: a, option_b: b, option_c: c, option_d: d, answer,
     explanation_text: explanation || [keyPoint && `考點：${keyPoint}`, correct && `正解為何對：${correct}`, wrong && `其餘選項為何錯：${wrong}`, extra && `延伸提醒：${extra}`].filter(Boolean).join("\n"),
     key_point: keyPoint || null, correct_reason: correct || null, wrong_options_reason: wrong || null, extra_notes: extra || null, ref: null,
+    ...(images ? { images } : {}),
   };
 }
 

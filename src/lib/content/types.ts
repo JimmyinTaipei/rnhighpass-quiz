@@ -83,7 +83,7 @@ export interface StaticQuestionTag extends QuestionTag {
   id: number;
 }
 
-export interface StaticQuestionEntry extends Question {
+export interface StaticQuestionEntry extends Omit<Question, "images"> {
   tags: StaticQuestionTag[];
   chapters: number[];
   table_ids: string[];
