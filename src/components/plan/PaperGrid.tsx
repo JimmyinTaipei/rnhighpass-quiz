@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ChevronDown, ChevronUp, Clock, Play } from "lucide-react";
+import { HorizontalScrollHint } from "@/components/ui/HorizontalScrollHint";
 import { Badge, Button, FOCUS } from "@/components/ui/primitives";
 import { paperKeyFromSittingGroup } from "@/lib/plans";
 import { questionCountText } from "@/lib/question-sets";
@@ -213,7 +214,10 @@ export function PaperGrid({
       </div>
 
       {/* 方格表格：電腦版不截斷浮層選單；窄螢幕可橫向捲動 */}
-      <div className="overflow-x-auto pb-2 md:overflow-visible">
+      <HorizontalScrollHint
+        ariaLabel="歷年考題方格，可左右捲動"
+        scrollClassName="pb-2 md:overflow-visible"
+      >
         <table className="w-full min-w-[640px] border-separate border-spacing-1.5">
           <thead>
             <tr>
@@ -317,7 +321,7 @@ export function PaperGrid({
             )}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollHint>
 
       {/* 範圍外梯次預設收起，可展開 */}
       {collapsibleRows.length > 0 && (
