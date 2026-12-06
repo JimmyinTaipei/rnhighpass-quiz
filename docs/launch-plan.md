@@ -9,7 +9,7 @@
 | 項目 | 狀態 |
 |---|---|
 | 發布日 | **最早 12/23–12/25（12/25 當聖誕禮物），最晚 2027-01-01 00:00**；不訂中間的固定日期：一件做完、還有額度就接下一件 |
-| 正式網址 | `quiz.rnhighpass.com` 已綁定（workers.dev 與預覽網址照常可用）；線上版本 **85d70df9**（12-06 第 5 次：A-3、A-4；當天共部署 6 次，內容見第八節） |
+| 正式網址 | `quiz.rnhighpass.com` 已綁定（workers.dev 與預覽網址照常可用）；線上版本 **3132cacd**（12-06 第 6 次：批次 3；當天共部署 7 次，內容見第八節） |
 | 搜尋收錄 | 封測期間 **noindex**（見第四節，發布當天拿掉） |
 | Google 登入 | 品牌已驗證並發布（登入畫面顯示「多保命護理測驗」）、目標對象已改正式版 |
 | 網頁 App 名稱 | 「多保命護理測驗」（短名）／「多保命護理測驗網」；下載檔案的網站維持「多保命」 |
@@ -25,10 +25,10 @@
 | # | 什麼時候 | 誰 | 做什麼 |
 |---|---|---|---|
 | 1 | 現在 | 使用者 | 封測：[test-walkthrough](test-walkthrough.md) 第七節（12-06 新功能在 T12）；問題走站內「問題回報」 |
-| 2 | 12/7– | hydrogen | 批次 3 小修（H-10 側欄、H-11 登入提示、H-12 隱私頁本機資料、H-13 目錄抽屜）＋N8 更新紀錄頁 |
-| 3 | 批次 3 上線後 | hydrogen | 批次 4 全站檢測（E-2 截圖巡檢、E-3 連結與效能），只記錄 |
+| 2 | ✅ 12-06 | Neon medium | 批次 3 小修（H-10 側欄、H-11 登入提示、H-12 隱私頁本機資料、H-13 目錄抽屜）＋N8 更新紀錄頁，部署 3132cacd |
+| 3 | 現在 | hydrogen high | 批次 4 全站檢測（E-2 截圖巡檢、E-3 連結與效能），只記錄 |
 | 4 | 使用者說了才跑 | Antigravity 電腦版 | E-1 網頁操作檢測（[external-review](external-review.md) 第三節 B、C） |
-| 5 | 批次 4 之後 | Opus→Neon／hydrogen | 批次 5：修批次 4、E-1、封測找到的問題 |
+| 5 | 批次 4 之後 | Neon medium | 批次 5：H-14 iPad 主畫面霧化帶、G-1 使用說明區＋加入主畫面教學、修批次 4／E-1／封測找到的問題 |
 | 6 | 12/20 | Opus | 功能凍結：之後只修錯；檢測與封測回報分類修 |
 | 7 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
 
@@ -103,7 +103,7 @@
 5. H-5 小地方：已登入首頁先閃「開始讀書」再換「繼續」；跨裝置考卷時間只精確到日
 6. C2 的 139 筆 `review` 複核
 7. N6–N10（不確定標記、考前衝刺清單、勘誤頁、字級切換、離線閱讀），見舊版第六節
-8. **個人筆記 U1 → AI 自備金鑰 U2 → 螢光筆 → 留言（審核後公開）**，見 [personal-notes-plan](specs/personal-notes-plan.md)
+8. **個人筆記 U1 → AI 自備金鑰 U2 → 螢光筆 → 留言（審核後公開）**，見 [personal-notes-plan](specs/personal-notes-plan.md)；不綁發布日，做好先 dev mode 測、使用者說可以才開
 9. 23a 知識頁題數標示、N7 考前衝刺清單、8b③ 表格 review 複核
 10. [feature-backlog](feature-backlog.md) 第二節其他
 
@@ -168,6 +168,7 @@
 | H-9 Dev mode 側欄、H-4 登入提示時機、H-5 首頁「繼續」、截圖腳本 shot.mjs | 12-06 | 798f5f7a |
 | H-6 刪課本頁碼、H-7 題庫標點、A-5 錯題管理／收藏本、A-6 國考目標封存刪除、B-4 比較表正式頁 | 12-06 | 8a5b693c |
 | A-3 章節弱點、A-4 國考趨勢與章節統計 | 12-06 | 85d70df9 |
+| 批次 3：側欄捲動、登入提示等登入狀態、隱私頁本機資料、目錄抽屜改 Sheet、更新紀錄頁 | 12-06 | 3132cacd |
 
 規格：[s1-static-content](specs/s1-static-content.md)、[d-line-plan](specs/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/specs/s1-baseline/`、`docs/specs/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（批次 3 起）
 

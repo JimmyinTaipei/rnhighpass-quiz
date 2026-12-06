@@ -104,6 +104,46 @@ worktree `../rnhighpass-quiz-h`，port 3400
 做完停下來等審核。
 ```
 
-## 之後（發布後）
+## 批次 5：主畫面版與使用說明＋修錯（Neon，medium）
 
-個人筆記、AI 自備金鑰、螢光筆、留言的規劃見 [personal-notes-plan](personal-notes-plan.md)。批次 4 檢測出來的問題由 Opus 分類成批次 5（修錯）
+批次 4 回報審過後才開始；批次 4、E-1、封測找到要修的問題，Opus 審完會加在這節最後（F-1、F-2…）
+
+### H-14　iPad 加入主畫面的頂端霧化帶
+
+會教學生把網站加入主畫面。iPad 從主畫面開啟時，系統在狀態列下方疊約 24 px 的霧化帶，貼頂的工具列、按鈕捲進去會變模糊、不好點。後醫已處理過，照它的做法移植：
+
+1. 先讀後醫 `/Users/jimmy/Projects/postmed-qbank/docs/UI規範.md` 第 8 節（頂端霧化帶）與它的 CSS，照概念重寫，**不要 import 後醫的程式**
+2. `globals.css`：`@media (display-mode: standalone) and (hover: none)` 時設 `--chrome-top: calc(env(safe-area-inset-top) + 24px)`；其他情況 `--chrome-top: env(safe-area-inset-top)`
+3. 貼頂的東西都用 `--chrome-top` 讓開，並用實心底色鋪滿那段（不透明）：手機頂欄（MobileTopBar）、作答頁工具列、知識頁浮動返回鍵、`Sheet`／`Dialog` 頂端、表格閱讀器（`.kb-table-reader-*` 已用 safe-area，改成 `--chrome-top`）、模擬考頁首；`grep -rn "sticky\|fixed" src` 逐一判斷
+4. 開發模擬：網址加 `?sim=standalone` 時模擬「20 px 狀態列＋24 px 霧化帶」（記在本機，站內跳頁持續；`?sim=off` 關），畫面最上端疊一條同高、可點穿的半透明霧化層
+5. 驗收：`?sim=standalone` 下 1180×820、820×1180 各拍：首頁、章節頁捲到一半、知識頁捲到一半、作答頁、打開目錄 Sheet、表格閱讀器、國考模擬作答；工具列與按鈕都在霧化帶下方、看得清楚。實機（iPad 主畫面）由使用者部署後測，加進 test-walkthrough T9
+6. 寫進 `docs/ui-system.md` 一節（貼頂元件要用 `--chrome-top`）
+
+### G-1　使用說明區＋加入主畫面教學
+
+1. 新頁 `/guide`「使用說明」：列出各篇教學；第一篇 `/guide/home-screen`「把網站加入主畫面」
+2. 內容分三段：iPhone（Safari）、iPad（Safari）、Android（Chrome）；每段 3～5 步，每步一句話＋示意圖。示意圖用簡單的 SVG 或 CSS 畫分享鈕與選單位置（不要用 Apple、Google 的官方截圖或圖示）；寫清楚「之後從主畫面圖示打開，登入狀態會保留」「Safari 分頁的資料可能 7 天沒開會被清掉，主畫面不會」
+3. 入口：「我的」頁一列「使用說明」、設定頁底部一列；首頁不加
+4. 頁面是靜態（SSG）；`<title>`、`parentOf()` 照其他頁
+5. 驗收：電腦版淺深色、手機 390 截圖；lint、tsc、check-ui
+6. 之後的教學（申請 AI 金鑰等）見 [personal-notes-plan](personal-notes-plan.md) 第八節，這次不做
+
+### 批次 5 prompt
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
+2. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/pre-launch-batches.md 的「批次 5」（含最後 Opus 加的 F-n 修錯項）
+3. docs/ui-system.md；H-14 另讀 /Users/jimmy/Projects/postmed-qbank/docs/UI規範.md 第 8 節
+在 ../rnhighpass-quiz-h（git status --short 必須是空的），port 3400，依序做，每包從前一包的分支開：
+1. git checkout -B h-14-standalone-top main → H-14 → commit → report-H-14.md
+2. git checkout -B g-1-guide h-14-standalone-top → G-1 → commit → report-G-1.md
+3. 之後每個 F-n 各一個分支、一個 commit、一份 report
+回報放 docs/specs/reports/。做完寫 report-batch-5.md，停下來等審核，不要合併、不要部署。
+遇到 agent-workflow 第三節第 3 點的情況就先停。
+```
+
+## 之後
+
+個人筆記、AI 自備金鑰、螢光筆、留言見 [personal-notes-plan](personal-notes-plan.md)（功能做好先 dev mode 測，使用者說可以才公開，不綁發布日）
