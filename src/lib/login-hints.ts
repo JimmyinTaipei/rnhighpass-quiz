@@ -58,11 +58,17 @@ function writeCounts(counts: HintCounts): boolean {
   }
 }
 
+export interface ClaimLoginHintOptions {
+  /** ViewerProvider 是否已完成第一次 /api/me 讀取；未完成（false）時不顯示也不消耗額度 */
+  ready?: boolean;
+}
+
 /**
  * 嘗試消耗一次指定類型的登入提示額度（最多 3 次）。
  * 回傳 true 表示這次應該顯示，並已將計數 +1 寫入 localStorage。
  */
-export function claimLoginHint(kind: LoginHintKind): boolean {
+export function claimLoginHint(kind: LoginHintKind, options?: ClaimLoginHintOptions): boolean {
+  if (options?.ready === false) return false;
   const counts = readCounts();
   if (!counts) return false;
   if (counts[kind] >= LOGIN_HINT_MAX_SHOWS) return false;
@@ -77,8 +83,9 @@ export function claimLoginHint(kind: LoginHintKind): boolean {
  * 在同一個頁面範圍（scopeKey）內，只對第一次答錯嘗試消耗一次 "wrong" 提示額度。
  * 避免使用者在同一頁連錯多題時重複顯示或一次耗盡 3 次額度。
  */
-export function claimFirstWrongHintForScope(scopeKey: string): boolean {
+export function claimFirstWrongHintForScope(scopeKey: string, options?: ClaimLoginHintOptions): boolean {
+  if (options?.ready === false) return false;
   if (claimedWrongScopes.has(scopeKey)) return false;
   claimedWrongScopes.add(scopeKey);
-  return claimLoginHint("wrong");
+  return claimLoginHint("wrong", options);
 }

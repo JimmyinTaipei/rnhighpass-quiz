@@ -248,12 +248,23 @@ export default async function Home(props: PageProps<"/">) {
           </>
         )}
 
-        <Link
-          href="/privacy"
-          className={cn("-my-2 rounded-btn px-3 py-3 text-meta text-ink-muted hover:text-blue-deep", FOCUS)}
-        >
-          隱私說明
-        </Link>
+        <div className="-my-2 flex flex-wrap items-center justify-center gap-1">
+          <Link
+            href="/privacy"
+            className={cn("rounded-btn px-3 py-3 text-meta text-ink-muted hover:text-blue-deep", FOCUS)}
+          >
+            隱私說明
+          </Link>
+          <span aria-hidden className="text-meta text-ink-muted">
+            ·
+          </span>
+          <Link
+            href="/changelog"
+            className={cn("rounded-btn px-3 py-3 text-meta text-ink-muted hover:text-blue-deep", FOCUS)}
+          >
+            更新紀錄
+          </Link>
+        </div>
       </div>
     </main>
   );

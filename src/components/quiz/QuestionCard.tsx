@@ -102,6 +102,7 @@ export function QuestionCard({
   // 靜態頁(知識頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
   const viewer = useViewer();
   const pathname = usePathname();
+  const viewerReady = !viewer.loading;
   const isLoggedIn = isLoggedInProp || viewer.loggedIn;
   const devMode = devModeProp || viewer.devMode;
   const controlled = onSelect !== undefined;
@@ -185,8 +186,8 @@ export function QuestionCard({
           setSaveNote(ANSWER_SAVE_STATUS_COPY.queued);
         }
       });
-    } else if (!correct) {
-      setLocalWrongLoginHint(claimFirstWrongHintForScope(pathname));
+    } else if (!correct && viewerReady) {
+      setLocalWrongLoginHint(claimFirstWrongHintForScope(pathname, { ready: viewerReady }));
     }
   }
 
@@ -358,7 +359,7 @@ export function QuestionCard({
 
           {isPending && <p className="mt-1 text-meta text-ink-muted">儲存中...</p>}
           {saveNote && <p className="mt-1 text-meta text-ink-muted">{saveNote}</p>}
-          {!isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
+          {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
             <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
               {LOGIN_HINT_COPY.wrong}
             </p>

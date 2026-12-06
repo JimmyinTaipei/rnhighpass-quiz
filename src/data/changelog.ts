@@ -1,0 +1,87 @@
+export interface ChangelogItem {
+  text: string;
+  href?: string;
+}
+
+export interface ChangelogEntry {
+  date: string;
+  items: ChangelogItem[];
+}
+
+/**
+ * 網站更新紀錄（新到舊，每次部署由 Opus 補一筆學生看得懂的變化）。
+ */
+export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    date: "2026-12-06",
+    items: [
+      {
+        text: "章節考點地圖新增國考趨勢摘要，科目頁每章可查看歷年題數與近 5 年題數",
+        href: "/subjects",
+      },
+      {
+        text: "考試目標新增章節弱點提醒，可從目標頁直接針對弱點章節練習錯題",
+        href: "/plan",
+      },
+      {
+        text: "錯題與收藏拆成「錯題管理」與「收藏本」兩頁，複習錯題與整理收藏更清楚",
+        href: "/mistakes",
+      },
+      {
+        text: "考試目標可以看到已封存的國考目標、重新啟用或刪除，也支援新增學校期中期末考目標",
+        href: "/plan",
+      },
+      {
+        text: "新增深色模式與設定頁，可依習慣調整外觀、題目範圍與閱讀選項",
+        href: "/settings",
+      },
+      {
+        text: "新增「歷年考題瀏覽」，可依梯次與考科瀏覽整份考卷與詳解",
+        href: "/exams",
+      },
+      {
+        text: "比較表統一為單一頁面並同步收藏，章節小節可直接連到對應知識頁段落",
+        href: "/tables",
+      },
+      {
+        text: "首頁新增首次進站引導與「繼續」入口，並讓作答紀錄更穩定",
+        href: "/",
+      },
+    ],
+  },
+  {
+    date: "2026-12-05",
+    items: [
+      {
+        text: "新增「國考模擬」考場模式，可依考選部格式計時模擬整份歷年考卷",
+        href: "/mock-exam",
+      },
+      {
+        text: "新增全域題目範圍設定，章節與知識頁練習會跟著你設定的年度範圍",
+        href: "/settings",
+      },
+      {
+        text: "網站正式啟用 quiz.rnhighpass.com，加入主畫面名稱更新為「多保命護理測驗」",
+      },
+      {
+        text: "提升題目載入速度與整體瀏覽穩定度",
+      },
+    ],
+  },
+  {
+    date: "2026-12-04",
+    items: [
+      {
+        text: "重新整理全站版面、字級與按鈕樣式，手機與電腦閱讀更一致",
+      },
+      {
+        text: "統一各頁面題數與題目來源顯示方式，刷題條件篩選更直覺",
+        href: "/quiz",
+      },
+      {
+        text: "整合 12 科重點比較表，方便跨章對照記憶",
+        href: "/tables",
+      },
+    ],
+  },
+];
