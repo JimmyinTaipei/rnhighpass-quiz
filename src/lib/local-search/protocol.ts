@@ -4,7 +4,7 @@ import type { KnowledgeWhere, QuestionRow, QuestionWhere } from "./match";
 export type PackName = string;
 export interface PackRef {
   name: PackName;
-  kind: "questions" | "knowledge" | "notes" | "tables";
+  kind: "questions" | "knowledge" | "tables";
   url: string;
   subject?: string;
   /** 網址沒有版本雜湊，每次跟伺服器確認 */
@@ -25,7 +25,7 @@ export interface SearchQuery {
   from: number | null;
   to: number | null;
   knowledgeType: string | null;
-  limits: { knowledge: number; questions: number; notes: number; tables: number };
+  limits: { knowledge: number; questions: number; tables: number };
 }
 
 export type SearchRequest = SearchQuery | { type: "question"; id: string };
@@ -39,14 +39,6 @@ export interface QuestionHit {
   where: QuestionWhere;
   option?: string;
   snippet: string;
-}
-export interface NoteHit {
-  id: string;
-  title: string;
-  chapterId: number;
-  subject: string;
-  where: "標題" | "內容";
-  snippet: string | null;
 }
 export interface TableHit {
   id: string;
@@ -81,13 +73,12 @@ export interface KnowledgeGroup {
 export interface SearchResults {
   knowledge: { total: number; sections: number; items: KnowledgeGroup[] };
   questions: { total: number; items: QuestionHit[] };
-  notes: { total: number; items: NoteHit[] };
   tables: { total: number; items: TableHit[] };
-  /** 各科命中數(題目＋筆記＋比較表；只算已下載的包，不受科目篩選影響) */
+  /** 各科命中數(題目＋比較表；只算已下載的包，不受科目篩選影響) */
   bySubject: Record<string, number>;
   isRef: boolean;
   /** 還在下載的種類(分類標籤先顯示「…」) */
-  pending: ("knowledge" | "questions" | "notes" | "tables")[];
+  pending: ("knowledge" | "questions" | "tables")[];
 }
 
 export type SearchResponse =

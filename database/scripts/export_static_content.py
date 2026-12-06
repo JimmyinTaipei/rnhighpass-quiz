@@ -138,11 +138,6 @@ def load_dataset_from_supabase() -> dict:
             chapter_question_counts = [[int(cid), int(cnt)] for cid, cnt in cur.fetchall()]
 
             cur.execute(
-                "SELECT chapter_id, card_count FROM chapter_card_counts ORDER BY chapter_id"
-            )
-            chapter_card_counts = [[int(cid), int(cnt)] for cid, cnt in cur.fetchall()]
-
-            cur.execute(
                 "SELECT table_id, chapter_id, question_count FROM table_chapter_counts"
                 " ORDER BY table_id, chapter_id"
             )
@@ -196,14 +191,6 @@ def load_dataset_from_supabase() -> dict:
                 "  ORDER BY question_id, filename, id"
                 ") t",
             )
-            cards = fetch_json_rows(
-                cur,
-                "SELECT row_to_json(t) FROM (SELECT * FROM knowledge_cards ORDER BY node_id) t",
-            )
-            cur.execute(
-                "SELECT card_node_id, ordinal, bullet_text FROM card_bullets ORDER BY card_node_id, ordinal, id"
-            )
-            bullet_rows = cur.fetchall()
     finally:
         conn.close()
 
@@ -214,7 +201,6 @@ def load_dataset_from_supabase() -> dict:
         "exam_papers": exam_papers,
         "topics": topics,
         "chapter_question_counts": chapter_question_counts,
-        "chapter_card_counts": chapter_card_counts,
         "table_chapter_counts": table_chapter_counts,
         "questions": questions,
         "all_tags": all_tags,
@@ -224,8 +210,6 @@ def load_dataset_from_supabase() -> dict:
         "q_table_rows": q_table_rows,
         "tables": tables,
         "images": images,
-        "cards": cards,
-        "bullet_rows": bullet_rows,
     }
 
 
@@ -234,7 +218,6 @@ def load_dataset_from_source(id_map_meta_path: Path) -> dict:
     from lib.collation import en_us_nullable_sort_key, en_us_sort_key
     from lib.common import EXAM_GROUPS, list_subject_dirs, validate_source_paths
     from lib.id_allocator import allocate_chapter_ids, allocate_topic_ids, load_existing_id_maps
-    from lib.parse_cards import parse_all_cards
     from lib.parse_chapters import natural_key_from, parse_all_chapters
     from lib.parse_images import parse_all_images
     from lib.parse_tables import parse_all_tables
@@ -243,7 +226,6 @@ def load_dataset_from_source(id_map_meta_path: Path) -> dict:
 
     subjects_raw = list_subject_dirs()
     _subjects2, chapters_raw, topics_by_chapter, questions_raw = parse_all_chapters()
-    cards_raw, bullets_raw, _concept_nodes, _concepts, _concept_questions = parse_all_cards()
     tables_raw, question_tables_from_apply, _seen_qt, ref_to_table_id = parse_all_tables()
     images_raw = parse_all_images()
 
@@ -513,37 +495,6 @@ def load_dataset_from_source(id_map_meta_path: Path) -> dict:
         )
     )
 
-    # ---------- knowledge_cards / card_bullets / chapter_card_counts ----------
-    cards = []
-    ch_card_counter: Counter[int] = Counter()
-    for c in cards_raw:
-        cid = chapter_pk_by_subj_no.get((c["subject_id"], c["_chapter_no"]))
-        if cid is not None:
-            ch_card_counter[cid] += 1
-        cards.append(
-            {
-                "node_id": c["node_id"],
-                "subject_id": c["subject_id"],
-                "chapter_id": cid,
-                "card_title": c["card_title"],
-                "card_subtitle": c["card_subtitle"],
-                "status": c["status"],
-            }
-        )
-    cards.sort(key=lambda c: en_us_sort_key(c["node_id"]))
-
-    chapter_card_counts = [
-        [cid, cnt] for cid, cnt in sorted(ch_card_counter.items())
-    ]
-
-    bullet_rows = [
-        (b["card_node_id"], int(b["ordinal"]), b["bullet_text"])
-        for b in sorted(
-            bullets_raw,
-            key=lambda b: (en_us_sort_key(b["card_node_id"]), int(b["ordinal"])),
-        )
-    ]
-
     return {
         "subjects": subjects,
         "chapters": chapters,
@@ -551,7 +502,6 @@ def load_dataset_from_source(id_map_meta_path: Path) -> dict:
         "exam_papers": exam_papers,
         "topics": topics,
         "chapter_question_counts": chapter_question_counts,
-        "chapter_card_counts": chapter_card_counts,
         "table_chapter_counts": table_chapter_counts,
         "questions": questions,
         "all_tags": all_tags,
@@ -561,8 +511,6 @@ def load_dataset_from_source(id_map_meta_path: Path) -> dict:
         "q_table_rows": q_table_rows,
         "tables": tables,
         "images": images,
-        "cards": cards,
-        "bullet_rows": bullet_rows,
     }
 
 
@@ -573,7 +521,6 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
     exam_papers = dataset["exam_papers"]
     topics = dataset["topics"]
     chapter_question_counts = dataset["chapter_question_counts"]
-    chapter_card_counts = dataset["chapter_card_counts"]
     table_chapter_counts = dataset["table_chapter_counts"]
     questions = dataset["questions"]
     all_tags = dataset["all_tags"]
@@ -583,8 +530,6 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
     q_table_rows = dataset["q_table_rows"]
     tables = dataset["tables"]
     images = dataset["images"]
-    cards = dataset["cards"]
-    bullet_rows = dataset["bullet_rows"]
 
     # ---------- 整理關聯資料 ----------
 
@@ -607,27 +552,6 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
         qid = img.get("question_id")
         if qid is not None:
             images_by_q.setdefault(qid, []).append(img)
-
-    bullets_by_card: dict[str, list[str]] = {}
-    for card_node_id, _ordinal, bullet_text in bullet_rows:
-        bullets_by_card.setdefault(card_node_id, []).append(bullet_text)
-
-    cards_by_chapter: dict[int, list[dict]] = {}
-    for card in cards:
-        cid = card.get("chapter_id")
-        if cid is None:
-            continue
-        cards_by_chapter.setdefault(int(cid), []).append(
-            {
-                "node_id": card["node_id"],
-                "subject_id": card["subject_id"],
-                "chapter_id": card["chapter_id"],
-                "card_title": card["card_title"],
-                "card_subtitle": card["card_subtitle"],
-                "status": card["status"],
-                "bullets": bullets_by_card.get(card["node_id"], []),
-            }
-        )
 
     topics_by_chapter: dict[int, list[dict]] = {}
     topic_to_chapter: dict[int, int] = {}
@@ -699,7 +623,6 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
             "exam_papers": exam_papers,
             "topics": topics,
             "chapter_question_counts": chapter_question_counts,
-            "chapter_card_counts": chapter_card_counts,
             "table_chapter_counts": table_chapter_counts,
             "sittings": sittings,
         },
@@ -752,7 +675,6 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
                 "topics": topics_by_chapter.get(cid, []),
                 "questions": main_qs,
                 "cross_questions": cross_qs,
-                "cards": cards_by_chapter.get(cid, []),
             },
         )
     removed_chapters = remove_stale_json(out_dir / "chapters", expected_chapter_files)
@@ -812,7 +734,6 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
         "questions": len(questions),
         "exam_papers": len(exam_papers),
         "tables": len(tables),
-        "cards": len(cards),
         "disease_tags": len(dz_by_tag),
     }
     version_path = out_dir / "version.json"
@@ -848,7 +769,7 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
         f"匯出完成（來源：{source_label}）→ {rel_out}/\n"
         f"  檔案數：{len(file_sizes)} 個（papers {len(expected_paper_files)}、chapters {len(expected_chapter_files)}、其餘 4）\n"
         f"  總大小：{total_bytes / (1024 * 1024):.2f} MB（{total_bytes:,} bytes）\n"
-        f"  題數：{len(questions)}、章節：{len(chapters)}、主題：{len(topics)}、比較表：{len(tables)}、筆記卡：{len(cards)}、疾病標籤：{len(dz_by_tag)}"
+        f"  題數：{len(questions)}、章節：{len(chapters)}、主題：{len(topics)}、比較表：{len(tables)}、疾病標籤：{len(dz_by_tag)}"
     )
     if removed_papers or removed_chapters:
         print(f"  已清除過期檔案：papers {removed_papers}、chapters {removed_chapters}")

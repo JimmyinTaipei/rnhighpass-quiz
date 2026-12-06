@@ -221,9 +221,8 @@ export function matchKnowledge(doc: KnowledgeDoc, terms: string[]): { rank: numb
   return null;
 }
 
-// ── 章節筆記、比較表 ─────────────────────────────────
+// ── 比較表 ─────────────────────────────────
 
-export type NoteRow = [nodeId: string, title: string, chapterId: number, subjectId: string, bullets: string];
 export type TableRow = [id: string, title: string, subjectId: string, chapterIds: number[], reason: string, headers: string, cells: string];
 
 /** 標題含所有關鍵字排前面，其次是內容 */

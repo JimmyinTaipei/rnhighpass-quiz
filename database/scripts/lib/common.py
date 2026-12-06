@@ -9,7 +9,6 @@ SOURCE_ROOT = Path(os.environ.get(
 EXAM_PAPERS_DIR = SOURCE_ROOT / "01_exam_papers"
 CHAPTER_MAPS_DIR = SOURCE_ROOT / "chapter_maps"
 CHAPTERED_BOOKS_DIR = SOURCE_ROOT / "02_chaptered"
-KNOWLEDGE_CARDS_DIR = SOURCE_ROOT / "05_knowledge_cards"
 TABLES_DIR = SOURCE_ROOT / "tables"
 IMAGES_DIR = SOURCE_ROOT / "images"
 
@@ -47,7 +46,7 @@ def validate_source_paths():
     """Read-only preflight; fail before connecting to the database."""
     required = {
         "歷年考題": EXAM_PAPERS_DIR, "分章": CHAPTERED_BOOKS_DIR,
-        "知識卡": KNOWLEDGE_CARDS_DIR, "章節對照": CHAPTER_MAPS_DIR,
+        "章節對照": CHAPTER_MAPS_DIR,
         "表格": TABLES_DIR, "圖片": IMAGES_DIR,
     }
     missing = [f"{name}: {path}" for name, path in required.items() if not path.is_dir()]

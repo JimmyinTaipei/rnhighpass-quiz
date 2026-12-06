@@ -3,7 +3,6 @@ export const SEARCH_SCOPES = [
   { key: "all", label: "全部" },
   { key: "knowledge", label: "知識庫" },
   { key: "questions", label: "考古題" },
-  { key: "notes", label: "章節筆記" },
   { key: "tables", label: "表格" },
 ] as const;
 export type SearchScope = typeof SEARCH_SCOPES[number]["key"];

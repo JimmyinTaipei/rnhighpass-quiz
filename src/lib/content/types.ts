@@ -4,7 +4,6 @@ import type { SittingFilter } from "../sitting-filter";
 import type {
   Chapter,
   ComparisonTable,
-  KnowledgeCard,
   Question,
   QuestionImage,
   QuestionTag,
@@ -78,8 +77,6 @@ export interface PaperBrowseQuestion {
 
 export type MockQuestion = MockQuestionData;
 
-export type KnowledgeCardWithBullets = KnowledgeCard & { bullets: string[] };
-
 // ===== 靜態檔結構（public/content-data/，由 database/scripts/export_static_content.py 產生） =====
 
 export interface StaticQuestionTag extends QuestionTag {
@@ -100,7 +97,6 @@ export interface StaticMetaFile {
   exam_papers: ExamPaperRow[];
   topics: Topic[];
   chapter_question_counts: [number, number][];
-  chapter_card_counts: [number, number][];
   table_chapter_counts: TableChapterCount[];
   sittings: string[];
 }
@@ -115,7 +111,6 @@ export interface StaticChapterFile {
   topics: Topic[];
   questions: StaticQuestionEntry[];
   cross_questions?: StaticQuestionEntry[];
-  cards: KnowledgeCardWithBullets[];
 }
 
 export interface StaticTableEntry extends ComparisonTable {
@@ -141,16 +136,13 @@ export interface ContentSource {
   getChapters(subjectId: string): Promise<Chapter[]>;
   getAllChapters(): Promise<Chapter[]>;
   getQuestionCountsByChapter(chapterIds: number[]): Promise<Map<number, number>>;
-  getCardCountsByChapter(chapterIds: number[]): Promise<Map<number, number>>;
   getAllChapterQuestionCounts(): Promise<Map<number, number>>;
-  getAllChapterCardCounts(): Promise<Map<number, number>>;
   getChapter(chapterId: number): Promise<Chapter | null>;
   getTopics(chapterId: number): Promise<Topic[]>;
   getTopicLinks(keys: string[]): Promise<Map<string, { chapterId: number; topicId: number | null }>>;
   getQuestionsByTopicIds(topicIds: number[]): Promise<Question[]>;
   getQuestionRefsByTopicIds(topicIds: number[]): Promise<QuestionRef[]>;
   getTagsForQuestions(questionIds: string[]): Promise<QuestionTag[]>;
-  getCardsByChapter(chapterId: number): Promise<KnowledgeCardWithBullets[]>;
   getQuestionsByIds(ids: string[]): Promise<Question[]>;
   getQuestionMetaByIds(ids: string[]): Promise<QuestionMeta[]>;
   getTablesForQuestions(questionIds: string[]): Promise<Map<string, ComparisonTable[]>>;

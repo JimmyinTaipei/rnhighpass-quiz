@@ -59,7 +59,6 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
     return buildSidebarChapters(
       buildChapterGroups(chapters.filter((c) => c.subject_id === subject.id)),
       new Map(questionCounts),
-      new Map(),
     ).flatMap((g) => g.chapters);
   }, [chapters, questionCounts, subject]);
 

@@ -6,17 +6,16 @@
 import { parseQuestionRef } from "../question-ref";
 import {
   compareQuestionHits, knowledgeDoc, matchKnowledge, matchQuestion, matchTitled, norm, queryTerms, questionDoc,
-  type KnowledgeDoc, type KnowledgeEntry, type NoteRow, type QuestionDoc, type QuestionRow, type TableRow,
+  type KnowledgeDoc, type KnowledgeEntry, type QuestionDoc, type QuestionRow, type TableRow,
 } from "./match";
 import { tablePairKey } from "../table-pairs";
-import type { KnowledgeGroup, PackRef, SearchQuery, SearchResponse, SearchRequest, SearchResults, NoteHit, QuestionHit, TableHit, PackName } from "./protocol";
+import type { KnowledgeGroup, PackRef, SearchQuery, SearchResponse, SearchRequest, SearchResults, QuestionHit, TableHit, PackName } from "./protocol";
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 
 type Pack =
   | { kind: "questions"; subject: string; docs: QuestionDoc[]; byId: Map<string, QuestionRow> }
   | { kind: "knowledge"; docs: KnowledgeDoc[]; articles: Map<string, KnowledgeEntry> }
-  | { kind: "notes"; docs: { row: NoteRow; title: string; body: string }[] }
   | { kind: "tables"; docs: { row: TableRow; title: string; body: string; raw: string }[] };
 
 const packs = new Map<PackName, Pack>();
@@ -38,9 +37,6 @@ function build(ref: PackRef, data: unknown): Pack {
   if (ref.kind === "knowledge") {
     const entries = data as KnowledgeEntry[];
     return { kind: "knowledge", docs: entries.map(knowledgeDoc), articles: new Map(entries.filter((e) => !e.k.includes("#")).map((e) => [e.k, e])) };
-  }
-  if (ref.kind === "notes") {
-    return { kind: "notes", docs: (data as NoteRow[]).map((row) => ({ row, title: norm(row[1]), body: norm(row[4]) })) };
   }
   return {
     kind: "tables",
@@ -89,21 +85,6 @@ function run(q: SearchQuery): SearchResults {
     }
   }
   questions.sort(compareQuestionHits);
-
-  // 章節筆記
-  const notes: (NoteHit & { rank: number })[] = [];
-  const notesPack = packs.get("notes");
-  if (notesPack?.kind === "notes" && !ref) {
-    for (const doc of notesPack.docs) {
-      const hit = matchTitled(doc.title, doc.body, doc.row[4], terms);
-      if (!hit) continue;
-      const [id, title, chapterId, subject] = doc.row;
-      bump(subject);
-      if (!inSubject(subject) || !inChapter(chapterId)) continue;
-      notes.push({ id, title, chapterId, subject, where: hit.where, snippet: hit.snippet, rank: hit.rank });
-    }
-  }
-  notes.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, "zh-Hant"));
 
   // 表格：比較表＋知識庫表格(知識庫表格不屬於任何科目，選了科目就不列)
   const tables: (TableHit & { rank: number })[] = [];
@@ -163,7 +144,7 @@ function run(q: SearchQuery): SearchResults {
   }
   tables.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, "zh-Hant"));
 
-  // 題目包還沒下載的科目不給數字(只有筆記、表格的數字會誤導)
+  // 題目包還沒下載的科目不給數字(只有表格的數字會誤導)
   const loadedSubjects = new Set([...packs.values()].flatMap((p) => (p.kind === "questions" ? [p.subject] : [])));
   for (const subject of Object.keys(bySubject)) if (!loadedSubjects.has(subject)) delete bySubject[subject];
   for (const subject of loadedSubjects) bySubject[subject] ??= 0;
@@ -171,7 +152,6 @@ function run(q: SearchQuery): SearchResults {
   return {
     knowledge: { total: knowledge.length, sections: knowledge.reduce((n, g) => n + g.count, 0), items: knowledge.slice(0, q.limits.knowledge) },
     questions: { total: questions.length, items: questions.slice(0, q.limits.questions) },
-    notes: { total: notes.length, items: notes.slice(0, q.limits.notes) },
     tables: { total: tables.length, items: tables.slice(0, q.limits.tables) },
     bySubject,
     isRef: !!ref,

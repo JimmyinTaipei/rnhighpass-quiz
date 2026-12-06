@@ -1,7 +1,4 @@
 import Link from "next/link";
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { toJsxRuntime } from "hast-util-to-jsx-runtime";
-import type { Root } from "hast";
 import { ListChecks } from "lucide-react";
 import { ReferenceArticles } from "@/components/learn/ReferenceArticles";
 import { getArticleSummaries } from "@/lib/knowledge";
@@ -18,7 +15,7 @@ interface ChapterMapProps {
 
 /**
  * 章節頁的「考點總覽」：以 H2 為單位(題數多的 H3 另成一塊)，
- * 每塊列考頻、考點精華、對到的知識頁與「練這節」。
+ * 每塊列考頻、對到的知識頁與「練這節」。
  *
  * 知識頁用 ReferenceArticles(同知識頁「相關疾病」的列)，直接連到 /learn/<slug> 整頁
  * (2026-12-04 使用者：列表式的連結直接跳頁；題目卡裡的標籤才開側邊面板)；
@@ -86,14 +83,6 @@ function Block({
         </div>
       </div>
 
-      {block.points.length > 0 && (
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-ui leading-relaxed text-ink-strong marker:text-subj-accent">
-          {block.points.map((p, i) => (
-            <li key={i}>{renderPoint(p)}</li>
-          ))}
-        </ul>
-      )}
-
       {/* 2026-12-04：題數多的小節收進「常考小節」框，看得出是這一節底下的一部分(原本只靠左邊一條線，像同一層) */}
       {block.children.length > 0 && (
         <div className="mt-4 rounded-card border border-line bg-card px-4 pt-2.5 pb-1.5">
@@ -146,14 +135,4 @@ function Frequency({ count, short = false }: { count: number; short?: boolean })
       <span className="text-meta tabular-nums text-ink-muted">{short ? `${count} 題` : questionCountText("S4", count)}</span>
     </span>
   );
-}
-
-/** 考點是一小段 hast(通常是一個 <p>)。li 裡不需要段落間距，<p> 改成行內 */
-function renderPoint(root: Root) {
-  return toJsxRuntime(root, {
-    Fragment,
-    jsx,
-    jsxs,
-    components: { p: (props) => <>{props.children}</> },
-  });
 }

@@ -276,7 +276,6 @@ function verifyIntegrity(contentDir, log) {
     questions: version.question_count,
     exam_papers: meta.exam_papers.length,
     tables: tablesFile.tables.length,
-    cards: meta.chapter_card_counts.reduce((s, [, c]) => s + c, 0),
     disease_tags: Object.keys(tagsFile.by_tag).length,
   };
   const countsDiff = deepDiff(expectedCounts, version.counts, "version.counts");
@@ -389,7 +388,6 @@ async function verifyData({ quick, contentDir, log }) {
   });
 
   const qCountMap = new Map(meta.chapter_question_counts);
-  const cCountMap = new Map(meta.chapter_card_counts);
   const countBatches = [
     [],
     ...pickSlice(subjects.map((s) => (chaptersBySubject.get(s.id) ?? []).map((c) => c.id)), 3),
@@ -402,22 +400,9 @@ async function verifyData({ quick, contentDir, log }) {
     return { ok: !diff, diff, label: `n=${cids.length}` };
   });
 
-  await testFn("getCardCountsByChapter", countBatches, async (cids) => {
-    const got = await staticSource.getCardCountsByChapter(cids);
-    const exp = new Map(cids.filter((id) => cCountMap.has(id)).map((id) => [id, cCountMap.get(id)]));
-    const diff = deepDiff(exp, got);
-    return { ok: !diff, diff, label: `n=${cids.length}` };
-  });
-
   await testFn("getAllChapterQuestionCounts", [null], async () => {
     const got = await staticSource.getAllChapterQuestionCounts();
     const diff = deepDiff(qCountMap, got);
-    return { ok: !diff, diff, label: "all" };
-  });
-
-  await testFn("getAllChapterCardCounts", [null], async () => {
-    const got = await staticSource.getAllChapterCardCounts();
-    const diff = deepDiff(cCountMap, got);
     return { ok: !diff, diff, label: "all" };
   });
 
@@ -513,20 +498,11 @@ async function verifyData({ quick, contentDir, log }) {
     return { ok: refs.length === expCount, diff: `count=${refs.length} vs ${expCount}`, label: `ch=${ch.id}` };
   });
 
-  await testFn("getCardsByChapter", testChapters, async (ch) => {
-    const cards = await staticSource.getCardsByChapter(ch.id);
-    const expCount = cCountMap.get(ch.id) ?? 0;
-    return { ok: cards.length === expCount, diff: `count=${cards.length} vs ${expCount}`, label: `ch=${ch.id}` };
-  });
-
   await testFn("getChapterTreeNodes", testChapters, async (ch) => {
-    const [topics, cards] = await Promise.all([
-      staticSource.getTopics(ch.id),
-      staticSource.getCardsByChapter(ch.id),
-    ]);
+    const topics = await staticSource.getTopics(ch.id);
     const refs = await staticSource.getQuestionRefsByTopicIds(topics.map((t) => t.id));
     const cross = new Map([...crossIdsByTopic(ch.full_title, topics)].map(([id, ids]) => [id, ids.length]));
-    const nodes = buildTreeNodesFromRefs(ch, topics, refs, cards, cross);
+    const nodes = buildTreeNodesFromRefs(topics, refs, cross);
     const ok = Array.isArray(nodes) && nodes.length > 0;
     return { ok, diff: ok ? null : "empty tree nodes", label: `ch=${ch.id}` };
   });

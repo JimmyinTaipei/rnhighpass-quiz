@@ -3,7 +3,6 @@ import Link from "next/link";
 import { TitleBack } from "@/components/shell/TitleBack";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
-import { NoteCard } from "@/components/notes/NoteCard";
 import { ChapterMap } from "@/components/reading/ChapterMap";
 import { TopicHashOpener } from "@/components/reading/ReadingControls";
 import { numberTopics } from "@/lib/topic-number";
@@ -11,7 +10,6 @@ import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
 import {
   dedupeTables,
-  getCardsByChapter,
   getChapter,
   getCurrentUser,
   getDiseaseTagsForQuestions,
@@ -65,10 +63,9 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   // 側邊欄(科目切換 + Ch 列表 + 節點樹)在 chapters/layout.tsx 與 @tree slot，
   // 這一頁只負責右欄內容，所以不再查 subjects / siblingChapters / 章節計數。
-  const [subject, topics, cards, user, devMode, globalScope] = await Promise.all([
+  const [subject, topics, user, devMode, globalScope] = await Promise.all([
     getSubject(chapter.subject_id),
     getTopics(chapterIdNum),
-    getCardsByChapter(chapterIdNum),
     getCurrentUser(),
     getDevMode(),
     getGlobalScope(),
@@ -112,7 +109,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     });
     if (list.length) crossByTopic.set(topicId, list);
   }
-  const content = buildChapterContent(chapter, topics, shownQuestions, cards, crossByTopic);
+  const content = buildChapterContent(topics, shownQuestions, crossByTopic);
   // 小節編號(一、(一)…)跟左側目錄一致：用沒篩梯次的整章樹編，篩選後編號不跳動
   const fullCross = new Map<number, Question[]>();
   for (const [topicId, ids] of crossIdMap) {
@@ -121,7 +118,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   }
   const prune = (nodes: typeof content.tree): typeof content.tree =>
     nodes.filter(hasContent).map((n) => ({ ...n, children: prune(n.children) }));
-  const topicNumbers = numberTopics(prune(buildChapterContent(chapter, topics, questions, cards, fullCross).tree), (n) => n.topic.id);
+  const topicNumbers = numberTopics(prune(buildChapterContent(topics, questions, fullCross).tree), (n) => n.topic.id);
   // 頁首：主章 47 題・跨章收錄 103 題；套用梯次範圍時顯示範圍內／歷年兩個數字
   const countLabel = isNarrowed
     ? scopeChapterCountText(
@@ -232,32 +229,10 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         </details>
       )}
 
-      {/* 比對不到主題的筆記卡掛在章節層，確保不會有卡片憑空消失 */}
-      {view !== "map" && content.orphanCards.length > 0 && (
-        <details data-topic className="group mb-6">
-          <summary className="-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn border-b border-card-border px-2 py-2 transition-colors hover:bg-surface-hover/60">
-            <ChevronRight
-              size={16}
-              className="shrink-0 text-muted transition-transform group-open:rotate-90"
-            />
-            <span className="text-title font-bold text-subj-deep">其他筆記</span>
-            <span className="text-meta text-ink-muted">
-              {content.orphanCards.length} 筆記
-            </span>
-          </summary>
-          <div className="mt-2 ml-2 border-l border-card-border pl-4 transition-colors hover:border-subj-mid">
-            {content.orphanCards.map((c) => (
-              <NoteCard key={c.node_id} card={c} />
-            ))}
-          </div>
-        </details>
-      )}
-
       {visibleTopics.length === 0 &&
-        content.orphanCards.length === 0 &&
         chapterTables.length === 0 &&
         questions.length + crossQuestions.length === 0 && (
-        <p className="text-ui text-ink-muted">這個章節還沒有題目或筆記。</p>
+        <p className="text-ui text-ink-muted">這個章節還沒有題目。</p>
       )}
     </div>
   );
