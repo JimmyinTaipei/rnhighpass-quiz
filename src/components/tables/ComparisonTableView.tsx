@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import { HorizontalScrollHint } from "@/components/ui/HorizontalScrollHint";
+import { formatSubjectCodes } from "@/lib/subject-groups";
 import type { ComparisonTable } from "@/lib/types";
 
 const BOLD_RE = /\*\*([^*]+)\*\*/g;
@@ -48,11 +50,14 @@ export function ComparisonTableView({
     <div>
       {showReason && table.reason && (
         <p className="mb-3 rounded-btn border-l-4 border-l-subj-accent bg-subj-light/50 p-3 text-ui leading-relaxed text-ink-strong">
-          {table.reason}
+          {formatSubjectCodes(table.reason)}
         </p>
       )}
       {/* 比較表通常有 5~6 欄中文，手機一定放不下 → 水平捲動而不是硬擠 */}
-      <div className="overflow-x-auto rounded-card border border-line print:overflow-visible">
+      <HorizontalScrollHint
+        ariaLabel={`${table.title}，可左右捲動`}
+        scrollClassName="rounded-card border border-line"
+      >
         <table className="w-full min-w-[720px] border-collapse text-left text-sm print:min-w-0 print:text-xs">
           <thead>
             <tr className="bg-subj-light">
@@ -83,7 +88,7 @@ export function ComparisonTableView({
             ))}
           </tbody>
         </table>
-      </div>
+      </HorizontalScrollHint>
     </div>
   );
 }
