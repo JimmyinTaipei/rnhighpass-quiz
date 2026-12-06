@@ -79,7 +79,7 @@ export function SittingFilterBar({
         <div className="ml-auto flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="text-meta text-ink-muted tabular-nums">{label}</span>
           {(isNarrowed || hasGlobalScope) && (
-            <LinkButton href="/me#scope" variant="plain">
+            <LinkButton href="/settings#scope" variant="plain">
               改範圍
             </LinkButton>
           )}

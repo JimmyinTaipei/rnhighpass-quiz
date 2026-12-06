@@ -72,7 +72,7 @@ export function ScopedQuestionBlock({
             <span className="text-meta text-ink-muted tabular-nums">
               {scopeCountText(shown.length, questions.length)}
             </span>
-            <LinkButton href="/me#scope" variant="plain">
+            <LinkButton href="/settings#scope" variant="plain">
               改範圍
             </LinkButton>
             <Button variant="plain" onClick={article?.showAllExams}>

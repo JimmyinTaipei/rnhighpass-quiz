@@ -6,7 +6,7 @@ import { SittingScopePicker } from "@/components/reading/SittingScopePicker";
 import { setPreference, usePreferences } from "@/lib/preferences";
 import type { SittingFilter } from "@/lib/sitting-filter";
 
-/** /me 設定頁：全域題目範圍（存在 prefs:v1 與同步 cookie，不進資料庫） */
+/** /settings 設定頁：全域題目範圍（存在 prefs:v1 與同步 cookie，不進資料庫） */
 export function GlobalScopeSetting() {
   const router = useRouter();
   const prefs = usePreferences();

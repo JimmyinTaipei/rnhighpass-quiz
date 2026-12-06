@@ -5,14 +5,14 @@ import {
   Flag,
   Inbox,
   LineChart,
+  Settings,
   ShieldCheck,
   Target,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { DevToggle } from "@/components/admin/DevToggle";
-import { BasicsModeSetting } from "@/components/learn/BasicsModeSetting";
-import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
+import { MeScopeRedirect } from "@/components/settings/MeScopeRedirect";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { LogoutButton } from "@/components/ui/LogoutButton";
 import { PageHeader } from "@/components/ui/page";
@@ -69,6 +69,7 @@ export default async function MePage() {
 
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
+      <MeScopeRedirect />
       <PageHeader title="我的" className="mb-5 hidden md:block" />
 
       <Card padding="sm" className="mb-6 flex items-center gap-4">
@@ -96,22 +97,19 @@ export default async function MePage() {
         </Card>
       )}
 
-      <section id="scope" className="mb-6 scroll-mt-6">
-        <SectionTitle className="px-1">設定</SectionTitle>
-        <Card as="div" padding="none" className="overflow-hidden">
-          <GlobalScopeSetting />
-        </Card>
-        <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          不影響考點地圖考頻、搜尋、歷年考題模擬與錯題本。設定只存在這台裝置
-        </p>
-      </section>
-
       <section className="mb-6">
-        <SectionTitle className="px-1">閱讀</SectionTitle>
-        <Card as="div" padding="none" className="overflow-hidden">
-          <BasicsModeSetting />
-        </Card>
-        <p className="mt-1.5 px-1 text-meta text-ink-muted">知識頁裡補背景知識的收合區塊。設定只存在這台裝置。</p>
+        <ListCard label="設定">
+          <ListRow
+            href="/settings"
+            title="設定"
+            meta="外觀、題目範圍與閱讀"
+            leading={
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-btn bg-blue-deep text-on-deep">
+                <Settings size={16} aria-hidden />
+              </span>
+            }
+          />
+        </ListCard>
       </section>
 
       {groups.map((g) => (

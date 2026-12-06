@@ -407,7 +407,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
                       </span>
                     )}
                     {(isNarrowed || globalScope) && (
-                      <LinkButton href="/me#scope" variant="plain">
+                      <LinkButton href="/settings#scope" variant="plain">
                         改範圍
                       </LinkButton>
                     )}
