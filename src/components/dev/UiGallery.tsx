@@ -341,11 +341,13 @@ function ColorsSection() {
             <ContrastRow fg="text-ink-muted" bg="bg-card" min={4.5} />
             <ContrastRow fg="text-ink-muted" bg="bg-page" base="page" min={4.5} />
             <ContrastRow fg="text-ink-muted" bg="bg-row" min={4.5} />
-            <ContrastRow fg="text-blue-deep" bg="bg-card" min={4.5} />
+            <ContrastRow fg="text-blue-deep" bg="bg-card" min={4.5} label="text-blue-deep on bg-card（知識頁連結）" />
+            <ContrastRow fg="text-blue-deep" bg="bg-page" base="page" min={4.5} label="text-blue-deep on bg-page（知識頁展開鈕）" />
             <ContrastRow fg="text-blue-deep" bg="bg-blue-light" min={4.5} />
             <ContrastRow fg="text-blue-ink" bg="bg-blue-mid" min={4.5} />
             <ContrastRow fg="text-blue-ink" bg="bg-blue-accent" min={4.5} />
             <ContrastRow fg="text-on-deep" bg="bg-blue-deep" min={4.5} />
+            <ContrastRow fg="text-lightbox-ink" bg="bg-lightbox/85" min={4.5} label="text-lightbox-ink on bg-lightbox/85（圖片放大標籤）" />
             <ContrastRow fg="text-correct-ink" bg="bg-correct-bg" min={4.5} />
             <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-bg" min={4.5} />
             <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-strong" min={4.5} />

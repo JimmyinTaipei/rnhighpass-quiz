@@ -190,7 +190,7 @@ export function KnowledgeLink({ href, target, preview, children }: KnowledgeLink
             <Link
               href={href}
               onClick={navigate}
-              className="mt-2.5 inline-flex items-center gap-1 text-ui font-medium text-accent hover:text-deep"
+              className="mt-2.5 inline-flex items-center gap-1 text-ui font-medium text-blue-deep hover:text-blue-ink"
             >
               前往 <ArrowRight size={14} />
             </Link>

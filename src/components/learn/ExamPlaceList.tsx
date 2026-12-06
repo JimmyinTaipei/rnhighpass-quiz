@@ -64,7 +64,7 @@ export function ExamPlaceList({ places }: { places: ExamPlace[] }) {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="mt-1.5 text-meta font-medium text-accent hover:text-deep"
+          className="mt-1.5 text-meta font-medium text-blue-deep hover:text-blue-ink"
         >
           {open ? "收合" : `其他 ${clip.hidden} 個段落`}
         </button>

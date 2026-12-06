@@ -32,7 +32,7 @@ export function BasicsBox({
         {children}
         {fullHref && (
           <p className="mt-2 text-ui">
-            <Link href={fullHref} className="font-medium text-accent hover:text-deep hover:underline">
+            <Link href={fullHref} className="font-medium text-blue-deep hover:text-blue-ink hover:underline">
               看完整頁面 →
             </Link>
           </p>

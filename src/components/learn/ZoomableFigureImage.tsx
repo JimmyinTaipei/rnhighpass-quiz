@@ -144,7 +144,7 @@ export function ZoomableFigureImage({
             <img src={src} alt={alt} loading="lazy" className="mx-auto max-h-[480px] w-auto max-w-full rounded-btn border border-card-border bg-figure" />
             {/* 有疊加層時角落常有標籤,提示改放在圖下方的切換列 */}
             {!overlay && (
-              <span className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 rounded-btn bg-lightbox/60 px-2 py-1 text-xs text-lightbox-ink opacity-80 transition-opacity group-hover:opacity-100">
+              <span className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-1 rounded-btn bg-lightbox/85 px-2 py-1 text-meta text-lightbox-ink transition-colors group-hover:bg-lightbox">
                 <Maximize2 size={13} />
                 點擊放大
               </span>
