@@ -44,7 +44,7 @@ export default async function MePage() {
     {
       title: "學習紀錄",
       rows: [
-        { href: "/plan", label: "國考目標", icon: Target, tint: "bg-blue-deep" },
+        { href: "/plan", label: "考試目標", icon: Target, tint: "bg-blue-deep" },
         { href: "/stats", label: "統計", icon: BarChart3, tint: "bg-blue-accent" },
         { href: "/mistakes", label: "我的題本", icon: AlertCircle, tint: "bg-incorrect" },
       ],

@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { knowledgeIndex } from "@/lib/knowledge";
+
+export async function generateMetadata(props: PageProps<"/k/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params;
+  const a = knowledgeIndex.articles[slug];
+  return {
+    title: a ? a.title : "知識庫",
+    description: a?.summary || undefined,
+  };
+}
 
 /**
  * 知識面板的網址。站內點進來時會被 @panel/(.)k 攔截成側邊面板(章節頁不動)；
