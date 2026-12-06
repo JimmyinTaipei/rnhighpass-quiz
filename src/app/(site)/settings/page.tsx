@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { BasicsModeSetting } from "@/components/learn/BasicsModeSetting";
+import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
+import { ThemeSetting } from "@/components/settings/ThemeSetting";
+import { PageHeader } from "@/components/ui/page";
+import { Card, SectionTitle } from "@/components/ui/primitives";
+
+export const metadata: Metadata = { title: "設定" };
+
+/**
+ * 設定頁：集中管理只存在這台裝置的個人偏好（外觀、題目範圍、閱讀）。
+ * 未登入也能使用，不讀寫 Supabase。
+ */
+export default function SettingsPage() {
+  return (
+    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
+      <PageHeader title="設定" className="mb-5" />
+
+      <section id="appearance" className="mb-6 scroll-mt-6">
+        <SectionTitle className="px-1">外觀</SectionTitle>
+        <Card as="div" padding="none" className="overflow-hidden">
+          <ThemeSetting />
+        </Card>
+        <p className="mt-1.5 px-1 text-meta text-ink-muted">設定只存在這台裝置</p>
+      </section>
+
+      <section id="scope" className="mb-6 scroll-mt-6">
+        <SectionTitle className="px-1">題目範圍</SectionTitle>
+        <Card as="div" padding="none" className="overflow-hidden">
+          <GlobalScopeSetting />
+        </Card>
+        <p className="mt-1.5 px-1 text-meta text-ink-muted">
+          不影響考點地圖考頻、搜尋、歷年考題模擬與錯題本。設定只存在這台裝置
+        </p>
+      </section>
+
+      <section id="reading" className="mb-6 scroll-mt-6">
+        <SectionTitle className="px-1">閱讀</SectionTitle>
+        <Card as="div" padding="none" className="overflow-hidden">
+          <BasicsModeSetting />
+        </Card>
+        <p className="mt-1.5 px-1 text-meta text-ink-muted">
+          知識頁裡補背景知識的收合區塊。設定只存在這台裝置
+        </p>
+      </section>
+    </main>
+  );
+}

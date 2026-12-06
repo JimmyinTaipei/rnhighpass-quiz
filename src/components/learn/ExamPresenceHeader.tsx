@@ -74,7 +74,7 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
           <span className="text-meta text-ink-muted tabular-nums">
             {scopeCountText(shown, total)}
           </span>
-          <LinkButton href="/me#scope" variant="plain">
+          <LinkButton href="/settings#scope" variant="plain">
             改範圍
           </LinkButton>
           <Button variant="plain" onClick={article?.showAllExams}>
@@ -85,7 +85,7 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
 
       {!isNarrowed && article?.hasGlobalScope && globalWouldNarrow && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <LinkButton href="/me#scope" variant="plain">
+          <LinkButton href="/settings#scope" variant="plain">
             改範圍
           </LinkButton>
           <Button variant="plain" onClick={article.restoreExamScope}>

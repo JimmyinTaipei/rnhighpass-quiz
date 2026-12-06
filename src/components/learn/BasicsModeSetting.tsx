@@ -9,7 +9,7 @@ const LABELS: Record<BasicsMode, string> = {
   hidden: "隱藏",
 };
 
-/** /me 設定頁:知識頁「想打好基礎」區塊的顯示方式(存在這台裝置) */
+/** /settings 設定頁：知識頁「想打好基礎」區塊的顯示方式（存在這台裝置） */
 export function BasicsModeSetting() {
   const mode = useBasicsMode();
   return (

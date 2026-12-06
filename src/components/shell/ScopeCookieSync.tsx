@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { GLOBAL_SCOPE_COOKIE, parseScopeCookie, serializeScopeCookie } from "@/lib/global-scope";
-import { readPreferences, syncScopeCookie } from "@/lib/preferences";
+import { readPreferences, syncScopeCookie, syncThemeCookie } from "@/lib/preferences";
 import { isFiltering } from "@/lib/sitting-filter";
+import { applyThemeAttribute, parseThemeCookie, THEME_COOKIE } from "@/lib/theme";
 
-function readScopeCookie(): string | undefined {
+function readCookie(name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const prefix = `${GLOBAL_SCOPE_COOKIE}=`;
+  const prefix = `${name}=`;
   for (const part of document.cookie.split(";")) {
     const trimmed = part.trim();
     if (trimmed.startsWith(prefix)) {
@@ -23,8 +24,9 @@ function readScopeCookie(): string | undefined {
 }
 
 /**
- * cookie 自我修復：localStorage 的 prefs.scope 有值、但 qscope cookie 不見或不同時，
- * 網站載入時自動補寫 cookie 並 router.refresh() 一次，讓 server component 重新讀到範圍。
+ * cookie 自我修復：
+ * - localStorage 的 prefs.theme 與 theme cookie 不同時自動補寫並同步 <html data-theme>
+ * - localStorage 的 prefs.scope 有值、但 qscope cookie 不見或不同時自動補寫並 router.refresh() 一次
  */
 export function ScopeCookieSync() {
   const router = useRouter();
@@ -34,10 +36,17 @@ export function ScopeCookieSync() {
     if (syncedRef.current) return;
     syncedRef.current = true;
 
-    const { scope } = readPreferences();
+    const { scope, theme } = readPreferences();
+    applyThemeAttribute(theme);
+
+    const cookieTheme = parseThemeCookie(readCookie(THEME_COOKIE));
+    if (cookieTheme !== theme) {
+      syncThemeCookie(theme);
+    }
+
     if (!scope || !isFiltering(scope)) return;
 
-    const cookieScope = parseScopeCookie(readScopeCookie());
+    const cookieScope = parseScopeCookie(readCookie(GLOBAL_SCOPE_COOKIE));
     const expected = serializeScopeCookie(scope);
     const actual = serializeScopeCookie(cookieScope);
     if (actual === expected) return;

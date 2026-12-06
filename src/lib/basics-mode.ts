@@ -8,7 +8,7 @@ import { useSyncExternalStore } from "react";
  * - expanded:一律展開(想打好基礎的學生)
  * - hidden:整個區塊不顯示(給只想看重點的國考生)
  *
- * 存在 localStorage(使用者私有的閱讀偏好,不放網址),開關在 /me 設定頁。
+ * 存在 localStorage(使用者私有的閱讀偏好,不放網址),開關在 /settings 設定頁。
  * SSR 與無法存取 storage 時一律是 collapsed。
  */
 export type BasicsMode = "collapsed" | "expanded" | "hidden";

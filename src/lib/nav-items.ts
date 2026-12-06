@@ -9,6 +9,7 @@ import {
   ListChecks,
   MonitorCheck,
   Search,
+  Settings,
   ShieldCheck,
   Stethoscope,
   Table2,
@@ -76,6 +77,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/plan", label: "國考目標", icon: Target },
       { href: "/stats", label: "統計", icon: BarChart3 },
       { href: "/report", label: "回報問題", icon: Flag },
+      { href: "/settings", label: "設定", icon: Settings },
       { href: "/privacy", label: "隱私與資料", icon: ShieldCheck },
     ],
   },
@@ -152,6 +154,7 @@ export function parentOf(pathname: string): ParentLink | null {
       return b ? { href: "/plan", label: "國考目標" } : { href: "/me", label: "我的" };
     case "stats":
     case "report":
+    case "settings":
     case "privacy":
     case "admin":
       return { href: "/me", label: "我的" };

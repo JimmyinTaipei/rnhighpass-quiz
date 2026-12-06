@@ -3,6 +3,14 @@
 import { useSyncExternalStore } from "react";
 import { GLOBAL_SCOPE_COOKIE, normalizeScope, serializeScopeCookie } from "@/lib/global-scope";
 import type { SittingFilter } from "@/lib/sitting-filter";
+import {
+  applyThemeAttribute,
+  DEFAULT_THEME,
+  normalizeTheme,
+  parseThemeCookie,
+  THEME_COOKIE,
+  type ThemePreference,
+} from "@/lib/theme";
 
 // 使用者偏好設定。目前存在這台裝置(localStorage)，之後做設定頁時直接沿用：
 // 新增一項 = 在 Preferences 加欄位、在 DEFAULTS 給預設值。
@@ -17,6 +25,8 @@ export interface Preferences {
   shuffleOptions: boolean;
   /** 全域題目範圍（固定起訖梯次）；null＝全部 */
   scope: SittingFilter | null;
+  /** 外觀深淺模式：跟隨系統／淺色／深色 */
+  theme: ThemePreference;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -24,12 +34,29 @@ export const DEFAULT_PREFERENCES: Preferences = {
   timer: false,
   shuffleOptions: true,
   scope: null,
+  theme: DEFAULT_THEME,
 };
 
 const KEY = "prefs:v1";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const listeners = new Set<() => void>();
 let cache: Preferences | null = null;
+
+function readCookie(name: string): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  const prefix = `${name}=`;
+  for (const part of document.cookie.split(";")) {
+    const trimmed = part.trim();
+    if (trimmed.startsWith(prefix)) {
+      try {
+        return decodeURIComponent(trimmed.slice(prefix.length));
+      } catch {
+        return undefined;
+      }
+    }
+  }
+  return undefined;
+}
 
 function writeScopeCookie(scope: SittingFilter | null) {
   if (typeof document === "undefined") return;
@@ -45,19 +72,40 @@ export function syncScopeCookie(scope: SittingFilter | null) {
   writeScopeCookie(scope);
 }
 
+function writeThemeCookie(theme: ThemePreference) {
+  if (typeof document === "undefined") return;
+  if (theme === "light" || theme === "dark") {
+    document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+  } else {
+    document.cookie = `${THEME_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  }
+}
+
+export function syncThemeCookie(theme: ThemePreference) {
+  writeThemeCookie(theme);
+}
+
 function read(): Preferences {
   if (cache) return cache;
   try {
     const raw = localStorage.getItem(KEY);
     // 合併預設值：舊版存的資料少了新欄位時，新欄位用預設
     const parsed = raw ? (JSON.parse(raw) as Partial<Preferences>) : {};
+    const theme =
+      parsed.theme !== undefined
+        ? normalizeTheme(parsed.theme)
+        : parseThemeCookie(readCookie(THEME_COOKIE));
     cache = {
       ...DEFAULT_PREFERENCES,
       ...parsed,
       scope: normalizeScope(parsed.scope),
+      theme,
     };
   } catch {
-    cache = DEFAULT_PREFERENCES;
+    cache = {
+      ...DEFAULT_PREFERENCES,
+      theme: parseThemeCookie(readCookie(THEME_COOKIE)),
+    };
   }
   return cache;
 }
@@ -67,7 +115,12 @@ export function readPreferences(): Preferences {
 }
 
 export function setPreference<K extends keyof Preferences>(key: K, value: Preferences[K]) {
-  const nextVal = key === "scope" ? (normalizeScope(value) as Preferences[K]) : value;
+  const nextVal =
+    key === "scope"
+      ? (normalizeScope(value) as Preferences[K])
+      : key === "theme"
+        ? (normalizeTheme(value) as Preferences[K])
+        : value;
   cache = { ...read(), [key]: nextVal };
   try {
     localStorage.setItem(KEY, JSON.stringify(cache));
@@ -75,6 +128,10 @@ export function setPreference<K extends keyof Preferences>(key: K, value: Prefer
     // 存不了就只在這次瀏覽有效
   }
   if (key === "scope") writeScopeCookie(cache.scope);
+  if (key === "theme") {
+    writeThemeCookie(cache.theme);
+    applyThemeAttribute(cache.theme);
+  }
   listeners.forEach((l) => l());
 }
 
@@ -84,6 +141,7 @@ function subscribe(listener: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key !== KEY) return;
     cache = null;
+    applyThemeAttribute(read().theme);
     listener();
   };
   window.addEventListener("storage", onStorage);
