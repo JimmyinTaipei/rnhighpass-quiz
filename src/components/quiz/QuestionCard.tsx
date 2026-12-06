@@ -5,10 +5,12 @@ import Link from "next/link";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
+import { ANSWER_SAVE_STATUS_COPY, enqueueOutbox } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   OPTION_KEYS,
   isAnswerCorrect,
+  isBonusAnswer,
   parseAcceptedAnswers,
   shuffledOptionOrder,
   type OptionKey,
@@ -127,6 +129,7 @@ export function QuestionCard({
   const revealed = showAll || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
   // 是否不能再改答：揭曉之後就鎖住(受控的交卷後對答模式在交卷前可以一直改)
   const locked = showAll || (isAnswered && revealed);
+  const bonus = isBonusAnswer(question.answer);
   const accepted = parseAcceptedAnswers(question.answer);
 
   // 詳解四個欄位各自獨立成區塊。用陣列組裝避免同一段 markup 重複四次，
@@ -157,16 +160,27 @@ export function QuestionCard({
 
     if (isLoggedIn) {
       startTransition(async () => {
-        const result = await submitAnswer(question.id, key, correct, mode);
-        if (result.ok) markAnswersDirty();
-        setSaveNote(result.ok ? null : "作答紀錄儲存失敗，但不影響你看解析");
+        let ok = false;
+        try {
+          const result = await submitAnswer(question.id, key, correct, mode);
+          ok = result.ok;
+        } catch {
+          ok = false;
+        }
+        if (ok) {
+          markAnswersDirty();
+          setSaveNote(null);
+        } else {
+          enqueueOutbox([{ questionId: question.id, selectedOption: key }]);
+          setSaveNote(ANSWER_SAVE_STATUS_COPY.queued);
+        }
       });
     }
   }
 
-  // 選項狀態(外觀在 OptionRow)。送分題 accepted 是空的，每個選項都算正解
+  // 選項狀態(外觀在 OptionRow)。只有送分題才全選項標綠；無法解析的非送分題不全部標綠
   function optionState(key: OptionKey): OptionState {
-    const isKey = accepted.length === 0 || accepted.includes(key);
+    const isKey = bonus || accepted.includes(key);
     // 純瀏覽：沒有作答，正解標「正解」(空心字母)，其他選項照常可讀、不淡化
     if (showAll) return isKey ? "missed" : "idle";
     if (!revealed) return selected === key ? "selected" : "idle";
@@ -242,13 +256,16 @@ export function QuestionCard({
           <div className="mb-2 flex items-center gap-2 font-bold text-deep">
             <BookOpenCheck size={18} />
             <span>詳解</span>
-            {accepted.length === 0 && (
-              <Badge tone="warning">送分題</Badge>
-            )}
-            {accepted.length > 1 && (
+            {bonus && <Badge tone="warning">送分題</Badge>}
+            {!bonus && accepted.length > 1 && (
               <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
             )}
-            {((!showAll && !isCorrect) || (showAll && hasNoOptions)) && accepted.length <= 1 && (
+            {!bonus && accepted.length === 0 && (
+              <span className="rounded-chip bg-warning-bg px-1.5 py-0.5 text-meta font-semibold text-warning-ink">
+                答案 {question.answer.trim() || "（未填）"}
+              </span>
+            )}
+            {!bonus && accepted.length === 1 && ((!showAll && !isCorrect) || (showAll && hasNoOptions)) && (
               <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-text">
                 正解 {question.answer}
               </span>

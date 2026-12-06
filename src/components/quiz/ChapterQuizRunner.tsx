@@ -17,6 +17,13 @@ import {
 import { QuestionCard } from "./QuestionCard";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
+import {
+  ANSWER_OUTBOX_FLUSHED_EVENT,
+  ANSWER_SAVE_STATUS_COPY,
+  enqueueOutbox,
+  readOutbox,
+  type AnswerSaveStatus,
+} from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
 import { useIsClient } from "@/lib/use-is-client";
@@ -82,7 +89,7 @@ interface AnswerState {
 type Dialog = null | "leave" | "submit" | "sheet" | "settings" | "shortcuts";
 
 function formatClock(ms: number) {
-  const total = Math.floor(ms / 1000);
+  const total = Math.floor(Math.max(0, ms) / 1000);
   const m = Math.floor(total / 60);
   const s = total % 60;
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
@@ -140,6 +147,7 @@ function ChapterQuizRunnerInner({
   const reduceMotion = useReducedMotion();
   const isClient = useIsClient();
   const [finished, setFinished] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>("idle");
   const [dialog, setDialog] = useState<Dialog>(null);
   const [tipDismissed, setTipDismissed] = useState(false);
   const [recordOnLeave, setRecordOnLeave] = useState(true);
@@ -169,6 +177,14 @@ function ChapterQuizRunnerInner({
 
   // ---- 記錄 ----
   const recordedRef = useRef<Set<string>>(new Set());
+  const mountedRef = useRef(true);
+  const roundRef = useRef(0);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   // 事件處理與卸載時要讀「最新」的狀態，所以每次 render 後同步到 ref
   const latest = useRef({ answers, recordedChoice, isLoggedIn, mode, finished, recordOnLeave });
   useLayoutEffect(() => {
@@ -187,16 +203,56 @@ function ChapterQuizRunnerInner({
   const flush = useCallback(() => {
     const rows = pendingRows();
     if (!latest.current.isLoggedIn || rows.length === 0) return;
+    const currentRound = roundRef.current;
     rows.forEach((r) => recordedRef.current.add(r.questionId));
-    void submitAnswers(rows, latest.current.mode).then((result) => {
-      if (result.ok) markAnswersDirty();
-    });
+    if (mountedRef.current) setSaveStatus("saving");
+    void (async () => {
+      let ok = false;
+      try {
+        const result = await submitAnswers(rows, latest.current.mode);
+        ok = result.ok;
+      } catch {
+        ok = false;
+      }
+      if (ok) {
+        markAnswersDirty();
+        if (mountedRef.current && roundRef.current === currentRound) {
+          setSaveStatus("saved");
+        }
+      } else {
+        enqueueOutbox(rows);
+        if (roundRef.current === currentRound) {
+          rows.forEach((r) => recordedRef.current.delete(r.questionId));
+        }
+        if (mountedRef.current && roundRef.current === currentRound) {
+          setSaveStatus("queued");
+        }
+      }
+    })();
   }, [pendingRows]);
 
-  // 從側邊欄、頁籤等攔不到的連結離開：照預設(記錄)寫入
+  // 若結果頁停在「先存在這台裝置」，之後恢復連線由 AnswerOutboxSync 補送成功時即時更新狀態
+  useEffect(() => {
+    if (saveStatus !== "queued") return;
+    const onFlushed = () => {
+      const remainingIds = new Set(readOutbox().map((e) => e.questionId));
+      const { answers: a, recordedChoice: pick } = latest.current;
+      const stillPending = questions.some((q) => pick(a[q.id]) !== null && remainingIds.has(q.id));
+      if (!stillPending) {
+        questions.forEach((q) => {
+          if (pick(a[q.id]) !== null) recordedRef.current.add(q.id);
+        });
+        setSaveStatus("saved");
+      }
+    };
+    window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
+    return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
+  }, [saveStatus, questions]);
+
+  // 從側邊欄、頁籤等攔不到的連結離開：未交卷前照預設(記錄)寫入；已交卷者交由交卷時的送出／outbox 處理
   useEffect(
     () => () => {
-      if (latest.current.recordOnLeave) flush();
+      if (latest.current.recordOnLeave && !latest.current.finished) flush();
     },
     [flush],
   );
@@ -305,7 +361,9 @@ function ChapterQuizRunnerInner({
 
   const retry = () => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    roundRef.current += 1;
     recordedRef.current = new Set();
+    setSaveStatus("idle");
     setAnswers({});
     setIndex(0);
     setFinished(false);
@@ -407,8 +465,8 @@ function ChapterQuizRunnerInner({
     const unanswered = results.filter((r) => r.choice === null).length;
     const wrong = results.filter((r) => r.choice !== null && !r.correct);
     const accuracy = total === 0 ? 0 : Math.round((correctCount / total) * 100);
-    // 交卷時一定會設定 finishedAt
-    const spent = (finishedAt ?? startedAt) - startedAt;
+    // 交卷時一定會設定 finishedAt；系統時鐘回撥時不顯示負數
+    const spent = Math.max(0, (finishedAt ?? startedAt) - startedAt);
 
     return (
       <div>
@@ -433,8 +491,16 @@ function ChapterQuizRunnerInner({
               )}
             </div>
           </div>
-          <p className="mt-4 border-t border-line pt-3 text-meta text-ink-muted">
-            {isLoggedIn ? "作答已記錄，答錯的題目已收進我的題本。" : "登入後作答會記錄下來，答錯的題目會自動收進題本。"}
+          <p
+            className={`mt-4 border-t border-line pt-3 text-meta ${
+              saveStatus === "queued" ? "text-warning-ink" : "text-ink-muted"
+            }`}
+          >
+            {!isLoggedIn
+              ? "登入後作答會記錄下來，答錯的題目會自動收進題本。"
+              : saveStatus !== "idle"
+                ? ANSWER_SAVE_STATUS_COPY[saveStatus]
+                : "本次沒有作答，未寫入紀錄。"}
           </p>
         </Card>
 
