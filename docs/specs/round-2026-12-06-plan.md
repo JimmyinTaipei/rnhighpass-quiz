@@ -175,8 +175,8 @@ pnpm dev -p 3200   # 線 A；線 B 用 3300、線 H 用 3400、線 C 用 3500；
 12-06 審 A-1、B-1 後追加（同一包）：
 
 1. 「國考目標」改名「考試目標」：`src/lib/nav-items.ts` 側欄、`src/app/(site)/me/page.tsx` 的列（`/plan` 頁內標題 A-1 已改）。C-1 若已把「我的」頁改版，就改在新版上
-3. `src/components/plan/SchoolPlanForm.tsx`、`src/components/exams/ExamsGridView.tsx` 的 `/me#scope` 改成 `/settings#scope`（C-1 合併後剩下的兩處）
-2. 首頁 hero 說明「分章筆記＋線上測驗…」：考點筆記 B-2 會刪，改成「分章考題＋知識庫＋線上測驗，答錯自動收錄到我的題本，可依章節查看正確率」
+2. `src/components/plan/SchoolPlanForm.tsx`、`src/components/exams/ExamsGridView.tsx` 的 `/me#scope` 改成 `/settings#scope`（C-1 合併後剩下的兩處）
+3. 首頁 hero 說明「分章筆記＋線上測驗…」：考點筆記 B-2 會刪，改成「分章考題＋知識庫＋線上測驗，答錯自動收錄到我的題本，可依章節查看正確率」
 
 ### H-1b　考卷掃描附圖在其他頁也要顯示　hydrogen medium
 
