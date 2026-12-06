@@ -168,6 +168,18 @@ pnpm dev -p 3200   # 線 A；線 B 用 3300、線 H 用 3400、線 C 用 3500；
 6. `/dev/ui` 加淺色／深色並排預覽
 7. 驗收：淺色、深色各截一套（首頁、科目、章節考點地圖、題目檢視、作答中、作答結果、知識頁含表格與提示方塊、比較表、統計、國考目標、設定、我的題本），電腦版 1440 寬；淺色模式截圖和改動前比對沒有變化
 
+### C-2 修正（12-06 審後）　hydrogen medium
+
+在 `c-2-dark` 分支（`../rnhighpass-quiz-c`，第一版 commit e93ca32）上接著改，commit 訊息 `C-2 修正：…`
+
+審核結論：token、對比、白底圖框、列印與考場隔離、淺色零變化都通過；深色主按鈕「淺藍底＋深字」（`--color-on-accent: #0B111C`）同意，理由成立；`/dev/stats`、`/dev/mistakes` 保留。只有下面兩件要改：
+
+1. **換頁時狀態列顏色沒跟著換**：`syncThemeColorMeta()` 只在 `ScopeCookieSync` 掛載與設定頁切換時呼叫。側欄「歷年考題模擬」是 `<Link>`（client 換頁），深色使用者點進 `/mock-exam` 時頁面是淺色、`<meta name="theme-color">` 還是 `#101217`；反過來從 `/mock-exam` 直接開再點回主站，狀態列停在淺色。改法：寫一個小 client 元件（例 `ThemeColorSync`）放在 **root** `src/app/layout.tsx`（三個 route group 都會經過），用 `usePathname()`，pathname 變了就 `syncThemeColorMeta(readPreferences().theme)`；跟隨系統時另外監聽 `matchMedia("(prefers-color-scheme: dark)")` 的 change 也同步一次。不新增任何請求
+2. **兩組深色值防走鐘**：`globals.css` 的 `[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)` 兩組是手抄同一份值，之後改一邊忘另一邊就會「手動深色」和「跟隨系統」顏色不同。在 `scripts/check-ui.mjs` 加一條：抽出兩組裡每個選擇器（去掉前綴 `[data-theme="dark"]`／`:root:not([data-theme="light"])` 後）的宣告，比對完全一致，不一致就列出差異並 exit 1
+3. 驗收：深色模式下 `/` → 點側欄「歷年考題模擬」→ 讀 `meta[name="theme-color"]` 是 `#F7F8FB`；按返回 → 變回 `#101217`；直接開 `/mock-exam` 再點回主站同理（`/mock-exam` 要登入的話，用 `/print/questions?source=chapter&chapter=412` 的 client 換頁或在 console 用 `next/router` 等價方式驗證，寫清楚怎麼驗的）。故意改 globals.css 一組裡的一個值，`check-ui.mjs` 要報錯，改回後通過。`pnpm lint`、`npx tsc --noEmit`、`node scripts/check-ui.mjs`；寫 `report-C-2-fix.md`，停下來等審核
+
+上線後使用者自己確認（不擋合併，加進 test-walkthrough）：真實登入的 `/stats`、`/mistakes` 深色；`/mock-exam/select` 維持淺色；iPhone／iPad Safari 深色狀態列與頂欄銜接
+
 ### H-1　分頁標題補完　hydrogen low
 
 `/k/[slug]` 知識卡、科目頁的 `<title>` 寫出具體名稱（例「心衰竭｜多保命護理測驗」「內外科護理學｜多保命護理測驗」），照其他頁現有的 `generateMetadata` 寫法。驗收：瀏覽器分頁標題截圖
@@ -221,7 +233,7 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 |---|---|
 | A-1、B-1、C-1 | ✅ 部署 c77bbdf5 |
 | B-2、H-1、H-1b、H-2、H-3（含修正） | ✅ 合併 main，12-06 部署（版本見 launch-plan 第一節） |
-| C-2 深色模式 | 🟡 prompt 已給使用者（下一個對話接著審） |
+| C-2 深色模式 | 🟡 12-06 審過第一版（e93ca32，分支 c-2-dark），待「C-2 修正」兩件做完再合併部署 |
 | A-2、B-3、H-4、H-5、A-3、A-4 | ⬜ 依第一節單線順序 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
