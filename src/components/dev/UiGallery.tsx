@@ -350,6 +350,8 @@ function ColorsSection() {
             <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-bg" min={4.5} />
             <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-strong" min={4.5} />
             <ContrastRow fg="text-warning-ink" bg="bg-warning-bg" min={4.5} />
+            <ContrastRow fg="text-warning-ink" bg="bg-sidebar" min={4.5} />
+            <ContrastRow fg="text-incorrect-ink" bg="bg-sidebar" min={4.5} />
             <ContrastRow fg="text-ink" bg="bg-fill" min={4.5} />
           </ul>
         </Card>

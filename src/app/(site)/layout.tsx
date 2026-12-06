@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { isMockOnly } from "@/lib/site-mode";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
-import { DevBanner } from "@/components/admin/DevBanner";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AnswerOutboxSync } from "@/components/shell/AnswerOutboxSync";
 import { AppSidebar } from "@/components/shell/AppSidebar";
@@ -38,7 +37,6 @@ export default function SiteLayout({
           <ToastProvider>
             {/* 外框不讀 cookie：登入狀態與 dev mode 由 ViewerProvider 在瀏覽器端讀 /api/me，
                 知識頁才能預先產生成靜態頁(docs/deploy-size-plan.md) */}
-            <DevBanner />
             <div className="flex flex-1">
               <AppSidebar account={<UserStatus />} />
               <div className="flex min-w-0 flex-1 flex-col">
