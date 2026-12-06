@@ -27,7 +27,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
-import { Button, Card, Checkbox, IconButton, SectionTitle, Stat, Switch, buttonClass } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, EmptyState, IconButton, LinkButton, SectionTitle, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
@@ -96,7 +96,32 @@ function formatClock(ms: number) {
  * - 交卷後對答：像模擬考，交卷前可以自由改答，紀錄最後的答案。
  * 離開時詢問要不要記錄(預設要)；從側邊欄等攔不到的連結離開時，卸載時照預設記錄。
  */
-export function ChapterQuizRunner({
+export function ChapterQuizRunner(props: ChapterQuizRunnerProps) {
+  if (props.questions.length === 0) {
+    const reviewHref = props.reviewHref ?? "/mistakes";
+    const reviewLabel = props.reviewLabel ?? "回我的題本複習";
+    return (
+      <Card padding="none">
+        <EmptyState
+          title="目前沒有題目"
+          action={
+            <LinkButton href={reviewHref} variant="primary" size="lg">
+              {reviewLabel}
+            </LinkButton>
+          }
+        >
+          這個範圍目前沒有可作答的題目。
+        </EmptyState>
+      </Card>
+    );
+  }
+  // 同一路由只換 searchParams（例如 ?topic=、?unanswered=1、/dev/quiz?chapter=）時
+  // Next.js App Router 不會卸載元件；以題目集合為 key 強制重置所有作答狀態並觸發舊輪卸載寫入。
+  const questionsKey = props.questions.map((q) => q.id).join(",");
+  return <ChapterQuizRunnerInner key={questionsKey} {...props} />;
+}
+
+function ChapterQuizRunnerInner({
   scopeLabel,
   questions,
   isLoggedIn,
@@ -265,6 +290,7 @@ export function ChapterQuizRunner({
   }, [question]);
 
   const submit = () => {
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
     flush();
     setFinishedAt(Date.now());
     setFinished(true);
@@ -278,6 +304,7 @@ export function ChapterQuizRunner({
   };
 
   const retry = () => {
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
     recordedRef.current = new Set();
     setAnswers({});
     setIndex(0);

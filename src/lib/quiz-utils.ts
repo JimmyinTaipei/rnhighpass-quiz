@@ -1,19 +1,40 @@
 import type { Question } from "./types";
 import type { QuestionState } from "./answer-state";
 
+const BONUS_ANSWER_RE = /送分|一律給分/;
+const CORRECTION_ANSWER_RE = /^([A-D])\s*[(（]原/i;
+const OPTION_LIST_ANSWER_RE = /^[A-D](?:\s+or\s+[A-D])*$/i;
+
+export function isBonusAnswer(answer: string): boolean {
+  return typeof answer === "string" && BONUS_ANSWER_RE.test(answer);
+}
+
 // 少數題目的 answer 欄位不是單一字母，例如 "B or D"（爭議題）、
-// "A(原為C)"（更正題，A 才是現在的正解）、"送分"（送分題，沒有正解）。
+// "A(原為C)"（更正題，A 才是現在的正解）、"送分"／"一律給分"（送分題，沒有單一正解）。
 export function parseAcceptedAnswers(answer: string): string[] {
-  const correctionMatch = answer.match(/^([A-D])\(原/);
-  if (correctionMatch) return [correctionMatch[1]];
-  const letters = answer.match(/[A-D]/g);
-  return letters ? [...new Set(letters)] : [];
+  if (typeof answer !== "string") return [];
+  const trimmed = answer.trim();
+  if (!trimmed || isBonusAnswer(trimmed)) return [];
+  const correctionMatch = trimmed.match(CORRECTION_ANSWER_RE);
+  if (correctionMatch) return [correctionMatch[1].toUpperCase()];
+  if (OPTION_LIST_ANSWER_RE.test(trimmed)) {
+    const letters = trimmed.split(/\s+or\s+/i).map((s) => s.toUpperCase());
+    return [...new Set(letters)];
+  }
+  return [];
 }
 
 export function isAnswerCorrect(answer: string, selected: string): boolean {
+  if (isBonusAnswer(answer)) return true; // 送分／一律給分：選什麼都算對
   const accepted = parseAcceptedAnswers(answer);
-  if (accepted.length === 0) return true; // 送分：選什麼都算對
-  return accepted.includes(selected);
+  if (accepted.length === 0) {
+    if (process.env.NODE_ENV === "development") {
+      console.warn(`[quiz-utils] 無法解析題目答案：${JSON.stringify(answer)}`);
+    }
+    return false;
+  }
+  const normalized = typeof selected === "string" ? selected.trim().toUpperCase() : "";
+  return accepted.includes(normalized);
 }
 
 export interface ChapterStat {

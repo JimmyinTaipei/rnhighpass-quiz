@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -95,10 +95,23 @@ function restore(paperSlug: string, groupId: string, questions: MockQuestion[]):
  */
 export function MockExamSession(props: MockExamSessionProps) {
   const isClient = useIsClient();
+  if (props.questions.length === 0) {
+    return (
+      <div className="mx-auto max-w-xl rounded-card border border-card-border bg-card px-6 py-12 text-center">
+        <p className="mb-4 text-base font-medium text-strong">這份考卷目前沒有題目。</p>
+        <Link
+          href="/mock-exam/select"
+          className="inline-block rounded-btn bg-deep px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90"
+        >
+          選擇其他考卷
+        </Link>
+      </div>
+    );
+  }
   if (!isClient) {
     return <PageLoader />;
   }
-  return <ExamRunner {...props} />;
+  return <ExamRunner key={`${props.paperSlug}:${props.groupId}`} {...props} />;
 }
 
 function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplified = false }: MockExamSessionProps) {
@@ -129,22 +142,29 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
     setPhase(simplified ? "result" : "ended");
   }, [update, simplified]);
 
-  // 歷年考題模擬：交卷後把作答記到帳號。用 localStorage 記住「這一場已寫入」，
-  // 重新整理回到成績頁時不會重複寫。
+  // 歷年考題模擬：交卷後把作答記到帳號。記憶體 ref 防止同頁重複送出（包含無痕／封鎖
+  // localStorage、計時歸零與手動交卷同時觸發、Strict Mode），localStorage 防止重新整理後重送。
+  const recordedSessionsRef = useRef<Set<string>>(new Set());
   const finishedAt = session?.finishedAt;
   useEffect(() => {
     if (!simplified || !session || !finishedAt) return;
     const flag = `mock-exam:recorded:${paperSlug}:${groupId}:${session.startedAt}`;
+    if (recordedSessionsRef.current.has(flag)) return;
     try {
-      if (localStorage.getItem(flag)) return;
+      if (localStorage.getItem(flag)) {
+        recordedSessionsRef.current.add(flag);
+        return;
+      }
       localStorage.setItem(flag, "1");
     } catch {
-      // 存不了旗標仍然寫入；最壞情況是重新整理後多記一次
+      // 存不了 localStorage 時仍靠 recordedSessionsRef 避免同生命週期重複送出
     }
+    recordedSessionsRef.current.add(flag);
     const rows = questions.flatMap((q) => {
       const selected = session.answers[q.id];
       return selected ? [{ questionId: q.id, selectedOption: selected, isCorrect: isAnswerCorrect(q.answer, selected) }] : [];
     });
+    if (rows.length === 0) return;
     void submitAnswers(rows, "mock").then((result) => {
       if (result.ok) markAnswersDirty();
     });

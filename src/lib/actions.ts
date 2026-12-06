@@ -24,6 +24,12 @@ import {
 } from "./question-fields";
 import { staticSource } from "./content/static-source";
 import {
+  createCachedAnswerLookup,
+  isValidQuizMode,
+  prepareGradedRows,
+  type AnswerRowInput,
+} from "./answer-grading";
+import {
   applyQuestionEdit,
   applyTableEdit,
   CONTENT_EDITS_TABLE_MISSING_REASON,
@@ -32,8 +38,16 @@ import {
   type ContentEditKind,
 } from "./content/content-edits";
 
+/** 同一個 Worker 執行個體內快取考卷答案表，重算對錯不新增任何 Supabase 查詢。 */
+const lookupStaticAnswers = createCachedAnswerLookup(async (paperKey) => {
+  const rows = await staticSource.getExamPaperQuestions(paperKey);
+  return rows ? rows.map((r) => ({ id: r.question.id, answer: r.question.answer })) : null;
+});
+
 /**
- * 單題作答(題卡模式)。quizMode 保留在介面上方便日後統計，D1 起不再存。
+ * 單題作答(題卡模式)。
+ * isCorrect 與 quizMode 保留在介面上維持呼叫端相容：伺服器一律依靜態題庫重算對錯，
+ * quizMode 只做白名單驗證、D1 起不再存。
  */
 export async function submitAnswer(
   questionId: string,
@@ -44,34 +58,38 @@ export async function submitAnswer(
   return submitAnswers([{ questionId, selectedOption, isCorrect }], quizMode);
 }
 
-export interface AnswerRow {
-  questionId: string;
-  selectedOption: string;
-  isCorrect: boolean;
-}
+export type AnswerRow = AnswerRowInput;
 
 /**
  * 一次寫入多筆作答(做題頁交卷或中途離開時)。
  * 做題頁的作答先留在畫面上，讓使用者能取消、改答，交卷或離開時才記錄；
  * 錯題本是從作答狀態算出來的，所以寫進來的錯題會自動進題本。
  *
+ * 伺服器不信任前端傳來的 isCorrect，改用靜態題庫答案＋isAnswerCorrect() 重算；
+ * 題號格式不符、選項非 A–D 或查無題目的列會丟棄，不讓整批失敗。
+ *
  * 寫入走資料庫函式 record_answers(migration 0016)：身分與日期由資料庫決定，
  * 每題只保留最新狀態，同一卷在資料庫內合併，兩個分頁同時交卷不會互相覆蓋。
  */
 export async function submitAnswers(
   rows: AnswerRow[],
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   quizMode: string,
 ): Promise<{ ok: boolean; reason?: string }> {
+  if (!isValidQuizMode(quizMode)) return { ok: false, reason: "invalid_quiz_mode" };
+  if (!Array.isArray(rows)) return { ok: false, reason: "invalid_rows" };
   if (rows.length === 0) return { ok: true };
+
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
 
+  const graded = await prepareGradedRows(rows, lookupStaticAnswers);
+  if (graded.length === 0) return { ok: true };
+
   // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內
-  for (let i = 0; i < rows.length; i += 500) {
+  for (let i = 0; i < graded.length; i += 500) {
     const { error } = await supabase.rpc("record_answers", {
-      rows: rows.slice(i, i + 500).map((r) => ({ q: r.questionId, o: r.selectedOption, c: r.isCorrect })),
+      rows: graded.slice(i, i + 500),
     });
     if (error) return { ok: false, reason: error.message };
   }

@@ -20,8 +20,18 @@ export async function proxy(request: NextRequest) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-  // Supabase 專案尚未設定(.env.local 空白)時直接放行,避免整站在開發階段掛掉
+  // Supabase 專案尚未設定(.env.local 空白)時：開發模式放行避免卡住本機開發，
+  // 正式環境直接記錄錯誤並回 500，不靜默放行受保護頁面
   if (!supabaseUrl || !supabaseAnonKey) {
+    if (process.env.NODE_ENV === 'production') {
+      console.error(
+        '[proxy] Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY in production',
+      )
+      return new NextResponse('Service configuration error', {
+        status: 500,
+        headers: { 'content-type': 'text/plain; charset=utf-8' },
+      })
+    }
     return NextResponse.next({ request })
   }
 
