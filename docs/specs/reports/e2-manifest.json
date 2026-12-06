@@ -1,0 +1,1156 @@
+{
+  "shots": [
+    {
+      "name": "e2-home-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-home-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-home-light-390.png",
+      "url": "https://quiz.rnhighpass.com/",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-home-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-search-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/search?q=%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-search-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/search?q=%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-search-light-390.png",
+      "url": "https://quiz.rnhighpass.com/search?q=%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-search-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/search?q=%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-light-390.png",
+      "url": "https://quiz.rnhighpass.com/learn",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/learn",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-heart-failure-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn/heart-failure",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-heart-failure-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn/heart-failure",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-heart-failure-light-390.png",
+      "url": "https://quiz.rnhighpass.com/learn/heart-failure",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-heart-failure-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/learn/heart-failure",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-anemias-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn/anemias",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-anemias-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn/anemias",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-anemias-light-390.png",
+      "url": "https://quiz.rnhighpass.com/learn/anemias",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-anemias-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/learn/anemias",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-fractures-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn/fractures",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-fractures-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/learn/fractures",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-fractures-light-390.png",
+      "url": "https://quiz.rnhighpass.com/learn/fractures",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-learn-fractures-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/learn/fractures",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-subjects-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/subjects",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-subjects-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/subjects",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-subjects-light-390.png",
+      "url": "https://quiz.rnhighpass.com/subjects",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-subjects-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/subjects",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-subject-07-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/subjects/07_%E5%85%A7%E5%A4%96",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-subject-07-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/subjects/07_%E5%85%A7%E5%A4%96",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-subject-07-light-390.png",
+      "url": "https://quiz.rnhighpass.com/subjects/07_%E5%85%A7%E5%A4%96",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-subject-07-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/subjects/07_%E5%85%A7%E5%A4%96",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-chapter-423-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/chapters/423",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-chapter-423-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/chapters/423",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-chapter-423-light-390.png",
+      "url": "https://quiz.rnhighpass.com/chapters/423",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-chapter-423-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/chapters/423",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-exams-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/exams",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-exams-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/exams",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-exams-light-390.png",
+      "url": "https://quiz.rnhighpass.com/exams",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-exams-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/exams",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-exam-115-3-bm-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/exams/115-3/BM",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-exam-115-3-bm-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/exams/115-3/BM",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-exam-115-3-bm-light-390.png",
+      "url": "https://quiz.rnhighpass.com/exams/115-3/BM",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-exam-115-3-bm-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/exams/115-3/BM",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-diseases-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/diseases",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-diseases-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/diseases",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-diseases-light-390.png",
+      "url": "https://quiz.rnhighpass.com/diseases",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-diseases-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/diseases",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-disease-dm-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/diseases/%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-disease-dm-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/diseases/%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-disease-dm-light-390.png",
+      "url": "https://quiz.rnhighpass.com/diseases/%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-disease-dm-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/diseases/%E7%B3%96%E5%B0%BF%E7%97%85",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-tables-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/tables",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-tables-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/tables",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-tables-light-390.png",
+      "url": "https://quiz.rnhighpass.com/tables",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-tables-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/tables",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-table-acid-base-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/tables/tbl_acid_base_disorders",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-table-acid-base-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/tables/tbl_acid_base_disorders",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-table-acid-base-light-390.png",
+      "url": "https://quiz.rnhighpass.com/tables/tbl_acid_base_disorders",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-table-acid-base-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/tables/tbl_acid_base_disorders",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-select-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/select",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-select-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/select",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-select-light-390.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/select",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-select-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/select",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-run-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/115-3/BM",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-run-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/115-3/BM",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-run-light-390.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/115-3/BM",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-mock-exam-run-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/mock-exam/115-3/BM",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-plan-guest-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/plan",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-plan-guest-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/plan",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-plan-guest-light-390.png",
+      "url": "https://quiz.rnhighpass.com/plan",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-plan-guest-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/plan",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-report-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/report",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-report-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/report",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-report-light-390.png",
+      "url": "https://quiz.rnhighpass.com/report",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-report-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/report",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-settings-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/settings",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-settings-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/settings",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-settings-light-390.png",
+      "url": "https://quiz.rnhighpass.com/settings",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-settings-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/settings",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-privacy-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/privacy",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-privacy-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/privacy",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-privacy-light-390.png",
+      "url": "https://quiz.rnhighpass.com/privacy",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-privacy-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/privacy",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-me-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/me",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-me-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/me",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-me-light-390.png",
+      "url": "https://quiz.rnhighpass.com/me",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-me-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/me",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-changelog-light-1440.png",
+      "url": "https://quiz.rnhighpass.com/changelog",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-changelog-dark-1440.png",
+      "url": "https://quiz.rnhighpass.com/changelog",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-changelog-light-390.png",
+      "url": "https://quiz.rnhighpass.com/changelog",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-changelog-dark-390.png",
+      "url": "https://quiz.rnhighpass.com/changelog",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-home-plan-light-1440.png",
+      "url": "http://localhost:3400/?demo-plan=mixed",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-home-plan-dark-1440.png",
+      "url": "http://localhost:3400/?demo-plan=mixed",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-home-plan-light-390.png",
+      "url": "http://localhost:3400/?demo-plan=mixed",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-home-plan-dark-390.png",
+      "url": "http://localhost:3400/?demo-plan=mixed",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-quiz-light-1440.png",
+      "url": "http://localhost:3400/dev/quiz?chapter=423",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-quiz-dark-1440.png",
+      "url": "http://localhost:3400/dev/quiz?chapter=423",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-quiz-light-390.png",
+      "url": "http://localhost:3400/dev/quiz?chapter=423",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-quiz-dark-390.png",
+      "url": "http://localhost:3400/dev/quiz?chapter=423",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-practice-light-1440.png",
+      "url": "http://localhost:3400/dev/practice",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-practice-dark-1440.png",
+      "url": "http://localhost:3400/dev/practice",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-practice-light-390.png",
+      "url": "http://localhost:3400/dev/practice",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-practice-dark-390.png",
+      "url": "http://localhost:3400/dev/practice",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-mistakes-light-1440.png",
+      "url": "http://localhost:3400/dev/mistakes",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-mistakes-dark-1440.png",
+      "url": "http://localhost:3400/dev/mistakes",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-mistakes-light-390.png",
+      "url": "http://localhost:3400/dev/mistakes",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-mistakes-dark-390.png",
+      "url": "http://localhost:3400/dev/mistakes",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-q-light-1440.png",
+      "url": "http://localhost:3400/dev/favorites",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-q-dark-1440.png",
+      "url": "http://localhost:3400/dev/favorites",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-q-light-390.png",
+      "url": "http://localhost:3400/dev/favorites",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-q-dark-390.png",
+      "url": "http://localhost:3400/dev/favorites",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-kb-light-1440.png",
+      "url": "http://localhost:3400/dev/favorites?tab=knowledge",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-kb-dark-1440.png",
+      "url": "http://localhost:3400/dev/favorites?tab=knowledge",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-kb-light-390.png",
+      "url": "http://localhost:3400/dev/favorites?tab=knowledge",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-kb-dark-390.png",
+      "url": "http://localhost:3400/dev/favorites?tab=knowledge",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-tbl-light-1440.png",
+      "url": "http://localhost:3400/dev/favorites?tab=tables",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-tbl-dark-1440.png",
+      "url": "http://localhost:3400/dev/favorites?tab=tables",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-tbl-light-390.png",
+      "url": "http://localhost:3400/dev/favorites?tab=tables",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-favorites-tbl-dark-390.png",
+      "url": "http://localhost:3400/dev/favorites?tab=tables",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-plan-light-1440.png",
+      "url": "http://localhost:3400/plan?demo-plan=mixed",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-plan-dark-1440.png",
+      "url": "http://localhost:3400/plan?demo-plan=mixed",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-plan-light-390.png",
+      "url": "http://localhost:3400/plan?demo-plan=mixed",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-plan-dark-390.png",
+      "url": "http://localhost:3400/plan?demo-plan=mixed",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-stats-light-1440.png",
+      "url": "http://localhost:3400/dev/stats",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-stats-dark-1440.png",
+      "url": "http://localhost:3400/dev/stats",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-stats-light-390.png",
+      "url": "http://localhost:3400/dev/stats",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    },
+    {
+      "name": "e2-dev-stats-dark-390.png",
+      "url": "http://localhost:3400/dev/stats",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "wait": 500
+    }
+  ]
+}
