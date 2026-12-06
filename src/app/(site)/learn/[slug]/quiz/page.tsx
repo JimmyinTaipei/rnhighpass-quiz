@@ -110,6 +110,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
             slug,
           )}
           isLoggedIn={!!user}
+          userId={user.id}
           devMode={devMode}
           reviewHref={backHref}
           reviewLabel="回到知識頁"

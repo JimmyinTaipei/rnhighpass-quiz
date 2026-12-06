@@ -16,6 +16,7 @@ export async function GET() {
   if (!user) {
     const body: Viewer = {
       loggedIn: false,
+      userId: null,
       displayName: null,
       admin: false,
       devMode: false,
@@ -34,6 +35,7 @@ export async function GET() {
   const meta = user.user_metadata as { full_name?: string; name?: string } | undefined;
   const body: Viewer = {
     loggedIn: true,
+    userId: user.id,
     displayName: meta?.full_name ?? meta?.name ?? "已登入",
     admin,
     devMode,

@@ -103,6 +103,7 @@ export default async function PaperUnansweredQuizPage(
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}
+        userId={user.id}
         devMode={devMode}
         reviewHref="/plan"
         reviewLabel="回目標頁"

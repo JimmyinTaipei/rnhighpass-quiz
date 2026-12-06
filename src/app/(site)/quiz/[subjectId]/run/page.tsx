@@ -111,6 +111,7 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
           questions={questions}
           knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
           isLoggedIn={!!user}
+          userId={user.id}
           devMode={devMode}
           reviewHref={`/quiz/${params.subjectId}`}
           reviewLabel="回到刷題設定"

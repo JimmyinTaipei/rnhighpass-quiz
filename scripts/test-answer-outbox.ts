@@ -1,6 +1,10 @@
 /**
- * S-2 驗證腳本：
- *   1. answer-outbox.ts：加入、同題覆蓋、2,000 筆上限、分批補送、成功清除、失敗保留、髒資料防護
+ * S-2（含審後修正）驗證腳本：
+ *   1. answer-outbox.ts：
+ *      - 分帳號 key（answers:outbox:v1:<userId>）、共用電腦換帳號隔離、清舊無 id key
+ *      - 加入、同題覆蓋、2,000 筆上限、分批補送、成功清除、失敗保留、髒資料防護
+ *      - tries 累計超過 5 次丟棄、超過 30 天丟棄；not_logged_in 與網路例外不算次數
+ *      - 同題較新送出成功時清除 outbox 舊答案，防止舊答案覆蓋新答案
  *   2. answer-grading.ts：knownPapers 過濾不存在考卷不讀檔、超過 1,000 筆 / 60 份考卷回錯、無跨請求共用 Promise
  *   3. quiz-utils.ts：isValidQuestionAnswer（管理員編輯答案驗證）與送分判斷統一
  *   4. mock-exam/session.ts：濾掉非本卷 answers/marks 鍵、zoom 夾在 70–200、storage key 含 userId/guest
@@ -84,13 +88,18 @@ async function main() {
   const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
 
   const {
-    ANSWER_OUTBOX_KEY,
     ANSWER_OUTBOX_MAX,
+    ANSWER_OUTBOX_MAX_AGE_MS,
+    ANSWER_OUTBOX_MAX_TRIES,
+    answerOutboxKey,
     chunkOutboxForSubmit,
+    clearLegacyOutbox,
     clearOutbox,
     enqueueOutbox,
     flushOutbox,
+    LEGACY_ANSWER_OUTBOX_KEY,
     readOutbox,
+    removeOutboxEntries,
   } = outbox;
   const {
     createCachedAnswerLookup,
@@ -101,33 +110,97 @@ async function main() {
   const { isValidQuestionAnswer } = quizUtils;
   const { sessionStorageKey, validateSession } = sessionMod;
 
-  console.log("=== 1. answer-outbox 暫存與補送 ===");
+  const NOW = 1_800_000_000_000;
+  const USER_A = "user-a";
+  const USER_B = "user-b";
 
-  await test("加入 outbox 並寫入 answers:outbox:v1，正規化選項大小寫", () => {
+  console.log("=== 1. answer-outbox 暫存、分帳號隔離、重試上限與舊答案清除 ===");
+
+  await test("加入 outbox 並寫入 answers:outbox:v1:<userId>，正規化選項大小寫", () => {
     const store = createMemoryStorage();
     const res = enqueueOutbox(
+      USER_A,
       [
-        { questionId: "114-3_FA_001", selectedOption: "a", at: 1000 },
-        { questionId: "114-3_FA_002", selectedOption: " B ", at: 1001 },
-        { questionId: "114-3_FA_003", selectedOption: "E", at: 1002 }, // 非 A–D 丟棄
+        { questionId: "114-3_FA_001", selectedOption: "a", at: NOW - 2000 },
+        { questionId: "114-3_FA_002", selectedOption: " B ", at: NOW - 1000 },
+        { questionId: "114-3_FA_003", selectedOption: "E", at: NOW }, // 非 A–D 丟棄
       ],
       store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
     );
     assert.equal(res.length, 2);
-    assert.deepEqual(readOutbox(store), [
-      { questionId: "114-3_FA_001", selectedOption: "A", at: 1000 },
-      { questionId: "114-3_FA_002", selectedOption: "B", at: 1001 },
+    assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000, tries: 0 },
+      { questionId: "114-3_FA_002", selectedOption: "B", at: NOW - 1000, tries: 0 },
     ]);
-    assert.ok(store.getItem(ANSWER_OUTBOX_KEY));
+    assert.ok(store.getItem(answerOutboxKey(USER_A)));
+    assert.equal(store.getItem(LEGACY_ANSWER_OUTBOX_KEY), null);
   });
 
-  await test("同題只留最新一筆（新 at 覆蓋舊值，舊 at 不覆蓋新值）", () => {
+  await test("共用電腦換帳號隔離：B 帳號不補送 A 的暫存，且舊無 id key 直接清掉", async () => {
     const store = createMemoryStorage();
-    enqueueOutbox([{ questionId: "114-3_FA_001", selectedOption: "A", at: 2000 }], store);
-    enqueueOutbox([{ questionId: "114-3_FA_001", selectedOption: "C", at: 3000 }], store);
-    enqueueOutbox([{ questionId: "114-3_FA_001", selectedOption: "D", at: 1000 }], store);
-    assert.deepEqual(readOutbox(store), [
-      { questionId: "114-3_FA_001", selectedOption: "C", at: 3000 },
+    // 模擬舊版無 id key 殘留 + A 帳號有暫存
+    store.setItem(
+      LEGACY_ANSWER_OUTBOX_KEY,
+      JSON.stringify([{ questionId: "114-3_FA_099", selectedOption: "D", at: NOW }]),
+    );
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    // 清舊 key 不影響分帳號 key
+    clearLegacyOutbox(store);
+    assert.equal(store.getItem(LEGACY_ANSWER_OUTBOX_KEY), null);
+    assert.equal(readOutbox(USER_A, store, NOW).length, 1);
+
+    // B 帳號登入同一台：讀不到 A 的暫存，補送 0 筆，A 的暫存完整保留
+    assert.deepEqual(readOutbox(USER_B, store, NOW), []);
+    let bCalls = 0;
+    const bFlush = await flushOutbox(
+      USER_B,
+      async () => {
+        bCalls += 1;
+        return { ok: true };
+      },
+      { storage: store, now: NOW },
+    );
+    assert.deepEqual(bFlush, { ok: true, flushed: 0, remaining: 0 });
+    assert.equal(bCalls, 0);
+    assert.equal(readOutbox(USER_A, store, NOW).length, 1);
+
+    // 未登入（userId 為 null / 空字串）不讀寫、不產生無 id key
+    enqueueOutbox(null, [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
+    enqueueOutbox("", [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
+    assert.equal(store.getItem(LEGACY_ANSWER_OUTBOX_KEY), null);
+    assert.equal(store.data.size, 1);
+
+    // A 帳號回來補送：只送自己的並清空
+    const aSent: string[] = [];
+    const aFlush = await flushOutbox(
+      USER_A,
+      async (rows) => {
+        aSent.push(...rows.map((r) => r.questionId));
+        return { ok: true };
+      },
+      { storage: store, now: NOW },
+    );
+    assert.deepEqual(aFlush, { ok: true, flushed: 1, remaining: 0 });
+    assert.deepEqual(aSent, ["114-3_FA_001"]);
+    assert.equal(store.getItem(answerOutboxKey(USER_A)), null);
+  });
+
+  await test("同題只留最新一筆（新 at 覆蓋舊值並重置 tries，舊 at 不覆蓋新值）", () => {
+    const store = createMemoryStorage();
+    enqueueOutbox(USER_A, [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000 }], store, ANSWER_OUTBOX_MAX, NOW);
+    enqueueOutbox(USER_A, [{ questionId: "114-3_FA_001", selectedOption: "C", at: NOW - 1000 }], store, ANSWER_OUTBOX_MAX, NOW);
+    enqueueOutbox(USER_A, [{ questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 3000 }], store, ANSWER_OUTBOX_MAX, NOW);
+    assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_001", selectedOption: "C", at: NOW - 1000, tries: 0 },
     ]);
   });
 
@@ -137,110 +210,203 @@ async function main() {
     const rows = Array.from({ length: 2050 }, (_, i) => ({
       questionId: `114-3_FA_${String((i % 80) + 1).padStart(3, "0")}_${i}`,
       selectedOption: (["A", "B", "C", "D"] as const)[i % 4],
-      at: 10_000 + i,
+      at: NOW - 5000 + i,
     }));
-    const saved = enqueueOutbox(rows, store);
+    const saved = enqueueOutbox(USER_A, rows, store, ANSWER_OUTBOX_MAX, NOW);
     assert.equal(saved.length, 2000);
-    assert.equal(saved[0].at, 10_050);
-    assert.equal(saved[saved.length - 1].at, 12_049);
-    assert.equal(readOutbox(store).length, 2000);
+    assert.equal(saved[0].at, NOW - 5000 + 50);
+    assert.equal(saved[saved.length - 1].at, NOW - 5000 + 2049);
+    assert.equal(readOutbox(USER_A, store, NOW).length, 2000);
   });
 
-  await test("flushOutbox：失敗或例外時保留 outbox，恢復成功後清除並移除 key", async () => {
+  await test("永久失敗重試上限：tries > 5 或超過 30 天丟棄；not_logged_in 與網路例外不算次數", async () => {
+    assert.equal(ANSWER_OUTBOX_MAX_TRIES, 5);
+    assert.equal(ANSWER_OUTBOX_MAX_AGE_MS, 30 * 24 * 60 * 60 * 1000);
+
     const store = createMemoryStorage();
     enqueueOutbox(
-      [
-        { questionId: "114-3_FA_001", selectedOption: "A", at: 100 },
-        { questionId: "114-3_FA_002", selectedOption: "B", at: 101 },
-      ],
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
       store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
     );
 
-    // 1. 離線（fetch 拋例外）
-    const failThrow = await flushOutbox(
+    // 1. 網路例外重試 8 次：不算次數（tries 維持 0、保留在 outbox）
+    for (let i = 0; i < 8; i++) {
+      const r = await flushOutbox(
+        USER_A,
+        async () => {
+          throw new TypeError("Failed to fetch");
+        },
+        { storage: store, now: NOW },
+      );
+      assert.equal(r.ok, false);
+      assert.equal(r.remaining, 1);
+    }
+    assert.equal(readOutbox(USER_A, store, NOW)[0].tries, 0);
+
+    // 2. not_logged_in 重試 8 次：不算次數（tries 維持 0、保留在 outbox）
+    for (let i = 0; i < 8; i++) {
+      const r = await flushOutbox(
+        USER_A,
+        async () => ({ ok: false, reason: "not_logged_in" }),
+        { storage: store, now: NOW },
+      );
+      assert.equal(r.ok, false);
+      assert.equal(r.remaining, 1);
+    }
+    assert.equal(readOutbox(USER_A, store, NOW)[0].tries, 0);
+
+    // 3. 永久性伺服器拒絕（too_many_rows / too_many_papers / invalid_quiz_mode / bad_row）：
+    //    前 5 次失敗 tries 累計 1..5 保留，第 6 次（tries=6 > 5）丟棄
+    const reasons = ["too_many_rows", "too_many_papers", "invalid_quiz_mode", "bad_row", "bad_row"];
+    for (let i = 0; i < reasons.length; i++) {
+      const r = await flushOutbox(
+        USER_A,
+        async () => ({ ok: false, reason: reasons[i] }),
+        { storage: store, now: NOW },
+      );
+      assert.equal(r.ok, false);
+      assert.equal(r.remaining, 1);
+      assert.equal(readOutbox(USER_A, store, NOW)[0].tries, i + 1);
+    }
+
+    const sixth = await flushOutbox(
+      USER_A,
+      async () => ({ ok: false, reason: "bad_row" }),
+      { storage: store, now: NOW },
+    );
+    assert.equal(sixth.ok, false);
+    assert.equal(sixth.remaining, 0);
+    assert.deepEqual(readOutbox(USER_A, store, NOW), []);
+    assert.equal(store.getItem(answerOutboxKey(USER_A)), null);
+
+    // 4. 超過 30 天自動丟棄（不發送任何請求且清掉 key）；29 天內保留
+    store.setItem(
+      answerOutboxKey(USER_A),
+      JSON.stringify([
+        { questionId: "114-3_FA_010", selectedOption: "A", at: NOW - ANSWER_OUTBOX_MAX_AGE_MS - 1, tries: 0 },
+        { questionId: "114-3_FA_011", selectedOption: "B", at: NOW - 29 * 24 * 60 * 60 * 1000, tries: 0 },
+      ]),
+    );
+    assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_011", selectedOption: "B", at: NOW - 29 * 24 * 60 * 60 * 1000, tries: 0 },
+    ]);
+
+    // 全部過期時 flushOutbox 不發任何請求並清掉 key
+    store.setItem(
+      answerOutboxKey(USER_A),
+      JSON.stringify([
+        { questionId: "114-3_FA_010", selectedOption: "A", at: NOW - ANSWER_OUTBOX_MAX_AGE_MS - 1000, tries: 0 },
+      ]),
+    );
+    let expiredCalls = 0;
+    const expRes = await flushOutbox(
+      USER_A,
       async () => {
-        throw new TypeError("Failed to fetch");
-      },
-      { storage: store },
-    );
-    assert.equal(failThrow.ok, false);
-    assert.equal(failThrow.flushed, 0);
-    assert.equal(failThrow.remaining, 2);
-    assert.equal(readOutbox(store).length, 2);
-
-    // 2. 伺服器回 ok: false（例如未登入或暫時錯誤）
-    const failResp = await flushOutbox(
-      async () => ({ ok: false, reason: "not_logged_in" }),
-      { storage: store },
-    );
-    assert.equal(failResp.ok, false);
-    assert.equal(failResp.remaining, 2);
-    assert.equal(readOutbox(store).length, 2);
-
-    // 3. 恢復連線成功送出 → 清空並移除 storage key
-    const sentBatches: { questionId: string; selectedOption: string }[][] = [];
-    let callbackCount = 0;
-    const okRes = await flushOutbox(
-      async (rows) => {
-        sentBatches.push(rows);
+        expiredCalls += 1;
         return { ok: true };
       },
-      { storage: store, onBatchSuccess: () => { callbackCount += 1; } },
+      { storage: store, now: NOW },
     );
-    assert.equal(okRes.ok, true);
-    assert.equal(okRes.flushed, 2);
-    assert.equal(okRes.remaining, 0);
-    assert.equal(callbackCount, 1);
-    assert.equal(sentBatches.length, 1);
-    assert.equal(store.getItem(ANSWER_OUTBOX_KEY), null);
+    assert.deepEqual(expRes, { ok: true, flushed: 0, remaining: 0 });
+    assert.equal(expiredCalls, 0);
+    assert.equal(store.getItem(answerOutboxKey(USER_A)), null);
+  });
+
+  await test("舊答案不蓋掉新答案：同題較新送出成功時清除 outbox 舊答案，不誤刪更新的暫存", async () => {
+    const store = createMemoryStorage();
+    // t1: Q1 選 A 失敗進 outbox；Q2 選 C 失敗進 outbox
+    enqueueOutbox(
+      USER_A,
+      [
+        { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 5000 },
+        { questionId: "114-3_FA_002", selectedOption: "C", at: NOW - 4000 },
+      ],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    // t2: Q1 改選 B 直接送出成功 → 呼叫 removeOutboxEntries 清除 outbox 裡較舊的 Q1（A），保留 Q2（C）
+    removeOutboxEntries(USER_A, [{ questionId: "114-3_FA_001", at: NOW - 2000 }], store, NOW);
+    assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_002", selectedOption: "C", at: NOW - 4000, tries: 0 },
+    ]);
+
+    // 之後補送只送 Q2，不會把 Q1 的舊答案 A 蓋回去
+    const flushedIds: string[] = [];
+    const flushRes = await flushOutbox(
+      USER_A,
+      async (rows) => {
+        flushedIds.push(...rows.map((r) => `${r.questionId}:${r.selectedOption}`));
+        return { ok: true };
+      },
+      { storage: store, now: NOW },
+    );
+    assert.deepEqual(flushRes, { ok: true, flushed: 1, remaining: 0 });
+    assert.deepEqual(flushedIds, ["114-3_FA_002:C"]);
+
+    // 反向競態：outbox 有 t3 的較新答案 D，若較舊 t2 的送出完成呼叫 removeOutboxEntries，不應刪掉 t3
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 1000 }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    removeOutboxEntries(USER_A, [{ questionId: "114-3_FA_001", at: NOW - 2000 }], store, NOW);
+    assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 1000, tries: 0 },
+    ]);
   });
 
   await test("flushOutbox：送出期間同題新答不誤刪；橫跨 >50 份考卷自動切批", async () => {
     const store = createMemoryStorage();
-    const entries = Array.from({ length: 65 }, (_, i) => ({
-      questionId: `${String(100 + Math.floor(i / 5))}-${(i % 3) + 1}_FA_001`,
-      selectedOption: "A",
-      at: 500 + i,
-    }));
-    // 確保 65 筆落在不同考卷（用不同年份）
     const distinctPaperRows = Array.from({ length: 65 }, (_, i) => ({
       questionId: `${String(100 + i)}-1_FA_001`,
       selectedOption: "A",
-      at: 500 + i,
+      at: NOW - 1000 + i,
     }));
-    enqueueOutbox(distinctPaperRows, store);
-    const chunks = chunkOutboxForSubmit(readOutbox(store));
+    enqueueOutbox(USER_A, distinctPaperRows, store, ANSWER_OUTBOX_MAX, NOW);
+    const chunks = chunkOutboxForSubmit(readOutbox(USER_A, store, NOW));
     assert.equal(chunks.length, 2);
     assert.equal(chunks[0].length, 50);
     assert.equal(chunks[1].length, 15);
-    assert.ok(entries.length > 0);
 
-    // 送出中同一題更新為更新的 at，送完舊批後新答應保留在 outbox
     let firstBatch = true;
     const res = await flushOutbox(
+      USER_A,
       async () => {
         if (firstBatch) {
           firstBatch = false;
-          enqueueOutbox([{ questionId: "100-1_FA_001", selectedOption: "D", at: 9999 }], store);
+          enqueueOutbox(
+            USER_A,
+            [{ questionId: "100-1_FA_001", selectedOption: "D", at: NOW }],
+            store,
+            ANSWER_OUTBOX_MAX,
+            NOW,
+          );
         }
         return { ok: true };
       },
-      { storage: store },
+      { storage: store, now: NOW },
     );
     assert.equal(res.ok, true);
     assert.equal(res.flushed, 65);
-    assert.deepEqual(readOutbox(store), [
-      { questionId: "100-1_FA_001", selectedOption: "D", at: 9999 },
+    assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "100-1_FA_001", selectedOption: "D", at: NOW, tries: 0 },
     ]);
-    clearOutbox(store);
-    assert.equal(readOutbox(store).length, 0);
+    clearOutbox(USER_A, store);
+    assert.equal(readOutbox(USER_A, store, NOW).length, 0);
   });
 
   await test("outbox 讀到髒資料（非陣列、壞 JSON）回傳空陣列不報錯", () => {
     const store = createMemoryStorage();
     for (const bad of ["{bad json", "null", "123", '{"a":1}', '["oops", {"questionId": "", "selectedOption": "A", "at": 1}]']) {
-      store.setItem(ANSWER_OUTBOX_KEY, bad);
-      assert.deepEqual(readOutbox(store), []);
+      store.setItem(answerOutboxKey(USER_A), bad);
+      assert.deepEqual(readOutbox(USER_A, store, NOW), []);
     }
   });
 
@@ -264,7 +430,6 @@ async function main() {
       return null;
     });
 
-    // 全是假考卷 → 0 次讀檔
     const fakeOnly = await prepareGradedRows(
       [
         { questionId: "999-9_ZZ_001", selectedOption: "A" },
@@ -276,7 +441,6 @@ async function main() {
     assert.deepEqual(fakeOnly, { ok: true, rows: [] });
     assert.deepEqual(readKeys, [], "不存在的考卷不應觸發任何讀檔");
 
-    // 混雜真假考卷 → 只讀真考卷一次
     const mixed = await prepareGradedRows(
       [
         { questionId: "999-9_ZZ_001", selectedOption: "A" },
@@ -337,7 +501,6 @@ async function main() {
       return [{ id: `${paperKey}_001`, answer: "C" }];
     });
 
-    // 模擬兩個併發請求同時查同一份尚未進快取的考卷：不應共用同一個 I/O Promise
     const reqA = lookup(["114-3_FA_001", "114-3_FA_001"]);
     const reqB = lookup(["114-3_FA_001"]);
     assert.equal(calls, 2, "兩個獨立呼叫各讀各的，不跨請求共用讀取中 Promise");
@@ -346,7 +509,6 @@ async function main() {
     assert.equal(resA.get("114-3_FA_001"), "C");
     assert.equal(resB.get("114-3_FA_001"), "C");
 
-    // 落袋成純資料 Map 後，第三次呼叫直接命中快取（不再讀檔）
     const resC = await lookup(["114-3_FA_001"]);
     assert.equal(resC.get("114-3_FA_001"), "C");
     assert.equal(calls, 2);

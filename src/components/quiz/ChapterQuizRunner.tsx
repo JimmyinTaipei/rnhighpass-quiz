@@ -22,9 +22,11 @@ import {
   ANSWER_SAVE_STATUS_COPY,
   enqueueOutbox,
   readOutbox,
+  removeOutboxEntries,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
 import { useIsClient } from "@/lib/use-is-client";
 import {
@@ -67,6 +69,8 @@ interface ChapterQuizRunnerProps {
   scopeLabel: string;
   questions: Question[];
   isLoggedIn: boolean;
+  /** 登入使用者 id（用於分帳號的 outbox 暫存鍵；未傳時退回 useViewer().userId） */
+  userId?: string | null;
   /** 由 server 端 getDevMode() 決定，只影響是否顯示編輯工具 */
   devMode?: boolean;
   /** 來源頁：結束頁的按鈕與「離開」都回這裡 */
@@ -132,6 +136,7 @@ function ChapterQuizRunnerInner({
   scopeLabel,
   questions,
   isLoggedIn,
+  userId: userIdProp,
   devMode = false,
   reviewHref = "/mistakes",
   reviewLabel = "回我的題本複習",
@@ -139,6 +144,8 @@ function ChapterQuizRunnerInner({
   knowledgeByQuestion,
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
+  const viewer = useViewer();
+  const effectiveUserId = userIdProp ?? viewer.userId;
   const prefs = usePreferences();
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
   const [index, setIndex] = useState(0);
@@ -186,9 +193,25 @@ function ChapterQuizRunnerInner({
     };
   }, []);
   // 事件處理與卸載時要讀「最新」的狀態，所以每次 render 後同步到 ref
-  const latest = useRef({ answers, recordedChoice, isLoggedIn, mode, finished, recordOnLeave });
+  const latest = useRef({
+    answers,
+    recordedChoice,
+    isLoggedIn,
+    userId: effectiveUserId,
+    mode,
+    finished,
+    recordOnLeave,
+  });
   useLayoutEffect(() => {
-    latest.current = { answers, recordedChoice, isLoggedIn, mode, finished, recordOnLeave };
+    latest.current = {
+      answers,
+      recordedChoice,
+      isLoggedIn,
+      userId: effectiveUserId,
+      mode,
+      finished,
+      recordOnLeave,
+    };
   });
 
   const pendingRows = useCallback((): AnswerRow[] => {
@@ -204,6 +227,8 @@ function ChapterQuizRunnerInner({
     const rows = pendingRows();
     if (!latest.current.isLoggedIn || rows.length === 0) return;
     const currentRound = roundRef.current;
+    const uid = latest.current.userId;
+    const submittedAt = Date.now();
     rows.forEach((r) => recordedRef.current.add(r.questionId));
     if (mountedRef.current) setSaveStatus("saving");
     void (async () => {
@@ -215,12 +240,20 @@ function ChapterQuizRunnerInner({
         ok = false;
       }
       if (ok) {
+        // 同一題成功送出較新的作答後，清除 outbox 裡較舊的同題暫存，避免日後補送蓋回舊答案
+        removeOutboxEntries(
+          uid,
+          rows.map((r) => ({ questionId: r.questionId, at: submittedAt })),
+        );
         markAnswersDirty();
         if (mountedRef.current && roundRef.current === currentRound) {
           setSaveStatus("saved");
         }
       } else {
-        enqueueOutbox(rows);
+        enqueueOutbox(
+          uid,
+          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
+        );
         if (roundRef.current === currentRound) {
           rows.forEach((r) => recordedRef.current.delete(r.questionId));
         }
@@ -235,7 +268,7 @@ function ChapterQuizRunnerInner({
   useEffect(() => {
     if (saveStatus !== "queued") return;
     const onFlushed = () => {
-      const remainingIds = new Set(readOutbox().map((e) => e.questionId));
+      const remainingIds = new Set(readOutbox(latest.current.userId).map((e) => e.questionId));
       const { answers: a, recordedChoice: pick } = latest.current;
       const stillPending = questions.some((q) => pick(a[q.id]) !== null && remainingIds.has(q.id));
       if (!stillPending) {

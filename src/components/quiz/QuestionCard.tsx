@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
-import { ANSWER_SAVE_STATUS_COPY, enqueueOutbox } from "@/lib/answer-outbox";
+import { ANSWER_SAVE_STATUS_COPY, enqueueOutbox, removeOutboxEntries } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   OPTION_KEYS,
@@ -159,7 +159,9 @@ export function QuestionCard({
     onAnswered?.(key, correct);
 
     if (isLoggedIn) {
+      const uid = viewer.userId;
       startTransition(async () => {
+        const submittedAt = Date.now();
         let ok = false;
         try {
           const result = await submitAnswer(question.id, key, correct, mode);
@@ -168,10 +170,11 @@ export function QuestionCard({
           ok = false;
         }
         if (ok) {
+          removeOutboxEntries(uid, [{ questionId: question.id, at: submittedAt }]);
           markAnswersDirty();
           setSaveNote(null);
         } else {
-          enqueueOutbox([{ questionId: question.id, selectedOption: key }]);
+          enqueueOutbox(uid, [{ questionId: question.id, selectedOption: key, at: submittedAt }]);
           setSaveNote(ANSWER_SAVE_STATUS_COPY.queued);
         }
       });

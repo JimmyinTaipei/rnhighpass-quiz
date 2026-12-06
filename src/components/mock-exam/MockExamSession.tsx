@@ -17,6 +17,7 @@ import {
   enqueueOutbox,
   flushOutbox,
   readOutbox,
+  removeOutboxEntries,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
@@ -159,6 +160,7 @@ function ExamRunner({
   subjectName,
   questions,
   simplified = false,
+  userId,
   storageScope,
 }: MockExamSessionProps & { storageScope?: string }) {
   const [initial] = useState(() => restore(paperSlug, groupId, questions, simplified, storageScope));
@@ -238,6 +240,7 @@ function ExamRunner({
       return;
     }
     recordedSessionsRef.current.add(flag);
+    const submittedAt = Date.now();
     void (async () => {
       let ok = false;
       try {
@@ -247,6 +250,10 @@ function ExamRunner({
         ok = false;
       }
       if (ok) {
+        removeOutboxEntries(
+          userId,
+          rows.map((r) => ({ questionId: r.questionId, at: submittedAt })),
+        );
         try {
           localStorage.setItem(flag, "1");
         } catch {
@@ -257,27 +264,30 @@ function ExamRunner({
           setSaveStatus("saved");
         }
       } else {
-        enqueueOutbox(rows);
+        enqueueOutbox(
+          userId,
+          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
+        );
         recordedSessionsRef.current.delete(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("queued");
         }
       }
     })();
-  }, [simplified, session, finishedAt, questions, paperSlug, groupId, storageScope]);
+  }, [simplified, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
 
   // 若使用者仍停在成績頁且恢復連線，自動補送 outbox 並更新狀態
   useEffect(() => {
-    if (!simplified || saveStatus !== "queued" || !session || !finishedAt) return;
+    if (!simplified || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
     const answeredIds = questions.filter((q) => Boolean(session.answers[q.id])).map((q) => q.id);
     const onOnline = () => {
-      if (readOutbox().length === 0) return;
-      void flushOutbox(submitAnswers, {
+      if (readOutbox(userId).length === 0) return;
+      void flushOutbox(userId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
       }).then((res) => {
         if (!res.ok) return;
-        const remainingIds = new Set(readOutbox().map((e) => e.questionId));
+        const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
         if (answeredIds.every((id) => !remainingIds.has(id))) {
           try {
             localStorage.setItem(flag, "1");
@@ -293,7 +303,7 @@ function ExamRunner({
     };
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
-  }, [simplified, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
+  }, [simplified, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
   const inProgress = phase === "exam" || phase === "overview";
 
