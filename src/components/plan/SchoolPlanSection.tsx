@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Calendar, GraduationCap, Pencil, Play, Trash2 } from "lucide-react";
+import { PlanWeakChaptersList } from "@/components/plan/PlanWeakChaptersList";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import {
@@ -22,7 +23,9 @@ import { deleteGuestSchoolPlan } from "@/lib/guest-plan";
 import { deleteSchoolPlan } from "@/lib/plan-actions";
 import {
   MAX_ACTIVE_SCHOOL_PLANS,
+  PLAN_WEAK_CHAPTER_MIN_ANSWERED,
   computeSchoolPlanAnalytics,
+  computeSchoolWeakChapters,
   fromCompactAnswerEntries,
   isSchoolScopeFollowGlobal,
   schoolChapterQuizHref,
@@ -170,6 +173,7 @@ export function SchoolPlanSection({
               key={plan.id}
               plan={plan}
               subject={subjectById.get(plan.scope.subjectId) ?? null}
+              subjectById={subjectById}
               chapterById={chapterById}
               index={index}
               globalScope={prefs.scope}
@@ -228,6 +232,7 @@ export function SchoolPlanSection({
 export interface SchoolPlanCardProps {
   plan: SchoolPlan;
   subject: Subject | null;
+  subjectById?: Map<string, Subject>;
   chapterById: Map<number, Chapter>;
   index: QuizIndex | null;
   globalScope: { from: string | null; to: string | null } | null;
@@ -241,6 +246,7 @@ export interface SchoolPlanCardProps {
 export function SchoolPlanCard({
   plan,
   subject,
+  subjectById,
   chapterById,
   index,
   globalScope,
@@ -251,6 +257,10 @@ export function SchoolPlanCard({
   onRequestDelete,
 }: SchoolPlanCardProps) {
   const group = subject ? subjectGroup(subject) : undefined;
+  const fallbackSubjectMap = useMemo(
+    () => subjectById ?? new Map(subject ? [[subject.id, subject]] : []),
+    [subjectById, subject],
+  );
   const orderedChapters = useMemo(() => {
     return plan.scope.chapterIds
       .map((id) => chapterById.get(id))
@@ -264,6 +274,11 @@ export function SchoolPlanCard({
         ? computeSchoolPlanAnalytics(index, plan.scope, globalScope, isGuest ? [] : records)
         : null,
     [index, plan.scope, globalScope, isGuest, records],
+  );
+
+  const weakChapters = useMemo(
+    () => (!isGuest && !archived && analytics ? computeSchoolWeakChapters(analytics) : []),
+    [isGuest, archived, analytics],
   );
 
   const days = plan.examDate ? daysUntilExam(plan.examDate, todayIso) : null;
@@ -355,6 +370,28 @@ export function SchoolPlanCard({
               max={analytics.total || 1}
               label={`${plan.title}整體完成進度`}
               tone={analytics.total > 0 && analytics.answered >= analytics.total ? "correct" : "subject"}
+            />
+          </div>
+        )}
+
+        {/* 章節弱點（A-3：進行中學校考試且已登入時顯示） */}
+        {!isGuest && !archived && analytics && (weakChapters.length > 0 || analytics.answered > 0) && (
+          <div className="space-y-2.5 rounded-btn bg-inset px-3.5 py-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-ui font-semibold text-ink-strong">章節弱點</h3>
+              <span className="text-meta text-ink-muted tabular-nums">
+                作答 ≥ {PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題・正確率由低到高前 5 章
+              </span>
+            </div>
+            <PlanWeakChaptersList
+              items={weakChapters}
+              chapterById={chapterById}
+              subjectById={fallbackSubjectMap}
+              planKind="school"
+              scopeFrom={plan.scope.from}
+              scopeTo={plan.scope.to}
+              sittings={index?.sittings}
+              emptyMessage={`目前這場考試沒有作答滿 ${PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題且有錯題的章節`}
             />
           </div>
         )}

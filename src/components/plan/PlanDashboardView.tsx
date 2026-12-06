@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, useTransition } from "react"
 import { useRouter } from "next/navigation";
 import { Archive, Calendar, Pencil, Play, Trash2 } from "lucide-react";
 import { PaperGrid } from "@/components/plan/PaperGrid";
+import { PlanWeakChaptersList } from "@/components/plan/PlanWeakChaptersList";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { PageHeader } from "@/components/ui/page";
 import {
@@ -21,7 +22,9 @@ import { daysUntilExam } from "@/data/exam-calendar";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import { archiveNationalPlan, deleteNationalPlan } from "@/lib/plan-actions";
 import {
+  PLAN_WEAK_CHAPTER_MIN_ANSWERED,
   computeNationalPlanAnalytics,
+  computeNationalWeakChapters,
   fromCompactAnswerEntries,
   mockExamPaperHref,
   paperUnansweredQuizHref,
@@ -33,9 +36,12 @@ import {
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/subject-groups";
+import type { Chapter, Subject } from "@/lib/types";
 
 interface PlanDashboardViewProps {
   plan: UserPlan;
+  subjects: Subject[];
+  chapters: Chapter[];
   /** 來自 getAnswerData().states 的精簡紀錄（server 一次讀完，不逐卷查詢） */
   answerEntries: CompactAnswerEntry[];
   /** 由 server 傳入台北今日 YYYY-MM-DD */
@@ -55,6 +61,8 @@ interface PlanDashboardViewProps {
  */
 export function PlanDashboardView({
   plan,
+  subjects,
+  chapters,
   answerEntries,
   todayIso,
   isDemo = false,
@@ -91,10 +99,24 @@ export function PlanDashboardView({
     };
   }, [attempt]);
 
+  const subjectById = useMemo(
+    () => new Map(subjects.map((s) => [s.id, s])),
+    [subjects],
+  );
+  const chapterById = useMemo(
+    () => new Map(chapters.map((c) => [c.id, c])),
+    [chapters],
+  );
+
   const records = useMemo(() => fromCompactAnswerEntries(answerEntries), [answerEntries]);
 
   const analytics = useMemo(
     () => (index ? computeNationalPlanAnalytics(index, plan.scope, records) : null),
+    [index, plan.scope, records],
+  );
+
+  const weakChapters = useMemo(
+    () => (index ? computeNationalWeakChapters(index, plan.scope, records) : []),
     [index, plan.scope, records],
   );
 
@@ -306,6 +328,32 @@ export function PlanDashboardView({
                   </li>
                 ))}
               </ul>
+            </Card>
+          </section>
+
+          {/* 章節弱點（A-3） */}
+          <section aria-labelledby="plan-weak-chapters-title">
+            <SectionTitle
+              id="plan-weak-chapters-title"
+              action={
+                <span className="text-meta text-ink-muted tabular-nums">
+                  作答 ≥ {PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題・正確率由低到高前 5 章
+                </span>
+              }
+            >
+              章節弱點
+            </SectionTitle>
+            <Card padding="md">
+              <PlanWeakChaptersList
+                items={weakChapters}
+                chapterById={chapterById}
+                subjectById={subjectById}
+                planKind="national"
+                scopeFrom={plan.scope.from}
+                scopeTo={plan.scope.to}
+                sittings={index?.sittings}
+                showSubject
+              />
             </Card>
           </section>
 
