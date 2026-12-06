@@ -6,6 +6,7 @@ import type {
   Chapter,
   ComparisonTable,
   Question,
+  QuestionImage,
   QuestionTag,
   Subject,
   Topic,
@@ -52,8 +53,17 @@ function paperOf(questionId: string): string | null {
   return idx > 0 ? questionId.slice(0, idx) : null;
 }
 
-/** 還原成純 Question（與 Supabase questions.select("*") 回傳的鍵完全一致） */
+/** 過濾出題幹附帶的考卷掃描圖檔名（排除選項內嵌圖） */
+function stemImagesOf(images: QuestionImage[]): string[] {
+  return images
+    .filter((img) => img.source_kind === "scanned_exam" && img.option_letter === null)
+    .map((img) => img.filename)
+    .sort((a, b) => comparePgId(a, b));
+}
+
+/** 還原成純 Question（與 Supabase questions.select("*") 回傳的鍵完全一致；有題幹掃描圖時附帶 images） */
 function toQuestion(entry: StaticQuestionEntry): Question {
+  const images = stemImagesOf(entry.images);
   return {
     id: entry.id,
     source_text: entry.source_text,
@@ -77,6 +87,7 @@ function toQuestion(entry: StaticQuestionEntry): Question {
     extra_notes: entry.extra_notes,
     edited_fields: entry.edited_fields,
     edited_at: entry.edited_at,
+    ...(images.length > 0 ? { images } : {}),
   };
 }
 
@@ -645,10 +656,7 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     );
     return sorted.map((q) => ({
       question: toQuestion(q),
-      images: q.images
-        .filter((img) => img.source_kind === "scanned_exam" && img.option_letter === null)
-        .map((img) => img.filename)
-        .sort((a, b) => comparePgId(a, b)),
+      images: stemImagesOf(q.images),
     }));
   },
 
@@ -667,10 +675,7 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
       option_c: q.option_c,
       option_d: q.option_d,
       answer: q.answer,
-      images: q.images
-        .filter((img) => img.source_kind === "scanned_exam" && img.option_letter === null)
-        .map((img) => img.filename)
-        .sort((a, b) => comparePgId(a, b)),
+      images: stemImagesOf(q.images),
     }));
   },
   };

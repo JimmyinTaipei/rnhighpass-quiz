@@ -51,6 +51,8 @@ export interface Question {
   /** migration 0005：被網頁 dev mode 手動編輯過的欄位，sync 時不會被覆蓋 */
   edited_fields?: string[] | null;
   edited_at?: string | null;
+  /** 題幹附帶的考卷掃描圖檔名（public/exam-images/<filename>） */
+  images?: string[];
 }
 
 export interface QuestionTag {

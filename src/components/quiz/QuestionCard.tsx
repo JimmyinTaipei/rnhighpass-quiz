@@ -190,19 +190,23 @@ export function QuestionCard({
         <RichText text={question.stem} />
       </p>
 
-      {images && images.length > 0 && (
-        <div className="mb-4 space-y-2">
-          {images.map((filename) => (
-            // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
-            <img
-              key={filename}
-              src={examImageSrc(filename)}
-              alt="題目附圖"
-              className="max-h-96 max-w-full rounded-btn border border-line bg-card"
-            />
-          ))}
-        </div>
-      )}
+      {(() => {
+        const resolvedImages = images ?? question.images;
+        if (!resolvedImages || resolvedImages.length === 0) return null;
+        return (
+          <div className="mb-4 space-y-2">
+            {resolvedImages.map((filename) => (
+              // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
+              <img
+                key={filename}
+                src={examImageSrc(filename)}
+                alt="題目附圖"
+                className="max-h-96 max-w-full rounded-btn border border-line bg-card"
+              />
+            ))}
+          </div>
+        );
+      })()}
 
       {!hasNoOptions && (
         <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>

@@ -565,7 +565,7 @@ function SchoolPlanFormInner({
               {sittingMode === "follow_global" ? (
                 <>
                   <span>目前全域範圍：{globalSummary}</span>
-                  <LinkButton href="/me#scope" variant="plain">
+                  <LinkButton href="/settings#scope" variant="plain">
                     改全域範圍
                   </LinkButton>
                 </>

@@ -119,7 +119,7 @@ export function ExamsGridView({
                     ? `範圍：${rangeText}（${shownSittingCount} 梯次・共 ${inScopePaperCount} 卷）`
                     : `全部 ${shownSittingCount} 梯次・共 ${inScopePaperCount} 卷`}
                 </span>
-                <LinkButton href="/me#scope" variant="plain">
+                <LinkButton href="/settings#scope" variant="plain">
                   調整範圍
                 </LinkButton>
               </div>
