@@ -195,6 +195,18 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 
 不用 `revalidatePath`（每次交卷都重算頁面）。做法：作答送出成功後在 sessionStorage 設一個旗標；首頁與 `/plan` 掛一個小 client 元件，載入時看到旗標就 `router.refresh()` 一次並清掉旗標。驗收：做 3 題 → 點側欄回首頁 → 數字已更新；沒作答時回首頁不會多重新整理
 
+### H-3 修正（12-06 審後）　hydrogen medium
+
+第一版（commit 09561ef）的問題：章節測驗在**離開做題頁時**才送出，送出成功才設旗標，這時首頁多半已經載入、檢查過旗標，所以最主要的情況不會更新；另外首頁與 `/plan` 共用一個旗標，先進一頁就清掉，另一頁收不到
+
+改法：
+
+1. 旗標改成時間戳：`answers:dirty-at` = 送出成功的時間（`Date.now()`）
+2. 每頁記自己看過的時間：`answers:seen:<pathname>`；載入時 `dirty-at > seen` 才 `router.refresh()`，然後把 seen 設成 dirty-at。首頁、`/plan` 各自判斷，不互相清掉
+3. `markAnswersDirty()` 設完時間戳後 `window.dispatchEvent(new Event("answers:saved"))`；`AnswersRefreshOnMount` 除了載入時檢查，也監聽這個事件，收到就照第 2 點判斷一次。這樣送出比換頁晚完成時，首頁還是會更新
+4. 其他不變（只在送出成功時標記、不用 revalidatePath）
+5. 驗收：寫一個說明「在章節測驗做 3 題 → 直接點側欄首頁」的時序，說明為什麼會更新；`/plan` 先、首頁後兩種順序都要更新；沒作答時進首頁不會 refresh（在 `AnswersRefreshOnMount` 暫時加 console.log 驗證後移除）
+
 ### H-4　登入提示時機（N3）　hydrogen high
 
 未登入時，現在的登入提示改成只在兩個時機出現：做完一組題（結果頁）、第一次答錯（解析下方一行）。文案講好處：「登入後會記住這題，之後可以在錯題本複習」。同一台裝置每種提示最多出現 3 次（localStorage 計數）。首頁那行「登入後才會記錄作答與錯題」保留
