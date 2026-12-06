@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
-import { OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
+import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
+import { ANSWER_SAVE_STATUS_COPY, type AnswerSaveStatus } from "@/lib/answer-outbox";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import type { ExamResult, ExamSession } from "@/lib/mock-exam/session";
 import { AnswerSheet } from "./AnswerSheet";
@@ -11,8 +12,9 @@ import { QuestionStem, optionText } from "./QuestionView";
 import { RichText } from "./RichText";
 
 export function correctAnswerLabel(answer: string) {
+  if (isBonusAnswer(answer)) return "送分";
   const accepted = parseAcceptedAnswers(answer);
-  return accepted.length === 0 ? "送分" : accepted.join("/");
+  return accepted.length > 0 ? accepted.join("/") : answer.trim() || "—";
 }
 
 /**
@@ -26,6 +28,7 @@ export function ResultView({
   session,
   result,
   onRestart,
+  saveStatus = "idle",
 }: {
   title: string;
   subjectName: string;
@@ -33,13 +36,16 @@ export function ResultView({
   session: ExamSession;
   result: ExamResult;
   onRestart: () => void;
+  saveStatus?: AnswerSaveStatus;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const openQuestion = questions.find((q) => q.id === openId);
   const openIndex = questions.findIndex((q) => q.id === openId);
+  const openBonus = openQuestion ? isBonusAnswer(openQuestion.answer) : false;
+  const openAccepted = openQuestion ? parseAcceptedAnswers(openQuestion.answer) : [];
   const usedMinutes = Math.max(
     1,
-    Math.round(((session.finishedAt ?? session.startedAt) - session.startedAt) / 60000),
+    Math.round(Math.max(0, (session.finishedAt ?? session.startedAt) - session.startedAt) / 60000),
   );
 
   return (
@@ -66,6 +72,15 @@ export function ResultView({
         <p className="mt-4 text-xs text-muted">
           分數依本站題庫答案計算（送分題一律給分），僅供練習參考。
         </p>
+        {saveStatus !== "idle" && (
+          <p
+            className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
+              saveStatus === "queued" ? "text-warning-ink" : "text-muted"
+            }`}
+          >
+            {ANSWER_SAVE_STATUS_COPY[saveStatus]}
+          </p>
+        )}
       </section>
 
       <section>
@@ -95,8 +110,7 @@ export function ResultView({
           <QuestionStem question={openQuestion} />
           <ul className="mt-3 space-y-2">
             {OPTION_KEYS.map((key) => {
-              const accepted = parseAcceptedAnswers(openQuestion.answer);
-              const isCorrect = accepted.length === 0 || accepted.includes(key);
+              const isCorrect = openBonus || openAccepted.includes(key);
               const isMine = session.answers[openQuestion.id] === key;
               const text = optionText(openQuestion, key);
               return (
@@ -124,6 +138,11 @@ export function ResultView({
               );
             })}
           </ul>
+          {!openBonus && openAccepted.length === 0 && (
+            <p className="mt-3 text-xs text-muted">
+              題庫答案：{openQuestion.answer.trim() || "（未填）"}
+            </p>
+          )}
           {!session.answers[openQuestion.id] && (
             <p className="mt-3 text-xs text-muted">這題沒有作答。</p>
           )}

@@ -1,5 +1,5 @@
 // 模擬考作答狀態：純資料 + 純函式，client 元件與測試都可以直接用。
-import { isAnswerCorrect, OPTION_KEYS, shuffledOptionOrder, type OptionKey } from "../quiz-utils";
+import { isAnswerCorrect, isBonusAnswer, OPTION_KEYS, shuffledOptionOrder, type OptionKey } from "../quiz-utils";
 import { EXAM_DURATION_MS } from "./labels";
 import type { MockQuestion } from "./data";
 
@@ -47,8 +47,18 @@ export function remainingMs(session: ExamSession, now: number): number {
 // 所有讀寫都包 try/catch：無痕視窗、封鎖網站資料時 localStorage 可能直接丟錯，
 // 此時退化成「重新整理就重來」，考試本身照常進行。
 
-const storageKey = (paperSlug: string, groupId: string) =>
-  `mock-exam:v1:${paperSlug}:${groupId}`;
+export const MIN_SESSION_ZOOM = 70;
+export const MAX_SESSION_ZOOM = 200;
+
+export function sessionStorageKey(
+  paperSlug: string,
+  groupId: string,
+  storageScope?: string,
+): string {
+  return storageScope
+    ? `mock-exam:v1:${storageScope}:${paperSlug}:${groupId}`
+    : `mock-exam:v1:${paperSlug}:${groupId}`;
+}
 
 const OPTION_KEY_SET: ReadonlySet<string> = new Set(OPTION_KEYS);
 const MARK_SET: ReadonlySet<string> = new Set<Mark>(["triangle", "circle", "square"]);
@@ -83,7 +93,7 @@ export function validateSession(
     return null;
   }
   if (typeof raw.index !== "number" || !Number.isInteger(raw.index)) return null;
-  if (typeof raw.zoom !== "number" || !Number.isFinite(raw.zoom) || raw.zoom <= 0) return null;
+  if (typeof raw.zoom !== "number" || !Number.isFinite(raw.zoom)) return null;
   if (raw.showScore !== undefined && typeof raw.showScore !== "boolean") return null;
 
   if (!isPlainRecord(raw.orders) || !isPlainRecord(raw.answers) || !isPlainRecord(raw.marks)) {
@@ -93,8 +103,10 @@ export function validateSession(
   // 題目在存檔之後有增減(資料更新)時，舊的作答無法對應，視為無效
   const orderKeys = Object.keys(raw.orders);
   if (orderKeys.length !== questions.length) return null;
+  const questionIds = new Set<string>();
   const orders: Record<string, OptionKey[]> = {};
   for (const q of questions) {
+    questionIds.add(q.id);
     const order = raw.orders[q.id];
     if (
       !Array.isArray(order) ||
@@ -110,16 +122,19 @@ export function validateSession(
   const answers: Record<string, OptionKey> = {};
   for (const [k, v] of Object.entries(raw.answers)) {
     if (!isOptionKey(v)) return null;
+    if (!questionIds.has(k)) continue;
     answers[k] = v;
   }
 
   const marks: Record<string, Mark> = {};
   for (const [k, v] of Object.entries(raw.marks)) {
     if (!isMark(v)) return null;
+    if (!questionIds.has(k)) continue;
     marks[k] = v;
   }
 
   const clampedIndex = Math.max(0, Math.min(questions.length - 1, raw.index));
+  const clampedZoom = Math.max(MIN_SESSION_ZOOM, Math.min(MAX_SESSION_ZOOM, raw.zoom));
   const session: ExamSession = {
     version: 1,
     startedAt: raw.startedAt,
@@ -128,7 +143,7 @@ export function validateSession(
     answers,
     marks,
     index: clampedIndex,
-    zoom: raw.zoom,
+    zoom: clampedZoom,
   };
   if (raw.showScore !== undefined) session.showScore = raw.showScore;
   return session;
@@ -138,9 +153,10 @@ export function loadSession(
   paperSlug: string,
   groupId: string,
   questions: MockQuestion[],
+  storageScope?: string,
 ): ExamSession | null {
   try {
-    const raw = localStorage.getItem(storageKey(paperSlug, groupId));
+    const raw = localStorage.getItem(sessionStorageKey(paperSlug, groupId, storageScope));
     if (!raw) return null;
     return validateSession(JSON.parse(raw), questions);
   } catch {
@@ -148,17 +164,22 @@ export function loadSession(
   }
 }
 
-export function saveSession(paperSlug: string, groupId: string, session: ExamSession) {
+export function saveSession(
+  paperSlug: string,
+  groupId: string,
+  session: ExamSession,
+  storageScope?: string,
+) {
   try {
-    localStorage.setItem(storageKey(paperSlug, groupId), JSON.stringify(session));
+    localStorage.setItem(sessionStorageKey(paperSlug, groupId, storageScope), JSON.stringify(session));
   } catch {
     // 寫不進去就算了，見上方說明
   }
 }
 
-export function clearSession(paperSlug: string, groupId: string) {
+export function clearSession(paperSlug: string, groupId: string, storageScope?: string) {
   try {
-    localStorage.removeItem(storageKey(paperSlug, groupId));
+    localStorage.removeItem(sessionStorageKey(paperSlug, groupId, storageScope));
   } catch {
     // 同上
   }
@@ -187,7 +208,7 @@ export function gradeSession(session: ExamSession, questions: MockQuestion[]): E
   let unanswered = 0;
   for (const q of questions) {
     const selected = session.answers[q.id];
-    const isFree = isAnswerCorrect(q.answer, "__none__");
+    const isFree = isBonusAnswer(q.answer);
     let outcome: QuestionOutcome;
     if (isFree) outcome = "correct";
     else if (!selected) outcome = "unanswered";

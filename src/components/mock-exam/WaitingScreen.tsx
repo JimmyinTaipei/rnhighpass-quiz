@@ -7,7 +7,7 @@ import { MOCK_CANDIDATE, WAITING_DURATION_MS } from "@/lib/mock-exam/labels";
 const REMINDER_BEFORE_MS = 30 * 1000;
 
 function formatClock(ms: number) {
-  const total = Math.ceil(ms / 1000);
+  const total = Math.ceil(Math.max(0, ms) / 1000);
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;

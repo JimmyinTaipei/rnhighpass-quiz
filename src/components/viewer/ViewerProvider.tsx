@@ -19,6 +19,7 @@ export type ViewerSchoolPlan = {
 
 export type Viewer = {
   loggedIn: boolean;
+  userId: string | null;
   displayName: string | null;
   admin: boolean;
   devMode: boolean;
@@ -36,6 +37,7 @@ type ViewerState = Viewer & {
 
 const anonymous: Viewer = {
   loggedIn: false,
+  userId: null,
   displayName: null,
   admin: false,
   devMode: false,

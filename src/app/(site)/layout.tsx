@@ -3,6 +3,7 @@ import { isMockOnly } from "@/lib/site-mode";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { DevBanner } from "@/components/admin/DevBanner";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
+import { AnswerOutboxSync } from "@/components/shell/AnswerOutboxSync";
 import { AppSidebar } from "@/components/shell/AppSidebar";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
@@ -57,6 +58,7 @@ export default function SiteLayout({
             <ScrollTopButton />
             <NavHistoryTracker />
             <ScopeCookieSync />
+            <AnswerOutboxSync />
             {panel}
           </ToastProvider>
         </div>

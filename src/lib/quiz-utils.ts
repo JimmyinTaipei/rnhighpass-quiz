@@ -9,6 +9,14 @@ export function isBonusAnswer(answer: string): boolean {
   return typeof answer === "string" && BONUS_ANSWER_RE.test(answer);
 }
 
+/** 驗證題目 answer 欄位是否合法：必須為送分／一律給分，或至少可解析出一個 A–D 正解字母 */
+export function isValidQuestionAnswer(answer: string): boolean {
+  if (typeof answer !== "string") return false;
+  const trimmed = answer.trim();
+  if (!trimmed) return false;
+  return isBonusAnswer(trimmed) || parseAcceptedAnswers(trimmed).length > 0;
+}
+
 // 少數題目的 answer 欄位不是單一字母，例如 "B or D"（爭議題）、
 // "A(原為C)"（更正題，A 才是現在的正解）、"送分"／"一律給分"（送分題，沒有單一正解）。
 export function parseAcceptedAnswers(answer: string): string[] {

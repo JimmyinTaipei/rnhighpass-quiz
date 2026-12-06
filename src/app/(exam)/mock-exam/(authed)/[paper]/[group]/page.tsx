@@ -16,9 +16,9 @@ export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[pa
   const paper = parsePaperSlug(decodeURIComponent(params.paper));
   const groupId = decodeURIComponent(params.group);
   if (!paper || !isMockGroupId(groupId)) notFound();
-  // 主站(歷年考題模擬)要用網站帳號登入，交卷時才能記錄
+  // 主站(歷年考題模擬)要用網站帳號登入，交卷時才能記錄；同時用 userId 區隔本機存檔，避免共用電腦互相交卷
   const mockSite = isMockOnly();
-  if (!mockSite) await requireUser(`/mock-exam/${params.paper}/${params.group}`);
+  const user = !mockSite ? await requireUser(`/mock-exam/${params.paper}/${params.group}`) : null;
 
   const questions = await getMockExamPaper(paper, groupId);
   if (questions.length === 0) notFound();
@@ -31,6 +31,7 @@ export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[pa
       subjectName={GROUP_FULL_NAMES[groupId]}
       questions={questions}
       simplified={!mockSite}
+      userId={user?.id}
     />
   );
 }

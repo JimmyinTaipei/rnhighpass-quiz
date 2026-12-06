@@ -176,6 +176,7 @@ export default async function ChapterQuizPage(
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}
+        userId={user.id}
         devMode={devMode}
         reviewHref={reviewHref}
         reviewLabel={reviewLabel}

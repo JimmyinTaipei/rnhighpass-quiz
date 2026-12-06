@@ -50,10 +50,47 @@ const POOL_OPTIONS: { value: Pool; label: string }[] = [
   { value: "wrong", label: "曾答錯" },
 ];
 
+const VALID_COUNTS = new Set<Count>(["20", "50", "100", "all", "custom"]);
+const VALID_ORDERS = new Set<Order>(["random", "original"]);
+const VALID_POOLS = new Set<Pool>(["all", "new", "wrong"]);
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function readSaved(): Saved {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
-    return raw ? (JSON.parse(raw) as Saved) : {};
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!isPlainObject(parsed)) return {};
+
+    const result: Saved = {};
+    if (typeof parsed.subject === "string") result.subject = parsed.subject;
+    if (isPlainObject(parsed.chapters)) {
+      const chapters: Record<string, number[]> = {};
+      for (const [k, v] of Object.entries(parsed.chapters)) {
+        if (Array.isArray(v)) {
+          chapters[k] = v.filter((n): n is number => typeof n === "number" && Number.isInteger(n));
+        }
+      }
+      result.chapters = chapters;
+    }
+    if (typeof parsed.from === "string") result.from = parsed.from;
+    if (typeof parsed.to === "string") result.to = parsed.to;
+    if (typeof parsed.count === "string" && VALID_COUNTS.has(parsed.count as Count)) {
+      result.count = parsed.count as Count;
+    }
+    if (typeof parsed.customCount === "number" && Number.isFinite(parsed.customCount)) {
+      result.customCount = Math.max(0, Math.min(999, Math.floor(parsed.customCount)));
+    }
+    if (typeof parsed.order === "string" && VALID_ORDERS.has(parsed.order as Order)) {
+      result.order = parsed.order as Order;
+    }
+    if (typeof parsed.pool === "string" && VALID_POOLS.has(parsed.pool as Pool)) {
+      result.pool = parsed.pool as Pool;
+    }
+    return result;
   } catch {
     return {};
   }

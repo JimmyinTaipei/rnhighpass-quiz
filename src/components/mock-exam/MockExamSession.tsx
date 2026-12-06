@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -13,6 +13,13 @@ import {
 } from "lucide-react";
 import { isAnswerCorrect, OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
 import { submitAnswers } from "@/lib/actions";
+import {
+  enqueueOutbox,
+  flushOutbox,
+  readOutbox,
+  removeOutboxEntries,
+  type AnswerSaveStatus,
+} from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
@@ -49,17 +56,36 @@ interface MockExamSessionProps {
    * 模擬考站(exam.rnhighpass.com)不傳，維持完整的考場流程、只存在瀏覽器。
    */
   simplified?: boolean;
+  /** 主站模擬考登入使用者 id，用於區隔共用電腦的 localStorage 存檔；未登入時退回 "guest" */
+  userId?: string;
 }
 
 type Phase = "confirm" | "scoreOptions" | "waiting" | "exam" | "overview" | "ended" | "result";
 type Dialog = "submit" | "submitAgain" | "early" | "restart" | null;
 
 function formatClock(ms: number) {
-  const total = Math.ceil(ms / 1000);
+  const total = Math.ceil(Math.max(0, ms) / 1000);
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
   return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+function recordedFlagKey(
+  storageScope: string | undefined,
+  paperSlug: string,
+  groupId: string,
+  startedAt: number,
+): string {
+  return `mock-exam:recorded:${storageScope ?? "guest"}:${paperSlug}:${groupId}:${startedAt}`;
+}
+
+function isRecordedInStorage(flag: string): boolean {
+  try {
+    return localStorage.getItem(flag) === "1";
+  } catch {
+    return false;
+  }
 }
 
 interface InitialState {
@@ -70,8 +96,14 @@ interface InitialState {
 }
 
 /** 從 localStorage 回復上次的狀態(只會在 client 呼叫) */
-function restore(paperSlug: string, groupId: string, questions: MockQuestion[]): InitialState {
-  const existing = loadSession(paperSlug, groupId, questions);
+function restore(
+  paperSlug: string,
+  groupId: string,
+  questions: MockQuestion[],
+  simplified: boolean,
+  storageScope?: string,
+): InitialState {
+  const existing = loadSession(paperSlug, groupId, questions, storageScope);
   if (!existing) return { phase: "confirm", session: null, saved: null };
   if (existing.finishedAt) {
     // 已交卷過：直接回到成績頁，重新整理不會把成績弄丟
@@ -80,10 +112,10 @@ function restore(paperSlug: string, groupId: string, questions: MockQuestion[]):
     return { phase, session: existing, saved: null };
   }
   if (remainingMs(existing, Date.now()) <= 0) {
-    // 離開期間時間已到：比照時間到自動交卷
+    // 離開期間時間已到：比照時間到自動交卷（主站 simplified 直接進成績頁，考場模式進結束頁）
     const finished = { ...existing, finishedAt: existing.startedAt + EXAM_DURATION_MS };
-    saveSession(paperSlug, groupId, finished);
-    return { phase: "ended", session: finished, saved: null };
+    saveSession(paperSlug, groupId, finished, storageScope);
+    return { phase: simplified ? "result" : "ended", session: finished, saved: null };
   }
   return { phase: "confirm", session: null, saved: existing };
 }
@@ -111,11 +143,27 @@ export function MockExamSession(props: MockExamSessionProps) {
   if (!isClient) {
     return <PageLoader />;
   }
-  return <ExamRunner key={`${props.paperSlug}:${props.groupId}`} {...props} />;
+  const storageScope = props.simplified ? (props.userId || "guest") : undefined;
+  return (
+    <ExamRunner
+      key={`${props.paperSlug}:${props.groupId}:${storageScope ?? ""}`}
+      {...props}
+      storageScope={storageScope}
+    />
+  );
 }
 
-function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplified = false }: MockExamSessionProps) {
-  const [initial] = useState(() => restore(paperSlug, groupId, questions));
+function ExamRunner({
+  paperSlug,
+  groupId,
+  title,
+  subjectName,
+  questions,
+  simplified = false,
+  userId,
+  storageScope,
+}: MockExamSessionProps & { storageScope?: string }) {
+  const [initial] = useState(() => restore(paperSlug, groupId, questions, simplified, storageScope));
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [session, setSession] = useState<ExamSession | null>(initial.session);
   const [saved, setSaved] = useState<ExamSession | null>(initial.saved);
@@ -123,57 +171,144 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
   const [now, setNow] = useState(() => Date.now());
   /** 顯示成績選項頁的選擇，開始作答時寫進 session */
   const [showScore, setShowScore] = useState(true);
+  const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>(() => {
+    if (!simplified || !initial.session?.finishedAt) return "idle";
+    const hasAnswered = questions.some((q) => Boolean(initial.session?.answers[q.id]));
+    if (!hasAnswered) return "idle";
+    const flag = recordedFlagKey(storageScope, paperSlug, groupId, initial.session.startedAt);
+    return isRecordedInStorage(flag) ? "saved" : "saving";
+  });
+
+  const sessionRef = useRef<ExamSession | null>(session);
+  useLayoutEffect(() => {
+    sessionRef.current = session;
+  }, [session]);
 
   const update = useCallback(
     (fn: (s: ExamSession) => ExamSession) => {
       setSession((prev) => {
         if (!prev) return prev;
         const next = fn(prev);
-        saveSession(paperSlug, groupId, next);
+        saveSession(paperSlug, groupId, next, storageScope);
         return next;
       });
     },
-    [paperSlug, groupId],
+    [paperSlug, groupId, storageScope],
   );
 
   const finish = useCallback(() => {
+    const cur = sessionRef.current;
+    if (simplified && cur) {
+      const hasAnswered = questions.some((q) => Boolean(cur.answers[q.id]));
+      setSaveStatus(hasAnswered ? "saving" : "idle");
+    }
     update((s) => (s.finishedAt ? s : { ...s, finishedAt: Date.now() }));
     setDialog(null);
     setPhase(simplified ? "result" : "ended");
-  }, [update, simplified]);
+  }, [update, simplified, questions]);
 
-  // 歷年考題模擬：交卷後把作答記到帳號。記憶體 ref 防止同頁重複送出（包含無痕／封鎖
-  // localStorage、計時歸零與手動交卷同時觸發、Strict Mode），localStorage 防止重新整理後重送。
+  // 歷年考題模擬：交卷後把作答記到帳號。
+  // 成功後才寫 localStorage 旗標；送出失敗或網路中斷時寫入 outbox 並移除記憶體防重送旗標，避免誤當成已記錄。
   const recordedSessionsRef = useRef<Set<string>>(new Set());
+  const mountedRef = useRef(true);
+  const activeFlagRef = useRef<string | null>(null);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   const finishedAt = session?.finishedAt;
   useEffect(() => {
     if (!simplified || !session || !finishedAt) return;
-    const flag = `mock-exam:recorded:${paperSlug}:${groupId}:${session.startedAt}`;
+    const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
+    activeFlagRef.current = flag;
     if (recordedSessionsRef.current.has(flag)) return;
-    try {
-      if (localStorage.getItem(flag)) {
-        recordedSessionsRef.current.add(flag);
-        return;
-      }
-      localStorage.setItem(flag, "1");
-    } catch {
-      // 存不了 localStorage 時仍靠 recordedSessionsRef 避免同生命週期重複送出
+    if (isRecordedInStorage(flag)) {
+      recordedSessionsRef.current.add(flag);
+      return;
     }
-    recordedSessionsRef.current.add(flag);
     const rows = questions.flatMap((q) => {
       const selected = session.answers[q.id];
-      return selected ? [{ questionId: q.id, selectedOption: selected, isCorrect: isAnswerCorrect(q.answer, selected) }] : [];
+      return selected
+        ? [{ questionId: q.id, selectedOption: selected, isCorrect: isAnswerCorrect(q.answer, selected) }]
+        : [];
     });
-    if (rows.length === 0) return;
-    void submitAnswers(rows, "mock").then((result) => {
-      if (result.ok) markAnswersDirty();
-    });
-  }, [simplified, session, finishedAt, questions, paperSlug, groupId]);
+    if (rows.length === 0) {
+      recordedSessionsRef.current.add(flag);
+      return;
+    }
+    recordedSessionsRef.current.add(flag);
+    const submittedAt = Date.now();
+    void (async () => {
+      let ok = false;
+      try {
+        const result = await submitAnswers(rows, "mock");
+        ok = result.ok;
+      } catch {
+        ok = false;
+      }
+      if (ok) {
+        removeOutboxEntries(
+          userId,
+          rows.map((r) => ({ questionId: r.questionId, at: submittedAt })),
+        );
+        try {
+          localStorage.setItem(flag, "1");
+        } catch {
+          // 無痕或停用 storage 時略過
+        }
+        markAnswersDirty();
+        if (mountedRef.current && activeFlagRef.current === flag) {
+          setSaveStatus("saved");
+        }
+      } else {
+        enqueueOutbox(
+          userId,
+          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
+        );
+        recordedSessionsRef.current.delete(flag);
+        if (mountedRef.current && activeFlagRef.current === flag) {
+          setSaveStatus("queued");
+        }
+      }
+    })();
+  }, [simplified, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
+
+  // 若使用者仍停在成績頁且恢復連線，自動補送 outbox 並更新狀態
+  useEffect(() => {
+    if (!simplified || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
+    const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
+    const answeredIds = questions.filter((q) => Boolean(session.answers[q.id])).map((q) => q.id);
+    const onOnline = () => {
+      if (readOutbox(userId).length === 0) return;
+      void flushOutbox(userId, submitAnswers, {
+        onBatchSuccess: () => markAnswersDirty(),
+      }).then((res) => {
+        if (!res.ok) return;
+        const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
+        if (answeredIds.every((id) => !remainingIds.has(id))) {
+          try {
+            localStorage.setItem(flag, "1");
+          } catch {
+            // ignore
+          }
+          recordedSessionsRef.current.add(flag);
+          if (mountedRef.current && activeFlagRef.current === flag) {
+            setSaveStatus("saved");
+          }
+        }
+      });
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [simplified, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
   const inProgress = phase === "exam" || phase === "overview";
 
   // 計時器：每秒用 startedAt 重算剩餘時間(不是自己累加)，背景分頁被節流也不會跑掉。
-  // 時間到就自動交卷。
+  // 啟動時先同步 tick 一次；時間到就自動交卷。
   const startedAt = session?.startedAt;
   useEffect(() => {
     if (!inProgress || startedAt === undefined) return;
@@ -183,9 +318,21 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
       setNow(t);
       if (t >= deadline) finish();
     };
+    tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
   }, [inProgress, startedAt, finish]);
+
+  // 確認頁有未交卷存檔時也要持續倒數，避免剩餘時間停在進頁當下
+  const savedStartedAt = saved?.startedAt;
+  const savedFinished = saved?.finishedAt != null;
+  useEffect(() => {
+    if (phase !== "confirm" || savedStartedAt === undefined || savedFinished) return;
+    const tick = () => setNow(Date.now());
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [phase, savedStartedAt, savedFinished]);
 
   const remaining = session ? remainingMs(session, now) : 0;
 
@@ -202,25 +349,44 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
     [session, questions],
   );
 
-  /** 開始作答(60 分鐘從這時起算)；resume 時沿用上次的存檔 */
+  /** 開始作答(60 分鐘從這時起算)；resume 時先檢查剩餘時間，已歸零則直接交卷 */
   const start = useCallback(
     (resume: boolean) => {
+      if (resume && saved) {
+        const currentNow = Date.now();
+        if (remainingMs(saved, currentNow) <= 0) {
+          const finished = { ...saved, finishedAt: saved.startedAt + EXAM_DURATION_MS };
+          saveSession(paperSlug, groupId, finished, storageScope);
+          setSession(finished);
+          setSaved(null);
+          setNow(currentNow);
+          setDialog(null);
+          if (simplified) {
+            const hasAnswered = questions.some((q) => Boolean(finished.answers[q.id]));
+            setSaveStatus(hasAnswered ? "saving" : "idle");
+          }
+          setPhase(simplified ? "result" : "ended");
+          window.scrollTo(0, 0);
+          return;
+        }
+      }
       const s = resume && saved ? saved : createSession(questions, showScore);
-      saveSession(paperSlug, groupId, s);
+      saveSession(paperSlug, groupId, s, storageScope);
       setSession(s);
       setSaved(null);
       setNow(Date.now());
       setDialog(null);
+      setSaveStatus("idle");
       setPhase("exam");
       window.scrollTo(0, 0);
     },
-    [saved, questions, showScore, paperSlug, groupId],
+    [saved, questions, showScore, paperSlug, groupId, storageScope, simplified],
   );
   const startFresh = useCallback(() => start(false), [start]);
 
   /** 從確認頁往下走：顯示成績選項 → 考前等候 → 作答(歷年考題模擬直接作答) */
   function proceedToScoreOptions() {
-    clearSession(paperSlug, groupId);
+    clearSession(paperSlug, groupId, storageScope);
     setSaved(null);
     setDialog(null);
     if (simplified) {
@@ -232,9 +398,10 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
   }
 
   function restart() {
-    clearSession(paperSlug, groupId);
+    clearSession(paperSlug, groupId, storageScope);
     setSession(null);
     setSaved(null);
+    setSaveStatus("idle");
     setPhase("confirm");
     window.scrollTo(0, 0);
   }
@@ -318,6 +485,7 @@ function ExamRunner({ paperSlug, groupId, title, subjectName, questions, simplif
         session={session}
         result={result}
         onRestart={restart}
+        saveStatus={simplified ? saveStatus : "idle"}
       />
     );
   }

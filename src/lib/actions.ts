@@ -22,10 +22,12 @@ import {
   REQUIRED_QUESTION_FIELDS,
   type EditableQuestionField,
 } from "./question-fields";
+import { isValidQuestionAnswer } from "./quiz-utils";
 import { staticSource } from "./content/static-source";
 import {
   createCachedAnswerLookup,
   isValidQuizMode,
+  MAX_SUBMIT_ROWS,
   prepareGradedRows,
   type AnswerRowInput,
 } from "./answer-grading";
@@ -43,6 +45,18 @@ const lookupStaticAnswers = createCachedAnswerLookup(async (paperKey) => {
   const rows = await staticSource.getExamPaperQuestions(paperKey);
   return rows ? rows.map((r) => ({ id: r.question.id, answer: r.question.answer })) : null;
 });
+
+/** 同一個 Worker 執行個體內快取 meta.json 已知考卷代號（純資料 Set，不跨請求共用 Promise）。 */
+let knownPapersCache: ReadonlySet<string> | null = null;
+async function getKnownPapers(): Promise<ReadonlySet<string>> {
+  if (knownPapersCache) return knownPapersCache;
+  const papers = await staticSource.getExamPapers();
+  const set = new Set(
+    papers.map((p) => (p.isMakeup ? `${p.sitting}_makeup_${p.groupId}` : `${p.sitting}_${p.groupId}`)),
+  );
+  if (set.size > 0) knownPapersCache = set;
+  return set;
+}
 
 /**
  * 單題作答(題卡模式)。
@@ -77,16 +91,21 @@ export async function submitAnswers(
 ): Promise<{ ok: boolean; reason?: string }> {
   if (!isValidQuizMode(quizMode)) return { ok: false, reason: "invalid_quiz_mode" };
   if (!Array.isArray(rows)) return { ok: false, reason: "invalid_rows" };
+  if (rows.length > MAX_SUBMIT_ROWS) return { ok: false, reason: "too_many_rows" };
   if (rows.length === 0) return { ok: true };
 
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
 
-  const graded = await prepareGradedRows(rows, lookupStaticAnswers);
+  const prepared = await prepareGradedRows(rows, lookupStaticAnswers, {
+    knownPapers: getKnownPapers,
+  });
+  if (!prepared.ok) return { ok: false, reason: prepared.reason };
+  const graded = prepared.rows;
   if (graded.length === 0) return { ok: true };
 
-  // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內
+  // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內，上限 1,000 筆分批寫入
   for (let i = 0; i < graded.length; i += 500) {
     const { error } = await supabase.rpc("record_answers", {
       rows: graded.slice(i, i + 500),
@@ -290,6 +309,12 @@ export async function updateQuestion(
     // 四個詳解欄位是 nullable：空字串要存成 null，否則 QuestionCard 判斷
     // 「四欄都空就 fallback 到 explanation_text」的邏輯會失準
     clean[field] = trimmed === "" ? null : trimmed;
+  }
+  if (clean.answer !== undefined && (clean.answer === null || !isValidQuestionAnswer(clean.answer))) {
+    return {
+      ok: false,
+      reason: "答案格式不正確，請填 A–D、複選（如 B or D）、更正（如 A(原為C)）或送分",
+    };
   }
   const cleanEntries = Object.entries(clean) as [EditableQuestionField, string | null][];
   if (cleanEntries.length === 0) return { ok: false, reason: "沒有要更新的欄位" };

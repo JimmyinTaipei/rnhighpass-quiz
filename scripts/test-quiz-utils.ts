@@ -236,13 +236,16 @@ async function main() {
       lookup,
     );
 
-    assert.deepEqual(graded, [
-      { q: "114-3_FA_001", o: "A", c: false },
-      { q: "114-3_FA_001", o: "B", c: true },
-      { q: "114-3_FA_002", o: "D", c: true },
-      { q: "114-3_FA_003", o: "C", c: false },
-      { q: "114-3_FA_004", o: "D", c: true },
-    ]);
+    assert.deepEqual(graded, {
+      ok: true,
+      rows: [
+        { q: "114-3_FA_001", o: "A", c: false },
+        { q: "114-3_FA_001", o: "B", c: true },
+        { q: "114-3_FA_002", o: "D", c: true },
+        { q: "114-3_FA_003", o: "C", c: false },
+        { q: "114-3_FA_004", o: "D", c: true },
+      ],
+    });
   });
 
   await test("不合法的題號、選項或查無題目只丟棄該列，不讓整批失敗", async () => {
@@ -268,14 +271,14 @@ async function main() {
       lookup,
     );
 
-    assert.deepEqual(graded, [{ q: "106-2_makeup_MS_001", o: "C", c: true }]);
+    assert.deepEqual(graded, { ok: true, rows: [{ q: "106-2_makeup_MS_001", o: "C", c: true }] });
     // 再查同一考卷應命中記憶體快取，不再呼叫 loadPaper
     const loadsBeforeSecondCall = loads;
     const graded2 = await prepareGradedRows(
       [{ questionId: "106-2_makeup_MS_001", selectedOption: "A", isCorrect: true }],
       lookup,
     );
-    assert.deepEqual(graded2, [{ q: "106-2_makeup_MS_001", o: "A", c: false }]);
+    assert.deepEqual(graded2, { ok: true, rows: [{ q: "106-2_makeup_MS_001", o: "A", c: false }] });
     assert.equal(loads, loadsBeforeSecondCall, "同一考卷應命中 Worker 記憶體快取");
   });
 
@@ -298,7 +301,7 @@ async function main() {
       [{ questionId: sample.id, selectedOption: wrongOpt, isCorrect: true }],
       realLookup,
     );
-    assert.deepEqual(res, [{ q: sample.id, o: wrongOpt, c: false }]);
+    assert.deepEqual(res, { ok: true, rows: [{ q: sample.id, o: wrongOpt, c: false }] });
     console.log(`    412 章抽驗題 ${sample.id}（正解 ${sample.answer}，傳選 ${wrongOpt}＋isCorrect:true → 重算 c=false）`);
   });
 

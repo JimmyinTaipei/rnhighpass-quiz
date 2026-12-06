@@ -61,6 +61,7 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
           questions={questions}
           knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
           isLoggedIn={!!user}
+          userId={user.id}
           devMode={devMode}
           reviewHref={backHref}
           mode={source === "mistakes" ? "mistakes" : "quiz"}
@@ -94,6 +95,7 @@ async function DueReview() {
           questions={questions}
           knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
           isLoggedIn={!!user}
+          userId={user.id}
           devMode={devMode}
           reviewHref="/"
           reviewLabel="回首頁"

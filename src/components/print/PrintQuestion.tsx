@@ -1,4 +1,4 @@
-import { OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
+import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
 import type { Question } from "@/lib/types";
 import { RichText } from "@/components/mock-exam/RichText";
 
@@ -14,8 +14,9 @@ export function explanationParts(q: Question): { label: string; text: string }[]
 }
 
 export function answerLabel(q: Question): string {
+  if (isBonusAnswer(q.answer)) return "送分";
   const accepted = parseAcceptedAnswers(q.answer);
-  if (accepted.length === 0) return "送分";
+  if (accepted.length === 0) return q.answer.trim() || "—";
   return accepted.join("、");
 }
 
@@ -43,6 +44,7 @@ export function PrintQuestion({
   showAnswer: boolean;
 }) {
   const options = [question.option_a, question.option_b, question.option_c, question.option_d];
+  const bonus = isBonusAnswer(question.answer);
   const accepted = parseAcceptedAnswers(question.answer);
   return (
     <article className="break-inside-avoid border-b border-line py-3 text-sm">
@@ -58,7 +60,11 @@ export function PrintQuestion({
           options[i] ? (
             <li
               key={key}
-              className={showAnswer && accepted.includes(key) ? "font-bold text-correct-ink" : "text-ink-strong"}
+              className={
+                showAnswer && (bonus || accepted.includes(key))
+                  ? "font-bold text-correct-ink"
+                  : "text-ink-strong"
+              }
             >
               ({key}) <RichText text={options[i]} />
             </li>
