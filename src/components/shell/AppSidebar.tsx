@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
-import { PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
+import { Inbox, LineChart, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
 import { IconButton } from "@/components/ui/primitives";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import {
   activeItemHref,
   NAV_SECTIONS,
@@ -12,6 +13,11 @@ import {
   type NavItem,
   type NavSection,
 } from "@/lib/nav-items";
+
+const DEV_ITEMS: Pick<NavItem, "href" | "label" | "icon">[] = [
+  { href: "/admin/analytics", label: "使用統計", icon: LineChart },
+  { href: "/admin/reports", label: "回報管理", icon: Inbox },
+];
 
 /** 閱讀類頁面：側邊欄預設收成圖示列，把寬度讓給內容(iPad Notes 的做法) */
 const isReadingPath = (p: string) => /^\/(chapters|learn\/(?!(?:system|type|peds)(?:\/|$))[^/]+)(\/|$)/.test(p) && !p.endsWith("/quiz");
@@ -51,6 +57,7 @@ interface AppSidebarProps {
  */
 export function AppSidebar({ account }: AppSidebarProps) {
   const pathname = usePagePathname();
+  const { devMode } = useViewer();
   const reading = isReadingPath(pathname);
   const kind = reading ? "reading" : "normal";
   const [prefs, setPrefs] = useState<Record<string, boolean | null>>({ reading: null, normal: null });
@@ -98,6 +105,8 @@ export function AppSidebar({ account }: AppSidebarProps) {
           expanded={pinned ? "lg" : "never"}
           section={section}
           activeHref={activeHref}
+          pathname={pathname}
+          devMode={devMode}
           account={account}
           onToggle={toggle}
         />
@@ -116,6 +125,8 @@ export function AppSidebar({ account }: AppSidebarProps) {
               expanded="always"
               section={section}
               activeHref={activeHref}
+              pathname={pathname}
+              devMode={devMode}
               account={account}
               onToggle={() => setOverlay(false)}
             />
@@ -140,12 +151,16 @@ function SidebarBody({
   expanded,
   section,
   activeHref,
+  pathname,
+  devMode,
   account,
   onToggle,
 }: {
   expanded: Expanded;
   section: string;
   activeHref: string | null;
+  pathname: string;
+  devMode: boolean;
   account: React.ReactNode;
   onToggle: () => void;
 }) {
@@ -185,6 +200,34 @@ function SidebarBody({
         ) : (
           <SidebarGroup key={s.key} section={s} activeHref={activeHref} expanded={expanded} />
         ),
+      )}
+
+      {devMode && (
+        <div className="mt-3">
+          <div className={`${showWhen(expanded, "block")} mb-1 px-3`}>
+            <p
+              title="編輯會直接寫入正式資料庫"
+              className="text-meta font-semibold tracking-wide text-warning-ink"
+            >
+              Dev mode
+            </p>
+            <p className="text-meta text-ink-muted">編輯會直接寫入正式資料庫</p>
+          </div>
+          {/* 收合時用一條細線分隔群組，取代群組標題 */}
+          <div
+            className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "block lg:hidden" : "block"} mx-3 mb-2 border-t border-line`}
+          />
+          <div className="flex flex-col gap-0.5">
+            {DEV_ITEMS.map((item) => (
+              <SidebarLink
+                key={item.href}
+                item={item}
+                active={pathname === item.href || pathname.startsWith(`${item.href}/`)}
+                expanded={expanded}
+              />
+            ))}
+          </div>
+        </div>
       )}
 
       <div className="mt-auto border-t border-line pt-3">

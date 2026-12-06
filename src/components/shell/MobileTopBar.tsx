@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { segmentsFor, titleOf } from "@/lib/nav-items";
 import { useBackLink } from "@/lib/use-back-link";
 
@@ -18,6 +19,7 @@ interface MobileTopBarProps {
  */
 export function MobileTopBar({ trailing }: MobileTopBarProps) {
   const { pathname, parent, onClick: goBack } = useBackLink();
+  const { devMode } = useViewer();
   const segments = segmentsFor(pathname);
 
   return (
@@ -42,7 +44,17 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
           {parent ? "" : titleOf(pathname)}
         </p>
         {/* 「我的」頁的帳號卡片、首頁的大按鈕已經有登入鈕，右上角不再重複 */}
-        <div className="flex min-w-[2.5rem] shrink-0 justify-end">
+        <div className="flex min-w-[2.5rem] shrink-0 items-center justify-end gap-2">
+          {devMode && (
+            <Link
+              href="/me"
+              title="DEV mode：編輯會直接寫入正式資料庫（前往我的頁面）"
+              aria-label="DEV mode，前往我的頁面"
+              className="relative rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-meta font-bold text-warning-ink transition-opacity active:opacity-70 after:absolute after:-inset-2.5"
+            >
+              DEV
+            </Link>
+          )}
           {pathname !== "/me" && pathname !== "/" && trailing}
         </div>
       </div>
