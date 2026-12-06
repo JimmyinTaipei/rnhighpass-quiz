@@ -189,7 +189,7 @@ function ChapterQuizRunnerInner({
   const answeredCount = questions.filter((q) => recordedChoice(answers[q.id]) !== null).length;
 
   useEffect(() => {
-    if (!recentActivity) return;
+    if (!recentActivity || answeredCount < 1) return;
     if (recentActivity.kind === "chapter") {
       const href = recentActivity.href ?? `${window.location.pathname}${window.location.search}`;
       writeRecentChapterQuiz({ label: recentActivity.label, href });

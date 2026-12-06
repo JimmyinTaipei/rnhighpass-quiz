@@ -94,3 +94,14 @@ npx next typegen && npx tsc --noEmit && pnpm lint && node scripts/check-ui.mjs &
 1. **上線後以真實 Google 帳號補驗**：
    - 登入後於 `/chapters/412/quiz` 實際作答幾題後回首頁，確認英雄區「繼續：內外 Ch02 …」可直接帶回該章測驗。
    - 已有進行中國考目標且有未完成考卷時，比較「先讀章節 → 後做單卷」與「先做單卷 → 後讀章節」兩種順序，確認首頁「繼續」隨最後一次動作切換。
+
+---
+
+## 七、12-06 審後追加：至少答 1 題才記為最近測驗
+
+- **程式修改**：
+  - `src/components/quiz/ChapterQuizRunner.tsx`：`recentActivity` 的 `useEffect` 加入 `answeredCount < 1` 提早返回（章節測驗與單卷練習同規則；答滿交卷或重新開始不清除）。
+  - `src/app/(site)/dev/quiz/page.tsx`：開發預覽頁補傳 `recentActivity`，供免登入直接實測開頁未作答／作答 1 題兩種情境。
+- **實測結果**（Chrome CDP，`1440×900` 淺色）：
+  1. 清除 `localStorage` → 開啟 `/dev/quiz?chapter=412` 不作答 → 檢查 `quiz:last-chapter:v1` 為 `null` → 回 `/` 不顯示「繼續」按鈕（截圖：`h5-quiz-unanswered-light.png`）。
+  2. 開啟 `/dev/quiz?chapter=412` 點選第 1 題選項（`answeredCount = 1`）→ `quiz:last-chapter:v1` 立即寫入 → 回 `/` 顯示「繼續：內外 Ch02 免疫系統疾病」（`primary`）（截圖：`h5-quiz-answered-light.png`）。
