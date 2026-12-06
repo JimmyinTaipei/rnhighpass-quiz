@@ -387,7 +387,21 @@ function ResultsView({ results, scope, kinds, terms, href, domains, categories, 
             <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-card">
               {key === "knowledge" && (items as KnowledgeGroup[]).map((g) => <KnowledgeRow key={g.slug} group={g} terms={terms} domains={domains} categories={categories} />)}
               {key === "questions" && (items as QuestionHit[]).map((h) => <QuestionRowItem key={h.id} hit={h} terms={terms} open={open.has(h.id) || (results.isRef && total === 1 && !open.has(`closed:${h.id}`))} onToggle={(on) => setOpen((s) => { const n = new Set(s); if (on) { n.add(h.id); n.delete(`closed:${h.id}`); } else { n.delete(h.id); n.add(`closed:${h.id}`); } return n; })} />)}
-              {key === "tables" && (items as TableHit[]).map((h) => <TextRow key={`${h.kind}:${h.id}`} href={withSearchReturn(h.kind === "knowledge" ? `/tables/knowledge/${encodeURIComponent(h.id)}` : `/tables/${encodeURIComponent(h.id)}`, href)} title={h.title} location={h.kind === "knowledge" ? `${h.article} · 知識庫表格` : `${subjectName.get(h.subject ?? "") ?? "跨科共用"} · 比較表`} where={h.where} snippet={h.snippet} terms={terms} />)}
+              {key === "tables" && (items as TableHit[]).map((h) => (
+                <TextRow
+                  key={`${h.kind}:${h.id}`}
+                  href={withSearchReturn(h.kind === "knowledge" ? `/tables/knowledge/${encodeURIComponent(h.id)}` : `/tables/${encodeURIComponent(h.id)}`, href)}
+                  title={h.title}
+                  location={
+                    h.kind === "knowledge"
+                      ? `${h.article} · 知識庫表格`
+                      : `${h.subject ? (subjectName.get(h.subject) ?? "跨科共用") : (h.article ?? "跨科共用")} · 比較表`
+                  }
+                  where={h.where}
+                  snippet={h.snippet}
+                  terms={terms}
+                />
+              ))}
             </ul>
             {scope === "all" && total > items.length && (
               <button type="button" onClick={() => onScope(key)} className={cn(buttonClass({ variant: "plain" }), "mt-2")}>看全部 {total.toLocaleString()} 筆{key === "knowledge" ? "（篇）" : ""} →</button>

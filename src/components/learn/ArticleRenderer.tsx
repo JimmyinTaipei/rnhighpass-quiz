@@ -6,6 +6,7 @@ import { visit } from "unist-util-visit";
 import { AlertTriangle, BookMarked, Info, Lightbulb } from "lucide-react";
 import type { ChapterRef } from "@/lib/data";
 import { hrefFor, imageCredits, knowledgeIndex, previewFor } from "@/lib/knowledge";
+import { canonicalTableHref } from "@/lib/table-pairs";
 import type { FigureLabel, KnowledgeArticle, KnowledgeSection, KnowledgePreview } from "@/lib/knowledge/types";
 import type { ComparisonTable, Question } from "@/lib/types";
 import { CollapsibleSection } from "./CollapsibleSection";
@@ -245,7 +246,16 @@ export function renderHast(root: Root, ctx: RenderContext) {
     "k-figure": ({ src, alt, labels }: { src: string; alt: string; labels?: string }) => (
       <Figure src={src} alt={alt} labels={labels} />
     ),
-    table: (props: React.ComponentProps<"table">) => <ScrollableTable {...props} standalone={ctx.tableStandalone} />,
+    table: (props: React.ComponentProps<"table"> & { "data-table-id"?: string }) => {
+      const tableId = props["data-table-id"];
+      return (
+        <ScrollableTable
+          {...props}
+          standalone={ctx.tableStandalone}
+          standaloneHref={tableId ? canonicalTableHref(tableId) : undefined}
+        />
+      );
+    },
     th: (props: React.ComponentProps<"th">) => <th scope="col" {...props} />,
   } as unknown as Components;
 

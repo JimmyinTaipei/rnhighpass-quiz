@@ -5,11 +5,11 @@ import { Table2 } from "lucide-react";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
-import type { KnowledgeTableRef } from "@/lib/knowledge/tables";
+import type { ResolvedTableFavorite } from "@/lib/table-pairs";
 import { cn } from "@/lib/utils";
 
 export function TableFavoriteList({ items }: {
-  items: { id: string; table: KnowledgeTableRef | null }[];
+  items: { id: string; table: ResolvedTableFavorite | null }[];
 }) {
   const favorites = useFavorites();
   const visible = items.filter((item) => favorites?.loggedIn !== true || favorites.isFavorite(item.id, "table") || favorites.isPending(item.id, "table"));
@@ -24,7 +24,7 @@ export function TableFavoriteList({ items }: {
           </LinkButton>
         }
       >
-        在知識頁表格旁按星號，就能收進這裡方便複習
+        在比較表或知識頁表格旁按星號，就能收進這裡方便複習
       </EmptyState>
     );
   }
@@ -35,12 +35,14 @@ export function TableFavoriteList({ items }: {
           <div className="min-w-0 flex-1">
             {table ? (
               <>
-                <Link href={`/tables/knowledge/${id}`} className={cn("block rounded-chip text-ui font-medium text-blue-deep hover:underline", FOCUS)}>
+                <Link href={table.href} className={cn("block rounded-chip text-ui font-medium text-blue-deep hover:underline", FOCUS)}>
                   {table.title}
                 </Link>
-                <Link href={`/learn/${table.articleSlug}${table.sectionId ? `#${table.sectionId}` : ""}`} className={cn("mt-1 block rounded-chip text-meta text-ink-muted hover:underline", FOCUS)}>
-                  來源：{table.articleTitle}
-                </Link>
+                {table.sourceHref && table.sourceTitle && (
+                  <Link href={table.sourceHref} className={cn("mt-1 block rounded-chip text-meta text-ink-muted hover:underline", FOCUS)}>
+                    出自〈{table.sourceTitle}〉
+                  </Link>
+                )}
               </>
             ) : (
               <p className="text-ui text-ink-muted">此表格已移除，可取消收藏</p>

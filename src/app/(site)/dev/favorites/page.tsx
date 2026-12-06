@@ -7,9 +7,10 @@ import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card } from "@/components/ui/primitives";
-import { getAllChapters, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
+import { getAllChapters, getAllTables, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
 import { hrefFor, knowledgeIndex, previewFor } from "@/lib/knowledge";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { pairForKb, resolveTableFavorite } from "@/lib/table-pairs";
 import { subjectGroup } from "@/lib/subject-groups";
 
 export const metadata: Metadata = { title: "收藏本" };
@@ -29,10 +30,11 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
   const activeTab: DevFavoriteTab =
     rawTab === "knowledge" ? "knowledge" : rawTab === "tables" ? "tables" : "questions";
 
-  const [subjects, chapters, tableIndex] = await Promise.all([
+  const [subjects, chapters, tableIndex, allTables] = await Promise.all([
     getSubjects(),
     getAllChapters(),
     loadKnowledgeTableIndex(),
+    getAllTables(),
   ]);
   const subject = subjects.find((s) => s.id === "07_內外") ?? subjects[0];
   const msChapters = chapters
@@ -82,10 +84,15 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
     };
   });
 
-  // 範例收藏表格（從靜態知識頁表格索引取前 4 張）
-  const demoTables = Object.entries(tableIndex ?? {})
-    .slice(0, 4)
-    .map(([id, table]) => ({ id, table }));
+  // 範例收藏表格（混放 2 張已合併比較表與 2 張僅知識頁表格，驗證正式頁標題與連結）
+  const pdfTitleById = new Map(allTables.map((t) => [t.id, t.title]));
+  const allKbEntries = Object.entries(tableIndex ?? {});
+  const mergedSample = allKbEntries.filter(([id]) => Boolean(pairForKb(id))).slice(0, 2);
+  const kbOnlySample = allKbEntries.filter(([id]) => !pairForKb(id)).slice(0, 2);
+  const demoTables = [...mergedSample, ...kbOnlySample].map(([id, table]) => ({
+    id,
+    table: resolveTableFavorite(id, table, pdfTitleById),
+  }));
 
   const tabHref = (tab: DevFavoriteTab) => `/dev/favorites?tab=${tab}`;
 
@@ -134,7 +141,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
           {activeTab === "tables" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
-                收藏常用的表格，方便隨時回來複習。手機可在「放大閱讀」中按星號收藏。
+                收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
               </p>
               <TableFavoriteList items={demoTables} />
             </>

@@ -23,6 +23,9 @@ function load(file, mocks = {}) {
 }
 const routes = load("src/lib/routes.ts");
 const redirects = load("src/lib/site-redirect.ts", { "./routes": routes, "next/server": { NextResponse } });
+const tablePairs = load("src/lib/table-pairs.ts", {
+  "../data/table-pairs.json": { default: JSON.parse(readFileSync(resolve(root, "src/data/table-pairs.json"), "utf8")) },
+});
 function callback(exchange) {
   return load("src/app/(site)/auth/callback/route.ts", {
     "@/lib/routes": routes,
@@ -71,6 +74,7 @@ function proxy({ loggedIn = false, mock = false } = {}) {
     "@/lib/routes": routes,
     "@/lib/site-redirect": redirects,
     "@/lib/site-mode": { isMockOnly: () => mock },
+    "@/lib/table-pairs": tablePairs,
     "@supabase/ssr": { createServerClient: (_url, _key, options) => ({ auth: { getClaims: async () => {
       options.cookies.setAll([{ name: "test-session", value: "refreshed", options: { path: "/", sameSite: "lax" } }]);
       return { data: { claims: loggedIn ? { sub: "test-user" } : null } };
@@ -115,6 +119,18 @@ test("authenticated pages remain accessible and mock-site redirects retain the b
   assert.equal(mock.headers.get("location"), "http://macbook-air.local:3000/mock-exam");
 });
 
+
+test("merged /tables/knowledge/<kb> redirects 307 to /tables/<tbl> and preserves query", async () => {
+  const merged = await proxy()(request("/tables/knowledge/kb-abg-interpretation-777c1d75?returnTo=%2Fsearch%3Fq%3DABG"));
+  assert.equal(merged.status, 307);
+  assert.equal(
+    merged.headers.get("location"),
+    "http://macbook-air.local:3000/tables/tbl_acid_base_disorders?returnTo=%2Fsearch%3Fq%3DABG",
+  );
+  const kbOnly = await proxy()(request("/tables/knowledge/kb-unmerged-example-00000000"));
+  assert.equal(kbOnly.status, 200);
+  assert.equal(kbOnly.headers.get("location"), null);
+});
 
 test("proxy ignores untrusted Host and preserves production request origin", () => {
   const foreign = new NextRequest("http://0.0.0.0:3000/mistakes", { headers: { host: "evil.example" } });

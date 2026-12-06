@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BookOpen, Star } from "lucide-react";
-import { getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
+import { getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { resolveTableFavorite } from "@/lib/table-pairs";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
 import { FavoriteCount } from "@/components/favorites/FavoriteCount";
 import { hrefFor, knowledgeIndex, previewFor } from "@/lib/knowledge";
@@ -61,13 +62,15 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const nextQuery = nextParams.toString();
   await requireUser(nextQuery ? `/favorites?${nextQuery}` : "/favorites");
 
-  const [index, devMode, knowledgeRows, tableRows, tableIndex] = await Promise.all([
+  const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([
     loadNotebookIndex("favorites"),
     getDevMode(),
     getKnowledgeFavorites(),
     getTableFavorites(),
     activeTab === "tables" ? loadKnowledgeTableIndex() : Promise.resolve(null),
+    activeTab === "tables" ? getAllTables() : Promise.resolve(null),
   ]);
+  const pdfTitleById = new Map((allTables ?? []).map((t) => [t.id, t.title]));
   const knowledgeGroups = activeTab === "knowledge" ? groupKnowledgeFavorites(knowledgeRows) : [];
   const { subjects, countsBySubject, totals } = index;
 
@@ -137,12 +140,12 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
           {activeTab === "tables" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
-                收藏常用的表格，方便隨時回來複習。手機可在「放大閱讀」中按星號收藏。
+                收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
               </p>
               <TableFavoriteList
                 items={tableRows.map(({ table_id }) => ({
                   id: table_id,
-                  table: tableIndex?.[table_id] ?? null,
+                  table: resolveTableFavorite(table_id, tableIndex?.[table_id] ?? null, pdfTitleById),
                 }))}
               />
             </>

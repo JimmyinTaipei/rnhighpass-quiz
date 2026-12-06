@@ -3,6 +3,7 @@ import { Table2 } from "lucide-react";
 import type { KnowledgeTableRef } from "@/lib/knowledge/tables";
 import { CATEGORY_LABELS, type KnowledgeCategory } from "@/lib/knowledge/types";
 import { Chip, FOCUS, SectionTitle } from "@/components/ui/primitives";
+import { canonicalTableHref } from "@/lib/table-pairs";
 import { cn } from "@/lib/utils";
 
 export interface KnowledgeTableGroup {
@@ -53,7 +54,7 @@ export function KnowledgeTablesBrowser({
               {g.tables.map((t) => (
                 <Link
                   key={t.id}
-                  href={`/tables/knowledge/${encodeURIComponent(t.id)}`}
+                  href={canonicalTableHref(t.id)}
                   className={cn(
                     "flex items-start gap-2 rounded-card border border-line bg-card p-3 text-ui text-ink-strong transition-colors duration-(--dur-fast) hover:bg-hover",
                     FOCUS,

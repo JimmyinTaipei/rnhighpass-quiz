@@ -8,7 +8,7 @@ import {
   compareQuestionHits, knowledgeDoc, matchKnowledge, matchQuestion, matchTitled, norm, queryTerms, questionDoc,
   type KnowledgeDoc, type KnowledgeEntry, type QuestionDoc, type QuestionRow, type TableRow,
 } from "./match";
-import { tablePairKey } from "../table-pairs";
+import { pairForKb } from "../table-pairs";
 import type { KnowledgeGroup, PackRef, SearchQuery, SearchResponse, SearchRequest, SearchResults, QuestionHit, TableHit, PackName } from "./protocol";
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
@@ -16,7 +16,7 @@ const scope = self as unknown as DedicatedWorkerGlobalScope;
 type Pack =
   | { kind: "questions"; subject: string; docs: QuestionDoc[]; byId: Map<string, QuestionRow> }
   | { kind: "knowledge"; docs: KnowledgeDoc[]; articles: Map<string, KnowledgeEntry> }
-  | { kind: "tables"; docs: { row: TableRow; title: string; body: string; raw: string }[] };
+  | { kind: "tables"; docs: { row: TableRow; title: string; body: string; raw: string }[]; byId: Map<string, TableRow> };
 
 const packs = new Map<PackName, Pack>();
 const loading = new Map<PackName, Promise<void>>();
@@ -38,12 +38,14 @@ function build(ref: PackRef, data: unknown): Pack {
     const entries = data as KnowledgeEntry[];
     return { kind: "knowledge", docs: entries.map(knowledgeDoc), articles: new Map(entries.filter((e) => !e.k.includes("#")).map((e) => [e.k, e])) };
   }
+  const rows = data as TableRow[];
   return {
     kind: "tables",
-    docs: (data as TableRow[]).map((row) => {
+    docs: rows.map((row) => {
       const raw = [row[4], row[5], row[6]].filter(Boolean).join("\n");
       return { row, title: norm(row[1]), body: norm(raw), raw };
     }),
+    byId: new Map(rows.map((row) => [row[0], row])),
   };
 }
 
@@ -88,6 +90,7 @@ function run(q: SearchQuery): SearchResults {
 
   // 表格：比較表＋知識庫表格(知識庫表格不屬於任何科目，選了科目就不列)
   const tables: (TableHit & { rank: number })[] = [];
+  const hitComparisonIds = new Set<string>();
   const tablesPack = packs.get("tables");
   if (tablesPack?.kind === "tables" && !ref) {
     for (const doc of tablesPack.docs) {
@@ -97,6 +100,7 @@ function run(q: SearchQuery): SearchResults {
       bump(subject);
       if (q.subject && subject !== q.subject && !chapterIds.some((c) => q.subjectChapters?.includes(c))) continue;
       if (q.chapter != null && !chapterIds.includes(q.chapter)) continue;
+      hitComparisonIds.add(id);
       tables.push({ id, title, kind: "comparison", subject, where: hit.where, snippet: hit.snippet, rank: hit.rank });
     }
   }
@@ -111,7 +115,28 @@ function run(q: SearchQuery): SearchResults {
       if (!hit) continue;
       const e = doc.entry;
       if (e.tableId) {
-        tables.push({ id: e.tableId, title: doc.ownTitle, kind: "knowledge", article: e.s, where: hit.rank <= 4 ? "標題" : "內容", snippet: hit.snippet, rank: hit.rank <= 4 ? 0 : 1 });
+        const where = hit.rank <= 4 ? "標題" : "內容";
+        const rank = hit.rank <= 4 ? 0 : 1;
+        // 已合併的一對(B-4)一律連正式比較表頁 `/tables/<tbl_…>`，兩邊都命中時只留一次
+        const pair = pairForKb(e.tableId);
+        if (pair) {
+          if (!hitComparisonIds.has(pair.pdf)) {
+            hitComparisonIds.add(pair.pdf);
+            const cmpRow = tablesPack?.kind === "tables" ? tablesPack.byId.get(pair.pdf) : undefined;
+            tables.push({
+              id: pair.pdf,
+              title: cmpRow?.[1] ?? doc.ownTitle,
+              kind: "comparison",
+              subject: cmpRow?.[2],
+              article: cmpRow ? undefined : e.s,
+              where,
+              snippet: hit.snippet,
+              rank,
+            });
+          }
+          continue;
+        }
+        tables.push({ id: e.tableId, title: doc.ownTitle, kind: "knowledge", article: e.s, where, snippet: hit.snippet, rank });
         continue;
       }
       if (q.knowledgeType && e.c !== q.knowledgeType) continue;
@@ -135,12 +160,6 @@ function run(q: SearchQuery): SearchResults {
       knowledge.push(group);
     }
     knowledge.sort((a, b) => (a as KnowledgeGroup & { rank: number }).rank - (b as KnowledgeGroup & { rank: number }).rank || b.count - a.count || a.title.localeCompare(b.title, "zh-Hant"));
-  }
-  // 已合併的一對(C2)只列一次：兩張都命中時留知識庫表格(連到網頁表格頁)
-  const kbHits = new Set(tables.filter((t) => t.kind === "knowledge").map((t) => t.id));
-  for (let i = tables.length - 1; i >= 0; i--) {
-    const t = tables[i];
-    if (t.kind === "comparison" && kbHits.has(tablePairKey(t.id))) tables.splice(i, 1);
   }
   tables.sort((a, b) => a.rank - b.rank || a.title.localeCompare(b.title, "zh-Hant"));
 
