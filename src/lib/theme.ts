@@ -27,11 +27,11 @@ function isLightOnlyPath(pathname: string): boolean {
 }
 
 /** 同步 <meta name="theme-color">，讓手動切換淺／深色與跟隨系統時手機狀態列顏色都正確 */
-export function syncThemeColorMeta(theme: ThemePreference) {
+export function syncThemeColorMeta(theme: ThemePreference, pathname?: string) {
   if (typeof document === "undefined") return;
   const metas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
   if (metas.length === 0) return;
-  const forceLight = isLightOnlyPath(window.location.pathname);
+  const forceLight = isLightOnlyPath(pathname ?? window.location.pathname);
   const effective: ThemePreference = forceLight ? "light" : theme;
   metas.forEach((meta) => {
     const media = meta.getAttribute("media") ?? "";
