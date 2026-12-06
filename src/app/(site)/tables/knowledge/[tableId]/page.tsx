@@ -1,15 +1,10 @@
-import { Suspense } from "react";
-import { TableBackLink } from "@/components/search/TableBackLink";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { renderHast } from "@/components/learn/ArticleRenderer";
-import { FavoriteButton } from "@/components/favorites/FavoriteButton";
-import { PageHeader } from "@/components/ui/page";
-import { FOCUS } from "@/components/ui/primitives";
+import { TableDetailLayout } from "@/components/tables/TableDetailLayout";
 import { loadKnowledgeTable, loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
-import { pairForKb } from "@/lib/table-pairs";
-import { cn } from "@/lib/utils";
+import { CATEGORY_LABELS } from "@/lib/knowledge/types";
+import { canonicalTableHref, pairForKb } from "@/lib/table-pairs";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -19,49 +14,40 @@ type Props = { params: Promise<{ tableId: string }> };
 export async function generateStaticParams() {
   const index = await loadKnowledgeTableIndex();
   if (!index) throw new Error("缺少知識表格索引，請先執行 knowledge:build");
-  return Object.keys(index).map((tableId) => ({ tableId }));
+  // 已合併的 294 張正式頁在 `/tables/<tbl_…>`，由 proxy.ts 307 轉址，這裡只靜態輸出僅知識頁有的表
+  return Object.keys(index)
+    .filter((tableId) => !pairForKb(tableId))
+    .map((tableId) => ({ tableId }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tableId } = await params;
-  const ref = (await loadKnowledgeTableIndex())?.[tableId];
+  const decodedId = decodeURIComponent(tableId);
+  const ref = (await loadKnowledgeTableIndex())?.[decodedId];
   return { title: ref ? ref.title : "表格不存在" };
 }
 
 export default async function KnowledgeTablePage({ params }: Props) {
   const { tableId } = await params;
-  const table = await loadKnowledgeTable(tableId);
+  const decodedId = decodeURIComponent(tableId);
+  // 防護：若直接進到此頁且屬已合併表，導向正式比較表頁
+  if (pairForKb(decodedId)) {
+    redirect(canonicalTableHref(decodedId));
+  }
+
+  const table = await loadKnowledgeTable(decodedId);
   if (!table) notFound();
   const { ref, article, content } = table;
   const sourceHref = `/learn/${ref.articleSlug}${ref.sectionId ? `#${ref.sectionId}` : ""}`;
-  // 已合併(C2)：PDF 比較表的內容和這張表相同，題目掛在那張表上
-  const pair = pairForKb(tableId);
+  const categoryLabel = CATEGORY_LABELS[article.category];
 
   return (
-    <main className="on-white mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8">
-      <Suspense fallback={null}>
-        <TableBackLink />
-      </Suspense>
-      <PageHeader
-        title={<span className="text-blue-deep">{ref.title}</span>}
-        actions={<FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite shrink-0" />}
-        meta={
-          <>
-            來源：
-            <Link href={sourceHref} className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
-              {ref.articleTitle}
-            </Link>
-            {pair && pair.questions > 0 && (
-              <>
-                ・
-                <Link href={`/tables/${encodeURIComponent(pair.pdf)}`} className={cn("rounded-chip text-blue-deep hover:underline", FOCUS)}>
-                  用到這張表的題目（{pair.questions} 題）
-                </Link>
-              </>
-            )}
-          </>
-        }
-      />
+    <TableDetailLayout
+      subtitle={categoryLabel ? `知識庫表格・${categoryLabel}` : "知識庫表格"}
+      title={ref.title}
+      favoriteId={decodedId}
+      source={{ href: sourceHref, articleTitle: ref.articleTitle }}
+    >
       <div className="kb-prose">
         {renderHast(content, {
           article,
@@ -76,6 +62,6 @@ export default async function KnowledgeTablePage({ params }: Props) {
           tableStandalone: true,
         })}
       </div>
-    </main>
+    </TableDetailLayout>
   );
 }

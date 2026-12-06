@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { isProtectedPath, legacyMistakesRedirect, loginRedirectPath } from '@/lib/routes'
 import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
+import { mergedKnowledgeTableRedirect } from '@/lib/table-pairs'
 
 // Next.js 16 把 middleware.ts 改名為 proxy.ts(export 函式名稱也改成 proxy)。
 // 這裡負責每個請求前刷新 Supabase session,維持登入狀態。
@@ -15,6 +16,12 @@ export async function proxy(request: NextRequest) {
       return NextResponse.next({ request })
     }
     return redirectFromProxy('/mock-exam', request)
+  }
+
+  // 已合併的知識頁表格網址 `/tables/knowledge/<kb-…>` 307 轉到比較表正式頁 `/tables/<tbl_…>`（公開頁，免先打一次 Supabase）
+  const canonicalTableTarget = mergedKnowledgeTableRedirect(request.nextUrl.pathname, request.nextUrl.search)
+  if (canonicalTableTarget) {
+    return redirectFromProxy(canonicalTableTarget, request)
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL

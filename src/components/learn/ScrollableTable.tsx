@@ -14,11 +14,14 @@ export function ScrollableTable({
   "data-table-id": tableId,
   "data-table-title": title,
   standalone = false,
+  standaloneHref,
   ...props
 }: React.ComponentProps<"table"> & {
   "data-table-id"?: string;
   "data-table-title"?: string;
   standalone?: boolean;
+  /** 正式獨立頁網址（已合併為 `/tables/<tbl_…>`，僅知識頁為 `/tables/knowledge/<kb-…>`） */
+  standaloneHref?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [overflowing, setOverflowing] = useState(false);
@@ -47,7 +50,7 @@ export function ScrollableTable({
   const canExpand = !!tableId && !!title && !standalone;
 
   return (
-    <div className="kb-table-block relative my-4 min-w-0 max-w-full">
+    <div className={`kb-table-block relative min-w-0 max-w-full${standalone ? "" : " my-4"}`}>
       {canExpand && (
         <div className="kb-table-toolbar" aria-label="表格操作">
           <button type="button" className="kb-table-expand" onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpen(true); }} aria-haspopup="dialog" aria-label={`放大閱讀：${title}`}>
@@ -60,7 +63,7 @@ export function ScrollableTable({
       )}
       <div
         ref={ref}
-        className={`kb-table-wrap overflow-x-auto rounded-btn border border-card-border${canExpand ? " kb-table-with-actions" : ""}`}
+        className={`kb-table-wrap overflow-x-auto ${standalone ? "rounded-card border border-line" : "rounded-btn border border-card-border"}${canExpand ? " kb-table-with-actions" : ""}`}
         tabIndex={0}
         role="region"
         aria-label={`${title ?? "表格"}，可左右捲動`}
@@ -78,7 +81,7 @@ export function ScrollableTable({
         </span>
       )}
       {open && tableId && title && (
-        <TableReader tableId={tableId} title={title} onClose={() => setOpen(false)}>
+        <TableReader tableId={tableId} title={title} standaloneHref={standaloneHref} onClose={() => setOpen(false)}>
           <div className="kb-table-wrap overflow-x-auto rounded-btn border border-card-border" tabIndex={0} role="region" aria-label={`${title}，可左右捲動`}>
             {table}
           </div>

@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getTable } from "@/lib/data";
+import { favoriteTableIdForPdf } from "@/lib/table-pairs";
 
 /**
  * 比較表內容的按需載入端點，給 TableModalLink 在使用者「點開」時才抓。
@@ -19,5 +20,8 @@ export async function GET(
   if (!table) {
     return Response.json({ error: "not_found" }, { status: 404 });
   }
-  return Response.json(table);
+  return Response.json({
+    ...table,
+    favoriteId: favoriteTableIdForPdf(table.id),
+  });
 }

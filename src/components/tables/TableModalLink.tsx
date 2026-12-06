@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Table2, X } from "lucide-react";
 import type { ComparisonTable } from "@/lib/types";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ComparisonTableView } from "./ComparisonTableView";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { overlayMotion } from "@/lib/motion";
@@ -23,10 +24,12 @@ interface TableModalLinkProps {
  * 內容是按需從 /api/tables/[tableId] 抓的（抓過就留在 state），
  * 避免把整章十幾張表的內容都塞進頁面 payload。
  */
+type TableModalPayload = ComparisonTable & { favoriteId?: string | null };
+
 export function TableModalLink({ tableId, title, variant = "inline" }: TableModalLinkProps) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
-  const [table, setTable] = useState<ComparisonTable | null>(null);
+  const [table, setTable] = useState<TableModalPayload | null>(null);
   const [error, setError] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -40,7 +43,7 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
       try {
         const res = await fetch(`/api/tables/${encodeURIComponent(tableId)}`);
         if (!res.ok) throw new Error("fetch failed");
-        const data = (await res.json()) as ComparisonTable;
+        const data = (await res.json()) as TableModalPayload;
         if (!cancelled) setTable(data);
       } catch {
         if (!cancelled) setError(true);
@@ -114,12 +117,22 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
               className="on-white w-full max-w-5xl rounded-card border border-line bg-card shadow-pop"
             >
               <div className="flex items-start justify-between gap-3 border-b border-line p-4">
-                <h2 id={headingId} className="text-title font-bold text-subj-deep">
+                <h2 id={headingId} className="min-w-0 flex-1 text-title font-bold text-subj-deep">
                   {title}
                 </h2>
-                <IconButton ref={closeRef} label="關閉" onClick={() => setOpen(false)}>
-                  <X size={20} aria-hidden />
-                </IconButton>
+                <div className="flex shrink-0 items-center gap-1">
+                  {table?.favoriteId && (
+                    <FavoriteButton
+                      questionId={table.favoriteId}
+                      kind="table"
+                      label="這張表格"
+                      className="kb-table-favorite shrink-0"
+                    />
+                  )}
+                  <IconButton ref={closeRef} label="關閉" onClick={() => setOpen(false)}>
+                    <X size={20} aria-hidden />
+                  </IconButton>
+                </div>
               </div>
 
               <div className="p-4">

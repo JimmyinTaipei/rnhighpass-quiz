@@ -12,9 +12,11 @@ export function useTableReaderClose() {
 }
 
 /** Native modal dialog supplies focus trapping and makes the underlying panel inert. */
-export function TableReader({ tableId, title, onClose, children }: {
+export function TableReader({ tableId, title, standaloneHref, onClose, children }: {
   tableId: string;
   title: string;
+  /** 正式獨立頁網址（已合併為 `/tables/<tbl_…>`，僅知識頁為 `/tables/knowledge/<kb-…>`） */
+  standaloneHref?: string;
   onClose: () => void;
   children: React.ReactNode;
 }) {
@@ -63,7 +65,7 @@ export function TableReader({ tableId, title, onClose, children }: {
           </header>
           <div className="kb-table-reader-content kb-prose">{children}</div>
           <footer className="shrink-0 border-t border-card-border px-4 py-3 text-ui">
-            <Link href={`/tables/knowledge/${tableId}`} className="text-accent hover:underline" onClick={onClose}>開啟獨立頁面</Link>
+            <Link href={standaloneHref ?? `/tables/knowledge/${encodeURIComponent(tableId)}`} className="text-accent hover:underline" onClick={onClose}>開啟獨立頁面</Link>
           </footer>
         </div>
       </dialog>

@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { questionCountText } from "@/lib/question-sets";
-import { TableBackLink } from "@/components/search/TableBackLink";
 import Link from "next/link";
 import { FileDown } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
+import { TableDetailLayout } from "@/components/tables/TableDetailLayout";
 import { TableEditForm } from "@/components/admin/TableEditForm";
 import { ReportButton } from "@/components/report/ReportButton";
-import { PageHeader } from "@/components/ui/page";
-import { Badge, Card, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { Badge, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { getDevMode } from "@/lib/dev-mode";
 import { getAllChapters, getQuestionsForTable, getSubjects, getTable } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
-import { pairForPdf } from "@/lib/table-pairs";
+import { favoriteTableIdForPdf, pairForPdf } from "@/lib/table-pairs";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
 
@@ -61,46 +59,43 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
     .sort((a, b) => b.count - a.count);
 
   const scopeLabel = table.scope === "shared" ? "跨科共用" : (ownSubject?.name ?? table.subject_id ?? "");
+  const favoriteId = favoriteTableIdForPdf(table.id);
 
   return (
-    <main data-group={group} className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8">
-      <Card as="div" className="flex-1">
-        <Suspense fallback={null}>
-          <TableBackLink />
-        </Suspense>
-        <PageHeader
-          subtitle={`比較表・${scopeLabel}`}
-          title={<span className="text-subj-deep">{table.title}</span>}
-          actions={
-            <>
-              <LinkButton
-                href={`/print/tables/${encodeURIComponent(table.id)}`}
-                target="_blank"
-                variant="gray"
-                icon={FileDown}
-              >
-                匯出 PDF
-              </LinkButton>
-              {/* 全站同一規則：回報用旗子圖示，放在標題右邊 */}
-              <ReportButton tableId={table.id} targetLabel={`比較表：${table.title}`} />
-            </>
-          }
-        />
-
-        {kbRef && (
-          <p className="mb-4 text-ui text-ink-muted">
-            出自
-            <Link href={`/learn/${kbRef.articleSlug}${kbRef.sectionId ? `#${kbRef.sectionId}` : ""}`} className={cn("mx-1 rounded-chip text-blue-deep hover:underline", FOCUS)}>
-              〈{kbRef.articleTitle}〉
-            </Link>
-            ，與知識頁的表格內容相同
-            {devMode && pair?.primary === "kb" && "；這張表的內容在知識頁維護，這裡不能編輯"}
-          </p>
-        )}
-        {editable && <TableEditForm key={table.edited_at ?? "orig"} table={table} />}
-        <ComparisonTableView table={table} />
-
-        {chapterRows.length > 0 && (
+    <TableDetailLayout
+      group={group}
+      subtitle={`比較表・${scopeLabel}`}
+      title={table.title}
+      favoriteId={favoriteId}
+      actions={
+        <>
+          <LinkButton
+            href={`/print/tables/${encodeURIComponent(table.id)}`}
+            target="_blank"
+            variant="gray"
+            icon={FileDown}
+          >
+            匯出 PDF
+          </LinkButton>
+          {/* 全站同一規則：回報用旗子圖示，放在標題右邊 */}
+          <ReportButton tableId={table.id} targetLabel={`比較表：${table.title}`} />
+        </>
+      }
+      source={
+        kbRef
+          ? {
+              href: `/learn/${kbRef.articleSlug}${kbRef.sectionId ? `#${kbRef.sectionId}` : ""}`,
+              articleTitle: kbRef.articleTitle,
+              note:
+                devMode && pair?.primary === "kb"
+                  ? "，與知識頁的表格內容相同；這張表的內容在知識頁維護，這裡不能編輯"
+                  : "，與知識頁的表格內容相同",
+            }
+          : undefined
+      }
+      beforeTable={editable ? <TableEditForm key={table.edited_at ?? "orig"} table={table} /> : undefined}
+      afterTable={
+        chapterRows.length > 0 ? (
           <section className="mt-8">
             <SectionTitle className="mb-3">
               {questionCountText("S8", questions.length)}・各章分佈
@@ -132,8 +127,10 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
               ))}
             </div>
           </section>
-        )}
-      </Card>
-    </main>
+        ) : undefined
+      }
+    >
+      <ComparisonTableView table={table} />
+    </TableDetailLayout>
   );
 }
