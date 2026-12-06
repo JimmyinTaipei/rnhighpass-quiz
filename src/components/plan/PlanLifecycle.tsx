@@ -8,16 +8,21 @@ import { Button, IconButton } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { getNextNationalExam, todayTaipeiIso, type ExamCalendarEntry } from "@/data/exam-calendar";
 import {
+  archiveExpiredGuestSchoolPlans,
   clearGuestPlan,
+  clearGuestSchoolPlans,
   hasEndedPromptBeenAsked,
   markEndedPromptAsked,
   readGuestPlan,
+  readGuestSchoolPlans,
   saveGuestPlan,
   useGuestPlan,
 } from "@/lib/guest-plan";
 import {
+  archiveExpiredSchoolPlans,
   archiveNationalPlan,
   syncGuestNationalPlan,
+  syncGuestSchoolPlans,
   updateNationalPlanDate,
 } from "@/lib/plan-actions";
 import { endedPromptKey, isExamDatePast } from "@/lib/plans";
@@ -117,8 +122,10 @@ export function PlanLifecycle() {
   const [pendingAction, setPendingAction] = useState<"archive" | "reschedule" | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const syncAttemptedRef = useRef(false);
+  const schoolSyncAttemptedRef = useRef(false);
+  const schoolArchiveAttemptedRef = useRef(false);
 
-  // 1. 登入後同步未登入階段存在 localStorage 的目標
+  // 1a. 登入後同步未登入階段存在 localStorage 的國考目標
   useEffect(() => {
     if (!viewer.loggedIn) {
       syncAttemptedRef.current = false;
@@ -154,6 +161,69 @@ export function PlanLifecycle() {
       alive = false;
     };
   }, [viewer, router, toast]);
+
+  // 1b. 登入後同步未登入階段存在 localStorage 的學校考試目標
+  useEffect(() => {
+    if (!viewer.loggedIn) {
+      schoolSyncAttemptedRef.current = false;
+      return;
+    }
+    if (viewer.loading || schoolSyncAttemptedRef.current) return;
+
+    const pendingGuestSchools = readGuestSchoolPlans();
+    if (pendingGuestSchools.length === 0) return;
+
+    schoolSyncAttemptedRef.current = true;
+    let alive = true;
+
+    void syncGuestSchoolPlans(
+      pendingGuestSchools.map((p) => ({
+        title: p.title,
+        examDate: p.examDate,
+        scope: p.scope,
+        status: p.status,
+      })),
+    ).then((res) => {
+      if (!alive) return;
+      if (res.ok) {
+        clearGuestSchoolPlans();
+        if (res.importedCount > 0) {
+          toast(`已將這台裝置的 ${res.importedCount} 場學校考試同步到帳號`);
+        }
+        void viewer.refresh();
+        router.refresh();
+      }
+    });
+
+    return () => {
+      alive = false;
+    };
+  }, [viewer, router, toast]);
+
+  // 1c. 學校考試日期過後自動移到「已結束」（status 改 archived），不詢問
+  useEffect(() => {
+    if (!isClient || viewer.loading) return;
+    if (!viewer.loggedIn) {
+      schoolArchiveAttemptedRef.current = false;
+      archiveExpiredGuestSchoolPlans(todayTaipeiIso());
+      return;
+    }
+    if (!viewer.hasExpiredSchoolPlans || schoolArchiveAttemptedRef.current) return;
+
+    schoolArchiveAttemptedRef.current = true;
+    let alive = true;
+    void archiveExpiredSchoolPlans().then((res) => {
+      if (!alive || !res.ok) return;
+      if (res.archivedCount > 0) {
+        void viewer.refresh();
+        router.refresh();
+      }
+    });
+
+    return () => {
+      alive = false;
+    };
+  }, [isClient, viewer, router]);
 
   // 2. 判斷是否有考試日已過的進行中目標
   const todayIso = isClient ? todayTaipeiIso() : "";

@@ -1,4 +1,4 @@
-// 國考目標（D-2／D-3，docs/specs/d-line-plan.md、study-modes.md 第二、四節）。
+// 考試目標：國考目標（D-2～D-4）＋學校考試目標（A-1，docs/specs/study-modes.md 第二、三、四節）。
 // 純函式與型別，server／client 共用，不 import server-only 模組。
 
 import type { QuestionState } from "./answer-state";
@@ -19,19 +19,47 @@ export interface NationalPlanScope {
   groups: ExamGroupId[];
 }
 
-export interface UserPlan {
+export interface SchoolPlanScope {
+  /** 分章科目 id，如 '07_內外' */
+  subjectId: string;
+  /** 所選章節 id（至少 1 章，去重排序） */
+  chapterIds: number[];
+  /** 梯次起點（含）；from 與 to 皆為 null 代表「跟隨全域題目範圍」；選「全部」時寫最早、最新梯次 */
+  from: string | null;
+  /** 梯次終點（含） */
+  to: string | null;
+}
+
+export interface BasePlan {
   id: string;
-  kind: PlanKind;
   title: string;
-  /** YYYY-MM-DD；未設定為 null */
+  /** YYYY-MM-DD；未設定為 null（學校考試必填） */
   examDate: string | null;
-  scope: NationalPlanScope;
   status: PlanStatus;
   createdAt: string;
   updatedAt: string;
 }
 
+export interface NationalPlan extends BasePlan {
+  kind: "national";
+  scope: NationalPlanScope;
+}
+
+export interface SchoolPlan extends BasePlan {
+  kind: "school";
+  scope: SchoolPlanScope;
+}
+
+/** 國考目標型別（保留既有別名，維持 D-2～D-4 呼叫端相容） */
+export type UserPlan = NationalPlan;
+
+export type AnyUserPlan = NationalPlan | SchoolPlan;
+
 export const DEFAULT_NATIONAL_PLAN_TITLE = "護理師國考";
+/** 進行中的學校考試目標上限（A-1：server action 與未登入 localStorage 一致把關） */
+export const MAX_ACTIVE_SCHOOL_PLANS = 12;
+export const MAX_SCHOOL_PLAN_TITLE_LEN = 60;
+export const MAX_HOME_SCHOOL_PLANS_VISIBLE = 3;
 
 const GROUP_SET = new Set<string>(EXAM_GROUP_ORDER);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -148,8 +176,7 @@ export function normalizeNationalScope(raw: unknown): NationalPlanScope {
   return { from, to, groups };
 }
 
-/** 把資料庫 user_plans 的一列轉成前端型別 */
-export function parseUserPlanRow(row: {
+export interface RawUserPlanRow {
   id: string;
   kind: string;
   title: string;
@@ -158,10 +185,13 @@ export function parseUserPlanRow(row: {
   status: string;
   created_at: string;
   updated_at: string;
-}): UserPlan {
+}
+
+/** 把資料庫 user_plans 的國考列轉成前端型別 */
+export function parseUserPlanRow(row: RawUserPlanRow): NationalPlan {
   return {
     id: row.id,
-    kind: row.kind === "school" ? "school" : "national",
+    kind: "national",
     title: row.title || DEFAULT_NATIONAL_PLAN_TITLE,
     examDate: row.exam_date,
     scope: normalizeNationalScope(row.scope),
@@ -619,4 +649,331 @@ export function isMissingTableError(
     msg.includes(tableName.toLowerCase()) &&
     (msg.includes("does not exist") || msg.includes("could not find"))
   );
+}
+
+// ===== A-1：期中期末模式（學校考試目標）=====
+
+/** 學校考試預設名稱：「科目名＋期中考」 */
+export function defaultSchoolPlanTitle(subjectName: string): string {
+  const clean = subjectName.trim();
+  return clean ? `${clean} 期中考` : "期中考";
+}
+
+/** 正規化學校考試範圍（科目、去重排序章節 ID、梯次起訖） */
+export function normalizeSchoolScope(raw: unknown): SchoolPlanScope {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const subjectId = typeof obj.subjectId === "string" ? obj.subjectId.trim() : "";
+
+  const rawChapters = Array.isArray(obj.chapterIds) ? obj.chapterIds : [];
+  const chapterSet = new Set<number>();
+  for (const item of rawChapters) {
+    const n = typeof item === "number" ? item : typeof item === "string" ? Number(item) : NaN;
+    if (Number.isInteger(n) && n > 0) chapterSet.add(n);
+  }
+  const chapterIds = [...chapterSet].sort((a, b) => a - b);
+
+  let from = typeof obj.from === "string" && isValidSittingKey(obj.from) ? obj.from : null;
+  let to = typeof obj.to === "string" && isValidSittingKey(obj.to) ? obj.to : null;
+  if (from && to && from > to) [from, to] = [to, from];
+
+  return { subjectId, chapterIds, from, to };
+}
+
+/** 是否為「跟隨全域題目範圍」（from 與 to 皆為 null） */
+export function isSchoolScopeFollowGlobal(scope: Pick<SchoolPlanScope, "from" | "to">): boolean {
+  return scope.from === null && scope.to === null;
+}
+
+/** 「全部」梯次範圍：最早與最新梯次鍵 */
+export function allSittingsRange(
+  sittings: readonly string[] = ALL_SITTINGS,
+): { from: string | null; to: string | null } {
+  if (sittings.length === 0) return { from: null, to: null };
+  return { from: sittings[0], to: sittings[sittings.length - 1] };
+}
+
+/** 解析學校考試目前生效的梯次篩選（from/to 為 null 時吃全域題目範圍） */
+export function resolveSchoolSittingFilter(
+  scope: Pick<SchoolPlanScope, "from" | "to">,
+  globalScope: SittingFilter | null,
+): SittingFilter {
+  if (isSchoolScopeFollowGlobal(scope)) {
+    return globalScope ?? { from: null, to: null };
+  }
+  return { from: scope.from, to: scope.to };
+}
+
+/** 從分章科目 ID（如 '07_內外'）推算對應五考科代碼，供 server 端精簡篩選作答狀態 */
+export function subjectIdToExamGroup(subjectId: string): ExamGroupId | null {
+  const m = /^(\d{2})_/.exec(subjectId);
+  if (!m) return null;
+  const idx = Number(m[1]);
+  if (idx >= 1 && idx <= 4) return "BM";
+  if (idx >= 5 && idx <= 6) return "FA";
+  if (idx === 7) return "MS";
+  if (idx >= 8 && idx <= 9) return "OP";
+  if (idx >= 10 && idx <= 11) return "PC";
+  return null;
+}
+
+/** 把資料庫 user_plans 的學校考試列轉成前端型別；格式不完整時回 null */
+export function parseSchoolPlanRow(row: RawUserPlanRow): SchoolPlan | null {
+  if (row.kind !== "school") return null;
+  const scope = normalizeSchoolScope(row.scope);
+  if (!scope.subjectId || scope.chapterIds.length === 0) return null;
+  return {
+    id: row.id,
+    kind: "school",
+    title: row.title.trim() || "學校考試",
+    examDate: row.exam_date,
+    scope,
+    status: row.status === "archived" ? "archived" : "active",
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+/** 學校考試有效狀態：考試日已過自動視為 archived（已結束） */
+export function effectiveSchoolPlanStatus(
+  plan: Pick<SchoolPlan, "status" | "examDate">,
+  todayIso: string,
+): PlanStatus {
+  if (plan.status === "archived") return "archived";
+  if (isExamDatePast(plan.examDate, todayIso)) return "archived";
+  return "active";
+}
+
+/** 進行中學校考試排序：考試日期由近到遠（同日以建立時間舊到新） */
+export function sortActiveSchoolPlans(plans: readonly SchoolPlan[]): SchoolPlan[] {
+  return [...plans].sort((a, b) => {
+    const da = a.examDate ?? "9999-12-31";
+    const db = b.examDate ?? "9999-12-31";
+    return (
+      da.localeCompare(db) ||
+      a.createdAt.localeCompare(b.createdAt) ||
+      a.title.localeCompare(b.title, "zh-Hant")
+    );
+  });
+}
+
+/** 已結束學校考試排序：考試日期由近（剛考完）到遠 */
+export function sortArchivedSchoolPlans(plans: readonly SchoolPlan[]): SchoolPlan[] {
+  return [...plans].sort((a, b) => {
+    const da = a.examDate ?? "0000-01-01";
+    const db = b.examDate ?? "0000-01-01";
+    return db.localeCompare(da) || b.updatedAt.localeCompare(a.updatedAt);
+  });
+}
+
+export interface PartitionedSchoolPlans {
+  active: SchoolPlan[];
+  archived: SchoolPlan[];
+  /** 原始 status 仍為 active、但考試日已過的學校考試 ID */
+  expiredActiveIds: string[];
+}
+
+/** 將學校考試分為進行中與已結束（考試日過後自動移到已結束，不詢問） */
+export function partitionSchoolPlans(
+  plans: readonly SchoolPlan[],
+  todayIso: string,
+): PartitionedSchoolPlans {
+  const active: SchoolPlan[] = [];
+  const archived: SchoolPlan[] = [];
+  const expiredActiveIds: string[] = [];
+
+  for (const plan of plans) {
+    if (plan.status === "archived") {
+      archived.push(plan);
+    } else if (isExamDatePast(plan.examDate, todayIso)) {
+      expiredActiveIds.push(plan.id);
+      archived.push({ ...plan, status: "archived" });
+    } else {
+      active.push(plan);
+    }
+  }
+
+  return {
+    active: sortActiveSchoolPlans(active),
+    archived: sortArchivedSchoolPlans(archived),
+    expiredActiveIds,
+  };
+}
+
+/** 依指定梯次篩選，從 quiz-index.json 計算各科目與各章節的主章題數（去重） */
+export function countChaptersInFilter(
+  index: QuizIndex,
+  filter: SittingFilter,
+): { bySubject: Map<string, number>; byChapter: Map<number, number> } {
+  const inRangeSitting = new Set<number>();
+  for (let i = 0; i < index.sittings.length; i++) {
+    if (matchesSittingKey(index.sittings[i], filter)) inRangeSitting.add(i);
+  }
+  const bySubject = new Map<string, number>();
+  const byChapter = new Map<number, number>();
+  for (const [sid, rows] of Object.entries(index.subjects)) {
+    const seen = new Set<string>();
+    let subjCount = 0;
+    for (const [id, ch, sIdx] of rows) {
+      if (!inRangeSitting.has(sIdx) || seen.has(id)) continue;
+      seen.add(id);
+      subjCount++;
+      byChapter.set(ch, (byChapter.get(ch) ?? 0) + 1);
+    }
+    bySubject.set(sid, subjCount);
+  }
+  return { bySubject, byChapter };
+}
+
+export interface SchoolChapterProgress {
+  chapterId: number;
+  total: number;
+  answered: number;
+  correct: number;
+  /** 正確率百分比（0–100，只算有作答的題；0 題作答時為 null） */
+  accuracy: number | null;
+  unanswered: number;
+}
+
+export interface SchoolPlanAnalytics {
+  effectiveFilter: SittingFilter;
+  total: number;
+  answered: number;
+  correct: number;
+  accuracy: number | null;
+  chapters: SchoolChapterProgress[];
+  byChapter: Record<number, SchoolChapterProgress>;
+}
+
+/**
+ * 計算單場學校考試的進度與各章節統計（A-1）：
+ * - 完成定義同國考：範圍內的主章題，已作答的不重複題數
+ * - 資料只讀 public/quiz-index.json 的章節欄與已有的作答狀態，不新增查詢
+ */
+export function computeSchoolPlanAnalytics(
+  index: QuizIndex,
+  scope: SchoolPlanScope,
+  globalScope: SittingFilter | null,
+  records: readonly PlanAnswerRecord[],
+): SchoolPlanAnalytics {
+  const effectiveFilter = resolveSchoolSittingFilter(scope, globalScope);
+  const answerById = new Map<string, PlanAnswerRecord>();
+  for (const r of records) {
+    const prev = answerById.get(r.questionId);
+    if (!prev || r.lastDay >= prev.lastDay) answerById.set(r.questionId, r);
+  }
+
+  const inRangeSitting = new Set<number>();
+  for (let i = 0; i < index.sittings.length; i++) {
+    if (matchesSittingKey(index.sittings[i], effectiveFilter)) inRangeSitting.add(i);
+  }
+
+  const buckets = new Map<number, { total: number; answered: number; correct: number }>();
+  for (const chId of scope.chapterIds) {
+    buckets.set(chId, { total: 0, answered: 0, correct: 0 });
+  }
+
+  const rows = index.subjects[scope.subjectId] ?? [];
+  const seen = new Set<string>();
+  for (const [id, chId, sIdx] of rows) {
+    if (!inRangeSitting.has(sIdx)) continue;
+    const bucket = buckets.get(chId);
+    if (!bucket || seen.has(id)) continue;
+    seen.add(id);
+    bucket.total++;
+    const ans = answerById.get(id);
+    if (ans) {
+      bucket.answered++;
+      if (ans.lastCorrect) bucket.correct++;
+    }
+  }
+
+  let total = 0;
+  let answered = 0;
+  let correct = 0;
+  const chapters: SchoolChapterProgress[] = [];
+  const byChapter: Record<number, SchoolChapterProgress> = {};
+
+  for (const chId of scope.chapterIds) {
+    const b = buckets.get(chId)!;
+    total += b.total;
+    answered += b.answered;
+    correct += b.correct;
+    const item: SchoolChapterProgress = {
+      chapterId: chId,
+      total: b.total,
+      answered: b.answered,
+      correct: b.correct,
+      accuracy: b.answered > 0 ? Math.round((b.correct / b.answered) * 100) : null,
+      unanswered: Math.max(0, b.total - b.answered),
+    };
+    chapters.push(item);
+    byChapter[chId] = item;
+  }
+
+  return {
+    effectiveFilter,
+    total,
+    answered,
+    correct,
+    accuracy: answered > 0 ? Math.round((correct / answered) * 100) : null,
+    chapters,
+    byChapter,
+  };
+}
+
+/** 學校考試單章「做題」連結（固定範圍時帶 from/to 覆蓋全域範圍；跟隨全域時省略讓測驗頁讀全域範圍） */
+export function schoolChapterQuizHref(
+  chapterId: number,
+  scope: Pick<SchoolPlanScope, "from" | "to">,
+  opts?: { unansweredOnly?: boolean; returnToPlan?: boolean },
+): string {
+  const qs = new URLSearchParams();
+  if (opts?.unansweredOnly) qs.set("unanswered", "1");
+  if (!isSchoolScopeFollowGlobal(scope)) {
+    if (scope.from) qs.set("from", scope.from);
+    if (scope.to) qs.set("to", scope.to);
+  }
+  if (opts?.returnToPlan) qs.set("return", "plan");
+  return `/chapters/${chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
+}
+
+/** 解析存在 localStorage 的未登入學校考試清單；格式不合法的單筆會略過 */
+export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
+  if (!Array.isArray(raw)) return [];
+  const out: SchoolPlan[] = [];
+  const seenIds = new Set<string>();
+  const nowIso = new Date().toISOString();
+
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const obj = item as Record<string, unknown>;
+    const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
+    if (!isValidIsoDate(examDate)) continue;
+    const scope = normalizeSchoolScope(obj.scope);
+    if (!scope.subjectId || scope.chapterIds.length === 0) continue;
+
+    const id =
+      typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.length <= 80
+        ? obj.id.trim()
+        : `local-school-${out.length + 1}`;
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const rawTitle = typeof obj.title === "string" ? obj.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN) : "";
+    const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
+    const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
+
+    out.push({
+      id,
+      kind: "school",
+      title: rawTitle || "學校考試",
+      examDate,
+      scope,
+      status: obj.status === "archived" ? "archived" : "active",
+      createdAt,
+      updatedAt,
+    });
+  }
+
+  return out;
 }

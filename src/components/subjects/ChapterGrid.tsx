@@ -5,6 +5,7 @@ import { subjectGroup } from "@/lib/subject-groups";
 import { MAIN_COUNT_NOTE, questionCountText } from "@/lib/question-sets";
 import { buttonClass } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page";
+import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 import { ContinueSubject } from "./ContinueSubject";
 import { ProgressMeter } from "./ProgressMeter";
 
@@ -57,7 +58,10 @@ export function ChapterGrid({ subject, chapters, questionCounts }: ChapterGridPr
             >
               <span className="flex items-start justify-between gap-3">
                 <span className="min-w-0">
-                  <span className="block text-xs font-medium text-subj-accent">{c.chapter_no}</span>
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs font-medium text-subj-accent">{c.chapter_no}</span>
+                    <SchoolPlanChapterBadge chapterId={c.id} />
+                  </span>
                   <span className="block font-medium text-subj-deep">{c.title}</span>
                 </span>
                 <span

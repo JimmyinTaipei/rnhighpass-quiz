@@ -6,6 +6,7 @@ import { Check, ChevronDown, LayoutGrid } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { overlayMotion } from "@/lib/motion";
 import type { SidebarChapter } from "@/lib/reading-nav";
+import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 
 /**
  * 章節頁目錄標題：目前的章名＋下拉選單(本科所有章，每章附主章題數)，選了就換章。
@@ -59,7 +60,12 @@ export function ChapterPicker({
         className="flex w-full items-start gap-1 rounded-chip px-2 py-1 text-left text-ui font-semibold text-subj-deep transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <span className="min-w-0 flex-1">
-          {current?.chapterNo} {current?.title}
+          <span className="flex flex-wrap items-center gap-1.5">
+            <span>
+              {current?.chapterNo} {current?.title}
+            </span>
+            <SchoolPlanChapterBadge chapterId={currentId} compact />
+          </span>
         </span>
         <ChevronDown
           size={16}
@@ -92,6 +98,7 @@ export function ChapterPicker({
                 >
                   <span className="w-10 shrink-0 tabular-nums text-muted">{c.chapterNo}</span>
                   <span className="min-w-0 flex-1">{c.title}</span>
+                  <SchoolPlanChapterBadge chapterId={c.id} iconOnly />
                   {isCurrent ? (
                     <Check size={14} className="shrink-0 self-center text-subj-accent" />
                   ) : (

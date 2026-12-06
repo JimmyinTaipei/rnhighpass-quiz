@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
+import { CheckCircle2 } from "lucide-react";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
+import { answeredIds, EMPTY_ANSWER_DATA } from "@/lib/answer-state";
 import {
+  getAnswerData,
   getChapter,
   getQuestionsByIds,
   getQuestionsByTopicIds,
@@ -24,10 +27,15 @@ export default async function ChapterQuizPage(
   const topicParam = typeof searchParams.topic === "string" ? Number(searchParams.topic) : null;
   // ?xchap=1:含跨章收錄題(章節頁勾「含跨章收錄」)；預設只有主章題(規格 A 第六節)
   const withCross = searchParams.xchap === "1";
+  // ?unanswered=1:只出還沒做過的題（A-1 學校考試目標頁「做題」入口，做法同 /quiz/paper/[paper]/[group]）
+  const unansweredOnly = searchParams.unanswered === "1";
+  const returnToPlan = searchParams.return === "plan";
   const urlFilter = parseSittingFilter(searchParams);
   const selfQuery = new URLSearchParams();
   if (topicParam) selfQuery.set("topic", String(topicParam));
   if (withCross) selfQuery.set("xchap", "1");
+  if (unansweredOnly) selfQuery.set("unanswered", "1");
+  if (returnToPlan) selfQuery.set("return", "plan");
   if (urlFilter.from) selfQuery.set("from", urlFilter.from);
   if (urlFilter.to) selfQuery.set("to", urlFilter.to);
   const user = await requireUser(`/chapters/${chapterId}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`);
@@ -37,11 +45,12 @@ export default async function ChapterQuizPage(
   const chapter = await getChapter(chapterIdNum);
   if (!chapter) notFound();
 
-  const [subject, topics, devMode, globalScope] = await Promise.all([
+  const [subject, topics, devMode, globalScope, answerData] = await Promise.all([
     getSubject(chapter.subject_id),
     getTopics(chapterIdNum),
     getDevMode(),
     getGlobalScope(),
+    unansweredOnly ? getAnswerData() : Promise.resolve(EMPTY_ANSWER_DATA),
   ]);
   const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
 
@@ -73,17 +82,21 @@ export default async function ChapterQuizPage(
 
   if (allOrderedQuestions.length === 0) notFound();
 
-  const orderedQuestions = isFiltering(sittingFilter)
+  const scopedQuestions = isFiltering(sittingFilter)
     ? allOrderedQuestions.filter((q) => matchesSitting(q, sittingFilter))
     : allOrderedQuestions;
 
-  const reviewHref = `/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`;
+  const chapterHref = `/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`;
+  const reviewHref = returnToPlan ? "/plan?tab=school" : chapterHref;
+  const reviewLabel = returnToPlan ? "回目標頁" : "回到本章";
 
-  if (orderedQuestions.length === 0) {
+  if (scopedQuestions.length === 0) {
     const allSittings = sittingsOf(allOrderedQuestions);
     const allQs = new URLSearchParams();
     if (topicParam) allQs.set("topic", String(topicParam));
     if (withCross) allQs.set("xchap", "1");
+    if (unansweredOnly) allQs.set("unanswered", "1");
+    if (returnToPlan) allQs.set("return", "plan");
     if (globalScope && allSittings.length > 0) {
       allQs.set("from", allSittings[0]);
       allQs.set("to", allSittings[allSittings.length - 1]);
@@ -100,7 +113,7 @@ export default async function ChapterQuizPage(
                   看全部
                 </LinkButton>
                 <LinkButton href={reviewHref} variant="gray" size="lg">
-                  回到本章
+                  {reviewLabel}
                 </LinkButton>
               </>
             }
@@ -113,18 +126,59 @@ export default async function ChapterQuizPage(
     );
   }
 
+  let orderedQuestions = scopedQuestions;
+  if (unansweredOnly) {
+    const answered = new Set(answeredIds(answerData.states));
+    orderedQuestions = scopedQuestions.filter((q) => !answered.has(q.id));
+    if (orderedQuestions.length === 0) {
+      const redoQs = new URLSearchParams();
+      if (topicParam) redoQs.set("topic", String(topicParam));
+      if (withCross) redoQs.set("xchap", "1");
+      if (returnToPlan) redoQs.set("return", "plan");
+      if (urlFilter.from) redoQs.set("from", urlFilter.from);
+      if (urlFilter.to) redoQs.set("to", urlFilter.to);
+      const redoHref = `/chapters/${chapter.id}/quiz${redoQs.size ? `?${redoQs}` : ""}`;
+      return (
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+          <Card padding="none">
+            <EmptyState
+              icon={CheckCircle2}
+              title="這一章都做完了"
+              action={
+                <>
+                  <LinkButton href={redoHref} variant="primary" size="lg">
+                    重做本章全部題目
+                  </LinkButton>
+                  <LinkButton href={reviewHref} variant="gray" size="lg">
+                    {reviewLabel}
+                  </LinkButton>
+                </>
+              }
+            >
+              {chapter.chapter_no} {chapter.title} 在目前範圍內共 {scopedQuestions.length} 題都已經作答過了，可以重做全部題目或回到目標頁
+            </EmptyState>
+          </Card>
+        </main>
+      );
+    }
+  }
+
+  const baseLabel = `${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
+    scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
+  }${withCross ? "（含跨章收錄）" : ""}`;
+
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <ChapterQuizRunner
-        scopeLabel={`${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
-          scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
-        }${withCross ? "（含跨章收錄）" : ""}`}
+        scopeLabel={
+          unansweredOnly ? `${baseLabel}・還沒做的 ${orderedQuestions.length} 題` : baseLabel
+        }
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}
         devMode={devMode}
         reviewHref={reviewHref}
-        reviewLabel="回到本章"
+        reviewLabel={reviewLabel}
       />
     </main>
   );

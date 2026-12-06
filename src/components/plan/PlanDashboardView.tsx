@@ -42,6 +42,8 @@ interface PlanDashboardViewProps {
   todayIso: string;
   /** 僅限本機開發預覽時顯示提示條 */
   isDemo?: boolean;
+  /** 嵌在 PlanHubView 分頁內時，改用 h2 避免一頁出現兩個 h1 */
+  embedded?: boolean;
 }
 
 /**
@@ -56,6 +58,7 @@ export function PlanDashboardView({
   answerEntries,
   todayIso,
   isDemo = false,
+  embedded = false,
 }: PlanDashboardViewProps) {
   const router = useRouter();
   const viewer = useViewer();
@@ -126,48 +129,62 @@ export function PlanDashboardView({
       ? Math.round((analytics.overall.answeredCount / analytics.overall.questionCount) * 100)
       : 0;
 
+  const headerMeta = (
+    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-ink-muted tabular-nums">
+      <span className="inline-flex items-center gap-1.5 font-medium text-ink-strong">
+        <Calendar size={15} aria-hidden className="text-blue-accent" />
+        {plan.examDate ? `${plan.examDate}・${countdownText}` : countdownText}
+      </span>
+      <span aria-hidden>｜</span>
+      <span>範圍：{rangeText}（{groupCountText}）</span>
+    </div>
+  );
+
+  const headerActions = (
+    <>
+      {continueTarget ? (
+        <LinkButton
+          href={planContinueHref(continueTarget)}
+          variant="primary"
+          size="lg"
+          icon={Play}
+        >
+          繼續
+        </LinkButton>
+      ) : analytics ? (
+        <Badge tone="correct">範圍內全部完成</Badge>
+      ) : null}
+      <LinkButton href="/plan/new?kind=national" variant="gray" size="lg" icon={Pencil}>
+        修改
+      </LinkButton>
+    </>
+  );
+
   return (
     <div className="space-y-6">
-      {isDemo && (
+      {isDemo && !embedded && (
         <Notice tone="warning">
           本機開發預覽（使用假目標與假作答紀錄，不會寫入資料庫）
         </Notice>
       )}
 
-      <PageHeader
-        className="mb-0"
-        subtitle="國考目標"
-        title={plan.title}
-        meta={
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-ink-muted tabular-nums">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink-strong">
-              <Calendar size={15} aria-hidden className="text-blue-accent" />
-              {plan.examDate ? `${plan.examDate}・${countdownText}` : countdownText}
-            </span>
-            <span aria-hidden>｜</span>
-            <span>範圍：{rangeText}（{groupCountText}）</span>
+      {embedded ? (
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-title font-bold text-ink-strong">{plan.title}</h2>
+            {headerMeta}
           </div>
-        }
-        actions={
-          <>
-            {continueTarget ? (
-              <LinkButton
-                href={planContinueHref(continueTarget)}
-                variant="primary"
-                size="lg"
-                icon={Play}
-              >
-                繼續
-              </LinkButton>
-            ) : analytics ? (
-              <Badge tone="correct">範圍內全部完成</Badge>
-            ) : null}
-            <LinkButton href="/plan/new" variant="gray" size="lg" icon={Pencil}>
-              修改
-            </LinkButton>
-          </>
-        }
-      />
+          <div className="flex shrink-0 flex-wrap items-center gap-2">{headerActions}</div>
+        </div>
+      ) : (
+        <PageHeader
+          className="mb-0"
+          subtitle="國考目標"
+          title={plan.title}
+          meta={headerMeta}
+          actions={headerActions}
+        />
+      )}
 
       {indexError ? (
         <Notice
