@@ -3,10 +3,12 @@ import { House } from "lucide-react";
 import { SITE_HOME } from "@/lib/mock-exam/labels";
 import { isMockOnly } from "@/lib/site-mode";
 
-export const metadata: Metadata = {
-  title: { absolute: "多保命 護理師線上模擬考" },
-  description: "比照考選部國家考試電腦化測驗介面的護理師國考模擬測驗",
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: isMockOnly() ? { absolute: "多保命 護理師線上模擬考" } : "國考模擬",
+    description: "比照考選部國家考試電腦化測驗介面的護理師國考模擬測驗",
+  };
+}
 
 // 模擬考專用外框：刻意不放主站導覽列，只留一個「回主畫面」連結(SITE_HOME)，
 // 讓這個資料夾之後可以整包搬到獨立網站(見 src/lib/mock-exam/README.md)。
@@ -23,7 +25,7 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
           <div className="flex min-w-0 items-baseline gap-3">
             <span className="shrink-0 text-lg font-bold tracking-wide text-deep">多保命</span>
             <span className="truncate text-sm text-ink">
-              {mockSite ? "護理師線上模擬考・電腦化測驗練習" : "歷年考題模擬・電腦化測驗介面"}
+              {mockSite ? "護理師線上模擬考・電腦化測驗練習" : "國考模擬・電腦化測驗介面"}
             </span>
           </div>
           {home && (

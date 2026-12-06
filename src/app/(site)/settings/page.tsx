@@ -30,7 +30,7 @@ export default function SettingsPage() {
           <GlobalScopeSetting />
         </Card>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          不影響考點地圖考頻、搜尋、歷年考題模擬與錯題本。設定只存在這台裝置
+          不影響考點地圖考頻、搜尋、國考模擬與錯題本。設定只存在這台裝置
         </p>
       </section>
 
