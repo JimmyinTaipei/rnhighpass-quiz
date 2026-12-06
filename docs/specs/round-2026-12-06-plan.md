@@ -253,6 +253,26 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 
 首頁最上面一顆主按鈕「繼續：〈名稱〉」，取最近一次的：知識頁閱讀（現有 `ContinueReading`）、做到一半的考卷（國考目標卡的「繼續」算法）、章節測驗。三者都沒有就不顯示。目標卡裡原本的「繼續」保留。A-1 合併後才做
 
+### H-6　知識頁刪除課本頁碼（備忘錄 29）　hydrogen medium
+
+使用者 12-06 確定交給 hydrogen。範圍只在 `content/knowledge/`（103 篇）；題目詳解、比較表、章節頁沒有課本頁碼（Opus 已查）
+
+Opus 決定：**刪頁碼，保留書名與章節**（書名是參考來源標注，版權規則要留）
+
+1. 參考資料（frontmatter `references`）：`title` 刪掉「(書頁 959–968)」這類括號；`note` 刪掉頁碼數字（「紅血球過多症 959–960、貧血 961–968」→ 整段頁碼清單刪掉，只留「僅作為撰寫參考…」那句）
+2. 內文：
+   1. 「（《內外科護理學》上冊 p.949 仍列席林氏測驗）」→「（《內外科護理學》仍列席林氏測驗）」：刪「上冊／下冊＋p.xxx」
+   2. 「（課本上冊 415）」這種只有頁碼的括號整個刪掉；「（課本：床頭不超過 45 度）」沒有頁碼，不動
+   3. 指引、期刊的頁碼（例「ESC 心衰竭指引 p.37」、期刊卷期頁）**不動**，只刪課本的
+3. 先寫腳本 `scripts/strip-textbook-pages.py`（預設 dry-run 列出每處改前改後，`--write` 才寫入），規則照上面；腳本處理不了的列出來手改。參考數量（Opus 12-06 粗算）：「書頁 N」391 處、「上／下冊 p.N」107 處、「》p.N」35 處、「課本上／下冊 N」7 處
+4. 改完跑 `python3 scripts/normalize-punctuation.py`（確認沒有新的括號、空白問題）、`node scripts/build-knowledge.mjs`
+5. 驗收：`grep -rnE "書頁|(上|下)冊 ?p\.|》 ?p\.? ?[0-9]|課本(上|下)冊 ?[0-9]" content/knowledge` 應為 0 筆（剩下的逐條說明為什麼保留）；dry-run 輸出存 `docs/specs/round-1206/h6-dryrun.txt`；抽 3 篇（`anemias`、`chronic-kidney-disease`、`fractures`）知識頁電腦版截圖，參考資料區與內文都看得到改後的樣子；`pnpm lint`、`npx tsc --noEmit`
+6. 不改 PDF 題本（分章專案）；不改知識頁其他內容
+
+### E-1　網頁操作檢測（每次部署後）　Antigravity 電腦版
+
+網頁版 AI 不能操作瀏覽器（12-06 確認），網頁操作改由電腦版 Antigravity 做；網頁版只看 code。prompt 見 [external-review](../external-review.md) 第三節 B、C（C 用使用者另一個 Google 帳號，當全新使用者）。回報寫 `docs/specs/round-1206/report-E-1-<日期>.md`，只記錄不改程式；Opus 分類成工作包。和使用者自己的實測（test-walkthrough）分開，可重疊
+
 ## 五之二、進度（12-06 收工）
 
 | 包 | 狀態 |
@@ -262,7 +282,8 @@ B-1 發現全庫 10 題（例 `115-1_OP_013`、`112-2_PC_063`）的題幹圖在�
 | C-2 深色模式（含修正） | ✅ 12-06 審過、合併 main 748b2f3，部署 20c54723 |
 | S-1 外部檢測修補 | ✅ 12-06 審過、合併 main 414ec59，部署 20c54723 |
 | 待下次資料庫維護 | `sync_runs` 開 RLS＋revoke anon／authenticated；`admins` revoke anon（S-1 回報第六節） |
-| A-2、B-3、H-4、H-5、A-3、A-4 | ⬜ 依第一節單線順序 |
+| A-2 首次進站三選一 | ✅ 12-06 審過、合併 main 67780e0；未部署（等下一批） |
+| B-3 → H-4、H-5 → H-6 → A-3 → A-4 | ⬜ 單線順序（H-6 課本頁碼 12-06 加入）；E-1 網頁操作檢測每次部署後做 |
 
 執行守則（12-06 Mac 當機後）：**一次只跑一條線**；Antigravity 不跑 build／deploy；部署前確認沒有 `next dev`、硬碟 ≥ 9 GB、`NODE_OPTIONS=--max-old-space-size=6144`
 
