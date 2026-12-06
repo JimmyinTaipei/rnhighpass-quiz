@@ -17,7 +17,7 @@ interface SubjectPickerProps {
 
 /**
  * 科目選擇器：依五大類分組的一排小方塊，每塊顯示數字。
- * 我的題本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
+ * 錯題管理、收藏本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
  */
 export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題" }: SubjectPickerProps) {
   const groups = groupSubjects(subjects);

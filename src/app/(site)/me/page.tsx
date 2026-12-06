@@ -7,6 +7,7 @@ import {
   LineChart,
   Settings,
   ShieldCheck,
+  Star,
   Target,
   UserRound,
   type LucideIcon,
@@ -45,8 +46,9 @@ export default async function MePage() {
       title: "學習紀錄",
       rows: [
         { href: "/plan", label: "考試目標", icon: Target, tint: "bg-blue-deep" },
+        { href: "/favorites", label: "收藏本", icon: Star, tint: "bg-favorite" },
         { href: "/stats", label: "統計", icon: BarChart3, tint: "bg-blue-accent" },
-        { href: "/mistakes", label: "我的題本", icon: AlertCircle, tint: "bg-incorrect" },
+        { href: "/mistakes", label: "錯題管理", icon: AlertCircle, tint: "bg-incorrect" },
       ],
     },
     {
@@ -79,7 +81,7 @@ export default async function MePage() {
         {user ? (
           <div className="min-w-0 flex-1">
             <p className="truncate text-title font-semibold text-ink-strong">{displayName}</p>
-            <p className="text-meta text-ink-muted">作答紀錄與題本會同步到這個帳號</p>
+            <p className="text-meta text-ink-muted">作答紀錄、錯題與收藏會同步到這個帳號</p>
           </div>
         ) : (
           <div className="min-w-0 flex-1">

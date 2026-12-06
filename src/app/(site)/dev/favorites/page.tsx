@@ -1,0 +1,175 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { KnowledgeFavoriteList, type KnowledgeFavoriteGroup } from "@/components/notebook/KnowledgeFavoriteList";
+import { NotebookList, type NotebookGroup } from "@/components/notebook/NotebookList";
+import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
+import { SubjectPicker } from "@/components/subjects/SubjectPicker";
+import { Tabs } from "@/components/ui/controls";
+import { PageHeader } from "@/components/ui/page";
+import { Card } from "@/components/ui/primitives";
+import { getAllChapters, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
+import { hrefFor, knowledgeIndex, previewFor } from "@/lib/knowledge";
+import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { subjectGroup } from "@/lib/subject-groups";
+
+export const metadata: Metadata = { title: "收藏本" };
+
+type DevFavoriteTab = "questions" | "knowledge" | "tables";
+
+/**
+ * 開發用收藏本預覽：/dev/favorites
+ * 只在 next dev 存在，上線一律 404。正式 /favorites 要登入，這裡用靜態題目、知識頁與表格組出範例收藏本，
+ * 供淺色／深色模式檢查與截圖用，不查個人資料表。
+ */
+export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/favorites">) {
+  if (process.env.NODE_ENV !== "development") notFound();
+
+  const searchParams = await props.searchParams;
+  const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
+  const activeTab: DevFavoriteTab =
+    rawTab === "knowledge" ? "knowledge" : rawTab === "tables" ? "tables" : "questions";
+
+  const [subjects, chapters, tableIndex] = await Promise.all([
+    getSubjects(),
+    getAllChapters(),
+    loadKnowledgeTableIndex(),
+  ]);
+  const subject = subjects.find((s) => s.id === "07_內外") ?? subjects[0];
+  const msChapters = chapters
+    .filter((c) => c.subject_id === subject.id)
+    .sort((a, b) => a.order_index - b.order_index)
+    .slice(0, 2);
+
+  const groups: NotebookGroup[] = [];
+  for (const ch of msChapters) {
+    const topics = await getTopics(ch.id);
+    const qs = (await getQuestionsByTopicIds(topics.slice(0, 2).map((t) => t.id))).slice(0, 3);
+    if (qs.length > 0) {
+      groups.push({
+        chapterId: ch.id,
+        label: `${ch.chapter_no} ${ch.title}`,
+        items: qs.map((q, idx) => ({
+          question: q,
+          wrongCount: idx === 0 ? 1 : 0,
+          date: `2026-12-0${6 - idx}T08:00:00Z`,
+        })),
+      });
+    }
+  }
+
+  const countsBySubject = new Map<string, number>(
+    subjects.map((s, i) => [s.id, s.id === subject.id ? 6 : Math.max(0, 4 - i)]),
+  );
+
+  // 範例收藏知識頁（從靜態索引挑選 2 篇與前 2 個段落）
+  const demoSlugs = ["heart-failure", "arrhythmias", "diabetes"].filter((s) => knowledgeIndex.articles[s]);
+  const allSectionKeys = Object.keys(knowledgeIndex.sections);
+  const knowledgeGroups: KnowledgeFavoriteGroup[] = demoSlugs.slice(0, 2).map((slug, idx) => {
+    const article = knowledgeIndex.articles[slug];
+    const sections = allSectionKeys
+      .filter((k) => k.startsWith(`${slug}#`))
+      .slice(0, idx === 0 ? 2 : 1)
+      .flatMap((k) => {
+        const p = previewFor(k);
+        return p ? [p] : [];
+      });
+    return {
+      slug,
+      title: article.title,
+      href: hrefFor(slug),
+      pageSaved: true,
+      sections,
+    };
+  });
+
+  // 範例收藏表格（從靜態知識頁表格索引取前 4 張）
+  const demoTables = Object.entries(tableIndex ?? {})
+    .slice(0, 4)
+    .map(([id, table]) => ({ id, table }));
+
+  const tabHref = (tab: DevFavoriteTab) => `/dev/favorites?tab=${tab}`;
+
+  return (
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
+      <Card as="div" className="flex-1">
+        <PageHeader title="收藏本" className="mb-4" />
+
+        <Tabs
+          label="收藏本分頁"
+          idPrefix="dev-favorites-tab"
+          value={activeTab}
+          className="mb-4"
+          tabs={[
+            {
+              value: "questions",
+              href: tabHref("questions"),
+              label: (
+                <>
+                  題目 <span className="ml-1 text-meta font-normal tabular-nums">12</span>
+                </>
+              ),
+            },
+            {
+              value: "knowledge",
+              href: tabHref("knowledge"),
+              label: (
+                <>
+                  知識頁 <span className="ml-1 text-meta font-normal tabular-nums">5</span>
+                </>
+              ),
+            },
+            {
+              value: "tables",
+              href: tabHref("tables"),
+              label: (
+                <>
+                  表格 <span className="ml-1 text-meta font-normal tabular-nums">{demoTables.length}</span>
+                </>
+              ),
+            },
+          ]}
+        />
+
+        <div role="tabpanel" aria-labelledby={`dev-favorites-tab-${activeTab}`}>
+          {activeTab === "tables" ? (
+            <>
+              <p className="mb-4 text-meta text-ink-muted">
+                收藏常用的表格，方便隨時回來複習。手機可在「放大閱讀」中按星號收藏。
+              </p>
+              <TableFavoriteList items={demoTables} />
+            </>
+          ) : activeTab === "knowledge" ? (
+            <>
+              <p className="mb-4 text-meta text-ink-muted">
+                在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。
+              </p>
+              <KnowledgeFavoriteList groups={knowledgeGroups} />
+            </>
+          ) : (
+            <>
+              <p className="mb-4 text-meta text-ink-muted">在任何題目右上角按星號就能收藏。</p>
+              <div className="mb-6">
+                <SubjectPicker
+                  subjects={subjects}
+                  counts={countsBySubject}
+                  selected={subject.id}
+                  hrefFor={() => "/dev/favorites?tab=questions"}
+                />
+              </div>
+              <div data-group={subjectGroup(subject)}>
+                <NotebookList
+                  source="favorites"
+                  subjectName={subject.name}
+                  groups={groups}
+                  reviewHref="/dev/quiz?chapter=412"
+                  exportHref="/print/questions?source=chapter&chapter=412"
+                  devMode={false}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      </Card>
+    </main>
+  );
+}

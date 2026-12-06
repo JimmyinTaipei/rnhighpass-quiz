@@ -19,7 +19,7 @@ export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued";
 
 export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, string> = {
   saving: "儲存中…",
-  saved: "作答已記錄，答錯的題目已收進我的題本。",
+  saved: "作答已記錄，答錯的題目已收進錯題管理。",
   queued: "網路不穩，作答先存在這台裝置，連上網路後會自動補送",
 };
 

@@ -72,7 +72,7 @@ export function NotebookList({
         action={
           <div className="flex flex-wrap gap-2">
             <LinkButton href={reviewHref} variant="gray" icon={RotateCcw}>
-              重做本科{source === "mistakes" ? "錯題" : "收藏"}
+              重做本科{source === "mistakes" ? "錯題" : "收藏題"}
             </LinkButton>
             <LinkButton href={exportHref} target="_blank" variant="gray" icon={FileDown}>
               匯出本科 PDF

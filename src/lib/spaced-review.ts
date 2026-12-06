@@ -3,10 +3,9 @@
 // 純函式，不 import server-only 模組。
 //
 // 規則：
-// - 複習對象：答錯過的題目，以及收藏的題目
+// - 複習對象：答錯過的題目（收藏題目不再另外排入；收藏的題目若答錯本來就會進錯題）
 // - 最後一次答錯 → 隔 1 天；之後連續答對 1、2、3、4 次 → 隔 3、7、14、30 天
 // - 連續答對 5 次「畢業」，不再排複習(之後又答錯就重新開始)
-// - 收藏但還沒做過的題目：今天就該複習
 // 日期以台灣時間的「日」為單位，當天任何時候作答都算同一天。
 
 import type { QuestionState } from "./answer-state";
@@ -37,26 +36,19 @@ export interface ReviewSchedule {
   graduated: number;
 }
 
-export function reviewSchedule(states: QuestionState[], favoriteIds: string[], now = new Date()): ReviewSchedule {
+export function reviewSchedule(states: QuestionState[], now = new Date()): ReviewSchedule {
   const today = taipeiDay(now);
-  const byQuestion = new Map(states.map((s) => [s.questionId, s]));
 
   const items: ReviewItem[] = [];
   let graduated = 0;
-  const consider = new Set<string>(favoriteIds);
-  for (const s of states) if (s.wrongCount > 0) consider.add(s.questionId);
 
-  for (const qid of consider) {
-    const s = byQuestion.get(qid);
-    if (!s) {
-      items.push({ questionId: qid, dueDay: today, streak: 0 });
-      continue;
-    }
+  for (const s of states) {
+    if (s.wrongCount <= 0) continue;
     if (s.streak >= REVIEW_INTERVALS.length) {
       graduated++;
       continue;
     }
-    items.push({ questionId: qid, dueDay: s.lastDay + REVIEW_INTERVALS[s.streak], streak: s.streak });
+    items.push({ questionId: s.questionId, dueDay: s.lastDay + REVIEW_INTERVALS[s.streak], streak: s.streak });
   }
 
   const due = items.filter((i) => i.dueDay <= today).sort((a, b) => a.dueDay - b.dueDay);

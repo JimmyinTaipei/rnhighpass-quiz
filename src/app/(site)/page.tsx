@@ -166,14 +166,14 @@ export default async function Home(props: PageProps<"/">) {
 
         <h1 className="text-hero font-bold tracking-tight text-blue-deep">多保命 護理國考題庫</h1>
         <p className="max-w-md text-ui text-ink-muted">
-          分章考題＋知識庫＋線上測驗，答錯自動收錄到我的題本，可依章節查看正確率
+          分章考題＋知識庫＋線上測驗，答錯自動收錄到錯題管理，可依章節查看正確率
         </p>
 
         {wasRedirected && (
           <Card as="div" padding="sm" className="w-full max-w-md text-ui text-ink">
             <p className="font-semibold text-blue-deep">這個功能需要登入</p>
             <p className="mt-1 text-meta text-ink-muted">
-              測驗模式與錯題本需要記錄你的作答，登入後會直接回到剛才要去的頁面。
+              測驗模式、錯題管理與收藏本需要登入，登入後會直接回到剛才要去的頁面。
             </p>
           </Card>
         )}

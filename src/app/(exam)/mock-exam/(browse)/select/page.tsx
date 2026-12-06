@@ -49,7 +49,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
           以國考歷屆試題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
           {mockSite
             ? "不需要登入，作答進度保存在這台裝置的瀏覽器。"
-            : `目前有 ${sittings.length} 次考試可以選。交卷後成績與作答會記錄到你的帳號，答錯的題目自動收進題本。`}
+            : `目前有 ${sittings.length} 次考試可以選。交卷後成績與作答會記錄到你的帳號，答錯的題目自動收進錯題管理。`}
         </p>
       </section>
 

@@ -52,6 +52,7 @@ const SEED_PATHS = [
   "/me",
   "/stats",
   "/mistakes",
+  "/favorites",
   "/report",
   "/privacy",
   "/plan",

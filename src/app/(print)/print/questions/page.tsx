@@ -47,7 +47,7 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
     questions = ids.flatMap((id) => byId.get(id) ?? []);
     const name =
       subjectId === UNCATEGORIZED ? "未分類" : (index.subjects.find((s) => s.id === subjectId)?.name ?? "");
-    title = `${source === "mistakes" ? "錯題本" : "收藏"}・${name}`;
+    title = `${source === "mistakes" ? "錯題管理" : "收藏本"}・${name}`;
   } else if (source === "chapter") {
     const chapterId = Number(str(sp.chapter));
     if (!Number.isInteger(chapterId)) notFound();
@@ -135,12 +135,12 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
           <EmptyState
             title="沒有題目可以匯出"
             action={
-              <LinkButton href="/mistakes" variant="gray">
-                回我的題本
+              <LinkButton href={source === "favorites" ? "/favorites" : "/mistakes"} variant="gray">
+                {source === "favorites" ? "回收藏本" : "回錯題管理"}
               </LinkButton>
             }
           >
-            請重新從章節頁或我的題本選擇要匯出的題目
+            請重新從章節頁、錯題管理或收藏本選擇要匯出的題目
           </EmptyState>
         ) : (
           questions.map((q, i) => (

@@ -14,7 +14,7 @@ export interface KnowledgeFavoriteGroup {
   sections: KnowledgePreview[];
 }
 
-/** 「我的題本 › 知識頁」：依頁分組，整頁一列、收藏的段落縮排在底下(頁名 › 一、段落) */
+/** 「收藏本 › 知識頁」：依頁分組，整頁一列、收藏的段落縮排在底下(頁名 › 一、段落) */
 export function KnowledgeFavoriteList({ groups }: { groups: KnowledgeFavoriteGroup[] }) {
   return (
     <ul className="space-y-2">
