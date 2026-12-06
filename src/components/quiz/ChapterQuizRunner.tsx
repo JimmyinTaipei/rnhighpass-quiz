@@ -25,6 +25,7 @@ import {
   removeOutboxEntries,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
+import { LOGIN_HINT_COPY, claimLoginHint } from "@/lib/login-hints";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
@@ -155,6 +156,8 @@ function ChapterQuizRunnerInner({
   const isClient = useIsClient();
   const [finished, setFinished] = useState(false);
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>("idle");
+  const [showResultLoginHint, setShowResultLoginHint] = useState(false);
+  const [wrongHintQuestionId, setWrongHintQuestionId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [tipDismissed, setTipDismissed] = useState(false);
   const [recordOnLeave, setRecordOnLeave] = useState(true);
@@ -363,7 +366,13 @@ function ChapterQuizRunnerInner({
       return { ...prev, [question.id]: { selected: key, first: a.first ?? key } };
     });
     // 立即對答：答對自動下一題，答錯停下來看詳解
-    if (immediate && isAnswerCorrect(question.answer, key) && index < questions.length - 1) {
+    const correct = isAnswerCorrect(question.answer, key);
+    if (immediate && !isLoggedIn && !correct && wrongHintQuestionId === null) {
+      if (claimLoginHint("wrong")) {
+        setWrongHintQuestionId(question.id);
+      }
+    }
+    if (immediate && correct && index < questions.length - 1) {
       advanceTimer.current = setTimeout(() => goTo(index + 1, !viaKeyboard), AUTO_ADVANCE_DELAY_MS);
     }
   };
@@ -381,6 +390,9 @@ function ChapterQuizRunnerInner({
   const submit = () => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     flush();
+    if (!isLoggedIn) {
+      setShowResultLoginHint(claimLoginHint("result"));
+    }
     setFinishedAt(Date.now());
     setFinished(true);
     setDialog(null);
@@ -397,6 +409,8 @@ function ChapterQuizRunnerInner({
     roundRef.current += 1;
     recordedRef.current = new Set();
     setSaveStatus("idle");
+    setShowResultLoginHint(false);
+    setWrongHintQuestionId(null);
     setAnswers({});
     setIndex(0);
     setFinished(false);
@@ -524,17 +538,19 @@ function ChapterQuizRunnerInner({
               )}
             </div>
           </div>
-          <p
-            className={`mt-4 border-t border-line pt-3 text-meta ${
-              saveStatus === "queued" ? "text-warning-ink" : "text-ink-muted"
-            }`}
-          >
-            {!isLoggedIn
-              ? "登入後作答會記錄下來，答錯的題目會自動收進題本。"
-              : saveStatus !== "idle"
-                ? ANSWER_SAVE_STATUS_COPY[saveStatus]
-                : "本次沒有作答，未寫入紀錄。"}
-          </p>
+          {(isLoggedIn || showResultLoginHint) && (
+            <p
+              className={`mt-4 border-t border-line pt-3 text-meta ${
+                saveStatus === "queued" ? "text-warning-ink" : "text-ink-muted"
+              }`}
+            >
+              {!isLoggedIn
+                ? LOGIN_HINT_COPY.result
+                : saveStatus !== "idle"
+                  ? ANSWER_SAVE_STATUS_COPY[saveStatus]
+                  : "本次沒有作答，未寫入紀錄。"}
+            </p>
+          )}
         </Card>
 
         <div className="mb-6">
@@ -666,6 +682,7 @@ function ChapterQuizRunnerInner({
           selected={current.selected}
           onSelect={select}
           reveal={immediate}
+          showWrongLoginHint={wrongHintQuestionId === question.id}
         />
       </motion.div>
 
