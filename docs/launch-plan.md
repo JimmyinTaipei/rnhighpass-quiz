@@ -1,10 +1,10 @@
 # 發布前總規劃（2026-12 底發布）
 
 > 建立：2026-11-13；2026-12-05 夜重新整理（舊版全文：[archive/launch-plan-2026-11-to-12-05](archive/launch-plan-2026-11-to-12-05.md)）；12-06 晚併入 round-2026-12-06-plan 的進度與決定（該檔已刪）
-> 用途：發布前後功能調整的唯一入口。接手的模型先讀這份，再讀對應規格；交辦與審核流程見 [agent-workflow](agent-workflow.md)，目前批次見 [specs/pre-launch-batches](specs/pre-launch-batches.md)
+> 用途：發布前後功能調整的唯一入口。接手的模型先讀這份，再讀對應規格；交辦與審核流程見 [agent-workflow](agent-workflow.md)，目前的檢查與順序見 [specs/launch-review](specs/launch-review.md)
 > 狀態標記同 [feature-backlog.md](feature-backlog.md)
 
-## 一、現在在哪（2026-12-06 晚）
+## 一、現在在哪（2026-12-07）
 
 | 項目 | 狀態 |
 |---|---|
@@ -17,7 +17,7 @@
 | D 線 | 全域題目範圍（D-1）、國考模式（D-2～D-4）、既有功能總檢查（QA-1、QA-2）全部上線 |
 | 每日備份 | 備份 Worker 每天台北 02:00 寫 R2（保留 30 天），還原 dry-run 驗過 |
 | Supabase | **窗口完成（12-05）**：0013、0017–0020 已套，Database size 121 MB → 17 MB；國考目標、上次閱讀、後台改題（content_edits）都已上線 |
-| 12-06 工作包 | A-1～A-6、B-1～B-4、C-1、C-2、S-1、S-2、H-1～H-9 全部上線（第八節）；之後照 [pre-launch-batches](specs/pre-launch-batches.md) 批次 3 起 |
+| 12-06 工作包 | A-1～A-6、B-1～B-4、C-1、C-2、S-1、S-2、H-1～H-9 全部上線（第八節）；批次 3～7 也已上線（12-06～07）；接下來是發布前總檢查（[launch-review](specs/launch-review.md)） |
 | 交辦方式 | Opus 規劃審核、Antigravity（Neon／hydrogen）製作，**整批做完才審一次**（[agent-workflow](agent-workflow.md)） |
 
 ## 二、接下來（依序）
@@ -30,9 +30,14 @@
 | 4 | 使用者說了才跑 | Antigravity 電腦版 | E-1 網頁操作檢測（[external-review](external-review.md) 第三節 B、C） |
 | 5 | ✅ 12-07 | Neon medium | 批次 5：批次 4 找到的 13 項修正（F-1～F-13），部署 d174ff64 |
 | 5b | ✅ 12-07 | Neon medium | 批次 6：H-14 iPad 主畫面霧化帶、G-1 使用說明區、F-14 知識頁效能（JS 少約 37%），部署 d174ff64 |
-| 5c | ✅ 12-07 | hydrogen medium | 批次 7：批次 5、6 審核留下的 4 個小修（F-15～F-18，見 pre-launch-batches），部署 1e7b0ccf |
-| 6 | 12/20 | Opus | 功能凍結：之後只修錯；檢測與封測回報分類修 |
-| 7 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
+| 5c | ✅ 12-07 | hydrogen medium | 批次 7：批次 5、6 審核留下的 4 個小修（F-15～F-18），部署 1e7b0ccf |
+| 6 | 現在 | Neon extra high | **R1 安全、個人資料、資料正確性**檢查（只記錄）→ 批次 8 修正（[launch-review](specs/launch-review.md) 第二節） |
+| 6' | 同時 | Neon high | **C-1 題目答案與詳解一致性、C-2 知識頁高風險內容**（只記錄，使用者逐條決定；第三節） |
+| 7 | 批次 8 後 | Neon high | **R2 操作、UI、無障礙、手機＋R3 效能成本、上線準備、維運、程式健康**（只記錄）→ 批次 9 修正 |
+| 8 | 使用者決定後 | Neon high | C-1、C-2 內容修正 → 匯出 → 部署 |
+| 9 | 12/20 | Opus | 功能凍結：之後只修錯；檢測與封測回報分類修 |
+| 10 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
+| 11 | 凍結後在 dev mode 做，發布後開 | Neon extra high | **U1 個人筆記**（[personal-notes-plan](specs/personal-notes-plan.md)）；開放前再做一次安全檢查 |
 
 使用者隨時可以做：電腦版走一遍正式站、手機自己看一下
 
@@ -94,7 +99,7 @@
 
 ## 五、功能清單
 
-**發布前可加**：見 [pre-launch-batches](specs/pre-launch-batches.md)（批次 3～5）；12-06 的工作包都已上線（第八節）
+**發布前**：只剩總檢查與修正（[launch-review](specs/launch-review.md)）；批次 3～7 都已上線（第八節）
 
 **發布後**（大致依序）
 
@@ -105,8 +110,8 @@
 5. H-5 小地方：已登入首頁先閃「開始讀書」再換「繼續」；跨裝置考卷時間只精確到日
 6. C2 的 139 筆 `review` 複核
 7. N6–N10（不確定標記、考前衝刺清單、勘誤頁、字級切換、離線閱讀），見舊版第六節
-8. **個人筆記 U1 → AI 自備金鑰 U2 → 螢光筆 → 留言（審核後公開）**，見 [personal-notes-plan](specs/personal-notes-plan.md)；不綁發布日，做好先 dev mode 測、使用者說可以才開
-9. 23a 知識頁題數標示、N7 考前衝刺清單、8b③ 表格 review 複核
+8. **個人筆記 U1（凍結後就在 dev mode 開工）→ AI 自備金鑰 U2 → 螢光筆 → 留言（審核後公開）**，見 [personal-notes-plan](specs/personal-notes-plan.md)；做好先 dev mode 測、使用者說可以才開
+9. 23a 知識頁題數標示、N7 考前衝刺清單；內容審查 C-3 指引新版、C-4（＝8b③ 表格 review 複核）
 10. [feature-backlog](feature-backlog.md) 第二節其他
 
 新功能交付時，一律寫清楚預覽版、測試版、正式版各自的網址與步驟
@@ -149,6 +154,7 @@
 | 12-06 | 國考趨勢放考點地圖頁首、各章統計放科目頁，以主章題計；趨勢不用紅綠表示增減 |
 | 12-06 | 登入提示只在結果頁與第一次答錯、各最多 3 次；首頁「繼續」至少答 1 題才記；Dev mode 改成側欄區塊 |
 | 12-06 | 交辦改整批審核（agent-workflow）；不用 Colab／開源模型檢查詳解 |
+| 12-07 | 發布前順序：R1 安全與個人資料（同時跑內容審查 C-1、C-2）→ 修正 → R2＋R3 → 修正 → 凍結；個人筆記排在凍結後的 dev mode，不在檢查期間加新的資料寫入路徑 |
 | 未回覆（照建議） | Q3 知識頁題數只做標示；Q5 國考模式不顯示每日題數；Q6 疾病索引先留在導覽 |
 
 ## 八、已完成紀錄
