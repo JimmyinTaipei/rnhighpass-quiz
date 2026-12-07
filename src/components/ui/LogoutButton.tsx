@@ -1,15 +1,23 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useViewer } from '@/components/viewer/ViewerProvider'
+import { clearLocalActivityOnLogout } from '@/lib/logout-cleanup'
 
 export function LogoutButton() {
   const router = useRouter()
+  const viewer = useViewer()
 
   const handleLogout = async () => {
     const { createClient } = await import('@/lib/supabase')
     const supabase = createClient()
-    await supabase.auth.signOut()
-    router.refresh()
+    try {
+      await supabase.auth.signOut()
+    } finally {
+      clearLocalActivityOnLogout()
+      await viewer.refresh()
+      router.refresh()
+    }
   }
 
   return (

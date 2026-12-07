@@ -143,14 +143,14 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
               <p className="mb-4 text-meta text-ink-muted">
                 收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
               </p>
-              <TableFavoriteList items={demoTables} />
+              <TableFavoriteList items={demoTables} syncWithFavorites={false} />
             </>
           ) : activeTab === "knowledge" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
                 在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。
               </p>
-              <KnowledgeFavoriteList groups={knowledgeGroups} />
+              <KnowledgeFavoriteList groups={knowledgeGroups} syncWithFavorites={false} />
             </>
           ) : (
             <>
@@ -171,6 +171,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
                   reviewHref="/dev/quiz?chapter=412"
                   exportHref="/print/questions?source=chapter&chapter=412"
                   devMode={false}
+                  syncWithFavorites={false}
                 />
               </div>
             </>

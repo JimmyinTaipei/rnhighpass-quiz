@@ -15,6 +15,7 @@ import { usePreferences } from "@/lib/preferences";
 import { SOURCE_EXAMPLE } from "@/lib/question-ref";
 import { isFiltering, sittingLabel } from "@/lib/sitting-filter";
 import { searchHref, withSearchReturn, type SearchScope, type SearchState } from "@/lib/search";
+import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
 import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
 import { searchMeta } from "@/lib/local-search/meta";
 import { highlightSegments, queryTerms, type QuestionRow } from "@/lib/local-search/match";
@@ -106,6 +107,9 @@ export function SearchApp({ initial, domains, categories }: {
     }
     writeStorage("session", RETURN_KEY, null);
     if (!initial.q) input.current?.focus();
+    const onCleared = () => setRecent([]);
+    window.addEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, onCleared);
+    return () => window.removeEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, onCleared);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

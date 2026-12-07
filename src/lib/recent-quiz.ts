@@ -142,3 +142,18 @@ export function writeRecentPaperQuiz(paper: string): void {
   }
   notifyListeners();
 }
+
+export function clearRecentQuizzes(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(CHAPTER_QUIZ_KEY);
+    window.localStorage.removeItem(PAPER_QUIZ_KEY);
+  } catch {
+    // ignore
+  }
+  cachedChapterRaw = null;
+  cachedChapterValue = null;
+  cachedPaperRaw = null;
+  cachedPaperValue = null;
+  notifyListeners();
+}

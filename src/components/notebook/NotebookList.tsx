@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, FileDown, ListChecks, RotateCcw } from "lucide-react";
+import { ChevronRight, FileDown, ListChecks, RotateCcw, Star } from "lucide-react";
+import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { stripQuestionLinks } from "@/components/mock-exam/RichText";
-import { Badge, Button, Checkbox, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { Badge, Button, Checkbox, EmptyState, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { questionCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,8 @@ interface NotebookListProps {
   exportHref: string;
   userId?: string | null;
   devMode: boolean;
+  /** 收藏本清單是否跟著 useFavorites() 即時過濾（預設 true；開發預覽頁可關） */
+  syncWithFavorites?: boolean;
 }
 
 /** 勾選匯出的上限，與 /print/questions 的限制一致 */
@@ -49,12 +52,34 @@ export function NotebookList({
   exportHref,
   userId,
   devMode,
+  syncWithFavorites = true,
 }: NotebookListProps) {
+  const favorites = useFavorites();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
 
-  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const visibleGroups = useMemo(() => {
+    if (source !== "favorites" || !syncWithFavorites || favorites?.loggedIn !== true) {
+      return groups;
+    }
+    return groups
+      .map((g) => ({
+        ...g,
+        items: g.items.filter(
+          (item) =>
+            favorites.isFavorite(item.question.id, "question") ||
+            favorites.isPending(item.question.id, "question"),
+        ),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [source, syncWithFavorites, favorites, groups]);
+
+  const visibleIdSet = useMemo(
+    () => new Set(visibleGroups.flatMap((g) => g.items.map((i) => i.question.id))),
+    [visibleGroups],
+  );
+  const total = visibleGroups.reduce((n, g) => n + g.items.length, 0);
   const setCode = source === "mistakes" ? "P1" : "P2";
 
   const toggleIn = (set: Set<string>, id: string) => {
@@ -64,8 +89,25 @@ export function NotebookList({
     return next;
   };
 
-  const selectedIds = [...selected].slice(0, MAX_SELECTED);
+  const activeSelectedIds = [...selected].filter((id) => visibleIdSet.has(id));
+  const selectedIds = activeSelectedIds.slice(0, MAX_SELECTED);
   const exportSelectedHref = `/print/questions?source=ids&ids=${encodeURIComponent(selectedIds.join(","))}`;
+
+  if (source === "favorites" && total === 0) {
+    return (
+      <EmptyState
+        icon={Star}
+        title={`${subjectName}目前沒有收藏的題目`}
+        action={
+          <LinkButton href="/quiz" variant="primary">
+            去做題
+          </LinkButton>
+        }
+      >
+        可以切換其他有收藏的科目，或在任何題目右上角按星號收藏
+      </EmptyState>
+    );
+  }
 
   return (
     <div>
@@ -101,17 +143,17 @@ export function NotebookList({
       {selecting && (
         <div className="sticky top-[calc(3rem+var(--chrome-top))] z-10 mb-3 flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-ui md:top-(--desk-bar)">
           <span className="text-subj-ink tabular-nums">
-            已選 {selected.size} 題{selected.size > MAX_SELECTED && `（最多匯出 ${MAX_SELECTED} 題）`}
+            已選 {activeSelectedIds.length} 題{activeSelectedIds.length > MAX_SELECTED && `（最多匯出 ${MAX_SELECTED} 題）`}
           </span>
           <Button
             variant="plain"
             onClick={() =>
-              setSelected(new Set(groups.flatMap((g) => g.items.map((i) => i.question.id))))
+              setSelected(new Set(visibleGroups.flatMap((g) => g.items.map((i) => i.question.id))))
             }
           >
             全選
           </Button>
-          {selected.size > 0 && (
+          {activeSelectedIds.length > 0 && (
             <LinkButton
               href={exportSelectedHref}
               target="_blank"
@@ -126,7 +168,7 @@ export function NotebookList({
       )}
 
       <div className="space-y-3">
-        {groups.map((g, gi) => (
+        {visibleGroups.map((g, gi) => (
           <details
             key={g.chapterId ?? "none"}
             open={gi < 2}

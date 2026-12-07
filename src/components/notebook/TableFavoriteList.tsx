@@ -8,11 +8,21 @@ import { EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
 import type { ResolvedTableFavorite } from "@/lib/table-pairs";
 import { cn } from "@/lib/utils";
 
-export function TableFavoriteList({ items }: {
+export function TableFavoriteList({
+  items,
+  syncWithFavorites = true,
+}: {
   items: { id: string; table: ResolvedTableFavorite | null }[];
+  syncWithFavorites?: boolean;
 }) {
   const favorites = useFavorites();
-  const visible = items.filter((item) => favorites?.loggedIn !== true || favorites.isFavorite(item.id, "table") || favorites.isPending(item.id, "table"));
+  const visible = items.filter(
+    (item) =>
+      !syncWithFavorites ||
+      favorites?.loggedIn !== true ||
+      favorites.isFavorite(item.id, "table") ||
+      favorites.isPending(item.id, "table"),
+  );
   if (!visible.length) {
     return (
       <EmptyState

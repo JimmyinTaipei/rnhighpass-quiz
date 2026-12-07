@@ -59,7 +59,7 @@ export default async function PrivacyPage() {
           </p>
           {user ? (
             <div className="pt-2">
-              <DeleteMyData />
+              <DeleteMyData userId={user.id} />
             </div>
           ) : (
             <p className="text-ink-muted">登入後可以在這裡刪除自己的紀錄。</p>

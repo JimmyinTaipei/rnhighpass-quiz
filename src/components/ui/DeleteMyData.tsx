@@ -2,19 +2,23 @@
 
 import { useState, useTransition } from "react";
 import { deleteMyData } from "@/lib/actions";
+import { clearOutbox } from "@/lib/answer-outbox";
 import {
   clearEndedPromptHistory,
   clearGuestArchivedNationalPlans,
   clearGuestPlan,
   clearGuestSchoolPlans,
 } from "@/lib/guest-plan";
+import { clearUserMockExamStorage } from "@/lib/mock-exam/session";
+import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
 import { Button, Notice, TextField } from "./primitives";
 
 /** 刪除自己所有作答紀錄、收藏與考試目標。要手動輸入「刪除」才會送出。 */
-export function DeleteMyData() {
+export function DeleteMyData({ userId }: { userId?: string | null }) {
   const viewer = useViewer();
+  const favorites = useFavorites();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -52,11 +56,14 @@ export function DeleteMyData() {
                   const res = await deleteMyData(text);
                   setMsg(res.ok ? "已刪除。" : `刪除失敗：${res.reason}`);
                   if (res.ok) {
+                    const uid = userId ?? viewer.userId;
+                    clearOutbox(uid);
+                    clearUserMockExamStorage(uid);
                     clearGuestPlan();
                     clearGuestArchivedNationalPlans();
                     clearGuestSchoolPlans();
                     clearEndedPromptHistory();
-                    await viewer.refresh();
+                    await Promise.all([viewer.refresh(), favorites?.refresh()]);
                     setText("");
                     setOpen(false);
                   }

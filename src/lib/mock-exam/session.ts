@@ -185,6 +185,54 @@ export function clearSession(paperSlug: string, groupId: string, storageScope?: 
   }
 }
 
+export interface KeyedStorageLike {
+  readonly length: number;
+  key(index: number): string | null;
+  removeItem(key: string): void;
+}
+
+/**
+ * 清除指定帳號在本機的所有模擬考進度（mock-exam:v1:<userId>:*）
+ * 與已入帳防重送旗標（mock-exam:recorded:<userId>:*）。
+ * 用於「刪除我的所有紀錄」成功後，避免已刪除的模擬考成績日後重新寫回資料庫。
+ */
+export function clearUserMockExamStorage(
+  userId: string | null | undefined,
+  storage?: KeyedStorageLike | null,
+): number {
+  const uid = typeof userId === "string" ? userId.trim() : "";
+  if (!uid) return 0;
+  let store: KeyedStorageLike | null = null;
+  if (storage !== undefined) {
+    store = storage;
+  } else if (typeof window !== "undefined") {
+    try {
+      store = window.localStorage;
+    } catch {
+      store = null;
+    }
+  }
+  if (!store) return 0;
+
+  const sessionPrefix = `mock-exam:v1:${uid}:`;
+  const recordedPrefix = `mock-exam:recorded:${uid}:`;
+  const toRemove: string[] = [];
+  try {
+    for (let i = 0; i < store.length; i++) {
+      const k = store.key(i);
+      if (k && (k.startsWith(sessionPrefix) || k.startsWith(recordedPrefix))) {
+        toRemove.push(k);
+      }
+    }
+    for (const k of toRemove) {
+      store.removeItem(k);
+    }
+  } catch {
+    // 無痕或停用 storage 時略過
+  }
+  return toRemove.length;
+}
+
 // ===== 計分 =====
 
 export type QuestionOutcome = "correct" | "wrong" | "unanswered";

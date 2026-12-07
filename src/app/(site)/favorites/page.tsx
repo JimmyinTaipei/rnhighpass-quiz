@@ -1,43 +1,31 @@
 import type { Metadata } from "next";
-import { BookOpen, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { resolveTableFavorite } from "@/lib/table-pairs";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
 import { FavoriteCount } from "@/components/favorites/FavoriteCount";
 import { hrefFor, knowledgeIndex, previewFor } from "@/lib/knowledge";
-import type { KnowledgePreview } from "@/lib/knowledge/types";
+import { groupKnowledgeFavoritesWithLookup } from "@/lib/knowledge-favorites";
 import { requireUser } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
-import { busiestSubject, groupByChapter, UNCATEGORIZED } from "@/lib/notebook";
+import { busiestSubject, groupByChapter, subjectIdOf, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex } from "@/lib/notebook-data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
-import { SubjectPicker } from "@/components/subjects/SubjectPicker";
-import { NotebookList, type NotebookItem } from "@/components/notebook/NotebookList";
-import { KnowledgeFavoriteList, type KnowledgeFavoriteGroup } from "@/components/notebook/KnowledgeFavoriteList";
+import { FavoritesQuestionSection } from "@/components/notebook/FavoritesQuestionSection";
+import type { NotebookItem } from "@/components/notebook/NotebookList";
+import { KnowledgeFavoriteList } from "@/components/notebook/KnowledgeFavoriteList";
 
-/** 收藏的知識頁依頁分組(最近收藏的頁在前)，段落依頁內順序 */
-function groupKnowledgeFavorites(rows: { target: string }[]): KnowledgeFavoriteGroup[] {
-  const groups = new Map<string, KnowledgeFavoriteGroup>();
-  const order = Object.keys(knowledgeIndex.sections);
-  for (const { target } of rows) {
-    const [slug, id] = target.split("#");
-    const article = knowledgeIndex.articles[slug];
-    if (!article) continue; // 頁面已刪除或改名
-    const g = groups.get(slug) ?? { slug, title: article.title, href: hrefFor(slug), pageSaved: false, sections: [] };
-    if (!id) g.pageSaved = true;
-    else {
-      const p = previewFor(target);
-      if (p) g.sections.push(p);
-    }
-    groups.set(slug, g);
-  }
-  const pos = (p: KnowledgePreview) => order.indexOf(p.key);
-  for (const g of groups.values()) g.sections.sort((a, b) => pos(a) - pos(b));
-  return [...groups.values()];
+function groupKnowledgeFavorites(rows: { target: string }[]) {
+  return groupKnowledgeFavoritesWithLookup(rows, {
+    articles: knowledgeIndex.articles,
+    sectionOrder: Object.keys(knowledgeIndex.sections),
+    hrefFor,
+    previewFor,
+  });
 }
 
 type FavoriteTab = "questions" | "knowledge" | "tables";
@@ -74,8 +62,19 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
     activeTab === "tables" ? getAllTables() : Promise.resolve(null),
   ]);
   const pdfTitleById = new Map((allTables ?? []).map((t) => [t.id, t.title]));
-  const knowledgeGroups = activeTab === "knowledge" ? groupKnowledgeFavorites(knowledgeRows) : [];
+  const groupedKnowledge = activeTab === "knowledge"
+    ? groupKnowledgeFavorites(knowledgeRows)
+    : { groups: [], missing: [] };
   const { subjects, countsBySubject, totals } = index;
+
+  // 供用戶端依 useFavorites() 即時更新各科小計（不新增任何資料庫查詢）
+  const questionIdsBySubject: Record<string, string[]> = {};
+  if (activeTab === "questions") {
+    for (const m of index.metas) {
+      const sid = subjectIdOf(m, index.chapterById);
+      (questionIdsBySubject[sid] ??= []).push(m.id);
+    }
+  }
 
   // 指定的科目沒有收藏題時，退回題數最多的科目
   const subjectId =
@@ -106,8 +105,6 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const subject = subjects.find((s) => s.id === subjectId);
   const subjectName = subjectId === UNCATEGORIZED ? "未分類" : (subject?.name ?? "");
   const tabHref = (tab: FavoriteTab) => `/favorites?tab=${tab}`;
-  const subjectHref = (id: string) =>
-    `/favorites?tab=questions&subject=${encodeURIComponent(id)}`;
   const scopeQuery = subjectId
     ? `source=favorites&subject=${encodeURIComponent(subjectId)}`
     : "";
@@ -157,21 +154,10 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
               <p className="mb-4 text-meta text-ink-muted">
                 在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。
               </p>
-              {knowledgeGroups.length === 0 ? (
-                <EmptyState
-                  icon={BookOpen}
-                  title="還沒有收藏的知識頁"
-                  action={
-                    <LinkButton href="/learn" variant="primary">
-                      去逛知識庫
-                    </LinkButton>
-                  }
-                >
-                  在知識頁標題旁按星號，就能收進這裡方便複習
-                </EmptyState>
-              ) : (
-                <KnowledgeFavoriteList groups={knowledgeGroups} />
-              )}
+              <KnowledgeFavoriteList
+                groups={groupedKnowledge.groups}
+                missing={groupedKnowledge.missing}
+              />
             </>
           ) : (
             <>
@@ -190,28 +176,18 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
                   在任何題目右上角按星號就能收藏
                 </EmptyState>
               ) : (
-                <>
-                  <div className="mb-6">
-                    <SubjectPicker
-                      subjects={subjects}
-                      counts={countsBySubject}
-                      selected={subjectId}
-                      hrefFor={subjectHref}
-                    />
-                  </div>
-                  <div data-group={subject ? subjectGroup(subject) : undefined}>
-                    <NotebookList
-                      key={`favorites-${subjectId}`}
-                      source="favorites"
-                      subjectName={subjectName}
-                      groups={groups}
-                      reviewHref={`/quiz/review?${scopeQuery}`}
-                      exportHref={`/print/questions?${scopeQuery}`}
-                      userId={user.id}
-                      devMode={devMode}
-                    />
-                  </div>
-                </>
+                <FavoritesQuestionSection
+                  subjects={subjects}
+                  questionIdsBySubject={questionIdsBySubject}
+                  subjectId={subjectId}
+                  subjectName={subjectName}
+                  subjectGroupId={subject ? subjectGroup(subject) : undefined}
+                  groups={groups}
+                  reviewHref={`/quiz/review?${scopeQuery}`}
+                  exportHref={`/print/questions?${scopeQuery}`}
+                  userId={user.id}
+                  devMode={devMode}
+                />
               )}
             </>
           )}

@@ -107,6 +107,18 @@ export function writePosition(pos: ReadingPosition): void {
   for (const listener of listeners) listener();
 }
 
+export function clearReadingPositions(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(KEY);
+  } catch {
+    // ignore
+  }
+  cachedRaw = null;
+  cachedStore = EMPTY;
+  for (const listener of listeners) listener();
+}
+
 export function positionFor(
   store: ReadingStore,
   subjectId: string,
