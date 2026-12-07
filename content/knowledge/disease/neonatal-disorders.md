@@ -60,7 +60,7 @@ references:
 
 ## 高膽紅素血症 {#hyperbilirubinemia}
 
-::questions{ids="114-1_OP_036,108-2_OP_064"}
+::questions{ids="110-2_OP_019,114-1_OP_036,108-2_OP_064"}
 
 ### 生理性與病理性黃疸 {#jaundice-types}
 

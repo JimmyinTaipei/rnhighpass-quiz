@@ -89,6 +89,8 @@ CRP 高、ESR 正常 → 偏向**急性**發炎；CRP 與 ESR 都高 → 可能�
 
 （數值整理自 [UpToDate：Acute phase reactants](https://www.uptodate.com/contents/acute-phase-reactants)；各院參考範圍以報告為準）
 
+::questions{ids="112-2_MS_009"}
+
 ## 升高的意義 {#high}
 
 ### CRP 升高 {#crp-high}
@@ -139,7 +141,7 @@ CRP 高、ESR 正常 → 偏向**急性**發炎；CRP 與 ESR 都高 → 可能�
 
 :::
 
-::questions{ids="109-1_OP_032"}
+::questions{ids="110-1_OP_059,109-1_OP_032"}
 
 ## 降低的意義 {#low}
 
@@ -184,4 +186,4 @@ CRP 高、ESR 正常 → 偏向**急性**發炎；CRP 與 ESR 都高 → 可能�
 
 ## 綜合考題 {#questions}
 
-::questions{ids="115-2_MS_028,106-2_MS_073,114-3_MS_039,109-1_MS_059,108-2_MS_066,107-1_MS_063,105-1_MS_063,112-2_MS_031,106-2_MS_049,112-3_MS_033,109-1_MS_019,110-1_OP_059,112-2_MS_080,107-2_OP_076,112-2_MS_009,108-2_MS_047"}
+::questions{ids="115-2_MS_028,106-2_MS_073,114-3_MS_039,109-1_MS_059,108-2_MS_066,107-1_MS_063,105-1_MS_063,112-2_MS_031,106-2_MS_049,112-3_MS_033,109-1_MS_019,112-2_MS_080,107-2_OP_076,108-2_MS_047"}

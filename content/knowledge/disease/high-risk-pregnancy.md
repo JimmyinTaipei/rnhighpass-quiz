@@ -113,7 +113,7 @@ references:
 
 ::questions{ids="114-3_OP_020,108-1_OP_031"}
 
-::questions{ids="115-2_OP_019"}
+::questions{ids="115-3_OP_023,115-2_OP_019"}
 
 ## 合併糖尿病 {#diabetes}
 
@@ -270,7 +270,7 @@ references:
    3. 處置：穩定母親後**儘快生產**；硫酸鎂、降壓、必要時輸血小板
 - 子癇抽搐時的護理見 [[hypertension#pregnancy]]
 
-::questions{ids="114-3_OP_022,113-2_OP_022,112-3_OP_021,108-2_OP_029,105-1_OP_034"}
+::questions{ids="115-3_OP_022,114-3_OP_022,113-2_OP_022,112-3_OP_021,108-2_OP_029,105-1_OP_034"}
 
 ## Rh 與 ABO 血型不合 {#rh}
 
@@ -288,7 +288,7 @@ references:
    3. 主要表現是出生後**新生兒黃疸**（見 [[neonatal-disorders#hemolytic-disease]]）
 - 台灣 Rh 陰性比例很低（約 0.3%）
 
-::questions{ids="111-1_OP_031"}
+::questions{ids="115-3_OP_020,111-1_OP_031"}
 
 ## 早產高危險孕婦的自我照顧 {#preterm-risk}
 

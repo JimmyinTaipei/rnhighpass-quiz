@@ -78,7 +78,7 @@ references:
 
 ## 測量中心靜脈壓 {#cvp}
 
-::questions{ids="114-2_MS_016,111-2_MS_078"}
+::questions{ids="115-3_MS_050,114-2_MS_016,111-2_MS_078"}
 
 ### 步驟 {#cvp-steps}
 
@@ -228,7 +228,7 @@ CDC 2011；台灣醫院感染管制的組合式照護同此原則（待核對疾
 
 :::
 
-::questions{ids="115-2_FA_030"}
+::questions{ids="113-2_MS_008,115-2_FA_030"}
 
 ## 綜合考題 {#questions}
 

@@ -12,6 +12,7 @@ def ids_for(k):
     ex = set(v.get('excluded', [])); return [i for i in out if i not in ex]
 files = {os.path.splitext(os.path.basename(p))[0]: p for p in glob.glob(f'{ROOT}/content/knowledge/*/*.md')}
 HEAD = re.compile(r'^(#{2,3})\s+(.*?)\s*\{#([^}]+)\}\s*$')
+EXISTING_IDS = re.compile(r'^::questions\{ids="([^"]+)"\}$')
 
 # 段落已有的題目(不要重複放)
 existing = collections.defaultdict(set)  # 頁內任一段落已有的題目
@@ -44,8 +45,15 @@ for slug in sorted(moved):
             while j > i + 1 and lines[j - 1].strip() == '': j -= 1
             inserts.append((j, by_slug[slug][sid]))
     for j, qids in sorted(inserts, reverse=True):
-        lines[j:j] = ['', f'::questions{{ids="{",".join(qids)}"}}']
-        stats['inserted_q'] += len(qids); stats['inserted_blocks'] += 1
+        existing_m = EXISTING_IDS.match(lines[j - 1]) if j > 0 else None
+        if existing_m:
+            prev_ids = [x for x in existing_m.group(1).split(',') if x]
+            merged = list(dict.fromkeys(qids + prev_ids))
+            lines[j - 1] = f'::questions{{ids="{",".join(merged)}"}}'
+            stats['merged_q'] += len(qids); stats['merged_blocks'] += 1
+        else:
+            lines[j:j] = ['', f'::questions{{ids="{",".join(qids)}"}}']
+            stats['inserted_q'] += len(qids); stats['inserted_blocks'] += 1
     # 2. 頁尾：改標題、ids 清單移除
     text = '\n'.join(lines)
     text = re.sub(r'^## 相關考題 \{#questions\}', '## 綜合考題 {#questions}', text, flags=re.M)
@@ -68,5 +76,6 @@ for slug in sorted(moved):
             add = [q for q in ids_for(k) if q in moved[slug]]
             if add: qmap[k]['excluded'] = ex + [q for q in add if q not in ex]
             stats['excluded'] += len(add)
-json.dump(qmap, open(qmap_p, 'w'), ensure_ascii=False, indent=2); open(qmap_p, 'a').write('\n')
+if moved:
+    json.dump(qmap, open(qmap_p, 'w'), ensure_ascii=False, indent=2); open(qmap_p, 'a').write('\n')
 print(dict(stats), len(moved), 'pages')

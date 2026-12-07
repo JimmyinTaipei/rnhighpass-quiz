@@ -255,4 +255,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="110-2_FA_050,112-2_FA_045,106-1_OP_072" limit="10"}
+::questions{ids="112-2_FA_045,106-1_OP_072" limit="10"}

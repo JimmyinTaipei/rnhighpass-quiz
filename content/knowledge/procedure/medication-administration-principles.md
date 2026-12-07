@@ -486,7 +486,7 @@ references:
 
 ::questions{ids="108-1_OP_071,113-2_FA_010,110-1_FA_020,108-2_FA_032,108-1_FA_018,107-1_FA_016,106-1_FA_018"}
 
-::questions{ids="115-1_PC_021"}
+::questions{ids="115-3_MS_001,115-1_PC_021"}
 
 ## 給藥的護理過程 {#nursing-process}
 
@@ -498,7 +498,7 @@ references:
 
 ::questions{ids="106-1_OP_033"}
 
-::questions{ids="115-2_FA_006"}
+::questions{ids="115-3_FA_016,115-2_FA_006"}
 
 ## 常見錯誤 {#pitfalls}
 

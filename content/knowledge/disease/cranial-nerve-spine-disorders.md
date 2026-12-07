@@ -75,7 +75,7 @@ references:
 
 ::questions{ids="106-2_MS_007,113-3_BM_034"}
 
-::questions{ids="115-2_MS_044,115-1_MS_004,114-3_PC_037,114-3_OP_045,114-2_OP_026"}
+::questions{ids="115-3_PC_030,115-3_MS_011,115-2_MS_044,115-1_MS_004,114-3_PC_037,114-3_OP_045,114-2_OP_026"}
 
 ## 腦神經疾病 {#cranial-nerve-disorders}
 

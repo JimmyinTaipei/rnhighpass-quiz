@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Clock, FileText } from "lucide-react";
 import { getExamPapers } from "@/lib/mock-exam/data";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/data";
 import { isMockOnly } from "@/lib/site-mode";
 import {
   DEFAULT_SITTING,
@@ -21,8 +21,11 @@ export const metadata: Metadata = {
 
 export default async function MockExamHome(props: PageProps<"/mock-exam/select">) {
   const mockSite = isMockOnly();
-  if (!mockSite) await requireUser("/mock-exam/select");
-  const [papers, searchParams] = await Promise.all([getExamPapers(), props.searchParams]);
+  const [user, papers, searchParams] = await Promise.all([
+    !mockSite ? getCurrentUser() : Promise.resolve(null),
+    getExamPapers(),
+    props.searchParams,
+  ]);
 
   // 梯次清單(去重、新到舊)。補考與正式考試分開列
   const sittings = [...new Map(papers.map((p) => [paperSlug(p), p])).values()];
@@ -56,7 +59,9 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
           以國考歷屆試題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
           {mockSite
             ? "不需要登入，作答進度保存在這台裝置的瀏覽器。"
-            : `目前有 ${sittings.length} 次考試可以選。交卷後成績與作答會記錄到你的帳號，答錯的題目自動收進錯題管理。`}
+            : user
+              ? `目前有 ${sittings.length} 次考試可以選。交卷後成績與作答會記錄到你的帳號，答錯的題目自動收進錯題管理。`
+              : `目前有 ${sittings.length} 次考試可以選，不需要先登入就能直接作答；作答進度暫存在這台裝置，交卷後可登入把成績與錯題存進你的帳號。`}
         </p>
       </section>
 

@@ -156,6 +156,8 @@ references:
 - 維生素 D：適度曬太陽、深海魚、蛋黃；需要時補充劑
 - 補充劑種類與服法見 [[bone-calcium-drugs#calcium-vitamin-d]]
 
+::questions{ids="112-2_MS_017"}
+
 ### 運動 {#exercise}
 
 - **負重有氧運動**：快走、太極、跳舞、爬樓梯，中等強度、**每週 3–5 次、每次 30 分鐘**
@@ -177,6 +179,8 @@ references:
 :::
 
 - 詳細見 [[bone-calcium-drugs]]；健保給付條件以健保署藥品給付規定 5.6 為準
+
+::questions{ids="115-2_BM_039"}
 
 ## 護理 {#nursing}
 

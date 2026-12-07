@@ -128,7 +128,7 @@ references:
    3. 吹氣感到阻力，最常見原因是**舌頭堵住呼吸道** → 重新壓額抬下巴再吹；兩次都失敗就直接按壓
 - 甦醒球面罩用 **E-C 手法**扣住面罩、接 100% 氧氣（見 [[artificial-airway#bag-valve-mask]]）
 
-::questions{ids="105-1_MS_075,107-2_MS_079,105-1_OP_041"}
+::questions{ids="115-3_MS_032,105-1_MS_075,107-2_MS_079,105-1_OP_041"}
 
 ## 兒童與嬰兒 CPR {#pediatric}
 
@@ -210,6 +210,8 @@ references:
 ::questions{ids="112-1_MS_076,113-3_FA_007"}
 
 ## 呼吸道異物哽塞 {#fbao}
+
+::questions{ids="115-3_OP_027"}
 
 ### 辨識 {#fbao-recognition}
 

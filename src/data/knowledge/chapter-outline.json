@@ -142,7 +142,7 @@
    "subject": "生解",
    "chapterNo": "Ch02",
    "title": "皮膚系統",
-   "count": 27,
+   "count": 28,
    "topics": [
     {
      "title": "皮膚之構造",
@@ -172,11 +172,11 @@
     },
     {
      "title": "皮膚之功能",
-     "count": 13,
+     "count": 14,
      "children": [
       {
        "title": "體溫調節作用",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -424,7 +424,7 @@
    "subject": "生解",
    "chapterNo": "Ch04",
    "title": "肌肉系統",
-   "count": 71,
+   "count": 74,
    "topics": [
     {
      "title": "肌肉組織總論",
@@ -449,7 +449,7 @@
     },
     {
      "title": "骨骼肌組織構造",
-     "count": 8,
+     "count": 9,
      "children": [
       {
        "title": "骨骼肌之組織學構造",
@@ -458,7 +458,7 @@
       },
       {
        "title": "骨骼肌之神經及血液分布",
-       "count": 3,
+       "count": 4,
        "block": false
       },
       {
@@ -522,7 +522,7 @@
     },
     {
      "title": "主要的骨骼肌",
-     "count": 22,
+     "count": 24,
      "children": [
       {
        "title": "下肢肌肉",
@@ -541,7 +541,7 @@
       },
       {
        "title": "軀幹部肌肉",
-       "count": 3,
+       "count": 5,
        "block": false
       }
      ]
@@ -554,7 +554,7 @@
    "subject": "生解",
    "chapterNo": "Ch05",
    "title": "神經系統",
-   "count": 207,
+   "count": 214,
    "topics": [
     {
      "title": "神經系統總論",
@@ -574,11 +574,11 @@
     },
     {
      "title": "神經組織學",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "神經膠細胞",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -590,16 +590,16 @@
     },
     {
      "title": "神經生理學基礎",
-     "count": 40,
+     "count": 42,
      "children": [
       {
        "title": "神經傳遞物質",
-       "count": 18,
+       "count": 19,
        "block": true
       },
       {
        "title": "突觸的傳導",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -621,7 +621,7 @@
     },
     {
      "title": "脊髓與脊神經",
-     "count": 29,
+     "count": 30,
      "children": [
       {
        "title": "脊髓之一般特徵與切面構造",
@@ -630,7 +630,7 @@
       },
       {
        "title": "脊神經之組成與分布",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -642,11 +642,11 @@
     },
     {
      "title": "腦與腦神經",
-     "count": 79,
+     "count": 81,
      "children": [
       {
        "title": "腦神經之分類與個論",
-       "count": 22,
+       "count": 23,
        "block": true
       },
       {
@@ -666,7 +666,7 @@
       },
       {
        "title": "間腦",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -683,11 +683,11 @@
     },
     {
      "title": "自主神經系統",
-     "count": 28,
+     "count": 29,
      "children": [
       {
        "title": "自主神經之神經傳遞物質與活動",
-       "count": 15,
+       "count": 16,
        "block": false
       },
       {
@@ -747,15 +747,15 @@
    "subject": "生解",
    "chapterNo": "Ch06",
    "title": "感覺器官",
-   "count": 36,
+   "count": 37,
    "topics": [
     {
      "title": "感覺總論與體感覺",
-     "count": 3,
+     "count": 4,
      "children": [
       {
        "title": "感覺途徑",
-       "count": 2,
+       "count": 3,
        "block": false
       },
       {
@@ -862,7 +862,7 @@
    "subject": "生解",
    "chapterNo": "Ch07",
    "title": "血液、心血管與淋巴系統",
-   "count": 199,
+   "count": 204,
    "topics": [
     {
      "title": "血液",
@@ -897,11 +897,11 @@
     },
     {
      "title": "心臟",
-     "count": 62,
+     "count": 64,
      "children": [
       {
        "title": "心臟之構造（心臟壁、心腔、心臟對外之交通、心臟骨架、瓣膜）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -916,7 +916,7 @@
       },
       {
        "title": "心臟傳導系統與心電圖",
-       "count": 15,
+       "count": 16,
        "block": true
       },
       {
@@ -933,7 +933,7 @@
     },
     {
      "title": "血管與循環路線",
-     "count": 88,
+     "count": 91,
      "children": [
       {
        "title": "血管之構造與分類（動脈、小動脈、微血管、小靜脈、靜脈）",
@@ -942,7 +942,7 @@
       },
       {
        "title": "循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）",
-       "count": 36,
+       "count": 38,
        "block": true
       },
       {
@@ -957,7 +957,7 @@
       },
       {
        "title": "循環路線（體循環、肝門脈循環、肺循環、冠狀循環、胎兒循環）",
-       "count": 16,
+       "count": 17,
        "block": true
       },
       {
@@ -1017,11 +1017,11 @@
    "subject": "生解",
    "chapterNo": "Ch08",
    "title": "呼吸系統",
-   "count": 89,
+   "count": 92,
    "topics": [
     {
      "title": "呼吸器官",
-     "count": 31,
+     "count": 33,
      "children": [
       {
        "title": "嬰幼兒呼吸解剖生理特徵",
@@ -1035,12 +1035,12 @@
       },
       {
        "title": "氣管與支氣管",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
        "title": "喉",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -1057,11 +1057,11 @@
     },
     {
      "title": "呼吸作用",
-     "count": 46,
+     "count": 47,
      "children": [
       {
        "title": "肺換氣作用",
-       "count": 18,
+       "count": 19,
        "block": true
       },
       {
@@ -1116,7 +1116,7 @@
    "subject": "生解",
    "chapterNo": "Ch09",
    "title": "消化系統",
-   "count": 130,
+   "count": 132,
    "topics": [
     {
      "title": "消化道組織學與腹膜",
@@ -1141,11 +1141,11 @@
     },
     {
      "title": "口腔、咽與食道",
-     "count": 19,
+     "count": 20,
      "children": [
       {
        "title": "唾液腺",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -1172,11 +1172,11 @@
     },
     {
      "title": "胃",
-     "count": 14,
+     "count": 15,
      "children": [
       {
        "title": "解剖學與組織學",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -1345,7 +1345,7 @@
    "subject": "生解",
    "chapterNo": "Ch10",
    "title": "泌尿系統",
-   "count": 74,
+   "count": 76,
    "topics": [
     {
      "title": "泌尿系統總論",
@@ -1386,7 +1386,7 @@
     },
     {
      "title": "腎臟生理學",
-     "count": 39,
+     "count": 41,
      "children": [
       {
        "title": "尿液濃縮機轉",
@@ -1405,12 +1405,12 @@
       },
       {
        "title": "腎元各部分於尿液形成中之功能",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
        "title": "控制尿量排泄機制",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -1481,15 +1481,15 @@
    "subject": "生解",
    "chapterNo": "Ch11",
    "title": "體液、電解質與酸鹼平衡",
-   "count": 62,
+   "count": 64,
    "topics": [
     {
      "title": "體液區間與體液平衡",
-     "count": 15,
+     "count": 16,
      "children": [
       {
        "title": "維持體液分布恆定的機轉",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -1548,11 +1548,11 @@
     },
     {
      "title": "酸鹼不平衡",
-     "count": 25,
+     "count": 26,
      "children": [
       {
        "title": "酸中毒",
-       "count": 18,
+       "count": 19,
        "block": false
       },
       {
@@ -1570,7 +1570,7 @@
    "subject": "生解",
    "chapterNo": "Ch12",
    "title": "內分泌系統",
-   "count": 129,
+   "count": 131,
    "topics": [
     {
      "title": "內分泌系統總論",
@@ -1600,7 +1600,7 @@
     },
     {
      "title": "腦下垂體與下視丘",
-     "count": 41,
+     "count": 42,
      "children": [
       {
        "title": "腦下垂體之位置、構造與組織結構",
@@ -1609,7 +1609,7 @@
       },
       {
        "title": "下視丘之主要生理功能",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -1663,7 +1663,7 @@
     },
     {
      "title": "腎上腺",
-     "count": 21,
+     "count": 22,
      "children": [
       {
        "title": "腎上腺位置、構造",
@@ -1672,7 +1672,7 @@
       },
       {
        "title": "皮質激素生理功能與功能異常",
-       "count": 15,
+       "count": 16,
        "block": false
       },
       {
@@ -1748,7 +1748,7 @@
    "subject": "生解",
    "chapterNo": "Ch13",
    "title": "生殖系統",
-   "count": 97,
+   "count": 98,
    "topics": [
     {
      "title": "男性生殖系統",
@@ -1798,7 +1798,7 @@
     },
     {
      "title": "女性生殖系統",
-     "count": 56,
+     "count": 57,
      "children": [
       {
        "title": "女性生殖系統器官總論",
@@ -1807,7 +1807,7 @@
       },
       {
        "title": "月經週期",
-       "count": 19,
+       "count": 20,
        "block": true
       },
       {
@@ -1866,11 +1866,11 @@
    "subject": "生解",
    "chapterNo": "Ch14",
    "title": "胚胎學",
-   "count": 28,
+   "count": 30,
    "topics": [
     {
      "title": "胎兒附屬構造",
-     "count": 4,
+     "count": 5,
      "children": [
       {
        "title": "卵黃囊",
@@ -1884,7 +1884,7 @@
       },
       {
        "title": "胎盤與臍帶",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
@@ -1912,11 +1912,11 @@
     },
     {
      "title": "胎兒生長與生理發育",
-     "count": 9,
+     "count": 10,
      "children": [
       {
        "title": "胎兒循環之建立",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -1987,15 +1987,15 @@
    "subject": "病理",
    "chapterNo": "Ch01",
    "title": "緒論與細胞傷害、適應",
-   "count": 20,
+   "count": 21,
    "topics": [
     {
      "title": "細胞適應",
-     "count": 6,
+     "count": 7,
      "children": [
       {
        "title": "增生與化生",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -2124,7 +2124,7 @@
    "subject": "病理",
    "chapterNo": "Ch03",
    "title": "代謝、體液與循環障礙",
-   "count": 54,
+   "count": 56,
    "topics": [
     {
      "title": "體液障礙",
@@ -2144,16 +2144,16 @@
     },
     {
      "title": "循環障礙",
-     "count": 40,
+     "count": 42,
      "children": [
       {
        "title": "休克",
-       "count": 19,
+       "count": 20,
        "block": true
       },
       {
        "title": "血栓形成與瀰漫性血管內凝血",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -2202,7 +2202,7 @@
    "subject": "病理",
    "chapterNo": "Ch04",
    "title": "腫瘤概論",
-   "count": 62,
+   "count": 64,
    "topics": [
     {
      "title": "腫瘤之診斷與治療",
@@ -2222,7 +2222,7 @@
     },
     {
      "title": "異常發育與腫瘤命名",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "腫瘤之命名與分類",
@@ -2231,18 +2231,18 @@
       },
       {
        "title": "常見異常發育現象",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]
     },
     {
      "title": "腫瘤特性",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "良性與惡性腫瘤之區別",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
@@ -2292,15 +2292,15 @@
    "subject": "病理",
    "chapterNo": "Ch05",
    "title": "免疫系統疾病",
-   "count": 59,
+   "count": 62,
    "topics": [
     {
      "title": "免疫系統基礎與免疫反應",
-     "count": 1,
+     "count": 3,
      "children": [
       {
        "title": "淋巴系統與吞噬細胞系統",
-       "count": 1,
+       "count": 3,
        "block": false
       },
       {
@@ -2328,11 +2328,11 @@
     },
     {
      "title": "過敏反應",
-     "count": 28,
+     "count": 29,
      "children": [
       {
        "title": "第一型至第四型過敏反應",
-       "count": 28,
+       "count": 29,
        "block": false
       }
      ]
@@ -2382,7 +2382,7 @@
    "subject": "病理",
    "chapterNo": "Ch06",
    "title": "遺傳與基因疾病",
-   "count": 50,
+   "count": 52,
    "topics": [
     {
      "title": "染色體異常疾病",
@@ -2402,7 +2402,7 @@
     },
     {
      "title": "單一基因與非典型遺傳疾病",
-     "count": 32,
+     "count": 33,
      "children": [
       {
        "title": "自體染色體隱性遺傳",
@@ -2411,7 +2411,7 @@
       },
       {
        "title": "性聯遺傳（X染色體顯性與隱性）",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
@@ -2428,11 +2428,11 @@
     },
     {
      "title": "多因素遺傳疾病與腫瘤遺傳",
-     "count": 8,
+     "count": 9,
      "children": [
       {
        "title": "遺傳性腫瘤症候群",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -2540,7 +2540,7 @@
    "subject": "病理",
    "chapterNo": "Ch08",
    "title": "感染性疾病",
-   "count": 17,
+   "count": 18,
    "topics": [
     {
      "title": "病原體總論與比較",
@@ -2597,7 +2597,7 @@
     },
     {
      "title": "病毒感染",
-     "count": 4,
+     "count": 5,
      "children": [
       {
        "title": "病毒致病機轉與組織趨向性總論",
@@ -2611,7 +2611,7 @@
       },
       {
        "title": "表皮與其他病毒感染",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]
@@ -2624,11 +2624,11 @@
    "subject": "病理",
    "chapterNo": "Ch09",
    "title": "心臟血管系統疾病",
-   "count": 40,
+   "count": 41,
    "topics": [
     {
      "title": "心臟疾病",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "心肌、心包與心瓣膜疾病",
@@ -2642,7 +2642,7 @@
       },
       {
        "title": "風濕性與感染性心臟病（細菌性心內膜炎、梅毒性心臟病）",
-       "count": 3,
+       "count": 4,
        "block": false
       },
       {
@@ -2702,15 +2702,15 @@
    "subject": "病理",
    "chapterNo": "Ch10",
    "title": "血液、造血與淋巴系統疾病",
-   "count": 57,
+   "count": 58,
    "topics": [
     {
      "title": "貧血",
-     "count": 22,
+     "count": 23,
      "children": [
       {
        "title": "溶血性貧血（含海洋性貧血、鐮狀細胞貧血）",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -2813,7 +2813,7 @@
    "subject": "病理",
    "chapterNo": "Ch11",
    "title": "呼吸系統疾病",
-   "count": 45,
+   "count": 46,
    "topics": [
     {
      "title": "上呼吸道疾病",
@@ -2875,11 +2875,11 @@
     },
     {
      "title": "肺部腫瘤與肉芽腫性疾病",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "肺部腫瘤",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -3061,15 +3061,15 @@
    "subject": "病理",
    "chapterNo": "Ch14",
    "title": "泌尿系統疾病",
-   "count": 45,
+   "count": 47,
    "topics": [
     {
      "title": "腎臟疾病",
-     "count": 40,
+     "count": 41,
      "children": [
       {
        "title": "腎絲球疾病",
-       "count": 24,
+       "count": 25,
        "block": true
       },
       {
@@ -3101,11 +3101,11 @@
     },
     {
      "title": "泌尿道疾病",
-     "count": 4,
+     "count": 5,
      "children": [
       {
        "title": "先天性異常與感染（泌尿道感染）",
-       "count": 2,
+       "count": 3,
        "block": false
       },
       {
@@ -3139,7 +3139,7 @@
    "subject": "病理",
    "chapterNo": "Ch15",
    "title": "生殖系統與乳房疾病",
-   "count": 48,
+   "count": 49,
    "topics": [
     {
      "title": "女性生殖系統疾病",
@@ -3190,11 +3190,11 @@
     },
     {
      "title": "乳房疾病",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "乳癌",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -3223,11 +3223,11 @@
    "subject": "病理",
    "chapterNo": "Ch16",
    "title": "內分泌系統疾病",
-   "count": 29,
+   "count": 31,
    "topics": [
     {
      "title": "腦下垂體疾病",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "前葉功能低下與亢進",
@@ -3236,7 +3236,7 @@
       },
       {
        "title": "後葉功能低下",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
@@ -3259,11 +3259,11 @@
     },
     {
      "title": "副甲狀腺疾病",
-     "count": 1,
+     "count": 2,
      "children": [
       {
        "title": "功能亢進與低下",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
@@ -3303,11 +3303,11 @@
    "subject": "病理",
    "chapterNo": "Ch17",
    "title": "骨骼、關節、軟組織與皮膚系統疾病",
-   "count": 26,
+   "count": 27,
    "topics": [
     {
      "title": "骨骼疾病",
-     "count": 14,
+     "count": 15,
      "children": [
       {
        "title": "骨骼與軟組織腫瘤",
@@ -3316,7 +3316,7 @@
       },
       {
        "title": "先天性與代謝性骨骼疾病",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -3597,15 +3597,15 @@
    "subject": "藥理",
    "chapterNo": "Ch02",
    "title": "自主神經系統藥物",
-   "count": 86,
+   "count": 88,
    "topics": [
     {
      "title": "膽鹼性神經藥物",
-     "count": 41,
+     "count": 42,
      "children": [
       {
        "title": "抗蕈毒鹼藥（膽鹼性拮抗劑）",
-       "count": 18,
+       "count": 19,
        "block": true
       },
       {
@@ -3627,11 +3627,11 @@
     },
     {
      "title": "腎上腺素性神經藥物",
-     "count": 40,
+     "count": 41,
      "children": [
       {
        "title": "擬交感神經劑",
-       "count": 23,
+       "count": 24,
        "block": true
       },
       {
@@ -3696,7 +3696,7 @@
    "subject": "藥理",
    "chapterNo": "Ch03",
    "title": "中樞神經與精神科藥物",
-   "count": 150,
+   "count": 152,
    "topics": [
     {
      "title": "中樞神經興奮劑",
@@ -3753,16 +3753,16 @@
     },
     {
      "title": "神經退化性疾病治療藥物",
-     "count": 20,
+     "count": 22,
      "children": [
       {
        "title": "帕金森氏症治療藥物",
-       "count": 14,
+       "count": 15,
        "block": false
       },
       {
        "title": "阿茲海默症治療藥物",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -3838,16 +3838,16 @@
    "subject": "藥理",
    "chapterNo": "Ch04",
    "title": "止痛藥與麻醉藥物",
-   "count": 106,
+   "count": 107,
    "topics": [
     {
      "title": "成癮性鎮痛劑（麻醉性鎮痛劑）",
-     "count": 39,
+     "count": 40,
      "children": [
       {
        "title": "強效麻醉性鎮痛劑",
-       "count": 25,
-       "block": false
+       "count": 26,
+       "block": true
       },
       {
        "title": "疼痛控制與止痛階梯原則",
@@ -3964,7 +3964,7 @@
    "subject": "藥理",
    "chapterNo": "Ch05",
    "title": "自泌素、抗過敏與呼吸系統藥物",
-   "count": 69,
+   "count": 71,
    "topics": [
     {
      "title": "自泌素",
@@ -3994,11 +3994,11 @@
     },
     {
      "title": "抗氣喘與呼吸道發炎用藥",
-     "count": 32,
+     "count": 34,
      "children": [
       {
        "title": "肥大細胞穩定劑與擬交感神經藥物",
-       "count": 9,
+       "count": 11,
        "block": false
       },
       {
@@ -4246,7 +4246,7 @@
    "subject": "藥理",
    "chapterNo": "Ch08",
    "title": "心血管藥物",
-   "count": 117,
+   "count": 121,
    "topics": [
     {
      "title": "治療鬱血性心衰竭藥物",
@@ -4266,11 +4266,11 @@
     },
     {
      "title": "抗心律不整藥物",
-     "count": 17,
+     "count": 19,
      "children": [
       {
        "title": "第I類：鈉離子通道阻斷劑",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -4280,7 +4280,7 @@
       },
       {
        "title": "第III類：鉀離子通道阻斷劑",
-       "count": 3,
+       "count": 4,
        "block": false
       },
       {
@@ -4297,11 +4297,11 @@
     },
     {
      "title": "抗心絞痛藥物",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "硝酸鹽與亞硝酸鹽類",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -4328,7 +4328,7 @@
     },
     {
      "title": "治療高血壓藥物",
-     "count": 37,
+     "count": 38,
      "children": [
       {
        "title": "影響血管收縮素系統藥物（ACEI/ARB）",
@@ -4337,7 +4337,7 @@
       },
       {
        "title": "腎上腺素性阻斷劑與神經元阻斷劑",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -4472,7 +4472,7 @@
    "subject": "藥理",
    "chapterNo": "Ch10",
    "title": "內分泌與新陳代謝藥物",
-   "count": 138,
+   "count": 141,
    "topics": [
     {
      "title": "腦下垂體激素相關藥物",
@@ -4487,11 +4487,11 @@
     },
     {
      "title": "腎上腺皮質類固醇及其抑制劑",
-     "count": 20,
+     "count": 21,
      "children": [
       {
        "title": "腎上腺皮質類固醇",
-       "count": 18,
+       "count": 19,
        "block": false
       },
       {
@@ -4503,11 +4503,11 @@
     },
     {
      "title": "甲狀腺相關藥物",
-     "count": 19,
+     "count": 20,
      "children": [
       {
        "title": "甲狀腺機能亢進治療劑",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -4530,7 +4530,7 @@
     },
     {
      "title": "糖尿病用藥",
-     "count": 33,
+     "count": 34,
      "children": [
       {
        "title": "口服降血糖藥物總論與比較",
@@ -4539,7 +4539,7 @@
       },
       {
        "title": "胰島素製劑",
-       "count": 19,
+       "count": 20,
        "block": false
       },
       {
@@ -4609,15 +4609,15 @@
    "subject": "藥理",
    "chapterNo": "Ch11",
    "title": "抗細菌藥物與抗感染藥",
-   "count": 128,
+   "count": 129,
    "topics": [
     {
      "title": "抗生素類藥物",
-     "count": 34,
+     "count": 35,
      "children": [
       {
        "title": "四環黴素類、氯黴素與紅黴素（大環內酯類）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -4776,15 +4776,15 @@
    "subject": "藥理",
    "chapterNo": "Ch12",
    "title": "癌症藥物與免疫製劑",
-   "count": 93,
+   "count": 95,
    "topics": [
     {
      "title": "治療腫瘤藥物",
-     "count": 59,
+     "count": 61,
      "children": [
       {
        "title": "抗腫瘤藥物總論",
-       "count": 20,
+       "count": 21,
        "block": true
       },
       {
@@ -4799,7 +4799,7 @@
       },
       {
        "title": "化學治療給藥安全與外滲處理",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -4963,7 +4963,7 @@
    "subject": "微免",
    "chapterNo": "Ch01",
    "title": "微生物學總論與微生物控制",
-   "count": 19,
+   "count": 21,
    "topics": [
     {
      "title": "微生物學基本概念",
@@ -5004,11 +5004,11 @@
     },
     {
      "title": "滅菌、消毒與化學治療",
-     "count": 12,
+     "count": 13,
      "children": [
       {
        "title": "物理滅菌法與化學消毒法",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -5020,7 +5020,7 @@
     },
     {
      "title": "醫療照護相關感染與感染管制",
-     "count": 2,
+     "count": 3,
      "children": [
       {
        "title": "感染管制原則與泌尿道、傷口感染防治",
@@ -5029,7 +5029,7 @@
       },
       {
        "title": "院內感染與醫療照護相關感染",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
@@ -5063,7 +5063,7 @@
    "subject": "微免",
    "chapterNo": "Ch02",
    "title": "先天與後天免疫系統",
-   "count": 101,
+   "count": 106,
    "topics": [
     {
      "title": "新生兒與特殊生理狀態下之免疫",
@@ -5083,7 +5083,7 @@
     },
     {
      "title": "先天性免疫系統（非特異性防禦）",
-     "count": 27,
+     "count": 30,
      "children": [
       {
        "title": "生理性障壁與非特異性防禦機轉",
@@ -5092,14 +5092,14 @@
       },
       {
        "title": "發炎反應、吞噬作用與補體系統",
-       "count": 22,
+       "count": 25,
        "block": false
       }
      ]
     },
     {
      "title": "後天性免疫系統（特異性免疫）",
-     "count": 62,
+     "count": 64,
      "children": [
       {
        "title": "抗原與抗體之構造及特性",
@@ -5108,12 +5108,12 @@
       },
       {
        "title": "免疫細胞、免疫組織與細胞間作用",
-       "count": 32,
+       "count": 33,
        "block": true
       },
       {
        "title": "體液性免疫與細胞性免疫反應",
-       "count": 15,
+       "count": 16,
        "block": true
       }
      ]
@@ -5153,7 +5153,7 @@
    "subject": "微免",
    "chapterNo": "Ch03",
    "title": "免疫異常與疫苗應用",
-   "count": 99,
+   "count": 101,
    "topics": [
     {
      "title": "過敏反應",
@@ -5226,11 +5226,11 @@
     },
     {
      "title": "疫苗與預防接種應用",
-     "count": 42,
+     "count": 44,
      "children": [
       {
        "title": "疫苗之種類與作用原理",
-       "count": 19,
+       "count": 21,
        "block": true
       },
       {
@@ -5327,15 +5327,15 @@
    "subject": "微免",
    "chapterNo": "Ch05",
    "title": "革蘭氏陽性球菌",
-   "count": 48,
+   "count": 50,
    "topics": [
     {
      "title": "葡萄球菌屬",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "金黃色葡萄球菌與相關疾病（食物中毒、毒性休克症候群、骨髓炎、蜂窩性組織炎）",
-       "count": 23,
+       "count": 24,
        "block": false
       },
       {
@@ -5347,11 +5347,11 @@
     },
     {
      "title": "鏈球菌屬",
-     "count": 20,
+     "count": 21,
      "children": [
       {
        "title": "A族鏈球菌與相關疾病（猩紅熱、風濕熱、急性腎絲球腎炎、扁桃腺炎）",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -5460,7 +5460,7 @@
    "subject": "微免",
    "chapterNo": "Ch07",
    "title": "革蘭氏陰性球菌與腸內桿菌",
-   "count": 48,
+   "count": 50,
    "topics": [
     {
      "title": "奈瑟氏球菌屬（革蘭氏陰性雙球菌）",
@@ -5480,7 +5480,7 @@
     },
     {
      "title": "腸內桿菌科",
-     "count": 26,
+     "count": 27,
      "children": [
       {
        "title": "大腸桿菌與泌尿道、腸胃道感染",
@@ -5499,18 +5499,18 @@
       },
       {
        "title": "克雷白氏桿菌屬、變形桿菌屬與其他腸內桿菌屬",
-       "count": 3,
+       "count": 4,
        "block": false
       }
      ]
     },
     {
      "title": "綜合題型",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "綜合題型",
-       "count": 11,
+       "count": 12,
        "block": false
       }
      ]
@@ -5703,7 +5703,7 @@
    "subject": "微免",
    "chapterNo": "Ch10",
    "title": "特殊病原菌（螺旋體、黴漿菌、立克次體、披衣菌）",
-   "count": 42,
+   "count": 43,
    "topics": [
     {
      "title": "螺旋體",
@@ -5781,11 +5781,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 4,
+     "count": 5,
      "children": [
       {
        "title": "綜合題型",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
@@ -5798,7 +5798,7 @@
    "subject": "微免",
    "chapterNo": "Ch11",
    "title": "病毒學總論與DNA病毒",
-   "count": 65,
+   "count": 66,
    "topics": [
     {
      "title": "病毒學總論",
@@ -5887,11 +5887,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 1,
+     "count": 2,
      "children": [
       {
        "title": "綜合題型",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
@@ -5904,7 +5904,7 @@
    "subject": "微免",
    "chapterNo": "Ch12",
    "title": "RNA病毒",
-   "count": 67,
+   "count": 69,
    "topics": [
     {
      "title": "正黏液病毒與副黏液病毒",
@@ -5966,16 +5966,16 @@
     },
     {
      "title": "狂犬病病毒、呼吸道腸道病毒與輪狀病毒",
-     "count": 9,
+     "count": 11,
      "children": [
       {
        "title": "輪狀病毒與諾羅病毒腸胃炎",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
        "title": "狂犬病病毒",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]
@@ -6230,7 +6230,7 @@
    "subject": "基護",
    "chapterNo": "Ch01",
    "title": "緒論",
-   "count": 59,
+   "count": 61,
    "topics": [
     {
      "title": "護理理念之變遷",
@@ -6266,11 +6266,11 @@
     },
     {
      "title": "健康與疾病",
-     "count": 23,
+     "count": 25,
      "children": [
       {
        "title": "健康之基本概念",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -6280,7 +6280,7 @@
       },
       {
        "title": "壓力與調適",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -6325,7 +6325,7 @@
    "subject": "基護",
    "chapterNo": "Ch02",
    "title": "醫療環境",
-   "count": 54,
+   "count": 56,
    "topics": [
     {
      "title": "醫療環境的控制",
@@ -6350,11 +6350,11 @@
     },
     {
      "title": "護理技術之概念",
-     "count": 17,
+     "count": 19,
      "children": [
       {
        "title": "執行護理技術需具備的知識與技能",
-       "count": 17,
+       "count": 19,
        "block": false
       },
       {
@@ -6404,15 +6404,15 @@
    "subject": "基護",
    "chapterNo": "Ch03",
    "title": "觀察與溝通",
-   "count": 65,
+   "count": 68,
    "topics": [
     {
      "title": "觀察",
-     "count": 17,
+     "count": 18,
      "children": [
       {
        "title": "觀察的基本概念",
-       "count": 16,
+       "count": 17,
        "block": false
       },
       {
@@ -6424,16 +6424,16 @@
     },
     {
      "title": "溝通",
-     "count": 37,
+     "count": 39,
      "children": [
       {
        "title": "溝通的基本概念與治療性溝通",
-       "count": 27,
+       "count": 28,
        "block": false
       },
       {
        "title": "會談的目的、方式、原則與技巧",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -6493,15 +6493,15 @@
    "subject": "基護",
    "chapterNo": "Ch04",
    "title": "護理記錄",
-   "count": 49,
+   "count": 53,
    "topics": [
     {
      "title": "記錄的基本概念",
-     "count": 13,
+     "count": 15,
      "children": [
       {
        "title": "記錄的原則與注意事項",
-       "count": 12,
+       "count": 14,
        "block": false
       },
       {
@@ -6513,7 +6513,7 @@
     },
     {
      "title": "護理記錄的方法",
-     "count": 9,
+     "count": 10,
      "children": [
       {
        "title": "以問題為導向的記錄法",
@@ -6522,7 +6522,7 @@
       },
       {
        "title": "護理焦點記錄法",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -6534,7 +6534,7 @@
     },
     {
      "title": "病歷的內容及保存",
-     "count": 12,
+     "count": 13,
      "children": [
       {
        "title": "病歷的內容（生命徵象記錄表、醫囑記錄、會診記錄、給藥記錄、護理評估、護理記錄、檢驗報告等）",
@@ -6548,7 +6548,7 @@
       },
       {
        "title": "電子病歷",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
@@ -6588,15 +6588,15 @@
    "subject": "基護",
    "chapterNo": "Ch05",
    "title": "感染控制",
-   "count": 122,
+   "count": 126,
    "topics": [
     {
      "title": "感染的基本概念",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "疾病傳染的模式（感染鏈）",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -6608,7 +6608,7 @@
     },
     {
      "title": "醫療照護相關感染（院內感染）",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "醫療照護相關感染的基本概念",
@@ -6622,18 +6622,18 @@
       },
       {
        "title": "醫療照護相關感染的預防",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
     },
     {
      "title": "控制醫療照護相關感染的方法",
-     "count": 99,
+     "count": 101,
      "children": [
       {
        "title": "切斷傳染途徑（內科無菌技術、外科無菌技術）",
-       "count": 54,
+       "count": 56,
        "block": true
       },
       {
@@ -6687,7 +6687,7 @@
    "subject": "基護",
    "chapterNo": "Ch06",
    "title": "護理過程",
-   "count": 68,
+   "count": 70,
    "topics": [
     {
      "title": "護理過程的基本概念",
@@ -6712,7 +6712,7 @@
     },
     {
      "title": "護理過程的步驟",
-     "count": 62,
+     "count": 64,
      "children": [
       {
        "title": "護理評估",
@@ -6726,7 +6726,7 @@
       },
       {
        "title": "護理計畫",
-       "count": 20,
+       "count": 22,
        "block": true
       },
       {
@@ -6760,7 +6760,7 @@
    "subject": "基護",
    "chapterNo": "Ch07",
    "title": "舒適的需要",
-   "count": 146,
+   "count": 150,
    "topics": [
     {
      "title": "舒適的重要性",
@@ -6780,7 +6780,7 @@
     },
     {
      "title": "身體清潔的重要性與清潔方法",
-     "count": 46,
+     "count": 47,
      "children": [
       {
        "title": "口腔護理及方法",
@@ -6789,7 +6789,7 @@
       },
       {
        "title": "身體清潔的重要性",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -6821,11 +6821,11 @@
     },
     {
      "title": "舒適姿勢與常見臥位",
-     "count": 44,
+     "count": 45,
      "children": [
       {
        "title": "常見檢查臥位（辛氏臥姿、膝胸臥姿、屈膝仰臥姿、垂頭仰臥姿、膀胱截石術臥姿、截刀式臥姿）",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -6847,11 +6847,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 37,
+     "count": 39,
      "children": [
       {
        "title": "綜合題型",
-       "count": 37,
+       "count": 39,
        "block": false
       }
      ]
@@ -6864,11 +6864,11 @@
    "subject": "基護",
    "chapterNo": "Ch08",
    "title": "活動與運動",
-   "count": 72,
+   "count": 75,
    "topics": [
     {
      "title": "滿足活動及運動需要的護理過程",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "護理評估",
@@ -6877,7 +6877,7 @@
       },
       {
        "title": "護理措施（依皮膚、骨骼肌肉、循環、呼吸、新陳代謝、腸胃、泌尿系統及約束）",
-       "count": 19,
+       "count": 20,
        "block": false
       },
       {
@@ -6894,7 +6894,7 @@
     },
     {
      "title": "活動及運動",
-     "count": 31,
+     "count": 32,
      "children": [
       {
        "title": "活動及運動的基本概念",
@@ -6903,7 +6903,7 @@
       },
       {
        "title": "促進及維持適宜的活動（輔具使用、協助移動及轉換姿勢方法）",
-       "count": 16,
+       "count": 17,
        "block": false
       },
       {
@@ -6915,11 +6915,11 @@
     },
     {
      "title": "身體對制動的反應",
-     "count": 18,
+     "count": 19,
      "children": [
       {
        "title": "制動對人體各系統的影響（皮膚、骨骼肌肉、心臟血管、呼吸、新陳代謝、腸胃、泌尿、心理社會）",
-       "count": 18,
+       "count": 19,
        "block": false
       }
      ]
@@ -6932,15 +6932,15 @@
    "subject": "基護",
    "chapterNo": "Ch09",
    "title": "休息與睡眠",
-   "count": 20,
+   "count": 21,
    "topics": [
     {
      "title": "休息與睡眠的基本概念",
-     "count": 13,
+     "count": 14,
      "children": [
       {
        "title": "睡眠之神經生理學與影響因素",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -7005,11 +7005,11 @@
    "subject": "基護",
    "chapterNo": "Ch10",
    "title": "生命徵象",
-   "count": 166,
+   "count": 171,
    "topics": [
     {
      "title": "體溫",
-     "count": 43,
+     "count": 46,
      "children": [
       {
        "title": "正常與異常體溫",
@@ -7018,17 +7018,17 @@
       },
       {
        "title": "影響體溫的因素",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
        "title": "體溫的調節",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
        "title": "測量體溫的方法及儀器",
-       "count": 6,
+       "count": 7,
        "block": false
       }
      ]
@@ -7051,11 +7051,11 @@
     },
     {
      "title": "呼吸",
-     "count": 33,
+     "count": 34,
      "children": [
       {
        "title": "呼吸作用與特性",
-       "count": 27,
+       "count": 28,
        "block": false
       },
       {
@@ -7109,11 +7109,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 22,
+     "count": 23,
      "children": [
       {
        "title": "綜合題型",
-       "count": 22,
+       "count": 23,
        "block": false
       }
      ]
@@ -7126,7 +7126,7 @@
    "subject": "基護",
    "chapterNo": "Ch11",
    "title": "冷熱療法",
-   "count": 96,
+   "count": 98,
    "topics": [
     {
      "title": "用冷用熱的生理變化",
@@ -7146,11 +7146,11 @@
     },
     {
      "title": "冷熱療法的護理過程",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "護理措施（用冷方式：乾冷、溼冷；用熱方式：乾熱、溼熱）",
-       "count": 23,
+       "count": 24,
        "block": false
       },
       {
@@ -7167,12 +7167,12 @@
     },
     {
      "title": "冷熱應用",
-     "count": 44,
+     "count": 45,
      "children": [
       {
        "title": "冷熱應用之注意事項",
-       "count": 14,
-       "block": false
+       "count": 15,
+       "block": true
       },
       {
        "title": "冷熱應用之目的及適應症",
@@ -7210,7 +7210,7 @@
    "subject": "基護",
    "chapterNo": "Ch12",
    "title": "營養的需要",
-   "count": 116,
+   "count": 124,
    "topics": [
     {
      "title": "營養的基本概念",
@@ -7230,7 +7230,7 @@
     },
     {
      "title": "營養需要的護理過程",
-     "count": 52,
+     "count": 53,
      "children": [
       {
        "title": "護理評估（營養不良篩檢工具、營養評估）",
@@ -7239,7 +7239,7 @@
       },
       {
        "title": "護理措施（由口進食法、管灌餵食法、腸胃道外營養法）",
-       "count": 41,
+       "count": 42,
        "block": true
       },
       {
@@ -7256,12 +7256,12 @@
     },
     {
      "title": "飲食治療",
-     "count": 34,
+     "count": 41,
      "children": [
       {
        "title": "依「食物成分」區分",
-       "count": 23,
-       "block": false
+       "count": 30,
+       "block": true
       },
       {
        "title": "依「食物質地」區分",
@@ -7289,7 +7289,7 @@
    "subject": "基護",
    "chapterNo": "Ch13",
    "title": "給藥法",
-   "count": 234,
+   "count": 240,
    "topics": [
     {
      "title": "給藥的護理過程",
@@ -7304,7 +7304,7 @@
     },
     {
      "title": "藥物治療基本概述",
-     "count": 17,
+     "count": 18,
      "children": [
       {
        "title": "藥物劑型",
@@ -7313,7 +7313,7 @@
       },
       {
        "title": "藥物的作用與特性（副作用、毒性、交互作用、依賴性、過敏反應）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -7335,7 +7335,7 @@
     },
     {
      "title": "給藥途徑",
-     "count": 119,
+     "count": 120,
      "children": [
       {
        "title": "吸入法、滴入給藥與經皮給藥系統",
@@ -7344,7 +7344,7 @@
       },
       {
        "title": "注射給藥（肌肉、皮下、皮內、靜脈注射）",
-       "count": 57,
+       "count": 58,
        "block": true
       },
       {
@@ -7387,11 +7387,11 @@
     },
     {
      "title": "給藥醫囑介紹及給藥原則",
-     "count": 81,
+     "count": 85,
      "children": [
       {
        "title": "給藥醫囑的核對與原則（三讀五對）",
-       "count": 31,
+       "count": 32,
        "block": true
       },
       {
@@ -7401,8 +7401,8 @@
       },
       {
        "title": "給藥安全與護理人員角色職責",
-       "count": 14,
-       "block": false
+       "count": 17,
+       "block": true
       }
      ]
     },
@@ -7425,7 +7425,7 @@
    "subject": "基護",
    "chapterNo": "Ch14",
    "title": "體液供給",
-   "count": 123,
+   "count": 126,
    "topics": [
     {
      "title": "酸鹼平衡與其調節機轉",
@@ -7440,7 +7440,7 @@
     },
     {
      "title": "體液供給的護理過程",
-     "count": 110,
+     "count": 112,
      "children": [
       {
        "title": "護理評估",
@@ -7449,7 +7449,7 @@
       },
       {
        "title": "護理措施（一般護理原則、靜脈輸液處置設施、輸血的處置措施）",
-       "count": 104,
+       "count": 106,
        "block": true
       },
       {
@@ -7466,7 +7466,7 @@
     },
     {
      "title": "體液的概述",
-     "count": 6,
+     "count": 7,
      "children": [
       {
        "title": "體液的種類與組成",
@@ -7475,7 +7475,7 @@
       },
       {
        "title": "體液的平衡（水分與電解質的調節）",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -7504,11 +7504,11 @@
    "subject": "基護",
    "chapterNo": "Ch15",
    "title": "排泄需要",
-   "count": 127,
+   "count": 131,
    "topics": [
     {
      "title": "腸道排泄需要",
-     "count": 60,
+     "count": 62,
      "children": [
       {
        "title": "腸道的解剖生理",
@@ -7522,14 +7522,14 @@
       },
       {
        "title": "特殊護理（便祕、腹瀉、排便失禁、栓劑使用、灌腸、結腸灌洗）",
-       "count": 38,
+       "count": 40,
        "block": true
       }
      ]
     },
     {
      "title": "泌尿道排泄需要",
-     "count": 65,
+     "count": 67,
      "children": [
       {
        "title": "泌尿道的解剖生理與正常排尿作用",
@@ -7543,7 +7543,7 @@
       },
       {
        "title": "特殊護理（膀胱訓練、導尿法、膀胱灌洗法、膀胱滴藥）",
-       "count": 28,
+       "count": 30,
        "block": true
       }
      ]
@@ -7567,7 +7567,7 @@
    "subject": "基護",
    "chapterNo": "Ch16",
    "title": "繃帶束帶的運用",
-   "count": 29,
+   "count": 30,
    "topics": [
     {
      "title": "繃帶、束帶包紮的護理過程應用",
@@ -7608,11 +7608,11 @@
     },
     {
      "title": "束帶的應用",
-     "count": 2,
+     "count": 3,
      "children": [
       {
        "title": "束帶的定義與目的",
-       "count": 2,
+       "count": 3,
        "block": false
       },
       {
@@ -7641,7 +7641,7 @@
    "subject": "基護",
    "chapterNo": "Ch17",
    "title": "臨終病人的護理",
-   "count": 97,
+   "count": 99,
    "topics": [
     {
      "title": "瀕死與死亡的定義",
@@ -7656,11 +7656,11 @@
     },
     {
      "title": "臨終病人之生、心理變化與護理",
-     "count": 58,
+     "count": 59,
      "children": [
       {
        "title": "生理變化與護理措施（中樞神經、呼吸、循環、感官、肌肉皮膚、腸胃泌尿系統）",
-       "count": 33,
+       "count": 34,
        "block": true
       },
       {
@@ -7704,11 +7704,11 @@
     },
     {
      "title": "遺體護理",
-     "count": 13,
+     "count": 14,
      "children": [
       {
        "title": "遺體護理的方法與注意事項",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -7726,15 +7726,15 @@
    "subject": "基護",
    "chapterNo": "Ch18",
    "title": "出入院護理與檢體收集",
-   "count": 74,
+   "count": 77,
    "topics": [
     {
      "title": "入院病人護理",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "病房護理人員的職責",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -7777,7 +7777,7 @@
     },
     {
      "title": "入院之常規檢體收集",
-     "count": 53,
+     "count": 55,
      "children": [
       {
        "title": "特殊檢體收集與穿刺檢查護理",
@@ -7791,7 +7791,7 @@
       },
       {
        "title": "尿液檢體收集法（含培養、24小時尿液檢體收集）",
-       "count": 21,
+       "count": 22,
        "block": true
       },
       {
@@ -7801,7 +7801,7 @@
       },
       {
        "title": "糞便檢體收集法",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -7819,7 +7819,7 @@
    "subject": "行政",
    "chapterNo": "Ch01",
    "title": "緒論與管理理論",
-   "count": 41,
+   "count": 44,
    "topics": [
     {
      "title": "護理行政緒論",
@@ -7849,22 +7849,22 @@
     },
     {
      "title": "管理理論總論與比較",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "管理理論時期演進與學派綜合比較",
-       "count": 5,
+       "count": 6,
        "block": false
       }
      ]
     },
     {
      "title": "醫療組織系統",
-     "count": 1,
+     "count": 2,
      "children": [
       {
        "title": "我國的衛生行政組織",
-       "count": 1,
+       "count": 2,
        "block": false
       },
       {
@@ -7897,7 +7897,7 @@
     },
     {
      "title": "修正理論時期",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "修正理論總論與代表人物比較",
@@ -7906,7 +7906,7 @@
       },
       {
        "title": "X、Y理論（麥克葛羅格）",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -7961,11 +7961,11 @@
    "subject": "行政",
    "chapterNo": "Ch02",
    "title": "規劃與營運決策",
-   "count": 71,
+   "count": 73,
    "topics": [
     {
      "title": "願景、價值觀與規劃概論",
-     "count": 22,
+     "count": 24,
      "children": [
       {
        "title": "規劃的意義、內容與目的",
@@ -7974,7 +7974,7 @@
       },
       {
        "title": "願景、價值觀、理念與使命",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -7984,7 +7984,7 @@
       },
       {
        "title": "規劃的分類、特性與權變因素",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
@@ -8055,15 +8055,15 @@
    "subject": "行政",
    "chapterNo": "Ch03",
    "title": "組織結構與照護模式",
-   "count": 62,
+   "count": 63,
    "topics": [
     {
      "title": "組織理論與結構",
-     "count": 28,
+     "count": 29,
      "children": [
       {
        "title": "正式組織與非正式組織的類型",
-       "count": 14,
+       "count": 15,
        "block": false
       },
       {
@@ -8138,15 +8138,15 @@
    "subject": "行政",
    "chapterNo": "Ch04",
    "title": "人力資源管理與排班",
-   "count": 124,
+   "count": 126,
    "topics": [
     {
      "title": "人力資源規劃與甄選",
-     "count": 28,
+     "count": 29,
      "children": [
       {
        "title": "人力資源管理概念與行為規範",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -8168,7 +8168,7 @@
     },
     {
      "title": "排班制度與人力配置",
-     "count": 21,
+     "count": 22,
      "children": [
       {
        "title": "護理人力配置模式",
@@ -8177,7 +8177,7 @@
       },
       {
        "title": "排班的目標、原則與類型",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -8269,7 +8269,7 @@
    "subject": "行政",
    "chapterNo": "Ch05",
    "title": "領導統御與溝通激勵",
-   "count": 99,
+   "count": 100,
    "topics": [
     {
      "title": "領導理論",
@@ -8299,11 +8299,11 @@
     },
     {
      "title": "領導型態與護理管理者角色",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "領導型態與職權、影響力",
-       "count": 23,
+       "count": 24,
        "block": false
       },
       {
@@ -8389,7 +8389,7 @@
    "subject": "行政",
    "chapterNo": "Ch06",
    "title": "財務預算與成本控制",
-   "count": 42,
+   "count": 43,
    "topics": [
     {
      "title": "控制的基本概念",
@@ -8430,7 +8430,7 @@
     },
     {
      "title": "成本分析與控制",
-     "count": 29,
+     "count": 30,
      "children": [
       {
        "title": "成本分析與成本控制",
@@ -8444,7 +8444,7 @@
       },
       {
        "title": "損益平衡分析",
-       "count": 5,
+       "count": 6,
        "block": false
       }
      ]
@@ -8457,7 +8457,7 @@
    "subject": "行政",
    "chapterNo": "Ch07",
    "title": "護理品質管理與護理資訊",
-   "count": 63,
+   "count": 66,
    "topics": [
     {
      "title": "護理品質管理基本概念",
@@ -8487,11 +8487,11 @@
     },
     {
      "title": "品質改善工具與模式",
-     "count": 17,
+     "count": 19,
      "children": [
       {
        "title": "羅斯麥迪可斯模式（RMM）與品質管制圈",
-       "count": 12,
+       "count": 13,
        "block": false
       },
       {
@@ -8501,7 +8501,7 @@
       },
       {
        "title": "平衡計分卡",
-       "count": 3,
+       "count": 4,
        "block": false
       }
      ]
@@ -8524,11 +8524,11 @@
     },
     {
      "title": "護理資訊系統與病人安全",
-     "count": 14,
+     "count": 15,
      "children": [
       {
        "title": "電子病歷與資訊安全",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -8562,7 +8562,7 @@
    "subject": "行政",
    "chapterNo": "Ch08",
    "title": "倫理法律與醫院安全環境",
-   "count": 111,
+   "count": 112,
    "topics": [
     {
      "title": "護理行政管理之倫理考量",
@@ -8603,11 +8603,11 @@
     },
     {
      "title": "醫療糾紛的預防及處理",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "醫療糾紛的預防與處理",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -8662,7 +8662,7 @@
    "subject": "內外",
    "chapterNo": "Ch01",
    "title": "緒論、老年人與瀕死護理",
-   "count": 26,
+   "count": 28,
    "topics": [
     {
      "title": "成人健康護理基本概念",
@@ -8687,7 +8687,7 @@
     },
     {
      "title": "老年人護理",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "老化之生理與心理變化",
@@ -8696,18 +8696,18 @@
       },
       {
        "title": "老年人常見健康問題與護理（譫妄、用藥安全）",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
     },
     {
      "title": "失落、哀傷與瀕死照護",
-     "count": 12,
+     "count": 13,
      "children": [
       {
        "title": "瀕死病人之照護與安寧緩和療護",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -8746,7 +8746,7 @@
    "subject": "內外",
    "chapterNo": "Ch02",
    "title": "免疫系統疾病",
-   "count": 99,
+   "count": 104,
    "topics": [
     {
      "title": "免疫系統基本概念",
@@ -8766,21 +8766,21 @@
     },
     {
      "title": "過敏反應疾病",
-     "count": 54,
+     "count": 57,
      "children": [
       {
        "title": "第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）",
-       "count": 35,
+       "count": 36,
        "block": true
       },
       {
        "title": "第一型過敏反應（過敏性休克、異位性過敏）",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
        "title": "第二型過敏反應（溶血性輸血反應、自體免疫疾病）",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -8792,11 +8792,11 @@
     },
     {
      "title": "免疫缺陷症",
-     "count": 25,
+     "count": 26,
      "children": [
       {
        "title": "繼發性免疫缺陷症（人類免疫缺乏病毒感染）",
-       "count": 25,
+       "count": 26,
        "block": false
       },
       {
@@ -8808,11 +8808,11 @@
     },
     {
      "title": "器官移植與護理",
-     "count": 8,
+     "count": 9,
      "children": [
       {
        "title": "器官接受者之護理措施",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -8830,7 +8830,7 @@
    "subject": "內外",
    "chapterNo": "Ch03",
    "title": "癌症護理",
-   "count": 154,
+   "count": 160,
    "topics": [
     {
      "title": "癌症基本概念",
@@ -8850,11 +8850,11 @@
     },
     {
      "title": "癌症預防、診斷與分期",
-     "count": 22,
+     "count": 23,
      "children": [
       {
        "title": "癌症診斷檢查",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -8871,16 +8871,16 @@
     },
     {
      "title": "癌症治療",
-     "count": 59,
+     "count": 62,
      "children": [
       {
        "title": "化學治療",
-       "count": 29,
+       "count": 30,
        "block": true
       },
       {
        "title": "手術治療與放射線治療",
-       "count": 23,
+       "count": 25,
        "block": true
       },
       {
@@ -8902,11 +8902,11 @@
     },
     {
      "title": "癌症常見問題照護",
-     "count": 53,
+     "count": 55,
      "children": [
       {
        "title": "骨髓抑制與感染",
-       "count": 23,
+       "count": 25,
        "block": true
       },
       {
@@ -8945,20 +8945,20 @@
    "subject": "內外",
    "chapterNo": "Ch04",
    "title": "體液、電解質與酸鹼不平衡之護理",
-   "count": 121,
+   "count": 125,
    "topics": [
     {
      "title": "體液與電解質不平衡",
-     "count": 73,
+     "count": 77,
      "children": [
       {
        "title": "電解質不平衡（鈉、鉀、鈣、鎂、磷）",
-       "count": 41,
+       "count": 42,
        "block": true
       },
       {
        "title": "體液容積不平衡（容積缺失、容積過量）",
-       "count": 24,
+       "count": 27,
        "block": true
       },
       {
@@ -9018,7 +9018,7 @@
    "subject": "內外",
    "chapterNo": "Ch05",
    "title": "傳染病",
-   "count": 50,
+   "count": 53,
    "topics": [
     {
      "title": "傳染病基本概念",
@@ -9038,7 +9038,7 @@
     },
     {
      "title": "常見傳染病與護理",
-     "count": 39,
+     "count": 42,
      "children": [
       {
        "title": "病媒傳染疾病（登革熱等）",
@@ -9047,17 +9047,17 @@
       },
       {
        "title": "呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
        "title": "人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
        "title": "腸道傳染病（痢疾、霍亂、傷寒）",
-       "count": 6,
+       "count": 7,
        "block": false
       }
      ]
@@ -9086,11 +9086,11 @@
    "subject": "內外",
    "chapterNo": "Ch06",
    "title": "急重症與疼痛護理",
-   "count": 124,
+   "count": 132,
    "topics": [
     {
      "title": "急症護理",
-     "count": 112,
+     "count": 118,
      "children": [
       {
        "title": "檢傷分類與急症病人評估",
@@ -9099,23 +9099,23 @@
       },
       {
        "title": "常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）",
-       "count": 77,
+       "count": 82,
        "block": true
       },
       {
        "title": "心肺腦復甦術",
-       "count": 28,
+       "count": 29,
        "block": true
       }
      ]
     },
     {
      "title": "重症護理",
-     "count": 4,
+     "count": 5,
      "children": [
       {
        "title": "重症單位評估與護理措施",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -9132,7 +9132,7 @@
     },
     {
      "title": "疼痛護理",
-     "count": 6,
+     "count": 7,
      "children": [
       {
        "title": "疼痛機轉與疼痛理論",
@@ -9146,7 +9146,7 @@
       },
       {
        "title": "疼痛之藥物與非藥物處置",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
@@ -9170,7 +9170,7 @@
    "subject": "內外",
    "chapterNo": "Ch07",
    "title": "消化系統疾病",
-   "count": 217,
+   "count": 223,
    "topics": [
     {
      "title": "口腔與食道疾病",
@@ -9195,12 +9195,12 @@
     },
     {
      "title": "胃與十二指腸疾病",
-     "count": 39,
+     "count": 40,
      "children": [
       {
        "title": "消化性潰瘍與消化道出血",
-       "count": 23,
-       "block": false
+       "count": 24,
+       "block": true
       },
       {
        "title": "胃癌",
@@ -9237,32 +9237,32 @@
     },
     {
      "title": "肝膽胰疾病",
-     "count": 72,
+     "count": 76,
      "children": [
       {
        "title": "肝炎、肝硬化與肝癌",
-       "count": 40,
+       "count": 41,
        "block": true
       },
       {
        "title": "膽結石、膽道感染與膽囊癌",
-       "count": 22,
+       "count": 24,
        "block": true
       },
       {
        "title": "胰臟炎與胰臟癌",
-       "count": 10,
+       "count": 11,
        "block": false
       }
      ]
     },
     {
      "title": "綜合題型",
-     "count": 18,
+     "count": 19,
      "children": [
       {
        "title": "綜合題型",
-       "count": 18,
+       "count": 19,
        "block": false
       }
      ]
@@ -9275,7 +9275,7 @@
    "subject": "內外",
    "chapterNo": "Ch08",
    "title": "內分泌系統疾病",
-   "count": 240,
+   "count": 247,
    "topics": [
     {
      "title": "內分泌腺體與激素總論",
@@ -9290,7 +9290,7 @@
     },
     {
      "title": "腦下垂體與下視丘疾病",
-     "count": 38,
+     "count": 39,
      "children": [
       {
        "title": "腦下垂體後葉疾病（尿崩症、抗利尿激素分泌不當症候群）",
@@ -9299,14 +9299,14 @@
       },
       {
        "title": "腦下垂體前葉疾病（機能亢進、機能低下）",
-       "count": 14,
+       "count": 15,
        "block": false
       }
      ]
     },
     {
      "title": "甲狀腺與副甲狀腺疾病",
-     "count": 51,
+     "count": 53,
      "children": [
       {
        "title": "副甲狀腺功能亢進與低下",
@@ -9315,19 +9315,19 @@
       },
       {
        "title": "甲狀腺功能亢進與甲狀腺風暴",
-       "count": 22,
+       "count": 23,
        "block": true
       },
       {
        "title": "甲狀腺功能低下、甲狀腺炎與腫瘤",
-       "count": 13,
+       "count": 14,
        "block": false
       }
      ]
     },
     {
      "title": "腎上腺疾病",
-     "count": 29,
+     "count": 30,
      "children": [
       {
        "title": "腎上腺皮質功能亢進（庫欣氏症候群、多醛固酮症）",
@@ -9341,18 +9341,18 @@
       },
       {
        "title": "腎上腺髓質病變（嗜鉻細胞瘤）",
-       "count": 6,
+       "count": 7,
        "block": false
       }
      ]
     },
     {
      "title": "胰臟疾病與糖尿病",
-     "count": 111,
+     "count": 114,
      "children": [
       {
        "title": "糖尿病診斷、醫療與護理處置",
-       "count": 56,
+       "count": 58,
        "block": true
       },
       {
@@ -9362,7 +9362,7 @@
       },
       {
        "title": "糖尿病合併症",
-       "count": 38,
+       "count": 39,
        "block": true
       },
       {
@@ -9391,16 +9391,16 @@
    "subject": "內外",
    "chapterNo": "Ch09",
    "title": "呼吸系統疾病",
-   "count": 201,
+   "count": 206,
    "topics": [
     {
      "title": "呼吸系統評估與診療處置",
-     "count": 39,
+     "count": 40,
      "children": [
       {
        "title": "呼吸系統身體評估與診斷處置護理",
-       "count": 29,
-       "block": false
+       "count": 30,
+       "block": true
       },
       {
        "title": "動脈血液氣體分析判讀與應用",
@@ -9411,11 +9411,11 @@
     },
     {
      "title": "下呼吸道通道病變",
-     "count": 43,
+     "count": 44,
      "children": [
       {
        "title": "慢性阻塞性肺病（慢性支氣管炎、肺氣腫）",
-       "count": 27,
+       "count": 28,
        "block": true
       },
       {
@@ -9432,7 +9432,7 @@
     },
     {
      "title": "肺實質病變",
-     "count": 58,
+     "count": 59,
      "children": [
       {
        "title": "急性呼吸窘迫症候群與急性呼吸衰竭",
@@ -9441,7 +9441,7 @@
       },
       {
        "title": "肺炎、肺膿瘍與肺結核",
-       "count": 32,
+       "count": 33,
        "block": true
       },
       {
@@ -9458,11 +9458,11 @@
     },
     {
      "title": "血管性病變",
-     "count": 19,
+     "count": 20,
      "children": [
       {
        "title": "肺栓塞與肺水腫",
-       "count": 16,
+       "count": 17,
        "block": false
       },
       {
@@ -9474,17 +9474,17 @@
     },
     {
      "title": "胸廓與肋膜病變",
-     "count": 39,
+     "count": 40,
      "children": [
       {
        "title": "肋膜炎、肋膜積水、膿胸、氣胸與血胸",
-       "count": 16,
-       "block": false
+       "count": 17,
+       "block": true
       },
       {
        "title": "胸腔手術與胸腔水下引流",
        "count": 17,
-       "block": false
+       "block": true
       },
       {
        "title": "肋骨骨折與連枷胸",
@@ -9512,11 +9512,11 @@
    "subject": "內外",
    "chapterNo": "Ch10",
    "title": "腎臟與泌尿系統疾病",
-   "count": 192,
+   "count": 196,
    "topics": [
     {
      "title": "腎臟疾病",
-     "count": 112,
+     "count": 114,
      "children": [
       {
        "title": "腎臟與泌尿系統評估及檢查",
@@ -9525,7 +9525,7 @@
       },
       {
        "title": "急性腎損傷與慢性腎臟病",
-       "count": 34,
+       "count": 35,
        "block": true
       },
       {
@@ -9535,7 +9535,7 @@
       },
       {
        "title": "腎臟免疫性疾病（腎絲球腎炎、腎病症候群）",
-       "count": 17,
+       "count": 18,
        "block": true
       },
       {
@@ -9552,11 +9552,11 @@
     },
     {
      "title": "泌尿道疾病",
-     "count": 75,
+     "count": 77,
      "children": [
       {
        "title": "泌尿道阻塞（尿石症、腎盂積水）",
-       "count": 26,
+       "count": 27,
        "block": true
       },
       {
@@ -9566,7 +9566,7 @@
       },
       {
        "title": "泌尿系統腫瘤（腎細胞癌、膀胱癌）",
-       "count": 16,
+       "count": 17,
        "block": true
       },
       {
@@ -9600,7 +9600,7 @@
    "subject": "內外",
    "chapterNo": "Ch11",
    "title": "生殖系統疾病",
-   "count": 25,
+   "count": 26,
    "topics": [
     {
      "title": "女性生殖系統疾病",
@@ -9667,11 +9667,11 @@
     },
     {
      "title": "乳房疾病",
-     "count": 14,
+     "count": 15,
      "children": [
       {
        "title": "乳癌",
-       "count": 14,
+       "count": 15,
        "block": false
       },
       {
@@ -9700,7 +9700,7 @@
    "subject": "內外",
    "chapterNo": "Ch12",
    "title": "皮膚疾病",
-   "count": 96,
+   "count": 99,
    "topics": [
     {
      "title": "皮膚系統基本概念",
@@ -9720,16 +9720,16 @@
     },
     {
      "title": "皮膚感染與發炎性疾病",
-     "count": 25,
+     "count": 27,
      "children": [
       {
        "title": "感染性皮膚疾病（細菌、病毒、黴菌、寄生蟲感染）",
-       "count": 21,
+       "count": 22,
        "block": false
       },
       {
        "title": "皮膚炎（分泌性、過敏性、非感染發炎性皮膚疾病）",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
@@ -9752,7 +9752,7 @@
     },
     {
      "title": "燒傷與整形重建護理",
-     "count": 53,
+     "count": 54,
      "children": [
       {
        "title": "燒傷病理機轉與嚴重度分類",
@@ -9761,7 +9761,7 @@
       },
       {
        "title": "燒傷醫療與護理處置",
-       "count": 26,
+       "count": 27,
        "block": true
       },
       {
@@ -9779,7 +9779,7 @@
    "subject": "內外",
    "chapterNo": "Ch13",
    "title": "心血管系統疾病",
-   "count": 229,
+   "count": 235,
    "topics": [
     {
      "title": "心臟基本概念與評估",
@@ -9799,7 +9799,7 @@
     },
     {
      "title": "冠狀動脈疾病",
-     "count": 46,
+     "count": 47,
      "children": [
       {
        "title": "心肌梗塞",
@@ -9808,7 +9808,7 @@
       },
       {
        "title": "心絞痛",
-       "count": 11,
+       "count": 12,
        "block": false
       }
      ]
@@ -9868,16 +9868,16 @@
     },
     {
      "title": "周圍血管疾病",
-     "count": 48,
+     "count": 53,
      "children": [
       {
        "title": "靜脈及淋巴疾病（靜脈栓塞、靜脈曲張、淋巴水腫）",
-       "count": 27,
+       "count": 29,
        "block": true
       },
       {
        "title": "高血壓",
-       "count": 15,
+       "count": 18,
        "block": true
       },
       {
@@ -9906,15 +9906,15 @@
    "subject": "內外",
    "chapterNo": "Ch14",
    "title": "血液系統疾病",
-   "count": 98,
+   "count": 102,
    "topics": [
     {
      "title": "血液系統基本概念",
-     "count": 7,
+     "count": 9,
      "children": [
       {
        "title": "血液系統評估與檢查",
-       "count": 7,
+       "count": 9,
        "block": false
       },
       {
@@ -9926,7 +9926,7 @@
     },
     {
      "title": "紅血球疾病",
-     "count": 25,
+     "count": 26,
      "children": [
       {
        "title": "貧血（缺鐵性、惡性、鐮刀型、海洋性、再生不良性）",
@@ -9935,7 +9935,7 @@
       },
       {
        "title": "紅血球過多症",
-       "count": 5,
+       "count": 6,
        "block": false
       }
      ]
@@ -9979,7 +9979,7 @@
     },
     {
      "title": "輸血與造血幹細胞移植",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "輸血種類、程序與輸血反應",
@@ -9988,7 +9988,7 @@
       },
       {
        "title": "骨髓移植與周邊血液幹細胞移植",
-       "count": 10,
+       "count": 11,
        "block": false
       }
      ]
@@ -10012,7 +10012,7 @@
    "subject": "內外",
    "chapterNo": "Ch15",
    "title": "神經系統疾病",
-   "count": 221,
+   "count": 228,
    "topics": [
     {
      "title": "神經系統基本概念與評估",
@@ -10032,11 +10032,11 @@
     },
     {
      "title": "神經系統常見問題",
-     "count": 31,
+     "count": 32,
      "children": [
       {
        "title": "顱內壓升高",
-       "count": 26,
+       "count": 27,
        "block": false
       },
       {
@@ -10048,11 +10048,11 @@
     },
     {
      "title": "神經系統創傷",
-     "count": 43,
+     "count": 45,
      "children": [
       {
        "title": "脊髓損傷與椎間盤突出",
-       "count": 30,
+       "count": 32,
        "block": true
       },
       {
@@ -10080,11 +10080,11 @@
     },
     {
      "title": "神經系統腫瘤與感染疾病",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "腦瘤與脊髓腫瘤",
-       "count": 17,
+       "count": 18,
        "block": false
       },
       {
@@ -10101,16 +10101,16 @@
     },
     {
      "title": "神經系統退化性疾病",
-     "count": 47,
+     "count": 50,
      "children": [
       {
        "title": "巴金森氏症與阿茲海默氏病",
-       "count": 25,
+       "count": 27,
        "block": true
       },
       {
        "title": "多發性硬化症與重症肌無力",
-       "count": 22,
+       "count": 23,
        "block": true
       },
       {
@@ -10155,7 +10155,7 @@
    "subject": "內外",
    "chapterNo": "Ch16",
    "title": "肌肉骨骼系統疾病",
-   "count": 137,
+   "count": 140,
    "topics": [
     {
      "title": "肌肉骨骼系統基本概念",
@@ -10175,7 +10175,7 @@
     },
     {
      "title": "肌肉骨骼創傷與處理",
-     "count": 27,
+     "count": 28,
      "children": [
       {
        "title": "脫位與骨折",
@@ -10184,7 +10184,7 @@
       },
       {
        "title": "過度使用症候群、挫傷、拉傷與扭傷",
-       "count": 3,
+       "count": 4,
        "block": false
       },
       {
@@ -10196,11 +10196,11 @@
     },
     {
      "title": "特定肌肉骨骼疾病",
-     "count": 58,
+     "count": 59,
      "children": [
       {
        "title": "感染及發炎性疾病（骨髓炎、關節炎、類風濕性關節炎、痛風）",
-       "count": 34,
+       "count": 35,
        "block": true
       },
       {
@@ -10222,11 +10222,11 @@
     },
     {
      "title": "肌肉骨骼系統功能不良病人之處理",
-     "count": 42,
+     "count": 43,
      "children": [
       {
        "title": "石膏、牽引與骨科手術（關節成形術）",
-       "count": 32,
+       "count": 33,
        "block": true
       },
       {
@@ -10249,15 +10249,15 @@
    "subject": "內外",
    "chapterNo": "Ch17",
    "title": "感覺機能與眼耳鼻喉科疾病",
-   "count": 93,
+   "count": 96,
    "topics": [
     {
      "title": "眼睛疾病與護理",
-     "count": 31,
+     "count": 32,
      "children": [
       {
        "title": "白內障與青光眼",
-       "count": 21,
+       "count": 22,
        "block": false
       },
       {
@@ -10279,7 +10279,7 @@
     },
     {
      "title": "耳朵疾病與護理",
-     "count": 25,
+     "count": 26,
      "children": [
       {
        "title": "外耳與中耳疾病（外耳炎、中耳炎、耳硬化症）",
@@ -10288,7 +10288,7 @@
       },
       {
        "title": "內耳疾病（動暈症、美尼爾氏症、聽神經瘤）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -10316,11 +10316,11 @@
     },
     {
      "title": "喉部疾病與護理",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "咽炎與扁桃腺炎",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -10338,7 +10338,7 @@
    "subject": "產科",
    "chapterNo": "Ch01",
    "title": "緒論",
-   "count": 33,
+   "count": 36,
    "topics": [
     {
      "title": "產科護理的倫理和法律觀",
@@ -10369,11 +10369,11 @@
     },
     {
      "title": "以家庭為中心的周產期照護",
-     "count": 16,
+     "count": 19,
      "children": [
       {
        "title": "以家庭為中心的周產期照護",
-       "count": 16,
+       "count": 19,
        "block": false
       }
      ]
@@ -10423,7 +10423,7 @@
    "subject": "產科",
    "chapterNo": "Ch02",
    "title": "生殖系統及受孕",
-   "count": 29,
+   "count": 30,
    "topics": [
     {
      "title": "生殖內分泌機轉",
@@ -10443,11 +10443,11 @@
     },
     {
      "title": "受精與胚胎分化",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "胚胎發育與細胞分化",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -10543,7 +10543,7 @@
    "subject": "產科",
    "chapterNo": "Ch03",
    "title": "妊娠期的診斷與評估",
-   "count": 78,
+   "count": 80,
    "topics": [
     {
      "title": "妊娠診斷與孕期評估",
@@ -10573,11 +10573,11 @@
     },
     {
      "title": "產前檢查",
-     "count": 19,
+     "count": 20,
      "children": [
       {
        "title": "產前實驗室檢查（血液、尿液）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -10594,11 +10594,11 @@
     },
     {
      "title": "產前胎兒監測與診斷技術",
-     "count": 39,
+     "count": 40,
      "children": [
       {
        "title": "超音波檢查",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -10662,15 +10662,15 @@
    "subject": "產科",
    "chapterNo": "Ch04",
    "title": "妊娠期婦女的生理及心理變化",
-   "count": 48,
+   "count": 49,
    "topics": [
     {
      "title": "懷孕時生理變化",
-     "count": 30,
+     "count": 31,
      "children": [
       {
        "title": "心血管系統",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -10760,7 +10760,7 @@
    "subject": "產科",
    "chapterNo": "Ch05",
    "title": "妊娠期之護理",
-   "count": 55,
+   "count": 57,
    "topics": [
     {
      "title": "懷孕時常見不適之處理",
@@ -10780,7 +10780,7 @@
     },
     {
      "title": "妊娠期間常見問題及處理",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "免疫接種",
@@ -10799,7 +10799,7 @@
       },
       {
        "title": "性生活",
-       "count": 1,
+       "count": 2,
        "block": false
       },
       {
@@ -10811,7 +10811,7 @@
     },
     {
      "title": "妊娠期的營養",
-     "count": 24,
+     "count": 25,
      "children": [
       {
        "title": "熱量與營養素需求（蛋白質、脂肪、碳水化合物、礦物質、維生素）",
@@ -10825,7 +10825,7 @@
       },
       {
        "title": "孕期飲食原則與文化考量",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
@@ -10875,15 +10875,15 @@
    "subject": "產科",
    "chapterNo": "Ch06",
    "title": "分娩過程與娩出階段",
-   "count": 42,
+   "count": 43,
    "topics": [
     {
      "title": "分娩機轉（胎兒位置改變）",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "分娩機轉（胎兒位置改變）",
-       "count": 5,
+       "count": 6,
        "block": false
       }
      ]
@@ -10980,20 +10980,20 @@
    "subject": "產科",
    "chapterNo": "Ch07",
    "title": "待產及分娩期之護理評估及護理",
-   "count": 144,
+   "count": 148,
    "topics": [
     {
      "title": "分娩期護理評估",
-     "count": 54,
+     "count": 56,
      "children": [
       {
        "title": "胎兒的評估（胎心率評估、胎心率基準線與變異性、子宮收縮與胎心率變化）",
-       "count": 30,
+       "count": 31,
        "block": true
       },
       {
        "title": "產程進展的評估（陰道檢查、宮縮的評估）",
-       "count": 19,
+       "count": 20,
        "block": true
       },
       {
@@ -11005,11 +11005,11 @@
     },
     {
      "title": "分娩期護理活動",
-     "count": 56,
+     "count": 57,
      "children": [
       {
        "title": "各產程之護理措施（第一至第四產程）",
-       "count": 51,
+       "count": 52,
        "block": true
       },
       {
@@ -11026,7 +11026,7 @@
     },
     {
      "title": "分娩期間疼痛的處理",
-     "count": 34,
+     "count": 35,
      "children": [
       {
        "title": "非藥物性減痛方法",
@@ -11035,7 +11035,7 @@
       },
       {
        "title": "產科麻醉（全身麻醉、區域性麻醉）",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -11063,11 +11063,11 @@
    "subject": "產科",
    "chapterNo": "Ch08",
    "title": "產後期之護理",
-   "count": 187,
+   "count": 194,
    "topics": [
     {
      "title": "產後的生理調適",
-     "count": 38,
+     "count": 39,
      "children": [
       {
        "title": "泌乳生理",
@@ -11081,7 +11081,7 @@
       },
       {
        "title": "子宮的復舊與惡露",
-       "count": 19,
+       "count": 20,
        "block": false
       },
       {
@@ -11119,21 +11119,21 @@
     },
     {
      "title": "產後護理措施",
-     "count": 112,
+     "count": 117,
      "children": [
       {
        "title": "餵奶（不同階段的母乳、母乳哺餵、母乳哺餵常見問題及處理、母乳哺餵禁忌、配方奶）",
-       "count": 45,
+       "count": 47,
        "block": true
       },
       {
        "title": "產後性生活與避孕",
-       "count": 23,
+       "count": 25,
        "block": true
       },
       {
        "title": "排泄",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -11170,11 +11170,11 @@
     },
     {
      "title": "產後心理調適",
-     "count": 29,
+     "count": 30,
      "children": [
       {
        "title": "母性角色獲得與親子依附",
-       "count": 19,
+       "count": 20,
        "block": false
       },
       {
@@ -11197,7 +11197,7 @@
    "subject": "產科",
    "chapterNo": "Ch09",
    "title": "新生兒的評估與護理",
-   "count": 105,
+   "count": 110,
    "topics": [
     {
      "title": "成熟度評估",
@@ -11258,11 +11258,11 @@
     },
     {
      "title": "評估與監測",
-     "count": 32,
+     "count": 33,
      "children": [
       {
        "title": "腹部、生殖器、肛門、四肢、背部、皮膚評估",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
@@ -11300,21 +11300,21 @@
     },
     {
      "title": "新生兒篩檢與日常照護",
-     "count": 24,
+     "count": 28,
      "children": [
       {
        "title": "新生兒餵食（營養需要、餵食種類）",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
        "title": "父母的衛教（沐浴、皮膚護理、衣物、姿勢、抱持法）",
-       "count": 7,
+       "count": 9,
        "block": false
       },
       {
        "title": "新生兒篩檢",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -11348,7 +11348,7 @@
    "subject": "產科",
    "chapterNo": "Ch10",
    "title": "高危險妊娠之護理",
-   "count": 109,
+   "count": 112,
    "topics": [
     {
      "title": "高危險妊娠定義與因素",
@@ -11373,7 +11373,7 @@
     },
     {
      "title": "妊娠前的內科疾病",
-     "count": 49,
+     "count": 50,
      "children": [
       {
        "title": "糖尿病",
@@ -11382,7 +11382,7 @@
       },
       {
        "title": "心臟疾病",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -11440,7 +11440,7 @@
     },
     {
      "title": "高血壓性疾病",
-     "count": 18,
+     "count": 19,
      "children": [
       {
        "title": "子癲前症",
@@ -11449,7 +11449,7 @@
       },
       {
        "title": "妊娠高血壓",
-       "count": 3,
+       "count": 4,
        "block": false
       },
       {
@@ -11466,11 +11466,11 @@
     },
     {
      "title": "Rh因子與ABO血型不合",
-     "count": 3,
+     "count": 4,
      "children": [
       {
        "title": "Rh因子與ABO血型不合",
-       "count": 3,
+       "count": 4,
        "block": false
       }
      ]
@@ -11510,7 +11510,7 @@
    "subject": "產科",
    "chapterNo": "Ch11",
    "title": "分娩期異常之護理",
-   "count": 35,
+   "count": 37,
    "topics": [
     {
      "title": "功能不良性分娩",
@@ -11655,11 +11655,11 @@
     },
     {
      "title": "引產與產科手術處置",
-     "count": 21,
+     "count": 23,
      "children": [
       {
        "title": "引產適應症與方法（羊膜切開術、催產素引產、前列腺素引產）",
-       "count": 14,
+       "count": 16,
        "block": false
       },
       {
@@ -11709,7 +11709,7 @@
    "subject": "產科",
    "chapterNo": "Ch12",
    "title": "產後期異常之護理",
-   "count": 34,
+   "count": 36,
    "topics": [
     {
      "title": "產後出血",
@@ -11770,11 +11770,11 @@
     },
     {
      "title": "產褥感染",
-     "count": 5,
+     "count": 7,
      "children": [
       {
        "title": "子宮內膜炎",
-       "count": 2,
+       "count": 3,
        "block": false
       },
       {
@@ -11784,7 +11784,7 @@
       },
       {
        "title": "概述",
-       "count": 1,
+       "count": 2,
        "block": false
       },
       {
@@ -11855,7 +11855,7 @@
    "subject": "產科",
    "chapterNo": "Ch13",
    "title": "婦科常見疾病",
-   "count": 131,
+   "count": 135,
    "topics": [
     {
      "title": "常見的婦科手術、檢查及其護理",
@@ -11953,11 +11953,11 @@
     },
     {
      "title": "子宮頸疾病",
-     "count": 12,
+     "count": 13,
      "children": [
       {
        "title": "子宮頸癌",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
@@ -11969,11 +11969,11 @@
     },
     {
      "title": "子宮疾病",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "其他子宮方面的問題（子宮脫垂、子宮移位）",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -12006,11 +12006,11 @@
     },
     {
      "title": "骨盆腔炎症",
-     "count": 6,
+     "count": 7,
      "children": [
       {
        "title": "骨盆腔炎症",
-       "count": 6,
+       "count": 7,
        "block": false
       }
      ]
@@ -12075,11 +12075,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 19,
+     "count": 20,
      "children": [
       {
        "title": "綜合題型",
-       "count": 19,
+       "count": 20,
        "block": false
       }
      ]
@@ -12155,11 +12155,11 @@
    "subject": "兒科",
    "chapterNo": "Ch02",
    "title": "兒童的生長與發展",
-   "count": 106,
+   "count": 110,
    "topics": [
     {
      "title": "生理發展",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "牙齒發展與生命徵象",
@@ -12168,7 +12168,7 @@
       },
       {
        "title": "身高、體重、頭圍、胸圍及身體比例的成長",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
@@ -12190,7 +12190,7 @@
     },
     {
      "title": "心理社會與認知發展",
-     "count": 47,
+     "count": 48,
      "children": [
       {
        "title": "動作、語言與智力發展",
@@ -12204,7 +12204,7 @@
       },
       {
        "title": "心理社會發展理論",
-       "count": 16,
+       "count": 17,
        "block": true
       },
       {
@@ -12242,7 +12242,7 @@
     },
     {
      "title": "兒童的營養需求",
-     "count": 4,
+     "count": 6,
      "children": [
       {
        "title": "兒童期營養需求相關健康問題",
@@ -12251,7 +12251,7 @@
       },
       {
        "title": "嬰兒期營養需求",
-       "count": 1,
+       "count": 3,
        "block": false
       },
       {
@@ -12280,15 +12280,15 @@
    "subject": "兒科",
    "chapterNo": "Ch03",
    "title": "新生兒及其護理",
-   "count": 98,
+   "count": 106,
    "topics": [
     {
      "title": "新生兒特徵與評估",
-     "count": 40,
+     "count": 42,
      "children": [
       {
        "title": "新生兒評估(初期、過渡期、身體各系統、妊娠週數、行為評估)",
-       "count": 33,
+       "count": 35,
        "block": true
       },
       {
@@ -12305,7 +12305,7 @@
     },
     {
      "title": "新生兒餵食",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "母乳哺育",
@@ -12314,14 +12314,14 @@
       },
       {
        "title": "嬰兒配方奶與特殊案例",
-       "count": 1,
+       "count": 2,
        "block": false
       }
      ]
     },
     {
      "title": "新生兒常見健康問題及其護理",
-     "count": 21,
+     "count": 23,
      "children": [
       {
        "title": "生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)",
@@ -12330,12 +12330,12 @@
       },
       {
        "title": "新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)",
-       "count": 8,
+       "count": 9,
        "block": false
       },
       {
        "title": "嬰兒猝死症候群之預防與睡眠安全",
-       "count": 2,
+       "count": 3,
        "block": false
       },
       {
@@ -12347,16 +12347,16 @@
     },
     {
      "title": "先天性代謝異常之篩檢及護理",
-     "count": 20,
+     "count": 23,
      "children": [
       {
        "title": "致病機轉與新生兒篩檢目的、方法",
-       "count": 4,
+       "count": 6,
        "block": false
       },
       {
        "title": "篩檢之疾病種類(苯酮尿症、半乳糖血症、高胱胺酸尿症等)",
-       "count": 16,
+       "count": 17,
        "block": false
       }
      ]
@@ -12380,7 +12380,7 @@
    "subject": "兒科",
    "chapterNo": "Ch04",
    "title": "高危險新生兒之護理",
-   "count": 73,
+   "count": 74,
    "topics": [
     {
      "title": "高危險性新生兒之定義與評估",
@@ -12426,11 +12426,11 @@
     },
     {
      "title": "常見之高危險性新生兒疾病",
-     "count": 17,
+     "count": 18,
      "children": [
       {
        "title": "高膽紅素血症",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
@@ -12458,7 +12458,7 @@
    "subject": "兒科",
    "chapterNo": "Ch05",
    "title": "住院兒童之反應及其護理",
-   "count": 83,
+   "count": 85,
    "topics": [
     {
      "title": "疼痛的評估及護理",
@@ -12510,7 +12510,7 @@
     },
     {
      "title": "住院過程中的護理",
-     "count": 34,
+     "count": 36,
      "children": [
       {
        "title": "入院護理(評估、身體評估、環境介紹)",
@@ -12519,7 +12519,7 @@
       },
       {
        "title": "入院護理常規與常用基本技術、約束法",
-       "count": 27,
+       "count": 29,
        "block": false
       }
      ]
@@ -12532,7 +12532,7 @@
    "subject": "兒科",
    "chapterNo": "Ch06",
    "title": "瀕死兒童之護理",
-   "count": 37,
+   "count": 38,
    "topics": [
     {
      "title": "兒童對死亡的概念",
@@ -12573,11 +12573,11 @@
     },
     {
      "title": "對瀕死兒童及其家庭之護理",
-     "count": 22,
+     "count": 23,
      "children": [
       {
        "title": "對瀕死兒童生理上與心理上的護理",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
@@ -12605,20 +12605,20 @@
    "subject": "兒科",
    "chapterNo": "Ch07",
    "title": "兒童傳染病",
-   "count": 84,
+   "count": 88,
    "topics": [
     {
      "title": "傳染病兒童之健康評估",
-     "count": 20,
+     "count": 22,
      "children": [
       {
        "title": "感染控制:預防接種",
-       "count": 17,
+       "count": 18,
        "block": false
       },
       {
        "title": "隔離措施與護理傳染病兒童的目標",
-       "count": 3,
+       "count": 4,
        "block": false
       },
       {
@@ -12630,11 +12630,11 @@
     },
     {
      "title": "病毒性感染",
-     "count": 52,
+     "count": 53,
      "children": [
       {
        "title": "出疹性病毒感染(麻疹、德國麻疹、嬰兒玫瑰疹、水痘、傳染性紅斑)",
-       "count": 17,
+       "count": 18,
        "block": true
       },
       {
@@ -12672,11 +12672,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "綜合題型",
-       "count": 11,
+       "count": 12,
        "block": false
       }
      ]
@@ -12689,7 +12689,7 @@
    "subject": "兒科",
    "chapterNo": "Ch08",
    "title": "兒童呼吸系統疾病",
-   "count": 81,
+   "count": 84,
    "topics": [
     {
      "title": "兒童呼吸系統之解剖生理與評估",
@@ -12725,11 +12725,11 @@
     },
     {
      "title": "上呼吸道感染疾病",
-     "count": 18,
+     "count": 20,
      "children": [
       {
        "title": "扁桃腺炎、中耳炎",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -12739,7 +12739,7 @@
       },
       {
        "title": "急性咽炎、急性鼻咽炎、流行性感冒",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]
@@ -12767,11 +12767,11 @@
     },
     {
      "title": "其他常見呼吸系統疾病",
-     "count": 14,
+     "count": 15,
      "children": [
       {
        "title": "氣喘",
-       "count": 12,
+       "count": 13,
        "block": false
       },
       {
@@ -12794,7 +12794,7 @@
    "subject": "兒科",
    "chapterNo": "Ch09",
    "title": "兒童循環系統疾病",
-   "count": 70,
+   "count": 72,
    "topics": [
     {
      "title": "兒童循環系統之解剖生理與評估",
@@ -12814,17 +12814,17 @@
     },
     {
      "title": "先天性心臟病",
-     "count": 42,
+     "count": 44,
      "children": [
       {
        "title": "先天性心臟病兒童之護理與手術護理",
-       "count": 15,
+       "count": 16,
        "block": true
       },
       {
        "title": "發紺型心臟缺損(法洛氏四重畸形、三尖瓣閉鎖、大血管轉位、動脈幹)",
-       "count": 14,
-       "block": false
+       "count": 15,
+       "block": true
       },
       {
        "title": "非發紺型心臟缺損(心房中隔缺損、心室中隔缺損、開放性動脈導管、瓣膜狹窄)",
@@ -12857,7 +12857,7 @@
    "subject": "兒科",
    "chapterNo": "Ch10",
    "title": "兒童血液疾病",
-   "count": 45,
+   "count": 47,
    "topics": [
     {
      "title": "兒童血液系統之解剖生理與評估",
@@ -12882,7 +12882,7 @@
     },
     {
      "title": "貧血",
-     "count": 21,
+     "count": 22,
      "children": [
       {
        "title": "海洋性貧血、鐮狀細胞貧血",
@@ -12891,7 +12891,7 @@
       },
       {
        "title": "缺鐵性貧血、再生不良性貧血",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -12919,11 +12919,11 @@
     },
     {
      "title": "血液系統腫瘤疾病",
-     "count": 3,
+     "count": 4,
      "children": [
       {
        "title": "血液系統癌症",
-       "count": 3,
+       "count": 4,
        "block": false
       }
      ]
@@ -12947,7 +12947,7 @@
    "subject": "兒科",
    "chapterNo": "Ch11",
    "title": "兒童消化系統疾病",
-   "count": 60,
+   "count": 61,
    "topics": [
     {
      "title": "兒童消化系統之解剖生理與評估",
@@ -12993,7 +12993,7 @@
     },
     {
      "title": "先天性消化道疾病",
-     "count": 23,
+     "count": 24,
      "children": [
       {
        "title": "食道閉鎖和氣管食道瘻管、幽門狹窄",
@@ -13007,7 +13007,7 @@
       },
       {
        "title": "先天性無神經節巨結腸症、肛門閉鎖、疝氣",
-       "count": 5,
+       "count": 6,
        "block": false
       }
      ]
@@ -13052,15 +13052,15 @@
    "subject": "兒科",
    "chapterNo": "Ch12",
    "title": "兒童泌尿生殖系統疾病",
-   "count": 41,
+   "count": 43,
    "topics": [
     {
      "title": "兒童泌尿生殖系統之解剖生理與評估",
-     "count": 4,
+     "count": 5,
      "children": [
       {
        "title": "評估與檢查",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -13077,11 +13077,11 @@
     },
     {
      "title": "常見泌尿生殖系統疾病及其護理",
-     "count": 37,
+     "count": 38,
      "children": [
       {
        "title": "泌尿道感染、急性腎絲球腎炎、腎病症候群",
-       "count": 23,
+       "count": 24,
        "block": false
       },
       {
@@ -13104,7 +13104,7 @@
    "subject": "兒科",
    "chapterNo": "Ch13",
    "title": "兒童神經系統疾病",
-   "count": 75,
+   "count": 77,
    "topics": [
     {
      "title": "兒童神經系統之解剖生理與評估",
@@ -13124,18 +13124,18 @@
     },
     {
      "title": "顱內壓增高",
-     "count": 7,
+     "count": 8,
      "children": [
       {
        "title": "顱內壓增高",
-       "count": 7,
+       "count": 8,
        "block": false
       }
      ]
     },
     {
      "title": "常見神經系統疾病及其護理",
-     "count": 60,
+     "count": 61,
      "children": [
       {
        "title": "熱性痙攣、腦膜炎、雷氏症候群",
@@ -13149,7 +13149,7 @@
       },
       {
        "title": "水腦、脊柱裂",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -13172,7 +13172,7 @@
    "subject": "兒科",
    "chapterNo": "Ch14",
    "title": "兒童免疫及肌肉骨骼系統疾病",
-   "count": 32,
+   "count": 33,
    "topics": [
     {
      "title": "兒童免疫系統疾病",
@@ -13202,7 +13202,7 @@
     },
     {
      "title": "兒童肌肉骨骼系統疾病",
-     "count": 29,
+     "count": 30,
      "children": [
       {
        "title": "骨折、脫位與骨骼炎症(骨髓炎、化膿性關節炎)",
@@ -13216,7 +13216,7 @@
       },
       {
        "title": "神經肌肉疾病(重症肌無力、肌肉失養症、肌肉炎症/皮肌炎)",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -13271,15 +13271,15 @@
    "subject": "兒科",
    "chapterNo": "Ch15",
    "title": "兒童內分泌系統疾病與慢性病",
-   "count": 53,
+   "count": 55,
    "topics": [
     {
      "title": "常見內分泌系統疾病",
-     "count": 44,
+     "count": 46,
      "children": [
       {
        "title": "腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
-       "count": 20,
+       "count": 21,
        "block": true
       },
       {
@@ -13289,7 +13289,7 @@
       },
       {
        "title": "先天性代謝異常疾病",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -13333,7 +13333,7 @@
    "subject": "兒科",
    "chapterNo": "Ch16",
    "title": "兒童事故傷害及其護理",
-   "count": 65,
+   "count": 66,
    "topics": [
     {
      "title": "事故傷害的預防",
@@ -13384,11 +13384,11 @@
     },
     {
      "title": "嬰幼兒急救與護理重點",
-     "count": 13,
+     "count": 14,
      "children": [
       {
        "title": "窒息(異物吸入)與兒童心肺復甦術",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -13422,11 +13422,11 @@
    "subject": "兒科",
    "chapterNo": "Ch17",
    "title": "兒童、青少年發展及心理社會健康問題之護理",
-   "count": 43,
+   "count": 45,
    "topics": [
     {
      "title": "常見的發展、心理健康問題及護理",
-     "count": 40,
+     "count": 41,
      "children": [
       {
        "title": "智能不足、自閉症",
@@ -13435,7 +13435,7 @@
       },
       {
        "title": "憂鬱症、飲食障礙",
-       "count": 12,
+       "count": 13,
        "block": false
       },
       {
@@ -13483,11 +13483,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 2,
+     "count": 3,
      "children": [
       {
        "title": "綜合題型",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]
@@ -13500,11 +13500,11 @@
    "subject": "兒科",
    "chapterNo": "Ch18",
    "title": "兒童癌症",
-   "count": 54,
+   "count": 57,
    "topics": [
     {
      "title": "兒童癌症概論",
-     "count": 20,
+     "count": 21,
      "children": [
       {
        "title": "兒童癌症常見的評估與檢查",
@@ -13513,7 +13513,7 @@
       },
       {
        "title": "醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
-       "count": 14,
+       "count": 15,
        "block": false
       },
       {
@@ -13530,7 +13530,7 @@
     },
     {
      "title": "兒童常見的癌症及其護理",
-     "count": 26,
+     "count": 27,
      "children": [
       {
        "title": "白血病、腦瘤",
@@ -13539,7 +13539,7 @@
       },
       {
        "title": "骨腫瘤、威爾姆氏腫瘤",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -13551,11 +13551,11 @@
     },
     {
      "title": "癌症兒童及其家庭之護理",
-     "count": 8,
+     "count": 9,
      "children": [
       {
        "title": "症狀處置(疼痛、感染、出血)",
-       "count": 8,
+       "count": 9,
        "block": false
       }
      ]
@@ -13568,7 +13568,7 @@
    "subject": "精神",
    "chapterNo": "Ch01",
    "title": "精神醫學與護理的發展史及基本概念",
-   "count": 31,
+   "count": 33,
    "topics": [
     {
      "title": "精神醫學發展史",
@@ -13640,11 +13640,11 @@
     },
     {
      "title": "精神衛生護理的理論模式",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "精神分析模式與人際關係模式",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -13671,11 +13671,11 @@
     },
     {
      "title": "精神衛生工作範圍與護理人員角色功能",
-     "count": 13,
+     "count": 14,
      "children": [
       {
        "title": "精神衛生護理人員之條件、角色與功能",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -13724,7 +13724,7 @@
    "subject": "精神",
    "chapterNo": "Ch02",
    "title": "精神科護理的倫理與法律觀",
-   "count": 44,
+   "count": 45,
    "topics": [
     {
      "title": "護理倫理與倫理原則",
@@ -13749,11 +13749,11 @@
     },
     {
      "title": "精神科病人權利與精神衛生法",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "精神衛生法之相關規範",
-       "count": 12,
+       "count": 13,
        "block": false
       },
       {
@@ -13813,7 +13813,7 @@
    "subject": "精神",
    "chapterNo": "Ch03",
    "title": "精神疾病的病因、症狀、診斷與分類",
-   "count": 80,
+   "count": 83,
    "topics": [
     {
      "title": "精神狀態評估",
@@ -13869,11 +13869,11 @@
     },
     {
      "title": "精神疾病的診斷與分類",
-     "count": 9,
+     "count": 10,
      "children": [
       {
        "title": "精神疾病的醫學診斷與分類",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -13885,17 +13885,17 @@
     },
     {
      "title": "精神疾病的相關因素與致病理論",
-     "count": 45,
+     "count": 47,
      "children": [
       {
        "title": "精神動力取向與人際關係取向",
-       "count": 24,
+       "count": 25,
        "block": true
       },
       {
        "title": "生物因素、心理因素與社會文化因素",
-       "count": 14,
-       "block": false
+       "count": 15,
+       "block": true
       },
       {
        "title": "生物-心理-社會模式",
@@ -13948,7 +13948,7 @@
    "subject": "精神",
    "chapterNo": "Ch04",
    "title": "治療性溝通與人際關係",
-   "count": 98,
+   "count": 100,
    "topics": [
     {
      "title": "治療性溝通的基本概念",
@@ -13973,7 +13973,7 @@
     },
     {
      "title": "治療性人際關係",
-     "count": 37,
+     "count": 38,
      "children": [
       {
        "title": "治療性人際關係的定義與目標",
@@ -13987,7 +13987,7 @@
       },
       {
        "title": "關係建立之過程：工作期、結束期",
-       "count": 12,
+       "count": 13,
        "block": false
       },
       {
@@ -14041,11 +14041,11 @@
     },
     {
      "title": "治療性溝通技巧與原則",
-     "count": 51,
+     "count": 52,
      "children": [
       {
        "title": "治療性溝通技巧",
-       "count": 46,
+       "count": 47,
        "block": true
       },
       {
@@ -14079,11 +14079,11 @@
    "subject": "精神",
    "chapterNo": "Ch05",
    "title": "肌體治療",
-   "count": 62,
+   "count": 63,
    "topics": [
     {
      "title": "精神科藥物治療",
-     "count": 46,
+     "count": 47,
      "children": [
       {
        "title": "老人用藥評估與規則服藥的重要性",
@@ -14102,7 +14102,7 @@
       },
       {
        "title": "抗憂鬱藥物",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -14189,7 +14189,7 @@
    "subject": "精神",
    "chapterNo": "Ch06",
    "title": "精神科常用的治療方法",
-   "count": 112,
+   "count": 114,
    "topics": [
     {
      "title": "個別心理治療",
@@ -14219,11 +14219,11 @@
     },
     {
      "title": "行為治療與認知治療",
-     "count": 36,
+     "count": 37,
      "children": [
       {
        "title": "認知治療的模式與技巧：理情治療、現實治療",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
@@ -14276,7 +14276,7 @@
     },
     {
      "title": "團體治療",
-     "count": 20,
+     "count": 21,
      "children": [
       {
        "title": "治療性因素與團體成員角色",
@@ -14295,7 +14295,7 @@
       },
       {
        "title": "團體特質、發展階段與評值",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]
@@ -14361,11 +14361,11 @@
    "subject": "精神",
    "chapterNo": "Ch07",
    "title": "思考障礙病人的護理",
-   "count": 105,
+   "count": 109,
    "topics": [
     {
      "title": "思覺失調症",
-     "count": 28,
+     "count": 30,
      "children": [
       {
        "title": "病程分期、診斷與疾病分類",
@@ -14374,12 +14374,12 @@
       },
       {
        "title": "陽性症狀與陰性症狀",
-       "count": 11,
+       "count": 12,
        "block": false
       },
       {
        "title": "病因：遺傳、生化與心理社會因素",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -14407,11 +14407,11 @@
     },
     {
      "title": "妄想症",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "妄想類型與臨床表徵",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -14423,7 +14423,7 @@
     },
     {
      "title": "護理處置",
-     "count": 70,
+     "count": 71,
      "children": [
       {
        "title": "情緒層面：建立信任關係、幻聽處理、妄想處理",
@@ -14432,7 +14432,7 @@
       },
       {
        "title": "社會層面：協助克服退化行為與出院計畫",
-       "count": 16,
+       "count": 17,
        "block": true
       },
       {
@@ -14466,15 +14466,15 @@
    "subject": "精神",
    "chapterNo": "Ch08",
    "title": "雙相情緒障礙症病人的護理",
-   "count": 99,
+   "count": 102,
    "topics": [
     {
      "title": "雙相情緒障礙症",
-     "count": 18,
+     "count": 19,
      "children": [
       {
        "title": "診斷分類與診斷準則",
-       "count": 1,
+       "count": 2,
        "block": false
       },
       {
@@ -14491,11 +14491,11 @@
     },
     {
      "title": "鬱症與憂鬱症類障礙",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "病因、治療及預後",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -14512,7 +14512,7 @@
     },
     {
      "title": "護理處置",
-     "count": 62,
+     "count": 63,
      "children": [
       {
        "title": "躁症病人護理措施：環境安全、生理需求、活動安排",
@@ -14526,7 +14526,7 @@
       },
       {
        "title": "躁症病人護理措施：溝通方式與不合宜行為處理",
-       "count": 22,
+       "count": 23,
        "block": true
       },
       {
@@ -14555,15 +14555,15 @@
    "subject": "精神",
    "chapterNo": "Ch09",
    "title": "焦慮障礙、強迫症和創傷及壓力相關障礙病人的護理",
-   "count": 59,
+   "count": 61,
    "topics": [
     {
      "title": "焦慮症",
-     "count": 16,
+     "count": 17,
      "children": [
       {
        "title": "焦慮的定義與焦慮程度",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -14596,11 +14596,11 @@
     },
     {
      "title": "創傷及壓力相關障礙症",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "創傷後壓力症",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -14661,7 +14661,7 @@
    "subject": "精神",
    "chapterNo": "Ch10",
    "title": "身體症狀障礙症與解離症病人的護理",
-   "count": 16,
+   "count": 17,
    "topics": [
     {
      "title": "身體症狀及相關障礙症",
@@ -14717,7 +14717,7 @@
     },
     {
      "title": "護理處置",
-     "count": 6,
+     "count": 7,
      "children": [
       {
        "title": "身體症狀障礙症之護理處置",
@@ -14726,7 +14726,7 @@
       },
       {
        "title": "解離症之護理處置",
-       "count": 1,
+       "count": 2,
        "block": false
       },
       {
@@ -14891,20 +14891,20 @@
    "subject": "精神",
    "chapterNo": "Ch12",
    "title": "其他精神科疾病的護理",
-   "count": 157,
+   "count": 164,
    "topics": [
     {
      "title": "認知類障礙症",
-     "count": 45,
+     "count": 48,
      "children": [
       {
        "title": "失智症：臨床特徵、診斷及分類",
-       "count": 15,
+       "count": 16,
        "block": true
       },
       {
        "title": "病因、治療及預後與臨床評估",
-       "count": 17,
+       "count": 19,
        "block": true
       },
       {
@@ -14916,11 +14916,11 @@
     },
     {
      "title": "物質相關及成癮障礙症",
-     "count": 47,
+     "count": 49,
      "children": [
       {
        "title": "戒斷期與後續復健期護理過程",
-       "count": 15,
+       "count": 16,
        "block": true
       },
       {
@@ -14930,7 +14930,7 @@
       },
       {
        "title": "酒精使用障礙症",
-       "count": 10,
+       "count": 11,
        "block": false
       },
       {
@@ -14942,7 +14942,7 @@
     },
     {
      "title": "兒童及青少年精神疾病",
-     "count": 52,
+     "count": 54,
      "children": [
       {
        "title": "自閉症類群障礙症",
@@ -14951,8 +14951,8 @@
       },
       {
        "title": "飲食障礙：厭食症與暴食症",
-       "count": 14,
-       "block": false
+       "count": 15,
+       "block": true
       },
       {
        "title": "注意力不足／過動症",
@@ -14961,7 +14961,7 @@
       },
       {
        "title": "智能不足（智能發展障礙症）",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -15020,11 +15020,11 @@
    "subject": "精神",
    "chapterNo": "Ch13",
    "title": "危機處理與意外事件的護理",
-   "count": 122,
+   "count": 126,
    "topics": [
     {
      "title": "危機處理",
-     "count": 28,
+     "count": 29,
      "children": [
       {
        "title": "危機的定義與分類",
@@ -15033,7 +15033,7 @@
       },
       {
        "title": "危機處置原則與常用技巧",
-       "count": 14,
+       "count": 15,
        "block": false
       },
       {
@@ -15050,7 +15050,7 @@
     },
     {
      "title": "自殺事件的護理",
-     "count": 29,
+     "count": 30,
      "children": [
       {
        "title": "自殺的定義與流行病學",
@@ -15064,7 +15064,7 @@
       },
       {
        "title": "自殺行為的防範措施與處置",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -15123,11 +15123,11 @@
     },
     {
      "title": "綜合題型",
-     "count": 31,
+     "count": 33,
      "children": [
       {
        "title": "綜合題型",
-       "count": 31,
+       "count": 33,
        "block": false
       }
      ]
@@ -15140,7 +15140,7 @@
    "subject": "社區",
    "chapterNo": "Ch01",
    "title": "緒論與衛生行政體系",
-   "count": 82,
+   "count": 84,
    "topics": [
     {
      "title": "社區衛生護理緒論",
@@ -15170,11 +15170,11 @@
     },
     {
      "title": "臺灣衛生行政組織",
-     "count": 11,
+     "count": 12,
      "children": [
       {
        "title": "中央與地方衛生行政組織",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -15270,11 +15270,11 @@
     },
     {
      "title": "公共衛生護理與健康不平等",
-     "count": 17,
+     "count": 18,
      "children": [
       {
        "title": "臺灣縮短健康不平等相關政策",
-       "count": 4,
+       "count": 5,
        "block": false
       },
       {
@@ -15297,7 +15297,7 @@
    "subject": "社區",
    "chapterNo": "Ch02",
    "title": "流行病學",
-   "count": 88,
+   "count": 89,
    "topics": [
     {
      "title": "流行病學緒論",
@@ -15354,7 +15354,7 @@
     },
     {
      "title": "因果關係的判定與應用",
-     "count": 20,
+     "count": 21,
      "children": [
       {
        "title": "流行病學在社區衛生護理的應用",
@@ -15363,7 +15363,7 @@
       },
       {
        "title": "因果關係的判定條件",
-       "count": 4,
+       "count": 5,
        "block": false
       }
      ]
@@ -15376,7 +15376,7 @@
    "subject": "社區",
    "chapterNo": "Ch03",
    "title": "生命統計",
-   "count": 49,
+   "count": 50,
    "topics": [
     {
      "title": "生命統計基本概念",
@@ -15428,7 +15428,7 @@
     },
     {
      "title": "其他常用生命統計指標",
-     "count": 10,
+     "count": 11,
      "children": [
       {
        "title": "社會增加率、自然增加率與平均餘命",
@@ -15437,7 +15437,7 @@
       },
       {
        "title": "依賴指數",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -15466,7 +15466,7 @@
    "subject": "社區",
    "chapterNo": "Ch04",
    "title": "衛生教育與健康促進",
-   "count": 135,
+   "count": 138,
    "topics": [
     {
      "title": "健康促進與衛生教育的定義與目的",
@@ -15486,18 +15486,18 @@
     },
     {
      "title": "國內外重要的政策和會議",
-     "count": 26,
+     "count": 27,
      "children": [
       {
        "title": "國內外重要的政策和會議",
-       "count": 26,
+       "count": 27,
        "block": false
       }
      ]
     },
     {
      "title": "健康促進與衛生教育理論模式",
-     "count": 28,
+     "count": 29,
      "children": [
       {
        "title": "健康信念模式",
@@ -15506,7 +15506,7 @@
       },
       {
        "title": "Pender健康促進模式",
-       "count": 5,
+       "count": 6,
        "block": false
       },
       {
@@ -15560,11 +15560,11 @@
     },
     {
      "title": "衛生教育應用實例",
-     "count": 14,
+     "count": 15,
      "children": [
       {
        "title": "各類健康議題之衛生教育應用",
-       "count": 14,
+       "count": 15,
        "block": false
       }
      ]
@@ -15588,15 +15588,15 @@
    "subject": "社區",
    "chapterNo": "Ch05",
    "title": "社區評估與社區健康營造",
-   "count": 96,
+   "count": 99,
    "topics": [
     {
      "title": "社區健康評估",
-     "count": 50,
+     "count": 53,
      "children": [
       {
        "title": "社區健康評估的內容與步驟",
-       "count": 34,
+       "count": 37,
        "block": true
       },
       {
@@ -15688,15 +15688,15 @@
    "subject": "社區",
    "chapterNo": "Ch06",
    "title": "家庭評估與護理",
-   "count": 68,
+   "count": 69,
    "topics": [
     {
      "title": "家庭評估",
-     "count": 36,
+     "count": 37,
      "children": [
       {
        "title": "家庭評估需收集的資料（結構、發展、功能、壓力與資源）",
-       "count": 28,
+       "count": 29,
        "block": false
       },
       {
@@ -15767,7 +15767,7 @@
    "subject": "社區",
    "chapterNo": "Ch07",
    "title": "婦幼衛生",
-   "count": 79,
+   "count": 83,
    "topics": [
     {
      "title": "婦幼衛生概論",
@@ -15808,7 +15808,7 @@
     },
     {
      "title": "生育保健",
-     "count": 32,
+     "count": 34,
      "children": [
       {
        "title": "產前遺傳診斷、新生兒篩檢與罕見疾病防治",
@@ -15817,12 +15817,12 @@
       },
       {
        "title": "生育調節、母乳哺育與人工生殖",
-       "count": 13,
+       "count": 14,
        "block": false
       },
       {
        "title": "孕產婦與嬰幼兒健康管理",
-       "count": 14,
+       "count": 15,
        "block": false
       },
       {
@@ -15834,16 +15834,16 @@
     },
     {
      "title": "兒童及青少年健康照護",
-     "count": 20,
+     "count": 22,
      "children": [
       {
        "title": "常見健康問題（肥胖、視力、聽力、口腔保健）",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
        "title": "兒童預防保健與各項篩檢、預防接種",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -15877,7 +15877,7 @@
    "subject": "社區",
    "chapterNo": "Ch08",
    "title": "中老年人的護理",
-   "count": 65,
+   "count": 66,
    "topics": [
     {
      "title": "老年人與老化",
@@ -15897,11 +15897,11 @@
     },
     {
      "title": "老人的照顧",
-     "count": 36,
+     "count": 37,
      "children": [
       {
        "title": "常用之評估工具",
-       "count": 6,
+       "count": 7,
        "block": false
       },
       {
@@ -15951,7 +15951,7 @@
    "subject": "社區",
    "chapterNo": "Ch09",
    "title": "慢性疾病的護理",
-   "count": 74,
+   "count": 75,
    "topics": [
     {
      "title": "慢性病概論",
@@ -15971,7 +15971,7 @@
     },
     {
      "title": "常見慢性病之社區照護",
-     "count": 60,
+     "count": 61,
      "children": [
       {
        "title": "三高防治衛教總論",
@@ -15980,7 +15980,7 @@
       },
       {
        "title": "糖尿病與代謝症候群",
-       "count": 26,
+       "count": 27,
        "block": true
       },
       {
@@ -16034,7 +16034,7 @@
    "subject": "社區",
    "chapterNo": "Ch10",
    "title": "長期照護",
-   "count": 102,
+   "count": 105,
    "topics": [
     {
      "title": "長期照護需求評估",
@@ -16096,11 +16096,11 @@
     },
     {
      "title": "現行長期照護服務",
-     "count": 35,
+     "count": 37,
      "children": [
       {
        "title": "長照2.0擴充服務內涵與創新多元服務",
-       "count": 28,
+       "count": 30,
        "block": false
       },
       {
@@ -16133,11 +16133,11 @@
     },
     {
      "title": "護理人員在長期照護的角色與功能",
-     "count": 7,
+     "count": 8,
      "children": [
       {
        "title": "護理人員在長期照護的角色與功能",
-       "count": 7,
+       "count": 8,
        "block": false
       }
      ]
@@ -16172,7 +16172,7 @@
    "subject": "社區",
    "chapterNo": "Ch11",
    "title": "社區心理衛生與護理",
-   "count": 89,
+   "count": 93,
    "topics": [
     {
      "title": "社區心理衛生與健康的意義與特性",
@@ -16224,27 +16224,27 @@
     },
     {
      "title": "精神疾病防治",
-     "count": 50,
+     "count": 53,
      "children": [
       {
        "title": "臺灣精神疾病防治實務現況",
-       "count": 24,
+       "count": 26,
        "block": true
       },
       {
        "title": "精神疾病防治之目的與策略",
-       "count": 26,
+       "count": 27,
        "block": true
       }
      ]
     },
     {
      "title": "社區心理衛生實證服務模式",
-     "count": 15,
+     "count": 16,
      "children": [
       {
        "title": "護理人員於社區心理衛生服務的角色與能力",
-       "count": 9,
+       "count": 10,
        "block": false
       },
       {
@@ -16273,7 +16273,7 @@
    "subject": "社區",
    "chapterNo": "Ch12",
    "title": "學校衛生與護理",
-   "count": 51,
+   "count": 54,
    "topics": [
     {
      "title": "學校衛生行政組織",
@@ -16309,12 +16309,12 @@
     },
     {
      "title": "學校衛生工作項目及內容",
-     "count": 39,
+     "count": 42,
      "children": [
       {
        "title": "健康教學、健康服務與健康環境",
-       "count": 39,
-       "block": false
+       "count": 42,
+       "block": true
       },
       {
        "title": "學校、家庭、社區的連結",
@@ -16358,7 +16358,7 @@
    "subject": "社區",
    "chapterNo": "Ch13",
    "title": "職業衛生與護理",
-   "count": 51,
+   "count": 53,
    "topics": [
     {
      "title": "職業健康護理之目的及意義",
@@ -16389,11 +16389,11 @@
     },
     {
      "title": "職業或工作相關傷病",
-     "count": 12,
+     "count": 13,
      "children": [
       {
        "title": "職業病（定義、種類與預防）",
-       "count": 7,
+       "count": 8,
        "block": false
       },
       {
@@ -16431,11 +16431,11 @@
     },
     {
      "title": "職業健康護理人員之角色、功能與展望",
-     "count": 5,
+     "count": 6,
      "children": [
       {
        "title": "職業健康護理人員之角色、功能與展望",
-       "count": 5,
+       "count": 6,
        "block": false
       }
      ]
@@ -16459,7 +16459,7 @@
    "subject": "社區",
    "chapterNo": "Ch14",
    "title": "傳染病防治與護理",
-   "count": 103,
+   "count": 106,
    "topics": [
     {
      "title": "傳染病防治相關概念",
@@ -16495,16 +16495,16 @@
     },
     {
      "title": "重要傳染病流行病學及管制概況",
-     "count": 44,
+     "count": 47,
      "children": [
       {
        "title": "慢性及性傳染病（結核病、B型肝炎、梅毒、淋病、後天免疫缺乏症候群、麻疹）",
-       "count": 15,
+       "count": 17,
        "block": true
       },
       {
        "title": "病媒傳染病（登革熱、日本腦炎、狂犬病、漢他病毒症候群、茲卡病毒感染症）",
-       "count": 18,
+       "count": 19,
        "block": true
       },
       {
@@ -16533,15 +16533,15 @@
    "subject": "社區",
    "chapterNo": "Ch15",
    "title": "環境衛生與食品衛生",
-   "count": 88,
+   "count": 91,
    "topics": [
     {
      "title": "環境衛生涵蓋的內容",
-     "count": 31,
+     "count": 32,
      "children": [
       {
        "title": "飲水衛生與廢污處理",
-       "count": 23,
+       "count": 24,
        "block": false
       },
       {
@@ -16574,16 +16574,16 @@
     },
     {
      "title": "公害防治",
-     "count": 21,
+     "count": 23,
      "children": [
       {
        "title": "空氣污染、水污染與土壤污染",
-       "count": 19,
+       "count": 20,
        "block": false
       },
       {
        "title": "影響公害程度的因素",
-       "count": 2,
+       "count": 3,
        "block": false
       }
      ]

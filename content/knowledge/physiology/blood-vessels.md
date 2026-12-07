@@ -152,7 +152,7 @@ references:
 
 :::
 
-::questions{ids="114-2_BM_009"}
+::questions{ids="115-3_BM_009,114-2_BM_009"}
 
 ### 出生後的變化 {#transition}
 

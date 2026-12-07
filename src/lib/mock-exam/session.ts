@@ -49,6 +49,26 @@ export function remainingMs(session: ExamSession, now: number): number {
 
 export const MIN_SESSION_ZOOM = 70;
 export const MAX_SESSION_ZOOM = 200;
+export const GUEST_STORAGE_SCOPE = "guest";
+/** 未登入已交卷存檔允許登入後自動承接的最長時效（24 小時） */
+export const GUEST_ADOPT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+/** 容許裝置時鐘微小回撥（1 分鐘），避免剛交卷就因時鐘微調被拒 */
+export const GUEST_ADOPT_FUTURE_SKEW_MS = 60 * 1000;
+
+export interface StorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+function defaultStorage(): StorageLike | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 export function sessionStorageKey(
   paperSlug: string,
@@ -154,9 +174,12 @@ export function loadSession(
   groupId: string,
   questions: MockQuestion[],
   storageScope?: string,
+  storage?: StorageLike | null,
 ): ExamSession | null {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return null;
   try {
-    const raw = localStorage.getItem(sessionStorageKey(paperSlug, groupId, storageScope));
+    const raw = store.getItem(sessionStorageKey(paperSlug, groupId, storageScope));
     if (!raw) return null;
     return validateSession(JSON.parse(raw), questions);
   } catch {
@@ -169,20 +192,132 @@ export function saveSession(
   groupId: string,
   session: ExamSession,
   storageScope?: string,
+  storage?: StorageLike | null,
 ) {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return;
   try {
-    localStorage.setItem(sessionStorageKey(paperSlug, groupId, storageScope), JSON.stringify(session));
+    store.setItem(sessionStorageKey(paperSlug, groupId, storageScope), JSON.stringify(session));
   } catch {
     // 寫不進去就算了，見上方說明
   }
 }
 
-export function clearSession(paperSlug: string, groupId: string, storageScope?: string) {
+export function clearSession(
+  paperSlug: string,
+  groupId: string,
+  storageScope?: string,
+  storage?: StorageLike | null,
+) {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return;
   try {
-    localStorage.removeItem(sessionStorageKey(paperSlug, groupId, storageScope));
+    store.removeItem(sessionStorageKey(paperSlug, groupId, storageScope));
   } catch {
     // 同上
   }
+}
+
+/**
+ * 判斷某筆 guest 存檔是否可被登入後承接：
+ * - 必須已交卷（finishedAt != null）
+ * - 交卷時間在合理範圍內（預設 24 小時內，不承接過期或異常未來時間的存檔）
+ */
+export function isAdoptableGuestSession(
+  session: ExamSession | null,
+  now = Date.now(),
+  maxAgeMs = GUEST_ADOPT_MAX_AGE_MS,
+): session is ExamSession {
+  if (!session || session.finishedAt === null) return false;
+  const age = now - session.finishedAt;
+  return age >= -GUEST_ADOPT_FUTURE_SKEW_MS && age <= maxAgeMs;
+}
+
+/** 兩份存檔是否對應同一場已交卷作答（用於確認 guest 存檔就是剛承接的那一場） */
+export function isSameSessionSnapshot(a: ExamSession | null, b: ExamSession | null): boolean {
+  return Boolean(
+    a &&
+      b &&
+      a.startedAt === b.startedAt &&
+      a.finishedAt !== null &&
+      a.finishedAt === b.finishedAt,
+  );
+}
+
+export interface ResolvedMockExamSession {
+  session: ExamSession | null;
+  adoptedFromGuest: boolean;
+}
+
+/**
+ * 決定主站模擬考某份考卷的初始存檔（純讀取、不修改 storage，確保 React StrictMode 安全）：
+ * - 未登入（userId 為空或 "guest"）：直接讀 guest scope
+ * - 已登入：優先讀該帳號自己的存檔（無論進行中或已交卷，絕不覆蓋）；
+ *   若該帳號本卷沒有存檔，且本機存在同一卷 24 小時內已交卷的 guest 存檔，則承接該筆存檔。
+ *   若該帳號已複製該場 guest 存檔但尚未入帳清除 guest（兩者 startedAt/finishedAt 相同），仍維持 adoptedFromGuest=true。
+ */
+export function resolveSessionForUser(
+  paperSlug: string,
+  groupId: string,
+  questions: MockQuestion[],
+  userId: string | null | undefined,
+  options?: {
+    storage?: StorageLike | null;
+    now?: number;
+    maxAgeMs?: number;
+  },
+): ResolvedMockExamSession {
+  const storage = options?.storage;
+  const now = options?.now ?? Date.now();
+  const maxAgeMs = options?.maxAgeMs ?? GUEST_ADOPT_MAX_AGE_MS;
+  const uid = typeof userId === "string" ? userId.trim() : "";
+
+  if (!uid || uid === GUEST_STORAGE_SCOPE) {
+    return {
+      session: loadSession(paperSlug, groupId, questions, GUEST_STORAGE_SCOPE, storage),
+      adoptedFromGuest: false,
+    };
+  }
+
+  const userSession = loadSession(paperSlug, groupId, questions, uid, storage);
+  const guestSession = loadSession(paperSlug, groupId, questions, GUEST_STORAGE_SCOPE, storage);
+
+  if (userSession) {
+    return {
+      session: userSession,
+      adoptedFromGuest: isSameSessionSnapshot(userSession, guestSession),
+    };
+  }
+
+  if (isAdoptableGuestSession(guestSession, now, maxAgeMs)) {
+    return {
+      session: guestSession,
+      adoptedFromGuest: true,
+    };
+  }
+
+  return { session: null, adoptedFromGuest: false };
+}
+
+/**
+ * 僅當同一卷的 guest 存檔仍為剛承接的那一場（startedAt 與 finishedAt 完全相符）時才清除，
+ * 避免誤刪其他時段的未登入存檔。
+ */
+export function clearMatchingGuestSession(
+  paperSlug: string,
+  groupId: string,
+  questions: MockQuestion[],
+  expectedStartedAt: number,
+  expectedFinishedAt: number | null,
+  storage?: StorageLike | null,
+): boolean {
+  if (expectedFinishedAt === null) return false;
+  const guest = loadSession(paperSlug, groupId, questions, GUEST_STORAGE_SCOPE, storage);
+  if (!guest || guest.startedAt !== expectedStartedAt || guest.finishedAt !== expectedFinishedAt) {
+    return false;
+  }
+  clearSession(paperSlug, groupId, GUEST_STORAGE_SCOPE, storage);
+  return true;
 }
 
 export interface KeyedStorageLike {

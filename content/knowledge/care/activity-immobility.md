@@ -260,4 +260,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="113-1_FA_031,114-2_FA_029,112-3_FA_029" limit="10"}
+::questions{ids="113-1_FA_031" limit="10"}

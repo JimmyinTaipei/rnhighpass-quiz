@@ -181,6 +181,8 @@ CRP、ESR、D-dimer 只反映發炎或凝血，**不能**作為選擇抗生素�
 
 抗藥基因可經**接合作用**（質體）、導入作用、轉化作用在細菌之間傳遞（[[microbial-pathogenesis#gene-transfer]]）。與 PABA 有關的抗藥性是磺胺類，不是青黴素
 
+::questions{ids="115-2_BM_041"}
+
 ### 常見多重抗藥性菌 {#mdro}
 
 :::table{#kb-antibiotics-overview-mdro-f7748db8 title="抗生素總論｜常見多重抗藥性菌：簡稱／全名／備註"}
@@ -288,4 +290,4 @@ daptomycin 會被肺表面張力素(surfactant)破壞，**不能用來治療肺�
 
 ## 綜合考題 {#questions}
 
-::questions{ids="115-2_BM_041,112-2_FA_015,113-3_BM_041,106-2_makeup_BM_065,105-1_BM_065,115-1_BM_032,107-2_BM_062,113-1_BM_040,105-2_BM_064,114-3_MS_031,113-1_MS_015"}
+::questions{ids="112-2_FA_015,113-3_BM_041,106-2_makeup_BM_065,105-1_BM_065,115-1_BM_032,107-2_BM_062,113-1_BM_040,105-2_BM_064,114-3_MS_031,113-1_MS_015"}

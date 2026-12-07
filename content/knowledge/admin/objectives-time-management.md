@@ -91,7 +91,7 @@ references:
 - 「R」是 relevant 或 realistic，不是 remarkable；「T」是時限，不是 transformable；「S」是 specific，不是 superb
 - **舊題 105-2**：「兩年後在上海成立 2 家醫美中心」，考選部公告答案是**具體性與可測量性**
 
-::questions{ids="105-2_FA_061"}
+::questions{ids="112-2_FA_062,110-1_FA_062,105-2_FA_061"}
 
 ## 時間管理 {#time}
 

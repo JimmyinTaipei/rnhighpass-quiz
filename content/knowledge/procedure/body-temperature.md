@@ -80,7 +80,7 @@ references:
 
 ![體溫調節：下視丘依體溫高低調整血管、汗腺與肌肉](/knowledge-images/thermoregulation.svg)
 
-::questions{ids="113-3_FA_017"}
+::questions{ids="115-3_FA_017,113-3_FA_017"}
 
 ### 散熱方式 {#heat-loss}
 
@@ -119,7 +119,7 @@ references:
    3. 降低：**大出血**、敗血性休克末期、**營養不良**、甲狀腺低下
 10. 藥物：退燒藥降低設定點；部分抗生素引起藥物熱
 
-::questions{ids="114-2_FA_024,114-2_FA_025,106-2_FA_043,106-1_FA_002"}
+::questions{ids="115-3_FA_025,114-2_FA_024,114-2_FA_025,106-2_FA_043,106-1_FA_002"}
 
 ## 正常體溫與測量 {#measurement}
 

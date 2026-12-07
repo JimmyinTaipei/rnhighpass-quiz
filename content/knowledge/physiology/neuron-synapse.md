@@ -69,7 +69,7 @@ references:
 
 ::questions{ids="112-3_BM_019"}
 
-::questions{ids="115-2_BM_013,114-2_PC_043"}
+::questions{ids="115-3_BM_002,115-2_BM_013,114-2_PC_043"}
 
 ## 神經元 {#neuron}
 
@@ -278,7 +278,7 @@ references:
 - 精神疾病與神經傳導物質（憂鬱症的血清素與正腎上腺素、思覺失調症的多巴胺、焦慮症的 GABA）見 [[neurotransmitters-psychiatry#overview]]
 - **胰島素**是胰臟分泌的荷爾蒙，不是神經傳遞物質
 
-::questions{ids="114-3_BM_020,106-1_BM_064,112-3_BM_014,113-1_BM_004,112-1_BM_011,106-2_BM_020,109-1_BM_014,109-2_BM_023"}
+::questions{ids="115-3_BM_004,115-3_BM_001,114-3_BM_020,106-1_BM_064,112-3_BM_014,113-1_BM_004,112-1_BM_011,106-2_BM_020,109-1_BM_014,109-2_BM_023"}
 
 ## 綜合考題 {#questions}
 

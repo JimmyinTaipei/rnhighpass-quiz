@@ -83,6 +83,8 @@ DSM-5 依三個領域的適應功能與所需支持決定嚴重度；下表的�
 1. 輕度常在**入小學後**因課業要求提高才被發現；較重者在嬰幼兒期即可見發展遲緩
 2. 5 歲以下無法可靠評估時，可診斷為**全面性發展遲緩**，之後再評估
 
+::questions{ids="106-2_makeup_PC_032"}
+
 ## 病因 {#etiology}
 
 :::table{#kb-intellectual-disability-etiology-6193752b title="智能不足與早期療育｜病因：時期／例子"}
@@ -147,4 +149,4 @@ DSM-5 依三個領域的適應功能與所需支持決定嚴重度；下表的�
 
 ## 綜合考題 {#questions}
 
-::questions{ids="106-2_makeup_PC_032,110-1_PC_004"}
+::questions{ids="110-1_PC_004"}

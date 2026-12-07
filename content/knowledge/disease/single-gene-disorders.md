@@ -260,7 +260,7 @@ references:
 
 ::questions{ids="105-2_PC_065,106-2_makeup_OP_069,106-2_OP_070,111-1_BM_037"}
 
-::questions{ids="115-1_PC_043"}
+::questions{ids="115-3_BM_028,115-1_PC_043"}
 
 ### 裘馨氏肌失養症 {#duchenne}
 
@@ -282,7 +282,7 @@ references:
 
 ::questions{ids="114-1_OP_049,105-2_OP_077,112-2_OP_077,114-2_OP_050"}
 
-::questions{ids="115-1_OP_035"}
+::questions{ids="115-3_OP_049,115-1_OP_035"}
 
 ### 雷特氏症 {#rett}
 

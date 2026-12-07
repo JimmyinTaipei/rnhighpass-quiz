@@ -89,6 +89,8 @@ references:
 
 :::
 
+::questions{ids="114-2_PC_043"}
+
 ### 眼外肌整理 {#extraocular-muscles}
 
 :::table{#kb-cranial-nerves-extraocular-muscles-38dfc1eb title="十二對腦神經｜眼外肌整理：肌肉／主要動作／神經"}
@@ -121,6 +123,8 @@ references:
 | X 迷走 | 器官壁內 | 心、肺、胃腸、肝膽 | 心跳減慢、支氣管收縮、腸胃蠕動與分泌增加 |
 
 :::
+
+::questions{ids="115-3_BM_019"}
 
 ### 舌頭：味覺與運動 {#tongue}
 

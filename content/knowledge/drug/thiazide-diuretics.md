@@ -110,6 +110,8 @@ Thiazide 型與 thiazide-like 化學結構不同，但作用位置相同。兩�
 
 **禁忌/慎用**：無尿、對磺胺類嚴重過敏、痛風發作中（2025 AHA/ACC：有急性痛風病史者除非已在用降尿酸藥，否則要監測）、嚴重低血鉀或低血鈉未矯正（來源：[2025 AHA/ACC 高血壓指引](https://doi.org/10.1161/CIR.0000000000001356),p.e150）。懷孕中不建議用來治療子癇前症的水腫；孕期用藥兩份指引寫法不同：2022 台灣指引把 **chlorothiazide 列為致畸**、應避免（來源：[2022 台灣高血壓治療指引](https://doi.org/10.6515/ACS.202205_38%283%29.20220321A),p.294），2025 AHA/ACC 引用 ACOG 表把 HCTZ 列為孕期**第二、三線**口服藥（來源：[2025 AHA/ACC 高血壓指引](https://doi.org/10.1161/CIR.0000000000001356),p.e175）——懷孕仍以 labetalol、nifedipine 為主
 
+::questions{ids="114-2_BM_037"}
+
 ## 交互作用 {#interactions}
 
 :::table{#kb-thiazide-diuretics-interactions-45c8a2ef title="Thiazide 類利尿劑｜交互作用：併用藥物／結果"}
@@ -139,4 +141,4 @@ Thiazide 型與 thiazide-like 化學結構不同，但作用位置相同。兩�
 
 ## 綜合考題 {#questions}
 
-::questions{ids="115-2_BM_036,114-3_BM_036,114-2_BM_037,114-1_MS_037,113-2_BM_035,108-1_MS_026,106-1_BM_056"}
+::questions{ids="115-2_BM_036,114-3_BM_036,114-1_MS_037,113-2_BM_035,108-1_MS_026,106-1_BM_056"}

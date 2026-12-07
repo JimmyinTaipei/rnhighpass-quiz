@@ -24,11 +24,14 @@ import { markAnswersDirty } from "@/lib/answer-refresh";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
 import {
+  clearMatchingGuestSession,
   clearSession,
   createSession,
   gradeSession,
+  GUEST_STORAGE_SCOPE,
   loadSession,
   remainingMs,
+  resolveSessionForUser,
   saveSession,
   type ExamSession,
   type Mark,
@@ -93,6 +96,8 @@ interface InitialState {
   session: ExamSession | null;
   /** 上次沒考完的存檔(確認頁用來顯示「繼續作答」) */
   saved: ExamSession | null;
+  /** 是否剛承接同一卷的未登入已交卷存檔，待成功寫入帳號後清除 guest 存檔 */
+  adoptedFromGuest: boolean;
 }
 
 /** 從 localStorage 回復上次的狀態(只會在 client 呼叫) */
@@ -101,23 +106,27 @@ function restore(
   groupId: string,
   questions: MockQuestion[],
   simplified: boolean,
+  userId?: string,
   storageScope?: string,
 ): InitialState {
-  const existing = loadSession(paperSlug, groupId, questions, storageScope);
-  if (!existing) return { phase: "confirm", session: null, saved: null };
+  const resolved = simplified
+    ? resolveSessionForUser(paperSlug, groupId, questions, userId)
+    : { session: loadSession(paperSlug, groupId, questions, storageScope), adoptedFromGuest: false };
+  const existing = resolved.session;
+  if (!existing) return { phase: "confirm", session: null, saved: null, adoptedFromGuest: false };
   if (existing.finishedAt) {
     // 已交卷過：直接回到成績頁，重新整理不會把成績弄丟
-    // 選了不顯示成績的，回到「本節考試結束」頁，不直接跳成績
-    const phase = existing.showScore === false ? "ended" : "result";
-    return { phase, session: existing, saved: null };
+    // 選了不顯示成績的（獨立考場站），回到「本節考試結束」頁，不直接跳成績
+    const phase = !simplified && existing.showScore === false ? "ended" : "result";
+    return { phase, session: existing, saved: null, adoptedFromGuest: resolved.adoptedFromGuest };
   }
   if (remainingMs(existing, Date.now()) <= 0) {
     // 離開期間時間已到：比照時間到自動交卷（主站 simplified 直接進成績頁，考場模式進結束頁）
     const finished = { ...existing, finishedAt: existing.startedAt + EXAM_DURATION_MS };
     saveSession(paperSlug, groupId, finished, storageScope);
-    return { phase: simplified ? "result" : "ended", session: finished, saved: null };
+    return { phase: simplified ? "result" : "ended", session: finished, saved: null, adoptedFromGuest: false };
   }
-  return { phase: "confirm", session: null, saved: existing };
+  return { phase: "confirm", session: null, saved: existing, adoptedFromGuest: false };
 }
 
 /**
@@ -143,7 +152,7 @@ export function MockExamSession(props: MockExamSessionProps) {
   if (!isClient) {
     return <PageLoader />;
   }
-  const storageScope = props.simplified ? (props.userId || "guest") : undefined;
+  const storageScope = props.simplified ? (props.userId || GUEST_STORAGE_SCOPE) : undefined;
   return (
     <ExamRunner
       key={`${props.paperSlug}:${props.groupId}:${storageScope ?? ""}`}
@@ -163,16 +172,21 @@ function ExamRunner({
   userId,
   storageScope,
 }: MockExamSessionProps & { storageScope?: string }) {
-  const [initial] = useState(() => restore(paperSlug, groupId, questions, simplified, storageScope));
+  const canSaveToAccount = simplified && Boolean(userId);
+  const [initial] = useState(() =>
+    restore(paperSlug, groupId, questions, simplified, userId, storageScope),
+  );
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [session, setSession] = useState<ExamSession | null>(initial.session);
   const [saved, setSaved] = useState<ExamSession | null>(initial.saved);
+  const [adoptedFromGuest, setAdoptedFromGuest] = useState(initial.adoptedFromGuest);
+  const [adoptedSaved, setAdoptedSaved] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [now, setNow] = useState(() => Date.now());
   /** 顯示成績選項頁的選擇，開始作答時寫進 session */
   const [showScore, setShowScore] = useState(true);
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>(() => {
-    if (!simplified || !initial.session?.finishedAt) return "idle";
+    if (!canSaveToAccount || !initial.session?.finishedAt) return "idle";
     const hasAnswered = questions.some((q) => Boolean(initial.session?.answers[q.id]));
     if (!hasAnswered) return "idle";
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, initial.session.startedAt);
@@ -198,17 +212,17 @@ function ExamRunner({
 
   const finish = useCallback(() => {
     const cur = sessionRef.current;
-    if (simplified && cur) {
+    if (canSaveToAccount && cur) {
       const hasAnswered = questions.some((q) => Boolean(cur.answers[q.id]));
       setSaveStatus(hasAnswered ? "saving" : "idle");
     }
     update((s) => (s.finishedAt ? s : { ...s, finishedAt: Date.now() }));
     setDialog(null);
     setPhase(simplified ? "result" : "ended");
-  }, [update, simplified, questions]);
+  }, [update, simplified, canSaveToAccount, questions]);
 
-  // 歷年考題模擬：交卷後把作答記到帳號。
-  // 成功後才寫 localStorage 旗標；送出失敗或網路中斷時寫入 outbox 並移除記憶體防重送旗標，避免誤當成已記錄。
+  // 主站已登入歷年考題模擬（含未登入考完後剛登入承接的那場）：交卷後把作答記到帳號。
+  // 成功後才寫 localStorage 旗標（並清除對應的 guest 存檔）；送出失敗或網路中斷時寫入 outbox 並移除記憶體防重送旗標，避免誤當成已記錄。
   const recordedSessionsRef = useRef<Set<string>>(new Set());
   const mountedRef = useRef(true);
   const activeFlagRef = useRef<string | null>(null);
@@ -221,12 +235,18 @@ function ExamRunner({
 
   const finishedAt = session?.finishedAt;
   useEffect(() => {
-    if (!simplified || !session || !finishedAt) return;
+    if (!canSaveToAccount || !session || !finishedAt) return;
+    if (adoptedFromGuest) {
+      saveSession(paperSlug, groupId, session, storageScope);
+    }
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
     activeFlagRef.current = flag;
     if (recordedSessionsRef.current.has(flag)) return;
     if (isRecordedInStorage(flag)) {
       recordedSessionsRef.current.add(flag);
+      if (adoptedFromGuest) {
+        clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, finishedAt);
+      }
       return;
     }
     const rows = questions.flatMap((q) => {
@@ -237,6 +257,9 @@ function ExamRunner({
     });
     if (rows.length === 0) {
       recordedSessionsRef.current.add(flag);
+      if (adoptedFromGuest) {
+        clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, finishedAt);
+      }
       return;
     }
     recordedSessionsRef.current.add(flag);
@@ -259,9 +282,19 @@ function ExamRunner({
         } catch {
           // 無痕或停用 storage 時略過
         }
+        const clearedGuest = clearMatchingGuestSession(
+          paperSlug,
+          groupId,
+          questions,
+          session.startedAt,
+          finishedAt,
+        );
         markAnswersDirty();
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
+          if (adoptedFromGuest || clearedGuest) {
+            setAdoptedSaved(true);
+          }
         }
       } else {
         const { written } = enqueueOutbox(
@@ -274,11 +307,11 @@ function ExamRunner({
         }
       }
     })();
-  }, [simplified, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
+  }, [canSaveToAccount, adoptedFromGuest, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
 
   // 若使用者仍停在成績頁且恢復連線，自動補送 outbox 並更新狀態
   useEffect(() => {
-    if (!simplified || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
+    if (!canSaveToAccount || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
     const answeredIds = questions.filter((q) => Boolean(session.answers[q.id])).map((q) => q.id);
     const onOnline = () => {
@@ -294,16 +327,26 @@ function ExamRunner({
           } catch {
             // ignore
           }
+          const clearedGuest = clearMatchingGuestSession(
+            paperSlug,
+            groupId,
+            questions,
+            session.startedAt,
+            finishedAt,
+          );
           recordedSessionsRef.current.add(flag);
           if (mountedRef.current && activeFlagRef.current === flag) {
             setSaveStatus("saved");
+            if (adoptedFromGuest || clearedGuest) {
+              setAdoptedSaved(true);
+            }
           }
         }
       });
     };
     window.addEventListener("online", onOnline);
     return () => window.removeEventListener("online", onOnline);
-  }, [simplified, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
+  }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
   const inProgress = phase === "exam" || phase === "overview";
 
@@ -361,7 +404,7 @@ function ExamRunner({
           setSaved(null);
           setNow(currentNow);
           setDialog(null);
-          if (simplified) {
+          if (canSaveToAccount) {
             const hasAnswered = questions.some((q) => Boolean(finished.answers[q.id]));
             setSaveStatus(hasAnswered ? "saving" : "idle");
           }
@@ -380,7 +423,7 @@ function ExamRunner({
       setPhase("exam");
       window.scrollTo(0, 0);
     },
-    [saved, questions, showScore, paperSlug, groupId, storageScope, simplified],
+    [saved, questions, showScore, paperSlug, groupId, storageScope, simplified, canSaveToAccount],
   );
   const startFresh = useCallback(() => start(false), [start]);
 
@@ -398,9 +441,14 @@ function ExamRunner({
   }
 
   function restart() {
+    if (adoptedFromGuest && session) {
+      clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, session.finishedAt);
+    }
     clearSession(paperSlug, groupId, storageScope);
     setSession(null);
     setSaved(null);
+    setAdoptedFromGuest(false);
+    setAdoptedSaved(false);
     setSaveStatus("idle");
     setPhase("confirm");
     window.scrollTo(0, 0);
@@ -485,7 +533,9 @@ function ExamRunner({
         session={session}
         result={result}
         onRestart={restart}
-        saveStatus={simplified ? saveStatus : "idle"}
+        saveStatus={canSaveToAccount ? saveStatus : "idle"}
+        loginNextPath={simplified && !userId ? `/mock-exam/${paperSlug}/${groupId}` : undefined}
+        adoptedSaved={adoptedSaved}
       />
     );
   }

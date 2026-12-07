@@ -111,8 +111,10 @@ references:
 - 白內障手術前主動告知醫師用藥
 - 使用 phentolamine 治療升壓劑外滲：於外滲部位皮下多點浸潤注射，越早越好（12 小時內）
 
+::questions{ids="106-2_makeup_MS_073"}
+
 ## 綜合考題 {#questions}
 
-::questions{ids="106-2_BM_058,108-2_BM_049,106-2_makeup_MS_073"}
+::questions{ids="106-2_BM_058,108-2_BM_049"}
 
 ::questions{keyword="(azosin|tamsulosin|phentolamine|phenoxybenzamine|α.{0,2}(型)?(阻斷|拮抗)|alpha.{0,3}(blocker|阻斷))" limit="8"}

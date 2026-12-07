@@ -279,7 +279,7 @@ references:
 - 處理：讓嬰兒**多吸**（下巴對著硬塊的方向）；吸不好就**每 2–3 小時擠奶**；輕柔撫觸、冷敷、休息；不減少喝水、不用乳頭罩
 - 合併發燒、紅腫熱痛、類流感症狀 → **乳腺炎**，仍要**繼續哺乳**（見 [[perinatal-infections#mastitis]]）
 
-::questions{ids="107-1_OP_023"}
+::questions{ids="115-3_OP_012,107-1_OP_023"}
 
 ### 乳頭問題 {#nipple-problems}
 

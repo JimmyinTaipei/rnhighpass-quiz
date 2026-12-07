@@ -141,7 +141,7 @@ Donabedian(1966)把醫療品質分成三個面向。判斷口訣：**資源與�
 - **不是**單純挑最容易或最困難的、成本最低的、延續去年的、或風險低的項目
 - 重大災難或事件**事後**要推動**持續改善**，用 PDCA；**事前**預防風險用 FMEA；單一嚴重事件的事後調查用 RCA，見 [[quality-improvement-tools#rca-fmea]]
 
-::questions{ids="110-1_FA_067"}
+::questions{ids="115-1_FA_048,110-1_FA_067"}
 
 ## 常見錯誤選項 {#pitfalls}
 

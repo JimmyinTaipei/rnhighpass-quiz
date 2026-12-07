@@ -107,7 +107,7 @@ references:
 
 ## 副作用與禁忌 {#adverse-effects}
 
-::questions{ids="114-2_OP_026,111-2_PC_009"}
+::questions{ids="115-3_PC_004,114-2_OP_026,111-2_PC_009"}
 
 ### SSRI 與 SNRI {#ssri-effects}
 

@@ -54,6 +54,8 @@ references:
 
 ## 嗜鉻細胞瘤 {#pheochromocytoma}
 
+::questions{ids="115-3_MS_028"}
+
 ### 病理與表現 {#pheo-manifestations}
 
 - 來自腎上腺**髓質**的嗜鉻細胞；在腎上腺以外的交感神經節者稱**副神經節瘤**

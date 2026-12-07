@@ -135,6 +135,8 @@ references:
 
 ## 前列腺素與白三烯 {#eicosanoids}
 
+::questions{ids="109-1_BM_058"}
+
 ### 合成與作用 {#eicosanoid-synthesis}
 
 1. **磷脂質**經**磷脂酶 A2** 釋出**花生四烯酸**，之後兩條路：
@@ -207,4 +209,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="109-1_BM_058,107-2_OP_019,113-2_OP_040,106-2_makeup_BM_055,113-2_BM_031,109-2_BM_057,106-2_BM_056"}
+::questions{ids="107-2_OP_019,113-2_OP_040,106-2_makeup_BM_055,113-2_BM_031,109-2_BM_057,106-2_BM_056"}

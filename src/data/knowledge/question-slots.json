@@ -325,6 +325,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_042",
       "114-3_FA_039",
       "113-3_FA_045",
       "112-1_FA_070",
@@ -390,6 +391,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "107-2_FA_073",
       "112-2_FA_064",
       "111-2_FA_064",
       "110-1_FA_077",
@@ -406,6 +408,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-1_FA_041",
       "114-3_FA_044",
       "114-1_FA_045",
       "113-2_FA_040",
@@ -441,6 +444,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_041",
       "115-2_FA_042",
       "114-1_FA_046",
       "112-3_FA_042",
@@ -461,6 +465,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-3_FA_042",
       "115-2_FA_044",
       "115-2_FA_043",
       "113-2_FA_042"
@@ -474,11 +479,25 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-2_FA_036",
+      "105-1_FA_057",
       "112-2_FA_060",
       "111-1_FA_058",
       "108-2_FA_062",
       "106-2_FA_062",
       "106-2_FA_061"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "hr-management-recruitment#job-design",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "111-2_FA_070",
+      "111-1_FA_067"
     ],
     "limit": null
   },
@@ -501,6 +520,17 @@
     "keyword": null,
     "ids": [],
     "limit": 60
+  },
+  {
+    "qkey": "infection-control-administration#hospital-system",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_FA_040"
+    ],
+    "limit": null
   },
   {
     "qkey": "infection-control-administration#reporting-duty",
@@ -714,6 +744,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-1_FA_050",
       "113-3_FA_048",
       "113-1_FA_049",
       "108-2_FA_079"
@@ -965,6 +996,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_042",
+      "109-1_FA_069",
       "114-2_FA_050",
       "112-3_FA_041",
       "110-2_FA_063",
@@ -1074,6 +1107,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-1_FA_060",
       "105-2_FA_059"
     ],
     "limit": null
@@ -1100,6 +1134,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_037",
       "106-1_FA_065"
     ],
     "limit": null
@@ -1284,6 +1319,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_046",
       "114-1_FA_039",
       "113-1_FA_037",
       "108-2_FA_063",
@@ -1308,6 +1344,9 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-3_FA_004",
+      "108-1_FA_007",
+      "105-1_FA_075",
       "111-2_FA_002",
       "107-1_PC_072",
       "106-1_FA_056",
@@ -1348,6 +1387,9 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_049",
+      "115-3_FA_047",
+      "109-1_PC_067",
       "115-1_FA_050",
       "114-1_FA_047",
       "110-2_FA_075",
@@ -1431,6 +1473,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "110-2_FA_070",
       "111-1_FA_072"
     ],
     "limit": null
@@ -1609,6 +1652,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-2_FA_062",
+      "110-1_FA_062",
       "105-2_FA_061"
     ],
     "limit": null
@@ -1690,6 +1735,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_044",
+      "115-1_FA_044",
       "113-3_FA_044",
       "113-1_FA_043",
       "112-1_FA_067",
@@ -1728,6 +1775,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-2_FA_040",
       "112-2_FA_069",
       "111-1_FA_070"
     ],
@@ -1903,6 +1951,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_049",
       "109-2_FA_071"
     ],
     "limit": null
@@ -2024,6 +2073,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_038",
+      "108-1_FA_058",
       "113-3_FA_036",
       "109-2_FA_059",
       "107-2_FA_060"
@@ -2108,6 +2159,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_048",
       "112-2_FA_074",
       "109-2_FA_079",
       "108-2_FA_080",
@@ -2159,6 +2211,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_036",
       "110-1_FA_080",
       "109-2_FA_073",
       "106-1_FA_080"
@@ -2259,6 +2312,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-1_FA_048",
       "110-1_FA_067"
     ],
     "limit": null
@@ -2418,9 +2472,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "113-1_FA_031",
-      "114-2_FA_029",
-      "112-3_FA_029"
+      "113-1_FA_031"
     ],
     "limit": 10
   },
@@ -2636,6 +2688,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_012",
       "107-1_OP_023"
     ],
     "limit": null
@@ -3014,6 +3067,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_031",
       "114-2_OP_048"
     ],
     "limit": null
@@ -3316,6 +3370,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-2_PC_068",
       "114-3_PC_032",
       "113-2_PC_039",
       "112-1_PC_051",
@@ -3377,6 +3432,13 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-2_PC_033",
+      "112-3_PC_031",
+      "112-2_PC_051",
+      "111-2_PC_051",
+      "105-2_PC_051",
+      "113-1_PC_032",
+      "108-1_PC_062",
       "111-2_PC_055",
       "109-1_PC_052",
       "107-2_PC_057",
@@ -3418,6 +3480,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "106-2_PC_077",
       "114-3_PC_033",
       "105-1_PC_051"
     ],
@@ -3431,21 +3494,12 @@
     "keyword": null,
     "ids": [
       "114-1_PC_032",
-      "111-2_PC_068",
       "107-1_PC_062",
-      "106-2_PC_077",
       "106-1_PC_053",
       "105-2_PC_053",
-      "113-2_PC_033",
-      "112-3_PC_031",
-      "112-2_PC_051",
       "112-2_PC_053",
       "112-1_PC_070",
-      "111-2_PC_051",
       "111-2_PC_053",
-      "105-2_PC_051",
-      "113-1_PC_032",
-      "108-1_PC_062",
       "107-2_PC_072"
     ],
     "limit": 70
@@ -3598,6 +3652,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "106-2_PC_031",
       "113-3_PC_025",
       "112-1_PC_034",
       "111-2_PC_040",
@@ -3722,7 +3777,6 @@
       "110-1_PC_037",
       "109-1_PC_034",
       "108-2_PC_034",
-      "106-2_PC_031",
       "106-2_makeup_PC_002",
       "105-2_PC_030",
       "105-1_PC_032",
@@ -3791,6 +3845,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-2_PC_066",
       "113-1_PC_033",
       "109-2_PC_047",
       "107-1_PC_043",
@@ -3848,7 +3903,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "108-2_PC_066",
       "110-2_PC_053"
     ],
     "limit": 60
@@ -4110,6 +4164,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-2_MS_033",
       "105-2_FA_051",
       "108-2_FA_056",
       "108-1_FA_049",
@@ -4146,6 +4201,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-1_FA_055",
       "107-1_FA_052",
       "105-2_FA_053",
       "111-1_FA_054",
@@ -4171,12 +4227,10 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "108-2_MS_033",
       "114-3_FA_025",
       "106-2_makeup_FA_053",
       "112-2_FA_055",
-      "115-1_FA_034",
-      "112-1_FA_055"
+      "115-1_FA_034"
     ],
     "limit": null
   },
@@ -4756,6 +4810,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_014",
       "111-2_OP_023",
       "109-2_PC_065",
       "107-1_OP_024"
@@ -4791,6 +4846,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_041",
       "112-2_BM_038"
     ],
     "limit": null
@@ -5468,6 +5524,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_026",
       "112-3_PC_036",
       "115-2_PC_035",
       "111-1_PC_078"
@@ -5875,6 +5932,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-2_PC_070",
       "105-1_OP_030",
       "107-2_PC_049",
       "106-2_PC_070"
@@ -5942,7 +6000,6 @@
       "112-1_PC_067",
       "114-3_OP_037",
       "106-2_makeup_OP_057",
-      "105-2_PC_070",
       "107-1_PC_060",
       "110-1_PC_046",
       "106-1_PC_047",
@@ -5975,6 +6032,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-2_PC_011",
       "111-1_PC_011"
     ],
     "limit": null
@@ -6144,7 +6202,6 @@
     "ids": [
       "111-2_PC_012",
       "110-1_PC_036",
-      "112-2_PC_011",
       "110-1_PC_021",
       "113-1_PC_005",
       "107-1_PC_002",
@@ -6542,6 +6599,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_008",
       "114-2_OP_022",
       "114-2_OP_011"
     ],
@@ -6615,6 +6673,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_013",
+      "115-1_FA_015",
       "114-1_OP_009",
       "106-2_makeup_OP_013"
     ],
@@ -6742,6 +6802,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-1_OP_007",
       "112-2_BM_019",
       "111-2_FA_039",
       "110-2_OP_012",
@@ -6962,6 +7023,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "107-2_PC_078",
       "113-2_PC_046",
       "112-1_PC_073",
       "112-1_PC_075"
@@ -7038,7 +7100,6 @@
     "keyword": null,
     "ids": [
       "107-2_PC_044",
-      "107-2_PC_078",
       "105-2_PC_073",
       "114-1_PC_046",
       "107-2_PC_077",
@@ -7202,6 +7263,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-1_PC_012",
       "114-3_PC_003",
       "106-2_PC_006",
       "106-2_PC_009",
@@ -7292,7 +7354,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "108-1_PC_012",
       "109-2_PC_013",
       "108-2_PC_027",
       "108-2_PC_036"
@@ -7313,12 +7374,24 @@
     "limit": null
   },
   {
+    "qkey": "national-health-insurance#six-categories",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "112-1_PC_041"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "national-health-insurance#premium-calc",
     "tag": null,
     "adm": null,
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-2_PC_059",
       "112-3_PC_026"
     ],
     "limit": null
@@ -7403,10 +7476,8 @@
     "keyword": null,
     "ids": [
       "114-2_PC_026",
-      "112-1_PC_041",
       "109-2_PC_048",
-      "112-2_PC_045",
-      "108-2_PC_059"
+      "112-2_PC_045"
     ],
     "limit": 60
   },
@@ -7471,7 +7542,19 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_003",
       "115-2_MS_048"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "neuro-assessment#motor-sensory",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_OP_030"
     ],
     "limit": null
   },
@@ -7763,6 +7846,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_017",
       "113-1_OP_036",
       "111-1_OP_058"
     ],
@@ -8492,6 +8576,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_001",
       "115-2_OP_035",
       "115-1_OP_035",
       "114-2_OP_013",
@@ -8871,6 +8956,17 @@
     "keyword": null,
     "ids": [],
     "limit": 6
+  },
+  {
+    "qkey": "pain-management#nociception",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_BM_004"
+    ],
+    "limit": null
   },
   {
     "qkey": "pain-management#gate-control",
@@ -9399,6 +9495,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_001",
       "115-2_OP_035",
       "114-2_OP_013",
       "113-2_OP_001"
@@ -10116,6 +10213,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_024",
       "114-3_FA_025"
     ],
     "limit": null
@@ -10415,6 +10513,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-1_MS_036",
+      "115-3_MS_018",
       "112-3_MS_027",
       "111-1_MS_037",
       "110-1_MS_041",
@@ -10434,7 +10534,6 @@
     "ids": [
       "112-2_OP_072",
       "113-1_MS_025",
-      "112-1_MS_036",
       "114-1_MS_025"
     ],
     "limit": null
@@ -10517,6 +10616,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-2_MS_040",
+      "107-2_FA_021",
       "106-1_FA_025",
       "114-2_MS_025",
       "111-1_MS_079",
@@ -10552,13 +10653,11 @@
     "keyword": null,
     "ids": [
       "114-3_MS_020",
-      "111-2_MS_040",
       "107-1_MS_048",
       "105-2_MS_051",
       "105-1_MS_041",
       "113-1_FA_018",
       "111-1_FA_024",
-      "107-2_FA_021",
       "107-2_FA_022",
       "107-1_OP_050",
       "114-3_FA_015",
@@ -10621,6 +10720,17 @@
     "keyword": null,
     "ids": [
       "105-2_PC_050"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "vital-statistics#mortality",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "109-1_PC_044"
     ],
     "limit": null
   },
@@ -10690,6 +10800,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "106-2_makeup_PC_056",
       "113-3_PC_028",
       "111-2_PC_041",
       "109-1_PC_051"
@@ -10757,10 +10868,8 @@
       "105-1_OP_001",
       "114-3_PC_043",
       "111-2_PC_049",
-      "109-1_PC_044",
       "108-2_PC_042",
       "111-2_PC_048",
-      "106-2_makeup_PC_056",
       "113-2_PC_035",
       "111-1_PC_045"
     ],
@@ -10924,6 +11033,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_050",
       "114-2_MS_016",
       "111-2_MS_078"
     ],
@@ -10952,6 +11062,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-2_MS_008",
       "115-2_FA_030"
     ],
     "limit": null
@@ -12317,6 +12428,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-2_PC_020",
       "114-3_OP_027",
       "109-1_OP_058",
       "115-2_PC_019",
@@ -12396,7 +12508,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "115-2_PC_020",
       "113-2_PC_020",
       "111-2_PC_030",
       "113-3_OP_027",
@@ -12670,6 +12781,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_007",
       "113-3_MS_003",
       "106-1_MS_014",
       "105-2_MS_012",
@@ -12736,6 +12848,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_008",
       "115-1_MS_006",
       "114-1_MS_009",
       "113-3_MS_010",
@@ -13085,6 +13198,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-1_BM_028",
       "106-2_makeup_BM_047",
       "105-2_MS_043",
       "106-2_OP_035",
@@ -13152,6 +13266,17 @@
     "limit": null
   },
   {
+    "qkey": "breast-cancer#treatment",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-2_MS_026"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "breast-cancer#adjuvant",
     "tag": null,
     "adm": null,
@@ -13186,6 +13311,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_042",
       "107-1_MS_037"
     ],
     "limit": null
@@ -13209,9 +13335,7 @@
     "keyword": null,
     "ids": [
       "108-1_BM_038",
-      "113-1_BM_028",
       "106-2_BM_046",
-      "115-2_MS_026",
       "110-1_MS_047",
       "111-1_MS_042",
       "109-1_MS_077",
@@ -13340,6 +13464,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_009",
       "108-2_MS_043"
     ],
     "limit": null
@@ -13551,6 +13676,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_016",
       "109-2_MS_039",
       "115-2_MS_022",
       "108-1_MS_034",
@@ -14078,6 +14204,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-1_BM_043",
+      "112-3_FA_034",
       "110-1_MS_014",
       "110-2_MS_009"
     ],
@@ -14188,7 +14316,6 @@
     "keyword": null,
     "ids": [
       "114-3_BM_026",
-      "105-1_BM_043",
       "114-2_BM_025",
       "112-2_BM_027",
       "112-2_MS_009",
@@ -14261,6 +14388,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_044",
       "112-1_OP_065"
     ],
     "limit": null
@@ -14310,6 +14438,18 @@
     "keyword": null,
     "ids": [],
     "limit": 10
+  },
+  {
+    "qkey": "congenital-heart-disease#drugs~2",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "114-3_OP_040",
+      "113-3_OP_040"
+    ],
+    "limit": null
   },
   {
     "qkey": "congenital-heart-disease#feeding",
@@ -14378,6 +14518,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_047",
       "113-2_MS_035",
       "110-1_MS_060",
       "107-1_FA_055",
@@ -14725,6 +14866,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_030",
+      "115-3_MS_011",
       "115-2_MS_044",
       "115-1_MS_004",
       "114-3_PC_037",
@@ -14776,6 +14919,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-1_BM_039",
       "113-3_MS_045",
       "112-3_MS_043",
       "109-2_MS_068",
@@ -14823,6 +14967,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-2_PC_023",
       "110-1_PC_028",
       "107-1_PC_015",
       "106-2_PC_018"
@@ -14897,7 +15042,6 @@
     "ids": [
       "111-1_PC_005",
       "108-2_PC_014",
-      "105-2_PC_023",
       "106-2_PC_006"
     ],
     "limit": null
@@ -14935,6 +15079,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-2_PC_008",
       "115-2_PC_005",
       "114-2_PC_020",
       "113-1_PC_007",
@@ -14989,6 +15134,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-1_PC_063",
       "106-2_PC_051",
       "111-1_PC_032",
       "111-1_PC_036",
@@ -15053,7 +15199,6 @@
       "110-2_PC_031",
       "108-2_PC_019",
       "107-1_PC_029",
-      "105-2_PC_008",
       "113-3_PC_021",
       "113-3_PC_023",
       "111-1_PC_031",
@@ -15068,7 +15213,6 @@
       "114-3_PC_047",
       "112-1_PC_079",
       "109-2_PC_080",
-      "111-1_PC_063",
       "106-2_makeup_PC_078",
       "112-3_PC_049",
       "106-2_makeup_PC_076",
@@ -15755,6 +15899,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_041",
       "114-3_MS_014",
       "112-3_MS_015",
       "112-2_MS_024",
@@ -15832,6 +15977,17 @@
     "limit": null
   },
   {
+    "qkey": "eating-disorders#behavior",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "108-2_PC_031"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "eating-disorders#treatment",
     "tag": null,
     "adm": null,
@@ -15868,7 +16024,6 @@
       "112-1_PC_030",
       "111-2_PC_029",
       "110-1_PC_030",
-      "108-2_PC_031",
       "107-1_PC_031",
       "105-1_PC_027",
       "105-1_PC_028",
@@ -15948,6 +16103,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_037",
       "114-2_MS_014",
       "112-1_MS_021",
       "110-2_MS_022",
@@ -16034,6 +16190,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_030",
       "115-2_OP_041"
     ],
     "limit": null
@@ -16171,7 +16328,19 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_036",
       "114-2_FA_031"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "fractures#cast-application",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_FA_023"
     ],
     "limit": null
   },
@@ -16413,6 +16582,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_025",
       "112-3_BM_047",
       "113-1_BM_049",
       "105-1_OP_036",
@@ -16609,6 +16779,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_032",
       "108-2_FA_037",
       "105-1_OP_041"
     ],
@@ -16944,6 +17115,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_023",
       "115-2_OP_019"
     ],
     "limit": null
@@ -17046,6 +17218,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_022",
       "114-3_OP_022",
       "113-2_OP_022",
       "112-3_OP_021",
@@ -17061,6 +17234,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_020",
       "111-1_OP_031"
     ],
     "limit": null
@@ -17092,6 +17266,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-1_BM_044",
       "108-2_BM_035",
       "106-2_makeup_BM_036",
       "106-1_BM_035",
@@ -17234,7 +17409,6 @@
     "keyword": null,
     "ids": [
       "106-2_MS_046",
-      "115-1_BM_044",
       "113-3_MS_014",
       "108-2_MS_049",
       "111-2_OP_059",
@@ -17465,6 +17639,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_039",
       "112-3_MS_047",
       "111-2_MS_073"
     ],
@@ -17618,6 +17793,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_031",
       "109-2_MS_069"
     ],
     "limit": null
@@ -17731,6 +17907,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_040",
       "111-1_MS_002",
       "110-2_MS_008",
       "111-2_MS_001",
@@ -17958,6 +18135,17 @@
     "limit": null
   },
   {
+    "qkey": "intellectual-disability#severity",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "106-2_makeup_PC_032"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "intellectual-disability#management",
     "tag": null,
     "adm": null,
@@ -17988,7 +18176,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "106-2_makeup_PC_032",
       "110-1_PC_004"
     ],
     "limit": null
@@ -18112,6 +18299,17 @@
     "limit": null
   },
   {
+    "qkey": "labor-complications#cpd",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_OP_021"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "labor-complications#shoulder-dystocia",
     "tag": null,
     "adm": null,
@@ -18171,6 +18369,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_007",
       "113-2_OP_021",
       "112-2_OP_033",
       "107-2_OP_033",
@@ -18257,6 +18456,17 @@
     "limit": 20
   },
   {
+    "qkey": "leukemia#manifestations",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "114-1_OP_043"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "leukemia#bone-marrow-aspiration",
     "tag": null,
     "adm": null,
@@ -18332,7 +18542,6 @@
       "107-2_BM_036",
       "111-2_BM_040",
       "110-1_MS_037",
-      "114-1_OP_043",
       "105-1_OP_071",
       "112-1_OP_071",
       "109-2_OP_069",
@@ -18732,6 +18941,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-2_BM_024",
+      "115-3_BM_027",
       "110-1_MS_057"
     ],
     "limit": null
@@ -18805,7 +19016,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "115-2_BM_024",
       "105-2_BM_041",
       "107-2_BM_039",
       "105-1_BM_040",
@@ -19126,6 +19336,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "110-2_OP_019",
       "114-1_OP_036",
       "108-2_OP_064"
     ],
@@ -19364,6 +19575,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_003",
       "115-2_BM_044"
     ],
     "limit": null
@@ -19679,6 +19891,28 @@
     "limit": null
   },
   {
+    "qkey": "osteoporosis#calcium-vitamin-d",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "112-2_MS_017"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "osteoporosis#drugs",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-2_BM_039"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "osteoporosis#questions",
     "tag": "骨質疏鬆症",
     "adm": null,
@@ -19805,6 +20039,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_035",
       "112-1_MS_006",
       "111-1_MS_005",
       "112-3_MS_005",
@@ -19876,6 +20111,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_035",
       "107-2_OP_080",
       "107-1_OP_064"
     ],
@@ -19904,6 +20140,17 @@
       "107-2_BM_045",
       "109-1_OP_075",
       "114-1_OP_044"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "pediatric-cancers#wilms~2",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_OP_044"
     ],
     "limit": null
   },
@@ -20025,6 +20272,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_043",
+      "115-3_OP_019",
       "106-2_OP_069",
       "111-1_OP_072",
       "112-1_OP_048",
@@ -20394,6 +20643,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_043",
       "115-1_OP_047",
       "112-1_OP_076",
       "109-2_OP_075",
@@ -20805,6 +21055,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-1_OP_033",
+      "105-2_OP_001",
       "113-1_OP_002",
       "111-1_OP_003",
       "109-1_PC_070",
@@ -20920,8 +21172,6 @@
     "keyword": null,
     "ids": [
       "105-2_BM_071",
-      "111-1_OP_033",
-      "105-2_OP_001",
       "110-2_OP_058",
       "114-1_OP_015",
       "112-1_FA_028",
@@ -21123,6 +21373,17 @@
     "limit": null
   },
   {
+    "qkey": "pheochromocytoma-aldosteronism#pheochromocytoma",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_MS_028"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "pheochromocytoma-aldosteronism#pheo-manifestations",
     "tag": null,
     "adm": null,
@@ -21288,6 +21549,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_029",
       "110-2_MS_071",
       "109-2_MS_007",
       "108-1_MS_073",
@@ -21381,6 +21643,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_022",
       "115-2_MS_034",
       "115-1_MS_033"
     ],
@@ -21464,6 +21727,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-1_MS_036",
       "109-1_MS_047",
       "109-2_FA_052",
       "115-1_FA_025",
@@ -21561,7 +21825,6 @@
       "114-3_FA_032",
       "106-2_MS_051",
       "106-2_makeup_MS_053",
-      "114-1_MS_036",
       "109-2_MS_057",
       "111-2_BM_039",
       "112-2_OP_061",
@@ -21976,6 +22239,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_023",
       "114-3_MS_036",
       "114-2_OP_021"
     ],
@@ -22196,6 +22460,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-1_BM_048",
       "113-3_MS_030",
       "111-1_MS_050",
       "105-2_MS_050"
@@ -22253,6 +22518,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-1_BM_055",
       "111-1_BM_063"
     ],
     "limit": null
@@ -22266,8 +22532,6 @@
     "ids": [
       "106-1_MS_048",
       "108-2_BM_048",
-      "105-1_BM_048",
-      "108-1_BM_055",
       "113-2_MS_030"
     ],
     "limit": null
@@ -23128,6 +23392,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_028",
       "115-1_PC_043"
     ],
     "limit": null
@@ -23153,6 +23418,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_049",
       "115-1_OP_035"
     ],
     "limit": null
@@ -23346,6 +23612,17 @@
     "limit": null
   },
   {
+    "qkey": "sle#clinical~2",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "109-1_MS_045"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "sle#diagnosis",
     "tag": null,
     "adm": null,
@@ -23413,7 +23690,6 @@
     "ids": [
       "114-1_OP_031",
       "111-1_MS_045",
-      "109-1_MS_045",
       "106-1_MS_049",
       "113-3_MS_031",
       "109-2_MS_050",
@@ -23455,7 +23731,19 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-3_PC_016",
       "109-1_PC_025"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "somatic-dissociative-disorders#somatic-treatment",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "114-2_PC_017"
     ],
     "limit": null
   },
@@ -23500,10 +23788,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "113-3_PC_016",
       "105-2_PC_012",
       "112-2_PC_024",
-      "114-2_PC_017",
       "106-2_makeup_PC_008",
       "108-1_PC_003",
       "106-2_makeup_PC_001"
@@ -23706,6 +23992,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_040",
       "106-2_MS_004",
       "105-1_MS_005"
     ],
@@ -23823,6 +24110,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-1_PC_027",
       "113-3_PC_017",
       "112-2_PC_028",
       "112-1_PC_036",
@@ -23964,7 +24252,6 @@
     "keyword": null,
     "ids": [
       "107-1_PC_027",
-      "112-1_PC_027",
       "114-2_PC_018",
       "114-1_PC_017",
       "108-1_PC_025",
@@ -24244,6 +24531,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-2_PC_037",
       "113-1_FA_046",
       "108-2_PC_070",
       "113-2_PC_031",
@@ -24279,7 +24567,6 @@
       "112-1_FA_018",
       "110-2_FA_069",
       "114-2_PC_028",
-      "113-2_PC_037",
       "108-1_PC_047",
       "106-2_MS_059",
       "114-2_BM_044"
@@ -24386,6 +24673,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_005",
       "115-2_BM_035",
       "114-3_BM_038"
     ],
@@ -24556,6 +24844,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "109-1_OP_077",
+      "105-2_OP_072",
       "109-1_FA_031",
       "106-1_FA_033",
       "106-2_makeup_OP_074",
@@ -24600,8 +24890,6 @@
       "105-1_MS_063",
       "113-3_FA_049",
       "114-3_OP_046",
-      "109-1_OP_077",
-      "105-2_OP_072",
       "110-1_OP_073",
       "107-2_MS_061",
       "113-3_PC_017",
@@ -25005,6 +25293,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-2_MS_015",
       "112-1_MS_009",
       "112-3_MS_007",
       "106-2_BM_075"
@@ -25042,7 +25331,6 @@
       "113-3_BM_046",
       "106-2_makeup_BM_077",
       "114-1_BM_049",
-      "111-2_MS_015",
       "112-1_PC_062",
       "105-1_OP_030",
       "107-1_MS_014",
@@ -25269,6 +25557,17 @@
     "limit": null
   },
   {
+    "qkey": "alpha-blockers#nursing",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "106-2_makeup_MS_073"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "alpha-blockers#questions",
     "tag": null,
     "adm": null,
@@ -25276,8 +25575,7 @@
     "keyword": null,
     "ids": [
       "106-2_BM_058",
-      "108-2_BM_049",
-      "106-2_makeup_MS_073"
+      "108-2_BM_049"
     ],
     "limit": null
   },
@@ -25343,6 +25641,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-2_BM_064",
       "110-2_MS_047"
     ],
     "limit": null
@@ -25378,8 +25677,7 @@
     "keyword": null,
     "ids": [
       "105-1_BM_059",
-      "107-2_OP_064",
-      "108-2_BM_064"
+      "107-2_OP_064"
     ],
     "limit": null
   },
@@ -25419,6 +25717,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_036",
+      "115-3_BM_035",
       "106-1_BM_052",
       "105-2_BM_051",
       "115-2_BM_037",
@@ -25435,6 +25735,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_011",
       "115-1_OP_014"
     ],
     "limit": null
@@ -25494,6 +25795,17 @@
       "108-1_MS_007",
       "106-2_BM_052",
       "106-2_makeup_BM_051"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "antiarrhythmics#agents",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_BM_035"
     ],
     "limit": null
   },
@@ -25619,6 +25931,17 @@
     "limit": null
   },
   {
+    "qkey": "antibiotics-overview#resistance-mechanisms",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-2_BM_041"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "antibiotics-overview#mdro",
     "tag": null,
     "adm": null,
@@ -25671,7 +25994,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "115-2_BM_041",
       "112-2_FA_015",
       "113-3_BM_041",
       "106-2_makeup_BM_065",
@@ -25836,6 +26158,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_PC_004",
       "114-2_OP_026",
       "111-2_PC_009"
     ],
@@ -26166,6 +26489,17 @@
     "limit": null
   },
   {
+    "qkey": "antihistamines-autacoids#eicosanoids",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "109-1_BM_058"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "antihistamines-autacoids#eicosanoid-synthesis",
     "tag": null,
     "adm": null,
@@ -26199,7 +26533,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "109-1_BM_058",
       "107-2_OP_019",
       "113-2_OP_040",
       "106-2_makeup_BM_055",
@@ -26470,6 +26803,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_032",
       "106-1_BM_064",
       "106-2_BM_053",
       "114-3_BM_034",
@@ -26511,6 +26845,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_035",
       "106-1_MS_002",
       "112-3_MS_005"
     ],
@@ -26569,6 +26904,17 @@
     "keyword": null,
     "ids": [
       "113-3_BM_036"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "antiplatelets#adverse-effects",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "110-1_OP_049"
     ],
     "limit": null
   },
@@ -27132,6 +27478,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-2_BM_037",
       "106-2_BM_059",
       "107-1_BM_054",
       "112-3_BM_032",
@@ -27230,6 +27577,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-1_OP_061",
       "110-2_MS_059"
     ],
     "limit": null
@@ -27278,14 +27626,12 @@
       "115-1_BM_034",
       "114-2_BM_034",
       "114-1_BM_037",
-      "112-2_BM_037",
       "109-1_BM_054",
       "113-1_MS_033",
       "111-2_MS_057",
       "113-1_BM_031",
       "110-1_OP_056",
       "110-2_OP_061",
-      "105-1_OP_061",
       "112-2_OP_063",
       "112-2_MS_021",
       "106-2_makeup_MS_023",
@@ -27306,6 +27652,17 @@
       "111-1_BM_051",
       "106-1_MS_024",
       "108-2_BM_057"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "beta-blockers#individual-agents",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "112-2_BM_032"
     ],
     "limit": null
   },
@@ -27342,7 +27699,6 @@
       "114-3_BM_032",
       "114-2_OP_041",
       "112-3_BM_034",
-      "112-2_BM_032",
       "111-2_BM_036",
       "111-2_BM_032",
       "111-1_BM_059"
@@ -27555,6 +27911,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_031",
       "114-3_BM_037",
       "113-3_BM_035",
       "113-3_BM_031",
@@ -27669,6 +28026,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_001",
       "112-1_BM_031",
       "107-1_BM_050",
       "107-2_BM_070"
@@ -27700,6 +28058,17 @@
     "limit": null
   },
   {
+    "qkey": "cns-stimulants#agents",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "107-2_PC_033"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "cns-stimulants#nursing",
     "tag": null,
     "adm": null,
@@ -27717,7 +28086,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "107-2_PC_033",
       "110-2_PC_034",
       "114-3_OP_026"
     ],
@@ -27737,6 +28105,17 @@
       "114-2_MS_002",
       "113-1_BM_021",
       "108-1_MS_064"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "corticosteroids#potency",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_BM_039"
     ],
     "limit": null
   },
@@ -27845,6 +28224,9 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_040",
+      "113-1_MS_016",
+      "112-2_OP_065",
       "114-3_OP_040",
       "114-1_OP_040",
       "113-3_OP_040",
@@ -28157,6 +28539,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "107-2_FA_019",
       "110-1_BM_054"
     ],
     "limit": null
@@ -28183,7 +28566,6 @@
       "111-2_BM_042",
       "114-2_MS_050",
       "111-2_BM_039",
-      "107-2_FA_019",
       "108-1_FA_008",
       "107-1_BM_071"
     ],
@@ -28234,6 +28616,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_041",
       "106-2_MS_037",
       "112-3_MS_023",
       "106-2_OP_032",
@@ -28357,6 +28740,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_020",
       "106-1_BM_069",
       "112-2_BM_044",
       "114-3_MS_025",
@@ -28474,6 +28858,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_001",
       "113-1_BM_037",
       "112-3_MS_019",
       "111-1_BM_049"
@@ -28534,6 +28919,17 @@
     "keyword": null,
     "ids": [
       "114-2_FA_007"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "inotropes#monitoring",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_MS_050"
     ],
     "limit": null
   },
@@ -28717,6 +29113,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "109-2_BM_051",
       "106-2_MS_064"
     ],
     "limit": null
@@ -28954,6 +29351,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "110-2_OP_068",
       "108-1_BM_059",
       "107-2_BM_058",
       "106-2_OP_058",
@@ -29031,7 +29429,6 @@
       "108-1_BM_037",
       "107-1_MS_080",
       "106-1_OP_057",
-      "110-2_OP_068",
       "109-2_OP_067",
       "110-2_OP_062"
     ],
@@ -29069,6 +29466,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_021",
       "114-3_OP_018",
       "114-2_OP_023",
       "114-1_OP_020",
@@ -29490,6 +29888,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_021",
       "113-1_OP_009",
       "106-2_OP_016",
       "107-1_OP_031",
@@ -29571,6 +29970,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-1_BM_033",
       "108-1_BM_052"
     ],
     "limit": null
@@ -29640,7 +30040,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "112-1_BM_033",
       "105-2_BM_064",
       "109-2_PC_011",
       "107-1_BM_049",
@@ -29679,6 +30078,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_014",
       "114-3_MS_016"
     ],
     "limit": null
@@ -29882,6 +30282,17 @@
     "limit": 10
   },
   {
+    "qkey": "thiazide-diuretics#adverse-effects",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "114-2_BM_037"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "thiazide-diuretics#questions",
     "tag": null,
     "adm": null,
@@ -29890,7 +30301,6 @@
     "ids": [
       "115-2_BM_036",
       "114-3_BM_036",
-      "114-2_BM_037",
       "114-1_MS_037",
       "113-2_BM_035",
       "108-1_MS_026",
@@ -30204,6 +30614,17 @@
     "keyword": null,
     "ids": [
       "113-1_MS_045"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "blood-glucose#decreased",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "113-1_MS_044"
     ],
     "limit": null
   },
@@ -30898,6 +31319,17 @@
     "limit": null
   },
   {
+    "qkey": "inflammatory-markers#reference-range",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "112-2_MS_009"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "inflammatory-markers#esr-high",
     "tag": null,
     "adm": null,
@@ -30916,6 +31348,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "110-1_OP_059",
       "109-1_OP_032"
     ],
     "limit": null
@@ -30960,10 +31393,8 @@
       "106-2_MS_049",
       "112-3_MS_033",
       "109-1_MS_019",
-      "110-1_OP_059",
       "112-2_MS_080",
       "107-2_OP_076",
-      "112-2_MS_009",
       "108-2_MS_047"
     ],
     "limit": null
@@ -31208,6 +31639,17 @@
     "limit": null
   },
   {
+    "qkey": "lithium-level#nursing",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "106-1_PC_019"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "lithium-level#questions",
     "tag": null,
     "adm": null,
@@ -31215,7 +31657,6 @@
     "keyword": null,
     "ids": [
       "109-1_PC_013",
-      "106-1_PC_019",
       "112-2_PC_004",
       "115-2_PC_012"
     ],
@@ -31248,6 +31689,9 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "113-3_MS_015",
+      "113-1_OP_002",
+      "108-1_MS_069",
       "110-1_OP_031",
       "110-1_MS_071"
     ],
@@ -31281,6 +31725,17 @@
     "keyword": "(葡萄糖耐|OGTT|耐受試驗|耐量試驗|耐性試驗)",
     "ids": [],
     "limit": 8
+  },
+  {
+    "qkey": "potassium#distribution",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_BM_010"
+    ],
+    "limit": null
   },
   {
     "qkey": "potassium#ecg",
@@ -31336,6 +31791,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_012",
       "113-2_FA_015"
     ],
     "limit": null
@@ -31399,6 +31855,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-1_OP_004",
       "112-2_OP_009"
     ],
     "limit": null
@@ -32125,6 +32582,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "108-2_BM_076",
       "105-2_BM_065",
       "107-2_BM_070",
       "110-2_BM_074",
@@ -32165,8 +32623,7 @@
     "keyword": null,
     "ids": [
       "107-2_BM_022",
-      "109-2_BM_066",
-      "108-2_BM_076"
+      "109-2_BM_066"
     ],
     "limit": null
   },
@@ -32437,6 +32894,17 @@
     "limit": null
   },
   {
+    "qkey": "gram-negative-bacteria#vibrio-parahaemolyticus",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "109-1_BM_065"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "gram-negative-bacteria#haemophilus-influenzae",
     "tag": null,
     "adm": null,
@@ -32543,7 +33011,6 @@
       "108-2_PC_069",
       "110-1_BM_034",
       "110-1_PC_048",
-      "109-1_BM_065",
       "113-1_BM_046",
       "107-2_PC_045",
       "106-2_PC_050",
@@ -32933,6 +33400,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "110-1_BM_047",
       "106-1_BM_076"
     ],
     "limit": null
@@ -32972,7 +33440,6 @@
       "106-1_MS_039",
       "105-2_OP_038",
       "111-1_BM_040",
-      "110-1_BM_047",
       "113-1_BM_049",
       "106-2_makeup_BM_046",
       "113-2_OP_024",
@@ -32989,6 +33456,9 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-2_BM_024",
+      "111-2_BM_030",
+      "110-2_BM_079",
       "108-1_BM_065",
       "110-1_BM_072",
       "114-3_BM_050"
@@ -33027,11 +33497,8 @@
     "keyword": null,
     "ids": [
       "109-1_BM_038",
-      "114-2_BM_024",
       "112-1_BM_049",
-      "114-1_BM_030",
-      "111-2_BM_030",
-      "110-2_BM_079"
+      "114-1_BM_030"
     ],
     "limit": null
   },
@@ -33133,6 +33600,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-2_OP_048",
+      "110-2_PC_050",
       "112-2_BM_049",
       "110-1_OP_074",
       "106-2_OP_076",
@@ -33224,8 +33693,6 @@
       "107-2_BM_079",
       "105-2_BM_079",
       "112-3_OP_046",
-      "115-2_OP_048",
-      "110-2_PC_050",
       "114-1_BM_044",
       "106-2_makeup_MS_079",
       "106-2_BM_077",
@@ -33254,6 +33721,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "107-1_FA_002",
       "106-2_FA_001",
       "106-2_makeup_MS_019",
       "106-1_BM_070",
@@ -33319,7 +33787,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "107-1_FA_002",
       "105-2_MS_024",
       "114-1_BM_045",
       "114-2_PC_037",
@@ -33348,6 +33815,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "105-2_BM_072",
       "105-1_BM_073",
       "106-1_BM_071",
       "112-1_OP_063",
@@ -33401,7 +33869,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "105-2_BM_072",
       "105-1_MS_023",
       "106-2_makeup_BM_040",
       "109-2_BM_071",
@@ -33555,6 +34022,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_019",
       "105-1_BM_014",
       "105-2_BM_020",
       "107-2_BM_016",
@@ -33587,6 +34055,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_003",
       "115-2_BM_016",
       "107-1_BM_019",
       "105-2_BM_019",
@@ -34093,6 +34562,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_009",
       "114-2_BM_009"
     ],
     "limit": null
@@ -34194,6 +34664,28 @@
     "limit": null
   },
   {
+    "qkey": "brain-anatomy#hypothalamus",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_FA_015"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "brain-anatomy#thermoregulation",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_FA_017"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "brain-anatomy#epithalamus",
     "tag": null,
     "adm": null,
@@ -34257,6 +34749,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_029",
       "115-2_MS_001"
     ],
     "limit": null
@@ -34508,6 +35001,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_024",
       "115-2_BM_021",
       "113-1_MS_041",
       "112-1_BM_025",
@@ -34680,6 +35174,17 @@
       "109-1_BM_019",
       "108-1_BM_017",
       "113-1_BM_006"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "cell-structure-function#nucleus~2",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "114-3_BM_048"
     ],
     "limit": null
   },
@@ -34919,6 +35424,28 @@
     "limit": 8
   },
   {
+    "qkey": "cranial-nerves#each-nerve",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "114-2_PC_043"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "cranial-nerves#parasympathetic-glands",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_BM_019"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "cranial-nerves#brainstem-reflexes",
     "tag": null,
     "adm": null,
@@ -34982,6 +35509,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_048",
       "106-2_makeup_BM_023",
       "115-2_BM_004",
       "109-1_BM_036",
@@ -35060,6 +35588,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_050",
       "115-2_MS_050",
       "115-1_MS_019",
       "114-1_MS_019"
@@ -35240,6 +35769,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_005",
       "115-2_OP_017",
       "115-1_OP_003"
     ],
@@ -35372,6 +35902,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_033",
       "115-2_PC_037",
       "115-2_MS_048"
     ],
@@ -35499,6 +36030,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_014",
       "114-3_OP_013"
     ],
     "limit": null
@@ -35511,6 +36043,17 @@
     "keyword": null,
     "ids": [
       "112-1_BM_008"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "female-reproductive-system#ovary",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-1_BM_039"
     ],
     "limit": null
   },
@@ -35569,6 +36112,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_007",
       "114-3_PC_012"
     ],
     "limit": null
@@ -36259,6 +36803,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "107-2_BM_069",
       "108-2_BM_066",
       "115-2_BM_022",
       "107-1_BM_035"
@@ -36356,7 +36901,6 @@
       "113-1_BM_044",
       "112-3_BM_043",
       "111-2_BM_045",
-      "107-2_BM_069",
       "106-2_makeup_BM_069",
       "106-2_makeup_OP_061",
       "105-1_BM_075"
@@ -36385,6 +36929,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_017",
       "113-3_BM_018",
       "114-2_BM_015",
       "109-1_BM_018",
@@ -36483,6 +37028,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_015",
       "111-2_BM_020",
       "107-1_BM_023",
       "110-2_BM_024",
@@ -36716,6 +37262,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-1_BM_050",
       "106-2_BM_068"
     ],
     "limit": null
@@ -36746,7 +37293,6 @@
       "107-1_BM_067",
       "106-1_BM_066",
       "114-1_MS_031",
-      "112-1_BM_050",
       "108-1_BM_071"
     ],
     "limit": null
@@ -37192,6 +37738,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_009",
       "115-2_OP_009",
       "111-2_OP_014",
       "108-1_OP_015",
@@ -37206,6 +37753,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "114-3_OP_010",
       "114-2_OP_011",
       "115-1_OP_008"
     ],
@@ -38208,6 +38756,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_002",
       "115-2_BM_013",
       "114-2_PC_043"
     ],
@@ -38346,6 +38895,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_004",
+      "115-3_BM_001",
       "114-3_BM_020",
       "106-1_BM_064",
       "112-3_BM_014",
@@ -38822,6 +39373,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_018",
       "115-1_OP_034"
     ],
     "limit": null
@@ -39175,6 +39727,17 @@
     "limit": null
   },
   {
+    "qkey": "special-senses#eye",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_OP_043"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "special-senses#aqueous-humor",
     "tag": null,
     "adm": null,
@@ -39381,12 +39944,24 @@
     "limit": null
   },
   {
+    "qkey": "spinal-cord-spinal-nerves#dtr",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_MS_029"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "spinal-cord-spinal-nerves#newborn-reflexes",
     "tag": null,
     "adm": null,
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_048",
       "114-2_OP_019"
     ],
     "limit": null
@@ -39415,6 +39990,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_001",
       "115-1_MS_001",
       "114-2_MS_005"
     ],
@@ -39567,6 +40143,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_BM_021",
       "105-1_BM_047",
       "106-2_makeup_BM_034",
       "112-2_BM_026",
@@ -39708,6 +40285,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_031",
       "105-2_BM_023",
       "109-1_BM_023",
       "112-3_FA_024",
@@ -39770,6 +40348,9 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_039",
+      "115-3_BM_035",
+      "115-3_BM_030",
       "115-2_OP_046",
       "115-1_OP_024",
       "115-1_MS_042"
@@ -40032,6 +40613,18 @@
     "limit": null
   },
   {
+    "qkey": "airway-clearance#suctioning",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_OP_035",
+      "115-3_MS_046"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "airway-clearance#suction-steps",
     "tag": null,
     "adm": null,
@@ -40045,6 +40638,17 @@
       "111-1_OP_054",
       "109-1_OP_070",
       "106-2_OP_053"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "airway-clearance#suction-complications",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-1_PC_018"
     ],
     "limit": null
   },
@@ -40128,6 +40732,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_017",
       "113-3_FA_017"
     ],
     "limit": null
@@ -40155,6 +40760,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_025",
       "114-2_FA_024",
       "114-2_FA_025",
       "106-2_FA_043",
@@ -40462,8 +41068,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "107-2_FA_032",
-      "109-1_FA_035"
+      "107-2_FA_032"
     ],
     "limit": 10
   },
@@ -40515,6 +41120,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_032",
       "105-1_MS_075",
       "107-2_MS_079",
       "105-1_OP_041"
@@ -40561,6 +41167,17 @@
     "ids": [
       "112-1_MS_076",
       "113-3_FA_007"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "cpr#fbao",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_OP_027"
     ],
     "limit": null
   },
@@ -40692,7 +41309,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "110-2_FA_050",
       "112-2_FA_045",
       "106-1_OP_072"
     ],
@@ -41003,6 +41619,8 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_041",
+      "115-2_OP_043",
       "115-1_OP_034",
       "115-1_OP_029"
     ],
@@ -41042,6 +41660,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_011",
       "113-2_FA_012",
       "109-1_FA_008",
       "105-2_FA_018",
@@ -41082,6 +41701,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_020",
       "115-2_FA_009"
     ],
     "limit": null
@@ -41114,6 +41734,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_015",
       "106-2_FA_014",
       "107-2_FA_026",
       "115-2_FA_017",
@@ -41460,6 +42081,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_001",
       "115-1_PC_021"
     ],
     "limit": null
@@ -41482,6 +42104,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_FA_016",
       "115-2_FA_006"
     ],
     "limit": null
@@ -41777,6 +42400,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_048",
       "115-2_OP_012"
     ],
     "limit": null
@@ -41846,6 +42470,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_OP_011",
       "115-2_OP_010"
     ],
     "limit": null

@@ -180,7 +180,7 @@ references:
 
 ## 血壓 {#blood-pressure}
 
-::questions{ids="115-2_OP_012"}
+::questions{ids="115-3_MS_048,115-2_OP_012"}
 
 ### 定義與決定因素 {#bp-basics}
 
@@ -298,7 +298,7 @@ references:
 
 ::questions{ids="111-2_OP_048,110-1_OP_045,108-1_OP_058,107-2_OP_060,107-1_OP_060,106-1_FA_041,105-1_FA_043"}
 
-::questions{ids="115-2_OP_010"}
+::questions{ids="115-3_OP_011,115-2_OP_010"}
 
 ## 綜合判斷 {#integrated}
 

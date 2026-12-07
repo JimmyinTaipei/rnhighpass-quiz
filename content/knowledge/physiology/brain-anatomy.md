@@ -193,6 +193,8 @@ references:
 - **呼吸節律**由**延腦與橋腦**控制，**不是**下視丘
 - 各核區的位置示意圖與激素對照見 [[hypothalamus-pituitary#nuclei]]
 
+::questions{ids="115-3_FA_015"}
+
 ### 體溫調節的機轉 {#thermoregulation}
 
 1. 皮膚的溫度受器：**冷受器比熱受器多**，所以四肢皮膚對冷較敏感
@@ -200,6 +202,8 @@ references:
 3. 效應器：血管（收縮保熱、擴張散熱）、骨骼肌（顫抖產熱）、汗腺（散熱）
 4. **行為調節**（增減衣物、調室溫）由**大腦皮質**決定，**不是**杏仁核
 5. 碰到極熱或極冷時，先由**脊髓反射**（縮回反射）保護，不必等大腦
+
+::questions{ids="115-3_FA_017"}
 
 ### 上視丘 {#epithalamus}
 
@@ -278,7 +282,7 @@ references:
 
 ::figure{src="/knowledge-images/servier-meninges.svg" labels="meninges" alt="頭皮、顱骨與三層腦膜"}
 
-::questions{ids="115-2_MS_001"}
+::questions{ids="115-3_MS_029,115-2_MS_001"}
 
 ### 三層腦膜與空間 {#meninges}
 

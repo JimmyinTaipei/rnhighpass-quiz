@@ -67,7 +67,7 @@ references:
 
 - 乙醯膽鹼酯酶抑制劑會增加乙醯膽鹼，**不用來治療**巴金森氏症的動作症狀；巴金森病人合併失智時才會用 rivastigmine 改善認知（見 [[anti-dementia-drugs]]）
 
-::questions{ids="106-1_BM_064,106-2_BM_053,114-3_BM_034,105-2_BM_062,105-1_BM_052,109-2_BM_056"}
+::questions{ids="115-3_BM_032,106-1_BM_064,106-2_BM_053,114-3_BM_034,105-2_BM_062,105-1_BM_052,109-2_BM_056"}
 
 ## Levodopa 與 carbidopa {#levodopa}
 
@@ -122,7 +122,7 @@ references:
 7. 避免**酒精**（加重低血壓、不會增加藥效）
 8. 出現幻覺、衝動行為、嚴重異動症時告知醫師，**不可自行停藥**
 
-::questions{ids="106-1_MS_002,112-3_MS_005"}
+::questions{ids="115-3_MS_035,106-1_MS_002,112-3_MS_005"}
 
 ## 其他神經退化疾病用藥 {#other-neurodegenerative}
 

@@ -72,7 +72,7 @@ references:
 
 ## 荷爾蒙避孕 {#contraceptives}
 
-::questions{ids="114-3_MS_016"}
+::questions{ids="115-3_OP_014,114-3_MS_016"}
 
 ### 種類與機轉 {#contraceptive-types}
 

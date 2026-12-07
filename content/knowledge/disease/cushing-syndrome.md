@@ -85,7 +85,7 @@ references:
 
 - 色素沉著只見於 ACTH 很高時（異位 ACTH）；腎上腺腫瘤或外源性類固醇 ACTH 低，不會變黑
 
-::questions{ids="113-3_MS_045,112-3_MS_043,109-2_MS_068,106-2_makeup_MS_072,108-2_MS_070"}
+::questions{ids="115-1_BM_039,113-3_MS_045,112-3_MS_043,109-2_MS_068,106-2_makeup_MS_072,108-2_MS_070"}
 
 ## 診斷 {#diagnosis}
 

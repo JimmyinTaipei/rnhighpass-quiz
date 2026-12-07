@@ -60,6 +60,7 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary' }: G
         disabled={pending}
         aria-busy={pending}
         aria-describedby={error ? errorId : undefined}
+        data-next={next || undefined}
         onClick={handleLogin}
         className={
           compact

@@ -100,7 +100,7 @@ references:
 - 觀察傷口與腦脊髓液滲漏；預防抽搐
 - 頭部放療的皮膚與頭髮照護見 [[cancer-treatment-toxicities#radiation-skin-care]]（撐傘戴帽防曬）
 
-::questions{ids="107-2_OP_080,107-1_OP_064"}
+::questions{ids="115-3_OP_035,107-2_OP_080,107-1_OP_064"}
 
 ## 神經母細胞瘤 {#neuroblastoma}
 
@@ -139,6 +139,8 @@ references:
 | 照護與其他表現 | **避免按壓或觸診腹部**，防止腫瘤破裂 | 骨髓、骨骼或眼眶轉移時，可出現骨痛或眼周瘀斑 |
 
 :::
+
+::questions{ids="115-3_OP_044"}
 
 ## 骨腫瘤 {#bone-tumors}
 

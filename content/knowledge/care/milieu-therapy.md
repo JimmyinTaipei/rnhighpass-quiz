@@ -82,7 +82,7 @@ references:
 
 ## 治療性環境的設計與運用 {#design}
 
-::questions{ids="114-3_PC_003,106-2_PC_006,106-2_PC_009,106-2_makeup_PC_021,115-2_PC_008,113-3_PC_024"}
+::questions{ids="108-1_PC_012,114-3_PC_003,106-2_PC_006,106-2_PC_009,106-2_makeup_PC_021,115-2_PC_008,113-3_PC_024"}
 
 ### 硬體環境 {#hardware}
 
@@ -207,4 +207,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="108-1_PC_012,109-2_PC_013,108-2_PC_027,108-2_PC_036"}
+::questions{ids="109-2_PC_013,108-2_PC_027,108-2_PC_036"}

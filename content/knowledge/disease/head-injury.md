@@ -132,7 +132,7 @@ references:
 6. 顱內壓監測與處置見 [[increased-icp#treatment]] 與 [[icp-monitoring]]
 7. **預防外傷後早期抽搐**：BTF 建議用 **phenytoin** 減少受傷後 **7 天內**的早期抽搐，但不能預防晚期癲癇；levetiracetam 證據較少、臨床也常用（來源：[Brain Trauma Foundation 第 4 版指引](https://doi.org/10.1227/NEU.0000000000001432)）；**類固醇不建議**用於頭部外傷（同上來源）
 
-::questions{ids="108-2_FA_037,105-1_OP_041"}
+::questions{ids="115-3_MS_032,108-2_FA_037,105-1_OP_041"}
 
 ## 併發症 {#complications}
 

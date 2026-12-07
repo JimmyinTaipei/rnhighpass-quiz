@@ -58,7 +58,7 @@ references:
 
 ## 肺栓塞 {#pulmonary-embolism}
 
-::questions{ids="114-3_MS_036,114-2_OP_021"}
+::questions{ids="115-3_MS_023,114-3_MS_036,114-2_OP_021"}
 
 ### 危險因子與機轉 {#pe-risk}
 

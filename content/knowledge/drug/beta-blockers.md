@@ -111,6 +111,8 @@ references:
 
 :::
 
+::questions{ids="112-2_BM_032"}
+
 ### Labetalol 與孕婦 {#labetalol-pregnancy}
 
 Labetalol 是**妊娠高血壓與子癲前症**的第一線口服藥（與長效 nifedipine 並列，2025 AHA/ACC COR 1），也用於**孕期急性重度高血壓**（靜脈，與 hydralazine、口服速效 nifedipine 並列）；2022 台灣指引建議孕期高血壓危象用**靜脈 labetalol 或 nicardipine** 加硫酸鎂（來源：[2025 AHA/ACC 高血壓指引](https://doi.org/10.1161/CIR.0000000000001356),p.e171、e175;[2022 台灣高血壓治療指引](https://doi.org/10.6515/ACS.202205_38%283%29.20220321A),p.293）。注意：
@@ -205,6 +207,6 @@ Labetalol 是**妊娠高血壓與子癲前症**的第一線口服藥（與長效
 
 ## 綜合考題 {#questions}
 
-::questions{ids="114-3_BM_032,114-2_OP_041,112-3_BM_034,112-2_BM_032,111-2_BM_036,111-2_BM_032,111-1_BM_059"}
+::questions{ids="114-3_BM_032,114-2_OP_041,112-3_BM_034,111-2_BM_036,111-2_BM_032,111-1_BM_059"}
 
 ::questions{ids="108-1_FA_044,106-2_makeup_BM_058"}
