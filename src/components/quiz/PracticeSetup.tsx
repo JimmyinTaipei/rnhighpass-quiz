@@ -44,6 +44,8 @@ interface Saved {
 const SAVE_KEY = "practice:last:v1";
 const DEFAULTS = { count: "50" as Count, order: "random" as Order, pool: "all" as Pool };
 
+let mountedPracticeSetups = 0;
+
 const POOL_OPTIONS: { value: Pool; label: string }[] = [
   { value: "all", label: "全部" },
   { value: "new", label: "沒做過" },
@@ -147,9 +149,22 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   const [customCount, setCustomCount] = useState<number>(saved.customCount ?? 30);
   const [order, setOrder] = useState<Order>(saved.order ?? DEFAULTS.order);
   const [pool, setPoolState] = useState<Pool>(saved.pool ?? DEFAULTS.pool);
-  const [status, setStatus] = useState<{ answered: Set<string>; wrong: Set<string> } | null>(null);
+  const [status, setStatus] = useState<{ loggedIn: boolean; answered: Set<string>; wrong: Set<string> } | null>(null);
   const [statusError, setStatusError] = useState(false);
   const [starting, setStarting] = useState(false);
+
+  // 手機版底部有黏性「開始（N 題）」列，通知 ScrollTopButton 上移避開（比照 TocDrawer 的 data-has-toc-drawer）
+  useEffect(() => {
+    mountedPracticeSetups += 1;
+    document.documentElement.dataset.hasPracticeBar = "true";
+    return () => {
+      mountedPracticeSetups -= 1;
+      if (mountedPracticeSetups <= 0) {
+        mountedPracticeSetups = 0;
+        delete document.documentElement.dataset.hasPracticeBar;
+      }
+    };
+  }, []);
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -183,7 +198,13 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     if (pool === "all" || status) return;
     let alive = true;
     listAnswerStatus().then(
-      (r) => alive && setStatus({ answered: new Set(r.answered), wrong: new Set(r.wrong) }),
+      (r) =>
+        alive &&
+        setStatus({
+          loggedIn: r.loggedIn,
+          answered: new Set(r.answered),
+          wrong: new Set(r.wrong),
+        }),
       () => alive && setStatusError(true),
     );
     return () => {
@@ -307,7 +328,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
           ]}
         />
         {count === "custom" && (
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-2 flex items-start gap-2">
             <TextField
               label="自訂題數"
               hideLabel
@@ -317,9 +338,10 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
               max={999}
               value={customCount || ""}
               onChange={(e) => setCustomCount(Math.max(0, Math.min(999, Math.floor(Number(e.target.value) || 0))))}
-              className="w-28"
+              error={customCount < 1 ? "請輸入 1 以上的題數" : undefined}
+              className="min-w-0 max-w-44 flex-1"
             />
-            <span className="text-ui text-ink">題</span>
+            <span className="flex min-h-(--tap) items-center text-ui text-ink">題</span>
           </div>
         )}
       </div>
@@ -464,6 +486,19 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
               <Disclosure title="做題狀態" meta={poolSummary} defaultOpen={pool !== "all"}>
                 <Segmented label="做題狀態" value={pool} onChange={setPool} options={POOL_OPTIONS} />
                 <p className="mt-1.5 text-meta text-ink-muted">依你的作答紀錄篩選，篩完才套用題數</p>
+                {pool !== "all" && status && !status.loggedIn && (
+                  <Notice
+                    tone="blue"
+                    className="mt-2"
+                    action={
+                      <LinkButton href="/?next=/quiz" variant="plain">
+                        前往登入
+                      </LinkButton>
+                    }
+                  >
+                    登入後才能依作答紀錄篩選「沒做過」或「曾答錯」題目
+                  </Notice>
+                )}
                 {statusError && <p className="mt-1.5 text-meta text-incorrect-ink">讀不到作答紀錄，請重新整理頁面再試一次</p>}
               </Disclosure>
             </Card>

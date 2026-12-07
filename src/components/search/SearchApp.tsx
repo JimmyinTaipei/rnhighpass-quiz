@@ -321,7 +321,7 @@ function FilterSelect({ label, value, onChange, children, className }: { label: 
   return (
     <label className={cn("flex flex-col gap-1 text-meta text-ink", className)}>
       {label}
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-ui text-ink-strong">{children}</select>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-base text-ink-strong">{children}</select>
     </label>
   );
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ExternalLink, Maximize2, Minus, Plus, Shrink, X } from "lucide-react";
+import { lockScroll, portalRoot } from "@/components/ui/overlays";
 import { useIsClient } from "@/lib/use-is-client";
 
 const ZOOMS = [1, 1.5, 2, 3, 4];
@@ -31,6 +32,7 @@ export function ZoomableFigureImage({
   const [zoomIndex, setZoomIndex] = useState(0);
   const [fitWidth, setFitWidth] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -44,7 +46,6 @@ export function ZoomableFigureImage({
   const close = useCallback(() => {
     setOpen(false);
     setZoomIndex(0);
-    triggerRef.current?.focus();
   }, []);
 
   const changeZoom = useCallback((next: number) => {
@@ -75,9 +76,13 @@ export function ZoomableFigureImage({
     setFitWidth(Math.min(w, (h * img.naturalWidth) / img.naturalHeight));
   }, [hasOverlay]);
 
-  // 圖已在快取時 onLoad 可能早於掛上,開啟後補量一次
+  // 圖已在快取時 onLoad 可能早於掛上,開啟並 showModal 後補量一次
   useEffect(() => {
-    if (open && imgRef.current?.complete) measure();
+    if (!open) return;
+    const raf = requestAnimationFrame(() => {
+      if (imgRef.current?.complete) measure();
+    });
+    return () => cancelAnimationFrame(raf);
   }, [open, measure]);
 
   useEffect(() => {
@@ -99,28 +104,39 @@ export function ZoomableFigureImage({
     el.scrollTop = ratio.y * el.scrollHeight - el.clientHeight / 2;
   }, [zoomIndex]);
 
-  // Esc 關閉、+/- 縮放、開啟時鎖住背景捲動
+  // 原生 <dialog>.showModal()：焦點鎖定、Esc 關閉、計數鎖捲動與焦點還原（F-2）
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const trigger = triggerRef.current;
+    const prevActive = document.activeElement;
+    if (!dialog.open) dialog.showModal();
+    const unlock = lockScroll();
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (dialog.open) dialog.close();
+      unlock();
+      const target = trigger?.isConnected
+        ? trigger
+        : prevActive instanceof HTMLElement && prevActive.isConnected
+          ? prevActive
+          : null;
+      target?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
+  // +/-/0 縮放快捷鍵（Esc 由原生 <dialog> 的 onCancel 處理）
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "+" || e.key === "=") changeZoom(zoomIndex + 1);
+      if (e.key === "+" || e.key === "=") changeZoom(zoomIndex + 1);
       else if (e.key === "-") changeZoom(zoomIndex - 1);
       else if (e.key === "0") changeZoom(0);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, zoomIndex, close, changeZoom]);
-
-  useEffect(() => {
-    if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open]);
+  }, [open, zoomIndex, changeZoom]);
 
   const toolButton =
     "flex h-9 min-w-9 items-center justify-center rounded-btn px-2 text-lightbox-ink/90 transition-colors hover:bg-lightbox-ink/15 disabled:opacity-40 disabled:hover:bg-transparent";
@@ -155,12 +171,19 @@ export function ZoomableFigureImage({
       {isClient &&
         open &&
         createPortal(
-          <div
-            className="fixed inset-0 z-50 flex flex-col bg-lightbox pt-(--chrome-top) pb-[env(safe-area-inset-bottom)]"
-            role="dialog"
-            aria-modal="true"
+          <dialog
+            ref={dialogRef}
             aria-label={alt}
+            className="kb-lightbox-dialog"
+            onCancel={(e) => {
+              e.preventDefault();
+              close();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") e.stopPropagation();
+            }}
           >
+            <div className="flex h-full flex-col pt-(--chrome-top) pb-[env(safe-area-inset-bottom)]">
                 <div className="flex shrink-0 items-center gap-1 px-2 py-2 sm:px-4">
                   <p className="mr-auto line-clamp-1 min-w-0 px-1 text-sm text-lightbox-ink/90">{alt}</p>
                   {/* 手機寬度放不下:額外按鈕改到下一列 */}
@@ -256,8 +279,9 @@ export function ZoomableFigureImage({
                     />
                   )}
                 </div>
-              </div>,
-          document.body,
+            </div>
+          </dialog>,
+          portalRoot(),
         )}
     </>
   );

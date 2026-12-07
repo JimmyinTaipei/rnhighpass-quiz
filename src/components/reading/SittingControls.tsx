@@ -4,9 +4,9 @@ import { sittingLabel } from "@/lib/sitting-filter";
 
 // 梯次區間選單，題目瀏覽(SittingFilterBar)與刷題頁(PracticeSetup)共用。
 
-// 觸控裝置字小於 16px 會放大頁面，所以下拉選單用 max(16px, 1rem)(同輸入框)
+// 觸控裝置字小於 16px 會放大頁面，維持 text-base (16px)（G-1）
 const selectClass =
-  "min-w-0 rounded-btn border border-card-border bg-card py-1.5 pr-1 pl-2 text-[max(16px,1rem)] text-strong focus:outline-none focus:ring-2 focus:ring-accent/40 md:text-sm";
+  "min-w-0 rounded-btn border border-card-border bg-card py-1.5 pr-1 pl-2 text-base text-strong focus:outline-none focus:ring-2 focus:ring-accent/40";
 
 /** 「114-2 到 115-2」(補考寫「106-2 補」)。起點選得比終點晚時，另一端自動跟上 */
 export function SittingRangeSelect({

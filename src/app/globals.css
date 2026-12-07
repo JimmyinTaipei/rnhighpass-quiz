@@ -11,6 +11,11 @@
   --scroll-top-mobile-offset: 3.75rem;
 }
 
+/* 刷題頁手機底部有黏性「開始（N 題）」列時，讓回到頂端鈕上移避開（G-2） */
+:root[data-has-practice-bar] {
+  --scroll-top-mobile-offset: 5rem;
+}
+
 /* ===== 各科色票 =====
    使用者在分章題本用的五科顏色。原色票是粉彩色，當文字對比不足
    (#EE8B9C 2.38:1、#EB986A 2.27:1、#72B68B 2.39:1、#B481BB 3.09:1，
@@ -770,14 +775,30 @@ nav[aria-label="麵包屑"] a {
 }
 /* 放在 base 層：元件上的 p-5、max-w-sm 這些 utility 才蓋得過(不在 layer 裡的規則永遠比 utility 優先) */
 @layer base {
-  .ui-dialog, .ui-sheet {
+  .ui-dialog, .ui-sheet, .ui-table-modal, .kb-lightbox-dialog {
     border: 0; padding: 0; margin: 0; max-width: none; max-height: none;
     overflow: hidden;
   }
 }
-.ui-dialog::backdrop, .ui-sheet::backdrop {
+.ui-dialog::backdrop, .ui-sheet::backdrop, .ui-table-modal::backdrop {
   background: var(--scrim);
   animation: ui-fade-in var(--dur) var(--ease-out);
+}
+.ui-table-modal {
+  inset: var(--chrome-top) 0 0 0;
+  margin: auto;
+  max-height: calc(100dvh - var(--chrome-top) - 2rem);
+}
+.kb-lightbox-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background: var(--color-lightbox);
+  color: var(--color-lightbox-ink);
+}
+.kb-lightbox-dialog::backdrop {
+  background: var(--color-lightbox);
 }
 .ui-dialog[data-closing]::backdrop, .ui-sheet[data-closing]::backdrop {
   animation: ui-fade-out var(--dur) var(--ease-out) forwards;

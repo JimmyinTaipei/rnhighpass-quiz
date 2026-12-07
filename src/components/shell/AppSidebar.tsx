@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
 import { Inbox, LineChart, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
+import { lockScroll } from "@/components/ui/overlays";
 import { IconButton } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import {
@@ -62,6 +63,9 @@ export function AppSidebar({ account }: AppSidebarProps) {
   const kind = reading ? "reading" : "normal";
   const [prefs, setPrefs] = useState<Record<string, boolean | null>>({ reading: null, normal: null });
   const [overlay, setOverlay] = useState(false);
+  const overlayCloseRef = useRef<HTMLButtonElement>(null);
+  const overlayTriggerRef = useRef<HTMLElement | null>(null);
+  const restoreFocusRef = useRef(false);
 
   // sessionStorage 在 SSR 讀不到，hydration 後再套用使用者的選擇
   useEffect(() => {
@@ -78,9 +82,42 @@ export function AppSidebar({ account }: AppSidebarProps) {
     setOverlay(false);
   }
 
+  // iPad 浮層模式：Esc 關閉、鎖背景捲動、焦點移入並在關閉後還原（F-2）
+  useEffect(() => {
+    if (!overlay) return;
+    const openedPath = window.location.pathname;
+    const unlock = lockScroll();
+    overlayCloseRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        restoreFocusRef.current = true;
+        setOverlay(false);
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      unlock();
+      if (restoreFocusRef.current && window.location.pathname === openedPath) {
+        restoreFocusRef.current = false;
+        const trigger = overlayTriggerRef.current;
+        if (trigger && trigger.isConnected) {
+          trigger.focus({ preventScroll: true });
+        }
+      }
+    };
+  }, [overlay]);
+
   const pinned = prefs[kind] ?? !reading;
   const section = sectionOf(pathname);
   const activeHref = activeItemHref(pathname);
+
+  const closeOverlay = () => {
+    restoreFocusRef.current = true;
+    setOverlay(false);
+  };
 
   const toggle = () => {
     // lg 以上切換「釘住」；更窄時只開關浮層
@@ -88,9 +125,19 @@ export function AppSidebar({ account }: AppSidebarProps) {
       const next = !pinned;
       writePref(kind, next);
       setPrefs((p) => ({ ...p, [kind]: next }));
+      restoreFocusRef.current = false;
       setOverlay(false);
     } else {
-      setOverlay((o) => !o);
+      setOverlay((o) => {
+        if (!o) {
+          overlayTriggerRef.current =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          restoreFocusRef.current = true;
+        } else {
+          restoreFocusRef.current = true;
+        }
+        return !o;
+      });
     }
   };
 
@@ -113,12 +160,17 @@ export function AppSidebar({ account }: AppSidebarProps) {
       </aside>
 
       {overlay && (
-        <div className="fixed inset-0 z-40 hidden md:block">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="主選單"
+          className="fixed inset-0 z-40 hidden md:block"
+        >
           <button
             type="button"
             aria-label="關閉側邊欄"
             className="absolute inset-0 bg-(--scrim)"
-            onClick={() => setOverlay(false)}
+            onClick={closeOverlay}
           />
           <div className="absolute inset-y-0 left-0 w-64 border-r border-line bg-sidebar shadow-pop">
             <SidebarBody
@@ -128,7 +180,8 @@ export function AppSidebar({ account }: AppSidebarProps) {
               pathname={pathname}
               devMode={devMode}
               account={account}
-              onToggle={() => setOverlay(false)}
+              onToggle={closeOverlay}
+              toggleRef={overlayCloseRef}
             />
           </div>
         </div>
@@ -155,6 +208,7 @@ function SidebarBody({
   devMode,
   account,
   onToggle,
+  toggleRef,
 }: {
   expanded: Expanded;
   section: string;
@@ -163,6 +217,7 @@ function SidebarBody({
   devMode: boolean;
   account: React.ReactNode;
   onToggle: () => void;
+  toggleRef?: RefObject<HTMLButtonElement | null>;
 }) {
   // 釘住(lg)時：lg 以上是展開的，按了會收合；更窄時看到的是圖示列，按了會展開浮層
   const toggleLabel = expanded === "always" ? "收合側邊欄" : expanded === "never" ? "展開側邊欄" : "切換側邊欄";
@@ -172,7 +227,7 @@ function SidebarBody({
     <nav aria-label="主選單" className="flex h-full flex-col gap-1 px-2.5 pt-[calc(0.75rem+var(--chrome-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       {/* 2026-12-04：切換鈕放在最左邊(Logo 前面)，收合與展開時都在同一個位置，滑鼠不用移動就能再按一次 */}
       <div className={`mb-2 flex shrink-0 items-center gap-1 px-1 ${row}`}>
-        <IconButton label={toggleLabel} onClick={onToggle} className="text-ink-muted hover:text-blue-deep">
+        <IconButton ref={toggleRef} label={toggleLabel} onClick={onToggle} className="text-ink-muted hover:text-blue-deep">
           {expanded === "lg" ? (
             <>
               <PanelLeftOpen size={20} className="lg:hidden" />

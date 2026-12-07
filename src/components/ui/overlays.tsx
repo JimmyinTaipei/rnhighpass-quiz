@@ -12,13 +12,13 @@ import { cn } from "@/lib/utils";
 import { Button, FOCUS, IconButton } from "./primitives";
 
 /** 浮層要掛在主站外框底下，才拿得到 [data-ui="apple"] 的 token 值(掛 body 會變回全域預設值) */
-function portalRoot() {
+export function portalRoot() {
   return document.querySelector<HTMLElement>('[data-ui="apple"]') ?? document.body;
 }
 
 // 鎖背景捲動用計數：兩個浮層同時關掉時，後還原的不會把「鎖住」寫回去(後醫 2026-11-11 的教訓)
 let scrollLocks = 0;
-function lockScroll() {
+export function lockScroll() {
   scrollLocks++;
   document.documentElement.style.overflow = "hidden";
   let done = false;

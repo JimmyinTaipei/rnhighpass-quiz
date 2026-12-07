@@ -217,7 +217,7 @@ function NationalPlanFormInner({
 
       {tableUnavailable && (
         <Notice tone="warning">
-          目前資料庫尚未套用國考目標資料表（0018），你可以先試選日期與範圍看即時題數，儲存功能待資料庫更新後開放
+          目前資料庫尚未套用國考目標資料表，你可以先試選日期與範圍看即時題數，儲存功能待資料庫更新後開放
         </Notice>
       )}
 

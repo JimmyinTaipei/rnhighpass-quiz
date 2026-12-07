@@ -473,6 +473,13 @@ function ChapterQuizRunnerInner({
       if (dialog || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      // 焦點在互動元素上時，Enter 與 Space 一律交給元素本身執行，不可跳題或誤交卷（F-1）
+      if (
+        (e.key === "Enter" || e.key === " ") &&
+        t?.closest("button, a, summary, [role='button'], [role='radio'], [role='checkbox'], [role='tab']")
+      ) {
+        return;
+      }
       const k = e.key.toLowerCase();
       const pos = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
       if (k.length === 1 && pos >= 0) {
@@ -678,7 +685,7 @@ function ChapterQuizRunnerInner({
       {showTip && (
         <Card padding="sm" className="mb-3 flex items-center justify-between gap-2">
           <p className="min-w-0 text-meta text-ink-muted">
-            <span className="md:hidden">點「第 N 題」可跳題</span>
+            <span className="md:hidden">點下方「1 / N」可跳題</span>
             <span className="hidden md:inline">
               1–4／A–D 作答・← → 換題・Backspace 取消・Enter 下一題・點「第 N 題」可跳題
             </span>
@@ -764,7 +771,7 @@ function ChapterQuizRunnerInner({
               aria-label={`跳到第幾題，目前第 ${index + 1} 題，共 ${questions.length} 題`}
               value={index}
               onChange={(e) => goTo(Number(e.target.value))}
-              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+              className="absolute inset-0 cursor-pointer appearance-none text-base opacity-0"
             >
               {questions.map((q, i) => (
                 <option key={q.id} value={i}>

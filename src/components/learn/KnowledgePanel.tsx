@@ -75,7 +75,10 @@ function KnowledgePanelSheet({ title, fullHref, children }: KnowledgePanelProps)
   useEffect(() => {
     panelRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") router.back();
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        e.preventDefault();
+        router.back();
+      }
     };
     window.addEventListener("keydown", onKey);
     // 手機 sheet 開著時鎖住底下頁面的捲動；md 以上的側邊面板不鎖(要能對照)
@@ -104,6 +107,7 @@ function KnowledgePanelSheet({ title, fullHref, children }: KnowledgePanelProps)
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
+        aria-modal={!wide || undefined}
         aria-label={title}
         className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] max-h-[calc(100dvh-var(--chrome-top))] flex-col overflow-hidden rounded-t-card bg-card shadow-pop outline-none md:inset-y-0 md:right-0 md:left-auto md:h-auto md:max-h-none md:pt-(--chrome-top) md:w-[min(560px,48vw)] md:rounded-none md:border-l md:border-card-border"
         initial={hidden}
