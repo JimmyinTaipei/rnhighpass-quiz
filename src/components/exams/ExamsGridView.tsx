@@ -11,6 +11,7 @@ import { usePreferences } from "@/lib/preferences";
 import { isFiltering, matchesSittingKey, type SittingFilter } from "@/lib/sitting-filter";
 import { EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/subject-groups";
 import { useIsClient } from "@/lib/use-is-client";
+import { useShowOverallProgress } from "@/lib/use-overall-progress";
 
 interface ExamsGridViewProps {
   /** 全題庫梯次（新到舊，使用 sittingKey 如 '115-3'、'106-2m'） */
@@ -47,6 +48,7 @@ export function ExamsGridView({
 }: ExamsGridViewProps) {
   const isClient = useIsClient();
   const prefs = usePreferences();
+  const showOverallProgress = useShowOverallProgress();
 
   // 若瀏覽器端有存 prefs:v1（跨分頁或由設定頁切換），即時套用；否則沿用 server 讀到的 cookie 範圍
   const effectiveScope: SittingFilter | null =
@@ -134,7 +136,7 @@ export function ExamsGridView({
               groups={EXAM_GROUP_ORDER}
               cells={cells}
               inScopeSittings={inScopeSittings}
-              showProgress={showProgress}
+              showProgress={showProgress && showOverallProgress}
               getBrowseHref={getBrowseHref}
             />
           </Card>

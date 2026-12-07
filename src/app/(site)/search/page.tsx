@@ -3,7 +3,12 @@ import { taxonomy } from "@/lib/knowledge";
 import { CATEGORY_LABELS } from "@/lib/knowledge/types";
 import { searchMeta } from "@/lib/local-search/meta";
 import { parseSittingFilter } from "@/lib/sitting-filter";
-import { SEARCH_SCOPES, type SearchState } from "@/lib/search";
+import {
+  parseKnowledgeFields,
+  parseQuestionFields,
+  SEARCH_SCOPES,
+  type SearchState,
+} from "@/lib/search";
 
 export const metadata = {
   title: "搜尋",
@@ -20,7 +25,17 @@ export default async function SearchPage(props: PageProps<"/search">) {
   const sitting = parseSittingFilter(sp);
   let scope = SEARCH_SCOPES.find((s) => s.key === value("scope"))?.key ?? "all";
   if (subject && scope === "knowledge") scope = "all";
-  const initial: SearchState = { q: value("q").trim(), scope, subject, chapter, type, from: sitting.from ?? "", to: sitting.to ?? "" };
+  const initial: SearchState = {
+    q: value("q").trim(),
+    scope,
+    subject,
+    chapter,
+    type,
+    from: sitting.from ?? "",
+    to: sitting.to ?? "",
+    qf: parseQuestionFields(value("qf")),
+    kf: parseKnowledgeFields(value("kf")),
+  };
   const domains = Object.fromEntries(taxonomy.domains.map((d) => [d.id, d.name]));
   return <SearchApp initial={initial} domains={domains} categories={CATEGORY_LABELS} />;
 }

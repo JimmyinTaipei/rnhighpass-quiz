@@ -134,7 +134,7 @@ function loadProgress(cacheKey: string, demo: boolean): Promise<AnswerProgress |
  * 登出（LOCAL_ACTIVITY_CLEARED_EVENT）或作答送出（markAnswersDirty / ANSWER_OUTBOX_FLUSHED_EVENT）自動清快取重抓。
  * 開發模式保留 ?demo-progress 行為。
  */
-export function useAnswerProgress(): AnswerProgress | null {
+export function useAnswerProgress(enabled = true): AnswerProgress | null {
   const viewer = useViewer();
   const [version, setVersion] = useState(progressVersion);
   const [state, setState] = useState<{
@@ -143,7 +143,7 @@ export function useAnswerProgress(): AnswerProgress | null {
   }>({ key: null, data: null });
 
   const viewerKey =
-    !viewer.loading && viewer.loggedIn && viewer.userId ? viewer.userId : null;
+    enabled && !viewer.loading && viewer.loggedIn && viewer.userId ? viewer.userId : null;
 
   useEffect(() => {
     ensureProgressListeners();
@@ -155,6 +155,7 @@ export function useAnswerProgress(): AnswerProgress | null {
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     const demo =
       process.env.NODE_ENV === "development" &&
       new URLSearchParams(window.location.search).has("demo-progress");
@@ -175,8 +176,9 @@ export function useAnswerProgress(): AnswerProgress | null {
     return () => {
       alive = false;
     };
-  }, [viewerKey, version]);
+  }, [enabled, viewerKey, version]);
 
+  if (!enabled) return null;
   if (state.key === DEMO_CACHE_KEY) return state.data;
   if (!viewerKey || state.key !== viewerKey) return null;
   return state.data;

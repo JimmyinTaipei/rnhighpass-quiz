@@ -76,3 +76,100 @@ test("網址：選了科目才帶章節，知識庫類型只在全部科目", ()
   assert.equal(s.searchReturnHref("https://evil.example/search"), "/search");
   assert.equal(s.withSearchReturn("/tables/abc", "/search?q=a"), "/tables/abc?returnTo=%2Fsearch%3Fq%3Da");
 });
+
+test("考古題欄位過濾：題幹／選項／詳解獨立與組合比對", () => {
+  const doc = m.questionDoc(
+    row(
+      "114-1_MS_010",
+      "114-1-內外-10",
+      8,
+      "糖尿病病人出現酮酸中毒",
+      ["口服降血糖藥", "胰島素注射", "類固醇", "利尿劑"],
+      "詳解重點：靜脈輸液與電解質校正",
+    ),
+  );
+
+  // 僅搜題幹
+  assert.equal(m.matchQuestion(doc, m.queryTerms("酮酸中毒"), null, null, ["stem"])?.where, "題幹");
+  assert.equal(m.matchQuestion(doc, m.queryTerms("胰島素"), null, null, ["stem"]), null);
+  assert.equal(m.matchQuestion(doc, m.queryTerms("電解質"), null, null, ["stem"]), null);
+
+  // 僅搜選項
+  assert.equal(m.matchQuestion(doc, m.queryTerms("酮酸中毒"), null, null, ["options"]), null);
+  const optHit = m.matchQuestion(doc, m.queryTerms("胰島素"), null, null, ["options"]);
+  assert.equal(optHit?.where, "選項");
+  assert.equal(optHit?.option, "B");
+  assert.equal(m.matchQuestion(doc, m.queryTerms("電解質"), null, null, ["options"]), null);
+
+  // 僅搜詳解
+  assert.equal(m.matchQuestion(doc, m.queryTerms("酮酸中毒"), null, null, ["explain"]), null);
+  assert.equal(m.matchQuestion(doc, m.queryTerms("胰島素"), null, null, ["explain"]), null);
+  assert.equal(m.matchQuestion(doc, m.queryTerms("電解質"), null, null, ["explain"])?.where, "詳解");
+
+  // 跨欄位組合（題幹＋選項）
+  assert.equal(m.matchQuestion(doc, m.queryTerms("酮酸中毒 胰島素"), null, null, ["stem", "options"])?.where, "選項");
+  assert.equal(m.matchQuestion(doc, m.queryTerms("酮酸中毒 胰島素"), null, null, ["stem"]), null);
+
+  // 空欄位不命中文字，但題號精準查詢仍有效
+  assert.equal(m.matchQuestion(doc, m.queryTerms("酮酸中毒"), null, null, []), null);
+  assert.equal(m.matchQuestion(doc, [], "114-1_MS_010", null, [])?.where, "題號");
+});
+
+test("知識庫欄位過濾：篇名／別名／內文獨立比對", () => {
+  const article = m.knowledgeDoc({
+    k: "diabetes",
+    t: "糖尿病",
+    s: "DM / Diabetes Mellitus",
+    c: "disease",
+    d: "endo",
+    b: "胰島素分泌不足造成高血糖",
+  });
+  const section = m.knowledgeDoc({
+    k: "diabetes#tx",
+    t: "藥物治療",
+    s: "糖尿病 › 治療",
+    c: "disease",
+    d: "endo",
+    b: "第一型需注射胰島素",
+  });
+
+  // 僅搜篇名（文章篇名與段落標題）
+  assert.equal(m.matchKnowledge(article, m.queryTerms("糖尿病"), ["title"])?.where, "篇名");
+  assert.equal(m.matchKnowledge(article, m.queryTerms("dm"), ["title"]), null);
+  assert.equal(m.matchKnowledge(article, m.queryTerms("高血糖"), ["title"]), null);
+  assert.equal(m.matchKnowledge(section, m.queryTerms("藥物治療"), ["title"])?.where, "標題");
+  assert.equal(m.matchKnowledge(section, m.queryTerms("胰島素"), ["title"]), null);
+
+  // 僅搜別名
+  assert.equal(m.matchKnowledge(article, m.queryTerms("dm"), ["alias"])?.where, "別名");
+  assert.equal(m.matchKnowledge(article, m.queryTerms("糖尿病"), ["alias"]), null);
+  assert.equal(m.matchKnowledge(article, m.queryTerms("高血糖"), ["alias"]), null);
+  assert.equal(m.matchKnowledge(section, m.queryTerms("藥物治療"), ["alias"]), null);
+
+  // 僅搜內文
+  assert.equal(m.matchKnowledge(article, m.queryTerms("高血糖"), ["body"])?.where, "內文");
+  assert.equal(m.matchKnowledge(article, m.queryTerms("糖尿病"), ["body"]), null);
+  assert.equal(m.matchKnowledge(article, m.queryTerms("dm"), ["body"]), null);
+  assert.equal(m.matchKnowledge(section, m.queryTerms("胰島素"), ["body"])?.where, "內文");
+  assert.equal(m.matchKnowledge(section, m.queryTerms("藥物治療"), ["body"]), null);
+});
+
+test("網址：細選欄位全選省略、子集正規化序列化與解析", () => {
+  assert.equal(
+    s.searchHref({ q: "胰島素", scope: "all", qf: ["stem", "options", "explain"], kf: ["title", "alias", "body"] }),
+    "/search?q=%E8%83%B0%E5%B3%B6%E7%B4%A0",
+  );
+  assert.equal(
+    s.searchHref({ q: "胰島素", scope: "all", qf: ["explain", "stem"], kf: ["body"] }),
+    "/search?q=%E8%83%B0%E5%B3%B6%E7%B4%A0&qf=stem%2Cexplain&kf=body",
+  );
+  // 選了科目不帶 kf
+  assert.equal(
+    s.searchHref({ q: "胰島素", scope: "all", subject: "07_內外", qf: ["options"], kf: ["alias"] }),
+    "/search?q=%E8%83%B0%E5%B3%B6%E7%B4%A0&subject=07_%E5%85%A7%E5%A4%96&qf=options",
+  );
+  assert.equal(JSON.stringify(s.parseQuestionFields("explain,stem,bad")), JSON.stringify(["stem", "explain"]));
+  assert.equal(JSON.stringify(s.parseQuestionFields("invalid")), JSON.stringify(["stem", "options", "explain"]));
+  assert.equal(JSON.stringify(s.parseKnowledgeFields("body,alias")), JSON.stringify(["alias", "body"]));
+  assert.equal(JSON.stringify(s.parseKnowledgeFields("")), JSON.stringify(["title", "alias", "body"]));
+});

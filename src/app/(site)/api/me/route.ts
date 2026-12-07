@@ -23,6 +23,7 @@ export async function GET() {
       activePlan: null,
       activeSchoolPlans: [],
       hasExpiredSchoolPlans: false,
+      hasAnyPlan: false,
     };
     return NextResponse.json(body, { headers: noStore });
   }
@@ -54,6 +55,12 @@ export async function GET() {
       chapterIds: p.scope.chapterIds,
     })),
     hasExpiredSchoolPlans: plansResult.expiredActiveSchoolIds.length > 0,
+    hasAnyPlan: Boolean(
+      plansResult.national ||
+        plansResult.archivedNational.length > 0 ||
+        plansResult.activeSchool.length > 0 ||
+        plansResult.archivedSchool.length > 0,
+    ),
   };
   return NextResponse.json(body, { headers: noStore });
 }

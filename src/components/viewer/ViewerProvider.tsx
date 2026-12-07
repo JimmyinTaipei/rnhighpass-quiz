@@ -25,6 +25,8 @@ export type Viewer = {
   activePlan: ViewerActivePlan | null;
   activeSchoolPlans: ViewerSchoolPlan[];
   hasExpiredSchoolPlans: boolean;
+  /** 是否曾建立過任何國考或期中期末目標（含進行中與已結束／已封存），供整體作答進度預設規則使用 */
+  hasAnyPlan: boolean;
 };
 
 type ViewerState = Viewer & {
@@ -43,6 +45,7 @@ const anonymous: Viewer = {
   activePlan: null,
   activeSchoolPlans: [],
   hasExpiredSchoolPlans: false,
+  hasAnyPlan: false,
 };
 
 const ViewerContext = createContext<ViewerState>({ ...anonymous, loading: true, refresh: async () => {} });

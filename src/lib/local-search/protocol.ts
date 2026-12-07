@@ -1,5 +1,11 @@
 // 搜尋畫面與 search.worker.ts 之間的訊息格式
-import type { KnowledgeWhere, QuestionRow, QuestionWhere } from "./match";
+import type {
+  KnowledgeSearchField,
+  KnowledgeWhere,
+  QuestionRow,
+  QuestionSearchField,
+  QuestionWhere,
+} from "./match";
 
 export type PackName = string;
 export interface PackRef {
@@ -25,6 +31,10 @@ export interface SearchQuery {
   from: number | null;
   to: number | null;
   knowledgeType: string | null;
+  /** 考古題搜尋欄位（省略＝全部） */
+  questionFields?: QuestionSearchField[];
+  /** 知識庫搜尋欄位（省略＝全部） */
+  knowledgeFields?: KnowledgeSearchField[];
   limits: { knowledge: number; questions: number; tables: number };
 }
 

@@ -99,6 +99,10 @@ export type QuestionRow = [
 export type QuestionWhere = "題號" | "題幹" | "選項" | "詳解";
 export const QUESTION_RANK: Record<QuestionWhere, number> = { 題號: 0, 題幹: 1, 選項: 2, 詳解: 3 };
 
+/** 考古題可細選的搜尋欄位 */
+export type QuestionSearchField = "stem" | "options" | "explain";
+export const ALL_QUESTION_FIELDS: readonly QuestionSearchField[] = ["stem", "options", "explain"];
+
 export interface QuestionDoc {
   row: QuestionRow;
   head: string;
@@ -131,28 +135,54 @@ export interface QuestionMatch {
 }
 
 /**
- * 題號完全符合或含所有關鍵字 → 題號；否則看所有關鍵字最早在哪一層全部湊齊：
- * 題幹 → 題幹＋選項 → 加上詳解。片段取「這一層才出現」的關鍵字所在處。
+ * 題號完全符合或含所有關鍵字 → 題號；否則只在勾選的欄位（fields，預設全選）裡
+ * 依序比對：題幹 → 選項 → 詳解。片段取「這一層才出現」的關鍵字所在處。
  */
-export function matchQuestion(doc: QuestionDoc, terms: string[], refId?: string | null, refPrefix?: string | null): QuestionMatch | null {
+export function matchQuestion(
+  doc: QuestionDoc,
+  terms: string[],
+  refId?: string | null,
+  refPrefix?: string | null,
+  fields?: readonly QuestionSearchField[],
+): QuestionMatch | null {
   const id = doc.row[0];
   // 題號寫法(113-1-基醫-4、113-1-基醫)只找那一題或那一卷，不做文字比對(-4 不會帶出 -40)
   if (refId || refPrefix) {
     return (refId && id === refId) || (refPrefix && doc.row[1].startsWith(refPrefix)) ? { where: "題號", snippet: snippetAround(doc.raw.stem, []) } : null;
   }
+  const active = fields ?? ALL_QUESTION_FIELDS;
+  if (active.length === 0) return null;
+
   if (containsAll(doc.head, terms)) {
     return { where: "題號", snippet: snippetAround(doc.raw.stem, []) };
   }
-  if (containsAll(doc.stem, terms)) return { where: "題幹", snippet: snippetAround(doc.raw.stem, terms) };
-  const withOptions = `${doc.head}\n${doc.stem}\n${doc.options}`;
-  if (containsAll(withOptions, terms)) {
-    const missing = terms.filter((t) => !doc.stem.includes(t) && !doc.head.includes(t));
-    const index = doc.raw.options.findIndex((o) => missing.some((t) => norm(o).includes(t)));
-    const option = index >= 0 ? "ABCD"[index] : undefined;
-    return { where: "選項", option, snippet: index >= 0 ? `（${option}）${snippetAround(doc.raw.options[index], terms)}` : snippetAround(doc.raw.stem, terms) };
+
+  const useStem = active.includes("stem");
+  const useOptions = active.includes("options");
+  const useExplain = active.includes("explain");
+
+  const parts: string[] = [];
+  if (useStem) {
+    if (containsAll(doc.stem, terms)) return { where: "題幹", snippet: snippetAround(doc.raw.stem, terms) };
+    parts.push(doc.head, doc.stem);
   }
-  if (containsAll(`${withOptions}\n${doc.explain}`, terms)) {
-    return { where: "詳解", snippet: snippetAround(doc.raw.explain, terms.filter((t) => doc.explain.includes(t))) };
+  if (useOptions) {
+    parts.push(doc.options);
+    const pool = parts.join("\n");
+    if (containsAll(pool, terms)) {
+      const missing = useStem
+        ? terms.filter((t) => !doc.stem.includes(t) && !doc.head.includes(t))
+        : terms;
+      const index = doc.raw.options.findIndex((o) => missing.some((t) => norm(o).includes(t)));
+      const option = index >= 0 ? "ABCD"[index] : undefined;
+      return { where: "選項", option, snippet: index >= 0 ? `（${option}）${snippetAround(doc.raw.options[index], terms)}` : snippetAround(doc.raw.stem, terms) };
+    }
+  }
+  if (useExplain) {
+    parts.push(doc.explain);
+    if (containsAll(parts.join("\n"), terms)) {
+      return { where: "詳解", snippet: snippetAround(doc.raw.explain, terms.filter((t) => doc.explain.includes(t))) };
+    }
   }
   return null;
 }
@@ -203,21 +233,47 @@ export function knowledgeDoc(entry: KnowledgeEntry): KnowledgeDoc {
 
 export type KnowledgeWhere = "篇名" | "標題" | "別名" | "內文";
 
+/** 知識庫可細選的搜尋欄位 */
+export type KnowledgeSearchField = "title" | "alias" | "body";
+export const ALL_KNOWLEDGE_FIELDS: readonly KnowledgeSearchField[] = ["title", "alias", "body"];
+
 /**
  * 排序：篇名完全符合 → 篇名含所有關鍵字 → 別名 → 段落標題 → 內文。
  * 段落的麵包屑(上層標題)只是位置，不算命中。
+ * fields 省略時預設全部欄位；指定時僅在勾選的欄位內比對。
  */
-export function matchKnowledge(doc: KnowledgeDoc, terms: string[]): { rank: number; where: KnowledgeWhere; snippet: string | null } | null {
+export function matchKnowledge(
+  doc: KnowledgeDoc,
+  terms: string[],
+  fields?: readonly KnowledgeSearchField[],
+): { rank: number; where: KnowledgeWhere; snippet: string | null } | null {
+  const active = fields ?? ALL_KNOWLEDGE_FIELDS;
+  if (active.length === 0) return null;
+
+  const useTitle = active.includes("title");
+  const useAlias = active.includes("alias");
+  const useBody = active.includes("body");
   const phrase = terms.join(" ");
+
   if (doc.isArticle) {
-    if (doc.title === phrase) return { rank: 0, where: "篇名", snippet: null };
-    if (containsAll(doc.title, terms)) return { rank: 1, where: "篇名", snippet: null };
-    if (containsAll(`${doc.title} ${doc.sub}`, terms)) return { rank: 2, where: "別名", snippet: snippetAround(doc.entry.s, terms) };
-  } else {
+    if (useTitle) {
+      if (doc.title === phrase) return { rank: 0, where: "篇名", snippet: null };
+      if (containsAll(doc.title, terms)) return { rank: 1, where: "篇名", snippet: null };
+    }
+    if (useAlias) {
+      const aliasPool = useTitle ? `${doc.title} ${doc.sub}` : doc.sub;
+      if (containsAll(aliasPool, terms)) return { rank: 2, where: "別名", snippet: snippetAround(doc.entry.s, terms) };
+    }
+  } else if (useTitle) {
     if (doc.title === phrase) return { rank: 3, where: "標題", snippet: null };
     if (containsAll(doc.title, terms)) return { rank: 4, where: "標題", snippet: doc.body ? snippetAround(doc.rawBody, terms) : null };
   }
-  if (containsAll(`${doc.title}\n${doc.body}`, terms)) return { rank: 5, where: "內文", snippet: snippetAround(doc.rawBody, terms.filter((t) => doc.body.includes(t))) };
+  if (useBody) {
+    const bodyPool = useTitle ? `${doc.title}\n${doc.body}` : doc.body;
+    if (containsAll(bodyPool, terms)) {
+      return { rank: 5, where: "內文", snippet: snippetAround(doc.rawBody, terms.filter((t) => doc.body.includes(t))) };
+    }
+  }
   return null;
 }
 
