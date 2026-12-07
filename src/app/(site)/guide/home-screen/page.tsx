@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "把網站加入主畫面",
   description:
     "教你把多保命護理測驗加入 iPhone、iPad 或 Android 主畫面，像 App 一樣開啟並保留登入與本機資料",
+  alternates: { canonical: "/guide/home-screen" },
 };
 
 interface StepItem {

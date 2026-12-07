@@ -1,11 +1,50 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isInvalidDynamicRoute } from '@/lib/route-validation'
 import { isProtectedPath, legacyMistakesRedirect, loginRedirectPath } from '@/lib/routes'
 import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
 import { mergedKnowledgeTableRedirect } from '@/lib/table-pairs'
 
 const PROXY_AUTH_TIMEOUT_MS = 3500
+const NOINDEX_HEADER_VALUE = 'noindex, nofollow'
+
+function normalizeHostname(raw: string | null | undefined): string {
+  if (!raw) return ''
+  const trimmed = raw.trim().toLowerCase()
+  if (trimmed.startsWith('[')) {
+    const end = trimmed.indexOf(']')
+    return end > 0 ? trimmed.slice(1, end) : trimmed
+  }
+  const colon = trimmed.indexOf(':')
+  return colon >= 0 ? trimmed.slice(0, colon) : trimmed
+}
+
+/**
+ * 判斷主機名稱是否必須強制帶 `X-Robots-Tag: noindex, nofollow`：
+ * - `*.workers.dev`（含預覽網址）避免與正式站重複收錄
+ * - `exam.rnhighpass.com` 模擬考獨立子網域維持不收錄，搜尋權重集中到 `quiz.rnhighpass.com`
+ */
+export function shouldNoindexHost(rawHost: string | null | undefined): boolean {
+  const host = normalizeHostname(rawHost)
+  if (!host) return false
+  return host === 'exam.rnhighpass.com' || host === 'workers.dev' || host.endsWith('.workers.dev')
+}
+
+function shouldApplyNoindex(request: NextRequest): boolean {
+  return (
+    isMockOnly() ||
+    shouldNoindexHost(request.nextUrl.hostname) ||
+    shouldNoindexHost(request.headers.get('host'))
+  )
+}
+
+function applyNoindexHeader(request: NextRequest, response: NextResponse): NextResponse {
+  if (shouldApplyNoindex(request)) {
+    response.headers.set('X-Robots-Tag', NOINDEX_HEADER_VALUE)
+  }
+  return response
+}
 
 function fetchWithTimeout(input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) {
   const controller = new AbortController()
@@ -31,11 +70,19 @@ function fetchWithTimeout(input: Parameters<typeof fetch>[0], init?: Parameters<
 // Next.js 16 把 middleware.ts 改名為 proxy.ts(export 函式名稱也改成 proxy)。
 // 這裡負責每個請求前刷新 Supabase session,維持登入狀態。
 export async function proxy(request: NextRequest) {
+  return applyNoindexHeader(request, await handleProxy(request))
+}
+
+async function handleProxy(request: NextRequest): Promise<NextResponse> {
+  const { pathname } = request.nextUrl
+
   // 模擬考站：只有 /mock-exam 存在，其餘路徑一律導回模擬考。
   // 這個模式沒有登入功能，也就不需要刷新 Supabase session。
   if (isMockOnly()) {
-    const { pathname } = request.nextUrl
     if (pathname === '/mock-exam' || pathname.startsWith('/mock-exam/')) {
+      if (await isInvalidDynamicRoute(pathname)) {
+        return NextResponse.rewrite(new URL('/__not-found', request.url))
+      }
       return NextResponse.next({ request })
     }
     return redirectFromProxy('/mock-exam', request)
@@ -44,7 +91,6 @@ export async function proxy(request: NextRequest) {
   // 正式環境直接對 /dev/* 回傳 HTTP 404，不渲染頁面也不刷新 Supabase session
   // （避免 (site)/loading.tsx 串流成 200 soft-404 並露出 <title>）；開發環境照舊，/admin/* 不動。
   if (process.env.NODE_ENV === 'production') {
-    const { pathname } = request.nextUrl
     if (pathname === '/dev' || pathname.startsWith('/dev/')) {
       return new NextResponse('Not Found', {
         status: 404,
@@ -53,10 +99,25 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // /k/<slug> 是公開知識面板入口，不需要刷新 Supabase session；
+  // 先檢查 slug 是否存在（無效改寫到 404，有效直接放行避免打 Supabase 或帶 Set-Cookie）
+  if (pathname === '/k' || pathname.startsWith('/k/')) {
+    if (await isInvalidDynamicRoute(pathname)) {
+      return NextResponse.rewrite(new URL('/__not-found', request.url))
+    }
+    return NextResponse.next({ request })
+  }
+
   // 已合併的知識頁表格網址 `/tables/knowledge/<kb-…>` 307 轉到比較表正式頁 `/tables/<tbl_…>`（公開頁，免先打一次 Supabase）
-  const canonicalTableTarget = mergedKnowledgeTableRedirect(request.nextUrl.pathname, request.nextUrl.search)
+  const canonicalTableTarget = mergedKnowledgeTableRedirect(pathname, request.nextUrl.search)
   if (canonicalTableTarget) {
     return redirectFromProxy(canonicalTableTarget, request)
+  }
+
+  // 動態內容路由預先驗證靜態索引（D-2）：避免 (site)/loading.tsx 與 mock-exam/loading.tsx
+  // 在 page 呼叫 notFound() 前先串流成 HTTP 200 soft-404，同時省下對無效網址的 Supabase 驗證請求。
+  if (await isInvalidDynamicRoute(pathname)) {
+    return NextResponse.rewrite(new URL('/__not-found', request.url))
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -133,7 +194,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // 舊版「我的題本」收藏分頁網址轉到「收藏本」(未登入也會先轉成新網址，登入後直接落到新頁)
-  const { pathname, search, searchParams } = request.nextUrl
+  const { search, searchParams } = request.nextUrl
   const legacyTarget = legacyMistakesRedirect(pathname, searchParams)
   if (legacyTarget) {
     const redirectResponse = redirectFromProxy(legacyTarget, request)
@@ -160,10 +221,11 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // 知識頁(/learn/<slug>)、知識面板(/k/<slug>)、比較表 API(/api/tables/…)與靜態檔／資料
+    // 知識頁(/learn/<slug>)、比較表 API(/api/tables/…)與靜態檔／資料
     // (manifest.webmanifest、robots.txt、sitemap.xml、quiz-index.json、knowledge-data、content-data、search-data)
     // 是公開內容，不需要刷新 session；跳過 proxy 以免每次請求跑 Supabase 驗證或帶上 Set-Cookie 導致 CDN 不快取；
+    // /k/<slug> 進 proxy 只做靜態 slug 驗證（無效回 404、有效立即放行不碰 Supabase）；
     // /learn/<slug>/quiz 與需要保護的路徑仍會經過
-    '/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|quiz-index\\.json$|learn/[^/]+/?$|k/|knowledge-data/|content-data/|search-data/|api/tables/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|quiz-index\\.json$|learn/[^/]+/?$|knowledge-data/|content-data/|search-data/|api/tables/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

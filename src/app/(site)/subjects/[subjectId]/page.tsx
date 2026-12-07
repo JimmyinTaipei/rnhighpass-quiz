@@ -12,11 +12,16 @@ import { safeDecodeURIComponent } from "@/lib/routes";
 export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">): Promise<Metadata> {
   const { subjectId } = await props.params;
   const decodedId = safeDecodeURIComponent(subjectId);
-  const subject = decodedId !== null ? await getSubject(decodedId) : null;
-  if (!subject) return { title: "科目" };
+  if (decodedId === null) notFound();
+  const [subject, chapters] = await Promise.all([
+    getSubject(decodedId),
+    getChapters(decodedId),
+  ]);
+  if (!subject || chapters.length === 0) notFound();
   return {
     title: subject.name,
     description: `${subject.name}各章節護理國考題目與考點整理`,
+    alternates: { canonical: `/subjects/${encodeURIComponent(subject.id)}` },
   };
 }
 

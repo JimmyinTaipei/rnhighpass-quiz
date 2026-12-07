@@ -7,6 +7,7 @@ import { DeleteMyData } from "@/components/ui/DeleteMyData";
 export const metadata = {
   title: "隱私與資料",
   description: "說明多保命護理測驗收集的資料、Cookie、存放位置、本機暫存與刪除方式",
+  alternates: { canonical: "/privacy" },
 };
 
 export default async function PrivacyPage() {

@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "更新紀錄",
   description: "多保命護理測驗的新功能與使用改善紀錄",
+  alternates: { canonical: "/changelog" },
 };
 
 export default function ChangelogPage() {

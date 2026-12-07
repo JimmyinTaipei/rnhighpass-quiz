@@ -8,6 +8,7 @@ import { buildPaperGridData } from "@/lib/plans";
 export const metadata: Metadata = {
   title: "歷年考題瀏覽",
   description: "依梯次與五考科瀏覽護理師國考歷年完整考卷與詳解",
+  alternates: { canonical: "/exams" },
 };
 
 /** 僅限本機開發預覽（正式環境永遠無效）：產生假已作答題號以驗證登入後的方格完成比例 */

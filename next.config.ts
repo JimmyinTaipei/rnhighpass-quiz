@@ -8,6 +8,11 @@ const bonjourName = process.platform === "darwin" && /^[a-z0-9](?:[a-z0-9-]*[a-z
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 確保搜尋引擎（含 Googlebot）與社群預覽爬蟲（LINE、Facebook、Discord、Twitter、Threads 等）
+  // 都在 <head> 內收到完整 metadata，且 generateMetadata 的 notFound() 能直接送出真實 HTTP 404，
+  // 不會因串流落到 <body> 或變成 200 soft-404（J-3、D-2）。
+  htmlLimitedBots:
+    /Googlebot|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Linespider|line-poker|\bLine(?:\/|\b)|facebookexternalhit|facebookcatalog|meta-externalagent|\bThreads\b|Twitterbot|Discordbot|Discord|TelegramBot|Slackbot|WhatsApp|LinkedInBot|Bingbot|BingPreview|applebot|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|SkypeUriPreview|Yeti|googleweblight/i,
   // Allow this machine's current private IPv4 addresses for same-Wi-Fi phone testing.
   // Exact local addresses and this Mac's local hostname only; never allow every
   // LAN origin or affect production. A hostname is needed for OAuth callbacks.

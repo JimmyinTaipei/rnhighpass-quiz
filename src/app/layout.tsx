@@ -16,6 +16,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = new URL("https://quiz.rnhighpass.com");
+const DEFAULT_TITLE = "多保命護理測驗網";
 const DEFAULT_DESCRIPTION = "護理國考分章筆記與線上測驗";
 
 export function generateMetadata(): Metadata {
@@ -23,19 +25,29 @@ export function generateMetadata(): Metadata {
     return {
       title: "多保命 護理國考題庫",
       description: DEFAULT_DESCRIPTION,
+      robots: { index: false, follow: false },
       appleWebApp: { capable: true, title: "多保命護理測驗", statusBarStyle: "default" },
     };
   }
   return {
+    metadataBase: SITE_URL,
     title: {
-      default: "多保命護理測驗網",
+      default: DEFAULT_TITLE,
       template: "%s｜多保命護理測驗",
     },
     description: DEFAULT_DESCRIPTION,
     openGraph: {
       siteName: "多保命護理測驗",
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
       locale: "zh_TW",
       type: "website",
+      url: "/",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
     },
     // 從 iOS 主畫面開啟時以全螢幕 app 的樣子呈現
     appleWebApp: { capable: true, title: "多保命護理測驗", statusBarStyle: "default" },

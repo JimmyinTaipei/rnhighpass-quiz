@@ -94,8 +94,10 @@
 **發布當天**
 
 1. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
-2. 部署 → 確認 `curl -I https://quiz.rnhighpass.com` 沒有 `x-robots-tag`
-3. Search Console 送出網址（rnhighpass.com 網域已驗證）
+2. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：
+   - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
+   - `curl -sI https://rnhighpass-quiz.jimmyni312.workers.dev` 與 `curl -sI https://exam.rnhighpass.com` **仍維持** `x-robots-tag: noindex, nofollow`（由 `src/proxy.ts` 動態加上），且 `https://exam.rnhighpass.com/robots.txt` 回傳 `Disallow: /`
+3. Search Console 送出網站地圖 `https://quiz.rnhighpass.com/sitemap.xml`（rnhighpass.com 網域已驗證）
 4. 多保命網站加連結、貼文公開
 
 **發布後第 1、3、7 天**：Supabase Database size 與 Egress、Cloudflare CPU 與錯誤

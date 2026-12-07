@@ -35,6 +35,24 @@ const redirects = load("src/lib/site-redirect.ts", { "./routes": routes, "next/s
 const tablePairs = load("src/lib/table-pairs.ts", {
   "../data/table-pairs.json": { default: JSON.parse(readFileSync(resolve(root, "src/data/table-pairs.json"), "utf8")) },
 });
+const mockLabels = load("src/lib/mock-exam/labels.ts");
+const articleSlugs = load("src/data/knowledge/article-slugs.ts");
+const routeValidation = load("src/lib/route-validation.ts", {
+  "@/data/knowledge/article-slugs": articleSlugs,
+  "./mock-exam/labels": mockLabels,
+  "./public-data": {
+    readPublicData: async (base, rel) => {
+      try {
+        const trimmed = base.replace(/^\/+/, "");
+        return JSON.parse(readFileSync(resolve(root, "public", trimmed, rel), "utf8"));
+      } catch {
+        return null;
+      }
+    },
+  },
+  "./routes": routes,
+});
+const noopRouteValidation = { isInvalidDynamicRoute: async () => false };
 function callback(exchange) {
   return load("src/app/(site)/auth/callback/route.ts", {
     "@/lib/routes": routes,
@@ -162,6 +180,7 @@ test("/api/tables/[tableId] sets public Cache-Control headers and returns 404 JS
 test("proxy matcher excludes public static files and /api/tables/* while keeping /learn/<slug>/quiz and protected paths", () => {
   const proxyMod = load("src/proxy.ts", {
     "next/server": { NextResponse },
+    "@/lib/route-validation": noopRouteValidation,
     "@/lib/routes": routes,
     "@/lib/site-redirect": redirects,
     "@/lib/site-mode": { isMockOnly: () => false },
@@ -179,7 +198,6 @@ test("proxy matcher excludes public static files and /api/tables/* while keeping
     "/search-data/tables.json",
     "/learn/heart-failure",
     "/learn/heart-failure/",
-    "/k/heart-failure",
     "/knowledge-data/articles/heart-failure.json",
     "/content-data/meta.json",
   ]) {
@@ -187,6 +205,7 @@ test("proxy matcher excludes public static files and /api/tables/* while keeping
   }
   for (const included of [
     "/api/me",
+    "/k/heart-failure",
     "/tables/tbl_virology_hepatitis_comparison",
     "/learn",
     "/learn/heart-failure/quiz",
@@ -329,6 +348,7 @@ test("missing or failed OAuth code returns a same-site error page", async () => 
 function proxy({ loggedIn = false, mock = false } = {}) {
   return load("src/proxy.ts", {
     "next/server": { NextResponse },
+    "@/lib/route-validation": noopRouteValidation,
     "@/lib/routes": routes,
     "@/lib/site-redirect": redirects,
     "@/lib/site-mode": { isMockOnly: () => mock },
@@ -394,6 +414,7 @@ test("proxy blocks /dev/* with HTTP 404 in production, allows in development, an
   let prodSupabaseCalls = 0;
   const prodProxy = load("src/proxy.ts", {
     "next/server": { NextResponse },
+    "@/lib/route-validation": noopRouteValidation,
     "@/lib/routes": routes,
     "@/lib/site-redirect": redirects,
     "@/lib/site-mode": { isMockOnly: () => false },
@@ -434,6 +455,7 @@ test("all three Supabase clients set cookieOptions.secure only in production", a
     let seenProxy;
     const proxyMod = load("src/proxy.ts", {
       "next/server": { NextResponse },
+      "@/lib/route-validation": noopRouteValidation,
       "@/lib/routes": routes,
       "@/lib/site-redirect": redirects,
       "@/lib/site-mode": { isMockOnly: () => false },
@@ -478,6 +500,7 @@ test("all three Supabase clients set cookieOptions.secure only in production", a
 test("proxy degrades gracefully on getClaims rejection or error without returning 500", async () => {
   const failingProxy = load("src/proxy.ts", {
     "next/server": { NextResponse },
+    "@/lib/route-validation": noopRouteValidation,
     "@/lib/routes": routes,
     "@/lib/site-redirect": redirects,
     "@/lib/site-mode": { isMockOnly: () => false },
@@ -510,6 +533,7 @@ test("proxy degrades gracefully on getClaims timeout without unhandled rejection
     "src/proxy.ts",
     {
       "next/server": { NextResponse },
+      "@/lib/route-validation": noopRouteValidation,
       "@/lib/routes": routes,
       "@/lib/site-redirect": redirects,
       "@/lib/site-mode": { isMockOnly: () => false },
@@ -536,4 +560,129 @@ test("proxy degrades gracefully on getClaims timeout without unhandled rejection
   // Late rejection after timeout must not trigger unhandledRejection
   rejectLate(new Error("late abort"));
   await new Promise((r) => setTimeout(r, 20));
+});
+
+test("proxy adds X-Robots-Tag: noindex, nofollow for workers.dev, exam.rnhighpass.com, and mock mode only", async () => {
+  const mainProxyMod = load("src/proxy.ts", {
+    "next/server": { NextResponse },
+    "@/lib/route-validation": noopRouteValidation,
+    "@/lib/routes": routes,
+    "@/lib/site-redirect": redirects,
+    "@/lib/site-mode": { isMockOnly: () => false },
+    "@/lib/table-pairs": tablePairs,
+    "@supabase/ssr": {
+      createServerClient: () => ({ auth: { getClaims: async () => ({ data: { claims: null } }) } }),
+    },
+  });
+
+  // Helper checks
+  assert.equal(mainProxyMod.shouldNoindexHost("rnhighpass-quiz.jimmyni312.workers.dev"), true);
+  assert.equal(mainProxyMod.shouldNoindexHost("abc123-rnhighpass-quiz.jimmyni312.workers.dev:443"), true);
+  assert.equal(mainProxyMod.shouldNoindexHost("exam.rnhighpass.com"), true);
+  assert.equal(mainProxyMod.shouldNoindexHost("EXAM.RNHIGHPASS.COM:443"), true);
+  assert.equal(mainProxyMod.shouldNoindexHost("quiz.rnhighpass.com"), false);
+  assert.equal(mainProxyMod.shouldNoindexHost("rnhighpass.com"), false);
+  assert.equal(mainProxyMod.shouldNoindexHost("fakeworkers.dev"), false);
+  assert.equal(mainProxyMod.shouldNoindexHost("localhost:3200"), false);
+
+  // *.workers.dev public page & redirect both get X-Robots-Tag
+  const workersReq = new NextRequest("https://rnhighpass-quiz.jimmyni312.workers.dev/subjects", {
+    headers: { host: "rnhighpass-quiz.jimmyni312.workers.dev" },
+  });
+  const workersRes = await mainProxyMod.proxy(workersReq);
+  assert.equal(workersRes.status, 200);
+  assert.equal(workersRes.headers.get("x-robots-tag"), "noindex, nofollow");
+
+  const workersProtectedRes = await mainProxyMod.proxy(
+    new NextRequest("https://preview-123.jimmyni312.workers.dev/mistakes", {
+      headers: { host: "preview-123.jimmyni312.workers.dev" },
+    }),
+  );
+  assert.equal(workersProtectedRes.status, 307);
+  assert.equal(workersProtectedRes.headers.get("x-robots-tag"), "noindex, nofollow");
+
+  // exam.rnhighpass.com host gets X-Robots-Tag even if isMockOnly() is false
+  const examHostRes = await mainProxyMod.proxy(
+    new NextRequest("https://exam.rnhighpass.com/mock-exam", {
+      headers: { host: "exam.rnhighpass.com" },
+    }),
+  );
+  assert.equal(examHostRes.headers.get("x-robots-tag"), "noindex, nofollow");
+
+  // isMockOnly() always gets X-Robots-Tag (both /mock-exam 200 and non-mock redirect 307)
+  const mockProxy = proxy({ mock: true });
+  const mockOk = await mockProxy(new NextRequest("https://quiz.rnhighpass.com/mock-exam", { headers: { host: "quiz.rnhighpass.com" } }));
+  assert.equal(mockOk.status, 200);
+  assert.equal(mockOk.headers.get("x-robots-tag"), "noindex, nofollow");
+  const mockRedirect = await mockProxy(new NextRequest("https://quiz.rnhighpass.com/subjects", { headers: { host: "quiz.rnhighpass.com" } }));
+  assert.equal(mockRedirect.status, 307);
+  assert.equal(mockRedirect.headers.get("x-robots-tag"), "noindex, nofollow");
+
+  // Main production host quiz.rnhighpass.com does NOT get X-Robots-Tag from proxy
+  const prodMainRes = await mainProxyMod.proxy(
+    new NextRequest("https://quiz.rnhighpass.com/subjects", {
+      headers: { host: "quiz.rnhighpass.com" },
+    }),
+  );
+  assert.equal(prodMainRes.status, 200);
+  assert.equal(prodMainRes.headers.get("x-robots-tag"), null);
+});
+
+test("proxy validates dynamic routes against static indexes before Supabase and keeps /k/* auth-free", async () => {
+  let supabaseCalls = 0;
+  const validatingProxy = load("src/proxy.ts", {
+    "next/server": { NextResponse },
+    "@/lib/route-validation": routeValidation,
+    "@/lib/routes": routes,
+    "@/lib/site-redirect": redirects,
+    "@/lib/site-mode": { isMockOnly: () => false },
+    "@/lib/table-pairs": tablePairs,
+    "@supabase/ssr": {
+      createServerClient: () => {
+        supabaseCalls++;
+        return { auth: { getClaims: async () => ({ data: { claims: null } }) } };
+      },
+    },
+  }).proxy;
+
+  // Invalid dynamic routes rewrite to /__not-found without hitting Supabase
+  for (const bad of [
+    "/exams/999-1/BM",
+    "/chapters/999999",
+    "/chapters/abc",
+    "/subjects/nonexistent",
+    "/tables/nonexistent",
+    "/diseases/%E4%B8%8D%E5%AD%98%E5%9C%A8",
+    "/k/nonexistent-slug",
+    "/mock-exam/999-1/BM",
+  ]) {
+    const res = await validatingProxy(request(bad));
+    assert.equal(
+      res.headers.get("x-middleware-rewrite"),
+      "http://0.0.0.0:3000/__not-found",
+      `expected 404 rewrite for ${bad}`,
+    );
+  }
+  assert.equal(supabaseCalls, 0, "invalid dynamic routes must not call Supabase");
+
+  // Valid /k/<slug> passes through with 0 Supabase calls
+  const validK = await validatingProxy(request("/k/heart-failure"));
+  assert.equal(validK.status, 200);
+  assert.equal(validK.headers.get("x-middleware-rewrite"), null);
+  assert.equal(supabaseCalls, 0, "valid /k/<slug> must not call Supabase");
+
+  // Valid dynamic routes pass through normally (no rewrite)
+  for (const good of [
+    "/exams/114-1/BM",
+    "/exams/106-2m/BM",
+    "/exams/106-2-makeup/BM",
+    "/chapters/423",
+    "/subjects/07_%E5%85%A7%E5%A4%96",
+    "/tables/tbl_acid_base_disorders",
+    "/diseases/B%E5%9E%8B%E8%82%9D%E7%82%8E",
+    "/mock-exam/114-1/BM",
+  ]) {
+    const res = await validatingProxy(request(good));
+    assert.equal(res.headers.get("x-middleware-rewrite"), null, `expected pass-through for ${good}`);
+  }
 });

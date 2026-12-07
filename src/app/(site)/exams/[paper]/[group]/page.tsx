@@ -18,6 +18,7 @@ import {
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import {
+  examPaperBrowseHref,
   isExamGroupId,
   mockExamPaperHref,
   paperKeyFromSittingGroup,
@@ -36,12 +37,18 @@ export async function generateMetadata(
   const group = safeDecodeURIComponent(params.group);
   const sitting = rawPaper !== null ? resolveSittingKeyParam(rawPaper) : null;
   if (!sitting || !group || !isExamGroupId(group)) {
-    return { title: "歷年考題瀏覽" };
+    notFound();
+  }
+  const paperKey = paperKeyFromSittingGroup(sitting, group);
+  const items = await getExamPaperQuestions(paperKey);
+  if (!items || items.length === 0) {
+    notFound();
   }
   const label = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
   return {
     title: `${label}｜歷年考題瀏覽`,
     description: `${label}護理師國考歷年考題完整題目與詳解瀏覽`,
+    alternates: { canonical: examPaperBrowseHref(sitting, group) },
   };
 }
 

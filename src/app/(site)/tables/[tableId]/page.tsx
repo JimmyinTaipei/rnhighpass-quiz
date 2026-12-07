@@ -19,11 +19,13 @@ import { cn } from "@/lib/utils";
 export async function generateMetadata(props: PageProps<"/tables/[tableId]">): Promise<Metadata> {
   const { tableId } = await props.params;
   const decodedId = safeDecodeURIComponent(tableId);
-  const table = decodedId !== null ? await getTable(decodedId) : null;
-  if (!table) return { title: "比較表" };
+  if (decodedId === null) notFound();
+  const table = await getTable(decodedId);
+  if (!table) notFound();
   return {
     title: table.title,
     description: table.reason ? formatSubjectCodes(table.reason) : `${table.title}護理國考比較表整理`,
+    alternates: { canonical: `/tables/${encodeURIComponent(table.id)}` },
   };
 }
 
