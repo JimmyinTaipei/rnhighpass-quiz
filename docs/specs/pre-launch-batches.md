@@ -213,6 +213,38 @@ E-3 Lighthouse 行動版：心衰竭知識頁 Performance 53（TBT 3,710 ms、LC
 遇到 agent-workflow 第三節第 3 點的情況就先停。
 ```
 
+## 批次 7：批次 5、6 審核留下的小修（Neon，medium）
+
+12-07 審核批次 5、6 時記下的 4 項，都小，同一條分支、每項一個 commit
+
+### F-15　切回分頁時重讀 /api/me 的次數（用量，優先）
+F-14 在 `ViewerProvider` 加了 `visibilitychange` 就 `refresh()`。已登入者每次切回網站都會打一次 `/api/me`（Supabase 驗證＋讀考試目標＋一次 Worker 請求）；3,000 人×每天切回 30 次約 9 萬次。已登入者已有 `onAuthStateChange` 監聽，不需要這個
+1. 只在**目前未登入**時才因切回分頁重讀（用來接「在別的分頁登入」）
+2. 加節流：距離上次讀 `/api/me` 未滿 60 秒就不讀
+3. 回報寫改後 3,000 人的估算
+
+### F-16　比較表頁 meta description 還有原始科目代碼
+`/tables/[tableId]/page.tsx` 的 `description` 直接用 `table.reason`，搜尋結果與分享預覽會出現「01_生解＋07_內外」。改用 `formatSubjectCodes(table.reason)`；`grep -rn "\.reason" src` 看還有沒有別處直接輸出
+
+### F-17　手機「回到頂端」鈕位置
+F-10 把 `ScrollTopButton` 在手機一律往上移（為了疊在「目錄」鈕上方），沒有目錄鈕的頁面下面空一段。只有頁面有 `TocDrawer` 時才上移，其他頁回到原本 `bottom-[calc(3.5rem+env(safe-area-inset-bottom)+1rem)]`（做法自選，例如 `TocDrawer` 在 `<html>` 或 `<body>` 掛 data 屬性、CSS 依此調整）
+
+### F-18　types.ts 括號後的半形逗號
+`src/lib/knowledge/types.ts` 兩處「…）,依用途」「…）,每頁」改全形「，」。順便用 F-13 的掃描方式再掃一次 `src/` 介面字串裡中文旁的半形逗號
+
+### 批次 7 prompt
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
+2. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/specs/pre-launch-batches.md 的「批次 7」
+在 ../rnhighpass-quiz-h（git status --short 必須是空的），port 3400：
+git checkout -B f-batch7-fixes main
+F-15～F-18 每項一個 commit（訊息 F-<n>：…）。F-17 用 shot.mjs 拍 390 寬有目錄與沒目錄各一頁（捲到一半）。
+做完寫 docs/specs/reports/report-batch-7.md，停下來等審核，不要合併、不要部署。
+```
+
 ## 之後
 
 個人筆記、AI 自備金鑰、螢光筆、留言見 [personal-notes-plan](personal-notes-plan.md)（功能做好先 dev mode 測，使用者說可以才公開，不綁發布日）

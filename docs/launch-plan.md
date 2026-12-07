@@ -9,7 +9,7 @@
 | 項目 | 狀態 |
 |---|---|
 | 發布日 | **最早 12/23–12/25（12/25 當聖誕禮物），最晚 2027-01-01 00:00**；不訂中間的固定日期：一件做完、還有額度就接下一件 |
-| 正式網址 | `quiz.rnhighpass.com` 已綁定（workers.dev 與預覽網址照常可用）；線上版本 **3132cacd**（12-06 第 6 次：批次 3；當天共部署 7 次，內容見第八節） |
+| 正式網址 | `quiz.rnhighpass.com` 已綁定（workers.dev 與預覽網址照常可用）；線上版本 **d174ff64**（12-07：批次 5＋6，main c70378e；內容見第八節） |
 | 搜尋收錄 | 封測期間 **noindex**（見第四節，發布當天拿掉） |
 | Google 登入 | 品牌已驗證並發布（登入畫面顯示「多保命護理測驗」）、目標對象已改正式版 |
 | 網頁 App 名稱 | 「多保命護理測驗」（短名）／「多保命護理測驗網」；下載檔案的網站維持「多保命」 |
@@ -28,8 +28,9 @@
 | 2 | ✅ 12-06 | Neon medium | 批次 3 小修（H-10 側欄、H-11 登入提示、H-12 隱私頁本機資料、H-13 目錄抽屜）＋N8 更新紀錄頁，部署 3132cacd |
 | 3 | ✅ 12-06 | hydrogen high | 批次 4 全站檢測（E-2 截圖巡檢、E-3 連結與效能），只記錄 |
 | 4 | 使用者說了才跑 | Antigravity 電腦版 | E-1 網頁操作檢測（[external-review](external-review.md) 第三節 B、C） |
-| 5 | 現在 | Neon medium | 批次 5：批次 4 找到的 13 項修正（F-1～F-13：手機版跑版、分頁捲軸、低對比、meta description 等） |
-| 5b | 批次 5 之後 | Neon medium | 批次 6：H-14 iPad 主畫面霧化帶、G-1 使用說明區＋加入主畫面教學、F-14 知識頁效能 |
+| 5 | ✅ 12-07 | Neon medium | 批次 5：批次 4 找到的 13 項修正（F-1～F-13），部署 d174ff64 |
+| 5b | ✅ 12-07 | Neon medium | 批次 6：H-14 iPad 主畫面霧化帶、G-1 使用說明區、F-14 知識頁效能（JS 少約 37%），部署 d174ff64 |
+| 5c | 現在 | Neon medium | 批次 7：批次 5、6 審核留下的 4 個小修（F-15～F-18，見 pre-launch-batches） |
 | 6 | 12/20 | Opus | 功能凍結：之後只修錯；檢測與封測回報分類修 |
 | 7 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
 
@@ -170,6 +171,7 @@
 | H-6 刪課本頁碼、H-7 題庫標點、A-5 錯題管理／收藏本、A-6 國考目標封存刪除、B-4 比較表正式頁 | 12-06 | 8a5b693c |
 | A-3 章節弱點、A-4 國考趨勢與章節統計 | 12-06 | 85d70df9 |
 | 批次 3：側欄捲動、登入提示等登入狀態、隱私頁本機資料、目錄抽屜改 Sheet、更新紀錄頁 | 12-06 | 3132cacd |
+| 批次 5（F-1～F-13 手機跑版、低對比、meta description）＋批次 6（H-14 iPad 霧化帶、G-1 使用說明、F-14 效能） | 12-07 | d174ff64 |
 
 規格：[s1-static-content](specs/s1-static-content.md)、[d-line-plan](specs/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/specs/s1-baseline/`、`docs/specs/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（批次 3 起）
 

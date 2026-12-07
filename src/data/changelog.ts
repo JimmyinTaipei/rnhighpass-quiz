@@ -13,6 +13,24 @@ export interface ChangelogEntry {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-07",
+    items: [
+      {
+        text: "新增「使用說明」，第一篇教你把網站加入手機或平板主畫面，像 App 一樣全螢幕開啟",
+        href: "/guide/home-screen",
+      },
+      {
+        text: "知識頁、首頁與考點地圖載入更快，段落考題改成展開時才載入",
+      },
+      {
+        text: "修正手機版多處跑版：統計頁卡片、分區切換列、比較表與歷年考題方格加上左右滑動提示",
+      },
+      {
+        text: "iPad 從主畫面開啟時，頂端工具列不再被系統霧化帶擋住",
+      },
+    ],
+  },
+  {
     date: "2026-12-06",
     items: [
       {
