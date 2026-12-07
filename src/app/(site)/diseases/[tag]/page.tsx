@@ -25,12 +25,13 @@ import { searchHref } from "@/lib/search";
 export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
   const { tag: rawTag } = await props.params;
   const tag = safeDecodeURIComponent(rawTag);
-  if (tag === null) return { title: "疾病" };
+  if (tag === null) notFound();
   const questions = await getQuestionsByDiseaseTag(tag);
-  if (questions.length === 0) return { title: "疾病" };
+  if (questions.length === 0) notFound();
   return {
     title: tag,
     description: `${tag}相關護理國考歷屆考題與知識庫整理`,
+    alternates: { canonical: `/diseases/${encodeURIComponent(tag)}` },
   };
 }
 

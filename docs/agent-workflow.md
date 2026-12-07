@@ -66,6 +66,11 @@ pnpm dev -p 3200
 3. curl 抽查：首頁、新功能頁、知識頁 200；需要登入的頁 307
 4. 版本寫進 launch-plan 第一節；封測表（test-walkthrough 第七節）加新功能的列；`src/data/changelog.ts` 補一筆學生看得懂的更新紀錄（N8 上線後）
 
+**緊急回復上一版**（線上發現嚴重問題時，直接切回前一個 Worker 版本，不必重跑 build）：
+- 查版本清單：`npx wrangler versions list`（考場站加 `--env exam`）
+- 回復指定版本：`npx wrangler rollback <version-id>`（考場站加 `--env exam`；不帶 ID 會互動選擇上一版）
+- 回復後照第 3 步 `curl` 抽查首頁與問題路由，確認恢復正常並更新 launch-plan 第一節版本號
+
 ## 六、檢測類工作（不改程式）
 
 | 代號 | 內容 | 誰 | 什麼時候 |

@@ -14,6 +14,14 @@
   // 有 routes 時 wrangler 預設關掉 workers.dev 與預覽版網址，要明確開著（自己測試、部署前預覽要用）
   "workers_dev": true,
   "preview_urls": true,
+  // 啟用 Cloudflare Workers 觀測日誌，保留線上 500、proxy 與 Server Action 例外紀錄（K-2）
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
   // 模擬考站(exam.rnhighpass.com)：同一份程式碼，但 SITE_MODE=mock 只露出 /mock-exam。
   // 部署指令 pnpm cf:deploy:exam。主站 rnhighpass.com 與 quiz.rnhighpass.com(上面的 routes)不受影響。
   "env": {
@@ -25,6 +33,13 @@
       "assets": {
         "directory": ".open-next/assets",
         "binding": "ASSETS"
+      },
+      "observability": {
+        "enabled": true,
+        "logs": {
+          "enabled": true,
+          "head_sampling_rate": 1
+        }
       }
     }
   }

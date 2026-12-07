@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "多保命 護理國考題庫",
   description: "護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗，自動記錄錯題與各章正確率",
+  alternates: { canonical: "/" },
 };
 
 export default async function Home(props: PageProps<"/">) {

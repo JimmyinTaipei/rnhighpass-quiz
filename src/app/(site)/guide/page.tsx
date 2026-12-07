@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "使用說明",
   description: "多保命護理測驗的操作教學與裝置設定說明",
+  alternates: { canonical: "/guide" },
 };
 
 const GUIDES = [

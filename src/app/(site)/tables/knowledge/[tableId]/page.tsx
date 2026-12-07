@@ -24,12 +24,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tableId } = await params;
   const decodedId = safeDecodeURIComponent(tableId);
-  const ref = decodedId !== null ? (await loadKnowledgeTableIndex())?.[decodedId] : undefined;
+  if (decodedId === null) notFound();
+  const ref = (await loadKnowledgeTableIndex())?.[decodedId];
+  if (!ref) notFound();
   return {
-    title: ref ? ref.title : "表格不存在",
-    description: ref
-      ? `護理國考知識庫表格〈${ref.title}〉，出自〈${ref.articleTitle}〉`
-      : "護理國考知識庫表格",
+    title: ref.title,
+    description: `護理國考知識庫表格〈${ref.title}〉，出自〈${ref.articleTitle}〉`,
+    alternates: { canonical: canonicalTableHref(decodedId) },
   };
 }
 

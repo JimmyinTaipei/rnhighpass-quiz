@@ -12,6 +12,7 @@ import { unionCountText } from "@/lib/question-sets";
 export const metadata: Metadata = {
   title: "知識庫",
   description: "以知識點整理護理國考各系統重點、藥理、檢驗與臨床處置，並連結歷屆相關考題",
+  alternates: { canonical: "/learn" },
 };
 
 /** 一行一項:名稱、知識頁篇數與相關題數;還沒有頁面的顯示「即將推出」 */

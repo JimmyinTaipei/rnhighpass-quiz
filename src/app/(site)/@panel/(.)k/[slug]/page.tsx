@@ -9,9 +9,10 @@ import { knowledgeIndex, loadArticle } from "@/lib/knowledge";
 export async function generateMetadata(props: PageProps<"/k/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const a = knowledgeIndex.articles[slug];
+  if (!a) notFound();
   return {
-    title: a ? a.title : "知識庫",
-    description: a?.summary || undefined,
+    title: a.title,
+    description: a.summary || undefined,
   };
 }
 

@@ -6,6 +6,7 @@ import { ContinueReading } from "@/components/subjects/ContinueReading";
 export const metadata: Metadata = {
   title: "科目",
   description: "依護理國考科目與章節瀏覽歷屆考題與考點整理",
+  alternates: { canonical: "/subjects" },
 };
 
 /**

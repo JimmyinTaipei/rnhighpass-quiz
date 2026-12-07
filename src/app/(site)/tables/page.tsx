@@ -17,6 +17,7 @@ import { pairForKb, pairForPdf } from "@/lib/table-pairs";
 export const metadata = {
   title: "比較表",
   description: "依科目與章節整理護理國考高頻比較表與知識庫表格，支援快速篩選與匯出 PDF",
+  alternates: { canonical: "/tables" },
 };
 
 export default async function TablesPage(props: PageProps<"/tables">) {

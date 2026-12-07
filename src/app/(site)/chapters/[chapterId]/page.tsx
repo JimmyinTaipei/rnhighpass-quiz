@@ -41,9 +41,9 @@ import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">): Promise<Metadata> {
   const { chapterId } = await props.params;
   const chapterIdNum = Number(chapterId);
-  if (!Number.isInteger(chapterIdNum)) return { title: "章節" };
+  if (!Number.isInteger(chapterIdNum)) notFound();
   const chapter = await getChapter(chapterIdNum);
-  if (!chapter) return { title: "章節" };
+  if (!chapter) notFound();
   const [subject, counts] = await Promise.all([
     getSubject(chapter.subject_id),
     getAllChapterQuestionCounts(),
@@ -52,7 +52,8 @@ export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">
   const count = counts.get(chapter.id) ?? 0;
   return {
     title: label,
-    description: `${label}：歷年 ${count} 題、考點地圖與相關知識頁`,
+    description: `${label}：歷年 ${count} 題、考點總覽與相關知識頁`,
+    alternates: { canonical: `/chapters/${chapter.id}` },
   };
 }
 
