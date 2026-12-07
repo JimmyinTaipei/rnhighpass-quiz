@@ -44,7 +44,7 @@ export function CitingReferenceRow({ article, showDraft = false }: { article: Ci
               <Link href={p.href} className="inline-block px-2 py-1 text-ink hover:bg-surface-hover hover:text-deep">
                 {p.number}{p.title}
               </Link>
-              {p.embedded && <span className="ml-1 text-meta text-accent">嵌入</span>}
+              {p.embedded && <span className="ml-1 text-meta text-blue-deep">嵌入</span>}
             </li>
           ))}
         </ul>

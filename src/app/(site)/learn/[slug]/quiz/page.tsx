@@ -16,7 +16,12 @@ import { isFiltering, matchesSittingId, parseSittingFilter, sittingKeyFromId } f
 export async function generateMetadata(props: PageProps<"/learn/[slug]/quiz">): Promise<Metadata> {
   const { slug } = await props.params;
   const a = knowledgeIndex.articles[slug];
-  return { title: a ? `練習：${a.title}` : "知識庫" };
+  return {
+    title: a ? `練習：${a.title}` : "知識庫",
+    description: a
+      ? `練習與知識頁〈${a.title}〉相關的護理師國考歷屆試題與詳解`
+      : "練習護理師國考知識庫相關歷屆試題",
+  };
 }
 
 /**

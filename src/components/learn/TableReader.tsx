@@ -65,7 +65,7 @@ export function TableReader({ tableId, title, standaloneHref, onClose, children 
           </header>
           <div className="kb-table-reader-content kb-prose">{children}</div>
           <footer className="shrink-0 border-t border-card-border px-4 py-3 text-ui">
-            <Link href={standaloneHref ?? `/tables/knowledge/${encodeURIComponent(tableId)}`} className="text-accent hover:underline" onClick={onClose}>開啟獨立頁面</Link>
+            <Link href={standaloneHref ?? `/tables/knowledge/${encodeURIComponent(tableId)}`} className="text-blue-deep hover:underline" onClick={onClose}>開啟獨立頁面</Link>
           </footer>
         </div>
       </dialog>

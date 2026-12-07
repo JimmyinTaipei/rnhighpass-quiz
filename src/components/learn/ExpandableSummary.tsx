@@ -30,7 +30,7 @@ export function ExpandableSummary({ text }: { text: string }) {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="mt-1 text-meta font-medium text-accent hover:text-deep hover:underline"
+          className="mt-1 text-meta font-medium text-blue-deep hover:text-blue-ink hover:underline"
         >
           {open ? "收合" : "展開"}
         </button>

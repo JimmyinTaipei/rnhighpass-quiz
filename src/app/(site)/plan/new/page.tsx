@@ -7,6 +7,7 @@ import type { PlanKind } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "設定考試目標",
+  description: "建立或修改護理師國考與學校考試目標，自訂考試日期、考科與章節範圍",
 };
 
 /**

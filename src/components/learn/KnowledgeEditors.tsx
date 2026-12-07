@@ -110,7 +110,7 @@ export function SectionBodyEditor({ slug, id }: { slug: string; id: string }) {
   return (
     <div className="my-3 rounded-card border border-warning/50 bg-warning/5 p-3">
       <p className="mb-2 text-xs text-muted">
-        編輯 <span className="font-mono">#{id}</span> 的 Markdown 原文(子段落另外編輯；不能在這裡新增標題)。儲存後會重建知識庫。
+        編輯 <span className="font-mono">#{id}</span> 的 Markdown 原文（子段落另外編輯；不能在這裡新增標題）。儲存後會重建知識庫。
       </p>
       <textarea
         autoFocus
@@ -170,7 +170,7 @@ export function ArticleMetaEditor({ slug }: { slug: string }) {
         />
       </label>
       <label className="block text-xs text-muted">
-        副標題(subtitle，可留空)
+        副標題（subtitle，可留空）
         <input
           value={ed.value.subtitle}
           onChange={(e) => ed.setValue({ ...ed.value!, subtitle: e.target.value })}

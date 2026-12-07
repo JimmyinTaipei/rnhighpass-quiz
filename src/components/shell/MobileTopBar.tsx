@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { segmentsFor, titleOf } from "@/lib/nav-items";
 import { useBackLink } from "@/lib/use-back-link";
+import { cn } from "@/lib/utils";
 
 interface MobileTopBarProps {
   /** 右上角(未登入時的登入鈕) */
@@ -59,25 +61,70 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
         </div>
       </div>
 
-      {segments && (
-        <nav aria-label="分區切換" className="px-3 pb-2">
-          <div className="segmented flex w-full">
-            {segments.map((s) => {
-              const active = s.href === pathname;
-              return (
-                <Link
-                  key={s.href}
-                  href={s.href}
-                  aria-current={active ? "page" : undefined}
-                  className="flex-1 text-center"
-                >
-                  {s.label}
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
-      )}
+      {segments && <MobileSegmentBar segments={segments} pathname={pathname} />}
     </header>
+  );
+}
+
+type SegmentList = NonNullable<ReturnType<typeof segmentsFor>>;
+
+function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathname: string }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [fadeRight, setFadeRight] = useState(false);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const updateFade = () => {
+      setFadeRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+    };
+
+    // 將目前所在的分頁捲進可視區
+    const active = el.querySelector<HTMLElement>('[aria-current="page"]');
+    if (active) {
+      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+    }
+    updateFade();
+
+    el.addEventListener("scroll", updateFade, { passive: true });
+    const ro = new ResizeObserver(updateFade);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", updateFade);
+      ro.disconnect();
+    };
+  }, [pathname, segments]);
+
+  return (
+    <nav aria-label="分區切換" className="px-3 pb-2">
+      <div className="relative">
+        <div
+          ref={scrollRef}
+          className="segmented no-scrollbar flex w-full overflow-x-auto overflow-y-hidden"
+        >
+          {segments.map((s) => {
+            const active = s.href === pathname;
+            return (
+              <Link
+                key={s.href}
+                href={s.href}
+                aria-current={active ? "page" : undefined}
+                className="shrink-0 whitespace-nowrap text-center"
+              >
+                {s.label}
+              </Link>
+            );
+          })}
+        </div>
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 right-0 z-10 w-8 rounded-r-btn bg-gradient-to-l from-hover to-transparent transition-opacity duration-(--dur-fast)",
+            fadeRight ? "opacity-100" : "opacity-0",
+          )}
+        />
+      </div>
+    </nav>
   );
 }

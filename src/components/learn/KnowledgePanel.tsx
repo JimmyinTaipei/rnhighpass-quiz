@@ -137,7 +137,7 @@ function KnowledgePanelSheet({ title, fullHref, children }: KnowledgePanelProps)
           <p className="min-w-0 flex-1 truncate text-ui font-semibold text-deep">{title}</p>
           <Link
             href={fullHref}
-            className="flex items-center gap-1 rounded-full px-3 py-1.5 text-meta font-medium text-accent transition-colors hover:bg-surface-hover hover:text-deep"
+            className="flex items-center gap-1 rounded-full px-3 py-1.5 text-meta font-medium text-blue-deep transition-colors hover:bg-surface-hover hover:text-blue-ink"
           >
             <Maximize2 size={13} /> 完整頁面
           </Link>

@@ -11,7 +11,7 @@ const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: React.ReactNode }) {
   return (
-    <div className="rounded-card bg-inset p-3">
+    <div className="min-w-0 rounded-card bg-inset p-3">
       <Stat value={value} label={label} hint={sub} />
     </div>
   );
@@ -19,7 +19,7 @@ function Tile({ label, value, sub }: { label: string; value: string; sub?: React
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-card bg-inset p-4">
+    <section className="min-w-0 rounded-card bg-inset p-4">
       <SectionTitle className="mb-3">{title}</SectionTitle>
       {children}
     </section>

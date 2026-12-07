@@ -261,7 +261,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
           {summaryBits.length > 0 && (
             <p className="mt-2 text-meta text-muted">
               {summaryBits.join("・")}・
-              <a href={`#extended-learning-${variant}-${slug}`} className="font-medium text-accent hover:text-deep hover:underline">
+              <a href={`#extended-learning-${variant}-${slug}`} className="font-medium text-blue-deep hover:text-blue-ink hover:underline">
                 延伸學習 ↓
               </a>
             </p>
@@ -284,7 +284,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
               {basicsUsers.map((a, i) => (
                 <span key={a.slug}>
                   {i > 0 && "、"}
-                  <Link href={`/learn/${a.slug}`} className="font-medium text-accent hover:text-deep hover:underline">
+                  <Link href={`/learn/${a.slug}`} className="font-medium text-blue-deep hover:text-blue-ink hover:underline">
                     {a.title}
                   </Link>
                 </span>

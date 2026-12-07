@@ -10,6 +10,7 @@ import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
 import {
   dedupeTables,
+  getAllChapterQuestionCounts,
   getChapter,
   getChapterTrend,
   getCurrentUser,
@@ -43,11 +44,15 @@ export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">
   if (!Number.isInteger(chapterIdNum)) return { title: "章節" };
   const chapter = await getChapter(chapterIdNum);
   if (!chapter) return { title: "章節" };
-  const subject = await getSubject(chapter.subject_id);
+  const [subject, counts] = await Promise.all([
+    getSubject(chapter.subject_id),
+    getAllChapterQuestionCounts(),
+  ]);
   const label = `${subject ? `${subject.name} ` : ""}${chapter.chapter_no} ${chapter.title}`;
+  const count = counts.get(chapter.id) ?? 0;
   return {
     title: label,
-    description: `${label}護理國考考點地圖與歷屆題目整理`,
+    description: `${label}：歷年 ${count} 題、考點地圖與相關知識頁`,
   };
 }
 

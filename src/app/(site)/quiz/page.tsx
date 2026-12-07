@@ -11,6 +11,13 @@ import { PracticeSetup } from "@/components/quiz/PracticeSetup";
  * 上面保留「錯題重做」入口卡(歷年考題模擬 2026-12-03 移出，側欄有自己的入口)；下面一頁選科目與條件，即時顯示符合題數。
  * 單章的「讀」與「練」仍在科目頁與章節頁。
  */
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "刷題",
+  description: "依科目、章節、歷屆梯次與作答狀態自由組合護理師國考題目進行線上刷題",
+};
+
 export default async function QuizPage(props: PageProps<"/quiz">) {
   await requireUser("/quiz");
   const searchParams = await props.searchParams;

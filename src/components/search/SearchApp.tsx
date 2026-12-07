@@ -199,7 +199,7 @@ export function SearchApp({ initial, domains, categories }: {
       </form>
 
       {/* 科目膠囊＋各科命中數 */}
-      <nav ref={pills} aria-label="科目範圍" className="-mx-4 mt-4 overflow-x-auto px-4 pb-1">
+      <nav ref={pills} aria-label="科目範圍" className="no-scrollbar -mx-4 mt-4 overflow-x-auto overflow-y-hidden px-4 pb-1">
         <div className="flex w-max gap-2">
           <SubjectPill selected={!subject} onClick={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</SubjectPill>
           {searchMeta.subjects.map(([id, name]) => (
@@ -209,17 +209,19 @@ export function SearchApp({ initial, domains, categories }: {
       </nav>
 
       {/* 分類標籤＋命中數(維持一頁多類) */}
-      <div role="tablist" aria-label="內容種類" className="mt-3 flex gap-1 overflow-x-auto border-b border-line">
-        {[{ key: "all" as SearchScope, label: "全部" }, ...kinds].map((k) => {
-          const on = scope === k.key;
-          const n = k.key === "all" ? grandTotal : count(k.key as Kind);
-          return (
-            <button key={k.key} type="button" role="tab" aria-selected={on} onClick={() => changeScope(k.key)} className={cn("-mb-px inline-flex min-h-(--tap) shrink-0 items-center gap-1.5 border-b-2 px-3 text-ui whitespace-nowrap transition-colors duration-(--dur-fast)", FOCUS, "focus-visible:-outline-offset-2", on ? "border-blue-accent font-semibold text-blue-deep" : "border-transparent text-ink-muted hover:text-ink-strong")}>
-              {k.label}
-              {hasQuery && results && <span className={cn("tabular-nums text-meta", on ? "text-blue-deep" : "text-ink-muted")}>{(k.key === "all" ? results.pending.length > 0 : results.pending.includes(k.key as Kind)) ? `${n ? n.toLocaleString() : ""}…` : n.toLocaleString()}</span>}
-            </button>
-          );
-        })}
+      <div className="mt-3 border-b border-line">
+        <div role="tablist" aria-label="內容種類" className="no-scrollbar -mb-px flex gap-1 overflow-x-auto overflow-y-hidden">
+          {[{ key: "all" as SearchScope, label: "全部" }, ...kinds].map((k) => {
+            const on = scope === k.key;
+            const n = k.key === "all" ? grandTotal : count(k.key as Kind);
+            return (
+              <button key={k.key} type="button" role="tab" aria-selected={on} onClick={() => changeScope(k.key)} className={cn("inline-flex min-h-(--tap) shrink-0 items-center gap-1.5 border-b-2 px-3 text-ui whitespace-nowrap transition-colors duration-(--dur-fast)", FOCUS, "focus-visible:-outline-offset-2", on ? "border-blue-accent font-semibold text-blue-deep" : "border-transparent text-ink-muted hover:text-ink-strong")}>
+                {k.label}
+                {hasQuery && results && <span className={cn("tabular-nums text-meta", on ? "text-blue-deep" : "text-ink-muted")}>{(k.key === "all" ? results.pending.length > 0 : results.pending.includes(k.key as Kind)) ? `${n ? n.toLocaleString() : ""}…` : n.toLocaleString()}</span>}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* 更多篩選：梯次、章節、知識庫類型 */}

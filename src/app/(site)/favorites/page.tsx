@@ -48,7 +48,10 @@ function parseFavoriteTab(raw: string | undefined): FavoriteTab {
   return "questions";
 }
 
-export const metadata: Metadata = { title: "收藏本" };
+export const metadata: Metadata = {
+  title: "收藏本",
+  description: "集中管理收藏的歷屆考題、知識頁段落與比較表，隨時重做或複習",
+};
 
 export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const searchParams = await props.searchParams;

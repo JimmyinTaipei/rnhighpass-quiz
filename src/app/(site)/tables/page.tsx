@@ -14,7 +14,10 @@ import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { CATEGORY_LABELS, type KnowledgeCategory } from "@/lib/knowledge/types";
 import { pairForKb, pairForPdf } from "@/lib/table-pairs";
 
-export const metadata = { title: "比較表" };
+export const metadata = {
+  title: "比較表",
+  description: "依科目與章節整理護理國考高頻比較表與知識庫表格，支援快速篩選與匯出 PDF",
+};
 
 export default async function TablesPage(props: PageProps<"/tables">) {
   const [searchParams, tables, subjects, chapters, counts, kbIndex] = await Promise.all([

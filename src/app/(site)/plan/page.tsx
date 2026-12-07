@@ -23,6 +23,7 @@ import type { Chapter } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "考試目標",
+  description: "設定護理師國考與學校期中期末考目標，追蹤倒數天數、歷屆考卷進度與章節弱點",
 };
 
 function addDaysIso(baseIso: string, deltaDays: number): string {

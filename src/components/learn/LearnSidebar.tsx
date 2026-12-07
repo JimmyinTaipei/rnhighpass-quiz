@@ -90,7 +90,7 @@ export function LearnSidebar({ groups }: { groups: LearnNavGroup[] }) {
       </details>
 
       <aside className="hidden lg:block xl:col-start-1 xl:w-[240px] xl:justify-self-end">
-        <nav aria-label="知識庫分類" className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pr-1">
+        <nav aria-label="知識庫分類" className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pb-10 pr-1">
           {header}
           {list}
         </nav>

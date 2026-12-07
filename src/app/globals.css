@@ -286,10 +286,9 @@ body {
 @media (min-width: 1024px) { .hb-cover { display: block; } }
 /* 手機：兩本從左右下角的海裡探出頭(蓋掉桌機的 inline 位置) */
 @media (max-width: 767px) {
-  /* 雲都放在標題上方的空白：左邊的雲原本在 30% 高會壓到副標題；
-     右邊的雲在內容較多(例如「這個功能需要登入」)時會碰到標題，所以兩朵都縮小上移、左右錯開 */
-  .hb-cloud--a { top: 3%; width: 116px; }
-  .hb-cloud--b { top: 1%; width: 88px; }
+  /* 雲用固定像素定位在頂端左右角（避免頁面變長時百分比 top 往下掉壓到標題） */
+  .hb-cloud--a { top: 6px; right: -28px; width: 88px; opacity: 0.7; }
+  .hb-cloud--b { top: 4px; left: -20px; width: 72px; opacity: 0.7; }
   .hb-cover[data-peek] {
     display: block; width: 74px !important;
     top: auto !important; bottom: calc(var(--hb-wave-h) - 48px);
@@ -299,7 +298,7 @@ body {
 }
 /* 最窄的手機(320px)標題會碰到右邊的雲，再縮一點 */
 @media (max-width: 359px) {
-  .hb-cloud--a { top: 1%; width: 84px; }
+  .hb-cloud--a { top: 4px; width: 72px; }
 }
 
 .hb-waves {
@@ -471,6 +470,14 @@ body {
 .kb-heading[data-flash] { animation: kb-flash 1.8s ease-out; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
   .kb-heading[data-flash] { animation: none; }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ===== 手機的原生手感(見 skills-main/skills/mobile-native) =====

@@ -99,31 +99,33 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
 export function Tabs<T extends string>({ label, tabs, value, onChange, idPrefix = "tab", className }: { label: string; tabs: Choice<T>[]; value: T; onChange?: (v: T) => void; idPrefix?: string; className?: string }) {
   const { group, onKeyDown } = useArrowKeys(tabs, value, onChange);
   return (
-    <div ref={group} role="tablist" aria-label={label} onKeyDown={onKeyDown} className={cn("flex gap-1 overflow-x-auto border-b border-line", className)}>
-      {tabs.map((t) => {
-        const on = t.value === value;
-        const props = {
-          id: `${idPrefix}-${t.value}`,
-          role: "tab",
-          "aria-selected": on,
-          tabIndex: on ? 0 : -1,
-          className: cn(
-            "-mb-px inline-flex min-h-(--tap) items-center border-b-2 px-3 text-ui whitespace-nowrap no-underline transition-colors duration-(--dur-fast)",
-            FOCUS,
-            "focus-visible:-outline-offset-2",
-            on ? "border-subj-accent font-semibold text-subj-deep" : "border-transparent text-ink-muted hover:text-ink-strong",
-          ),
-        } as const;
-        return t.href ? (
-          <Link key={t.value} href={t.href} scroll={false} {...props}>
-            {t.label}
-          </Link>
-        ) : (
-          <button key={t.value} type="button" onClick={() => onChange?.(t.value)} {...props}>
-            {t.label}
-          </button>
-        );
-      })}
+    <div className={cn("border-b border-line", className)}>
+      <div ref={group} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="no-scrollbar -mb-px flex gap-1 overflow-x-auto overflow-y-hidden">
+        {tabs.map((t) => {
+          const on = t.value === value;
+          const props = {
+            id: `${idPrefix}-${t.value}`,
+            role: "tab",
+            "aria-selected": on,
+            tabIndex: on ? 0 : -1,
+            className: cn(
+              "inline-flex min-h-(--tap) shrink-0 items-center border-b-2 px-3 text-ui whitespace-nowrap no-underline transition-colors duration-(--dur-fast)",
+              FOCUS,
+              "focus-visible:-outline-offset-2",
+              on ? "border-subj-accent font-semibold text-subj-deep" : "border-transparent text-ink-muted hover:text-ink-strong",
+            ),
+          } as const;
+          return t.href ? (
+            <Link key={t.value} href={t.href} scroll={false} {...props}>
+              {t.label}
+            </Link>
+          ) : (
+            <button key={t.value} type="button" onClick={() => onChange?.(t.value)} {...props}>
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

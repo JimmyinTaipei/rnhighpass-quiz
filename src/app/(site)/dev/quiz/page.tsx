@@ -50,7 +50,7 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-      <p className="mb-3 rounded-btn bg-warning/10 px-3 py-1.5 text-xs text-warning">
+      <p className="mb-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
         開發用預覽：不登入、不記錄作答
       </p>
       <ChapterQuizRunner

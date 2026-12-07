@@ -112,7 +112,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
               href={searchHref({ q: tag, scope: "knowledge" })}
               className="text-ui text-ink-muted hover:text-blue-deep hover:underline"
             >
-              另有 {kbOther.length} 篇相關知識頁(藥物、檢驗)
+              另有 {kbOther.length} 篇相關知識頁（藥物、檢驗）
             </Link>
           )}
         </div>

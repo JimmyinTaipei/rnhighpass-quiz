@@ -12,6 +12,13 @@ import {
   parsePaperSlug,
 } from "@/lib/mock-exam/labels";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "國考模擬",
+  description: "仿考選部電腦化測驗介面，選擇歷屆梯次與考科進行護理師國考全真計時模擬考",
+};
+
 export default async function MockExamHome(props: PageProps<"/mock-exam/select">) {
   const mockSite = isMockOnly();
   if (!mockSite) await requireUser("/mock-exam/select");

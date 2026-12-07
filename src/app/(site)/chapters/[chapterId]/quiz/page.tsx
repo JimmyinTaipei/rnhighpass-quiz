@@ -19,6 +19,24 @@ import { resolveSittingFilter, scopeRangeLabel } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
 import { isFiltering, matchesSitting, parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
 
+import type { Metadata } from "next";
+
+export async function generateMetadata(
+  props: PageProps<"/chapters/[chapterId]/quiz">,
+): Promise<Metadata> {
+  const { chapterId } = await props.params;
+  const chapterIdNum = Number(chapterId);
+  if (!Number.isInteger(chapterIdNum)) return { title: "章節測驗" };
+  const chapter = await getChapter(chapterIdNum);
+  if (!chapter) return { title: "章節測驗" };
+  const subject = await getSubject(chapter.subject_id);
+  const label = `${subject ? `${subject.name} ` : ""}${chapter.chapter_no} ${chapter.title}`;
+  return {
+    title: `測驗：${label}`,
+    description: `線上練習 ${label} 的護理師國考歷屆試題與詳解`,
+  };
+}
+
 export default async function ChapterQuizPage(
   props: PageProps<"/chapters/[chapterId]/quiz">,
 ) {
