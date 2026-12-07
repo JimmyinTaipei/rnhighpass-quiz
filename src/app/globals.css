@@ -3,6 +3,12 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --scroll-top-mobile-offset: 1rem;
+}
+
+/* 頁面有 TocDrawer（手機右下角「目錄」鈕）時，讓回到頂端鈕上移避開 */
+:root[data-has-toc-drawer] {
+  --scroll-top-mobile-offset: 3.75rem;
 }
 
 /* ===== 各科色票 =====

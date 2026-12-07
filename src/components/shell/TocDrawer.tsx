@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { List } from "lucide-react";
 import { Sheet } from "@/components/ui/overlays";
 import { useHideOnScrollDown } from "@/lib/use-hide-on-scroll";
@@ -11,6 +12,8 @@ import { useHideOnScrollDown } from "@/lib/use-hide-on-scroll";
  */
 /** 目錄欄出現時就不需要這顆鈕。知識頁看視窗寬度(lg)；章節頁看內容區寬度(容器查詢，右側知識面板打開時會變窄) */
 const HIDE = { lg: "lg:hidden", container: "@3xl:hidden" } as const;
+
+let mountedTocDrawers = 0;
 
 export function TocDrawer({
   open,
@@ -28,6 +31,18 @@ export function TocDrawer({
   title?: string;
 }) {
   const hidden = useHideOnScrollDown();
+
+  useEffect(() => {
+    mountedTocDrawers += 1;
+    document.documentElement.dataset.hasTocDrawer = "true";
+    return () => {
+      mountedTocDrawers -= 1;
+      if (mountedTocDrawers <= 0) {
+        mountedTocDrawers = 0;
+        delete document.documentElement.dataset.hasTocDrawer;
+      }
+    };
+  }, []);
   return (
     <>
       <button
