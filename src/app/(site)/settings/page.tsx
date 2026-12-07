@@ -48,12 +48,22 @@ export default function SettingsPage() {
       </section>
 
       <section id="help" className="mb-6 scroll-mt-6">
-        <SectionTitle className="px-1">說明</SectionTitle>
-        <ListCard label="使用說明">
+        <SectionTitle className="px-1">說明與支援</SectionTitle>
+        <ListCard label="說明與支援">
           <ListRow
             href="/guide"
             title="使用說明"
             meta="把網站加入主畫面等操作教學"
+          />
+          <ListRow
+            href="/report"
+            title="問題回報"
+            meta="回報題目錯誤、版面問題或使用建議"
+          />
+          <ListRow
+            href="/privacy"
+            title="隱私與資料"
+            meta="資料保存方式、本機紀錄與帳號刪除說明"
           />
         </ListCard>
       </section>

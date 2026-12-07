@@ -4,6 +4,7 @@ import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AnswerOutboxSync } from "@/components/shell/AnswerOutboxSync";
 import { AppSidebar } from "@/components/shell/AppSidebar";
+import { ChangelogBanner } from "@/components/shell/ChangelogBanner";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
 import { NavHistoryTracker } from "@/components/shell/NavHistoryTracker";
@@ -44,6 +45,8 @@ export default function SiteLayout({
                 {/* iPad 狀態列與霧化帶實心底(globals.css .safe-top-strip)，高度是 --chrome-top，一般瀏覽器是 0 */}
                 <div aria-hidden className="safe-top-strip sticky top-0 z-30 h-(--chrome-top) shrink-0 bg-page" />
                 {/* 電腦版的返回在各頁標題左邊(TitleBack)，手機用上面 MobileTopBar 的返回鍵 */}
+                {/* 版本更新通知橫條：有未讀 changelog 更新時顯示，點進 /changelog 或點關閉記進 localStorage */}
+                <ChangelogBanner />
                 {/* 國考目標生命週期：登入同步本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
                 <PlanLifecycle />
                 {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}
