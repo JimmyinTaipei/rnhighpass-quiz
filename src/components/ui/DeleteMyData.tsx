@@ -15,6 +15,12 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
 import { Button, Notice, TextField } from "./primitives";
 
+function formatDeleteError(reason?: string): string {
+  if (reason === "not_logged_in") return "登入已過期，請重新登入後再試";
+  if (reason && /[\u4e00-\u9fff]/.test(reason)) return reason;
+  return "刪除失敗，請確認網路連線後再試一次";
+}
+
 /** 刪除自己所有作答紀錄、收藏與考試目標。要手動輸入「刪除」才會送出。 */
 export function DeleteMyData({ userId }: { userId?: string | null }) {
   const viewer = useViewer();
@@ -53,9 +59,13 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
               loading={isPending}
               onClick={() =>
                 startTransition(async () => {
-                  const res = await deleteMyData(text);
-                  setMsg(res.ok ? "已刪除。" : `刪除失敗：${res.reason}`);
-                  if (res.ok) {
+                  try {
+                    const res = await deleteMyData(text);
+                    if (!res.ok) {
+                      setMsg(formatDeleteError(res.reason));
+                      return;
+                    }
+                    setMsg("已刪除。");
                     const uid = userId ?? viewer.userId;
                     clearOutbox(uid);
                     clearUserMockExamStorage(uid);
@@ -66,6 +76,8 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                     await Promise.all([viewer.refresh(), favorites?.refresh()]);
                     setText("");
                     setOpen(false);
+                  } catch {
+                    setMsg("連線異常，無法刪除紀錄。請確認網路連線後再試一次");
                   }
                 })
               }

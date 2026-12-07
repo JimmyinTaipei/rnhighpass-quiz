@@ -5,7 +5,7 @@ import { ArrowUpRight, Table2, X } from "lucide-react";
 import type { ComparisonTable } from "@/lib/types";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ComparisonTableView } from "./ComparisonTableView";
-import { FOCUS, IconButton, LinkButton, Notice, Spinner } from "@/components/ui/primitives";
+import { Button, FOCUS, IconButton, LinkButton, Notice, Spinner } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
 interface TableModalLinkProps {
@@ -82,7 +82,10 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          if (error) setError(false);
+          setOpen(true);
+        }}
         className={cn(
           FOCUS,
           variant === "card"
@@ -127,7 +130,16 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
 
             <div className="p-4">
               {error ? (
-                <Notice tone="incorrect">比較表載入失敗，請確認網路連線後再試一次</Notice>
+                <Notice
+                  tone="incorrect"
+                  action={
+                    <Button type="button" variant="plain" onClick={() => setError(false)}>
+                      再試一次
+                    </Button>
+                  }
+                >
+                  比較表載入失敗，請確認網路連線後再試一次
+                </Notice>
               ) : !table ? (
                 <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
                   <Spinner label="載入中" /> 載入中…

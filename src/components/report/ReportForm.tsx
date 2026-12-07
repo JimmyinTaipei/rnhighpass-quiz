@@ -79,22 +79,32 @@ export function ReportForm({
   const submit = () => {
     setResult(null);
     startTransition(async () => {
-      const res = await submitReport({
-        category,
-        message,
-        questionId: questionId ?? null,
-        tableId: tableId ?? null,
-        pagePath: pagePath ?? window.location.pathname + window.location.search,
-      });
-      setResult(
-        res.ok
-          ? { ok: true, text: "已收到回報，謝謝！處理進度可以在「回報錯誤」頁查看。" }
-          : {
-              ok: false,
-              text: res.reason === "not_logged_in" ? "請先登入" : (res.reason ?? "送出失敗"),
-            },
-      );
-      if (res.ok) setMessage("");
+      try {
+        const res = await submitReport({
+          category,
+          message,
+          questionId: questionId ?? null,
+          tableId: tableId ?? null,
+          pagePath: pagePath ?? window.location.pathname + window.location.search,
+        });
+        setResult(
+          res.ok
+            ? { ok: true, text: "已收到回報，謝謝！處理進度可以在「回報錯誤」頁查看" }
+            : {
+                ok: false,
+                text:
+                  res.reason === "not_logged_in"
+                    ? "登入已過期，請重新登入後再試"
+                    : (res.reason ?? "送出失敗，請稍後再試"),
+              },
+        );
+        if (res.ok) setMessage("");
+      } catch {
+        setResult({
+          ok: false,
+          text: "連線異常，無法送出回報。請確認網路連線後再試一次",
+        });
+      }
     });
   };
 
@@ -124,8 +134,13 @@ export function ReportForm({
         rows={4}
         placeholder={questionId ? "例如：答案應該是 C，依據是…" : "例如：這段的劑量和最新指引不同，依據是…"}
       />
-      <div className="mt-1 mb-3 text-right text-meta text-ink-muted tabular-nums">
-        {length} / {REPORT_MESSAGE_MAX}
+      <div className="mt-1 mb-3 flex items-center justify-between gap-2 text-meta text-ink-muted">
+        <span>
+          {length < REPORT_MESSAGE_MIN ? `至少輸入 ${REPORT_MESSAGE_MIN} 字` : ""}
+        </span>
+        <span className="tabular-nums">
+          {length} / {REPORT_MESSAGE_MAX}
+        </span>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button

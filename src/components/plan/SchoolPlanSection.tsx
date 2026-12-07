@@ -106,15 +106,23 @@ export function SchoolPlanSection({
     }
 
     startDelete(async () => {
-      const res = await deleteSchoolPlan(deleteTarget.id);
-      if (!res.ok) {
-        setDeleteError(res.reason);
-        return;
+      try {
+        const res = await deleteSchoolPlan(deleteTarget.id);
+        if (!res.ok) {
+          setDeleteError(
+            res.code === "not_logged_in"
+              ? "登入已過期，請重新登入後再試"
+              : res.reason,
+          );
+          return;
+        }
+        setDeleteTarget(null);
+        toast("已刪除學校考試目標，作答紀錄會保留");
+        await viewer.refresh();
+        router.refresh();
+      } catch {
+        setDeleteError("連線異常，無法刪除學校考試目標。請確認網路連線後再試一次");
       }
-      setDeleteTarget(null);
-      toast("已刪除學校考試目標，作答紀錄會保留");
-      await viewer.refresh();
-      router.refresh();
     });
   };
 

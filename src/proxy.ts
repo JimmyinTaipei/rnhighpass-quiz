@@ -5,6 +5,29 @@ import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
 import { mergedKnowledgeTableRedirect } from '@/lib/table-pairs'
 
+const PROXY_AUTH_TIMEOUT_MS = 3500
+
+function fetchWithTimeout(input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(new Error('Supabase auth timeout')), PROXY_AUTH_TIMEOUT_MS)
+  const upstream = init?.signal
+  const onUpstreamAbort = () => controller.abort(upstream?.reason)
+
+  if (upstream) {
+    if (upstream.aborted) {
+      clearTimeout(timer)
+      controller.abort(upstream.reason)
+    } else {
+      upstream.addEventListener('abort', onUpstreamAbort, { once: true })
+    }
+  }
+
+  return fetch(input, { ...init, signal: controller.signal }).finally(() => {
+    clearTimeout(timer)
+    upstream?.removeEventListener('abort', onUpstreamAbort)
+  })
+}
+
 // Next.js 16 把 middleware.ts 改名為 proxy.ts(export 函式名稱也改成 proxy)。
 // 這裡負責每個請求前刷新 Supabase session,維持登入狀態。
 export async function proxy(request: NextRequest) {
@@ -60,6 +83,7 @@ export async function proxy(request: NextRequest) {
     supabaseUrl,
     supabaseAnonKey,
     {
+      global: { fetch: fetchWithTimeout },
       cookieOptions: { secure: process.env.NODE_ENV === 'production' },
       cookies: {
         getAll() {
@@ -78,9 +102,35 @@ export async function proxy(request: NextRequest) {
     }
   )
 
-  // 觸發 token 刷新(過期時會透過 setAll 寫回新 cookie)
-  const { data } = await supabase.auth.getClaims()
-  const isLoggedIn = !!data?.claims
+  // 觸發 token 刷新(過期時會透過 setAll 寫回新 cookie)；外加短逾時與 try/catch，
+  // Supabase 變慢或故障時公開頁降級為未登入繼續渲染，避免整頁 500（K-1）。
+  let isLoggedIn = false
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+  try {
+    const claimsPromise = supabase.auth.getClaims()
+    // 若 Promise.race 先由逾時結束，確保後續 rejection 不會變成 unhandledRejection
+    claimsPromise.catch(() => {})
+    const result = await Promise.race([
+      claimsPromise,
+      new Promise<null>((resolve) => {
+        timeoutId = setTimeout(() => resolve(null), PROXY_AUTH_TIMEOUT_MS + 500)
+      }),
+    ])
+    if (result === null) {
+      console.warn('[proxy] getClaims timed out; degrading to unauthenticated')
+    } else if (result.error) {
+      console.warn('[proxy] getClaims returned error; degrading to unauthenticated')
+    } else {
+      isLoggedIn = !!result.data?.claims
+    }
+  } catch (err) {
+    console.warn(
+      '[proxy] getClaims failed; degrading to unauthenticated:',
+      err instanceof Error ? err.message : 'unknown',
+    )
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId)
+  }
 
   // 舊版「我的題本」收藏分頁網址轉到「收藏本」(未登入也會先轉成新網址，登入後直接落到新頁)
   const { pathname, search, searchParams } = request.nextUrl

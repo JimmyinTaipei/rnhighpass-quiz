@@ -10,14 +10,23 @@ import { NextRequest, NextResponse } from "next/server.js";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../../", import.meta.url));
-function load(file, mocks = {}, envOverrides = {}) {
+function load(file, mocks = {}, envOverrides = {}, globalOverrides = {}) {
   const code = ts.transpileModule(readFileSync(resolve(root, file), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
   const exports = {};
   runInNewContext(code, {
-    exports, URL, Response, process: { env: { NEXT_PUBLIC_SUPABASE_URL: "https://test.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: "test", NODE_ENV: "development", ...envOverrides } },
+    exports,
+    URL,
+    Response,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    console,
+    fetch,
+    process: { env: { NEXT_PUBLIC_SUPABASE_URL: "https://test.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: "test", NODE_ENV: "development", ...envOverrides } },
     require: (name) => mocks[name] ?? require(name),
+    ...globalOverrides,
   });
   return exports;
 }
@@ -436,4 +445,67 @@ test("all three Supabase clients set cookieOptions.secure only in production", a
     browserMod.createClient();
     assert.equal(seenBrowser?.secure, expected, `supabase (${env})`);
   }
+});
+
+test("proxy degrades gracefully on getClaims rejection or error without returning 500", async () => {
+  const failingProxy = load("src/proxy.ts", {
+    "next/server": { NextResponse },
+    "@/lib/routes": routes,
+    "@/lib/site-redirect": redirects,
+    "@/lib/site-mode": { isMockOnly: () => false },
+    "@/lib/table-pairs": tablePairs,
+    "@supabase/ssr": {
+      createServerClient: () => ({
+        auth: {
+          getClaims: async () => {
+            throw new Error("Supabase network timeout");
+          },
+        },
+      }),
+    },
+  }).proxy;
+
+  // Public page degrades to unauthenticated and continues rendering (200)
+  const pub = await failingProxy(request("/subjects"));
+  assert.equal(pub.status, 200);
+  assert.equal(pub.headers.get("location"), null);
+
+  // Protected page fails closed and redirects to login instead of 500
+  const prot = await failingProxy(request("/mistakes"));
+  assert.equal(prot.status, 307);
+  assert.equal(prot.headers.get("location"), "http://macbook-air.local:3000/?next=%2Fmistakes");
+});
+
+test("proxy degrades gracefully on getClaims timeout without unhandled rejections", async () => {
+  let rejectLate;
+  const slowProxy = load(
+    "src/proxy.ts",
+    {
+      "next/server": { NextResponse },
+      "@/lib/routes": routes,
+      "@/lib/site-redirect": redirects,
+      "@/lib/site-mode": { isMockOnly: () => false },
+      "@/lib/table-pairs": tablePairs,
+      "@supabase/ssr": {
+        createServerClient: () => ({
+          auth: {
+            getClaims: () =>
+              new Promise((_resolve, reject) => {
+                rejectLate = reject;
+              }),
+          },
+        }),
+      },
+    },
+    {},
+    {
+      setTimeout: (fn) => setTimeout(fn, 15),
+    },
+  ).proxy;
+
+  const pub = await slowProxy(request("/subjects"));
+  assert.equal(pub.status, 200);
+  // Late rejection after timeout must not trigger unhandledRejection
+  rejectLate(new Error("late abort"));
+  await new Promise((r) => setTimeout(r, 20));
 });

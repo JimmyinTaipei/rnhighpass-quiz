@@ -173,22 +173,30 @@ function NationalPlanFormInner({
     }
 
     startTransition(async () => {
-      const result = await saveNationalPlan({
-        planId: existingPlan?.id ?? null,
-        examDate,
-        scope: currentScope,
-      });
-      if (!result.ok) {
-        setSubmitError(result.reason);
-        return;
+      try {
+        const result = await saveNationalPlan({
+          planId: existingPlan?.id ?? null,
+          examDate,
+          scope: currentScope,
+        });
+        if (!result.ok) {
+          setSubmitError(
+            result.code === "not_logged_in"
+              ? "登入已過期，請重新登入後再試"
+              : result.reason,
+          );
+          return;
+        }
+        if (syncGlobal) {
+          setPreference("scope", sittingScope);
+        }
+        await viewer.refresh();
+        // 修改：回國考目標頁看結果；第一次建立：回首頁看新的目標卡
+        router.push(isEdit ? "/plan" : "/");
+        router.refresh();
+      } catch {
+        setSubmitError("連線異常，無法儲存國考目標。請確認網路連線後再試一次");
       }
-      if (syncGlobal) {
-        setPreference("scope", sittingScope);
-      }
-      await viewer.refresh();
-      // 修改：回國考目標頁看結果；第一次建立：回首頁看新的目標卡
-      router.push(isEdit ? "/plan" : "/");
-      router.refresh();
     });
   };
 
