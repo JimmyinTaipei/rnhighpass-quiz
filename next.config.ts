@@ -7,6 +7,7 @@ const bonjourName = process.platform === "darwin" && /^[a-z0-9](?:[a-z0-9-]*[a-z
   : null;
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Allow this machine's current private IPv4 addresses for same-Wi-Fi phone testing.
   // Exact local addresses and this Mac's local hostname only; never allow every
   // LAN origin or affect production. A hostname is needed for OAuth callbacks.
@@ -27,7 +28,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/learn/system/fluid-acid-base", destination: "/learn/system/renal", permanent: true }];
   },
-  // 基本的安全標頭：禁止 MIME sniffing、不被其他網站嵌入 iframe
+  // 基本的安全標頭：禁止 MIME sniffing、限制高風險權限、HSTS、禁止被其他網站嵌入 iframe
   async headers() {
     return [
       {
@@ -36,6 +37,10 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // 先設短週期（1 天），上線穩定後再拉長；不加 includeSubDomains、不加 preload
+          { key: "Strict-Transport-Security", value: "max-age=86400" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           // 【發布當天拿掉】封測期間不讓搜尋引擎收錄（public/_headers 也要一起刪）
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],

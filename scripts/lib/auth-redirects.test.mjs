@@ -10,13 +10,13 @@ import { NextRequest, NextResponse } from "next/server.js";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../../", import.meta.url));
-function load(file, mocks = {}) {
+function load(file, mocks = {}, envOverrides = {}) {
   const code = ts.transpileModule(readFileSync(resolve(root, file), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
   const exports = {};
   runInNewContext(code, {
-    exports, URL, process: { env: { NEXT_PUBLIC_SUPABASE_URL: "https://test.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: "test", NODE_ENV: "development" } },
+    exports, URL, process: { env: { NEXT_PUBLIC_SUPABASE_URL: "https://test.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: "test", NODE_ENV: "development", ...envOverrides } },
     require: (name) => mocks[name] ?? require(name),
   });
   return exports;
@@ -137,4 +137,50 @@ test("proxy ignores untrusted Host and preserves production request origin", () 
   assert.equal(redirects.redirectFromProxy("/", foreign).headers.get("location"), "http://0.0.0.0:3000/");
   const production = new NextRequest("https://quiz.example/mistakes", { headers: { host: "evil.example" } });
   assert.equal(redirects.redirectFromProxy("/", production).headers.get("location"), "https://quiz.example/");
+});
+
+test("all three Supabase clients set cookieOptions.secure only in production", async () => {
+  for (const [env, expected] of [["development", false], ["production", true]]) {
+    let seenProxy;
+    const proxyMod = load("src/proxy.ts", {
+      "next/server": { NextResponse },
+      "@/lib/routes": routes,
+      "@/lib/site-redirect": redirects,
+      "@/lib/site-mode": { isMockOnly: () => false },
+      "@/lib/table-pairs": tablePairs,
+      "@supabase/ssr": {
+        createServerClient: (_url, _key, options) => {
+          seenProxy = options?.cookieOptions;
+          return { auth: { getClaims: async () => ({ data: { claims: null } }) } };
+        },
+      },
+    }, { NODE_ENV: env });
+    await proxyMod.proxy(request("/"));
+    assert.equal(seenProxy?.secure, expected, `proxy (${env})`);
+
+    let seenServer;
+    const serverMod = load("src/lib/supabase-server.ts", {
+      "next/headers": { cookies: async () => ({ getAll: () => [], set: () => {} }) },
+      "@supabase/ssr": {
+        createServerClient: (_url, _key, options) => {
+          seenServer = options?.cookieOptions;
+          return {};
+        },
+      },
+    }, { NODE_ENV: env });
+    await serverMod.createClient();
+    assert.equal(seenServer?.secure, expected, `supabase-server (${env})`);
+
+    let seenBrowser;
+    const browserMod = load("src/lib/supabase.ts", {
+      "@supabase/ssr": {
+        createBrowserClient: (_url, _key, options) => {
+          seenBrowser = options?.cookieOptions;
+          return {};
+        },
+      },
+    }, { NODE_ENV: env });
+    browserMod.createClient();
+    assert.equal(seenBrowser?.secure, expected, `supabase (${env})`);
+  }
 });
