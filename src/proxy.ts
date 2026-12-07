@@ -18,6 +18,18 @@ export async function proxy(request: NextRequest) {
     return redirectFromProxy('/mock-exam', request)
   }
 
+  // 正式環境直接對 /dev/* 回傳 HTTP 404，不渲染頁面也不刷新 Supabase session
+  // （避免 (site)/loading.tsx 串流成 200 soft-404 並露出 <title>）；開發環境照舊，/admin/* 不動。
+  if (process.env.NODE_ENV === 'production') {
+    const { pathname } = request.nextUrl
+    if (pathname === '/dev' || pathname.startsWith('/dev/')) {
+      return new NextResponse('Not Found', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8' },
+      })
+    }
+  }
+
   // 已合併的知識頁表格網址 `/tables/knowledge/<kb-…>` 307 轉到比較表正式頁 `/tables/<tbl_…>`（公開頁，免先打一次 Supabase）
   const canonicalTableTarget = mergedKnowledgeTableRedirect(request.nextUrl.pathname, request.nextUrl.search)
   if (canonicalTableTarget) {

@@ -353,6 +353,38 @@ test("merged /tables/knowledge/<kb> redirects 307 to /tables/<tbl> and preserves
   assert.equal(kbOnly.headers.get("location"), null);
 });
 
+test("proxy blocks /dev/* with HTTP 404 in production, allows in development, and leaves /admin/* untouched", async () => {
+  let prodSupabaseCalls = 0;
+  const prodProxy = load("src/proxy.ts", {
+    "next/server": { NextResponse },
+    "@/lib/routes": routes,
+    "@/lib/site-redirect": redirects,
+    "@/lib/site-mode": { isMockOnly: () => false },
+    "@/lib/table-pairs": tablePairs,
+    "@supabase/ssr": {
+      createServerClient: () => {
+        prodSupabaseCalls++;
+        return { auth: { getClaims: async () => ({ data: { claims: null } }) } };
+      },
+    },
+  }, { NODE_ENV: "production" }).proxy;
+
+  for (const p of ["/dev", "/dev/ui", "/dev/favorites", "/dev/mistakes"]) {
+    const res = await prodProxy(request(p));
+    assert.equal(res.status, 404, `production ${p}`);
+  }
+  assert.equal(prodSupabaseCalls, 0, "production /dev/* must return 404 before Supabase auth");
+
+  // /admin/* is untouched in production (proceeds normally through proxy)
+  const adminRes = await prodProxy(request("/admin/reports"));
+  assert.equal(adminRes.status, 200);
+  assert.equal(prodSupabaseCalls, 1);
+
+  // Development keeps /dev/* working as before
+  const devRes = await proxy()(request("/dev/ui"));
+  assert.equal(devRes.status, 200);
+});
+
 test("proxy ignores untrusted Host and preserves production request origin", () => {
   const foreign = new NextRequest("http://0.0.0.0:3000/mistakes", { headers: { host: "evil.example" } });
   assert.equal(redirects.redirectFromProxy("/", foreign).headers.get("location"), "http://0.0.0.0:3000/");

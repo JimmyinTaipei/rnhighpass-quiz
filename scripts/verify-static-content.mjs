@@ -97,6 +97,9 @@ function installTsHooks() {
         }
         if (filePath.endsWith(".json")) {
           const raw = fs.readFileSync(filePath, "utf8");
+          if (context.importAttributes?.type === "json") {
+            return { format: "json", source: raw, shortCircuit: true };
+          }
           return { format: "module", source: `export default ${raw};`, shortCircuit: true };
         }
       }
@@ -515,13 +518,19 @@ async function verifyData({ quick, contentDir, log }) {
 
   await testFn("chapters↔papers cross-check", chapterQIds, async ({ cid, qids, chQs }) => {
     const fromPapers = await staticSource.getQuestionsByIds(qids);
-    // 剝除非 Question 鍵後比對（兩者皆已依 en_US 排序）
+    const pgCollator = new Intl.Collator("en-US");
+    // 對齊 static-source.ts 的 toQuestion()：剝除非 Question 鍵，有題幹掃描圖時附帶排序後的檔名陣列 images
     const strip = (e) => {
       const copy = { ...e };
+      const stemImages = (e.images ?? [])
+        .filter((img) => img.source_kind === "scanned_exam" && img.option_letter === null)
+        .map((img) => img.filename)
+        .sort((a, b) => pgCollator.compare(a, b));
       delete copy.tags;
       delete copy.chapters;
       delete copy.table_ids;
-      delete copy.images;
+      if (stemImages.length > 0) copy.images = stemImages;
+      else delete copy.images;
       return copy;
     };
     const diff = deepDiff(chQs.map(strip), fromPapers);
@@ -894,6 +903,7 @@ async function stopServer(proc) {
 async function verifyPages({ quick, port, contentDir, log }) {
   installTsHooks();
   const { createStaticSource } = await import(pathToFileURL(path.join(ROOT, "src/lib/content/static-source.ts")).href);
+  const { favoriteTableIdForPdf } = await import(pathToFileURL(path.join(ROOT, "src/lib/table-pairs.ts")).href);
   const staticSource = createStaticSource(makeDirReader(contentDir));
   const pages = buildPageList({ quick, contentDir });
 
@@ -933,7 +943,10 @@ async function verifyPages({ quick, port, contentDir, log }) {
         try {
           const parsed = JSON.parse(body);
           const expectedTable = await staticSource.getTable(spec.tableId);
-          const diff = deepDiff(expectedTable, parsed);
+          const expectedPayload = expectedTable
+            ? { ...expectedTable, favoriteId: favoriteTableIdForPdf(expectedTable.id) }
+            : null;
+          const diff = deepDiff(expectedPayload, parsed);
           if (diff) problems.push(`API JSON 不符：${diff}`);
         } catch (err) {
           problems.push(`JSON 解析失敗：${err.message}`);
