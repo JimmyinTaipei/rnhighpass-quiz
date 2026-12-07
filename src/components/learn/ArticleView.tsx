@@ -169,6 +169,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
     otherChaptersByQuestion,
     diseaseTagsByQuestion,
     isLoggedIn: !!user,
+    userId: user?.id ?? null,
     devMode,
     // 知識庫來源是 repo 的 .md，只有本機 next dev 能改(見 knowledge-edit-actions.ts)
     editSlug: devMode && process.env.NODE_ENV === "development" ? slug : null,

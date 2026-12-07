@@ -88,10 +88,13 @@ async function main() {
   const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
 
   const {
+    ANSWER_OUTBOX_LOCK_TTL_MS,
     ANSWER_OUTBOX_MAX,
     ANSWER_OUTBOX_MAX_AGE_MS,
     ANSWER_OUTBOX_MAX_TRIES,
     answerOutboxKey,
+    answerOutboxLockName,
+    answerOutboxStorageLockKey,
     chunkOutboxForSubmit,
     clearLegacyOutbox,
     clearOutbox,
@@ -129,7 +132,8 @@ async function main() {
       ANSWER_OUTBOX_MAX,
       NOW,
     );
-    assert.equal(res.length, 2);
+    assert.equal(res.written, true);
+    assert.equal(res.entries.length, 2);
     assert.deepEqual(readOutbox(USER_A, store, NOW), [
       { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000, tries: 0 },
       { questionId: "114-3_FA_002", selectedOption: "B", at: NOW - 1000, tries: 0 },
@@ -173,9 +177,13 @@ async function main() {
     assert.equal(bCalls, 0);
     assert.equal(readOutbox(USER_A, store, NOW).length, 1);
 
-    // 未登入（userId 為 null / 空字串）不讀寫、不產生無 id key
-    enqueueOutbox(null, [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
-    enqueueOutbox("", [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
+    // 未登入（userId 為 null / 空字串）不讀寫、不產生無 id key，並回傳 written: false
+    const noUidNull = enqueueOutbox(null, [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
+    const noUidEmpty = enqueueOutbox("", [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
+    const noUidSpace = enqueueOutbox("   ", [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW }], store, ANSWER_OUTBOX_MAX, NOW);
+    assert.deepEqual(noUidNull, { written: false, entries: [] });
+    assert.deepEqual(noUidEmpty, { written: false, entries: [] });
+    assert.deepEqual(noUidSpace, { written: false, entries: [] });
     assert.equal(store.getItem(LEGACY_ANSWER_OUTBOX_KEY), null);
     assert.equal(store.data.size, 1);
 
@@ -213,9 +221,10 @@ async function main() {
       at: NOW - 5000 + i,
     }));
     const saved = enqueueOutbox(USER_A, rows, store, ANSWER_OUTBOX_MAX, NOW);
-    assert.equal(saved.length, 2000);
-    assert.equal(saved[0].at, NOW - 5000 + 50);
-    assert.equal(saved[saved.length - 1].at, NOW - 5000 + 2049);
+    assert.equal(saved.written, true);
+    assert.equal(saved.entries.length, 2000);
+    assert.equal(saved.entries[0].at, NOW - 5000 + 50);
+    assert.equal(saved.entries[saved.entries.length - 1].at, NOW - 5000 + 2049);
     assert.equal(readOutbox(USER_A, store, NOW).length, 2000);
   });
 
@@ -408,6 +417,203 @@ async function main() {
       store.setItem(answerOutboxKey(USER_A), bad);
       assert.deepEqual(readOutbox(USER_A, store, NOW), []);
     }
+  });
+
+  await test("enqueueOutbox 沒有 storage 或寫入失敗（容量滿／無痕禁用）回傳 written: false", () => {
+    const noStore = enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      null,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    assert.deepEqual(noStore, { written: false, entries: [] });
+
+    const throwingStore = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+      removeItem: () => {},
+    };
+    const quotaFail = enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      throwingStore,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    assert.deepEqual(quotaFail, { written: false, entries: [] });
+
+    const invalidRows = enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "Z", at: NOW }],
+      createMemoryStorage(),
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    assert.deepEqual(invalidRows, { written: false, entries: [] });
+  });
+
+  await test("跨分頁鎖（navigator.locks）：兩個 flush 同時跑只送一次，拿到鎖後才讀 outbox", async () => {
+    const store = createMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    // 模擬標準 Web Locks 排他鎖：同名鎖依序執行
+    const queues = new Map<string, Promise<void>>();
+    const lockNames: string[] = [];
+    const mockLocks: OutboxMod.LockManagerLike = {
+      async request<T>(name: string, callback: () => Promise<T>): Promise<T> {
+        lockNames.push(name);
+        const prev = queues.get(name) ?? Promise.resolve();
+        let release!: () => void;
+        const next = new Promise<void>((resolve) => {
+          release = resolve;
+        });
+        queues.set(name, prev.then(() => next));
+        await prev;
+        try {
+          return await callback();
+        } finally {
+          release();
+        }
+      },
+    };
+
+    let submitCalls = 0;
+    let resolveSubmit!: () => void;
+    const submitGate = new Promise<void>((resolve) => {
+      resolveSubmit = resolve;
+    });
+
+    const submitFn: OutboxMod.SubmitAnswersFn = async () => {
+      submitCalls += 1;
+      await submitGate;
+      return { ok: true };
+    };
+
+    const p1 = flushOutbox(USER_A, submitFn, { storage: store, now: NOW, locks: mockLocks });
+    const p2 = flushOutbox(USER_A, submitFn, { storage: store, now: NOW, locks: mockLocks });
+
+    // 等微任務排入後放行第一次送出
+    await Promise.resolve();
+    resolveSubmit();
+
+    const [r1, r2] = await Promise.all([p1, p2]);
+    assert.deepEqual(lockNames, [answerOutboxLockName(USER_A), answerOutboxLockName(USER_A)]);
+    assert.equal(submitCalls, 1, "兩個同時觸發的 flush 只應呼叫一次 submitAnswers");
+    assert.deepEqual(r1, { ok: true, flushed: 1, remaining: 0 });
+    assert.deepEqual(r2, { ok: true, flushed: 0, remaining: 0 });
+    assert.equal(store.getItem(answerOutboxKey(USER_A)), null);
+  });
+
+  await test("跨分頁退回 localStorage 短鎖：同時跑只送一次，結束釋放鎖", async () => {
+    const store = createMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "B", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    let submitCalls = 0;
+    let resolveSubmit!: () => void;
+    const submitGate = new Promise<void>((resolve) => {
+      resolveSubmit = resolve;
+    });
+    const submitFn: OutboxMod.SubmitAnswersFn = async () => {
+      submitCalls += 1;
+      await submitGate;
+      return { ok: true };
+    };
+
+    const p1 = flushOutbox(USER_A, submitFn, { storage: store, now: NOW, locks: null });
+    assert.ok(store.getItem(answerOutboxStorageLockKey(USER_A)), "執行中應持有 localStorage 短鎖");
+
+    const r2 = await flushOutbox(USER_A, submitFn, { storage: store, now: NOW + 1000, locks: null });
+    assert.deepEqual(r2, { ok: false, flushed: 0, remaining: 1, reason: "locked" });
+    assert.equal(submitCalls, 1);
+
+    resolveSubmit();
+    const r1 = await p1;
+    assert.deepEqual(r1, { ok: true, flushed: 1, remaining: 0 });
+    assert.equal(submitCalls, 1);
+    assert.equal(store.getItem(answerOutboxStorageLockKey(USER_A)), null, "完成後應釋放短鎖");
+  });
+
+  await test("localStorage 短鎖過期（>30 秒）可重新拿鎖補送，且舊分頁結束不誤刪新鎖", async () => {
+    assert.equal(ANSWER_OUTBOX_LOCK_TTL_MS, 30_000);
+    const store = createMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "C", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    // 模擬已當掉分頁殘留的短鎖（到期時間在 NOW + 30s）
+    const lockKey = answerOutboxStorageLockKey(USER_A);
+    store.setItem(lockKey, JSON.stringify({ owner: "crashed-tab", expiresAt: NOW + ANSWER_OUTBOX_LOCK_TTL_MS }));
+
+    // 尚未過期前（NOW + 29,999ms）不可拿鎖
+    let calls = 0;
+    const blocked = await flushOutbox(
+      USER_A,
+      async () => {
+        calls += 1;
+        return { ok: true };
+      },
+      { storage: store, now: NOW + ANSWER_OUTBOX_LOCK_TTL_MS - 1, locks: null },
+    );
+    assert.deepEqual(blocked, { ok: false, flushed: 0, remaining: 1, reason: "locked" });
+    assert.equal(calls, 0);
+
+    // 過期後（NOW + 30,000ms）可接手並成功補送
+    const recovered = await flushOutbox(
+      USER_A,
+      async () => {
+        calls += 1;
+        return { ok: true };
+      },
+      { storage: store, now: NOW + ANSWER_OUTBOX_LOCK_TTL_MS, locks: null },
+    );
+    assert.deepEqual(recovered, { ok: true, flushed: 1, remaining: 0 });
+    assert.equal(calls, 1);
+    assert.equal(store.getItem(lockKey), null);
+
+    // 模擬慢分頁逾時後被另一分頁接手，慢分頁結束時不可刪掉新分頁持有的鎖
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_002", selectedOption: "D", at: NOW + 40_000 }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW + 40_000,
+    );
+    let finishSlow!: () => void;
+    const slowGate = new Promise<void>((resolve) => {
+      finishSlow = resolve;
+    });
+    const slowPromise = flushOutbox(
+      USER_A,
+      async () => {
+        await slowGate;
+        return { ok: false, reason: "network_error" };
+      },
+      { storage: store, now: NOW + 40_000, locks: null },
+    );
+    // 超過 TTL 後，另一分頁接手寫入新 owner 的鎖
+    store.setItem(lockKey, JSON.stringify({ owner: "newer-tab", expiresAt: NOW + 100_000 }));
+    finishSlow();
+    await slowPromise;
+    assert.deepEqual(JSON.parse(store.getItem(lockKey)!), { owner: "newer-tab", expiresAt: NOW + 100_000 });
   });
 
   console.log("\n=== 2. prepareGradedRows 上限與 knownPapers 過濾 ===");

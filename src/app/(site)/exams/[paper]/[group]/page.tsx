@@ -135,6 +135,7 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
             images={images}
             mode="exam"
             isLoggedIn={!!user}
+            userId={user?.id ?? null}
             browseMode={reveal}
             shuffleOptions={false}
             tables={tablesByQuestion.get(question.id)}

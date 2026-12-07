@@ -75,7 +75,11 @@ export function ResultView({
         {saveStatus !== "idle" && (
           <p
             className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
-              saveStatus === "queued" ? "text-warning-ink" : "text-muted"
+              saveStatus === "failed"
+                ? "text-incorrect-ink"
+                : saveStatus === "queued"
+                  ? "text-warning-ink"
+                  : "text-muted"
             }`}
           >
             {ANSWER_SAVE_STATUS_COPY[saveStatus]}

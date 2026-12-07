@@ -270,7 +270,7 @@ function ChapterQuizRunnerInner({
           setSaveStatus("saved");
         }
       } else {
-        enqueueOutbox(
+        const { written } = enqueueOutbox(
           uid,
           rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
         );
@@ -278,7 +278,7 @@ function ChapterQuizRunnerInner({
           rows.forEach((r) => recordedRef.current.delete(r.questionId));
         }
         if (mountedRef.current && roundRef.current === currentRound) {
-          setSaveStatus("queued");
+          setSaveStatus(written ? "queued" : "failed");
         }
       }
     })();
@@ -557,15 +557,30 @@ function ChapterQuizRunnerInner({
           </div>
           {(isLoggedIn || (viewerReady && !viewer.loggedIn && showResultLoginHint)) && (
             <p
-              className={`mt-4 border-t border-line pt-3 text-meta ${
-                saveStatus === "queued" ? "text-warning-ink" : "text-ink-muted"
+              className={`mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-meta ${
+                saveStatus === "failed"
+                  ? "text-incorrect-ink"
+                  : saveStatus === "queued"
+                    ? "text-warning-ink"
+                    : "text-ink-muted"
               }`}
             >
-              {!isLoggedIn
-                ? LOGIN_HINT_COPY.result
-                : saveStatus !== "idle"
-                  ? ANSWER_SAVE_STATUS_COPY[saveStatus]
-                  : "本次沒有作答，未寫入紀錄。"}
+              <span>
+                {!isLoggedIn
+                  ? LOGIN_HINT_COPY.result
+                  : saveStatus !== "idle"
+                    ? ANSWER_SAVE_STATUS_COPY[saveStatus]
+                    : "本次沒有作答，未寫入紀錄。"}
+              </span>
+              {isLoggedIn && saveStatus === "failed" && (
+                <button
+                  type="button"
+                  onClick={flush}
+                  className="relative font-medium underline hover:opacity-80 after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-['']"
+                >
+                  再試一次
+                </button>
+              )}
             </p>
           )}
         </Card>

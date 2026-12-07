@@ -28,6 +28,7 @@ export interface RenderContext {
   otherChaptersByQuestion: Map<string, ChapterRef[]>;
   diseaseTagsByQuestion: Map<string, string[]>;
   isLoggedIn: boolean;
+  userId?: string | null;
   devMode: boolean;
   /** 本機 dev mode 可編輯時為本頁 slug(寫回 .md);否則 null */
   editSlug: string | null;
@@ -142,6 +143,7 @@ function QuestionBlock({
       titlePrefix={titlePrefix}
       anchor={anchor}
       isLoggedIn={ctx.isLoggedIn}
+      userId={ctx.userId}
       devMode={ctx.devMode}
       // 比較表內容由 modal 按需載入，只傳 id 與標題給 client
       tables={Object.fromEntries(

@@ -1,12 +1,18 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswer } from "@/lib/actions";
-import { ANSWER_SAVE_STATUS_COPY, enqueueOutbox, removeOutboxEntries } from "@/lib/answer-outbox";
+import {
+  ANSWER_OUTBOX_FLUSHED_EVENT,
+  ANSWER_SAVE_STATUS_COPY,
+  enqueueOutbox,
+  readOutbox,
+  removeOutboxEntries,
+} from "@/lib/answer-outbox";
 import { LOGIN_HINT_COPY, claimFirstWrongHintForScope } from "@/lib/login-hints";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
@@ -32,6 +38,8 @@ interface QuestionCardProps {
   question: Question;
   mode?: string;
   isLoggedIn: boolean;
+  /** 登入使用者 id（由有登入的 SSR 頁面傳入，用於分帳號的 outbox 暫存鍵；未傳時退回 useViewer().userId） */
+  userId?: string | null;
   onAnswered?: (selected: string, correct: boolean) => void;
   hideExplanationWhenCorrect?: boolean;
   revealAnswer?: string;
@@ -82,6 +90,7 @@ export function QuestionCard({
   question,
   mode = "practice",
   isLoggedIn: isLoggedInProp,
+  userId: userIdProp,
   onAnswered,
   hideExplanationWhenCorrect = false,
   revealAnswer,
@@ -104,13 +113,14 @@ export function QuestionCard({
   const pathname = usePathname();
   const viewerReady = !viewer.loading;
   const isLoggedIn = isLoggedInProp || viewer.loggedIn;
+  const effectiveUserId = userIdProp ?? viewer.userId;
   const devMode = devModeProp || viewer.devMode;
   const controlled = onSelect !== undefined;
   const [innerSelected, setSelected] = useState<OptionKey | null>(
     (revealAnswer as OptionKey | undefined) ?? null,
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected;
-  const [saveNote, setSaveNote] = useState<string | null>(null);
+  const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed">("idle");
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
   const [isPending, startTransition] = useTransition();
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
@@ -155,6 +165,40 @@ export function QuestionCard({
     needsShuffle && isClient ? (optionOrder ?? shuffledOrder) : OPTION_KEYS;
   const optionsHidden = needsShuffle && !revealed && !isClient;
 
+  useEffect(() => {
+    if (saveStatus !== "queued") return;
+    const onFlushed = () => {
+      const stillQueued = readOutbox(effectiveUserId).some((e) => e.questionId === question.id);
+      if (!stillQueued) setSaveStatus("idle");
+    };
+    window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
+    return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
+  }, [saveStatus, effectiveUserId, question.id]);
+
+  function persistAnswer(key: OptionKey, correct: boolean) {
+    const uid = effectiveUserId;
+    startTransition(async () => {
+      const submittedAt = Date.now();
+      let ok = false;
+      try {
+        const result = await submitAnswer(question.id, key, correct, mode);
+        ok = result.ok;
+      } catch {
+        ok = false;
+      }
+      if (ok) {
+        removeOutboxEntries(uid, [{ questionId: question.id, at: submittedAt }]);
+        markAnswersDirty();
+        setSaveStatus("idle");
+      } else {
+        const { written } = enqueueOutbox(uid, [
+          { questionId: question.id, selectedOption: key, at: submittedAt },
+        ]);
+        setSaveStatus(written ? "queued" : "failed");
+      }
+    });
+  }
+
   function handleSelect(key: OptionKey) {
     // 瀏覽模式不作答、不記錄
     if (locked) return;
@@ -167,25 +211,7 @@ export function QuestionCard({
     onAnswered?.(key, correct);
 
     if (isLoggedIn) {
-      const uid = viewer.userId;
-      startTransition(async () => {
-        const submittedAt = Date.now();
-        let ok = false;
-        try {
-          const result = await submitAnswer(question.id, key, correct, mode);
-          ok = result.ok;
-        } catch {
-          ok = false;
-        }
-        if (ok) {
-          removeOutboxEntries(uid, [{ questionId: question.id, at: submittedAt }]);
-          markAnswersDirty();
-          setSaveNote(null);
-        } else {
-          enqueueOutbox(uid, [{ questionId: question.id, selectedOption: key, at: submittedAt }]);
-          setSaveNote(ANSWER_SAVE_STATUS_COPY.queued);
-        }
-      });
+      persistAnswer(key, correct);
     } else if (!correct && viewerReady) {
       setLocalWrongLoginHint(claimFirstWrongHintForScope(pathname, { ready: viewerReady }));
     }
@@ -357,14 +383,39 @@ export function QuestionCard({
             </div>
           )}
 
-          {isPending && <p className="mt-1 text-meta text-ink-muted">儲存中...</p>}
-          {saveNote && <p className="mt-1 text-meta text-ink-muted">{saveNote}</p>}
           {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
             <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
               {LOGIN_HINT_COPY.wrong}
             </p>
           )}
         </div>
+      )}
+
+      {!controlled && !showAll && revealed && (
+        <>
+          {isPending && (
+            <p className="mt-2 text-meta text-ink-muted">{ANSWER_SAVE_STATUS_COPY.saving}</p>
+          )}
+          {!isPending && saveStatus === "queued" && (
+            <p role="status" className="mt-2 text-meta text-warning-ink">
+              {ANSWER_SAVE_STATUS_COPY.queued}
+            </p>
+          )}
+          {!isPending && saveStatus === "failed" && (
+            <p role="status" className="mt-2 flex flex-wrap items-center gap-2 text-meta text-incorrect-ink">
+              <span>{ANSWER_SAVE_STATUS_COPY.failed}</span>
+              {selected && (
+                <button
+                  type="button"
+                  onClick={() => persistAnswer(selected, isCorrect)}
+                  className="relative font-medium underline hover:opacity-80 after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-['']"
+                >
+                  再試一次
+                </button>
+              )}
+            </p>
+          )}
+        </>
       )}
 
       {devMode && (

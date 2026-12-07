@@ -138,6 +138,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
           question={q}
           mode="tag"
           isLoggedIn={!!user}
+          userId={user?.id ?? null}
           browseMode={reveal}
           tables={tablesByQuestion.get(q.id)}
           otherChapters={otherChaptersByQuestion.get(q.id)}

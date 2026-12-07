@@ -18,6 +18,7 @@ interface TopicSectionProps {
   view: ViewMode;
   reveal: boolean;
   isLoggedIn: boolean;
+  userId?: string | null;
   /** 題目 id -> 該題的比較表。整章查一次後往下傳，不在每個主題重查。 */
   tablesByQuestion: Map<string, ComparisonTable[]>;
   /** 題目 id -> 其他章節(已扣掉當前章節) */
@@ -49,6 +50,7 @@ export function TopicSection({
   view,
   reveal,
   isLoggedIn,
+  userId,
   tablesByQuestion,
   otherChaptersByQuestion,
   diseaseTagsByQuestion,
@@ -106,6 +108,7 @@ export function TopicSection({
               question={q}
               mode="chapter"
               isLoggedIn={isLoggedIn}
+              userId={userId}
               browseMode={reveal}
               tables={tablesByQuestion.get(q.id)}
               otherChapters={otherChaptersByQuestion.get(q.id)}
@@ -119,6 +122,7 @@ export function TopicSection({
           <CrossBlock
             questions={crossQuestions}
             isLoggedIn={isLoggedIn}
+            userId={userId}
             reveal={reveal}
             tablesByQuestion={tablesByQuestion}
             otherChaptersByQuestion={otherChaptersByQuestion}
@@ -137,6 +141,7 @@ export function TopicSection({
             view={view}
             reveal={reveal}
             isLoggedIn={isLoggedIn}
+            userId={userId}
             tablesByQuestion={tablesByQuestion}
             otherChaptersByQuestion={otherChaptersByQuestion}
             diseaseTagsByQuestion={diseaseTagsByQuestion}
@@ -157,6 +162,7 @@ export function TopicSection({
 function CrossBlock({
   questions,
   isLoggedIn,
+  userId,
   reveal,
   tablesByQuestion,
   otherChaptersByQuestion,
@@ -166,6 +172,7 @@ function CrossBlock({
 }: {
   questions: Question[];
   isLoggedIn: boolean;
+  userId?: string | null;
   reveal: boolean;
   tablesByQuestion: Map<string, ComparisonTable[]>;
   otherChaptersByQuestion: Map<string, ChapterRef[]>;
@@ -200,6 +207,7 @@ function CrossBlock({
                 question={q}
                 mode="chapter"
                 isLoggedIn={isLoggedIn}
+                userId={userId}
                 browseMode={reveal}
                 tables={tablesByQuestion.get(q.id)}
                 otherChapters={otherChaptersByQuestion.get(q.id)}

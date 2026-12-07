@@ -30,6 +30,7 @@ interface NotebookListProps {
   /** 本科重做與匯出的連結(server 端依使用者身分算題目，不帶 id) */
   reviewHref: string;
   exportHref: string;
+  userId?: string | null;
   devMode: boolean;
 }
 
@@ -46,6 +47,7 @@ export function NotebookList({
   groups,
   reviewHref,
   exportHref,
+  userId,
   devMode,
 }: NotebookListProps) {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
@@ -201,6 +203,7 @@ export function NotebookList({
                           question={question}
                           mode={source === "mistakes" ? "mistakes" : "practice"}
                           isLoggedIn
+                          userId={userId}
                           devMode={devMode}
                         />
                       </div>

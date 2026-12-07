@@ -211,6 +211,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           view={view}
           reveal={reveal}
           isLoggedIn={!!user}
+          userId={user?.id ?? null}
           tablesByQuestion={tablesByQuestion}
           otherChaptersByQuestion={otherChaptersByQuestion}
           diseaseTagsByQuestion={diseaseTagsByQuestion}

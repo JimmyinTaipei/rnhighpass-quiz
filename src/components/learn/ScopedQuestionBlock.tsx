@@ -30,6 +30,7 @@ interface ScopedQuestionBlockProps {
   titlePrefix: string;
   anchor?: string;
   isLoggedIn: boolean;
+  userId?: string | null;
   devMode: boolean;
   tables: Record<string, Pick<ComparisonTable, "id" | "title">[]>;
   otherChapters: Record<string, ChapterRef[]>;
@@ -44,6 +45,7 @@ export function ScopedQuestionBlock({
   titlePrefix,
   anchor,
   isLoggedIn,
+  userId,
   devMode,
   tables,
   otherChapters,
@@ -106,6 +108,7 @@ export function ScopedQuestionBlock({
           <QuestionList
             questions={shown}
             isLoggedIn={isLoggedIn}
+            userId={userId}
             devMode={devMode}
             tables={tables}
             otherChapters={otherChapters}

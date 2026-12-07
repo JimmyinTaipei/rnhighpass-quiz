@@ -9,6 +9,7 @@ import type { ComparisonTable, Question } from "@/lib/types";
 interface QuestionListProps {
   questions: Question[];
   isLoggedIn: boolean;
+  userId?: string | null;
   devMode: boolean;
   tables: Record<string, Pick<ComparisonTable, "id" | "title">[]>;
   otherChapters: Record<string, ChapterRef[]>;
@@ -19,7 +20,7 @@ interface QuestionListProps {
  * 知識頁段落裡的考題：目的是瀏覽。「小測驗」點選項立即對答(會記錄)；
  * 「看答案」直接顯示正解與詳解，不記錄。整個區塊一起切換。
  */
-export function QuestionList({ questions, isLoggedIn, devMode, tables, otherChapters, diseaseTags }: QuestionListProps) {
+export function QuestionList({ questions, isLoggedIn, userId, devMode, tables, otherChapters, diseaseTags }: QuestionListProps) {
   const [browse, setBrowse] = useState(false);
   return (
     <>
@@ -39,6 +40,7 @@ export function QuestionList({ questions, isLoggedIn, devMode, tables, otherChap
           mode="learn"
           browseMode={browse}
           isLoggedIn={isLoggedIn}
+          userId={userId}
           tables={tables[q.id]}
           otherChapters={otherChapters[q.id]}
           diseaseTags={diseaseTags[q.id]}

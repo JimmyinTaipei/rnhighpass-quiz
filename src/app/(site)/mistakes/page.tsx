@@ -28,7 +28,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
   if (legacyTarget) redirect(legacyTarget);
 
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
-  await requireUser(requested ? `/mistakes?subject=${encodeURIComponent(requested)}` : "/mistakes");
+  const user = await requireUser(requested ? `/mistakes?subject=${encodeURIComponent(requested)}` : "/mistakes");
 
   const [index, devMode, schedule] = await Promise.all([
     loadNotebookIndex("mistakes"),
@@ -130,6 +130,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                 groups={groups}
                 reviewHref={`/quiz/review?${scopeQuery}`}
                 exportHref={`/print/questions?${scopeQuery}`}
+                userId={user.id}
                 devMode={devMode}
               />
             </div>

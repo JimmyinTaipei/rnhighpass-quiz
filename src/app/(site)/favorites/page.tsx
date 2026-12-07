@@ -63,7 +63,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   if (rawTab) nextParams.set("tab", activeTab);
   if (activeTab === "questions" && requested) nextParams.set("subject", requested);
   const nextQuery = nextParams.toString();
-  await requireUser(nextQuery ? `/favorites?${nextQuery}` : "/favorites");
+  const user = await requireUser(nextQuery ? `/favorites?${nextQuery}` : "/favorites");
 
   const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([
     loadNotebookIndex("favorites"),
@@ -207,6 +207,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
                       groups={groups}
                       reviewHref={`/quiz/review?${scopeQuery}`}
                       exportHref={`/print/questions?${scopeQuery}`}
+                      userId={user.id}
                       devMode={devMode}
                     />
                   </div>

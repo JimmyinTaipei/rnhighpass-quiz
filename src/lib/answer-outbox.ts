@@ -10,17 +10,22 @@ export const ANSWER_OUTBOX_MAX_TRIES = 5;
 /** 單筆暫存有效期限（超過 30 天即丟棄） */
 export const ANSWER_OUTBOX_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 export const ANSWER_OUTBOX_FLUSHED_EVENT = "answers:outbox-flushed";
+export const ANSWER_OUTBOX_LOCK_PREFIX = "answers-outbox:";
+export const ANSWER_OUTBOX_STORAGE_LOCK_PREFIX = "answers:outbox:lock:v1:";
+/** 不支援 navigator.locks 時退回 localStorage 短鎖的預設到期時間（30 秒，避免分頁當掉後永久鎖住） */
+export const ANSWER_OUTBOX_LOCK_TTL_MS = 30_000;
 
 /** 單批補送上限：保守低於 submitAnswers 的 1,000 筆／60 份考卷上限，同時對齊資料庫 500 筆 RPC 上限 */
 const FLUSH_BATCH_MAX_ROWS = 500;
 const FLUSH_BATCH_MAX_PAPERS = 50;
 
-export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued";
+export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued" | "failed";
 
 export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, string> = {
   saving: "儲存中…",
   saved: "作答已記錄，答錯的題目已收進錯題管理。",
   queued: "網路不穩，作答先存在這台裝置，連上網路後會自動補送",
+  failed: "這次作答沒有存到，請再試一次",
 };
 
 export interface OutboxEntry {
@@ -36,6 +41,16 @@ export interface StorageLike {
   removeItem(key: string): void;
 }
 
+export interface LockManagerLike {
+  request<T>(name: string, callback: () => Promise<T>): Promise<T>;
+}
+
+export interface EnqueueOutboxResult {
+  /** 是否真的成功寫入 localStorage（無 userId、無有效題目或 storage 寫入失敗皆為 false） */
+  written: boolean;
+  entries: OutboxEntry[];
+}
+
 export type SubmitAnswersFn = (
   rows: { questionId: string; selectedOption: string; isCorrect?: boolean }[],
   quizMode: string,
@@ -49,6 +64,14 @@ function normalizeUserId(userId: string | null | undefined): string | null {
 
 export function answerOutboxKey(userId: string): string {
   return `${ANSWER_OUTBOX_PREFIX}${userId}`;
+}
+
+export function answerOutboxLockName(userId: string): string {
+  return `${ANSWER_OUTBOX_LOCK_PREFIX}${userId}`;
+}
+
+export function answerOutboxStorageLockKey(userId: string): string {
+  return `${ANSWER_OUTBOX_STORAGE_LOCK_PREFIX}${userId}`;
 }
 
 function defaultStorage(): StorageLike | null {
@@ -172,11 +195,11 @@ export function writeOutbox(
   userId: string | null | undefined,
   entries: readonly OutboxEntry[],
   storage?: StorageLike | null,
-): void {
+): boolean {
   const uid = normalizeUserId(userId);
-  if (!uid) return;
+  if (!uid) return false;
   const store = storage === undefined ? defaultStorage() : storage;
-  if (!store) return;
+  if (!store) return false;
   try {
     const key = answerOutboxKey(uid);
     if (entries.length === 0) {
@@ -184,8 +207,10 @@ export function writeOutbox(
     } else {
       store.setItem(key, JSON.stringify(entries));
     }
+    return true;
   } catch {
-    // 無痕視窗或容量滿時略過，不影響作答畫面
+    // 無痕視窗或容量滿時回傳 false，交由呼叫端顯示未存到提醒
+    return false;
   }
 }
 
@@ -195,9 +220,9 @@ export function enqueueOutbox(
   storage?: StorageLike | null,
   max = ANSWER_OUTBOX_MAX,
   now = Date.now(),
-): OutboxEntry[] {
+): EnqueueOutboxResult {
   const uid = normalizeUserId(userId);
-  if (!uid) return [];
+  if (!uid) return { written: false, entries: [] };
   const incoming: OutboxEntry[] = [];
   for (const r of rows) {
     const entry = normalizeEntry(
@@ -212,10 +237,11 @@ export function enqueueOutbox(
     if (entry) incoming.push(entry);
   }
   const existing = readOutbox(uid, storage, now);
-  if (incoming.length === 0) return existing;
+  if (incoming.length === 0) return { written: false, entries: existing };
   const merged = mergeOutboxEntries(existing, incoming, max, now);
-  writeOutbox(uid, merged, storage);
-  return merged;
+  if (merged.length === 0) return { written: false, entries: existing };
+  const written = writeOutbox(uid, merged, storage);
+  return { written, entries: written ? merged : existing };
 }
 
 /**
@@ -317,6 +343,79 @@ export interface FlushOutboxResult {
   reason?: string;
 }
 
+export interface FlushOutboxOptions {
+  storage?: StorageLike | null;
+  onBatchSuccess?: () => void;
+  now?: number;
+  /** 覆寫跨分頁鎖（傳 null 表示模擬不支援 navigator.locks，退回 localStorage 短鎖） */
+  locks?: LockManagerLike | null;
+  /** localStorage 短鎖到期毫秒數（預設 30 秒） */
+  lockTtlMs?: number;
+}
+
+interface StorageLockRecord {
+  owner: string;
+  expiresAt: number;
+}
+
+let lockOwnerSeq = 0;
+
+function nextLockOwner(now: number): string {
+  lockOwnerSeq += 1;
+  return `${now}-${lockOwnerSeq}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function defaultLocks(): LockManagerLike | null {
+  if (typeof navigator === "undefined") return null;
+  try {
+    const locks = navigator.locks;
+    if (locks && typeof locks.request === "function") {
+      return {
+        request: <T,>(name: string, callback: () => Promise<T>): Promise<T> =>
+          locks.request(name, () => callback()) as Promise<T>,
+      };
+    }
+  } catch {
+    // 受限環境讀取 navigator.locks 可能拋錯，退回 localStorage 短鎖
+  }
+  return null;
+}
+
+function readStorageLock(store: StorageLike, key: string): StorageLockRecord | null {
+  try {
+    const raw = store.getItem(key);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    const obj = parsed as Record<string, unknown>;
+    if (typeof obj.owner !== "string" || obj.owner.length === 0) return null;
+    if (typeof obj.expiresAt !== "number" || !Number.isFinite(obj.expiresAt)) return null;
+    return { owner: obj.owner, expiresAt: obj.expiresAt };
+  } catch {
+    return null;
+  }
+}
+
+function renewStorageLock(store: StorageLike, key: string, owner: string, expiresAt: number): void {
+  try {
+    if (readStorageLock(store, key)?.owner !== owner) return;
+    store.setItem(key, JSON.stringify({ owner, expiresAt }));
+  } catch {
+    // 續約失敗不影響已開始的補送
+  }
+}
+
+function releaseStorageLock(store: StorageLike, key: string, owner: string): void {
+  try {
+    // 僅釋放自己持有的鎖，避免逾時後被其他分頁接手時誤刪對方的鎖
+    if (readStorageLock(store, key)?.owner === owner) {
+      store.removeItem(key);
+    }
+  } catch {
+    // ignore
+  }
+}
+
 const inFlightBrowserFlushes = new Map<string, Promise<FlushOutboxResult>>();
 
 async function runFlushOutbox(
@@ -324,8 +423,10 @@ async function runFlushOutbox(
   submitFn: SubmitAnswersFn,
   storage: StorageLike | null | undefined,
   onBatchSuccess: (() => void) | undefined,
-  now: number,
+  getNow: () => number,
+  onBeforeBatch?: () => void,
 ): Promise<FlushOutboxResult> {
+  const now = getNow();
   const entries = readOutbox(uid, storage, now);
   // 若原本有過期或超過上限的髒項目被讀出過濾，順手寫回清掉 storage key
   if (entries.length === 0) {
@@ -336,6 +437,7 @@ async function runFlushOutbox(
   let flushed = 0;
   const batches = chunkOutboxForSubmit(entries);
   for (const batch of batches) {
+    onBeforeBatch?.();
     let result: { ok: boolean; reason?: string };
     try {
       result = await submitFn(
@@ -347,7 +449,7 @@ async function runFlushOutbox(
       return {
         ok: false,
         flushed,
-        remaining: readOutbox(uid, storage, now).length,
+        remaining: readOutbox(uid, storage, getNow()).length,
         reason: err instanceof Error ? err.message : "network_error",
       };
     }
@@ -356,23 +458,23 @@ async function runFlushOutbox(
       const reason = result.reason ?? "submit_failed";
       // not_logged_in 不算次數；其餘伺服器拒絕原因累計 tries，超過 5 次丟棄
       if (reason !== "not_logged_in") {
-        const remaining = bumpFailedBatchTries(uid, batch, storage, now).length;
+        const remaining = bumpFailedBatchTries(uid, batch, storage, getNow()).length;
         return { ok: false, flushed, remaining, reason };
       }
       return {
         ok: false,
         flushed,
-        remaining: readOutbox(uid, storage, now).length,
+        remaining: readOutbox(uid, storage, getNow()).length,
         reason,
       };
     }
 
-    removeOutboxEntries(uid, batch, storage, now);
+    removeOutboxEntries(uid, batch, storage, getNow());
     flushed += batch.length;
     onBatchSuccess?.();
   }
 
-  const remaining = readOutbox(uid, storage, now).length;
+  const remaining = readOutbox(uid, storage, getNow()).length;
   if (flushed > 0 && storage === undefined && typeof window !== "undefined") {
     try {
       window.dispatchEvent(new Event(ANSWER_OUTBOX_FLUSHED_EVENT));
@@ -383,27 +485,102 @@ async function runFlushOutbox(
   return { ok: true, flushed, remaining };
 }
 
+async function runFlushWithCrossTabLock(
+  uid: string,
+  submitFn: SubmitAnswersFn,
+  options?: FlushOutboxOptions,
+): Promise<FlushOutboxResult> {
+  const storage = options?.storage;
+  const getNow = () => options?.now ?? Date.now();
+  const locks =
+    options?.locks !== undefined ? options.locks : storage === undefined ? defaultLocks() : null;
+
+  if (locks) {
+    let entered = false;
+    try {
+      return await locks.request(answerOutboxLockName(uid), () => {
+        entered = true;
+        return runFlushOutbox(uid, submitFn, storage, options?.onBatchSuccess, getNow);
+      });
+    } catch (err) {
+      if (entered || options?.locks !== undefined) throw err;
+      // 瀏覽器 navigator.locks 在受限環境拋錯（如 SecurityError）時退回 localStorage 短鎖
+    }
+  }
+
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return { ok: true, flushed: 0, remaining: 0 };
+
+  const lockKey = answerOutboxStorageLockKey(uid);
+  const ttlMs =
+    typeof options?.lockTtlMs === "number" && Number.isFinite(options.lockTtlMs) && options.lockTtlMs > 0
+      ? options.lockTtlMs
+      : ANSWER_OUTBOX_LOCK_TTL_MS;
+  const currentNow = getNow();
+  const held = readStorageLock(store, lockKey);
+  if (held && held.expiresAt > currentNow) {
+    return {
+      ok: false,
+      flushed: 0,
+      remaining: readOutbox(uid, store, currentNow).length,
+      reason: "locked",
+    };
+  }
+
+  const owner = nextLockOwner(currentNow);
+  let acquired = false;
+  try {
+    store.setItem(lockKey, JSON.stringify({ owner, expiresAt: currentNow + ttlMs }));
+    acquired = readStorageLock(store, lockKey)?.owner === owner;
+  } catch {
+    // 無法寫入短鎖（如空間已滿）：仍嘗試補送以釋放 outbox（若完全無法存取 storage，readOutbox 會回空）
+    return runFlushOutbox(uid, submitFn, storage, options?.onBatchSuccess, getNow);
+  }
+
+  if (!acquired) {
+    return {
+      ok: false,
+      flushed: 0,
+      remaining: readOutbox(uid, store, getNow()).length,
+      reason: "locked",
+    };
+  }
+
+  try {
+    return await runFlushOutbox(
+      uid,
+      submitFn,
+      storage,
+      options?.onBatchSuccess,
+      getNow,
+      () => renewStorageLock(store, lockKey, owner, getNow() + ttlMs),
+    );
+  } finally {
+    releaseStorageLock(store, lockKey, owner);
+  }
+}
+
 /**
  * 補送指定使用者 outbox 內的待送出作答。
- * 瀏覽器端以使用者別單分頁鎖防止頁面載入與 online 事件同時重複送出；
- * 網路例外與 not_logged_in 保留且不計 tries；其餘失敗累計 tries，超過 5 次或 30 天自動丟棄。
+ * - 單分頁內以 inFlightBrowserFlushes 去重（防止頁面載入與 online 事件同時重複送出）
+ * - 跨分頁優先用 navigator.locks（answers-outbox:<uid>）包住整個補送，拿到鎖後才讀 outbox
+ * - 不支援 navigator.locks 時退回 localStorage 30 秒短鎖，避免分頁當掉後永遠鎖住
+ * - 網路例外與 not_logged_in 保留且不計 tries；其餘失敗累計 tries，超過 5 次或 30 天自動丟棄
  */
 export function flushOutbox(
   userId: string | null | undefined,
   submitFn: SubmitAnswersFn,
-  options?: { storage?: StorageLike | null; onBatchSuccess?: () => void; now?: number },
+  options?: FlushOutboxOptions,
 ): Promise<FlushOutboxResult> {
   const uid = normalizeUserId(userId);
   if (!uid) return Promise.resolve({ ok: true, flushed: 0, remaining: 0 });
 
-  const storage = options?.storage;
-  const now = options?.now ?? Date.now();
-  if (storage !== undefined) {
-    return runFlushOutbox(uid, submitFn, storage, options?.onBatchSuccess, now);
+  if (options?.storage !== undefined) {
+    return runFlushWithCrossTabLock(uid, submitFn, options);
   }
   let existing = inFlightBrowserFlushes.get(uid);
   if (!existing) {
-    existing = runFlushOutbox(uid, submitFn, undefined, options?.onBatchSuccess, now).finally(() => {
+    existing = runFlushWithCrossTabLock(uid, submitFn, options).finally(() => {
       inFlightBrowserFlushes.delete(uid);
     });
     inFlightBrowserFlushes.set(uid, existing);

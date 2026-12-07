@@ -264,13 +264,13 @@ function ExamRunner({
           setSaveStatus("saved");
         }
       } else {
-        enqueueOutbox(
+        const { written } = enqueueOutbox(
           userId,
           rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
         );
         recordedSessionsRef.current.delete(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
-          setSaveStatus("queued");
+          setSaveStatus(written ? "queued" : "failed");
         }
       }
     })();
