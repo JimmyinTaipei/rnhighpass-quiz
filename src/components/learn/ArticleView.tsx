@@ -271,7 +271,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             <div className="mt-3 flex flex-wrap items-center gap-2 text-meta">
               <span
                 className="inline-flex items-center gap-1 rounded-full bg-warning-bg px-2.5 py-1 font-medium text-warning-ink"
-                title="內容由 AI 協助整理,尚待人工審閱"
+                title="內容由 AI 協助整理，尚待人工審閱"
               >
                 <FilePenLine size={13} /> 草稿・待審閱
               </span>
@@ -333,7 +333,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             ))}
           </ol>
           <p className="mt-4 text-meta text-muted">
-            本頁內容依上列指引與教科書重新整理撰寫,僅供國考複習,不可取代臨床判斷與最新指引。
+            本頁內容依上列指引與教科書重新整理撰寫，僅供國考複習，不可取代臨床判斷與最新指引。
             {article.updated && ` 最後更新:${article.updated}。`}
           </p>
         </footer>
