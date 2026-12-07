@@ -119,6 +119,8 @@ references:
 
 :::
 
+::questions{ids="113-1_MS_044"}
+
 ## 干擾因素 {#interference}
 
 :::table{#kb-blood-glucose-interference-2d8b69e5 title="血糖｜干擾因素：因素／影響"}

@@ -88,7 +88,7 @@ references:
 
 ::questions{ids="115-2_OP_005,114-2_OP_002,106-1_OP_004"}
 
-::questions{ids="112-2_OP_009"}
+::questions{ids="114-1_OP_004,112-2_OP_009"}
 
 ### 驗孕 {#pregnancy-test}
 

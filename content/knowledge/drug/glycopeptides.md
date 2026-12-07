@@ -117,7 +117,7 @@ references:
 
 :::
 
-::questions{ids="110-1_BM_054"}
+::questions{ids="107-2_FA_019,110-1_BM_054"}
 
 ## 交互作用 {#interactions}
 
@@ -140,4 +140,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="113-1_BM_045,111-2_BM_042,114-2_MS_050,111-2_BM_039,107-2_FA_019,108-1_FA_008,107-1_BM_071"}
+::questions{ids="113-1_BM_045,111-2_BM_042,114-2_MS_050,111-2_BM_039,108-1_FA_008,107-1_BM_071"}

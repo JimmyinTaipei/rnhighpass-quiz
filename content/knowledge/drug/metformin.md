@@ -82,7 +82,7 @@ Metformin（常見商品名 Glucophage）；另有緩釋劑型（每日一次，
 
 **禁忌/暫停**：eGFR < 30（來源：[ADA Standards of Care 2026 第 9 章](https://doi.org/10.2337/dc26-S009) 表 9.2）、嚴重肝病、酗酒、急性缺氧或休克、急性代謝性酸中毒（包括 DKA）。穩定的心衰竭病人只要腎功能在可用範圍內仍可使用（來源：[ADA Standards of Care 2026 第 10 章](https://doi.org/10.2337/dc26-S010)）
 
-::questions{ids="106-2_MS_064"}
+::questions{ids="109-2_BM_051,106-2_MS_064"}
 
 ## 交互作用 {#interactions}
 

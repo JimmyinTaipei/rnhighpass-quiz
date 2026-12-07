@@ -243,6 +243,8 @@ references:
 - **硫酸鎂**治療子癇前症時，每次給藥前都要評估**膝反射**：鎂中毒最早的徵象是**深部肌腱反射消失**，接著才是呼吸抑制（呼吸 < 12 次／分）、尿量減少
 - **巴賓斯基反射**：刮足底外側時大腳趾上翹、其他腳趾張開；成人陽性代表**上運動神經元**病變，**未滿 1–2 歲的嬰兒**陽性是正常的（皮質脊髓徑髓鞘化未完成）
 
+::questions{ids="115-3_MS_029"}
+
 ### 新生兒反射：哪些會消失 {#newborn-reflexes}
 
 :::table{#kb-spinal-cord-spinal-nerves-newborn-reflexes-43038c9d title="脊髓、脊神經與脊髓反射｜新生兒反射：哪些會消失：類型／反射／何時消失"}
@@ -258,7 +260,7 @@ references:
 
 - 原始反射該消失卻沒消失，或該有卻沒有，都可能代表神經系統發育異常；完整的反射做法與消失時間見 [[pediatric-neuro#newborn-reflexes]]
 
-::questions{ids="114-2_OP_019"}
+::questions{ids="115-3_OP_048,114-2_OP_019"}
 
 ### 脊髓休克 {#spinal-shock}
 
@@ -269,7 +271,7 @@ references:
 
 ::questions{ids="113-1_BM_003,111-1_BM_020,109-1_BM_022,112-3_FA_016,111-1_OP_030,107-2_MS_003,107-1_MS_003"}
 
-::questions{ids="115-1_MS_001,114-2_MS_005"}
+::questions{ids="115-3_MS_001,115-1_MS_001,114-2_MS_005"}
 
 ## 綜合考題 {#questions}
 

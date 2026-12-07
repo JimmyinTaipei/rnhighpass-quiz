@@ -147,7 +147,7 @@ references:
 
 ::questions{ids="105-2_FA_040,109-1_FA_039,111-1_FA_007"}
 
-::questions{ids="114-3_FA_025"}
+::questions{ids="115-3_FA_024,114-3_FA_025"}
 
 ## 身體評估：視、觸、叩、聽 {#physical-exam}
 

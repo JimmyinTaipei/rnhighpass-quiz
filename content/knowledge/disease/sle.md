@@ -91,6 +91,8 @@ references:
 
 :::
 
+::questions{ids="109-1_MS_045"}
+
 ## 診斷 {#diagnosis}
 
 ::questions{ids="112-3_MS_033,110-1_MS_051,106-2_MS_049"}
@@ -185,4 +187,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="114-1_OP_031,111-1_MS_045,109-1_MS_045,106-1_MS_049,113-3_MS_031,109-2_MS_050,114-3_BM_022,114-2_BM_023"}
+::questions{ids="114-1_OP_031,111-1_MS_045,106-1_MS_049,113-3_MS_031,109-2_MS_050,114-3_BM_022,114-2_BM_023"}

@@ -72,7 +72,7 @@ references:
 
 ## 臨床表現 {#clinical}
 
-::questions{ids="113-3_MS_030,111-1_MS_050,105-2_MS_050"}
+::questions{ids="105-1_BM_048,113-3_MS_030,111-1_MS_050,105-2_MS_050"}
 
 ### 關節表現 {#joint}
 
@@ -175,7 +175,7 @@ references:
 3. 單株抗體的命名與輸注反應見 [[monoclonal-antibodies]]
 4. 台灣**健保**對生物製劑與標靶合成 DMARD 有**給付規定**（例如傳統 DMARD 無效、疾病活動度），**細節待核對**
 
-::questions{ids="111-1_BM_063"}
+::questions{ids="108-1_BM_055,111-1_BM_063"}
 
 ## 護理與衛教 {#nursing}
 
@@ -198,4 +198,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="106-1_MS_048,108-2_BM_048,105-1_BM_048,108-1_BM_055,113-2_MS_030"}
+::questions{ids="106-1_MS_048,108-2_BM_048,113-2_MS_030"}

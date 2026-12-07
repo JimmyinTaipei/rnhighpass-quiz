@@ -90,6 +90,8 @@ references:
 - prednisone 要經肝臟轉成 prednisolone 才有活性；肝病者直接用 prednisolone
 - **劑型**：口服、靜脈（methylprednisolone 衝擊治療）、肌肉、關節內、**吸入**（見 [[asthma-drugs#ics]]）、**外用**（臉部與皺摺處用低效價，見 [[allergic-contact-dermatitis-latex#acd-treatment]]）、眼藥（長期可能**青光眼、白內障**）
 
+::questions{ids="115-3_BM_039"}
+
 ## 副作用 {#adverse-effects}
 
 :::table{#kb-corticosteroids-adverse-effects-c200cd70 title="腎上腺皮質類固醇：效價、副作用、減量與壓力劑量｜副作用：系統／副作用／護理"}

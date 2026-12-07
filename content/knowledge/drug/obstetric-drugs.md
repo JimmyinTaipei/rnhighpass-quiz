@@ -71,7 +71,7 @@ references:
 - 產後大量出血時先**按摩子宮底**、排空膀胱，再依醫囑給子宮收縮劑；出血時**不可暫停按摩**（見 [[postpartum-complications#uterine-atony]]）
 - 引產的評估與方法見 [[labor-complications#induction]]
 
-::questions{ids="114-3_OP_018,114-2_OP_023,114-1_OP_020,113-1_OP_009,110-2_OP_032,110-1_OP_033"}
+::questions{ids="115-3_OP_021,114-3_OP_018,114-2_OP_023,114-1_OP_020,113-1_OP_009,110-2_OP_032,110-1_OP_033"}
 
 ## 安胎藥 {#tocolytics}
 

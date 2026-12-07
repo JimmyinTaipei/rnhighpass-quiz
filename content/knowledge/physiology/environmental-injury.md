@@ -161,7 +161,7 @@ references:
 
 ::questions{ids="105-2_BM_030,115-1_BM_005,105-2_MS_046,106-2_MS_042,106-2_makeup_MS_078,108-1_MS_078,112-2_PC_060"}
 
-::questions{ids="115-2_PC_037,115-2_MS_048"}
+::questions{ids="115-3_MS_033,115-2_PC_037,115-2_MS_048"}
 
 ### 鉛中毒 {#lead}
 

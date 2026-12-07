@@ -142,7 +142,7 @@ references:
 
 ::questions{ids="105-1_BM_011,106-1_BM_010,106-2_makeup_BM_011,107-2_BM_010,108-1_BM_001,110-1_BM_012,111-1_BM_006,111-1_MS_054"}
 
-::questions{ids="115-1_OP_034"}
+::questions{ids="115-3_BM_018,115-1_OP_034"}
 
 ## 肺 {#lungs}
 

@@ -181,7 +181,7 @@ references:
 
 ::questions{ids="109-2_MS_053,110-1_MS_052,113-2_MS_048"}
 
-::questions{ids="115-2_MS_034,115-1_MS_033"}
+::questions{ids="115-3_MS_022,115-2_MS_034,115-1_MS_033"}
 
 ## 血胸 {#hemothorax}
 

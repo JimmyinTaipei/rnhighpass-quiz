@@ -137,6 +137,8 @@ references:
 
 :::
 
+::questions{ids="114-3_BM_048"}
+
 ## 細胞膜的運輸 {#membrane-transport}
 
 :::table{#kb-cell-structure-function-membrane-transport-da298044 title="細胞的構造與功能｜細胞膜的運輸：方式／能量／方向／例子"}

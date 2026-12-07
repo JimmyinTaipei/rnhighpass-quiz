@@ -140,7 +140,7 @@ references:
 4. 監測心跳、體重、睡眠與情緒；依醫囑給 β 阻斷劑（見 [[beta-blockers]]）
 5. 教導按時服藥、識別顆粒性白血球減少與甲狀腺風暴的徵象
 
-::questions{ids="112-3_MS_047,111-2_MS_073"}
+::questions{ids="115-3_MS_039,112-3_MS_047,111-2_MS_073"}
 
 ## 甲狀腺風暴 {#thyroid-storm}
 

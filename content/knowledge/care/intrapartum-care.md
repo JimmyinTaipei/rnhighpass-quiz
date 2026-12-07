@@ -239,7 +239,7 @@ references:
 
 ::questions{ids="115-1_OP_007,109-2_OP_013,105-2_OP_012,113-2_OP_007,111-2_OP_012,106-2_OP_014,105-2_OP_015,106-2_makeup_OP_018,109-2_OP_012,112-1_OP_011,110-2_OP_016,106-2_makeup_OP_017,113-2_OP_011"}
 
-::questions{ids="114-2_OP_022,114-2_OP_011"}
+::questions{ids="115-3_OP_008,114-2_OP_022,114-2_OP_011"}
 
 ### 破水的處理 {#rupture-of-membranes}
 
@@ -331,7 +331,7 @@ references:
 
 - 三、四度裂傷產後要注意**大便失禁**、感染、傷口疼痛；給軟便劑，避免肛門塞劑與灌腸
 
-::questions{ids="114-1_OP_009,106-2_makeup_OP_013"}
+::questions{ids="115-3_OP_013,115-1_FA_015,114-1_OP_009,106-2_makeup_OP_013"}
 
 ## 第三產程護理 {#third-stage-care}
 

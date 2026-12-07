@@ -85,6 +85,8 @@ references:
 1. 藥物作用時間為約略值，依品項與劑型不同，待核對仿單
 2. 抗精神病藥（如 risperidone）用於自閉症的激躁與攻擊，不屬於本類，見 [[antipsychotics]]
 
+::questions{ids="107-2_PC_033"}
+
 ## 適應症 {#indications}
 
 1. **注意力不足過動症(ADHD)**：學齡兒童、青少年與成人
@@ -134,4 +136,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="107-2_PC_033,110-2_PC_034,114-3_OP_026"}
+::questions{ids="110-2_PC_034,114-3_OP_026"}

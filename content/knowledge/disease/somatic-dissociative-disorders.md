@@ -91,7 +91,7 @@ references:
 
 :::
 
-::questions{ids="109-1_PC_025"}
+::questions{ids="113-3_PC_016,109-1_PC_025"}
 
 ### 治療 {#somatic-treatment}
 
@@ -103,6 +103,8 @@ references:
    2. 物理治療與漸進恢復功能
    3. 可藉**暗示、建議**改善；過去曾用**藥物催眠會談**（靜脈注射短效巴比妥類，如 amobarbital）協助表達心理衝突，教科書與國考仍會考，臨床上已少用（見 [[anxiolytics-hypnotics#barbiturates]]）
    4. 抗精神病藥物**不是**用來做催眠會談的藥
+
+::questions{ids="114-2_PC_017"}
 
 ## 解離症 {#dissociative}
 
@@ -161,4 +163,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="113-3_PC_016,105-2_PC_012,112-2_PC_024,114-2_PC_017,106-2_makeup_PC_008,108-1_PC_003,106-2_makeup_PC_001"}
+::questions{ids="105-2_PC_012,112-2_PC_024,106-2_makeup_PC_008,108-1_PC_003,106-2_makeup_PC_001"}

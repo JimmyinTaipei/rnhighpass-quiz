@@ -284,9 +284,74 @@ function verifyIntegrity(contentDir, log) {
   const countsDiff = deepDiff(expectedCounts, version.counts, "version.counts");
   if (countsDiff) failures.push(countsDiff);
 
+  // 核對 chapter-outline.json 162 章總題數與 chapters/*.json（主章＋跨章）完全一致
+  const outlinePath = path.join(ROOT, "src", "data", "knowledge", "chapter-outline.json");
+  const crossPath = path.join(ROOT, "src", "data", "cross-placement.json");
+  let outlineMatched = 0;
+  let outlineDiffTotal = 0;
+  if (fs.existsSync(outlinePath) && fs.existsSync(crossPath)) {
+    const outline = JSON.parse(fs.readFileSync(outlinePath, "utf8"));
+    const cross = JSON.parse(fs.readFileSync(crossPath, "utf8"));
+    const outlineByTitle = new Map((outline.chapters ?? []).map((c) => [c.fullTitle, c]));
+    if (outlineByTitle.size !== meta.chapters.length) {
+      failures.push(`chapter-outline.json 章數不符：${outlineByTitle.size} vs meta=${meta.chapters.length}`);
+    }
+    const mismatchedChapters = [];
+    for (const ch of meta.chapters) {
+      const chPath = path.join(contentDir, "chapters", `${ch.id}.json`);
+      if (!fs.existsSync(chPath)) continue;
+      const chData = JSON.parse(fs.readFileSync(chPath, "utf8"));
+      const uniqueIds = new Set((chData.questions ?? []).map((q) => q.id));
+      const chCross = cross[ch.full_title] ?? {};
+      for (const ids of Object.values(chCross)) {
+        for (const id of ids) uniqueIds.add(id);
+      }
+      const o = outlineByTitle.get(ch.full_title);
+      if (o && o.count === uniqueIds.size) {
+        outlineMatched++;
+      } else {
+        const diff = Math.abs((o?.count ?? 0) - uniqueIds.size);
+        outlineDiffTotal += diff;
+        if (mismatchedChapters.length < 5) {
+          mismatchedChapters.push(`${ch.full_title}(${ch.id}): outline=${o?.count ?? "缺"} vs actual=${uniqueIds.size}`);
+        }
+      }
+    }
+    if (mismatchedChapters.length > 0) {
+      failures.push(
+        `chapter-outline.json 有 ${meta.chapters.length - outlineMatched} 章題數不符（總差 ${outlineDiffTotal}）：${mismatchedChapters.join("；")}`,
+      );
+    }
+  } else {
+    failures.push("缺少 src/data/knowledge/chapter-outline.json 或 src/data/cross-placement.json");
+  }
+
+  // 核對最新梯次在 question-slots.json 不為 0
+  const slotsPath = path.join(ROOT, "src", "data", "knowledge", "question-slots.json");
+  const latestSitting = meta.sittings?.[meta.sittings.length - 1] ?? "";
+  const latestPrefix = latestSitting.endsWith("m")
+    ? `${latestSitting.slice(0, -1)}_makeup_`
+    : `${latestSitting}_`;
+  let latestSlotCount = 0;
+  if (fs.existsSync(slotsPath) && latestSitting) {
+    const slots = JSON.parse(fs.readFileSync(slotsPath, "utf8"));
+    for (const slot of slots) {
+      for (const qid of slot.ids ?? []) {
+        if (typeof qid === "string" && qid.startsWith(latestPrefix)) latestSlotCount++;
+      }
+    }
+    if (latestSlotCount === 0) {
+      failures.push(`question-slots.json 缺少最新梯次 ${latestSitting}（目前 0 題次）`);
+    }
+  } else {
+    failures.push("缺少 src/data/knowledge/question-slots.json 或 meta.sittings 為空");
+  }
+
   const ok = failures.length === 0;
   log(`  [${ok ? "PASS" : "FAIL"}] 檔案與 SHA-256 核對             ${expectedFiles.length - hashMismatch}/${expectedFiles.length} 檔完全相符`);
   log(`  [${quizIndexCount === version.question_count ? "PASS" : "FAIL"}] quiz-index.json 題數同步        ${version.question_count} 題 == ${quizIndexCount} 題`);
+  log(`  [${outlineMatched === meta.chapters.length && outlineDiffTotal === 0 ? "PASS" : "FAIL"}] chapter-outline.json 題數核對    ${outlineMatched}/${meta.chapters.length} 章一致（總差 ${outlineDiffTotal}）`);
+  log(`  [${latestSlotCount > 0 ? "PASS" : "FAIL"}] question-slots.json 最新梯次     ${latestSitting} 共 ${latestSlotCount} 題次`);
   log(`  [${maxFile.size <= MAX_SINGLE_FILE_BYTES ? "PASS" : "FAIL"}] 總大小與單檔上限                ${(totalBytes / (1024 * 1024)).toFixed(2)} MB（最大 ${maxFile.rel} ${(maxFile.size / 1024).toFixed(1)} KB）`);
   for (const f of failures) log(`    ✗ ${f}`);
   log("");

@@ -134,7 +134,7 @@ references:
 - 禁忌：懷孕、骨盆腔感染或性病、不明原因陰道出血、子宮腔變形、子宮頸癌或子宮內膜癌
 - 放置後懷孕：子宮外孕的**比例**較高，要排除
 
-::questions{ids="111-2_OP_023,109-2_PC_065,107-1_OP_024"}
+::questions{ids="115-3_OP_014,111-2_OP_023,109-2_PC_065,107-1_OP_024"}
 
 ## 結紮 {#sterilization}
 
@@ -177,7 +177,7 @@ references:
 
 ::questions{ids="113-3_OP_013"}
 
-::questions{ids="112-2_BM_038"}
+::questions{ids="115-3_PC_041,112-2_BM_038"}
 
 ## 護理與諮詢 {#nursing}
 

@@ -57,7 +57,7 @@ references:
 
 ## 妊娠糖尿病的判讀 {#gdm-criteria}
 
-::questions{ids="110-1_OP_031,110-1_MS_071"}
+::questions{ids="113-3_MS_015,113-1_OP_002,108-1_MS_069,110-1_OP_031,110-1_MS_071"}
 
 ### 一階段法：75 g OGTT {#one-step}
 

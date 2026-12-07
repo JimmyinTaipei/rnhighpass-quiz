@@ -118,7 +118,7 @@ references:
 
 ::questions{ids="106-1_OP_058,115-1_OP_028,109-2_OP_047"}
 
-::questions{ids="114-2_OP_048"}
+::questions{ids="115-3_OP_031,114-2_OP_048"}
 
 ### 頭圍、胸圍、囟門與身體比例 {#head-proportions}
 

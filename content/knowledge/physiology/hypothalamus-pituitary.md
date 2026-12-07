@@ -113,7 +113,7 @@ references:
 - 下視丘的其他功能：口渴中樞、自主神經與情緒反應；**呼吸節律在延腦與橋腦**，不是下視丘
 - **頭部外傷**傷到下視丘或後葉（**不是視丘**） → ADH 分泌失調（尿崩症或 SIADH，見 [[head-injury]]）
 
-::questions{ids="113-3_BM_018,114-2_BM_015,109-1_BM_018,114-1_MS_003"}
+::questions{ids="115-3_FA_017,113-3_BM_018,114-2_BM_015,109-1_BM_018,114-1_MS_003"}
 
 ### 激素與體溫 {#body-temperature}
 
@@ -212,7 +212,7 @@ references:
    2. ADH 過多 → **SIADH**（水分滯留、低血鈉）
    3. 兩者的比較見 [[diabetes-insipidus-siadh]]；頭部外傷後的變化見 [[head-injury]]
 
-::questions{ids="111-2_BM_020,107-1_BM_023,110-2_BM_024,109-2_BM_062"}
+::questions{ids="115-3_FA_015,111-2_BM_020,107-1_BM_023,110-2_BM_024,109-2_BM_062"}
 
 ## 綜合考題 {#questions}
 

@@ -74,7 +74,7 @@ references:
 
 ::questions{ids="110-2_BM_045"}
 
-::questions{ids="110-1_MS_057"}
+::questions{ids="115-2_BM_024,115-3_BM_027,110-1_MS_057"}
 
 ## 臨床表現 {#manifestations}
 
@@ -160,6 +160,6 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="115-2_BM_024,105-2_BM_041,107-2_BM_039,105-1_BM_040,114-3_PC_044,113-3_MS_032"}
+::questions{ids="105-2_BM_041,107-2_BM_039,105-1_BM_040,114-3_PC_044,113-3_MS_032"}
 
 ::questions{tag="肺癌" limit="10"}

@@ -182,9 +182,11 @@ references:
 
 ::questions{ids="110-2_MS_005,110-2_MS_007,112-3_MS_006,112-2_FA_039"}
 
-::questions{ids="115-2_MS_048"}
+::questions{ids="115-3_BM_003,115-2_MS_048"}
 
 ## 運動、感覺與反射 {#motor-sensory}
+
+::questions{ids="115-3_OP_030"}
 
 ### 肌力 {#muscle-strength}
 

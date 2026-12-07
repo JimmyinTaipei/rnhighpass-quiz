@@ -216,7 +216,7 @@ references:
 - 呼吸道水腫可能幾小時後才出現 → 持續觀察，必要時**及早插管**；合併一氧化碳中毒給 100% 氧氣或高壓氧（見 [[environmental-injury#carbon-monoxide]]）
 - 評估細節見 [[respiratory-assessment#inhalation-injury]]
 
-::questions{ids="108-2_MS_043"}
+::questions{ids="115-3_FA_009,108-2_MS_043"}
 
 ## 醫療與護理處置 {#management}
 

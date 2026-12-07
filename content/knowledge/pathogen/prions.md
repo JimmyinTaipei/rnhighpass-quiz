@@ -58,7 +58,7 @@ references:
 
 - **Negri 小體**是**狂犬病**的特徵，與普利昂無關（[[rna-viruses#rabies-virus]]）
 
-::questions{ids="108-1_BM_065,110-1_BM_072,114-3_BM_050"}
+::questions{ids="114-2_BM_024,111-2_BM_030,110-2_BM_079,108-1_BM_065,110-1_BM_072,114-3_BM_050"}
 
 ## 普利昂疾病 {#diseases}
 
@@ -98,4 +98,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="109-1_BM_038,114-2_BM_024,112-1_BM_049,114-1_BM_030,111-2_BM_030,110-2_BM_079"}
+::questions{ids="109-1_BM_038,112-1_BM_049,114-1_BM_030"}

@@ -438,4 +438,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="107-2_FA_032,109-1_FA_035" limit="10"}
+::questions{ids="107-2_FA_032" limit="10"}

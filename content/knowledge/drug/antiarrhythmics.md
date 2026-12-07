@@ -95,6 +95,8 @@ references:
 
 :::
 
+::questions{ids="115-3_BM_035"}
+
 ### Adenosine {#adenosine}
 
 - 人體**內生性物質**（ATP 代謝產物）

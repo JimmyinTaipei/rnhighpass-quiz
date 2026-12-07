@@ -173,6 +173,8 @@ references:
 
 **禁用或避免 aspirin 的狀況**：活動性出血、**血友病**、**ITP 與血小板過低**、**登革熱**（出血風險，退燒改用 acetaminophen）、**18 歲以下病毒感染**、消化性潰瘍急性期、aspirin 過敏或誘發氣喘、懷孕第三孕期（低劑量預防子癇前症除外）、**主動脈剝離**、出血性中風
 
+::questions{ids="110-1_OP_049"}
+
 ## 交互作用 {#interactions}
 
 :::table{#kb-antiplatelets-interactions-3acb9912 title="抗血小板藥｜交互作用：併用／結果"}

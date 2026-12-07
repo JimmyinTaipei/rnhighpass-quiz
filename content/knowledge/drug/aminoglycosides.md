@@ -106,7 +106,7 @@ references:
 
 高風險族群：**高齡**、腎功能不全、**脫水**、療程長、谷濃度高、併用其他腎毒性或耳毒性藥物
 
-::questions{ids="110-2_MS_047"}
+::questions{ids="108-2_BM_064,110-2_MS_047"}
 
 ## 交互作用 {#interactions}
 
@@ -137,4 +137,4 @@ references:
 
 ## 綜合考題 {#questions}
 
-::questions{ids="105-1_BM_059,107-2_OP_064,108-2_BM_064"}
+::questions{ids="105-1_BM_059,107-2_OP_064"}

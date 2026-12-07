@@ -151,7 +151,7 @@ references:
 
 性激素藥物（避孕藥、荷爾蒙療法、抗雄性素）見 [[sex-hormones]]；生殖器官構造、配子生成與月經週期見 [[female-reproductive-system]]、[[male-reproductive-system]]
 
-::questions{ids="115-2_OP_017,115-1_OP_003"}
+::questions{ids="115-3_OP_005,115-2_OP_017,115-1_OP_003"}
 
 ### 睪丸 {#testis}
 

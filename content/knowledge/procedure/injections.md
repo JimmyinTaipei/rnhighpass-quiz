@@ -122,7 +122,7 @@ Ampicillin 500 mg/vial 加 5 mL 稀釋＝100 mg/mL；要 250 mg → 抽 2.5 mL�
 
 ## 肌肉注射 {#intramuscular}
 
-::questions{ids="115-1_OP_034,115-1_OP_029"}
+::questions{ids="115-3_OP_041,115-2_OP_043,115-1_OP_034,115-1_OP_029"}
 
 ### 注射部位 {#im-sites}
 
@@ -174,7 +174,7 @@ Ampicillin 500 mg/vial 加 5 mL 稀釋＝100 mg/mL；要 250 mg → 抽 2.5 mL�
    3. 考試照國考答案；臨床依院內規範
 3. 兒童：成人「快進慢推快出」；**兒童快速推完**，縮短掙扎與疼痛
 
-::questions{ids="113-2_FA_012,109-1_FA_008,105-2_FA_018,106-2_makeup_FA_016,112-2_FA_020"}
+::questions{ids="115-3_FA_011,113-2_FA_012,109-1_FA_008,105-2_FA_018,106-2_makeup_FA_016,112-2_FA_020"}
 
 ### Z 字形注射與預留氣泡法 {#z-track}
 
@@ -247,7 +247,7 @@ Ampicillin 500 mg/vial 加 5 mL 稀釋＝100 mg/mL；要 250 mg → 抽 2.5 mL�
    2. 課本：接種過卡介苗者 **≥ 10 mm** 為陽性；未接種、免疫功能不全或用免疫抑制劑者 **≥ 5 mm** 為陽性
    3. 結核感染的其他檢驗見 [[tuberculosis#infection-tests]]
 
-::questions{ids="115-2_FA_009"}
+::questions{ids="115-3_OP_020,115-2_FA_009"}
 
 ## 靜脈注射 {#intravenous}
 

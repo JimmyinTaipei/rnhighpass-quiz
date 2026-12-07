@@ -64,6 +64,8 @@ references:
 
 :::
 
+::questions{ids="115-3_BM_004"}
+
 ### 閘門控制理論 {#gate-control}
 
 - Melzack 與 Wall(1965)提出：脊髓後角有一個「**閘門**」，決定痛覺訊號能不能上傳到大腦
