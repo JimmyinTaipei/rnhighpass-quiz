@@ -8,7 +8,6 @@
 |---|---|
 | [launch-plan.md](launch-plan.md) | **發布前總規劃**（目標 2026-12 底）：功能定位、工作包與時程、成本護欄、新功能建議、需要你決定的 8 題 |
 | [agent-workflow.md](agent-workflow.md) | **交辦流程**：Opus 規劃審核、Antigravity 製作；工作環境、整批審核、回報格式、部署、檢測、prompt 範本 |
-| [specs/launch-review.md](specs/launch-review.md) | **目前要做的**：發布前總檢查（程式 R1～R3、內容 C-1～C-4）的順序、範圍與要貼給 Antigravity 的 prompt |
 | [specs/](specs/) | **各工作包規格**（交給實作的模型）：[題目來源與數字口徑](specs/question-sources.md)、[UI system](specs/ui-system.md)、[考點筆記整合](specs/chapter-notes-merge.md)、[表格合併步驟](specs/table-merge.md)、[國考／期中期末模式](specs/study-modes.md) |
 | [test-walkthrough.md](test-walkthrough.md) | **實測流程**：你親自走的步驟——每個工作包做完的檢查、發布前完整劇本、每次部署後 5 分鐘檢查 |
 | [supabase-budget.md](supabase-budget.md) | **Supabase 額度與功能分級**：哪些功能不影響、輕微、會超過（畫線、加註）；超過時的三條路與監控門檻 |

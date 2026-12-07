@@ -1,7 +1,7 @@
 # 發布前總規劃（2026-12 底發布）
 
 > 建立：2026-11-13；2026-12-05 夜重新整理（舊版全文：[archive/launch-plan-2026-11-to-12-05](archive/launch-plan-2026-11-to-12-05.md)）；12-06 晚併入 round-2026-12-06-plan 的進度與決定（該檔已刪）
-> 用途：發布前後功能調整的唯一入口。接手的模型先讀這份，再讀對應規格；交辦與審核流程見 [agent-workflow](agent-workflow.md)，目前的檢查與順序見 [specs/launch-review](specs/launch-review.md)
+> 用途：發布前後功能調整的唯一入口。接手的模型先讀這份，再讀對應規格；交辦與審核流程見 [agent-workflow](agent-workflow.md)（R1～R3 總檢查 prompt `specs/launch-review.md` 已跑完刪除，見 git 歷史）
 > 狀態標記同 [feature-backlog.md](feature-backlog.md)
 
 ## 一、現在在哪（2026-12-07）
@@ -17,7 +17,7 @@
 | D 線 | 全域題目範圍（D-1）、國考模式（D-2～D-4）、既有功能總檢查（QA-1、QA-2）全部上線 |
 | 每日備份 | 備份 Worker 每天台北 02:00 寫 R2（保留 30 天），還原 dry-run 驗過 |
 | Supabase | **窗口完成（12-05）**：0013、0017–0020 已套，Database size 121 MB → 17 MB；國考目標、上次閱讀、後台改題（content_edits）都已上線 |
-| 12-06 工作包 | A-1～A-6、B-1～B-4、C-1、C-2、S-1、S-2、H-1～H-9 全部上線（第八節）；批次 3～7 也已上線（12-06～07）；接下來是發布前總檢查（[launch-review](specs/launch-review.md)） |
+| 12-06 工作包 | A-1～A-6、B-1～B-4、C-1、C-2、S-1、S-2、H-1～H-9 全部上線（第八節）；批次 3～7 也已上線（12-06～07）；R1～R3 總檢查與批次 8～12 修正完成 |
 | 交辦方式 | Opus 規劃審核、Antigravity（Neon／hydrogen）製作，**整批做完才審一次**（[agent-workflow](agent-workflow.md)） |
 
 ## 二、接下來（依序）
@@ -102,7 +102,7 @@
 
 ## 五、功能清單
 
-**發布前**：只剩總檢查與修正（[launch-review](specs/launch-review.md)）；批次 3～7 都已上線（第八節）
+**發布前**：R1～R3 總檢查與修正（批次 8～12，原 `specs/launch-review.md` 已刪）；批次 3～7 都已上線（第八節）
 
 **發布後**（大致依序）
 

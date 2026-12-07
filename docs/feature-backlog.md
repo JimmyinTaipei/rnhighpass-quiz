@@ -9,7 +9,7 @@
 ## 一、發布前（目標 2026-12 底）
 
 > 2026-12-04 重新排序：哪些 12 月底前一定要做完、哪些沒做完沒關係，以 [launch-plan](launch-plan.md) 第二、五節為準
-> 12-06 的工作包（A-1～A-6、B-1～B-4、C-1、C-2、H-1～H-9）全部上線，版本見 launch-plan 第八節；批次 3～7 也已上線（12-07）；之後的總檢查見 [launch-review](specs/launch-review.md)，交辦流程見 [agent-workflow](agent-workflow.md)
+> 12-06 的工作包（A-1～A-6、B-1～B-4、C-1、C-2、H-1～H-9）全部上線，版本見 launch-plan 第八節；批次 3～7 也已上線（12-07）；交辦流程見 [agent-workflow](agent-workflow.md)
 
 ### A　題目來源與數字口徑　[規格](specs/question-sources.md)
 
@@ -78,7 +78,7 @@
 | F-15～F-18 | 批次 5、6 審核小修 | 切回分頁少打 `/api/me`、比較表 meta description、手機回到頂端鈕位置、全形逗號 | ✅ 2026-12-07 |
 | N8 | 更新紀錄頁 | `/changelog` 靜態頁，學生看得懂的每次更新；使用者 12-06：重要，併入批次 3 | ✅ 2026-12-06 |
 
-### Q　發布前總檢查（2026-12-07 新增，[規格](specs/launch-review.md)）
+### Q　發布前總檢查（2026-12-07 新增，原 `specs/launch-review.md` 已跑完刪除）
 
 | # | 功能 | 說明 | 狀態 |
 |---|---|---|---|
