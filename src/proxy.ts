@@ -98,8 +98,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // 知識頁(/learn/<slug>)、知識面板(/k/<slug>)與靜態資料(knowledge-data、content-data)是公開內容，
-    // 不需要刷新 session，跳過 proxy 以免每次請求都跑 Supabase 驗證(免費方案 CPU 10 ms)；/learn/<slug>/quiz 仍會經過
-    '/((?!_next/static|_next/image|favicon.ico|learn/[^/]+/?$|k/|knowledge-data/|content-data/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    // 知識頁(/learn/<slug>)、知識面板(/k/<slug>)、比較表 API(/api/tables/…)與靜態資料(knowledge-data、content-data)
+    // 是公開內容，不需要刷新 session；跳過 proxy 以免每次請求跑 Supabase 驗證或帶上 Set-Cookie 導致 CDN 不快取；
+    // /learn/<slug>/quiz 仍會經過
+    '/((?!_next/static|_next/image|favicon.ico|learn/[^/]+/?$|k/|knowledge-data/|content-data/|api/tables/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

@@ -201,7 +201,14 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     };
   });
 
+  /**
+   * 同一個 Worker 執行個體內快取 tables.json 解析後的純資料索引（TablesIndex）。
+   * 不在模組層級共用進行中的 Promise（Cloudflare Workers 禁止跨請求共用 I/O）；
+   * 單一請求內仍以 React cache() 去重，讀取失敗時不快取、下次呼叫可重試。
+   */
+  let cachedTables: TablesIndex | null = null;
   const loadTables = cache(async (): Promise<TablesIndex> => {
+    if (cachedTables) return cachedTables;
     const raw = await reader<StaticTablesFile>(CONTENT_BASE, "tables.json");
     if (!raw) throw new Error("缺少靜態檔 public/content-data/tables.json，請先執行 export_static_content.py");
 
@@ -226,7 +233,9 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
       list.sort((a, b) => comparePgId(a.id, b.id));
     }
 
-    return { all, tableById, questionIdsByTable, tablesByQuestion };
+    const index: TablesIndex = { all, tableById, questionIdsByTable, tablesByQuestion };
+    cachedTables = index;
+    return index;
   });
 
   const loadTags = cache(async (): Promise<TagsIndex> => {

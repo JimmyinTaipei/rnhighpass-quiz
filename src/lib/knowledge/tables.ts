@@ -13,13 +13,17 @@ export interface KnowledgeTableRef {
 
 export const KNOWLEDGE_TABLE_ID_RE = /^kb-[a-z0-9][a-z0-9-]{0,115}$/;
 
-let indexPromise: Promise<Record<string, KnowledgeTableRef> | null> | null = null;
+let cachedIndex: Record<string, KnowledgeTableRef> | null = null;
 
-/** Metadata lives in assets, rather than increasing the Worker bundle. */
+/**
+ * Metadata lives in assets, rather than increasing the Worker bundle.
+ * 只在模組層級快取解析完成的純資料物件，不在跨請求間共用進行中的 Promise
+ * （Cloudflare Workers 禁止跨請求共用 I/O）；讀取失敗或回傳 null 時不快取，下次重試。
+ */
 export async function loadKnowledgeTableIndex() {
-  indexPromise ??= readKnowledgeData<Record<string, KnowledgeTableRef>>("table-index.json");
-  const index = await indexPromise;
-  if (!index) indexPromise = null;
+  if (cachedIndex) return cachedIndex;
+  const index = await readKnowledgeData<Record<string, KnowledgeTableRef>>("table-index.json");
+  if (index) cachedIndex = index;
   return index;
 }
 

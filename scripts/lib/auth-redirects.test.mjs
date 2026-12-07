@@ -96,19 +96,180 @@ test("safeDecodeURIComponent decodes valid input and returns null on malformed p
   assert.equal(routes.safeDecodeURIComponent("bad%ZZvalue"), null);
 });
 
-test("/api/tables/[tableId] returns 404 JSON instead of 500 when tableId has malformed percent-encoding", async () => {
+test("/api/tables/[tableId] sets public Cache-Control headers and returns 404 JSON on malformed or missing IDs", async () => {
   let getTableCalls = 0;
+  const fakeTable = {
+    id: "tbl_acid_base_disorders",
+    title: "酸鹼失衡比較",
+    reason: null,
+    scope: "subject",
+    subject_id: "07_內外",
+    headers: ["類型", "pH"],
+    rows: [["呼吸性酸中毒", "< 7.35"]],
+    edited_fields: [],
+    edited_at: null,
+  };
   const route = load("src/app/(site)/api/tables/[tableId]/route.ts", {
-    "@/lib/data": { getTable: async () => { getTableCalls++; return null; } },
+    "@/lib/content/static-source": {
+      staticSource: {
+        getTable: async (id) => {
+          getTableCalls++;
+          return id === fakeTable.id ? fakeTable : null;
+        },
+      },
+    },
     "@/lib/routes": routes,
     "@/lib/table-pairs": tablePairs,
   });
-  const res = await route.GET(request("/api/tables/%E0%A4%A"), {
+
+  const malformed = await route.GET(request("/api/tables/%E0%A4%A"), {
     params: Promise.resolve({ tableId: "%E0%A4%A" }),
   });
-  assert.equal(res.status, 404);
-  assert.deepEqual(await res.json(), { error: "not_found" });
+  assert.equal(malformed.status, 404);
+  assert.equal(malformed.headers.get("cache-control"), "public, max-age=60");
+  assert.equal(malformed.headers.get("set-cookie"), null);
+  assert.deepEqual(await malformed.json(), { error: "not_found" });
   assert.equal(getTableCalls, 0);
+
+  const missing = await route.GET(request("/api/tables/tbl_missing"), {
+    params: Promise.resolve({ tableId: "tbl_missing" }),
+  });
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get("cache-control"), "public, max-age=60");
+  assert.deepEqual(await missing.json(), { error: "not_found" });
+  assert.equal(getTableCalls, 1);
+
+  const ok = await route.GET(request("/api/tables/tbl_acid_base_disorders"), {
+    params: Promise.resolve({ tableId: "tbl_acid_base_disorders" }),
+  });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get("cache-control"), "public, max-age=3600, s-maxage=86400");
+  assert.equal(ok.headers.get("set-cookie"), null);
+  const body = await ok.json();
+  assert.equal(body.id, fakeTable.id);
+  assert.equal(body.favoriteId, "kb-abg-interpretation-777c1d75");
+});
+
+test("proxy matcher excludes /api/tables/* so CDN responses do not receive Set-Cookie", () => {
+  const proxyMod = load("src/proxy.ts", {
+    "next/server": { NextResponse },
+    "@/lib/routes": routes,
+    "@/lib/site-redirect": redirects,
+    "@/lib/site-mode": { isMockOnly: () => false },
+    "@/lib/table-pairs": tablePairs,
+    "@supabase/ssr": { createServerClient: () => ({ auth: { getClaims: async () => ({ data: { claims: null } }) } }) },
+  });
+  const pattern = new RegExp(`^${proxyMod.config.matcher[0]}$`);
+  assert.equal(pattern.test("/api/tables/tbl_virology_hepatitis_comparison"), false);
+  assert.equal(pattern.test("/api/me"), true);
+  assert.equal(pattern.test("/tables/tbl_virology_hepatitis_comparison"), true);
+});
+
+test("loadKnowledgeTableIndex caches only parsed data, never shares in-flight promises, and retries after failures", async () => {
+  let calls = 0;
+  let mode = "reject";
+  const pendingResolvers = [];
+  const sample = { "kb-a": { id: "kb-a", title: "A", articleSlug: "a", articleTitle: "A", sectionId: null } };
+
+  const mod = load("src/lib/knowledge/tables.ts", {
+    "unist-util-visit": { visit: () => {} },
+    "./index": { loadArticle: async () => null },
+    "./data-files": {
+      readKnowledgeData: async () => {
+        calls++;
+        if (mode === "reject") throw new Error("transient network error");
+        if (mode === "null") return null;
+        if (mode === "deferred") {
+          return new Promise((r) => pendingResolvers.push(() => r(sample)));
+        }
+        return sample;
+      },
+    },
+  });
+
+  // Failure is not cached; next call retries
+  await assert.rejects(() => mod.loadKnowledgeTableIndex(), /transient network error/);
+  assert.equal(calls, 1);
+
+  // Null is not cached; next call retries
+  mode = "null";
+  assert.equal(await mod.loadKnowledgeTableIndex(), null);
+  assert.equal(calls, 2);
+
+  // Concurrent calls on cold start do NOT share an in-flight promise (each runs its own I/O)
+  mode = "deferred";
+  const p1 = mod.loadKnowledgeTableIndex();
+  const p2 = mod.loadKnowledgeTableIndex();
+  assert.equal(calls, 4);
+  assert.equal(pendingResolvers.length, 2);
+  pendingResolvers.forEach((resolve) => resolve());
+  const [r1, r2] = await Promise.all([p1, p2]);
+  assert.deepEqual(r1, sample);
+  assert.deepEqual(r2, sample);
+
+  // Once resolved, plain data is cached (no further I/O)
+  const r3 = await mod.loadKnowledgeTableIndex();
+  assert.equal(r3, sample);
+  assert.equal(calls, 4);
+});
+
+test("staticSource loadTables caches parsed TablesIndex without sharing in-flight promises and retries after errors", async () => {
+  let reads = 0;
+  let mode = "null";
+  const pendingResolvers = [];
+  const fakeTablesFile = {
+    tables: [
+      {
+        id: "tbl_one",
+        title: "表一",
+        reason: null,
+        scope: "subject",
+        subject_id: "07_內外",
+        headers: ["A"],
+        rows: [["1"]],
+        edited_fields: [],
+        edited_at: null,
+        question_ids: ["114-1_MS_001"],
+      },
+    ],
+  };
+
+  const mod = load("src/lib/content/static-source.ts", {
+    react: { cache: (fn) => fn },
+    "../mock-exam/labels": { isMockGroupId: () => false },
+    "../public-data": { readPublicData: async () => null },
+    "../sitting-filter": { matchesSitting: () => true },
+  });
+
+  const src = mod.createStaticSource(async () => {
+    reads++;
+    if (mode === "null") return null;
+    if (mode === "deferred") {
+      return new Promise((r) => pendingResolvers.push(() => r(fakeTablesFile)));
+    }
+    return fakeTablesFile;
+  });
+
+  // Missing/failed read is not cached; next call retries
+  await assert.rejects(() => src.getTable("tbl_one"), /tables\.json/);
+  assert.equal(reads, 1);
+
+  // Concurrent calls on cold start do not share an in-flight promise across requests
+  mode = "deferred";
+  const p1 = src.getTable("tbl_one");
+  const p2 = src.getTable("tbl_one");
+  assert.equal(reads, 3);
+  pendingResolvers.forEach((resolve) => resolve());
+  const [t1, t2] = await Promise.all([p1, p2]);
+  assert.equal(t1?.id, "tbl_one");
+  assert.equal(t2?.id, "tbl_one");
+
+  // Cached parsed index serves subsequent reads with 0 extra I/O
+  const t3 = await src.getTable("tbl_one");
+  const all = await src.getAllTables();
+  assert.equal(t3?.id, "tbl_one");
+  assert.equal(all.length, 1);
+  assert.equal(reads, 3);
 });
 
 test("successful OAuth exchange redirects to the validated path rather than 0.0.0.0", async () => {
