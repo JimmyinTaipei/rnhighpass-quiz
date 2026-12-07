@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { BookmarkCheck, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
 import { ANSWER_SAVE_STATUS_COPY, type AnswerSaveStatus } from "@/lib/answer-outbox";
+import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import type { ExamResult, ExamSession } from "@/lib/mock-exam/session";
 import { AnswerSheet } from "./AnswerSheet";
@@ -29,6 +30,8 @@ export function ResultView({
   result,
   onRestart,
   saveStatus = "idle",
+  loginNextPath,
+  adoptedSaved = false,
 }: {
   title: string;
   subjectName: string;
@@ -37,6 +40,10 @@ export function ResultView({
   result: ExamResult;
   onRestart: () => void;
   saveStatus?: AnswerSaveStatus;
+  /** 主站未登入者交卷後顯示登入儲存卡片，並指定登入後回跳這張考卷的路徑 */
+  loginNextPath?: string;
+  /** 剛從本機 guest 存檔承接並成功入帳時顯示提示 */
+  adoptedSaved?: boolean;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const openQuestion = questions.find((q) => q.id === openId);
@@ -50,6 +57,43 @@ export function ResultView({
 
   return (
     <div className="space-y-6">
+      {loginNextPath && (
+        <section
+          aria-label="登入儲存作答紀錄"
+          className="flex flex-col gap-4 rounded-card border border-line bg-card p-5 md:flex-row md:items-center md:justify-between"
+        >
+          <div className="flex items-start gap-3">
+            <span
+              aria-hidden="true"
+              className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-btn bg-blue-light text-blue-deep"
+            >
+              <BookmarkCheck size={18} />
+            </span>
+            <div className="space-y-1">
+              <p className="text-ui font-semibold text-ink-strong">
+                登入後可把這次作答與錯題存進你的帳號
+              </p>
+              <p className="text-meta text-ink-muted">
+                目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理
+              </p>
+            </div>
+          </div>
+          <div className="shrink-0">
+            <GoogleLoginButton next={loginNextPath} />
+          </div>
+        </section>
+      )}
+
+      {adoptedSaved && (
+        <div
+          role="status"
+          className="flex items-center gap-2.5 rounded-card border border-correct/40 bg-correct-bg px-4 py-3 text-ui font-medium text-correct-ink"
+        >
+          <CheckCircle2 size={18} className="shrink-0 text-correct" />
+          <span>已將這次模擬考作答儲存到你的帳號，答錯的題目已收進錯題管理</span>
+        </div>
+      )}
+
       <section className="rounded-card border border-card-border bg-card p-6">
         <p className="mb-1 text-sm text-muted">{title}</p>
         <h1 className="mb-4 text-xl font-bold text-deep">{subjectName}・成績</h1>
@@ -72,7 +116,7 @@ export function ResultView({
         <p className="mt-4 text-xs text-muted">
           分數依本站題庫答案計算（送分題一律給分），僅供練習參考。
         </p>
-        {saveStatus !== "idle" && (
+        {saveStatus !== "idle" && !(adoptedSaved && saveStatus === "saved") && (
           <p
             className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
               saveStatus === "failed"

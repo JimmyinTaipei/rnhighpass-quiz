@@ -1,0 +1,358 @@
+/**
+ * 13b 驗證腳本：主站模擬考未登入作答與登入後自動承接條件
+ *   1. 未登入（guest）讀取本機 guest scope、不標記 adoptedFromGuest
+ *   2. 已登入且本卷無存檔：僅承接同卷、已交卷（finishedAt != null）、24 小時內的 guest 存檔（且讀取不改寫 storage，StrictMode 安全）
+ *   3. 超過 24 小時、未來異常時間、未交卷（finishedAt === null）的 guest 存檔一律不承接
+ *   4. 該帳號本卷已有「進行中」或「已完成」存檔時絕不覆蓋
+ *   5. 僅承接同卷（不同梯次或不同科目不互相承接）
+ *   6. clearMatchingGuestSession 僅在 startedAt 與 finishedAt 完全相符時清除該卷 guest 存檔，不誤刪其他場次或他卷
+ *   7. clearUserMockExamStorage 維持帳號隔離，不誤刪 guest 存檔
+ *
+ * 執行：node --experimental-strip-types scripts/test-mock-exam-guest.ts
+ */
+
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import module from "node:module";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import type { MockQuestion } from "../src/lib/mock-exam/data";
+import type * as SessionMod from "../src/lib/mock-exam/session";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function tryResolveTs(basePath: string): string | null {
+  for (const candidate of [basePath, `${basePath}.ts`, `${basePath}.tsx`, path.join(basePath, "index.ts")]) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+  }
+  return null;
+}
+
+interface ResolveHookContext {
+  parentURL?: string;
+}
+type NextResolve = (specifier: string, context: ResolveHookContext) => unknown;
+interface ModuleWithRegisterHooks {
+  registerHooks: (hooks: {
+    resolve: (specifier: string, context: ResolveHookContext, nextResolve: NextResolve) => unknown;
+  }) => void;
+}
+
+(module as unknown as ModuleWithRegisterHooks).registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith("@/")) {
+      const resolved = tryResolveTs(path.join(ROOT, "src", specifier.slice(2)));
+      if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true };
+    }
+    if ((specifier.startsWith("./") || specifier.startsWith("../")) && context.parentURL?.startsWith("file:")) {
+      const parentDir = path.dirname(fileURLToPath(context.parentURL));
+      const resolved = tryResolveTs(path.resolve(parentDir, specifier));
+      if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+function createMemoryStorage(entries: Record<string, string> = {}) {
+  const data = new Map<string, string>(Object.entries(entries));
+  return {
+    data,
+    get length() {
+      return data.size;
+    },
+    key(index: number) {
+      return [...data.keys()][index] ?? null;
+    },
+    getItem(k: string) {
+      return data.has(k) ? data.get(k)! : null;
+    },
+    setItem(k: string, v: string) {
+      data.set(k, v);
+    },
+    removeItem(k: string) {
+      data.delete(k);
+    },
+  };
+}
+
+function makeQuestions(prefix: string): MockQuestion[] {
+  return [
+    {
+      id: `${prefix}_001`,
+      question_no: 1,
+      stem: "題目一",
+      option_a: "A",
+      option_b: "B",
+      option_c: "C",
+      option_d: "D",
+      answer: "A",
+      images: [],
+    },
+    {
+      id: `${prefix}_002`,
+      question_no: 2,
+      stem: "題目二",
+      option_a: "A",
+      option_b: "B",
+      option_c: "C",
+      option_d: "D",
+      answer: "B",
+      images: [],
+    },
+  ];
+}
+
+function makeSession(
+  questions: MockQuestion[],
+  overrides: Partial<SessionMod.ExamSession> = {},
+): SessionMod.ExamSession {
+  return {
+    version: 1,
+    startedAt: 1_700_000_000_000,
+    finishedAt: 1_700_000_600_000,
+    orders: Object.fromEntries(questions.map((q) => [q.id, ["A", "B", "C", "D"]])),
+    answers: { [questions[0].id]: "A" },
+    marks: {},
+    index: 0,
+    zoom: 100,
+    showScore: true,
+    ...overrides,
+  };
+}
+
+let passed = 0;
+async function test(name: string, fn: () => void | Promise<void>) {
+  await fn();
+  passed += 1;
+  console.log(`  ✓ ${name}`);
+}
+
+async function main() {
+  const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
+  const {
+    GUEST_ADOPT_MAX_AGE_MS,
+    GUEST_STORAGE_SCOPE,
+    clearMatchingGuestSession,
+    clearUserMockExamStorage,
+    isAdoptableGuestSession,
+    loadSession,
+    resolveSessionForUser,
+    saveSession,
+    sessionStorageKey,
+  } = sessionMod;
+
+  const bmQuestions = makeQuestions("115-3_BM");
+  const faQuestions = makeQuestions("115-3_FA");
+  const NOW = 1_700_010_000_000;
+
+  console.log("=== 1. 未登入已交卷承接時效條件（24h 內） ===");
+
+  await test("isAdoptableGuestSession 接受 24 小時內已交卷存檔（含邊界），拒絕未交卷、超時與異常未來時間", () => {
+    const recent = makeSession(bmQuestions, { finishedAt: NOW - 10 * 60 * 1000 });
+    const exactBoundary = makeSession(bmQuestions, { finishedAt: NOW - GUEST_ADOPT_MAX_AGE_MS });
+    const expired = makeSession(bmQuestions, { finishedAt: NOW - GUEST_ADOPT_MAX_AGE_MS - 1 });
+    const inProgress = makeSession(bmQuestions, { finishedAt: null });
+    const slightClockSkew = makeSession(bmQuestions, { finishedAt: NOW + 30_000 });
+    const farFuture = makeSession(bmQuestions, { finishedAt: NOW + 5 * 60 * 1000 });
+
+    assert.equal(isAdoptableGuestSession(null, NOW), false);
+    assert.equal(isAdoptableGuestSession(recent, NOW), true);
+    assert.equal(isAdoptableGuestSession(exactBoundary, NOW), true);
+    assert.equal(isAdoptableGuestSession(expired, NOW), false);
+    assert.equal(isAdoptableGuestSession(inProgress, NOW), false);
+    assert.equal(isAdoptableGuestSession(slightClockSkew, NOW), true);
+    assert.equal(isAdoptableGuestSession(farFuture, NOW), false);
+  });
+
+  console.log("\n=== 2. 登入後承接行為、StrictMode 冪等與不覆蓋帳號既有存檔 ===");
+
+  await test("帳號無本卷存檔且 24h 內有已交卷 guest 存檔時承接，且讀取過程不改寫 storage", () => {
+    const store = createMemoryStorage();
+    const guestSession = makeSession(bmQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+      answers: { "115-3_BM_001": "A", "115-3_BM_002": "C" },
+    });
+    saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+
+    // 連呼兩次模擬 React StrictMode useState initializer 雙重執行
+    const r1 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+    const r2 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+
+    assert.equal(r1.adoptedFromGuest, true);
+    assert.deepEqual(r1.session, guestSession);
+    assert.deepEqual(r2, r1);
+    assert.equal(store.getItem(sessionStorageKey("115-3", "BM", "user-a")), null, "純讀取不應提前寫入 user scope");
+  });
+
+  await test("未登入（userId 空或 guest）直接讀 guest scope，不標記 adoptedFromGuest", () => {
+    const store = createMemoryStorage();
+    const guestSession = makeSession(bmQuestions, { finishedAt: NOW - 1000 });
+    saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+
+    for (const uid of [undefined, null, "", "   ", GUEST_STORAGE_SCOPE]) {
+      const res = resolveSessionForUser("115-3", "BM", bmQuestions, uid, { storage: store, now: NOW });
+      assert.equal(res.adoptedFromGuest, false);
+      assert.deepEqual(res.session, guestSession);
+    }
+  });
+
+  await test("超過 24 小時或尚未交卷的 guest 存檔不承接", () => {
+    const store = createMemoryStorage();
+    const expiredGuest = makeSession(bmQuestions, {
+      startedAt: NOW - GUEST_ADOPT_MAX_AGE_MS - 3_600_000,
+      finishedAt: NOW - GUEST_ADOPT_MAX_AGE_MS - 1,
+    });
+    saveSession("115-3", "BM", expiredGuest, GUEST_STORAGE_SCOPE, store);
+
+    const resExpired = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+    });
+    assert.equal(resExpired.session, null);
+    assert.equal(resExpired.adoptedFromGuest, false);
+
+    const activeGuest = makeSession(bmQuestions, {
+      startedAt: NOW - 10 * 60 * 1000,
+      finishedAt: null,
+    });
+    saveSession("115-3", "BM", activeGuest, GUEST_STORAGE_SCOPE, store);
+
+    const resActive = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+    });
+    assert.equal(resActive.session, null);
+    assert.equal(resActive.adoptedFromGuest, false);
+  });
+
+  await test("帳號本卷已有「進行中」存檔時絕不覆蓋，也不觸碰 guest 存檔", () => {
+    const store = createMemoryStorage();
+    const userInProgress = makeSession(bmQuestions, {
+      startedAt: NOW - 30 * 60 * 1000,
+      finishedAt: null,
+      answers: { "115-3_BM_001": "D" },
+    });
+    const guestFinished = makeSession(bmQuestions, {
+      startedAt: NOW - 15 * 60 * 1000,
+      finishedAt: NOW - 2 * 60 * 1000,
+      answers: { "115-3_BM_001": "A" },
+    });
+    saveSession("115-3", "BM", userInProgress, "user-a", store);
+    saveSession("115-3", "BM", guestFinished, GUEST_STORAGE_SCOPE, store);
+
+    const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+    assert.equal(res.adoptedFromGuest, false);
+    assert.deepEqual(res.session, userInProgress);
+    assert.deepEqual(loadSession("115-3", "BM", bmQuestions, GUEST_STORAGE_SCOPE, store), guestFinished);
+  });
+
+  await test("帳號本卷已有「已完成」存檔時絕不覆蓋", () => {
+    const store = createMemoryStorage();
+    const userFinished = makeSession(bmQuestions, {
+      startedAt: NOW - 3_600_000,
+      finishedAt: NOW - 3_000_000,
+      answers: { "115-3_BM_001": "B" },
+    });
+    const guestFinished = makeSession(bmQuestions, {
+      startedAt: NOW - 15 * 60 * 1000,
+      finishedAt: NOW - 2 * 60 * 1000,
+      answers: { "115-3_BM_001": "A" },
+    });
+    saveSession("115-3", "BM", userFinished, "user-a", store);
+    saveSession("115-3", "BM", guestFinished, GUEST_STORAGE_SCOPE, store);
+
+    const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+    assert.equal(res.adoptedFromGuest, false);
+    assert.deepEqual(res.session, userFinished);
+  });
+
+  console.log("\n=== 3. 只承接同卷、入帳後精準清除 guest 與隔離不破壞 ===");
+
+  await test("不同卷（不同科目或不同梯次）的 guest 存檔不互相承接", () => {
+    const store = createMemoryStorage();
+    const guestFa = makeSession(faQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+    });
+    saveSession("115-3", "FA", guestFa, GUEST_STORAGE_SCOPE, store);
+
+    // 訪問同梯不同科（115-3/BM）
+    const resOtherGroup = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+    });
+    assert.equal(resOtherGroup.session, null);
+    assert.equal(resOtherGroup.adoptedFromGuest, false);
+
+    // 訪問不同梯同科（115-2/FA）
+    const resOtherPaper = resolveSessionForUser("115-2", "FA", faQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+    });
+    assert.equal(resOtherPaper.session, null);
+    assert.equal(resOtherPaper.adoptedFromGuest, false);
+
+    // 原 115-3/FA guest 存檔原封不動
+    assert.deepEqual(loadSession("115-3", "FA", faQuestions, GUEST_STORAGE_SCOPE, store), guestFa);
+  });
+
+  await test("複製進帳號待補送時維持 adoptedFromGuest=true，入帳成功呼叫 clearMatchingGuestSession 才清掉該卷 guest", () => {
+    const store = createMemoryStorage();
+    const guestBm = makeSession(bmQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+    });
+    const guestFa = makeSession(faQuestions, {
+      startedAt: NOW - 10 * 60 * 1000,
+      finishedAt: NOW - 1 * 60 * 1000,
+    });
+    saveSession("115-3", "BM", guestBm, GUEST_STORAGE_SCOPE, store);
+    saveSession("115-3", "FA", guestFa, GUEST_STORAGE_SCOPE, store);
+
+    // 模擬已複製到 user-a 但尚未送出成功（例如離線重整）
+    saveSession("115-3", "BM", guestBm, "user-a", store);
+    const pendingRetry = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+    });
+    assert.equal(pendingRetry.adoptedFromGuest, true);
+    assert.deepEqual(pendingRetry.session, guestBm);
+
+    // 不同場次時間戳不誤刪
+    assert.equal(
+      clearMatchingGuestSession("115-3", "BM", bmQuestions, guestBm.startedAt + 1, guestBm.finishedAt, store),
+      false,
+    );
+    assert.ok(loadSession("115-3", "BM", bmQuestions, GUEST_STORAGE_SCOPE, store));
+
+    // 相符時間戳精準清除 BM 的 guest 存檔，保留 FA 的 guest 存檔
+    assert.equal(
+      clearMatchingGuestSession("115-3", "BM", bmQuestions, guestBm.startedAt, guestBm.finishedAt, store),
+      true,
+    );
+    assert.equal(loadSession("115-3", "BM", bmQuestions, GUEST_STORAGE_SCOPE, store), null);
+    assert.deepEqual(loadSession("115-3", "FA", faQuestions, GUEST_STORAGE_SCOPE, store), guestFa);
+
+    // 清除後再讀 user-a，不再標記 adoptedFromGuest
+    const afterCleared = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+    });
+    assert.equal(afterCleared.adoptedFromGuest, false);
+    assert.deepEqual(afterCleared.session, guestBm);
+
+    // clearUserMockExamStorage 只刪 user-a，保留 guest FA 存檔
+    const removed = clearUserMockExamStorage("user-a", store);
+    assert.equal(removed, 1);
+    assert.equal(loadSession("115-3", "BM", bmQuestions, "user-a", store), null);
+    assert.deepEqual(loadSession("115-3", "FA", faQuestions, GUEST_STORAGE_SCOPE, store), guestFa);
+  });
+
+  console.log(`\n全部通過：${passed} 項測試`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
