@@ -19,11 +19,13 @@ import {
 } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 import { articlesForDiseaseTag } from "@/lib/knowledge";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { searchHref } from "@/lib/search";
 
 export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
   const { tag: rawTag } = await props.params;
-  const tag = decodeURIComponent(rawTag);
+  const tag = safeDecodeURIComponent(rawTag);
+  if (tag === null) return { title: "疾病" };
   const questions = await getQuestionsByDiseaseTag(tag);
   if (questions.length === 0) return { title: "疾病" };
   return {
@@ -44,7 +46,8 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
     props.searchParams,
   ]);
   // 疾病名是中文，網址列會是 encode 過的字串，要手動解碼才查得到
-  const tag = decodeURIComponent(rawTag);
+  const tag = safeDecodeURIComponent(rawTag);
+  if (tag === null) notFound();
 
   const questions = await getQuestionsByDiseaseTag(tag);
   if (questions.length === 0) notFound();

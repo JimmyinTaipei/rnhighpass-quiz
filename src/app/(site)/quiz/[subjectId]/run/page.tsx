@@ -14,11 +14,13 @@ import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { buttonClass } from "@/components/ui/primitives";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 
 export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/run">) {
   const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
-  const subjectId = decodeURIComponent(params.subjectId);
+  const subjectId = safeDecodeURIComponent(params.subjectId);
+  if (subjectId === null) notFound();
   const user = await requireUser(`/quiz/${params.subjectId}`);
 
   const subject = await getSubject(subjectId);

@@ -11,13 +11,15 @@ import { Badge, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitiv
 import { getDevMode } from "@/lib/dev-mode";
 import { getAllChapters, getQuestionsForTable, getSubjects, getTable } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { favoriteTableIdForPdf, pairForPdf } from "@/lib/table-pairs";
 import { formatSubjectCodes, subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(props: PageProps<"/tables/[tableId]">): Promise<Metadata> {
   const { tableId } = await props.params;
-  const table = await getTable(decodeURIComponent(tableId));
+  const decodedId = safeDecodeURIComponent(tableId);
+  const table = decodedId !== null ? await getTable(decodedId) : null;
   if (!table) return { title: "比較表" };
   return {
     title: table.title,
@@ -27,7 +29,9 @@ export async function generateMetadata(props: PageProps<"/tables/[tableId]">): P
 
 export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
   const { tableId } = await props.params;
-  const table = await getTable(decodeURIComponent(tableId));
+  const decodedId = safeDecodeURIComponent(tableId);
+  if (decodedId === null) notFound();
+  const table = await getTable(decodedId);
   if (!table) notFound();
 
   const pair = pairForPdf(table.id);

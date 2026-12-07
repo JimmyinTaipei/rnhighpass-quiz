@@ -16,7 +16,7 @@ function load(file, mocks = {}, envOverrides = {}) {
   }).outputText;
   const exports = {};
   runInNewContext(code, {
-    exports, URL, process: { env: { NEXT_PUBLIC_SUPABASE_URL: "https://test.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: "test", NODE_ENV: "development", ...envOverrides } },
+    exports, URL, Response, process: { env: { NEXT_PUBLIC_SUPABASE_URL: "https://test.supabase.co", NEXT_PUBLIC_SUPABASE_ANON_KEY: "test", NODE_ENV: "development", ...envOverrides } },
     require: (name) => mocks[name] ?? require(name),
   });
   return exports;
@@ -45,10 +45,70 @@ test("relative redirects retain the browser's .local origin", () => {
 });
 
 test("external, protocol-relative and control-character targets cannot escape the site", () => {
-  for (const target of ["https://evil.example", "//evil.example", "/\\evil.example", "/\t/evil.example", "/\n/evil.example", "/\r/evil.example", "/\u0000/evil.example"]) {
+  for (const target of ["https://evil.example", "//evil.example", "//evil.com", "/\\evil.example", "/\t/evil.example", "/\n/evil.example", "/\r/evil.example", "/\u0000/evil.example"]) {
     assert.equal(redirects.redirectWithinSite(target).headers.get("location"), "/", JSON.stringify(target));
   }
   assert.equal(routes.safeNextPath("/search?q=%E8%A1%A8%E6%A0%BC"), "/search?q=%E8%A1%A8%E6%A0%BC");
+});
+
+test("redirectWithinSite percent-encodes Chinese paths without double-encoding already encoded paths", async () => {
+  // Raw Chinese pathname, query, and hash must be percent-encoded (valid ByteString Location header)
+  assert.equal(
+    redirects.redirectWithinSite("/diseases/心衰竭").headers.get("location"),
+    "/diseases/%E5%BF%83%E8%A1%B0%E7%AB%AD",
+  );
+  assert.equal(
+    redirects.redirectWithinSite("/subjects/07_內外?view=quiz#重點").headers.get("location"),
+    "/subjects/07_%E5%85%A7%E5%A4%96?view=quiz#%E9%87%8D%E9%BB%9E",
+  );
+  assert.equal(
+    redirects.redirectWithinSite("/quiz?subject=07_內外").headers.get("location"),
+    "/quiz?subject=07_%E5%85%A7%E5%A4%96",
+  );
+
+  // Already percent-encoded paths must NOT be double-encoded
+  assert.equal(
+    redirects.redirectWithinSite("/diseases/%E7%B3%96%E5%B0%BF%E7%97%85").headers.get("location"),
+    "/diseases/%E7%B3%96%E5%B0%BF%E7%97%85",
+  );
+  assert.equal(
+    redirects.redirectWithinSite("/search?q=%E8%A1%A8%E6%A0%BC&tab=tables#%E6%A8%99%E9%A1%8C").headers.get("location"),
+    "/search?q=%E8%A1%A8%E6%A0%BC&tab=tables#%E6%A8%99%E9%A1%8C",
+  );
+
+  // Protocol-relative //evil.com is still blocked
+  assert.equal(redirects.redirectWithinSite("//evil.com").headers.get("location"), "/");
+  assert.equal(redirects.redirectWithinSite("//evil.com/diseases/糖尿病").headers.get("location"), "/");
+
+  // OAuth callback with Chinese next (searchParams.get decodes once → raw Chinese) succeeds without ByteString TypeError
+  const GET = callback(async () => ({ error: null }));
+  const res = await GET(request("/auth/callback?code=test-code&next=%2Fdiseases%2F%E5%BF%83%E8%A1%B0%E7%AB%AD"));
+  assert.equal(res.status, 307);
+  assert.equal(res.headers.get("location"), "/diseases/%E5%BF%83%E8%A1%B0%E7%AB%AD");
+});
+
+test("safeDecodeURIComponent decodes valid input and returns null on malformed percent-encoding", () => {
+  assert.equal(routes.safeDecodeURIComponent("tbl_test_1"), "tbl_test_1");
+  assert.equal(routes.safeDecodeURIComponent("07_%E5%85%A7%E5%A4%96"), "07_內外");
+  assert.equal(routes.safeDecodeURIComponent("%E7%B3%96%E5%B0%BF%E7%97%85"), "糖尿病");
+  assert.equal(routes.safeDecodeURIComponent("%E0%A4%A"), null);
+  assert.equal(routes.safeDecodeURIComponent("%"), null);
+  assert.equal(routes.safeDecodeURIComponent("bad%ZZvalue"), null);
+});
+
+test("/api/tables/[tableId] returns 404 JSON instead of 500 when tableId has malformed percent-encoding", async () => {
+  let getTableCalls = 0;
+  const route = load("src/app/(site)/api/tables/[tableId]/route.ts", {
+    "@/lib/data": { getTable: async () => { getTableCalls++; return null; } },
+    "@/lib/routes": routes,
+    "@/lib/table-pairs": tablePairs,
+  });
+  const res = await route.GET(request("/api/tables/%E0%A4%A"), {
+    params: Promise.resolve({ tableId: "%E0%A4%A" }),
+  });
+  assert.equal(res.status, 404);
+  assert.deepEqual(await res.json(), { error: "not_found" });
+  assert.equal(getTableCalls, 0);
 });
 
 test("successful OAuth exchange redirects to the validated path rather than 0.0.0.0", async () => {

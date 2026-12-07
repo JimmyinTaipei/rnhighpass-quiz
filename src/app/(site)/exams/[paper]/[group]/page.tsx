@@ -24,6 +24,7 @@ import {
   paperUnansweredQuizHref,
   resolveSittingKeyParam,
 } from "@/lib/plans";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_FULL_NAMES } from "@/lib/subject-groups";
 
@@ -31,9 +32,10 @@ export async function generateMetadata(
   props: PageProps<"/exams/[paper]/[group]">,
 ): Promise<Metadata> {
   const params = await props.params;
-  const sitting = resolveSittingKeyParam(decodeURIComponent(params.paper));
-  const group = decodeURIComponent(params.group);
-  if (!sitting || !isExamGroupId(group)) {
+  const rawPaper = safeDecodeURIComponent(params.paper);
+  const group = safeDecodeURIComponent(params.group);
+  const sitting = rawPaper !== null ? resolveSittingKeyParam(rawPaper) : null;
+  if (!sitting || !group || !isExamGroupId(group)) {
     return { title: "歷年考題瀏覽" };
   }
   const label = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
@@ -52,9 +54,10 @@ export async function generateMetadata(
  */
 export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[group]">) {
   const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
-  const sitting = resolveSittingKeyParam(decodeURIComponent(params.paper));
-  const group = decodeURIComponent(params.group);
-  if (!sitting || !isExamGroupId(group)) notFound();
+  const rawPaper = safeDecodeURIComponent(params.paper);
+  const group = safeDecodeURIComponent(params.group);
+  const sitting = rawPaper !== null ? resolveSittingKeyParam(rawPaper) : null;
+  if (!sitting || !group || !isExamGroupId(group)) notFound();
 
   const paperKey = paperKeyFromSittingGroup(sitting, group);
   const items = await getExamPaperQuestions(paperKey);

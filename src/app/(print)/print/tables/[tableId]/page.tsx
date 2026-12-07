@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTable } from "@/lib/data";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
 
@@ -7,7 +8,9 @@ export const metadata = { title: "匯出比較表" };
 
 export default async function PrintTablePage(props: PageProps<"/print/tables/[tableId]">) {
   const { tableId } = await props.params;
-  const table = await getTable(decodeURIComponent(tableId));
+  const decodedId = safeDecodeURIComponent(tableId);
+  if (decodedId === null) notFound();
+  const table = await getTable(decodedId);
   if (!table) notFound();
 
   return (

@@ -7,10 +7,12 @@ import {
   getSubject,
 } from "@/lib/data";
 import { ChapterGrid } from "@/components/subjects/ChapterGrid";
+import { safeDecodeURIComponent } from "@/lib/routes";
 
 export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">): Promise<Metadata> {
   const { subjectId } = await props.params;
-  const subject = await getSubject(decodeURIComponent(subjectId));
+  const decodedId = safeDecodeURIComponent(subjectId);
+  const subject = decodedId !== null ? await getSubject(decodedId) : null;
   if (!subject) return { title: "科目" };
   return {
     title: subject.name,
@@ -25,7 +27,8 @@ export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">
 export default async function SubjectPage(props: PageProps<"/subjects/[subjectId]">) {
   const params = await props.params;
   // App Router 不會自動 decode 動態路由參數，科目 ID 含中文字，要手動解碼才能查資料庫
-  const subjectId = decodeURIComponent(params.subjectId);
+  const subjectId = safeDecodeURIComponent(params.subjectId);
+  if (subjectId === null) notFound();
   const subject = await getSubject(subjectId);
   if (!subject) notFound();
 

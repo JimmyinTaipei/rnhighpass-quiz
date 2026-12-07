@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getTable } from "@/lib/data";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { favoriteTableIdForPdf } from "@/lib/table-pairs";
 
 /**
@@ -16,7 +17,11 @@ export async function GET(
   ctx: RouteContext<"/api/tables/[tableId]">,
 ) {
   const { tableId } = await ctx.params;
-  const table = await getTable(decodeURIComponent(tableId));
+  const decodedId = safeDecodeURIComponent(tableId);
+  if (decodedId === null) {
+    return Response.json({ error: "not_found" }, { status: 404 });
+  }
+  const table = await getTable(decodedId);
   if (!table) {
     return Response.json({ error: "not_found" }, { status: 404 });
   }

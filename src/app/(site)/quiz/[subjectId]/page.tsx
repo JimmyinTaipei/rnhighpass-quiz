@@ -1,4 +1,5 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { safeDecodeURIComponent } from "@/lib/routes";
 
 /**
  * 舊的「各科出題設定」網址。2026-12-03 起刷題改成一頁(/quiz)選科目，
@@ -6,6 +7,7 @@ import { redirect } from "next/navigation";
  */
 export default async function QuizSubjectPage(props: PageProps<"/quiz/[subjectId]">) {
   const params = await props.params;
-  const subjectId = decodeURIComponent(params.subjectId);
+  const subjectId = safeDecodeURIComponent(params.subjectId);
+  if (subjectId === null) notFound();
   redirect(`/quiz?subject=${encodeURIComponent(subjectId)}`);
 }

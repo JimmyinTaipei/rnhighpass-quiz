@@ -15,6 +15,7 @@ import {
   questionIdsForPaper,
 } from "@/lib/plans";
 import { getServerQuizIndex } from "@/lib/quiz-index-server";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { isValidSittingKey, sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS } from "@/lib/subject-groups";
 
@@ -22,9 +23,9 @@ export async function generateMetadata(
   props: PageProps<"/quiz/paper/[paper]/[group]">,
 ): Promise<Metadata> {
   const params = await props.params;
-  const paper = decodeURIComponent(params.paper);
-  const group = decodeURIComponent(params.group);
-  if (!isValidSittingKey(paper) || !isExamGroupId(group)) {
+  const paper = safeDecodeURIComponent(params.paper);
+  const group = safeDecodeURIComponent(params.group);
+  if (!paper || !group || !isValidSittingKey(paper) || !isExamGroupId(group)) {
     return { title: "單卷練習" };
   }
   const label = `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]}`;
@@ -44,9 +45,9 @@ export default async function PaperUnansweredQuizPage(
   props: PageProps<"/quiz/paper/[paper]/[group]">,
 ) {
   const params = await props.params;
-  const paper = decodeURIComponent(params.paper);
-  const group = decodeURIComponent(params.group);
-  if (!isValidSittingKey(paper) || !isExamGroupId(group)) notFound();
+  const paper = safeDecodeURIComponent(params.paper);
+  const group = safeDecodeURIComponent(params.group);
+  if (!paper || !group || !isValidSittingKey(paper) || !isExamGroupId(group)) notFound();
 
   const selfPath = `/quiz/paper/${encodeURIComponent(paper)}/${encodeURIComponent(group)}`;
   const user = await requireUser(selfPath);

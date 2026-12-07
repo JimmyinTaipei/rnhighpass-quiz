@@ -69,3 +69,12 @@ export function loginRedirectPath(nextPath: string): string {
   const safe = safeNextPath(nextPath);
   return safe === "/" ? "/" : `/?next=${encodeURIComponent(safe)}`;
 }
+
+/** 安全解碼動態路由參數；遇到不合法百分號編碼（URIError）回傳 null，避免拋錯導致 500。 */
+export function safeDecodeURIComponent(value: string): string | null {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+}

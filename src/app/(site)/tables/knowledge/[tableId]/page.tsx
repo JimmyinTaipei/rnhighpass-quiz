@@ -4,6 +4,7 @@ import { renderHast } from "@/components/learn/ArticleRenderer";
 import { TableDetailLayout } from "@/components/tables/TableDetailLayout";
 import { loadKnowledgeTable, loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { CATEGORY_LABELS } from "@/lib/knowledge/types";
+import { safeDecodeURIComponent } from "@/lib/routes";
 import { canonicalTableHref, pairForKb } from "@/lib/table-pairs";
 
 export const dynamic = "force-static";
@@ -22,8 +23,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tableId } = await params;
-  const decodedId = decodeURIComponent(tableId);
-  const ref = (await loadKnowledgeTableIndex())?.[decodedId];
+  const decodedId = safeDecodeURIComponent(tableId);
+  const ref = decodedId !== null ? (await loadKnowledgeTableIndex())?.[decodedId] : undefined;
   return {
     title: ref ? ref.title : "表格不存在",
     description: ref
@@ -34,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function KnowledgeTablePage({ params }: Props) {
   const { tableId } = await params;
-  const decodedId = decodeURIComponent(tableId);
+  const decodedId = safeDecodeURIComponent(tableId);
+  if (decodedId === null) notFound();
   // 防護：若直接進到此頁且屬已合併表，導向正式比較表頁
   if (pairForKb(decodedId)) {
     redirect(canonicalTableHref(decodedId));

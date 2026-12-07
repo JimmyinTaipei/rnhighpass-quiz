@@ -1,11 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { safeNextPath } from "./routes";
 
+const PLACEHOLDER_ORIGIN = "https://placeholder.invalid";
+
+function encodeSameSiteLocation(path: string): string {
+  const safe = safeNextPath(path);
+  try {
+    const url = new URL(safe, PLACEHOLDER_ORIGIN);
+    if (url.origin !== PLACEHOLDER_ORIGIN) return "/";
+    return safeNextPath(`${url.pathname}${url.search}${url.hash}`);
+  } catch {
+    return "/";
+  }
+}
+
 /** Preserve the browser's origin, not the dev server's 0.0.0.0 bind address. */
 export function redirectWithinSite(path: string): NextResponse {
   return new NextResponse(null, {
     status: 307,
-    headers: { Location: safeNextPath(path) },
+    headers: { Location: encodeSameSiteLocation(path) },
   });
 }
 
