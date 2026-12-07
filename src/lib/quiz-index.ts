@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { QUIZ_INDEX_VERSION } from "@/data/quiz-index-version";
 import { listAnswerStatus } from "@/lib/actions";
+import { ANSWER_OUTBOX_FLUSHED_EVENT } from "@/lib/answer-outbox";
+import { ANSWERS_SAVED_EVENT, checkAnswersDirty } from "@/lib/answer-refresh";
+import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
 
 /**
  * 靜態題目索引 /quiz-index.json(database/scripts/export_quiz_index.py 產生)。
@@ -33,8 +37,31 @@ export interface AnswerProgress {
   correctByChapter: Map<number, number>;
 }
 
-// 同一個分頁裡換頁不重抓；作答後要看新數字重新整理即可
-let progressPromise: Promise<AnswerProgress | null> | null = null;
+const DEMO_CACHE_KEY = "__demo__";
+const PROGRESS_DIRTY_SCOPE = "__answer_progress__";
+
+// 依 userId 分鍵快取，登出或作答刷新時自動清除並通知已掛載的 hook 重抓
+const progressCache = new Map<string, Promise<AnswerProgress | null>>();
+let progressVersion = 0;
+const progressSubscribers = new Set<() => void>();
+let listenersAttached = false;
+
+function invalidateProgressCache() {
+  progressCache.clear();
+  progressVersion += 1;
+  for (const notify of progressSubscribers) {
+    notify();
+  }
+}
+
+function ensureProgressListeners() {
+  if (listenersAttached || typeof window === "undefined") return;
+  listenersAttached = true;
+  window.addEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, invalidateProgressCache);
+  window.addEventListener(ANSWERS_SAVED_EVENT, invalidateProgressCache);
+  window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, invalidateProgressCache);
+}
+
 /** 開發用：網址帶 ?demo-progress=1 時用假作答紀錄(每章做過比例與正確率不同)，給沒登入的截圖看進度與正確率 */
 async function demoStatus(): Promise<{
   loggedIn: boolean;
@@ -61,9 +88,11 @@ async function demoStatus(): Promise<{
   return { loggedIn: true, answered, currentWrong };
 }
 
-function loadProgress(): Promise<AnswerProgress | null> {
-  const demo = process.env.NODE_ENV === "development" && new URLSearchParams(window.location.search).has("demo-progress");
-  progressPromise ??= (demo ? demoStatus() : listAnswerStatus()).then(async (status) => {
+function loadProgress(cacheKey: string, demo: boolean): Promise<AnswerProgress | null> {
+  const cached = progressCache.get(cacheKey);
+  if (cached) return cached;
+
+  const promise = (demo ? demoStatus() : listAnswerStatus()).then(async (status) => {
     if (!status.loggedIn) return null;
     const answered = new Set(status.answered);
     const currentWrong = new Set(status.currentWrong);
@@ -89,25 +118,66 @@ function loadProgress(): Promise<AnswerProgress | null> {
     }
     return { bySubject, byChapter, correctBySubject, correctByChapter };
   });
-  progressPromise.catch(() => (progressPromise = null));
-  return progressPromise;
+
+  progressCache.set(cacheKey, promise);
+  promise.catch(() => {
+    if (progressCache.get(cacheKey) === promise) {
+      progressCache.delete(cacheKey);
+    }
+  });
+  return promise;
 }
 
 /**
  * 科目卡與科目總覽的進度(已做主章題／主章題)。
- * 沒登入或還在讀：null，畫面不放進度條。
+ * 訂閱 useViewer()：loading 或未登入時直接回 null、不呼叫 listAnswerStatus；
+ * 登出（LOCAL_ACTIVITY_CLEARED_EVENT）或作答送出（markAnswersDirty / ANSWER_OUTBOX_FLUSHED_EVENT）自動清快取重抓。
+ * 開發模式保留 ?demo-progress 行為。
  */
 export function useAnswerProgress(): AnswerProgress | null {
-  const [progress, setProgress] = useState<AnswerProgress | null>(null);
+  const viewer = useViewer();
+  const [version, setVersion] = useState(progressVersion);
+  const [state, setState] = useState<{
+    key: string | null;
+    data: AnswerProgress | null;
+  }>({ key: null, data: null });
+
+  const viewerKey =
+    !viewer.loading && viewer.loggedIn && viewer.userId ? viewer.userId : null;
+
   useEffect(() => {
+    ensureProgressListeners();
+    const onInvalidate = () => setVersion(progressVersion);
+    progressSubscribers.add(onInvalidate);
+    return () => {
+      progressSubscribers.delete(onInvalidate);
+    };
+  }, []);
+
+  useEffect(() => {
+    const demo =
+      process.env.NODE_ENV === "development" &&
+      new URLSearchParams(window.location.search).has("demo-progress");
+    const activeKey = demo ? DEMO_CACHE_KEY : viewerKey;
+    if (!activeKey) return;
+
+    if (!demo && checkAnswersDirty(PROGRESS_DIRTY_SCOPE)) {
+      progressCache.delete(activeKey);
+    }
+
     let alive = true;
-    loadProgress().then(
-      (p) => alive && setProgress(p),
+    loadProgress(activeKey, demo).then(
+      (data) => {
+        if (alive) setState({ key: activeKey, data });
+      },
       () => {},
     );
     return () => {
       alive = false;
     };
-  }, []);
-  return progress;
+  }, [viewerKey, version]);
+
+  if (state.key === DEMO_CACHE_KEY) return state.data;
+  if (!viewerKey || state.key !== viewerKey) return null;
+  return state.data;
 }

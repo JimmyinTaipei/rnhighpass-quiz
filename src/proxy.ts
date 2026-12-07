@@ -160,9 +160,10 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // 知識頁(/learn/<slug>)、知識面板(/k/<slug>)、比較表 API(/api/tables/…)與靜態資料(knowledge-data、content-data)
+    // 知識頁(/learn/<slug>)、知識面板(/k/<slug>)、比較表 API(/api/tables/…)與靜態檔／資料
+    // (manifest.webmanifest、robots.txt、sitemap.xml、quiz-index.json、knowledge-data、content-data、search-data)
     // 是公開內容，不需要刷新 session；跳過 proxy 以免每次請求跑 Supabase 驗證或帶上 Set-Cookie 導致 CDN 不快取；
-    // /learn/<slug>/quiz 仍會經過
-    '/((?!_next/static|_next/image|favicon.ico|learn/[^/]+/?$|k/|knowledge-data/|content-data/|api/tables/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    // /learn/<slug>/quiz 與需要保護的路徑仍會經過
+    '/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|quiz-index\\.json$|learn/[^/]+/?$|k/|knowledge-data/|content-data/|search-data/|api/tables/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

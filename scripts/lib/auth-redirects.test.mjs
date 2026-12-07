@@ -159,7 +159,7 @@ test("/api/tables/[tableId] sets public Cache-Control headers and returns 404 JS
   assert.equal(body.favoriteId, "kb-abg-interpretation-777c1d75");
 });
 
-test("proxy matcher excludes /api/tables/* so CDN responses do not receive Set-Cookie", () => {
+test("proxy matcher excludes public static files and /api/tables/* while keeping /learn/<slug>/quiz and protected paths", () => {
   const proxyMod = load("src/proxy.ts", {
     "next/server": { NextResponse },
     "@/lib/routes": routes,
@@ -169,9 +169,37 @@ test("proxy matcher excludes /api/tables/* so CDN responses do not receive Set-C
     "@supabase/ssr": { createServerClient: () => ({ auth: { getClaims: async () => ({ data: { claims: null } }) } }) },
   });
   const pattern = new RegExp(`^${proxyMod.config.matcher[0]}$`);
-  assert.equal(pattern.test("/api/tables/tbl_virology_hepatitis_comparison"), false);
-  assert.equal(pattern.test("/api/me"), true);
-  assert.equal(pattern.test("/tables/tbl_virology_hepatitis_comparison"), true);
+  for (const excluded of [
+    "/api/tables/tbl_virology_hepatitis_comparison",
+    "/manifest.webmanifest",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/quiz-index.json",
+    "/search-data/q-01.json",
+    "/search-data/tables.json",
+    "/learn/heart-failure",
+    "/learn/heart-failure/",
+    "/k/heart-failure",
+    "/knowledge-data/articles/heart-failure.json",
+    "/content-data/meta.json",
+  ]) {
+    assert.equal(pattern.test(excluded), false, `expected excluded: ${excluded}`);
+  }
+  for (const included of [
+    "/api/me",
+    "/tables/tbl_virology_hepatitis_comparison",
+    "/learn",
+    "/learn/heart-failure/quiz",
+    "/subjects/07_%E5%85%A7%E5%A4%96",
+    "/mistakes",
+    "/favorites",
+    "/quiz",
+    "/stats",
+    "/plan",
+    "/admin/reports",
+  ]) {
+    assert.equal(pattern.test(included), true, `expected included: ${included}`);
+  }
 });
 
 test("loadKnowledgeTableIndex caches only parsed data, never shares in-flight promises, and retries after failures", async () => {
