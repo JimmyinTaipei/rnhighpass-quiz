@@ -7,6 +7,40 @@ export const SEARCH_SCOPES = [
 ] as const;
 export type SearchScope = typeof SEARCH_SCOPES[number]["key"];
 
+export const QUESTION_SEARCH_FIELDS = ["stem", "options", "explain"] as const;
+export type QuestionFieldKey = typeof QUESTION_SEARCH_FIELDS[number];
+
+export const KNOWLEDGE_SEARCH_FIELDS = ["title", "alias", "body"] as const;
+export type KnowledgeFieldKey = typeof KNOWLEDGE_SEARCH_FIELDS[number];
+
+export function parseQuestionFields(raw: string | null | undefined): QuestionFieldKey[] {
+  if (!raw) return [...QUESTION_SEARCH_FIELDS];
+  const valid = raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is QuestionFieldKey => (QUESTION_SEARCH_FIELDS as readonly string[]).includes(s));
+  const unique = QUESTION_SEARCH_FIELDS.filter((k) => valid.includes(k));
+  return unique.length > 0 ? unique : [...QUESTION_SEARCH_FIELDS];
+}
+
+export function parseKnowledgeFields(raw: string | null | undefined): KnowledgeFieldKey[] {
+  if (!raw) return [...KNOWLEDGE_SEARCH_FIELDS];
+  const valid = raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is KnowledgeFieldKey => (KNOWLEDGE_SEARCH_FIELDS as readonly string[]).includes(s));
+  const unique = KNOWLEDGE_SEARCH_FIELDS.filter((k) => valid.includes(k));
+  return unique.length > 0 ? unique : [...KNOWLEDGE_SEARCH_FIELDS];
+}
+
+export function isAllQuestionFields(fields?: readonly QuestionFieldKey[]): boolean {
+  return !fields || QUESTION_SEARCH_FIELDS.every((k) => fields.includes(k));
+}
+
+export function isAllKnowledgeFields(fields?: readonly KnowledgeFieldKey[]): boolean {
+  return !fields || KNOWLEDGE_SEARCH_FIELDS.every((k) => fields.includes(k));
+}
+
 export interface SearchState {
   q: string;
   scope: SearchScope;
@@ -16,6 +50,10 @@ export interface SearchState {
   type?: string;
   from?: string;
   to?: string;
+  /** 考古題搜尋欄位（省略或全選時不寫進網址） */
+  qf?: QuestionFieldKey[];
+  /** 知識庫搜尋欄位（省略或全選時不寫進網址；選了科目時不寫進網址） */
+  kf?: KnowledgeFieldKey[];
 }
 
 export function searchParameters(state: SearchState): URLSearchParams {
@@ -27,6 +65,12 @@ export function searchParameters(state: SearchState): URLSearchParams {
   if (state.from) params.set("from", state.from);
   if (state.to) params.set("to", state.to);
   if (state.type && !state.subject) params.set("type", state.type);
+  if (state.qf && state.qf.length > 0 && !isAllQuestionFields(state.qf)) {
+    params.set("qf", QUESTION_SEARCH_FIELDS.filter((k) => state.qf!.includes(k)).join(","));
+  }
+  if (!state.subject && state.kf && state.kf.length > 0 && !isAllKnowledgeFields(state.kf)) {
+    params.set("kf", KNOWLEDGE_SEARCH_FIELDS.filter((k) => state.kf!.includes(k)).join(","));
+  }
   return params;
 }
 

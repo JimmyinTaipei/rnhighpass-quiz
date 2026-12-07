@@ -3,14 +3,12 @@ import {
   BarChart3,
   BookOpen,
   FileText,
-  Flag,
   House,
   Library,
   ListChecks,
   MonitorCheck,
   Search,
   Settings,
-  ShieldCheck,
   Star,
   Stethoscope,
   Table2,
@@ -78,9 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/plan", label: "考試目標", icon: Target },
       { href: "/favorites", label: "收藏本", icon: Star },
       { href: "/stats", label: "統計", icon: BarChart3 },
-      { href: "/report", label: "問題回報", icon: Flag },
       { href: "/settings", label: "設定", icon: Settings },
-      { href: "/privacy", label: "隱私與資料", icon: ShieldCheck },
     ],
   },
 ];
@@ -101,7 +97,14 @@ export function sectionOf(pathname: string): SectionKey {
     if (under(pathname, s.href)) return s.key;
     if (s.items.some((i) => (i.prefixes ?? [i.href]).some((p) => under(pathname, p)))) return s.key;
   }
-  if (under(pathname, "/admin") || under(pathname, "/changelog") || under(pathname, "/guide")) return "me";
+  if (
+    under(pathname, "/admin") ||
+    under(pathname, "/changelog") ||
+    under(pathname, "/guide") ||
+    under(pathname, "/report") ||
+    under(pathname, "/privacy")
+  )
+    return "me";
   return "home";
 }
 
@@ -180,6 +183,8 @@ export function titleOf(pathname: string): string {
   if (isQuizPath(pathname)) return "刷題";
   if (under(pathname, "/changelog")) return "更新紀錄";
   if (under(pathname, "/guide")) return "使用說明";
+  if (under(pathname, "/report")) return "問題回報";
+  if (under(pathname, "/privacy")) return "隱私與資料";
   return NAV_SECTIONS.find((s) => s.key === sectionOf(pathname))?.label ?? "多保命";
 }
 

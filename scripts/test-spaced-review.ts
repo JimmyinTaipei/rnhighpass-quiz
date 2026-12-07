@@ -131,11 +131,11 @@ function makeState(
       "考試目標:/plan",
       "收藏本:/favorites",
       "統計:/stats",
-      "問題回報:/report",
       "設定:/settings",
-      "隱私與資料:/privacy",
     ],
   );
+  assert.equal(sectionOf("/report"), "me");
+  assert.equal(sectionOf("/privacy"), "me");
   assert.deepEqual(
     segmentsFor("/mistakes")?.map((i) => i.label),
     ["刷題", "國考模擬", "錯題管理"],

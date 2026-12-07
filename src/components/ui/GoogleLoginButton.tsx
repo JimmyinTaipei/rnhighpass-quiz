@@ -33,6 +33,7 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary' }: G
           provider: 'google',
           options: {
             redirectTo: callback.toString(),
+            queryParams: { prompt: 'select_account' },
             // Only navigate after this attempt succeeds, never after a timed-out attempt.
             skipBrowserRedirect: true,
           },

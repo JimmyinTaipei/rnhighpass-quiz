@@ -15,11 +15,9 @@ export const metadata: Metadata = {
  */
 export default async function SubjectsPage() {
   const [subjects, chapters, counts] = await Promise.all([getSubjects(), getAllChapters(), getAllChapterQuestionCounts()]);
-  const stats: Record<string, { chapters: number; questions: number }> = {};
+  const questionTotals: Record<string, number> = {};
   for (const c of chapters) {
-    const s = (stats[c.subject_id] ??= { chapters: 0, questions: 0 });
-    s.chapters++;
-    s.questions += counts.get(c.id) ?? 0;
+    questionTotals[c.subject_id] = (questionTotals[c.subject_id] ?? 0) + (counts.get(c.id) ?? 0);
   }
   return (
     <SubjectGrid
@@ -28,7 +26,7 @@ export default async function SubjectsPage() {
       hrefFor={(s) => `/subjects/${encodeURIComponent(s.id)}`}
       practiceHrefFor={(s) => `/quiz?subject=${encodeURIComponent(s.id)}`}
       intro={<ContinueReading />}
-      stats={stats}
+      questionTotals={questionTotals}
     />
   );
 }

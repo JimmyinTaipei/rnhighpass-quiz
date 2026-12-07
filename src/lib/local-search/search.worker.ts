@@ -79,7 +79,7 @@ function run(q: SearchQuery): SearchResults {
     for (const doc of pack.docs) {
       const row = doc.row;
       if ((q.from != null && row[3] < q.from) || (q.to != null && row[3] > q.to)) continue;
-      const hit = matchQuestion(doc, terms, refId, refPrefix);
+      const hit = matchQuestion(doc, terms, refId, refPrefix, q.questionFields);
       if (!hit) continue;
       bump(pack.subject);
       if (!inSubject(pack.subject) || !inChapter(row[2])) continue;
@@ -111,9 +111,10 @@ function run(q: SearchQuery): SearchResults {
   if (kPack?.kind === "knowledge" && !ref && !q.subject && q.chapter == null) {
     const groups = new Map<string, KnowledgeGroup & { rank: number }>();
     for (const doc of kPack.docs) {
-      const hit = matchKnowledge(doc, terms);
-      if (!hit) continue;
       const e = doc.entry;
+      // 知識庫表格歸類在「表格」頁籤，不受知識庫欄位勾選影響
+      const hit = matchKnowledge(doc, terms, e.tableId ? undefined : q.knowledgeFields);
+      if (!hit) continue;
       if (e.tableId) {
         const where = hit.rank <= 4 ? "標題" : "內容";
         const rank = hit.rank <= 4 ? 0 : 1;

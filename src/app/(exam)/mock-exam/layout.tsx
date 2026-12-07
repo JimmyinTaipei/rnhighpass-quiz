@@ -13,22 +13,37 @@ export function generateMetadata(): Metadata {
 // 模擬考專用外框：刻意不放主站導覽列，只留一個「回主畫面」連結(SITE_HOME)，
 // 讓這個資料夾之後可以整包搬到獨立網站(見 src/lib/mock-exam/README.md)。
 export default function MockExamLayout({ children }: { children: React.ReactNode }) {
-  // 模擬考站沒有其他頁面，「回主畫面」改成連回多保命主站
-  // 主站的歷年考題模擬：回到「練習」
+  // 模擬考站沒有其他頁面，「回主畫面」改成連回多保命主站（放右上角，維持考場站原樣）
+  // 主站的國考模擬：返回首頁按鈕放在左上角
   const mockSite = isMockOnly();
-  const home = mockSite ? { href: "https://rnhighpass.com", label: "多保命首頁" } : { ...SITE_HOME, href: "/quiz", label: "回練習" };
+  const home = mockSite
+    ? { href: "https://rnhighpass.com", label: "多保命首頁" }
+    : { ...SITE_HOME, href: "/", label: "回首頁" };
 
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-card-border bg-card pt-(--chrome-top)">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <div
+          className={`mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 ${
+            mockSite ? "justify-between" : "justify-start"
+          }`}
+        >
+          {!mockSite && home && (
+            <a
+              href={home.href}
+              className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:text-deep"
+            >
+              <House size={16} />
+              {home.label}
+            </a>
+          )}
           <div className="flex min-w-0 items-baseline gap-3">
             <span className="shrink-0 text-lg font-bold tracking-wide text-deep">多保命</span>
             <span className="truncate text-sm text-ink">
               {mockSite ? "護理師線上模擬考・電腦化測驗練習" : "國考模擬・電腦化測驗介面"}
             </span>
           </div>
-          {home && (
+          {mockSite && home && (
             <a
               href={home.href}
               className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:text-deep"

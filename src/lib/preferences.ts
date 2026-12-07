@@ -2,6 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 import { GLOBAL_SCOPE_COOKIE, normalizeScope, serializeScopeCookie } from "@/lib/global-scope";
+import {
+  DEFAULT_OVERALL_PROGRESS,
+  normalizeOverallProgress,
+  type OverallProgressPreference,
+} from "@/lib/overall-progress";
 import type { SittingFilter } from "@/lib/sitting-filter";
 import {
   applyThemeAttribute,
@@ -27,6 +32,8 @@ export interface Preferences {
   scope: SittingFilter | null;
   /** 外觀深淺模式：跟隨系統／淺色／深色 */
   theme: ThemePreference;
+  /** 整體作答進度顯示：跟隨預設（有目標才顯示）／永遠顯示／永遠隱藏 */
+  overallProgress: OverallProgressPreference;
 }
 
 export const DEFAULT_PREFERENCES: Preferences = {
@@ -35,6 +42,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   shuffleOptions: true,
   scope: null,
   theme: DEFAULT_THEME,
+  overallProgress: DEFAULT_OVERALL_PROGRESS,
 };
 
 const KEY = "prefs:v1";
@@ -100,6 +108,7 @@ function read(): Preferences {
       ...parsed,
       scope: normalizeScope(parsed.scope),
       theme,
+      overallProgress: normalizeOverallProgress(parsed.overallProgress),
     };
   } catch {
     cache = {
@@ -120,7 +129,9 @@ export function setPreference<K extends keyof Preferences>(key: K, value: Prefer
       ? (normalizeScope(value) as Preferences[K])
       : key === "theme"
         ? (normalizeTheme(value) as Preferences[K])
-        : value;
+        : key === "overallProgress"
+          ? (normalizeOverallProgress(value) as Preferences[K])
+          : value;
   cache = { ...read(), [key]: nextVal };
   try {
     localStorage.setItem(KEY, JSON.stringify(cache));

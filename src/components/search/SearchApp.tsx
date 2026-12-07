@@ -9,13 +9,24 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronRight, History, Search, SlidersHorizontal, X } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { Badge, Button, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
+import { Badge, Button, Checkbox, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import { usePreferences } from "@/lib/preferences";
 import { SOURCE_EXAMPLE } from "@/lib/question-ref";
 import { isFiltering, sittingLabel } from "@/lib/sitting-filter";
-import { searchHref, withSearchReturn, type SearchScope, type SearchState } from "@/lib/search";
+import {
+  isAllKnowledgeFields,
+  isAllQuestionFields,
+  KNOWLEDGE_SEARCH_FIELDS,
+  QUESTION_SEARCH_FIELDS,
+  searchHref,
+  withSearchReturn,
+  type KnowledgeFieldKey,
+  type QuestionFieldKey,
+  type SearchScope,
+  type SearchState,
+} from "@/lib/search";
 import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
 import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
 import { searchMeta } from "@/lib/local-search/meta";
@@ -31,6 +42,16 @@ const KINDS: { key: Kind; label: string }[] = [
   { key: "knowledge", label: "知識庫" },
   { key: "questions", label: "考古題" },
   { key: "tables", label: "表格" },
+];
+const QUESTION_FIELD_OPTIONS: { key: QuestionFieldKey; label: string }[] = [
+  { key: "stem", label: "題幹" },
+  { key: "options", label: "選項" },
+  { key: "explain", label: "詳解" },
+];
+const KNOWLEDGE_FIELD_OPTIONS: { key: KnowledgeFieldKey; label: string }[] = [
+  { key: "title", label: "篇名" },
+  { key: "alias", label: "別名" },
+  { key: "body", label: "內文" },
 ];
 const RECENT_KEY = "search:recent:v1";
 const RETURN_KEY = "search:return:v2";
@@ -79,6 +100,13 @@ export function SearchApp({ initial, domains, categories }: {
   const [from, setFrom] = useState(initial.from ?? "");
   const [to, setTo] = useState(initial.to ?? "");
   const [type, setType] = useState(initial.type ?? "");
+  const [qFields, setQFields] = useState<QuestionFieldKey[]>(() =>
+    initial.qf && initial.qf.length > 0 ? [...initial.qf] : [...QUESTION_SEARCH_FIELDS],
+  );
+  const [kFields, setKFields] = useState<KnowledgeFieldKey[]>(() =>
+    initial.kf && initial.kf.length > 0 ? [...initial.kf] : [...KNOWLEDGE_SEARCH_FIELDS],
+  );
+  const [fieldHint, setFieldHint] = useState<string | null>(null);
   const [limits, setLimits] = useState<Record<Kind, number>>({ knowledge: STEP, questions: STEP, tables: STEP });
   const [recent, setRecent] = useState<string[]>([]);
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -93,7 +121,7 @@ export function SearchApp({ initial, domains, categories }: {
     if (nav && on) nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "instant" });
   }, [subject]);
 
-  const state: SearchState = { q: q.trim(), scope, subject, chapter, from, to, type };
+  const state: SearchState = { q: q.trim(), scope, subject, chapter, from, to, type, qf: qFields, kf: kFields };
   const href = searchHref(state);
 
   // 從結果頁按上一頁回來：還原顯示筆數、展開的題目與捲動位置
@@ -130,6 +158,8 @@ export function SearchApp({ initial, domains, categories }: {
     from: fromIndex >= 0 ? fromIndex : null,
     to: toIndex >= 0 ? toIndex : null,
     knowledgeType: type || null,
+    questionFields: qFields,
+    knowledgeFields: kFields,
     limits: activeLimits,
   });
   const results = search.results;
@@ -167,14 +197,55 @@ export function SearchApp({ initial, domains, categories }: {
     setText(value);
     if (!composing.current) { setQ(value); resetLimits(); }
   };
-  const clearFilters = () => { setSubject(""); setChapter(""); setFrom(""); setTo(""); setType(""); };
+  const toggleQField = (field: QuestionFieldKey) => {
+    setQFields((prev) => {
+      if (prev.includes(field)) {
+        if (prev.length <= 1) {
+          setFieldHint("考古題至少需保留一項搜尋欄位");
+          return prev;
+        }
+        setFieldHint(null);
+        return prev.filter((f) => f !== field);
+      }
+      setFieldHint(null);
+      return QUESTION_SEARCH_FIELDS.filter((f) => f === field || prev.includes(f));
+    });
+    resetLimits();
+  };
+  const toggleKField = (field: KnowledgeFieldKey) => {
+    setKFields((prev) => {
+      if (prev.includes(field)) {
+        if (prev.length <= 1) {
+          setFieldHint("知識庫至少需保留一項搜尋欄位");
+          return prev;
+        }
+        setFieldHint(null);
+        return prev.filter((f) => f !== field);
+      }
+      setFieldHint(null);
+      return KNOWLEDGE_SEARCH_FIELDS.filter((f) => f === field || prev.includes(f));
+    });
+    resetLimits();
+  };
+  const clearFilters = () => {
+    setSubject("");
+    setChapter("");
+    setFrom("");
+    setTo("");
+    setType("");
+    setQFields([...QUESTION_SEARCH_FIELDS]);
+    setKFields([...KNOWLEDGE_SEARCH_FIELDS]);
+    setFieldHint(null);
+  };
 
   const count = (kind: Kind) => results?.[kind].total ?? 0;
   const knowledgeShown = !subject;
   const kinds = KINDS.filter((k) => k.key !== "knowledge" || knowledgeShown);
   const grandTotal = kinds.reduce((n, k) => n + count(k.key), 0);
   const loading = search.loading && search.loading.total > 0 ? search.loading : null;
-  const filtersActive = !!(from || to || chapter || type);
+  const fieldFiltersActive =
+    !isAllQuestionFields(qFields) || (!subject && !isAllKnowledgeFields(kFields));
+  const filtersActive = !!(from || to || chapter || type || fieldFiltersActive);
   const hasQuery = !!q.trim();
   const expectedPackTotal = subject ? 2 : searchMeta.subjects.length + 2;
   const isInitialLoading = hasQuery && !search.complete;
@@ -267,7 +338,61 @@ export function SearchApp({ initial, domains, categories }: {
             <option value="">全部類型</option>
             {Object.entries(categories).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
           </FilterSelect>}
-          {filtersActive && <button type="button" onClick={() => { setFrom(""); setTo(""); setChapter(""); setType(""); }} className={buttonClass({ variant: "plain" })}>清除篩選</button>}
+          {filtersActive && (
+            <button
+              type="button"
+              onClick={() => {
+                setFrom("");
+                setTo("");
+                setChapter("");
+                setType("");
+                setQFields([...QUESTION_SEARCH_FIELDS]);
+                setKFields([...KNOWLEDGE_SEARCH_FIELDS]);
+                setFieldHint(null);
+                resetLimits();
+              }}
+              className={buttonClass({ variant: "plain" })}
+            >
+              清除篩選
+            </button>
+          )}
+          <div className="flex w-full flex-col gap-2 border-t border-line pt-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
+            <fieldset className="flex flex-wrap items-center gap-1">
+              <legend className="mb-1 text-meta font-medium text-ink">考古題搜尋欄位</legend>
+              <div className="flex flex-wrap items-center gap-1">
+                {QUESTION_FIELD_OPTIONS.map((opt) => (
+                  <Checkbox
+                    key={opt.key}
+                    label={opt.label}
+                    checked={qFields.includes(opt.key)}
+                    onChange={() => toggleQField(opt.key)}
+                    className="gap-2 pr-3 text-meta"
+                  />
+                ))}
+              </div>
+            </fieldset>
+            {!subject && (
+              <fieldset className="flex flex-wrap items-center gap-1">
+                <legend className="mb-1 text-meta font-medium text-ink">知識庫搜尋欄位</legend>
+                <div className="flex flex-wrap items-center gap-1">
+                  {KNOWLEDGE_FIELD_OPTIONS.map((opt) => (
+                    <Checkbox
+                      key={opt.key}
+                      label={opt.label}
+                      checked={kFields.includes(opt.key)}
+                      onChange={() => toggleKField(opt.key)}
+                      className="gap-2 pr-3 text-meta"
+                    />
+                  ))}
+                </div>
+              </fieldset>
+            )}
+          </div>
+          {fieldHint && (
+            <p role="status" className="w-full text-meta text-warning-ink">
+              {fieldHint}
+            </p>
+          )}
           <p className="w-full text-meta text-ink-muted">梯次只篩選考古題；選了科目時不搜知識庫</p>
         </div>
       </details>

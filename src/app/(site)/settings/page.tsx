@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BasicsModeSetting } from "@/components/learn/BasicsModeSetting";
 import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
+import { OverallProgressSetting } from "@/components/settings/OverallProgressSetting";
 import { ThemeSetting } from "@/components/settings/ThemeSetting";
 import { PageHeader } from "@/components/ui/page";
 import { Card, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
@@ -37,6 +38,16 @@ export default function SettingsPage() {
         </p>
       </section>
 
+      <section id="progress" className="mb-6 scroll-mt-6">
+        <SectionTitle className="px-1">學習進度</SectionTitle>
+        <Card as="div" padding="none" className="overflow-hidden">
+          <OverallProgressSetting />
+        </Card>
+        <p className="mt-1.5 px-1 text-meta text-ink-muted">
+          跟隨預設：建立過國考或期中期末目標（含已封存）時顯示，從未建立過目標時隱藏。設定只存在這台裝置
+        </p>
+      </section>
+
       <section id="reading" className="mb-6 scroll-mt-6">
         <SectionTitle className="px-1">閱讀</SectionTitle>
         <Card as="div" padding="none" className="overflow-hidden">
@@ -48,12 +59,22 @@ export default function SettingsPage() {
       </section>
 
       <section id="help" className="mb-6 scroll-mt-6">
-        <SectionTitle className="px-1">說明</SectionTitle>
-        <ListCard label="使用說明">
+        <SectionTitle className="px-1">說明與支援</SectionTitle>
+        <ListCard label="說明與支援">
           <ListRow
             href="/guide"
             title="使用說明"
             meta="把網站加入主畫面等操作教學"
+          />
+          <ListRow
+            href="/report"
+            title="問題回報"
+            meta="回報題目錯誤、版面問題或使用建議"
+          />
+          <ListRow
+            href="/privacy"
+            title="隱私與資料"
+            meta="資料保存方式、本機紀錄與帳號刪除說明"
           />
         </ListCard>
       </section>

@@ -2,6 +2,7 @@
 
 import { ProgressBar } from "@/components/ui/primitives";
 import { useAnswerProgress } from "@/lib/quiz-index";
+import { useShowOverallProgress } from "@/lib/use-overall-progress";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,8 +25,9 @@ export function ProgressMeter({
   showStats?: boolean;
   className?: string;
 }) {
-  const progress = useAnswerProgress();
-  if (!progress || total === 0) return null;
+  const showOverallProgress = useShowOverallProgress();
+  const progress = useAnswerProgress(showOverallProgress);
+  if (!showOverallProgress || !progress || total === 0) return null;
   const done = Math.min(
     total,
     chapterId != null

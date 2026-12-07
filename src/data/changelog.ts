@@ -4,14 +4,43 @@ export interface ChangelogItem {
 }
 
 export interface ChangelogEntry {
+  /** 選填版本鍵；省略時以 date 作為版本鍵 */
+  id?: string;
   date: string;
   items: ChangelogItem[];
+}
+
+/** 取得單筆更新紀錄的版本鍵（優先用 id，否則用 date） */
+export function changelogEntryKey(entry: ChangelogEntry): string {
+  return entry.id ?? entry.date;
+}
+
+/** 最新一筆更新紀錄（供頂端版本更新通知橫條使用） */
+export function latestChangelogEntry(): ChangelogEntry | null {
+  return CHANGELOG[0] ?? null;
 }
 
 /**
  * 網站更新紀錄（新到舊，每次部署由 Opus 補一筆學生看得懂的變化）。
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
+  {
+    id: "2026-12-07-b14",
+    date: "2026-12-07",
+    items: [
+      {
+        text: "Google 登入改為每次顯示帳號選擇畫面，手機與電腦切換帳號更方便",
+      },
+      {
+        text: "國考模擬頁首「回首頁」按鈕移至左上角，並於全站頂端新增版本更新通知橫條",
+        href: "/mock-exam",
+      },
+      {
+        text: "側邊欄精簡：問題回報與隱私與資料入口整合至設定頁",
+        href: "/settings",
+      },
+    ],
+  },
   {
     date: "2026-12-07",
     items: [
