@@ -12,7 +12,7 @@ import { getDevMode } from "@/lib/dev-mode";
 import { getAllChapters, getQuestionsForTable, getSubjects, getTable } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { favoriteTableIdForPdf, pairForPdf } from "@/lib/table-pairs";
-import { subjectGroup } from "@/lib/subject-groups";
+import { formatSubjectCodes, subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(props: PageProps<"/tables/[tableId]">): Promise<Metadata> {
@@ -21,7 +21,7 @@ export async function generateMetadata(props: PageProps<"/tables/[tableId]">): P
   if (!table) return { title: "比較表" };
   return {
     title: table.title,
-    description: table.reason || `${table.title}護理國考比較表整理`,
+    description: table.reason ? formatSubjectCodes(table.reason) : `${table.title}護理國考比較表整理`,
   };
 }
 

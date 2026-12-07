@@ -34,7 +34,7 @@ export function ScrollTopButton() {
       title="回到頂端"
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
-      className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+3.75rem)] z-30 flex size-11 items-center justify-center rounded-full border border-line bg-card/90 text-blue-accent shadow-pop backdrop-blur-xl transition-[opacity,translate] duration-(--dur) ease-out hover:bg-hover motion-reduce:transition-none md:right-6 md:bottom-6 ${
+      className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem))] z-30 flex size-11 items-center justify-center rounded-full border border-line bg-card/90 text-blue-accent shadow-pop backdrop-blur-xl transition-[opacity,translate] duration-(--dur) ease-out hover:bg-hover motion-reduce:transition-none md:right-6 md:bottom-6 ${
         show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

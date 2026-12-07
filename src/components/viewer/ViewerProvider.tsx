@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 export type ViewerActivePlan = {
   id: string;
@@ -57,6 +57,8 @@ async function fetchViewer(): Promise<Viewer | null> {
   return null;
 }
 
+const VISIBILITY_REFRESH_COOLDOWN_MS = 60_000;
+
 /**
  * 目前使用者，在瀏覽器端讀 /api/me。
  * 知識頁是預先產生的靜態頁(伺服器端不知道是誰在看)，登入狀態、admin 與 dev mode 都從這裡拿。
@@ -65,8 +67,10 @@ async function fetchViewer(): Promise<Viewer | null> {
 export function ViewerProvider({ children }: { children: React.ReactNode }) {
   const [viewer, setViewer] = useState<Viewer>(anonymous);
   const [loading, setLoading] = useState(true);
+  const lastFetchAtRef = useRef(0);
 
   const refresh = useCallback(async () => {
+    lastFetchAtRef.current = Date.now();
     const next = await fetchViewer();
     if (next) setViewer(next);
     setLoading(false);
@@ -74,32 +78,48 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    let unsubscribe: (() => void) | undefined;
+    lastFetchAtRef.current = Date.now();
     void fetchViewer().then((next) => {
       if (!active) return;
       if (next) setViewer(next);
       setLoading(false);
-      // 只有已登入時才載入 Supabase 客戶端監聽 auth 狀態變化，避免未登入首屏多載 250KB JS
-      if (next?.loggedIn) {
-        void import("@/lib/supabase").then(({ createClient }) => {
-          if (!active) return;
-          const { data } = createClient().auth.onAuthStateChange((event) => {
-            if (event === "SIGNED_IN" || event === "SIGNED_OUT") void refresh();
-          });
-          unsubscribe = () => data.subscription.unsubscribe();
-        });
-      }
     });
-    const onVisible = () => {
-      if (document.visibilityState === "visible") void refresh();
+    return () => {
+      active = false;
     };
-    document.addEventListener("visibilitychange", onVisible);
+  }, []);
+
+  // 只有已登入時才載入 Supabase 客戶端監聽 auth 狀態變化，避免未登入首屏多載 250KB JS
+  useEffect(() => {
+    if (!viewer.loggedIn) return;
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+    void import("@/lib/supabase").then(({ createClient }) => {
+      if (!active) return;
+      const { data } = createClient().auth.onAuthStateChange((event) => {
+        if (event === "SIGNED_IN" || event === "SIGNED_OUT") void refresh();
+      });
+      unsubscribe = () => data.subscription.unsubscribe();
+    });
     return () => {
       active = false;
       unsubscribe?.();
+    };
+  }, [viewer.loggedIn, refresh]);
+
+  // 只在未登入時監聽切回分頁（接住在別的分頁登入的狀態），並節流 60 秒；已登入者由 onAuthStateChange 負責
+  useEffect(() => {
+    if (loading || viewer.loggedIn) return;
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastFetchAtRef.current < VISIBILITY_REFRESH_COOLDOWN_MS) return;
+      void refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [refresh]);
+  }, [loading, viewer.loggedIn, refresh]);
 
   return <ViewerContext.Provider value={{ ...viewer, loading, refresh }}>{children}</ViewerContext.Provider>;
 }
