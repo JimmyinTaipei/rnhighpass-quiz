@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronRight, History, Search, SlidersHorizontal, X } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { Badge, Button, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import { scopeRangeLabel } from "@/lib/global-scope";
@@ -175,6 +176,8 @@ export function SearchApp({ initial, domains, categories }: {
   const loading = search.loading && search.loading.total > 0 ? search.loading : null;
   const filtersActive = !!(from || to || chapter || type);
   const hasQuery = !!q.trim();
+  const expectedPackTotal = subject ? 2 : searchMeta.subjects.length + 2;
+  const isInitialLoading = hasQuery && !search.complete;
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6 sm:py-8" onClickCapture={(e) => {
@@ -207,7 +210,7 @@ export function SearchApp({ initial, domains, categories }: {
         <div className="flex w-max gap-2">
           <SubjectPill selected={!subject} onClick={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</SubjectPill>
           {searchMeta.subjects.map(([id, name]) => (
-            <SubjectPill key={id} selected={subject === id} onClick={() => changeSubject(id)} count={hasQuery && results ? results.bySubject[id] : undefined}>{name}</SubjectPill>
+            <SubjectPill key={id} selected={subject === id} onClick={() => changeSubject(id)} count={hasQuery && search.complete && results ? results.bySubject[id] : undefined}>{name}</SubjectPill>
           ))}
         </div>
       </nav>
@@ -221,7 +224,7 @@ export function SearchApp({ initial, domains, categories }: {
             return (
               <button key={k.key} type="button" role="tab" aria-selected={on} onClick={() => changeScope(k.key)} className={cn("inline-flex min-h-(--tap) shrink-0 items-center gap-1.5 border-b-2 px-3 text-ui whitespace-nowrap transition-colors duration-(--dur-fast)", FOCUS, "focus-visible:-outline-offset-2", on ? "border-blue-accent font-semibold text-blue-deep" : "border-transparent text-ink-muted hover:text-ink-strong")}>
                 {k.label}
-                {hasQuery && results && <span className={cn("tabular-nums text-meta", on ? "text-blue-deep" : "text-ink-muted")}>{(k.key === "all" ? results.pending.length > 0 : results.pending.includes(k.key as Kind)) ? `${n ? n.toLocaleString() : ""}…` : n.toLocaleString()}</span>}
+                {hasQuery && search.complete && results && <span className={cn("tabular-nums text-meta", on ? "text-blue-deep" : "text-ink-muted")}>{n.toLocaleString()}</span>}
               </button>
             );
           })}
@@ -269,18 +272,18 @@ export function SearchApp({ initial, domains, categories }: {
         </div>
       </details>
 
-      {/* 第一次載入的進度條 */}
-      {hasQuery && loading && (
-        <div role="status" aria-live="polite" className="mt-4 rounded-card border border-line bg-card p-3">
-          <p className="mb-2 text-meta text-ink">正在準備搜尋資料（{loading.done} / {loading.total} 包），第一次比較久，之後會直接出結果</p>
-          <ProgressBar value={loading.done} max={loading.total} label="搜尋資料下載進度" />
-        </div>
-      )}
       {search.error && <Notice tone="incorrect" className="mt-4" action={<button type="button" className={buttonClass({ variant: "plain" })} onClick={() => { setQ(""); setTimeout(() => setQ(text), 0); }}>重試</button>}>部分搜尋資料下載失敗（{search.error}），結果可能不完整</Notice>}
 
       <div className="mt-5 flex-1">
         {!hasQuery && <EmptyHelp recent={recent} onPick={(k) => { setText(k); setQ(k); }} onClear={() => { setRecent([]); writeStorage("local", RECENT_KEY, null); }} />}
-        {hasQuery && results && (
+        {/* 首次下載搜尋包期間以單一載入區塊取代分批插入結果區，避免進度條消失與知識庫插在考古題上方造成大幅 CLS（H-1） */}
+        {isInitialLoading && (
+          <SearchLoadingPanel
+            done={loading?.done ?? 0}
+            total={loading?.total ?? expectedPackTotal}
+          />
+        )}
+        {hasQuery && search.complete && results && (
           <ResultsView
             results={results}
             scope={scope}
@@ -300,6 +303,28 @@ export function SearchApp({ initial, domains, categories }: {
         )}
       </div>
     </main>
+  );
+}
+
+function SearchLoadingPanel({ done, total }: { done: number; total: number }) {
+  return (
+    <div className="space-y-6">
+      <div role="status" aria-live="polite" className="rounded-card border border-line bg-card p-3">
+        <p className="mb-2 text-meta text-ink tabular-nums">
+          正在準備搜尋資料（{done} / {total} 包），第一次比較久，之後會直接出結果
+        </p>
+        <ProgressBar value={done} max={total} label="搜尋資料下載進度" />
+      </div>
+      <div aria-hidden className="space-y-3">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="rounded-card border border-line bg-card p-4">
+            <Skeleton className="mb-2.5 h-5 w-44" />
+            <Skeleton className="mb-2 h-4 w-5/6" />
+            <Skeleton className="h-4 w-2/3" />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
