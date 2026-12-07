@@ -444,12 +444,17 @@ body {
 .kb-table-reader-layout { display: flex; flex-direction: column; height: 100%; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .kb-table-reader-header {
   display: flex; flex-shrink: 0; align-items: center; gap: 0.5rem;
-  padding: calc(0.5rem + env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) 0.5rem max(1rem, env(safe-area-inset-left, 0px));
+  padding: calc(0.5rem + var(--chrome-top)) max(1rem, env(safe-area-inset-right, 0px)) 0.5rem max(1rem, env(safe-area-inset-left, 0px));
   border-bottom: 1px solid var(--color-card-border);
 }
 .kb-table-reader-content { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) 1rem max(1rem, env(safe-area-inset-left, 0px)); }
 @media (min-width: 48rem) {
-  .kb-table-reader { inset: 0; margin: auto; width: min(72rem, calc(100% - 4rem)); height: min(52rem, calc(100dvh - 4rem)); border-radius: var(--radius-card); }
+  .kb-table-reader {
+    inset: var(--chrome-top) 0 0 0; margin: auto;
+    width: min(72rem, calc(100% - 4rem)); height: min(52rem, calc(100dvh - var(--chrome-top) - 2rem));
+    border-radius: var(--radius-card);
+  }
+  .kb-table-reader-header { padding-top: 0.5rem; }
 }
 
 /* 行內知識點連結:點線底線,和一般外部連結區分 */
@@ -489,20 +494,40 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* iPad 從主畫面開啟(web app)或 Safari 頂端工具列半透明時，畫面最上方有一段狀態列區域(--safe-top)。
-   md 以上(iPad 版面)的 --desk-bar 等於它，頂端 sticky 的側欄、目錄與錨點跳轉才不會躲到狀態列的模糊底下；
-   手機的頂欄 MobileTopBar 自己讓開，所以手機的 --desk-bar 維持 0。
+/* iPad 從主畫面開啟(standalone 且無 hover)時，系統在狀態列下方疊約 24px 霧化帶，
+   貼頂的工具列與按鈕若不讓開會變模糊且不易點按；Safari 分頁與桌面瀏覽器維持 env(safe-area-inset-top)。
+   md 以上(iPad 版面)的 --desk-bar 等於 --chrome-top，頂端 sticky 的側欄、目錄與錨點跳轉才不會躲到霧化帶底下；
+   手機的頂欄 MobileTopBar 自己用 --chrome-top 讓開，所以手機的 --desk-bar 維持 0。
    2026-12-05 頂端白色返回列(DesktopBackBar)拿掉，返回改在標題左邊(components/shell/TitleBack.tsx) */
 :root {
-  --safe-top: env(safe-area-inset-top, 0px);
+  --chrome-top: env(safe-area-inset-top, 0px);
+  --safe-top: var(--chrome-top);
   --desk-bar: 0px;
+}
+@media (display-mode: standalone) and (hover: none) {
+  :root {
+    --chrome-top: calc(env(safe-area-inset-top, 0px) + 24px);
+  }
+}
+:root[data-sim-standalone] {
+  --chrome-top: calc(20px + 24px);
+}
+:root[data-sim-standalone]::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 2147483647;
+  height: var(--chrome-top);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-page) 35%, transparent);
+  backdrop-filter: blur(5px);
 }
 @media (min-width: 48rem) {
   :root {
-    --desk-bar: var(--safe-top);
+    --desk-bar: var(--chrome-top);
   }
 }
-/* 內容欄頂端的狀態列底(app/(site)/layout.tsx)：佔掉 --safe-top 的高度並黏在頂端 */
+/* 內容欄頂端的狀態列底(app/(site)/layout.tsx)：實心底色佔掉 --chrome-top 高度並黏在頂端 */
 .safe-top-strip { display: none; }
 @media (min-width: 48rem) {
   .safe-top-strip { display: block; }
@@ -752,9 +777,10 @@ nav[aria-label="麵包屑"] a {
   animation: ui-fade-out var(--dur) var(--ease-out) forwards;
 }
 .ui-dialog {
+  inset: var(--chrome-top) 0 0 0;
   margin: auto;
   overflow-y: auto;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - var(--chrome-top) - 2rem);
   animation: ui-dialog-in var(--dur) var(--ease-out);
 }
 .ui-dialog[data-closing] { animation: ui-dialog-out 150ms var(--ease-out) forwards; }
@@ -762,7 +788,7 @@ nav[aria-label="麵包屑"] a {
 /* 手機：底部面板 */
 .ui-sheet {
   position: fixed; inset: auto 0 0 0; width: 100%;
-  max-height: 92dvh;
+  max-height: min(92dvh, calc(100dvh - var(--chrome-top)));
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   animation: ui-sheet-up var(--dur-slow) var(--ease-drawer);
 }
@@ -771,7 +797,7 @@ nav[aria-label="麵包屑"] a {
 @media (min-width: 48rem) {
   .ui-sheet {
     inset: 0 0 0 auto; width: min(26rem, 100vw); height: 100dvh; max-height: none;
-    padding-top: var(--safe-top); /* 標題列讓開 iPad 狀態列 */
+    padding-top: var(--chrome-top); /* 標題列讓開 iPad 狀態列與霧化帶 */
     border-radius: var(--radius-card) 0 0 var(--radius-card);
     animation-name: ui-sheet-left;
   }
@@ -789,6 +815,14 @@ nav[aria-label="麵包屑"] a {
 @keyframes ui-sheet-left { from { transform: translateX(100%); } }
 @keyframes ui-sheet-right { to { transform: translateX(100%); } }
 @keyframes ui-pop-in { from { opacity: 0; transform: scale(0.95); } }
+@keyframes ui-morph-square {
+  0%, 100% { border-radius: 6%; transform: rotate(0deg); }
+  50% { border-radius: 50%; transform: rotate(180deg); }
+}
+.ui-morph-square { animation: ui-morph-square 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-morph-square { animation: none; border-radius: 25%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ui-dialog, .ui-sheet, .ui-pop { animation: ui-fade-in var(--dur-fast) var(--ease-out) !important; }

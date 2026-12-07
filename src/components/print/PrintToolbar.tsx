@@ -11,7 +11,7 @@ export interface PrintOption {
 /** 列印頁頂端工具列。列印時整條隱藏(print:hidden)。 */
 export function PrintToolbar({ title, options = [] }: { title: string; options?: PrintOption[] }) {
   return (
-    <div className="sticky top-0 z-10 border-b border-line bg-card/95 px-4 py-3 backdrop-blur print:hidden">
+    <div className="sticky top-0 z-10 border-b border-line bg-card px-4 py-3 pt-[calc(0.75rem+var(--chrome-top))] print:hidden">
       <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2">
         <span className="text-ui font-bold text-blue-deep">{title}</span>
         {options.map((o) => (

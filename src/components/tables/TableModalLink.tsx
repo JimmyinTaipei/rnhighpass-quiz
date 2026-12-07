@@ -5,8 +5,6 @@ import { ArrowUpRight, Table2, X } from "lucide-react";
 import type { ComparisonTable } from "@/lib/types";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ComparisonTableView } from "./ComparisonTableView";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { overlayMotion } from "@/lib/motion";
 import { FOCUS, IconButton, LinkButton, Notice, Spinner } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +26,6 @@ type TableModalPayload = ComparisonTable & { favoriteId?: string | null };
 
 export function TableModalLink({ tableId, title, variant = "inline" }: TableModalLinkProps) {
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
   const [table, setTable] = useState<TableModalPayload | null>(null);
   const [error, setError] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -97,65 +94,57 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
         <span>{title}</span>
       </button>
 
-      {/* 暗幕淡入、內容從 96% 縮放淡入；關閉時反過來 */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="table"
-            {...overlayMotion("scrim", reduce)}
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-(--scrim) p-4 pt-[calc(1rem+var(--safe-top))] sm:p-8 sm:pt-[calc(2rem+var(--safe-top))]"
-            // 點背景關閉；用 e.target === e.currentTarget 避免點到內容也被關掉
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setOpen(false);
-            }}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={headingId}
-          >
-            <motion.div
-              {...overlayMotion("dialog", reduce)}
-              className="on-white w-full max-w-5xl rounded-card border border-line bg-card shadow-pop"
-            >
-              <div className="flex items-start justify-between gap-3 border-b border-line p-4">
-                <h2 id={headingId} className="min-w-0 flex-1 text-title font-bold text-subj-deep">
-                  {title}
-                </h2>
-                <div className="flex shrink-0 items-center gap-1">
-                  {table?.favoriteId && (
-                    <FavoriteButton
-                      questionId={table.favoriteId}
-                      kind="table"
-                      label="這張表格"
-                      className="kb-table-favorite shrink-0"
-                    />
-                  )}
-                  <IconButton ref={closeRef} label="關閉" onClick={() => setOpen(false)}>
-                    <X size={20} aria-hidden />
-                  </IconButton>
-                </div>
-              </div>
-
-              <div className="p-4">
-                {error ? (
-                  <Notice tone="incorrect">比較表載入失敗，請確認網路連線後再試一次</Notice>
-                ) : !table ? (
-                  <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
-                    <Spinner label="載入中" /> 載入中…
-                  </div>
-                ) : (
-                  <ComparisonTableView table={table} />
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-(--scrim) p-4 pt-[calc(1rem+var(--chrome-top))] sm:p-8 sm:pt-[calc(2rem+var(--chrome-top))]"
+          // 點背景關閉；用 e.target === e.currentTarget 避免點到內容也被關掉
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={headingId}
+        >
+          <div className="ui-pop on-white w-full max-w-5xl rounded-card border border-line bg-card shadow-pop">
+            <div className="flex items-start justify-between gap-3 border-b border-line p-4">
+              <h2 id={headingId} className="min-w-0 flex-1 text-title font-bold text-subj-deep">
+                {title}
+              </h2>
+              <div className="flex shrink-0 items-center gap-1">
+                {table?.favoriteId && (
+                  <FavoriteButton
+                    questionId={table.favoriteId}
+                    kind="table"
+                    label="這張表格"
+                    className="kb-table-favorite shrink-0"
+                  />
                 )}
+                <IconButton ref={closeRef} label="關閉" onClick={() => setOpen(false)}>
+                  <X size={20} aria-hidden />
+                </IconButton>
               </div>
+            </div>
 
-              <div className="border-t border-line p-4">
-                <LinkButton href={`/tables/${encodeURIComponent(tableId)}`} variant="plain" iconEnd={ArrowUpRight}>
-                  看完整頁面
-                </LinkButton>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="p-4">
+              {error ? (
+                <Notice tone="incorrect">比較表載入失敗，請確認網路連線後再試一次</Notice>
+              ) : !table ? (
+                <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
+                  <Spinner label="載入中" /> 載入中…
+                </div>
+              ) : (
+                <ComparisonTableView table={table} />
+              )}
+            </div>
+
+            <div className="border-t border-line p-4">
+              <LinkButton href={`/tables/${encodeURIComponent(tableId)}`} variant="plain" iconEnd={ArrowUpRight}>
+                看完整頁面
+              </LinkButton>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

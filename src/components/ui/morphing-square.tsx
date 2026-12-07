@@ -1,7 +1,5 @@
-"use client"
-
+import type { ComponentPropsWithoutRef } from "react"
 import { cva } from "class-variance-authority"
-import { type HTMLMotionProps, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -33,20 +31,11 @@ export function MorphingSquare({
   message,
   messagePlacement = "bottom",
   ...props
-}: HTMLMotionProps<"div"> & MorphingSquareProps) {
+}: ComponentPropsWithoutRef<"div"> & MorphingSquareProps) {
   return (
     <div className={cn(morphingSquareVariants({ messagePlacement }))}>
-      <motion.div
-        className={cn("w-10 h-10 bg-foreground", className)}
-        animate={{
-          borderRadius: ["6%", "50%", "6%"],
-          rotate: [0, 180, 360],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-        }}
+      <div
+        className={cn("ui-morph-square w-10 h-10 bg-foreground", className)}
         {...props}
       />
       {message && <div>{message}</div>}

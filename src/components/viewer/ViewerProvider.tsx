@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase";
 
 export type ViewerActivePlan = {
   id: string;
@@ -75,17 +74,30 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let unsubscribe: (() => void) | undefined;
     void fetchViewer().then((next) => {
       if (!active) return;
       if (next) setViewer(next);
       setLoading(false);
+      // 只有已登入時才載入 Supabase 客戶端監聽 auth 狀態變化，避免未登入首屏多載 250KB JS
+      if (next?.loggedIn) {
+        void import("@/lib/supabase").then(({ createClient }) => {
+          if (!active) return;
+          const { data } = createClient().auth.onAuthStateChange((event) => {
+            if (event === "SIGNED_IN" || event === "SIGNED_OUT") void refresh();
+          });
+          unsubscribe = () => data.subscription.unsubscribe();
+        });
+      }
     });
-    const { data } = createClient().auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_IN" || event === "SIGNED_OUT") void refresh();
-    });
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       active = false;
-      data.subscription.unsubscribe();
+      unsubscribe?.();
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, [refresh]);
 

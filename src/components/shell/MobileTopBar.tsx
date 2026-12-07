@@ -25,7 +25,7 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
   const segments = segmentsFor(pathname);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-card/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150 md:hidden">
+    <header className="sticky top-0 z-30 border-b border-line bg-card pt-(--chrome-top) md:hidden">
       <div className="flex h-12 items-center gap-1 px-2">
         {parent ? (
           <Link

@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { EASE_OUT } from "@/lib/motion";
 import { useFavorites, type FavoriteKind } from "./FavoritesProvider";
 
 interface FavoriteButtonProps {
@@ -20,7 +18,6 @@ interface FavoriteButtonProps {
 export function FavoriteButton({ questionId, kind = "question", label = "這一題", size = 18, className = "" }: FavoriteButtonProps) {
   const favorites = useFavorites();
   const [hint, setHint] = useState<string | null>(null);
-  const reduce = useReducedMotion();
   useEffect(() => {
     if (!hint) return;
     const t = setTimeout(() => setHint(null), 2500);
@@ -57,22 +54,14 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
       >
         <Star size={size} fill={active ? "currentColor" : "none"} />
       </button>
-      {/* 提示淡入並往上 4px，消失時反過來 */}
-      <AnimatePresence>
-        {hint && (
-          <motion.span
-            key="hint"
-            role="status"
-            initial={{ opacity: 0, transform: reduce ? "none" : "translateY(4px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)" }}
-            exit={{ opacity: 0, transform: reduce ? "none" : "translateY(4px)" }}
-            transition={{ duration: 0.15, ease: EASE_OUT }}
-            className="absolute top-full right-0 z-10 mt-1 whitespace-nowrap rounded-btn bg-ink-strong px-2 py-1 text-meta text-on-deep shadow-pop"
-          >
-            {hint}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {hint && (
+        <span
+          role="status"
+          className="ui-pop absolute top-full right-0 z-10 mt-1 whitespace-nowrap rounded-btn bg-ink-strong px-2 py-1 text-meta text-on-deep shadow-pop"
+        >
+          {hint}
+        </span>
+      )}
     </span>
   );
 }

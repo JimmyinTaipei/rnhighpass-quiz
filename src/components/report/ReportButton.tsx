@@ -1,12 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Flag } from "lucide-react";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { Sheet } from "@/components/ui/overlays";
-import { Button, IconButton } from "@/components/ui/primitives";
-import { ReportForm } from "./ReportForm";
+import { Button, IconButton, Spinner } from "@/components/ui/primitives";
 import type { ReportCategory } from "@/lib/report-fields";
+
+const ReportForm = dynamic(() => import("./ReportForm").then((m) => m.ReportForm), {
+  loading: () => (
+    <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
+      <Spinner label="載入回報表單中" /> 載入中…
+    </div>
+  ),
+});
 
 interface ReportButtonProps {
   questionId?: string;
@@ -33,38 +41,45 @@ export function ReportButton({
   pagePath,
 }: ReportButtonProps) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const loggedIn = useFavorites()?.loggedIn ?? null;
+  const openSheet = () => {
+    setMounted(true);
+    setOpen(true);
+  };
 
   return (
     <>
       {variant === "icon" ? (
         <IconButton
           label={title}
-          onClick={() => setOpen(true)}
+          onClick={openSheet}
           className="-m-1.5 text-ink-muted hover:text-incorrect-ink"
         >
           <Flag size={16} aria-hidden />
         </IconButton>
       ) : (
-        <Button variant="gray" icon={Flag} onClick={() => setOpen(true)}>
+        <Button variant="gray" icon={Flag} onClick={openSheet}>
           {title}
         </Button>
       )}
 
-      <Sheet open={open} onClose={() => setOpen(false)} title={title}>
-        <div className="p-4">
-          <ReportForm
-            questionId={questionId}
-            tableId={tableId}
-            targetLabel={targetLabel}
-            defaultCategory={defaultCategory}
-            categories={categories}
-            pagePath={pagePath}
-            loggedIn={loggedIn}
-            onDone={() => setOpen(false)}
-          />
-        </div>
-      </Sheet>
+      {mounted && (
+        <Sheet open={open} onClose={() => setOpen(false)} title={title}>
+          <div className="p-4">
+            <ReportForm
+              questionId={questionId}
+              tableId={tableId}
+              targetLabel={targetLabel}
+              defaultCategory={defaultCategory}
+              categories={categories}
+              pagePath={pagePath}
+              loggedIn={loggedIn}
+              onDone={() => setOpen(false)}
+            />
+          </div>
+        </Sheet>
+      )}
     </>
   );
 }

@@ -3,7 +3,7 @@ import { BasicsModeSetting } from "@/components/learn/BasicsModeSetting";
 import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
 import { ThemeSetting } from "@/components/settings/ThemeSetting";
 import { PageHeader } from "@/components/ui/page";
-import { Card, SectionTitle } from "@/components/ui/primitives";
+import { Card, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "設定",
@@ -45,6 +45,17 @@ export default function SettingsPage() {
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
           知識頁裡補背景知識的收合區塊。設定只存在這台裝置
         </p>
+      </section>
+
+      <section id="help" className="mb-6 scroll-mt-6">
+        <SectionTitle className="px-1">說明</SectionTitle>
+        <ListCard label="使用說明">
+          <ListRow
+            href="/guide"
+            title="使用說明"
+            meta="把網站加入主畫面等操作教學"
+          />
+        </ListCard>
       </section>
     </main>
   );

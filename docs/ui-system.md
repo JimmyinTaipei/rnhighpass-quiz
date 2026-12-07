@@ -57,7 +57,7 @@
 | 陰影 | `shadow-pop` | 只給浮層；卡片不加陰影 |
 | 可點區域 | `min-h-(--tap)` `size-(--tap)` | 44px，觸控裝置 48px |
 | 選項列、清單列 | `min-h-(--option-h)` | 56px，觸控裝置 60px |
-| 頂端安全區 | `pt-(--safe-top)`、`top-(--desk-bar)` | iPad 加到主畫面（web app）時狀態列的高度，一般瀏覽器是 0。md 以上的 `--desk-bar` 已經含它；**貼在畫面頂端的東西（sticky、fixed、全螢幕面板）一律要讓開**，手機頂欄自己處理（2026-12-03） |
+| 頂端安全區與霧化帶 | `pt-(--chrome-top)`、`top-(--desk-bar)` | iPad 加到主畫面（standalone 且無 hover）時包含狀態列＋24px 系統霧化帶（`--chrome-top`）；一般瀏覽器等於 `env(safe-area-inset-top)`。md 以上的 `--desk-bar` 等於 `--chrome-top`；**所有貼頂元件（sticky、fixed、浮層與全螢幕面板）一律用 `--chrome-top` 讓開並鋪實心底色**（見本文件第十二節） |
 | 內文欄寬 | `max-w-(--measure)` | 40rem |
 | 動畫時間 | `duration-(--dur-fast)` 150、`duration-(--dur)` 200、`duration-(--dur-slow)` 300；`ease-(--ease-out)`、`ease-(--ease-drawer)` | 舊名 `--dur-base`、`--dur-panel` 是別名 |
 
@@ -241,3 +241,14 @@ export default async function MistakesPage() {
 - 作答設定面板的開關改用 `Switch`
 - 送分題、爭議題用 `Badge tone="warning"`，疾病標籤用 `Badge tone="outline"`
 - 不改：字級、膠囊按鈕形狀、文字／刪除／圖示按鈕、Chip、勾選框、輸入框、考試範圍選單、題卡外框、詳解旁「正解 A」
+
+## 十二、頂端霧化帶（`--chrome-top`，2026-12-07）
+
+iPad 從主畫面（standalone）開啟網站時，系統會在狀態列下方疊約 24px 的霧化帶；貼頂的工具列、按鈕捲進去會變模糊、不易點按。
+
+- **Token**：`src/app/globals.css` 定義 `--chrome-top`：一般瀏覽器為 `env(safe-area-inset-top, 0px)`；`@media (display-mode: standalone) and (hover: none)` 時為 `calc(env(safe-area-inset-top, 0px) + 24px)`。`--safe-top` 為相容別名；`md` 以上的 `--desk-bar` 等於 `--chrome-top`
+- **硬性規則**：
+  1. 貼頂的元件（`MobileTopBar`、`AppSidebar`、作答頁工具列、知識頁浮動返回鍵 `TitleBack`、`Sheet`／`Dialog`、表格閱讀器 `.kb-table-reader-*`、知識面板 `KnowledgePanel`、燈箱 `ZoomableFigureImage`、模擬考頁首、列印工具列）一律以 `--chrome-top`（或 `md` 以上的 `--desk-bar`）讓開
+  2. 頂端讓開的區塊必須用**實心不透明底色**（`bg-page`、`bg-card`、`bg-sidebar`、`bg-lightbox`，不用半透明加 `backdrop-blur`），避免捲動文字透過系統霧化帶透出
+  3. 底部浮層與容器內捲動的黏性列維持依各自容器定位，不加 `--chrome-top`
+- **開發模擬**：本機開發環境網址加上 `?sim=standalone` 會設定 `data-sim-standalone`（記在 `localStorage`，站內跳頁持續；`?sim=off` 關閉），將 `--chrome-top` 設為 `calc(20px + 24px)` 並在畫面最上端疊一條同高、可點穿的半透明霧化層。驗收以 `1180×820` 與 `820×1180` 檢查各貼頂元件是否完整落在霧化帶下方

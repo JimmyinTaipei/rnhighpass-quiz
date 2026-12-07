@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   AlertCircle,
   BarChart3,
+  BookOpenText,
   Flag,
   Inbox,
   LineChart,
@@ -58,6 +59,7 @@ export default async function MePage() {
     {
       title: "協助",
       rows: [
+        { href: "/guide", label: "使用說明", icon: BookOpenText, tint: "bg-blue-deep" },
         { href: "/changelog", label: "更新紀錄", icon: Sparkles, tint: "bg-blue-accent" },
         { href: "/report", label: "問題回報", icon: Flag, tint: "bg-warning" },
         { href: "/privacy", label: "隱私與資料", icon: ShieldCheck, tint: "bg-correct" },

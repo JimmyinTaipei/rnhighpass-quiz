@@ -1,7 +1,6 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { createClient } from '@/lib/supabase'
 import { buttonClass } from '@/components/ui/primitives'
 
 interface GoogleLoginButtonProps {
@@ -25,6 +24,7 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary' }: G
     setError(null)
     let timer: ReturnType<typeof setTimeout> | undefined
     try {
+      const { createClient } = await import('@/lib/supabase')
       const supabase = createClient()
       const callback = new URL('/auth/callback', window.location.origin)
       if (next) callback.searchParams.set('next', next)
