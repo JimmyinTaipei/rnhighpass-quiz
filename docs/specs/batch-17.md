@@ -1,10 +1,11 @@
 # 批次 17：部署拆成「上傳」與「切正式」、只上傳真正有變的檔案
 
 > 建立：2026-12-08
-> 交給：**hydrogen high**
-> worktree：`../rnhighpass-quiz-h`（不用開 dev server），從 `main` 開分支 `b17-deploy-speed`
-> 流程照 [agent-workflow](../agent-workflow.md) 第三、四節：commit 訊息 `17：…`、寫 `docs/specs/reports/report-17.md`；**不合併、不上傳、不切正式**
-> **這包破例允許在本機跑 `opennextjs-cloudflare build`**（為了比較兩次建置的檔案）：跑之前確認沒有任何 dev server、硬碟剩 10 GB 以上；一次只跑一個 build；做完刪 `.next`、`.open-next`
+> 交給：**Opus medium（使用者另開新對話，12-08 決定；這包由 Opus 直接改程式）**
+> worktree：`../rnhighpass-quiz-h`（不用開 dev server），從 `main` 開分支 `b17-deploy-speed`；開工前 `git status --short` 要空
+> commit 訊息 `17：…`，寫 `docs/specs/reports/report-17.md`（中文）
+> 可以本機 build、可以 **upload 成預覽版**量時間（預覽版不影響正式站）；**不要切正式（publish）**，做完回報使用者，由使用者決定合併與切正式
+> 每次 build 前確認沒有任何 dev server、硬碟剩 10 GB 以上（8 GB Mac 會當機）；一次只跑一個 build；做完刪 `.next`、`.open-next`；部署相關注意事項見記憶 `deploy-workers-dev`
 > 不碰 Supabase、不改網站功能與畫面
 
 ## 背景
@@ -47,7 +48,7 @@
 6. 指令寫在 `scripts/` 的小腳本或直接寫在 package.json 都可以，選比較好讀的
 7. 更新 `docs/deploy-size-plan.md`（或部署相關文件）：新流程三步、什麼時候用 `cf:deploy`、退回方式
 
-**你不要執行 upload／publish**；Opus 審核後用新指令實際部署並量時間
+實測：用新的 `cf:upload` 上傳兩次預覽版（第一次是改動後的基準，第二次只改一題詳解再上傳，量完還原），記錄上傳檔數與秒數，和 12-08 的約 2,300 檔／161 秒比較；**不要執行 `cf:publish`**
 
 ## 驗收（寫進 report-17.md）
 
@@ -55,5 +56,5 @@
 2. `generateBuildId` 的寫法與為什麼這些輸入夠用
 3. 第二節第 4 點的安全性結論與依據（文件路徑或原始碼位置）
 4. `pnpm lint`、`npx next typegen && npx tsc --noEmit`
-5. 預估：只改幾題詳解時，上傳檔數從約 2,300 降到多少
-6. 需要 Opus 決定的事
+5. 實測：只改一題詳解時，上傳檔數與秒數（對照 12-08 約 2,300 檔、161 秒）
+6. 需要使用者決定的事（是否合併、是否切正式、是否改用新指令當預設部署流程）
