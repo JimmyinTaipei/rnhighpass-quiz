@@ -24,7 +24,7 @@ import {
 import { TableModalLink } from "@/components/tables/TableModalLink";
 import { buildChapterContent, hasContent } from "@/lib/topic-tree";
 import { getDevMode } from "@/lib/dev-mode";
-import { subjectGroup } from "@/lib/subject-groups";
+import { SUBJECT_DISPLAY_NAMES, subjectGroup } from "@/lib/subject-groups";
 import { parseViewMode } from "@/lib/view-mode";
 import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
 import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
@@ -169,8 +169,11 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
             </div>
             {subject && (
               <p className="mt-0.5 text-ui text-ink-muted">
+                科目・
                 <Link href={`/subjects/${encodeURIComponent(chapter.subject_id)}`} className="hover:text-subj-deep">
-                  {subject.name}
+                  {/* 全名從科目資料取（SUBJECT_DISPLAY_NAMES）；目錄展開或窄螢幕、內容區被壓縮時才用縮寫 */}
+                  <span className="hidden @4xl:inline">{SUBJECT_DISPLAY_NAMES[subject.id] ?? subject.name}</span>
+                  <span className="@4xl:hidden">{subject.name}</span>
                 </Link>
               </p>
             )}

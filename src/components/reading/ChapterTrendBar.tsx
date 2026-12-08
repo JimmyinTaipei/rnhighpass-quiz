@@ -77,9 +77,9 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
         </div>
 
         {tenYears.length > 0 && (
-          <div className="shrink-0 sm:w-44">
+          <div className="shrink-0 sm:w-52">
             <div
-              className="flex h-12 items-end gap-1"
+              className="flex h-16 items-end gap-1"
               role="img"
               aria-label={`${prevYears[0]} 至 ${recentYears[1]} 年各年出題數：${tenYears
                 .map((y) => `${y.year}年${y.count}題`)
@@ -94,18 +94,19 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
                 return (
                   <div
                     key={item.year}
-                    title={`${item.year} 年：${item.count} 題`}
-                    className="flex h-full flex-1 items-end"
+                    title={`${item.year} 年　${item.count} 題`}
+                    className="flex h-full min-w-0 flex-1 flex-col items-center justify-end"
                   >
+                    <span className="text-meta leading-none tabular-nums text-ink-muted">{item.count}</span>
                     <div
-                      className={`w-full rounded-chip ${
+                      className={`mt-0.5 w-full rounded-chip ${
                         item.count === 0
                           ? "bg-line"
                           : isRecent
                             ? "bg-subj-accent"
                             : "bg-fill-strong"
                       }`}
-                      style={{ height: `${pct}%` }}
+                      style={{ height: `calc((100% - 1rem) * ${pct} / 100)` }}
                     />
                   </div>
                 );

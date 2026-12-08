@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { questionCountText } from "@/lib/question-sets";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, Search, Stethoscope, X } from "lucide-react";
+import { ChevronDown, Search, Stethoscope, X } from "lucide-react";
 import { filterDiseaseTags, loadDiseaseTags, type DiseaseTagRow } from "@/lib/disease-tag-index";
 import { clampSearchQuery, SEARCH_QUERY_MAX_CHARS, SEARCH_QUERY_TOO_LONG_COPY } from "@/lib/search";
-import { entryHref, lastPosition, useReadingStore } from "@/lib/reading-position";
 import { BackButton } from "@/components/shell/TitleBack";
 import type { DiseaseTagSummary } from "@/lib/data";
 
@@ -26,12 +25,8 @@ interface DiseaseSidebarProps {
 export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
   const pathname = usePathname();
   const current = decodeURIComponent(pathname.replace(/^\/diseases\/?/, ""));
-  // 回科目軸時回到「上次讀到的位置」，沒有紀錄就回科目頁
-  const store = useReadingStore();
-  const pos = lastPosition(store);
-  const backHref = pos ? entryHref(store, pos.subjectId) : "/subjects";
 
-  const body = <DiseaseListBody tags={tags} current={current} backHref={backHref} />;
+  const body = <DiseaseListBody tags={tags} current={current} />;
 
   return (
     <>
@@ -90,7 +85,7 @@ function TagLink({ tag, count, current }: { tag: string; count: number; current:
  * 側欄本體（電腦版目錄與手機的切換清單共用，各自一份狀態）。
  * 搜尋框輸入時即時篩選全部疾病標籤（disease-tags.json，第一次點搜尋框才下載）；空白時顯示原本的「常見疾病」。
  */
-function DiseaseListBody({ tags, current, backHref }: { tags: DiseaseTagSummary[]; current: string; backHref: string }) {
+function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current: string }) {
   const inputId = useId();
   const composing = useRef(false);
   const [text, setText] = useState("");
@@ -177,14 +172,6 @@ function DiseaseListBody({ tags, current, backHref }: { tags: DiseaseTagSummary[
         </div>
       ) : (
         <>
-          <a
-            href={backHref}
-            className="mb-2 flex items-center gap-2 rounded-chip px-2 py-1.5 text-ui text-ink transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
-          >
-            <BookOpen size={14} className="shrink-0 text-muted" />
-            <span className="min-w-0 flex-1 truncate">科目瀏覽</span>
-          </a>
-
           <p className="px-2 py-1 text-meta text-ink-muted">常見疾病</p>
           <ul>
             {tags.map((t) => (

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Library, Stethoscope } from "lucide-react";
+import { Library, ListChecks, Stethoscope } from "lucide-react";
+import { buttonClass } from "@/components/ui/primitives";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
@@ -78,6 +79,9 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   const shown = isFiltering(sittingFilter)
     ? questions.filter((q) => matchesSitting(q, sittingFilter))
     : questions;
+  const sittingQuery = new URLSearchParams();
+  if (sittingFilter.from) sittingQuery.set("from", sittingFilter.from);
+  if (sittingFilter.to) sittingQuery.set("to", sittingFilter.to);
   const countLabel = isNarrowed
     ? scopeCountText(shown.length, questions.length)
     : questionCountText("S5", questions.length);
@@ -86,10 +90,19 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
     <div className="min-w-0">
       <div className="mb-4 flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h1 className="flex items-center gap-2 text-hero font-bold text-subj-deep">
-            <Stethoscope className="text-subj-accent" />
-            {tag}
-          </h1>
+          {/* 刷題一律在標題同一行右上角（同科目總覽、章節頁） */}
+          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+            <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
+              <Stethoscope className="shrink-0 text-subj-accent" />
+              {tag}
+            </h1>
+            <Link
+              href={`/diseases/${encodeURIComponent(tag)}/quiz${isFiltering(sittingFilter) ? `?${sittingQuery}` : ""}`}
+              className={buttonClass({ variant: "subject", size: "lg" })}
+            >
+              <ListChecks size={18} /> 前往刷題
+            </Link>
+          </div>
           <p className="mt-0.5 text-ui text-ink-muted">
             <Link href="/diseases" className="hover:text-subj-deep">
               疾病索引
@@ -110,12 +123,28 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
             </Link>
           ))}
           {kbOther.length > 0 && (
-            <Link
-              href={searchHref({ q: tag, scope: "knowledge" })}
-              className="text-ui text-ink-muted hover:text-blue-deep hover:underline"
-            >
-              另有 {kbOther.length} 篇相關知識頁（藥物、檢驗）
-            </Link>
+            <p className="text-ui text-ink-muted">
+              相關知識頁：
+              {kbOther.slice(0, 3).map((a, i) => (
+                <span key={a.slug}>
+                  {i > 0 && "、"}
+                  <Link href={`/learn/${a.slug}`} className="text-blue-deep hover:underline">
+                    {a.title}
+                  </Link>
+                </span>
+              ))}
+              {kbOther.length > 3 && (
+                <>
+                  {" "}
+                  <Link
+                    href={searchHref({ q: tag, scope: "knowledge" })}
+                    className="hover:text-blue-deep hover:underline"
+                  >
+                    等 {kbOther.length} 篇
+                  </Link>
+                </>
+              )}
+            </p>
           )}
         </div>
       )}

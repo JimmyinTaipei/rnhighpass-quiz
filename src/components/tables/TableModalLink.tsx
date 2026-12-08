@@ -95,7 +95,7 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
         className={cn(
           FOCUS,
           variant === "card"
-            ? "flex w-full items-start gap-2 rounded-card bg-inset p-3.5 text-left text-ui font-medium text-subj-deep transition-colors duration-(--dur-fast) hover:bg-subj-light/60"
+            ? "flex w-full items-start gap-2 rounded-card border border-line bg-inset p-3.5 text-left text-ui font-medium text-subj-deep transition-colors duration-(--dur-fast) hover:bg-subj-light/60"
             : "relative mt-2 flex min-h-8 items-center gap-1.5 rounded-btn bg-fill px-3 py-1.5 text-meta font-medium text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
         )}
       >
