@@ -1,16 +1,107 @@
 const DIRTY_AT_KEY = "answers:dirty-at";
 const SEEN_PREFIX = "answers:seen:";
+const ANSWERS_DIRTY_CHANNEL = "rnhighpass:answers-dirty:v1";
+const ANSWERS_DIRTY_STORAGE_KEY = "rnhighpass:answers-dirty:v1";
 
 export const ANSWERS_SAVED_EVENT = "answers:saved";
 
-/** 作答送出成功後寫入時間戳並廣播事件，讓首頁與 /plan 各自判斷是否需要 router.refresh()。 */
+let tabSenderId: string | null = null;
+function getSenderId(): string {
+  if (tabSenderId) return tabSenderId;
+  tabSenderId =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  return tabSenderId;
+}
+
+function broadcastAnswersDirty(ts: number): void {
+  if (typeof window === "undefined") return;
+  const payload = { ts, senderId: getSenderId() };
+  let sent = false;
+  if (typeof BroadcastChannel !== "undefined") {
+    try {
+      const ch = new BroadcastChannel(ANSWERS_DIRTY_CHANNEL);
+      ch.postMessage(payload);
+      ch.close();
+      sent = true;
+    } catch {
+      sent = false;
+    }
+  }
+  if (!sent) {
+    try {
+      window.localStorage.setItem(ANSWERS_DIRTY_STORAGE_KEY, JSON.stringify(payload));
+      window.localStorage.removeItem(ANSWERS_DIRTY_STORAGE_KEY);
+    } catch {
+      // 無痕或停用 storage 時略過
+    }
+  }
+}
+
+/**
+ * 訂閱其他分頁的作答變更通知（刪除紀錄、送出作答），讓其他分頁的 ProgressMeter 等 client 快取重讀。
+ * 純瀏覽器本機機制（BroadcastChannel，退回 storage event），0 額外網路請求。
+ */
+export function subscribeCrossTabAnswersDirty(onDirty: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const selfId = getSenderId();
+
+  const handlePayload = (raw: unknown) => {
+    if (!raw || typeof raw !== "object") return;
+    const obj = raw as { ts?: unknown; senderId?: unknown };
+    if (typeof obj.senderId === "string" && obj.senderId === selfId) return;
+    try {
+      const ts = typeof obj.ts === "number" && Number.isFinite(obj.ts) ? obj.ts : Date.now();
+      window.sessionStorage.setItem(DIRTY_AT_KEY, String(ts));
+    } catch {
+      // ignore
+    }
+    onDirty();
+  };
+
+  let channel: BroadcastChannel | null = null;
+  if (typeof BroadcastChannel !== "undefined") {
+    try {
+      channel = new BroadcastChannel(ANSWERS_DIRTY_CHANNEL);
+      channel.onmessage = (event) => handlePayload(event.data);
+    } catch {
+      channel = null;
+    }
+  }
+
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== ANSWERS_DIRTY_STORAGE_KEY || !event.newValue) return;
+    try {
+      handlePayload(JSON.parse(event.newValue));
+    } catch {
+      // ignore
+    }
+  };
+  window.addEventListener("storage", onStorage);
+
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    if (channel) {
+      try {
+        channel.close();
+      } catch {
+        // ignore
+      }
+    }
+  };
+}
+
+/** 作答送出或刪除成功後寫入時間戳並廣播本分頁與跨分頁事件，讓首頁、/plan 與 ProgressMeter 重讀。 */
 export function markAnswersDirty(): void {
+  const now = Date.now();
   try {
-    window.sessionStorage.setItem(DIRTY_AT_KEY, String(Date.now()));
+    window.sessionStorage.setItem(DIRTY_AT_KEY, String(now));
     window.dispatchEvent(new Event(ANSWERS_SAVED_EVENT));
   } catch {
     // sessionStorage 無法存取時略過
   }
+  broadcastAnswersDirty(now);
 }
 
 /**

@@ -18,6 +18,7 @@ import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswers } from "@/lib/actions";
 import { subscribeAuthSync } from "@/lib/auth-sync";
 import {
+  ANSWER_OUTBOX_FLUSHED_EVENT,
   enqueueOutbox,
   flushOutbox,
   readOutbox,
@@ -36,6 +37,7 @@ import {
   gradeSession,
   GUEST_STORAGE_SCOPE,
   loadSession,
+  mockExamRecordedFlagKey,
   remainingMs,
   resolveSessionForUser,
   saveAdoptIntent,
@@ -99,7 +101,7 @@ function recordedFlagKey(
   groupId: string,
   startedAt: number,
 ): string {
-  return `mock-exam:recorded:${storageScope ?? "guest"}:${paperSlug}:${groupId}:${startedAt}`;
+  return mockExamRecordedFlagKey(storageScope, paperSlug, groupId, startedAt);
 }
 
 function isRecordedInStorage(flag: string): boolean {
@@ -331,7 +333,9 @@ function ExamRunner({
         if (!isRecordedInStorage(flag)) {
           const rows = questions.flatMap((q) => {
             const selected = cur.answers[q.id];
-            return selected ? [{ questionId: q.id, selectedOption: selected, at: Date.now() }] : [];
+            return selected
+              ? [{ questionId: q.id, selectedOption: selected, at: Date.now(), recordedFlag: flag }]
+              : [];
           });
           if (rows.length > 0) enqueueOutbox(userId, rows);
         }
@@ -440,7 +444,12 @@ function ExamRunner({
       } else {
         const { written } = enqueueOutbox(
           userId,
-          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
+          rows.map((r) => ({
+            questionId: r.questionId,
+            selectedOption: r.selectedOption,
+            at: submittedAt,
+            recordedFlag: flag,
+          })),
         );
         if (reason === ACCOUNT_CHANGED_REASON) {
           // 帳號已變更：答案保留在原帳號 outbox、不寫入帳旗標，停止本輪重試
@@ -457,13 +466,45 @@ function ExamRunner({
     })();
   }, [canSaveToAccount, adoptedFromGuest, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
 
-  // 若使用者仍停在成績頁且恢復連線，自動補送 outbox 並更新狀態
+  // 若使用者仍停在成績頁且恢復連線（或由全站補送完成），自動補送 outbox 並更新狀態
   useEffect(() => {
     if (!canSaveToAccount || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
     const answeredIds = questions.filter((q) => Boolean(session.answers[q.id])).map((q) => q.id);
+
+    const markSyncedIfCleared = () => {
+      const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
+      if (isRecordedInStorage(flag) || answeredIds.every((id) => !remainingIds.has(id))) {
+        try {
+          localStorage.setItem(flag, "1");
+        } catch {
+          // ignore
+        }
+        const clearedGuest = clearMatchingGuestSession(
+          paperSlug,
+          groupId,
+          questions,
+          session.startedAt,
+          finishedAt,
+        );
+        if (adoptedFromGuest || clearedGuest) {
+          clearAdoptIntent();
+        }
+        recordedSessionsRef.current.add(flag);
+        if (mountedRef.current && activeFlagRef.current === flag) {
+          setSaveStatus("saved");
+          if (adoptedFromGuest || clearedGuest) {
+            setAdoptedSaved(true);
+          }
+        }
+      }
+    };
+
     const onOnline = () => {
-      if (readOutbox(userId).length === 0) return;
+      if (readOutbox(userId).length === 0) {
+        markSyncedIfCleared();
+        return;
+      }
       void flushOutbox(userId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
       }).then((res) => {
@@ -477,35 +518,15 @@ function ExamRunner({
           }
           return;
         }
-        const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
-        if (answeredIds.every((id) => !remainingIds.has(id))) {
-          try {
-            localStorage.setItem(flag, "1");
-          } catch {
-            // ignore
-          }
-          const clearedGuest = clearMatchingGuestSession(
-            paperSlug,
-            groupId,
-            questions,
-            session.startedAt,
-            finishedAt,
-          );
-          if (adoptedFromGuest || clearedGuest) {
-            clearAdoptIntent();
-          }
-          recordedSessionsRef.current.add(flag);
-          if (mountedRef.current && activeFlagRef.current === flag) {
-            setSaveStatus("saved");
-            if (adoptedFromGuest || clearedGuest) {
-              setAdoptedSaved(true);
-            }
-          }
-        }
+        markSyncedIfCleared();
       });
     };
     window.addEventListener("online", onOnline);
-    return () => window.removeEventListener("online", onOnline);
+    window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
+    };
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
   const inProgress = phase === "exam" || phase === "overview";

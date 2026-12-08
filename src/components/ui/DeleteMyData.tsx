@@ -7,13 +7,18 @@ import {
 } from "@/lib/account-guard";
 import { deleteMyData } from "@/lib/actions";
 import { clearOutbox } from "@/lib/answer-outbox";
+import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   clearEndedPromptHistory,
   clearGuestArchivedNationalPlans,
   clearGuestPlan,
   clearGuestSchoolPlans,
 } from "@/lib/guest-plan";
-import { clearUserMockExamStorage } from "@/lib/mock-exam/session";
+import {
+  clearUserMockExamStorage,
+  revokeAdoptedGuestSessionsForUser,
+} from "@/lib/mock-exam/session";
+import { clearAnswerProgressCache } from "@/lib/quiz-index";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
@@ -103,11 +108,17 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                       return;
                     }
                     setMsg("已刪除");
-                    // 一律使用伺服器回傳的實際刪除 userId 清理本機，避免換帳號清錯人
+                    // 一律使用伺服器回傳的實際刪除 userId 清理本機，避免換帳號清錯人；
+                    // 先比對撤銷該帳號已承接的訪客模擬考副本與 adopt intent（16c #8），再清該帳號存檔與進度快取（16c #9）
                     if (res.userId) {
+                      revokeAdoptedGuestSessionsForUser(res.userId);
                       clearOutbox(res.userId);
                       clearUserMockExamStorage(res.userId);
+                      clearAnswerProgressCache(res.userId);
+                    } else {
+                      clearAnswerProgressCache();
                     }
+                    markAnswersDirty();
                     clearGuestPlan();
                     clearGuestArchivedNationalPlans();
                     clearGuestSchoolPlans();

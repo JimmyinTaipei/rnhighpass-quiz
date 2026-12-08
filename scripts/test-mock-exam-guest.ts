@@ -145,6 +145,7 @@ async function main() {
     loadAdoptIntent,
     loadSession,
     resolveSessionForUser,
+    revokeAdoptedGuestSessionsForUser,
     saveAdoptIntent,
     saveSession,
     sessionStorageKey,
@@ -590,6 +591,59 @@ async function main() {
     assert.equal(removed, 1);
     assert.equal(loadSession("115-3", "BM", bmQuestions, "user-a", store), null);
     assert.deepEqual(loadSession("115-3", "FA", faQuestions, GUEST_STORAGE_SCOPE, store), guestFa);
+  });
+
+  await test("16c #8：刪除紀錄時一併撤銷該帳號已承接的訪客模擬考副本與 adopt intent，不碰其他人的訪客考卷", () => {
+    const store = createMemoryStorage();
+    const adoptedBm = makeSession(bmQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+    });
+    const otherUserGuestFa = makeSession(faQuestions, {
+      startedAt: NOW - 15 * 60 * 1000,
+      finishedAt: NOW - 3 * 60 * 1000,
+    });
+    const msQuestions = makeQuestions("115-3_MS");
+    const userMsOld = makeSession(msQuestions, {
+      startedAt: NOW - 90 * 60 * 1000,
+      finishedAt: NOW - 60 * 60 * 1000,
+    });
+    const otherGuestMs = makeSession(msQuestions, {
+      startedAt: NOW - 10 * 60 * 1000,
+      finishedAt: NOW - 2 * 60 * 1000,
+    });
+
+    // BM：user-a 已承接 guest（startedAt/finishedAt 完全相同）但尚未入帳清除
+    saveSession("115-3", "BM", adoptedBm, GUEST_STORAGE_SCOPE, store);
+    saveSession("115-3", "BM", adoptedBm, "user-a", store);
+    // FA：只有其他人的 guest 考卷（user-a 無此卷存檔）
+    saveSession("115-3", "FA", otherUserGuestFa, GUEST_STORAGE_SCOPE, store);
+    // MS：user-a 有自己較早的場次，guest 是另一人的新場次（時間戳不同）
+    saveSession("115-3", "MS", userMsOld, "user-a", store);
+    saveSession("115-3", "MS", otherGuestMs, GUEST_STORAGE_SCOPE, store);
+    // 殘留 adopt intent
+    saveAdoptIntent(
+      {
+        paperSlug: "115-3",
+        groupId: "BM",
+        startedAt: adoptedBm.startedAt,
+        finishedAt: adoptedBm.finishedAt!,
+        createdAt: NOW - 60_000,
+        nonce: "nonce-to-clear",
+      },
+      store,
+    );
+
+    const revoked = revokeAdoptedGuestSessionsForUser("user-a", store);
+    assert.equal(revoked, 1, "只應撤銷 BM 那份已承接的訪客原件");
+    clearUserMockExamStorage("user-a", store);
+
+    assert.equal(loadSession("115-3", "BM", bmQuestions, GUEST_STORAGE_SCOPE, store), null, "BM 訪客原件應已撤銷");
+    assert.equal(loadSession("115-3", "BM", bmQuestions, "user-a", store), null, "BM 帳號存檔應已清除");
+    assert.equal(loadAdoptIntent(store), null, "adopt intent 應一併清除");
+    // 其他人的訪客考卷完整不動
+    assert.deepEqual(loadSession("115-3", "FA", faQuestions, GUEST_STORAGE_SCOPE, store), otherUserGuestFa);
+    assert.deepEqual(loadSession("115-3", "MS", msQuestions, GUEST_STORAGE_SCOPE, store), otherGuestMs);
   });
 
   console.log(`\n全部通過：${passed} 項測試`);

@@ -88,6 +88,7 @@ async function main() {
   const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
 
   const {
+    ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
     ANSWER_OUTBOX_LOCK_TTL_MS,
     ANSWER_OUTBOX_MAX,
     ANSWER_OUTBOX_MAX_AGE_MS,
@@ -98,9 +99,11 @@ async function main() {
     chunkOutboxForSubmit,
     clearLegacyOutbox,
     clearOutbox,
+    clearOutboxInFlight,
     enqueueOutbox,
     flushOutbox,
     LEGACY_ANSWER_OUTBOX_KEY,
+    nextOutboxInFlightExpiry,
     readOutbox,
     removeOutboxEntries,
   } = outbox;
@@ -111,7 +114,7 @@ async function main() {
     prepareGradedRows,
   } = grading;
   const { isValidQuestionAnswer } = quizUtils;
-  const { sessionStorageKey, validateSession } = sessionMod;
+  const { mockExamRecordedFlagKey, sessionStorageKey, validateSession } = sessionMod;
 
   const NOW = 1_800_000_000_000;
   const USER_A = "user-a";
@@ -774,6 +777,149 @@ async function main() {
       sessionStorageKey("114-3", "FA", "user-a"),
       sessionStorageKey("114-3", "FA", "user-b"),
     );
+  });
+
+  console.log("\n=== 5. 16c：模擬考補送回寫 recordedFlag（#10）與章節交卷送出中暫存（#16） ===");
+
+  await test("模擬考 outbox 補送成功後寫入 recordedFlag；部分失敗前不提前寫入，且不可寫入他帳號旗標", async () => {
+    const store = createMemoryStorage();
+    const flagA = mockExamRecordedFlagKey(USER_A, "115-3", "BM", 1700000100);
+    const foreignFlagB = mockExamRecordedFlagKey(USER_B, "115-3", "BM", 1700000100);
+
+    // 1. 模擬 510 題同場模擬考（會分成 500 + 10 兩批），第 2 批失敗時旗標尚不可寫入，全部送完才寫入
+    const bigMockRows = Array.from({ length: 510 }, (_, i) => ({
+      questionId: `115-3_BM_${String(i + 1).padStart(3, "0")}`,
+      selectedOption: (["A", "B", "C", "D"] as const)[i % 4],
+      at: NOW - 1000 + i,
+      recordedFlag: flagA,
+    }));
+    enqueueOutbox(USER_A, bigMockRows, store, ANSWER_OUTBOX_MAX, NOW);
+
+    let callCount = 0;
+    const partialRes = await flushOutbox(
+      USER_A,
+      async () => {
+        callCount += 1;
+        return callCount === 1 ? { ok: true } : { ok: false, reason: "network_error" };
+      },
+      { storage: store, now: NOW },
+    );
+    assert.equal(partialRes.ok, false);
+    assert.equal(partialRes.flushed, 500);
+    assert.equal(partialRes.remaining, 10);
+    assert.equal(store.getItem(flagA), null, "仍有 10 題未送完時不可提前寫入 recordedFlag");
+
+    // 補送完剩下 10 題後，recordedFlag 寫入 "1"
+    const finalRes = await flushOutbox(USER_A, async () => ({ ok: true }), { storage: store, now: NOW });
+    assert.deepEqual(finalRes, { ok: true, flushed: 10, remaining: 0 });
+    assert.equal(store.getItem(flagA), "1", "全場補送完成後應補寫 recordedFlag 避免重開成績頁重覆計次");
+
+    // 2. 跨帳號防禦：USER_A 的 outbox 夾帶 USER_B 的旗標不可被寫入；舊項目無 recordedFlag 維持原行為
+    enqueueOutbox(
+      USER_A,
+      [
+        { questionId: "114-3_FA_001", selectedOption: "A", at: NOW + 10, recordedFlag: foreignFlagB },
+        { questionId: "114-3_FA_002", selectedOption: "B", at: NOW + 20 },
+      ],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW + 30,
+    );
+    const cleanRes = await flushOutbox(USER_A, async () => ({ ok: true }), { storage: store, now: NOW + 30 });
+    assert.deepEqual(cleanRes, { ok: true, flushed: 2, remaining: 0 });
+    assert.equal(store.getItem(foreignFlagB), null, "不可寫入其他帳號的 recordedFlag");
+  });
+
+  await test("章節交卷先暫存並標「送出中（inFlightUntil）」：背景補送不重複送、成功移除、失敗／關頁解除後立即補送", async () => {
+    const store = createMemoryStorage();
+    const submittedAt = NOW;
+    const inFlightUntil = submittedAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS;
+
+    // 1. 先有 1 題先前離線待補送（ready），接著章節交卷先將 2 題寫進 outbox 標成「送出中」
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: submittedAt - 5000 }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      submittedAt,
+    );
+    const preEnq = enqueueOutbox(
+      USER_A,
+      [
+        { questionId: "114-3_FA_002", selectedOption: "B", at: submittedAt, inFlightUntil },
+        { questionId: "114-3_FA_003", selectedOption: "C", at: submittedAt, inFlightUntil },
+      ],
+      store,
+      ANSWER_OUTBOX_MAX,
+      submittedAt,
+    );
+    assert.equal(preEnq.written, true);
+    assert.equal(nextOutboxInFlightExpiry(readOutbox(USER_A, store, submittedAt), submittedAt), inFlightUntil);
+
+    // 2. 送出期間背景 AnswerOutboxSync 觸發：只送 ready 那 1 題，跳過送出中的 2 題且不清除它們
+    const bgSent: string[] = [];
+    const bgRes = await flushOutbox(
+      USER_A,
+      async (rows) => {
+        bgSent.push(...rows.map((r) => r.questionId));
+        return { ok: true };
+      },
+      { storage: store, now: submittedAt + 1000 },
+    );
+    assert.deepEqual(bgSent, ["114-3_FA_001"]);
+    assert.deepEqual(bgRes, { ok: true, flushed: 1, remaining: 2 });
+
+    // 再觸發一次全都是送出中：0 次呼叫且保留 2 題
+    let extraCalls = 0;
+    const skipAll = await flushOutbox(
+      USER_A,
+      async () => {
+        extraCalls += 1;
+        return { ok: true };
+      },
+      { storage: store, now: submittedAt + 2000 },
+    );
+    assert.equal(extraCalls, 0);
+    assert.deepEqual(skipAll, { ok: true, flushed: 0, remaining: 2 });
+
+    // 3. 模擬使用者交卷後立刻關頁（pagehide）解除送出中標記 → 下次開頁立即補送這 2 題
+    clearOutboxInFlight(
+      USER_A,
+      [
+        { questionId: "114-3_FA_002", at: submittedAt },
+        { questionId: "114-3_FA_003", at: submittedAt },
+      ],
+      store,
+      submittedAt + 2500,
+    );
+    assert.equal(nextOutboxInFlightExpiry(readOutbox(USER_A, store, submittedAt + 2500), submittedAt + 2500), null);
+
+    const recoveredSent: string[] = [];
+    const recovered = await flushOutbox(
+      USER_A,
+      async (rows) => {
+        recoveredSent.push(...rows.map((r) => r.questionId));
+        return { ok: true };
+      },
+      { storage: store, now: submittedAt + 2600 },
+    );
+    assert.deepEqual(recoveredSent, ["114-3_FA_002", "114-3_FA_003"]);
+    assert.deepEqual(recovered, { ok: true, flushed: 2, remaining: 0 });
+
+    // 4. 模擬極端當掉未觸發 pagehide：超過 TTL（30 秒）後背景補送也會自動接手送出
+    const crashAt = NOW + 50_000;
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_004", selectedOption: "D", at: crashAt, inFlightUntil: crashAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      crashAt,
+    );
+    const afterTtl = await flushOutbox(USER_A, async () => ({ ok: true }), {
+      storage: store,
+      now: crashAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
+    });
+    assert.deepEqual(afterTtl, { ok: true, flushed: 1, remaining: 0 });
   });
 
   console.log(`\n全部通過：${passed} 項測試`);

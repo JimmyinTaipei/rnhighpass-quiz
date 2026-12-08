@@ -101,6 +101,16 @@ export function sessionStorageKey(
     : `mock-exam:v1:${paperSlug}:${groupId}`;
 }
 
+/** 模擬考已寫入帳號的本機防重送旗標鍵（供 MockExamSession 與 answer-outbox 補送共用） */
+export function mockExamRecordedFlagKey(
+  storageScope: string | undefined,
+  paperSlug: string,
+  groupId: string,
+  startedAt: number,
+): string {
+  return `mock-exam:recorded:${storageScope ?? GUEST_STORAGE_SCOPE}:${paperSlug}:${groupId}:${startedAt}`;
+}
+
 const OPTION_KEY_SET: ReadonlySet<string> = new Set(OPTION_KEYS);
 const MARK_SET: ReadonlySet<string> = new Set<Mark>(["triangle", "circle", "square"]);
 
@@ -457,6 +467,76 @@ export interface KeyedStorageLike {
   readonly length: number;
   key(index: number): string | null;
   removeItem(key: string): void;
+}
+
+function readSessionTimestamps(raw: string | null): { startedAt: number; finishedAt: number } | null {
+  if (!raw) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!isPlainRecord(parsed)) return null;
+    if (typeof parsed.startedAt !== "number" || !Number.isFinite(parsed.startedAt)) return null;
+    if (typeof parsed.finishedAt !== "number" || !Number.isFinite(parsed.finishedAt)) return null;
+    return { startedAt: parsed.startedAt, finishedAt: parsed.finishedAt };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 刪除我的所有紀錄成功後（16c #8 本機段），撤銷該帳號曾承接過的訪客模擬考原件：
+ * 掃描本機 `mock-exam:v1:<userId>:*`，若同一卷的 `mock-exam:v1:guest:*` 具有完全相同的
+ * startedAt 與 finishedAt（代表已由該帳號承接過），就一併刪除那份訪客原件，並清除 adopt intent。
+ * 其他人的訪客考卷（未承接或時間戳不符）完整保留不動。
+ *
+ * 注意：須在 clearUserMockExamStorage(userId) 之前呼叫，才讀得到該帳號鍵下的存檔。
+ */
+export function revokeAdoptedGuestSessionsForUser(
+  userId: string | null | undefined,
+  storage?: (StorageLike & KeyedStorageLike) | null,
+): number {
+  const uid = typeof userId === "string" ? userId.trim() : "";
+  if (!uid || uid === GUEST_STORAGE_SCOPE) return 0;
+
+  let store: (StorageLike & KeyedStorageLike) | null = null;
+  if (storage !== undefined) {
+    store = storage;
+  } else if (typeof window !== "undefined") {
+    try {
+      store = window.localStorage;
+    } catch {
+      store = null;
+    }
+  }
+  if (!store) return 0;
+
+  const userPrefix = `mock-exam:v1:${uid}:`;
+  const guestKeysToRemove: string[] = [];
+  try {
+    for (let i = 0; i < store.length; i++) {
+      const key = store.key(i);
+      if (!key || !key.startsWith(userPrefix)) continue;
+      const suffix = key.slice(userPrefix.length);
+      if (!suffix) continue;
+      const guestKey = `mock-exam:v1:${GUEST_STORAGE_SCOPE}:${suffix}`;
+      const userTs = readSessionTimestamps(store.getItem(key));
+      const guestTs = readSessionTimestamps(store.getItem(guestKey));
+      if (
+        userTs &&
+        guestTs &&
+        userTs.startedAt === guestTs.startedAt &&
+        userTs.finishedAt === guestTs.finishedAt
+      ) {
+        guestKeysToRemove.push(guestKey);
+      }
+    }
+    for (const guestKey of guestKeysToRemove) {
+      store.removeItem(guestKey);
+    }
+    clearAdoptIntent(store);
+  } catch {
+    // 無痕或停用 storage 時略過
+  }
+  return guestKeysToRemove.length;
 }
 
 /**
