@@ -26,13 +26,13 @@ export default function GlobalError({
               title="網站暫時無法開啟"
               action={
                 <>
-                  <Button type="button" variant="primary" icon={RotateCcw} onClick={() => reset()}>
-                    再試一次
-                  </Button>
                   {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                   <a href="/" className={buttonClass({ variant: "gray" })}>
                     回首頁
                   </a>
+                  <Button type="button" variant="primary" icon={RotateCcw} onClick={() => reset()}>
+                    再試一次
+                  </Button>
                 </>
               }
             >

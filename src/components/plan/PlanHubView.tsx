@@ -110,11 +110,11 @@ export function PlanHubView({
   const headerAction =
     activeTab === "school" && hasAnySchool ? (
       <LinkButton href="/plan/new?kind=school" variant="primary" size="lg" icon={Plus}>
-        新增學校考試
+        新增考試
       </LinkButton>
     ) : activeTab === "national" ? (
       <LinkButton href="/plan/new?kind=school" variant="gray" size="lg" icon={Plus}>
-        新增學校考試
+        新增考試
       </LinkButton>
     ) : null;
 

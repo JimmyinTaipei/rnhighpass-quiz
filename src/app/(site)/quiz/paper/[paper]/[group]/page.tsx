@@ -75,11 +75,11 @@ export default async function PaperUnansweredQuizPage(
             title="這一卷都做完了"
             action={
               <>
-                <LinkButton href={mockExamPaperHref(paper, group)} variant="primary" size="lg">
-                  整卷模擬
-                </LinkButton>
                 <LinkButton href="/plan" variant="gray" size="lg">
                   回目標頁
+                </LinkButton>
+                <LinkButton href={mockExamPaperHref(paper, group)} variant="primary" size="lg">
+                  整卷模擬
                 </LinkButton>
               </>
             }

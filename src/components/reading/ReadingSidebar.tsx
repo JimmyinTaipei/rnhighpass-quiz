@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ChevronsDownUp, ChevronsUpDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { ChapterPicker } from "./ChapterPicker";
-import { setAllTopics } from "./ReadingControls";
 import { TopicNavContext } from "./TopicTree";
+import { FOCUS } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 import { writePosition } from "@/lib/reading-position";
 import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -69,37 +70,20 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 
   const body = (
     <TopicNavContext.Provider value={navValue}>
-      <div className="mb-2 flex items-start gap-1">
+      <div className="mb-2 flex items-start gap-1.5">
+        {/* 21b #9：放大鏡在章名下拉鈕左邊；展開／收合兩顆鈕移回內容區 */}
+        <Link
+          href={`/search?subject=${encodeURIComponent(subject.id)}`}
+          title={`搜尋${subject.name}`}
+          aria-label={`搜尋${subject.name}`}
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-btn border border-line bg-card text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
+            FOCUS,
+          )}
+        >
+          <Search size={16} aria-hidden />
+        </Link>
         <ChapterPicker subjectId={subject.id} subjectName={subject.name} chapters={subjectChapters} currentId={chapter.id} />
-        <div className="flex shrink-0 gap-1 pt-0.5">
-          {/* 2026-12-04：章節頁最上方的「搜尋本科」大框拿掉，改成這顆；到搜尋頁、範圍預設本科 */}
-          <Link
-            href={`/search?subject=${encodeURIComponent(subject.id)}`}
-            title={`搜尋${subject.name}`}
-            aria-label={`搜尋${subject.name}`}
-            className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
-          >
-            <Search size={16} />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setAllTopics(true)}
-            title="全部展開"
-            aria-label="全部展開"
-            className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
-          >
-            <ChevronsUpDown size={16} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setAllTopics(false)}
-            title="全部收合"
-            aria-label="全部收合"
-            className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-subj-deep"
-          >
-            <ChevronsDownUp size={16} />
-          </button>
-        </div>
       </div>
       {children}
     </TopicNavContext.Provider>

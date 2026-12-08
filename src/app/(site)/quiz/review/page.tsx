@@ -36,12 +36,18 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
     typeof searchParams.source === "string" ? searchParams.source : undefined,
   );
   const subjectId = typeof searchParams.subject === "string" ? searchParams.subject : "";
-  const user = await requireUser(
-    `/quiz/review?source=${source}&subject=${encodeURIComponent(subjectId)}`,
-  );
+  const rawIds = typeof searchParams.ids === "string" ? searchParams.ids : "";
+  const requestedIds = rawIds
+    ? [...new Set(rawIds.split(",").map((s) => s.trim()).filter(Boolean))].slice(0, 100)
+    : null;
+  const nextQuery = new URLSearchParams({ source, subject: subjectId });
+  if (requestedIds && requestedIds.length > 0) nextQuery.set("ids", requestedIds.join(","));
+  const user = await requireUser(`/quiz/review?${nextQuery.toString()}`);
 
   const [index, devMode] = await Promise.all([loadNotebookIndex(source), getDevMode()]);
-  const ids = subjectId ? idsForSubject(index, subjectId) : [];
+  const subjectIds = subjectId ? idsForSubject(index, subjectId) : [];
+  const allowedIds = new Set(subjectIds);
+  const ids = requestedIds ? requestedIds.filter((id) => allowedIds.has(id)) : subjectIds;
   // 重做時打亂題目順序，避免照著清單順序背答案
   const questions = shuffled(await getQuestionsByIds(ids));
 
@@ -53,6 +59,13 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
     : `/mistakes?subject=${encodeURIComponent(subjectId)}`;
   const emptyBackHref = isFavorites ? "/favorites" : "/mistakes";
   const backLabel = isFavorites ? "回收藏本" : "回錯題管理";
+  const scopePrefix = requestedIds
+    ? isFavorites
+      ? "重做選取的收藏題"
+      : "重做選取的錯題"
+    : isFavorites
+      ? "重做收藏題"
+      : "重做錯題";
 
   return (
     <main
@@ -72,7 +85,7 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
         </div>
       ) : (
         <ChapterQuizRunner
-          scopeLabel={`${isFavorites ? "重做收藏題" : "重做錯題"} / ${subjectName}・${questions.length} 題`}
+          scopeLabel={`${scopePrefix} / ${subjectName}・${questions.length} 題`}
           questions={questions}
           knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
           isLoggedIn={!!user}

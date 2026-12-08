@@ -1195,11 +1195,11 @@ function ConfirmScreen({
             </div>
           </div>
           <div className="flex flex-wrap gap-2.5 sm:pl-12">
+            <Button variant="danger" size="md" onClick={onDiscardGuest}>
+              不是我的，刪除
+            </Button>
             <Button variant="primary" size="md" onClick={onAdoptGuest}>
               存進我的帳號
-            </Button>
-            <Button variant="gray" size="md" onClick={onDiscardGuest}>
-              不是我的，刪除
             </Button>
           </div>
         </section>
@@ -1298,6 +1298,7 @@ function ConfirmScreen({
           title="重新開始？"
           message="上一份還沒交卷的作答會被清除，計時重新開始。"
           confirmLabel="重新開始"
+          danger
           onConfirm={onConfirmRestart}
           onCancel={onCancelRestart}
         />

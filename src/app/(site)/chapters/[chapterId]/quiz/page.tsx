@@ -138,11 +138,11 @@ export default async function ChapterQuizPage(
             title="這個範圍沒有題目"
             action={
               <>
-                <LinkButton href={showAllHref} variant="primary" size="lg">
-                  看全部
-                </LinkButton>
                 <LinkButton href={reviewHref} variant="gray" size="lg">
                   {reviewLabel}
+                </LinkButton>
+                <LinkButton href={showAllHref} variant="primary" size="lg">
+                  看全部
                 </LinkButton>
               </>
             }
@@ -175,11 +175,11 @@ export default async function ChapterQuizPage(
               title="這一章都做完了"
               action={
                 <>
-                  <LinkButton href={redoHref} variant="primary" size="lg">
-                    重做本章全部題目
-                  </LinkButton>
                   <LinkButton href={reviewHref} variant="gray" size="lg">
                     {reviewLabel}
+                  </LinkButton>
+                  <LinkButton href={redoHref} variant="primary" size="lg">
+                    重做本章全部題目
                   </LinkButton>
                 </>
               }
@@ -209,11 +209,11 @@ export default async function ChapterQuizPage(
               title="這一章目前沒有錯題"
               action={
                 <>
-                  <LinkButton href={redoHref} variant="primary" size="lg">
-                    重做本章全部題目
-                  </LinkButton>
                   <LinkButton href={reviewHref} variant="gray" size="lg">
                     {reviewLabel}
+                  </LinkButton>
+                  <LinkButton href={redoHref} variant="primary" size="lg">
+                    重做本章全部題目
                   </LinkButton>
                 </>
               }

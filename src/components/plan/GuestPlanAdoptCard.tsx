@@ -333,6 +333,9 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
       {errorMessage && <Notice tone="incorrect">{errorMessage}</Notice>}
 
       <div className="flex flex-wrap gap-2 pt-1">
+        <Button variant="danger" disabled={submitting} onClick={handleDeleteAll}>
+          都不是我的，刪除
+        </Button>
         <Button
           variant="primary"
           disabled={selectedTotal === 0 || submitting}
@@ -340,9 +343,6 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
           onClick={() => void handleImport()}
         >
           {submitting ? "加入中…" : "加入我的帳號"}
-        </Button>
-        <Button variant="gray" disabled={submitting} onClick={handleDeleteAll}>
-          都不是我的，刪除
         </Button>
       </div>
     </Card>

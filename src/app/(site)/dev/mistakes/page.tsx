@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Flag } from "lucide-react";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { NotebookList, type NotebookGroup } from "@/components/notebook/NotebookList";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { PageHeader } from "@/components/ui/page";
-import { Card, FOCUS, LinkButton } from "@/components/ui/primitives";
+import { Card, FOCUS } from "@/components/ui/primitives";
 import { getAllChapters, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
@@ -60,11 +59,6 @@ export default async function DevMistakesPreviewPage() {
         <PageHeader
           title="錯題管理"
           className="mb-4 [&_h1]:max-md:sr-only"
-          actions={
-            <LinkButton href="/report" variant="plain" icon={Flag} className="ml-auto">
-              我的回報進度
-            </LinkButton>
-          }
         />
 
         <Link
@@ -81,7 +75,6 @@ export default async function DevMistakesPreviewPage() {
           <span className="shrink-0 font-semibold">開始 →</span>
         </Link>
 
-        <p className="mb-4 text-meta text-ink-muted">答錯自動收錄，答對後自動移出。</p>
         <WeakArticles articles={demoWeakArticles} />
         <div className="mb-6">
           <SubjectPicker
@@ -89,6 +82,7 @@ export default async function DevMistakesPreviewPage() {
             counts={countsBySubject}
             selected={subject.id}
             hrefFor={() => "/dev/mistakes"}
+            pill
           />
         </div>
         <div data-group={subjectGroup(subject)}>

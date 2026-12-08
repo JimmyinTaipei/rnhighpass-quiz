@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Table2 } from "lucide-react";
 import type { KnowledgeCategory } from "@/lib/knowledge/types";
 import { CATEGORY_LABELS } from "@/lib/knowledge/types";
+import { SystemDropdown } from "@/components/tables/SystemDropdown";
 import { Button, Chip, EmptyState, FOCUS, SearchField, SectionTitle } from "@/components/ui/primitives";
 import { containsAll, norm, queryTerms } from "@/lib/local-search/match";
 import { clampSearchQuery, SEARCH_QUERY_TOO_LONG_COPY } from "@/lib/search";
@@ -100,14 +101,27 @@ export function KnowledgeTablesBrowser({
     </Chip>
   );
 
+  const systemTotal = countWhere(() => true, inCat);
+  const systemOptions = systems.map((s) => ({
+    key: s.key,
+    name: s.name,
+    count: countWhere((a) => a.systems.includes(s.key), inCat),
+  }));
+
   return (
     <div>
-      <div className="mb-4">
+      <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-start">
         <SearchField
-          label="搜尋知識庫表格"
-          placeholder="搜尋知識庫表格…"
+          label="篩選知識庫表格"
+          placeholder="篩選知識庫表格…"
           value={q}
           data-max-chars={100}
+          className="min-w-0 flex-1"
+          onClear={() => {
+            setQ("");
+            setTruncated(false);
+            setShown(PAGE);
+          }}
           onChange={(e) => {
             const clamped = clampSearchQuery(e.target.value);
             setQ(clamped.value);
@@ -115,29 +129,31 @@ export function KnowledgeTablesBrowser({
             setShown(PAGE);
           }}
         />
-        {truncated && (
-          <p role="status" className="mt-1.5 px-3 text-meta text-warning-ink">
-            {SEARCH_QUERY_TOO_LONG_COPY}
-          </p>
-        )}
+        <SystemDropdown
+          value={sys}
+          onChange={(next) => {
+            setSys(next);
+            setShown(PAGE);
+          }}
+          totalCount={systemTotal}
+          options={systemOptions}
+          unit="張"
+          className="shrink-0"
+        />
       </div>
-
-      <div className="mb-6 flex flex-col gap-2.5">
-        <div role="group" aria-label="系統" className="flex flex-wrap items-center gap-1.5">
-          <span className="w-12 shrink-0 text-meta text-ink-muted">系統</span>
-          {chip("全部", sys === ALL, countWhere(() => true, inCat), () => { setSys(ALL); setShown(PAGE); })}
-          {systems.map((s) => chip(s.name, sys === s.key, countWhere((a) => a.systems.includes(s.key), inCat), () => { setSys(s.key); setShown(PAGE); }))}
-        </div>
-        <div role="group" aria-label="類型" className="flex flex-wrap items-center gap-1.5">
-          <span className="w-12 shrink-0 text-meta text-ink-muted">類型</span>
-          {chip("全部", cat === ALL, countWhere(inSys, () => true), () => { setCat(ALL); setShown(PAGE); })}
-          {categoryKeys.map((c) => chip(CATEGORY_LABELS[c], cat === c, countWhere(inSys, (a) => a.category === c), () => { setCat(c); setShown(PAGE); }))}
-        </div>
-      </div>
-
-      <p role="status" className="mb-4 text-meta text-ink-muted tabular-nums">
-        共 {total.toLocaleString("zh-TW")} 張表格・{groups.length.toLocaleString("zh-TW")} 篇知識頁
+      {truncated && (
+        <p role="status" className="mb-2 px-1 text-meta text-warning-ink">
+          {SEARCH_QUERY_TOO_LONG_COPY}
+        </p>
+      )}
+      <p role="status" className="mb-3 text-meta text-ink-muted tabular-nums">
+        共 {total.toLocaleString("zh-TW")} 筆（{groups.length.toLocaleString("zh-TW")} 篇知識頁）
       </p>
+
+      <div role="group" aria-label="類型" className="mb-6 flex flex-wrap items-center gap-1.5">
+        {chip("全部", cat === ALL, countWhere(inSys, () => true), () => { setCat(ALL); setShown(PAGE); })}
+        {categoryKeys.map((c) => chip(CATEGORY_LABELS[c], cat === c, countWhere(inSys, (a) => a.category === c), () => { setCat(c); setShown(PAGE); }))}
+      </div>
 
       {groups.length === 0 ? (
         <EmptyState icon={Table2} title={terms.length > 0 ? `沒有符合「${q.trim()}」的表格` : "這個組合沒有表格"}>

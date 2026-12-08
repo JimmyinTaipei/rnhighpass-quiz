@@ -7,6 +7,7 @@ import { Inbox, LineChart, PanelLeftClose, PanelLeftOpen, UserRound } from "luci
 import { lockScroll } from "@/components/ui/overlays";
 import { IconButton } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
+import { markSearchDirectEntry } from "@/lib/nav-history";
 import {
   activeItemHref,
   NAV_SECTIONS,
@@ -344,6 +345,9 @@ function SidebarLink({
   return (
     <Link
       href={item.href}
+      onClick={() => {
+        if (item.href === "/search") markSearchDirectEntry();
+      }}
       title={item.label}
       aria-current={active ? "page" : undefined}
       className={`flex items-center gap-3 rounded-btn px-3 py-2 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${

@@ -747,6 +747,9 @@ nav[aria-label="麵包屑"] a {
   font-weight: 600;
   box-shadow: 0 0 0 1px var(--color-card-border);
 }
+[data-ui="apple"] .segmented[data-tone="subject"] > [aria-pressed="true"] {
+  color: var(--subj-deep);
+}
 [data-ui="apple"] .segmented > :disabled { color: var(--color-muted); cursor: default; }
 /* 有滑動白底時，選中那格本身透明，白底由 .seg-thumb 畫 */
 [data-ui="apple"] .segmented[data-thumb] > [aria-checked="true"] {

@@ -626,22 +626,14 @@ function SchoolPlanFormInner({
           )}
 
           {/* 7. 送出與刪除動作 */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button type="submit" variant="primary" size="lg" loading={pending}>
-                {isEdit ? "儲存修改" : "建立目標"}
-              </Button>
-              <LinkButton href="/plan?tab=school" variant="plain" size="lg">
-                {isEdit ? "返回目標頁" : "取消"}
-              </LinkButton>
-            </div>
-
+          <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
             {isEdit && (
               <Button
                 variant="danger"
                 size="lg"
                 icon={Trash2}
                 disabled={pending}
+                className="mr-auto"
                 onClick={() => {
                   setDeleteError(null);
                   setDeleteOpen(true);
@@ -650,6 +642,15 @@ function SchoolPlanFormInner({
                 刪除目標
               </Button>
             )}
+
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              <LinkButton href="/plan?tab=school" variant="plain" size="lg">
+                {isEdit ? "返回目標頁" : "取消"}
+              </LinkButton>
+              <Button type="submit" variant="primary" size="lg" loading={pending}>
+                {isEdit ? "儲存修改" : "建立目標"}
+              </Button>
+            </div>
           </div>
         </Card>
       </form>

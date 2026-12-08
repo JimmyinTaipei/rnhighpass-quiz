@@ -97,14 +97,14 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
                 : "這個年份區間內，所選章節沒有題目。試著放寬年份或多選幾章。"}
           </p>
           <div className="flex flex-wrap gap-2">
+            <Link href={`/quiz/${params.subjectId}`} className={buttonClass({ variant: "gray", size: "lg" })}>
+              回到刷題設定
+            </Link>
             {pool !== "all" && (
               <Link href={allPoolHref} className={buttonClass({ variant: "subject", size: "lg" })}>
                 改出全部題目
               </Link>
             )}
-            <Link href={`/quiz/${params.subjectId}`} className={buttonClass({ variant: "gray", size: "lg" })}>
-              回到刷題設定
-            </Link>
           </div>
         </div>
       ) : (

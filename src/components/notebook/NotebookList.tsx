@@ -91,7 +91,9 @@ export function NotebookList({
 
   const activeSelectedIds = [...selected].filter((id) => visibleIdSet.has(id));
   const selectedIds = activeSelectedIds.slice(0, MAX_SELECTED);
-  const exportSelectedHref = `/print/questions?source=ids&ids=${encodeURIComponent(selectedIds.join(","))}`;
+  const encodedIds = encodeURIComponent(selectedIds.join(","));
+  const exportSelectedHref = `/print/questions?source=ids&ids=${encodedIds}`;
+  const reviewSelectedHref = `${reviewHref}${reviewHref.includes("?") ? "&" : "?"}ids=${encodedIds}`;
 
   if (source === "favorites" && total === 0) {
     return (
@@ -143,7 +145,7 @@ export function NotebookList({
       {selecting && (
         <div className="sticky top-[calc(3rem+var(--chrome-top))] z-10 mb-3 flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-ui md:top-(--desk-bar)">
           <span className="text-subj-ink tabular-nums">
-            已選 {activeSelectedIds.length} 題{activeSelectedIds.length > MAX_SELECTED && `（最多匯出 ${MAX_SELECTED} 題）`}
+            已選 {activeSelectedIds.length} 題{activeSelectedIds.length > MAX_SELECTED && `（一次最多 ${MAX_SELECTED} 題）`}
           </span>
           <Button
             variant="plain"
@@ -154,15 +156,23 @@ export function NotebookList({
             全選
           </Button>
           {activeSelectedIds.length > 0 && (
-            <LinkButton
-              href={exportSelectedHref}
-              target="_blank"
-              variant="subject"
-              icon={FileDown}
-              className="ml-auto"
-            >
-              匯出選取的題目
-            </LinkButton>
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <LinkButton
+                href={exportSelectedHref}
+                target="_blank"
+                variant="gray"
+                icon={FileDown}
+              >
+                匯出選取的題目
+              </LinkButton>
+              <LinkButton
+                href={reviewSelectedHref}
+                variant="subject"
+                icon={RotateCcw}
+              >
+                重做這幾題
+              </LinkButton>
+            </div>
           )}
         </div>
       )}

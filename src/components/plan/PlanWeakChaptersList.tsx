@@ -102,11 +102,11 @@ export function PlanWeakChaptersList({
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <LinkButton href={wrongQuizHref} variant="soft" icon={RotateCcw}>
-                做錯題
-              </LinkButton>
               <LinkButton href={mapHref} variant="gray" icon={BookOpen}>
                 讀重點
+              </LinkButton>
+              <LinkButton href={wrongQuizHref} variant="soft" icon={RotateCcw}>
+                做錯題
               </LinkButton>
             </div>
           </li>

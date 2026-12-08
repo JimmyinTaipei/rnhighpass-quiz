@@ -22,12 +22,12 @@ export default function SiteError({
         title="這個頁面暫時無法開啟"
         action={
           <>
-            <Button type="button" variant="primary" icon={RotateCcw} onClick={() => reset()}>
-              再試一次
-            </Button>
             <LinkButton href="/" variant="gray">
               回首頁
             </LinkButton>
+            <Button type="button" variant="primary" icon={RotateCcw} onClick={() => reset()}>
+              再試一次
+            </Button>
           </>
         }
       >

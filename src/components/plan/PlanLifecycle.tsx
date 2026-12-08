@@ -76,20 +76,20 @@ export function ExamEndedBanner({
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
-            variant="primary"
-            loading={pendingAction === "archive"}
-            disabled={busy}
-            onClick={onArchive}
-          >
-            考完了
-          </Button>
-          <Button
             variant="gray"
             loading={pendingAction === "reschedule"}
             disabled={busy}
             onClick={onReschedule}
           >
             {nextExam ? `改成下一次考試（${nextExam.sitting}）` : "改成下一次考試"}
+          </Button>
+          <Button
+            variant="primary"
+            loading={pendingAction === "archive"}
+            disabled={busy}
+            onClick={onArchive}
+          >
+            考完了
           </Button>
           <IconButton label="先維持原狀" disabled={busy} onClick={onDismiss}>
             <X size={18} aria-hidden />

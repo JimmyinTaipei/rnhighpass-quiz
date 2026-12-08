@@ -5,6 +5,8 @@ import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { FilterSheet } from "@/components/learn/FilterSheet";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { SearchBox } from "@/components/search/SearchBox";
+import { BackButton } from "@/components/shell/TitleBack";
 import { Segmented } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, Chip, EmptyState, LinkButton, SectionTitle } from "@/components/ui/primitives";
@@ -67,12 +69,15 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
       a.system === id ? undefined : `主分類:${getDomain(a.system)?.name ?? a.system}`;
     return (
       <div>
+        <BackButton show="hidden md:block lg:hidden" className="mb-2" />
         <PageHeader
+          hideBack
           subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}
           title={domain.name}
           meta={`${primary.length} 篇`}
           description={domain.description ?? undefined}
         />
+        <SearchBox scope="knowledge" className="mb-5 w-full" />
         {all.length === 0 ? (
           <ComingSoon description={domain.description} />
         ) : (
@@ -112,7 +117,9 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
 
   return (
     <div>
+      <BackButton show="hidden md:block lg:hidden" className="mb-2" />
       <PageHeader
+        hideBack
         subtitle={`知識庫・${DOMAIN_KIND_LABELS[domain.kind]}`}
         title={domain.name}
         meta={items.length > 0 ? `${primary.length} 篇` : undefined}
@@ -130,6 +137,8 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           ) : undefined
         }
       />
+
+      <SearchBox scope="knowledge" className="mb-5 w-full" />
 
       {items.length === 0 && <ComingSoon description={domain.description} />}
 

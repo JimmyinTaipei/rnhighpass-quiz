@@ -735,7 +735,7 @@ function FormsSection() {
           <TextField label="暱稱" placeholder="例如：小護士" hint="會顯示在回報紀錄" />
           <TextField label="題號" defaultValue="BM-1234" error="找不到這一題，請確認題號" />
           <TextField label="停用欄位" defaultValue="無法修改" disabled />
-          <SearchField placeholder="搜尋題目、知識頁、表格" />
+          <SearchField placeholder="篩選題目、知識頁、表格" />
           <Textarea label="說明" placeholder="輸入補充說明或修正依據" rows={3} />
           <Textarea label="備註" placeholder="選填" hint="最多 500 字，會附在回報紀錄裡" rows={3} />
           <Textarea label="修正理由" defaultValue="答案錯了" error="請再補充具體依據（至少 5 字）" rows={3} />

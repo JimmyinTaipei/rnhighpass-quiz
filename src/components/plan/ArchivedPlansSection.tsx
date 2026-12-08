@@ -338,7 +338,7 @@ function ArchivedNationalPlanCard({
               重新啟用
             </Button>
           )}
-          <Button variant="plain" icon={Trash2} disabled={busy} onClick={onRequestDelete}>
+          <Button variant="danger" icon={Trash2} disabled={busy} onClick={onRequestDelete}>
             刪除
           </Button>
         </div>

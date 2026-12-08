@@ -60,13 +60,13 @@ export function GuestPlanPageView({
             title="尚未設定考試目標"
             action={
               <>
-                <LinkButton href="/plan/new?kind=national" variant="primary" size="lg">
-                  設定國考目標
-                </LinkButton>
+                <GoogleLoginButton next="/plan" tone="secondary" />
                 <LinkButton href="/plan/new?kind=school" variant="gray" size="lg">
                   新增學校考試
                 </LinkButton>
-                <GoogleLoginButton next="/plan" tone="secondary" />
+                <LinkButton href="/plan/new?kind=national" variant="primary" size="lg">
+                  設定國考目標
+                </LinkButton>
               </>
             }
           >

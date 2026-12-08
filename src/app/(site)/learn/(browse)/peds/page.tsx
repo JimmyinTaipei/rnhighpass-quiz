@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { isAdmin } from "@/lib/auth";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { SearchBox } from "@/components/search/SearchBox";
+import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
 import { byExamCount } from "@/lib/knowledge";
 import { groupByOrgan } from "@/lib/knowledge/grouping";
@@ -26,7 +28,9 @@ export default async function LearnPedsPage() {
   const articles = pedsArticles();
   return (
     <div>
+      <BackButton show="hidden md:block lg:hidden" className="mb-2" />
       <PageHeader
+        hideBack
         subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}
         title={PEDS_NAV.label}
         meta={
@@ -35,6 +39,7 @@ export default async function LearnPedsPage() {
             : undefined
         }
       />
+      <SearchBox scope="knowledge" className="mb-5 w-full" />
       {articles.length === 0 ? (
         <ComingSoon description={PEDS_NAV.description} />
       ) : (
