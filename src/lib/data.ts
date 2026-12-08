@@ -166,7 +166,7 @@ export async function getDiseaseTagSample(limit = 30): Promise<DiseaseTagSummary
 
 export async function getQuestionsByDiseaseTag(
   tag: string,
-  max = 60,
+  max = 200,
 ): Promise<Question[]> {
   return (await getContentSource()).getQuestionsByDiseaseTag(tag, max);
 }

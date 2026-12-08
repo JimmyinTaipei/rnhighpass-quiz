@@ -61,7 +61,7 @@ export function BackButton({
   if (!parent) return null;
 
   const button = (
-    <Link href={parent.href} onClick={onClick} aria-label="回到上一頁" title="回到上一頁" className={cn(BTN, FOCUS)}>
+    <Link href={parent.href} onClick={onClick} title="回到上一頁" className={cn(BTN, FOCUS)}>
       <ArrowLeft size={18} aria-hidden />
       返回
     </Link>
@@ -82,7 +82,7 @@ export function BackButton({
   );
 }
 
-/** 標題左邊的返回（PageHeader 與沒有目錄的頁面），標題捲出畫面後浮出 */
+/** 標題上方的返回（PageHeader 與沒有目錄的頁面），標題捲出畫面後浮出 */
 export function TitleBack({ className }: { className?: string }) {
   return <BackButton float className={className} />;
 }

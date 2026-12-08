@@ -9,15 +9,15 @@ import { cn } from "@/lib/utils";
  * 每頁頂端：← 返回、標題、位置小字、說明、右側動作。標題是這一頁唯一的 h1。
  * size="hero" 只給首頁與章節頁大標，其他頁用預設 display。
  *
- * 2026-12-05 使用者：返回改成後醫的樣子（標題左邊 ←，取代頂端白色返回列），路徑列拿掉，
+ * 2026-12-05 使用者：返回改成後醫的樣子（取代頂端白色返回列）；2026-12-08（20a）：「← 返回」單獨一行放在標題上方，標題不再被往右推，路徑列拿掉，
  * 改成標題下一行的小字（subtitle，例如「知識庫・跨系統」）。「← 返回」只在 md 以上、非分區首頁出現（TitleBack）；
  * hideBack：返回鍵改放在內容卡外面的頁面（比較表）。
  */
 export function PageHeader({ title, subtitle, description, actions, meta, size = "display", hideBack = false, className }: { hideBack?: boolean; title: ReactNode; subtitle?: ReactNode; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; size?: "display" | "hero"; className?: string }) {
   return (
-    <header className={cn("mb-6 flex items-start gap-2", className)}>
-      {!hideBack && <TitleBack className={size === "hero" ? "mt-1" : "-mt-0.5"} />}
-      <div className="min-w-0 flex-1">
+    <header className={cn("mb-6 flex flex-col items-start", className)}>
+      {!hideBack && <TitleBack className="mb-1" />}
+      <div className="w-full min-w-0">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere]", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>
           {/* max-w-full：窄螢幕兩顆鈕放不下時換行，不要擠出畫面 */}

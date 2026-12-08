@@ -723,13 +723,13 @@ async function verifyData({ quick, contentDir, log }) {
   });
 
   const allDzTags = Object.keys(tagsFile.by_tag).sort();
-  const bigDzTags = allDzTags.filter((t) => tagsFile.by_tag[t].length > 60);
+  const bigDzTags = allDzTags.filter((t) => tagsFile.by_tag[t].length > 200);
   const testDzTags = quick
     ? [...new Set([...bigDzTags.slice(0, 5), ...allDzTags.slice(0, 5)])]
     : allDzTags;
   await testFn("getQuestionsByDiseaseTag", testDzTags, async (tag) => {
     const got = await staticSource.getQuestionsByDiseaseTag(tag);
-    const expectedLen = Math.min(60, tagsFile.by_tag[tag].length);
+    const expectedLen = Math.min(200, tagsFile.by_tag[tag].length);
     return { ok: got.length === expectedLen, diff: `len=${got.length} vs ${expectedLen}`, label: tag };
   });
 
