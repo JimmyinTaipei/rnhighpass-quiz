@@ -142,6 +142,9 @@
 ### 為什麼能少傳
 
 - 12-08 以前每次建置 build ID 都是隨機的，2,264 個預產生頁快取（`cdn-cgi/_next_cache/<buildId>/…`，每頁的 HTML＋RSC）的內容都含 build ID；Server Action ID 也每次隨機，牽動約 30 個 js 檔名，所以就算只改一題，約 2,300 個檔案都要重傳
-- 現在 build ID 由輸入檔案內容、環境變數與套件版本算出雜湊（`scripts/build-id.mjs`），加上固定的 Server Action 金鑰，沒變的頁面每次建置都一模一樣；Cloudflare 依檔案內容雜湊判斷要不要上傳，所以只傳真的有變的檔案
+- 現在 build ID 由「會進到 js 的輸入」算出雜湊（`src/`、套件、設定檔、環境變數、Server Action 金鑰，見 `scripts/build-id.mjs`）；題目（`public/content-data`）、知識頁全文（`public/knowledge-data`）、圖片與 `content/` 不算進去
+- 所以只改題目或知識頁時 build ID 不變，只有用到那些資料的頁面會變；改程式時 build ID 會變，全部頁面照舊重傳（這是正常的）
+- Cloudflare 依檔案內容雜湊判斷要不要上傳，所以只傳真的有變的檔案
+- 注意：如果之後在 `src/` 直接 `import` `public/` 底下的檔案，`build-id.mjs` 會自動把 `public/` 也算進 build ID（改題目就又會全部重傳，但不會出錯）
 - 量測數字與安全性說明見 `docs/specs/reports/report-17.md`
 
