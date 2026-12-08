@@ -1263,15 +1263,13 @@ function ConfirmScreen({
         )}
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          {saved && (
-            <button
-              type="button"
-              onClick={onResume}
-              className="min-w-28 rounded-btn bg-deep px-6 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
-            >
-              繼續作答
-            </button>
-          )}
+          {/* 20b：取消在左、確定（主要動作）在右 */}
+          <Link
+            href="/mock-exam/select"
+            className="min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-center text-sm font-medium text-ink hover:bg-page"
+          >
+            取消
+          </Link>
           <button
             type="button"
             onClick={onStart}
@@ -1283,12 +1281,15 @@ function ConfirmScreen({
           >
             {saved ? "重新開始" : "確定"}
           </button>
-          <Link
-            href="/mock-exam/select"
-            className="min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-center text-sm font-medium text-ink hover:bg-page"
-          >
-            取消
-          </Link>
+          {saved && (
+            <button
+              type="button"
+              onClick={onResume}
+              className="min-w-28 rounded-btn bg-deep px-6 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
+            >
+              繼續作答
+            </button>
+          )}
         </div>
       </div>
 

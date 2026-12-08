@@ -13,13 +13,15 @@ interface SubjectPickerProps {
   /** 產生切換到某科的連結(server component，可以直接傳函式) */
   hrefFor: (subjectId: string) => string;
   unit?: string;
+  /** 膠囊（全圓角）；預設是小方塊。比較表用，和全站搜尋的科目篩選同形 */
+  pill?: boolean;
 }
 
 /**
  * 科目選擇器：依五大類分組的一排小方塊，每塊顯示數字。
  * 錯題管理、收藏本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
  */
-export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題" }: SubjectPickerProps) {
+export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題", pill = false }: SubjectPickerProps) {
   const groups = groupSubjects(subjects);
   const uncategorized = counts.get(UNCATEGORIZED) ?? 0;
 
@@ -34,7 +36,8 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
         data-group={group}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex items-center gap-1.5 rounded-btn border px-2.5 py-1.5 text-ui transition-colors duration-(--dur-fast)",
+          "flex items-center gap-1.5 border text-ui transition-colors duration-(--dur-fast)",
+          pill ? "min-h-9 rounded-full px-3.5 py-1" : "rounded-btn px-2.5 py-1.5",
           FOCUS,
           active
             ? "border-subj-accent bg-subj-light font-bold text-subj-ink"

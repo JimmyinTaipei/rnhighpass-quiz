@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Play } from "lucide-react";
 import type { Chapter, Subject } from "@/lib/types";
-import { setPreference, usePreferences } from "@/lib/preferences";
+import { DEFAULT_PREFERENCES, setPreference, usePreferences } from "@/lib/preferences";
 import { listAnswerStatus } from "@/lib/actions";
 import { isFiltering, sittingLabel, type SittingFilter } from "@/lib/sitting-filter";
 import { scopeCountText } from "@/lib/question-sets";
@@ -43,6 +43,7 @@ interface Saved {
 
 const SAVE_KEY = "practice:last:v1";
 const DEFAULTS = { count: "50" as Count, order: "random" as Order, pool: "all" as Pool };
+const DEFAULTS_CUSTOM_COUNT = 30;
 
 let mountedPracticeSetups = 0;
 
@@ -146,7 +147,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   // null = 跟隨預設優先順序（網址 from/to > 全域範圍 > 全部）；使用者在頁面上改動時才覆蓋
   const [localRange, setLocalRange] = useState<{ from: string; to: string } | null>(null);
   const [count, setCount] = useState<Count>(saved.count ?? DEFAULTS.count);
-  const [customCount, setCustomCount] = useState<number>(saved.customCount ?? 30);
+  const [customCount, setCustomCount] = useState<number>(saved.customCount ?? DEFAULTS_CUSTOM_COUNT);
   const [order, setOrder] = useState<Order>(saved.order ?? DEFAULTS.order);
   const [pool, setPoolState] = useState<Pool>(saved.pool ?? DEFAULTS.pool);
   const [status, setStatus] = useState<{ loggedIn: boolean; answered: Set<string>; wrong: Set<string> } | null>(null);
@@ -284,12 +285,17 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     setLocalRange({ from: globalScope.from ?? firstSitting, to: globalScope.to ?? lastSitting });
   };
 
+  // 全部還原：章節（所有科目）、考試範圍（回到網址／全域範圍）、題數（含自訂題數）、題目順序、
+  // 做題狀態，以及存在偏好設定的「選項打亂」「答案顯示」（20b：之前只還原前五項，選項打亂不會回「打亂」）
   const reset = () => {
-    setPicked((prev) => ({ ...prev, [subject]: [] }));
+    setPicked({});
     setLocalRange(null);
     setCount(DEFAULTS.count);
+    setCustomCount(DEFAULTS_CUSTOM_COUNT);
     setOrder(DEFAULTS.order);
     setPool(DEFAULTS.pool);
+    setPreference("shuffleOptions", DEFAULT_PREFERENCES.shuffleOptions);
+    setPreference("feedback", DEFAULT_PREFERENCES.feedback);
   };
 
   const start = () => {

@@ -592,7 +592,7 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
       .slice(0, limit);
   },
 
-  async getQuestionsByDiseaseTag(tag: string, max = 60): Promise<Question[]> {
+  async getQuestionsByDiseaseTag(tag: string, max = 200): Promise<Question[]> {
     const { raw } = await loadTags();
     const ids = (raw.by_tag[tag] ?? []).slice(0, max);
     if (ids.length === 0) return [];

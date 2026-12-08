@@ -36,6 +36,7 @@ import {
   isExamDatePast,
   isSchoolScopeFollowGlobal,
   isValidIsoDate,
+  SCHOOL_PLAN_QUICK_NAMES,
   partitionSchoolPlans,
   type SchoolPlan,
   type SchoolPlanScope,
@@ -137,6 +138,8 @@ function SchoolPlanFormInner({
   const lastAutoTitleRef = useRef<string>(
     existingPlan ? "" : initialSubject ? defaultSchoolPlanTitle(initialSubject.name) : "",
   );
+  // 快速選項選的考別（期中考／期末考／小考）；換科目自動更新名稱時沿用，不會被換回期中考
+  const autoSuffixRef = useRef<string>("期中考");
   const [pickedBySubject, setPickedBySubject] = useState<Record<string, number[]>>(() =>
     existingPlan ? { [existingPlan.scope.subjectId]: existingPlan.scope.chapterIds } : {},
   );
@@ -205,13 +208,26 @@ function SchoolPlanFormInner({
   const isDatePast = Boolean(examDate && isValidIsoDate(examDate) && isExamDatePast(examDate, todayIso));
   const atActiveLimit = !isEdit && activeSchoolCount >= MAX_ACTIVE_SCHOOL_PLANS;
 
+  const autoTitleFor = (subjectName: string, suffix: string) =>
+    suffix === "期中考" ? defaultSchoolPlanTitle(subjectName) : `${subjectName.trim()} ${suffix}`.trim();
+
+  // 快速選項：填入「科目名 考別」（還沒選科目就只填考別），之後仍可自己改
+  const handleQuickName = (suffix: string) => {
+    const subjectName = subjects.find((s) => s.id === subjectId)?.name ?? "";
+    const next = autoTitleFor(subjectName, suffix);
+    autoSuffixRef.current = suffix;
+    lastAutoTitleRef.current = next;
+    setTitle(next.slice(0, MAX_SCHOOL_PLAN_TITLE_LEN));
+    setTitleError(undefined);
+  };
+
   const handleSelectSubject = (s: Subject) => {
     setSubjectId(s.id);
     setSubjectError(undefined);
     setChapterError(undefined);
     const trimmed = title.trim();
     if (!trimmed || trimmed === lastAutoTitleRef.current) {
-      const nextDefault = defaultSchoolPlanTitle(s.name);
+      const nextDefault = autoTitleFor(s.name, autoSuffixRef.current);
       setTitle(nextDefault);
       lastAutoTitleRef.current = nextDefault;
       setTitleError(undefined);
@@ -434,8 +450,19 @@ function SchoolPlanFormInner({
                 setTitleError(undefined);
               }}
               error={titleError}
-              hint="預設為「科目名＋期中考」，可依考別改為期末考或小考"
+              hint="預設為「科目名＋期中考」，可點下方快速選項或自己輸入；章節標記只顯示考試名稱（最多 6 字）"
             />
+            <div role="group" aria-label="快速選項" className="flex flex-wrap gap-2">
+              {SCHOOL_PLAN_QUICK_NAMES.map((name) => (
+                <Chip
+                  key={name}
+                  selected={title.trim().endsWith(name)}
+                  onToggle={() => handleQuickName(name)}
+                >
+                  {name}
+                </Chip>
+              ))}
+            </div>
           </section>
 
           <hr className="border-line" />

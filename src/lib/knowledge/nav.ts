@@ -28,6 +28,36 @@ export function pedsArticles(): ArticleSummary[] {
   return getArticleSummaries().filter(isPeds);
 }
 
+/** 小兒在系統篩選裡的代號（其他系統用 taxonomy 的分類 id） */
+export const PEDS_FILTER_KEY = "peds";
+
+export interface LearnSystemFilter {
+  key: string;
+  name: string;
+}
+
+/**
+ * 知識庫首頁左欄「系統」「跨系統」兩組的清單（順序與名稱同 learnNavGroups），給比較表等頁當系統篩選用。
+ * 不含「速查」（那是類型）與護理專業。
+ */
+export function learnSystemFilters(): LearnSystemFilter[] {
+  return learnNavGroups()
+    .slice(0, 2)
+    .flatMap((g) =>
+      g.entries.map((e) => ({
+        key: e.href === PEDS_NAV.href ? PEDS_FILTER_KEY : e.href.replace("/learn/system/", ""),
+        name: e.name,
+      })),
+    );
+}
+
+/** 一篇知識頁所屬的系統篩選代號（主系統＋也見於；小兒頁另算小兒） */
+export function systemKeysOf(a: ArticleSummary, valid: ReadonlySet<string>): string[] {
+  const keys = new Set([a.system, ...a.alsoIn].filter((k) => valid.has(k)));
+  if (isPeds(a)) keys.add(PEDS_FILTER_KEY);
+  return [...keys];
+}
+
 /** 四組,順序固定:系統 / 跨系統 / 速查 / 護理專業 */
 export function learnNavGroups(): LearnNavGroup[] {
   const all = getArticleSummaries();

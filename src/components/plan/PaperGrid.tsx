@@ -74,8 +74,9 @@ export interface PaperGridProps {
 
 const CELL_STYLE: Record<PaperCellState, string> = {
   empty: "border-line bg-inset text-ink-muted hover:bg-hover hover:text-ink-strong",
-  partial: "border-blue-accent bg-blue-light text-blue-ink hover:bg-blue-mid",
-  done: "border-correct bg-correct-bg text-correct-ink hover:opacity-90",
+  // 20b：依考科色（格子或其外層掛 data-group）：部分完成＝該科淺色、已完成＝該科深色
+  partial: "border-subj-accent bg-subj-light text-subj-ink hover:bg-subj-mid",
+  done: "border-subj-deep bg-subj-deep text-on-deep hover:opacity-90",
 };
 
 const STATE_LABEL: Record<PaperCellState, string> = {
@@ -158,14 +159,14 @@ export function PaperGrid({
               <span className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden
-                  className="inline-block size-3.5 rounded-chip border border-blue-accent bg-blue-light"
+                  className="inline-block size-3.5 rounded-chip border border-ink-muted bg-linear-to-r from-ink-muted from-50% to-transparent to-50%"
                 />
                 部分完成
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden
-                  className="inline-flex size-3.5 items-center justify-center rounded-chip border border-correct bg-correct-bg text-correct-ink"
+                  className="inline-flex size-3.5 items-center justify-center rounded-chip border border-ink-muted bg-ink-muted text-on-deep"
                 >
                   <Check size={10} />
                 </span>
@@ -206,11 +207,8 @@ export function PaperGrid({
             </>
           )}
         </div>
-        <span>
-          {isBrowse
-            ? "點任一考卷直接瀏覽整卷題目與詳解"
-            : "點任一考卷可選「整卷模擬」或「只做還沒做的題」"}
-        </span>
+        {/* /exams（browse）不放操作說明；/plan 才需要提示點格子的選單 */}
+        {!isBrowse && <span>點任一考卷可選「整卷模擬」或「只做還沒做的題」</span>}
       </div>
 
       {/* 方格表格：電腦版不截斷浮層選單；窄螢幕可橫向捲動 */}
@@ -470,6 +468,7 @@ function PaperCellLink({
     <Link
       href={href}
       data-paper-cell={paperKey}
+      data-group={group}
       data-paper-state={displayProgress ? state : "browse"}
       aria-label={labelText}
       className={cn(
@@ -611,6 +610,7 @@ function PaperCellButton({
         ref={triggerRef}
         type="button"
         data-paper-cell={paperKey}
+        data-group={group}
         data-paper-state={state}
         aria-label={labelText}
         aria-haspopup="menu"

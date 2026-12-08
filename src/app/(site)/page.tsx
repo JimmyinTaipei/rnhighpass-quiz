@@ -12,7 +12,6 @@ import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
 import { HomeHeroActions } from "@/components/home/HomeHeroActions";
 import { HomeHeroActionsFallback, HomeHeroActionsView } from "@/components/home/HomeHeroActionsView";
-import { ContinueReading } from "@/components/subjects/ContinueReading";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getAllChapters, getCurrentUser } from "@/lib/data";
 import {
@@ -231,14 +230,6 @@ export default async function Home(props: PageProps<"/">) {
           <Suspense fallback={null}>
             <HomePlanCard />
           </Suspense>
-        )}
-
-        {/* 閱讀位置存在這台裝置上，未登入也有；沒有紀錄時整列不出現 */}
-        {!wasRedirected && (
-          // 沒有閱讀紀錄時 ContinueReading 不渲染，empty:hidden 讓空的外框不再多佔一段間距
-          <div className="w-full max-w-md text-left empty:hidden">
-            <ContinueReading />
-          </div>
         )}
 
         {user && !wasRedirected && (

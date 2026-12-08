@@ -777,6 +777,26 @@ export function defaultSchoolPlanTitle(subjectName: string): string {
   return clean ? `${clean} 期中考` : "期中考";
 }
 
+/** 學校考試名稱的快速選項（表單與章節標記共用） */
+export const SCHOOL_PLAN_QUICK_NAMES = ["期中考", "期末考", "小考"] as const;
+
+/** 章節標記上最多顯示的字數，完整名稱放 tooltip */
+export const SCHOOL_PLAN_MARKER_MAX_CHARS = 6;
+
+/**
+ * 章節標記用的短名稱（20b）：預設名稱是「科目名 期中考」，標記上去掉科目名（第一個空白前的字），
+ * 最多顯示 6 個字，超過加「…」。只有一個詞（沒有空白）時整個保留。
+ */
+export function schoolPlanMarkerLabel(title: string): string {
+  const clean = title.trim().replace(/\s+/g, " ");
+  const spaceAt = clean.indexOf(" ");
+  const short = spaceAt > 0 ? clean.slice(spaceAt + 1) : clean;
+  const chars = Array.from(short);
+  return chars.length > SCHOOL_PLAN_MARKER_MAX_CHARS
+    ? `${chars.slice(0, SCHOOL_PLAN_MARKER_MAX_CHARS).join("")}…`
+    : short;
+}
+
 /** 正規化學校考試範圍（科目、去重排序章節 ID、梯次起訖） */
 export function normalizeSchoolScope(raw: unknown): SchoolPlanScope {
   const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};

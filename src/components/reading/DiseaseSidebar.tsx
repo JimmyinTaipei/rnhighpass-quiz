@@ -182,7 +182,7 @@ function DiseaseListBody({ tags, current, backHref }: { tags: DiseaseTagSummary[
             className="mb-2 flex items-center gap-2 rounded-chip px-2 py-1.5 text-ui text-ink transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
           >
             <BookOpen size={14} className="shrink-0 text-muted" />
-            <span className="min-w-0 flex-1 truncate">回科目瀏覽</span>
+            <span className="min-w-0 flex-1 truncate">科目瀏覽</span>
           </a>
 
           <p className="px-2 py-1 text-meta text-ink-muted">常見疾病</p>

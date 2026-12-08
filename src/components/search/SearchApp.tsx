@@ -19,16 +19,19 @@ import {
   clampSearchQuery,
   isAllKnowledgeFields,
   isAllQuestionFields,
+  isAllTableFields,
   KNOWLEDGE_SEARCH_FIELDS,
   QUESTION_SEARCH_FIELDS,
   SEARCH_QUERY_MAX_CHARS,
   SEARCH_QUERY_TOO_LONG_COPY,
+  TABLE_SEARCH_FIELDS,
   searchHref,
   withSearchReturn,
   type KnowledgeFieldKey,
   type QuestionFieldKey,
   type SearchScope,
   type SearchState,
+  type TableFieldKey,
 } from "@/lib/search";
 import { VIEWER_UID_CHANGED_EVENT } from "@/lib/auth-sync";
 import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
@@ -56,6 +59,10 @@ const KNOWLEDGE_FIELD_OPTIONS: { key: KnowledgeFieldKey; label: string }[] = [
   { key: "title", label: "篇名" },
   { key: "alias", label: "別名" },
   { key: "body", label: "內文" },
+];
+const TABLE_FIELD_OPTIONS: { key: TableFieldKey; label: string }[] = [
+  { key: "title", label: "標題" },
+  { key: "content", label: "內容" },
 ];
 const RECENT_KEY = "search:recent:v1";
 const RETURN_KEY = "search:return:v2";
@@ -120,6 +127,9 @@ export function SearchApp({
   const [kFields, setKFields] = useState<KnowledgeFieldKey[]>(() =>
     initial.kf && initial.kf.length > 0 ? [...initial.kf] : [...KNOWLEDGE_SEARCH_FIELDS],
   );
+  const [tFields, setTFields] = useState<TableFieldKey[]>(() =>
+    initial.tf && initial.tf.length > 0 ? [...initial.tf] : [...TABLE_SEARCH_FIELDS],
+  );
   const [fieldHint, setFieldHint] = useState<string | null>(null);
   const [limits, setLimits] = useState<Record<Kind, number>>({ knowledge: STEP, questions: STEP, tables: STEP });
   const [recent, setRecent] = useState<string[]>([]);
@@ -135,7 +145,7 @@ export function SearchApp({
     if (nav && on) nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "instant" });
   }, [subject]);
 
-  const state: SearchState = { q: q.trim(), scope, subject, chapter, from, to, type, qf: qFields, kf: kFields };
+  const state: SearchState = { q: q.trim(), scope, subject, chapter, from, to, type, qf: qFields, kf: kFields, tf: tFields };
   const href = searchHref(state);
 
   // 從結果頁按上一頁回來：還原顯示筆數、展開的題目與捲動位置
@@ -182,6 +192,7 @@ export function SearchApp({
     knowledgeType: type || null,
     questionFields: qFields,
     knowledgeFields: kFields,
+    tableFields: tFields,
     limits: activeLimits,
   });
   const results = search.results;
@@ -256,6 +267,21 @@ export function SearchApp({
     });
     resetLimits();
   };
+  const toggleTField = (field: TableFieldKey) => {
+    setTFields((prev) => {
+      if (prev.includes(field)) {
+        if (prev.length <= 1) {
+          setFieldHint("表格至少需保留一項搜尋欄位");
+          return prev;
+        }
+        setFieldHint(null);
+        return prev.filter((f) => f !== field);
+      }
+      setFieldHint(null);
+      return TABLE_SEARCH_FIELDS.filter((f) => f === field || prev.includes(f));
+    });
+    resetLimits();
+  };
   const clearFilters = () => {
     setSubject("");
     setChapter("");
@@ -264,6 +290,7 @@ export function SearchApp({
     setType("");
     setQFields([...QUESTION_SEARCH_FIELDS]);
     setKFields([...KNOWLEDGE_SEARCH_FIELDS]);
+    setTFields([...TABLE_SEARCH_FIELDS]);
     setFieldHint(null);
   };
 
@@ -273,7 +300,7 @@ export function SearchApp({
   const grandTotal = kinds.reduce((n, k) => n + count(k.key), 0);
   const loading = search.loading && search.loading.total > 0 ? search.loading : null;
   const fieldFiltersActive =
-    !isAllQuestionFields(qFields) || (!subject && !isAllKnowledgeFields(kFields));
+    !isAllQuestionFields(qFields) || !isAllTableFields(tFields) || (!subject && !isAllKnowledgeFields(kFields));
   const filtersActive = !!(from || to || chapter || type || fieldFiltersActive);
   const hasQuery = !!q.trim();
   const expectedPackTotal = subject ? 2 : searchMeta.subjects.length + 2;
@@ -348,98 +375,98 @@ export function SearchApp({
         </div>
       </div>
 
-      {/* 更多篩選：梯次、章節、知識庫類型 */}
+      {/* 更多篩選：三欄（知識庫、考古題、表格），順序和上方分頁一致，每欄放自己的條件 */}
       <details className="group/filters mt-3" open={filtersActive || undefined}>
         <summary className={cn("inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-full px-2 text-meta font-medium text-ink-muted hover:bg-hover [&::-webkit-details-marker]:hidden", FOCUS)}>
           <SlidersHorizontal size={14} aria-hidden />更多篩選
           {filtersActive && <Badge tone="blue">已設定</Badge>}
           <ChevronRight size={14} aria-hidden className="transition-transform group-open/filters:rotate-90 motion-reduce:transition-none" />
         </summary>
-        <div className="mt-2 flex flex-wrap items-end gap-3 rounded-card border border-line bg-card p-3">
-          <FilterSelect label="考試梯次：從" value={from} onChange={setFrom}>
-            <option value="">不限</option>
-            {searchMeta.sittings.map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
-          </FilterSelect>
-          <FilterSelect label="到" value={to} onChange={setTo}>
-            <option value="">不限</option>
-            {[...searchMeta.sittings].reverse().map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
-          </FilterSelect>
-          {globalScope && (
-            <Button
-              variant="gray"
-              onClick={() => {
-                setFrom(globalScope.from ?? "");
-                setTo(globalScope.to ?? "");
-              }}
-              title={`套用全域範圍（${scopeRangeLabel(globalScope)}）`}
-            >
-              用我的範圍
-            </Button>
-          )}
-          {subject && <FilterSelect label="章節" value={chapter} onChange={setChapter} className="min-w-0 flex-1 basis-48">
-            <option value="">本科全部章節</option>
-            {Object.entries(searchMeta.chapters).filter(([, c]) => c[0] === subject).map(([id, c]) => <option key={id} value={id}>{c[1]} {c[2]}</option>)}
-          </FilterSelect>}
-          {!subject && <FilterSelect label="知識庫類型" value={type} onChange={setType}>
-            <option value="">全部類型</option>
-            {Object.entries(categories).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-          </FilterSelect>}
-          {filtersActive && (
-            <button
-              type="button"
-              onClick={() => {
-                setFrom("");
-                setTo("");
-                setChapter("");
-                setType("");
-                setQFields([...QUESTION_SEARCH_FIELDS]);
-                setKFields([...KNOWLEDGE_SEARCH_FIELDS]);
-                setFieldHint(null);
-                resetLimits();
-              }}
-              className={buttonClass({ variant: "plain" })}
-            >
-              清除篩選
-            </button>
-          )}
-          <div className="flex w-full flex-col gap-2 border-t border-line pt-2.5 sm:flex-row sm:flex-wrap sm:gap-x-6">
-            <fieldset className="flex flex-wrap items-center gap-1">
-              <legend className="mb-1 text-meta font-medium text-ink">考古題搜尋欄位</legend>
-              <div className="flex flex-wrap items-center gap-1">
-                {QUESTION_FIELD_OPTIONS.map((opt) => (
-                  <Checkbox
-                    key={opt.key}
-                    label={opt.label}
-                    checked={qFields.includes(opt.key)}
-                    onChange={() => toggleQField(opt.key)}
-                    className="gap-2 pr-3 text-meta"
-                  />
+        <div className="mt-2 rounded-card border border-line bg-card p-3">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
+            <section aria-labelledby="filter-knowledge" className="flex flex-col gap-3 md:pr-4">
+              <h3 id="filter-knowledge" className="text-ui font-semibold text-ink-strong">知識庫</h3>
+              <FieldCheckboxes legend="搜尋欄位" disabled={!!subject}>
+                {KNOWLEDGE_FIELD_OPTIONS.map((opt) => (
+                  <Checkbox key={opt.key} label={opt.label} checked={kFields.includes(opt.key)} onChange={() => toggleKField(opt.key)} disabled={!!subject} className="gap-2 pr-3 text-meta" />
                 ))}
+              </FieldCheckboxes>
+              <FilterSelect label="類型" value={type} onChange={setType} disabled={!!subject}>
+                <option value="">全部類型</option>
+                {Object.entries(categories).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+              </FilterSelect>
+              <p className="text-meta text-ink-muted">選了科目時不搜知識庫</p>
+            </section>
+
+            <section aria-labelledby="filter-questions" className="flex flex-col gap-3 md:px-4">
+              <h3 id="filter-questions" className="text-ui font-semibold text-ink-strong">考古題</h3>
+              <FieldCheckboxes legend="搜尋欄位">
+                {QUESTION_FIELD_OPTIONS.map((opt) => (
+                  <Checkbox key={opt.key} label={opt.label} checked={qFields.includes(opt.key)} onChange={() => toggleQField(opt.key)} className="gap-2 pr-3 text-meta" />
+                ))}
+              </FieldCheckboxes>
+              <div className="flex items-end gap-2">
+                <FilterSelect label="梯次：從" value={from} onChange={setFrom} className="min-w-0 flex-1">
+                  <option value="">不限</option>
+                  {searchMeta.sittings.map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
+                </FilterSelect>
+                <FilterSelect label="到" value={to} onChange={setTo} className="min-w-0 flex-1">
+                  <option value="">不限</option>
+                  {[...searchMeta.sittings].reverse().map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
+                </FilterSelect>
               </div>
-            </fieldset>
-            {!subject && (
-              <fieldset className="flex flex-wrap items-center gap-1">
-                <legend className="mb-1 text-meta font-medium text-ink">知識庫搜尋欄位</legend>
-                <div className="flex flex-wrap items-center gap-1">
-                  {KNOWLEDGE_FIELD_OPTIONS.map((opt) => (
-                    <Checkbox
-                      key={opt.key}
-                      label={opt.label}
-                      checked={kFields.includes(opt.key)}
-                      onChange={() => toggleKField(opt.key)}
-                      className="gap-2 pr-3 text-meta"
-                    />
-                  ))}
-                </div>
-              </fieldset>
-            )}
+              {globalScope && (
+                <Button
+                  variant="gray"
+                  onClick={() => {
+                    setFrom(globalScope.from ?? "");
+                    setTo(globalScope.to ?? "");
+                  }}
+                  title={`套用全域範圍（${scopeRangeLabel(globalScope)}）`}
+                  className="self-start"
+                >
+                  用我的範圍
+                </Button>
+              )}
+              {subject && <FilterSelect label="章節" value={chapter} onChange={setChapter}>
+                <option value="">本科全部章節</option>
+                {Object.entries(searchMeta.chapters).filter(([, c]) => c[0] === subject).map(([id, c]) => <option key={id} value={id}>{c[1]} {c[2]}</option>)}
+              </FilterSelect>}
+            </section>
+
+            <section aria-labelledby="filter-tables" className="flex flex-col gap-3 md:pl-4">
+              <h3 id="filter-tables" className="text-ui font-semibold text-ink-strong">表格</h3>
+              <FieldCheckboxes legend="搜尋欄位">
+                {TABLE_FIELD_OPTIONS.map((opt) => (
+                  <Checkbox key={opt.key} label={opt.label} checked={tFields.includes(opt.key)} onChange={() => toggleTField(opt.key)} className="gap-2 pr-3 text-meta" />
+                ))}
+              </FieldCheckboxes>
+            </section>
           </div>
-          {fieldHint && (
-            <p role="status" className="w-full text-meta text-warning-ink">
-              {fieldHint}
-            </p>
+          {(filtersActive || fieldHint) && (
+            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-2.5">
+              {filtersActive && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFrom("");
+                    setTo("");
+                    setChapter("");
+                    setType("");
+                    setQFields([...QUESTION_SEARCH_FIELDS]);
+                    setKFields([...KNOWLEDGE_SEARCH_FIELDS]);
+                    setTFields([...TABLE_SEARCH_FIELDS]);
+                    setFieldHint(null);
+                    resetLimits();
+                  }}
+                  className={buttonClass({ variant: "plain" })}
+                >
+                  清除篩選
+                </button>
+              )}
+              {fieldHint && <p role="status" className="text-meta text-warning-ink">{fieldHint}</p>}
+            </div>
           )}
-          <p className="w-full text-meta text-ink-muted">梯次只篩選考古題；選了科目時不搜知識庫</p>
         </div>
       </details>
 
@@ -513,11 +540,20 @@ function SubjectPill({ selected, onClick, count, children }: { selected: boolean
   );
 }
 
-function FilterSelect({ label, value, onChange, children, className }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode; className?: string }) {
+function FieldCheckboxes({ legend, disabled, children }: { legend: string; disabled?: boolean; children: ReactNode }) {
   return (
-    <label className={cn("flex flex-col gap-1 text-meta text-ink", className)}>
+    <fieldset disabled={disabled} className="flex flex-col gap-1">
+      <legend className="mb-1 text-meta font-medium text-ink">{legend}</legend>
+      <div className="flex flex-wrap items-center gap-1">{children}</div>
+    </fieldset>
+  );
+}
+
+function FilterSelect({ label, value, onChange, children, className, disabled }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode; className?: string; disabled?: boolean }) {
+  return (
+    <label className={cn("flex flex-col gap-1 text-meta text-ink", disabled && "opacity-50", className)}>
       {label}
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-base text-ink-strong">{children}</select>
+      <select value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-base text-ink-strong">{children}</select>
     </label>
   );
 }

@@ -5,7 +5,7 @@
 /// <reference lib="webworker" />
 import { parseQuestionRef } from "../question-ref";
 import {
-  compareQuestionHits, knowledgeDoc, matchKnowledge, matchQuestion, matchTitled, norm, queryTerms, questionDoc,
+  compareQuestionHits, knowledgeDoc, knowledgeFieldsForTable, matchKnowledge, matchQuestion, matchTitled, norm, queryTerms, questionDoc,
   type KnowledgeDoc, type KnowledgeEntry, type QuestionDoc, type QuestionRow, type TableRow,
 } from "./match";
 import { pairForKb } from "../table-pairs";
@@ -94,7 +94,7 @@ function run(q: SearchQuery): SearchResults {
   const tablesPack = packs.get("tables");
   if (tablesPack?.kind === "tables" && !ref) {
     for (const doc of tablesPack.docs) {
-      const hit = matchTitled(doc.title, doc.body, doc.raw, terms);
+      const hit = matchTitled(doc.title, doc.body, doc.raw, terms, q.tableFields);
       if (!hit) continue;
       const [id, title, subject, chapterIds] = doc.row;
       bump(subject);
@@ -112,8 +112,8 @@ function run(q: SearchQuery): SearchResults {
     const groups = new Map<string, KnowledgeGroup & { rank: number }>();
     for (const doc of kPack.docs) {
       const e = doc.entry;
-      // 知識庫表格歸類在「表格」頁籤，不受知識庫欄位勾選影響
-      const hit = matchKnowledge(doc, terms, e.tableId ? undefined : q.knowledgeFields);
+      // 知識庫表格歸類在「表格」頁籤，吃表格的欄位勾選（標題／內容），不受知識庫欄位勾選影響
+      const hit = matchKnowledge(doc, terms, e.tableId ? knowledgeFieldsForTable(q.tableFields) : q.knowledgeFields);
       if (!hit) continue;
       if (e.tableId) {
         const where = hit.rank <= 4 ? "標題" : "內容";

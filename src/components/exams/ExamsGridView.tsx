@@ -4,7 +4,7 @@ import { useCallback, useMemo } from "react";
 import { FileText } from "lucide-react";
 import { PaperGrid, type PaperGridCell } from "@/components/plan/PaperGrid";
 import { PageHeader } from "@/components/ui/page";
-import { Card, EmptyState, LinkButton, Notice, SectionTitle } from "@/components/ui/primitives";
+import { Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import { examPaperBrowseHref, paperKeyFromSittingGroup } from "@/lib/plans";
 import { usePreferences } from "@/lib/preferences";
@@ -111,24 +111,19 @@ export function ExamsGridView({
           </EmptyState>
         </Card>
       ) : (
-        <section aria-labelledby="exams-grid-title">
-          <SectionTitle
-            id="exams-grid-title"
-            action={
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-muted tabular-nums">
-                <span>
-                  {effectiveScope && isFiltering(effectiveScope)
-                    ? `範圍：${rangeText}（${shownSittingCount} 梯次・共 ${inScopePaperCount} 卷）`
-                    : `全部 ${shownSittingCount} 梯次・共 ${inScopePaperCount} 卷`}
-                </span>
-                <LinkButton href="/settings#scope" variant="plain">
-                  調整範圍
-                </LinkButton>
-              </div>
-            }
-          >
-            考卷一覽
-          </SectionTitle>
+        <section aria-label="考卷方格">
+          <div className="mb-2 flex min-h-8 items-center justify-end">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-ink-muted tabular-nums">
+              <span>
+                {effectiveScope && isFiltering(effectiveScope)
+                  ? `範圍：${rangeText}（${shownSittingCount} 梯次・共 ${inScopePaperCount} 卷）`
+                  : `全部 ${shownSittingCount} 梯次・共 ${inScopePaperCount} 卷`}
+              </span>
+              <LinkButton href="/settings#scope" variant="plain">
+                調整範圍
+              </LinkButton>
+            </div>
+          </div>
           <Card padding="md">
             <PaperGrid
               mode="browse"

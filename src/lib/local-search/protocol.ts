@@ -5,6 +5,7 @@ import type {
   QuestionRow,
   QuestionSearchField,
   QuestionWhere,
+  TableSearchField,
 } from "./match";
 
 export type PackName = string;
@@ -35,6 +36,8 @@ export interface SearchQuery {
   questionFields?: QuestionSearchField[];
   /** 知識庫搜尋欄位（省略＝全部） */
   knowledgeFields?: KnowledgeSearchField[];
+  /** 表格搜尋欄位（省略＝標題＋內容） */
+  tableFields?: TableSearchField[];
   limits: { knowledge: number; questions: number; tables: number };
 }
 
