@@ -11,15 +11,18 @@ interface GoogleLoginButtonProps {
   /** 大尺寸時的層級：首頁「開始讀書」才是主要動作，登入用白底的次要樣式。
    *  主要樣式和全站主要按鈕一樣用粉彩底深字(深藍實心看起來比主要按鈕還重，會搶走層級) */
   tone?: 'primary' | 'secondary'
+  /** 點擊登入前執行的選填回呼（例：寫入本機承接意圖標記），不影響其他呼叫點 */
+  onBeforeLogin?: () => void
 }
 
-export function GoogleLoginButton({ next, compact = false, tone = 'primary' }: GoogleLoginButtonProps) {
+export function GoogleLoginButton({ next, compact = false, tone = 'primary', onBeforeLogin }: GoogleLoginButtonProps) {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const errorId = useId()
 
   const handleLogin = async () => {
     if (pending) return
+    onBeforeLogin?.()
     setPending(true)
     setError(null)
     let timer: ReturnType<typeof setTimeout> | undefined

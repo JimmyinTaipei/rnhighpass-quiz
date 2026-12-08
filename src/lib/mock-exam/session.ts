@@ -50,10 +50,22 @@ export function remainingMs(session: ExamSession, now: number): number {
 export const MIN_SESSION_ZOOM = 70;
 export const MAX_SESSION_ZOOM = 200;
 export const GUEST_STORAGE_SCOPE = "guest";
-/** 未登入已交卷存檔允許登入後自動承接的最長時效（24 小時） */
+/** 未登入已交卷存檔允許登入後承接的最長時效（24 小時） */
 export const GUEST_ADOPT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 /** 容許裝置時鐘微小回撥（1 分鐘），避免剛交卷就因時鐘微調被拒 */
 export const GUEST_ADOPT_FUTURE_SKEW_MS = 60 * 1000;
+/** 成績頁按下登入按鈕後寫入的承接意圖標記 key */
+export const ADOPT_INTENT_STORAGE_KEY = "mock-exam:adopt-intent:v1";
+/** 承接意圖標記的有效期限（30 分鐘） */
+export const ADOPT_INTENT_MAX_AGE_MS = 30 * 60 * 1000;
+
+export interface AdoptIntent {
+  paperSlug: string;
+  groupId: string;
+  startedAt: number;
+  finishedAt: number;
+  createdAt: number;
+}
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -244,17 +256,98 @@ export function isSameSessionSnapshot(a: ExamSession | null, b: ExamSession | nu
   );
 }
 
+export function saveAdoptIntent(intent: AdoptIntent, storage?: StorageLike | null): void {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return;
+  try {
+    store.setItem(ADOPT_INTENT_STORAGE_KEY, JSON.stringify(intent));
+  } catch {
+    // 寫不進去就算了，登入後會改由確認卡片詢問
+  }
+}
+
+export function loadAdoptIntent(storage?: StorageLike | null): AdoptIntent | null {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return null;
+  try {
+    const raw = store.getItem(ADOPT_INTENT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isPlainRecord(parsed)) return null;
+    if (typeof parsed.paperSlug !== "string" || !parsed.paperSlug) return null;
+    if (typeof parsed.groupId !== "string" || !parsed.groupId) return null;
+    if (typeof parsed.startedAt !== "number" || !Number.isFinite(parsed.startedAt)) return null;
+    if (typeof parsed.finishedAt !== "number" || !Number.isFinite(parsed.finishedAt)) return null;
+    if (typeof parsed.createdAt !== "number" || !Number.isFinite(parsed.createdAt)) return null;
+    return {
+      paperSlug: parsed.paperSlug,
+      groupId: parsed.groupId,
+      startedAt: parsed.startedAt,
+      finishedAt: parsed.finishedAt,
+      createdAt: parsed.createdAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearAdoptIntent(storage?: StorageLike | null): void {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return;
+  try {
+    store.removeItem(ADOPT_INTENT_STORAGE_KEY);
+  } catch {
+    // 無痕或停用 storage 時略過
+  }
+}
+
+function hasRawAdoptIntent(storage?: StorageLike | null): boolean {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return false;
+  try {
+    return store.getItem(ADOPT_INTENT_STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 檢查登入意圖標記是否在有效期限（預設 30 分鐘）內，且與本卷 guest 存檔完全一致。
+ */
+export function isMatchingAdoptIntent(
+  intent: AdoptIntent | null,
+  paperSlug: string,
+  groupId: string,
+  guestSession: ExamSession | null,
+  now = Date.now(),
+  maxAgeMs = ADOPT_INTENT_MAX_AGE_MS,
+): boolean {
+  if (!intent || !guestSession || guestSession.finishedAt === null) return false;
+  if (intent.paperSlug !== paperSlug || intent.groupId !== groupId) return false;
+  if (intent.startedAt !== guestSession.startedAt || intent.finishedAt !== guestSession.finishedAt) {
+    return false;
+  }
+  const age = now - intent.createdAt;
+  return age >= -GUEST_ADOPT_FUTURE_SKEW_MS && age <= maxAgeMs;
+}
+
 export interface ResolvedMockExamSession {
   session: ExamSession | null;
   adoptedFromGuest: boolean;
+  /** 本機有可承接的 guest 存檔但缺少相符的登入意圖標記，須先在確認頁詢問使用者 */
+  pendingGuestAdoption: ExamSession | null;
+  /** storage 中存在過期、格式損壞或與本卷 guest 存檔不一致的意圖標記，應於 effect 清除 */
+  staleAdoptIntent: boolean;
 }
 
 /**
  * 決定主站模擬考某份考卷的初始存檔（純讀取、不修改 storage，確保 React StrictMode 安全）：
  * - 未登入（userId 為空或 "guest"）：直接讀 guest scope
  * - 已登入：優先讀該帳號自己的存檔（無論進行中或已交卷，絕不覆蓋）；
- *   若該帳號本卷沒有存檔，且本機存在同一卷 24 小時內已交卷的 guest 存檔，則承接該筆存檔。
  *   若該帳號已複製該場 guest 存檔但尚未入帳清除 guest（兩者 startedAt/finishedAt 相同），仍維持 adoptedFromGuest=true。
+ * - 若該帳號本卷沒有存檔，且本機存在同一卷 24 小時內已交卷的 guest 存檔：
+ *   - 僅當存在 30 分鐘內且 paperSlug/groupId/startedAt/finishedAt 皆相符的登入意圖標記時，才自動承接（adoptedFromGuest=true）
+ *   - 否則不自動承接，改回傳 pendingGuestAdoption 交由確認頁詢問使用者
  */
 export function resolveSessionForUser(
   paperSlug: string,
@@ -265,38 +358,64 @@ export function resolveSessionForUser(
     storage?: StorageLike | null;
     now?: number;
     maxAgeMs?: number;
+    intentMaxAgeMs?: number;
   },
 ): ResolvedMockExamSession {
   const storage = options?.storage;
   const now = options?.now ?? Date.now();
   const maxAgeMs = options?.maxAgeMs ?? GUEST_ADOPT_MAX_AGE_MS;
+  const intentMaxAgeMs = options?.intentMaxAgeMs ?? ADOPT_INTENT_MAX_AGE_MS;
   const uid = typeof userId === "string" ? userId.trim() : "";
 
   if (!uid || uid === GUEST_STORAGE_SCOPE) {
     return {
       session: loadSession(paperSlug, groupId, questions, GUEST_STORAGE_SCOPE, storage),
       adoptedFromGuest: false,
+      pendingGuestAdoption: null,
+      staleAdoptIntent: false,
     };
   }
 
   const userSession = loadSession(paperSlug, groupId, questions, uid, storage);
   const guestSession = loadSession(paperSlug, groupId, questions, GUEST_STORAGE_SCOPE, storage);
+  const rawIntentPresent = hasRawAdoptIntent(storage);
+  const intent = rawIntentPresent ? loadAdoptIntent(storage) : null;
 
   if (userSession) {
+    const sameAsGuest = isSameSessionSnapshot(userSession, guestSession);
+    const keepIntent =
+      sameAsGuest && isMatchingAdoptIntent(intent, paperSlug, groupId, guestSession, now, intentMaxAgeMs);
     return {
       session: userSession,
-      adoptedFromGuest: isSameSessionSnapshot(userSession, guestSession),
+      adoptedFromGuest: sameAsGuest,
+      pendingGuestAdoption: null,
+      staleAdoptIntent: rawIntentPresent && !keepIntent,
     };
   }
 
   if (isAdoptableGuestSession(guestSession, now, maxAgeMs)) {
+    if (isMatchingAdoptIntent(intent, paperSlug, groupId, guestSession, now, intentMaxAgeMs)) {
+      return {
+        session: guestSession,
+        adoptedFromGuest: true,
+        pendingGuestAdoption: null,
+        staleAdoptIntent: false,
+      };
+    }
     return {
-      session: guestSession,
-      adoptedFromGuest: true,
+      session: null,
+      adoptedFromGuest: false,
+      pendingGuestAdoption: guestSession,
+      staleAdoptIntent: rawIntentPresent,
     };
   }
 
-  return { session: null, adoptedFromGuest: false };
+  return {
+    session: null,
+    adoptedFromGuest: false,
+    pendingGuestAdoption: null,
+    staleAdoptIntent: rawIntentPresent,
+  };
 }
 
 /**
