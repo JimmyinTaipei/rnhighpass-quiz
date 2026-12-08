@@ -13,9 +13,11 @@ interface GoogleLoginButtonProps {
   tone?: 'primary' | 'secondary'
   /** 點擊登入前執行的選填回呼（例：寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑），不影響其他呼叫點 */
   onBeforeLogin?: () => string | void
+  /** 放進格線時填滿所在欄位寬度（不套固定 220px） */
+  fill?: boolean
 }
 
-export function GoogleLoginButton({ next, compact = false, tone = 'primary', onBeforeLogin }: GoogleLoginButtonProps) {
+export function GoogleLoginButton({ next, compact = false, tone = 'primary', onBeforeLogin, fill = false }: GoogleLoginButtonProps) {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const errorId = useId()
@@ -59,7 +61,7 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary', onB
   }
 
   return (
-    <span className={compact ? 'relative inline-flex' : 'relative inline-flex w-full md:w-auto'}>
+    <span className={compact ? 'relative inline-flex' : fill ? 'relative inline-flex w-full' : 'relative inline-flex w-full md:w-auto'}>
       <button
         type="button"
         disabled={pending}
@@ -71,8 +73,8 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary', onB
           compact
             ? buttonClass({ variant: 'primary' })
             : tone === 'secondary'
-              ? 'flex h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card px-5 text-ui font-medium text-blue-deep transition-colors hover:bg-hover md:w-[220px]'
-              : buttonClass({ variant: 'primary', size: 'lg', className: 'h-12 w-full md:w-[220px]' })
+              ? `flex h-12 w-full items-center justify-center gap-2 rounded-full border border-line bg-card px-5 text-ui font-medium text-blue-deep transition-colors hover:bg-hover${fill ? '' : ' md:w-[220px]'}`
+              : buttonClass({ variant: 'primary', size: 'lg', className: fill ? 'h-12 w-full' : 'h-12 w-full md:w-[220px]' })
         }
       >
         {pending ? '開啟登入中…' : compact ? '登入' : '使用 Google 登入'}

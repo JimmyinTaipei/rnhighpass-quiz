@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/page";
 import { Card, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
-  title: "設定",
+  title: "更多＆設定",
   description: "調整外觀深淺色模式與全域題目梯次範圍等個人偏好設定",
 };
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
-      <PageHeader title="設定" className="mb-5" />
+      <PageHeader title="更多＆設定" className="mb-5" />
 
       <section id="appearance" className="mb-6 scroll-mt-6">
         <SectionTitle className="px-1">外觀</SectionTitle>
@@ -77,6 +77,13 @@ export default function SettingsPage() {
             meta="資料保存方式、本機紀錄與帳號刪除說明"
           />
         </ListCard>
+      </section>
+
+      <section id="sites" className="mb-6 scroll-mt-6">
+        <SectionTitle className="px-1">其他網站</SectionTitle>
+        <Card as="div" padding="sm">
+          <p className="text-ui text-ink-muted">之後會放多保命的其他網站與學習資源</p>
+        </Card>
       </section>
     </main>
   );

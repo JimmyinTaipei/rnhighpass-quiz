@@ -172,9 +172,6 @@ export default async function Home(props: PageProps<"/">) {
         )}
 
         <h1 className="text-hero font-bold tracking-tight text-blue-deep">多保命 護理國考題庫</h1>
-        <p className="max-w-md text-ui text-ink-muted">
-          分章考題＋知識庫＋線上測驗，答錯自動收錄到錯題管理，可依章節查看正確率
-        </p>
 
         {wasRedirected && (
           <Card as="div" padding="sm" className="w-full max-w-md text-ui text-ink">

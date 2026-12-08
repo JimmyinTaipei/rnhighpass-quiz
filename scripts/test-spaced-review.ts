@@ -130,8 +130,8 @@ function makeState(
     [
       "考試目標:/plan",
       "收藏本:/favorites",
-      "統計:/stats",
-      "設定:/settings",
+      "做題統計:/stats",
+      "更多＆設定:/settings",
     ],
   );
   assert.equal(sectionOf("/report"), "me");
