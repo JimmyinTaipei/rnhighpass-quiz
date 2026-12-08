@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { hostname, networkInterfaces } from "node:os";
+import { computeBuildId } from "./scripts/build-id.mjs";
 
 const hostLabel = hostname().split(".")[0].toLowerCase();
 const bonjourName = process.platform === "darwin" && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(hostLabel)
@@ -8,6 +9,9 @@ const bonjourName = process.platform === "darwin" && /^[a-z0-9](?:[a-z0-9-]*[a-z
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 內容沒變就用同一個 build ID，部署時沒變的頁面不用重傳（批次 17，說明見 scripts/build-id.mjs）；
+  // 回傳 null 時用 Next 預設的隨機 ID
+  generateBuildId: async () => computeBuildId(),
   // 確保搜尋引擎（含 Googlebot）與社群預覽爬蟲（LINE、Facebook、Discord、Twitter、Threads 等）
   // 都在 <head> 內收到完整 metadata，且 generateMetadata 的 notFound() 能直接送出真實 HTTP 404，
   // 不會因串流落到 <body> 或變成 200 soft-404（J-3、D-2）。
