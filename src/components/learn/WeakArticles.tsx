@@ -9,11 +9,11 @@ export function WeakArticles({ articles }: { articles: WeakArticle[] }) {
   if (articles.length === 0) return null;
   return (
     <section className="mb-6">
-      <h2 className="mb-1 flex items-center gap-2 text-title font-bold text-blue-deep">
-        <Library size={18} className="text-blue-accent" aria-hidden />
-        先讀這幾篇
+      <h2 className="mb-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-title font-bold text-blue-deep">
+        <Library size={18} className="self-center text-blue-accent" aria-hidden />
+        <span>先讀這幾篇</span>
+        <span className="text-meta font-normal text-ink-muted">（錯題相關章節）</span>
       </h2>
-      <p className="mb-3 text-meta text-ink-muted">你的錯題最集中的知識頁。讀完再練那一篇的錯題，比一題一題重做更有效。</p>
       <ol className="divide-y divide-line rounded-card bg-inset">
         {articles.map((a, i) => (
           <li key={a.slug} className="flex flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-3">

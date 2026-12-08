@@ -340,7 +340,7 @@ export function SchoolPlanCard({
             >
               修改
             </LinkButton>
-            <Button variant="plain" icon={Trash2} onClick={onRequestDelete}>
+            <Button variant="danger" icon={Trash2} onClick={onRequestDelete}>
               刪除
             </Button>
           </div>

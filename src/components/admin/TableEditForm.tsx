@@ -173,7 +173,14 @@ export function TableEditForm({ table }: { table: ComparisonTable }) {
         新增一列
       </button>
 
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-4 flex items-center justify-end gap-2">
+        {note && <span className="mr-auto text-xs text-incorrect">{note}</span>}
+        <button
+          onClick={reset}
+          className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-ink"
+        >
+          取消
+        </button>
         <button
           onClick={save}
           disabled={isPending}
@@ -182,13 +189,6 @@ export function TableEditForm({ table }: { table: ComparisonTable }) {
           <Save size={14} />
           {isPending ? "儲存中…" : "儲存"}
         </button>
-        <button
-          onClick={reset}
-          className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-ink"
-        >
-          取消
-        </button>
-        {note && <span className="text-xs text-incorrect">{note}</span>}
       </div>
     </div>
   );

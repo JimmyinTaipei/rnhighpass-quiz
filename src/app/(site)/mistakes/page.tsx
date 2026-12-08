@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, Flag } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { getQuestionsByIds } from "@/lib/data";
 import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
@@ -74,11 +74,6 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
         <PageHeader
           title="錯題管理"
           className="mb-4 [&_h1]:max-md:sr-only"
-          actions={
-            <LinkButton href="/report" variant="plain" icon={Flag} className="ml-auto">
-              我的回報進度
-            </LinkButton>
-          }
         />
 
         {schedule.due.length > 0 && (
@@ -96,8 +91,6 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
             <span className="shrink-0 font-semibold">開始 →</span>
           </Link>
         )}
-
-        <p className="mb-4 text-meta text-ink-muted">答錯自動收錄，答對後自動移出。</p>
 
         {!subjectId ? (
           <EmptyState
@@ -120,6 +113,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                 counts={countsBySubject}
                 selected={subjectId}
                 hrefFor={subjectHref}
+                pill
               />
             </div>
             <div data-group={subject ? subjectGroup(subject) : undefined}>

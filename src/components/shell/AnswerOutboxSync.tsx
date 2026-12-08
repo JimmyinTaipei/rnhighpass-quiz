@@ -320,20 +320,20 @@ export function AnswerOutboxSync() {
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
                 <Button
+                  variant="danger"
+                  size="md"
+                  disabled={retrying}
+                  onClick={() => handleDelete([entry.questionId])}
+                >
+                  刪除
+                </Button>
+                <Button
                   variant="gray"
                   size="md"
                   disabled={retrying}
                   onClick={() => void handleRetry([entry.questionId])}
                 >
                   再試一次
-                </Button>
-                <Button
-                  variant="plain"
-                  size="md"
-                  disabled={retrying}
-                  onClick={() => handleDelete([entry.questionId])}
-                >
-                  刪除
                 </Button>
               </div>
             </li>

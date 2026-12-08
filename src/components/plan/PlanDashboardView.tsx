@@ -167,6 +167,9 @@ export function PlanDashboardView({
 
   const headerActions = (
     <>
+      <LinkButton href="/plan/new?kind=national" variant="gray" size="lg" icon={Pencil}>
+        修改
+      </LinkButton>
       {continueTarget ? (
         <LinkButton
           href={planContinueHref(continueTarget)}
@@ -179,9 +182,6 @@ export function PlanDashboardView({
       ) : analytics ? (
         <Badge tone="correct">範圍內全部完成</Badge>
       ) : null}
-      <LinkButton href="/plan/new?kind=national" variant="gray" size="lg" icon={Pencil}>
-        修改
-      </LinkButton>
     </>
   );
 

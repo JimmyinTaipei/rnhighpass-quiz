@@ -146,21 +146,16 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
               <TableFavoriteList items={demoTables} syncWithFavorites={false} />
             </>
           ) : activeTab === "knowledge" ? (
-            <>
-              <p className="mb-4 text-meta text-ink-muted">
-                在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。
-              </p>
-              <KnowledgeFavoriteList groups={knowledgeGroups} syncWithFavorites={false} />
-            </>
+            <KnowledgeFavoriteList groups={knowledgeGroups} syncWithFavorites={false} />
           ) : (
             <>
-              <p className="mb-4 text-meta text-ink-muted">在任何題目右上角按星號就能收藏。</p>
               <div className="mb-6">
                 <SubjectPicker
                   subjects={subjects}
                   counts={countsBySubject}
                   selected={subject.id}
                   hrefFor={() => "/dev/favorites?tab=questions"}
+                  pill
                 />
               </div>
               <div data-group={subjectGroup(subject)}>

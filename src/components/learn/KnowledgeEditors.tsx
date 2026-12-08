@@ -79,11 +79,11 @@ export function SectionTitleEditor({ slug, id }: { slug: string; id: string }) {
         onKeyDown={(e) => e.key === "Escape" && ed.close()}
         className={`${INPUT} min-w-0 flex-1`}
       />
-      <button type="submit" disabled={ed.isPending} className={BTN_SAVE}>
-        <Check size={12} /> {ed.isPending ? "儲存中…" : "儲存"}
-      </button>
       <button type="button" onClick={ed.close} className={BTN_CANCEL}>
         <X size={12} /> 取消
+      </button>
+      <button type="submit" disabled={ed.isPending} className={BTN_SAVE}>
+        <Check size={12} /> {ed.isPending ? "儲存中…" : "儲存"}
       </button>
       <span className="font-mono text-[0.6875rem] text-muted">#{id}</span>
       <Note text={ed.note} />
@@ -119,7 +119,11 @@ export function SectionBodyEditor({ slug, id }: { slug: string; id: string }) {
         rows={Math.min(Math.max(lines + 2, 6), 30)}
         className={`${INPUT} font-mono text-sm leading-relaxed`}
       />
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+      <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
+        <Note text={ed.note} />
+        <button type="button" onClick={ed.close} className={BTN_CANCEL}>
+          <X size={12} /> 取消
+        </button>
         <button
           type="button"
           disabled={ed.isPending}
@@ -128,10 +132,6 @@ export function SectionBodyEditor({ slug, id }: { slug: string; id: string }) {
         >
           <Check size={12} /> {ed.isPending ? "儲存中…" : "儲存"}
         </button>
-        <button type="button" onClick={ed.close} className={BTN_CANCEL}>
-          <X size={12} /> 取消
-        </button>
-        <Note text={ed.note} />
       </div>
     </div>
   );
@@ -177,14 +177,14 @@ export function ArticleMetaEditor({ slug }: { slug: string }) {
           className={INPUT}
         />
       </label>
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="submit" disabled={ed.isPending} className={BTN_SAVE}>
-          <Check size={12} /> {ed.isPending ? "儲存中…" : "儲存"}
-        </button>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <Note text={ed.note} />
         <button type="button" onClick={ed.close} className={BTN_CANCEL}>
           <X size={12} /> 取消
         </button>
-        <Note text={ed.note} />
+        <button type="submit" disabled={ed.isPending} className={BTN_SAVE}>
+          <Check size={12} /> {ed.isPending ? "儲存中…" : "儲存"}
+        </button>
       </div>
     </form>
   );

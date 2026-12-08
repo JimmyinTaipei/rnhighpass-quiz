@@ -130,6 +130,7 @@ export default async function DevStatsPreviewPage() {
             counts={answeredBySubject}
             selected={subjectId}
             hrefFor={() => "/dev/stats"}
+            pill
           />
         </div>
         <div data-group={subject ? subjectGroup(subject) : undefined} className="flex flex-col gap-1">

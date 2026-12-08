@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { overlayMotion } from "@/lib/motion";
 
@@ -14,6 +15,8 @@ interface ConfirmDialogProps {
   message: React.ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
+  /** 刪除、清除這類破壞性動作改紅色（規則：docs/ui-system.md 第十三節） */
+  danger?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -24,10 +27,26 @@ export function ConfirmDialog({
   message,
   confirmLabel = "確定",
   cancelLabel = "取消",
+  danger = false,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
   const reduce = useReducedMotion();
+  const cancelRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    cancelRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onCancel]);
+
   return (
     <AnimatePresence initial={false}>
       {open && (
@@ -49,18 +68,23 @@ export function ConfirmDialog({
             <div className="mb-6 text-sm leading-relaxed text-ink">{message}</div>
             <div className="flex justify-center gap-3">
               <button
-                type="button"
-                onClick={onConfirm}
-                className="min-w-24 rounded-btn bg-deep px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90"
-              >
-                {confirmLabel}
-              </button>
-              <button
+                ref={cancelRef}
                 type="button"
                 onClick={onCancel}
                 className="min-w-24 rounded-btn border border-card-border bg-card px-5 py-2 text-sm font-medium text-ink hover:bg-page"
               >
                 {cancelLabel}
+              </button>
+              <button
+                type="button"
+                onClick={onConfirm}
+                className={
+                  danger
+                    ? "min-w-24 rounded-btn bg-incorrect px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90"
+                    : "min-w-24 rounded-btn bg-deep px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90"
+                }
+              >
+                {confirmLabel}
               </button>
             </div>
           </motion.div>

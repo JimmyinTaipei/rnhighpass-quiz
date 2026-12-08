@@ -12,14 +12,14 @@ export default function NotFound() {
       <h1 className="text-xl font-bold text-strong">找不到這個頁面</h1>
       <p className="text-sm text-muted">網址可能打錯了，或這一頁已經移除。</p>
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-        <LinkButton href="/" variant="primary" size="lg">
-          回首頁
-        </LinkButton>
         {showSearch && (
           <LinkButton href="/search" variant="gray" size="lg" icon={Search}>
             搜尋
           </LinkButton>
         )}
+        <LinkButton href="/" variant="primary" size="lg">
+          回首頁
+        </LinkButton>
       </div>
     </main>
   );

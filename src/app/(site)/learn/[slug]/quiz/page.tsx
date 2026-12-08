@@ -85,11 +85,11 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
             action={
               emptyByScope ? (
                 <>
-                  <LinkButton href={showAllHref} variant="primary" size="lg">
-                    看全部
-                  </LinkButton>
                   <LinkButton href={backHref} variant="gray" size="lg">
                     回到知識頁
+                  </LinkButton>
+                  <LinkButton href={showAllHref} variant="primary" size="lg">
+                    看全部
                   </LinkButton>
                 </>
               ) : (

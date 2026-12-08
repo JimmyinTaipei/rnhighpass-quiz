@@ -63,18 +63,12 @@ export function PlanNewView({
         ? "修改國考目標"
         : "設定國考目標";
 
-  const description =
-    kind === "school"
-      ? "選好科目、章節與考試日期，首頁會顯示倒數與已完成題數，目標頁可逐章複習"
-      : "選好考試日期與題目範圍，首頁會顯示倒數天數與已完成題數";
-
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-8">
       <PageHeader
         className="mb-0"
         subtitle="考試目標"
         title={title}
-        description={description}
       />
 
       {isLoggedIn && <GuestPlanAdoptCard />}

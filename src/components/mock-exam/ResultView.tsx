@@ -230,6 +230,12 @@ export function ResultView({
       )}
 
       <div className="flex flex-wrap gap-3">
+        <Link
+          href="/mock-exam/select"
+          className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
+        >
+          選擇其他考卷
+        </Link>
         <button
           type="button"
           onClick={onRestart}
@@ -238,12 +244,6 @@ export function ResultView({
           <RotateCcw size={16} />
           重新考這份
         </button>
-        <Link
-          href="/mock-exam/select"
-          className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
-        >
-          選擇其他考卷
-        </Link>
       </div>
     </div>
   );

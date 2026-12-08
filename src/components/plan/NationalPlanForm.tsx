@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarDays, ExternalLink } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { SittingScopePicker } from "@/components/reading/SittingScopePicker";
 import {
   Button,
@@ -246,7 +246,7 @@ function NationalPlanFormInner({
             error={dateError}
             hint={
               upcomingExams.length > 0
-                ? "預設為考選部已公告的下一次護理師國考日期，可點下方梯次快選或自行挑選日期"
+                ? undefined
                 : "目前查無尚未舉行的考選部公告日期，請手動挑選目標日期"
             }
           />
@@ -270,16 +270,7 @@ function NationalPlanFormInner({
 
           {matchedCalendar && (
             <p className="text-meta text-ink-muted">
-              {matchedCalendar.note ?? matchedCalendar.label}・
-              <a
-                href={matchedCalendar.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-0.5 text-blue-deep underline-offset-2 hover:underline"
-              >
-                考選部公告
-                <ExternalLink size={12} aria-hidden />
-              </a>
+              {matchedCalendar.note ?? matchedCalendar.label}
             </p>
           )}
         </section>
@@ -293,7 +284,7 @@ function NationalPlanFormInner({
               題目範圍
             </h2>
             <p className="mt-0.5 text-meta text-ink-muted">
-              目標只管進度分母，範圍外的年度與考科照常可以瀏覽與作答
+              範圍外的年度與考科照常可以瀏覽與作答
             </p>
           </div>
           <SittingScopePicker
@@ -362,13 +353,13 @@ function NationalPlanFormInner({
         />
 
         {/* 6. 送出動作 */}
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Button type="submit" variant="primary" size="lg" loading={pending}>
-            {isEdit ? "儲存修改" : "建立目標"}
-          </Button>
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
           <LinkButton href={isEdit ? "/plan" : "/"} variant="plain" size="lg">
             {isEdit ? "返回國考目標" : "返回首頁"}
           </LinkButton>
+          <Button type="submit" variant="primary" size="lg" loading={pending}>
+            {isEdit ? "儲存修改" : "建立目標"}
+          </Button>
         </div>
       </Card>
     </form>

@@ -120,6 +120,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
               counts={answeredBySubject}
               selected={subjectId}
               hrefFor={(id) => href({ subject: id })}
+              pill
             />
           </div>
           <div data-group={subject ? subjectGroup(subject) : undefined} className="flex flex-col gap-1">

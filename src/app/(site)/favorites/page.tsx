@@ -150,46 +150,35 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
               />
             </>
           ) : activeTab === "knowledge" ? (
-            <>
-              <p className="mb-4 text-meta text-ink-muted">
-                在知識頁標題右邊按星號收整頁，或按段落標題旁的星號收單一段。
-              </p>
-              <KnowledgeFavoriteList
-                groups={groupedKnowledge.groups}
-                missing={groupedKnowledge.missing}
-              />
-            </>
+            <KnowledgeFavoriteList
+              groups={groupedKnowledge.groups}
+              missing={groupedKnowledge.missing}
+            />
+          ) : !subjectId ? (
+            <EmptyState
+              icon={Star}
+              title="還沒有收藏的題目"
+              action={
+                <LinkButton href="/quiz" variant="primary">
+                  去做題
+                </LinkButton>
+              }
+            >
+              在任何題目右上角按星號就能收藏
+            </EmptyState>
           ) : (
-            <>
-              <p className="mb-4 text-meta text-ink-muted">在任何題目右上角按星號就能收藏。</p>
-
-              {!subjectId ? (
-                <EmptyState
-                  icon={Star}
-                  title="還沒有收藏的題目"
-                  action={
-                    <LinkButton href="/quiz" variant="primary">
-                      去做題
-                    </LinkButton>
-                  }
-                >
-                  在任何題目右上角按星號就能收藏
-                </EmptyState>
-              ) : (
-                <FavoritesQuestionSection
-                  subjects={subjects}
-                  questionIdsBySubject={questionIdsBySubject}
-                  subjectId={subjectId}
-                  subjectName={subjectName}
-                  subjectGroupId={subject ? subjectGroup(subject) : undefined}
-                  groups={groups}
-                  reviewHref={`/quiz/review?${scopeQuery}`}
-                  exportHref={`/print/questions?${scopeQuery}`}
-                  userId={user.id}
-                  devMode={devMode}
-                />
-              )}
-            </>
+            <FavoritesQuestionSection
+              subjects={subjects}
+              questionIdsBySubject={questionIdsBySubject}
+              subjectId={subjectId}
+              subjectName={subjectName}
+              subjectGroupId={subject ? subjectGroup(subject) : undefined}
+              groups={groups}
+              reviewHref={`/quiz/review?${scopeQuery}`}
+              exportHref={`/print/questions?${scopeQuery}`}
+              userId={user.id}
+              devMode={devMode}
+            />
           )}
         </div>
       </Card>

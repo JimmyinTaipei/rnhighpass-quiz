@@ -10,11 +10,11 @@ export default function SiteNotFound() {
         title="找不到這個頁面"
         action={
           <>
-            <LinkButton href="/subjects" variant="primary">
-              回科目
-            </LinkButton>
             <LinkButton href="/search" variant="gray">
               搜尋
+            </LinkButton>
+            <LinkButton href="/subjects" variant="primary">
+              回科目
             </LinkButton>
           </>
         }
