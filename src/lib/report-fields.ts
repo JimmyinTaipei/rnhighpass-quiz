@@ -18,9 +18,14 @@ export const REPORT_STATUS_LABELS = {
   new: "待處理",
   resolved: "已處理",
   wontfix: "不處理",
+  /** 使用者自己撤回（migration 0024 的 withdraw_report）；管理端預設不顯示 */
+  withdrawn: "已撤回",
 } as const;
 
 export type ReportStatus = keyof typeof REPORT_STATUS_LABELS;
+
+/** 管理者可以手動設定的狀態（「已撤回」只有使用者本人能設，管理端只讀） */
+export const ADMIN_SETTABLE_REPORT_STATUSES: readonly ReportStatus[] = ["new", "resolved", "wontfix"];
 
 export const REPORT_MESSAGE_MIN = 5;
 export const REPORT_MESSAGE_MAX = 2000;

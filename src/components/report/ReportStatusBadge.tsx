@@ -5,6 +5,7 @@ const TONES: Record<ReportStatus, Tone> = {
   new: "warning",
   resolved: "correct",
   wontfix: "neutral",
+  withdrawn: "neutral",
 };
 
 export function ReportStatusBadge({ status }: { status: ReportStatus }) {

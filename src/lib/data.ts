@@ -2,6 +2,7 @@ import { cache } from "react";
 import { buildTreeNodesFromRefs, type TreeNode } from "./reading-nav";
 import { crossIdsByTopic } from "./cross-placement";
 import { createClient } from "./supabase-server";
+import { isMissingRpcFunctionError } from "./db-errors";
 import type { ErrorReport, ReportStatus } from "./report-fields";
 import type {
   Chapter,
@@ -274,7 +275,33 @@ export async function getMyReports(): Promise<ErrorReport[]> {
   return (data ?? []) as ErrorReport[];
 }
 
-/** admin：全部回報(非 admin 呼叫時 RLS 只會回他自己的，呼叫端另外有 dev mode 門檻) */
+/**
+ * 探測 withdraw_report RPC（migration 0024）有沒有套用，決定要不要顯示「撤回」鈕（批次 21d）。
+ * 呼叫 report_id = 0（不會有這一列，回 false、沒有副作用）；只有 PGRST202／42883 才算「不存在」。
+ * 只在 /report 頁有待處理回報時才問；Worker 內快取（有 10 分鐘、沒有 1 分鐘），其他錯誤不快取。
+ */
+let withdrawProbe: { ok: boolean; at: number } | null = null;
+export async function canWithdrawReports(): Promise<boolean> {
+  const now = Date.now();
+  if (withdrawProbe && now - withdrawProbe.at < (withdrawProbe.ok ? 10 * 60_000 : 60_000)) {
+    return withdrawProbe.ok;
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("withdraw_report", { report_id: 0 });
+  if (!error) {
+    withdrawProbe = { ok: true, at: now };
+    return true;
+  }
+  if (isMissingRpcFunctionError(error, "withdraw_report")) {
+    withdrawProbe = { ok: false, at: now };
+  }
+  return false;
+}
+
+/**
+ * admin：回報清單(非 admin 呼叫時 RLS 只會回他自己的，呼叫端另外有 dev mode 門檻)。
+ * 沒指定狀態（「全部」）時預設不含「已撤回」，要看撤回的要明確選「已撤回」（批次 21d）。
+ */
 export async function getAllReports(status?: ReportStatus): Promise<ErrorReport[]> {
   const supabase = await createClient();
   let query = supabase
@@ -282,7 +309,7 @@ export async function getAllReports(status?: ReportStatus): Promise<ErrorReport[
     .select("id, question_id, table_id, category, message, page_path, status, admin_note, resolved_at, created_at")
     .order("created_at", { ascending: false })
     .limit(300);
-  if (status) query = query.eq("status", status);
+  query = status ? query.eq("status", status) : query.neq("status", "withdrawn");
   const { data, error } = await query;
   if (error) return [];
   return (data ?? []) as ErrorReport[];

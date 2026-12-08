@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { updateReportStatus } from "@/lib/actions";
 import {
+  ADMIN_SETTABLE_REPORT_STATUSES,
   REPORT_CATEGORIES,
   REPORT_STATUS_LABELS,
   type ErrorReport,
@@ -57,35 +58,39 @@ export function ReportAdminRow({
         {report.page_path && <span className="truncate font-mono">{report.page_path}</span>}
       </div>
       <p className="mb-3 whitespace-pre-wrap leading-relaxed text-strong">{report.message}</p>
-      <div className="flex flex-wrap items-start gap-2">
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value as ReportStatus)}
-          className="rounded-btn border border-card-border bg-card px-2 py-1.5 text-xs"
-          aria-label="處理狀態"
-        >
-          {(Object.keys(REPORT_STATUS_LABELS) as ReportStatus[]).map((s) => (
-            <option key={s} value={s}>
-              {REPORT_STATUS_LABELS[s]}
-            </option>
-          ))}
-        </select>
-        <input
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          maxLength={2000}
-          placeholder="回覆給回報者（選填，對方看得到）"
-          className="min-w-0 flex-1 rounded-btn border border-card-border bg-card px-2 py-1.5 text-xs"
-        />
-        <button
-          onClick={save}
-          disabled={isPending}
-          className="rounded-btn bg-subj-mid px-3 py-1.5 text-xs font-semibold text-subj-ink disabled:opacity-50"
-        >
-          {isPending ? "儲存中…" : "儲存"}
-        </button>
-        {msg && <span className="self-center text-xs text-muted">{msg}</span>}
-      </div>
+      {report.status === "withdrawn" ? (
+        <p className="text-xs text-muted">回報者已撤回這則回報，不需要處理</p>
+      ) : (
+        <div className="flex flex-wrap items-start gap-2">
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value as ReportStatus)}
+            className="rounded-btn border border-card-border bg-card px-2 py-1.5 text-xs"
+            aria-label="處理狀態"
+          >
+            {ADMIN_SETTABLE_REPORT_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {REPORT_STATUS_LABELS[s]}
+              </option>
+            ))}
+          </select>
+          <input
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            maxLength={2000}
+            placeholder="回覆給回報者（選填，對方看得到）"
+            className="min-w-0 flex-1 rounded-btn border border-card-border bg-card px-2 py-1.5 text-xs"
+          />
+          <button
+            onClick={save}
+            disabled={isPending}
+            className="rounded-btn bg-subj-mid px-3 py-1.5 text-xs font-semibold text-subj-ink disabled:opacity-50"
+          >
+            {isPending ? "儲存中…" : "儲存"}
+          </button>
+          {msg && <span className="self-center text-xs text-muted">{msg}</span>}
+        </div>
+      )}
     </li>
   );
 }
