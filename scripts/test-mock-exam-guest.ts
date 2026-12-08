@@ -1,9 +1,12 @@
 /**
- * 13b 驗證腳本：主站模擬考未登入作答與登入後自動承接條件
+ * 13b＋15a 驗證腳本：主站模擬考未登入作答、承接意圖標記與確認後承接條件
  *   1. 未登入（guest）讀取本機 guest scope、不標記 adoptedFromGuest
- *   2. 已登入且本卷無存檔：僅承接同卷、已交卷（finishedAt != null）、24 小時內的 guest 存檔（且讀取不改寫 storage，StrictMode 安全）
- *   3. 超過 24 小時、未來異常時間、未交卷（finishedAt === null）的 guest 存檔一律不承接
- *   4. 該帳號本卷已有「進行中」或「已完成」存檔時絕不覆蓋
+ *   2. 已登入且本卷無存檔、有 24 小時內已交卷 guest 存檔：
+ *      - 有 30 分鐘內且 paperSlug/groupId/startedAt/finishedAt 皆一致的登入意圖標記 → 自動承接（adoptedFromGuest=true，純讀取 StrictMode 安全）
+ *      - 沒標記 → 不自動承接，回傳 pendingGuestAdoption（需要確認），staleAdoptIntent=false
+ *      - 有標記但過期（> 30 分鐘）／卷別不同／startedAt 不同／finishedAt 不同／格式損壞 → 不自動承接，回傳 pendingGuestAdoption 與 staleAdoptIntent=true
+ *   3. 超過 24 小時、未來異常時間、未交卷（finishedAt === null）的 guest 存檔一律不承接也不提示
+ *   4. 該帳號本卷已有「進行中」或「已完成」存檔時絕不覆蓋、不提示
  *   5. 僅承接同卷（不同梯次或不同科目不互相承接）
  *   6. clearMatchingGuestSession 僅在 startedAt 與 finishedAt 完全相符時清除該卷 guest 存檔，不誤刪其他場次或他卷
  *   7. clearUserMockExamStorage 維持帳號隔離，不誤刪 guest 存檔
@@ -130,13 +133,18 @@ async function test(name: string, fn: () => void | Promise<void>) {
 async function main() {
   const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
   const {
+    ADOPT_INTENT_MAX_AGE_MS,
+    ADOPT_INTENT_STORAGE_KEY,
     GUEST_ADOPT_MAX_AGE_MS,
     GUEST_STORAGE_SCOPE,
+    clearAdoptIntent,
     clearMatchingGuestSession,
     clearUserMockExamStorage,
     isAdoptableGuestSession,
+    loadAdoptIntent,
     loadSession,
     resolveSessionForUser,
+    saveAdoptIntent,
     saveSession,
     sessionStorageKey,
   } = sessionMod;
@@ -164,9 +172,9 @@ async function main() {
     assert.equal(isAdoptableGuestSession(farFuture, NOW), false);
   });
 
-  console.log("\n=== 2. 登入後承接行為、StrictMode 冪等與不覆蓋帳號既有存檔 ===");
+  console.log("\n=== 2. 登入意圖標記、需要確認、StrictMode 冪等與不覆蓋帳號既有存檔 ===");
 
-  await test("帳號無本卷存檔且 24h 內有已交卷 guest 存檔時承接，且讀取過程不改寫 storage", () => {
+  await test("有 30 分鐘內且完全一致的登入意圖標記 → 自動承接，且讀取過程不改寫 storage", () => {
     const store = createMemoryStorage();
     const guestSession = makeSession(bmQuestions, {
       startedAt: NOW - 20 * 60 * 1000,
@@ -174,6 +182,16 @@ async function main() {
       answers: { "115-3_BM_001": "A", "115-3_BM_002": "C" },
     });
     saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+    saveAdoptIntent(
+      {
+        paperSlug: "115-3",
+        groupId: "BM",
+        startedAt: guestSession.startedAt,
+        finishedAt: guestSession.finishedAt!,
+        createdAt: NOW - 2 * 60 * 1000,
+      },
+      store,
+    );
 
     // 連呼兩次模擬 React StrictMode useState initializer 雙重執行
     const r1 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
@@ -181,8 +199,126 @@ async function main() {
 
     assert.equal(r1.adoptedFromGuest, true);
     assert.deepEqual(r1.session, guestSession);
+    assert.equal(r1.pendingGuestAdoption, null);
+    assert.equal(r1.staleAdoptIntent, false);
     assert.deepEqual(r2, r1);
     assert.equal(store.getItem(sessionStorageKey("115-3", "BM", "user-a")), null, "純讀取不應提前寫入 user scope");
+    assert.notEqual(loadAdoptIntent(store), null, "純讀取不應提前清除標記");
+
+    clearAdoptIntent(store);
+    assert.equal(loadAdoptIntent(store), null);
+  });
+
+  await test("沒標記但本機有可承接 guest 存檔 → 不自動承接，回傳需要確認（pendingGuestAdoption）", () => {
+    const store = createMemoryStorage();
+    const guestSession = makeSession(bmQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+    });
+    saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+
+    const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+    assert.equal(res.session, null);
+    assert.equal(res.adoptedFromGuest, false);
+    assert.deepEqual(res.pendingGuestAdoption, guestSession);
+    assert.equal(res.staleAdoptIntent, false);
+  });
+
+  await test("標記過期（> 30 分鐘）、卷別不同、startedAt／finishedAt 不同或損壞 → 不自動承接，回傳需要確認並標記 staleAdoptIntent", () => {
+    const guestSession = makeSession(bmQuestions, {
+      startedAt: NOW - 45 * 60 * 1000,
+      finishedAt: NOW - 35 * 60 * 1000,
+    });
+
+    const invalidCases: Array<{ label: string; setup: (s: ReturnType<typeof createMemoryStorage>) => void }> = [
+      {
+        label: "過期（超過 30 分鐘）",
+        setup: (s) =>
+          saveAdoptIntent(
+            {
+              paperSlug: "115-3",
+              groupId: "BM",
+              startedAt: guestSession.startedAt,
+              finishedAt: guestSession.finishedAt!,
+              createdAt: NOW - ADOPT_INTENT_MAX_AGE_MS - 1,
+            },
+            s,
+          ),
+      },
+      {
+        label: "卷別不同（groupId 不同）",
+        setup: (s) =>
+          saveAdoptIntent(
+            {
+              paperSlug: "115-3",
+              groupId: "FA",
+              startedAt: guestSession.startedAt,
+              finishedAt: guestSession.finishedAt!,
+              createdAt: NOW - 60_000,
+            },
+            s,
+          ),
+      },
+      {
+        label: "卷別不同（paperSlug 不同）",
+        setup: (s) =>
+          saveAdoptIntent(
+            {
+              paperSlug: "115-2",
+              groupId: "BM",
+              startedAt: guestSession.startedAt,
+              finishedAt: guestSession.finishedAt!,
+              createdAt: NOW - 60_000,
+            },
+            s,
+          ),
+      },
+      {
+        label: "startedAt 不同",
+        setup: (s) =>
+          saveAdoptIntent(
+            {
+              paperSlug: "115-3",
+              groupId: "BM",
+              startedAt: guestSession.startedAt + 1000,
+              finishedAt: guestSession.finishedAt!,
+              createdAt: NOW - 60_000,
+            },
+            s,
+          ),
+      },
+      {
+        label: "finishedAt 不同",
+        setup: (s) =>
+          saveAdoptIntent(
+            {
+              paperSlug: "115-3",
+              groupId: "BM",
+              startedAt: guestSession.startedAt,
+              finishedAt: guestSession.finishedAt! + 1000,
+              createdAt: NOW - 60_000,
+            },
+            s,
+          ),
+      },
+      {
+        label: "格式損壞的 JSON",
+        setup: (s) => s.setItem(ADOPT_INTENT_STORAGE_KEY, "{broken"),
+      },
+    ];
+
+    for (const c of invalidCases) {
+      const store = createMemoryStorage();
+      saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+      c.setup(store);
+
+      const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+      assert.equal(res.session, null, `${c.label}：不應自動承接`);
+      assert.equal(res.adoptedFromGuest, false, `${c.label}：adoptedFromGuest 應為 false`);
+      assert.deepEqual(res.pendingGuestAdoption, guestSession, `${c.label}：應回傳需要確認`);
+      assert.equal(res.staleAdoptIntent, true, `${c.label}：應標記 staleAdoptIntent 供 effect 清除`);
+      assert.notEqual(store.getItem(ADOPT_INTENT_STORAGE_KEY), null, `${c.label}：純讀取不應直接刪 storage`);
+    }
   });
 
   await test("未登入（userId 空或 guest）直接讀 guest scope，不標記 adoptedFromGuest", () => {
@@ -243,11 +379,12 @@ async function main() {
 
     const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
     assert.equal(res.adoptedFromGuest, false);
+    assert.equal(res.pendingGuestAdoption, null);
     assert.deepEqual(res.session, userInProgress);
     assert.deepEqual(loadSession("115-3", "BM", bmQuestions, GUEST_STORAGE_SCOPE, store), guestFinished);
   });
 
-  await test("帳號本卷已有「已完成」存檔時絕不覆蓋", () => {
+  await test("帳號本卷已有「已完成」存檔時絕不覆蓋、不提示", () => {
     const store = createMemoryStorage();
     const userFinished = makeSession(bmQuestions, {
       startedAt: NOW - 3_600_000,
@@ -264,6 +401,7 @@ async function main() {
 
     const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
     assert.equal(res.adoptedFromGuest, false);
+    assert.equal(res.pendingGuestAdoption, null);
     assert.deepEqual(res.session, userFinished);
   });
 

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  BookmarkCheck,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -24,6 +25,7 @@ import { markAnswersDirty } from "@/lib/answer-refresh";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
 import {
+  clearAdoptIntent,
   clearMatchingGuestSession,
   clearSession,
   createSession,
@@ -32,12 +34,14 @@ import {
   loadSession,
   remainingMs,
   resolveSessionForUser,
+  saveAdoptIntent,
   saveSession,
   type ExamSession,
   type Mark,
 } from "@/lib/mock-exam/session";
 import { useIsClient } from "@/lib/use-is-client";
 import { PageLoader } from "@/components/ui/PageLoader";
+import { Button } from "@/components/ui/primitives";
 import { AnswerSheet } from "./AnswerSheet";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { MARK_OPTIONS } from "./marks";
@@ -74,6 +78,15 @@ function formatClock(ms: number) {
   return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
+function formatFinishedAt(ts: number) {
+  const d = new Date(ts);
+  const month = d.getMonth() + 1;
+  const day = d.getDate();
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${month}/${day} ${hh}:${mm}`;
+}
+
 function recordedFlagKey(
   storageScope: string | undefined,
   paperSlug: string,
@@ -98,6 +111,10 @@ interface InitialState {
   saved: ExamSession | null;
   /** 是否剛承接同一卷的未登入已交卷存檔，待成功寫入帳號後清除 guest 存檔 */
   adoptedFromGuest: boolean;
+  /** 本機有可承接但未經成績頁登入意圖的 guest 存檔，須在確認頁詢問使用者 */
+  pendingGuestAdoption: ExamSession | null;
+  /** 是否有過期或不一致的登入意圖標記待清除 */
+  staleAdoptIntent: boolean;
 }
 
 /** 從 localStorage 回復上次的狀態(只會在 client 呼叫) */
@@ -111,22 +128,57 @@ function restore(
 ): InitialState {
   const resolved = simplified
     ? resolveSessionForUser(paperSlug, groupId, questions, userId)
-    : { session: loadSession(paperSlug, groupId, questions, storageScope), adoptedFromGuest: false };
+    : {
+        session: loadSession(paperSlug, groupId, questions, storageScope),
+        adoptedFromGuest: false,
+        pendingGuestAdoption: null,
+        staleAdoptIntent: false,
+      };
   const existing = resolved.session;
-  if (!existing) return { phase: "confirm", session: null, saved: null, adoptedFromGuest: false };
+  if (!existing) {
+    return {
+      phase: "confirm",
+      session: null,
+      saved: null,
+      adoptedFromGuest: false,
+      pendingGuestAdoption: resolved.pendingGuestAdoption,
+      staleAdoptIntent: resolved.staleAdoptIntent,
+    };
+  }
   if (existing.finishedAt) {
     // 已交卷過：直接回到成績頁，重新整理不會把成績弄丟
     // 選了不顯示成績的（獨立考場站），回到「本節考試結束」頁，不直接跳成績
     const phase = !simplified && existing.showScore === false ? "ended" : "result";
-    return { phase, session: existing, saved: null, adoptedFromGuest: resolved.adoptedFromGuest };
+    return {
+      phase,
+      session: existing,
+      saved: null,
+      adoptedFromGuest: resolved.adoptedFromGuest,
+      pendingGuestAdoption: null,
+      staleAdoptIntent: resolved.staleAdoptIntent,
+    };
   }
   if (remainingMs(existing, Date.now()) <= 0) {
     // 離開期間時間已到：比照時間到自動交卷（主站 simplified 直接進成績頁，考場模式進結束頁）
     const finished = { ...existing, finishedAt: existing.startedAt + EXAM_DURATION_MS };
     saveSession(paperSlug, groupId, finished, storageScope);
-    return { phase: simplified ? "result" : "ended", session: finished, saved: null, adoptedFromGuest: false };
+    return {
+      phase: simplified ? "result" : "ended",
+      session: finished,
+      saved: null,
+      adoptedFromGuest: false,
+      pendingGuestAdoption: null,
+      staleAdoptIntent: resolved.staleAdoptIntent,
+    };
   }
-  return { phase: "confirm", session: null, saved: existing, adoptedFromGuest: false };
+  return {
+    phase: "confirm",
+    session: null,
+    saved: existing,
+    adoptedFromGuest: false,
+    pendingGuestAdoption: null,
+    staleAdoptIntent: resolved.staleAdoptIntent,
+  };
 }
 
 /**
@@ -180,6 +232,9 @@ function ExamRunner({
   const [session, setSession] = useState<ExamSession | null>(initial.session);
   const [saved, setSaved] = useState<ExamSession | null>(initial.saved);
   const [adoptedFromGuest, setAdoptedFromGuest] = useState(initial.adoptedFromGuest);
+  const [pendingGuest, setPendingGuest] = useState<ExamSession | null>(
+    initial.pendingGuestAdoption,
+  );
   const [adoptedSaved, setAdoptedSaved] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -233,6 +288,13 @@ function ExamRunner({
     };
   }, []);
 
+  // 過期或與本卷 guest 存檔不一致的登入意圖標記在 effect 清除，維持 resolveSessionForUser 純讀取
+  useEffect(() => {
+    if (canSaveToAccount && initial.staleAdoptIntent) {
+      clearAdoptIntent();
+    }
+  }, [canSaveToAccount, initial.staleAdoptIntent]);
+
   const finishedAt = session?.finishedAt;
   useEffect(() => {
     if (!canSaveToAccount || !session || !finishedAt) return;
@@ -246,6 +308,7 @@ function ExamRunner({
       recordedSessionsRef.current.add(flag);
       if (adoptedFromGuest) {
         clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, finishedAt);
+        clearAdoptIntent();
       }
       return;
     }
@@ -259,6 +322,7 @@ function ExamRunner({
       recordedSessionsRef.current.add(flag);
       if (adoptedFromGuest) {
         clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, finishedAt);
+        clearAdoptIntent();
       }
       return;
     }
@@ -289,6 +353,9 @@ function ExamRunner({
           session.startedAt,
           finishedAt,
         );
+        if (adoptedFromGuest || clearedGuest) {
+          clearAdoptIntent();
+        }
         markAnswersDirty();
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
@@ -334,6 +401,9 @@ function ExamRunner({
             session.startedAt,
             finishedAt,
           );
+          if (adoptedFromGuest || clearedGuest) {
+            clearAdoptIntent();
+          }
           recordedSessionsRef.current.add(flag);
           if (mountedRef.current && activeFlagRef.current === flag) {
             setSaveStatus("saved");
@@ -392,6 +462,41 @@ function ExamRunner({
     [session, questions],
   );
 
+  const pendingGuestSummary = useMemo(() => {
+    if (!pendingGuest || pendingGuest.finishedAt === null) return null;
+    const graded = gradeSession(pendingGuest, questions);
+    return {
+      finishedAtLabel: formatFinishedAt(pendingGuest.finishedAt),
+      correct: graded.correct,
+    };
+  }, [pendingGuest, questions]);
+
+  const adoptPendingGuest = useCallback(() => {
+    if (!pendingGuest || pendingGuest.finishedAt === null) return;
+    const hasAnswered = questions.some((q) => Boolean(pendingGuest.answers[q.id]));
+    setSession(pendingGuest);
+    setSaved(null);
+    setAdoptedFromGuest(true);
+    setPendingGuest(null);
+    setDialog(null);
+    setSaveStatus(canSaveToAccount && hasAnswered ? "saving" : "idle");
+    setPhase("result");
+    window.scrollTo(0, 0);
+  }, [pendingGuest, questions, canSaveToAccount]);
+
+  const discardPendingGuest = useCallback(() => {
+    if (!pendingGuest) return;
+    clearMatchingGuestSession(
+      paperSlug,
+      groupId,
+      questions,
+      pendingGuest.startedAt,
+      pendingGuest.finishedAt,
+    );
+    clearAdoptIntent();
+    setPendingGuest(null);
+  }, [pendingGuest, paperSlug, groupId, questions]);
+
   /** 開始作答(60 分鐘從這時起算)；resume 時先檢查剩餘時間，已歸零則直接交卷 */
   const start = useCallback(
     (resume: boolean) => {
@@ -443,11 +548,13 @@ function ExamRunner({
   function restart() {
     if (adoptedFromGuest && session) {
       clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, session.finishedAt);
+      clearAdoptIntent();
     }
     clearSession(paperSlug, groupId, storageScope);
     setSession(null);
     setSaved(null);
     setAdoptedFromGuest(false);
+    setPendingGuest(null);
     setAdoptedSaved(false);
     setSaveStatus("idle");
     setPhase("confirm");
@@ -481,6 +588,9 @@ function ExamRunner({
         count={questions.length}
         saved={saved}
         now={now}
+        pendingGuestSummary={pendingGuestSummary}
+        onAdoptGuest={adoptPendingGuest}
+        onDiscardGuest={discardPendingGuest}
         onStart={() => (saved ? setDialog("restart") : proceedToScoreOptions())}
         onResume={() => start(true)}
         dialog={dialog === "restart"}
@@ -535,6 +645,19 @@ function ExamRunner({
         onRestart={restart}
         saveStatus={canSaveToAccount ? saveStatus : "idle"}
         loginNextPath={simplified && !userId ? `/mock-exam/${paperSlug}/${groupId}` : undefined}
+        onBeforeLogin={
+          simplified && !userId && session.finishedAt !== null
+            ? () => {
+                saveAdoptIntent({
+                  paperSlug,
+                  groupId,
+                  startedAt: session.startedAt,
+                  finishedAt: session.finishedAt!,
+                  createdAt: Date.now(),
+                });
+              }
+            : undefined
+        }
         adoptedSaved={adoptedSaved}
       />
     );
@@ -828,6 +951,9 @@ function ConfirmScreen({
   count,
   saved,
   now,
+  pendingGuestSummary,
+  onAdoptGuest,
+  onDiscardGuest,
   onStart,
   onResume,
   dialog,
@@ -839,6 +965,9 @@ function ConfirmScreen({
   count: number;
   saved: ExamSession | null;
   now: number;
+  pendingGuestSummary: { finishedAtLabel: string; correct: number } | null;
+  onAdoptGuest: () => void;
+  onDiscardGuest: () => void;
   onStart: () => void;
   onResume: () => void;
   dialog: boolean;
@@ -848,6 +977,38 @@ function ConfirmScreen({
   const savedAnswered = saved ? Object.keys(saved.answers).length : 0;
   return (
     <div className="mx-auto max-w-2xl">
+      {pendingGuestSummary && (
+        <section
+          aria-label="尚未存進帳號的作答"
+          className="mb-4 flex flex-col gap-4 rounded-card border border-line bg-card p-5"
+        >
+          <div className="flex items-start gap-3">
+            <span
+              aria-hidden="true"
+              className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-btn bg-blue-light text-blue-deep"
+            >
+              <BookmarkCheck size={18} />
+            </span>
+            <div className="space-y-1">
+              <h2 className="text-ui font-semibold text-ink-strong">
+                這台裝置有一份還沒存進帳號的作答
+              </h2>
+              <p className="text-meta text-ink-muted">
+                {pendingGuestSummary.finishedAtLabel} 交卷，{pendingGuestSummary.correct}／{count}{" "}
+                題。如果是你本人作答，可以存進目前登入的帳號
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2.5 sm:pl-12">
+            <Button variant="primary" size="md" onClick={onAdoptGuest}>
+              存進我的帳號
+            </Button>
+            <Button variant="gray" size="md" onClick={onDiscardGuest}>
+              不是我的，刪除
+            </Button>
+          </div>
+        </section>
+      )}
       <div className="rounded-card border border-card-border bg-card p-6 sm:p-8">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-strong">
           <dt className="text-muted">考試名稱</dt>

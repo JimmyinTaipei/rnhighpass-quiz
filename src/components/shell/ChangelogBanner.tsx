@@ -42,31 +42,35 @@ function subscribe(callback: () => void): () => void {
 
 /**
  * 主站頂端版本更新通知橫條：
- * 讀取 src/data/changelog.ts 最新一筆更新紀錄，未讀時顯示；
- * 點擊連結跳轉 /changelog 或點擊右側關閉按鈕皆會將版本鍵寫入 localStorage 標記已讀。
+ * 讀取 src/data/changelog.ts 最新一筆更新紀錄；
+ * - 首次造訪（localStorage 尚未有紀錄）時不顯示，並於 effect 寫入最新版本鍵避免打擾新訪客；
+ * - 回訪者（已有舊版本鍵且不等於最新版本鍵）時顯示；
+ * - 在 /changelog、點擊連結或點擊右側關閉按鈕皆會將版本鍵寫入 localStorage 標記已讀。
  */
 export function ChangelogBanner() {
   const pathname = usePathname();
   const latest = latestChangelogEntry();
   const latestKey = latest ? changelogEntryKey(latest) : null;
 
-  // SSR 回傳 latestKey（視為已讀不顯示），避免 hydration mismatch
+  // SSR 回傳 latestKey（視為已讀不顯示），避免 hydration mismatch；
+  // client 首次造訪讀到 null 時也不渲染（避免首幀閃出），再由下方 effect 寫入 latestKey
   const dismissedKey = useSyncExternalStore(
     subscribe,
     readDismissedKey,
     () => latestKey,
   );
 
-  // 已在 /changelog 頁面上時自動標記最新一筆已讀
+  // 首次造訪（key 不存在）或在 /changelog 頁面上時自動寫入最新版本鍵
   useEffect(() => {
-    if (latestKey && pathname === "/changelog" && dismissedKey !== latestKey) {
+    if (!latestKey) return;
+    if (dismissedKey === null || (pathname === "/changelog" && dismissedKey !== latestKey)) {
       markChangelogDismissed(latestKey);
     }
   }, [latestKey, pathname, dismissedKey]);
 
   if (!latest || !latestKey) return null;
   if (pathname === "/changelog") return null;
-  if (dismissedKey === latestKey) return null;
+  if (dismissedKey === null || dismissedKey === latestKey) return null;
 
   const summary = latest.items[0]?.text ?? "查看最新功能與使用改善";
   const handleMarkRead = () => markChangelogDismissed(latestKey);
