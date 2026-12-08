@@ -87,8 +87,7 @@ export function ChapterSectionList({
   return (
     <div className={compact ? "mt-2.5" : "mt-4"}>
       <p className="mb-1.5 text-meta font-medium text-ink-muted">
-        讀這幾段
-        <span className="ml-1.5 font-normal tabular-nums">{sections.length}</span>
+        讀這 <span className="tabular-nums">{sections.length}</span> 段
       </p>
       <ul
         aria-label="對應知識頁段落"

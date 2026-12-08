@@ -16,6 +16,7 @@ import {
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
   REPORT_STATUS_LABELS,
+  ADMIN_SETTABLE_REPORT_STATUSES,
   type ReportCategory,
   type ReportStatus,
 } from "./report-fields";
@@ -39,7 +40,7 @@ import {
   runGuardedSubmitAnswers,
   type DeleteMyDataResult,
 } from "./account-guard";
-import { deleteUserDataWithRpcFallback, isFavoritesLimitError } from "./db-errors";
+import { deleteUserDataWithRpcFallback, isFavoritesLimitError, isMissingRpcFunctionError } from "./db-errors";
 import {
   applyQuestionEdit,
   applyTableEdit,
@@ -669,7 +670,11 @@ export async function updateReportStatus(
 ): Promise<{ ok: boolean; reason?: string }> {
   const auth = await requireAdmin();
   if (!auth.ok) return { ok: false, reason: auth.reason };
-  if (!Number.isInteger(reportId) || !(status in REPORT_STATUS_LABELS)) {
+  if (
+    !Number.isInteger(reportId) ||
+    !(status in REPORT_STATUS_LABELS) ||
+    !ADMIN_SETTABLE_REPORT_STATUSES.includes(status as ReportStatus)
+  ) {
     return { ok: false, reason: "格式錯誤" };
   }
   const note = typeof adminNote === "string" ? adminNote.trim().slice(0, 2000) : "";
@@ -684,6 +689,32 @@ export async function updateReportStatus(
     .select("id");
   if (error) return { ok: false, reason: error.message };
   if (!data || data.length === 0) return { ok: false, reason: "沒有寫入權限" };
+  refresh();
+  return { ok: true };
+}
+
+/**
+ * 使用者撤回自己「待處理」的回報（批次 21d，migration 0024 的 withdraw_report RPC）。
+ * 只能撤回自己的、狀態為 new 的；不給使用者 DELETE／UPDATE 權限，撤回後列仍保留。
+ * RPC 不存在（0024 還沒套用）時回 code "unavailable"，前端會隱藏撤回鈕。
+ */
+export async function withdrawReport(
+  reportId: number,
+): Promise<{ ok: boolean; reason?: string; code?: "unavailable" | "not_pending" | "not_logged_in" }> {
+  if (!Number.isInteger(reportId) || reportId <= 0) return { ok: false, reason: "格式錯誤" };
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("withdraw_report", { report_id: reportId });
+  if (error) {
+    if (isMissingRpcFunctionError(error, "withdraw_report")) {
+      return { ok: false, code: "unavailable", reason: "目前還不能撤回回報" };
+    }
+    if ((error.message ?? "").includes("not_logged_in")) {
+      return { ok: false, code: "not_logged_in", reason: "請先登入" };
+    }
+    return { ok: false, reason: "撤回失敗，請稍後再試" };
+  }
+  // RPC 回 false：不是自己的、已經被處理、或不存在
+  if (data !== true) return { ok: false, code: "not_pending", reason: "這則回報已經被處理，不能撤回" };
   refresh();
   return { ok: true };
 }

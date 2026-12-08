@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import {
+  ArrowLeft,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -15,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
+import { WrongQuestionList } from "./WrongQuestionList";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
@@ -43,7 +45,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
-import { Button, Card, Checkbox, EmptyState, IconButton, LinkButton, SectionTitle, Stat, Switch, buttonClass } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, EmptyState, IconButton, LinkButton, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
@@ -178,8 +180,14 @@ function ChapterQuizRunnerInner({
   const [dialog, setDialog] = useState<Dialog>(null);
   const [tipDismissed, setTipDismissed] = useState(false);
   const [recordOnLeave, setRecordOnLeave] = useState(true);
-  // 開始作答後就固定對答時機，避免中途切換讓「已看過詳解」的題目變得可以改答
+  // 開始作答後固定這一輪的對答時機（只存在這一輪的前端狀態，不寫偏好、不碰資料庫）。
+  // 21c：可以在「作答設定」切換，但要先經過確認視窗（switchFeedback）
   const [lockedFeedback, setLockedFeedback] = useState<Preferences["feedback"] | null>(null);
+  // 「立即顯示 → 交卷後顯示」之前已經看過答案的題目：不受影響，維持已揭曉、以第一次作答為準
+  const [seenIds, setSeenIds] = useState<ReadonlySet<string>>(() => new Set());
+  // 「交卷後顯示 → 立即顯示」之後不能再改回（計分方式已經變了）
+  const [feedbackSwitchedToImmediate, setFeedbackSwitchedToImmediate] = useState(false);
+  const [pendingFeedback, setPendingFeedback] = useState<Preferences["feedback"] | null>(null);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
@@ -190,17 +198,22 @@ function ChapterQuizRunnerInner({
   );
 
   const feedback = lockedFeedback ?? prefs.feedback;
-  const immediate = feedback === "immediate";
   const question = questions[index];
+  /** 這一題是不是「立即對答」：整輪設定為立即，或切換前已經看過答案 */
+  const isImmediate = useCallback(
+    (id: string) => feedback === "immediate" || seenIds.has(id),
+    [feedback, seenIds],
+  );
+  const immediate = question ? isImmediate(question.id) : feedback === "immediate";
   const current = answers[question?.id] ?? { selected: null, first: null };
   const revealed = immediate && current.selected !== null;
 
   /** 要記錄的答案：立即對答用第一次，交卷後對答用最後一次 */
   const recordedChoice = useCallback(
-    (a: AnswerState | undefined) => (a ? (immediate ? a.first : a.selected) : null),
-    [immediate],
+    (a: AnswerState | undefined, id: string) => (a ? (isImmediate(id) ? a.first : a.selected) : null),
+    [isImmediate],
   );
-  const answeredCount = questions.filter((q) => recordedChoice(answers[q.id]) !== null).length;
+  const answeredCount = questions.filter((q) => recordedChoice(answers[q.id], q.id) !== null).length;
 
   useEffect(() => {
     if (!recentActivity || answeredCount < 1) return;
@@ -257,7 +270,7 @@ function ChapterQuizRunnerInner({
   const pendingRows = useCallback((): AnswerRow[] => {
     const { answers: a, recordedChoice: pick } = latest.current;
     return questions.flatMap((q) => {
-      const choice = pick(a[q.id]);
+      const choice = pick(a[q.id], q.id);
       if (choice === null || recordedRef.current.has(q.id)) return [];
       return [{ questionId: q.id, selectedOption: choice, isCorrect: isAnswerCorrect(q.answer, choice) }];
     });
@@ -376,10 +389,10 @@ function ChapterQuizRunnerInner({
     const onFlushed = () => {
       const remainingIds = new Set(readOutbox(latest.current.userId).map((e) => e.questionId));
       const { answers: a, recordedChoice: pick } = latest.current;
-      const stillPending = questions.some((q) => pick(a[q.id]) !== null && remainingIds.has(q.id));
+      const stillPending = questions.some((q) => pick(a[q.id], q.id) !== null && remainingIds.has(q.id));
       if (!stillPending) {
         questions.forEach((q) => {
-          if (pick(a[q.id]) !== null) recordedRef.current.add(q.id);
+          if (pick(a[q.id], q.id) !== null) recordedRef.current.add(q.id);
         });
         setSaveStatus("saved");
         setSaveMessage(null);
@@ -527,10 +540,50 @@ function ChapterQuizRunnerInner({
     setFinished(false);
     setFinishedAt(null);
     setLockedFeedback(null);
+    setSeenIds(new Set());
+    setFeedbackSwitchedToImmediate(false);
+    setPendingFeedback(null);
     setStartedAt(Date.now());
     setNow(Date.now());
     setOrders(Object.fromEntries(questions.map((q) => [q.id, shuffledOptionOrder(q)])));
     setRound((r) => r + 1);
+  };
+
+  /**
+   * 作答中切換「答案顯示」（21c）：只改這一輪的前端狀態。
+   * 還沒作答時沒有東西會變，直接改偏好；已有作答時要先過確認視窗（requestFeedbackSwitch → confirmFeedbackSwitch）。
+   */
+  const requestFeedbackSwitch = (target: Preferences["feedback"]) => {
+    if (target === feedback) return;
+    if (lockedFeedback === null) {
+      setPreference("feedback", target);
+      return;
+    }
+    setPendingFeedback(target);
+  };
+  const confirmFeedbackSwitch = () => {
+    const target = pendingFeedback;
+    setPendingFeedback(null);
+    if (!target || target === feedback) return;
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    if (target === "immediate") {
+      // 已作答的題目從現在起算「立即對答」：紀錄以第一次作答為準，所以把第一次對齊目前的答案，
+      // 避免交卷前改過答案的題目，紀錄突然跳回舊答案
+      setAnswers((prev) =>
+        Object.fromEntries(
+          Object.entries(prev).map(([id, a]) => [id, a.selected === null ? a : { ...a, first: a.selected }]),
+        ),
+      );
+      setFeedbackSwitchedToImmediate(true);
+    } else {
+      // 已經看過答案的題目不受影響：維持已揭曉、不能改答
+      setSeenIds((prev) => {
+        const next = new Set(prev);
+        for (const q of questions) if (answers[q.id]?.selected != null) next.add(q.id);
+        return next;
+      });
+    }
+    setLockedFeedback(target);
   };
 
   // 畫面上的選項順序(與 QuestionCard 的顯示規則一致)，快捷鍵 1–4 / A–D 依此對應
@@ -623,7 +676,7 @@ function ChapterQuizRunnerInner({
   if (finished) {
     const total = questions.length;
     const results = questions.map((q) => {
-      const choice = recordedChoice(answers[q.id]);
+      const choice = recordedChoice(answers[q.id], q.id);
       return { q, choice, correct: choice !== null && isAnswerCorrect(q.answer, choice) };
     });
     const correctCount = results.filter((r) => r.correct).length;
@@ -635,6 +688,12 @@ function ChapterQuizRunnerInner({
 
     return (
       <div>
+        {/* 回到開始這輪測驗的頁面（21c）；位置同全站返回鍵：左上角 */}
+        <div className="mb-2">
+          <LinkButton href={reviewHref} variant="plain" icon={ArrowLeft} className="-ml-2">
+            返回
+          </LinkButton>
+        </div>
         <h1 className="mb-4 text-display font-bold text-ink-strong">測驗結束</h1>
         {/* 2026-12-04 B2 第 4 組(使用者選 A)：成績放大成一張卡，數字用統計頁同一個 Stat */}
         <Card className="mb-6">
@@ -690,37 +749,23 @@ function ChapterQuizRunnerInner({
           )}
         </Card>
 
-        <div className="mb-6">
-          <AnswerSheet
-            cells={results.map((r, i) => ({
-              id: r.q.id,
-              number: i + 1,
-              answer: r.choice ?? "",
-              outcome: r.choice === null ? "unanswered" : r.correct ? "correct" : "wrong",
-              correctAnswer: r.q.answer,
-            }))}
-            onSelect={(id) => document.getElementById(`result-${id}`)?.scrollIntoView({ behavior: "smooth" })}
-          />
-        </div>
-
-        {wrong.length > 0 && (
-          <div className="mb-6">
-            <SectionTitle>答錯的題目（{wrong.length} 題）</SectionTitle>
-            {wrong.map(({ q, choice }) => (
-              <div key={q.id} id={`result-${q.id}`} className="scroll-mt-20">
-                <QuestionCard
-                  question={q}
-                  mode="quiz"
-                  isLoggedIn={false}
-                  revealAnswer={choice ?? undefined}
-                  knowledge={knowledgeByQuestion?.[q.id]}
-                  devMode={devMode}
-                  previewMode={isPreviewMode}
-                />
-              </div>
-            ))}
-          </div>
-        )}
+        <WrongQuestionList
+          sheetCells={results.map((r, i) => ({
+            id: r.q.id,
+            number: i + 1,
+            answer: r.choice ?? "",
+            outcome: r.choice === null ? "unanswered" : r.correct ? "correct" : "wrong",
+            correctAnswer: r.q.answer,
+          }))}
+          wrong={wrong.map(({ q, choice }) => ({
+            q,
+            choice,
+            number: questions.indexOf(q) + 1,
+          }))}
+          knowledgeByQuestion={knowledgeByQuestion}
+          devMode={devMode}
+          previewMode={isPreviewMode}
+        />
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={retry} className={grayBtn}>
             重測一次
@@ -738,15 +783,16 @@ function ChapterQuizRunnerInner({
   const isLast = index === questions.length - 1;
   const sheetCells: AnswerSheetCell[] = questions.map((q, i) => {
     const a = answers[q.id];
-    const choice = recordedChoice(a);
+    const choice = recordedChoice(a, q.id);
+    const qImmediate = isImmediate(q.id);
     // 交卷後對答：顯示畫面上的字母(選項可能打亂)；立即對答已揭曉，顯示原始字母並標對錯
     const order = prefs.shuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : OPTION_KEYS;
-    const shown = choice === null ? "" : immediate ? choice : OPTION_KEYS[order.indexOf(choice)];
+    const shown = choice === null ? "" : qImmediate ? choice : OPTION_KEYS[order.indexOf(choice)];
     return {
       id: q.id,
       number: i + 1,
       answer: shown,
-      outcome: immediate && choice !== null ? (isAnswerCorrect(q.answer, choice) ? "correct" : "wrong") : undefined,
+      outcome: qImmediate && choice !== null ? (isAnswerCorrect(q.answer, choice) ? "correct" : "wrong") : undefined,
     };
   });
 
@@ -864,7 +910,7 @@ function ChapterQuizRunnerInner({
                 <span className="md:hidden"> / {questions.length}</span>
                 <span className="hidden md:inline"> 題・共 {questions.length} 題</span>
               </span>
-              {recordedChoice(current) === null && <span className="ml-1 hidden text-meta text-ink-muted md:inline">未答</span>}
+              {recordedChoice(current, question.id) === null && <span className="ml-1 hidden text-meta text-ink-muted md:inline">未答</span>}
             </span>
             <ChevronDown size={16} aria-hidden className="text-ink-muted" />
             <select
@@ -875,7 +921,7 @@ function ChapterQuizRunnerInner({
             >
               {questions.map((q, i) => (
                 <option key={q.id} value={i}>
-                  第 {i + 1} 題{recordedChoice(answers[q.id]) === null ? "（未答）" : ""}
+                  第 {i + 1} 題{recordedChoice(answers[q.id], q.id) === null ? "（未答）" : ""}
                 </option>
               ))}
             </select>
@@ -928,16 +974,22 @@ function ChapterQuizRunnerInner({
         <div className="px-4 pb-4">
         <SettingRow
           label="答案顯示"
-          hint={lockedFeedback ? "已開始作答，這一輪不能切換" : "立即顯示：選了馬上看答案與詳解；交卷後顯示：像模擬考，交卷前可以改答"}
+          hint={
+            feedbackSwitchedToImmediate
+              ? "這一輪已改成立即顯示，不能再改回交卷後顯示"
+              : lockedFeedback
+                ? "已開始作答，切換前會先確認"
+                : "立即顯示：選了馬上看答案與詳解；交卷後顯示：像模擬考，交卷前可以改答"
+          }
         >
           <div className="segmented">
             {(["immediate", "end"] as const).map((f) => (
               <button
                 key={f}
                 type="button"
-                disabled={lockedFeedback !== null}
+                disabled={feedbackSwitchedToImmediate}
                 aria-pressed={feedback === f}
-                onClick={() => setPreference("feedback", f)}
+                onClick={() => requestFeedbackSwitch(f)}
                 className="disabled:opacity-50"
               >
                 {f === "immediate" ? "立即顯示" : "交卷後顯示"}
@@ -970,6 +1022,27 @@ function ChapterQuizRunnerInner({
         <p className="mt-3 text-meta text-ink-muted">設定會記在這台裝置上，下次練習沿用。</p>
         </div>
       </Sheet>
+
+      {/* 切換答案顯示：確定在右、取消在左（21a 規則）。關閉動畫期間文字不能消失，所以文案依 pendingFeedback 或目前設定 */}
+      <Dialog
+        open={pendingFeedback !== null}
+        title="切換答案顯示方式？"
+        onClose={() => setPendingFeedback(null)}
+        actions={
+          <>
+            <Button size="lg" onClick={() => setPendingFeedback(null)}>
+              取消
+            </Button>
+            <Button variant="primary" size="lg" onClick={confirmFeedbackSwitch}>
+              確定切換
+            </Button>
+          </>
+        }
+      >
+        {(pendingFeedback ?? (feedback === "immediate" ? "end" : "immediate")) === "immediate"
+          ? `切換後，已作答的 ${answeredCount} 題會馬上顯示對錯，這一輪不能再改回「交卷後顯示」的計分方式。確定切換？`
+          : "切換後，接下來的題目要交卷才會顯示對錯，已看過答案的題目不受影響。確定切換？"}
+      </Dialog>
 
       <Dialog
         open={dialog === "shortcuts"}

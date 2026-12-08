@@ -50,9 +50,11 @@ type RegisterHooksFn = (hooks: {
 const {
   computeEarliestReportRetryAt,
   countUnicodeChars,
+  ADMIN_SETTABLE_REPORT_STATUSES,
   formatReportRateLimitMessage,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
+  REPORT_STATUS_LABELS,
   sliceUnicodeChars,
 } = (await import("../src/lib/report-fields")) as typeof ReportFieldsMod;
 
@@ -113,4 +115,12 @@ test("不足 20 筆在最近 24 小時內時回傳 null", () => {
   assert.equal(computeEarliestReportRetryAt(list, now), null);
 });
 
-console.log(`\n全部通過：${passed} 項 18c 回報測試`);
+console.log("\n=== 3. 21d：撤回回報狀態 ===");
+
+test("「已撤回」是正式狀態，管理端不能手動設成已撤回", () => {
+  assert.equal(REPORT_STATUS_LABELS.withdrawn, "已撤回");
+  assert.ok(!ADMIN_SETTABLE_REPORT_STATUSES.includes("withdrawn"));
+  assert.deepEqual([...ADMIN_SETTABLE_REPORT_STATUSES], ["new", "resolved", "wontfix"]);
+});
+
+console.log(`\n全部通過：${passed} 項回報測試`);

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCurrentUser, getMyReports } from "@/lib/data";
+import { canWithdrawReports, getCurrentUser, getMyReports } from "@/lib/data";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS, SectionTitle } from "@/components/ui/primitives";
 import { ReportForm } from "@/components/report/ReportForm";
@@ -14,6 +14,8 @@ export const metadata = {
 export default async function ReportPage() {
   const user = await getCurrentUser();
   const reports = user ? await getMyReports() : [];
+  // 有待處理的回報才需要知道「撤回」功能有沒有上線（migration 0024）；其他情況不多問一次
+  const canWithdraw = reports.some((r) => r.status === "new") ? await canWithdrawReports() : false;
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8">
@@ -25,7 +27,8 @@ export default async function ReportPage() {
         <ReportForm
           loggedIn={!!user}
           defaultCategory="site"
-          recentReportTimestamps={reports.map((r) => r.created_at)}
+          // 已撤回的不計入 24 小時 20 筆限額（0024），所以也不放進推算最早可再回報時間的清單
+          recentReportTimestamps={reports.filter((r) => r.status !== "withdrawn").map((r) => r.created_at)}
         />
         <p className="mt-6 text-meta text-ink-muted">
           想了解我們收集哪些資料？請看
@@ -39,7 +42,7 @@ export default async function ReportPage() {
       {user && (
         <Card>
           <SectionTitle className="mb-3">我的回報</SectionTitle>
-          <MyReportList reports={reports} />
+          <MyReportList reports={reports} canWithdraw={canWithdraw} />
         </Card>
       )}
     </main>

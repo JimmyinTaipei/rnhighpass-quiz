@@ -146,7 +146,8 @@ export function PaperGrid({
     <div className="space-y-4">
       {/* 圖例列：plan 模式顯示完整進度圖例；browse 模式依登入狀態顯示 */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-meta text-ink-muted">
-        <div className="flex flex-wrap items-center gap-3" aria-label="方格狀態圖例">
+        {/* 色塊用基礎醫學的考科色當示範（方格實際上依各考科自己的顏色），所以掛 data-group="BM" */}
+        <div data-group="BM" className="flex flex-wrap items-center gap-3" aria-label="方格狀態圖例">
           {displayProgress ? (
             <>
               <span className="inline-flex items-center gap-1.5">
@@ -159,17 +160,15 @@ export function PaperGrid({
               <span className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden
-                  className="inline-block size-3.5 rounded-chip border border-ink-muted bg-linear-to-r from-ink-muted from-50% to-transparent to-50%"
+                  className="inline-block size-3.5 rounded-chip border border-subj-accent bg-subj-light"
                 />
                 部分完成
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span
                   aria-hidden
-                  className="inline-flex size-3.5 items-center justify-center rounded-chip border border-ink-muted bg-ink-muted text-on-deep"
-                >
-                  <Check size={10} />
-                </span>
+                  className="inline-block size-3.5 rounded-chip border border-subj-deep bg-subj-deep"
+                />
                 已完成
               </span>
               {!isBrowse ? (

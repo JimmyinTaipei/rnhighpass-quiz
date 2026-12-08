@@ -2,17 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
-import { useHideOnScrollDown } from "@/lib/use-hide-on-scroll";
 
 /**
- * 右下角「回到頂端」。捲超過一個畫面高度才出現，往下捲(在讀內文)時收起、往上捲才出現，
- * 不擋字；手機放在底部頁籤上方。
+ * 右下角「回到頂端」。捲過約一個畫面高度就出現（批次 21c：以前往下捲時會收起，
+ * 使用者回報要捲到最底才看得到，改成一律顯示）；手機放在底部頁籤上方。
  * 偏好減少動態效果時直接跳到頂端，不用平滑捲動。
  */
 export function ScrollTopButton() {
   const [pastFirstScreen, setPastFirstScreen] = useState(false);
-  const hiddenByScroll = useHideOnScrollDown();
-  const show = pastFirstScreen && !hiddenByScroll;
+  const show = pastFirstScreen;
 
   useEffect(() => {
     const onScroll = () => setPastFirstScreen(window.scrollY > window.innerHeight);
