@@ -1,6 +1,8 @@
 # Worker 大小超限：改打包方式的計畫
 
 > 2026-10-27 建立。狀態：**已上線(版本 7925bdc4，知識頁 SSG)**
+>
+> 2026-12-08 起的部署指令（上傳預覽版 → 切正式 → 退回）見文末「部署流程（批次 17）」
 
 ## 問題
 
@@ -105,3 +107,44 @@
 - 29 項回歸與修改檔案 ESLint 通過；預覽、正式各 451 項 HTTP 檢查通過，詳見 [搜尋紀錄](search-audit.md#發布2026-11-03)
 - 正式網址：https://rnhighpass-quiz.jimmyni312.workers.dev；前版 `f7614464-4da9-49fb-87e7-e778ceffa957` 保留，模擬考站未變更
 - 搜尋等待畫面、返回閱讀位置與手機手感仍待人工驗收；其他知識頁 UI 修改留在工作區，未納入本次產物
+
+## 部署流程（批次 17，2026-12-08）
+
+部署拆成兩步：先上傳預覽版（不影響正式站），確認後再切正式。指令寫在 `scripts/cf-deploy.mjs`，`NODE_OPTIONS=--max-old-space-size=8192`、`CLOUDFLARE_ACCOUNT_ID` 腳本會自動帶（shell 已設定就用 shell 的；8 GB Mac 可先 `export NODE_OPTIONS=--max-old-space-size=6144`）
+
+### 事前準備（一次就好）
+
+- `.env.local` 加一行 `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=<openssl rand -base64 32 產生的值>`
+   1. 主工作區與固定部署 worktree（`../rnhighpass-quiz-deploy`）的 `.env.local` 要放**同一個值**，不要 commit、不要貼到聊天或文件
+   2. 這個金鑰是 Server Action ID 的鹽，也用來加密 Server Action 的閉包變數；固定之後沒變的頁面每次建置都一模一樣，上傳時會被 Cloudflare 跳過
+   3. 沒設也能部署，只是照舊全部重傳（build ID 退回 Next 預設的隨機值）
+   4. 換金鑰（例如懷疑外洩）＝下一次部署全部重傳一次、開著舊分頁的人按 Server Action 會失敗一次（和以前每次部署一樣），沒有其他影響
+
+### 一般部署
+
+1. `pnpm cf:upload`：建置＋上傳預覽版，最後印出建置與上傳秒數、上傳檔數、**Version ID**、**預覽網址**（tag 是 git 短 SHA，工作區有未 commit 改動時加 `-dirty`）
+2. 用預覽網址逐頁檢查（照以前的部署檢查清單）
+3. `pnpm cf:publish <Version ID>`：把正式流量 100% 切到這個版本（約 1 秒）；沒給 ID 會印用法並結束，不會自動選最新版
+4. 部署後跑 `pnpm clean:build` 清建置檔（`cf:upload` 不會自動清，方便預覽有問題時重新上傳）
+
+考場站（exam.rnhighpass.com，`SITE_MODE=mock`、`--env exam`）：`pnpm cf:upload:exam` → `pnpm cf:publish:exam <Version ID>`
+
+### 什麼時候還用 `pnpm cf:deploy`
+
+- 舊指令 `cf:deploy`（建置＋直接上線＋清建置檔）保留不動，適合不需要先看預覽、改動很小、想一步做完的情況
+- 一般部署建議用兩步流程：預覽確認過才切正式，出問題時正式站完全沒被碰到
+
+### 退回
+
+- `pnpm cf:rollback`（考場站 `pnpm cf:rollback:exam`）：列出最近 5 個版本與目前正式版本，印出退回指令範例，不會自動執行
+- 要退回時跑 `pnpm cf:publish <舊版本 ID>`（Cloudflare 保留最近 100 個版本可退回）
+
+### 為什麼能少傳
+
+- 12-08 以前每次建置 build ID 都是隨機的，2,264 個預產生頁快取（`cdn-cgi/_next_cache/<buildId>/…`，每頁的 HTML＋RSC）的內容都含 build ID；Server Action ID 也每次隨機，牽動約 30 個 js 檔名，所以就算只改一題，約 2,300 個檔案都要重傳
+- 現在 build ID 由「會進到 js 的輸入」算出雜湊（`src/`、套件、設定檔、環境變數、Server Action 金鑰，見 `scripts/build-id.mjs`）；題目（`public/content-data`）、知識頁全文（`public/knowledge-data`）、圖片與 `content/` 不算進去
+- 所以只改題目或知識頁時 build ID 不變，只有用到那些資料的頁面會變；改程式時 build ID 會變，全部頁面照舊重傳（這是正常的）
+- Cloudflare 依檔案內容雜湊判斷要不要上傳，所以只傳真的有變的檔案
+- 注意：如果之後在 `src/` 直接 `import` `public/` 底下的檔案，`build-id.mjs` 會自動把 `public/` 也算進 build ID（改題目就又會全部重傳，但不會出錯）
+- 量測數字與安全性說明見 `docs/specs/reports/report-17.md`
+
