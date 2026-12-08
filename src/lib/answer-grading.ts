@@ -42,7 +42,52 @@ export type AnswerLookup = (questionIds: string[]) => Promise<Map<string, string
 
 export type PrepareGradedResult =
   | { ok: true; rows: GradedAnswerRpcRow[] }
-  | { ok: false; reason: "too_many_rows" | "too_many_papers" };
+  | {
+      ok: false;
+      reason: "too_many_rows" | "too_many_papers" | "answer_data_unavailable";
+      retryable?: boolean;
+    };
+
+export interface SubmitAnswersResult {
+  ok: boolean;
+  reason?: string;
+  /** true 表示暫時性錯誤（網路、Supabase/RPC 暫時出錯、答案檔暫時讀不到），outbox 不消耗重試次數 */
+  retryable?: boolean;
+  /** 伺服器確認寫入資料庫的題號清單（前端只移除已確認收下的題目） */
+  acceptedIds?: string[];
+  /** 永久拒絕的題號清單（格式不符、考卷／題目不存在、資料庫過濾） */
+  rejectedIds?: string[];
+  /** 送進資料庫的合法題數（與 writtenCount 核對差額） */
+  expectedCount?: number;
+  /** 資料庫實際回報寫入的筆數 */
+  writtenCount?: number;
+}
+
+export interface RecordAnswersRpcError {
+  message: string;
+  code?: string | null;
+}
+
+export interface RecordAnswersRpcResponse {
+  data: unknown;
+  error: RecordAnswersRpcError | null;
+}
+
+/** 記錄單次 lookupAnswers 中「讀檔失敗／回空」的考卷集合，不改變回傳的 Map 結構以相容呼叫端 */
+const unavailablePapersByLookupResult = new WeakMap<Map<string, string>, ReadonlySet<string>>();
+
+export function getUnavailablePapersForLookup(
+  answers: Map<string, string>,
+): ReadonlySet<string> | undefined {
+  return unavailablePapersByLookupResult.get(answers);
+}
+
+/** 判斷 record_answers RPC 錯誤是否屬永久拒絕（參數錯誤／未登入），其餘視為暫時性錯誤 */
+export function isPermanentRecordAnswersRpcError(error: RecordAnswersRpcError): boolean {
+  if (error.code === "22023" || error.code === "42501") return true;
+  const msg = error.message ?? "";
+  return msg.startsWith("bad_row") || msg === "bad_rows" || msg === "not_logged_in";
+}
 
 export interface PrepareGradedOptions {
   /** meta.json 的有效考卷代號集合；不存在的考卷直接濾掉，不觸發讀檔 */
@@ -80,15 +125,23 @@ export function createCachedAnswerLookup(
       if (paper && !paperCache.has(paper)) missingPapers.add(paper);
     }
 
+    const unavailablePapers = new Set<string>();
     if (missingPapers.size > 0) {
       const loaded = await Promise.all(
         [...missingPapers].map(async (paperKey) => {
-          const questions = await loadPaper(paperKey);
-          return { paperKey, questions };
+          try {
+            const questions = await loadPaper(paperKey);
+            return { paperKey, questions };
+          } catch {
+            return { paperKey, questions: null };
+          }
         }),
       );
       for (const { paperKey, questions } of loaded) {
-        if (!questions || questions.length === 0) continue;
+        if (!questions || questions.length === 0) {
+          unavailablePapers.add(paperKey);
+          continue;
+        }
         const map = new Map<string, string>();
         for (const q of questions) map.set(q.id, q.answer);
         paperCache.set(paperKey, map);
@@ -102,6 +155,9 @@ export function createCachedAnswerLookup(
       const ans = paperCache.get(paper)?.get(id);
       if (ans !== undefined) answers.set(id, ans);
     }
+    if (unavailablePapers.size > 0) {
+      unavailablePapersByLookupResult.set(answers, unavailablePapers);
+    }
     return answers;
   };
 }
@@ -111,7 +167,8 @@ export function createCachedAnswerLookup(
  * - 單次筆數超過 maxRows（預設 1,000）→ 回傳 { ok: false, reason: "too_many_rows" }
  * - questionId 不符資料庫格式者丟棄
  * - selectedOption 經 trim().toUpperCase() 後非 A–D 者丟棄
- * - 若有提供 knownPapers（meta.json 考卷清單），不存在的考卷直接濾掉不讀檔
+ * - 若有提供 knownPapers（meta.json 考卷清單），不存在的考卷直接濾掉不讀檔；
+ *   已知考卷但答案檔暫時讀不到時，整批回傳 { ok: false, reason: "answer_data_unavailable", retryable: true } 且一筆都不寫
  * - 單次有效考卷數超過 maxPapers（預設 60）→ 回傳 { ok: false, reason: "too_many_papers" }
  * - 靜態題庫找不到該題者丟棄
  * - 忽略前端傳入的 isCorrect，改以題庫 answer＋isAnswerCorrect() 計算
@@ -140,11 +197,20 @@ export async function prepareGradedRows(
   }
   if (candidates.length === 0) return { ok: true, rows: [] };
 
+  const hasKnownPapers = Boolean(options?.knownPapers);
   if (options?.knownPapers) {
-    const known =
-      typeof options.knownPapers === "function"
-        ? await options.knownPapers()
-        : options.knownPapers;
+    let known: ReadonlySet<string>;
+    try {
+      known =
+        typeof options.knownPapers === "function"
+          ? await options.knownPapers()
+          : options.knownPapers;
+    } catch {
+      return { ok: false, reason: "answer_data_unavailable", retryable: true };
+    }
+    if (typeof options.knownPapers === "function" && known.size === 0) {
+      return { ok: false, reason: "answer_data_unavailable", retryable: true };
+    }
     candidates = candidates.filter((c) => known.has(c.paperKey));
     if (candidates.length === 0) return { ok: true, rows: [] };
   }
@@ -156,7 +222,23 @@ export async function prepareGradedRows(
   }
 
   const uniqueIds = [...new Set(candidates.map((c) => c.questionId))];
-  const answersById = await lookupAnswers(uniqueIds);
+  let answersById: Map<string, string>;
+  try {
+    answersById = await lookupAnswers(uniqueIds);
+  } catch {
+    return { ok: false, reason: "answer_data_unavailable", retryable: true };
+  }
+
+  if (hasKnownPapers) {
+    const unavailable = getUnavailablePapersForLookup(answersById);
+    if (unavailable && unavailable.size > 0) {
+      for (const paperKey of distinctPapers) {
+        if (unavailable.has(paperKey)) {
+          return { ok: false, reason: "answer_data_unavailable", retryable: true };
+        }
+      }
+    }
+  }
 
   const graded: GradedAnswerRpcRow[] = [];
   for (const { questionId, selectedOption } of candidates) {
@@ -169,4 +251,147 @@ export async function prepareGradedRows(
     });
   }
   return { ok: true, rows: graded };
+}
+
+/**
+ * 執行「評分 → 分批寫入 record_answers RPC → 核對寫入筆數」的核心流程，供 submitAnswers 與單元測試共用：
+ * - 已知考卷答案檔暫時讀不到 → retryable: true，一筆都不寫
+ * - RPC 暫時錯誤（5xx／逾時／連線）→ retryable: true，保留前面已成功批次的 acceptedIds
+ * - RPC 參數錯誤（bad_row／bad_rows）或題號不合法 → retryable: false
+ * - RPC 回傳寫入筆數少於送出的合法筆數 → 不回 ok: true，回報差額與已確認收下的 acceptedIds
+ */
+export async function executeGradedSubmit(
+  rows: readonly AnswerRowInput[],
+  lookupAnswers: AnswerLookup,
+  rpcRecordAnswers: (chunk: GradedAnswerRpcRow[]) => Promise<RecordAnswersRpcResponse>,
+  options?: PrepareGradedOptions,
+): Promise<SubmitAnswersResult> {
+  const prepared = await prepareGradedRows(rows, lookupAnswers, options);
+  if (!prepared.ok) {
+    return {
+      ok: false,
+      retryable: Boolean(prepared.retryable),
+      reason: prepared.reason,
+      acceptedIds: [],
+    };
+  }
+
+  const graded = prepared.rows;
+  const gradedIdSet = new Set(graded.map((r) => r.q));
+  const preRejectedIds = [
+    ...new Set(
+      rows
+        .map((r) => (r && typeof r.questionId === "string" ? r.questionId.trim() : ""))
+        .filter((id) => id.length > 0 && !gradedIdSet.has(id)),
+    ),
+  ];
+
+  if (graded.length === 0) {
+    if (rows.length === 0) {
+      return { ok: true, acceptedIds: [], expectedCount: 0, writtenCount: 0 };
+    }
+    return {
+      ok: false,
+      retryable: false,
+      reason: "invalid_question_ids",
+      acceptedIds: [],
+      rejectedIds: preRejectedIds,
+      expectedCount: rows.length,
+      writtenCount: 0,
+    };
+  }
+
+  const acceptedIdSet = new Set<string>();
+  const dbRejectedIdSet = new Set<string>();
+  let totalWritten = 0;
+  let hadDbMismatch = false;
+
+  for (let i = 0; i < graded.length; i += 500) {
+    const chunk = graded.slice(i, i + 500);
+    let rpcRes: RecordAnswersRpcResponse;
+    try {
+      rpcRes = await rpcRecordAnswers(chunk);
+    } catch (err) {
+      return {
+        ok: false,
+        retryable: true,
+        reason: err instanceof Error ? err.message : "rpc_network_error",
+        acceptedIds: [...acceptedIdSet],
+        ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
+        expectedCount: graded.length,
+        writtenCount: totalWritten,
+      };
+    }
+
+    if (rpcRes.error) {
+      const permanent = isPermanentRecordAnswersRpcError(rpcRes.error);
+      const isNotLoggedIn =
+        rpcRes.error.code === "42501" || rpcRes.error.message === "not_logged_in";
+      return {
+        ok: false,
+        retryable: !permanent,
+        reason: isNotLoggedIn ? "not_logged_in" : rpcRes.error.message || "rpc_error",
+        acceptedIds: [...acceptedIdSet],
+        ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
+        expectedCount: graded.length,
+        writtenCount: totalWritten,
+      };
+    }
+
+    const writtenCount =
+      typeof rpcRes.data === "number" && Number.isFinite(rpcRes.data) ? rpcRes.data : null;
+    if (writtenCount === null || writtenCount < 0) {
+      return {
+        ok: false,
+        retryable: true,
+        reason: "unexpected_rpc_response",
+        acceptedIds: [...acceptedIdSet],
+        ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
+        expectedCount: graded.length,
+        writtenCount: totalWritten,
+      };
+    }
+
+    totalWritten += writtenCount;
+    if (writtenCount >= chunk.length) {
+      for (const r of chunk) acceptedIdSet.add(r.q);
+    } else if (writtenCount === 0) {
+      hadDbMismatch = true;
+      for (const r of chunk) dbRejectedIdSet.add(r.q);
+    } else {
+      hadDbMismatch = true;
+    }
+  }
+
+  const allRejectedIds = [...new Set([...preRejectedIds, ...dbRejectedIdSet])];
+  if (hadDbMismatch) {
+    return {
+      ok: false,
+      retryable: false,
+      reason: totalWritten === 0 ? "rows_rejected_by_db" : "partial_write_mismatch",
+      acceptedIds: [...acceptedIdSet],
+      ...(allRejectedIds.length > 0 ? { rejectedIds: allRejectedIds } : {}),
+      expectedCount: graded.length,
+      writtenCount: totalWritten,
+    };
+  }
+
+  if (preRejectedIds.length > 0) {
+    return {
+      ok: false,
+      retryable: false,
+      reason: "partial_rejected",
+      acceptedIds: [...acceptedIdSet],
+      rejectedIds: preRejectedIds,
+      expectedCount: rows.length,
+      writtenCount: totalWritten,
+    };
+  }
+
+  return {
+    ok: true,
+    acceptedIds: [...acceptedIdSet],
+    expectedCount: graded.length,
+    writtenCount: totalWritten,
+  };
 }

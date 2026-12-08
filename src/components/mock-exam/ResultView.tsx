@@ -30,6 +30,7 @@ export function ResultView({
   result,
   onRestart,
   saveStatus = "idle",
+  saveMessage = null,
   loginNextPath,
   onBeforeLogin,
   adoptedSaved = false,
@@ -41,6 +42,7 @@ export function ResultView({
   result: ExamResult;
   onRestart: () => void;
   saveStatus?: AnswerSaveStatus;
+  saveMessage?: string | null;
   /** 主站未登入者交卷後顯示登入儲存卡片，並指定登入後回跳這張考卷的路徑 */
   loginNextPath?: string;
   /** 按下登入儲存卡片的登入鈕前呼叫（用於寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑） */
@@ -129,7 +131,7 @@ export function ResultView({
                   : "text-muted"
             }`}
           >
-            {ANSWER_SAVE_STATUS_COPY[saveStatus]}
+            {saveMessage ?? ANSWER_SAVE_STATUS_COPY[saveStatus]}
           </p>
         )}
       </section>

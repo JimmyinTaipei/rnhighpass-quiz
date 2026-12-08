@@ -22,7 +22,8 @@ import {
   enqueueOutbox,
   flushOutbox,
   readOutbox,
-  removeOutboxEntries,
+  readOutboxBackoff,
+  submitAnswersChunked,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
@@ -259,6 +260,7 @@ function ExamRunner({
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, initial.session.startedAt);
     return isRecordedInStorage(flag) ? "saved" : "saving";
   });
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   const sessionRef = useRef<ExamSession | null>(session);
   useLayoutEffect(() => {
@@ -405,20 +407,21 @@ function ExamRunner({
     recordedSessionsRef.current.add(flag);
     const submittedAt = Date.now();
     void (async () => {
-      let ok = false;
-      let reason: string | undefined;
-      try {
-        const result = await submitAnswers(rows, "mock", userId);
-        ok = result.ok;
-        reason = result.reason;
-      } catch {
-        ok = false;
-      }
-      if (ok) {
-        removeOutboxEntries(
-          userId,
-          rows.map((r) => ({ questionId: r.questionId, at: submittedAt })),
-        );
+      const res = await submitAnswersChunked({
+        userId,
+        rows: rows.map((r) => ({
+          questionId: r.questionId,
+          selectedOption: r.selectedOption,
+          isCorrect: r.isCorrect,
+          at: submittedAt,
+          recordedFlag: flag,
+        })),
+        quizMode: "mock",
+        submitFn: submitAnswers,
+        now: submittedAt,
+        onBatchSuccess: () => markAnswersDirty(),
+      });
+      if (res.ok) {
         try {
           localStorage.setItem(flag, "1");
         } catch {
@@ -434,33 +437,20 @@ function ExamRunner({
         if (adoptedFromGuest || clearedGuest) {
           clearAdoptIntent();
         }
-        markAnswersDirty();
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
+          setSaveMessage(null);
           if (adoptedFromGuest || clearedGuest) {
             setAdoptedSaved(true);
           }
         }
       } else {
-        const { written } = enqueueOutbox(
-          userId,
-          rows.map((r) => ({
-            questionId: r.questionId,
-            selectedOption: r.selectedOption,
-            at: submittedAt,
-            recordedFlag: flag,
-          })),
-        );
-        if (reason === ACCOUNT_CHANGED_REASON) {
-          // 帳號已變更：答案保留在原帳號 outbox、不寫入帳旗標，停止本輪重試
-          if (mountedRef.current && activeFlagRef.current === flag) {
-            setSaveStatus(written ? "account_changed" : "failed");
-          }
-          return;
+        if (res.reason !== ACCOUNT_CHANGED_REASON) {
+          recordedSessionsRef.current.delete(flag);
         }
-        recordedSessionsRef.current.delete(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
-          setSaveStatus(written ? "queued" : "failed");
+          setSaveStatus(res.status);
+          setSaveMessage(res.message);
         }
       }
     })();
@@ -493,6 +483,7 @@ function ExamRunner({
         recordedSessionsRef.current.add(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
+          setSaveMessage(null);
           if (adoptedFromGuest || clearedGuest) {
             setAdoptedSaved(true);
           }
@@ -500,13 +491,32 @@ function ExamRunner({
       }
     };
 
-    const onOnline = () => {
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    const clearRetryTimer = () => {
+      if (retryTimer !== null) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+    };
+    const scheduleRetry = (nextAt?: number) => {
+      clearRetryTimer();
+      const nowTs = Date.now();
+      const backoff = readOutboxBackoff(userId, undefined, nowTs);
+      const targetAt = nextAt ?? backoff?.nextRetryAt ?? nowTs + 15_000;
+      retryTimer = setTimeout(() => {
+        retryTimer = null;
+        runRetry(true);
+      }, Math.max(1_000, targetAt - nowTs));
+    };
+
+    const runRetry = (respectBackoff: boolean) => {
       if (readOutbox(userId).length === 0) {
         markSyncedIfCleared();
         return;
       }
       void flushOutbox(userId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
+        respectBackoff,
       }).then((res) => {
         if (!res.ok) {
           if (
@@ -515,16 +525,34 @@ function ExamRunner({
             activeFlagRef.current === flag
           ) {
             setSaveStatus("account_changed");
+            setSaveMessage(null);
+            return;
+          }
+          if (res.nextRetryAt) {
+            scheduleRetry(res.nextRetryAt);
           }
           return;
         }
         markSyncedIfCleared();
       });
     };
+
+    const onOnline = () => {
+      clearRetryTimer();
+      runRetry(false);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") runRetry(true);
+    };
+
+    scheduleRetry();
     window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
     return () => {
+      clearRetryTimer();
       window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
     };
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
@@ -639,6 +667,7 @@ function ExamRunner({
       setNow(Date.now());
       setDialog(null);
       setSaveStatus("idle");
+      setSaveMessage(null);
       setPhase("exam");
       window.scrollTo(0, 0);
     },
@@ -671,6 +700,7 @@ function ExamRunner({
     setPendingGuest(null);
     setAdoptedSaved(false);
     setSaveStatus("idle");
+    setSaveMessage(null);
     setPhase("confirm");
     window.scrollTo(0, 0);
   }
@@ -758,6 +788,7 @@ function ExamRunner({
         result={result}
         onRestart={restart}
         saveStatus={canSaveToAccount ? saveStatus : "idle"}
+        saveMessage={canSaveToAccount ? saveMessage : null}
         loginNextPath={simplified && !userId ? `/mock-exam/${paperSlug}/${groupId}` : undefined}
         onBeforeLogin={
           simplified && !userId && session.finishedAt !== null

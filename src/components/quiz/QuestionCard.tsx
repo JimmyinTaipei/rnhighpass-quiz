@@ -5,14 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
-import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
-import { submitAnswer } from "@/lib/actions";
+import { submitAnswers } from "@/lib/actions";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
   ANSWER_SAVE_STATUS_COPY,
-  enqueueOutbox,
   readOutbox,
-  removeOutboxEntries,
+  submitAnswersChunked,
 } from "@/lib/answer-outbox";
 import { LOGIN_HINT_COPY, claimFirstWrongHintForScope } from "@/lib/login-hints";
 import { markAnswersDirty } from "@/lib/answer-refresh";
@@ -122,6 +120,7 @@ export function QuestionCard({
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected;
   const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
   const [isPending, startTransition] = useTransition();
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
@@ -170,7 +169,10 @@ export function QuestionCard({
     if (saveStatus !== "queued") return;
     const onFlushed = () => {
       const stillQueued = readOutbox(effectiveUserId).some((e) => e.questionId === question.id);
-      if (!stillQueued) setSaveStatus("idle");
+      if (!stillQueued) {
+        setSaveStatus("idle");
+        setSaveMessage(null);
+      }
     };
     window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
     return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
@@ -182,28 +184,20 @@ export function QuestionCard({
     if (!uid) return;
     startTransition(async () => {
       const submittedAt = Date.now();
-      let ok = false;
-      let reason: string | undefined;
-      try {
-        const result = await submitAnswer(question.id, key, correct, mode, uid);
-        ok = result.ok;
-        reason = result.reason;
-      } catch {
-        ok = false;
-      }
-      if (ok) {
-        removeOutboxEntries(uid, [{ questionId: question.id, at: submittedAt }]);
-        markAnswersDirty();
+      const res = await submitAnswersChunked({
+        userId: uid,
+        rows: [{ questionId: question.id, selectedOption: key, isCorrect: correct, at: submittedAt }],
+        quizMode: mode,
+        submitFn: submitAnswers,
+        now: submittedAt,
+        onBatchSuccess: () => markAnswersDirty(),
+      });
+      if (res.ok) {
         setSaveStatus("idle");
+        setSaveMessage(null);
       } else {
-        const { written } = enqueueOutbox(uid, [
-          { questionId: question.id, selectedOption: key, at: submittedAt },
-        ]);
-        if (reason === ACCOUNT_CHANGED_REASON) {
-          setSaveStatus(written ? "account_changed" : "failed");
-        } else {
-          setSaveStatus(written ? "queued" : "failed");
-        }
+        setSaveStatus(res.status === "saved" ? "idle" : res.status);
+        setSaveMessage(res.message);
       }
     });
   }
@@ -407,17 +401,17 @@ export function QuestionCard({
           )}
           {!isPending && saveStatus === "queued" && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
-              {ANSWER_SAVE_STATUS_COPY.queued}
+              {saveMessage ?? ANSWER_SAVE_STATUS_COPY.queued}
             </p>
           )}
           {!isPending && saveStatus === "account_changed" && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
-              {ANSWER_SAVE_STATUS_COPY.account_changed}
+              {saveMessage ?? ANSWER_SAVE_STATUS_COPY.account_changed}
             </p>
           )}
           {!isPending && saveStatus === "failed" && (
             <p role="status" className="mt-2 flex flex-wrap items-center gap-2 text-meta text-incorrect-ink">
-              <span>{ANSWER_SAVE_STATUS_COPY.failed}</span>
+              <span>{saveMessage ?? ANSWER_SAVE_STATUS_COPY.failed}</span>
               {selected && (
                 <button
                   type="button"

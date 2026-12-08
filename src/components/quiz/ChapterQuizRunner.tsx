@@ -26,7 +26,7 @@ import {
   clearOutboxInFlight,
   enqueueOutbox,
   readOutbox,
-  removeOutboxEntries,
+  submitAnswersChunked,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { LOGIN_HINT_COPY, claimLoginHint } from "@/lib/login-hints";
@@ -167,6 +167,7 @@ function ChapterQuizRunnerInner({
   const isClient = useIsClient();
   const [finished, setFinished] = useState(false);
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>("idle");
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [showResultLoginHint, setShowResultLoginHint] = useState(false);
   const [wrongHintQuestionId, setWrongHintQuestionId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -282,53 +283,49 @@ function ChapterQuizRunnerInner({
       inFlightMemoryOnlyRef.current += 1;
     }
     rows.forEach((r) => recordedRef.current.add(r.questionId));
-    if (mountedRef.current) setSaveStatus("saving");
+    if (mountedRef.current) {
+      setSaveStatus("saving");
+      setSaveMessage(null);
+    }
     void (async () => {
-      let ok = false;
-      let reason: string | undefined;
-      try {
-        const result = await submitAnswers(rows, latest.current.mode, uid);
-        ok = result.ok;
-        reason = result.reason;
-      } catch {
-        ok = false;
-      }
+      const res = await submitAnswersChunked({
+        userId: uid,
+        rows: rows.map((r) => ({
+          questionId: r.questionId,
+          selectedOption: r.selectedOption,
+          isCorrect: r.isCorrect,
+          at: submittedAt,
+        })),
+        quizMode: latest.current.mode,
+        submitFn: submitAnswers,
+        now: submittedAt,
+        preEnqueuedInFlight: preEnqueued.written,
+        onBatchSuccess: () => markAnswersDirty(),
+      });
       if (inFlightRecord) {
         inFlightOutboxRef.current = inFlightOutboxRef.current.filter((x) => x !== inFlightRecord);
       } else {
         inFlightMemoryOnlyRef.current = Math.max(0, inFlightMemoryOnlyRef.current - 1);
       }
-      if (ok) {
-        // 同一題成功送出較新的作答後，清除 outbox 裡這批與更舊的同題暫存，避免日後補送蓋回舊答案
-        removeOutboxEntries(uid, batchItems);
-        markAnswersDirty();
+      if (res.ok) {
         if (mountedRef.current && roundRef.current === currentRound) {
           setSaveStatus("saved");
+          setSaveMessage(null);
         }
-      } else {
-        let persisted = preEnqueued.written;
-        if (persisted) {
-          clearOutboxInFlight(uid, batchItems);
-        } else {
-          const retryEnq = enqueueOutbox(
-            uid,
-            rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
-          );
-          persisted = retryEnq.written;
-        }
-        if (reason === ACCOUNT_CHANGED_REASON) {
-          // 帳號已變更：答案保留在原帳號 outbox，停止本輪重試
-          if (mountedRef.current && roundRef.current === currentRound) {
-            setSaveStatus(persisted ? "account_changed" : "failed");
+        return;
+      }
+      // 僅把未被伺服器確認收下的題目移出 recordedRef（account_changed 保留在原帳號 outbox，本輪不再重試）
+      if (roundRef.current === currentRound && res.reason !== ACCOUNT_CHANGED_REASON) {
+        const acceptedSet = new Set(res.acceptedIds);
+        for (const r of rows) {
+          if (!acceptedSet.has(r.questionId)) {
+            recordedRef.current.delete(r.questionId);
           }
-          return;
         }
-        if (roundRef.current === currentRound) {
-          rows.forEach((r) => recordedRef.current.delete(r.questionId));
-        }
-        if (mountedRef.current && roundRef.current === currentRound) {
-          setSaveStatus(persisted ? "queued" : "failed");
-        }
+      }
+      if (mountedRef.current && roundRef.current === currentRound) {
+        setSaveStatus(res.status);
+        setSaveMessage(res.message);
       }
     })();
   }, [pendingRows]);
@@ -379,6 +376,7 @@ function ChapterQuizRunnerInner({
           if (pick(a[q.id]) !== null) recordedRef.current.add(q.id);
         });
         setSaveStatus("saved");
+        setSaveMessage(null);
       }
     };
     window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
@@ -515,6 +513,7 @@ function ChapterQuizRunnerInner({
     roundRef.current += 1;
     recordedRef.current = new Set();
     setSaveStatus("idle");
+    setSaveMessage(null);
     setShowResultLoginHint(false);
     setWrongHintQuestionId(null);
     setAnswers({});
@@ -665,7 +664,7 @@ function ChapterQuizRunnerInner({
                 {!isLoggedIn
                   ? LOGIN_HINT_COPY.result
                   : saveStatus !== "idle"
-                    ? ANSWER_SAVE_STATUS_COPY[saveStatus]
+                    ? (saveMessage ?? ANSWER_SAVE_STATUS_COPY[saveStatus])
                     : "本次沒有作答，未寫入紀錄。"}
               </span>
               {isLoggedIn && saveStatus === "failed" && (
