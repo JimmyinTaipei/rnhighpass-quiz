@@ -218,19 +218,35 @@ export function loadSession(
   }
 }
 
+const STORAGE_PROBE_KEY = "mock-exam:storage-probe:v1";
+
+/** 檢查瀏覽器目前是否可寫入模擬考存檔（無痕封鎖或空間滿時回傳 false，18b #9） */
+export function canPersistSessionStorage(storage?: StorageLike | null): boolean {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return false;
+  try {
+    store.setItem(STORAGE_PROBE_KEY, "1");
+    store.removeItem(STORAGE_PROBE_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function saveSession(
   paperSlug: string,
   groupId: string,
   session: ExamSession,
   storageScope?: string,
   storage?: StorageLike | null,
-) {
+): boolean {
   const store = storage === undefined ? defaultStorage() : storage;
-  if (!store) return;
+  if (!store) return false;
   try {
     store.setItem(sessionStorageKey(paperSlug, groupId, storageScope), JSON.stringify(session));
+    return true;
   } catch {
-    // 寫不進去就算了，見上方說明
+    return false;
   }
 }
 

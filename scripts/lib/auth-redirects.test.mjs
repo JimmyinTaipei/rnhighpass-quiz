@@ -18,6 +18,7 @@ function load(file, mocks = {}, envOverrides = {}, globalOverrides = {}) {
   runInNewContext(code, {
     exports,
     URL,
+    Headers,
     Response,
     AbortController,
     setTimeout,
@@ -53,11 +54,13 @@ const routeValidation = load("src/lib/route-validation.ts", {
   "./routes": routes,
 });
 const noopRouteValidation = { isInvalidDynamicRoute: async () => false };
-function callback(exchange) {
+function callback(exchange, supabaseServerMock) {
   return load("src/app/(site)/auth/callback/route.ts", {
     "@/lib/routes": routes,
     "@/lib/site-redirect": redirects,
-    "@/lib/supabase-server": { createClient: async () => ({ auth: { exchangeCodeForSession: exchange } }) },
+    "@/lib/supabase-server": supabaseServerMock ?? {
+      createClient: async () => ({ auth: { exchangeCodeForSession: exchange } }),
+    },
   }).GET;
 }
 function request(path) {
@@ -685,4 +688,148 @@ test("proxy validates dynamic routes against static indexes before Supabase and 
     const res = await validatingProxy(request(good));
     assert.equal(res.headers.get("x-middleware-rewrite"), null, `expected pass-through for ${good}`);
   }
+});
+
+test("18c #11: proxy preserves SDK no-cache headers and sets private, no-store on every auth-cookie branch", async () => {
+  const sdkHeaders = {
+    "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+    Expires: "0",
+    Pragma: "no-cache",
+  };
+
+  function makeProxy(behavior) {
+    return load("src/proxy.ts", {
+      "next/server": { NextResponse },
+      "@/lib/route-validation": noopRouteValidation,
+      "@/lib/routes": routes,
+      "@/lib/site-redirect": redirects,
+      "@/lib/site-mode": { isMockOnly: () => false },
+      "@/lib/table-pairs": tablePairs,
+      "@supabase/ssr": {
+        createServerClient: (_url, _key, opts) => ({
+          auth: {
+            getClaims: async () => {
+              if (behavior.setCookies) {
+                opts.cookies.setAll(
+                  [{ name: "sb-auth-token", value: "tok-1", options: { path: "/" } }],
+                  behavior.headers ?? {},
+                );
+              }
+              if (behavior.secondSetEmptyHeaders) {
+                opts.cookies.setAll(
+                  [{ name: "sb-auth-token-2", value: "tok-2", options: { path: "/" } }],
+                  {},
+                );
+              }
+              return { data: { claims: behavior.loggedIn ? { sub: "u1" } : null } };
+            },
+          },
+        }),
+      },
+    }).proxy;
+  }
+
+  // 1. Pass-through with SDK headers (and 2nd setAll passing empty headers)
+  const passRes = await makeProxy({
+    setCookies: true,
+    headers: sdkHeaders,
+    secondSetEmptyHeaders: true,
+    loggedIn: true,
+  })(request("/subjects"));
+  assert.equal(passRes.status, 200);
+  assert.ok(passRes.headers.get("cache-control")?.includes("private"));
+  assert.ok(passRes.headers.get("cache-control")?.includes("no-store"));
+  assert.equal(passRes.headers.get("expires"), "0");
+  assert.equal(passRes.headers.get("pragma"), "no-cache");
+
+  // 2. Pass-through when setAll writes cookies WITHOUT SDK headers -> fallback private, no-store
+  const fallbackRes = await makeProxy({
+    setCookies: true,
+    headers: {},
+    loggedIn: true,
+  })(request("/subjects"));
+  assert.equal(fallbackRes.headers.get("cache-control"), "private, no-store");
+
+  // 3. Legacy mistakes redirect carries refreshed cookies + SDK no-cache headers
+  const legacyRes = await makeProxy({
+    setCookies: true,
+    headers: sdkHeaders,
+    loggedIn: true,
+  })(request("/mistakes?tab=favorites"));
+  assert.equal(legacyRes.status, 307);
+  assert.ok(legacyRes.headers.get("location")?.endsWith("/favorites?tab=questions"));
+  assert.ok(legacyRes.headers.get("cache-control")?.includes("private"));
+  assert.ok(legacyRes.headers.get("cache-control")?.includes("no-store"));
+  assert.equal(legacyRes.headers.get("pragma"), "no-cache");
+  assert.ok(legacyRes.cookies.get("sb-auth-token"));
+
+  // 4. Protected-path redirect carries refreshed cookies + private, no-store
+  const protectedRes = await makeProxy({
+    setCookies: true,
+    headers: sdkHeaders,
+    loggedIn: false,
+  })(request("/stats"));
+  assert.equal(protectedRes.status, 307);
+  assert.ok(protectedRes.headers.get("cache-control")?.includes("private"));
+  assert.ok(protectedRes.headers.get("cache-control")?.includes("no-store"));
+  assert.equal(protectedRes.headers.get("expires"), "0");
+  assert.ok(protectedRes.cookies.get("sb-auth-token"));
+
+  // 5. Public request without auth cookies does NOT add Cache-Control: private, no-store
+  const publicRes = await makeProxy({
+    setCookies: false,
+    loggedIn: false,
+  })(request("/subjects"));
+  assert.equal(publicRes.status, 200);
+  assert.equal(publicRes.headers.get("cache-control"), null);
+});
+
+test("18c #11: supabase-server and OAuth callback carry SDK no-cache headers and private, no-store", async () => {
+  const sdkHeaders = {
+    "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+    Expires: "0",
+    Pragma: "no-cache",
+  };
+  const writtenCookies = [];
+  const supabaseServer = load("src/lib/supabase-server.ts", {
+    "next/headers": {
+      cookies: async () => ({
+        getAll: () => [],
+        set: (name, value, options) => writtenCookies.push({ name, value, options }),
+      }),
+    },
+    "@supabase/ssr": {
+      createServerClient: (_url, _key, opts) => ({
+        auth: {
+          exchangeCodeForSession: async (code) => {
+            if (code === "good") {
+              opts.cookies.setAll(
+                [{ name: "sb-access-token", value: "abc", options: { path: "/" } }],
+                sdkHeaders,
+              );
+              return { error: null };
+            }
+            return { error: new Error("bad_code") };
+          },
+        },
+      }),
+    },
+  });
+
+  const GET = callback(null, supabaseServer);
+
+  const okRes = await GET(request("/auth/callback?code=good&next=%2Fplan"));
+  assert.equal(okRes.status, 307);
+  assert.equal(okRes.headers.get("location"), "/plan");
+  assert.ok(okRes.headers.get("cache-control")?.includes("private"));
+  assert.ok(okRes.headers.get("cache-control")?.includes("no-store"));
+  assert.equal(okRes.headers.get("expires"), "0");
+  assert.equal(okRes.headers.get("pragma"), "no-cache");
+  assert.equal(writtenCookies.length, 1);
+
+  const failRes = await GET(request("/auth/callback?code=bad"));
+  assert.equal(failRes.status, 307);
+  assert.equal(failRes.headers.get("location"), "/?error=auth");
+  assert.ok(failRes.headers.get("cache-control")?.includes("private"));
+  assert.ok(failRes.headers.get("cache-control")?.includes("no-store"));
 });

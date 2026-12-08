@@ -74,6 +74,29 @@ function createMemoryStorage() {
   };
 }
 
+/** 模擬真實瀏覽器 localStorage（含 length / key 枚舉，啟用 18a 每題獨立鍵 v2 儲存） */
+function createKeyedMemoryStorage(initial: Record<string, string> = {}) {
+  const data = new Map<string, string>(Object.entries(initial));
+  return {
+    data,
+    get length() {
+      return data.size;
+    },
+    key(index: number) {
+      return [...data.keys()][index] ?? null;
+    },
+    getItem(key: string) {
+      return data.has(key) ? data.get(key)! : null;
+    },
+    setItem(key: string, value: string) {
+      data.set(key, value);
+    },
+    removeItem(key: string) {
+      data.delete(key);
+    },
+  };
+}
+
 let passed = 0;
 async function test(name: string, fn: () => void | Promise<void>) {
   await fn();
@@ -88,11 +111,15 @@ async function main() {
   const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
 
   const {
+    ANSWER_OUTBOX_BACKOFF_BASE_MS,
+    ANSWER_OUTBOX_BACKOFF_MAX_MS,
     ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
     ANSWER_OUTBOX_LOCK_TTL_MS,
     ANSWER_OUTBOX_MAX,
     ANSWER_OUTBOX_MAX_AGE_MS,
     ANSWER_OUTBOX_MAX_TRIES,
+    answerOutboxFailedKey,
+    answerOutboxItemKey,
     answerOutboxKey,
     answerOutboxLockName,
     answerOutboxStorageLockKey,
@@ -100,15 +127,22 @@ async function main() {
     clearLegacyOutbox,
     clearOutbox,
     clearOutboxInFlight,
+    computeOutboxBackoffMs,
     enqueueOutbox,
     flushOutbox,
     LEGACY_ANSWER_OUTBOX_KEY,
     nextOutboxInFlightExpiry,
+    readFailedOutbox,
     readOutbox,
+    readOutboxBackoff,
+    removeFailedOutboxEntries,
     removeOutboxEntries,
+    retryFailedOutboxEntries,
+    submitAnswersChunked,
   } = outbox;
   const {
     createCachedAnswerLookup,
+    executeGradedSubmit,
     MAX_SUBMIT_PAPERS,
     MAX_SUBMIT_ROWS,
     prepareGradedRows,
@@ -920,6 +954,453 @@ async function main() {
       now: crashAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
     });
     assert.deepEqual(afterTtl, { ok: true, flushed: 1, remaining: 0 });
+  });
+
+  console.log("\n=== 6. 18a：暫時性錯誤退避、失敗清單、答案檔失敗不寫、1,001 題分批與跨分頁安全（#5、#6、#7、#3） ===");
+
+  await test("18a-1：暫時性錯誤連續 10 次後佇列仍在、tries 不變，且退避延遲指數上升並上限 10 分鐘（#5）", async () => {
+    assert.equal(ANSWER_OUTBOX_BACKOFF_BASE_MS, 15_000);
+    assert.equal(ANSWER_OUTBOX_BACKOFF_MAX_MS, 10 * 60 * 1000);
+    assert.equal(computeOutboxBackoffMs(1), 15_000);
+    assert.equal(computeOutboxBackoffMs(2), 30_000);
+    assert.equal(computeOutboxBackoffMs(3), 60_000);
+    assert.equal(computeOutboxBackoffMs(6), 480_000);
+    assert.equal(computeOutboxBackoffMs(7), 600_000);
+    assert.equal(computeOutboxBackoffMs(20), 600_000);
+
+    const store = createKeyedMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    for (let i = 1; i <= 10; i++) {
+      const t = NOW + i * 1_000;
+      const res = await flushOutbox(
+        USER_A,
+        async () => ({ ok: false, retryable: true, reason: "503 Service Unavailable" }),
+        { storage: store, now: t },
+      );
+      assert.equal(res.ok, false);
+      assert.equal(res.retryable, true);
+      assert.equal(res.remaining, 1);
+      assert.ok(typeof res.nextRetryAt === "number" && res.nextRetryAt > t);
+    }
+
+    const entries = readOutbox(USER_A, store, NOW + 20_000);
+    assert.equal(entries.length, 1, "暫時性錯誤 10 次後佇列必須完整保留");
+    assert.equal(entries[0].tries, 0, "暫時性錯誤不可消耗 tries");
+    assert.deepEqual(readFailedOutbox(USER_A, store, NOW + 20_000), [], "暫時性錯誤不可移入失敗清單");
+
+    // 退避期間帶 respectBackoff: true 應跳過送出，不增加伺服器請求
+    const backoff = readOutboxBackoff(USER_A, store, NOW + 10_000);
+    assert.ok(backoff && backoff.failures === 10);
+    let callsDuringBackoff = 0;
+    const skipped = await flushOutbox(
+      USER_A,
+      async () => {
+        callsDuringBackoff += 1;
+        return { ok: true };
+      },
+      { storage: store, now: NOW + 11_000, respectBackoff: true },
+    );
+    assert.equal(callsDuringBackoff, 0);
+    assert.equal(skipped.reason, "backoff");
+    assert.equal(skipped.remaining, 1);
+  });
+
+  await test("18a-2：永久失敗超過上限移入同帳號失敗清單（保留題號／答案／原因／時間），可再試一次或刪除（#5）", async () => {
+    const store = createKeyedMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "B", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+
+    // 前 5 次永久失敗：累計 tries 1..5，仍留在待送佇列
+    for (let i = 1; i <= ANSWER_OUTBOX_MAX_TRIES; i++) {
+      const res = await flushOutbox(
+        USER_A,
+        async () => ({ ok: false, retryable: false, reason: "invalid_question_ids" }),
+        { storage: store, now: NOW + i * 1000 },
+      );
+      assert.equal(res.ok, false);
+      assert.equal(res.remaining, 1);
+      assert.equal(readOutbox(USER_A, store, NOW + i * 1000)[0].tries, i);
+      assert.equal(readFailedOutbox(USER_A, store, NOW + i * 1000).length, 0);
+    }
+
+    // 第 6 次永久失敗：移出待送佇列並寫入 answers-outbox-failed:<uid>
+    const sixthAt = NOW + 60_000;
+    const sixth = await flushOutbox(
+      USER_A,
+      async () => ({ ok: false, retryable: false, reason: "invalid_question_ids" }),
+      { storage: store, now: sixthAt },
+    );
+    assert.equal(sixth.ok, false);
+    assert.equal(sixth.remaining, 0);
+    assert.equal(sixth.movedToFailed, 1);
+    assert.deepEqual(readOutbox(USER_A, store, sixthAt), []);
+    assert.ok(store.getItem(answerOutboxFailedKey(USER_A)), "應寫入同帳號失敗清單 key");
+    assert.deepEqual(readFailedOutbox(USER_B, store, sixthAt), [], "他帳號不可讀到失敗清單");
+
+    const failed = readFailedOutbox(USER_A, store, sixthAt);
+    assert.equal(failed.length, 1);
+    assert.deepEqual(failed[0], {
+      questionId: "114-3_FA_001",
+      selectedOption: "B",
+      reason: "invalid_question_ids",
+      at: NOW,
+      failedAt: sixthAt,
+    });
+
+    // 點「再試一次」：搬回待送佇列且 tries 重置為 0、從失敗清單移除
+    const retryRes = retryFailedOutboxEntries(USER_A, ["114-3_FA_001"], store, sixthAt + 5000);
+    assert.equal(retryRes.retried, 1);
+    assert.equal(retryRes.remainingFailed.length, 0);
+    const backInOutbox = readOutbox(USER_A, store, sixthAt + 5000);
+    assert.equal(backInOutbox.length, 1);
+    assert.equal(backInOutbox[0].tries, 0);
+
+    // 超過 30 天的失敗清單項目自動過期清除；刪除功能可手動移除
+    store.setItem(
+      answerOutboxFailedKey(USER_A),
+      JSON.stringify([
+        {
+          questionId: "114-3_FA_002",
+          selectedOption: "C",
+          reason: "bad_row",
+          at: NOW - ANSWER_OUTBOX_MAX_AGE_MS - 10_000,
+          failedAt: NOW - ANSWER_OUTBOX_MAX_AGE_MS - 10_000,
+        },
+        {
+          questionId: "114-3_FA_003",
+          selectedOption: "D",
+          reason: "bad_row",
+          at: NOW,
+          failedAt: NOW,
+        },
+      ]),
+    );
+    assert.deepEqual(
+      readFailedOutbox(USER_A, store, NOW).map((e) => e.questionId),
+      ["114-3_FA_003"],
+    );
+    removeFailedOutboxEntries(USER_A, ["114-3_FA_003"], store, NOW);
+    assert.deepEqual(readFailedOutbox(USER_A, store, NOW), []);
+  });
+
+  await test("18a-3：已知考卷答案檔讀不到時整批不寫、回 retryable: true、佇列保留；RPC 寫入筆數不足回報差額且只移除確認收下題目（#6）", async () => {
+    const knownPapers = new Set(["114-3_FA", "114-3_BM"]);
+    let rpcCalls = 0;
+
+    // 1. 已知考卷 114-3_FA 讀檔回 null（模擬 ASSETS 暫時失敗）→ 整批一筆都不寫，回 retryable: true
+    const brokenLookup = createCachedAnswerLookup(async (paperKey) => {
+      if (paperKey === "114-3_BM") return [{ id: "114-3_BM_001", answer: "A" }];
+      return null; // 114-3_FA 暫時讀不到
+    });
+    const prepBroken = await prepareGradedRows(
+      [
+        { questionId: "114-3_BM_001", selectedOption: "A" },
+        { questionId: "114-3_FA_001", selectedOption: "D" },
+      ],
+      brokenLookup,
+      { knownPapers },
+    );
+    assert.deepEqual(prepBroken, {
+      ok: false,
+      reason: "answer_data_unavailable",
+      retryable: true,
+    });
+
+    const execBroken = await executeGradedSubmit(
+      [
+        { questionId: "114-3_BM_001", selectedOption: "A" },
+        { questionId: "114-3_FA_001", selectedOption: "D" },
+      ],
+      brokenLookup,
+      async (chunk) => {
+        rpcCalls += 1;
+        return { data: chunk.length, error: null };
+      },
+      { knownPapers },
+    );
+    assert.equal(rpcCalls, 0, "答案檔暫時讀不到時絕不可呼叫 RPC 寫入任何一筆");
+    assert.equal(execBroken.ok, false);
+    assert.equal(execBroken.retryable, true);
+    assert.equal(execBroken.reason, "answer_data_unavailable");
+
+    // 透過 flushOutbox 驗證：佇列完整保留且 tries 維持 0
+    const store = createKeyedMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "D", at: NOW }],
+      store,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    const flushBroken = await flushOutbox(
+      USER_A,
+      async (rows) =>
+        executeGradedSubmit(
+          rows,
+          brokenLookup,
+          async (chunk) => {
+            rpcCalls += 1;
+            return { data: chunk.length, error: null };
+          },
+          { knownPapers },
+        ),
+      { storage: store, now: NOW },
+    );
+    assert.equal(flushBroken.ok, false);
+    assert.equal(flushBroken.retryable, true);
+    assert.equal(flushBroken.remaining, 1);
+    assert.equal(readOutbox(USER_A, store, NOW)[0].tries, 0);
+
+    // 2. 混合合法題 + 未知考卷題：合法題寫入並進 acceptedIds，未知題進 rejectedIds 且不回 ok: true；outbox 只移除合法題
+    const okLookup = createCachedAnswerLookup(async (paperKey) => {
+      if (paperKey === "114-3_FA") return [{ id: "114-3_FA_001", answer: "D" }];
+      return null;
+    });
+    const storePartial = createKeyedMemoryStorage();
+    enqueueOutbox(
+      USER_A,
+      [
+        { questionId: "114-3_FA_001", selectedOption: "D", at: NOW },
+        { questionId: "999-9_ZZ_001", selectedOption: "A", at: NOW },
+      ],
+      storePartial,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    const flushPartial = await flushOutbox(
+      USER_A,
+      async (rows) =>
+        executeGradedSubmit(
+          rows,
+          okLookup,
+          async (chunk) => ({ data: chunk.length, error: null }),
+          { knownPapers },
+        ),
+      { storage: storePartial, now: NOW },
+    );
+    assert.equal(flushPartial.ok, false);
+    assert.equal(flushPartial.flushed, 1, "合法題應確認收下並移除");
+    assert.equal(flushPartial.remaining, 1, "永久拒絕題保留待累計至失敗清單");
+    const leftAfterPartial = readOutbox(USER_A, storePartial, NOW);
+    assert.equal(leftAfterPartial[0].questionId, "999-9_ZZ_001");
+    assert.equal(leftAfterPartial[0].tries, 1);
+
+    // 3. 資料庫 RPC 回傳寫入筆數少於送出的合法筆數 → 不回 ok: true、回報差額且 retryable: false
+    const mismatchLookup = createCachedAnswerLookup(async () => [
+      { id: "114-3_FA_001", answer: "D" },
+      { id: "114-3_FA_002", answer: "A" },
+    ]);
+    const mismatchRes = await executeGradedSubmit(
+      [
+        { questionId: "114-3_FA_001", selectedOption: "D" },
+        { questionId: "114-3_FA_002", selectedOption: "A" },
+      ],
+      mismatchLookup,
+      async () => ({ data: 1, error: null }), // 資料庫過濾掉 1 筆
+      { knownPapers },
+    );
+    assert.equal(mismatchRes.ok, false);
+    assert.equal(mismatchRes.retryable, false);
+    assert.equal(mismatchRes.reason, "partial_write_mismatch");
+    assert.equal(mismatchRes.expectedCount, 2);
+    assert.equal(mismatchRes.writtenCount, 1);
+  });
+
+  await test("18a-4：1,001 題交卷分三批（500+500+1），兩批成功一批失敗時只有失敗那批進 outbox，且伺服器拒絕不誤報網路不穩（#7）", async () => {
+    const store = createKeyedMemoryStorage();
+    const rows = Array.from({ length: 1001 }, (_, i) => {
+      const paperNo = Math.floor(i / 80) + 1;
+      const qNo = (i % 80) + 1;
+      return {
+        questionId: `${String(100 + paperNo)}-1_MS_${String(qNo).padStart(3, "0")}`,
+        selectedOption: (["A", "B", "C", "D"] as const)[i % 4],
+        at: NOW + i,
+      };
+    });
+
+    const batchSizes: number[] = [];
+    let callIdx = 0;
+    const res = await submitAnswersChunked({
+      userId: USER_A,
+      rows,
+      quizMode: "practice",
+      storage: store,
+      now: NOW,
+      isOnline: () => true,
+      submitFn: async (batch) => {
+        callIdx += 1;
+        batchSizes.push(batch.length);
+        if (callIdx <= 2) {
+          return { ok: true, acceptedIds: batch.map((r) => r.questionId) };
+        }
+        return { ok: false, retryable: true, reason: "503 Service Unavailable", acceptedIds: [] };
+      },
+    });
+
+    assert.deepEqual(batchSizes, [500, 500, 1], "1,001 題應切成 500 + 500 + 1 三批送出");
+    assert.equal(res.ok, false);
+    assert.equal(res.status, "queued");
+    assert.equal(res.acceptedIds.length, 1000, "前兩批 1,000 題應已確認收下");
+    assert.equal(res.queuedIds.length, 1, "只有失敗的第 3 批（1 題）進 outbox");
+    assert.equal(res.isNetworkError, false);
+    assert.ok(!res.message.includes("網路不穩"), "伺服器 503 不應誤報「網路不穩」");
+    const queued = readOutbox(USER_A, store, NOW);
+    assert.equal(queued.length, 1);
+    assert.equal(queued[0].questionId, rows[1000].questionId);
+
+    // 伺服器永久拒絕（如 invalid_question_ids）且在線上：回傳 status=failed 且絕不顯示「網路不穩」
+    const storePerm = createKeyedMemoryStorage();
+    const permRes = await submitAnswersChunked({
+      userId: USER_A,
+      rows: [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      quizMode: "practice",
+      storage: storePerm,
+      now: NOW,
+      isOnline: () => true,
+      submitFn: async () => ({
+        ok: false,
+        retryable: false,
+        reason: "invalid_question_ids",
+        acceptedIds: [],
+      }),
+    });
+    assert.equal(permRes.ok, false);
+    assert.equal(permRes.status, "failed");
+    assert.equal(permRes.isNetworkError, false);
+    assert.ok(!permRes.message.includes("網路不穩"));
+    assert.ok(permRes.message.includes("題號已失效或格式不符"));
+
+    // 真正網路例外（fetch 拋錯）才顯示「網路不穩」
+    const storeNet = createKeyedMemoryStorage();
+    const netRes = await submitAnswersChunked({
+      userId: USER_A,
+      rows: [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      quizMode: "practice",
+      storage: storeNet,
+      now: NOW,
+      isOnline: () => true,
+      submitFn: async () => {
+        throw new TypeError("Failed to fetch");
+      },
+    });
+    assert.equal(netRes.ok, false);
+    assert.equal(netRes.status, "queued");
+    assert.equal(netRes.isNetworkError, true);
+    assert.ok(netRes.message.includes("網路不穩"));
+  });
+
+  await test("18a-5：兩分頁交錯新增與刪除待送項目，不會互相覆蓋（#3）", () => {
+    const shared = createKeyedMemoryStorage();
+
+    // 模擬 Codex #3 重現：兩個分頁先讀到同一個空佇列，再以交錯順序各自寫入不同題號
+    assert.deepEqual(readOutbox(USER_A, shared, NOW), []);
+    assert.deepEqual(readOutbox(USER_A, shared, NOW), []);
+
+    // 透過包裝 storage 驗證：分頁 A 寫 Q1 僅寫 Q1 專屬鍵，分頁 B 寫 Q2 僅寫 Q2 專屬鍵
+    const writtenByTabA: string[] = [];
+    const writtenByTabB: string[] = [];
+    const tabAStore = {
+      get length() {
+        return shared.length;
+      },
+      key: (i: number) => shared.key(i),
+      getItem: (k: string) => shared.getItem(k),
+      setItem: (k: string, v: string) => {
+        writtenByTabA.push(k);
+        shared.setItem(k, v);
+      },
+      removeItem: (k: string) => shared.removeItem(k),
+    };
+    const tabBStore = {
+      get length() {
+        return shared.length;
+      },
+      key: (i: number) => shared.key(i),
+      getItem: (k: string) => shared.getItem(k),
+      setItem: (k: string, v: string) => {
+        writtenByTabB.push(k);
+        shared.setItem(k, v);
+      },
+      removeItem: (k: string) => shared.removeItem(k),
+    };
+
+    const resA = enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW }],
+      tabAStore,
+      ANSWER_OUTBOX_MAX,
+      NOW,
+    );
+    const resB = enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_002", selectedOption: "B", at: NOW + 1 }],
+      tabBStore,
+      ANSWER_OUTBOX_MAX,
+      NOW + 1,
+    );
+
+    assert.equal(resA.written, true);
+    assert.equal(resB.written, true);
+    assert.deepEqual(writtenByTabA, [answerOutboxItemKey(USER_A, "114-3_FA_001")]);
+    assert.deepEqual(writtenByTabB, [answerOutboxItemKey(USER_A, "114-3_FA_002")]);
+
+    const combined = readOutbox(USER_A, shared, NOW + 2);
+    assert.deepEqual(
+      combined.map((e) => `${e.questionId}:${e.selectedOption}`),
+      ["114-3_FA_001:A", "114-3_FA_002:B"],
+      "兩分頁各自新增的兩題都必須保留",
+    );
+
+    // 交錯刪除 Q1 與新增 Q3：刪除 Q1 只刪 Q1 專屬鍵，不動 Q2 與 Q3
+    removeOutboxEntries(USER_A, [{ questionId: "114-3_FA_001", at: NOW }], tabAStore, NOW + 3);
+    enqueueOutbox(
+      USER_A,
+      [{ questionId: "114-3_FA_003", selectedOption: "C", at: NOW + 3 }],
+      tabBStore,
+      ANSWER_OUTBOX_MAX,
+      NOW + 3,
+    );
+    assert.deepEqual(
+      readOutbox(USER_A, shared, NOW + 4).map((e) => `${e.questionId}:${e.selectedOption}`),
+      ["114-3_FA_002:B", "114-3_FA_003:C"],
+    );
+  });
+
+  await test("18a-6：舊格式 outbox（answers:outbox:v1:<uid>）可讀取並自動無損搬移到每題獨立鍵，同題保留較新答案（#3）", () => {
+    const store = createKeyedMemoryStorage({
+      [answerOutboxKey(USER_A)]: JSON.stringify([
+        { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000, tries: 1 },
+        { questionId: "114-3_FA_002", selectedOption: "B", at: NOW - 1000, tries: 0 },
+      ]),
+      // 模擬已有較新的 v2 同題答案，搬移舊格式時不可用舊答案蓋掉新答案
+      [answerOutboxItemKey(USER_A, "114-3_FA_001")]: JSON.stringify({
+        questionId: "114-3_FA_001",
+        selectedOption: "D",
+        at: NOW - 500,
+        tries: 0,
+      }),
+    });
+
+    const entries = readOutbox(USER_A, store, NOW);
+    assert.deepEqual(entries, [
+      { questionId: "114-3_FA_002", selectedOption: "B", at: NOW - 1000, tries: 0 },
+      { questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 500, tries: 0 },
+    ]);
+    assert.equal(store.getItem(answerOutboxKey(USER_A)), null, "搬移完成後舊陣列 key 應清掉");
+    assert.ok(store.getItem(answerOutboxItemKey(USER_A, "114-3_FA_001")));
+    assert.ok(store.getItem(answerOutboxItemKey(USER_A, "114-3_FA_002")));
   });
 
   console.log(`\n全部通過：${passed} 項測試`);

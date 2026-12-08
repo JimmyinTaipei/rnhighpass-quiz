@@ -21,6 +21,7 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
   const searchParams = await props.searchParams;
   const chapterIdNum = Number(typeof searchParams.chapter === "string" ? searchParams.chapter : 411);
   const topicParam = typeof searchParams.topic === "string" ? Number(searchParams.topic) : null;
+  const previewParam = searchParams.preview === "1";
   if (!Number.isInteger(chapterIdNum)) notFound();
 
   const chapter = await getChapter(chapterIdNum);
@@ -60,6 +61,7 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={false}
+        previewMode={previewParam}
         reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
         reviewLabel="回到本章"
         recentActivity={{

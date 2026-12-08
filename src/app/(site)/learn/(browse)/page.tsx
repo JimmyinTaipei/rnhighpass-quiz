@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/ui/page";
 import { ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
 import { learnNavGroups, type LearnNavGroup } from "@/lib/knowledge/nav";
 import { unionCountText } from "@/lib/question-sets";
+import { clampSearchQuery } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "知識庫",
@@ -46,7 +47,10 @@ export default async function LearnPage(props: PageProps<"/learn">) {
   // 知識庫搜尋已併進全站搜尋頁；舊網址 /learn?q= 轉過去
   const sp = await props.searchParams;
   if (typeof sp.q === "string" && sp.q.trim()) {
-    const params = new URLSearchParams({ q: sp.q.trim(), scope: "knowledge" });
+    const params = new URLSearchParams({
+      q: clampSearchQuery(sp.q.trim()).value,
+      scope: "knowledge",
+    });
     if (typeof sp.type === "string") params.set("type", sp.type);
     redirect(`/search?${params}`);
   }

@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type * as GuestPlanMod from "../src/lib/guest-plan";
 import type * as GuestPlanSyncMod from "../src/lib/guest-plan-sync";
+import type * as PlansMod from "../src/lib/plans";
 
 const SRC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
 
@@ -85,6 +86,7 @@ const mockWindow = {
 
 const guestPlan = (await import("../src/lib/guest-plan")) as typeof GuestPlanMod;
 const syncMod = (await import("../src/lib/guest-plan-sync")) as typeof GuestPlanSyncMod;
+const plansMod = (await import("../src/lib/plans")) as typeof PlansMod;
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -324,4 +326,80 @@ test("缺少 id 的舊 guest-plan 與 guest-school-plans 讀取後自動補寫�
   );
 });
 
-console.log(`\n全部通過：${passed} 項 16b 測試`);
+console.log("\n=== 4. 18c #14：匯入訪客學校目標共用科目／章節驗證，失效範圍標記 invalid_scope 且不寫入 ===");
+
+test("不存在的科目、已移除的章節、跨科章節一律回傳 invalid_scope、不寫入、不被前端誤刪", () => {
+  const catalog = new Map<string, Set<number>>([
+    ["07_內外", new Set([411, 412])],
+    ["09_兒科", new Set([501, 502])],
+  ]);
+
+  // 共用驗證函式直接測試
+  assert.equal(
+    plansMod.validateSchoolPlanScope({ subjectId: "07_內外", chapterIds: [411] }, catalog).ok,
+    true,
+  );
+  assert.deepEqual(
+    plansMod.validateSchoolPlanScope({ subjectId: "99_不存在", chapterIds: [1] }, catalog),
+    { ok: false, code: "invalid_subject", reason: "找不到所選科目，請重新選擇" },
+  );
+  assert.deepEqual(
+    plansMod.validateSchoolPlanScope({ subjectId: "07_內外", chapterIds: [411, 9999] }, catalog),
+    { ok: false, code: "invalid_chapters", reason: "範圍已失效，請重新選擇" },
+  );
+  assert.deepEqual(
+    plansMod.validateSchoolPlanScope({ subjectId: "07_內外", chapterIds: [501] }, catalog),
+    { ok: false, code: "invalid_chapters", reason: "範圍已失效，請重新選擇" },
+  );
+
+  // 批次匯入只寫入合法項目，失效範圍回 invalid_scope 並保留在 localStorage 供卡片提示
+  const planned = syncMod.planGuestSchoolSyncBatch(
+    [],
+    [
+      {
+        id: "valid-ms",
+        title: "內外 期中考",
+        examDate: "2027-01-20",
+        scope: { subjectId: "07_內外", chapterIds: [411, 412], from: null, to: null },
+        status: "active",
+      },
+      {
+        id: "stale-chapter",
+        title: "內外 舊章節",
+        examDate: "2027-01-22",
+        scope: { subjectId: "07_內外", chapterIds: [411, 9999], from: null, to: null },
+        status: "active",
+      },
+      {
+        id: "unknown-subject",
+        title: "未知科 期中考",
+        examDate: "2027-01-25",
+        scope: { subjectId: "99_不存在", chapterIds: [1], from: null, to: null },
+        status: "active",
+      },
+      {
+        id: "cross-subject-chapter",
+        title: "跨科章節",
+        examDate: "2027-01-28",
+        scope: { subjectId: "07_內外", chapterIds: [501], from: null, to: null },
+        status: "active",
+      },
+    ],
+    TODAY,
+    { validChaptersBySubject: catalog },
+  );
+
+  assert.deepEqual(planned.results, [
+    { id: "valid-ms", status: "imported" },
+    { id: "stale-chapter", status: "invalid_scope" },
+    { id: "unknown-subject", status: "invalid_scope" },
+    { id: "cross-subject-chapter", status: "invalid_scope" },
+  ]);
+  assert.deepEqual(
+    planned.toInsert.map((x) => x.id),
+    ["valid-ms"],
+  );
+  assert.deepEqual(syncMod.selectRemovableGuestSchoolIds(planned.results), ["valid-ms"]);
+});
+
+console.log(`\n全部通過：${passed} 項 16b／18c 測試`);

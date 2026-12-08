@@ -4,6 +4,7 @@ import { CATEGORY_LABELS } from "@/lib/knowledge/types";
 import { searchMeta } from "@/lib/local-search/meta";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 import {
+  clampSearchQuery,
   parseKnowledgeFields,
   parseQuestionFields,
   SEARCH_SCOPES,
@@ -25,8 +26,9 @@ export default async function SearchPage(props: PageProps<"/search">) {
   const sitting = parseSittingFilter(sp);
   let scope = SEARCH_SCOPES.find((s) => s.key === value("scope"))?.key ?? "all";
   if (subject && scope === "knowledge") scope = "all";
+  const parsedQ = clampSearchQuery(value("q").trim());
   const initial: SearchState = {
-    q: value("q").trim(),
+    q: parsedQ.value,
     scope,
     subject,
     chapter,
@@ -37,5 +39,12 @@ export default async function SearchPage(props: PageProps<"/search">) {
     kf: parseKnowledgeFields(value("kf")),
   };
   const domains = Object.fromEntries(taxonomy.domains.map((d) => [d.id, d.name]));
-  return <SearchApp initial={initial} domains={domains} categories={CATEGORY_LABELS} />;
+  return (
+    <SearchApp
+      initial={initial}
+      initialQueryTruncated={parsedQ.truncated}
+      domains={domains}
+      categories={CATEGORY_LABELS}
+    />
+  );
 }

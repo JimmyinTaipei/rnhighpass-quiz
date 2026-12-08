@@ -53,6 +53,8 @@ export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[pa
   const rawAdopt = searchParams.adopt;
   const adoptNonce =
     typeof rawAdopt === "string" ? rawAdopt : Array.isArray(rawAdopt) ? rawAdopt[0] : undefined;
+  const devPreviewParam =
+    process.env.NODE_ENV === "development" && searchParams.preview === "1";
 
   const questions = await getMockExamPaper(paper, groupId);
   if (questions.length === 0) notFound();
@@ -67,6 +69,7 @@ export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[pa
       simplified={!mockSite}
       userId={user?.id}
       adoptNonce={adoptNonce}
+      previewMode={devPreviewParam}
     />
   );
 }

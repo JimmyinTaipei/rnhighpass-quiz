@@ -19,16 +19,19 @@ import { submitAnswers } from "@/lib/actions";
 import { subscribeAuthSync } from "@/lib/auth-sync";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
+  PREVIEW_MODE_NO_RECORD_COPY,
   enqueueOutbox,
   flushOutbox,
   readOutbox,
-  removeOutboxEntries,
+  readOutboxBackoff,
+  submitAnswersChunked,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
 import {
+  canPersistSessionStorage,
   clearAdoptIntent,
   clearMatchingGuestSession,
   clearSession,
@@ -73,7 +76,11 @@ interface MockExamSessionProps {
   userId?: string;
   /** 網址 query 的一次性承接代碼（?adopt=<nonce>），由 server page 讀入 */
   adoptNonce?: string;
+  /** 管理者預覽待發布修訂模式：畫面照預覽答案批改，不呼叫 submitAnswers、不進 outbox（18b #10） */
+  previewMode?: boolean;
 }
+
+const SESSION_SAVE_FAILED_COPY = "瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答";
 
 type Phase = "confirm" | "scoreOptions" | "waiting" | "exam" | "overview" | "ended" | "result";
 type Dialog = "submit" | "submitAgain" | "early" | "restart" | null;
@@ -123,6 +130,8 @@ interface InitialState {
   pendingGuestAdoption: ExamSession | null;
   /** 是否有過期或不一致的登入意圖標記待清除 */
   staleAdoptIntent: boolean;
+  /** 初始偵測或自動交卷存檔時，瀏覽器是否無法寫入 localStorage（18b #9） */
+  saveFailed: boolean;
 }
 
 /** 從 localStorage 回復上次的狀態(只會在 client 呼叫) */
@@ -134,15 +143,17 @@ function restore(
   userId?: string,
   storageScope?: string,
   adoptNonce?: string,
+  previewMode = false,
 ): InitialState {
-  const resolved = simplified
-    ? resolveSessionForUser(paperSlug, groupId, questions, userId, { adoptNonce })
-    : {
-        session: loadSession(paperSlug, groupId, questions, storageScope),
-        adoptedFromGuest: false,
-        pendingGuestAdoption: null,
-        staleAdoptIntent: false,
-      };
+  const resolved =
+    simplified && !previewMode
+      ? resolveSessionForUser(paperSlug, groupId, questions, userId, { adoptNonce })
+      : {
+          session: loadSession(paperSlug, groupId, questions, storageScope),
+          adoptedFromGuest: false,
+          pendingGuestAdoption: null,
+          staleAdoptIntent: false,
+        };
   const existing = resolved.session;
   if (!existing) {
     return {
@@ -152,6 +163,7 @@ function restore(
       adoptedFromGuest: false,
       pendingGuestAdoption: resolved.pendingGuestAdoption,
       staleAdoptIntent: resolved.staleAdoptIntent,
+      saveFailed: !canPersistSessionStorage(),
     };
   }
   if (existing.finishedAt) {
@@ -165,12 +177,13 @@ function restore(
       adoptedFromGuest: resolved.adoptedFromGuest,
       pendingGuestAdoption: null,
       staleAdoptIntent: resolved.staleAdoptIntent,
+      saveFailed: !canPersistSessionStorage(),
     };
   }
   if (remainingMs(existing, Date.now()) <= 0) {
     // 離開期間時間已到：比照時間到自動交卷（主站 simplified 直接進成績頁，考場模式進結束頁）
     const finished = { ...existing, finishedAt: existing.startedAt + EXAM_DURATION_MS };
-    saveSession(paperSlug, groupId, finished, storageScope);
+    const persisted = saveSession(paperSlug, groupId, finished, storageScope);
     return {
       phase: simplified ? "result" : "ended",
       session: finished,
@@ -178,6 +191,7 @@ function restore(
       adoptedFromGuest: false,
       pendingGuestAdoption: null,
       staleAdoptIntent: resolved.staleAdoptIntent,
+      saveFailed: !persisted,
     };
   }
   return {
@@ -187,6 +201,7 @@ function restore(
     adoptedFromGuest: false,
     pendingGuestAdoption: null,
     staleAdoptIntent: resolved.staleAdoptIntent,
+    saveFailed: !canPersistSessionStorage(),
   };
 }
 
@@ -232,13 +247,15 @@ function ExamRunner({
   simplified = false,
   userId,
   adoptNonce,
+  previewMode = false,
   storageScope,
 }: MockExamSessionProps & { storageScope?: string }) {
   const router = useRouter();
   const pathname = usePathname();
-  const canSaveToAccount = simplified && Boolean(userId);
+  const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
+  const canSaveToAccount = simplified && Boolean(userId) && !isPreviewMode;
   const [initial] = useState(() =>
-    restore(paperSlug, groupId, questions, simplified, userId, storageScope, adoptNonce),
+    restore(paperSlug, groupId, questions, simplified, userId, storageScope, adoptNonce, isPreviewMode),
   );
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [session, setSession] = useState<ExamSession | null>(initial.session);
@@ -252,6 +269,8 @@ function ExamRunner({
   const [now, setNow] = useState(() => Date.now());
   /** 顯示成績選項頁的選擇，開始作答時寫進 session */
   const [showScore, setShowScore] = useState(true);
+  /** 最近一次瀏覽器存檔是否失敗（含初始寫入測試；18b #9） */
+  const [sessionSaveFailed, setSessionSaveFailed] = useState<boolean>(initial.saveFailed);
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>(() => {
     if (!canSaveToAccount || !initial.session?.finishedAt) return "idle";
     const hasAnswered = questions.some((q) => Boolean(initial.session?.answers[q.id]));
@@ -259,6 +278,7 @@ function ExamRunner({
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, initial.session.startedAt);
     return isRecordedInStorage(flag) ? "saved" : "saving";
   });
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   const sessionRef = useRef<ExamSession | null>(session);
   useLayoutEffect(() => {
@@ -267,12 +287,13 @@ function ExamRunner({
 
   const update = useCallback(
     (fn: (s: ExamSession) => ExamSession) => {
-      setSession((prev) => {
-        if (!prev) return prev;
-        const next = fn(prev);
-        saveSession(paperSlug, groupId, next, storageScope);
-        return next;
-      });
+      const prev = sessionRef.current;
+      if (!prev) return;
+      const next = fn(prev);
+      sessionRef.current = next;
+      const persisted = saveSession(paperSlug, groupId, next, storageScope);
+      setSession(next);
+      setSessionSaveFailed(!persisted);
     },
     [paperSlug, groupId, storageScope],
   );
@@ -405,20 +426,21 @@ function ExamRunner({
     recordedSessionsRef.current.add(flag);
     const submittedAt = Date.now();
     void (async () => {
-      let ok = false;
-      let reason: string | undefined;
-      try {
-        const result = await submitAnswers(rows, "mock", userId);
-        ok = result.ok;
-        reason = result.reason;
-      } catch {
-        ok = false;
-      }
-      if (ok) {
-        removeOutboxEntries(
-          userId,
-          rows.map((r) => ({ questionId: r.questionId, at: submittedAt })),
-        );
+      const res = await submitAnswersChunked({
+        userId,
+        rows: rows.map((r) => ({
+          questionId: r.questionId,
+          selectedOption: r.selectedOption,
+          isCorrect: r.isCorrect,
+          at: submittedAt,
+          recordedFlag: flag,
+        })),
+        quizMode: "mock",
+        submitFn: submitAnswers,
+        now: submittedAt,
+        onBatchSuccess: () => markAnswersDirty(),
+      });
+      if (res.ok) {
         try {
           localStorage.setItem(flag, "1");
         } catch {
@@ -434,33 +456,20 @@ function ExamRunner({
         if (adoptedFromGuest || clearedGuest) {
           clearAdoptIntent();
         }
-        markAnswersDirty();
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
+          setSaveMessage(null);
           if (adoptedFromGuest || clearedGuest) {
             setAdoptedSaved(true);
           }
         }
       } else {
-        const { written } = enqueueOutbox(
-          userId,
-          rows.map((r) => ({
-            questionId: r.questionId,
-            selectedOption: r.selectedOption,
-            at: submittedAt,
-            recordedFlag: flag,
-          })),
-        );
-        if (reason === ACCOUNT_CHANGED_REASON) {
-          // 帳號已變更：答案保留在原帳號 outbox、不寫入帳旗標，停止本輪重試
-          if (mountedRef.current && activeFlagRef.current === flag) {
-            setSaveStatus(written ? "account_changed" : "failed");
-          }
-          return;
+        if (res.reason !== ACCOUNT_CHANGED_REASON) {
+          recordedSessionsRef.current.delete(flag);
         }
-        recordedSessionsRef.current.delete(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
-          setSaveStatus(written ? "queued" : "failed");
+          setSaveStatus(res.status);
+          setSaveMessage(res.message);
         }
       }
     })();
@@ -493,6 +502,7 @@ function ExamRunner({
         recordedSessionsRef.current.add(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
+          setSaveMessage(null);
           if (adoptedFromGuest || clearedGuest) {
             setAdoptedSaved(true);
           }
@@ -500,13 +510,32 @@ function ExamRunner({
       }
     };
 
-    const onOnline = () => {
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    const clearRetryTimer = () => {
+      if (retryTimer !== null) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+    };
+    const scheduleRetry = (nextAt?: number) => {
+      clearRetryTimer();
+      const nowTs = Date.now();
+      const backoff = readOutboxBackoff(userId, undefined, nowTs);
+      const targetAt = nextAt ?? backoff?.nextRetryAt ?? nowTs + 15_000;
+      retryTimer = setTimeout(() => {
+        retryTimer = null;
+        runRetry(true);
+      }, Math.max(1_000, targetAt - nowTs));
+    };
+
+    const runRetry = (respectBackoff: boolean) => {
       if (readOutbox(userId).length === 0) {
         markSyncedIfCleared();
         return;
       }
       void flushOutbox(userId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
+        respectBackoff,
       }).then((res) => {
         if (!res.ok) {
           if (
@@ -515,16 +544,34 @@ function ExamRunner({
             activeFlagRef.current === flag
           ) {
             setSaveStatus("account_changed");
+            setSaveMessage(null);
+            return;
+          }
+          if (res.nextRetryAt) {
+            scheduleRetry(res.nextRetryAt);
           }
           return;
         }
         markSyncedIfCleared();
       });
     };
+
+    const onOnline = () => {
+      clearRetryTimer();
+      runRetry(false);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") runRetry(true);
+    };
+
+    scheduleRetry();
     window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
     return () => {
+      clearRetryTimer();
       window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
     };
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
@@ -618,7 +665,8 @@ function ExamRunner({
         const currentNow = Date.now();
         if (remainingMs(saved, currentNow) <= 0) {
           const finished = { ...saved, finishedAt: saved.startedAt + EXAM_DURATION_MS };
-          saveSession(paperSlug, groupId, finished, storageScope);
+          const persisted = saveSession(paperSlug, groupId, finished, storageScope);
+          setSessionSaveFailed(!persisted);
           setSession(finished);
           setSaved(null);
           setNow(currentNow);
@@ -633,12 +681,14 @@ function ExamRunner({
         }
       }
       const s = resume && saved ? saved : createSession(questions, showScore);
-      saveSession(paperSlug, groupId, s, storageScope);
+      const persisted = saveSession(paperSlug, groupId, s, storageScope);
+      setSessionSaveFailed(!persisted);
       setSession(s);
       setSaved(null);
       setNow(Date.now());
       setDialog(null);
       setSaveStatus("idle");
+      setSaveMessage(null);
       setPhase("exam");
       window.scrollTo(0, 0);
     },
@@ -671,6 +721,7 @@ function ExamRunner({
     setPendingGuest(null);
     setAdoptedSaved(false);
     setSaveStatus("idle");
+    setSaveMessage(null);
     setPhase("confirm");
     window.scrollTo(0, 0);
   }
@@ -702,6 +753,8 @@ function ExamRunner({
         count={questions.length}
         saved={saved}
         now={now}
+        sessionSaveFailed={sessionSaveFailed}
+        previewMode={isPreviewMode}
         pendingGuestSummary={pendingGuestSummary}
         onAdoptGuest={adoptPendingGuest}
         onDiscardGuest={discardPendingGuest}
@@ -758,9 +811,14 @@ function ExamRunner({
         result={result}
         onRestart={restart}
         saveStatus={canSaveToAccount ? saveStatus : "idle"}
-        loginNextPath={simplified && !userId ? `/mock-exam/${paperSlug}/${groupId}` : undefined}
+        saveMessage={canSaveToAccount ? saveMessage : null}
+        previewMode={isPreviewMode}
+        sessionSaveFailed={sessionSaveFailed}
+        loginNextPath={
+          simplified && !userId && !isPreviewMode ? `/mock-exam/${paperSlug}/${groupId}` : undefined
+        }
         onBeforeLogin={
-          simplified && !userId && session.finishedAt !== null
+          simplified && !userId && !isPreviewMode && session.finishedAt !== null
             ? () => {
                 const nonce = createAdoptNonce();
                 saveAdoptIntent({
@@ -829,6 +887,22 @@ function ExamRunner({
 
   return (
     <div className="space-y-4">
+      {sessionSaveFailed && (
+        <div
+          role="alert"
+          className="rounded-card border border-warning/40 bg-warning-bg px-4 py-2.5 text-sm font-medium text-warning-ink"
+        >
+          {SESSION_SAVE_FAILED_COPY}
+        </div>
+      )}
+      {isPreviewMode && (
+        <div
+          role="status"
+          className="rounded-card border border-warning/40 bg-warning-bg px-4 py-2.5 text-sm font-medium text-warning-ink"
+        >
+          {PREVIEW_MODE_NO_RECORD_COPY}
+        </div>
+      )}
       {/* 頂部資訊列 */}
       <header className="overflow-hidden rounded-card border border-card-border bg-card">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
@@ -1068,6 +1142,8 @@ function ConfirmScreen({
   count,
   saved,
   now,
+  sessionSaveFailed,
+  previewMode,
   pendingGuestSummary,
   onAdoptGuest,
   onDiscardGuest,
@@ -1082,6 +1158,8 @@ function ConfirmScreen({
   count: number;
   saved: ExamSession | null;
   now: number;
+  sessionSaveFailed: boolean;
+  previewMode: boolean;
   pendingGuestSummary: { finishedAtLabel: string; correct: number } | null;
   onAdoptGuest: () => void;
   onDiscardGuest: () => void;
@@ -1165,7 +1243,16 @@ function ConfirmScreen({
         </ol>
 
         <NoteBox className="mt-4">
-          <p>作答進度會自動保存在這台裝置的瀏覽器，重新整理不會遺失，但計時不會暫停。</p>
+          {sessionSaveFailed ? (
+            <p role="alert" className="font-medium text-warning-ink">
+              {SESSION_SAVE_FAILED_COPY}
+            </p>
+          ) : (
+            <p>作答進度會自動保存在這台裝置的瀏覽器，重新整理不會遺失，但計時不會暫停。</p>
+          )}
+          {previewMode && (
+            <p className="mt-1 font-medium text-warning-ink">{PREVIEW_MODE_NO_RECORD_COPY}</p>
+          )}
         </NoteBox>
 
         {saved && (

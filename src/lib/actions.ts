@@ -10,6 +10,8 @@ import { isMissingTableError } from "./plans";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
 import {
+  countUnicodeChars,
+  formatReportRateLimitMessage,
   REPORT_CATEGORIES,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
@@ -26,10 +28,11 @@ import { isValidQuestionAnswer } from "./quiz-utils";
 import { staticSource } from "./content/static-source";
 import {
   createCachedAnswerLookup,
+  executeGradedSubmit,
   isValidQuizMode,
   MAX_SUBMIT_ROWS,
-  prepareGradedRows,
   type AnswerRowInput,
+  type SubmitAnswersResult,
 } from "./answer-grading";
 import {
   runGuardedDeleteMyData,
@@ -75,7 +78,7 @@ export async function submitAnswer(
   isCorrect: boolean,
   quizMode: string,
   expectedUserId?: string | null,
-): Promise<{ ok: boolean; reason?: string }> {
+): Promise<SubmitAnswersResult> {
   return submitAnswers([{ questionId, selectedOption, isCorrect }], quizMode, expectedUserId);
 }
 
@@ -87,7 +90,9 @@ export type AnswerRow = AnswerRowInput;
  * 錯題本是從作答狀態算出來的，所以寫進來的錯題會自動進題本。
  *
  * 伺服器不信任前端傳來的 isCorrect，改用靜態題庫答案＋isAnswerCorrect() 重算；
- * 題號格式不符、選項非 A–D 或查無題目的列會丟棄，不讓整批失敗。
+ * - 已知考卷但答案檔暫時讀不到 → retryable: true、一筆都不寫（18a #6）
+ * - Supabase／RPC 暫時性錯誤 → retryable: true，不消耗前端 outbox 重試次數（18a #5）
+ * - 題號／選項不合法或資料庫依實際題號過濾 → retryable: false，並回傳 acceptedIds 與 rejectedIds
  *
  * 寫入走資料庫函式 record_answers(migration 0016)：身分與日期由資料庫決定，
  * 每題只保留最新狀態，同一卷在資料庫內合併，兩個分頁同時交卷不會互相覆蓋。
@@ -97,38 +102,75 @@ export async function submitAnswers(
   rows: AnswerRow[],
   quizMode: string,
   expectedUserId?: string | null,
-): Promise<{ ok: boolean; reason?: string }> {
-  if (!isValidQuizMode(quizMode)) return { ok: false, reason: "invalid_quiz_mode" };
-  if (!Array.isArray(rows)) return { ok: false, reason: "invalid_rows" };
-  if (rows.length > MAX_SUBMIT_ROWS) return { ok: false, reason: "too_many_rows" };
-  if (rows.length === 0) return { ok: true };
+): Promise<SubmitAnswersResult> {
+  if (!isValidQuizMode(quizMode)) {
+    return { ok: false, retryable: false, reason: "invalid_quiz_mode", acceptedIds: [] };
+  }
+  if (!Array.isArray(rows)) {
+    return { ok: false, retryable: false, reason: "invalid_rows", acceptedIds: [] };
+  }
+  if (rows.length > MAX_SUBMIT_ROWS) {
+    return { ok: false, retryable: false, reason: "too_many_rows", acceptedIds: [] };
+  }
+  if (rows.length === 0) return { ok: true, acceptedIds: [], expectedCount: 0, writtenCount: 0 };
 
   let supabase: SupabaseServer | null = null;
-  return runGuardedSubmitAnswers(expectedUserId, {
+  let transientAuthError: string | null = null;
+  const guarded = await runGuardedSubmitAnswers<SubmitAnswersResult>(expectedUserId, {
     async getActualUserId() {
-      supabase = await createClient();
-      const { data: userData } = await supabase.auth.getUser();
-      return userData.user?.id ?? null;
+      try {
+        supabase = await createClient();
+        const { data: userData, error } = await supabase.auth.getUser();
+        if (error) {
+          const status = typeof error.status === "number" ? error.status : null;
+          if (
+            error.name === "AuthRetryableFetchError" ||
+            status === 0 ||
+            (status !== null && status >= 500)
+          ) {
+            transientAuthError = error.message || "auth_service_unavailable";
+            return null;
+          }
+        }
+        return userData.user?.id ?? null;
+      } catch (err) {
+        transientAuthError = err instanceof Error ? err.message : "auth_service_unavailable";
+        return null;
+      }
     },
     async writeForActualUser() {
-      const prepared = await prepareGradedRows(rows, lookupStaticAnswers, {
-        knownPapers: getKnownPapers,
-      });
-      if (!prepared.ok) return { ok: false, reason: prepared.reason };
-      const graded = prepared.rows;
-      if (graded.length === 0) return { ok: true };
-
-      // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內，上限 1,000 筆分批寫入
       const client = supabase ?? (await createClient());
-      for (let i = 0; i < graded.length; i += 500) {
-        const { error } = await client.rpc("record_answers", {
-          rows: graded.slice(i, i + 500),
-        });
-        if (error) return { ok: false, reason: error.message };
-      }
-      return { ok: true };
+      return executeGradedSubmit(
+        rows,
+        lookupStaticAnswers,
+        async (chunk) => {
+          const { data, error } = await client.rpc("record_answers", { rows: chunk });
+          return {
+            data,
+            error: error ? { message: error.message, code: error.code } : null,
+          };
+        },
+        { knownPapers: getKnownPapers },
+      );
     },
   });
+
+  if (transientAuthError && !guarded.ok) {
+    return {
+      ok: false,
+      retryable: true,
+      reason: transientAuthError,
+      acceptedIds: [],
+    };
+  }
+  if (!guarded.ok) {
+    const normalized: SubmitAnswersResult = guarded;
+    if (normalized.retryable === undefined) {
+      return { ...normalized, retryable: false, acceptedIds: normalized.acceptedIds ?? [] };
+    }
+    return normalized;
+  }
+  return guarded;
 }
 
 type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
@@ -576,17 +618,18 @@ export async function submitReport(input: {
   questionId?: string | null;
   tableId?: string | null;
   pagePath?: string | null;
-}): Promise<{ ok: boolean; reason?: string }> {
+}): Promise<{ ok: boolean; reason?: string; code?: "rate_limited" }> {
   if (!input || typeof input !== "object") return { ok: false, reason: "格式錯誤" };
   const { category, questionId, tableId, pagePath } = input;
   if (typeof category !== "string" || !(category in REPORT_CATEGORIES)) {
     return { ok: false, reason: "請選擇回報類型" };
   }
   const message = typeof input.message === "string" ? input.message.trim() : "";
-  if (message.length < REPORT_MESSAGE_MIN) {
+  const messageChars = countUnicodeChars(message);
+  if (messageChars < REPORT_MESSAGE_MIN) {
     return { ok: false, reason: `請至少寫 ${REPORT_MESSAGE_MIN} 個字` };
   }
-  if (message.length > REPORT_MESSAGE_MAX) return { ok: false, reason: "內容太長" };
+  if (messageChars > REPORT_MESSAGE_MAX) return { ok: false, reason: "內容太長" };
   if (questionId != null && (typeof questionId !== "string" || !QUESTION_ID_RE.test(questionId))) {
     return { ok: false, reason: "格式錯誤" };
   }
@@ -611,7 +654,7 @@ export async function submitReport(input: {
   });
   if (error) {
     if (error.message.includes("report_rate_limited")) {
-      return { ok: false, reason: "今天回報次數已達上限，明天再試，或改用 Google 表單" };
+      return { ok: false, code: "rate_limited", reason: formatReportRateLimitMessage() };
     }
     return { ok: false, reason: "送出失敗，請稍後再試" };
   }

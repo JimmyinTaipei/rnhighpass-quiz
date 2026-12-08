@@ -173,3 +173,27 @@ test("網址：細選欄位全選省略、子集正規化序列化與解析", ()
   assert.equal(JSON.stringify(s.parseKnowledgeFields("body,alias")), JSON.stringify(["alias", "body"]));
   assert.equal(JSON.stringify(s.parseKnowledgeFields("")), JSON.stringify(["title", "alias", "body"]));
 });
+
+test("18c #15：搜尋關鍵字共用 100 Unicode 字元上限，超長截斷並寫進分享網址不爆長度", () => {
+  assert.equal(s.SEARCH_QUERY_MAX_CHARS, 100);
+  const exact100Emoji = "🙏".repeat(100);
+  assert.equal(exact100Emoji.length, 200); // UTF-16 code units = 200, Unicode chars = 100
+  const ok = s.clampSearchQuery(exact100Emoji);
+  assert.equal(ok.truncated, false);
+  assert.equal([...ok.value].length, 100);
+
+  const overEmoji = "🙏".repeat(105);
+  const clampedEmoji = s.clampSearchQuery(overEmoji);
+  assert.equal(clampedEmoji.truncated, true);
+  assert.equal([...clampedEmoji.value].length, 100);
+  assert.equal(clampedEmoji.value, exact100Emoji);
+
+  const longChinese = "心衰竭".repeat(1000); // 3,000 字
+  const clampedZh = s.clampSearchQuery(longChinese);
+  assert.equal(clampedZh.truncated, true);
+  assert.equal([...clampedZh.value].length, 100);
+
+  const href = s.searchHref({ q: longChinese, scope: "all" });
+  const parsed = new URLSearchParams(href.split("?")[1]);
+  assert.equal([...(parsed.get("q") ?? "")].length, 100);
+});

@@ -1,4 +1,17 @@
 /** 搜尋頁的網址規則(各處的搜尋框、放大鏡連結、結果頁返回都用這一套) */
+export const SEARCH_QUERY_MAX_CHARS = 100;
+export const SEARCH_QUERY_TOO_LONG_COPY = `搜尋最多 ${SEARCH_QUERY_MAX_CHARS} 字`;
+
+/** 依 Unicode 字元（碼點）截斷搜尋關鍵字，並回報是否發生截斷（18c #15） */
+export function clampSearchQuery(
+  raw: string,
+  max = SEARCH_QUERY_MAX_CHARS,
+): { value: string; truncated: boolean } {
+  const chars = [...raw];
+  if (chars.length <= max) return { value: raw, truncated: false };
+  return { value: chars.slice(0, max).join(""), truncated: true };
+}
+
 export const SEARCH_SCOPES = [
   { key: "all", label: "全部" },
   { key: "knowledge", label: "知識庫" },
@@ -58,7 +71,8 @@ export interface SearchState {
 
 export function searchParameters(state: SearchState): URLSearchParams {
   const params = new URLSearchParams();
-  if (state.q) params.set("q", state.q);
+  const clampedQ = clampSearchQuery(state.q).value;
+  if (clampedQ) params.set("q", clampedQ);
   if (state.scope !== "all") params.set("scope", state.scope);
   if (state.subject) params.set("subject", state.subject);
   if (state.subject && state.chapter) params.set("chapter", state.chapter);
