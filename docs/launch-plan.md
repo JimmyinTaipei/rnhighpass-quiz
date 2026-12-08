@@ -37,7 +37,9 @@
 | 6' | ✅ C-1 完成；C-2 分批 | Neon high | **C-1 題目答案與詳解一致性**已完成 19 題修正與匯出（隨批次 11 部署 5ca92421）；**C-2 知識頁高風險內容**（每批 10 篇，等批次 12～13 後再依額度分批跑） |
 | 7 | ✅ R2／R3＋批次 11 完成 | Neon high | **R2＋R3 總檢查**完成（`report-R2`/`R3`）；**批次 11**（錯誤邊界、逾時降級、科目進度同步、未登入零多餘請求、鍵盤／浮層／手機）部署 5ca92421 |
 | 7a | ✅ 批次 12～14 部署 | Neon high／medium | **批次 12**（SEO、sitemap、workers.dev／exam noindex、OG 圖、404、搜尋 CLS、Cloudflare log、rollback）部署 1db6c745；**批次 13**（`115-3` 考點題槽＋主站模擬考未登入作答）部署 bb24549c；**批次 14**（Google 選帳號、模擬考回首頁左上角、更新橫條、科目進度開關、搜尋細選欄位）部署主站 **ae7d2a82**／考場站 **123a0ca0** |
-| 8 | 使用者決定後 | Neon high | C-1、C-2 內容修正 → 匯出 → 部署 |
+| 7b | 現在 | Neon high | **批次 15**（[規格](specs/batch-15.md)）：15a 未登入模擬考成績改成確認後才存進帳號（共用電腦防誤存）、15b 更新橫條不對新訪客顯示；C-1 複核 3 題詳解改寫（12-08 Opus，已匯出 575d380）跟這批一起部署 |
+| 7c | 批次 15 合併後 | GPT（外部） | 看 code：push 後照 [external-review](external-review.md) 範本 A，範圍 `0dd2924..<新 SHA>`，重點區域「作答狀態＋登入／換帳號」；回報給 Opus 分類成批次 16 |
+| 8 | 使用者決定後 | Neon high | C-2 內容修正 → 匯出 → 部署 |
 | 9 | 12/20 | Opus | 功能凍結：之後只修錯；檢測與封測回報分類修 |
 | 10 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
 | 11 | 凍結後在 dev mode 做，發布後開 | Neon extra high | **U1 個人筆記**（[personal-notes-plan](specs/personal-notes-plan.md)）；開放前再做一次安全檢查 |
@@ -93,6 +95,7 @@
 
 **發布當天**
 
+1. **清空更新紀錄**：`src/data/changelog.ts` 的舊項目全部刪掉，只留一筆「正式上線」（使用者 12-08 決定；更新橫條會對回訪的人顯示這一筆）
 1. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
 2. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：
    - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
@@ -108,7 +111,7 @@
 
 **發布後**（大致依序）
 
-1. **下次資料庫維護**：`sync_runs` 開 RLS＋revoke anon／authenticated；`admins` revoke anon（S-1 外部檢測）；P3 的 `--from-supabase` 選項在發布一週後移除
+1. **下次資料庫維護**：（`sync_runs` RLS、`admins` revoke anon 已在 0022 完成）P3 的 `--from-supabase` 選項在發布一週後移除
 2. 保留卷：可能動資料庫，先評估
 3. B-3 章節段落對照有 6 節待使用者確認（`docs/specs/c1/unmapped.md` 第四節，不擋上線）
 4. N11 管理者用量頁

@@ -96,7 +96,7 @@
 5. 搜尋站內是本機索引（`public/search-data`），不是 Supabase 全文搜尋：刻意的
 6. 網站目前 `noindex`：發布當天才拿掉
 7. `/dev/*` 只在開發模式存在，正式環境 404
-8. `sync_runs` 沒開 RLS（只有同步時間與筆數、不能寫）、`admins` 沒對 anon revoke（RLS 回 0 列）：下次資料庫維護一起補
+8. ~~`sync_runs` 沒開 RLS、`admins` 沒對 anon revoke~~：已在 0022（12-07）修好，不用再報
 
 ## 五、重點區域（每次輪一個）
 
