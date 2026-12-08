@@ -6,7 +6,7 @@
 //    1. src/ 含 build-knowledge 產生、會被 import 進 js 的 src/data/knowledge/*.json
 //    2. 不含 public/ 與 content/：題目（public/content-data）、知識頁全文（public/knowledge-data）、圖片
 //       都是執行時或預產生頁時才讀，不會進到 js；只改這些時 ID 不變，只有用到的頁面內容會變
-//       （每個 Worker 版本有自己的靜態檔清單，新版不會讀到舊版的頁面，見 docs/specs/reports/report-17.md）
+//       （每個 Worker 版本有自己的靜態檔清單，新版不會讀到舊版的頁面，見 docs/archive/specs-2026-12/reports/report-17.md）
 //    3. 保險：src/ 裡如果有檔案直接 import public/ 底下的檔案，就把 public/ 也算進去
 // 2. 會影響輸出的環境變數（SITE_MODE、CONTENT_SOURCE、NEXT_PUBLIC_*、NODE_ENV），主站與考場站因 SITE_MODE 不同而 ID 不同；
 //    NEXT_SERVER_ACTIONS_ENCRYPTION_KEY 是 Server Action ID 的鹽，只把它的 SHA-256 算進去（不外洩金鑰本身）

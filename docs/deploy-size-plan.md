@@ -146,5 +146,5 @@
 - 所以只改題目或知識頁時 build ID 不變，只有用到那些資料的頁面會變；改程式時 build ID 會變，全部頁面照舊重傳（這是正常的）
 - Cloudflare 依檔案內容雜湊判斷要不要上傳，所以只傳真的有變的檔案
 - 注意：如果之後在 `src/` 直接 `import` `public/` 底下的檔案，`build-id.mjs` 會自動把 `public/` 也算進 build ID（改題目就又會全部重傳，但不會出錯）
-- 量測數字與安全性說明見 `docs/specs/reports/report-17.md`
+- 量測數字與安全性說明見 `docs/archive/specs-2026-12/reports/report-17.md`
 
