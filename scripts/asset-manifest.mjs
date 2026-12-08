@@ -64,7 +64,10 @@ async function makeManifest() {
       // 沒有 .open-next/cache
     }
   }
-  sources.sort((x, y) => (x[0] < y[0] ? -1 : 1));
+  // upload 之後 assets/cdn-cgi 已經有同一批檔案，同路徑只算一次
+  const unique = [...new Map(sources).entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1));
+  sources.length = 0;
+  sources.push(...unique);
   const files = sources.map(([f]) => f);
   const manifest = {};
   for (const [f, full] of sources) {

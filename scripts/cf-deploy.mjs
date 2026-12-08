@@ -76,13 +76,15 @@ async function upload() {
 
   const versionId = out.match(/Worker Version ID:\s*([0-9a-f-]{36})/i)?.[1];
   const previewUrl = out.match(/Version Preview URL:\s*(\S+)/i)?.[1];
-  const assets = out.match(/Uploaded (\d+) of (\d+) assets?/i);
-  const noChange = /No updated asset files to upload/i.test(out);
+  const found = out.match(/Found (\d+) new or modified static assets? to upload/i)?.[1];
+  const done = out.match(/Uploaded (\d+) files? \((\d+) already uploaded\)/i);
+  const noChange = /No updated asset files to upload|No files to upload/i.test(out);
 
   console.log("\n────────── 上傳完成 ──────────");
   console.log(`站台：${site}`);
   console.log(`建置 ${buildSec} 秒、上傳 ${uploadSec} 秒`);
-  if (assets) console.log(`靜態檔：上傳 ${assets[1]} 個（本次有變的 ${assets[2]} 個）`);
+  if (done) console.log(`靜態檔：上傳 ${done[1]} 個、沒變跳過 ${done[2]} 個`);
+  else if (found) console.log(`靜態檔：有變的 ${found} 個`);
   else if (noChange) console.log("靜態檔：全部沒變，沒有上傳");
   console.log(`Version ID：${versionId ?? "（沒抓到，請看上面輸出）"}`);
   console.log(`預覽網址：${previewUrl ?? "（沒抓到，請看上面輸出）"}`);
