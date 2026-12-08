@@ -1,7 +1,6 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
-import { TableBackLink } from "@/components/search/TableBackLink";
+import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS } from "@/components/ui/primitives";
 import type { ExamGroupId } from "@/lib/subject-groups";
@@ -67,11 +66,11 @@ export function TableDetailLayout({
 
   return (
     <main data-group={group} className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-4 py-8">
+      {/* 沒有目錄的頁面：返回鍵放在內容卡外面的左上角（跟有目錄的頁面同一條水平線），標題捲出畫面後浮出 */}
+      <BackButton float className="mb-2" />
       <Card as="div" className="flex-1">
-        <Suspense fallback={null}>
-          <TableBackLink />
-        </Suspense>
         <PageHeader
+          hideBack
           subtitle={subtitle}
           title={<span className="text-subj-deep">{title}</span>}
           actions={headerActions}

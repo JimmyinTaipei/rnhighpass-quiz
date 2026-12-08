@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { useSearchParams } from "next/navigation";
+import { BackButton } from "@/components/shell/TitleBack";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 import { usePreferences } from "@/lib/preferences";
 import { isFiltering, parseSittingFilter, type SittingFilter } from "@/lib/sitting-filter";
@@ -297,9 +298,13 @@ export function ArticleShell({
       </Suspense>
       {/* lg：目錄＋內文兩欄。xl 以上內文欄固定寬度、放在畫面正中央，目錄靠在內文左邊(第三欄留白與第一欄對稱) */}
       <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 bg-card px-4 py-6 md:bg-transparent lg:grid-cols-[240px_minmax(0,1fr)] xl:max-w-none xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
+        {/* 目錄欄放不下、改成抽屜時：返回鍵放在文章外面的左上角（lg 以上它在目錄上方）；手機用頂部列的返回鍵 */}
+        <BackButton show="hidden md:block lg:hidden" className="-mb-2" />
         <aside className="hidden lg:block xl:w-[240px] xl:justify-self-end">
-          <div className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pb-10 pr-1">
-            {tocPanel}
+          {/* 返回鍵在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵不會捲走 */}
+          <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
+            <BackButton show="block" className="mb-2" />
+            <div className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">{tocPanel}</div>
           </div>
         </aside>
 

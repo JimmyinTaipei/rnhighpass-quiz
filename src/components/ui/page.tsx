@@ -10,12 +10,13 @@ import { cn } from "@/lib/utils";
  * size="hero" 只給首頁與章節頁大標，其他頁用預設 display。
  *
  * 2026-12-05 使用者：返回改成後醫的樣子（標題左邊 ←，取代頂端白色返回列），路徑列拿掉，
- * 改成標題下一行的小字（subtitle，例如「知識庫・跨系統」）。← 只在 md 以上、非分區首頁出現（TitleBack）。
+ * 改成標題下一行的小字（subtitle，例如「知識庫・跨系統」）。「← 返回」只在 md 以上、非分區首頁出現（TitleBack）；
+ * hideBack：返回鍵改放在內容卡外面的頁面（比較表）。
  */
-export function PageHeader({ title, subtitle, description, actions, meta, size = "display", className }: { title: ReactNode; subtitle?: ReactNode; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; size?: "display" | "hero"; className?: string }) {
+export function PageHeader({ title, subtitle, description, actions, meta, size = "display", hideBack = false, className }: { hideBack?: boolean; title: ReactNode; subtitle?: ReactNode; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; size?: "display" | "hero"; className?: string }) {
   return (
     <header className={cn("mb-6 flex items-start gap-2", className)}>
-      <TitleBack className={size === "hero" ? "mt-1" : "-mt-0.5"} />
+      {!hideBack && <TitleBack className={size === "hero" ? "mt-1" : "-mt-0.5"} />}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere]", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>

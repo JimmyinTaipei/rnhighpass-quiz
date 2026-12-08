@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TitleBack } from "@/components/shell/TitleBack";
 import { visit } from "unist-util-visit";
 import type { Root } from "hast";
 import { FilePenLine } from "lucide-react";
@@ -206,7 +205,6 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
       }
     >
       <header className="mb-6 flex items-start gap-2">
-        {!isPanel && <TitleBack className="mt-1.5" />}
         <div className="min-w-0 flex-1">
           {/* 全站同一規則：標題右邊依序是回報(旗子)、收藏(星號)，同題目卡 */}
           <div className="flex items-start justify-between gap-3">

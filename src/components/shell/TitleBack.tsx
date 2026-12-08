@@ -8,16 +8,29 @@ import { useBackLink } from "@/lib/use-back-link";
 import { cn } from "@/lib/utils";
 
 const BTN =
-  "relative inline-flex size-9 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-(--dur-fast) after:absolute after:-inset-1 after:content-[''] hover:bg-hover";
+  "relative inline-flex h-9 shrink-0 items-center gap-1 rounded-btn pl-2 pr-3 text-ui font-medium text-ink transition-colors duration-(--dur-fast) after:absolute after:-inset-1 after:content-[''] hover:bg-hover";
 
 /**
- * 標題左邊的「←」（2026-12-05 使用者：改成後醫的樣子，取代頂端白色返回列）。
- * - 只在電腦與平板（md 以上）出現；手機用 MobileTopBar 的返回鍵
+ * 全站唯一的電腦版返回鍵：「← 返回」（19b，2026-12-08）。
+ * - 位置只有兩種：有左側目錄的頁面放在目錄上方（跟目錄一起 sticky，不浮出）；
+ *   其餘頁面放在標題左邊或內容卡外面的左上角（float：標題捲出畫面後左上角浮出一顆圓角按鈕）
+ * - 手機（md 以下）用 MobileTopBar 的返回鍵，這顆預設 md 以上才出現，要換顯示範圍用 show 覆蓋
  * - 分區首頁（parentOf 是 null）不出現
- * - 標題捲出畫面後，左上角浮出一顆圓形的 ←（對齊原本的位置），不用捲回頂端
  * - 行為同 useBackLink：站內有上一頁就回上一頁（保留捲動位置），否則到上一層
+ *   （網址帶 returnTo 的比較表，改回搜尋結果）
  */
-export function TitleBack({ className }: { className?: string }) {
+export function BackButton({
+  className,
+  show = "hidden md:block",
+  float = false,
+}: {
+  /** 外層的間距等樣式 */
+  className?: string;
+  /** 顯示範圍：預設 md 以上；目錄欄出現時改用容器查詢 */
+  show?: string;
+  /** 標題捲出畫面後浮出一顆按鈕（只給沒有目錄的頁面） */
+  float?: boolean;
+}) {
   const { parent, onClick } = useBackLink();
   const slot = useRef<HTMLDivElement>(null);
   const [out, setOut] = useState(false);
@@ -25,17 +38,17 @@ export function TitleBack({ className }: { className?: string }) {
 
   useEffect(() => {
     const el = slot.current;
-    if (!el) return;
+    if (!float || !el) return;
     const io = new IntersectionObserver(
       ([e]) => setOut(!e.isIntersecting && e.boundingClientRect.top < 0),
       { threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [parent]);
+  }, [float, parent]);
 
   useLayoutEffect(() => {
-    if (!out) return;
+    if (!float || !out) return;
     const measure = () => {
       const r = slot.current?.getBoundingClientRect();
       if (r) setLeft(Math.max(12, r.left));
@@ -43,20 +56,21 @@ export function TitleBack({ className }: { className?: string }) {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [out]);
+  }, [float, out]);
 
   if (!parent) return null;
 
   const button = (
-    <Link href={parent.href} onClick={onClick} aria-label="返回" title="回到上一頁" className={cn(BTN, FOCUS)}>
-      <ArrowLeft size={20} aria-hidden />
+    <Link href={parent.href} onClick={onClick} aria-label="回到上一頁" title="回到上一頁" className={cn(BTN, FOCUS)}>
+      <ArrowLeft size={18} aria-hidden />
+      返回
     </Link>
   );
 
   return (
-    <div ref={slot} data-title-back className={cn("-ml-2 hidden shrink-0 md:block print:hidden", className)}>
+    <div ref={slot} data-title-back className={cn("-ml-2 shrink-0 print:hidden", show, className)}>
       {button}
-      {out && (
+      {float && out && (
         <div
           className="ui-pop fixed z-40 rounded-full border border-line bg-card px-1 py-0.5 shadow-pop"
           style={{ top: "calc(var(--chrome-top) + 8px)", left }}
@@ -66,4 +80,9 @@ export function TitleBack({ className }: { className?: string }) {
       )}
     </div>
   );
+}
+
+/** 標題左邊的返回（PageHeader 與沒有目錄的頁面），標題捲出畫面後浮出 */
+export function TitleBack({ className }: { className?: string }) {
+  return <BackButton float className={className} />;
 }
