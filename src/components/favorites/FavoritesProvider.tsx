@@ -14,7 +14,10 @@ interface FavoritesContextValue {
   isPending: (id: string, kind?: FavoriteKind) => boolean;
   count: (kind: FavoriteKind) => number;
   /** 成功回傳 null；失敗回傳原因(狀態已自動退回) */
-  toggle: (id: string, kind?: FavoriteKind) => Promise<"not_logged_in" | "failed" | null>;
+  toggle: (
+    id: string,
+    kind?: FavoriteKind,
+  ) => Promise<"not_logged_in" | "favorites_limit" | "failed" | null>;
   /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」等情境立即同步） */
   refresh: () => Promise<void>;
 }
@@ -144,6 +147,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           if (res.reason === "not_logged_in") {
             setLoggedIn(false);
             return "not_logged_in" as const;
+          }
+          if (res.reason === "favorites_limit") {
+            return "favorites_limit" as const;
           }
           return "failed" as const;
         }

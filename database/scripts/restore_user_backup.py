@@ -69,6 +69,7 @@ RESTORE_TABLE_SPECS: tuple[RestoreTableSpec, ...] = (
 
 TABLE_SPEC_BY_NAME: dict[str, RestoreTableSpec] = {s.name: s for s in RESTORE_TABLE_SPECS}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ALLOWED_REPLICATION_ROLES = frozenset({"origin", "replica", "local"})
 
 
 @dataclass
@@ -275,13 +276,38 @@ def restore_into_cursor(
             )
 
         normalized_rows = [{c: row.get(c) for c in row_cols} for row in rows]
-        count = upsert(
-            cur,
-            spec.name,
-            normalized_rows,
-            conflict_cols=list(spec.pk),
-            json_cols=spec.json_cols,
-        )
+        # #13：error_reports 有 BEFORE INSERT 限流與 created_at := now() 觸發器（0022／0023），
+        # 維運還原歷史備份時僅對 error_reports 暫切 session_replication_role = 'replica'，
+        # 完整保留備份的 created_at 且容許跨多日累積超過 20 筆的歷史回報；寫完立即恢復原角色。
+        prev_role: str | None = None
+        if spec.name == "error_reports":
+            cur.execute("show session_replication_role")
+            role_row = cur.fetchone()
+            prev_role = str(role_row[0]).strip().lower() if role_row else "origin"
+            if prev_role not in ALLOWED_REPLICATION_ROLES:
+                raise RuntimeError(f"非預期的 session_replication_role：{prev_role!r}")
+            cur.execute("set local session_replication_role = 'replica'")
+
+        try:
+            count = upsert(
+                cur,
+                spec.name,
+                normalized_rows,
+                conflict_cols=list(spec.pk),
+                json_cols=spec.json_cols,
+            )
+        except Exception:
+            if prev_role is not None:
+                try:
+                    cur.execute(f"set local session_replication_role = '{prev_role}'")
+                except Exception:
+                    # 若 Postgres 交易已進入 aborted 狀態，外層 rollback 會自動復原 SET LOCAL，不掩蓋原始錯誤
+                    pass
+            raise
+        else:
+            if prev_role is not None:
+                cur.execute(f"set local session_replication_role = '{prev_role}'")
+
         written[spec.name] = count
 
         if spec.serial_col:

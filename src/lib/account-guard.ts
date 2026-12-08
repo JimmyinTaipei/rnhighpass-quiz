@@ -81,7 +81,9 @@ export async function runGuardedDeleteMyData(
   expectedUserId: string | null | undefined,
   deps: {
     getActualUserId: () => Promise<string | null>;
-    deleteForUser: (actualUserId: string) => Promise<{ ok: true } | { ok: false; reason: string }>;
+    deleteForUser: (
+      actualUserId: string,
+    ) => Promise<{ ok: true; userId?: string } | { ok: false; reason: string }>;
   },
 ): Promise<DeleteMyDataResult> {
   if (confirmText !== "刪除") return { ok: false, reason: "請輸入「刪除」確認" };
@@ -90,7 +92,7 @@ export async function runGuardedDeleteMyData(
   if (!guard.ok) return { ok: false, reason: guard.reason };
   const deleted = await deps.deleteForUser(guard.userId);
   if (!deleted.ok) return { ok: false, reason: deleted.reason };
-  return { ok: true, userId: guard.userId };
+  return { ok: true, userId: deleted.userId ?? guard.userId };
 }
 
 /**

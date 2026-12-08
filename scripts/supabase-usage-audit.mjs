@@ -63,7 +63,7 @@ const CONTENT_TABLES = new Set([
 
 /** 2. 個人資料表與函式（其餘 user_* 以規則比對） */
 const USER_TABLES = new Set(["error_reports"]);
-const USER_RPCS = new Set(["record_answers"]);
+const USER_RPCS = new Set(["record_answers", "delete_my_data"]);
 
 /** 3. 管理表與函式（admin_* 函式以規則比對） */
 const ADMIN_TABLES = new Set([

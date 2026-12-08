@@ -36,6 +36,7 @@ import {
   runGuardedSubmitAnswers,
   type DeleteMyDataResult,
 } from "./account-guard";
+import { deleteUserDataWithRpcFallback, isFavoritesLimitError } from "./db-errors";
 import {
   applyQuestionEdit,
   applyTableEdit,
@@ -464,7 +465,10 @@ export async function setFavorite(
         .delete()
         .eq("user_id", userId)
         .eq("question_id", questionId);
-  if (error) return { ok: false, reason: error.message };
+  if (error) {
+    if (isFavoritesLimitError(error)) return { ok: false, reason: "favorites_limit" };
+    return { ok: false, reason: error.message };
+  }
   return { ok: true };
 }
 
@@ -525,7 +529,10 @@ export async function setTableFavorite(
   const { error } = on
     ? await supabase.from("user_table_favorites").upsert({ user_id: userId, table_id: tableId }, { onConflict: "user_id,table_id", ignoreDuplicates: true })
     : await supabase.from("user_table_favorites").delete().eq("user_id", userId).eq("table_id", tableId);
-  if (error) return { ok: false, reason: error.message };
+  if (error) {
+    if (isFavoritesLimitError(error)) return { ok: false, reason: "favorites_limit" };
+    return { ok: false, reason: error.message };
+  }
   // Refresh dynamic notebook data, including a previously visited favorites tab.
   refresh();
   return { ok: true };
@@ -554,7 +561,10 @@ export async function setKnowledgeFavorite(
         .from("user_knowledge_favorites")
         .upsert({ user_id: userId, target }, { onConflict: "user_id,target", ignoreDuplicates: true })
     : await supabase.from("user_knowledge_favorites").delete().eq("user_id", userId).eq("target", target);
-  if (error) return { ok: false, reason: error.message };
+  if (error) {
+    if (isFavoritesLimitError(error)) return { ok: false, reason: "favorites_limit" };
+    return { ok: false, reason: error.message };
+  }
   return { ok: true };
 }
 
@@ -656,33 +666,39 @@ export async function deleteMyData(
     },
     async deleteForUser(userId) {
       const client = supabase ?? (await createClient());
-      const [papers, activity, favorites, knowledge, tables, lastVisit, plans] =
-        await Promise.all([
-          client.from("user_paper_state").delete().eq("user_id", userId),
-          client.from("user_activity").delete().eq("user_id", userId),
-          client.from("user_favorites").delete().eq("user_id", userId),
-          client.from("user_knowledge_favorites").delete().eq("user_id", userId),
-          client.from("user_table_favorites").delete().eq("user_id", userId),
-          client.from("user_last_visit").delete().eq("user_id", userId),
-          client.from("user_plans").delete().eq("user_id", userId),
-        ]);
+      return deleteUserDataWithRpcFallback(userId, {
+        // 16d #7：優先走 0023 單一交易 RPC；套用 0023 後可拿掉下方 7 表退路
+        callRpc: async () => client.rpc("delete_my_data"),
+        deleteLegacySevenTables: async (uid) => {
+          const [papers, activity, favorites, knowledge, tables, lastVisit, plans] =
+            await Promise.all([
+              client.from("user_paper_state").delete().eq("user_id", uid),
+              client.from("user_activity").delete().eq("user_id", uid),
+              client.from("user_favorites").delete().eq("user_id", uid),
+              client.from("user_knowledge_favorites").delete().eq("user_id", uid),
+              client.from("user_table_favorites").delete().eq("user_id", uid),
+              client.from("user_last_visit").delete().eq("user_id", uid),
+              client.from("user_plans").delete().eq("user_id", uid),
+            ]);
 
-      // user_last_visit、user_plans 表不存在時忽略該錯誤，不能讓整個刪除失敗
-      const lastVisitError = isMissingTableError(lastVisit.error, "user_last_visit")
-        ? null
-        : lastVisit.error;
-      const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
+          // user_last_visit、user_plans 表不存在時忽略該錯誤，不能讓整個刪除失敗
+          const lastVisitError = isMissingTableError(lastVisit.error, "user_last_visit")
+            ? null
+            : lastVisit.error;
+          const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
 
-      const error =
-        papers.error ??
-        activity.error ??
-        favorites.error ??
-        knowledge.error ??
-        tables.error ??
-        lastVisitError ??
-        plansError;
-      if (error) return { ok: false, reason: error.message };
-      return { ok: true };
+          const error =
+            papers.error ??
+            activity.error ??
+            favorites.error ??
+            knowledge.error ??
+            tables.error ??
+            lastVisitError ??
+            plansError;
+          if (error) return { ok: false, reason: error.message };
+          return { ok: true };
+        },
+      });
     },
   });
   if (!result.ok) return result;

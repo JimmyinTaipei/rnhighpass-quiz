@@ -9,6 +9,7 @@ import {
   type GuestSchoolSyncItemResult,
 } from "./guest-plan-sync";
 import { createClient } from "./supabase-server";
+import { isSchoolPlansLimitError } from "./db-errors";
 import { isPlanTableMissingError } from "./plan-data";
 import {
   DEFAULT_NATIONAL_PLAN_TITLE,
@@ -654,6 +655,13 @@ export async function saveSchoolPlan(
       .maybeSingle();
 
     if (error) {
+      if (isSchoolPlansLimitError(error)) {
+        return {
+          ok: false,
+          code: "limit",
+          reason: `進行中的學校考試最多 ${MAX_ACTIVE_SCHOOL_PLANS} 場，請先刪除其他場次再啟用`,
+        };
+      }
       if (isPlanTableMissingError(error)) {
         return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用，請稍後再試" };
       }
@@ -697,6 +705,13 @@ export async function saveSchoolPlan(
     .single();
 
   if (error) {
+    if (isSchoolPlansLimitError(error)) {
+      return {
+        ok: false,
+        code: "limit",
+        reason: `進行中的學校考試最多 ${MAX_ACTIVE_SCHOOL_PLANS} 場，請先刪除不需要的場次再新增`,
+      };
+    }
     if (isPlanTableMissingError(error)) {
       return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用，請稍後再試" };
     }
@@ -796,7 +811,7 @@ export type SyncGuestSchoolPlansResult =
     }
   | {
       ok: false;
-      code: "not_logged_in" | "table_unavailable" | "db_error";
+      code: "not_logged_in" | "limit" | "table_unavailable" | "db_error";
       reason: string;
     };
 
@@ -855,6 +870,13 @@ export async function syncGuestSchoolPlans(
     })),
   );
   if (insertError) {
+    if (isSchoolPlansLimitError(insertError)) {
+      return {
+        ok: false,
+        code: "limit",
+        reason: `進行中的學校考試最多 ${MAX_ACTIVE_SCHOOL_PLANS} 場，請先刪除不需要的場次再加入`,
+      };
+    }
     if (isPlanTableMissingError(insertError)) {
       return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用" };
     }
