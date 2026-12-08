@@ -65,6 +65,15 @@ export interface AdoptIntent {
   startedAt: number;
   finishedAt: number;
   createdAt: number;
+  /** 本次成功登入回跳的一次性核銷代碼，避免取消登入後被下一位使用者沿用（16a #3） */
+  nonce: string;
+}
+
+export function createAdoptNonce(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
 export interface StorageLike {
@@ -279,12 +288,14 @@ export function loadAdoptIntent(storage?: StorageLike | null): AdoptIntent | nul
     if (typeof parsed.startedAt !== "number" || !Number.isFinite(parsed.startedAt)) return null;
     if (typeof parsed.finishedAt !== "number" || !Number.isFinite(parsed.finishedAt)) return null;
     if (typeof parsed.createdAt !== "number" || !Number.isFinite(parsed.createdAt)) return null;
+    if (typeof parsed.nonce !== "string" || !parsed.nonce.trim()) return null;
     return {
       paperSlug: parsed.paperSlug,
       groupId: parsed.groupId,
       startedAt: parsed.startedAt,
       finishedAt: parsed.finishedAt,
       createdAt: parsed.createdAt,
+      nonce: parsed.nonce.trim(),
     };
   } catch {
     return null;
@@ -312,17 +323,20 @@ function hasRawAdoptIntent(storage?: StorageLike | null): boolean {
 }
 
 /**
- * 檢查登入意圖標記是否在有效期限（預設 30 分鐘）內，且與本卷 guest 存檔完全一致。
+ * 檢查登入意圖標記是否在有效期限（預設 30 分鐘）內，且與本卷 guest 存檔、網址一次性代碼 adopt 完全一致。
  */
 export function isMatchingAdoptIntent(
   intent: AdoptIntent | null,
   paperSlug: string,
   groupId: string,
   guestSession: ExamSession | null,
+  adoptNonce: string | null | undefined,
   now = Date.now(),
   maxAgeMs = ADOPT_INTENT_MAX_AGE_MS,
 ): boolean {
   if (!intent || !guestSession || guestSession.finishedAt === null) return false;
+  const normalizedNonce = typeof adoptNonce === "string" ? adoptNonce.trim() : "";
+  if (!normalizedNonce || intent.nonce !== normalizedNonce) return false;
   if (intent.paperSlug !== paperSlug || intent.groupId !== groupId) return false;
   if (intent.startedAt !== guestSession.startedAt || intent.finishedAt !== guestSession.finishedAt) {
     return false;
@@ -346,7 +360,7 @@ export interface ResolvedMockExamSession {
  * - 已登入：優先讀該帳號自己的存檔（無論進行中或已交卷，絕不覆蓋）；
  *   若該帳號已複製該場 guest 存檔但尚未入帳清除 guest（兩者 startedAt/finishedAt 相同），仍維持 adoptedFromGuest=true。
  * - 若該帳號本卷沒有存檔，且本機存在同一卷 24 小時內已交卷的 guest 存檔：
- *   - 僅當存在 30 分鐘內且 paperSlug/groupId/startedAt/finishedAt 皆相符的登入意圖標記時，才自動承接（adoptedFromGuest=true）
+ *   - 僅當存在 30 分鐘內且 paperSlug/groupId/startedAt/finishedAt 與網址一次性代碼 adopt 皆相符的登入意圖標記時，才自動承接（adoptedFromGuest=true）
  *   - 否則不自動承接，改回傳 pendingGuestAdoption 交由確認頁詢問使用者
  */
 export function resolveSessionForUser(
@@ -359,12 +373,14 @@ export function resolveSessionForUser(
     now?: number;
     maxAgeMs?: number;
     intentMaxAgeMs?: number;
+    adoptNonce?: string | null;
   },
 ): ResolvedMockExamSession {
   const storage = options?.storage;
   const now = options?.now ?? Date.now();
   const maxAgeMs = options?.maxAgeMs ?? GUEST_ADOPT_MAX_AGE_MS;
   const intentMaxAgeMs = options?.intentMaxAgeMs ?? ADOPT_INTENT_MAX_AGE_MS;
+  const adoptNonce = options?.adoptNonce;
   const uid = typeof userId === "string" ? userId.trim() : "";
 
   if (!uid || uid === GUEST_STORAGE_SCOPE) {
@@ -383,18 +399,16 @@ export function resolveSessionForUser(
 
   if (userSession) {
     const sameAsGuest = isSameSessionSnapshot(userSession, guestSession);
-    const keepIntent =
-      sameAsGuest && isMatchingAdoptIntent(intent, paperSlug, groupId, guestSession, now, intentMaxAgeMs);
     return {
       session: userSession,
       adoptedFromGuest: sameAsGuest,
       pendingGuestAdoption: null,
-      staleAdoptIntent: rawIntentPresent && !keepIntent,
+      staleAdoptIntent: rawIntentPresent,
     };
   }
 
   if (isAdoptableGuestSession(guestSession, now, maxAgeMs)) {
-    if (isMatchingAdoptIntent(intent, paperSlug, groupId, guestSession, now, intentMaxAgeMs)) {
+    if (isMatchingAdoptIntent(intent, paperSlug, groupId, guestSession, adoptNonce, now, intentMaxAgeMs)) {
       return {
         session: guestSession,
         adoptedFromGuest: true,

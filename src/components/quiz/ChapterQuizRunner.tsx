@@ -16,7 +16,9 @@ import {
 } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
+import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
+import { BEFORE_AUTH_RELOAD_EVENT } from "@/lib/auth-sync";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
   ANSWER_SAVE_STATUS_COPY,
@@ -206,6 +208,9 @@ function ChapterQuizRunnerInner({
   const recordedRef = useRef<Set<string>>(new Set());
   const mountedRef = useRef(true);
   const roundRef = useRef(0);
+  // 鎖定這輪作答開始時的預期帳號，避免其他分頁換帳號後把舊作答掛到新帳號
+  const boundUserIdRef = useRef<string | null>(effectiveUserId ?? null);
+  const skipBeforeUnloadRef = useRef(false);
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -223,11 +228,14 @@ function ChapterQuizRunnerInner({
     recordOnLeave,
   });
   useLayoutEffect(() => {
+    if (!boundUserIdRef.current && effectiveUserId) {
+      boundUserIdRef.current = effectiveUserId;
+    }
     latest.current = {
       answers,
       recordedChoice,
       isLoggedIn,
-      userId: effectiveUserId,
+      userId: boundUserIdRef.current ?? effectiveUserId,
       mode,
       finished,
       recordOnLeave,
@@ -245,17 +253,19 @@ function ChapterQuizRunnerInner({
 
   const flush = useCallback(() => {
     const rows = pendingRows();
-    if (!latest.current.isLoggedIn || rows.length === 0) return;
-    const currentRound = roundRef.current;
     const uid = latest.current.userId;
+    if (!latest.current.isLoggedIn || !uid || rows.length === 0) return;
+    const currentRound = roundRef.current;
     const submittedAt = Date.now();
     rows.forEach((r) => recordedRef.current.add(r.questionId));
     if (mountedRef.current) setSaveStatus("saving");
     void (async () => {
       let ok = false;
+      let reason: string | undefined;
       try {
-        const result = await submitAnswers(rows, latest.current.mode);
+        const result = await submitAnswers(rows, latest.current.mode, uid);
         ok = result.ok;
+        reason = result.reason;
       } catch {
         ok = false;
       }
@@ -274,6 +284,13 @@ function ChapterQuizRunnerInner({
           uid,
           rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
         );
+        if (reason === ACCOUNT_CHANGED_REASON) {
+          // 帳號已變更：答案保留在原帳號 outbox，停止本輪重試
+          if (mountedRef.current && roundRef.current === currentRound) {
+            setSaveStatus(written ? "account_changed" : "failed");
+          }
+          return;
+        }
         if (roundRef.current === currentRound) {
           rows.forEach((r) => recordedRef.current.delete(r.questionId));
         }
@@ -282,6 +299,25 @@ function ChapterQuizRunnerInner({
         }
       }
     })();
+  }, [pendingRows]);
+
+  // 跨分頁登出／換帳號強制重載前，先把未送出的答案存進原帳號 outbox，並放行重載不被 beforeunload 卡住
+  useEffect(() => {
+    const onBeforeAuthReload = () => {
+      const rows = pendingRows();
+      const uid = latest.current.userId;
+      if (latest.current.isLoggedIn && uid && rows.length > 0) {
+        const nowTs = Date.now();
+        enqueueOutbox(
+          uid,
+          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: nowTs })),
+        );
+        rows.forEach((r) => recordedRef.current.add(r.questionId));
+      }
+      skipBeforeUnloadRef.current = true;
+    };
+    window.addEventListener(BEFORE_AUTH_RELOAD_EVENT, onBeforeAuthReload);
+    return () => window.removeEventListener(BEFORE_AUTH_RELOAD_EVENT, onBeforeAuthReload);
   }, [pendingRows]);
 
   // 若結果頁停在「先存在這台裝置」，之後恢復連線由 AnswerOutboxSync 補送成功時即時更新狀態
@@ -313,6 +349,7 @@ function ChapterQuizRunnerInner({
   // 關閉分頁或重新整理前提醒(瀏覽器只會顯示它自己的通用訊息)
   useEffect(() => {
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (skipBeforeUnloadRef.current) return;
       if (!latest.current.finished && pendingRows().length > 0) e.preventDefault();
     };
     window.addEventListener("beforeunload", onBeforeUnload);
@@ -567,7 +604,7 @@ function ChapterQuizRunnerInner({
               className={`mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-meta ${
                 saveStatus === "failed"
                   ? "text-incorrect-ink"
-                  : saveStatus === "queued"
+                  : saveStatus === "queued" || saveStatus === "account_changed"
                     ? "text-warning-ink"
                     : "text-ink-muted"
               }`}

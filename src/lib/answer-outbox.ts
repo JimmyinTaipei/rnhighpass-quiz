@@ -1,3 +1,4 @@
+import { ACCOUNT_CHANGED_ANSWER_COPY, ACCOUNT_CHANGED_REASON } from "./account-guard";
 import { paperKeyOf, VALID_OPTION_SET } from "./answer-grading";
 import type { OptionKey } from "./quiz-utils";
 
@@ -19,13 +20,14 @@ export const ANSWER_OUTBOX_LOCK_TTL_MS = 30_000;
 const FLUSH_BATCH_MAX_ROWS = 500;
 const FLUSH_BATCH_MAX_PAPERS = 50;
 
-export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued" | "failed";
+export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued" | "failed" | "account_changed";
 
 export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, string> = {
   saving: "儲存中…",
   saved: "作答已記錄，答錯的題目已收進錯題管理。",
   queued: "網路不穩，作答先存在這台裝置，連上網路後會自動補送",
   failed: "這次作答沒有存到，請再試一次",
+  account_changed: ACCOUNT_CHANGED_ANSWER_COPY,
 };
 
 export interface OutboxEntry {
@@ -54,6 +56,7 @@ export interface EnqueueOutboxResult {
 export type SubmitAnswersFn = (
   rows: { questionId: string; selectedOption: string; isCorrect?: boolean }[],
   quizMode: string,
+  expectedUserId?: string,
 ) => Promise<{ ok: boolean; reason?: string }>;
 
 function normalizeUserId(userId: string | null | undefined): string | null {
@@ -443,6 +446,7 @@ async function runFlushOutbox(
       result = await submitFn(
         batch.map((e) => ({ questionId: e.questionId, selectedOption: e.selectedOption })),
         "quiz",
+        uid,
       );
     } catch (err) {
       // 網路例外不算失敗次數
@@ -456,8 +460,8 @@ async function runFlushOutbox(
 
     if (!result.ok) {
       const reason = result.reason ?? "submit_failed";
-      // not_logged_in 不算次數；其餘伺服器拒絕原因累計 tries，超過 5 次丟棄
-      if (reason !== "not_logged_in") {
+      // not_logged_in 與 account_changed 都不算次數、不移除佇列，且立刻停止這一輪補送
+      if (reason !== "not_logged_in" && reason !== ACCOUNT_CHANGED_REASON) {
         const remaining = bumpFailedBatchTries(uid, batch, storage, getNow()).length;
         return { ok: false, flushed, remaining, reason };
       }

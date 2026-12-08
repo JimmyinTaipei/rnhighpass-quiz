@@ -43,8 +43,8 @@ export function ResultView({
   saveStatus?: AnswerSaveStatus;
   /** 主站未登入者交卷後顯示登入儲存卡片，並指定登入後回跳這張考卷的路徑 */
   loginNextPath?: string;
-  /** 按下登入儲存卡片的登入鈕前呼叫（用於寫入本機承接意圖標記） */
-  onBeforeLogin?: () => void;
+  /** 按下登入儲存卡片的登入鈕前呼叫（用於寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑） */
+  onBeforeLogin?: () => string | void;
   /** 剛從本機 guest 存檔承接並成功入帳時顯示提示 */
   adoptedSaved?: boolean;
 }) {
@@ -124,7 +124,7 @@ export function ResultView({
             className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
               saveStatus === "failed"
                 ? "text-incorrect-ink"
-                : saveStatus === "queued"
+                : saveStatus === "queued" || saveStatus === "account_changed"
                   ? "text-warning-ink"
                   : "text-muted"
             }`}

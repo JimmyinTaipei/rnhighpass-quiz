@@ -132,7 +132,7 @@ async function test(name: string, fn: () => void | Promise<void>) {
 
 async function main() {
   const sessionMod = (await import("../src/lib/mock-exam/session")) as typeof SessionMod;
-  const {
+    const {
     ADOPT_INTENT_MAX_AGE_MS,
     ADOPT_INTENT_STORAGE_KEY,
     GUEST_ADOPT_MAX_AGE_MS,
@@ -140,6 +140,7 @@ async function main() {
     clearAdoptIntent,
     clearMatchingGuestSession,
     clearUserMockExamStorage,
+    createAdoptNonce,
     isAdoptableGuestSession,
     loadAdoptIntent,
     loadSession,
@@ -174,8 +175,10 @@ async function main() {
 
   console.log("\n=== 2. 登入意圖標記、需要確認、StrictMode 冪等與不覆蓋帳號既有存檔 ===");
 
-  await test("有 30 分鐘內且完全一致的登入意圖標記 → 自動承接，且讀取過程不改寫 storage", () => {
+  await test("nonce 相符且 30 分鐘內完全一致 → 自動承接（StrictMode 純讀取安全），承接後清除 intent 為一次性", () => {
     const store = createMemoryStorage();
+    const nonce = createAdoptNonce();
+    assert.ok(nonce.length >= 16);
     const guestSession = makeSession(bmQuestions, {
       startedAt: NOW - 20 * 60 * 1000,
       finishedAt: NOW - 5 * 60 * 1000,
@@ -189,13 +192,22 @@ async function main() {
         startedAt: guestSession.startedAt,
         finishedAt: guestSession.finishedAt!,
         createdAt: NOW - 2 * 60 * 1000,
+        nonce,
       },
       store,
     );
 
     // 連呼兩次模擬 React StrictMode useState initializer 雙重執行
-    const r1 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
-    const r2 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+    const r1 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+      adoptNonce: nonce,
+    });
+    const r2 = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+      adoptNonce: nonce,
+    });
 
     assert.equal(r1.adoptedFromGuest, true);
     assert.deepEqual(r1.session, guestSession);
@@ -205,8 +217,77 @@ async function main() {
     assert.equal(store.getItem(sessionStorageKey("115-3", "BM", "user-a")), null, "純讀取不應提前寫入 user scope");
     assert.notEqual(loadAdoptIntent(store), null, "純讀取不應提前清除標記");
 
+    // 頁面 effect 清除 intent 後（一次性），同一 nonce 再回來也不會自動承接給其他帳號
     clearAdoptIntent(store);
     assert.equal(loadAdoptIntent(store), null);
+    const replay = resolveSessionForUser("115-3", "BM", bmQuestions, "user-b", {
+      storage: store,
+      now: NOW,
+      adoptNonce: nonce,
+    });
+    assert.equal(replay.adoptedFromGuest, false);
+    assert.equal(replay.session, null);
+    assert.deepEqual(replay.pendingGuestAdoption, guestSession);
+  });
+
+  await test("取消登入（有 intent 但網址沒有 adopt nonce）→ 不自動承接，改顯示確認卡片並標記 staleAdoptIntent", () => {
+    const store = createMemoryStorage();
+    const guestSession = makeSession(bmQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+    });
+    saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+    saveAdoptIntent(
+      {
+        paperSlug: "115-3",
+        groupId: "BM",
+        startedAt: guestSession.startedAt,
+        finishedAt: guestSession.finishedAt!,
+        createdAt: NOW - 2 * 60 * 1000,
+        nonce: "nonce-cancelled-login",
+      },
+      store,
+    );
+
+    const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-b", {
+      storage: store,
+      now: NOW,
+      adoptNonce: undefined,
+    });
+    assert.equal(res.session, null);
+    assert.equal(res.adoptedFromGuest, false);
+    assert.deepEqual(res.pendingGuestAdoption, guestSession);
+    assert.equal(res.staleAdoptIntent, true);
+  });
+
+  await test("網址 adopt nonce 與 intent 不符 → 不自動承接，改顯示確認卡片並標記 staleAdoptIntent", () => {
+    const store = createMemoryStorage();
+    const guestSession = makeSession(bmQuestions, {
+      startedAt: NOW - 20 * 60 * 1000,
+      finishedAt: NOW - 5 * 60 * 1000,
+    });
+    saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
+    saveAdoptIntent(
+      {
+        paperSlug: "115-3",
+        groupId: "BM",
+        startedAt: guestSession.startedAt,
+        finishedAt: guestSession.finishedAt!,
+        createdAt: NOW - 2 * 60 * 1000,
+        nonce: "nonce-expected",
+      },
+      store,
+    );
+
+    const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store,
+      now: NOW,
+      adoptNonce: "nonce-different",
+    });
+    assert.equal(res.session, null);
+    assert.equal(res.adoptedFromGuest, false);
+    assert.deepEqual(res.pendingGuestAdoption, guestSession);
+    assert.equal(res.staleAdoptIntent, true);
   });
 
   await test("沒標記但本機有可承接 guest 存檔 → 不自動承接，回傳需要確認（pendingGuestAdoption）", () => {
@@ -224,11 +305,12 @@ async function main() {
     assert.equal(res.staleAdoptIntent, false);
   });
 
-  await test("標記過期（> 30 分鐘）、卷別不同、startedAt／finishedAt 不同或損壞 → 不自動承接，回傳需要確認並標記 staleAdoptIntent", () => {
+  await test("標記過期（> 30 分鐘）、卷別不同、startedAt／finishedAt 不同、缺 nonce 或損壞 → 不自動承接，回傳需要確認並標記 staleAdoptIntent", () => {
     const guestSession = makeSession(bmQuestions, {
       startedAt: NOW - 45 * 60 * 1000,
       finishedAt: NOW - 35 * 60 * 1000,
     });
+    const validNonce = "nonce-ok";
 
     const invalidCases: Array<{ label: string; setup: (s: ReturnType<typeof createMemoryStorage>) => void }> = [
       {
@@ -241,6 +323,7 @@ async function main() {
               startedAt: guestSession.startedAt,
               finishedAt: guestSession.finishedAt!,
               createdAt: NOW - ADOPT_INTENT_MAX_AGE_MS - 1,
+              nonce: validNonce,
             },
             s,
           ),
@@ -255,6 +338,7 @@ async function main() {
               startedAt: guestSession.startedAt,
               finishedAt: guestSession.finishedAt!,
               createdAt: NOW - 60_000,
+              nonce: validNonce,
             },
             s,
           ),
@@ -269,6 +353,7 @@ async function main() {
               startedAt: guestSession.startedAt,
               finishedAt: guestSession.finishedAt!,
               createdAt: NOW - 60_000,
+              nonce: validNonce,
             },
             s,
           ),
@@ -283,6 +368,7 @@ async function main() {
               startedAt: guestSession.startedAt + 1000,
               finishedAt: guestSession.finishedAt!,
               createdAt: NOW - 60_000,
+              nonce: validNonce,
             },
             s,
           ),
@@ -297,8 +383,23 @@ async function main() {
               startedAt: guestSession.startedAt,
               finishedAt: guestSession.finishedAt! + 1000,
               createdAt: NOW - 60_000,
+              nonce: validNonce,
             },
             s,
+          ),
+      },
+      {
+        label: "舊版缺少 nonce 欄位",
+        setup: (s) =>
+          s.setItem(
+            ADOPT_INTENT_STORAGE_KEY,
+            JSON.stringify({
+              paperSlug: "115-3",
+              groupId: "BM",
+              startedAt: guestSession.startedAt,
+              finishedAt: guestSession.finishedAt!,
+              createdAt: NOW - 60_000,
+            }),
           ),
       },
       {
@@ -312,7 +413,11 @@ async function main() {
       saveSession("115-3", "BM", guestSession, GUEST_STORAGE_SCOPE, store);
       c.setup(store);
 
-      const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
+      const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+        storage: store,
+        now: NOW,
+        adoptNonce: validNonce,
+      });
       assert.equal(res.session, null, `${c.label}：不應自動承接`);
       assert.equal(res.adoptedFromGuest, false, `${c.label}：adoptedFromGuest 應為 false`);
       assert.deepEqual(res.pendingGuestAdoption, guestSession, `${c.label}：應回傳需要確認`);

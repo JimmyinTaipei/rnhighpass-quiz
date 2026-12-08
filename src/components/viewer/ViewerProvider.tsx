@@ -1,6 +1,16 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import {
+  broadcastActiveUid,
+  broadcastAuthUidChanged,
+  dispatchBeforeAuthReload,
+  dispatchViewerUidChanged,
+  isPrivatePagePath,
+  isUidSwitchOrLogout,
+  subscribeAuthSync,
+} from "@/lib/auth-sync";
+import { clearTabActivityOnAccountChange } from "@/lib/logout-cleanup";
 
 export type ViewerActivePlan = {
   id: string;
@@ -33,7 +43,7 @@ type ViewerState = Viewer & {
   /** 還沒問到 /api/me(第一次載入) */
   loading: boolean;
   /** 登入登出、切換 dev mode 之後重新讀取 */
-  refresh: () => Promise<void>;
+  refresh: (options?: { broadcast?: boolean }) => Promise<void>;
 };
 
 const anonymous: Viewer = {
@@ -66,30 +76,171 @@ const VISIBILITY_REFRESH_COOLDOWN_MS = 60_000;
  * 目前使用者，在瀏覽器端讀 /api/me。
  * 知識頁是預先產生的靜態頁(伺服器端不知道是誰在看)，登入狀態、admin 與 dev mode 都從這裡拿。
  * 真正的授權仍在 server action 與 RLS 裡，這裡只決定要不要顯示按鈕。
+ *
+ * 跨分頁保護（16a #5）：
+ * - 偵測到 UID 變更（A → 未登入，或 A → B）時發出全站事件，並以 BroadcastChannel（退回 storage event）通知其他分頁
+ * - 私人頁收到通知時先派發 BEFORE_AUTH_RELOAD_EVENT（讓作答頁先存入原帳號 outbox），再整頁重載
+ * - 非私人頁清除本分頁搜尋記憶體／返回狀態，並讓收藏、進度等 client 狀態重讀
+ * - 私人頁監聽 pageshow（event.persisted），從 bfcache 回到頁面時核對 /api/me，UID 不符即重載
  */
 export function ViewerProvider({ children }: { children: React.ReactNode }) {
   const [viewer, setViewer] = useState<Viewer>(anonymous);
   const [loading, setLoading] = useState(true);
   const lastFetchAtRef = useRef(0);
+  const currentUidRef = useRef<string | null>(null);
+  const loadingRef = useRef(true);
+  const reloadingRef = useRef(false);
 
-  const refresh = useCallback(async () => {
-    lastFetchAtRef.current = Date.now();
-    const next = await fetchViewer();
-    if (next) setViewer(next);
-    setLoading(false);
-  }, []);
+  const handleUidTransition = useCallback(
+    (
+      prevUserId: string | null,
+      nextUserId: string | null,
+      source: "local" | "remote",
+      shouldBroadcast: boolean,
+    ): boolean => {
+      if (!isUidSwitchOrLogout(prevUserId, nextUserId)) return false;
+
+      if (source === "local" && shouldBroadcast) {
+        broadcastAuthUidChanged(prevUserId, nextUserId);
+      }
+
+      const detail = { prevUserId, nextUserId, source };
+      const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+
+      if (isPrivatePagePath(pathname)) {
+        if (!reloadingRef.current) {
+          reloadingRef.current = true;
+          dispatchBeforeAuthReload(detail);
+          clearTabActivityOnAccountChange();
+          dispatchViewerUidChanged(detail);
+          window.location.reload();
+        }
+        return true;
+      }
+
+      clearTabActivityOnAccountChange();
+      dispatchViewerUidChanged(detail);
+      return false;
+    },
+    [],
+  );
+
+  const applyFetchedViewer = useCallback(
+    (next: Viewer, options?: { broadcast?: boolean; initial?: boolean }) => {
+      const prevUid = currentUidRef.current;
+      const nextUid = next.loggedIn ? next.userId : null;
+      const shouldBroadcast = options?.broadcast ?? true;
+
+      currentUidRef.current = nextUid;
+      loadingRef.current = false;
+      setViewer(next);
+      setLoading(false);
+
+      if (options?.initial) {
+        // 首次載入取得已登入帳號時，通知仍停在前一帳號的舊分頁偵測 A → B 換帳號
+        if (nextUid) broadcastActiveUid(nextUid);
+        return;
+      }
+
+      handleUidTransition(prevUid, nextUid, "local", shouldBroadcast);
+    },
+    [handleUidTransition],
+  );
+
+  const refresh = useCallback(
+    async (options?: { broadcast?: boolean }) => {
+      lastFetchAtRef.current = Date.now();
+      const next = await fetchViewer();
+      if (next) {
+        applyFetchedViewer(next, { broadcast: options?.broadcast ?? true });
+      } else {
+        loadingRef.current = false;
+        setLoading(false);
+      }
+    },
+    [applyFetchedViewer],
+  );
 
   useEffect(() => {
     let active = true;
     lastFetchAtRef.current = Date.now();
     void fetchViewer().then((next) => {
       if (!active) return;
-      if (next) setViewer(next);
-      setLoading(false);
+      if (next) {
+        applyFetchedViewer(next, { initial: true });
+      } else {
+        loadingRef.current = false;
+        setLoading(false);
+      }
     });
     return () => {
       active = false;
     };
+  }, [applyFetchedViewer]);
+
+  // 監聽其他分頁的登出／換帳號通知（BroadcastChannel，不支援時退回 storage event）
+  useEffect(() => {
+    return subscribeAuthSync((msg) => {
+      const prevUid = currentUidRef.current;
+      const pathname = window.location.pathname;
+
+      if (msg.type === "uid-active") {
+        // 僅在目前分頁原本已登入為不同帳號（A → B）時觸發
+        if (!prevUid || prevUid === msg.userId) return;
+        const reloading = handleUidTransition(prevUid, msg.userId, "remote", false);
+        if (!reloading) {
+          void refresh({ broadcast: false });
+        }
+        return;
+      }
+
+      // msg.type === "uid-changed"
+      const effectivePrev =
+        prevUid ?? (loadingRef.current && isPrivatePagePath(pathname) ? msg.prevUserId : null);
+
+      if (isUidSwitchOrLogout(effectivePrev, msg.nextUserId)) {
+        const reloading = handleUidTransition(effectivePrev, msg.nextUserId, "remote", false);
+        if (reloading) return;
+
+        if (msg.nextUserId === null) {
+          currentUidRef.current = null;
+          loadingRef.current = false;
+          setViewer(anonymous);
+          setLoading(false);
+        } else {
+          void refresh({ broadcast: false });
+        }
+        return;
+      }
+
+      // 即使本分頁原先未登入（如 /search 公開頁），另一分頁登出時仍一併清掉本分頁記憶體中的近期搜尋與返回狀態
+      if (msg.prevUserId && msg.nextUserId === null) {
+        clearTabActivityOnAccountChange();
+      }
+    });
+  }, [handleUidTransition, refresh]);
+
+  // 私人頁從瀏覽器上一頁快取（bfcache）回復時核對 /api/me，UID 不一致立即重載
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      if (!isPrivatePagePath(window.location.pathname)) return;
+      const expectedUid = currentUidRef.current;
+      void fetchViewer().then((next) => {
+        if (!next) return;
+        const nextUid = next.loggedIn ? next.userId : null;
+        if (nextUid !== expectedUid && !reloadingRef.current) {
+          reloadingRef.current = true;
+          if (expectedUid) {
+            dispatchBeforeAuthReload({ prevUserId: expectedUid, nextUserId: nextUid, source: "remote" });
+          }
+          clearTabActivityOnAccountChange();
+          window.location.reload();
+        }
+      });
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
   }, []);
 
   // 只有已登入時才載入 Supabase 客戶端監聽 auth 狀態變化，避免未登入首屏多載 250KB JS

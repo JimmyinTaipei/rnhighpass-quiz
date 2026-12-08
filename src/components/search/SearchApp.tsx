@@ -27,6 +27,7 @@ import {
   type SearchScope,
   type SearchState,
 } from "@/lib/search";
+import { VIEWER_UID_CHANGED_EVENT } from "@/lib/auth-sync";
 import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
 import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
 import { searchMeta } from "@/lib/local-search/meta";
@@ -136,9 +137,17 @@ export function SearchApp({ initial, domains, categories }: {
     }
     writeStorage("session", RETURN_KEY, null);
     if (!initial.q) input.current?.focus();
-    const onCleared = () => setRecent([]);
+    const onCleared = () => {
+      setRecent([]);
+      restoreY.current = null;
+      writeStorage("session", RETURN_KEY, null);
+    };
     window.addEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, onCleared);
-    return () => window.removeEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, onCleared);
+    window.addEventListener(VIEWER_UID_CHANGED_EVENT, onCleared);
+    return () => {
+      window.removeEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, onCleared);
+      window.removeEventListener(VIEWER_UID_CHANGED_EVENT, onCleared);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

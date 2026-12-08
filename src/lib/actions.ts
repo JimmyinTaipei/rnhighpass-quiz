@@ -32,6 +32,11 @@ import {
   type AnswerRowInput,
 } from "./answer-grading";
 import {
+  runGuardedDeleteMyData,
+  runGuardedSubmitAnswers,
+  type DeleteMyDataResult,
+} from "./account-guard";
+import {
   applyQuestionEdit,
   applyTableEdit,
   CONTENT_EDITS_TABLE_MISSING_REASON,
@@ -68,8 +73,9 @@ export async function submitAnswer(
   selectedOption: string,
   isCorrect: boolean,
   quizMode: string,
+  expectedUserId?: string | null,
 ): Promise<{ ok: boolean; reason?: string }> {
-  return submitAnswers([{ questionId, selectedOption, isCorrect }], quizMode);
+  return submitAnswers([{ questionId, selectedOption, isCorrect }], quizMode, expectedUserId);
 }
 
 export type AnswerRow = AnswerRowInput;
@@ -84,35 +90,44 @@ export type AnswerRow = AnswerRowInput;
  *
  * 寫入走資料庫函式 record_answers(migration 0016)：身分與日期由資料庫決定，
  * 每題只保留最新狀態，同一卷在資料庫內合併，兩個分頁同時交卷不會互相覆蓋。
+ * expectedUserId 僅用於核對目前登入帳號，不一致回 account_changed 且不寫入。
  */
 export async function submitAnswers(
   rows: AnswerRow[],
   quizMode: string,
+  expectedUserId?: string | null,
 ): Promise<{ ok: boolean; reason?: string }> {
   if (!isValidQuizMode(quizMode)) return { ok: false, reason: "invalid_quiz_mode" };
   if (!Array.isArray(rows)) return { ok: false, reason: "invalid_rows" };
   if (rows.length > MAX_SUBMIT_ROWS) return { ok: false, reason: "too_many_rows" };
   if (rows.length === 0) return { ok: true };
 
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, reason: "not_logged_in" };
+  let supabase: SupabaseServer | null = null;
+  return runGuardedSubmitAnswers(expectedUserId, {
+    async getActualUserId() {
+      supabase = await createClient();
+      const { data: userData } = await supabase.auth.getUser();
+      return userData.user?.id ?? null;
+    },
+    async writeForActualUser() {
+      const prepared = await prepareGradedRows(rows, lookupStaticAnswers, {
+        knownPapers: getKnownPapers,
+      });
+      if (!prepared.ok) return { ok: false, reason: prepared.reason };
+      const graded = prepared.rows;
+      if (graded.length === 0) return { ok: true };
 
-  const prepared = await prepareGradedRows(rows, lookupStaticAnswers, {
-    knownPapers: getKnownPapers,
+      // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內，上限 1,000 筆分批寫入
+      const client = supabase ?? (await createClient());
+      for (let i = 0; i < graded.length; i += 500) {
+        const { error } = await client.rpc("record_answers", {
+          rows: graded.slice(i, i + 500),
+        });
+        if (error) return { ok: false, reason: error.message };
+      }
+      return { ok: true };
+    },
   });
-  if (!prepared.ok) return { ok: false, reason: prepared.reason };
-  const graded = prepared.rows;
-  if (graded.length === 0) return { ok: true };
-
-  // 資料庫一次最多收 500 筆；一般一卷最多 80 題，模擬考 400 題以內，上限 1,000 筆分批寫入
-  for (let i = 0; i < graded.length; i += 500) {
-    const { error } = await supabase.rpc("record_answers", {
-      rows: graded.slice(i, i + 500),
-    });
-    if (error) return { ok: false, reason: error.message };
-  }
-  return { ok: true };
 }
 
 type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
@@ -624,45 +639,57 @@ export async function updateReportStatus(
 
 /**
  * 刪除目前使用者的作答紀錄、收藏、瀏覽紀錄與考試目標。RLS 本來就只允許刪自己的列，
- * 這裡另外加 user_id 條件，讓意圖明確、也不依賴 policy 的寫法。
+ * 這裡另外比對 expectedUserId 與 getUser()，不一致直接回 account_changed 且不刪除；
+ * 實際刪除條件永遠取自 getUser().id，成功後回傳實際刪除的 userId 供前端清本機。
  * 錯誤回報不在這裡刪：那是給站長的訊息，使用者沒有刪除權限(migration 0011)。
  */
-export async function deleteMyData(confirmText: string): Promise<{ ok: boolean; reason?: string }> {
-  if (confirmText !== "刪除") return { ok: false, reason: "請輸入「刪除」確認" };
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, reason: "not_logged_in" };
-  const userId = userData.user.id;
+export async function deleteMyData(
+  confirmText: string,
+  expectedUserId?: string | null,
+): Promise<DeleteMyDataResult> {
+  let supabase: SupabaseServer | null = null;
+  const result = await runGuardedDeleteMyData(confirmText, expectedUserId, {
+    async getActualUserId() {
+      supabase = await createClient();
+      const { data: userData } = await supabase.auth.getUser();
+      return userData.user?.id ?? null;
+    },
+    async deleteForUser(userId) {
+      const client = supabase ?? (await createClient());
+      const [papers, activity, favorites, knowledge, tables, lastVisit, plans] =
+        await Promise.all([
+          client.from("user_paper_state").delete().eq("user_id", userId),
+          client.from("user_activity").delete().eq("user_id", userId),
+          client.from("user_favorites").delete().eq("user_id", userId),
+          client.from("user_knowledge_favorites").delete().eq("user_id", userId),
+          client.from("user_table_favorites").delete().eq("user_id", userId),
+          client.from("user_last_visit").delete().eq("user_id", userId),
+          client.from("user_plans").delete().eq("user_id", userId),
+        ]);
 
-  const [papers, activity, favorites, knowledge, tables, lastVisit, plans] =
-    await Promise.all([
-      supabase.from("user_paper_state").delete().eq("user_id", userId),
-      supabase.from("user_activity").delete().eq("user_id", userId),
-      supabase.from("user_favorites").delete().eq("user_id", userId),
-      supabase.from("user_knowledge_favorites").delete().eq("user_id", userId),
-      supabase.from("user_table_favorites").delete().eq("user_id", userId),
-      supabase.from("user_last_visit").delete().eq("user_id", userId),
-      supabase.from("user_plans").delete().eq("user_id", userId),
-    ]);
+      // user_last_visit、user_plans 表不存在時忽略該錯誤，不能讓整個刪除失敗
+      const lastVisitError = isMissingTableError(lastVisit.error, "user_last_visit")
+        ? null
+        : lastVisit.error;
+      const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
 
-  // user_last_visit、user_plans 表不存在時忽略該錯誤，不能讓整個刪除失敗
-  const lastVisitError = isMissingTableError(lastVisit.error, "user_last_visit")
-    ? null
-    : lastVisit.error;
-  const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
+      const error =
+        papers.error ??
+        activity.error ??
+        favorites.error ??
+        knowledge.error ??
+        tables.error ??
+        lastVisitError ??
+        plansError;
+      if (error) return { ok: false, reason: error.message };
+      return { ok: true };
+    },
+  });
+  if (!result.ok) return result;
 
-  const error =
-    papers.error ??
-    activity.error ??
-    favorites.error ??
-    knowledge.error ??
-    tables.error ??
-    lastVisitError ??
-    plansError;
-  if (error) return { ok: false, reason: error.message };
   revalidatePath("/");
   revalidatePath("/plan");
   revalidatePath("/plan/new");
   refresh();
-  return { ok: true };
+  return result;
 }
