@@ -80,13 +80,13 @@ PY=/Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/database/.venv/bin/pyth
 
 ### P0　盤點與量測基準（約 0.5 天）
 
-1. **使用者做**（Opus 會提醒）：Supabase 後台 › Reports › 看最近 7 天的 Egress 與 Database size，截圖存 `docs/specs/s1-baseline/`
+1. **使用者做**（Opus 會提醒）：Supabase 後台 › Reports › 看最近 7 天的 Egress 與 Database size，截圖存 `docs/archive/specs-2026-12/s1-baseline/`
 2. 寫 `scripts/supabase-usage-audit.mjs`：掃 `src/` 所有 `.from("…")`、`.rpc("…")`，輸出「表／函式 → 檔案:行號」，並把表分成三類：
    1. 內容表：`questions`、`chapters`、`topics`、`subjects`、`exam_groups`、`question_tags`、`question_chapters`、`question_tables`、`tables_`、`images`、`knowledge_cards`、`card_bullets`、`textbook_refs`、`exam_papers`、三個題數 view
    2. 個人資料表：`user_*`、`error_reports`
    3. 管理：`admins`、`admin_edit_log`、`admin_*` 函式
 3. 加 `--strict`：內容表只允許出現在 `src/lib/content/supabase-source.ts`（P1 新增）與白名單裡的管理功能檔；違反就結束碼 1。P1 完成時要通過
-4. 交付：腳本、`docs/specs/s1-baseline/audit-before.txt`（現況輸出）
+4. 交付：腳本、`docs/archive/specs-2026-12/s1-baseline/audit-before.txt`（現況輸出）
 
 ### P1　題目讀靜態檔（約 2–3 天，最大的一包）
 
@@ -107,7 +107,7 @@ PY=/Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/database/.venv/bin/pyth
 5. **驗證腳本** `scripts/verify-static-content.mjs`（P1 驗收的核心）：
    1. 資料相等：對 Supabase 逐一呼叫 `supabase-source` 與 `static-source` 的每個函式，比對結果完全相同。範圍：全部題目（依考卷）、全部章節、全部比較表、全部疾病標籤、30 組隨機的 `getQuestionsForScope` 條件
    2. 頁面相同：同一份程式開兩個 dev server（`CONTENT_SOURCE=supabase` 與 `static`），抓下列頁面，去掉 nonce、時間戳後比對 HTML 文字：首頁、科目頁 ×3、章節頁 ×10（含題數最多的 3 章）、章節做題頁 ×3、`/tables` 與比較表頁 ×5、疾病標籤頁 ×3、知識頁 ×5、列印頁 ×2、`/quiz` 設定頁。需要登入的頁用未登入狀態比
-   3. 輸出 `docs/specs/s1-baseline/verify-p1.txt`
+   3. 輸出 `docs/archive/specs-2026-12/s1-baseline/verify-p1.txt`
 6. **效能**：用 `pnpm cf:preview` 量章節頁（題數最多的 3 章）的回應時間，和 P0 前的線上比，不能慢超過 30%；記下 Worker CPU 時間
 7. 驗收：
    1. `verify-static-content.mjs` 全部相同
@@ -178,7 +178,7 @@ P1、P4 上線就拿到九成的效果（流量）；P2、P3 是把 Supabase 空
 
 ## 七、每包的回報與審核
 
-每包做完，在 `docs/specs/s1-baseline/report-P<n>.md` 寫（中文）：
+每包做完，在 `docs/archive/specs-2026-12/s1-baseline/report-P<n>.md` 寫（中文）：
 
 1. 改了哪些檔（一行一個，附一句為什麼）
 2. 驗收結果：每一項的指令與輸出摘要（失敗的照實寫）

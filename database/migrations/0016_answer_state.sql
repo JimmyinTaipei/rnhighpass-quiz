@@ -1,4 +1,4 @@
--- D1 作答紀錄瘦身(docs/specs/d1-plan.md)
+-- D1 作答紀錄瘦身(docs/archive/specs-2026-12/d1-plan.md)
 --
 -- user_answers(每作答一次一列)改成：
 --   user_paper_state：每人每卷一列，state 記這一卷每一題的最新狀態

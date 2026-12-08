@@ -37,7 +37,7 @@
 | 6' | ✅ C-1 完成；C-2 分批 | Neon high | **C-1 題目答案與詳解一致性**已完成 19 題修正與匯出（隨批次 11 部署 5ca92421）；**C-2 知識頁高風險內容**（每批 10 篇，等批次 12～13 後再依額度分批跑） |
 | 7 | ✅ R2／R3＋批次 11 完成 | Neon high | **R2＋R3 總檢查**完成（`report-R2`/`R3`）；**批次 11**（錯誤邊界、逾時降級、科目進度同步、未登入零多餘請求、鍵盤／浮層／手機）部署 5ca92421 |
 | 7a | ✅ 批次 12～14 部署 | Neon high／medium | **批次 12**（SEO、sitemap、workers.dev／exam noindex、OG 圖、404、搜尋 CLS、Cloudflare log、rollback）部署 1db6c745；**批次 13**（`115-3` 考點題槽＋主站模擬考未登入作答）部署 bb24549c；**批次 14**（Google 選帳號、模擬考回首頁左上角、更新橫條、科目進度開關、搜尋細選欄位）部署主站 **ae7d2a82**／考場站 **123a0ca0** |
-| 7b | ✅ 12-08 | Neon high | **批次 15**（部署 **ec8f182d**，main 3700694）（[規格](specs/batch-15.md)）：15a 未登入模擬考成績改成確認後才存進帳號（共用電腦防誤存）、15b 更新橫條不對新訪客顯示；C-1 複核 3 題詳解改寫（12-08 Opus，已匯出 575d380）跟這批一起部署 |
+| 7b | ✅ 12-08 | Neon high | **批次 15**（部署 **ec8f182d**，main 3700694）（[規格](archive/specs-2026-12/batch-15.md)）：15a 未登入模擬考成績改成確認後才存進帳號（共用電腦防誤存）、15b 更新橫條不對新訪客顯示；C-1 複核 3 題詳解改寫（12-08 Opus，已匯出 575d380）跟這批一起部署 |
 | 7c | ✅ 12-08 第 1 輪 | Codex（本機） | 看 code 第 1 輪（資料安全＋資料庫）完成：18 條（`report-codex-1-2026-12-08.md`）；第 2 輪（網站安全＋作答正確性）待跑 |
 | 7d | 現在 | Neon extra high | **批次 16**（[規格](specs/batch-16.md)）：16a 換帳號核對、16b 訪客目標承接改確認、16c 刪除與補送收尾、16d migration 0023（只寫不套，Opus 套用） |
 | 8 | 使用者決定後 | Neon high | C-2 內容修正 → 匯出 → 部署 |
@@ -189,7 +189,7 @@
 | 批次 5（F-1～F-13 手機跑版、低對比、meta description）＋批次 6（H-14 iPad 霧化帶、G-1 使用說明、F-14 效能） | 12-07 | d174ff64 |
 | 批次 7（F-15 切回分頁少打 /api/me、F-16 比較表 meta description、F-17 手機回到頂端鈕位置、F-18 全形逗號） | 12-07 | 1e7b0ccf |
 
-規格：[s1-static-content](specs/s1-static-content.md)、[d-line-plan](specs/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/specs/s1-baseline/`、`docs/specs/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（批次 3 起）
+規格：[s1-static-content](specs/s1-static-content.md)、[d-line-plan](archive/specs-2026-12/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/archive/specs-2026-12/s1-baseline/`、`docs/archive/specs-2026-12/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（進行中；批次 3～15 已移到 `docs/archive/specs-2026-12/reports/`）
 
 ## 九、之後再做的概念：知識頁細分（backlog K16）
 

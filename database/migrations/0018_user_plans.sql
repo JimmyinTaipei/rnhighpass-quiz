@@ -1,4 +1,4 @@
--- D-2 國考目標(docs/specs/d-line-plan.md、docs/specs/study-modes.md 第四節)
+-- D-2 國考目標(docs/archive/specs-2026-12/d-line-plan.md、docs/specs/study-modes.md 第四節)
 --
 -- user_plans：每位使用者的考試目標（國考 national、學校考試 school）。
 -- 這次（D-2）只寫 national；kind 的 check 保留 'school' 供後續期中期末模式沿用。
