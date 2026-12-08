@@ -81,13 +81,13 @@ export default async function TablesPage(props: PageProps<"/tables">) {
     id === UNCATEGORIZED ? "跨科共用" : (subjects.find((s) => s.id === id)?.name ?? id);
 
   const pdfBelow = process.env.NODE_ENV === "development" && searchParams["pdf-pos"] === "below";
-  const pdfButton = (
+  const pdfButton = (className: string) => (
     <LinkButton
       href={`/print/tables?subject=${encodeURIComponent(subjectId)}`}
       target="_blank"
       variant="gray"
       icon={FileDown}
-      className="mb-1 shrink-0"
+      className={className}
     >
       匯出本科比較表 PDF
     </LinkButton>
@@ -125,7 +125,8 @@ export default async function TablesPage(props: PageProps<"/tables">) {
               { value: "kb", href: "/tables?source=kb", label: <>知識庫表格 <span className="ml-1 text-meta font-normal tabular-nums">{kbRefs.length}</span></> },
             ]}
           />
-          {source === "pdf" && !pdfBelow && pdfButton}
+          {/* 窄螢幕分頁列放不下，改放科目膠囊下方（下面那一列） */}
+          {source === "pdf" && !pdfBelow && pdfButton("mb-1 hidden shrink-0 md:inline-flex")}
         </div>
         {source === "kb" ? (
           <div role="tabpanel" aria-labelledby="tables-tab-kb">
@@ -133,7 +134,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
           </div>
         ) : (
         <div role="tabpanel" aria-labelledby="tables-tab-pdf">
-        <div className={pdfBelow ? "mb-3" : "mb-6"}>
+        <div className={pdfBelow ? "mb-3" : "mb-3 md:mb-6"}>
           <SubjectPicker
             subjects={subjects}
             counts={countBySubject}
@@ -143,7 +144,8 @@ export default async function TablesPage(props: PageProps<"/tables">) {
             pill
           />
         </div>
-        {pdfBelow && <div className="mb-3 flex justify-end">{pdfButton}</div>}
+        {/* 預覽 B 案、或窄螢幕時的匯出鈕位置 */}
+        <div className={pdfBelow ? "mb-3 flex justify-end" : "mb-3 flex justify-end md:hidden"}>{pdfButton("shrink-0")}</div>
         <div data-group={subject ? subjectGroup(subject) : undefined}>
           <TablesBrowser
             key={subjectId}
