@@ -6,7 +6,7 @@
 - 每包各自 commit、各寫 `docs/specs/reports/report-22a.md`、`report-22b.md`，最後寫 `report-batch-22.md`
 - 不合併、不部署、不碰 Supabase；截圖只截電腦版 1440 寬，放 `docs/specs/reports/screens-22/`；手機 390 寬查有沒有橫向捲動
 - 做完關掉 dev server、刪 `.next`，用中文回報
-- 背景：使用者希望**除了知識頁、科目（章節）頁之外，其他頁盡量不用一直往下捲**。盤點表在 `docs/specs/reports/report-21-audit.md` 第三節（之後會歸檔到 `docs/archive/specs-2026-12/reports/`）
+- 背景：使用者希望**除了知識頁、科目（章節）頁之外，其他頁盡量不用一直往下捲**。盤點表在 `docs/archive/specs-2026-12/reports/report-21-audit.md` 第三節
 
 ---
 
