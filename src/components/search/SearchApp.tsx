@@ -16,10 +16,13 @@ import { usePreferences } from "@/lib/preferences";
 import { SOURCE_EXAMPLE } from "@/lib/question-ref";
 import { isFiltering, sittingLabel } from "@/lib/sitting-filter";
 import {
+  clampSearchQuery,
   isAllKnowledgeFields,
   isAllQuestionFields,
   KNOWLEDGE_SEARCH_FIELDS,
   QUESTION_SEARCH_FIELDS,
+  SEARCH_QUERY_MAX_CHARS,
+  SEARCH_QUERY_TOO_LONG_COPY,
   searchHref,
   withSearchReturn,
   type KnowledgeFieldKey,
@@ -85,15 +88,25 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
     : part.text);
 }
 
-export function SearchApp({ initial, domains, categories }: {
+export function SearchApp({
+  initial,
+  initialQueryTruncated = false,
+  domains,
+  categories,
+}: {
   initial: SearchState;
+  initialQueryTruncated?: boolean;
   domains: Record<string, string>;
   categories: Record<string, string>;
 }) {
   const prefs = usePreferences();
   const globalScope = prefs.scope && isFiltering(prefs.scope) ? prefs.scope : null;
-  const [text, setText] = useState(initial.q);
-  const [q, setQ] = useState(initial.q);
+  const initialClamped = clampSearchQuery(initial.q);
+  const [text, setText] = useState(initialClamped.value);
+  const [q, setQ] = useState(initialClamped.value);
+  const [queryTruncated, setQueryTruncated] = useState(
+    initialQueryTruncated || initialClamped.truncated,
+  );
   const composing = useRef(false);
   const [scope, setScope] = useState<SearchScope>(initial.scope);
   const [subject, setSubject] = useState(initial.subject ?? "");
@@ -203,8 +216,15 @@ export function SearchApp({ initial, domains, categories }: {
   const changeScope = (next: SearchScope) => { setScope(next); resetLimits(); window.scrollTo({ top: 0, behavior: "instant" }); };
   const changeSubject = (next: string) => { setSubject(next); setChapter(""); resetLimits(); if (next && scope === "knowledge") setScope("all"); };
   const typed = (value: string) => {
-    setText(value);
-    if (!composing.current) { setQ(value); resetLimits(); }
+    if (composing.current) {
+      setText(value);
+      return;
+    }
+    const clamped = clampSearchQuery(value);
+    setText(clamped.value);
+    setQueryTruncated(clamped.truncated);
+    setQ(clamped.value);
+    resetLimits();
   };
   const toggleQField = (field: QuestionFieldKey) => {
     setQFields((prev) => {
@@ -265,8 +285,19 @@ export function SearchApp({ initial, domains, categories }: {
     }}>
       <h1 className="mb-4 text-display font-bold text-ink-strong">搜尋</h1>
 
-      {/* 搜尋框：邊打邊出；中文輸入法選字中不送出 */}
-      <form role="search" onSubmit={(e) => { e.preventDefault(); setQ(text); input.current?.blur(); }} className="relative">
+      {/* 搜尋框：邊打邊出；中文輸入法選字中不送出；以 Unicode 字元限制最多 100 字（18c #15） */}
+      <form
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const clamped = clampSearchQuery(text);
+          setText(clamped.value);
+          setQ(clamped.value);
+          if (clamped.truncated) setQueryTruncated(true);
+          input.current?.blur();
+        }}
+        className="relative"
+      >
         <label htmlFor="search-input" className="sr-only">搜尋關鍵字</label>
         <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-ink-muted" />
         <input
@@ -275,6 +306,7 @@ export function SearchApp({ initial, domains, categories }: {
           type="search"
           enterKeyHint="search"
           autoComplete="off"
+          data-max-chars={SEARCH_QUERY_MAX_CHARS}
           value={text}
           onChange={(e) => typed(e.target.value)}
           onCompositionStart={() => { composing.current = true; }}
@@ -282,8 +314,13 @@ export function SearchApp({ initial, domains, categories }: {
           placeholder={subject ? `搜尋${subjectName.get(subject)}的題目與表格…` : "輸入關鍵字或題號"}
           className="min-h-12 w-full rounded-full border border-line bg-card py-2 pr-11 pl-10 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 [&::-webkit-search-cancel-button]:hidden"
         />
-        {text && <button type="button" aria-label="清除關鍵字" onClick={() => { setText(""); setQ(""); input.current?.focus(); }} className={cn("absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-hover", FOCUS)}><X size={18} aria-hidden /></button>}
+        {text && <button type="button" aria-label="清除關鍵字" onClick={() => { setText(""); setQ(""); setQueryTruncated(false); input.current?.focus(); }} className={cn("absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-hover", FOCUS)}><X size={18} aria-hidden /></button>}
       </form>
+      {queryTruncated && (
+        <p role="status" className="mt-1.5 px-3 text-meta text-warning-ink">
+          {SEARCH_QUERY_TOO_LONG_COPY}
+        </p>
+      )}
 
       {/* 科目膠囊＋各科命中數 */}
       <nav ref={pills} aria-label="科目範圍" className="no-scrollbar -mx-4 mt-4 overflow-x-auto overflow-y-hidden px-4 pb-1">
@@ -409,7 +446,7 @@ export function SearchApp({ initial, domains, categories }: {
       {search.error && <Notice tone="incorrect" className="mt-4" action={<button type="button" className={buttonClass({ variant: "plain" })} onClick={() => { setQ(""); setTimeout(() => setQ(text), 0); }}>重試</button>}>部分搜尋資料下載失敗（{search.error}），結果可能不完整</Notice>}
 
       <div className="mt-5 flex-1">
-        {!hasQuery && <EmptyHelp recent={recent} onPick={(k) => { setText(k); setQ(k); }} onClear={() => { setRecent([]); writeStorage("local", RECENT_KEY, null); }} />}
+        {!hasQuery && <EmptyHelp recent={recent} onPick={(k) => { const c = clampSearchQuery(k); setText(c.value); setQ(c.value); setQueryTruncated(c.truncated); }} onClear={() => { setRecent([]); writeStorage("local", RECENT_KEY, null); }} />}
         {/* 首次下載搜尋包期間以單一載入區塊取代分批插入結果區，避免進度條消失與知識庫插在考古題上方造成大幅 CLS（H-1） */}
         {isInitialLoading && (
           <SearchLoadingPanel

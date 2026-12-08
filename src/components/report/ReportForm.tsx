@@ -5,10 +5,14 @@ import { ExternalLink, Send } from "lucide-react";
 import { Button, Chip, FOCUS, Notice, Textarea } from "@/components/ui/primitives";
 import { submitReport } from "@/lib/actions";
 import {
+  computeEarliestReportRetryAt,
+  countUnicodeChars,
+  formatReportRateLimitMessage,
   GOOGLE_FORM_URL,
   REPORT_CATEGORIES,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
+  sliceUnicodeChars,
   type ReportCategory,
 } from "@/lib/report-fields";
 import { cn } from "@/lib/utils";
@@ -25,6 +29,8 @@ interface ReportFormProps {
   pagePath?: string;
   /** null = 還不知道(載入中) */
   loggedIn: boolean | null;
+  /** 頁面已載入的使用者既有回報時間（ISO 字串），用於達 24 小時限額時在瀏覽器本地時間推算最早可再回報時刻 */
+  recentReportTimestamps?: readonly string[];
   onDone?: () => void;
 }
 
@@ -37,6 +43,7 @@ export function ReportForm({
   categories,
   pagePath,
   loggedIn,
+  recentReportTimestamps,
   onDone,
 }: ReportFormProps) {
   const [category, setCategory] = useState<ReportCategory>(
@@ -95,7 +102,11 @@ export function ReportForm({
                 text:
                   res.reason === "not_logged_in"
                     ? "登入已過期，請重新登入後再試"
-                    : (res.reason ?? "送出失敗，請稍後再試"),
+                    : res.code === "rate_limited"
+                      ? formatReportRateLimitMessage(
+                          computeEarliestReportRetryAt(recentReportTimestamps),
+                        )
+                      : (res.reason ?? "送出失敗，請稍後再試"),
               },
         );
         if (res.ok) setMessage("");
@@ -108,7 +119,7 @@ export function ReportForm({
     });
   };
 
-  const length = message.trim().length;
+  const length = countUnicodeChars(message.trim());
 
   return (
     <div className="text-ui">
@@ -129,8 +140,7 @@ export function ReportForm({
         id="report-message"
         label="說明"
         value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        maxLength={REPORT_MESSAGE_MAX}
+        onChange={(e) => setMessage(sliceUnicodeChars(e.target.value, REPORT_MESSAGE_MAX))}
         rows={4}
         placeholder={questionId ? "例如：答案應該是 C，依據是…" : "例如：這段的劑量和最新指引不同，依據是…"}
       />

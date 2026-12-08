@@ -1,10 +1,15 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
+export interface CreateServerClientOptions {
+  /** Route Handler 若需把 Supabase setAll 提供的快取控制標頭套到實際回應，傳入此 Headers 收集 */
+  responseHeaders?: Headers
+}
+
 // Server 端(Server Component / Route Handler)使用的 Supabase client。
 // setAll 包 try/catch:在 Server Component 裡呼叫會因為無法寫入 response 而丟錯,
 // 可以忽略——真正的 session 刷新交給 src/proxy.ts 處理。
-export async function createClient() {
+export async function createClient(options?: CreateServerClientOptions) {
   const cookieStore = await cookies()
 
   return createServerClient(
@@ -16,13 +21,26 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll()
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
           try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
+            cookiesToSet.forEach(({ name, value, options: cookieOpts }) =>
+              cookieStore.set(name, value, cookieOpts)
             )
           } catch {
             // Server Component 呼叫時預期會丟錯,可忽略
+          }
+          if (options?.responseHeaders) {
+            if (headers) {
+              for (const [key, value] of Object.entries(headers)) {
+                options.responseHeaders.set(key, value)
+              }
+            }
+            if (cookiesToSet.length > 0) {
+              const cc = (options.responseHeaders.get('cache-control') ?? '').toLowerCase()
+              if (!cc.includes('private') || !cc.includes('no-store')) {
+                options.responseHeaders.set('Cache-Control', 'private, no-store')
+              }
+            }
           }
         },
       },

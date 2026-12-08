@@ -10,6 +10,8 @@ import { isMissingTableError } from "./plans";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
 import {
+  countUnicodeChars,
+  formatReportRateLimitMessage,
   REPORT_CATEGORIES,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
@@ -616,17 +618,18 @@ export async function submitReport(input: {
   questionId?: string | null;
   tableId?: string | null;
   pagePath?: string | null;
-}): Promise<{ ok: boolean; reason?: string }> {
+}): Promise<{ ok: boolean; reason?: string; code?: "rate_limited" }> {
   if (!input || typeof input !== "object") return { ok: false, reason: "格式錯誤" };
   const { category, questionId, tableId, pagePath } = input;
   if (typeof category !== "string" || !(category in REPORT_CATEGORIES)) {
     return { ok: false, reason: "請選擇回報類型" };
   }
   const message = typeof input.message === "string" ? input.message.trim() : "";
-  if (message.length < REPORT_MESSAGE_MIN) {
+  const messageChars = countUnicodeChars(message);
+  if (messageChars < REPORT_MESSAGE_MIN) {
     return { ok: false, reason: `請至少寫 ${REPORT_MESSAGE_MIN} 個字` };
   }
-  if (message.length > REPORT_MESSAGE_MAX) return { ok: false, reason: "內容太長" };
+  if (messageChars > REPORT_MESSAGE_MAX) return { ok: false, reason: "內容太長" };
   if (questionId != null && (typeof questionId !== "string" || !QUESTION_ID_RE.test(questionId))) {
     return { ok: false, reason: "格式錯誤" };
   }
@@ -651,7 +654,7 @@ export async function submitReport(input: {
   });
   if (error) {
     if (error.message.includes("report_rate_limited")) {
-      return { ok: false, reason: "今天回報次數已達上限，明天再試，或改用 Google 表單" };
+      return { ok: false, code: "rate_limited", reason: formatReportRateLimitMessage() };
     }
     return { ok: false, reason: "送出失敗，請稍後再試" };
   }

@@ -53,6 +53,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
   const [selectedSchoolIds, setSelectedSchoolIds] = useState<string[]>([]);
   const [quotaSkippedIds, setQuotaSkippedIds] = useState<string[]>([]);
   const [invalidIds, setInvalidIds] = useState<string[]>([]);
+  const [invalidScopeIds, setInvalidScopeIds] = useState<string[]>([]);
   const [nationalConflict, setNationalConflict] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -131,6 +132,9 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
           const newInvalidIds = res.results
             .filter((r) => r.status === "invalid")
             .map((r) => r.id);
+          const newInvalidScopeIds = res.results
+            .filter((r) => r.status === "invalid_scope")
+            .map((r) => r.id);
           if (newQuotaIds.length > 0) {
             setQuotaSkippedIds((prev) => [...new Set([...prev, ...newQuotaIds])]);
             setSelectedSchoolIds((prev) => prev.filter((id) => !newQuotaIds.includes(id)));
@@ -138,6 +142,10 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
           if (newInvalidIds.length > 0) {
             setInvalidIds((prev) => [...new Set([...prev, ...newInvalidIds])]);
             setSelectedSchoolIds((prev) => prev.filter((id) => !newInvalidIds.includes(id)));
+          }
+          if (newInvalidScopeIds.length > 0) {
+            setInvalidScopeIds((prev) => [...new Set([...prev, ...newInvalidScopeIds])]);
+            setSelectedSchoolIds((prev) => prev.filter((id) => !newInvalidScopeIds.includes(id)));
           }
           importedTotal += res.results.filter((r) => r.status === "imported").length;
           duplicateTotal += res.results.filter((r) => r.status === "duplicate").length;
@@ -173,6 +181,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
     setSelectedSchoolIds([]);
     setQuotaSkippedIds([]);
     setInvalidIds([]);
+    setInvalidScopeIds([]);
     setNationalConflict(false);
     setErrorMessage(null);
     toast("已刪除這台裝置上未登入建立的考試目標");
@@ -191,6 +200,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
     setSelectedSchoolIds((prev) => prev.filter((item) => item !== id));
     setQuotaSkippedIds((prev) => prev.filter((item) => item !== id));
     setInvalidIds((prev) => prev.filter((item) => item !== id));
+    setInvalidScopeIds((prev) => prev.filter((item) => item !== id));
   };
 
   return (
@@ -269,6 +279,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
         {guestSchools.map((sp) => {
           const isQuotaSkipped = quotaSkippedIds.includes(sp.id);
           const isInvalid = invalidIds.includes(sp.id);
+          const isInvalidScope = invalidScopeIds.includes(sp.id);
           const meta = schoolMetaLabel(sp);
           return (
             <li key={sp.id} className="py-2 first:pt-0 last:pb-0">
@@ -293,13 +304,18 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
                       學校考試最多 12 場，這筆沒有加入
                     </p>
                   )}
+                  {isInvalidScope && (
+                    <p role="status" className="mt-0.5 pl-7 text-meta text-incorrect-ink">
+                      範圍已失效，請重新選擇
+                    </p>
+                  )}
                   {isInvalid && (
                     <p role="status" className="mt-0.5 pl-7 text-meta text-incorrect-ink">
                       這筆目標格式不完整，無法加入
                     </p>
                   )}
                 </div>
-                {(isQuotaSkipped || isInvalid) && (
+                {(isQuotaSkipped || isInvalid || isInvalidScope) && (
                   <Button
                     variant="plain"
                     disabled={submitting}

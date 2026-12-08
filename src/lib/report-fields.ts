@@ -25,6 +25,46 @@ export type ReportStatus = keyof typeof REPORT_STATUS_LABELS;
 export const REPORT_MESSAGE_MIN = 5;
 export const REPORT_MESSAGE_MAX = 2000;
 
+/** 以 Unicode 碼點計算字數，與 PostgreSQL char_length() 一致（18c #12） */
+export function countUnicodeChars(text: string): number {
+  return [...text].length;
+}
+
+/** 依 Unicode 碼點截斷字串，避免把代理對（如表情符號、罕用漢字）切成半個字元 */
+export function sliceUnicodeChars(text: string, max: number): string {
+  const chars = [...text];
+  return chars.length > max ? chars.slice(0, max).join("") : text;
+}
+
+export const REPORT_RATE_LIMIT_PER_24H = 20;
+export const REPORT_RATE_LIMIT_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** 從既有回報時間清單推算達最近 24 小時 20 筆上限後的最早可再回報時間（算不出回 null，不新增 DB 查詢） */
+export function computeEarliestReportRetryAt(
+  createdAtList: readonly string[] | undefined,
+  nowMs = Date.now(),
+): Date | null {
+  if (!createdAtList || createdAtList.length < REPORT_RATE_LIMIT_PER_24H) return null;
+  const cutoff = nowMs - REPORT_RATE_LIMIT_WINDOW_MS;
+  const inWindow = createdAtList
+    .map((iso) => Date.parse(iso))
+    .filter((ms) => Number.isFinite(ms) && ms > cutoff)
+    .sort((a, b) => b - a);
+  if (inWindow.length < REPORT_RATE_LIMIT_PER_24H) return null;
+  const twentiethNewest = inWindow[REPORT_RATE_LIMIT_PER_24H - 1];
+  return new Date(twentiethNewest + REPORT_RATE_LIMIT_WINDOW_MS);
+}
+
+/** 24 小時回報限額文案（18c #13）；若已知最早解鎖時間則附上本地 HH:MM */
+export function formatReportRateLimitMessage(earliestRetryAt?: Date | null): string {
+  if (earliestRetryAt && Number.isFinite(earliestRetryAt.getTime())) {
+    const hh = String(earliestRetryAt.getHours()).padStart(2, "0");
+    const mm = String(earliestRetryAt.getMinutes()).padStart(2, "0");
+    return `最近 24 小時的回報已達上限，約 ${hh}:${mm} 後可再回報，或改用 Google 表單`;
+  }
+  return "最近 24 小時的回報已達上限，請稍後再試，或改用 Google 表單";
+}
+
 /** 沒登入時的備援：原本多保命網頁用的 Google 表單 */
 export const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdthtlA0QfYFPvtfp0Z0ndT23StYGZGmk9ry5WVjZ2Ey2cyxw/viewform";

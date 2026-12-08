@@ -797,6 +797,43 @@ export function normalizeSchoolScope(raw: unknown): SchoolPlanScope {
   return { subjectId, chapterIds, from, to };
 }
 
+export type ValidateSchoolScopeResult =
+  | { ok: true; scope: SchoolPlanScope }
+  | {
+      ok: false;
+      code: "missing_subject" | "invalid_subject" | "missing_chapters" | "invalid_chapters";
+      reason: string;
+    };
+
+/**
+ * 驗證學校考試目標的科目與章節（一般建立與匯入訪客目標共用，18c #14）：
+ * - 未傳 validChaptersBySubject 時僅做格式與非空檢查
+ * - 傳入 validChaptersBySubject 時，科目須存在且所有章節 ID 皆須隸屬該科目
+ */
+export function validateSchoolPlanScope(
+  raw: unknown,
+  validChaptersBySubject?: ReadonlyMap<string, ReadonlySet<number>>,
+): ValidateSchoolScopeResult {
+  const scope = normalizeSchoolScope(raw);
+  if (!scope.subjectId) {
+    return { ok: false, code: "missing_subject", reason: "請選擇科目" };
+  }
+  if (scope.chapterIds.length === 0) {
+    return { ok: false, code: "missing_chapters", reason: "請至少選擇一個章節" };
+  }
+  if (!validChaptersBySubject) {
+    return { ok: true, scope };
+  }
+  const validChapters = validChaptersBySubject.get(scope.subjectId);
+  if (!validChapters) {
+    return { ok: false, code: "invalid_subject", reason: "找不到所選科目，請重新選擇" };
+  }
+  if (scope.chapterIds.some((id) => !validChapters.has(id))) {
+    return { ok: false, code: "invalid_chapters", reason: "範圍已失效，請重新選擇" };
+  }
+  return { ok: true, scope };
+}
+
 /** 是否為「跟隨全域題目範圍」（from 與 to 皆為 null） */
 export function isSchoolScopeFollowGlobal(scope: Pick<SchoolPlanScope, "from" | "to">): boolean {
   return scope.from === null && scope.to === null;

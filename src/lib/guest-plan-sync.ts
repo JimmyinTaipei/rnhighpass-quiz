@@ -4,6 +4,7 @@ import {
   isExamDatePast,
   isValidIsoDate,
   normalizeSchoolScope,
+  validateSchoolPlanScope,
   type SchoolPlanScope,
 } from "./plans";
 
@@ -11,7 +12,8 @@ export type GuestSchoolSyncItemStatus =
   | "imported"
   | "duplicate"
   | "skipped_quota"
-  | "invalid";
+  | "invalid"
+  | "invalid_scope";
 
 export interface GuestSchoolSyncItemResult {
   id: string;
@@ -74,6 +76,8 @@ export function planGuestSchoolSyncBatch(
   options?: {
     maxActive?: number;
     maxBatch?: number;
+    /** 科目 ID → 該科現行有效章節 ID 集合；提供時與一般建立共用科目／章節驗證（18c #14） */
+    validChaptersBySubject?: ReadonlyMap<string, ReadonlySet<number>>;
   },
 ): PlannedSchoolSyncBatch {
   const maxActive = options?.maxActive ?? MAX_ACTIVE_SCHOOL_PLANS;
@@ -102,19 +106,25 @@ export function planGuestSchoolSyncBatch(
         ? raw.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN)
         : "";
     const examDate = typeof raw.examDate === "string" ? raw.examDate.trim() : "";
-    const scope = normalizeSchoolScope(raw.scope);
+    const scopeCheck = validateSchoolPlanScope(raw.scope, options?.validChaptersBySubject);
 
-    if (
-      !id ||
-      !title ||
-      !isValidIsoDate(examDate) ||
-      !scope.subjectId ||
-      scope.chapterIds.length === 0
-    ) {
+    if (!id || !title || !isValidIsoDate(examDate)) {
       results.push({ id, status: "invalid" });
       skippedCount++;
       continue;
     }
+
+    if (!scopeCheck.ok) {
+      const status: GuestSchoolSyncItemStatus =
+        scopeCheck.code === "invalid_subject" || scopeCheck.code === "invalid_chapters"
+          ? "invalid_scope"
+          : "invalid";
+      results.push({ id, status });
+      skippedCount++;
+      continue;
+    }
+
+    const scope = scopeCheck.scope;
 
     const sig = schoolPlanDedupeKey(title, examDate, scope);
     if (existingSigs.has(sig)) {

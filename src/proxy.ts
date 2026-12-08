@@ -139,6 +139,22 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
   }
 
   let response = NextResponse.next({ request })
+  const authResponseHeaders = new Map<string, string>()
+  let wroteAuthCookies = false
+
+  const applyAuthCacheHeaders = (target: NextResponse): NextResponse => {
+    for (const [key, value] of authResponseHeaders) {
+      target.headers.set(key, value)
+    }
+    const hasSetCookie = wroteAuthCookies || target.headers.has('set-cookie')
+    if (hasSetCookie) {
+      const cc = (target.headers.get('cache-control') ?? '').toLowerCase()
+      if (!cc.includes('private') || !cc.includes('no-store')) {
+        target.headers.set('Cache-Control', 'private, no-store')
+      }
+    }
+    return target
+  }
 
   const supabase = createServerClient(
     supabaseUrl,
@@ -150,7 +166,8 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
         getAll() {
           return request.cookies.getAll()
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
+          if (cookiesToSet.length > 0) wroteAuthCookies = true
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           )
@@ -158,6 +175,12 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options)
           )
+          if (headers) {
+            for (const [key, value] of Object.entries(headers)) {
+              authResponseHeaders.set(key, value)
+            }
+          }
+          applyAuthCacheHeaders(response)
         },
       },
     }
@@ -201,7 +224,7 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
     response.cookies.getAll().forEach((cookie) => {
       redirectResponse.cookies.set(cookie)
     })
-    return redirectResponse
+    return applyAuthCacheHeaders(redirectResponse)
   }
 
   // 未登入就擋掉測驗模式、錯題管理、收藏本與統計。這裡是 optimistic check,
@@ -209,14 +232,14 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
   if (!isLoggedIn && isProtectedPath(pathname)) {
     const redirectResponse = redirectFromProxy(loginRedirectPath(pathname + search), request)
     // 關鍵:上面 getClaims() 可能剛刷新了 token 並把新 cookie 寫在 response 上。
-    // 導向會換一個 response 物件,必須把 cookie 帶過去,否則剛刷新的 session 會遺失。
+    // 導向會換一個 response 物件,必須把 cookie 與禁止快取標頭一併帶過去,否則剛刷新的 session 會遺失或被誤快取。
     response.cookies.getAll().forEach((cookie) => {
       redirectResponse.cookies.set(cookie)
     })
-    return redirectResponse
+    return applyAuthCacheHeaders(redirectResponse)
   }
 
-  return response
+  return applyAuthCacheHeaders(response)
 }
 
 export const config = {

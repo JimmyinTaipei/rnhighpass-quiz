@@ -8,14 +8,27 @@ export async function GET(request: Request) {
   const code = searchParams.get('code')
   // 相對轉址保留手機使用的 .local 主機；仍須排除 //host 等外站路徑。
   const next = safeNextPath(searchParams.get('next'))
+  const authHeaders = new Headers()
+
+  const finalize = (target: string) => {
+    const res = redirectWithinSite(target)
+    authHeaders.forEach((value, key) => {
+      res.headers.set(key, value)
+    })
+    const cc = (res.headers.get('cache-control') ?? '').toLowerCase()
+    if (!cc.includes('private') || !cc.includes('no-store')) {
+      res.headers.set('Cache-Control', 'private, no-store')
+    }
+    return res
+  }
 
   if (code) {
-    const supabase = await createClient()
+    const supabase = await createClient({ responseHeaders: authHeaders })
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (!error) {
-      return redirectWithinSite(next)
+      return finalize(next)
     }
   }
 
-  return redirectWithinSite('/?error=auth')
+  return finalize('/?error=auth')
 }

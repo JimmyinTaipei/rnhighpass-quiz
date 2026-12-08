@@ -21,6 +21,7 @@ import {
   normalizeSchoolScope,
   parseSchoolPlanRow,
   parseUserPlanRow,
+  validateSchoolPlanScope,
   type NationalPlanScope,
   type RawUserPlanRow,
   type SchoolPlan,
@@ -533,6 +534,26 @@ export type SaveSchoolPlanResult =
       reason: string;
     };
 
+/** 讀取靜態題庫目錄，建立「科目 ID → 有效章節 ID 集合」對照（0 次 Supabase 查詢，供 18c #14 共用驗證） */
+async function loadValidChaptersBySubject(
+  subjectIds: readonly string[],
+): Promise<Map<string, Set<number>>> {
+  const uniqueIds = [...new Set(subjectIds.map((id) => id.trim()).filter(Boolean))];
+  const map = new Map<string, Set<number>>();
+  await Promise.all(
+    uniqueIds.map(async (subjectId) => {
+      const [subject, chapters] = await Promise.all([
+        getSubject(subjectId),
+        getChapters(subjectId),
+      ]);
+      if (subject) {
+        map.set(subject.id, new Set(chapters.map((c) => c.id)));
+      }
+    }),
+  );
+  return map;
+}
+
 /**
  * 建立或修改學校考試目標（A-1）：
  * - 進行中最多 12 筆（此處先歸檔已過期場次再計數檢查）
@@ -563,29 +584,15 @@ export async function saveSchoolPlan(
   }
 
   const rawScope = normalizeSchoolScope(input.scope);
-  if (!rawScope.subjectId) {
-    return { ok: false, code: "invalid", reason: "請選擇科目" };
+  const validChaptersBySubject = rawScope.subjectId
+    ? await loadValidChaptersBySubject([rawScope.subjectId])
+    : new Map<string, Set<number>>();
+  const scopeCheck = validateSchoolPlanScope(rawScope, validChaptersBySubject);
+  if (!scopeCheck.ok) {
+    return { ok: false, code: "invalid", reason: scopeCheck.reason };
   }
 
-  const [subject, subjectChapters] = await Promise.all([
-    getSubject(rawScope.subjectId),
-    getChapters(rawScope.subjectId),
-  ]);
-  if (!subject) {
-    return { ok: false, code: "invalid", reason: "找不到所選科目，請重新選擇" };
-  }
-  const validChapterIds = new Set(subjectChapters.map((c) => c.id));
-  const chapterIds = rawScope.chapterIds.filter((id) => validChapterIds.has(id));
-  if (chapterIds.length === 0) {
-    return { ok: false, code: "invalid", reason: "請至少選擇一個章節" };
-  }
-
-  const scope: SchoolPlanScope = {
-    subjectId: subject.id,
-    chapterIds,
-    from: rawScope.from,
-    to: rawScope.to,
-  };
+  const scope: SchoolPlanScope = scopeCheck.scope;
 
   const todayIso = todayTaipeiIso();
   const nextStatus = isExamDatePast(examDate, todayIso) ? "archived" : "active";
@@ -849,7 +856,14 @@ export async function syncGuestSchoolPlans(
     return { ok: false, code: "db_error", reason: "讀取帳號學校考試失敗" };
   }
 
-  const batch = planGuestSchoolSyncBatch(existingRows ?? [], plans, todayIso);
+  const candidateSubjectIds = plans
+    .slice(0, 30)
+    .map((p) => (typeof p?.scope?.subjectId === "string" ? p.scope.subjectId : ""));
+  const validChaptersBySubject = await loadValidChaptersBySubject(candidateSubjectIds);
+
+  const batch = planGuestSchoolSyncBatch(existingRows ?? [], plans, todayIso, {
+    validChaptersBySubject,
+  });
   if (batch.toInsert.length === 0) {
     return {
       ok: true,
