@@ -662,36 +662,54 @@ export function endedPromptKey(planId: string, examDate: string): string {
   return `${planId}:${examDate}`;
 }
 
-/** 解析存在 localStorage 的未登入國考目標；格式不合法時回 null */
-export function parseGuestPlanPayload(raw: unknown): UserPlan | null {
-  if (!raw || typeof raw !== "object") return null;
+/** 產生本機訪客目標的穩定識別碼（建立時與舊資料補 ID 共用） */
+export function createStableGuestPlanId(prefix: "local-national" | "local-school"): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** 解析存在 localStorage 的未登入國考目標，並標記舊資料是否需要補寫穩定 ID */
+export function parseGuestPlanPayloadWithMeta(raw: unknown): {
+  plan: UserPlan | null;
+  needsIdBackfill: boolean;
+} {
+  if (!raw || typeof raw !== "object") return { plan: null, needsIdBackfill: false };
   const obj = raw as Record<string, unknown>;
   const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
-  if (!isValidIsoDate(examDate)) return null;
+  if (!isValidIsoDate(examDate)) return { plan: null, needsIdBackfill: false };
   const scope = normalizeNationalScope(obj.scope);
-  if (scope.groups.length === 0) return null;
+  if (scope.groups.length === 0) return { plan: null, needsIdBackfill: false };
 
-  const id =
-    typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.length <= 80
-      ? obj.id.trim()
-      : "local-national-plan";
+  const hasValidId =
+    typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.trim().length <= 80;
+  const id = hasValidId ? (obj.id as string).trim() : createStableGuestPlanId("local-national");
   const nowIso = new Date().toISOString();
   const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
   const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
 
   return {
-    id,
-    kind: "national",
-    title:
-      typeof obj.title === "string" && obj.title.trim()
-        ? obj.title.trim()
-        : DEFAULT_NATIONAL_PLAN_TITLE,
-    examDate,
-    scope,
-    status: "active",
-    createdAt,
-    updatedAt,
+    needsIdBackfill: !hasValidId,
+    plan: {
+      id,
+      kind: "national",
+      title:
+        typeof obj.title === "string" && obj.title.trim()
+          ? obj.title.trim()
+          : DEFAULT_NATIONAL_PLAN_TITLE,
+      examDate,
+      scope,
+      status: "active",
+      createdAt,
+      updatedAt,
+    },
   };
+}
+
+/** 解析存在 localStorage 的未登入國考目標；格式不合法時回 null */
+export function parseGuestPlanPayload(raw: unknown): UserPlan | null {
+  return parseGuestPlanPayloadWithMeta(raw).plan;
 }
 
 /** 解析存在 localStorage 的未登入已封存國考目標清單；格式不合法的單筆會略過 */
@@ -1193,12 +1211,16 @@ export function planChapterWrongQuizHref(
   return `/chapters/${chapterId}/quiz?${qs}`;
 }
 
-/** 解析存在 localStorage 的未登入學校考試清單；格式不合法的單筆會略過 */
-export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
-  if (!Array.isArray(raw)) return [];
+/** 解析存在 localStorage 的未登入學校考試清單，並標記舊資料是否缺少穩定 ID 需要寫回 */
+export function parseGuestSchoolPlansPayloadWithMeta(raw: unknown): {
+  plans: SchoolPlan[];
+  needsIdBackfill: boolean;
+} {
+  if (!Array.isArray(raw)) return { plans: [], needsIdBackfill: false };
   const out: SchoolPlan[] = [];
   const seenIds = new Set<string>();
   const nowIso = new Date().toISOString();
+  let needsIdBackfill = false;
 
   for (const item of raw) {
     if (!item || typeof item !== "object") continue;
@@ -1208,11 +1230,19 @@ export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
     const scope = normalizeSchoolScope(obj.scope);
     if (!scope.subjectId || scope.chapterIds.length === 0) continue;
 
-    const id =
-      typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.length <= 80
+    const rawId =
+      typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.trim().length <= 80
         ? obj.id.trim()
-        : `local-school-${out.length + 1}`;
-    if (seenIds.has(id)) continue;
+        : null;
+    let id: string;
+    if (rawId && !seenIds.has(rawId)) {
+      id = rawId;
+    } else {
+      needsIdBackfill = true;
+      do {
+        id = createStableGuestPlanId("local-school");
+      } while (seenIds.has(id));
+    }
     seenIds.add(id);
 
     const rawTitle = typeof obj.title === "string" ? obj.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN) : "";
@@ -1231,5 +1261,10 @@ export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
     });
   }
 
-  return out;
+  return { plans: out, needsIdBackfill };
+}
+
+/** 解析存在 localStorage 的未登入學校考試清單；格式不合法的單筆會略過 */
+export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
+  return parseGuestSchoolPlansPayloadWithMeta(raw).plans;
 }

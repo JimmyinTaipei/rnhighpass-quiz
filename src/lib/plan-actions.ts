@@ -3,6 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { todayTaipeiIso } from "@/data/exam-calendar";
 import { getChapters, getSubject } from "./data";
+import {
+  planGuestSchoolSyncBatch,
+  type GuestSchoolSyncInputItem,
+  type GuestSchoolSyncItemResult,
+} from "./guest-plan-sync";
 import { createClient } from "./supabase-server";
 import { isPlanTableMissingError } from "./plan-data";
 import {
@@ -783,7 +788,12 @@ export async function archiveExpiredSchoolPlans(): Promise<{ ok: boolean; archiv
 }
 
 export type SyncGuestSchoolPlansResult =
-  | { ok: true; importedCount: number; skippedCount: number }
+  | {
+      ok: true;
+      results: GuestSchoolSyncItemResult[];
+      importedCount: number;
+      skippedCount: number;
+    }
   | {
       ok: false;
       code: "not_logged_in" | "table_unavailable" | "db_error";
@@ -791,18 +801,13 @@ export type SyncGuestSchoolPlansResult =
     };
 
 /**
- * 登入時同步未登入階段存在 localStorage 的學校考試目標（A-1）：
- * - 自動歸檔已過期場次
- * - 依 (title, examDate, subjectId, chapterIds) 去重，避免重複匯入
+ * 確認承接時同步未登入階段存在 localStorage 的學校考試目標（16b #4、#15）：
+ * - 每筆帶穩定 id，逐筆回傳 imported / duplicate / skipped_quota / invalid，由前端只移除 imported 與 duplicate
+ * - 依 (title, examDate, subjectId, chapterIds, from, to) 去重，納入出題梯次避免誤判重複
  * - 遵守進行中最多 12 筆上限
  */
 export async function syncGuestSchoolPlans(
-  plans: Array<{
-    title: string;
-    examDate: string | null;
-    scope: SchoolPlanScope;
-    status: "active" | "archived";
-  }>,
+  plans: GuestSchoolSyncInputItem[],
 ): Promise<SyncGuestSchoolPlansResult> {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
@@ -810,7 +815,7 @@ export async function syncGuestSchoolPlans(
     return { ok: false, code: "not_logged_in", reason: "尚未登入" };
   }
   if (!Array.isArray(plans) || plans.length === 0) {
-    return { ok: true, importedCount: 0, skippedCount: 0 };
+    return { ok: true, results: [], importedCount: 0, skippedCount: 0 };
   }
 
   const userId = userData.user.id;
@@ -829,70 +834,26 @@ export async function syncGuestSchoolPlans(
     return { ok: false, code: "db_error", reason: "讀取帳號學校考試失敗" };
   }
 
-  const signature = (title: string, examDate: string, scope: SchoolPlanScope) =>
-    `${title}\0${examDate}\0${scope.subjectId}\0${scope.chapterIds.join(",")}`;
-
-  const existingSigs = new Set<string>();
-  let activeCount = 0;
-  for (const row of existingRows ?? []) {
-    const sc = normalizeSchoolScope(row.scope);
-    if (row.exam_date) existingSigs.add(signature(row.title.trim(), row.exam_date, sc));
-    if (row.status === "active" && !isExamDatePast(row.exam_date, todayIso)) {
-      activeCount++;
-    }
+  const batch = planGuestSchoolSyncBatch(existingRows ?? [], plans, todayIso);
+  if (batch.toInsert.length === 0) {
+    return {
+      ok: true,
+      results: batch.results,
+      importedCount: 0,
+      skippedCount: batch.skippedCount,
+    };
   }
 
-  const toInsert: Array<{
-    user_id: string;
-    kind: "school";
-    title: string;
-    exam_date: string;
-    scope: SchoolPlanScope;
-    status: "active" | "archived";
-  }> = [];
-  let skippedCount = 0;
-
-  for (const raw of plans.slice(0, 30)) {
-    const title = typeof raw.title === "string" ? raw.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN) : "";
-    const examDate = typeof raw.examDate === "string" ? raw.examDate.trim() : "";
-    const scope = normalizeSchoolScope(raw.scope);
-    if (!title || !isValidIsoDate(examDate) || !scope.subjectId || scope.chapterIds.length === 0) {
-      skippedCount++;
-      continue;
-    }
-
-    const sig = signature(title, examDate, scope);
-    if (existingSigs.has(sig)) {
-      skippedCount++;
-      continue;
-    }
-
-    const status =
-      raw.status === "archived" || isExamDatePast(examDate, todayIso) ? "archived" : "active";
-    if (status === "active") {
-      if (activeCount >= MAX_ACTIVE_SCHOOL_PLANS) {
-        skippedCount++;
-        continue;
-      }
-      activeCount++;
-    }
-
-    existingSigs.add(sig);
-    toInsert.push({
+  const { error: insertError } = await supabase.from("user_plans").insert(
+    batch.toInsert.map((item) => ({
       user_id: userId,
-      kind: "school",
-      title,
-      exam_date: examDate,
-      scope,
-      status,
-    });
-  }
-
-  if (toInsert.length === 0) {
-    return { ok: true, importedCount: 0, skippedCount };
-  }
-
-  const { error: insertError } = await supabase.from("user_plans").insert(toInsert);
+      kind: "school" as const,
+      title: item.title,
+      exam_date: item.examDate,
+      scope: item.scope,
+      status: item.status,
+    })),
+  );
   if (insertError) {
     if (isPlanTableMissingError(insertError)) {
       return { ok: false, code: "table_unavailable", reason: "考試目標資料表尚未啟用" };
@@ -903,5 +864,10 @@ export async function syncGuestSchoolPlans(
   revalidatePath("/");
   revalidatePath("/plan");
   revalidatePath("/plan/new");
-  return { ok: true, importedCount: toInsert.length, skippedCount };
+  return {
+    ok: true,
+    results: batch.results,
+    importedCount: batch.importedCount,
+    skippedCount: batch.skippedCount,
+  };
 }

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Archive, Calendar, Pencil, Plus, Target, Trash2 } from "lucide-react";
 import { ArchivedPlansSection } from "@/components/plan/ArchivedPlansSection";
+import { GuestPlanAdoptCard } from "@/components/plan/GuestPlanAdoptCard";
 import { PlanDashboardView } from "@/components/plan/PlanDashboardView";
 import { SchoolPlanSection } from "@/components/plan/SchoolPlanSection";
 import { Tabs } from "@/components/ui/controls";
@@ -126,6 +127,8 @@ export function PlanHubView({
       )}
 
       <PageHeader className="mb-0" title="考試目標" actions={headerAction} />
+
+      {!isGuest && !isDemo && <GuestPlanAdoptCard />}
 
       <Tabs<PlanKind>
         label="目標類型"
@@ -297,8 +300,8 @@ function GuestNationalTabContent({
           action={<GoogleLoginButton next="/plan" tone="primary" />}
         >
           {counts
-            ? `這個目標涵蓋 ${counts.questionCount.toLocaleString("zh-TW")} 題、${counts.paperCount.toLocaleString("zh-TW")} 卷。登入後會自動把目標同步到帳號（若帳號內已有進行中目標則以帳號為準），並開始追蹤五科進度與考卷方格。`
-            : "這個目標目前暫存在這台裝置。登入後會自動把目標同步到帳號（若帳號內已有進行中目標則以帳號為準），並開始追蹤五科進度與考卷方格。"}
+            ? `這個目標涵蓋 ${counts.questionCount.toLocaleString("zh-TW")} 題、${counts.paperCount.toLocaleString("zh-TW")} 卷。登入後可確認是否把目標加入帳號（若帳號內已有進行中目標則不會覆蓋），並開始追蹤五科進度與考卷方格`
+            : "這個目標目前暫存在這台裝置。登入後可確認是否把目標加入帳號（若帳號內已有進行中目標則不會覆蓋），並開始追蹤五科進度與考卷方格"}
         </EmptyState>
       </Card>
 

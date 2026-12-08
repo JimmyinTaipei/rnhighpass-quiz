@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { GuestPlanAdoptCard } from "@/components/plan/GuestPlanAdoptCard";
 import { NationalPlanForm } from "@/components/plan/NationalPlanForm";
 import { SchoolPlanForm } from "@/components/plan/SchoolPlanForm";
 import { Segmented } from "@/components/ui/controls";
@@ -75,6 +76,8 @@ export function PlanNewView({
         title={title}
         description={description}
       />
+
+      {isLoggedIn && <GuestPlanAdoptCard />}
 
       {!isEditingSchool && (
         <div>

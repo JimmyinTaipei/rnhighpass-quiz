@@ -151,7 +151,7 @@ export function SchoolPlanSection({
           tone="blue"
           action={<GoogleLoginButton next="/plan?tab=school" compact />}
         >
-          目前未登入，目標暫存在這台裝置；登入後會自動同步到帳號並開始記錄各章完成數與正確率
+          目前未登入，目標暫存在這台裝置；登入後可確認是否加入帳號並開始記錄各章完成數與正確率
         </Notice>
       )}
 
