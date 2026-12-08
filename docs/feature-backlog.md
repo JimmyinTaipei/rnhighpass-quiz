@@ -122,7 +122,7 @@
 | N9 | 字級切換 | 標準／大 | ⭐ |
 | P2、N10 | 離線閱讀、加入主畫面提示 | 知識頁已是靜態，可做 service worker 快取 | ⭐ |
 | P3 | Capacitor 打包 iOS app | 含 app icon | ⭐ |
-| U1 | 個人筆記（題目備註＋筆記合一） | 使用者 12-06：比螢光筆重要、可改字色、不做手寫；題目頁詳解區改分頁 [詳解][筆記][留言]；每人 1 MB 配額（D1 上限 4 GB）；做好先 dev mode 測。[規劃](specs/personal-notes-plan.md) | ⭐⭐⭐ |
+| U1 | 個人筆記（題目備註＋筆記合一） | 使用者 12-06：比螢光筆重要、可改字色、不做手寫；題目頁詳解區改分頁 [詳解][筆記][留言]；每人 1 MB 配額（D1 上限 4 GB），**額度不顯示 MB，依本人用量估算「還能存幾則」**（12-08）；做好先 dev mode 測。[規劃](specs/personal-notes-plan.md) | ⭐⭐⭐ |
 | U2 | AI 回答存進筆記（自備 API key） | 學生貼自己的 Google AI Studio 金鑰，瀏覽器直連 Gemini，回答可存進筆記；類似後醫但金鑰不放伺服器。[規劃](specs/personal-notes-plan.md) 第三節 | ⭐⭐ |
 | K3 | 螢光筆 | 有筆記（U1）之後可有可無；存起點文字＋前後文。[規劃](specs/personal-notes-plan.md) 第四節 | ⭐ |
 | U3 | 公開留言 | 之後有意願；**使用者審核後才公開**；按讚、檢舉、每日上限，顯示「同學」不設暱稱；審核量、錯誤醫療資訊、個資等問題見 [規劃](specs/personal-notes-plan.md) 第五節 | ⭐ |
