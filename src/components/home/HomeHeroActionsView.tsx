@@ -29,13 +29,47 @@ interface HomeHeroActionsViewProps {
   answerEntries: CompactAnswerEntry[];
 }
 
+/**
+ * 未登入的兩列按鈕（19a）：
+ * 第一列「開始讀書」＋「使用 Google 登入」並排；第二列「繼續：XXX」單獨一列、寬度等於上一列合計
+ * 電腦版固定 220＋12＋220＝452px；手機上下排、同寬（390 寬並排會太擠）
+ */
+function LoggedOutHeroActions({ winner }: { winner: ContinueCandidate | null }) {
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3 md:w-[452px] md:max-w-none">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <LinkButton
+          href="/subjects"
+          variant={winner ? "gray" : "primary"}
+          size="lg"
+          className="h-12 w-full"
+        >
+          開始讀書
+        </LinkButton>
+        <GoogleLoginButton tone="secondary" fill />
+      </div>
+      {winner && (
+        <LinkButton
+          href={winner.href}
+          variant="primary"
+          size="lg"
+          title={`繼續：${winner.label}`}
+          className="h-12 w-full max-w-full"
+        >
+          <span className="truncate">繼續：{winner.label}</span>
+        </LinkButton>
+      )}
+    </div>
+  );
+}
+
 export function HomeHeroActionsFallback({ isLoggedIn }: { isLoggedIn: boolean }) {
+  if (!isLoggedIn) return <LoggedOutHeroActions winner={null} />;
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-none md:flex-row md:flex-wrap md:justify-center">
       <LinkButton href="/subjects" variant="primary" size="lg" className="h-12 w-full md:w-[220px]">
         開始讀書
       </LinkButton>
-      {!isLoggedIn && <GoogleLoginButton tone="secondary" />}
     </div>
   );
 }
@@ -115,6 +149,8 @@ export function HomeHeroActionsView({
   candidates.sort((a, b) => b.updatedAt - a.updatedAt);
   const winner = candidates[0] ?? null;
 
+  if (!isLoggedIn) return <LoggedOutHeroActions winner={winner} />;
+
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-none md:flex-row md:flex-wrap md:justify-center">
       {winner ? (
@@ -142,7 +178,6 @@ export function HomeHeroActionsView({
           開始讀書
         </LinkButton>
       )}
-      {!isLoggedIn && <GoogleLoginButton tone="secondary" />}
     </div>
   );
 }

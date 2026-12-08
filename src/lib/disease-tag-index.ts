@@ -1,0 +1,30 @@
+// 疾病索引搜尋用的小清單（19c）：public/content-data/disease-tags.json，格式 [[疾病名, 題數], ...]，
+// 由 database/scripts/export_static_content.py 產生。只在使用者第一次點搜尋框時才下載，整個瀏覽階段只抓一次。
+
+export type DiseaseTagRow = readonly [tag: string, questionCount: number];
+
+/** 結果最多先顯示幾筆，超過請使用者輸入更多字 */
+export const DISEASE_SEARCH_LIMIT = 50;
+
+let pending: Promise<DiseaseTagRow[]> | null = null;
+
+export function loadDiseaseTags(): Promise<DiseaseTagRow[]> {
+  pending ??= fetch("/content-data/disease-tags.json")
+    .then((res) => {
+      if (!res.ok) throw new Error(`disease-tags.json ${res.status}`);
+      return res.json() as Promise<DiseaseTagRow[]>;
+    })
+    .catch((err) => {
+      pending = null; // 失敗不要卡住，下次再試
+      throw err;
+    });
+  return pending;
+}
+
+/** 中文包含比對、英文不分大小寫；沿用清單原本的順序（題數多的在前） */
+export function filterDiseaseTags(rows: readonly DiseaseTagRow[], query: string) {
+  const q = query.trim().toLowerCase();
+  if (!q) return { shown: [] as DiseaseTagRow[], more: 0 };
+  const hits = rows.filter(([tag]) => tag.toLowerCase().includes(q));
+  return { shown: hits.slice(0, DISEASE_SEARCH_LIMIT), more: Math.max(0, hits.length - DISEASE_SEARCH_LIMIT) };
+}

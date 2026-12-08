@@ -17,7 +17,7 @@ import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: "統計",
+  title: "做題統計",
   description: "檢視各期間作答題數、正確率趨勢、弱點章節與各科涵蓋率統計",
 };
 
@@ -84,7 +84,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
-        <PageHeader title="統計" className="max-md:sr-only mb-4" />
+        <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
         {states.length === 0 ? (
           <EmptyState
             icon={BarChart3}

@@ -1,10 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { BackButton } from "@/components/shell/TitleBack";
 
 interface ReadingFrameProps {
   sidebar: React.ReactNode;
   children: React.ReactNode;
+  /** 內容不包白色面板（疾病頁：題目卡直接放在背景上） */
+  bare?: boolean;
 }
 
 /**
@@ -14,7 +17,7 @@ interface ReadingFrameProps {
  * /chapters/<id>/quiz，而測驗頁是全版的單欄介面，不要側邊欄、也不要外框的
  * 內距(它自己的 <main> 已經有了)。layout 讀不到 pathname，所以判斷放這裡。
  */
-export function ReadingFrame({ sidebar, children }: ReadingFrameProps) {
+export function ReadingFrame({ sidebar, children, bare = false }: ReadingFrameProps) {
   const pathname = usePathname();
   if (pathname.endsWith("/quiz")) return <>{children}</>;
 
@@ -26,11 +29,20 @@ export function ReadingFrame({ sidebar, children }: ReadingFrameProps) {
   return (
     <div className="@container flex w-full flex-1 flex-col">
       <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-4 px-4 py-4 md:gap-6 md:py-8 @3xl:grid-cols-[240px_minmax(0,1fr)] @6xl:max-w-none @6xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
+        {/* 目錄欄放不下、改成抽屜時：返回鍵放在內容外面的左上角（目錄欄出現時它在目錄上方，見各 Sidebar）；
+            手機（md 以下）用頂部列的返回鍵 */}
+        <BackButton show="hidden md:block @3xl:hidden" className="-mb-2" />
         {sidebar}
         {/* 內容固定放第二欄：就算目錄沒畫出來也不會掉進窄的第一欄
             md 以上是白色面板；手機上不包面板，省下兩層內距讓題目與選項有足夠寬度
             (iOS 的內容就是直接貼著 16px 頁邊) */}
-        <main className="md-on-white min-w-0 @3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6">
+        <main
+          className={
+            bare
+              ? "min-w-0 @3xl:col-start-2"
+              : "md-on-white min-w-0 @3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6"
+          }
+        >
           {children}
         </main>
       </div>

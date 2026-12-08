@@ -52,7 +52,7 @@ export default async function MePage() {
       rows: [
         { href: "/plan", label: "考試目標", icon: Target, tint: "bg-blue-deep" },
         { href: "/favorites", label: "收藏本", icon: Star, tint: "bg-favorite" },
-        { href: "/stats", label: "統計", icon: BarChart3, tint: "bg-blue-accent" },
+        { href: "/stats", label: "做題統計", icon: BarChart3, tint: "bg-blue-accent" },
         { href: "/mistakes", label: "錯題管理", icon: AlertCircle, tint: "bg-incorrect" },
       ],
     },
@@ -107,10 +107,10 @@ export default async function MePage() {
       )}
 
       <section className="mb-6">
-        <ListCard label="設定">
+        <ListCard label="更多＆設定">
           <ListRow
             href="/settings"
-            title="設定"
+            title="更多＆設定"
             meta="外觀、題目範圍與閱讀"
             leading={
               <span className="flex size-7 shrink-0 items-center justify-center rounded-btn bg-blue-deep text-on-deep">

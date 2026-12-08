@@ -75,8 +75,8 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/plan", label: "考試目標", icon: Target },
       { href: "/favorites", label: "收藏本", icon: Star },
-      { href: "/stats", label: "統計", icon: BarChart3 },
-      { href: "/settings", label: "設定", icon: Settings },
+      { href: "/stats", label: "做題統計", icon: BarChart3 },
+      { href: "/settings", label: "更多＆設定", icon: Settings },
     ],
   },
 ];

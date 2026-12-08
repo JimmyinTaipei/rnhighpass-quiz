@@ -11,6 +11,7 @@ import { writePosition } from "@/lib/reading-position";
 import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
+import { BackButton } from "@/components/shell/TitleBack";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 
 interface ReadingSidebarProps {
@@ -107,12 +108,13 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   return (
     <div data-group={subjectGroup(subject)} className="contents">
       <aside className="hidden @3xl:block @6xl:w-[240px] @6xl:justify-self-end">
-        <nav
-          aria-label="章節目錄"
-          className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pb-10 pr-1"
-        >
-          {body}
-        </nav>
+        {/* 返回鍵在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵不會捲走 */}
+        <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
+          <BackButton show="block" className="mb-2" />
+          <nav aria-label="章節目錄" className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">
+            {body}
+          </nav>
+        </div>
       </aside>
 
       <TocDrawer open={drawer} onOpen={() => setDrawer(true)} onClose={() => setDrawer(false)} hideAt="container" title="章節目錄">

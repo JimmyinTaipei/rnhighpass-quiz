@@ -772,6 +772,13 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
         },
     )
 
+    # 5b. disease-tags.json：疾病索引側欄的搜尋用（19c）。[[疾病名, 題數], ...]，題數多的在前、同題數依名稱，
+    # 題數口徑同 by_tag 的長度（和側欄原本的「N 題」一致）。瀏覽器只下載這個小檔，不碰 380 KB 的 tags.json
+    emit(
+        "disease-tags.json",
+        sorted(([tag, len(qids)] for tag, qids in dz_by_tag.items()), key=lambda r: (-r[1], r[0])),
+    )
+
     # 6. version.json（若各檔雜湊與總計都沒變，沿用原 exported_at 以維持 D7 逐位元穩定）
     counts = {
         "subjects": len(subjects),

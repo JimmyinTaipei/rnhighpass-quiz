@@ -31,6 +31,8 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
           <Link
             href={parent.href}
             onClick={goBack}
+            aria-label="回到上一頁"
+            title="回到上一頁"
             className="flex min-w-0 items-center rounded-btn py-1.5 pr-2 text-blue-deep active:opacity-60"
           >
             <ChevronLeft size={26} strokeWidth={2.2} className="shrink-0" />

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TitleBack } from "@/components/shell/TitleBack";
 import { notFound } from "next/navigation";
 import { Library, Stethoscope } from "lucide-react";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
@@ -86,7 +85,6 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   return (
     <div className="min-w-0">
       <div className="mb-4 flex items-start gap-2">
-        <TitleBack className="mt-1" />
         <div className="min-w-0 flex-1">
           <h1 className="flex items-center gap-2 text-hero font-bold text-subj-deep">
             <Stethoscope className="text-subj-accent" />

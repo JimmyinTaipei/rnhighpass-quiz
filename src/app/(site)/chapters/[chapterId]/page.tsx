@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TitleBack } from "@/components/shell/TitleBack";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { ChapterMap } from "@/components/reading/ChapterMap";
@@ -158,9 +157,8 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         to={sittingFilter.to}
       >
         {/* 測驗在標題同一行右側(2026-12-04：刷題、測驗一律在右上角) */}
-        {/* 2026-12-05：返回改成標題左邊的 ←（後醫樣式），路徑列改成標題下一行的科目名 */}
+        {/* 返回鍵在左欄目錄上方（19b），路徑列是標題下一行的科目名 */}
         <div className="mb-4 flex items-start gap-2">
-          <TitleBack className="mt-1" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
               <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">

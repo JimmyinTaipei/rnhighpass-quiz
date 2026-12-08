@@ -111,7 +111,7 @@ export default async function DevStatsPreviewPage() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
-        <PageHeader title="統計" className="max-md:sr-only mb-4" />
+        <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
         <Dashboard data={dashboard} rangeHref={() => "/dev/stats"} subjectId={subjectId} />
       </Card>
 
