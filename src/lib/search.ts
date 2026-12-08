@@ -26,6 +26,23 @@ export type QuestionFieldKey = typeof QUESTION_SEARCH_FIELDS[number];
 export const KNOWLEDGE_SEARCH_FIELDS = ["title", "alias", "body"] as const;
 export type KnowledgeFieldKey = typeof KNOWLEDGE_SEARCH_FIELDS[number];
 
+export const TABLE_SEARCH_FIELDS = ["title", "content"] as const;
+export type TableFieldKey = typeof TABLE_SEARCH_FIELDS[number];
+
+export function parseTableFields(raw: string | null | undefined): TableFieldKey[] {
+  if (!raw) return [...TABLE_SEARCH_FIELDS];
+  const valid = raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is TableFieldKey => (TABLE_SEARCH_FIELDS as readonly string[]).includes(s));
+  const unique = TABLE_SEARCH_FIELDS.filter((k) => valid.includes(k));
+  return unique.length > 0 ? unique : [...TABLE_SEARCH_FIELDS];
+}
+
+export function isAllTableFields(fields?: readonly TableFieldKey[]): boolean {
+  return !fields || TABLE_SEARCH_FIELDS.every((k) => fields.includes(k));
+}
+
 export function parseQuestionFields(raw: string | null | undefined): QuestionFieldKey[] {
   if (!raw) return [...QUESTION_SEARCH_FIELDS];
   const valid = raw
@@ -67,6 +84,8 @@ export interface SearchState {
   qf?: QuestionFieldKey[];
   /** 知識庫搜尋欄位（省略或全選時不寫進網址；選了科目時不寫進網址） */
   kf?: KnowledgeFieldKey[];
+  /** 表格搜尋欄位（省略或全選時不寫進網址） */
+  tf?: TableFieldKey[];
 }
 
 export function searchParameters(state: SearchState): URLSearchParams {
@@ -84,6 +103,9 @@ export function searchParameters(state: SearchState): URLSearchParams {
   }
   if (!state.subject && state.kf && state.kf.length > 0 && !isAllKnowledgeFields(state.kf)) {
     params.set("kf", KNOWLEDGE_SEARCH_FIELDS.filter((k) => state.kf!.includes(k)).join(","));
+  }
+  if (state.tf && state.tf.length > 0 && !isAllTableFields(state.tf)) {
+    params.set("tf", TABLE_SEARCH_FIELDS.filter((k) => state.tf!.includes(k)).join(","));
   }
   return params;
 }

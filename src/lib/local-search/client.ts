@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { searchMeta } from "./meta";
 import { SEARCH_INDEX_VERSIONS } from "@/data/search-index-version";
-import type { KnowledgeSearchField, QuestionRow, QuestionSearchField } from "./match";
+import type { KnowledgeSearchField, QuestionRow, QuestionSearchField, TableSearchField } from "./match";
 import type { PackRef, SearchQuery, SearchResponse, SearchResults } from "./protocol";
 
 
@@ -45,6 +45,7 @@ export interface SearchParamsInput {
   knowledgeType: string | null;
   questionFields: QuestionSearchField[];
   knowledgeFields: KnowledgeSearchField[];
+  tableFields: TableSearchField[];
   limits: SearchQuery["limits"];
 }
 

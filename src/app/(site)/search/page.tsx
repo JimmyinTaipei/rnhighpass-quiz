@@ -7,6 +7,7 @@ import {
   clampSearchQuery,
   parseKnowledgeFields,
   parseQuestionFields,
+  parseTableFields,
   SEARCH_SCOPES,
   type SearchState,
 } from "@/lib/search";
@@ -37,6 +38,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
     to: sitting.to ?? "",
     qf: parseQuestionFields(value("qf")),
     kf: parseKnowledgeFields(value("kf")),
+    tf: parseTableFields(value("tf")),
   };
   const domains = Object.fromEntries(taxonomy.domains.map((d) => [d.id, d.name]));
   return (

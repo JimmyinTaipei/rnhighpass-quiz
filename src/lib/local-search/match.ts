@@ -281,9 +281,25 @@ export function matchKnowledge(
 
 export type TableRow = [id: string, title: string, subjectId: string, chapterIds: number[], reason: string, headers: string, cells: string];
 
-/** 標題含所有關鍵字排前面，其次是內容 */
-export function matchTitled(title: string, body: string, rawBody: string, terms: string[]): { rank: number; where: "標題" | "內容"; snippet: string | null } | null {
-  if (containsAll(title, terms)) return { rank: 0, where: "標題", snippet: body && terms.some((t) => body.includes(t)) ? snippetAround(rawBody, terms) : null };
-  if (containsAll(`${title}\n${body}`, terms)) return { rank: 1, where: "內容", snippet: snippetAround(rawBody, terms.filter((t) => body.includes(t))) };
+/** 表格可細選的搜尋欄位（標題、內容） */
+export type TableSearchField = "title" | "content";
+export const ALL_TABLE_FIELDS: readonly TableSearchField[] = ["title", "content"];
+
+/** 表格欄位 → 知識庫表格（k 帶 # 的段落型文件）用的知識庫欄位；兩項都勾＝不限制 */
+export function knowledgeFieldsForTable(fields?: readonly TableSearchField[]): KnowledgeSearchField[] | undefined {
+  if (!fields || ALL_TABLE_FIELDS.every((f) => fields.includes(f))) return undefined;
+  return fields.map((f) => (f === "title" ? "title" : "body"));
+}
+
+/**
+ * 標題含所有關鍵字排前面，其次是內容。
+ * fields 省略＝標題＋內容；只勾標題＝只比對標題；只勾內容＝只比對內容（標題不算）
+ */
+export function matchTitled(title: string, body: string, rawBody: string, terms: string[], fields?: readonly TableSearchField[]): { rank: number; where: "標題" | "內容"; snippet: string | null } | null {
+  const active = fields ?? ALL_TABLE_FIELDS;
+  const useTitle = active.includes("title");
+  const useContent = active.includes("content");
+  if (useTitle && containsAll(title, terms)) return { rank: 0, where: "標題", snippet: useContent && body && terms.some((t) => body.includes(t)) ? snippetAround(rawBody, terms) : null };
+  if (useContent && containsAll(useTitle ? `${title}\n${body}` : body, terms)) return { rank: 1, where: "內容", snippet: snippetAround(rawBody, terms.filter((t) => body.includes(t))) };
   return null;
 }
