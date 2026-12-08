@@ -46,7 +46,7 @@ export function ViewControls({
   return (
     <div className="flex flex-wrap items-center gap-3">
       {modes.length > 1 && (
-        <div className="segmented">
+        <div className="segmented" data-tone="subject">
           {modes.map((mode) => {
             const { label, Icon } = VIEW_LABELS[mode];
             const active = view === mode;

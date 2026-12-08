@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
+import { Button } from "@/components/ui/primitives";
 
 /**
  * 閱讀頁的展開／收合。
  *
  * 內容區的每個主題都是原生 <details data-topic>(server component 渲染)，
  * 這裡只負責批次切換 open，所以整棵樹不需要變成 client component。
- * 2026-12-04：「全部展開／全部收合」從內容上方的兩顆鈕搬到左側目錄標題的 ⌃⌄(同知識頁)。
+ * 21b #9：「全部展開／全部收合」兩顆鈕移回內容區，放在「考點總覽／題目瀏覽」右邊、「匯出本章 PDF」左邊。
  */
 export function setAllTopics(open: boolean) {
   document.querySelectorAll<HTMLDetailsElement>("details[data-topic]").forEach((el) => {
@@ -27,7 +29,7 @@ export function openTopic(id: string, smooth = false) {
   target.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
 }
 
-/** 從目錄或別頁帶 #topic-… 過來時，目標預設是收合的，要順手打開。不畫任何東西 */
+/** 處理 #topic-… 錨點展開，並渲染章節工具列的「全部展開／全部收合」兩顆鈕（21b #9） */
 export function TopicHashOpener() {
   useEffect(() => {
     const openTarget = () => {
@@ -38,5 +40,15 @@ export function TopicHashOpener() {
     window.addEventListener("hashchange", openTarget);
     return () => window.removeEventListener("hashchange", openTarget);
   }, []);
-  return null;
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button variant="gray" icon={ChevronsUpDown} onClick={() => setAllTopics(true)}>
+        全部展開
+      </Button>
+      <Button variant="gray" icon={ChevronsDownUp} onClick={() => setAllTopics(false)}>
+        全部收合
+      </Button>
+    </div>
+  );
 }

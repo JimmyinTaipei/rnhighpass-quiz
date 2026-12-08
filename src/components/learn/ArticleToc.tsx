@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
+import Link from "next/link";
+import { ChevronsDownUp, ChevronsUpDown, Search } from "lucide-react";
 import { useArticle } from "./ArticleShell";
 import type { TocNode } from "./toc";
 
@@ -51,8 +52,16 @@ export function ArticleToc({ toc, title }: { toc: TocNode[]; title: string }) {
   const ctx = useArticle();
   return (
     <nav aria-label="目錄">
-      <div className="mb-2 flex items-center justify-between gap-2 px-2">
-        <p className="min-w-0 truncate text-ui font-semibold text-deep">{title}</p>
+      <div className="mb-2 flex items-center justify-between gap-1.5 px-2">
+        <Link
+          href="/search?scope=knowledge"
+          title="搜尋知識庫"
+          aria-label="搜尋知識庫"
+          className="shrink-0 rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-deep"
+        >
+          <Search size={16} />
+        </Link>
+        <p className="min-w-0 flex-1 truncate text-ui font-semibold text-deep">{title}</p>
         {ctx && (
           <div className="flex shrink-0 gap-1">
             <button

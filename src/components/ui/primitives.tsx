@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronRight, Info, Search, X, type LucideIcon } from "lucide-react";
+import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronRight, Filter, Info, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** 鍵盤焦點：所有可點元件共用 */
@@ -455,10 +455,11 @@ interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   hint?: ReactNode;
   error?: string;
   leading?: ReactNode;
+  trailing?: ReactNode;
   ref?: Ref<HTMLInputElement>;
 }
 
-export function TextField({ label, hideLabel, hint, error, leading, className, id: givenId, ...rest }: TextFieldProps) {
+export function TextField({ label, hideLabel, hint, error, leading, trailing, className, id: givenId, ...rest }: TextFieldProps) {
   const auto = useId();
   const id = givenId ?? auto;
   return (
@@ -469,9 +470,10 @@ export function TextField({ label, hideLabel, hint, error, leading, className, i
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error || hint ? `${id}-msg` : undefined}
-          className={cn(FIELD, !!leading && "pl-10", error && "border-incorrect")}
+          className={cn(FIELD, !!leading && "pl-10", !!trailing && "pr-10 [&::-webkit-search-cancel-button]:hidden", error && "border-incorrect")}
           {...rest}
         />
+        {trailing && <span className="absolute inset-y-0 right-1.5 flex items-center">{trailing}</span>}
       </div>
     </FieldFrame>
   );
@@ -503,9 +505,54 @@ export function Textarea({ label, hideLabel, hint, error, rows = 4, className, i
   );
 }
 
-/** 搜尋框：放大鏡＋type="search"。送出由外層 form 處理 */
-export function SearchField({ label = "搜尋", ...rest }: Omit<TextFieldProps, "label" | "leading" | "type"> & { label?: string }) {
-  return <TextField type="search" label={label} hideLabel leading={<Search size={18} aria-hidden />} enterKeyHint="search" {...rest} />;
+/** 篩選型搜尋框（21b）：漏斗圖示＋沒有送出鈕＋placeholder「篩選…」＋有字顯示 ×＋框下可顯示筆數 */
+export function SearchField({
+  label = "篩選",
+  placeholder = "篩選…",
+  onClear,
+  countText,
+  value,
+  className,
+  ...rest
+}: Omit<TextFieldProps, "label" | "leading" | "trailing" | "type"> & {
+  label?: string;
+  /** 傳入時且有文字會在右側顯示 × 清除鈕 */
+  onClear?: () => void;
+  /** 顯示在框下方的即時筆數（例：「共 12 筆」） */
+  countText?: ReactNode;
+}) {
+  const hasValue = typeof value === "string" && value.length > 0;
+  return (
+    <div className={className}>
+      <TextField
+        type="search"
+        label={label}
+        hideLabel
+        placeholder={placeholder}
+        leading={<Filter size={18} aria-hidden />}
+        trailing={
+          onClear && hasValue ? (
+            <button
+              type="button"
+              aria-label="清除篩選"
+              onClick={onClear}
+              className={cn("flex size-9 items-center justify-center rounded-full text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong", FOCUS)}
+            >
+              <X size={16} aria-hidden />
+            </button>
+          ) : undefined
+        }
+        value={value}
+        enterKeyHint="search"
+        {...rest}
+      />
+      {countText && (
+        <p role="status" className="mt-1.5 text-meta text-ink-muted tabular-nums">
+          {countText}
+        </p>
+      )}
+    </div>
+  );
 }
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {

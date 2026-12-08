@@ -2,13 +2,31 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, LayoutGrid } from "lucide-react";
+import { Check, ChevronDown, LayoutGrid, X } from "lucide-react";
 import type { SidebarChapter } from "@/lib/reading-nav";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 
+const PICKER_HINT_KEY = "hint:chapter-picker:v1";
+
+function readHintDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(PICKER_HINT_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+
+function writeHintDismissed(): void {
+  try {
+    window.localStorage.setItem(PICKER_HINT_KEY, "1");
+  } catch {
+    // 無痕或容量不足時略過
+  }
+}
+
 /**
  * 章節頁目錄標題：目前的章名＋下拉選單(本科所有章，每章附主章題數)，選了就換章。
- * 2026-12-04 取代原本的科目切換器與 Ch 列表；換科走「返回」或麵包屑，最上面一列到科目總覽。
+ * 21b #9：改有邊框下拉鈕樣式、首次進入顯示一次小提示「點章名可以切換章節」（localStorage 記住關閉）。
  */
 export function ChapterPicker({
   subjectId,
@@ -22,10 +40,23 @@ export function ChapterPicker({
   currentId: number;
 }) {
   const [open, setOpen] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   // 寬螢幕側邊欄與窄螢幕抽屜會同時掛載兩份，id 必須各自唯一
   const menuId = useId();
   const current = chapters.find((c) => c.id === currentId);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!readHintDismissed()) setShowHint(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const dismissHint = () => {
+    setShowHint(false);
+    writeHintDismissed();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +85,7 @@ export function ChapterPicker({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`換章節，目前是 ${current?.chapterNo ?? ""} ${current?.title ?? ""}`}
-        className="flex w-full items-start gap-1 rounded-chip px-2 py-1 text-left text-ui font-semibold text-subj-deep transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
+        className="flex min-h-9 w-full items-start gap-1.5 rounded-btn border border-line-strong bg-card px-2.5 py-1.5 text-left text-ui font-semibold text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
@@ -66,14 +97,32 @@ export function ChapterPicker({
         </span>
         <ChevronDown
           size={16}
-          className={`mt-0.5 shrink-0 text-muted transition-transform duration-150 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          aria-hidden
+          className={`mt-0.5 shrink-0 text-ink-muted transition-transform duration-(--dur-fast) motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
         />
       </button>
+
+      {showHint && !open && (
+        <div
+          role="status"
+          className="mt-1.5 flex items-center justify-between gap-1.5 rounded-btn border border-subj-accent/40 bg-subj-light px-2.5 py-1 text-meta text-subj-ink"
+        >
+          <span>點章名可以切換章節</span>
+          <button
+            type="button"
+            aria-label="關閉提示"
+            onClick={dismissHint}
+            className="flex size-6 shrink-0 items-center justify-center rounded-full text-subj-ink/80 hover:bg-subj-mid hover:text-subj-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-subj-accent"
+          >
+            <X size={13} aria-hidden />
+          </button>
+        </div>
+      )}
 
       {open && (
         <div
           id={menuId}
-          className="ui-pop absolute left-0 z-20 mt-1 max-h-[60vh] w-[calc(100%+5.25rem)] origin-top overflow-y-auto rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
+          className="ui-pop absolute right-0 z-20 mt-1 max-h-[60vh] w-[calc(100%+2.625rem)] origin-top overflow-y-auto rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
         >
           <Link href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
             <LayoutGrid size={14} className="shrink-0 self-center text-muted" />

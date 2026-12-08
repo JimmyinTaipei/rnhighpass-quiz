@@ -8,7 +8,7 @@ import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card } from "@/components/ui/primitives";
 import { getAllChapters, getAllTables, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
-import { hrefFor, knowledgeIndex, previewFor } from "@/lib/knowledge";
+import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { pairForKb, resolveTableFavorite } from "@/lib/table-pairs";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -63,11 +63,14 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
     subjects.map((s, i) => [s.id, s.id === subject.id ? 6 : Math.max(0, 4 - i)]),
   );
 
-  // 範例收藏知識頁（從靜態索引挑選 2 篇與前 2 個段落）
+  // 範例收藏知識頁（跨系統挑選 3 篇與段落，展示主分類分組與系統下拉）
+  const systemOrder = taxonomy.domains.map((d) => d.id);
   const demoSlugs = ["heart-failure", "arrhythmias", "diabetes"].filter((s) => knowledgeIndex.articles[s]);
   const allSectionKeys = Object.keys(knowledgeIndex.sections);
-  const knowledgeGroups: KnowledgeFavoriteGroup[] = demoSlugs.slice(0, 2).map((slug, idx) => {
+  const knowledgeGroups: KnowledgeFavoriteGroup[] = demoSlugs.map((slug, idx) => {
     const article = knowledgeIndex.articles[slug];
+    const sysId = article.system || undefined;
+    const sysName = sysId ? getDomain(sysId)?.name : undefined;
     const sections = allSectionKeys
       .filter((k) => k.startsWith(`${slug}#`))
       .slice(0, idx === 0 ? 2 : 1)
@@ -79,20 +82,28 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
       slug,
       title: article.title,
       href: hrefFor(slug),
+      systemId: sysName ? sysId : undefined,
+      systemName: sysName,
       pageSaved: true,
       sections,
     };
   });
 
-  // 範例收藏表格（混放 2 張已合併比較表與 2 張僅知識頁表格，驗證正式頁標題與連結）
+  // 範例收藏表格（混放 2 張已合併比較表與 2 張僅知識頁表格，依所屬知識頁主分類分組）
   const pdfTitleById = new Map(allTables.map((t) => [t.id, t.title]));
   const allKbEntries = Object.entries(tableIndex ?? {});
   const mergedSample = allKbEntries.filter(([id]) => Boolean(pairForKb(id))).slice(0, 2);
   const kbOnlySample = allKbEntries.filter(([id]) => !pairForKb(id)).slice(0, 2);
-  const demoTables = [...mergedSample, ...kbOnlySample].map(([id, table]) => ({
-    id,
-    table: resolveTableFavorite(id, table, pdfTitleById),
-  }));
+  const demoTables = [...mergedSample, ...kbOnlySample].map(([id, table]) => {
+    const sysId = table?.articleSlug ? knowledgeIndex.articles[table.articleSlug]?.system : undefined;
+    const sysName = sysId ? getDomain(sysId)?.name : undefined;
+    return {
+      id,
+      table: resolveTableFavorite(id, table, pdfTitleById),
+      systemId: sysName ? sysId : undefined,
+      systemName: sysName,
+    };
+  });
 
   const tabHref = (tab: DevFavoriteTab) => `/dev/favorites?tab=${tab}`;
 
@@ -143,10 +154,10 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
               <p className="mb-4 text-meta text-ink-muted">
                 收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
               </p>
-              <TableFavoriteList items={demoTables} syncWithFavorites={false} />
+              <TableFavoriteList items={demoTables} systemOrder={systemOrder} syncWithFavorites={false} />
             </>
           ) : activeTab === "knowledge" ? (
-            <KnowledgeFavoriteList groups={knowledgeGroups} syncWithFavorites={false} />
+            <KnowledgeFavoriteList groups={knowledgeGroups} systemOrder={systemOrder} syncWithFavorites={false} />
           ) : (
             <>
               <div className="mb-6">

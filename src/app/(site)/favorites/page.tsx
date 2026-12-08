@@ -5,7 +5,7 @@ import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { resolveTableFavorite } from "@/lib/table-pairs";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
 import { FavoriteCount } from "@/components/favorites/FavoriteCount";
-import { hrefFor, knowledgeIndex, previewFor } from "@/lib/knowledge";
+import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
 import { groupKnowledgeFavoritesWithLookup } from "@/lib/knowledge-favorites";
 import { requireUser } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
@@ -25,7 +25,16 @@ function groupKnowledgeFavorites(rows: { target: string }[]) {
     sectionOrder: Object.keys(knowledgeIndex.sections),
     hrefFor,
     previewFor,
+    domainName: (id) => getDomain(id)?.name,
   });
+}
+
+const SYSTEM_ORDER = taxonomy.domains.map((d) => d.id);
+
+function systemForArticleSlug(slug: string | undefined) {
+  const sysId = slug ? knowledgeIndex.articles[slug]?.system : undefined;
+  const sysName = sysId ? getDomain(sysId)?.name : undefined;
+  return sysId && sysName ? { systemId: sysId, systemName: sysName } : {};
 }
 
 type FavoriteTab = "questions" | "knowledge" | "tables";
@@ -143,16 +152,22 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
                 收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
               </p>
               <TableFavoriteList
-                items={tableRows.map(({ table_id }) => ({
-                  id: table_id,
-                  table: resolveTableFavorite(table_id, tableIndex?.[table_id] ?? null, pdfTitleById),
-                }))}
+                systemOrder={SYSTEM_ORDER}
+                items={tableRows.map(({ table_id }) => {
+                  const kbTable = tableIndex?.[table_id] ?? null;
+                  return {
+                    id: table_id,
+                    table: resolveTableFavorite(table_id, kbTable, pdfTitleById),
+                    ...systemForArticleSlug(kbTable?.articleSlug),
+                  };
+                })}
               />
             </>
           ) : activeTab === "knowledge" ? (
             <KnowledgeFavoriteList
               groups={groupedKnowledge.groups}
               missing={groupedKnowledge.missing}
+              systemOrder={SYSTEM_ORDER}
             />
           ) : !subjectId ? (
             <EmptyState

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
+import { markSearchDirectEntry } from "@/lib/nav-history";
 import { NAV_SECTIONS, sectionOf } from "@/lib/nav-items";
 
 /**
@@ -26,6 +27,9 @@ export function MobileTabBar() {
             <Link
               key={s.key}
               href={s.href}
+              onClick={() => {
+                if (s.href === "/search") markSearchDirectEntry();
+              }}
               aria-current={active ? "page" : undefined}
               className={`flex flex-1 flex-col items-center justify-center gap-0.5 active:opacity-60 ${
                 active ? "text-blue-deep" : "text-ink-muted"

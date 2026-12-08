@@ -9,6 +9,10 @@ export interface KnowledgeFavoriteGroup {
   slug: string;
   title: string;
   href: string;
+  /** 主分類系統代號（沒有時歸「其他」，21b #10） */
+  systemId?: string;
+  /** 主分類系統名稱（沒有時歸「其他」，21b #10） */
+  systemName?: string;
   /** 整頁有沒有收藏(沒有時只是段落的分組標題) */
   pageSaved: boolean;
   sections: KnowledgePreview[];
@@ -27,10 +31,11 @@ export interface GroupedKnowledgeFavorites {
 }
 
 export interface KnowledgeFavoriteLookup {
-  articles: Record<string, { title: string } | undefined>;
+  articles: Record<string, { title: string; system?: string } | undefined>;
   sectionOrder: readonly string[];
   hrefFor: (target: string) => string;
   previewFor: (target: string) => KnowledgePreview | null;
+  domainName?: (systemId: string) => string | undefined;
 }
 
 /**
@@ -61,10 +66,14 @@ export function groupKnowledgeFavoritesWithLookup(
       continue;
     }
 
+    const systemId = article.system || undefined;
+    const systemName = systemId ? lookup.domainName?.(systemId) : undefined;
     const g = groups.get(slug) ?? {
       slug,
       title: article.title,
       href: lookup.hrefFor(slug),
+      systemId: systemName ? systemId : undefined,
+      systemName,
       pageSaved: false,
       sections: [],
       missingSections: [],

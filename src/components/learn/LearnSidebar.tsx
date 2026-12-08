@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Library } from "lucide-react";
 import { SoonBadge } from "@/components/learn/SoonBadge";
+import { BackButton } from "@/components/shell/TitleBack";
 import { FOCUS } from "@/components/ui/primitives";
 import type { LearnNavGroup } from "@/lib/knowledge/nav";
 import { cn } from "@/lib/utils";
@@ -90,10 +91,13 @@ export function LearnSidebar({ groups }: { groups: LearnNavGroup[] }) {
       </details>
 
       <aside className="hidden lg:block xl:col-start-1 xl:w-[240px] xl:justify-self-end">
-        <nav aria-label="知識庫分類" className="sticky top-[calc(var(--desk-bar)+1rem)] max-h-[calc(100dvh-2rem-var(--desk-bar))] overflow-y-auto pb-10 pr-1">
-          {header}
-          {list}
-        </nav>
+        <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
+          <BackButton show="block" className="mb-2" />
+          <nav aria-label="知識庫分類" className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">
+            {header}
+            {list}
+          </nav>
+        </div>
       </aside>
     </>
   );

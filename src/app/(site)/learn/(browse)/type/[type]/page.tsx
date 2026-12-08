@@ -4,6 +4,8 @@ import { isAdmin } from "@/lib/auth";
 import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { SearchBox } from "@/components/search/SearchBox";
+import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
 import { Chip, SectionTitle } from "@/components/ui/primitives";
 import { articlesOfType, byExamCount, getDomain } from "@/lib/knowledge";
@@ -100,11 +102,14 @@ export default async function LearnTypePage(props: PageProps<"/learn/type/[type]
 
   return (
     <div>
+      <BackButton show="hidden md:block lg:hidden" className="mb-2" />
       <PageHeader
+        hideBack
         subtitle="知識庫・速查"
         title={t.label}
         meta={articles.length > 0 ? `${articles.length} 篇` : undefined}
       />
+      <SearchBox scope="knowledge" className="mb-5 w-full" />
 
       {articles.length === 0 ? (
         <ComingSoon description={t.description} />
