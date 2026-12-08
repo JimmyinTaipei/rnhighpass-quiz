@@ -78,6 +78,7 @@ export function applyQuestionEdit(question: Question, edit: PendingContentEdit):
     ...patch,
     edited_fields: [...new Set([...prevEdited, ...applied])],
     edited_at: edit.createdAt,
+    preview_edit: true,
   };
 }
 
@@ -112,7 +113,7 @@ export function applyMockQuestionEdit(
       changed = true;
     }
   }
-  return changed ? { ...question, ...patch } : question;
+  return changed ? { ...question, ...patch, preview_edit: true } : question;
 }
 
 /** 將未套用的 content_edits 欄位疊加到靜態 ComparisonTable（不變動原物件） */

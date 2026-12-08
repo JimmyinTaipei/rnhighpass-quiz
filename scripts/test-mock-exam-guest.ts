@@ -43,6 +43,12 @@ interface ModuleWithRegisterHooks {
 
 (module as unknown as ModuleWithRegisterHooks).registerHooks({
   resolve(specifier, context, nextResolve) {
+    if (specifier === "next/headers") {
+      return {
+        url: "data:text/javascript,export async function cookies() { return { getAll: () => [], set: () => {} }; }",
+        shortCircuit: true,
+      };
+    }
     if (specifier.startsWith("@/")) {
       const resolved = tryResolveTs(path.join(ROOT, "src", specifier.slice(2)));
       if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true };
@@ -137,6 +143,7 @@ async function main() {
     ADOPT_INTENT_STORAGE_KEY,
     GUEST_ADOPT_MAX_AGE_MS,
     GUEST_STORAGE_SCOPE,
+    canPersistSessionStorage,
     clearAdoptIntent,
     clearMatchingGuestSession,
     clearUserMockExamStorage,
@@ -644,6 +651,83 @@ async function main() {
     // 其他人的訪客考卷完整不動
     assert.deepEqual(loadSession("115-3", "FA", faQuestions, GUEST_STORAGE_SCOPE, store), otherUserGuestFa);
     assert.deepEqual(loadSession("115-3", "MS", msQuestions, GUEST_STORAGE_SCOPE, store), otherGuestMs);
+  });
+
+  console.log("\n=== 4. 18b：模擬考存檔回傳成敗（#9） ===");
+
+  await test("saveSession 與 canPersistSessionStorage 正確回傳 true／false（無 storage 或拋錯時不吞掉）", () => {
+    const okStore = createMemoryStorage();
+    const s = makeSession(bmQuestions, { finishedAt: null });
+    assert.equal(canPersistSessionStorage(okStore), true);
+    assert.equal(saveSession("115-3", "BM", s, "user-a", okStore), true);
+
+    assert.equal(canPersistSessionStorage(null), false);
+    assert.equal(saveSession("115-3", "BM", s, "user-a", null), false);
+
+    const throwingStore = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+      removeItem: () => {},
+    };
+    assert.equal(canPersistSessionStorage(throwingStore), false);
+    assert.equal(saveSession("115-3", "BM", s, "user-a", throwingStore), false);
+  });
+
+  console.log("\n=== 5. 18b：管理者待發布修訂預覽標記（#10） ===");
+
+  await test("applyMockQuestionEdit 與 applyQuestionEdit 套用修訂時標記 preview_edit=true，未變更時不標記", async () => {
+    const { applyMockQuestionEdit, applyQuestionEdit } = await import(
+      "../src/lib/content/content-edits"
+    );
+    const editedMock = applyMockQuestionEdit(bmQuestions[0], {
+      fields: { answer: "B" },
+      createdAt: "2026-12-08T00:00:00Z",
+    });
+    assert.equal(editedMock.answer, "B");
+    assert.equal(editedMock.preview_edit, true);
+
+    const untouchedMock = applyMockQuestionEdit(bmQuestions[0], {
+      fields: { key_point: "只在詳解才有的欄位" },
+      createdAt: "2026-12-08T00:00:00Z",
+    });
+    assert.equal(untouchedMock.preview_edit, undefined);
+
+    const baseQ = {
+      id: "115-3_BM_001",
+      exam_sitting: "115-3",
+      is_makeup: false,
+      exam_group_id: "BM",
+      question_no: 1,
+      ref: "115-3_BM_001",
+      stem: "原題幹",
+      option_a: "A",
+      option_b: "B",
+      option_c: "C",
+      option_d: "D",
+      answer: "A",
+      explanation_text: "",
+      key_point: null,
+      correct_reason: null,
+      wrong_options_reason: null,
+      extra_notes: null,
+      topic_id: null,
+      primary_chapter_id: null,
+      source_text: "115-3 基醫 #1",
+    };
+    const editedQ = applyQuestionEdit(baseQ, {
+      fields: { answer: "C" },
+      createdAt: "2026-12-08T00:00:00Z",
+    });
+    assert.equal(editedQ.answer, "C");
+    assert.equal(editedQ.preview_edit, true);
+
+    const untouchedQ = applyQuestionEdit(baseQ, {
+      fields: { unknown_field: "x" },
+      createdAt: "2026-12-08T00:00:00Z",
+    });
+    assert.equal(untouchedQ.preview_edit, undefined);
   });
 
   console.log(`\n全部通過：${passed} 項測試`);

@@ -4,7 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { BookmarkCheck, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
-import { ANSWER_SAVE_STATUS_COPY, type AnswerSaveStatus } from "@/lib/answer-outbox";
+import {
+  ANSWER_SAVE_STATUS_COPY,
+  PREVIEW_MODE_NO_RECORD_COPY,
+  type AnswerSaveStatus,
+} from "@/lib/answer-outbox";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import type { ExamResult, ExamSession } from "@/lib/mock-exam/session";
@@ -31,6 +35,8 @@ export function ResultView({
   onRestart,
   saveStatus = "idle",
   saveMessage = null,
+  previewMode = false,
+  sessionSaveFailed = false,
   loginNextPath,
   onBeforeLogin,
   adoptedSaved = false,
@@ -43,6 +49,8 @@ export function ResultView({
   onRestart: () => void;
   saveStatus?: AnswerSaveStatus;
   saveMessage?: string | null;
+  previewMode?: boolean;
+  sessionSaveFailed?: boolean;
   /** 主站未登入者交卷後顯示登入儲存卡片，並指定登入後回跳這張考卷的路徑 */
   loginNextPath?: string;
   /** 按下登入儲存卡片的登入鈕前呼叫（用於寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑） */
@@ -62,6 +70,14 @@ export function ResultView({
 
   return (
     <div className="space-y-6">
+      {sessionSaveFailed && !loginNextPath && saveStatus !== "saved" && (
+        <div
+          role="alert"
+          className="rounded-card border border-warning/40 bg-warning-bg px-4 py-2.5 text-sm font-medium text-warning-ink"
+        >
+          瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答
+        </div>
+      )}
       {loginNextPath && (
         <section
           aria-label="登入儲存作答紀錄"
@@ -79,7 +95,9 @@ export function ResultView({
                 登入後可把這次作答與錯題存進你的帳號
               </p>
               <p className="text-meta text-ink-muted">
-                目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理
+                {sessionSaveFailed
+                  ? "瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答"
+                  : "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理"}
               </p>
             </div>
           </div>
@@ -121,18 +139,27 @@ export function ResultView({
         <p className="mt-4 text-xs text-muted">
           分數依本站題庫答案計算（送分題一律給分），僅供練習參考。
         </p>
-        {saveStatus !== "idle" && !(adoptedSaved && saveStatus === "saved") && (
+        {previewMode ? (
           <p
-            className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
-              saveStatus === "failed"
-                ? "text-incorrect-ink"
-                : saveStatus === "queued" || saveStatus === "account_changed"
-                  ? "text-warning-ink"
-                  : "text-muted"
-            }`}
+            role="status"
+            className="mt-2 border-t border-card-border pt-2.5 text-xs font-medium text-warning-ink"
           >
-            {saveMessage ?? ANSWER_SAVE_STATUS_COPY[saveStatus]}
+            {PREVIEW_MODE_NO_RECORD_COPY}
           </p>
+        ) : (
+          saveStatus !== "idle" && !(adoptedSaved && saveStatus === "saved") && (
+            <p
+              className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
+                saveStatus === "failed"
+                  ? "text-incorrect-ink"
+                  : saveStatus === "queued" || saveStatus === "account_changed"
+                    ? "text-warning-ink"
+                    : "text-muted"
+              }`}
+            >
+              {saveMessage ?? ANSWER_SAVE_STATUS_COPY[saveStatus]}
+            </p>
+          )
         )}
       </section>
 

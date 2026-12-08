@@ -19,6 +19,7 @@ import { submitAnswers } from "@/lib/actions";
 import { subscribeAuthSync } from "@/lib/auth-sync";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
+  PREVIEW_MODE_NO_RECORD_COPY,
   enqueueOutbox,
   flushOutbox,
   readOutbox,
@@ -30,6 +31,7 @@ import { markAnswersDirty } from "@/lib/answer-refresh";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
 import {
+  canPersistSessionStorage,
   clearAdoptIntent,
   clearMatchingGuestSession,
   clearSession,
@@ -74,7 +76,11 @@ interface MockExamSessionProps {
   userId?: string;
   /** 網址 query 的一次性承接代碼（?adopt=<nonce>），由 server page 讀入 */
   adoptNonce?: string;
+  /** 管理者預覽待發布修訂模式：畫面照預覽答案批改，不呼叫 submitAnswers、不進 outbox（18b #10） */
+  previewMode?: boolean;
 }
+
+const SESSION_SAVE_FAILED_COPY = "瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答";
 
 type Phase = "confirm" | "scoreOptions" | "waiting" | "exam" | "overview" | "ended" | "result";
 type Dialog = "submit" | "submitAgain" | "early" | "restart" | null;
@@ -124,6 +130,8 @@ interface InitialState {
   pendingGuestAdoption: ExamSession | null;
   /** 是否有過期或不一致的登入意圖標記待清除 */
   staleAdoptIntent: boolean;
+  /** 初始偵測或自動交卷存檔時，瀏覽器是否無法寫入 localStorage（18b #9） */
+  saveFailed: boolean;
 }
 
 /** 從 localStorage 回復上次的狀態(只會在 client 呼叫) */
@@ -135,15 +143,17 @@ function restore(
   userId?: string,
   storageScope?: string,
   adoptNonce?: string,
+  previewMode = false,
 ): InitialState {
-  const resolved = simplified
-    ? resolveSessionForUser(paperSlug, groupId, questions, userId, { adoptNonce })
-    : {
-        session: loadSession(paperSlug, groupId, questions, storageScope),
-        adoptedFromGuest: false,
-        pendingGuestAdoption: null,
-        staleAdoptIntent: false,
-      };
+  const resolved =
+    simplified && !previewMode
+      ? resolveSessionForUser(paperSlug, groupId, questions, userId, { adoptNonce })
+      : {
+          session: loadSession(paperSlug, groupId, questions, storageScope),
+          adoptedFromGuest: false,
+          pendingGuestAdoption: null,
+          staleAdoptIntent: false,
+        };
   const existing = resolved.session;
   if (!existing) {
     return {
@@ -153,6 +163,7 @@ function restore(
       adoptedFromGuest: false,
       pendingGuestAdoption: resolved.pendingGuestAdoption,
       staleAdoptIntent: resolved.staleAdoptIntent,
+      saveFailed: !canPersistSessionStorage(),
     };
   }
   if (existing.finishedAt) {
@@ -166,12 +177,13 @@ function restore(
       adoptedFromGuest: resolved.adoptedFromGuest,
       pendingGuestAdoption: null,
       staleAdoptIntent: resolved.staleAdoptIntent,
+      saveFailed: !canPersistSessionStorage(),
     };
   }
   if (remainingMs(existing, Date.now()) <= 0) {
     // 離開期間時間已到：比照時間到自動交卷（主站 simplified 直接進成績頁，考場模式進結束頁）
     const finished = { ...existing, finishedAt: existing.startedAt + EXAM_DURATION_MS };
-    saveSession(paperSlug, groupId, finished, storageScope);
+    const persisted = saveSession(paperSlug, groupId, finished, storageScope);
     return {
       phase: simplified ? "result" : "ended",
       session: finished,
@@ -179,6 +191,7 @@ function restore(
       adoptedFromGuest: false,
       pendingGuestAdoption: null,
       staleAdoptIntent: resolved.staleAdoptIntent,
+      saveFailed: !persisted,
     };
   }
   return {
@@ -188,6 +201,7 @@ function restore(
     adoptedFromGuest: false,
     pendingGuestAdoption: null,
     staleAdoptIntent: resolved.staleAdoptIntent,
+    saveFailed: !canPersistSessionStorage(),
   };
 }
 
@@ -233,13 +247,15 @@ function ExamRunner({
   simplified = false,
   userId,
   adoptNonce,
+  previewMode = false,
   storageScope,
 }: MockExamSessionProps & { storageScope?: string }) {
   const router = useRouter();
   const pathname = usePathname();
-  const canSaveToAccount = simplified && Boolean(userId);
+  const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
+  const canSaveToAccount = simplified && Boolean(userId) && !isPreviewMode;
   const [initial] = useState(() =>
-    restore(paperSlug, groupId, questions, simplified, userId, storageScope, adoptNonce),
+    restore(paperSlug, groupId, questions, simplified, userId, storageScope, adoptNonce, isPreviewMode),
   );
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [session, setSession] = useState<ExamSession | null>(initial.session);
@@ -253,6 +269,8 @@ function ExamRunner({
   const [now, setNow] = useState(() => Date.now());
   /** 顯示成績選項頁的選擇，開始作答時寫進 session */
   const [showScore, setShowScore] = useState(true);
+  /** 最近一次瀏覽器存檔是否失敗（含初始寫入測試；18b #9） */
+  const [sessionSaveFailed, setSessionSaveFailed] = useState<boolean>(initial.saveFailed);
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>(() => {
     if (!canSaveToAccount || !initial.session?.finishedAt) return "idle";
     const hasAnswered = questions.some((q) => Boolean(initial.session?.answers[q.id]));
@@ -269,12 +287,13 @@ function ExamRunner({
 
   const update = useCallback(
     (fn: (s: ExamSession) => ExamSession) => {
-      setSession((prev) => {
-        if (!prev) return prev;
-        const next = fn(prev);
-        saveSession(paperSlug, groupId, next, storageScope);
-        return next;
-      });
+      const prev = sessionRef.current;
+      if (!prev) return;
+      const next = fn(prev);
+      sessionRef.current = next;
+      const persisted = saveSession(paperSlug, groupId, next, storageScope);
+      setSession(next);
+      setSessionSaveFailed(!persisted);
     },
     [paperSlug, groupId, storageScope],
   );
@@ -646,7 +665,8 @@ function ExamRunner({
         const currentNow = Date.now();
         if (remainingMs(saved, currentNow) <= 0) {
           const finished = { ...saved, finishedAt: saved.startedAt + EXAM_DURATION_MS };
-          saveSession(paperSlug, groupId, finished, storageScope);
+          const persisted = saveSession(paperSlug, groupId, finished, storageScope);
+          setSessionSaveFailed(!persisted);
           setSession(finished);
           setSaved(null);
           setNow(currentNow);
@@ -661,7 +681,8 @@ function ExamRunner({
         }
       }
       const s = resume && saved ? saved : createSession(questions, showScore);
-      saveSession(paperSlug, groupId, s, storageScope);
+      const persisted = saveSession(paperSlug, groupId, s, storageScope);
+      setSessionSaveFailed(!persisted);
       setSession(s);
       setSaved(null);
       setNow(Date.now());
@@ -732,6 +753,8 @@ function ExamRunner({
         count={questions.length}
         saved={saved}
         now={now}
+        sessionSaveFailed={sessionSaveFailed}
+        previewMode={isPreviewMode}
         pendingGuestSummary={pendingGuestSummary}
         onAdoptGuest={adoptPendingGuest}
         onDiscardGuest={discardPendingGuest}
@@ -789,9 +812,13 @@ function ExamRunner({
         onRestart={restart}
         saveStatus={canSaveToAccount ? saveStatus : "idle"}
         saveMessage={canSaveToAccount ? saveMessage : null}
-        loginNextPath={simplified && !userId ? `/mock-exam/${paperSlug}/${groupId}` : undefined}
+        previewMode={isPreviewMode}
+        sessionSaveFailed={sessionSaveFailed}
+        loginNextPath={
+          simplified && !userId && !isPreviewMode ? `/mock-exam/${paperSlug}/${groupId}` : undefined
+        }
         onBeforeLogin={
-          simplified && !userId && session.finishedAt !== null
+          simplified && !userId && !isPreviewMode && session.finishedAt !== null
             ? () => {
                 const nonce = createAdoptNonce();
                 saveAdoptIntent({
@@ -860,6 +887,22 @@ function ExamRunner({
 
   return (
     <div className="space-y-4">
+      {sessionSaveFailed && (
+        <div
+          role="alert"
+          className="rounded-card border border-warning/40 bg-warning-bg px-4 py-2.5 text-sm font-medium text-warning-ink"
+        >
+          {SESSION_SAVE_FAILED_COPY}
+        </div>
+      )}
+      {isPreviewMode && (
+        <div
+          role="status"
+          className="rounded-card border border-warning/40 bg-warning-bg px-4 py-2.5 text-sm font-medium text-warning-ink"
+        >
+          {PREVIEW_MODE_NO_RECORD_COPY}
+        </div>
+      )}
       {/* 頂部資訊列 */}
       <header className="overflow-hidden rounded-card border border-card-border bg-card">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
@@ -1099,6 +1142,8 @@ function ConfirmScreen({
   count,
   saved,
   now,
+  sessionSaveFailed,
+  previewMode,
   pendingGuestSummary,
   onAdoptGuest,
   onDiscardGuest,
@@ -1113,6 +1158,8 @@ function ConfirmScreen({
   count: number;
   saved: ExamSession | null;
   now: number;
+  sessionSaveFailed: boolean;
+  previewMode: boolean;
   pendingGuestSummary: { finishedAtLabel: string; correct: number } | null;
   onAdoptGuest: () => void;
   onDiscardGuest: () => void;
@@ -1196,7 +1243,16 @@ function ConfirmScreen({
         </ol>
 
         <NoteBox className="mt-4">
-          <p>作答進度會自動保存在這台裝置的瀏覽器，重新整理不會遺失，但計時不會暫停。</p>
+          {sessionSaveFailed ? (
+            <p role="alert" className="font-medium text-warning-ink">
+              {SESSION_SAVE_FAILED_COPY}
+            </p>
+          ) : (
+            <p>作答進度會自動保存在這台裝置的瀏覽器，重新整理不會遺失，但計時不會暫停。</p>
+          )}
+          {previewMode && (
+            <p className="mt-1 font-medium text-warning-ink">{PREVIEW_MODE_NO_RECORD_COPY}</p>
+          )}
         </NoteBox>
 
         {saved && (

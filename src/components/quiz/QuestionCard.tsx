@@ -9,6 +9,7 @@ import { submitAnswers } from "@/lib/actions";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
   ANSWER_SAVE_STATUS_COPY,
+  PREVIEW_MODE_NO_RECORD_COPY,
   readOutbox,
   submitAnswersChunked,
 } from "@/lib/answer-outbox";
@@ -83,7 +84,12 @@ interface QuestionCardProps {
   optionOrder?: readonly OptionKey[];
   /** 受控模式由外層決定的第一次答錯登入提示（H-4） */
   showWrongLoginHint?: boolean;
+  /** 管理者預覽待發布修訂模式：照預覽答案批改但不呼叫 submitAnswers、不進 outbox（18b #10） */
+  previewMode?: boolean;
 }
+
+/** 確認登入狀態超過此毫秒數才顯示文字提示，避免正常快回應時閃爍（18b #8） */
+const AUTH_WAIT_HINT_DELAY_MS = 3_000;
 
 export function QuestionCard({
   question,
@@ -106,14 +112,16 @@ export function QuestionCard({
   reveal,
   optionOrder,
   showWrongLoginHint: showWrongLoginHintProp = false,
+  previewMode = false,
 }: QuestionCardProps) {
-  // 靜態頁(知識頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
+  // 靜態頁(知識頁、搜尋頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
   const viewer = useViewer();
   const pathname = usePathname();
   const viewerReady = !viewer.loading;
   const isLoggedIn = isLoggedInProp || viewer.loggedIn;
   const effectiveUserId = userIdProp ?? viewer.userId;
   const devMode = devModeProp || viewer.devMode;
+  const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
   const [innerSelected, setSelected] = useState<OptionKey | null>(
     (revealAnswer as OptionKey | undefined) ?? null,
@@ -122,6 +130,7 @@ export function QuestionCard({
   const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
+  const [slowAuthWait, setSlowAuthWait] = useState(false);
   const [isPending, startTransition] = useTransition();
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
   // 所以 hydration 完成(isClient)前不使用它，先把選項藏起來，避免先看到原順序再跳動。
@@ -147,6 +156,22 @@ export function QuestionCard({
   const revealed = showAll || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
   // 是否不能再改答：揭曉之後就鎖住(受控的交卷後對答模式在交卷前可以一直改)
   const locked = showAll || (isAnswered && revealed);
+  // 會直接送出作答的非受控題卡，若伺服器未傳入 userId 且 /api/me 仍在等待，先鎖住選項待身分確認（18b #8）
+  const waitingAuth =
+    !controlled &&
+    !showAll &&
+    !isPreviewMode &&
+    revealAnswer === undefined &&
+    !userIdProp &&
+    viewer.loading;
+
+  useEffect(() => {
+    if (!waitingAuth) return;
+    const timer = setTimeout(() => setSlowAuthWait(true), AUTH_WAIT_HINT_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [waitingAuth]);
+
+  const showAuthWaitHint = waitingAuth && slowAuthWait;
   const bonus = isBonusAnswer(question.answer);
   const accepted = parseAcceptedAnswers(question.answer);
 
@@ -179,6 +204,8 @@ export function QuestionCard({
   }, [saveStatus, effectiveUserId, question.id]);
 
   function persistAnswer(key: OptionKey, correct: boolean) {
+    // 預覽模式（套用待發布 content_edits）一律不入帳、不進 outbox（18b #10）
+    if (isPreviewMode) return;
     const uid = effectiveUserId;
     // expectedUserId 為空（未登入）時維持現行行為：不送出
     if (!uid) return;
@@ -203,8 +230,8 @@ export function QuestionCard({
   }
 
   function handleSelect(key: OptionKey) {
-    // 瀏覽模式不作答、不記錄
-    if (locked) return;
+    // 瀏覽模式或尚在確認登入狀態時不作答、不記錄（18b #8）
+    if (locked || waitingAuth) return;
     if (controlled) {
       onSelect(key);
       return;
@@ -213,6 +240,7 @@ export function QuestionCard({
     const correct = isAnswerCorrect(question.answer, key);
     onAnswered?.(key, correct);
 
+    if (isPreviewMode) return;
     if (isLoggedIn && effectiveUserId) {
       persistAnswer(key, correct);
     } else if (!isLoggedIn && !correct && viewerReady) {
@@ -272,12 +300,24 @@ export function QuestionCard({
             if (!options[key]) return null;
             const label = revealed ? key : OPTION_KEYS[position];
             return (
-              <OptionRow key={key} letter={label} state={optionState(key)} locked={locked} onSelect={() => handleSelect(key)}>
+              <OptionRow
+                key={key}
+                letter={label}
+                state={optionState(key)}
+                locked={locked || waitingAuth}
+                onSelect={() => handleSelect(key)}
+              >
                 <RichText text={options[key]} />
               </OptionRow>
             );
           })}
         </div>
+      )}
+
+      {showAuthWaitHint && (
+        <p role="status" className="mb-3 text-meta text-ink-muted">
+          正在確認登入狀態…
+        </p>
       )}
 
       {canPeek && (
@@ -396,20 +436,25 @@ export function QuestionCard({
 
       {!controlled && !showAll && revealed && (
         <>
-          {isPending && (
+          {isPreviewMode && (
+            <p role="status" className="mt-2 text-meta text-warning-ink">
+              {PREVIEW_MODE_NO_RECORD_COPY}
+            </p>
+          )}
+          {!isPreviewMode && isPending && (
             <p className="mt-2 text-meta text-ink-muted">{ANSWER_SAVE_STATUS_COPY.saving}</p>
           )}
-          {!isPending && saveStatus === "queued" && (
+          {!isPreviewMode && !isPending && saveStatus === "queued" && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
               {saveMessage ?? ANSWER_SAVE_STATUS_COPY.queued}
             </p>
           )}
-          {!isPending && saveStatus === "account_changed" && (
+          {!isPreviewMode && !isPending && saveStatus === "account_changed" && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
               {saveMessage ?? ANSWER_SAVE_STATUS_COPY.account_changed}
             </p>
           )}
-          {!isPending && saveStatus === "failed" && (
+          {!isPreviewMode && !isPending && saveStatus === "failed" && (
             <p role="status" className="mt-2 flex flex-wrap items-center gap-2 text-meta text-incorrect-ink">
               <span>{saveMessage ?? ANSWER_SAVE_STATUS_COPY.failed}</span>
               {selected && (

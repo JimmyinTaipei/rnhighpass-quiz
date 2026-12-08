@@ -34,8 +34,8 @@ export async function getExamPapers(): Promise<ExamPaper[]> {
     .sort((a, b) => b.sitting.localeCompare(a.sitting));
 }
 
-/** 考試中會用到的題目欄位(匯出時就已經不含詳解) */
-export type MockQuestion = MockQuestionData;
+/** 考試中會用到的題目欄位(匯出時就已經不含詳解)；管理者預覽待發布修訂時會標記 preview_edit */
+export type MockQuestion = MockQuestionData & { preview_edit?: boolean };
 
 export async function getMockExamPaper(
   paper: PaperKey,

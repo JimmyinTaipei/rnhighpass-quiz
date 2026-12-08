@@ -53,6 +53,8 @@ export interface Question {
   edited_at?: string | null;
   /** 題幹附帶的考卷掃描圖檔名（public/exam-images/<filename>） */
   images?: string[];
+  /** 管理者 dev mode 疊加待發布 content_edits 預覽時為 true；作答照預覽答案批改但不入帳（18b #10） */
+  preview_edit?: boolean;
 }
 
 export interface QuestionTag {

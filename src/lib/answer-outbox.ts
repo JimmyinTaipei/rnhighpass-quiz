@@ -50,6 +50,9 @@ export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, 
   account_changed: ACCOUNT_CHANGED_ANSWER_COPY,
 };
 
+/** 管理者預覽待發布修訂作答時的固定提示（18b #10） */
+export const PREVIEW_MODE_NO_RECORD_COPY = "預覽模式：這次作答不計入個人統計";
+
 export interface OutboxEntry {
   questionId: string;
   selectedOption: OptionKey;
