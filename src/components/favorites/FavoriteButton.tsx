@@ -35,6 +35,7 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
     setHint(null);
     const failure = await favorites.toggle(questionId, kind);
     if (failure === "not_logged_in") setHint("登入後才能收藏");
+    else if (failure === "favorites_limit") setHint("收藏已達上限");
     else if (failure) setHint("收藏失敗，請再試一次");
   };
 

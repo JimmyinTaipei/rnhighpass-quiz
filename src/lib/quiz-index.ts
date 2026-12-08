@@ -5,7 +5,11 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { QUIZ_INDEX_VERSION } from "@/data/quiz-index-version";
 import { listAnswerStatus } from "@/lib/actions";
 import { ANSWER_OUTBOX_FLUSHED_EVENT } from "@/lib/answer-outbox";
-import { ANSWERS_SAVED_EVENT, checkAnswersDirty } from "@/lib/answer-refresh";
+import {
+  ANSWERS_SAVED_EVENT,
+  checkAnswersDirty,
+  subscribeCrossTabAnswersDirty,
+} from "@/lib/answer-refresh";
 import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
 
 /**
@@ -46,12 +50,22 @@ let progressVersion = 0;
 const progressSubscribers = new Set<() => void>();
 let listenersAttached = false;
 
-function invalidateProgressCache() {
-  progressCache.clear();
+/** 清空指定 UID（或全部）的科目／章節作答進度快取並通知已掛載元件重讀（16c #9） */
+export function clearAnswerProgressCache(userId?: string | null): void {
+  const uid = typeof userId === "string" ? userId.trim() : "";
+  if (uid) {
+    progressCache.delete(uid);
+  } else {
+    progressCache.clear();
+  }
   progressVersion += 1;
   for (const notify of progressSubscribers) {
     notify();
   }
+}
+
+function invalidateProgressCache() {
+  clearAnswerProgressCache();
 }
 
 function ensureProgressListeners() {
@@ -60,6 +74,7 @@ function ensureProgressListeners() {
   window.addEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, invalidateProgressCache);
   window.addEventListener(ANSWERS_SAVED_EVENT, invalidateProgressCache);
   window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, invalidateProgressCache);
+  subscribeCrossTabAnswersDirty(invalidateProgressCache);
 }
 
 /** 開發用：網址帶 ?demo-progress=1 時用假作答紀錄(每章做過比例與正確率不同)，給沒登入的截圖看進度與正確率 */

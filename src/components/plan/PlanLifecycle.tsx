@@ -10,20 +10,14 @@ import { getNextNationalExam, todayTaipeiIso, type ExamCalendarEntry } from "@/d
 import {
   archiveExpiredGuestSchoolPlans,
   archiveGuestPlan,
-  clearGuestPlan,
-  clearGuestSchoolPlans,
   hasEndedPromptBeenAsked,
   markEndedPromptAsked,
-  readGuestPlan,
-  readGuestSchoolPlans,
   saveGuestPlan,
   useGuestPlan,
 } from "@/lib/guest-plan";
 import {
   archiveExpiredSchoolPlans,
   archiveNationalPlan,
-  syncGuestNationalPlan,
-  syncGuestSchoolPlans,
   updateNationalPlanDate,
 } from "@/lib/plan-actions";
 import { endedPromptKey, isExamDatePast } from "@/lib/plans";
@@ -107,9 +101,10 @@ export function ExamEndedBanner({
 }
 
 /**
- * 掛在主站外框的國考目標生命週期元件（D-4）：
- * 1. 登入時自動把未登入階段存在 localStorage 的目標寫進資料庫（資料庫已有進行中目標時以資料庫為準、不覆蓋，本機那份清掉）
- * 2. 考試日過後第一次進站顯示一次非阻擋「考完了嗎？」詢問，同一個目標只問一次（記在 localStorage），換頁或重整不再打擾
+ * 掛在主站外框的國考目標生命週期元件（D-4、16b）：
+ * 1. 未登入階段存在 localStorage 的目標不再於登入後自動寫入帳號，改由首頁／目標頁的 GuestPlanAdoptCard 確認承接
+ * 2. 學校考試日期過後自動歸檔（status 改 archived），不詢問
+ * 3. 考試日過後第一次進站顯示一次非阻擋「考完了嗎？」詢問，同一個目標只問一次（記在 localStorage），換頁或重整不再打擾
  */
 export function PlanLifecycle() {
   const viewer = useViewer();
@@ -122,86 +117,9 @@ export function PlanLifecycle() {
   const [dismissedKeys, setDismissedKeys] = useState<string[]>([]);
   const [pendingAction, setPendingAction] = useState<"archive" | "reschedule" | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const syncAttemptedRef = useRef(false);
-  const schoolSyncAttemptedRef = useRef(false);
   const schoolArchiveAttemptedRef = useRef(false);
 
-  // 1a. 登入後同步未登入階段存在 localStorage 的國考目標
-  useEffect(() => {
-    if (!viewer.loggedIn) {
-      syncAttemptedRef.current = false;
-      return;
-    }
-    if (viewer.loading || syncAttemptedRef.current) return;
-
-    const pendingGuestPlan = readGuestPlan();
-    if (!pendingGuestPlan || !pendingGuestPlan.examDate) return;
-
-    syncAttemptedRef.current = true;
-    let alive = true;
-
-    void syncGuestNationalPlan({
-      examDate: pendingGuestPlan.examDate,
-      scope: pendingGuestPlan.scope,
-    }).then((res) => {
-      if (!alive) return;
-      if (res.ok) {
-        clearGuestPlan();
-        if (res.outcome === "imported") {
-          toast("已將這台裝置的國考目標同步到帳號");
-        }
-        void viewer.refresh();
-        router.refresh();
-      } else if (res.code === "invalid") {
-        clearGuestPlan();
-      }
-      // table_unavailable 或暫時 db_error：先保留本機資料，不強制丟棄也不重試迴圈
-    });
-
-    return () => {
-      alive = false;
-    };
-  }, [viewer, router, toast]);
-
-  // 1b. 登入後同步未登入階段存在 localStorage 的學校考試目標
-  useEffect(() => {
-    if (!viewer.loggedIn) {
-      schoolSyncAttemptedRef.current = false;
-      return;
-    }
-    if (viewer.loading || schoolSyncAttemptedRef.current) return;
-
-    const pendingGuestSchools = readGuestSchoolPlans();
-    if (pendingGuestSchools.length === 0) return;
-
-    schoolSyncAttemptedRef.current = true;
-    let alive = true;
-
-    void syncGuestSchoolPlans(
-      pendingGuestSchools.map((p) => ({
-        title: p.title,
-        examDate: p.examDate,
-        scope: p.scope,
-        status: p.status,
-      })),
-    ).then((res) => {
-      if (!alive) return;
-      if (res.ok) {
-        clearGuestSchoolPlans();
-        if (res.importedCount > 0) {
-          toast(`已將這台裝置的 ${res.importedCount} 場學校考試同步到帳號`);
-        }
-        void viewer.refresh();
-        router.refresh();
-      }
-    });
-
-    return () => {
-      alive = false;
-    };
-  }, [viewer, router, toast]);
-
-  // 1c. 學校考試日期過後自動移到「已結束」（status 改 archived），不詢問
+  // 1. 學校考試日期過後自動移到「已結束」（status 改 archived），不詢問
   useEffect(() => {
     if (!isClient || viewer.loading) return;
     if (!viewer.loggedIn) {

@@ -97,7 +97,7 @@ export default async function MePage() {
             <GoogleLoginButton />
           </div>
         )}
-        {user && <LogoutButton />}
+        {user && <LogoutButton userId={user.id} />}
       </Card>
 
       {admin && (

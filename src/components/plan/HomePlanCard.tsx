@@ -1,3 +1,4 @@
+import { GuestPlanAdoptCard } from "@/components/plan/GuestPlanAdoptCard";
 import {
   GuestHomePlanCard,
   HomePlanCardEmpty,
@@ -35,7 +36,12 @@ export async function HomePlanCard() {
 
   const { national, activeSchool } = plansResult;
   if (!national && activeSchool.length === 0) {
-    return <HomePlanCardEmpty />;
+    return (
+      <>
+        <GuestPlanAdoptCard className="w-full max-w-md" />
+        <HomePlanCardEmpty />
+      </>
+    );
   }
 
   // 只送出可能落在國考目標或任一進行中學校考試對應考科內的作答狀態，維持精簡 payload
@@ -55,11 +61,14 @@ export async function HomePlanCard() {
   });
 
   return (
-    <HomePlanCardView
-      plan={national}
-      schoolPlans={activeSchool}
-      answerEntries={toCompactAnswerEntries(scopedStates)}
-      todayIso={todayIso}
-    />
+    <>
+      <GuestPlanAdoptCard className="w-full max-w-md" />
+      <HomePlanCardView
+        plan={national}
+        schoolPlans={activeSchool}
+        answerEntries={toCompactAnswerEntries(scopedStates)}
+        todayIso={todayIso}
+      />
+    </>
   );
 }

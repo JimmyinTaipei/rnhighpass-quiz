@@ -333,7 +333,7 @@ export function HomePlanCardView({
           <div className="min-w-0">
             <p className="text-meta font-medium text-ink-strong">登入後開始記錄進度</p>
             <p className="mt-0.5 text-meta text-ink-muted">
-              登入後會自動將目標同步到帳號
+              登入後可確認是否將目標加入帳號
             </p>
           </div>
           <GoogleLoginButton next="/" compact />

@@ -1,42 +1,84 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import {
+  ACCOUNT_CHANGED_DELETE_COPY,
+  formatDeleteError,
+} from "@/lib/account-guard";
 import { deleteMyData } from "@/lib/actions";
 import { clearOutbox } from "@/lib/answer-outbox";
+import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   clearEndedPromptHistory,
   clearGuestArchivedNationalPlans,
   clearGuestPlan,
   clearGuestSchoolPlans,
 } from "@/lib/guest-plan";
-import { clearUserMockExamStorage } from "@/lib/mock-exam/session";
+import {
+  clearUserMockExamStorage,
+  revokeAdoptedGuestSessionsForUser,
+} from "@/lib/mock-exam/session";
+import { clearAnswerProgressCache } from "@/lib/quiz-index";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
 import { Button, Notice, TextField } from "./primitives";
 
-function formatDeleteError(reason?: string): string {
-  if (reason === "not_logged_in") return "登入已過期，請重新登入後再試";
-  if (reason && /[\u4e00-\u9fff]/.test(reason)) return reason;
-  return "刪除失敗，請確認網路連線後再試一次";
-}
-
-/** 刪除自己所有作答紀錄、收藏與考試目標。要手動輸入「刪除」才會送出。 */
+/** 刪除自己所有作答紀錄、收藏與考試目標。要手動輸入「刪除」才會送出，並核對預期帳號。 */
 export function DeleteMyData({ userId }: { userId?: string | null }) {
   const viewer = useViewer();
   const favorites = useFavorites();
   const [open, setOpen] = useState(false);
+  const [dialogUserId, setDialogUserId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
+  const [accountChangedNotice, setAccountChangedNotice] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const deleted = msg === "已刪除。";
+  // 確認框開著時若 viewer 的 UID 變了（另一分頁登出或換帳號），自動關閉確認框並顯示提示
+  if (open && !viewer.loading && dialogUserId && viewer.userId !== dialogUserId) {
+    setOpen(false);
+    setDialogUserId(null);
+    setText("");
+    setMsg(null);
+    setAccountChangedNotice(ACCOUNT_CHANGED_DELETE_COPY);
+  }
+
+  const deleted = msg === "已刪除";
+
+  function handleOpen() {
+    if (!viewer.loading && userId && viewer.userId !== userId) {
+      setAccountChangedNotice(ACCOUNT_CHANGED_DELETE_COPY);
+      return;
+    }
+    const targetUid = (!viewer.loading ? viewer.userId : null) ?? userId ?? null;
+    if (!targetUid) {
+      setAccountChangedNotice(ACCOUNT_CHANGED_DELETE_COPY);
+      return;
+    }
+    setAccountChangedNotice(null);
+    setMsg(null);
+    setText("");
+    setDialogUserId(targetUid);
+    setOpen(true);
+  }
+
+  function handleClose() {
+    setOpen(false);
+    setDialogUserId(null);
+  }
 
   return (
     <>
-      <Button variant="danger" onClick={() => setOpen(true)}>
+      <Button variant="danger" onClick={handleOpen}>
         刪除我的所有紀錄
       </Button>
+
+      {accountChangedNotice && (
+        <Notice tone="warning" className="mt-3">
+          {accountChangedNotice}
+        </Notice>
+      )}
 
       {deleted && (
         <Notice tone="correct" className="mt-3">
@@ -46,11 +88,11 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
 
       <Dialog
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={handleClose}
         title="刪除我的所有紀錄"
         actions={
           <>
-            <Button variant="plain" onClick={() => setOpen(false)}>
+            <Button variant="plain" onClick={handleClose}>
               取消
             </Button>
             <Button
@@ -60,21 +102,30 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
               onClick={() =>
                 startTransition(async () => {
                   try {
-                    const res = await deleteMyData(text);
+                    const res = await deleteMyData(text, dialogUserId);
                     if (!res.ok) {
                       setMsg(formatDeleteError(res.reason));
                       return;
                     }
-                    setMsg("已刪除。");
-                    const uid = userId ?? viewer.userId;
-                    clearOutbox(uid);
-                    clearUserMockExamStorage(uid);
+                    setMsg("已刪除");
+                    // 一律使用伺服器回傳的實際刪除 userId 清理本機，避免換帳號清錯人；
+                    // 先比對撤銷該帳號已承接的訪客模擬考副本與 adopt intent（16c #8），再清該帳號存檔與進度快取（16c #9）
+                    if (res.userId) {
+                      revokeAdoptedGuestSessionsForUser(res.userId);
+                      clearOutbox(res.userId);
+                      clearUserMockExamStorage(res.userId);
+                      clearAnswerProgressCache(res.userId);
+                    } else {
+                      clearAnswerProgressCache();
+                    }
+                    markAnswersDirty();
                     clearGuestPlan();
                     clearGuestArchivedNationalPlans();
                     clearGuestSchoolPlans();
                     clearEndedPromptHistory();
                     await Promise.all([viewer.refresh(), favorites?.refresh()]);
                     setText("");
+                    setDialogUserId(null);
                     setOpen(false);
                   } catch {
                     setMsg("連線異常，無法刪除紀錄。請確認網路連線後再試一次");
@@ -92,7 +143,7 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
           <strong className="font-semibold text-ink-strong">
             作答紀錄、錯題本、收藏與考試目標
           </strong>
-          ，無法復原。確定的話請輸入「刪除」。
+          ，無法復原。確定的話請輸入「刪除」
         </p>
         <TextField
           label="輸入「刪除」確認"

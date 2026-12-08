@@ -211,7 +211,7 @@ function NationalPlanFormInner({
             </LinkButton>
           }
         >
-          目前未登入，目標會先存在這台裝置；登入後會自動同步到帳號並開始記錄進度
+          目前未登入，目標會先存在這台裝置；登入後可確認是否加入帳號並開始記錄進度
         </Notice>
       )}
 

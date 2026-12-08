@@ -1,3 +1,4 @@
+import { ACCOUNT_CHANGED_ANSWER_COPY, ACCOUNT_CHANGED_REASON } from "./account-guard";
 import { paperKeyOf, VALID_OPTION_SET } from "./answer-grading";
 import type { OptionKey } from "./quiz-utils";
 
@@ -14,18 +15,23 @@ export const ANSWER_OUTBOX_LOCK_PREFIX = "answers-outbox:";
 export const ANSWER_OUTBOX_STORAGE_LOCK_PREFIX = "answers:outbox:lock:v1:";
 /** 不支援 navigator.locks 時退回 localStorage 短鎖的預設到期時間（30 秒，避免分頁當掉後永久鎖住） */
 export const ANSWER_OUTBOX_LOCK_TTL_MS = 30_000;
+/** 章節交卷先暫存再送時的「送出中」標記有效時間（30 秒；關頁 pagehide 會立即解除，異常中斷則逾時後自動補送） */
+export const ANSWER_OUTBOX_IN_FLIGHT_TTL_MS = 30_000;
+
+const MOCK_RECORDED_FLAG_PREFIX = "mock-exam:recorded:";
 
 /** 單批補送上限：保守低於 submitAnswers 的 1,000 筆／60 份考卷上限，同時對齊資料庫 500 筆 RPC 上限 */
 const FLUSH_BATCH_MAX_ROWS = 500;
 const FLUSH_BATCH_MAX_PAPERS = 50;
 
-export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued" | "failed";
+export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued" | "failed" | "account_changed";
 
 export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, string> = {
   saving: "儲存中…",
   saved: "作答已記錄，答錯的題目已收進錯題管理。",
   queued: "網路不穩，作答先存在這台裝置，連上網路後會自動補送",
   failed: "這次作答沒有存到，請再試一次",
+  account_changed: ACCOUNT_CHANGED_ANSWER_COPY,
 };
 
 export interface OutboxEntry {
@@ -33,6 +39,10 @@ export interface OutboxEntry {
   selectedOption: OptionKey;
   at: number;
   tries: number;
+  /** 模擬考項目對應的入帳旗標鍵（mock-exam:recorded:<uid>:<paper>:<group>:<startedAt>），補送成功後寫入 "1"（16c #10） */
+  recordedFlag?: string;
+  /** 送出中標記到期時間（ms）；未到期前背景補送會跳過，避免與正在送出的交卷請求重複送出（16c #16） */
+  inFlightUntil?: number;
 }
 
 export interface StorageLike {
@@ -54,6 +64,7 @@ export interface EnqueueOutboxResult {
 export type SubmitAnswersFn = (
   rows: { questionId: string; selectedOption: string; isCorrect?: boolean }[],
   quizMode: string,
+  expectedUserId?: string,
 ) => Promise<{ ok: boolean; reason?: string }>;
 
 function normalizeUserId(userId: string | null | undefined): string | null {
@@ -111,12 +122,27 @@ function normalizeEntry(raw: unknown, now: number): OutboxEntry | null {
       : 0;
   if (tries > ANSWER_OUTBOX_MAX_TRIES) return null;
 
-  return {
+  const entry: OutboxEntry = {
     questionId: obj.questionId,
     selectedOption: opt as OptionKey,
     at: obj.at,
     tries,
   };
+  if (
+    typeof obj.recordedFlag === "string" &&
+    obj.recordedFlag.startsWith(MOCK_RECORDED_FLAG_PREFIX) &&
+    obj.recordedFlag.length <= 200
+  ) {
+    entry.recordedFlag = obj.recordedFlag;
+  }
+  if (
+    typeof obj.inFlightUntil === "number" &&
+    Number.isFinite(obj.inFlightUntil) &&
+    obj.inFlightUntil > now
+  ) {
+    entry.inFlightUntil = obj.inFlightUntil;
+  }
+  return entry;
 }
 
 /**
@@ -216,7 +242,13 @@ export function writeOutbox(
 
 export function enqueueOutbox(
   userId: string | null | undefined,
-  rows: readonly { questionId: string; selectedOption: string; at?: number }[],
+  rows: readonly {
+    questionId: string;
+    selectedOption: string;
+    at?: number;
+    recordedFlag?: string;
+    inFlightUntil?: number;
+  }[],
   storage?: StorageLike | null,
   max = ANSWER_OUTBOX_MAX,
   now = Date.now(),
@@ -231,6 +263,8 @@ export function enqueueOutbox(
         selectedOption: r.selectedOption,
         at: r.at ?? now,
         tries: 0,
+        recordedFlag: r.recordedFlag,
+        inFlightUntil: r.inFlightUntil,
       },
       now,
     );
@@ -242,6 +276,61 @@ export function enqueueOutbox(
   if (merged.length === 0) return { written: false, entries: existing };
   const written = writeOutbox(uid, merged, storage);
   return { written, entries: written ? merged : existing };
+}
+
+/**
+ * 解除指定項目的「送出中（inFlightUntil）」標記（交卷送出失敗、換帳號或 pagehide 關頁時呼叫），
+ * 讓這些暫存答案立刻可以被全站補送機制接手送出。
+ */
+export function clearOutboxInFlight(
+  userId: string | null | undefined,
+  targets: readonly Pick<OutboxEntry, "questionId" | "at">[],
+  storage?: StorageLike | null,
+  now = Date.now(),
+): OutboxEntry[] {
+  const uid = normalizeUserId(userId);
+  if (!uid) return [];
+  if (targets.length === 0) return readOutbox(uid, storage, now);
+  const targetAtById = new Map<string, number>();
+  for (const t of targets) {
+    const prev = targetAtById.get(t.questionId);
+    if (prev === undefined || t.at > prev) targetAtById.set(t.questionId, t.at);
+  }
+  const current = readOutbox(uid, storage, now);
+  let changed = false;
+  const next = current.map((entry) => {
+    const targetAt = targetAtById.get(entry.questionId);
+    if (targetAt !== undefined && entry.at <= targetAt && entry.inFlightUntil !== undefined) {
+      changed = true;
+      const copy: OutboxEntry = {
+        questionId: entry.questionId,
+        selectedOption: entry.selectedOption,
+        at: entry.at,
+        tries: entry.tries,
+      };
+      if (entry.recordedFlag) copy.recordedFlag = entry.recordedFlag;
+      return copy;
+    }
+    return entry;
+  });
+  if (changed) writeOutbox(uid, next, storage);
+  return next;
+}
+
+/** 找出 outbox 中最早到期的 inFlightUntil（若沒有送出中的項目則回 null）。 */
+export function nextOutboxInFlightExpiry(
+  entries: readonly OutboxEntry[],
+  now = Date.now(),
+): number | null {
+  let earliest: number | null = null;
+  for (const entry of entries) {
+    if (entry.inFlightUntil !== undefined && entry.inFlightUntil > now) {
+      if (earliest === null || entry.inFlightUntil < earliest) {
+        earliest = entry.inFlightUntil;
+      }
+    }
+  }
+  return earliest;
 }
 
 /**
@@ -427,12 +516,23 @@ async function runFlushOutbox(
   onBeforeBatch?: () => void,
 ): Promise<FlushOutboxResult> {
   const now = getNow();
-  const entries = readOutbox(uid, storage, now);
+  const allEntries = readOutbox(uid, storage, now);
   // 若原本有過期或超過上限的髒項目被讀出過濾，順手寫回清掉 storage key
-  if (entries.length === 0) {
+  if (allEntries.length === 0) {
     writeOutbox(uid, [], storage);
     return { ok: true, flushed: 0, remaining: 0 };
   }
+
+  // 跳過目前標記為「送出中（inFlightUntil > now）」的項目，避免與章節交卷請求重複送出
+  const entries = allEntries.filter(
+    (e) => e.inFlightUntil === undefined || e.inFlightUntil <= now,
+  );
+  if (entries.length === 0) {
+    return { ok: true, flushed: 0, remaining: allEntries.length };
+  }
+
+  const flagStore = storage === undefined ? defaultStorage() : storage;
+  const userRecordedFlagPrefix = `${MOCK_RECORDED_FLAG_PREFIX}${uid}:`;
 
   let flushed = 0;
   const batches = chunkOutboxForSubmit(entries);
@@ -443,6 +543,7 @@ async function runFlushOutbox(
       result = await submitFn(
         batch.map((e) => ({ questionId: e.questionId, selectedOption: e.selectedOption })),
         "quiz",
+        uid,
       );
     } catch (err) {
       // 網路例外不算失敗次數
@@ -456,8 +557,8 @@ async function runFlushOutbox(
 
     if (!result.ok) {
       const reason = result.reason ?? "submit_failed";
-      // not_logged_in 不算次數；其餘伺服器拒絕原因累計 tries，超過 5 次丟棄
-      if (reason !== "not_logged_in") {
+      // not_logged_in 與 account_changed 都不算次數、不移除佇列，且立刻停止這一輪補送
+      if (reason !== "not_logged_in" && reason !== ACCOUNT_CHANGED_REASON) {
         const remaining = bumpFailedBatchTries(uid, batch, storage, getNow()).length;
         return { ok: false, flushed, remaining, reason };
       }
@@ -469,7 +570,32 @@ async function runFlushOutbox(
       };
     }
 
-    removeOutboxEntries(uid, batch, storage, getNow());
+    const remainingAfterBatch = removeOutboxEntries(uid, batch, storage, getNow());
+    // 模擬考補送成功後（該場所有題目皆已清空），補寫本機入帳旗標，重開成績頁不再重覆計次（16c #10）
+    if (flagStore) {
+      const batchFlags = new Set<string>();
+      for (const item of batch) {
+        if (item.recordedFlag && item.recordedFlag.startsWith(userRecordedFlagPrefix)) {
+          batchFlags.add(item.recordedFlag);
+        }
+      }
+      if (batchFlags.size > 0) {
+        const remainingFlags = new Set(
+          remainingAfterBatch
+            .map((e) => e.recordedFlag)
+            .filter((f): f is string => typeof f === "string" && f.length > 0),
+        );
+        for (const flag of batchFlags) {
+          if (!remainingFlags.has(flag)) {
+            try {
+              flagStore.setItem(flag, "1");
+            } catch {
+              // 無痕或停用 storage 時略過
+            }
+          }
+        }
+      }
+    }
     flushed += batch.length;
     onBatchSuccess?.();
   }

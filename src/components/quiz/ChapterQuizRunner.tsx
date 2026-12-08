@@ -16,10 +16,14 @@ import {
 } from "lucide-react";
 import { QuestionCard } from "./QuestionCard";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
+import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswers, type AnswerRow } from "@/lib/actions";
+import { BEFORE_AUTH_RELOAD_EVENT } from "@/lib/auth-sync";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
+  ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
   ANSWER_SAVE_STATUS_COPY,
+  clearOutboxInFlight,
   enqueueOutbox,
   readOutbox,
   removeOutboxEntries,
@@ -206,6 +210,13 @@ function ChapterQuizRunnerInner({
   const recordedRef = useRef<Set<string>>(new Set());
   const mountedRef = useRef(true);
   const roundRef = useRef(0);
+  // 鎖定這輪作答開始時的預期帳號，避免其他分頁換帳號後把舊作答掛到新帳號
+  const boundUserIdRef = useRef<string | null>(effectiveUserId ?? null);
+  const skipBeforeUnloadRef = useRef(false);
+  /** 正在送出中且已安全寫入 outbox 的批次（pagehide 關頁時立刻解除送出中標記，讓下次進站立刻補送） */
+  const inFlightOutboxRef = useRef<Array<{ uid: string; items: Array<{ questionId: string; at: number }> }>>([]);
+  /** 無法寫入 localStorage（如無痕滿載）且尚在送出中的批次數；> 0 時維持 beforeunload 關頁提醒 */
+  const inFlightMemoryOnlyRef = useRef(0);
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -223,11 +234,14 @@ function ChapterQuizRunnerInner({
     recordOnLeave,
   });
   useLayoutEffect(() => {
+    if (!boundUserIdRef.current && effectiveUserId) {
+      boundUserIdRef.current = effectiveUserId;
+    }
     latest.current = {
       answers,
       recordedChoice,
       isLoggedIn,
-      userId: effectiveUserId,
+      userId: boundUserIdRef.current ?? effectiveUserId,
       mode,
       finished,
       recordOnLeave,
@@ -245,43 +259,112 @@ function ChapterQuizRunnerInner({
 
   const flush = useCallback(() => {
     const rows = pendingRows();
-    if (!latest.current.isLoggedIn || rows.length === 0) return;
-    const currentRound = roundRef.current;
     const uid = latest.current.userId;
+    if (!latest.current.isLoggedIn || !uid || rows.length === 0) return;
+    const currentRound = roundRef.current;
     const submittedAt = Date.now();
+    const batchItems = rows.map((r) => ({ questionId: r.questionId, at: submittedAt }));
+    // 16c #16：按交卷時先同步將答案寫進該帳號 outbox（標成「送出中」），送出成功才移除；
+    // 只有寫入 outbox 成功（答案已安全落盤）才能在送出完成前解除 beforeunload 關頁提醒
+    const preEnqueued = enqueueOutbox(
+      uid,
+      rows.map((r) => ({
+        questionId: r.questionId,
+        selectedOption: r.selectedOption,
+        at: submittedAt,
+        inFlightUntil: submittedAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
+      })),
+    );
+    const inFlightRecord = preEnqueued.written ? { uid, items: batchItems } : null;
+    if (inFlightRecord) {
+      inFlightOutboxRef.current.push(inFlightRecord);
+    } else {
+      inFlightMemoryOnlyRef.current += 1;
+    }
     rows.forEach((r) => recordedRef.current.add(r.questionId));
     if (mountedRef.current) setSaveStatus("saving");
     void (async () => {
       let ok = false;
+      let reason: string | undefined;
       try {
-        const result = await submitAnswers(rows, latest.current.mode);
+        const result = await submitAnswers(rows, latest.current.mode, uid);
         ok = result.ok;
+        reason = result.reason;
       } catch {
         ok = false;
       }
+      if (inFlightRecord) {
+        inFlightOutboxRef.current = inFlightOutboxRef.current.filter((x) => x !== inFlightRecord);
+      } else {
+        inFlightMemoryOnlyRef.current = Math.max(0, inFlightMemoryOnlyRef.current - 1);
+      }
       if (ok) {
-        // 同一題成功送出較新的作答後，清除 outbox 裡較舊的同題暫存，避免日後補送蓋回舊答案
-        removeOutboxEntries(
-          uid,
-          rows.map((r) => ({ questionId: r.questionId, at: submittedAt })),
-        );
+        // 同一題成功送出較新的作答後，清除 outbox 裡這批與更舊的同題暫存，避免日後補送蓋回舊答案
+        removeOutboxEntries(uid, batchItems);
         markAnswersDirty();
         if (mountedRef.current && roundRef.current === currentRound) {
           setSaveStatus("saved");
         }
       } else {
-        const { written } = enqueueOutbox(
-          uid,
-          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
-        );
+        let persisted = preEnqueued.written;
+        if (persisted) {
+          clearOutboxInFlight(uid, batchItems);
+        } else {
+          const retryEnq = enqueueOutbox(
+            uid,
+            rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
+          );
+          persisted = retryEnq.written;
+        }
+        if (reason === ACCOUNT_CHANGED_REASON) {
+          // 帳號已變更：答案保留在原帳號 outbox，停止本輪重試
+          if (mountedRef.current && roundRef.current === currentRound) {
+            setSaveStatus(persisted ? "account_changed" : "failed");
+          }
+          return;
+        }
         if (roundRef.current === currentRound) {
           rows.forEach((r) => recordedRef.current.delete(r.questionId));
         }
         if (mountedRef.current && roundRef.current === currentRound) {
-          setSaveStatus(written ? "queued" : "failed");
+          setSaveStatus(persisted ? "queued" : "failed");
         }
       }
     })();
+  }, [pendingRows]);
+
+  // 跨分頁登出／換帳號強制重載前，先把未送出的答案存進原帳號 outbox（並解除送出中標記），再放行重載
+  useEffect(() => {
+    const onBeforeAuthReload = () => {
+      for (const rec of inFlightOutboxRef.current) {
+        clearOutboxInFlight(rec.uid, rec.items);
+      }
+      inFlightOutboxRef.current = [];
+      const rows = pendingRows();
+      const uid = latest.current.userId;
+      if (latest.current.isLoggedIn && uid && rows.length > 0) {
+        const nowTs = Date.now();
+        enqueueOutbox(
+          uid,
+          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: nowTs })),
+        );
+        rows.forEach((r) => recordedRef.current.add(r.questionId));
+      }
+      skipBeforeUnloadRef.current = true;
+    };
+    const onPageHide = () => {
+      // 交卷後立即關頁：把剛暫存的「送出中」標記立即清掉，讓下次開頁立刻補送而不必等 TTL
+      for (const rec of inFlightOutboxRef.current) {
+        clearOutboxInFlight(rec.uid, rec.items);
+      }
+      inFlightOutboxRef.current = [];
+    };
+    window.addEventListener(BEFORE_AUTH_RELOAD_EVENT, onBeforeAuthReload);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener(BEFORE_AUTH_RELOAD_EVENT, onBeforeAuthReload);
+      window.removeEventListener("pagehide", onPageHide);
+    };
   }, [pendingRows]);
 
   // 若結果頁停在「先存在這台裝置」，之後恢復連線由 AnswerOutboxSync 補送成功時即時更新狀態
@@ -310,9 +393,15 @@ function ChapterQuizRunnerInner({
     [flush],
   );
 
-  // 關閉分頁或重新整理前提醒(瀏覽器只會顯示它自己的通用訊息)
+  // 關閉分頁或重新整理前提醒(瀏覽器只會顯示它自己的通用訊息)：
+  // 答案已安全寫進 outbox 後才解除；若無法寫入 outbox 且請求仍在送出中，維持關頁提醒（16c #16）
   useEffect(() => {
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (skipBeforeUnloadRef.current) return;
+      if (inFlightMemoryOnlyRef.current > 0) {
+        e.preventDefault();
+        return;
+      }
       if (!latest.current.finished && pendingRows().length > 0) e.preventDefault();
     };
     window.addEventListener("beforeunload", onBeforeUnload);
@@ -567,7 +656,7 @@ function ChapterQuizRunnerInner({
               className={`mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-meta ${
                 saveStatus === "failed"
                   ? "text-incorrect-ink"
-                  : saveStatus === "queued"
+                  : saveStatus === "queued" || saveStatus === "account_changed"
                     ? "text-warning-ink"
                     : "text-ink-muted"
               }`}

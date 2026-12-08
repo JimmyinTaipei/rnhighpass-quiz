@@ -41,7 +41,7 @@ export async function generateMetadata(
 }
 
 export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[paper]/[group]">) {
-  const params = await props.params;
+  const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
   const rawPaper = safeDecodeURIComponent(params.paper);
   const groupId = safeDecodeURIComponent(params.group);
   const paper = rawPaper !== null ? parsePaperSlug(rawPaper) : null;
@@ -50,6 +50,9 @@ export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[pa
   // 已登入者以 userId 區隔本機存檔並於交卷直接記進帳號
   const mockSite = isMockOnly();
   const user = !mockSite ? await getCurrentUser() : null;
+  const rawAdopt = searchParams.adopt;
+  const adoptNonce =
+    typeof rawAdopt === "string" ? rawAdopt : Array.isArray(rawAdopt) ? rawAdopt[0] : undefined;
 
   const questions = await getMockExamPaper(paper, groupId);
   if (questions.length === 0) notFound();
@@ -63,6 +66,7 @@ export default async function MockExamPaperPage(props: PageProps<"/mock-exam/[pa
       questions={questions}
       simplified={!mockSite}
       userId={user?.id}
+      adoptNonce={adoptNonce}
     />
   );
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BookmarkCheck,
   ChevronLeft,
@@ -13,8 +14,11 @@ import {
   Pencil,
 } from "lucide-react";
 import { isAnswerCorrect, OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
+import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswers } from "@/lib/actions";
+import { subscribeAuthSync } from "@/lib/auth-sync";
 import {
+  ANSWER_OUTBOX_FLUSHED_EVENT,
   enqueueOutbox,
   flushOutbox,
   readOutbox,
@@ -28,10 +32,12 @@ import {
   clearAdoptIntent,
   clearMatchingGuestSession,
   clearSession,
+  createAdoptNonce,
   createSession,
   gradeSession,
   GUEST_STORAGE_SCOPE,
   loadSession,
+  mockExamRecordedFlagKey,
   remainingMs,
   resolveSessionForUser,
   saveAdoptIntent,
@@ -65,6 +71,8 @@ interface MockExamSessionProps {
   simplified?: boolean;
   /** 主站模擬考登入使用者 id，用於區隔共用電腦的 localStorage 存檔；未登入時退回 "guest" */
   userId?: string;
+  /** 網址 query 的一次性承接代碼（?adopt=<nonce>），由 server page 讀入 */
+  adoptNonce?: string;
 }
 
 type Phase = "confirm" | "scoreOptions" | "waiting" | "exam" | "overview" | "ended" | "result";
@@ -93,7 +101,7 @@ function recordedFlagKey(
   groupId: string,
   startedAt: number,
 ): string {
-  return `mock-exam:recorded:${storageScope ?? "guest"}:${paperSlug}:${groupId}:${startedAt}`;
+  return mockExamRecordedFlagKey(storageScope, paperSlug, groupId, startedAt);
 }
 
 function isRecordedInStorage(flag: string): boolean {
@@ -125,9 +133,10 @@ function restore(
   simplified: boolean,
   userId?: string,
   storageScope?: string,
+  adoptNonce?: string,
 ): InitialState {
   const resolved = simplified
-    ? resolveSessionForUser(paperSlug, groupId, questions, userId)
+    ? resolveSessionForUser(paperSlug, groupId, questions, userId, { adoptNonce })
     : {
         session: loadSession(paperSlug, groupId, questions, storageScope),
         adoptedFromGuest: false,
@@ -222,11 +231,14 @@ function ExamRunner({
   questions,
   simplified = false,
   userId,
+  adoptNonce,
   storageScope,
 }: MockExamSessionProps & { storageScope?: string }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const canSaveToAccount = simplified && Boolean(userId);
   const [initial] = useState(() =>
-    restore(paperSlug, groupId, questions, simplified, userId, storageScope),
+    restore(paperSlug, groupId, questions, simplified, userId, storageScope, adoptNonce),
   );
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [session, setSession] = useState<ExamSession | null>(initial.session);
@@ -281,6 +293,7 @@ function ExamRunner({
   const recordedSessionsRef = useRef<Set<string>>(new Set());
   const mountedRef = useRef(true);
   const activeFlagRef = useRef<string | null>(null);
+  const skipBeforeUnloadRef = useRef(false);
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -288,16 +301,79 @@ function ExamRunner({
     };
   }, []);
 
-  // 過期或與本卷 guest 存檔不一致的登入意圖標記在 effect 清除，維持 resolveSessionForUser 純讀取
+  // 頁面載入後（無論承接成功與否）一次性清除 intent 並拿掉網址上的 adopt 參數；
+  // 若為自動承接，先寫入 user scope 再清 intent，確保 StrictMode 與軟導覽安全
   useEffect(() => {
-    if (canSaveToAccount && initial.staleAdoptIntent) {
+    if (!simplified) return;
+    if (canSaveToAccount && initial.adoptedFromGuest && initial.session) {
+      saveSession(paperSlug, groupId, initial.session, storageScope);
+    }
+    const params = new URLSearchParams(window.location.search);
+    const hasAdoptParam = params.has("adopt");
+    if (hasAdoptParam) {
+      params.delete("adopt");
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      clearAdoptIntent();
+    } else if (canSaveToAccount && (initial.adoptedFromGuest || initial.staleAdoptIntent)) {
       clearAdoptIntent();
     }
-  }, [canSaveToAccount, initial.staleAdoptIntent]);
+  }, [simplified, canSaveToAccount, initial.adoptedFromGuest, initial.staleAdoptIntent, initial.session, paperSlug, groupId, storageScope, pathname, router]);
+
+  // 主站模擬考不在 (site)/layout 內：自行監聽跨分頁登出／換帳號與 bfcache pageshow，確保重載清掉前一位畫面
+  useEffect(() => {
+    if (!canSaveToAccount || !userId) return;
+    let reloading = false;
+    const triggerReload = () => {
+      if (reloading) return;
+      reloading = true;
+      const cur = sessionRef.current;
+      if (cur?.finishedAt) {
+        const flag = recordedFlagKey(storageScope, paperSlug, groupId, cur.startedAt);
+        if (!isRecordedInStorage(flag)) {
+          const rows = questions.flatMap((q) => {
+            const selected = cur.answers[q.id];
+            return selected
+              ? [{ questionId: q.id, selectedOption: selected, at: Date.now(), recordedFlag: flag }]
+              : [];
+          });
+          if (rows.length > 0) enqueueOutbox(userId, rows);
+        }
+      }
+      skipBeforeUnloadRef.current = true;
+      window.location.reload();
+    };
+
+    const unsubscribe = subscribeAuthSync((msg) => {
+      if (msg.type === "uid-changed" && msg.nextUserId !== userId) {
+        triggerReload();
+      } else if (msg.type === "uid-active" && msg.userId !== userId) {
+        triggerReload();
+      }
+    });
+
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      void fetch("/api/me", { cache: "no-store" })
+        .then((res) => (res.ok ? (res.json() as Promise<{ loggedIn?: boolean; userId?: string | null }>) : null))
+        .then((data) => {
+          if (!data) return;
+          const nextUid = data.loggedIn ? (data.userId ?? null) : null;
+          if (nextUid !== userId) triggerReload();
+        })
+        .catch(() => {});
+    };
+    window.addEventListener("pageshow", onPageShow);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [canSaveToAccount, userId, storageScope, paperSlug, groupId, questions]);
 
   const finishedAt = session?.finishedAt;
   useEffect(() => {
-    if (!canSaveToAccount || !session || !finishedAt) return;
+    if (!canSaveToAccount || !userId || !session || !finishedAt) return;
     if (adoptedFromGuest) {
       saveSession(paperSlug, groupId, session, storageScope);
     }
@@ -330,9 +406,11 @@ function ExamRunner({
     const submittedAt = Date.now();
     void (async () => {
       let ok = false;
+      let reason: string | undefined;
       try {
-        const result = await submitAnswers(rows, "mock");
+        const result = await submitAnswers(rows, "mock", userId);
         ok = result.ok;
+        reason = result.reason;
       } catch {
         ok = false;
       }
@@ -366,8 +444,20 @@ function ExamRunner({
       } else {
         const { written } = enqueueOutbox(
           userId,
-          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: submittedAt })),
+          rows.map((r) => ({
+            questionId: r.questionId,
+            selectedOption: r.selectedOption,
+            at: submittedAt,
+            recordedFlag: flag,
+          })),
         );
+        if (reason === ACCOUNT_CHANGED_REASON) {
+          // 帳號已變更：答案保留在原帳號 outbox、不寫入帳旗標，停止本輪重試
+          if (mountedRef.current && activeFlagRef.current === flag) {
+            setSaveStatus(written ? "account_changed" : "failed");
+          }
+          return;
+        }
         recordedSessionsRef.current.delete(flag);
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus(written ? "queued" : "failed");
@@ -376,46 +466,67 @@ function ExamRunner({
     })();
   }, [canSaveToAccount, adoptedFromGuest, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
 
-  // 若使用者仍停在成績頁且恢復連線，自動補送 outbox 並更新狀態
+  // 若使用者仍停在成績頁且恢復連線（或由全站補送完成），自動補送 outbox 並更新狀態
   useEffect(() => {
     if (!canSaveToAccount || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
     const answeredIds = questions.filter((q) => Boolean(session.answers[q.id])).map((q) => q.id);
+
+    const markSyncedIfCleared = () => {
+      const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
+      if (isRecordedInStorage(flag) || answeredIds.every((id) => !remainingIds.has(id))) {
+        try {
+          localStorage.setItem(flag, "1");
+        } catch {
+          // ignore
+        }
+        const clearedGuest = clearMatchingGuestSession(
+          paperSlug,
+          groupId,
+          questions,
+          session.startedAt,
+          finishedAt,
+        );
+        if (adoptedFromGuest || clearedGuest) {
+          clearAdoptIntent();
+        }
+        recordedSessionsRef.current.add(flag);
+        if (mountedRef.current && activeFlagRef.current === flag) {
+          setSaveStatus("saved");
+          if (adoptedFromGuest || clearedGuest) {
+            setAdoptedSaved(true);
+          }
+        }
+      }
+    };
+
     const onOnline = () => {
-      if (readOutbox(userId).length === 0) return;
+      if (readOutbox(userId).length === 0) {
+        markSyncedIfCleared();
+        return;
+      }
       void flushOutbox(userId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
       }).then((res) => {
-        if (!res.ok) return;
-        const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
-        if (answeredIds.every((id) => !remainingIds.has(id))) {
-          try {
-            localStorage.setItem(flag, "1");
-          } catch {
-            // ignore
+        if (!res.ok) {
+          if (
+            res.reason === ACCOUNT_CHANGED_REASON &&
+            mountedRef.current &&
+            activeFlagRef.current === flag
+          ) {
+            setSaveStatus("account_changed");
           }
-          const clearedGuest = clearMatchingGuestSession(
-            paperSlug,
-            groupId,
-            questions,
-            session.startedAt,
-            finishedAt,
-          );
-          if (adoptedFromGuest || clearedGuest) {
-            clearAdoptIntent();
-          }
-          recordedSessionsRef.current.add(flag);
-          if (mountedRef.current && activeFlagRef.current === flag) {
-            setSaveStatus("saved");
-            if (adoptedFromGuest || clearedGuest) {
-              setAdoptedSaved(true);
-            }
-          }
+          return;
         }
+        markSyncedIfCleared();
       });
     };
     window.addEventListener("online", onOnline);
-    return () => window.removeEventListener("online", onOnline);
+    window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, markSyncedIfCleared);
+    };
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
   const inProgress = phase === "exam" || phase === "overview";
@@ -452,7 +563,10 @@ function ExamRunner({
   // 作答中離開頁面時提醒(進度有存，但避免誤觸)
   useEffect(() => {
     if (!inProgress) return;
-    const handler = (e: BeforeUnloadEvent) => e.preventDefault();
+    const handler = (e: BeforeUnloadEvent) => {
+      if (skipBeforeUnloadRef.current) return;
+      e.preventDefault();
+    };
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
   }, [inProgress]);
@@ -648,13 +762,16 @@ function ExamRunner({
         onBeforeLogin={
           simplified && !userId && session.finishedAt !== null
             ? () => {
+                const nonce = createAdoptNonce();
                 saveAdoptIntent({
                   paperSlug,
                   groupId,
                   startedAt: session.startedAt,
                   finishedAt: session.finishedAt!,
                   createdAt: Date.now(),
+                  nonce,
                 });
+                return `/mock-exam/${paperSlug}/${groupId}?adopt=${encodeURIComponent(nonce)}`;
               }
             : undefined
         }

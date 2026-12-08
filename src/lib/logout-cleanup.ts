@@ -1,3 +1,5 @@
+import { clearOutbox, type StorageLike } from "./answer-outbox";
+import { clearUserMockExamStorage, type KeyedStorageLike } from "./mock-exam/session";
 import { clearReadingPositions } from "./reading-position";
 import { clearRecentQuizzes } from "./recent-quiz";
 
@@ -86,4 +88,55 @@ export function clearLocalActivityOnLogout(options?: {
   } catch {
     // ignore
   }
+}
+
+/**
+ * 清除目前分頁自己的 sessionStorage 活動鍵並通知本分頁記憶體（搜尋近期紀錄、閱讀位置、進度快取等），
+ * 供其他分頁收到跨分頁登出／換帳號通知時呼叫，不重複寫刪共用 localStorage 鍵。
+ */
+export function clearTabActivityOnAccountChange(options?: {
+  sessionStorage?: RemovableStorageLike | null;
+}): void {
+  if (options) {
+    for (const key of LOGOUT_CLEAR_SESSION_KEYS) {
+      try {
+        options.sessionStorage?.removeItem(key);
+      } catch {
+        // ignore
+      }
+    }
+    return;
+  }
+
+  if (typeof window === "undefined") return;
+
+  clearRecentQuizzes();
+  clearReadingPositions();
+
+  try {
+    for (const key of LOGOUT_CLEAR_SESSION_KEYS) {
+      window.sessionStorage.removeItem(key);
+    }
+  } catch {
+    // ignore
+  }
+
+  try {
+    window.dispatchEvent(new Event(LOCAL_ACTIVITY_CLEARED_EVENT));
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * 共用電腦登出時可選：一併清除該帳號留在本機的待補送作答佇列、模擬考存檔與入帳旗標。
+ * 不影響其他帳號與未登入 guest 存檔。
+ */
+export function clearUserDeviceAnswersOnLogout(
+  userId: string | null | undefined,
+  storage?: (StorageLike & KeyedStorageLike) | null,
+): void {
+  if (!userId || !userId.trim()) return;
+  clearOutbox(userId, storage);
+  clearUserMockExamStorage(userId, storage);
 }

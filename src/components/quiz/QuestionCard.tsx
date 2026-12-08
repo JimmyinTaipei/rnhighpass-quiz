@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
+import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswer } from "@/lib/actions";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
@@ -120,7 +121,7 @@ export function QuestionCard({
     (revealAnswer as OptionKey | undefined) ?? null,
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected;
-  const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed">("idle");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
   const [isPending, startTransition] = useTransition();
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
@@ -177,12 +178,16 @@ export function QuestionCard({
 
   function persistAnswer(key: OptionKey, correct: boolean) {
     const uid = effectiveUserId;
+    // expectedUserId 為空（未登入）時維持現行行為：不送出
+    if (!uid) return;
     startTransition(async () => {
       const submittedAt = Date.now();
       let ok = false;
+      let reason: string | undefined;
       try {
-        const result = await submitAnswer(question.id, key, correct, mode);
+        const result = await submitAnswer(question.id, key, correct, mode, uid);
         ok = result.ok;
+        reason = result.reason;
       } catch {
         ok = false;
       }
@@ -194,7 +199,11 @@ export function QuestionCard({
         const { written } = enqueueOutbox(uid, [
           { questionId: question.id, selectedOption: key, at: submittedAt },
         ]);
-        setSaveStatus(written ? "queued" : "failed");
+        if (reason === ACCOUNT_CHANGED_REASON) {
+          setSaveStatus(written ? "account_changed" : "failed");
+        } else {
+          setSaveStatus(written ? "queued" : "failed");
+        }
       }
     });
   }
@@ -210,9 +219,9 @@ export function QuestionCard({
     const correct = isAnswerCorrect(question.answer, key);
     onAnswered?.(key, correct);
 
-    if (isLoggedIn) {
+    if (isLoggedIn && effectiveUserId) {
       persistAnswer(key, correct);
-    } else if (!correct && viewerReady) {
+    } else if (!isLoggedIn && !correct && viewerReady) {
       setLocalWrongLoginHint(claimFirstWrongHintForScope(pathname, { ready: viewerReady }));
     }
   }
@@ -399,6 +408,11 @@ export function QuestionCard({
           {!isPending && saveStatus === "queued" && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
               {ANSWER_SAVE_STATUS_COPY.queued}
+            </p>
+          )}
+          {!isPending && saveStatus === "account_changed" && (
+            <p role="status" className="mt-2 text-meta text-warning-ink">
+              {ANSWER_SAVE_STATUS_COPY.account_changed}
             </p>
           )}
           {!isPending && saveStatus === "failed" && (

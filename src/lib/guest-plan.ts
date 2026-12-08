@@ -6,13 +6,14 @@ import {
   DEFAULT_NATIONAL_PLAN_TITLE,
   MAX_ACTIVE_SCHOOL_PLANS,
   MAX_SCHOOL_PLAN_TITLE_LEN,
+  createStableGuestPlanId,
   isExamDatePast,
   isValidIsoDate,
   normalizeNationalScope,
   normalizeSchoolScope,
   parseGuestArchivedNationalPlansPayload,
-  parseGuestPlanPayload,
-  parseGuestSchoolPlansPayload,
+  parseGuestPlanPayloadWithMeta,
+  parseGuestSchoolPlansPayloadWithMeta,
   sortArchivedPlans,
   type NationalPlan,
   type NationalPlanScope,
@@ -54,7 +55,7 @@ function notifySchool() {
   schoolListeners.forEach((l) => l());
 }
 
-/** 讀取本機暫存的未登入國考目標（SSR／無痕不可寫／格式損毀時回 null） */
+/** 讀取本機暫存的未登入國考目標（SSR／無痕不可寫／格式損毀時回 null；舊資料缺少 ID 時補上並寫回） */
 export function readGuestPlan(): UserPlan | null {
   if (typeof window === "undefined") return null;
   let raw: string | null = null;
@@ -70,7 +71,17 @@ export function readGuestPlan(): UserPlan | null {
     return null;
   }
   try {
-    cachedPlan = parseGuestPlanPayload(JSON.parse(raw));
+    const { plan, needsIdBackfill } = parseGuestPlanPayloadWithMeta(JSON.parse(raw));
+    cachedPlan = plan;
+    if (plan && needsIdBackfill) {
+      const serialized = JSON.stringify(plan);
+      cachedRaw = serialized;
+      try {
+        window.localStorage.setItem(GUEST_PLAN_STORAGE_KEY, serialized);
+      } catch {
+        // 儲存空間受限時維持本次記憶體結果
+      }
+    }
   } catch {
     cachedPlan = null;
   }
@@ -84,8 +95,7 @@ export function saveGuestPlan(input: {
 }): UserPlan {
   const prev = readGuestPlan();
   const nowIso = new Date().toISOString();
-  const id =
-    prev?.id ?? `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const id = prev?.id ?? createStableGuestPlanId("local-national");
   const next: UserPlan = {
     id,
     kind: "national",
@@ -345,7 +355,7 @@ function writeGuestSchoolPlans(list: SchoolPlan[]): void {
   notifySchool();
 }
 
-/** 讀取本機暫存的未登入學校考試清單（含進行中與已結束） */
+/** 讀取本機暫存的未登入學校考試清單（含進行中與已結束；舊資料缺少 ID 時自動補寫穩定 ID） */
 export function readGuestSchoolPlans(): SchoolPlan[] {
   if (typeof window === "undefined") return EMPTY_SCHOOL_PLANS;
   let raw: string | null = null;
@@ -361,8 +371,17 @@ export function readGuestSchoolPlans(): SchoolPlan[] {
     return EMPTY_SCHOOL_PLANS;
   }
   try {
-    const parsed = parseGuestSchoolPlansPayload(JSON.parse(raw));
-    cachedSchoolPlans = parsed.length > 0 ? parsed : EMPTY_SCHOOL_PLANS;
+    const { plans, needsIdBackfill } = parseGuestSchoolPlansPayloadWithMeta(JSON.parse(raw));
+    cachedSchoolPlans = plans.length > 0 ? plans : EMPTY_SCHOOL_PLANS;
+    if (plans.length > 0 && needsIdBackfill) {
+      const serialized = JSON.stringify(plans);
+      cachedSchoolRaw = serialized;
+      try {
+        window.localStorage.setItem(GUEST_SCHOOL_PLANS_STORAGE_KEY, serialized);
+      } catch {
+        // 儲存空間受限時維持本次記憶體結果
+      }
+    }
   } catch {
     cachedSchoolPlans = EMPTY_SCHOOL_PLANS;
   }
@@ -453,7 +472,7 @@ export function saveGuestSchoolPlan(
   }
 
   const created: SchoolPlan = {
-    id: `local-school-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    id: createStableGuestPlanId("local-school"),
     kind: "school",
     title,
     examDate,
@@ -470,6 +489,16 @@ export function saveGuestSchoolPlan(
 export function deleteGuestSchoolPlan(planId: string): void {
   const current = readGuestSchoolPlans();
   const next = current.filter((p) => p.id !== planId);
+  if (next.length === current.length) return;
+  writeGuestSchoolPlans(next);
+}
+
+/** 依指定 ID 批次移除本機學校考試目標（僅移除已匯入或重複項目，未匯入項目完整保留） */
+export function removeGuestSchoolPlansByIds(planIds: readonly string[]): void {
+  if (planIds.length === 0) return;
+  const removeSet = new Set(planIds);
+  const current = readGuestSchoolPlans();
+  const next = current.filter((p) => !removeSet.has(p.id));
   if (next.length === current.length) return;
   writeGuestSchoolPlans(next);
 }

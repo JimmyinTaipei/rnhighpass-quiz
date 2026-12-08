@@ -11,8 +11,8 @@ interface GoogleLoginButtonProps {
   /** 大尺寸時的層級：首頁「開始讀書」才是主要動作，登入用白底的次要樣式。
    *  主要樣式和全站主要按鈕一樣用粉彩底深字(深藍實心看起來比主要按鈕還重，會搶走層級) */
   tone?: 'primary' | 'secondary'
-  /** 點擊登入前執行的選填回呼（例：寫入本機承接意圖標記），不影響其他呼叫點 */
-  onBeforeLogin?: () => void
+  /** 點擊登入前執行的選填回呼（例：寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑），不影響其他呼叫點 */
+  onBeforeLogin?: () => string | void
 }
 
 export function GoogleLoginButton({ next, compact = false, tone = 'primary', onBeforeLogin }: GoogleLoginButtonProps) {
@@ -22,7 +22,8 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary', onB
 
   const handleLogin = async () => {
     if (pending) return
-    onBeforeLogin?.()
+    const nextOverride = onBeforeLogin?.()
+    const resolvedNext = typeof nextOverride === 'string' && nextOverride ? nextOverride : next
     setPending(true)
     setError(null)
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -30,7 +31,7 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary', onB
       const { createClient } = await import('@/lib/supabase')
       const supabase = createClient()
       const callback = new URL('/auth/callback', window.location.origin)
-      if (next) callback.searchParams.set('next', next)
+      if (resolvedNext) callback.searchParams.set('next', resolvedNext)
       const result = await Promise.race([
         supabase.auth.signInWithOAuth({
           provider: 'google',
