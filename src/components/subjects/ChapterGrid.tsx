@@ -37,7 +37,6 @@ export function ChapterGrid({
   return (
     <main data-group={group} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <PageHeader
-        subtitle="科目"
         title={<span className="text-subj-deep">{subject.name}</span>}
         // 2026-12-04 使用者：總覽不寫「N 章・主章 N 題」；兩顆鈕放標題同一行右側，「前往刷題」用考科深色底
         actions={
@@ -75,28 +74,30 @@ export function ChapterGrid({
               href={`/chapters/${c.id}`}
               className="flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70"
             >
-              <span className="min-w-0">
-                <span className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-meta font-medium text-subj-accent tabular-nums">
-                    {c.chapter_no}
+              {/* 左：章號＋學校考試標記＋章名；右上：歷年／近 5 年題數（上下兩行，靠右） */}
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-meta font-medium text-subj-accent tabular-nums">
+                      {c.chapter_no}
+                    </span>
+                    <SchoolPlanChapterBadge chapterId={c.id} />
                   </span>
-                  <SchoolPlanChapterBadge chapterId={c.id} />
+                  <span className="mt-0.5 block text-ui font-medium text-subj-deep">{c.title}</span>
                 </span>
-                <span className="mt-0.5 block text-ui font-medium text-subj-deep">{c.title}</span>
-              </span>
-
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta tabular-nums">
-                <span
-                  className="rounded-full bg-subj-light px-2 py-0.5 font-medium text-subj-ink"
-                  title={questionCountText("S2", count)}
-                >
-                  歷年 {count.toLocaleString("zh-TW")} 題
-                </span>
-                {recent5 !== null && (
-                  <span className="text-ink-muted" title={recentRangeTitle}>
-                    近 5 年 {recent5.toLocaleString("zh-TW")} 題
+                <span className="flex shrink-0 flex-col items-end gap-1 text-meta tabular-nums">
+                  <span
+                    className="rounded-full bg-subj-light px-2 py-0.5 font-medium text-subj-ink"
+                    title={questionCountText("S2", count)}
+                  >
+                    歷年 {count.toLocaleString("zh-TW")} 題
                   </span>
-                )}
+                  {recent5 !== null && (
+                    <span className="text-ink-muted" title={recentRangeTitle}>
+                      近 5 年 {recent5.toLocaleString("zh-TW")} 題
+                    </span>
+                  )}
+                </span>
               </span>
 
               <ProgressMeter

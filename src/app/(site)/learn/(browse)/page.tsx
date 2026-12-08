@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Library } from "lucide-react";
 import { ContinueLastVisit } from "@/components/learn/ContinueLastVisit";
 import { SoonBadge } from "@/components/learn/SoonBadge";
+import { SearchBox } from "@/components/search/SearchBox";
 import { PageHeader } from "@/components/ui/page";
 import { ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
 import { learnNavGroups, type LearnNavGroup } from "@/lib/knowledge/nav";
@@ -31,9 +32,10 @@ function RowList({ group }: { group: LearnNavGroup }) {
               r.soon ? (
                 <SoonBadge />
               ) : (
-                <>
-                  {r.pages} 篇{r.questions > 0 && `・${unionCountText(r.questions)}`}
-                </>
+                // 20b：列上只寫「26 篇・659 題」，口徑（不重複）放 title
+                <span title={r.questions > 0 ? unionCountText(r.questions) : undefined}>
+                  {r.pages} 篇{r.questions > 0 && `・${r.questions.toLocaleString("zh-TW")} 題`}
+                </span>
               )
             }
           />
@@ -63,10 +65,10 @@ export default async function LearnPage(props: PageProps<"/learn">) {
             <Library className="text-blue-accent" aria-hidden /> 知識庫
           </span>
         }
-        description="以知識點為單位整理、依系統分類，彼此互相連結。每一列標出知識頁篇數與相關國考題數。"
-        className="[&_h1]:max-md:sr-only"
+        className="mb-3 [&_h1]:max-md:sr-only"
       />
       <div>
+        <SearchBox scope="knowledge" className="mb-5 w-full" />
         <Suspense fallback={null}>
           <ContinueLastVisit />
         </Suspense>
