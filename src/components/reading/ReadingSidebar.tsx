@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -27,12 +27,10 @@ interface ReadingSidebarProps {
 }
 
 /**
- * 章節頁返回鍵的文字（批次 27d）。使用者暫定「回章節頁」；備案「<科名>全部章節」（例：藥理全部章節）。
- * 兩種寫法都截圖給使用者選，選定後把另一種刪掉。
+ * 章節頁返回鍵的文字（批次 27d）。使用者暫定「回章節頁」；備案「<科名>全部章節」（例：藥理全部章節），
+ * 兩種都截圖給使用者選，選定後改這裡（備案：`${subject.name}全部章節`）。
  */
-function chapterBackLabel(_subjectName: string): string {
-  return "回章節頁";
-}
+const CHAPTER_BACK_LABEL = "回章節頁";
 
 /**
  * 章節頁左側目錄(2026-12-04 改成跟知識頁目錄一致)：
@@ -58,7 +56,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 
   // 返回鍵一律回該科的科目頁（章節列表），不看瀏覽紀錄：用下拉換章會累積很多歷史，回上一頁只會在章之間來回
   useRegisterBackOverride(
-    subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: chapterBackLabel(subject.name) } : null,
+    subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: CHAPTER_BACK_LABEL } : null,
   );
 
   useEffect(() => {
@@ -78,7 +76,8 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
     ).flatMap((g) => g.chapters);
   }, [chapters, questionCounts, subject]);
 
-  const navValue = useMemo(() => ({ activeId, onNavigate: () => setDrawer(false) }), [activeId]);
+  const closeDrawer = useCallback(() => setDrawer(false), []);
+  const navValue = useMemo(() => ({ activeId, onNavigate: closeDrawer }), [activeId, closeDrawer]);
 
   if (!chapter || !subject) return null;
 
