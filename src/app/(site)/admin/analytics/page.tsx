@@ -54,6 +54,7 @@ export default async function AdminAnalyticsPage(props: PageProps<"/admin/analyt
         signups={d.signups}
         retention={d.retention}
         inactivity={d.inactivity}
+        loginOnly={d.loginOnly}
         users={d.users}
       />
     );

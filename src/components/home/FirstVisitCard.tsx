@@ -103,7 +103,7 @@ export function FirstVisitCardView({
       as="section"
       padding="sm"
       aria-labelledby={headingId}
-      className="w-full max-w-md space-y-3 text-left"
+      className="w-full space-y-3 text-left"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">

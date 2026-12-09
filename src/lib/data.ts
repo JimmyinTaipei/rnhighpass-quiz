@@ -434,17 +434,20 @@ export async function getAdminOverview(days: number) {
   };
 }
 
-/** 使用：註冊圖、月留存、最後活躍距今、使用者分佈（匿名） */
+/** 使用：註冊圖、月留存、最後活躍距今、只登入沒用過人數（0026）、使用者分佈（匿名） */
 export async function getAdminUsage(days: number) {
   const supabase = await createClient();
-  const [signups, retention, inactivity, users] = await Promise.all([
+  const [signups, retention, inactivity, users, loginOnly] = await Promise.all([
     supabase.rpc("admin_signup_daily", { days }),
     supabase.rpc("admin_retention_monthly"),
     supabase.rpc("admin_inactivity_buckets"),
     supabase.rpc("admin_user_summary"),
+    // migration 0026（批次 24a）：還沒套用時回 null，頁面隱藏這張卡；不併入 firstError
+    supabase.rpc("admin_login_only_users"),
   ]);
   return {
     error: firstError(signups, retention, inactivity, users),
+    loginOnly: loginOnly.error || typeof loginOnly.data !== "number" ? null : loginOnly.data,
     signups: (signups.data ?? []) as SignupDay[],
     retention: (retention.data ?? []) as RetentionMonth[],
     inactivity: (inactivity.data ?? []) as InactivityBucket[],

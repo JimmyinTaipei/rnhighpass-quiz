@@ -194,7 +194,7 @@ export default async function DevAdminAnalyticsPage(props: PageProps<"/dev/admin
     <AdminAnalyticsShell base={BASE} tab={tab} days={days} error={null}>
       {tab === "overview" && <OverviewTab days={days} totals={TOTALS} usage={fakeUsage(days)} signups30={fakeSignups(30)} />}
       {tab === "usage" && (
-        <UsageTab base={BASE} days={days} view={view} signups={fakeSignups(days)} retention={RETENTION} inactivity={INACTIVITY} users={USERS} />
+        <UsageTab base={BASE} days={days} view={view} signups={fakeSignups(days)} retention={RETENTION} inactivity={INACTIVITY} loginOnly={sp.loginonly === "0" ? null : 23} users={USERS} />
       )}
       {tab === "plans" && <PlansTab stats={PLAN_STATS} dates={PLAN_DATES} />}
       {tab === "content" && (

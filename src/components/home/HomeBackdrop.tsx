@@ -1,12 +1,62 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element -- 純裝飾的小封面，不需要 next/image 的最佳化 */
+
+import { useSyncExternalStore } from "react";
 
 /**
  * 首頁背景：比照社群圖(多保命/social)的御守主題——天空漸層、遠山、祥雲、青海波，
- * 再加幾本會輕輕漂浮的封面。全部是裝飾(aria-hidden)，動畫只動 transform，
+ * 手機再加兩本從海裡探頭的封面。全部是裝飾(aria-hidden)，動畫只動 transform，
  * prefers-reduced-motion 時停止(樣式見 globals.css 的「首頁背景」)。
  *
- * 父層需要 relative + isolate + overflow-hidden，這裡用 -z-10 墊在內容底下。
+ * 批次 24b：背景是 position: fixed（捲動時不動，海浪貼在畫面底）；父層要有 .home-stage
+ * （isolate＋clip-path，把固定背景剪回內容欄）。天空依台灣時間分四段（data-sky），
+ * 伺服器端先給 day，掛載後在瀏覽器端換，換的時候天空顏色 600ms 漸變。
  */
+
+export type Sky = "morning" | "day" | "dusk" | "night";
+
+/** 台灣時間的時段：05–10 早晨、11–15 白天、16–18 傍晚、19–04 夜晚 */
+export function skyForHour(hour: number): Sky {
+  if (hour >= 5 && hour < 11) return "morning";
+  if (hour >= 11 && hour < 16) return "day";
+  if (hour >= 16 && hour < 19) return "dusk";
+  return "night";
+}
+
+const SKIES: readonly Sky[] = ["morning", "day", "dusk", "night"];
+const hourFmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Taipei", hour: "numeric", hourCycle: "h23" });
+
+function currentSky(): Sky {
+  // 僅限本機開發預覽：?demo-sky=morning|day|dusk|night 強制指定時段
+  if (process.env.NODE_ENV === "development") {
+    const forced = new URLSearchParams(window.location.search).get("demo-sky");
+    const hit = SKIES.find((k) => k === forced);
+    if (hit) return hit;
+  }
+  return skyForHour(Number(hourFmt.format(new Date())) % 24);
+}
+
+const SKY_CHECK_MS = 10 * 60_000; // 首頁開著時每 10 分鐘檢查一次要不要換段
+
+function subscribeSky(onChange: () => void) {
+  const id = window.setInterval(onChange, SKY_CHECK_MS);
+  document.addEventListener("visibilitychange", onChange);
+  return () => {
+    window.clearInterval(id);
+    document.removeEventListener("visibilitychange", onChange);
+  };
+}
+
+function useSky(): Sky {
+  return useSyncExternalStore(subscribeSky, currentSky, () => "day");
+}
+
+// 夜晚的靜態星點（上半部天空；x、y 是百分比，位置固定不隨機，避免伺服器與瀏覽器不一致）
+const STARS: [number, number][] = [
+  [6, 8], [14, 22], [22, 6], [29, 30], [37, 14], [45, 4], [52, 26], [58, 11],
+  [66, 33], [73, 7], [80, 20], [88, 12], [93, 30], [11, 38], [41, 40], [84, 42],
+];
 
 const GOLD = "var(--hb-gold)"; // 御守 logo 的金邊，淺／深色值定義於 globals.css .home-backdrop
 const MID = "var(--hb-mid)";
@@ -109,9 +159,8 @@ function Mountains() {
   );
 }
 
-// 封面：詳解、題本、考古題各挑幾本(從多保命主站 assets/images/covers 複製並縮到 239×340)。
-// x/y/w/r：桌機位置、寬度、基本傾角；d/delay：漂浮週期與錯開。
-// tier：md = 平板以上就顯示(左右各一本)，其餘只在 lg 以上顯示；peek = 手機版從海裡探出頭的兩本。
+// 封面：手機版從海裡探出頭的兩本(從多保命主站 assets/images/covers 複製並縮到 239×340)。
+// 電腦、平板的漂浮封面會被卡片蓋住，批次 24b 拿掉。w/r：寬度、基本傾角；d/delay：漂浮週期與錯開。
 type Cover = {
   src: string;
   side: "left" | "right";
@@ -121,22 +170,23 @@ type Cover = {
   r: number;
   d: number;
   delay: number;
-  tier?: "md";
   peek?: "left" | "right";
 };
 
 const COVERS: Cover[] = [
-  { src: "/home-covers/01_explanation.jpg", side: "left", x: "7%", y: "10%", w: 116, r: -8, d: 7, delay: 0, tier: "md" },
-  { src: "/home-covers/03_workbook.jpg", side: "left", x: "15%", y: "38%", w: 100, r: 6, d: 8.5, delay: -3 },
   { src: "/home-covers/07_explanation.jpg", side: "left", x: "5%", y: "60%", w: 108, r: -4, d: 7.5, delay: -5, peek: "left" },
-  { src: "/home-covers/08_explanation.jpg", side: "right", x: "8%", y: "14%", w: 112, r: 7, d: 8, delay: -2, tier: "md" },
-  { src: "/home-covers/10_explanation.jpg", side: "right", x: "15%", y: "42%", w: 104, r: -6, d: 9, delay: -6 },
   { src: "/home-covers/past.jpg", side: "right", x: "5%", y: "62%", w: 108, r: 4, d: 7, delay: -1, peek: "right" },
 ];
 
 export function HomeBackdrop() {
+  const sky = useSky();
   return (
-    <div className="home-backdrop" aria-hidden="true">
+    <div className="home-backdrop" data-sky={sky} aria-hidden="true">
+      <div className="hb-stars">
+        {STARS.map(([x, y]) => (
+          <i key={`${x}-${y}`} style={{ left: `${x}%`, top: `${y}%` }} />
+        ))}
+      </div>
       <Mountains />
       <Cloud className="hb-cloud--a" />
       <Cloud className="hb-cloud--b" />
@@ -146,7 +196,6 @@ export function HomeBackdrop() {
         <div
           key={c.src}
           className="hb-cover"
-          data-tier={c.tier}
           data-peek={c.peek}
           style={
             {

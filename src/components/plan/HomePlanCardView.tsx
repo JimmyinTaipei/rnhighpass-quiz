@@ -2,21 +2,21 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronRight, Target } from "lucide-react";
+import { ChevronRight, Target } from "lucide-react";
+import { ProgressRing } from "@/components/home/ProgressRing";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
-import { Card, FOCUS, LinkButton, ProgressBar, SectionTitle } from "@/components/ui/primitives";
+import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
+import { FOCUS, LinkButton, ProgressBar } from "@/components/ui/primitives";
 import { daysUntilExam } from "@/data/exam-calendar";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import { useGuestPlan, useGuestSchoolPlans } from "@/lib/guest-plan";
 import {
-  MAX_HOME_SCHOOL_PLANS_VISIBLE,
   computeNationalPlanAnalytics,
   computeSchoolPlanAnalytics,
+  MAX_HOME_SCHOOL_PLANS_VISIBLE,
   countNationalPlanScope,
   fromCompactAnswerEntries,
   partitionSchoolPlans,
-  pickContinuePaper,
-  planContinueHref,
   sortActiveSchoolPlans,
   subjectIdToExamGroup,
   type CompactAnswerEntry,
@@ -25,30 +25,20 @@ import {
 } from "@/lib/plans";
 import { usePreferences } from "@/lib/preferences";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
-import { sittingLabel } from "@/lib/sitting-filter";
-import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER } from "@/lib/subject-groups";
+import { EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import { useIsClient } from "@/lib/use-is-client";
 import { cn } from "@/lib/utils";
 
-/** 尚未建立任何進行中目標時：首頁顯示一行引導，連到 /plan/new */
+/** 尚未建立任何進行中目標時：首頁顯示一張引導卡（整張可點），連到 /plan/new */
 export function HomePlanCardEmpty() {
   return (
-    <Link
-      href="/plan/new"
-      className={cn("group block w-full max-w-md rounded-card text-left no-underline", FOCUS)}
-    >
-      <Card
-        as="div"
-        padding="sm"
-        className="flex items-center gap-3 transition-colors duration-(--dur-fast) group-hover:bg-hover"
-      >
-        <Target size={20} aria-hidden className="shrink-0 text-blue-accent" />
-        <span className="min-w-0 flex-1 text-ui font-medium text-ink-strong">
-          設定考試目標，追蹤進度
-        </span>
-        <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
-      </Card>
-    </Link>
+    <DashCard padding="sm" className="flex flex-1 flex-col text-left">
+      <DashCardTitle href="/plan/new">我的目標</DashCardTitle>
+      <div className="flex flex-1 items-center gap-3">
+        <Target size={22} aria-hidden className="shrink-0 text-blue-accent" />
+        <p className="min-w-0 flex-1 text-ui font-medium text-ink-strong">設定考試目標，追蹤進度</p>
+      </div>
+    </DashCard>
   );
 }
 
@@ -74,9 +64,9 @@ function formatSchoolCountdown(examDate: string | null, todayIso: string): strin
 }
 
 /**
- * 首頁「我的目標」卡片（有任一進行中目標時，D-2～D-4／A-1）：
- * - 國考一列（如有）：倒數、進度條、下一卷、「繼續」
- * - 學校考試每場一列（如有）：「內外 期中考・還有 9 天・已完成 120／310 題」，依日期近到遠，最多 3 列，其餘收合
+ * 首頁「我的目標」卡片（批次 24b 濃縮版，D-2～D-4／A-1）：
+ * - 國考一列：進度環＋「還有 N 天」＋已完成題數
+ * - 學校考試每場一列，最多 2 場，其餘寫「還有 N 個」；細節去 /plan（整張卡可點）
  * - 未登入時顯示倒數與題數範圍，底部單一登入引導
  */
 export function HomePlanCardView({
@@ -89,7 +79,6 @@ export function HomePlanCardView({
   const prefs = usePreferences();
   const [index, setIndex] = useState<QuizIndex | null>(null);
   const [indexError, setIndexError] = useState(false);
-  const [schoolsExpanded, setSchoolsExpanded] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -133,23 +122,17 @@ export function HomePlanCardView({
     return map;
   }, [index, sortedSchools, prefs.scope, isGuest, records]);
 
-  const continueTarget = useMemo(
-    () => (analytics ? pickContinuePaper(analytics) : null),
-    [analytics],
-  );
-
   const progress = analytics?.overall ?? null;
 
   const nationalDays = plan?.examDate ? daysUntilExam(plan.examDate, todayIso) : null;
-  const nationalCountdownText = plan
-    ? nationalDays === null
-      ? plan.title
+  const nationalCountdown =
+    nationalDays === null
+      ? "未設日期"
       : nationalDays > 0
-        ? `${plan.title}・還有 ${nationalDays} 天`
+        ? `還有 ${nationalDays} 天`
         : nationalDays === 0
-          ? `${plan.title}・就是今天`
-          : `${plan.title}・已過 ${Math.abs(nationalDays)} 天`
-    : "";
+          ? "就是今天"
+          : `已過 ${Math.abs(nationalDays)} 天`;
 
   const nationalRangeText = plan
     ? scopeRangeLabel({ from: plan.scope.from, to: plan.scope.to })
@@ -159,187 +142,119 @@ export function HomePlanCardView({
       ? "5 考科"
       : `${plan.scope.groups.length} 考科`
     : "";
-  const continueHref = planContinueHref(continueTarget);
 
   const planHubHref = plan ? "/plan" : "/plan?tab=school";
   const hiddenSchoolCount = Math.max(0, sortedSchools.length - MAX_HOME_SCHOOL_PLANS_VISIBLE);
-  const visibleSchools = schoolsExpanded
-    ? sortedSchools
-    : sortedSchools.slice(0, MAX_HOME_SCHOOL_PLANS_VISIBLE);
+  const visibleSchools = sortedSchools.slice(0, MAX_HOME_SCHOOL_PLANS_VISIBLE);
 
   return (
-    <Card padding="sm" className="w-full max-w-md space-y-3 text-left">
-      <SectionTitle
+    <DashCard padding="sm" className="flex flex-1 flex-col gap-3 text-left lg:p-5">
+      <DashCardTitle
         className="mb-0"
+        href={planHubHref}
         action={
-          <LinkButton
-            href={plan ? "/plan/new?kind=school" : "/plan/new"}
-            variant="plain"
-          >
+          <LinkButton href={plan ? "/plan/new?kind=school" : "/plan/new"} variant="plain">
             新增
           </LinkButton>
         }
       >
-        <Link
-          href={planHubHref}
-          className={cn(
-            "inline-flex items-center gap-1 rounded-btn text-ink-muted no-underline transition-colors duration-(--dur-fast) hover:text-blue-deep",
-            FOCUS,
-          )}
-        >
-          <span>我的目標</span>
-          <ChevronRight size={15} aria-hidden />
-        </Link>
-      </SectionTitle>
+        我的目標
+      </DashCardTitle>
 
       {/* 國考列 */}
       {plan && (
-        <div className="space-y-2.5">
-          <div>
-            <Link
-              href="/plan?tab=national"
-              className={cn(
-                "inline-block rounded-btn text-ui font-semibold text-ink-strong tabular-nums no-underline transition-colors duration-(--dur-fast) hover:text-blue-deep",
-                FOCUS,
-              )}
-            >
-              {nationalCountdownText}
-            </Link>
-            <p className="mt-0.5 text-meta text-ink-muted tabular-nums">
-              {plan.examDate ? `${plan.examDate}・` : ""}
-              {nationalRangeText}・{nationalGroupText}
+        <div className="flex items-center gap-4">
+          {!isGuest && (
+            <ProgressRing
+              value={progress?.answeredCount ?? 0}
+              max={progress?.questionCount ?? 1}
+              label="國考目標完成進度"
+            />
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-meta text-ink-muted">{plan.title}</p>
+            <p className="text-display font-bold text-ink-strong tabular-nums">{nationalCountdown}</p>
+            <p className="truncate text-meta text-ink-muted tabular-nums">
+              {isGuest
+                ? indexError
+                  ? "讀不到題庫索引，請重新整理再試"
+                  : guestNationalCounts
+                    ? `範圍內共 ${guestNationalCounts.questionCount.toLocaleString("zh-TW")} 題・${guestNationalCounts.paperCount.toLocaleString("zh-TW")} 卷`
+                    : "計算題數中…"
+                : indexError
+                  ? "讀不到題庫索引，請重新整理再試"
+                  : progress
+                    ? `已練 ${progress.answeredCount.toLocaleString("zh-TW")}／${progress.questionCount.toLocaleString("zh-TW")} 題`
+                    : "計算進度中…"}
+              {isGuest && ` ・${nationalRangeText}・${nationalGroupText}`}
             </p>
           </div>
-
-          {isGuest ? (
-            <p className="text-meta text-ink-muted tabular-nums">
-              {indexError
-                ? "讀不到題庫索引，請重新整理再試"
-                : guestNationalCounts
-                  ? `範圍內共 ${guestNationalCounts.questionCount.toLocaleString("zh-TW")} 題・${guestNationalCounts.paperCount.toLocaleString("zh-TW")} 卷`
-                  : "計算題數中…"}
-            </p>
-          ) : (
-            <div className="space-y-2">
-              <ProgressBar
-                value={progress?.answeredCount ?? 0}
-                max={progress?.questionCount ?? 1}
-                label="國考目標完成進度"
-                tone="blue"
-              />
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-meta text-ink-muted tabular-nums">
-                    {indexError
-                      ? "讀不到題庫索引，請重新整理再試"
-                      : progress
-                        ? `已完成 ${progress.answeredCount.toLocaleString("zh-TW")}／${progress.questionCount.toLocaleString("zh-TW")} 題`
-                        : "計算進度中…"}
-                  </p>
-                  {continueTarget && (
-                    <p className="truncate text-meta text-ink-muted tabular-nums">
-                      下一卷：{sittingLabel(continueTarget.sitting)}{" "}
-                      {EXAM_GROUP_LABELS[continueTarget.group]}
-                    </p>
-                  )}
-                </div>
-                <LinkButton href={continueHref} variant="primary">
-                  {analytics && !continueTarget ? "看目標" : "繼續"}
-                </LinkButton>
-              </div>
-            </div>
-          )}
         </div>
       )}
 
-      {/* 國考與學校考試之間的分隔線 */}
-      {plan && sortedSchools.length > 0 && <hr className="border-line" />}
-
-      {/* 學校考試每場一列（依日期近到遠，最多 3 列，其餘收合） */}
+      {/* 學校考試：最多 2 場，其餘「還有 N 個」 */}
       {sortedSchools.length > 0 && (
-        <div className="space-y-1">
-          <ul aria-label="進行中的學校考試" className="divide-y divide-line">
-            {visibleSchools.map((sp) => {
-              const stat = schoolStats?.get(sp.id) ?? null;
-              const countdown = formatSchoolCountdown(sp.examDate, todayIso);
-              const group = subjectIdToExamGroup(sp.scope.subjectId) ?? undefined;
-              const statusSuffix = indexError
-                ? "讀不到題庫索引"
-                : !stat
-                  ? "計算中…"
-                  : isGuest
-                    ? `共 ${stat.total.toLocaleString("zh-TW")} 題`
-                    : `已完成 ${stat.answered.toLocaleString("zh-TW")}／${stat.total.toLocaleString("zh-TW")} 題`;
-
-              return (
-                <li key={sp.id} data-group={group} className="py-1 first:pt-0 last:pb-0">
-                  <Link
-                    href={`/plan?tab=school#school-plan-${encodeURIComponent(sp.id)}`}
-                    className={cn(
-                      "group -mx-2 flex items-center gap-2 rounded-btn px-2 py-2 no-underline transition-colors duration-(--dur-fast) hover:bg-hover",
-                      FOCUS,
-                    )}
-                  >
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <p className="text-meta font-medium text-ink-strong tabular-nums group-hover:text-blue-deep">
-                        {sp.title}・{countdown}・
-                        <span className="font-normal text-ink-muted">{statusSuffix}</span>
-                      </p>
-                      {!isGuest && stat && (
-                        <ProgressBar
-                          value={stat.answered}
-                          max={stat.total || 1}
-                          label={`${sp.title}完成進度`}
-                          tone={stat.total > 0 && stat.answered >= stat.total ? "correct" : "subject"}
-                        />
-                      )}
-                    </div>
-                    <ChevronRight size={15} aria-hidden className="shrink-0 text-ink-muted" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          {hiddenSchoolCount > 0 && (
-            <button
-              type="button"
-              aria-expanded={schoolsExpanded}
-              onClick={() => setSchoolsExpanded((v) => !v)}
-              className={cn(
-                "flex min-h-(--tap) w-full items-center justify-center gap-1 rounded-btn text-meta font-medium text-blue-deep transition-colors duration-(--dur-fast) hover:bg-hover",
-                FOCUS,
-              )}
-            >
-              <span>
-                {schoolsExpanded ? "收合" : `顯示其餘 ${hiddenSchoolCount} 場學校考試`}
-              </span>
-              <ChevronDown
-                size={14}
-                aria-hidden
-                className={cn(
-                  "transition-transform duration-(--dur-fast)",
-                  schoolsExpanded && "rotate-180",
-                )}
-              />
-            </button>
+        <ul aria-label="進行中的學校考試" className="space-y-1.5">
+          {visibleSchools.map((sp) => {
+            const stat = schoolStats?.get(sp.id) ?? null;
+            const countdown = formatSchoolCountdown(sp.examDate, todayIso);
+            const group = subjectIdToExamGroup(sp.scope.subjectId) ?? undefined;
+            const pct = !isGuest && stat && stat.total > 0 ? Math.round((100 * stat.answered) / stat.total) : null;
+            return (
+              <li key={sp.id} data-group={group}>
+                <Link
+                  href={`/plan?tab=school#school-plan-${encodeURIComponent(sp.id)}`}
+                  className={cn(
+                    "group relative -mx-2 block rounded-btn px-2 py-1 no-underline transition-colors duration-(--dur-fast) hover:bg-hover",
+                    FOCUS,
+                  )}
+                >
+                  <p className="flex items-baseline justify-between gap-2 text-meta">
+                    <span className="min-w-0 truncate font-medium text-ink-strong group-hover:text-blue-deep">{sp.title}</span>
+                    <span className="shrink-0 text-ink-muted tabular-nums">
+                      {countdown}
+                      {pct !== null && `・${pct}%`}
+                    </span>
+                  </p>
+                  {!isGuest && stat && (
+                    <ProgressBar
+                      value={stat.answered}
+                      max={stat.total || 1}
+                      label={`${sp.title}完成進度`}
+                      tone={stat.total > 0 && stat.answered >= stat.total ? "correct" : "subject"}
+                      className="mt-1"
+                    />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {hiddenSchoolCount > 0 && (
+        <Link
+          href="/plan?tab=school"
+          className={cn(
+            "relative inline-flex items-center gap-0.5 self-start rounded-btn text-meta font-medium text-blue-deep no-underline hover:underline",
+            FOCUS,
           )}
-        </div>
+        >
+          還有 {hiddenSchoolCount} 個學校考試
+          <ChevronRight size={14} aria-hidden />
+        </Link>
       )}
 
       {/* 未登入底部統一顯示一次登入引導 */}
       {isGuest && (
-        <div className="flex items-center justify-between gap-3 rounded-btn bg-inset px-3 py-2.5">
+        <div className="relative mt-auto flex items-center justify-between gap-3 rounded-btn bg-inset px-3 py-2.5">
           <div className="min-w-0">
             <p className="text-meta font-medium text-ink-strong">登入後開始記錄進度</p>
-            <p className="mt-0.5 text-meta text-ink-muted">
-              登入後可確認是否將目標加入帳號
-            </p>
+            <p className="mt-0.5 text-meta text-ink-muted">登入後可確認是否將目標加入帳號</p>
           </div>
           <GoogleLoginButton next="/" compact />
         </div>
       )}
-    </Card>
+    </DashCard>
   );
 }
 
