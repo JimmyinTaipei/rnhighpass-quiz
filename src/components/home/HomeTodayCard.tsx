@@ -152,7 +152,8 @@ export function HomeTodayCard({
           {!isLoggedIn && (
             <div className="mt-auto flex flex-col gap-3 pt-3">
               {rows.length === 0 && (
-                <p className="text-ui text-ink">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
+                // 手機隱藏（批次 27 後續）：未登入手機首頁要讓「快速前往」不用捲就看到；電腦版保留
+                <p className="hidden text-ui text-ink md:block">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="min-w-0 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>

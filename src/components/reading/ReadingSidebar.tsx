@@ -27,12 +27,6 @@ interface ReadingSidebarProps {
 }
 
 /**
- * 章節頁返回鍵的文字（批次 27d）。使用者暫定「回章節頁」；備案「<科名>全部章節」（例：藥理全部章節），
- * 兩種都截圖給使用者選，選定後改這裡（備案：`${subject.name}全部章節`）。
- */
-const CHAPTER_BACK_LABEL = "回章節頁";
-
-/**
  * 章節頁左側目錄(2026-12-04 改成跟知識頁目錄一致)：
  * 返回 ▸ 章名下拉(換章)＋🔍(搜尋本科)＋⌃⌄(全部展開／收合) ▸ 本章全部展開的節點樹(讀到哪一節就反白)。
  * 沒有白卡底；窄螢幕改成右下角「目錄」鈕＋底部抽屜(TocDrawer，與知識頁共用)。
@@ -54,9 +48,9 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   const [drawer, setDrawer] = useState(false);
   const activeId = useTopicScrollSpy(pathname);
 
-  // 返回鍵一律回該科的科目頁（章節列表），不看瀏覽紀錄：用下拉換章會累積很多歷史，回上一頁只會在章之間來回
+  // 返回鍵一律回該科的科目頁（章節列表），文字「<科名>全部章節」（2026-12-09 使用者選定），不看瀏覽紀錄：用下拉換章會累積很多歷史，回上一頁只會在章之間來回
   useRegisterBackOverride(
-    subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: CHAPTER_BACK_LABEL } : null,
+    subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: `${subject.name}全部章節` } : null,
   );
 
   useEffect(() => {

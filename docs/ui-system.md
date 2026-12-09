@@ -338,7 +338,7 @@ iPad 從主畫面（standalone）開啟網站時，系統會在狀態列下方�
 - **一般規則：回上一頁**（點進來之前的那一頁）。站內有上一頁就用瀏覽器上一頁（保留捲動位置），從外部連結直接進來才走 `parentOf` 的上一層。手機頂欄（`MobileTopBar`）與電腦版標題左邊（`TitleBack`／`BackButton`）共用 `useBackLink`；按鈕文字寫「返回」，不寫上一層的名稱。分區首頁沒有返回鍵
 - **例外：章節閱讀頁（`/chapters/<id>`）一律回該科的科目頁**（章節列表），不看瀏覽紀錄。理由：章節頁用下拉換章會累積很多歷史，回上一頁只會在章與章之間來回
   - 做法：`ReadingSidebar` 用 `useRegisterBackOverride`（`src/components/shell/BackOverride.tsx`）登記 `{ href: /subjects/<科目>, label }`；`useBackLink` 讀到時 `fixed` 為 true、不攔截成上一頁；電腦版與手機頂欄的按鈕改寫成 label。頁面離開時自動清除
-  - 文字：「← 回章節頁」（使用者暫定；備案「← 藥理全部章節」，兩種都已截圖，選定後把 `chapterBackLabel` 的另一種刪掉）
+  - 文字：「← <科名>全部章節」（例：← 藥理全部章節；2026-12-09 使用者選定，`ReadingSidebar` 的 `useRegisterBackOverride` 呼叫）
   - 章節測驗頁（`/chapters/<id>/quiz`）不在此例外，仍回上一頁／本章
 - 新增其他例外時：寫理由、在這裡列一行，並用 `useRegisterBackOverride` 登記，不要在各頁自己攔截 `history.back()`
 
