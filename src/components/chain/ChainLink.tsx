@@ -132,7 +132,9 @@ function PreviewBody({ originId, targetId }: { originId: string; targetId: strin
       <p className="mt-3 text-meta text-ink-muted">
         {!state.revealed
           ? state.selected
-            ? "藍框是你目前選的答案（還不顯示對錯）"
+            ? mock
+              ? "藍框是你目前選的答案（考試中不顯示對錯）"
+              : "藍框是你目前選的答案（還不顯示對錯）"
             : mock
               ? "你還沒作答這一題（考試中不顯示對錯）"
               : "還沒作答這題，所以不顯示答案"
