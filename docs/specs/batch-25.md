@@ -1,10 +1,15 @@
 # 批次 25：承上題預覽與跳轉（backlog 24）
 
 - 規劃：Opus（2026-12-09）
-- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`（port 3400），分支 `b25-chain-preview`（**批次 24 合併後從 main 開**）
+- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`（port 3400），分支 `b25-chain-preview`（從 main 開（批次 24 已合併 6d6a4d0f））
 - 寫 `docs/specs/reports/report-25.md`；截圖電腦 1440 寬放 `screens-25/`；手機 390 寬查橫向捲動，並截一張手機點開的樣子
 - 不合併、不部署、不碰 Supabase；做完關 dev server、刪 `.next`，中文回報
 - 使用者 12-09：**重要，批次 24 之後馬上做；跳過去之後一定要能跳回來**
+
+## 25-0　批次 24 小尾巴（先做）
+
+1. 舊名「多保命 護理國考題庫」剩 3 處全部改成「**多保命護理測驗**」（使用者 12-09 同意）：`opengraph-image.alt.txt`、`print/tables` 與 `print/questions` 的頁尾；改完 `grep -r "護理國考題庫" src public` 應該 0 筆
+2. 首頁手機版：右下「回到頂端」鈕不能壓到頁尾「隱私說明・更新紀錄」，頁尾加足夠的下方留白（390×844 截圖確認）
 
 ## 現況
 
