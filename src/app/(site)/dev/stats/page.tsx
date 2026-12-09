@@ -1,11 +1,22 @@
 import { notFound } from "next/navigation";
 import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
 import { Dashboard } from "@/components/dashboard/Dashboard";
+import { MistakeReasonsCard } from "@/components/dashboard/MistakeReasonsCard";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { PageHeader } from "@/components/ui/page";
 import { Card, SectionTitle } from "@/components/ui/primitives";
+import {
+  MARK_CONCEPT,
+  MARK_FORGOT,
+  MARK_MISREAD,
+  MARK_SLIP,
+  MARK_UNREAD,
+} from "@/lib/answer-marks";
+import type { QuestionState, UserActivity } from "@/lib/answer-state";
 import { parsePeriod, type DashboardData } from "@/lib/dashboard";
+import { computeAnswerSeconds, computeMistakeReasons } from "@/lib/stats-marks";
+import { taipeiDay } from "@/lib/spaced-review";
 import { getAllChapterQuestionCounts, getAllChapters, getSubjects } from "@/lib/data";
 import { questionCountText } from "@/lib/question-sets";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -15,8 +26,12 @@ import { subjectGroup } from "@/lib/subject-groups";
  * 只在 next dev 存在，上線一律 404。正式 /stats 要登入，這裡用靜態科目章節搭配範例作答統計，
  * 供淺色／深色模式檢查與截圖用，不查個人資料表。
  */
-export default async function DevStatsPreviewPage() {
+export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">) {
   if (process.env.NODE_ENV !== "development") notFound();
+  // ?seconds=section 看作答秒數的 B 案（獨立小卡）；?case=no-seconds 期間內沒有計時；?case=unmarked 錯題都沒標；?case=empty 沒有錯題
+  const sp = await props.searchParams;
+  const secondsLayout = sp.seconds === "section" ? "section" : "tile";
+  const demoCase = typeof sp.case === "string" ? sp.case : "";
 
   const [subjects, chapters, totalByChapter] = await Promise.all([
     getSubjects(),
@@ -50,6 +65,54 @@ export default async function DevStatsPreviewPage() {
     { day: "2026-12-06", label: "12/6", correct: 16, wrong: 2 },
   ];
 
+  // 假的作答狀態與每日彙總，走真的 computeMistakeReasons／computeAnswerSeconds
+  const today = taipeiDay(new Date());
+  const states: QuestionState[] = [];
+  const addStates = (n: number, marks: number, opts: { correct?: boolean; seconds?: number; daysAgo?: number } = {}) => {
+    for (let i = 0; i < n; i++) {
+      states.push({
+        questionId: `demo_${states.length}`,
+        lastCorrect: opts.correct ?? false,
+        streak: 0,
+        wrongCount: opts.correct ? 1 : 2,
+        lastDay: today - (opts.daysAgo ?? i % 12),
+        lastOption: "A",
+        lastSeconds: opts.seconds ?? 0,
+        marks,
+      });
+    }
+  };
+  if (demoCase === "unmarked") {
+    addStates(26, 0, { seconds: 48 });
+  } else if (demoCase !== "empty") {
+    addStates(10, MARK_CONCEPT, { seconds: 71 });
+    addStates(8, MARK_CONCEPT | MARK_FORGOT, { seconds: 64 });
+    addStates(5, MARK_CONCEPT | MARK_UNREAD, { seconds: 80 });
+    addStates(7, MARK_FORGOT, { seconds: 55 });
+    addStates(3, MARK_UNREAD, { seconds: 90 });
+    addStates(4, MARK_MISREAD, { seconds: 30 });
+    addStates(26, 0, { seconds: 0 });
+    addStates(2, MARK_SLIP, { seconds: 12 });
+    addStates(40, 0, { correct: true, seconds: 38 });
+    addStates(12, 0, { correct: true, seconds: 0, daysAgo: 20 });
+  }
+  const noSeconds = demoCase === "no-seconds";
+  const activity: UserActivity = {
+    firstDay: today - 40,
+    lastDay: today,
+    activeDays: 20,
+    totalCorrect: 0,
+    totalWrong: 0,
+    days: new Map(
+      Array.from({ length: 30 }, (_, i) => {
+        const timed = !noSeconds && i >= 20; // 前 20 天沒有秒數（12/9 以前）
+        return [today - 29 + i, { correct: 12, wrong: 4, seconds: timed ? 16 * 52 : 0, timedCount: timed ? 16 : 0 }] as const;
+      }),
+    ),
+  };
+  const reasons = computeMistakeReasons(states);
+  const seconds = computeAnswerSeconds(states, activity, period);
+
   const dashboard: DashboardData = {
     range: "30",
     period,
@@ -61,6 +124,7 @@ export default async function DevStatsPreviewPage() {
       currentMistakes: 27,
       streakDays: 9,
     },
+    seconds,
     daily,
     dailyUnit: "day",
     weakChapters: previewChapters.slice(0, 3).map((c, i) => ({
@@ -112,8 +176,14 @@ export default async function DevStatsPreviewPage() {
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
         <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
-        <Dashboard data={dashboard} rangeHref={() => "/dev/stats"} subjectId={subjectId} />
+        <Dashboard data={dashboard} rangeHref={() => "/dev/stats"} subjectId={subjectId} secondsLayout={secondsLayout} />
       </Card>
+
+      {reasons.total > 0 && (
+        <Card>
+          <MistakeReasonsCard data={reasons} />
+        </Card>
+      )}
 
       <Card>
         <WeakArticles articles={demoWeakArticles} />

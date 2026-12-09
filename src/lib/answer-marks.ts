@@ -121,3 +121,15 @@ export function matchesMistakeReasonFilter(marks: number, filter: MistakeReasonF
   if (filter === "unmarked") return !hasAnyReasonMark(marks);
   return (marks & filter) !== 0;
 }
+
+/** 錯題本網址 `reason` 參數 → 篩選；不合法的值當「全部」 */
+export function parseMistakeReasonFilter(raw: string | null | undefined): MistakeReasonFilter {
+  if (raw === "unmarked") return "unmarked";
+  const bit = ERROR_REASON_OPTIONS.find((opt) => String(opt.bit) === raw)?.bit;
+  return bit ?? "all";
+}
+
+/** 篩選 → 網址 `reason` 參數值（"all" 回 null，代表不帶參數） */
+export function mistakeReasonParam(filter: MistakeReasonFilter): string | null {
+  return filter === "all" ? null : String(filter);
+}

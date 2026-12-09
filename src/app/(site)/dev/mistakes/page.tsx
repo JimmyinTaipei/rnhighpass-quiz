@@ -7,7 +7,13 @@ import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS } from "@/components/ui/primitives";
-import { MARK_CONCEPT, MARK_FORGOT, MARK_MISREAD, MARK_UNSURE } from "@/lib/answer-marks";
+import {
+  MARK_CONCEPT,
+  MARK_FORGOT,
+  MARK_MISREAD,
+  MARK_UNSURE,
+  parseMistakeReasonFilter,
+} from "@/lib/answer-marks";
 import { getAllChapters, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
@@ -20,7 +26,7 @@ export const metadata: Metadata = { title: "錯題管理" };
  * 供淺色／深色模式檢查與截圖用，不查個人資料表。
  */
 export default async function DevMistakesPreviewPage(props: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; reason?: string }>;
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
 
@@ -117,6 +123,7 @@ export default async function DevMistakesPreviewPage(props: {
               exportHref="/print/questions?source=chapter&chapter=412"
               devMode={false}
               readOnlyMarks
+              initialReason={activeTab === "mistakes" ? parseMistakeReasonFilter(sp.reason) : "all"}
             />
           </div>
         </div>

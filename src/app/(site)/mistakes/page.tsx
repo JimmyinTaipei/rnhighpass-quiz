@@ -6,6 +6,7 @@ import { getQuestionsByIds } from "@/lib/data";
 import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { requireUser } from "@/lib/auth";
+import { mistakeReasonParam, parseMistakeReasonFilter } from "@/lib/answer-marks";
 import { getDevMode } from "@/lib/dev-mode";
 import { busiestSubject, groupByChapter, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
@@ -38,9 +39,17 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
   const activeTab = parseMistakesTab(rawTab);
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
 
+  // 原因篩選只用在錯題分頁；不合法的值當「全部」
+  const reasonFilter =
+    activeTab === "mistakes"
+      ? parseMistakeReasonFilter(typeof searchParams.reason === "string" ? searchParams.reason : undefined)
+      : "all";
+  const reasonParam = mistakeReasonParam(reasonFilter);
+
   const nextParams = new URLSearchParams();
   if (activeTab === "unsure") nextParams.set("tab", "unsure");
   if (requested) nextParams.set("subject", requested);
+  if (reasonParam) nextParams.set("reason", reasonParam);
   const nextQuery = nextParams.toString();
   const user = await requireUser(nextQuery ? `/mistakes?${nextQuery}` : "/mistakes");
 
@@ -181,6 +190,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                   exportHref={`/print/questions?${scopeQuery}`}
                   userId={user.id}
                   devMode={devMode}
+                  initialReason={reasonFilter}
                 />
               </div>
             </>

@@ -26,6 +26,7 @@ import {
   hasAnyReasonMark,
   hasSlipMark,
   matchesMistakeReasonFilter,
+  mistakeReasonParam,
   type MistakeReasonFilter,
 } from "@/lib/answer-marks";
 import { enqueueMarkOutbox, readOutbox } from "@/lib/answer-outbox";
@@ -65,6 +66,8 @@ interface NotebookListProps {
   syncWithFavorites?: boolean;
   /** 開發預覽頁：只更新本機 UI 狀態、不呼叫 setAnswerMarks RPC */
   readOnlyMarks?: boolean;
+  /** 錯題分頁一進來的原因篩選（網址 `reason` 參數；預設全部） */
+  initialReason?: MistakeReasonFilter;
 }
 
 /** 勾選匯出的上限，與 /print/questions 的限制一致 */
@@ -88,6 +91,7 @@ export function NotebookList({
   devMode,
   syncWithFavorites = true,
   readOnlyMarks = false,
+  initialReason = "all",
 }: NotebookListProps) {
   const favorites = useFavorites();
   const toast = useToast();
@@ -106,7 +110,17 @@ export function NotebookList({
     return init;
   });
   const [editingMarkIds, setEditingMarkIds] = useState<Set<string>>(() => new Set());
-  const [reasonFilter, setReasonFilter] = useState<MistakeReasonFilter>("all");
+  const [reasonFilter, setReasonFilterState] = useState<MistakeReasonFilter>(initialReason);
+  // 切換篩選時網址跟著變（`?reason=8`），用 replaceState：不新增瀏覽紀錄、不重跑伺服器頁面
+  const setReasonFilter = (next: MistakeReasonFilter) => {
+    setReasonFilterState(next);
+    if (source !== "mistakes") return;
+    const url = new URL(window.location.href);
+    const param = mistakeReasonParam(next);
+    if (param) url.searchParams.set("reason", param);
+    else url.searchParams.delete("reason");
+    window.history.replaceState(window.history.state, "", url);
+  };
   const [cancelledUnsureIds, setCancelledUnsureIds] = useState<Set<string>>(() => new Set());
   const [cancellingUnsureId, setCancellingUnsureId] = useState<string | null>(null);
 

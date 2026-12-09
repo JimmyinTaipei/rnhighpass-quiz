@@ -13,6 +13,8 @@ import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
 import { Dashboard } from "@/components/dashboard/Dashboard";
+import { MistakeReasonsCard } from "@/components/dashboard/MistakeReasonsCard";
+import { computeMistakeReasons } from "@/lib/stats-marks";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 
 export const metadata = {
@@ -59,6 +61,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
   const subject = subjects.find((s) => s.id === subjectId);
 
   const weak = weakArticles(currentMistakeIds(states));
+  const reasons = computeMistakeReasons(states);
 
   const statByChapter = new Map(stats.map((s) => [s.chapterId, s]));
   const subjectChapters = chapters
@@ -100,6 +103,12 @@ export default async function StatsPage(props: PageProps<"/stats">) {
           <Dashboard data={dashboard} rangeHref={(r) => href({ range: r })} subjectId={subjectId} />
         )}
       </Card>
+
+      {states.length > 0 && reasons.total > 0 && (
+        <Card>
+          <MistakeReasonsCard data={reasons} />
+        </Card>
+      )}
 
       {states.length > 0 && weak.length > 0 && (
         <Card>

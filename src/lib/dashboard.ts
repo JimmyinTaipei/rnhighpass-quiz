@@ -11,6 +11,7 @@ import type { Chapter, QuestionTag, Subject } from "./types";
 import { currentMistakeIds as selectCurrentMistakeIds, type QuestionState, type UserActivity } from "./answer-state";
 import { answerHistoryByQuestion, subjectIdOf, UNCATEGORIZED } from "./notebook";
 import { taipeiDay } from "./spaced-review";
+import { computeAnswerSeconds, type AnswerSeconds } from "./stats-marks";
 
 /** 弱點章節 / 標籤至少要錯幾題才顯示；只錯 1、2 題的不算趨勢 */
 export const WEAK_SPOT_MIN = 3;
@@ -139,6 +140,8 @@ export interface DashboardData {
     currentMistakes: number;
     streakDays: number;
   };
+  /** 作答秒數（批次 28）：期間平均與答對／答錯對照 */
+  seconds: AnswerSeconds;
   daily: { day: string; label: string; correct: number; wrong: number }[];
   /** daily 每根是一天或一週（「全部」超過 60 天時） */
   dailyUnit: "day" | "week";
@@ -308,6 +311,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
       currentMistakes: currentMistakeIds.length,
       streakDays,
     },
+    seconds: computeAnswerSeconds(states, activity, period),
     daily: dailyBars,
     dailyUnit,
     weakChapters,
