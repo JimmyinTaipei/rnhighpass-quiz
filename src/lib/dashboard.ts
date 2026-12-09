@@ -141,6 +141,8 @@ export interface DashboardData {
   weakTags: WeakTag[];
   /** 頑固題題數：累計錯 2 次以上、最近一次仍然錯（統計頁只放數字，清單在錯題本 `?min=2`，批次 30） */
   stubbornCount: number;
+  /** 頑固題最多的科目（連結帶 subject，錯題本一次只顯示一科；同數照科目順序） */
+  stubbornTop: { subjectId: string; name: string; count: number } | null;
   mistakesBySubject: { subjectId: string; name: string; count: number }[];
 }
 
@@ -260,7 +262,20 @@ export function computeDashboard(input: DashboardInput): DashboardData {
 
   // ===== 頑固題：累計錯 >= 2 次而且最近一次仍然錯 =====
   const history = answerHistoryByQuestion(states);
-  const stubbornCount = currentMistakeIds.filter((id) => (history.get(id)?.wrongCount ?? 0) >= 2).length;
+  const stubbornIds = currentMistakeIds.filter((id) => (history.get(id)?.wrongCount ?? 0) >= 2);
+  const stubbornCount = stubbornIds.length;
+  const stubbornBySubject = new Map<string, number>();
+  for (const id of stubbornIds) {
+    const q = questionById.get(id);
+    const s = q ? subjectIdOf(q, chapterById) : UNCATEGORIZED;
+    if (s === UNCATEGORIZED) continue;
+    stubbornBySubject.set(s, (stubbornBySubject.get(s) ?? 0) + 1);
+  }
+  let stubbornTop: DashboardData["stubbornTop"] = null;
+  for (const subj of subjects) {
+    const n = stubbornBySubject.get(subj.id) ?? 0;
+    if (n > 0 && (!stubbornTop || n > stubbornTop.count)) stubbornTop = { subjectId: subj.id, name: subj.name, count: n };
+  }
 
   // ===== 各科目前錯題數 =====
   const subjectCounts = new Map<string, number>();
@@ -294,6 +309,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
     weakChapters,
     weakTags,
     stubbornCount,
+    stubbornTop,
     mistakesBySubject,
   };
 }

@@ -1181,21 +1181,26 @@ function ChapterQuizRunnerInner({
             </button>
             <div className="ml-auto flex items-center gap-2">
               {unsureButton}
-              {/* 沒選答案時「送出」是灰色（aria-disabled，不是 disabled，才點得到）；點了才在左邊出現 2 秒小字（批次 30） */}
-              {selectHint && current.selected === null && (
-                <span role="status" className="text-meta text-ink-muted">
-                  先選一個答案
-                </span>
-              )}
-              <Button
-                variant={current.selected === null ? "gray" : "primary"}
-                size="md"
-                aria-disabled={current.selected === null || undefined}
-                className={current.selected === null ? "bg-fill text-ink-muted hover:bg-fill aria-disabled:opacity-100" : undefined}
-                onClick={current.selected === null ? showSelectHint : submitCurrent}
-              >
-                送出
-              </Button>
+              {/* 沒選答案時「送出」是灰色（aria-disabled，不是 disabled，才點得到）；點了在按鈕上方浮出 2 秒小字，不推動這一排（批次 30） */}
+              <span className="relative inline-flex">
+                {selectHint && current.selected === null && (
+                  <span
+                    role="status"
+                    className="pointer-events-none absolute right-0 bottom-full mb-1.5 whitespace-nowrap rounded-btn bg-ink-strong px-2.5 py-1 text-meta text-card shadow-sm"
+                  >
+                    先選一個答案
+                  </span>
+                )}
+                <Button
+                  variant={current.selected === null ? "gray" : "primary"}
+                  size="md"
+                  aria-disabled={current.selected === null || undefined}
+                  className={current.selected === null ? "bg-fill text-ink-muted hover:bg-fill aria-disabled:opacity-100" : undefined}
+                  onClick={current.selected === null ? showSelectHint : submitCurrent}
+                >
+                  送出
+                </Button>
+              </span>
             </div>
           </div>
         );

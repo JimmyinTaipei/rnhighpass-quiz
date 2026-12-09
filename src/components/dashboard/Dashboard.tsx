@@ -224,12 +224,17 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
             <p className="text-ui text-ink-muted">沒有反覆答錯的題目。</p>
           ) : (
             <Link
-              href="/mistakes?min=2"
+              href={data.stubbornTop ? `/mistakes?min=2&subject=${encodeURIComponent(data.stubbornTop.subjectId)}` : "/mistakes?min=2"}
               className={cn("flex min-h-(--tap) items-center gap-1 rounded-btn text-ui text-ink no-underline hover:text-blue-deep", FOCUS)}
             >
               <span className="min-w-0 flex-1">
                 錯 2 次以上、還沒訂正：
                 <span className="font-semibold text-ink-strong tabular-nums">{data.stubbornCount} 題</span>
+                {data.stubbornTop && (
+                  <span className="ml-2 whitespace-nowrap text-meta text-ink-muted">
+                    最多：{data.stubbornTop.name} {data.stubbornTop.count}
+                  </span>
+                )}
               </span>
               <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
             </Link>

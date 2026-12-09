@@ -159,6 +159,7 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
       { type: "block", value: "給藥護理", wrongQuestions: 3 },
     ],
     stubbornCount: 5,
+    stubbornTop: subjects[0] ? { subjectId: subjects[0].id, name: subjects[0].name, count: 3 } : null,
     mistakesBySubject: subjects.slice(0, 5).map((s, i) => ({
       subjectId: s.id,
       name: s.name,
