@@ -44,4 +44,5 @@
 - [x] 白話回報＋比較頁：https://claude.ai/artifact/WvngV8vXYAv8QEV4cFHFHV（13 項：必改 5、建議改 5、已決定 1、可不改 2）
 - [x] 使用者決定
 - [x] 批次 30 部署 4e0c4f0a（12-09）
-- [ ] 第 2 輪：深色模式、iPad、登入後真實資料（使用者帳號、Chrome）、全頁 break-ui
+- [x] 第 2 輪（不用登入的部分，12-10）：深色、iPad、極端資料，https://claude.ai/artifact/697QucrAtWhrFhSXDMrHnJ ；必改 0、建議改 3（A 頑固題空白、B 學習分頁列切掉、C iPad 直向側欄）、可不改 3
+- [ ] 第 2 輪登入部分：等 Chrome 連上（真實資料、作答流程、DEV 關掉）
