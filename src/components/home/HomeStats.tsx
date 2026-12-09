@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const STATS_HREF = "/stats?range=7";
 /** 近 7 天長條的繪圖區高度（px） */
-const WEEK_PLOT_PX = 48;
+const WEEK_PLOT_PX = 40;
 
 /** 這週卡要不要出現：完全沒作答過（這週與上週都 0）時不放空卡 */
 export function hasWeekData(w: WeekCompare): boolean {
@@ -39,13 +39,16 @@ function WeekStat({
   return (
     <div className="min-w-0">
       <p className="text-meta text-ink-muted">{label}</p>
-      <p className="mt-0.5 text-display font-semibold leading-tight text-ink-strong tabular-nums">{value}</p>
-      {compare && (
-        <p className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-meta text-ink-muted tabular-nums">
-          <span>上週 {compare.prev}</span>
-          <Delta diff={compare.diff} unit={compare.unit} />
-        </p>
-      )}
+      {/* 數字與上週對照同一行（空間不夠時才換行）：「這週」卡矮一點，1440×900 的首頁才不用捲 */}
+      <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <span className="text-display font-semibold leading-tight text-ink-strong tabular-nums">{value}</span>
+        {compare && (
+          <span className="flex flex-wrap items-baseline gap-x-2 text-meta text-ink-muted tabular-nums">
+            <span>上週 {compare.prev}</span>
+            <Delta diff={compare.diff} unit={compare.unit} />
+          </span>
+        )}
+      </p>
     </div>
   );
 }

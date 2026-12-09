@@ -104,6 +104,64 @@ export function chainRestoreFor(id: string): OptionKey | null {
   return restore.map.get(id) ?? null;
 }
 
+// ---------- 選項順序的種子（批次 27e）----------
+// 選項順序用「題號＋這次造訪頁面的種子」洗出來，跨頁跳走再按返回時用同一顆種子，選項位置才不會重洗
+// （否則選的還是同一個選項、位置卻變了，學生會以為答案被改）。
+// 種子只存 sessionStorage（關分頁就清），以路徑為鍵、15 分鐘內有效；返回時用掉就刪，不碰資料庫。
+// 之後從別的頁面用連結重新進同一頁，是新的造訪、新的種子（重新洗牌）。
+
+const SEED_KEY = "chain:order-seeds";
+let visit: { path: string; seed: number } | null = null;
+
+type SavedSeeds = Record<string, { seed: number; at: number }>;
+
+function readSeeds(): SavedSeeds {
+  try {
+    const raw = JSON.parse(window.sessionStorage.getItem(SEED_KEY) ?? "{}");
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as SavedSeeds) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeSeeds(seeds: SavedSeeds) {
+  try {
+    window.sessionStorage.setItem(SEED_KEY, JSON.stringify(seeds));
+  } catch {
+    // 存不了就當作沒有：返回後重新洗牌（和 27e 之前一樣）
+  }
+}
+
+/** 這次造訪目前這一頁的種子；伺服器端沒有瀏覽器，回傳 0（結果在 hydration 完成前不會被使用） */
+export function orderSeedForVisit(): number {
+  if (typeof window === "undefined") return 0;
+  const path = window.location.pathname;
+  if (visit && visit.path === path) return visit.seed;
+  const seeds = readSeeds();
+  const saved = seeds[path];
+  let seed: number;
+  if (saved && Date.now() - saved.at <= RESTORE_MS && Number.isFinite(saved.seed)) {
+    // 跨頁跳走後返回：沿用跳走前的種子，用掉就刪
+    seed = saved.seed;
+    delete seeds[path];
+    writeSeeds(seeds);
+  } else {
+    seed = Math.floor(Math.random() * 0x100000000);
+  }
+  visit = { path, seed };
+  return seed;
+}
+
+/** 跨頁跳走之前呼叫：把這一頁的種子留下，返回時還原 */
+function saveOrderSeed() {
+  const path = window.location.pathname;
+  const seeds = readSeeds();
+  const now = Date.now();
+  for (const [p, v] of Object.entries(seeds)) if (now - v.at > RESTORE_MS) delete seeds[p];
+  seeds[path] = { seed: orderSeedForVisit(), at: now };
+  writeSeeds(seeds);
+}
+
 // ---------- 轉接器 ----------
 
 const adapters = new Set<ChainAdapter>();
@@ -328,6 +386,7 @@ export function chainJump(originId: string, targetId: string): { kind: "local" |
     return { kind: "newtab", href };
   }
   restore = { path: window.location.pathname, at: Date.now(), map: new Map(selections) };
+  saveOrderSeed();
   crossStack.push({ pathname: window.location.pathname, originId, at: Date.now() });
   pill = null;
   emit();
