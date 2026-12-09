@@ -61,6 +61,7 @@ import {
 import { EASE_OUT } from "@/lib/motion";
 import { Button, Card, Checkbox, EmptyState, FOCUS, IconButton, LinkButton, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
+import { useHideMobileTopBar } from "@/components/shell/BackOverride";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -126,6 +127,8 @@ interface AnswerState {
   marks: number;
   /** 本題累計作答秒數（0–300；立即對答於送出當下鎖定） */
   seconds: number;
+  /** 只給畫面用（批次 30）：送出前標過「不確定」、答錯時位元被清掉，但題號旁仍顯示灰色「不確定」小標；不寫入資料庫、不影響排程 */
+  unsureShown?: boolean;
 }
 
 const EMPTY_ANSWER_STATE: AnswerState = {
@@ -206,6 +209,8 @@ function ChapterQuizRunnerInner({
   const reduceMotion = useReducedMotion();
   const isClient = useIsClient();
   const [finished, setFinished] = useState(false);
+  // 作答中手機不顯示網站頂欄（結果頁恢復）：作答列有「‹ 離開」
+  useHideMobileTopBar(!finished);
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>("idle");
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [showResultLoginHint, setShowResultLoginHint] = useState(false);
@@ -697,6 +702,21 @@ function ChapterQuizRunnerInner({
     });
   };
 
+  // 沒選答案就點灰色的「送出」：左邊出現「先選一個答案」2 秒
+  const [selectHint, setSelectHint] = useState(false);
+  const selectHintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showSelectHint = () => {
+    setSelectHint(true);
+    if (selectHintTimer.current) clearTimeout(selectHintTimer.current);
+    selectHintTimer.current = setTimeout(() => setSelectHint(false), 2000);
+  };
+  useEffect(
+    () => () => {
+      if (selectHintTimer.current) clearTimeout(selectHintTimer.current);
+    },
+    [],
+  );
+
   /** 立即顯示模式：按「送出」揭曉答案並凍結單題計時 */
   const submitCurrent = () => {
     if (!question || !immediate || current.submitted || current.selected === null) return;
@@ -716,6 +736,7 @@ function ChapterQuizRunnerInner({
           seconds: secs,
           // 答錯就不留不確定位元（答錯本來就進錯題本）
           marks: correct ? a.marks : a.marks & ~MARK_UNSURE,
+          unsureShown: !correct && (a.unsureShown || hasUnsureMark(a.marks)) ? true : a.unsureShown,
         },
       };
     });
@@ -742,6 +763,7 @@ function ChapterQuizRunnerInner({
           first: a.first ?? DONT_KNOW_OPTION,
           seconds: secs,
           marks: a.marks & ~MARK_UNSURE,
+          unsureShown: a.unsureShown || hasUnsureMark(a.marks) ? true : a.unsureShown,
         },
       };
     });
@@ -1117,7 +1139,9 @@ function ChapterQuizRunnerInner({
   });
 
   const isCurrentUnsure = canMark && hasUnsureMark(current.marks);
-  const showCurrentUnsureBadge = isCurrentUnsure && (!revealed || isCurrentCorrect);
+  // 不確定小標一律顯示在題號旁（批次 30）；答錯後改灰色、不能切換，讓使用者知道標記有存
+  const muteCurrentUnsureBadge = revealed && !isCurrentCorrect;
+  const showCurrentUnsureBadge = isCurrentUnsure || (muteCurrentUnsureBadge && canMark && Boolean(current.unsureShown));
 
   const unsureButton = canMark ? (
     <button
@@ -1157,11 +1181,18 @@ function ChapterQuizRunnerInner({
             </button>
             <div className="ml-auto flex items-center gap-2">
               {unsureButton}
+              {/* 沒選答案時「送出」是灰色（aria-disabled，不是 disabled，才點得到）；點了才在左邊出現 2 秒小字（批次 30） */}
+              {selectHint && current.selected === null && (
+                <span role="status" className="text-meta text-ink-muted">
+                  先選一個答案
+                </span>
+              )}
               <Button
-                variant="primary"
+                variant={current.selected === null ? "gray" : "primary"}
                 size="md"
-                disabled={current.selected === null}
-                onClick={submitCurrent}
+                aria-disabled={current.selected === null || undefined}
+                className={current.selected === null ? "bg-fill text-ink-muted hover:bg-fill aria-disabled:opacity-100" : undefined}
+                onClick={current.selected === null ? showSelectHint : submitCurrent}
               >
                 送出
               </Button>
@@ -1212,8 +1243,8 @@ function ChapterQuizRunnerInner({
 
   return (
     <div>
-      {/* 工具列：離開｜範圍｜計時｜作答情形｜設定。手機上黏在標題列下方 */}
-      <div className="sticky top-[calc(3rem+var(--chrome-top))] z-20 -mx-4 mb-2 flex items-center gap-2 bg-page px-4 py-2 md:top-(--desk-bar)">
+      {/* 工具列：離開｜範圍｜計時｜作答情形｜設定。手機隱藏網站頂欄後黏在最上方（批次 30） */}
+      <div className="sticky top-(--chrome-top) z-20 -mx-4 mb-2 flex items-center gap-2 bg-page px-4 py-2">
         <button type="button" onClick={() => setDialog("leave")} className={grayBtn}>
           <ChevronLeft size={15} /> 離開
         </button>
@@ -1242,17 +1273,23 @@ function ChapterQuizRunnerInner({
       </div>
 
       {showTip && (
-        <Card padding="sm" className="mb-3 flex items-center justify-between gap-2">
-          <p className="min-w-0 text-meta text-ink-muted">
-            <span className="md:hidden">點下方「1 / N」可跳題</span>
-            <span className="hidden md:inline">
+        <>
+          {/* 手機：一行小字（批次 30，不佔整張卡）；電腦：快捷鍵說明小卡。× 之後記在這台裝置，不再出現 */}
+          <div className="mb-2 flex items-center justify-between gap-2 md:hidden">
+            <p className="min-w-0 text-meta text-ink-muted">點下方「1 / N」可跳題</p>
+            <IconButton label="關閉操作提示" onClick={dismissTip}>
+              <X size={16} aria-hidden />
+            </IconButton>
+          </div>
+          <Card padding="sm" className="mb-3 hidden items-center justify-between gap-2 md:flex">
+            <p className="min-w-0 text-meta text-ink-muted">
               1–4／A–D 選選項・{canMark ? "U 不確定・" : ""}Enter 送出／下一題・← → 換題・點「第 N 題」可跳題
-            </span>
-          </p>
-          <IconButton label="關閉操作提示" onClick={dismissTip}>
-            <X size={16} aria-hidden />
-          </IconButton>
-        </Card>
+            </p>
+            <IconButton label="關閉操作提示" onClick={dismissTip}>
+              <X size={16} aria-hidden />
+            </IconButton>
+          </Card>
+        </>
       )}
 
       <motion.div
@@ -1282,6 +1319,7 @@ function ChapterQuizRunnerInner({
           onSelect={select}
           reveal={revealed}
           unsureBadge={showCurrentUnsureBadge}
+          unsureMuted={muteCurrentUnsureBadge}
           belowOptions={belowOptionsNode}
           showWrongLoginHint={wrongHintQuestionId === question.id}
         />

@@ -1,5 +1,5 @@
 // Dashboard 卡片（批次 24b，首頁用；規範見 docs/ui-system.md 第十六節）。
-// 和 Card 的差別：半透明底＋模糊（Apple 的「材質」），放在會動的背景插畫上仍然看得清楚。
+// 和 Card 的差別：實心白底＋細陰影分層（批次 30 起不再半透明，背景插畫透出來會干擾閱讀），放在會動的背景插畫上仍然看得清楚。
 // 這個檔案沒有 "use client"：server 元件可以直接用。
 
 import Link from "next/link";
@@ -10,8 +10,7 @@ import { cn } from "@/lib/utils";
 type DashTag = "section" | "div" | "article" | "aside";
 
 /**
- * 材質底卡片：bg-card/94＋backdrop-blur-md（94% 是量過的：夜晚天空上 text-ink-muted 對比 ≥ 4.5:1，再透明就不過 AA）。一個畫面最多 8 張（每張都是一層模糊，手機與舊 iPad 會吃效能）。
- * 「降低透明度」偏好由 globals.css 統一處理（半透明底改實心、拿掉模糊）。
+ * 實心底卡片：bg-card（不透明）＋ --shadow-dash 細陰影分層；深色模式 --shadow-dash 為 none，改靠 border-line。沒有模糊，不吃效能。
  * 整張可點的卡片：標題用 `DashCardTitle href`，它的連結會撐滿整張卡；卡片裡獨立的按鈕和連結要放在標題之後（DOM 順序）。
  */
 export function DashCard({
@@ -31,8 +30,8 @@ export function DashCard({
   return (
     <Tag
       className={cn(
-        "on-white relative rounded-card border border-line bg-card/94 backdrop-blur-md transition-colors duration-(--dur-fast)",
-        "has-[[data-dash-link]:hover]:bg-hover/90",
+        "on-white relative rounded-card border border-line bg-card shadow-(--shadow-dash) transition-colors duration-(--dur-fast)",
+        "has-[[data-dash-link]:hover]:bg-hover",
         padding === "md" && "p-4 lg:p-5",
         padding === "sm" && "p-3.5",
         className,

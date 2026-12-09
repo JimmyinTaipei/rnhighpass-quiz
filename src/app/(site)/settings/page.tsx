@@ -18,7 +18,16 @@ export const metadata: Metadata = {
 export default function SettingsPage() {
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
-      <PageHeader title="更多＆設定" className="mb-5" />
+      {/* 手機標題「設定」（從「我的」右上角進來）；電腦版維持「更多＆設定」 */}
+      <PageHeader
+        title={
+          <>
+            <span className="md:hidden">設定</span>
+            <span className="hidden md:inline">更多＆設定</span>
+          </>
+        }
+        className="mb-5"
+      />
 
       <section id="appearance" className="mb-6 scroll-mt-6">
         <SectionTitle className="px-1">外觀</SectionTitle>
@@ -58,7 +67,8 @@ export default function SettingsPage() {
         </p>
       </section>
 
-      <section id="help" className="mb-6 scroll-mt-6">
+      {/* 手機不顯示：「我的」頁已經有「協助」分組；電腦版沒有那個分組，所以保留 */}
+      <section id="help" className="mb-6 hidden scroll-mt-6 md:block">
         <SectionTitle className="px-1">說明與支援</SectionTitle>
         <ListCard label="說明與支援">
           <ListRow

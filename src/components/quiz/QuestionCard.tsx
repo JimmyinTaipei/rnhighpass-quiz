@@ -96,8 +96,10 @@ export interface QuestionCardProps {
   showWrongLoginHint?: boolean;
   /** 管理者預覽待發布修訂模式：照預覽答案批改但不呼叫 submitAnswers、不進 outbox（18b #10） */
   previewMode?: boolean;
-  /** 是否在題卡右上角顯示「不確定」橘色小標（答錯時外層傳 false） */
+  /** 是否在題卡左上角（題號旁）顯示「不確定」小標；作答前、答對橘色，答錯改灰色（unsureMuted，不能切換） */
   unsureBadge?: boolean;
+  /** 「不確定」小標改用中性灰（答錯後：只讓使用者知道剛剛有標，不再是可處理的狀態） */
+  unsureMuted?: boolean;
   /** 選項下方、詳解上方的插槽（做題頁的「不會，看答案／不確定／送出」列、結果文字、錯因標記） */
   belowOptions?: ReactNode;
 }
@@ -128,6 +130,7 @@ export function QuestionCard({
   showWrongLoginHint: showWrongLoginHintProp = false,
   previewMode = false,
   unsureBadge = false,
+  unsureMuted = false,
   belowOptions,
 }: QuestionCardProps) {
   // 靜態頁(知識頁、搜尋頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
@@ -296,11 +299,13 @@ export function QuestionCard({
       className="surface-white mb-4 scroll-mt-[calc(4rem+var(--chrome-top))] rounded-card p-4 sm:p-5"
     >
       <div className="mb-3 flex items-start justify-between gap-2">
-        <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
-          {question.source_text}
-        </span>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
+            {question.source_text}
+          </span>
+          {unsureBadge && <Badge tone={unsureMuted ? "neutral" : "warning"}>不確定</Badge>}
+        </div>
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-          {unsureBadge && <Badge tone="warning">不確定</Badge>}
           <ReportButton questionId={question.id} targetLabel={question.source_text} />
           <FavoriteButton questionId={question.id} />
         </div>

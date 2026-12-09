@@ -1,10 +1,11 @@
 "use client";
 
-import { BookOpen, CalendarCheck, TrendingDown, type LucideIcon } from "lucide-react";
+import { BookOpen, CalendarCheck, ChevronRight, TrendingDown, type LucideIcon } from "lucide-react";
 import { useContinueCandidate, type ContinueCandidate } from "@/components/home/use-continue-candidate";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
 import { LinkButton } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 import type { CompactAnswerEntry, NationalPlan } from "@/lib/plans";
 
 export interface WeakChapterPick {
@@ -108,11 +109,14 @@ export function HomeTodayCard({
     });
   }
 
+  // 只有「繼續上次」一列時（批次 30）：縮成「上次讀到＋科目名｜繼續讀 ›」，不再把整張卡撐高留空白
+  const compactResume = rows.length === 1 && rows[0].key === "resume" && resume ? resume : null;
+
   // 已登入：第一列是主要動作；未登入：登入／開始讀書在底部，列裡的按鈕都是次要
   const primaryIndex = isLoggedIn ? 0 : -1;
 
   return (
-    <DashCard className="flex h-full flex-col">
+    <DashCard className={cn("flex flex-col", !compactResume && "h-full")}>
       <DashCardTitle
         action={
           dateLabel && <span className="text-meta font-medium text-ink-muted tabular-nums md:hidden">{dateLabel}</span>
@@ -132,7 +136,18 @@ export function HomeTodayCard({
         </div>
       ) : (
         <>
-          {rows.length > 0 && (
+          {compactResume && (
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-meta text-ink-muted">上次讀到</p>
+                <p className="truncate text-title font-bold text-ink-strong">{compactResume.label}</p>
+              </div>
+              <LinkButton href={compactResume.href} variant="primary" size="lg" iconEnd={ChevronRight} className="shrink-0">
+                繼續讀
+              </LinkButton>
+            </div>
+          )}
+          {rows.length > 0 && !compactResume && (
             <ul className="flex flex-col justify-center divide-y divide-line md:flex-1">
               {rows.map((r, i) => (
                 <TodayRow
@@ -150,7 +165,7 @@ export function HomeTodayCard({
             </ul>
           )}
           {!isLoggedIn && (
-            <div className="mt-auto flex flex-col gap-3 pt-3">
+            <div className={cn("flex flex-col gap-3 pt-3", !compactResume && "mt-auto")}>
               {rows.length === 0 && (
                 // 手機隱藏（批次 27 後續）：未登入手機首頁要讓「快速前往」不用捲就看到；電腦版保留
                 <p className="hidden text-ui text-ink md:block">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
@@ -159,14 +174,16 @@ export function HomeTodayCard({
                 <p className="min-w-0 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>
                 <div className="flex w-full flex-col items-stretch gap-2 md:w-auto md:flex-row md:items-center md:justify-end">
                   <GoogleLoginButton next={loginNext} tone={loginFirst ? "primary" : "secondary"} />
-                  <LinkButton
-                    href="/subjects"
-                    variant={loginFirst ? "gray" : "primary"}
-                    size="lg"
-                    className="h-12 min-w-[140px]"
-                  >
-                    開始讀書
-                  </LinkButton>
+                  {!compactResume && (
+                    <LinkButton
+                      href="/subjects"
+                      variant={loginFirst ? "gray" : "primary"}
+                      size="lg"
+                      className="h-12 min-w-[140px]"
+                    >
+                      開始讀書
+                    </LinkButton>
+                  )}
                 </div>
               </div>
             </div>

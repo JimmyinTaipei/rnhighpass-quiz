@@ -26,7 +26,7 @@ export const metadata: Metadata = { title: "錯題管理" };
  * 供淺色／深色模式檢查與截圖用，不查個人資料表。
  */
 export default async function DevMistakesPreviewPage(props: {
-  searchParams: Promise<{ tab?: string; reason?: string }>;
+  searchParams: Promise<{ tab?: string; reason?: string; min?: string }>;
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
 
@@ -124,6 +124,7 @@ export default async function DevMistakesPreviewPage(props: {
               devMode={false}
               readOnlyMarks
               initialReason={activeTab === "mistakes" ? parseMistakeReasonFilter(sp.reason) : "all"}
+              initialMinWrong={activeTab === "mistakes" && sp.min === "2" ? 2 : 0}
             />
           </div>
         </div>

@@ -45,11 +45,14 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
       ? parseMistakeReasonFilter(typeof searchParams.reason === "string" ? searchParams.reason : undefined)
       : "all";
   const reasonParam = mistakeReasonParam(reasonFilter);
+  // 「錯 2 次以上」篩選（批次 30，做題統計的「頑固題」連過來）：只認 min=2，其他值當沒篩
+  const minWrong = activeTab === "mistakes" && searchParams.min === "2" ? 2 : 0;
 
   const nextParams = new URLSearchParams();
   if (activeTab === "unsure") nextParams.set("tab", "unsure");
   if (requested) nextParams.set("subject", requested);
   if (reasonParam) nextParams.set("reason", reasonParam);
+  if (minWrong) nextParams.set("min", String(minWrong));
   const nextQuery = nextParams.toString();
   const user = await requireUser(nextQuery ? `/mistakes?${nextQuery}` : "/mistakes");
 
@@ -191,6 +194,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                   userId={user.id}
                   devMode={devMode}
                   initialReason={reasonFilter}
+                  initialMinWrong={minWrong}
                 />
               </div>
             </>

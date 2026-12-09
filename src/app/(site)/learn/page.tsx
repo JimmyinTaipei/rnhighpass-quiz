@@ -57,8 +57,10 @@ export default async function LearnPage(props: PageProps<"/learn">) {
     redirect(`/search?${params}`);
   }
 
+  // 知識庫首頁不放左欄分類清單（和下面的清單重複，批次 30）；進到系統頁、速查頁（(browse) 外框）才有左欄。
+  // 欄寬與有左欄的頁面一致（xl 以上內文欄 54rem 置中），從首頁點進系統頁時內容不會左右跳動
   return (
-    <div>
+    <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 xl:max-w-[54rem]">
       <PageHeader
         title={
           <span className="inline-flex items-center gap-2">

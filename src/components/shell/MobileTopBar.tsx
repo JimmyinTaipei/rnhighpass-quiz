@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
+import { useMobileBarHidden } from "@/components/shell/BackOverride";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { segmentsFor, titleOf } from "@/lib/nav-items";
 import { useBackLink } from "@/lib/use-back-link";
@@ -23,6 +24,8 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
   const { pathname, parent, onClick: goBack, fixed } = useBackLink();
   const { devMode } = useViewer();
   const segments = segmentsFor(pathname);
+  // 作答中（章節練習、刷題、今日複習、錯題重做）：作答列自己有「‹ 離開」，這條不顯示
+  if (useMobileBarHidden()) return null;
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card pt-(--chrome-top) md:hidden">
@@ -56,6 +59,12 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
               className="relative rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-meta font-bold text-warning-ink transition-opacity active:opacity-70 after:absolute after:-inset-2.5"
             >
               DEV
+            </Link>
+          )}
+          {/* 「我的」頁右上角放文字按鈕「設定」（批次 30，只放圖示不夠明顯；清單裡不再放設定列） */}
+          {pathname === "/me" && (
+            <Link href="/settings" className="rounded-btn px-2 py-1.5 text-ui font-medium text-blue-deep active:opacity-60">
+              設定
             </Link>
           )}
           {pathname !== "/me" && pathname !== "/" && trailing}

@@ -12,14 +12,38 @@ import type { ParentLink } from "@/lib/nav-items";
 interface BackOverrideValue {
   override: ParentLink | null;
   setOverride: (link: ParentLink | null) => void;
+  /** 作答中隱藏手機頂欄（批次 30）：作答列已有「‹ 離開」，兩個返回意思一樣 */
+  hideMobileBar: boolean;
+  setHideMobileBar: (hide: boolean) => void;
 }
 
-const BackOverrideContext = createContext<BackOverrideValue>({ override: null, setOverride: () => {} });
+const BackOverrideContext = createContext<BackOverrideValue>({
+  override: null,
+  setOverride: () => {},
+  hideMobileBar: false,
+  setHideMobileBar: () => {},
+});
 
 export function BackOverrideProvider({ children }: { children: React.ReactNode }) {
   const [override, setOverride] = useState<ParentLink | null>(null);
-  const value = useMemo(() => ({ override, setOverride }), [override]);
+  const [hideMobileBar, setHideMobileBar] = useState(false);
+  const value = useMemo(() => ({ override, setOverride, hideMobileBar, setHideMobileBar }), [override, hideMobileBar]);
   return <BackOverrideContext.Provider value={value}>{children}</BackOverrideContext.Provider>;
+}
+
+/** 手機頂欄要不要隱藏（MobileTopBar 讀；電腦版沒有這條頂欄） */
+export function useMobileBarHidden(): boolean {
+  return useContext(BackOverrideContext).hideMobileBar;
+}
+
+/** 掛在作答中的元件：hide 為 true 時手機頂欄隱藏，卸載或 hide 變 false 時恢復 */
+export function useHideMobileTopBar(hide: boolean) {
+  const { setHideMobileBar } = useContext(BackOverrideContext);
+  useEffect(() => {
+    if (!hide) return;
+    setHideMobileBar(true);
+    return () => setHideMobileBar(false);
+  }, [hide, setHideMobileBar]);
 }
 
 /** 目前登記的固定返回去處；沒有時 null（照一般規則回上一頁） */

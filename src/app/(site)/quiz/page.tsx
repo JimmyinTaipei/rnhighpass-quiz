@@ -2,13 +2,13 @@ import Link from "next/link";
 import { AlertCircle, ChevronRight } from "lucide-react";
 import { getAllChapters, getSubjects } from "@/lib/data";
 import { requireUser } from "@/lib/auth";
-import { loadNotebookIndex } from "@/lib/notebook-data";
+import { loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 import { PracticeSetup } from "@/components/quiz/PracticeSetup";
 
 /**
  * 「刷題」(2026-12-03 由「練習／出題設定」改成仿後醫的刷題頁)。
- * 上面保留「錯題重做」入口卡(歷年考題模擬 2026-12-03 移出，側欄有自己的入口)；下面一頁選科目與條件，即時顯示符合題數。
+ * 上面保留「錯題重做」入口卡（批次 30：錯題管理移到「我的」，這張是頁內卡片、不是導覽項目；歷年考題模擬 2026-12-03 移出，側欄有自己的入口)；下面一頁選科目與條件，即時顯示符合題數。
  * 單章的「讀」與「練」仍在科目頁與章節頁。
  */
 import type { Metadata } from "next";
@@ -21,8 +21,14 @@ export const metadata: Metadata = {
 export default async function QuizPage(props: PageProps<"/quiz">) {
   await requireUser("/quiz");
   const searchParams = await props.searchParams;
-  const [subjects, chapters, notebook] = await Promise.all([getSubjects(), getAllChapters(), loadNotebookIndex("mistakes")]);
+  const [subjects, chapters, notebook, review] = await Promise.all([
+    getSubjects(),
+    getAllChapters(),
+    loadNotebookIndex("mistakes"),
+    loadReviewSchedule(),
+  ]);
   const mistakes = notebook.totals.mistakes;
+  const due = review.due.length;
   const wanted = typeof searchParams.subject === "string" ? searchParams.subject : undefined;
   const initialSubject = wanted && subjects.some((s) => s.id === wanted) ? wanted : undefined;
   const initialFilter = parseSittingFilter(searchParams);
@@ -45,7 +51,11 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
           <span className="min-w-0 flex-1">
             <span className="block font-bold text-ink-strong">錯題重做</span>
             <span className="block text-meta text-ink">
-              {mistakes > 0 ? `錯題管理裡有 ${mistakes} 題錯題` : "答錯的題目會自動收進錯題管理"}
+              {due > 0
+                ? `今天該複習 ${due} 題（錯題共 ${mistakes} 題）`
+                : mistakes > 0
+                  ? `錯題管理裡有 ${mistakes} 題錯題`
+                  : "答錯的題目會自動收進錯題管理"}
             </span>
           </span>
           <ChevronRight className="shrink-0 text-ink-muted transition-transform group-hover:translate-x-1" />

@@ -210,10 +210,49 @@ export function PaperGrid({
         {!isBrowse && <span>點任一考卷可選「整卷模擬」或「只做還沒做的題」</span>}
       </div>
 
-      {/* 方格表格：電腦版不截斷浮層選單；窄螢幕可橫向捲動 */}
+      {/* 手機（< 640px，只有 /exams）：每個梯次一張卡，考科排成 3×2 小格，不用橫滑（批次 30）；表格在手機隱藏 */}
+      {isBrowse && (
+        <div className="space-y-3 sm:hidden">
+          {primaryRows.map((sitting) => (
+            <SittingCard
+              key={sitting}
+              sitting={sitting}
+              groups={groups}
+              cells={cells}
+              inScopeGroupSet={inScopeGroupSet}
+              isOutOfScopeRow={false}
+              displayProgress={displayProgress}
+              getBrowseHref={getBrowseHref}
+            />
+          ))}
+          {showOutOfScope && collapsibleRows.length > 0 && (
+            <>
+              <div className="flex items-center gap-2 pt-2 text-meta font-medium text-ink-muted">
+                <Badge tone="outline">範圍外梯次</Badge>
+                <span>目前全域題目範圍之外，仍可點擊瀏覽</span>
+              </div>
+              {collapsibleRows.map((sitting) => (
+                <SittingCard
+                  key={sitting}
+                  sitting={sitting}
+                  groups={groups}
+                  cells={cells}
+                  inScopeGroupSet={inScopeGroupSet}
+                  isOutOfScopeRow
+                  displayProgress={displayProgress}
+                  getBrowseHref={getBrowseHref}
+                />
+              ))}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* 方格表格：電腦版不截斷浮層選單；窄螢幕可橫向捲動（/exams 的手機改用上面的梯次卡） */}
       <HorizontalScrollHint
         ariaLabel="歷年考題方格，可左右捲動"
         scrollClassName="pb-2 md:overflow-visible"
+        className={isBrowse ? "max-sm:hidden" : undefined}
       >
         <table className="w-full min-w-[640px] border-separate border-spacing-1.5">
           <thead>
@@ -342,6 +381,62 @@ export function PaperGrid({
   );
 }
 
+/** 手機梯次卡：卡頭梯次，下面考科 3×2 小格（科名＋題數或完成比例，顏色沿用考科色）；點小格進該卷 */
+function SittingCard({
+  sitting,
+  groups,
+  cells,
+  inScopeGroupSet,
+  isOutOfScopeRow,
+  displayProgress,
+  getBrowseHref,
+}: {
+  sitting: string;
+  groups: readonly ExamGroupId[];
+  cells: Readonly<Record<string, PaperGridCell>>;
+  inScopeGroupSet: ReadonlySet<ExamGroupId> | null;
+  isOutOfScopeRow: boolean;
+  displayProgress: boolean;
+  getBrowseHref?: PaperGridProps["getBrowseHref"];
+}) {
+  return (
+    <section
+      aria-label={`${sittingLabel(sitting)} 各考科`}
+      className="rounded-card border border-line bg-card p-3"
+    >
+      <h3
+        className={cn(
+          "mb-2 px-0.5 text-ui font-semibold tabular-nums",
+          isOutOfScopeRow ? "text-ink-muted" : "text-ink-strong",
+        )}
+      >
+        {sittingLabel(sitting)}
+      </h3>
+      <ul className="grid grid-cols-3 gap-1.5">
+        {groups.map((group) => {
+          const paperKey = paperKeyFromSittingGroup(sitting, group);
+          const cell = cells[paperKey];
+          const muted = isOutOfScopeRow || (inScopeGroupSet !== null && !inScopeGroupSet.has(group));
+          return (
+            <li key={paperKey} className="min-w-0">
+              <PaperCellLink
+                paperKey={paperKey}
+                sitting={sitting}
+                group={group}
+                cell={cell}
+                muted={muted}
+                displayProgress={displayProgress}
+                getBrowseHref={getBrowseHref}
+                showGroupName
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 interface PaperGridRowProps {
   sitting: string;
   groups: readonly ExamGroupId[];
@@ -433,6 +528,8 @@ interface PaperCellLinkProps {
   muted: boolean;
   displayProgress: boolean;
   getBrowseHref?: PaperGridProps["getBrowseHref"];
+  /** 手機梯次卡：格內第一行寫考科名（表格版的考科名在表頭） */
+  showGroupName?: boolean;
 }
 
 function PaperCellLink({
@@ -443,14 +540,17 @@ function PaperCellLink({
   muted,
   displayProgress,
   getBrowseHref,
+  showGroupName = false,
 }: PaperCellLinkProps) {
   if (!cell || cell.total <= 0) {
     return (
       <div
         aria-label={`${sittingLabel(sitting)} ${EXAM_GROUP_LABELS[group]} 無題目資料`}
-        className="flex min-h-(--tap) w-full items-center justify-center rounded-btn border border-dashed border-line text-meta text-ink-muted"
+        data-group={group}
+        className="flex min-h-(--tap) w-full flex-col items-center justify-center rounded-btn border border-dashed border-line text-meta text-ink-muted"
       >
-        —
+        {showGroupName && <span className="text-meta font-medium">{EXAM_GROUP_LABELS[group]}</span>}
+        <span>—</span>
       </div>
     );
   }
@@ -479,6 +579,7 @@ function PaperCellLink({
         muted && "border-dashed bg-transparent font-normal text-ink-muted hover:bg-hover",
       )}
     >
+      {showGroupName && <span className="max-w-full truncate text-meta font-medium">{EXAM_GROUP_LABELS[group]}</span>}
       <span>{totalText}</span>
       {displayProgress && (
         <span className="inline-flex items-center gap-0.5 text-meta font-normal">

@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { MistakeReasonsCard } from "@/components/dashboard/MistakeReasonsCard";
-import { WeakArticles } from "@/components/learn/WeakArticles";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { PageHeader } from "@/components/ui/page";
 import { Card, SectionTitle } from "@/components/ui/primitives";
@@ -47,7 +46,7 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
   const previewChapters = subjectChapters.slice(0, 8);
 
   const period = parsePeriod({ range: "30" });
-  const daily = [
+  const baseDaily = [
     { day: "2026-11-23", label: "11/23", correct: 14, wrong: 4 },
     { day: "2026-11-24", label: "11/24", correct: 18, wrong: 6 },
     { day: "2026-11-25", label: "11/25", correct: 9, wrong: 3 },
@@ -62,6 +61,20 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
     { day: "2026-12-04", label: "12/4", correct: 28, wrong: 6 },
     { day: "2026-12-05", label: "12/5", correct: 21, wrong: 3 },
     { day: "2026-12-06", label: "12/6", correct: 16, wrong: 2 },
+  ];
+  // ?days=30：往前補到 30 天（驗證手機長條圖的左右捲動；平常預覽維持 14 天）
+  const extraDays = sp.days === "30" ? 16 : 0;
+  const daily = [
+    ...Array.from({ length: extraDays }, (_, i) => {
+      const d = new Date(Date.UTC(2026, 10, 23 - extraDays + i));
+      return {
+        day: d.toISOString().slice(0, 10),
+        label: `${d.getUTCMonth() + 1}/${d.getUTCDate()}`,
+        correct: (i * 7) % 19 + 2,
+        wrong: (i * 5) % 6,
+      };
+    }),
+    ...baseDaily,
   ];
 
   // 假的作答狀態與每日彙總，走真的 computeMistakeReasons／computeAnswerSeconds
@@ -145,22 +158,7 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
       { type: "dz", value: "糖尿病酮酸中毒", wrongQuestions: 4 },
       { type: "block", value: "給藥護理", wrongQuestions: 3 },
     ],
-    stubborn: [
-      {
-        id: "demo-1",
-        chapterId: subjectChapters[0]?.id ?? null,
-        source: "114-2 內外 #18",
-        stem: "有關左心室衰竭病人常見的臨床表徵，下列何者正確？",
-        wrongCount: 3,
-      },
-      {
-        id: "demo-2",
-        chapterId: subjectChapters[1]?.id ?? null,
-        source: "113-3 內外 #42",
-        stem: "接受抗凝血劑治療病人之護理指導，下列敘述何者錯誤？",
-        wrongCount: 2,
-      },
-    ],
+    stubbornCount: 5,
     mistakesBySubject: subjects.slice(0, 5).map((s, i) => ({
       subjectId: s.id,
       name: s.name,
@@ -171,12 +169,6 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
   const answeredBySubject = new Map<string, number>(
     subjects.map((s, i) => [s.id, Math.max(0, 84 - i * 7)]),
   );
-
-  const demoWeakArticles = [
-    { slug: "arrhythmias", title: "心律不整", wrong: 5, total: 24 },
-    { slug: "heart-failure", title: "心衰竭", wrong: 4, total: 31 },
-    { slug: "potassium", title: "鉀離子不平衡", wrong: 3, total: 18 },
-  ];
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
@@ -190,10 +182,6 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
           <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
         </Card>
       )}
-
-      <Card>
-        <WeakArticles articles={demoWeakArticles} />
-      </Card>
 
       <Card>
         <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>

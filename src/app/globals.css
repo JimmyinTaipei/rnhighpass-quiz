@@ -129,7 +129,8 @@
   --text-hero: 1.875rem;    --text-hero--line-height: 1.2;   /* 30 只給首頁與章節頁大標、作答結果頁的正確率 */
 
   --radius-chip: 6px;
-  --shadow-pop: 0 8px 28px rgb(14 20 32 / 0.16);  /* 只給浮層；卡片不加陰影 */
+  --shadow-pop: 0 8px 28px rgb(14 20 32 / 0.16);  /* 只給浮層；一般卡片不加陰影 */
+  --shadow-dash: 0 1px 2px rgb(16 24 40 / 0.08), 0 8px 24px rgb(16 24 40 / 0.10);  /* 首頁 DashCard：實心白底靠陰影和背景插畫分層（批次 30） */
 }
 
 /* 新 token 名稱(名稱比照後醫 postmed-qbank 的 tokens.css)。
@@ -978,6 +979,7 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   --kb-prose-strong: #F0F3F8;
   --kb-table-shadow: rgba(0, 0, 0, 0.45);
   --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px rgba(235, 240, 250, 0.12);
+  --shadow-dash: none;  /* 深色模式改靠邊框分層，不加陰影 */
   --scrim: rgb(0 0 0 / 0.65);
 }
 
@@ -1106,6 +1108,7 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --kb-prose-strong: #F0F3F8;
     --kb-table-shadow: rgba(0, 0, 0, 0.45);
     --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px rgba(235, 240, 250, 0.12);
+    --shadow-dash: none;  /* 深色模式改靠邊框分層，不加陰影 */
     --scrim: rgb(0 0 0 / 0.65);
   }
 

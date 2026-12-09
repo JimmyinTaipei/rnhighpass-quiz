@@ -68,7 +68,7 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
 
 /** 載入中的骨架：和 Dashboard 同樣的格子，避免資料進來時版面跳動 */
 export function HomeLoggedInSkeleton() {
-  const box = "rounded-card border border-line bg-card/70 backdrop-blur-md motion-safe:animate-pulse";
+  const box = "rounded-card border border-line bg-card shadow-(--shadow-dash) motion-safe:animate-pulse";
   return (
     <div aria-hidden className="grid grid-cols-12 gap-3 md:gap-4">
       <div className={`${box} order-2 col-span-12 h-40 md:order-1 md:col-span-6 md:h-56 lg:col-span-5`} />

@@ -22,6 +22,8 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
   const chapterIdNum = Number(typeof searchParams.chapter === "string" ? searchParams.chapter : 411);
   const topicParam = typeof searchParams.topic === "string" ? Number(searchParams.topic) : null;
   const previewParam = searchParams.preview === "1";
+  // ?demo-login=1：假裝已登入（只為了在預覽頁看「不確定」按鈕與小標；沒有真的 session，離開時的寫入會被伺服器拒絕）
+  const demoLogin = searchParams["demo-login"] === "1";
   if (!Number.isInteger(chapterIdNum)) notFound();
 
   const chapter = await getChapter(chapterIdNum);
@@ -60,7 +62,8 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
         }`}
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
-        isLoggedIn={false}
+        isLoggedIn={demoLogin}
+        userId={demoLogin ? "dev-demo" : undefined}
         previewMode={previewParam}
         reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
         reviewLabel="回到本章"

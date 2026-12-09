@@ -19,10 +19,10 @@ const LINKS: QuickLink[] = [
 // 未登入沒有錯題本，換成比較表
 const GUEST_LINKS: QuickLink[] = [...LINKS.slice(0, 3), { href: "/tables", label: "比較表", icon: Table2 }];
 
-/** 快速前往：一列小圖示連結，取代原本散在首頁各處的入口 */
+/** 快速前往：一列小圖示連結，取代原本散在首頁各處的入口。只在手機顯示（md 以上有左側欄，入口重複，批次 30） */
 export function HomeQuickLinks({ isLoggedIn }: { isLoggedIn: boolean }) {
   return (
-    <DashCard className="h-full text-left">
+    <DashCard className="h-full text-left md:hidden">
       <DashCardTitle>快速前往</DashCardTitle>
       <ul className="grid grid-cols-4 gap-2">
         {(isLoggedIn ? LINKS : GUEST_LINKS).map(({ href, label, icon: Icon }) => (

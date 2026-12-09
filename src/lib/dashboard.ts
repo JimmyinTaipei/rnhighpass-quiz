@@ -119,14 +119,6 @@ export interface WeakTag {
   wrongQuestions: number;
 }
 
-export interface StubbornQuestion {
-  id: string;
-  chapterId: number | null;
-  source: string;
-  stem: string;
-  wrongCount: number;
-}
-
 export interface DashboardData {
   range: DashboardRange;
   period: DashboardPeriod;
@@ -147,7 +139,8 @@ export interface DashboardData {
   dailyUnit: "day" | "week";
   weakChapters: WeakChapter[];
   weakTags: WeakTag[];
-  stubborn: StubbornQuestion[];
+  /** 頑固題題數：累計錯 2 次以上、最近一次仍然錯（統計頁只放數字，清單在錯題本 `?min=2`，批次 30） */
+  stubbornCount: number;
   mistakesBySubject: { subjectId: string; name: string; count: number }[];
 }
 
@@ -267,23 +260,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
 
   // ===== 頑固題：累計錯 >= 2 次而且最近一次仍然錯 =====
   const history = answerHistoryByQuestion(states);
-  const lastDayOf = new Map(states.map((s) => [s.questionId, s.lastDay]));
-  const stubborn: StubbornQuestion[] = currentMistakeIds
-    .map((id) => ({ id, wrongCount: history.get(id)?.wrongCount ?? 0 }))
-    .filter((x) => x.wrongCount >= 2)
-    // 同樣次數時最近做過的在前
-    .sort((a, b) => b.wrongCount - a.wrongCount || (lastDayOf.get(b.id) ?? 0) - (lastDayOf.get(a.id) ?? 0))
-    .slice(0, 5)
-    .map(({ id, wrongCount }) => {
-      const q = questionById.get(id);
-      return {
-        id,
-        chapterId: q?.primary_chapter_id ?? null,
-        source: q?.source_text ?? id,
-        stem: q?.stem ?? "",
-        wrongCount,
-      };
-    });
+  const stubbornCount = currentMistakeIds.filter((id) => (history.get(id)?.wrongCount ?? 0) >= 2).length;
 
   // ===== 各科目前錯題數 =====
   const subjectCounts = new Map<string, number>();
@@ -316,7 +293,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
     dailyUnit,
     weakChapters,
     weakTags,
-    stubborn,
+    stubbornCount,
     mistakesBySubject,
   };
 }

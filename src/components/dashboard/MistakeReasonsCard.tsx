@@ -89,6 +89,12 @@ export function MistakeReasonsCard({
       {data.slip > 0 && (
         <p className="mt-1 px-2 text-meta text-ink-muted">另有 {data.slip} 題標了「手滑點錯」，不在錯題本</p>
       )}
+
+      {/* 批次 30：「先讀這幾篇」整張卡拿掉（錯題本已有），這裡只留一行連結 */}
+      <Link href="/mistakes" className={cn("mt-2 inline-flex items-center gap-0.5 rounded-chip px-2 text-ui text-blue-deep hover:underline", FOCUS)}>
+        去錯題本看建議先讀的文章
+        <ChevronRight size={14} aria-hidden />
+      </Link>
     </section>
   );
 }

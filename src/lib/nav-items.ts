@@ -64,7 +64,6 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/quiz", label: "刷題", icon: ListChecks },
       { href: "/mock-exam", label: "國考模擬", icon: MonitorCheck },
-      { href: "/mistakes", label: "錯題管理", icon: AlertCircle, prefixes: ["/mistakes", "/quiz/review"] },
     ],
   },
   {
@@ -75,6 +74,8 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/plan", label: "考試目標", icon: Target },
       { href: "/favorites", label: "收藏本", icon: Star },
+      // 批次 30：錯題管理從「刷題」移到「我的」（prefixes 不變，/quiz/review 仍算錯題管理）；刷題頁留一張頁內卡片當入口
+      { href: "/mistakes", label: "錯題管理", icon: AlertCircle, prefixes: ["/mistakes", "/quiz/review"] },
       { href: "/stats", label: "做題統計", icon: BarChart3 },
       { href: "/settings", label: "更多＆設定", icon: Settings },
     ],
@@ -160,6 +161,7 @@ export function parentOf(pathname: string): ParentLink | null {
     case "guide":
       return b ? { href: "/guide", label: "使用說明" } : { href: "/me", label: "我的" };
     case "favorites":
+    case "mistakes":
     case "stats":
     case "report":
     case "settings":

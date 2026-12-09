@@ -38,7 +38,7 @@ export function HomeFooterLinks() {
   const link = cn("rounded-full px-3 py-2 text-meta text-ink-muted no-underline hover:text-blue-deep", FOCUS);
   return (
     <nav aria-label="網站資訊" className="flex justify-center">
-      <div className="flex items-center gap-1 rounded-full border border-line bg-card/94 px-2">
+      <div className="flex items-center gap-1 rounded-full border border-line bg-card px-2 shadow-(--shadow-dash)">
         <Link href="/privacy" className={link}>
           隱私說明
         </Link>
@@ -76,7 +76,7 @@ export function HomeFrame({
 
 /**
  * 已登入的 Dashboard 版面（md 以上是格子，手機單欄）：
- * - lg（電腦、iPad 橫向）：目標（5）｜今天做這些（7）／「這週」卡（整列，批次 27b）／弱點章節（7）｜快速前往（5）
+ * - lg（電腦、iPad 橫向）：目標（5）｜今天做這些（7）／「這週」卡（整列，批次 27b）／弱點章節（整列）；快速前往只在手機（<md）顯示
  * - md（iPad 直向）：同上，第一列目標與今天做這些各佔一半；手機（<md）單欄，順序：今天做這些 → 目標 → 快速前往（批次 27a：手機不放數字卡與弱點章節，快速前往不用捲就看得到）
  * 沒有作答紀錄時沒有「這週」卡與弱點章節，快速前往佔滿一列。
  * 各格的內容（goal、today）由呼叫端傳進來，這裡只管排版。
@@ -106,11 +106,11 @@ export function HomeDashboardView({
       )}
 
       {hasWeak && (
-        <div className="order-4 hidden md:col-span-7 md:block">
+        <div className="order-4 hidden md:col-span-12 md:block">
           <HomeWeakCard rows={weak} />
         </div>
       )}
-      <div className={cn("order-5 col-span-12", hasWeak && "md:col-span-5")}>
+      <div className="order-5 col-span-12 md:hidden">
         <HomeQuickLinks isLoggedIn />
       </div>
     </div>
@@ -128,7 +128,7 @@ export function HomeGuestView({ start, goal }: { start: React.ReactNode; goal: R
     <div className="grid grid-cols-12 gap-3 md:gap-4">
       <div className={cn("col-span-12", hasGoal && "lg:col-span-7")}>{start}</div>
       {hasGoal && <div className="col-span-12 flex flex-col gap-3 lg:col-span-5">{goal}</div>}
-      <div className="col-span-12">
+      <div className="col-span-12 md:hidden">
         <HomeQuickLinks isLoggedIn={false} />
       </div>
     </div>

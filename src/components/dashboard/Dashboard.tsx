@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Flame, RotateCcw, Tag } from "lucide-react";
-import { Badge, Button, Chip, FOCUS, LinkButton, ProgressBar, SectionTitle, Stat, TextField } from "@/components/ui/primitives";
+import { ArrowDownRight, ArrowUpRight, ChevronRight, Flame, Tag } from "lucide-react";
+import { Button, Chip, FOCUS, ProgressBar, SectionTitle, Stat, TextField } from "@/components/ui/primitives";
 import { CUSTOM_MAX_DAYS, WEAK_SPOT_MIN, dayInputValue, type DashboardData, type DashboardRange } from "@/lib/dashboard";
 import { formatSeconds } from "@/lib/stats-marks";
 import { cn } from "@/lib/utils";
 import { DailyChart } from "./DailyChart";
 import { taipeiDay } from "@/lib/spaced-review";
-import { stripQuestionLinks } from "@/components/mock-exam/RichText";
 
 const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部", custom: "自訂" };
 
@@ -20,7 +19,8 @@ function Tile({ label, value, sub }: { label: string; value: string; sub?: React
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-card bg-inset p-4">
+    // 不再是灰底圓角框（批次 30）：標題＋內容，區塊之間用細線分隔
+    <section className="min-w-0 border-t border-line pt-4">
       <SectionTitle className="mb-3">{title}</SectionTitle>
       {children}
     </section>
@@ -195,7 +195,7 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
                   </>
                 );
                 const cls =
-                  "inline-flex items-center gap-1 rounded-full bg-row px-2.5 py-1 text-meta text-ink";
+                  "inline-flex items-center gap-1 rounded-full bg-fill px-2.5 py-1 text-meta text-ink";
                 // 只有疾病標籤有對應頁面
                 return t.type === "dz" ? (
                   <Link
@@ -219,21 +219,20 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
           弱點章節與標籤以每題最近一次作答為準，同一題期間內做很多次只算一次
         </p>
 
-        <Section title="頑固題（錯 2 次以上、還沒訂正）">
-          {data.stubborn.length === 0 ? (
+        <Section title="頑固題">
+          {data.stubbornCount === 0 ? (
             <p className="text-ui text-ink-muted">沒有反覆答錯的題目。</p>
           ) : (
-            <ul className="space-y-1.5">
-              {data.stubborn.map((q) => (
-                <li key={q.id} className="flex items-center gap-2 text-ui">
-                  <span className="shrink-0 font-mono text-meta text-ink-muted">{q.source}</span>
-                  <span className="min-w-0 flex-1 truncate text-ink-strong">{stripQuestionLinks(q.stem)}</span>
-                  <Badge tone="incorrect" className="shrink-0">
-                    錯 {q.wrongCount} 次
-                  </Badge>
-                </li>
-              ))}
-            </ul>
+            <Link
+              href="/mistakes?min=2"
+              className={cn("flex min-h-(--tap) items-center gap-1 rounded-btn text-ui text-ink no-underline hover:text-blue-deep", FOCUS)}
+            >
+              <span className="min-w-0 flex-1">
+                錯 2 次以上、還沒訂正：
+                <span className="font-semibold text-ink-strong tabular-nums">{data.stubbornCount} 題</span>
+              </span>
+              <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
+            </Link>
           )}
         </Section>
 
@@ -254,7 +253,7 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
                       max={maxSubject}
                       label={`${s.name} 目前錯題 ${s.count} 題`}
                       tone="blue"
-                      className="flex-1 bg-card"
+                      className="flex-1"
                     />
                     <span className="w-10 shrink-0 text-right text-meta text-ink-muted tabular-nums">{s.count}</span>
                   </Link>
@@ -263,9 +262,10 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
             </ul>
           )}
           {data.mistakesBySubject.length > 0 && (
-            <LinkButton href="/mistakes" variant="plain" icon={RotateCcw} className="mt-3 -ml-3.5">
-              到錯題管理重做
-            </LinkButton>
+            <Link href="/mistakes" className={cn("mt-2 inline-flex items-center gap-0.5 rounded-chip text-ui text-blue-deep hover:underline", FOCUS)}>
+              看錯題本
+              <ChevronRight size={14} aria-hidden />
+            </Link>
           )}
         </Section>
       </div>

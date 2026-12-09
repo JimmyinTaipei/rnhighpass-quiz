@@ -68,6 +68,8 @@ interface NotebookListProps {
   readOnlyMarks?: boolean;
   /** 錯題分頁一進來的原因篩選（網址 `reason` 參數；預設全部） */
   initialReason?: MistakeReasonFilter;
+  /** 錯題分頁一進來的「錯 N 次以上」篩選（網址 `min` 參數；0 代表不篩，目前只有 2） */
+  initialMinWrong?: number;
 }
 
 /** 勾選匯出的上限，與 /print/questions 的限制一致 */
@@ -92,6 +94,7 @@ export function NotebookList({
   syncWithFavorites = true,
   readOnlyMarks = false,
   initialReason = "all",
+  initialMinWrong = 0,
 }: NotebookListProps) {
   const favorites = useFavorites();
   const toast = useToast();
@@ -119,6 +122,16 @@ export function NotebookList({
     const param = mistakeReasonParam(next);
     if (param) url.searchParams.set("reason", param);
     else url.searchParams.delete("reason");
+    window.history.replaceState(window.history.state, "", url);
+  };
+  const [minWrong, setMinWrongState] = useState(initialMinWrong);
+  // 「錯 2 次以上」和原因篩選並用；網址 `?min=2`，同樣用 replaceState
+  const setMinWrong = (next: number) => {
+    setMinWrongState(next);
+    if (source !== "mistakes") return;
+    const url = new URL(window.location.href);
+    if (next > 0) url.searchParams.set("min", String(next));
+    else url.searchParams.delete("min");
     window.history.replaceState(window.history.state, "", url);
   };
   const [cancelledUnsureIds, setCancelledUnsureIds] = useState<Set<string>>(() => new Set());
@@ -256,7 +269,7 @@ export function NotebookList({
         if ((m & opt.bit) !== 0) byBit[opt.bit] += 1;
       }
     }
-    return { all: allItems.length, unmarked, byBit };
+    return { all: allItems.length, unmarked, byBit, repeated: allItems.filter((i) => i.wrongCount >= 2).length };
   }, [source, groups, marksById]);
 
   const visibleGroups = useMemo(() => {
@@ -281,17 +294,19 @@ export function NotebookList({
         }))
         .filter((g) => g.items.length > 0);
     }
-    // mistakes：依選擇的錯因篩選
-    if (reasonFilter === "all") return groups;
+    // mistakes：依選擇的錯因、錯幾次以上篩選（兩個條件並用）
+    if (reasonFilter === "all" && minWrong === 0) return groups;
     return groups
       .map((g) => ({
         ...g,
-        items: g.items.filter((item) =>
-          matchesMistakeReasonFilter(marksById[item.question.id] ?? 0, reasonFilter),
+        items: g.items.filter(
+          (item) =>
+            item.wrongCount >= minWrong &&
+            matchesMistakeReasonFilter(marksById[item.question.id] ?? 0, reasonFilter),
         ),
       }))
       .filter((g) => g.items.length > 0);
-  }, [source, syncWithFavorites, favorites, groups, cancelledUnsureIds, reasonFilter, marksById]);
+  }, [source, syncWithFavorites, favorites, groups, cancelledUnsureIds, reasonFilter, minWrong, marksById]);
 
   const visibleIdSet = useMemo(
     () => new Set(visibleGroups.flatMap((g) => g.items.map((i) => i.question.id))),
@@ -411,6 +426,13 @@ export function NotebookList({
           >
             未標記
           </Chip>
+          <Chip
+            selected={minWrong >= 2}
+            count={reasonCounts.repeated}
+            onToggle={() => setMinWrong(minWrong >= 2 ? 0 : 2)}
+          >
+            錯 2 次以上
+          </Chip>
         </div>
       )}
 
@@ -455,12 +477,18 @@ export function NotebookList({
           icon={CheckCircle2}
           title="這個分類目前沒有題目"
           action={
-            <Button variant="gray" onClick={() => setReasonFilter("all")}>
+            <Button
+              variant="gray"
+              onClick={() => {
+                setReasonFilter("all");
+                setMinWrong(0);
+              }}
+            >
               顯示全部錯題
             </Button>
           }
         >
-          可以切換其他錯因，或先在錯題列表按「補標原因」分類
+          可以切換其他錯因或取消「錯 2 次以上」，或先在錯題列表按「補標原因」分類
         </EmptyState>
       ) : (
         <div className="space-y-3">
@@ -510,7 +538,8 @@ export function NotebookList({
 
                   return (
                     <li key={question.id} className="px-2 py-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      {/* 手機（<sm）兩行：第 1 行題號＋錯 N 次、右上角「改原因」，第 2 行題目一行；sm 以上維持一行（批次 30） */}
+                      <div className="relative flex flex-wrap items-center gap-2">
                         {selecting && source !== "unsure" && (
                           <Checkbox
                             label={<span className="sr-only">選取這一題</span>}
@@ -524,14 +553,14 @@ export function NotebookList({
                           onClick={() => handleToggleExpanded(question.id)}
                           aria-expanded={isOpen}
                           className={cn(
-                            "flex min-h-(--tap) min-w-0 flex-1 items-center gap-2 rounded-btn px-2 py-2 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
+                            "flex min-h-(--tap) min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-btn px-2 py-2 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover sm:flex-nowrap",
                             FOCUS,
                           )}
                         >
-                          <span className="shrink-0 font-mono text-meta text-ink-muted">
+                          <span className="shrink-0 font-mono text-meta text-ink-muted max-sm:order-1 max-sm:flex max-sm:min-h-8 max-sm:items-center">
                             {question.source_text}
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-ink-strong">
+                          <span className="min-w-0 flex-1 truncate text-ink-strong max-sm:order-3 max-sm:basis-full">
                             {stripQuestionLinks(question.stem)}
                           </span>
                           {source === "mistakes" && isSlipped && (
@@ -547,7 +576,7 @@ export function NotebookList({
                             </Badge>
                           )}
                           {source !== "unsure" && wrongCount > 0 && (
-                            <Badge tone={wrongCount >= 2 ? "incorrect" : "outline"} className="shrink-0 tabular-nums">
+                            <Badge tone={wrongCount >= 2 ? "incorrect" : "outline"} className="shrink-0 tabular-nums max-sm:order-2">
                               錯 {wrongCount} 次
                             </Badge>
                           )}
@@ -564,7 +593,7 @@ export function NotebookList({
                             size="md"
                             aria-expanded={isEditingMark}
                             onClick={() => handleToggleMarkEditor(question.id)}
-                            className="shrink-0"
+                            className="shrink-0 max-sm:absolute max-sm:top-3 max-sm:right-1"
                           >
                             {isMarked || isSlipped ? "改原因" : "補標原因"}
                           </Button>
@@ -577,7 +606,7 @@ export function NotebookList({
                             disabled={cancellingUnsureId === question.id}
                             loading={cancellingUnsureId === question.id}
                             onClick={() => void handleCancelUnsure(question.id)}
-                            className="shrink-0"
+                            className="shrink-0 max-sm:absolute max-sm:top-3 max-sm:right-1"
                           >
                             取消不確定
                           </Button>
