@@ -34,7 +34,7 @@ import type { ChapterRef } from "@/lib/data";
 import type { ComparisonTable, Question } from "@/lib/types";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 
-interface QuestionCardProps {
+export interface QuestionCardProps {
   question: Question;
   mode?: string;
   isLoggedIn: boolean;

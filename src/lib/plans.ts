@@ -1123,8 +1123,10 @@ export function schoolChapterQuizHref(
 
 /** 目標頁章節弱點最低作答題數門檻 */
 export const PLAN_WEAK_CHAPTER_MIN_ANSWERED = 5;
-/** 目標頁章節弱點最多顯示幾章 */
+/** 目標頁章節弱點預設顯示幾章（其餘按「顯示更多」） */
 export const PLAN_WEAK_CHAPTER_LIMIT = 5;
+/** 按「顯示更多」後最多列幾章 */
+export const PLAN_WEAK_CHAPTER_EXPANDED_LIMIT = 15;
 
 export interface PlanWeakChapter {
   chapterId: number;
@@ -1188,6 +1190,7 @@ export function computeNationalWeakChapters(
   index: QuizIndex,
   scope: NationalPlanScope,
   records: readonly PlanAnswerRecord[],
+  limit = PLAN_WEAK_CHAPTER_LIMIT,
 ): PlanWeakChapter[] {
   if (scope.groups.length === 0 || records.length === 0) return [];
   const answerById = new Map<string, PlanAnswerRecord>();
@@ -1221,15 +1224,18 @@ export function computeNationalWeakChapters(
     }
   }
 
-  return rankWeakChapters(buckets.values());
+  return rankWeakChapters(buckets.values(), PLAN_WEAK_CHAPTER_MIN_ANSWERED, limit);
 }
 
 /**
  * 計算單場學校考試範圍內的章節弱點：
  * 直接重用 computeSchoolPlanAnalytics 已算好的各章節統計（同梯次與章節範圍、不重複掃索引）。
  */
-export function computeSchoolWeakChapters(analytics: SchoolPlanAnalytics): PlanWeakChapter[] {
-  return rankWeakChapters(analytics.chapters);
+export function computeSchoolWeakChapters(
+  analytics: SchoolPlanAnalytics,
+  limit = PLAN_WEAK_CHAPTER_LIMIT,
+): PlanWeakChapter[] {
+  return rankWeakChapters(analytics.chapters, PLAN_WEAK_CHAPTER_MIN_ANSWERED, limit);
 }
 
 /**

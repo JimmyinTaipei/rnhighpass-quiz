@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/ui/page";
-import { Card, Chip, Notice, SectionTitle } from "@/components/ui/primitives";
+import { DeviceGuideTabs } from "@/components/guide/DeviceGuideTabs";
+import { Card, Notice } from "@/components/ui/primitives";
 
 export const dynamic = "force-static";
 
@@ -302,34 +303,23 @@ const ANDROID_STEPS: StepItem[] = [
   },
 ];
 
-function StepSection({
-  id,
-  title,
-  steps,
-}: {
-  id: string;
-  title: string;
-  steps: StepItem[];
-}) {
+function StepSection({ steps }: { steps: StepItem[] }) {
   return (
-    <section id={id} className="scroll-mt-6">
-      <SectionTitle className="px-1">{title}</SectionTitle>
-      <Card as="div" padding="md">
-        <ol className="space-y-6">
-          {steps.map((step, idx) => (
-            <li key={idx} className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-blue-light text-meta font-semibold text-blue-ink tabular-nums">
-                {idx + 1}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-ui font-medium text-ink-strong">{step.text}</p>
-                {step.figure}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Card>
-    </section>
+    <Card as="div" padding="md">
+      <ol className="space-y-6">
+        {steps.map((step, idx) => (
+          <li key={idx} className="flex items-start gap-3">
+            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-blue-light text-meta font-semibold text-blue-ink tabular-nums">
+              {idx + 1}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-ui font-medium text-ink-strong">{step.text}</p>
+              {step.figure}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Card>
   );
 }
 
@@ -350,17 +340,14 @@ export default function HomeScreenGuidePage() {
         </ul>
       </Notice>
 
-      <nav aria-label="裝置教學跳轉" className="mb-6 flex flex-wrap gap-2">
-        <Chip selected={false} href="#iphone">iPhone（Safari）</Chip>
-        <Chip selected={false} href="#ipad">iPad（Safari）</Chip>
-        <Chip selected={false} href="#android">Android（Chrome）</Chip>
-      </nav>
-
-      <div className="space-y-6">
-        <StepSection id="iphone" title="iPhone（Safari）" steps={IPHONE_STEPS} />
-        <StepSection id="ipad" title="iPad（Safari）" steps={IPAD_STEPS} />
-        <StepSection id="android" title="Android（Chrome）" steps={ANDROID_STEPS} />
-      </div>
+      {/* 三套步驟用分頁籤切換，預設選你正在用的裝置；網址 #iphone、#ipad、#android 也能直接指定 */}
+      <DeviceGuideTabs
+        panels={{
+          iphone: <StepSection steps={IPHONE_STEPS} />,
+          ipad: <StepSection steps={IPAD_STEPS} />,
+          android: <StepSection steps={ANDROID_STEPS} />,
+        }}
+      />
     </main>
   );
 }

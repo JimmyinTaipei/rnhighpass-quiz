@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, Play } from "lucide-react";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import { PagedQuestionList, TrackedQuestionCard } from "@/components/quiz/PagedQuestionList";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { CountLabel, PageHeader } from "@/components/ui/page";
 import { LinkButton } from "@/components/ui/primitives";
-import { answeredIds } from "@/lib/answer-state";
+import { answerStatusMap, answeredIds } from "@/lib/answer-state";
 import {
   getAnswerData,
   getCurrentUser,
@@ -89,6 +89,10 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
     }
   }
 
+  const statuses = answerData ? answerStatusMap(answerData.states, questionIds) : {};
+  const rawGroup = Array.isArray(searchParams.g) ? searchParams.g[0] : searchParams.g;
+  const initialGroup = Number.parseInt(rawGroup ?? "1", 10) || 1;
+
   const knowledgeByQuestion = knowledgeForQuestions(questionIds);
   const reveal = searchParams.reveal === "1";
   const paperTitle = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
@@ -137,25 +141,33 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         </span>
       </div>
 
-      <div>
-        {items.map(({ question, images }) => (
-          <QuestionCard
-            key={question.id}
-            question={question}
-            images={images}
-            mode="exam"
-            isLoggedIn={!!user}
-            userId={user?.id ?? null}
-            browseMode={reveal}
-            shuffleOptions={false}
-            tables={tablesByQuestion.get(question.id)}
-            otherChapters={otherChaptersByQuestion.get(question.id)}
-            diseaseTags={diseaseTagsByQuestion.get(question.id)}
-            knowledge={knowledgeByQuestion[question.id]}
-            devMode={devMode}
-          />
-        ))}
-      </div>
+      {/* 50～80 題：每 20 題一組分頁籤＋題號方格（放在卷頭資訊下方）；網址 ?g= 記住目前組別 */}
+      <PagedQuestionList
+        key={String(reveal)}
+        initialGroup={initialGroup}
+        initialStatuses={statuses}
+        showStatusLegend={!!user}
+        label="考卷題目分組"
+        items={items.map(({ question, images }) => ({
+          id: question.id,
+          node: (
+            <TrackedQuestionCard
+              question={question}
+              images={images}
+              mode="exam"
+              isLoggedIn={!!user}
+              userId={user?.id ?? null}
+              browseMode={reveal}
+              shuffleOptions={false}
+              tables={tablesByQuestion.get(question.id)}
+              otherChapters={otherChaptersByQuestion.get(question.id)}
+              diseaseTags={diseaseTagsByQuestion.get(question.id)}
+              knowledge={knowledgeByQuestion[question.id]}
+              devMode={devMode}
+            />
+          ),
+        }))}
+      />
     </main>
   );
 }
