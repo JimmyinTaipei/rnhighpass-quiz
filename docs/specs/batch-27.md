@@ -33,6 +33,14 @@
 - 上週的數字從 `user_activity.days` 已有的每日資料算，**不新增查詢**；沒有上週資料時只顯示這週
 - 版面空出來的位置讓「弱點章節」與「快速前往」並排不擠；1440×900 仍不用捲
 
+## 27c　長條圖的數字放進長條裡（使用者 12-09）
+
+- 規則：**數字放在長條裡面（靠上）**；長條太矮放不下時（長條高度小於數字高度＋上下各 2px），才放在長條上方。例：2、1 放進長條，0 放在上方
+- 先做 `src/components/reading/ChapterTrendBar.tsx`（考點地圖頁首近 10 年逐年小長條）；同一規則套到 27b 的「這週」長條，以及其他有在長條上標數字的圖（盤點 `DailyChart`、`UsageChart`、管理頁圖表，有標數字的才改）
+- 長條裡的字要過 WCAG AA：灰色長條用 `text-ink-strong`，近 5 年的紅色長條用深色字或白字（取對比夠的那個），深色模式另外確認
+- 判斷用長條實際高度（依數值比例算出來的 px），不要靠數值大小猜
+- 規則寫進 `ui-system.md`（圖表一節）
+
 ## 驗收
 
 - eslint、`next typegen`＋`tsc --noEmit`、`check-ui`、`supabase-usage-audit --strict`、`scripts/test-*.ts`、`node --test scripts/lib/*.test.mjs`（Node 22）
