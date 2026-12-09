@@ -42,5 +42,6 @@
 - [x] 截圖（`docs/specs/reports/screens-ui-1/`，開發預覽頁假資料）
 - [x] 各工具檢查
 - [x] 白話回報＋比較頁：https://claude.ai/artifact/WvngV8vXYAv8QEV4cFHFHV（13 項：必改 5、建議改 5、已決定 1、可不改 2）
-- [ ] 使用者決定
-- [ ] 寫規格交辦（批次 30）
+- [x] 使用者決定
+- [x] 批次 30 部署 4e0c4f0a（12-09）
+- [ ] 第 2 輪：深色模式、iPad、登入後真實資料（使用者帳號、Chrome）、全頁 break-ui
