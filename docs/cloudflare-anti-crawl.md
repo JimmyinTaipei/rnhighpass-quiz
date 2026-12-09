@@ -5,11 +5,15 @@
 
 ## 先做（現在就可以，沒有副作用）
 
-1. **擋 AI 爬蟲**：網域 `rnhighpass.com` → Security → Bots → 開啟「Block AI bots」（或 AI Crawl Control 裡的封鎖）。只擋 AI 訓練用爬蟲，Google 搜尋不受影響
+1. **擋 AI 訓練用爬蟲、放行 AI 搜尋用爬蟲**：網域 `rnhighpass.com` → AI Crawl Control（或 Security → Bots），逐個設定
+   - 擋（拿內容去訓練模型）：ClaudeBot、GPTBot、Google-Extended、CCBot、Bytespider、Meta-ExternalAgent 等
+   - 放行（學生用 AI 搜尋時能找到網站並附連結）：Claude-SearchBot、OAI-SearchBot、PerplexityBot、Googlebot、Bingbot、Applebot
+   - 12-09 後台看到 Claude-SearchBot 12-06 一次抓約 4,700 次：是 Anthropic 的搜尋索引爬蟲，不是這邊的對話在抓（這邊只連 workers.dev 預覽網址，而且用 curl）
+   - 發布前網站有 noindex，搜尋引擎不會收錄，但爬蟲還是會來抓
 
 ## 發布後再做（先觀察一週正常流量）
 
-2. **Bot Fight Mode**：Security → Bots → 開啟。會對可疑的自動化流量出驗證；已驗證的爬蟲（Googlebot 等）放行
+2. **Bot Fight Mode**：**使用者 12-09 確認早就開著**（Security → Bots）。會對可疑的自動化流量出驗證；已驗證的爬蟲（Googlebot 等）放行
    - 開了以後自己用手機、電腦各走一次：搜尋、做題、模擬考、登入，確認沒有被跳驗證
    - 注意：Bot Fight Mode 不能用規則排除特定路徑，出問題就直接關掉
 3. **頻率限制（Rate limiting rule）**：Security → WAF → Rate limiting rules → 新增一條（免費方案只能一條）
