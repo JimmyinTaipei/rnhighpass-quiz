@@ -13,26 +13,39 @@ import {
   ClipboardList,
   Eraser,
   Ellipsis,
+  Eye,
+  HelpCircle,
   Timer,
   X,
 } from "lucide-react";
+import { ErrorMarkBar } from "./ErrorMarkBar";
 import { QuestionCard } from "./QuestionCard";
 import { WrongQuestionList } from "./WrongQuestionList";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
-import { submitAnswers, type AnswerRow } from "@/lib/actions";
+import { setAnswerMarks, submitAnswers, type AnswerRow } from "@/lib/actions";
 import { BEFORE_AUTH_RELOAD_EVENT } from "@/lib/auth-sync";
+import {
+  DONT_KNOW_OPTION,
+  hasUnsureMark,
+  MARK_UNSURE,
+  toggleUnsureMark,
+} from "@/lib/answer-marks";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
   ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
   ANSWER_SAVE_STATUS_COPY,
   PREVIEW_MODE_NO_RECORD_COPY,
   clearOutboxInFlight,
+  enqueueMarkOutbox,
   enqueueOutbox,
   readOutbox,
+  removeMarkOutboxEntries,
   submitAnswersChunked,
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
+import { createDebouncedMarkSender, type DebouncedMarkSender } from "@/lib/mark-queue";
+import { QuestionTimer } from "@/lib/question-timer";
 import { LOGIN_HINT_COPY, claimLoginHint } from "@/lib/login-hints";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { writeRecentChapterQuiz, writeRecentPaperQuiz } from "@/lib/recent-quiz";
@@ -46,12 +59,12 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
-import { Button, Card, Checkbox, EmptyState, IconButton, LinkButton, Stat, Switch, buttonClass } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, EmptyState, FOCUS, IconButton, LinkButton, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const AUTO_ADVANCE_DELAY_MS = 700;
 /** 作答列按鈕：手機三顆平分寬度、44px 高、15px 字；md 以上回到一般膠囊大小 */
 // 2026-12-03 元件對照：作答頁的按鈕一律 44px 高(--tap，觸控螢幕 48)、15px 字，iPad 與電腦也不再縮小
 const answerBarLayout = "min-w-0 flex-1 px-4 max-md:gap-1 max-md:px-2 md:flex-none";
@@ -64,10 +77,11 @@ const SWIPE_MIN_PX = 60;
 const QUIZ_TIP_STORAGE_KEY = "quiz:tip-dismissed:v1";
 
 const SHORTCUT_ITEMS: { keys: string; label: string }[] = [
-  { keys: "1–4 / A–D", label: "作答" },
+  { keys: "1–4 / A–D", label: "選擇選項" },
+  { keys: "U", label: "標記／取消不確定" },
+  { keys: "Enter", label: "送出／下一題（最後一題交卷）" },
   { keys: "← →", label: "換題" },
-  { keys: "Backspace", label: "取消作答" },
-  { keys: "Enter", label: "下一題（最後一題交卷）" },
+  { keys: "Backspace", label: "取消選取" },
   { keys: "?", label: "開啟快捷鍵表" },
 ];
 
@@ -97,14 +111,30 @@ interface ChapterQuizRunnerProps {
     | { kind: "paper"; paper: string };
   /** 管理者預覽待發布修訂模式：畫面照預覽答案批改，不呼叫 submitAnswers、不進 outbox（18b #10） */
   previewMode?: boolean;
+  /** W1：各題先前的累計答錯次數（供手滑點錯顯示「複習排程保留」提示） */
+  priorWrongCounts?: Record<string, number>;
 }
 
 interface AnswerState {
-  /** 目前選的選項(可取消、可改) */
-  selected: OptionKey | null;
-  /** 第一次選的選項：立即對答模式以它為紀錄(看過詳解再改答不算數) */
-  first: OptionKey | null;
+  /** 目前選的選項("A"–"D"；"" 表示按了「不會，看答案」；null 表示未選) */
+  selected: OptionKey | "" | null;
+  /** 立即對答模式下是否已按「送出」或「不會，看答案」揭曉 */
+  submitted: boolean;
+  /** 第一次送出的選項：立即對答模式以它為紀錄(看過詳解再改答不算數) */
+  first: OptionKey | "" | null;
+  /** W1 標記位元旗標（1=不確定、2..16=錯因、128=手滑） */
+  marks: number;
+  /** 本題累計作答秒數（0–300；立即對答於送出當下鎖定） */
+  seconds: number;
 }
+
+const EMPTY_ANSWER_STATE: AnswerState = {
+  selected: null,
+  submitted: false,
+  first: null,
+  marks: 0,
+  seconds: 0,
+};
 
 type Dialog = null | "leave" | "submit" | "sheet" | "settings" | "shortcuts";
 
@@ -160,12 +190,14 @@ function ChapterQuizRunnerInner({
   knowledgeByQuestion,
   recentActivity,
   previewMode = false,
+  priorWrongCounts,
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
   const viewer = useViewer();
   const viewerReady = !viewer.loading;
   const effectiveUserId = userIdProp ?? viewer.userId;
   const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
+  const canMark = isLoggedIn && !isPreviewMode;
   const prefs = usePreferences();
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
   const [index, setIndex] = useState(0);
@@ -206,12 +238,16 @@ function ChapterQuizRunnerInner({
     [feedback, seenIds],
   );
   const immediate = question ? isImmediate(question.id) : feedback === "immediate";
-  const current = answers[question?.id] ?? { selected: null, first: null };
-  const revealed = immediate && current.selected !== null;
+  const current = answers[question?.id] ?? EMPTY_ANSWER_STATE;
+  const revealed = immediate && current.submitted && current.selected !== null;
 
-  /** 要記錄的答案：立即對答用第一次，交卷後對答用最後一次 */
+  /** 要記錄的答案：立即對答以送出後的第一次為準，交卷後對答用最後一次 */
   const recordedChoice = useCallback(
-    (a: AnswerState | undefined, id: string) => (a ? (isImmediate(id) ? a.first : a.selected) : null),
+    (a: AnswerState | undefined, id: string): OptionKey | "" | null => {
+      if (!a) return null;
+      if (isImmediate(id)) return a.submitted ? (a.first ?? a.selected) : null;
+      return a.selected;
+    },
     [isImmediate],
   );
   const answeredCount = questions.filter((q) => recordedChoice(answers[q.id], q.id) !== null).length;
@@ -226,6 +262,13 @@ function ChapterQuizRunnerInner({
     }
   }, [recentActivity, answeredCount]);
 
+  // ---- W1 單題計時器（從題目出現到送出，visibilitychange 暫停，上限 300 秒） ----
+  const questionTimerRef = useRef<QuestionTimer | null>(null);
+  const getQuestionTimer = () => {
+    if (!questionTimerRef.current) questionTimerRef.current = new QuestionTimer();
+    return questionTimerRef.current;
+  };
+
   // ---- 記錄 ----
   const recordedRef = useRef<Set<string>>(new Set());
   const mountedRef = useRef(true);
@@ -237,6 +280,8 @@ function ChapterQuizRunnerInner({
   const inFlightOutboxRef = useRef<Array<{ uid: string; items: Array<{ questionId: string; at: number }> }>>([]);
   /** 無法寫入 localStorage（如無痕滿載）且尚在送出中的批次數；> 0 時維持 beforeunload 關頁提醒 */
   const inFlightMemoryOnlyRef = useRef(0);
+  /** 結果頁改錯因用的 500 ms 防抖動送出器 */
+  const resultMarkSenderRef = useRef<DebouncedMarkSender | null>(null);
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -268,14 +313,96 @@ function ChapterQuizRunnerInner({
     };
   });
 
-  const pendingRows = useCallback((): AnswerRow[] => {
-    const { answers: a, recordedChoice: pick } = latest.current;
-    return questions.flatMap((q) => {
-      const choice = pick(a[q.id], q.id);
-      if (choice === null || recordedRef.current.has(q.id)) return [];
-      return [{ questionId: q.id, selectedOption: choice, isCorrect: isAnswerCorrect(q.answer, choice) }];
+  useEffect(() => {
+    const timer = getQuestionTimer();
+    if (finished || !question) {
+      timer.pause(Date.now());
+      return;
+    }
+    if (document.visibilityState === "hidden") {
+      timer.pause(Date.now());
+    } else {
+      timer.resume(Date.now());
+    }
+    timer.enter(question.id, Date.now());
+  }, [question, finished, round]);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      const timer = getQuestionTimer();
+      if (document.visibilityState === "hidden") {
+        timer.pause(Date.now());
+      } else if (!latest.current.finished) {
+        timer.resume(Date.now());
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
+
+  // 結果頁修改錯因／手滑點錯：500 ms 防抖動，離開頁面時立即送出（答案還在 outbox 時先排進 mark outbox）
+  useEffect(() => {
+    const sender = createDebouncedMarkSender((questionId, marks) => {
+      const uid = latest.current.userId;
+      if (isPreviewMode || !latest.current.isLoggedIn || !uid) return;
+      const nowTs = Date.now();
+      const pendingAnswer = readOutbox(uid, undefined, nowTs).some((e) => e.questionId === questionId);
+      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+        enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+        return;
+      }
+      void setAnswerMarks(questionId, marks, uid)
+        .then((res) => {
+          if (res.ok) {
+            markAnswersDirty();
+          } else if (res.retryable || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+            enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+          }
+        })
+        .catch(() => {
+          enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+        });
     });
-  }, [questions]);
+    resultMarkSenderRef.current = sender;
+    const flushNow = () => sender.flushAll();
+    const onVis = () => {
+      if (document.visibilityState === "hidden") sender.flushAll();
+    };
+    window.addEventListener("pagehide", flushNow);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      sender.flushAll();
+      resultMarkSenderRef.current = null;
+      window.removeEventListener("pagehide", flushNow);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [isPreviewMode]);
+
+  const pendingRows = useCallback((): (AnswerRow & { errorMarks: number })[] => {
+    const { answers: a, recordedChoice: pick } = latest.current;
+    const nowTs = Date.now();
+    const timer = questionTimerRef.current;
+    return questions.flatMap((q) => {
+      const state = a[q.id];
+      const choice = pick(state, q.id);
+      if (choice === null || recordedRef.current.has(q.id)) return [];
+      const correct = choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice);
+      const seconds = state?.submitted ? state.seconds : (timer?.getSeconds(q.id, nowTs) ?? 0);
+      const rawMarks = state?.marks ?? 0;
+      const unsure = canMark && correct && hasUnsureMark(rawMarks);
+      const errorMarks = canMark && !correct ? (rawMarks & ~MARK_UNSURE) : 0;
+      return [
+        {
+          questionId: q.id,
+          selectedOption: choice,
+          isCorrect: correct,
+          ...(seconds > 0 ? { seconds } : {}),
+          ...(unsure ? { unsure: true } : {}),
+          errorMarks,
+        },
+      ];
+    });
+  }, [questions, canMark]);
 
   const flush = useCallback(() => {
     if (isPreviewMode) return;
@@ -292,10 +419,21 @@ function ChapterQuizRunnerInner({
       rows.map((r) => ({
         questionId: r.questionId,
         selectedOption: r.selectedOption,
+        ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
+        ...(r.unsure ? { unsure: true } : {}),
         at: submittedAt,
         inFlightUntil: submittedAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
       })),
     );
+    // W1：有勾選錯因／手滑的題目同步放進 mark outbox（at = submittedAt + 1，排在這批作答之後）
+    const marksToSync = rows
+      .filter((r) => r.errorMarks !== 0)
+      .map((r) => ({ questionId: r.questionId, marks: r.errorMarks, at: submittedAt + 1 }));
+    if (marksToSync.length > 0) {
+      enqueueMarkOutbox(uid, marksToSync, undefined, undefined, submittedAt + 1, {
+        notifyEnqueued: false,
+      });
+    }
     const inFlightRecord = preEnqueued.written ? { uid, items: batchItems } : null;
     if (inFlightRecord) {
       inFlightOutboxRef.current.push(inFlightRecord);
@@ -314,6 +452,8 @@ function ChapterQuizRunnerInner({
           questionId: r.questionId,
           selectedOption: r.selectedOption,
           isCorrect: r.isCorrect,
+          ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
+          ...(r.unsure ? { unsure: true } : {}),
           at: submittedAt,
         })),
         quizMode: latest.current.mode,
@@ -327,6 +467,24 @@ function ChapterQuizRunnerInner({
       } else {
         inFlightMemoryOnlyRef.current = Math.max(0, inFlightMemoryOnlyRef.current - 1);
       }
+
+      // W1：作答確認寫入後，立刻依序送出對應題目的錯因／手滑標記
+      if (marksToSync.length > 0 && res.acceptedIds.length > 0) {
+        const acceptedSet = new Set(res.acceptedIds);
+        for (const m of marksToSync) {
+          if (!acceptedSet.has(m.questionId)) continue;
+          try {
+            const markRes = await setAnswerMarks(m.questionId, m.marks, uid);
+            if (markRes.ok) {
+              removeMarkOutboxEntries(uid, [{ questionId: m.questionId, at: m.at }]);
+              markAnswersDirty();
+            }
+          } catch {
+            // 失敗時仍留在 mark outbox，交由 AnswerOutboxSync 恢復連線後補送
+          }
+        }
+      }
+
       if (res.ok) {
         if (mountedRef.current && roundRef.current === currentRound) {
           setSaveStatus("saved");
@@ -353,6 +511,7 @@ function ChapterQuizRunnerInner({
   // 跨分頁登出／換帳號強制重載前，先把未送出的答案存進原帳號 outbox（並解除送出中標記），再放行重載
   useEffect(() => {
     const onBeforeAuthReload = () => {
+      resultMarkSenderRef.current?.flushAll();
       for (const rec of inFlightOutboxRef.current) {
         clearOutboxInFlight(rec.uid, rec.items);
       }
@@ -363,8 +522,22 @@ function ChapterQuizRunnerInner({
         const nowTs = Date.now();
         enqueueOutbox(
           uid,
-          rows.map((r) => ({ questionId: r.questionId, selectedOption: r.selectedOption, at: nowTs })),
+          rows.map((r) => ({
+            questionId: r.questionId,
+            selectedOption: r.selectedOption,
+            ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
+            ...(r.unsure ? { unsure: true } : {}),
+            at: nowTs,
+          })),
         );
+        const marksToSync = rows
+          .filter((r) => r.errorMarks !== 0)
+          .map((r) => ({ questionId: r.questionId, marks: r.errorMarks, at: nowTs + 1 }));
+        if (marksToSync.length > 0) {
+          enqueueMarkOutbox(uid, marksToSync, undefined, undefined, nowTs + 1, {
+            notifyEnqueued: false,
+          });
+        }
         rows.forEach((r) => recordedRef.current.add(r.questionId));
       }
       skipBeforeUnloadRef.current = true;
@@ -469,14 +642,8 @@ function ChapterQuizRunnerInner({
   }, [prefs.timer, finished]);
 
   // ---- 作答 ----
-  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => {
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
-  }, []);
-
   const goTo = useCallback(
     (i: number, animate = true) => {
-      if (advanceTimer.current) clearTimeout(advanceTimer.current);
       const next = Math.max(0, Math.min(questions.length - 1, i));
       setNav({ dir: next < index ? -1 : 1, animate });
       setIndex(next);
@@ -485,7 +652,7 @@ function ChapterQuizRunnerInner({
   );
 
   // 承上題（批次 25）：這次題目裡有上一題就直接切過去，不算作答、不動計時；
-  // 預覽只在「立即對答且已作答」時標出正解，交卷後才對答的不劇透
+  // 預覽只在「立即對答且已送出」時標出正解，交卷後才對答的不劇透
   const chainRef = useRef({ questions, answers, orders, isImmediate, goTo });
   useLayoutEffect(() => {
     chainRef.current = { questions, answers, orders, isImmediate, goTo };
@@ -507,44 +674,128 @@ function ChapterQuizRunnerInner({
         return i >= 0 ? i + 1 : null;
       },
       state: (id) => {
-        const selected = chainRef.current.answers[id]?.selected ?? null;
-        return { selected, revealed: selected !== null && chainRef.current.isImmediate(id) };
+        const a = chainRef.current.answers[id];
+        const rawSelected = a?.selected ?? null;
+        const selected = rawSelected === DONT_KNOW_OPTION ? null : rawSelected;
+        return {
+          selected,
+          revealed: Boolean(a?.submitted) && rawSelected !== null && chainRef.current.isImmediate(id),
+        };
       },
       orderOf: (id) => chainRef.current.orders[id] ?? null,
     });
   }, [questions]);
 
-  const select = (key: OptionKey, viaKeyboard = false) => {
+  /** 選取選項（立即顯示模式下先高亮選中，按「送出」或 Enter 才揭曉；交卷後顯示可直接改答） */
+  const select = (key: OptionKey) => {
     if (!question) return;
+    if (immediate && current.submitted) return;
     if (lockedFeedback === null) setLockedFeedback(feedback);
     setAnswers((prev) => {
-      const a = prev[question.id] ?? { selected: null, first: null };
-      return { ...prev, [question.id]: { selected: key, first: a.first ?? key } };
+      const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
+      return { ...prev, [question.id]: { ...a, selected: key } };
     });
-    // 立即對答：答對自動下一題，答錯停下來看詳解
-    const correct = isAnswerCorrect(question.answer, key);
-    if (immediate && viewerReady && !isLoggedIn && !viewer.loggedIn && !correct && wrongHintQuestionId === null) {
+  };
+
+  /** 立即顯示模式：按「送出」揭曉答案並凍結單題計時 */
+  const submitCurrent = () => {
+    if (!question || !immediate || current.submitted || current.selected === null) return;
+    const picked = current.selected;
+    if (lockedFeedback === null) setLockedFeedback(feedback);
+    const secs = getQuestionTimer().freeze(question.id, Date.now());
+    const correct = picked !== DONT_KNOW_OPTION && isAnswerCorrect(question.answer, picked);
+    setAnswers((prev) => {
+      const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
+      return {
+        ...prev,
+        [question.id]: {
+          ...a,
+          selected: picked,
+          submitted: true,
+          first: a.first ?? picked,
+          seconds: secs,
+          // 答錯就不留不確定位元（答錯本來就進錯題本）
+          marks: correct ? a.marks : a.marks & ~MARK_UNSURE,
+        },
+      };
+    });
+    if (viewerReady && !isLoggedIn && !viewer.loggedIn && !correct && wrongHintQuestionId === null) {
       if (claimLoginHint("wrong", { ready: viewerReady })) {
         setWrongHintQuestionId(question.id);
       }
     }
-    if (immediate && correct && index < questions.length - 1) {
-      advanceTimer.current = setTimeout(() => goTo(index + 1, !viaKeyboard), AUTO_ADVANCE_DELAY_MS);
+  };
+
+  /** 立即顯示模式：按「不會，看答案」——直接看詳解，這題記為答錯且無選項，可選錯因（不含手滑） */
+  const giveUpCurrent = () => {
+    if (!question || !immediate || current.submitted) return;
+    if (lockedFeedback === null) setLockedFeedback(feedback);
+    const secs = getQuestionTimer().freeze(question.id, Date.now());
+    setAnswers((prev) => {
+      const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
+      return {
+        ...prev,
+        [question.id]: {
+          ...a,
+          selected: DONT_KNOW_OPTION,
+          submitted: true,
+          first: a.first ?? DONT_KNOW_OPTION,
+          seconds: secs,
+          marks: a.marks & ~MARK_UNSURE,
+        },
+      };
+    });
+    if (viewerReady && !isLoggedIn && !viewer.loggedIn && wrongHintQuestionId === null) {
+      if (claimLoginHint("wrong", { ready: viewerReady })) {
+        setWrongHintQuestionId(question.id);
+      }
+    }
+  };
+
+  const isCurrentCorrect =
+    question !== undefined &&
+    current.selected !== null &&
+    current.selected !== DONT_KNOW_OPTION &&
+    isAnswerCorrect(question.answer, current.selected);
+  const canToggleCurrentUnsure = canMark && (!revealed || isCurrentCorrect);
+
+  /** 切換本題「不確定」（作答前與答對送出後皆可切換；答錯後不顯示） */
+  const toggleCurrentUnsure = () => {
+    if (!question || !canToggleCurrentUnsure) return;
+    setAnswers((prev) => {
+      const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
+      return { ...prev, [question.id]: { ...a, marks: toggleUnsureMark(a.marks) } };
+    });
+  };
+
+  /** 做題中設定本題錯因／手滑標記（存在本輪狀態，交卷／離開時隨作答後寫入） */
+  const setQuestionMarks = (questionId: string, nextMarks: number) => {
+    setAnswers((prev) => {
+      const a = prev[questionId] ?? EMPTY_ANSWER_STATE;
+      return { ...prev, [questionId]: { ...a, marks: nextMarks } };
+    });
+  };
+
+  /** 結果頁修改錯因／手滑標記（500 ms 防抖動後直接呼叫 setAnswerMarks 或進 mark outbox） */
+  const handleResultMarksChange = (questionId: string, nextMarks: number) => {
+    setQuestionMarks(questionId, nextMarks);
+    if (canMark) {
+      resultMarkSenderRef.current?.schedule(questionId, nextMarks);
     }
   };
 
   const clearAnswer = useCallback(() => {
     if (!question) return;
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
     setAnswers((prev) => {
       const a = prev[question.id];
-      if (!a?.selected) return prev;
+      if (!a || a.selected === null) return prev;
+      // 立即顯示模式送出後即鎖定，不可取消作答；送出前與交卷後顯示模式皆可取消選取
+      if (isImmediate(question.id) && a.submitted) return prev;
       return { ...prev, [question.id]: { ...a, selected: null } };
     });
-  }, [question]);
+  }, [question, isImmediate]);
 
   const submit = () => {
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
     flush();
     if (viewerReady && !isLoggedIn && !viewer.loggedIn) {
       setShowResultLoginHint(claimLoginHint("result", { ready: viewerReady }));
@@ -561,9 +812,10 @@ function ChapterQuizRunnerInner({
   };
 
   const retry = () => {
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    resultMarkSenderRef.current?.flushAll();
     roundRef.current += 1;
     recordedRef.current = new Set();
+    getQuestionTimer().reset(questions[0]?.id ?? null, Date.now());
     setSaveStatus("idle");
     setSaveMessage(null);
     setShowResultLoginHint(false);
@@ -598,21 +850,25 @@ function ChapterQuizRunnerInner({
     const target = pendingFeedback;
     setPendingFeedback(null);
     if (!target || target === feedback) return;
-    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    const nowTs = Date.now();
     if (target === "immediate") {
-      // 已作答的題目從現在起算「立即對答」：紀錄以第一次作答為準，所以把第一次對齊目前的答案，
-      // 避免交卷前改過答案的題目，紀錄突然跳回舊答案
+      // 已作答的題目從現在起算「立即對答」：直接視為已送出揭曉並凍結秒數
+      const timer = getQuestionTimer();
       setAnswers((prev) =>
         Object.fromEntries(
-          Object.entries(prev).map(([id, a]) => [id, a.selected === null ? a : { ...a, first: a.selected }]),
+          Object.entries(prev).map(([id, a]) => {
+            if (a.selected === null) return [id, a];
+            const secs = a.submitted ? a.seconds : timer.freeze(id, nowTs);
+            return [id, { ...a, submitted: true, first: a.selected, seconds: secs }];
+          }),
         ),
       );
       setFeedbackSwitchedToImmediate(true);
     } else {
-      // 已經看過答案的題目不受影響：維持已揭曉、不能改答
+      // 已經看過答案（已送出）的題目不受影響：維持已揭曉、不能改答
       setSeenIds((prev) => {
         const next = new Set(prev);
-        for (const q of questions) if (answers[q.id]?.selected != null) next.add(q.id);
+        for (const q of questions) if (answers[q.id]?.submitted && answers[q.id]?.selected !== null) next.add(q.id);
         return next;
       });
     }
@@ -667,15 +923,26 @@ function ChapterQuizRunnerInner({
         const opt = question && key ? question[`option_${key.toLowerCase()}` as "option_a"] : "";
         if (key && opt && !revealed) {
           e.preventDefault();
-          select(key, true);
+          select(key);
         }
+      } else if (k === "u" && canToggleCurrentUnsure) {
+        e.preventDefault();
+        toggleCurrentUnsure();
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         goTo(index - 1, false);
-      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        if (index === questions.length - 1 && e.key === "Enter") requestSubmit();
-        else goTo(index + 1, false);
+        goTo(index + 1, false);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (immediate && !revealed && current.selected !== null) {
+          submitCurrent();
+        } else if (index === questions.length - 1) {
+          requestSubmit();
+        } else {
+          goTo(index + 1, false);
+        }
       } else if (e.key === "Backspace" || e.key === "Delete") {
         e.preventDefault();
         clearAnswer();
@@ -710,7 +977,11 @@ function ChapterQuizRunnerInner({
     const total = questions.length;
     const results = questions.map((q) => {
       const choice = recordedChoice(answers[q.id], q.id);
-      return { q, choice, correct: choice !== null && isAnswerCorrect(q.answer, choice) };
+      return {
+        q,
+        choice,
+        correct: choice !== null && choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice),
+      };
     });
     const correctCount = results.filter((r) => r.correct).length;
     const unanswered = results.filter((r) => r.choice === null).length;
@@ -798,6 +1069,12 @@ function ChapterQuizRunnerInner({
           knowledgeByQuestion={knowledgeByQuestion}
           devMode={devMode}
           previewMode={isPreviewMode}
+          canMark={canMark}
+          marksById={Object.fromEntries(
+            wrong.map(({ q }) => [q.id, answers[q.id]?.marks ?? 0]),
+          )}
+          priorWrongCounts={priorWrongCounts}
+          onChangeMarks={handleResultMarksChange}
         />
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={retry} className={grayBtn}>
@@ -820,14 +1097,118 @@ function ChapterQuizRunnerInner({
     const qImmediate = isImmediate(q.id);
     // 交卷後對答：顯示畫面上的字母(選項可能打亂)；立即對答已揭曉，顯示原始字母並標對錯
     const order = prefs.shuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : OPTION_KEYS;
-    const shown = choice === null ? "" : qImmediate ? choice : OPTION_KEYS[order.indexOf(choice)];
+    const shown =
+      choice === null || choice === DONT_KNOW_OPTION
+        ? ""
+        : qImmediate
+          ? choice
+          : OPTION_KEYS[order.indexOf(choice)];
     return {
       id: q.id,
       number: i + 1,
       answer: shown,
-      outcome: qImmediate && choice !== null ? (isAnswerCorrect(q.answer, choice) ? "correct" : "wrong") : undefined,
+      outcome:
+        qImmediate && choice !== null
+          ? choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice)
+            ? "correct"
+            : "wrong"
+          : undefined,
     };
   });
+
+  const isCurrentUnsure = canMark && hasUnsureMark(current.marks);
+  const showCurrentUnsureBadge = isCurrentUnsure && (!revealed || isCurrentCorrect);
+
+  const unsureButton = canMark ? (
+    <button
+      type="button"
+      aria-pressed={isCurrentUnsure}
+      onClick={toggleCurrentUnsure}
+      title="不確定（快捷鍵 U）"
+      className={cn(
+        "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-meta whitespace-nowrap transition-colors duration-(--dur-fast) after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
+        FOCUS,
+        isCurrentUnsure
+          ? "border border-warning bg-warning-bg font-medium text-warning-ink"
+          : "border border-line bg-card text-ink hover:bg-hover",
+      )}
+    >
+      <HelpCircle size={14} aria-hidden />
+      不確定
+    </button>
+  ) : null;
+
+  const belowOptionsNode = (() => {
+    if (immediate) {
+      if (!revealed) {
+        return (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={giveUpCurrent}
+              className={buttonClass({
+                variant: "plain",
+                size: "md",
+                className: "-ml-2 text-ink-muted hover:text-ink-strong",
+              })}
+            >
+              <Eye size={15} aria-hidden />
+              不會，看答案
+            </button>
+            <div className="ml-auto flex items-center gap-2">
+              {unsureButton}
+              <Button
+                variant="primary"
+                size="md"
+                disabled={current.selected === null}
+                onClick={submitCurrent}
+              >
+                送出
+              </Button>
+            </div>
+          </div>
+        );
+      }
+      if (isCurrentCorrect) {
+        return (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-btn border border-line bg-inset px-3.5 py-2.5">
+            <p role="status" className="text-ui">
+              {isCurrentUnsure ? (
+                <>
+                  <span className="font-semibold text-correct-ink">答對了。</span>
+                  <span className="text-warning-ink">你標了不確定，明天會再出一次</span>
+                </>
+              ) : (
+                <span className="font-semibold text-correct-ink">答對了</span>
+              )}
+            </p>
+            {unsureButton}
+          </div>
+        );
+      }
+      const isDontKnow = current.selected === DONT_KNOW_OPTION;
+      return (
+        <div className="mb-3 space-y-2.5">
+          <p role="status" className="text-ui font-semibold text-incorrect-ink">
+            {isDontKnow
+              ? `不會：這題記為答錯，正確答案是 ${question.answer}`
+              : `答錯了，正確答案是 ${question.answer}`}
+          </p>
+          {canMark && (
+            <ErrorMarkBar
+              marks={current.marks}
+              onChange={(nextMarks) => setQuestionMarks(question.id, nextMarks)}
+              allowSlip={!isDontKnow}
+              isOldMistake={(priorWrongCounts?.[question.id] ?? 0) >= 1}
+            />
+          )}
+        </div>
+      );
+    }
+    // 交卷後顯示模式：不顯示「不會，看答案」與單題送出，僅提供「不確定」切換
+    if (!unsureButton) return null;
+    return <div className="mb-3 flex justify-end">{unsureButton}</div>;
+  })();
 
   return (
     <div>
@@ -865,7 +1246,7 @@ function ChapterQuizRunnerInner({
           <p className="min-w-0 text-meta text-ink-muted">
             <span className="md:hidden">點下方「1 / N」可跳題</span>
             <span className="hidden md:inline">
-              1–4／A–D 作答・← → 換題・Backspace 取消・Enter 下一題・點「第 N 題」可跳題
+              1–4／A–D 選選項・{canMark ? "U 不確定・" : ""}Enter 送出／下一題・← → 換題・點「第 N 題」可跳題
             </span>
           </p>
           <IconButton label="關閉操作提示" onClick={dismissTip}>
@@ -899,7 +1280,9 @@ function ChapterQuizRunnerInner({
           optionOrder={orders[question.id]}
           selected={current.selected}
           onSelect={select}
-          reveal={immediate}
+          reveal={revealed}
+          unsureBadge={showCurrentUnsureBadge}
+          belowOptions={belowOptionsNode}
           showWrongLoginHint={wrongHintQuestionId === question.id}
         />
       </motion.div>
@@ -925,7 +1308,7 @@ function ChapterQuizRunnerInner({
         <button
           type="button"
           onClick={clearAnswer}
-          disabled={current.selected === null}
+          disabled={current.selected === null || (immediate && current.submitted)}
           aria-label="取消作答"
           className={`${grayBarBtn} max-md:flex-none max-md:px-3.5`}
         >

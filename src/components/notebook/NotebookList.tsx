@@ -1,12 +1,36 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, FileDown, ListChecks, RotateCcw, Star } from "lucide-react";
+import { CheckCircle2, ChevronRight, FileDown, ListChecks, RotateCcw, Star } from "lucide-react";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
+import { ErrorMarkBar } from "@/components/quiz/ErrorMarkBar";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { stripQuestionLinks } from "@/components/mock-exam/RichText";
-import { Badge, Button, Checkbox, EmptyState, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { useToast } from "@/components/ui/overlays";
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Chip,
+  EmptyState,
+  FOCUS,
+  LinkButton,
+  SectionTitle,
+} from "@/components/ui/primitives";
+import { setAnswerMarks } from "@/lib/actions";
+import {
+  DONT_KNOW_OPTION,
+  ERROR_REASON_OPTIONS,
+  getReasonLabels,
+  hasAnyReasonMark,
+  hasSlipMark,
+  matchesMistakeReasonFilter,
+  type MistakeReasonFilter,
+} from "@/lib/answer-marks";
+import { enqueueMarkOutbox, readOutbox } from "@/lib/answer-outbox";
+import { markAnswersDirty } from "@/lib/answer-refresh";
+import { createDebouncedMarkSender, type DebouncedMarkSender } from "@/lib/mark-queue";
 import { questionCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -14,8 +38,12 @@ import { cn } from "@/lib/utils";
 export interface NotebookItem {
   question: Question;
   wrongCount: number;
-  /** 錯題：最後答錯時間；收藏：收藏時間 */
+  /** 錯題：最後答錯時間；不確定：最後作答時間；收藏：收藏時間 */
   date: string | null;
+  /** W1：標記位元旗標（錯題本／不確定分頁用） */
+  marks?: number;
+  /** W1：最後一次作答選項（"" 表示不會，看答案） */
+  lastOption?: string;
 }
 
 export interface NotebookGroup {
@@ -25,7 +53,7 @@ export interface NotebookGroup {
 }
 
 interface NotebookListProps {
-  source: "mistakes" | "favorites";
+  source: "mistakes" | "favorites" | "unsure";
   subjectName: string;
   groups: NotebookGroup[];
   /** 本科重做與匯出的連結(server 端依使用者身分算題目，不帶 id) */
@@ -35,6 +63,8 @@ interface NotebookListProps {
   devMode: boolean;
   /** 收藏本清單是否跟著 useFavorites() 即時過濾（預設 true；開發預覽頁可關） */
   syncWithFavorites?: boolean;
+  /** 開發預覽頁：只更新本機 UI 狀態、不呼叫 setAnswerMarks RPC */
+  readOnlyMarks?: boolean;
 }
 
 /** 勾選匯出的上限，與 /print/questions 的限制一致 */
@@ -43,6 +73,10 @@ const MAX_SELECTED = 100;
 /**
  * 題本清單：章節分組 → 每題一行摘要，點開才渲染完整 QuestionCard。
  * 收合狀態不掛 QuestionCard，幾百題的錯題本也不會一次渲染幾百張卡。
+ *
+ * W1 擴充：
+ * - mistakes 分頁：依原因篩選（全部、4 個錯因、未標記）、每題「補標原因／改原因」原地切換錯因與手滑
+ * - unsure 分頁：不確定（答對）清單，每題提供「取消不確定」
  */
 export function NotebookList({
   source,
@@ -53,27 +87,197 @@ export function NotebookList({
   userId,
   devMode,
   syncWithFavorites = true,
+  readOnlyMarks = false,
 }: NotebookListProps) {
   const favorites = useFavorites();
+  const toast = useToast();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
 
-  const visibleGroups = useMemo(() => {
-    if (source !== "favorites" || !syncWithFavorites || favorites?.loggedIn !== true) {
-      return groups;
+  // W1 錯題標記本機樂觀狀態（依 groups 初始值，改完後透過 500 ms 防抖動送出）
+  const [marksById, setMarksById] = useState<Record<string, number>>(() => {
+    const init: Record<string, number> = {};
+    for (const g of groups) {
+      for (const item of g.items) {
+        if (item.marks) init[item.question.id] = item.marks;
+      }
     }
+    return init;
+  });
+  const [editingMarkIds, setEditingMarkIds] = useState<Set<string>>(() => new Set());
+  const [reasonFilter, setReasonFilter] = useState<MistakeReasonFilter>("all");
+  const [cancelledUnsureIds, setCancelledUnsureIds] = useState<Set<string>>(() => new Set());
+  const [cancellingUnsureId, setCancellingUnsureId] = useState<string | null>(null);
+
+  const markSenderRef = useRef<DebouncedMarkSender | null>(null);
+  const userIdRef = useRef(userId);
+  const readOnlyRef = useRef(readOnlyMarks);
+
+  useEffect(() => {
+    userIdRef.current = userId;
+    readOnlyRef.current = readOnlyMarks;
+  }, [userId, readOnlyMarks]);
+
+  useEffect(() => {
+    if (source !== "mistakes") return;
+    const sender = createDebouncedMarkSender((questionId, marks) => {
+      const uid = userIdRef.current;
+      if (readOnlyRef.current || !uid) return;
+      const nowTs = Date.now();
+      const pendingAnswer = readOutbox(uid, undefined, nowTs).some((e) => e.questionId === questionId);
+      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+        enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+        return;
+      }
+      void setAnswerMarks(questionId, marks, uid)
+        .then((res) => {
+          if (res.ok) {
+            markAnswersDirty();
+          } else if (res.retryable || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+            enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+          }
+        })
+        .catch(() => {
+          enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+        });
+    });
+    markSenderRef.current = sender;
+    const flushNow = () => sender.flushAll();
+    const onVis = () => {
+      if (document.visibilityState === "hidden") sender.flushAll();
+    };
+    window.addEventListener("pagehide", flushNow);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      sender.flushAll();
+      markSenderRef.current = null;
+      window.removeEventListener("pagehide", flushNow);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [source]);
+
+  const handleChangeMarks = (questionId: string, nextMarks: number) => {
+    setMarksById((prev) => ({ ...prev, [questionId]: nextMarks }));
+    if (!readOnlyMarks && userId) {
+      markSenderRef.current?.schedule(questionId, nextMarks);
+    }
+  };
+
+  const handleToggleMarkEditor = (questionId: string) => {
+    setEditingMarkIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(questionId)) {
+        next.delete(questionId);
+        markSenderRef.current?.flushQuestion(questionId);
+      } else {
+        next.add(questionId);
+      }
+      return next;
+    });
+  };
+
+  const handleToggleExpanded = (questionId: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(questionId)) {
+        next.delete(questionId);
+        markSenderRef.current?.flushQuestion(questionId);
+      } else {
+        next.add(questionId);
+      }
+      return next;
+    });
+  };
+
+  const handleCancelUnsure = async (questionId: string) => {
+    if (cancellingUnsureId) return;
+    if (readOnlyMarks || !userId) {
+      setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
+      toast("已取消不確定標記");
+      return;
+    }
+    setCancellingUnsureId(questionId);
+    const nowTs = Date.now();
+    try {
+      const pendingAnswer = readOutbox(userId, undefined, nowTs).some((e) => e.questionId === questionId);
+      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+        enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
+        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
+        toast("已取消不確定標記，連上網路後會自動同步");
+        return;
+      }
+      const res = await setAnswerMarks(questionId, 0, userId);
+      if (res.ok) {
+        markAnswersDirty();
+        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
+        toast("已取消不確定標記");
+      } else if (res.retryable) {
+        enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
+        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
+        toast("已先取消，稍後會自動同步");
+      } else {
+        toast("取消失敗，請稍後再試", { tone: "error" });
+      }
+    } catch {
+      enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
+      setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
+      toast("已先取消，連上網路後會自動同步");
+    } finally {
+      setCancellingUnsureId(null);
+    }
+  };
+
+  // 各原因篩選計數（依目前科目的所有錯題計算）
+  const reasonCounts = useMemo(() => {
+    if (source !== "mistakes") return null;
+    const allItems = groups.flatMap((g) => g.items);
+    const byBit: Record<number, number> = {};
+    for (const opt of ERROR_REASON_OPTIONS) byBit[opt.bit] = 0;
+    let unmarked = 0;
+    for (const item of allItems) {
+      const m = marksById[item.question.id] ?? 0;
+      if (!hasAnyReasonMark(m)) unmarked += 1;
+      for (const opt of ERROR_REASON_OPTIONS) {
+        if ((m & opt.bit) !== 0) byBit[opt.bit] += 1;
+      }
+    }
+    return { all: allItems.length, unmarked, byBit };
+  }, [source, groups, marksById]);
+
+  const visibleGroups = useMemo(() => {
+    if (source === "favorites") {
+      if (!syncWithFavorites || favorites?.loggedIn !== true) return groups;
+      return groups
+        .map((g) => ({
+          ...g,
+          items: g.items.filter(
+            (item) =>
+              favorites.isFavorite(item.question.id, "question") ||
+              favorites.isPending(item.question.id, "question"),
+          ),
+        }))
+        .filter((g) => g.items.length > 0);
+    }
+    if (source === "unsure") {
+      return groups
+        .map((g) => ({
+          ...g,
+          items: g.items.filter((item) => !cancelledUnsureIds.has(item.question.id)),
+        }))
+        .filter((g) => g.items.length > 0);
+    }
+    // mistakes：依選擇的錯因篩選
+    if (reasonFilter === "all") return groups;
     return groups
       .map((g) => ({
         ...g,
-        items: g.items.filter(
-          (item) =>
-            favorites.isFavorite(item.question.id, "question") ||
-            favorites.isPending(item.question.id, "question"),
+        items: g.items.filter((item) =>
+          matchesMistakeReasonFilter(marksById[item.question.id] ?? 0, reasonFilter),
         ),
       }))
       .filter((g) => g.items.length > 0);
-  }, [source, syncWithFavorites, favorites, groups]);
+  }, [source, syncWithFavorites, favorites, groups, cancelledUnsureIds, reasonFilter, marksById]);
 
   const visibleIdSet = useMemo(
     () => new Set(visibleGroups.flatMap((g) => g.items.map((i) => i.question.id))),
@@ -111,41 +315,96 @@ export function NotebookList({
     );
   }
 
+  if (source === "unsure" && total === 0) {
+    return (
+      <EmptyState
+        icon={CheckCircle2}
+        title={`${subjectName}目前沒有標記不確定的題目`}
+        action={
+          <LinkButton href="/quiz" variant="primary">
+            去做題
+          </LinkButton>
+        }
+      >
+        這一科的不確定標記都已處理完成
+      </EmptyState>
+    );
+  }
+
   return (
     <div>
       <SectionTitle
         className="mb-4 flex-wrap"
         action={
-          <div className="flex flex-wrap gap-2">
-            <LinkButton href={reviewHref} variant="gray" icon={RotateCcw}>
-              重做本科{source === "mistakes" ? "錯題" : "收藏題"}
-            </LinkButton>
-            <LinkButton href={exportHref} target="_blank" variant="gray" icon={FileDown}>
-              匯出本科 PDF
-            </LinkButton>
-            <Button
-              variant={selecting ? "soft" : "gray"}
-              icon={ListChecks}
-              aria-pressed={selecting}
-              onClick={() => {
-                setSelecting((v) => !v);
-                setSelected(new Set());
-              }}
-            >
-              {selecting ? "取消選取" : "選取題目"}
-            </Button>
-          </div>
+          source !== "unsure" ? (
+            <div className="flex flex-wrap gap-2">
+              <LinkButton href={reviewHref} variant="gray" icon={RotateCcw}>
+                重做本科{source === "mistakes" ? "錯題" : "收藏題"}
+              </LinkButton>
+              <LinkButton href={exportHref} target="_blank" variant="gray" icon={FileDown}>
+                匯出本科 PDF
+              </LinkButton>
+              <Button
+                variant={selecting ? "soft" : "gray"}
+                icon={ListChecks}
+                aria-pressed={selecting}
+                onClick={() => {
+                  setSelecting((v) => !v);
+                  setSelected(new Set());
+                }}
+              >
+                {selecting ? "取消選取" : "選取題目"}
+              </Button>
+            </div>
+          ) : undefined
         }
       >
         <span className="text-title font-bold text-subj-deep">
-          {subjectName}・{questionCountText(setCode, total)}
+          {source === "unsure"
+            ? `${subjectName}・${total} 題`
+            : `${subjectName}・${questionCountText(setCode, total)}`}
         </span>
       </SectionTitle>
 
-      {selecting && (
+      {/* W1：錯題分頁依原因篩選（全部、4 個錯因、未標記） */}
+      {source === "mistakes" && reasonCounts && (
+        <div
+          role="group"
+          aria-label="依錯題原因篩選"
+          className="mb-4 flex flex-wrap items-center gap-2"
+        >
+          <Chip
+            selected={reasonFilter === "all"}
+            count={reasonCounts.all}
+            onToggle={() => setReasonFilter("all")}
+          >
+            全部
+          </Chip>
+          {ERROR_REASON_OPTIONS.map((opt) => (
+            <Chip
+              key={opt.bit}
+              selected={reasonFilter === opt.bit}
+              count={reasonCounts.byBit[opt.bit]}
+              onToggle={() => setReasonFilter(opt.bit)}
+            >
+              {opt.label}
+            </Chip>
+          ))}
+          <Chip
+            selected={reasonFilter === "unmarked"}
+            count={reasonCounts.unmarked}
+            onToggle={() => setReasonFilter("unmarked")}
+          >
+            未標記
+          </Chip>
+        </div>
+      )}
+
+      {selecting && source !== "unsure" && (
         <div className="sticky top-[calc(3rem+var(--chrome-top))] z-10 mb-3 flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-ui md:top-(--desk-bar)">
           <span className="text-subj-ink tabular-nums">
-            已選 {activeSelectedIds.length} 題{activeSelectedIds.length > MAX_SELECTED && `（一次最多 ${MAX_SELECTED} 題）`}
+            已選 {activeSelectedIds.length} 題
+            {activeSelectedIds.length > MAX_SELECTED && `（一次最多 ${MAX_SELECTED} 題）`}
           </span>
           <Button
             variant="plain"
@@ -177,96 +436,185 @@ export function NotebookList({
         </div>
       )}
 
-      <div className="space-y-3">
-        {visibleGroups.map((g, gi) => (
-          <details
-            key={g.chapterId ?? "none"}
-            open={gi < 2}
-            className="group rounded-card border border-line bg-inset"
-          >
-            <summary
-              className={cn(
-                "flex min-h-(--tap) cursor-pointer list-none items-center gap-2 rounded-card px-4 py-3 text-ui font-semibold text-ink-strong [&::-webkit-details-marker]:hidden",
-                FOCUS,
-              )}
+      {source === "mistakes" && visibleGroups.length === 0 ? (
+        <EmptyState
+          icon={CheckCircle2}
+          title="這個分類目前沒有題目"
+          action={
+            <Button variant="gray" onClick={() => setReasonFilter("all")}>
+              顯示全部錯題
+            </Button>
+          }
+        >
+          可以切換其他錯因，或先在錯題列表按「補標原因」分類
+        </EmptyState>
+      ) : (
+        <div className="space-y-3">
+          {visibleGroups.map((g, gi) => (
+            <details
+              key={g.chapterId ?? "none"}
+              open={gi < 2}
+              className="group rounded-card border border-line bg-inset"
             >
-              <ChevronRight
-                size={16}
-                aria-hidden
-                className="shrink-0 text-ink-muted transition-transform duration-(--dur-fast) group-open:rotate-90"
-              />
-              <span className="min-w-0 flex-1">{g.label}</span>
-              <span className="text-meta font-normal text-ink-muted tabular-nums" title={questionCountText(setCode, g.items.length)}>
-                {g.items.length} 題
-              </span>
-              {g.chapterId != null && (
-                <Link
-                  href={`/chapters/${g.chapterId}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className={cn("rounded-chip text-meta font-normal text-subj-deep hover:underline", FOCUS)}
+              <summary
+                className={cn(
+                  "flex min-h-(--tap) cursor-pointer list-none items-center gap-2 rounded-card px-4 py-3 text-ui font-semibold text-ink-strong [&::-webkit-details-marker]:hidden",
+                  FOCUS,
+                )}
+              >
+                <ChevronRight
+                  size={16}
+                  aria-hidden
+                  className="shrink-0 text-ink-muted transition-transform duration-(--dur-fast) group-open:rotate-90"
+                />
+                <span className="min-w-0 flex-1">{g.label}</span>
+                <span
+                  className="text-meta font-normal text-ink-muted tabular-nums"
+                  title={source === "unsure" ? `${g.items.length} 題` : questionCountText(setCode, g.items.length)}
                 >
-                  看章節
-                </Link>
-              )}
-            </summary>
-            <ul className="divide-y divide-line border-t border-line">
-              {g.items.map(({ question, wrongCount, date }) => {
-                const isOpen = expanded.has(question.id);
-                const isSelected = selected.has(question.id);
-                return (
-                  <li key={question.id} className="px-2 py-1">
-                    <div className="flex items-start gap-2">
-                      {selecting && (
-                        <Checkbox
-                          label={<span className="sr-only">選取這一題</span>}
-                          checked={isSelected}
-                          onChange={() => setSelected((s) => toggleIn(s, question.id))}
-                          className="shrink-0 px-1"
-                        />
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setExpanded((s) => toggleIn(s, question.id))}
-                        aria-expanded={isOpen}
-                        className={cn(
-                          "flex min-h-(--tap) min-w-0 flex-1 items-center gap-2 rounded-btn px-2 py-2 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
-                          FOCUS,
+                  {g.items.length} 題
+                </span>
+                {g.chapterId != null && (
+                  <Link
+                    href={`/chapters/${g.chapterId}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className={cn("rounded-chip text-meta font-normal text-subj-deep hover:underline", FOCUS)}
+                  >
+                    看章節
+                  </Link>
+                )}
+              </summary>
+              <ul className="divide-y divide-line border-t border-line">
+                {g.items.map(({ question, wrongCount, date, lastOption }) => {
+                  const isOpen = expanded.has(question.id);
+                  const isSelected = selected.has(question.id);
+                  const itemMarks = marksById[question.id] ?? 0;
+                  const isEditingMark = editingMarkIds.has(question.id);
+                  const isMarked = hasAnyReasonMark(itemMarks);
+                  const isSlipped = hasSlipMark(itemMarks);
+                  const reasonLabels = getReasonLabels(itemMarks);
+
+                  return (
+                    <li key={question.id} className="px-2 py-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {selecting && source !== "unsure" && (
+                          <Checkbox
+                            label={<span className="sr-only">選取這一題</span>}
+                            checked={isSelected}
+                            onChange={() => setSelected((s) => toggleIn(s, question.id))}
+                            className="shrink-0 px-1"
+                          />
                         )}
-                      >
-                        <span className="shrink-0 font-mono text-meta text-ink-muted">
-                          {question.source_text}
-                        </span>
-                        <span className="min-w-0 flex-1 truncate text-ink-strong">{stripQuestionLinks(question.stem)}</span>
-                        {wrongCount > 0 && (
-                          <Badge tone={wrongCount >= 2 ? "incorrect" : "outline"} className="shrink-0 tabular-nums">
-                            錯 {wrongCount} 次
-                          </Badge>
-                        )}
-                        {date && (
-                          <span className="hidden shrink-0 text-meta text-ink-muted tabular-nums sm:inline">
-                            {new Date(date).toLocaleDateString("zh-TW", { month: "numeric", day: "numeric" })}
+                        <button
+                          type="button"
+                          onClick={() => handleToggleExpanded(question.id)}
+                          aria-expanded={isOpen}
+                          className={cn(
+                            "flex min-h-(--tap) min-w-0 flex-1 items-center gap-2 rounded-btn px-2 py-2 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
+                            FOCUS,
+                          )}
+                        >
+                          <span className="shrink-0 font-mono text-meta text-ink-muted">
+                            {question.source_text}
                           </span>
+                          <span className="min-w-0 flex-1 truncate text-ink-strong">
+                            {stripQuestionLinks(question.stem)}
+                          </span>
+                          {source === "mistakes" && isSlipped && (
+                            <Badge tone="outline" className="hidden shrink-0 sm:inline-flex">
+                              已移出錯題本
+                            </Badge>
+                          )}
+                          {source === "mistakes" && !isSlipped && reasonLabels.length > 0 && (
+                            <Badge tone="blue" className="hidden shrink-0 sm:inline-flex">
+                              {reasonLabels.length === 1
+                                ? reasonLabels[0]
+                                : `${reasonLabels[0]} +${reasonLabels.length - 1}`}
+                            </Badge>
+                          )}
+                          {source !== "unsure" && wrongCount > 0 && (
+                            <Badge tone={wrongCount >= 2 ? "incorrect" : "outline"} className="shrink-0 tabular-nums">
+                              錯 {wrongCount} 次
+                            </Badge>
+                          )}
+                          {date && (
+                            <span className="hidden shrink-0 text-meta text-ink-muted tabular-nums sm:inline">
+                              {new Date(date).toLocaleDateString("zh-TW", { month: "numeric", day: "numeric" })}
+                            </span>
+                          )}
+                        </button>
+
+                        {source === "mistakes" && (
+                          <Button
+                            variant={isEditingMark ? "soft" : "gray"}
+                            size="md"
+                            aria-expanded={isEditingMark}
+                            onClick={() => handleToggleMarkEditor(question.id)}
+                            className="shrink-0"
+                          >
+                            {isMarked || isSlipped ? "改原因" : "補標原因"}
+                          </Button>
                         )}
-                      </button>
-                    </div>
-                    {isOpen && (
-                      <div className="px-1 pt-2">
-                        <QuestionCard
-                          question={question}
-                          mode={source === "mistakes" ? "mistakes" : "practice"}
-                          isLoggedIn
-                          userId={userId}
-                          devMode={devMode}
-                        />
+
+                        {source === "unsure" && (
+                          <Button
+                            variant="gray"
+                            size="md"
+                            disabled={cancellingUnsureId === question.id}
+                            loading={cancellingUnsureId === question.id}
+                            onClick={() => void handleCancelUnsure(question.id)}
+                            className="shrink-0"
+                          >
+                            取消不確定
+                          </Button>
+                        )}
                       </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </details>
-        ))}
-      </div>
+
+                      {source === "mistakes" && isEditingMark && !isOpen && (
+                        <div className="px-2 pt-1 pb-2">
+                          <ErrorMarkBar
+                            marks={itemMarks}
+                            onChange={(nextMarks) => handleChangeMarks(question.id, nextMarks)}
+                            allowSlip={lastOption !== DONT_KNOW_OPTION}
+                            isOldMistake={wrongCount >= 2}
+                          />
+                        </div>
+                      )}
+
+                      {isOpen && (
+                        <div className="px-1 pt-2">
+                          <QuestionCard
+                            question={question}
+                            mode={source === "mistakes" ? "mistakes" : "practice"}
+                            isLoggedIn
+                            userId={userId}
+                            devMode={devMode}
+                            unsureBadge={source === "unsure"}
+                            onAnswered={() => {
+                              markSenderRef.current?.cancelQuestion(question.id);
+                            }}
+                            belowOptions={
+                              source === "mistakes" ? (
+                                <ErrorMarkBar
+                                  marks={itemMarks}
+                                  onChange={(nextMarks) => handleChangeMarks(question.id, nextMarks)}
+                                  allowSlip={lastOption !== DONT_KNOW_OPTION}
+                                  isOldMistake={wrongCount >= 2}
+                                  className="mb-3"
+                                />
+                              ) : undefined
+                            }
+                          />
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

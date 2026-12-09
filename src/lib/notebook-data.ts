@@ -14,26 +14,34 @@ import {
   countBySubject,
   currentMistakeIds,
   subjectIdOf,
+  unsureCorrectIds,
   type AnswerHistory,
   type NotebookSource,
 } from "./notebook";
+import { dayToIso } from "./answer-state";
 import type { Chapter, Subject } from "./types";
 import { reviewSchedule, type ReviewSchedule } from "./spaced-review";
 
+export type ExtendedNotebookSource = NotebookSource | "unsure";
+
 export interface NotebookIndex {
-  source: NotebookSource;
+  source: ExtendedNotebookSource;
   subjects: Subject[];
   chapterById: Map<number, Chapter>;
   /** 這個來源的所有題目(只有 meta，不含詳解) */
   metas: QuestionMeta[];
   countsBySubject: Map<string, number>;
   history: Map<string, AnswerHistory>;
-  /** 題目 -> 排序用日期(錯題：最後答錯；收藏：收藏時間) */
+  /** 題目 -> 排序用日期(錯題：最後答錯；不確定：最後作答；收藏：收藏時間) */
   dateById: Map<string, string | null>;
-  totals: { mistakes: number; favorites: number };
+  /** W1：題目 -> 標記位元旗標 */
+  marksById: Map<string, number>;
+  /** W1：題目 -> 最後一次選項（"" 表示不會，看答案） */
+  lastOptionById: Map<string, string>;
+  totals: { mistakes: number; favorites: number; unsure: number };
 }
 
-export async function loadNotebookIndex(source: NotebookSource): Promise<NotebookIndex> {
+export async function loadNotebookIndex(source: ExtendedNotebookSource): Promise<NotebookIndex> {
   const [{ states }, favorites, chapters, subjects] = await Promise.all([
     getAnswerData(),
     source === "favorites" ? getFavorites() : Promise.resolve([]),
@@ -43,10 +51,23 @@ export async function loadNotebookIndex(source: NotebookSource): Promise<Noteboo
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
   const history = answerHistoryByQuestion(states);
   const mistakeIds = currentMistakeIds(states);
+  const unsureIds = unsureCorrectIds(states);
+  const stateById = new Map(states.map((s) => [s.questionId, s]));
+  const marksById = new Map<string, number>();
+  const lastOptionById = new Map<string, string>();
+  for (const s of states) {
+    if (s.marks) marksById.set(s.questionId, s.marks);
+    lastOptionById.set(s.questionId, s.lastOption);
+  }
 
   const dateById = new Map<string, string | null>();
   if (source === "mistakes") {
     for (const id of mistakeIds) dateById.set(id, history.get(id)?.lastWrongAt ?? null);
+  } else if (source === "unsure") {
+    for (const id of unsureIds) {
+      const st = stateById.get(id);
+      dateById.set(id, st ? dayToIso(st.lastDay) : null);
+    }
   } else {
     for (const f of favorites) dateById.set(f.question_id, f.created_at);
   }
@@ -60,7 +81,9 @@ export async function loadNotebookIndex(source: NotebookSource): Promise<Noteboo
     countsBySubject: countBySubject(metas, chapterById),
     history,
     dateById,
-    totals: { mistakes: mistakeIds.length, favorites: favorites.length },
+    marksById,
+    lastOptionById,
+    totals: { mistakes: mistakeIds.length, favorites: favorites.length, unsure: unsureIds.length },
   };
 }
 

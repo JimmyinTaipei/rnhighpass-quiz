@@ -1,3 +1,4 @@
+import { DONT_KNOW_OPTION, normalizeAnswerSeconds } from "./answer-marks";
 import { isAnswerCorrect } from "./quiz-utils";
 
 /** 單次 submitAnswers 最多接受的作答筆數 */
@@ -27,15 +28,22 @@ export const VALID_QUIZ_MODES = new Set([
 
 export interface AnswerRowInput {
   questionId: string;
+  /** "A"–"D"，或 "" 表示「不會，看答案」（必記為答錯） */
   selectedOption: string;
   /** 呼叫端相容保留；伺服器一律依靜態題庫重算，不再使用此欄。 */
   isCorrect?: boolean;
+  /** 作答秒數（0–300；未計時省略或為 0） */
+  seconds?: number;
+  /** 是否標記不確定 */
+  unsure?: boolean;
 }
 
 export interface GradedAnswerRpcRow {
   q: string;
   o: string;
   c: boolean;
+  s?: number;
+  u?: boolean;
 }
 
 export type AnswerLookup = (questionIds: string[]) => Promise<Map<string, string>>;
@@ -184,16 +192,28 @@ export async function prepareGradedRows(
     return { ok: false, reason: "too_many_rows" };
   }
 
-  let candidates: { questionId: string; paperKey: string; selectedOption: string }[] = [];
+  let candidates: {
+    questionId: string;
+    paperKey: string;
+    selectedOption: string;
+    seconds: number;
+    unsure: boolean;
+  }[] = [];
   for (const row of rows) {
     if (!row || typeof row !== "object") continue;
     if (typeof row.questionId !== "string") continue;
     const paperKey = paperKeyOf(row.questionId);
     if (!paperKey) continue;
-    const selectedOption =
-      typeof row.selectedOption === "string" ? row.selectedOption.trim().toUpperCase() : "";
-    if (!VALID_OPTION_SET.has(selectedOption)) continue;
-    candidates.push({ questionId: row.questionId, paperKey, selectedOption });
+    if (typeof row.selectedOption !== "string") continue;
+    // 只有精確的空字串 "" 視為「不會，看答案」；純空白或其他字串一律拒收
+    const isDontKnow = row.selectedOption === DONT_KNOW_OPTION;
+    const selectedOption = isDontKnow
+      ? DONT_KNOW_OPTION
+      : row.selectedOption.trim().toUpperCase();
+    if (!isDontKnow && !VALID_OPTION_SET.has(selectedOption)) continue;
+    const seconds = normalizeAnswerSeconds(row.seconds);
+    const unsure = row.unsure === true && selectedOption !== DONT_KNOW_OPTION;
+    candidates.push({ questionId: row.questionId, paperKey, selectedOption, seconds, unsure });
   }
   if (candidates.length === 0) return { ok: true, rows: [] };
 
@@ -241,14 +261,19 @@ export async function prepareGradedRows(
   }
 
   const graded: GradedAnswerRpcRow[] = [];
-  for (const { questionId, selectedOption } of candidates) {
+  for (const { questionId, selectedOption, seconds, unsure } of candidates) {
     const answer = answersById.get(questionId);
     if (answer === undefined) continue;
-    graded.push({
+    const isCorrect =
+      selectedOption === DONT_KNOW_OPTION ? false : isAnswerCorrect(answer, selectedOption);
+    const entry: GradedAnswerRpcRow = {
       q: questionId,
       o: selectedOption,
-      c: isAnswerCorrect(answer, selectedOption),
-    });
+      c: isCorrect,
+    };
+    if (seconds > 0) entry.s = seconds;
+    if (unsure) entry.u = true;
+    graded.push(entry);
   }
   return { ok: true, rows: graded };
 }

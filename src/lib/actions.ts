@@ -4,7 +4,8 @@ import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
 import { getAnswerData, getCurrentUser } from "./data";
-import { answeredIds, currentMistakeIds, everWrongIds } from "./answer-state";
+import { answeredIds, everWrongIds } from "./answer-state";
+import { isValidMarks } from "./answer-marks";
 import { DEV_MODE_COOKIE } from "./dev-mode";
 import { isMissingTableError } from "./plans";
 import { validateTablePatch } from "./table-fields";
@@ -32,6 +33,7 @@ import {
   executeGradedSubmit,
   isValidQuizMode,
   MAX_SUBMIT_ROWS,
+  paperKeyOf,
   type AnswerRowInput,
   type SubmitAnswersResult,
 } from "./answer-grading";
@@ -170,6 +172,119 @@ export async function submitAnswers(
       return { ...normalized, retryable: false, acceptedIds: normalized.acceptedIds ?? [] };
     }
     return normalized;
+  }
+  return guarded;
+}
+
+export interface SetAnswerMarksResult {
+  ok: boolean;
+  reason?: string;
+  retryable?: boolean;
+  marks?: number;
+}
+
+/**
+ * 更新單題的錯題標記位元旗標（W1，migration 0027 的 set_answer_marks RPC）。
+ * 只改標記位元，不算作答、不動對錯、連對天數與累計答錯；身分由 auth.uid() 決定。
+ * expectedUserId 不一致時回 account_changed 且不寫入。
+ */
+export async function setAnswerMarks(
+  questionId: string,
+  marks: number,
+  expectedUserId?: string | null,
+): Promise<SetAnswerMarksResult> {
+  if (typeof questionId !== "string") {
+    return { ok: false, retryable: false, reason: "invalid_question_id" };
+  }
+  const paper = paperKeyOf(questionId);
+  if (!paper) {
+    return { ok: false, retryable: false, reason: "invalid_question_id" };
+  }
+  const q = questionId.slice(paper.length + 1);
+  if (!/^\d{1,3}$/.test(q)) {
+    return { ok: false, retryable: false, reason: "invalid_question_id" };
+  }
+  if (!isValidMarks(marks)) {
+    return { ok: false, retryable: false, reason: "bad_marks" };
+  }
+
+  let supabase: SupabaseServer | null = null;
+  let transientAuthError: string | null = null;
+  const guarded = await runGuardedSubmitAnswers<SetAnswerMarksResult>(expectedUserId, {
+    async getActualUserId() {
+      try {
+        supabase = await createClient();
+        const { data: userData, error } = await supabase.auth.getUser();
+        if (error) {
+          const status = typeof error.status === "number" ? error.status : null;
+          if (
+            error.name === "AuthRetryableFetchError" ||
+            status === 0 ||
+            (status !== null && status >= 500)
+          ) {
+            transientAuthError = error.message || "auth_service_unavailable";
+            return null;
+          }
+        }
+        return userData.user?.id ?? null;
+      } catch (err) {
+        transientAuthError = err instanceof Error ? err.message : "auth_service_unavailable";
+        return null;
+      }
+    },
+    async writeForActualUser() {
+      const client = supabase ?? (await createClient());
+      try {
+        const { data, error } = await client.rpc("set_answer_marks", { paper, q, marks });
+        if (error) {
+          if (isMissingRpcFunctionError(error, "set_answer_marks")) {
+            return { ok: false, retryable: false, reason: "marks_unavailable" };
+          }
+          const msg = error.message ?? "";
+          if (error.code === "42501" || msg.includes("not_logged_in")) {
+            return { ok: false, retryable: false, reason: "not_logged_in" };
+          }
+          if (error.code === "P0001" || msg.includes("marks_rate_limited")) {
+            return { ok: false, retryable: true, reason: "marks_rate_limited" };
+          }
+          if (error.code === "P0002" || msg.includes("question_not_answered")) {
+            return { ok: false, retryable: false, reason: "question_not_answered" };
+          }
+          if (
+            error.code === "22023" ||
+            msg.includes("bad_marks") ||
+            msg.includes("invalid_marks_for_correct")
+          ) {
+            return {
+              ok: false,
+              retryable: false,
+              reason: msg.includes("invalid_marks_for_correct")
+                ? "invalid_marks_for_correct"
+                : "bad_marks",
+            };
+          }
+          return { ok: false, retryable: true, reason: msg || "rpc_error" };
+        }
+        return {
+          ok: true,
+          marks: typeof data === "number" && Number.isInteger(data) ? data : marks,
+        };
+      } catch (err) {
+        return {
+          ok: false,
+          retryable: true,
+          reason: err instanceof Error ? err.message : "rpc_network_error",
+        };
+      }
+    },
+  });
+
+  if (transientAuthError && !guarded.ok) {
+    return { ok: false, retryable: true, reason: transientAuthError };
+  }
+  if (!guarded.ok) {
+    const normalized: SetAnswerMarksResult = guarded;
+    return normalized.retryable === undefined ? { ...normalized, retryable: false } : normalized;
   }
   return guarded;
 }
@@ -533,7 +648,8 @@ export async function listAnswerStatus(): Promise<{
     loggedIn: true,
     answered: answeredIds(states),
     wrong: everWrongIds(states),
-    currentWrong: currentMistakeIds(states),
+    // 正確率統計不扣除「手滑點錯」：只要最後一次答錯仍算答錯
+    currentWrong: states.filter((s) => !s.lastCorrect).map((s) => s.questionId),
   };
 }
 

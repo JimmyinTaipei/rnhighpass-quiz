@@ -23,6 +23,8 @@ export interface ExamSession {
    * (用 session.showScore !== false 判斷)。
    */
   showScore?: boolean;
+  /** W1：每題累計停留毫秒數（背景記錄，不顯示；舊存檔沒有時視為空物件） */
+  spentMs?: Record<string, number>;
 }
 
 export function createSession(questions: MockQuestion[], showScore = true): ExamSession {
@@ -36,6 +38,7 @@ export function createSession(questions: MockQuestion[], showScore = true): Exam
     index: 0,
     zoom: 100,
     showScore,
+    spentMs: {},
   };
 }
 
@@ -184,6 +187,17 @@ export function validateSession(
     marks[k] = v;
   }
 
+  let spentMs: Record<string, number> | undefined;
+  if (raw.spentMs !== undefined) {
+    if (!isPlainRecord(raw.spentMs)) return null;
+    spentMs = {};
+    for (const [k, v] of Object.entries(raw.spentMs)) {
+      if (typeof v !== "number" || !Number.isFinite(v) || v < 0) return null;
+      if (!questionIds.has(k)) continue;
+      spentMs[k] = Math.min(v, 3_600_000);
+    }
+  }
+
   const clampedIndex = Math.max(0, Math.min(questions.length - 1, raw.index));
   const clampedZoom = Math.max(MIN_SESSION_ZOOM, Math.min(MAX_SESSION_ZOOM, raw.zoom));
   const session: ExamSession = {
@@ -197,6 +211,7 @@ export function validateSession(
     zoom: clampedZoom,
   };
   if (raw.showScore !== undefined) session.showScore = raw.showScore;
+  if (spentMs !== undefined) session.spentMs = spentMs;
   return session;
 }
 

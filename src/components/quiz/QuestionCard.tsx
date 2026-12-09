@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
@@ -84,8 +84,9 @@ export interface QuestionCardProps {
   /**
    * 受控模式(做題頁)：選擇狀態由外層管理，外層決定何時記錄、何時揭曉。
    * 有傳 onSelect 就是受控；章節頁、知識頁、疾病頁維持原本「點了就對答、立即記錄」。
+   * "" 表示按了「不會，看答案」。
    */
-  selected?: OptionKey | null;
+  selected?: OptionKey | "" | null;
   onSelect?: (key: OptionKey) => void;
   /** 受控時是否顯示對錯與詳解。交卷後對答模式在交卷前是 false，可以自由改答 */
   reveal?: boolean;
@@ -95,6 +96,10 @@ export interface QuestionCardProps {
   showWrongLoginHint?: boolean;
   /** 管理者預覽待發布修訂模式：照預覽答案批改但不呼叫 submitAnswers、不進 outbox（18b #10） */
   previewMode?: boolean;
+  /** 是否在題卡右上角顯示「不確定」橘色小標（答錯時外層傳 false） */
+  unsureBadge?: boolean;
+  /** 選項下方、詳解上方的插槽（做題頁的「不會，看答案／不確定／送出」列、結果文字、錯因標記） */
+  belowOptions?: ReactNode;
 }
 
 /** 確認登入狀態超過此毫秒數才顯示文字提示，避免正常快回應時閃爍（18b #8） */
@@ -122,6 +127,8 @@ export function QuestionCard({
   optionOrder,
   showWrongLoginHint: showWrongLoginHintProp = false,
   previewMode = false,
+  unsureBadge = false,
+  belowOptions,
 }: QuestionCardProps) {
   // 靜態頁(知識頁、搜尋頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
   const viewer = useViewer();
@@ -133,8 +140,8 @@ export function QuestionCard({
   const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
   // 承上題跳去別頁再返回時，還原跳走前這題選的答案（不重送；見 chain-store 的 restore）
-  const [innerSelected, setSelected] = useState<OptionKey | null>(
-    (revealAnswer as OptionKey | undefined) ?? (controlled || browseMode ? null : chainRestoreFor(question.id)),
+  const [innerSelected, setSelected] = useState<OptionKey | "" | null>(
+    (revealAnswer as OptionKey | "" | undefined) ?? (controlled || browseMode ? null : chainRestoreFor(question.id)),
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected;
   const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
@@ -203,7 +210,8 @@ export function QuestionCard({
     { label: "其他選項為何錯", text: question.wrong_options_reason, emphasis: false },
     { label: "延伸提醒", text: question.extra_notes, emphasis: false },
   ].filter((s): s is { label: string; text: string; emphasis: boolean } => !!s.text);
-  const isCorrect = selected !== null && isAnswerCorrect(question.answer, selected);
+  const isCorrect =
+    selected !== null && selected !== "" && isAnswerCorrect(question.answer, selected);
   // 打亂的順序作答前後都一樣；字母作答前用位置(A–D 由上到下)，作答後換回原始字母
   const displayOrder: readonly OptionKey[] =
     needsShuffle && isClient ? (optionOrder ?? shuffledOrder) : OPTION_KEYS;
@@ -275,7 +283,7 @@ export function QuestionCard({
     if (showAll) return isKey ? "missed" : "idle";
     if (!revealed) return selected === key ? "selected" : "idle";
     if (isKey) return selected === key ? "correct" : "missed";
-    if (selected === key) return "incorrect";
+    if (selected !== "" && selected === key) return "incorrect";
     return "dimmed";
   }
 
@@ -291,7 +299,8 @@ export function QuestionCard({
         <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
           {question.source_text}
         </span>
-        <div className="flex shrink-0 items-center gap-5">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+          {unsureBadge && <Badge tone="warning">不確定</Badge>}
           <ReportButton questionId={question.id} targetLabel={question.source_text} />
           <FavoriteButton questionId={question.id} />
         </div>
@@ -338,6 +347,8 @@ export function QuestionCard({
           })}
         </div>
       )}
+
+      {belowOptions}
 
       {showAuthWaitHint && (
         <p role="status" className="mb-3 text-meta text-ink-muted">

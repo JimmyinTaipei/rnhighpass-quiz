@@ -9,12 +9,14 @@ import type { OptionKey } from "@/lib/quiz-utils";
 import type { Question } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { QuestionCard } from "./QuestionCard";
+import { ErrorMarkBar } from "./ErrorMarkBar";
+import { DONT_KNOW_OPTION } from "@/lib/answer-marks";
 
 const STEM_PREVIEW_CHARS = 30;
 
 export interface WrongItem {
   q: Question;
-  choice: OptionKey | null;
+  choice: OptionKey | "" | null;
   /** 這題在整輪裡的題號（1 起算），跟答案方格上的 [N] 一致 */
   number: number;
 }
@@ -25,6 +27,11 @@ interface WrongQuestionListProps {
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
   devMode?: boolean;
   previewMode?: boolean;
+  /** W1：登入且非預覽模式時顯示錯因標記 */
+  canMark?: boolean;
+  marksById?: Record<string, number>;
+  priorWrongCounts?: Record<string, number>;
+  onChangeMarks?: (questionId: string, nextMarks: number) => void;
 }
 
 function stemPreview(stem: string): string {
@@ -37,7 +44,17 @@ function stemPreview(stem: string): string {
  * - 答錯的題目預設每題收成一行（題號、題幹前 30 字、你的答案 → 正解），點開才看完整題目與詳解；不分頁，方格跳題才不用先換頁
  * - 從方格點題號：自動展開那一題並捲過去；每題展開後右上有「回到答案表 ↑」，捲離方格後右下也浮一顆「答案表」鈕
  */
-export function WrongQuestionList({ sheetCells, wrong, knowledgeByQuestion, devMode, previewMode }: WrongQuestionListProps) {
+export function WrongQuestionList({
+  sheetCells,
+  wrong,
+  knowledgeByQuestion,
+  devMode,
+  previewMode,
+  canMark = false,
+  marksById,
+  priorWrongCounts,
+  onChangeMarks,
+}: WrongQuestionListProps) {
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const [pendingScroll, setPendingScroll] = useState<string | null>(null);
   const [sheetVisible, setSheetVisible] = useState(true);
@@ -123,7 +140,14 @@ export function WrongQuestionList({ sheetCells, wrong, knowledgeByQuestion, devM
                       <span className="shrink-0 font-semibold tabular-nums text-blue-accent">[{number}]</span>
                       <span className="min-w-0 flex-1 truncate text-ink-strong">{stemPreview(q.stem)}</span>
                       <span className="shrink-0 whitespace-nowrap text-meta tabular-nums text-ink-muted">
-                        你的答案 <span className="font-semibold text-incorrect-text">{choice ?? "—"}</span> → 正解{" "}
+                        {choice === DONT_KNOW_OPTION ? (
+                          <span className="font-semibold text-incorrect-text">不會</span>
+                        ) : (
+                          <>
+                            你的答案 <span className="font-semibold text-incorrect-text">{choice ?? "—"}</span>
+                          </>
+                        )}{" "}
+                        → 正解{" "}
                         <span className="font-semibold text-correct-text">{q.answer}</span>
                       </span>
                     </button>
@@ -147,6 +171,17 @@ export function WrongQuestionList({ sheetCells, wrong, knowledgeByQuestion, devM
                         knowledge={knowledgeByQuestion?.[q.id]}
                         devMode={devMode}
                         previewMode={previewMode}
+                        belowOptions={
+                          canMark && onChangeMarks ? (
+                            <ErrorMarkBar
+                              marks={marksById?.[q.id] ?? 0}
+                              onChange={(nextMarks) => onChangeMarks(q.id, nextMarks)}
+                              allowSlip={choice !== DONT_KNOW_OPTION}
+                              isOldMistake={(priorWrongCounts?.[q.id] ?? 0) >= 1}
+                              className="mb-3"
+                            />
+                          ) : undefined
+                        }
                       />
                     </div>
                   )}

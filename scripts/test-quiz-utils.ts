@@ -288,7 +288,7 @@ async function main() {
         { questionId: "bad-id", selectedOption: "A", isCorrect: true },
         { questionId: "106-2_makeup_MS_001", selectedOption: "E", isCorrect: true },
         { questionId: "106-2_makeup_MS_001", selectedOption: "AB", isCorrect: true },
-        { questionId: "106-2_makeup_MS_001", selectedOption: "", isCorrect: true },
+        { questionId: "106-2_makeup_MS_001", selectedOption: "   ", isCorrect: true },
         { questionId: "999-9_ZZ_001", selectedOption: "A", isCorrect: true }, // 格式對但查無考卷
         { questionId: "106-2_makeup_MS_999", selectedOption: "A", isCorrect: true }, // 考卷存在但查無該題
         { questionId: "106-2_makeup_MS_001", selectedOption: " c ", isCorrect: false }, // 唯一合法列

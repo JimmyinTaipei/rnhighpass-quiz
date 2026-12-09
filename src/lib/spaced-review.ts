@@ -3,12 +3,18 @@
 // 純函式，不 import server-only 模組。
 //
 // 規則：
-// - 複習對象：答錯過的題目（收藏題目不再另外排入；收藏的題目若答錯本來就會進錯題）
+// - 複習對象：答錯過的題目，以及答對但標記「不確定」（猜對）的題目
 // - 最後一次答錯 → 隔 1 天；之後連續答對 1、2、3、4 次 → 隔 3、7、14、30 天
 // - 連續答對 5 次「畢業」，不再排複習(之後又答錯就重新開始)
+// - W1 手滑點錯：第一次答錯（wrongCount === 1）標手滑 → 不排複習；舊錯題（wrongCount >= 2）標手滑 → 保留原排程
+// - W1 猜對（不確定＋答對）：固定 1 天後再出一次（即使從沒答錯過也排入），不改連對天數與累計答錯
 // 日期以台灣時間的「日」為單位，當天任何時候作答都算同一天。
 
 import type { QuestionState } from "./answer-state";
+
+/** 與 src/lib/answer-marks.ts 及 migration 0027 一致的位元常數（維持本檔零 runtime 匯入） */
+const MARK_UNSURE = 1;
+const MARK_SLIP = 128;
 
 export const REVIEW_INTERVALS = [1, 3, 7, 14, 30] as const;
 const DAY_MS = 86_400_000;
@@ -43,6 +49,19 @@ export function reviewSchedule(states: QuestionState[], now = new Date()): Revie
   let graduated = 0;
 
   for (const s of states) {
+    const marks = s.marks ?? 0;
+
+    // 第一次答錯就標手滑點錯 → 不排複習（舊錯題 wrongCount >= 2 標手滑則保留原本排程）
+    if (!s.lastCorrect && s.wrongCount === 1 && (marks & MARK_SLIP) !== 0) {
+      continue;
+    }
+
+    // 猜對（不確定＋答對）：固定 1 天後再出一次（放寬 wrongCount <= 0，沒答錯過也排入）
+    if (s.lastCorrect && (marks & MARK_UNSURE) !== 0) {
+      items.push({ questionId: s.questionId, dueDay: s.lastDay + 1, streak: s.streak });
+      continue;
+    }
+
     if (s.wrongCount <= 0) continue;
     if (s.streak >= REVIEW_INTERVALS.length) {
       graduated++;

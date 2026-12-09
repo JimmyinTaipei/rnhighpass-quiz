@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
-import { getQuestionsByIds } from "@/lib/data";
+import { getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { shuffled } from "@/lib/quiz-utils";
 import { requireUser } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
@@ -94,6 +94,12 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
           reviewHref={backHref}
           reviewLabel={backLabel}
           mode={isFavorites ? "quiz" : "mistakes"}
+          priorWrongCounts={Object.fromEntries(
+            questions.flatMap((q) => {
+              const wc = index.history.get(q.id)?.wrongCount ?? 0;
+              return wc > 0 ? [[q.id, wc]] : [];
+            }),
+          )}
         />
       )}
     </main>
@@ -102,9 +108,14 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
 
 async function DueReview() {
   const user = await requireUser("/quiz/review?source=due");
-  const [schedule, devMode] = await Promise.all([loadReviewSchedule(), getDevMode()]);
+  const [schedule, devMode, answerData] = await Promise.all([
+    loadReviewSchedule(),
+    getDevMode(),
+    getAnswerData(),
+  ]);
   const ids = schedule.due.slice(0, DUE_LIMIT).map((i) => i.questionId);
   const questions = shuffled(await getQuestionsByIds(ids));
+  const wrongCountById = new Map(answerData.states.map((s) => [s.questionId, s.wrongCount]));
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
@@ -129,6 +140,12 @@ async function DueReview() {
           reviewHref="/"
           reviewLabel="回首頁"
           mode="review"
+          priorWrongCounts={Object.fromEntries(
+            questions.flatMap((q) => {
+              const wc = wrongCountById.get(q.id) ?? 0;
+              return wc > 0 ? [[q.id, wc]] : [];
+            }),
+          )}
         />
       )}
     </main>

@@ -8,7 +8,7 @@
 // - 目前錯題、頑固題、各科錯題：每題最新狀態
 
 import type { Chapter, QuestionTag, Subject } from "./types";
-import type { QuestionState, UserActivity } from "./answer-state";
+import { currentMistakeIds as selectCurrentMistakeIds, type QuestionState, type UserActivity } from "./answer-state";
 import { answerHistoryByQuestion, subjectIdOf, UNCATEGORIZED } from "./notebook";
 import { taipeiDay } from "./spaced-review";
 
@@ -186,7 +186,7 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   const accuracy = pct(cur.correct, answered);
   const prev = since == null || prevSince == null ? { correct: 0, wrong: 0 } : sumDays(prevSince, since - 1);
   const prevAccuracy = pct(prev.correct, prev.correct + prev.wrong);
-  const currentMistakeIds = states.filter((s) => !s.lastCorrect).map((s) => s.questionId);
+  const currentMistakeIds = selectCurrentMistakeIds(states);
 
   const activeDay = (d: number) => {
     const v = daily.get(d);

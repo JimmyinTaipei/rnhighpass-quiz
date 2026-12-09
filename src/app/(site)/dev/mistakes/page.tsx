@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { NotebookList, type NotebookGroup } from "@/components/notebook/NotebookList";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
+import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS } from "@/components/ui/primitives";
+import { MARK_CONCEPT, MARK_FORGOT, MARK_MISREAD, MARK_UNSURE } from "@/lib/answer-marks";
 import { getAllChapters, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { cn } from "@/lib/utils";
@@ -13,12 +15,17 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = { title: "錯題管理" };
 
 /**
- * 開發用錯題管理預覽：/dev/mistakes
+ * 開發用錯題管理預覽：/dev/mistakes（支援 ?tab=unsure）
  * 只在 next dev 存在，上線一律 404。正式 /mistakes 要登入，這裡用靜態考題組出範例錯題管理頁，
  * 供淺色／深色模式檢查與截圖用，不查個人資料表。
  */
-export default async function DevMistakesPreviewPage() {
+export default async function DevMistakesPreviewPage(props: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
   if (process.env.NODE_ENV !== "development") notFound();
+
+  const sp = await props.searchParams;
+  const activeTab = sp.tab === "unsure" ? "unsure" : "mistakes";
 
   const [subjects, chapters] = await Promise.all([getSubjects(), getAllChapters()]);
   const subject = subjects.find((s) => s.id === "07_內外") ?? subjects[0];
@@ -27,6 +34,7 @@ export default async function DevMistakesPreviewPage() {
     .sort((a, b) => a.order_index - b.order_index)
     .slice(0, 2);
 
+  const sampleMarks = [MARK_CONCEPT, MARK_FORGOT | MARK_MISREAD, 0];
   const groups: NotebookGroup[] = [];
   for (const ch of msChapters) {
     const topics = await getTopics(ch.id);
@@ -37,8 +45,10 @@ export default async function DevMistakesPreviewPage() {
         label: `${ch.chapter_no} ${ch.title}`,
         items: qs.map((q, idx) => ({
           question: q,
-          wrongCount: idx === 0 ? 3 : idx === 1 ? 2 : 1,
+          wrongCount: activeTab === "unsure" ? 0 : idx === 0 ? 3 : idx === 1 ? 2 : 1,
           date: `2026-12-0${6 - idx}T08:00:00Z`,
+          marks: activeTab === "unsure" ? MARK_UNSURE : sampleMarks[idx % sampleMarks.length],
+          lastOption: idx === 2 ? "" : "B",
         })),
       });
     }
@@ -70,30 +80,45 @@ export default async function DevMistakesPreviewPage() {
         >
           <span>
             <span className="font-semibold">今天該複習 8 題</span>
-            <span className="ml-2 text-meta text-ink">錯題依記憶間隔排程</span>
+            <span className="ml-2 text-meta text-ink">錯題與不確定題依記憶間隔排程</span>
           </span>
           <span className="shrink-0 font-semibold">開始 →</span>
         </Link>
 
-        <WeakArticles articles={demoWeakArticles} />
-        <div className="mb-6">
-          <SubjectPicker
-            subjects={subjects}
-            counts={countsBySubject}
-            selected={subject.id}
-            hrefFor={() => "/dev/mistakes"}
-            pill
-          />
-        </div>
-        <div data-group={subjectGroup(subject)}>
-          <NotebookList
-            source="mistakes"
-            subjectName={subject.name}
-            groups={groups}
-            reviewHref="/dev/quiz?chapter=412"
-            exportHref="/print/questions?source=chapter&chapter=412"
-            devMode={false}
-          />
+        <Tabs
+          label="錯題管理分類"
+          idPrefix="dev-mistakes-tab"
+          value={activeTab}
+          className="mb-5"
+          tabs={[
+            { value: "mistakes", href: "/dev/mistakes", label: "錯題（6）" },
+            { value: "unsure", href: "/dev/mistakes?tab=unsure", label: "不確定（答對）（6）" },
+          ]}
+        />
+
+        <div role="tabpanel" aria-labelledby={`dev-mistakes-tab-${activeTab}`}>
+          {activeTab === "mistakes" && <WeakArticles articles={demoWeakArticles} />}
+          <div className="mb-6">
+            <SubjectPicker
+              subjects={subjects}
+              counts={countsBySubject}
+              selected={subject.id}
+              hrefFor={() => (activeTab === "unsure" ? "/dev/mistakes?tab=unsure" : "/dev/mistakes")}
+              pill
+            />
+          </div>
+          <div data-group={subjectGroup(subject)}>
+            <NotebookList
+              key={`dev-${activeTab}`}
+              source={activeTab}
+              subjectName={subject.name}
+              groups={groups}
+              reviewHref="/dev/quiz?chapter=412"
+              exportHref="/print/questions?source=chapter&chapter=412"
+              devMode={false}
+              readOnlyMarks
+            />
+          </div>
         </div>
       </Card>
     </main>

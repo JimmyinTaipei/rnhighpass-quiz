@@ -14,6 +14,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { isAnswerCorrect, OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
+import { clampAnswerSecondsFromMs } from "@/lib/answer-marks";
 import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { submitAnswers } from "@/lib/actions";
 import { subscribeAuthSync } from "@/lib/auth-sync";
@@ -288,6 +289,27 @@ function ExamRunner({
     sessionRef.current = session;
   }, [session]);
 
+  // W1：模擬考單題停留時間背景累計（不顯示在畫面上），切題／瀏覽總表／鎖屏／交卷時累計進 session.spentMs
+  const questionEnteredAtRef = useRef<number | null>(null);
+  const addElapsedToSession = useCallback(
+    (s: ExamSession, nowTs: number): ExamSession => {
+      const enteredAt = questionEnteredAtRef.current;
+      if (enteredAt === null) return s;
+      const qid = questions[Math.min(s.index, questions.length - 1)]?.id;
+      const delta = Math.max(0, nowTs - enteredAt);
+      if (!qid || delta <= 0) return s;
+      const prevSpent = s.spentMs ?? {};
+      return {
+        ...s,
+        spentMs: {
+          ...prevSpent,
+          [qid]: Math.min((prevSpent[qid] ?? 0) + delta, 3_600_000),
+        },
+      };
+    },
+    [questions],
+  );
+
   const update = useCallback(
     (fn: (s: ExamSession) => ExamSession) => {
       const prev = sessionRef.current;
@@ -301,6 +323,28 @@ function ExamRunner({
     [paperSlug, groupId, storageScope],
   );
 
+  // 監聽 phase（exam <-> overview）與 visibilitychange：只在作答畫面且前景時起算單題停留時間
+  useEffect(() => {
+    if (phase !== "exam") {
+      questionEnteredAtRef.current = null;
+      return;
+    }
+    questionEnteredAtRef.current = document.visibilityState === "visible" ? Date.now() : null;
+    const onVisibility = () => {
+      const nowTs = Date.now();
+      if (document.visibilityState === "hidden") {
+        if (questionEnteredAtRef.current !== null) {
+          update((s) => addElapsedToSession(s, nowTs));
+          questionEnteredAtRef.current = null;
+        }
+      } else {
+        questionEnteredAtRef.current = nowTs;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [phase, update, addElapsedToSession]);
+
   // 承上題（批次 25）：模擬考裡的上一題用題號方格同樣的方式切過去；預覽只顯示你選了哪個，不顯示對錯
   useEffect(() => {
     registerChainQuestions(questions.map((q) => toChainQuestion(q)));
@@ -310,7 +354,9 @@ function ExamRunner({
       go: (id) => {
         const i = questions.findIndex((q) => q.id === id);
         if (i < 0) return;
-        update((s) => ({ ...s, index: i }));
+        const nowTs = Date.now();
+        update((s) => ({ ...addElapsedToSession(s, nowTs), index: i }));
+        questionEnteredAtRef.current = document.visibilityState === "visible" ? nowTs : null;
         window.scrollTo(0, 0);
         flashCard(id);
       },
@@ -321,18 +367,23 @@ function ExamRunner({
       state: (id) => ({ selected: sessionRef.current?.answers[id] ?? null, revealed: false }),
       orderOf: (id) => sessionRef.current?.orders[id] ?? null,
     });
-  }, [questions, update]);
+  }, [questions, update, addElapsedToSession]);
 
   const finish = useCallback(() => {
     const cur = sessionRef.current;
+    const nowTs = Date.now();
     if (canSaveToAccount && cur) {
       const hasAnswered = questions.some((q) => Boolean(cur.answers[q.id]));
       setSaveStatus(hasAnswered ? "saving" : "idle");
     }
-    update((s) => (s.finishedAt ? s : { ...s, finishedAt: Date.now() }));
+    update((s) => {
+      if (s.finishedAt) return s;
+      return { ...addElapsedToSession(s, nowTs), finishedAt: nowTs };
+    });
+    questionEnteredAtRef.current = null;
     setDialog(null);
     setPhase(simplified ? "result" : "ended");
-  }, [update, simplified, canSaveToAccount, questions]);
+  }, [update, addElapsedToSession, simplified, canSaveToAccount, questions]);
 
   // 主站已登入歷年考題模擬（含未登入考完後剛登入承接的那場）：交卷後把作答記到帳號。
   // 成功後才寫 localStorage 旗標（並清除對應的 guest 存檔）；送出失敗或網路中斷時寫入 outbox 並移除記憶體防重送旗標，避免誤當成已記錄。
@@ -379,9 +430,17 @@ function ExamRunner({
         if (!isRecordedInStorage(flag)) {
           const rows = questions.flatMap((q) => {
             const selected = cur.answers[q.id];
-            return selected
-              ? [{ questionId: q.id, selectedOption: selected, at: Date.now(), recordedFlag: flag }]
-              : [];
+            if (!selected) return [];
+            const seconds = clampAnswerSecondsFromMs(cur.spentMs?.[q.id]);
+            return [
+              {
+                questionId: q.id,
+                selectedOption: selected,
+                ...(seconds > 0 ? { seconds } : {}),
+                at: Date.now(),
+                recordedFlag: flag,
+              },
+            ];
           });
           if (rows.length > 0) enqueueOutbox(userId, rows);
         }
@@ -436,9 +495,16 @@ function ExamRunner({
     }
     const rows = questions.flatMap((q) => {
       const selected = session.answers[q.id];
-      return selected
-        ? [{ questionId: q.id, selectedOption: selected, isCorrect: isAnswerCorrect(q.answer, selected) }]
-        : [];
+      if (!selected) return [];
+      const seconds = clampAnswerSecondsFromMs(session.spentMs?.[q.id]);
+      return [
+        {
+          questionId: q.id,
+          selectedOption: selected,
+          isCorrect: isAnswerCorrect(q.answer, selected),
+          ...(seconds > 0 ? { seconds } : {}),
+        },
+      ];
     });
     if (rows.length === 0) {
       recordedSessionsRef.current.add(flag);
@@ -457,6 +523,7 @@ function ExamRunner({
           questionId: r.questionId,
           selectedOption: r.selectedOption,
           isCorrect: r.isCorrect,
+          ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
           at: submittedAt,
           recordedFlag: flag,
         })),
@@ -876,7 +943,10 @@ function ExamRunner({
   const isWarning = remaining <= TIME_WARNING_MS;
 
   const goTo = (i: number) => {
-    update((s) => ({ ...s, index: Math.max(0, Math.min(questions.length - 1, i)) }));
+    const nowTs = Date.now();
+    const clamped = Math.max(0, Math.min(questions.length - 1, i));
+    update((s) => ({ ...addElapsedToSession(s, nowTs), index: clamped }));
+    questionEnteredAtRef.current = phase === "exam" && document.visibilityState === "visible" ? nowTs : null;
     window.scrollTo(0, 0);
   };
   const select = (original: OptionKey) =>
@@ -962,7 +1032,14 @@ function ExamRunner({
           <div className="flex flex-col items-end gap-2">
             <div className="flex flex-wrap justify-end gap-2">
               {phase === "exam" ? (
-                <ToolButton onClick={() => setPhase("overview")}>
+                <ToolButton
+                  onClick={() => {
+                    const nowTs = Date.now();
+                    update((s) => addElapsedToSession(s, nowTs));
+                    questionEnteredAtRef.current = null;
+                    setPhase("overview");
+                  }}
+                >
                   <ClipboardList size={16} />
                   瀏覽作答情形
                 </ToolButton>

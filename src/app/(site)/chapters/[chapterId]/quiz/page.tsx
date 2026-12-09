@@ -253,6 +253,11 @@ export default async function ChapterQuizPage(
         reviewLabel={reviewLabel}
         mode={wrongOnly ? "mistakes" : undefined}
         recentActivity={{ kind: "chapter", label: continueLabel, href: continueHref }}
+        priorWrongCounts={Object.fromEntries(
+          answerData.states
+            .filter((s) => s.wrongCount > 0)
+            .map((s) => [s.questionId, s.wrongCount]),
+        )}
       />
     </main>
   );

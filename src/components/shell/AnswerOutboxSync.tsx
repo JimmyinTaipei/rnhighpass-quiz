@@ -6,7 +6,7 @@ import { Dialog, useToast } from "@/components/ui/overlays";
 import { Button } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { ACCOUNT_CHANGED_ANSWER_COPY, ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
-import { submitAnswers } from "@/lib/actions";
+import { setAnswerMarks, submitAnswers } from "@/lib/actions";
 import {
   ANSWER_OUTBOX_CHANGED_EVENT,
   ANSWER_OUTBOX_ENQUEUED_EVENT,
@@ -17,6 +17,7 @@ import {
   formatOutboxErrorReason,
   nextOutboxInFlightExpiry,
   readFailedOutbox,
+  readMarkOutbox,
   readOutbox,
   readOutboxBackoff,
   removeFailedOutboxEntries,
@@ -126,7 +127,8 @@ export function AnswerOutboxSync() {
       clearTimer();
       const now = Date.now();
       const current = readOutbox(userId, undefined, now);
-      if (current.length === 0) return;
+      const currentMarks = readMarkOutbox(userId, undefined, now);
+      if (current.length === 0 && currentMarks.length === 0) return;
 
       const candidates: number[] = [];
       if (typeof explicitNextAt === "number" && Number.isFinite(explicitNextAt)) {
@@ -153,12 +155,18 @@ export function AnswerOutboxSync() {
       if (!active || stoppedForAccountChange) return;
       const now = Date.now();
       const current = readOutbox(userId, undefined, now);
-      if (current.length === 0) {
+      const currentMarks = readMarkOutbox(userId, undefined, now);
+      if (current.length === 0 && currentMarks.length === 0) {
         return;
       }
-      const hasReady = current.some(
-        (e) => e.inFlightUntil === undefined || e.inFlightUntil <= now,
+      const inFlightIds = new Set(
+        current
+          .filter((e) => e.inFlightUntil !== undefined && e.inFlightUntil > now)
+          .map((e) => e.questionId),
       );
+      const hasReady =
+        current.some((e) => e.inFlightUntil === undefined || e.inFlightUntil <= now) ||
+        currentMarks.some((m) => !inFlightIds.has(m.questionId));
       if (!hasReady) {
         scheduleNextFlush();
         return;
@@ -175,6 +183,7 @@ export function AnswerOutboxSync() {
       void flushOutbox(userId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
         respectBackoff: opts?.respectBackoff,
+        setMarksFn: setAnswerMarks,
       }).then((res) => {
         if (!active) return;
         if (!res.ok && res.reason === ACCOUNT_CHANGED_REASON) {
@@ -236,6 +245,7 @@ export function AnswerOutboxSync() {
       if (retried === 0) return;
       const res = await flushOutbox(activeUserId, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
+        setMarksFn: setAnswerMarks,
       });
       if (res.ok && res.flushed > 0) {
         toast(`已重新儲存 ${res.flushed} 題作答`);
@@ -319,7 +329,7 @@ export function AnswerOutboxSync() {
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-ui font-medium text-ink-strong">
-                  {entry.questionId}（選 {entry.selectedOption}）
+                  {entry.questionId}（{entry.selectedOption ? `選 ${entry.selectedOption}` : "不會，看答案"}）
                 </p>
                 <p className="text-meta text-incorrect-ink">
                   {formatOutboxErrorReason(entry.reason)}

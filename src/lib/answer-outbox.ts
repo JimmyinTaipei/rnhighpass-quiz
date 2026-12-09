@@ -1,6 +1,14 @@
 import { ACCOUNT_CHANGED_ANSWER_COPY, ACCOUNT_CHANGED_REASON } from "./account-guard";
 import { paperKeyOf, VALID_OPTION_SET, type SubmitAnswersResult } from "./answer-grading";
+import {
+  DONT_KNOW_OPTION,
+  isValidMarks,
+  normalizeAnswerSeconds,
+} from "./answer-marks";
 import type { OptionKey } from "./quiz-utils";
+
+/** 作答選項：A–D，或 "" 表示「不會，看答案」 */
+export type AnswerOption = OptionKey | "";
 
 /** 舊版未分帳號的 key（上線前殘留直接清除，避免共用電腦跨帳號誤補送） */
 export const LEGACY_ANSWER_OUTBOX_KEY = "answers:outbox:v1";
@@ -8,6 +16,10 @@ export const LEGACY_ANSWER_OUTBOX_KEY = "answers:outbox:v1";
 export const ANSWER_OUTBOX_PREFIX = "answers:outbox:v1:";
 /** 新版（v2）每題獨立 key 前綴：answers:outbox:v2:<uid>:<questionId>（18a #3） */
 export const ANSWER_OUTBOX_ITEM_PREFIX = "answers:outbox:v2:";
+/** W1 標記待補送每題獨立 key 前綴：marks:outbox:v1:<uid>:<questionId> */
+export const MARK_OUTBOX_ITEM_PREFIX = "marks:outbox:v1:";
+/** W1 非 keyed storage 退路用的單一陣列標記 key 前綴 */
+export const MARK_OUTBOX_ARRAY_PREFIX = "marks:outbox:arr:v1:";
 /** 永久失敗清單 key 前綴：answers-outbox-failed:<uid>（18a #5） */
 export const ANSWER_OUTBOX_FAILED_PREFIX = "answers-outbox-failed:";
 /** 暫時性錯誤指數退避狀態 key 前綴（18a #5） */
@@ -55,21 +67,34 @@ export const PREVIEW_MODE_NO_RECORD_COPY = "預覽模式：這次作答不計入
 
 export interface OutboxEntry {
   questionId: string;
-  selectedOption: OptionKey;
+  selectedOption: AnswerOption;
   at: number;
   tries: number;
+  /** 作答秒數（0–300；未計時省略或為 0） */
+  seconds?: number;
+  /** 是否標記不確定（僅 true 時存） */
+  unsure?: boolean;
   /** 模擬考項目對應的入帳旗標鍵（mock-exam:recorded:<uid>:<paper>:<group>:<startedAt>），補送成功後寫入 "1"（16c #10） */
   recordedFlag?: string;
   /** 送出中標記到期時間（ms）；未到期前背景補送會跳過，避免與正在送出的交卷請求重複送出（16c #16） */
   inFlightUntil?: number;
 }
 
+export interface MarkOutboxEntry {
+  questionId: string;
+  marks: number;
+  at: number;
+  tries: number;
+}
+
 export interface FailedOutboxEntry {
   questionId: string;
-  selectedOption: OptionKey;
+  selectedOption: AnswerOption;
   reason: string;
   at: number;
   failedAt: number;
+  seconds?: number;
+  unsure?: boolean;
   recordedFlag?: string;
 }
 
@@ -102,10 +127,29 @@ export interface EnqueueOutboxResult {
 }
 
 export type SubmitAnswersFn = (
-  rows: { questionId: string; selectedOption: string; isCorrect?: boolean }[],
+  rows: {
+    questionId: string;
+    selectedOption: string;
+    isCorrect?: boolean;
+    seconds?: number;
+    unsure?: boolean;
+  }[],
   quizMode: string,
   expectedUserId?: string,
 ) => Promise<SubmitAnswersResult>;
+
+export interface SetAnswerMarksResponse {
+  ok: boolean;
+  reason?: string;
+  retryable?: boolean;
+  marks?: number;
+}
+
+export type SetAnswerMarksFn = (
+  questionId: string,
+  marks: number,
+  expectedUserId?: string | null,
+) => Promise<SetAnswerMarksResponse>;
 
 function normalizeUserId(userId: string | null | undefined): string | null {
   if (typeof userId !== "string") return null;
@@ -127,6 +171,18 @@ export function answerOutboxItemPrefix(userId: string): string {
 
 export function answerOutboxItemKey(userId: string, questionId: string): string {
   return `${ANSWER_OUTBOX_ITEM_PREFIX}${userId}:${questionId}`;
+}
+
+export function markOutboxItemPrefix(userId: string): string {
+  return `${MARK_OUTBOX_ITEM_PREFIX}${userId}:`;
+}
+
+export function markOutboxItemKey(userId: string, questionId: string): string {
+  return `${MARK_OUTBOX_ITEM_PREFIX}${userId}:${questionId}`;
+}
+
+function markOutboxArrayKey(userId: string): string {
+  return `${MARK_OUTBOX_ARRAY_PREFIX}${userId}`;
 }
 
 export function answerOutboxFailedKey(userId: string): string {
@@ -217,9 +273,10 @@ function normalizeEntry(raw: unknown, now: number): OutboxEntry | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const obj = raw as Record<string, unknown>;
   if (typeof obj.questionId !== "string" || obj.questionId.trim().length === 0) return null;
-  const opt =
-    typeof obj.selectedOption === "string" ? obj.selectedOption.trim().toUpperCase() : "";
-  if (!VALID_OPTION_SET.has(opt)) return null;
+  if (typeof obj.selectedOption !== "string") return null;
+  const isDontKnow = obj.selectedOption === DONT_KNOW_OPTION;
+  const opt = isDontKnow ? DONT_KNOW_OPTION : obj.selectedOption.trim().toUpperCase();
+  if (!isDontKnow && !VALID_OPTION_SET.has(opt)) return null;
   if (typeof obj.at !== "number" || !Number.isFinite(obj.at)) return null;
   if (now - obj.at > ANSWER_OUTBOX_MAX_AGE_MS) return null;
 
@@ -232,10 +289,13 @@ function normalizeEntry(raw: unknown, now: number): OutboxEntry | null {
 
   const entry: OutboxEntry = {
     questionId: obj.questionId,
-    selectedOption: opt as OptionKey,
+    selectedOption: opt as AnswerOption,
     at: obj.at,
     tries,
   };
+  const seconds = normalizeAnswerSeconds(obj.seconds);
+  if (seconds > 0) entry.seconds = seconds;
+  if (obj.unsure === true && opt !== DONT_KNOW_OPTION) entry.unsure = true;
   if (
     typeof obj.recordedFlag === "string" &&
     obj.recordedFlag.startsWith(MOCK_RECORDED_FLAG_PREFIX) &&
@@ -253,13 +313,37 @@ function normalizeEntry(raw: unknown, now: number): OutboxEntry | null {
   return entry;
 }
 
+function normalizeMarkEntry(raw: unknown, now: number): MarkOutboxEntry | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  if (typeof obj.questionId !== "string" || obj.questionId.trim().length === 0) return null;
+  if (!isValidMarks(obj.marks)) return null;
+  if (typeof obj.at !== "number" || !Number.isFinite(obj.at)) return null;
+  if (now - obj.at > ANSWER_OUTBOX_MAX_AGE_MS) return null;
+
+  const rawTries = obj.tries;
+  const tries =
+    typeof rawTries === "number" && Number.isFinite(rawTries) && rawTries >= 0
+      ? Math.floor(rawTries)
+      : 0;
+  if (tries > ANSWER_OUTBOX_MAX_TRIES) return null;
+
+  return {
+    questionId: obj.questionId,
+    marks: obj.marks,
+    at: obj.at,
+    tries,
+  };
+}
+
 function normalizeFailedEntry(raw: unknown, now: number): FailedOutboxEntry | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const obj = raw as Record<string, unknown>;
   if (typeof obj.questionId !== "string" || obj.questionId.trim().length === 0) return null;
-  const opt =
-    typeof obj.selectedOption === "string" ? obj.selectedOption.trim().toUpperCase() : "";
-  if (!VALID_OPTION_SET.has(opt)) return null;
+  if (typeof obj.selectedOption !== "string") return null;
+  const isDontKnow = obj.selectedOption === DONT_KNOW_OPTION;
+  const opt = isDontKnow ? DONT_KNOW_OPTION : obj.selectedOption.trim().toUpperCase();
+  if (!isDontKnow && !VALID_OPTION_SET.has(opt)) return null;
   if (typeof obj.at !== "number" || !Number.isFinite(obj.at)) return null;
   const failedAt =
     typeof obj.failedAt === "number" && Number.isFinite(obj.failedAt) ? obj.failedAt : obj.at;
@@ -273,11 +357,14 @@ function normalizeFailedEntry(raw: unknown, now: number): FailedOutboxEntry | nu
 
   const entry: FailedOutboxEntry = {
     questionId: obj.questionId,
-    selectedOption: opt as OptionKey,
+    selectedOption: opt as AnswerOption,
     reason,
     at: obj.at,
     failedAt,
   };
+  const seconds = normalizeAnswerSeconds(obj.seconds);
+  if (seconds > 0) entry.seconds = seconds;
+  if (obj.unsure === true && opt !== DONT_KNOW_OPTION) entry.unsure = true;
   if (
     typeof obj.recordedFlag === "string" &&
     obj.recordedFlag.startsWith(MOCK_RECORDED_FLAG_PREFIX) &&
@@ -559,6 +646,8 @@ export function enqueueOutbox(
     selectedOption: string;
     at?: number;
     tries?: number;
+    seconds?: number;
+    unsure?: boolean;
     recordedFlag?: string;
     inFlightUntil?: number;
   }[],
@@ -580,6 +669,8 @@ export function enqueueOutbox(
         selectedOption: r.selectedOption,
         at: r.at ?? now,
         tries: r.tries ?? 0,
+        seconds: r.seconds,
+        unsure: r.unsure,
         recordedFlag: r.recordedFlag,
         inFlightUntil: r.inFlightUntil,
       },
@@ -613,6 +704,16 @@ export function enqueueOutbox(
     entries = written ? merged : existing;
   }
 
+  // W1：同一題有新的作答進 outbox 時，清掉該題還沒送出的舊標記，避免舊標記蓋到新紀錄
+  if (written) {
+    removeMarkOutboxEntries(
+      uid,
+      incoming.map((e) => ({ questionId: e.questionId, at: e.at })),
+      store,
+      now,
+    );
+  }
+
   if (written && storage === undefined && options?.notifyEnqueued !== false) {
     const hasReadyIncoming = incoming.some(
       (e) => e.inFlightUntil === undefined || e.inFlightUntil <= now,
@@ -622,6 +723,265 @@ export function enqueueOutbox(
     }
   }
   return { written, entries };
+}
+
+// ===== W1 錯題標記 outbox（marks:outbox:v1:<uid>:<questionId>） =====
+
+function readSingleMarkKey(store: StorageLike, key: string, now: number): MarkOutboxEntry | null {
+  try {
+    const raw = store.getItem(key);
+    if (!raw) return null;
+    return normalizeMarkEntry(JSON.parse(raw), now);
+  } catch {
+    return null;
+  }
+}
+
+function collectMarkKeysForUser(uid: string, store: KeyedStorage): string[] {
+  const prefix = markOutboxItemPrefix(uid);
+  const keys: string[] = [];
+  for (let i = 0; i < store.length; i += 1) {
+    const k = store.key(i);
+    if (k && k.startsWith(prefix)) keys.push(k);
+  }
+  return keys;
+}
+
+function writeMarkArrayFallback(
+  uid: string,
+  entries: readonly MarkOutboxEntry[],
+  store: StorageLike,
+): boolean {
+  try {
+    const key = markOutboxArrayKey(uid);
+    if (entries.length === 0) store.removeItem(key);
+    else store.setItem(key, JSON.stringify(entries));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function readMarkOutbox(
+  userId: string | null | undefined,
+  storage?: StorageLike | null,
+  now = Date.now(),
+): MarkOutboxEntry[] {
+  const uid = normalizeUserId(userId);
+  if (!uid) return [];
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return [];
+
+  if (isKeyedStorage(store)) {
+    const keys = collectMarkKeysForUser(uid, store);
+    const out: MarkOutboxEntry[] = [];
+    for (const key of keys) {
+      const entry = readSingleMarkKey(store, key, now);
+      if (entry) {
+        out.push(entry);
+      } else {
+        try {
+          store.removeItem(key);
+        } catch {
+          // ignore
+        }
+      }
+    }
+    return out.sort((a, b) => a.at - b.at);
+  }
+
+  try {
+    const raw = store.getItem(markOutboxArrayKey(uid));
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const byId = new Map<string, MarkOutboxEntry>();
+    for (const item of parsed) {
+      const entry = normalizeMarkEntry(item, now);
+      if (!entry) continue;
+      const prev = byId.get(entry.questionId);
+      if (!prev || entry.at >= prev.at) byId.set(entry.questionId, entry);
+    }
+    return [...byId.values()].sort((a, b) => a.at - b.at);
+  } catch {
+    return [];
+  }
+}
+
+export function enqueueMarkOutbox(
+  userId: string | null | undefined,
+  rows: readonly { questionId: string; marks: number; at?: number; tries?: number }[],
+  storage?: StorageLike | null,
+  max = ANSWER_OUTBOX_MAX,
+  now = Date.now(),
+  options?: { notifyEnqueued?: boolean },
+): { written: boolean; entries: MarkOutboxEntry[] } {
+  const uid = normalizeUserId(userId);
+  if (!uid) return { written: false, entries: [] };
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return { written: false, entries: [] };
+
+  const byId = new Map<string, MarkOutboxEntry>();
+  for (const r of rows) {
+    const entry = normalizeMarkEntry(
+      { questionId: r.questionId, marks: r.marks, at: r.at ?? now, tries: r.tries ?? 0 },
+      now,
+    );
+    if (!entry) continue;
+    const prev = byId.get(entry.questionId);
+    if (!prev || entry.at >= prev.at) byId.set(entry.questionId, entry);
+  }
+  const incoming = [...byId.values()];
+  if (incoming.length === 0) {
+    return { written: false, entries: readMarkOutbox(uid, store, now) };
+  }
+
+  let written = true;
+  let entries: MarkOutboxEntry[];
+
+  if (isKeyedStorage(store)) {
+    for (const entry of incoming) {
+      const key = markOutboxItemKey(uid, entry.questionId);
+      const existing = readSingleMarkKey(store, key, now);
+      if (existing && existing.at > entry.at) continue;
+      try {
+        store.setItem(key, JSON.stringify(entry));
+      } catch {
+        written = false;
+      }
+    }
+    const all = readMarkOutbox(uid, store, now);
+    if (all.length > max && max > 0) {
+      const drop = all.slice(0, all.length - max);
+      for (const d of drop) {
+        try {
+          store.removeItem(markOutboxItemKey(uid, d.questionId));
+        } catch {
+          // ignore
+        }
+      }
+      entries = all.slice(all.length - max);
+    } else {
+      entries = all;
+    }
+  } else {
+    const existing = readMarkOutbox(uid, store, now);
+    const mergedMap = new Map<string, MarkOutboxEntry>();
+    for (const e of existing) mergedMap.set(e.questionId, e);
+    for (const e of incoming) {
+      const prev = mergedMap.get(e.questionId);
+      if (!prev || e.at >= prev.at) mergedMap.set(e.questionId, e);
+    }
+    const merged = [...mergedMap.values()].sort((a, b) => a.at - b.at);
+    const trimmed = max > 0 && merged.length > max ? merged.slice(merged.length - max) : merged;
+    written = writeMarkArrayFallback(uid, trimmed, store);
+    entries = written ? trimmed : existing;
+  }
+
+  if (written && storage === undefined && options?.notifyEnqueued !== false) {
+    dispatchWindowEvent(ANSWER_OUTBOX_ENQUEUED_EVENT);
+  }
+  return { written, entries };
+}
+
+export function removeMarkOutboxEntries(
+  userId: string | null | undefined,
+  targets: readonly Pick<MarkOutboxEntry, "questionId" | "at">[],
+  storage?: StorageLike | null,
+  now = Date.now(),
+): MarkOutboxEntry[] {
+  const uid = normalizeUserId(userId);
+  if (!uid) return [];
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return [];
+  if (targets.length === 0) return readMarkOutbox(uid, store, now);
+
+  const targetAtById = new Map<string, number>();
+  for (const t of targets) {
+    const prev = targetAtById.get(t.questionId);
+    if (prev === undefined || t.at > prev) targetAtById.set(t.questionId, t.at);
+  }
+
+  if (isKeyedStorage(store)) {
+    for (const [questionId, targetAt] of targetAtById) {
+      const key = markOutboxItemKey(uid, questionId);
+      const existing = readSingleMarkKey(store, key, now);
+      if (!existing || existing.at <= targetAt) {
+        try {
+          store.removeItem(key);
+        } catch {
+          // ignore
+        }
+      }
+    }
+    return readMarkOutbox(uid, store, now);
+  }
+
+  const current = readMarkOutbox(uid, store, now);
+  const remaining = current.filter((entry) => {
+    const targetAt = targetAtById.get(entry.questionId);
+    return targetAt === undefined || entry.at > targetAt;
+  });
+  writeMarkArrayFallback(uid, remaining, store);
+  return remaining;
+}
+
+export function clearMarkOutbox(
+  userId: string | null | undefined,
+  storage?: StorageLike | null,
+): void {
+  const uid = normalizeUserId(userId);
+  if (!uid) return;
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return;
+
+  if (isKeyedStorage(store)) {
+    for (const key of collectMarkKeysForUser(uid, store)) {
+      try {
+        store.removeItem(key);
+      } catch {
+        // ignore
+      }
+    }
+  }
+  try {
+    store.removeItem(markOutboxArrayKey(uid));
+  } catch {
+    // ignore
+  }
+}
+
+function bumpMarkEntryTries(
+  uid: string,
+  entry: MarkOutboxEntry,
+  storage: StorageLike | null | undefined,
+  now: number,
+  dropImmediately = false,
+): void {
+  const store = storage === undefined ? defaultStorage() : storage;
+  if (!store) return;
+  const nextTries = entry.tries + 1;
+  if (dropImmediately || nextTries > ANSWER_OUTBOX_MAX_TRIES) {
+    removeMarkOutboxEntries(uid, [{ questionId: entry.questionId, at: entry.at }], store, now);
+    return;
+  }
+  const updated: MarkOutboxEntry = { ...entry, tries: nextTries };
+  if (isKeyedStorage(store)) {
+    const key = markOutboxItemKey(uid, entry.questionId);
+    const existing = readSingleMarkKey(store, key, now);
+    if (!existing || existing.at > entry.at) return;
+    try {
+      store.setItem(key, JSON.stringify(updated));
+    } catch {
+      // ignore
+    }
+  } else {
+    const current = readMarkOutbox(uid, store, now);
+    const next = current.map((e) =>
+      e.questionId === entry.questionId && e.at <= entry.at ? updated : e,
+    );
+    writeMarkArrayFallback(uid, next, store);
+  }
 }
 
 /**
@@ -662,6 +1022,8 @@ export function clearOutboxInFlight(
           at: entry.at,
           tries: entry.tries,
         };
+        if (entry.seconds !== undefined) copy.seconds = entry.seconds;
+        if (entry.unsure) copy.unsure = true;
         if (entry.recordedFlag) copy.recordedFlag = entry.recordedFlag;
         if (writeSingleItemKey(store, uid, copy, now, { overwriteIfOlder: true })) {
           changed = true;
@@ -681,6 +1043,8 @@ export function clearOutboxInFlight(
           at: entry.at,
           tries: entry.tries,
         };
+        if (entry.seconds !== undefined) copy.seconds = entry.seconds;
+        if (entry.unsure) copy.unsure = true;
         if (entry.recordedFlag) copy.recordedFlag = entry.recordedFlag;
         return copy;
       }
@@ -908,6 +1272,8 @@ export function retryFailedOutboxEntries(
       selectedOption: e.selectedOption,
       at: Math.max(e.at, now),
       tries: 0,
+      ...(e.seconds !== undefined ? { seconds: e.seconds } : {}),
+      ...(e.unsure ? { unsure: true } : {}),
       recordedFlag: e.recordedFlag,
     })),
     storage,
@@ -1028,6 +1394,8 @@ function bumpFailedBatchTries(
           at: entry.at,
           tries,
         };
+        if (entry.seconds !== undefined) updated.seconds = entry.seconds;
+        if (entry.unsure) updated.unsure = true;
         if (entry.recordedFlag) updated.recordedFlag = entry.recordedFlag;
         writeSingleItemKey(store, uid, updated, now, { overwriteIfOlder: true });
       } else {
@@ -1042,6 +1410,8 @@ function bumpFailedBatchTries(
           reason,
           at: entry.at,
           failedAt: now,
+          ...(entry.seconds !== undefined ? { seconds: entry.seconds } : {}),
+          ...(entry.unsure ? { unsure: true } : {}),
           ...(entry.recordedFlag ? { recordedFlag: entry.recordedFlag } : {}),
         });
       }
@@ -1068,6 +1438,8 @@ function bumpFailedBatchTries(
           at: entry.at,
           tries,
         };
+        if (entry.seconds !== undefined) updated.seconds = entry.seconds;
+        if (entry.unsure) updated.unsure = true;
         if (entry.recordedFlag) updated.recordedFlag = entry.recordedFlag;
         next.push(updated);
       } else {
@@ -1077,6 +1449,8 @@ function bumpFailedBatchTries(
           reason,
           at: entry.at,
           failedAt: now,
+          ...(entry.seconds !== undefined ? { seconds: entry.seconds } : {}),
+          ...(entry.unsure ? { unsure: true } : {}),
           ...(entry.recordedFlag ? { recordedFlag: entry.recordedFlag } : {}),
         });
       }
@@ -1111,6 +1485,7 @@ export function clearOutbox(userId: string | null | undefined, storage?: Storage
   } catch {
     // ignore
   }
+  clearMarkOutbox(uid, storage);
   clearFailedOutbox(uid, storage);
   clearOutboxBackoff(uid, storage);
 }
@@ -1147,6 +1522,10 @@ export interface FlushOutboxResult {
   ok: boolean;
   flushed: number;
   remaining: number;
+  /** W1：本次一併補送成功的錯題標記筆數 */
+  flushedMarks?: number;
+  /** W1：剩餘待補送的錯題標記筆數 */
+  remainingMarks?: number;
   reason?: string;
   retryable?: boolean;
   nextRetryAt?: number;
@@ -1165,6 +1544,8 @@ export interface FlushOutboxOptions {
   respectBackoff?: boolean;
   /** 單次呼叫最多送出幾批（預設 ANSWER_OUTBOX_MAX_BATCHES_PER_FLUSH = 4） */
   maxBatches?: number;
+  /** W1：補送完作答後接著補送標記用的 RPC 函式（省略時只補送作答） */
+  setMarksFn?: SetAnswerMarksFn;
 }
 
 interface StorageLockRecord {
@@ -1284,12 +1665,14 @@ async function runFlushOutbox(
     onBeforeBatch?: () => void;
     respectBackoff?: boolean;
     maxBatches?: number;
+    setMarksFn?: SetAnswerMarksFn;
   },
 ): Promise<FlushOutboxResult> {
   const now = getNow();
   const allEntries = readOutbox(uid, storage, now);
+  const initialMarkEntries = options?.setMarksFn ? readMarkOutbox(uid, storage, now) : [];
   // 若原本有過期或超過上限的髒項目被讀出過濾，順手寫回清掉殘留 key
-  if (allEntries.length === 0) {
+  if (allEntries.length === 0 && initialMarkEntries.length === 0) {
     if (!isKeyedStorage((storage === undefined ? defaultStorage() : storage) ?? { getItem: () => null, setItem: () => {}, removeItem: () => {} })) {
       writeOutbox(uid, [], storage);
     }
@@ -1300,7 +1683,15 @@ async function runFlushOutbox(
   const entries = allEntries.filter(
     (e) => e.inFlightUntil === undefined || e.inFlightUntil <= now,
   );
-  if (entries.length === 0) {
+  const inFlightAnswerIds = new Set(
+    allEntries
+      .filter((e) => e.inFlightUntil !== undefined && e.inFlightUntil > now)
+      .map((e) => e.questionId),
+  );
+  const hasReadyMarks =
+    Boolean(options?.setMarksFn) &&
+    initialMarkEntries.some((m) => !inFlightAnswerIds.has(m.questionId));
+  if (entries.length === 0 && !hasReadyMarks) {
     return { ok: true, flushed: 0, remaining: allEntries.length };
   }
 
@@ -1331,7 +1722,12 @@ async function runFlushOutbox(
     let result: SubmitAnswersResult;
     try {
       result = await submitFn(
-        batch.map((e) => ({ questionId: e.questionId, selectedOption: e.selectedOption })),
+        batch.map((e) => ({
+          questionId: e.questionId,
+          selectedOption: e.selectedOption,
+          ...(e.seconds !== undefined ? { seconds: e.seconds } : {}),
+          ...(e.unsure ? { unsure: true } : {}),
+        })),
         "quiz",
         uid,
       );
@@ -1423,11 +1819,87 @@ async function runFlushOutbox(
     }
   }
 
+  // W1：先送完作答再送標記，只送「目前沒有同題待送作答」的標記，避免標記先到被拒或覆蓋新答
+  let flushedMarks = 0;
+  if (options?.setMarksFn) {
+    const remainingAnswersNow = readOutbox(uid, storage, getNow());
+    const pendingAnswerIds = new Set(remainingAnswersNow.map((e) => e.questionId));
+    const readyMarks = readMarkOutbox(uid, storage, getNow()).filter(
+      (m) => !pendingAnswerIds.has(m.questionId),
+    );
+
+    for (const markEntry of readyMarks) {
+      options.onBeforeBatch?.();
+      let markRes: SetAnswerMarksResponse;
+      try {
+        markRes = await options.setMarksFn(markEntry.questionId, markEntry.marks, uid);
+      } catch (err) {
+        const backoff = recordOutboxTransientFailure(uid, storage, getNow());
+        return {
+          ok: false,
+          flushed,
+          remaining: readOutbox(uid, storage, getNow()).length,
+          flushedMarks,
+          remainingMarks: readMarkOutbox(uid, storage, getNow()).length,
+          reason: err instanceof Error ? err.message : "network_error",
+          retryable: true,
+          nextRetryAt: backoff.nextRetryAt,
+        };
+      }
+
+      if (markRes.ok) {
+        removeMarkOutboxEntries(uid, [markEntry], storage, getNow());
+        flushedMarks += 1;
+        clearOutboxBackoff(uid, storage);
+        onBatchSuccess?.();
+        continue;
+      }
+
+      const reason = markRes.reason ?? "set_marks_failed";
+      if (reason === "not_logged_in" || reason === ACCOUNT_CHANGED_REASON) {
+        return {
+          ok: false,
+          flushed,
+          remaining: readOutbox(uid, storage, getNow()).length,
+          flushedMarks,
+          remainingMarks: readMarkOutbox(uid, storage, getNow()).length,
+          reason,
+        };
+      }
+      if (markRes.retryable || reason === "marks_rate_limited") {
+        const backoff = recordOutboxTransientFailure(uid, storage, getNow());
+        return {
+          ok: false,
+          flushed,
+          remaining: readOutbox(uid, storage, getNow()).length,
+          flushedMarks,
+          remainingMarks: readMarkOutbox(uid, storage, getNow()).length,
+          reason,
+          retryable: true,
+          nextRetryAt: backoff.nextRetryAt,
+        };
+      }
+
+      // 永久性標記錯誤（例如格式不符、已重做答對不能寫錯因、0027 尚未套用）：不再卡住佇列
+      const dropNow =
+        reason === "bad_marks" ||
+        reason === "invalid_marks_for_correct" ||
+        reason === "marks_unavailable";
+      bumpMarkEntryTries(uid, markEntry, storage, getNow(), dropNow);
+    }
+  }
+
   const remaining = readOutbox(uid, storage, getNow()).length;
-  if (flushed > 0 && storage === undefined) {
+  const remainingMarks = options?.setMarksFn ? readMarkOutbox(uid, storage, getNow()).length : 0;
+  if ((flushed > 0 || flushedMarks > 0) && storage === undefined) {
     dispatchWindowEvent(ANSWER_OUTBOX_FLUSHED_EVENT);
   }
-  return { ok: true, flushed, remaining };
+  return {
+    ok: true,
+    flushed,
+    remaining,
+    ...(options?.setMarksFn ? { flushedMarks, remainingMarks } : {}),
+  };
 }
 
 async function runFlushWithCrossTabLock(
@@ -1448,6 +1920,7 @@ async function runFlushWithCrossTabLock(
         return runFlushOutbox(uid, submitFn, storage, options?.onBatchSuccess, getNow, {
           respectBackoff: options?.respectBackoff,
           maxBatches: options?.maxBatches,
+          setMarksFn: options?.setMarksFn,
         });
       });
     } catch (err) {
@@ -1485,6 +1958,7 @@ async function runFlushWithCrossTabLock(
     return runFlushOutbox(uid, submitFn, storage, options?.onBatchSuccess, getNow, {
       respectBackoff: options?.respectBackoff,
       maxBatches: options?.maxBatches,
+      setMarksFn: options?.setMarksFn,
     });
   }
 
@@ -1502,6 +1976,7 @@ async function runFlushWithCrossTabLock(
       onBeforeBatch: () => renewStorageLock(store, lockKey, owner, getNow() + ttlMs),
       respectBackoff: options?.respectBackoff,
       maxBatches: options?.maxBatches,
+      setMarksFn: options?.setMarksFn,
     });
   } finally {
     releaseStorageLock(store, lockKey, owner);
@@ -1543,6 +2018,8 @@ export interface SubmitAnswersChunkedRow {
   questionId: string;
   selectedOption: string;
   isCorrect?: boolean;
+  seconds?: number;
+  unsure?: boolean;
   at?: number;
   recordedFlag?: string;
 }
@@ -1603,8 +2080,10 @@ export async function submitAnswersChunked(
 
   const normalizedRows: Array<{
     questionId: string;
-    selectedOption: OptionKey;
+    selectedOption: AnswerOption;
     isCorrect?: boolean;
+    seconds?: number;
+    unsure?: boolean;
     at: number;
     recordedFlag?: string;
   }> = [];
@@ -1615,6 +2094,8 @@ export async function submitAnswersChunked(
         selectedOption: r.selectedOption,
         at: r.at ?? now,
         tries: 0,
+        seconds: r.seconds,
+        unsure: r.unsure,
         recordedFlag: r.recordedFlag,
       },
       now,
@@ -1624,6 +2105,8 @@ export async function submitAnswersChunked(
       questionId: entry.questionId,
       selectedOption: entry.selectedOption,
       isCorrect: r.isCorrect,
+      ...(entry.seconds !== undefined ? { seconds: entry.seconds } : {}),
+      ...(entry.unsure ? { unsure: true } : {}),
       at: entry.at,
       recordedFlag: entry.recordedFlag,
     });
@@ -1681,6 +2164,8 @@ export async function submitAnswersChunked(
           missing.map((x) => ({
             questionId: x.questionId,
             selectedOption: x.selectedOption,
+            ...(x.seconds !== undefined ? { seconds: x.seconds } : {}),
+            ...(x.unsure ? { unsure: true } : {}),
             at: x.at,
             recordedFlag: x.recordedFlag,
           })),
@@ -1697,6 +2182,8 @@ export async function submitAnswersChunked(
         items.map((x) => ({
           questionId: x.questionId,
           selectedOption: x.selectedOption,
+          ...(x.seconds !== undefined ? { seconds: x.seconds } : {}),
+          ...(x.unsure ? { unsure: true } : {}),
           at: x.at,
           recordedFlag: x.recordedFlag,
         })),
@@ -1735,6 +2222,8 @@ export async function submitAnswersChunked(
           questionId: r.questionId,
           selectedOption: r.selectedOption,
           isCorrect: r.isCorrect,
+          ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
+          ...(r.unsure ? { unsure: true } : {}),
         })),
         options.quizMode,
         uid,
@@ -1759,12 +2248,10 @@ export async function submitAnswersChunked(
         : [];
 
     if (acceptedInBatch.length > 0) {
-      removeOutboxEntries(
-        uid,
-        acceptedInBatch.map((r) => ({ questionId: r.questionId, at: r.at })),
-        options.storage,
-        now,
-      );
+      const acceptedTargets = acceptedInBatch.map((r) => ({ questionId: r.questionId, at: r.at }));
+      removeOutboxEntries(uid, acceptedTargets, options.storage, now);
+      // 清除比本次作答更舊的未送標記，保留本次作答之後才排入的新標記（at > r.at）
+      removeMarkOutboxEntries(uid, acceptedTargets, options.storage, now);
       acceptedIds.push(...acceptedInBatch.map((r) => r.questionId));
       clearOutboxBackoff(uid, options.storage);
       options.onBatchSuccess?.();

@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
-import { submitAnswers } from "@/lib/actions";
-import { flushOutbox, readOutbox } from "@/lib/answer-outbox";
+import { setAnswerMarks, submitAnswers } from "@/lib/actions";
+import { flushOutbox, readMarkOutbox, readOutbox } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { broadcastAuthUidChanged } from "@/lib/auth-sync";
 import {
@@ -31,7 +31,7 @@ export function LogoutButton({ userId }: { userId?: string | null }) {
     setClearDeviceAnswers(false);
     setSyncError(null);
     setStatus("idle");
-    setPendingCount(readOutbox(effectiveUid).length);
+    setPendingCount(readOutbox(effectiveUid).length + readMarkOutbox(effectiveUid).length);
     setOpen(true);
   };
 
@@ -74,8 +74,9 @@ export function LogoutButton({ userId }: { userId?: string | null }) {
     try {
       const res = await flushOutbox(uid, submitAnswers, {
         onBatchSuccess: () => markAnswersDirty(),
+        setMarksFn: setAnswerMarks,
       });
-      const remaining = readOutbox(uid).length;
+      const remaining = readOutbox(uid).length + readMarkOutbox(uid).length;
       setPendingCount(remaining);
       if (res.ok && remaining === 0) {
         await performLogout(clearDeviceAnswers);
@@ -87,7 +88,7 @@ export function LogoutButton({ userId }: { userId?: string | null }) {
         setSyncError("同步失敗，請確認網路連線後再試，或改用一般登出保留作答");
       }
     } catch {
-      setPendingCount(readOutbox(uid).length);
+      setPendingCount(readOutbox(uid).length + readMarkOutbox(uid).length);
       setSyncError("同步失敗，請確認網路連線後再試，或改用一般登出保留作答");
     } finally {
       setStatus("idle");

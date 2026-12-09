@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, HelpCircle } from "lucide-react";
 import { getQuestionsByIds } from "@/lib/data";
 import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
@@ -11,6 +11,7 @@ import { busiestSubject, groupByChapter, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { legacyMistakesRedirect } from "@/lib/routes";
 import { subjectGroup } from "@/lib/subject-groups";
+import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
@@ -19,23 +20,36 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "錯題管理",
-  description: "依間隔複習與科目章節整理答錯題目，集中重做並追蹤訂正進度",
+  description: "依間隔複習與科目章節整理答錯與不確定題目，集中重做並追蹤訂正進度",
 };
+
+type MistakesTab = "mistakes" | "unsure";
+
+function parseMistakesTab(raw: string | undefined): MistakesTab {
+  return raw === "unsure" ? "unsure" : "mistakes";
+}
 
 export default async function MistakesPage(props: PageProps<"/mistakes">) {
   const searchParams = await props.searchParams;
   const legacyTarget = legacyMistakesRedirect("/mistakes", searchParams);
   if (legacyTarget) redirect(legacyTarget);
 
+  const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
+  const activeTab = parseMistakesTab(rawTab);
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
-  const user = await requireUser(requested ? `/mistakes?subject=${encodeURIComponent(requested)}` : "/mistakes");
+
+  const nextParams = new URLSearchParams();
+  if (activeTab === "unsure") nextParams.set("tab", "unsure");
+  if (requested) nextParams.set("subject", requested);
+  const nextQuery = nextParams.toString();
+  const user = await requireUser(nextQuery ? `/mistakes?${nextQuery}` : "/mistakes");
 
   const [index, devMode, schedule] = await Promise.all([
-    loadNotebookIndex("mistakes"),
+    loadNotebookIndex(activeTab),
     getDevMode(),
     loadReviewSchedule(),
   ]);
-  const { subjects, countsBySubject } = index;
+  const { subjects, countsBySubject, totals } = index;
 
   // 指定的科目沒有題目時(例如剛答對最後一題)，退回題數最多的科目
   const subjectId =
@@ -44,7 +58,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
       : busiestSubject(countsBySubject, subjects);
 
   const ids = subjectId ? idsForSubject(index, subjectId) : [];
-  const questions = await getQuestionsByIds(ids);
+  const questions = ids.length > 0 ? await getQuestionsByIds(ids) : [];
   const byId = new Map(questions.map((q) => [q.id, q]));
   const items: NotebookItem[] = ids.flatMap((id) => {
     const question = byId.get(id);
@@ -54,6 +68,8 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
         question,
         wrongCount: index.history.get(id)?.wrongCount ?? 0,
         date: index.dateById.get(id) ?? null,
+        marks: index.marksById.get(id) ?? 0,
+        lastOption: index.lastOptionById.get(id),
       },
     ];
   });
@@ -65,7 +81,10 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
 
   const subject = subjects.find((s) => s.id === subjectId);
   const subjectName = subjectId === UNCATEGORIZED ? "未分類" : (subject?.name ?? "");
-  const subjectHref = (id: string) => `/mistakes?subject=${encodeURIComponent(id)}`;
+  const subjectHref = (id: string) =>
+    activeTab === "unsure"
+      ? `/mistakes?tab=unsure&subject=${encodeURIComponent(id)}`
+      : `/mistakes?subject=${encodeURIComponent(id)}`;
   const scopeQuery = subjectId ? `source=mistakes&subject=${encodeURIComponent(subjectId)}` : "";
 
   return (
@@ -86,50 +105,87 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
           >
             <span>
               <span className="font-semibold">今天該複習 {schedule.due.length} 題</span>
-              <span className="ml-2 text-meta text-ink">錯題依記憶間隔排程</span>
+              <span className="ml-2 text-meta text-ink">錯題與不確定題依記憶間隔排程</span>
             </span>
             <span className="shrink-0 font-semibold">開始 →</span>
           </Link>
         )}
 
-        {!subjectId ? (
-          <EmptyState
-            icon={CheckCircle2}
-            title="目前沒有錯題，繼續保持"
-            action={
-              <LinkButton href="/quiz" variant="primary">
-                去做題
-              </LinkButton>
-            }
-          >
-            答錯的題目會自動收錄到這裡，答對後自動移出
-          </EmptyState>
-        ) : (
-          <>
-            <WeakArticles articles={weakArticles([...index.dateById.keys()])} />
-            <div className="mb-6">
-              <SubjectPicker
-                subjects={subjects}
-                counts={countsBySubject}
-                selected={subjectId}
-                hrefFor={subjectHref}
-                pill
-              />
-            </div>
-            <div data-group={subject ? subjectGroup(subject) : undefined}>
-              <NotebookList
-                key={`mistakes-${subjectId}`}
-                source="mistakes"
-                subjectName={subjectName}
-                groups={groups}
-                reviewHref={`/quiz/review?${scopeQuery}`}
-                exportHref={`/print/questions?${scopeQuery}`}
-                userId={user.id}
-                devMode={devMode}
-              />
-            </div>
-          </>
-        )}
+        <Tabs
+          label="錯題管理分類"
+          idPrefix="mistakes-tab"
+          value={activeTab}
+          className="mb-5"
+          tabs={[
+            {
+              value: "mistakes",
+              href: "/mistakes",
+              label: `錯題（${totals.mistakes}）`,
+            },
+            {
+              value: "unsure",
+              href: "/mistakes?tab=unsure",
+              label: `不確定（答對）（${totals.unsure}）`,
+            },
+          ]}
+        />
+
+        <div role="tabpanel" aria-labelledby={`mistakes-tab-${activeTab}`}>
+          {!subjectId ? (
+            activeTab === "unsure" ? (
+              <EmptyState
+                icon={HelpCircle}
+                title="目前沒有標記不確定的題目"
+                action={
+                  <LinkButton href="/quiz" variant="primary">
+                    去做題
+                  </LinkButton>
+                }
+              >
+                做題時按「不確定」（快捷鍵 U）且答對的題目會列在這裡，並安排 1 天後再複習一次
+              </EmptyState>
+            ) : (
+              <EmptyState
+                icon={CheckCircle2}
+                title="目前沒有錯題，繼續保持"
+                action={
+                  <LinkButton href="/quiz" variant="primary">
+                    去做題
+                  </LinkButton>
+                }
+              >
+                答錯的題目會自動收錄到這裡，答對後自動移出
+              </EmptyState>
+            )
+          ) : (
+            <>
+              {activeTab === "mistakes" && (
+                <WeakArticles articles={weakArticles([...index.dateById.keys()])} />
+              )}
+              <div className="mb-6">
+                <SubjectPicker
+                  subjects={subjects}
+                  counts={countsBySubject}
+                  selected={subjectId}
+                  hrefFor={subjectHref}
+                  pill
+                />
+              </div>
+              <div data-group={subject ? subjectGroup(subject) : undefined}>
+                <NotebookList
+                  key={`${activeTab}-${subjectId}`}
+                  source={activeTab}
+                  subjectName={subjectName}
+                  groups={groups}
+                  reviewHref={`/quiz/review?${scopeQuery}`}
+                  exportHref={`/print/questions?${scopeQuery}`}
+                  userId={user.id}
+                  devMode={devMode}
+                />
+              </div>
+            </>
+          )}
+        </div>
       </Card>
     </main>
   );

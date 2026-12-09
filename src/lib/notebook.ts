@@ -2,7 +2,7 @@
 // 不 import 任何 server-only 模組，方便之後單獨測試。
 
 import type { Chapter, Subject } from "./types";
-import { currentMistakeIds, dayToIso, type QuestionState } from "./answer-state";
+import { currentMistakeIds, dayToIso, unsureCorrectIds, type QuestionState } from "./answer-state";
 
 /** 沒有 primary_chapter_id 的題目歸到這個虛擬科目 */
 export const UNCATEGORIZED = "none";
@@ -70,7 +70,7 @@ export function answerHistoryByQuestion(states: QuestionState[]): Map<string, An
   return map;
 }
 
-export { currentMistakeIds };
+export { currentMistakeIds, unsureCorrectIds };
 
 export interface ChapterGroup<T> {
   chapterId: number | null;
