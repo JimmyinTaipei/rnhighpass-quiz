@@ -39,8 +39,8 @@
 
 ## 五、進度
 
-- [ ] 截圖
-- [ ] 各工具檢查
-- [ ] 白話回報＋比較頁
+- [x] 截圖（`docs/specs/reports/screens-ui-1/`，開發預覽頁假資料）
+- [x] 各工具檢查
+- [x] 白話回報＋比較頁：https://claude.ai/artifact/WvngV8vXYAv8QEV4cFHFHV（13 項：必改 5、建議改 5、已決定 1、可不改 2）
 - [ ] 使用者決定
 - [ ] 寫規格交辦（批次 30）
