@@ -48,7 +48,7 @@
 | 7j | ✅ 部署 fbb95392（12-09） | Sonnet high | **批次 22**（[規格](archive/specs-2026-12/batch-22.md)）：22a 批次 21 盤點待決 6 項；22b 長頁面 |
 | 7k | ✅ 部署 fbb95392（12-09），0025 已套用 5/5 | Sonnet high | **批次 23**（[規格](archive/specs-2026-12/batch-23.md)）：管理員統計（目標人數、註冊、留存與最後活躍、回報、容量），migration 0025 |
 | 7l | ✅ 部署 fbb95392（12-09，含批次 22–24），0026 已套用 5/5 | Sonnet high | **批次 24**（[規格](archive/specs-2026-12/batch-24.md)）：首頁 Dashboard、背景固定、時段天空、改名；0026 |
-| 7m | 製作中（12-09） | Sonnet high | **批次 25**（[規格](specs/batch-25.md)）：承上題預覽與跳轉、舊名收尾 |
+| 7m | 已合併 main（12-09，4235bf43），待部署 | Sonnet high | **批次 25**（[規格](archive/specs-2026-12/batch-25.md)）：承上題預覽與跳轉、舊名收尾 |
 | 7n | 規格完成（12-09） | Sonnet high | **批次 26**（[規格](specs/batch-26.md)）：未登入權限收斂，模擬考例外 |
 | 7o | 規格完成（12-09） | Sonnet high | **批次 27**（[規格](specs/batch-27.md)）：iPhone 首頁拿掉數字卡與重複標題、全站手機重複標題；電腦版數字卡改「這週」對照卡 |
 | 8 | 使用者決定後 | Neon high | C-2 內容修正 → 匯出 → 部署 |

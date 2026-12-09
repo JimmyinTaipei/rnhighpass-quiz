@@ -1,7 +1,7 @@
 # 批次 26：未登入權限收斂（會存下來的都要登入）
 
 - 規劃：Opus（2026-12-09）
-- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`，**批次 25 合併後**從 main 開分支 `b26-guest-scope`
+- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`，從 main 開分支 `b26-guest-scope`（批次 25 已合併 4235bf43）
 - 寫 `docs/specs/reports/report-26.md`；截圖電腦 1440 寬放 `screens-26/`；手機 390 寬查橫向捲動
 - 不合併、不部署、不碰 Supabase；做完關 dev server、刪 `.next`，中文回報
 - 目標：12/20 凍結前上線（發布前幾乎沒有訪客的本機資料，現在改最乾淨）

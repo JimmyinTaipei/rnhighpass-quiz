@@ -1,7 +1,7 @@
 # 批次 27：首頁數字卡改版、手機重複標題
 
 - 規劃：Opus（2026-12-09），依使用者 iPhone 13 實機回饋
-- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`，**批次 26 合併後**從 main 開 `b27-home-polish`（批次 25、26 都還沒合併時，等它們）
+- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`，**批次 26 合併後**從 main 開 `b27-home-polish`
 - 寫 `docs/specs/reports/report-27.md`；截圖 iPhone 13（390×844）、電腦 1440×900、iPad 820×1180 放 `screens-27/`
 - 不合併、不部署、不碰 Supabase；做完關 dev server、刪 `.next`，中文回報
 
@@ -50,6 +50,12 @@
    - 文字改成「← 回章節頁」（使用者暫定；Opus 備案「← 藥理全部章節」，做的時候兩種都截圖給使用者選）
    - 改 `ReadingSidebar` 用的 `BackButton`（可加 `href`／`label` 參數），其他頁的返回規則不動；手機頂欄的返回鍵在章節頁也同樣回科目頁
    - 例外寫進 `ui-system.md` 返回鍵那一節，理由：章節頁用下拉換章會累積很多歷史，回上一頁只會在章之間來回
+
+## 27e　承上題跨頁返回後選項順序不變（批次 25 已知限制）
+
+- 跨頁跳走再按返回，原題卡的選項會重新洗牌（選的還是同一個選項，只是位置變了），學生會以為答案被改
+- 洗牌順序用題號＋這次頁面造訪的種子固定，種子存在 `sessionStorage`（關分頁就清），返回時用同一個種子；不碰資料庫
+- 一併抽查批次 25 沒實測的：知識頁、搜尋頁題目清單的承上題跳轉，以及 iPhone 返回手勢（用 390 寬模擬 `history.back()`）
 
 ## 驗收
 
