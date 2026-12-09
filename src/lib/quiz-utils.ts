@@ -96,15 +96,39 @@ type OptionFields = Pick<Question, "option_a" | "option_b" | "option_c" | "optio
  * 選項有空白的題目不打亂：那是整題(含選項)都印在掃描圖裡的題目，
  * 圖上的 A–D 位置是固定的，打亂會讓顯示字母跟圖對不起來。
  */
-export function shuffledOptionOrder(question: OptionFields): OptionKey[] {
+export function shuffledOptionOrder(question: OptionFields & { id?: string }, seed?: number): OptionKey[] {
   const order: OptionKey[] = [...OPTION_KEYS];
   const texts = [question.option_a, question.option_b, question.option_c, question.option_d];
   if (texts.some((t) => !t || !t.trim())) return order;
+  // 給了種子（批次 27e）：順序由「題號＋種子」決定，同一組輸入永遠洗出同一個順序；沒給就是亂數
+  const rand = seed === undefined ? Math.random : seededRandom(hashString(question.id ?? "") ^ seed);
   for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
   }
   return order;
+}
+
+/** 字串 → 32 位元整數（FNV-1a） */
+export function hashString(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** 可重現的亂數（mulberry32）：同一個種子，每次呼叫序列都一樣 */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 /** Fisher–Yates 洗牌，回傳新陣列 */

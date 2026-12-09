@@ -4,6 +4,7 @@ import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AnswerOutboxSync } from "@/components/shell/AnswerOutboxSync";
 import { AppSidebar } from "@/components/shell/AppSidebar";
+import { BackOverrideProvider } from "@/components/shell/BackOverride";
 import { ChainReturnPill } from "@/components/chain/ChainReturnPill";
 import { ChangelogBanner } from "@/components/shell/ChangelogBanner";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
@@ -37,6 +38,7 @@ export default function SiteLayout({
         <div data-ui="apple" className="flex flex-1 flex-col">
           {/* 提示訊息(useToast)：浮層掛在這個外框底下，才拿得到 Apple 風格的 token */}
           <ToastProvider>
+            <BackOverrideProvider>
             {/* 外框不讀 cookie：登入狀態與 dev mode 由 ViewerProvider 在瀏覽器端讀 /api/me，
                 知識頁才能預先產生成靜態頁(docs/deploy-size-plan.md) */}
             <div className="flex flex-1">
@@ -63,6 +65,7 @@ export default function SiteLayout({
             <ScopeCookieSync />
             <AnswerOutboxSync />
             {panel}
+            </BackOverrideProvider>
           </ToastProvider>
         </div>
       </FavoritesProvider>

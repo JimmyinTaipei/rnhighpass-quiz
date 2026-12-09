@@ -348,7 +348,8 @@ export function SearchApp({
           </button>
         </div>
       )}
-      <h1 className="mb-4 text-display font-bold text-ink-strong">搜尋</h1>
+      {/* 手機：頂欄已經寫了「搜尋」，大標題只留給螢幕閱讀器（批次 27a） */}
+      <h1 className="mb-4 text-display font-bold text-ink-strong max-md:sr-only">搜尋</h1>
 
       {/* 送出型搜尋框（21b）：保留邊打邊出，按「搜尋」或 Enter 立刻送出並收起鍵盤 */}
       <form

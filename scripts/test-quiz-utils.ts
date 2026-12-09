@@ -87,6 +87,31 @@ async function main() {
 
   console.log("=== 1. quiz-utils 答案解析與判定 ===");
 
+  await test("選項順序：同一題＋同一種子永遠同一個順序（27e，跨頁返回不重洗）", () => {
+    const q = { id: "114-3_FA_001", option_a: "甲", option_b: "乙", option_c: "丙", option_d: "丁" };
+    const first = quizUtils.shuffledOptionOrder(q, 12345);
+    for (let i = 0; i < 20; i++) assert.deepEqual(quizUtils.shuffledOptionOrder(q, 12345), first);
+    assert.deepEqual([...first].sort(), ["A", "B", "C", "D"]);
+  });
+
+  await test("選項順序：不同種子、不同題號會洗出不同順序；沒給種子仍是亂數", () => {
+    const base = { option_a: "甲", option_b: "乙", option_c: "丙", option_d: "丁" };
+    const orders = new Set<string>();
+    for (let seed = 0; seed < 60; seed++) orders.add(quizUtils.shuffledOptionOrder({ ...base, id: "q1" }, seed).join(""));
+    assert.ok(orders.size >= 12, `60 個種子只洗出 ${orders.size} 種順序`);
+    const byId = new Set<string>();
+    for (let n = 1; n <= 40; n++) byId.add(quizUtils.shuffledOptionOrder({ ...base, id: `114-3_FA_${n}` }, 777).join(""));
+    assert.ok(byId.size >= 8, `40 題同一種子只洗出 ${byId.size} 種順序`);
+    const randoms = new Set<string>();
+    for (let i = 0; i < 60; i++) randoms.add(quizUtils.shuffledOptionOrder({ ...base, id: "q1" }).join(""));
+    assert.ok(randoms.size > 1);
+  });
+
+  await test("選項順序：選項有空白（整題印在圖裡）不打亂，帶種子也一樣", () => {
+    const q = { id: "x", option_a: "", option_b: "", option_c: "", option_d: "" };
+    assert.deepEqual(quizUtils.shuffledOptionOrder(q, 99), ["A", "B", "C", "D"]);
+  });
+
   await test("單一字母（A–D）", () => {
     for (const k of ["A", "B", "C", "D"]) {
       assert.deepEqual(parseAcceptedAnswers(k), [k]);

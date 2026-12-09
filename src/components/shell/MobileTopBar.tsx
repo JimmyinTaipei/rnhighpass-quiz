@@ -20,7 +20,7 @@ interface MobileTopBarProps {
  * 返回鍵的行為見 useBackLink(電腦版標題左邊的 TitleBack 共用)。
  */
 export function MobileTopBar({ trailing }: MobileTopBarProps) {
-  const { pathname, parent, onClick: goBack } = useBackLink();
+  const { pathname, parent, onClick: goBack, fixed } = useBackLink();
   const { devMode } = useViewer();
   const segments = segmentsFor(pathname);
 
@@ -31,12 +31,12 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
           <Link
             href={parent.href}
             onClick={goBack}
-            title="回到上一頁"
+            title={fixed ? `回到${parent.label}` : "回到上一頁"}
             className="flex min-w-0 items-center rounded-btn py-1.5 pr-2 text-blue-deep active:opacity-60"
           >
             <ChevronLeft size={26} strokeWidth={2.2} className="shrink-0" />
-            {/* 回上一頁(不一定是上一層)，所以不寫上一層的名稱 */}
-            <span className="truncate text-ui">返回</span>
+            {/* 回上一頁(不一定是上一層)，所以不寫上一層的名稱；固定去處（章節頁）才寫去處 */}
+            <span className="truncate text-ui">{fixed ? parent.label : "返回"}</span>
           </Link>
         ) : (
           <span className="w-2" />

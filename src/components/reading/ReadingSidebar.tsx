@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -13,6 +13,7 @@ import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
 import { BackButton } from "@/components/shell/TitleBack";
+import { useRegisterBackOverride } from "@/components/shell/BackOverride";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 
 interface ReadingSidebarProps {
@@ -47,6 +48,11 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   const [drawer, setDrawer] = useState(false);
   const activeId = useTopicScrollSpy(pathname);
 
+  // 返回鍵一律回該科的科目頁（章節列表），文字「<科名>全部章節」（2026-12-09 使用者選定），不看瀏覽紀錄：用下拉換章會累積很多歷史，回上一頁只會在章之間來回
+  useRegisterBackOverride(
+    subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: `${subject.name}全部章節` } : null,
+  );
+
   useEffect(() => {
     if (!chapter || !subject) return;
     writePosition({
@@ -64,7 +70,8 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
     ).flatMap((g) => g.chapters);
   }, [chapters, questionCounts, subject]);
 
-  const navValue = useMemo(() => ({ activeId, onNavigate: () => setDrawer(false) }), [activeId]);
+  const closeDrawer = useCallback(() => setDrawer(false), []);
+  const navValue = useMemo(() => ({ activeId, onNavigate: closeDrawer }), [activeId, closeDrawer]);
 
   if (!chapter || !subject) return null;
 

@@ -91,7 +91,7 @@ export function ExamsGridView({
       )}
 
       <PageHeader
-        className="mb-0"
+        className="mb-0 [&_h1]:max-md:sr-only"
         title="歷年考題瀏覽"
         description="依梯次與考科瀏覽完整歷屆考卷與詳解，不計時、不交卷"
       />

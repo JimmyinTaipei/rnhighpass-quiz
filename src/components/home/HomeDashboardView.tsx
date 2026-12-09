@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { HomeQuickLinks } from "@/components/home/HomeQuickLinks";
-import { HomeMiniBars, HomeStatTile, type HomeStatsData } from "@/components/home/HomeStats";
+import { HomeWeekCard, hasWeekData } from "@/components/home/HomeStats";
 import { HomeWeakCard, type WeakRow } from "@/components/home/HomeWeakCard";
 import { FOCUS } from "@/components/ui/primitives";
+import type { WeekCompare } from "@/lib/dashboard";
 import { cn } from "@/lib/utils";
 
 const WEEKDAYS = "日一二三四五六";
@@ -16,13 +17,18 @@ export function homeDateLabel(todayIso: string): string {
 
 /**
  * 首頁標題列（批次 24b，Apple「摘要」頁的寫法）：左邊網站名、右邊今天日期，縮小靠左，不再是置中的大 Hero。
+ * 手機（批次 27a）：頂欄已經寫了「多保命護理測驗」，大標題只留給螢幕閱讀器（sr-only 的 h1）；日期移到「今天做這些」卡的標題右邊。
  * 字色用 --hb-ink（globals.css .home-stage）：夜晚天空是深藍，字要改淺色才過 WCAG AA。
  */
 export function HomeHeader({ todayIso }: { todayIso: string }) {
   return (
     <header className="flex items-baseline justify-between gap-3">
-      <h1 className="text-display font-bold tracking-tight text-(color:--hb-ink)">多保命護理測驗</h1>
-      <p className="shrink-0 text-ui font-medium text-(color:--hb-ink-muted) tabular-nums">{homeDateLabel(todayIso)}</p>
+      <h1 className="sr-only text-display font-bold tracking-tight text-(color:--hb-ink) md:not-sr-only">
+        多保命護理測驗
+      </h1>
+      <p className="hidden shrink-0 text-ui font-medium text-(color:--hb-ink-muted) tabular-nums md:ml-auto md:block">
+        {homeDateLabel(todayIso)}
+      </p>
     </header>
   );
 }
@@ -59,7 +65,7 @@ export function HomeFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-5 pb-[calc(var(--hb-wave-h)+3.5rem)] md:px-6 md:pt-6 md:pb-[calc(var(--hb-wave-h)+0.5rem)]">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-3 pb-[calc(var(--hb-wave-h)+3.5rem)] md:px-6 md:pt-6 md:pb-[calc(var(--hb-wave-h)+0.5rem)]">
       <HomeHeader todayIso={todayIso} />
       {notices}
       {children}
@@ -70,9 +76,9 @@ export function HomeFrame({
 
 /**
  * 已登入的 Dashboard 版面（md 以上是格子，手機單欄）：
- * - lg（電腦、iPad 橫向）：目標（5）｜今天做這些（7）／三張數字卡＋近 7 天長條圖／弱點章節（7）｜快速前往（5）
- * - md（iPad 直向）：同上，第一列目標與今天做這些各佔一半；手機（<md）單欄，順序：今天做這些 → 目標 → 數字（三格一列）→ 快速前往
- * 沒有作答紀錄時沒有數字卡與弱點章節，快速前往佔滿一列。
+ * - lg（電腦、iPad 橫向）：目標（5）｜今天做這些（7）／「這週」卡（整列，批次 27b）／弱點章節（7）｜快速前往（5）
+ * - md（iPad 直向）：同上，第一列目標與今天做這些各佔一半；手機（<md）單欄，順序：今天做這些 → 目標 → 快速前往（批次 27a：手機不放數字卡與弱點章節，快速前往不用捲就看得到）
+ * 沒有作答紀錄時沒有「這週」卡與弱點章節，快速前往佔滿一列。
  * 各格的內容（goal、today）由呼叫端傳進來，這裡只管排版。
  */
 export function HomeDashboardView({
@@ -83,37 +89,28 @@ export function HomeDashboardView({
 }: {
   goal: React.ReactNode;
   today: React.ReactNode;
-  stats: HomeStatsData | null;
+  stats: WeekCompare | null;
   weak: WeakRow[];
 }) {
-  const hasDaily = stats !== null && stats.daily.some((d) => d.total > 0);
+  const hasWeek = stats !== null && hasWeekData(stats);
   const hasWeak = weak.length > 0;
-  // 沒有長條圖時三張數字卡平分一列，不留空
-  const tile = cn("order-3 col-span-4", hasDaily ? "md:col-span-2" : "md:col-span-4");
   return (
     <div className="grid grid-cols-12 gap-3 md:gap-4">
       <div className="order-2 col-span-12 flex flex-col gap-3 md:order-1 md:col-span-6 lg:col-span-5">{goal}</div>
       <div className="order-1 col-span-12 md:order-2 md:col-span-6 lg:col-span-7">{today}</div>
 
-      {stats && (
-        <>
-          <HomeStatTile label="作答" value={stats.answered.toLocaleString("zh-TW")} className={tile} />
-          <HomeStatTile label="正確率" value={stats.accuracy == null ? "—" : `${stats.accuracy}%`} className={tile} />
-          <HomeStatTile label="答錯題次" value={stats.wrong.toLocaleString("zh-TW")} tone="incorrect" className={tile} />
-          {hasDaily && (
-            <div className="order-4 col-span-12 hidden md:col-span-6 md:block">
-              <HomeMiniBars daily={stats.daily} />
-            </div>
-          )}
-        </>
+      {stats && hasWeek && (
+        <div className="order-3 col-span-12 hidden md:block">
+          <HomeWeekCard week={stats} />
+        </div>
       )}
 
       {hasWeak && (
-        <div className="order-5 hidden md:col-span-7 md:block">
+        <div className="order-4 hidden md:col-span-7 md:block">
           <HomeWeakCard rows={weak} />
         </div>
       )}
-      <div className={cn("order-6 col-span-12", hasWeak && "md:col-span-5")}>
+      <div className={cn("order-5 col-span-12", hasWeak && "md:col-span-5")}>
         <HomeQuickLinks isLoggedIn />
       </div>
     </div>

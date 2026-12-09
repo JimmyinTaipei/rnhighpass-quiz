@@ -14,7 +14,7 @@
  *   --clear-ls           進入目標頁前先清空 localStorage
  *   --wait <ms>          載入完成後額外等待毫秒（預設 600）
  *   --full               全頁截圖（預設僅擷取目前視窗）
- *   --shots <file|->     進階批次清單 JSON（支援每張獨立 url / theme / width / localStorage / click / eval）
+ *   --shots <file|->     進階批次清單 JSON（支援每張獨立 url / theme / width / localStorage / click / eval / evalOnLoad）
  *   --port <cdpPort>     Chrome DevTools 連線埠（預設自動分配）
  */
 
@@ -130,6 +130,7 @@ function buildJobs(opts) {
       ls: item.ls ?? opts.ls,
       click: item.click ?? null,
       evalBefore: item.evalBefore ?? null,
+      evalOnLoad: item.evalOnLoad ?? null,
       evalAfter: item.evalAfter ?? null,
       wait: item.wait ?? opts.wait,
       full: item.full ?? opts.full,
@@ -156,6 +157,7 @@ function buildJobs(opts) {
         ls: opts.ls,
         click: null,
         evalBefore: null,
+        evalOnLoad: null,
         evalAfter: null,
         wait: opts.wait,
         full: opts.full,
@@ -320,6 +322,10 @@ async function main() {
       }
 
       await applyThemeAndStorage(cdp, job);
+      // evalOnLoad：每次載入新文件時、頁面程式跑之前執行（例：改寫 fetch("/api/me") 假裝登入）；這張拍完就移除
+      const onLoad = job.evalOnLoad
+        ? await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: job.evalOnLoad })
+        : null;
       const targetUrl = fullTarget(opts.base, job.url);
       await cdp.goto(targetUrl, job.wait);
 
@@ -338,6 +344,8 @@ async function main() {
         })()`);
         await new Promise((r) => setTimeout(r, 400));
       }
+
+      if (onLoad) await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: onLoad.identifier });
 
       let evalOutput = null;
       if (job.evalAfter) {

@@ -31,6 +31,7 @@ import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
 import { ChapterActionsProvider, ExportChapterPdf, StartChapterQuiz } from "@/components/reading/ChapterActions";
+import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import { chapterCountText, scopeChapterCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
@@ -161,10 +162,14 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         <div className="mb-4 flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-              <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
-                <BookOpen className="shrink-0 text-subj-accent" />
-                {chapter.chapter_no} {chapter.title}
-              </h1>
+              {/* 學校考試標記（◎期中考）在章標題右側（批次 27d）：目錄欄的章名下拉鈕不再放 */}
+              <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
+                  <BookOpen className="shrink-0 text-subj-accent" />
+                  {chapter.chapter_no} {chapter.title}
+                </h1>
+                <SchoolPlanChapterBadge chapterId={chapter.id} />
+              </div>
               <StartChapterQuiz />
             </div>
             {subject && (

@@ -317,6 +317,47 @@ export function computeDashboard(input: DashboardInput): DashboardData {
   };
 }
 
+/** 首頁「這週」卡：近 7 天與再前 7 天的作答數、正確率（只用 user_activity.days，不查資料庫） */
+export interface WeekCompare {
+  /** 近 7 天每日作答（舊到新） */
+  daily: { label: string; total: number }[];
+  answered: number;
+  accuracy: number | null;
+  /** 上週（再前 7 天）；沒有任何作答時 null，卡片就只顯示這週 */
+  prev: { answered: number; accuracy: number | null } | null;
+}
+
+export function computeWeekCompare(activity: UserActivity | null, now = new Date()): WeekCompare {
+  const today = taipeiDay(now);
+  const days = activity?.days ?? new Map<number, { correct: number; wrong: number }>();
+  const sum = (from: number, to: number) => {
+    let correct = 0;
+    let wrong = 0;
+    for (let d = from; d <= to; d++) {
+      const v = days.get(d);
+      if (!v) continue;
+      correct += v.correct;
+      wrong += v.wrong;
+    }
+    return { correct, wrong };
+  };
+  const daily = Array.from({ length: 7 }, (_, i) => {
+    const d = today - 6 + i;
+    const v = days.get(d);
+    const [, m, dd] = dayKeyOf(d).split("-");
+    return { label: `${Number(m)}/${Number(dd)}`, total: v ? v.correct + v.wrong : 0 };
+  });
+  const cur = sum(today - 6, today);
+  const prevSum = sum(today - 13, today - 7);
+  const prevTotal = prevSum.correct + prevSum.wrong;
+  return {
+    daily,
+    answered: cur.correct + cur.wrong,
+    accuracy: pct(cur.correct, cur.correct + cur.wrong),
+    prev: prevTotal === 0 ? null : { answered: prevTotal, accuracy: pct(prevSum.correct, prevTotal) },
+  };
+}
+
 /** 給 loader 用：期間內做過、最近一次答錯的題目 id(只需要查這些題的 tags) */
 export function wrongIdsInRange(states: QuestionState[], period: DashboardPeriod) {
   return states

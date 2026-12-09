@@ -32,6 +32,7 @@ import {
   chainRestoreFor,
   noteChainBrowse,
   noteChainSelection,
+  orderSeedForVisit,
   registerChainQuestions,
   toChainQuestion,
 } from "@/lib/chain-store";
@@ -145,7 +146,8 @@ export function QuestionCard({
   // 所以 hydration 完成(isClient)前不使用它，先把選項藏起來，避免先看到原順序再跳動。
   const needsShuffle = shuffleOptions && !browseMode && revealAnswer === undefined;
   const isClient = useIsClient();
-  const [shuffledOrder] = useState(() => shuffledOptionOrder(question));
+  // 種子讓「承上題跳去別頁再返回」時選項位置不重洗（見 chain-store 的 orderSeedForVisit）
+  const [shuffledOrder] = useState(() => shuffledOptionOrder(question, orderSeedForVisit()));
 
   const options: Record<OptionKey, string> = {
     A: question.option_a,

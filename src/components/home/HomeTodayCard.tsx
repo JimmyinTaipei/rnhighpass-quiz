@@ -27,6 +27,8 @@ interface HomeTodayCardProps {
   loginFirst?: boolean;
   /** 只給本機開發預覽（?demo-dashboard=1）：直接指定「繼續上次」，不讀 localStorage */
   demoContinue?: ContinueCandidate | null;
+  /** 「12月9日 週三」：手機的首頁標題列不再放日期，改顯示在卡片標題右邊（md 以上標題列仍有日期，這裡隱藏） */
+  dateLabel?: string;
 }
 
 function TodayRow({
@@ -69,6 +71,7 @@ export function HomeTodayCard({
   loginNext,
   loginFirst = false,
   demoContinue,
+  dateLabel,
 }: HomeTodayCardProps) {
   const detected = useContinueCandidate(plan, answerEntries);
   const resume = demoContinue === undefined ? detected : demoContinue;
@@ -110,7 +113,13 @@ export function HomeTodayCard({
 
   return (
     <DashCard className="flex h-full flex-col">
-      <DashCardTitle>{isLoggedIn ? "今天做這些" : "開始讀書"}</DashCardTitle>
+      <DashCardTitle
+        action={
+          dateLabel && <span className="text-meta font-medium text-ink-muted tabular-nums md:hidden">{dateLabel}</span>
+        }
+      >
+        {isLoggedIn ? "今天做這些" : "開始讀書"}
+      </DashCardTitle>
 
       {isLoggedIn && rows.length === 0 ? (
         <div className="flex flex-1 flex-col justify-center gap-3">
@@ -143,7 +152,8 @@ export function HomeTodayCard({
           {!isLoggedIn && (
             <div className="mt-auto flex flex-col gap-3 pt-3">
               {rows.length === 0 && (
-                <p className="text-ui text-ink">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
+                // 手機隱藏（批次 27 後續）：未登入手機首頁要讓「快速前往」不用捲就看到；電腦版保留
+                <p className="hidden text-ui text-ink md:block">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="min-w-0 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>
