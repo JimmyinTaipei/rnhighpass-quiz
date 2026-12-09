@@ -1,28 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Archive, Calendar, Pencil, Plus, Target, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Plus, Target } from "lucide-react";
 import { ArchivedPlansSection } from "@/components/plan/ArchivedPlansSection";
-import { GuestPlanAdoptCard } from "@/components/plan/GuestPlanAdoptCard";
 import { PlanDashboardView } from "@/components/plan/PlanDashboardView";
 import { SchoolPlanSection } from "@/components/plan/SchoolPlanSection";
 import { Tabs } from "@/components/ui/controls";
-import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
-import { Dialog, useToast } from "@/components/ui/overlays";
 import { PageHeader } from "@/components/ui/page";
-import { Button, Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
-import { daysUntilExam } from "@/data/exam-calendar";
-import { scopeRangeLabel } from "@/lib/global-scope";
-import { archiveGuestPlan, deleteGuestNationalPlan } from "@/lib/guest-plan";
+import { Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
 import {
-  countNationalPlanScope,
   type CompactAnswerEntry,
   type NationalPlan,
   type PlanKind,
   type SchoolPlan,
 } from "@/lib/plans";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
-import { EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
 
 interface PlanHubViewProps {
@@ -35,7 +27,6 @@ interface PlanHubViewProps {
   chapters: Chapter[];
   answerEntries: CompactAnswerEntry[];
   todayIso: string;
-  isGuest?: boolean;
   isDemo?: boolean;
 }
 
@@ -44,7 +35,7 @@ interface PlanHubViewProps {
  * - 以分頁（Tabs）並列「護理師國考」與「學校考試」，避免 1,700px 高的國考方格與多場學校考試上下互相擠壓
  * - 網址支援 ?tab=national|school 與 #school-plan-<id> 直達對應學校考試卡片
  * - 下方「已結束」統一列出已封存的國考目標與已結束的學校考試（依考試日期新到舊）
- * - 登入與未登入（localStorage）共用同一套版面與操作
+ * - 只給登入者（未登入的 /plan 在 page.tsx 顯示登入說明）
  */
 export function PlanHubView({
   initialTab,
@@ -56,7 +47,6 @@ export function PlanHubView({
   chapters,
   answerEntries,
   todayIso,
-  isGuest = false,
   isDemo = false,
 }: PlanHubViewProps) {
   const [activeTab, setActiveTab] = useState<PlanKind>(initialTab);
@@ -128,8 +118,6 @@ export function PlanHubView({
 
       <PageHeader className="mb-0" title="考試目標" actions={headerAction} />
 
-      {!isGuest && !isDemo && <GuestPlanAdoptCard />}
-
       <Tabs<PlanKind>
         label="目標類型"
         idPrefix="plan-tab"
@@ -145,23 +133,15 @@ export function PlanHubView({
       {activeTab === "national" ? (
         <section role="tabpanel" aria-labelledby="plan-tab-national">
           {nationalPlan ? (
-            isGuest ? (
-              <GuestNationalTabContent
-                plan={nationalPlan}
-                index={index}
-                todayIso={todayIso}
-              />
-            ) : (
-              <PlanDashboardView
-                plan={nationalPlan}
-                subjects={subjects}
-                chapters={chapters}
-                answerEntries={answerEntries}
-                todayIso={todayIso}
-                isDemo={isDemo}
-                embedded
-              />
-            )
+            <PlanDashboardView
+              plan={nationalPlan}
+              subjects={subjects}
+              chapters={chapters}
+              answerEntries={answerEntries}
+              todayIso={todayIso}
+              isDemo={isDemo}
+              embedded
+            />
           ) : (
             <Card padding="none">
               <EmptyState
@@ -190,7 +170,6 @@ export function PlanHubView({
             indexError={indexError}
             onRetryIndex={() => setAttempt((n) => n + 1)}
             todayIso={todayIso}
-            isGuest={isGuest}
             isDemo={isDemo}
           />
         </section>
@@ -214,150 +193,8 @@ export function PlanHubView({
           (!nationalPlan && archivedNationalPlans.length > 0) ||
           (activeSchoolPlans.length === 0 && archivedSchoolPlans.length > 0)
         }
-        isGuest={isGuest}
         isDemo={isDemo}
       />
     </main>
-  );
-}
-
-function GuestNationalTabContent({
-  plan,
-  index,
-  todayIso,
-}: {
-  plan: NationalPlan;
-  index: QuizIndex | null;
-  todayIso: string;
-}) {
-  const toast = useToast();
-  const [archiveOpen, setArchiveOpen] = useState(false);
-  const [deleteOpen, setDeleteOpen] = useState(false);
-
-  const counts = useMemo(
-    () => (index ? countNationalPlanScope(index, plan.scope) : null),
-    [index, plan.scope],
-  );
-
-  const days = plan.examDate ? daysUntilExam(plan.examDate, todayIso) : null;
-  const countdownText =
-    days === null
-      ? "尚未設定日期"
-      : days > 0
-        ? `還有 ${days} 天`
-        : days === 0
-          ? "就是今天"
-          : `已過 ${Math.abs(days)} 天`;
-  const rangeText = scopeRangeLabel({ from: plan.scope.from, to: plan.scope.to });
-  const groupCountText =
-    plan.scope.groups.length === EXAM_GROUP_ORDER.length
-      ? "5 考科全選"
-      : `${plan.scope.groups.length} 考科`;
-
-  return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-title font-bold text-ink-strong">{plan.title}</h2>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-ink-muted tabular-nums">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink-strong">
-              <Calendar size={15} aria-hidden className="text-blue-accent" />
-              {plan.examDate ? `${plan.examDate}・${countdownText}` : countdownText}
-            </span>
-            <span aria-hidden>｜</span>
-            <span>
-              範圍：{rangeText}（{groupCountText}）
-            </span>
-          </div>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <LinkButton href="/plan/new?kind=national" variant="gray" size="lg" icon={Pencil}>
-            修改
-          </LinkButton>
-          <Button
-            variant="plain"
-            size="lg"
-            icon={Archive}
-            onClick={() => setArchiveOpen(true)}
-          >
-            封存目標
-          </Button>
-          <Button
-            variant="danger"
-            size="lg"
-            icon={Trash2}
-            onClick={() => setDeleteOpen(true)}
-          >
-            刪除目標
-          </Button>
-        </div>
-      </div>
-
-      <Card padding="none">
-        <EmptyState
-          icon={Target}
-          title="登入後開始記錄進度"
-          action={<GoogleLoginButton next="/plan" tone="primary" />}
-        >
-          {counts
-            ? `這個目標涵蓋 ${counts.questionCount.toLocaleString("zh-TW")} 題、${counts.paperCount.toLocaleString("zh-TW")} 卷。登入後可確認是否把目標加入帳號（若帳號內已有進行中目標則不會覆蓋），並開始追蹤五科進度與考卷方格`
-            : "這個目標目前暫存在這台裝置。登入後可確認是否把目標加入帳號（若帳號內已有進行中目標則不會覆蓋），並開始追蹤五科進度與考卷方格"}
-        </EmptyState>
-      </Card>
-
-      <Dialog
-        open={archiveOpen}
-        onClose={() => setArchiveOpen(false)}
-        title="封存國考目標"
-        actions={
-          <>
-            <Button variant="plain" onClick={() => setArchiveOpen(false)}>
-              取消
-            </Button>
-            <Button
-              variant="primary"
-              onClick={() => {
-                archiveGuestPlan();
-                setArchiveOpen(false);
-                toast("已封存這次國考目標");
-              }}
-            >
-              確定封存
-            </Button>
-          </>
-        }
-      >
-        <p className="text-ui text-ink">
-          封存後會移到下方「已結束」，之後可以重新啟用或刪除。
-        </p>
-      </Dialog>
-
-      <Dialog
-        open={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
-        title="刪除國考目標"
-        actions={
-          <>
-            <Button variant="plain" onClick={() => setDeleteOpen(false)}>
-              取消
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                deleteGuestNationalPlan(plan.id);
-                setDeleteOpen(false);
-                toast("已刪除國考目標");
-              }}
-            >
-              確定刪除
-            </Button>
-          </>
-        }
-      >
-        <p className="text-ui text-ink">
-          刪除後無法復原，作答紀錄、錯題與收藏都會保留。
-        </p>
-      </Dialog>
-    </div>
   );
 }

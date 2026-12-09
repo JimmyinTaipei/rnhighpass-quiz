@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { GuestPlanAdoptCard } from "@/components/plan/GuestPlanAdoptCard";
 import { NationalPlanForm } from "@/components/plan/NationalPlanForm";
 import { SchoolPlanForm } from "@/components/plan/SchoolPlanForm";
 import { Segmented } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
-import { useGuestPlan } from "@/lib/guest-plan";
 import type { NationalPlan, PlanKind, SchoolPlan } from "@/lib/plans";
 import type { Chapter, Subject } from "@/lib/types";
 
@@ -19,7 +17,6 @@ interface PlanNewViewProps {
   subjects: Subject[];
   chapters: Chapter[];
   todayIso: string;
-  isLoggedIn: boolean;
   tableUnavailable: boolean;
 }
 
@@ -37,13 +34,11 @@ export function PlanNewView({
   subjects,
   chapters,
   todayIso,
-  isLoggedIn,
   tableUnavailable,
 }: PlanNewViewProps) {
   const isEditingSchool = Boolean(editSchoolPlanId);
   const [kind, setKind] = useState<PlanKind>(isEditingSchool ? "school" : initialKind);
-  const guestNational = useGuestPlan();
-  const hasExistingNational = isLoggedIn ? existingNationalPlan !== null : guestNational !== null;
+  const hasExistingNational = existingNationalPlan !== null;
 
   const handleKindChange = (next: PlanKind) => {
     setKind(next);
@@ -71,8 +66,6 @@ export function PlanNewView({
         title={title}
       />
 
-      {isLoggedIn && <GuestPlanAdoptCard />}
-
       {!isEditingSchool && (
         <div>
           <Segmented<PlanKind>
@@ -91,7 +84,6 @@ export function PlanNewView({
         <NationalPlanForm
           existingPlan={existingNationalPlan}
           todayIso={todayIso}
-          isLoggedIn={isLoggedIn}
           tableUnavailable={tableUnavailable}
         />
       ) : (
@@ -102,7 +94,6 @@ export function PlanNewView({
           editPlanId={editSchoolPlanId}
           activeSchoolCount={activeSchoolCount}
           todayIso={todayIso}
-          isLoggedIn={isLoggedIn}
           tableUnavailable={tableUnavailable}
         />
       )}

@@ -48,7 +48,7 @@ export default function SiteLayout({
                 {/* 電腦版的返回在各頁標題左邊(TitleBack)，手機用上面 MobileTopBar 的返回鍵 */}
                 {/* 版本更新通知橫條：有未讀 changelog 更新時顯示，點進 /changelog 或點關閉記進 localStorage */}
                 <ChangelogBanner />
-                {/* 國考目標生命週期：登入同步本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
+                {/* 國考目標生命週期：清除舊版本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
                 <PlanLifecycle />
                 {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}
                 <div className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">

@@ -4,7 +4,6 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { BookOpen, Calendar, GraduationCap, Pencil, Play, Trash2 } from "lucide-react";
 import { PlanWeakChaptersList } from "@/components/plan/PlanWeakChaptersList";
-import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import {
   Badge,
@@ -19,7 +18,6 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { daysUntilExam } from "@/data/exam-calendar";
 import { scopeRangeLabel } from "@/lib/global-scope";
-import { deleteGuestSchoolPlan } from "@/lib/guest-plan";
 import { deleteSchoolPlan } from "@/lib/plan-actions";
 import {
   MAX_ACTIVE_SCHOOL_PLANS,
@@ -49,7 +47,6 @@ interface SchoolPlanSectionProps {
   indexError: boolean;
   onRetryIndex: () => void;
   todayIso: string;
-  isGuest?: boolean;
   isDemo?: boolean;
 }
 
@@ -69,7 +66,6 @@ export function SchoolPlanSection({
   indexError,
   onRetryIndex,
   todayIso,
-  isGuest = false,
   isDemo = false,
 }: SchoolPlanSectionProps) {
   const router = useRouter();
@@ -97,12 +93,6 @@ export function SchoolPlanSection({
     if (isDemo) {
       setDeleteTarget(null);
       toast("本機預覽模式不會寫入資料庫");
-      return;
-    }
-    if (isGuest) {
-      deleteGuestSchoolPlan(deleteTarget.id);
-      setDeleteTarget(null);
-      toast("已刪除學校考試目標");
       return;
     }
 
@@ -147,15 +137,6 @@ export function SchoolPlanSection({
 
   return (
     <div className="space-y-6">
-      {isGuest && (
-        <Notice
-          tone="blue"
-          action={<GoogleLoginButton next="/plan?tab=school" compact />}
-        >
-          目前未登入，目標暫存在這台裝置；登入後可確認是否加入帳號並開始記錄各章完成數與正確率
-        </Notice>
-      )}
-
       {indexError && (
         <Notice
           tone="incorrect"
@@ -188,7 +169,6 @@ export function SchoolPlanSection({
               globalScope={prefs.scope}
               records={records}
               todayIso={todayIso}
-              isGuest={isGuest}
               archived={false}
               onRequestDelete={() => {
                 setDeleteError(null);
@@ -247,7 +227,6 @@ export interface SchoolPlanCardProps {
   globalScope: { from: string | null; to: string | null } | null;
   records: readonly PlanAnswerRecord[];
   todayIso: string;
-  isGuest: boolean;
   archived: boolean;
   onRequestDelete: () => void;
 }
@@ -261,7 +240,6 @@ export function SchoolPlanCard({
   globalScope,
   records,
   todayIso,
-  isGuest,
   archived,
   onRequestDelete,
 }: SchoolPlanCardProps) {
@@ -280,14 +258,14 @@ export function SchoolPlanCard({
   const analytics = useMemo(
     () =>
       index
-        ? computeSchoolPlanAnalytics(index, plan.scope, globalScope, isGuest ? [] : records)
+        ? computeSchoolPlanAnalytics(index, plan.scope, globalScope, records)
         : null,
-    [index, plan.scope, globalScope, isGuest, records],
+    [index, plan.scope, globalScope, records],
   );
 
   const weakChapters = useMemo(
-    () => (!isGuest && !archived && analytics ? computeSchoolWeakChapters(analytics, PLAN_WEAK_CHAPTER_EXPANDED_LIMIT) : []),
-    [isGuest, archived, analytics],
+    () => (!archived && analytics ? computeSchoolWeakChapters(analytics, PLAN_WEAK_CHAPTER_EXPANDED_LIMIT) : []),
+    [archived, analytics],
   );
 
   const days = plan.examDate ? daysUntilExam(plan.examDate, todayIso) : null;
@@ -353,14 +331,6 @@ export function SchoolPlanCard({
             <Skeleton className="h-4 w-48" />
             <Skeleton className="h-1.5 w-full" />
           </div>
-        ) : isGuest ? (
-          <p className="rounded-btn bg-inset px-3 py-2 text-meta text-ink-muted tabular-nums">
-            範圍內共{" "}
-            <strong className="font-semibold text-ink-strong">
-              {analytics.total.toLocaleString("zh-TW")}
-            </strong>{" "}
-            題・{orderedChapters.length} 章（登入後開始記錄各章進度與正確率）
-          </p>
         ) : (
           <div className="space-y-2 rounded-btn bg-inset px-3.5 py-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-meta tabular-nums">
@@ -383,8 +353,8 @@ export function SchoolPlanCard({
           </div>
         )}
 
-        {/* 章節弱點（A-3：進行中學校考試且已登入時顯示） */}
-        {!isGuest && !archived && analytics && (weakChapters.length > 0 || analytics.answered > 0) && (
+        {/* 章節弱點（A-3：進行中學校考試時顯示） */}
+        {!archived && analytics && (weakChapters.length > 0 || analytics.answered > 0) && (
           <div className="space-y-2.5 rounded-btn bg-inset px-3.5 py-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-ui font-semibold text-ink-strong">章節弱點</h3>
@@ -409,9 +379,9 @@ export function SchoolPlanCard({
         <ul className="divide-y divide-line">
           {orderedChapters.map((ch) => {
             const prog = analytics?.byChapter[ch.id] ?? null;
-            const allDone = !isGuest && prog !== null && prog.total > 0 && prog.unanswered === 0;
+            const allDone = prog !== null && prog.total > 0 && prog.unanswered === 0;
             const quizHref = schoolChapterQuizHref(ch.id, plan.scope, {
-              unansweredOnly: isGuest || !allDone,
+              unansweredOnly: !allDone,
               returnToPlan: true,
             });
             return (
@@ -430,10 +400,6 @@ export function SchoolPlanCard({
 
                   {!prog ? (
                     <Skeleton className="h-3.5 w-36" />
-                  ) : isGuest ? (
-                    <p className="text-meta text-ink-muted tabular-nums">
-                      範圍內主章 {prog.total.toLocaleString("zh-TW")} 題
-                    </p>
                   ) : (
                     <>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-meta tabular-nums">

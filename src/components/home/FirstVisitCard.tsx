@@ -1,11 +1,10 @@
 "use client";
 
-import { useId, useMemo, useSyncExternalStore } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { GraduationCap, Target, X } from "lucide-react";
+import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Button, Card, IconButton, LinkButton } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { useGuestPlan, useGuestSchoolPlans } from "@/lib/guest-plan";
-import { partitionSchoolPlans } from "@/lib/plans";
 import { useIsClient } from "@/lib/use-is-client";
 
 export const FIRST_VISIT_STORAGE_KEY = "home:first-visit-dismissed:v1";
@@ -66,36 +65,56 @@ function useFirstVisitDismissed(): boolean {
 interface FirstVisitCardViewProps {
   /** 伺服器端已確認有進行中目標（或開發預覽有目標）時不顯示 */
   hasServerPlan: boolean;
-  /** 台北今日 YYYY-MM-DD，用於排除已過期的未登入本機學校考試 */
-  todayIso: string;
+  /** 台北今日 YYYY-MM-DD（保留給呼叫端，目前不使用） */
+  todayIso?: string;
 }
 
 /**
  * 首次進站三選一卡片（A-2／N1）：
  * - 第一次進首頁（本機未選過、未關閉，且無任何進行中目標）於首頁最上方顯示
- * - 準備國考 → /plan/new?kind=national；準備學校考試 → /plan/new?kind=school；先逛逛／關閉 → 卡片消失
+ * - 已登入：準備國考 → /plan/new?kind=national；準備學校考試 → /plan/new?kind=school；先逛逛／關閉 → 卡片消失
+ * - 未登入（批次 26）：目標需登入才能建立，選完同一張卡改成「登入後設定」提示，登入後直接回到建立頁；不在本機建目標
  * - 採一般卡片而非彈窗，不擋住首頁其他內容；不使用 primary 按鈕（首頁主按鈕保留給「開始讀書」）
  */
-export function FirstVisitCardView({
-  hasServerPlan,
-  todayIso,
-}: FirstVisitCardViewProps) {
+export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
   const headingId = useId();
   const isClient = useIsClient();
   const dismissed = useFirstVisitDismissed();
-  const guestPlan = useGuestPlan();
-  const guestSchools = useGuestSchoolPlans();
   const viewer = useViewer();
+  // 未登入選了國考／學校後，同一張卡改顯示登入提示（即使已寫入「已選過」也要留到使用者離開）
+  const [guestChoice, setGuestChoice] = useState<"national" | "school" | null>(null);
 
-  const hasActiveGuestSchool = useMemo(
-    () => partitionSchoolPlans(guestSchools, todayIso).active.length > 0,
-    [guestSchools, todayIso],
-  );
+  if (!isClient || viewer.loading) return null;
 
-  if (!isClient) return null;
+  if (!viewer.loggedIn && guestChoice) {
+    const label = guestChoice === "national" ? "國考" : "學校考試";
+    return (
+      <Card
+        as="section"
+        padding="sm"
+        aria-labelledby={headingId}
+        className="w-full space-y-3 text-left"
+      >
+        <div className="min-w-0">
+          <h2 id={headingId} className="text-ui font-semibold text-ink-strong">
+            登入後就能設定{label}目標
+          </h2>
+          <p className="mt-0.5 text-meta text-ink-muted">
+            目標、倒數天數與進度會存在你的帳號，換裝置也能接著用
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
+          <GoogleLoginButton next={`/plan/new?kind=${guestChoice}`} compact />
+          <Button variant="gray" size="md" onClick={() => setGuestChoice(null)}>
+            先逛逛
+          </Button>
+        </div>
+      </Card>
+    );
+  }
+
   if (dismissed) return null;
   if (hasServerPlan) return null;
-  if (guestPlan || hasActiveGuestSchool) return null;
   if (viewer.activePlan || viewer.activeSchoolPlans.length > 0) return null;
 
   return (
@@ -124,24 +143,53 @@ export function FirstVisitCardView({
       </div>
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
-        <LinkButton
-          href="/plan/new?kind=national"
-          variant="soft"
-          size="md"
-          icon={Target}
-          onClick={() => markFirstVisitDismissed("national")}
-        >
-          準備國考
-        </LinkButton>
-        <LinkButton
-          href="/plan/new?kind=school"
-          variant="soft"
-          size="md"
-          icon={GraduationCap}
-          onClick={() => markFirstVisitDismissed("school")}
-        >
-          準備學校考試
-        </LinkButton>
+        {viewer.loggedIn ? (
+          <>
+            <LinkButton
+              href="/plan/new?kind=national"
+              variant="soft"
+              size="md"
+              icon={Target}
+              onClick={() => markFirstVisitDismissed("national")}
+            >
+              準備國考
+            </LinkButton>
+            <LinkButton
+              href="/plan/new?kind=school"
+              variant="soft"
+              size="md"
+              icon={GraduationCap}
+              onClick={() => markFirstVisitDismissed("school")}
+            >
+              準備學校考試
+            </LinkButton>
+          </>
+        ) : (
+          <>
+            <Button
+              variant="soft"
+              size="md"
+              icon={Target}
+              onClick={() => {
+                setGuestChoice("national");
+                markFirstVisitDismissed("national");
+              }}
+            >
+              準備國考
+            </Button>
+            <Button
+              variant="soft"
+              size="md"
+              icon={GraduationCap}
+              onClick={() => {
+                setGuestChoice("school");
+                markFirstVisitDismissed("school");
+              }}
+            >
+              準備學校考試
+            </Button>
+          </>
+        )}
         <Button
           variant="gray"
           size="md"

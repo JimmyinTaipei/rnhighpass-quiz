@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { GuestPlanPageView } from "@/components/plan/GuestPlanPageView";
 import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import { PlanHubView } from "@/components/plan/PlanHubView";
+import { PlanLoginRequired } from "@/components/plan/PlanLoginRequired";
 import { PageHeader } from "@/components/ui/page";
 import { LinkButton, Notice } from "@/components/ui/primitives";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
@@ -209,7 +209,7 @@ async function buildDevDemoPlans(
  * 考試目標頁 `/plan`（D-3／D-4／A-1）：
  * - 單次讀取 user_plans（getUserPlans cache）＋單次讀取作答狀態（getAnswerData cache），不逐卷／逐章查詢
  * - 以分頁並列「護理師國考」與「學校考試」（含進行中與已結束）
- * - 未登入：讀本機 localStorage 國考與學校考試目標
+ * - 未登入：說明＋登入按鈕（批次 26：目標需登入才能建立）
  */
 export default async function PlanPage(props: PageProps<"/plan">) {
   const [searchParams, subjects, chapters] = await Promise.all([
@@ -265,14 +265,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return (
-      <GuestPlanPageView
-        todayIso={todayIso}
-        requestedTab={requestedTab}
-        subjects={subjects}
-        chapters={chapters}
-      />
-    );
+    return <PlanLoginRequired next={requestedTab ? `/plan?tab=${requestedTab}` : "/plan"} />;
   }
 
   const [plansResult, answerData] = await Promise.all([

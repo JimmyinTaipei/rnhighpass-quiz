@@ -15,7 +15,6 @@ export const LOCAL_ACTIVITY_CLEARED_EVENT = "rnhighpass:local-activity-cleared";
  * 刻意保留：
  * - answers:outbox:v1:<userId>、mock-exam:*:<userId>:*（已按帳號區隔，避免遺失待補送作答與進行中模擬考）
  * - prefs:v1、theme、qscope、kb:basics-mode、login_hints:v1、各式 dismissed 提示（屬於裝置偏好）
- * - guest-plan:*（維持現狀）
  */
 export const LOGOUT_CLEAR_LOCAL_KEYS = [
   "quiz:last-chapter:v1",

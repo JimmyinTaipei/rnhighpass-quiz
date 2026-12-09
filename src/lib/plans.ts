@@ -56,7 +56,7 @@ export type UserPlan = NationalPlan;
 export type AnyUserPlan = NationalPlan | SchoolPlan;
 
 export const DEFAULT_NATIONAL_PLAN_TITLE = "護理師國考";
-/** 進行中的學校考試目標上限（A-1：server action 與未登入 localStorage 一致把關） */
+/** 進行中的學校考試目標上限（A-1：server action 把關） */
 export const MAX_ACTIVE_SCHOOL_PLANS = 12;
 export const MAX_SCHOOL_PLAN_TITLE_LEN = 60;
 /** 首頁 Dashboard 的目標卡最多列幾場學校考試，其餘寫「還有 N 個」（批次 24b） */
@@ -651,7 +651,7 @@ export function planContinueHref(target: ContinuePaperTarget | null): string {
   return paperUnansweredQuizHref(target.sitting, target.group);
 }
 
-// ===== D-4：考試結束判斷與未登入本機目標解析 =====
+// ===== D-4：考試結束判斷 =====
 
 /** 考試日期是否已過（嚴格小於台北今日；當天不算已過） */
 export function isExamDatePast(examDate: string | null, todayIso: string): boolean {
@@ -661,99 +661,6 @@ export function isExamDatePast(examDate: string | null, todayIso: string): boole
 /** 「考完了嗎？」已詢問紀錄的鍵值（同一個目標＋同一個考試日只問一次） */
 export function endedPromptKey(planId: string, examDate: string): string {
   return `${planId}:${examDate}`;
-}
-
-/** 產生本機訪客目標的穩定識別碼（建立時與舊資料補 ID 共用） */
-export function createStableGuestPlanId(prefix: "local-national" | "local-school"): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return `${prefix}-${crypto.randomUUID()}`;
-  }
-  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
-/** 解析存在 localStorage 的未登入國考目標，並標記舊資料是否需要補寫穩定 ID */
-export function parseGuestPlanPayloadWithMeta(raw: unknown): {
-  plan: UserPlan | null;
-  needsIdBackfill: boolean;
-} {
-  if (!raw || typeof raw !== "object") return { plan: null, needsIdBackfill: false };
-  const obj = raw as Record<string, unknown>;
-  const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
-  if (!isValidIsoDate(examDate)) return { plan: null, needsIdBackfill: false };
-  const scope = normalizeNationalScope(obj.scope);
-  if (scope.groups.length === 0) return { plan: null, needsIdBackfill: false };
-
-  const hasValidId =
-    typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.trim().length <= 80;
-  const id = hasValidId ? (obj.id as string).trim() : createStableGuestPlanId("local-national");
-  const nowIso = new Date().toISOString();
-  const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
-  const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
-
-  return {
-    needsIdBackfill: !hasValidId,
-    plan: {
-      id,
-      kind: "national",
-      title:
-        typeof obj.title === "string" && obj.title.trim()
-          ? obj.title.trim()
-          : DEFAULT_NATIONAL_PLAN_TITLE,
-      examDate,
-      scope,
-      status: "active",
-      createdAt,
-      updatedAt,
-    },
-  };
-}
-
-/** 解析存在 localStorage 的未登入國考目標；格式不合法時回 null */
-export function parseGuestPlanPayload(raw: unknown): UserPlan | null {
-  return parseGuestPlanPayloadWithMeta(raw).plan;
-}
-
-/** 解析存在 localStorage 的未登入已封存國考目標清單；格式不合法的單筆會略過 */
-export function parseGuestArchivedNationalPlansPayload(raw: unknown): NationalPlan[] {
-  if (!Array.isArray(raw)) return [];
-  const out: NationalPlan[] = [];
-  const seenIds = new Set<string>();
-  const nowIso = new Date().toISOString();
-
-  for (const item of raw) {
-    if (!item || typeof item !== "object") continue;
-    const obj = item as Record<string, unknown>;
-    const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
-    if (!isValidIsoDate(examDate)) continue;
-    const scope = normalizeNationalScope(obj.scope);
-    if (scope.groups.length === 0) continue;
-
-    const id =
-      typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.length <= 80
-        ? obj.id.trim()
-        : `local-national-archived-${out.length + 1}`;
-    if (seenIds.has(id)) continue;
-    seenIds.add(id);
-
-    const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
-    const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
-
-    out.push({
-      id,
-      kind: "national",
-      title:
-        typeof obj.title === "string" && obj.title.trim()
-          ? obj.title.trim()
-          : DEFAULT_NATIONAL_PLAN_TITLE,
-      examDate,
-      scope,
-      status: "archived",
-      createdAt,
-      updatedAt,
-    });
-  }
-
-  return sortArchivedPlans(out);
 }
 
 /** 判斷 PostgREST／PostgreSQL 錯誤是否為指定資料表尚未建立（42P01／PGRST205） */
@@ -1273,62 +1180,4 @@ export function planChapterWrongQuizHref(
     qs.set("return", "plan-school");
   }
   return `/chapters/${chapterId}/quiz?${qs}`;
-}
-
-/** 解析存在 localStorage 的未登入學校考試清單，並標記舊資料是否缺少穩定 ID 需要寫回 */
-export function parseGuestSchoolPlansPayloadWithMeta(raw: unknown): {
-  plans: SchoolPlan[];
-  needsIdBackfill: boolean;
-} {
-  if (!Array.isArray(raw)) return { plans: [], needsIdBackfill: false };
-  const out: SchoolPlan[] = [];
-  const seenIds = new Set<string>();
-  const nowIso = new Date().toISOString();
-  let needsIdBackfill = false;
-
-  for (const item of raw) {
-    if (!item || typeof item !== "object") continue;
-    const obj = item as Record<string, unknown>;
-    const examDate = typeof obj.examDate === "string" ? obj.examDate.trim() : "";
-    if (!isValidIsoDate(examDate)) continue;
-    const scope = normalizeSchoolScope(obj.scope);
-    if (!scope.subjectId || scope.chapterIds.length === 0) continue;
-
-    const rawId =
-      typeof obj.id === "string" && obj.id.trim().length > 0 && obj.id.trim().length <= 80
-        ? obj.id.trim()
-        : null;
-    let id: string;
-    if (rawId && !seenIds.has(rawId)) {
-      id = rawId;
-    } else {
-      needsIdBackfill = true;
-      do {
-        id = createStableGuestPlanId("local-school");
-      } while (seenIds.has(id));
-    }
-    seenIds.add(id);
-
-    const rawTitle = typeof obj.title === "string" ? obj.title.trim().slice(0, MAX_SCHOOL_PLAN_TITLE_LEN) : "";
-    const createdAt = typeof obj.createdAt === "string" && obj.createdAt ? obj.createdAt : nowIso;
-    const updatedAt = typeof obj.updatedAt === "string" && obj.updatedAt ? obj.updatedAt : createdAt;
-
-    out.push({
-      id,
-      kind: "school",
-      title: rawTitle || "學校考試",
-      examDate,
-      scope,
-      status: obj.status === "archived" ? "archived" : "active",
-      createdAt,
-      updatedAt,
-    });
-  }
-
-  return { plans: out, needsIdBackfill };
-}
-
-/** 解析存在 localStorage 的未登入學校考試清單；格式不合法的單筆會略過 */
-export function parseGuestSchoolPlansPayload(raw: unknown): SchoolPlan[] {
-  return parseGuestSchoolPlansPayloadWithMeta(raw).plans;
 }

@@ -8,7 +8,7 @@ interface HomeFirstVisitProps {
 
 /**
  * 首頁首次進站三選一的 server 包裝（A-2／N1）：
- * - 未登入：零資料庫查詢，由 client 依 localStorage 判斷是否已選過或已有暫存目標
+ * - 未登入：零資料庫查詢，由 client 依 localStorage 判斷是否已選過（目標需登入才能建立，選完提示登入）
  * - 已登入：共用 getUserPlans() 的 React.cache()（與 HomePlanCard 同一次查詢，淨新增 0 查詢）；
  *   已有任一進行中目標或資料表不可用時直接不顯示
  */
