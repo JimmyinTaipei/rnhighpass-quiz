@@ -1,11 +1,10 @@
 import { Suspense } from "react";
-import { HomeDashboardView } from "@/components/home/HomeDashboardView";
+import { HomeDashboardView, homeDateLabel } from "@/components/home/HomeDashboardView";
 import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
-import type { HomeStatsData } from "@/components/home/HomeStats";
 import { HomeTodayCard } from "@/components/home/HomeTodayCard";
 import type { WeakRow } from "@/components/home/HomeWeakCard";
 import { HomePlanCard } from "@/components/plan/HomePlanCard";
-import { parsePeriod } from "@/lib/dashboard";
+import { computeWeekCompare, parsePeriod } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
 import { getAnswerData } from "@/lib/data";
 import { loadReviewSchedule } from "@/lib/notebook-data";
@@ -37,16 +36,8 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
     wrong: c.wrongQuestions,
   }));
 
-  // 完全沒作答過：不放空的數字卡
-  const stats: HomeStatsData | null =
-    states.length === 0
-      ? null
-      : {
-          answered: dashboard.kpi.answered,
-          accuracy: dashboard.kpi.accuracy,
-          wrong: dashboard.daily.reduce((n, d) => n + d.wrong, 0),
-          daily: dashboard.daily.map((d) => ({ label: d.label, total: d.correct + d.wrong })),
-        };
+  // 完全沒作答過：不放空的「這週」卡；上週的數字用同一份 user_activity.days，不新增查詢
+  const stats = states.length === 0 ? null : computeWeekCompare(dash.activity);
 
   return (
     <HomeDashboardView
@@ -66,6 +57,7 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
           weak={weak[0] ? { id: weak[0].id, label: weak[0].label, wrong: weak[0].wrong } : null}
           plan={national}
           answerEntries={scopedEntries}
+          dateLabel={homeDateLabel(todayIso)}
         />
       }
       stats={stats}
@@ -81,10 +73,8 @@ export function HomeLoggedInSkeleton() {
     <div aria-hidden className="grid grid-cols-12 gap-3 md:gap-4">
       <div className={`${box} order-2 col-span-12 h-40 md:order-1 md:col-span-6 md:h-56 lg:col-span-5`} />
       <div className={`${box} order-1 col-span-12 h-48 md:order-2 md:col-span-6 md:h-56 lg:col-span-7`} />
-      <div className={`${box} order-3 col-span-4 h-20`} />
-      <div className={`${box} order-3 col-span-4 h-20`} />
-      <div className={`${box} order-3 col-span-4 h-20`} />
-      <div className={`${box} order-6 col-span-12 h-28`} />
+      <div className={`${box} order-3 col-span-12 hidden h-24 md:block`} />
+      <div className={`${box} order-5 col-span-12 h-28`} />
     </div>
   );
 }

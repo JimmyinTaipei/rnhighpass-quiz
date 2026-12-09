@@ -32,7 +32,8 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-      <h1 className="text-display font-bold text-ink-strong">刷題</h1>
+      {/* 手機：分段切換已選「刷題」，大標題只留給螢幕閱讀器（批次 27a） */}
+      <h1 className="text-display font-bold text-ink-strong max-md:sr-only">刷題</h1>
       <p className="mt-1 mb-5 text-ui text-ink-muted">
         選好條件，<span className="lg:hidden">下方</span>
         <span className="hidden lg:inline">右邊</span>會即時顯示符合的題數

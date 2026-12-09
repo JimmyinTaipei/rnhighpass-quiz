@@ -1,4 +1,8 @@
+import { BarColumn } from "@/components/ui/bar-chart";
 import type { ChapterTrend } from "@/lib/content";
+
+/** 逐年小長條的繪圖區高度（px）= h-16；數字放進長條裡，放不下才放上方（ui-system「圖表」） */
+const TREND_PLOT_PX = 64;
 
 interface ChapterTrendBarProps {
   trend: ChapterTrend;
@@ -87,28 +91,15 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
             >
               {tenYears.map((item) => {
                 const isRecent = item.year >= recentYears[0];
-                const pct =
-                  item.count > 0
-                    ? Math.max(12, Math.round((item.count / maxYearCount) * 100))
-                    : 4;
                 return (
-                  <div
+                  <BarColumn
                     key={item.year}
+                    value={item.count}
+                    max={maxYearCount}
+                    plotPx={TREND_PLOT_PX}
+                    fill={item.count === 0 ? "bg-line" : isRecent ? "bg-subj-accent" : "bg-fill-strong"}
                     title={`${item.year} 年　${item.count} 題`}
-                    className="flex h-full min-w-0 flex-1 flex-col items-center justify-end"
-                  >
-                    <span className="text-meta leading-none tabular-nums text-ink-muted">{item.count}</span>
-                    <div
-                      className={`mt-0.5 w-full rounded-chip ${
-                        item.count === 0
-                          ? "bg-line"
-                          : isRecent
-                            ? "bg-subj-accent"
-                            : "bg-fill-strong"
-                      }`}
-                      style={{ height: `calc((100% - 1rem) * ${pct} / 100)` }}
-                    />
-                  </div>
+                  />
                 );
               })}
             </div>

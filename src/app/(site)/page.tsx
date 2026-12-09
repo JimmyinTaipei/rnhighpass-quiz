@@ -4,7 +4,7 @@ import { GuestHomePlanCard, HomePlanCardEmpty, HomePlanCardView } from "@/compon
 import { Card, Notice } from "@/components/ui/primitives";
 import { FirstVisitCardView } from "@/components/home/FirstVisitCard";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
-import { HomeDashboardView, HomeFrame, HomeGuestView } from "@/components/home/HomeDashboardView";
+import { HomeDashboardView, HomeFrame, HomeGuestView, homeDateLabel } from "@/components/home/HomeDashboardView";
 import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
 import { HomeLoggedIn, HomeLoggedInSkeleton } from "@/components/home/HomeLoggedIn";
 import { HomeTodayCard } from "@/components/home/HomeTodayCard";
@@ -229,12 +229,13 @@ export default async function Home(props: PageProps<"/">) {
                 plan={demoPlan}
                 answerEntries={demoAnswerEntries}
                 demoContinue={{ label: "內外 Ch05 呼吸系統", href: "/subjects" , updatedAt: 1 }}
+                dateLabel={homeDateLabel(todayIso)}
               />
             }
             stats={{
               answered: 128,
               accuracy: 72,
-              wrong: 31,
+              prev: { answered: 94, accuracy: 78 },
               daily: [
                 ["12/3", 14],
                 ["12/4", 28],
@@ -266,6 +267,7 @@ export default async function Home(props: PageProps<"/">) {
                 answerEntries={demoAnswerEntries}
                 loginNext={wasRedirected ? nextPath : undefined}
                 loginFirst={wasRedirected}
+                dateLabel={homeDateLabel(todayIso)}
               />
             }
             goal={guestGoal}

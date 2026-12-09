@@ -311,11 +311,24 @@ iPad 從主畫面（standalone）開啟網站時，系統會在狀態列下方�
 | 項目 | 規則 |
 |---|---|
 | 材質底 | `bg-card/94` ＋ `backdrop-blur-md`。94% 是量過的：夜晚天空（最深的 `#121E3A`）上 `text-ink-muted` 對比 4.5:1，再透明就不過 WCAG AA。深色模式同一份寫法。「降低透明度」偏好由 `globals.css` 統一改成實心、拿掉模糊 |
-| 數量 | **一個畫面最多 8 張模糊卡**（每張都是一層 backdrop-filter）。首頁已登入版剛好 8 張（目標、今天做這些、三張數字卡、近 7 天長條圖、弱點章節、快速前往），要加新卡就得先合併掉一張。頁尾的隱私說明／更新紀錄用實心 `bg-card/94`，不加模糊 |
-| 大小 | 欄寬 12 格：目標 5＋今天做這些 7（md 各 6）；三張數字各 2＋長條圖 6；弱點章節 7＋快速前往 5。手機（<md）單欄，數字三格一列，不放長條圖與弱點章節 |
+| 數量 | **一個畫面最多 8 張模糊卡**（每張都是一層 backdrop-filter）。首頁已登入版電腦、iPad 剛好 5 張（目標、今天做這些、這週、弱點章節、快速前往；批次 27 把三張數字卡與長條圖合成一張「這週」），手機 3 張，要加新卡就得先合併掉一張。頁尾的隱私說明／更新紀錄用實心 `bg-card/94`，不加模糊 |
+| 大小 | 欄寬 12 格：目標 5＋今天做這些 7（md 各 6）；「這週」整列 12；弱點章節 7＋快速前往 5。手機（<md）單欄：今天做這些 → 目標 → 快速前往，**不放數字、長條圖與弱點章節**（批次 27a，快速前往在 iPhone 13 不用捲就看得到） |
 | 整張可點 | 標題用 `DashCardTitle href`：標題旁出現 ›，連結用 `::after` 撐滿整張卡；焦點外框畫在整張卡上。卡片裡獨立的按鈕、連結要放在標題**之後**（DOM 順序），而且自己要 `relative`（`LinkButton`、`buttonClass` 已經是）；右上動作放 `DashCardTitle action`。整張卡的連結只能有一個，裡面再有連結要各自去不同的頁 |
 | 按鈕 | 主要動作在右（見第十三節）。一個畫面一顆 primary：「今天做這些」第一列是 primary，其餘 `soft` |
-| 標題列 | 縮小靠左（`text-display`），右邊放日期；字色用 `--hb-ink`／`--hb-ink-muted`（`globals.css` `.home-stage`），夜晚天空上自動改淺色 |
+| 標題列 | 縮小靠左（`text-display`），右邊放日期（md 以上）。**手機**（批次 27a）：頂欄已寫「多保命護理測驗」，標題列只留 `sr-only` 的 h1，日期移到「今天做這些」（未登入是「開始讀書」）卡標題右邊；字色用 `--hb-ink`／`--hb-ink-muted`（`globals.css` `.home-stage`），夜晚天空上自動改淺色 |
 | 背景 | `HomeBackdrop` 是 `position: fixed`，外層 `.home-stage` 用 `clip-path: inset(0)` 剪回內容欄；海浪貼在畫面底（手機在底部頁籤上方，用 `--chrome-bottom`）。內容底部留 `--hb-wave-h`。不用 `background-attachment: fixed`（iOS Safari 不支援）。電腦、平板不放漂浮封面（會被卡片蓋住），只留手機從海裡探頭的兩本 |
 | 天空 | 淺色模式依台灣時間分四段（早晨 05–10、白天 11–15、傍晚 16–18、夜晚 19–04），`HomeBackdrop` 加 `data-sky`；顏色變數用 `@property` 註冊，換段時 600ms 漸變。深色模式不套。預覽：`?demo-sky=morning|day|dusk|night`（只在 `next dev`） |
-| 預覽 | `?demo-dashboard=1` 用假資料填滿「今天做這些」與數字卡（可與 `?demo-plan=active|mixed|empty` 併用）；只在 `next dev` 有效 |
+| 「這週」卡 | 批次 27b，電腦、iPad 才有。左：近 7 天每日作答長條（數字放長條裡，見第十七節）；右：作答題數、正確率，各附「上週」與 ▲▼ 差（▲ `text-correct-ink`、▼ `text-incorrect-ink`，一定帶符號與數字；持平不上色）。上週用 `user_activity.days` 再前 7 天（`computeWeekCompare`），不新增查詢；沒有上週資料只顯示這週；這週與上週都沒作答時整張不出現。不放「答錯題次」（和「今天該複習」重複） |
+| 預覽 | `?demo-dashboard=1` 用假資料填滿「今天做這些」與「這週」卡（可與 `?demo-plan=active|mixed|empty` 併用）；只在 `next dev` 有效 |
+
+## 十七、圖表（批次 27，2026-12-09）
+
+**長條上的數字**（`src/components/ui/bar-chart.tsx` 的 `BarColumn`；規則函式在 `src/lib/bar-chart.ts`，測試 `scripts/test-bar-chart.ts`）
+
+1. **數字放在長條裡面（靠上）**；長條實際高度小於「數字高度＋上下各 2px」（13px 字級 → 17px）時，才放在長條上方。例：最高 6 題、繪圖區 64px，2 題（21px）、1 題（11px → 放上方）、0 題（2px 細線，放上方）
+2. **判斷用長條實際高度**（依 `value / max × 繪圖區 px` 算出來），不靠數值大小猜；同一個 1，最大值是 2 時在裡面、最大值是 40 時在上方
+3. 有值的長條最矮 4px，0 畫成 2px 細線；繪圖區高度不小於 `BAR_PLOT_MIN_PX`（放上方的數字也塞得進去）
+4. **對比**：數字一律 `text-ink-strong`。2026-12-09 逐色量過：淺色模式（`#1C1C1E`）對灰色長條 13.4:1、各考科 accent 7.1–7.5（BM／FA／MS）與 5.3–5.5（OP／PC／品牌藍）；深色模式（`#F0F3F8`）對灰色長條 8.8:1、各考科與品牌 accent 4.6–4.8，皆 ≥ 4.5:1。不要在彩色長條上用 `text-ink-muted` 或 `text-on-deep`（白字在淺色 accent 上只有 2.3–3.2:1）
+5. 套用：考點地圖逐年小長條（`ChapterTrendBar`）、首頁「這週」。**沒有在長條上標數字**的圖不套這條：`DailyChart`、`UsageChart`、管理頁使用統計只有軸上刻度，數值在 hover 提示與螢幕閱讀器表格，維持原樣
+
+新增有數字的長條圖一律用 `BarColumn`，不要自己算高度與位置

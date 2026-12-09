@@ -27,6 +27,8 @@ interface HomeTodayCardProps {
   loginFirst?: boolean;
   /** 只給本機開發預覽（?demo-dashboard=1）：直接指定「繼續上次」，不讀 localStorage */
   demoContinue?: ContinueCandidate | null;
+  /** 「12月9日 週三」：手機的首頁標題列不再放日期，改顯示在卡片標題右邊（md 以上標題列仍有日期，這裡隱藏） */
+  dateLabel?: string;
 }
 
 function TodayRow({
@@ -69,6 +71,7 @@ export function HomeTodayCard({
   loginNext,
   loginFirst = false,
   demoContinue,
+  dateLabel,
 }: HomeTodayCardProps) {
   const detected = useContinueCandidate(plan, answerEntries);
   const resume = demoContinue === undefined ? detected : demoContinue;
@@ -110,7 +113,13 @@ export function HomeTodayCard({
 
   return (
     <DashCard className="flex h-full flex-col">
-      <DashCardTitle>{isLoggedIn ? "今天做這些" : "開始讀書"}</DashCardTitle>
+      <DashCardTitle
+        action={
+          dateLabel && <span className="text-meta font-medium text-ink-muted tabular-nums md:hidden">{dateLabel}</span>
+        }
+      >
+        {isLoggedIn ? "今天做這些" : "開始讀書"}
+      </DashCardTitle>
 
       {isLoggedIn && rows.length === 0 ? (
         <div className="flex flex-1 flex-col justify-center gap-3">
