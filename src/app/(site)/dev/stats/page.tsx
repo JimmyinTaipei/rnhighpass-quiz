@@ -28,9 +28,8 @@ import { subjectGroup } from "@/lib/subject-groups";
  */
 export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">) {
   if (process.env.NODE_ENV !== "development") notFound();
-  // ?seconds=section 看作答秒數的 B 案（獨立小卡）；?case=no-seconds 期間內沒有計時；?case=unmarked 錯題都沒標；?case=empty 沒有錯題
+  // ?case=no-seconds 期間內沒有計時；?case=unmarked 錯題都沒標；?case=empty 沒有錯題
   const sp = await props.searchParams;
-  const secondsLayout = sp.seconds === "section" ? "section" : "tile";
   const demoCase = typeof sp.case === "string" ? sp.case : "";
 
   const [subjects, chapters, totalByChapter] = await Promise.all([
@@ -110,7 +109,14 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
       }),
     ),
   };
-  const reasons = computeMistakeReasons(states);
+  // 假資料的科目：依題號輪流分到前 3 科（看「最多：某科 N」小字）
+  const subjectOrder = [...subjects].sort((a, b) => a.order_index - b.order_index).map((s) => s.id);
+  const reasons = computeMistakeReasons(
+    states,
+    (id) => subjectOrder[Number(id.split("_")[1]) % 3] ?? null,
+    subjectOrder,
+  );
+  const subjectNames = new Map(subjects.map((s) => [s.id, s.name]));
   const seconds = computeAnswerSeconds(states, activity, period);
 
   const dashboard: DashboardData = {
@@ -176,12 +182,12 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
         <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
-        <Dashboard data={dashboard} rangeHref={() => "/dev/stats"} subjectId={subjectId} secondsLayout={secondsLayout} />
+        <Dashboard data={dashboard} rangeHref={() => "/dev/stats"} subjectId={subjectId} />
       </Card>
 
       {reasons.total > 0 && (
         <Card>
-          <MistakeReasonsCard data={reasons} />
+          <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
         </Card>
       )}
 

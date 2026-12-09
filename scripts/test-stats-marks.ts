@@ -123,6 +123,26 @@ test("1b. 沒有錯題／舊資料沒有 marks", () => {
   assert.equal(old.unmarked, 1);
 });
 
+test("1c. 每個原因題數最多的科目（連結帶 subject）", () => {
+  const a1 = mk({ marks: MARK_CONCEPT });
+  const a2 = mk({ marks: MARK_CONCEPT });
+  const b1 = mk({ marks: MARK_CONCEPT | MARK_FORGOT });
+  const b2 = mk({ marks: 0 });
+  const slipB = mk({ marks: MARK_SLIP });
+  const subj = new Map([[a1.questionId, "S1"], [a2.questionId, "S1"], [b1.questionId, "S2"], [b2.questionId, "S2"], [slipB.questionId, "S2"]]);
+  const r = stats.computeMistakeReasons([a1, a2, b1, b2, slipB], (id) => subj.get(id) ?? null, ["S1", "S2"]);
+  const top = Object.fromEntries(r.rows.map((x) => [x.bit, x.top]));
+  assert.deepEqual(top[MARK_CONCEPT], { subjectId: "S1", count: 2 });
+  assert.deepEqual(top[MARK_FORGOT], { subjectId: "S2", count: 1 });
+  assert.equal(top[MARK_UNREAD], null);
+  assert.deepEqual(r.unmarkedTop, { subjectId: "S2", count: 1 }); // 手滑不算
+  // 同數時取科目順序前面的
+  const t = stats.computeMistakeReasons([a1, b1], (id) => subj.get(id) ?? null, ["S2", "S1"]);
+  assert.deepEqual(t.rows.find((x) => x.bit === MARK_CONCEPT)?.top, { subjectId: "S2", count: 1 });
+  // 沒給 subjectOf：top 都是 null
+  assert.equal(stats.computeMistakeReasons([a1]).rows[0].top, null);
+});
+
 test("2. 平均秒數：timedCount 為 0 不顯示 0 秒", () => {
   const a = activity([[98, 10, 2, 0, 0], [99, 8, 1, 0, 0]]);
   const r = stats.computeAnswerSeconds([], a, period(90, 100));

@@ -10,10 +10,17 @@ import {
 import { currentMistakeIds, type QuestionState, type UserActivity } from "./answer-state";
 import type { DashboardPeriod } from "./dashboard";
 
+/** 某個原因（或未標記）題數最多的科目：錯題本一次只顯示一科，連結帶這科，點進去的數字才對得上 */
+export interface TopSubject {
+  subjectId: string;
+  count: number;
+}
+
 export interface MistakeReasonRow {
   bit: ErrorReasonBit;
   label: string;
   count: number;
+  top: TopSubject | null;
 }
 
 export interface MistakeReasons {
@@ -23,14 +30,37 @@ export interface MistakeReasons {
   rows: MistakeReasonRow[];
   /** 目前錯題中，1–4 錯因都沒標的題數 */
   unmarked: number;
+  unmarkedTop: TopSubject | null;
   /** 最近一次答錯、但標了「手滑點錯」而不在錯題本的題數 */
   slip: number;
 }
 
-/** 目前錯題本（排除手滑）依錯因統計；一題可以同時計入多個原因 */
-export function computeMistakeReasons(states: QuestionState[]): MistakeReasons {
+/** 題數最多的科目；同數取 subjectOrder 較前面的（與錯題本 busiestSubject 一致） */
+function topOf(counts: Map<string, number>, subjectOrder: readonly string[]): TopSubject | null {
+  let best: TopSubject | null = null;
+  for (const id of subjectOrder) {
+    const c = counts.get(id) ?? 0;
+    if (c > (best?.count ?? 0)) best = { subjectId: id, count: c };
+  }
+  return best;
+}
+
+/**
+ * 目前錯題本（排除手滑）依錯因統計；一題可以同時計入多個原因。
+ * subjectOf／subjectOrder 有給時，另算每個原因題數最多的科目（連結用）。
+ */
+export function computeMistakeReasons(
+  states: QuestionState[],
+  subjectOf?: (questionId: string) => string | null,
+  subjectOrder: readonly string[] = [],
+): MistakeReasons {
   const ids = new Set(currentMistakeIds(states));
-  const rows: MistakeReasonRow[] = ERROR_REASON_OPTIONS.map((opt) => ({ bit: opt.bit, label: opt.label, count: 0 }));
+  const rows: MistakeReasonRow[] = ERROR_REASON_OPTIONS.map((opt) => ({ bit: opt.bit, label: opt.label, count: 0, top: null }));
+  const bySubject = rows.map(() => new Map<string, number>());
+  const unmarkedBySubject = new Map<string, number>();
+  const bump = (m: Map<string, number>, k: string | null) => {
+    if (k) m.set(k, (m.get(k) ?? 0) + 1);
+  };
   let total = 0;
   let unmarked = 0;
   let slip = 0;
@@ -39,12 +69,22 @@ export function computeMistakeReasons(states: QuestionState[]): MistakeReasons {
     if (!s.lastCorrect && hasSlipMark(marks)) slip += 1;
     if (!ids.has(s.questionId)) continue;
     total += 1;
-    if (!hasAnyReasonMark(marks)) unmarked += 1;
-    for (const row of rows) {
-      if ((marks & row.bit) !== 0) row.count += 1;
+    const subject = subjectOf ? subjectOf(s.questionId) : null;
+    if (!hasAnyReasonMark(marks)) {
+      unmarked += 1;
+      bump(unmarkedBySubject, subject);
     }
+    rows.forEach((row, i) => {
+      if ((marks & row.bit) !== 0) {
+        row.count += 1;
+        bump(bySubject[i], subject);
+      }
+    });
   }
-  return { total, rows, unmarked, slip };
+  rows.forEach((row, i) => {
+    row.top = topOf(bySubject[i], subjectOrder);
+  });
+  return { total, rows, unmarked, unmarkedTop: topOf(unmarkedBySubject, subjectOrder), slip };
 }
 
 export interface AnswerSeconds {

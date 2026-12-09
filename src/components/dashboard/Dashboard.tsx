@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Flame, RotateCcw, Tag } from "lucide-react";
 import { Badge, Button, Chip, FOCUS, LinkButton, ProgressBar, SectionTitle, Stat, TextField } from "@/components/ui/primitives";
 import { CUSTOM_MAX_DAYS, WEAK_SPOT_MIN, dayInputValue, type DashboardData, type DashboardRange } from "@/lib/dashboard";
-import { formatSeconds, type AnswerSeconds } from "@/lib/stats-marks";
+import { formatSeconds } from "@/lib/stats-marks";
 import { cn } from "@/lib/utils";
 import { DailyChart } from "./DailyChart";
 import { taipeiDay } from "@/lib/spaced-review";
@@ -10,9 +10,9 @@ import { stripQuestionLinks } from "@/components/mock-exam/RichText";
 
 const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部", custom: "自訂" };
 
-function Tile({ label, value, sub, className }: { label: string; value: string; sub?: React.ReactNode; className?: string }) {
+function Tile({ label, value, sub }: { label: string; value: string; sub?: React.ReactNode }) {
   return (
-    <div className={cn("min-w-0 rounded-card bg-inset p-3", className)}>
+    <div className="min-w-0 rounded-card bg-inset p-3">
       <Stat value={value} label={label} hint={sub} />
     </div>
   );
@@ -29,26 +29,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 const NO_SECONDS_TEXT = "從 12/9 開始記錄作答秒數";
 
-/** 答對／答錯最後一次作答的平均秒數對照（某一組沒有資料就不列） */
-function secondsCompare(seconds: AnswerSeconds) {
-  const parts: string[] = [];
-  if (seconds.correct.avg != null) parts.push(`答對 ${formatSeconds(seconds.correct.avg)}`);
-  if (seconds.wrong.avg != null) parts.push(`答錯 ${formatSeconds(seconds.wrong.avg)}`);
-  return parts;
-}
-
-/** 統計頁頂端的錯題分析儀表板。secondsLayout：A「tile」第五格、B「section」獨立一張小卡（待使用者選定） */
-export function Dashboard({
-  data,
-  rangeHref,
-  subjectId,
-  secondsLayout = "tile",
-}: {
-  data: DashboardData;
-  rangeHref: (r: DashboardRange) => string;
-  subjectId?: string | null;
-  secondsLayout?: "tile" | "section";
-}) {
+/** 統計頁頂端的錯題分析儀表板；作答秒數是數字區下面獨立一張小卡（批次 28，使用者選 B） */
+export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData; rangeHref: (r: DashboardRange) => string; subjectId?: string | null }) {
   const { kpi } = data;
   const delta = kpi.accuracyDelta;
   const maxSubject = Math.max(1, ...data.mistakesBySubject.map((s) => s.count));
@@ -57,7 +39,6 @@ export function Dashboard({
   const today = taipeiDay(new Date());
   const { seconds } = data;
   const hasSeconds = seconds.avgSeconds != null;
-  const compare = secondsCompare(seconds);
 
   return (
     <div className="flex flex-col gap-4">
@@ -101,7 +82,7 @@ export function Dashboard({
         </form>
       )}
 
-      <div className={cn("grid grid-cols-2 gap-3", secondsLayout === "tile" ? "md:grid-cols-5" : "md:grid-cols-4")}>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Tile label={`${rangeLabel}作答`} value={`${kpi.answered}`} sub="題次" />
         <Tile
           label={`${rangeLabel}正確率`}
@@ -141,38 +122,9 @@ export function Dashboard({
             )
           }
         />
-        {secondsLayout === "tile" && (
-          <Tile
-            className="max-md:col-span-2"
-            label={`${rangeLabel}平均每題`}
-            value={hasSeconds ? formatSeconds(seconds.avgSeconds ?? 0) : "—"}
-            sub={
-              hasSeconds ? (
-                compare.length > 0 ? (
-                  <>
-                    {compare.map((c) => (
-                      <span key={c} className="block">
-                        {c}
-                      </span>
-                    ))}
-                  </>
-                ) : (
-                  `${seconds.timedCount} 題次有計時`
-                )
-              ) : (
-                NO_SECONDS_TEXT
-              )
-            }
-          />
-        )}
       </div>
 
-      {secondsLayout === "tile" && hasSeconds && compare.length > 0 && (
-        <p className="-mt-2 text-meta text-ink-muted">答對、答錯的秒數是每題最後一次作答的秒數（單題最多記 5 分鐘）</p>
-      )}
-
-      {secondsLayout === "section" && (
-        <Section title={`${rangeLabel}作答秒數`}>
+      <Section title={`${rangeLabel}作答秒數`}>
           {hasSeconds ? (
             <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
               <Stat value={formatSeconds(seconds.avgSeconds ?? 0)} label="平均每題" />
@@ -184,13 +136,12 @@ export function Dashboard({
               )}
             </div>
           ) : (
-            <p className="text-ui text-ink-muted">{NO_SECONDS_TEXT}</p>
+            <p className="text-ui text-ink">{NO_SECONDS_TEXT}</p>
           )}
           {hasSeconds && (
             <p className="mt-2 text-meta text-ink-muted">答對、答錯的秒數是每題最後一次作答的秒數（單題最多記 5 分鐘）</p>
           )}
-        </Section>
-      )}
+      </Section>
 
       <Section
         title={

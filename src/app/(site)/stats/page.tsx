@@ -4,7 +4,7 @@ import { computeChapterStats } from "@/lib/quiz-utils";
 import { requireUser } from "@/lib/auth";
 import { dayInputValue, parsePeriod, type DashboardRange } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
-import { busiestSubject, currentMistakeIds } from "@/lib/notebook";
+import { busiestSubject, currentMistakeIds, subjectIdOf } from "@/lib/notebook";
 import { questionCountText } from "@/lib/question-sets";
 import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
@@ -61,7 +61,16 @@ export default async function StatsPage(props: PageProps<"/stats">) {
   const subject = subjects.find((s) => s.id === subjectId);
 
   const weak = weakArticles(currentMistakeIds(states));
-  const reasons = computeMistakeReasons(states);
+  const subjectOrder = [...subjects].sort((a, b) => a.order_index - b.order_index).map((s) => s.id);
+  const reasons = computeMistakeReasons(
+    states,
+    (id) => {
+      const q = questionById.get(id);
+      return q ? subjectIdOf(q, chapterById) : null;
+    },
+    subjectOrder,
+  );
+  const subjectNames = new Map(subjects.map((s) => [s.id, s.name]));
 
   const statByChapter = new Map(stats.map((s) => [s.chapterId, s]));
   const subjectChapters = chapters
@@ -106,7 +115,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
 
       {states.length > 0 && reasons.total > 0 && (
         <Card>
-          <MistakeReasonsCard data={reasons} />
+          <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
         </Card>
       )}
 
