@@ -13,6 +13,7 @@ import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
 import { BackButton } from "@/components/shell/TitleBack";
+import { useRegisterBackOverride } from "@/components/shell/BackOverride";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 
 interface ReadingSidebarProps {
@@ -23,6 +24,14 @@ interface ReadingSidebarProps {
   questionCounts: [number, number][];
   /** 當前章節的節點樹，來自 chapters/@tree 這個平行路由 slot */
   children: React.ReactNode;
+}
+
+/**
+ * 章節頁返回鍵的文字（批次 27d）。使用者暫定「回章節頁」；備案「<科名>全部章節」（例：藥理全部章節）。
+ * 兩種寫法都截圖給使用者選，選定後把另一種刪掉。
+ */
+function chapterBackLabel(_subjectName: string): string {
+  return "回章節頁";
 }
 
 /**
@@ -46,6 +55,11 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   const currentChapterLabel = chapter ? `${chapter.chapter_no} ${chapter.title}` : "";
   const [drawer, setDrawer] = useState(false);
   const activeId = useTopicScrollSpy(pathname);
+
+  // 返回鍵一律回該科的科目頁（章節列表），不看瀏覽紀錄：用下拉換章會累積很多歷史，回上一頁只會在章之間來回
+  useRegisterBackOverride(
+    subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: chapterBackLabel(subject.name) } : null,
+  );
 
   useEffect(() => {
     if (!chapter || !subject) return;

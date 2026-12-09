@@ -16,7 +16,8 @@ const BTN =
  *   其餘頁面放在標題左邊或內容卡外面的左上角（float：標題捲出畫面後左上角浮出一顆圓角按鈕）
  * - 手機（md 以下）用 MobileTopBar 的返回鍵，這顆預設 md 以上才出現，要換顯示範圍用 show 覆蓋
  * - 分區首頁（parentOf 是 null）不出現
- * - 行為同 useBackLink：站內有上一頁就回上一頁（保留捲動位置），否則到上一層
+ * - 行為同 useBackLink：站內有上一頁就回上一頁（保留捲動位置），否則到上一層；
+ *   例外：章節頁登記了固定去處（BackOverride），一律回該科的科目頁，按鈕寫去處的名稱
  *   （網址帶 returnTo 的比較表，改回搜尋結果）
  */
 export function BackButton({
@@ -31,7 +32,7 @@ export function BackButton({
   /** 標題捲出畫面後浮出一顆按鈕（只給沒有目錄的頁面） */
   float?: boolean;
 }) {
-  const { parent, onClick } = useBackLink();
+  const { parent, onClick, fixed } = useBackLink();
   const slot = useRef<HTMLDivElement>(null);
   const [out, setOut] = useState(false);
   const [left, setLeft] = useState(12);
@@ -61,9 +62,9 @@ export function BackButton({
   if (!parent) return null;
 
   const button = (
-    <Link href={parent.href} onClick={onClick} title="回到上一頁" className={cn(BTN, FOCUS)}>
+    <Link href={parent.href} onClick={onClick} title={fixed ? `回到${parent.label}` : "回到上一頁"} className={cn(BTN, FOCUS)}>
       <ArrowLeft size={18} aria-hidden />
-      返回
+      {fixed ? parent.label : "返回"}
     </Link>
   );
 

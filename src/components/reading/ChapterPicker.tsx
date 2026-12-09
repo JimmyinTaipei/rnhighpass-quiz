@@ -88,12 +88,8 @@ export function ChapterPicker({
         className="flex min-h-9 w-full items-start gap-1.5 rounded-btn border border-line-strong bg-card px-2.5 py-1.5 text-left text-ui font-semibold text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-1.5">
-            <span>
-              {current?.chapterNo} {current?.title}
-            </span>
-            <SchoolPlanChapterBadge chapterId={currentId} compact />
-          </span>
+          {/* 學校考試標記不放在這裡（批次 27d）：改放右邊內容區章標題右側；下拉選單的選項仍保留 ◎ 圖示 */}
+          {current?.chapterNo} {current?.title}
         </span>
         <ChevronDown
           size={16}
