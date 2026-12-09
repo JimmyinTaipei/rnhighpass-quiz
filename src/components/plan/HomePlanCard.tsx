@@ -1,4 +1,3 @@
-import { GuestPlanAdoptCard } from "@/components/plan/GuestPlanAdoptCard";
 import {
   GuestHomePlanCard,
   HomePlanCardEmpty,
@@ -17,14 +16,14 @@ import type { ExamGroupId } from "@/lib/subject-groups";
 
 /**
  * 首頁「我的目標」卡（D-2～D-4／A-1）：
- * - 未登入：讀本機 localStorage 國考與進行中學校考試；有任一目標即顯示，沒有則顯示單行設定引導
+ * - 未登入：顯示「登入後設定考試目標」說明卡（目標需登入才能建立）
  * - 已登入、無任何進行中目標：顯示單行引導連到 /plan/new
  * - 已登入、有進行中目標：單次讀 getUserPlans() ＋既有 getAnswerData()，同卡顯示國考列＋學校考試（最多 3 列，其餘收合）
  */
 export async function HomePlanCard() {
   const todayIso = todayTaipeiIso();
   const user = await getCurrentUser();
-  if (!user) return <GuestHomePlanCard todayIso={todayIso} />;
+  if (!user) return <GuestHomePlanCard />;
 
   const [plansResult, answerData] = await Promise.all([
     getUserPlans(),
@@ -37,10 +36,7 @@ export async function HomePlanCard() {
   const { national, activeSchool } = plansResult;
   if (!national && activeSchool.length === 0) {
     return (
-      <>
-        <GuestPlanAdoptCard className="w-full" />
-        <HomePlanCardEmpty />
-      </>
+      <HomePlanCardEmpty />
     );
   }
 
@@ -61,14 +57,11 @@ export async function HomePlanCard() {
   });
 
   return (
-    <>
-      <GuestPlanAdoptCard className="w-full" />
-      <HomePlanCardView
-        plan={national}
-        schoolPlans={activeSchool}
-        answerEntries={toCompactAnswerEntries(scopedStates)}
-        todayIso={todayIso}
-      />
-    </>
+    <HomePlanCardView
+      plan={national}
+      schoolPlans={activeSchool}
+      answerEntries={toCompactAnswerEntries(scopedStates)}
+      todayIso={todayIso}
+    />
   );
 }

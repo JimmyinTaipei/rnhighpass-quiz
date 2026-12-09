@@ -172,7 +172,7 @@ export default async function Home(props: PageProps<"/">) {
     </>
   );
 
-  // 我的目標：已登入由 HomeLoggedIn 處理；未登入讀本機 localStorage（開發模式可用 ?demo-plan=active|mixed|empty 預覽）
+  // 我的目標：已登入由 HomeLoggedIn 處理；未登入顯示登入說明卡（開發模式可用 ?demo-plan=active|mixed|empty 預覽）
   const guestGoal = wasRedirected ? null : (
     <>
       {demoPlanParam === "empty" && (
@@ -195,7 +195,7 @@ export default async function Home(props: PageProps<"/">) {
           <Suspense fallback={null}>
             <HomeFirstVisit isLoggedIn={false} todayIso={todayIso} />
           </Suspense>
-          <GuestHomePlanCard todayIso={todayIso} />
+          <GuestHomePlanCard />
         </>
       )}
     </>

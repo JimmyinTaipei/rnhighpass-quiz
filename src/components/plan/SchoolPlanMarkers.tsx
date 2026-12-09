@@ -4,46 +4,33 @@ import { useMemo } from "react";
 import { Target } from "lucide-react";
 import { Badge } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { todayTaipeiIso } from "@/data/exam-calendar";
-import { useGuestSchoolPlans } from "@/lib/guest-plan";
-import { partitionSchoolPlans, schoolPlanMarkerLabel } from "@/lib/plans";
+import { schoolPlanMarkerLabel } from "@/lib/plans";
 import { useIsClient } from "@/lib/use-is-client";
 
 /**
  * 讀取目前進行中學校考試涵蓋的章節對照（chapterId → 考試名稱陣列）。
  * - 已登入：直接讀 ViewerProvider（共用既有 /api/me 單次請求，零新增查詢）
- * - 未登入：讀 localStorage（自動排除已過期／已結束場次）
+ * - 未登入：沒有目標（目標需登入才能建立），回傳空表
  */
 export function useActiveSchoolChapterMap(): Map<number, string[]> {
   const isClient = useIsClient();
   const viewer = useViewer();
-  const guestSchools = useGuestSchoolPlans();
 
   return useMemo(() => {
     const map = new Map<number, string[]>();
     if (!isClient) return map;
 
-    if (viewer.loggedIn) {
-      for (const sp of viewer.activeSchoolPlans) {
-        for (const chId of sp.chapterIds) {
-          const list = map.get(chId) ?? [];
-          list.push(sp.title);
-          map.set(chId, list);
-        }
-      }
-      return map;
-    }
+    if (!viewer.loggedIn) return map;
 
-    const { active } = partitionSchoolPlans(guestSchools, todayTaipeiIso());
-    for (const sp of active) {
-      for (const chId of sp.scope.chapterIds) {
+    for (const sp of viewer.activeSchoolPlans) {
+      for (const chId of sp.chapterIds) {
         const list = map.get(chId) ?? [];
         list.push(sp.title);
         map.set(chId, list);
       }
     }
     return map;
-  }, [isClient, viewer.loggedIn, viewer.activeSchoolPlans, guestSchools]);
+  }, [isClient, viewer.loggedIn, viewer.activeSchoolPlans]);
 }
 
 /**

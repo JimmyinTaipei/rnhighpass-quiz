@@ -8,12 +8,7 @@ import {
 import { deleteMyData } from "@/lib/actions";
 import { clearOutbox } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
-import {
-  clearEndedPromptHistory,
-  clearGuestArchivedNationalPlans,
-  clearGuestPlan,
-  clearGuestSchoolPlans,
-} from "@/lib/guest-plan";
+import { clearEndedPromptHistory } from "@/lib/plan-ended-prompt";
 import {
   clearUserMockExamStorage,
   revokeAdoptedGuestSessionsForUser,
@@ -119,9 +114,6 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                       clearAnswerProgressCache();
                     }
                     markAnswersDirty();
-                    clearGuestPlan();
-                    clearGuestArchivedNationalPlans();
-                    clearGuestSchoolPlans();
                     clearEndedPromptHistory();
                     await Promise.all([viewer.refresh(), favorites?.refresh()]);
                     setText("");

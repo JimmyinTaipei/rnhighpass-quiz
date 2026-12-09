@@ -7,19 +7,13 @@ import { useToast } from "@/components/ui/overlays";
 import { Button, IconButton } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { getNextNationalExam, todayTaipeiIso, type ExamCalendarEntry } from "@/data/exam-calendar";
-import {
-  archiveExpiredGuestSchoolPlans,
-  archiveGuestPlan,
-  hasEndedPromptBeenAsked,
-  markEndedPromptAsked,
-  saveGuestPlan,
-  useGuestPlan,
-} from "@/lib/guest-plan";
+import { removeLegacyGuestPlanKeys } from "@/lib/legacy-guest-plan";
 import {
   archiveExpiredSchoolPlans,
   archiveNationalPlan,
   updateNationalPlanDate,
 } from "@/lib/plan-actions";
+import { hasEndedPromptBeenAsked, markEndedPromptAsked } from "@/lib/plan-ended-prompt";
 import { endedPromptKey, isExamDatePast } from "@/lib/plans";
 import { useIsClient } from "@/lib/use-is-client";
 
@@ -102,13 +96,12 @@ export function ExamEndedBanner({
 
 /**
  * 掛在主站外框的國考目標生命週期元件（D-4、16b）：
- * 1. 未登入階段存在 localStorage 的目標不再於登入後自動寫入帳號，改由首頁／目標頁的 GuestPlanAdoptCard 確認承接
+ * 1. 未登入不能建立目標（批次 26）；舊版留在裝置上的本機目標載入時靜默刪除，不搬、不提示
  * 2. 學校考試日期過後自動歸檔（status 改 archived），不詢問
  * 3. 考試日過後第一次進站顯示一次非阻擋「考完了嗎？」詢問，同一個目標只問一次（記在 localStorage），換頁或重整不再打擾
  */
 export function PlanLifecycle() {
   const viewer = useViewer();
-  const guestPlan = useGuestPlan();
   const isClient = useIsClient();
   const pathname = usePathname();
   const router = useRouter();
@@ -119,12 +112,16 @@ export function PlanLifecycle() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const schoolArchiveAttemptedRef = useRef(false);
 
+  // 0. 舊版未登入本機目標：靜默刪除（只在客戶端載入時跑一次）
+  useEffect(() => {
+    removeLegacyGuestPlanKeys();
+  }, []);
+
   // 1. 學校考試日期過後自動移到「已結束」（status 改 archived），不詢問
   useEffect(() => {
     if (!isClient || viewer.loading) return;
     if (!viewer.loggedIn) {
       schoolArchiveAttemptedRef.current = false;
-      archiveExpiredGuestSchoolPlans(todayTaipeiIso());
       return;
     }
     if (!viewer.hasExpiredSchoolPlans || schoolArchiveAttemptedRef.current) return;
@@ -147,11 +144,9 @@ export function PlanLifecycle() {
   // 2. 判斷是否有考試日已過的進行中目標
   const todayIso = isClient ? todayTaipeiIso() : "";
   const candidate =
-    !isClient || viewer.loading || pathname === "/plan/new"
+    !isClient || viewer.loading || pathname === "/plan/new" || !viewer.loggedIn
       ? null
-      : viewer.loggedIn
-        ? viewer.activePlan
-        : guestPlan;
+      : viewer.activePlan;
 
   const isPast = Boolean(candidate?.examDate && isExamDatePast(candidate.examDate, todayIso));
   const promptKey =
@@ -198,13 +193,6 @@ export function PlanLifecycle() {
 
   const handleArchive = async () => {
     setErrorMessage(null);
-    if (!viewer.loggedIn) {
-      archiveGuestPlan();
-      dismiss();
-      toast("已封存這次國考目標");
-      return;
-    }
-
     setPendingAction("archive");
     try {
       const res = await archiveNationalPlan(candidate.id);
@@ -226,18 +214,6 @@ export function PlanLifecycle() {
     if (!nextExam) {
       dismiss();
       router.push("/plan/new");
-      return;
-    }
-
-    if (!viewer.loggedIn) {
-      if (!guestPlan) {
-        dismiss();
-        router.push("/plan/new");
-        return;
-      }
-      saveGuestPlan({ examDate: nextExam.date, scope: guestPlan.scope });
-      dismiss();
-      toast(`已將考試日期改為 ${nextExam.sitting}（${nextExam.date}）`);
       return;
     }
 

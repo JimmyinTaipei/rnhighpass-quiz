@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlanLoginRequired } from "@/components/plan/PlanLoginRequired";
 import { PlanNewView } from "@/components/plan/PlanNewView";
 import { todayTaipeiIso } from "@/data/exam-calendar";
 import { getAllChapters, getCurrentUser, getSubjects } from "@/lib/data";
@@ -13,12 +14,21 @@ export const metadata: Metadata = {
 /**
  * 建立／修改考試目標（國考＋學校考試，D-2／D-4／A-1）。
  * - 網址支援 ?kind=national|school、?kind=school&edit=<id>
- * - 未登入可先存在本機 localStorage，登入後自動同步到帳號
+ * - 未登入：說明＋登入按鈕（批次 26：目標需登入才能建立）
  */
 export default async function NewPlanPage(props: PageProps<"/plan/new">) {
-  const [searchParams, user, plansResult, subjects, chapters] = await Promise.all([
-    props.searchParams,
-    getCurrentUser(),
+  const [searchParams, user] = await Promise.all([props.searchParams, getCurrentUser()]);
+
+  const rawKindForNext = typeof searchParams.kind === "string" ? searchParams.kind : "";
+  if (!user) {
+    const nextPath =
+      rawKindForNext === "school" || rawKindForNext === "national"
+        ? `/plan/new?kind=${rawKindForNext}`
+        : "/plan/new";
+    return <PlanLoginRequired next={nextPath} title="設定考試目標" />;
+  }
+
+  const [plansResult, subjects, chapters] = await Promise.all([
     getUserPlans(),
     getSubjects(),
     getAllChapters(),
@@ -30,10 +40,8 @@ export default async function NewPlanPage(props: PageProps<"/plan/new">) {
   const initialKind: PlanKind =
     editSchoolPlanId || rawKind === "school" ? "school" : "national";
 
-  const existingNationalPlan = user ? plansResult.national : null;
-  const allUserSchools = user
-    ? [...plansResult.activeSchool, ...plansResult.archivedSchool]
-    : [];
+  const existingNationalPlan = plansResult.national;
+  const allUserSchools = [...plansResult.activeSchool, ...plansResult.archivedSchool];
   const existingSchoolPlan = editSchoolPlanId
     ? (allUserSchools.find((p) => p.id === editSchoolPlanId) ?? null)
     : null;
@@ -44,12 +52,11 @@ export default async function NewPlanPage(props: PageProps<"/plan/new">) {
       editSchoolPlanId={editSchoolPlanId}
       existingNationalPlan={existingNationalPlan}
       existingSchoolPlan={existingSchoolPlan}
-      activeSchoolCount={user ? plansResult.activeSchool.length : 0}
+      activeSchoolCount={plansResult.activeSchool.length}
       subjects={subjects}
       chapters={chapters}
       todayIso={todayTaipeiIso()}
-      isLoggedIn={!!user}
-      tableUnavailable={!!user && plansResult.unavailable}
+      tableUnavailable={plansResult.unavailable}
     />
   );
 }

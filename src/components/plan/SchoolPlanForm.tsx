@@ -21,11 +21,6 @@ import {
   countSittingsInScope,
   scopeRangeLabel,
 } from "@/lib/global-scope";
-import {
-  deleteGuestSchoolPlan,
-  saveGuestSchoolPlan,
-  useGuestSchoolPlans,
-} from "@/lib/guest-plan";
 import { deleteSchoolPlan, saveSchoolPlan } from "@/lib/plan-actions";
 import {
   MAX_ACTIVE_SCHOOL_PLANS,
@@ -37,7 +32,6 @@ import {
   isSchoolScopeFollowGlobal,
   isValidIsoDate,
   SCHOOL_PLAN_QUICK_NAMES,
-  partitionSchoolPlans,
   type SchoolPlan,
   type SchoolPlanScope,
 } from "@/lib/plans";
@@ -53,39 +47,23 @@ interface SchoolPlanFormProps {
   chapters: Chapter[];
   /** 已登入修改模式時由 server 傳入既有學校考試 */
   existingPlan: SchoolPlan | null;
-  /** 網址 ?edit=<id>（未登入時從 localStorage 找到對應目標） */
+  /** 網址 ?edit=<id> */
   editPlanId?: string | null;
-  /** 已登入時目前進行中的學校考試筆數 */
+  /** 目前進行中的學校考試筆數 */
   activeSchoolCount: number;
   /** 由 server 傳入台北今日 YYYY-MM-DD */
   todayIso: string;
-  isLoggedIn: boolean;
   tableUnavailable?: boolean;
 }
 
 /**
  * 建立／修改學校考試目標表單（A-1，/plan/new）：
  * - 欄位：科目（11 科）、名稱（預設「科目名＋期中考」）、章節多選（主章題數）、考試日期（必填）、梯次範圍（跟隨全域／全部）
- * - 未登入存在 localStorage，登入後自動同步；支援修改與刪除
+ * - 只給登入者（未登入的 /plan/new 在頁面層擋下，批次 26）；支援修改與刪除
  * - 即時從 public/quiz-index.json 計算各章主章題數與總題數，不查 Supabase
  */
 export function SchoolPlanForm(props: SchoolPlanFormProps) {
-  const guestPlans = useGuestSchoolPlans();
-  const guestTarget = useMemo(() => {
-    if (props.isLoggedIn || !props.editPlanId) return null;
-    return guestPlans.find((p) => p.id === props.editPlanId) ?? null;
-  }, [props.isLoggedIn, props.editPlanId, guestPlans]);
-
-  const effectivePlan = props.isLoggedIn ? props.existingPlan : guestTarget;
-  const effectiveActiveCount = props.isLoggedIn
-    ? props.activeSchoolCount
-    : partitionSchoolPlans(guestPlans, props.todayIso).active.length;
-
-  const formKey = props.isLoggedIn
-    ? (props.existingPlan?.id ?? "authed-school-new")
-    : (guestTarget?.id ?? (props.editPlanId ? `guest-missing-${props.editPlanId}` : "guest-school-new"));
-
-  if (props.editPlanId && !effectivePlan) {
+  if (props.editPlanId && !props.existingPlan) {
     return (
       <Notice
         tone="warning"
@@ -100,14 +78,7 @@ export function SchoolPlanForm(props: SchoolPlanFormProps) {
     );
   }
 
-  return (
-    <SchoolPlanFormInner
-      key={formKey}
-      {...props}
-      existingPlan={effectivePlan}
-      activeSchoolCount={effectiveActiveCount}
-    />
-  );
+  return <SchoolPlanFormInner key={props.existingPlan?.id ?? "school-new"} {...props} />;
 }
 
 function SchoolPlanFormInner({
@@ -116,7 +87,6 @@ function SchoolPlanFormInner({
   existingPlan,
   activeSchoolCount,
   todayIso,
-  isLoggedIn,
   tableUnavailable = false,
 }: SchoolPlanFormProps) {
   const router = useRouter();
@@ -292,31 +262,6 @@ function SchoolPlanFormInner({
       to: sittingMode === "follow_global" ? null : allRange.to,
     };
 
-    if (!isLoggedIn) {
-      const res = saveGuestSchoolPlan(
-        {
-          planId: existingPlan?.id ?? null,
-          title: cleanTitle,
-          examDate,
-          scope,
-        },
-        todayIso,
-      );
-      if (!res.ok) {
-        setSubmitError(res.reason);
-        return;
-      }
-      toast(
-        res.plan.status === "archived"
-          ? "考試日已過，已移到「已結束」"
-          : isEdit
-            ? "已更新學校考試目標"
-            : "已建立學校考試目標",
-      );
-      router.push("/plan?tab=school");
-      return;
-    }
-
     startTransition(async () => {
       const res = await saveSchoolPlan({
         planId: existingPlan?.id ?? null,
@@ -344,14 +289,6 @@ function SchoolPlanFormInner({
   const handleDelete = () => {
     if (!existingPlan) return;
     setDeleteError(null);
-    if (!isLoggedIn) {
-      deleteGuestSchoolPlan(existingPlan.id);
-      setDeleteOpen(false);
-      toast("已刪除學校考試目標");
-      router.push("/plan?tab=school");
-      return;
-    }
-
     startDelete(async () => {
       const res = await deleteSchoolPlan(existingPlan.id);
       if (!res.ok) {
@@ -372,19 +309,6 @@ function SchoolPlanFormInner({
   return (
     <>
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
-        {!isLoggedIn && (
-          <Notice
-            tone="blue"
-            action={
-              <LinkButton href="/?next=/plan/new?kind=school" variant="plain">
-                前往登入
-              </LinkButton>
-            }
-          >
-            目前未登入，學校考試目標會先存在這台裝置；登入後可確認是否加入帳號並開始記錄各章進度
-          </Notice>
-        )}
-
         {tableUnavailable && (
           <Notice tone="warning">
             目前資料庫尚未啟用考試目標資料表，請稍後再試

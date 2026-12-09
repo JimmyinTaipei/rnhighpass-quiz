@@ -19,7 +19,6 @@ import {
   type ExamCalendarEntry,
 } from "@/data/exam-calendar";
 import { ALL_SITTINGS } from "@/lib/global-scope";
-import { saveGuestPlan, useGuestPlan } from "@/lib/guest-plan";
 import { saveNationalPlan } from "@/lib/plan-actions";
 import {
   countNationalPlanScope,
@@ -39,7 +38,6 @@ interface NationalPlanFormProps {
   existingPlan: UserPlan | null;
   /** 由 server 傳入台北今日 YYYY-MM-DD，避免 SSR／CSR 跨日不一致 */
   todayIso: string;
-  isLoggedIn: boolean;
   /** 正式庫尚未套用 0018_user_plans.sql 時顯示提示，不讓整頁壞掉 */
   tableUnavailable?: boolean;
 }
@@ -57,24 +55,17 @@ function initialSittingFilter(plan: UserPlan | null): SittingFilter | null {
 /**
  * 建立／修改國考目標表單（D-2／D-4，/plan/new 共用）。
  * - 預設下一次考選部公告日期（沒有則空白必填）、最近 5 年、5 科全選
- * - 未登入時目標存在本機 localStorage，登入後自動同步到帳號
+ * - 只給登入者（未登入的 /plan/new 在頁面層擋下，批次 26）
  * - 即時從 public/quiz-index.json 計算「共 N 題、M 卷」，不查 Supabase
  * - 全程不需打字就能建立
  */
 export function NationalPlanForm(props: NationalPlanFormProps) {
-  const guestPlan = useGuestPlan();
-  const effectivePlan = props.isLoggedIn ? props.existingPlan : guestPlan;
-  const formKey = props.isLoggedIn
-    ? (props.existingPlan?.id ?? "authed-new")
-    : (guestPlan?.id ?? "guest-new");
-
-  return <NationalPlanFormInner key={formKey} {...props} existingPlan={effectivePlan} />;
+  return <NationalPlanFormInner key={props.existingPlan?.id ?? "new"} {...props} />;
 }
 
 function NationalPlanFormInner({
   existingPlan,
   todayIso,
-  isLoggedIn,
   tableUnavailable = false,
 }: NationalPlanFormProps) {
   const router = useRouter();
@@ -160,18 +151,6 @@ function NationalPlanFormInner({
       setGroupError("請至少選擇一個考科");
       return;
     }
-    if (!isLoggedIn) {
-      saveGuestPlan({
-        examDate,
-        scope: currentScope,
-      });
-      if (syncGlobal) {
-        setPreference("scope", sittingScope);
-      }
-      router.push("/");
-      return;
-    }
-
     startTransition(async () => {
       try {
         const result = await saveNationalPlan({
@@ -202,19 +181,6 @@ function NationalPlanFormInner({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
-      {!isLoggedIn && (
-        <Notice
-          tone="blue"
-          action={
-            <LinkButton href="/?next=/plan/new" variant="plain">
-              前往登入
-            </LinkButton>
-          }
-        >
-          目前未登入，目標會先存在這台裝置；登入後可確認是否加入帳號並開始記錄進度
-        </Notice>
-      )}
-
       {tableUnavailable && (
         <Notice tone="warning">
           目前資料庫尚未套用國考目標資料表，你可以先試選日期與範圍看即時題數，儲存功能待資料庫更新後開放

@@ -16,11 +16,6 @@ import {
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import {
-  deleteGuestNationalPlan,
-  deleteGuestSchoolPlan,
-  reactivateGuestNationalPlan,
-} from "@/lib/guest-plan";
-import {
   deleteNationalPlan,
   deleteSchoolPlan,
   reactivateNationalPlan,
@@ -50,7 +45,6 @@ interface ArchivedPlansSectionProps {
   index: QuizIndex | null;
   todayIso: string;
   defaultOpen?: boolean;
-  isGuest?: boolean;
   isDemo?: boolean;
 }
 
@@ -71,7 +65,6 @@ export function ArchivedPlansSection({
   index,
   todayIso,
   defaultOpen = false,
-  isGuest = false,
   isDemo = false,
 }: ArchivedPlansSectionProps) {
   const router = useRouter();
@@ -110,15 +103,6 @@ export function ArchivedPlansSection({
       toast("本機預覽模式不會寫入資料庫");
       return;
     }
-    if (isGuest) {
-      const res = reactivateGuestNationalPlan(plan.id);
-      if (!res.ok) {
-        setReactivateError(res.reason);
-        return;
-      }
-      toast("已重新啟用國考目標");
-      return;
-    }
 
     setReactivatingId(plan.id);
     startReactivate(async () => {
@@ -145,18 +129,6 @@ export function ArchivedPlansSection({
       toast("本機預覽模式不會寫入資料庫");
       return;
     }
-    if (isGuest) {
-      if (deleteTarget.kind === "national") {
-        deleteGuestNationalPlan(deleteTarget.id);
-        toast("已刪除國考目標");
-      } else {
-        deleteGuestSchoolPlan(deleteTarget.id);
-        toast("已刪除學校考試目標");
-      }
-      setDeleteTarget(null);
-      return;
-    }
-
     startDelete(async () => {
       const res =
         deleteTarget.kind === "national"
@@ -203,7 +175,6 @@ export function ArchivedPlansSection({
                 plan={plan}
                 index={index}
                 records={records}
-                isGuest={isGuest}
                 hasActiveNational={hasActiveNational}
                 reactivating={reactivating && reactivatingId === plan.id}
                 busy={reactivating}
@@ -223,7 +194,6 @@ export function ArchivedPlansSection({
                 globalScope={prefs.scope}
                 records={records}
                 todayIso={todayIso}
-                isGuest={isGuest}
                 archived
                 onRequestDelete={() => {
                   setDeleteError(null);
@@ -271,7 +241,6 @@ interface ArchivedNationalPlanCardProps {
   plan: NationalPlan;
   index: QuizIndex | null;
   records: readonly PlanAnswerRecord[];
-  isGuest: boolean;
   hasActiveNational: boolean;
   reactivating: boolean;
   busy: boolean;
@@ -283,7 +252,6 @@ function ArchivedNationalPlanCard({
   plan,
   index,
   records,
-  isGuest,
   hasActiveNational,
   reactivating,
   busy,
@@ -291,8 +259,8 @@ function ArchivedNationalPlanCard({
   onRequestDelete,
 }: ArchivedNationalPlanCardProps) {
   const analytics = useMemo(
-    () => (!isGuest && index ? computeNationalPlanAnalytics(index, plan.scope, records) : null),
-    [isGuest, index, plan.scope, records],
+    () => (index ? computeNationalPlanAnalytics(index, plan.scope, records) : null),
+    [index, plan.scope, records],
   );
 
   const rangeText = scopeRangeLabel({ from: plan.scope.from, to: plan.scope.to });

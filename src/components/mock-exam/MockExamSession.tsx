@@ -31,6 +31,7 @@ import { markAnswersDirty } from "@/lib/answer-refresh";
 import { flashCard, registerChainAdapter, registerChainQuestions, toChainQuestion } from "@/lib/chain-store";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
+import { hasSeenMockLoginPrompt, markMockLoginPromptSeen } from "@/lib/mock-exam/login-prompt";
 import {
   canPersistSessionStorage,
   clearAdoptIntent,
@@ -54,6 +55,7 @@ import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/primitives";
 import { AnswerSheet } from "./AnswerSheet";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { GuestLoginPrompt } from "./GuestLoginPrompt";
 import { MARK_OPTIONS } from "./marks";
 import { NoteBox } from "./NoteBox";
 import { QuestionView } from "./QuestionView";
@@ -778,6 +780,8 @@ function ExamRunner({
         now={now}
         sessionSaveFailed={sessionSaveFailed}
         previewMode={isPreviewMode}
+        showLoginPrompt={simplified && !userId && !isPreviewMode}
+        loginNext={pathname}
         pendingGuestSummary={pendingGuestSummary}
         onAdoptGuest={adoptPendingGuest}
         onDiscardGuest={discardPendingGuest}
@@ -1167,6 +1171,8 @@ function ConfirmScreen({
   now,
   sessionSaveFailed,
   previewMode,
+  showLoginPrompt,
+  loginNext,
   pendingGuestSummary,
   onAdoptGuest,
   onDiscardGuest,
@@ -1183,6 +1189,9 @@ function ConfirmScreen({
   now: number;
   sessionSaveFailed: boolean;
   previewMode: boolean;
+  /** 主站未登入作答：開始前提示登入可儲存作答紀錄（每台裝置第一次跳卡，之後只留小字） */
+  showLoginPrompt: boolean;
+  loginNext: string;
   pendingGuestSummary: { finishedAtLabel: string; correct: number } | null;
   onAdoptGuest: () => void;
   onDiscardGuest: () => void;
@@ -1194,8 +1203,31 @@ function ConfirmScreen({
 }) {
   const savedAnswered = saved ? Object.keys(saved.answers).length : 0;
   const [discardGuestOpen, setDiscardGuestOpen] = useState(false);
+  const [loginPromptOpen, setLoginPromptOpen] = useState(false);
+  const [loginPromptSeen, setLoginPromptSeen] = useState(() => hasSeenMockLoginPrompt());
+  const handleStart = () => {
+    if (showLoginPrompt && !saved && !loginPromptSeen) {
+      setLoginPromptOpen(true);
+      return;
+    }
+    onStart();
+  };
+  const closeLoginPrompt = () => {
+    markMockLoginPromptSeen();
+    setLoginPromptSeen(true);
+    setLoginPromptOpen(false);
+  };
   return (
     <div className="mx-auto max-w-2xl">
+      <GuestLoginPrompt
+        open={loginPromptOpen}
+        next={loginNext}
+        onClose={closeLoginPrompt}
+        onContinueAsGuest={() => {
+          closeLoginPrompt();
+          onStart();
+        }}
+      />
       {discardGuestOpen && (
         <ConfirmDialog
           title="刪除這份作答？"
@@ -1309,7 +1341,7 @@ function ConfirmScreen({
           </Link>
           <button
             type="button"
-            onClick={onStart}
+            onClick={handleStart}
             className={
               saved
                 ? "min-w-28 rounded-btn border border-card-border bg-card px-6 py-2.5 text-sm font-medium text-ink hover:bg-page"
@@ -1328,6 +1360,9 @@ function ConfirmScreen({
             </button>
           )}
         </div>
+        {showLoginPrompt && loginPromptSeen && !saved && (
+          <p className="mt-2 text-center text-xs text-muted">登入可儲存作答紀錄</p>
+        )}
       </div>
 
       {dialog && (

@@ -121,7 +121,7 @@ export function HomeDashboardView({
 }
 
 /**
- * 未登入的版面：左「開始讀書」大卡（登入在卡片裡）、右「我的目標」（讀本機的訪客目標，沒有就是首次進站三選一）、下方快速前往。
+ * 未登入的版面：左「開始讀書」大卡（登入在卡片裡）、右「我的目標」（登入後設定考試目標的說明卡；首次進站先出三選一）、下方快速前往。
  * 手機單欄：開始讀書 → 目標 → 快速前往。
  */
 export function HomeGuestView({ start, goal }: { start: React.ReactNode; goal: React.ReactNode }) {
