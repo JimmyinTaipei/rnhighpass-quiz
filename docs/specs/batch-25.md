@@ -8,7 +8,7 @@
 
 ## 25-0　批次 24 小尾巴（先做）
 
-1. 舊名「多保命 護理國考題庫」剩 3 處全部改成「**多保命護理測驗**」（使用者 12-09 同意）：`opengraph-image.alt.txt`、`print/tables` 與 `print/questions` 的頁尾；改完 `grep -r "護理國考題庫" src public` 應該 0 筆
+1. 舊名「多保命 護理國考題庫」剩 3 處全部改成「**多保命護理測驗**」（使用者 12-09 同意）：`opengraph-image.alt.txt`、`print/tables` 與 `print/questions` 的頁尾；改完 `grep -r "多保命 護理國考題庫" src public` 應該 0 筆（`public/content-data` 與 `search-data` 裡 AI 詳解的「護理國考題庫」是內文，不要改）
 2. 首頁手機版：右下「回到頂端」鈕不能壓到頁尾「隱私說明・更新紀錄」，頁尾加足夠的下方留白（390×844 截圖確認）
 
 ## 現況
