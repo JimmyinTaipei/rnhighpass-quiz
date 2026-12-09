@@ -59,7 +59,7 @@ export function HomeFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-5 pb-[calc(var(--hb-wave-h)+0.5rem)] md:px-6 md:pt-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-5 pb-[calc(var(--hb-wave-h)+3.5rem)] md:px-6 md:pt-6 md:pb-[calc(var(--hb-wave-h)+0.5rem)]">
       <HomeHeader todayIso={todayIso} />
       {notices}
       {children}

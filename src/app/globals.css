@@ -235,6 +235,14 @@ body {
   .table-card[data-flash] { animation: none; box-shadow: 0 0 0 3px var(--subj-accent); }
 }
 
+/* 承上題跳過去時短暫亮框（批次 25，同比較表的做法；用 data-flash 不靠 :target） */
+[data-chain-id][data-flash] {
+  animation: target-flash 2.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-chain-id][data-flash] { animation: none; box-shadow: 0 0 0 3px var(--subj-accent); }
+}
+
 /* ===== 首頁背景(HomeBackdrop) =====
    御守主題：天空漸層、遠山、祥雲、青海波，配色同社群圖(多保命/social)。
    批次 24b：背景改 position: fixed，捲動時不動，海浪一開始就貼在畫面底部（手機在底部頁籤上方）。

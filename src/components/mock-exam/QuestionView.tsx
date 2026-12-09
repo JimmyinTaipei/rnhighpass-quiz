@@ -2,6 +2,7 @@
 
 import { OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
 import type { MockQuestion } from "@/lib/mock-exam/data";
+import { ChainOriginContext } from "@/components/chain/ChainLink";
 import { RichText, examImageSrc } from "./RichText";
 
 const OPTION_FIELD: Record<OptionKey, "option_a" | "option_b" | "option_c" | "option_d"> = {
@@ -59,7 +60,8 @@ export function QuestionView({
 }: QuestionViewProps) {
   const pointsLabel = Number.isInteger(points) ? points : points.toFixed(2);
   return (
-    <section>
+    <ChainOriginContext.Provider value={question.id}>
+    <section data-chain-id={question.id}>
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className="text-base text-strong">
           第 <span className="font-bold text-incorrect">{number}</span> 題（{pointsLabel}分）
@@ -128,5 +130,6 @@ export function QuestionView({
         </fieldset>
       </div>
     </section>
+    </ChainOriginContext.Provider>
   );
 }

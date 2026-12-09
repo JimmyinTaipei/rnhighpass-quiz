@@ -27,6 +27,14 @@ import { useIsClient } from "@/lib/use-is-client";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { TableModalLink } from "@/components/tables/TableModalLink";
 import { RichText, examImageSrc } from "@/components/mock-exam/RichText";
+import { ChainOriginContext } from "@/components/chain/ChainLink";
+import {
+  chainRestoreFor,
+  noteChainBrowse,
+  noteChainSelection,
+  registerChainQuestions,
+  toChainQuestion,
+} from "@/lib/chain-store";
 import { QuestionEditForm } from "@/components/admin/QuestionEditForm";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ReportButton } from "@/components/report/ReportButton";
@@ -123,8 +131,9 @@ export function QuestionCard({
   const devMode = devModeProp || viewer.devMode;
   const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
+  // 承上題跳去別頁再返回時，還原跳走前這題選的答案（不重送；見 chain-store 的 restore）
   const [innerSelected, setSelected] = useState<OptionKey | null>(
-    (revealAnswer as OptionKey | undefined) ?? null,
+    (revealAnswer as OptionKey | undefined) ?? (controlled || browseMode ? null : chainRestoreFor(question.id)),
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected;
   const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
@@ -144,6 +153,14 @@ export function QuestionCard({
     C: question.option_c,
     D: question.option_d,
   };
+
+  // 承上題預覽要看得到這題的內容與作答狀態（登記在共用的 chain-store，不查資料庫）
+  useEffect(() => {
+    registerChainQuestions([toChainQuestion(question, images)]);
+  }, [question, images]);
+  useEffect(() => {
+    noteChainBrowse(question.id, browseMode);
+  }, [question.id, browseMode]);
 
   const isAnswered = selected !== null;
   // 章節頁與歷年考題頁瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
@@ -237,6 +254,7 @@ export function QuestionCard({
       return;
     }
     setSelected(key);
+    noteChainSelection(question.id, key);
     const correct = isAnswerCorrect(question.answer, key);
     onAnswered?.(key, correct);
 
@@ -261,7 +279,12 @@ export function QuestionCard({
 
   return (
     // 一律白底＋細框線(globals.css 的 .surface-white)，選項與詳解段落是卡裡的灰色列
-    <div id={isBrowsePage ? `question-${question.id}` : undefined} className="surface-white mb-4 scroll-mt-4 rounded-card p-4 sm:p-5">
+    <ChainOriginContext.Provider value={question.id}>
+    <div
+      id={isBrowsePage ? `question-${question.id}` : undefined}
+      data-chain-id={question.id}
+      className="surface-white mb-4 scroll-mt-[calc(4rem+var(--chrome-top))] rounded-card p-4 sm:p-5"
+    >
       <div className="mb-3 flex items-start justify-between gap-2">
         <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
           {question.source_text}
@@ -483,5 +506,6 @@ export function QuestionCard({
       )}
       {devMode && <QuestionEditForm question={question} />}
     </div>
+    </ChainOriginContext.Provider>
   );
 }

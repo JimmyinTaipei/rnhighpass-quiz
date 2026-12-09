@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flashCard, handleChainPop, registerChainAdapter, registerChainQuestions, toChainQuestion } from "@/lib/chain-store";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
@@ -433,7 +434,9 @@ function ChapterQuizRunnerInner({
       if (!history.state?.quizGuard) history.pushState({ ...history.state, quizGuard: true }, "");
     };
     pushGuard();
-    const onPop = () => {
+    const onPop = (e: PopStateEvent) => {
+      // 承上題跳轉推的那一筆歷史：返回／前進由共用模組處理，不要當成離開做題
+      if (handleChainPop(e)) return;
       if (latest.current.finished || pendingRows().length === 0) {
         history.back();
         return;
@@ -480,6 +483,36 @@ function ChapterQuizRunnerInner({
     },
     [questions.length, index],
   );
+
+  // 承上題（批次 25）：這次題目裡有上一題就直接切過去，不算作答、不動計時；
+  // 預覽只在「立即對答且已作答」時標出正解，交卷後才對答的不劇透
+  const chainRef = useRef({ questions, answers, orders, isImmediate, goTo });
+  useLayoutEffect(() => {
+    chainRef.current = { questions, answers, orders, isImmediate, goTo };
+  });
+  useEffect(() => {
+    registerChainQuestions(questions.map((q) => toChainQuestion(q)));
+    return registerChainAdapter({
+      kind: "quiz",
+      has: (id) => chainRef.current.questions.some((q) => q.id === id),
+      go: (id) => {
+        const i = chainRef.current.questions.findIndex((q) => q.id === id);
+        if (i < 0) return;
+        chainRef.current.goTo(i, true);
+        window.scrollTo(0, 0);
+        flashCard(id);
+      },
+      numberOf: (id) => {
+        const i = chainRef.current.questions.findIndex((q) => q.id === id);
+        return i >= 0 ? i + 1 : null;
+      },
+      state: (id) => {
+        const selected = chainRef.current.answers[id]?.selected ?? null;
+        return { selected, revealed: selected !== null && chainRef.current.isImmediate(id) };
+      },
+      orderOf: (id) => chainRef.current.orders[id] ?? null,
+    });
+  }, [questions]);
 
   const select = (key: OptionKey, viaKeyboard = false) => {
     if (!question) return;
