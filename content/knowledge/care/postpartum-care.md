@@ -281,7 +281,7 @@ references:
 
 ::questions{ids="108-2_OP_019,109-2_OP_021,107-1_OP_021,114-2_OP_012,108-1_OP_021,106-2_makeup_OP_020"}
 
-::questions{ids="115-2_FA_020,112-3_OP_012,112-1_OP_023,111-1_OP_015"}
+::questions{ids="112-2_OP_026,115-2_FA_020,112-3_OP_012,112-1_OP_023,111-1_OP_015"}
 
 ## 性生活與避孕 {#sexuality-contraception}
 
