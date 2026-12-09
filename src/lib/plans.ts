@@ -59,7 +59,8 @@ export const DEFAULT_NATIONAL_PLAN_TITLE = "護理師國考";
 /** 進行中的學校考試目標上限（A-1：server action 與未登入 localStorage 一致把關） */
 export const MAX_ACTIVE_SCHOOL_PLANS = 12;
 export const MAX_SCHOOL_PLAN_TITLE_LEN = 60;
-export const MAX_HOME_SCHOOL_PLANS_VISIBLE = 3;
+/** 首頁 Dashboard 的目標卡最多列幾場學校考試，其餘寫「還有 N 個」（批次 24b） */
+export const MAX_HOME_SCHOOL_PLANS_VISIBLE = 2;
 
 const GROUP_SET = new Set<string>(EXAM_GROUP_ORDER);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

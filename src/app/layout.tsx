@@ -23,7 +23,7 @@ const DEFAULT_DESCRIPTION = "護理國考分章筆記與線上測驗";
 export function generateMetadata(): Metadata {
   if (isMockOnly()) {
     return {
-      title: "多保命 護理國考題庫",
+      title: "多保命護理測驗",
       description: DEFAULT_DESCRIPTION,
       robots: { index: false, follow: false },
       appleWebApp: { capable: true, title: "多保命護理測驗", statusBarStyle: "default" },

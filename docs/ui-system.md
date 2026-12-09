@@ -12,7 +12,7 @@
 
 護欄：`pnpm check:ui`（`node scripts/check-ui.mjs`）。和 `scripts/ui-baseline.json` 比，**任何一項增加就失敗**；減少後跑 `node scripts/check-ui.mjs --update` 更新基準；`--files <代號>` 列出處。每次部署前、每個 UI 改動都跑
 
-不套 UI system 的地方：歷年考題模擬（`src/components/mock-exam/`、`src/app/(exam)/`，刻意仿考選部介面）、首頁背景插畫 `HomeBackdrop`
+不套 UI system 的地方：歷年考題模擬（`src/components/mock-exam/`、`src/app/(exam)/`，刻意仿考選部介面）、首頁背景插畫 `HomeBackdrop`（但首頁的卡片用第十六節的 `DashCard`）
 
 ## 二、Token
 
@@ -262,7 +262,7 @@ iPad 從主畫面（standalone）開啟網站時，系統會在狀態列下方�
 4. **方向性的成對按鈕照方向**：「上一題」在左、「下一題」在右；「返回」在左上。這不算違反第 1 條
 5. **例外需寫明理由**：寫不出理由的就照第 1 條改
    - 例外：模擬考作答中的「上一題／下一題／取消作答」為仿考選部電腦化測驗排版
-   - 例外：**首頁 Hero 不是「選項組」**，第一個讀到的就是主要動作（「繼續：XXX」或「開始讀書」），所以主要動作放左；手機直向堆疊時也排最上面
+   - ~~例外：首頁 Hero 主要動作放左~~：批次 24b 首頁改成 Dashboard（小標題列＋「今天做這些」待辦卡），每列的按鈕靠右、第一列是主要動作，這個例外取消
 6. **卡片內直接移除資料的刪除鈕，一律先跳確認視窗**：取消在左（預設焦點）、刪除（紅色）在右；文字寫清楚刪了什麼、能不能復原（已套用：無法儲存的作答、未登入建立的考試目標、模擬考未存進帳號的作答）
 7. **確認視窗的取消鈕一律用 `plain`**（作答頁的「繼續作答」也一樣；作答頁底部面板的「繼續作答」不是確認視窗，維持 `gray`）
 
@@ -297,3 +297,23 @@ iPad 從主畫面（standalone）開啟網站時，系統會在狀態列下方�
 5. **展開狀態不用存**；網址參數記住目前分組或分頁籤（`?g=` 題目組別、`?sys=` 系統、`?d=` 裝置分頁籤），用 `replaceState`／`router.replace` 寫入，離開再按返回會回到同一處
 
 套用頁面與改前改後高度見 `docs/specs/reports/report-22b.md`。
+
+## 十六、Dashboard 卡片（批次 24b，2026-12-09）
+
+首頁（電腦、iPad）改成 Dashboard：資訊濃縮成一格一格的卡片，一眼看完，點進去才看細節（參考 iPadOS 小工具、健康 App「摘要」、健身 App 活動摘要）。
+
+**何時用**：只用在背景有插畫或會變色的頁面（目前只有首頁）。一般頁面仍然用 `Card`（白底、不透明），不要為了好看到處換成材質底
+
+**元件**：`DashCard`、`DashCardTitle`（`src/components/ui/dash-card.tsx`，展示在 `/dev/ui` 的「卡片與清單」）
+
+| 項目 | 規則 |
+|---|---|
+| 材質底 | `bg-card/94` ＋ `backdrop-blur-md`。94% 是量過的：夜晚天空（最深的 `#121E3A`）上 `text-ink-muted` 對比 4.5:1，再透明就不過 WCAG AA。深色模式同一份寫法。「降低透明度」偏好由 `globals.css` 統一改成實心、拿掉模糊 |
+| 數量 | **一個畫面最多 8 張模糊卡**（每張都是一層 backdrop-filter）。首頁已登入版剛好 8 張（目標、今天做這些、三張數字卡、近 7 天長條圖、弱點章節、快速前往），要加新卡就得先合併掉一張。頁尾的隱私說明／更新紀錄用實心 `bg-card/94`，不加模糊 |
+| 大小 | 欄寬 12 格：目標 5＋今天做這些 7（md 各 6）；三張數字各 2＋長條圖 6；弱點章節 7＋快速前往 5。手機（<md）單欄，數字三格一列，不放長條圖與弱點章節 |
+| 整張可點 | 標題用 `DashCardTitle href`：標題旁出現 ›，連結用 `::after` 撐滿整張卡；焦點外框畫在整張卡上。卡片裡獨立的按鈕、連結要放在標題**之後**（DOM 順序），而且自己要 `relative`（`LinkButton`、`buttonClass` 已經是）；右上動作放 `DashCardTitle action`。整張卡的連結只能有一個，裡面再有連結要各自去不同的頁 |
+| 按鈕 | 主要動作在右（見第十三節）。一個畫面一顆 primary：「今天做這些」第一列是 primary，其餘 `soft` |
+| 標題列 | 縮小靠左（`text-display`），右邊放日期；字色用 `--hb-ink`／`--hb-ink-muted`（`globals.css` `.home-stage`），夜晚天空上自動改淺色 |
+| 背景 | `HomeBackdrop` 是 `position: fixed`，外層 `.home-stage` 用 `clip-path: inset(0)` 剪回內容欄；海浪貼在畫面底（手機在底部頁籤上方，用 `--chrome-bottom`）。內容底部留 `--hb-wave-h`。不用 `background-attachment: fixed`（iOS Safari 不支援）。電腦、平板不放漂浮封面（會被卡片蓋住），只留手機從海裡探頭的兩本 |
+| 天空 | 淺色模式依台灣時間分四段（早晨 05–10、白天 11–15、傍晚 16–18、夜晚 19–04），`HomeBackdrop` 加 `data-sky`；顏色變數用 `@property` 註冊，換段時 600ms 漸變。深色模式不套。預覽：`?demo-sky=morning|day|dusk|night`（只在 `next dev`） |
+| 預覽 | `?demo-dashboard=1` 用假資料填滿「今天做這些」與數字卡（可與 `?demo-plan=active|mixed|empty` 併用）；只在 `next dev` 有效 |

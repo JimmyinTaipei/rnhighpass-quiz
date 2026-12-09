@@ -236,11 +236,38 @@ body {
 }
 
 /* ===== 首頁背景(HomeBackdrop) =====
-   御守主題：天空漸層、遠山、祥雲、青海波、漂浮封面，配色同社群圖(多保命/social)。
-   圖層順序照 DOM：遠山 → 祥雲 → 封面 → 海浪(封面下半會沉在海裡)。
+   御守主題：天空漸層、遠山、祥雲、青海波，配色同社群圖(多保命/social)。
+   批次 24b：背景改 position: fixed，捲動時不動，海浪一開始就貼在畫面底部（手機在底部頁籤上方）。
+   固定背景會蓋到側邊欄，所以外層 .home-stage 用 clip-path 把它剪回內容欄的範圍。
+   不用 background-attachment: fixed（iOS Safari 不支援）。
+   圖層順序照 DOM：星點 → 遠山 → 祥雲 → 封面 → 海浪(封面下半會沉在海裡)。
    動畫一律只動 transform，減少動態偏好時全部停住。 */
+@property --hb-sky-top { syntax: "<color>"; inherits: true; initial-value: #D7E1F2; }
+@property --hb-sky-mid { syntax: "<color>"; inherits: true; initial-value: #EEF3FB; }
+@property --hb-sky-bottom { syntax: "<color>"; inherits: true; initial-value: #F7F9FD; }
+@property --hb-sun { syntax: "<color>"; inherits: true; initial-value: #FCEFC7; }
+@property --hb-cloud-fill { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+
+/* 底部有固定頁籤時(手機)，海浪貼在頁籤上方；md 以上沒有底部頁籤 */
+:root { --chrome-bottom: 0px; }
+@media (max-width: 47.99rem) {
+  :root { --chrome-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 首頁外層：isolate＋clip-path 把 fixed 背景限制在內容欄；文字色變數讓標題列在夜晚天空上也看得清楚 */
+.home-stage {
+  position: relative; isolation: isolate; clip-path: inset(0);
+  --hb-wave-h: 140px;
+  --hb-ink: var(--color-deep);
+  --hb-ink-muted: var(--color-ink);
+}
+@media (min-width: 768px) { .home-stage { --hb-wave-h: 130px; } }
+
 .home-backdrop {
-  position: absolute; inset: 0; z-index: -10;
+  position: fixed; left: 0; right: 0; bottom: var(--chrome-bottom);
+  /* 手機的頂欄(MobileTopBar)是實心的：背景從它下緣開始，雲才不會躲在它後面 */
+  top: calc(var(--chrome-top) + 3rem + 1px);
+  z-index: -10;
   overflow: hidden; pointer-events: none;
   --hb-sky-top: #D7E1F2;
   --hb-sky-mid: #EEF3FB;
@@ -258,9 +285,32 @@ body {
   --hb-cover-shadow: rgba(31, 68, 116, .22);
   background: linear-gradient(180deg, var(--hb-sky-top) 0%, var(--hb-sky-mid) 55%, var(--hb-sky-bottom) 100%);
   animation: hb-fade 900ms ease-out;
-  --hb-wave-h: 140px;
+  /* 換時段時天空顏色 600ms 漸變（上面 @property 讓顏色變數可以插值） */
+  transition: --hb-sky-top 600ms ease, --hb-sky-mid 600ms ease, --hb-sky-bottom 600ms ease, --hb-sun 600ms ease, --hb-cloud-fill 600ms ease;
 }
-@media (min-width: 768px) { .home-backdrop { --hb-wave-h: 190px; } }
+@media (min-width: 768px) { .home-backdrop { top: var(--chrome-top); } }
+
+/* 天空隨台灣時間變色（淺色模式才套；深色模式本來就是夜景，下面深色區塊的值優先）。
+   day 就是上面的預設值。時段由 HomeBackdrop 在瀏覽器端判斷（伺服器端先給 day） */
+.home-backdrop[data-sky="morning"] {
+  --hb-sky-top: #E2EBF8; --hb-sky-mid: #F2F6FC; --hb-sky-bottom: #FBFCFE; --hb-sun: #FFF2B8;
+}
+.home-backdrop[data-sky="dusk"] {
+  --hb-sky-top: #C9D7F0; --hb-sky-mid: #F2D9CC; --hb-sky-bottom: #F7B99B; --hb-sun: #F6A15E; --hb-cloud-fill: #FFF0E4;
+}
+.home-backdrop[data-sky="night"] {
+  --hb-sky-top: #121E3A; --hb-sky-mid: #1E2F55; --hb-sky-bottom: #35497A; --hb-sun: #E7ECF8; --hb-cloud-fill: #6A7DA6;
+}
+/* 夜晚：標題列文字改淺色（壓在深藍天空上，對比 ≥ 4.5:1）；傍晚天空上緣仍是淡藍，維持深色字 */
+.home-stage:has(.home-backdrop[data-sky="night"]) {
+  --hb-ink: #F4F7FF; --hb-ink-muted: #D3DCF0;
+}
+/* 靜態星點：只在夜晚（淺色模式）出現 */
+.hb-stars { position: absolute; inset: 0 0 45% 0; opacity: 0; transition: opacity 600ms ease; }
+.hb-stars i { position: absolute; width: 2px; height: 2px; border-radius: 9999px; background: #FFFFFF; opacity: .85; }
+.hb-stars i:nth-child(3n) { width: 3px; height: 3px; opacity: 1; }
+.hb-stars i:nth-child(4n) { opacity: .55; }
+.home-backdrop[data-sky="night"] .hb-stars { opacity: 1; }
 
 .hb-mountains {
   position: absolute; left: 0; right: 0; width: 100%;
@@ -275,7 +325,7 @@ body {
 .hb-cloud--c { width: 90px; top: 50%; right: 12%; --cd: 20s; --dx: -40px; opacity: .7; display: none; }
 @media (min-width: 768px) {
   .hb-cloud--a { width: 220px; top: 9%; right: 3%; }
-  .hb-cloud--b { width: 160px; top: 24%; left: 2%; }
+  .hb-cloud--b { width: 160px; top: 24%; left: 22%; } /* 左邊 ~240px 是側邊欄，雲放在內容欄裡 */
   .hb-cloud--c { display: block; top: 56%; right: 24%; width: 110px; }
 }
 
@@ -290,16 +340,12 @@ body {
   border-radius: 8px; border: 3px solid var(--hb-cover-border);
   box-shadow: 0 10px 24px var(--hb-cover-shadow);
 }
-/* 平板：左右各一本，縮小貼邊 */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hb-cover[data-tier="md"] { display: block; width: 84px !important; }
-}
-@media (min-width: 1024px) { .hb-cover { display: block; } }
+/* 批次 24b：電腦、平板的漂浮封面會被卡片蓋住，拿掉；只留從海裡探頭的兩本（見下面 data-peek） */
 /* 手機：兩本從左右下角的海裡探出頭(蓋掉桌機的 inline 位置) */
 @media (max-width: 767px) {
-  /* 雲用固定像素定位在頂端左右角（避免頁面變長時百分比 top 往下掉壓到標題） */
-  .hb-cloud--a { top: 6px; right: -28px; width: 88px; opacity: 0.7; }
-  .hb-cloud--b { top: 4px; left: -20px; width: 72px; opacity: 0.7; }
+  /* 標題列現在貼著背景頂端，雲不能再躲在標題後面：只留一朵、用固定像素放在標題列下方（卡片是半透明模糊底，雲會從卡片後面透出來） */
+  .hb-cloud--a { top: 58px; right: -28px; width: 88px; opacity: 0.7; }
+  .hb-cloud--b { display: none; }
   .hb-cover[data-peek] {
     display: block; width: 74px !important;
     top: auto !important; bottom: calc(var(--hb-wave-h) - 48px);
@@ -307,9 +353,9 @@ body {
   .hb-cover[data-peek="left"] { left: 10px !important; --r: -10deg; }
   .hb-cover[data-peek="right"] { right: 10px !important; --r: 9deg; }
 }
-/* 最窄的手機(320px)標題會碰到右邊的雲，再縮一點 */
+/* 最窄的手機(320px)雲再縮一點 */
 @media (max-width: 359px) {
-  .hb-cloud--a { top: 4px; width: 72px; }
+  .hb-cloud--a { width: 72px; }
 }
 
 .hb-waves {
@@ -328,7 +374,8 @@ body {
 @keyframes hb-wave { from { transform: translateX(0); } to { transform: translateX(-120px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-backdrop, .home-backdrop * { animation: none !important; }
+  /* 時段照換，但不做漸變動畫 */
+  .home-backdrop, .home-backdrop * { animation: none !important; transition: none !important; }
 }
 
 /* 列印(匯出 PDF)：白底、保留表格底色，一律維持淺色 */
@@ -961,6 +1008,11 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
 [data-theme="dark"] [data-ui="apple"] .hb-cover img {
   filter: brightness(0.88);
 }
+/* 深色模式不套四個時段（本來就是夜景）：星點不出現，標題列文字回到主題色 */
+[data-theme="dark"] [data-ui="apple"] .hb-stars { display: none; }
+[data-theme="dark"] [data-ui="apple"] .home-stage {
+  --hb-ink: var(--color-deep); --hb-ink-muted: var(--color-ink);
+}
 
 /* 科目卡圖示方塊 hover：深色模式下由 subj-accent 漸層到 subj-deep，搭配深色 text-on-deep 保持高對比 */
 [data-theme="dark"] [data-ui="apple"] .subj-tile-hover {
@@ -1083,6 +1135,10 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   }
   :root:not([data-theme="light"]) [data-ui="apple"] .hb-cover img {
     filter: brightness(0.88);
+  }
+  :root:not([data-theme="light"]) [data-ui="apple"] .hb-stars { display: none; }
+  :root:not([data-theme="light"]) [data-ui="apple"] .home-stage {
+    --hb-ink: var(--color-deep); --hb-ink-muted: var(--color-ink);
   }
 
   :root:not([data-theme="light"]) [data-ui="apple"] .subj-tile-hover {

@@ -1,17 +1,13 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { HomeDashboardCard } from "@/components/dashboard/HomeDashboardCard";
-import { HomeReviewCard } from "@/components/dashboard/HomeReviewCard";
 import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
-import { HomePlanCard } from "@/components/plan/HomePlanCard";
-import { HomePlanCardEmpty, HomePlanCardView } from "@/components/plan/HomePlanCardView";
-import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
-import { Card, FOCUS, LinkButton, Notice } from "@/components/ui/primitives";
+import { GuestHomePlanCard, HomePlanCardEmpty, HomePlanCardView } from "@/components/plan/HomePlanCardView";
+import { Card, Notice } from "@/components/ui/primitives";
 import { FirstVisitCardView } from "@/components/home/FirstVisitCard";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
+import { HomeDashboardView, HomeFrame, HomeGuestView } from "@/components/home/HomeDashboardView";
 import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
-import { HomeHeroActions } from "@/components/home/HomeHeroActions";
-import { HomeHeroActionsFallback, HomeHeroActionsView } from "@/components/home/HomeHeroActionsView";
+import { HomeLoggedIn, HomeLoggedInSkeleton } from "@/components/home/HomeLoggedIn";
+import { HomeTodayCard } from "@/components/home/HomeTodayCard";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getAllChapters, getCurrentUser } from "@/lib/data";
 import {
@@ -25,10 +21,10 @@ import {
 import { getServerQuizIndex } from "@/lib/quiz-index-server";
 import { safeNextPath } from "@/lib/routes";
 import type { Metadata } from "next";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "多保命 護理國考題庫",
+  // absolute：layout 的 title template 會再加「｜多保命護理測驗」，首頁不重複
+  title: { absolute: "多保命護理測驗" },
   description: "護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗，自動記錄錯題與各章正確率",
   alternates: { canonical: "/" },
 };
@@ -153,114 +149,129 @@ export default async function Home(props: PageProps<"/">) {
     }
   }
 
+  // ?demo-dashboard=1（僅本機開發）：不登入也用假資料填滿「今天做這些」與數字卡，截圖用
+  const demoDashboard =
+    process.env.NODE_ENV === "development" && searchParams["demo-dashboard"] === "1";
+  const showMember = Boolean(user) || demoDashboard;
+
+  const notices = (
+    <>
+      {wasRedirected && (
+        <Card as="div" padding="sm" className="w-full text-ui text-ink">
+          <p className="font-semibold text-blue-deep">這個功能需要登入</p>
+          <p className="mt-1 text-meta text-ink-muted">
+            測驗模式、錯題管理與收藏本需要登入，登入後會直接回到剛才要去的頁面。
+          </p>
+        </Card>
+      )}
+      {authError && (
+        <Notice tone="incorrect" className="w-full text-left">
+          登入沒有完成，請再試一次。
+        </Notice>
+      )}
+    </>
+  );
+
+  // 我的目標：已登入由 HomeLoggedIn 處理；未登入讀本機 localStorage（開發模式可用 ?demo-plan=active|mixed|empty 預覽）
+  const guestGoal = wasRedirected ? null : (
+    <>
+      {demoPlanParam === "empty" && (
+        <>
+          <FirstVisitCardView hasServerPlan={false} todayIso={todayIso} />
+          <HomePlanCardEmpty />
+        </>
+      )}
+      {demoPlan && (
+        <HomePlanCardView
+          plan={demoPlan}
+          schoolPlans={demoSchoolPlans}
+          answerEntries={demoAnswerEntries}
+          todayIso={todayIso}
+        />
+      )}
+      {!demoPlanParam && (
+        <>
+          {/* 首次進站三選一（A-2／N1）：這台裝置沒選過、且沒有任何進行中目標時才出現 */}
+          <Suspense fallback={null}>
+            <HomeFirstVisit isLoggedIn={false} todayIso={todayIso} />
+          </Suspense>
+          <GuestHomePlanCard todayIso={todayIso} />
+        </>
+      )}
+    </>
+  );
+
   return (
-    // 背景要鋪滿整個寬度，所以外層不設 max-w；內容區再收回 max-w-3xl。
-    // pb 留出海浪的高度，內容不會壓在波紋上。
-    <main className="relative isolate flex w-full flex-1 flex-col overflow-hidden">
+    // 外層是 .home-stage（globals.css）：把固定背景剪回內容欄。背景 fixed，捲動時不動，海浪貼在畫面底
+    <main className="home-stage flex w-full flex-1 flex-col">
       <AnswersRefreshOnMount />
       <HomeBackdrop />
-      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pt-16 pb-44 text-center md:pb-56">
-        {/* 首次進站三選一（A-2／N1）：這台裝置沒選過、且沒有任何進行中目標時才出現在首頁最上面 */}
-        {!wasRedirected && demoPlanParam === "empty" && (
-          <FirstVisitCardView hasServerPlan={false} todayIso={todayIso} />
-        )}
-        {!wasRedirected && !demoPlanParam && (
-          <Suspense fallback={null}>
-            <HomeFirstVisit isLoggedIn={Boolean(user)} todayIso={todayIso} />
-          </Suspense>
-        )}
-
-        <h1 className="text-hero font-bold tracking-tight text-blue-deep">多保命 護理國考題庫</h1>
-
-        {wasRedirected && (
-          <Card as="div" padding="sm" className="w-full max-w-md text-ui text-ink">
-            <p className="font-semibold text-blue-deep">這個功能需要登入</p>
-            <p className="mt-1 text-meta text-ink-muted">
-              測驗模式、錯題管理與收藏本需要登入，登入後會直接回到剛才要去的頁面。
-            </p>
-          </Card>
-        )}
-
-        {authError && (
-          <Notice tone="incorrect" className="w-full max-w-md text-left">
-            登入沒有完成，請再試一次。
-          </Notice>
-        )}
-
-        {/* 主次：一般情況「開始讀書」或「繼續」是主要動作、登入是次要；從需要登入的頁面被導回來時反過來。
-            手機上下排、同寬，電腦版並排 */}
-        {wasRedirected ? (
-          <div className="flex w-full max-w-sm flex-col items-center gap-3 md:max-w-none md:flex-row md:justify-center">
-            <LinkButton
-              href="/subjects"
-              variant="plain"
-              size="lg"
-              className="h-12 w-full border border-line bg-card md:w-[220px]"
-            >
-              先去閱讀模式
-            </LinkButton>
-            {!user && <GoogleLoginButton next={nextPath} tone="primary" />}
-          </div>
-        ) : demoPlanParam ? (
-          <HomeHeroActionsView
-            isLoggedIn={Boolean(user)}
-            plan={demoPlan}
-            answerEntries={demoAnswerEntries}
+      <HomeFrame todayIso={todayIso} notices={notices}>
+        {demoDashboard ? (
+          <HomeDashboardView
+            goal={
+              demoPlan ? (
+                <HomePlanCardView
+                  plan={demoPlan}
+                  schoolPlans={demoSchoolPlans}
+                  answerEntries={demoAnswerEntries}
+                  todayIso={todayIso}
+                />
+              ) : (
+                <HomePlanCardEmpty />
+              )
+            }
+            today={
+              <HomeTodayCard
+                isLoggedIn
+                dueCount={12}
+                weak={{ id: 1, label: "藥理 Ch03 自主神經藥物", wrong: 8 }}
+                plan={demoPlan}
+                answerEntries={demoAnswerEntries}
+                demoContinue={{ label: "內外 Ch05 呼吸系統", href: "/subjects" , updatedAt: 1 }}
+              />
+            }
+            stats={{
+              answered: 128,
+              accuracy: 72,
+              wrong: 31,
+              daily: [
+                ["12/3", 14],
+                ["12/4", 28],
+                ["12/5", 9],
+                ["12/6", 0],
+                ["12/7", 33],
+                ["12/8", 17],
+                ["12/9", 27],
+              ].map(([label, total]) => ({ label: String(label), total: Number(total) })),
+            }}
+            weak={[
+              { id: 1, label: "藥理 Ch03 自主神經藥物", wrong: 8 },
+              { id: 2, label: "內外 Ch05 呼吸系統", wrong: 6 },
+              { id: 3, label: "基護 Ch02 生命徵象", wrong: 4 },
+            ]}
           />
-        ) : user ? (
-          <Suspense fallback={<HomeHeroActionsFallback isLoggedIn={true} />}>
-            <HomeHeroActions />
+        ) : showMember && !wasRedirected ? (
+          <Suspense fallback={<HomeLoggedInSkeleton />}>
+            <HomeLoggedIn todayIso={todayIso} />
           </Suspense>
         ) : (
-          <HomeHeroActionsView isLoggedIn={false} plan={null} answerEntries={[]} />
-        )}
-        {!user && !wasRedirected && <p className="-mt-3 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>}
-
-        {/* 我的目標卡放現有首頁卡片最上面；未登入讀本機 localStorage（開發模式可用 ?demo-plan=active|mixed|empty 預覽） */}
-        {!wasRedirected && demoPlanParam === "empty" && <HomePlanCardEmpty />}
-        {!wasRedirected && demoPlan && (
-          <HomePlanCardView
-            plan={demoPlan}
-            schoolPlans={demoSchoolPlans}
-            answerEntries={demoAnswerEntries}
-            todayIso={todayIso}
+          <HomeGuestView
+            start={
+              <HomeTodayCard
+                isLoggedIn={false}
+                dueCount={0}
+                weak={null}
+                plan={demoPlan}
+                answerEntries={demoAnswerEntries}
+                loginNext={wasRedirected ? nextPath : undefined}
+                loginFirst={wasRedirected}
+              />
+            }
+            goal={guestGoal}
           />
         )}
-        {!wasRedirected && !demoPlanParam && (
-          <Suspense fallback={null}>
-            <HomePlanCard />
-          </Suspense>
-        )}
-
-        {user && !wasRedirected && (
-          <>
-            <Suspense fallback={null}>
-              <HomeReviewCard />
-            </Suspense>
-            <Suspense fallback={null}>
-              <HomeDashboardCard />
-            </Suspense>
-          </>
-        )}
-
-        <div className="-my-2 flex flex-wrap items-center justify-center gap-1">
-          <Link
-            href="/privacy"
-            className={cn("rounded-btn px-3 py-3 text-meta text-ink-muted hover:text-blue-deep", FOCUS)}
-          >
-            隱私說明
-          </Link>
-          <span aria-hidden className="text-meta text-ink-muted">
-            ·
-          </span>
-          <Link
-            href="/changelog"
-            className={cn("rounded-btn px-3 py-3 text-meta text-ink-muted hover:text-blue-deep", FOCUS)}
-          >
-            更新紀錄
-          </Link>
-        </div>
-      </div>
+      </HomeFrame>
     </main>
   );
 }

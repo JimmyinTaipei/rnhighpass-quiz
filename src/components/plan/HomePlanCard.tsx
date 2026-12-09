@@ -38,7 +38,7 @@ export async function HomePlanCard() {
   if (!national && activeSchool.length === 0) {
     return (
       <>
-        <GuestPlanAdoptCard className="w-full max-w-md" />
+        <GuestPlanAdoptCard className="w-full" />
         <HomePlanCardEmpty />
       </>
     );
@@ -62,7 +62,7 @@ export async function HomePlanCard() {
 
   return (
     <>
-      <GuestPlanAdoptCard className="w-full max-w-md" />
+      <GuestPlanAdoptCard className="w-full" />
       <HomePlanCardView
         plan={national}
         schoolPlans={activeSchool}

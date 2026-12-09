@@ -11,6 +11,7 @@ import { PageLoader } from "@/components/ui/PageLoader";
 import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 import { Segmented, Tabs } from "@/components/ui/controls";
 import { Dialog, Menu, Sheet, ToastProvider, useToast } from "@/components/ui/overlays";
+import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
 import { CountLabel, PageHeader } from "@/components/ui/page";
 import {
   Badge,
@@ -622,6 +623,16 @@ function CardsSection() {
             <ListRow onClick={() => {}} title="按鈕列：重新整理" trailing="3 分鐘前" />
             <ListRow title="純顯示：題目總數" trailing={<span className="text-ui text-ink-strong">8,960</span>} />
           </ListCard>
+        </Demo>
+        <Demo label="DashCard(首頁 Dashboard 用：半透明材質底＋模糊，整張可點)">
+          <div className="rounded-card bg-blue-mid p-4">
+            <DashCard padding="sm">
+              <DashCardTitle href="/dev/ui#cards" action={<Button variant="soft">新增</Button>}>
+                我的目標
+              </DashCardTitle>
+              <p className="text-ui text-ink">標題右邊的 › 表示整張卡可點；右上的按鈕是獨立動作。</p>
+            </DashCard>
+          </div>
         </Demo>
         <Demo label="Disclosure(原生 details，server 可用)">
           <Card padding="sm">
