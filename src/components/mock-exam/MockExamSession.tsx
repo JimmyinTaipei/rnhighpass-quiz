@@ -1170,8 +1170,22 @@ function ConfirmScreen({
   onCancelRestart: () => void;
 }) {
   const savedAnswered = saved ? Object.keys(saved.answers).length : 0;
+  const [discardGuestOpen, setDiscardGuestOpen] = useState(false);
   return (
     <div className="mx-auto max-w-2xl">
+      {discardGuestOpen && (
+        <ConfirmDialog
+          title="刪除這份作答？"
+          message="這份還沒存進帳號的作答會從這台裝置刪掉，成績和答案都不會保留，也無法復原。"
+          confirmLabel="刪除"
+          danger
+          onConfirm={() => {
+            setDiscardGuestOpen(false);
+            onDiscardGuest();
+          }}
+          onCancel={() => setDiscardGuestOpen(false)}
+        />
+      )}
       {pendingGuestSummary && (
         <section
           aria-label="尚未存進帳號的作答"
@@ -1195,7 +1209,7 @@ function ConfirmScreen({
             </div>
           </div>
           <div className="flex flex-wrap gap-2.5 sm:pl-12">
-            <Button variant="danger" size="md" onClick={onDiscardGuest}>
+            <Button variant="danger" size="md" onClick={() => setDiscardGuestOpen(true)}>
               不是我的，刪除
             </Button>
             <Button variant="primary" size="md" onClick={onAdoptGuest}>

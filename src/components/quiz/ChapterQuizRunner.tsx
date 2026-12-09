@@ -1030,7 +1030,7 @@ function ChapterQuizRunnerInner({
         onClose={() => setPendingFeedback(null)}
         actions={
           <>
-            <Button size="lg" onClick={() => setPendingFeedback(null)}>
+            <Button variant="plain" size="lg" onClick={() => setPendingFeedback(null)}>
               取消
             </Button>
             <Button variant="primary" size="lg" onClick={confirmFeedbackSwitch}>
@@ -1076,7 +1076,7 @@ function ChapterQuizRunnerInner({
         onClose={() => setDialog(null)}
         actions={
           <>
-            <Button size="lg" onClick={() => setDialog(null)}>
+            <Button variant="plain" size="lg" onClick={() => setDialog(null)}>
               繼續作答
             </Button>
             <Button variant="primary" size="lg" onClick={submit}>
@@ -1094,7 +1094,7 @@ function ChapterQuizRunnerInner({
         onClose={() => setDialog(null)}
         actions={
           <>
-            <Button size="lg" onClick={() => setDialog(null)}>
+            <Button variant="plain" size="lg" onClick={() => setDialog(null)}>
               繼續作答
             </Button>
             <Button variant="primary" size="lg" onClick={() => leave(recordOnLeave)}>
