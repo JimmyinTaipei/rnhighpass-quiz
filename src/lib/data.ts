@@ -5,6 +5,16 @@ import { createClient } from "./supabase-server";
 import { isMissingRpcFunctionError } from "./db-errors";
 import type { ErrorReport, ReportStatus } from "./report-fields";
 import type {
+  CapacityRow,
+  InactivityBucket,
+  PendingCategory,
+  PlanExamDate,
+  PlanStats,
+  ReportStats,
+  RetentionMonth,
+  SignupDay,
+} from "./admin-stats";
+import type {
   Chapter,
   ComparisonTable,
   Question,
@@ -404,22 +414,81 @@ export interface HardQuestion {
   wrong_rate: number;
 }
 
-export async function getAdminAnalytics(days: number) {
+// 分頁籤只呼叫該分頁需要的 function（不一次全跑）。每個都回 error 字串，頁面頂端統一顯示。
+type RpcResult = { error: { message: string } | null };
+const firstError = (...rs: RpcResult[]) => rs.find((r) => r.error)?.error?.message ?? null;
+
+/** 總覽：既有 6 格數字＋每日活躍圖＋近 30 天註冊（migration 0012／0016／0025） */
+export async function getAdminOverview(days: number) {
   const supabase = await createClient();
-  const [totals, usage, heat, users, hardest] = await Promise.all([
+  const [totals, usage, signups] = await Promise.all([
     supabase.rpc("admin_site_totals"),
     supabase.rpc("admin_usage_daily", { days }),
-    supabase.rpc("admin_content_heat", { days }),
-    supabase.rpc("admin_user_summary"),
-    supabase.rpc("admin_hardest_questions", { min_users: 5, lim: 30 }),
+    supabase.rpc("admin_signup_daily", { days: 30 }),
   ]);
-  const error = totals.error ?? usage.error ?? heat.error ?? users.error ?? hardest.error;
   return {
-    error: error ? error.message : null,
+    error: firstError(totals, usage, signups),
     totals: ((totals.data ?? [])[0] ?? null) as SiteTotals | null,
     usage: (usage.data ?? []) as UsageDay[],
-    heat: (heat.data ?? []) as ChapterHeat[],
+    signups30: (signups.data ?? []) as SignupDay[],
+  };
+}
+
+/** 使用：註冊圖、月留存、最後活躍距今、使用者分佈（匿名） */
+export async function getAdminUsage(days: number) {
+  const supabase = await createClient();
+  const [signups, retention, inactivity, users] = await Promise.all([
+    supabase.rpc("admin_signup_daily", { days }),
+    supabase.rpc("admin_retention_monthly"),
+    supabase.rpc("admin_inactivity_buckets"),
+    supabase.rpc("admin_user_summary"),
+  ]);
+  return {
+    error: firstError(signups, retention, inactivity, users),
+    signups: (signups.data ?? []) as SignupDay[],
+    retention: (retention.data ?? []) as RetentionMonth[],
+    inactivity: (inactivity.data ?? []) as InactivityBucket[],
     users: (users.data ?? []) as AnonUserSummary[],
+  };
+}
+
+/** 目標：國考／學校考試目標人數、倒數分布、考試日期分組 */
+export async function getAdminPlans() {
+  const supabase = await createClient();
+  const [stats, dates] = await Promise.all([supabase.rpc("admin_plan_stats"), supabase.rpc("admin_plan_exam_dates")]);
+  return {
+    error: firstError(stats, dates),
+    stats: ((stats.data ?? [])[0] ?? null) as PlanStats | null,
+    dates: (dates.data ?? []) as PlanExamDate[],
+  };
+}
+
+/** 內容：各章熱度、全站錯最多的題目 */
+export async function getAdminContent(days: number) {
+  const supabase = await createClient();
+  const [heat, hardest] = await Promise.all([
+    supabase.rpc("admin_content_heat", { days }),
+    supabase.rpc("admin_hardest_questions", { min_users: 5, lim: 30 }),
+  ]);
+  return {
+    error: firstError(heat, hardest),
+    heat: (heat.data ?? []) as ChapterHeat[],
     hardest: (hardest.data ?? []) as HardQuestion[],
+  };
+}
+
+/** 系統：回報處理狀況、容量 */
+export async function getAdminSystem() {
+  const supabase = await createClient();
+  const [reports, pending, capacity] = await Promise.all([
+    supabase.rpc("admin_report_stats"),
+    supabase.rpc("admin_report_pending_by_category"),
+    supabase.rpc("admin_capacity"),
+  ]);
+  return {
+    error: firstError(reports, pending, capacity),
+    reports: ((reports.data ?? [])[0] ?? null) as ReportStats | null,
+    pending: (pending.data ?? []) as PendingCategory[],
+    capacity: (capacity.data ?? []) as CapacityRow[],
   };
 }

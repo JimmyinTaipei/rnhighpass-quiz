@@ -36,7 +36,7 @@ export default async function PrivacyPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>你的作答紀錄、收藏、最近瀏覽的知識頁與考試目標只有你自己看得到，其他使用者無法讀取。</li>
             <li>
-              站長只會看到<strong>全站彙總</strong>的統計（例如每天有多少人使用、哪些章節最常被練習），
+              站長只會看到<strong>全站彙總</strong>的統計（例如每天有多少人使用、哪些章節最常被練習、設定考試目標的人數），
               看不到個別使用者的帳號或 email，用途是調整網站內容與版面。
             </li>
             <li>除了下方「資料存放在哪裡」列出的雲端服務外，資料不會提供或販售給任何第三方。</li>
