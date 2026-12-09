@@ -1,11 +1,12 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { Tabs } from "@/components/ui/controls";
 import { Button, FOCUS } from "@/components/ui/primitives";
 import { QuestionCard, type QuestionCardProps } from "@/components/quiz/QuestionCard";
 import { cn } from "@/lib/utils";
+import { noteChainKnownStatuses, registerChainAdapter, scrollToCard } from "@/lib/chain-store";
 
 /** 題號方格的狀態：答對、答錯、還沒作答（登入後才有） */
 export type QuestionStatus = "correct" | "wrong" | "none";
@@ -84,11 +85,16 @@ export function PagedQuestionList({
   const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([clamp(initialGroup)]));
   const [statuses, setStatuses] = useState<Record<string, QuestionStatus>>(initialStatuses ?? {});
   const top = useRef<HTMLDivElement>(null);
-  const pendingScroll = useRef<{ id: string | null } | null>(null);
+  const pendingScroll = useRef<{ id: string | null; flash?: boolean } | null>(null);
+  const groupRef = useRef(group);
+  useLayoutEffect(() => {
+    groupRef.current = group;
+  }, [group]);
   const firstRun = useRef(true);
 
   const report = useCallback((id: string, correct: boolean) => {
     setStatuses((prev) => ({ ...prev, [id]: correct ? "correct" : "wrong" }));
+    noteChainKnownStatuses({ [id]: correct ? "correct" : "wrong" });
   }, []);
 
   const select = useCallback(
@@ -106,9 +112,54 @@ export function PagedQuestionList({
     const job = pendingScroll.current;
     if (!job) return;
     pendingScroll.current = null;
+    if (job.flash && job.id) {
+      scrollToCard(job.id); // 承上題跳過來：捲過去並亮框
+      return;
+    }
     const el = job.id ? document.getElementById(`q-${job.id}`) : top.current;
     el?.scrollIntoView({ block: "start" });
   }, [group]);
+
+  // 承上題（批次 25）：告訴共用的跳轉模組「哪些題在這個清單裡、怎麼跳過去」
+  const itemsRef = useRef(items);
+  useLayoutEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+  const goToItem = useCallback(
+    (id: string) => {
+      const idx = itemsRef.current.findIndex((item) => item.id === id);
+      if (idx < 0) return;
+      const g = clamp(Math.floor(idx / pageSize) + 1);
+      if (g === groupRef.current) {
+        scrollToCard(id);
+        return;
+      }
+      pendingScroll.current = { id, flash: true };
+      setMounted((prev) => (prev.has(g) ? prev : new Set(prev).add(g)));
+      setGroup(g);
+    },
+    [clamp, pageSize],
+  );
+  useEffect(() => {
+    noteChainKnownStatuses(initialStatuses);
+    return registerChainAdapter({
+      kind: "browse",
+      has: (id) => itemsRef.current.some((item) => item.id === id),
+      go: goToItem,
+      numberOf: (id) => {
+        const idx = itemsRef.current.findIndex((item) => item.id === id);
+        return idx >= 0 ? idx + 1 : null;
+      },
+    });
+  }, [goToItem, initialStatuses]);
+
+  // 從別頁跳過來（網址帶 #q-題號）：切到那一組、捲到那題並亮框；不靠 ?g= 猜組別
+  useEffect(() => {
+    const m = /^#q-(.+)$/.exec(window.location.hash);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    if (itemsRef.current.some((item) => item.id === id)) goToItem(id);
+  }, [goToItem]);
 
   // 網址記住目前分組（第一次載入不動網址）
   useEffect(() => {

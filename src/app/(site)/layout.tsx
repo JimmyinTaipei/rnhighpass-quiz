@@ -4,6 +4,7 @@ import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AnswerOutboxSync } from "@/components/shell/AnswerOutboxSync";
 import { AppSidebar } from "@/components/shell/AppSidebar";
+import { ChainReturnPill } from "@/components/chain/ChainReturnPill";
 import { ChangelogBanner } from "@/components/shell/ChangelogBanner";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
@@ -57,6 +58,7 @@ export default function SiteLayout({
             </div>
             <MobileTabBar />
             <ScrollTopButton />
+            <ChainReturnPill />
             <NavHistoryTracker />
             <ScopeCookieSync />
             <AnswerOutboxSync />

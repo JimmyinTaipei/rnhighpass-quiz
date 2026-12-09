@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { House } from "lucide-react";
+import { ChainReturnPill } from "@/components/chain/ChainReturnPill";
 import { SITE_HOME } from "@/lib/mock-exam/labels";
 import { isMockOnly } from "@/lib/site-mode";
 
@@ -58,6 +59,7 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
       <footer className="px-4 py-6 text-center text-xs text-muted">
         本系統為模擬練習，介面與實際考試可能不同，正式考試以考選部公告為準。
       </footer>
+      <ChainReturnPill placement="exam" />
     </>
   );
 }

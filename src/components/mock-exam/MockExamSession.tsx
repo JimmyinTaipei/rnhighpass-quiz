@@ -28,6 +28,7 @@ import {
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
+import { flashCard, registerChainAdapter, registerChainQuestions, toChainQuestion } from "@/lib/chain-store";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { EXAM_DURATION_MS, MOCK_CANDIDATE, TIME_WARNING_MS } from "@/lib/mock-exam/labels";
 import {
@@ -297,6 +298,28 @@ function ExamRunner({
     },
     [paperSlug, groupId, storageScope],
   );
+
+  // 承上題（批次 25）：模擬考裡的上一題用題號方格同樣的方式切過去；預覽只顯示你選了哪個，不顯示對錯
+  useEffect(() => {
+    registerChainQuestions(questions.map((q) => toChainQuestion(q)));
+    return registerChainAdapter({
+      kind: "mock",
+      has: (id) => questions.some((q) => q.id === id),
+      go: (id) => {
+        const i = questions.findIndex((q) => q.id === id);
+        if (i < 0) return;
+        update((s) => ({ ...s, index: i }));
+        window.scrollTo(0, 0);
+        flashCard(id);
+      },
+      numberOf: (id) => {
+        const i = questions.findIndex((q) => q.id === id);
+        return i >= 0 ? i + 1 : null;
+      },
+      state: (id) => ({ selected: sessionRef.current?.answers[id] ?? null, revealed: false }),
+      orderOf: (id) => sessionRef.current?.orders[id] ?? null,
+    });
+  }, [questions, update]);
 
   const finish = useCallback(() => {
     const cur = sessionRef.current;
