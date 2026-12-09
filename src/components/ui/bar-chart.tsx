@@ -1,10 +1,10 @@
 import { BAR_LABEL_PAD_PX, BAR_PLOT_MIN_PX, barHeightPx, barLabelPlacement } from "@/lib/bar-chart";
 import { cn } from "@/lib/utils";
 
-// 長條圖欄（批次 27c）：數字放在長條裡面（靠上）；長條太矮放不下時才放在長條上方。
+// 長條圖欄（批次 27c）：數字放在長條裡面（貼底，所有數字同一高度、使用者 12-09）；長條太矮放不下時才放在長條上方。
 // 這個檔案沒有 "use client"：server 元件可以直接用。
-// 規則與對比：docs/ui-system.md「圖表」。數字一律 text-ink-strong——它在淺色是深字、深色模式是淺字，
-// 對上灰色長條（bg-fill-strong）、各考科 accent 與品牌 accent 長條都 ≥ 4.5:1（2026-12-09 逐色量過）。
+// 規則：docs/ui-system.md「圖表」。數字用 text-ink（使用者 12-09 要淺一點；比 ink-strong 淺一階）：
+// 對灰色與各考科、品牌 accent 長條皆 ≥ 3.5:1。text-ink-muted 在彩色長條上只有 1.7–2.3:1，不能用。
 
 /**
  * 一根長條。放在「固定高度（plotPx）、items-end」的容器裡，一排用 flex-1 平分。
@@ -32,12 +32,12 @@ export function BarColumn({
   const barPx = barHeightPx(value, max, plot);
   const inside = barLabelPlacement(barPx) === "inside";
   const text = label ?? value;
-  const labelClass = "pointer-events-none absolute inset-x-0 text-center text-meta leading-none font-medium tabular-nums text-ink-strong";
+  const labelClass = "pointer-events-none absolute inset-x-0 text-center text-meta leading-none font-medium tabular-nums text-ink";
   return (
     <div title={title} className={cn("relative h-full min-w-0 flex-1", className)}>
       <div className={cn("absolute inset-x-0 bottom-0 rounded-t-chip", fill)} style={{ height: barPx }}>
         {inside && (
-          <span className={labelClass} style={{ top: BAR_LABEL_PAD_PX }}>
+          <span className={labelClass} style={{ bottom: BAR_LABEL_PAD_PX }}>
             {text}
           </span>
         )}
