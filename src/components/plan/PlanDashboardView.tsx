@@ -25,6 +25,7 @@ import {
   PLAN_WEAK_CHAPTER_MIN_ANSWERED,
   computeNationalPlanAnalytics,
   computeNationalWeakChapters,
+  PLAN_WEAK_CHAPTER_EXPANDED_LIMIT,
   fromCompactAnswerEntries,
   mockExamPaperHref,
   paperUnansweredQuizHref,
@@ -116,7 +117,7 @@ export function PlanDashboardView({
   );
 
   const weakChapters = useMemo(
-    () => (index ? computeNationalWeakChapters(index, plan.scope, records) : []),
+    () => (index ? computeNationalWeakChapters(index, plan.scope, records, PLAN_WEAK_CHAPTER_EXPANDED_LIMIT) : []),
     [index, plan.scope, records],
   );
 
@@ -337,7 +338,7 @@ export function PlanDashboardView({
               id="plan-weak-chapters-title"
               action={
                 <span className="text-meta text-ink-muted tabular-nums">
-                  作答 ≥ {PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題・正確率由低到高前 5 章
+                  作答 ≥ {PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題・正確率由低到高
                 </span>
               }
             >

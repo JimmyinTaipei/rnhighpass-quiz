@@ -64,6 +64,7 @@ registerHooks({
 });
 
 const {
+  PLAN_WEAK_CHAPTER_EXPANDED_LIMIT,
   PLAN_WEAK_CHAPTER_LIMIT,
   PLAN_WEAK_CHAPTER_MIN_ANSWERED,
   computeNationalWeakChapters,
@@ -106,6 +107,19 @@ test("rankWeakChapters：過濾作答 < 5 題與 100% 無錯題，依正確率�
   assert.deepEqual(
     result.map((r) => r.wrongCount),
     [6, 3, 3, 4, 2],
+  );
+});
+
+test("rankWeakChapters：limit 參數讓目標頁能列出更多章（先顯示前 5、按「顯示更多」看其餘）", () => {
+  const buckets = Array.from({ length: 12 }, (_, i) => ({ chapterId: i + 1, answered: 10, correct: 9 - (i % 5) }));
+  assert.equal(PLAN_WEAK_CHAPTER_EXPANDED_LIMIT, 15);
+  assert.equal(rankWeakChapters(buckets).length, PLAN_WEAK_CHAPTER_LIMIT);
+  const more = rankWeakChapters(buckets, PLAN_WEAK_CHAPTER_MIN_ANSWERED, PLAN_WEAK_CHAPTER_EXPANDED_LIMIT);
+  assert.equal(more.length, 12);
+  // 前 5 名和預設呼叫一樣
+  assert.deepEqual(
+    more.slice(0, PLAN_WEAK_CHAPTER_LIMIT).map((r) => r.chapterId),
+    rankWeakChapters(buckets).map((r) => r.chapterId),
   );
 });
 

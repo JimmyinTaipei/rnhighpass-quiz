@@ -56,6 +56,9 @@ export function AnswerOutboxSync() {
   const viewer = useViewer();
   const toast = useToast();
   const [dialogOpen, setDialogOpen] = useState(false);
+  // 刪除確認：關閉動畫期間文字不能消失，所以內容與開關分開存
+  const [deleteIds, setDeleteIds] = useState<string[]>([]);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [retrying, setRetrying] = useState(false);
 
   const activeUserId = !viewer.loading && viewer.loggedIn && viewer.userId ? viewer.userId : null;
@@ -249,6 +252,11 @@ export function AnswerOutboxSync() {
     }
   };
 
+  const requestDelete = (questionIds: string[]) => {
+    setDeleteIds(questionIds);
+    setDeleteConfirmOpen(true);
+  };
+
   const handleDelete = (questionIds: string[]) => {
     if (!activeUserId) return;
     const remaining = removeFailedOutboxEntries(activeUserId, questionIds);
@@ -284,7 +292,7 @@ export function AnswerOutboxSync() {
             </Button>
             <Button
               variant="danger"
-              onClick={() => handleDelete(failedEntries.map((e) => e.questionId))}
+              onClick={() => requestDelete(failedEntries.map((e) => e.questionId))}
               disabled={retrying}
             >
               全部刪除
@@ -323,7 +331,7 @@ export function AnswerOutboxSync() {
                   variant="danger"
                   size="md"
                   disabled={retrying}
-                  onClick={() => handleDelete([entry.questionId])}
+                  onClick={() => requestDelete([entry.questionId])}
                 >
                   刪除
                 </Button>
@@ -339,6 +347,31 @@ export function AnswerOutboxSync() {
             </li>
           ))}
         </ul>
+      </Dialog>
+
+      {/* 刪除前確認：取消在左（預設焦點）、刪除（紅）在右 */}
+      <Dialog
+        open={deleteConfirmOpen}
+        onClose={() => setDeleteConfirmOpen(false)}
+        title={deleteIds.length > 1 ? `刪除這 ${deleteIds.length} 題作答？` : "刪除這題作答？"}
+        actions={
+          <>
+            <Button variant="plain" onClick={() => setDeleteConfirmOpen(false)}>
+              取消
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => {
+                setDeleteConfirmOpen(false);
+                handleDelete(deleteIds);
+              }}
+            >
+              刪除
+            </Button>
+          </>
+        }
+      >
+        這些作答只存在這台裝置，刪除後不會記進你的作答紀錄和統計，也無法復原。
       </Dialog>
     </>
   );

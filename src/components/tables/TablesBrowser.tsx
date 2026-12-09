@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { questionCountText } from "@/lib/question-sets";
 import Link from "next/link";
-import { Link2, Table2 } from "lucide-react";
+import { ChevronDown, Link2, Table2 } from "lucide-react";
 import type { TableChapterSection } from "@/lib/table-placement";
 import { UNCATEGORIZED } from "@/lib/notebook";
 import { SearchBox } from "@/components/search/SearchBox";
-import { EmptyState, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { Button, EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
 interface TablesBrowserProps {
@@ -31,6 +32,8 @@ function flashTable(id: string, behavior: ScrollBehavior) {
   return () => clearTimeout(t);
 }
 
+const sectionKey = (s: TableChapterSection) => s.chapterId ?? "none";
+
 const tableHref = (id: string) => `/tables/${encodeURIComponent(id)}`;
 const anchorHref = (subjectId: string, id: string) =>
   `/tables?subject=${encodeURIComponent(subjectId)}#tbl-${id}`;
@@ -40,29 +43,88 @@ const anchorHref = (subjectId: string, id: string) =>
  * 主要章節顯示一般卡片；次要章節顯示同一張表的「連結卡」，點下去跳回主要章節那張(並高亮)。
  */
 export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }: TablesBrowserProps) {
-  // 從別科的連結卡跳過來：元件以 subjectId 為 key 重新掛載，這裡讀網址的 #tbl-xxx
+  // 每章一個可收合區塊：預設只展開第一章（長清單規則，docs/ui-system.md）；展開狀態不存。
+  // 第一章如果只有連結卡、沒有自己的表（例如內外 Ch01），就改展開第一個有表的章
+  const [openKeys, setOpenKeys] = useState<ReadonlySet<string | number>>(() => {
+    const first = sections.find((s) => s.primary.length > 0) ?? sections[0];
+    return new Set(first ? [sectionKey(first)] : []);
+  });
+  const allKeys = useMemo(() => sections.map(sectionKey), [sections]);
+  const sectionOfTable = useMemo(() => {
+    const map = new Map<string, string | number>();
+    for (const s of sections) for (const t of s.primary) map.set(t.id, sectionKey(s));
+    return map;
+  }, [sections]);
+  const toggle = (key: string | number) =>
+    setOpenKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+
+  // 目標那張表所在的章若是收起的，先展開（flushSync：捲動前畫面一定要先更新，隱藏的元素捲不到）
+  const revealTable = useCallback(
+    (id: string, behavior: ScrollBehavior) => {
+      const key = sectionOfTable.get(id);
+      let cancel: (() => void) | undefined;
+      const raf = requestAnimationFrame(() => {
+        if (key !== undefined) flushSync(() => setOpenKeys((prev) => (prev.has(key) ? prev : new Set(prev).add(key))));
+        cancel = flashTable(id, behavior);
+      });
+      return () => {
+        cancelAnimationFrame(raf);
+        cancel?.();
+      };
+    },
+    [sectionOfTable],
+  );
+
+  // 從別科的連結卡跳過來：元件以 subjectId 為 key 重新掛載，這裡讀網址的 #tbl-xxx（或 #ch-章節）
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash);
-    if (hash.startsWith("#tbl-")) return flashTable(hash.slice("#tbl-".length), "auto");
-  }, []);
+    if (hash.startsWith("#tbl-")) return revealTable(hash.slice("#tbl-".length), "auto");
+    if (hash.startsWith("#ch-")) {
+      const key = allKeys.find((k) => `ch-${k}` === hash.slice(1));
+      if (key === undefined) return;
+      const raf = requestAnimationFrame(() => setOpenKeys((prev) => new Set(prev).add(key)));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [revealTable, allKeys]);
 
   return (
     <div>
       <SearchBox scope="tables" subject={subjectId === UNCATEGORIZED ? undefined : subjectId} label={`搜尋範圍：${subjectId === UNCATEGORIZED ? "全站" : subjectName}比較表`} className="mb-6" />
-      <div className="flex flex-col gap-8">
-        {sections.map((s) => (
-          <section key={s.chapterId ?? "none"} id={s.chapterId != null ? `ch-${s.chapterId}` : undefined} className="scroll-mt-4">
-            <SectionTitle
-              className="mb-3"
-              action={
-                s.chapterId != null ? (
-                  <LinkButton href={`/chapters/${s.chapterId}`} variant="plain">
-                    看章節
-                  </LinkButton>
-                ) : undefined
-              }
-            >
-              <span className="flex items-start gap-2.5">
+      {sections.length > 1 && (
+        <div className="mb-3 flex items-center justify-end gap-1">
+          <Button variant="plain" onClick={() => setOpenKeys(new Set(allKeys))} disabled={openKeys.size >= allKeys.length}>
+            全部展開
+          </Button>
+          <Button variant="plain" onClick={() => setOpenKeys(new Set())} disabled={openKeys.size === 0}>
+            全部收合
+          </Button>
+        </div>
+      )}
+      <div className="flex flex-col gap-3">
+        {sections.map((s) => {
+          const key = sectionKey(s);
+          const open = openKeys.has(key);
+          const panelId = `tbl-section-${key}`;
+          return (
+          <section key={key} id={s.chapterId != null ? `ch-${s.chapterId}` : undefined} className="scroll-mt-4">
+            <div className="flex items-center gap-2 rounded-card border border-line bg-card pr-2">
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => toggle(key)}
+                className={cn("flex min-h-(--tap) min-w-0 flex-1 items-start gap-2.5 rounded-card px-3.5 py-2.5 text-left", FOCUS)}
+              >
+                <ChevronDown
+                  size={18}
+                  aria-hidden
+                  className={cn("mt-1 shrink-0 text-ink-muted transition-transform duration-(--dur-fast)", !open && "-rotate-90")}
+                />
                 <span className="mt-1 h-5 w-1.5 shrink-0 rounded-full bg-subj-accent" aria-hidden />
                 <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                   <span className="text-title font-bold text-subj-deep">{s.label}</span>
@@ -70,9 +132,14 @@ export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }
                     {s.primary.length} 張{s.secondary.length > 0 && `・另有 ${s.secondary.length} 張相關`}
                   </span>
                 </span>
-              </span>
-            </SectionTitle>
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              </button>
+              {s.chapterId != null && (
+                <LinkButton href={`/chapters/${s.chapterId}`} variant="plain" className="shrink-0">
+                  看章節
+                </LinkButton>
+              )}
+            </div>
+            <div id={panelId} hidden={!open} className="mt-3 mb-2 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {s.primary.map((t) => (
                 <Link
                   key={t.id}
@@ -102,7 +169,7 @@ export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }
                   onClick={() => {
                     // 同一科內跳轉不會重新掛載，直接在這裡觸發高亮與捲動
                     if (t.primarySubjectId !== subjectId) return;
-                    flashTable(t.id, "smooth");
+                    revealTable(t.id, "smooth");
                   }}
                   title={`這張表主要放在 ${t.primaryLabel}`}
                   className={cn(
@@ -119,7 +186,8 @@ export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }
               ))}
             </div>
           </section>
-        ))}
+          );
+        })}
         {sections.length === 0 && subjectId && (
           <EmptyState
             icon={Table2}

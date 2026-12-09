@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BarChart3 } from "lucide-react";
 import { getAllChapterQuestionCounts, getTopicChapterMap } from "@/lib/data";
 import { computeChapterStats } from "@/lib/quiz-utils";
@@ -11,10 +10,10 @@ import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { subjectGroup } from "@/lib/subject-groups";
 import { PageHeader } from "@/components/ui/page";
-import { Card, EmptyState, FOCUS, LinkButton, ProgressBar, SectionTitle } from "@/components/ui/primitives";
+import { Card, EmptyState, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
-import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "做題統計",
@@ -123,47 +122,23 @@ export default async function StatsPage(props: PageProps<"/stats">) {
               pill
             />
           </div>
-          <div data-group={subject ? subjectGroup(subject) : undefined} className="flex flex-col gap-1">
-            {subjectChapters.map((c) => {
-              const s = statByChapter.get(c.id);
-              const total = totalByChapter.get(c.id) ?? 0;
-              const answered = s?.answered ?? 0;
-              const coverage = total === 0 ? 0 : Math.min(100, Math.round((answered / total) * 100));
-              return (
-                <Link
-                  key={c.id}
-                  href={`/chapters/${c.id}`}
-                  className={cn(
-                    "grid min-h-(--tap) grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-btn px-2 py-2 no-underline transition-colors duration-(--dur-fast) hover:bg-hover sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto]",
-                    FOCUS,
-                  )}
-                >
-                  <span className="truncate text-ui text-ink-strong">
-                    {c.chapter_no} {c.title}
-                  </span>
-                  <div className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
-                    <ProgressBar
-                      value={answered}
-                      max={total}
-                      label={`${c.chapter_no} ${c.title} 涵蓋率 ${coverage}%`}
-                      tone="subject"
-                      className="flex-1"
-                    />
-                    <span className="w-36 shrink-0 text-right text-meta text-ink-muted tabular-nums">
-                      已做 {answered.toLocaleString("zh-TW")}／{questionCountText("S2", total)}
-                    </span>
-                  </div>
-                  <span
-                    className={cn(
-                      "w-12 text-right text-ui font-semibold tabular-nums",
-                      !s ? "text-ink-muted" : s.accuracy < 60 ? "text-incorrect-ink" : "text-subj-deep",
-                    )}
-                  >
-                    {s ? `${s.accuracy}%` : "—"}
-                  </span>
-                </Link>
-              );
-            })}
+          <div data-group={subject ? subjectGroup(subject) : undefined}>
+            <ChapterAccuracyList
+              rows={subjectChapters.map((c) => {
+                const s = statByChapter.get(c.id);
+                const total = totalByChapter.get(c.id) ?? 0;
+                const answered = s?.answered ?? 0;
+                return {
+                  id: c.id,
+                  label: `${c.chapter_no} ${c.title}`,
+                  href: `/chapters/${c.id}`,
+                  answered,
+                  total,
+                  accuracy: s ? s.accuracy : null,
+                  progressText: `已做 ${answered.toLocaleString("zh-TW")}／${questionCountText("S2", total)}`,
+                };
+              })}
+            />
           </div>
         </Card>
       )}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookmarkCheck } from "lucide-react";
-import { useToast } from "@/components/ui/overlays";
+import { Dialog, useToast } from "@/components/ui/overlays";
 import { Badge, Button, Card, Checkbox, Notice } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { scopeRangeLabel } from "@/lib/global-scope";
@@ -20,6 +20,8 @@ import { syncGuestNationalPlan, syncGuestSchoolPlans } from "@/lib/plan-actions"
 import { isSchoolScopeFollowGlobal, type SchoolPlan } from "@/lib/plans";
 import { useIsClient } from "@/lib/use-is-client";
 import { cn } from "@/lib/utils";
+
+type DeleteTarget = { kind: "all" } | { kind: "national" } | { kind: "school"; id: string };
 
 interface GuestPlanAdoptCardProps {
   className?: string;
@@ -57,6 +59,9 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
   const [nationalConflict, setNationalConflict] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // 刪除前確認：內容與開關分開存，關閉動畫期間文字不會消失
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>({ kind: "all" });
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   if (!isClient || viewer.loading || !viewer.loggedIn) return null;
 
@@ -173,6 +178,17 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
     }
   };
 
+  const askDelete = (target: DeleteTarget) => {
+    setDeleteTarget(target);
+    setDeleteOpen(true);
+  };
+  const confirmDelete = () => {
+    setDeleteOpen(false);
+    if (deleteTarget.kind === "all") handleDeleteAll();
+    else if (deleteTarget.kind === "national") handleDeleteGuestNational();
+    else handleDeleteSingleSchool(deleteTarget.id);
+  };
+
   const handleDeleteAll = () => {
     if (submitting) return;
     clearGuestPlan();
@@ -250,7 +266,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
                 <Button
                   variant="plain"
                   disabled={submitting}
-                  onClick={handleDeleteGuestNational}
+                  onClick={() => askDelete({ kind: "national" })}
                 >
                   刪除本機這筆
                 </Button>
@@ -319,7 +335,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
                   <Button
                     variant="plain"
                     disabled={submitting}
-                    onClick={() => handleDeleteSingleSchool(sp.id)}
+                    onClick={() => askDelete({ kind: "school", id: sp.id })}
                   >
                     刪除本機這筆
                   </Button>
@@ -333,7 +349,7 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
       {errorMessage && <Notice tone="incorrect">{errorMessage}</Notice>}
 
       <div className="flex flex-wrap gap-2 pt-1">
-        <Button variant="danger" disabled={submitting} onClick={handleDeleteAll}>
+        <Button variant="danger" disabled={submitting} onClick={() => askDelete({ kind: "all" })}>
           都不是我的，刪除
         </Button>
         <Button
@@ -345,6 +361,26 @@ export function GuestPlanAdoptCard({ className }: GuestPlanAdoptCardProps) {
           {submitting ? "加入中…" : "加入我的帳號"}
         </Button>
       </div>
+
+      <Dialog
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        title={deleteTarget.kind === "all" ? "刪除這些考試目標？" : "刪除這筆考試目標？"}
+        actions={
+          <>
+            <Button variant="plain" onClick={() => setDeleteOpen(false)}>
+              取消
+            </Button>
+            <Button variant="danger" onClick={confirmDelete}>
+              刪除
+            </Button>
+          </>
+        }
+      >
+        {deleteTarget.kind === "all"
+          ? "會刪掉這台裝置上未登入時建立的所有考試目標，無法復原。已經在你帳號裡的目標不受影響。"
+          : "會刪掉這台裝置上未登入時建立的這一筆考試目標，無法復原。已經在你帳號裡的目標不受影響。"}
+      </Dialog>
     </Card>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
-import { BookOpen, RotateCcw } from "lucide-react";
-import { LinkButton } from "@/components/ui/primitives";
+import { useState } from "react";
+import { BookOpen, ChevronDown, ChevronUp, RotateCcw } from "lucide-react";
+import { Button, LinkButton } from "@/components/ui/primitives";
 import {
+  PLAN_WEAK_CHAPTER_LIMIT,
   PLAN_WEAK_CHAPTER_MIN_ANSWERED,
   planChapterWrongQuizHref,
   type PlanKind,
@@ -28,7 +30,7 @@ interface PlanWeakChaptersListProps {
 
 /**
  * 目標頁「章節弱點」清單（A-3）：
- * - 範圍內至少作答 5 題且有錯題的章節，依正確率由低到高列前 5 名
+ * - 範圍內至少作答 5 題且有錯題的章節，依正確率由低到高；先列前 5 章，其餘按「顯示更多」
  * - 每列提供「讀重點」（考點地圖）與「做錯題」（只出本章範圍內最近一次答錯的題）
  */
 export function PlanWeakChaptersList({
@@ -40,8 +42,9 @@ export function PlanWeakChaptersList({
   scopeTo,
   sittings,
   showSubject = false,
-  emptyMessage = `目前沒有作答滿 ${PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題且有錯題的章節，繼續練習後會自動整理出正確率最低的前 5 章`,
+  emptyMessage = `目前沒有作答滿 ${PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題且有錯題的章節，繼續練習後會自動整理出正確率最低的章節`,
 }: PlanWeakChaptersListProps) {
+  const [expanded, setExpanded] = useState(false);
   const resolved = items
     .map((item) => {
       const chapter = chapterById.get(item.chapterId);
@@ -55,9 +58,13 @@ export function PlanWeakChaptersList({
     return <p className="text-meta text-ink-muted">{emptyMessage}</p>;
   }
 
+  const collapsible = resolved.length > PLAN_WEAK_CHAPTER_LIMIT;
+  const visible = collapsible && !expanded ? resolved.slice(0, PLAN_WEAK_CHAPTER_LIMIT) : resolved;
+
   return (
+    <>
     <ul className="divide-y divide-line">
-      {resolved.map(({ item, chapter, subject }) => {
+      {visible.map(({ item, chapter, subject }) => {
         const group = subject ? subjectGroup(subject) : undefined;
         const wrongQuizHref = planChapterWrongQuizHref(item.chapterId, {
           planKind,
@@ -113,5 +120,18 @@ export function PlanWeakChaptersList({
         );
       })}
     </ul>
+    {collapsible && (
+      <div className="mt-3 flex justify-center">
+        <Button
+          variant="plain"
+          icon={expanded ? ChevronUp : ChevronDown}
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+        >
+          {expanded ? "收合" : `顯示更多（還有 ${resolved.length - PLAN_WEAK_CHAPTER_LIMIT} 章）`}
+        </Button>
+      </div>
+    )}
+    </>
   );
 }

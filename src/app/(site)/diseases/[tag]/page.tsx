@@ -3,14 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Library, ListChecks, Stethoscope } from "lucide-react";
 import { buttonClass } from "@/components/ui/primitives";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import {
+  PagedQuestionList,
+  TrackedQuestionCard,
+  type QuestionStatus,
+} from "@/components/quiz/PagedQuestionList";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
 import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
 import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
 import { questionCountText, scopeCountText } from "@/lib/question-sets";
+import { answerStatusMap } from "@/lib/answer-state";
 import {
+  getAnswerData,
   getCurrentUser,
   getDiseaseTagsForQuestions,
   getOtherChaptersForQuestions,
@@ -73,6 +79,12 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   const kbOther = kbArticles.filter((a) => a.category !== "disease");
 
   const reveal = searchParams.reveal === "1";
+  // 登入者：題號方格依作答紀錄上色（答對／答錯）
+  const statuses: Record<string, QuestionStatus> = user
+    ? answerStatusMap((await getAnswerData()).states, questionIds)
+    : {};
+  const rawGroup = Array.isArray(searchParams.g) ? searchParams.g[0] : searchParams.g;
+  const initialGroup = Number.parseInt(rawGroup ?? "1", 10) || 1;
   const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
   const tagSittings = sittingsOf(questions);
   const isNarrowed = isScopeNarrowerThan(sittingFilter, tagSittings);
@@ -163,20 +175,30 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         isNarrowed={isNarrowed}
       />
 
-      {shown.map((q) => (
-        <QuestionCard
-          key={q.id}
-          question={q}
-          mode="tag"
-          isLoggedIn={!!user}
-          userId={user?.id ?? null}
-          browseMode={reveal}
-          tables={tablesByQuestion.get(q.id)}
-          otherChapters={otherChaptersByQuestion.get(q.id)}
-          diseaseTags={diseaseTagsByQuestion.get(q.id)}
-          devMode={devMode}
-        />
-      ))}
+      {/* 超過 20 題：每 20 題一組分頁籤＋題號方格；網址 ?g= 記住目前組別 */}
+      <PagedQuestionList
+        key={`${sittingQuery}|${reveal}`}
+        initialGroup={initialGroup}
+        initialStatuses={statuses}
+        showStatusLegend={!!user}
+        label="疾病題目分組"
+        items={shown.map((q) => ({
+          id: q.id,
+          node: (
+            <TrackedQuestionCard
+              question={q}
+              mode="tag"
+              isLoggedIn={!!user}
+              userId={user?.id ?? null}
+              browseMode={reveal}
+              tables={tablesByQuestion.get(q.id)}
+              otherChapters={otherChaptersByQuestion.get(q.id)}
+              diseaseTags={diseaseTagsByQuestion.get(q.id)}
+              devMode={devMode}
+            />
+          ),
+        }))}
+      />
     </div>
   );
 }

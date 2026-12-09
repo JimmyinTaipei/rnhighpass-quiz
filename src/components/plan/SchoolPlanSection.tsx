@@ -26,6 +26,7 @@ import {
   PLAN_WEAK_CHAPTER_MIN_ANSWERED,
   computeSchoolPlanAnalytics,
   computeSchoolWeakChapters,
+  PLAN_WEAK_CHAPTER_EXPANDED_LIMIT,
   fromCompactAnswerEntries,
   isSchoolScopeFollowGlobal,
   schoolChapterQuizHref,
@@ -285,7 +286,7 @@ export function SchoolPlanCard({
   );
 
   const weakChapters = useMemo(
-    () => (!isGuest && !archived && analytics ? computeSchoolWeakChapters(analytics) : []),
+    () => (!isGuest && !archived && analytics ? computeSchoolWeakChapters(analytics, PLAN_WEAK_CHAPTER_EXPANDED_LIMIT) : []),
     [isGuest, archived, analytics],
   );
 
@@ -388,7 +389,7 @@ export function SchoolPlanCard({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-ui font-semibold text-ink-strong">章節弱點</h3>
               <span className="text-meta text-ink-muted tabular-nums">
-                作答 ≥ {PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題・正確率由低到高前 5 章
+                作答 ≥ {PLAN_WEAK_CHAPTER_MIN_ANSWERED} 題・正確率由低到高
               </span>
             </div>
             <PlanWeakChaptersList

@@ -23,7 +23,9 @@ const sectionNote = (a: ArticleSummary) =>
  * 跨系統的「小兒」檢視。小兒是對象標記(peds)不是 domain:頁面仍屬原本的器官系統。
  * 收錄小兒專屬頁(peds: true)與含小兒段落的頁(建置時自動偵測),依系統分組。
  */
-export default async function LearnPedsPage() {
+export default async function LearnPedsPage(props: PageProps<"/learn/peds">) {
+  const searchParams = await props.searchParams;
+  const sys = typeof searchParams.sys === "string" ? searchParams.sys : null;
   const showDraft = await isAdmin();
   const articles = pedsArticles();
   return (
@@ -43,7 +45,11 @@ export default async function LearnPedsPage() {
       {articles.length === 0 ? (
         <ComingSoon description={PEDS_NAV.description} />
       ) : (
-        <OrganGroups groups={groupByOrgan(articles, byExamCount, sectionNote)} showDraft={showDraft} />
+        <OrganGroups
+          groups={groupByOrgan(articles, byExamCount, sectionNote)}
+          showDraft={showDraft}
+          filterSystem={{ selected: sys }}
+        />
       )}
     </div>
   );

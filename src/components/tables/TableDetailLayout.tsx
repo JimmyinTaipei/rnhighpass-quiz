@@ -52,6 +52,8 @@ export function TableDetailLayout({
   const headerActions =
     favoriteId || actions ? (
       <>
+        {/* 順序和題卡、知識頁一致：匯出 PDF、回報旗子、收藏星號（星號在最右） */}
+        {actions}
         {favoriteId && (
           <FavoriteButton
             questionId={favoriteId}
@@ -60,7 +62,6 @@ export function TableDetailLayout({
             className="kb-table-favorite shrink-0"
           />
         )}
-        {actions}
       </>
     ) : undefined;
 

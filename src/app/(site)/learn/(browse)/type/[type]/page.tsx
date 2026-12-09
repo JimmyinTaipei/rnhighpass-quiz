@@ -116,7 +116,11 @@ export default async function LearnTypePage(props: PageProps<"/learn/type/[type]
       ) : t.type === "lab" ? (
         <LabByMethod articles={articles} method={method} showDraft={showDraft} />
       ) : (
-        <OrganGroups groups={groupByOrgan(articles, byExamCount)} showDraft={showDraft} />
+        <OrganGroups
+          groups={groupByOrgan(articles, byExamCount)}
+          showDraft={showDraft}
+          filterSystem={{ selected: typeof searchParams.sys === "string" ? searchParams.sys : null }}
+        />
       )}
     </div>
   );

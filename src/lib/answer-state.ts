@@ -36,6 +36,19 @@ export interface AnswerData {
   activity: UserActivity | null;
 }
 
+/** 題號方格用：questionIds 裡有作答紀錄的題目 → 最近一次對或錯（沒作答過的不列） */
+export function answerStatusMap(
+  states: QuestionState[],
+  questionIds: readonly string[],
+): Record<string, "correct" | "wrong"> {
+  const wanted = new Set(questionIds);
+  const out: Record<string, "correct" | "wrong"> = {};
+  for (const s of states) {
+    if (wanted.has(s.questionId)) out[s.questionId] = s.lastCorrect ? "correct" : "wrong";
+  }
+  return out;
+}
+
 export const EMPTY_ANSWER_DATA: AnswerData = { states: [], activity: null };
 
 type RawEntry = [number, number, number, number, string];

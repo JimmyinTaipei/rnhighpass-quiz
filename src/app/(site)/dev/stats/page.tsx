@@ -1,15 +1,14 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
 import { Dashboard } from "@/components/dashboard/Dashboard";
 import { WeakArticles } from "@/components/learn/WeakArticles";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { PageHeader } from "@/components/ui/page";
-import { Card, FOCUS, ProgressBar, SectionTitle } from "@/components/ui/primitives";
+import { Card, SectionTitle } from "@/components/ui/primitives";
 import { parsePeriod, type DashboardData } from "@/lib/dashboard";
 import { getAllChapterQuestionCounts, getAllChapters, getSubjects } from "@/lib/data";
 import { questionCountText } from "@/lib/question-sets";
 import { subjectGroup } from "@/lib/subject-groups";
-import { cn } from "@/lib/utils";
 
 /**
  * 開發用統計頁預覽：/dev/stats
@@ -29,8 +28,9 @@ export default async function DevStatsPreviewPage() {
   const subject = subjects.find((s) => s.id === subjectId);
   const subjectChapters = chapters
     .filter((c) => c.subject_id === subjectId)
-    .sort((a, b) => a.order_index - b.order_index)
-    .slice(0, 8);
+    .sort((a, b) => a.order_index - b.order_index);
+  // 預覽用：弱點章節只取前 3 章
+  const previewChapters = subjectChapters.slice(0, 8);
 
   const period = parsePeriod({ range: "30" });
   const daily = [
@@ -63,7 +63,7 @@ export default async function DevStatsPreviewPage() {
     },
     daily,
     dailyUnit: "day",
-    weakChapters: subjectChapters.slice(0, 3).map((c, i) => ({
+    weakChapters: previewChapters.slice(0, 3).map((c, i) => ({
       chapterId: c.id,
       label: `${c.chapter_no} ${c.title}`,
       subjectName: subject?.name ?? "內外科護理學",
@@ -133,47 +133,23 @@ export default async function DevStatsPreviewPage() {
             pill
           />
         </div>
-        <div data-group={subject ? subjectGroup(subject) : undefined} className="flex flex-col gap-1">
-          {subjectChapters.map((c, idx) => {
-            const total = totalByChapter.get(c.id) ?? 60;
-            const answered = idx === 7 ? 0 : Math.min(total, Math.round(total * (0.85 - idx * 0.1)));
-            const accuracy = idx === 7 ? null : idx === 1 ? 54 : 88 - idx * 5;
-            const coverage = total === 0 ? 0 : Math.min(100, Math.round((answered / total) * 100));
-            return (
-              <Link
-                key={c.id}
-                href={`/chapters/${c.id}`}
-                className={cn(
-                  "grid min-h-(--tap) grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-btn px-2 py-2 no-underline transition-colors duration-(--dur-fast) hover:bg-hover sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto]",
-                  FOCUS,
-                )}
-              >
-                <span className="truncate text-ui text-ink-strong">
-                  {c.chapter_no} {c.title}
-                </span>
-                <div className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
-                  <ProgressBar
-                    value={answered}
-                    max={total}
-                    label={`${c.chapter_no} ${c.title} 涵蓋率 ${coverage}%`}
-                    tone="subject"
-                    className="flex-1"
-                  />
-                  <span className="w-36 shrink-0 text-right text-meta text-ink-muted tabular-nums">
-                    已做 {answered.toLocaleString("zh-TW")}／{questionCountText("S2", total)}
-                  </span>
-                </div>
-                <span
-                  className={cn(
-                    "w-12 text-right text-ui font-semibold tabular-nums",
-                    accuracy == null ? "text-ink-muted" : accuracy < 60 ? "text-incorrect-ink" : "text-subj-deep",
-                  )}
-                >
-                  {accuracy != null ? `${accuracy}%` : "—"}
-                </span>
-              </Link>
-            );
-          })}
+        <div data-group={subject ? subjectGroup(subject) : undefined}>
+          <ChapterAccuracyList
+            rows={subjectChapters.map((c, idx) => {
+              const total = totalByChapter.get(c.id) ?? 60;
+              const noData = idx % 8 === 7;
+              const answered = noData ? 0 : Math.min(total, Math.round(total * Math.max(0.1, 0.85 - (idx % 8) * 0.1)));
+              return {
+                id: c.id,
+                label: `${c.chapter_no} ${c.title}`,
+                href: `/chapters/${c.id}`,
+                answered,
+                total,
+                accuracy: noData ? null : idx % 8 === 1 ? 54 : 88 - (idx % 8) * 5,
+                progressText: `已做 ${answered.toLocaleString("zh-TW")}／${questionCountText("S2", total)}`,
+              };
+            })}
+          />
         </div>
       </Card>
     </main>

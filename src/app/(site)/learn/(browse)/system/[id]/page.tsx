@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isAdmin } from "@/lib/auth";
 import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
+import { ExpandableRows } from "@/components/learn/ExpandableRows";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { FilterSheet } from "@/components/learn/FilterSheet";
 import { OrganGroups } from "@/components/learn/OrganGroups";
@@ -30,20 +31,34 @@ interface Item {
   note?: string;
 }
 
-function Rows({ items, showDraft, withType }: { items: Item[]; showDraft: boolean; withType?: boolean }) {
-  return (
-    <ArticleRowList>
-      {items.map(({ article, note }) => (
-        <ArticleRow
-          key={article.slug}
-          article={article}
-          note={note}
-          showDraft={showDraft}
-          related={article.category === "disease" ? relatedCountsFor(article.slug) : null}
-          typeLabel={withType ? SYSTEM_TYPE_CHIPS.find((c) => c.categories.includes(article.category))?.label : undefined}
-        />
-      ))}
-    </ArticleRowList>
+function Rows({
+  items,
+  showDraft,
+  withType,
+  collapsible,
+  defaultExpanded,
+}: {
+  items: Item[];
+  showDraft: boolean;
+  withType?: boolean;
+  /** 分組清單：超過 5 篇先顯示前 5 篇（長清單規則）；單一長清單不收合 */
+  collapsible?: boolean;
+  defaultExpanded?: boolean;
+}) {
+  const rows = items.map(({ article, note }) => (
+    <ArticleRow
+      key={article.slug}
+      article={article}
+      note={note}
+      showDraft={showDraft}
+      related={article.category === "disease" ? relatedCountsFor(article.slug) : null}
+      typeLabel={withType ? SYSTEM_TYPE_CHIPS.find((c) => c.categories.includes(article.category))?.label : undefined}
+    />
+  ));
+  return collapsible ? (
+    <ExpandableRows defaultExpanded={defaultExpanded}>{rows}</ExpandableRows>
+  ) : (
+    <ArticleRowList>{rows}</ArticleRowList>
   );
 }
 
@@ -205,7 +220,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
                 <SectionTitle className="px-1">
                   {c.label} <span className="ml-1 text-meta font-normal tabular-nums">{list.length}</span>
                 </SectionTitle>
-                <Rows items={list} showDraft={showDraft} />
+                <Rows items={list} showDraft={showDraft} collapsible defaultExpanded={chip !== null || pedsOnly} />
               </section>
             );
           })
