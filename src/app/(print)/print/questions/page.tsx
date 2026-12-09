@@ -127,7 +127,7 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
         <header className="mb-4 border-b-2 border-blue-deep pb-2">
           <h1 className="text-title font-bold text-blue-deep">{title}</h1>
           <p className="text-xs text-ink-muted">
-            多保命 護理國考題庫・共 {questions.length} 題・{today}
+            多保命護理測驗・共 {questions.length} 題・{today}
           </p>
         </header>
 
