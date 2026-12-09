@@ -8,6 +8,7 @@ import {
   CLEANUP_BUCKET,
   DB_LIMIT_BYTES,
   DB_WARN_BYTES,
+  NEVER_USED_BUCKET,
   answeredRatio,
   countdownBars,
   dailySignupPoints,
@@ -206,6 +207,7 @@ export function UsageTab({
   signups,
   retention,
   inactivity,
+  loginOnly,
   users,
 }: {
   base: string;
@@ -214,6 +216,8 @@ export function UsageTab({
   signups: SignupDay[];
   retention: RetentionMonth[];
   inactivity: InactivityBucket[];
+  /** 0026 還沒套用時為 null（隱藏卡片） */
+  loginOnly: number | null;
   users: AnonUserSummary[];
 }) {
   const points = view === "week" ? weeklySignupPoints(signups) : dailySignupPoints(signups);
@@ -293,12 +297,23 @@ export function UsageTab({
             取作答、開知識頁、登入三者中最近的一次。每個帳號只算一次。
           </p>
           <BarList
-            rows={inactivity.map((b) => ({
-              label: b.bucket,
-              value: b.users,
-              tone: b.bucket === CLEANUP_BUCKET ? "warn" : "normal",
-            }))}
+            rows={inactivity
+              .filter((b) => b.bucket !== NEVER_USED_BUCKET)
+              .map((b) => ({
+                label: b.bucket,
+                value: b.users,
+                tone: b.bucket === CLEANUP_BUCKET ? "warn" : "normal",
+              }))}
           />
+          {loginOnly !== null && (
+            <div className="mt-3">
+              <StatTile
+                label="只登入、沒用過"
+                value={`${loginOnly} 人`}
+                hint="沒作答、也沒開過知識頁（登入本身不算使用）"
+              />
+            </div>
+          )}
           <div className="mt-3">
             <Notice tone="warning">
               「{CLEANUP_BUCKET}」目前 {cleanup} 人，是日後清理的對象（這批只看人數，不做刪除）。

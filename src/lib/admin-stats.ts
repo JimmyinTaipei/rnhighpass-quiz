@@ -129,6 +129,12 @@ export function pct(part: number, whole: number): number | null {
 /** 4.5 年以上沒使用的桶（日後清理對象），名稱要和 0025 的 admin_inactivity_buckets 一致 */
 export const CLEANUP_BUCKET = "4.5 年以上";
 
+/**
+ * 「從沒用過」桶不畫：Google 登入一定有最後登入時間，那一桶幾乎永遠是 0。
+ * 改用 admin_login_only_users()（0026）的「只登入、沒作答也沒開過知識頁」人數。
+ */
+export const NEVER_USED_BUCKET = "從沒用過";
+
 // ===== 容量 =====
 
 export const MB = 1024 * 1024;
