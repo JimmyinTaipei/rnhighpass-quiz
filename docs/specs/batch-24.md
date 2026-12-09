@@ -1,7 +1,7 @@
 # 批次 24：首頁 Dashboard（一頁看完重點、背景固定）＋ 0025 小修
 
 - 規劃：Opus（2026-12-09）
-- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`（port 3400），分支 `b24a-0025-fix`（從 main）→ `b24b-home-dashboard`（從 24a）
+- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`（port 3400），分支 `b24a-0025-fix`（0026）（從 main）→ `b24b-home-dashboard`（從 24a）
 - 每包各自 commit，寫 `docs/specs/reports/report-24.md`；截圖放 `docs/specs/reports/screens-24/`：電腦 1440×900、iPad 直向 820×1180、iPad 橫向 1180×820 各一張（淺色＋深色），手機 390 寬只查有沒有橫向捲動
 - 不合併、不部署、不碰 Supabase；做完關 dev server、刪 `.next`，用中文回報
 - 背景：`docs/feature-backlog.md` 第 14 項（首頁一頁看完重點）＋第 5 項（今天做這些）
@@ -15,13 +15,13 @@
 
 ---
 
-## 24a　0025 小修（還沒套用到正式庫，直接改檔）
+## 24a　0025 小修（0025 已於 2026-12-09 套用到正式庫，所以**不改 0025，新增 0026**）
 
-- `admin_inactivity_buckets()`：「從沒用過」幾乎永遠是 0（Google 登入一定有最後登入時間）。改成：
-  1. 七個時間桶照舊（最後活躍取作答、知識頁、登入三者最大）
-  2. 另回一個數字「**只登入、沒作答也沒開過知識頁**」：`user_activity` 和 `user_last_visit` 都沒有列的人數
-  3. 管理頁「使用」分頁的長條圖拿掉「從沒用過」那條，改在旁邊放這個數字卡
-- `test_0025` 一起更新；PGlite 跑過即可
+- 新增 `database/migrations/0026_admin_login_only.sql`＋`test_0026_admin_login_only.sql`：
+  1. 新 function `admin_login_only_users()`：回一個數字「**只登入、沒作答也沒開過知識頁**」＝`user_activity` 和 `user_last_visit` 都沒有列的人數；規則同 0025（先 `assert_admin()`、只回彙總、revoke public／anon、grant authenticated、只讀）
+  2. **不改** `admin_inactivity_buckets()` 的回傳格式（已上線，改簽名要 drop）
+- 管理頁「使用」分頁：長條圖不畫「從沒用過」那條（Google 登入一定有最後登入時間，幾乎永遠是 0），旁邊改放上面這個數字卡；0026 還沒套用時這張卡隱藏（比照 0024 撤回鈕的探測做法）
+- 測試比照 `test_0025`，PGlite 跑過即可；0026 由 Opus 在使用者同意後套用
 - 回報「處理完」維持 `resolved`＋`wontfix`（Opus 同意）
 
 ## 24b　首頁 Dashboard
