@@ -1,7 +1,7 @@
 # 批次 27：首頁數字卡改版、手機重複標題
 
 - 規劃：Opus（2026-12-09），依使用者 iPhone 13 實機回饋
-- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`，**批次 26 合併後**從 main 開 `b27-home-polish`
+- 製作：Sonnet high，worktree `../rnhighpass-quiz-h`，從 main 開 `b27-home-polish`（批次 26 已合併 592e7a7d）
 - 寫 `docs/specs/reports/report-27.md`；截圖 iPhone 13（390×844）、電腦 1440×900、iPad 820×1180 放 `screens-27/`
 - 不合併、不部署、不碰 Supabase；做完關 dev server、刪 `.next`，中文回報
 
