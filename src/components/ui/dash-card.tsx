@@ -30,10 +30,7 @@ export function DashCard({
   return (
     <Tag
       className={cn(
-        "on-white relative rounded-card border border-line bg-card shadow-(--shadow-dash) transition-colors duration-(--dur-fast)",
-        // 滑過整張卡的連結時加一層灰：用 background-image 疊在實心 bg-card 上（--color-hover 是半透明，直接當底色會透出背景插畫）；
-        // 只在有滑鼠的裝置（iPhone 點過連結後 :hover 會黏住，卡片就變成半透明深色底配深色字）
-        "[@media(hover:hover)]:has-[[data-dash-link]:hover]:bg-[linear-gradient(var(--color-hover),var(--color-hover))]",
+        "on-white relative rounded-card border border-line bg-card shadow-(--shadow-dash)",
         padding === "md" && "p-4 lg:p-5",
         padding === "sm" && "p-3.5",
         className,

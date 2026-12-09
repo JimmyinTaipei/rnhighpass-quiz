@@ -313,7 +313,7 @@ iPad 從主畫面（standalone）開啟網站時，系統會在狀態列下方�
 | 材質底 | `bg-card/94` ＋ `backdrop-blur-md`。94% 是量過的：夜晚天空（最深的 `#121E3A`）上 `text-ink-muted` 對比 4.5:1，再透明就不過 WCAG AA。深色模式同一份寫法。「降低透明度」偏好由 `globals.css` 統一改成實心、拿掉模糊 |
 | 數量 | **一個畫面最多 8 張模糊卡**（每張都是一層 backdrop-filter）。首頁已登入版電腦、iPad 剛好 5 張（目標、今天做這些、這週、弱點章節、快速前往；批次 27 把三張數字卡與長條圖合成一張「這週」），手機 3 張，要加新卡就得先合併掉一張。頁尾的隱私說明／更新紀錄用實心 `bg-card/94`，不加模糊 |
 | 大小 | 欄寬 12 格：目標 5＋今天做這些 7（md 各 6）；「這週」整列 12；弱點章節 7＋快速前往 5。手機（<md）單欄：今天做這些 → 目標 → 快速前往，**不放數字、長條圖與弱點章節**（批次 27a，快速前往在 iPhone 13 不用捲就看得到） |
-| 整張可點 | 標題用 `DashCardTitle href`：標題旁出現 ›，連結用 `::after` 撐滿整張卡；焦點外框畫在整張卡上。卡片裡獨立的按鈕、連結要放在標題**之後**（DOM 順序），而且自己要 `relative`（`LinkButton`、`buttonClass` 已經是）；右上動作放 `DashCardTitle action`。整張卡的連結只能有一個，裡面再有連結要各自去不同的頁 |
+| 整張可點 | 標題用 `DashCardTitle href`：標題旁出現 ›，連結用 `::after` 撐滿整張卡；焦點外框畫在整張卡上；滑過時只有標題變藍，**整張卡不變底色**（12-10 使用者：不需要，且會變半透明）。卡片裡獨立的按鈕、連結要放在標題**之後**（DOM 順序），而且自己要 `relative`（`LinkButton`、`buttonClass` 已經是）；右上動作放 `DashCardTitle action`。整張卡的連結只能有一個，裡面再有連結要各自去不同的頁 |
 | 按鈕 | 主要動作在右（見第十三節）。一個畫面一顆 primary：「今天做這些」第一列是 primary，其餘 `soft` |
 | 標題列 | 縮小靠左（`text-display`），右邊放日期（md 以上）。**手機**（批次 27a）：頂欄已寫「多保命護理測驗」，標題列只留 `sr-only` 的 h1，日期移到「今天做這些」（未登入是「開始讀書」）卡標題右邊；字色用 `--hb-ink`／`--hb-ink-muted`（`globals.css` `.home-stage`），夜晚天空上自動改淺色 |
 | 背景 | `HomeBackdrop` 是 `position: fixed`，外層 `.home-stage` 用 `clip-path: inset(0)` 剪回內容欄；海浪貼在畫面底（手機在底部頁籤上方，用 `--chrome-bottom`）。內容底部留 `--hb-wave-h`。不用 `background-attachment: fixed`（iOS Safari 不支援）。電腦、平板不放漂浮封面（會被卡片蓋住），只留手機從海裡探頭的兩本 |
