@@ -125,15 +125,24 @@ export function ResultView({
             <p className="text-xs text-muted">得分</p>
             <p className="text-5xl font-bold text-deep">{result.score}</p>
           </div>
-          <dl className="grid grid-cols-4 gap-x-6 gap-y-1 text-sm">
-            <dt className="text-muted">答對</dt>
-            <dt className="text-muted">答錯</dt>
-            <dt className="text-muted">未作答</dt>
-            <dt className="text-muted">作答時間</dt>
-            <dd className="font-bold text-correct-text">{result.correct}</dd>
-            <dd className="font-bold text-incorrect-text">{result.wrong}</dd>
-            <dd className="font-bold text-ink">{result.unanswered}</dd>
-            <dd className="font-bold text-ink">{usedMinutes} 分</dd>
+          {/* 批次 sA-2 #4：標籤 text-ui、數字 text-display，跟左邊的大分數協調（原本都是 14px） */}
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-ui sm:grid-cols-4 sm:gap-x-6">
+            <div>
+              <dt className="text-ink-muted">答對</dt>
+              <dd className="text-display font-bold text-correct-ink">{result.correct}</dd>
+            </div>
+            <div>
+              <dt className="text-ink-muted">答錯</dt>
+              <dd className="text-display font-bold text-incorrect-ink">{result.wrong}</dd>
+            </div>
+            <div>
+              <dt className="text-ink-muted">未作答</dt>
+              <dd className="text-display font-bold text-ink">{result.unanswered}</dd>
+            </div>
+            <div>
+              <dt className="whitespace-nowrap text-ink-muted">作答時間</dt>
+              <dd className="whitespace-nowrap text-display font-bold text-ink">{usedMinutes} 分</dd>
+            </div>
           </dl>
         </div>
         <p className="mt-4 text-xs text-muted">

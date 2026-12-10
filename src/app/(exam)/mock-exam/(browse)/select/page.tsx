@@ -4,10 +4,10 @@ import { getExamPapers } from "@/lib/mock-exam/data";
 import { getCurrentUser } from "@/lib/data";
 import { isMockOnly } from "@/lib/site-mode";
 import {
-  DEFAULT_SITTING,
   GROUP_FULL_NAMES,
   MOCK_GROUP_IDS,
   formatSitting,
+  latestPaper,
   paperSlug,
   parsePaperSlug,
 } from "@/lib/mock-exam/labels";
@@ -32,8 +32,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
   const requested = typeof searchParams.paper === "string" ? parsePaperSlug(searchParams.paper) : null;
   const current =
     sittings.find((p) => requested && paperSlug(p) === paperSlug(requested)) ??
-    sittings.find((p) => p.sitting === DEFAULT_SITTING && !p.isMakeup) ??
-    sittings[0];
+    latestPaper(sittings);
 
   if (!current) {
     return <p className="text-ink">目前沒有可用的考卷。</p>;

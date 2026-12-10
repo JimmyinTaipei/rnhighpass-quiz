@@ -43,8 +43,6 @@ export const MOCK_CANDIDATE = {
   seat: "A01",
 } as const;
 
-/** 沒有指定時優先顯示的考卷 */
-export const DEFAULT_SITTING = "115-2";
 
 const SITTING_ORDINALS = ["", "一", "二", "三", "四"];
 
@@ -71,6 +69,19 @@ export interface PaperKey {
 
 export function paperSlug({ sitting, isMakeup }: PaperKey): string {
   return isMakeup ? `${sitting}-makeup` : sitting;
+}
+
+/**
+ * 沒有指定梯次時預設選哪一次：從題目資料裡找最新的正式梯次（不含補考）。
+ * 不寫死梯次代號，新梯次匯入後自動跟上；全部都是補考時退回清單第一筆。
+ */
+export function latestPaper<T extends PaperKey>(papers: readonly T[]): T | undefined {
+  let best: T | undefined;
+  for (const p of papers) {
+    if (p.isMakeup) continue;
+    if (!best || p.sitting.localeCompare(best.sitting, "en", { numeric: true }) > 0) best = p;
+  }
+  return best ?? papers[0];
 }
 
 export function parsePaperSlug(slug: string): PaperKey | null {

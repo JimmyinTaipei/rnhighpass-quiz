@@ -60,6 +60,7 @@ import { GuestLoginPrompt } from "./GuestLoginPrompt";
 import { MARK_OPTIONS } from "./marks";
 import { NoteBox } from "./NoteBox";
 import { QuestionView } from "./QuestionView";
+import { setLeaveGuard } from "@/lib/mock-exam/leave-guard";
 import { ResultView } from "./ResultView";
 import { ScoreOptionsScreen } from "./ScoreOptionsScreen";
 import { WaitingScreen } from "./WaitingScreen";
@@ -714,6 +715,26 @@ function ExamRunner({
     () => (session?.finishedAt ? gradeSession(session, questions) : null),
     [session, questions],
   );
+
+  // 成績頁按外框的「回首頁」時，這次作答還沒存進帳號就先問要不要保留（HomeLink 讀這個 guard）。
+  // 還沒存＝未登入的歷年考題模擬（只存在這台裝置，成績頁會顯示登入儲存卡片），或登入了但儲存失敗；
+  // 已經存進帳號、排在 outbox 等待重送（queued）、管理者預覽、模擬考站（沒有帳號）都不用問
+  const finishedAnswered = Boolean(session?.finishedAt) && questions.some((q) => Boolean(session?.answers[q.id]));
+  const unsavedResult =
+    finishedAnswered && !isPreviewMode && ((simplified && !userId) || (canSaveToAccount && saveStatus === "failed"));
+  useEffect(() => {
+    if (phase !== "result" || !unsavedResult) return;
+    return setLeaveGuard({
+      shouldAsk: () => true,
+      discard: () => {
+        if (adoptedFromGuest && session) {
+          clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, session.finishedAt);
+          clearAdoptIntent();
+        }
+        clearSession(paperSlug, groupId, storageScope);
+      },
+    });
+  }, [phase, unsavedResult, adoptedFromGuest, session, paperSlug, groupId, questions, storageScope]);
 
   const pendingGuestSummary = useMemo(() => {
     if (!pendingGuest || pendingGuest.finishedAt === null) return null;

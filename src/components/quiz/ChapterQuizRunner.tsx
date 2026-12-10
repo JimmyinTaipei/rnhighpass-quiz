@@ -684,6 +684,31 @@ function ChapterQuizRunnerInner({
     [questions.length, index],
   );
 
+  // 換題後把題目卡留在頂列正下方（批次 sA-2 #2）：捲到詳解深處再按下一題時，
+  // 題幹要在頂列下面第一眼看到，不是停在新題中間或被頂列蓋住。
+  // 題目卡上緣已經在頂列下方（例如還在頁面最上面）就不動，所以不會跳動
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const scrollToQuestion = useCallback(() => {
+    const card = cardRef.current;
+    const bar = toolbarRef.current;
+    if (!card || !bar) return;
+    const barBottom = bar.getBoundingClientRect().bottom;
+    const cardTop = card.getBoundingClientRect().top;
+    if (cardTop >= barBottom) return;
+    window.scrollTo({ top: Math.max(0, window.scrollY + cardTop - barBottom - 8) });
+  }, []);
+  const scrollToQuestionRef = useRef(scrollToQuestion);
+  useLayoutEffect(() => {
+    scrollToQuestionRef.current = scrollToQuestion;
+  });
+  const prevIndexRef = useRef(index);
+  useLayoutEffect(() => {
+    if (prevIndexRef.current === index) return;
+    prevIndexRef.current = index;
+    scrollToQuestion();
+  }, [index, scrollToQuestion]);
+
   // 承上題（批次 25）：這次題目裡有上一題就直接切過去，不算作答、不動計時；
   // 預覽只在「立即對答且已送出」時標出正解，交卷後才對答的不劇透
   const chainRef = useRef({ questions, answers, orders, isImmediate, goTo });
@@ -699,7 +724,8 @@ function ChapterQuizRunnerInner({
         const i = chainRef.current.questions.findIndex((q) => q.id === id);
         if (i < 0) return;
         chainRef.current.goTo(i, true);
-        window.scrollTo(0, 0);
+        // 換了題由上面的 index effect 捲；同一題（已經在這題）就直接對齊一次
+        requestAnimationFrame(() => scrollToQuestionRef.current());
         flashCard(id);
       },
       numberOf: (id) => {
@@ -1225,7 +1251,7 @@ function ChapterQuizRunnerInner({
                 {selectHint && current.selected === null && (
                   <span
                     role="status"
-                    className="pointer-events-none absolute right-0 bottom-full mb-1.5 whitespace-nowrap rounded-btn bg-ink-strong px-2.5 py-1 text-meta text-card shadow-sm"
+                    className="pointer-events-none absolute right-0 bottom-full mb-1.5 whitespace-nowrap rounded-btn bg-ink-strong px-2.5 py-1 text-meta text-card shadow-pop"
                   >
                     先選一個答案
                   </span>
@@ -1289,32 +1315,36 @@ function ChapterQuizRunnerInner({
   return (
     <div>
       {/* 工具列：離開｜範圍｜計時｜作答情形｜設定。手機隱藏網站頂欄後黏在最上方（批次 30） */}
-      <div className="sticky top-(--chrome-top) z-20 -mx-4 mb-2 flex items-center gap-2 bg-page px-4 py-2">
-        <button type="button" onClick={() => setDialog("leave")} className={grayBtn}>
-          <ChevronLeft size={15} /> 離開
-        </button>
-        <p className="min-w-0 flex-1 truncate text-ui text-ink-muted">{scopeLabel}</p>
-        {prefs.timer && (
-          <span className="flex items-center gap-1 text-ui font-medium tabular-nums text-ink-strong">
-            <Timer size={15} className="text-muted" />
-            {formatClock(now - startedAt)}
-          </span>
-        )}
-        <button type="button" onClick={() => setDialog("sheet")} className={grayBtn} aria-label="瀏覽作答情形">
-          <ClipboardList size={15} />
-          <span className="hidden sm:inline">瀏覽作答情形</span>
-        </button>
-        <button type="button" onClick={() => setDialog("settings")} className={grayBtn} aria-label="更多：作答設定" title="作答設定">
-          <Ellipsis size={18} />
-        </button>
-      </div>
+      {/* 頂列（含上方的安全區域與進度條）整塊實底不透明、貼在視窗最上緣（top-0＋pt-(--chrome-top)），
+          捲動的詳解不會從狀態列或霧化帶透出來；進度條放在裡面，不跟內容捲走（批次 sA-2 #3） */}
+      <div ref={toolbarRef} className="sticky top-0 z-20 -mx-4 mb-1 bg-page px-4 pt-(--chrome-top) pb-2">
+        <div className="flex items-center gap-2 py-2">
+          <button type="button" onClick={() => setDialog("leave")} className={grayBtn}>
+            <ChevronLeft size={15} /> 離開
+          </button>
+          <p className="min-w-0 flex-1 truncate text-ui text-ink-muted">{scopeLabel}</p>
+          {prefs.timer && (
+            <span className="flex items-center gap-1 text-ui font-medium tabular-nums text-ink-strong">
+              <Timer size={15} className="text-muted" />
+              {formatClock(now - startedAt)}
+            </span>
+          )}
+          <button type="button" onClick={() => setDialog("sheet")} className={grayBtn} aria-label="瀏覽作答情形">
+            <ClipboardList size={15} />
+            <span className="hidden sm:inline">瀏覽作答情形</span>
+          </button>
+          <button type="button" onClick={() => setDialog("settings")} className={grayBtn} aria-label="更多：作答設定" title="作答設定">
+            <Ellipsis size={18} />
+          </button>
+        </div>
 
-      <div className="mb-3 h-1 w-full overflow-hidden rounded-full bg-fill">
-        {/* 用 scaleX 而不是 width：不觸發重排；外框 overflow-hidden 圓角會裁掉兩端 */}
-        <div
-          className="h-full origin-left bg-accent transition-transform duration-300 ease-[var(--ease-out)]"
-          style={{ transform: `scaleX(${answeredCount / questions.length})` }}
-        />
+        <div className="h-1 w-full overflow-hidden rounded-full bg-fill">
+          {/* 用 scaleX 而不是 width：不觸發重排；外框 overflow-hidden 圓角會裁掉兩端 */}
+          <div
+            className="h-full origin-left bg-accent transition-transform duration-300 ease-[var(--ease-out)]"
+            style={{ transform: `scaleX(${answeredCount / questions.length})` }}
+          />
+        </div>
       </div>
 
       {showTip && (
@@ -1338,6 +1368,7 @@ function ChapterQuizRunnerInner({
       )}
 
       <motion.div
+        ref={cardRef}
         key={`${round}-${question.id}`}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}

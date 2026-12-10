@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { House } from "lucide-react";
+import { HomeLink } from "@/components/mock-exam/HomeLink";
 import { ChainReturnPill } from "@/components/chain/ChainReturnPill";
 import { SITE_HOME } from "@/lib/mock-exam/labels";
 import { isMockOnly } from "@/lib/site-mode";
@@ -30,13 +30,11 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
           }`}
         >
           {!mockSite && home && (
-            <a
+            <HomeLink
               href={home.href}
+              label={home.label}
               className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:text-deep"
-            >
-              <House size={16} />
-              {home.label}
-            </a>
+            />
           )}
           <div className="flex min-w-0 items-baseline gap-3">
             <span className="shrink-0 text-lg font-bold tracking-wide text-deep">多保命</span>
@@ -45,13 +43,11 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
             </span>
           </div>
           {mockSite && home && (
-            <a
+            <HomeLink
               href={home.href}
+              label={home.label}
               className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:text-deep"
-            >
-              <House size={16} />
-              {home.label}
-            </a>
+            />
           )}
         </div>
       </header>
