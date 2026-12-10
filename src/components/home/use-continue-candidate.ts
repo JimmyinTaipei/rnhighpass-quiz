@@ -11,7 +11,7 @@ import {
 } from "@/lib/plans";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { chapterHref, lastPosition, useReadingStore } from "@/lib/reading-position";
-import { useRecentChapterQuiz, useRecentPaperQuiz } from "@/lib/recent-quiz";
+import { resumeTarget, useRecentChapterQuiz, useRecentPaperQuiz } from "@/lib/recent-quiz";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS } from "@/lib/subject-groups";
 
@@ -19,6 +19,8 @@ export interface ContinueCandidate {
   label: string;
   href: string;
   updatedAt: number;
+  /** 按鈕文字；沒給就用「繼續」（章節作答全部答完時是「再練一次」） */
+  cta?: string;
 }
 
 /**
@@ -76,7 +78,16 @@ export function useContinueCandidate(
     : null;
 
   const chapterQuizCandidate: ContinueCandidate | null = recentChapterQuiz
-    ? { label: recentChapterQuiz.label, href: recentChapterQuiz.href, updatedAt: recentChapterQuiz.updatedAt }
+    ? (() => {
+        // 批次 32b #4：還有未答的題就跳到第一題未答；全部答完改成「再練一次」
+        const target = resumeTarget(recentChapterQuiz);
+        return {
+          label: recentChapterQuiz.label,
+          href: target.href,
+          updatedAt: recentChapterQuiz.updatedAt,
+          cta: target.complete ? "再練一次" : undefined,
+        };
+      })()
     : null;
 
   const candidates = [readingCandidate, paperCandidate, chapterQuizCandidate].filter(

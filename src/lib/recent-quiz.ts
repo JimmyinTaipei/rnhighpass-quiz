@@ -15,6 +15,29 @@ export interface RecentChapterQuiz {
   label: string;
   href: string;
   updatedAt: number;
+  /** 批次 32b #4：這次練習已作答的題目 id（跨幾次進出累積；只有章節作答才有） */
+  doneIds?: string[];
+  /** 這次練習第一題還沒作答的位置（0 起算）；undefined 表示沒有記錄 */
+  resumeAt?: number;
+  /** 這次練習的題目都答完了：首頁按鈕改成「再練一次」 */
+  complete?: boolean;
+}
+
+/**
+ * 首頁「繼續上次」的章節作答連結（批次 32b #4）：
+ * - 還有未答的題：網址帶 q=第幾題（1 起算），章節作答頁直接跳到那一題
+ * - 全部答完：回傳原連結（從頭開始），並標示 complete，讓首頁按鈕寫「再練一次」
+ */
+export function resumeTarget(entry: RecentChapterQuiz): { href: string; complete: boolean } {
+  if (entry.complete) return { href: entry.href, complete: true };
+  if (!entry.resumeAt || entry.resumeAt < 1) return { href: entry.href, complete: false };
+  try {
+    const url = new URL(entry.href, "http://local.invalid");
+    url.searchParams.set("q", String(entry.resumeAt + 1));
+    return { href: `${url.pathname}${url.search}${url.hash}`, complete: false };
+  } catch {
+    return { href: entry.href, complete: false };
+  }
 }
 
 export interface RecentPaperQuiz {
@@ -64,7 +87,14 @@ function parseChapterQuiz(raw: string | null): RecentChapterQuiz | null {
     ) {
       return null;
     }
-    return { label: obj.label, href: obj.href, updatedAt: obj.updatedAt };
+    return {
+      label: obj.label,
+      href: obj.href,
+      updatedAt: obj.updatedAt,
+      doneIds: Array.isArray(obj.doneIds) ? obj.doneIds.filter((id): id is string => typeof id === "string") : undefined,
+      resumeAt: typeof obj.resumeAt === "number" && Number.isFinite(obj.resumeAt) ? obj.resumeAt : undefined,
+      complete: obj.complete === true ? true : undefined,
+    };
   } catch {
     return null;
   }
@@ -82,7 +112,13 @@ export function useRecentChapterQuiz(): RecentChapterQuiz | null {
   return useSyncExternalStore(subscribe, chapterSnapshot, () => null);
 }
 
-export function writeRecentChapterQuiz(entry: { label: string; href: string }): void {
+export function writeRecentChapterQuiz(entry: {
+  label: string;
+  href: string;
+  /** 給了這兩個才會記錄進度：這次練習的全部題目（照出題順序）與目前已作答的題目 */
+  questionIds?: readonly string[];
+  answeredIds?: readonly string[];
+}): void {
   if (typeof window === "undefined") return;
   try {
     const payload: RecentChapterQuiz = {
@@ -90,6 +126,17 @@ export function writeRecentChapterQuiz(entry: { label: string; href: string }): 
       href: entry.href,
       updatedAt: Date.now(),
     };
+    if (entry.questionIds && entry.answeredIds) {
+      // 同一個連結、上次還沒答完 → 把上次答過的題累積進來；上次已答完就當作重新開始
+      const prev = chapterSnapshot();
+      const carried = prev && prev.href === entry.href && !prev.complete ? (prev.doneIds ?? []) : [];
+      const inScope = new Set(entry.questionIds);
+      const done = new Set([...carried, ...entry.answeredIds].filter((id) => inScope.has(id)));
+      const firstUndone = entry.questionIds.findIndex((id) => !done.has(id));
+      payload.doneIds = [...done];
+      if (firstUndone === -1) payload.complete = true;
+      else payload.resumeAt = firstUndone;
+    }
     window.localStorage.setItem(CHAPTER_QUIZ_KEY, JSON.stringify(payload));
   } catch {
     return;

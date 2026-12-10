@@ -26,10 +26,32 @@ const isReadingPath = (p: string) => /^\/(chapters|learn\/(?!(?:system|type|peds
 
 const STORE_KEY = "sidebar-pinned";
 
+// 側欄寬度（Tailwind 只掃完整 class 名，所以整串寫出來）
+const WIDTH: Record<"lg" | "wide" | "never", string> = {
+  lg: "w-[68px] lg:w-60",
+  wide: "w-[68px] min-[1180px]:w-60",
+  never: "w-[68px]",
+};
+
 function readPref(kind: "reading" | "normal"): boolean | null {
+  const key = `${STORE_KEY}:${kind}`;
   try {
-    const v = sessionStorage.getItem(`${STORE_KEY}:${kind}`);
-    return v === null ? null : v === "1";
+    const v = localStorage.getItem(key);
+    if (v !== null) return v === "1";
+  } catch {
+    return null;
+  }
+  // 舊版存在 sessionStorage：讀到就搬進 localStorage
+  try {
+    const old = sessionStorage.getItem(key);
+    if (old === null) return null;
+    try {
+      localStorage.setItem(key, old);
+      sessionStorage.removeItem(key);
+    } catch {
+      // localStorage 存不了就只讀不搬
+    }
+    return old === "1";
   } catch {
     return null;
   }
@@ -37,9 +59,9 @@ function readPref(kind: "reading" | "normal"): boolean | null {
 
 function writePref(kind: "reading" | "normal", pinned: boolean) {
   try {
-    sessionStorage.setItem(`${STORE_KEY}:${kind}`, pinned ? "1" : "0");
+    localStorage.setItem(`${STORE_KEY}:${kind}`, pinned ? "1" : "0");
   } catch {
-    // 無痕模式等情況存不了，只是下一頁回到預設
+    // 無痕模式額度滿等情況存不了，只是下次回到預設
   }
 }
 
@@ -53,7 +75,8 @@ interface AppSidebarProps {
  *
  * 兩種狀態：
  * - pinned(釘住展開)：只在 lg 以上生效，側邊欄佔 240px、內容往右讓。
- *   閱讀頁預設不釘，其他頁預設釘；使用者切換後依「閱讀頁 / 其他頁」分開記在 sessionStorage。
+ *   閱讀頁預設不釘，其他頁預設寬度 ≥ 1180px 才釘（iPad 直向 1024–1179 先給圖示列）；
+ *   使用者切換後依「閱讀頁 / 其他頁」分開記在 localStorage（跨次開啟都記住），之後照他的選擇（1024px 以上都算）。
  * - overlay(暫時展開)：md–lg(iPad 直向)或沒釘住時，點圖示列頂端的按鈕，
  *   以浮層蓋在內容上，選完或點外面就收起，不擠壓閱讀中的內容。
  */
@@ -68,7 +91,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
   const overlayTriggerRef = useRef<HTMLElement | null>(null);
   const restoreFocusRef = useRef(false);
 
-  // sessionStorage 在 SSR 讀不到，hydration 後再套用使用者的選擇
+  // localStorage 在 SSR 讀不到，hydration 後再套用使用者的選擇
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
       setPrefs({ reading: readPref("reading"), normal: readPref("normal") }),
@@ -111,7 +134,9 @@ export function AppSidebar({ account }: AppSidebarProps) {
     };
   }, [overlay]);
 
-  const pinned = prefs[kind] ?? !reading;
+  // 使用者選過就照他的；沒選過：閱讀頁預設圖示列，其他頁預設 1180px 以上才展開（寬度只在 CSS 判斷，不會閃一下）
+  const userPref = prefs[kind];
+  const mode: "lg" | "wide" | "never" = userPref == null ? (reading ? "never" : "wide") : userPref ? "lg" : "never";
   const section = sectionOf(pathname);
   const activeHref = activeItemHref(pathname);
 
@@ -123,7 +148,9 @@ export function AppSidebar({ account }: AppSidebarProps) {
   const toggle = () => {
     // lg 以上切換「釘住」；更窄時只開關浮層
     if (window.matchMedia("(min-width: 1024px)").matches) {
-      const next = !pinned;
+      // 目前畫面上實際是不是展開的：沒選過時看 1180px，選過就是他的選擇
+      const pinnedNow = userPref ?? (!reading && window.matchMedia("(min-width: 1180px)").matches);
+      const next = !pinnedNow;
       writePref(kind, next);
       setPrefs((p) => ({ ...p, [kind]: next }));
       restoreFocusRef.current = false;
@@ -146,11 +173,11 @@ export function AppSidebar({ account }: AppSidebarProps) {
     <>
       <aside
         className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar transition-[width] duration-200 ease-out motion-reduce:transition-none md:block ${
-          pinned ? "w-[68px] lg:w-60" : "w-[68px]"
+          WIDTH[mode]
         }`}
       >
         <SidebarBody
-          expanded={pinned ? "lg" : "never"}
+          expanded={mode}
           section={section}
           activeHref={activeHref}
           pathname={pathname}
@@ -191,13 +218,28 @@ export function AppSidebar({ account }: AppSidebarProps) {
   );
 }
 
-type Expanded = "always" | "lg" | "never";
+/**
+ * always：浮層，永遠展開
+ * lg：使用者自己釘住，1024px 以上展開
+ * wide：使用者還沒選過，預設只在 1180px 以上展開（iPad 直向 1024–1179 先給圖示列）
+ * never：圖示列
+ */
+type Expanded = "always" | "lg" | "wide" | "never";
 
 // 展開時才顯示的元素(文字、群組標題)用的 class。
 // 要完整寫出每個字串：Tailwind 只掃描原始碼裡的完整 class 名，組出來的 `lg:${x}` 不會產生。
 const SHOW: Record<"inline" | "block", Record<Expanded, string>> = {
-  inline: { always: "inline", lg: "hidden lg:inline", never: "hidden" },
-  block: { always: "block", lg: "hidden lg:block", never: "hidden" },
+  inline: { always: "inline", lg: "hidden lg:inline", wide: "hidden min-[1180px]:inline", never: "hidden" },
+  block: { always: "block", lg: "hidden lg:block", wide: "hidden min-[1180px]:block", never: "hidden" },
+};
+// 收合時才顯示的分隔線、「我的」圖示、置中的列
+const COLLAPSED_RULE: Record<Expanded, string> = { always: "hidden", lg: "block lg:hidden", wide: "block min-[1180px]:hidden", never: "block" };
+const COLLAPSED_FLEX: Record<Expanded, string> = { always: "hidden", lg: "flex lg:hidden", wide: "flex min-[1180px]:hidden", never: "flex" };
+const ROW_ALIGN: Record<Expanded, string> = {
+  always: "justify-start",
+  lg: "justify-center lg:justify-start",
+  wide: "justify-center min-[1180px]:justify-start",
+  never: "justify-center",
 };
 const showWhen = (e: Expanded, display: "inline" | "block" = "inline") => SHOW[display][e];
 
@@ -222,7 +264,7 @@ function SidebarBody({
 }) {
   // 釘住(lg)時：lg 以上是展開的，按了會收合；更窄時看到的是圖示列，按了會展開浮層
   const toggleLabel = expanded === "always" ? "收合側邊欄" : expanded === "never" ? "展開側邊欄" : "切換側邊欄";
-  const row = expanded === "always" ? "justify-start" : expanded === "lg" ? "justify-center lg:justify-start" : "justify-center";
+  const row = ROW_ALIGN[expanded];
 
   return (
     <nav aria-label="主選單" className="flex h-full flex-col gap-1 px-2.5 pt-[calc(0.75rem+var(--chrome-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
@@ -233,6 +275,11 @@ function SidebarBody({
             <>
               <PanelLeftOpen size={20} className="lg:hidden" />
               <PanelLeftClose size={20} className="hidden lg:block" />
+            </>
+          ) : expanded === "wide" ? (
+            <>
+              <PanelLeftOpen size={20} className="min-[1180px]:hidden" />
+              <PanelLeftClose size={20} className="hidden min-[1180px]:block" />
             </>
           ) : expanded === "never" ? (
             <PanelLeftOpen size={20} />
@@ -272,7 +319,7 @@ function SidebarBody({
             </div>
             {/* 收合時用一條細線分隔群組，取代群組標題 */}
             <div
-              className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "block lg:hidden" : "block"} mx-3 mb-2 border-t border-line`}
+              className={`${COLLAPSED_RULE[expanded]} mx-3 mb-2 border-t border-line`}
             />
             <div className="flex flex-col gap-0.5">
               {DEV_ITEMS.map((item) => (
@@ -295,7 +342,7 @@ function SidebarBody({
           href="/me"
           title="我的"
           aria-label="我的"
-          className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "flex lg:hidden" : "flex"} justify-center rounded-btn p-2 text-ink-muted hover:bg-hover hover:text-blue-deep`}
+          className={`${COLLAPSED_FLEX[expanded]} justify-center rounded-btn p-2 text-ink-muted hover:bg-hover hover:text-blue-deep`}
         >
           <UserRound size={20} />
         </Link>
@@ -320,7 +367,7 @@ function SidebarGroup({
       </p>
       {/* 收合時用一條細線分隔群組，取代群組標題 */}
       <div
-        className={`${expanded === "always" ? "hidden" : expanded === "lg" ? "block lg:hidden" : "block"} mx-3 mb-2 border-t border-line`}
+        className={`${COLLAPSED_RULE[expanded]} mx-3 mb-2 border-t border-line`}
       />
       <div className="flex flex-col gap-0.5">
         {section.items.map((item) => (
@@ -341,7 +388,7 @@ function SidebarLink({
   expanded: Expanded;
 }) {
   const Icon = item.icon;
-  const row = expanded === "always" ? "justify-start" : expanded === "lg" ? "justify-center lg:justify-start" : "justify-center";
+  const row = ROW_ALIGN[expanded];
   return (
     <Link
       href={item.href}

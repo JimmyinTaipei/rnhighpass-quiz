@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import { Check } from "lucide-react";
 import {
   ERROR_REASON_OPTIONS,
+  MARK_REASONS_MASK,
   hasReasonBit,
   hasSlipMark,
   toggleReasonMark,
@@ -40,6 +42,18 @@ export function ErrorMarkBar({
   className,
 }: ErrorMarkBarProps) {
   const slipOn = hasSlipMark(marks);
+  // 批次 32b #7：按「手滑點錯」會清掉已選的錯因；先記住，再按一次復原時還回去（只存在這個畫面，不寫入資料庫）
+  const stashedReasons = useRef(0);
+  const toggleSlip = () => {
+    if (slipOn) {
+      const restored = toggleSlipMark(marks) | stashedReasons.current;
+      stashedReasons.current = 0;
+      onChange(restored);
+    } else {
+      stashedReasons.current = marks & MARK_REASONS_MASK;
+      onChange(toggleSlipMark(marks));
+    }
+  };
 
   return (
     <div
@@ -80,12 +94,12 @@ export function ErrorMarkBar({
               type="button"
               disabled={disabled}
               aria-pressed={slipOn}
-              onClick={() => onChange(toggleSlipMark(marks))}
+              onClick={toggleSlip}
               className={cn(
                 pillBase,
                 FOCUS,
                 slipOn
-                  ? "border border-ink-strong bg-ink-strong font-medium text-card"
+                  ? "border border-blue-deep bg-blue-deep font-medium text-on-deep"
                   : "border border-dashed border-line-strong bg-transparent text-ink-muted hover:bg-hover hover:text-ink",
               )}
             >

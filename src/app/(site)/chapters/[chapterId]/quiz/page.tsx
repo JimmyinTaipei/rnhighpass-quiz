@@ -53,6 +53,9 @@ export default async function ChapterQuizPage(
   const returnToPlan =
     returnParam === "plan" || returnParam === "plan-school" || returnParam === "plan-national";
   const urlFilter = parseSittingFilter(searchParams);
+  // ?q=N:從第 N 題開始（首頁「繼續上次」帶進來，批次 32b #4）；不放進 selfQuery，繼續連結每次由進度重算
+  const startQ = typeof searchParams.q === "string" ? Number(searchParams.q) : NaN;
+  const initialIndex = Number.isInteger(startQ) && startQ >= 1 ? startQ - 1 : 0;
   const selfQuery = new URLSearchParams();
   if (topicParam) selfQuery.set("topic", String(topicParam));
   if (withCross) selfQuery.set("xchap", "1");
@@ -252,7 +255,8 @@ export default async function ChapterQuizPage(
         reviewHref={reviewHref}
         reviewLabel={reviewLabel}
         mode={wrongOnly ? "mistakes" : undefined}
-        recentActivity={{ kind: "chapter", label: continueLabel, href: continueHref }}
+        recentActivity={{ kind: "chapter", label: continueLabel, href: continueHref, resumable: true }}
+        initialIndex={initialIndex}
         priorWrongCounts={Object.fromEntries(
           answerData.states
             .filter((s) => s.wrongCount > 0)

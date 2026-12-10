@@ -17,10 +17,10 @@ function Tile({ label, value, sub }: { label: string; value: string; sub?: React
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     // 不再是灰底圓角框（批次 30）：標題＋內容，區塊之間用細線分隔
-    <section className="min-w-0 border-t border-line pt-4">
+    <section className={cn("min-w-0 border-t border-line pt-4", className)}>
       <SectionTitle className="mb-3">{title}</SectionTitle>
       {children}
     </section>
@@ -93,8 +93,14 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
             ) : (
               <span className="flex items-center gap-0.5">
                 {delta >= 0 ? <ArrowUpRight size={12} aria-hidden /> : <ArrowDownRight size={12} aria-hidden />}
-                比前一段 {delta >= 0 ? "+" : ""}
-                {delta} 個百分點
+                <span className="sm:hidden">
+                  比上期 {delta >= 0 ? "+" : ""}
+                  {delta}
+                </span>
+                <span className="hidden sm:inline">
+                  比前一段 {delta >= 0 ? "+" : ""}
+                  {delta} 個百分點
+                </span>
               </span>
             )
           }
@@ -127,12 +133,12 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
       <Section title={`${rangeLabel}作答秒數`}>
           {hasSeconds ? (
             <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
-              <Stat value={formatSeconds(seconds.avgSeconds ?? 0)} label="平均每題" />
+              <Stat value={formatSeconds(seconds.avgSeconds ?? 0)} label={`平均每題（有記秒數的 ${seconds.timedCount} 題）`} />
               {seconds.correct.avg != null && (
-                <Stat value={formatSeconds(seconds.correct.avg)} label={`答對題（${seconds.correct.count} 題）`} />
+                <Stat value={formatSeconds(seconds.correct.avg)} label={`答對題（有記秒數的 ${seconds.correct.count} 題）`} />
               )}
               {seconds.wrong.avg != null && (
-                <Stat value={formatSeconds(seconds.wrong.avg)} label={`答錯題（${seconds.wrong.count} 題）`} />
+                <Stat value={formatSeconds(seconds.wrong.avg)} label={`答錯題（有記秒數的 ${seconds.wrong.count} 題）`} />
               )}
             </div>
           ) : (
@@ -219,29 +225,7 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
           弱點章節與標籤以每題最近一次作答為準，同一題期間內做很多次只算一次
         </p>
 
-        <Section title="頑固題">
-          {data.stubbornCount === 0 ? (
-            <p className="text-ui text-ink-muted">沒有反覆答錯的題目。</p>
-          ) : (
-            <Link
-              href={data.stubbornTop ? `/mistakes?min=2&subject=${encodeURIComponent(data.stubbornTop.subjectId)}` : "/mistakes?min=2"}
-              className={cn("flex min-h-(--tap) items-center gap-1 rounded-btn text-ui text-ink no-underline hover:text-blue-deep", FOCUS)}
-            >
-              <span className="min-w-0 flex-1">
-                錯 2 次以上、還沒訂正：
-                <span className="font-semibold text-ink-strong tabular-nums">{data.stubbornCount} 題</span>
-                {data.stubbornTop && (
-                  <span className="ml-2 whitespace-nowrap text-meta text-ink-muted">
-                    最多：{data.stubbornTop.name} {data.stubbornTop.count}
-                  </span>
-                )}
-              </span>
-              <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
-            </Link>
-          )}
-        </Section>
-
-        <Section title="各科目前錯題">
+        <Section title="各科目前錯題" className="md:col-span-2">
           {data.mistakesBySubject.length === 0 ? (
             <p className="text-ui text-ink-muted">目前沒有錯題。</p>
           ) : (
@@ -266,11 +250,33 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
               ))}
             </ul>
           )}
-          {data.mistakesBySubject.length > 0 && (
-            <Link href="/mistakes" className={cn("mt-2 inline-flex items-center gap-0.5 rounded-chip text-ui text-blue-deep hover:underline", FOCUS)}>
-              看錯題本
-              <ChevronRight size={14} aria-hidden />
-            </Link>
+          {(data.mistakesBySubject.length > 0 || data.stubbornCount > 0) && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+              {data.mistakesBySubject.length > 0 && (
+                <Link href="/mistakes" className={cn("inline-flex min-h-8 items-center gap-0.5 rounded-chip text-ui text-blue-deep hover:underline", FOCUS)}>
+                  看錯題本
+                  <ChevronRight size={14} aria-hidden />
+                </Link>
+              )}
+              {/* 頑固題：不再獨立成一個區塊（批次 31），一行放在錯題區底部 */}
+              {data.stubbornCount > 0 && (
+                <Link
+                  href={data.stubbornTop ? `/mistakes?min=2&subject=${encodeURIComponent(data.stubbornTop.subjectId)}` : "/mistakes?min=2"}
+                  className={cn("inline-flex min-h-8 items-center gap-1 rounded-chip text-ui text-ink no-underline hover:text-blue-deep", FOCUS)}
+                >
+                  <span>
+                    錯 2 次以上、還沒訂正：
+                    <span className="font-semibold text-ink-strong tabular-nums">{data.stubbornCount} 題</span>
+                    {data.stubbornTop && (
+                      <span className="ml-2 whitespace-nowrap text-meta text-ink-muted">
+                        最多：{data.stubbornTop.name} {data.stubbornTop.count}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronRight size={14} aria-hidden className="shrink-0 text-ink-muted" />
+                </Link>
+              )}
+            </div>
           )}
         </Section>
       </div>

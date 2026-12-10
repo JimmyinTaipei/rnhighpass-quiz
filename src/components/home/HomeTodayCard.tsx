@@ -18,6 +18,8 @@ interface HomeTodayCardProps {
   isLoggedIn: boolean;
   /** 今天該複習幾題（間隔複習，只算錯題）；未登入為 0 */
   dueCount: number;
+  /** 今天該複習的組成說明（錯題＋不確定但答對＋到期複習）；null 或沒給就用預設副標 */
+  dueNote?: string | null;
   /** 近 7 天最弱的一章；沒有時 null */
   weak: WeakChapterPick | null;
   plan: NationalPlan | null;
@@ -66,6 +68,7 @@ function TodayRow({
 export function HomeTodayCard({
   isLoggedIn,
   dueCount,
+  dueNote,
   weak,
   plan,
   answerEntries,
@@ -84,7 +87,7 @@ export function HomeTodayCard({
       key: "review",
       icon: CalendarCheck,
       title: `今天該複習 ${dueCount} 題`,
-      meta: "錯題依記憶間隔排程",
+      meta: dueNote ?? "錯題依記憶間隔排程",
       href: "/quiz/review?source=due",
       cta: "開始複習",
     });
@@ -95,7 +98,7 @@ export function HomeTodayCard({
       icon: BookOpen,
       title: `繼續上次：${resume.label}`,
       href: resume.href,
-      cta: "繼續",
+      cta: resume.cta ?? "繼續",
     });
   }
   if (isLoggedIn && weak) {
@@ -143,7 +146,7 @@ export function HomeTodayCard({
                 <p className="truncate text-title font-bold text-ink-strong">{compactResume.label}</p>
               </div>
               <LinkButton href={compactResume.href} variant="primary" size="lg" iconEnd={ChevronRight} className="shrink-0">
-                繼續讀
+                {compactResume.cta ?? "繼續讀"}
               </LinkButton>
             </div>
           )}

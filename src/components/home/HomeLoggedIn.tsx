@@ -8,6 +8,7 @@ import { computeWeekCompare, parsePeriod } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
 import { getAnswerData } from "@/lib/data";
 import { loadReviewSchedule } from "@/lib/notebook-data";
+import { describeDueBreakdown } from "@/lib/spaced-review";
 import { getUserPlans } from "@/lib/plan-data";
 import { matchesNationalScopeId, toCompactAnswerEntries } from "@/lib/plans";
 
@@ -54,6 +55,7 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
         <HomeTodayCard
           isLoggedIn
           dueCount={review.due.length}
+          dueNote={describeDueBreakdown(review.due)}
           weak={weak[0] ? { id: weak[0].id, label: weak[0].label, wrong: weak[0].wrong } : null}
           plan={national}
           answerEntries={scopedEntries}

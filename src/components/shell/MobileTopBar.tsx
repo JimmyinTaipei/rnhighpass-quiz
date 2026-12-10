@@ -81,6 +81,7 @@ type SegmentList = NonNullable<ReturnType<typeof segmentsFor>>;
 function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathname: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [fadeRight, setFadeRight] = useState(false);
+  const [fadeLeft, setFadeLeft] = useState(false);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -88,6 +89,7 @@ function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathn
 
     const updateFade = () => {
       setFadeRight(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+      setFadeLeft(el.scrollLeft > 4);
     };
 
     // 將目前所在的分頁捲進可視區
@@ -127,6 +129,14 @@ function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathn
             );
           })}
         </div>
+        {/* 兩端的淡出：右邊還有沒看到的分頁、左邊已經捲過去時各顯示一邊，不加文字提示 */}
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 left-0 z-10 w-8 rounded-l-btn bg-gradient-to-r from-hover to-transparent transition-opacity duration-(--dur-fast)",
+            fadeLeft ? "opacity-100" : "opacity-0",
+          )}
+        />
         <span
           aria-hidden
           className={cn(

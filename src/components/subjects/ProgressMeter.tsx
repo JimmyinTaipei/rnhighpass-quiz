@@ -41,6 +41,8 @@ export function ProgressMeter({
       : (progress.correctBySubject.get(subjectId ?? "") ?? 0),
   );
   const pct = Math.round((done / total) * 100);
+  // 做過但不到 1% 寫「<1%」，只有沒做過才是 0%（批次 32b #6）
+  const pctText = done > 0 && pct < 1 ? "<1%" : `${pct}%`;
   const accuracy = done > 0 ? Math.round((correct / done) * 100) : null;
 
   if (showStats) {
@@ -49,7 +51,7 @@ export function ProgressMeter({
         <ProgressBar
           value={done}
           max={total}
-          label={`${label} 已做 ${done}／${total} 題（${pct}%）`}
+          label={`${label} 已做 ${done}／${total} 題（${pctText}）`}
           tone="subject"
         />
         <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-meta tabular-nums">
@@ -58,7 +60,8 @@ export function ProgressMeter({
           </span>
           <span
             className={cn(
-              accuracy === null
+              // 已做少於 5 題樣本太少，正確率用灰字不用紅字（批次 32b #8）
+              accuracy === null || done < 5
                 ? "text-ink-muted"
                 : accuracy < 60
                   ? "font-semibold text-incorrect-ink"
@@ -74,9 +77,9 @@ export function ProgressMeter({
 
   return (
     <span className={cn("flex items-center gap-2", className)}>
-      <ProgressBar value={done} max={total} label={`${label} 已做 ${pct}%`} tone="subject" className="flex-1" />
+      <ProgressBar value={done} max={total} label={`${label} 已做 ${pctText}`} tone="subject" className="flex-1" />
       <span className="shrink-0 text-meta tabular-nums text-ink-muted" title={`已做 ${done}／主章 ${total} 題`}>
-        已做 {pct}%
+        已做 {pctText}
       </span>
     </span>
   );

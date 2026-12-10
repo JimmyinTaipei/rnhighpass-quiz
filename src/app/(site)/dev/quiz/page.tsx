@@ -24,6 +24,9 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
   const previewParam = searchParams.preview === "1";
   // ?demo-login=1：假裝已登入（只為了在預覽頁看「不確定」按鈕與小標；沒有真的 session，離開時的寫入會被伺服器拒絕）
   const demoLogin = searchParams["demo-login"] === "1";
+  // ?q=N：從第 N 題開始（驗證首頁「繼續」跳到第一題未答，批次 32b #4）
+  const startQ = typeof searchParams.q === "string" ? Number(searchParams.q) : NaN;
+  const initialIndex = Number.isInteger(startQ) && startQ >= 1 ? startQ - 1 : 0;
   if (!Number.isInteger(chapterIdNum)) notFound();
 
   const chapter = await getChapter(chapterIdNum);
@@ -67,8 +70,11 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
         previewMode={previewParam}
         reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
         reviewLabel="回到本章"
+        initialIndex={initialIndex}
         recentActivity={{
           kind: "chapter",
+          resumable: true,
+          href: `/dev/quiz?chapter=${chapterIdNum}${topicParam ? `&topic=${topicParam}` : ""}${demoLogin ? "&demo-login=1" : ""}`,
           label: `${subject?.name ?? ""} ${chapter.chapter_no} ${
             scopeTopic ? scopeTopic.heading_text : chapter.title
           }`.trim(),

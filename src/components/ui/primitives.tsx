@@ -287,11 +287,13 @@ interface OptionRowProps {
   /** 作答後鎖住 */
   locked?: boolean;
   onSelect?: () => void;
+  /** 選項打亂後，送出時字母已換回原題字母：這裡寫作答時它在畫面上的字母，例如「作答時是 B」 */
+  hint?: string;
   children: ReactNode;
 }
 
 /** 題目選項。整列可點，高度 ≥ --option-h；答對、答錯除了顏色還有圖示與文字(不只靠紅綠) */
-export function OptionRow({ letter, state, multi, locked, onSelect, children }: OptionRowProps) {
+export function OptionRow({ letter, state, multi, locked, onSelect, hint, children }: OptionRowProps) {
   const chosen = state === "selected" || state === "correct" || state === "incorrect";
   const note = OPTION_NOTE[state];
   return (
@@ -319,10 +321,15 @@ export function OptionRow({ letter, state, multi, locked, onSelect, children }: 
       </span>
       <span className="sr-only">選項 {letter}：</span>
       <span className="min-w-0 flex-1 self-center leading-relaxed [overflow-wrap:anywhere]">{children}</span>
-      {note && (
-        <span className={cn("icon-pop mt-1 flex shrink-0 items-center gap-1 text-meta font-medium", state === "incorrect" ? "text-incorrect-ink" : "text-correct-ink")}>
-          {state === "incorrect" ? <X size={16} aria-hidden /> : <Check size={16} aria-hidden />}
-          {note}
+      {(note || hint) && (
+        <span className="mt-1 flex shrink-0 flex-col items-end gap-0.5 sm:flex-row-reverse sm:items-center sm:gap-2">
+          {note && (
+            <span className={cn("icon-pop flex items-center gap-1 text-meta font-medium", state === "incorrect" ? "text-incorrect-ink" : "text-correct-ink")}>
+              {state === "incorrect" ? <X size={16} aria-hidden /> : <Check size={16} aria-hidden />}
+              {note}
+            </span>
+          )}
+          {hint && <span className="text-meta font-normal text-ink-muted">（{hint}）</span>}
         </span>
       )}
     </button>

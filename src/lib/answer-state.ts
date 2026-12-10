@@ -125,7 +125,7 @@ export function currentMistakeIds(states: QuestionState[]): string[] {
     .map((s) => s.questionId);
 }
 
-/** 不確定（答對）的題目 = 最近一次答對且標記了不確定 */
+/** 不確定但答對的題目 = 最近一次答對且標記了不確定 */
 export function unsureCorrectIds(states: QuestionState[]): string[] {
   return states
     .filter((s) => s.lastCorrect && hasUnsureMark(s.marks ?? 0))
