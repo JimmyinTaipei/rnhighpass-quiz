@@ -125,10 +125,12 @@ interface SheetProps {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** 固定在標題列下方、不跟內容捲動的一列（例如章節選單）；下拉選單從這裡展開時不會撐大內容的捲動範圍 */
+  subheader?: ReactNode;
 }
 
 /** 手機從底部升起、md(768px)以上從右側滑入。內容自己捲動，不帶動背後的頁面 */
-export function Sheet({ open, onClose, title, children, footer }: SheetProps) {
+export function Sheet({ open, onClose, title, children, footer, subheader }: SheetProps) {
   const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
   const id = useId();
   if (!mounted) return null;
@@ -143,6 +145,7 @@ export function Sheet({ open, onClose, title, children, footer }: SheetProps) {
             <X size={20} aria-hidden />
           </IconButton>
         </header>
+        {subheader && <div className="relative z-10 shrink-0">{subheader}</div>}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
         {footer && <footer className="flex shrink-0 justify-end gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</footer>}
       </div>

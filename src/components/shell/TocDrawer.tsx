@@ -22,6 +22,7 @@ export function TocDrawer({
   children,
   hideAt = "lg",
   title = "目錄",
+  header,
 }: {
   open: boolean;
   onOpen: () => void;
@@ -29,6 +30,8 @@ export function TocDrawer({
   children: React.ReactNode;
   hideAt?: keyof typeof HIDE;
   title?: string;
+  /** 固定在抽屜標題下方、不跟目錄捲動的一列（章節頁放放大鏡＋章名選單） */
+  header?: React.ReactNode;
 }) {
   const hidden = useHideOnScrollDown();
 
@@ -57,7 +60,7 @@ export function TocDrawer({
         <List size={16} aria-hidden /> 目錄
       </button>
 
-      <Sheet open={open} onClose={onClose} title={title}>
+      <Sheet open={open} onClose={onClose} title={title} subheader={header}>
         <div className="p-4 pb-8">{children}</div>
       </Sheet>
     </>

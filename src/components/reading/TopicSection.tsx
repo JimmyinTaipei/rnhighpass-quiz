@@ -25,7 +25,7 @@ interface TopicSectionProps {
   otherChaptersByQuestion: Map<string, ChapterRef[]>;
   /** 題目 id -> 疾病標籤 */
   diseaseTagsByQuestion: Map<string, string[]>;
-  /** 題目 id -> 相關知識頁(詳解底下的「相關知識點」) */
+  /** 題目 id -> 相關知識頁(詳解底下的「相關知識頁」) */
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
   /** 小節 natural_key -> 本節重點知識頁段落（無段落時退回整篇） */
   topicKnowledge?: Map<string, TopicKnowledgeLinks>;

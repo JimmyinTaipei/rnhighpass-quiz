@@ -8,6 +8,7 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { lockScroll, portalRoot } from "@/components/ui/overlays";
 import { Button, FOCUS, IconButton, LinkButton, Notice, Spinner } from "@/components/ui/primitives";
 import { useIsClient } from "@/lib/use-is-client";
+import { LINK_PILL } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { ComparisonTableView } from "./ComparisonTableView";
 
@@ -96,7 +97,7 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
           FOCUS,
           variant === "card"
             ? "flex w-full items-start gap-2 rounded-card border border-line bg-inset p-3.5 text-left text-ui font-medium text-subj-deep transition-colors duration-(--dur-fast) hover:bg-subj-light/60"
-            : "relative mt-2 flex min-h-8 items-center gap-1.5 rounded-btn bg-fill px-3 py-1.5 text-meta font-medium text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
+            : `${LINK_PILL} bg-fill text-subj-deep hover:bg-hover`,
         )}
       >
         <Table2 size={variant === "card" ? 16 : 14} aria-hidden className="shrink-0 text-subj-accent" />
@@ -167,7 +168,7 @@ export function TableModalLink({ tableId, title, variant = "inline" }: TableModa
                 )}
               </div>
 
-              <div className="shrink-0 border-t border-line p-4">
+              <div className="flex shrink-0 justify-end border-t border-line p-4">
                 <LinkButton href={`/tables/${encodeURIComponent(tableId)}`} variant="plain" iconEnd={ArrowUpRight}>
                   看完整頁面
                 </LinkButton>

@@ -229,7 +229,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       ))}
 
       {chapterTables.length > 0 && (
-        <details data-topic className="group mb-6">
+        <details data-topic open className="group mb-6">
           <summary className="-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn border-b border-card-border px-2 py-2 transition-colors hover:bg-surface-hover/60">
             <ChevronRight
               size={16}

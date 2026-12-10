@@ -118,7 +118,7 @@ export function ChapterPicker({
       {open && (
         <div
           id={menuId}
-          className="ui-pop absolute right-0 z-20 mt-1 max-h-[60vh] w-[calc(100%+2.625rem)] origin-top overflow-y-auto rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
+          className="ui-pop absolute right-0 z-20 mt-1 max-h-[min(60vh,calc(100dvh-var(--desk-bar)-8rem))] w-[calc(100%+2.625rem)] origin-top overflow-y-auto overscroll-contain rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
         >
           <Link href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
             <LayoutGrid size={14} className="shrink-0 self-center text-muted" />

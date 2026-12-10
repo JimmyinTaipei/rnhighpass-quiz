@@ -24,6 +24,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { useIsClient } from "@/lib/use-is-client";
+import { LINK_PILL } from "@/lib/ui";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { TableModalLink } from "@/components/tables/TableModalLink";
 import { RichText, examImageSrc } from "@/components/mock-exam/RichText";
@@ -66,7 +67,7 @@ export interface QuestionCardProps {
   otherChapters?: ChapterRef[];
   /** 疾病標籤(tag_type='dz') */
   diseaseTags?: string[];
-  /** 相關知識頁(knowledgeForQuestions)，作答後在詳解底下列「相關知識點」，點開是知識面板 */
+  /** 相關知識頁(knowledgeForQuestions)，作答後在詳解底下列「相關知識頁」，點開是知識面板 */
   knowledge?: KnowledgeRef[];
   /** 題幹附帶的考卷掃描圖檔名（public/exam-images/<filename>） */
   images?: string[];
@@ -434,25 +435,29 @@ export function QuestionCard({
             </p>
           )}
           {tables && tables.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {tables.map((t) => (
-                <TableModalLink key={t.id} tableId={t.id} title={t.title} />
-              ))}
-            </div>
+            // 批次 33a-3：表格跟四段詳解一樣有標題；位置在【延伸提醒】之後、相關知識頁之前（舊題只有 explanation_text 時接在全文後面）
+            <section className="mt-2 px-3.5 py-1.5">
+              <h4 className="mb-1.5 text-ui font-bold text-subj-deep">【表格】</h4>
+              <div className="flex flex-wrap gap-2">
+                {tables.map((t) => (
+                  <TableModalLink key={t.id} tableId={t.id} title={t.title} />
+                ))}
+              </div>
+            </section>
           )}
 
           {knowledge && knowledge.length > 0 && (
             <div className="mt-3 border-t border-card-border pt-3">
-              <h4 className="mb-2 text-ui font-bold text-subj-deep">相關知識點</h4>
+              <h4 className="mb-2 text-ui font-bold text-subj-deep">相關知識頁</h4>
               <div className="flex flex-wrap gap-2">
                 {knowledge.map((k) => (
                   <Link
                     key={k.slug}
                     href={`/k/${k.slug}`}
                     scroll={false}
-                    className="flex min-h-9 items-center gap-1.5 rounded-full bg-(--surface-row) px-3 py-1.5 text-ui font-medium text-deep transition-colors hover:bg-light"
+                    className={`${LINK_PILL} bg-(--surface-row) text-deep hover:bg-light`}
                   >
-                    <BookOpenText size={16} className="text-accent" />
+                    <BookOpenText size={14} aria-hidden className="shrink-0 text-accent" />
                     {k.title}
                   </Link>
                 ))}
@@ -463,14 +468,14 @@ export function QuestionCard({
           {otherChapters && otherChapters.length > 0 && (
             <div className="mt-3 border-t border-card-border pt-3">
               <h4 className="mb-2 text-ui font-bold text-subj-deep">也出現在其他章節</h4>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {otherChapters.map((c) => (
                   <Link
                     key={c.id}
                     href={`/chapters/${c.id}`}
-                    className="flex items-center gap-1 rounded-full bg-(--surface-row) px-2.5 py-1 text-meta text-ink transition-colors hover:bg-subj-light hover:text-subj-ink"
+                    className={`${LINK_PILL} bg-(--surface-row) text-ink hover:bg-subj-light hover:text-subj-ink`}
                   >
-                    <BookOpen size={12} className="text-subj-accent" />
+                    <BookOpen size={14} aria-hidden className="shrink-0 text-subj-accent" />
                     {c.subjectName} {c.chapter_no} {c.title}
                   </Link>
                 ))}

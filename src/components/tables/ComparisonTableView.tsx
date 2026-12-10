@@ -64,7 +64,7 @@ export function ComparisonTableView({
               {table.headers.map((h, i) => (
                 <th
                   key={i}
-                  className="border-r border-b border-line px-3 py-2 font-bold text-subj-ink last:border-r-0"
+                  className={`border-b border-line px-4 py-2 font-bold text-subj-ink ${i === 0 ? "whitespace-nowrap" : ""}`}
                 >
                   {renderFormattedCell(h)}
                 </th>
@@ -77,8 +77,8 @@ export function ComparisonTableView({
                 {row.map((cell, ci) => (
                   <td
                     key={ci}
-                    className={`border-r border-b border-line px-3 py-2 leading-relaxed text-ink-strong last:border-r-0 ${
-                      ci === 0 ? "font-medium whitespace-nowrap" : ""
+                    className={`border-b border-line px-4 py-2 leading-relaxed ${
+                      ci === 0 ? "font-medium whitespace-nowrap text-ink-strong" : "text-ink"
                     }`}
                   >
                     {renderFormattedCell(cell)}

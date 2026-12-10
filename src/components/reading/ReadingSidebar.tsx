@@ -75,40 +75,53 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 
   if (!chapter || !subject) return null;
 
-  const body = (
-    <TopicNavContext.Provider value={navValue}>
-      <div className="mb-2 flex items-start gap-1.5">
-        {/* 21b #9：放大鏡在章名下拉鈕左邊；展開／收合兩顆鈕移回內容區 */}
-        <Link
-          href={`/search?subject=${encodeURIComponent(subject.id)}`}
-          title={`搜尋${subject.name}`}
-          aria-label={`搜尋${subject.name}`}
-          className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-btn border border-line bg-card text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
-            FOCUS,
-          )}
-        >
-          <Search size={16} aria-hidden />
-        </Link>
-        <ChapterPicker subjectId={subject.id} subjectName={subject.name} chapters={subjectChapters} currentId={chapter.id} />
-      </div>
-      {children}
-    </TopicNavContext.Provider>
+  // 放大鏡＋章名選單：放在捲動區外面（電腦版在 nav 上面、手機在抽屜標題下面），
+  // 選單展開時只有它自己一條捲軸，不會撐大目錄的捲動範圍（批次 33a-1）
+  const picker = (
+    <div className="flex items-start gap-1.5">
+      {/* 21b #9：放大鏡在章名下拉鈕左邊；展開／收合兩顆鈕移回內容區 */}
+      <Link
+        href={`/search?subject=${encodeURIComponent(subject.id)}`}
+        title={`搜尋${subject.name}`}
+        aria-label={`搜尋${subject.name}`}
+        className={cn(
+          "flex size-9 shrink-0 items-center justify-center rounded-btn border border-line bg-card text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
+          FOCUS,
+        )}
+      >
+        <Search size={16} aria-hidden />
+      </Link>
+      <ChapterPicker subjectId={subject.id} subjectName={subject.name} chapters={subjectChapters} currentId={chapter.id} />
+    </div>
   );
+
+  const body = <TopicNavContext.Provider value={navValue}>{children}</TopicNavContext.Provider>;
 
   return (
     <div data-group={subjectGroup(subject)} className="contents">
       <aside className="hidden @3xl:block @6xl:w-[240px] @6xl:justify-self-end">
-        {/* 返回鍵在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵不會捲走 */}
+        {/* 返回鍵、章名選單在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵與選單不會捲走 */}
         <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
           <BackButton show="block" className="mb-2" />
-          <nav aria-label="章節目錄" className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">
+          <div className="mb-2 shrink-0">{picker}</div>
+          <nav aria-label="章節目錄" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-10 pr-1">
             {body}
           </nav>
         </div>
       </aside>
 
-      <TocDrawer open={drawer} onOpen={() => setDrawer(true)} onClose={() => setDrawer(false)} hideAt="container" title="章節目錄">
+      <TocDrawer
+        open={drawer}
+        onOpen={() => setDrawer(true)}
+        onClose={() => setDrawer(false)}
+        hideAt="container"
+        title="章節目錄"
+        header={
+          <div data-group={subjectGroup(subject)} className="px-4 pt-3 pb-1">
+            {picker}
+          </div>
+        }
+      >
         <div data-group={subjectGroup(subject)}>{body}</div>
       </TocDrawer>
     </div>
