@@ -151,10 +151,11 @@ function formatClock(ms: number) {
 /**
  * 做題頁。操作參考模擬考(上一題、下一題、取消作答、瀏覽作答情形、跳題)，外觀維持主站樣式。
  *
- * 作答先留在畫面上，交卷或離開時才寫入作答狀態(錯題本由它算出)：
- * - 立即對答：選了馬上看詳解，紀錄以「第一次」作答為準。
- * - 交卷後對答：像模擬考，交卷前可以自由改答，紀錄最後的答案。
- * 離開時詢問要不要記錄(預設要)；從側邊欄等攔不到的連結離開時，卸載時照預設記錄。
+ * 寫入作答狀態(錯題本由它算出)的時機：
+ * - 立即對答：每題送出(含「不會，看答案」)就先寫進本機 outbox、再在背景送出(批次 32a)，
+ *   重新整理、關分頁、手機切 App 都不會掉；紀錄以「第一次」作答為準，之後改錯因／不確定照標記同步補送。
+ * - 交卷後對答：像模擬考，交卷前可以自由改答，交卷或離開時才記錄最後的答案。
+ *   離開時詢問要不要記錄(預設要)；從側邊欄等攔不到的連結離開時，卸載時照預設記錄。
  */
 export function ChapterQuizRunner(props: ChapterQuizRunnerProps) {
   if (props.questions.length === 0) {
@@ -256,6 +257,8 @@ function ChapterQuizRunnerInner({
     [isImmediate],
   );
   const answeredCount = questions.filter((q) => recordedChoice(answers[q.id], q.id) !== null).length;
+  /** 立即對答＋登入（非預覽）：每題送出就自動寫入，離開時不用再問要不要記錄（批次 32a） */
+  const autoSaveMode = isLoggedIn && !isPreviewMode && feedback === "immediate";
 
   useEffect(() => {
     if (!recentActivity || answeredCount < 1) return;
@@ -302,6 +305,7 @@ function ChapterQuizRunnerInner({
     mode,
     finished,
     recordOnLeave,
+    autoSave: false,
   });
   useLayoutEffect(() => {
     if (!boundUserIdRef.current && effectiveUserId) {
@@ -315,6 +319,7 @@ function ChapterQuizRunnerInner({
       mode,
       finished,
       recordOnLeave,
+      autoSave: autoSaveMode && answeredCount > 0,
     };
   });
 
@@ -383,11 +388,12 @@ function ChapterQuizRunnerInner({
     };
   }, [isPreviewMode]);
 
-  const pendingRows = useCallback((): (AnswerRow & { errorMarks: number })[] => {
+  const pendingRows = useCallback((only?: (id: string) => boolean): (AnswerRow & { errorMarks: number })[] => {
     const { answers: a, recordedChoice: pick } = latest.current;
     const nowTs = Date.now();
     const timer = questionTimerRef.current;
     return questions.flatMap((q) => {
+      if (only && !only(q.id)) return [];
       const state = a[q.id];
       const choice = pick(state, q.id);
       if (choice === null || recordedRef.current.has(q.id)) return [];
@@ -409,9 +415,10 @@ function ChapterQuizRunnerInner({
     });
   }, [questions, canMark]);
 
-  const flush = useCallback(() => {
+  /** 寫入還沒記錄的作答；only 只挑部分題目(立即對答每題送出後只寫那些已送出的題) */
+  const flush = useCallback((only?: (id: string) => boolean) => {
     if (isPreviewMode) return;
-    const rows = pendingRows();
+    const rows = pendingRows(only);
     const uid = latest.current.userId;
     if (!latest.current.isLoggedIn || !uid || rows.length === 0) return;
     const currentRound = roundRef.current;
@@ -497,11 +504,12 @@ function ChapterQuizRunnerInner({
         }
         return;
       }
-      // 僅把未被伺服器確認收下的題目移出 recordedRef（account_changed 保留在原帳號 outbox，本輪不再重試）
+      // 僅把沒被伺服器收下、也沒留在 outbox 等補送的題目移出 recordedRef（account_changed 保留在原帳號 outbox，本輪不再重試）；
+      // 已留在 outbox 的交給 AnswerOutboxSync 補送，這裡再送一次會重複計次（批次 32a）
       if (roundRef.current === currentRound && res.reason !== ACCOUNT_CHANGED_REASON) {
-        const acceptedSet = new Set(res.acceptedIds);
+        const keptSet = new Set([...res.acceptedIds, ...res.queuedIds]);
         for (const r of rows) {
-          if (!acceptedSet.has(r.questionId)) {
+          if (!keptSet.has(r.questionId)) {
             recordedRef.current.delete(r.questionId);
           }
         }
@@ -589,6 +597,13 @@ function ChapterQuizRunnerInner({
     [flush],
   );
 
+  // 批次 32a：立即對答的題目一送出(含「不會，看答案」、交卷後顯示改成立即顯示時一併揭曉的題)就寫入，
+  // 不等離開。pendingRows 會跳過 recordedRef 裡已記錄的題，同一輪同一題只記第一次送出
+  useEffect(() => {
+    if (finished) return;
+    flush(isImmediate);
+  }, [answers, finished, flush, isImmediate]);
+
   // 關閉分頁或重新整理前提醒(瀏覽器只會顯示它自己的通用訊息)：
   // 答案已安全寫進 outbox 後才解除；若無法寫入 outbox 且請求仍在送出中，維持關頁提醒（16c #16）
   useEffect(() => {
@@ -615,7 +630,7 @@ function ChapterQuizRunnerInner({
     const onPop = (e: PopStateEvent) => {
       // 承上題跳轉推的那一筆歷史：返回／前進由共用模組處理，不要當成離開做題
       if (handleChainPop(e)) return;
-      if (latest.current.finished || pendingRows().length === 0) {
+      if (latest.current.finished || (pendingRows().length === 0 && !latest.current.autoSave)) {
         history.back();
         return;
       }
@@ -784,6 +799,11 @@ function ChapterQuizRunnerInner({
   /** 切換本題「不確定」（作答前與答對送出後皆可切換；答錯後不顯示） */
   const toggleCurrentUnsure = () => {
     if (!question || !canToggleCurrentUnsure) return;
+    if (recordedRef.current.has(question.id)) {
+      // 已寫入(答對送出後)：只改不確定位元，照標記同步方式補送
+      handleResultMarksChange(question.id, toggleUnsureMark(current.marks));
+      return;
+    }
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
       return { ...prev, [question.id]: { ...a, marks: toggleUnsureMark(a.marks) } };
@@ -796,6 +816,12 @@ function ChapterQuizRunnerInner({
       const a = prev[questionId] ?? EMPTY_ANSWER_STATE;
       return { ...prev, [questionId]: { ...a, marks: nextMarks } };
     });
+  };
+
+  /** 做題中改標記：這題已經寫入（立即對答送出後）就照結果頁的方式補送，還沒寫入就留在狀態裡隨作答一起寫 */
+  const changeQuestionMarks = (questionId: string, nextMarks: number) => {
+    if (recordedRef.current.has(questionId)) handleResultMarksChange(questionId, nextMarks);
+    else setQuestionMarks(questionId, nextMarks);
   };
 
   /** 結果頁修改錯因／手滑標記（500 ms 防抖動後直接呼叫 setAnswerMarks 或進 mark outbox） */
@@ -1065,7 +1091,7 @@ function ChapterQuizRunnerInner({
               {!isPreviewMode && isLoggedIn && saveStatus === "failed" && (
                 <button
                   type="button"
-                  onClick={flush}
+                  onClick={() => flush()}
                   className="relative font-medium underline hover:opacity-80 after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-['']"
                 >
                   再試一次
@@ -1233,7 +1259,7 @@ function ChapterQuizRunnerInner({
           {canMark && (
             <ErrorMarkBar
               marks={current.marks}
-              onChange={(nextMarks) => setQuestionMarks(question.id, nextMarks)}
+              onChange={(nextMarks) => changeQuestionMarks(question.id, nextMarks)}
               allowSlip={!isDontKnow}
               isOldMistake={(priorWrongCounts?.[question.id] ?? 0) >= 1}
             />
@@ -1564,6 +1590,8 @@ function ChapterQuizRunnerInner({
       >
         {answeredCount === 0 ? (
           "還沒有作答，離開後不會留下紀錄。"
+        ) : autoSaveMode ? (
+          <p className="text-meta text-ink-muted">作答已自動儲存</p>
         ) : (
           <Checkbox
             className="-mx-2"
