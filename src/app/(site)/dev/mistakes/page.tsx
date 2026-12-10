@@ -98,7 +98,7 @@ export default async function DevMistakesPreviewPage(props: {
           className="mb-5"
           tabs={[
             { value: "mistakes", href: "/dev/mistakes", label: "錯題（6）" },
-            { value: "unsure", href: "/dev/mistakes?tab=unsure", label: "不確定（答對）（6）" },
+            { value: "unsure", href: "/dev/mistakes?tab=unsure", label: "不確定但答對（6）" },
           ]}
         />
 

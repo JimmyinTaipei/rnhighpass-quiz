@@ -1,3 +1,4 @@
+import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -18,6 +19,7 @@ import { Card, EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives"
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { NotebookList, type NotebookItem } from "@/components/notebook/NotebookList";
 import { cn } from "@/lib/utils";
+import { describeDueBreakdown } from "@/lib/spaced-review";
 
 export const metadata: Metadata = {
   title: "錯題管理",
@@ -101,6 +103,8 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
+      {/* 批次 32b #5：從做題頁離開回來時，作答寫入完成後重抓最新數字 */}
+      <AnswersRefreshOnMount />
       <Card as="div" className="flex-1">
         <PageHeader
           title="錯題管理"
@@ -117,7 +121,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
           >
             <span>
               <span className="font-semibold">今天該複習 {schedule.due.length} 題</span>
-              <span className="ml-2 text-meta text-ink">錯題與不確定題依記憶間隔排程</span>
+              <span className="ml-2 text-meta text-ink">{describeDueBreakdown(schedule.due) ?? "錯題與不確定題依記憶間隔排程"}</span>
             </span>
             <span className="shrink-0 font-semibold">開始 →</span>
           </Link>
@@ -137,7 +141,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
             {
               value: "unsure",
               href: "/mistakes?tab=unsure",
-              label: `不確定（答對）（${totals.unsure}）`,
+              label: `不確定但答對（${totals.unsure}）`,
             },
           ]}
         />

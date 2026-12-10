@@ -127,12 +127,12 @@ export function Dashboard({ data, rangeHref, subjectId }: { data: DashboardData;
       <Section title={`${rangeLabel}作答秒數`}>
           {hasSeconds ? (
             <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
-              <Stat value={formatSeconds(seconds.avgSeconds ?? 0)} label="平均每題" />
+              <Stat value={formatSeconds(seconds.avgSeconds ?? 0)} label={`平均每題（有記秒數的 ${seconds.timedCount} 題）`} />
               {seconds.correct.avg != null && (
-                <Stat value={formatSeconds(seconds.correct.avg)} label={`答對題（${seconds.correct.count} 題）`} />
+                <Stat value={formatSeconds(seconds.correct.avg)} label={`答對題（有記秒數的 ${seconds.correct.count} 題）`} />
               )}
               {seconds.wrong.avg != null && (
-                <Stat value={formatSeconds(seconds.wrong.avg)} label={`答錯題（${seconds.wrong.count} 題）`} />
+                <Stat value={formatSeconds(seconds.wrong.avg)} label={`答錯題（有記秒數的 ${seconds.wrong.count} 題）`} />
               )}
             </div>
           ) : (

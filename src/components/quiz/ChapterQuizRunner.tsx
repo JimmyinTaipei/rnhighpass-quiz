@@ -108,10 +108,12 @@ interface ChapterQuizRunnerProps {
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
   /** 供首頁「繼續」按鈕記錄最近測驗活動 */
   recentActivity?:
-    | { kind: "chapter"; label: string; href?: string }
+    | { kind: "chapter"; label: string; href?: string; /** 記錄這次練習的進度，首頁「繼續」會跳到第一題未答（批次 32b #4） */ resumable?: boolean }
     | { kind: "paper"; paper: string };
   /** 管理者預覽待發布修訂模式：畫面照預覽答案批改，不呼叫 submitAnswers、不進 outbox（18b #10） */
   previewMode?: boolean;
+  /** 從第幾題開始（0 起算）；首頁「繼續」帶 ?q= 進來時由頁面傳入（批次 32b #4） */
+  initialIndex?: number;
   /** W1：各題先前的累計答錯次數（供手滑點錯顯示「複習排程保留」提示） */
   priorWrongCounts?: Record<string, number>;
 }
@@ -195,6 +197,7 @@ function ChapterQuizRunnerInner({
   recentActivity,
   previewMode = false,
   priorWrongCounts,
+  initialIndex = 0,
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
   const viewer = useViewer();
@@ -204,7 +207,9 @@ function ChapterQuizRunnerInner({
   const canMark = isLoggedIn && !isPreviewMode;
   const prefs = usePreferences();
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    Number.isInteger(initialIndex) ? Math.min(Math.max(initialIndex, 0), questions.length - 1) : 0,
+  );
   // 換題的方向與要不要播動畫：點按鈕、滑動才播(很輕的 8px 淡入)，鍵盤換題一天上百次，直接換
   const [nav, setNav] = useState<{ dir: 1 | -1; animate: boolean }>({ dir: 1, animate: false });
   const reduceMotion = useReducedMotion();
@@ -256,19 +261,27 @@ function ChapterQuizRunnerInner({
     },
     [isImmediate],
   );
-  const answeredCount = questions.filter((q) => recordedChoice(answers[q.id], q.id) !== null).length;
+  const answeredIdList = questions.filter((q) => recordedChoice(answers[q.id], q.id) !== null).map((q) => q.id);
+  const answeredCount = answeredIdList.length;
+  const answeredKey = answeredIdList.join("|");
   /** 立即對答＋登入（非預覽）：每題送出就自動寫入，離開時不用再問要不要記錄（批次 32a） */
   const autoSaveMode = isLoggedIn && !isPreviewMode && feedback === "immediate";
 
   useEffect(() => {
-    if (!recentActivity || answeredCount < 1) return;
+    if (!recentActivity || !answeredKey) return;
     if (recentActivity.kind === "chapter") {
       const href = recentActivity.href ?? `${window.location.pathname}${window.location.search}`;
-      writeRecentChapterQuiz({ label: recentActivity.label, href });
+      writeRecentChapterQuiz({
+        label: recentActivity.label,
+        href,
+        ...(recentActivity.resumable
+          ? { questionIds: questions.map((q) => q.id), answeredIds: answeredKey.split("|") }
+          : {}),
+      });
     } else {
       writeRecentPaperQuiz(recentActivity.paper);
     }
-  }, [recentActivity, answeredCount]);
+  }, [recentActivity, answeredKey, questions]);
 
   // ---- W1 單題計時器（從題目出現到送出，visibilitychange 暫停，上限 300 秒） ----
   const questionTimerRef = useRef<QuestionTimer | null>(null);
@@ -1258,6 +1271,7 @@ function ChapterQuizRunnerInner({
           </p>
           {canMark && (
             <ErrorMarkBar
+              key={question.id}
               marks={current.marks}
               onChange={(nextMarks) => changeQuestionMarks(question.id, nextMarks)}
               allowSlip={!isDontKnow}

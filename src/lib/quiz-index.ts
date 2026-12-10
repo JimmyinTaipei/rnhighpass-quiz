@@ -86,7 +86,16 @@ async function demoStatus(): Promise<{
   const index = await loadIndex();
   const answered: string[] = [];
   const currentWrong: string[] = [];
+  // ?demo-progress=few：每科只做 2 題且都答錯，看「已做 <1%」與樣本太少的正確率灰字（批次 32b #6、#8）
+  const few = new URLSearchParams(window.location.search).get("demo-progress") === "few";
   for (const rows of Object.values(index.subjects)) {
+    if (few) {
+      for (const [id] of rows.slice(0, 2)) {
+        answered.push(id);
+        currentWrong.push(id);
+      }
+      continue;
+    }
     for (const [id, ch] of rows) {
       if (ch % 5 === 0) continue; // 保留部分章節為 0 題未作答，驗證空白狀態
       const num = Number(id.slice(-3));

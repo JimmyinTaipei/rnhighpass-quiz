@@ -81,7 +81,7 @@ const MAX_SELECTED = 100;
  *
  * W1 擴充：
  * - mistakes 分頁：依原因篩選（全部、4 個錯因、未標記）、每題「補標原因／改原因」原地切換錯因與手滑
- * - unsure 分頁：不確定（答對）清單，每題提供「取消不確定」
+ * - unsure 分頁：不確定但答對清單，每題提供「取消不確定」
  */
 export function NotebookList({
   source,

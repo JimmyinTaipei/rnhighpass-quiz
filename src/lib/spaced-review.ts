@@ -25,8 +25,17 @@ export function taipeiDay(iso: string | Date): number {
   return Math.floor((t + 8 * 3_600_000) / DAY_MS);
 }
 
+/**
+ * 到期題的來源（批次 32b #11）：
+ * - mistake：目前還在錯題本的題（最近一次答錯、沒標手滑）
+ * - unsure：不確定但答對
+ * - retest：其他排程到期的題（答錯後已訂正、還在 3／7／14／30 天複習中，或舊錯題標手滑但保留排程）
+ */
+export type ReviewKind = "mistake" | "unsure" | "retest";
+
 export interface ReviewItem {
   questionId: string;
+  kind: ReviewKind;
   /** 該複習的日(taipeiDay)；畢業的題目沒有 */
   dueDay: number;
   /** 最後一次答錯之後連續答對幾次 */
@@ -58,7 +67,7 @@ export function reviewSchedule(states: QuestionState[], now = new Date()): Revie
 
     // 猜對（不確定＋答對）：固定 1 天後再出一次（放寬 wrongCount <= 0，沒答錯過也排入）
     if (s.lastCorrect && (marks & MARK_UNSURE) !== 0) {
-      items.push({ questionId: s.questionId, dueDay: s.lastDay + 1, streak: s.streak });
+      items.push({ questionId: s.questionId, kind: "unsure", dueDay: s.lastDay + 1, streak: s.streak });
       continue;
     }
 
@@ -67,10 +76,25 @@ export function reviewSchedule(states: QuestionState[], now = new Date()): Revie
       graduated++;
       continue;
     }
-    items.push({ questionId: s.questionId, dueDay: s.lastDay + REVIEW_INTERVALS[s.streak], streak: s.streak });
+    const kind: ReviewKind = !s.lastCorrect && (marks & MARK_SLIP) === 0 ? "mistake" : "retest";
+    items.push({ questionId: s.questionId, kind, dueDay: s.lastDay + REVIEW_INTERVALS[s.streak], streak: s.streak });
   }
 
   const due = items.filter((i) => i.dueDay <= today).sort((a, b) => a.dueDay - b.dueDay);
   const upcoming = Array.from({ length: 7 }, (_, d) => items.filter((i) => i.dueDay === today + d + 1).length);
   return { due, upcoming, graduated };
+}
+
+/** 「今天該複習 N 題」的組成說明，例如「錯題 63＋到期複習 2」；只有錯題時回 null（不用多寫） */
+export function describeDueBreakdown(due: ReviewItem[]): string | null {
+  const count = (k: ReviewKind) => due.filter((i) => i.kind === k).length;
+  const mistake = count("mistake");
+  const unsure = count("unsure");
+  const retest = count("retest");
+  if (unsure === 0 && retest === 0) return null;
+  const parts: string[] = [];
+  if (mistake > 0) parts.push(`錯題 ${mistake}`);
+  if (unsure > 0) parts.push(`不確定但答對 ${unsure}`);
+  if (retest > 0) parts.push(`到期複習 ${retest}`);
+  return parts.join("＋");
 }

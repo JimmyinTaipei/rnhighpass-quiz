@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, BookOpenCheck, BookOpenText, Eye, EyeOff } from "lucide-react";
+import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { submitAnswers } from "@/lib/actions";
 import {
@@ -177,6 +177,8 @@ export function QuestionCard({
   const isAnswered = selected !== null;
   // 章節頁與歷年考題頁瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
   const [peek, setPeek] = useState(false);
+  // 批次 32b #3：答對後詳解預設收合，按「看詳解」才展開（不記住；換題時整張卡重建，自然回到收合）
+  const [correctExplanationOpen, setCorrectExplanationOpen] = useState(false);
   const isBrowsePage = mode === "chapter" || mode === "exam";
   const canPeek = isBrowsePage && !browseMode && !controlled && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
@@ -338,11 +340,19 @@ export function QuestionCard({
           {displayOrder.map((key, position) => {
             if (!options[key]) return null;
             const label = revealed ? key : OPTION_KEYS[position];
+            const rowState = optionState(key);
+            // 批次 32b #2：打亂選項時，送出後字母換回原題字母；在「你的答案」「正解」那列補一句作答時的字母
+            const hint =
+              revealed && needsShuffle && isClient && label !== OPTION_KEYS[position] &&
+              (rowState === "correct" || rowState === "incorrect" || rowState === "missed")
+                ? `作答時是 ${OPTION_KEYS[position]}`
+                : undefined;
             return (
               <OptionRow
                 key={key}
                 letter={label}
-                state={optionState(key)}
+                hint={hint}
+                state={rowState}
                 locked={locked || waitingAuth}
                 onSelect={() => handleSelect(key)}
               >
@@ -373,7 +383,19 @@ export function QuestionCard({
         </button>
       )}
 
-      {(showAll || (revealed && !(hideExplanationWhenCorrect && isCorrect))) && (
+      {revealed && !showAll && hideExplanationWhenCorrect && isCorrect && !correctExplanationOpen && (
+        <button
+          type="button"
+          onClick={() => setCorrectExplanationOpen(true)}
+          aria-expanded={false}
+          className={buttonClass({ variant: "plain", className: "-ml-2" })}
+        >
+          看詳解
+          <ChevronRight size={16} aria-hidden />
+        </button>
+      )}
+
+      {(showAll || (revealed && (!(hideExplanationWhenCorrect && isCorrect) || correctExplanationOpen))) && (
         // 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要
         <div className={`mt-5 ${browseMode ? "" : "fade-in"}`}>
           <div className="mb-2 flex items-center gap-2 font-bold text-deep">
