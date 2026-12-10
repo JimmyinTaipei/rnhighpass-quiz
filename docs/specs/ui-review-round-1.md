@@ -45,4 +45,5 @@
 - [x] 使用者決定
 - [x] 批次 30 部署 4e0c4f0a（12-09）
 - [x] 第 2 輪（不用登入的部分，12-10）：深色、iPad、極端資料，https://claude.ai/artifact/697QucrAtWhrFhSXDMrHnJ ；必改 0、建議改 3（A 頑固題空白、B 學習分頁列切掉、C iPad 直向側欄）、可不改 3
+- [x] 第 2 輪 A–E 交批次 31（docs/specs/batch-31.md，12-10）
 - [ ] 第 2 輪登入部分：等 Chrome 連上（真實資料、作答流程、DEV 關掉）
