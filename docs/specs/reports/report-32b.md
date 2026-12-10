@@ -64,3 +64,18 @@
 ## 檔案
 
 `ProgressMeter.tsx`、`ErrorMarkBar.tsx`、`QuestionCard.tsx`、`primitives.tsx`（`OptionRow` hint）、`ChapterQuizRunner.tsx`（`initialIndex`、進度記錄、`ErrorMarkBar key`）、`recent-quiz.ts`、`use-continue-candidate.ts`、`HomeTodayCard.tsx`、`HomeLoggedIn.tsx`、`spaced-review.ts`、`mistakes/page.tsx`、`stats/page.tsx`、`chapters/[chapterId]/quiz/page.tsx`、`dev/quiz/page.tsx`、`dev/mistakes/page.tsx`、`NotebookList.tsx`、`Dashboard.tsx`、`answer-state.ts`、`quiz-index.ts`（`?demo-progress=few`，只在 dev）
+
+## Opus 登入驗證（2026-12-10，本機 3000＋站長帳號真實資料）
+
+截圖在 `screens-32/verify/`。三項 32b 和 32a 都驗過了：
+
+| 項目 | 結果 |
+|---|---|
+| 32a 不按離開直接重新整理 | ✅ 答 2 題（不會看答案、答對）後直接重新整理：題次 67 → 69，outbox 清空，沒有重複 |
+| #4 繼續上次 | ✅ 首頁「繼續上次：基護 Ch08」連到 `/chapters/392/quiz?q=3`，進去是第 3 題 |
+| #5 離開後錯題本 | ✅ 從錯題本進作答、答錯 1 題、離開 → 回到錯題本後**不用重新整理**就從 63 變 64，不過 dev 模式下等了約 5–9 秒；正式站應該比較快，部署後再看一次 |
+| #11 站長帳號 65 題 | 副標「錯題 62＋到期複習 3」。**小問題**：錯題本分頁寫「錯題（63）」，副標卻寫「錯題 62」，差的 1 題是今天剛答錯、明天才到期的題。建議副標改成「到期錯題 62＋到期複習 3」 |
+| #2、#3 真實資料 | ✅ 打亂後答對顯示「（作答時是 B）」；答對後有「看詳解 ›」 |
+| 離開對話框 | ✅ 只有「作答已自動儲存」＋繼續作答／離開 |
+
+寫進站長帳號的紀錄：108-2-基護行政-23（不會看答案）、112-2-基護行政-46（答對）、107-2-基護行政-42（不會看答案）
