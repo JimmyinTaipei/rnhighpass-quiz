@@ -34,9 +34,24 @@ const WIDTH: Record<"lg" | "wide" | "never", string> = {
 };
 
 function readPref(kind: "reading" | "normal"): boolean | null {
+  const key = `${STORE_KEY}:${kind}`;
   try {
-    const v = sessionStorage.getItem(`${STORE_KEY}:${kind}`);
-    return v === null ? null : v === "1";
+    const v = localStorage.getItem(key);
+    if (v !== null) return v === "1";
+  } catch {
+    return null;
+  }
+  // 舊版存在 sessionStorage：讀到就搬進 localStorage
+  try {
+    const old = sessionStorage.getItem(key);
+    if (old === null) return null;
+    try {
+      localStorage.setItem(key, old);
+      sessionStorage.removeItem(key);
+    } catch {
+      // localStorage 存不了就只讀不搬
+    }
+    return old === "1";
   } catch {
     return null;
   }
@@ -44,9 +59,9 @@ function readPref(kind: "reading" | "normal"): boolean | null {
 
 function writePref(kind: "reading" | "normal", pinned: boolean) {
   try {
-    sessionStorage.setItem(`${STORE_KEY}:${kind}`, pinned ? "1" : "0");
+    localStorage.setItem(`${STORE_KEY}:${kind}`, pinned ? "1" : "0");
   } catch {
-    // 無痕模式等情況存不了，只是下一頁回到預設
+    // 無痕模式額度滿等情況存不了，只是下次回到預設
   }
 }
 
@@ -61,7 +76,7 @@ interface AppSidebarProps {
  * 兩種狀態：
  * - pinned(釘住展開)：只在 lg 以上生效，側邊欄佔 240px、內容往右讓。
  *   閱讀頁預設不釘，其他頁預設寬度 ≥ 1180px 才釘（iPad 直向 1024–1179 先給圖示列）；
- *   使用者切換後依「閱讀頁 / 其他頁」分開記在 sessionStorage，之後照他的選擇（1024px 以上都算）。
+ *   使用者切換後依「閱讀頁 / 其他頁」分開記在 localStorage（跨次開啟都記住），之後照他的選擇（1024px 以上都算）。
  * - overlay(暫時展開)：md–lg(iPad 直向)或沒釘住時，點圖示列頂端的按鈕，
  *   以浮層蓋在內容上，選完或點外面就收起，不擠壓閱讀中的內容。
  */
@@ -76,7 +91,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
   const overlayTriggerRef = useRef<HTMLElement | null>(null);
   const restoreFocusRef = useRef(false);
 
-  // sessionStorage 在 SSR 讀不到，hydration 後再套用使用者的選擇
+  // localStorage 在 SSR 讀不到，hydration 後再套用使用者的選擇
   useEffect(() => {
     const frame = requestAnimationFrame(() =>
       setPrefs({ reading: readPref("reading"), normal: readPref("normal") }),

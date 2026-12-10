@@ -85,7 +85,7 @@ export function reviewSchedule(states: QuestionState[], now = new Date()): Revie
   return { due, upcoming, graduated };
 }
 
-/** 「今天該複習 N 題」的組成說明，例如「錯題 63＋到期複習 2」；只有錯題時回 null（不用多寫） */
+/** 「今天該複習 N 題」的組成說明，例如「到期錯題 63＋到期複習 2」；只有錯題時回 null（不用多寫） */
 export function describeDueBreakdown(due: ReviewItem[]): string | null {
   const count = (k: ReviewKind) => due.filter((i) => i.kind === k).length;
   const mistake = count("mistake");
@@ -93,7 +93,7 @@ export function describeDueBreakdown(due: ReviewItem[]): string | null {
   const retest = count("retest");
   if (unsure === 0 && retest === 0) return null;
   const parts: string[] = [];
-  if (mistake > 0) parts.push(`錯題 ${mistake}`);
+  if (mistake > 0) parts.push(`到期錯題 ${mistake}`);
   if (unsure > 0) parts.push(`不確定但答對 ${unsure}`);
   if (retest > 0) parts.push(`到期複習 ${retest}`);
   return parts.join("＋");
