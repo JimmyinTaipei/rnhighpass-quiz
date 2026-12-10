@@ -43,7 +43,7 @@ export default function SettingsPage() {
           <GlobalScopeSetting />
         </Card>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          不影響考點地圖考頻、搜尋、國考模擬與錯題本。設定只存在這台裝置
+          不影響考點地圖考頻、搜尋、國考模擬與錯題本
         </p>
       </section>
 
@@ -53,7 +53,7 @@ export default function SettingsPage() {
           <OverallProgressSetting />
         </Card>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          跟隨預設：建立過國考或期中期末目標（含已封存）時顯示，從未建立過目標時隱藏。設定只存在這台裝置
+          跟隨預設：建立過國考或期中期末目標（含已封存）時顯示，從未建立過目標時隱藏
         </p>
       </section>
 
@@ -63,7 +63,7 @@ export default function SettingsPage() {
           <BasicsModeSetting />
         </Card>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          知識頁裡補背景知識的收合區塊。設定只存在這台裝置
+          知識頁裡補背景知識的收合區塊
         </p>
       </section>
 
