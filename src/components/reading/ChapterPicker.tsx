@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { markNextVisitReplace } from "@/lib/nav-history";
 import { Check, ChevronDown, LayoutGrid, X } from "lucide-react";
 import type { SidebarChapter } from "@/lib/reading-nav";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
@@ -131,7 +132,12 @@ export function ChapterPicker({
               <Link
                 key={c.id}
                 href={`/chapters/${c.id}`}
-                onClick={() => setOpen(false)}
+                // 換章用取代：換幾章都不會累積瀏覽紀錄，返回直接回到進章節之前那一頁（12-10）
+                replace
+                onClick={() => {
+                  if (!isCurrent) markNextVisitReplace();
+                  setOpen(false);
+                }}
                 aria-current={isCurrent ? "page" : undefined}
                 className={`${itemClass} ${isCurrent ? "bg-subj-light font-medium text-subj-deep" : "text-ink"}`}
               >

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { useMobileBarHidden } from "@/components/shell/BackOverride";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { segmentsFor, titleOf } from "@/lib/nav-items";
+import { segmentHomeOf, segmentsFor, titleOf } from "@/lib/nav-items";
 import { useBackLink } from "@/lib/use-back-link";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +21,7 @@ interface MobileTopBarProps {
  * 返回鍵的行為見 useBackLink(電腦版標題左邊的 TitleBack 共用)。
  */
 export function MobileTopBar({ trailing }: MobileTopBarProps) {
-  const { pathname, parent, onClick: goBack, fixed } = useBackLink();
+  const { pathname, parent, onClick: goBack } = useBackLink();
   const { devMode } = useViewer();
   const segments = segmentsFor(pathname);
   // 作答中（章節練習、刷題、今日複習、錯題重做）：作答列自己有「‹ 離開」，這條不顯示
@@ -34,12 +34,12 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
           <Link
             href={parent.href}
             onClick={goBack}
-            title={fixed ? `回到${parent.label}` : "回到上一頁"}
+            title="回到上一頁"
             className="flex min-w-0 items-center rounded-btn py-1.5 pr-2 text-blue-deep active:opacity-60"
           >
             <ChevronLeft size={26} strokeWidth={2.2} className="shrink-0" />
             {/* 回上一頁(不一定是上一層)，所以不寫上一層的名稱；固定去處（章節頁）才寫去處 */}
-            <span className="truncate text-ui">{fixed ? parent.label : "返回"}</span>
+            <span className="truncate text-ui">返回</span>
           </Link>
         ) : (
           <span className="w-2" />
@@ -116,7 +116,7 @@ function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathn
           className="segmented no-scrollbar flex w-full overflow-x-auto overflow-y-hidden"
         >
           {segments.map((s) => {
-            const active = s.href === pathname;
+            const active = s.href === segmentHomeOf(pathname);
             return (
               <Link
                 key={s.href}

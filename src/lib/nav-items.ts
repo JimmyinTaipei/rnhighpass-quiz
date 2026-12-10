@@ -192,9 +192,19 @@ export function titleOf(pathname: string): string {
 
 /** 手機上分區首頁頂端的分段切換(取代側邊欄的第二層)。只在這些分區的項目首頁出現 */
 export function segmentsFor(pathname: string): NavItem[] | null {
+  const home = segmentHomeOf(pathname);
   for (const s of NAV_SECTIONS) {
     if (s.key !== "study" && s.key !== "practice") continue;
-    if (s.items.some((i) => i.href === pathname)) return s.items;
+    if (s.items.some((i) => i.href === home)) return s.items;
   }
   return null;
+}
+
+/**
+ * 分段切換認的「項目首頁」。/diseases 會直接轉到第一個疾病 /diseases/<tag>(左側清單＋右側內容的索引頁)，
+ * 所以 /diseases/<tag> 也算疾病索引首頁；/diseases/<tag>/quiz 是作答頁，不算(12-10：點了疾病索引分段列整排消失)
+ */
+export function segmentHomeOf(pathname: string): string {
+  if (/^\/diseases\/[^/]+$/.test(pathname)) return "/diseases";
+  return pathname;
 }

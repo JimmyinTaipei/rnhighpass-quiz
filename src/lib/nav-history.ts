@@ -8,6 +8,7 @@
  * 換頁時:新網址等於倒數第二筆 → 視為上一頁(彈出最後一筆);否則推入。
  */
 const KEY = "nav:stack";
+const REPLACE_KEY = "nav:replace-next";
 const SEARCH_DIRECT_KEY = "search:direct-entry";
 const MAX = 50;
 const MAX_SKIP = 50;
@@ -29,7 +30,16 @@ function load(): string[] {
 
 export function recordVisit(path: string): void {
   const stack = load();
-  if (stack.at(-2) === path) stack.pop();
+  let replacing = false;
+  try {
+    replacing = window.sessionStorage.getItem(REPLACE_KEY) === "1";
+    if (replacing) window.sessionStorage.removeItem(REPLACE_KEY);
+  } catch {
+    // 讀不到就當一般換頁
+  }
+  // 取代目前這頁（router.replace／<Link replace>）：瀏覽器紀錄沒有多一筆，這裡也只換掉最後一筆
+  if (replacing && stack.length > 0) stack[stack.length - 1] = path;
+  else if (stack.at(-2) === path) stack.pop();
   else if (stack.at(-1) !== path) stack.push(path);
   try {
     window.sessionStorage.setItem(KEY, JSON.stringify(stack.slice(-MAX)));
@@ -38,6 +48,18 @@ export function recordVisit(path: string): void {
     }
   } catch {
     // 存不了就當作沒有上一頁,返回鍵改走上一層
+  }
+}
+
+/**
+ * 下一次換頁是「取代目前這頁」(router.replace 或 <Link replace>)，在導頁前呼叫。
+ * 換章、返回退到上一層都用取代：瀏覽紀錄不會越堆越多，返回也不會在兩頁之間繞圈(12-10)
+ */
+export function markNextVisitReplace(): void {
+  try {
+    window.sessionStorage.setItem(REPLACE_KEY, "1");
+  } catch {
+    // 忽略儲存失敗
   }
 }
 
@@ -69,6 +91,14 @@ export function shouldShowSearchBack(): boolean {
 /** 目前這頁之前還有站內頁面(可以 router.back() 而不會離開網站) */
 export function canGoBackInSite(): boolean {
   return load().length > 1 && window.history.length > 1;
+}
+
+/**
+ * 沒掛 NavHistoryTracker 的頁面(國考模擬外框)用：只要這個分頁在站內走過任何一頁，
+ * 瀏覽器上一頁就還在站內
+ */
+export function cameFromSite(): boolean {
+  return load().length > 0 && window.history.length > 1;
 }
 
 /** 退回網址路徑不同的上一頁（略過同頁的 query／hash 紀錄） */

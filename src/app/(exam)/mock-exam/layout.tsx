@@ -15,7 +15,7 @@ export function generateMetadata(): Metadata {
 // 讓這個資料夾之後可以整包搬到獨立網站(見 src/lib/mock-exam/README.md)。
 export default function MockExamLayout({ children }: { children: React.ReactNode }) {
   // 模擬考站沒有其他頁面，「回主畫面」改成連回多保命主站（放右上角，維持考場站原樣）
-  // 主站的國考模擬：返回首頁按鈕放在左上角
+  // 主站的國考模擬：左上角是返回鍵（HomeLink back）
   const mockSite = isMockOnly();
   const home = mockSite
     ? { href: "https://rnhighpass.com", label: "多保命首頁" }
@@ -29,8 +29,10 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
             mockSite ? "justify-between" : "justify-start"
           }`}
         >
+          {/* 主站：左上「← 返回」回上一頁（考卷頁），沒有上一頁才回首頁（12-10） */}
           {!mockSite && home && (
             <HomeLink
+              back
               href={home.href}
               label={home.label}
               className="flex shrink-0 items-center gap-1.5 rounded-full border border-card-border px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:text-deep"

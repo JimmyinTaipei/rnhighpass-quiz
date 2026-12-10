@@ -3,10 +3,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ParentLink } from "@/lib/nav-items";
 
-// 返回鍵的「固定去處」（批次 27d）。
-// 一般頁面的返回鍵回瀏覽紀錄的上一頁（useBackLink）；少數頁面例外，一律回固定的一頁。
-// 目前只有章節閱讀頁：用下拉換章會累積很多歷史，回上一頁只會在章之間來回，所以固定回該科的科目頁。
-// 固定去處需要資料（這章屬於哪一科），純函式 parentOf 拿不到，所以由有資料的頁面元件（ReadingSidebar）登記，
+// 返回鍵「沒有站內上一頁時」的去處（批次 27d 原為固定去處；12-10 改成只當退路）。
+// 返回鍵一律先回瀏覽紀錄的上一頁（useBackLink）；直接打網址進來、沒有上一頁時才去這裡。
+// 目前只有章節閱讀頁登記（去該科的科目頁）；換章改用取代，不會累積紀錄。
+// 去處需要資料（這章屬於哪一科），純函式 parentOf 拿不到，所以由有資料的頁面元件（ReadingSidebar）登記，
 // 手機頂欄與電腦版返回鍵都讀這裡。登記的元件卸載時自動清掉。
 
 interface BackOverrideValue {
@@ -46,12 +46,12 @@ export function useHideMobileTopBar(hide: boolean) {
   }, [hide, setHideMobileBar]);
 }
 
-/** 目前登記的固定返回去處；沒有時 null（照一般規則回上一頁） */
+/** 目前登記的退路去處；沒有時 null（退路用 parentOf） */
 export function useBackOverride(): ParentLink | null {
   return useContext(BackOverrideContext).override;
 }
 
-/** 掛在有固定去處的頁面元件裡：href、label 變了就更新，卸載時清掉 */
+/** 掛在需要指定退路的頁面元件裡：href、label 變了就更新，卸載時清掉 */
 export function useRegisterBackOverride(link: ParentLink | null) {
   const { setOverride } = useContext(BackOverrideContext);
   const href = link?.href;

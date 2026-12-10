@@ -40,15 +40,19 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   // 沿用上一個章節，目錄才不會消失(2026-12-04 使用者回報內容被擠成一條)
   const pathChapterId = chapterIdFromPath(pathname);
   const [lastChapterId, setLastChapterId] = useState(pathChapterId);
-  if (pathChapterId != null && pathChapterId !== lastChapterId) setLastChapterId(pathChapterId);
+  const [drawer, setDrawer] = useState(false);
+  // 換章後收起手機目錄抽屜（12-10：選了章節、背景跳過去了，抽屜卻還開著）
+  if (pathChapterId != null && pathChapterId !== lastChapterId) {
+    setLastChapterId(pathChapterId);
+    setDrawer(false);
+  }
   const currentChapterId = pathChapterId ?? lastChapterId;
   const chapter = chapters.find((c) => c.id === currentChapterId);
   const subject = subjects.find((s) => s.id === chapter?.subject_id);
   const currentChapterLabel = chapter ? `${chapter.chapter_no} ${chapter.title}` : "";
-  const [drawer, setDrawer] = useState(false);
   const activeId = useTopicScrollSpy(pathname);
 
-  // 返回鍵一律回該科的科目頁（章節列表），文字「<科名>全部章節」（2026-12-09 使用者選定），不看瀏覽紀錄：用下拉換章會累積很多歷史，回上一頁只會在章之間來回
+  // 返回鍵：有站內上一頁就回上一頁（例：從詳解的「也出現在其他章節」點進來，回那一題）；沒有才去該科的科目頁（12-10 使用者選定）。換章用取代，不累積紀錄
   useRegisterBackOverride(
     subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: `${subject.name}全部章節` } : null,
   );
