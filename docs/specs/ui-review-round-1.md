@@ -46,4 +46,7 @@
 - [x] 批次 30 部署 4e0c4f0a（12-09）
 - [x] 第 2 輪（不用登入的部分，12-10）：深色、iPad、極端資料，https://claude.ai/artifact/697QucrAtWhrFhSXDMrHnJ ；必改 0、建議改 3（A 頑固題空白、B 學習分頁列切掉、C iPad 直向側欄）、可不改 3
 - [x] 第 2 輪 A–E 交批次 31（docs/specs/batch-31.md，12-10）
-- [ ] 第 2 輪登入部分：等 Chrome 連上（真實資料、作答流程、DEV 關掉）
+- [x] 第 2 輪登入部分（12-10）：本機獨立 Chrome＋遠端控制，正式站真實資料，結果 `reports/ui-review-2-login.md`；必改 1（沒按離開就關頁會掉答案）、建議改 6、可不改／待確認 4
+- [x] 使用者 12-10：1–11 全改（9 改「不確定但答對」）→ 批次 32（docs/specs/batch-32.md，32a Neon high 存檔、32b Sonnet high 介面）
+- [x] 批次 31、32a、32b 完成（12-10）；32a／32b 登入驗證通過（本機 3000）
+- [ ] 批次 32c（docs/specs/batch-32c.md）：側欄偏好改 localStorage、副標「到期錯題」，Sonnet high；之後合併 b32c→main、build、部署（硬碟要 ≥ 10 GB）
