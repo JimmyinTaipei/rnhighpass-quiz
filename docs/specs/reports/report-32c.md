@@ -22,3 +22,16 @@
 
 ## 其他
 - `HomeTodayCard.tsx` 第 21 行的註解仍寫「錯題＋…」，只是註解，未改
+
+## Opus 驗收（2026-12-10，本機 dev＋無頭 Chrome，不用登入）
+
+| 項目 | 結果 |
+|---|---|
+| 1440 寬沒選過 | ✅ 側欄 240px（展開） |
+| 1024×1366 沒選過 | ✅ 68px（圖示列） |
+| 1024 按展開 → 重新載入 | ✅ 寫入 localStorage `sidebar-pinned:normal=1`，重載後仍 240px |
+| 閱讀頁分開記住 | ✅ 其他頁展開後，進 /chapters/392 仍是 68px，`sidebar-pinned:reading` 沒被寫 |
+| 舊 sessionStorage 搬家 | ✅ 只放 sessionStorage=1 → 重載後 240px，已搬進 localStorage、sessionStorage 已刪 |
+| 副標 | ✅ `describeDueBreakdown`：「到期錯題 2＋到期複習 1」；只有錯題時回 null |
+
+沒跑 `next build`（硬碟 < 10 GB）。dev server 已關、`.next` 已刪
