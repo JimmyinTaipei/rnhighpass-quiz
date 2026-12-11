@@ -18,8 +18,8 @@ const VIEW_LABELS: Record<ViewMode, { label: string; shortLabel: string; Icon: t
  * 狀態放在 URL searchParams 而不是 localStorage：頁面是 Server Component，
  * searchParams 可以直接讀、可分享連結，也不會有 SSR/client 不一致的問題。
  *
- * 批次 B 35-2：手機第一排是「考點｜題目」分段＋右側「展開、收合、答案、匯出」四個短字小按鈕
- * （完整名稱放 aria-label／title）；sm 以上維持全名、靠左一排。
+ * 批次 B 35-2：手機用短字（考點、題目、展開、收合、答案、匯出），完整名稱放 aria-label／title；sm 以上維持全名、靠左一排。
+ * 12-11 使用者：手機也要保留圖示；加了圖示一排放不下，手機改成兩排（第一排「考點｜題目」、第二排「展開→匯出」）
  */
 export function ViewControls({
   view,
@@ -54,7 +54,7 @@ export function ViewControls({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:justify-start">
+    <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
       {modes.length > 1 && (
         <div className="segmented" data-tone="subject">
           {modes.map((mode) => {
@@ -68,7 +68,7 @@ export function ViewControls({
                 aria-label={label}
                 className="flex items-center gap-1"
               >
-                <Icon size={14} className="max-sm:hidden" />
+                <Icon size={14} aria-hidden />
                 <span className="sm:hidden">{shortLabel}</span>
                 <span className="max-sm:hidden">{label}</span>
               </button>
@@ -90,7 +90,7 @@ export function ViewControls({
             // 講清楚為什麼這個開關不會影響錯題本
             title="開啟後直接顯示答案與詳解，且不會記錄作答、不收錄錯題本"
           >
-            <Eye size={14} className="max-sm:hidden" />
+            <Eye size={14} aria-hidden />
             <span className="sm:hidden">答案</span>
             <span className="max-sm:hidden">直接顯示答案</span>
           </button>

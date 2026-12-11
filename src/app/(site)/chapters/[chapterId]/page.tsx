@@ -185,7 +185,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         </div>
 
         <div className="mb-6">
-          {/* 手機：「考點｜題目」＋右側「展開、收合、答案、匯出」同一排（批次 B 35-2） */}
+          {/* 手機兩排：「考點｜題目」、「展開、收合、答案、匯出」（35-2，12-11 加回圖示後分行） */}
           <ViewControls view={view} reveal={reveal} defaultView={defaultView} trailing={<ExportChapterPdf />}>
             <TopicHashOpener />
           </ViewControls>

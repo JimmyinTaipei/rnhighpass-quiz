@@ -96,7 +96,7 @@ export function ExportChapterPdf() {
       title="匯出本章 PDF"
       className={`${pillGray} max-sm:px-2.5`}
     >
-      <FileDown size={14} className="max-sm:hidden" />
+      <FileDown size={14} aria-hidden />
       <span className="sm:hidden">匯出</span>
       <span className="max-sm:hidden">匯出本章 PDF</span>
     </Link>
