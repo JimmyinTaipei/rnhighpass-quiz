@@ -1,7 +1,7 @@
-import { BarColumn } from "@/components/ui/bar-chart";
+import { BarPlot } from "@/components/ui/bar-chart";
 import type { ChapterTrend } from "@/lib/content";
 
-/** 逐年小長條的繪圖區高度（px）= h-16；數字放進長條裡，放不下才放上方（ui-system「圖表」） */
+/** 逐年小長條的繪圖區高度（px）= h-16；長條裡不寫數字，右側放刻度（設計規範「圖表」） */
 const TREND_PLOT_PX = 64;
 
 interface ChapterTrendBarProps {
@@ -25,7 +25,6 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
   const tenYears = yearly.filter(
     (item) => item.year >= prevYears[0] && item.year <= recentYears[1],
   );
-  const maxYearCount = Math.max(1, ...tenYears.map((item) => item.count));
 
   return (
     <section
@@ -82,32 +81,21 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
         </div>
 
         {tenYears.length > 0 && (
-          <div className="shrink-0 sm:w-52">
-            <div
-              className="flex h-16 items-end gap-1"
-              role="img"
-              aria-label={`${prevYears[0]} 至 ${recentYears[1]} 年各年出題數：${tenYears
+          <div className="shrink-0 sm:w-60">
+            <BarPlot
+              plotPx={TREND_PLOT_PX}
+              summary={`${prevYears[0]} 至 ${recentYears[1]} 年各年出題數：${tenYears
                 .map((y) => `${y.year}年${y.count}題`)
                 .join("、")}`}
-            >
-              {tenYears.map((item) => {
-                const isRecent = item.year >= recentYears[0];
-                return (
-                  <BarColumn
-                    key={item.year}
-                    value={item.count}
-                    max={maxYearCount}
-                    plotPx={TREND_PLOT_PX}
-                    fill={item.count === 0 ? "bg-line" : isRecent ? "bg-subj-accent" : "bg-fill-strong"}
-                    title={`${item.year} 年　${item.count} 題`}
-                  />
-                );
-              })}
-            </div>
-            <div className="mt-1 flex items-center justify-between text-meta text-ink-muted tabular-nums">
-              <span>{tenYears[0].year} 年</span>
-              <span>{tenYears[tenYears.length - 1].year} 年</span>
-            </div>
+              items={tenYears.map((item) => ({
+                key: item.year,
+                value: item.count,
+                fill: item.count === 0 ? "bg-line" : item.year >= recentYears[0] ? "bg-subj-accent" : "bg-fill-strong",
+                label: `${item.year} 年 ${item.count} 題`,
+              }))}
+              startLabel={`${tenYears[0].year} 年`}
+              endLabel={`${tenYears[tenYears.length - 1].year} 年`}
+            />
           </div>
         )}
       </div>

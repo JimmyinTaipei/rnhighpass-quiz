@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, Copy, Download, FileText, Inbox, MoreHorizontal, Pencil, Play, Share2, Star, Trash2 } from "lucide-react";
+import { BarPlot } from "@/components/ui/bar-chart";
 import { Hint } from "@/components/ui/Hint";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
@@ -802,6 +803,31 @@ function ProgressSection() {
           <ProgressBar value={42} max={100} label="目標進度" />
           <ProgressBar value={70} max={100} label="本科進度" tone="subject" />
           <ProgressBar value={100} max={100} label="完成" tone="correct" />
+        </div>
+        <div className="mt-6">
+          <SectionTitle>長條圖（刻度線，長條裡不寫數字）</SectionTitle>
+          <div className="mt-2 grid gap-6 sm:grid-cols-3">
+            {[
+              { name: "最大值 2", counts: [2, 2, 1, 1, 1, 0, 1, 1, 1, 1] },
+              { name: "最大值 5", counts: [5, 3, 4, 2, 1, 0, 3, 2, 1, 4] },
+              { name: "最大值 15", counts: [15, 9, 12, 6, 3, 0, 8, 11, 4, 14] },
+            ].map(({ name, counts }) => (
+              <Demo key={name} label={name}>
+                <BarPlot
+                  plotPx={64}
+                  summary={name}
+                  items={counts.map((v, i) => ({
+                    key: i,
+                    value: v,
+                    fill: v === 0 ? "bg-line" : i >= 5 ? "bg-subj-accent" : "bg-fill-strong",
+                    label: `${112 + i} 年 ${v} 題`,
+                  }))}
+                  startLabel="112 年"
+                  endLabel="121 年"
+                />
+              </Demo>
+            ))}
+          </div>
         </div>
       </Card>
     </Section>

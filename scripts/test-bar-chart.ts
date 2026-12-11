@@ -1,4 +1,4 @@
-// 批次 27 單元測試：長條圖數字放置規則（27c）、首頁「這週」對照（27b）
+// 批次 27 單元測試：長條圖刻度與高度（33b-3）、首頁「這週」對照（27b）
 // 執行方式：node --experimental-strip-types scripts/test-bar-chart.ts
 
 import assert from "node:assert/strict";
@@ -63,14 +63,7 @@ registerHooks({
   },
 });
 
-const {
-  BAR_LABEL_MIN_PX,
-  BAR_MIN_PX,
-  BAR_ZERO_PX,
-  BAR_PLOT_MIN_PX,
-  barHeightPx,
-  barLabelPlacement,
-} = (await import("../src/lib/bar-chart")) as typeof BarMod;
+const { BAR_MIN_PX, BAR_ZERO_PX, barHeightPx, niceTicks } = (await import("../src/lib/bar-chart")) as typeof BarMod;
 const { computeWeekCompare } = (await import("../src/lib/dashboard")) as typeof DashMod;
 
 let passed = 0;
@@ -80,34 +73,39 @@ function test(name: string, fn: () => void) {
   console.log(`  ok  ${name}`);
 }
 
-// ===== 27c：數字放哪 =====
-test("門檻＝數字 13px ＋上下各 2px = 17px", () => assert.equal(BAR_LABEL_MIN_PX, 17));
-test("恰好 17px 放裡面，16px 放上方", () => {
-  assert.equal(barLabelPlacement(17), "inside");
-  assert.equal(barLabelPlacement(16), "above");
+// ===== 33b-3：刻度與長條高度 =====
+test("最大值 ≤ 2 → 0、1、2（含 0）", () => {
+  for (const m of [0, 1, 2]) assert.deepEqual(niceTicks(m), [0, 1, 2]);
 });
-test("使用者例：最高 6 題、繪圖區 64px——2、1 放進長條，0 放上方", () => {
-  const h = (v: number) => barHeightPx(v, 6, 64);
-  assert.equal(h(6), 64);
-  assert.equal(barLabelPlacement(h(6)), "inside");
-  assert.equal(h(2), 21);
-  assert.equal(barLabelPlacement(h(2)), "inside");
-  assert.equal(h(1), 11);
-  assert.equal(barLabelPlacement(h(1)), "above");
-  assert.equal(h(0), BAR_ZERO_PX);
-  assert.equal(barLabelPlacement(h(0)), "above");
+test("≤ 5 → 0、5；≤ 10 → 0、5、10", () => {
+  for (const m of [3, 4, 5]) assert.deepEqual(niceTicks(m), [0, 5]);
+  for (const m of [6, 9, 10]) assert.deepEqual(niceTicks(m), [0, 5, 10]);
 });
-test("判斷靠實際高度：同樣是 1，max 小時放裡面、max 大時放上方", () => {
-  assert.equal(barLabelPlacement(barHeightPx(1, 2, 64)), "inside");
-  assert.equal(barLabelPlacement(barHeightPx(1, 40, 64)), "above");
+test("之後用 1／2／5×10ⁿ 步距，最多 3 條，上緣 = 2×步距", () => {
+  assert.deepEqual(niceTicks(11), [0, 10, 20]);
+  assert.deepEqual(niceTicks(15), [0, 10, 20]);
+  assert.deepEqual(niceTicks(20), [0, 10, 20]);
+  assert.deepEqual(niceTicks(21), [0, 20, 40]);
+  assert.deepEqual(niceTicks(40), [0, 20, 40]);
+  assert.deepEqual(niceTicks(41), [0, 50, 100]);
+  assert.deepEqual(niceTicks(101), [0, 100, 200]);
+  assert.deepEqual(niceTicks(1234), [0, 1000, 2000]);
 });
-test("有值的長條不低於 BAR_MIN_PX，不超過繪圖區", () => {
+test("上緣一定 ≥ 最大值、最多 3 條、由小到大", () => {
+  for (let m = 0; m <= 3000; m++) {
+    const t = niceTicks(m);
+    assert.ok(t.length >= 2 && t.length <= 3, `m=${m}`);
+    assert.equal(t[0], 0);
+    assert.ok(t[t.length - 1] >= m, `m=${m}`);
+    assert.ok(t.every((v, i) => i === 0 || v > t[i - 1]));
+  }
+});
+test("長條高度：依 value/上緣；0 畫細線、有值不低於 BAR_MIN_PX、不超過繪圖區", () => {
+  assert.equal(barHeightPx(2, 2, 64), 64);
+  assert.equal(barHeightPx(1, 2, 64), 32);
+  assert.equal(barHeightPx(0, 2, 64), BAR_ZERO_PX);
   assert.equal(barHeightPx(1, 1000, 64), BAR_MIN_PX);
   assert.equal(barHeightPx(5, 3, 64), 64);
-});
-test("數字放上方也塞得進繪圖區", () => {
-  // 放不下的長條最高 16px，上方再加 2px＋13px 數字
-  assert.ok(16 + 2 + 13 <= BAR_PLOT_MIN_PX + 1);
 });
 
 // ===== 27b：這週對照 =====

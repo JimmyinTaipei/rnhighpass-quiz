@@ -1,51 +1,97 @@
-import { BAR_LABEL_PAD_PX, BAR_PLOT_MIN_PX, barHeightPx, barLabelPlacement } from "@/lib/bar-chart";
+import { barHeightPx, niceTicks } from "@/lib/bar-chart";
 import { cn } from "@/lib/utils";
 
-// 長條圖欄（批次 27c）：數字放在長條裡面（貼底，所有數字同一高度、使用者 12-09）；長條太矮放不下時才放在長條上方。
-// 這個檔案沒有 "use client"：server 元件可以直接用。
-// 規則：docs/網站/UI/設計規範.md「圖表」。數字用 text-ink（使用者 12-09 要淺一點；比 ink-strong 淺一階）：
-// 對灰色與各考科、品牌 accent 長條皆 ≥ 3.5:1。text-ink-muted 在彩色長條上只有 1.7–2.3:1，不能用。
+// 長條圖（原 33b-3）：長條裡不寫數字；右側放淺灰刻度數字，每個刻度一條橫向虛線貫穿繪圖區，0 那條用實線當底線。
+// 每根長條的實際題數放在 title 與 aria-label。這個檔案沒有 "use client"：server 元件可以直接用。
+// 規則：docs/網站/UI/設計規範.md「圖表」。
+
+export interface BarItem {
+  key: string | number;
+  value: number;
+  /** 長條底色的 token class */
+  fill: string;
+  /** hover 與螢幕閱讀器讀的文字，例「112 年 1 題」 */
+  label: string;
+}
+
+/** 刻度數字欄寬（右側） */
+const TICK_COL = "w-6";
+/** 刻度數字高度的一半（13px 字級）：上下各留，最上與最下的數字才不會被切掉 */
+const TICK_PAD_PX = 7;
 
 /**
- * 一根長條。放在「固定高度（plotPx）、items-end」的容器裡，一排用 flex-1 平分。
- * `fill` 是長條底色的 token class；`label` 預設是 value。
+ * 一整張長條圖：繪圖區（虛線刻度＋長條）＋右側刻度數字＋下方起訖標籤。
+ * 長條高度以最上面一條刻度為 100%，所以長條頂端會對齊刻度線。
  */
-export function BarColumn({
-  value,
-  max,
+export function BarPlot({
+  items,
   plotPx,
-  fill,
-  label,
-  title,
-  className,
+  gapClass = "gap-1",
+  summary,
+  startLabel,
+  endLabel,
 }: {
-  value: number;
-  max: number;
-  /** 繪圖區高度（px），不小於 BAR_PLOT_MIN_PX */
+  items: BarItem[];
+  /** 繪圖區高度（px） */
   plotPx: number;
-  fill: string;
-  label?: React.ReactNode;
-  title?: string;
-  className?: string;
+  gapClass?: string;
+  /** 整張圖的文字摘要（螢幕閱讀器） */
+  summary: string;
+  startLabel?: string;
+  endLabel?: string;
 }) {
-  const plot = Math.max(plotPx, BAR_PLOT_MIN_PX);
-  const barPx = barHeightPx(value, max, plot);
-  const inside = barLabelPlacement(barPx) === "inside";
-  const text = label ?? value;
-  const labelClass = "pointer-events-none absolute inset-x-0 text-center text-meta leading-none font-medium tabular-nums text-ink";
+  const max = Math.max(0, ...items.map((i) => i.value));
+  const ticks = niceTicks(max);
+  const top = ticks[ticks.length - 1];
   return (
-    <div title={title} className={cn("relative h-full min-w-0 flex-1", className)}>
-      <div className={cn("absolute inset-x-0 bottom-0 rounded-t-chip", fill)} style={{ height: barPx }}>
-        {inside && (
-          <span className={labelClass} style={{ bottom: BAR_LABEL_PAD_PX }}>
-            {text}
-          </span>
-        )}
+    <div role="group" aria-label={summary}>
+      <div className="flex gap-1.5" style={{ paddingBlock: TICK_PAD_PX }}>
+        <div className="relative min-w-0 flex-1" style={{ height: plotPx }}>
+          {ticks.map((t) => (
+            <div
+              key={t}
+              aria-hidden
+              className={cn("absolute inset-x-0 border-t border-line", t > 0 && "border-dashed")}
+              style={{ bottom: `${(t / top) * 100}%` }}
+            />
+          ))}
+          <div className={cn("absolute inset-0 flex items-end", gapClass)}>
+            {items.map((item) => (
+              <div
+                key={item.key}
+                role="img"
+                aria-label={item.label}
+                title={item.label}
+                className="relative h-full min-w-0 flex-1"
+              >
+                <div
+                  className={cn("absolute inset-x-0 bottom-0 rounded-t-chip", item.fill)}
+                  style={{ height: barHeightPx(item.value, top, plotPx) }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div aria-hidden className={cn("relative shrink-0", TICK_COL)} style={{ height: plotPx }}>
+          {ticks.map((t) => (
+            <span
+              key={t}
+              className="absolute right-0 translate-y-1/2 text-meta leading-none text-ink-muted tabular-nums"
+              style={{ bottom: `${(t / top) * 100}%` }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
-      {!inside && (
-        <span className={labelClass} style={{ bottom: barPx + BAR_LABEL_PAD_PX }}>
-          {text}
-        </span>
+      {(startLabel || endLabel) && (
+        <div aria-hidden className="mt-0.5 flex gap-1.5 text-meta text-ink-muted tabular-nums">
+          <div className="flex min-w-0 flex-1 justify-between">
+            <span>{startLabel}</span>
+            <span>{endLabel}</span>
+          </div>
+          <div className={cn("shrink-0", TICK_COL)} />
+        </div>
       )}
     </div>
   );
