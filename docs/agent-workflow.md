@@ -89,6 +89,21 @@ pnpm dev -p 3200
 
 回報寫 `docs/specs/reports/report-E-<n>-<日期>.md`；Opus 把問題分類成工作包。和使用者自己的封測（test-walkthrough）分開，可重疊
 
+## 七、prompt 範本
+
+```
+你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
+先讀：
+1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
+2. 這批的規格：<檔名與章節>
+3. docs/網站/UI/設計規範.md、<相關程式>
+在 <worktree>（git status --short 必須是空的），port <port>，依序做（角色與交接照第八節；做完在 checklist 寫狀態行，不打勾）：
+1. git checkout -B <分支1> main → 做 <包1> → commit → report-<包1>.md
+2. git checkout -B <分支2> <分支1> → 做 <包2> → commit → report-<包2>.md
+做完寫 docs/specs/reports/report-batch-<n>.md，停下來等審核，不要合併、不要部署。
+遇到 agent-workflow 第三節第 3 點的情況就先停，回報卡在哪。
+```
+
 ## 八、角色與交接（12-11 起：誰做、誰審都能接續）
 
 Opus 額度吃緊時，審查與進度管理可以交給 Neon 的一個對話。以下規則不管「Opus 做、Neon 審」「Neon 做、Opus 審」「Neon A 審、Neon B／C／D 做」或自審，都一樣適用
@@ -138,18 +153,3 @@ Opus 額度吃緊時，審查與進度管理可以交給 Neon 的一個對話。
 1. 做到哪一步、下一步是什麼
 2. 有沒有開著的 dev server（要關掉）、有沒有沒 commit 的改動（要 commit 或寫明）
 3. 需要使用者決定的事（寫進 checklist，不只在對話裡說）
-
-## 七、prompt 範本
-
-```
-你是 rnhighpass-quiz（護理國考測驗網站，Next.js＋Cloudflare Workers＋Supabase）的開發者。
-先讀：
-1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
-2. 這批的規格：<檔名與章節>
-3. docs/網站/UI/設計規範.md、<相關程式>
-在 <worktree>（git status --short 必須是空的），port <port>，依序做（角色與交接照第八節；做完在 checklist 寫狀態行，不打勾）：
-1. git checkout -B <分支1> main → 做 <包1> → commit → report-<包1>.md
-2. git checkout -B <分支2> <分支1> → 做 <包2> → commit → report-<包2>.md
-做完寫 docs/specs/reports/report-batch-<n>.md，停下來等審核，不要合併、不要部署。
-遇到 agent-workflow 第三節第 3 點的情況就先停，回報卡在哪。
-```
