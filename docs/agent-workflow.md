@@ -7,7 +7,9 @@
 
 | 誰 | 做什麼 |
 |---|---|
-| Opus | 規劃、寫規格與 prompt、審核、合併 main、部署；**不自己改程式** |
+| Opus | 規劃、寫規格與 prompt、審核、合併 main、部署；**不自己改程式**。額度不夠時可把「A 審查與進度」交給一個 Neon 對話（第八節） |
+| Sonnet | 規格寫死、範圍清楚的批次（12-10 起 A～E 批） |
+| Codex | 外包檢測、文件盤點、規格明確的小包 |
 | Antigravity Neon | 新路由、新的資料讀寫、牽涉登入與個人資料、多頁共用元件、要判斷醫學內容 |
 | Antigravity hydrogen | 規格已寫死做法、改 5 個檔以內、文案樣式與單一元件、驗收靠截圖與 lint |
 
@@ -87,6 +89,56 @@ pnpm dev -p 3200
 
 回報寫 `docs/specs/reports/report-E-<n>-<日期>.md`；Opus 把問題分類成工作包。和使用者自己的封測（test-walkthrough）分開，可重疊
 
+## 八、角色與交接（12-11 起：誰做、誰審都能接續）
+
+Opus 額度吃緊時，審查與進度管理可以交給 Neon 的一個對話。以下規則不管「Opus 做、Neon 審」「Neon 做、Opus 審」「Neon A 審、Neon B／C／D 做」或自審，都一樣適用
+
+### 1. 角色
+
+| 角色 | 誰可以當 | 負責 |
+| --- | --- | --- |
+| **A 審查與進度** | Opus，或使用者指定的一個 Neon 對話 | 寫或確認規格、分派、審查、在 checklist 打勾、合併 main、部署、更新 launch-plan 版本 |
+| **B／C／D 製作** | Neon、Sonnet、Codex、hydrogen 的各個對話（Opus 例外自己做時也算） | 照規格做、commit、寫 report、在 checklist 寫一行狀態 |
+
+- **同一時間只有一個 A**。checklist 頁首寫「目前 A：Opus」或「目前 A：Neon-A（對話名稱）」，換人時改這行
+- 只有 A 能合併 main、部署、套 migration、在 checklist 打勾 ✅；製作者只寫狀態，不打勾
+
+### 2. 單一進度來源
+
+- 進行中的清單只看一份：目前是 [checklist-2026-12-10](specs/checklist-2026-12-10.md)（含「Neon 佇列」）。長期順序看 [feature-backlog](feature-backlog.md)，部署紀錄看 [launch-plan](launch-plan.md)
+- 每一項的狀態寫在該項後面，固定格式：`（<日期> <誰>：<狀態>，分支 <名稱>，commit <短碼>，卡在 <…>）`。狀態只用：**規格中／製作中／待審／退回／已合併／已部署**
+- 對話要結束（額度用完、換對話）前，一定要先寫狀態行。下一個接手的人只讀 checklist＋report 就能接，不靠對話記憶
+
+### 3. 每一包的四份東西
+
+| 順序 | 檔案 | 誰寫 |
+| --- | --- | --- |
+| 1 | 規格 `docs/specs/<名稱>.md`：目的、做法、範圍、不做、驗收、3,000 人用量、會動到的檔（熱點） | A（或 A 指定的人；別人寫的要 A 看過才開工） |
+| 2 | 程式＋commit（訊息 `<包>：…`） | 製作者 |
+| 3 | `docs/specs/reports/report-<包>.md`（第四節格式） | 製作者 |
+| 4 | 審查紀錄：report 最後加「## 審查」一節：逐項 通過／退回（原因）／附條件，審查人與日期 | 審查人 |
+
+### 4. 誰審
+
+| 這包有沒有 | 審查 |
+| --- | --- |
+| migration 或改資料庫、刪除使用者資料、登入／權限、作答／收藏／目標的寫入、部署 | **一定要「不是製作者」的人審**（A 審；A 自己做的，請使用者指定另一個對話審，或交 Codex 檢測） |
+| 只有文案、樣式、文件、單一元件，不碰資料讀寫 | 可以**自審**：report 的「## 審查」寫「自審」，逐項對規格驗收並附截圖；A 合併前抽看一眼即可 |
+
+退回時，A 在 report 的審查節寫要改什麼，checklist 狀態改「退回」。製作者在同一分支修，不開新分支
+
+### 5. 撞檔與分支
+
+- 規格要列「熱點檔」（會大改的檔）。同一個熱點檔同時只分給一條線；分派表或 checklist 標出哪條線占用
+- 分支名稱：`<製作者>-<批次>-<包>`，例如 `neon-ev-1`、`sonnet-E1`；worktree 照第二節表格，用完就移除
+- 製作者不從別條線的未合併分支開分支（整批內接續除外）
+
+### 6. 交接時一定要寫下的事
+
+1. 做到哪一步、下一步是什麼
+2. 有沒有開著的 dev server（要關掉）、有沒有沒 commit 的改動（要 commit 或寫明）
+3. 需要使用者決定的事（寫進 checklist，不只在對話裡說）
+
 ## 七、prompt 範本
 
 ```
@@ -95,7 +147,7 @@ pnpm dev -p 3200
 1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
 2. 這批的規格：<檔名與章節>
 3. docs/網站/UI/設計規範.md、<相關程式>
-在 <worktree>（git status --short 必須是空的），port <port>，依序做：
+在 <worktree>（git status --short 必須是空的），port <port>，依序做（角色與交接照第八節；做完在 checklist 寫狀態行，不打勾）：
 1. git checkout -B <分支1> main → 做 <包1> → commit → report-<包1>.md
 2. git checkout -B <分支2> <分支1> → 做 <包2> → commit → report-<包2>.md
 做完寫 docs/specs/reports/report-batch-<n>.md，停下來等審核，不要合併、不要部署。
