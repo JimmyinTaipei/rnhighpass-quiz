@@ -221,7 +221,7 @@ pathogens:
 - **升級規則**:先寫在第一頁;第二頁也需要時,再搬到解剖&生理頁並把兩頁都改成引用。
 - 被引用的基礎頁頁首會自動顯示「這頁是以下頁面的『想打好基礎』」。
 
-顯示模式(`src/lib/basics-mode.ts`)有 `collapsed`(預設,一行可點的標題)與 `hidden`(整個不顯示)兩種,存在瀏覽器 localStorage;目前畫面上沒有切換按鈕。
+顯示模式(`src/lib/basics-mode.ts`)有三種:`collapsed`(預設,一行可點的標題)、`expanded`(一律展開)與 `hidden`(整個不顯示),存在瀏覽器 localStorage;切換在設定頁「閱讀」的「基礎補充段落」。
 
 ## 摘要(summary)
 

@@ -54,7 +54,7 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
           {devMode && (
             <Link
               href="/me"
-              title="DEV mode：編輯會直接寫入正式資料庫（前往我的頁面）"
+              title="DEV mode：修改要拉回題庫並部署後才生效（前往我的頁面）"
               aria-label="DEV mode，前往我的頁面"
               className="relative rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-meta font-bold text-warning-ink transition-opacity active:opacity-70 after:absolute after:-inset-2.5"
             >

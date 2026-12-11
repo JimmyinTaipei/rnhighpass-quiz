@@ -31,19 +31,28 @@ const SINGLE_LINE: EditableQuestionField[] = [
 
 export function QuestionEditForm({ question }: { question: Question }) {
   const [open, setOpen] = useState(false);
-  const [values, setValues] = useState<Record<string, string>>(() =>
+  // baseline：最近一次載入或儲存成功的值；按「取消」把草稿重設回這份，下次打開不會還留著沒送出的字
+  const [baseline, setBaseline] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       EDITABLE_QUESTION_FIELDS.map((f) => [f, (question[f] as string | null) ?? ""]),
     ),
   );
+  const [values, setValues] = useState<Record<string, string>>(baseline);
   const [note, setNote] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  const cancel = () => {
+    setValues(baseline);
+    setNote(null);
+    setOpen(false);
+  };
 
   const save = () => {
     setNote(null);
     startTransition(async () => {
       const result = await updateQuestion(question.id, values);
       if (result.ok) {
+        setBaseline(values);
         setNote("已儲存");
         setOpen(false);
       } else {
@@ -64,7 +73,7 @@ export function QuestionEditForm({ question }: { question: Question }) {
         </button>
         {question.edited_fields && question.edited_fields.length > 0 && (
           <span className="text-xs text-muted">
-            已手動編輯 {question.edited_fields.length} 個欄位（同步時不會被覆蓋）
+            有未套用的修改，要拉回題庫並部署才生效
           </span>
         )}
         {note && <span className="text-xs text-muted">{note}</span>}
@@ -77,7 +86,7 @@ export function QuestionEditForm({ question }: { question: Question }) {
       <div className="mb-3 flex items-center justify-between">
         <h4 className="text-sm font-bold text-warning">編輯題目・{question.id}</h4>
         <button
-          onClick={() => setOpen(false)}
+          onClick={cancel}
           aria-label="取消"
           className="rounded p-1 text-muted hover:text-ink"
         >
@@ -120,7 +129,7 @@ export function QuestionEditForm({ question }: { question: Question }) {
       <div className="mt-4 flex items-center justify-end gap-2">
         {note && <span className="mr-auto text-xs text-incorrect">{note}</span>}
         <button
-          onClick={() => setOpen(false)}
+          onClick={cancel}
           className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-ink"
         >
           取消

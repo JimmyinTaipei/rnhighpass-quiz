@@ -44,23 +44,32 @@ export function LogoutButton({ userId }: { userId?: string | null }) {
     setStatus("logging_out");
     setSyncError(null);
     const uid = effectiveUid;
+    // 先登出，成功了才清本機與廣播；登出失敗（沒網路等）時什麼都不動，維持對話框讓使用者再試
+    let signOutFailed = false;
     try {
       const { createClient } = await import("@/lib/supabase");
       const supabase = createClient();
-      await supabase.auth.signOut();
-    } finally {
-      clearLocalActivityOnLogout();
-      if (shouldClearDeviceAnswers && uid) {
-        clearUserDeviceAnswersOnLogout(uid);
-      }
-      if (uid) {
-        broadcastAuthUidChanged(uid, null);
-      }
-      setOpen(false);
-      setStatus("idle");
-      await viewer.refresh({ broadcast: false });
-      router.refresh();
+      const { error } = await supabase.auth.signOut();
+      signOutFailed = Boolean(error);
+    } catch {
+      signOutFailed = true;
     }
+    if (signOutFailed) {
+      setSyncError("登出失敗，請檢查網路後再試");
+      setStatus("idle");
+      return;
+    }
+    clearLocalActivityOnLogout();
+    if (shouldClearDeviceAnswers && uid) {
+      clearUserDeviceAnswersOnLogout(uid);
+    }
+    if (uid) {
+      broadcastAuthUidChanged(uid, null);
+    }
+    setOpen(false);
+    setStatus("idle");
+    await viewer.refresh({ broadcast: false });
+    router.refresh();
   };
 
   const handleSyncAndLogout = async () => {

@@ -8,7 +8,7 @@ export const TABLE_LIMITS = {
   cellMax: 1000,
   maxColumns: 12,
   maxRows: 80,
-  /** 整張表序列化後的上限，防止塞入超大 payload */
+  /** 整張表序列化後的上限，單位是字元數（`JSON.stringify(...).length`，不是位元組；欄名沿用舊稱），防止塞入超大 payload */
   totalBytesMax: 200_000,
 } as const;
 

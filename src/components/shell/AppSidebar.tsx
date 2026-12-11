@@ -310,12 +310,12 @@ function SidebarBody({
           <div className="mt-3">
             <div className={`${showWhen(expanded, "block")} mb-1 px-3`}>
               <p
-                title="編輯會直接寫入正式資料庫"
+                title="編輯後要把修改拉回題庫並部署才會生效"
                 className="text-meta font-semibold tracking-wide text-warning-ink"
               >
                 Dev mode
               </p>
-              <p className="text-meta text-ink-muted">編輯會直接寫入正式資料庫</p>
+              <p className="text-meta text-ink-muted">修改要部署後才生效</p>
             </div>
             {/* 收合時用一條細線分隔群組，取代群組標題 */}
             <div
