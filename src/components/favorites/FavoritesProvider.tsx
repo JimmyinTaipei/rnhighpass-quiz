@@ -22,6 +22,17 @@ interface FavoritesContextValue {
   ) => Promise<"not_logged_in" | "favorites_limit" | "failed" | null>;
   /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」等情境立即同步） */
   refresh: () => Promise<void>;
+  /**
+   * 用伺服器剛查到的收藏清單覆蓋快取（37-1：收藏本頁 server 端本來就查了完整清單，
+   * 直接拿來對齊，不另外查資料庫）。userId 跟目前登入者不同就忽略；送出中的那幾個保留本機狀態
+   */
+  hydrate: (userId: string, snapshot: FavoriteSnapshot) => void;
+}
+
+export interface FavoriteSnapshot {
+  ids: string[];
+  knowledge: string[];
+  tables: string[];
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
@@ -36,7 +47,10 @@ const FavoritesContext = createContext<FavoritesContextValue | null>(null);
  */
 const keyOf = (id: string, kind: FavoriteKind) => `${kind}:${id}`;
 
-function buildIdSet(res: { ids: string[]; knowledge: string[]; tables: string[] }): Set<string> {
+/** 分頁藏在背景超過這麼久，回到前景時重新抓一次（37-1：另一台裝置改過收藏，這台的星號與數字才會對上） */
+const STALE_AFTER_HIDDEN_MS = 30 * 60 * 1000;
+
+function buildIdSet(res: FavoriteSnapshot): Set<string> {
   return new Set([
     ...res.ids.map((id) => keyOf(id, "question")),
     ...res.knowledge.map((t) => keyOf(t, "knowledge")),
@@ -63,19 +77,33 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     setLoggedIn(viewerKey === "anon" ? false : null);
   }
 
+  /** 用新的完整清單取代快取，但送出中的收藏保留本機（樂觀）狀態，避免閃回 */
+  const applyFresh = useCallback((fresh: Set<string>) => {
+    setIds((prev) => {
+      if (pendingRef.current.size === 0) return fresh;
+      const merged = new Set(fresh);
+      for (const key of pendingRef.current) {
+        if (prev.has(key)) merged.add(key);
+        else merged.delete(key);
+      }
+      return merged;
+    });
+  }, []);
+
   const fetchAndApply = useCallback(async () => {
     const seq = ++requestSeqRef.current;
     try {
       const res = await listFavoriteIds();
       if (seq !== requestSeqRef.current) return;
       setLoggedIn(res.loggedIn);
-      setIds(res.loggedIn ? buildIdSet(res) : new Set());
+      if (res.loggedIn) applyFresh(buildIdSet(res));
+      else setIds(new Set());
     } catch {
       if (seq !== requestSeqRef.current) return;
       setLoggedIn(false);
       setIds(new Set());
     }
-  }, []);
+  }, [applyFresh]);
 
   useEffect(() => {
     activeKeyRef.current = viewerKey;
@@ -104,6 +132,34 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       cancelled = true;
     };
   }, [viewerKey]);
+
+  // 37-1：分頁在背景放很久（例：手機取消收藏時電腦開著），回到前景時重新抓一次。
+  // 只有藏超過 30 分鐘才抓，3,000 人一天約數千次輕量查詢（3 個 select，只回 id）
+  useEffect(() => {
+    if (viewerKey === "loading" || viewerKey === "anon") return;
+    let hiddenAt: number | null = null;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+        return;
+      }
+      if (hiddenAt !== null && Date.now() - hiddenAt >= STALE_AFTER_HIDDEN_MS) void fetchAndApply();
+      hiddenAt = null;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [viewerKey, fetchAndApply]);
+
+  const hydrate = useCallback(
+    (userId: string, snapshot: FavoriteSnapshot) => {
+      if (activeKeyRef.current !== userId) return;
+      // 讓還在路上的舊 listFavoriteIds 結果失效，以伺服器這份為準
+      requestSeqRef.current += 1;
+      setLoggedIn(true);
+      applyFresh(buildIdSet(snapshot));
+    },
+    [applyFresh],
+  );
 
   const refresh = useCallback(async () => {
     pendingRef.current.clear();
@@ -178,6 +234,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       count: (kind) => [...ids].filter((key) => key.startsWith(`${kind}:`)).length,
       toggle,
       refresh,
+      hydrate,
     }}>
       {children}
     </FavoritesContext.Provider>

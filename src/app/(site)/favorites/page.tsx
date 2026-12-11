@@ -5,6 +5,7 @@ import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { resolveTableFavorite } from "@/lib/table-pairs";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
 import { FavoriteCount } from "@/components/favorites/FavoriteCount";
+import { FavoritesSnapshotSync } from "@/components/favorites/FavoritesSnapshotSync";
 import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
 import { groupKnowledgeFavoritesWithLookup } from "@/lib/knowledge-favorites";
 import { requireUser } from "@/lib/auth";
@@ -128,6 +129,13 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
       <Card as="div" className="flex-1">
         <PageHeader title="收藏本" className="mb-4" />
+        {/* 37-1：數字與清單同一個來源（這頁剛查到的），不用進站時的舊快取 */}
+        <FavoritesSnapshotSync
+          userId={user.id}
+          ids={[...index.dateById.keys()]}
+          knowledge={knowledgeRows.map((r) => r.target)}
+          tables={tableRows.map((r) => r.table_id)}
+        />
 
         <Tabs
           label="收藏本分頁"
