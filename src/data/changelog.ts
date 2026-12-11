@@ -28,6 +28,18 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-11",
+    date: "2026-12-11",
+    items: [
+      { text: "刷題時點選項就直接對答，不用再按「送出」；答對後仍可標「不確定」，明天會再出一次" },
+      { text: "知識面板：電腦與 iPad 改成置中彈窗；手機先升到一半，往上滑全開、往下滑關閉" },
+      { text: "返回鍵不會再在章節頁和科目頁之間繞圈；用章節選單換章後，返回會回到原本的地方" },
+      { text: "收藏本的題數跟清單同步，另一台裝置取消收藏後數字也會更新", href: "/favorites" },
+      { text: "取消收藏可以按「復原」；錯題管理、做題統計、設定頁的手機排版整理", href: "/mistakes" },
+      { text: "新增贊助頁（贊助連結申請中）", href: "/support" },
+    ],
+  },
+  {
     id: "2026-12-07-b14",
     date: "2026-12-07",
     items: [
