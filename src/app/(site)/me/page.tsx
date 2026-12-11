@@ -4,6 +4,7 @@ import {
   BarChart3,
   BookOpenText,
   Flag,
+  Heart,
   Inbox,
   LineChart,
   Settings,
@@ -65,6 +66,7 @@ export default async function MePage() {
         { href: "/changelog", label: "更新紀錄", icon: Sparkles, tint: "bg-blue-accent" },
         { href: "/report", label: "問題回報", icon: Flag, tint: "bg-warning" },
         { href: "/privacy", label: "隱私與資料", icon: ShieldCheck, tint: "bg-correct" },
+        { href: "/support", label: "贊助我們", icon: Heart, tint: "bg-favorite" },
       ],
     },
   ];
@@ -92,9 +94,15 @@ export default async function MePage() {
     mobileGroups.push(groups[2]);
   }
 
-  const renderGroup = (g: { title: string; rows: Row[] }) => (
+  // 手機（批次 D 42-7）：DEV 開關放在「管理」標題右側，不再獨立一張卡
+  const renderMobileGroup = (g: { title: string; rows: Row[] }) =>
+    renderGroup(g, g.title === "管理" ? <DevToggle enabled={devMode} /> : undefined);
+
+  const renderGroup = (g: { title: string; rows: Row[] }, titleAction?: React.ReactNode) => (
     <section key={g.title} className="mb-6">
-      <SectionTitle className="px-1">{g.title}</SectionTitle>
+      <SectionTitle className="px-1" action={titleAction}>
+        {g.title}
+      </SectionTitle>
       <ListCard label={g.title}>
         {g.rows.map((r) => {
           const Icon = r.icon;
@@ -146,12 +154,7 @@ export default async function MePage() {
       {/* 手機（< md）：登入卡（未登入才在最上面）→ 學習紀錄 → 協助 → 管理 → 帳號卡。設定在頂欄右上角的「設定」文字按鈕（批次 30） */}
       <div className="md:hidden">
         {!user && accountCard}
-        {mobileGroups.map(renderGroup)}
-        {admin && (
-          <Card as="div" padding="none" className="mb-6 px-4 py-3">
-            <DevToggle enabled={devMode} />
-          </Card>
-        )}
+        {mobileGroups.map(renderMobileGroup)}
         {user && accountCard}
       </div>
 
@@ -180,7 +183,7 @@ export default async function MePage() {
           </ListCard>
         </section>
 
-        {groups.map(renderGroup)}
+        {groups.map((g) => renderGroup(g))}
       </div>
     </main>
   );

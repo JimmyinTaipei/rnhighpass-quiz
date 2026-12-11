@@ -1,6 +1,9 @@
 export interface ChangelogItem {
   text: string;
+  /** 有的話，更新紀錄頁點開這一項後才出現「前往」連結 */
   href?: string;
+  /** 選填：展開後多一段說明 */
+  detail?: string;
 }
 
 export interface ChangelogEntry {

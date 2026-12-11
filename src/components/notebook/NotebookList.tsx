@@ -566,6 +566,15 @@ export function NotebookList({
                             FOCUS,
                           )}
                         >
+                          {/* 批次 D 37-5：展開箭頭放最左（和章節頁一樣 ChevronRight，展開時轉 90 度） */}
+                          <ChevronRight
+                            size={16}
+                            aria-hidden
+                            className={cn(
+                              "shrink-0 text-ink-muted transition-transform duration-(--dur-fast) max-sm:min-h-8",
+                              isOpen && "rotate-90",
+                            )}
+                          />
                           <span className="shrink-0 font-mono text-meta text-ink-muted max-sm:order-1 max-sm:flex max-sm:min-h-8 max-sm:items-center">
                             {question.source_text}
                           </span>
@@ -592,6 +601,8 @@ export function NotebookList({
                           {date && (
                             <span className="hidden shrink-0 text-meta text-ink-muted tabular-nums sm:inline">
                               {new Date(date).toLocaleDateString("zh-TW", { month: "numeric", day: "numeric" })}
+                              {/* 批次 D 37-4：收藏本的日期寫「12/8 收藏」，看得出是收藏日 */}
+                              {source === "favorites" && " 收藏"}
                             </span>
                           )}
                         </button>

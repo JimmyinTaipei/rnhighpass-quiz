@@ -17,6 +17,8 @@ interface FavoritesContextValue {
   toggle: (
     id: string,
     kind?: FavoriteKind,
+    /** 指定要變成的狀態（復原用）；不給就是反轉目前狀態 */
+    to?: boolean,
   ) => Promise<"not_logged_in" | "favorites_limit" | "failed" | null>;
   /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」等情境立即同步） */
   refresh: () => Promise<void>;
@@ -121,14 +123,14 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggle = useCallback(
-    async (id: string, kind: FavoriteKind = "question") => {
+    async (id: string, kind: FavoriteKind = "question", to?: boolean) => {
       if (loggedIn === false) return "not_logged_in" as const;
       const key = keyOf(id, kind);
       if (pendingRef.current.has(key)) return null;
       const capturedViewerKey = activeKeyRef.current;
       pendingRef.current.add(key);
       setPending(new Set(pendingRef.current));
-      const next = !ids.has(key);
+      const next = to ?? !ids.has(key);
       const apply = (on: boolean) =>
         setIds((prev) => {
           const copy = new Set(prev);

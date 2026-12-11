@@ -96,7 +96,7 @@ export function ReportForm({
         });
         setResult(
           res.ok
-            ? { ok: true, text: "已收到回報，謝謝！處理進度可以在「回報錯誤」頁查看" }
+            ? { ok: true, text: "已收到回報，謝謝！處理進度可以在「問題回報」頁查看" }
             : {
                 ok: false,
                 text:

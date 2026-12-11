@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS, SectionTitle } from "@/components/ui/primitives";
 import { ReportForm } from "@/components/report/ReportForm";
 import { MyReportList } from "@/components/report/MyReportList";
+import { RefreshReportsButton } from "@/components/report/RefreshReportsButton";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
@@ -41,7 +42,9 @@ export default async function ReportPage() {
 
       {user && (
         <Card>
-          <SectionTitle className="mb-3">我的回報</SectionTitle>
+          <SectionTitle className="mb-3" action={<RefreshReportsButton />}>
+            我的回報
+          </SectionTitle>
           <MyReportList reports={reports} canWithdraw={canWithdraw} />
         </Card>
       )}

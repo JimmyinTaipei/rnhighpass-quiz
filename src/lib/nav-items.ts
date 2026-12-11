@@ -103,7 +103,8 @@ export function sectionOf(pathname: string): SectionKey {
     under(pathname, "/changelog") ||
     under(pathname, "/guide") ||
     under(pathname, "/report") ||
-    under(pathname, "/privacy")
+    under(pathname, "/privacy") ||
+    under(pathname, "/support")
   )
     return "me";
   return "home";
@@ -166,6 +167,7 @@ export function parentOf(pathname: string): ParentLink | null {
     case "report":
     case "settings":
     case "privacy":
+    case "support":
     case "changelog":
     case "admin":
       return { href: "/me", label: "我的" };
@@ -187,6 +189,7 @@ export function titleOf(pathname: string): string {
   if (under(pathname, "/guide")) return "使用說明";
   if (under(pathname, "/report")) return "問題回報";
   if (under(pathname, "/privacy")) return "隱私與資料";
+  if (under(pathname, "/support")) return "贊助我們";
   return NAV_SECTIONS.find((s) => s.key === sectionOf(pathname))?.label ?? "多保命";
 }
 

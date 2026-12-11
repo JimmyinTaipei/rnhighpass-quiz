@@ -86,6 +86,11 @@ export default function SettingsPage() {
             title="隱私與資料"
             meta="資料保存方式、本機紀錄與帳號刪除說明"
           />
+          <ListRow
+            href="/support"
+            title="贊助我們"
+            meta="所有功能永遠免費；歡迎小額支持網站維運"
+          />
         </ListCard>
       </section>
 

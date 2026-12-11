@@ -12,6 +12,7 @@ import {
   Chip,
   LinkButton,
   Notice,
+  Select,
   TextField,
 } from "@/components/ui/primitives";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -335,18 +336,30 @@ function SchoolPlanFormInner({
               </p>
             </div>
 
-            <div role="group" aria-label="選擇科目" className="flex flex-wrap gap-2">
-              {subjects.map((s) => (
-                <Chip
-                  key={s.id}
-                  selected={s.id === subjectId}
-                  onToggle={() => handleSelectSubject(s)}
-                  count={counts?.bySubject.get(s.id)}
-                >
-                  {s.name}
-                </Chip>
-              ))}
-            </div>
+            {/* 批次 D 38-2：一次只能選一科、選項 11 個 → 下拉選單（原本是膠囊） */}
+            <Select
+              label="科目"
+              hideLabel
+              value={subjectId}
+              className="sm:max-w-sm"
+              onChange={(e) => {
+                const picked = subjects.find((s) => s.id === e.target.value);
+                if (picked) handleSelectSubject(picked);
+              }}
+            >
+              <option value="" disabled>
+                請選擇科目
+              </option>
+              {subjects.map((s) => {
+                const n = counts?.bySubject.get(s.id);
+                return (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                    {n != null ? `（${n} 題）` : ""}
+                  </option>
+                );
+              })}
+            </Select>
 
             {subjectError && (
               <p role="alert" className="text-meta text-incorrect-ink">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Flame, Tag } from "lucide-react";
-import { Button, Card, Chip, FOCUS, ProgressBar, SectionTitle, TextField } from "@/components/ui/primitives";
+import { Card, Chip, FOCUS, ProgressBar, SectionTitle } from "@/components/ui/primitives";
+import { CustomPeriodForm } from "./CustomPeriodForm";
 import { CUSTOM_MAX_DAYS, WEAK_SPOT_MIN, dayInputValue, streakTone, type DashboardData, type DashboardRange } from "@/lib/dashboard";
 import { formatSeconds } from "@/lib/stats-marks";
 import { cn } from "@/lib/utils";
@@ -131,34 +132,15 @@ export function Dashboard({
 
           {/* 自訂期間：一般的 GET 表單，不用 JS；超出範圍的日期由 parsePeriod 收回 */}
           {data.range === "custom" && (
-            <form action="/stats" method="get" className="flex flex-wrap items-end gap-3 rounded-card bg-inset p-3">
-              <input type="hidden" name="range" value="custom" />
-              {subjectId && <input type="hidden" name="subject" value={subjectId} />}
-              <TextField
-                type="date"
-                name="from"
-                label="從"
-                defaultValue={dayInputValue(data.period.from ?? today)}
-                min={dayInputValue(today - CUSTOM_MAX_DAYS + 1)}
-                max={dayInputValue(today)}
-                className="w-44"
-              />
-              <TextField
-                type="date"
-                name="to"
-                label="到"
-                defaultValue={dayInputValue(data.period.to)}
-                min={dayInputValue(today - CUSTOM_MAX_DAYS + 1)}
-                max={dayInputValue(today)}
-                className="w-44"
-              />
-              <Button type="submit" variant="primary">
-                套用
-              </Button>
-              <p className="w-full text-meta text-ink-muted">
-                最早可選到 {CUSTOM_MAX_DAYS} 天前。弱點章節與標籤算的是「最後一次作答落在這段期間」的題
-              </p>
-            </form>
+            <CustomPeriodForm
+              action="/stats"
+              hidden={{ range: "custom", ...(subjectId ? { subject: subjectId } : {}) }}
+              from={dayInputValue(data.period.from ?? today)}
+              to={dayInputValue(data.period.to)}
+              min={dayInputValue(today - CUSTOM_MAX_DAYS + 1)}
+              max={dayInputValue(today)}
+              note={`最早可選到 ${CUSTOM_MAX_DAYS} 天前。弱點章節與標籤算的是「最後一次作答落在這段期間」的題`}
+            />
           )}
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

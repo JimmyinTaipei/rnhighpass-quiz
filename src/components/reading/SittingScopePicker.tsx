@@ -79,12 +79,14 @@ export function SittingScopePicker({
 
   return (
     <div className="space-y-3">
-      <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+      {/* 批次 D 42-5：手機放不下一行時排成整齊兩行（3＋2），平板以上一行放完 */}
+      <div role="group" aria-label={label} className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
         {PRESETS.map((p) => (
           <Chip
             key={p.id}
             selected={active === p.id}
             onToggle={() => selectPreset(p.id, p.years)}
+            className="max-sm:justify-center max-sm:px-1"
           >
             {p.label}
           </Chip>

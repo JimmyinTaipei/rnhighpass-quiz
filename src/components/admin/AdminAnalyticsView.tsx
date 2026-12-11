@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CustomPeriodForm } from "@/components/dashboard/CustomPeriodForm";
 import { UsageChart } from "@/components/dashboard/UsageChart";
 import { Segmented, Tabs } from "@/components/ui/controls";
 import { Badge, Card, Chip, LinkButton, Notice, SectionTitle } from "@/components/ui/primitives";
@@ -40,10 +41,22 @@ const NUM = "tabular-nums whitespace-nowrap";
 
 export const ANALYTICS_RANGES = [30, 90, 365] as const;
 
+/** 自訂期間：YYYY-MM-DD 起訖。選了就以日期為準，不帶 days（批次 D 42-8） */
+export interface AnalyticsCustomRange {
+  from: string;
+  to: string;
+  /** 最早／最晚可選的日期（表單的 min、max） */
+  min: string;
+  max: string;
+}
+
+const customQuery = (c?: AnalyticsCustomRange | null): Record<string, string> =>
+  c ? { custom: "1", from: c.from, to: c.to } : {};
+
 export function analyticsHref(base: string, tab: AdminTab, days: number, extra?: Record<string, string>) {
   const q = new URLSearchParams();
   if (tab !== "overview") q.set("tab", tab);
-  if (days !== 30) q.set("days", String(days));
+  if (days !== 30 && !extra?.custom) q.set("days", String(days));
   for (const [k, v] of Object.entries(extra ?? {})) q.set(k, v);
   const s = q.toString();
   return s ? `${base}?${s}` : base;
@@ -55,31 +68,57 @@ export function AdminAnalyticsShell({
   base,
   tab,
   days,
+  custom = null,
   error,
   children,
 }: {
   base: string;
   tab: AdminTab;
   days: number;
+  /** 目前是自訂期間時帶入；總覽與使用分頁才有「自訂」（內容分頁的資料庫函式只收天數） */
+  custom?: AnalyticsCustomRange | null;
   error: string | null;
   children: React.ReactNode;
 }) {
   const hasRange = tab === "overview" || tab === "usage" || tab === "content";
+  const canCustom = tab === "overview" || tab === "usage";
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-8">
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-display font-bold text-ink-strong">使用統計</h1>
           {hasRange && (
-            <div className="flex gap-1.5" aria-label="統計期間">
+            <div className="flex flex-wrap gap-1.5" aria-label="統計期間">
               {ANALYTICS_RANGES.map((r) => (
-                <Chip key={r} selected={days === r} href={analyticsHref(base, tab, r)}>
+                <Chip key={r} selected={!custom && days === r} href={analyticsHref(base, tab, r)}>
                   近 {r} 天
                 </Chip>
               ))}
+              {canCustom && (
+                <Chip
+                  selected={!!custom}
+                  href={custom ? analyticsHref(base, tab, days, customQuery(custom)) : analyticsHref(base, tab, days, { custom: "1" })}
+                >
+                  自訂
+                </Chip>
+              )}
             </div>
           )}
         </div>
+        {/* 自訂期間：和做題統計同一個日期表單元件 */}
+        {canCustom && custom && (
+          <div className="mt-3">
+            <CustomPeriodForm
+              action={base}
+              hidden={{ custom: "1", ...(tab !== "overview" ? { tab } : {}) }}
+              from={custom.from}
+              to={custom.to}
+              min={custom.min}
+              max={custom.max}
+              note="結束日不晚於今天，最長可看 365 天；圖表依選的日期範圍截取"
+            />
+          </div>
+        )}
         <p className="mt-1 text-meta text-ink-muted">
           只顯示彙總數字，看不到任何使用者的帳號或 email。頁面瀏覽量請看 Cloudflare Web Analytics。
         </p>
@@ -88,7 +127,7 @@ export function AdminAnalyticsShell({
           idPrefix="admin-tab"
           value={tab}
           className="mt-3"
-          tabs={ADMIN_TABS.map((t) => ({ value: t, label: ADMIN_TAB_LABELS[t], href: analyticsHref(base, t, days) }))}
+          tabs={ADMIN_TABS.map((t) => ({ value: t, label: ADMIN_TAB_LABELS[t], href: analyticsHref(base, t, days, customQuery(custom)) }))}
         />
       </Card>
       {error && (
@@ -154,11 +193,14 @@ function fmt(n: number | null | undefined, suffix = "") {
 
 export function OverviewTab({
   days,
+  rangeText = `近 ${days} 天`,
   totals,
   usage,
   signups30,
 }: {
   days: number;
+  /** 圖表標題的期間文字；自訂期間時是「11/20–12/5」 */
+  rangeText?: string;
   totals: SiteTotals | null;
   usage: UsageDay[];
   signups30: SignupDay[];
@@ -186,7 +228,7 @@ export function OverviewTab({
       )}
       <Card>
         <UsageChart
-          title={`每日活躍人數（近 ${days} 天）`}
+          title={`每日活躍人數（${rangeText}）`}
           points={usage.map((u) => ({
             label: shortDate(u.day),
             value: u.active_users,
@@ -203,6 +245,8 @@ export function OverviewTab({
 export function UsageTab({
   base,
   days,
+  custom = null,
+  rangeText = `近 ${days} 天`,
   view,
   signups,
   retention,
@@ -212,6 +256,8 @@ export function UsageTab({
 }: {
   base: string;
   days: number;
+  custom?: AnalyticsCustomRange | null;
+  rangeText?: string;
   view: "day" | "week";
   signups: SignupDay[];
   retention: RetentionMonth[];
@@ -232,13 +278,13 @@ export function UsageTab({
               label="註冊圖單位"
               value={view}
               options={[
-                { value: "day", label: "每日", href: analyticsHref(base, "usage", days) },
-                { value: "week", label: "每週", href: analyticsHref(base, "usage", days, { view: "week" }) },
+                { value: "day", label: "每日", href: analyticsHref(base, "usage", days, customQuery(custom)) },
+                { value: "week", label: "每週", href: analyticsHref(base, "usage", days, { ...customQuery(custom), view: "week" }) },
               ]}
             />
           }
         >
-          新註冊（近 {days} 天）
+          新註冊（{rangeText}）
         </SectionTitle>
         <UsageChart
           title={view === "week" ? "每週新註冊人數（標籤為該週週一）" : "每日新註冊人數"}

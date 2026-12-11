@@ -11,9 +11,12 @@ import {
   getSubjects,
 } from "@/lib/data";
 import { parseAdminTab } from "@/lib/admin-stats";
+import { dayInputValue, parsePeriod } from "@/lib/dashboard";
+import { taipeiDay } from "@/lib/spaced-review";
 import {
   ANALYTICS_RANGES,
   AdminAnalyticsShell,
+  type AnalyticsCustomRange,
   ContentTab,
   OverviewTab,
   PlansTab,
@@ -34,24 +37,47 @@ export default async function AdminAnalyticsPage(props: PageProps<"/admin/analyt
   const days = (ANALYTICS_RANGES as readonly number[]).includes(requested) ? requested : 30;
   const tab = parseAdminTab(searchParams.tab);
 
+  // 自訂期間（批次 D 42-8，總覽與使用分頁）：資料庫函式只收「最近 N 天」，所以抓到起始日為止再依結束日截掉後面
+  const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
+  const customOn = searchParams.custom === "1" && (tab === "overview" || tab === "usage");
+  const period = parsePeriod({ range: customOn ? "custom" : "30", from: str(searchParams.from), to: str(searchParams.to) });
+  const today = taipeiDay(new Date());
+  const custom: AnalyticsCustomRange | null = customOn
+    ? {
+        from: dayInputValue(Math.max(period.from ?? period.to, today - 364)),
+        to: dayInputValue(period.to),
+        min: dayInputValue(today - 364),
+        max: dayInputValue(today),
+      }
+    : null;
+  const queryDays = custom ? today - Math.max(period.from ?? period.to, today - 364) + 1 : days;
+  const md = (key: string) => {
+    const [, m, d] = key.split("-");
+    return `${Number(m)}/${Number(d)}`;
+  };
+  const rangeText = custom ? `${md(custom.from)}–${md(custom.to)}` : `近 ${days} 天`;
+  const upTo = <T extends { day: string }>(rows: T[]) => (custom ? rows.filter((r) => r.day <= custom.to) : rows);
+
   // 只查當前分頁需要的資料（每個分頁一組 RPC，不一次全跑）
   let error: string | null = null;
   let body: React.ReactNode = null;
 
   if (tab === "overview") {
-    const d = await getAdminOverview(days);
+    const d = await getAdminOverview(queryDays);
     error = d.error;
-    body = <OverviewTab days={days} totals={d.totals} usage={d.usage} signups30={d.signups30} />;
+    body = <OverviewTab days={days} rangeText={rangeText} totals={d.totals} usage={upTo(d.usage)} signups30={d.signups30} />;
   } else if (tab === "usage") {
-    const d = await getAdminUsage(days);
+    const d = await getAdminUsage(queryDays);
     error = d.error;
     const view = searchParams.view === "week" ? "week" : "day";
     body = (
       <UsageTab
         base={BASE}
         days={days}
+        custom={custom}
+        rangeText={rangeText}
         view={view}
-        signups={d.signups}
+        signups={upTo(d.signups)}
         retention={d.retention}
         inactivity={d.inactivity}
         loginOnly={d.loginOnly}
@@ -118,7 +144,7 @@ export default async function AdminAnalyticsPage(props: PageProps<"/admin/analyt
   }
 
   return (
-    <AdminAnalyticsShell base={BASE} tab={tab} days={days} error={error}>
+    <AdminAnalyticsShell base={BASE} tab={tab} days={days} custom={custom} error={error}>
       {body}
     </AdminAnalyticsShell>
   );

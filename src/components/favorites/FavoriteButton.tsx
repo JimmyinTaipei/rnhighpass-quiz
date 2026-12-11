@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
+import { useToast } from "@/components/ui/overlays";
 import { useFavorites, type FavoriteKind } from "./FavoritesProvider";
 
 interface FavoriteButtonProps {
@@ -17,6 +18,7 @@ interface FavoriteButtonProps {
 /** 收藏星號(題目卡右上角、知識頁標題與段落標題)。沒有 Provider 的地方(例如模擬考站)不渲染。 */
 export function FavoriteButton({ questionId, kind = "question", label = "這一題", size = 18, className = "" }: FavoriteButtonProps) {
   const favorites = useFavorites();
+  const toast = useToast();
   const [hint, setHint] = useState<string | null>(null);
   useEffect(() => {
     if (!hint) return;
@@ -37,6 +39,21 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
     if (failure === "not_logged_in") setHint("登入後才能收藏");
     else if (failure === "favorites_limit") setHint("收藏已達上限");
     else if (failure) setHint("收藏失敗，請再試一次");
+    else if (active) {
+      // 取消收藏可以復原（批次 D 37-2）：toast 約 5 秒，按了走同一個 toggle 函式、指定變回「已收藏」；
+      // 此按鈕可能已因清單移除而卸載，所以用 provider 的 toggle，不依賴這個元件的狀態
+      toast(`已取消收藏${label}`, {
+        action: {
+          label: "復原",
+          run: () => {
+            void favorites.toggle(questionId, kind, true).then((undoFailure) => {
+              if (undoFailure === "favorites_limit") toast("收藏已達上限，無法復原", { tone: "error" });
+              else if (undoFailure) toast("復原失敗，請再試一次", { tone: "error" });
+            });
+          },
+        },
+      });
+    }
   };
 
   return (
