@@ -11,7 +11,8 @@ import { subjectGroup } from "@/lib/subject-groups";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
-import { Dashboard } from "@/components/dashboard/Dashboard";
+import { Dashboard, STATS_ANCHOR_CLASS, STATS_SECTION_IDS } from "@/components/dashboard/Dashboard";
+import { StatsToc } from "@/components/dashboard/StatsToc";
 import { MistakeReasonsCard } from "@/components/dashboard/MistakeReasonsCard";
 import { computeMistakeReasons } from "@/lib/stats-marks";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
@@ -90,13 +91,28 @@ export default async function StatsPage(props: PageProps<"/stats">) {
     return qs ? `/stats?${qs}` : "/stats";
   };
 
+  // 頁首小目錄（批次 C 41-7）：只列這次真的有出現的卡片
+  const dailyLabel =
+    dashboard.range === "all"
+      ? `${dashboard.dailyUnit === "week" ? "每週" : "每日"}作答`
+      : `${dashboard.range === "custom" ? `${dashboard.periodLabel} ` : dashboard.periodLabel}每日作答`;
+  const tocItems = [
+    { id: STATS_SECTION_IDS.seconds, label: "作答秒數" },
+    { id: STATS_SECTION_IDS.daily, label: dailyLabel },
+    { id: STATS_SECTION_IDS.weakChapters, label: "弱點章節" },
+    { id: STATS_SECTION_IDS.weakTags, label: "弱點標籤" },
+    { id: STATS_SECTION_IDS.subjectMistakes, label: "各科目前錯題" },
+    ...(states.length > 0 && reasons.total > 0 ? [{ id: STATS_SECTION_IDS.reasons, label: "錯在哪" }] : []),
+    ...(states.length > 0 && subjectId ? [{ id: STATS_SECTION_IDS.chapters, label: "各章正確率" }] : []),
+  ];
+
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
       {/* 批次 32b #5：從做題頁離開回來時，作答寫入完成後重抓最新數字 */}
       <AnswersRefreshOnMount />
-      <Card>
-        <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
-        {states.length === 0 ? (
+      {states.length === 0 ? (
+        <Card>
+          <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
           <EmptyState
             icon={BarChart3}
             title="還沒有作答紀錄"
@@ -108,19 +124,29 @@ export default async function StatsPage(props: PageProps<"/stats">) {
           >
             完成測驗後，這裡會整理你的正確率、弱點章節與每日進度
           </EmptyState>
-        ) : (
-          <Dashboard data={dashboard} rangeHref={(r) => href({ range: r })} subjectId={subjectId} />
-        )}
-      </Card>
+        </Card>
+      ) : (
+        <Dashboard
+          data={dashboard}
+          rangeHref={(r) => href({ range: r })}
+          subjectId={subjectId}
+          header={
+            <>
+              <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
+              <StatsToc items={tocItems} />
+            </>
+          }
+        />
+      )}
 
       {states.length > 0 && reasons.total > 0 && (
-        <Card>
+        <Card id={STATS_SECTION_IDS.reasons} className={STATS_ANCHOR_CLASS}>
           <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
         </Card>
       )}
 
       {states.length > 0 && subjectId && (
-        <Card>
+        <Card id={STATS_SECTION_IDS.chapters} className={STATS_ANCHOR_CLASS}>
           <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
           <p className="mb-4 text-meta text-ink-muted">
             正確率以每題最近一次作答為準；涵蓋率 = 已作答題數 / 該章總題數。

@@ -119,9 +119,10 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
               FOCUS,
             )}
           >
-            <span>
-              <span className="font-semibold">今天該複習 {schedule.due.length} 題</span>
-              <span className="ml-2 text-meta text-ink">{describeDueBreakdown(schedule.due) ?? "錯題與不確定題依記憶間隔排程"}</span>
+            {/* 40-5：副標整個放到標題下一行，不在中間斷行 */}
+            <span className="min-w-0">
+              <span className="block font-semibold">今天該複習 {schedule.due.length} 題</span>
+              <span className="mt-0.5 block text-meta text-ink">{describeDueBreakdown(schedule.due) ?? "錯題與不確定題依記憶間隔排程"}</span>
             </span>
             <span className="shrink-0 font-semibold">開始 →</span>
           </Link>
@@ -184,7 +185,8 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                   counts={countsBySubject}
                   selected={subjectId}
                   hrefFor={subjectHref}
-                  pill
+                  asSelect
+                  className="sm:max-w-sm"
                 />
               </div>
               <div data-group={subject ? subjectGroup(subject) : undefined}>

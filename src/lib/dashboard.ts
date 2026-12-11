@@ -83,6 +83,16 @@ export function periodLabel(p: DashboardPeriod): string {
   return a.y === b.y ? `${a.text}–${b.text}` : `${a.y}/${a.text}–${b.y}/${b.text}`;
 }
 
+/** 連續學習換色門檻（批次 C 41-5）：7 天起橘、30 天起紅，像火越燒越旺 */
+export const STREAK_WARM_DAYS = 7;
+export const STREAK_HOT_DAYS = 30;
+
+export function streakTone(days: number): "normal" | "warm" | "hot" {
+  if (days >= STREAK_HOT_DAYS) return "hot";
+  if (days >= STREAK_WARM_DAYS) return "warm";
+  return "normal";
+}
+
 /** 日期欄用的 YYYY-MM-DD */
 export const dayInputValue = (day: number) => dayKeyOf(day);
 

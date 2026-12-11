@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
-import { Dashboard } from "@/components/dashboard/Dashboard";
+import { Dashboard, STATS_ANCHOR_CLASS, STATS_SECTION_IDS } from "@/components/dashboard/Dashboard";
+import { StatsToc } from "@/components/dashboard/StatsToc";
 import { MistakeReasonsCard } from "@/components/dashboard/MistakeReasonsCard";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { PageHeader } from "@/components/ui/page";
@@ -173,18 +174,35 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
-      <Card>
-        <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
-        <Dashboard data={dashboard} rangeHref={() => "/dev/stats"} subjectId={subjectId} />
-      </Card>
+      <Dashboard
+        data={dashboard}
+        rangeHref={() => "/dev/stats"}
+        subjectId={subjectId}
+        header={
+          <>
+            <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
+            <StatsToc
+              items={[
+                { id: STATS_SECTION_IDS.seconds, label: "作答秒數" },
+                { id: STATS_SECTION_IDS.daily, label: "每日作答" },
+                { id: STATS_SECTION_IDS.weakChapters, label: "弱點章節" },
+                { id: STATS_SECTION_IDS.weakTags, label: "弱點標籤" },
+                { id: STATS_SECTION_IDS.subjectMistakes, label: "各科目前錯題" },
+                { id: STATS_SECTION_IDS.reasons, label: "錯在哪" },
+                { id: STATS_SECTION_IDS.chapters, label: "各章正確率" },
+              ]}
+            />
+          </>
+        }
+      />
 
       {reasons.total > 0 && (
-        <Card>
+        <Card id={STATS_SECTION_IDS.reasons} className={STATS_ANCHOR_CLASS}>
           <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
         </Card>
       )}
 
-      <Card>
+      <Card id={STATS_SECTION_IDS.chapters} className={STATS_ANCHOR_CLASS}>
         <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
         <p className="mb-4 text-meta text-ink-muted">
           正確率以每題最近一次作答為準；涵蓋率 = 已作答題數 / 該章總題數。
