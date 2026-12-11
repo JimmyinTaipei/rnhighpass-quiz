@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, Copy, Download, FileText, Inbox, MoreHorizontal, Pencil, Play, Share2, Star, Trash2 } from "lucide-react";
+import { ExamEndedBanner, SchoolEndedBanner } from "@/components/plan/PlanLifecycle";
 import { BarPlot } from "@/components/ui/bar-chart";
 import { Hint } from "@/components/ui/Hint";
 import { PageLoader } from "@/components/ui/PageLoader";
@@ -208,6 +209,7 @@ function AllSections() {
       <FormsSection />
       <ProgressSection />
       <StatesSection />
+      <PlanBannersSection />
       <OverlaysSection />
       <PageSection />
     </>
@@ -830,6 +832,50 @@ function ProgressSection() {
           </div>
         </div>
       </Card>
+    </Section>
+  );
+}
+
+// ---------- 目標詢問條（E2） ----------
+
+function PlanBannersSection() {
+  const noop = () => {};
+  return (
+    <Section id="plan-banners" title="考試結束詢問條" note="考試日隔天起出現一次：國考（封存／改期／刪除）、單場學校考試、多場學校考試合成一條">
+      <div className="space-y-4">
+        <Demo label="國考：ExamEndedBanner">
+          <div className="overflow-hidden rounded-card border border-line">
+            <ExamEndedBanner
+              title="護理師國考"
+              examDate="2026-12-10"
+              nextExam={{ sitting: "116-1", label: "116 年第一次", date: "2027-02-06", sourceUrl: "" }}
+              pendingAction={null}
+              onArchive={noop}
+              onReschedule={noop}
+              onDelete={noop}
+              onDismiss={noop}
+            />
+          </div>
+        </Demo>
+        <Demo label="單場學校考試：SchoolEndedBanner">
+          <div className="overflow-hidden rounded-card border border-line">
+            <SchoolEndedBanner plans={[{ id: "a", title: "病理學期中考" }]} onDelete={noop} onKeep={noop} />
+          </div>
+        </Demo>
+        <Demo label="多場學校考試：SchoolEndedBanner">
+          <div className="overflow-hidden rounded-card border border-line">
+            <SchoolEndedBanner
+              plans={[
+                { id: "a", title: "病理學期中考" },
+                { id: "b", title: "藥理學期中考" },
+                { id: "c", title: "內外科期末考" },
+              ]}
+              onDelete={noop}
+              onKeep={noop}
+            />
+          </div>
+        </Demo>
+      </div>
     </Section>
   );
 }

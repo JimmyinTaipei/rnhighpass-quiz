@@ -684,14 +684,21 @@ export async function deleteSchoolPlan(planId: string): Promise<DeleteSchoolPlan
   return { ok: true };
 }
 
+export type ArchivedSchoolPlanBrief = { id: string; title: string; examDate: string };
+
 /**
- * 考試日過後靜默將進行中的學校考試改為 status = 'archived'（不詢問）。
+ * 考試日隔天起把進行中的學校考試改為 status = 'archived'（封存本身不詢問；封存後由 PlanLifecycle 另外問一次要不要刪除）。
  * 只在 /api/me 偵測到有過期未歸檔的學校考試時呼叫一次。
  */
-export async function archiveExpiredSchoolPlans(): Promise<{ ok: boolean; archivedCount: number }> {
+export async function archiveExpiredSchoolPlans(): Promise<{
+  ok: boolean;
+  archivedCount: number;
+  /** 這次剛歸檔的學校考試（供「考完了，要刪除嗎？」詢問條用，不另外查詢） */
+  archived: ArchivedSchoolPlanBrief[];
+}> {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, archivedCount: 0 };
+  if (!userData.user) return { ok: false, archivedCount: 0, archived: [] };
 
   const todayIso = todayTaipeiIso();
   const { data, error } = await supabase
@@ -701,13 +708,18 @@ export async function archiveExpiredSchoolPlans(): Promise<{ ok: boolean; archiv
     .eq("kind", "school")
     .eq("status", "active")
     .lt("exam_date", todayIso)
-    .select("id");
+    .select("id, title, exam_date");
 
-  if (error) return { ok: false, archivedCount: 0 };
-  const archivedCount = data?.length ?? 0;
+  if (error) return { ok: false, archivedCount: 0, archived: [] };
+  const archived: ArchivedSchoolPlanBrief[] = (data ?? []).map((row) => ({
+    id: String(row.id),
+    title: typeof row.title === "string" ? row.title : "學校考試",
+    examDate: typeof row.exam_date === "string" ? row.exam_date : "",
+  }));
+  const archivedCount = archived.length;
   if (archivedCount > 0) {
     revalidatePath("/");
     revalidatePath("/plan");
   }
-  return { ok: true, archivedCount };
+  return { ok: true, archivedCount, archived };
 }
