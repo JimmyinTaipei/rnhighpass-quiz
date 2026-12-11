@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Calendar, RotateCcw, Trash2 } from "lucide-react";
 import { SchoolPlanCard } from "@/components/plan/SchoolPlanSection";
@@ -95,19 +95,6 @@ export function ArchivedPlansSection({
     [archivedNationalPlans, archivedSchoolPlans],
   );
 
-  // 從「逐一查看」連結（/plan#archived-plans）進來時展開已結束區並捲過去
-  useEffect(() => {
-    const openFromHash = () => {
-      if (window.location.hash !== "#archived-plans") return;
-      const el = document.getElementById("archived-plans");
-      if (el instanceof HTMLDetailsElement) el.open = true;
-      el?.scrollIntoView({ block: "start" });
-    };
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-    return () => window.removeEventListener("hashchange", openFromHash);
-  }, [combined.length]);
-
   if (combined.length === 0) return null;
 
   const handleReactivate = (plan: NationalPlan) => {
@@ -166,7 +153,6 @@ export function ArchivedPlansSection({
   return (
     <section aria-label="已結束的考試目標" className="border-t border-line pt-6">
       <Disclosure
-        id="archived-plans"
         title="已結束"
         meta={`${combined.length} 筆`}
         defaultOpen={defaultOpen}
