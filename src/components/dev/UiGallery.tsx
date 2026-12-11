@@ -96,7 +96,7 @@ export function UiGallery({ frame, previewTheme }: { frame: boolean; previewThem
             <PageHeader
               title="UI 對照庫"
               subtitle="開發・UI system"
-              description="UI system 的所有 token 與元件。新畫面只用這裡有的元件組；缺元件時先加元件、加到這一頁、在 docs/ui-system.md 補一列，再拿去用"
+              description="UI system 的所有 token 與元件。新畫面只用這裡有的元件組；缺元件時先加元件、加到這一頁、在 docs/網站/UI/設計規範.md 補一列，再拿去用"
               actions={
                 <Segmented
                   label="檢視"

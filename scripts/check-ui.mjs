@@ -102,7 +102,7 @@ for (const r of RULES) {
   console.log(`  ${String(now).padStart(5)} / ${String(base).padEnd(5)} ${r.label} ${mark}`);
 }
 if (failed) {
-  console.error("\n有項目比基準多：改用 token 與 src/components/ui/ 的元件(docs/ui-system.md)。出處：node scripts/check-ui.mjs --files <代號>");
+  console.error("\n有項目比基準多：改用 token 與 src/components/ui/ 的元件(docs/網站/UI/設計規範.md)。出處：node scripts/check-ui.mjs --files <代號>");
   process.exit(1);
 }
 function parseCssBlocks(css) {

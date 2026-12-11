@@ -64,7 +64,7 @@ function hasActionKey() {
 async function upload() {
   const tag = gitTag();
   if (!hasActionKey()) {
-    console.warn("⚠ 沒設 NEXT_SERVER_ACTIONS_ENCRYPTION_KEY（.env.local），這次會照舊全部重傳；設定方式見 docs/deploy-size-plan.md「部署流程」");
+    console.warn("⚠ 沒設 NEXT_SERVER_ACTIONS_ENCRYPTION_KEY（.env.local），這次會照舊全部重傳；設定方式見 docs/網站/基本運作/部署與回復.md");
   }
   console.log(`上傳${site}預覽版，tag=${tag}（不會切正式）`);
   const t0 = Date.now();
