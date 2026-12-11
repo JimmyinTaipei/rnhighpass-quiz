@@ -53,7 +53,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 **不必等 Neon**：33b-3、38-3、37-3、D-3、D-6、D-8～D-12 → **Sonnet 批次 E**（[製作單](batch-sonnet-E.md)，E1 趨勢刻度先做）；F-2（之後交 Codex）、F-3 暫緩；D-4 不做
 
-**Sonnet 批次 E 狀態**（12-11 Opus 審過、已合併 main，未部署；原狀態：全部待審，分支接分支 sonnet-E1 → E2 → E3 → E4，E4 是最新；report 見 `reports/report-E1.md`～`report-E4.md`、`report-batch-sonnet-E.md`）：33b-3＝E1 commit dd5b2976；38-3＝E2 commit 89a1f783 起（只做國考的「刪除這個目標」，學校考試不做詢問條；有刪除目標寫入，需非製作者審）；37-3＝E3 commit 03864446；D-3、D-6、D-8～D-12＝E4 commit 2655ce17（D-8、D-9 需非製作者審）
+**Sonnet 批次 E 狀態**（12-11 Opus 審過、已合併 main、部署 40d20cc6；原狀態：全部待審，分支接分支 sonnet-E1 → E2 → E3 → E4，E4 是最新；report 見 `reports/report-E1.md`～`report-E4.md`、`report-batch-sonnet-E.md`）：33b-3＝E1 commit dd5b2976；38-3＝E2 commit 89a1f783 起（只做國考的「刪除這個目標」，學校考試不做詢問條；有刪除目標寫入，需非製作者審）；37-3＝E3 commit 03864446；D-3、D-6、D-8～D-12＝E4 commit 2655ce17（D-8、D-9 需非製作者審）
 
 
 - [x] 33a-1 章節選單兩條捲軸
