@@ -171,7 +171,7 @@
 1. 每個功能只有一個存在理由，不和別的功能重複
 2. 同一個東西在每個地方長一樣：題目來源寫法、題數、表格、按鈕與卡片
 3. 開銷不變：Workers Paid US$5／月＋Supabase 免費方案
-4. 每個功能都要算 **3,000 位使用者**時的資料量與流量；考季付費功能要能安全收回（[capacity-tiers](specs/capacity-tiers.md)、[supabase-budget](supabase-budget.md)）
+4. 每個功能都要算 **3,000 位使用者**時的資料量與流量；考季付費功能要能安全收回（[capacity-tiers](specs/capacity-tiers.md)、[supabase-budget](網站/基本運作/額度與容量.md)）
 
 資料放哪裡：
 
@@ -230,7 +230,7 @@
 | 批次 5（F-1～F-13 手機跑版、低對比、meta description）＋批次 6（H-14 iPad 霧化帶、G-1 使用說明、F-14 效能） | 12-07 | d174ff64 |
 | 批次 7（F-15 切回分頁少打 /api/me、F-16 比較表 meta description、F-17 手機回到頂端鈕位置、F-18 全形逗號） | 12-07 | 1e7b0ccf |
 
-規格：[s1-static-content](archive/specs-2026-12/s1-static-content.md)、[d-line-plan](archive/specs-2026-12/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/archive/specs-2026-12/s1-baseline/`、`docs/archive/specs-2026-12/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（進行中；批次 3～15 已移到 `docs/archive/specs-2026-12/reports/`）
+規格：[s1-static-content](archive/specs-2026-12/s1-static-content.md)、[d-line-plan](archive/specs-2026-12/d-line-plan.md)、[database-guide](網站/基本運作/架構.md)；Neon 回報在 `docs/archive/specs-2026-12/s1-baseline/`、`docs/archive/specs-2026-12/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（進行中；批次 3～15 已移到 `docs/archive/specs-2026-12/reports/`）
 
 ## 九、之後再做的概念：知識頁細分（backlog K16）
 

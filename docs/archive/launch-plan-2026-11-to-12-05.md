@@ -15,7 +15,7 @@
 | U2 | 題目範圍＝今年＋前 10 年 | 每年第一次考試加入時往前滾一年；移出的年度另出封存本（2027-02 出 105 年）。見 [年度範圍與封存本](../../../../多保命護理分章/docs/年度範圍與封存本.md) |
 | U3 | 現在就加入 115-3 | 250 題的分類與詳解還是空的，要先做 |
 | U4 | 測驗網預設範圍＝PDF 範圍，學生可調 | 近 3 年／近 5 年／與 PDF 相同／全部／自訂；國考模式不另設預設（取代 L6 原本的「預設最近 5 年」）。見封存本文件第六節 |
-| U5 | 每個功能都要評估使用量變大時會不會超出負荷 | 原則 4；Supabase 照 [supabase-budget](../supabase-budget.md) 第七節回答，Cloudflare 也要看 |
+| U5 | 每個功能都要評估使用量變大時會不會超出負荷 | 原則 4；Supabase 照 [supabase-budget](docs-2026-12/supabase-budget.md) 第七節回答，Cloudflare 也要看 |
 | U6 | 每年 7 月考前 3 個月固定訂 Supabase Pro，不付費時要能安全收回 | 見 [capacity-tiers](../specs/capacity-tiers.md) |
 | U7 | 多保命網站加更新紀錄頁與橫幅 | 見 `多保命/docs/更新紀錄頁規格.md` |
 | U8 | FSRS 不急 | 間隔複習維持 1／3／7／14／30 天 |
@@ -32,7 +32,7 @@
 - 進度（2026-12-04 收工）：A ✅、B1 ✅、**B2 全部 ✅**（第 1–8 組，最後 commit 318bb30，含 `question-label.ts`）；**D1 ✅**（2026-12-04，見 [d1-plan](../specs/d1-plan.md)；`user_answers` 12-11 後刪除）；下一步 C2
 - C2 全量合併外包給 Codex 6.2 sol：Opus 先做共用機制、入口合併、一科試辦，使用者看品質後外包（約幾天到一週），回來由 Opus 審
 - 可外包的組（B2 第 2、5、6a、8 組）交 Antigravity Neon，Opus 寫 prompt、做完覆核
-- **S1 題目靜態化（方案三，2026-12-04 使用者決定）**：題目、章節、比較表改讀建置時輸出的靜態檔，Supabase 只留登入與個人資料；交 Neon high／extra high 實作、Opus 規劃審核部署。規格 [s1-static-content](../specs/s1-static-content.md)，白話背景 [database-guide](../database-guide.md)。12 月做 P0、P1、P4，P2、P3 可發布後
+- **S1 題目靜態化（方案三，2026-12-04 使用者決定）**：題目、章節、比較表改讀建置時輸出的靜態檔，Supabase 只留登入與個人資料；交 Neon high／extra high 實作、Opus 規劃審核部署。規格 [s1-static-content](../specs/s1-static-content.md)，白話背景 [database-guide](docs-2026-12/database-guide.md)。12 月做 P0、P1、P4，P2、P3 可發布後
 
 ### 2026-12-04 晚：12 月底前的範圍（第三版，使用者已同意切法）
 
@@ -200,7 +200,7 @@
 | 代號 | 工作包 | 規格 | 先決條件 | 大小 |
 |---|---|---|---|---|
 | A | 題目來源與數字口徑：名詞定案、文案與標示統一 | [question-sources](../specs/question-sources.md) | Q1、Q2 已定案；Q3 未回覆前照建議 | 中 |
-| B1 | UI system 基礎：token、元件、`/dev/ui`、規範文件、護欄腳本 | [ui-system](../specs/ui-system.md) | — | 中 |
+| B1 | UI system 基礎：token、元件、`/dev/ui`、規範文件、護欄腳本 | [ui-system](specs-2026-12/ui-system.md) | — | 中 |
 | B2 | UI system 逐頁套用（8 組頁面） | 同上 | B1 | 大（可拆給多個模型） |
 | C1 | 考點筆記整合進知識頁重點摘要 | [chapter-notes-merge](../specs/chapter-notes-merge.md) | — | 中 |
 | C2 | 表格：共用機制＋入口合併＋一科試辦 | [table-merge](../specs/table-merge.md) | — | 中（全量合併是內容工作，發布後續做） |
@@ -246,7 +246,7 @@
 
 以上容量都是估算（實際只有 40 筆作答，無法實測列大小）；免費方案額度請以 Supabase 後台為準
 
-之後想加功能時，哪些不影響、哪些會把 Supabase 推向付費（例如畫線、加註），整理在 [supabase-budget.md](../supabase-budget.md)
+之後想加功能時，哪些不影響、哪些會把 Supabase 推向付費（例如畫線、加註），整理在 [supabase-budget.md](docs-2026-12/supabase-budget.md)
 
 新增功能的資料原則：
 
@@ -297,7 +297,7 @@
 4. 用量：部署後第 1、3、7 天看 Supabase 的 Database size 與 Egress、Cloudflare 的 CPU 時間
 5. 手機實機：iOS Safari 與 Android Chrome 各走一次「首次引導 → 做題 → 錯題本 → 知識頁 → 表格」
 6. 待驗收的舊項目：P8 搜尋互動、備忘錄 25 登入、表格手機驗收
-7. 115-3 題目是否要在發布前匯入（照 [new-sitting-import.md](../new-sitting-import.md)）
+7. 115-3 題目是否要在發布前匯入（照 [new-sitting-import.md](docs-2026-12/new-sitting-import.md)）
 8. 隱私頁內容與實際收集的資料一致（新增目標、進度後要更新）
 
 ## 九、之後再做的概念紀錄

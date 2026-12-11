@@ -40,7 +40,7 @@ export default function SiteLayout({
           <ToastProvider>
             <BackOverrideProvider>
             {/* 外框不讀 cookie：登入狀態與 dev mode 由 ViewerProvider 在瀏覽器端讀 /api/me，
-                知識頁才能預先產生成靜態頁(docs/deploy-size-plan.md) */}
+                知識頁才能預先產生成靜態頁(docs/網站/基本運作/部署與回復.md) */}
             <div className="flex flex-1">
               <AppSidebar account={<UserStatus />} />
               <div className="flex min-w-0 flex-1 flex-col">

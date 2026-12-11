@@ -30,7 +30,7 @@
 | E4 | migration 編號固定 **`0018_user_plans.sql`**（0017 留給刪 `user_answers`，0019、0020 留給 S1）；只寫檔、寫交易內測試，**不套到正式資料庫** |
 | E5 | 全域題目範圍不進資料庫：沿用 `src/lib/preferences.ts` 的 `prefs:v1`，加一個同步 cookie 讓 server 元件讀得到 |
 | E6 | 考試日期表 `src/data/exam-calendar.ts`：只填考選部已公告的日期，**每筆附公告網址**；查不到就不填，畫面讓使用者自己選日期 |
-| E7 | 新畫面只用 UI system 的元件與 token（`docs/ui-system.md`、`/dev/ui`），跑 `node scripts/check-ui.mjs` 不能新增違規 |
+| E7 | 新畫面只用 UI system 的元件與 token（`docs/archive/docs-2026-12/ui-system.md`、`/dev/ui`），跑 `node scripts/check-ui.mjs` 不能新增違規 |
 | E8 | 截圖只交電腦版（1440 寬）；手機由使用者部署後自己測 |
 
 ## 三、工作環境

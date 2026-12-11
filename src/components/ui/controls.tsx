@@ -1,6 +1,6 @@
 "use client";
 
-// 需要鍵盤操作的切換元件(docs/ui-system.md)。沒有狀態的元件在 primitives.tsx。
+// 需要鍵盤操作的切換元件(docs/網站/UI/設計規範.md)。沒有狀態的元件在 primitives.tsx。
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";

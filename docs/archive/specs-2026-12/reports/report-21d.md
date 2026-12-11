@@ -20,7 +20,7 @@
 | `src/components/admin/ReportAdminRow.tsx` | 已撤回的只顯示「回報者已撤回」，不給改狀態；下拉選單不含已撤回 |
 | `scripts/supabase-usage-audit.mjs` | `withdraw_report` 登記為個人資料 RPC |
 | `scripts/test-report-validation.ts` | 加「已撤回」狀態的斷言（現在 6 項） |
-| `docs/supabase-budget.md` | 問題回報那列補一句撤回 |
+| `docs/archive/docs-2026-12/supabase-budget.md` | 問題回報那列補一句撤回 |
 | `src/app/(site)/dev/report/page.tsx`（新） | 開發用預覽（假資料，只在 `next dev`，上線 404），截圖用，跟 `/dev/quiz` 同類 |
 
 ## 二、migration 0024 重點

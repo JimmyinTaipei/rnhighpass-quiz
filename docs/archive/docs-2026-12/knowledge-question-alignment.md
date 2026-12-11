@@ -2,7 +2,7 @@
 
 > 記錄日期：2026-11-01
 > 狀態：使用者明確決定暫緩；本輪只改善考題入口文案，不修改題目來源、分配、題數或作答紀錄規則
-> 入口：[feature-backlog.md](feature-backlog.md) 功能備忘錄第 23 項
+> 入口：[feature-backlog.md](../../feature-backlog.md) 功能備忘錄第 23 項
 
 ## 使用者重點與本輪決定
 

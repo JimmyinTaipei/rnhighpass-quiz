@@ -1,4 +1,4 @@
-// 頁面骨架(docs/ui-system.md)：頁首與題數文字。沒有狀態，server 元件可用。
+// 頁面骨架(docs/網站/UI/設計規範.md)：頁首與題數文字。沒有狀態，server 元件可用。
 
 import type { ReactNode } from "react";
 import { TitleBack } from "@/components/shell/TitleBack";

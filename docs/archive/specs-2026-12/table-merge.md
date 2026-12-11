@@ -3,7 +3,7 @@
 > **2026-12-04 實作狀態（Opus）**：共用機制 3.1–3.3、入口合併 3.4 已完成；試辦科目 06_行政 已完成（2026-12-04：19 對合併、3 對不合併，ledger 每對有 note 說明做了什麼，對照報告在分章 repo `analysis/table-merge/report-06_行政.html`）；全量合併交 Codex，作業手冊 [table-merge-playbook.md](table-merge-playbook.md)、驗收 `node scripts/table-merge-accept.mjs --subject <科目>`。`apply --write` 會自動把 ledger 狀態改成 merged。原則：合併是**融合**，可視情況刪減，不必兩邊都保留、不必逐項細比；之後也是 AI 給建議直接做，需要審核時交 Neon。實作細節與和原規格不同處見第七節，「只有一邊有」的規劃見第八節
 
 > 建立：2026-11-13（Fable 規劃）｜總規劃見 [launch-plan.md](../launch-plan.md)
-> 對應 backlog：備忘錄 8、K15 的後續；前情見 [knowledge-tables.md](../knowledge-tables.md)「後續合併順序」
+> 對應 backlog：備忘錄 8、K15 的後續；前情見 [knowledge-tables.md](../docs-2026-12/knowledge-tables.md)「後續合併順序」
 > 本文件只定義**怎麼合併**，不判斷哪些表要合併；判斷在步驟 2、3 由執行的模型提案、使用者確認
 
 ## 一、名詞與現況
@@ -89,7 +89,7 @@
 
 去重所需的對照由 `merge-ledger.json` 在建置時輸出成 `public/knowledge-data/table-pairs.json`
 
-「比較表清單加入知識庫表格」是入口合併（[knowledge-tables.md](../knowledge-tables.md) 後續順序第 2 步），可以先於內容合併完成：未配對的網頁表格也列入清單，依知識庫分類瀏覽
+「比較表清單加入知識庫表格」是入口合併（[knowledge-tables.md](../docs-2026-12/knowledge-tables.md) 後續順序第 2 步），可以先於內容合併完成：未配對的網頁表格也列入清單，依知識庫分類瀏覽
 
 ## 四、合併步驟（每批重複）
 

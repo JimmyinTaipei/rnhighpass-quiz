@@ -1,4 +1,4 @@
-// UI system 基礎元件(docs/ui-system.md)。這個檔案沒有 "use client"：
+// UI system 基礎元件(docs/網站/UI/設計規範.md)。這個檔案沒有 "use client"：
 // 裡面的元件都沒有自己的狀態，章節頁、知識頁這類 server 元件可以直接用；
 // 在 client 元件裡用也可以(給 onClick 等事件)。需要自己管狀態的放 controls.tsx、overlays.tsx。
 //

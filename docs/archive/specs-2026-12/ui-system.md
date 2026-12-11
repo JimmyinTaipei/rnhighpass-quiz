@@ -2,8 +2,8 @@
 
 > 建立：2026-11-13（Fable 規劃）｜總規劃見 [launch-plan.md](../launch-plan.md)
 > 參考：後醫 `postmed-qbank/docs/UI規範.md`、`postmed-qbank/app/src/ui/`（`tokens.css`、`primitives.tsx`、`overlays.tsx`、`shell.tsx`、`templates.tsx`、`pages/UiGallery.tsx`）
-> 對應 backlog：備忘錄 4、P4、P9；既有的 [ui-library.md](../ui-library.md) 併入本系統
-> 進度：**B1 完成、B2 第 1 組完成（2026-11-13）**，紀錄見 [docs/ui-system.md](../ui-system.md) 第九、十一節；待使用者決定第十節 P1–P7 建議；下一步 B2 第 2 組
+> 對應 backlog：備忘錄 4、P4、P9；既有的 [ui-library.md](../docs-2026-12/ui-library.md) 併入本系統
+> 進度：**B1 完成、B2 第 1 組完成（2026-11-13）**，紀錄見 [docs/archive/docs-2026-12/ui-system.md](../docs-2026-12/ui-system.md) 第九、十一節；待使用者決定第十節 P1–P7 建議；下一步 B2 第 2 組
 > 原則：**只換皮，不換骨**。路由、資料流程、操作方式都不改；這不是重構
 
 ## 一、要解決的問題
@@ -28,7 +28,7 @@
 | 1 | `tokens.css`：所有數值的唯一出處 | 語意 token，定義在 `globals.css` 的 `@theme`（或以 CSS `@import` 拆出 `src/ui/tokens.css`，拆之前先確認 utility 有產生） |
 | 2 | `primitives.tsx` 等元件檔 | `src/components/ui/` 補齊元件，頁面只用元件組 |
 | 3 | `/dev/ui` 展示頁 | 擴充現有 `/dev/ui`：每個元件的每種狀態、寬窄版並排 |
-| 4 | `docs/UI規範.md` | `docs/ui-system.md`：硬性規則、token 表、元件表、頁面樣板、文字規則、不准做的事 |
+| 4 | `docs/UI規範.md` | `docs/archive/docs-2026-12/ui-system.md`：硬性規則、token 表、元件表、頁面樣板、文字規則、不准做的事 |
 | 5 | 清掉 Tailwind 預設值，寫錯就沒效果 | 現有頁面太多，無法一次清掉；改用**護欄腳本**逐步收斂（第六節） |
 
 ## 三、和後醫不同、要保留的地方
@@ -136,10 +136,10 @@
 1. token：新增與改名，舊名留別名；畫面不應有可見變化（`muted` 加深除外）
 2. 元件：依第五節建立，先不替換任何頁面
 3. `/dev/ui`：色彩（含對比數字）、字級、每個元件的每種狀態、寬版與 390px 並排；保留現有下拉選單對照
-4. `docs/ui-system.md`：照後醫 `UI規範.md` 的章節寫（三條硬性規則、token 表、元件表、新畫面怎麼組、文字、不准做），並把 `ui-library.md` 的內容併入
+4. `docs/archive/docs-2026-12/ui-system.md`：照後醫 `UI規範.md` 的章節寫（三條硬性規則、token 表、元件表、新畫面怎麼組、文字、不准做），並把 `ui-library.md` 的內容併入
 5. `scripts/check-ui.mjs` 與基準檔
 
-三條硬性規則（寫進 `docs/ui-system.md` 開頭）：
+三條硬性規則（寫進 `docs/archive/docs-2026-12/ui-system.md` 開頭）：
 
 1. 數值只出自 token；不寫色碼、px 字級、任意圓角
 2. 畫面用 `src/components/ui/` 的元件組；缺元件時先加元件、加進 `/dev/ui`、在規範補一列，再拿去用

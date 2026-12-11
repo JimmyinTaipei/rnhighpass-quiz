@@ -23,7 +23,7 @@
 
 - **不查資料庫**：沿用 `export_all_static.sh` 匯出時算好的每章逐年題數（`ChapterTrend.yearly`），再加一支彙總：各科每年題數、每章近 5 年 vs 前 5 年差
 - 彙總在建置時算好成一個靜態 JSON（`public/content-data/trends.json`），頁面是靜態頁；3,000 人用量為零
-- 新梯次匯入後（`new-sitting-import.md`）跟著重新匯出就會更新，流程文件補一行
+- 新梯次匯入後（`網站/題目/新梯次匯入.md`）跟著重新匯出就會更新，流程文件補一行
 
 ## 三、驗收
 

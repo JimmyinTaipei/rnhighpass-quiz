@@ -1,6 +1,6 @@
 "use client";
 
-// 浮層(docs/ui-system.md)：Dialog、Sheet、Menu、Toast。
+// 浮層(docs/網站/UI/設計規範.md)：Dialog、Sheet、Menu、Toast。
 // Dialog 與 Sheet 用原生 <dialog>.showModal()：Esc、焦點移進去、焦點鎖在裡面、背景不能點，都由瀏覽器處理；
 // 這裡補上背景不捲動、點背景關閉、關閉後焦點回到觸發的按鈕、進出場動畫(globals.css 的 .ui-dialog、.ui-sheet)。
 

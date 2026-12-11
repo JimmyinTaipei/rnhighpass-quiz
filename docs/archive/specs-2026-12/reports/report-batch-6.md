@@ -11,7 +11,7 @@
 - **改了什麼**：
   - `globals.css` 新增 `--chrome-top`（`@media (display-mode: standalone) and (hover: none)` 時加 24px 霧化帶高度）與開發模擬 `[data-sim-standalone]`（`calc(20px + 24px)`＋頂端可點穿霧化層），新增 `StandaloneSimSync` 支援 `?sim=standalone`（存 `localStorage` 跨頁持續）與 `?sim=off`。
   - 盤點全站 `sticky`／`fixed` 元件，將 `MobileTopBar`、`AppSidebar`、`.safe-top-strip`、`TitleBack`、`ChapterQuizRunner` 工具列、`Sheet`、`Dialog`、`.kb-table-reader-*`、`TableModalLink`、`ZoomableFigureImage`、`KnowledgePanel`、`PrintToolbar`、`NotebookList` 與模擬考頁首改用 `--chrome-top`（或 `md` 以上 `--desk-bar`）並鋪實心底色。
-  - 更新 `docs/ui-system.md`（補第十二節）與 `docs/test-walkthrough.md`（補 `T9-10`）。
+  - 更新 `docs/archive/docs-2026-12/ui-system.md`（補第十二節）與 `docs/test-walkthrough.md`（補 `T9-10`）。
 - **驗收**：`?sim=standalone` 下 `1180×820` 與 `820×1180` 共拍 12 張截圖（首頁、章節捲動、知識頁捲動含浮動返回鍵、作答頁、目錄／設定 Sheet、表格閱讀器），所有貼頂元件均清楚落在 44px 霧化帶下方，0 console error；詳見 [report-H-14.md](report-H-14.md)。
 - **跟規格不同處**：主站 `/mock-exam/*` 需登入，未登入 headless Chrome 會導回首頁，故未附模擬考截圖（頁首已套用 `pt-(--chrome-top)` 與實心 `bg-card`）；`1180×820` 知識頁無目錄抽屜鈕，改拍作答設定 Sheet（同元件），`820×1180` 拍知識頁目錄 Sheet。
 - **需要決定的事**：無（部署後依 `T9-10` 於實機 iPad 主畫面複驗）。

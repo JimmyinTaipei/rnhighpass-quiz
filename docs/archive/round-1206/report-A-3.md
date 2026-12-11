@@ -7,7 +7,7 @@
 ## 1. 改了哪些檔
 
 - `src/lib/plans.ts`：新增目標頁章節弱點常數（`PLAN_WEAK_CHAPTER_MIN_ANSWERED = 5`、`PLAN_WEAK_CHAPTER_LIMIT = 5`）、型別 `PlanWeakChapter`，以及純函式 `rankWeakChapters()`、`computeNationalWeakChapters()`、`computeSchoolWeakChapters()`、`planChapterWrongQuizHref()`。算法沿用統計頁「每題最近一次作答、去重計題」口徑，只算目標範圍內、作答滿 5 題且至少有 1 題目前答錯的章節，依正確率由低到高（同率依錯題數多、作答數多排序）取前 5 名。
-- `src/components/plan/PlanWeakChaptersList.tsx`（新增）：國考與學校考試共用的「章節弱點」清單元件，嚴格使用 `docs/ui-system.md` token 與 `LinkButton`，每列依該章所屬考科套用 `data-group`，顯示科目（國考模式）、章節編號與名稱、正確率（低於 60% 用 `text-incorrect-ink`）、錯題數、已答題數，以及「做錯題」「讀重點」兩顆入口。
+- `src/components/plan/PlanWeakChaptersList.tsx`（新增）：國考與學校考試共用的「章節弱點」清單元件，嚴格使用 `docs/archive/docs-2026-12/ui-system.md` token 與 `LinkButton`，每列依該章所屬考科套用 `data-group`，顯示科目（國考模式）、章節編號與名稱、正確率（低於 60% 用 `text-incorrect-ink`）、錯題數、已答題數，以及「做錯題」「讀重點」兩顆入口。
 - `src/components/plan/PlanDashboardView.tsx`：接入 `subjects`、`chapters`（由既有 server 資料傳入，0 新增查詢），在「各考科進度」與「考卷方格」之間新增「章節弱點」區塊。
 - `src/components/plan/PlanHubView.tsx`：把既有的 `subjects` 與 `chapters` 傳進 `PlanDashboardView`。
 - `src/components/plan/SchoolPlanSection.tsx`：在進行中且已登入的 `SchoolPlanCard` 內（整體進度與所選章節清單之間）新增「章節弱點」內嵌區塊（直接重用 `computeSchoolPlanAnalytics` 結果，不重複掃索引）；未開始作答（0 題）的場次不顯示空白區以保持版面精簡。

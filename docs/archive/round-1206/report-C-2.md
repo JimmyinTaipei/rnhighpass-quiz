@@ -29,7 +29,7 @@
 - `src/app/(site)/dev/mistakes/page.tsx`（新增，僅 `NODE_ENV === "development"`）：比照 `/dev/quiz`、`/dev/practice` 新增我的題本開發預覽（正式環境 404，不查個人資料表），供未登入狀態下驗證與截圖深／淺色題本畫面。
 - `scripts/check-ui.mjs`：新增獨立護欄規則 `hardcodedBW` 明確攔截 `bg-white` 與 `text-black`。
 - `scripts/ui-baseline.json`：更新護欄基準（色碼 `21 → 0`、預設色盤 `27 → 0`、`bg-white`/`text-black` `0 / 0`）。
-- `docs/ui-system.md`：補充 `figure`／`lightbox` token、深色模式設計原則與 `/dev/ui`「淺／深並排」說明。
+- `docs/archive/docs-2026-12/ui-system.md`：補充 `figure`／`lightbox` token、深色模式設計原則與 `/dev/ui`「淺／深並排」說明。
 
 ---
 

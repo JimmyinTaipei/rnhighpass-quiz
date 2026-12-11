@@ -5,7 +5,7 @@ import { SELECT_STYLES } from "@/lib/ui-library";
 
 export const metadata = { title: "UI 對照庫" };
 
-// /dev/ui：UI system 展示頁(docs/ui-system.md)。?style= 保留舊的下拉選單對照；
+// /dev/ui：UI system 展示頁(docs/網站/UI/設計規範.md)。?style= 保留舊的下拉選單對照；
 // ?frame=1 給「淺／深並排」「390px 並排」的 iframe 用；?theme=light|dark 強制該預覽框的外觀模式。
 export default async function UILibraryPage({
   searchParams,

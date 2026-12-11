@@ -7,12 +7,12 @@
 
 | # | 項目 | 結果 | 檔案 |
 |---|---|---|---|
-| 1 | 首頁 Hero 主要動作在左，列為例外 | 做了；`ui-system.md` 第十三節第 5 點加例外，並把原本「待決定」的字樣拿掉 | `docs/ui-system.md` |
+| 1 | 首頁 Hero 主要動作在左，列為例外 | 做了；`ui-system.md` 第十三節第 5 點加例外，並把原本「待決定」的字樣拿掉 | `docs/archive/docs-2026-12/ui-system.md` |
 | 2 | 比較表頁首圖示順序 | 做了；改成 `[匯出 PDF] [回報旗子] [收藏星號]`，兩個表格頁（考題表、知識庫表）共用同一個版面元件，一起改好。實測順序：匯出 PDF、回報錯誤、收藏這張表格 | `TableDetailLayout.tsx` |
-| 3 | 手機頂欄不加放大鏡 | 做了；理由寫進 `ui-system.md` 第十四節 | `docs/ui-system.md` |
+| 3 | 手機頂欄不加放大鏡 | 做了；理由寫進 `ui-system.md` 第十四節 | `docs/archive/docs-2026-12/ui-system.md` |
 | 4 | 卡片內一鍵刪除補確認視窗 | 做了，見下 | 3 個元件 |
 | 5 | 作答頁交卷／離開對話框取消鈕改 `plain` | 做了（現況原本是預設的 `gray`）；另外「切換答案顯示方式」確認視窗的取消鈕也是 `gray`，一起改成 `plain` 讓同檔一致 | `ChapterQuizRunner.tsx` |
-| 6 | `/search` 即時搜尋＋搜尋鈕並存 | 沒改程式；理由寫進 `ui-system.md` 第十四節 | `docs/ui-system.md` |
+| 6 | `/search` 即時搜尋＋搜尋鈕並存 | 沒改程式；理由寫進 `ui-system.md` 第十四節 | `docs/archive/docs-2026-12/ui-system.md` |
 
 ### 第 4 項：確認視窗細節
 

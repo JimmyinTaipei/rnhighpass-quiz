@@ -6,7 +6,7 @@
 //   pnpm cf:rollback             列出主站最近 5 個版本與退回指令（不自動執行）
 //   pnpm cf:upload:exam／cf:publish:exam <版本 ID>／cf:rollback:exam   考場站（SITE_MODE=mock、--env exam）
 //
-// 舊的 pnpm cf:deploy（建置＋直接上線）保留不動。流程說明見 docs/deploy-size-plan.md「部署流程」。
+// 舊的 pnpm cf:deploy（建置＋直接上線）保留不動。流程說明見 docs/網站/基本運作/部署與回復.md「部署流程」。
 
 import { execFileSync, spawn } from "node:child_process";
 import { readFileSync } from "node:fs";

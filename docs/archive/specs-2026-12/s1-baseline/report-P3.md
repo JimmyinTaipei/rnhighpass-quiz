@@ -25,7 +25,7 @@
 - `src/lib/data.ts`：更新內容查詢區塊註解（移除過時的 D4／Supabase 退路說明）
 - `scripts/supabase-usage-audit.mjs`：清空 `CONTENT_ALLOWLIST`（移除 `supabase-source.ts`），`--strict` 正式鎖死 `src/` 不可再出現任何內容表查詢
 - `scripts/verify-static-content.mjs`：改寫為全離線驗證（移除 `supabase-source.ts` 與 `CONTENT_SOURCE`）：驗證 `public/content-data/version.json` 300 檔雜湊與 `quiz-index.json` 同步、執行全部 32 個 `ContentSource` 函式＋跨檔一致＋`devOverlaySource` 透傳、啟動純靜態 `next dev` 驗證頁面渲染與 `/api/tables/`，並提供 `--compare-source` 執行離線 `--from-source` 逐檔與 D7 穩定性比對
-- `docs/new-sitting-import.md`：更新第 0、5 步為 P3 全離線匯出與精簡同步流程，並寫入 S1 P3（`0020_slim_content.sql`）首次上線順序與退回方式
+- `docs/archive/docs-2026-12/new-sitting-import.md`：更新第 0、5 步為 P3 全離線匯出與精簡同步流程，並寫入 S1 P3（`0020_slim_content.sql`）首次上線順序與退回方式
 - `docs/specs/s1-baseline/report-P3.md`：本回報文件
 
 ---
@@ -206,7 +206,7 @@ AFTER ROLLBACK sync_runs max(id): 31
 
 ---
 
-## 4. 上線順序（已同步寫入 `docs/new-sitting-import.md`）
+## 4. 上線順序（已同步寫入 `docs/archive/docs-2026-12/new-sitting-import.md`）
 
 1. **先部署 P3 程式**：合併本分支至 `main` 並部署網站。此時網站已移除 `CONTENT_SOURCE` 與 `supabase-source.ts`，只讀 `public/content-data/`、`content_edits`、個人資料表與 `admin_*` RPC，完全不讀任何將被刪除的欄位或表；已透過本機 `next dev` 連向未套 0020 的正式庫實測 11/11 頁，確認「程式先部署、0020 還沒套」空窗期完全正常。
 2. **維護窗口套用 `database/migrations/0020_slim_content.sql`**：瘦身 `questions`／`tables_`、刪除 10 張表與 2 個 view、改寫 `exam_papers`、並以 `CLUSTER` 回收空間（套完請於 Supabase Dashboard 確認 Database Size 降至 30 MB 以下）。

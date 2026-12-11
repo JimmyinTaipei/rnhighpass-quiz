@@ -37,10 +37,10 @@
 
 ## 三、每批交辦的共同規則（寫進每個 prompt）
 
-1. 先讀 `AGENTS.md`、`docs/ui-system.md`（全文）、`docs/specs/ui-system.md` 第三、五、七節、`docs/specs/question-sources.md` 第〇節
+1. 先讀 `AGENTS.md`、`docs/archive/docs-2026-12/ui-system.md`（全文）、`docs/specs/ui-system.md` 第三、五、七節、`docs/specs/question-sources.md` 第〇節
 2. **只換皮，不換骨**：不改路由、資料查詢、server action、網址參數、localStorage 鍵、元件的 props 介面（除非只是內部用）
 3. 只改指定檔案；需要動共用元件（`src/components/ui/`）時停下來在回報裡寫「需要新增或修改的元件」，不要自己改
-4. 已決定的元件對照（`docs/ui-system.md` 第十一節「元件對照決定」）照做；**沒決定的不要自己決定**，維持原樣並列在回報：
+4. 已決定的元件對照（`docs/archive/docs-2026-12/ui-system.md` 第十一節「元件對照決定」）照做；**沒決定的不要自己決定**，維持原樣並列在回報：
    1. 次要灰按鈕（`pillGray`）外觀還在討論：換成 `Button variant="gray"`，外觀要和現在一樣，不要改顏色
    2. 選單、Toast、骨架、頂欄、側欄不改
 5. 題數文字只用 `src/lib/question-sets.ts` 的函式；看到手拼的「N 題」對照 `question-sources.md` 第〇節，對不到集合的維持原樣並列出
@@ -75,7 +75,7 @@
 
 ## 開工前必讀
 1. AGENTS.md（這個 Next.js 版本和你熟悉的不同，要查 node_modules/next/dist/docs/）
-2. docs/ui-system.md 全文：硬性規則、token 表、元件表、第十一節「元件對照決定」
+2. docs/archive/docs-2026-12/ui-system.md 全文：硬性規則、token 表、元件表、第十一節「元件對照決定」
 3. docs/specs/ui-system.md 第三、五、七節
 4. docs/specs/b2-plan.md 第三節「共同規則」，全部照做
 5. docs/specs/question-sources.md 第〇節（題數寫法）
@@ -136,12 +136,12 @@
 這次做兩件事：第 0 部分補一個元件，第 1 部分是「UI system B2 第 5 組」：知識庫列表、系統頁、類型頁。只換皮，不換骨。
 
 ## 開工前必讀
-同上一批：AGENTS.md、docs/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）、docs/specs/question-sources.md 第〇節「知識庫」表
+同上一批：AGENTS.md、docs/archive/docs-2026-12/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）、docs/specs/question-sources.md 第〇節「知識庫」表
 
 ## 第 0 部分：Textarea（這次允許改 src/components/ui/primitives.tsx，只能加這個元件）
 1. 在 primitives.tsx 的 TextField 旁新增 Textarea：props 與 TextField 對齊（label 必填、hideLabel、hint、error、rows），外觀與 TextField 相同（16px text-base、border-line-strong、bg-card、FOCUS、rounded-btn），錯誤時與 TextField 同樣的紅框與說明
 2. src/components/dev/UiGallery.tsx 的表單區塊加 Textarea 的一般、有提示、錯誤、停用四種狀態
-3. docs/ui-system.md 元件表 TextField 那一列加上 Textarea
+3. docs/archive/docs-2026-12/ui-system.md 元件表 TextField 那一列加上 Textarea
 4. src/components/report/ReportForm.tsx 的原生 <textarea> 換成 Textarea，送出流程不動
 
 ## 第 1 部分：範圍（只改這些檔）
@@ -187,7 +187,7 @@ Neon 回報第 4 點的決定：
 這次是「UI system B2 第 6a 組」：比較表清單、表格頁，加上上一批剩下的知識庫小零件。只換皮，不換骨。
 
 ## 開工前必讀
-同前兩批：AGENTS.md、docs/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）與五之一、五之三（前兩批的決定，照同樣原則）、docs/specs/question-sources.md 第〇節「其他」表
+同前兩批：AGENTS.md、docs/archive/docs-2026-12/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）與五之一、五之三（前兩批的決定，照同樣原則）、docs/specs/question-sources.md 第〇節「其他」表
 
 ## 範圍（只改這些檔）
 - src/app/(site)/tables/page.tsx、tables/[tableId]/page.tsx、tables/knowledge/[tableId]/page.tsx
@@ -229,7 +229,7 @@ Neon 回報第 4 點的決定：
 這次做兩件事：第 0 部分修第 3 批的兩處，第 1 部分是「UI system B2 第 8 組」：我的題本、收藏、列印頁。只換皮，不換骨。
 
 ## 開工前必讀
-同前幾批：AGENTS.md、docs/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）與五之一、五之三、五之五（前幾批的決定）、docs/specs/question-sources.md 第〇節
+同前幾批：AGENTS.md、docs/archive/docs-2026-12/ui-system.md、docs/specs/ui-system.md 第三、五、七節、docs/specs/b2-plan.md 第三節（全部照做）與五之一、五之三、五之五（前幾批的決定）、docs/specs/question-sources.md 第〇節
 
 ## 第 0 部分：第 3 批修正
 1. src/app/(site)/tables/[tableId]/page.tsx：PageHeader 的 title 包一層 <span className="text-subj-deep">（照 src/components/subjects/ChapterGrid.tsx 的寫法），大標恢復考科色

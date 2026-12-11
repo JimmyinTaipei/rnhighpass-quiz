@@ -10,7 +10,7 @@
 - `database/scripts/export_static_content.py`：新增靜態內容匯出腳本，從 Supabase 唯讀匯出 `public/content-data/` 全部 JSON，鍵排序與順序固定、單檔 5 MB 防呆、雜湊未變時維持 `version.json` 逐位元穩定（D6、D7）
 - `database/scripts/export_all_static.sh`：新增一鍵匯出腳本，依序執行 `export_quiz_index.py`、`export_search_index.py`、`export_mock_papers.py`、`export_static_content.py`
 - `database/scripts/sync_all.py`：結尾補上執行 `./database/scripts/export_all_static.sh` 後再建置部署的提示
-- `docs/new-sitting-import.md`：更新第 5、6 步同步後匯出與模擬考站流程說明，改為呼叫 `export_all_static.sh`
+- `docs/archive/docs-2026-12/new-sitting-import.md`：更新第 5、6 步同步後匯出與模擬考站流程說明，改為呼叫 `export_all_static.sh`
 - `src/lib/public-data.ts`：抽出通用的 `readPublicData(base, rel)`（Cloudflare Workers 走 `ASSETS` binding、本機／建置期讀磁碟）
 - `src/lib/knowledge/data-files.ts`：改呼叫 `readPublicData("/knowledge-data/", rel)`，行為不變
 - `src/lib/content/types.ts`：定義 `ContentSource` 統一介面與靜態 JSON 資料型別

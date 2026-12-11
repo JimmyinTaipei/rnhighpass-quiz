@@ -46,7 +46,7 @@
 4. 考場站對應的 `cf:upload:exam`／`cf:publish:exam`（`--env exam`、`SITE_MODE=mock`）
 5. 需要的 `NODE_OPTIONS=--max-old-space-size=8192`、`CLOUDFLARE_ACCOUNT_ID` 照 `cf:deploy:exam` 的寫法放進指令
 6. 指令寫在 `scripts/` 的小腳本或直接寫在 package.json 都可以，選比較好讀的
-7. 更新 `docs/deploy-size-plan.md`（或部署相關文件）：新流程三步、什麼時候用 `cf:deploy`、退回方式
+7. 更新 `docs/archive/docs-2026-12/deploy-size-plan.md`（或部署相關文件）：新流程三步、什麼時候用 `cf:deploy`、退回方式
 
 實測：用新的 `cf:upload` 上傳兩次預覽版（第一次是改動後的基準，第二次只改一題詳解再上傳，量完還原），記錄上傳檔數與秒數，和 12-08 的約 2,300 檔／161 秒比較；**不要執行 `cf:publish`**
 

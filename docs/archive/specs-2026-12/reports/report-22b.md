@@ -35,7 +35,7 @@
 | 做題統計 | 各章列表先列正確率最低的 6 章，「展開全部 N 章」展開後依章節順序 | 新 `dashboard/ChapterAccuracyList.tsx`；`/stats`、`/dev/stats` 共用 |
 | 考試目標 | 弱點章節前 5 章＋「顯示更多（還有 N 章）」，最多 15 章；標題「前 5 章」字樣改掉。已結束區原本就收合 | `PlanWeakChaptersList.tsx`、`plans.ts`（加 `limit` 參數與 `PLAN_WEAK_CHAPTER_EXPANDED_LIMIT = 15`） |
 | 加到主畫面說明 | iPhone／iPad／Android 三個分頁籤，依裝置預設選（iPadOS 用觸控點數判斷）；`?d=` 或 `#ipad` 可指定；原本的跳轉膠囊拿掉 | 新 `guide/DeviceGuideTabs.tsx` |
-| 規則文件 | `ui-system.md` 第十五節「長清單」 | `docs/ui-system.md` |
+| 規則文件 | `ui-system.md` 第十五節「長清單」 | `docs/archive/docs-2026-12/ui-system.md` |
 
 ## 規格外或偏離規格的地方（請留意）
 

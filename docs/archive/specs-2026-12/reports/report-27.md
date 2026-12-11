@@ -22,7 +22,7 @@
 | `src/components/reading/ReadingSidebar.tsx`、`ChapterPicker.tsx`、`src/app/(site)/chapters/[chapterId]/page.tsx` | 27d：登記固定去處；◎期中考從下拉鈕移到章標題右側 |
 | `src/lib/quiz-utils.ts`、`src/lib/chain-store.ts`、`src/components/quiz/QuestionCard.tsx` | 27e：種子洗牌（題號＋造訪種子）、種子存 sessionStorage |
 | `scripts/test-bar-chart.ts`（新）、`scripts/test-quiz-utils.ts`、`scripts/shot.mjs` | 測試；shot.mjs 新增 `evalOnLoad`（載入前注入腳本，拿來假裝登入拍期中考標記） |
-| `docs/ui-system.md` | 第十六節更新；新增第十七節「圖表」、第十八節「返回鍵」 |
+| `docs/archive/docs-2026-12/ui-system.md` | 第十六節更新；新增第十七節「圖表」、第十八節「返回鍵」 |
 
 ## 二、驗收逐項
 

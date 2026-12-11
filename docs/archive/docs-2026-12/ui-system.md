@@ -1,6 +1,6 @@
 # UI system 規範
 
-> 建立：2026-11-13（B1 基礎）｜規格與施工順序：[specs/ui-system.md](archive/specs-2026-12/ui-system.md)｜仿後醫 `postmed-qbank/docs/UI規範.md`
+> 建立：2026-11-13（B1 基礎）｜規格與施工順序：[specs/ui-system.md](../specs-2026-12/ui-system.md)｜仿後醫 `postmed-qbank/docs/UI規範.md`
 > 給之後接手做畫面的模型看。讀完這份，再開本機 `/dev/ui` 看一遍，就能做出和現有畫面一致的新頁面
 > 舊的 [ui-library.md](ui-library.md)（下拉選單對照）已併入本文件第八節
 
@@ -138,7 +138,7 @@ export default async function MistakesPage() {
 - 繁體中文，標點用全形；句尾不加句號
 - 按鈕用動詞：「開始測驗」「匯出 PDF」「再試一次」。不用「確定」「OK」
 - 錯誤訊息說發生什麼事＋接下來怎麼辦：「讀不到題目。請確認網路連線，或稍後再試」。不寫「發生錯誤」
-- 題數與來源用語依 [question-sources](specs/question-sources.md) 第三節；數字旁一律有單位
+- 題數與來源用語依 [question-sources](../../specs/question-sources.md) 第三節；數字旁一律有單位
 - 空狀態給下一步，不只寫「沒有資料」
 
 ## 六、什麼不准做

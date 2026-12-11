@@ -1,6 +1,6 @@
 import type { MotionProps } from "motion/react";
 
-// 主站的動態規則(docs/motion-audit-2026-10-28.md)：
+// 主站的動態規則(docs/網站/UI/動態效果.md)：
 // 進場「先快後慢」、出場比進場快一點；怎麼進來就怎麼出去；只動 transform 與 opacity。
 // CSS 那邊同一組值在 globals.css 的 --ease-* / --dur-*。
 

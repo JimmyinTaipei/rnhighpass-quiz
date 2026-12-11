@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 // 長條圖欄（批次 27c）：數字放在長條裡面（貼底，所有數字同一高度、使用者 12-09）；長條太矮放不下時才放在長條上方。
 // 這個檔案沒有 "use client"：server 元件可以直接用。
-// 規則：docs/ui-system.md「圖表」。數字用 text-ink（使用者 12-09 要淺一點；比 ink-strong 淺一階）：
+// 規則：docs/網站/UI/設計規範.md「圖表」。數字用 text-ink（使用者 12-09 要淺一點；比 ink-strong 淺一階）：
 // 對灰色與各考科、品牌 accent 長條皆 ≥ 3.5:1。text-ink-muted 在彩色長條上只有 1.7–2.3:1，不能用。
 
 /**

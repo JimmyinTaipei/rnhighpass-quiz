@@ -23,7 +23,7 @@ const COLLAPSED_COUNT = 6;
 
 /**
  * 各章正確率與涵蓋率（做題統計頁）。章多的科先只列正確率最低的 6 章（沒作答過的章排在後面補滿），
- * 其餘按「展開全部 N 章」，展開後依章節順序列出。長清單規則見 docs/ui-system.md。
+ * 其餘按「展開全部 N 章」，展開後依章節順序列出。長清單規則見 docs/網站/UI/設計規範.md。
  */
 export function ChapterAccuracyList({ rows }: { rows: ChapterAccuracyRow[] }) {
   const [expanded, setExpanded] = useState(false);

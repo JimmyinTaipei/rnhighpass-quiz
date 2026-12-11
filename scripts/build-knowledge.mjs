@@ -36,7 +36,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = path.join(ROOT, "content/knowledge");
 const OUT_DIR = path.join(ROOT, "src/data/knowledge");
 // 文章全文與搜尋索引放靜態資產,執行時才讀(見 src/lib/knowledge/data-files.ts);
-// 打包進 Worker 會超過 Cloudflare 64 MiB 上限(2026-10-27,docs/deploy-size-plan.md)
+// 打包進 Worker 會超過 Cloudflare 64 MiB 上限(2026-10-27,docs/網站/基本運作/部署與回復.md)
 const DATA_DIR = path.join(ROOT, "public/knowledge-data");
 const CREDITS_FILE = path.join(ROOT, "public/knowledge-images/credits.json");
 const LABELS_DIR = path.join(ROOT, "public/knowledge-images/labels");

@@ -22,7 +22,7 @@
   - `node scripts/verify-static-content.mjs --data-only`：300/300 SHA-256 相符、9,210 題同步、162/162 章 `chapter-outline.json` 一致（總差 0）、`question-slots.json` `115-3` 133 題次、資料層 4,198/4,198 組通過、0 失敗。
 - **跟規格不同處**：
   - 額外讓 `scripts/section-questions/apply.py` 合併既有的純 `ids` 題槽，避免 `question-slots.json`（打包進 Worker）隨未來梯次膨脹；並在 `export_all_static.sh` 一併納入同源的 `export_cross_placement.py`、`export_knowledge_questions.py` 與 `chapter-section-map.mjs`。
-- **要決定的事**：無阻擋事項（後續整理文件時可順手精簡 `docs/new-sitting-import.md` 第五節已整併進 `export_all_static.sh` 的手動指令）。
+- **要決定的事**：無阻擋事項（後續整理文件時可順手精簡 `docs/archive/docs-2026-12/new-sitting-import.md` 第五節已整併進 `export_all_static.sh` 的手動指令）。
 
 ---
 

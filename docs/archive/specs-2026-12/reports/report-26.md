@@ -39,7 +39,7 @@
 - `MockExamSession`：確認頁「確定」前，主站未登入且這台裝置沒看過 → 跳提示卡；看過之後鈕下方一行小字「登入可儲存作答紀錄」
 - `DeleteMyData`、`logout-cleanup`：拿掉已不需要的訪客目標清除與註解（換帳號判斷本來就沒有目標部分，只剩註解）
 - `privacy/page.tsx`：「考試目標」與「存在這台裝置的資料」兩段改寫，刪掉「未登入的考試目標」那一項
-- `docs/ui-system.md`：補「未登入規則」一段、刪掉「未登入建立的考試目標」的刪除確認舉例；`docs/external-review.md` 第 1 步改成新流程
+- `docs/archive/docs-2026-12/ui-system.md`：補「未登入規則」一段、刪掉「未登入建立的考試目標」的刪除確認舉例；`docs/external-review.md` 第 1 步改成新流程
 - `scripts/test-archived-plan.ts`：只留排序測試（訪客解析與本機流程測試隨功能移除）
 - 註解同步：`site/layout.tsx`、`page.tsx`、`HomeDashboardView`、`HomeFirstVisit`、`plans.ts`
 

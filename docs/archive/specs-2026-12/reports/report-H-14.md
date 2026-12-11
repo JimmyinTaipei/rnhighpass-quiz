@@ -16,7 +16,7 @@
 - `src/components/learn/KnowledgePanel.tsx`：手機底部抽屜最大高度扣除 `--chrome-top`，`md` 以上右側面板改用 `md:pt-(--chrome-top)`
 - `src/components/print/PrintToolbar.tsx`：列印工具列改實心 `bg-card` 並讓開 `--chrome-top`
 - `src/components/notebook/NotebookList.tsx`：選取模式黏性列手機改為 `top-[calc(3rem+var(--chrome-top))]`
-- `docs/ui-system.md`：更新頂端安全區表格並補第十二節「頂端霧化帶（`--chrome-top`）」
+- `docs/archive/docs-2026-12/ui-system.md`：更新頂端安全區表格並補第十二節「頂端霧化帶（`--chrome-top`）」
 - `docs/test-walkthrough.md`：T9 補上 `T9-10`（iPad 主畫面實機霧化帶驗收）
 
 ## 2. 驗收逐項結果

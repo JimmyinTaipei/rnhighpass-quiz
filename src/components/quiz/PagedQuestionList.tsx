@@ -57,7 +57,7 @@ function groupLabel(group: number, total: number, size: number): string {
  * - 點題號：自動切到那一組並捲到該題
  * - 看過的組不會卸載（只是隱藏），所以切來切去，已經作答的題卡不會被重置
  * - 目前分組記在網址 `?g=`；用 replaceState 寫入，所以離開頁面再按返回會回到同一組
- * 規則見 docs/ui-system.md「長清單」
+ * 規則見 docs/網站/UI/設計規範.md「長清單」
  */
 export function PagedQuestionList({
   items,

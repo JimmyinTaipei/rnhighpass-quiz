@@ -1,6 +1,6 @@
 "use client";
 
-// /dev/ui：UI system 展示頁(docs/ui-system.md)。每個元件的每種狀態都放這裡；
+// /dev/ui：UI system 展示頁(docs/網站/UI/設計規範.md)。每個元件的每種狀態都放這裡；
 // 新增元件時先加到這裡，再拿去頁面用。只在本機 dev 開得到。
 
 import { usePathname } from "next/navigation";

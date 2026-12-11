@@ -112,7 +112,7 @@ Cloudflare 判斷要不要上傳，是看**檔案內容**的雜湊（內容的 b
 - 寫在 `scripts/cf-deploy.mjs`，package.json 只放一行呼叫，比較好讀
 - `NODE_OPTIONS=--max-old-space-size=8192`、`CLOUDFLARE_ACCOUNT_ID` 照 `cf:deploy:exam` 的值自動帶；shell 已經設了就用 shell 的（8 GB Mac 可先 export 6144）
 - 沒設金鑰時 `cf:upload` 會先印警告，但還是照常上傳
-- `docs/deploy-size-plan.md` 文末新增「部署流程（批次 17）」：事前準備、三步流程、什麼時候還用 `cf:deploy`、退回方式、為什麼能少傳
+- `docs/archive/docs-2026-12/deploy-size-plan.md` 文末新增「部署流程（批次 17）」：事前準備、三步流程、什麼時候還用 `cf:deploy`、退回方式、為什麼能少傳
 
 ## 四、安全性檢查
 

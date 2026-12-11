@@ -15,7 +15,7 @@ interface ConfirmDialogProps {
   message: React.ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
-  /** 刪除、清除這類破壞性動作改紅色（規則：docs/ui-system.md 第十三節） */
+  /** 刪除、清除這類破壞性動作改紅色（規則：docs/網站/UI/設計規範.md「介面決策」） */
   danger?: boolean;
   onConfirm: () => void;
   onCancel: () => void;

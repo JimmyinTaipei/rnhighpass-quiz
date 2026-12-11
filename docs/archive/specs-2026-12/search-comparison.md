@@ -46,7 +46,7 @@
 
 ## 實作順序（假設第 10 項採用）
 
-1. 匯出腳本：分科題目搜尋包（題幹、選項、考點、詳解純文字）、章節筆記、比較表，跟 `export_quiz_index.py` 一起跑；新梯次匯入流程（docs/new-sitting-import.md）要補這一步
+1. 匯出腳本：分科題目搜尋包（題幹、選項、考點、詳解純文字）、章節筆記、比較表，跟 `export_quiz_index.py` 一起跑；新梯次匯入流程（docs/archive/docs-2026-12/new-sitting-import.md）要補這一步
 2. Worker＋hook（照後醫 `search.ts`／`search.worker.ts` 的結構，加 NFKC、多詞 AND、排序）
 3. 畫面：搜尋框（IME）、科目膠囊＋命中數、分類分頁＋命中數、結果列、再顯示更多、更多篩選
 4. 舊的 server 查詢（`search-data.ts` 的題目、筆記）移除；知識庫靜態索引改由同一個 Worker 查

@@ -1,7 +1,7 @@
 # 規格 S1：題目內容靜態化（方案三）
 
 > 建立：2026-12-04（Opus 規劃、審核）｜實作：Antigravity Neon（high／extra high）
-> 背景與為什麼這樣做：[database-guide.md](../database-guide.md) 第七到十一節（給使用者看的白話版）
+> 背景與為什麼這樣做：[database-guide.md](../docs-2026-12/database-guide.md) 第七到十一節（給使用者看的白話版）
 > 總規劃：[launch-plan.md](../launch-plan.md)（工作包 S1）
 > 本文件寫給實作的模型：照第五節的工作包順序做，每包做完照第七節回報，**等 Opus 審過才做下一包**
 
@@ -103,7 +103,7 @@ PY=/Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/database/.venv/bin/pyth
 3. **建置時預先產生的頁**（`/learn/[slug]`、`/tables/knowledge/[tableId]`）：建置時也改讀靜態檔，建置不再需要連 Supabase 讀內容
 4. **流程**：
    1. 新增 `database/scripts/export_all_static.sh`：依序跑 `export_quiz_index.py`、`export_search_index.py`、`export_mock_papers.py`、`export_static_content.py`
-   2. 更新 `docs/new-sitting-import.md` 與 `sync_all.py` 結尾的提示：同步完要跑這支、再部署
+   2. 更新 `docs/archive/docs-2026-12/new-sitting-import.md` 與 `sync_all.py` 結尾的提示：同步完要跑這支、再部署
 5. **驗證腳本** `scripts/verify-static-content.mjs`（P1 驗收的核心）：
    1. 資料相等：對 Supabase 逐一呼叫 `supabase-source` 與 `static-source` 的每個函式，比對結果完全相同。範圍：全部題目（依考卷）、全部章節、全部比較表、全部疾病標籤、30 組隨機的 `getQuestionsForScope` 條件
    2. 頁面相同：同一份程式開兩個 dev server（`CONTENT_SOURCE=supabase` 與 `static`），抓下列頁面，去掉 nonce、時間戳後比對 HTML 文字：首頁、科目頁 ×3、章節頁 ×10（含題數最多的 3 章）、章節做題頁 ×3、`/tables` 與比較表頁 ×5、疾病標籤頁 ×3、知識頁 ×5、列印頁 ×2、`/quiz` 設定頁。需要登入的頁用未登入狀態比
@@ -190,7 +190,7 @@ P1、P4 上線就拿到九成的效果（流量）；P2、P3 是把 Supabase 空
 
 ## 八、之後才做：D1（畫線、筆記）
 
-不在本規格範圍。要做時另寫規格，原則已定：資料放 Cloudflare D1（和後醫題庫共用帳號的 5 GB，後醫上限 1 GB）、登入仍用 Supabase、Worker 驗 Supabase 的登入憑證後才讀寫、每人有上限（[supabase-budget](../supabase-budget.md) 第三、四節）
+不在本規格範圍。要做時另寫規格，原則已定：資料放 Cloudflare D1（和後醫題庫共用帳號的 5 GB，後醫上限 1 GB）、登入仍用 Supabase、Worker 驗 Supabase 的登入憑證後才讀寫、每人有上限（[supabase-budget](../docs-2026-12/supabase-budget.md) 第三、四節）
 
 ## 九、容量（3,000 位使用者）
 

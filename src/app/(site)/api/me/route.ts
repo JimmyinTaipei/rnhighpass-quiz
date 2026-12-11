@@ -6,7 +6,7 @@ import { getUserPlans } from "@/lib/plan-data";
 import type { Viewer } from "@/components/viewer/ViewerProvider";
 
 // 目前使用者(登入、名稱、admin、dev mode、進行中目標摘要)。外框與考題卡在瀏覽器端讀這支,
-// 讓知識頁可以預先產生成靜態頁,不必每次請求都讀 cookie(docs/deploy-size-plan.md)。
+// 讓知識頁可以預先產生成靜態頁,不必每次請求都讀 cookie(docs/網站/基本運作/部署與回復.md)。
 export const dynamic = "force-dynamic";
 
 const noStore = { "Cache-Control": "private, no-store" };

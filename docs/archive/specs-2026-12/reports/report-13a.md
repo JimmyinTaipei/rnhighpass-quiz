@@ -72,4 +72,4 @@
 
 ## 6. 需要 Opus 或使用者決定的事
 
-- 無阻擋事項。提醒：`docs/new-sitting-import.md` 第五節原本將 `resolve_knowledge_questions.py`、`export_knowledge_questions.py` 與 `section-questions` 列在 `export_all_static.sh` 之後手動執行，現已全部整合進 `export_all_static.sh`（若之後整理文件可順手精簡該節說明）。
+- 無阻擋事項。提醒：`docs/archive/docs-2026-12/new-sitting-import.md` 第五節原本將 `resolve_knowledge_questions.py`、`export_knowledge_questions.py` 與 `section-questions` 列在 `export_all_static.sh` 之後手動執行，現已全部整合進 `export_all_static.sh`（若之後整理文件可順手精簡該節說明）。

@@ -7,8 +7,8 @@
 
 ## 一、規則寫入文件
 
-- 已於 `docs/ui-system.md` 新增「十三、按鈕位置（批次 21a，2026-12-08）」，收錄全部 5 條規則（主要在右次要在左、表單送出放右下角、確認視窗確定在右取消在左且刪除類改 `danger` 並預設焦點在取消、方向性成對按鈕照方向、例外需寫明理由）。
-  - 備註：規格文首寫 `docs/specs/ui-system.md`，但現行 UI 規範檔為 `docs/ui-system.md`（`docs/specs/ui-system.md` 為早期 B 規格草案），故直接寫入 `docs/ui-system.md`。
+- 已於 `docs/archive/docs-2026-12/ui-system.md` 新增「十三、按鈕位置（批次 21a，2026-12-08）」，收錄全部 5 條規則（主要在右次要在左、表單送出放右下角、確認視窗確定在右取消在左且刪除類改 `danger` 並預設焦點在取消、方向性成對按鈕照方向、例外需寫明理由）。
+  - 備註：規格文首寫 `docs/specs/ui-system.md`，但現行 UI 規範檔為 `docs/archive/docs-2026-12/ui-system.md`（`docs/specs/ui-system.md` 為早期 B 規格草案），故直接寫入 `docs/archive/docs-2026-12/ui-system.md`。
 
 ---
 

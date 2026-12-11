@@ -43,7 +43,7 @@ const anchorHref = (subjectId: string, id: string) =>
  * 主要章節顯示一般卡片；次要章節顯示同一張表的「連結卡」，點下去跳回主要章節那張(並高亮)。
  */
 export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }: TablesBrowserProps) {
-  // 每章一個可收合區塊：預設只展開第一章（長清單規則，docs/ui-system.md）；展開狀態不存。
+  // 每章一個可收合區塊：預設只展開第一章（長清單規則，docs/網站/UI/設計規範.md）；展開狀態不存。
   // 第一章如果只有連結卡、沒有自己的表（例如內外 Ch01），就改展開第一個有表的章
   const [openKeys, setOpenKeys] = useState<ReadonlySet<string | number>>(() => {
     const first = sections.find((s) => s.primary.length > 0) ?? sections[0];

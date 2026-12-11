@@ -23,7 +23,7 @@
 
    規則：accent 只用於邊框/色塊/選中態；文字一律用 deep。
    主要按鈕(pillSubject)是 mid 底＋ink 字：保留粉彩底色，字改同色系深色(對比 8:1 以上)，
-   不用白字(白字在粉彩底上只有 2.3–3.2:1，見 docs/ui-audit-2026-10-28.md H1)。
+   不用白字(白字在粉彩底上只有 2.3–3.2:1，見 docs/archive/docs-2026-12/ui-audit-2026-10-28.md H1)。
 
    機制：這些是「純 CSS 變數」，由下面的 @theme inline 包成
    bg-subj-light / text-subj-deep 等 utility。因為 @theme inline 產生的是
@@ -104,7 +104,7 @@
   --color-incorrect-bg-strong: #F7D4D3; /* 自己選錯的選項：比 incorrect-bg 深，和灰色選項分得開 */
   --color-incorrect-text: #791F1F;
 
-  /* ===== UI system 新增(docs/ui-system.md、docs/archive/specs-2026-12/ui-system.md 第四節) ===== */
+  /* ===== UI system 新增(docs/網站/UI/設計規範.md、docs/archive/specs-2026-12/ui-system.md 第四節) ===== */
   --color-line-strong: #868C99;   /* 輸入框、勾選框外框：白底 3.4:1 */
   --color-warning-bg: #FCF1DC;
   --color-warning-ink: #6B4406;
@@ -171,7 +171,7 @@
   }
 }
 
-/* 動態 token(docs/motion-audit-2026-10-28.md)：JS 那邊同一組值在 src/lib/motion.ts */
+/* 動態 token(docs/網站/UI/動態效果.md)：JS 那邊同一組值在 src/lib/motion.ts */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* 先快後慢：出現、消失、一般介面 */
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* iOS 抽屜：底部、側邊面板 */

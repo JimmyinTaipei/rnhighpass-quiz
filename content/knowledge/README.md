@@ -190,7 +190,7 @@ pathogens:
 - 表格整張左右捲動、有色表頭與白底內容；手機僅滑動閱讀、表頭直接收藏，桌機可用表頭按鈕放大閱讀（表格本身不觸發開啟），獨立網址為 `/tables/knowledge/表格ID`
 - 修改表格不會改變收藏；移除表格後，讀者仍可在「我的題本 › 表格」移除失效收藏
 - 初次補標記工具為 `node scripts/identify-knowledge-tables.mjs`（預設 dry-run；`--write` 寫入），不會重新編號已標記表格
-- 實作、驗收及後續合併順序見 [knowledge-tables.md](../../docs/knowledge-tables.md)
+- 目前的表格識別、閱讀與收藏見 [知識庫表格](../../docs/知識庫/表格.md)
 
 ## 連結與嵌入
 

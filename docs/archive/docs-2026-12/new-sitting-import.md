@@ -123,7 +123,7 @@ node scripts/build-knowledge.mjs
 - 主站「歷年考題模擬」改讀 `public/content-data/` 靜態檔，跑完 `export_all_static.sh` 並部署主站就會出現新梯次
 - 模擬考站(exam.rnhighpass.com)：`database/scripts/export_mock_papers.py` 的 `SITTINGS` 加新梯次(目前放最近 3 梯)，跑完 `export_all_static.sh` 後另外部署 exam 站
 - 主站部署照 [deploy-size-plan.md](deploy-size-plan.md)，commit 網站 repo
-- 更新 [knowledge-progress.md](knowledge-progress.md) 的「目前狀態」(題數、涵蓋)
+- 更新 [knowledge-progress.md](../../knowledge-progress.md) 的「目前狀態」(題數、涵蓋)
 
 ## 7. 更正答案出來之後
 

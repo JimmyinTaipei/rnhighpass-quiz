@@ -6,7 +6,7 @@ import { Button, ListCard } from "@/components/ui/primitives";
 
 /**
  * 分組清單的收合：超過 `limit` 列時先顯示前 `limit` 列，下面一顆「展開其餘 N 篇」。
- * 長清單規則（docs/ui-system.md「長清單」）：卡片或連結清單的分組超過 5 項，先顯示前 5 項。
+ * 長清單規則（docs/網站/UI/設計規範.md「長清單」）：卡片或連結清單的分組超過 5 項，先顯示前 5 項。
  * 列本身由 server 元件組好再傳進來（`children`），展開狀態不存。
  */
 export function ExpandableRows({

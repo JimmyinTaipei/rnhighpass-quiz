@@ -18,7 +18,7 @@
 - `src/lib/admin-stats.ts`：新常數 `NEVER_USED_BUCKET`
 - `src/components/admin/AdminAnalyticsView.tsx`：「最後活躍距今」長條圖濾掉「從沒用過」，下方多一張 `StatTile`「只登入、沒用過 N 人」；`loginOnly === null` 時不畫
 - `src/app/(site)/admin/analytics/page.tsx`、`src/app/(site)/dev/admin-analytics/page.tsx`：傳 `loginOnly`（dev 頁預設 23，`?loginonly=0` 看隱藏的樣子）
-- `docs/database-migrations.md`：加 0026 一列（未套用 ⬜）
+- `docs/archive/docs-2026-12/database-migrations.md`：加 0026 一列（未套用 ⬜）
 
 「回報處理完」維持 `resolved`＋`wontfix`，沒有改。
 
@@ -59,7 +59,7 @@ ALL 5 TESTS PASSED — rolling back transaction
 - `src/app/(site)/page.tsx`：整頁重排；`?demo-dashboard=1`（與 `?demo-plan=` 併用）；metadata title 改 `{ absolute: "多保命護理測驗" }`（layout 的 template 會再加「｜多保命護理測驗」，不用 absolute 會重複）
 - `src/app/layout.tsx` 第 26 行舊名改「多保命護理測驗」
 - `src/components/plan/HomePlanCard.tsx`、`src/components/home/FirstVisitCard.tsx`：拿掉 `max-w-md`
-- `src/components/dev/UiGallery.tsx`（`/dev/ui` 加 DashCard 展示）、`docs/ui-system.md`（新增第十六節「Dashboard 卡片」；第十三節「首頁 Hero 主要動作放左」的例外取消，因為 Hero 已經沒有了）
+- `src/components/dev/UiGallery.tsx`（`/dev/ui` 加 DashCard 展示）、`docs/archive/docs-2026-12/ui-system.md`（新增第十六節「Dashboard 卡片」；第十三節「首頁 Hero 主要動作放左」的例外取消，因為 Hero 已經沒有了）
 
 刪除（已無人引用）：`HomeHeroActions.tsx`、`HomeHeroActionsView.tsx`、`HomeReviewCard.tsx`、`HomeDashboardCard.tsx`
 

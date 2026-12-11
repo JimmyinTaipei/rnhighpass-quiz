@@ -80,7 +80,7 @@ npx next typegen && npx tsc --noEmit && pnpm lint && node scripts/check-ui.mjs &
 ## 五、跟本文件不同的地方與原因
 
 - 無偏離規格。實作細節補充兩點：
-  1. **按鈕視覺層級**：依 `docs/ui-system.md`「一個畫面只有一顆 primary 或 subject」規範，首頁主按鈕維持保留給「開始讀書」，三選一卡片改用兩顆 `LinkButton variant="soft"`（「準備國考」「準備學校考試」）＋一顆 `Button variant="gray"`（「先逛逛」）與右上 `IconButton` 關閉鈕。
+  1. **按鈕視覺層級**：依 `docs/archive/docs-2026-12/ui-system.md`「一個畫面只有一顆 primary 或 subject」規範，首頁主按鈕維持保留給「開始讀書」，三選一卡片改用兩顆 `LinkButton variant="soft"`（「準備國考」「準備學校考試」）＋一顆 `Button variant="gray"`（「先逛逛」）與右上 `IconButton` 關閉鈕。
   2. **無閃爍呈現**：因 `localStorage` 僅存在於瀏覽器端，元件以 `useIsClient()` ＋ `useSyncExternalStore` 的 SSR 快照（預設不顯示）避免 hydration mismatch 與回訪使用者閃現卡片。
 
 ---

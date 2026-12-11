@@ -36,7 +36,7 @@
 | — | 錯題本匯出列印 | ⭐⭐ |
 | — | **國考趨勢分析頁**（各科每年題數、章節熱度圖、升溫／降溫排行），Neon 製作，[計畫](specs/exam-trends-plan.md) | ⭐⭐⭐ |
 | 23a | 知識頁兩套題數標示：頁首「依章節對照」、段落「本段練習」 | ⭐⭐ |
-| 23b | 知識頁考題逐題分配（先試辦糖尿病），見 [紀錄](knowledge-question-alignment.md) | ⭐⭐ |
+| 23b | 知識頁考題逐題分配（先試辦糖尿病），見 [紀錄](知識庫/與題目對照.md) | ⭐⭐ |
 | X7 | PDF 題本的考點卡改用知識頁重點摘要 | ⭐⭐ |
 | K16 | 知識頁細分（例：凝血檢驗 → INR、aPTT 各自一頁） | ⭐⭐ |
 | K4 | 知識庫系統頁依主題分組 | ⭐⭐ |
@@ -46,7 +46,7 @@
 | 13 | 科目、知識頁依大標題左右滑動，見 [細節](specs/ideas-later.md) | ⭐⭐ |
 | 15 | 管理員統計後續（收藏排行、備份狀態、長期未使用帳號），見 [細節](specs/ideas-later.md) | ⭐ |
 | 16 | 節日主題（第一個：2027 春節），見 [細節](specs/ideas-later.md) | ⭐ |
-| — | 基本反爬蟲：Cloudflare 後台設定（使用者自己操作，步驟見 [cloudflare-anti-crawl](cloudflare-anti-crawl.md)）；發布後關 workers.dev 網址 | ⭐⭐ |
+| — | 基本反爬蟲：Cloudflare 後台設定（使用者自己操作，步驟見 [cloudflare-anti-crawl](網站/基本運作/部署與回復.md)）；發布後關 workers.dev 網址 | ⭐⭐ |
 | — | **發布後**：`exam.rnhighpass.com` 改成轉到 `quiz.rnhighpass.com/mock-exam`（使用者 12-09） | ⭐⭐⭐ |
 | — | 資源分享頁（推薦的 AI 教學網站等，放 `/guide` 或「更多＆設定」） | ⭐ |
 | — | 5～7 月國考旺季：AI 改編模擬考＋兌換碼活動，見 [細節](specs/ideas-later.md) | ⭐ |
