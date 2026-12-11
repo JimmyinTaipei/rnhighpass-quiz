@@ -1,5 +1,6 @@
 "use client";
 
+import { useUiBase } from "./UiGallery";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
@@ -58,6 +59,7 @@ function SelectExample({ style, name, label, options, disabled }: { style: Selec
 }
 
 export function SelectLibrary({ style }: { style: SelectStyle }) {
+  const base = useUiBase();
   const current = SELECT_STYLES.find((entry) => entry.id === style)!;
   const [narrow, setNarrow] = useState(false);
   const [disabled, setDisabled] = useState(false);
@@ -69,7 +71,7 @@ export function SelectLibrary({ style }: { style: SelectStyle }) {
     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink">先比較下拉選單與套用按鈕的整組搭配。這裡的操作只使用預覽資料，不會變更正式搜尋或作答紀錄；之後新增樣式也集中在這裡。</p>
     <div className="mt-8 grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside><h2 className="mb-3 text-sm font-semibold text-ink">下拉選單 / 四種方向</h2><nav aria-label="下拉選單樣式" className="space-y-2">
-        {SELECT_STYLES.map((entry, index) => <Link key={entry.id} href={`/dev/ui?style=${entry.id}`} aria-current={style === entry.id ? "page" : undefined} className={`block rounded-card border p-4 focus-visible:outline-2 focus-visible:outline-accent ${style === entry.id ? "border-deep bg-light" : "border-card-border bg-card hover:bg-surface-hover"}`}>
+        {SELECT_STYLES.map((entry, index) => <Link key={entry.id} href={`${base}?style=${entry.id}`} aria-current={style === entry.id ? "page" : undefined} className={`block rounded-card border p-4 focus-visible:outline-2 focus-visible:outline-accent ${style === entry.id ? "border-deep bg-light" : "border-card-border bg-card hover:bg-surface-hover"}`}>
           <span className="block text-sm font-semibold text-deep">{index + 1}. {entry.name}</span><span className="mt-1 block text-xs leading-relaxed text-ink">{entry.axis}</span>
         </Link>)}
       </nav><Link href="/search" className="mt-4 inline-flex min-h-11 items-center text-sm text-deep hover:underline">返回搜尋頁 →</Link></aside>

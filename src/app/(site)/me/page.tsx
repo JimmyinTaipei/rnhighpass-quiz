@@ -7,6 +7,7 @@ import {
   Heart,
   Inbox,
   LineChart,
+  Palette,
   Settings,
   ShieldCheck,
   Sparkles,
@@ -89,6 +90,8 @@ export default async function MePage() {
       rows: [
         { href: "/admin/reports", label: "回報管理", icon: Inbox, tint: "bg-blue-deep" },
         { href: "/admin/analytics", label: "使用統計", icon: LineChart, tint: "bg-blue-deep" },
+        // 12-11：UI 對照庫（本機 /dev/ui 的內容）只在 DEV 模式開著時出現，關著時頁面是 404
+        ...(devMode ? [{ href: "/admin/ui", label: "UI 對照庫", icon: Palette, tint: "bg-blue-deep" }] : []),
       ],
     });
     mobileGroups.push(groups[2]);

@@ -3,6 +3,7 @@
 // /dev/ui：UI system 展示頁(docs/ui-system.md)。每個元件的每種狀態都放這裡；
 // 新增元件時先加到這裡，再拿去頁面用。只在本機 dev 開得到。
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, Copy, Download, FileText, Inbox, MoreHorizontal, Pencil, Play, Share2, Star, Trash2 } from "lucide-react";
@@ -67,7 +68,13 @@ const SECTIONS = [
   ["page", "頁首與題數"],
 ] as const;
 
+/** UI 對照庫的網址：本機 /dev/ui，正式站管理者在 /admin/ui（12-11），iframe 與樣式連結跟著所在頁面走 */
+export function useUiBase(): string {
+  return usePathname().startsWith("/admin") ? "/admin/ui" : "/dev/ui";
+}
+
 export function UiGallery({ frame, previewTheme }: { frame: boolean; previewTheme?: "light" | "dark" }) {
+  const base = useUiBase();
   const [view, setView] = useState<"all" | "theme" | "split">("all");
 
   // iframe 並排預覽用：只覆寫這個 iframe 的 <html data-theme>，不動 localStorage／cookie
@@ -110,7 +117,7 @@ export function UiGallery({ frame, previewTheme }: { frame: boolean; previewThem
                     {label}
                   </Chip>
                 ))}
-                <Chip selected={false} href="/dev/ui?style=outlined">
+                <Chip selected={false} href={`${base}?style=outlined`}>
                   下拉選單對照(舊)
                 </Chip>
               </nav>
@@ -125,13 +132,14 @@ export function UiGallery({ frame, previewTheme }: { frame: boolean; previewThem
 
 /** 淺色與深色各放進一個 iframe 並排比較，兩邊各自量測即時對比值 */
 function ThemeSplitView() {
+  const base = useUiBase();
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <figure className="min-w-0">
         <figcaption className="mb-2 text-meta font-medium text-ink-muted">淺色（data-theme=&quot;light&quot;）</figcaption>
         <iframe
           title="淺色預覽"
-          src="/dev/ui?frame=1&theme=light"
+          src={`${base}?frame=1&theme=light`}
           className="h-[80dvh] w-full rounded-card border border-line bg-page"
         />
       </figure>
@@ -139,7 +147,7 @@ function ThemeSplitView() {
         <figcaption className="mb-2 text-meta font-medium text-ink-muted">深色（data-theme=&quot;dark&quot;）</figcaption>
         <iframe
           title="深色預覽"
-          src="/dev/ui?frame=1&theme=dark"
+          src={`${base}?frame=1&theme=dark`}
           className="h-[80dvh] w-full rounded-card border border-line bg-page"
         />
       </figure>
@@ -149,15 +157,16 @@ function ThemeSplitView() {
 
 /** 同一頁放進兩個 iframe：手機 390px 與寬版，媒體查詢才會照各自的寬度生效 */
 function SplitView() {
+  const base = useUiBase();
   return (
     <div className="flex items-start gap-4 overflow-x-auto">
       <figure className="shrink-0">
         <figcaption className="mb-2 text-meta text-ink-muted">390px(iPhone)</figcaption>
-        <iframe title="390px 預覽" src="/dev/ui?frame=1" className="h-[80dvh] w-[390px] rounded-card bg-page" />
+        <iframe title="390px 預覽" src={`${base}?frame=1`} className="h-[80dvh] w-[390px] rounded-card bg-page" />
       </figure>
       <figure className="min-w-[48rem] flex-1">
         <figcaption className="mb-2 text-meta text-ink-muted">寬版</figcaption>
-        <iframe title="寬版預覽" src="/dev/ui?frame=1" className="h-[80dvh] w-full rounded-card bg-page" />
+        <iframe title="寬版預覽" src={`${base}?frame=1`} className="h-[80dvh] w-full rounded-card bg-page" />
       </figure>
     </div>
   );
@@ -520,10 +529,10 @@ function ButtonsSection() {
             </Demo>
             <Demo label="LinkButton(跳頁)">
               <div className="flex flex-wrap gap-3">
-                <LinkButton href="/dev/ui#buttons" variant="primary">
+                <LinkButton href="#buttons" variant="primary">
                   前往章節
                 </LinkButton>
-                <LinkButton href="/dev/ui#buttons" variant="gray" block className="sm:w-auto">
+                <LinkButton href="#buttons" variant="gray" block className="sm:w-auto">
                   block(滿版)
                 </LinkButton>
               </div>
@@ -618,8 +627,8 @@ function CardsSection() {
         </Demo>
         <Demo label="ListCard + ListRow(連結、按鈕、純顯示、目前所在)">
           <ListCard label="章節">
-            <ListRow href="/dev/ui#cards" title="Ch01 護理過程" meta="主章 47 題・跨章收錄 103 題" leading={<FileText size={18} aria-hidden />} />
-            <ListRow href="/dev/ui#cards" title="Ch02 生命徵象" meta="主章 52 題" current leading={<FileText size={18} aria-hidden />} />
+            <ListRow href="#cards" title="Ch01 護理過程" meta="主章 47 題・跨章收錄 103 題" leading={<FileText size={18} aria-hidden />} />
+            <ListRow href="#cards" title="Ch02 生命徵象" meta="主章 52 題" current leading={<FileText size={18} aria-hidden />} />
             <ListRow onClick={() => {}} title="按鈕列：重新整理" trailing="3 分鐘前" />
             <ListRow title="純顯示：題目總數" trailing={<span className="text-ui text-ink-strong">8,960</span>} />
           </ListCard>
@@ -627,7 +636,7 @@ function CardsSection() {
         <Demo label="DashCard(首頁 Dashboard 用：半透明材質底＋模糊，整張可點)">
           <div className="rounded-card bg-blue-mid p-4">
             <DashCard padding="sm">
-              <DashCardTitle href="/dev/ui#cards" action={<Button variant="soft">新增</Button>}>
+              <DashCardTitle href="#cards" action={<Button variant="soft">新增</Button>}>
                 我的目標
               </DashCardTitle>
               <p className="text-ui text-ink">標題右邊的 › 表示整張卡可點；右上的按鈕是獨立動作。</p>
@@ -807,7 +816,7 @@ function StatesSection() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Demo label="EmptyState">
           <Card padding="none">
-            <EmptyState icon={Inbox} title="還沒有錯題" action={<LinkButton href="/dev/ui#states" variant="primary">去做題</LinkButton>}>
+            <EmptyState icon={Inbox} title="還沒有錯題" action={<LinkButton href="#states" variant="primary">去做題</LinkButton>}>
               答錯的題目會自動收進這裡
             </EmptyState>
           </Card>
@@ -942,6 +951,7 @@ function OverlaysSection() {
 // ---------- 頁首與題數 ----------
 
 function PageSection() {
+  const base = useUiBase();
   return (
     <Section id="page" title="頁首與題數" note="PageHeader 是每頁唯一的 h1；題數文字一律用 CountLabel(用語來自 src/lib/question-sets.ts)">
       <div className="space-y-6">
@@ -982,7 +992,7 @@ function PageSection() {
           </ul>
         </Card>
         <p className="text-meta text-ink-muted">
-          舊的下拉選單對照仍在 <Link href="/dev/ui?style=outlined">/dev/ui?style=outlined</Link>
+          舊的下拉選單對照仍在 <Link href={`${base}?style=outlined`}>{base}?style=outlined</Link>
         </p>
       </div>
     </Section>
