@@ -1,5 +1,5 @@
 /**
- * W1 錯題標記（docs/specs/w1-error-marking-plan.md）單元驗證腳本：
+ * W1 錯題標記（docs/archive/specs-2026-12/w1-error-marking-plan.md）單元驗證腳本：
  *   1. 位元旗標、互斥、手滑復原、篩選與秒數封頂（answer-marks.ts）
  *   2. 舊資料（5 格 state、2 格 days）與新資料（7 格 state、4 格 days）並存讀寫（answer-state.ts）
  *   3. 間隔複習：首次答錯手滑不排、舊錯題手滑保留排程、猜對 1 天後出現且不改連對、不會看答案排複習（spaced-review.ts）

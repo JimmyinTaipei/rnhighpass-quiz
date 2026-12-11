@@ -1,6 +1,6 @@
 # UI system 規範
 
-> 建立：2026-11-13（B1 基礎）｜規格與施工順序：[specs/ui-system.md](specs/ui-system.md)｜仿後醫 `postmed-qbank/docs/UI規範.md`
+> 建立：2026-11-13（B1 基礎）｜規格與施工順序：[specs/ui-system.md](archive/specs-2026-12/ui-system.md)｜仿後醫 `postmed-qbank/docs/UI規範.md`
 > 給之後接手做畫面的模型看。讀完這份，再開本機 `/dev/ui` 看一遍，就能做出和現有畫面一致的新頁面
 > 舊的 [ui-library.md](ui-library.md)（下拉選單對照）已併入本文件第八節
 

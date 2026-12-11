@@ -51,10 +51,10 @@
 | 7m | ✅ 部署 de59e9e8（12-09） | Sonnet high | **批次 25**（[規格](archive/specs-2026-12/batch-25.md)）：承上題預覽與跳轉、舊名收尾 |
 | 7n | ✅ 部署 de59e9e8（12-09） | Sonnet high | **批次 26**（[規格](archive/specs-2026-12/batch-26.md)）：未登入權限收斂，模擬考例外 |
 | 7o | ✅ 部署 de59e9e8（12-09） | Sonnet high | **批次 27**（[規格](archive/specs-2026-12/batch-27.md)）：iPhone 首頁拿掉數字卡與重複標題、全站手機重複標題；電腦版數字卡改「這週」對照卡 |
-| 7p | ✅ 部署 2271ac22（12-09，main 39e0fc65），**0027 已套用** 8/8 | Neon high 製作＋Opus 審核小修 | **W1 錯題標記**（[計畫](specs/w1-error-marking-plan.md)）：錯在哪、不確定、不會看答案、作答秒數 |
-| 7q | ✅ 部署 b20bab04（12-09，main f95ea3c2） | Sonnet high＋Opus 收尾 | **批次 28**（[規格](specs/batch-28.md)）：做題統計加「錯在哪」卡與作答秒數；錯題本 `reason` 網址參數 |
-| 7r | ✅ 部署 4e0c4f0a（12-09，main f2624235） | Neon high＋Opus 驗收 | **批次 29**（[規格](specs/batch-29-table-review.md)）：表格 review 178 筆複核（維持 91、改表 87）；靜態內容已重新匯出。**待辦**：既有 100 筆 `table-merge check` 不一致（12-06 括號全形化造成，見 report-29 第 3 節） |
-| 7s | ✅ 部署 4e0c4f0a（12-09，main 37fe3398） | Sonnet high＋Opus 收尾 | **批次 30**（[規格](specs/batch-30.md)）：UI 檢查第 1 輪 17 項（首頁卡實心、作答頁只留離開、不確定小標移左、錯題本兩行、長條圖可滑、手機我的頁重排、錯題管理移到我的、統計只放做題狀況） |
+| 7p | ✅ 部署 2271ac22（12-09，main 39e0fc65），**0027 已套用** 8/8 | Neon high 製作＋Opus 審核小修 | **W1 錯題標記**（[計畫](archive/specs-2026-12/w1-error-marking-plan.md)）：錯在哪、不確定、不會看答案、作答秒數 |
+| 7q | ✅ 部署 b20bab04（12-09，main f95ea3c2） | Sonnet high＋Opus 收尾 | **批次 28**：做題統計加「錯在哪」卡與作答秒數；錯題本 `reason` 網址參數 |
+| 7r | ✅ 部署 4e0c4f0a（12-09，main f2624235） | Neon high＋Opus 驗收 | **批次 29**：表格 review 178 筆複核（維持 91、改表 87）；靜態內容已重新匯出。**待辦**：既有 100 筆 `table-merge check` 不一致（12-06 括號全形化造成，見 report-29 第 3 節） |
+| 7s | ✅ 部署 4e0c4f0a（12-09，main 37fe3398） | Sonnet high＋Opus 收尾 | **批次 30**：UI 檢查第 1 輪 17 項（首頁卡實心、作答頁只留離開、不確定小標移左、錯題本兩行、長條圖可滑、手機我的頁重排、錯題管理移到我的、統計只放做題狀況） |
 | 8 | 使用者決定後 | Neon high | C-2 內容修正 → 匯出 → 部署 |
 | 9 | 12/20 | Opus | 功能凍結：之後只修錯；檢測與封測回報分類修 |
 | 10 | 12/23–1/1 | 使用者＋Opus | **發布**（第四節） |
@@ -230,7 +230,7 @@
 | 批次 5（F-1～F-13 手機跑版、低對比、meta description）＋批次 6（H-14 iPad 霧化帶、G-1 使用說明、F-14 效能） | 12-07 | d174ff64 |
 | 批次 7（F-15 切回分頁少打 /api/me、F-16 比較表 meta description、F-17 手機回到頂端鈕位置、F-18 全形逗號） | 12-07 | 1e7b0ccf |
 
-規格：[s1-static-content](specs/s1-static-content.md)、[d-line-plan](archive/specs-2026-12/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/archive/specs-2026-12/s1-baseline/`、`docs/archive/specs-2026-12/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（進行中；批次 3～15 已移到 `docs/archive/specs-2026-12/reports/`）
+規格：[s1-static-content](archive/specs-2026-12/s1-static-content.md)、[d-line-plan](archive/specs-2026-12/d-line-plan.md)、[database-guide](database-guide.md)；Neon 回報在 `docs/archive/specs-2026-12/s1-baseline/`、`docs/archive/specs-2026-12/d-line/`、`docs/archive/round-1206/`（12-06 各包）、`docs/specs/reports/`（進行中；批次 3～15 已移到 `docs/archive/specs-2026-12/reports/`）
 
 ## 九、之後再做的概念：知識頁細分（backlog K16）
 

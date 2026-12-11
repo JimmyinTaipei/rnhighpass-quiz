@@ -31,7 +31,7 @@ const pillBase =
 
 /**
  * 錯在哪？4 個錯因（可複選）＋ 細分隔線 ＋「手滑點錯」（與錯因互斥、原地切換並可再按一次復原）。
- * 依 docs/specs/w1-error-marking-plan.md 第五節實作，全部採用全站設計 token。
+ * 依 docs/archive/specs-2026-12/w1-error-marking-plan.md 第五節實作，全部採用全站設計 token。
  */
 export function ErrorMarkBar({
   marks,

@@ -1,6 +1,6 @@
 # Opus 12-11：36-1、37-1、36-7＋36-9、42-9
 
-分支 `o-36-37`（worktree `../rnhighpass-quiz-d`），未合併、未部署。截圖在 `screens-opus-1211/`
+分支 `o-36-37`（worktree `../rnhighpass-quiz-d`），未合併、未部署。截圖已刪（12-11 整理 specs）
 
 ## 36-1 作答前拿掉「不確定」「送出」
 

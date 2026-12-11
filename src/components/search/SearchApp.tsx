@@ -1,6 +1,6 @@
 "use client";
 
-// 搜尋頁(2026-12-04 搜尋整合，docs/specs/search-comparison.md)：
+// 搜尋頁(2026-12-04 搜尋整合，docs/archive/specs-2026-12/search-comparison.md)：
 // 本機索引＋Web Worker、邊打邊出(中文輸入法選字中不送出)、科目膠囊＋各科命中數、
 // 分類標籤寫命中數(一頁多類)、結果列精簡且答案不露、再顯示更多、梯次收進「更多篩選」。
 

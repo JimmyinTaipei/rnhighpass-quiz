@@ -3,7 +3,7 @@
 > 建立：2026-12-03（Fable 規劃）
 > 用途：Supabase 升級 Pro 的月份可以開放額外功能，降回免費方案時能安全收回，不會讓網站停擺、不會讓學生掉資料
 > 使用者決定（2026-12-03）：**每年 7 月國考前 3 個月固定訂閱 Pro**（沒有收到贊助也訂）；其餘月份看贊助情況
-> 先讀：[supabase-budget.md](../supabase-budget.md)（免費額度、功能分級、五個問題）、[study-modes.md](study-modes.md) 第六節（作答紀錄瘦身）
+> 先讀：[supabase-budget.md](../supabase-budget.md)（免費額度、功能分級、五個問題）、[study-modes.md](../archive/specs-2026-12/study-modes.md) 第六節（作答紀錄瘦身）
 
 ## 一、要防的風險
 

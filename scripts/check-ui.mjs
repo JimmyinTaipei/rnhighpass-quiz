@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// UI system 護欄(docs/ui-system.md 第六節、docs/specs/ui-system.md 第六節)。
+// UI system 護欄(docs/ui-system.md 第六節、docs/archive/specs-2026-12/ui-system.md 第六節)。
 // 掃 src/**/*.tsx，統計沒有用 token 的寫法，和 scripts/ui-baseline.json 比：任何一項增加就失敗。
 //
 //   node scripts/check-ui.mjs            比對基準(部署前、每個 UI PR 都跑)

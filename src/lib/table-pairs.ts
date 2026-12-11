@@ -1,4 +1,4 @@
-// 已合併的表格對(C2，docs/specs/table-merge.md 3.4；B-4 正式頁收斂)。
+// 已合併的表格對(C2，docs/archive/specs-2026-12/table-merge.md 3.4；B-4 正式頁收斂)。
 // 來源：分章專案 tables/merge-ledger.json（status="merged"，294 對），
 // 由 `node scripts/table-merge.mjs pairs` 於建置前輸出成 src/data/table-pairs.json（執行時不讀題庫 repo）。
 // 一對已合併表格共用唯一正式頁 `/tables/<tbl_…>`，收藏 ID 共用對應的 `kb-…`。

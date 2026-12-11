@@ -104,7 +104,7 @@
   --color-incorrect-bg-strong: #F7D4D3; /* 自己選錯的選項：比 incorrect-bg 深，和灰色選項分得開 */
   --color-incorrect-text: #791F1F;
 
-  /* ===== UI system 新增(docs/ui-system.md、docs/specs/ui-system.md 第四節) ===== */
+  /* ===== UI system 新增(docs/ui-system.md、docs/archive/specs-2026-12/ui-system.md 第四節) ===== */
   --color-line-strong: #868C99;   /* 輸入框、勾選框外框：白底 3.4:1 */
   --color-warning-bg: #FCF1DC;
   --color-warning-ink: #6B4406;

@@ -1,5 +1,5 @@
 // 本機搜尋的比對規則(純函式；Web Worker 與畫面共用，也給 scripts/lib/search.test.mjs 測)。
-// 2026-12-04 搜尋整合(docs/specs/search-comparison.md)：
+// 2026-12-04 搜尋整合(docs/archive/specs-2026-12/search-comparison.md)：
 //   正規化  NFKC＋小寫：全半形、大小寫視為相同(第 4 項)
 //   多關鍵字 空白分開＝同時含有(AND)(第 3 項)
 //   題目排序 題號 → 題幹 → 選項 → 詳解，同一級新梯次在前(第 5 項)

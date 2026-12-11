@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// S1 P3 靜態內容驗證腳本（docs/specs/s1-static-content.md 第五節 P3）
+// S1 P3 靜態內容驗證腳本（docs/archive/specs-2026-12/s1-static-content.md 第五節 P3）
 //
 // P3 移除 supabase-source.ts 與 CONTENT_SOURCE 後，本腳本不再連線 Supabase，
 // 改為全離線驗證 public/content-data/ 的完整性、資料層函式與頁面渲染：

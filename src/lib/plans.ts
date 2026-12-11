@@ -1,4 +1,4 @@
-// 考試目標：國考目標（D-2～D-4）＋學校考試目標（A-1，docs/specs/study-modes.md 第二、三、四節）。
+// 考試目標：國考目標（D-2～D-4）＋學校考試目標（A-1，docs/archive/specs-2026-12/study-modes.md 第二、三、四節）。
 // 純函式與型別，server／client 共用，不 import server-only 模組。
 
 import type { QuestionState } from "./answer-state";

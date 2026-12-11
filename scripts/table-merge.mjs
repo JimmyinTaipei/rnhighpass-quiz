@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// C2 表格合併工具(docs/specs/table-merge.md 3.2)
+// C2 表格合併工具(docs/archive/specs-2026-12/table-merge.md 3.2)
 //
 //   node scripts/table-merge.mjs candidates [--subject 06_行政]   產生候選配對清單(不改任何表格)
 //   node scripts/table-merge.mjs diff <pdf_id>                    並排列出一對表格的差異

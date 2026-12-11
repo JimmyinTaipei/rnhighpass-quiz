@@ -1,4 +1,4 @@
-// W1 錯題標記（docs/specs/w1-error-marking-plan.md）：位元旗標常數、驗證與操作純函式。
+// W1 錯題標記（docs/archive/specs-2026-12/w1-error-marking-plan.md）：位元旗標常數、驗證與操作純函式。
 // 不 import 任何 server-only 模組，前後端與測試共用。
 
 /** 位元旗標常數（與 migration 0027 set_answer_marks 完全一致） */

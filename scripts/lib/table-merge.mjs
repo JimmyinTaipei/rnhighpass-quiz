@@ -1,4 +1,4 @@
-// C2 表格合併的核心函式(docs/specs/table-merge.md)。純函式＋檔案讀取，CLI 在 scripts/table-merge.mjs。
+// C2 表格合併的核心函式(docs/archive/specs-2026-12/table-merge.md)。純函式＋檔案讀取，CLI 在 scripts/table-merge.mjs。
 //
 // 兩種表格：
 //   PDF 表：多保命護理分章/tables/<科目>/*.json(table_id、title、headers、rows、apply_to_ids)

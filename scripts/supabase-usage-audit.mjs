@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// S1 題目內容靜態化：Supabase 查詢盤點與護欄（docs/specs/s1-static-content.md P0）
+// S1 題目內容靜態化：Supabase 查詢盤點與護欄（docs/archive/specs-2026-12/s1-static-content.md P0）
 //
 // 掃描 src/ 所有 .from("…") 與 .rpc("…") 呼叫，依表／函式分成三類：
 //   1. 內容表（content）

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// C2 表格合併驗收(docs/specs/table-merge-playbook.md 第五節)
+// C2 表格合併驗收(docs/archive/specs-2026-12/table-merge-playbook.md 第五節)
 //
 //   node scripts/table-merge-accept.mjs --subject 07_內外     驗一個科目
 //   node scripts/table-merge-accept.mjs --all                 驗對照表裡出現過的所有科目
