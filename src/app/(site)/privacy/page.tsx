@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getCurrentUser } from "@/lib/data";
 import { GOOGLE_FORM_URL } from "@/lib/report-fields";
 import { PageHeader } from "@/components/ui/page";
@@ -41,6 +42,13 @@ export default async function PrivacyPage() {
             </li>
             <li>除了下方「資料存放在哪裡」列出的雲端服務外，資料不會提供或販售給任何第三方</li>
           </ul>
+
+          <p>
+            想一眼看哪些資料會跟著帳號、哪些只在這台裝置，見
+            <Link href="/guide#data-location" className="text-blue-deep underline underline-offset-2">
+              使用說明的「資料存在哪裡」
+            </Link>
+          </p>
 
           <h2 className={h2}>存在這台裝置的資料</h2>
           <p>

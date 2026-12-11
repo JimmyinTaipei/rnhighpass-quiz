@@ -87,6 +87,11 @@ export default function SettingsPage() {
             meta="資料保存方式、本機紀錄與帳號刪除說明"
           />
           <ListRow
+            href="/guide#data-location"
+            title="哪些資料會跟著帳號？"
+            meta="換裝置時，哪些會帶著走、哪些要重設"
+          />
+          <ListRow
             href="/support"
             title="贊助我們"
             meta="所有功能永遠免費；歡迎小額支持網站維運"
