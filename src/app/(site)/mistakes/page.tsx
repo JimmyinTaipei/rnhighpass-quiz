@@ -159,7 +159,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                   </LinkButton>
                 }
               >
-                做題時按「不確定」（快捷鍵 U）且答對的題目會列在這裡，並安排 1 天後再複習一次
+                答對後按「不確定」（快捷鍵 U）的題目會列在這裡，並安排 1 天後再複習一次
               </EmptyState>
             ) : (
               <EmptyState

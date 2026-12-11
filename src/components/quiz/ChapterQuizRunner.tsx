@@ -80,7 +80,7 @@ const QUIZ_TIP_STORAGE_KEY = "quiz:tip-dismissed:v1";
 const SHORTCUT_ITEMS: { keys: string; label: string }[] = [
   { keys: "1–4 / A–D", label: "選擇選項" },
   { keys: "U", label: "標記／取消不確定" },
-  { keys: "Enter", label: "送出／下一題（最後一題交卷）" },
+  { keys: "Enter", label: "下一題（最後一題交卷）" },
   { keys: "← →", label: "換題" },
   { keys: "Backspace", label: "取消選取" },
   { keys: "?", label: "開啟快捷鍵表" },
@@ -121,7 +121,7 @@ interface ChapterQuizRunnerProps {
 interface AnswerState {
   /** 目前選的選項("A"–"D"；"" 表示按了「不會，看答案」；null 表示未選) */
   selected: OptionKey | "" | null;
-  /** 立即對答模式下是否已按「送出」或「不會，看答案」揭曉 */
+  /** 立即對答模式下是否已選答案（點選項即對答）或按「不會，看答案」揭曉 */
   submitted: boolean;
   /** 第一次送出的選項：立即對答模式以它為紀錄(看過詳解再改答不算數) */
   first: OptionKey | "" | null;
@@ -745,10 +745,15 @@ function ChapterQuizRunnerInner({
     });
   }, [questions]);
 
-  /** 選取選項（立即顯示模式下先高亮選中，按「送出」或 Enter 才揭曉；交卷後顯示可直接改答） */
+  /**
+   * 選取選項。立即顯示模式：點了就直接對答（36-1，12-10 拿掉「送出」鈕）；交卷後顯示：可直接改答
+   */
   const select = (key: OptionKey) => {
     if (!question) return;
-    if (immediate && current.submitted) return;
+    if (immediate) {
+      if (!current.submitted) submitPicked(key);
+      return;
+    }
     if (lockedFeedback === null) setLockedFeedback(feedback);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
@@ -756,28 +761,12 @@ function ChapterQuizRunnerInner({
     });
   };
 
-  // 沒選答案就點灰色的「送出」：左邊出現「先選一個答案」2 秒
-  const [selectHint, setSelectHint] = useState(false);
-  const selectHintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const showSelectHint = () => {
-    setSelectHint(true);
-    if (selectHintTimer.current) clearTimeout(selectHintTimer.current);
-    selectHintTimer.current = setTimeout(() => setSelectHint(false), 2000);
-  };
-  useEffect(
-    () => () => {
-      if (selectHintTimer.current) clearTimeout(selectHintTimer.current);
-    },
-    [],
-  );
-
-  /** 立即顯示模式：按「送出」揭曉答案並凍結單題計時 */
-  const submitCurrent = () => {
-    if (!question || !immediate || current.submitted || current.selected === null) return;
-    const picked = current.selected;
+  /** 立即顯示模式：選了答案就揭曉並凍結單題計時 */
+  const submitPicked = (picked: OptionKey) => {
+    if (!question || !immediate || current.submitted) return;
     if (lockedFeedback === null) setLockedFeedback(feedback);
     const secs = getQuestionTimer().freeze(question.id, Date.now());
-    const correct = picked !== DONT_KNOW_OPTION && isAnswerCorrect(question.answer, picked);
+    const correct = isAnswerCorrect(question.answer, picked);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
       return {
@@ -788,7 +777,7 @@ function ChapterQuizRunnerInner({
           submitted: true,
           first: a.first ?? picked,
           seconds: secs,
-          // 答錯就不留不確定位元（答錯本來就進錯題本）
+          // 答錯就不留不確定位元（答錯本來就進錯題本；36-1 後作答前已不能標，這裡只防舊狀態）
           marks: correct ? a.marks : a.marks & ~MARK_UNSURE,
           unsureShown: !correct && (a.unsureShown || hasUnsureMark(a.marks)) ? true : a.unsureShown,
         },
@@ -833,9 +822,10 @@ function ChapterQuizRunnerInner({
     current.selected !== null &&
     current.selected !== DONT_KNOW_OPTION &&
     isAnswerCorrect(question.answer, current.selected);
-  const canToggleCurrentUnsure = canMark && (!revealed || isCurrentCorrect);
+  // 36-1：立即顯示模式只在對答後、答對時可標；交卷後顯示模式作答中隨時可標
+  const canToggleCurrentUnsure = canMark && (immediate ? revealed && isCurrentCorrect : true);
 
-  /** 切換本題「不確定」（作答前與答對送出後皆可切換；答錯後不顯示） */
+  /** 切換本題「不確定」（立即顯示：答對後才可切換；答錯後不顯示） */
   const toggleCurrentUnsure = () => {
     if (!question || !canToggleCurrentUnsure) return;
     if (recordedRef.current.has(question.id)) {
@@ -1023,9 +1013,7 @@ function ChapterQuizRunnerInner({
         goTo(index + 1, false);
       } else if (e.key === "Enter") {
         e.preventDefault();
-        if (immediate && !revealed && current.selected !== null) {
-          submitCurrent();
-        } else if (index === questions.length - 1) {
+        if (index === questions.length - 1) {
           requestSubmit();
         } else {
           goTo(index + 1, false);
@@ -1231,7 +1219,7 @@ function ChapterQuizRunnerInner({
     if (immediate) {
       if (!revealed) {
         return (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-3 flex items-center">
             <button
               type="button"
               onClick={giveUpCurrent}
@@ -1244,29 +1232,6 @@ function ChapterQuizRunnerInner({
               <Eye size={15} aria-hidden />
               不會，看答案
             </button>
-            <div className="ml-auto flex items-center gap-2">
-              {unsureButton}
-              {/* 沒選答案時「送出」是灰色（aria-disabled，不是 disabled，才點得到）；點了在按鈕上方浮出 2 秒小字，不推動這一排（批次 30） */}
-              <span className="relative inline-flex">
-                {selectHint && current.selected === null && (
-                  <span
-                    role="status"
-                    className="pointer-events-none absolute right-0 bottom-full mb-1.5 whitespace-nowrap rounded-btn bg-ink-strong px-2.5 py-1 text-meta text-card shadow-pop"
-                  >
-                    先選一個答案
-                  </span>
-                )}
-                <Button
-                  variant={current.selected === null ? "gray" : "primary"}
-                  size="md"
-                  aria-disabled={current.selected === null || undefined}
-                  className={current.selected === null ? "bg-fill text-ink-muted hover:bg-fill aria-disabled:opacity-100" : undefined}
-                  onClick={current.selected === null ? showSelectHint : submitCurrent}
-                >
-                  送出
-                </Button>
-              </span>
-            </div>
           </div>
         );
       }
@@ -1358,7 +1323,7 @@ function ChapterQuizRunnerInner({
           </div>
           <Card padding="sm" className="mb-3 hidden items-center justify-between gap-2 md:flex">
             <p className="min-w-0 text-meta text-ink-muted">
-              1–4／A–D 選選項・{canMark ? "U 不確定・" : ""}Enter 送出／下一題・← → 換題・點「第 N 題」可跳題
+              1–4／A–D 選選項・{canMark ? "U 不確定・" : ""}Enter 下一題・← → 換題・點「第 N 題」可跳題
             </p>
             <IconButton label="關閉操作提示" onClick={dismissTip}>
               <X size={16} aria-hidden />
