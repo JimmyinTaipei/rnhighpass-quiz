@@ -143,23 +143,24 @@ export function SchoolEndedBanner({ plans, pending, errorMessage, onDelete, onKe
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {/* 順序同國考橫條：左邊是刪除，右邊（主按鈕）是留著 */}
           {single ? (
             <>
-              <Button variant="gray" disabled={pending} onClick={onKeep}>
-                保留在已結束
-              </Button>
-              <Button variant="danger" disabled={pending} onClick={onDelete}>
+              <Button variant="plain" disabled={pending} onClick={onDelete}>
                 刪除
+              </Button>
+              <Button variant="primary" disabled={pending} onClick={onKeep}>
+                保留在已結束
               </Button>
             </>
           ) : (
             <>
-              <Button variant="gray" disabled={pending} onClick={onKeep}>
-                先保留
-              </Button>
-              <Link href="/plan#archived-plans" onClick={onKeep} className={buttonClass({ variant: "primary" })}>
+              <Link href="/plan#archived-plans" onClick={onKeep} className={buttonClass({ variant: "gray" })}>
                 逐一查看
               </Link>
+              <Button variant="primary" disabled={pending} onClick={onKeep}>
+                先保留
+              </Button>
             </>
           )}
         </div>

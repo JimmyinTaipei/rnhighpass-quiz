@@ -51,3 +51,10 @@
 ## 審查
 
 自審（12-11）：逐項對規格通過
+
+## 修改紀錄（12-11 使用者看完截圖後）
+
+- 刻度數字改左對齊、貼近長條（欄寬隨最長刻度，間距 4px）
+- 長條改成可點的按鈕，點了顯示實際數值氣泡（章節頁逐年圖、首頁「這週」都有；電腦、平板、手機同一套，用 click／pointer 事件，沒有 hover 依賴）；`BarPlot` 變成 client 元件
+- `/dev/ui` 展示擴成 9 種最大值（1、2、3、5、8、15、25、60、120）
+- 截圖：`E1b-gallery-{light,dark}-1440.png`、`E1b-gallery-click-light-1440.png`、`E1b-chapter413-click-light-1440.png`、`E1b-chapter411-click-dark-1440.png`、`E1b-home-week-click-light-1440.png`
