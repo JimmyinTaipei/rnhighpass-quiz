@@ -39,7 +39,7 @@ pnpm dev -p 3200
 1. **一次只跑一條線、只開一個 dev server**（8 GB Mac，12-06 曾當機重開）；Antigravity 不跑 build／deploy
 2. 正式 Supabase 只能讀；不寫 migration。真的需要改資料庫，停下來回報（之後的 migration 集中在發布後的維護窗口）
 3. 每個功能算 **3,000 位使用者**時的讀寫量；`node scripts/supabase-usage-audit.mjs --strict` 0 新增查詢
-4. 樣式只用 token（[ui-system](ui-system.md)），不寫死 `bg-white`、十六進位色
+4. 樣式只用 token（[ui-system](網站/UI/設計規範.md)），不寫死 `bg-white`、十六進位色
 5. 截圖用 `scripts/shot.mjs`（headless Chrome、獨立 profile，不接使用者的 Chrome），一律加 `--out docs/specs/reports`（腳本預設還是舊的 round-1206）；電腦版 1440 寬為主，手機版使用者自己測
 6. 收工關 dev server、刪 `.next`（每個 worktree 約 0.5 GB）
 7. 改題只跑 `database/scripts/export_all_static.sh`，不用 sync_all；題庫 repo（多保命護理分章）開工前 `git status --short` 要空，不是空的就停下來回報
@@ -61,8 +61,11 @@ pnpm dev -p 3200
 4. 3,000 人時的讀寫量
 5. 跟規格不同的地方與原因
 6. 需要 Opus 或使用者決定的事
+7. `docs-sync-check` 的輸出與已更新的說明頁
 
 ## 五、部署（Opus）
+
+部署前執行 `node scripts/docs-sync-check.mjs`，檢查本批程式改動對應的說明頁
 
 1. 確認沒有 `next dev`（`pgrep -fl "next dev"`）、硬碟 ≥ 9 GB（Mac 可用空間會自己浮動，看當下數字；先刪各 worktree 的 `.next`）
 2. `pnpm cf:upload` → 看預覽 → `pnpm cf:publish <ID>`（批次 17 起；舊的 `cf:deploy` 仍可用，node 22）
@@ -91,7 +94,7 @@ pnpm dev -p 3200
 先讀：
 1. /Users/jimmy/Projects/多保命測驗/rnhighpass-quiz/docs/agent-workflow.md（全部）
 2. 這批的規格：<檔名與章節>
-3. docs/ui-system.md、<相關程式>
+3. docs/網站/UI/設計規範.md、<相關程式>
 在 <worktree>（git status --short 必須是空的），port <port>，依序做：
 1. git checkout -B <分支1> main → 做 <包1> → commit → report-<包1>.md
 2. git checkout -B <分支2> <分支1> → 做 <包2> → commit → report-<包2>.md

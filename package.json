@@ -20,6 +20,7 @@
     "clean:build": "rm -rf .open-next .wrangler .next/standalone .next/server .next/cache",
     "clean": "rm -rf .next .open-next .wrangler tsconfig.tsbuildinfo",
     "knowledge:build": "node scripts/build-knowledge.mjs",
+    "docs:status": "node scripts/knowledge-status.mjs",
     "check:ui": "node scripts/check-ui.mjs"
   },
   "dependencies": {
