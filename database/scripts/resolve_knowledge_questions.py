@@ -130,7 +130,9 @@ def main():
         if prev.get("excluded"):
             entry["excluded"] = prev["excluded"]
         result[key] = entry
-        total = len(set(auto) | set(slot.get("ids") or []) | set(prev.get("pinned") or []))
+        # 有效題數要扣掉 excluded（和前端 questionIdsFor、knowledge-status.mjs 的算法一致）
+        excluded = set(prev.get("excluded") or [])
+        total = len((set(auto) | set(slot.get("ids") or []) | set(prev.get("pinned") or [])) - excluded)
         if total == 0:
             empty.append(key)
         print(f"{key:48s} {len(auto):3d} 題")

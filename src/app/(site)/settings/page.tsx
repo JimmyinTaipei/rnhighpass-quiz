@@ -72,6 +72,11 @@ export default function SettingsPage() {
         <SectionTitle className="px-1">說明與支援</SectionTitle>
         <ListCard label="說明與支援">
           <ListRow
+            href="/support"
+            title="贊助我們"
+            meta="所有功能永遠免費；歡迎小額支持網站維運"
+          />
+          <ListRow
             href="/guide"
             title="使用說明"
             meta="把網站加入主畫面等操作教學"
@@ -87,9 +92,9 @@ export default function SettingsPage() {
             meta="資料保存方式、本機紀錄與帳號刪除說明"
           />
           <ListRow
-            href="/support"
-            title="贊助我們"
-            meta="所有功能永遠免費；歡迎小額支持網站維運"
+            href="/guide#data-location"
+            title="哪些資料會跟著帳號？"
+            meta="換裝置時，哪些會帶著走、哪些要重設"
           />
         </ListCard>
       </section>

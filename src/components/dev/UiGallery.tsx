@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, Copy, Download, FileText, Inbox, MoreHorizontal, Pencil, Play, Share2, Star, Trash2 } from "lucide-react";
+import { ExamEndedBanner } from "@/components/plan/PlanLifecycle";
+import { BarPlot } from "@/components/ui/bar-chart";
 import { Hint } from "@/components/ui/Hint";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
@@ -207,6 +209,7 @@ function AllSections() {
       <FormsSection />
       <ProgressSection />
       <StatesSection />
+      <PlanBannersSection />
       <OverlaysSection />
       <PageSection />
     </>
@@ -803,7 +806,64 @@ function ProgressSection() {
           <ProgressBar value={70} max={100} label="本科進度" tone="subject" />
           <ProgressBar value={100} max={100} label="完成" tone="correct" />
         </div>
+        <div className="mt-6">
+          <SectionTitle>長條圖（刻度線，長條裡不寫數字）</SectionTitle>
+          <div className="mt-2 grid gap-6 sm:grid-cols-3">
+            {[
+              { name: "最大值 1（刻度 0、1、2）", counts: [1, 0, 1, 1, 0, 0, 1, 1, 0, 1] },
+              { name: "最大值 2", counts: [2, 2, 1, 1, 1, 0, 1, 1, 1, 1] },
+              { name: "最大值 3（刻度 0、5）", counts: [3, 1, 2, 0, 3, 1, 2, 2, 1, 3] },
+              { name: "最大值 5", counts: [5, 3, 4, 2, 1, 0, 3, 2, 1, 4] },
+              { name: "最大值 8（刻度 0、5、10）", counts: [8, 6, 7, 3, 2, 0, 5, 4, 6, 8] },
+              { name: "最大值 15（刻度 0、10、20）", counts: [15, 9, 12, 6, 3, 0, 8, 11, 4, 14] },
+              { name: "最大值 25（刻度 0、20、40）", counts: [25, 18, 22, 9, 5, 0, 14, 20, 12, 24] },
+              { name: "最大值 60（刻度 0、50、100）", counts: [60, 42, 55, 20, 8, 0, 33, 47, 29, 58] },
+              { name: "最大值 120（刻度 0、100、200）", counts: [120, 85, 110, 40, 12, 0, 66, 95, 58, 118] },
+            ].map(({ name, counts }) => (
+              <Demo key={name} label={name}>
+                <BarPlot
+                  plotPx={64}
+                  summary={name}
+                  items={counts.map((v, i) => ({
+                    key: i,
+                    value: v,
+                    fill: v === 0 ? "bg-line" : i >= 5 ? "bg-subj-accent" : "bg-fill-strong",
+                    label: `${112 + i} 年 ${v} 題`,
+                  }))}
+                  startLabel="112 年"
+                  endLabel="121 年"
+                />
+              </Demo>
+            ))}
+          </div>
+        </div>
       </Card>
+    </Section>
+  );
+}
+
+// ---------- 目標詢問條（E2） ----------
+
+function PlanBannersSection() {
+  const noop = () => {};
+  return (
+    <Section id="plan-banners" title="考試結束詢問條" note="國考考試日隔天起出現一次（封存／改期／刪除）；學校考試考完會自動移到目標頁的「已結束」，不詢問">
+      <div className="space-y-4">
+        <Demo label="國考：ExamEndedBanner">
+          <div className="overflow-hidden rounded-card border border-line">
+            <ExamEndedBanner
+              title="護理師國考"
+              examDate="2026-12-10"
+              nextExam={{ sitting: "116-1", label: "116 年第一次", date: "2027-02-06", sourceUrl: "" }}
+              pendingAction={null}
+              onArchive={noop}
+              onReschedule={noop}
+              onDelete={noop}
+              onDismiss={noop}
+            />
+          </div>
+        </Demo>
+      </div>
     </Section>
   );
 }

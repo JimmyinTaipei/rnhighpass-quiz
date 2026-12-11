@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
@@ -58,6 +58,17 @@ function PanelBody({ ready, children }: { ready: boolean; children: React.ReactN
   return ready ? children : <KnowledgePanelLoading />;
 }
 
+const WIDE_QUERY = "(min-width: 768px)";
+
+function subscribeWide(onChange: () => void) {
+  const mq = window.matchMedia(WIDE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+const getWide = () => window.matchMedia(WIDE_QUERY).matches;
+const getWideOnServer = () => false;
+
 export function KnowledgePanelLoading() {
   return (
     <div className="flex items-center gap-2 px-5 py-6 text-ui text-ink-muted">
@@ -80,10 +91,8 @@ export function KnowledgePanelLoading() {
  */
 export function KnowledgePanel(props: KnowledgePanelProps) {
   const pathname = usePathname();
-  // 面板只在站內換頁時於瀏覽器端渲染（直接開 /k 會轉到知識頁），仍防一下沒有 window 的情況
-  const [wide] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
-  );
+  // 面板只在站內換頁時於瀏覽器端渲染（直接開 /k 會轉到知識頁）；開著時旋轉 iPad、拉視窗越過 768px 也會換成彈窗／底部面板
+  const wide = useSyncExternalStore(subscribeWide, getWide, getWideOnServer);
   if (!pathname.startsWith("/k/")) return null;
   return wide ? <CenterPanel key={pathname} {...props} /> : <BottomPanel key={pathname} {...props} />;
 }

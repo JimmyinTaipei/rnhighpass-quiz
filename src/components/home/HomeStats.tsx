@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BarColumn } from "@/components/ui/bar-chart";
+import { BarPlot } from "@/components/ui/bar-chart";
 import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
 import { FOCUS } from "@/components/ui/primitives";
 import type { WeekCompare } from "@/lib/dashboard";
@@ -60,7 +60,6 @@ function WeekStat({
  */
 export function HomeWeekCard({ week }: { week: WeekCompare }) {
   const { daily, answered, accuracy, prev } = week;
-  const max = Math.max(1, ...daily.map((d) => d.total));
   const summary = daily.map((d) => `${d.label} ${d.total} 題`).join("、");
   const answeredCompare = prev
     ? { prev: `${prev.answered.toLocaleString("zh-TW")} 題`, diff: answered - prev.answered, unit: " 題" }
@@ -91,27 +90,19 @@ export function HomeWeekCard({ week }: { week: WeekCompare }) {
       </DashCardTitle>
       <div className="flex items-end gap-6 lg:gap-10">
         <div className="w-56 shrink-0 lg:w-72">
-          <div
-            role="img"
-            aria-label={`近 7 天每日作答：${summary}`}
-            className="flex items-end gap-1.5"
-            style={{ height: WEEK_PLOT_PX }}
-          >
-            {daily.map((d) => (
-              <BarColumn
-                key={d.label}
-                value={d.total}
-                max={max}
-                plotPx={WEEK_PLOT_PX}
-                fill={d.total > 0 ? "bg-blue-accent" : "bg-fill-strong"}
-                title={`${d.label}：${d.total} 題`}
-              />
-            ))}
-          </div>
-          <div aria-hidden className="mt-1 flex justify-between text-meta text-ink-muted tabular-nums">
-            <span>{daily[0]?.label}</span>
-            <span>{daily[daily.length - 1]?.label}</span>
-          </div>
+          <BarPlot
+            plotPx={WEEK_PLOT_PX}
+            gapClass="gap-1.5"
+            summary={`近 7 天每日作答：${summary}`}
+            items={daily.map((d) => ({
+              key: d.label,
+              value: d.total,
+              fill: d.total > 0 ? "bg-blue-accent" : "bg-fill-strong",
+              label: `${d.label}：${d.total} 題`,
+            }))}
+            startLabel={daily[0]?.label}
+            endLabel={daily[daily.length - 1]?.label}
+          />
         </div>
         <div className="grid min-w-0 flex-1 grid-cols-2 gap-4 pb-0.5">
           <WeekStat label="作答" value={`${answered.toLocaleString("zh-TW")} 題`} compare={answeredCompare} />

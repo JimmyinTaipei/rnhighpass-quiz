@@ -783,7 +783,7 @@ export async function updateReportStatus(
   reportId: number,
   status: string,
   adminNote: string,
-): Promise<{ ok: boolean; reason?: string }> {
+): Promise<{ ok: boolean; reason?: string; code?: "withdrawn" }> {
   const auth = await requireAdmin();
   if (!auth.ok) return { ok: false, reason: auth.reason };
   if (
@@ -802,9 +802,23 @@ export async function updateReportStatus(
       resolved_at: status === "new" ? null : new Date().toISOString(),
     })
     .eq("id", reportId)
+    // 管理者頁面沒重整時按儲存，不能把學生剛撤回的回報改成別的狀態
+    .neq("status", "withdrawn")
     .select("id");
   if (error) return { ok: false, reason: error.message };
-  if (!data || data.length === 0) return { ok: false, reason: "沒有寫入權限" };
+  if (!data || data.length === 0) {
+    // 0 列：可能是學生剛撤回（只在這條少見的路徑多查一次），也可能是沒有寫入權限
+    const { data: current } = await auth.supabase
+      .from("error_reports")
+      .select("status")
+      .eq("id", reportId)
+      .maybeSingle();
+    if (current?.status === "withdrawn") {
+      refresh();
+      return { ok: false, code: "withdrawn", reason: "學生已撤回這則回報" };
+    }
+    return { ok: false, reason: "沒有寫入權限" };
+  }
   refresh();
   return { ok: true };
 }

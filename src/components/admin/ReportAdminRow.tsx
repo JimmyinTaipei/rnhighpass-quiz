@@ -22,6 +22,8 @@ export function ReportAdminRow({
   questionHref: string | null;
 }) {
   const [status, setStatus] = useState<ReportStatus>(report.status);
+  // 目前這列的狀態：學生剛撤回時就地改成「已撤回」，不用整頁重整
+  const [liveStatus, setLiveStatus] = useState<ReportStatus>(report.status);
   const [note, setNote] = useState(report.admin_note ?? "");
   const [msg, setMsg] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -29,13 +31,14 @@ export function ReportAdminRow({
   const save = () =>
     startTransition(async () => {
       const res = await updateReportStatus(report.id, status, note);
-      setMsg(res.ok ? "已更新" : `失敗：${res.reason}`);
+      if (res.code === "withdrawn") setLiveStatus("withdrawn");
+      setMsg(res.ok ? "已更新" : res.code === "withdrawn" ? res.reason ?? null : `失敗：${res.reason}`);
     });
 
   return (
     <li className="rounded-card border border-card-border bg-page p-4 text-sm">
       <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-        <ReportStatusBadge status={report.status} />
+        <ReportStatusBadge status={liveStatus} />
         <span className="font-medium text-ink">{REPORT_CATEGORIES[report.category]}</span>
         <span>#{report.id}</span>
         <span>{new Date(report.created_at).toLocaleString("zh-TW")}</span>
@@ -58,8 +61,10 @@ export function ReportAdminRow({
         {report.page_path && <span className="truncate font-mono">{report.page_path}</span>}
       </div>
       <p className="mb-3 whitespace-pre-wrap leading-relaxed text-strong">{report.message}</p>
-      {report.status === "withdrawn" ? (
-        <p className="text-xs text-muted">回報者已撤回這則回報，不需要處理</p>
+      {liveStatus === "withdrawn" ? (
+        <p className="text-xs text-muted">
+          {msg ?? "回報者已撤回這則回報，不需要處理"}
+        </p>
       ) : (
         <div className="flex flex-wrap items-start gap-2">
           <select

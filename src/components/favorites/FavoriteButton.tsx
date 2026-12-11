@@ -40,7 +40,7 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
     else if (failure === "favorites_limit") setHint("收藏已達上限");
     else if (failure) setHint("收藏失敗，請再試一次");
     else if (active) {
-      // 取消收藏可以復原（批次 D 37-2）：toast 約 5 秒，按了走同一個 toggle 函式、指定變回「已收藏」；
+      // 取消收藏可以復原（批次 D 37-2）：toast 約 6 秒，按了走同一個 toggle 函式、指定變回「已收藏」；
       // 此按鈕可能已因清單移除而卸載，所以用 provider 的 toggle，不依賴這個元件的狀態
       toast(`已取消收藏${label}`, {
         action: {
