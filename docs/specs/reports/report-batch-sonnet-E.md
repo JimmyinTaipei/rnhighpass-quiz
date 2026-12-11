@@ -30,3 +30,13 @@
 
 - dev server 已關閉（見下）、worktree `../rnhighpass-quiz-d` 還在（合併後請 `git worktree remove`）、沒有未 commit 的改動
 - 需要使用者決定的事：無
+
+## 審查
+
+- 審查人：Opus（A），2026-12-11
+- E1 通過（自審＋抽看 bar-chart diff；`node --experimental-strip-types scripts/test-bar-chart.ts` 9 個通過）。長條改成按鈕，整張卡可點的首頁「這週」卡：按鈕有 `relative`，會蓋在卡片連結上，可點
+- E2 通過（非製作者審）：刪除走既有 `deleteNationalPlan`，有確認對話框、送出中不能關，失敗時顯示原因；只在考試日已過（`isExamDatePast`）才出現。學校考試依使用者決定不詢問
+- E3 通過（自審）
+- E4 通過（D-8、D-9 非製作者審）：D-8 `.neq("status","withdrawn")`＋0 列時多查一次，只在少見路徑多一次讀取；D-9 Supabase 登出遇網路錯誤會回 error 且不清本機登入，現在失敗時不清資料、不廣播，正確；D-10 改用 `useSyncExternalStore` 訂閱 768px 變化
+- main 上 tsc、lint（只剩舊的 1 個 warning）、check-ui 通過
+- 未實際操作（無測試帳號）：國考目標過期刪除、離線登出、面板開著拉過 768px → 列入封測表 T15，部署後由使用者走
