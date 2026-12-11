@@ -10,6 +10,8 @@ import {
 } from "@/lib/data";
 import { requireUser } from "@/lib/auth";
 import { crossIdsByTopic } from "@/lib/cross-placement";
+import { scopeRangeLabel } from "@/lib/global-scope";
+import { isFiltering, matchesSitting, parseSittingFilter } from "@/lib/sitting-filter";
 import { parseNotebookSource, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex } from "@/lib/notebook-data";
 import type { Question } from "@/lib/types";
@@ -72,7 +74,11 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
     questions = topics
       .flatMap((t) => [...(mainByTopic.get(t.id) ?? []), ...(crossIds.get(t.id) ?? []).flatMap((id) => crossById.get(id) ?? [])])
       .filter((q) => !seen.has(q.id) && (seen.add(q.id), true));
-    title = `${subject?.name ?? ""} ${chapter.chapter_no} ${chapter.title}${withCross ? "（含跨章收錄）" : ""}`;
+    // from／to：章節頁目前的梯次範圍（D-1），只匯出範圍內的題，標題註明範圍
+    const sitting = parseSittingFilter(sp);
+    const ranged = isFiltering(sitting);
+    if (ranged) questions = questions.filter((q) => matchesSitting(q, sitting));
+    title = `${subject?.name ?? ""} ${chapter.chapter_no} ${chapter.title}${withCross ? "（含跨章收錄）" : ""}${ranged ? `・${scopeRangeLabel(sitting)}` : ""}`;
   } else if (source === "ids") {
     // 題目本身是公開內容，不需要登入；只做格式與數量限制
     const ids = (str(sp.ids) ?? "")

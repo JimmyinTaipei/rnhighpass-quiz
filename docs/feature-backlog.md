@@ -57,7 +57,7 @@
 
 ## 三、備忘錄（還沒討論的新想法寫這裡）
 
-（目前沒有）
+- **整卷作答方式可選**（12-11，checklist-2026-12-10 F-1，要先討論）：歷年考題瀏覽的「整卷模擬」現在只連到國考模擬；使用者希望想寫整卷時也能選「像其他題那樣」的一般作答，不要只有仿真國考一個選項。涉及 `src/app/(site)/exams/[paper]/[group]/page.tsx`（整卷模擬鈕）、`src/app/(site)/quiz/paper/[paper]/[group]/page.tsx`（全部做完時的提示）、`src/components/plan/PaperGrid.tsx`（目標頁的整卷模擬連結）
 
 ## 四、先不做／取消
 

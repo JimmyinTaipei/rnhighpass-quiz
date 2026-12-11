@@ -93,6 +93,12 @@ const isQuizPath = (pathname: string) =>
 export function sectionOf(pathname: string): SectionKey {
   if (pathname === "/") return "home";
   if (isQuizPath(pathname)) return "practice";
+  // 先看最長前綴的側邊欄項目(/quiz/review 屬於「我的 → 錯題管理」，手機底欄與電腦側欄亮同一處)
+  const item = activeItemHref(pathname);
+  if (item) {
+    const owner = NAV_SECTIONS.find((s) => s.items.some((i) => i.href === item));
+    if (owner) return owner.key;
+  }
   for (const s of NAV_SECTIONS) {
     if (s.key === "home") continue;
     if (under(pathname, s.href)) return s.key;

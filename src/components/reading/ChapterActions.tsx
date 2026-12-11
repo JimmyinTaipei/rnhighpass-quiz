@@ -88,9 +88,14 @@ export function ExportChapterPdf() {
   const ctx = useContext(ChapterActionsContext);
   if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
   const x = includeCross(ctx);
+  // D-1（12-11）：跟「開始測驗」一樣帶目前的梯次範圍，匯出的題目＝畫面上看到的題目
+  const qs = new URLSearchParams({ source: "chapter", chapter: String(ctx.chapterId) });
+  if (x) qs.set("xchap", "1");
+  if (ctx.from) qs.set("from", ctx.from);
+  if (ctx.to) qs.set("to", ctx.to);
   return (
     <Link
-      href={`/print/questions?source=chapter&chapter=${ctx.chapterId}${x ? "&xchap=1" : ""}`}
+      href={`/print/questions?${qs.toString()}`}
       target="_blank"
       aria-label="匯出本章 PDF"
       title="匯出本章 PDF"
