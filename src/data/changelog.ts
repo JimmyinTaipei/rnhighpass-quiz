@@ -28,6 +28,16 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-11-b",
+    date: "2026-12-11",
+    items: [
+      { text: "國考趨勢與首頁「這週」長條圖改成刻度線，點一根長條就能看到當年或當天的題數" },
+      { text: "章節「匯出本章 PDF」會跟著目前的梯次範圍篩題" },
+      { text: "國考目標的考試日過了以後，可以直接刪除這個目標（作答紀錄會保留）", href: "/plan" },
+      { text: "使用說明新增「資料存在哪裡」：哪些資料跟著帳號、哪些只在這台裝置", href: "/guide" },
+    ],
+  },
+  {
     id: "2026-12-11",
     date: "2026-12-11",
     items: [
