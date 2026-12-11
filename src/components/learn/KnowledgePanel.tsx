@@ -2,151 +2,351 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { animate, motion, useDragControls, useReducedMotion, type PanInfo } from "motion/react";
-import { Maximize2, X } from "lucide-react";
-import { EASE_DRAWER } from "@/lib/motion";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { ArrowUpRight, Maximize2, X } from "lucide-react";
+import { lockScroll } from "@/components/ui/overlays";
+import { IconButton, LinkButton, Spinner } from "@/components/ui/primitives";
+import { EASE_DRAWER, EASE_OUT } from "@/lib/motion";
 
 interface KnowledgePanelProps {
   title: string;
-  /** 「開啟完整頁」連到的知識頁 */
-  fullHref: string;
+  slug: string;
   children: React.ReactNode;
 }
 
-// iOS sheet 的手感:有一點彈性但不晃
+// iOS sheet 的手感：有一點彈性但不晃
 const SPRING = { type: "spring", stiffness: 420, damping: 40, mass: 0.9 } as const;
 // 退場比進場快，走同一條路回去
 const EXIT = { duration: 0.2, ease: EASE_DRAWER } as const;
-// 往下拉超過面板高度的 30%，或放開時往下的速度夠快(px/s，同 Vaul 的 0.4 px/ms)就關閉
-const DISMISS_RATIO = 0.3;
-const DISMISS_VELOCITY = 400;
+// 手機底部面板一開始升到畫面的一半（36-7）
+const HALF_RATIO = 0.5;
+// 放開時依速度往前推估落點（秒），再吸到最近的停點（全開／一半／關閉）
+const PROJECT_SECONDS = 0.2;
 
-/**
- * 知識面板的外框(內容由 ArticleView 提供，與知識頁相同)。
- *
- * md 以上是右側面板：不蓋暗底下的頁面，章節內容照樣能讀、能捲，方便對照。
- * 手機是底部拉起的 sheet，背景變暗、點背景關閉。
- * 關閉 = router.back():面板有自己的網址(/k/<slug>)，返回鍵也會關掉它，
- * 跟 iOS 用滑動返回關閉 sheet 的直覺一致。
- * 點關閉或背景時先播退場(手機滑回底部、md 以上滑回右邊)再 router.back();
- * 手機可以抓著上方標題列往下拉關閉。Esc 是鍵盤操作，直接關、不播動畫。
- */
-/**
- * 外層依目前路徑決定要不要顯示面板：
- * 取代原本的 `@panel/[...catchAll]/page.tsx`（那個根層 catch-all 會攔截全站未匹配網址，
- * 導致不存在的頁面回傳 HTTP 200 Soft-404）。當使用者從面板點連結離開 `/k/...` 時，
- * 這裡立即卸載面板，保留正確的 HTTP 404 與平滑的導航收合。
- */
-export function KnowledgePanel(props: KnowledgePanelProps) {
-  const pathname = usePathname();
-  if (!pathname.startsWith("/k/")) return null;
-  return <KnowledgePanelSheet key={pathname} {...props} />;
+/** 面板「完整頁面」連到的知識頁；?s=<段落> 時帶錨點 */
+function useFullHref(slug: string) {
+  const section = useSearchParams().get("s");
+  return `/learn/${slug}${section ? `#${encodeURIComponent(section)}` : ""}`;
 }
 
-function KnowledgePanelSheet({ title, fullHref, children }: KnowledgePanelProps) {
-  const router = useRouter();
-  const reduce = useReducedMotion();
-  const panelRef = useRef<HTMLDivElement>(null);
-  // 手機由下往上、md 以上由右往左。面板只在站內換頁時於瀏覽器端渲染(直接開 /k
-  // 會轉到知識頁)，但仍防一下沒有 window 的情況
-  const [wide] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
-  );
-  const [closing, setClosing] = useState(false);
-  // 減少動態：只淡入淡出，不滑動
-  const hidden = reduce ? { opacity: 0 } : wide ? { x: "100%" } : { y: "100%" };
-  const shown = reduce ? { opacity: 1 } : { x: 0, y: 0 };
-  const transition = reduce ? { duration: 0.15 } : SPRING;
-  const dragControls = useDragControls();
-  // 退場用命令式 animate 等它播完再 router.back()(用 onAnimationComplete 會被其他屬性的完成事件提早觸發)
-  const close = async () => {
-    if (closing || !panelRef.current) return;
-    setClosing(true);
-    await animate(panelRef.current, hidden, reduce ? { duration: 0.15 } : EXIT);
-    router.back();
-  };
-
-  const onDragEnd = (_: PointerEvent, info: PanInfo) => {
-    const height = panelRef.current?.offsetHeight ?? window.innerHeight;
-    if (info.offset.y > height * DISMISS_RATIO || info.velocity.y > DISMISS_VELOCITY) close();
-  };
-
+/** 開著時：Esc 關閉、鎖住底下頁面捲動、焦點移進面板 */
+function usePanelBasics(panelRef: React.RefObject<HTMLDivElement | null>, onEscape: () => void) {
+  const escRef = useRef(onEscape);
+  useEffect(() => {
+    escRef.current = onEscape;
+  });
   useEffect(() => {
     panelRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented) {
         e.preventDefault();
-        router.back();
+        escRef.current();
       }
     };
     window.addEventListener("keydown", onKey);
-    // 手機 sheet 開著時鎖住底下頁面的捲動；md 以上的側邊面板不鎖(要能對照)
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
-    const prev = document.body.style.overflow;
-    if (mobile) document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      unlock();
     };
-  }, [router]);
+  }, [panelRef]);
+}
 
+/** 內容等開場動畫播完才掛上（36-9：先開彈窗再載入內容，不跟動畫搶） */
+function PanelBody({ ready, children }: { ready: boolean; children: React.ReactNode }) {
+  return ready ? children : <KnowledgePanelLoading />;
+}
+
+export function KnowledgePanelLoading() {
+  return (
+    <div className="flex items-center gap-2 px-5 py-6 text-ui text-ink-muted">
+      <Spinner label="載入中" /> 載入中…
+    </div>
+  );
+}
+
+/**
+ * 知識面板的外框（內容由 ArticleView 提供，與知識頁相同）。
+ *
+ * - md 以上（電腦、iPad）：置中彈窗，外觀與寬度跟比較表彈窗（TableModalLink）一樣（36-9）
+ * - 手機：底部面板，一開始升到一半；往上拉（或在內容上往上滑）全開，往下滑關閉；關閉鈕在右上（36-7）
+ *
+ * 關閉 = router.back()：面板有自己的網址（/k/<slug>），返回鍵也會關掉它。
+ * 點關閉或背景時先播退場再 router.back()；Esc 直接關、不播動畫。
+ *
+ * 外層依目前路徑決定要不要顯示面板：當使用者從面板點連結離開 `/k/...` 時立即卸載，
+ * 保留正確的 HTTP 404 與平滑的導航收合（取代舊的根層 catch-all，避免 Soft-404）。
+ */
+export function KnowledgePanel(props: KnowledgePanelProps) {
+  const pathname = usePathname();
+  // 面板只在站內換頁時於瀏覽器端渲染（直接開 /k 會轉到知識頁），仍防一下沒有 window 的情況
+  const [wide] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
+  );
+  if (!pathname.startsWith("/k/")) return null;
+  return wide ? <CenterPanel key={pathname} {...props} /> : <BottomPanel key={pathname} {...props} />;
+}
+
+// ---------- 電腦／iPad：置中彈窗 ----------
+
+function CenterPanel({ title, slug, children }: KnowledgePanelProps) {
+  const router = useRouter();
+  const reduce = useReducedMotion();
+  const fullHref = useFullHref(slug);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [closing, setClosing] = useState(false);
+  const [ready, setReady] = useState(Boolean(reduce));
+  usePanelBasics(panelRef, () => router.back());
+
+  const hidden = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 };
+  const close = async () => {
+    if (closing || !panelRef.current) return;
+    setClosing(true);
+    await animate(panelRef.current, hidden, { duration: 0.15, ease: EASE_OUT });
+    router.back();
+  };
 
   return (
     <>
       <motion.button
         type="button"
+        tabIndex={-1}
         aria-label="關閉知識面板"
         onClick={close}
-        className="fixed inset-0 z-40 bg-(--scrim) md:hidden"
+        className="fixed inset-0 z-40 cursor-default bg-(--scrim)"
         initial={{ opacity: 0 }}
         animate={{ opacity: closing ? 0 : 1 }}
-        transition={{ duration: reduce ? 0.15 : 0.2 }}
+        transition={{ duration: 0.2 }}
+      />
+      <div className="pointer-events-none fixed inset-x-0 top-(--chrome-top) bottom-0 z-50 flex items-center justify-center p-4">
+        <motion.div
+          ref={panelRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal
+          aria-label={title}
+          className="on-white pointer-events-auto flex h-full max-h-[calc(100dvh-var(--chrome-top)-2rem)] w-full max-w-5xl flex-col overflow-hidden rounded-card border border-line bg-card text-ink shadow-pop outline-none"
+          initial={hidden}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.18, ease: EASE_OUT }}
+          onAnimationComplete={() => setReady(true)}
+        >
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-line p-4">
+            <h2 className="min-w-0 flex-1 text-title font-bold text-deep">{title}</h2>
+            <IconButton label="關閉" onClick={close}>
+              <X size={20} aria-hidden />
+            </IconButton>
+          </div>
+          <div data-panel-scroll="" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-4">
+            <PanelBody ready={ready}>{children}</PanelBody>
+          </div>
+          <div className="flex shrink-0 justify-end border-t border-line p-4">
+            <LinkButton href={fullHref} variant="plain" iconEnd={ArrowUpRight}>
+              看完整頁面
+            </LinkButton>
+          </div>
+        </motion.div>
+      </div>
+    </>
+  );
+}
+
+// ---------- 手機：底部面板（一半／全開兩個停點） ----------
+
+type Detent = "half" | "full";
+
+function BottomPanel({ title, slug, children }: KnowledgePanelProps) {
+  const router = useRouter();
+  const reduce = useReducedMotion();
+  const fullHref = useFullHref(slug);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [detent, setDetent] = useState<Detent>("half");
+  const detentRef = useRef<Detent>("half");
+  const closingRef = useRef(false);
+  const [closing, setClosing] = useState(false);
+  const [ready, setReady] = useState(false);
+  // y = 面板往下位移的 px；0 = 全開，height = 完全藏到畫面外
+  const y = useMotionValue(typeof window !== "undefined" ? window.innerHeight : 1000);
+
+  const height = () => panelRef.current?.offsetHeight ?? window.innerHeight * 0.88;
+  const halfY = () => Math.max(0, height() - window.innerHeight * HALF_RATIO);
+  // 暗幕：一半到全開都是全暗，從一半往下拉時跟著變淡
+  const scrimOpacity = useTransform(y, (v) => {
+    const h = panelRef.current?.offsetHeight ?? 1;
+    const half = Math.max(0, h - (typeof window !== "undefined" ? window.innerHeight * HALF_RATIO : 0));
+    if (v <= half) return 1;
+    return Math.max(0, 1 - (v - half) / Math.max(1, h - half));
+  });
+
+  const setDetentBoth = (d: Detent) => {
+    detentRef.current = d;
+    setDetent(d);
+  };
+
+  const close = async () => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    setClosing(true);
+    await animate(y, height(), reduce ? { duration: 0 } : EXIT);
+    router.back();
+  };
+  const closeRef = useRef(close);
+  useEffect(() => {
+    closeRef.current = close;
+  });
+
+  const snapTo = (d: Detent, velocity = 0) => {
+    setDetentBoth(d);
+    animate(y, d === "full" ? 0 : halfY(), reduce ? { duration: 0 } : { ...SPRING, velocity });
+  };
+  const snapRef = useRef(snapTo);
+  useEffect(() => {
+    snapRef.current = snapTo;
+  });
+
+  usePanelBasics(panelRef, () => router.back());
+
+  // 進場：從畫面外升到一半，播完才掛內容
+  useEffect(() => {
+    const target = Math.max(0, (panelRef.current?.offsetHeight ?? 0) - window.innerHeight * HALF_RATIO);
+    const controls = animate(y, target, {
+      ...(reduce ? { duration: 0 } : SPRING),
+      onComplete: () => setReady(true),
+    });
+    return () => controls.stop();
+  }, [y, reduce]);
+
+  // 拖曳：標題列隨時可拖；內容區在「一半」時上下滑都是拖面板（內容不捲），
+  // 「全開」時內容捲到頂再往下滑才拖面板。左右滑（寬表格）一律交給瀏覽器
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    let start: { x: number; y: number; offset: number; inHeader: boolean } | null = null;
+    let mode: "sheet" | "native" | null = null;
+    let samples: { t: number; y: number }[] = [];
+
+    const onStart = (e: TouchEvent) => {
+      if (closingRef.current || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      start = {
+        x: t.clientX,
+        y: t.clientY,
+        offset: y.get(),
+        inHeader: Boolean(headerRef.current?.contains(e.target as Node)),
+      };
+      mode = null;
+      samples = [{ t: e.timeStamp, y: t.clientY }];
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!start || mode === "native") return;
+      const t = e.touches[0];
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (mode === null) {
+        if (dx === 0 && dy === 0) return;
+        if (Math.abs(dx) > Math.abs(dy)) mode = "native";
+        else if (start.inHeader || detentRef.current === "half") mode = "sheet";
+        else if ((scrollerRef.current?.scrollTop ?? 0) <= 0 && dy > 0) mode = "sheet";
+        else mode = "native";
+        if (mode === "native") return;
+      }
+      if (!e.cancelable) {
+        mode = "native";
+        return;
+      }
+      e.preventDefault();
+      y.set(Math.max(0, start.offset + dy));
+      samples.push({ t: e.timeStamp, y: t.clientY });
+      if (samples.length > 6) samples.shift();
+    };
+    const onEnd = () => {
+      if (!start || mode !== "sheet") {
+        start = null;
+        return;
+      }
+      start = null;
+      const first = samples[0];
+      const last = samples[samples.length - 1];
+      const dt = Math.max(1, last.t - first.t);
+      const velocity = ((last.y - first.y) / dt) * 1000; // px/s，往下為正
+      const projected = y.get() + velocity * PROJECT_SECONDS;
+      const h = panel.offsetHeight;
+      const half = Math.max(0, h - window.innerHeight * HALF_RATIO);
+      const stops: [number, Detent | "close"][] = [
+        [0, "full"],
+        [half, "half"],
+        [h, "close"],
+      ];
+      const [, nearest] = stops.reduce((best, s) =>
+        Math.abs(s[0] - projected) < Math.abs(best[0] - projected) ? s : best,
+      );
+      if (nearest === "close") void closeRef.current();
+      else snapRef.current(nearest, velocity);
+    };
+
+    // 窄視窗的電腦（沒有觸控）：在一半時滾滾輪往下讀 = 拉到全開
+    const onWheel = (e: WheelEvent) => {
+      if (detentRef.current === "half" && e.deltaY > 0 && !closingRef.current) snapRef.current("full");
+    };
+
+    panel.addEventListener("wheel", onWheel, { passive: true });
+    panel.addEventListener("touchstart", onStart, { passive: true });
+    panel.addEventListener("touchmove", onMove, { passive: false });
+    panel.addEventListener("touchend", onEnd);
+    panel.addEventListener("touchcancel", onEnd);
+    return () => {
+      panel.removeEventListener("wheel", onWheel);
+      panel.removeEventListener("touchstart", onStart);
+      panel.removeEventListener("touchmove", onMove);
+      panel.removeEventListener("touchend", onEnd);
+      panel.removeEventListener("touchcancel", onEnd);
+    };
+  }, [y]);
+
+  return (
+    <>
+      <motion.button
+        type="button"
+        tabIndex={-1}
+        aria-label="關閉知識面板"
+        onClick={close}
+        className="fixed inset-0 z-40 bg-(--scrim)"
+        style={{ opacity: closing ? undefined : scrimOpacity }}
+        animate={closing ? { opacity: 0 } : undefined}
+        transition={{ duration: 0.2 }}
       />
       <motion.div
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
-        aria-modal={!wide || undefined}
+        aria-modal
         aria-label={title}
-        className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] max-h-[calc(100dvh-var(--chrome-top))] flex-col overflow-hidden rounded-t-card bg-card shadow-pop outline-none md:inset-y-0 md:right-0 md:left-auto md:h-auto md:max-h-none md:pt-(--chrome-top) md:w-[min(560px,48vw)] md:rounded-none md:border-l md:border-card-border"
-        initial={hidden}
-        animate={shown}
-        transition={transition}
-        // 手機：從標題列往下拉，跟手 1:1;放開沒到門檻就彈回
-        drag={wide || reduce || closing ? false : "y"}
-        dragControls={dragControls}
-        dragListener={false}
-        dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={{ top: 0, bottom: 1 }}
-        dragTransition={{ bounceStiffness: 500, bounceDamping: 40 }}
-        onDragEnd={onDragEnd}
+        className="on-white fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] max-h-[calc(100dvh-var(--chrome-top))] flex-col overflow-hidden rounded-t-card bg-card shadow-pop outline-none will-change-transform"
+        style={{ y }}
       >
-        <header
-          className="flex shrink-0 touch-none items-center gap-2 border-b border-card-border px-3 py-2 md:touch-auto"
-          onPointerDown={(e) => {
-            if (!wide) dragControls.start(e);
-          }}
-        >
-          {/* 手機 sheet 的抓取條：抓著標題列往下拉可以關閉 */}
-          <span aria-hidden className="absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-card-border md:hidden" />
-          <button
-            type="button"
-            onClick={close}
-            aria-label="關閉"
-            className="rounded-full p-2 text-muted transition-colors hover:bg-surface-hover hover:text-deep active:scale-95"
-          >
-            <X size={18} />
-          </button>
+        <header ref={headerRef} className="flex shrink-0 touch-none items-center gap-1 border-b border-card-border py-2 pr-2 pl-4">
           <p className="min-w-0 flex-1 truncate text-ui font-semibold text-deep">{title}</p>
           <Link
             href={fullHref}
-            className="flex items-center gap-1 rounded-full px-3 py-1.5 text-meta font-medium text-blue-deep transition-colors hover:bg-surface-hover hover:text-blue-ink"
+            className="flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-meta font-medium text-blue-deep transition-colors hover:bg-surface-hover hover:text-blue-ink"
           >
-            <Maximize2 size={13} /> 完整頁面
+            <Maximize2 size={13} aria-hidden /> 完整頁面
           </Link>
+          <IconButton label="關閉" onClick={close}>
+            <X size={20} aria-hidden />
+          </IconButton>
         </header>
-        <div data-panel-scroll="" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-4">{children}</div>
+        <div
+          ref={scrollerRef}
+          data-panel-scroll=""
+          // 一半時內容不捲（上滑是把面板拉開）；全開才捲
+          className={`min-h-0 flex-1 overscroll-contain pt-4 ${detent === "full" ? "overflow-y-auto" : "overflow-y-hidden"}`}
+        >
+          <PanelBody ready={ready}>{children}</PanelBody>
+        </div>
       </motion.div>
     </>
   );

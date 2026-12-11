@@ -1323,7 +1323,7 @@ function ChapterQuizRunnerInner({
           </div>
           <Card padding="sm" className="mb-3 hidden items-center justify-between gap-2 md:flex">
             <p className="min-w-0 text-meta text-ink-muted">
-              1–4／A–D 選選項・{canMark ? "U 不確定・" : ""}Enter 下一題・← → 換題・點「第 N 題」可跳題
+              1–4／A–D 選選項・{canMark ? "答對後 U 標不確定・" : ""}Enter 下一題・← → 換題・點「第 N 題」可跳題
             </p>
             <IconButton label="關閉操作提示" onClick={dismissTip}>
               <X size={16} aria-hidden />

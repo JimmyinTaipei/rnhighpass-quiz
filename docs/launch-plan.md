@@ -82,6 +82,23 @@
 4. 每支套完的測試全過（0013 6、0017 6、0018 11、0019 13、0020 10），`supabase-usage-audit --strict` 通過
 5. 部署 0f7366e4：「我的」頁與側邊欄加「國考目標」、修改目標返回 /plan、統計每日作答跟著期間切換、網頁改題 106-1_BM_042／107-1_BM_033 拉回並匯出；Cloudflare 0 錯誤
 
+**12-11 容量追查（42-9，Opus 唯讀查詢）**
+
+整個資料庫 **18 MB**（免費版上限 500 MB），最大兩張就是 topics 2.2 MB、questions 1.2 MB，其餘都在 0.3 MB 以下
+
+| 表 | 列數 | 資料本體 | 索引 | 結論 |
+|---|---|---|---|---|
+| questions | 9,210 | 624 kB（每列約 68 bytes，只剩 4 欄） | 584 kB（主鍵 304＋三個外鍵索引） | **已是最小**：0020 刪掉的 18 欄已用 CLUSTER 重寫釋放，現在的大小是 9,210 個題號本身 |
+| topics | 2,847 | 792 kB（實際列資料約 370 kB） | 1,424 kB（`chapter_id, natural_key` 唯一索引 1.1 MB，鍵本身只約 130 kB） | **膨脹約 2–4 倍**：0020 沒有重寫 topics，`sync_all.py` 每次 upsert 留下的空間沒有還回去 |
+
+還被誰用到（不能刪表，只能縮）：
+
+1. questions：`user_favorites`／`error_reports` 等表的外鍵、`record_answers`／`apply_answers_for` 驗題號、`exam_papers` view（`route-validation.ts` 靠 meta.json，不讀它）、`admin_content_heat`、`admin_user_summary`
+2. topics：`questions.topic_id` 外鍵、`chapter_question_counts` view、`admin_content_heat`（管理頁熱門章節）、`sync_all.py` 用 natural_key 對照 topic id（新梯次加題時）
+3. 網站前台讀題目內容都走靜態檔，這兩張表只剩「題號存在」與「章節歸屬」的用途
+
+建議：**現在不用處理**（省下約 1.5 MB，占上限 0.3%）。下次有 migration 的維護窗口順手加一行 `cluster topics using topics_pkey; reindex table topics;`（約可縮到 0.6 MB）；每次跑完 `sync_all.py` 不必另外做。之後資料庫成長主要看使用者資料表（作答、收藏），不是這兩張
+
 **準備（Opus）**
 
 1. 寫 0017：先查 0012／0016 之後的 admin 函式（`admin_site_totals` 等）是否還讀 `user_answers`，有就一起改寫；`src/lib/actions.ts` 刪除資料那行改成表不存在也不報錯，窗口後拿掉
