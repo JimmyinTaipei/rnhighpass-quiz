@@ -147,7 +147,7 @@ export function ChapterPicker({
                 {isCurrent ? (
                   <Check size={14} className="shrink-0 self-center text-subj-accent" />
                 ) : (
-                  c.questionCount > 0 && <span className="shrink-0 text-meta text-muted tabular-nums">{c.questionCount} 題</span>
+                  c.questionCount > 0 && <span className="shrink-0 whitespace-nowrap text-meta text-muted tabular-nums">{c.questionCount} 題</span>
                 )}
               </Link>
             );

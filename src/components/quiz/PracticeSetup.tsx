@@ -536,7 +536,9 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
           </Button>
         </Card>
       </div>
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-4 border-t border-line bg-card/90 px-4 py-2.5 backdrop-blur-xl md:bottom-0 md:pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden">
+      {/* -mb-8：外層 main 有 py-8 的下內距；黏性列的活動範圍只到 main 內容區底，不抵銷的話捲到最底會往上飄、
+          下面留 2rem 空白（批次 B 35-11）。抵銷後貼齊底部頁籤上緣 */}
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 -mb-8 mt-4 border-t border-line bg-card/90 px-4 py-2.5 backdrop-blur-xl md:bottom-0 md:pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <Summary

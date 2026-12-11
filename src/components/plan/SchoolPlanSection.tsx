@@ -294,24 +294,25 @@ export function SchoolPlanCard({
     <div id={`school-plan-${plan.id}`} data-group={group} className="scroll-mt-6">
       <Card padding="md" className="space-y-4">
         {/* 卡片頁首 */}
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-title font-bold text-ink-strong">{plan.title}</h2>
               {subject && <Badge tone="subject">{subject.name}</Badge>}
               {archived && <Badge tone="neutral">已結束</Badge>}
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-meta text-ink-muted tabular-nums">
+            <div className="mt-1 flex flex-col gap-y-1 text-meta text-ink-muted tabular-nums sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5">
               <span className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-ink-strong">
                 <Calendar size={14} aria-hidden className="shrink-0 text-subj-accent" />
                 {plan.examDate ? `${plan.examDate}・${countdownText}` : countdownText}
               </span>
               <span aria-hidden className="hidden sm:inline">・</span>
-              <span>梯次：{scopeLabel}</span>
+              <span className="whitespace-nowrap">梯次：{scopeLabel}</span>
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+          {/* 手機：資訊維持一行一項，按鈕放到下一排（批次 B 35-13） */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
             <LinkButton
               href={`/plan/new?kind=school&edit=${encodeURIComponent(plan.id)}`}
               variant="gray"

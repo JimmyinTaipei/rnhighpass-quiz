@@ -32,3 +32,27 @@ export function useHideOnScrollDown(threshold = 12) {
 
   return hidden;
 }
+
+/**
+ * 捲動中、以及停止捲動後 lingerMs 毫秒內回傳 true（上滑下滑都算）。
+ * 回到頂端與目錄兩顆浮動按鈕共用：兩顆一起出現，lingerMs 較短的先淡出（批次 B 35-1）。
+ */
+export function useRecentScroll(lingerMs: number) {
+  const [recent, setRecent] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      setRecent(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setRecent(false), lingerMs);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
+  }, [lingerMs]);
+
+  return recent;
+}

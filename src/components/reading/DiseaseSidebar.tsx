@@ -47,7 +47,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
         >
           <span className="flex min-w-0 items-center gap-2">
             <span className="truncate">{current || "疾病標籤"}</span>
-            <span className="shrink-0 text-meta font-normal text-ink-muted">切換疾病</span>
+            <span className="shrink-0 whitespace-nowrap text-meta font-normal text-ink-muted">切換疾病</span>
           </span>
           <ChevronDown
             size={18}
@@ -55,7 +55,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
             className="shrink-0 text-subj-deep transition-transform duration-(--dur-fast) group-open:rotate-180 motion-reduce:transition-none"
           />
         </summary>
-        <div className="border-t border-line pb-2 pt-2">{body}</div>
+        <div className="max-h-[50dvh] overflow-y-auto overscroll-contain border-t border-line pb-2 pt-2">{body}</div>
       </details>
     </>
   );

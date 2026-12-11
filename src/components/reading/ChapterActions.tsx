@@ -89,9 +89,16 @@ export function ExportChapterPdf() {
   if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
   const x = includeCross(ctx);
   return (
-    <Link href={`/print/questions?source=chapter&chapter=${ctx.chapterId}${x ? "&xchap=1" : ""}`} target="_blank" className={pillGray}>
-      <FileDown size={14} />
-      匯出本章 PDF
+    <Link
+      href={`/print/questions?source=chapter&chapter=${ctx.chapterId}${x ? "&xchap=1" : ""}`}
+      target="_blank"
+      aria-label="匯出本章 PDF"
+      title="匯出本章 PDF"
+      className={`${pillGray} max-sm:px-2.5`}
+    >
+      <FileDown size={14} className="max-sm:hidden" />
+      <span className="sm:hidden">匯出</span>
+      <span className="max-sm:hidden">匯出本章 PDF</span>
     </Link>
   );
 }

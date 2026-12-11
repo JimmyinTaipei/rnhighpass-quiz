@@ -79,15 +79,15 @@ export function TopicSection({
         <span
           className={
             depth === 0
-              ? "text-title font-bold tracking-tight text-subj-deep"
-              : "text-base font-semibold text-subj-deep"
+              ? "min-w-0 flex-1 text-title font-bold tracking-tight text-subj-deep"
+              : "min-w-0 flex-1 text-base font-semibold text-subj-deep"
           }
         >
           {numbers?.get(topic.id) && <span className="mr-1.5 tabular-nums">{numbers.get(topic.id)}</span>}
           {topic.heading_text}
         </span>
         {/* 只放得下一個數字：主章題數；跨章收錄寫在滑過說明與下方區塊(規格 A 口徑規則 2) */}
-        <span className="text-meta text-ink-muted" title={totalQuestions + totalCross > 0 ? chapterCountText(totalQuestions, totalCross) : undefined}>
+        <span className="shrink-0 whitespace-nowrap text-meta text-ink-muted" title={totalQuestions + totalCross > 0 ? chapterCountText(totalQuestions, totalCross) : undefined}>
           {totalQuestions > 0 && `${totalQuestions} 題`}
           {totalQuestions === 0 && totalCross > 0 && questionCountText("S3", totalCross)}
           {/* 2026-12-04 使用者：小節標題只留題數，不寫筆記數 */}
@@ -194,8 +194,8 @@ function CrossBlock({
     <details className="group/cross mt-1 mb-3">
       <summary className="-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn px-2 py-1.5 text-ui font-medium text-ink transition-colors hover:bg-surface-hover/60">
         <ChevronRight size={14} className="shrink-0 text-muted transition-transform group-open/cross:rotate-90" />
-        {questionCountText("S3", questions.length)}
-        <span className="text-meta font-normal text-muted">主章在其他章節、這一節也收錄的題目</span>
+        <span className="shrink-0 whitespace-nowrap">{questionCountText("S3", questions.length)}</span>
+        <span className="min-w-0 text-meta font-normal text-ink-muted">主章在其他章節、這一節也收錄的題目</span>
       </summary>
       <div className="mt-2">
         {[...groups.values()].map((g) => (

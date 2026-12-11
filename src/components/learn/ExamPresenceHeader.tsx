@@ -54,17 +54,26 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* 批次 B 35-9：手機第一行「相關考題 N 題」，第二行左「（依章節對照）」、右「練相關考題」；sm 以上維持一行 */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
         {/* 規格 A 第五節第 1 段：頁首是 S6(依章節對照)，跟段落的「本段練習」是兩套 */}
-        <p className="flex items-baseline gap-1.5">
+        <p className="col-span-2 flex items-baseline gap-1.5 sm:col-span-1">
           <span className="text-ui text-ink">相關考題</span>
           <span className="text-display font-bold tabular-nums text-blue-deep">{shown}</span>
           <span className="text-ui text-ink">題</span>
-          <span className="text-meta text-ink-muted">（依章節對照）</span>
+          <span className="hidden text-meta text-ink-muted sm:inline">（依章節對照）</span>
         </p>
+        <span className="text-meta text-ink-muted sm:hidden">（依章節對照）</span>
         {total > 0 && (
-          <LinkButton href={quizHref} variant="primary" icon={ListChecks}>
-            練本篇相關考題
+          <LinkButton
+            href={quizHref}
+            variant="primary"
+            icon={ListChecks}
+            aria-label="練本篇相關考題"
+            className="col-start-2 row-start-2 sm:row-start-1"
+          >
+            <span className="sm:hidden">練相關考題</span>
+            <span className="max-sm:hidden">練本篇相關考題</span>
           </LinkButton>
         )}
       </div>

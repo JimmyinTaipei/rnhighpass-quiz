@@ -156,13 +156,13 @@ export function PlanDashboardView({
       : 0;
 
   const headerMeta = (
-    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-ink-muted tabular-nums">
-      <span className="inline-flex items-center gap-1.5 font-medium text-ink-strong">
+    <div className="mt-1 flex flex-col gap-y-1 text-ui text-ink-muted tabular-nums sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
+      <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap text-ink-strong">
         <Calendar size={15} aria-hidden className="text-blue-accent" />
         {plan.examDate ? `${plan.examDate}・${countdownText}` : countdownText}
       </span>
-      <span aria-hidden>｜</span>
-      <span>範圍：{rangeText}（{groupCountText}）</span>
+      <span aria-hidden className="max-sm:hidden">｜</span>
+      <span className="whitespace-nowrap">範圍：{rangeText}（{groupCountText}）</span>
     </div>
   );
 
@@ -195,12 +195,13 @@ export function PlanDashboardView({
       )}
 
       {embedded ? (
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="text-title font-bold text-ink-strong">{plan.title}</h2>
             {headerMeta}
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">{headerActions}</div>
+          {/* 手機：資訊維持一行一項，按鈕放到下一排（批次 B 35-13） */}
+          <div className="flex flex-wrap items-center gap-2 sm:shrink-0">{headerActions}</div>
         </div>
       ) : (
         <PageHeader

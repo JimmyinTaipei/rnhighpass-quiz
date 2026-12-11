@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { isAdmin } from "@/lib/auth";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { LearnBrowseMenu } from "@/components/learn/LearnBrowseMenu";
 import { SearchBox } from "@/components/search/SearchBox";
 import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
@@ -41,6 +42,7 @@ export default async function LearnPedsPage(props: PageProps<"/learn/peds">) {
             : undefined
         }
       />
+      <LearnBrowseMenu />
       <SearchBox scope="knowledge" className="mb-5 w-full" />
       {articles.length === 0 ? (
         <ComingSoon description={PEDS_NAV.description} />

@@ -12,11 +12,11 @@ import {
   Badge,
   Button,
   Checkbox,
-  Chip,
   EmptyState,
   FOCUS,
   LinkButton,
   SectionTitle,
+  Select,
 } from "@/components/ui/primitives";
 import { setAnswerMarks } from "@/lib/actions";
 import {
@@ -27,6 +27,7 @@ import {
   hasSlipMark,
   matchesMistakeReasonFilter,
   mistakeReasonParam,
+  parseMistakeReasonFilter,
   type MistakeReasonFilter,
 } from "@/lib/answer-marks";
 import { enqueueMarkOutbox, readOutbox } from "@/lib/answer-outbox";
@@ -366,24 +367,42 @@ export function NotebookList({
         className="mb-4 flex-wrap"
         action={
           source !== "unsure" ? (
+            // 順序：選取 → 匯出 → 重做（批次 B 35-16／C 40-3，錯題本與收藏本共用）；手機用短字，完整名稱放 aria-label
             <div className="flex flex-wrap gap-2">
-              <LinkButton href={reviewHref} variant="gray" icon={RotateCcw}>
-                重做本科{source === "mistakes" ? "錯題" : "收藏題"}
-              </LinkButton>
-              <LinkButton href={exportHref} target="_blank" variant="gray" icon={FileDown}>
-                匯出本科 PDF
-              </LinkButton>
               <Button
                 variant={selecting ? "soft" : "gray"}
                 icon={ListChecks}
                 aria-pressed={selecting}
+                aria-label={selecting ? "取消選取" : "選取題目"}
                 onClick={() => {
                   setSelecting((v) => !v);
                   setSelected(new Set());
                 }}
               >
-                {selecting ? "取消選取" : "選取題目"}
+                <span className="sm:hidden">{selecting ? "取消" : "選取"}</span>
+                <span className="max-sm:hidden">{selecting ? "取消選取" : "選取題目"}</span>
               </Button>
+              <LinkButton
+                href={exportHref}
+                target="_blank"
+                variant="gray"
+                icon={FileDown}
+                aria-label="匯出本科 PDF"
+                title="匯出本科 PDF"
+              >
+                <span className="sm:hidden">匯出</span>
+                <span className="max-sm:hidden">匯出本科 PDF</span>
+              </LinkButton>
+              <LinkButton
+                href={reviewHref}
+                variant="subject"
+                icon={RotateCcw}
+                aria-label={`重做本科${source === "mistakes" ? "錯題" : "收藏題"}`}
+                title={`重做本科${source === "mistakes" ? "錯題" : "收藏題"}`}
+              >
+                <span className="sm:hidden">重做</span>
+                <span className="max-sm:hidden">重做本科{source === "mistakes" ? "錯題" : "收藏題"}</span>
+              </LinkButton>
             </div>
           ) : undefined
         }
@@ -395,44 +414,34 @@ export function NotebookList({
         </span>
       </SectionTitle>
 
-      {/* W1：錯題分頁依原因篩選（全部、4 個錯因、未標記） */}
+      {/* W1：錯題分頁依原因篩選（全部、4 個錯因、未標記、錯 2 次以上）。
+          選項 6 個、一次只能選一個 → 下拉選單（批次 C 40-2）；「錯 2 次以上」與其他項目互斥（40-4） */}
       {source === "mistakes" && reasonCounts && (
-        <div
-          role="group"
-          aria-label="依錯題原因篩選"
-          className="mb-4 flex flex-wrap items-center gap-2"
-        >
-          <Chip
-            selected={reasonFilter === "all"}
-            count={reasonCounts.all}
-            onToggle={() => setReasonFilter("all")}
+        <div className="mb-4 sm:max-w-xs">
+          <Select
+            label="依錯題原因篩選"
+            hideLabel
+            value={minWrong >= 2 ? "repeated" : String(reasonFilter)}
+            onChange={(e) => {
+              const v = e.target.value;
+              if (v === "repeated") {
+                setReasonFilter("all");
+                setMinWrong(2);
+              } else {
+                setMinWrong(0);
+                setReasonFilter(parseMistakeReasonFilter(v));
+              }
+            }}
           >
-            全部
-          </Chip>
-          {ERROR_REASON_OPTIONS.map((opt) => (
-            <Chip
-              key={opt.bit}
-              selected={reasonFilter === opt.bit}
-              count={reasonCounts.byBit[opt.bit]}
-              onToggle={() => setReasonFilter(opt.bit)}
-            >
-              {opt.label}
-            </Chip>
-          ))}
-          <Chip
-            selected={reasonFilter === "unmarked"}
-            count={reasonCounts.unmarked}
-            onToggle={() => setReasonFilter("unmarked")}
-          >
-            未標記
-          </Chip>
-          <Chip
-            selected={minWrong >= 2}
-            count={reasonCounts.repeated}
-            onToggle={() => setMinWrong(minWrong >= 2 ? 0 : 2)}
-          >
-            錯 2 次以上
-          </Chip>
+            <option value="all">全部（{reasonCounts.all}）</option>
+            {ERROR_REASON_OPTIONS.map((opt) => (
+              <option key={opt.bit} value={String(opt.bit)}>
+                {opt.label}（{reasonCounts.byBit[opt.bit]}）
+              </option>
+            ))}
+            <option value="unmarked">未標記（{reasonCounts.unmarked}）</option>
+            <option value="repeated">錯 2 次以上（{reasonCounts.repeated}）</option>
+          </Select>
         </div>
       )}
 

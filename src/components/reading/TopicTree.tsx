@@ -85,7 +85,7 @@ function TreeLevel({
               </span>
               <span className="min-w-0 flex-1">{node.label}</span>
               {node.questionCount > 0 && (
-                <span className="shrink-0 text-meta font-normal text-muted tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
+                <span className="shrink-0 whitespace-nowrap text-meta font-normal text-muted tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
                   {node.questionCount} 題
                 </span>
               )}

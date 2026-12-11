@@ -4,6 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { ArticleRow, ArticleRowList } from "@/components/learn/ArticleRow";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { LearnBrowseMenu } from "@/components/learn/LearnBrowseMenu";
 import { SearchBox } from "@/components/search/SearchBox";
 import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
@@ -109,6 +110,7 @@ export default async function LearnTypePage(props: PageProps<"/learn/type/[type]
         title={t.label}
         meta={articles.length > 0 ? `${articles.length} 篇` : undefined}
       />
+      <LearnBrowseMenu />
       <SearchBox scope="knowledge" className="mb-5 w-full" />
 
       {articles.length === 0 ? (

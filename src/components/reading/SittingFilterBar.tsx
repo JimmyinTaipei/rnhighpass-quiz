@@ -69,32 +69,33 @@ export function SittingFilterBar({
 
   return (
     <div className={`mb-6 space-y-2.5 transition-opacity ${pending ? "opacity-60" : ""}`}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      {/* 批次 B 35-4：「改範圍」「看全部」放在「範圍 … 到 …」同一行右側，題數文字換到下一行 */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <SittingRangeSelect
           sittings={sittings}
           from={currentFrom}
           to={currentTo}
           onChange={applyRange}
         />
-        <div className="ml-auto flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-meta text-ink-muted tabular-nums">{label}</span>
+        <div className="flex shrink-0 items-center gap-x-0.5">
           {(isNarrowed || hasGlobalScope) && (
-            <LinkButton href="/settings#scope" variant="plain">
+            <LinkButton href="/settings#scope" variant="plain" className="max-sm:px-2">
               改範圍
             </LinkButton>
           )}
           {isNarrowed && (
-            <Button variant="plain" onClick={showAll}>
+            <Button variant="plain" onClick={showAll} className="max-sm:px-2">
               看全部
             </Button>
           )}
           {!isNarrowed && hasGlobalScope && hasUrlParams && (
-            <Button variant="plain" onClick={() => replace({ from: null, to: null })}>
+            <Button variant="plain" onClick={() => replace({ from: null, to: null })} className="max-sm:px-2">
               套用我的範圍
             </Button>
           )}
         </div>
       </div>
+      <p className="text-meta text-ink-muted tabular-nums">{label}</p>
       {shown === 0 && (
         <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
           這個範圍沒有題目，換一個範圍試試

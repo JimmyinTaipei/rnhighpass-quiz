@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { List } from "lucide-react";
 import { Sheet } from "@/components/ui/overlays";
-import { useHideOnScrollDown } from "@/lib/use-hide-on-scroll";
+import { useRecentScroll } from "@/lib/use-hide-on-scroll";
+import { SCROLL_TOP_LINGER_MS } from "@/components/shell/ScrollTopButton";
 
 /**
  * 窄螢幕的目錄：右下角「目錄」鈕＋Sheet 抽屜。知識頁與章節頁共用(2026-12-04 統一，H-13 改用 Sheet)。
  * 按鈕疊在「回到頂端」(ScrollTopButton，size-11)上方，兩顆不重疊；手機還要讓開底部頁籤。
- * 往下捲(在讀內文)時收起不擋字，往上捲才出現；鍵盤聚焦時一定看得到。
+ * 捲動時（上滑下滑都算）和「回到頂端」一起出現，停止捲動後比回到頂端多留 2 秒才淡出；頁面頂端附近與鍵盤聚焦時一定看得到。
  */
 /** 目錄欄出現時就不需要這顆鈕。知識頁看視窗寬度(lg)；章節頁看內容區寬度(容器查詢，右側知識面板打開時會變窄) */
 const HIDE = { lg: "lg:hidden", container: "@3xl:hidden" } as const;
+
+/** 停止捲動後，目錄鈕比回到頂端多留的時間 */
+const TOC_EXTRA_LINGER_MS = 2000;
 
 let mountedTocDrawers = 0;
 
@@ -33,7 +37,16 @@ export function TocDrawer({
   /** 固定在抽屜標題下方、不跟目錄捲動的一列（章節頁放放大鏡＋章名選單） */
   header?: React.ReactNode;
 }) {
-  const hidden = useHideOnScrollDown();
+  const scrolling = useRecentScroll(SCROLL_TOP_LINGER_MS + TOC_EXTRA_LINGER_MS);
+  const [nearTop, setNearTop] = useState(true);
+  const hidden = !scrolling && !nearTop;
+
+  useEffect(() => {
+    const onScroll = () => setNearTop(window.scrollY < 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     mountedTocDrawers += 1;

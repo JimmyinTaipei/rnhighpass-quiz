@@ -41,14 +41,29 @@ export function TopicHashOpener() {
     return () => window.removeEventListener("hashchange", openTarget);
   }, []);
 
+  // 手機用短字（展開、收合），完整名稱放 aria-label；sm 以上顯示全名
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Button variant="gray" icon={ChevronsUpDown} onClick={() => setAllTopics(true)}>
-        全部展開
+    <>
+      <Button
+        variant="gray"
+        icon={ChevronsUpDown}
+        onClick={() => setAllTopics(true)}
+        aria-label="全部展開"
+        className="max-sm:px-2.5 max-sm:[&>svg]:hidden"
+      >
+        <span className="sm:hidden">展開</span>
+        <span className="max-sm:hidden">全部展開</span>
       </Button>
-      <Button variant="gray" icon={ChevronsDownUp} onClick={() => setAllTopics(false)}>
-        全部收合
+      <Button
+        variant="gray"
+        icon={ChevronsDownUp}
+        onClick={() => setAllTopics(false)}
+        aria-label="全部收合"
+        className="max-sm:px-2.5 max-sm:[&>svg]:hidden"
+      >
+        <span className="sm:hidden">收合</span>
+        <span className="max-sm:hidden">全部收合</span>
       </Button>
-    </div>
+    </>
   );
 }

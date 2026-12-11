@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Settings } from "lucide-react";
 import { useMobileBarHidden } from "@/components/shell/BackOverride";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { segmentHomeOf, segmentsFor, titleOf } from "@/lib/nav-items";
@@ -63,7 +63,8 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
           )}
           {/* 「我的」頁右上角放文字按鈕「設定」（批次 30，只放圖示不夠明顯；清單裡不再放設定列） */}
           {pathname === "/me" && (
-            <Link href="/settings" className="rounded-btn px-2 py-1.5 text-ui font-medium text-blue-deep active:opacity-60">
+            <Link href="/settings" className="inline-flex items-center gap-1 rounded-btn px-2 py-1.5 text-ui font-medium text-blue-deep active:opacity-60">
+              <Settings size={16} aria-hidden />
               設定
             </Link>
           )}

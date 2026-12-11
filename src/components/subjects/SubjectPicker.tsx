@@ -4,6 +4,7 @@ import { groupSubjects } from "@/lib/subject-groups";
 import { UNCATEGORIZED } from "@/lib/notebook";
 import type { Subject } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { SubjectSelectNav } from "@/components/subjects/SubjectSelectNav";
 
 interface SubjectPickerProps {
   subjects: Subject[];
@@ -15,15 +16,32 @@ interface SubjectPickerProps {
   unit?: string;
   /** 膠囊（全圓角）；預設是小方塊。比較表用，和全站搜尋的科目篩選同形 */
   pill?: boolean;
+  /** 改成下拉選單（單選、科目多時用；批次 B 35-10 比較表頁）。選項後面帶數字 */
+  asSelect?: boolean;
+  className?: string;
 }
 
 /**
  * 科目選擇器：依五大類分組的一排小方塊，每塊顯示數字。
  * 錯題管理、收藏本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
  */
-export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題", pill = false }: SubjectPickerProps) {
+export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題", pill = false, asSelect = false, className }: SubjectPickerProps) {
   const groups = groupSubjects(subjects);
   const uncategorized = counts.get(UNCATEGORIZED) ?? 0;
+
+  if (asSelect) {
+    const opt = (id: string, name: string) => ({ value: id, label: `${name}（${counts.get(id) ?? 0}${unit}）`, href: hrefFor(id) });
+    return (
+      <SubjectSelectNav
+        value={selected}
+        className={className}
+        groups={[
+          ...groups.map((g) => ({ label: g.label, options: g.subjects.map((s) => opt(s.id, s.name)) })),
+          ...(uncategorized > 0 ? [{ label: "其他", options: [opt(UNCATEGORIZED, "未分類")] }] : []),
+        ]}
+      />
+    );
+  }
 
   const chip = (id: string, name: string, group?: string) => {
     const count = counts.get(id) ?? 0;

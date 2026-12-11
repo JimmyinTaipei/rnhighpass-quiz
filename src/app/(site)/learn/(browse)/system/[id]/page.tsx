@@ -6,6 +6,7 @@ import { ExpandableRows } from "@/components/learn/ExpandableRows";
 import { ComingSoon } from "@/components/learn/ComingSoon";
 import { FilterSheet } from "@/components/learn/FilterSheet";
 import { OrganGroups } from "@/components/learn/OrganGroups";
+import { LearnBrowseMenu } from "@/components/learn/LearnBrowseMenu";
 import { SearchBox } from "@/components/search/SearchBox";
 import { BackButton } from "@/components/shell/TitleBack";
 import { Segmented } from "@/components/ui/controls";
@@ -92,6 +93,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           meta={`${primary.length} 篇`}
           description={domain.description ?? undefined}
         />
+        <LearnBrowseMenu />
         <SearchBox scope="knowledge" className="mb-5 w-full" />
         {all.length === 0 ? (
           <ComingSoon description={domain.description} />
@@ -152,6 +154,8 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           ) : undefined
         }
       />
+
+      <LearnBrowseMenu />
 
       <SearchBox scope="knowledge" className="mb-5 w-full" />
 

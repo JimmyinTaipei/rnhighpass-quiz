@@ -98,7 +98,7 @@ export function SystemDropdown({
           id={listId}
           role="listbox"
           aria-label={`${prefix}篩選`}
-          className="ui-pop absolute right-0 z-30 mt-1 max-h-80 w-full min-w-56 origin-top overflow-y-auto rounded-card border border-line bg-card p-1.5 shadow-pop sm:w-64"
+          className="ui-pop absolute left-0 z-30 mt-1 max-h-80 w-full min-w-56 max-w-[calc(100vw-2rem)] origin-top-left overflow-y-auto rounded-card border border-line bg-card p-1.5 shadow-pop sm:w-64"
         >
           <li role="option" aria-selected={value === ""}>
             <button

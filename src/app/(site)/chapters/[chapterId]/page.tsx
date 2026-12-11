@@ -159,37 +159,36 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       >
         {/* 測驗在標題同一行右側(2026-12-04：刷題、測驗一律在右上角) */}
         {/* 返回鍵在左欄目錄上方（19b），路徑列是標題下一行的科目名 */}
-        <div className="mb-4 flex items-start gap-2">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-              {/* 學校考試標記（◎期中考）在章標題右側（批次 27d）：目錄欄的章名下拉鈕不再放 */}
-              <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
-                  <BookOpen className="shrink-0 text-subj-accent" />
-                  {chapter.chapter_no} {chapter.title}
-                </h1>
-                <SchoolPlanChapterBadge chapterId={chapter.id} />
-              </div>
-              <StartChapterQuiz />
-            </div>
-            {subject && (
-              <p className="mt-0.5 text-ui text-ink-muted">
-                科目・
-                <Link href={`/subjects/${encodeURIComponent(chapter.subject_id)}`} className="hover:text-subj-deep">
-                  {/* 全名從科目資料取（SUBJECT_DISPLAY_NAMES）；目錄展開或窄螢幕、內容區被壓縮時才用縮寫 */}
-                  <span className="hidden @4xl:inline">{SUBJECT_DISPLAY_NAMES[subject.id] ?? subject.name}</span>
-                  <span className="@4xl:hidden">{subject.name}</span>
-                </Link>
-              </p>
-            )}
+        {/* 手機（批次 B 35-3）：章標題 → 科目・病理 → 「開始測驗」靠右；sm 以上「開始測驗」在標題右側 */}
+        <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2">
+          {/* 學校考試標記（◎期中考）在章標題右側（批次 27d）：目錄欄的章名下拉鈕不再放 */}
+          <div className="col-span-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:col-span-1">
+            <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
+              <BookOpen className="shrink-0 text-subj-accent" />
+              {chapter.chapter_no} {chapter.title}
+            </h1>
+            <SchoolPlanChapterBadge chapterId={chapter.id} />
+          </div>
+          {subject && (
+            <p className="col-span-2 -mt-1.5 text-ui text-ink-muted sm:col-span-1 sm:row-start-2">
+              科目・
+              <Link href={`/subjects/${encodeURIComponent(chapter.subject_id)}`} className="hover:text-subj-deep">
+                {/* 全名從科目資料取（SUBJECT_DISPLAY_NAMES）；目錄展開或窄螢幕、內容區被壓縮時才用縮寫 */}
+                <span className="hidden @4xl:inline">{SUBJECT_DISPLAY_NAMES[subject.id] ?? subject.name}</span>
+                <span className="@4xl:hidden">{subject.name}</span>
+              </Link>
+            </p>
+          )}
+          <div className="col-span-2 justify-self-end sm:col-span-1 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+            <StartChapterQuiz />
           </div>
         </div>
 
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <ViewControls view={view} reveal={reveal} defaultView={defaultView} />
-          {/* 全部展開／收合在左側目錄標題的 ⌃⌄；這裡只負責帶 #topic-… 進來時打開目標 */}
-          <TopicHashOpener />
-          <ExportChapterPdf />
+        <div className="mb-6">
+          {/* 手機：「考點｜題目」＋右側「展開、收合、答案、匯出」同一排（批次 B 35-2） */}
+          <ViewControls view={view} reveal={reveal} defaultView={defaultView} trailing={<ExportChapterPdf />}>
+            <TopicHashOpener />
+          </ViewControls>
         </div>
       </ChapterActionsProvider>
 

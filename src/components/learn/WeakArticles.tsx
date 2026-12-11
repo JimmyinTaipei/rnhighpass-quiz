@@ -24,7 +24,7 @@ export function WeakArticles({ articles }: { articles: WeakArticle[] }) {
               </Link>
             </div>
             <div className="flex shrink-0 items-center justify-between gap-3 pl-8 sm:justify-end sm:pl-0">
-              <span className="shrink-0 text-meta text-ink-muted tabular-nums">
+              <span className="shrink-0 whitespace-nowrap text-meta text-ink-muted tabular-nums">
                 錯 {a.wrong} 題 / 共 {a.total} 題
               </span>
               <LinkButton href={`/learn/${a.slug}/quiz?pool=wrong`} variant="gray" className="shrink-0">

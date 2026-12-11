@@ -87,13 +87,13 @@ export function ChapterGrid({
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1 text-meta tabular-nums">
                   <span
-                    className="rounded-full bg-subj-light px-2 py-0.5 font-medium text-subj-ink"
+                    className="rounded-full bg-subj-light px-2 py-0.5 font-medium whitespace-nowrap text-subj-ink"
                     title={questionCountText("S2", count)}
                   >
                     歷年 {count.toLocaleString("zh-TW")} 題
                   </span>
                   {recent5 !== null && (
-                    <span className="text-ink-muted" title={recentRangeTitle}>
+                    <span className="whitespace-nowrap text-ink-muted" title={recentRangeTitle}>
                       近 5 年 {recent5.toLocaleString("zh-TW")} 題
                     </span>
                   )}

@@ -156,7 +156,7 @@ export function TablesBrowser({ subjectId, sections, subjectName, origins = {} }
                     {origins[t.id] && <span className="mt-0.5 block text-meta font-normal text-ink-muted">出自〈{origins[t.id]}〉</span>}
                   </span>
                   {t.count > 0 && (
-                    <span className="shrink-0 text-meta font-normal text-ink-muted tabular-nums" title={questionCountText("S8", t.count)}>
+                    <span className="shrink-0 whitespace-nowrap text-meta font-normal text-ink-muted tabular-nums" title={questionCountText("S8", t.count)}>
                       {t.count} 題
                     </span>
                   )}

@@ -1179,3 +1179,18 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --color-card-border: rgba(235, 240, 250, 0.38);
   }
 }
+
+/* 日期輸入框（批次 B 35-14）：iOS Safari 的 date input 有固有寬度，在窄螢幕會超出右邊。
+   讓它跟一般輸入框一樣吃父層寬度，日期文字靠左 */
+[data-ui="apple"] input[type="date"] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+[data-ui="apple"] input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}

@@ -275,26 +275,26 @@ function ArchivedNationalPlanCard({
 
   return (
     <Card padding="md" className="space-y-3">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-title font-bold text-ink-strong">{plan.title}</h3>
             <Badge tone="blue">國考</Badge>
             <Badge tone="neutral">已封存</Badge>
           </div>
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta text-ink-muted tabular-nums">
-            <span className="inline-flex items-center gap-1 font-medium text-ink-strong">
+          <div className="mt-1 flex flex-col gap-y-0.5 text-meta text-ink-muted tabular-nums sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
+            <span className="inline-flex items-center gap-1 font-medium whitespace-nowrap text-ink-strong">
               <Calendar size={14} aria-hidden className="text-blue-accent" />
               {plan.examDate ? `${plan.examDate}・已封存` : "未設日期・已封存"}
             </span>
-            <span aria-hidden>｜</span>
-            <span>
+            <span aria-hidden className="max-sm:hidden">｜</span>
+            <span className="whitespace-nowrap">
               範圍：{rangeText}（{groupCountText}）
             </span>
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
           {!hasActiveNational && (
             <Button
               variant="gray"
