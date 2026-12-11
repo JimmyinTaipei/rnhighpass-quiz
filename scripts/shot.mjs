@@ -404,9 +404,16 @@ async function main() {
       process.exitCode = 1;
     }
   } finally {
-    chrome.kill("SIGKILL");
+    // 12-11：以前 kill 完就立刻刪，Chrome 子程序還在寫檔，設定檔資料夾常刪不乾淨
+    //（12-07 起累積 74 個、約 870 MB 在系統暫存區）。改成等 Chrome 真的結束再刪，並重試幾次
+    await new Promise((resolve) => {
+      if (chrome.exitCode !== null) return resolve();
+      chrome.once("exit", resolve);
+      chrome.kill("SIGKILL");
+      setTimeout(resolve, 3000);
+    });
     try {
-      fs.rmSync(userDataDir, { recursive: true, force: true });
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     } catch {
       // 忽略 Chrome 尚未釋放檔案鎖的清理錯誤
     }
