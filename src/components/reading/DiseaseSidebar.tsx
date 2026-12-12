@@ -15,12 +15,12 @@ interface DiseaseSidebarProps {
 }
 
 /**
- * 疾病軸的側邊欄(demo)。
+ * 疾病軸的側邊欄。
  *
  * 結構刻意與 ReadingSidebar 一致：放在 diseases/layout.tsx 這個沒有動態參數的
  * 共用段，所以切標籤時左側清單不重繪，只有右側題目換掉。
  *
- * 清單是「示範用的樣本」而非全部疾病，理由見 getDiseaseTagSample。
+ * 常見疾病列出題數最多的標籤。
  */
 export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
   const pathname = usePathname();

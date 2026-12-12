@@ -169,10 +169,12 @@ export async function getDiseaseTagsForQuestions(
   return (await getContentSource()).getDiseaseTagsForQuestions(questionIds);
 }
 
-// ===== 疾病標籤(demo) =====
+// ===== 疾病標籤 =====
 
-export async function getDiseaseTagSample(limit = 30): Promise<DiseaseTagSummary[]> {
-  return (await getContentSource()).getDiseaseTagSample(limit);
+/** 取得題數最多的前 N 個疾病標籤 */
+
+export async function getTopDiseaseTags(limit = 30): Promise<DiseaseTagSummary[]> {
+  return (await getContentSource()).getTopDiseaseTags(limit);
 }
 
 export async function getQuestionsByDiseaseTag(
