@@ -176,7 +176,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         isNarrowed={isNarrowed}
       />
 
-      {/* 超過 20 題：每 20 題一組分頁籤＋題號方格；網址 ?g= 記住目前組別 */}
+      {/* 題目依裝置偏好分組，網址 ?g= 記住目前組別 */}
       <PagedQuestionList
         key={`${sittingQuery}|${reveal}`}
         initialGroup={initialGroup}

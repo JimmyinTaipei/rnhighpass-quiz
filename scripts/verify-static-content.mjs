@@ -716,10 +716,13 @@ async function verifyData({ quick, contentDir, log }) {
   });
 
   // 5. 疾病標籤
-  await testFn("getDiseaseTagSample", [1, 30, 100], async (lim) => {
-    const got = await staticSource.getDiseaseTagSample(lim);
-    const ok = got.length === Math.min(lim, tagsFile.sample.length) && got.every((x) => x.questionCount > 0);
-    return { ok, diff: ok ? null : `len=${got.length}`, label: `limit=${lim}` };
+  const rankedDiseaseTags = Object.entries(tagsFile.by_tag)
+    .map(([tag, ids]) => ({ tag, questionCount: ids.length }))
+    .sort((a, b) => b.questionCount - a.questionCount || a.tag.localeCompare(b.tag, "zh-Hant"));
+  await testFn("getTopDiseaseTags", [1, 30, 100], async (lim) => {
+    const got = await staticSource.getTopDiseaseTags(lim);
+    const diff = deepDiff(rankedDiseaseTags.slice(0, lim), got);
+    return { ok: !diff, diff, label: `limit=${lim}` };
   });
 
   const allDzTags = Object.keys(tagsFile.by_tag).sort();

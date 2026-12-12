@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Filter, Stethoscope, X } from "lucide-react";
 import { filterDiseaseTags, loadDiseaseTags, type DiseaseTagRow } from "@/lib/disease-tag-index";
 import { clampSearchQuery, SEARCH_QUERY_MAX_CHARS, SEARCH_QUERY_TOO_LONG_COPY } from "@/lib/search";
+import { Button } from "@/components/ui/primitives";
 import { BackButton } from "@/components/shell/TitleBack";
 import type { DiseaseTagSummary } from "@/lib/data";
 
@@ -15,18 +16,16 @@ interface DiseaseSidebarProps {
 }
 
 /**
- * 疾病軸的側邊欄(demo)。
+ * 疾病軸的側邊欄。
  *
  * 結構刻意與 ReadingSidebar 一致：放在 diseases/layout.tsx 這個沒有動態參數的
  * 共用段，所以切標籤時左側清單不重繪，只有右側題目換掉。
  *
- * 清單是「示範用的樣本」而非全部疾病，理由見 getDiseaseTagSample。
+ * 常見疾病列出題數最多的標籤。
  */
 export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
   const pathname = usePathname();
   const current = decodeURIComponent(pathname.replace(/^\/diseases\/?/, ""));
-
-  const body = <DiseaseListBody tags={tags} current={current} />;
 
   return (
     <>
@@ -35,7 +34,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
         <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
           <BackButton show="block" className="mb-2" />
           <nav aria-label="疾病標籤" className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">
-            {body}
+            <DiseaseListBody tags={tags} current={current} />
           </nav>
         </div>
       </aside>
@@ -55,7 +54,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
             className="shrink-0 text-subj-deep transition-transform duration-(--dur-fast) group-open:rotate-180 motion-reduce:transition-none"
           />
         </summary>
-        <div className="max-h-[50dvh] overflow-y-auto overscroll-contain border-t border-line pb-2 pt-2">{body}</div>
+        <div className="max-h-[50dvh] overflow-y-auto overscroll-contain border-t border-line pb-2 pt-2"><DiseaseListBody tags={tags} current={current} /></div>
       </details>
     </>
   );
@@ -64,38 +63,70 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
 const ROW =
   "flex items-center gap-2 rounded-chip px-2 py-1.5 text-ui transition-colors duration-(--dur-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none";
 
-function TagLink({ tag, count, current }: { tag: string; count: number; current: string }) {
+function TagLink({ tag, count, current, showCurrent, prefetch }: {
+  tag: string;
+  count?: number;
+  current: string;
+  showCurrent?: boolean;
+  prefetch?: false;
+}) {
   const isCurrent = tag === current;
   return (
     <li>
       <Link
         href={`/diseases/${encodeURIComponent(tag)}`}
+        aria-current={isCurrent ? "page" : undefined}
+        prefetch={prefetch}
         className={`${ROW} ${isCurrent ? "bg-subj-light font-medium text-subj-ink" : "text-ink hover:bg-surface-hover"}`}
       >
         <span className="min-w-0 flex-1 truncate">{tag}</span>
-        <span className="shrink-0 text-meta font-normal text-ink-muted" title={questionCountText("S5", count)}>
-          {count} 題
-        </span>
+        {showCurrent && <span className="shrink-0 text-meta text-subj-deep">目前</span>}
+        {count !== undefined && (
+          <span className="shrink-0 text-meta font-normal text-ink-muted" title={questionCountText("S5", count)}>
+            {count} 題
+          </span>
+        )}
       </Link>
     </li>
   );
 }
 
-/**
- * 側欄本體（電腦版目錄與手機的切換清單共用，各自一份狀態）。
- * 搜尋框輸入時即時篩選全部疾病標籤（disease-tags.json，第一次點搜尋框才下載）；空白時顯示原本的「常見疾病」。
- */
+const COUNT_SECTIONS = [
+  { label: "20 題以上", min: 20, max: Infinity },
+  { label: "10–19 題", min: 10, max: 19 },
+  { label: "5–9 題", min: 5, max: 9 },
+  { label: "2–4 題", min: 2, max: 4 },
+  { label: "1 題", min: 1, max: 1 },
+];
+
+/** 電腦與手機共用側欄內容，各自保有搜尋和展開狀態。 */
 function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current: string }) {
   const inputId = useId();
   const composing = useRef(false);
+  const listHeading = useRef<HTMLHeadingElement>(null);
   const [text, setText] = useState("");
   const [truncated, setTruncated] = useState(false);
   const [all, setAll] = useState<DiseaseTagRow[] | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const ensureLoaded = () => {
-    if (all || failed) return;
-    loadDiseaseTags().then(setAll, () => setFailed(true));
+    if (all || loading) return;
+    setLoading(true);
+    setFailed(false);
+    void loadDiseaseTags()
+      .then(setAll, () => setFailed(true))
+      .finally(() => setLoading(false));
+  };
+  const expand = () => {
+    setExpanded(true);
+    ensureLoaded();
+    listHeading.current?.focus();
+  };
+  const collapse = () => {
+    setExpanded(false);
+    listHeading.current?.focus();
   };
   const typed = (raw: string) => {
     ensureLoaded();
@@ -107,6 +138,8 @@ function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current
   };
   const searching = text.trim() !== "";
   const result = searching && all ? filterDiseaseTags(all, text) : null;
+  const total = all?.length.toLocaleString("zh-TW");
+  const showCurrent = current !== "" && !tags.some((t) => t.tag === current);
 
   return (
     <>
@@ -177,12 +210,60 @@ function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current
         </div>
       ) : (
         <>
-          <p className="px-2 py-1 text-meta text-ink-muted">常見疾病</p>
-          <ul>
-            {tags.map((t) => (
-              <TagLink key={t.tag} tag={t.tag} count={t.questionCount} current={current} />
-            ))}
-          </ul>
+          <div className="flex items-center justify-between gap-2 px-2">
+            <h2 ref={listHeading} tabIndex={-1} className="py-1 text-meta text-ink-muted">
+              {expanded ? (total ? `全部疾病（${total}）` : "全部疾病") : "常見疾病"}
+            </h2>
+            {expanded && <Button variant="plain" onClick={collapse}>收起</Button>}
+          </div>
+          {expanded ? (
+            all ? (
+              <div>
+                {COUNT_SECTIONS.map(({ label, min, max }) => {
+                  const rows = all.filter(([, count]) => count >= min && count <= max);
+                  if (rows.length === 0) return null;
+                  return (
+                    <section key={label}>
+                      <h3 className="mt-2 px-2 py-1 text-meta font-semibold text-ink-muted">{label}</h3>
+                      <ul>
+                        {rows.map(([tag, count]) => (
+                          <TagLink key={tag} tag={tag} count={count} current={current} prefetch={false} />
+                        ))}
+                      </ul>
+                    </section>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="px-2 py-1 text-meta text-ink-muted" role="status">
+                {failed ? (
+                  <>
+                    疾病清單載入失敗
+                    <Button variant="plain" onClick={ensureLoaded}>重試</Button>
+                  </>
+                ) : "載入中…"}
+              </div>
+            )
+          ) : (
+            <>
+              <ul>
+                {showCurrent && (
+                  <TagLink
+                    tag={current}
+                    count={all?.find(([tag]) => tag === current)?.[1]}
+                    current={current}
+                    showCurrent
+                  />
+                )}
+                {tags.map((t) => (
+                  <TagLink key={t.tag} tag={t.tag} count={t.questionCount} current={current} />
+                ))}
+              </ul>
+              <Button variant="gray" size="lg" className="mt-2 w-full px-2" onClick={expand}>
+                {total ? `看全部 ${total} 個疾病` : "看全部疾病"}
+              </Button>
+            </>
+          )}
         </>
       )}
     </>

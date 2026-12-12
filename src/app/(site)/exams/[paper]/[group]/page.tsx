@@ -141,7 +141,7 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         </span>
       </div>
 
-      {/* 50～80 題：每 20 題一組分頁籤＋題號方格（放在卷頭資訊下方）；網址 ?g= 記住目前組別 */}
+      {/* 題目依裝置偏好分組，網址 ?g= 記住目前組別 */}
       <PagedQuestionList
         key={String(reveal)}
         initialGroup={initialGroup}

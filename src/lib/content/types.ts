@@ -188,7 +188,7 @@ export interface ContentSource {
     excludeChapterId: number | null,
   ): Promise<Map<string, ChapterRef[]>>;
   getDiseaseTagsForQuestions(questionIds: string[]): Promise<Map<string, string[]>>;
-  getDiseaseTagSample(limit?: number): Promise<DiseaseTagSummary[]>;
+  getTopDiseaseTags(limit?: number): Promise<DiseaseTagSummary[]>;
   getQuestionsByDiseaseTag(tag: string, max?: number): Promise<Question[]>;
   getQuestionsForScope(scope: QuizScope): Promise<Question[]>;
   getExamSittings(): Promise<string[]>;

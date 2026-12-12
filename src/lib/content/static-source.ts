@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { getTopDiseaseTags } from "./disease-tags";
 import { isMockGroupId, type MockGroupId, type PaperKey } from "../mock-exam/labels";
 import { readPublicData } from "../public-data";
 import { matchesSitting } from "../sitting-filter";
@@ -584,12 +585,9 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
     return result;
   },
 
-  async getDiseaseTagSample(limit = 30): Promise<DiseaseTagSummary[]> {
+  async getTopDiseaseTags(limit = 30): Promise<DiseaseTagSummary[]> {
     const { raw } = await loadTags();
-    return raw.sample
-      .map(([tag, questionCount]) => ({ tag, questionCount }))
-      .sort((a, b) => b.questionCount - a.questionCount || a.tag.localeCompare(b.tag, "zh-Hant"))
-      .slice(0, limit);
+    return getTopDiseaseTags(raw.by_tag, limit);
   },
 
   async getQuestionsByDiseaseTag(tag: string, max = 200): Promise<Question[]> {

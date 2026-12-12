@@ -3,14 +3,11 @@
 // 題幹裡的 `[承上題（106-2-補考-基護行政-2）](#106-2_makeup_FA_002)` 由 RichText 轉成 ChainLink 小標籤，
 // 點開預覽上一題、可以「跳到這題」，跳過去後一定能跳回來：
 //   · 同頁：捲到那題（或切到那題）、推一筆瀏覽歷史（#q-<題號>）、右下出現「↩ 回到第 N 題」膠囊
-//   · 不在這頁：開歷年考題頁那一卷（?g= 與 #q-…），瀏覽器返回鍵回原頁並捲回原題
+//   · 不在這頁：開歷年考題頁那一卷（#q-…），瀏覽器返回鍵回原頁並捲回原題
 // 各頁（分頁題目清單、做題、模擬考）用 registerAdapter 告訴這裡「哪些題在我這裡、怎麼跳」。
 
 import { isBonusAnswer, parseAcceptedAnswers, OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
 import { examPaperBrowseHref, parseQuestionIdMeta } from "@/lib/plans";
-
-/** 歷年考題頁每組題數（同 PagedQuestionList 的 PAGE_SIZE） */
-const PAGE_SIZE = 20;
 
 /** 預覽用的一題（只留預覽要的欄位） */
 export interface ChainQuestion {
@@ -343,14 +340,12 @@ export function chainCanJumpInPlace(targetId: string) {
   return findAdapter(targetId) !== null;
 }
 
-/** 目標題要去的歷年考題頁網址（?g= 是 20 題一組的組別；#q- 讓它停在那題） */
+/** 目標題要去的歷年考題頁網址（#q- 由清單按裝置題數找出所在組） */
 export function chainPaperHref(targetId: string): string | null {
   const meta = parseQuestionIdMeta(targetId);
   if (!meta) return null;
-  const no = Number.parseInt(targetId.slice(targetId.lastIndexOf("_") + 1), 10) || 1;
-  const g = Math.max(1, Math.ceil(no / PAGE_SIZE));
   const base = examPaperBrowseHref(meta.sitting, meta.group);
-  return `${base}${g > 1 ? `?g=${g}` : ""}${entryHash(targetId)}`;
+  return `${base}${entryHash(targetId)}`;
 }
 
 /**
