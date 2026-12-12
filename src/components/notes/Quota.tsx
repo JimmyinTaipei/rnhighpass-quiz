@@ -21,12 +21,12 @@ export function Quota({ usage, questions }: { usage: Usage; questions?: number }
         <p className="text-ink-muted">
           {questions !== undefined ? (
             <>
-              照你目前每題的筆記長度，大約還能幫 <strong className="text-ink">{remaining} 題</strong> 寫筆記
+              照你目前每題的筆記長度，大約還能幫 <strong className="whitespace-nowrap text-ink">{remaining} 題</strong> 寫筆記
             </>
           ) : (
             <>
               {count >= 10 ? "照你目前每則平均的長度，大約還能再存" : "短筆記大約還能存"}{" "}
-              <strong className="text-ink">{remaining} 則</strong>
+              <strong className="whitespace-nowrap text-ink">{remaining} 則</strong>
             </>
           )}
         </p>

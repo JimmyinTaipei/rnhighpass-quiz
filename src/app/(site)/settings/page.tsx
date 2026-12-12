@@ -1,3 +1,4 @@
+import { SettingsQuota } from "@/components/notes/SettingsQuota";
 import type { Metadata } from "next";
 import { BasicsModeSetting } from "@/components/learn/BasicsModeSetting";
 import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 /**
  * 設定頁：集中管理只存在這台裝置的個人偏好（外觀、題目範圍、閱讀）。
- * 未登入也能使用，不讀寫 Supabase。
+ * 未登入也能使用。筆記額度由伺服器判斷權限後顯示。
  */
 export default function SettingsPage() {
   return (
@@ -36,6 +37,8 @@ export default function SettingsPage() {
         </Card>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">設定只存在這台裝置</p>
       </section>
+
+      <SettingsQuota />
 
       <section id="scope" className="mb-6 scroll-mt-6">
         <SectionTitle className="px-1">題目範圍</SectionTitle>

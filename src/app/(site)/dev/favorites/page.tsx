@@ -1,3 +1,4 @@
+import { PreviewBook } from "@/components/notes/PreviewBook";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { KnowledgeFavoriteList, type KnowledgeFavoriteGroup } from "@/components/notebook/KnowledgeFavoriteList";
@@ -15,7 +16,7 @@ import { subjectGroup } from "@/lib/subject-groups";
 
 export const metadata: Metadata = { title: "收藏本" };
 
-type DevFavoriteTab = "questions" | "knowledge" | "tables";
+type DevFavoriteTab = "questions" | "knowledge" | "tables" | "notes";
 
 /**
  * 開發用收藏本預覽：/dev/favorites
@@ -28,7 +29,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
   const searchParams = await props.searchParams;
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const activeTab: DevFavoriteTab =
-    rawTab === "knowledge" ? "knowledge" : rawTab === "tables" ? "tables" : "questions";
+    rawTab === "notes" ? "notes" : rawTab === "knowledge" ? "knowledge" : rawTab === "tables" ? "tables" : "questions";
 
   const [subjects, chapters, tableIndex, allTables] = await Promise.all([
     getSubjects(),
@@ -145,11 +146,14 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
                 </>
               ),
             },
+            { value: "notes", href: tabHref("notes"), label: "筆記" },
           ]}
         />
 
         <div role="tabpanel" aria-labelledby={`dev-favorites-tab-${activeTab}`}>
-          {activeTab === "tables" ? (
+          {activeTab === "notes" ? (
+            <PreviewBook subjects={subjects} empty={searchParams.state === "empty"} />
+          ) : activeTab === "tables" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
                 收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。

@@ -1,3 +1,5 @@
+import { canUseNotes } from "@/lib/notes/access";
+import { BookSection } from "@/components/notes/BookSection";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
 import { getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
@@ -38,7 +40,7 @@ function systemForArticleSlug(slug: string | undefined) {
   return sysId && sysName ? { systemId: sysId, systemName: sysName } : {};
 }
 
-type FavoriteTab = "questions" | "knowledge" | "tables";
+type FavoriteTab = "questions" | "knowledge" | "tables" | "notes";
 
 function parseFavoriteTab(raw: string | undefined): FavoriteTab {
   if (raw === "knowledge") return "knowledge";
@@ -55,7 +57,8 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const searchParams = await props.searchParams;
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
-  const activeTab = parseFavoriteTab(rawTab);
+  const notesEnabled = await canUseNotes();
+  const activeTab = notesEnabled && rawTab === "notes" ? "notes" : parseFavoriteTab(rawTab);
 
   const nextParams = new URLSearchParams();
   if (rawTab) nextParams.set("tab", activeTab);
@@ -124,6 +127,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
     { key: "knowledge", label: "知識頁", count: <FavoriteCount kind="knowledge" initialCount={knowledgeRows.length} /> },
     { key: "tables", label: "表格", count: <FavoriteCount kind="table" initialCount={tableRows.length} /> },
   ];
+  if (notesEnabled) tabs.push({ key: "notes", label: "筆記", count: null });
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
@@ -154,7 +158,9 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
         />
 
         <div role="tabpanel" aria-labelledby={`favorites-tab-${activeTab}`}>
-          {activeTab === "tables" ? (
+          {activeTab === "notes" ? (
+            <BookSection subjects={subjects} subject={requested} page={Number(searchParams.g)} />
+          ) : activeTab === "tables" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
                 收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。

@@ -19,7 +19,7 @@
 
 ## 驗收
 
-未使用正式登入帳號，依規格以本機 /dev/quiz?notes=1 測試；跨頁暫把同一組假資料傳給 layout 的 Provider，驗完移除。真實登入寫入留給使用者。題卡條件沿用原 revealed、showAll 與答對收合規則，答對收合時先按「看詳解」。未改作答、計時、離開或存檔邏輯
+未使用正式登入帳號，依規格以本機 /dev/quiz?notes=1 測試；跨頁暫把同一組假資料傳給 layout 的 Provider，驗完移除。真實登入寫入留給使用者。題卡條件沿用原 revealed、showAll 與答對收合規則，答對收合時原本先按「看詳解」。整批複核在 U1-c 將分頁移到收合鈕上方，揭曉即能切換。未改作答、計時、離開或存檔邏輯
 
 以 `node scripts/shot.mjs --out docs/specs/reports` 擷取，下列每個前綴都有 -{light,dark}-{1440,390}.png
 
