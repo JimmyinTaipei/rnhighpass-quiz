@@ -8,7 +8,7 @@
   "d1_databases": [{
     "binding": "NOTES_DB",
     "database_name": "rnhighpass-notes",
-    "database_id": "TODO-OPUS-部署前填",
+    "database_id": "75417bbc-360f-4fa7-a3ad-27c578719347",
     "migrations_dir": "database/d1-notes/migrations"
   }],
   "assets": {
