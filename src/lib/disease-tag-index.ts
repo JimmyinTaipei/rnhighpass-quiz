@@ -1,5 +1,5 @@
-// 疾病索引搜尋用的小清單（19c）：public/content-data/disease-tags.json，格式 [[疾病名, 題數], ...]，
-// 由 database/scripts/export_static_content.py 產生。只在使用者第一次點搜尋框時才下載，整個瀏覽階段只抓一次。
+// 疾病索引搜尋與看全部用的小清單：public/content-data/disease-tags.json，格式 [[疾病名, 題數], ...]，
+// 由 database/scripts/export_static_content.py 產生。按「看全部疾病」或使用搜尋時才下載，同一瀏覽工作階段只抓一次。
 
 export type DiseaseTagRow = readonly [tag: string, questionCount: number];
 
