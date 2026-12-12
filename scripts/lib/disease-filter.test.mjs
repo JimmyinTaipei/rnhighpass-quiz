@@ -11,7 +11,9 @@ const hooks = registerHooks({
 const { diseaseQuestionSets, diseaseShow, sortDiseaseQuestions } = await import("../../src/lib/disease-filter.ts");
 hooks.deregister();
 
-const q = (id, exam_sitting, question_no, is_makeup = false) => ({ id, exam_sitting, question_no, is_makeup });
+const q = (id, exam_sitting, question_no, is_makeup = false, exam_group_id = "BM") => ({
+  id, exam_sitting, question_no, is_makeup, exam_group_id,
+});
 const questions = [q("a", "106-2", 2), q("b", "106-2", 1), q("c", "106-2", 8, true), q("d", "107-1", 4)];
 const statuses = { a: "wrong", b: "correct", d: "wrong" };
 const ids = (items) => items.map((item) => item.id);
@@ -40,4 +42,20 @@ test("新到舊只反轉梯次，補考在正式考之後，同梯次按題號�
   assert.deepEqual(ids(sortDiseaseQuestions(input, true)), ["d", "c", "b", "e", "a"]);
   assert.deepEqual(ids(sortDiseaseQuestions(input, false)), ["b", "e", "a", "c", "d"]);
   assert.deepEqual(ids(input), ["a", "b", "c", "d", "e"]);
+});
+
+test("兩種方向都先分五考科，科內題號遞增，未知考科留在該梯次末尾", () => {
+  const input = [
+    q("unknown", "106-2", 1, false, "XX"),
+    q("PC", "106-2", 2, false, "PC"),
+    q("OP", "106-2", 3, false, "OP"),
+    q("MS", "106-2", 4, false, "MS"),
+    q("FA", "106-2", 5, false, "FA"),
+    q("BM7", "106-2", 7),
+    q("BM6", "106-2", 6),
+    q("makeup", "106-2", 1, true),
+  ];
+  const regular = ["BM6", "BM7", "FA", "MS", "OP", "PC", "unknown"];
+  assert.deepEqual(ids(sortDiseaseQuestions(input, false)), [...regular, "makeup"]);
+  assert.deepEqual(ids(sortDiseaseQuestions(input, true)), ["makeup", ...regular]);
 });
