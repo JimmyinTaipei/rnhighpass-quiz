@@ -27,6 +27,26 @@
 
 Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支、做完停下來等 Opus 審。Opus 做的跟 Sonnet 不同 worktree，避免改到同一個檔（`QuestionCard.tsx`、`ChapterQuizRunner.tsx` 兩邊都會動：Sonnet A 先做，Opus 的 36-1 等 A 合併後再開）
 
+## 12-12 分工（使用者 12-12 定案；effort 照 Drive 00_AI-Hub「模型選用速查表」分級）
+
+原則：**內容正確度交 Neon**（幻覺率低）；**寫程式交 Codex Astra**；Opus 只寫規格、審查、合併、部署。Neon 約 12-13 晚上恢復
+
+| 順序 | 項目 | 誰 | effort | 為什麼這個等級 | 規格 |
+|---|---|---|---|---|---|
+| Codex 1 | N-1a Markdown＋自訂色 | Codex Astra | **high** | 改筆記存檔格式、要相容舊格式 | [notes-n1](notes-n1.md) |
+| Codex 2 | N-1b 收藏本標題＋綠界連結 | Codex Astra | **high**（和 1 同一個對話接續） | 同批，不換等級 | 同上 |
+| Codex 3 | F-3a 比較表／統計科目選法、搜尋梯次選反 | Codex Astra | **medium** | 照 F-2 抄、只改介面 | [f3a](f3a.md) |
+| Codex 4 | G-1a 訪客一致性小修＋回報帶題號 | Codex Astra | **medium** | 文案、提示樣式、預填網址 | [guest-g1](guest-g1.md) |
+| Codex 5 | G-1b 訪客臨時測驗 | Codex Astra | **high** | 動到作答流程，要擋住所有寫入路徑 | 同上 |
+| Codex 6 | U2 AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | 規格待寫（Opus，N-1 審完後） |
+| Neon 1 | C-2 知識頁高風險檢查（每批 10 篇） | Neon | **high** | 內容正確度，查核員要低幻覺；不可交 Astra | [c2-knowledge-check](c2-knowledge-check.md) |
+| Neon 2 | E-3 操作走查（含全新帳號） | Neon | **medium** | 照劇本走站記錄問題、不改程式 | external-review 第三節＋本檔最後一節 |
+| 之後 | 筆記內容裡的醫學正確度（U2 的 AI 提示詞是否「以考選部答案為準」） | Neon | **high** | 內容判斷 | 併入 U2 審查 |
+
+- 一個對話開一個等級：Codex 1→2 同一個對話（high）；3、4 開新對話用 medium；5、6 再開 high
+- Codex 3、4 可以接在 1、2 的分支後面，但等級不同就換對話，分支照接
+- Neon 兩條線不同 worktree：C-2 用 `-s1`、E-3 不需要 worktree（走正式站）
+
 ## Neon 佇列（12-11 整理，Neon 預計 12-13 恢復）
 
 目前 A：Opus（角色與狀態行格式見 agent-workflow 第八節）
@@ -37,7 +57,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | --- | --- | --- | --- |
 | 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
-| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | 無 |
+| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）** |
 | 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 [disease-index-39](disease-index-39.md)；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 [回報](reports/report-39.md) |
 | 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處 | **12-12 使用者同意做法，規格 [paper-attempt-f1](paper-attempt-f1.md)**，交 Codex high，分支 codex-f1<br>（12-12 Codex：已合併 fb237501 未部署） |
 | 6 | E-3 操作走查（含全新帳號） | 凍結前最後一次部署之後跑 | **12-12 已部署 70c1cade，可以跑**；建議 Neon 回來後交 Antigravity（有瀏覽器、可手動登入全新帳號），Codex 線留給筆記 |
@@ -46,7 +66,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 | 順序 | 項目 | 備註 |
 | --- | --- | --- |
-| 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格待寫 |
+| 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格 [c2-knowledge-check](c2-knowledge-check.md) |
 | 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見[整批回報](reports/report-batch-u1.md)） |
 | 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 [notes-n1](notes-n1.md)，交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫） |
 | 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 [f3a](f3a.md)，交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定 |
@@ -104,7 +124,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 - [x] 1. **拿掉作答前的「不確定」與「送出」**，只留「不會，看答案」；選了答案就直接對答。對答後（答對也一樣）仍可標「不確定」。資料欄位不變（W1 的 uncertain 照用）
 - [x] 2. 加回「離開並記錄已做的題目」：查 git 歷史當初拿掉的原因（記得是換裝置會錯亂），寫在報告；使用者認為機率低、要加回
   （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
-- [ ] 3. 檢討未登入可用範圍變小的地方，列出現況與可放寬的項目（守住 guest-scope-rule：存下來的要登入）
+- [x] 3. 檢討未登入可用範圍變小的地方，列出現況與可放寬的項目（守住 guest-scope-rule：存下來的要登入）
   （12-12 Codex B：已合併（Opus 抽看 12-12），分支 `codex-36-3`，commit `f3193190`，卡在使用者決定放寬範圍）[盤點](guest-scope-audit.md)｜[回報](reports/report-36-3.md)
 - [x] 4. 國考模擬預設梯次 → 115 年第三次（之後新梯次自動用最新）
 - [x] 5. 手機換下一題時，畫面要停在題目（不是回到上方資訊區）
