@@ -78,7 +78,7 @@ export function FavoritesQuestionSection({
           counts={counts}
           selected={subjectId}
           hrefFor={(id) => `/favorites?tab=questions&subject=${encodeURIComponent(id)}`}
-          pill
+          responsive
         />
       </div>
       <div data-group={subjectGroupId}>

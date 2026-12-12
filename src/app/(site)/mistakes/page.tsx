@@ -185,8 +185,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                   counts={countsBySubject}
                   selected={subjectId}
                   hrefFor={subjectHref}
-                  asSelect
-                  className="sm:max-w-sm"
+                  responsive
                 />
               </div>
               <div data-group={subject ? subjectGroup(subject) : undefined}>
