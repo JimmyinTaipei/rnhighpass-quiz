@@ -102,6 +102,7 @@ function Block({
 
       {hasLinks ? (
         <ChapterSectionList
+          detailsId={`map-${block.key}-knowledge`}
           sections={block.sections}
           articles={block.articles}
           compact={level === 3}

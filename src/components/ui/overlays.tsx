@@ -4,7 +4,7 @@
 // Dialog 與 Sheet 用原生 <dialog>.showModal()：Esc、焦點移進去、焦點鎖在裡面、背景不能點，都由瀏覽器處理；
 // 這裡補上背景不捲動、點背景關閉、關閉後焦點回到觸發的按鈕、進出場動畫(globals.css 的 .ui-dialog、.ui-sheet)。
 
-import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Check, X, type LucideIcon } from "lucide-react";
 import { useIsClient } from "@/lib/use-is-client";
@@ -256,6 +256,114 @@ export function Menu({ label, items, children, align = "end" }: { label: string;
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+// ---------- 小卡片 ----------
+
+const ClosePopoverContext = createContext(() => {});
+export const useClosePopover = () => useContext(ClosePopoverContext);
+
+export function Popover({ label, trigger, triggerClassName, children }: {
+  label: string;
+  trigger: ReactNode;
+  triggerClassName: string;
+  children: ReactNode;
+}) {
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const native = useIsClient() && typeof HTMLElement.prototype.showPopover === "function"
+    && CSS.supports("position-area", "block-end span-all");
+
+  const cancelHover = useCallback(() => window.clearTimeout(hoverTimer.current), []);
+  const close = useCallback(() => {
+    cancelHover();
+    if (native && panel.current?.matches(":popover-open")) panel.current.hidePopover();
+    setOpen(false);
+  }, [cancelHover, native]);
+
+  function show() {
+    if (native) panel.current?.showPopover();
+    setOpen(true);
+  }
+
+  useEffect(() => cancelHover, [cancelHover]);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!panel.current?.contains(target) && !button.current?.contains(target)) close();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (panel.current?.contains(document.activeElement)) button.current?.focus({ preventScroll: true });
+      close();
+    };
+    document.addEventListener("keydown", escape);
+    if (!native) document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [close, native, open]);
+
+  useLayoutEffect(() => {
+    if (native || !open) return;
+    const element = panel.current;
+    const trigger = button.current;
+    if (!element || !trigger) return;
+    const place = () => {
+      const rect = trigger.getBoundingClientRect();
+      const width = document.documentElement.clientWidth;
+      const left = Math.max(12, Math.min(rect.left, width - element.offsetWidth - 12));
+      element.style.left = `${left - rect.left}px`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [native, open]);
+
+  return (
+    <div className="relative inline-flex min-w-0" style={{ "--popover-anchor": `--popover-${id.replace(/[^a-zA-Z0-9_-]/g, "")}` } as CSSProperties}>
+      <button
+        ref={button}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={id}
+        className={cn("ui-popover-trigger", FOCUS, triggerClassName)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse" && !open) hoverTimer.current = window.setTimeout(show, 300);
+        }}
+        onPointerLeave={cancelHover}
+        onClick={() => {
+          cancelHover();
+          if (!open) show();
+        }}
+      >
+        {trigger}
+      </button>
+      <div
+        ref={panel}
+        id={id}
+        role="dialog"
+        aria-label={label}
+        popover={native ? "auto" : undefined}
+        hidden={!native && !open}
+        onToggle={(event) => setOpen(event.currentTarget.matches(":popover-open"))}
+        className={cn(
+          "ui-pop on-white max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-card border border-line bg-card p-4 text-ink shadow-pop",
+          native ? "ui-anchor-popover" : "absolute top-full z-50 mt-1",
+        )}
+      >
+        {open && <ClosePopoverContext.Provider value={close}>{children}</ClosePopoverContext.Provider>}
+      </div>
     </div>
   );
 }

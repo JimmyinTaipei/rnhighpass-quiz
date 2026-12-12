@@ -891,6 +891,16 @@ nav[aria-label="麵包屑"] a {
 }
 /* 小選單、提示訊息 */
 .ui-pop { animation: ui-pop-in var(--dur-fast) var(--ease-out); }
+.ui-popover-trigger { anchor-name: var(--popover-anchor); }
+.ui-anchor-popover {
+  position: fixed;
+  inset: auto;
+  position-anchor: var(--popover-anchor);
+  position-area: block-end span-all;
+  position-try-fallbacks: flip-block;
+  justify-self: anchor-center;
+  margin: 0.25rem 0.75rem;
+}
 
 @keyframes ui-fade-in { from { opacity: 0; } }
 @keyframes ui-fade-out { to { opacity: 0; } }

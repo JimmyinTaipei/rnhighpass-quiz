@@ -9,6 +9,7 @@ import {
   type QuestionStatus,
 } from "@/components/quiz/PagedQuestionList";
 import { ViewControls } from "@/components/reading/ViewControls";
+import { RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
 import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
 import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
@@ -99,7 +100,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
     : questionCountText("S5", questions.length);
 
   return (
-    <div className="min-w-0">
+    <RestoreOnBack key={`${tag}|${sittingQuery}|${reveal}`} path={`/diseases/${encodeURIComponent(tag)}`} className="min-w-0">
       <div className="mb-4 flex items-start gap-2">
         <div className="min-w-0 flex-1">
           {/* 刷題一律在標題同一行右上角（同科目總覽、章節頁） */}
@@ -199,6 +200,6 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
           ),
         }))}
       />
-    </div>
+    </RestoreOnBack>
   );
 }

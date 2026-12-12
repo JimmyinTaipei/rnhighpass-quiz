@@ -59,12 +59,13 @@ export function TopicSection({
   devMode,
 }: TopicSectionProps) {
   const { topic, questions, crossQuestions, children, totalQuestions, totalCross } = node;
+  const topicId = topicAnchorId(topic.id);
   const sectionKnowledge = topicKnowledge?.get(topic.natural_key);
 
   return (
     <details
       data-topic
-      id={topicAnchorId(topic.id)}
+      id={topicId}
       className={`group scroll-mt-4 ${depth === 0 ? "mb-6" : "mb-2"}`}
     >
       <summary
@@ -97,6 +98,7 @@ export function TopicSection({
       <div className="mt-3 ml-1 border-l border-card-border pl-3 transition-colors hover:border-subj-mid sm:ml-2 sm:pl-4">
         {sectionKnowledge && (
           <TopicSectionLinks
+            detailsId={`${topicId}-knowledge`}
             sections={sectionKnowledge.sections}
             articles={sectionKnowledge.articles}
           />
@@ -120,6 +122,7 @@ export function TopicSection({
 
         {crossQuestions.length > 0 && view === "quiz" && (
           <CrossBlock
+            detailsId={`${topicId}-cross`}
             questions={crossQuestions}
             isLoggedIn={isLoggedIn}
             userId={userId}
@@ -160,6 +163,7 @@ export function TopicSection({
  * 不掛 data-topic，「全部展開」只展開主章題。
  */
 function CrossBlock({
+  detailsId,
   questions,
   isLoggedIn,
   userId,
@@ -170,6 +174,7 @@ function CrossBlock({
   knowledgeByQuestion,
   devMode,
 }: {
+  detailsId: string;
   questions: Question[];
   isLoggedIn: boolean;
   userId?: string | null;
@@ -191,7 +196,7 @@ function CrossBlock({
   }
 
   return (
-    <details className="group/cross mt-1 mb-3">
+    <details id={detailsId} className="group/cross mt-1 mb-3">
       <summary className="-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn px-2 py-1.5 text-ui font-medium text-ink transition-colors hover:bg-surface-hover/60">
         <ChevronRight size={14} className="shrink-0 text-muted transition-transform group-open/cross:rotate-90" />
         <span className="shrink-0 whitespace-nowrap">{questionCountText("S3", questions.length)}</span>
