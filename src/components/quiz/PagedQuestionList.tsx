@@ -25,16 +25,20 @@ export interface PagedQuestionItem {
   node: ReactNode;
 }
 
-const StatusContext = createContext<((id: string, correct: boolean) => void) | null>(null);
+const PagedQuestionContext = createContext<{
+  report: (id: string, correct: boolean) => void;
+  listNumbers: ReadonlyMap<string, number>;
+} | null>(null);
 
 /** 在題目清單裡作答後，回報給題號方格即時上色；清單外沒有 context，就和一般 QuestionCard 一樣 */
 export function TrackedQuestionCard(props: Omit<QuestionCardProps, "onAnswered">) {
-  const report = useContext(StatusContext);
+  const list = useContext(PagedQuestionContext);
   return (
     <QuestionCard
       {...props}
+      listNumber={list?.listNumbers.get(props.question.id)}
       onAnswered={(_selected, correct) => {
-        if (!props.browseMode) report?.(props.question.id, correct);
+        if (!props.browseMode) list?.report(props.question.id, correct);
       }}
     />
   );
@@ -198,22 +202,26 @@ export function PagedQuestionList({
     el?.scrollIntoView({ block: "start" });
   }, [group]);
 
+  const listNumbers = useMemo(
+    () => new Map(items.map(({ id }, index) => [id, index + 1])),
+    [items],
+  );
+
+  const context = useMemo(() => ({ report, listNumbers }), [report, listNumbers]);
+
   // 讓承上題跳轉使用目前題數，包含先前尚未掛載的題卡。
   useEffect(() => {
     noteChainKnownStatuses(initialStatuses);
   }, [initialStatuses]);
   useEffect(() => registerChainAdapter({
     kind: "browse",
-    has: (id) => items.some((item) => item.id === id),
+    has: (id) => listNumbers.has(id),
     go: (id) => {
-      const index = items.findIndex((item) => item.id === id);
-      if (index >= 0) select(groupForQuestionIndex(index, pageSize), id, true);
+      const number = listNumbers.get(id);
+      if (number !== undefined) select(groupForQuestionIndex(number - 1, pageSize), id, true);
     },
-    numberOf: (id) => {
-      const index = items.findIndex((item) => item.id === id);
-      return index >= 0 ? index + 1 : null;
-    },
-  }), [items, pageSize, select]);
+    numberOf: (id) => listNumbers.get(id) ?? null,
+  }), [listNumbers, pageSize, select]);
 
   const tabs = useMemo(
     () =>
@@ -225,7 +233,7 @@ export function PagedQuestionList({
   );
 
   return (
-    <StatusContext.Provider value={report}>
+    <PagedQuestionContext.Provider value={context}>
       <div ref={top} className="scroll-mt-[calc(4rem+var(--chrome-top))]">
         <div className="mb-3 flex min-w-0 items-center justify-end gap-2">
           {groupCount > 1 && (
@@ -371,6 +379,6 @@ export function PagedQuestionList({
           )}
         </div>
       )}
-    </StatusContext.Provider>
+    </PagedQuestionContext.Provider>
   );
 }

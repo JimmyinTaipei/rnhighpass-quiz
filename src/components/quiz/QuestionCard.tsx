@@ -48,6 +48,7 @@ import type { KnowledgeRef } from "@/lib/knowledge/exam";
 
 export interface QuestionCardProps {
   question: Question;
+  listNumber?: number;
   mode?: string;
   isLoggedIn: boolean;
   /** 登入使用者 id（由有登入的 SSR 頁面傳入，用於分帳號的 outbox 暫存鍵；未傳時退回 useViewer().userId） */
@@ -112,6 +113,7 @@ const AUTH_WAIT_HINT_DELAY_MS = 3_000;
 
 export function QuestionCard({
   question,
+  listNumber,
   mode = "practice",
   isLoggedIn: isLoggedInProp,
   userId: userIdProp,
@@ -314,8 +316,20 @@ export function QuestionCard({
       className="surface-white mb-4 scroll-mt-[calc(4rem+var(--chrome-top))] rounded-card p-4 sm:p-5"
     >
       <div className="mb-3 flex items-start justify-between gap-2">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink">
+        <div
+          className="flex min-w-0 flex-wrap items-center gap-2"
+          role={listNumber !== undefined ? "group" : undefined}
+          aria-label={listNumber !== undefined ? `第 ${listNumber} 題，${question.source_text}` : undefined}
+        >
+          {listNumber !== undefined && (
+            <span aria-hidden className="text-meta font-semibold text-subj-deep tabular-nums">
+              第 {listNumber} 題
+            </span>
+          )}
+          <span
+            aria-hidden={listNumber !== undefined ? true : undefined}
+            className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink"
+          >
             {question.source_text}
           </span>
           {unsureBadge && <Badge tone={unsureMuted ? "neutral" : "warning"}>不確定</Badge>}
