@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Clock, Play } from "lucide-react";
+import { Play } from "lucide-react";
+import { PaperAttemptButton } from "@/components/plan/PaperAttemptDialog";
 import { PagedQuestionList, TrackedQuestionCard } from "@/components/quiz/PagedQuestionList";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { CountLabel, PageHeader } from "@/components/ui/page";
@@ -20,7 +21,6 @@ import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import {
   examPaperBrowseHref,
   isExamGroupId,
-  mockExamPaperHref,
   paperKeyFromSittingGroup,
   paperUnansweredQuizHref,
   resolveSittingKeyParam,
@@ -57,7 +57,7 @@ export async function generateMetadata(
  * - 資料直接讀取 S1 靜態檔 public/content-data/papers/<梯次>_<考科>.json，不查 Supabase 題目
  * - 依考卷題號順序顯示整卷，沿用章節頁題卡與「直接顯示答案」切換
  * - 不計時、不交卷；直接顯示答案與「看這一題的答案與詳解」皆不記入作答紀錄（Q4）
- * - 頁首提供「整卷模擬」與「只做還沒做的題」兩個入口
+ * - 頁首提供「寫整卷」與「只做還沒做的題」兩個入口
  */
 export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[group]">) {
   const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
@@ -114,16 +114,17 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         }
         actions={
           <>
-            <LinkButton
-              href={mockExamPaperHref(sitting, group)}
+            <PaperAttemptButton
+              sitting={sitting}
+              group={group}
+              total={items.length}
+              answered={answeredCount}
+              isLoggedIn={Boolean(user)}
               variant="gray"
-              size="lg"
-              icon={Clock}
-            >
-              整卷模擬
-            </LinkButton>
+            />
             <LinkButton
               href={paperUnansweredQuizHref(sitting, group)}
+              prefetch={false}
               variant="primary"
               size="lg"
               icon={Play}

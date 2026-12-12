@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import { PaperAttemptButton } from "@/components/plan/PaperAttemptDialog";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { answeredIds } from "@/lib/answer-state";
@@ -11,7 +12,6 @@ import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import {
   examPaperBrowseHref,
   isExamGroupId,
-  mockExamPaperHref,
   paperFullQuizHref,
   paperKeyFromSittingGroup,
   paperUnansweredQuizHref,
@@ -84,13 +84,18 @@ export default async function PaperQuizPage(
                 <LinkButton href="/plan" variant="gray" size="lg">
                   回目標頁
                 </LinkButton>
-                <LinkButton href={mockExamPaperHref(paper, group)} variant="primary" size="lg">
-                  整卷模擬
-                </LinkButton>
+                <PaperAttemptButton
+                  sitting={paper}
+                  group={group}
+                  total={allPaperIds.length}
+                  answered={allPaperIds.length}
+                  isLoggedIn
+                  variant="primary"
+                />
               </>
             }
           >
-            {paperTitle} 共 {allPaperIds.length} 題都已經作答過了，可以改做整卷模擬或回目標頁看其他考卷
+            {paperTitle} 共 {questionCountText("S9", allPaperIds.length)}都已經作答過了，可以再寫一次整卷或做仿真國考
           </EmptyState>
         </Card>
       </main>
