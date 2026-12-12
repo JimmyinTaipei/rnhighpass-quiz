@@ -132,3 +132,19 @@ docs-sync-check 另列共用元件對應的動態效果、跨裝置數字更新�
 - 規格差異與實作選擇：沿用直接進題流程，說明及登入鈕放在尚未作答的題卡上方，桌機一行、手機換行。沒有另加開始步驟。保留作答列與瀏覽器返回的確認範圍，側欄等原本不攔的站內連結仍直接離開，卸載不保存
 - 驗收範圍：390 是 Chrome 行動裝置模擬。未操作正式登入、OAuth 回跳或寫入正式帳號。未實測真機及跨帳號登入，已核對程式中的身分隔離
 - 無待使用者裁決事項。依第八節由非製作者 Opus 審查，請核對三條入口、事件與補送隔離。3200 已關，d 工作樹的 .next 已刪。回報、Network、34 張截圖與 checklist 同一筆交接提交，未合併、未部署
+
+## 審查
+
+2026-12-12 Opus（非製作者）：**通過**，合併 main
+
+| 項目 | 結果 |
+| --- | --- |
+| 1 三個入口開放 | 通過：章節 `unanswered／wrong`、疾病 `show≠all`、知識 `pool=wrong` 仍回 LoginRequired，且都在 `getAnswerData` 之前；訪客不讀個人資料 |
+| 2 開場說明＋登入 | 通過（截圖 start-1440／390） |
+| 3 不確定、錯因、收藏只提示登入；離開改「這輪不會保存」 | 通過：`setQuestionMarks` 另驗 canSave；FavoriteButton `guestQuiz` 在 toggle 前返回 |
+| 4 寫入路徑 | 通過：flush、pendingRows、計時器、mark sender、auth-reload／pagehide、outbox sync、卸載、立即對答 effect、最近測驗全部以 `canSave` 擋；QuestionCard 強制無 uid；身分進 key，訪客答案不會在登入後補存；AnswerOutboxSync 改成登入後才清舊鍵 |
+| 5 刷題、錯題、收藏題本、間隔複習仍要登入 | 通過：`/quiz` 開頭路徑仍在 isProtectedPath；其他 runner 呼叫端（paper、review、run、dev）未改 |
+| 6 成績頁 | 通過（截圖 result-390） |
+| 檢查 | main 合併後 tsc、lint（0 error）、usage-audit --strict、docs-sync-check、check-ui 全過 |
+
+附註：test-spaced-review 第 123 行失敗為既有問題（錯題管理已移到「我的」），不擋這包
