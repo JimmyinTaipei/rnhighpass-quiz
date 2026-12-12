@@ -1,7 +1,7 @@
 # 12-10 走站回饋總清單（手機優先）
 
 > 用途：使用者 12-10 兩次回饋（電腦版 5 張＋iPhone 6 張截圖）的所有修改，避免漏掉。做完一項打勾，並在後面寫批次號
-> 分包：33（[batch-33.md](batch-33.md) 已寫）、34–39 待寫規格。這幾批的截圖驗收**電腦 1440＋手機 390 都要**（使用者這輪以手機為主）
+> 分包：33（batch-33.md（見 git 歷史） 已寫）、34–39 待寫規格。這幾批的截圖驗收**電腦 1440＋手機 390 都要**（使用者這輪以手機為主）
 > 走查：E-1 與「操作走查」合併成一次 E-3，等 33–36 部署後跑（見最後一節）
 
 ## 使用者已決定（12-10 晚）
@@ -23,7 +23,7 @@
 | **Sonnet high** 批次 D | C 之後 | 42 其他頁、37-2／37-4／37-5 收藏小修、38-2 學校考試科目下拉、33c 贊助頁 |
 | **Neon high** | 週日起 | 見下方「Neon 佇列」（12-11 重排；33b-3、37-3、38-3 改交 Sonnet） |
 
-**12-11 進度**：Sonnet A（7a2a2af1）、B／C／D（1c6d7e2d）、Opus 的 34 返回（2b0b8e21）、`/admin/ui`（440b7fb1）、截圖工具（c09ba65e）都已合併 main，**尚未部署**。35／40／41／42（42-9 除外）標為完成＝已實作並通過 tsc／lint／check-ui，但多數沒有實際登入操作過，要等部署後由使用者在手機實測。Opus 的 36-1、37-1、36-7＋36-9、42-9 在分支 `o-36-37`（worktree d，12-11），等使用者看過再合併，回報 [report-opus-1211.md](reports/report-opus-1211.md)
+**12-11 進度**：Sonnet A（7a2a2af1）、B／C／D（1c6d7e2d）、Opus 的 34 返回（2b0b8e21）、`/admin/ui`（440b7fb1）、截圖工具（c09ba65e）都已合併 main，**尚未部署**。35／40／41／42（42-9 除外）標為完成＝已實作並通過 tsc／lint／check-ui，但多數沒有實際登入操作過，要等部署後由使用者在手機實測。Opus 的 36-1、37-1、36-7＋36-9、42-9 在分支 `o-36-37`（worktree d，12-11），等使用者看過再合併，回報 report-opus-1211.md（見 git 歷史）
 
 Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支、做完停下來等 Opus 審。Opus 做的跟 Sonnet 不同 worktree，避免改到同一個檔（`QuestionCard.tsx`、`ChapterQuizRunner.tsx` 兩邊都會動：Sonnet A 先做，Opus 的 36-1 等 A 合併後再開）
 
@@ -35,10 +35,10 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 | 順序 | 項目 | 誰 | effort | 為什麼這個等級 | 規格 |
 |---|---|---|---|---|---|
-| Codex 1 | N-1a Markdown＋自訂色 | Codex Astra | **high** | 改筆記存檔格式、要相容舊格式 | [notes-n1](notes-n1.md) |
+| Codex 1 | N-1a Markdown＋自訂色 | Codex Astra | **high** | 改筆記存檔格式、要相容舊格式 | notes-n1（見 git 歷史） |
 | Codex 2 | N-1b 收藏本標題＋綠界連結 | Codex Astra | **high**（和 1 同一個對話接續） | 同批，不換等級 | 同上 |
-| Codex 3 | F-3a 比較表／統計科目選法、搜尋梯次選反 | Codex Astra | **medium** | 照 F-2 抄、只改介面 | [f3a](f3a.md) |
-| Codex 4 | G-1a 訪客一致性小修＋回報帶題號 | Codex Astra | **medium** | 文案、提示樣式、預填網址 | [guest-g1](guest-g1.md) |
+| Codex 3 | F-3a 比較表／統計科目選法、搜尋梯次選反 | Codex Astra | **medium** | 照 F-2 抄、只改介面 | f3a（見 git 歷史） |
+| Codex 4 | G-1a 訪客一致性小修＋回報帶題號 | Codex Astra | **medium** | 文案、提示樣式、預填網址 | guest-g1（見 git 歷史） |
 | Codex 5 | G-1b 訪客臨時測驗 | Codex Astra | **high** | 動到作答流程，要擋住所有寫入路徑 | 同上 |
 | Codex 6 | U2a AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | [notes-u2](notes-u2.md)（12-12 Opus 寫完，含使用者 12-12 決定） |
 | Codex 7 | F-3b 弱點章節、各科錯題科目色＋39-B2 疾病頁同梯次先分科 | Codex Astra | **medium** | 照 token 與既有排序函式改 | [f3b](f3b.md) |
@@ -62,11 +62,11 @@ U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過
 
 | 順序 | 項目 | 為什麼排這裡 | 開工前要先有 |
 | --- | --- | --- | --- |
-| 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
+| 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](../archive/specs-2026-12/answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 回報（見 git 歷史）） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
-| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 [回報](reports/report-g1a.md)）<br>（12-12 Opus：已部署 6c5b0f77（審過），分支 codex-g1b，commit 58ecc0cc，見 [G-1b 回報](reports/report-g1b.md)） |
-| 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 [disease-index-39](disease-index-39.md)；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 [回報](reports/report-39.md) |
-| 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處 | **12-12 使用者同意做法，規格 [paper-attempt-f1](paper-attempt-f1.md)**，交 Codex high，分支 codex-f1<br>（12-12 Codex：已合併 fb237501 未部署） |
+| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（guest-g1（見 git 歷史））**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 回報（見 git 歷史））<br>（12-12 Opus：已部署 6c5b0f77（審過），分支 codex-g1b，commit 58ecc0cc，見 G-1b 回報（見 git 歷史）） |
+| 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 disease-index-39（見 git 歷史）；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 回報（見 git 歷史） |
+| 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處 | **12-12 使用者同意做法，規格 [paper-attempt-f1](../archive/specs-2026-12/paper-attempt-f1.md)**，交 Codex high，分支 codex-f1<br>（12-12 Codex：已合併 fb237501 未部署） |
 | 6 | E-3 操作走查（含全新帳號） | 凍結前最後一次部署之後跑 | **12-12 已部署 70c1cade，可以跑**；建議 Neon 回來後交 Antigravity（有瀏覽器、可手動登入全新帳號），Codex 線留給筆記 |
 
 凍結後／跨過發布：
@@ -74,13 +74,13 @@ U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過
 | 順序 | 項目 | 備註 |
 | --- | --- | --- |
 | 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格 [c2-knowledge-check](c2-knowledge-check.md) |
-| 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見[整批回報](reports/report-batch-u1.md)） |
-| 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 [notes-n1](notes-n1.md)，交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫）<br>（2026-12-12 Codex B：待審，分支 codex-n1b，commit 30b26f42，卡在 等 Opus 審核，含 codex-n1a 的 2ac9cf4d，見[整批回報](reports/report-batch-n1.md)）<br>（12-12 Opus：已合併（審過），分支 codex-n1b，commit 30b26f42，未部署） |
-| 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 [f3a](f3a.md)，交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定<br>（12-12 Codex B：待審，分支 codex-f3a，commit a5757f1f，卡在 無，見 [回報](reports/report-f3a.md)）<br>（12-12 Opus：已合併（審過），F-3a a5757f1f、G-1a a7f43d1a） |
+| 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見整批回報（見 git 歷史）） |
+| 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 notes-n1（見 git 歷史），交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫）<br>（2026-12-12 Codex B：待審，分支 codex-n1b，commit 30b26f42，卡在 等 Opus 審核，含 codex-n1a 的 2ac9cf4d，見整批回報（見 git 歷史））<br>（12-12 Opus：已合併（審過），分支 codex-n1b，commit 30b26f42，未部署） |
+| 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 f3a（見 git 歷史），交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定<br>（12-12 Codex B：待審，分支 codex-f3a，commit a5757f1f，卡在 無，見 回報（見 git 歷史））<br>（12-12 Opus：已合併（審過），F-3a a5757f1f、G-1a a7f43d1a） |
 | 9 | 表格合併 ① 一對二 25 張 ② 不合併 62 張；`table-merge check` 100 筆不一致 | 發布後 |
 | 10 | 國考趨勢分析頁 | 發布後，計畫在 exam-trends-plan |
 
-**不必等 Neon**：33b-3、38-3、37-3、D-3、D-6、D-8～D-12 → **Sonnet 批次 E**（[製作單](batch-sonnet-E.md)，E1 趨勢刻度先做）；F-2（之後交 Codex）、F-3 待審；D-4 不做
+**不必等 Neon**：33b-3、38-3、37-3、D-3、D-6、D-8～D-12 → **Sonnet 批次 E**（製作單（見 git 歷史），E1 趨勢刻度先做）；F-2（之後交 Codex）、F-3 待審；D-4 不做
 
 **Sonnet 批次 E 狀態**（12-11 Opus 審過、已合併 main、部署 40d20cc6；原狀態：全部待審，分支接分支 sonnet-E1 → E2 → E3 → E4，E4 是最新；report 見 `reports/report-E1.md`～`report-E4.md`、`report-batch-sonnet-E.md`）：33b-3＝E1 commit dd5b2976；38-3＝E2 commit 89a1f783 起（只做國考的「刪除這個目標」，學校考試不做詢問條；有刪除目標寫入，需非製作者審）；37-3＝E3 commit 03864446；D-3、D-6、D-8～D-12＝E4 commit 2655ce17（D-8、D-9 需非製作者審）
 
@@ -130,9 +130,9 @@ U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過
 
 - [x] 1. **拿掉作答前的「不確定」與「送出」**，只留「不會，看答案」；選了答案就直接對答。對答後（答對也一樣）仍可標「不確定」。資料欄位不變（W1 的 uncertain 照用）
 - [x] 2. 加回「離開並記錄已做的題目」：查 git 歷史當初拿掉的原因（記得是換裝置會錯亂），寫在報告；使用者認為機率低、要加回
-  （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
+  （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 回報（見 git 歷史））
 - [x] 3. 檢討未登入可用範圍變小的地方，列出現況與可放寬的項目（守住 guest-scope-rule：存下來的要登入）
-  （12-12 Codex B：已合併（Opus 抽看 12-12），分支 `codex-36-3`，commit `f3193190`，卡在使用者決定放寬範圍）[盤點](guest-scope-audit.md)｜[回報](reports/report-36-3.md)
+  （12-12 Codex B：已合併（Opus 抽看 12-12），分支 `codex-36-3`，commit `f3193190`，卡在使用者決定放寬範圍）[盤點](../archive/specs-2026-12/guest-scope-audit.md)｜回報（見 git 歷史）
 - [x] 4. 國考模擬預設梯次 → 115 年第三次（之後新梯次自動用最新）
 - [x] 5. 手機換下一題時，畫面要停在題目（不是回到上方資訊區）
 - [x] 6. 手機詳解捲到頂部「離開」那排透明區底下時會透出內容，像破圖 → 頂列下方不顯示內容（實底或遮罩）；進度條跟著頂列，不可被捲走
@@ -154,7 +154,7 @@ U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過
 - [x] 2. 新增學校考試的科目改下拉選單（一次只能選一個）；順便列出全站「單選卻用膠囊／多選卻用下拉」不一致的地方
 - [x] 3. 國考、學校考試過期一天後，詢問要不要刪除該目標（12-11 Sonnet E2，使用者決定只做國考：橫條加「刪除這個目標」；學校考試維持自動移到已結束）
 
-## 39 疾病索引審查（12-12 Opus 已審、規格 [disease-index-39](disease-index-39.md)；側欄「常見疾病」其實是依名稱取的樣本，是 bug）
+## 39 疾病索引審查（12-12 Opus 已審、規格 disease-index-39（見 git 歷史）；側欄「常見疾病」其實是依名稱取的樣本，是 bug）
 
 - [x] 手機看不到分頁（1–20、21–40），電腦有（12-12 Codex：已合併 3dcb9635 未部署，commit ae632a45）
 - [x] 每頁題數：手機 10 題甚至 5 題，最好讓使用者選；其他有分頁的頁一起看（12-12 Codex：已合併 3dcb9635 未部署，commit 72e18be5）
@@ -212,7 +212,7 @@ U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過
 - [x] D-5（12-11 Opus：趨勢卡加一行「只算主章題，不含跨章收錄」）章節頁「國考趨勢」只算主章、考點地圖含跨章，兩處題數不同 → 是否要在趨勢卡加註「主章題」
 - [x] D-6 小錯：收藏復原通知註解寫 5 秒、實際 6 秒；知識庫 README 寫基礎補充兩種模式、設定頁實際三種（收合、全部展開、隱藏）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
 - [x] D-7 離開確認視窗：已登入立即顯示模式一律寫「作答已自動儲存」，沒看該題是否還在送出中或失敗（離線時提示太早）（`ChapterQuizRunner.tsx`）
-  （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
+  （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 回報（見 git 歷史））
 - [x] D-8 問題回報：管理者頁面沒重整時按儲存，可能把學生剛「撤回」的回報改回其他狀態（更新沒帶原狀態條件；`updateReportStatus`）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
 - [x] D-9 登出：`signOut()` 回錯誤時沒檢查，仍照樣清本機資料與廣播登出（`LogoutButton.tsx`）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
 - [x] D-10 知識面板：開著時旋轉 iPad 或拉視窗越過 768px，不會在彈窗／底部面板之間切換（只在打開時判斷一次；`KnowledgePanel.tsx`）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
@@ -222,11 +222,11 @@ U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過
 ## 待討論的新功能（12-11 使用者）
 
 - [x] F-2 **科目選擇統一**（之後再做）：盤點與建議規則在 docs/網站/UI/元件橫向比較.md 第 1 節（表單欄位用分組下拉；個人清單切換電腦膠囊、手機下拉；篩選結果用單排橫捲膠囊）。先處理錯題管理（下拉）與收藏本（膠囊）不一致
-  （12-12 Codex B：待審，分支 `codex-F2`，commit `195eb009`，卡在 無）[回報](reports/report-F2.md)
-- [x] F-3 **元件橫向比較・接續盤點**（之後再做，不急）：①所有下拉選單的邏輯差異 ②所有膠囊出現在哪些頁面、哪些功能 ③以章節分類時沒有套科目顏色的地方 ④搜尋框 ⑤展開收合（含手機與電腦差異的原因）。結果寫進元件橫向比較.md，可交 Codex（12-12 Codex：已合併 773211ac；要統一 19 項、5 項待使用者決定） [回報](reports/report-f3.md)
+  （12-12 Codex B：待審，分支 `codex-F2`，commit `195eb009`，卡在 無）回報（見 git 歷史）
+- [x] F-3 **元件橫向比較・接續盤點**（之後再做，不急）：①所有下拉選單的邏輯差異 ②所有膠囊出現在哪些頁面、哪些功能 ③以章節分類時沒有套科目顏色的地方 ④搜尋框 ⑤展開收合（含手機與電腦差異的原因）。結果寫進元件橫向比較.md，可交 Codex（12-12 Codex：已合併 773211ac；要統一 19 項、5 項待使用者決定） 回報（見 git 歷史）
 
-- [x] F-1 **歷年考題瀏覽「整卷模擬」要能選作答方式**（12-12 已討論，規格 [paper-attempt-f1](paper-attempt-f1.md)）：現在 `/exams/[paper]/[group]` 的「整卷模擬」只會跳到國考模擬（`mockExamPaperHref`，計時、考場介面）。使用者原話：「我不希望他們想要寫整卷的時候只有跳到國考模擬的那個選項」。要能選①仿真國考模擬 ②像其他題一樣的一般作答（整卷 80 題走 ChapterQuizRunner，可立即對答／交卷後對答、可標不確定與錯因）。待討論：入口長相（兩顆鈕／下拉／對話框）、一般作答是否分段（每 20 題一組或整卷一次）、中途離開怎麼接續、和現有「只做還沒做的題」的關係、`/quiz/paper/[paper]/[group]` 全部做完時的「改做整卷模擬」也要一起改。詳見 feature-backlog 第三節
-  （12-12 Codex：已合併 fb237501 未部署，commit 136233e5，見 [回報](reports/report-f1.md)）
+- [x] F-1 **歷年考題瀏覽「整卷模擬」要能選作答方式**（12-12 已討論，規格 [paper-attempt-f1](../archive/specs-2026-12/paper-attempt-f1.md)）：現在 `/exams/[paper]/[group]` 的「整卷模擬」只會跳到國考模擬（`mockExamPaperHref`，計時、考場介面）。使用者原話：「我不希望他們想要寫整卷的時候只有跳到國考模擬的那個選項」。要能選①仿真國考模擬 ②像其他題一樣的一般作答（整卷 80 題走 ChapterQuizRunner，可立即對答／交卷後對答、可標不確定與錯因）。待討論：入口長相（兩顆鈕／下拉／對話框）、一般作答是否分段（每 20 題一組或整卷一次）、中途離開怎麼接續、和現有「只做還沒做的題」的關係、`/quiz/paper/[paper]/[group]` 全部做完時的「改做整卷模擬」也要一起改。詳見 feature-backlog 第三節
+  （12-12 Codex：已合併 fb237501 未部署，commit 136233e5，見 回報（見 git 歷史））
 
 ## E-3 操作走查（合併 E-1）
 
