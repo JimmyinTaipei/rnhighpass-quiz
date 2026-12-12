@@ -32,6 +32,7 @@ export const LOGOUT_CLEAR_LOCAL_KEYS = [
 export const LOGOUT_CLEAR_SESSION_KEYS = [
   "search:return:v2",
   "search:return:v1",
+  "reading:back-views:v1",
 ] as const;
 
 export interface RemovableStorageLike {
