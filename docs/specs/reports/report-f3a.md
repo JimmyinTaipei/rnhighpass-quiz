@@ -16,3 +16,6 @@
 - pnpm lint 僅 table-merge 舊警告，npx tsc --noEmit、node scripts/check-ui.mjs、node scripts/supabase-usage-audit.mjs --strict 通過。3,000 人新增讀寫皆 0
 - node scripts/docs-sync-check.mjs 共 68 頁，0 項需修正。已同步上述說明，支援頁面不變
 - 無規格偏差或待決事項，P2、E1、C1、D4 未改
+
+## 批次補測
+- F3a-reverse-1440.png 深色版。先把起點切換為不限，終點仍為 114-2。再從 113-1 至 114-2 手選終點 112-1，兩端及網址同步為 112-1
