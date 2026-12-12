@@ -138,3 +138,18 @@ create table user_data_resets (
 `database/migrations/0028_*.sql`（新）、`src/lib/answer-outbox.ts`、`src/lib/answer-grading.ts`、`src/lib/actions.ts`（`submitAnswers`、`deleteMyData`）、`src/lib/answer-marks.ts`、`src/components/quiz/ChapterQuizRunner.tsx`、`src/components/mock-exam/MockExamSession.tsx`
 
 說明頁要同步：[離開與存檔](../網站/作答/離開與存檔.md)、[不確定](../網站/作答/不確定.md)、[國考模擬](../網站/作答/國考模擬.md)、[刪除我的資料](../網站/基本運作/刪除我的資料.md)、[跨裝置數字更新](../網站/同步/跨裝置數字更新.md)
+
+## 九、12-12 Opus 裁示（Codex 開工前提問）
+
+1. **範圍加 `src/components/quiz/QuestionCard.tsx`**：只改 `persistAnswer`，在點選當下記下 `at`，手動重試沿用同一個 `at`。其他地方不動
+2. **RPC 介面**
+   - 舊的 `record_answers(rows jsonb) returns int` **簽名與回傳不變**，給舊前端用：不看 `t`、不做重置／重複判斷，但寫入改走新的 `apply_answer`（第 8 格寫伺服器時間、位元 64 規則照第三節第 4 點）
+   - 新增 `record_answer_events(rows jsonb) returns jsonb`：每筆帶 `t`（毫秒）與 `k`（前端 v3 佇列的鍵），回傳陣列，每筆 `{k, status}`，status 為 `ok`／`clamped`／`duplicate`／`rejected_reset`／`late`（比已存的舊、只計活動與累計答錯）。用 `k` 配對，不用題號
+   - 新前端呼叫 `record_answer_events`；收到「函式不存在」（0028 還沒套用）時降級呼叫舊的 `record_answers`（拿掉 `t`、`k`），整批成功就當全部 ok。降級要寫在一個地方，0028 套用後可整段刪掉
+   - 500 筆上限、排序防死鎖：新舊兩支都要保留
+3. **舊測試**：0028 套用後，0016、0022、0023、0027 的舊測試仍要通過。只允許因為「第 8 格」與「位元 64」造成的斷言修改，每一條改動都要列在 report（檔名:行號、原本、改後、原因）。其他斷言一律不能動
+4. **時間規則**
+   - 同一題同一秒的兩次作答：**接受合併成一筆**（第二筆回 `duplicate`），寫進回報的已知限制
+   - 判斷順序照第三節：先校正（超出 30 天／5 分鐘改成伺服器時間），**再用校正後的時間**做重置判斷。已知限制：離線超過 30 天、期間又刪除資料的裝置，舊作答可能被收進來；這比「時鐘不準的裝置刪除後永遠寫不進去」好，接受
+5. **容量**：先用本機合成資料試算（造 3 個大列：每列 3,000 題 7 格陣列，換成 8 格後比較 `pg_column_size`），寫進 report。正式庫的最大 3 列由 Opus 在套用 0028 前自己量
+6. **36-2**：照規格第四節第 4 點做兩個離開按鈕；Git 歷史沒有找到「換裝置錯亂」的紀錄沒關係，`at` 已經處理晚到覆蓋的問題
