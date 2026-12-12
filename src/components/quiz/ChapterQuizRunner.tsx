@@ -94,6 +94,8 @@ interface ChapterQuizRunnerProps {
    * 跨章節測驗(沒有單一章節可言)也能沿用同一個 runner。
    */
   scopeLabel: string;
+  /** 整卷一般作答隱藏計時介面；每題作答紀錄沿用既有欄位 */
+  hideTimer?: boolean;
   questions: Question[];
   isLoggedIn: boolean;
   /** 登入使用者 id（用於分帳號的 outbox 暫存鍵；未傳時退回 useViewer().userId） */
@@ -190,6 +192,7 @@ export function ChapterQuizRunner(props: ChapterQuizRunnerProps) {
 
 function ChapterQuizRunnerInner({
   scopeLabel,
+  hideTimer = false,
   questions,
   isLoggedIn,
   userId: userIdProp,
@@ -210,6 +213,7 @@ function ChapterQuizRunnerInner({
   const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
   const canMark = isLoggedIn && !isPreviewMode;
   const prefs = usePreferences();
+  const showTimer = !hideTimer && prefs.timer;
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
   const [index, setIndex] = useState(() =>
     Number.isInteger(initialIndex) ? Math.min(Math.max(initialIndex, 0), questions.length - 1) : 0,
@@ -740,10 +744,10 @@ function ChapterQuizRunnerInner({
 
   // ---- 計時 ----
   useEffect(() => {
-    if (!prefs.timer || finished) return;
+    if (!showTimer || finished) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [prefs.timer, finished]);
+  }, [showTimer, finished]);
 
   // ---- 作答 ----
   const goTo = useCallback(
@@ -1162,7 +1166,7 @@ function ChapterQuizRunnerInner({
               <Stat value={correctCount} label="答對" />
               <Stat value={wrong.length} label="答錯" />
               {unanswered > 0 && <Stat value={unanswered} label="未答" />}
-              {prefs.timer && (
+              {showTimer && (
                 <Stat
                   value={formatClock(spent)}
                   label="用時"
@@ -1382,7 +1386,7 @@ function ChapterQuizRunnerInner({
             <ChevronLeft size={15} /> 離開
           </button>
           <p className="min-w-0 flex-1 truncate text-ui text-ink-muted">{scopeLabel}</p>
-          {prefs.timer && (
+          {showTimer && (
             <span className="flex items-center gap-1 text-ui font-medium tabular-nums text-ink-strong">
               <Timer size={15} className="text-muted" />
               {formatClock(now - startedAt)}
@@ -1587,14 +1591,16 @@ function ChapterQuizRunnerInner({
           </div>
         </SettingRow>
         {/* 2026-12-03：開關改用全站共用的 Switch(原本是這個檔自己畫的 iOS 綠色開關) */}
-        <div className="-mx-2 border-b border-card-border py-1 last:border-0">
-          <Switch
-            label="計時"
-            hint="在上方顯示已用時間，結果頁會列出每題平均"
-            checked={prefs.timer}
-            onChange={(e) => setPreference("timer", e.currentTarget.checked)}
-          />
-        </div>
+        {!hideTimer && (
+          <div className="-mx-2 border-b border-card-border py-1 last:border-0">
+            <Switch
+              label="計時"
+              hint="在上方顯示已用時間，結果頁會列出每題平均"
+              checked={prefs.timer}
+              onChange={(e) => setPreference("timer", e.currentTarget.checked)}
+            />
+          </div>
+        )}
         <div className="-mx-2 border-b border-card-border py-1">
           <Switch
             label="選項打亂"
