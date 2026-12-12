@@ -38,7 +38,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
 | 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | 無 |
-| 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | **規格已寫（12-12，[disease-index-39](disease-index-39.md)）**，交 Codex high，分支 codex-39 |
+| 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 [disease-index-39](disease-index-39.md)；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 [回報](reports/report-39.md) |
 | 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處，**F-1 討論完再一起做** | F-1 討論 |
 | 6 | E-3 操作走查（含全新帳號） | 凍結前最後一次部署之後跑 | 前面都部署完 |
 
@@ -127,11 +127,11 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 ## 39 疾病索引審查（12-12 Opus 已審、規格 [disease-index-39](disease-index-39.md)；側欄「常見疾病」其實是依名稱取的樣本，是 bug）
 
-- [ ] 手機看不到分頁（1–20、21–40），電腦有（12-12 Codex：待審，分支 codex-39，commit ae632a45）
-- [ ] 每頁題數：手機 10 題甚至 5 題，最好讓使用者選；其他有分頁的頁一起看（12-12 Codex：待審，分支 codex-39，commit 72e18be5）
-- [ ] 電腦版到了下一組沒有「上一組」（12-12 Codex：待審，分支 codex-39，commit ae632a45）
-- [ ] 題目沒有編號，點第 39 題跳過去後不知道是哪一題（12-12 Codex：待審，分支 codex-39，commit e8163aea）
-- [ ] 疾病瀏覽只看到「下背痛 10 題」為止，題數少的標籤看不到 → 要能看全部（12-12 Codex：待審，分支 codex-39，commit 533a25e6）（12-12 Codex：待審，分支 codex-39，commit 63671f5e）
+- [x] 手機看不到分頁（1–20、21–40），電腦有（12-12 Codex：已合併 3dcb9635 未部署，commit ae632a45）
+- [x] 每頁題數：手機 10 題甚至 5 題，最好讓使用者選；其他有分頁的頁一起看（12-12 Codex：已合併 3dcb9635 未部署，commit 72e18be5）
+- [x] 電腦版到了下一組沒有「上一組」（12-12 Codex：已合併 3dcb9635 未部署，commit ae632a45）
+- [x] 題目沒有編號，點第 39 題跳過去後不知道是哪一題（12-12 Codex：已合併 3dcb9635 未部署，commit e8163aea）
+- [x] 疾病瀏覽只看到「下背痛 10 題」為止，題數少的標籤看不到 → 要能看全部（12-12 Codex：已合併 3dcb9635 未部署，commit 533a25e6／63671f5e）
 
 ## 40 錯題管理頁（Sonnet）
 
