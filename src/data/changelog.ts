@@ -28,6 +28,17 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-b",
+    date: "2026-12-12",
+    items: [
+      { text: "贊助頁可以直接選金額前往綠界贊助", href: "/support" },
+      { text: "還沒登入時打開刷題、收藏本、統計，會在原頁說明登入後能做什麼，不再跳回首頁" },
+      { text: "沒登入用 Google 表單回報問題時，題號會自動填好" },
+      { text: "比較表與做題統計的科目切換，和錯題管理、收藏本一致" },
+      { text: "搜尋的梯次「從／到」選反時，另一端會自動跟著調整", href: "/search" },
+    ],
+  },
+  {
     id: "2026-12-12",
     date: "2026-12-12",
     items: [
