@@ -1,3 +1,4 @@
+import { EXAM_GROUP_ORDER } from "./subject-groups";
 import { matchesSitting, sittingKey, type SittingFilter } from "./sitting-filter";
 
 export function diseaseShow(value: unknown) {
@@ -31,13 +32,18 @@ export function diseaseQuestionSets<T extends DiseaseQuestion>(
   };
 }
 
-/** 只反轉梯次。同梯次按題號遞增，跨科同號再用 id 固定順序。 */
-export function sortDiseaseQuestions<T extends DiseaseQuestion & { question_no: number }>(
+const groupRank = new Map<string, number>(EXAM_GROUP_ORDER.map((group, i) => [group, i]));
+
+/** 只反轉梯次。同梯次依考科、題號、id 排序，未知考科排最後。 */
+export function sortDiseaseQuestions<T extends DiseaseQuestion & { exam_group_id: string; question_no: number }>(
   questions: readonly T[],
   newest: boolean,
 ) {
   return [...questions].sort((a, b) => {
     const bySitting = sittingKey(a).localeCompare(sittingKey(b));
-    return (newest ? -bySitting : bySitting) || a.question_no - b.question_no || a.id.localeCompare(b.id);
+    if (bySitting) return newest ? -bySitting : bySitting;
+    const rankA = groupRank.get(a.exam_group_id) ?? groupRank.size;
+    const rankB = groupRank.get(b.exam_group_id) ?? groupRank.size;
+    return rankA - rankB || a.question_no - b.question_no || a.id.localeCompare(b.id);
   });
 }

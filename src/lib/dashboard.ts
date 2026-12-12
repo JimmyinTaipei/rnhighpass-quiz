@@ -7,6 +7,7 @@
 //   同一題期間內做很多次只算一次)
 // - 目前錯題、頑固題、各科錯題：每題最新狀態
 
+import { subjectGroup, type ExamGroupId } from "./subject-groups";
 import type { Chapter, QuestionTag, Subject } from "./types";
 import { currentMistakeIds as selectCurrentMistakeIds, type QuestionState, type UserActivity } from "./answer-state";
 import { answerHistoryByQuestion, subjectIdOf, UNCATEGORIZED } from "./notebook";
@@ -119,6 +120,7 @@ export interface WeakChapter {
   chapterId: number;
   label: string;
   subjectName: string;
+  group?: ExamGroupId;
   wrongQuestions: number;
   accuracy: number;
 }
@@ -153,7 +155,7 @@ export interface DashboardData {
   stubbornCount: number;
   /** 頑固題最多的科目（連結帶 subject，錯題本一次只顯示一科；同數照科目順序） */
   stubbornTop: { subjectId: string; name: string; count: number } | null;
-  mistakesBySubject: { subjectId: string; name: string; count: number }[];
+  mistakesBySubject: { subjectId: string; group?: ExamGroupId; name: string; count: number }[];
 }
 
 const pct = (correct: number, total: number) =>
@@ -242,11 +244,13 @@ export function computeDashboard(input: DashboardInput): DashboardData {
     .flatMap(([chapterId, agg]) => {
       const c = chapterById.get(chapterId);
       if (!c) return [];
+      const subject = subjectById.get(c.subject_id);
       return [
         {
           chapterId,
           label: `${c.chapter_no} ${c.title}`,
-          subjectName: subjectById.get(c.subject_id)?.name ?? c.subject_id,
+          group: subject && subjectGroup(subject),
+          subjectName: subject?.name ?? c.subject_id,
           wrongQuestions: agg.wrongIds.size,
           accuracy: pct(agg.correct, agg.total) ?? 0,
         },
@@ -295,11 +299,10 @@ export function computeDashboard(input: DashboardInput): DashboardData {
     subjectCounts.set(s, (subjectCounts.get(s) ?? 0) + 1);
   }
   const mistakesBySubject = [...subjectCounts.entries()]
-    .map(([subjectId, count]) => ({
-      subjectId,
-      name: subjectById.get(subjectId)?.name ?? "未分類",
-      count,
-    }))
+    .map(([subjectId, count]) => {
+      const subject = subjectById.get(subjectId);
+      return { subjectId, group: subject && subjectGroup(subject), name: subject?.name ?? "未分類", count };
+    })
     .sort((a, b) => b.count - a.count);
 
   return {

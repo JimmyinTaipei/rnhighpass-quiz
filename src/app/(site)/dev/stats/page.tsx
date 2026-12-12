@@ -19,7 +19,7 @@ import { computeAnswerSeconds, computeMistakeReasons } from "@/lib/stats-marks";
 import { taipeiDay } from "@/lib/spaced-review";
 import { getAllChapterQuestionCounts, getAllChapters, getSubjects } from "@/lib/data";
 import { questionCountText } from "@/lib/question-sets";
-import { subjectGroup } from "@/lib/subject-groups";
+import { groupSubjects, subjectGroup } from "@/lib/subject-groups";
 
 /**
  * 開發用統計頁預覽：/dev/stats
@@ -43,8 +43,8 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
   const subjectChapters = chapters
     .filter((c) => c.subject_id === subjectId)
     .sort((a, b) => a.order_index - b.order_index);
-  // 預覽用：弱點章節只取前 3 章
-  const previewChapters = subjectChapters.slice(0, 8);
+  // 各考科各取一科，方便預覽跨科清單
+  const previewSubjects = groupSubjects(subjects).map((g) => g.subjects[0]);
 
   const period = parsePeriod({ range: "30" });
   const baseDaily = [
@@ -147,13 +147,18 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
     seconds,
     daily,
     dailyUnit: "day",
-    weakChapters: previewChapters.slice(0, 3).map((c, i) => ({
-      chapterId: c.id,
-      label: `${c.chapter_no} ${c.title}`,
-      subjectName: subject?.name ?? "內外科護理學",
-      wrongQuestions: 7 - i * 2,
-      accuracy: 52 + i * 7,
-    })),
+    weakChapters: previewSubjects.slice(0, 3).flatMap((s, i) => {
+      const c = chapters.find((chapter) => chapter.subject_id === s.id);
+      if (!c) return [];
+      return [{
+        chapterId: c.id,
+        label: `${c.chapter_no} ${c.title}`,
+        subjectName: s.name,
+        group: subjectGroup(s),
+        wrongQuestions: 7 - i * 2,
+        accuracy: 52 + i * 7,
+      }];
+    }),
     weakTags: [
       { type: "dz", value: "心衰竭", wrongQuestions: 5 },
       { type: "dz", value: "糖尿病酮酸中毒", wrongQuestions: 4 },
@@ -161,7 +166,8 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
     ],
     stubbornCount: 5,
     stubbornTop: subjects[0] ? { subjectId: subjects[0].id, name: subjects[0].name, count: 3 } : null,
-    mistakesBySubject: subjects.slice(0, 5).map((s, i) => ({
+    mistakesBySubject: previewSubjects.map((s, i) => ({
+      group: subjectGroup(s),
       subjectId: s.id,
       name: s.name,
       count: 11 - i * 2,

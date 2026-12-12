@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight, Flame, Tag } from "lucide-react";
-import { Card, Chip, FOCUS, ProgressBar, SectionTitle } from "@/components/ui/primitives";
+import { Badge, Card, Chip, FOCUS, ProgressBar, SectionTitle } from "@/components/ui/primitives";
 import { CustomPeriodForm } from "./CustomPeriodForm";
 import { CUSTOM_MAX_DAYS, WEAK_SPOT_MIN, dayInputValue, streakTone, type DashboardData, type DashboardRange } from "@/lib/dashboard";
 import { formatSeconds } from "@/lib/stats-marks";
@@ -238,7 +238,7 @@ export function Dashboard({
         ) : (
           <ul className="space-y-1">
             {data.weakChapters.map((c) => (
-              <li key={c.chapterId}>
+              <li key={c.chapterId} data-group={c.group}>
                 <Link
                   href={`/chapters/${c.chapterId}`}
                   className={cn(
@@ -247,7 +247,7 @@ export function Dashboard({
                   )}
                 >
                   <span className="min-w-0 flex-1 truncate">
-                    <span className="text-meta text-ink-muted">{c.subjectName} </span>
+                    <Badge tone="subject" className="mr-2">{c.subjectName}</Badge>
                     <span className="text-ink-strong">{c.label}</span>
                   </span>
                   <span className="shrink-0 whitespace-nowrap text-meta text-incorrect-ink tabular-nums">錯 {c.wrongQuestions} 題</span>
@@ -302,17 +302,17 @@ export function Dashboard({
         ) : (
           <ul className="space-y-1.5">
             {data.mistakesBySubject.map((s) => (
-              <li key={s.subjectId}>
+              <li key={s.subjectId} data-group={s.group}>
                 <Link
                   href={`/mistakes?subject=${encodeURIComponent(s.subjectId)}`}
                   className={cn("flex min-h-8 items-center gap-2 rounded-btn px-1 text-ui no-underline hover:underline", FOCUS)}
                 >
-                  <span className="w-12 shrink-0 text-ink">{s.name}</span>
+                  <span className="w-12 shrink-0 text-subj-ink">{s.name}</span>
                   <ProgressBar
                     value={s.count}
                     max={maxSubject}
                     label={`${s.name} 目前錯題 ${s.count} 題`}
-                    tone="blue"
+                    tone="subject"
                     className="flex-1"
                   />
                   <span className="w-10 shrink-0 text-right text-meta text-ink-muted tabular-nums">{s.count}</span>
