@@ -28,6 +28,18 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12",
+    date: "2026-12-12",
+    items: [
+      { text: "歷年考題的「整卷模擬」可以選作答方式：仿真國考模擬，或像平常一樣邊寫邊對答", href: "/exams" },
+      { text: "刷題做到一半可以「離開並記錄」，已答的題目會留下來，下次從沒做的題接著寫" },
+      { text: "從表格或知識頁返回時，會回到原本那一題，詳解維持展開" },
+      { text: "詳解裡的疾病標籤點了會跳出小卡片，不用換頁" },
+      { text: "疾病索引加上分頁與編號；疾病頁可以篩選作答狀態、改成新到舊排序", href: "/diseases" },
+      { text: "錯題管理和收藏本的科目切換方式統一" },
+    ],
+  },
+  {
     id: "2026-12-11-b",
     date: "2026-12-11",
     items: [
