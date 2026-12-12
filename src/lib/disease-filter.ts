@@ -1,4 +1,4 @@
-import { matchesSitting, type SittingFilter } from "./sitting-filter";
+import { matchesSitting, sittingKey, type SittingFilter } from "./sitting-filter";
 
 export function diseaseShow(value: unknown) {
   return value === "new" || value === "wrong" ? value : "all";
@@ -29,4 +29,15 @@ export function diseaseQuestionSets<T extends DiseaseQuestion>(
     new: all.filter((q) => statuses[q.id] === undefined),
     wrong: all.filter((q) => statuses[q.id] === "wrong"),
   };
+}
+
+/** 只反轉梯次。同梯次按題號遞增，跨科同號再用 id 固定順序。 */
+export function sortDiseaseQuestions<T extends DiseaseQuestion & { question_no: number }>(
+  questions: readonly T[],
+  newest: boolean,
+) {
+  return [...questions].sort((a, b) => {
+    const bySitting = sittingKey(a).localeCompare(sittingKey(b));
+    return (newest ? -bySitting : bySitting) || a.question_no - b.question_no || a.id.localeCompare(b.id);
+  });
 }

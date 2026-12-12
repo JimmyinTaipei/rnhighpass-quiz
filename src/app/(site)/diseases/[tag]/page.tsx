@@ -11,7 +11,7 @@ import { ViewControls } from "@/components/reading/ViewControls";
 import { RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
 import { Segmented } from "@/components/ui/controls";
-import { diseaseEmptyText, diseaseQuestionSets, diseaseShow, diseaseShowLabels } from "@/lib/disease-filter";
+import { diseaseEmptyText, diseaseQuestionSets, diseaseShow, diseaseShowLabels, sortDiseaseQuestions } from "@/lib/disease-filter";
 import { sittingsOf } from "@/lib/sitting-filter";
 import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
@@ -28,6 +28,7 @@ import {
 import { getDevMode } from "@/lib/dev-mode";
 import { articlesForDiseaseTag } from "@/lib/knowledge";
 import { safeDecodeURIComponent } from "@/lib/routes";
+import { DiseaseSort } from "./DiseaseSort";
 import { searchHref } from "@/lib/search";
 
 export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
@@ -60,9 +61,6 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
 
   const questions = await getQuestionsByDiseaseTag(tag);
   if (questions.length === 0) notFound();
-  // getQuestionsByIds 沒有排序，這裡排一次讓每次進來的順序穩定
-  questions.sort((a, b) => a.id.localeCompare(b.id));
-
   const questionIds = questions.map((q) => q.id);
   const [user, devMode, globalScope, tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] =
     await Promise.all([
@@ -92,7 +90,8 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   const isNarrowed = isScopeNarrowerThan(sittingFilter, tagSittings);
   const show = user ? diseaseShow(searchParams.show) : "all";
   const sets = diseaseQuestionSets(questions, sittingFilter, statuses);
-  const shown = sets[show];
+  const newest = searchParams.sort === "new";
+  const shown = sortDiseaseQuestions(sets[show], newest);
   const path = `/diseases/${encodeURIComponent(tag)}`;
   const quizQuery = new URLSearchParams();
   if (sittingFilter.from) quizQuery.set("from", sittingFilter.from);
@@ -100,10 +99,13 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   if (show !== "all") quizQuery.set("show", show);
   const viewQuery = new URLSearchParams(quizQuery);
   if (reveal) viewQuery.set("reveal", "1");
-  const showHref = (value: typeof show) => {
+  if (newest) viewQuery.set("sort", "new");
+  const viewHref = (value: typeof show, newestFirst = newest) => {
     const params = new URLSearchParams(viewQuery);
     if (value === "all") params.delete("show");
     else params.set("show", value);
+    if (!newestFirst) params.delete("sort");
+    else params.set("sort", "new");
     return params.size ? `${path}?${params}` : path;
   };
   const countLabel = isNarrowed || show !== "all"
@@ -189,23 +191,27 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         emptyState={show === "all" ? undefined : (
           <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
             {diseaseEmptyText[show]}{" "}
-            <Link href={showHref("all")} scroll={false} className="text-blue-deep underline">
+            <Link href={viewHref("all")} scroll={false} className="text-blue-deep underline">
               看全部
             </Link>
           </p>
         )}
       >
-        {user && (
-          <Segmented
-            label="作答狀態"
-            value={show}
-            options={(["all", "new", "wrong"] as const).map((value) => ({
-              value,
-              label: `${diseaseShowLabels[value]} ${sets[value].length}`,
-              href: showHref(value),
-            }))}
-          />
-        )}
+        <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:justify-between max-sm:grow">
+          {user && (
+            <Segmented
+              label="作答狀態"
+              className="max-sm:[&>a]:px-1.5!"
+              value={show}
+              options={(["all", "new", "wrong"] as const).map((value) => ({
+                value,
+                label: `${diseaseShowLabels[value]} ${sets[value].length}`,
+                href: viewHref(value),
+              }))}
+            />
+          )}
+          <DiseaseSort newest={newest} oldestHref={viewHref(show, false)} newestHref={viewHref(show, true)} />
+        </div>
       </SittingFilterBar>
 
       {/* 題目依裝置偏好分組，網址 ?g= 記住目前組別 */}

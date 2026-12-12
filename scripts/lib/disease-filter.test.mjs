@@ -8,7 +8,7 @@ const hooks = registerHooks({
     return next(/^\.\/[\w-]+$/.test(specifier) ? specifier + ".ts" : specifier, context);
   },
 });
-const { diseaseQuestionSets, diseaseShow } = await import("../../src/lib/disease-filter.ts");
+const { diseaseQuestionSets, diseaseShow, sortDiseaseQuestions } = await import("../../src/lib/disease-filter.ts");
 hooks.deregister();
 
 const q = (id, exam_sitting, question_no, is_makeup = false) => ({ id, exam_sitting, question_no, is_makeup });
@@ -33,4 +33,11 @@ test("先限梯次再算各分段，補考可獨立篩選", () => {
 test("只接受單一合法的 show 值", () => {
   for (const value of [undefined, "correct", ["new", "wrong"]]) assert.equal(diseaseShow(value), "all");
   for (const value of ["new", "wrong"]) assert.equal(diseaseShow(value), value);
+});
+
+test("新到舊只反轉梯次，補考在正式考之後，同梯次按題號再按 id", () => {
+  const input = [...questions, q("e", "106-2", 1)];
+  assert.deepEqual(ids(sortDiseaseQuestions(input, true)), ["d", "c", "b", "e", "a"]);
+  assert.deepEqual(ids(sortDiseaseQuestions(input, false)), ["b", "e", "a", "c", "d"]);
+  assert.deepEqual(ids(input), ["a", "b", "c", "d", "e"]);
 });
