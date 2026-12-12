@@ -103,6 +103,9 @@
   --color-incorrect-bg: #FCEBEB;
   --color-incorrect-bg-strong: #F7D4D3; /* 自己選錯的選項：比 incorrect-bg 深，和灰色選項分得開 */
   --color-incorrect-text: #791F1F;
+  --color-note-red: #B42336;
+  --color-note-blue: #1556B0;
+  --color-note-green: #127044;
 
   /* ===== UI system 新增(docs/網站/UI/設計規範.md、docs/archive/specs-2026-12/ui-system.md 第四節) ===== */
   --color-line-strong: #868C99;   /* 輸入框、勾選框外框：白底 3.4:1 */
@@ -979,6 +982,9 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   --color-incorrect-bg: #31181C;
   --color-incorrect-bg-strong: #4A2026;
   --color-incorrect-text: #FFD6D8;
+  --color-note-red: #FF989E;
+  --color-note-blue: #8BC1FF;
+  --color-note-green: #78DFA9;
   --color-warning: #E6A23C;
   --color-warning-bg: #332512;
   --color-warning-ink: #FDE0A8;
@@ -1108,6 +1114,9 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --color-incorrect-bg: #31181C;
     --color-incorrect-bg-strong: #4A2026;
     --color-incorrect-text: #FFD6D8;
+    --color-note-red: #FF989E;
+    --color-note-blue: #8BC1FF;
+    --color-note-green: #78DFA9;
     --color-warning: #E6A23C;
     --color-warning-bg: #332512;
     --color-warning-ink: #FDE0A8;

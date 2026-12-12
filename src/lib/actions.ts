@@ -874,7 +874,10 @@ export async function deleteMyData(
     },
     async deleteForUser(userId) {
       const client = supabase ?? (await createClient());
-      return deleteUserDataWithRpc(userId, () => client.rpc("delete_my_data"));
+      const deleted = await deleteUserDataWithRpc(userId, () => client.rpc("delete_my_data"));
+      if (!deleted.ok) return deleted;
+      const { clearMyNotes } = await import("./notes/db");
+      return clearMyNotes(userId);
     },
   });
   if (!result.ok) return result;

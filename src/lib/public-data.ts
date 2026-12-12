@@ -8,6 +8,7 @@ function normalizeBase(base: string): string {
 }
 
 async function readFromAssets<T>(base: string, rel: string): Promise<ReadResult<T> | null> {
+  if (process.env.NODE_ENV === "development") return null;
   let assets: ReturnType<typeof getCloudflareContext>["env"]["ASSETS"];
   try {
     assets = getCloudflareContext().env.ASSETS;

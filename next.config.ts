@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 import { hostname, networkInterfaces } from "node:os";
 import { computeBuildId } from "./scripts/build-id.mjs";
 
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+if (process.env.NODE_ENV === "development") {
+  void initOpenNextCloudflareForDev({ remoteBindings: false });
+}
+
 const hostLabel = hostname().split(".")[0].toLowerCase();
 const bonjourName = process.platform === "darwin" && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(hostLabel)
   ? `${hostLabel}.local`
