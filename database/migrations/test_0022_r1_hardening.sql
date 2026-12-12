@@ -38,6 +38,7 @@ declare
   k2a       text;
   k3        text;
   test_day  int := 20000;
+  event_second int := floor(extract(epoch from (now() - timestamptz '2026-01-01 00:00:00+08')))::int;
   shuffled  jsonb;
   elem      jsonb;
   ret_a     int;
@@ -427,10 +428,10 @@ begin
   select state->k2a into st_q2a from user_paper_state where user_id = uid_a and paper = p2;
   select state->k3  into st_q3  from user_paper_state where user_id = uid_a and paper = p3;
 
-  if st_q2a <> jsonb_build_array(1, 0, 1, test_day, 'C') then
+  if st_q2a <> jsonb_build_array(1, 0, 1, test_day, 'C', 0, 0, event_second) then
     raise exception 'FAIL: q2a same-question order broken (got %)', st_q2a;
   end if;
-  if st_q3 <> jsonb_build_array(0, 0, 1, test_day, 'D') then
+  if st_q3 <> jsonb_build_array(0, 0, 1, test_day, 'D', 0, 0, event_second) then
     raise exception 'FAIL: q3 same-question order broken (got %)', st_q3;
   end if;
 

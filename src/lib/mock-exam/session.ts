@@ -14,6 +14,8 @@ export interface ExamSession {
   orders: Record<string, OptionKey[]>;
   /** 使用者的答案，一律存「原始」字母，計分與成績頁都不用再轉換 */
   answers: Record<string, OptionKey>;
+  /** 每題最後一次選取的時間（舊存檔可省略） */
+  answeredAt?: Record<string, number>;
   marks: Record<string, Mark>;
   index: number;
   /** 顯示比例(%)，比照考選部的放大/還原/縮小 */
@@ -34,6 +36,7 @@ export function createSession(questions: MockQuestion[], showScore = true): Exam
     finishedAt: null,
     orders: Object.fromEntries(questions.map((q) => [q.id, shuffledOptionOrder(q)])),
     answers: {},
+    answeredAt: {},
     marks: {},
     index: 0,
     zoom: 100,
@@ -180,6 +183,13 @@ export function validateSession(
     answers[k] = v;
   }
 
+  const answeredAt: Record<string, number> = {};
+  if (isPlainRecord(raw.answeredAt)) {
+    for (const [id, at] of Object.entries(raw.answeredAt)) {
+      if (answers[id] && typeof at === "number" && Number.isSafeInteger(at)) answeredAt[id] = at;
+    }
+  }
+
   const marks: Record<string, Mark> = {};
   for (const [k, v] of Object.entries(raw.marks)) {
     if (!isMark(v)) return null;
@@ -210,6 +220,7 @@ export function validateSession(
     index: clampedIndex,
     zoom: clampedZoom,
   };
+  if (Object.keys(answeredAt).length > 0) session.answeredAt = answeredAt;
   if (raw.showScore !== undefined) session.showScore = raw.showScore;
   if (spentMs !== undefined) session.spentMs = spentMs;
   return session;

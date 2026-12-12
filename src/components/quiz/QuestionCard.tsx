@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useState, useTransition, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff } from "lucide-react";
@@ -245,20 +245,22 @@ export function QuestionCard({
     return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
   }, [saveStatus, effectiveUserId, question.id]);
 
-  function persistAnswer(key: OptionKey, correct: boolean) {
+  const answerAtRef = useRef(0);
+
+  function persistAnswer(key: OptionKey, correct: boolean, submittedAt = answerAtRef.current) {
+    answerAtRef.current = submittedAt;
     // 預覽模式（套用待發布 content_edits）一律不入帳、不進 outbox（18b #10）
     if (isPreviewMode) return;
     const uid = effectiveUserId;
     // expectedUserId 為空（未登入）時維持現行行為：不送出
     if (!uid) return;
     startTransition(async () => {
-      const submittedAt = Date.now();
       const res = await submitAnswersChunked({
         userId: uid,
         rows: [{ questionId: question.id, selectedOption: key, isCorrect: correct, at: submittedAt }],
         quizMode: mode,
         submitFn: submitAnswers,
-        now: submittedAt,
+        now: Date.now(),
         onBatchSuccess: () => markAnswersDirty(),
       });
       if (res.ok) {
@@ -271,7 +273,7 @@ export function QuestionCard({
     });
   }
 
-  function handleSelect(key: OptionKey) {
+  function handleSelect(key: OptionKey, at: number) {
     // 瀏覽模式或尚在確認登入狀態時不作答、不記錄（18b #8）
     if (locked || waitingAuth) return;
     if (controlled) {
@@ -285,7 +287,7 @@ export function QuestionCard({
 
     if (isPreviewMode) return;
     if (isLoggedIn && effectiveUserId) {
-      persistAnswer(key, correct);
+      persistAnswer(key, correct, at);
     } else if (!isLoggedIn && !correct && viewerReady) {
       setLocalWrongLoginHint(claimFirstWrongHintForScope(pathname, { ready: viewerReady }));
     }
@@ -365,7 +367,7 @@ export function QuestionCard({
                 hint={hint}
                 state={rowState}
                 locked={locked || waitingAuth}
-                onSelect={() => handleSelect(key)}
+                onSelect={() => handleSelect(key, Date.now())}
               >
                 <RichText text={options[key]} />
               </OptionRow>
