@@ -51,7 +51,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | 9 | 表格合併 ① 一對二 25 張 ② 不合併 62 張；`table-merge check` 100 筆不一致 | 發布後 |
 | 10 | 國考趨勢分析頁 | 發布後，計畫在 exam-trends-plan |
 
-**不必等 Neon**：33b-3、38-3、37-3、D-3、D-6、D-8～D-12 → **Sonnet 批次 E**（[製作單](batch-sonnet-E.md)，E1 趨勢刻度先做）；F-2（之後交 Codex）、F-3 暫緩；D-4 不做
+**不必等 Neon**：33b-3、38-3、37-3、D-3、D-6、D-8～D-12 → **Sonnet 批次 E**（[製作單](batch-sonnet-E.md)，E1 趨勢刻度先做）；F-2（之後交 Codex）、F-3 待審；D-4 不做
 
 **Sonnet 批次 E 狀態**（12-11 Opus 審過、已合併 main、部署 40d20cc6；原狀態：全部待審，分支接分支 sonnet-E1 → E2 → E3 → E4，E4 是最新；report 見 `reports/report-E1.md`～`report-E4.md`、`report-batch-sonnet-E.md`）：33b-3＝E1 commit dd5b2976；38-3＝E2 commit 89a1f783 起（只做國考的「刪除這個目標」，學校考試不做詢問條；有刪除目標寫入，需非製作者審）；37-3＝E3 commit 03864446；D-3、D-6、D-8～D-12＝E4 commit 2655ce17（D-8、D-9 需非製作者審）
 
@@ -191,7 +191,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 - [x] F-2 **科目選擇統一**（之後再做）：盤點與建議規則在 docs/網站/UI/元件橫向比較.md 第 1 節（表單欄位用分組下拉；個人清單切換電腦膠囊、手機下拉；篩選結果用單排橫捲膠囊）。先處理錯題管理（下拉）與收藏本（膠囊）不一致
   （12-12 Codex B：待審，分支 `codex-F2`，commit `195eb009`，卡在 無）[回報](reports/report-F2.md)
-- [ ] F-3 **元件橫向比較・接續盤點**（之後再做，不急）：①所有下拉選單的邏輯差異 ②所有膠囊出現在哪些頁面、哪些功能 ③以章節分類時沒有套科目顏色的地方 ④搜尋框 ⑤展開收合（含手機與電腦差異的原因）。結果寫進元件橫向比較.md，可交 Codex
+- [ ] F-3 **元件橫向比較・接續盤點**（之後再做，不急）：①所有下拉選單的邏輯差異 ②所有膠囊出現在哪些頁面、哪些功能 ③以章節分類時沒有套科目顏色的地方 ④搜尋框 ⑤展開收合（含手機與電腦差異的原因）。結果寫進元件橫向比較.md，可交 Codex（12-12 Codex：待審，分支 codex-f3，commit 46ac28cb） [回報](reports/report-f3.md)
 
 - [ ] F-1 **歷年考題瀏覽「整卷模擬」要能選作答方式**（12-12 已討論，規格 [paper-attempt-f1](paper-attempt-f1.md)）：現在 `/exams/[paper]/[group]` 的「整卷模擬」只會跳到國考模擬（`mockExamPaperHref`，計時、考場介面）。使用者原話：「我不希望他們想要寫整卷的時候只有跳到國考模擬的那個選項」。要能選①仿真國考模擬 ②像其他題一樣的一般作答（整卷 80 題走 ChapterQuizRunner，可立即對答／交卷後對答、可標不確定與錯因）。待討論：入口長相（兩顆鈕／下拉／對話框）、一般作答是否分段（每 20 題一組或整卷一次）、中途離開怎麼接續、和現有「只做還沒做的題」的關係、`/quiz/paper/[paper]/[group]` 全部做完時的「改做整卷模擬」也要一起改。詳見 feature-backlog 第三節
   （12-12 Codex：待審，分支 codex-f1，commit 136233e5）
