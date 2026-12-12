@@ -470,11 +470,21 @@ export function SearchApp({
                 ))}
               </FieldCheckboxes>
               <div className="flex items-end gap-2">
-                <FilterSelect label="梯次：從" value={from} onChange={setFrom} className="min-w-0 flex-1">
+                <FilterSelect label="梯次：從" value={from} className="min-w-0 flex-1"
+                  onChange={(value) => {
+                    setFrom(value);
+                    if (value && to && value > to) setTo(value);
+                  }}
+                >
                   <option value="">不限</option>
                   {searchMeta.sittings.map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
                 </FilterSelect>
-                <FilterSelect label="到" value={to} onChange={setTo} className="min-w-0 flex-1">
+                <FilterSelect label="到" value={to} className="min-w-0 flex-1"
+                  onChange={(value) => {
+                    setTo(value);
+                    if (value && from && value < from) setFrom(value);
+                  }}
+                >
                   <option value="">不限</option>
                   {[...searchMeta.sittings].reverse().map((k) => <option key={k} value={k}>{sittingLabel(k)}</option>)}
                 </FilterSelect>

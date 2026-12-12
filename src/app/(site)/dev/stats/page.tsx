@@ -213,7 +213,7 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
             counts={answeredBySubject}
             selected={subjectId}
             hrefFor={() => "/dev/stats"}
-            pill
+            responsive
           />
         </div>
         <div data-group={subject ? subjectGroup(subject) : undefined}>

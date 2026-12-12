@@ -141,8 +141,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
             selected={subjectId}
             hrefFor={(id) => `/tables?subject=${encodeURIComponent(id)}`}
             unit="張"
-            asSelect
-            className="sm:max-w-sm"
+            responsive
           />
         </div>
         {/* 預覽 B 案、或窄螢幕時的匯出鈕位置 */}

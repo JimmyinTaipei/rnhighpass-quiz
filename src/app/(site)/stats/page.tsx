@@ -157,7 +157,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
               counts={answeredBySubject}
               selected={subjectId}
               hrefFor={(id) => href({ subject: id })}
-              pill
+              responsive
             />
           </div>
           <div data-group={subject ? subjectGroup(subject) : undefined}>
