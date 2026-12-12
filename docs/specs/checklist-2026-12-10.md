@@ -41,13 +41,13 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | Codex 4 | G-1a 訪客一致性小修＋回報帶題號 | Codex Astra | **medium** | 文案、提示樣式、預填網址 | guest-g1（見 git 歷史） |
 | Codex 5 | G-1b 訪客臨時測驗 | Codex Astra | **high** | 動到作答流程，要擋住所有寫入路徑 | 同上 |
 | Codex 6 | U2a AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | [notes-u2](notes-u2.md)（12-12 Opus 寫完，含使用者 12-12 決定） |
-| Codex 7 | F-3b 弱點章節、各科錯題科目色＋39-B2 疾病頁同梯次先分科 | Codex Astra | **medium** | 照 token 與既有排序函式改 | [f3b](f3b.md) |
+| Codex 7 | F-3b 弱點章節、各科錯題科目色＋39-B2 疾病頁同梯次先分科 | Codex Astra | **medium** | 照 token 與既有排序函式改 | f3b（見 git 歷史） |
 | Neon 1 | C-2 知識頁高風險檢查（每批 10 篇） | Neon | **high** | 內容正確度，查核員要低幻覺；不可交 Astra | [c2-knowledge-check](c2-knowledge-check.md) |
 | Neon 2 | E-3 操作走查（含全新帳號） | Neon | **medium** | 照劇本走站記錄問題、不改程式 | external-review 第三節＋本檔最後一節 |
 | 之後 | 筆記內容裡的醫學正確度（U2 的 AI 提示詞是否「以考選部答案為準」） | Neon | **high** | 內容判斷 | 併入 U2 審查 |
 
-U2a（12-13 Opus：已合併，分支 codex-u2a，commit 5e2c98db；審查通過附條件，見 [驗收報告](reports/report-u2a.md) 最後「審查」節與 [C 方案決策](U2a-AI問答決策筆記.md)；卡在 Neon high 審提示詞、使用者 DEV 實測金鑰，之後才把 CSP 改強制；未部署）
-F-3b、39-B2（12-13 Opus：已合併，分支 codex-f3b，commit 92c62266、e9ab3a78；自審＋A 抽查通過，[報告](reports/report-f3b.md)；未部署）
+U2a（12-13 Opus：已部署 577fa546，分支 codex-u2a，commit 5e2c98db；審查通過附條件，見 [驗收報告](reports/report-u2a.md) 最後「審查」節與 [C 方案決策](U2a-AI問答決策筆記.md)；卡在 Neon high 審提示詞、使用者 DEV 實測金鑰，之後才把 CSP 改強制）
+F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62266、e9ab3a78；自審＋A 抽查通過，報告見 git 歷史）
 
 **12-12 使用者決定（Opus 接手後問的三件事）**：U1 額度文案維持「還能存幾則」（之後螢光筆、資料庫的筆記也共用額度）；F-3 只做 C1 的弱點章節、各科目前錯題改科目色，知識頁出處不做，P2、E1 先緩；39-B 同梯次先分科。U2 問法：預設按鈕＋可自己打一句＋快捷膠囊（為什麼不是（A）？）；CSP 先只記錄，測過沒問題就強制；U2b 教學頁等使用者試過 U2a 再做
 
@@ -164,7 +164,7 @@ F-3b、39-B2（12-13 Opus：已合併，分支 codex-f3b，commit 92c62266、e9a
 - [x] 疾病瀏覽只看到「下背痛 10 題」為止，題數少的標籤看不到 → 要能看全部（12-12 Codex：已合併 3dcb9635 未部署，commit 533a25e6／63671f5e）
 - [x] 39-A 疾病頁只看沒做過／做錯的題目（12-12 Astra 6.3：已合併未部署，commit a55eb476）
 - [x] 39-B 疾病頁新到舊排序（12-12 Astra 6.3：已合併未部署，commit b9d07730；同梯次內各科題目交錯排，待使用者決定要不要改回先分科）
-- [x] 39-B2 同梯次先依考科再依題號（**12-12 使用者決定要分科**，規格 [f3b](f3b.md)）（12-13 Opus：已合併，commit e9ab3a78）
+- [x] 39-B2 同梯次先依考科再依題號（**12-12 使用者決定要分科**，規格 f3b（見 git 歷史））（12-13 Opus：已部署 577fa546）
 
 ## 40 錯題管理頁（Sonnet）
 
