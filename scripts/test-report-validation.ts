@@ -48,6 +48,7 @@ type RegisterHooksFn = (hooks: {
 });
 
 const {
+  guestReportUrl,
   computeEarliestReportRetryAt,
   countUnicodeChars,
   ADMIN_SETTABLE_REPORT_STATUSES,
@@ -121,6 +122,20 @@ test("「已撤回」是正式狀態，管理端不能手動設成已撤回", ()
   assert.equal(REPORT_STATUS_LABELS.withdrawn, "已撤回");
   assert.ok(!ADMIN_SETTABLE_REPORT_STATUSES.includes("withdrawn"));
   assert.deepEqual([...ADMIN_SETTABLE_REPORT_STATUSES], ["new", "resolved", "wontfix"]);
+});
+
+test("外部回報只預填公開題號、表格或文章位置", () => {
+  const target = (...args: Parameters<typeof guestReportUrl>) => {
+    const url = new URL(guestReportUrl(...args));
+    assert.equal(url.origin, "https://docs.google.com");
+    assert.deepEqual([...url.searchParams.keys()], ["usp", "entry.245569202"]);
+    return url.searchParams.get("entry.245569202");
+  };
+  const site = "https://quiz.rnhighpass.com";
+  assert.equal(target("106-2_makeup_BM_034"), `106-2_makeup_BM_034 ${site}/exams/106-2m/BM`);
+  assert.equal(target(undefined, "tbl_a"), `tbl_a ${site}/tables/tbl_a`);
+  assert.equal(target(undefined, undefined, "/learn/heart#s1"), `${site}/learn/heart#s1`);
+  assert.equal(target("private", "tbl_a?note=private", "/learn/heart?q=private"), `${site}/report`);
 });
 
 console.log(`\n全部通過：${passed} 項回報測試`);

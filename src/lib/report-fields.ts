@@ -74,6 +74,25 @@ export function formatReportRateLimitMessage(earliestRetryAt?: Date | null): str
 export const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdthtlA0QfYFPvtfp0Z0ndT23StYGZGmk9ry5WVjZ2Ey2cyxw/viewform";
 
+// Google 表單「題目 ID 或題目編號」。只用公開內容產生固定網址，排除瀏覽器網址、搜尋詞與回報文字
+export function guestReportUrl(questionId?: string, tableId?: string, pagePath?: string) {
+  const origin = "https://quiz.rnhighpass.com";
+  const question = questionId?.match(/^(\d{3}-\d)(_makeup)?_(BM|FA|MS|OP|PC)_\d+$/);
+  let target = origin + "/report";
+  if (question) {
+    const [, sitting, makeup, group] = question;
+    target = `${questionId} ${origin}/exams/${sitting}${makeup ? "m" : ""}/${group}`;
+  } else if (tableId && /^tbl_[\w-]+$/.test(tableId)) {
+    target = `${tableId} ${origin}/tables/${tableId}`;
+  } else if (pagePath && /^\/learn\/[\w-]+(?:#[\w-]+)?$/.test(pagePath)) {
+    target = origin + pagePath;
+  }
+  const url = new URL(GOOGLE_FORM_URL);
+  url.searchParams.set("usp", "pp_url");
+  url.searchParams.set("entry.245569202", target);
+  return url.href;
+}
+
 export interface ErrorReport {
   id: number;
   question_id: string | null;

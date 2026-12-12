@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
-import { requireUser } from "@/lib/auth";
-import { getAnswerData, getQuestionsByIds } from "@/lib/data";
+import { LoginRequired } from "@/components/auth/LoginRequired";
+import { getCurrentUser, getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { currentMistakeIds } from "@/lib/notebook";
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeIndex } from "@/lib/knowledge";
@@ -11,7 +11,7 @@ import { examStatsFor, knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { shuffled } from "@/lib/quiz-utils";
 import { resolveSittingFilter, scopeRangeLabel } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
-import { isFiltering, matchesSittingId, parseSittingFilter, sittingKeyFromId } from "@/lib/sitting-filter";
+import { isFiltering, matchesSittingId, sittingKeyFromId } from "@/lib/sitting-filter";
 
 export async function generateMetadata(props: PageProps<"/learn/[slug]/quiz">): Promise<Metadata> {
   const { slug } = await props.params;
@@ -33,12 +33,8 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
   const article = knowledgeIndex.articles[slug];
   if (!article) notFound();
   const wrongOnly = sp.pool === "wrong";
-  const urlFilter = parseSittingFilter(sp);
-  const selfQuery = new URLSearchParams();
-  if (wrongOnly) selfQuery.set("pool", "wrong");
-  if (!wrongOnly && urlFilter.from) selfQuery.set("from", urlFilter.from);
-  if (!wrongOnly && urlFilter.to) selfQuery.set("to", urlFilter.to);
-  const user = await requireUser(`/learn/${slug}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`);
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
 
   const stats = examStatsFor(slug);
   const allIds = stats?.ids ?? [];

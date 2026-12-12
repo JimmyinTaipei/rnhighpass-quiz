@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
-import { getAnswerData, getQuestionsByIds } from "@/lib/data";
+import { getCurrentUser, getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { shuffled } from "@/lib/quiz-utils";
-import { requireUser } from "@/lib/auth";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
 import { parseNotebookSource, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
@@ -40,9 +40,8 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
   const requestedIds = rawIds
     ? [...new Set(rawIds.split(",").map((s) => s.trim()).filter(Boolean))].slice(0, 100)
     : null;
-  const nextQuery = new URLSearchParams({ source, subject: subjectId });
-  if (requestedIds && requestedIds.length > 0) nextQuery.set("ids", requestedIds.join(","));
-  const user = await requireUser(`/quiz/review?${nextQuery.toString()}`);
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
 
   const [index, devMode] = await Promise.all([loadNotebookIndex(source), getDevMode()]);
   const subjectIds = subjectId ? idsForSubject(index, subjectId) : [];
@@ -107,7 +106,8 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
 }
 
 async function DueReview() {
-  const user = await requireUser("/quiz/review?source=due");
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
   const [schedule, devMode, answerData] = await Promise.all([
     loadReviewSchedule(),
     getDevMode(),

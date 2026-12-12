@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isInvalidDynamicRoute } from '@/lib/route-validation'
-import { isProtectedPath, legacyMistakesRedirect, loginRedirectPath } from '@/lib/routes'
+import { legacyMistakesRedirect, loginRedirectPath } from '@/lib/routes'
 import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
 import { mergedKnowledgeTableRedirect } from '@/lib/table-pairs'
@@ -227,9 +227,8 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
     return applyAuthCacheHeaders(redirectResponse)
   }
 
-  // 未登入就擋掉測驗模式、錯題管理、收藏本與統計。這裡是 optimistic check,
-  // 真正的門檻在各頁的 requireUser()(見 src/lib/auth.ts)。
-  if (!isLoggedIn && isProtectedPath(pathname)) {
+  // 錯題管理保留原導向。測驗、收藏本與統計在各頁驗身分，訪客只顯示登入說明。
+  if (!isLoggedIn && (pathname === '/mistakes' || pathname.startsWith('/mistakes/'))) {
     const redirectResponse = redirectFromProxy(loginRedirectPath(pathname + search), request)
     // 關鍵:上面 getClaims() 可能剛刷新了 token 並把新 cookie 寫在 response 上。
     // 導向會換一個 response 物件,必須把 cookie 與禁止快取標頭一併帶過去,否則剛刷新的 session 會遺失或被誤快取。

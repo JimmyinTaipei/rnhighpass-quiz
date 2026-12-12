@@ -57,7 +57,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | --- | --- | --- | --- |
 | 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
-| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）** |
+| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 [回報](reports/report-g1a.md)） |
 | 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 [disease-index-39](disease-index-39.md)；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 [回報](reports/report-39.md) |
 | 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處 | **12-12 使用者同意做法，規格 [paper-attempt-f1](paper-attempt-f1.md)**，交 Codex high，分支 codex-f1<br>（12-12 Codex：已合併 fb237501 未部署） |
 | 6 | E-3 操作走查（含全新帳號） | 凍結前最後一次部署之後跑 | **12-12 已部署 70c1cade，可以跑**；建議 Neon 回來後交 Antigravity（有瀏覽器、可手動登入全新帳號），Codex 線留給筆記 |
@@ -68,8 +68,13 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | --- | --- | --- |
 | 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格 [c2-knowledge-check](c2-knowledge-check.md) |
 | 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見[整批回報](reports/report-batch-u1.md)） |
+<<<<<<< HEAD
 | 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 [notes-n1](notes-n1.md)，交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫）<br>（2026-12-12 Codex B：待審，分支 codex-n1b，commit 30b26f42，卡在 等 Opus 審核，含 codex-n1a 的 2ac9cf4d，見[整批回報](reports/report-batch-n1.md)）<br>（12-12 Opus：已合併（審過），分支 codex-n1b，commit 30b26f42，未部署） |
-| 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 [f3a](f3a.md)，交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定 |
+| 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 [f3a](f3a.md)，交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定<br>（12-12 Opus：已合併（審過），F-3a a5757f1f、G-1a a7f43d1a） |
+=======
+| 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 [notes-n1](notes-n1.md)，交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫）<br>（2026-12-12 Codex B：待審，分支 codex-n1b，commit 30b26f42，卡在 等 Opus 審核，含 codex-n1a 的 2ac9cf4d，見[整批回報](reports/report-batch-n1.md)） |
+| 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 [f3a](f3a.md)，交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定<br>（12-12 Codex B：待審，分支 codex-f3a，commit a5757f1f，卡在 無，見 [回報](reports/report-f3a.md)） |
+>>>>>>> codex-g1a
 | 9 | 表格合併 ① 一對二 25 張 ② 不合併 62 張；`table-merge check` 100 筆不一致 | 發布後 |
 | 10 | 國考趨勢分析頁 | 發布後，計畫在 exam-trends-plan |
 

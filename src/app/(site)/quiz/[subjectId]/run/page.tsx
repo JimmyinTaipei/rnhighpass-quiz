@@ -2,13 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import {
+  getCurrentUser,
   getChapters,
   getQuestionsForScope,
   getSubject,
   getAnswerData,
   yearToSittingBounds,
 } from "@/lib/data";
-import { requireUser } from "@/lib/auth";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { answeredIds, EMPTY_ANSWER_DATA, everWrongIds } from "@/lib/answer-state";
 import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -21,7 +22,8 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
   const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
   const subjectId = safeDecodeURIComponent(params.subjectId);
   if (subjectId === null) notFound();
-  const user = await requireUser(`/quiz/${params.subjectId}`);
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
 
   const subject = await getSubject(subjectId);
   if (!subject) notFound();

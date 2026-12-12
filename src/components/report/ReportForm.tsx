@@ -2,13 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { ExternalLink, Send } from "lucide-react";
-import { Button, Chip, FOCUS, Notice, Textarea } from "@/components/ui/primitives";
+import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
+import { EmptyState, Button, Chip, FOCUS, Notice, Textarea } from "@/components/ui/primitives";
 import { submitReport } from "@/lib/actions";
 import {
   computeEarliestReportRetryAt,
   countUnicodeChars,
   formatReportRateLimitMessage,
-  GOOGLE_FORM_URL,
+  guestReportUrl,
   REPORT_CATEGORIES,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
@@ -55,18 +56,26 @@ export function ReportForm({
 
   if (loggedIn === false) {
     return (
-      <Notice tone="blue">
-        <p>登入後就能直接在網站上回報，並追蹤處理進度。</p>
-        <a
-          href={GOOGLE_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn("mt-2 inline-flex items-center gap-1 rounded-chip font-medium text-blue-deep underline", FOCUS)}
-        >
-          不想登入？改用 Google 表單回報
-          <ExternalLink size={14} aria-hidden />
-        </a>
-      </Notice>
+      <EmptyState
+        className="px-0 py-4"
+        title="登入後在站內回報"
+        action={
+          <>
+            <a
+              href={guestReportUrl(questionId, tableId, pagePath)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn("inline-flex min-h-(--tap) items-center gap-1 rounded-chip text-ui font-medium text-blue-deep underline", FOCUS)}
+            >
+              不想登入？改用 Google 表單回報
+              <ExternalLink size={14} aria-hidden />
+            </a>
+            <CurrentPageLogin />
+          </>
+        }
+      >
+        登入後可以追蹤處理進度。改用外部表單時，Google 可能會要求登入
+      </EmptyState>
     );
   }
 
