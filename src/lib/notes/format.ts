@@ -1,57 +1,106 @@
 export const colors = ["紅", "藍", "綠"] as const;
-export type Color = typeof colors[number];
-export type Run = { text: string; bold?: boolean; color?: Color };
-export type Line = { bullet: boolean; runs: Run[] };
+export type Preset = (typeof colors)[number];
+export type Hex = `#${string}`;
+export const defaultHex: Hex = "#1A73E8";
+export type Color = Preset | Hex;
+export type Run = { text: string; bold?: boolean; italic?: boolean; color?: Color };
+// 保留原始列點符號、縮排與序號，切換原文模式時不重排
+export type Line = { prefix: string; runs: Run[] };
+export const blockPattern = /^(?:#{1,3}|>|(?: {2}| {4})?(?:[-*]|\d{1,9}\.)) /;
 
-// 只辨識完整的標記。反斜線保留編輯器中手打的標記字元。
+export function normalizeHex(value: string): Hex | undefined {
+  if (!/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(value)) return;
+  return (value.length === 4 ? value.replace(/[\da-f]/gi, "$&$&") : value).toUpperCase() as Hex;
+}
+
+// 一次只處理一行。只有成對的星號才套格式；未閉合的符號留在原位。
+// 先取出不支援的行內語法，避免解析連結標籤或程式碼裡的星號。
 function parseRuns(source: string, color?: Color): Run[] {
-  const tokens = /\\([\\*{}-])|\{([紅藍綠])\|((?:\\.|[^{}\\])+)\}|\*\*((?:\\.|[^*\\]|\*(?!\*))+)\*\*/g;
+  const tokens =
+    /\\([\\*{}-]|#{1,3}(?= )|>(?= )|\d(?=\d{0,8}\. ))|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<[^>]*>|\{([紅藍綠]|#[\da-fA-F]{6})\|((?:\\.|[^{}\\])+)\}|(\*+)/g;
   const runs: Run[] = [];
-  function add(text: string, bold = false) {
-    if (!text) return;
-    const last = runs.at(-1);
-    if (last && !!last.bold === bold && last.color === color) last.text += text;
-    else runs.push({ text, bold, color });
+  const open: { size: number; index: number }[] = [];
+  function add(text: string) {
+    if (text) runs.push({ text, color });
   }
   let pos = 0;
   for (const m of source.matchAll(tokens)) {
     add(source.slice(pos, m.index));
     if (m[1]) add(m[1]);
     else if (m[2] && !color) runs.push(...parseRuns(m[3], m[2] as Color));
-    else if (m[4]) add(m[4].replace(/\\([\\*{}-])/g, "$1"), true);
-    else add(m[0]);
+    else if (m[4] && m[4].length <= 6) {
+      let count = m[4].length;
+      while (count) {
+        const last = open.at(-1);
+        if (last && last.size <= count && last.index + 1 < runs.length) {
+          open.pop();
+          runs[last.index].text = "";
+          for (let i = last.index + 1; i < runs.length; i++)
+            runs[i][last.size === 2 ? "bold" : "italic"] = true;
+          count -= last.size;
+        } else {
+          const size = Math.min(2, count);
+          open.push({ size, index: runs.length });
+          add("*".repeat(size));
+          count -= size;
+        }
+      }
+    } else add(m[0].replace(/\\([\\*{}])/g, "$1"));
     pos = m.index + m[0].length;
   }
   add(source.slice(pos));
-  return runs;
+  return runs.filter((r) => r.text);
 }
 
 export function parseNote(body: string): Line[] {
-  return body.split(/\r?\n/).map(line => {
-    const bullet = line.startsWith("- ");
-    return { bullet, runs: parseRuns(bullet ? line.slice(2) : line) };
+  let fence = false;
+  return body.split(/\r\n?|\n/).map((line) => {
+    const delimiter = /^ *```/.test(line);
+    if (delimiter) fence = !fence;
+    if (delimiter || fence || /^\s*\|.*\|\s*$/.test(line))
+      return { prefix: "", runs: line ? [{ text: line }] : [] };
+    const prefix = line.match(blockPattern)?.[0] ?? "";
+    return { prefix, runs: parseRuns(line.slice(prefix.length)) };
   });
 }
 
 export function serializeNote(lines: Line[]): string {
-  return lines.map(({ bullet, runs }) => {
-    let content = "";
-    let current: Color | undefined;
-    for (const { text, color, bold } of runs) {
-      if (!text) continue;
-      if (color !== current) {
-        if (current) content += "}";
-        if (color) content += "{" + color + "|";
-        current = color;
+  let fence = false;
+  return lines
+    .map(({ prefix, runs }) => {
+      const text = runs.map((r) => r.text).join("");
+      const delimiter = !prefix && /^ *```/.test(text);
+      if (delimiter) fence = !fence;
+      if (delimiter || fence || (!prefix && /^\s*\|.*\|\s*$/.test(text))) return text;
+      if (
+        runs.every((r) => !r.color && !r.bold && !r.italic) &&
+        (prefix || !blockPattern.test(text)) &&
+        parseRuns(text)
+          .map((r) => r.text)
+          .join("") === text
+      )
+        return prefix + text;
+      let content = "";
+      let current: Color | undefined;
+      for (const { text, color, bold, italic } of runs) {
+        if (!text) continue;
+        if (color !== current) {
+          if (current) content += "}";
+          if (color) content += "{" + color + "|";
+          current = color;
+        }
+        const escaped = text.replace(/[\\*{}]/g, "\\$&");
+        const stars = (bold ? "**" : "") + (italic ? "*" : "");
+        content += stars + escaped + stars;
       }
-      const escaped = text.replace(/[\\*{}]/g, "\\$&");
-      content += bold ? "**" + escaped + "**" : escaped;
-    }
-    if (current) content += "}";
-    return bullet ? "- " + content : content.replace(/^- /, "\\- ");
-  }).join("\n");
+      if (current) content += "}";
+      return prefix || !blockPattern.test(content) ? prefix + content : content.replace(/^ */, "$&\\");
+    })
+    .join("\n");
 }
 
 export function plainNote(body: string) {
-  return parseNote(body).map(l => l.runs.map(r => r.text).join("")).join("\n");
+  return parseNote(body)
+    .map((l) => l.runs.map((r) => r.text).join(""))
+    .join("\n");
 }
