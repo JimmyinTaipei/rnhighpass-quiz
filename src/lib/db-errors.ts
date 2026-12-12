@@ -1,5 +1,5 @@
 /**
- * 16d 資料庫硬化錯誤比對與刪除 RPC 退路輔助（純函式，無 server-only 依賴，供 server actions 與單元測試共用）。
+ * 16d 資料庫硬化錯誤比對與刪除 RPC 輔助（純函式，無 server-only 依賴，供 server actions 與單元測試共用）。
  */
 
 export interface DbErrorLike {
@@ -37,41 +37,13 @@ export function isSchoolPlansLimitError(error: DbErrorLike | null | undefined): 
   return (error.message ?? "").includes("school_plans_limit");
 }
 
-export type DeleteUserDataResult =
-  | { ok: true; userId: string; usedFallback: boolean }
-  | { ok: false; reason: string; usedFallback: boolean };
-
-/**
- * 16d #7：優先呼叫 0023 的 delete_my_data() 單一交易 RPC；
- * 僅在資料庫尚未套用 0023（函式不存在：PGRST202／42883）時退回舊的 7 表刪除。
- * 套用 0023 後可拿掉退路。
- */
-export async function deleteUserDataWithRpcFallback(
-  expectedActualUserId: string,
-  deps: {
-    callRpc: () => Promise<{ data: unknown; error: DbErrorLike | null }>;
-    deleteLegacySevenTables: (
-      userId: string,
-    ) => Promise<{ ok: true } | { ok: false; reason: string }>;
-  },
-): Promise<DeleteUserDataResult> {
-  const { data, error } = await deps.callRpc();
-  if (!error) {
-    const rpcUid = typeof data === "string" && data.trim() ? data.trim() : expectedActualUserId;
-    return { ok: true, userId: rpcUid, usedFallback: false };
-  }
-
-  if (isMissingRpcFunctionError(error, "delete_my_data")) {
-    const fallback = await deps.deleteLegacySevenTables(expectedActualUserId);
-    if (!fallback.ok) {
-      return { ok: false, reason: fallback.reason, usedFallback: true };
-    }
-    return { ok: true, userId: expectedActualUserId, usedFallback: true };
-  }
-
-  const msg = error.message ?? "";
-  if (msg.includes("not_logged_in")) {
-    return { ok: false, reason: "not_logged_in", usedFallback: false };
-  }
-  return { ok: false, reason: msg || "delete_failed", usedFallback: false };
+/** 刪除完成後核對 RPC 回傳的帳號，供前端清理該帳號的本機資料。 */
+export async function deleteUserDataWithRpc(
+  userId: string,
+  callRpc: () => PromiseLike<{ data: unknown; error: DbErrorLike | null }>,
+): Promise<{ ok: true; userId: string } | { ok: false; reason: string }> {
+  const { data, error } = await callRpc();
+  if (error) return { ok: false, reason: error.message || "delete_failed" };
+  if (data !== userId) return { ok: false, reason: "delete_failed" };
+  return { ok: true, userId };
 }

@@ -60,6 +60,7 @@ import { GuestLoginPrompt } from "./GuestLoginPrompt";
 import { MARK_OPTIONS } from "./marks";
 import { NoteBox } from "./NoteBox";
 import { QuestionView } from "./QuestionView";
+import { useMockExamLock } from "@/lib/mock-exam/use-session-lock";
 import { setLeaveGuard } from "@/lib/mock-exam/leave-guard";
 import { ResultView } from "./ResultView";
 import { ScoreOptionsScreen } from "./ScoreOptionsScreen";
@@ -187,16 +188,15 @@ function restore(
   }
   if (remainingMs(existing, Date.now()) <= 0) {
     // 離開期間時間已到：比照時間到自動交卷（主站 simplified 直接進成績頁，考場模式進結束頁）
-    const finished = { ...existing, finishedAt: existing.startedAt + EXAM_DURATION_MS };
-    const persisted = saveSession(paperSlug, groupId, finished, storageScope);
+    // 先取得分頁鎖，才由作答頁計時器自動交卷。
     return {
-      phase: simplified ? "result" : "ended",
-      session: finished,
+      phase: "exam",
+      session: existing,
       saved: null,
       adoptedFromGuest: false,
       pendingGuestAdoption: null,
       staleAdoptIntent: resolved.staleAdoptIntent,
-      saveFailed: !persisted,
+      saveFailed: !canPersistSessionStorage(),
     };
   }
   return {
@@ -290,6 +290,26 @@ function ExamRunner({
     sessionRef.current = session;
   }, [session]);
 
+  const inProgress = phase === "exam" || phase === "overview";
+  const startedAt = session?.startedAt;
+  const lockKey = inProgress && startedAt !== undefined
+    ? `mock-exam:lock:${storageScope ?? "exam"}:${paperSlug}:${groupId}:${startedAt}`
+    : null;
+  const resumeOwnedSession = useCallback(() => {
+    const current = sessionRef.current;
+    if (!current) return;
+    const persisted = loadSession(paperSlug, groupId, questions, storageScope);
+    if (persisted?.startedAt === current.startedAt) {
+      sessionRef.current = persisted;
+      setSession(persisted);
+      if (persisted.finishedAt !== null) setPhase(simplified ? "result" : "ended");
+    } else {
+      setSessionSaveFailed(!saveSession(paperSlug, groupId, current, storageScope));
+    }
+    setDialog(null);
+  }, [paperSlug, groupId, questions, storageScope, simplified]);
+  const { ownsLock, canWrite, blocked, takeOver } = useMockExamLock(lockKey, resumeOwnedSession);
+
   // W1：模擬考單題停留時間背景累計（不顯示在畫面上），切題／瀏覽總表／鎖屏／交卷時累計進 session.spentMs
   const questionEnteredAtRef = useRef<number | null>(null);
   const addElapsedToSession = useCallback(
@@ -314,19 +334,19 @@ function ExamRunner({
   const update = useCallback(
     (fn: (s: ExamSession) => ExamSession) => {
       const prev = sessionRef.current;
-      if (!prev) return;
+      if (!prev || !canWrite()) return;
       const next = fn(prev);
       sessionRef.current = next;
       const persisted = saveSession(paperSlug, groupId, next, storageScope);
       setSession(next);
       setSessionSaveFailed(!persisted);
     },
-    [paperSlug, groupId, storageScope],
+    [paperSlug, groupId, storageScope, canWrite],
   );
 
   // 監聽 phase（exam <-> overview）與 visibilitychange：只在作答畫面且前景時起算單題停留時間
   useEffect(() => {
-    if (phase !== "exam") {
+    if (phase !== "exam" || !ownsLock) {
       questionEnteredAtRef.current = null;
       return;
     }
@@ -344,7 +364,7 @@ function ExamRunner({
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [phase, update, addElapsedToSession]);
+  }, [phase, ownsLock, update, addElapsedToSession]);
 
   // 承上題（批次 25）：模擬考裡的上一題用題號方格同樣的方式切過去；預覽只顯示你選了哪個，不顯示對錯
   useEffect(() => {
@@ -372,19 +392,20 @@ function ExamRunner({
 
   const finish = useCallback(() => {
     const cur = sessionRef.current;
+    if (!cur || !canWrite()) return;
     const nowTs = Date.now();
-    if (canSaveToAccount && cur) {
+    if (canSaveToAccount) {
       const hasAnswered = questions.some((q) => Boolean(cur.answers[q.id]));
       setSaveStatus(hasAnswered ? "saving" : "idle");
     }
     update((s) => {
       if (s.finishedAt) return s;
-      return { ...addElapsedToSession(s, nowTs), finishedAt: nowTs };
+      return { ...addElapsedToSession(s, nowTs), finishedAt: Math.min(nowTs, s.startedAt + EXAM_DURATION_MS) };
     });
     questionEnteredAtRef.current = null;
     setDialog(null);
     setPhase(simplified ? "result" : "ended");
-  }, [update, addElapsedToSession, simplified, canSaveToAccount, questions]);
+  }, [update, addElapsedToSession, simplified, canSaveToAccount, questions, canWrite]);
 
   // 主站已登入歷年考題模擬（含未登入考完後剛登入承接的那場）：交卷後把作答記到帳號。
   // 成功後才寫 localStorage 旗標（並清除對應的 guest 存檔）；送出失敗或網路中斷時寫入 outbox 並移除記憶體防重送旗標，避免誤當成已記錄。
@@ -427,6 +448,7 @@ function ExamRunner({
       reloading = true;
       const cur = sessionRef.current;
       if (cur?.finishedAt) {
+        const submittedAt = cur.finishedAt;
         const flag = recordedFlagKey(storageScope, paperSlug, groupId, cur.startedAt);
         if (!isRecordedInStorage(flag)) {
           const rows = questions.flatMap((q) => {
@@ -438,7 +460,7 @@ function ExamRunner({
                 questionId: q.id,
                 selectedOption: selected,
                 ...(seconds > 0 ? { seconds } : {}),
-                at: Date.now(),
+                at: cur.answeredAt?.[q.id] ?? submittedAt,
                 recordedFlag: flag,
               },
             ];
@@ -503,6 +525,7 @@ function ExamRunner({
           questionId: q.id,
           selectedOption: selected,
           isCorrect: isAnswerCorrect(q.answer, selected),
+          at: session.answeredAt?.[q.id] ?? finishedAt,
           ...(seconds > 0 ? { seconds } : {}),
         },
       ];
@@ -525,7 +548,7 @@ function ExamRunner({
           selectedOption: r.selectedOption,
           isCorrect: r.isCorrect,
           ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
-          at: submittedAt,
+          at: r.at,
           recordedFlag: flag,
         })),
         quizMode: "mock",
@@ -572,11 +595,9 @@ function ExamRunner({
   useEffect(() => {
     if (!canSaveToAccount || !userId || saveStatus !== "queued" || !session || !finishedAt) return;
     const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
-    const answeredIds = questions.filter((q) => Boolean(session.answers[q.id])).map((q) => q.id);
 
     const markSyncedIfCleared = () => {
-      const remainingIds = new Set(readOutbox(userId).map((e) => e.questionId));
-      if (isRecordedInStorage(flag) || answeredIds.every((id) => !remainingIds.has(id))) {
+      if (isRecordedInStorage(flag)) {
         try {
           localStorage.setItem(flag, "1");
         } catch {
@@ -669,13 +690,10 @@ function ExamRunner({
     };
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
-  const inProgress = phase === "exam" || phase === "overview";
-
   // 計時器：每秒用 startedAt 重算剩餘時間(不是自己累加)，背景分頁被節流也不會跑掉。
   // 啟動時先同步 tick 一次；時間到就自動交卷。
-  const startedAt = session?.startedAt;
   useEffect(() => {
-    if (!inProgress || startedAt === undefined) return;
+    if (!inProgress || !ownsLock || startedAt === undefined) return;
     const deadline = startedAt + EXAM_DURATION_MS;
     const tick = () => {
       const t = Date.now();
@@ -685,7 +703,7 @@ function ExamRunner({
     tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
-  }, [inProgress, startedAt, finish]);
+  }, [inProgress, ownsLock, startedAt, finish]);
 
   // 確認頁有未交卷存檔時也要持續倒數，避免剩餘時間停在進頁當下
   const savedStartedAt = saved?.startedAt;
@@ -774,35 +792,23 @@ function ExamRunner({
   /** 開始作答(60 分鐘從這時起算)；resume 時先檢查剩餘時間，已歸零則直接交卷 */
   const start = useCallback(
     (resume: boolean) => {
-      if (resume && saved) {
-        const currentNow = Date.now();
-        if (remainingMs(saved, currentNow) <= 0) {
-          const finished = { ...saved, finishedAt: saved.startedAt + EXAM_DURATION_MS };
-          const persisted = saveSession(paperSlug, groupId, finished, storageScope);
-          setSessionSaveFailed(!persisted);
-          setSession(finished);
-          setSaved(null);
-          setNow(currentNow);
-          setDialog(null);
-          if (canSaveToAccount) {
-            const hasAnswered = questions.some((q) => Boolean(finished.answers[q.id]));
-            setSaveStatus(hasAnswered ? "saving" : "idle");
-          }
-          setPhase(simplified ? "result" : "ended");
-          window.scrollTo(0, 0);
-          return;
-        }
-      }
-      const s = resume && saved ? saved : createSession(questions, showScore);
-      const persisted = saveSession(paperSlug, groupId, s, storageScope);
-      setSessionSaveFailed(!persisted);
+      const latestSaved = resume ? loadSession(paperSlug, groupId, questions, storageScope) ?? saved : null;
+      const s = latestSaved ?? createSession(questions, showScore);
+      sessionRef.current = s;
       setSession(s);
       setSaved(null);
       setNow(Date.now());
       setDialog(null);
       setSaveStatus("idle");
       setSaveMessage(null);
-      setPhase("exam");
+      if (s.finishedAt !== null) {
+        const hasAnswered = questions.some((q) => Boolean(s.answers[q.id]));
+        const flag = recordedFlagKey(storageScope, paperSlug, groupId, s.startedAt);
+        if (canSaveToAccount && hasAnswered) setSaveStatus(isRecordedInStorage(flag) ? "saved" : "saving");
+        setPhase(simplified ? "result" : "ended");
+      } else {
+        setPhase("exam");
+      }
       window.scrollTo(0, 0);
     },
     [saved, questions, showScore, paperSlug, groupId, storageScope, simplified, canSaveToAccount],
@@ -953,6 +959,16 @@ function ExamRunner({
     );
   }
 
+  if (inProgress && !ownsLock) {
+    if (!blocked) return <PageLoader />;
+    return (
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-card border border-card-border bg-card px-6 py-12 text-center">
+        <p className="text-body text-ink-strong" role="status">這份模擬考正在另一個分頁作答</p>
+        <Button variant="primary" onClick={takeOver}>在這裡繼續</Button>
+      </div>
+    );
+  }
+
   // ===== 作答中 =====
   const answeredCount = questions.filter((q) => session.answers[q.id]).length;
   const unansweredCount = questions.length - answeredCount;
@@ -970,13 +986,21 @@ function ExamRunner({
     questionEnteredAtRef.current = phase === "exam" && document.visibilityState === "visible" ? nowTs : null;
     window.scrollTo(0, 0);
   };
-  const select = (original: OptionKey) =>
-    update((s) => ({ ...s, answers: { ...s.answers, [question.id]: original } }));
+  const select = (original: OptionKey) => {
+    const at = Date.now();
+    update((s) => ({
+      ...s,
+      answers: { ...s.answers, [question.id]: original },
+      answeredAt: { ...s.answeredAt, [question.id]: at },
+    }));
+  };
   const clearAnswer = () =>
     update((s) => {
       const answers = { ...s.answers };
+      const answeredAt = { ...s.answeredAt };
       delete answers[question.id];
-      return { ...s, answers };
+      delete answeredAt[question.id];
+      return { ...s, answers, answeredAt };
     });
   const setMark = (mark: Mark | null) =>
     update((s) => {

@@ -397,7 +397,7 @@ await test("7b. 離線「答錯 → 標錯因 → 重做答對」恢復連線：
   );
 
   assert.equal(res.ok, true);
-  assert.deepEqual(events, ["answers:114-1_BM_001=A"], "不應送出舊錯因，最終狀態是答對且無錯因");
+  assert.deepEqual(events, ["answers:114-1_BM_001=B,114-1_BM_001=A"], "保留兩次作答的時間順序，舊錯因不應送出");
 });
 
 await test("8. 模擬考 ExamSession.spentMs 驗證與舊存檔相容", () => {

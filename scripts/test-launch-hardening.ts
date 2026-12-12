@@ -1,9 +1,8 @@
 /**
- * 16d 驗證腳本：0023 前端 RPC 退路與錯誤碼對應（#7、#14、#18，純本機不連資料庫）
- *   1. deleteUserDataWithRpcFallback：RPC 成功時只走 1 次 RPC、不走 7 表退路
- *   2. deleteUserDataWithRpcFallback：PGRST202／42883／缺函式訊息才退回 7 表刪除
- *   3. deleteUserDataWithRpcFallback：交易失敗、逾時、not_logged_in 等非缺函式錯誤絕不退回 7 表刪除
- *   4. runGuardedDeleteMyData + deleteUserDataWithRpcFallback：換帳號時在呼叫 RPC 前即攔截
+ * 16d 驗證腳本：刪除 RPC 與錯誤碼對應（#7、#14、#18，純本機不連資料庫）
+ *   1. deleteUserDataWithRpc：只呼叫刪除 RPC，核對回傳帳號
+ *   2. RPC 缺少、拒絕或逾時時，直接回傳失敗
+ *   3. runGuardedDeleteMyData：換帳號時在呼叫 RPC 前即攔截
  *   5. isFavoritesLimitError 與 isSchoolPlansLimitError 精準對應 0023 觸發器錯誤訊息
  *
  * 執行：node --experimental-strip-types scripts/test-launch-hardening.ts
@@ -65,109 +64,47 @@ async function main() {
   const USER_A = "88888888-8888-4888-8888-888888888881";
   const USER_B = "88888888-8888-4888-8888-888888888882";
 
-  console.log("=== 1. delete_my_data RPC 與退路（#7） ===");
+  console.log("=== 1. delete_my_data 單一交易入口 ===");
 
-  await test("RPC 成功時只呼叫 delete_my_data，不呼叫 7 表退路，並回傳 RPC 的 UID", async () => {
+  await test("RPC 只執行一次，成功後回傳經核對的 UID", async () => {
     let rpcCalls = 0;
-    let fallbackCalls = 0;
-
     const res = await guard.runGuardedDeleteMyData("刪除", USER_A, {
       getActualUserId: async () => USER_A,
       deleteForUser: (uid) =>
-        dbErrors.deleteUserDataWithRpcFallback(uid, {
-          callRpc: async () => {
-            rpcCalls += 1;
-            return { data: USER_A, error: null };
-          },
-          deleteLegacySevenTables: async () => {
-            fallbackCalls += 1;
-            return { ok: true };
-          },
+        dbErrors.deleteUserDataWithRpc(uid, async () => {
+          rpcCalls += 1;
+          return { data: USER_A, error: null };
         }),
     });
-
     assert.deepEqual(res, { ok: true, userId: USER_A });
     assert.equal(rpcCalls, 1);
-    assert.equal(fallbackCalls, 0);
   });
 
-  await test("換帳號（expected=A, actual=B）在呼叫 delete_my_data RPC 前就攔截", async () => {
+  await test("換帳號（expected=A, actual=B）在刪除前就攔截", async () => {
     let rpcCalls = 0;
-    let fallbackCalls = 0;
-
     const res = await guard.runGuardedDeleteMyData("刪除", USER_A, {
       getActualUserId: async () => USER_B,
       deleteForUser: (uid) =>
-        dbErrors.deleteUserDataWithRpcFallback(uid, {
-          callRpc: async () => {
-            rpcCalls += 1;
-            return { data: uid, error: null };
-          },
-          deleteLegacySevenTables: async () => {
-            fallbackCalls += 1;
-            return { ok: true };
-          },
+        dbErrors.deleteUserDataWithRpc(uid, async () => {
+          rpcCalls += 1;
+          return { data: uid, error: null };
         }),
     });
-
     assert.deepEqual(res, { ok: false, reason: "account_changed" });
     assert.equal(rpcCalls, 0);
-    assert.equal(fallbackCalls, 0);
   });
 
-  await test("0023 尚未套用（PGRST202 / 42883 / 缺函式訊息）時自動退回 7 表刪除", async () => {
-    const missingErrors: DbErrorsMod.DbErrorLike[] = [
-      { code: "PGRST202", message: "Could not find the function public.delete_my_data without parameters" },
-      { code: "42883", message: "function public.delete_my_data() does not exist" },
-      { message: "Could not find the function public.delete_my_data in the schema cache" },
-    ];
-
-    for (const err of missingErrors) {
-      let fallbackUid: string | null = null;
-      const res = await dbErrors.deleteUserDataWithRpcFallback(USER_A, {
-        callRpc: async () => ({ data: null, error: err }),
-        deleteLegacySevenTables: async (uid) => {
-          fallbackUid = uid;
-          return { ok: true };
-        },
-      });
-      assert.deepEqual(res, { ok: true, userId: USER_A, usedFallback: true });
-      assert.equal(fallbackUid, USER_A);
+  await test("缺函式、逾時、權限拒絕與帳號回傳不符皆回傳失敗", async () => {
+    for (const error of [
+      { code: "PGRST202", message: "Could not find the function public.delete_my_data" },
+      { code: "57014", message: "canceling statement due to statement timeout" },
+      { code: "42501", message: "not_logged_in" },
+    ]) {
+      const res = await dbErrors.deleteUserDataWithRpc(USER_A, async () => ({ data: null, error }));
+      assert.deepEqual(res, { ok: false, reason: error.message });
     }
-  });
-
-  await test("RPC 存在但失敗（逾時、交易回滾、not_logged_in）絕不退回非原子 7 表刪除", async () => {
-    let fallbackCalls = 0;
-
-    const timeoutRes = await dbErrors.deleteUserDataWithRpcFallback(USER_A, {
-      callRpc: async () => ({
-        data: null,
-        error: { code: "57014", message: "canceling statement due to statement timeout" },
-      }),
-      deleteLegacySevenTables: async () => {
-        fallbackCalls += 1;
-        return { ok: true };
-      },
-    });
-    assert.equal(timeoutRes.ok, false);
-    assert.equal(timeoutRes.usedFallback, false);
-
-    const notLoggedInRes = await dbErrors.deleteUserDataWithRpcFallback(USER_A, {
-      callRpc: async () => ({
-        data: null,
-        error: { code: "42501", message: "not_logged_in" },
-      }),
-      deleteLegacySevenTables: async () => {
-        fallbackCalls += 1;
-        return { ok: true };
-      },
-    });
-    assert.deepEqual(notLoggedInRes, {
-      ok: false,
-      reason: "not_logged_in",
-      usedFallback: false,
-    });
-    assert.equal(fallbackCalls, 0, "非缺函式錯誤絕不可降級為非原子 7 表刪除");
+    const mismatched = await dbErrors.deleteUserDataWithRpc(USER_A, async () => ({ data: USER_B, error: null }));
+    assert.deepEqual(mismatched, { ok: false, reason: "delete_failed" });
   });
 
   console.log("\n=== 2. 0023 觸發器錯誤碼比對（#14、#18） ===");

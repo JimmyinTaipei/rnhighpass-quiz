@@ -7,7 +7,6 @@ import { getAnswerData, getCurrentUser } from "./data";
 import { answeredIds, everWrongIds } from "./answer-state";
 import { isValidMarks } from "./answer-marks";
 import { DEV_MODE_COOKIE } from "./dev-mode";
-import { isMissingTableError } from "./plans";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
 import {
@@ -42,7 +41,7 @@ import {
   runGuardedSubmitAnswers,
   type DeleteMyDataResult,
 } from "./account-guard";
-import { deleteUserDataWithRpcFallback, isFavoritesLimitError, isMissingRpcFunctionError } from "./db-errors";
+import { deleteUserDataWithRpc, isFavoritesLimitError, isMissingRpcFunctionError } from "./db-errors";
 import {
   applyQuestionEdit,
   applyTableEdit,
@@ -81,8 +80,9 @@ export async function submitAnswer(
   isCorrect: boolean,
   quizMode: string,
   expectedUserId?: string | null,
+  at = Date.now(),
 ): Promise<SubmitAnswersResult> {
-  return submitAnswers([{ questionId, selectedOption, isCorrect }], quizMode, expectedUserId);
+  return submitAnswers([{ questionId, selectedOption, isCorrect, at }], quizMode, expectedUserId);
 }
 
 export type AnswerRow = AnswerRowInput;
@@ -97,7 +97,7 @@ export type AnswerRow = AnswerRowInput;
  * - Supabase／RPC 暫時性錯誤 → retryable: true，不消耗前端 outbox 重試次數（18a #5）
  * - 題號／選項不合法或資料庫依實際題號過濾 → retryable: false，並回傳 acceptedIds 與 rejectedIds
  *
- * 寫入走資料庫函式 record_answers(migration 0016)：身分與日期由資料庫決定，
+ * 寫入走 record_answer_events（0028）：身分由資料庫決定，日期依作答時間，
  * 每題只保留最新狀態，同一卷在資料庫內合併，兩個分頁同時交卷不會互相覆蓋。
  * expectedUserId 僅用於核對目前登入帳號，不一致回 account_changed 且不寫入。
  */
@@ -141,19 +141,23 @@ export async function submitAnswers(
         return null;
       }
     },
-    async writeForActualUser() {
+    async writeForActualUser(userId) {
       const client = supabase ?? (await createClient());
       return executeGradedSubmit(
         rows,
         lookupStaticAnswers,
         async (chunk) => {
-          const { data, error } = await client.rpc("record_answers", { rows: chunk });
-          return {
-            data,
-            error: error ? { message: error.message, code: error.code } : null,
-          };
+          const result = await client.rpc("record_answer_events", { rows: chunk });
+          // 0028 套用後可移除這個相容區塊。
+          if (isMissingRpcFunctionError(result.error, "record_answer_events") &&
+              (result.error?.code !== "42883" || result.error.message.includes("record_answer_events"))) {
+            const rows = chunk.map((row) => ({ q: row.q, o: row.o, c: row.c, s: row.s, u: row.u }));
+            const { data, error } = await client.rpc("record_answers", { rows });
+            return { data, error, legacy: true };
+          }
+          return { data: result.data, error: result.error };
         },
-        { knownPapers: getKnownPapers },
+        { knownPapers: getKnownPapers, eventUserId: userId },
       );
     },
   });
@@ -870,39 +874,7 @@ export async function deleteMyData(
     },
     async deleteForUser(userId) {
       const client = supabase ?? (await createClient());
-      return deleteUserDataWithRpcFallback(userId, {
-        // 16d #7：優先走 0023 單一交易 RPC；套用 0023 後可拿掉下方 7 表退路
-        callRpc: async () => client.rpc("delete_my_data"),
-        deleteLegacySevenTables: async (uid) => {
-          const [papers, activity, favorites, knowledge, tables, lastVisit, plans] =
-            await Promise.all([
-              client.from("user_paper_state").delete().eq("user_id", uid),
-              client.from("user_activity").delete().eq("user_id", uid),
-              client.from("user_favorites").delete().eq("user_id", uid),
-              client.from("user_knowledge_favorites").delete().eq("user_id", uid),
-              client.from("user_table_favorites").delete().eq("user_id", uid),
-              client.from("user_last_visit").delete().eq("user_id", uid),
-              client.from("user_plans").delete().eq("user_id", uid),
-            ]);
-
-          // user_last_visit、user_plans 表不存在時忽略該錯誤，不能讓整個刪除失敗
-          const lastVisitError = isMissingTableError(lastVisit.error, "user_last_visit")
-            ? null
-            : lastVisit.error;
-          const plansError = isMissingTableError(plans.error, "user_plans") ? null : plans.error;
-
-          const error =
-            papers.error ??
-            activity.error ??
-            favorites.error ??
-            knowledge.error ??
-            tables.error ??
-            lastVisitError ??
-            plansError;
-          if (error) return { ok: false, reason: error.message };
-          return { ok: true };
-        },
-      });
+      return deleteUserDataWithRpc(userId, () => client.rpc("delete_my_data"));
     },
   });
   if (!result.ok) return result;

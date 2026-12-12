@@ -12,6 +12,7 @@ import {
   ANSWER_OUTBOX_ENQUEUED_EVENT,
   ANSWER_OUTBOX_FLUSHED_EVENT,
   answerOutboxFailedKey,
+  answerOutboxItemKey,
   clearLegacyOutbox,
   flushOutbox,
   formatOutboxErrorReason,
@@ -302,7 +303,7 @@ export function AnswerOutboxSync() {
             </Button>
             <Button
               variant="danger"
-              onClick={() => requestDelete(failedEntries.map((e) => e.questionId))}
+              onClick={() => requestDelete(failedEntries.map((e) => answerOutboxItemKey(activeUserId, e.questionId, e.at)))}
               disabled={retrying}
             >
               全部刪除
@@ -324,7 +325,7 @@ export function AnswerOutboxSync() {
         <ul className="max-h-72 divide-y divide-line overflow-y-auto rounded-btn border border-line bg-inset">
           {failedEntries.map((entry) => (
             <li
-              key={entry.questionId}
+              key={answerOutboxItemKey(activeUserId, entry.questionId, entry.at)}
               className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5"
             >
               <div className="min-w-0 flex-1">
@@ -341,7 +342,7 @@ export function AnswerOutboxSync() {
                   variant="danger"
                   size="md"
                   disabled={retrying}
-                  onClick={() => requestDelete([entry.questionId])}
+                  onClick={() => requestDelete([answerOutboxItemKey(activeUserId, entry.questionId, entry.at)])}
                 >
                   刪除
                 </Button>
@@ -349,7 +350,7 @@ export function AnswerOutboxSync() {
                   variant="gray"
                   size="md"
                   disabled={retrying}
-                  onClick={() => void handleRetry([entry.questionId])}
+                  onClick={() => void handleRetry([answerOutboxItemKey(activeUserId, entry.questionId, entry.at)])}
                 >
                   再試一次
                 </Button>

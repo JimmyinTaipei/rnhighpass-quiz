@@ -33,6 +33,8 @@ import {
 } from "@/lib/answer-marks";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
+  ANSWER_OUTBOX_CHANGED_EVENT,
+  readFailedOutbox,
   ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
   ANSWER_SAVE_STATUS_COPY,
   PREVIEW_MODE_NO_RECORD_COPY,
@@ -59,7 +61,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
-import { Button, Card, Checkbox, EmptyState, FOCUS, IconButton, LinkButton, Stat, Switch, buttonClass } from "@/components/ui/primitives";
+import { Button, Card, EmptyState, FOCUS, IconButton, LinkButton, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet } from "@/components/ui/overlays";
 import { useHideMobileTopBar } from "@/components/shell/BackOverride";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
@@ -125,6 +127,7 @@ interface AnswerState {
   submitted: boolean;
   /** 第一次送出的選項：立即對答模式以它為紀錄(看過詳解再改答不算數) */
   first: OptionKey | "" | null;
+  at: number;
   /** W1 標記位元旗標（1=不確定、2..16=錯因、128=手滑） */
   marks: number;
   /** 本題累計作答秒數（0–300；立即對答於送出當下鎖定） */
@@ -137,6 +140,7 @@ const EMPTY_ANSWER_STATE: AnswerState = {
   selected: null,
   submitted: false,
   first: null,
+  at: 0,
   marks: 0,
   seconds: 0,
 };
@@ -157,7 +161,7 @@ function formatClock(ms: number) {
  * - 立即對答：每題送出(含「不會，看答案」)就先寫進本機 outbox、再在背景送出(批次 32a)，
  *   重新整理、關分頁、手機切 App 都不會掉；紀錄以「第一次」作答為準，之後改錯因／不確定照標記同步補送。
  * - 交卷後對答：像模擬考，交卷前可以自由改答，交卷或離開時才記錄最後的答案。
- *   離開時詢問要不要記錄(預設要)；從側邊欄等攔不到的連結離開時，卸載時照預設記錄。
+ *   離開時提供記錄與不記錄兩個選項；從側邊欄等攔不到的連結離開時，卸載時照預設記錄。
  */
 export function ChapterQuizRunner(props: ChapterQuizRunnerProps) {
   if (props.questions.length === 0) {
@@ -223,7 +227,9 @@ function ChapterQuizRunnerInner({
   const [wrongHintQuestionId, setWrongHintQuestionId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [tipDismissed, setTipDismissed] = useState(false);
-  const [recordOnLeave, setRecordOnLeave] = useState(true);
+  const [answerSaves, setAnswerSaves] = useState<
+    Record<string, { at: number; status: "saving" | "saving_unqueued" | "saved" | "queued" | "failed" | "discarded" }>
+  >({});
   // 開始作答後固定這一輪的對答時機（只存在這一輪的前端狀態，不寫偏好、不碰資料庫）。
   // 21c：可以在「作答設定」切換，但要先經過確認視窗（switchFeedback）
   const [lockedFeedback, setLockedFeedback] = useState<Preferences["feedback"] | null>(null);
@@ -292,6 +298,7 @@ function ChapterQuizRunnerInner({
 
   // ---- 記錄 ----
   const recordedRef = useRef<Set<string>>(new Set());
+  const discardedAnswersRef = useRef(new Map<string, number>());
   const mountedRef = useRef(true);
   const roundRef = useRef(0);
   // 鎖定這輪作答開始時的預期帳號，避免其他分頁換帳號後把舊作答掛到新帳號
@@ -317,7 +324,7 @@ function ChapterQuizRunnerInner({
     userId: effectiveUserId,
     mode,
     finished,
-    recordOnLeave,
+    recordOnLeave: true,
     autoSave: false,
   });
   useLayoutEffect(() => {
@@ -331,7 +338,7 @@ function ChapterQuizRunnerInner({
       userId: boundUserIdRef.current ?? effectiveUserId,
       mode,
       finished,
-      recordOnLeave,
+      recordOnLeave: latest.current.recordOnLeave,
       autoSave: autoSaveMode && answeredCount > 0,
     };
   });
@@ -369,9 +376,12 @@ function ChapterQuizRunnerInner({
       const uid = latest.current.userId;
       if (isPreviewMode || !latest.current.isLoggedIn || !uid) return;
       const nowTs = Date.now();
+      const answerAt = latest.current.answers[questionId]?.at;
+      if (answerAt !== undefined && discardedAnswersRef.current.get(questionId) === answerAt) return;
+      const mark = { questionId, marks, at: nowTs, answerAt };
       const pendingAnswer = readOutbox(uid, undefined, nowTs).some((e) => e.questionId === questionId);
       if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-        enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+        enqueueMarkOutbox(uid, [mark]);
         return;
       }
       void setAnswerMarks(questionId, marks, uid)
@@ -379,11 +389,11 @@ function ChapterQuizRunnerInner({
           if (res.ok) {
             markAnswersDirty();
           } else if (res.retryable || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-            enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+            enqueueMarkOutbox(uid, [mark]);
           }
         })
         .catch(() => {
-          enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
+          enqueueMarkOutbox(uid, [mark]);
         });
     });
     resultMarkSenderRef.current = sender;
@@ -401,7 +411,7 @@ function ChapterQuizRunnerInner({
     };
   }, [isPreviewMode]);
 
-  const pendingRows = useCallback((only?: (id: string) => boolean): (AnswerRow & { errorMarks: number })[] => {
+  const pendingRows = useCallback((only?: (id: string) => boolean): (AnswerRow & { at: number; errorMarks: number })[] => {
     const { answers: a, recordedChoice: pick } = latest.current;
     const nowTs = Date.now();
     const timer = questionTimerRef.current;
@@ -409,7 +419,7 @@ function ChapterQuizRunnerInner({
       if (only && !only(q.id)) return [];
       const state = a[q.id];
       const choice = pick(state, q.id);
-      if (choice === null || recordedRef.current.has(q.id)) return [];
+      if (!state || choice === null || recordedRef.current.has(q.id)) return [];
       const correct = choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice);
       const seconds = state?.submitted ? state.seconds : (timer?.getSeconds(q.id, nowTs) ?? 0);
       const rawMarks = state?.marks ?? 0;
@@ -419,6 +429,7 @@ function ChapterQuizRunnerInner({
         {
           questionId: q.id,
           selectedOption: choice,
+          at: state.at,
           isCorrect: correct,
           ...(seconds > 0 ? { seconds } : {}),
           ...(unsure ? { unsure: true } : {}),
@@ -436,7 +447,7 @@ function ChapterQuizRunnerInner({
     if (!latest.current.isLoggedIn || !uid || rows.length === 0) return;
     const currentRound = roundRef.current;
     const submittedAt = Date.now();
-    const batchItems = rows.map((r) => ({ questionId: r.questionId, at: submittedAt }));
+    const batchItems = rows.map((r) => ({ questionId: r.questionId, at: r.at }));
     // 16c #16：按交卷時先同步將答案寫進該帳號 outbox（標成「送出中」），送出成功才移除；
     // 只有寫入 outbox 成功（答案已安全落盤）才能在送出完成前解除 beforeunload 關頁提醒
     const preEnqueued = enqueueOutbox(
@@ -446,14 +457,14 @@ function ChapterQuizRunnerInner({
         selectedOption: r.selectedOption,
         ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
         ...(r.unsure ? { unsure: true } : {}),
-        at: submittedAt,
+        at: r.at,
         inFlightUntil: submittedAt + ANSWER_OUTBOX_IN_FLIGHT_TTL_MS,
       })),
     );
     // W1：有勾選錯因／手滑的題目同步放進 mark outbox（at = submittedAt + 1，排在這批作答之後）
     const marksToSync = rows
       .filter((r) => r.errorMarks !== 0)
-      .map((r) => ({ questionId: r.questionId, marks: r.errorMarks, at: submittedAt + 1 }));
+      .map((r) => ({ questionId: r.questionId, marks: r.errorMarks, answerAt: r.at, at: submittedAt + 1 }));
     if (marksToSync.length > 0) {
       enqueueMarkOutbox(uid, marksToSync, undefined, undefined, submittedAt + 1, {
         notifyEnqueued: false,
@@ -467,6 +478,12 @@ function ChapterQuizRunnerInner({
     }
     rows.forEach((r) => recordedRef.current.add(r.questionId));
     if (mountedRef.current) {
+      setAnswerSaves((prev) => {
+        const next = { ...prev };
+        const status = preEnqueued.written ? "saving" : "saving_unqueued";
+        for (const row of batchItems) next[row.questionId] = { at: row.at, status };
+        return next;
+      });
       setSaveStatus("saving");
       setSaveMessage(null);
     }
@@ -479,7 +496,7 @@ function ChapterQuizRunnerInner({
           isCorrect: r.isCorrect,
           ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
           ...(r.unsure ? { unsure: true } : {}),
-          at: submittedAt,
+          at: r.at,
         })),
         quizMode: latest.current.mode,
         submitFn: submitAnswers,
@@ -493,11 +510,34 @@ function ChapterQuizRunnerInner({
         inFlightMemoryOnlyRef.current = Math.max(0, inFlightMemoryOnlyRef.current - 1);
       }
 
+      const acceptedSet = new Set(res.acceptedIds);
+      const ignored = new Set(res.resetRejectedIds);
+      const late = new Set(res.lateIds);
+      const queued = new Set(res.queuedIds);
+      const ignoredMarks = marksToSync.filter((mark) => ignored.has(mark.questionId) || late.has(mark.questionId));
+      if (ignoredMarks.length > 0) removeMarkOutboxEntries(uid, ignoredMarks);
+      if (mountedRef.current && currentRound === roundRef.current) {
+        for (const row of batchItems) {
+          if (ignored.has(row.questionId) || late.has(row.questionId)) {
+            discardedAnswersRef.current.set(row.questionId, row.at);
+          }
+        }
+        setAnswerSaves((prev) => {
+          const next = { ...prev };
+          for (const row of batchItems) {
+            const id = row.questionId;
+            const status = ignored.has(id) ? "discarded" : acceptedSet.has(id) ? "saved" :
+              res.status !== "failed" && queued.has(id) ? "queued" : "failed";
+            next[id] = { at: row.at, status };
+          }
+          return next;
+        });
+      }
+
       // W1：作答確認寫入後，立刻依序送出對應題目的錯因／手滑標記
       if (marksToSync.length > 0 && res.acceptedIds.length > 0) {
-        const acceptedSet = new Set(res.acceptedIds);
         for (const m of marksToSync) {
-          if (!acceptedSet.has(m.questionId)) continue;
+          if (!acceptedSet.has(m.questionId) || late.has(m.questionId)) continue;
           try {
             const markRes = await setAnswerMarks(m.questionId, m.marks, uid);
             if (markRes.ok) {
@@ -512,7 +552,7 @@ function ChapterQuizRunnerInner({
 
       if (res.ok) {
         if (mountedRef.current && roundRef.current === currentRound) {
-          setSaveStatus("saved");
+          setSaveStatus(res.acceptedIds.length > 0 ? "saved" : "idle");
           setSaveMessage(null);
         }
         return;
@@ -520,7 +560,7 @@ function ChapterQuizRunnerInner({
       // 僅把沒被伺服器收下、也沒留在 outbox 等補送的題目移出 recordedRef（account_changed 保留在原帳號 outbox，本輪不再重試）；
       // 已留在 outbox 的交給 AnswerOutboxSync 補送，這裡再送一次會重複計次（批次 32a）
       if (roundRef.current === currentRound && res.reason !== ACCOUNT_CHANGED_REASON) {
-        const keptSet = new Set([...res.acceptedIds, ...res.queuedIds]);
+        const keptSet = new Set([...res.acceptedIds, ...res.queuedIds, ...(res.resetRejectedIds ?? [])]);
         for (const r of rows) {
           if (!keptSet.has(r.questionId)) {
             recordedRef.current.delete(r.questionId);
@@ -553,12 +593,12 @@ function ChapterQuizRunnerInner({
             selectedOption: r.selectedOption,
             ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
             ...(r.unsure ? { unsure: true } : {}),
-            at: nowTs,
+            at: r.at,
           })),
         );
         const marksToSync = rows
           .filter((r) => r.errorMarks !== 0)
-          .map((r) => ({ questionId: r.questionId, marks: r.errorMarks, at: nowTs + 1 }));
+          .map((r) => ({ questionId: r.questionId, marks: r.errorMarks, answerAt: r.at, at: nowTs + 1 }));
         if (marksToSync.length > 0) {
           enqueueMarkOutbox(uid, marksToSync, undefined, undefined, nowTs + 1, {
             notifyEnqueued: false,
@@ -583,24 +623,56 @@ function ChapterQuizRunnerInner({
     };
   }, [isPreviewMode, pendingRows]);
 
-  // 若結果頁停在「先存在這台裝置」，之後恢復連線由 AnswerOutboxSync 補送成功時即時更新狀態
+  // 補送與失敗清單用作答時間配對，避免其他輪次的同題影響離開提示。
   useEffect(() => {
-    if (saveStatus !== "queued") return;
-    const onFlushed = () => {
-      const remainingIds = new Set(readOutbox(latest.current.userId).map((e) => e.questionId));
-      const { answers: a, recordedChoice: pick } = latest.current;
-      const stillPending = questions.some((q) => pick(a[q.id], q.id) !== null && remainingIds.has(q.id));
-      if (!stillPending) {
-        questions.forEach((q) => {
-          if (pick(a[q.id], q.id) !== null) recordedRef.current.add(q.id);
-        });
-        setSaveStatus("saved");
-        setSaveMessage(null);
+    const sync = (event: Event) => {
+      const uid = latest.current.userId;
+      const queued = readOutbox(uid);
+      const failed = readFailedOutbox(uid);
+      const detail = event instanceof CustomEvent && event.detail?.userId === uid ? event.detail : null;
+      const discarded: Array<{ questionId: string; at: number }> = detail?.discarded ?? [];
+      const outdated: Array<{ questionId: string; at: number }> = detail?.outdated ?? [];
+      for (const row of outdated) {
+        if (latest.current.answers[row.questionId]?.at === row.at) {
+          discardedAnswersRef.current.set(row.questionId, row.at);
+        }
+      }
+      setAnswerSaves((prev) => {
+        let next = prev;
+        for (const [id, row] of Object.entries(prev)) {
+          if (row.status !== "queued" && row.status !== "failed") continue;
+          const matches = (entry: { questionId: string; at: number }) => entry.questionId === id && entry.at === row.at;
+          const status = discarded.some(matches) ? "discarded" : failed.some(matches) ? "failed" :
+            queued.some(matches) ? "queued" : row.status === "queued" ? "saved" : row.status;
+          if (status !== row.status) {
+            if (next === prev) next = { ...prev };
+            next[id] = { ...row, status };
+          }
+        }
+        return next;
+      });
+      if (saveStatus === "queued" && event.type === ANSWER_OUTBOX_FLUSHED_EVENT) {
+        const { answers: a, recordedChoice: pick } = latest.current;
+        const belongsToRound = (entry: { questionId: string; at: number }) =>
+          a[entry.questionId]?.at === entry.at && pick(a[entry.questionId], entry.questionId) !== null;
+        if (failed.some(belongsToRound)) {
+          setSaveStatus("failed");
+          setSaveMessage(ANSWER_SAVE_STATUS_COPY.failed);
+        } else if (!queued.some(belongsToRound)) {
+          setSaveStatus("saved");
+          setSaveMessage(null);
+        }
       }
     };
-    window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
-    return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
-  }, [saveStatus, questions]);
+    window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, sync);
+    window.addEventListener(ANSWER_OUTBOX_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, sync);
+      window.removeEventListener(ANSWER_OUTBOX_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [saveStatus]);
 
   // 從側邊欄、頁籤等攔不到的連結離開：未交卷前照預設(記錄)寫入；已交卷者交由交卷時的送出／outbox 處理
   useEffect(
@@ -648,7 +720,7 @@ function ChapterQuizRunnerInner({
         return;
       }
       pushGuard();
-      setRecordOnLeave(true);
+      latest.current.recordOnLeave = true;
       setDialog("leave");
     };
     window.addEventListener("popstate", onPop);
@@ -656,7 +728,6 @@ function ChapterQuizRunnerInner({
   }, [pendingRows]);
 
   const leave = (record: boolean) => {
-    setRecordOnLeave(record);
     latest.current.recordOnLeave = record;
     if (record) flush();
     else questions.forEach((q) => recordedRef.current.add(q.id)); // 不記錄：卸載時也不要補寫
@@ -748,24 +819,24 @@ function ChapterQuizRunnerInner({
   /**
    * 選取選項。立即顯示模式：點了就直接對答（36-1，12-10 拿掉「送出」鈕）；交卷後顯示：可直接改答
    */
-  const select = (key: OptionKey) => {
+  const select = (key: OptionKey, at: number) => {
     if (!question) return;
     if (immediate) {
-      if (!current.submitted) submitPicked(key);
+      if (!current.submitted) submitPicked(key, at);
       return;
     }
     if (lockedFeedback === null) setLockedFeedback(feedback);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
-      return { ...prev, [question.id]: { ...a, selected: key } };
+      return { ...prev, [question.id]: { ...a, selected: key, at } };
     });
   };
 
   /** 立即顯示模式：選了答案就揭曉並凍結單題計時 */
-  const submitPicked = (picked: OptionKey) => {
+  const submitPicked = (picked: OptionKey, at: number) => {
     if (!question || !immediate || current.submitted) return;
     if (lockedFeedback === null) setLockedFeedback(feedback);
-    const secs = getQuestionTimer().freeze(question.id, Date.now());
+    const secs = getQuestionTimer().freeze(question.id, at);
     const correct = isAnswerCorrect(question.answer, picked);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
@@ -775,6 +846,7 @@ function ChapterQuizRunnerInner({
           ...a,
           selected: picked,
           submitted: true,
+          at,
           first: a.first ?? picked,
           seconds: secs,
           // 答錯就不留不確定位元（答錯本來就進錯題本；36-1 後作答前已不能標，這裡只防舊狀態）
@@ -794,7 +866,8 @@ function ChapterQuizRunnerInner({
   const giveUpCurrent = () => {
     if (!question || !immediate || current.submitted) return;
     if (lockedFeedback === null) setLockedFeedback(feedback);
-    const secs = getQuestionTimer().freeze(question.id, Date.now());
+    const at = Date.now();
+    const secs = getQuestionTimer().freeze(question.id, at);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
       return {
@@ -803,6 +876,7 @@ function ChapterQuizRunnerInner({
           ...a,
           selected: DONT_KNOW_OPTION,
           submitted: true,
+          at,
           first: a.first ?? DONT_KNOW_OPTION,
           seconds: secs,
           marks: a.marks & ~MARK_UNSURE,
@@ -892,6 +966,9 @@ function ChapterQuizRunnerInner({
     resultMarkSenderRef.current?.flushAll();
     roundRef.current += 1;
     recordedRef.current = new Set();
+    discardedAnswersRef.current.clear();
+    latest.current.recordOnLeave = true;
+    setAnswerSaves({});
     getQuestionTimer().reset(questions[0]?.id ?? null, Date.now());
     setSaveStatus("idle");
     setSaveMessage(null);
@@ -1000,7 +1077,7 @@ function ChapterQuizRunnerInner({
         const opt = question && key ? question[`option_${key.toLowerCase()}` as "option_a"] : "";
         if (key && opt && !revealed) {
           e.preventDefault();
-          select(key);
+          select(key, Date.now());
         }
       } else if (k === "u" && canToggleCurrentUnsure) {
         e.preventDefault();
@@ -1215,6 +1292,23 @@ function ChapterQuizRunnerInner({
     </button>
   ) : null;
 
+  const unsavedOnLeave = answeredIdList.filter((id) => !answerSaves[id]).length;
+  const canRecordOnLeave = !autoSaveMode && canMark && unsavedOnLeave > 0;
+  const savingCount = Object.values(answerSaves).filter((row) => row.status === "saving").length + unsavedOnLeave;
+  const savingUnqueuedCount = Object.values(answerSaves).filter((row) => row.status === "saving_unqueued").length;
+  const queuedCount = Object.values(answerSaves).filter((row) => row.status === "queued").length;
+  const failedCount = Object.values(answerSaves).filter((row) => row.status === "failed").length;
+  const leaveMessages = [
+    ...(failedCount > 0 ? [saveStatus === "failed" && saveMessage ? saveMessage : ANSWER_SAVE_STATUS_COPY.failed] : []),
+    ...(savingCount > 0 ? [`最後 ${savingCount} 題還在儲存，離開後會自動補送`] : []),
+    ...(savingUnqueuedCount > 0 ? [`最後 ${savingUnqueuedCount} 題還在儲存，瀏覽器無法暫存`] : []),
+    ...(queuedCount > 0 ? [`${queuedCount} 題先存在這台裝置，連上網路後會自動補送`] : []),
+  ];
+  if (leaveMessages.length === 0) {
+    leaveMessages.push(Object.values(answerSaves).some((row) => row.status === "saved")
+      ? "作答已自動儲存" : "沒有待儲存的作答");
+  }
+
   const belowOptionsNode = (() => {
     if (immediate) {
       if (!revealed) {
@@ -1357,7 +1451,7 @@ function ChapterQuizRunnerInner({
           shuffleOptions={prefs.shuffleOptions}
           optionOrder={orders[question.id]}
           selected={current.selected}
-          onSelect={select}
+          onSelect={(key) => select(key, Date.now())}
           reveal={revealed}
           unsureBadge={showCurrentUnsureBadge}
           unsureMuted={muteCurrentUnsureBadge}
@@ -1592,24 +1686,34 @@ function ChapterQuizRunnerInner({
             <Button variant="plain" size="lg" onClick={() => setDialog(null)}>
               繼續作答
             </Button>
-            <Button variant="primary" size="lg" onClick={() => leave(recordOnLeave)}>
-              離開
-            </Button>
+            {canRecordOnLeave ? (
+              <>
+                <Button variant="gray" size="lg" onClick={() => leave(false)}>
+                  離開，不記錄
+                </Button>
+                <Button variant="primary" size="lg" onClick={() => leave(true)}>
+                  離開並記錄已做的 {unsavedOnLeave} 題
+                </Button>
+              </>
+            ) : (
+              <Button variant="primary" size="lg" onClick={() => leave(autoSaveMode)}>
+                離開
+              </Button>
+            )}
           </>
         }
       >
         {answeredCount === 0 ? (
           "還沒有作答，離開後不會留下紀錄。"
         ) : autoSaveMode ? (
-          <p className="text-meta text-ink-muted">作答已自動儲存</p>
-        ) : (
-          <Checkbox
-            className="-mx-2"
-            label={`記錄已作答的 ${answeredCount} 題${isLoggedIn ? "（答錯的會收進錯題管理）" : "（需登入）"}`}
-            checked={recordOnLeave}
-            onChange={(e) => setRecordOnLeave(e.currentTarget.checked)}
-          />
-        )}
+          leaveMessages.map((message) => <p key={message} className="text-meta text-ink-muted">{message}</p>)
+        ) : canRecordOnLeave ? (
+          "選擇是否記錄這次尚未儲存的作答。"
+        ) : !isLoggedIn ? (
+          "登入後才能記錄作答。"
+        ) : isPreviewMode ? (
+          PREVIEW_MODE_NO_RECORD_COPY
+        ) : null}
       </Dialog>
     </div>
   );

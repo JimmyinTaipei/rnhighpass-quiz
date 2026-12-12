@@ -5,7 +5,7 @@
 // 舊資料長度 5（缺少秒數與標記）照常可讀，缺少欄預設 0。
 // 「日」是台北時間的日序號(1970-01-01 起第幾天)，和 spaced-review.ts 的 taipeiDay 相同。
 
-import { hasSlipMark, hasUnsureMark } from "./answer-marks";
+import { MARK_VALID_MASK, hasSlipMark, hasUnsureMark } from "./answer-marks";
 
 const DAY_MS = 86_400_000;
 
@@ -76,7 +76,7 @@ export function parsePaperStates(rows: { paper: string; state: Record<string, un
         lastDay: Number(day) || 0,
         lastOption: typeof opt === "string" ? opt : "",
         lastSeconds: Number(secs) || 0,
-        marks: Number(marks) || 0,
+        marks: Number(marks) & MARK_VALID_MASK,
       });
     }
   }

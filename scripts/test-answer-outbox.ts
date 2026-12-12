@@ -2,9 +2,9 @@
  * S-2（含審後修正）驗證腳本：
  *   1. answer-outbox.ts：
  *      - 分帳號 key（answers:outbox:v1:<userId>）、共用電腦換帳號隔離、清舊無 id key
- *      - 加入、同題覆蓋、2,000 筆上限、分批補送、成功清除、失敗保留、髒資料防護
+ *      - 加入、同題作答各自保留、2,000 筆上限、分批補送、成功清除、失敗保留、髒資料防護
  *      - tries 累計超過 5 次丟棄、超過 30 天丟棄；not_logged_in 與網路例外不算次數
- *      - 同題較新送出成功時清除 outbox 舊答案，防止舊答案覆蓋新答案
+ *      - 同題確認送達時只清除對應事件
  *   2. answer-grading.ts：knownPapers 過濾不存在考卷不讀檔、超過 1,000 筆 / 60 份考卷回錯、無跨請求共用 Promise
  *   3. quiz-utils.ts：isValidQuestionAnswer（管理員編輯答案驗證）與送分判斷統一
  *   4. mock-exam/session.ts：濾掉非本卷 answers/marks 鍵、zoom 夾在 70–200、storage key 含 userId/guest
@@ -239,12 +239,14 @@ async function main() {
     assert.equal(store.getItem(answerOutboxKey(USER_A)), null);
   });
 
-  await test("同題只留最新一筆（新 at 覆蓋舊值並重置 tries，舊 at 不覆蓋新值）", () => {
+  await test("同題不同時間的作答各自保存並按時間排序", () => {
     const store = createMemoryStorage();
     enqueueOutbox(USER_A, [{ questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000 }], store, ANSWER_OUTBOX_MAX, NOW);
     enqueueOutbox(USER_A, [{ questionId: "114-3_FA_001", selectedOption: "C", at: NOW - 1000 }], store, ANSWER_OUTBOX_MAX, NOW);
     enqueueOutbox(USER_A, [{ questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 3000 }], store, ANSWER_OUTBOX_MAX, NOW);
     assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 3000, tries: 0 },
+      { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000, tries: 0 },
       { questionId: "114-3_FA_001", selectedOption: "C", at: NOW - 1000, tries: 0 },
     ]);
   });
@@ -361,7 +363,7 @@ async function main() {
     assert.equal(store.getItem(answerOutboxKey(USER_A)), null);
   });
 
-  await test("舊答案不蓋掉新答案：同題較新送出成功時清除 outbox 舊答案，不誤刪更新的暫存", async () => {
+  await test("確認一筆作答只移除同題同時間的事件", async () => {
     const store = createMemoryStorage();
     // t1: Q1 選 A 失敗進 outbox；Q2 選 C 失敗進 outbox
     enqueueOutbox(
@@ -375,13 +377,14 @@ async function main() {
       NOW,
     );
 
-    // t2: Q1 改選 B 直接送出成功 → 呼叫 removeOutboxEntries 清除 outbox 裡較舊的 Q1（A），保留 Q2（C）
+    // t2 新答成功時，較舊的 Q1 與 Q2 仍需補送
     removeOutboxEntries(USER_A, [{ questionId: "114-3_FA_001", at: NOW - 2000 }], store, NOW);
     assert.deepEqual(readOutbox(USER_A, store, NOW), [
+      { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 5000, tries: 0 },
       { questionId: "114-3_FA_002", selectedOption: "C", at: NOW - 4000, tries: 0 },
     ]);
 
-    // 之後補送只送 Q2，不會把 Q1 的舊答案 A 蓋回去
+    // 之後補送兩筆，伺服器依時間決定每題最新狀態
     const flushedIds: string[] = [];
     const flushRes = await flushOutbox(
       USER_A,
@@ -391,8 +394,8 @@ async function main() {
       },
       { storage: store, now: NOW },
     );
-    assert.deepEqual(flushRes, { ok: true, flushed: 1, remaining: 0 });
-    assert.deepEqual(flushedIds, ["114-3_FA_002:C"]);
+    assert.deepEqual(flushRes, { ok: true, flushed: 2, remaining: 0 });
+    assert.deepEqual(flushedIds, ["114-3_FA_001:A", "114-3_FA_002:C"]);
 
     // 反向競態：outbox 有 t3 的較新答案 D，若較舊 t2 的送出完成呼叫 removeOutboxEntries，不應刪掉 t3
     enqueueOutbox(
@@ -1353,8 +1356,8 @@ async function main() {
 
     assert.equal(resA.written, true);
     assert.equal(resB.written, true);
-    assert.deepEqual(writtenByTabA, [answerOutboxItemKey(USER_A, "114-3_FA_001")]);
-    assert.deepEqual(writtenByTabB, [answerOutboxItemKey(USER_A, "114-3_FA_002")]);
+    assert.deepEqual(writtenByTabA, [answerOutboxItemKey(USER_A, "114-3_FA_001", NOW)]);
+    assert.deepEqual(writtenByTabB, [answerOutboxItemKey(USER_A, "114-3_FA_002", NOW + 1)]);
 
     const combined = readOutbox(USER_A, shared, NOW + 2);
     assert.deepEqual(
@@ -1378,14 +1381,14 @@ async function main() {
     );
   });
 
-  await test("18a-6：舊格式 outbox（answers:outbox:v1:<uid>）可讀取並自動無損搬移到每題獨立鍵，同題保留較新答案（#3）", () => {
+  await test("18a-6：v1 和 v2 佇列以原有時間搬到 v3，每次作答各留一筆", () => {
     const store = createKeyedMemoryStorage({
       [answerOutboxKey(USER_A)]: JSON.stringify([
         { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000, tries: 1 },
         { questionId: "114-3_FA_002", selectedOption: "B", at: NOW - 1000, tries: 0 },
       ]),
       // 模擬已有較新的 v2 同題答案，搬移舊格式時不可用舊答案蓋掉新答案
-      [answerOutboxItemKey(USER_A, "114-3_FA_001")]: JSON.stringify({
+      [`answers:outbox:v2:${USER_A}:114-3_FA_001`]: JSON.stringify({
         questionId: "114-3_FA_001",
         selectedOption: "D",
         at: NOW - 500,
@@ -1395,12 +1398,41 @@ async function main() {
 
     const entries = readOutbox(USER_A, store, NOW);
     assert.deepEqual(entries, [
+      { questionId: "114-3_FA_001", selectedOption: "A", at: NOW - 2000, tries: 1 },
       { questionId: "114-3_FA_002", selectedOption: "B", at: NOW - 1000, tries: 0 },
       { questionId: "114-3_FA_001", selectedOption: "D", at: NOW - 500, tries: 0 },
     ]);
     assert.equal(store.getItem(answerOutboxKey(USER_A)), null, "搬移完成後舊陣列 key 應清掉");
-    assert.ok(store.getItem(answerOutboxItemKey(USER_A, "114-3_FA_001")));
-    assert.ok(store.getItem(answerOutboxItemKey(USER_A, "114-3_FA_002")));
+    assert.ok(store.getItem(answerOutboxItemKey(USER_A, "114-3_FA_001", NOW - 500)));
+    assert.ok(store.getItem(answerOutboxItemKey(USER_A, "114-3_FA_002", NOW - 1000)));
+    assert.equal(store.getItem(`answers:outbox:v2:${USER_A}:114-3_FA_001`), null);
+  });
+
+  await test("AE：同題只確認回傳的事件鍵，重置拒收與重複皆可清理", async () => {
+    const store = createKeyedMemoryStorage();
+    const q = "114-3_FA_001";
+    enqueueOutbox(USER_A, [
+      { questionId: q, selectedOption: "B", at: NOW - 3000 },
+      { questionId: q, selectedOption: "A", at: NOW - 1000 },
+    ], store, ANSWER_OUTBOX_MAX, NOW);
+
+    const partial = await flushOutbox(USER_A, async (rows) => {
+      assert.deepEqual(rows.map((r) => r.at), [NOW - 3000, NOW - 1000]);
+      return {
+        ok: false, retryable: true, reason: "network_error",
+        acceptedIds: [], resetRejectedIds: [q],
+        eventResults: [{ k: answerOutboxItemKey(USER_A, q, NOW - 3000), status: "rejected_reset" }],
+      };
+    }, { storage: store, now: NOW });
+    assert.equal(partial.flushed, 0);
+    assert.deepEqual(readOutbox(USER_A, store, NOW).map((r) => r.at), [NOW - 1000]);
+
+    const duplicate = await flushOutbox(USER_A, async () => ({
+      ok: true, acceptedIds: [q], duplicateIds: [q],
+      eventResults: [{ k: answerOutboxItemKey(USER_A, q, NOW - 1000), status: "duplicate" }],
+    }), { storage: store, now: NOW });
+    assert.equal(duplicate.flushed, 1);
+    assert.equal(duplicate.remaining, 0);
   });
 
   console.log(`\n全部通過：${passed} 項測試`);

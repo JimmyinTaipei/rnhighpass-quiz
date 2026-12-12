@@ -32,6 +32,8 @@ export interface AnswerRowInput {
   selectedOption: string;
   /** 呼叫端相容保留；伺服器一律依靜態題庫重算，不再使用此欄。 */
   isCorrect?: boolean;
+  /** 點選作答的 Unix 毫秒時間，重送沿用 */
+  at?: number;
   /** 作答秒數（0–300；未計時省略或為 0） */
   seconds?: number;
   /** 是否標記不確定 */
@@ -44,6 +46,20 @@ export interface GradedAnswerRpcRow {
   c: boolean;
   s?: number;
   u?: boolean;
+  t?: number;
+  k?: string;
+}
+
+export const ANSWER_OUTBOX_ITEM_PREFIX = "answers:outbox:v3:";
+
+export function answerEventKey(userId: string, { questionId, at }: { questionId: string; at: number }): string {
+  return `${ANSWER_OUTBOX_ITEM_PREFIX}${userId}:${questionId}:${at}`;
+}
+
+const EVENT_STATUSES = ["ok", "clamped", "duplicate", "rejected_reset", "late"] as const;
+export interface AnswerEventResult {
+  k: string;
+  status: (typeof EVENT_STATUSES)[number];
 }
 
 export type AnswerLookup = (questionIds: string[]) => Promise<Map<string, string>>;
@@ -63,6 +79,10 @@ export interface SubmitAnswersResult {
   retryable?: boolean;
   /** 伺服器確認寫入資料庫的題號清單（前端只移除已確認收下的題目） */
   acceptedIds?: string[];
+  duplicateIds?: string[];
+  resetRejectedIds?: string[];
+  /** 逐筆以 v3 的鍵配對，讓同一題的不同作答能各自確認 */
+  eventResults?: AnswerEventResult[];
   /** 永久拒絕的題號清單（格式不符、考卷／題目不存在、資料庫過濾） */
   rejectedIds?: string[];
   /** 送進資料庫的合法題數（與 writtenCount 核對差額） */
@@ -78,6 +98,7 @@ export interface RecordAnswersRpcError {
 
 export interface RecordAnswersRpcResponse {
   data: unknown;
+  legacy?: boolean;
   error: RecordAnswersRpcError | null;
 }
 
@@ -100,6 +121,7 @@ export function isPermanentRecordAnswersRpcError(error: RecordAnswersRpcError): 
 export interface PrepareGradedOptions {
   /** meta.json 的有效考卷代號集合；不存在的考卷直接濾掉，不觸發讀檔 */
   knownPapers?: ReadonlySet<string> | (() => Promise<ReadonlySet<string>>);
+  eventUserId?: string;
   maxRows?: number;
   maxPapers?: number;
 }
@@ -198,6 +220,7 @@ export async function prepareGradedRows(
     selectedOption: string;
     seconds: number;
     unsure: boolean;
+    at?: number;
   }[] = [];
   for (const row of rows) {
     if (!row || typeof row !== "object") continue;
@@ -213,7 +236,8 @@ export async function prepareGradedRows(
     if (!isDontKnow && !VALID_OPTION_SET.has(selectedOption)) continue;
     const seconds = normalizeAnswerSeconds(row.seconds);
     const unsure = row.unsure === true && selectedOption !== DONT_KNOW_OPTION;
-    candidates.push({ questionId: row.questionId, paperKey, selectedOption, seconds, unsure });
+    if (options?.eventUserId && !Number.isSafeInteger(row.at)) continue;
+    candidates.push({ questionId: row.questionId, paperKey, selectedOption, seconds, unsure, at: row.at });
   }
   if (candidates.length === 0) return { ok: true, rows: [] };
 
@@ -261,7 +285,7 @@ export async function prepareGradedRows(
   }
 
   const graded: GradedAnswerRpcRow[] = [];
-  for (const { questionId, selectedOption, seconds, unsure } of candidates) {
+  for (const { questionId, selectedOption, seconds, unsure, at } of candidates) {
     const answer = answersById.get(questionId);
     if (answer === undefined) continue;
     const isCorrect =
@@ -271,6 +295,10 @@ export async function prepareGradedRows(
       o: selectedOption,
       c: isCorrect,
     };
+    if (options?.eventUserId && at !== undefined) {
+      entry.t = at;
+      entry.k = answerEventKey(options.eventUserId, { questionId, at });
+    }
     if (seconds > 0) entry.s = seconds;
     if (unsure) entry.u = true;
     graded.push(entry);
@@ -301,7 +329,9 @@ export async function executeGradedSubmit(
     };
   }
 
-  const graded = prepared.rows;
+  const graded = options?.eventUserId
+    ? [...new Map(prepared.rows.map((row) => [row.k, row])).values()].sort((a, b) => a.t! - b.t!)
+    : prepared.rows;
   const gradedIdSet = new Set(graded.map((r) => r.q));
   const preRejectedIds = [
     ...new Set(
@@ -327,6 +357,17 @@ export async function executeGradedSubmit(
   }
 
   const acceptedIdSet = new Set<string>();
+  const eventResults: AnswerEventResult[] = [];
+  const duplicateIds = new Set<string>();
+  const resetRejectedIds = new Set<string>();
+  const confirmed = () => ({
+    acceptedIds: [...acceptedIdSet],
+    ...(options?.eventUserId ? {
+      eventResults: [...eventResults],
+      duplicateIds: [...duplicateIds],
+      resetRejectedIds: [...resetRejectedIds],
+    } : {}),
+  });
   const dbRejectedIdSet = new Set<string>();
   let totalWritten = 0;
   let hadDbMismatch = false;
@@ -341,7 +382,7 @@ export async function executeGradedSubmit(
         ok: false,
         retryable: true,
         reason: err instanceof Error ? err.message : "rpc_network_error",
-        acceptedIds: [...acceptedIdSet],
+        ...confirmed(),
         ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
         expectedCount: graded.length,
         writtenCount: totalWritten,
@@ -356,11 +397,36 @@ export async function executeGradedSubmit(
         ok: false,
         retryable: !permanent,
         reason: isNotLoggedIn ? "not_logged_in" : rpcRes.error.message || "rpc_error",
-        acceptedIds: [...acceptedIdSet],
+        ...confirmed(),
         ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
         expectedCount: graded.length,
         writtenCount: totalWritten,
       };
+    }
+
+    if (options?.eventUserId && !rpcRes.legacy) {
+      const expected = new Map(chunk.map((row) => [row.k, row.q]));
+      const replies = new Map<string, AnswerEventResult>();
+      const data = Array.isArray(rpcRes.data) ? rpcRes.data : [];
+      for (const reply of data) {
+        if (!reply || !expected.has(reply.k) || !EVENT_STATUSES.includes(reply.status)) continue;
+        replies.set(reply.k, { k: reply.k, status: reply.status });
+      }
+      if (data.length !== chunk.length || replies.size !== expected.size) {
+        return {
+          ok: false, retryable: true, reason: "unexpected_rpc_response",
+          ...confirmed(), expectedCount: graded.length, writtenCount: totalWritten,
+        };
+      }
+      for (const reply of replies.values()) {
+        const qid = expected.get(reply.k)!;
+        eventResults.push(reply);
+        if (reply.status === "rejected_reset") resetRejectedIds.add(qid);
+        else acceptedIdSet.add(qid);
+        if (reply.status === "duplicate") duplicateIds.add(qid);
+        if (reply.status !== "duplicate" && reply.status !== "rejected_reset") totalWritten += 1;
+      }
+      continue;
     }
 
     const writtenCount =
@@ -370,7 +436,7 @@ export async function executeGradedSubmit(
         ok: false,
         retryable: true,
         reason: "unexpected_rpc_response",
-        acceptedIds: [...acceptedIdSet],
+        ...confirmed(),
         ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
         expectedCount: graded.length,
         writtenCount: totalWritten,
@@ -379,7 +445,10 @@ export async function executeGradedSubmit(
 
     totalWritten += writtenCount;
     if (writtenCount >= chunk.length) {
-      for (const r of chunk) acceptedIdSet.add(r.q);
+      for (const r of chunk) {
+        acceptedIdSet.add(r.q);
+        if (r.k) eventResults.push({ k: r.k, status: "ok" });
+      }
     } else if (writtenCount === 0) {
       hadDbMismatch = true;
       for (const r of chunk) dbRejectedIdSet.add(r.q);
@@ -394,7 +463,7 @@ export async function executeGradedSubmit(
       ok: false,
       retryable: false,
       reason: totalWritten === 0 ? "rows_rejected_by_db" : "partial_write_mismatch",
-      acceptedIds: [...acceptedIdSet],
+      ...confirmed(),
       ...(allRejectedIds.length > 0 ? { rejectedIds: allRejectedIds } : {}),
       expectedCount: graded.length,
       writtenCount: totalWritten,
@@ -406,7 +475,7 @@ export async function executeGradedSubmit(
       ok: false,
       retryable: false,
       reason: "partial_rejected",
-      acceptedIds: [...acceptedIdSet],
+      ...confirmed(),
       rejectedIds: preRejectedIds,
       expectedCount: rows.length,
       writtenCount: totalWritten,
@@ -415,7 +484,7 @@ export async function executeGradedSubmit(
 
   return {
     ok: true,
-    acceptedIds: [...acceptedIdSet],
+    ...confirmed(),
     expectedCount: graded.length,
     writtenCount: totalWritten,
   };

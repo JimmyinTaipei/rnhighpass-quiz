@@ -7,7 +7,7 @@ export const MARK_UNREAD = 2;
 export const MARK_FORGOT = 4;
 export const MARK_CONCEPT = 8;
 export const MARK_MISREAD = 16;
-// 32、64 保留給之後新增的錯因（目前不接受）
+// 32 保留，64 是資料庫的連對加分位元。兩者都不可由使用者設定。
 export const MARK_SLIP = 128;
 
 /** 四個錯因的位元聯集（2|4|8|16 = 30） */
