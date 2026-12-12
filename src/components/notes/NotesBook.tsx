@@ -5,18 +5,21 @@ import { Download } from "lucide-react";
 import { Badge, Button, Disclosure, LinkButton, SearchField, Select } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { groupSubjects } from "@/lib/subject-groups";
-import { sourceLabel } from "@/lib/question-label";
 import { chainPaperHref } from "@/lib/chain-store";
 import type { Subject } from "@/lib/types";
 import { downloadNotes, getNotePage } from "@/lib/notes/actions";
-import { notePage, type Filter } from "@/lib/notes/collection";
+import { notePage, withNoteTitles, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
 import type { Note } from "@/lib/notes/repo";
 import { NoteBody, updatedAt } from "./NoteBody";
 import { Quota } from "./Quota";
 
-type Demo = { notes: Note[]; file: { filename: string; markdown: string } };
-type Result = ReturnType<typeof notePage>;
+type Demo = {
+  notes: Note[];
+  sources: ReadonlyMap<string, string>;
+  file: { filename: string; markdown: string };
+};
+type Result = ReturnType<typeof withNoteTitles>;
 
 export function NotesBook({
   subjects,
@@ -43,7 +46,7 @@ export function NotesBook({
     async function load() {
       try {
         const response = demo
-          ? { ok: true, result: notePage(demo.notes, filter) }
+          ? { ok: true, result: withNoteTitles(notePage(demo.notes, filter), demo.sources) }
           : await getNotePage(filter);
         if (live) setLoaded({ filter, result: response.ok ? response.result : undefined });
       } catch {
@@ -191,7 +194,7 @@ export function NotesBook({
                         title={
                           <>
                             <span className="flex flex-wrap items-center gap-2">
-                              {sourceLabel(row)}
+                              {row.title}
                               <Badge>{subjects.find((s) => s.id === row.subject)?.name ?? "未分類"}</Badge>
                               <span className="text-meta font-normal text-ink-muted">
                                 {row.items.length} 則

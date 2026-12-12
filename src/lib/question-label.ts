@@ -40,6 +40,14 @@ export function sourceLabel(q: { id: string; source_text?: string | null }): str
   return q.source_text || sourceFromId(q.id);
 }
 
+/** 收藏本與匯出筆記共用。只使用靜態題庫的來源，保留補考標示 */
+export function noteQuestionTitle(id: string, source?: string | null): string {
+  const parts = /^(\d{3}-\d)-(補考-)?([^-]+)-(\d+)$/.exec(source ?? "");
+  if (!parts) return id;
+  const [, sitting, makeup, group, number] = parts;
+  return `${sitting}${makeup ? " 補考" : ""} ${group} 第 ${Number(number)} 題`;
+}
+
 const ID_RE = /^(\d{3})-(\d)(_makeup)?_([A-Z]{2})_(\d{1,3})$/;
 
 /** 113-1_BM_004 → 113-1-基醫-4；106-2_makeup_BM_034 → 106-2-補考-基醫-34；格式不對回傳原字串 */

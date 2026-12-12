@@ -1,11 +1,13 @@
-// 贊助頁（/support）的設定。綠界連結還在申請：拿到之後只改 SUPPORT_URL 這一個常數，
-// 贊助頁的按鈕就會自動啟用（批次 D 33c）。
-
-/** 贊助連結（綠界）。null＝申請中，按鈕停用並寫「贊助連結申請中」 */
-export const SUPPORT_URL: string | null = null;
-
-/** 金額選項（新台幣）；null 代表「自訂」（到綠界頁面自行輸入） */
-export const SUPPORT_AMOUNTS: readonly (number | null)[] = [100, 300, 500, 1000, null];
+/** 每個金額使用獨立的綠界付款頁，自訂金額在站外輸入 */
+export const SUPPORT_AMOUNTS = [100, 300, 500, 1000, "custom"] as const;
+export type SupportAmount = (typeof SUPPORT_AMOUNTS)[number];
+export const SUPPORT_URLS: Record<SupportAmount, string> = {
+  100: "https://p.ecpay.com.tw/DBBBECA",
+  300: "https://p.ecpay.com.tw/D94E00C",
+  500: "https://p.ecpay.com.tw/254F3C5",
+  1000: "https://p.ecpay.com.tw/6AD0710",
+  custom: "https://p.ecpay.com.tw/95CE59D",
+};
 export const SUPPORT_DEFAULT_AMOUNT = 300;
 
 export const SUPPORT_CONTACT = {

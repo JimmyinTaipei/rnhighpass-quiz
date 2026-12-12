@@ -1,6 +1,6 @@
 import { chainPaperHref } from "../chain-store";
 import { staticSource } from "../content/static-source";
-import { sourceLabel } from "../question-label";
+import { noteQuestionTitle } from "../question-label";
 import { parseNote, type Preset } from "./format";
 import type { Note } from "./repo";
 import { groupNotes } from "./collection";
@@ -11,7 +11,7 @@ function timestamp(ms: number) {
   return new Date(ms + 8 * 3600000).toISOString().slice(0, 16).replace("T", " ");
 }
 
-// 只有預設或格式驗證過的六碼 hex及格式產生標籤，原文不可變成 HTML、圖片或外部連結
+// 只有預設或格式驗證過的六碼 hex 及格式產生標籤，原文不可變成 HTML、圖片或外部連結
 function literal(text: string) {
   return text
     .replaceAll("&", "&amp;")
@@ -64,7 +64,7 @@ export async function exportNotes(notes: Note[]) {
     for (const group of groups.filter((g) => g.subject === subject)) {
       const q = byId.get(group.id);
       const href = chainPaperHref(group.id);
-      const title = sourceLabel(q ?? group);
+      const title = noteQuestionTitle(group.id, q?.source_text);
       lines.push("### " + (href ? "[" + title + "](https://quiz.rnhighpass.com" + href + ")" : title), "");
       if (q) lines.push(literal(Array.from(q.stem.replace(/\s+/g, " ")).slice(0, 40).join("").trimEnd()), "");
       for (const item of group.items) {

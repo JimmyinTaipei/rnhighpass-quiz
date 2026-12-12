@@ -35,8 +35,12 @@ export async function getNotePage(filter: import("./collection").Filter) {
     ) {
       return { ok: false, reason: "bad_filter" } as const;
     }
-    const { notePage } = await import("./collection");
-    return { ok: true, result: notePage(await readNotes(db, user), filter) } as const;
+    const { notePage, withNoteTitles } = await import("./collection");
+    const page = notePage(await readNotes(db, user), filter);
+    const { staticSource } = await import("../content/static-source");
+    const questions = await staticSource.getQuestionMetaByIds(page.rows.map((row) => row.id));
+    const sources = new Map(questions.map((q) => [q.id, q.source_text]));
+    return { ok: true, result: withNoteTitles(page, sources) } as const;
   });
 }
 

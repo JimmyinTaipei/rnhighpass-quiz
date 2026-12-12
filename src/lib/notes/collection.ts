@@ -1,3 +1,4 @@
+import { noteQuestionTitle } from "../question-label";
 import { plainNote } from "./format";
 import type { Note } from "./repo";
 
@@ -40,4 +41,12 @@ export function notePage(notes: Note[], filter: Filter) {
       preview,
     }));
   return { page, pages, total: hits.length, counts, rows };
+}
+
+// 只回傳標題，不把靜態題幹帶進收藏本清單
+export function withNoteTitles(page: ReturnType<typeof notePage>, sources: ReadonlyMap<string, string>) {
+  return {
+    ...page,
+    rows: page.rows.map((row) => ({ ...row, title: noteQuestionTitle(row.id, sources.get(row.id)) })),
+  };
 }
