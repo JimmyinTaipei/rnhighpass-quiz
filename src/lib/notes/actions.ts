@@ -14,8 +14,11 @@ export async function getQuestionNotes(questionId: string) {
   });
 }
 
-export async function saveNote(questionId: string, body: string, id?: string) {
-  return withNotes((db, user) => save(db, user, questionId, body, id));
+export async function saveNote(questionId: string, body: string, id?: string, aiGenerated = false) {
+  return withNotes(async (db, user) => {
+    if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
+    return save(db, user, questionId, body, id, aiGenerated);
+  });
 }
 
 export async function deleteNote(id: string) {

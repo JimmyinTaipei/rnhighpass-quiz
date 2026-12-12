@@ -1,3 +1,4 @@
+import { CSP_ENFORCE, GEMINI_ORIGIN } from "./src/lib/ai/config";
 import type { NextConfig } from "next";
 import { hostname, networkInterfaces } from "node:os";
 import { computeBuildId } from "./scripts/build-id.mjs";
@@ -45,6 +46,16 @@ const nextConfig: NextConfig = {
   },
   // 基本的安全標頭：禁止 MIME sniffing、限制高風險權限、HSTS、禁止被其他網站嵌入 iframe
   async headers() {
+    const project = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabase = project ? new URL(project) : null;
+    const connect = [
+      "connect-src 'self'",
+      ...(supabase ? [supabase.origin, (supabase.protocol === "https:" ? "wss://" : "ws://") + supabase.host] : []),
+      GEMINI_ORIGIN,
+    ].join(" ");
+    const frame = "frame-ancestors 'self'";
+    // 同名標頭會互相覆蓋。切到強制時把兩個指令放在同一條。
+    const csp = "Content-Security-Policy";
     return [
       {
         source: "/:path*",
@@ -55,7 +66,8 @@ const nextConfig: NextConfig = {
           // 先設短週期（1 天），上線穩定後再拉長；不加 includeSubDomains、不加 preload
           { key: "Strict-Transport-Security", value: "max-age=86400" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: csp, value: CSP_ENFORCE ? frame + "; " + connect : frame },
+          ...(CSP_ENFORCE ? [] : [{ key: csp + "-Report-Only", value: connect }]),
           // 【發布當天拿掉】封測期間不讓搜尋引擎收錄（public/_headers 也要一起刪）
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],

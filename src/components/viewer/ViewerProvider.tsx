@@ -10,6 +10,7 @@ import {
   isUidSwitchOrLogout,
   subscribeAuthSync,
 } from "@/lib/auth-sync";
+import { reconcileKey } from "@/lib/ai/key-store";
 import { clearTabActivityOnAccountChange } from "@/lib/logout-cleanup";
 
 export type ViewerActivePlan = {
@@ -100,6 +101,7 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
     ): boolean => {
       if (!isUidSwitchOrLogout(prevUserId, nextUserId)) return false;
 
+      reconcileKey(nextUserId, prevUserId ?? undefined);
       if (source === "local" && shouldBroadcast) {
         broadcastAuthUidChanged(prevUserId, nextUserId);
       }
@@ -131,6 +133,7 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       const nextUid = next.loggedIn ? next.userId : null;
       const shouldBroadcast = options?.broadcast ?? true;
 
+      reconcileKey(nextUid);
       currentUidRef.current = nextUid;
       loadingRef.current = false;
       setViewer(next);
@@ -229,6 +232,7 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       void fetchViewer().then((next) => {
         if (!next) return;
         const nextUid = next.loggedIn ? next.userId : null;
+        reconcileKey(nextUid);
         if (nextUid !== expectedUid && !reloadingRef.current) {
           reloadingRef.current = true;
           if (expectedUid) {
