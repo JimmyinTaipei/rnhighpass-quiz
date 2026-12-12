@@ -12,6 +12,9 @@ import { SittingRangeSelect } from "./SittingControls";
 export function SittingFilterBar({
   sittings,
   shown,
+  children,
+  resetGroup = false,
+  emptyState,
   label,
   effectiveFrom,
   effectiveTo,
@@ -20,6 +23,9 @@ export function SittingFilterBar({
 }: {
   sittings: string[];
   shown: number;
+  resetGroup?: boolean;
+  children?: React.ReactNode;
+  emptyState?: React.ReactNode;
   /** 題數文字由頁面用 question-sets 組好傳進來(規格 A／規格 D) */
   label: string;
   /** 實際生效的起訖梯次（網址優先，其次全域範圍，最後全部） */
@@ -46,6 +52,7 @@ export function SittingFilterBar({
       if (v === null) params.delete(k);
       else params.set(k, v);
     }
+    if (resetGroup) params.delete("g");
     const qs = params.toString();
     startTransition(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
   };
@@ -77,7 +84,7 @@ export function SittingFilterBar({
           to={currentTo}
           onChange={applyRange}
         />
-        <div className="flex shrink-0 items-center gap-x-0.5">
+        <div className="flex shrink-0 items-center gap-x-0.5 empty:hidden">
           {(isNarrowed || hasGlobalScope) && (
             <LinkButton href="/settings#scope" variant="plain" className="max-sm:px-2">
               改範圍
@@ -94,13 +101,14 @@ export function SittingFilterBar({
             </Button>
           )}
         </div>
+        {children}
       </div>
       <p className="text-meta text-ink-muted tabular-nums">{label}</p>
-      {shown === 0 && (
+      {shown === 0 && (emptyState ?? (
         <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
           這個範圍沒有題目，換一個範圍試試
         </p>
-      )}
+      ))}
     </div>
   );
 }

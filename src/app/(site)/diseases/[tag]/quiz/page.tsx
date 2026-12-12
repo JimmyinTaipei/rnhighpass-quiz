@@ -4,11 +4,13 @@ import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { requireUser } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
-import { getQuestionsByDiseaseTag } from "@/lib/data";
+import { answerStatusMap } from "@/lib/answer-state";
+import { diseaseEmptyText, diseaseQuestionSets, diseaseShow } from "@/lib/disease-filter";
+import { getAnswerData, getQuestionsByDiseaseTag } from "@/lib/data";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { resolveSittingFilter, scopeRangeLabel } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
-import { isFiltering, matchesSitting, parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
+import { parseSittingFilter, sittingsOf } from "@/lib/sitting-filter";
 import { safeDecodeURIComponent } from "@/lib/routes";
 import { shuffled } from "@/lib/quiz-utils";
 
@@ -33,6 +35,8 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
   const selfQuery = new URLSearchParams();
   if (urlFilter.from) selfQuery.set("from", urlFilter.from);
   if (urlFilter.to) selfQuery.set("to", urlFilter.to);
+  const show = diseaseShow(sp.show);
+  if (show !== "all") selfQuery.set("show", show);
   const selfHref = `/diseases/${encodeURIComponent(tag)}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`;
   const user = await requireUser(selfHref);
 
@@ -43,29 +47,39 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
   ]);
   if (all.length === 0) notFound();
   const { filter: sittingFilter } = resolveSittingFilter(sp, globalScope);
-  const scoped = isFiltering(sittingFilter) ? all.filter((q) => matchesSitting(q, sittingFilter)) : all;
-  const backHref = `/diseases/${encodeURIComponent(tag)}`;
+  const statuses = show === "all" ? {} : answerStatusMap((await getAnswerData()).states, all.map((q) => q.id));
+  const sets = diseaseQuestionSets(all, sittingFilter, statuses);
+  const scoped = sets[show];
+  const path = `/diseases/${encodeURIComponent(tag)}`;
+  const backHref = selfQuery.size ? `${path}?${selfQuery}` : path;
 
   if (scoped.length === 0) {
     const sittings = sittingsOf(all);
-    const showAll = new URLSearchParams({ from: sittings[0], to: sittings[sittings.length - 1] });
+    const showAll = new URLSearchParams(selfQuery);
+    showAll.delete("show");
+    if (!sets.all.length) {
+      showAll.set("from", sittings[0]);
+      showAll.set("to", sittings[sittings.length - 1]);
+    }
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <Card padding="none">
           <EmptyState
-            title="這個範圍沒有題目"
+            title={show === "all" ? "這個範圍沒有題目" : diseaseEmptyText[show]}
             action={
               <>
                 <LinkButton href={backHref} variant="gray" size="lg">
                   回到疾病頁
                 </LinkButton>
-                <LinkButton href={`/diseases/${encodeURIComponent(tag)}/quiz?${showAll}`} variant="primary" size="lg">
+                <LinkButton href={`${path}/quiz${showAll.size ? `?${showAll}` : ""}`} variant="primary" size="lg">
                   看全部
                 </LinkButton>
               </>
             }
           >
-            「{tag}」在目前範圍（{scopeRangeLabel(sittingFilter)}）沒有題目，可以改看全部歷年共 {all.length} 題
+            {sets.all.length
+              ? `可以改看「${tag}」在目前範圍的全部 ${sets.all.length} 題`
+              : `「${tag}」在目前範圍（${scopeRangeLabel(sittingFilter)}）沒有題目，可以改看全部歷年共 ${all.length} 題`}
           </EmptyState>
         </Card>
       </main>
