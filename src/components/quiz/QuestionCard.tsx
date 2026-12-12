@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
+import { DiseaseTagPopover } from "@/components/quiz/DiseaseTagPopover";
 import { submitAnswers } from "@/lib/actions";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
@@ -487,9 +488,7 @@ export function QuestionCard({
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <span className="text-meta text-ink-muted">疾病標籤</span>
               {diseaseTags.map((t) => (
-                <Badge key={t} tone="outline">
-                  {t}
-                </Badge>
+                <DiseaseTagPopover key={t} tag={t} />
               ))}
             </div>
           )}

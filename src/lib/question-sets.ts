@@ -26,6 +26,11 @@ export function questionCountText(set: QuestionSetCode, count: number): string {
   return word ? `${word} ${n}` : n;
 }
 
+/** 小卡顯示疾病標籤跨全站梯次的題數，與頁面範圍無關 */
+export function diseaseHistoryCountText(count: number): string {
+  return `歷年 ${questionCountText("S9", count)}`;
+}
+
 /** 章節題數兩段寫法：「主章 47 題・跨章收錄 103 題」(口徑規則 2)；沒有跨章時只寫主章 */
 export function chapterCountText(main: number, cross: number): string {
   return cross > 0 ? `${questionCountText("S2", main)}・${questionCountText("S3", cross)}` : questionCountText("S2", main);

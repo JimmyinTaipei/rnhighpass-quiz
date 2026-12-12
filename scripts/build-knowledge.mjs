@@ -1142,6 +1142,9 @@ function main() {
   }));
 
   const chapterMap = outline && chapterMapOutput(articles, outline);
+  const diseaseTagArticles = Object.values(index.articles)
+    .filter((article) => article.dzTags.length > 0)
+    .map(({ slug, title, dzTags }) => [slug, title, dzTags]);
 
   if (errors.length) {
     console.error(`\n知識庫建置失敗(${errors.length} 個錯誤):`);
@@ -1160,6 +1163,7 @@ function main() {
   }
   fs.writeFileSync(path.join(OUT_DIR, "index.json"), JSON.stringify(index));
   fs.writeFileSync(path.join(DATA_DIR, "table-index.json"), JSON.stringify(tableIndex));
+  fs.writeFileSync(path.join(DATA_DIR, "disease-tag-articles.json"), JSON.stringify(diseaseTagArticles));
   fs.writeFileSync(path.join(OUT_DIR, "question-slots.json"), JSON.stringify(slots, null, 2) + "\n");
   fs.writeFileSync(path.join(OUT_DIR, "credits.json"), JSON.stringify(credits));
   fs.writeFileSync(path.join(OUT_DIR, "taxonomy.json"), JSON.stringify(taxonomyOutput(taxonomy, articles)));

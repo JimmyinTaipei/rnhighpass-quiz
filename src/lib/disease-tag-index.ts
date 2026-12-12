@@ -21,6 +21,22 @@ export function loadDiseaseTags(): Promise<DiseaseTagRow[]> {
   return pending;
 }
 
+type DiseaseArticleRow = readonly [slug: string, title: string, tags: readonly string[]];
+let pendingArticles: Promise<DiseaseArticleRow[]> | null = null;
+
+export function loadDiseaseTagArticles(): Promise<DiseaseArticleRow[]> {
+  pendingArticles ??= fetch("/knowledge-data/disease-tag-articles.json")
+    .then((res) => {
+      if (!res.ok) throw new Error(`disease-tag-articles.json ${res.status}`);
+      return res.json() as Promise<DiseaseArticleRow[]>;
+    })
+    .catch((err) => {
+      pendingArticles = null;
+      throw err;
+    });
+  return pendingArticles;
+}
+
 /** 中文包含比對、英文不分大小寫；沿用清單原本的順序（題數多的在前） */
 export function filterDiseaseTags(rows: readonly DiseaseTagRow[], query: string) {
   const q = query.trim().toLowerCase();

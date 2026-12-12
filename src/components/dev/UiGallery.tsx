@@ -13,7 +13,7 @@ import { Hint } from "@/components/ui/Hint";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { Skeleton, SkeletonCard } from "@/components/ui/Skeleton";
 import { Segmented, Tabs } from "@/components/ui/controls";
-import { Dialog, Menu, Sheet, ToastProvider, useToast } from "@/components/ui/overlays";
+import { Dialog, Menu, Popover, Sheet, ToastProvider, useToast } from "@/components/ui/overlays";
 import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
 import { CountLabel, PageHeader } from "@/components/ui/page";
 import {
@@ -39,6 +39,7 @@ import {
   Switch,
   Textarea,
   TextField,
+  buttonClass,
   type ButtonVariant,
   type OptionState,
   type Tone,
@@ -929,7 +930,7 @@ function OverlaysSection() {
   const [sheet, setSheet] = useState(false);
   const toast = useToast();
   return (
-    <Section id="overlays" title="浮層" note="Esc 關閉、焦點移進去並鎖在裡面、背景不捲動、關閉後焦點回到按鈕。Dialog 只用在需要決定的事；Sheet 手機從底部、md 以上從右側">
+    <Section id="overlays" title="浮層" note="Dialog 和 Sheet 鎖住背景並管理焦點。Popover 可滑過或點開，點外面或按 Esc 關閉">
       <Card padding="sm">
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="danger" icon={Trash2} onClick={() => setDialog(true)}>
@@ -938,6 +939,9 @@ function OverlaysSection() {
           <Button variant="gray" onClick={() => setSheet(true)}>
             開啟面板
           </Button>
+          <Popover label="小卡片範例" trigger="開啟小卡片" triggerClassName={buttonClass()}>
+            <p className="text-ui font-medium text-ink-strong">點小卡外或按 Esc 關閉</p>
+          </Popover>
           <Button variant="gray" onClick={() => toast("已加入收藏", { action: { label: "復原", run: () => toast("已取消收藏") } })}>
             顯示 Toast
           </Button>
