@@ -59,7 +59,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | --- | --- | --- | --- |
 | 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
-| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 [回報](reports/report-g1a.md)） |
+| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 [回報](reports/report-g1a.md)）<br>（12-12 Codex B：待審，分支 codex-g1b，commit 58ecc0cc，卡在 無，見 [G-1b 回報](reports/report-g1b.md)） |
 | 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 [disease-index-39](disease-index-39.md)；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 [回報](reports/report-39.md) |
 | 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處 | **12-12 使用者同意做法，規格 [paper-attempt-f1](paper-attempt-f1.md)**，交 Codex high，分支 codex-f1<br>（12-12 Codex：已合併 fb237501 未部署） |
 | 6 | E-3 操作走查（含全新帳號） | 凍結前最後一次部署之後跑 | **12-12 已部署 70c1cade，可以跑**；建議 Neon 回來後交 Antigravity（有瀏覽器、可手動登入全新帳號），Codex 線留給筆記 |
