@@ -184,8 +184,8 @@ export function QuestionCard({
   const [localPeek, setPeek] = useState<boolean | null>(null);
   const peek = localPeek ?? restored?.peek ?? false;
   // 批次 32b #3：答對後詳解預設收合，按「看詳解」才展開
-  const [localCorrectExplanationOpen, setCorrectExplanationOpen] = useState(false);
-  const correctExplanationOpen = localCorrectExplanationOpen || restored?.correctExplanationOpen || false;
+  const [localCorrectExplanationOpen, setCorrectExplanationOpen] = useState<boolean | null>(null);
+  const correctExplanationOpen = localCorrectExplanationOpen ?? restored?.correctExplanationOpen ?? false;
   const isBrowsePage = mode === "chapter" || mode === "exam";
   const canPeek = isBrowsePage && !browseMode && !controlled && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
@@ -394,15 +394,15 @@ export function QuestionCard({
         </button>
       )}
 
-      {revealed && !showAll && hideExplanationWhenCorrect && isCorrect && !correctExplanationOpen && (
+      {revealed && !showAll && hideExplanationWhenCorrect && isCorrect && (
         <button
           type="button"
-          onClick={() => setCorrectExplanationOpen(true)}
-          aria-expanded={false}
+          onClick={() => setCorrectExplanationOpen(!correctExplanationOpen)}
+          aria-expanded={correctExplanationOpen}
           className={buttonClass({ variant: "plain", className: "-ml-2" })}
         >
-          看詳解
-          <ChevronRight size={16} aria-hidden />
+          {correctExplanationOpen ? "收起詳解" : "看詳解"}
+          <ChevronRight size={16} aria-hidden className={correctExplanationOpen ? "rotate-90" : undefined} />
         </button>
       )}
 
