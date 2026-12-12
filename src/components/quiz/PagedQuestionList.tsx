@@ -6,6 +6,14 @@ import { Tabs } from "@/components/ui/controls";
 import { Button, FOCUS, Select } from "@/components/ui/primitives";
 import { QuestionCard, type QuestionCardProps } from "@/components/quiz/QuestionCard";
 import { cn } from "@/lib/utils";
+import {
+  DEFAULT_PAGED_PAGE_SIZE,
+  PAGED_PAGE_SIZE_KEY,
+  PAGED_PAGE_SIZES,
+  groupAfterPageSizeChange,
+  groupForQuestionIndex,
+  type PagedPageSize,
+} from "@/lib/paged-questions";
 import { noteChainKnownStatuses, registerChainAdapter, scrollToCard } from "@/lib/chain-store";
 
 /** 題號方格的狀態：答對、答錯、還沒作答（登入後才有） */
@@ -16,8 +24,6 @@ export interface PagedQuestionItem {
   /** 伺服器端組好的題卡（TrackedQuestionCard） */
   node: ReactNode;
 }
-
-export const PAGED_QUESTION_PAGE_SIZE = 20;
 
 const StatusContext = createContext<((id: string, correct: boolean) => void) | null>(null);
 
@@ -52,19 +58,52 @@ function groupLabel(group: number, total: number, size: number): string {
   return from === to ? `${from}` : `${from}–${to}`;
 }
 
-/**
- * 長題目清單（疾病頁、歷年單卷）：超過一組（20 題）時，每 20 題一個分頁籤＋上方題號方格。
- * - 點題號：自動切到那一組並捲到該題
- * - 看過的組不會卸載（只是隱藏），所以切來切去，已經作答的題卡不會被重置
- * - 目前分組記在網址 `?g=`；用 replaceState 寫入，所以離開頁面再按返回會回到同一組
- * 規則見 docs/網站/UI/設計規範.md「長清單」
- */
+type Pagination = {
+  group: number;
+  pageSize: PagedPageSize;
+  mountedIds: ReadonlySet<string>;
+};
+
+function clampGroup(group: number, total: number, pageSize: PagedPageSize) {
+  return Math.min(Math.max(1, Math.floor(group) || 1), Math.max(1, Math.ceil(total / pageSize)));
+}
+
+function showGroup(
+  items: PagedQuestionItem[],
+  group: number,
+  pageSize: PagedPageSize,
+  mountedIds?: ReadonlySet<string>,
+): Pagination {
+  const next = new Set(mountedIds);
+  for (const { id } of items.slice((group - 1) * pageSize, group * pageSize)) next.add(id);
+  return { group, pageSize, mountedIds: next };
+}
+
+function preferredPageSize(): PagedPageSize {
+  try {
+    const saved = Number(window.localStorage.getItem(PAGED_PAGE_SIZE_KEY));
+    const size = PAGED_PAGE_SIZES.find((option) => option === saved);
+    if (size) return size;
+  } catch {
+    // 無法讀取瀏覽器儲存時使用視窗預設值。
+  }
+  return window.matchMedia("(width < 40rem)").matches ? 10 : DEFAULT_PAGED_PAGE_SIZE;
+}
+
+function writeGroupToUrl(paramName: string, group: number, keepHash = false) {
+  const url = new URL(window.location.href);
+  if (group === 1) url.searchParams.delete(paramName);
+  else url.searchParams.set(paramName, String(group));
+  if (!keepHash && url.hash.startsWith("#q-")) url.hash = "";
+  if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+}
+
+/** 疾病頁與歷年單卷的題目分頁。曾顯示的題卡保留掛載，切組和換題數都沿用題號對應的作答狀態。 */
 export function PagedQuestionList({
   items,
   initialGroup = 1,
   initialStatuses,
   showStatusLegend,
-  pageSize = PAGED_QUESTION_PAGE_SIZE,
   paramName = "g",
   label = "題目分組",
 }: {
@@ -75,23 +114,40 @@ export function PagedQuestionList({
   initialStatuses?: Record<string, QuestionStatus>;
   /** 有作答狀態時才顯示色塊說明 */
   showStatusLegend?: boolean;
-  pageSize?: number;
   paramName?: string;
   label?: string;
 }) {
+  const [{ group, pageSize, mountedIds }, setPagination] = useState(() =>
+    showGroup(items, clampGroup(initialGroup, items.length, DEFAULT_PAGED_PAGE_SIZE), DEFAULT_PAGED_PAGE_SIZE),
+  );
   const groupCount = Math.max(1, Math.ceil(items.length / pageSize));
-  const clamp = useCallback((g: number) => Math.min(Math.max(1, Math.floor(g) || 1), groupCount), [groupCount]);
-  const [group, setGroup] = useState(() => clamp(initialGroup));
-  const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([clamp(initialGroup)]));
   const [gridOpen, setGridOpen] = useState(false);
   const [statuses, setStatuses] = useState<Record<string, QuestionStatus>>(initialStatuses ?? {});
   const top = useRef<HTMLDivElement>(null);
   const pendingScroll = useRef<{ id: string | null; flash?: boolean } | null>(null);
-  const groupRef = useRef(group);
+
   useLayoutEffect(() => {
-    groupRef.current = group;
-  }, [group]);
-  const firstRun = useRef(true);
+    const { searchParams, hash } = new URL(window.location.href);
+    const size = preferredPageSize();
+    const fromUrl = Number.parseInt(searchParams.get(paramName) ?? "1", 10);
+    const index = hash.startsWith("#q-")
+      ? items.findIndex(({ id }) => encodeURIComponent(id) === hash.slice(3))
+      : -1;
+    const next = index >= 0
+      ? groupForQuestionIndex(index, size)
+      : clampGroup(fromUrl, items.length, size);
+    // 真實網址的 g 已按裝置題數計算，SSR 的 20 題分組只供 hydration 使用。
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 首次讀取裝置偏好需在瀏覽器繪製前完成
+    setPagination((prev) => (
+      prev.pageSize === size && prev.group === next
+        ? prev
+        : showGroup(items, next, size, prev.mountedIds)
+    ));
+    if (index >= 0) {
+      const frame = requestAnimationFrame(() => scrollToCard(items[index].id));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [items, paramName]);
 
   const report = useCallback((id: string, correct: boolean) => {
     setStatuses((prev) => ({ ...prev, [id]: correct ? "correct" : "wrong" }));
@@ -99,19 +155,35 @@ export function PagedQuestionList({
   }, []);
 
   const select = useCallback(
-    (g: number, scrollToId: string | null) => {
-      const next = clamp(g);
-      if (next === groupRef.current) {
-        const el = scrollToId ? document.getElementById(`q-${scrollToId}`) : top.current;
-        el?.scrollIntoView({ block: "start" });
+    (next: number, scrollToId: string | null, flash = false) => {
+      writeGroupToUrl(paramName, next, flash);
+      if (next === group) {
+        if (flash && scrollToId) {
+          scrollToCard(scrollToId);
+        } else {
+          const el = scrollToId ? document.getElementById(`q-${scrollToId}`) : top.current;
+          el?.scrollIntoView({ block: "start" });
+        }
         return;
       }
-      pendingScroll.current = { id: scrollToId };
-      setMounted((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
-      setGroup(next);
+      pendingScroll.current = { id: scrollToId, flash };
+      setPagination((prev) => showGroup(items, next, prev.pageSize, prev.mountedIds));
     },
-    [clamp],
+    [group, items, paramName],
   );
+
+  const changePageSize = (value: string) => {
+    const nextSize = PAGED_PAGE_SIZES.find((size) => String(size) === value);
+    if (!nextSize || nextSize === pageSize) return;
+    const nextGroup = groupAfterPageSizeChange(group, pageSize, nextSize);
+    try {
+      window.localStorage.setItem(PAGED_PAGE_SIZE_KEY, value);
+    } catch {
+      // 無法儲存時，仍套用這次選擇。
+    }
+    writeGroupToUrl(paramName, nextGroup);
+    setPagination((prev) => showGroup(items, nextGroup, nextSize, prev.mountedIds));
+  };
 
   // 切組之後才捲動：此時新的一組已經顯示出來了
   useEffect(() => {
@@ -126,58 +198,22 @@ export function PagedQuestionList({
     el?.scrollIntoView({ block: "start" });
   }, [group]);
 
-  // 承上題（批次 25）：告訴共用的跳轉模組「哪些題在這個清單裡、怎麼跳過去」
-  const itemsRef = useRef(items);
-  useLayoutEffect(() => {
-    itemsRef.current = items;
-  }, [items]);
-  const goToItem = useCallback(
-    (id: string) => {
-      const idx = itemsRef.current.findIndex((item) => item.id === id);
-      if (idx < 0) return;
-      const g = clamp(Math.floor(idx / pageSize) + 1);
-      if (g === groupRef.current) {
-        scrollToCard(id);
-        return;
-      }
-      pendingScroll.current = { id, flash: true };
-      setMounted((prev) => (prev.has(g) ? prev : new Set(prev).add(g)));
-      setGroup(g);
-    },
-    [clamp, pageSize],
-  );
+  // 讓承上題跳轉使用目前題數，包含先前尚未掛載的題卡。
   useEffect(() => {
     noteChainKnownStatuses(initialStatuses);
-    return registerChainAdapter({
-      kind: "browse",
-      has: (id) => itemsRef.current.some((item) => item.id === id),
-      go: goToItem,
-      numberOf: (id) => {
-        const idx = itemsRef.current.findIndex((item) => item.id === id);
-        return idx >= 0 ? idx + 1 : null;
-      },
-    });
-  }, [goToItem, initialStatuses]);
-
-  // 從別頁跳過來（網址帶 #q-題號）：切到那一組、捲到那題並亮框；不靠 ?g= 猜組別
-  useEffect(() => {
-    const m = /^#q-(.+)$/.exec(window.location.hash);
-    if (!m) return;
-    const id = decodeURIComponent(m[1]);
-    if (itemsRef.current.some((item) => item.id === id)) goToItem(id);
-  }, [goToItem]);
-
-  // 網址記住目前分組（第一次載入不動網址）
-  useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false;
-      return;
-    }
-    const url = new URL(window.location.href);
-    if (group === 1) url.searchParams.delete(paramName);
-    else url.searchParams.set(paramName, String(group));
-    window.history.replaceState(window.history.state, "", url);
-  }, [group, paramName]);
+  }, [initialStatuses]);
+  useEffect(() => registerChainAdapter({
+    kind: "browse",
+    has: (id) => items.some((item) => item.id === id),
+    go: (id) => {
+      const index = items.findIndex((item) => item.id === id);
+      if (index >= 0) select(groupForQuestionIndex(index, pageSize), id, true);
+    },
+    numberOf: (id) => {
+      const index = items.findIndex((item) => item.id === id);
+      return index >= 0 ? index + 1 : null;
+    },
+  }), [items, pageSize, select]);
 
   const tabs = useMemo(
     () =>
@@ -188,138 +224,153 @@ export function PagedQuestionList({
     [groupCount, items.length, pageSize],
   );
 
-  if (groupCount === 1) {
-    return (
-      <div>
-        {items.map((item) => (
-          <div key={item.id} id={`q-${item.id}`}>
-            {item.node}
-          </div>
-        ))}
-      </div>
-    );
-  }
-
   return (
     <StatusContext.Provider value={report}>
       <div ref={top} className="scroll-mt-[calc(4rem+var(--chrome-top))]">
-        <div className="mb-3">
-          <Tabs
-            label={label}
-            idPrefix="qgroup"
-            className="hidden sm:block"
-            tabs={tabs}
-            value={String(group)}
-            onChange={(v) => select(Number(v), null)}
-          />
-          <div className="flex min-w-0 items-center gap-1 sm:hidden">
-            <Button
-              size="lg"
-              icon={ChevronLeft}
-              aria-label="上一組"
-              disabled={group === 1}
-              className="size-(--tap) shrink-0 p-0"
-              onClick={() => select(group - 1, null)}
-            />
-            <Select
-              label="選擇題目分組"
-              aria-label="選擇題目分組"
-              hideLabel
-              value={String(group)}
-              options={tabs.map((tab) => ({ ...tab, label: `第 ${tab.label} 題` }))}
-              className="min-w-0 flex-1"
-              onChange={(e) => select(Number(e.currentTarget.value), null)}
-            />
-            <Button
-              size="lg"
-              icon={ChevronRight}
-              aria-label="下一組"
-              disabled={group === groupCount}
-              className="size-(--tap) shrink-0 p-0"
-              onClick={() => select(group + 1, null)}
-            />
-          </div>
-        </div>
-        <button
-          type="button"
-          aria-expanded={gridOpen}
-          aria-controls="qgroup-grid"
-          onClick={() => setGridOpen((open) => !open)}
-          className={cn("mb-2 flex min-h-(--tap) w-full items-center justify-between gap-2 rounded-btn border border-line bg-card px-3 text-ui font-medium text-subj-deep sm:hidden", FOCUS)}
-        >
-          題號方格（{items.length} 題）
-          <ChevronDown size={16} aria-hidden className={cn(gridOpen && "rotate-180")} />
-        </button>
-        <div id="qgroup-grid" className={cn(!gridOpen && "hidden", "sm:block")}>
-          <div
-            role="group"
-            aria-label="題號"
-            className="mb-3 grid grid-cols-[repeat(auto-fill,minmax(2rem,1fr))] gap-1"
-          >
-            {items.map((item, i) => {
-              const status = statuses[item.id] ?? "none";
-              const inGroup = Math.floor(i / pageSize) + 1 === group;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-label={`第 ${i + 1} 題，${STATUS_LABELS[status]}`}
-                  aria-current={inGroup ? "true" : undefined}
-                  onClick={() => select(Math.floor(i / pageSize) + 1, item.id)}
-                  className={cn(
-                    "flex h-8 items-center justify-center rounded-chip border text-meta tabular-nums transition-colors hover:brightness-95",
-                    FOCUS,
-                    STATUS_STYLES[status],
-                    inGroup ? "border-subj-accent font-semibold" : "border-line",
-                  )}
-                >
-                  {i + 1}
-                </button>
-              );
-            })}
-          </div>
-          {showStatusLegend && (
-            <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-muted">
-              {(["correct", "wrong", "none"] as const).map((s) => (
-                <span key={s} className="inline-flex items-center gap-1.5">
-                  <span aria-hidden className={cn("inline-block size-3 rounded-chip border border-line", STATUS_STYLES[s])} />
-                  {STATUS_LABELS[s]}
-                </span>
-              ))}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {Array.from({ length: groupCount }, (_, i) => i + 1).map((g) => {
-        if (!mounted.has(g)) return null;
-        const slice = items.slice((g - 1) * pageSize, g * pageSize);
-        return (
-          <div key={g} role="tabpanel" id={`qgroup-panel-${g}`} aria-labelledby={`qgroup-${g}`} hidden={g !== group}>
-            {slice.map((item) => (
-              <div key={item.id} id={`q-${item.id}`} className="scroll-mt-[calc(4rem+var(--chrome-top))]">
-                {item.node}
+        <div className="mb-3 flex min-w-0 items-center justify-end gap-2">
+          {groupCount > 1 && (
+            <>
+              <Tabs
+                label={label}
+                idPrefix="qgroup"
+                className="hidden min-w-0 flex-1 sm:block"
+                tabs={tabs}
+                value={String(group)}
+                onChange={(v) => select(Number(v), null)}
+              />
+              <div className="flex min-w-0 flex-1 items-center gap-1 sm:hidden">
+                <Button
+                  size="lg"
+                  icon={ChevronLeft}
+                  aria-label="上一組"
+                  disabled={group === 1}
+                  className="size-(--tap) shrink-0 p-0"
+                  onClick={() => select(group - 1, null)}
+                />
+                <Select
+                  label="選擇題目分組"
+                  aria-label="選擇題目分組"
+                  hideLabel
+                  value={String(group)}
+                  options={tabs.map((tab) => ({ ...tab, label: `第 ${tab.label} 題` }))}
+                  className="min-w-0 flex-1 [&_select]:pl-2 [&_select]:pr-6 [&_select]:text-ui [&_svg]:right-1.5"
+                  onChange={(e) => select(Number(e.currentTarget.value), null)}
+                />
+                <Button
+                  size="lg"
+                  icon={ChevronRight}
+                  aria-label="下一組"
+                  disabled={group === groupCount}
+                  className="size-(--tap) shrink-0 p-0"
+                  onClick={() => select(group + 1, null)}
+                />
               </div>
+            </>
+          )}
+          <Select
+            label="每頁題數"
+            hideLabel
+            value={String(pageSize)}
+            className="shrink-0 [&_select]:pl-2 [&_select]:pr-6 [&_select]:text-ui sm:[&_select]:min-h-8 [&_svg]:right-1.5"
+            onChange={(e) => changePageSize(e.currentTarget.value)}
+          >
+            {PAGED_PAGE_SIZES.map((size) => (
+              <option key={size} value={size}>每頁 {size} 題</option>
             ))}
-            <div className="mt-2 flex justify-between gap-2">
-              {g > 1 && (
-                <Button size="lg" icon={ChevronLeft} className="px-3 sm:px-6" onClick={() => select(g - 1, null)}>
-                  上一組（{groupLabel(g - 1, items.length, pageSize)}）
-                </Button>
-              )}
-              {g < groupCount ? (
-                <Button size="lg" iconEnd={ChevronRight} className="ml-auto px-3 sm:px-6" onClick={() => select(g + 1, null)}>
-                  下一組（{groupLabel(g + 1, items.length, pageSize)}）
-                </Button>
-              ) : (
-                <Button variant="plain" size="lg" className="px-3 sm:px-6" onClick={() => select(1, null)}>
-                  回到第一組
-                </Button>
+          </Select>
+        </div>
+        {groupCount > 1 && (
+          <>
+            <button
+              type="button"
+              aria-expanded={gridOpen}
+              aria-controls="qgroup-grid"
+              onClick={() => setGridOpen((open) => !open)}
+              className={cn("mb-2 flex min-h-(--tap) w-full items-center justify-between gap-2 rounded-btn border border-line bg-card px-3 text-ui font-medium text-subj-deep sm:hidden", FOCUS)}
+            >
+              題號方格（{items.length} 題）
+              <ChevronDown size={16} aria-hidden className={cn(gridOpen && "rotate-180")} />
+            </button>
+            <div id="qgroup-grid" className={cn(!gridOpen && "hidden", "sm:block")}>
+              <div
+                role="group"
+                aria-label="題號"
+                className="mb-3 grid grid-cols-[repeat(auto-fill,minmax(2rem,1fr))] gap-1"
+              >
+                {items.map((item, i) => {
+                  const status = statuses[item.id] ?? "none";
+                  const inGroup = groupForQuestionIndex(i, pageSize) === group;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-label={`第 ${i + 1} 題，${STATUS_LABELS[status]}`}
+                      aria-current={inGroup ? "true" : undefined}
+                      onClick={() => select(groupForQuestionIndex(i, pageSize), item.id)}
+                      className={cn(
+                        "flex h-8 items-center justify-center rounded-chip border text-meta tabular-nums transition-colors hover:brightness-95",
+                        FOCUS,
+                        STATUS_STYLES[status],
+                        inGroup ? "border-subj-accent font-semibold" : "border-line",
+                      )}
+                    >
+                      {i + 1}
+                    </button>
+                  );
+                })}
+              </div>
+              {showStatusLegend && (
+                <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-muted">
+                  {(["correct", "wrong", "none"] as const).map((s) => (
+                    <span key={s} className="inline-flex items-center gap-1.5">
+                      <span aria-hidden className={cn("inline-block size-3 rounded-chip border border-line", STATUS_STYLES[s])} />
+                      {STATUS_LABELS[s]}
+                    </span>
+                  ))}
+                </p>
               )}
             </div>
-          </div>
-        );
-      })}
+          </>
+        )}
+      </div>
+
+      <div
+        role={groupCount > 1 ? "tabpanel" : undefined}
+        id={groupCount > 1 ? `qgroup-panel-${group}` : undefined}
+        aria-labelledby={groupCount > 1 ? `qgroup-${group}` : undefined}
+      >
+        {items.map((item, index) => (
+          mountedIds.has(item.id) && (
+            <div
+              key={item.id}
+              id={`q-${item.id}`}
+              hidden={groupForQuestionIndex(index, pageSize) !== group}
+              className="scroll-mt-[calc(4rem+var(--chrome-top))]"
+            >
+              {item.node}
+            </div>
+          )
+        ))}
+      </div>
+      {groupCount > 1 && (
+        // 手機頁尾留出回到頂端浮鈕的空間，避免它遮住右側換組按鈕。
+        <div className="mt-2 flex justify-between gap-2 pb-16 md:pb-0">
+          {group > 1 && (
+            <Button size="lg" icon={ChevronLeft} className="px-3 sm:px-6" onClick={() => select(group - 1, null)}>
+              上一組（{groupLabel(group - 1, items.length, pageSize)}）
+            </Button>
+          )}
+          {group < groupCount ? (
+            <Button size="lg" iconEnd={ChevronRight} className="ml-auto px-3 sm:px-6" onClick={() => select(group + 1, null)}>
+              下一組（{groupLabel(group + 1, items.length, pageSize)}）
+            </Button>
+          ) : (
+            <Button variant="plain" size="lg" className="px-3 sm:px-6" onClick={() => select(1, null)}>
+              回到第一組
+            </Button>
+          )}
+        </div>
+      )}
     </StatusContext.Provider>
   );
 }
