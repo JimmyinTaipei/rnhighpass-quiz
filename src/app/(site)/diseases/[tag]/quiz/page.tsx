@@ -39,7 +39,7 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
   if (show !== "all") selfQuery.set("show", show);
   const selfHref = `/diseases/${encodeURIComponent(tag)}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`;
   const user = await getCurrentUser();
-  if (!user) return <LoginRequired />;
+  if (!user && show !== "all") return <LoginRequired />;
 
   const [all, globalScope, devMode] = await Promise.all([
     getQuestionsByDiseaseTag(tag),
@@ -97,7 +97,7 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
         questions={questions}
         knowledgeByQuestion={knowledgeForQuestions(questions.map((q) => q.id))}
         isLoggedIn={!!user}
-        userId={user.id}
+        userId={user?.id ?? null}
         devMode={devMode}
         reviewHref={backHref}
         reviewLabel="回到疾病頁"

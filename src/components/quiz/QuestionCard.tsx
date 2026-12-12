@@ -97,8 +97,8 @@ export interface QuestionCardProps {
   reveal?: boolean;
   /** 受控時的選項順序(外層要知道順序，快捷鍵 1–4 才對得到畫面上的位置) */
   optionOrder?: readonly OptionKey[];
-  /** 受控模式由外層決定的第一次答錯登入提示（H-4） */
-  showWrongLoginHint?: boolean;
+  /** 臨時測驗的作答與成績卡固定為訪客，不接手其他分頁的登入。 */
+  guestQuiz?: boolean;
   /** 管理者預覽待發布修訂模式：照預覽答案批改但不呼叫 submitAnswers、不進 outbox（18b #10） */
   previewMode?: boolean;
   /** 是否在題卡左上角（題號旁）顯示「不確定」小標；作答前、答對橘色，答錯改灰色（unsureMuted，不能切換） */
@@ -133,7 +133,7 @@ export function QuestionCard({
   onSelect,
   reveal,
   optionOrder,
-  showWrongLoginHint: showWrongLoginHintProp = false,
+  guestQuiz = false,
   previewMode = false,
   unsureBadge = false,
   unsureMuted = false,
@@ -143,8 +143,8 @@ export function QuestionCard({
   const viewer = useViewer();
   const pathname = usePathname();
   const viewerReady = !viewer.loading;
-  const isLoggedIn = isLoggedInProp || viewer.loggedIn;
-  const effectiveUserId = userIdProp ?? viewer.userId;
+  const isLoggedIn = !guestQuiz && (isLoggedInProp || viewer.loggedIn);
+  const effectiveUserId = guestQuiz ? null : userIdProp ?? viewer.userId;
   const devMode = devModeProp || viewer.devMode;
   const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
@@ -337,7 +337,7 @@ export function QuestionCard({
         </div>
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
           <ReportButton questionId={question.id} targetLabel={question.source_text} />
-          <FavoriteButton questionId={question.id} />
+          <FavoriteButton questionId={question.id} guestQuiz={guestQuiz} />
         </div>
       </div>
 
@@ -521,7 +521,7 @@ export function QuestionCard({
                 </div>
               )}
 
-              {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
+              {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && localWrongLoginHint && (
                 <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
                   {LOGIN_HINT_COPY.wrong}
                 </p>

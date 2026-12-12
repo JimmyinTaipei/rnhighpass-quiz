@@ -29,6 +29,8 @@ interface WrongQuestionListProps {
   previewMode?: boolean;
   /** W1：登入且非預覽模式時顯示錯因標記 */
   canMark?: boolean;
+  /** 臨時測驗只提供登入提示，不接受標記。 */
+  guestQuiz?: boolean;
   marksById?: Record<string, number>;
   priorWrongCounts?: Record<string, number>;
   onChangeMarks?: (questionId: string, nextMarks: number) => void;
@@ -51,6 +53,7 @@ export function WrongQuestionList({
   devMode,
   previewMode,
   canMark = false,
+  guestQuiz = false,
   marksById,
   priorWrongCounts,
   onChangeMarks,
@@ -167,12 +170,13 @@ export function WrongQuestionList({
                         question={q}
                         mode="quiz"
                         isLoggedIn={false}
+                        guestQuiz={guestQuiz}
                         revealAnswer={choice ?? undefined}
                         knowledge={knowledgeByQuestion?.[q.id]}
                         devMode={devMode}
                         previewMode={previewMode}
                         belowOptions={
-                          canMark && onChangeMarks ? (
+                          (canMark || guestQuiz) && onChangeMarks ? (
                             <ErrorMarkBar
                               marks={marksById?.[q.id] ?? 0}
                               onChange={(nextMarks) => onChangeMarks(q.id, nextMarks)}
