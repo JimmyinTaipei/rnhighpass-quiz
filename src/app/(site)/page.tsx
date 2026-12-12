@@ -247,9 +247,9 @@ export default async function Home(props: PageProps<"/">) {
               ].map(([label, total]) => ({ label: String(label), total: Number(total) })),
             }}
             weak={[
-              { id: 1, label: "藥理 Ch03 自主神經藥物", wrong: 8 },
-              { id: 2, label: "內外 Ch05 呼吸系統", wrong: 6 },
-              { id: 3, label: "基護 Ch02 生命徵象", wrong: 4 },
+              { id: 1, subjectName: "藥理", group: "BM", label: "Ch03 自主神經藥物", wrong: 8 },
+              { id: 2, subjectName: "內外", group: "MS", label: "Ch05 呼吸系統", wrong: 6 },
+              { id: 3, subjectName: "基護", group: "FA", label: "Ch02 生命徵象", wrong: 4 },
             ]}
           />
         ) : showMember && !wasRedirected ? (

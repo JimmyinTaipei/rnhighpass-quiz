@@ -33,7 +33,9 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
 
   const weak: WeakRow[] = dashboard.weakChapters.slice(0, 3).map((c) => ({
     id: c.chapterId,
-    label: `${c.subjectName} ${c.label}`,
+    subjectName: c.subjectName,
+    group: c.group,
+    label: c.label,
     wrong: c.wrongQuestions,
   }));
 
@@ -56,7 +58,7 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
           isLoggedIn
           dueCount={review.due.length}
           dueNote={describeDueBreakdown(review.due)}
-          weak={weak[0] ? { id: weak[0].id, label: weak[0].label, wrong: weak[0].wrong } : null}
+          weak={weak[0] ? { id: weak[0].id, label: `${weak[0].subjectName} ${weak[0].label}`, wrong: weak[0].wrong } : null}
           plan={national}
           answerEntries={scopedEntries}
           dateLabel={homeDateLabel(todayIso)}
