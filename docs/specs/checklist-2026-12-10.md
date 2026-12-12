@@ -47,7 +47,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | 順序 | 項目 | 備註 |
 | --- | --- | --- |
 | 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，可和功能線交錯；第一批可提早在 12-14 |
-| 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：規格中→待製作）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見[整批回報](reports/report-batch-u1.md)） |
+| 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見[整批回報](reports/report-batch-u1.md)） |
 | 9 | 表格合併 ① 一對二 25 張 ② 不合併 62 張；`table-merge check` 100 筆不一致 | 發布後 |
 | 10 | 國考趨勢分析頁 | 發布後，計畫在 exam-trends-plan |
 

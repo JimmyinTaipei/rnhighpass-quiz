@@ -29,3 +29,20 @@
 沒有合併或部署，未跑 build，未操作線上 Cloudflare 資源，未寫正式 Supabase。保留主站 database_id 佔位字串，exam 無 NOTES_DB。本機 3200 已關閉，.next 已刪除，暫時測試入口與跨頁測試資料已撤下，保留 worktree 供審查
 
 下一步由 Opus 審查及安排登入實測，部署準備照規格第十三節進行。收工磁碟約剩 2.8 GiB，尚未達規格部署空間。沒有需要製作者先決定的阻塞事項
+
+## 審查
+
+2026-12-12 Opus（非製作者）：**通過，已合併 main**
+
+1. 權限：每個 action 經 `withNotes` → `canUseNotes`（dev mode＋admin、模擬考站關閉），user_id 只從 `getCurrentUser()` 取；client 端非 dev mode 不建 store、不發請求 ✅
+2. SQL：讀、改、刪全部帶 `user_id = ?`；額度條件放在 INSERT／UPDATE 本身，觸發器維持 `note_usage`，改小一律允許 ✅
+3. 刪除：Supabase RPC 成功後清 D1 三張表，失敗回「請再按一次」，binding 不存在略過 ✅
+4. 渲染：自寫解析器、無 `dangerouslySetInnerHTML`；格式測試 13 項本機重跑通過 ✅
+5. QuestionCard：只把詳解包進分頁，顯示條件等價，作答流程未動 ✅
+6. 抽看截圖：三色深色模式、收藏本展開、額度兩種文案 ✅
+
+附條件／之後處理：
+- 收藏本每列標題目前是題目 id（例 105-1-基醫-1），規格寫「113-2 內外 第 12 題」的可讀格式；使用者實測時一起看要不要改
+- `wrangler.jsonc` 的 `database_id` 仍是佔位字串：**下一次部署前必須先建 D1 並套 migration（規格第十三節），否則部署會失敗**
+- `next dev` 會多啟動本機 D1 模擬，8 GB Mac 留意記憶體
+- 額度文案：使用者看 ua-quota-a（按題）／ua-quota-b（按則）決定
