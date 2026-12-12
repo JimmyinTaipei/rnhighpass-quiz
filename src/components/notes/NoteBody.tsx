@@ -1,10 +1,51 @@
-import { parseNote, type Color } from "@/lib/notes/format";
+import { normalizeHex, parseNote, type Color, type Preset } from "@/lib/notes/format";
+import { readable } from "@/lib/notes/contrast";
 
-export const ink: Record<Color, string> = {
+export const ink: Record<Preset, string> = {
   紅: "text-note-red",
   藍: "text-note-blue",
   綠: "text-note-green",
 };
+
+export function noteInk(color: Color) {
+  const hex = normalizeHex(color);
+  return hex
+    ? { color: "light-dark(" + readable(hex, "light") + ", " + readable(hex, "dark") + ")" }
+    : { className: ink[color as Preset] };
+}
+
+export function block(prefix: string): {
+  tag: "p" | "h1" | "h2" | "h3" | "blockquote";
+  style: string;
+  number?: string;
+} {
+  switch (prefix) {
+    case "# ":
+      return { tag: "h1", style: "text-display font-bold" };
+    case "## ":
+      return { tag: "h2", style: "text-title font-bold" };
+    case "### ":
+      return { tag: "h3", style: "text-body font-bold" };
+    case "> ":
+      return { tag: "blockquote", style: "border-l-2 border-blue-accent pl-3" };
+    case "":
+      return { tag: "p", style: "" };
+    default: {
+      const indent = prefix.startsWith(" ") ? "ml-10" : "ml-5";
+      const wide = prefix.trim().length > 3;
+      const numberIndent = prefix.startsWith(" ") ? (wide ? "ml-32" : "ml-12") : wide ? "ml-28" : "ml-7";
+      return /\d/.test(prefix)
+        ? {
+            tag: "p",
+            style:
+              numberIndent +
+              " relative before:absolute before:right-full before:pr-1 before:whitespace-nowrap before:content-[attr(data-number)]",
+            number: prefix.trim(),
+          }
+        : { tag: "p", style: indent + " list-item list-disc" };
+    }
+  }
+}
 
 export function updatedAt(ms: number) {
   const d = new Date(ms + 8 * 3600000);
@@ -13,17 +54,28 @@ export function updatedAt(ms: number) {
 
 export function NoteBody({ body }: { body: string }) {
   return (
-    <div className="min-w-0 flex-1 whitespace-pre-wrap text-body text-ink [overflow-wrap:anywhere]">
-      {parseNote(body).map(({ bullet, runs }, i) => (
-        <div key={i} className={bullet ? "ml-5 list-item list-disc" : undefined}>
-          {!runs.length && <br />}
-          {runs.map(({ text, bold, color }, j) => (
-            <span key={j} className={color && ink[color]}>
-              {bold ? <strong>{text}</strong> : text}
-            </span>
-          ))}
-        </div>
-      ))}
+    <div className="min-w-0 flex-1 whitespace-pre-wrap bg-card text-body text-ink [overflow-wrap:anywhere]">
+      {parseNote(body).map(({ prefix, runs }, i) => {
+        const { tag: Tag, style, number } = block(prefix);
+        return (
+          <Tag key={i} className={style} data-number={number}>
+            {!runs.length && <br />}
+            {runs.map(({ text, bold, italic, color }, j) => {
+              const attrs = color && noteInk(color);
+              const content = italic ? <em>{text}</em> : text;
+              return (
+                <span
+                  key={j}
+                  className={attrs?.className}
+                  style={attrs?.color ? { color: attrs.color } : undefined}
+                >
+                  {bold ? <strong>{content}</strong> : content}
+                </span>
+              );
+            })}
+          </Tag>
+        );
+      })}
     </div>
   );
 }

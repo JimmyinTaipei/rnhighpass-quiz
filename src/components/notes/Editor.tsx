@@ -4,36 +4,59 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Fragment, Schema, Slice } from "prosemirror-model";
 import { EditorState, type Command } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
-import { baseKeymap, toggleMark } from "prosemirror-commands";
+import { baseKeymap, chainCommands, toggleMark } from "prosemirror-commands";
 import { keymap } from "prosemirror-keymap";
 import { history, redo, undo } from "prosemirror-history";
-import { Bold, List, Type } from "lucide-react";
-import { Button, IconButton } from "@/components/ui/primitives";
-import { colors, parseNote, plainNote, serializeNote, type Color, type Line } from "@/lib/notes/format";
-import { ink } from "./NoteBody";
+import { InputRule, inputRules, undoInputRule } from "prosemirror-inputrules";
+import {
+  Bold,
+  Italic,
+  List,
+  ListOrdered,
+  Quote,
+  Ellipsis,
+  Palette,
+  IndentIncrease,
+  IndentDecrease,
+} from "lucide-react";
+import { Button, IconButton, Select, Textarea } from "@/components/ui/primitives";
+import { blockPattern, parseNote, plainNote, serializeNote, type Color, type Line } from "@/lib/notes/format";
+import { ColorMenu } from "./ColorMenu";
+import { block, noteInk } from "./NoteBody";
 
 const schema = new Schema({
   nodes: {
     doc: { content: "paragraph+" },
     paragraph: {
       content: "text*",
-      attrs: { bullet: { default: false } },
-      toDOM: (n) => ["p", { class: n.attrs.bullet ? "ml-5 list-item list-disc" : "" }, 0],
+      attrs: { prefix: { default: "" } },
+      toDOM(n) {
+        const { tag, style, number } = block(n.attrs.prefix);
+        return [tag, { class: style, "data-number": number }, 0];
+      },
     },
     text: { inline: true },
   },
   marks: {
-    color: { attrs: { name: {} }, toDOM: (m) => ["span", { class: ink[m.attrs.name as Color] }, 0] },
+    color: {
+      attrs: { name: {} },
+      toDOM(m) {
+        const { className, color } = noteInk(m.attrs.name);
+        return ["span", color ? { style: "color:" + color } : { class: className }, 0];
+      },
+    },
+    italic: { toDOM: () => ["em", 0] },
     bold: { toDOM: () => ["strong", 0] },
   },
 });
 
 function paragraph(line: Line) {
   return schema.nodes.paragraph.create(
-    { bullet: line.bullet },
+    { prefix: line.prefix },
     line.runs.map((run) =>
       schema.text(run.text, [
         ...(run.color ? [schema.marks.color.create({ name: run.color })] : []),
+        ...(run.italic ? [schema.marks.italic.create()] : []),
         ...(run.bold ? [schema.marks.bold.create()] : []),
       ]),
     ),
@@ -43,11 +66,12 @@ function paragraph(line: Line) {
 function markdown(state: EditorState) {
   const lines: Line[] = [];
   state.doc.forEach((p) => {
-    const line: Line = { bullet: p.attrs.bullet, runs: [] };
+    const line: Line = { prefix: p.attrs.prefix, runs: [] };
     p.forEach((n) =>
       line.runs.push({
         text: n.text!,
         bold: !!schema.marks.bold.isInSet(n.marks),
+        italic: !!schema.marks.italic.isInSet(n.marks),
         color: schema.marks.color.isInSet(n.marks)?.attrs.name,
       }),
     );
@@ -56,16 +80,55 @@ function markdown(state: EditorState) {
   return serializeNote(lines);
 }
 
-const bullet: Command = (state, dispatch) => {
-  const { from, to, $from } = state.selection;
-  const value = !$from.parent.attrs.bullet;
-  const tr = state.tr;
-  state.doc.nodesBetween(from, to, (n, pos) => {
-    if (n.isTextblock) tr.setNodeMarkup(pos, undefined, { bullet: value });
-  });
-  dispatch?.(tr);
+function setPrefix(prefix: string): Command {
+  return (state, dispatch) => {
+    const { from, to } = state.selection;
+    const tr = state.tr;
+    let number = 1;
+    state.doc.nodesBetween(from, to, (n, pos) => {
+      if (n.isTextblock)
+        tr.setNodeMarkup(pos, undefined, {
+          prefix: prefix === "1. " ? number++ + ". " : prefix,
+        });
+    });
+    dispatch?.(tr);
+    return true;
+  };
+}
+
+const exitBlock: Command = (state, dispatch) => {
+  const { $from, empty } = state.selection;
+  return empty && !$from.parentOffset && !!$from.parent.attrs.prefix && setPrefix("")(state, dispatch);
+};
+
+const nextLine: Command = (state, dispatch) => {
+  const { $from, empty, from } = state.selection;
+  const prefix: string = $from.parent.attrs.prefix;
+  if (!prefix || !empty) return false;
+  if (!$from.parent.content.size) return exitBlock(state, dispatch);
+  const next = prefix.startsWith("#")
+    ? ""
+    : prefix.replace(/\d+/, (n) => String(Math.min(999999999, Number(n) + 1)));
+  dispatch?.(
+    state.tr.split(from, 1, [{ type: schema.nodes.paragraph, attrs: { prefix: next } }]).scrollIntoView(),
+  );
   return true;
 };
+
+const rules = [
+  new InputRule(new RegExp(blockPattern.source + "$"), (state, match, start, end) => {
+    const pos = state.doc.resolve(start);
+    if (pos.parentOffset) return null;
+    return state.tr.delete(start, end).setNodeMarkup(pos.before(), undefined, { prefix: match[0] });
+  }),
+  new InputRule(/(?<![\\*])(\*{1,2})([^*]+)\1$/, (state, match, start, end) => {
+    const mark = match[1].length === 2 ? schema.marks.bold : schema.marks.italic;
+    const marks = state.storedMarks ?? state.selection.$from.marks();
+    return state.tr
+      .replaceWith(start, end, schema.text(match[2], mark.create().addToSet(marks)))
+      .setStoredMarks(marks);
+  }),
+];
 
 function paint(name?: Color): Command {
   return (state, dispatch) => {
@@ -85,10 +148,7 @@ function paint(name?: Color): Command {
 }
 
 const bold = toggleMark(schema.marks.bold);
-const exitBullet: Command = (state, dispatch) => {
-  const { parent } = state.selection.$from;
-  return parent.attrs.bullet && !parent.content.size && bullet(state, dispatch);
-};
+const italic = toggleMark(schema.marks.italic);
 
 export default function Editor({
   initial,
@@ -108,9 +168,11 @@ export default function Editor({
   const root = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const [body, setBody] = useState(initial);
-  const [active, setActive] = useState<{ bold?: boolean; bullet?: boolean; color?: Color }>(() => {
-    const first = parseNote(initial)[0];
-    return { bullet: first.bullet, bold: first.runs[0]?.bold, color: first.runs[0]?.color };
+  const [raw, setRaw] = useState(false);
+
+  const [active, setActive] = useState(() => {
+    const { prefix, runs } = parseNote(initial)[0];
+    return { prefix, bold: !!runs[0]?.bold, italic: !!runs[0]?.italic, color: runs[0]?.color };
   });
   useEffect(() => {
     const editor = new EditorView(root.current!, {
@@ -118,13 +180,15 @@ export default function Editor({
         doc: schema.node("doc", null, parseNote(initial).map(paragraph)),
         plugins: [
           history(),
+          inputRules({ rules }),
           keymap({
             "Mod-z": undo,
             "Mod-y": redo,
             "Mod-Shift-z": redo,
             "Mod-b": bold,
-            Enter: exitBullet,
-            Backspace: exitBullet,
+            "Mod-i": italic,
+            Enter: nextLine,
+            Backspace: chainCommands(undoInputRule, exitBlock),
             "Shift-Enter": baseKeymap.Enter,
           }),
           keymap(baseKeymap),
@@ -139,10 +203,20 @@ export default function Editor({
       handlePaste(v, event) {
         const raw = event.clipboardData?.getData("text/plain") ?? "";
         if (raw) {
-          const nodes = raw
-            .split(/\r\n?|\n/)
-            .map((s) => paragraph({ bullet: false, runs: s ? [{ text: s }] : [] }));
-          v.dispatch(v.state.tr.replaceSelection(new Slice(Fragment.from(nodes), 1, 1)).scrollIntoView());
+          const lines = parseNote(raw);
+          const formatted = lines.some((l) => l.prefix || l.runs.some((r) => r.bold || r.italic || r.color));
+          const nodes = formatted
+            ? lines.map(paragraph)
+            : raw.split(/\r\n?|\n/).map((s) => paragraph({ prefix: "", runs: s ? [{ text: s }] : [] }));
+          const { $from, $to } = v.state.selection;
+          const tr = v.state.tr;
+          if (formatted && !$from.parentOffset && $to.parentOffset === $to.parent.content.size)
+            tr.replaceWith($from.before(), $to.after(), nodes);
+          else {
+            const open = lines[0].prefix ? 0 : 1;
+            tr.replaceSelection(new Slice(Fragment.from(nodes), open, 1));
+          }
+          v.dispatch(tr.scrollIntoView());
         }
         return true;
       },
@@ -160,7 +234,8 @@ export default function Editor({
         const marks = next.storedMarks ?? $from.marks();
         setActive({
           bold: !!schema.marks.bold.isInSet(marks),
-          bullet: $from.parent.attrs.bullet,
+          italic: !!schema.marks.italic.isInSet(marks),
+          prefix: $from.parent.attrs.prefix,
           color: schema.marks.color.isInSet(marks)?.attrs.name,
         });
       },
@@ -182,32 +257,33 @@ export default function Editor({
     command(v.state, v.dispatch, v);
     v.focus();
   }
+  function toggleMode() {
+    const v = view.current;
+    if (raw && v) {
+      v.dispatch(v.state.tr.replaceWith(0, v.state.doc.content.size, parseNote(body).map(paragraph)));
+      requestAnimationFrame(() => v.focus());
+    }
+    setRaw(!raw);
+  }
+
   const left = max - new TextEncoder().encode(body).length;
-  const tool = (label: string, command: Command, on: boolean, icon: ReactNode) => (
-    <IconButton
-      key={label}
-      label={label}
-      disabled={busy}
-      pressed={on}
-      className="size-11 after:inset-0"
-      onMouseDown={(e) => e.preventDefault()}
-      onClick={() => apply(command)}
-    >
-      {icon}
-    </IconButton>
-  );
   return (
     <div className="space-y-2" onKeyDown={(e) => e.stopPropagation()}>
-      <div className="rounded-btn border border-line-strong focus-within:border-blue-accent">
-        <div role="group" aria-label="筆記格式" className="flex flex-wrap items-center border-b border-line">
-          {tool("粗體", bold, !!active.bold, <Bold size={18} />)}
-          {tool("列點", bullet, !!active.bullet, <List size={18} />)}
-          {tool("預設字色", paint(), !active.color, <Type size={18} />)}
-          {colors.map((c) =>
-            tool(c + "色", paint(c), active.color === c, <Type size={19} className={ink[c]} />),
-          )}
-        </div>
-        <div ref={root} />
+      <div className="@container rounded-btn border border-line-strong bg-card focus-within:border-blue-accent">
+        <Toolbar busy={busy} raw={raw} active={active} run={apply} toggleMode={toggleMode} />
+        {raw && (
+          <Textarea
+            label="Markdown 原文"
+            hideLabel
+            autoFocus
+            disabled={busy}
+            rows={10}
+            value={body}
+            className="p-2 font-mono"
+            onChange={(e) => setBody(e.target.value)}
+          />
+        )}
+        <div hidden={raw} ref={root} />
       </div>
       {left < max * 0.15 && (
         <p role="status" className={left < 0 ? "text-meta text-incorrect-ink" : "text-meta text-ink-muted"}>
@@ -229,5 +305,126 @@ export default function Editor({
         </Button>
       </div>
     </div>
+  );
+}
+
+function Toolbar({
+  busy,
+  raw,
+  active,
+  run,
+  toggleMode,
+}: {
+  busy: boolean;
+  raw: boolean;
+  active: { prefix: string; bold: boolean; italic: boolean; color?: Color };
+  run: (command: Command) => void;
+  toggleMode: () => void;
+}) {
+  const [panel, setPanel] = useState<"more" | "color" | null>(null);
+  function apply(command: Command) {
+    setPanel(null);
+    run(command);
+  }
+  const { prefix } = active;
+  const numbered = /\d/.test(prefix);
+  const bullet = /[-*]/.test(prefix);
+  const quote = prefix === "> ";
+  const nested = prefix.startsWith(" ");
+
+  const tool = (label: string, command: Command, on: boolean, icon: ReactNode) => (
+    <IconButton
+      key={label}
+      label={label}
+      disabled={busy}
+      pressed={on}
+      className="size-11 after:inset-0"
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={() => apply(command)}
+    >
+      {icon}
+    </IconButton>
+  );
+  const extra = (
+    <>
+      <Select
+        label="標題"
+        hideLabel
+        disabled={busy}
+        value={prefix.startsWith("#") ? prefix : ""}
+        onChange={(e) => apply(setPrefix(e.target.value))}
+      >
+        <option value="">內文</option>
+        {["# ", "## ", "### "].map((p, i) => (
+          <option value={p} key={p}>
+            標題 {i + 1}
+          </option>
+        ))}
+      </Select>
+      {tool("編號列點", setPrefix(numbered ? "" : "1. "), numbered, <ListOrdered size={18} />)}
+      {tool("引用", setPrefix(quote ? "" : "> "), quote, <Quote size={18} />)}
+      {(bullet || numbered) &&
+        tool(
+          nested ? "減少縮排" : "增加縮排",
+          setPrefix(nested ? prefix.trimStart() : "  " + prefix),
+          nested,
+          nested ? <IndentDecrease size={18} /> : <IndentIncrease size={18} />,
+        )}
+    </>
+  );
+  return (
+    <>
+      <div
+        role="group"
+        aria-label="筆記格式"
+        className="flex flex-wrap items-center border-b border-line p-1"
+      >
+        {!raw && (
+          <>
+            {tool("粗體", bold, active.bold, <Bold size={18} />)}
+            {tool("斜體", italic, active.italic, <Italic size={18} />)}
+            {tool("列點", setPrefix(bullet ? "" : "- "), bullet, <List size={18} />)}
+            <div className="hidden items-center @lg:flex">{extra}</div>
+            <IconButton
+              label="字色"
+              disabled={busy}
+              className="size-11 after:inset-0"
+              aria-expanded={panel === "color"}
+              pressed={panel === "color"}
+              onClick={() => setPanel(panel === "color" ? null : "color")}
+            >
+              <Palette size={19} />
+            </IconButton>
+            <IconButton
+              label="更多"
+              disabled={busy}
+              className="size-11 after:inset-0 @lg:hidden"
+              aria-expanded={panel === "more"}
+              pressed={panel === "more"}
+              onClick={() => setPanel(panel === "more" ? null : "more")}
+            >
+              <Ellipsis size={19} />
+            </IconButton>
+          </>
+        )}
+        <Button
+          variant="gray"
+          className="ml-auto px-2"
+          disabled={busy}
+          aria-pressed={raw}
+          aria-label={raw ? "切換到格式編輯" : "切換到 Markdown 原文"}
+          onClick={() => {
+            setPanel(null);
+            toggleMode();
+          }}
+        >
+          Aa／MD
+        </Button>
+      </div>
+      {panel === "more" && (
+        <div className="flex flex-wrap items-center border-b border-line p-1 @lg:hidden">{extra}</div>
+      )}
+      {panel === "color" && !busy && <ColorMenu active={active.color} apply={(c) => apply(paint(c))} />}
+    </>
   );
 }

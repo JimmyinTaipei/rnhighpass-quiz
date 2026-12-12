@@ -1,7 +1,7 @@
 import { staticSource } from "@/lib/content/static-source";
 import { exportNotes } from "@/lib/notes/export";
 import type { Subject } from "@/lib/types";
-import { sample } from "./DemoNotes";
+import { sample } from "./sample";
 import { NotesBook } from "./NotesBook";
 
 export async function previewNotes() {

@@ -1,7 +1,7 @@
 import { chainPaperHref } from "../chain-store";
 import { staticSource } from "../content/static-source";
 import { sourceLabel } from "../question-label";
-import { parseNote } from "./format";
+import { parseNote, type Preset } from "./format";
 import type { Note } from "./repo";
 import { groupNotes } from "./collection";
 
@@ -11,7 +11,7 @@ function timestamp(ms: number) {
   return new Date(ms + 8 * 3600000).toISOString().slice(0, 16).replace("T", " ");
 }
 
-// 只有固定的色碼及格式產生標籤，原文不可變成 HTML、圖片或外部連結
+// 只有預設或格式驗證過的六碼 hex及格式產生標籤，原文不可變成 HTML、圖片或外部連結
 function literal(text: string) {
   return text
     .replaceAll("&", "&amp;")
@@ -22,23 +22,27 @@ function literal(text: string) {
 
 export function markdownBody(body: string) {
   return parseNote(body)
-    .map(({ bullet, runs }, i, lines) => {
+    .map(({ prefix, runs }, i, lines) => {
       const previous = lines[i - 1];
-      const separator = !previous
-        ? ""
-        : previous.bullet && !bullet
-          ? "\n\n"
-          : bullet || !previous.runs.length || !runs.length
-            ? "\n"
-            : "\\\n";
+      const list = /[-*\d]/.test(prefix);
+      const previousList = previous && /[-*\d]/.test(previous.prefix);
+      let separator = i ? "\n" : "";
+      if (previous?.runs.length && runs.length) {
+        if (!prefix && !previous.prefix) separator = "\\\n";
+        else if (!(list && previousList) && !(prefix === "> " && previous.prefix === "> "))
+          separator = "\n\n";
+      }
       return (
         separator +
-        (bullet ? "- " : "") +
+        prefix +
         runs
-          .map(({ text, bold, color }) => {
-            const safe = literal(text);
-            const content = bold ? "<strong>" + safe + "</strong>" : safe;
-            return color ? '<span style="color:' + light[color] + '">' + content + "</span>" : content;
+          .map(({ text, bold, italic, color }) => {
+            let content = literal(text);
+            if (italic) content = "<em>" + content + "</em>";
+            if (bold) content = "<strong>" + content + "</strong>";
+            if (!color) return content;
+            const hex = color.startsWith("#") ? color : light[color as Preset];
+            return '<span style="color:' + hex + '">' + content + "</span>";
           })
           .join("")
       );
