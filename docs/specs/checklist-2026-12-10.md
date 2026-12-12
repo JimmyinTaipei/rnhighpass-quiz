@@ -35,7 +35,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 | 順序 | 項目 | 為什麼排這裡 | 開工前要先有 |
 | --- | --- | --- | --- |
-| 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：待審，分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
+| 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
 | 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | 無 |
 | 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | Opus 先審查、寫規格 |
@@ -100,8 +100,8 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 ## 36 作答頁（Neon high）
 
 - [x] 1. **拿掉作答前的「不確定」與「送出」**，只留「不會，看答案」；選了答案就直接對答。對答後（答對也一樣）仍可標「不確定」。資料欄位不變（W1 的 uncertain 照用）
-- [ ] 2. 加回「離開並記錄已做的題目」：查 git 歷史當初拿掉的原因（記得是換裝置會錯亂），寫在報告；使用者認為機率低、要加回
-  （12-12 Codex：待審，分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
+- [x] 2. 加回「離開並記錄已做的題目」：查 git 歷史當初拿掉的原因（記得是換裝置會錯亂），寫在報告；使用者認為機率低、要加回
+  （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
 - [ ] 3. 檢討未登入可用範圍變小的地方，列出現況與可放寬的項目（守住 guest-scope-rule：存下來的要登入）
   （12-12 Codex B：已合併（Opus 抽看 12-12），分支 `codex-36-3`，commit `f3193190`，卡在使用者決定放寬範圍）[盤點](guest-scope-audit.md)｜[回報](reports/report-36-3.md)
 - [x] 4. 國考模擬預設梯次 → 115 年第三次（之後新梯次自動用最新）
@@ -179,8 +179,8 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 - [ ] D-4 後台改題同時存會互蓋（讀後整份寫回）、修改紀錄與待套用修改不在同一交易；只有站長一人，低優先
 - [x] D-5（12-11 Opus：趨勢卡加一行「只算主章題，不含跨章收錄」）章節頁「國考趨勢」只算主章、考點地圖含跨章，兩處題數不同 → 是否要在趨勢卡加註「主章題」
 - [x] D-6 小錯：收藏復原通知註解寫 5 秒、實際 6 秒；知識庫 README 寫基礎補充兩種模式、設定頁實際三種（收合、全部展開、隱藏）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
-- [ ] D-7 離開確認視窗：已登入立即顯示模式一律寫「作答已自動儲存」，沒看該題是否還在送出中或失敗（離線時提示太早）（`ChapterQuizRunner.tsx`）
-  （12-12 Codex：待審，分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
+- [x] D-7 離開確認視窗：已登入立即顯示模式一律寫「作答已自動儲存」，沒看該題是否還在送出中或失敗（離線時提示太早）（`ChapterQuizRunner.tsx`）
+  （12-12 Codex：已合併（Opus 審、0028 已套用正式庫 12-12，未部署），分支 codex-ae-2，commit 295bbc39，見 [回報](reports/report-ae.md)）
 - [x] D-8 問題回報：管理者頁面沒重整時按儲存，可能把學生剛「撤回」的回報改回其他狀態（更新沒帶原狀態條件；`updateReportStatus`）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
 - [x] D-9 登出：`signOut()` 回錯誤時沒檢查，仍照樣清本機資料與廣播登出（`LogoutButton.tsx`）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
 - [x] D-10 知識面板：開著時旋轉 iPad 或拉視窗越過 768px，不會在彈窗／底部面板之間切換（只在打開時判斷一次；`KnowledgePanel.tsx`）（12-11 Sonnet：已合併（Opus 審過 12-11），分支 sonnet-E4，commit 2655ce17）
