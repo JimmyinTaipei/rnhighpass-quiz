@@ -1,17 +1,16 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { FileText } from "lucide-react";
 import { PaperGrid, type PaperGridCell } from "@/components/plan/PaperGrid";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
 import { scopeRangeLabel } from "@/lib/global-scope";
-import { examPaperBrowseHref, paperKeyFromSittingGroup } from "@/lib/plans";
+import { paperKeyFromSittingGroup } from "@/lib/plans";
 import { usePreferences } from "@/lib/preferences";
 import { isFiltering, matchesSittingKey, type SittingFilter } from "@/lib/sitting-filter";
-import { EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/subject-groups";
+import { EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import { useIsClient } from "@/lib/use-is-client";
-import { useShowOverallProgress } from "@/lib/use-overall-progress";
 
 interface ExamsGridViewProps {
   /** 全題庫梯次（新到舊，使用 sittingKey 如 '115-3'、'106-2m'） */
@@ -20,8 +19,8 @@ interface ExamsGridViewProps {
   cells: Record<string, PaperGridCell>;
   /** server 從 cookie 讀到的全域題目範圍；null＝全部 */
   initialScope: SittingFilter | null;
-  /** 是否顯示個人完成比例（已登入或開發預覽） */
-  showProgress: boolean;
+  /** 開發預覽也會呈現登入後的方格介面 */
+  isLoggedIn: boolean;
   /** 僅限本機開發預覽時顯示提示條 */
   isDemo?: boolean;
 }
@@ -36,19 +35,18 @@ function hasStoredPreferences(): boolean {
 
 /**
  * 歷年考題頁 `/exams` 主內容（B-1）：
- * - 共用 <PaperGrid mode="browse" />，點任一考卷直接進入 /exams/[paper]/[group]
+ * - 共用 PaperGrid，登入後點考卷開選單，訪客直接瀏覽
  * - 套用全域題目範圍（cookie＋prefs:v1 同步）；範圍外梯次預設收起可展開
  */
 export function ExamsGridView({
   sittingsDesc,
   cells,
   initialScope,
-  showProgress,
+  isLoggedIn,
   isDemo = false,
 }: ExamsGridViewProps) {
   const isClient = useIsClient();
   const prefs = usePreferences();
-  const showOverallProgress = useShowOverallProgress();
 
   // 若瀏覽器端有存 prefs:v1（跨分頁或由設定頁切換），即時套用；否則沿用 server 讀到的 cookie 範圍
   const effectiveScope: SittingFilter | null =
@@ -72,11 +70,6 @@ export function ExamsGridView({
     }
     return count;
   }, [inScopeSittings, sittingsDesc, cells]);
-
-  const getBrowseHref = useCallback(
-    (sitting: string, group: ExamGroupId) => examPaperBrowseHref(sitting, group),
-    [],
-  );
 
   const rangeText = scopeRangeLabel(effectiveScope, sittingsAsc);
   const shownSittingCount =
@@ -126,13 +119,12 @@ export function ExamsGridView({
           </div>
           <Card padding="md">
             <PaperGrid
-              mode="browse"
+              mobileLayout="cards"
               sittings={sittingsDesc}
               groups={EXAM_GROUP_ORDER}
               cells={cells}
               inScopeSittings={inScopeSittings}
-              showProgress={showProgress && showOverallProgress}
-              getBrowseHref={getBrowseHref}
+              isLoggedIn={isLoggedIn}
             />
           </Card>
         </section>

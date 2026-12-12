@@ -52,7 +52,7 @@ export default async function ExamsPage(props: PageProps<"/exams">) {
           sittingsDesc={sittingsDesc}
           cells={cells}
           initialScope={globalScope}
-          showProgress
+          isLoggedIn
           isDemo
         />
       </main>
@@ -71,7 +71,7 @@ export default async function ExamsPage(props: PageProps<"/exams">) {
         sittingsDesc={sittingsDesc}
         cells={cells}
         initialScope={globalScope}
-        showProgress={Boolean(user)}
+        isLoggedIn={Boolean(user)}
       />
     </main>
   );
