@@ -1,3 +1,4 @@
+import { clearKey } from "./ai/key-store";
 import { clearOutbox, type StorageLike } from "./answer-outbox";
 import { clearUserMockExamStorage, type KeyedStorageLike } from "./mock-exam/session";
 import { clearReadingPositions } from "./reading-position";
@@ -44,6 +45,7 @@ export function clearLocalActivityOnLogout(options?: {
   sessionStorage?: RemovableStorageLike | null;
 }): void {
   if (options) {
+    clearKey(options.localStorage ?? null);
     for (const key of LOGOUT_CLEAR_LOCAL_KEYS) {
       try {
         options.localStorage?.removeItem(key);
@@ -63,6 +65,7 @@ export function clearLocalActivityOnLogout(options?: {
 
   if (typeof window === "undefined") return;
 
+  clearKey();
   // 先走各 store 自己的 clear，立即通知 useSyncExternalStore 訂閱元件（首頁繼續、繼續閱讀等）
   clearRecentQuizzes();
   clearReadingPositions();

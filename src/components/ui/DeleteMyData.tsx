@@ -6,6 +6,8 @@ import {
   formatDeleteError,
 } from "@/lib/account-guard";
 import { deleteMyData } from "@/lib/actions";
+import { reconcileKey } from "@/lib/ai/key-store";
+import { clearUsage } from "@/lib/ai/usage";
 import { clearOutbox } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { clearEndedPromptHistory } from "@/lib/plan-ended-prompt";
@@ -107,6 +109,8 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                     // 先比對撤銷該帳號已承接的訪客模擬考副本與 adopt intent（16c #8），再清該帳號存檔與進度快取（16c #9）
                     if (res.userId) {
                       revokeAdoptedGuestSessionsForUser(res.userId);
+                      reconcileKey(null, res.userId);
+                      clearUsage(res.userId);
                       clearOutbox(res.userId);
                       clearUserMockExamStorage(res.userId);
                       clearAnswerProgressCache(res.userId);
@@ -134,6 +138,7 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
           會永久刪除你的
           <strong className="font-semibold text-ink-strong">
             作答紀錄、錯題本、收藏與考試目標
+            {viewer.devMode && viewer.admin && "、個人筆記（含 AI 筆記）及本機 AI 金鑰、預算與用量"}
           </strong>
           ，無法復原。確定的話請輸入「刪除」
         </p>

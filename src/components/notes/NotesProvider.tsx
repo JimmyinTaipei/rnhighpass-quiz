@@ -16,6 +16,7 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
 import { NOTES_PUBLIC } from "@/lib/notes/config";
 import { getMyNotedQuestionIds, getQuestionNotes } from "@/lib/notes/actions";
+import type { Question } from "@/lib/types";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 
@@ -106,17 +107,35 @@ export function NotesProvider({ children, demo }: { children: ReactNode; demo?: 
   return <Context.Provider value={store}>{children}</Context.Provider>;
 }
 
-export function Explanation({ questionId, children }: { questionId: string; children: ReactNode }) {
+export function Explanation({
+  questionId,
+  question,
+  children,
+}: {
+  questionId: string;
+  question?: Question;
+  children: ReactNode;
+}) {
   const store = useContext(Context);
   if (!store) return children;
   return (
-    <Panels key={store.owner + questionId} store={store} id={questionId}>
+    <Panels key={store.owner + questionId} store={store} id={questionId} question={question}>
       {children}
     </Panels>
   );
 }
 
-function Panels({ store, id, children }: { store: Store; id: string; children: ReactNode }) {
+function Panels({
+  store,
+  id,
+  question,
+  children,
+}: {
+  store: Store;
+  question?: Question;
+  id: string;
+  children: ReactNode;
+}) {
   const prefix = useId();
   const [tab, setTab] = useState(store.preview?.state && store.preview.state !== "quiz" ? "notes" : "answer");
   const [opened, setOpened] = useState(tab === "notes");
@@ -156,7 +175,7 @@ function Panels({ store, id, children }: { store: Store; id: string; children: R
       </div>
       {opened && (
         <div role="tabpanel" aria-labelledby={prefix + "-notes"} hidden={tab !== "notes"}>
-          <QuestionNotes store={store} id={id} />
+          <QuestionNotes store={store} id={id} question={question} />
         </div>
       )}
     </>

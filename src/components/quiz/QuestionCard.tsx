@@ -412,7 +412,7 @@ export function QuestionCard({
       )}
 
       {revealed && (
-        <Explanation questionId={question.id}>
+        <Explanation questionId={question.id} question={question}>
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button
               type="button"

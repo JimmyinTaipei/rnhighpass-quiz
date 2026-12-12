@@ -69,7 +69,7 @@ export async function exportNotes(notes: Note[]) {
       if (q) lines.push(literal(Array.from(q.stem.replace(/\s+/g, " ")).slice(0, 40).join("").trimEnd()), "");
       for (const item of group.items) {
         lines.push(
-          "建立於 " + timestamp(item.created_at) + " · 更新於 " + timestamp(item.updated_at),
+          "建立於 " + timestamp(item.created_at) + " · 更新於 " + timestamp(item.updated_at) + (item.ai_generated ? " · AI 產生" : ""),
           "",
           markdownBody(item.body),
           "",

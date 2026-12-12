@@ -4,18 +4,28 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { Ellipsis, Pencil, Plus, Trash2 } from "lucide-react";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
-import { Button, LinkButton } from "@/components/ui/primitives";
+import { Badge, Button, LinkButton } from "@/components/ui/primitives";
 import { Menu, Dialog, useToast } from "@/components/ui/overlays";
 import { deleteNote, saveNote } from "@/lib/notes/actions";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";
 import { NoteBody, updatedAt } from "./NoteBody";
+import type { Question } from "@/lib/types";
+import { AskAI } from "./AskAI";
 import { Quota } from "./Quota";
 
 const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
 
-export default function QuestionNotes({ store, id }: { store: Store; id: string }) {
+export default function QuestionNotes({
+  store,
+  id,
+  question,
+}: {
+  store: Store;
+  id: string;
+  question?: Question;
+}) {
   const guest = store.owner === "guest" || store.preview?.state === "guest";
   const [data, setData] = useState<{ notes: Note[]; usage: Usage }>();
   const [editing, setEditing] = useState<string | null>(store.preview?.state === "editing" ? "1" : null);
@@ -73,11 +83,11 @@ export default function QuestionNotes({ store, id }: { store: Store; id: string 
     setError("");
   }
 
-  async function save(body: string) {
+  async function save(body: string, aiGenerated = false) {
     setBusy(true);
     setError("");
     try {
-      const existing = notes.find((n) => n.id === editing);
+      const existing = aiGenerated ? undefined : notes.find((n) => n.id === editing);
       const now = Date.now();
       const result = store.preview
         ? {
@@ -92,7 +102,7 @@ export default function QuestionNotes({ store, id }: { store: Store; id: string 
             },
             usage: { ...usage, count: usage.count + (existing ? 0 : 1) },
           }
-        : await saveNote(id, body, existing?.id);
+        : await saveNote(id, body, existing?.id, aiGenerated);
       if (!result.ok) {
         if (result.reason === "quota") {
           store.update(id, notes, result.usage);
@@ -115,6 +125,7 @@ export default function QuestionNotes({ store, id }: { store: Store; id: string 
         result.usage,
       );
       edit(null);
+      return true;
     } catch {
       setError("儲存失敗，請確認網路連線後再試一次");
     } finally {
@@ -166,9 +177,10 @@ export default function QuestionNotes({ store, id }: { store: Store; id: string 
             form(note)
           ) : (
             <>
+              {!!note.ai_generated && <Badge className="mb-1">AI 產生</Badge>}
               <div className="flex items-start gap-2">
                 <NoteBody body={note.body} />
-                {editing === null && (
+                {editing === null && !busy && (
                   <Menu
                     label="筆記選單"
                     items={[
@@ -197,9 +209,20 @@ export default function QuestionNotes({ store, id }: { store: Store; id: string 
               </LinkButton>
             </>
           )}
-          <Button variant="gray" icon={Plus} disabled={full} onClick={() => edit("")}>
+          <Button variant="gray" icon={Plus} disabled={full || busy} onClick={() => edit("")}>
             新增筆記
           </Button>
+        </div>
+      )}
+      {question && !store.preview && (
+        <div hidden={editing !== null}>
+          <AskAI
+            uid={store.owner}
+            question={question}
+            busy={busy}
+            full={full || error === "quota"}
+            save={(body) => save(body, true)}
+          />
         </div>
       )}
       {error && error !== "quota" && (

@@ -201,7 +201,7 @@ export function NotesBook({
                               </span>
                             </span>
                             <span className="mt-1 line-clamp-2 whitespace-pre-line font-normal text-ink [overflow-wrap:anywhere] group-open:hidden">
-                              {row.preview}
+                              {row.previewAI && <Badge>AI 產生</Badge>} {row.preview}
                             </span>
                             <span className="mt-1 block text-meta font-normal text-ink-muted group-open:hidden">
                               {updatedAt(row.updated)}
@@ -212,6 +212,7 @@ export function NotesBook({
                         <div className="divide-y divide-line">
                           {row.items.map((n) => (
                             <div className="space-y-1 py-3" key={n.id}>
+                              {!!n.ai_generated && <Badge>AI 產生</Badge>}
                               <NoteBody body={n.body} />
                               <p className="text-meta text-ink-muted">{updatedAt(n.updated_at)}</p>
                             </div>

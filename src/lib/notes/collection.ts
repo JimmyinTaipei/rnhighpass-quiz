@@ -27,17 +27,18 @@ export function notePage(notes: Note[], filter: Filter) {
     const match = query
       ? group.items.find((note) => plainNote(note.body).toLowerCase().includes(query))
       : group.latest;
-    return match ? [{ ...group, preview: plainNote(match.body) }] : [];
+    return match ? [{ ...group, previewAI: !!match.ai_generated, preview: plainNote(match.body) }] : [];
   });
   const pages = Math.max(1, Math.ceil(hits.length / pageSize));
   const page = Math.max(1, Math.min(pages, Math.floor(filter.page) || 1));
   const rows = hits
     .slice((page - 1) * pageSize, page * pageSize)
-    .map(({ id, subject, latest, items, preview }) => ({
+    .map(({ id, subject, latest, items, previewAI, preview }) => ({
       id,
       subject,
       updated: latest.updated_at,
       items,
+      previewAI,
       preview,
     }));
   return { page, pages, total: hits.length, counts, rows };
