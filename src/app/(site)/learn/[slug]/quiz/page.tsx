@@ -34,7 +34,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
   if (!article) notFound();
   const wrongOnly = sp.pool === "wrong";
   const user = await getCurrentUser();
-  if (!user) return <LoginRequired />;
+  if (!user && wrongOnly) return <LoginRequired />;
 
   const stats = examStatsFor(slug);
   const allIds = stats?.ids ?? [];
@@ -111,7 +111,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
             slug,
           )}
           isLoggedIn={!!user}
-          userId={user.id}
+          userId={user?.id ?? null}
           devMode={devMode}
           reviewHref={backHref}
           reviewLabel="回到知識頁"

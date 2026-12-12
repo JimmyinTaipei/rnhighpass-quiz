@@ -66,7 +66,7 @@ export default async function ChapterQuizPage(
   if (urlFilter.from) selfQuery.set("from", urlFilter.from);
   if (urlFilter.to) selfQuery.set("to", urlFilter.to);
   const user = await getCurrentUser();
-  if (!user) return <LoginRequired />;
+  if (!user && (unansweredOnly || wrongOnly)) return <LoginRequired />;
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) notFound();
 
@@ -252,7 +252,7 @@ export default async function ChapterQuizPage(
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}
-        userId={user.id}
+        userId={user?.id ?? null}
         devMode={devMode}
         reviewHref={reviewHref}
         reviewLabel={reviewLabel}

@@ -48,7 +48,7 @@ function formatFailedTime(ts: number): string {
 
 /**
  * 掛在主站外框的待送出作答補送元件（S-2、16a、16c、18a）：
- * - 掛載時清除舊版未分帳號的 answers:outbox:v1 key
+ * - 確認已登入後清除舊版未分帳號的 answers:outbox:v1 key
  * - 已登入且自己帳號的 outbox 非空時才呼叫 submitAnswers，正常路徑 0 額外請求
  * - 暫時性錯誤不消耗 tries，改採指數退避（上限 10 分鐘）；開頁、online、回到前景與新進佇列時皆會排程補送
  * - 永久拒絕超過上限移入同帳號失敗清單（answers-outbox-failed:<uid>），顯示「有 N 題無法儲存」，點開可再試一次或刪除
@@ -105,8 +105,8 @@ export function AnswerOutboxSync() {
   }, [activeUserId, failedSnapshotRaw]);
 
   useEffect(() => {
-    clearLegacyOutbox();
-  }, []);
+    if (activeUserId) clearLegacyOutbox();
+  }, [activeUserId]);
 
   useEffect(() => {
     if (!activeUserId) return;

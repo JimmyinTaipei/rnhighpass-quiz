@@ -11,6 +11,8 @@ interface FavoriteButtonProps {
   /** 題目 id、知識頁 "slug"／"slug#段落id"，或 kind="table" 的 kb- 表格 id */
   questionId: string;
   kind?: FavoriteKind;
+  /** 臨時測驗以開場身分為準，即使其他分頁登入也不寫收藏。 */
+  guestQuiz?: boolean;
   /** 螢幕閱讀器與滑過提示用的對象名稱，例如「這一題」「這一頁」「這一段」 */
   label?: string;
   size?: number;
@@ -18,7 +20,7 @@ interface FavoriteButtonProps {
 }
 
 /** 收藏星號(題目卡右上角、知識頁標題與段落標題)。沒有 Provider 的地方(例如模擬考站)不渲染。 */
-export function FavoriteButton({ questionId, kind = "question", label = "這一題", size = 18, className = "" }: FavoriteButtonProps) {
+export function FavoriteButton({ questionId, guestQuiz = false, kind = "question", label = "這一題", size = 18, className = "" }: FavoriteButtonProps) {
   const favorites = useFavorites();
   const toast = useToast();
   const [loginOpen, setLoginOpen] = useState(false);
@@ -30,12 +32,13 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
   }, [hint]);
   if (!favorites) return null;
 
-  const active = favorites.isFavorite(questionId, kind);
+  const loggedIn = guestQuiz ? false : favorites.loggedIn;
+  const active = !guestQuiz && favorites.isFavorite(questionId, kind);
 
-  const actionLabel = favorites.loggedIn === null ? "正在確認登入狀態，請稍候" : active ? `取消收藏${label}` : `收藏${label}`;
+  const actionLabel = loggedIn === null ? "正在確認登入狀態，請稍候" : active ? `取消收藏${label}` : `收藏${label}`;
 
   const onClick = async () => {
-    if (favorites.loggedIn === false) {
+    if (loggedIn === false) {
       setLoginOpen(true);
       return;
     }
@@ -67,7 +70,7 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
         type="button"
         onClick={onClick}
         aria-pressed={active}
-        disabled={favorites.loggedIn === null || favorites.isPending(questionId, kind)}
+        disabled={loggedIn === null || (!guestQuiz && favorites.isPending(questionId, kind))}
         aria-label={actionLabel}
         title={actionLabel}
         className={`favorite-button relative rounded-btn p-1 transition-colors after:absolute after:-inset-2.5 after:content-[''] ${
@@ -85,6 +88,7 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
           </>
         }>
           登入後就能把{label}存進收藏本，換裝置也能查看
+          {guestQuiz && "。離開後這輪不會保存"}
         </Dialog>
       )}
       {hint && (

@@ -1,16 +1,13 @@
 // 路由權限相關的純函式。刻意不 import 任何 server-only 模組，
 // 因為 src/proxy.ts (Edge runtime) 與 Server Component 兩邊都要用。
 
-/** 需要登入才能使用的路徑：測驗模式、錯題管理、收藏本與統計。閱讀模式維持公開。 */
+/** 整條路徑都需要登入：刷題、錯題管理、收藏本與統計。閱讀模式維持公開。 */
 export function isProtectedPath(pathname: string): boolean {
   if (pathname === "/quiz" || pathname.startsWith("/quiz/")) return true;
   if (pathname === "/mistakes" || pathname.startsWith("/mistakes/")) return true;
   if (pathname === "/favorites" || pathname.startsWith("/favorites/")) return true;
   if (pathname === "/stats" || pathname.startsWith("/stats/")) return true;
-  // 章節「閱讀」頁公開，只有它底下的 /quiz 需要登入
-  if (pathname.startsWith("/chapters/") && pathname.endsWith("/quiz")) return true;
-  // 知識頁同理，只有「練相關題」需要登入
-  if (pathname.startsWith("/learn/") && pathname.endsWith("/quiz")) return true;
+  // 章節、疾病、知識測驗可臨時作答，各頁只攔需要帳號紀錄的題池。
   return false;
 }
 
