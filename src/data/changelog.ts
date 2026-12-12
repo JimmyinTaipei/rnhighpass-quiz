@@ -28,6 +28,14 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13",
+    date: "2026-12-13",
+    items: [
+      { text: "首頁與做題統計的「最需要加強的章節」前面加上科目標籤，「各科目前錯題」的長條改成各科自己的顏色", href: "/stats" },
+      { text: "疾病頁的題目清單，同一梯次會先照考科（基醫、基護行政、內外、產兒、精社）排，再照題號排", href: "/diseases" },
+    ],
+  },
+  {
     id: "2026-12-12-c",
     date: "2026-12-12",
     items: [
