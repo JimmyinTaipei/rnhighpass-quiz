@@ -40,10 +40,13 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | Codex 3 | F-3a 比較表／統計科目選法、搜尋梯次選反 | Codex Astra | **medium** | 照 F-2 抄、只改介面 | [f3a](f3a.md) |
 | Codex 4 | G-1a 訪客一致性小修＋回報帶題號 | Codex Astra | **medium** | 文案、提示樣式、預填網址 | [guest-g1](guest-g1.md) |
 | Codex 5 | G-1b 訪客臨時測驗 | Codex Astra | **high** | 動到作答流程，要擋住所有寫入路徑 | 同上 |
-| Codex 6 | U2 AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | 規格待寫（Opus，N-1 審完後） |
+| Codex 6 | U2a AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | [notes-u2](notes-u2.md)（12-12 Opus 寫完，含使用者 12-12 決定） |
+| Codex 7 | F-3b 弱點章節、各科錯題科目色＋39-B2 疾病頁同梯次先分科 | Codex Astra | **medium** | 照 token 與既有排序函式改 | [f3b](f3b.md) |
 | Neon 1 | C-2 知識頁高風險檢查（每批 10 篇） | Neon | **high** | 內容正確度，查核員要低幻覺；不可交 Astra | [c2-knowledge-check](c2-knowledge-check.md) |
 | Neon 2 | E-3 操作走查（含全新帳號） | Neon | **medium** | 照劇本走站記錄問題、不改程式 | external-review 第三節＋本檔最後一節 |
 | 之後 | 筆記內容裡的醫學正確度（U2 的 AI 提示詞是否「以考選部答案為準」） | Neon | **high** | 內容判斷 | 併入 U2 審查 |
+
+**12-12 使用者決定（Opus 接手後問的三件事）**：U1 額度文案維持「還能存幾則」（之後螢光筆、資料庫的筆記也共用額度）；F-3 只做 C1 的弱點章節、各科目前錯題改科目色，知識頁出處不做，P2、E1 先緩；39-B 同梯次先分科。U2 問法：預設按鈕＋可自己打一句＋快捷膠囊（為什麼不是（A）？）；CSP 先只記錄，測過沒問題就強制；U2b 教學頁等使用者試過 U2a 再做
 
 - 一個對話開一個等級：Codex 1→2 同一個對話（high）；3、4 開新對話用 medium；5、6 再開 high
 - Codex 3、4 可以接在 1、2 的分支後面，但等級不同就換對話，分支照接
@@ -59,7 +62,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | --- | --- | --- | --- |
 | 1 | **作答事件化**＋36-2 離開並記錄＋D-7 離開提示照實說（xhigh；[規格](answer-events-plan.md)） | 改作答資料格式、動資料庫，公開前做完最好；36-2、D-7 和它改同一個檔（`ChapterQuizRunner.tsx`），一起做才不會互撞；做完可根治 ideas-later 的兩個已知小錯 | 規格已寫（12-11）；**12-12 改交 Codex high**，分支 codex-ae-1 → codex-ae-2，migration 由 Opus 審、使用者同意後才套<br>（12-12 Codex：已合併（0028 已套用 12-12），分支 codex-ae-1 → codex-ae-2，commit 90e0dfa6／295bbc39，見 [回報](reports/report-ae.md)） |
 | 2 | 33b-1 返回時保留展開、詳解、位置；33b-2 疾病標籤小卡片 | 封測回饋、多頁共用 | 規格已寫（batch-33） |
-| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 [回報](reports/report-g1a.md)）<br>（12-12 Opus：已合併（審過），分支 codex-g1b，commit 58ecc0cc，見 [G-1b 回報](reports/report-g1b.md)） |
+| 3 | 36-3 未登入範圍盤點（只列現況與可放寬處，使用者決定） | 決定後可能要改權限，要在凍結前 | **12-12 使用者決定：放寬「臨時測驗」「回報帶題號」，修不一致 1–3 → G-1（[guest-g1](guest-g1.md)）**<br>（12-12 Codex B：待審，分支 codex-g1a，commit a7f43d1a，卡在 無，見 [回報](reports/report-g1a.md)）<br>（12-12 Opus：已部署 6c5b0f77（審過），分支 codex-g1b，commit 58ecc0cc，見 [G-1b 回報](reports/report-g1b.md)） |
 | 4 | 39 疾病索引（分頁、每頁題數、編號、看全部標籤） | 牽涉分頁元件多頁共用 | 規格 [disease-index-39](disease-index-39.md)；**12-12 Codex 完成、Opus 審過、已合併 main 3dcb9635（未部署）**，見 [回報](reports/report-39.md) |
 | 5 | 38-1 考卷方格合一 | 和 F-1 整卷作答方式同一處 | **12-12 使用者同意做法，規格 [paper-attempt-f1](paper-attempt-f1.md)**，交 Codex high，分支 codex-f1<br>（12-12 Codex：已合併 fb237501 未部署） |
 | 6 | E-3 操作走查（含全新帳號） | 凍結前最後一次部署之後跑 | **12-12 已部署 70c1cade，可以跑**；建議 Neon 回來後交 Antigravity（有瀏覽器、可手動登入全新帳號），Codex 線留給筆記 |
@@ -158,6 +161,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 - [x] 疾病瀏覽只看到「下背痛 10 題」為止，題數少的標籤看不到 → 要能看全部（12-12 Codex：已合併 3dcb9635 未部署，commit 533a25e6／63671f5e）
 - [x] 39-A 疾病頁只看沒做過／做錯的題目（12-12 Astra 6.3：已合併未部署，commit a55eb476）
 - [x] 39-B 疾病頁新到舊排序（12-12 Astra 6.3：已合併未部署，commit b9d07730；同梯次內各科題目交錯排，待使用者決定要不要改回先分科）
+- [ ] 39-B2 同梯次先依考科再依題號（**12-12 使用者決定要分科**，規格 [f3b](f3b.md)）
 
 ## 40 錯題管理頁（Sonnet）
 

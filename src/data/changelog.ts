@@ -28,6 +28,13 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-12-c",
+    date: "2026-12-12",
+    items: [
+      { text: "沒登入也能直接做章節、疾病、知識頁的考題，可以對答案、看詳解；離開後這輪不會保存，登入後才會記錄進度與錯題" },
+    ],
+  },
+  {
     id: "2026-12-12-b",
     date: "2026-12-12",
     items: [
