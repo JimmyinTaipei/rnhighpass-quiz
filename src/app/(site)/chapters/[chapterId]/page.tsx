@@ -7,6 +7,7 @@ import { TopicHashOpener } from "@/components/reading/ReadingControls";
 import { numberTopics } from "@/lib/topic-number";
 import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
+import { RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import {
   dedupeTables,
   getAllChapterQuestionCounts,
@@ -149,7 +150,12 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const group = subject ? subjectGroup(subject) : undefined;
 
   return (
-    <div data-group={group} className="min-w-0">
+    <RestoreOnBack
+      key={`${chapterId}|${view}|${reveal}|${sittingFilter.from}|${sittingFilter.to}`}
+      path={`/chapters/${chapterId}`}
+      data-group={group}
+      className="min-w-0"
+    >
       <ChapterActionsProvider
         chapterId={chapter.id}
         hasMain={questions.length > 0}
@@ -228,7 +234,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       ))}
 
       {chapterTables.length > 0 && (
-        <details data-topic open className="group mb-6">
+        <details id="chapter-comparison-tables" data-topic open className="group mb-6">
           <summary className="-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn border-b border-card-border px-2 py-2 transition-colors hover:bg-surface-hover/60">
             <ChevronRight
               size={16}
@@ -250,6 +256,6 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         questions.length + crossQuestions.length === 0 && (
         <p className="text-ui text-ink-muted">這個章節還沒有題目。</p>
       )}
-    </div>
+    </RestoreOnBack>
   );
 }

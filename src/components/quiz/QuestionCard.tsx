@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition, type ReactNode } from "react";
+import { useContext, useEffect, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff } from "lucide-react";
@@ -25,6 +25,7 @@ import {
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { useIsClient } from "@/lib/use-is-client";
+import { RestoredQuestionsContext } from "@/lib/use-restore-on-back";
 import { LINK_PILL } from "@/lib/ui";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { TableModalLink } from "@/components/tables/TableModalLink";
@@ -144,11 +145,13 @@ export function QuestionCard({
   const devMode = devModeProp || viewer.devMode;
   const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
+  const restoredQuestions = useContext(RestoredQuestionsContext);
+  const restored = restoredQuestions?.[question.id];
   // 承上題跳去別頁再返回時，還原跳走前這題選的答案（不重送；見 chain-store 的 restore）
   const [innerSelected, setSelected] = useState<OptionKey | "" | null>(
     (revealAnswer as OptionKey | "" | undefined) ?? (controlled || browseMode ? null : chainRestoreFor(question.id)),
   );
-  const selected = controlled ? (selectedProp ?? null) : innerSelected;
+  const selected = controlled ? (selectedProp ?? null) : innerSelected ?? restored?.selected ?? null;
   const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
@@ -178,9 +181,11 @@ export function QuestionCard({
 
   const isAnswered = selected !== null;
   // 章節頁與歷年考題頁瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
-  const [peek, setPeek] = useState(false);
-  // 批次 32b #3：答對後詳解預設收合，按「看詳解」才展開（不記住；換題時整張卡重建，自然回到收合）
-  const [correctExplanationOpen, setCorrectExplanationOpen] = useState(false);
+  const [localPeek, setPeek] = useState<boolean | null>(null);
+  const peek = localPeek ?? restored?.peek ?? false;
+  // 批次 32b #3：答對後詳解預設收合，按「看詳解」才展開
+  const [localCorrectExplanationOpen, setCorrectExplanationOpen] = useState(false);
+  const correctExplanationOpen = localCorrectExplanationOpen || restored?.correctExplanationOpen || false;
   const isBrowsePage = mode === "chapter" || mode === "exam";
   const canPeek = isBrowsePage && !browseMode && !controlled && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
@@ -221,8 +226,11 @@ export function QuestionCard({
     selected !== null && selected !== "" && isAnswerCorrect(question.answer, selected);
   // 打亂的順序作答前後都一樣；字母作答前用位置(A–D 由上到下)，作答後換回原始字母
   const displayOrder: readonly OptionKey[] =
-    needsShuffle && isClient ? (optionOrder ?? shuffledOrder) : OPTION_KEYS;
+    needsShuffle && isClient ? (optionOrder ?? restored?.order ?? shuffledOrder) : OPTION_KEYS;
   const optionsHidden = needsShuffle && !revealed && !isClient;
+  const viewToSave = restoredQuestions && !controlled && !browseMode && (selected !== null || peek)
+    ? JSON.stringify({ selected, peek, correctExplanationOpen, order: displayOrder })
+    : undefined;
 
   useEffect(() => {
     if (saveStatus !== "queued") return;
@@ -300,6 +308,7 @@ export function QuestionCard({
     <div
       id={isBrowsePage ? `question-${question.id}` : undefined}
       data-chain-id={question.id}
+      data-restore-question={viewToSave}
       className="surface-white mb-4 scroll-mt-[calc(4rem+var(--chrome-top))] rounded-card p-4 sm:p-5"
     >
       <div className="mb-3 flex items-start justify-between gap-2">
@@ -376,7 +385,7 @@ export function QuestionCard({
       {canPeek && (
         <button
           type="button"
-          onClick={() => setPeek((v) => !v)}
+          onClick={() => setPeek(!peek)}
           aria-expanded={peek}
           className={buttonClass({ variant: "plain", className: "-ml-2" })}
         >

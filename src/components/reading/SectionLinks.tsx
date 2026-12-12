@@ -64,10 +64,12 @@ function ArticleFallbackPills({
  * 段落連不到時退回整篇膠囊。點了開知識面板並捲到該段。
  */
 export function ChapterSectionList({
+  detailsId,
   sections,
   articles,
   compact = false,
 }: {
+  detailsId: string;
   sections: MapSection[];
   articles: MapArticle[];
   compact?: boolean;
@@ -98,7 +100,7 @@ export function ChapterSectionList({
         ))}
       </ul>
       {rest.length > 0 && (
-        <details className="group/more mt-1.5">
+        <details id={detailsId} className="group/more mt-1.5">
           <summary className="inline-flex min-h-(--tap) cursor-pointer list-none items-center gap-1.5 rounded-btn px-2 text-meta font-medium text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong [&::-webkit-details-marker]:hidden">
             <ChevronRight
               size={14}
@@ -126,9 +128,11 @@ export function ChapterSectionList({
  * 段落連不到時退回整篇膠囊。
  */
 export function TopicSectionLinks({
+  detailsId,
   sections,
   articles,
 }: {
+  detailsId: string;
   sections: MapSection[];
   articles: MapArticle[];
 }) {
@@ -173,7 +177,7 @@ export function TopicSectionLinks({
         {head.map(pill)}
       </div>
       {rest.length > 0 && (
-        <details className="group/more mt-1.5">
+        <details id={detailsId} className="group/more mt-1.5">
           <summary className="inline-flex min-h-(--tap) cursor-pointer list-none items-center gap-1.5 rounded-btn px-2 text-meta font-medium text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong [&::-webkit-details-marker]:hidden">
             <ChevronRight
               size={14}
