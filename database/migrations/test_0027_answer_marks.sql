@@ -18,6 +18,7 @@ declare
   uid_a uuid := '99999999-9999-4999-8999-999999990027';
   uid_b uuid := '99999999-9999-4999-8999-999999990028';
   today int := taipei_day(now());
+  event_second int := floor(extract(epoch from (now() - timestamptz '2026-01-01 00:00:00+08')))::int;
   q1 text;
   q2 text;
   q3 text;
@@ -79,7 +80,7 @@ begin
   if ret <> 6 then raise exception 'FAIL 1a: expected 6, got %', ret; end if;
 
   select state->k1 into e from user_paper_state where user_id = uid_a and paper = p1;
-  if e <> jsonb_build_array(0, 0, 1, today - 3, 'B', 0, 6) then
+  if e <> jsonb_build_array(0, 0, 1, today - 3, 'B', 0, 6, 0) then
     raise exception 'FAIL 1a: legacy 5-elem upgrade mismatch: %', e;
   end if;
 
@@ -90,7 +91,7 @@ begin
   if ret <> 1 then raise exception 'FAIL 1b: expected 1, got %', ret; end if;
 
   select state->k2 into e from user_paper_state where user_id = uid_a and paper = p2;
-  if e <> jsonb_build_array(1, 1, 0, today, 'A', 0, 0) then
+  if e <> jsonb_build_array(1, 1, 0, today, 'A', 0, 64, event_second) then
     raise exception 'FAIL 1b: old frontend record mismatch: %', e;
   end if;
 
@@ -115,7 +116,7 @@ begin
 
   select state->k1 into e from user_paper_state where user_id = uid_a and paper = p1;
   -- q1 重做答錯：wrong 1->2, marks 6->0（舊錯因清掉）, secs=45
-  if e <> jsonb_build_array(0, 0, 2, today, 'C', 45, 0) then
+  if e <> jsonb_build_array(0, 0, 2, today, 'C', 45, 0, event_second) then
     raise exception 'FAIL 2: q1 re-answer mismatch: %', e;
   end if;
 
@@ -141,21 +142,21 @@ begin
   -- today - 2：答對但標記不確定（u=true）=> streak 保持 2、wrong 保持 1、marks=1
   perform apply_answers_for(uid_b, today - 2, jsonb_build_array(jsonb_build_object('q', q1, 'o', 'A', 'c', true, 's', 20, 'u', true)));
   select state->k1 into e from user_paper_state where user_id = uid_b and paper = p1;
-  if e <> jsonb_build_array(1, 2, 1, today - 2, 'A', 20, 1) then
+  if e <> jsonb_build_array(1, 2, 1, today - 2, 'A', 20, 1, event_second) then
     raise exception 'FAIL 3a: unsure+correct should keep streak=2 & set marks=1: %', e;
   end if;
 
   -- today - 1：隔天答對且沒按不確定 => streak 變 3、marks 歸 0
   perform apply_answers_for(uid_b, today - 1, jsonb_build_array(jsonb_build_object('q', q1, 'o', 'A', 'c', true, 's', 11, 'u', false)));
   select state->k1 into e from user_paper_state where user_id = uid_b and paper = p1;
-  if e <> jsonb_build_array(1, 3, 1, today - 1, 'A', 11, 0) then
+  if e <> jsonb_build_array(1, 3, 1, today - 1, 'A', 11, 64, event_second) then
     raise exception 'FAIL 3b: next-day confident correct should resume streak=3 & clear marks: %', e;
   end if;
 
   -- 從沒做過的題（q3）第一次就猜對 => streak=0, wrong=0, marks=1
   perform apply_answers_for(uid_b, today, jsonb_build_array(jsonb_build_object('q', q3, 'o', 'C', 'c', true, 's', 30, 'u', true)));
   select state->k3 into e from user_paper_state where user_id = uid_b and paper = p3;
-  if e <> jsonb_build_array(1, 0, 0, today, 'C', 30, 1) then
+  if e <> jsonb_build_array(1, 0, 0, today, 'C', 30, 1, event_second) then
     raise exception 'FAIL 3c: first-time unsure+correct mismatch: %', e;
   end if;
   raise notice 'PASS 3: unsure+correct keeps streak & next-day clears mark OK';
@@ -171,7 +172,7 @@ begin
   if ret <> 1 then raise exception 'FAIL 4a: dont-know expected 1, got %', ret; end if;
 
   select state->k3 into e from user_paper_state where user_id = uid_a and paper = p3;
-  if e <> jsonb_build_array(0, 0, 1, today, '', 18, 0) then
+  if e <> jsonb_build_array(0, 0, 1, today, '', 18, 0, event_second) then
     raise exception 'FAIL 4a: dont-know state mismatch: %', e;
   end if;
 
@@ -204,7 +205,7 @@ begin
   end;
   if set_answer_marks(p3, k3, 2) <> 2 then raise exception 'FAIL 4e: reason on dont-know should pass'; end if;
   select state->k3 into e from user_paper_state where user_id = uid_a and paper = p3;
-  if e <> jsonb_build_array(0, 0, 1, today, '', 18, 2) then
+  if e <> jsonb_build_array(0, 0, 1, today, '', 18, 2, event_second) then
     raise exception 'FAIL 4e: dont-know marks mismatch: %', e;
   end if;
   raise notice 'PASS 4: dont-know empty option, no slip & invalid s/u validation OK';
@@ -263,13 +264,13 @@ begin
   -- 6b. 錯題（q1，uid_a 狀態 [0,0,2,today,'C',45,0]）設多選錯因 2|8|16=26，再改手滑 128，再復原 0
   if set_answer_marks(p1, k1, 26) <> 26 then raise exception 'FAIL 7a: expected 26'; end if;
   select state->k1 into e from user_paper_state where user_id = uid_a and paper = p1;
-  if e <> jsonb_build_array(0, 0, 2, today, 'C', 45, 26) then
+  if e <> jsonb_build_array(0, 0, 2, today, 'C', 45, 26, event_second) then
     raise exception 'FAIL 7a: other fields mutated: %', e;
   end if;
 
   if set_answer_marks(p1, k1, 128) <> 128 then raise exception 'FAIL 7b: expected 128'; end if;
   select state->k1 into e from user_paper_state where user_id = uid_a and paper = p1;
-  if e <> jsonb_build_array(0, 0, 2, today, 'C', 45, 128) then
+  if e <> jsonb_build_array(0, 0, 2, today, 'C', 45, 128, event_second) then
     raise exception 'FAIL 7b: slip state mismatch: %', e;
   end if;
 
