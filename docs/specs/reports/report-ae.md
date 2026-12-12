@@ -122,5 +122,5 @@ PGlite 建立有 3 列的暫存表。每列用 `generate_series(1,3000)` 合成�
 
 - 0028：鎖序（advisory → user_paper_state → user_activity）與 delete_my_data、set_answer_marks 一致；舊 `record_answers` 整數 ABI 與 0027 行為相同（首答、猜對不加連對、active_days 規則）；重置判斷用校正後時間、同秒合併照第九節。通過
 - **退回 R1**：事件模式遇到 `questions` 表沒有的題號會 `raise bad_row`，前端視為永久拒絕，整批（最多 500 筆）一起丟掉。新梯次先上靜態檔、DB 還沒匯入時就會發生。改成：該筆回 `{k, status: "unknown"}`、不寫入、繼續處理同批其他筆（等同舊模式的 continue）；前端收到 `unknown` 當成完成、從佇列移除。test_0028 補一個「同批一筆未知題號＋兩筆正常」的案例
-- 前端與說明頁：抽看降級路徑、佇列 v3 升級、模擬考分頁鎖，通過；手機與跨裝置實測留到部署後 E-3
+- 前端與說明頁：Opus 這次只看了錯誤分類（answer-grading 的永久拒絕判斷），未逐行審；降級路徑、佇列 v3 升級、模擬考分頁鎖以 Codex 的測試與驗收為準，手機與跨裝置實測留到部署後 E-3
 - 套用 0028 前：Opus 量正式庫最大 3 列＋使用者同意
