@@ -110,8 +110,7 @@ export default async function DevMistakesPreviewPage(props: {
               counts={countsBySubject}
               selected={subject.id}
               hrefFor={() => (activeTab === "unsure" ? "/dev/mistakes?tab=unsure" : "/dev/mistakes")}
-              asSelect
-              className="sm:max-w-sm"
+              responsive
             />
           </div>
           <div data-group={subjectGroup(subject)}>

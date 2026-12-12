@@ -18,6 +18,8 @@ interface SubjectPickerProps {
   pill?: boolean;
   /** 改成下拉選單（單選、科目多時用；批次 B 35-10 比較表頁）。選項後面帶數字 */
   asSelect?: boolean;
+  /** 手機用分組下拉，sm 起用分組膠囊。 */
+  responsive?: boolean;
   className?: string;
 }
 
@@ -25,16 +27,17 @@ interface SubjectPickerProps {
  * 科目選擇器：依五大類分組的一排小方塊，每塊顯示數字。
  * 錯題管理、收藏本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
  */
-export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題", pill = false, asSelect = false, className }: SubjectPickerProps) {
+export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題", pill = false, asSelect = false, responsive = false, className }: SubjectPickerProps) {
   const groups = groupSubjects(subjects);
   const uncategorized = counts.get(UNCATEGORIZED) ?? 0;
 
-  if (asSelect) {
+  let select;
+  if (asSelect || responsive) {
     const opt = (id: string, name: string) => ({ value: id, label: `${name}（${counts.get(id) ?? 0}${unit}）`, href: hrefFor(id) });
-    return (
+    select = (
       <SubjectSelectNav
         value={selected}
-        className={className}
+        className={cn(className, responsive && "sm:hidden")}
         groups={[
           ...groups.map((g) => ({ label: g.label, options: g.subjects.map((s) => opt(s.id, s.name)) })),
           ...(uncategorized > 0 ? [{ label: "其他", options: [opt(UNCATEGORIZED, "未分類")] }] : []),
@@ -43,6 +46,8 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
     );
   }
 
+  if (asSelect && !responsive) return select;
+
   const chip = (id: string, name: string, group?: string) => {
     const count = counts.get(id) ?? 0;
     const active = selected === id;
@@ -50,12 +55,13 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
       <Link
         key={id}
         href={hrefFor(id)}
+        prefetch={responsive ? false : undefined}
         scroll={false}
         data-group={group}
         aria-current={active ? "page" : undefined}
         className={cn(
           "flex items-center gap-1.5 border text-ui transition-colors duration-(--dur-fast)",
-          pill ? "min-h-9 rounded-full px-3.5 py-1" : "rounded-btn px-2.5 py-1.5",
+          pill || responsive ? "min-h-9 rounded-full px-3.5 py-1" : "rounded-btn px-2.5 py-1.5",
           FOCUS,
           active
             ? "border-subj-accent bg-subj-light font-bold text-subj-ink"
@@ -74,19 +80,22 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
   };
 
   return (
-    <nav aria-label="選擇科目" className="flex flex-col gap-2">
-      {groups.map((g) => (
-        <div key={g.id} className="flex flex-wrap items-center gap-1.5">
-          <span className="w-18 shrink-0 text-meta text-ink-muted">{g.label}</span>
-          {g.subjects.map((s) => chip(s.id, s.name, g.id))}
-        </div>
-      ))}
-      {uncategorized > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="w-18 shrink-0 text-meta text-ink-muted">其他</span>
-          {chip(UNCATEGORIZED, "未分類")}
-        </div>
-      )}
-    </nav>
+    <>
+      {select}
+      <nav aria-label="選擇科目" className={cn("flex-col gap-2", responsive ? "hidden sm:flex" : "flex")}>
+        {groups.map((g) => (
+          <div key={g.id} className="flex flex-wrap items-center gap-1.5">
+            <span className="w-18 shrink-0 text-meta text-ink-muted">{g.label}</span>
+            {g.subjects.map((s) => chip(s.id, s.name, g.id))}
+          </div>
+        ))}
+        {uncategorized > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-18 shrink-0 text-meta text-ink-muted">其他</span>
+            {chip(UNCATEGORIZED, "未分類")}
+          </div>
+        )}
+      </nav>
+    </>
   );
 }

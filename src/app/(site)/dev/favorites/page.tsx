@@ -166,7 +166,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
                   counts={countsBySubject}
                   selected={subject.id}
                   hrefFor={() => "/dev/favorites?tab=questions"}
-                  pill
+                  responsive
                 />
               </div>
               <div data-group={subjectGroup(subject)}>
