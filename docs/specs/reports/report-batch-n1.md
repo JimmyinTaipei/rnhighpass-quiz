@@ -19,3 +19,12 @@
 - 兩包均通過 lint（只有 table-merge.mjs 舊 warning）、tsc、check-ui、usage-audit --strict、docs-sync-check 與筆記格式測試。共 68 頁文件對應，0 項需修正，Supabase 新增查詢 0。3,000 人估計的 D1 讀寫次數不變，明細見各包回報
 - 僅在新 worktree 的本機 D1 套用既有 0001_init.sql。預覽使用假資料，Supabase 指向本機，沒有接觸線上 D1 或 Supabase。未跑正式 build、未合併、未部署
 - `rnhighpass-quiz-d` 保留在 codex-n1b，3200 dev server 已關閉，.next 已刪除。兩個功能 commit 之後另提交此回報及 checklist 狀態。下一步由 Opus 依規格審核，尤其是筆記格式相容性、匯出與收藏本靜態讀取
+
+## 審查
+
+2026-12-12 Opus（非製作者，簡單抽查）：**通過，已合併 main**
+
+1. 自訂色先經 `normalizeHex` 驗證才套 style，筆記內容仍無 `dangerouslySetInnerHTML` ✅
+2. 綠界五個金額連結與舊網站 links.json 一致 ✅
+3. 收藏本標題讀靜態題目資料，不查 Supabase ✅
+4. 格式與對比測試本機重跑通過；抽看深色筆記、收藏本標題截圖 ✅
