@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
-import { useToast } from "@/components/ui/overlays";
+import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
+import { Button } from "@/components/ui/primitives";
+import { Dialog, useToast } from "@/components/ui/overlays";
 import { useFavorites, type FavoriteKind } from "./FavoritesProvider";
 
 interface FavoriteButtonProps {
@@ -19,6 +21,7 @@ interface FavoriteButtonProps {
 export function FavoriteButton({ questionId, kind = "question", label = "這一題", size = 18, className = "" }: FavoriteButtonProps) {
   const favorites = useFavorites();
   const toast = useToast();
+  const [loginOpen, setLoginOpen] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
   useEffect(() => {
     if (!hint) return;
@@ -29,14 +32,16 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
 
   const active = favorites.isFavorite(questionId, kind);
 
+  const actionLabel = favorites.loggedIn === null ? "正在確認登入狀態，請稍候" : active ? `取消收藏${label}` : `收藏${label}`;
+
   const onClick = async () => {
     if (favorites.loggedIn === false) {
-      setHint("登入後才能收藏");
+      setLoginOpen(true);
       return;
     }
     setHint(null);
     const failure = await favorites.toggle(questionId, kind);
-    if (failure === "not_logged_in") setHint("登入後才能收藏");
+    if (failure === "not_logged_in") setLoginOpen(true);
     else if (failure === "favorites_limit") setHint("收藏已達上限");
     else if (failure) setHint("收藏失敗，請再試一次");
     else if (active) {
@@ -63,8 +68,8 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
         onClick={onClick}
         aria-pressed={active}
         disabled={favorites.loggedIn === null || favorites.isPending(questionId, kind)}
-        aria-label={active ? `取消收藏${label}` : `收藏${label}`}
-        title={active ? `取消收藏${label}` : `收藏${label}`}
+        aria-label={actionLabel}
+        title={actionLabel}
         className={`favorite-button relative rounded-btn p-1 transition-colors after:absolute after:-inset-2.5 after:content-[''] ${
           active ? "text-favorite" : "text-ink-muted hover:text-favorite"
         } ${className}`}
@@ -72,6 +77,16 @@ export function FavoriteButton({ questionId, kind = "question", label = "這一�
       >
         <Star size={size} fill={active ? "currentColor" : "none"} />
       </button>
+      {loginOpen && (
+        <Dialog open onClose={() => setLoginOpen(false)} title="登入後才能收藏" actions={
+          <>
+            <Button variant="plain" onClick={() => setLoginOpen(false)}>取消</Button>
+            <CurrentPageLogin />
+          </>
+        }>
+          登入後就能把{label}存進收藏本，換裝置也能查看
+        </Dialog>
+      )}
       {hint && (
         <span
           role="status"

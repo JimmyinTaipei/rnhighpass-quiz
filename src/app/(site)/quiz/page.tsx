@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AlertCircle, ChevronRight } from "lucide-react";
-import { getAllChapters, getSubjects } from "@/lib/data";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser, getAllChapters, getSubjects } from "@/lib/data";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 import { PracticeSetup } from "@/components/quiz/PracticeSetup";
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default async function QuizPage(props: PageProps<"/quiz">) {
-  await requireUser("/quiz");
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired title="刷題" />;
   const searchParams = await props.searchParams;
   const [subjects, chapters, notebook, review] = await Promise.all([
     getSubjects(),

@@ -5,16 +5,14 @@ import { PaperAttemptButton } from "@/components/plan/PaperAttemptDialog";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { answeredIds } from "@/lib/answer-state";
-import { requireUser } from "@/lib/auth";
-import { getAnswerData, getQuestionsByIds } from "@/lib/data";
+import { LoginRequired } from "@/components/auth/LoginRequired";
+import { getCurrentUser, getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import {
   examPaperBrowseHref,
   isExamGroupId,
-  paperFullQuizHref,
   paperKeyFromSittingGroup,
-  paperUnansweredQuizHref,
   questionIdsForPaper,
 } from "@/lib/plans";
 import { questionCountText } from "@/lib/question-sets";
@@ -55,8 +53,8 @@ export default async function PaperQuizPage(
   if (!paper || !group || !isValidSittingKey(paper) || !isExamGroupId(group)) notFound();
 
   const fullPaper = searchParams.all === "1";
-  const selfPath = fullPaper ? paperFullQuizHref(paper, group) : paperUnansweredQuizHref(paper, group);
-  const user = await requireUser(selfPath);
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
 
   const [quizIndex, answerData, devMode] = await Promise.all([
     getServerQuizIndex(),

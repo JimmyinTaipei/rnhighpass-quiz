@@ -129,7 +129,7 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
               size="lg"
               icon={Play}
             >
-              只做還沒做的題
+              只做還沒做的題{!user && "（登入後可用）"}
             </LinkButton>
           </>
         }

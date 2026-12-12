@@ -2,7 +2,7 @@ import { canUseNotes } from "@/lib/notes/access";
 import { BookSection } from "@/components/notes/BookSection";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
-import { getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
+import { getCurrentUser, getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { resolveTableFavorite } from "@/lib/table-pairs";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
@@ -10,7 +10,7 @@ import { FavoriteCount } from "@/components/favorites/FavoriteCount";
 import { FavoritesSnapshotSync } from "@/components/favorites/FavoritesSnapshotSync";
 import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
 import { groupKnowledgeFavoritesWithLookup } from "@/lib/knowledge-favorites";
-import { requireUser } from "@/lib/auth";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
 import { busiestSubject, groupByChapter, subjectIdOf, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex } from "@/lib/notebook-data";
@@ -54,17 +54,13 @@ export const metadata: Metadata = {
 };
 
 export default async function FavoritesPage(props: PageProps<"/favorites">) {
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired title="收藏本" />;
   const searchParams = await props.searchParams;
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
   const notesEnabled = await canUseNotes();
   const activeTab = notesEnabled && rawTab === "notes" ? "notes" : parseFavoriteTab(rawTab);
-
-  const nextParams = new URLSearchParams();
-  if (rawTab) nextParams.set("tab", activeTab);
-  if (activeTab === "questions" && requested) nextParams.set("subject", requested);
-  const nextQuery = nextParams.toString();
-  const user = await requireUser(nextQuery ? `/favorites?${nextQuery}` : "/favorites");
 
   const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([
     loadNotebookIndex("favorites"),

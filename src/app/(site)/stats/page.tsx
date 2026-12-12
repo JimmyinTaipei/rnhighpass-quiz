@@ -1,8 +1,8 @@
 import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import { BarChart3 } from "lucide-react";
-import { getAllChapterQuestionCounts, getTopicChapterMap } from "@/lib/data";
+import { getCurrentUser, getAllChapterQuestionCounts, getTopicChapterMap } from "@/lib/data";
 import { computeChapterStats } from "@/lib/quiz-utils";
-import { requireUser } from "@/lib/auth";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { dayInputValue, parsePeriod, type DashboardRange } from "@/lib/dashboard";
 import { loadDashboard } from "@/lib/dashboard-data";
 import { busiestSubject, subjectIdOf } from "@/lib/notebook";
@@ -23,7 +23,8 @@ export const metadata = {
 };
 
 export default async function StatsPage(props: PageProps<"/stats">) {
-  await requireUser("/stats");
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired title="做題統計" />;
   const searchParams = await props.searchParams;
   const str = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
   const period = parsePeriod({ range: str(searchParams.range), from: str(searchParams.from), to: str(searchParams.to) });

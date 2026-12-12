@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
-import { requireUser } from "@/lib/auth";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
 import { answerStatusMap } from "@/lib/answer-state";
 import { diseaseEmptyText, diseaseQuestionSets, diseaseShow } from "@/lib/disease-filter";
-import { getAnswerData, getQuestionsByDiseaseTag } from "@/lib/data";
+import { getCurrentUser, getAnswerData, getQuestionsByDiseaseTag } from "@/lib/data";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { resolveSittingFilter, scopeRangeLabel } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
@@ -38,7 +38,8 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
   const show = diseaseShow(sp.show);
   if (show !== "all") selfQuery.set("show", show);
   const selfHref = `/diseases/${encodeURIComponent(tag)}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`;
-  const user = await requireUser(selfHref);
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
 
   const [all, globalScope, devMode] = await Promise.all([
     getQuestionsByDiseaseTag(tag),

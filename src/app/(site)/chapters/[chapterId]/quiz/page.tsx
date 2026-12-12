@@ -4,6 +4,7 @@ import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { answeredIds, currentMistakeIds, EMPTY_ANSWER_DATA } from "@/lib/answer-state";
 import {
+  getCurrentUser,
   getAnswerData,
   getChapter,
   getQuestionsByIds,
@@ -11,7 +12,7 @@ import {
   getSubject,
   getTopics,
 } from "@/lib/data";
-import { requireUser } from "@/lib/auth";
+import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { crossIdsByTopic } from "@/lib/cross-placement";
@@ -64,7 +65,8 @@ export default async function ChapterQuizPage(
   if (returnToPlan && returnParam) selfQuery.set("return", returnParam);
   if (urlFilter.from) selfQuery.set("from", urlFilter.from);
   if (urlFilter.to) selfQuery.set("to", urlFilter.to);
-  const user = await requireUser(`/chapters/${chapterId}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`);
+  const user = await getCurrentUser();
+  if (!user) return <LoginRequired />;
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) notFound();
 
