@@ -186,3 +186,22 @@ Report-Only **不會阻擋**。即使改強制，connect-src 也只限制部分�
 - `docs/網站/基本運作/刪除我的資料.md` 說明 D1 筆記與本機 AI 清除範圍。
 - `docs/網站/基本運作/登入.md` 補登出時的清除與保留項目。
 - `docs/網站/基本運作/額度與容量.md` 區分筆記容量與本機費用提醒。
+
+## 審查
+
+2026-12-13 Opus（A，非製作者）。**通過，附條件**（條件不擋合併，擋「開放給學生」與「CSP 改強制」）
+
+| 項目 | 結果 |
+|---|---|
+| 金鑰只在瀏覽器 | 通過：`key-store.ts` 只存 localStorage（綁 UID）；React 只拿遮罩狀態；`gemini.ts` 直連 Google，`x-goog-api-key` 標頭、`credentials: "omit"`、`redirect: "error"`；server action `saveNote` 只多一個布林 `aiGenerated`，沒有金鑰參數；輸入框 password＋autoComplete off |
+| 四種清除時機 | 通過：登出（`clearLocalActivityOnLogout` 兩條路都清）、跨分頁換帳號（`reconcileKey` 帶 previous，不誤刪新帳號）、開頁 UID 不符或訪客、設定手動清除；刪除我的資料另清本機用量；`test-ai` 重跑 10/10 |
+| CSP 只記錄 | 通過：`CSP_ENFORCE=false` 時 `frame-ancestors` 照舊，connect-src 走 Report-Only；強制時合成一條，不互相覆蓋 |
+| dev mode 外看不到 | 通過：`AISettings`、`AskAI` 都要 `admin && devMode`；`?aimock=1` 包在 `NODE_ENV === "development"`，正式產物會被移除 |
+| 用量 | 通過：問 AI 0 本站請求；存檔沿用 U1 |
+| 截圖 | 抽看 reply-1440、consent-390，正常 |
+
+條件：
+
+1. **CSP 改強制前**：部署後在正式站 quiz.rnhighpass.com（含 exam.rnhighpass.com）開 DevTools console，走首頁、作答、知識頁、搜尋、登入、設定，確認沒有 `[Report Only] Refused to connect`（Report-Only 沒設回報網址，只看得到 console）。特別注意 Cloudflare 分析 beacon
+2. **提示詞醫學面**：`src/lib/ai/prompt.ts` 的「以考選部答案為準、更正、複數正解、送分」交 Neon high 看
+3. **開放學生前**：使用者用自己的金鑰在 dev mode 實測兩模式；未成年使用與 Gemini 條款（report 第六節）由使用者決定；隱私頁正式文字另包改
