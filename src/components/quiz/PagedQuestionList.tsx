@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { Tabs } from "@/components/ui/controls";
-import { Button, FOCUS } from "@/components/ui/primitives";
+import { Button, FOCUS, Select } from "@/components/ui/primitives";
 import { QuestionCard, type QuestionCardProps } from "@/components/quiz/QuestionCard";
 import { cn } from "@/lib/utils";
 import { noteChainKnownStatuses, registerChainAdapter, scrollToCard } from "@/lib/chain-store";
@@ -83,6 +83,7 @@ export function PagedQuestionList({
   const clamp = useCallback((g: number) => Math.min(Math.max(1, Math.floor(g) || 1), groupCount), [groupCount]);
   const [group, setGroup] = useState(() => clamp(initialGroup));
   const [mounted, setMounted] = useState<ReadonlySet<number>>(() => new Set([clamp(initialGroup)]));
+  const [gridOpen, setGridOpen] = useState(false);
   const [statuses, setStatuses] = useState<Record<string, QuestionStatus>>(initialStatuses ?? {});
   const top = useRef<HTMLDivElement>(null);
   const pendingScroll = useRef<{ id: string | null; flash?: boolean } | null>(null);
@@ -100,6 +101,11 @@ export function PagedQuestionList({
   const select = useCallback(
     (g: number, scrollToId: string | null) => {
       const next = clamp(g);
+      if (next === groupRef.current) {
+        const el = scrollToId ? document.getElementById(`q-${scrollToId}`) : top.current;
+        el?.scrollIntoView({ block: "start" });
+        return;
+      }
       pendingScroll.current = { id: scrollToId };
       setMounted((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
       setGroup(next);
@@ -197,51 +203,92 @@ export function PagedQuestionList({
   return (
     <StatusContext.Provider value={report}>
       <div ref={top} className="scroll-mt-[calc(4rem+var(--chrome-top))]">
-        <div
-          role="group"
-          aria-label="題號"
-          className="mb-3 grid grid-cols-[repeat(auto-fill,minmax(2rem,1fr))] gap-1"
-        >
-          {items.map((item, i) => {
-            const status = statuses[item.id] ?? "none";
-            const inGroup = Math.floor(i / pageSize) + 1 === group;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`第 ${i + 1} 題，${STATUS_LABELS[status]}`}
-                aria-current={inGroup ? "true" : undefined}
-                onClick={() => select(Math.floor(i / pageSize) + 1, item.id)}
-                className={cn(
-                  "flex h-8 items-center justify-center rounded-chip border text-meta tabular-nums transition-colors hover:brightness-95",
-                  FOCUS,
-                  STATUS_STYLES[status],
-                  inGroup ? "border-subj-accent font-semibold" : "border-line",
-                )}
-              >
-                {i + 1}
-              </button>
-            );
-          })}
+        <div className="mb-3">
+          <Tabs
+            label={label}
+            idPrefix="qgroup"
+            className="hidden sm:block"
+            tabs={tabs}
+            value={String(group)}
+            onChange={(v) => select(Number(v), null)}
+          />
+          <div className="flex min-w-0 items-center gap-1 sm:hidden">
+            <Button
+              size="lg"
+              icon={ChevronLeft}
+              aria-label="上一組"
+              disabled={group === 1}
+              className="size-(--tap) shrink-0 p-0"
+              onClick={() => select(group - 1, null)}
+            />
+            <Select
+              label="選擇題目分組"
+              aria-label="選擇題目分組"
+              hideLabel
+              value={String(group)}
+              options={tabs.map((tab) => ({ ...tab, label: `第 ${tab.label} 題` }))}
+              className="min-w-0 flex-1"
+              onChange={(e) => select(Number(e.currentTarget.value), null)}
+            />
+            <Button
+              size="lg"
+              icon={ChevronRight}
+              aria-label="下一組"
+              disabled={group === groupCount}
+              className="size-(--tap) shrink-0 p-0"
+              onClick={() => select(group + 1, null)}
+            />
+          </div>
         </div>
-        {showStatusLegend && (
-          <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-muted">
-            {(["correct", "wrong", "none"] as const).map((s) => (
-              <span key={s} className="inline-flex items-center gap-1.5">
-                <span aria-hidden className={cn("inline-block size-3 rounded-chip border border-line", STATUS_STYLES[s])} />
-                {STATUS_LABELS[s]}
-              </span>
-            ))}
-          </p>
-        )}
-        <Tabs
-          label={label}
-          idPrefix="qgroup"
-          className="mb-4"
-          tabs={tabs}
-          value={String(group)}
-          onChange={(v) => select(Number(v), null)}
-        />
+        <button
+          type="button"
+          aria-expanded={gridOpen}
+          aria-controls="qgroup-grid"
+          onClick={() => setGridOpen((open) => !open)}
+          className={cn("mb-2 flex min-h-(--tap) w-full items-center justify-between gap-2 rounded-btn border border-line bg-card px-3 text-ui font-medium text-subj-deep sm:hidden", FOCUS)}
+        >
+          題號方格（{items.length} 題）
+          <ChevronDown size={16} aria-hidden className={cn(gridOpen && "rotate-180")} />
+        </button>
+        <div id="qgroup-grid" className={cn(!gridOpen && "hidden", "sm:block")}>
+          <div
+            role="group"
+            aria-label="題號"
+            className="mb-3 grid grid-cols-[repeat(auto-fill,minmax(2rem,1fr))] gap-1"
+          >
+            {items.map((item, i) => {
+              const status = statuses[item.id] ?? "none";
+              const inGroup = Math.floor(i / pageSize) + 1 === group;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-label={`第 ${i + 1} 題，${STATUS_LABELS[status]}`}
+                  aria-current={inGroup ? "true" : undefined}
+                  onClick={() => select(Math.floor(i / pageSize) + 1, item.id)}
+                  className={cn(
+                    "flex h-8 items-center justify-center rounded-chip border text-meta tabular-nums transition-colors hover:brightness-95",
+                    FOCUS,
+                    STATUS_STYLES[status],
+                    inGroup ? "border-subj-accent font-semibold" : "border-line",
+                  )}
+                >
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+          {showStatusLegend && (
+            <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-muted">
+              {(["correct", "wrong", "none"] as const).map((s) => (
+                <span key={s} className="inline-flex items-center gap-1.5">
+                  <span aria-hidden className={cn("inline-block size-3 rounded-chip border border-line", STATUS_STYLES[s])} />
+                  {STATUS_LABELS[s]}
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
       </div>
 
       {Array.from({ length: groupCount }, (_, i) => i + 1).map((g) => {
@@ -254,13 +301,22 @@ export function PagedQuestionList({
                 {item.node}
               </div>
             ))}
-            {g < groupCount && (
-              <div className="mt-2 flex justify-end">
-                <Button variant="gray" size="lg" iconEnd={ChevronRight} onClick={() => select(g + 1, null)}>
+            <div className="mt-2 flex justify-between gap-2">
+              {g > 1 && (
+                <Button size="lg" icon={ChevronLeft} className="px-3 sm:px-6" onClick={() => select(g - 1, null)}>
+                  上一組（{groupLabel(g - 1, items.length, pageSize)}）
+                </Button>
+              )}
+              {g < groupCount ? (
+                <Button size="lg" iconEnd={ChevronRight} className="ml-auto px-3 sm:px-6" onClick={() => select(g + 1, null)}>
                   下一組（{groupLabel(g + 1, items.length, pageSize)}）
                 </Button>
-              </div>
-            )}
+              ) : (
+                <Button variant="plain" size="lg" className="px-3 sm:px-6" onClick={() => select(1, null)}>
+                  回到第一組
+                </Button>
+              )}
+            </div>
           </div>
         );
       })}
