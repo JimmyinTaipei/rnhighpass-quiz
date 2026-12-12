@@ -1435,6 +1435,51 @@ async function main() {
     assert.equal(duplicate.remaining, 0);
   });
 
+  await test("AE R1：未知題號完成後出列，不重試或顯示錯誤", async () => {
+    const rows = ["114-3_FA_001", "114-3_FA_999", "114-3_FA_002"].map((questionId, index) => ({
+      questionId,
+      selectedOption: "A",
+      at: NOW - 3000 + index * 1000,
+    }));
+    const unknownId = rows[1].questionId;
+    const answers = new Map(rows.map(({ questionId }) => [questionId, "A"]));
+    let rpcCalls = 0;
+    const submit = async (batch: Parameters<OutboxMod.SubmitAnswersFn>[0]) => {
+      const result = await executeGradedSubmit(batch, async () => answers, async (chunk) => {
+        rpcCalls += 1;
+        return {
+          data: chunk.map(({ q, k }) => ({ k, status: q === unknownId ? "unknown" : "ok" })),
+          error: null,
+        };
+      }, { eventUserId: USER_A });
+      assert.equal(result.ok, true);
+      assert.equal(result.writtenCount, 2);
+      assert.deepEqual(result.acceptedIds, [rows[0].questionId, rows[2].questionId]);
+      return result;
+    };
+
+    const store = createKeyedMemoryStorage();
+    enqueueOutbox(USER_A, rows, store, ANSWER_OUTBOX_MAX, NOW);
+    const flushed = await flushOutbox(USER_A, submit, { storage: store, now: NOW });
+    assert.equal(flushed.ok, true);
+    assert.equal(flushed.remaining, 0);
+    await flushOutbox(USER_A, submit, { storage: store, now: NOW });
+    assert.equal(rpcCalls, 1);
+    assert.deepEqual(readFailedOutbox(USER_A, store, NOW), []);
+    assert.equal(readOutboxBackoff(USER_A, store, NOW), null);
+
+    enqueueOutbox(USER_A, rows, store, ANSWER_OUTBOX_MAX, NOW);
+    const immediate = await submitAnswersChunked({
+      userId: USER_A, rows, quizMode: "quiz", submitFn: submit, storage: store, now: NOW,
+    });
+    assert.equal(immediate.ok, true);
+    assert.equal(immediate.status, "saved");
+    assert.equal(immediate.reason, undefined);
+    assert.deepEqual(immediate.queuedIds, []);
+    assert.deepEqual(immediate.failedIds, []);
+    assert.deepEqual(readOutbox(USER_A, store, NOW), []);
+  });
+
   console.log(`\n全部通過：${passed} 項測試`);
 }
 

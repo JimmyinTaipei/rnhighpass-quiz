@@ -56,7 +56,7 @@ export function answerEventKey(userId: string, { questionId, at }: { questionId:
   return `${ANSWER_OUTBOX_ITEM_PREFIX}${userId}:${questionId}:${at}`;
 }
 
-const EVENT_STATUSES = ["ok", "clamped", "duplicate", "rejected_reset", "late"] as const;
+const EVENT_STATUSES = ["ok", "clamped", "duplicate", "rejected_reset", "late", "unknown"] as const;
 export interface AnswerEventResult {
   k: string;
   status: (typeof EVENT_STATUSES)[number];
@@ -419,8 +419,9 @@ export async function executeGradedSubmit(
         };
       }
       for (const reply of replies.values()) {
-        const qid = expected.get(reply.k)!;
         eventResults.push(reply);
+        if (reply.status === "unknown") continue;
+        const qid = expected.get(reply.k)!;
         if (reply.status === "rejected_reset") resetRejectedIds.add(qid);
         else acceptedIdSet.add(qid);
         if (reply.status === "duplicate") duplicateIds.add(qid);

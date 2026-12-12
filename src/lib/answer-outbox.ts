@@ -1436,6 +1436,7 @@ function confirmedAnswerEvents<T extends AnswerEventTarget>(
     return {
       accepted: batch.filter((row) => {
         const status = statuses.get(answerEventKey(uid, row));
+        // unknown 已確認完成，可與同批成功的事件一起清除。
         return status !== undefined && status !== "rejected_reset";
       }),
       ignored: batch.filter((row) => statuses.get(answerEventKey(uid, row)) === "rejected_reset"),

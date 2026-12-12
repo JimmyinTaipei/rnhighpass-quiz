@@ -194,7 +194,7 @@ begin
   loop
     if not item.known_question then
       if events then
-        raise exception 'bad_row unknown question %', item.qid using errcode = '22023';
+        replies := replies || jsonb_build_object('k', item.event_key, 'status', 'unknown');
       end if;
       continue;
     end if;

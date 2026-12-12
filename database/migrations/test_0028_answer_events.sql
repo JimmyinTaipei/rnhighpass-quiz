@@ -176,7 +176,25 @@ begin
     raise exception 'FAIL: legacy lock order: %', written_papers;
   end if;
   raise notice 'PASS 5: 500-row limit and paper/ordinal write order for both RPCs';
-  raise notice 'ALL 5 TESTS PASSED — rolling back transaction';
+
+  perform delete_my_data();
+  truncate ae_paper_writes;
+  a := jsonb_build_object('q', q2, 'o', 'A', 'c', true, 'k', 'known-first', 't', server_ms + 1000);
+  b := a || jsonb_build_object('q', '928-1_BM_999', 'k', 'unknown-question');
+  c := a || jsonb_build_object('q', q3, 'k', 'known-last');
+  replies := record_answer_events(jsonb_build_array(a, b, c));
+  if replies is distinct from '[{"k":"known-first","status":"ok"},{"k":"unknown-question","status":"unknown"},{"k":"known-last","status":"ok"}]'::jsonb then
+    raise exception 'FAIL: mixed known and unknown event replies: %', replies;
+  end if;
+  select array_agg(paper order by seq) into written_papers from ae_paper_writes;
+  if written_papers is distinct from array[p1, p2]
+     or not exists (select 1 from user_paper_state where user_id = uid and paper = p1 and state ? '002' and not (state ? '999'))
+     or not exists (select 1 from user_paper_state where user_id = uid and paper = p2 and state ? '003')
+     or (select total_correct + total_wrong from user_activity where user_id = uid) is distinct from 2 then
+    raise exception 'FAIL: mixed batch must write and count only the two known events';
+  end if;
+  raise notice 'PASS 6: unknown question is reported and skipped within a mixed batch';
+  raise notice 'ALL 6 TESTS PASSED — rolling back transaction';
 end $$;
 
 rollback;
