@@ -27,6 +27,8 @@
 
 Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支、做完停下來等 Opus 審。Opus 做的跟 Sonnet 不同 worktree，避免改到同一個檔（`QuestionCard.tsx`、`ChapterQuizRunner.tsx` 兩邊都會動：Sonnet A 先做，Opus 的 36-1 等 A 合併後再開）
 
+> **要開新對話時，提示詞都在 [交辦提示詞.md](交辦提示詞.md)**
+
 ## 12-12 分工（使用者 12-12 定案；effort 照 Drive 00_AI-Hub「模型選用速查表」分級）
 
 原則：**內容正確度交 Neon**（幻覺率低）；**寫程式交 Codex Astra**；Opus 只寫規格、審查、合併、部署。Neon 約 12-13 晚上恢復
