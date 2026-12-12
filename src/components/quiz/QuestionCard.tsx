@@ -1,5 +1,6 @@
 "use client";
 
+import { Explanation } from "@/components/notes/NotesProvider";
 import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -423,7 +424,8 @@ export function QuestionCard({
       )}
 
       {(showAll || (revealed && (!(hideExplanationWhenCorrect && isCorrect) || correctExplanationOpen))) && (
-        // 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要
+        <Explanation questionId={question.id}>
+        {/* 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要 */}
         <div className={`mt-5 ${browseMode ? "" : "fade-in"}`}>
           <div className="mb-2 flex items-center gap-2 font-bold text-deep">
             <BookOpenCheck size={18} />
@@ -524,6 +526,7 @@ export function QuestionCard({
             </p>
           )}
         </div>
+        </Explanation>
       )}
 
       {!controlled && !showAll && revealed && (

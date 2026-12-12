@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { isMockOnly } from "@/lib/site-mode";
+import { NotesProvider } from "@/components/notes/NotesProvider";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { PlanLifecycle } from "@/components/plan/PlanLifecycle";
 import { AnswerOutboxSync } from "@/components/shell/AnswerOutboxSync";
@@ -34,6 +35,7 @@ export default function SiteLayout({
   return (
     <ViewerProvider>
       <FavoritesProvider>
+      <NotesProvider>
         {/* data-ui="apple":主站的 Apple 風格 token(globals.css)，模擬考與列印頁不受影響 */}
         <div data-ui="apple" className="flex flex-1 flex-col">
           {/* 提示訊息(useToast)：浮層掛在這個外框底下，才拿得到 Apple 風格的 token */}
@@ -68,6 +70,7 @@ export default function SiteLayout({
             </BackOverrideProvider>
           </ToastProvider>
         </div>
+      </NotesProvider>
       </FavoritesProvider>
     </ViewerProvider>
   );
