@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Archive, Calendar, Pencil, Play, Trash2 } from "lucide-react";
 import { PaperGrid } from "@/components/plan/PaperGrid";
@@ -27,8 +27,6 @@ import {
   computeNationalWeakChapters,
   PLAN_WEAK_CHAPTER_EXPANDED_LIMIT,
   fromCompactAnswerEntries,
-  mockExamPaperHref,
-  paperUnansweredQuizHref,
   pickContinuePaper,
   planContinueHref,
   type CompactAnswerEntry,
@@ -36,7 +34,7 @@ import {
 } from "@/lib/plans";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { sittingLabel } from "@/lib/sitting-filter";
-import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/subject-groups";
+import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
 
 interface PlanDashboardViewProps {
@@ -124,14 +122,6 @@ export function PlanDashboardView({
   const continueTarget = useMemo(
     () => (analytics ? pickContinuePaper(analytics) : null),
     [analytics],
-  );
-
-  const getCellLinks = useCallback(
-    (sitting: string, group: ExamGroupId) => ({
-      mockExamHref: mockExamPaperHref(sitting, group),
-      unansweredHref: paperUnansweredQuizHref(sitting, group),
-    }),
-    [],
   );
 
   const days = plan.examDate ? daysUntilExam(plan.examDate, todayIso) : null;
@@ -379,7 +369,7 @@ export function PlanDashboardView({
                 cells={analytics.papers}
                 inScopeSittings={analytics.inScopeSittings}
                 inScopeGroups={plan.scope.groups}
-                getCellLinks={getCellLinks}
+                isLoggedIn
                 highlightedPaper={continueTarget?.paper ?? null}
               />
             </Card>

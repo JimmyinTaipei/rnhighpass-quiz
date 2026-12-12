@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
+import { PaperAttemptButton } from "@/components/plan/PaperAttemptDialog";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { answeredIds } from "@/lib/answer-state";
@@ -9,11 +10,14 @@ import { getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { getDevMode } from "@/lib/dev-mode";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import {
+  examPaperBrowseHref,
   isExamGroupId,
-  mockExamPaperHref,
+  paperFullQuizHref,
   paperKeyFromSittingGroup,
+  paperUnansweredQuizHref,
   questionIdsForPaper,
 } from "@/lib/plans";
+import { questionCountText } from "@/lib/question-sets";
 import { getServerQuizIndex } from "@/lib/quiz-index-server";
 import { safeDecodeURIComponent } from "@/lib/routes";
 import { isValidSittingKey, sittingLabel } from "@/lib/sitting-filter";
@@ -22,13 +26,16 @@ import { EXAM_GROUP_LABELS } from "@/lib/subject-groups";
 export async function generateMetadata(
   props: PageProps<"/quiz/paper/[paper]/[group]">,
 ): Promise<Metadata> {
-  const params = await props.params;
+  const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
   const paper = safeDecodeURIComponent(params.paper);
   const group = safeDecodeURIComponent(params.group);
   if (!paper || !group || !isValidSittingKey(paper) || !isExamGroupId(group)) {
     return { title: "單卷練習" };
   }
   const label = `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]}`;
+  if (searchParams.all === "1") {
+    return { title: `${label} 整卷一般作答` };
+  }
   return {
     title: `${label} 未作答題`,
     description: `練習 ${label} 尚未作答的護理師國考歷屆試題與詳解`,
@@ -36,25 +43,24 @@ export async function generateMetadata(
 }
 
 /**
- * 考卷方格「只做還沒做的題」與「繼續」入口（D-3）：
- * - 路徑參數 paper 使用 quiz-index 梯次鍵（如 115-3、106-2m），group 使用五考科代碼（BM/FA/MS/OP/PC）
- * - server 端從 public/quiz-index.json 取出該卷全部題號，扣掉 getAnswerData() 已作答題號後
- *   交給既有 getQuestionsByIds 與 <ChapterQuizRunner />，不新增題目查詢、不改作答流程
+ * 單卷練習：整卷一般作答（all=1）或只做還沒做的題（預設）。
+ * 從 quiz-index 取原卷題號，再沿用 ChapterQuizRunner 的記錄流程。
  */
-export default async function PaperUnansweredQuizPage(
+export default async function PaperQuizPage(
   props: PageProps<"/quiz/paper/[paper]/[group]">,
 ) {
-  const params = await props.params;
+  const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
   const paper = safeDecodeURIComponent(params.paper);
   const group = safeDecodeURIComponent(params.group);
   if (!paper || !group || !isValidSittingKey(paper) || !isExamGroupId(group)) notFound();
 
-  const selfPath = `/quiz/paper/${encodeURIComponent(paper)}/${encodeURIComponent(group)}`;
+  const fullPaper = searchParams.all === "1";
+  const selfPath = fullPaper ? paperFullQuizHref(paper, group) : paperUnansweredQuizHref(paper, group);
   const user = await requireUser(selfPath);
 
   const [quizIndex, answerData, devMode] = await Promise.all([
     getServerQuizIndex(),
-    getAnswerData(),
+    fullPaper ? null : getAnswerData(),
     getDevMode(),
   ]);
   if (!quizIndex) notFound();
@@ -62,11 +68,11 @@ export default async function PaperUnansweredQuizPage(
   const allPaperIds = questionIdsForPaper(quizIndex, paper, group);
   if (allPaperIds.length === 0) notFound();
 
-  const answered = new Set(answeredIds(answerData.states));
-  const unansweredIds = allPaperIds.filter((id) => !answered.has(id));
+  const answered = new Set(answerData ? answeredIds(answerData.states) : []);
+  const questionIds = fullPaper ? allPaperIds : allPaperIds.filter((id) => !answered.has(id));
   const paperTitle = `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]}`;
 
-  if (unansweredIds.length === 0) {
+  if (questionIds.length === 0) {
     return (
       <main data-group={group} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
         <Card padding="none">
@@ -78,23 +84,28 @@ export default async function PaperUnansweredQuizPage(
                 <LinkButton href="/plan" variant="gray" size="lg">
                   回目標頁
                 </LinkButton>
-                <LinkButton href={mockExamPaperHref(paper, group)} variant="primary" size="lg">
-                  整卷模擬
-                </LinkButton>
+                <PaperAttemptButton
+                  sitting={paper}
+                  group={group}
+                  total={allPaperIds.length}
+                  answered={allPaperIds.length}
+                  isLoggedIn
+                  variant="primary"
+                />
               </>
             }
           >
-            {paperTitle} 共 {allPaperIds.length} 題都已經作答過了，可以改做整卷模擬或回目標頁看其他考卷
+            {paperTitle} 共 {questionCountText("S9", allPaperIds.length)}都已經作答過了，可以再寫一次整卷或做仿真國考
           </EmptyState>
         </Card>
       </main>
     );
   }
 
-  const fetched = await getQuestionsByIds(unansweredIds);
+  const fetched = await getQuestionsByIds(questionIds);
   const byId = new Map(fetched.map((q) => [q.id, q]));
-  // 依 quiz-index 原始題號順序排列，避免 .in() 回傳順序不固定
-  const orderedQuestions = unansweredIds
+  // 依 quiz-index 原始題號順序排列。
+  const orderedQuestions = questionIds
     .map((id) => byId.get(id))
     .filter((q): q is NonNullable<typeof q> => Boolean(q));
 
@@ -103,14 +114,16 @@ export default async function PaperUnansweredQuizPage(
   return (
     <main data-group={group} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <ChapterQuizRunner
-        scopeLabel={`${paperTitle}・還沒做的 ${orderedQuestions.length} 題`}
+        key={fullPaper ? "full" : "unanswered"}
+        scopeLabel={`${paperTitle}・${fullPaper ? "整卷" : "還沒做的"} ${questionCountText("S9", orderedQuestions.length)}`}
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}
         userId={user.id}
         devMode={devMode}
-        reviewHref="/plan"
-        reviewLabel="回目標頁"
+        hideTimer={fullPaper}
+        reviewHref={fullPaper ? examPaperBrowseHref(paper, group) : "/plan"}
+        reviewLabel={fullPaper ? "回考卷" : "回目標頁"}
         recentActivity={{ kind: "paper", paper: paperKeyFromSittingGroup(paper, group) }}
       />
     </main>

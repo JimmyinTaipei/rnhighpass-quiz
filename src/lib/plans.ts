@@ -146,6 +146,11 @@ export function paperUnansweredQuizHref(sittingKey: string, group: ExamGroupId):
   return `/quiz/paper/${encodeURIComponent(sittingKey)}/${group}`;
 }
 
+/** 「一般作答」整卷網址（使用 sittingKey） */
+export function paperFullQuizHref(sittingKey: string, group: ExamGroupId): string {
+  return `${paperUnansweredQuizHref(sittingKey, group)}?all=1`;
+}
+
 /** 「歷年考題瀏覽」網址：/exams/[paper]/[group]（使用 sittingKey） */
 export function examPaperBrowseHref(sittingKey: string, group: ExamGroupId): string {
   return `/exams/${encodeURIComponent(sittingKey)}/${group}`;
