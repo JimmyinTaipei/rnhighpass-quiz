@@ -1,5 +1,6 @@
 "use client";
 
+import { Explanation } from "@/components/notes/NotesProvider";
 import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -410,120 +411,124 @@ export function QuestionCard({
         </button>
       )}
 
-      {revealed && !showAll && hideExplanationWhenCorrect && isCorrect && (
-        <button
-          type="button"
-          onClick={() => setCorrectExplanationOpen(!correctExplanationOpen)}
-          aria-expanded={correctExplanationOpen}
-          className={buttonClass({ variant: "plain", className: "-ml-2" })}
-        >
-          {correctExplanationOpen ? "收起詳解" : "看詳解"}
-          <ChevronRight size={16} aria-hidden className={correctExplanationOpen ? "rotate-90" : undefined} />
-        </button>
-      )}
+      {revealed && (
+        <Explanation questionId={question.id}>
+          {!showAll && hideExplanationWhenCorrect && isCorrect && (
+            <button
+              type="button"
+              onClick={() => setCorrectExplanationOpen(!correctExplanationOpen)}
+              aria-expanded={correctExplanationOpen}
+              className={buttonClass({ variant: "plain", className: "-ml-2" })}
+            >
+              {correctExplanationOpen ? "收起詳解" : "看詳解"}
+              <ChevronRight size={16} aria-hidden className={correctExplanationOpen ? "rotate-90" : undefined} />
+            </button>
+          )}
 
-      {(showAll || (revealed && (!(hideExplanationWhenCorrect && isCorrect) || correctExplanationOpen))) && (
-        // 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要
-        <div className={`mt-5 ${browseMode ? "" : "fade-in"}`}>
-          <div className="mb-2 flex items-center gap-2 font-bold text-deep">
-            <BookOpenCheck size={18} />
-            <span>詳解</span>
-            {bonus && <Badge tone="warning">送分題</Badge>}
-            {!bonus && accepted.length > 1 && (
-              <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
-            )}
-            {!bonus && accepted.length === 0 && (
-              <span className="rounded-chip bg-warning-bg px-1.5 py-0.5 text-meta font-semibold text-warning-ink">
-                答案 {question.answer.trim() || "（未填）"}
-              </span>
-            )}
-            {!bonus && accepted.length === 1 && ((!showAll && !isCorrect) || (showAll && hasNoOptions)) && (
-              <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-text">
-                正解 {question.answer}
-              </span>
-            )}
-          </div>
-          {explanationSections.length > 0 ? (
-            <div className="space-y-2">
-              {explanationSections.map((section) => (
-                // 2026-12-03：四段都不加底框，標題寫成【考點】；內文縮排和原本有框時差不多(px-3.5)
-                <section key={section.label} className="px-3.5 py-1.5">
-                  <h4 className="mb-1 text-ui font-bold text-subj-deep">【{section.label}】</h4>
-                  <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
-                    {section.text}
-                  </p>
+          {(showAll || !(hideExplanationWhenCorrect && isCorrect) || correctExplanationOpen) && (
+            // 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要
+            <div className={`mt-5 ${browseMode ? "" : "fade-in"}`}>
+              <div className="mb-2 flex items-center gap-2 font-bold text-deep">
+                <BookOpenCheck size={18} />
+                <span>詳解</span>
+                {bonus && <Badge tone="warning">送分題</Badge>}
+                {!bonus && accepted.length > 1 && (
+                  <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
+                )}
+                {!bonus && accepted.length === 0 && (
+                  <span className="rounded-chip bg-warning-bg px-1.5 py-0.5 text-meta font-semibold text-warning-ink">
+                    答案 {question.answer.trim() || "（未填）"}
+                  </span>
+                )}
+                {!bonus && accepted.length === 1 && ((!showAll && !isCorrect) || (showAll && hasNoOptions)) && (
+                  <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-text">
+                    正解 {question.answer}
+                  </span>
+                )}
+              </div>
+              {explanationSections.length > 0 ? (
+                <div className="space-y-2">
+                  {explanationSections.map((section) => (
+                    // 2026-12-03：四段都不加底框，標題寫成【考點】；內文縮排和原本有框時差不多(px-3.5)
+                    <section key={section.label} className="px-3.5 py-1.5">
+                      <h4 className="mb-1 text-ui font-bold text-subj-deep">【{section.label}】</h4>
+                      <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
+                        {section.text}
+                      </p>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
+                  {question.explanation_text}
+                </p>
+              )}
+              {tables && tables.length > 0 && (
+                // 批次 33a-3：表格跟四段詳解一樣有標題；位置在【延伸提醒】之後、相關知識頁之前（舊題只有 explanation_text 時接在全文後面）
+                <section className="mt-2 px-3.5 py-1.5">
+                  <h4 className="mb-1.5 text-ui font-bold text-subj-deep">【表格】</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {tables.map((t) => (
+                      <TableModalLink key={t.id} tableId={t.id} title={t.title} />
+                    ))}
+                  </div>
                 </section>
-              ))}
-            </div>
-          ) : (
-            <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
-              {question.explanation_text}
-            </p>
-          )}
-          {tables && tables.length > 0 && (
-            // 批次 33a-3：表格跟四段詳解一樣有標題；位置在【延伸提醒】之後、相關知識頁之前（舊題只有 explanation_text 時接在全文後面）
-            <section className="mt-2 px-3.5 py-1.5">
-              <h4 className="mb-1.5 text-ui font-bold text-subj-deep">【表格】</h4>
-              <div className="flex flex-wrap gap-2">
-                {tables.map((t) => (
-                  <TableModalLink key={t.id} tableId={t.id} title={t.title} />
-                ))}
-              </div>
-            </section>
-          )}
+              )}
 
-          {knowledge && knowledge.length > 0 && (
-            <div className="mt-3 border-t border-card-border pt-3">
-              <h4 className="mb-2 text-ui font-bold text-subj-deep">相關知識頁</h4>
-              <div className="flex flex-wrap gap-2">
-                {knowledge.map((k) => (
-                  <Link
-                    key={k.slug}
-                    href={`/k/${k.slug}`}
-                    scroll={false}
-                    className={`${LINK_PILL} bg-(--surface-row) text-deep hover:bg-light`}
-                  >
-                    <BookOpenText size={14} aria-hidden className="shrink-0 text-accent" />
-                    {k.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+              {knowledge && knowledge.length > 0 && (
+                <div className="mt-3 border-t border-card-border pt-3">
+                  <h4 className="mb-2 text-ui font-bold text-subj-deep">相關知識頁</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {knowledge.map((k) => (
+                      <Link
+                        key={k.slug}
+                        href={`/k/${k.slug}`}
+                        scroll={false}
+                        className={`${LINK_PILL} bg-(--surface-row) text-deep hover:bg-light`}
+                      >
+                        <BookOpenText size={14} aria-hidden className="shrink-0 text-accent" />
+                        {k.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-          {otherChapters && otherChapters.length > 0 && (
-            <div className="mt-3 border-t border-card-border pt-3">
-              <h4 className="mb-2 text-ui font-bold text-subj-deep">也出現在其他章節</h4>
-              <div className="flex flex-wrap gap-2">
-                {otherChapters.map((c) => (
-                  <Link
-                    key={c.id}
-                    href={`/chapters/${c.id}`}
-                    className={`${LINK_PILL} bg-(--surface-row) text-ink hover:bg-subj-light hover:text-subj-ink`}
-                  >
-                    <BookOpen size={14} aria-hidden className="shrink-0 text-subj-accent" />
-                    {c.subjectName} {c.chapter_no} {c.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+              {otherChapters && otherChapters.length > 0 && (
+                <div className="mt-3 border-t border-card-border pt-3">
+                  <h4 className="mb-2 text-ui font-bold text-subj-deep">也出現在其他章節</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {otherChapters.map((c) => (
+                      <Link
+                        key={c.id}
+                        href={`/chapters/${c.id}`}
+                        className={`${LINK_PILL} bg-(--surface-row) text-ink hover:bg-subj-light hover:text-subj-ink`}
+                      >
+                        <BookOpen size={14} aria-hidden className="shrink-0 text-subj-accent" />
+                        {c.subjectName} {c.chapter_no} {c.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-          {diseaseTags && diseaseTags.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="text-meta text-ink-muted">疾病標籤</span>
-              {diseaseTags.map((t) => (
-                <DiseaseTagPopover key={t} tag={t} />
-              ))}
+              {diseaseTags && diseaseTags.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="text-meta text-ink-muted">疾病標籤</span>
+                  {diseaseTags.map((t) => (
+                    <DiseaseTagPopover key={t} tag={t} />
+                  ))}
+                </div>
+              )}
+
+              {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
+                <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
+                  {LOGIN_HINT_COPY.wrong}
+                </p>
+              )}
             </div>
           )}
-
-          {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (showWrongLoginHintProp || localWrongLoginHint) && (
-            <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
-              {LOGIN_HINT_COPY.wrong}
-            </p>
-          )}
-        </div>
+        </Explanation>
       )}
 
       {!controlled && !showAll && revealed && (

@@ -1,0 +1,21 @@
+import { Card, LinkButton, SectionTitle } from "@/components/ui/primitives";
+import { canUseNotes } from "@/lib/notes/access";
+import { getNoteUsage } from "@/lib/notes/actions";
+import { Quota } from "./Quota";
+
+export async function SettingsQuota() {
+  if (!(await canUseNotes())) return null;
+  const summary = await getNoteUsage().catch(() => null);
+  if (summary && !summary.ok) return null;
+  return (
+    <section className="mb-6">
+      <SectionTitle className="px-1">筆記額度</SectionTitle>
+      <Card as="div" padding="sm">
+        {summary ? <Quota usage={summary.usage} /> : <p role="alert">讀不到筆記額度，請重新整理</p>}
+        <LinkButton href="/favorites?tab=notes" className="mt-2" variant="plain">
+          到收藏本管理筆記
+        </LinkButton>
+      </Card>
+    </section>
+  );
+}

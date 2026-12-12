@@ -1,3 +1,4 @@
+import { DemoNotes } from "@/components/notes/DemoNotes";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
 import {
@@ -54,7 +55,7 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
 
   if (orderedQuestions.length === 0) notFound();
 
-  return (
+  const content = (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <p className="mb-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
         開發用預覽：不登入、不記錄作答
@@ -82,4 +83,5 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
       />
     </main>
   );
+  return searchParams.notes === "1" ? <DemoNotes state="quiz">{content}</DemoNotes> : content;
 }
