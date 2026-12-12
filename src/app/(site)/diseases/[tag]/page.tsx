@@ -6,12 +6,13 @@ import { buttonClass } from "@/components/ui/primitives";
 import {
   PagedQuestionList,
   TrackedQuestionCard,
-  type QuestionStatus,
 } from "@/components/quiz/PagedQuestionList";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
-import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
+import { Segmented } from "@/components/ui/controls";
+import { diseaseEmptyText, diseaseQuestionSets, diseaseShow, diseaseShowLabels, sortDiseaseQuestions } from "@/lib/disease-filter";
+import { sittingsOf } from "@/lib/sitting-filter";
 import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
 import { questionCountText, scopeCountText } from "@/lib/question-sets";
@@ -27,6 +28,7 @@ import {
 import { getDevMode } from "@/lib/dev-mode";
 import { articlesForDiseaseTag } from "@/lib/knowledge";
 import { safeDecodeURIComponent } from "@/lib/routes";
+import { DiseaseSort } from "./DiseaseSort";
 import { searchHref } from "@/lib/search";
 
 export async function generateMetadata(props: PageProps<"/diseases/[tag]">): Promise<Metadata> {
@@ -59,9 +61,6 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
 
   const questions = await getQuestionsByDiseaseTag(tag);
   if (questions.length === 0) notFound();
-  // getQuestionsByIds 沒有排序，這裡排一次讓每次進來的順序穩定
-  questions.sort((a, b) => a.id.localeCompare(b.id));
-
   const questionIds = questions.map((q) => q.id);
   const [user, devMode, globalScope, tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] =
     await Promise.all([
@@ -81,7 +80,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
 
   const reveal = searchParams.reveal === "1";
   // 登入者：題號方格依作答紀錄上色（答對／答錯）
-  const statuses: Record<string, QuestionStatus> = user
+  const statuses = user
     ? answerStatusMap((await getAnswerData()).states, questionIds)
     : {};
   const rawGroup = Array.isArray(searchParams.g) ? searchParams.g[0] : searchParams.g;
@@ -89,18 +88,32 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
   const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
   const tagSittings = sittingsOf(questions);
   const isNarrowed = isScopeNarrowerThan(sittingFilter, tagSittings);
-  const shown = isFiltering(sittingFilter)
-    ? questions.filter((q) => matchesSitting(q, sittingFilter))
-    : questions;
-  const sittingQuery = new URLSearchParams();
-  if (sittingFilter.from) sittingQuery.set("from", sittingFilter.from);
-  if (sittingFilter.to) sittingQuery.set("to", sittingFilter.to);
-  const countLabel = isNarrowed
+  const show = user ? diseaseShow(searchParams.show) : "all";
+  const sets = diseaseQuestionSets(questions, sittingFilter, statuses);
+  const newest = searchParams.sort === "new";
+  const shown = sortDiseaseQuestions(sets[show], newest);
+  const path = `/diseases/${encodeURIComponent(tag)}`;
+  const quizQuery = new URLSearchParams();
+  if (sittingFilter.from) quizQuery.set("from", sittingFilter.from);
+  if (sittingFilter.to) quizQuery.set("to", sittingFilter.to);
+  if (show !== "all") quizQuery.set("show", show);
+  const viewQuery = new URLSearchParams(quizQuery);
+  if (reveal) viewQuery.set("reveal", "1");
+  if (newest) viewQuery.set("sort", "new");
+  const viewHref = (value: typeof show, newestFirst = newest) => {
+    const params = new URLSearchParams(viewQuery);
+    if (value === "all") params.delete("show");
+    else params.set("show", value);
+    if (!newestFirst) params.delete("sort");
+    else params.set("sort", "new");
+    return params.size ? `${path}?${params}` : path;
+  };
+  const countLabel = isNarrowed || show !== "all"
     ? scopeCountText(shown.length, questions.length)
     : questionCountText("S5", questions.length);
 
   return (
-    <RestoreOnBack key={`${tag}|${sittingQuery}|${reveal}`} path={`/diseases/${encodeURIComponent(tag)}`} className="min-w-0">
+    <RestoreOnBack key={`${tag}|${viewQuery}`} path={path} className="min-w-0">
       <div className="mb-4 flex items-start gap-2">
         <div className="min-w-0 flex-1">
           {/* 刷題一律在標題同一行右上角（同科目總覽、章節頁） */}
@@ -110,7 +123,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
               {tag}
             </h1>
             <Link
-              href={`/diseases/${encodeURIComponent(tag)}/quiz${isFiltering(sittingFilter) ? `?${sittingQuery}` : ""}`}
+              href={`${path}/quiz${quizQuery.size ? `?${quizQuery}` : ""}`}
               className={buttonClass({ variant: "subject", size: "lg" })}
             >
               <ListChecks size={18} /> 前往刷題
@@ -167,6 +180,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         <ViewControls view="quiz" reveal={reveal} modes={["quiz"]} />
       </div>
       <SittingFilterBar
+        resetGroup
         sittings={tagSittings}
         shown={shown.length}
         label={countLabel}
@@ -174,32 +188,58 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
         effectiveTo={sittingFilter.to}
         hasGlobalScope={globalScope !== null}
         isNarrowed={isNarrowed}
-      />
+        emptyState={show === "all" ? undefined : (
+          <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
+            {diseaseEmptyText[show]}{" "}
+            <Link href={viewHref("all")} scroll={false} className="text-blue-deep underline">
+              看全部
+            </Link>
+          </p>
+        )}
+      >
+        <div className="flex max-w-full flex-wrap items-center gap-2 max-sm:justify-between max-sm:grow">
+          {user && (
+            <Segmented
+              label="作答狀態"
+              className="max-sm:[&>a]:px-1.5!"
+              value={show}
+              options={(["all", "new", "wrong"] as const).map((value) => ({
+                value,
+                label: `${diseaseShowLabels[value]} ${sets[value].length}`,
+                href: viewHref(value),
+              }))}
+            />
+          )}
+          <DiseaseSort newest={newest} oldestHref={viewHref(show, false)} newestHref={viewHref(show, true)} />
+        </div>
+      </SittingFilterBar>
 
       {/* 題目依裝置偏好分組，網址 ?g= 記住目前組別 */}
-      <PagedQuestionList
-        key={`${sittingQuery}|${reveal}`}
-        initialGroup={initialGroup}
-        initialStatuses={statuses}
-        showStatusLegend={!!user}
-        label="疾病題目分組"
-        items={shown.map((q) => ({
-          id: q.id,
-          node: (
-            <TrackedQuestionCard
-              question={q}
-              mode="tag"
-              isLoggedIn={!!user}
-              userId={user?.id ?? null}
-              browseMode={reveal}
-              tables={tablesByQuestion.get(q.id)}
-              otherChapters={otherChaptersByQuestion.get(q.id)}
-              diseaseTags={diseaseTagsByQuestion.get(q.id)}
-              devMode={devMode}
-            />
-          ),
-        }))}
-      />
+      {shown.length > 0 && (
+        <PagedQuestionList
+          key={viewQuery.toString()}
+          initialGroup={initialGroup}
+          initialStatuses={statuses}
+          showStatusLegend={!!user}
+          label="疾病題目分組"
+          items={shown.map((q) => ({
+            id: q.id,
+            node: (
+              <TrackedQuestionCard
+                question={q}
+                mode="tag"
+                isLoggedIn={!!user}
+                userId={user?.id ?? null}
+                browseMode={reveal}
+                tables={tablesByQuestion.get(q.id)}
+                otherChapters={otherChaptersByQuestion.get(q.id)}
+                diseaseTags={diseaseTagsByQuestion.get(q.id)}
+                devMode={devMode}
+              />
+            ),
+          }))}
+        />
+      )}
     </RestoreOnBack>
   );
 }
