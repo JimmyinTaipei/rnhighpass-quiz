@@ -46,7 +46,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | Neon 2 | E-3 操作走查（含全新帳號） | Neon | **medium** | 照劇本走站記錄問題、不改程式 | external-review 第三節＋本檔最後一節 |
 | 之後 | 筆記內容裡的醫學正確度（U2 的 AI 提示詞是否「以考選部答案為準」） | Neon | **high** | 內容判斷 | 併入 U2 審查 |
 
-U2a-2（12-13 Codex B：待審，分支 codex-u2a2，commit 38c29c82，卡在 A 抽查，見 [自審報告](reports/report-u2a2.md)）
+U2a-2（12-13 Codex B：已合併（12-13 A 抽查通過），分支 codex-u2a2，commit 38c29c82，卡在 A 抽查，見 [自審報告](reports/report-u2a2.md)）
 
 U2a（12-13 Opus：已部署 577fa546，分支 codex-u2a，commit 5e2c98db；審查通過附條件，見 [驗收報告](reports/report-u2a.md) 最後「審查」節與 [C 方案決策](U2a-AI問答決策筆記.md)；卡在 Neon high 審提示詞、使用者 DEV 實測金鑰，之後才把 CSP 改強制）
 F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62266、e9ab3a78；自審＋A 抽查通過，報告見 git 歷史）
