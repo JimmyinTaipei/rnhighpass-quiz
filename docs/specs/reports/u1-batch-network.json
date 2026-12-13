@@ -1,0 +1,235 @@
+{
+  "說明": "Chrome DevTools Protocol 的 Network.requestWillBeSent 與 Network.responseReceived。first 為進頁後的 POST，posts 包含開啟第二段抽屜的操作。僅保留測試請求編號、路徑、Next-Action、參數及狀態。伺服器以測試身分與原版 0001 的 SQLite 執行。",
+  "測試頁": {
+    "file": "docs/specs/reports/u1-network-light-1440.png",
+    "url": "http://127.0.0.1:3400/learn/transfusion-reactions",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "first": [
+      {
+        "id": "71748.157",
+        "path": "/learn/transfusion-reactions",
+        "action": "4056db32e11f6fe04949277bc7e84ff25e518083ce",
+        "args": "[\"transfusion-reactions\"]",
+        "status": 200
+      },
+      {
+        "id": "71748.158",
+        "path": "/learn/transfusion-reactions",
+        "action": "600c93e9f4935d387ab03f87a63896a1fba8117f03",
+        "args": "[\"kb\",\"transfusion-reactions\"]",
+        "status": 200
+      },
+      {
+        "id": "71748.159",
+        "path": "/learn/transfusion-reactions",
+        "action": "00b3178fb79d19fed429ac3772cdf616efef54f5c1",
+        "args": "[]",
+        "status": 200
+      }
+    ],
+    "posts": [
+      {
+        "id": "71748.157",
+        "path": "/learn/transfusion-reactions",
+        "action": "4056db32e11f6fe04949277bc7e84ff25e518083ce",
+        "args": "[\"transfusion-reactions\"]",
+        "status": 200
+      },
+      {
+        "id": "71748.158",
+        "path": "/learn/transfusion-reactions",
+        "action": "600c93e9f4935d387ab03f87a63896a1fba8117f03",
+        "args": "[\"kb\",\"transfusion-reactions\"]",
+        "status": 200
+      },
+      {
+        "id": "71748.159",
+        "path": "/learn/transfusion-reactions",
+        "action": "00b3178fb79d19fed429ac3772cdf616efef54f5c1",
+        "args": "[]",
+        "status": 200
+      },
+      {
+        "id": "71748.164",
+        "path": "/learn/transfusion-reactions",
+        "action": "60897b5d892865de8b0bdac7fda35697aec831613c",
+        "args": "[\"kb\",\"transfusion-reactions#products\"]",
+        "status": 200
+      }
+    ],
+    "evalOutput": {
+      "title": "輸血護理與輸血反應｜多保命護理測驗",
+      "width": 1425,
+      "sections": 10,
+      "tables": 3,
+      "text": "知識庫筆記\n整篇筆記\n段落總覽\n血品種類與時效\n回段落總覽\n\n還沒有筆記，按下方按鈕開始寫\n\n新增筆記"
+    }
+  },
+  "Next 開發伺服器與摘要 SQL 記錄": [
+    "  └─ ƒ recordLastVisit(\"transfusion-reactions\") in 6ms src/lib/last-visit-actions.ts",
+    "P2-SUMMARY-SQL transfusion-reactions",
+    "  └─ ƒ getPageNoteTargets(\"kb\", \"transfusion-reactions\") in 14ms src/lib/notes/actions.ts",
+    "  └─ ƒ getTargetNotes(\"kb\", \"transfusion-reactions#products\") in 21ms src/lib/notes/actions.ts"
+  ],
+  "首屏摘要次數": 1,
+  "開抽屜前內文讀取次數": 0,
+  "開抽屜後內文讀取次數": 1,
+  "其餘實測": [
+    {
+      "截圖": "u1-flow-create.png",
+      "結果": {
+        "created": true,
+        "edited": true,
+        "nested": true,
+        "focus": true,
+        "notes": "表格筆記\n產科護理概論｜生產與母嬰照護：模式／支持措施／避免例行處置\n\n比較重點\n\n誰參與照護？\n\n產婦和家屬如何參與決策？\n\n建立於 12/13 08:26\n\n放大閱讀修改完成\n\n更新於 12/13 22:11\n\n新增筆記"
+      }
+    },
+    {
+      "截圖": "u1-flow-delete.png",
+      "結果": {
+        "deleted": true,
+        "focus": true,
+        "notes": "表格筆記\n友善生產、以家庭為中心（FCMC）與母嬰親善醫院（BFHI）核心理念對比\n\n比較重點\n\n誰參與照護？\n\n產婦和家屬如何參與決策？\n\n建立於 12/13 08:26\n\n新增筆記"
+      }
+    },
+    {
+      "截圖": "u1-flow-overview.png",
+      "結果": "知識庫筆記\n整篇筆記\n段落總覽\n產科照護的演進\n1 則\n產科護理人員的角色\n1 則"
+    },
+    {
+      "截圖": "u1-flow-book.png",
+      "結果": {
+        "href": "/learn/obstetric-nursing-foundations?returnTo=%2Ffavorites%3Ftab%3Dnotes%26noteSource%3Dkb#history",
+        "download": "多保命筆記-20261213.md",
+        "sections": 5,
+        "search": true
+      }
+    },
+    {
+      "截圖": "u1-flow-bookedit.png",
+      "結果": {
+        "edited": true,
+        "removed": true
+      }
+    },
+    {
+      "截圖": "u1-flow-touch.png",
+      "結果": {
+        "width": 391,
+        "hover": false,
+        "touch": 1,
+        "opacity": "1",
+        "tap": 48,
+        "viewport": 391,
+        "overflow": []
+      }
+    },
+    {
+      "截圖": "u1-flow-esc.png",
+      "結果": {
+        "closed": true,
+        "focus": "文章筆記，已有筆記"
+      }
+    },
+    {
+      "截圖": "u1-flow-kb.png",
+      "結果": {
+        "title": "產科護理概論｜以家庭為中心的產科照護：原則／做法｜多保命護理測驗",
+        "notes": "表格筆記\n產科護理概論｜以家庭為中心的產科照護：原則／做法\n\n還沒有筆記，按下方按鈕開始寫\n\n新增筆記"
+      }
+    },
+    {
+      "截圖": "u1-flow-pdf.png",
+      "結果": {
+        "title": "三大常見顱內出血（EDH vs. SDH vs. SAH）病理、病程與臨床特徵對比｜多保命護理測驗",
+        "notes": "表格筆記\n三大常見顱內出血（EDH vs. SDH vs. SAH）病理、病程與臨床特徵對比\n\n還沒有筆記，按下方按鈕開始寫\n\n新增筆記"
+      }
+    },
+    {
+      "截圖": "u1-flow-return.png",
+      "結果": {
+        "link": "/learn/obstetric-nursing-foundations?returnTo=%2Ffavorites%3Ftab%3Dnotes%26noteSource%3Dkb#history",
+        "top": 16.1875,
+        "returned": "/dev/favorites?tab=notes&noteSource=kb",
+        "source": "kb"
+      }
+    }
+  ],
+  "內嵌新增與放大編輯的請求": [
+    {
+      "id": "73521.157",
+      "path": "/learn/obstetric-nursing-foundations",
+      "action": "4056db32e11f6fe04949277bc7e84ff25e518083ce",
+      "args": "[\"obstetric-nursing-foundations\"]",
+      "status": 200
+    },
+    {
+      "id": "73521.158",
+      "path": "/learn/obstetric-nursing-foundations",
+      "action": "600c93e9f4935d387ab03f87a63896a1fba8117f03",
+      "args": "[\"kb\",\"obstetric-nursing-foundations\"]",
+      "status": 200
+    },
+    {
+      "id": "73521.159",
+      "path": "/learn/obstetric-nursing-foundations",
+      "action": "00b3178fb79d19fed429ac3772cdf616efef54f5c1",
+      "args": "[]",
+      "status": 200
+    },
+    {
+      "id": "73521.164",
+      "path": "/learn/obstetric-nursing-foundations",
+      "action": "60897b5d892865de8b0bdac7fda35697aec831613c",
+      "args": "[\"table\",\"kb-obstetric-nursing-foundations-care-models-comparison\"]",
+      "status": 200
+    },
+    {
+      "id": "73521.167",
+      "path": "/learn/obstetric-nursing-foundations",
+      "action": "7cae50330be34ca7a9a381b5a2b2006c0c450ebbc1",
+      "args": "[\"table\",\"kb-obstetric-nursing-foundations-care-models-comparison\",\"三處互通測試\",\"$undefined\",false]",
+      "status": 200
+    },
+    {
+      "id": "73521.168",
+      "path": "/learn/obstetric-nursing-foundations",
+      "action": "7cae50330be34ca7a9a381b5a2b2006c0c450ebbc1",
+      "args": "省略",
+      "status": 200
+    }
+  ],
+  "獨立比較表刪除的請求": [
+    {
+      "id": "73521.245",
+      "path": "/tables/tbl_obs_ch01_care_models",
+      "action": "600c93e9f4935d387ab03f87a63896a1fba8117f03",
+      "args": "[\"table\",\"kb-obstetric-nursing-foundations-care-models-comparison\"]",
+      "status": 200
+    },
+    {
+      "id": "73521.246",
+      "path": "/tables/tbl_obs_ch01_care_models",
+      "action": "00b3178fb79d19fed429ac3772cdf616efef54f5c1",
+      "args": "[]",
+      "status": 200
+    },
+    {
+      "id": "73521.251",
+      "path": "/tables/tbl_obs_ch01_care_models",
+      "action": "60897b5d892865de8b0bdac7fda35697aec831613c",
+      "args": "[\"table\",\"kb-obstetric-nursing-foundations-care-models-comparison\"]",
+      "status": 200
+    },
+    {
+      "id": "73521.252",
+      "path": "/tables/tbl_obs_ch01_care_models",
+      "action": "607cb52c93b800f7b2c8080425de7b3e8c2693b611",
+      "args": "[\"table\",\"89d56711-b346-4d48-9fa0-0daa35aa3271\"]",
+      "status": 200
+    }
+  ]
+}
