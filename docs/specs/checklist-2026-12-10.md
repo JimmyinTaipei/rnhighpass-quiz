@@ -71,6 +71,7 @@ F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62
 | E-3 操作走查 | Neon | medium | external-review 第三節 | 不需要 |
 
 U2a-2（12-13 Opus：已合併 main，未部署）
+表格合併收尾 TM-1～3（2026-12-13 Neon high：待審，分支 neon-tm，commit f04047d6，卡在 無，見 [回報](reports/report-tm.md)）
 
 ## Neon 佇列（12-11 整理，Neon 預計 12-13 恢復）
 
