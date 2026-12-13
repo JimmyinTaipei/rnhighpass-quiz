@@ -40,3 +40,11 @@ export function microTwd(mode: Mode, input: number, output: number) {
 export function price(mode: Mode) {
   return (microTwd(mode, 1500, 700 + AI_MODELS[mode].estimatedThoughts) / 1e6).toFixed(2);
 }
+
+export const AI_PUBLIC = false;
+export const AI_SCOPE_PUBLIC = {
+  question: false,
+  kb: false,
+  table: false,
+} as const;
+export type AiScope = keyof typeof AI_SCOPE_PUBLIC;

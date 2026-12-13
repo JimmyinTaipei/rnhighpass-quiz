@@ -1,3 +1,5 @@
+import { permissions } from "@/lib/notes/permissions";
+import { getDevMode } from "@/lib/dev-mode";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/data";
 import { GOOGLE_FORM_URL } from "@/lib/report-fields";
@@ -13,6 +15,10 @@ export const metadata = {
 
 export default async function PrivacyPage() {
   const user = await getCurrentUser();
+  const dev = !!user && await getDevMode();
+  const rights = permissions({ userId: user?.id ?? null, admin: dev, devMode: dev });
+  const notes = rights.anyNotesPublic || rights.canUseAnyNotes;
+  const ai = rights.anyAiPublic || rights.canUseAnyAi;
   const h2 = "mt-6 mb-2 text-title font-semibold text-blue-deep";
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
@@ -40,7 +46,7 @@ export default async function PrivacyPage() {
               站長只會看到<strong>全站彙總</strong>的統計（例如每天有多少人使用、哪些章節最常被練習、設定考試目標的人數），
               看不到個別使用者的帳號或 email，用途是調整網站內容與版面
             </li>
-            <li>除了下方「資料存放在哪裡」列出的雲端服務外，資料不會提供或販售給任何第三方</li>
+            <li>除了本頁列出的雲端服務外，資料不會提供或販售給任何第三方</li>
           </ul>
 
           <p>
@@ -82,9 +88,37 @@ export default async function PrivacyPage() {
             </li>
           </ul>
 
+          {notes && (
+            <>
+              <h2 className={h2}>個人筆記{!rights.anyNotesPublic && "（僅 DEV 預覽）"}</h2>
+              <p>
+                筆記存在 Cloudflare D1，站內只有你能查看。若調整額度，會提前 30 天公告，舊筆記不會被刪除。
+                超額時轉為唯讀，仍可匯出、刪除或改短筆記以釋出空間
+              </p>
+              <p>刪除我的所有紀錄會一併刪除筆記與用量。D1 的歷史備份（Time Travel）最長保留 30 天</p>
+            </>
+          )}
+          {ai && (
+            <>
+              <h2 className={h2}>AI 問答{!rights.anyAiPublic && "（僅 DEV 預覽）"}</h2>
+              <p>
+                AI 問答可自行選用。金鑰只存在這台裝置的瀏覽器，登出或換帳號會清除。
+                提問時，瀏覽器直接將金鑰、題目、選項、公布答案、詳解和你的問題傳給 Google，本站伺服器不接收金鑰
+              </p>
+              <p>
+                Google 可能將免費服務的內容用於改善產品及人工審閱。請勿輸入病人資料、個資或機密。
+                只有你主動儲存的內容才會進入帳號筆記，可匯出或刪除
+              </p>
+              <p>
+                本機按帳號保留模式、月預算及用量估價，登出或換金鑰後仍保留。實際費用以 Google 帳單為準。
+                刪除我的所有紀錄會清除這台裝置上該帳號的 AI 資料，其他裝置和 Google 端的資料需另行管理
+              </p>
+            </>
+          )}
+
           <h2 className={h2}>刪除資料</h2>
           <p>
-            你可以隨時按下方的「刪除我的所有紀錄」，永久刪除帳號裡的作答紀錄、錯題本、收藏、個人筆記、最近瀏覽的知識頁與考試目標，並同步清除該帳號留在本機的作答暫存、模擬考進度與未登入目標暫存。其他瀏覽器本機的偏好設定與暫存項目不會因此刪除，如需清空請清除瀏覽器網站資料
+            你可以隨時按下方的「刪除我的所有紀錄」，永久刪除帳號裡的作答紀錄、錯題本、收藏{notes && "、個人筆記"}、最近瀏覽的知識頁與考試目標，並同步清除該帳號留在本機的作答暫存、模擬考進度與未登入目標暫存。其他瀏覽器本機的偏好設定與暫存項目不會因此刪除，如需清空請清除瀏覽器網站資料
           </p>
           <p>
             刪除紀錄不會刪掉你的 Google 登入帳號本身（名稱與 email 仍會留在登入系統裡）。如果想連同登入帳號一併刪除，或希望刪除曾送出的錯誤回報，請透過

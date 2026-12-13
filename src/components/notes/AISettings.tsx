@@ -1,8 +1,9 @@
 "use client";
 
+import { permissions } from "@/lib/notes/permissions";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { Button, Card, Checkbox, SectionTitle, TextField } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, LinkButton, SectionTitle, TextField } from "@/components/ui/primitives";
 import { Segmented } from "@/components/ui/controls";
 import { Dialog } from "@/components/ui/overlays";
 import { AI_MODELS, price, type Mode } from "@/lib/ai/config";
@@ -11,7 +12,7 @@ import { snapshot, subscribeUsage, summary, updateUsage } from "@/lib/ai/usage";
 
 export function AISettings() {
   const viewer = useViewer();
-  if (viewer.loading || !viewer.userId || !viewer.admin || !viewer.devMode) return null;
+  if (viewer.loading || !viewer.userId || !permissions(viewer).canUseAnyAi) return null;
   return <Settings key={viewer.userId} uid={viewer.userId} />;
 }
 
@@ -52,6 +53,7 @@ function Settings({ uid }: { uid: string }) {
             <strong>Google AI Studio 金鑰</strong>
             <span className="text-ink-muted">{status ? "••••" + status.slice(-4) : "未設定"}</span>
           </div>
+          <LinkButton variant="plain" href="/guide/ai-key">怎麼申請金鑰</LinkButton>
           <TextField
             ref={input}
             type="password"
@@ -170,6 +172,7 @@ function Settings({ uid }: { uid: string }) {
         }
       >
         <div className="max-h-[55dvh] space-y-3 overflow-y-auto">
+          <LinkButton variant="plain" href="/guide/ai-key">怎麼申請金鑰</LinkButton>
           <p>本功能限年滿 18 歲使用。不啟用也能做題、看詳解和寫筆記。</p>
           <p>
             請自行管理金鑰、額度和付款。Google

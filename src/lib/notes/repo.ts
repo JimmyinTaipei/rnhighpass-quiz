@@ -84,7 +84,7 @@ export async function save(db: D1Database, user: string, target: string, body: s
   const current = usage(limits,summary.results[0]);
   const row = changed.results[0];
   if (!row) {
-    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_id=? AND id=?")
+    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_type='question' AND target_id=? AND id=?")
       .bind(user,target,id).first()) return { ok:false, reason:"missing" } as const;
     return { ok:false, reason:"quota", usage:current, remaining:estimate(current).remaining } as const;
   }

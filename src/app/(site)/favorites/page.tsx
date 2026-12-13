@@ -1,4 +1,4 @@
-import { canUseNotes } from "@/lib/notes/access";
+import { canUseAnyNotes } from "@/lib/notes/access";
 import { BookSection } from "@/components/notes/BookSection";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
@@ -59,7 +59,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const searchParams = await props.searchParams;
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
-  const notesEnabled = await canUseNotes();
+  const notesEnabled = await canUseAnyNotes();
   const activeTab = notesEnabled && rawTab === "notes" ? "notes" : parseFavoriteTab(rawTab);
 
   const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([

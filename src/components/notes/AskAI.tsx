@@ -1,5 +1,6 @@
 "use client";
 
+import { permissions } from "@/lib/notes/permissions";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button, Checkbox, LinkButton, Textarea } from "@/components/ui/primitives";
 import { Segmented } from "@/components/ui/controls";
@@ -28,7 +29,7 @@ export function AskAI(props: Props) {
     () => "",
   );
   // U1 若先開放給學生，AI 仍須等另行審核。
-  if (!viewer.admin || !viewer.devMode || viewer.userId !== props.uid) return null;
+  if (!permissions(viewer).canUseAiScope("question") || viewer.userId !== props.uid) return null;
   return status ? (
     <Panel {...props} key={status} status={status} />
   ) : (

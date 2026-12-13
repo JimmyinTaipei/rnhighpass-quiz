@@ -1,5 +1,6 @@
 "use client";
 
+import { permissions } from "@/lib/notes/permissions";
 import { useState, useTransition } from "react";
 import {
   ACCOUNT_CHANGED_DELETE_COPY,
@@ -25,6 +26,7 @@ import { Button, Notice, TextField } from "./primitives";
 export function DeleteMyData({ userId }: { userId?: string | null }) {
   const viewer = useViewer();
   const favorites = useFavorites();
+  const rights = permissions(viewer);
   const [open, setOpen] = useState(false);
   const [dialogUserId, setDialogUserId] = useState<string | null>(null);
   const [text, setText] = useState("");
@@ -138,7 +140,8 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
           會永久刪除你的
           <strong className="font-semibold text-ink-strong">
             作答紀錄、錯題本、收藏與考試目標
-            {viewer.devMode && viewer.admin && "、個人筆記（含 AI 筆記）及本機 AI 金鑰、預算與用量"}
+            {rights.canUseAnyNotes && "、個人筆記"}
+            {rights.canUseAnyAi && "（含 AI 筆記）及本機 AI 金鑰、預算與用量"}
           </strong>
           ，無法復原。確定的話請輸入「刪除」
         </p>
