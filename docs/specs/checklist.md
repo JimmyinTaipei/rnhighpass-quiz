@@ -35,10 +35,10 @@
 
 12-13 使用者選定模擬考保留亂序、成績另標原卷字母。其餘依規格建議。與 L-1 並行，筆記優先。發布後 9 項見 feature-backlog 第二節
 
-- [ ] A 核對規格與可用 worktree，依交辦提示詞分派 Neon 單線（12-13 Codex：規格中，分支未開，尚未交辦）
-- [ ] UT-0 Neon high，D2 同組續答（P0），含去重、帳號隔離與 L-1 資料清除整合（2026-12-13 Neon：待審，分支 `neon-ut-0`，commit `06443c85`，報告 [report-ut-0.md](reports/report-ut-0.md)）
-- [ ] UT-1 Neon medium，D1 模擬考、D4、選卷與續考等七項（2026-12-13 Neon：待審，分支 `neon-ut-1`，commit `75cab2ee`，報告 [report-ut-1.md](reports/report-ut-1.md)）
-- [ ] UT-2 Neon high，D1 其餘、D3、D5、刷題與複習七項（2026-12-13 Neon：待審，分支 `neon-ut-2`，commit `39100dad`，報告 [report-ut-2.md](reports/report-ut-2.md)／整批 [report-batch-ut.md](reports/report-batch-ut.md)）
+- [x] A 核對規格與可用 worktree，依交辦提示詞分派 Neon 單線（12-13 A：已分派並完成審核合併）
+- [x] UT-0 Neon high，D2 同組續答（P0），含去重、帳號隔離與 L-1 資料清除整合（12-13 A 審通過，已合併 `main`，原分支 `neon-ut-0` `06443c85`）
+- [x] UT-1 Neon medium，D1 模擬考、D4、選卷與續考等七項（12-13 A 審通過，已合併 `main`，原分支 `neon-ut-1` `75cab2ee`）
+- [x] UT-2 Neon high，D1 其餘、D3、D5、刷題與複習七項（12-13 A 審通過，已合併 `main`，原分支 `neon-ut-2` `39100dad`）
 
 ## 四、E-3 操作走查（合併 E-1）
 
