@@ -88,6 +88,84 @@ export function computeChapterStats(
 export const OPTION_KEYS = ["A", "B", "C", "D"] as const;
 export type OptionKey = (typeof OPTION_KEYS)[number];
 
+/** 判斷一組選項排列是否真的有打亂（非 A,B,C,D 原序；掃描圖固定選項會回 false） */
+export function isOptionOrderShuffled(order?: readonly OptionKey[] | null): boolean {
+  if (!order || order.length !== OPTION_KEYS.length) return false;
+  for (let i = 0; i < OPTION_KEYS.length; i++) {
+    if (order[i] !== OPTION_KEYS[i]) return true;
+  }
+  return false;
+}
+
+/** 將「原卷字母」依該題畫面排列換算成「畫面字母」；未打亂或找不到時回傳原字母 */
+export function toDisplayOptionLetter(
+  original: OptionKey,
+  order?: readonly OptionKey[] | null,
+): OptionKey {
+  if (!order || order.length !== OPTION_KEYS.length) return original;
+  const idx = order.indexOf(original);
+  return idx >= 0 ? OPTION_KEYS[idx] : original;
+}
+
+export interface DisplayCorrectAnswerInfo {
+  /** 給畫面顯示的正解文字（依 order 換算；送分為「送分」；複數以「/」連接） */
+  display: string;
+  /** 原卷正解文字（送分為「送分」；複數以「/」連接） */
+  original: string;
+  /** 換算後的畫面正解字母陣列（依 A–D 顯示順序排序） */
+  displayLetters: OptionKey[];
+  /** 原卷正解字母陣列 */
+  originalLetters: OptionKey[];
+  isBonus: boolean;
+  isShuffled: boolean;
+}
+
+/**
+ * 依題目的選項顯示順序，同時算出「畫面字母」與「原卷字母」正解描述（D1 / UT-1、UT-2 共用）。
+ * 處理單一正解、多個可接受答案（如 "B or D"）、更正題（"A(原為C)"）、送分題與無法解析的原始字串。
+ */
+export function formatDisplayCorrectAnswer(
+  answer: string,
+  order?: readonly OptionKey[] | null,
+): DisplayCorrectAnswerInfo {
+  const isShuffled = isOptionOrderShuffled(order);
+  if (isBonusAnswer(answer)) {
+    return {
+      display: "送分",
+      original: "送分",
+      displayLetters: [],
+      originalLetters: [],
+      isBonus: true,
+      isShuffled,
+    };
+  }
+  const accepted = parseAcceptedAnswers(answer).filter(
+    (k): k is OptionKey => (OPTION_KEYS as readonly string[]).includes(k),
+  );
+  if (accepted.length === 0) {
+    const fallback = typeof answer === "string" ? answer.trim() || "—" : "—";
+    return {
+      display: fallback,
+      original: fallback,
+      displayLetters: [],
+      originalLetters: [],
+      isBonus: false,
+      isShuffled,
+    };
+  }
+  const displayLetters = [...new Set(accepted.map((k) => toDisplayOptionLetter(k, order)))].sort(
+    (a, b) => OPTION_KEYS.indexOf(a) - OPTION_KEYS.indexOf(b),
+  );
+  return {
+    display: displayLetters.join("/"),
+    original: accepted.join("/"),
+    displayLetters,
+    originalLetters: accepted,
+    isBonus: false,
+    isShuffled,
+  };
+}
+
 type OptionFields = Pick<Question, "option_a" | "option_b" | "option_c" | "option_d">;
 
 /**

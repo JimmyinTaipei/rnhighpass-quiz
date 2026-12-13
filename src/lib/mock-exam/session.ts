@@ -276,6 +276,86 @@ export function saveSession(
   }
 }
 
+export interface InProgressMockExamSummary {
+  paperSlug: string;
+  groupId: string;
+  startedAt: number;
+  answeredCount: number;
+  totalCount: number;
+}
+
+const VALID_MOCK_GROUPS = new Set(["BM", "FA", "MS", "OP", "PC"]);
+
+/**
+ * 列出目前範圍內尚未交卷且仍在倒數中的模擬考（R4 P1-2 / UT-1 選卷頁顯示用）。
+ * 嚴格比對 storageScope，避免不同帳號或考場站存檔互相露出。
+ */
+export function listInProgressSessions(
+  storageScope?: string,
+  now = Date.now(),
+  storage?: (StorageLike & KeyedStorageLike) | null,
+): InProgressMockExamSummary[] {
+  let store: (StorageLike & KeyedStorageLike) | null = null;
+  if (storage !== undefined) {
+    store = storage;
+  } else if (typeof window !== "undefined") {
+    try {
+      store = window.localStorage;
+    } catch {
+      store = null;
+    }
+  }
+  if (!store) return [];
+
+  const prefix = storageScope ? `mock-exam:v1:${storageScope}:` : "mock-exam:v1:";
+  const results: InProgressMockExamSummary[] = [];
+
+  try {
+    for (let i = 0; i < store.length; i++) {
+      const key = store.key(i);
+      if (!key || !key.startsWith(prefix)) continue;
+      const rest = key.slice(prefix.length);
+      const parts = rest.split(":");
+      // 有 storageScope 時 rest = "<paperSlug>:<groupId>"（2 段）；無 storageScope（獨立考場站）時同樣只收 2 段，避免撈到含 scope 的 3 段鍵
+      if (parts.length !== 2) continue;
+      const [paperSlug, groupId] = parts;
+      if (!paperSlug || !VALID_MOCK_GROUPS.has(groupId)) continue;
+
+      const raw = store.getItem(key);
+      if (!raw) continue;
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        continue;
+      }
+      if (!isPlainRecord(parsed)) continue;
+      if (parsed.version !== 1) continue;
+      if (parsed.finishedAt !== null) continue;
+      if (typeof parsed.startedAt !== "number" || !Number.isFinite(parsed.startedAt)) continue;
+      if (Math.max(0, parsed.startedAt + EXAM_DURATION_MS - now) <= 0) continue;
+      if (!isPlainRecord(parsed.orders) || !isPlainRecord(parsed.answers)) continue;
+
+      const totalCount = Object.keys(parsed.orders).length;
+      if (totalCount === 0) continue;
+      const answeredCount = Object.keys(parsed.answers).length;
+
+      results.push({
+        paperSlug,
+        groupId,
+        startedAt: parsed.startedAt,
+        answeredCount,
+        totalCount,
+      });
+    }
+  } catch {
+    return [];
+  }
+
+  results.sort((a, b) => b.startedAt - a.startedAt);
+  return results;
+}
+
 export function clearSession(
   paperSlug: string,
   groupId: string,
