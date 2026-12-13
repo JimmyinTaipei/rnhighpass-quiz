@@ -3,7 +3,7 @@
 import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
-import { type MetaChange, changeMeta, type FreeMeta, pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
+import { appendAI, type MetaChange, changeMeta, type FreeMeta, pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
 
 export async function getMyNotedQuestionIds() {
   return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
@@ -45,6 +45,15 @@ export async function saveNote(type: NoteType, target: string, body: string, id?
     if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
     return save(db, user, target, body, id, aiGenerated, type);
   }, aiGenerated === true);
+}
+
+export async function appendAnswerToNote(type: NoteType, target: string, id: string, answer: string) {
+  if (!isNoteType(type) || type === "free") return denied;
+  return withNotes(type, async (db, user) => {
+    const resolved = await resolveTarget(type, target);
+    if (!resolved) return invalid;
+    return appendAI(db, user, type, resolved.id, id, answer);
+  }, true);
 }
 
 export async function saveFreeNote(meta: FreeMeta, body: string, id?: string) {

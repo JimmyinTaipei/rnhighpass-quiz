@@ -13,10 +13,12 @@ import { snapshot, summary, updateUsage } from "@/lib/ai/usage";
 import { ask, type Result } from "@/lib/ai/gemini";
 import type { Question } from "@/lib/types";
 import { useViewer } from "@/components/viewer/ViewerProvider";
+import { AnswerTransfer, type Destination } from "./AnswerTransfer";
 import { NoteBody } from "./NoteBody";
 
 type Props = {
   uid: string;
+  destination: Destination;
   question: Question;
   busy: boolean;
   full: boolean;
@@ -46,7 +48,7 @@ export function AskAI(props: Props) {
   );
 }
 
-function Panel({ uid, question, busy, full, quotaError, max, save, status }: Props & { status: string }) {
+function Panel({ destination, uid, question, busy, full, quotaError, max, save, status }: Props & { status: string }) {
   const defaultQuestion = defaultQuestionFor(question.answer);
   const [mode, setMode] = useState<Mode>(() => summary(snapshot(uid)).mode);
   const [text, setText] = useState("");
@@ -165,6 +167,7 @@ function Panel({ uid, question, busy, full, quotaError, max, save, status }: Pro
             <>
               <p className="font-medium [overflow-wrap:anywhere]">{reply.question}</p>
               <Answer
+                destination={destination}
                 answer={reply.answer}
                 question={reply.question}
                 busy={busy}
@@ -232,8 +235,8 @@ function Panel({ uid, question, busy, full, quotaError, max, save, status }: Pro
 const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
 
 function Answer({
-  answer, question, busy, full, max, save, close, retry,
-}: Pick<Props, "busy" | "full" | "max" | "save"> & {
+  destination, answer, question, busy, full, max, save, close, retry,
+}: Pick<Props, "destination" | "busy" | "full" | "max" | "save"> & {
   answer: string;
   question: string;
   close: () => void;
@@ -309,8 +312,10 @@ function Answer({
         >
           編輯後儲存
         </Button>
+        <AnswerTransfer destination={destination} disabled={busy || full} max={max}
+          answer={header + answer} close={close} />
         <Button variant="primary" disabled={full || busy} loading={busy} onClick={() => void store(header + answer)}>
-          存進筆記
+          存成新筆記
         </Button>
       </div>
     </>

@@ -104,3 +104,7 @@ export function plainNote(body: string) {
     .map((l) => l.runs.map((r) => r.text).join(""))
     .join("\n");
 }
+
+export function appendAnswer(body: string, answer: string) {
+  return body + "\n\n---\n\n" + answer;
+}

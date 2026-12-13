@@ -219,3 +219,36 @@ test("背景色只接受白名單與 null，換色不改內文或額度", async 
   assert.doesNotMatch(queries.join(" "), /body_gz|body_bytes|note_usage/);
   assert.deepEqual((await mod.exports.getNoteUsage()).usage, usage);
 });
+
+test("只追加到本人同題，保留原文、AI 標誌，超過單則或總額不寫入", async () => {
+  session.user = { id: "append" };
+  const q = "113-2_MS_012";
+  const { appendAnswerToNote } = mod.exports;
+  const a = await saveNote("question", q, "原文");
+  const id = a.note.id;
+  const add = text => appendAnswerToNote("question", q, id, text);
+  assert.equal((await appendAnswerToNote("question", "105-1_BM_001", id, "x")).reason, "missing");
+  assert.deepEqual(await appendAnswerToNote("free", "", id, "x"), denied);
+  session.user = { id: "other" };
+  assert.equal((await add("x")).reason, "missing");
+  session.user = { id: "append" };
+  session.dev = false;
+  assert.deepEqual(await add("x"), denied);
+  session.dev = true;
+  assert.equal((await add("x".repeat(8192))).reason, "too_long");
+  sql.exec("INSERT INTO note_quota_overrides VALUES ('append',25)");
+  assert.equal((await add("回答")).reason, "quota");
+  sql.exec("DELETE FROM note_quota_overrides WHERE user_id='append'");
+  const added = await add("問答");
+  assert.equal(added.note.body, "原文\n\n---\n\n問答");
+  assert.equal(added.note.ai_generated, 1);
+  assert.equal((await saveNote("question", q, "修改", id)).note.ai_generated, 1);
+  const concurrent = await Promise.all([add("甲"), add("乙")]);
+  assert(concurrent.some(r => r.ok));
+  const final = (await getTargetNotes("question", q)).notes[0].body;
+  for (const [i, r] of concurrent.entries()) {
+    if (r.ok) assert(final.includes(i ? "乙" : "甲"));
+    else assert.equal(r.reason, "conflict");
+  }
+  session.user = { id: "a" };
+});

@@ -284,6 +284,10 @@ export default function QuestionNotes({
         <div hidden={editing !== null || aiPanel !== "open"}>
           <AskAI
             uid={store.owner}
+            destination={{
+              type, target: id, notes,
+              saved: (note, nextUsage) => store.update(id, notes.map(n => n.id === note.id ? note : n), nextUsage, type),
+            }}
             question={question}
             busy={busy}
             max={usage.max}

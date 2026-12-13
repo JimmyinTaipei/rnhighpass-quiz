@@ -3,7 +3,7 @@ import { staticSource } from "../content/static-source";
 import { cache } from "react";
 import { resolveTarget } from "./targets";
 import type { NoteType } from "./sources";
-import { plainNote } from "./format";
+import { appendAnswer, plainNote } from "./format";
 import { estimate, type Limits, type Usage } from "./quota";
 
 export type FreeMeta = { title: string; subject: string | null };
@@ -137,6 +137,38 @@ export async function save(db: D1Database, user: string, raw: string, body: stri
   }
   const note: Note = { bg_color:row.bg_color, pinned:row.pinned, title, id:row.id, target_type:type, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:now, body };
   return { ok:true, note, usage:current } as const;
+}
+
+// 只取目標那一則。比對原始 BLOB、標題與時間，避免並行追加或編輯互相覆蓋。
+export async function appendAI(db: D1Database, user: string, type: NoteType, target: string, id: string, answer: string) {
+  if (typeof id !== "string" || !id || typeof answer !== "string" || !plainNote(answer).trim())
+    return { ok: false, reason: "missing" } as const;
+  const row = await db.prepare(`SELECT id,target_type,target_id,title,subject,pinned,bg_color,body_gz,created_at,updated_at
+    FROM notes WHERE user_id=? AND target_type=? AND target_id=? AND id=?`)
+    .bind(user, type, target, id).first<Row>();
+  if (!row) return { ok: false, reason: "missing" } as const;
+  const note = await decode(row);
+  const body = appendAnswer(note.body, answer);
+  const limits = await limitsFor(db, user);
+  if (new TextEncoder().encode((note.title ?? "") + body).length > limits.max)
+    return { ok: false, reason: "too_long" } as const;
+  const blob = await gzip(body);
+  const now = Date.now();
+  const original = Array.isArray(row.body_gz) ? Uint8Array.from(row.body_gz).buffer : row.body_gz;
+  const write = db.prepare(`UPDATE notes SET body_gz=?,body_bytes=?,updated_at=?,ai_generated=1
+    WHERE user_id=? AND target_type=? AND target_id=? AND id=? AND updated_at=? AND body_gz=? AND title IS ?
+    AND (SELECT bytes FROM note_usage WHERE user_id=?) - body_bytes + ? <= ? RETURNING id`)
+    .bind(blob, blob.byteLength, now, user, type, target, id, note.updated_at, original, note.title ?? null,
+      user, blob.byteLength, limits.quota);
+  const [changed, summary] = await db.batch<Counts>([write, usageQuery(db, user)]);
+  const current = usage(limits, summary.results[0]);
+  if (!changed.results.length) {
+    const same = await db.prepare("SELECT id FROM notes WHERE user_id=? AND id=? AND updated_at=? AND body_gz=? AND title IS ?")
+      .bind(user, id, note.updated_at, original, note.title ?? null).first();
+    return same ? { ok: false, reason: "quota", usage: current } as const
+      : { ok: false, reason: "conflict" } as const;
+  }
+  return { ok: true, usage: current, note: { ...note, body, ai_generated: 1, updated_at: now } } as const;
 }
 
 export type MetaChange = { field: "bg_color"; value: Background | null } | { field: "pinned"; value: boolean } | { field: "subject"; value: string | null };
