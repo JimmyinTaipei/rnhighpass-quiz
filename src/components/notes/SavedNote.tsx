@@ -1,23 +1,25 @@
 "use client";
 
-import { Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { Ellipsis, Pin, PinOff, Pencil, Trash2 } from "lucide-react";
 import { Badge, Button } from "@/components/ui/primitives";
 import { Dialog, Menu } from "@/components/ui/overlays";
-import type { Note } from "@/lib/notes/repo";
+import type { MetaChange, Note } from "@/lib/notes/repo";
 import { NoteBody, updatedAt } from "./NoteBody";
 
 export function SavedNote({
-  note, disabled, edit, remove,
+  note, disabled, edit, remove, change,
 }: {
   note: Note;
   disabled: boolean;
   edit?: () => void;
+  change?: (change: MetaChange) => void;
   remove: () => void;
 }) {
   return (
     <article className="space-y-1">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
+          {!!note.pinned && <Badge className="mb-1 mr-1"><Pin size={14} />置頂</Badge>}
           {!!note.ai_generated && <Badge className="mb-1">AI 產生</Badge>}
           <NoteBody body={note.body} />
         </div>
@@ -26,6 +28,10 @@ export function SavedNote({
             label="筆記選單"
             items={[
               ...(edit ? [{ label: "編輯", icon: Pencil, onSelect: edit }] : []),
+              ...(change ? [{
+                label: note.pinned ? "取消置頂" : "置頂", icon: note.pinned ? PinOff : Pin,
+                onSelect: () => change({ field: "pinned", value: !note.pinned }),
+              }] : []),
               { label: "刪除", icon: Trash2, danger: true, onSelect: remove },
             ]}
           >

@@ -186,3 +186,26 @@ test("自由筆記獨立分組、字數與位元組、科目、搜尋、隔離�
   session.user = { id: "a" };
   session.dev = true;
 });
+
+test("置頂優先、科目改為未分類，輕量更新不讀寫內文與額度", async () => {
+  session.user = { id: "organize" };
+  const { saveFreeNote, updateNoteMeta, getNotePage } = mod.exports;
+  const meta = { title: "", subject: "01_生解" };
+  const { note } = await saveFreeNote(meta, "最早");
+  const pin = { field: "pinned", value: true };
+  queries = [];
+  assert((await updateNoteMeta("free", note.id, pin)).ok);
+  assert((await updateNoteMeta("free", note.id, { field: "subject", value: null })).ok);
+  assert.doesNotMatch(queries.join(" "), /body_gz|body_bytes|note_usage/);
+  assert(!(await updateNoteMeta("free", note.id, { field: "subject", value: "bad" })).ok);
+  assert(!(await updateNoteMeta("free", note.id, { field: "body_gz", value: true })).ok);
+  await saveFreeNote(meta, "較新");
+  const { result } = await getNotePage({ subject: "", text: "", page: 1 });
+  assert.equal(result.rows[0].title, "最早");
+  assert.equal(result.counts.none, 1);
+  session.dev = false;
+  assert.deepEqual(await updateNoteMeta("free", note.id, pin), denied);
+  session.dev = true;
+  session.user = { id: "a" };
+  assert(!(await updateNoteMeta("free", note.id, pin)).ok);
+});

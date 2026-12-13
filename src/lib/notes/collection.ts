@@ -8,6 +8,10 @@ export function freeTitle(note: Note) {
   return note.title || Array.from(plainNote(note.body).trim().split("\n")[0]).slice(0, 30).join("");
 }
 
+export function byPriority(a: Note, b: Note) {
+  return (b.pinned ?? 0) - (a.pinned ?? 0) || b.updated_at - a.updated_at;
+}
+
 export function groupNotes(notes: Note[]) {
   const groups = new Map<string, Note[]>();
   for (const note of notes) {
@@ -17,9 +21,10 @@ export function groupNotes(notes: Note[]) {
     else groups.set(key, [note]);
   }
   return Array.from(groups, ([key, items]) => {
-    const latest = items.reduce((a, b) => (a.updated_at >= b.updated_at ? a : b));
+    const latest = items.reduce((a, b) => byPriority(a, b) <= 0 ? a : b);
+    items.sort(byPriority);
     return { key, id: latest.target_id, type: latest.target_type, subject: latest.subject ?? "none", latest, items };
-  }).sort((a, b) => b.latest.updated_at - a.latest.updated_at || a.key.localeCompare(b.key));
+  }).sort((a, b) => byPriority(a.latest, b.latest) || a.key.localeCompare(b.key));
 }
 
 // 傳入資料依建立時間排序。搜尋以來源與目標為單位，預覽優先顯示命中的那一則。
@@ -87,7 +92,7 @@ export function updateNotePage(
   }
   const rows = page.rows.filter((other) => other.key !== row.key);
   if (next.rows.length) rows.push({ ...row, ...next.rows[0], title: row.type === "free" ? freeTitle(items[0]) : row.title });
-  rows.sort((a, b) => b.updated - a.updated || a.key.localeCompare(b.key));
+  rows.sort((a, b) => byPriority(a.items[0], b.items[0]) || a.key.localeCompare(b.key));
   const total = page.total + rows.length - page.rows.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return { rows, counts, sourceCounts, total, pages, page: Math.min(page.page, pages) };

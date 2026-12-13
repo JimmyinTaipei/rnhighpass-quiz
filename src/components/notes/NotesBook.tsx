@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Download, Plus } from "lucide-react";
+import { Download, Pin, Plus } from "lucide-react";
 import { Badge, Button, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { groupSubjects } from "@/lib/subject-groups";
 import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
 import type { Subject } from "@/lib/types";
-import { deleteNote, downloadNotes, getNotePage, saveFreeNote, saveNote } from "@/lib/notes/actions";
+import { deleteNote, downloadNotes, getNotePage, updateNoteMeta, saveFreeNote, saveNote } from "@/lib/notes/actions";
 import { notePage, updateNotePage, withNoteTitles, type NoteOrigin, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
-import type { FreeMeta, Note } from "@/lib/notes/repo";
+import type { FreeMeta, MetaChange, Note } from "@/lib/notes/repo";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
 import { useNotesStore } from "./NotesProvider";
 import { updatedAt } from "./NoteBody";
@@ -114,8 +114,8 @@ export function NotesBook({
     if (next.page) top.current?.scrollIntoView({ block: "start" });
   }
 
-  async function mutate(note: Note, body?: string, meta?: FreeMeta) {
-    if (!current || !result || busy || demo || (body !== undefined && !editable.includes(note.target_type))) return;
+  async function mutate(note: Note, body?: string, meta?: FreeMeta, changeOnly?: MetaChange) {
+    if (!current || !result || busy || demo || ((body !== undefined || changeOnly) && !editable.includes(note.target_type))) return;
     const row = result.rows.find((item) => item.items.some(n => n.id === note.id));
     if (!row) return;
 
@@ -124,7 +124,14 @@ export function NotesBook({
     try {
       let items: Note[];
       let summary: Usage;
-      if (body === undefined) {
+      if (meta && meta.title.trim() === (note.title ?? "") && body === note.body)
+        changeOnly = { field: "subject", value: meta.subject };
+      if (changeOnly) {
+        const response = await updateNoteMeta(note.target_type, note.id, changeOnly);
+        if (!response.ok) throw Error();
+        items = row.items.map(item => item.id === note.id ? { ...item, ...response.meta } : item);
+        summary = usage;
+      } else if (body === undefined) {
         const response = await deleteNote(note.target_type, note.id);
         if (!response.ok) throw Error();
         items = row.items.filter((item) => item.id !== note.id);
@@ -155,7 +162,7 @@ export function NotesBook({
       setUsage(summary);
       if (row.type === "question") store?.syncBook(row.id, items, summary);
       setEditing(undefined);
-      toast(body === undefined ? "已刪除筆記" : "已儲存筆記");
+      toast(!changeOnly && body === undefined ? "已刪除筆記" : "已儲存筆記");
 
       // 跨頁排序或補上下一頁的列才需重讀，單頁編刪不再查 D1。
       if (source && !editable.includes(source) && !next.sourceCounts[source]) {
@@ -165,7 +172,8 @@ export function NotesBook({
         else setFilter({ ...filter });
       }
     } catch {
-      if (body === undefined) toast("無法刪除，請確認登入和網路連線後再試", { tone: "error" });
+      if (changeOnly) toast("無法更新，請確認登入和網路連線後再試", { tone: "error" });
+      else if (body === undefined) toast("無法刪除，請確認登入和網路連線後再試", { tone: "error" });
       else setError("儲存失敗，請確認網路連線後再試一次");
     } finally {
       setBusy(false);
@@ -299,7 +307,7 @@ export function NotesBook({
             onClear={() => change({ text: "" })}
             countText={
               current && result
-                ? "共 " + result.total + " 組，最近更新在前"
+                ? "共 " + result.total + " 組，置頂優先，再按最近更新排序"
                 : current
                   ? undefined
                   : "讀取筆記中…"
@@ -338,6 +346,7 @@ export function NotesBook({
                         title={
                           <>
                             <span className="flex flex-wrap items-center gap-2">
+                              {!!row.items[0].pinned && <Pin size={16} aria-label="已置頂" />}
                               <span className="min-w-0 [overflow-wrap:anywhere]">{row.title}</span>
                               {row.type === "free" && <Badge tone="blue">自由筆記</Badge>}
                               <Badge>{subjects.find((s) => s.id === row.subject)?.name ?? "未分類"}</Badge>
@@ -378,6 +387,7 @@ export function NotesBook({
                                     setError("");
                                     setEditing(n.id);
                                   }}
+                                  change={editable.includes(row.type) ? patch => void mutate(n, undefined, undefined, patch) : undefined}
                                   remove={() => setDeleting(n)}
                                 />
                               )}
