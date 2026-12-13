@@ -76,6 +76,102 @@ export interface ExamTrendsData {
 export type HeatLevel = 0 | 1 | 2 | 3 | 4;
 export type HeatmapSortKey = "total" | "diff" | "order";
 export type DeltaMode = "diff" | "pct";
+/** 全域指標模式：佔比（%）或題數 */
+export type TrendsMetricMode = "share" | "count";
+/** 年份區間：近 5 年、近 3 年、近 10 年 */
+export type TrendsRangeKey = "5y" | "3y" | "10y";
+/** 章節熱度圖排序：區間高頻、近期升溫、章節順序 */
+export type HeatmapRangeSortKey = "freq" | "trend" | "order";
+
+export interface TrendsRangeInfo {
+  range: TrendsRangeKey;
+  /** 選定區間包含的年份 */
+  years: number[];
+  /** 選定區間對應 tenYears / byYear / yearDetails 的索引 */
+  indices: number[];
+  /** 選定區間年數 */
+  spanYears: number;
+  /** 完整區間標籤，例「近 5 年（111–115）」 */
+  label: string;
+  /** 精簡區間標籤，例「近 5 年」 */
+  shortLabel: string;
+  /** 升溫／降溫比較年數（3 或 5） */
+  compareSpan: 3 | 5;
+  /** 比較基準：近期索引 */
+  recentIndices: number[];
+  /** 比較基準：前期索引 */
+  prevIndices: number[];
+  /** 比較基準：近期起訖年 */
+  recentYears: [number, number];
+  /** 比較基準：前期起訖年 */
+  prevYears: [number, number];
+  /** 比較基準文字，例「近 5 年（111–115）vs 前 5 年（106–110）」 */
+  compareLabel: string;
+}
+
+export interface ComputedSubjectMetric {
+  subject: TrendsSubjectEntry;
+  /** 選定區間逐年主章題數 */
+  rangeCounts: number[];
+  /** 選定區間逐年全考卷總題數 */
+  rangeYearTotals: number[];
+  /** 選定區間逐年佔該年全考卷總題數百分比（0–100） */
+  rangeShares: number[];
+  /** 選定區間主章題數合計 */
+  rangeCount: number;
+  /** 選定區間全考卷總題數合計 */
+  rangeTotalQuestions: number;
+  /** 選定區間佔全考卷總題數百分比（0–100） */
+  rangeShare: number;
+  /** 比較基準：近期題數 */
+  recentCount: number;
+  /** 比較基準：前期題數 */
+  prevCount: number;
+  /** 比較基準：題數差（recentCount - prevCount） */
+  diffCount: number;
+  /** 比較基準：近期佔比（0–100） */
+  recentShare: number;
+  /** 比較基準：前期佔比（0–100） */
+  prevShare: number;
+  /** 比較基準：佔比變化（百分點，recentShare - prevShare） */
+  deltaPp: number;
+  /** 比較基準：題數增減比例（prevCount > 0 時） */
+  pctCount: number | null;
+}
+
+export interface ComputedChapterMetric {
+  chapter: TrendsChapterEntry;
+  /** 選定區間逐年主章題數 */
+  rangeCounts: number[];
+  /** 選定區間逐年所屬科目總題數 */
+  rangeSubjectTotals: number[];
+  /** 選定區間逐年佔該年所屬科目總題數百分比（0–100） */
+  rangeShares: number[];
+  /** 選定區間主章題數合計 */
+  rangeCount: number;
+  /** 選定區間所屬科目總題數合計 */
+  rangeSubjectTotal: number;
+  /** 選定區間佔所屬科目總題數百分比（0–100） */
+  rangeShare: number;
+  /** 比較基準：近期題數 */
+  recentCount: number;
+  /** 比較基準：前期題數 */
+  prevCount: number;
+  /** 比較基準：題數差（recentCount - prevCount） */
+  diffCount: number;
+  /** 比較基準：近期所屬科目總題數 */
+  recentSubjectTotal: number;
+  /** 比較基準：前期所屬科目總題數 */
+  prevSubjectTotal: number;
+  /** 比較基準：近期佔所屬科目百分比（0–100） */
+  recentShare: number;
+  /** 比較基準：前期佔所屬科目百分比（0–100） */
+  prevShare: number;
+  /** 比較基準：佔比變化（百分點，recentShare - prevShare） */
+  deltaPp: number;
+  /** 比較基準：題數增減比例（prevCount > 0 時） */
+  pctCount: number | null;
+}
 
 export type TrendsReader = <T>(base: string, rel: string) => Promise<T | null>;
 
@@ -86,14 +182,43 @@ export async function loadExamTrends(
   return reader<ExamTrendsData>("/content-data/", "trends.json");
 }
 
-/** 依當科最大單年題數把題數對應到 0–4 五階熱度 */
-export function heatLevel(count: number, maxCount: number): HeatLevel {
-  if (count <= 0 || maxCount <= 0) return 0;
-  const ratio = count / maxCount;
+/** 依當科最大單年值（佔比或題數）把數值對應到 0–4 五階熱度 */
+export function heatLevel(value: number, maxValue: number): HeatLevel {
+  if (!Number.isFinite(value) || !Number.isFinite(maxValue) || value <= 0 || maxValue <= 0) {
+    return 0;
+  }
+  const ratio = value / maxValue;
   if (ratio <= 0.25) return 1;
   if (ratio <= 0.5) return 2;
   if (ratio <= 0.75) return 3;
   return 4;
+}
+
+/** 安全計算百分比（0–100）；分母 ≤ 0 或非有限數時回傳 0，不產生 NaN */
+export function calcSharePct(numerator: number, denominator: number): number {
+  if (!Number.isFinite(numerator) || !Number.isFinite(denominator) || denominator <= 0) {
+    return 0;
+  }
+  return (numerator / denominator) * 100;
+}
+
+/** 格式化佔比百分比（小數點 1 位，例「14.2%」；zeroShort=true 時 0 顯示「0%」） */
+export function formatSharePct(pct: number, zeroShort = false): string {
+  const safe = Number.isFinite(pct) ? pct : 0;
+  const rounded = Math.round(safe * 10) / 10;
+  const normalized = Object.is(rounded, -0) ? 0 : rounded;
+  if (zeroShort && normalized === 0) return "0%";
+  return `${normalized.toFixed(1)}%`;
+}
+
+/** 格式化佔比變化（百分點），例「+2.4 個百分點」「−1.8 個百分點」「0.0 個百分點」 */
+export function formatShareDeltaPp(deltaPp: number): string {
+  const safe = Number.isFinite(deltaPp) ? deltaPp : 0;
+  const rounded = Math.round(safe * 10) / 10;
+  const normalized = Object.is(rounded, -0) ? 0 : rounded;
+  if (normalized > 0) return `+${normalized.toFixed(1)} 個百分點`;
+  if (normalized < 0) return `−${Math.abs(normalized).toFixed(1)} 個百分點`;
+  return "0.0 個百分點";
 }
 
 /** 格式化題數差，例「+19 題」「−27 題」「0 題」 */
@@ -243,5 +368,271 @@ export function summarizeYearSittings(yearDetails: readonly TrendsYearInfo[]): {
     sittingGroups,
     hasVariablePerYearTotals: uniqueTotals.size > 1,
   };
+}
+
+function makeRangeIndices(start: number, endExclusive: number): number[] {
+  const out: number[] = [];
+  for (let i = Math.max(0, start); i < endExclusive; i++) {
+    out.push(i);
+  }
+  return out;
+}
+
+function sumAt(values: readonly number[], indices: readonly number[]): number {
+  let total = 0;
+  for (const idx of indices) {
+    total += values[idx] ?? 0;
+  }
+  return total;
+}
+
+function pairBounds(years: readonly number[], indices: readonly number[]): [number, number] {
+  if (indices.length === 0 || years.length === 0) return [0, 0];
+  const first = years[indices[0]] ?? years[0];
+  const last = years[indices[indices.length - 1]] ?? years[years.length - 1];
+  return [first, last];
+}
+
+/** 依 tenYears 動態推導三種年份區間與對應的前後期比較基準（不寫死年份） */
+export function resolveTrendsRange(
+  tenYears: readonly number[],
+  range: TrendsRangeKey,
+): TrendsRangeInfo {
+  const n = tenYears.length;
+  const span = range === "3y" ? Math.min(3, n) : range === "5y" ? Math.min(5, n) : n;
+  const indices = makeRangeIndices(n - span, n);
+  const years = indices.map((i) => tenYears[i]);
+  const [rangeStart, rangeEnd] = pairBounds(tenYears, indices);
+
+  const compareSpan: 3 | 5 = range === "3y" ? 3 : 5;
+  const recentLen = Math.min(compareSpan, n);
+  const recentIndices = makeRangeIndices(n - recentLen, n);
+  const prevEnd = Math.max(0, n - recentLen);
+  const prevStart = Math.max(0, prevEnd - compareSpan);
+  const prevIndices = makeRangeIndices(prevStart, prevEnd);
+
+  const recentYears = pairBounds(tenYears, recentIndices);
+  const prevYears = pairBounds(tenYears, prevIndices);
+
+  const shortLabel = range === "3y" ? "近 3 年" : range === "5y" ? "近 5 年" : `近 ${span} 年`;
+  const label =
+    years.length > 0 ? `${shortLabel}（${rangeStart}–${rangeEnd}）` : shortLabel;
+  const compareLabel =
+    prevIndices.length > 0 && recentIndices.length > 0
+      ? `近 ${compareSpan} 年（${recentYears[0]}–${recentYears[1]}）vs 前 ${compareSpan} 年（${prevYears[0]}–${prevYears[1]}）`
+      : `近 ${compareSpan} 年`;
+
+  return {
+    range,
+    years,
+    indices,
+    spanYears: years.length,
+    label,
+    shortLabel,
+    compareSpan,
+    recentIndices,
+    prevIndices,
+    recentYears,
+    prevYears,
+    compareLabel,
+  };
+}
+
+/** 計算各科在選定年份區間的題數、佔全考卷總題數百分比與前後期比較 */
+export function computeSubjectRangeMetrics(
+  data: ExamTrendsData,
+  range: TrendsRangeKey,
+): ComputedSubjectMetric[] {
+  const info = resolveTrendsRange(data.tenYears, range);
+  const yearTotals = data.yearDetails.map((d) => d.totalQuestions);
+  const rangeYearTotals = info.indices.map((i) => yearTotals[i] ?? 0);
+  const rangeTotalQuestions = rangeYearTotals.reduce((a, b) => a + b, 0);
+  const recentAllTotal = sumAt(yearTotals, info.recentIndices);
+  const prevAllTotal = sumAt(yearTotals, info.prevIndices);
+
+  return data.subjects.map((subject) => {
+    const rangeCounts = info.indices.map((i) => subject.byYear[i] ?? 0);
+    const rangeShares = rangeCounts.map((cnt, k) => calcSharePct(cnt, rangeYearTotals[k] ?? 0));
+    const rangeCount = rangeCounts.reduce((a, b) => a + b, 0);
+    const rangeShare = calcSharePct(rangeCount, rangeTotalQuestions);
+
+    const recentCount = sumAt(subject.byYear, info.recentIndices);
+    const prevCount = sumAt(subject.byYear, info.prevIndices);
+    const diffCount = recentCount - prevCount;
+    const recentShare = calcSharePct(recentCount, recentAllTotal);
+    const prevShare = calcSharePct(prevCount, prevAllTotal);
+    const deltaPp = recentShare - prevShare;
+    const pctCount = prevCount > 0 ? diffCount / prevCount : null;
+
+    return {
+      subject,
+      rangeCounts,
+      rangeYearTotals,
+      rangeShares,
+      rangeCount,
+      rangeTotalQuestions,
+      rangeShare,
+      recentCount,
+      prevCount,
+      diffCount,
+      recentShare,
+      prevShare,
+      deltaPp,
+      pctCount,
+    };
+  });
+}
+
+/** 計算各章在選定年份區間的題數、佔所屬科目總題數百分比與前後期比較 */
+export function computeChapterRangeMetrics(
+  data: ExamTrendsData,
+  range: TrendsRangeKey,
+): ComputedChapterMetric[] {
+  const info = resolveTrendsRange(data.tenYears, range);
+  const subjectMap = new Map(data.subjects.map((s) => [s.id, s]));
+
+  return data.chapters.map((chapter) => {
+    const subj = subjectMap.get(chapter.subjectId);
+    const subjByYear = subj?.byYear ?? [];
+
+    const rangeCounts = info.indices.map((i) => chapter.byYear[i] ?? 0);
+    const rangeSubjectTotals = info.indices.map((i) => subjByYear[i] ?? 0);
+    const rangeShares = rangeCounts.map((cnt, k) => calcSharePct(cnt, rangeSubjectTotals[k] ?? 0));
+    const rangeCount = rangeCounts.reduce((a, b) => a + b, 0);
+    const rangeSubjectTotal = rangeSubjectTotals.reduce((a, b) => a + b, 0);
+    const rangeShare = calcSharePct(rangeCount, rangeSubjectTotal);
+
+    const recentCount = sumAt(chapter.byYear, info.recentIndices);
+    const prevCount = sumAt(chapter.byYear, info.prevIndices);
+    const diffCount = recentCount - prevCount;
+    const recentSubjectTotal = sumAt(subjByYear, info.recentIndices);
+    const prevSubjectTotal = sumAt(subjByYear, info.prevIndices);
+    const recentShare = calcSharePct(recentCount, recentSubjectTotal);
+    const prevShare = calcSharePct(prevCount, prevSubjectTotal);
+    const deltaPp = recentShare - prevShare;
+    const pctCount = prevCount > 0 ? diffCount / prevCount : null;
+
+    return {
+      chapter,
+      rangeCounts,
+      rangeSubjectTotals,
+      rangeShares,
+      rangeCount,
+      rangeSubjectTotal,
+      rangeShare,
+      recentCount,
+      prevCount,
+      diffCount,
+      recentSubjectTotal,
+      prevSubjectTotal,
+      recentShare,
+      prevShare,
+      deltaPp,
+      pctCount,
+    };
+  });
+}
+
+/** 區間章節熱度圖排序：區間高頻、近期升溫、章節順序 */
+export function sortRangeHeatmapChapters(
+  chapters: readonly ComputedChapterMetric[],
+  sortBy: HeatmapRangeSortKey,
+  metric: TrendsMetricMode,
+): ComputedChapterMetric[] {
+  const copy = [...chapters];
+  if (sortBy === "order") {
+    return copy.sort(
+      (a, b) => a.chapter.orderIndex - b.chapter.orderIndex || a.chapter.id - b.chapter.id,
+    );
+  }
+  if (sortBy === "freq") {
+    if (metric === "share") {
+      return copy.sort(
+        (a, b) =>
+          b.rangeShare - a.rangeShare ||
+          b.rangeCount - a.rangeCount ||
+          a.chapter.orderIndex - b.chapter.orderIndex ||
+          a.chapter.id - b.chapter.id,
+      );
+    }
+    return copy.sort(
+      (a, b) =>
+        b.rangeCount - a.rangeCount ||
+        a.chapter.orderIndex - b.chapter.orderIndex ||
+        a.chapter.id - b.chapter.id,
+    );
+  }
+  // sortBy === "trend"
+  if (metric === "share") {
+    return copy.sort(
+      (a, b) =>
+        b.deltaPp - a.deltaPp ||
+        b.recentShare - a.recentShare ||
+        b.diffCount - a.diffCount ||
+        a.chapter.orderIndex - b.chapter.orderIndex ||
+        a.chapter.id - b.chapter.id,
+    );
+  }
+  return copy.sort(
+    (a, b) =>
+      b.diffCount - a.diffCount ||
+      b.recentCount - a.recentCount ||
+      a.chapter.orderIndex - b.chapter.orderIndex ||
+      a.chapter.id - b.chapter.id,
+  );
+}
+
+/** 全站章節升溫／降溫排行（支援佔比百分點與題數兩種模式，對應選定區間的比較基準） */
+export function rankRangeTrendChapters(
+  chapters: readonly ComputedChapterMetric[],
+  direction: "rising" | "falling",
+  metric: TrendsMetricMode,
+  limit = 10,
+): ComputedChapterMetric[] {
+  if (metric === "share") {
+    if (direction === "rising") {
+      return chapters
+        .filter((c) => c.deltaPp > 0)
+        .sort(
+          (a, b) =>
+            b.deltaPp - a.deltaPp ||
+            b.recentShare - a.recentShare ||
+            b.diffCount - a.diffCount ||
+            a.chapter.id - b.chapter.id,
+        )
+        .slice(0, limit);
+    }
+    return chapters
+      .filter((c) => c.deltaPp < 0)
+      .sort(
+        (a, b) =>
+          a.deltaPp - b.deltaPp ||
+          b.prevShare - a.prevShare ||
+          a.diffCount - b.diffCount ||
+          a.chapter.id - b.chapter.id,
+      )
+      .slice(0, limit);
+  }
+
+  if (direction === "rising") {
+    return chapters
+      .filter((c) => c.diffCount > 0)
+      .sort(
+        (a, b) =>
+          b.diffCount - a.diffCount ||
+          b.recentCount - a.recentCount ||
+          a.chapter.id - b.chapter.id,
+      )
+      .slice(0, limit);
+  }
+  return chapters
+    .filter((c) => c.diffCount < 0)
+    .sort(
+      (a, b) =>
+        a.diffCount - b.diffCount ||
+        b.prevCount - a.prevCount ||
+        a.chapter.id - b.chapter.id,
+    )
+    .slice(0, limit);
 }
 
