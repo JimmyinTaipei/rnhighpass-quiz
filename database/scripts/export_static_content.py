@@ -7,6 +7,7 @@ P3 起預設改為 --from-source：直接用 database/scripts/lib/parse_*.py 從
 
 輸出目錄：public/content-data/（可用 --out-dir 指定其他目錄做比對）
   - meta.json                subjects、chapters、exam_groups、exam_papers、topics、三個題數 view、sittings、chapter_trends
+  - trends.json              國考趨勢彙總（近 10 年各科／各章逐年主章題數、5 年增減、升溫／降溫／新出現章節、各年梯次資訊）
   - papers/<考卷>.json        每份考卷的完整題目（questions 全部欄位 + tags、chapters、table_ids、images）
   - chapters/<chapter_id>.json 該章 topics、主章題目、跨章收錄題（加速章節頁讀取）、考點筆記（cards + bullets）
   - tables.json              全部比較表（tables_ 全部欄位 + question_ids）
@@ -91,6 +92,206 @@ def build_chapter_trends(
         "recent_years": [recent_from, recent_to],
         "prev_years": [prev_from, prev_to],
         "chapters": chapter_entries,
+    }
+
+
+def subject_exam_group(order_index: int) -> str:
+    """與 src/lib/subject-groups.ts 的 subjectGroup 一致：11 科對應五考科代碼。"""
+    if order_index <= 4:
+        return "BM"
+    if order_index <= 6:
+        return "FA"
+    if order_index == 7:
+        return "MS"
+    if order_index <= 9:
+        return "OP"
+    return "PC"
+
+
+def build_trends_summary(
+    subjects: list[dict],
+    chapters: list[dict],
+    exam_papers: list[dict],
+    chapter_trends: dict,
+) -> dict:
+    """依 build_chapter_trends 結果彙總國考趨勢頁（/exams/trends）所需的靜態資料。
+
+    口徑：一律為主章題（S2，與 ChapterTrend.yearly 完全一致），不查資料庫。
+    """
+    all_years: list[int] = list(chapter_trends.get("years") or [])
+    recent_years: list[int] = list(chapter_trends.get("recent_years") or [0, 0])
+    prev_years: list[int] = list(chapter_trends.get("prev_years") or [0, 0])
+    ct_chapters: dict[str, dict] = chapter_trends.get("chapters") or {}
+
+    ten_indices = [
+        i for i, y in enumerate(all_years) if prev_years[0] <= y <= recent_years[1]
+    ]
+    ten_years = [all_years[i] for i in ten_indices]
+    ten_year_set = set(ten_years)
+
+    # 近 10 年各年梯次與總題數（來自 exam_papers，用於頁尾註明補考與每卷題數改制）
+    sittings_by_year: dict[int, set[str]] = defaultdict(set)
+    paper_total_by_year: dict[int, int] = defaultdict(int)
+    for p in exam_papers:
+        y = sitting_year(p["exam_sitting"])
+        if y not in ten_year_set:
+            continue
+        sk = sitting_key(p["exam_sitting"], bool(p["is_makeup"]))
+        sittings_by_year[y].add(sk)
+        paper_total_by_year[y] += int(p["question_count"])
+
+    year_details = []
+    for y in ten_years:
+        year_sittings = sorted(sittings_by_year.get(y, set()))
+        year_details.append(
+            {
+                "year": y,
+                "sittings": year_sittings,
+                "hasMakeup": any(s.endswith("m") for s in year_sittings),
+                "totalQuestions": paper_total_by_year.get(y, 0),
+            }
+        )
+
+    subjects_sorted = sorted(subjects, key=lambda s: (int(s["order_index"]), s["id"]))
+    subject_meta: dict[str, dict] = {}
+    for s in subjects_sorted:
+        oi = int(s["order_index"])
+        subject_meta[s["id"]] = {
+            "id": s["id"],
+            "name": s["name"],
+            "orderIndex": oi,
+            "examGroupId": subject_exam_group(oi),
+        }
+
+    chapters_sorted = sorted(
+        chapters,
+        key=lambda c: (
+            subject_meta.get(c["subject_id"], {}).get("orderIndex", 999),
+            int(c["order_index"]),
+            int(c["id"]),
+        ),
+    )
+
+    subj_acc: dict[str, dict] = {
+        s["id"]: {
+            **subject_meta[s["id"]],
+            "chapterCount": 0,
+            "total": 0,
+            "tenYearTotal": 0,
+            "recent5": 0,
+            "prev5": 0,
+            "byYear": [0] * len(ten_years),
+        }
+        for s in subjects_sorted
+    }
+
+    chapter_rows: list[dict] = []
+    total_questions = 0
+    prev5_total = 0
+    recent5_total = 0
+
+    for ch in chapters_sorted:
+        cid = int(ch["id"])
+        sid = ch["subject_id"]
+        sm = subject_meta[sid]
+        entry = ct_chapters.get(str(cid)) or {
+            "total": 0,
+            "recent5": 0,
+            "prev5": 0,
+            "by_year": [0] * len(all_years),
+        }
+        raw_by_year = entry.get("by_year") or []
+        ten_by_year = [
+            int(raw_by_year[i]) if i < len(raw_by_year) else 0 for i in ten_indices
+        ]
+        total = int(entry.get("total", 0))
+        recent5 = int(entry.get("recent5", 0))
+        prev5 = int(entry.get("prev5", 0))
+        ten_total = sum(ten_by_year)
+        diff = recent5 - prev5
+        pct = round(diff / prev5, 4) if prev5 > 0 else None
+
+        chapter_rows.append(
+            {
+                "id": cid,
+                "subjectId": sid,
+                "subjectName": sm["name"],
+                "examGroupId": sm["examGroupId"],
+                "chapterNo": ch["chapter_no"],
+                "title": ch["title"],
+                "orderIndex": int(ch["order_index"]),
+                "total": total,
+                "tenYearTotal": ten_total,
+                "recent5": recent5,
+                "prev5": prev5,
+                "diff": diff,
+                "pct": pct,
+                "byYear": ten_by_year,
+            }
+        )
+
+        acc = subj_acc[sid]
+        acc["chapterCount"] += 1
+        acc["total"] += total
+        acc["tenYearTotal"] += ten_total
+        acc["recent5"] += recent5
+        acc["prev5"] += prev5
+        for idx, cnt in enumerate(ten_by_year):
+            acc["byYear"][idx] += cnt
+
+        total_questions += total
+        prev5_total += prev5
+        recent5_total += recent5
+
+    subject_rows: list[dict] = []
+    for s in subjects_sorted:
+        acc = subj_acc[s["id"]]
+        diff = acc["recent5"] - acc["prev5"]
+        pct = round(diff / acc["prev5"], 4) if acc["prev5"] > 0 else None
+        subject_rows.append(
+            {
+                **acc,
+                "diff": diff,
+                "pct": pct,
+            }
+        )
+
+    rising_top_ids = [
+        r["id"]
+        for r in sorted(
+            (r for r in chapter_rows if r["diff"] > 0),
+            key=lambda r: (-r["diff"], -r["recent5"], r["id"]),
+        )[:10]
+    ]
+    falling_top_ids = [
+        r["id"]
+        for r in sorted(
+            (r for r in chapter_rows if r["diff"] < 0),
+            key=lambda r: (r["diff"], -r["prev5"], r["id"]),
+        )[:10]
+    ]
+    emerging_ids = [
+        r["id"]
+        for r in sorted(
+            (r for r in chapter_rows if r["prev5"] == 0 and r["recent5"] >= 2),
+            key=lambda r: (-r["recent5"], r["id"]),
+        )
+    ]
+
+    return {
+        "allYears": all_years,
+        "tenYears": ten_years,
+        "recentYears": recent_years,
+        "prevYears": prev_years,
+        "yearDetails": year_details,
+        "totalQuestions": total_questions,
+        "prev5Total": prev5_total,
+        "recent5Total": recent5_total,
+        "subjects": subject_rows,
+        "chapters": chapter_rows,
+        "risingTopIds": rising_top_ids,
+        "fallingTopIds": falling_top_ids,
+        "emergingIds": emerging_ids,
     }
 
 
@@ -645,6 +846,7 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
 
     sittings = sorted({sitting_key(p["exam_sitting"], bool(p["is_makeup"])) for p in exam_papers})
     chapter_trends = build_chapter_trends(chapters, questions_by_chapter, sittings)
+    trends_summary = build_trends_summary(subjects, chapters, exam_papers, chapter_trends)
 
     # ---------- 寫入各靜態檔 ----------
 
@@ -779,6 +981,9 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
         sorted(([tag, len(qids)] for tag, qids in dz_by_tag.items()), key=lambda r: (-r[1], r[0])),
     )
 
+    # 5c. trends.json：國考趨勢分析頁（/exams/trends）靜態彙總（主章題 S2 口徑）
+    emit("trends.json", trends_summary)
+
     # 6. version.json（若各檔雜湊與總計都沒變，沿用原 exported_at 以維持 D7 逐位元穩定）
     counts = {
         "subjects": len(subjects),
@@ -818,9 +1023,10 @@ def write_static_bundle(dataset: dict, out_dir: Path, source_label: str) -> None
     total_bytes = sum(sz for _, sz in file_sizes)
     largest = sorted(file_sizes, key=lambda x: (-x[1], x[0]))[:5]
     rel_out = out_dir.relative_to(PROJECT_ROOT) if out_dir.is_relative_to(PROJECT_ROOT) else out_dir
+    other_count = len(file_sizes) - len(expected_paper_files) - len(expected_chapter_files)
     print(
         f"匯出完成（來源：{source_label}）→ {rel_out}/\n"
-        f"  檔案數：{len(file_sizes)} 個（papers {len(expected_paper_files)}、chapters {len(expected_chapter_files)}、其餘 4）\n"
+        f"  檔案數：{len(file_sizes)} 個（papers {len(expected_paper_files)}、chapters {len(expected_chapter_files)}、其餘 {other_count}）\n"
         f"  總大小：{total_bytes / (1024 * 1024):.2f} MB（{total_bytes:,} bytes）\n"
         f"  題數：{len(questions)}、章節：{len(chapters)}、主題：{len(topics)}、比較表：{len(tables)}、疾病標籤：{len(dz_by_tag)}"
     )

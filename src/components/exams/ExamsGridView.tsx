@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { FileText } from "lucide-react";
+import { FileText, TrendingUp } from "lucide-react";
 import { PaperGrid, type PaperGridCell } from "@/components/plan/PaperGrid";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
@@ -87,6 +87,11 @@ export function ExamsGridView({
         className="mb-0 [&_h1]:max-md:sr-only"
         title="歷年考題瀏覽"
         description="依梯次與考科瀏覽完整歷屆考卷與詳解，不計時、不交卷"
+        actions={
+          <LinkButton href="/exams/trends" variant="soft" icon={TrendingUp}>
+            國考趨勢
+          </LinkButton>
+        }
       />
 
       {sittingsDesc.length === 0 ? (

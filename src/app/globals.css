@@ -113,6 +113,18 @@
   --color-warning-ink: #6B4406;
   --color-favorite: #EF9F27;      /* 收藏星號，只當圖示色 */
 
+  /* 國考趨勢章節熱度圖單一藍色階（0–4 級，色盲友善；每組 bg/ink 皆達 WCAG AA ≥ 5.2:1） */
+  --color-heat-0: #F1F3F8;
+  --color-heat-1: #E4ECF8;
+  --color-heat-2: #BFD4F2;
+  --color-heat-3: #8EB2E3;
+  --color-heat-4: #2C5A96;
+  --color-heat-ink-0: #5E6573;
+  --color-heat-ink-1: #0E2240;
+  --color-heat-ink-2: #0E2240;
+  --color-heat-ink-3: #0E2240;
+  --color-heat-ink-4: #FFFFFF;
+
   /* 圖片與全螢幕燈箱 token：白底醫學圖（心電圖、解剖圖、考卷掃描圖）在深色模式下維持淺色底框，不反轉圖片本身；
      全螢幕檢視燈箱（ZoomableFigureImage）在淺色／深色下皆為深底白字 */
   --color-figure: #FFFFFF;
@@ -990,6 +1002,17 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   --color-warning-ink: #FDE0A8;
   --color-favorite: #F2B63D;
 
+  --color-heat-0: #1F2430;
+  --color-heat-1: #1A2B45;
+  --color-heat-2: #23416B;
+  --color-heat-3: #2F5C99;
+  --color-heat-4: #7DB2F7;
+  --color-heat-ink-0: #9BA3B4;
+  --color-heat-ink-1: #DCEBFF;
+  --color-heat-ink-2: #EEF5FF;
+  --color-heat-ink-3: #FFFFFF;
+  --color-heat-ink-4: #0B111C;
+
   --color-figure: #F4F6FA;
   --kb-prose-color: #D3D8E2;
   --kb-prose-strong: #F0F3F8;
@@ -1121,6 +1144,17 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --color-warning-bg: #332512;
     --color-warning-ink: #FDE0A8;
     --color-favorite: #F2B63D;
+
+    --color-heat-0: #1F2430;
+    --color-heat-1: #1A2B45;
+    --color-heat-2: #23416B;
+    --color-heat-3: #2F5C99;
+    --color-heat-4: #7DB2F7;
+    --color-heat-ink-0: #9BA3B4;
+    --color-heat-ink-1: #DCEBFF;
+    --color-heat-ink-2: #EEF5FF;
+    --color-heat-ink-3: #FFFFFF;
+    --color-heat-ink-4: #0B111C;
 
     --color-figure: #F4F6FA;
     --kb-prose-color: #D3D8E2;
