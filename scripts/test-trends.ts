@@ -68,14 +68,22 @@ registerHooks({
 });
 
 const {
+  calcSharePct,
+  computeChapterRangeMetrics,
+  computeSubjectRangeMetrics,
   formatDeltaDiff,
   formatDeltaPct,
+  formatShareDeltaPp,
+  formatSharePct,
   formatYearSpans,
   getEmergingChapters,
   heatLevel,
   loadExamTrends,
+  rankRangeTrendChapters,
   rankTrendChapters,
+  resolveTrendsRange,
   sortHeatmapChapters,
+  sortRangeHeatmapChapters,
   summarizeYearSittings,
 } = (await import("../src/lib/trends")) as typeof TrendsMod;
 
@@ -228,6 +236,179 @@ await test("各年梯次摘要正確抓出 106 補考與 112 起一年 3 梯次"
   assert.equal(summary.makeupNotes.length, 1);
   assert.ok(summary.makeupNotes[0].includes("106-2 補"));
   assert.equal(summary.hasVariablePerYearTotals, true);
+});
+
+await test("佔比加總：同年度各科佔比合計 ≈ 100%、同科目各章佔比合計 ≈ 100%", () => {
+  assert.ok(trends);
+  const sub10 = computeSubjectRangeMetrics(trends, "10y");
+  const ch10 = computeChapterRangeMetrics(trends, "10y");
+
+  // 逐年 10 年：11 科佔當年全考卷合計 ≈ 100%
+  for (let yIdx = 0; yIdx < trends.tenYears.length; yIdx++) {
+    const yearSum = sub10.reduce((acc, m) => acc + m.rangeShares[yIdx], 0);
+    assert.ok(
+      Math.abs(yearSum - 100) < 0.01,
+      `${trends.tenYears[yIdx]} 年各科佔比合計應 ≈ 100%，實得 ${yearSum}`,
+    );
+  }
+
+  // 三種區間：各科區間佔比合計 ≈ 100%
+  for (const range of ["5y", "3y", "10y"] as const) {
+    const subMetrics = computeSubjectRangeMetrics(trends, range);
+    const totalShare = subMetrics.reduce((acc, m) => acc + m.rangeShare, 0);
+    assert.ok(
+      Math.abs(totalShare - 100) < 0.01,
+      `區間 ${range} 各科佔比合計應 ≈ 100%，實得 ${totalShare}`,
+    );
+  }
+
+  // 11 科 × 逐年 10 年 & 區間合計：同科目各章佔比合計 ≈ 100%
+  for (const s of trends.subjects) {
+    const chs = ch10.filter((m) => m.chapter.subjectId === s.id);
+    const rangeSum = chs.reduce((acc, m) => acc + m.rangeShare, 0);
+    assert.ok(
+      Math.abs(rangeSum - 100) < 0.01,
+      `${s.id} 近 10 年各章佔比合計應 ≈ 100%，實得 ${rangeSum}`,
+    );
+    for (let yIdx = 0; yIdx < trends.tenYears.length; yIdx++) {
+      if (s.byYear[yIdx] <= 0) continue;
+      const yearSum = chs.reduce((acc, m) => acc + m.rangeShares[yIdx], 0);
+      assert.ok(
+        Math.abs(yearSum - 100) < 0.01,
+        `${s.id} ${trends.tenYears[yIdx]} 年各章佔比合計應 ≈ 100%，實得 ${yearSum}`,
+      );
+    }
+  }
+});
+
+await test("80→50 題改制下佔比穩定性：消除絕對題數全科負數的誤判", () => {
+  assert.ok(trends);
+  const sub5 = computeSubjectRangeMetrics(trends, "5y");
+  // 驗證題數模式下 11 科全為負數（背景問題）
+  assert.ok(sub5.every((m) => m.diffCount < 0), "題數模式下近 5 年 11 科預期皆為負數");
+  // 佔比模式下有升有降、總百分點變化 ≈ 0，且各科幅度遠比題數穩定
+  const hasPositive = sub5.some((m) => m.deltaPp > 0);
+  const hasNegative = sub5.some((m) => m.deltaPp < 0);
+  assert.ok(hasPositive && hasNegative, "佔比模式下各科變化應有正有負");
+  const sumDeltaPp = sub5.reduce((acc, m) => acc + m.deltaPp, 0);
+  assert.ok(Math.abs(sumDeltaPp) < 0.01, `各科百分點變化加總應 ≈ 0，實得 ${sumDeltaPp}`);
+  for (const m of sub5) {
+    assert.ok(Math.abs(m.deltaPp) < 2.0, `${m.subject.id} 佔比變化不應過大：${m.deltaPp}`);
+  }
+  // 內外在 106–110（80 題制）與 113–115（50 題制）每年皆為 20.0%
+  const sub10 = computeSubjectRangeMetrics(trends, "10y");
+  const ms = sub10.find((m) => m.subject.id === "07_內外");
+  assert.ok(ms);
+  assert.ok(Math.abs(ms.rangeShares[0] - 20) < 0.01, "106 年內外佔比應為 20%");
+  assert.ok(Math.abs(ms.rangeShares[7] - 20) < 0.01, "113 年內外佔比應為 20%");
+  assert.ok(Math.abs(ms.rangeShares[9] - 20) < 0.01, "115 年內外佔比應為 20%");
+});
+
+await test("三種年份區間切片與比較基準（5y / 3y / 10y）與排行排序正確", () => {
+  assert.ok(trends);
+  const r5 = resolveTrendsRange(trends.tenYears, "5y");
+  assert.deepEqual(r5.years, [111, 112, 113, 114, 115]);
+  assert.equal(r5.compareSpan, 5);
+  assert.deepEqual(r5.recentYears, [111, 115]);
+  assert.deepEqual(r5.prevYears, [106, 110]);
+
+  const r3 = resolveTrendsRange(trends.tenYears, "3y");
+  assert.deepEqual(r3.years, [113, 114, 115]);
+  assert.equal(r3.compareSpan, 3);
+  assert.deepEqual(r3.recentYears, [113, 115]);
+  assert.deepEqual(r3.prevYears, [110, 112]);
+
+  const r10 = resolveTrendsRange(trends.tenYears, "10y");
+  assert.deepEqual(r10.years, [106, 107, 108, 109, 110, 111, 112, 113, 114, 115]);
+  assert.equal(r10.compareSpan, 5);
+  assert.deepEqual(r10.recentYears, [111, 115]);
+  assert.deepEqual(r10.prevYears, [106, 110]);
+
+  // 佔比與題數格式化（不把 10%→12.4% 誤寫成 +24%，且不出現 −0.0）
+  assert.equal(formatSharePct(14.24), "14.2%");
+  assert.equal(formatSharePct(0), "0.0%");
+  assert.equal(formatSharePct(0, true), "0%");
+  assert.equal(formatShareDeltaPp(2.4), "+2.4 個百分點");
+  assert.equal(formatShareDeltaPp(-1.8), "−1.8 個百分點");
+  assert.equal(formatShareDeltaPp(-0.01), "0.0 個百分點");
+
+  // 區間熱度排序與升溫／降溫排行單調性
+  const ch3 = computeChapterRangeMetrics(trends, "3y");
+  assert.equal(ch3[0].rangeCounts.length, 3);
+  assert.equal(ch3[0].rangeShares.length, 3);
+
+  const msCh3 = ch3.filter((m) => m.chapter.subjectId === "07_內外");
+  const sortedFreq = sortRangeHeatmapChapters(msCh3, "freq", "share");
+  const sortedTrend = sortRangeHeatmapChapters(msCh3, "trend", "share");
+  const sortedOrder = sortRangeHeatmapChapters(msCh3, "order", "share");
+  for (let i = 1; i < sortedFreq.length; i++) {
+    assert.ok(sortedFreq[i - 1].rangeShare >= sortedFreq[i].rangeShare);
+  }
+  for (let i = 1; i < sortedTrend.length; i++) {
+    assert.ok(sortedTrend[i - 1].deltaPp >= sortedTrend[i].deltaPp);
+  }
+  for (let i = 1; i < sortedOrder.length; i++) {
+    assert.ok(sortedOrder[i - 1].chapter.orderIndex <= sortedOrder[i].chapter.orderIndex);
+  }
+
+  const risingPp = rankRangeTrendChapters(ch3, "rising", "share", 10);
+  const fallingPp = rankRangeTrendChapters(ch3, "falling", "share", 10);
+  assert.equal(risingPp.length, 10);
+  assert.equal(fallingPp.length, 10);
+  for (let i = 1; i < risingPp.length; i++) {
+    assert.ok(risingPp[i - 1].deltaPp >= risingPp[i].deltaPp && risingPp[i].deltaPp > 0);
+  }
+  for (let i = 1; i < fallingPp.length; i++) {
+    assert.ok(fallingPp[i - 1].deltaPp <= fallingPp[i].deltaPp && fallingPp[i].deltaPp < 0);
+  }
+});
+
+await test("分母為 0 不產生 NaN 或 Infinity", () => {
+  assert.equal(calcSharePct(0, 0), 0);
+  assert.equal(calcSharePct(5, 0), 0);
+  assert.equal(calcSharePct(5, -10), 0);
+  assert.equal(calcSharePct(Number.NaN, 10), 0);
+  assert.equal(heatLevel(Number.NaN, 10), 0);
+  assert.equal(formatSharePct(Number.NaN), "0.0%");
+  assert.equal(formatShareDeltaPp(Number.NaN), "0.0 個百分點");
+
+  const zeroData: TrendsMod.ExamTrendsData = {
+    ...trends,
+    yearDetails: trends.yearDetails.map((d) => ({ ...d, totalQuestions: 0 })),
+    subjects: [
+      {
+        ...trends.subjects[0],
+        byYear: trends.tenYears.map(() => 0),
+        prev5: 0,
+        recent5: 0,
+        tenYearTotal: 0,
+        diff: 0,
+        pct: null,
+      },
+    ],
+    chapters: [
+      {
+        ...trends.chapters[0],
+        byYear: trends.tenYears.map(() => 0),
+        prev5: 0,
+        recent5: 0,
+        tenYearTotal: 0,
+        diff: 0,
+        pct: null,
+      },
+    ],
+  };
+
+  for (const range of ["5y", "3y", "10y"] as const) {
+    const subM = computeSubjectRangeMetrics(zeroData, range)[0];
+    const chM = computeChapterRangeMetrics(zeroData, range)[0];
+    assert.ok(Number.isFinite(subM.rangeShare) && subM.rangeShare === 0);
+    assert.ok(Number.isFinite(subM.deltaPp) && subM.deltaPp === 0);
+    assert.ok(subM.rangeShares.every((v) => Number.isFinite(v) && v === 0));
+    assert.ok(Number.isFinite(chM.rangeShare) && chM.rangeShare === 0);
+    assert.ok(Number.isFinite(chM.deltaPp) && chM.deltaPp === 0);
+    assert.ok(chM.rangeShares.every((v) => Number.isFinite(v) && v === 0));
+  }
 });
 
 console.log(`\n全部通過（${passed}/${passed}）`);

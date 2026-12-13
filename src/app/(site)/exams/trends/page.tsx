@@ -7,7 +7,7 @@ import { loadExamTrends } from "@/lib/trends";
 
 export const metadata: Metadata = {
   title: "國考趨勢",
-  description: "護理師國考近 10 年各科題數變化、章節熱度圖與近 5 年升溫／降溫排行",
+  description: "護理師國考各科佔比與題數變化、單科章節熱度圖，以及近 5 年／近 3 年升溫與降溫排行",
   alternates: { canonical: "/exams/trends" },
 };
 
