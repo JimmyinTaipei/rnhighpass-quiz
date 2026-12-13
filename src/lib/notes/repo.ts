@@ -93,9 +93,9 @@ export async function save(db: D1Database, user: string, target: string, body: s
 }
 
 export async function remove(db: D1Database, user: string, id: string) {
-  const [,summary] = await db.batch<Counts>([
-    db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type='question'").bind(user,id),
+  const [deleted,summary] = await db.batch<Counts>([
+    db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type='question' RETURNING id").bind(user,id),
     usageQuery(db,user),
   ]);
-  return usage(await limitsFor(db,user),summary.results[0]);
+  return deleted.results.length ? usage(await limitsFor(db,user),summary.results[0]) : null;
 }

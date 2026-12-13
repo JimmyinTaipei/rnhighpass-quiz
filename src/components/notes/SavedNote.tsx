@@ -11,7 +11,7 @@ export function SavedNote({
 }: {
   note: Note;
   disabled: boolean;
-  edit: () => void;
+  edit?: () => void;
   remove: () => void;
 }) {
   return (
@@ -25,7 +25,7 @@ export function SavedNote({
           <Menu
             label="筆記選單"
             items={[
-              { label: "編輯", icon: Pencil, onSelect: edit },
+              ...(edit ? [{ label: "編輯", icon: Pencil, onSelect: edit }] : []),
               { label: "刪除", icon: Trash2, danger: true, onSelect: remove },
             ]}
           >

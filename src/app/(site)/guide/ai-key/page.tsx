@@ -11,6 +11,8 @@ const sources = [
   ["限制可用的網站和服務", "https://cloud.google.com/docs/authentication/api-keys"],
   ["服務條款和資料使用", "https://ai.google.dev/gemini-api/terms"],
   ["預算和通知", "https://cloud.google.com/billing/docs/how-to/budgets"],
+  ["可用地區", "https://ai.google.dev/gemini-api/docs/available-regions"],
+  ["使用額度", "https://ai.google.dev/gemini-api/docs/rate-limits"],
   ["排除錯誤", "https://ai.google.dev/gemini-api/docs/troubleshooting"],
 ];
 const link = "text-blue-deep underline underline-offset-2";
@@ -21,6 +23,8 @@ export default function KeyGuide() {
     <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 text-ui leading-relaxed text-ink">
       <PageHeader title="怎麼申請 Google AI Studio 金鑰" />
       <Notice tone="warning">
+        <p className="mb-2 font-semibold">未滿 18 歲（例如五專低年級同學）請勿申請或啟用此功能</p>
+        <p className="mb-2">實習或臨床遇到的真實病人資料，免費和付費方案都請勿輸入。回答只供考試複習，不可用於臨床照護或醫療決策</p>
         <strong>先把金鑰限用於本站，再貼到設定頁</strong>
         <p>只允許下列兩個網址，服務只選 Generative Language API。請勿分享金鑰或在公用電腦儲存</p>
         <ul className="mt-1 break-all font-medium">
@@ -31,7 +35,7 @@ export default function KeyGuide() {
       <Card className="space-y-5">
         <section>
           <h2 className={title}>1．確認適用資格與費用</h2>
-          <p>AI 問答是選用功能。須年滿 18 歲並符合 Google 的服務條款。請勿輸入病人資料、個資或機密</p>
+          <p>AI 問答是選用的進階工具。Google AI Studio 限年滿 18 歲使用。可用地區與免費、付費資格依 Google 當時公告為準。歐洲經濟區、英國與瑞士僅限使用付費服務</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>免費方案有使用上限，Google 可能用問題與回答改善產品，也可能由人工審閱</li>
             <li>專案啟用付款後，快速模式也可能收費。Google 不會用付費服務的問答改善產品，但可能為安全檢查等目的短期保留紀錄</li>
@@ -71,7 +75,7 @@ export default function KeyGuide() {
           <ul className="space-y-2">
             <li><strong>400／401</strong>　檢查金鑰是否有效、貼上時有沒有漏字，再試一次</li>
             <li><strong>403</strong>　核對網址、服務限制和專案權限。若模型需要付費，先確認專案已啟用付款，或改用可用的模式</li>
-            <li><strong>429</strong>　提問太頻繁或額度用完。稍後再試，或到 AI Studio 查看剩餘額度</li>
+            <li><strong>429</strong>　提問太頻繁或額度用完。稍後再試，或到 <a className={link} href="https://aistudio.google.com/rate-limit?timeRange=last-28-days">AI Studio 查看用量限制</a></li>
           </ul>
         </section>
       </Card>

@@ -33,7 +33,7 @@ export function permissions(viewer?: Viewer, mock = isMockOnly(), config = flags
     showLogin: (scope: NoteScope) => !signedIn && notePublic(scope),
     canUseNotesScope: (scope: NoteScope) => signedIn && (dev || notePublic(scope)),
     canUseAiScope: (scope: AiScope) => signedIn && (dev || aiPublic(scope)),
-    // 預留給收藏本讀取、匯出、刪除。是否有該來源資料須由伺服器確認，待核准才接上 action。
+    // 只限管理既有資料。由伺服器依本人查詢結果判斷，不能使用前端傳入的旗標。
     canReadClosedData: (scope: NoteScope, hasOwnData: boolean) =>
       signedIn && !dev && !notePublic(scope) && hasOwnData,
   };

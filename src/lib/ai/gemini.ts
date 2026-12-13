@@ -4,6 +4,7 @@ import { prompt } from "./prompt";
 import type { Question } from "../types";
 
 type ResponseBody = {
+  promptFeedback?: { blockReason?: string };
   candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[];
   usageMetadata?: {
     promptTokenCount: number;
@@ -30,6 +31,9 @@ export function parseReply(mode: Mode, data: ResponseBody): Result {
       ? microTwd(mode, u.promptTokenCount, output)
       : undefined;
   const candidate = data.candidates?.[0];
+  if (data.promptFeedback?.blockReason === "SAFETY" || candidate?.finishReason === "SAFETY") {
+    return { micro, error: "這次問答觸發 Google 安全過濾，請參考原詳解或教材" };
+  }
   const truncated = candidate?.finishReason === "MAX_TOKENS";
   const body =
     candidate?.content?.parts

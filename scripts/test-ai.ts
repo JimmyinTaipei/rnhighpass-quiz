@@ -221,3 +221,15 @@ test("Google 直連、單一請求、取消、錯誤不洩漏也不重送", asyn
   controller.abort();
   assert.match((await waiting).error!, /取消/);
 });
+
+test("只在 Google 明示安全過濾時提示，略過被擋的片段", () => {
+  assert.match(parseReply("fast", { promptFeedback: { blockReason: "SAFETY" } }).error!, /安全過濾/);
+  const blocked = parseReply("fast", {
+    candidates: [{ finishReason: "SAFETY", content: { parts: [{ text: "未完整回答" }] } }],
+    usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 2 },
+  });
+  assert.match(blocked.error!, /安全過濾/);
+  assert.equal(blocked.answer, undefined);
+  assert.ok(blocked.micro);
+  assert.doesNotMatch(parseReply("fast", {}).error!, /安全過濾/);
+});

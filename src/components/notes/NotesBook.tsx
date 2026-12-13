@@ -29,11 +29,13 @@ type Result = ReturnType<typeof withNoteTitles>;
 export function NotesBook({
   subjects,
   usage: initialUsage,
+  canEdit = false,
   initial,
   demo,
 }: {
   subjects: Subject[];
   usage: Usage;
+  canEdit?: boolean;
   initial: Filter;
   demo?: Demo;
 }) {
@@ -86,7 +88,7 @@ export function NotesBook({
   }
 
   async function mutate(note: Note, body?: string) {
-    if (!current || !result || busy || demo || !store) return;
+    if (!current || !result || busy || demo || (body !== undefined && !canEdit)) return;
     const row = result.rows.find((item) => item.id === note.target_id);
     if (!row) return;
 
@@ -122,7 +124,7 @@ export function NotesBook({
       const next = updateNotePage(result, filter, row, items);
       setLoaded({ filter, result: next });
       setUsage(summary);
-      store.syncBook(row.id, items, summary);
+      store?.syncBook(row.id, items, summary);
       setEditing(undefined);
       toast(body === undefined ? "已刪除筆記" : "已儲存筆記");
 
@@ -191,6 +193,9 @@ export function NotesBook({
           匯出 Markdown
         </Button>
       </div>
+      {!canEdit && !demo && (
+        <p className="text-ui text-ink-muted">題目筆記目前未開放，已存的內容仍可查看、匯出或刪除</p>
+      )}
       <div ref={top} className="scroll-mt-20 space-y-2">
         <fieldset disabled={locked} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start">
           <Select
@@ -247,7 +252,7 @@ export function NotesBook({
                       </Button>
                     </>
                   ) : (
-                    "還沒有筆記。在題目的詳解旁按「筆記」就能寫"
+                    canEdit || demo ? "還沒有筆記。在題目的詳解旁按「筆記」就能寫" : "已沒有儲存的筆記"
                   )}
                 </p>
               ) : (
@@ -292,8 +297,8 @@ export function NotesBook({
                               ) : (
                                 <SavedNote
                                   note={n}
-                                  disabled={!!demo || !store || locked || !current}
-                                  edit={() => {
+                                  disabled={!!demo || locked || !current}
+                                  edit={!canEdit ? undefined : () => {
                                     setError("");
                                     setEditing(n.id);
                                   }}
