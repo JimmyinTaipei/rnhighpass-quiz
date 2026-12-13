@@ -1,10 +1,24 @@
 export interface ChangelogItem {
   text: string;
-  /** 有的話，更新紀錄頁點開這一項後才出現「前往」連結 */
+  /** 有的話，無 detail 時直接右側顯示「前往 →」；有 detail 時展開後在說明下方顯示 */
   href?: string;
   /** 選填：展開後多一段說明 */
   detail?: string;
 }
+
+export interface SiteAnnouncement {
+  /** 獨立公告 ID（換新公告時改 ID，才會對已讀過舊公告的使用者再次顯示） */
+  id: string;
+  /** 公告內文 */
+  text: string;
+  /** 選填：公告可附帶前往連結 */
+  href?: string;
+  /** 選填：連結文字（預設「查看詳情」） */
+  hrefLabel?: string;
+}
+
+/** 重要全站公告（跨頁顯示，按「知道了」標記此 ID 已讀；無公告時設為 null） */
+export const SITE_ANNOUNCEMENT: SiteAnnouncement | null = null;
 
 export interface ChangelogEntry {
   /** 選填版本鍵；省略時以 date 作為版本鍵 */
