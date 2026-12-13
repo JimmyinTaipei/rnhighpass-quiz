@@ -24,9 +24,12 @@ references:
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: 華杏《兒科護理學》，第 14 章兒童肌肉骨骼系統疾病及其護理
     note: 僅作為撰寫參考；兒童骨折與石膏照護
+  - title: AAOS. Management of Acute Compartment Syndrome Clinical Practice Guideline(2019)
+    url: https://www.aaos.org/globalassets/quality-and-practice-resources/dod/acs-cpg-final_approval-version-10-11-19.pdf
+    note: 中度證據支持以 ΔP（舒張壓 − 腔室壓）≤ 30 mmHg 協助診斷急性腔室症候群，仍以臨床表現為核心；患肢維持與心臟同高
   - title: LITFL Compartment Syndrome；WikEM Compartment syndrome
     url: https://litfl.com/compartment-syndrome-ccc/
-    note: 教學網站(二手)：肢體放心臟高度、ΔP(舒張壓 − 腔室壓) < 30 mmHg 考慮筋膜切開；正式骨科指引原文待核對
+    note: 輔助參考（臨床教學摘要）；正式診斷切點與處置以上述 AAOS 2019 臨床指引為準
 ---
 骨折是骨的連續性中斷，常合併肌肉、血管、神經損傷。本頁整理骨折分類與表徵、急救、癒合過程、併發症與腔室症候群、石膏、牽引、外固定器、髖骨骨折、脫臼、截肢，以及兒童與新生兒骨折；骨的構造見 [[skeletal-system]]，石膏肢體的基本照護與拐杖見 [[activity-immobility#cast-care]]，扭傷冷熱敷見 [[heat-cold-therapy#sprain]]，脂肪栓塞的機轉見 [[thrombosis-embolism-infarction#fat-embolism]]，骨質疏鬆骨折見 [[osteoporosis]]
 
@@ -148,7 +151,7 @@ references:
 
 ## 腔室症候群 {#compartment-syndrome}
 
-- 定義：肌肉、神經、血管被**筋膜**包成腔室，腔室內壓力上升（內部出血水腫，或外面石膏、敷料、環形燒傷焦痂太緊） → 微血管灌流下降 → 肌肉神經**缺血**；不處理約 4–6 小時造成永久傷害（**待核對**）
+- 定義：肌肉、神經、血管被**筋膜**包成腔室，腔室內壓力上升（內部出血水腫，或外面石膏、敷料、環形燒傷焦痂太緊） → 微血管灌流下降 → 肌肉神經**缺血**；不處理約 **4–6 小時**即開始造成不可逆的肌肉與神經壞死（常於 6–8 小時造成廣泛永久傷害；來源：[StatPearls: Acute Compartment Syndrome](https://www.ncbi.nlm.nih.gov/books/NBK448124/)）
 - 好發：**前臂、小腿**骨折、擠壓傷、石膏太緊、**環形燒傷**（見燒傷頁）、長時間壓迫
 - **6P**（神經血管評估）
 
@@ -169,7 +172,7 @@ references:
 - 處置
    1. **立即**通知醫師，**鬆開或剖開石膏、移除敷料與彈繃**
    2. 肢體放在**與心臟同高**：抬高會降低動脈灌注壓，加重缺血；**不冰敷、不熱敷**
-   3. 測腔室壓力：壓力 > 30 mmHg 或 ΔP（舒張壓 − 腔室壓）< 30 mmHg 合併臨床表現 → **筋膜切開術**（教學網站，二手）
+   3. 測腔室壓力：AAOS 2019 指引以 ΔP（舒張壓 − 腔室壓）≤ 30 mmHg（臨床亦參考腔室壓 > 30 mmHg）合併臨床表現作為診斷依據 → 緊急**筋膜切開術**（來源：[AAOS 2019 指引](https://www.aaos.org/globalassets/quality-and-practice-resources/dod/acs-cpg-final_approval-version-10-11-19.pdf)）
    4. 筋膜切開後傷口開放、無菌換藥，數天後關閉或植皮
 - 與燒傷的關係：環形燒傷的焦痂沒有彈性 → **焦痂切開術**，不改善再筋膜切開
 

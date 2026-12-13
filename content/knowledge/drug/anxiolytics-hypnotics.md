@@ -27,7 +27,7 @@ references:
     url: https://www.fda.gov.tw/tc/siteListContent.aspx?sid=50&id=2036
     note: 各品項的管制級別；苯二氮平類總覽頁(https://www.fda.gov.tw/tc/siteListContent.aspx?sid=10087&id=29116)列為第三至四級
   - title: 國考書《精神科護理》與歷屆題目
-    note: 只用來核對考點；各藥半衰期為教科書與仿單的約略值，待核對仿單
+    note: 只用來核對考點；各藥半衰期已依美國 FDA 藥品仿單核對
 ---
 **抗焦慮藥與鎮靜安眠藥**都是中樞神經抑制劑，作用相近，主要差別在**劑量與目的**：小劑量用來**鎮靜、抗焦慮**，大劑量則使人**入睡**。最重要的一組是**苯二氮平類(BZD)**，國考從機轉、半衰期、依賴與戒斷，到護理衛教、交互作用都會考。疾病的非藥物處置見 [[anxiety-disorders]]，譫妄與失智者避免 BZD 的原因見 [[delirium#treatment]] 與 [[anti-dementia-drugs#bpsd-drugs]]；酒精與鴉片戒斷的藥物見 [[addiction-treatment-drugs]]
 
@@ -74,15 +74,15 @@ references:
 
 ### 苯二氮平類的分類 {#bzd-classes}
 
-依半衰期分類，半衰期約略值如下（教科書與仿單通則，待核對各品項）：
+依半衰期分類，成人半衰期約略值依美國 FDA 藥品仿單整理如下：
 
 :::table{#kb-anxiolytics-hypnotics-bzd-classes-91db0be6 title="抗焦慮與鎮靜安眠藥｜苯二氮平類的分類：類別／代表藥／半衰期（約）／臨床重點"}
 
 | 類別 | 代表藥 | 半衰期（約） | 臨床重點 |
 |---|---|---|---|
-| **超短效** | **triazolam**(Halcion)、midazolam | 數小時內 | 起效快，用於入睡困難；**停藥戒斷最嚴重**，反彈性失眠；midazolam 用於術前與手術鎮靜 |
-| **中效** | **lorazepam**(Ativan)、alprazolam(Xanax)、temazepam、estazolam | 約 6–24 小時 | **lorazepam** 常用於快速鎮靜躁動、抗焦慮；**alprazolam** 起效快，用於**恐慌發作**；**temazepam** 肝病與老人較常選 |
-| **長效** | **diazepam**(Valium)、clonazepam、chlordiazepoxide、clorazepate、**flurazepam** | 超過 24 小時，含活性代謝物 | 戒斷較輕但**蓄積**，易有**白天鎮靜**（flurazepam 典型）；diazepam 用於酒精戒斷、癲癇、肌肉痙攣 |
+| **超短效** | **triazolam**(Halcion)、midazolam | triazolam 約 **1.5–5.5 小時**、midazolam 約 **1.5–2.5 小時** | 起效快，用於入睡困難；**停藥戒斷最嚴重**，反彈性失眠；midazolam 用於術前與手術鎮靜 |
+| **中效** | **lorazepam**(Ativan)、alprazolam(Xanax)、temazepam、estazolam | alprazolam 約 **11 小時**(6–27)、lorazepam **10–20 小時**、temazepam 約 **8–18 小時**、estazolam **10–24 小時** | **lorazepam** 常用於快速鎮靜躁動、抗焦慮；**alprazolam** 起效快，用於**恐慌發作**；**lorazepam、oxazepam、temazepam(LOT)**無長效活性代謝物，肝病與老人相對安全 |
+| **長效** | **diazepam**(Valium)、clonazepam、chlordiazepoxide、clorazepate、**flurazepam** | diazepam 母藥 **20–50 小時**（活性代謝物 30–100+ 小時）、clonazepam **30–40 小時**、flurazepam 活性代謝物 **47–100 小時** | 戒斷較輕但**蓄積**，易有**白天鎮靜**（flurazepam 典型）；diazepam 用於酒精戒斷、癲癇、肌肉痙攣 |
 
 :::
 
@@ -115,7 +115,7 @@ references:
 | **zaleplon** | 半衰期最短（約 1 小時），用於入睡困難，不增加總睡眠時間 |
 | **eszopiclone** | 增加總睡眠時間；口中金屬味；高齡者避免 |
 | **ramelteon** | **褪黑激素受體**促效劑，降低入睡潛伏期；**不是管制藥品**、濫用風險低；高脂餐後會延遲起效 |
-| **suvorexant 等** | **orexin 受體拮抗劑**，睡前服用，需預留足夠睡眠時間；在台灣的可及性待核對 |
+| **lemborexant、daridorexant、suvorexant** | **雙重食慾素(orexin)受體拮抗劑(DORA)**，睡前服用並預留足夠睡眠時間；台灣已核准 **lemborexant**（達衛眠）與 **daridorexant**（科唯可），皆**非管制藥品**（suvorexant 台灣尚未正式上市；來源：[TFDA](https://www.fda.gov.tw/)） |
 | **低劑量 doxepin、鎮靜型抗憂鬱藥** | 少數情況下使用 |
 
 :::
@@ -137,8 +137,7 @@ Z 類安眠藥（zolpidem、zaleplon、eszopiclone）有出現**夢遊、夢中�
 | 類別 | 代表藥 |
 |---|---|
 | 超短效 | **thiopental**（麻醉誘導） |
-| 短效 | **pentobarbital、secobarbital** |
-| 中效 | amobarbital |
+| 短至中效 | **pentobarbital、secobarbital、amobarbital**（教科書常將 amobarbital 歸中效，國考則常與短效並列對比長效 phenobarbital） |
 | **長效** | **phenobarbital**（Luminal，半衰期約數天，用於抗癲癇） |
 
 :::
@@ -157,9 +156,9 @@ Z 類安眠藥（zolpidem、zaleplon、eszopiclone）有出現**夢遊、夢中�
 
 | 級別 | 品項 |
 |---|---|
-| **第三級** | **flunitrazepam**(FM2)、**triazolam**、**nimetazepam**（一粒眠，2010 年由第四級改列第三級）；短效巴比妥 **amobarbital、pentobarbital、secobarbital** |
-| **第四級** | 多數 BZD：**alprazolam**、**lorazepam**、**diazepam**、**clonazepam**、**chlordiazepoxide**、**midazolam**、**estazolam**、oxazepam、flurazepam、lormetazepam、brotizolam；Z 類 **zolpidem**、**zopiclone**（品項包含異構物，eszopiclone 一併列管）、**zaleplon**；**phenobarbital** |
-| 不列管 | **buspirone**、**ramelteon**、抗組織胺類安眠藥 |
+| **第三級** | **flunitrazepam**(FM2)、**triazolam**、**nimetazepam**（一粒眠，2006 年 8 月由第四級改列第三級）；短效巴比妥 **amobarbital、pentobarbital、secobarbital** |
+| **第四級** | 多數 BZD：**alprazolam**、**lorazepam**、**diazepam**、**clonazepam**、**chlordiazepoxide**、**midazolam**、**estazolam**、oxazepam、**temazepam**、**clorazepate**、flurazepam、lormetazepam、brotizolam；Z 類 **zolpidem**、**zopiclone**（品項包含異構物，eszopiclone 一併列管）、**zaleplon**；**phenobarbital** |
+| 不列管 | **buspirone**、**ramelteon**、**lemborexant**、**daridorexant**、抗組織胺類安眠藥 |
 
 :::
 
@@ -219,8 +218,8 @@ Z 類安眠藥（zolpidem、zaleplon、eszopiclone）有出現**夢遊、夢中�
 2. 處置：維持呼吸道、呼吸與循環，必要時使用解毒劑 **flumazenil**
 3. **flumazenil**
    1. **BZ 受體競爭性拮抗劑**，只對 BZD（與部分 Z 類）有效，不能逆轉巴比妥或酒精
-   2. **半衰期短**，作用消退後可能**再度鎮靜**，需觀察
-   3. 對**長期依賴者**可能誘發**戒斷與痙攣**；合併三環抗憂鬱劑過量者痙攣風險高，使用時要小劑量分次給並準備處理痙攣
+   2. **半衰期短（約 50–54 分鐘）**，作用消退後可能**再度鎮靜**，需持續觀察；成人常規起始劑量為 **0.2 mg IV（15–30 秒內）**，必要時每 1 分鐘追加 0.3 mg（最大累積劑量通常 3 mg）
+   3. **禁忌與高風險**：**長期 BZD 依賴者**可能誘發嚴重戒斷與痙攣；**疑似或已知合併三環抗憂鬱劑(TCA)過量者禁用**（恐誘發難治性癲癇與致命心律不整），以及因癲癇重積狀態使用 BZD 控制者亦禁用，應改採支持療法
 
 ## 交互作用 {#interactions}
 

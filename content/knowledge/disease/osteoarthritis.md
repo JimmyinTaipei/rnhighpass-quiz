@@ -22,7 +22,7 @@ references:
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Kolasinski SL, et al. 2019 ACR/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee(AAFP 2021 摘要)"
     url: https://www.aafp.org/pubs/afp/issues/2021/0115/p120.html
-    note: 運動、減重、太極強烈建議；強烈反對 glucosamine、chondroitin；2026 年 ACR 新版原文待讀
+    note: 運動、減重、太極強烈建議；強烈反對 glucosamine、chondroitin；2026 ACR 更新亦不建議 PRP 與幹細胞注射並強調肥胖者減重
   - title: "FitzGerald JD, et al. 2020 ACR Guideline for the Management of Gout(ACR 新聞稿)"
     url: https://rheumatology.org/press-releases/acr-releases-gout-management-guideline-with-emphasis-on-treat-to-target-strategy-for-urate-lowering-therapy
     note: allopurinol 第一線、血尿酸目標 < 6 mg/dL、漢人用 allopurinol 前驗 HLA-B*5801；只讀到二手整理
@@ -131,12 +131,12 @@ references:
 1. **減重**：減輕膝髖負擔，最有效的非藥物治療之一
 2. **運動**（2019 ACR／Arthritis Foundation 強烈建議）
    1. **低衝擊有氧**：**游泳、水中有氧、騎腳踏車、走路**、**太極**
-   2. 股四頭肌**等長、等張**肌力訓練，穩定膝關節
+   2. 股四頭肌**等長、等張**肌力訓練，穩定膝關節（日常活動仍以低衝擊等張有氧為主，國考 108-2_MS_017 將「日常活動儘量採等長運動」判為不適當）
    3. **避免**慢跑、跳躍、爬山、深蹲、跪坐、長時間站立
 3. **熱敷**、早晨溫水浴減輕僵硬；急性腫痛可短暫冰敷
 4. **輔具**：**手杖拿在健側**，分擔髖、膝與背部的壓力（見 [[activity-immobility#cane-walker]]）；護膝、鞋墊
 5. **動靜平衡**：活動與休息交替，**關節僵硬時不要整天站立**
-6. 藥物：**acetaminophen**、**外用或口服 NSAID**（注意腸胃與腎，見 [[nsaids-acetaminophen]]）、關節內類固醇注射；2019 ACR **強烈反對** glucosamine、chondroitin
+6. 藥物：**acetaminophen**、**外用或口服 NSAID**（注意腸胃與腎，見 [[nsaids-acetaminophen]]）、關節內類固醇注射；2019 ACR **強烈反對** glucosamine、chondroitin；**2026 ACR OA 指引**同樣不建議 PRP 與幹細胞注射，合併肥胖者強調減重控制（來源：ACR 2019／2026 OA 指引）
 7. 手術：關節鏡清創、截骨矯正、**人工關節置換**
 
 ::questions{ids="113-3_MS_012,111-2_MS_018,107-2_MS_018,109-2_MS_018,108-2_MS_017"}
@@ -154,8 +154,8 @@ references:
 
 | 時期 | 處理 | 護理 |
 |---|---|---|
-| **急性發作** | colchicine、NSAID、類固醇；**不在急性期開始降尿酸藥** | **休息、抬高、冰敷**；床架撐起被單；**不用 aspirin** |
-| 間歇期與慢性 | **降尿酸藥**：allopurinol（第一線，**漢人先驗 HLA-B*5801**）、febuxostat、benzbromarone；目標血尿酸 **< 6 mg/dL**(2020 ACR) | 開始降尿酸時同時預防性用抗發炎藥 3–6 個月 |
+| **急性發作** | colchicine、NSAID、類固醇；國考舊題答**不在急性期開始降尿酸藥**（現行 **2020 ACR 指引**有條件建議可在發作期即啟動降尿酸藥，須併用抗發炎治療；原已服藥者不應停藥） | **休息、抬高、冰敷**；床架撐起被單；**不用 aspirin** |
+| 間歇期與慢性 | **降尿酸藥**：allopurinol（第一線，**低劑量 ≤ 100 mg/天起始**、CKD 更低，**漢人先驗 HLA-B*5801**）、febuxostat、benzbromarone；血尿酸目標 **< 6 mg/dL**，**合併痛風石者目標 < 5 mg/dL**（來源：2020 ACR；台灣痛風指引） | 開始降尿酸時同時預防性用抗發炎藥 3–6 個月 |
 
 :::
 
@@ -164,7 +164,7 @@ references:
    2. **多喝水**（每天 2000 mL 以上，有腎病依醫囑），預防尿酸結石
    3. 控制體重（不要激烈節食，會升高尿酸）
    4. 低脂乳製品可降低風險
-   5. 社區衛教（高普林蔬菜如豆苗、蘑菇）見 [[older-adult-chronic-disease#lifestyle]]
+   5. 社區衛教（見 [[older-adult-chronic-disease#lifestyle]]）：國考舊題(109-2_PC_076)仍將豆苗、蘑菇等高普林蔬菜列為避免，現代指引則指出植物性高普林蔬菜不顯著增加痛風發作風險（來源：2020 ACR；台灣痛風指引）
 - 藥物細節見 [[gout-drugs]]
 
 ::questions{ids="114-2_BM_030,110-2_MS_020,115-1_MS_012,112-1_MS_018"}
@@ -176,7 +176,7 @@ references:
 - 適應症：最常見是**退化性關節炎**；其次股骨頸骨折、股骨頭缺血性壞死、RA
 - 固定方式
    1. **骨泥固定**：穩定快，**術後 1–2 天即可下床**、依耐受負重；多用於老人、骨質差
-   2. **非骨泥固定**（骨頭長入假體）：國考答**約 6 週後才完全負重**；現代植入物多可依醫囑早期部分負重（**待核對**）
+   2. **非骨泥固定**（多孔假體靠骨頭長入固定）：國考答**約 6 週後才完全負重**（110-2 題）；現代實證（[Hol 2010](https://pubmed.ncbi.nlm.nih.gov/20012073/)、[Tian 2017](https://pubmed.ncbi.nlm.nih.gov/28212661/)系統回顧）顯示，骨質良好之現代壓配式假體多可採**術後早期或立即依耐受完全負重(WBAT)**，不增加假體鬆脫風險，實際仍依骨質與醫囑決定
 
 #### 防脫位（後側入路） {#hip-precautions}
 
@@ -209,7 +209,7 @@ references:
 ### 全膝關節置換術 {#tka}
 
 - 術後**可抬高患肢**減輕腫脹（膝下不墊枕，避免屈曲攣縮）
-- **持續被動運動機（Continuous passive motion，CPM）**：術後 1–2 天開始，依耐受**每天增加 5–10 度**，促進關節活動、減少沾黏與僵硬（國考寫「刺激軟骨癒合」算對）；目標約屈曲 90 度以上
+- **持續被動運動機（Continuous passive motion，CPM）**：術後 1–2 天開始，依耐受**每天增加 5–10 度**，促進關節活動、減少沾黏與僵硬（國考寫「刺激軟骨癒合」算對；現代實證如 AAOS／Cochrane 已不建議初次單純 TKA 常規使用 CPM）；目標約屈曲 90 度以上
 - 股四頭肌等長運動、直膝抬腿；冰敷止痛
 - 合併症：**深部靜脈血栓**、**腓神經麻痺**（足背屈無力、小腿外側麻）、感染、膝僵硬
 

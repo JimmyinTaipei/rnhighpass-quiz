@@ -125,9 +125,10 @@ references:
 
 :::
 
+- 來源：[UpToDate：The adaptive humoral immune response](https://www.uptodate.com/contents/the-adaptive-humoral-immune-response)
 1. **脾臟切除者**對莢膜細菌特別容易敗血症，需要接種對應疫苗
 2. **結合型疫苗**（把多醣接在**蛋白質載體**上，例如 Hib、結合型肺炎鏈球菌、腦膜炎雙球菌）讓這些抗原變成 **T 依賴**，嬰幼兒也能產生 IgG 與記憶（[[immunization#vaccine-types]]）
-3. 未結合的多醣疫苗（例如 23 價肺炎鏈球菌多醣疫苗）對 2 歲以下效果差
+3. 未結合的多醣疫苗（例如 23 價肺炎鏈球菌多醣疫苗）對 2 歲以下效果差（來源：[UpToDate：The adaptive humoral immune response](https://www.uptodate.com/contents/the-adaptive-humoral-immune-response)）
 
 ::questions{ids="108-1_BM_074"}
 
@@ -147,9 +148,9 @@ references:
 :::
 
 1. 這是**追加劑(booster)**的原理：第二、三劑使抗體濃度更高、更持久
-2. **IgM** 有半衰期短（約 5 天）的特性，所以血中**只有 IgM 升高**常表示**近期感染**；**IgG 升高而 IgM 不高**代表過去感染或接種
+2. **IgM** 有半衰期短（約 5 天）的特性，所以血中**只有 IgM 升高**常表示**近期感染**；**IgG 升高而 IgM 不高**代表過去感染或接種（來源：[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)；UpToDate）
 3. 新生兒臍帶血 **IgM 升高** = 子宮內感染（[[immune-system-basics#newborn]]）
-4. 以上時間為教科書常見的大約值，不同抗原與個體有差異（屬「標示為教科書常見值」，非單一指引數字）
+4. 以上時間為教科書常見的大約值，不同抗原與個體有差異（屬「標示為教科書常見值」，非單一指引數字；來源：[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)；UpToDate）
 
 ## 體液性與細胞性免疫的比較 {#humoral-vs-cellular}
 

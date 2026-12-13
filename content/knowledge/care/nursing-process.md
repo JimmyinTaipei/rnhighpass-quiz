@@ -19,6 +19,9 @@ summary: |
 references:
   - title: 蘇麗智等(編著)。實用基本護理學(上冊，第 9 版)。華杏。第 6 章 護理過程 249–300(問題解決法 249–250、表 6-2 護理過程與醫療過程 252、特點與功能 252–254、評估 256–259、表 6-3 NANDA-I 分類型態 II 260–263、診斷 267–275、計畫 275–280、表 6-10 護理功能分類 279、執行 280–281、評值 281–283、護理計畫表單 284)
     note: 只參考；用自己的話與結構重寫，不複製表格
+  - title: "Herdman TH, Kamitsuru S, Takáo Lopes C. NANDA International Nursing Diagnoses: Definitions and Classification, 2024–2026(13th ed.). Thieme, 2024"
+    url: https://nanda.org/
+    note: 現行第 13 版（13 個領域、47 個類別，含四類護理診斷）
   - title: NANDA International, Inc.(2021)。NANDA International 護理診斷：定義與分類 2021–2023(曾詩雯等譯，12 版)。華杏(課本引用)
 ---
 **護理過程**是護理師用來解決護理對象健康問題的科學化方法：有系統地收集資料、找出問題、訂目標與措施、執行，再看有沒有達到目標。國考考點集中在**主觀與客觀資料的分辨**、**護理診斷怎麼寫才對**、**問題的優先順序**、**目標怎麼寫才具體**、**獨立性與非獨立性措施**，以及**評值存在於每一步**。護理記錄的寫法（SOAPIE：subjective, objective, assessment, plan, implementation, evaluation；DART：data, action, response, teaching）見 [[documentation-orders]]，會談與觀察技巧見 [[observation-communication]]，Maslow 需要層次見 [[motivation-theories#maslow]]
@@ -168,7 +171,7 @@ references:
 ### 評估架構 {#frameworks}
 
 1. 全人六層面：生理、心理、社會、發展、認知、靈性
-2. 常用架構：**Gordon 11 項功能性健康型態**（臨床最常用）、NANDA-I（NANDA International，前身為北美護理診斷協會）分類型態 II（13 個領域、47 個類別，由 Gordon 修訂而來）、Maslow 需要層次、Henderson 14 項需要、Roy 適應模式、Orem 自我照顧
+2. 常用架構：**Gordon 11 項功能性健康型態**（臨床最常用）、NANDA-I（NANDA International，前身為北美護理診斷協會）分類型態 II（**2024–2026 第 13 版**仍維持 13 個領域、47 個類別，由 Gordon 修訂而來；來源：[NANDA-I](https://nanda.org/)）、Maslow 需要層次、Henderson 14 項需要、Roy 適應模式、Orem 自我照顧
 3. NANDA-I 13 領域：健康促進、營養、排泄與交換、活動／休息、知覺／認知、自我知覺、角色關係、性學、因應／壓力耐受、生命原則、安全／保護、舒適、生長／發展
 - 來源：同書、表 6-3
 
@@ -208,6 +211,7 @@ references:
 
 :::
 
+- NANDA-I 另有第四類「**症候群護理診斷**(syndrome nursing diagnosis)」，指因特定事件或情境同時出現、宜合併處理的一群護理診斷（例：衰弱老人症候群、創傷後症候群）；國考多聚焦上述三類（來源：[NANDA-I 2024–2026, 13e](https://nanda.org/)）
 - 來源：同書表 6-6
 
 ### 命名過程與書寫 {#writing}

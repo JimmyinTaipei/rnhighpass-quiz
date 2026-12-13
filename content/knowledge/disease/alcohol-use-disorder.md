@@ -21,7 +21,7 @@ summary: |
 references:
   - title: 長庚醫院急診流程指引：酒精戒斷症候群(AWS)
     url: https://cghdpt.cgmh.org.tw/encode/L1U3GAEgOxIvVT8eB1VYGwFVKwMAHlQBLiMnAS4KJwI5NFwFOQooWC8zPFwsMw4cOg0gXTkOXVs6HQ5ZLCMgHzkjCQA6DQ4dACA_BQ
-    note: 停酒或減量後 6–36 小時發生、維持 5–7 天；約 5% 於 48–96 小時出現震顫性譫妄、持續 1–5 天、未治療致死率約 5%、易合併低血鉀與低血鎂；CIWA-Ar > 16 分或震顫性譫妄需住院；BZD 為主
+    note: 停酒或減量後 6–36 小時發生、維持 5–7 天；約 5% 於 48–96 小時出現震顫性譫妄、持續 1–5 天、未治療致死率高達 15–35%（妥善治療可降至 1–5%）、易合併低血鉀與低血鎂；CIWA-Ar > 16 分或震顫性譫妄需住院；BZD 為主
   - title: NICE CG100. Alcohol-use disorders：diagnosis and management of physical complications(2010，2017 更新)
     url: https://www.nice.org.uk/guidance/cg100
     note: 只參考，用自己的話整理症狀觸發式 BZD、震顫性譫妄用 lorazepam、高風險者給予 thiamine
@@ -82,7 +82,7 @@ references:
 
 | 工具 | 內容 |
 |---|---|
-| **AUDIT** | WHO 發展的 10 題問卷：飲酒量與頻率、依賴症狀、飲酒造成的傷害；分數越高風險越高（切點依教科書：8 分以上為危險飲酒，20 分以上考慮酒精依賴，列待核對） |
+| **AUDIT** | WHO 發展的 10 題問卷（總分 0–40 分）：涵蓋飲酒量與頻率、依賴症狀、飲酒造成的傷害；0–7 分低風險、**8–15 分**危險飲酒、**16–19 分**有害飲酒、**20 分以上**高度懷疑酒精依賴（衛福部與臨床衛教提醒女性切點常下修至約 6 分起留意；來源：[WHO AUDIT 2e](https://www.who.int/publications/i/item/WHO-MSD-MSB-01.6a)） |
 | **CAGE** | 4 題：想要**減少**(Cut down)、被批評而**惱怒**(Annoyed)、**罪惡感**(Guilty)、早上起床就要喝一杯(**Eye-opener**)；2 題以上需要進一步評估 |
 | 實驗室 | **GGT** 上升、**MCV 變大**、AST > ALT（約 2 倍）、血中酒精濃度 |
 
@@ -123,7 +123,7 @@ references:
 :::
 
 - 戒斷整體約持續 **5–7 天**
-- 震顫性譫妄**未治療致死率約 5%**，常合併頭部外傷、心律不整、心肌梗塞、脫水、吸入性肺炎、**低血鉀與低血鎂**
+- 震顫性譫妄**未治療致死率高達 15–35%**（經適當治療可降至 **1–5%**；來源：[NEJM 2014](https://doi.org/10.1056/NEJMra1407298)），常合併頭部外傷、心律不整、心肌梗塞、脫水、吸入性肺炎、**低血鉀與低血鎂**
 - 和鴉片類戒斷不同，酒精戒斷**可能致命**
 
 ### 評估：CIWA-Ar {#ciwa-ar}

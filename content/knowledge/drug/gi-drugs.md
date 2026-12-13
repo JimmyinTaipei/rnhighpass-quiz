@@ -24,10 +24,14 @@ references:
   - title: OpenStax. Pharmacology，Gastrointestinal System Drugs 相關章節(CC BY 4.0)
     note: 僅作為撰寫參考
   - title: Katz PO, et al. ACG Clinical Guideline for GERD. Am J Gastroenterol 2022;117:27–56
-    url: https://pmc.ncbi.nlm.nih.gov/articles/8754510
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8754510/
     note: PPI 服用時間
   - title: "Bajaj JS, et al. ACG Clinical Guideline: Hepatic Encephalopathy. Am J Gastroenterol 2026;121(3):588–618"
-    note: lactulose 調到每天 2–3 次軟便(依 HCPLive 2026-03-24 報導摘要，原文待核對)
+    url: https://pubmed.ncbi.nlm.nih.gov/41773757/
+    note: 首次顯性肝性腦病變後門診第一線 lactulose 調整至每天 2–3 次軟便（搭配 Bristol Stool Scale 評估）
+  - title: "Lichtenstein GR, et al. ACG Clinical Guideline: Management of Crohn's Disease in Adults. Am J Gastroenterol 2025"
+    url: https://pubmed.ncbi.nlm.nih.gov/40701562/
+    note: 中重度 Crohn 病建議早期使用生物製劑（anti-TNF-α、anti-IL-12/23、anti-integrin 等）
 ---
 消化系統用藥依作用可分成：抑制或中和胃酸、保護黏膜、止吐與促進蠕動、瀉劑與止瀉劑、肝病用藥(lactulose)與發炎性腸道疾病用藥。疾病本身見 [[upper-gi-disorders]]，幽門螺旋桿菌除菌組合見 [[helicobacter-pylori#treatment]]，便秘與灌腸護理見 [[bowel-elimination#constipation]]
 
@@ -96,7 +100,7 @@ references:
 
 ### H2 受體拮抗劑 {#h2}
 
-- 藥物：**cimetidine**、famotidine、nizatidine、ranitidine（美國 FDA 2020 年因 NDMA 雜質要求撤市）
+- 藥物：**cimetidine**、famotidine、nizatidine、ranitidine（美國 FDA 2020 年因 NDMA 雜質要求撤市；台灣食藥署亦自 2020-08-01 起全面暫停供應、銷售與使用）
 - 機轉：競爭性拮抗壁細胞的 **H2 受體**，減少胃酸；夜間胃酸抑制效果好
 - **Cimetidine** 特點
    1. **抑制肝臟 CYP450** → warfarin、theophylline、phenytoin 濃度上升
@@ -131,7 +135,7 @@ references:
 
 :::
 
-- 鋁鎂合併使用可互相抵銷便秘與腹瀉；與其他藥物至少間隔 1–2 小時
+- 鋁鎂合併使用可互相抵銷便秘與腹瀉；一般與其他藥物至少間隔 1–2 小時，但與 **levothyroxine**、部分抗生素(fluoroquinolone, tetracycline)須間隔 **2–4 小時**（**levothyroxine 建議間隔至少 4 小時**）
 - 腎衰竭病人補鐵不要和制酸劑一起吃（會降低鐵吸收）
 
 ::questions{ids="112-2_MS_059"}
@@ -150,7 +154,7 @@ references:
 
 | 類別 | 藥物 | 用途與重點 |
 |---|---|---|
-| **5-HT3 拮抗劑** | **ondansetron**、granisetron、**palonosetron** | **化療與術後嘔吐**的強力止吐劑；palonosetron 作用時間長、心臟影響較小；副作用頭痛、便秘、QT 延長 |
+| **5-HT3 拮抗劑** | **ondansetron**、granisetron、**palonosetron** | **化療與術後嘔吐**的強力止吐劑；**ondansetron** 有劑量相關 **QT 延長**風險（FDA 限制成人單次 IV 不超過 **16 mg**），**palonosetron** 作用時間長且治療劑量下較無顯著 QTc 延長，心臟病史病人優先考量；副作用頭痛、便秘 |
 | **D2 拮抗劑** | **metoclopramide**、**prochlorperazine**、domperidone | 抑制延腦化學受器激發區；metoclopramide 會進入中樞 → **錐體外徑症狀**，domperidone 較少進入中樞；metoclopramide 也促進腸胃蠕動 |
 | NK1 拮抗劑 | **aprepitant** | 化療**延遲性**嘔吐，常合併 5-HT3 拮抗劑與 dexamethasone |
 | 類固醇 | **dexamethasone** | 增強其他止吐藥（常與 metoclopramide 或 5-HT3 拮抗劑合用） |
@@ -204,7 +208,7 @@ references:
 |---|---|
 | **Loperamide** | 作用在腸道的**類鴉片（μ 受體）**：抑制大腸蠕動、減少 acetylcholine 釋出、增加**分節收縮**與肛門括約肌張力；一般劑量**不進入中樞**；**不用於細菌性、血便或中毒性腹瀉**（會讓病原留在腸道） |
 | Diphenoxylate＋atropine | 類鴉片，加 atropine 防止濫用 |
-| **Bismuth subsalicylate** | 減少腸道水分分泌、抗菌；治療與預防**旅行者腹瀉**；糞便變黑；含水楊酸，兒童與 aspirin 過敏者小心 |
+| **Bismuth subsalicylate** | 減少腸道水分分泌、抗菌；治療與預防**旅行者腹瀉**；糞便變黑；含水楊酸，**12 歲以下兒童及感染水痘或類流感之青少年禁用（恐致雷氏症候群）**，aspirin 過敏者避免 |
 | 吸附劑(kaolin-pectin) | 吸附毒素與水分；會吸附其他藥物，要間隔服用、**不與食物同服** |
 
 :::
@@ -215,7 +219,7 @@ references:
 
 ## 肝病用藥：lactulose 與靜脈曲張藥物 {#liver-drugs}
 
-- **Lactulose**：人工雙醣，小腸不吸收，到大腸被細菌分解成乳酸等 → **酸化糞便**，把 NH₃ 變成 NH₄⁺ 留在腸道排出；滲透性輕瀉讓含氮物質快點排掉
+- **Lactulose**：人工雙醣，小腸不吸收，到大腸被細菌分解成乳酸等 → **酸化糞便**，把 NH₃ 變成 NH₄⁺ 留在腸道排出，並以滲透性輕瀉讓含氮物質快點排掉（**不是直接抑制腸道細菌生長或分解**，抑菌是 rifaximin 等抗生素的機轉）
    1. 用於**肝性腦病變**，調整到**每天 2–3 次軟便**(ACG 2026)
    2. 護理：**預防便秘**；不用利尿劑排氨；觀察腹瀉與脫水、低血鉀
    3. 急性明顯肝性腦病變可合併 **rifaximin**（腸道不吸收的抗生素，減少產氨細菌）
@@ -223,7 +227,7 @@ references:
    1. 急性出血：**vasopressin**（血管收縮，出血停止後**逐漸減量**）、**octreotide(Sandostatin)**、terlipressin
    2. 預防出血：**非選擇性 β 阻斷劑**（propranolol、carvedilol）降低門脈壓
    3. **Furosemide 不是**靜脈曲張用藥（是腹水利尿劑）
-- 檢查用藥：ERCP 導管不易進入總膽管時，國考答案用 **MgSO₄（硫酸鎂）** 鬆弛歐迪氏括約肌（112-1-內外-10）；Buscopan 等抗膽鹼解痙劑是減少腸胃蠕動（見 [[cholinergic-drugs]]），Xylocaine 是咽喉局部麻醉；臨床上各醫院做法不同（待核對）
+- 檢查用藥：ERCP 導管不易進入總膽管時，國考答案依傳統護理教科書用 **MgSO₄（口服硫酸鎂 30 mL）**鬆弛歐迪氏括約肌（112-1-內外-10；來源：華杏《內外科護理學》下冊第 16 章）；現代臨床常規多以靜脈注射 **glucagon**、抗膽鹼解痙劑 **hyoscine butylbromide(Buscopan)**（見 [[cholinergic-drugs]]）或 **nitroglycerin(GTN)** 抑制十二指腸蠕動與放鬆括約肌，Xylocaine 則用於咽喉局部麻醉
 
 ::questions{ids="108-1_MS_012,107-2_MS_009,110-1_MS_011,114-1_MS_008,109-1_MS_038,112-1_MS_010"}
 
@@ -236,7 +240,7 @@ references:
 | **5-ASA** | **mesalamine**、sulfasalazine | **輕度到中度潰瘍性結腸炎第一線**、維持緩解 |
 | 類固醇 | prednisolone、budesonide | 急性發作誘導緩解，不長期使用 |
 | 免疫調節劑 | azathioprine、**methotrexate** | 減少類固醇用量 |
-| 生物製劑 | **infliximab**（抗 TNF-α）、vedolizumab、**natalizumab**（抗整合素，PML 風險） | 中重度；ACG 2025 建議中重度 Crohn 病早期使用 |
+| 生物製劑 | **infliximab**、**adalimumab**（抗 TNF-α）、**ustekinumab**（抗 IL-12/23）、vedolizumab、**natalizumab**（抗整合素，PML 風險） | 中重度；ACG 2025 建議中重度 Crohn 病早期使用 |
 | 小分子 | **tofacitinib**（JAK 抑制劑） | 中重度潰瘍性結腸炎 |
 
 :::

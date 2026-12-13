@@ -118,7 +118,7 @@ references:
 
 ### 腎絲球過濾 {#filtration}
 
-- 成人 **GFR 約 125 mL/min**（每天約 180 L），其中約 99% 被再吸收
+- 成人 **GFR 約 125 mL/min**（每天約 180 L），其中約 99% 被再吸收（來源：[OpenStax Anatomy and Physiology 2e, Ch. 25](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction)）
 - 濾液成分和血漿相近，主要差別是**蛋白質**（與血球）不能通過
 - 決定 GFR 的力量
    1. 推動過濾：**腎絲球微血管靜水壓**
@@ -137,7 +137,7 @@ references:
 
 :::
 
-- 自我調節：平均動脈壓在大約 80–180 mmHg 之間變動時，GFR 大致維持穩定（肌原性反應與緻密斑回饋）
+- 自我調節：平均動脈壓在大約 80–180 mmHg 之間變動時，GFR 大致維持穩定（肌原性反應與緻密斑回饋；來源：[OpenStax Anatomy and Physiology 2e, Ch. 25](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction)）
 - **休克**時尿量減少：動脈壓下降、交感興奮與血管張力素 II 讓小動脈收縮，**腎素分泌增加**（不是下降）
 
 ::questions{ids="111-1_BM_025,108-2_BM_028,105-1_BM_029,106-2_BM_028,115-2_BM_018,107-2_BM_028,112-3_BM_018,111-1_BM_026"}
@@ -160,7 +160,7 @@ references:
 
 - **葡萄糖**：濾出後在近曲小管幾乎**全部回收**，所以是再吸收比例最高、清除率最低的物質
    1. 回收能力有上限（**最大運輸量 Tm**）；血糖太高、濾出量超過 Tm → 出現**糖尿**
-   2. 開始出現糖尿的血糖值叫**腎糖閾**（約 180 mg/dL）
+   2. 開始出現糖尿的血糖值叫**腎糖閾**（約 180 mg/dL；來源：[OpenStax Anatomy and Physiology 2e, Ch. 25](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction)）
    3. 血糖高時多出的葡萄糖把水帶走 → **滲透性利尿**（高血糖高滲透壓狀態脫水的主因，見 [[diabetes]]）
 - **水的再吸收跟著鈉走**：鈉被主動運走，水依滲透壓跟著回收
 - 鉀：大部分在近曲小管回收；尿中排出量主要由**集尿管分泌**決定（醛固酮、高鉀飲食讓分泌增加）
@@ -277,13 +277,13 @@ references:
 
 | 族群 | 變化 | 臨床意義 |
 |---|---|---|
-| **妊娠** | 腎血漿流量與 **GFR 上升約 50%**；腎小管對葡萄糖的**最大再吸收量不變** | 濾出的糖變多 → **腎糖閾下降**、容易糖尿；BUN(blood urea nitrogen) 與肌酸酐比非孕時**低**；尿試紙白蛋白微量可能是腎血管充血 |
+| **妊娠** | 腎血漿流量與 **GFR 上升約 50%**（約 40–50%，來源：*Williams Obstetrics* 26e）；腎小管對葡萄糖的**最大再吸收量不變** | 濾出的糖變多 → **腎糖閾下降**、容易糖尿；BUN(blood urea nitrogen) 與肌酸酐比非孕時**低**；尿試紙白蛋白微量可能是腎血管充血 |
 | **新生兒** | GFR 低、腎小管濃縮尿液與排除電解質的能力差 | 易脫水也易水分過多；出生後 24 小時內應解第一次尿 |
 | **老年** | 腎元數目減少、腎血流與 GFR 下降、濃縮能力變差 | 藥物容易蓄積、要依腎功能調劑量；脫水時不易代償 |
 
 :::
 
-- 老年 GFR 下降不等於慢性腎臟病（慢性腎臟病要有腎損傷證據或 GFR < 60 持續 3 個月以上，見 [[chronic-kidney-disease#staging]]）
+- 老年 GFR 下降不等於慢性腎臟病（慢性腎臟病要有腎損傷證據或 GFR < 60 持續 3 個月以上，來源：[KDIGO 2024 CKD Guideline](https://kdigo.org/guidelines/ckd-evaluation-and-management/)；見 [[chronic-kidney-disease#staging]]）
 
 ::questions{ids="106-1_OP_006,111-1_OP_008,105-2_OP_025,108-1_OP_004"}
 

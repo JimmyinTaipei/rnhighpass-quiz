@@ -20,8 +20,9 @@ references:
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Yokoe M, et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholecystitis. J Hepatobiliary Pancreat Sci 2018;25:41–54"
     note: 局部發炎、全身發炎、影像三類診斷依據；本輪讀摘要
-  - title: "Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol 2024;119:419–437"
-    note: 診斷 3 項中 2 項、乳酸林格氏液、輕症早期由口進食；本輪讀摘要與二手整理
+  - title: "Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol 2024;119(3):419–437"
+    url: https://doi.org/10.14309/ajg.0000000000002645
+    note: PMID 38857482；診斷 3 項中 2 項、中度積極乳酸林格氏液、輕症 24–48 小時早期由口進食低脂固體飲食
   - title: "Banks PA, et al. Classification of acute pancreatitis — 2012: revision of the Atlanta classification. Gut 2013;62:102–111"
     note: 輕度、中重度、重度分級
 ---
@@ -66,7 +67,7 @@ references:
 - 診斷：**腹部超音波**最常用；Tokyo 2018 以局部發炎（Murphy、右上腹痛或腫塊）＋全身發炎（發燒、CRP、白血球）＋影像診斷急性膽囊炎
 - 處置
    1. 急性期**禁食**、輸液、必要時鼻胃管、抗生素
-   2. 止痛：**meperidine** 或其他止痛劑；解痙用**抗膽鹼藥**（atropine、Buscopan、propantheline）；**morphine 會使歐迪氏括約肌痙攣**，課本與國考都避免
+   2. 止痛：**meperidine** 或其他止痛劑；解痙用**抗膽鹼藥**（atropine、Buscopan、propantheline）；**morphine 會使歐迪氏括約肌痙攣**，課本與國考都避免（註：現行臨床實務多用 NSAIDs 或 fentanyl／morphine，較少用 meperidine，作答國考仍選避免 morphine）
    3. **腹腔鏡膽囊切除術**為標準治療；總膽管結石用 ERCP 取石
    4. 飲食：**低脂**，少量多餐，避免油炸與高膽固醇；低油飲食也適用於胰臟炎與肥胖（見 [[nutrition-assessment-diets]]）
 
@@ -135,7 +136,7 @@ references:
 |---|---|
 | **血清澱粉酶** | 2–12 小時內上升，3–5 天回正常 |
 | **血清脂肪酶** | 也上升、持續較久、**較專一** |
-| **血鈣** | **下降**（低於 7 mg/dL 預後差），注意手足抽搐 |
+| **血鈣** | **下降**（Ranson 評分 **< 8 mg/dL** 為不良預後；< 7 mg/dL 表嚴重低血鈣、預後極差），注意手足抽搐 |
 | 血糖 | **上升**（胰島素分泌減少） |
 | 白血球、肝功能 | 上升；膽源性時膽紅素與 ALP 上升 |
 
@@ -144,10 +145,10 @@ references:
 - 處置與護理
    1. 止痛：依醫囑給止痛劑；姿勢**側臥屈膝**或前傾坐
    2. **禁食**讓胰臟休息、**鼻胃管**（課本與國考寫抽出胃液以減少胰液分泌；ACG 2024 只在持續嘔吐或腸阻塞時放）
-   3. 積極輸液（ACG 2024 建議乳酸林格氏液、中度速率），監測輸出入量、血壓、尿量
+   3. **中度積極輸液**（ACG 2024 建議優先選**乳酸林格氏液**，避免過度積極輸液導致液體過荷），監測輸出入量、血壓、尿量
    4. 監測**血鈣**（Chvostek、Trousseau）、血糖、呼吸
    5. 恢復期**低脂**、少量多餐、**戒酒**；國考 114-1 視「低脂肪、低蛋白、高醣」為正確，康復期「高脂」一定錯
-- 新舊說法：國考與課本強調腹痛未緩解前禁食；ACG 2024 建議輕症在 **24–48 小時內**可由口進食低脂軟食，不需等到澱粉酶正常（二手，原文待核對）
+- 新舊說法：國考與課本強調腹痛未緩解前禁食；ACG 2024 建議輕症在可耐受下於 **24–48 小時內**早期由口進食**低脂固體飲食**（不需先從清流質漸進，也不需等到澱粉酶正常；來源：[ACG 2024 指引](https://doi.org/10.14309/ajg.0000000000002645)）
 
 ::questions{ids="115-3_MS_008,115-1_MS_006,114-1_MS_009,113-3_MS_010,112-3_MS_011,110-1_MS_015,107-2_MS_016,105-2_MS_011"}
 

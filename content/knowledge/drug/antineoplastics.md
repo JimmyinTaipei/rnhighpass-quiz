@@ -387,7 +387,7 @@ Sorafenib、capecitabine、5-FU、微脂體小紅莓常造成手掌腳掌紅、�
 
 - 兩位護理師**雙重核對**：病人、藥名、**劑量（依體表面積計算）**、途徑、速率、檢驗值（血球、肝腎功能）
 - 給藥前、中**確認有回血**；接頭用**螺旋鎖**(luer-lock)，下方墊**防水吸收墊**
-- 病人接受化療後 **48 小時內**，其**尿液、糞便、嘔吐物、汗液**都含藥物：處理排泄物與被服要**戴手套、穿隔離衣**；居家建議**蓋上馬桶蓋再沖水**，被污染的衣物單獨清洗
+- 病人接受化療後**至少 48 小時內**（依藥物半衰期可更長；來源：[台灣腫瘤護理學會 2020 指引](https://doi.org/10.6880/TJON.202012/SP_20.01)），其**尿液、糞便、嘔吐物、汗液**都含藥物：處理排泄物與被服要**戴手套、穿隔離衣**；居家建議**蓋上馬桶蓋再沖水**，被污染的衣物單獨清洗
 
 ### 廢棄物與潑灑 {#waste-spill}
 
@@ -435,10 +435,10 @@ Doxorubicin 可能造成沿著靜脈的**紅色條紋與搔癢**，但**沒有�
 
 | 藥物 | 冷熱敷 | 解毒劑 |
 |---|---|---|
-| **蒽環類**（doxorubicin 等） | **冷敷**（**不可熱敷**） | **Dexrazoxane**（靜脈，6 小時內開始）；外用 DMSO 為替代 |
+| **蒽環類**（doxorubicin 等） | **冷敷**（**不可熱敷**） | **Dexrazoxane**（靜脈，6 小時內開始；**給藥前 15 分鐘須先移除冷敷**，且**不可與外用 DMSO 併用**）；外用 DMSO 僅為無法用 dexrazoxane 時之替代（來源：[UpToDate 外滲](https://www.uptodate.com/contents/extravasation-injury-from-cytotoxic-and-other-noncytotoxic-vesicants-in-adults)） |
 | Mitomycin、dactinomycin | **冷敷** | Mitomycin 可用 DMSO |
 | **長春花鹼**（**vincristine**、vinblastine、vinorelbine） | **溫熱敷**（**不可冷敷**，冷敷會加重潰瘍） | **Hyaluronidase** 局部注射 |
-| **紫杉醇**（paclitaxel、docetaxel） | **溫熱敷**（ONS／ASCO、ESMO 與台中榮總的做法；早期曾建議冷敷） | Hyaluronidase |
+| **紫杉醇**（paclitaxel、docetaxel） | **溫熱敷**（對齊國考 115-2_MS_025 判冰敷錯，以及 ONS／ASCO、ESMO 與台中榮總指引；部分國際指引如 eviQ 認冷熱敷與解毒劑證據仍分歧，臨床依院內規範） | Hyaluronidase（依院內規範） |
 | Etoposide | **溫熱敷** | Hyaluronidase |
 | **Cisplatin**、高濃度 dacarbazine、mechlorethamine | 冷敷 | **硫代硫酸鈉**(sodium thiosulfate)局部注射 |
 | Oxaliplatin | 各指引不一致，依院內規範 | 大量外滲時口服高劑量類固醇 |
@@ -447,7 +447,7 @@ Doxorubicin 可能造成沿著靜脈的**紅色條紋與搔癢**，但**沒有�
 :::
 
 - 規則：會與 **DNA 結合**的（蒽環類、烷基化劑）→ **冷敷**，使血管收縮、藥物局限；**不與 DNA 結合**的（長春花鹼、紫杉醇、etoposide）→ **熱敷**，使藥物擴散吸收，並配合 hyaluronidase
-- 冷熱敷每次約 **15–20 分鐘**，每 **4–6 小時**一次，持續 **1–2 天**（依藥物與院內規範）
+- 冷熱敷每次約 **15–20 分鐘**，每 **4–6 小時**一次，持續 **1–2 天**（依藥物與院內規範；來源：[UpToDate 外滲](https://www.uptodate.com/contents/extravasation-injury-from-cytotoxic-and-other-noncytotoxic-vesicants-in-adults)）
 - 長春花鹼與 etoposide 外滲**不可用類固醇**，可能加重皮膚損傷
 
 ## 綜合考題 {#questions}

@@ -27,9 +27,12 @@ references:
   - title: World Health Organization. WHO recommendations：Intrapartum care for a positive childbirth experience(2018)
     url: https://www.who.int/publications/i/item/9789241550215
     note: 潛伏期與活動期(5 公分)的定義、各產程時限；只引用數字，文字自己寫
+  - title: ACOG Clinical Practice Guideline No. 8：First and Second Stage Labor Management. Obstet Gynecol 2024;143(1):144–162
+    url: https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2024/01/first-and-second-stage-labor-management
+    note: 取代 2014 共識；活動期 6 公分起算與停滯標準（破水後足夠宮縮 4 小時／不足 6 小時）、第二產程初產 ≥ 3 小時／經產 ≥ 2 小時改個別化評估
   - title: ACOG／SMFM Obstetric Care Consensus No. 1：Safe Prevention of the Primary Cesarean Delivery. Obstet Gynecol 2014;123:693–711
     url: https://doi.org/10.1097/01.AOG.0000444441.04111.1d
-    note: 活動期 6 公分起算、第二產程停滯的時限
+    note: 歷史沿革（已被 2024 CPG No. 8 取代）；保留供對照舊考題
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---
@@ -147,9 +150,9 @@ references:
 
 | 平面 | 形狀特徵 | 重要徑線 |
 |---|---|---|
-| **入口** | **橫徑 > 前後徑**（橫向的橢圓） | 產科結合徑（恥骨聯合內面到薦骨岬）約 11 公分以上，是入口**最短的前後徑** |
+| **入口** | **橫徑 > 前後徑**（橫向的橢圓） | 產科結合徑（恥骨聯合內面到薦骨岬）正常 **≥ 10 公分**（平均約 10.5–11 公分），是入口**最短的前後徑**（來源：*Williams Obstetrics* 26e；華杏《產科護理學》第 9 章） |
 | **骨盆腔**（中骨盆） | **前後徑 > 橫徑** | **坐骨棘間徑**約 10 公分，是產道**最窄**處；也是判斷胎頭高度(station)的基準 |
-| **出口** | **前後徑 > 橫徑** | 坐骨結節間徑約 10–11 公分 |
+| **出口** | **前後徑 > 橫徑** | 坐骨結節間徑平均約 **10–11 公分**（正常下限 **≥ 8 公分**） |
 
 :::
 
@@ -192,6 +195,7 @@ references:
 
 - **胎頭塑形**(molding)：顱骨重疊使頭型變長，出生後**數天內**恢復
 - 新生兒囟門凹陷代表**脫水**，膨出代表顱內壓上升；新生兒頭部評估（產瘤、頭血腫）見 [[newborn-assessment#head]]
+- 囟門關閉時間來源：*Williams Obstetrics* 26e；華杏《產科護理學》
 
 :::table{#kb-labor-process-fetal-skull-da2fe260 title="分娩的過程與機轉｜娩出物：胎頭：徑線／長度（約）／何時以它通過產道"}
 
@@ -207,6 +211,7 @@ references:
 
 - 徑線大小：**OM > OF > SOB**
 - 數字各書略有差異，記大小順序比記數字重要
+- 胎頭徑線來源：*Williams Obstetrics* 26e；華杏《產科護理學》
 
 ::questions{ids="114-3_OP_009,113-1_OP_010,106-1_OP_014,109-2_OP_030,108-2_OP_025"}
 
@@ -353,10 +358,10 @@ references:
 :::
 
 - **Friedman 曲線**把活動期再分成**加速期、最大斜率期（擴張最快）、減速期**；過渡期大致相當於減速期
-- 現行指引的活動期起點
+- 現行指引的活動期起點與停滯標準
    1. **WHO 2018**：子宮頸 **5 公分**以後才算活動期
-   2. **ACOG／SMFM 2014**：**6 公分**以後才算活動期
-   3. 舊考題多以 3–4 公分為界；兩種說法都要認得
+   2. **ACOG CPG No. 8 (2024)**（取代 ACOG／SMFM 2014 共識）：維持子宮頸 **6 公分**以後才算活動期；活動期停滯為 **≥ 6 公分且已破水**後，足夠宮縮 **4 小時**或宮縮不足 **6 小時**仍無擴張進展（來源：[ACOG CPG No. 8, 2024](https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2024/01/first-and-second-stage-labor-management)）
+   3. 舊考題多以 3–4 公分為界（2014 共識沿革亦常考 6 公分）；新舊說法都要認得
 - 時限
    1. WHO 2018：活動期初產婦通常不超過 12 小時、經產婦不超過 10 小時；**不再用「每小時 1 公分」**當作產程遲滯的標準
    2. 潛伏期延長(Friedman)：初產婦 > 20 小時、經產婦 > 14 小時
@@ -375,7 +380,7 @@ references:
 - 疼痛來源：子宮韌帶與**陰道、會陰的伸展**、宮縮時細胞缺氧、**胎兒先露部位壓迫**會陰與周圍構造；經 **S2–S4**（陰部神經）傳導（詳見 [[labor-pain-relief#pain-sources]]）
 - 時限
    1. 課本：初產婦約 2 小時（有硬膜外麻醉約 3 小時）
-   2. **ACOG／SMFM 2014**：初產婦**用力至少 3 小時**、經產婦至少 2 小時才算停滯（有硬膜外麻醉可更久）
+   2. **ACOG CPG No. 8 (2024)**（取代 2014 共識）：延長評估門檻為初產婦用力 **≥ 3 小時**、經產婦 **≥ 2 小時**（有硬膜外麻醉可視狀況更久），改強調依產程進展與母胎狀況**個別化評估**，不再以僵化時數強制介入（來源：[ACOG CPG No. 8, 2024](https://www.acog.org/clinical/clinical-guidance/clinical-practice-guideline/articles/2024/01/first-and-second-stage-labor-management)）
    3. WHO 2018：初產婦通常 3 小時內、經產婦 2 小時內
 - 用力方法與會陰保護見 [[intrapartum-care#second-stage-care]]
 
@@ -401,7 +406,7 @@ references:
 
 :::
 
-- **胎盤碎片殘留**：子宮收縮不良 → 產後出血，常是**晚期產後出血**（產後 24 小時到 12 週）的主因；處置是清除子宮內的殘留組織（見 [[postpartum-complications#retained-placenta]]）
+- **胎盤碎片殘留**：子宮收縮不良 → 產後出血，常是**晚期產後出血**（產後 24 小時到 12 週，現行 ACOG 定義；舊版教科書亦見產後 24 小時至 6 週；來源：ACOG Practice Bulletin No. 183）的主因；處置是清除子宮內的殘留組織（見 [[postpartum-complications#retained-placenta]]）
 - 胎盤娩出後要檢查胎盤與胎膜是否完整、臍帶血管數（2 動脈 1 靜脈，見 [[fertilization-embryology#umbilical-cord]]）
 - 第三產程的護理見 [[intrapartum-care#third-stage-care]]
 

@@ -28,8 +28,12 @@ references:
     url: https://www.uptodate.com/contents/epidemiology-of-risk-factors-for-and-possible-causes-of-rheumatoid-arthritis
   - title: UpToDate：Overview of the systemic and nonarticular manifestations of rheumatoid arthritis(2026)
     url: https://www.uptodate.com/contents/overview-of-the-systemic-and-nonarticular-manifestations-of-rheumatoid-arthritis
-  - title: 2010 ACR／EULAR 類風濕性關節炎分類標準；EULAR 2022 與 ACR 2021 治療建議
-    note: 未讀原文，內容以 UpToDate 轉述為準；台灣風濕病醫學會沒有可用的新版建議，健保給付規定待核對
+  - title: 2010 ACR／EULAR 類風濕性關節炎分類標準；Smolen JS, et al. EULAR recommendations for the management of rheumatoid arthritis：2025 update. Ann Rheum Dis 2026;85(6):991–1009；ACR 2021 治療建議
+    url: https://doi.org/10.1016/j.ard.2026.01.023
+    note: EULAR 2025 Update（5 項總原則、9 項建議）
+  - title: 衛生福利部中央健康保險署 全民健康保險藥品給付規定 8.2.4.2（類風濕關節炎）
+    url: https://www.nhi.gov.tw
+    note: 生物製劑與標靶合成 DMARD 之 DAS28 門檻、事前審查與篩檢規範
 ---
 **類風濕性關節炎(RA)**是**慢性、全身性自體免疫疾病**，主要攻擊**滑膜**，造成**對稱性**多關節炎，長期可**破壞軟骨與骨**而變形。女性是男性的數倍，**30–50 歲**好發。它不只侵犯關節，也會影響肺、眼、血管與血液等；治療趨勢是**早期診斷、積極治療**以防止關節破壞
 
@@ -77,7 +81,7 @@ references:
 ### 關節表現 {#joint}
 
 1. **對稱性多關節炎**：**手（掌指 MCP、近端指間 PIP）、腕、足趾的蹠趾關節**常先受侵犯；**遠端指間(DIP)通常不受侵犯**（與 OA 不同）
-2. **晨僵 > 1 小時**，**活動後減輕**；休息後僵硬加重
+2. **晨僵 > 1 小時**（至少持續 ≥ 30–60 分鐘），長時間不活動後、**特別是清晨起床時**僵硬明顯，**活動後減輕**（國考 105-2_MS_050 將「特別是晚上睡覺時」判為錯誤；來源：UpToDate）
 3. **關節腫脹、壓痛、溫熱**（滑膜炎）
 4. **畸形**（長期未控制）：**尺側偏斜**（掌指關節向尺側偏移）、**天鵝頸變形**（PIP 過度伸展、DIP 屈曲）、**鈕釦孔變形**（PIP 屈曲、DIP 過度伸展）、**Z 字拇指**
 5. **頸椎（寰樞關節）**不穩定是麻醉與插管需要注意的併發症
@@ -117,7 +121,7 @@ references:
 :::
 
 3. **影像**：X 光可見**關節周圍骨質疏鬆、關節間隙狹窄、骨侵蝕**；**超音波與 MRI** 可早期偵測滑膜炎
-4. **疾病活動度**：用 **DAS28**（壓痛與腫脹關節數、ESR 或 CRP、整體評估）評估；台灣健保對生物製劑的給付與 DAS28 有關，**細節待核對**
+4. **疾病活動度**：以 **DAS28**（28 處壓痛與腫脹關節數、ESR 或 CRP、病人整體評估）分級；台灣健保 8.2.4.2 申請生物製劑與標靶合成 DMARD 之一般門檻為連續兩次間隔至少 4 週 **DAS28 > 5.1**，另針對 **DAS28 3.2–5.1** 且合併高風險條件（如 RF 或 anti-CCP 達正常上限 3 倍以上、影像骨侵蝕或腫脹關節 ≥ 3 處、發炎指數顯著上升）者亦開放特定生物相似性藥品；續用通常須達 DAS28 下降 ≥ 1.2 或降至 < 3.2（來源：[衛福部健保署藥品給付規定 8.2.4.2](https://www.nhi.gov.tw)）
 
 ### 與退化性關節炎(OA)比較 {#ra-vs-oa}
 
@@ -151,7 +155,7 @@ references:
    1. **緩解症狀**：**NSAID**、**類固醇**（短期橋接）
    2. **疾病修飾抗風濕藥(DMARD)**：**減緩關節破壞**
    3. **生物製劑與標靶合成 DMARD**
-3. **NSAID 與 aspirin 不能改變疾病進程**，只緩解疼痛與發炎（**選擇性 COX-2 抑制劑**對血小板影響較小）（[[nsaids-acetaminophen]]）
+3. **NSAID 與 aspirin 不能改變疾病進程**，只緩解疼痛與發炎（國考舊題 112-2_MS_048 曾將 NSAIDs 稱為症狀控制第一線用藥）；現行指引(ACR 2021／EULAR 2025)與近期考題(115-1_MS_030)皆以 **DMARDs（首選 MTX）**為確診後第一線疾病修飾治療（**選擇性 COX-2 抑制劑**對血小板影響較小；見 [[nsaids-acetaminophen]]）
 
 ::questions{ids="114-2_MS_031,112-2_MS_048,115-1_MS_030"}
 
@@ -161,11 +165,11 @@ references:
 
 | 類別 | 藥物 | 重點 |
 |---|---|---|
-| **傳統合成 DMARD(csDMARD)** | **methotrexate（MTX，首選）**、sulfasalazine、leflunomide、hydroxychloroquine | **MTX 每週一次**（最大約 **25 mg／週**），**合併葉酸**；副作用**肝毒性、骨髓抑制、口腔潰瘍**；**懷孕、肝病、酗酒、嚴重腎功能不全**避免 |
+| **傳統合成 DMARD(csDMARD)** | **methotrexate（MTX，首選）**、sulfasalazine、leflunomide、hydroxychloroquine | **MTX 每週一次**（最大約 **25 mg／週**），**合併葉酸**；副作用**肝毒性、骨髓抑制、口腔潰瘍**；**懷孕、肝病、酗酒、嚴重腎功能不全**避免；**hydroxychloroquine（奎寧類）**須**定期眼科檢查**以防視網膜病變（非聽力損傷） |
 | **TNF 抑制劑** | **etanercept**、**infliximab**、**adalimumab**、golimumab、certolizumab | **阻斷 TNF-α**；用前先**篩檢結核與 B 型肝炎**；**感染風險增加**；不用於初始單藥（MTX 初始療效相近） |
 | **其他生物製劑** | **tocilizumab**（抗 IL-6 受體）、**abatacept**（阻斷共刺激 CD28–B7）、**rituximab**（抗 CD20）、anakinra（IL-1 受體拮抗） | 對 TNF 抑制劑反應不佳時使用 |
 | **JAK 抑制劑** | **tofacitinib、baricitinib、upadacitinib** | **口服**；有**安全性疑慮**（心血管、血栓、感染、惡性腫瘤），限制使用 |
-| **類固醇** | prednisone | **短期低劑量橋接**；**長期副作用多**，**使疤痕與傷口變弱** |
+| **類固醇** | prednisone | **短期低劑量橋接**；**長期副作用多**，**使疤痕與傷口變弱**；**關節感染時禁止關節內注射類固醇** |
 | **免疫抑制劑** | azathioprine、**cyclosporine**（**腎毒性、高血壓**） | 較少用 |
 
 :::
@@ -173,7 +177,7 @@ references:
 1. **MTX 注意事項**：**每週**一次（不是每天，是常見的用藥錯誤）、**葉酸**、**定期驗血球與肝腎功能**、**避免酒精**、懷孕前停藥
 2. **生物製劑與 JAK 抑制劑**使用期間**避免活性減毒疫苗**，**感染徵象要提早就醫**（[[immunization]]）
 3. 單株抗體的命名與輸注反應見 [[monoclonal-antibodies]]
-4. 台灣**健保**對生物製劑與標靶合成 DMARD 有**給付規定**（例如傳統 DMARD 無效、疾病活動度），**細節待核對**
+4. 台灣**健保**(8.2.4.2)給付生物製劑與標靶合成 DMARD 須由風濕病專科醫師事前審查，符合傳統 DMARDs（如 MTX 等至少 2 種）治療無效或耐受不良及 DAS28 門檻，用前須篩檢結核病與病毒性肝炎並定期追蹤療效；療效不彰時須轉換不同機轉，達持續緩解者可評估減量（詳細條文以[健保署公告](https://www.nhi.gov.tw)為準）
 
 ::questions{ids="108-1_BM_055,111-1_BM_063"}
 

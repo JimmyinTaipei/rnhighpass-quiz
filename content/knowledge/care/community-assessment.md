@@ -208,6 +208,8 @@ Anderson 與 McFarlane 的「社區為夥伴」(community as partner)架構：
 
 :::
 
+- 來源：陳靜敏《社區衛生護理學》，華杏，2021，第 2 章
+
 ## 社區資源 {#resources}
 
 ::questions{ids="111-1_PC_053"}
@@ -247,7 +249,7 @@ Anderson 與 McFarlane 的「社區為夥伴」(community as partner)架構：
 
 :::
 
-- Stanhope 與 Lancaster 用 **7A** 評估社會系統：察覺(aware)、可近、可用、可負擔、可接受、足夠(adequate)、適當(appropriate)
+- Stanhope 與 Lancaster 用 **7A** 評估社會系統：察覺(aware)、可近、可用、可負擔、可接受、足夠(adequate)、適當(appropriate)（來源：陳靜敏《社區衛生護理學》，華杏，2021，第 2 章）
 - 除了社區內資源，也要評估居民是否利用**社區外**資源
 
 ::questions{ids="106-2_PC_077,114-3_PC_033,105-1_PC_051"}

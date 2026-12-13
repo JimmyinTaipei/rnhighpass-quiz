@@ -107,6 +107,8 @@ T 細胞**看不到完整的蛋白**，只看得到**被切成短胜肽、放在
 
 :::
 
+- MHC 結合胜肽長度來源：[UpToDate：The adaptive cellular immune response](https://www.uptodate.com/contents/the-adaptive-cellular-immune-response-t-cells-and-cytokines)；[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)
+
 ### 兩條處理路徑 {#processing-pathways}
 
 1. **MHC I 路徑（內源性）**
@@ -261,16 +263,16 @@ CD4 T 細胞活化後，依環境中的細胞激素分化成不同亞群，各�
 ## 超抗原 {#superantigens}
 
 1. 超抗原**不需要被處理**，直接**橋接 MHC II 與 TCR 的 Vβ 區**
-2. 因此可同時活化**很大比例**（可達 5–20%）的 T 細胞，不管抗原特異性，釋出**大量細胞激素（細胞激素風暴）**
+2. 因此可同時活化**很大比例**（可達 5–20%）的 T 細胞，不管抗原特異性，釋出**大量細胞激素（細胞激素風暴）**（來源：[UpToDate：The adaptive cellular immune response](https://www.uptodate.com/contents/the-adaptive-cellular-immune-response-t-cells-and-cytokines)；[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)）
 3. 例子：**金黃色葡萄球菌的毒性休克症候群毒素(TSST-1)與腸毒素**（毒性休克、食物中毒）、化膿性鏈球菌的外毒素
 4. **HIV 不是超抗原**；HIV 是以 **gp120 結合 CD4** 感染 CD4 T 細胞
 
 ## T 細胞相關的臨床連結 {#clinical}
 
-1. **HIV**：gp120 結合 **CD4**（及輔助受體 CCR5／CXCR4），破壞 CD4 T 細胞，CD4 < 200/μL 易伺機性感染，CD4／CD8 比值**下降**（[[hiv-aids]]）
+1. **HIV**：gp120 結合 **CD4**（及輔助受體 CCR5／CXCR4），破壞 CD4 T 細胞，CD4 < 200/μL 易伺機性感染（來源：衛福部疾管署愛滋病診治指引／CDC），CD4／CD8 比值**下降**（[[hiv-aids]]）
 2. **T 細胞缺乏**：易有**病毒、真菌、原蟲、細胞內菌**感染（例如卡氏肺囊蟲、念珠菌、結核），B 細胞缺乏則以胞外化膿菌為主
 3. **移植排斥與 GVHD**：T 細胞辨認外來 HLA；**環孢素**結合 cyclophilin，抑制 calcineurin，阻斷 **IL-2** 產生，抑制 T 細胞活化（[[immunosuppressants#cni]]）；骨髓移植後皮疹是 **T 細胞媒介**的 GVHD（[[stem-cell-transplant#gvhd]]）
-4. **第四型（遲發型）過敏**：Th1 與 CD8 媒介，24–72 小時才出現（見 [[hypersensitivity-reactions#type-4]]）
+4. **第四型（遲發型）過敏**：Th1 與 CD8 媒介，24–72 小時才出現（來源：[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)；見 [[hypersensitivity-reactions#type-4]]）
 5. **TNF-α 抑制劑**（etanercept 等）用於類風濕性關節炎，結合 TNF-α
 
 ## 綜合考題 {#questions}
