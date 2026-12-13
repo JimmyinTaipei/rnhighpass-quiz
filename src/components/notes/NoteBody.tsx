@@ -1,4 +1,4 @@
-import { normalizeHex, parseNote, type Color, type Preset } from "@/lib/notes/format";
+import { questionSource, normalizeHex, parseNote, type Color, type Preset } from "@/lib/notes/format";
 import { readable, type Background } from "@/lib/notes/contrast";
 
 export const ink: Record<Preset, string> = {
@@ -55,7 +55,10 @@ export function updatedAt(ms: number, created?: number) {
 export function NoteBody({ body, bg }: { body: string; bg?: Background | null }) {
   return (
     <div className={"min-w-0 flex-1 whitespace-pre-wrap text-body text-ink [overflow-wrap:anywhere]" + (bg ? "" : " bg-card")}>
-      {parseNote(body).map(({ prefix, runs }, i) => {
+      {parseNote(body).map((line, i) => {
+        const source = questionSource(line);
+        if (source) return <a key={i} className="inline-flex min-h-(--tap) items-center underline" href={source}>查看來源題目</a>;
+        const { prefix, runs } = line;
         const { tag: Tag, style, number } = block(prefix);
         return (
           <Tag key={i} className={style} data-number={number}>

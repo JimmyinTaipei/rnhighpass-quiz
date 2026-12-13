@@ -3,7 +3,7 @@
 import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
-import { appendAI, type MetaChange, changeMeta, type FreeMeta, pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
+import { freeChoices, appendAI, type MetaChange, changeMeta, type FreeMeta, pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
 
 export async function getMyNotedQuestionIds() {
   return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
@@ -54,6 +54,24 @@ export async function appendAnswerToNote(type: NoteType, target: string, id: str
     if (!resolved) return invalid;
     return appendAI(db, user, type, resolved.id, id, answer);
   }, true);
+}
+
+export async function getFreeChoices() {
+  return withNotes("free", async (db, user) => ({ ok: true, choices: await freeChoices(db, user) }) as const, "question");
+}
+
+export async function transferQuestionAnswer(target: string, answer: string, destination: { title: string } | { id: string }) {
+  return withNotes("free", async (db, user) => {
+    if (typeof answer !== "string" || !answer.trim() || !destination || typeof destination !== "object") return invalid;
+    const source = await resolveTarget("question", target);
+    if (!source) return invalid;
+    const { chainPaperHref } = await import("../chain-store");
+    const path = chainPaperHref(source.id);
+    if (!path) return invalid;
+    const body = answer + "\n\n來源：https://quiz.rnhighpass.com" + path;
+    if ("id" in destination) return appendAI(db, user, "free", "", destination.id, body);
+    return save(db, user, "", body, undefined, true, "free", { title: destination.title, subject: source.subject });
+  }, "question");
 }
 
 export async function saveFreeNote(meta: FreeMeta, body: string, id?: string) {

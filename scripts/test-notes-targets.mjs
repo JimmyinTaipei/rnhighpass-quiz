@@ -252,3 +252,31 @@ test("只追加到本人同題，保留原文、AI 標誌，超過單則或總�
   }
   session.user = { id: "a" };
 });
+
+test("題目 AI 轉存自由筆記，保留來源與標記，清單隔離且關閉時拒絕", async () => {
+  session.user = { id: "transfer" };
+  const { saveFreeNote, getFreeChoices, transferQuestionAnswer, downloadNotes } = mod.exports;
+  const q = "113-2_MS_012";
+  const create = () => transferQuestionAnswer(q, "問答", { title: "我的提問" });
+  const a = await create();
+  assert(a.ok);
+  assert.equal(a.note.subject, "07_內外");
+  assert.equal(a.note.ai_generated, 1);
+  assert.match(a.note.body, /#q-113-2_MS_012/);
+  const b = await saveFreeNote({ title: "", subject: null }, "舊筆記");
+  const add = () => transferQuestionAnswer(q, "補充", { id: b.note.id });
+  const result = await add();
+  assert.equal(result.note.subject, null);
+  assert.equal(result.note.ai_generated, 1);
+  assert.match(result.note.body, /^舊筆記[\s\S]*補充/);
+  assert.match((await downloadNotes()).markdown, /\[來源題目\]\(https:\/\/quiz\.rnhighpass\.com\/exams\/113-2\/MS#q-113-2_MS_012\)/);
+  assert.deepEqual((await getFreeChoices()).choices.map(c => c.title).sort(), ["我的提問", "舊筆記"]);
+  session.user = { id: "other" };
+  assert.deepEqual((await getFreeChoices()).choices, []);
+  assert.equal((await add()).reason, "missing");
+  session.dev = false;
+  assert.deepEqual(await create(), denied);
+  assert.deepEqual(await getFreeChoices(), denied);
+  session.dev = true;
+  session.user = { id: "a" };
+});

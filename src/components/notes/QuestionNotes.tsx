@@ -285,7 +285,7 @@ export default function QuestionNotes({
           <AskAI
             uid={store.owner}
             destination={{
-              type, target: id, notes,
+              type, target: id, notes, allowFree: permissions(viewer).canUseNotesScope("free"),
               saved: (note, nextUsage) => store.update(id, notes.map(n => n.id === note.id ? note : n), nextUsage, type),
             }}
             question={question}

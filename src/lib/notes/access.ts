@@ -30,13 +30,14 @@ export async function canUseAnyNotes() {
 export async function withNotes<T>(
   scope: NoteScope,
   run: (db: D1Database, user: string) => Promise<T>,
-  requireAi = false,
+  requireAi: boolean | "question" = false,
 ) {
   const session = await access();
   if (
     !session ||
     !session.rights.canUseNotesScope(scope) ||
-    (requireAi && (scope !== "question" || !session.rights.canUseAiScope(scope)))
+    (requireAi === true && (scope !== "question" || !session.rights.canUseAiScope(scope))) ||
+    (requireAi === "question" && !session.rights.canUseAiScope("question"))
   ) return { ok: false, reason: "not_allowed" } as const;
   return run(notesDb(), session.user.id);
 }

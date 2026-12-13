@@ -1,7 +1,7 @@
 import { noteOrigins } from "./origins";
 import { staticSource } from "../content/static-source";
 import { sourceLabels } from "./sources";
-import { parseNote, type Preset } from "./format";
+import { questionSource, parseNote, type Preset } from "./format";
 import type { Note } from "./repo";
 import { freeTitle, groupNotes } from "./collection";
 
@@ -26,6 +26,8 @@ function literal(text: string) {
 export function markdownBody(body: string) {
   return parseNote(body)
     .map(({ prefix, runs }, i, lines) => {
+      const source = questionSource(lines[i]);
+      if (source) return (i ? "\n\n" : "") + "[來源題目](" + source + ")";
       const previous = lines[i - 1];
       const list = /[-*\d]/.test(prefix);
       const previousList = previous && /[-*\d]/.test(previous.prefix);

@@ -313,7 +313,7 @@ function Answer({
           編輯後儲存
         </Button>
         <AnswerTransfer destination={destination} disabled={busy || full} max={max}
-          answer={header + answer} close={close} />
+          question={question} answer={header + answer} close={close} />
         <Button variant="primary" disabled={full || busy} loading={busy} onClick={() => void store(header + answer)}>
           存成新筆記
         </Button>

@@ -108,3 +108,9 @@ export function plainNote(body: string) {
 export function appendAnswer(body: string, answer: string) {
   return body + "\n\n---\n\n" + answer;
 }
+
+// 僅將本站固定格式的題目來源行轉成連結，其他輸入仍視為純文字。
+export function questionSource(line: Line) {
+  if (line.prefix || line.runs.length !== 1) return null;
+  return /^來源：(https:\/\/quiz\.rnhighpass\.com\/exams\/[\w-]+\/(?:BM|FA|MS|OP|PC)#q-[\w-]+)$/.exec(line.runs[0].text)?.[1] ?? null;
+}

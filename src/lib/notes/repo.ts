@@ -171,6 +171,22 @@ export async function appendAI(db: D1Database, user: string, type: NoteType, tar
   return { ok: true, usage: current, note: { ...note, body, ai_generated: 1, updated_at: now } } as const;
 }
 
+// 有標題的筆記只傳中繼資料，未命名才解壓推導首行。只在選擇追加時呼叫。
+export async function freeChoices(db: D1Database, user: string) {
+  const { freeTitle } = await import("./collection");
+  const { results } = await db.prepare(`SELECT id,title,updated_at,
+    CASE WHEN title IS NULL THEN body_gz END AS body_gz
+    FROM notes WHERE user_id=? AND target_type='free' ORDER BY pinned DESC,updated_at DESC`)
+    .bind(user).all<Row>();
+  const choices = [];
+  for (let i = 0; i < results.length; i += 32) {
+    choices.push(...await Promise.all(results.slice(i, i + 32).map(async row => ({
+      id: row.id, updated: row.updated_at, title: row.title ?? freeTitle(await decode(row)),
+    }))));
+  }
+  return choices;
+}
+
 export type MetaChange = { field: "bg_color"; value: Background | null } | { field: "pinned"; value: boolean } | { field: "subject"; value: string | null };
 
 export async function changeMeta(db: D1Database, user: string, type: NoteType, id: string, change: MetaChange) {
