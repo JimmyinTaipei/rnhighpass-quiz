@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StandaloneTableNotes } from "@/components/notes/TargetNotesDrawer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
@@ -14,6 +15,7 @@ export interface TableDetailSource {
 }
 
 interface TableDetailLayoutProps {
+  tableId: string;
   /** 考科群組色（BM/FA/MS/OP/PC）；未提供時沿用品牌藍 */
   group?: ExamGroupId;
   /** 頁首上方小標（例「比較表・內外科護理學」「知識庫表格・疾病」） */
@@ -39,6 +41,7 @@ interface TableDetailLayoutProps {
  * 讓兩類表格頁的外框、頁首、收藏星號與出處呈現一致。
  */
 export function TableDetailLayout({
+  tableId,
   group,
   subtitle,
   title,
@@ -49,21 +52,20 @@ export function TableDetailLayout({
   children,
   afterTable,
 }: TableDetailLayoutProps) {
-  const headerActions =
-    favoriteId || actions ? (
-      <>
-        {/* 順序和題卡、知識頁一致：匯出 PDF、回報旗子、收藏星號（星號在最右） */}
-        {actions}
-        {favoriteId && (
-          <FavoriteButton
-            questionId={favoriteId}
-            kind="table"
-            label="這張表格"
-            className="kb-table-favorite shrink-0"
-          />
-        )}
-      </>
-    ) : undefined;
+  const headerActions = (
+    <>
+      {actions}
+      <StandaloneTableNotes id={tableId} title={title} />
+      {favoriteId && (
+        <FavoriteButton
+          questionId={favoriteId}
+          kind="table"
+          label="這張表格"
+          className="kb-table-favorite shrink-0"
+        />
+      )}
+    </>
+  );
 
   return (
     <main data-group={group} className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-4 py-8">

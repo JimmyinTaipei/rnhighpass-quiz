@@ -146,3 +146,9 @@ function TableDrawer({ store, id, title }: Section & { store: Store }) {
     </>
   );
 }
+
+export function StandaloneTableNotes({ id, title }: Section) {
+  const target = tablePairKey(id);
+  const { store } = usePageNotes("table", target);
+  return store ? <TableDrawer key={store.owner + ":" + target} store={store} id={target} title={title} /> : null;
+}

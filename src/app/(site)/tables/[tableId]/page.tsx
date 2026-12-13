@@ -69,6 +69,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
 
   return (
     <TableDetailLayout
+      tableId={table.id}
       group={group}
       subtitle={`比較表・${scopeLabel}`}
       title={table.title}

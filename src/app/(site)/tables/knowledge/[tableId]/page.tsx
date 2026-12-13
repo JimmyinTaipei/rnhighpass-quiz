@@ -51,6 +51,7 @@ export default async function KnowledgeTablePage({ params }: Props) {
 
   return (
     <TableDetailLayout
+      tableId={decodedId}
       subtitle={categoryLabel ? `知識庫表格・${categoryLabel}` : "知識庫表格"}
       title={ref.title}
       favoriteId={decodedId}
