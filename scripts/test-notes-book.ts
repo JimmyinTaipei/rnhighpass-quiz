@@ -44,8 +44,20 @@ test("同 ID 不同來源分開，刪掉最後一則只影響該來源與科目"
   assert.equal(page.total, 23);
   const one = withNoteTitles(notePage([kb, table], filter), new Map());
   const next = updateNotePage(one, filter, one.rows.find(row => row.type === "kb")!, []);
-  assert.deepEqual(next.sourceCounts, { kb: 0, table: 1, question: 0 });
+  assert.deepEqual(next.sourceCounts, { kb: 0, table: 1, question: 0, free: 0 });
   assert.equal(next.rows[0].type, "table");
   assert.equal(next.counts.s, 1);
   assert.equal(notePage([kb, table, ...notes], { ...filter, source: "table" }).total, 1);
+});
+
+test("自由筆記依 ID 分開，標題與科目異動後同步命中及排序", () => {
+  const a = { ...notes[0], target_type: "free" as const, target_id: "", title: "關鍵字", pinned: 1 as const };
+  const b = { ...a, id: "b", pinned: 0 as const, updated_at: 100 };
+  const query = { ...filter, text: "關鍵" };
+  const page = withNoteTitles(notePage([a, b], query), new Map());
+  assert.equal(page.rows[0].items[0].id, a.id);
+  const next = updateNotePage(page, query, page.rows[0], [{ ...a, title: "關鍵新標題", subject: null }]);
+  assert.deepEqual([next.rows[0].title, next.counts.s, next.counts.none], ["關鍵新標題", 1, 1]);
+  const lost = updateNotePage(next, query, next.rows[0], [{ ...a, title: "改名", subject: null }]);
+  assert.deepEqual([lost.total, lost.counts.none, lost.sourceCounts.free], [1, 0, 2]);
 });

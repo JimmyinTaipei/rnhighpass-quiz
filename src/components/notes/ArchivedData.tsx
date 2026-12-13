@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Button, LinkButton } from "@/components/ui/primitives";
 import { getNoteUsage } from "@/lib/notes/actions";
+import { QuotaDetails } from "./SpaceManager";
 import { isMockOnly } from "@/lib/site-mode";
 
 // 功能關閉時不預查每個帳號的 D1。只有本人要求才顯示其已存資料的管理連結。
@@ -31,6 +32,7 @@ function Lookup() {
       <Button variant="plain" loading={state === "loading"} onClick={lookup}>
         查詢已停用功能的個人資料
       </Button>
+      {state === "found" && <QuotaDetails />}
       <div role="status">
         {state === "empty" && "沒有可管理的舊資料"}
         {state === "error" && "讀不到資料，請確認網路連線後再試"}

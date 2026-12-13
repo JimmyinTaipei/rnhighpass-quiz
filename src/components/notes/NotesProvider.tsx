@@ -85,6 +85,12 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
       }
       return request;
     },
+    invalidateBook() {
+      counts.clear();
+      bodies.clear();
+      summary = undefined;
+      notify();
+    },
     syncBook(id: string, notes: Note[], usage: Usage) {
       // 收藏本切換分頁不換路徑。已有題號快取才更新，不能用單題取代整份索引。
       if (summary) this.update(id, notes, usage);

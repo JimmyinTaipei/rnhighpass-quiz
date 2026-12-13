@@ -1,9 +1,9 @@
 import { noteOrigins } from "./origins";
 import { staticSource } from "../content/static-source";
 import { sourceLabels } from "./sources";
-import { parseNote, type Preset } from "./format";
+import { questionSource, parseNote, type Preset } from "./format";
 import type { Note } from "./repo";
-import { groupNotes } from "./collection";
+import { freeTitle, groupNotes } from "./collection";
 
 const light = { 紅: "#B42336", 藍: "#1556B0", 綠: "#127044" };
 
@@ -26,6 +26,8 @@ function literal(text: string) {
 export function markdownBody(body: string) {
   return parseNote(body)
     .map(({ prefix, runs }, i, lines) => {
+      const source = questionSource(lines[i]);
+      if (source) return (i ? "\n\n" : "") + "[來源題目](" + source + ")";
       const previous = lines[i - 1];
       const list = /[-*\d]/.test(prefix);
       const previousList = previous && /[-*\d]/.test(previous.prefix);
@@ -65,10 +67,10 @@ export async function exportNotes(notes: Note[]) {
     lines.push("## " + literal(names.get(subject) ?? "未分類"), "");
     for (const group of groups.filter((g) => g.subject === subject)) {
       const origin = origins.get(group.key);
-      const title = literal((origin?.title ?? group.id).replace(/\s+/g, " "));
+      const title = literal((group.type === "free" ? freeTitle(group.latest) : origin?.title ?? group.id).replace(/\s+/g, " "));
       const href = origin?.href?.replaceAll("(", "%28").replaceAll(")", "%29");
       const heading = href ? "[" + title + "](https://quiz.rnhighpass.com" + href + ")" : title;
-      lines.push("### " + sourceLabels[group.type] + "筆記 · " + heading, "");
+      lines.push("### " + sourceLabels[group.type] + (group.type === "free" ? " · " : "筆記 · ") + heading, "");
       if (origin?.stem) lines.push(literal(Array.from(origin.stem.replace(/\s+/g, " ")).slice(0, 40).join("").trimEnd()), "");
       for (const item of group.items) {
         lines.push(

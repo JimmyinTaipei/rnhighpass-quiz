@@ -3,7 +3,11 @@
 import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
-import { pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
+import {
+  appendAI, categories, changeMeta, freeChoices, largestNotes, notedIds, pageSummary,
+  readNotes, readUsage, remove, removeSelected, save,
+  type FreeMeta, type MetaChange, type Selection,
+} from "./repo";
 
 export async function getMyNotedQuestionIds() {
   return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
@@ -31,7 +35,7 @@ export async function getPageNoteTargets(type: "kb" | "table", id: string) {
 }
 
 export async function getTargetNotes(type: NoteType, id: string) {
-  if (!isNoteType(type)) return denied;
+  if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     const target = await resolveTarget(type, id);
     if (!target) return invalid;
@@ -40,11 +44,50 @@ export async function getTargetNotes(type: NoteType, id: string) {
 }
 
 export async function saveNote(type: NoteType, target: string, body: string, id?: string, aiGenerated = false) {
-  if (!isNoteType(type)) return denied;
+  if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
     return save(db, user, target, body, id, aiGenerated, type);
   }, aiGenerated === true);
+}
+
+export async function appendAnswerToNote(type: NoteType, target: string, id: string, answer: string) {
+  if (!isNoteType(type) || type === "free") return denied;
+  return withNotes(type, async (db, user) => {
+    const resolved = await resolveTarget(type, target);
+    if (!resolved) return invalid;
+    return appendAI(db, user, type, resolved.id, id, answer);
+  }, true);
+}
+
+export async function getFreeChoices() {
+  return withNotes("free", async (db, user) => ({ ok: true, choices: await freeChoices(db, user) }) as const, "question");
+}
+
+export async function transferQuestionAnswer(target: string, answer: string, destination: { title: string } | { id: string }) {
+  return withNotes("free", async (db, user) => {
+    if (typeof answer !== "string" || !answer.trim() || !destination || typeof destination !== "object") return invalid;
+    const source = await resolveTarget("question", target);
+    if (!source) return invalid;
+    const { chainPaperHref } = await import("../chain-store");
+    const path = chainPaperHref(source.id);
+    if (!path) return invalid;
+    const body = answer + "\n\n來源：https://quiz.rnhighpass.com" + path;
+    if ("id" in destination) return appendAI(db, user, "free", "", destination.id, body);
+    return save(db, user, "", body, undefined, true, "free", { title: destination.title, subject: source.subject });
+  }, "question");
+}
+
+export async function saveFreeNote(meta: FreeMeta, body: string, id?: string) {
+  return withNotes("free", (db, user) => save(db, user, "", body, id, false, "free", meta));
+}
+
+export async function updateNoteMeta(type: NoteType, id: string, change: MetaChange) {
+  if (!isNoteType(type)) return denied;
+  return withNotes(type, async (db, user) => {
+    const meta = await changeMeta(db, user, type, id, change);
+    return meta ? { ok: true, meta } as const : invalid;
+  });
 }
 
 export async function deleteNote(type: NoteType, id: string) {
@@ -92,5 +135,32 @@ export async function downloadNotes() {
     if (!rights.canUseAnyNotes && !notes.length) return { ok: false, reason: "not_allowed" } as const;
     const { exportNotes } = await import("./export");
     return { ok: true, ...(await exportNotes(notes)) } as const;
+  });
+}
+
+export async function getNoteCategories() {
+  return withNotesAccount(async (db, user, rights) => {
+    const rows = await categories(db, user);
+    if (!rights.canUseAnyNotes && !rows.length) return denied;
+    return { ok: true, rows } as const;
+  });
+}
+
+export async function getLargestNotes(type: NoteType | "", page: number) {
+  if ((type !== "" && !isNoteType(type)) || !Number.isSafeInteger(page) || page < 0 || page > 100000) return invalid;
+  return withNotesAccount(async (db, user, rights) => {
+    const result = await largestNotes(db, user, type, page);
+    if (!rights.canUseAnyNotes && !result.items.length) return denied;
+    return { ok: true, ...result } as const;
+  });
+}
+
+export async function deleteSelectedNotes(selected: Selection[]) {
+  if (!Array.isArray(selected) || !selected.length || selected.length > 20 ||
+    selected.some(item => typeof item?.id !== "string" || !item.id || item.id.length > 80 || !Number.isSafeInteger(item.updated_at)) ||
+    new Set(selected.map(item => item.id)).size !== selected.length) return invalid;
+  return withNotesAccount(async (db, user) => {
+    const usage = await removeSelected(db, user, selected);
+    return usage ? { ok: true, usage } as const : denied;
   });
 }

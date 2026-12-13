@@ -8,9 +8,10 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Button, LinkButton } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
-import { deleteNote, saveNote } from "@/lib/notes/actions";
+import { deleteNote, saveNote, updateNoteMeta } from "@/lib/notes/actions";
 import type { NoteType } from "@/lib/notes/sources";
-import type { Note } from "@/lib/notes/repo";
+import { byPriority } from "@/lib/notes/collection";
+import type { MetaChange, Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
@@ -165,6 +166,21 @@ export default function QuestionNotes({
     }
   }
 
+  async function changeMeta(note: Note, change: MetaChange) {
+    if (busy || store.preview) return;
+    setBusy(true);
+    setError("");
+    try {
+      const result = await updateNoteMeta(type, note.id, change);
+      if (!result.ok) throw Error();
+      store.update(id, notes.map(n => n.id === note.id ? { ...n, ...result.meta } : n), usage, type);
+    } catch {
+      setError("無法更新，請確認登入和網路連線後再試");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function remove() {
     if (!deleting || busy) return;
     setBusy(true);
@@ -211,7 +227,7 @@ export default function QuestionNotes({
   );
   return (
     <div className="divide-y divide-line">
-      {notes.map((note) => (
+      {[...notes].sort(byPriority).map((note) => (
         <div className="py-4" key={note.id}>
           {editing === note.id ? (
             form(note)
@@ -220,6 +236,7 @@ export default function QuestionNotes({
               note={note}
               disabled={editing !== null || busy}
               edit={() => edit(note.id)}
+              change={store.preview ? undefined : patch => void changeMeta(note, patch)}
               remove={() => setDeleting(note.id)}
             />
           )}
@@ -267,6 +284,10 @@ export default function QuestionNotes({
         <div hidden={editing !== null || aiPanel !== "open"}>
           <AskAI
             uid={store.owner}
+            destination={{
+              type, target: id, notes, allowFree: permissions(viewer).canUseNotesScope("free"),
+              saved: (note, nextUsage) => store.update(id, notes.map(n => n.id === note.id ? note : n), nextUsage, type),
+            }}
             question={question}
             busy={busy}
             max={usage.max}
