@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 依序重新匯出網站所需的全部靜態題庫資料（S1 P3 起全離線，不連資料庫）。
-# 先由 export_static_content.py（預設 --from-source）從分章題本產生 public/content-data/，
+# 先由 export_static_content.py（預設 --from-source）從分章題本產生 public/content-data/（含 trends.json），
 # 再依序由靜態內容與來源題本衍生刷題索引、本機搜尋包、模擬考卷、跨章位置、
 # 章節考點總覽（chapter-outline.json）、知識頁段落題槽（question-slots.json / question-map.json）
 # 與相關考題／章節段落對照。

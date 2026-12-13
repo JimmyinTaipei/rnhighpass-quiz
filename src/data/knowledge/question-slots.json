@@ -5742,6 +5742,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "106-2_makeup_PC_080",
       "107-2_PC_075",
       "114-1_PC_048",
       "109-2_PC_074"
@@ -5767,8 +5768,7 @@
     "keyword": null,
     "ids": [
       "112-3_PC_046",
-      "108-2_PC_077",
-      "106-2_makeup_PC_080"
+      "108-2_PC_077"
     ],
     "limit": 60
   },
@@ -7206,6 +7206,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-2_MS_016",
       "113-3_PC_042",
       "113-1_PC_042",
       "109-1_PC_042",
@@ -7265,6 +7266,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "109-2_PC_013",
       "108-1_PC_012",
       "114-3_PC_003",
       "106-2_PC_006",
@@ -7356,7 +7358,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "109-2_PC_013",
       "108-2_PC_027",
       "108-2_PC_036"
     ],
@@ -9935,6 +9936,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-2_FA_026",
       "112-2_OP_003",
       "111-1_OP_007",
       "109-1_OP_006",
@@ -9975,17 +9977,6 @@
   },
   {
     "qkey": "prenatal-care#questions",
-    "tag": null,
-    "adm": null,
-    "drug": null,
-    "keyword": null,
-    "ids": [
-      "111-2_FA_026"
-    ],
-    "limit": null
-  },
-  {
-    "qkey": "prenatal-care#questions~2",
     "tag": "妊娠水腫|下背痛|頻尿|妊娠嘔吐|體重不足|會陰裂傷",
     "adm": null,
     "drug": null,
@@ -11210,6 +11201,17 @@
     "limit": null
   },
   {
+    "qkey": "dialysis-crrt#crrt",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "112-1_MS_058"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "dialysis-crrt#transplant",
     "tag": null,
     "adm": null,
@@ -11230,7 +11232,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "112-1_MS_058",
       "107-1_MS_062",
       "108-1_MS_080"
     ],
@@ -11749,6 +11750,17 @@
     "limit": null
   },
   {
+    "qkey": "anemias#megaloblastic",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "105-2_MS_063"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "anemias#pernicious",
     "tag": null,
     "adm": null,
@@ -11856,7 +11868,6 @@
     "drug": null,
     "keyword": null,
     "ids": [
-      "105-2_MS_063",
       "106-2_MS_078",
       "111-1_MS_064",
       "107-2_MS_066",
@@ -13479,6 +13490,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-3_MS_020",
       "112-3_OP_026"
     ],
     "limit": null
@@ -15154,6 +15166,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "112-1_MS_002",
       "105-2_PC_022"
     ],
     "limit": null
@@ -15221,8 +15234,7 @@
       "106-2_makeup_PC_076",
       "106-2_makeup_MS_007",
       "107-2_MS_007",
-      "109-1_MS_006",
-      "112-1_MS_002"
+      "109-1_MS_006"
     ],
     "limit": null
   },
@@ -27534,6 +27546,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "111-2_MS_057",
       "112-1_BM_035",
       "107-1_MS_056",
       "114-3_OP_034",
@@ -27632,7 +27645,6 @@
       "114-1_BM_037",
       "109-1_BM_054",
       "113-1_MS_033",
-      "111-2_MS_057",
       "113-1_BM_031",
       "110-1_OP_056",
       "110-2_OP_061",
@@ -30601,6 +30613,17 @@
     "limit": 6
   },
   {
+    "qkey": "blood-glucose#fasting",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "113-3_PC_045"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "blood-glucose#random",
     "tag": null,
     "adm": null,
@@ -30696,6 +30719,17 @@
       "107-1_MS_060",
       "106-2_makeup_MS_062",
       "111-1_MS_060"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "calcium-phosphate#high",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "115-3_BM_027"
     ],
     "limit": null
   },
@@ -38900,6 +38934,7 @@
     "drug": null,
     "keyword": null,
     "ids": [
+      "115-2_MS_002",
       "115-3_BM_004",
       "115-3_BM_001",
       "114-3_BM_020",

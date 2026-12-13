@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { TrendingUp } from "lucide-react";
 import { getAllChapterQuestionCounts, getAllChapters, getSubjects } from "@/lib/data";
 import { SubjectGrid } from "@/components/subjects/SubjectGrid";
 import { ContinueReading } from "@/components/subjects/ContinueReading";
+import { LinkButton } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "科目",
@@ -25,6 +27,11 @@ export default async function SubjectsPage() {
       title="科目"
       hrefFor={(s) => `/subjects/${encodeURIComponent(s.id)}`}
       practiceHrefFor={(s) => `/quiz?subject=${encodeURIComponent(s.id)}`}
+      headerAction={
+        <LinkButton href="/exams/trends" variant="soft" icon={TrendingUp}>
+          看全部章節趨勢
+        </LinkButton>
+      }
       intro={<ContinueReading />}
       questionTotals={questionTotals}
     />

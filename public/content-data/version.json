@@ -8,7 +8,7 @@
     "tables": 389,
     "topics": 2847
   },
-  "exported_at": "2026-12-13T08:11:21Z",
+  "exported_at": "2026-12-13T12:37:47Z",
   "files": {
     "chapters/325.json": "bba51201cb358e3dca606b52021a6bbe026fe40a3f2f5f75291affc26a72735a",
     "chapters/326.json": "e8eab8d0f51e42ca1ae418eaac643c4b920680a8ca579f5594deb49750f5d469",
@@ -310,7 +310,8 @@
     "papers/115-3_OP.json": "940d6fbbfa363e9dad1ed9c89898f17c0164b38b4d144b33118eb5d609e3acf4",
     "papers/115-3_PC.json": "0b5759e40edc89239be57f24e5f379a4c38edff644101e83fdbc74981690cefd",
     "tables.json": "ebec0aaca236673f1a51a1d5301945e3f9d7ad056ea60732a6845490007661b4",
-    "tags.json": "787a5f990e1c4972f05aecbf4484c690168781798efff8cd4ff61f2ba0afab65"
+    "tags.json": "787a5f990e1c4972f05aecbf4484c690168781798efff8cd4ff61f2ba0afab65",
+    "trends.json": "8adbb35d9dac1c0aec01bb6a0a78abf1a71e809976effb16daf63d973969c0c9"
   },
   "question_count": 9210
 }

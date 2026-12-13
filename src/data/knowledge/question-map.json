@@ -3158,7 +3158,8 @@
       "106-1_FA_044",
       "112-2_PC_075",
       "111-2_PC_072",
-      "114-2_PC_047"
+      "114-2_PC_047",
+      "106-2_makeup_PC_080"
     ]
   },
   "hospitalized-child#stressors": {
@@ -3775,7 +3776,8 @@
     ],
     "excluded": [
       "113-3_PC_042",
-      "113-1_PC_042"
+      "113-1_PC_042",
+      "111-2_MS_016"
     ]
   },
   "milieu-therapy#principles": {
@@ -3827,7 +3829,8 @@
       "108-1_PC_008",
       "105-2_PC_035",
       "107-1_PC_012",
-      "108-1_PC_012"
+      "108-1_PC_012",
+      "109-2_PC_013"
     ]
   },
   "national-health-insurance#nature": {
@@ -4768,9 +4771,6 @@
   "prenatal-care#diet-principles": {
     "auto": []
   },
-  "prenatal-care#diet-principles~2": {
-    "auto": []
-  },
   "prenatal-care#weight-gain": {
     "auto": []
   },
@@ -5286,11 +5286,17 @@
   "dialysis-crrt#pd-complications": {
     "auto": []
   },
+  "dialysis-crrt#crrt": {
+    "auto": []
+  },
   "dialysis-crrt#transplant": {
     "auto": []
   },
   "dialysis-crrt#questions": {
-    "auto": []
+    "auto": [],
+    "excluded": [
+      "112-1_MS_058"
+    ]
   },
   "iabp-ecmo#exam-points": {
     "auto": []
@@ -5499,6 +5505,9 @@
   "anemias#iron-deficiency": {
     "auto": []
   },
+  "anemias#megaloblastic": {
+    "auto": []
+  },
   "anemias#pernicious": {
     "auto": []
   },
@@ -5523,7 +5532,8 @@
   "anemias#questions": {
     "auto": [],
     "excluded": [
-      "113-1_OP_005"
+      "113-1_OP_005",
+      "105-2_MS_063"
     ]
   },
   "anxiety-disorders#levels": {
@@ -6176,7 +6186,8 @@
       "112-2_MS_045",
       "112-1_MS_044",
       "111-2_OP_041",
-      "115-3_FA_009"
+      "115-3_FA_009",
+      "115-3_MS_020"
     ]
   },
   "cancer#prevention-levels": {
@@ -6609,7 +6620,8 @@
       "114-3_OP_040",
       "114-2_OP_041",
       "113-3_OP_040",
-      "112-1_OP_064"
+      "112-1_OP_064",
+      "111-2_OP_065"
     ]
   },
   "copd#bronchitis-vs-emphysema": {
@@ -6980,7 +6992,8 @@
       "115-2_MS_002",
       "108-1_FA_006",
       "105-2_PC_008",
-      "111-1_PC_063"
+      "111-1_PC_063",
+      "112-1_MS_002"
     ]
   },
   "depressive-disorder#social": {
@@ -10589,7 +10602,8 @@
       "113-2_MS_048",
       "113-1_MS_047",
       "112-3_MS_049",
-      "112-2_FA_040"
+      "112-2_FA_040",
+      "111-2_MS_078"
     ]
   },
   "single-gene-disorders#thalassemia": {
@@ -12434,7 +12448,8 @@
       "106-1_BM_059",
       "105-1_BM_054",
       "112-2_BM_037",
-      "105-1_OP_061"
+      "105-1_OP_061",
+      "111-2_MS_057"
     ]
   },
   "beta-blockers#mechanism": {
@@ -12810,7 +12825,8 @@
       "114-3_BM_038",
       "113-3_BM_037",
       "113-2_BM_034",
-      "112-2_MS_059"
+      "112-2_MS_059",
+      "113-2_BM_037"
     ]
   },
   "glp1-receptor-agonists#mechanism": {
@@ -13842,6 +13858,9 @@
       "110-2_MS_066"
     ]
   },
+  "blood-glucose#fasting": {
+    "auto": []
+  },
   "blood-glucose#random": {
     "auto": []
   },
@@ -13869,7 +13888,8 @@
       "114-2_MS_002",
       "113-3_MS_015",
       "113-1_MS_045",
-      "113-1_MS_044"
+      "113-1_MS_044",
+      "113-3_PC_045"
     ]
   },
   "bnp#reference-range": {
@@ -13892,6 +13912,9 @@
     "auto": []
   },
   "calcium-phosphate#low-symptoms": {
+    "auto": []
+  },
+  "calcium-phosphate#high": {
     "auto": []
   },
   "calcium-phosphate#high-causes": {
@@ -13917,7 +13940,8 @@
     "excluded": [
       "115-1_MS_042",
       "112-3_MS_024",
-      "114-3_MS_040"
+      "114-3_MS_040",
+      "115-3_BM_027"
     ]
   },
   "cardiac-biomarkers#troponin": {
@@ -17065,7 +17089,8 @@
       "114-2_PC_043",
       "115-3_BM_004",
       "115-3_BM_002",
-      "115-3_BM_001"
+      "115-3_BM_001",
+      "115-2_MS_002"
     ]
   },
   "neurotransmitters-psychiatry#dopamine-pathways": {

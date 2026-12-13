@@ -3,6 +3,7 @@ import { ListChecks } from "lucide-react";
 import { buttonClass } from "@/components/ui/primitives";
 import type { Subject } from "@/lib/types";
 import { groupSubjects, subjectGroup } from "@/lib/subject-groups";
+import { cn } from "@/lib/utils";
 import { subjectIcon } from "./subject-icons";
 import { ProgressMeter } from "./ProgressMeter";
 import { SubjectLink } from "./SubjectLink";
@@ -12,6 +13,8 @@ interface SubjectGridProps {
   title: string;
   /** 產生每個科目卡的連結，例如 /subjects/xxx 或 /quiz/xxx */
   hrefFor: (subject: Subject) => string;
+  /** 標題列右側額外動作（例如科目頁頁首「看全部章節趨勢」） */
+  headerAction?: React.ReactNode;
   /** 標題下方、科目清單上方的額外內容(例如 /quiz 的模擬考入口、「繼續上次」) */
   intro?: React.ReactNode;
   /**
@@ -43,6 +46,7 @@ export function SubjectGrid({
   subjects,
   title,
   hrefFor,
+  headerAction,
   intro,
   rememberPosition = false,
   practiceHrefFor,
@@ -52,7 +56,10 @@ export function SubjectGrid({
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
-      <h1 className="max-md:sr-only mb-3 text-display font-bold text-strong">{title}</h1>
+      <div className={headerAction ? "mb-3 flex flex-wrap items-center justify-between gap-2" : undefined}>
+        <h1 className={cn("max-md:sr-only text-display font-bold text-strong", !headerAction && "mb-3")}>{title}</h1>
+        {headerAction}
+      </div>
       {intro}
       {groups.map((g) => (
         <section key={g.id} data-group={g.id} className="mb-5">
