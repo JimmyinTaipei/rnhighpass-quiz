@@ -26,8 +26,11 @@ references:
     url: https://www.uptodate.com/contents/systemic-lupus-erythematosus-epidemiology-and-pathogenesis
   - title: UpToDate：Measurement and clinical significance of antinuclear antibodies(2026)
     url: https://www.uptodate.com/contents/measurement-and-clinical-significance-of-antinuclear-antibodies
-  - title: EULAR 2023 SLE 治療建議、2019 EULAR／ACR 分類標準
-    note: 未讀原文，內容以 UpToDate 轉述為準；台灣風濕病醫學會沒有可用的新版治療建議
+  - title: Fanouriakis A, et al. EULAR recommendations for the management of SLE：2023 update. Ann Rheum Dis 2024;83(1):15–29
+    url: https://doi.org/10.1136/ard-2023-224762
+    note: 台灣風濕病醫學會沒有可用的新版治療建議
+  - title: 2019 EULAR／ACR 分類標準
+    note: 內容以 UpToDate 轉述為準
 ---
 **全身性紅斑性狼瘡(SLE)**是**典型的全身性自體免疫疾病**：身體產生針對**細胞核成分**的自體抗體，形成**免疫複合物**沉積在皮膚、關節、腎臟、血管等處，造成多器官發炎。**育齡女性最多**，病程呈**復發與緩解**交替。無法治癒，目標是**控制發炎、預防器官損傷**
 

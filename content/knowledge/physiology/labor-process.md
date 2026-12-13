@@ -192,6 +192,7 @@ references:
 
 - **胎頭塑形**(molding)：顱骨重疊使頭型變長，出生後**數天內**恢復
 - 新生兒囟門凹陷代表**脫水**，膨出代表顱內壓上升；新生兒頭部評估（產瘤、頭血腫）見 [[newborn-assessment#head]]
+- 囟門關閉時間來源：*Williams Obstetrics* 26e；華杏《產科護理學》
 
 :::table{#kb-labor-process-fetal-skull-da2fe260 title="分娩的過程與機轉｜娩出物：胎頭：徑線／長度（約）／何時以它通過產道"}
 
@@ -207,6 +208,7 @@ references:
 
 - 徑線大小：**OM > OF > SOB**
 - 數字各書略有差異，記大小順序比記數字重要
+- 胎頭徑線來源：*Williams Obstetrics* 26e；華杏《產科護理學》
 
 ::questions{ids="114-3_OP_009,113-1_OP_010,106-1_OP_014,109-2_OP_030,108-2_OP_025"}
 
@@ -401,7 +403,7 @@ references:
 
 :::
 
-- **胎盤碎片殘留**：子宮收縮不良 → 產後出血，常是**晚期產後出血**（產後 24 小時到 12 週）的主因；處置是清除子宮內的殘留組織（見 [[postpartum-complications#retained-placenta]]）
+- **胎盤碎片殘留**：子宮收縮不良 → 產後出血，常是**晚期產後出血**（產後 24 小時到 12 週，現行 ACOG 定義；舊版教科書亦見產後 24 小時至 6 週；來源：ACOG Practice Bulletin No. 183）的主因；處置是清除子宮內的殘留組織（見 [[postpartum-complications#retained-placenta]]）
 - 胎盤娩出後要檢查胎盤與胎膜是否完整、臍帶血管數（2 動脈 1 靜脈，見 [[fertilization-embryology#umbilical-cord]]）
 - 第三產程的護理見 [[intrapartum-care#third-stage-care]]
 

@@ -123,13 +123,14 @@ references:
 |---|---|---|
 | **輕度到中度** | donepezil、rivastigmine、galantamine（擇一） | MMSE 10–26 分或 CDR 1–2 級 |
 | **中重度** | **memantine** | 10≦MMSE≦14 分或 CDR 2 級 |
-| **重度** | **donepezil、memantine**，或兩者併用 | 依規定條件 |
+| **重度** | **donepezil、memantine**，或兩者併用 | **MMSE 5–9 分且 CDR 3 級**（已臥床或無行動能力者除外） |
 
 :::
 
 1. 阿茲海默症的失智症由**神經科或精神科醫師**處方
 2. 使用後**每年重新評估** MMSE 或 CDR；MMSE 比開始治療時**退步超過 2 分或 CDR 退步 1 級**時，輕中度的乙醯膽鹼酯酶抑制劑應停用；若已達中重度標準，可**換用或併用 memantine**
 3. 開始後三個月內因副作用可換成另一種乙醯膽鹼酯酶抑制劑
+4. rivastigmine 貼片每日限 1 片，不得併用口服同成分；帕金森氏症輕至中度失智限神經科醫師處方口服 rivastigmine（[健保署藥品給付規定 1.3.3](https://www.nhi.gov.tw/ch/dl-89880-8dd2ce16d1a84bad8c5d29f9205f49ca-1.pdf)，114 年 10 月 1 日生效）
 
 ## 精神行為症狀(BPSD)的用藥原則 {#bpsd-drugs}
 
