@@ -1,4 +1,4 @@
-// node scripts/test-notes-targets.mjs （Node 22）。只使用記憶體 SQLite 與現有 0001。
+// node scripts/test-notes-targets.mjs （Node 22）。只使用記憶體 SQLite 與0001、0002。
 import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -9,6 +9,10 @@ const require = createRequire(import.meta.url);
 const { build } = require("../" + globSync("node_modules/.pnpm/esbuild@*/node_modules/esbuild")[0]);
 const sql = new DatabaseSync(":memory:");
 sql.exec(readFileSync("database/d1-notes/migrations/0001_init.sql", "utf8"));
+sql.exec("INSERT INTO notes VALUES ('old','legacy','question','q',NULL,x'00',1,0,1,1)");
+sql.exec(readFileSync("database/d1-notes/migrations/0002_notes_meta.sql", "utf8"));
+assert.deepEqual({ ...sql.prepare("SELECT title,pinned,bg_color FROM notes WHERE id='old'").get() },
+  { title: null, pinned: 0, bg_color: null });
 let queries = [];
 const db = {
   prepare(text) {
@@ -111,13 +115,13 @@ test("收藏本跨來源、就地編輯、唯讀匯出、連結與轉義", async
   assert.equal(row.title, "〈產科護理概論〉・產科照護的演進");
   assert.equal(row.items.length, 2);
   assert.equal((await getNotePage({ ...filter, source: "table", text: "命中" })).result.total, 0);
-  assert.equal((await getNotePage({ ...filter, source: "free" })).reason, "bad_filter");
+  assert.equal((await getNotePage({ ...filter, source: "other" })).reason, "bad_filter");
   const body = '<script>!</script> ![圖](https://example.org/)\n===\n[假連結](javascript:alert(1))';
   assert((await saveNote("kb", row.id, body, a.note.id)).ok);
   session.dev = false;
   assert.deepEqual((await getNoteUsage()).editable, []);
   const page = (await getNotePage(filter)).result;
-  assert.deepEqual(page.sourceCounts, { question: 1, kb: 3, table: 3 });
+  assert.deepEqual(page.sourceCounts, { question: 1, kb: 3, table: 3, free: 0 });
   assert.equal(page.rows.find(r => r.id === pair).href, "/tables/" + pdf);
   assert.equal(page.rows.find(r => r.id === pure).href, "/tables/knowledge/" + pure);
   assert.match(page.rows.find(r => r.type === "question").href, /#q-113-2_MS_012/);
@@ -150,4 +154,35 @@ test("所有配對表兩種 ID 共用同一筆，所有純 PDF 均可開啟", as
     if (!pairs[id]) continue;
     assert.deepEqual(summary, await getPageNoteTargets("table", pairs[id].kb));
   }
+});
+
+test("自由筆記獨立分組、字數與位元組、科目、搜尋、隔離、關閉後權利", async () => {
+  const { saveFreeNote, getNotePage, downloadNotes } = mod.exports;
+  const meta = { title: "週末整理", subject: "01_生解" };
+  const filter = { source: "free", subject: "", text: "", page: 1 };
+  session.user = { id: "writer" };
+  const a = await saveFreeNote(meta, "第一則");
+  assert(a.ok);
+  const b = await saveFreeNote({ title: "", subject: null }, "**重點**" + "字".repeat(40));
+  assert(b.ok);
+  assert.equal((await saveFreeNote({ ...meta, title: "😀".repeat(81) }, "x")).reason, "bad_title");
+  assert.equal((await saveFreeNote({ ...meta, subject: "bad" }, "x")).reason, "bad_subject");
+  assert.equal((await saveFreeNote(meta, "x".repeat(8192))).reason, "too_long");
+  assert.equal((await getNotePage(filter)).result.total, 2);
+  const none = await getNotePage({ ...filter, subject: "none" });
+  assert.equal(none.result.rows[0].title, "重點" + "字".repeat(28));
+  assert.equal((await getNotePage({ ...filter, text: "週末" })).result.total, 1);
+  assert((await saveFreeNote(meta, "修改後", a.note.id)).ok);
+  session.user = { id: "other" };
+  assert.equal((await getNotePage(filter)).result.total, 0);
+  assert.equal((await saveFreeNote(meta, "x", a.note.id)).reason, "missing");
+  assert.deepEqual(await deleteNote("free", a.note.id), denied);
+  session.user = { id: "writer" };
+  session.dev = false;
+  assert.deepEqual(await saveFreeNote(meta, "x", a.note.id), denied);
+  assert.equal((await getNotePage(filter)).result.total, 2);
+  assert.match((await downloadNotes()).markdown, /自由筆記 · 週末整理[\s\S]*修改後/);
+  assert((await deleteNote("free", a.note.id)).ok);
+  session.user = { id: "a" };
+  session.dev = true;
 });

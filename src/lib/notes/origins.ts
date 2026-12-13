@@ -30,7 +30,7 @@ export async function noteOrigins(rows: { key: string; type: NoteType; id: strin
         title: "〈" + article.title + "〉" + (section ? "・" + section.title : ""),
         href: "/learn/" + encodeURIComponent(article.slug) + (section ? "#" + encodeURIComponent(section.id) : ""),
       });
-    } else {
+    } else if (type === "table") {
       const canonical = tablePairKey(id);
       const title = pdfTitles.get(pairForKb(canonical)?.pdf ?? canonical) ?? knowledge?.[canonical]?.title;
       if (title) origins.set(key, { title: title + "（表格）", href: canonicalTableHref(canonical) });

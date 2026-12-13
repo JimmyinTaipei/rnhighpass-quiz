@@ -3,7 +3,7 @@
 import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
-import { pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
+import { type FreeMeta, pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
 
 export async function getMyNotedQuestionIds() {
   return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
@@ -31,7 +31,7 @@ export async function getPageNoteTargets(type: "kb" | "table", id: string) {
 }
 
 export async function getTargetNotes(type: NoteType, id: string) {
-  if (!isNoteType(type)) return denied;
+  if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     const target = await resolveTarget(type, id);
     if (!target) return invalid;
@@ -40,11 +40,15 @@ export async function getTargetNotes(type: NoteType, id: string) {
 }
 
 export async function saveNote(type: NoteType, target: string, body: string, id?: string, aiGenerated = false) {
-  if (!isNoteType(type)) return denied;
+  if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
     return save(db, user, target, body, id, aiGenerated, type);
   }, aiGenerated === true);
+}
+
+export async function saveFreeNote(meta: FreeMeta, body: string, id?: string) {
+  return withNotes("free", (db, user) => save(db, user, "", body, id, false, "free", meta));
 }
 
 export async function deleteNote(type: NoteType, id: string) {

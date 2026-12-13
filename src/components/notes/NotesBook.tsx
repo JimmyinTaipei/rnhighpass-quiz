@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Download } from "lucide-react";
-import { Badge, Button, Disclosure, LinkButton, SearchField, Select } from "@/components/ui/primitives";
+import { Download, Plus } from "lucide-react";
+import { Badge, Button, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { groupSubjects } from "@/lib/subject-groups";
 import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
 import type { Subject } from "@/lib/types";
-import { deleteNote, downloadNotes, getNotePage, saveNote } from "@/lib/notes/actions";
+import { deleteNote, downloadNotes, getNotePage, saveFreeNote, saveNote } from "@/lib/notes/actions";
 import { notePage, updateNotePage, withNoteTitles, type NoteOrigin, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
-import type { Note } from "@/lib/notes/repo";
+import type { FreeMeta, Note } from "@/lib/notes/repo";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
 import { useNotesStore } from "./NotesProvider";
 import { updatedAt } from "./NoteBody";
@@ -114,9 +114,9 @@ export function NotesBook({
     if (next.page) top.current?.scrollIntoView({ block: "start" });
   }
 
-  async function mutate(note: Note, body?: string) {
+  async function mutate(note: Note, body?: string, meta?: FreeMeta) {
     if (!current || !result || busy || demo || (body !== undefined && !editable.includes(note.target_type))) return;
-    const row = result.rows.find((item) => item.type === note.target_type && item.id === note.target_id);
+    const row = result.rows.find((item) => item.items.some(n => n.id === note.id));
     if (!row) return;
 
     setBusy(true);
@@ -130,7 +130,9 @@ export function NotesBook({
         items = row.items.filter((item) => item.id !== note.id);
         summary = response.usage;
       } else {
-        const response = await saveNote(note.target_type, row.id, body, note.id);
+        const response = meta
+          ? await saveFreeNote(meta, body, note.id)
+          : await saveNote(note.target_type, row.id, body, note.id);
         if (!response.ok) {
           if (response.reason === "quota") {
             setUsage(response.usage);
@@ -168,6 +170,28 @@ export function NotesBook({
     } finally {
       setBusy(false);
       setDeleting(undefined);
+    }
+  }
+
+  async function create(meta: FreeMeta, body: string) {
+    if (busy || demo || !editable.includes("free")) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await saveFreeNote(meta, body);
+      if (!response.ok) {
+        if (response.reason === "quota") setUsage(response.usage);
+        setError(response.reason === "quota" ? "空間不足，請縮短筆記再試" : "無法儲存，請檢查標題、科目與登入狀態");
+        return;
+      }
+      setUsage(response.usage);
+      setEditing(undefined);
+      change({ source: "free", subject: "", text: "" });
+      toast("已新增自由筆記");
+    } catch {
+      setError("儲存失敗，請確認網路連線後再試一次");
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -222,8 +246,17 @@ export function NotesBook({
           匯出 Markdown
         </Button>
       </div>
+      {editing === "new" ? (
+        <FreeEditor subjects={subjects} busy={busy} max={usage.max} error={error}
+          cancel={() => setEditing(undefined)} save={create} />
+      ) : editable.includes("free") && (
+        <div className="flex justify-end">
+          <Button variant="primary" icon={Plus} disabled={locked || usage.bytes >= usage.quota}
+            onClick={() => { setEditing("new"); setError(""); }}>新增自由筆記</Button>
+        </div>
+      )}
       {!!readOnly.length && !demo && (
-        <p className="text-ui text-ink-muted">{readOnly.map(type => sourceLabels[type]).join("、")}筆記目前未開放，已存的內容仍可查看、匯出或刪除</p>
+        <p className="text-ui text-ink-muted">{readOnly.map(type => sourceLabels[type]).join("、")}目前未開放，已存的內容仍可查看、匯出或刪除</p>
       )}
       <div ref={top} className="scroll-mt-20 space-y-2">
         <fieldset disabled={locked} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start">
@@ -260,7 +293,7 @@ export function NotesBook({
             className="flex-1"
             hideLabel
             label="篩選筆記"
-            placeholder="篩選筆記內容"
+            placeholder="篩選標題或筆記內容"
             value={text}
             onChange={(e) => change({ text: e.target.value })}
             onClear={() => change({ text: "" })}
@@ -305,7 +338,8 @@ export function NotesBook({
                         title={
                           <>
                             <span className="flex flex-wrap items-center gap-2">
-                              {row.title}
+                              <span className="min-w-0 [overflow-wrap:anywhere]">{row.title}</span>
+                              {row.type === "free" && <Badge tone="blue">自由筆記</Badge>}
                               <Badge>{subjects.find((s) => s.id === row.subject)?.name ?? "未分類"}</Badge>
                               <span className="text-meta font-normal text-ink-muted">
                                 {row.items.length} 則
@@ -323,7 +357,10 @@ export function NotesBook({
                         <div className="divide-y divide-line">
                           {row.items.map((n) => (
                             <div className="space-y-1 py-3" key={n.id}>
-                              {editing === n.id ? (
+                              {editing === n.id && row.type === "free" ? (
+                                <FreeEditor note={n} subjects={subjects} busy={busy} max={usage.max} error={error}
+                                  cancel={() => setEditing(undefined)} save={(meta, body) => mutate(n, body, meta)} />
+                              ) : editing === n.id ? (
                                 <Editor
                                   initial={n.body}
                                   max={usage.max}
@@ -369,5 +406,40 @@ export function NotesBook({
         remove={() => { if (deleting) void mutate(deleting); }}
       />
     </div>
+  );
+}
+
+function FreeEditor({ note, subjects, busy, max, error, cancel, save }: {
+  note?: Note;
+  subjects: Subject[];
+  busy: boolean;
+  max: number;
+  error: string;
+  cancel: () => void;
+  save: (meta: FreeMeta, body: string) => void;
+}) {
+  const [title, setTitle] = useState(note?.title ?? "");
+  const [subject, setSubject] = useState(note?.subject ?? null);
+  return (
+    <section className="space-y-3">
+      <h3 className="font-semibold">{note ? "編輯自由筆記" : "新增自由筆記"}</h3>
+      <fieldset disabled={busy} className="grid gap-2 sm:grid-cols-3">
+        <TextField className="sm:col-span-2" label="標題（選填，最多 80 字）" value={title}
+          placeholder="留空會顯示內文首行前 30 字"
+          onChange={e => setTitle(Array.from(e.target.value).slice(0, 80).join(""))} />
+        <Select label="科目" value={subject ?? ""} onChange={e => setSubject(e.target.value || null)}>
+          <option value="">不分類</option>
+          {groupSubjects(subjects).map(g => (
+            <optgroup key={g.id} label={g.label}>
+              {g.subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </optgroup>
+          ))}
+        </Select>
+      </fieldset>
+      <Editor initial={note?.body ?? ""} max={max - new TextEncoder().encode(title.trim()).length}
+        busy={busy} cancel={cancel} onSave={body => save({ title, subject }, body)}>
+        {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
+      </Editor>
+    </section>
   );
 }
