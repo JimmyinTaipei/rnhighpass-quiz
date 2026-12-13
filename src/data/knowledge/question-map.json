@@ -6800,6 +6800,9 @@
       "106-2_makeup_MS_031"
     ]
   },
+  "coronary-artery-disease#pci": {
+    "auto": []
+  },
   "coronary-artery-disease#cabg": {
     "auto": []
   },
