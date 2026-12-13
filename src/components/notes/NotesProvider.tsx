@@ -76,6 +76,10 @@ function makeStore(owner: string, preview?: Preview) {
       }
       return request;
     },
+    syncBook(id: string, notes: Note[], usage: Usage) {
+      // 收藏本切換分頁不換路徑。已有題號快取才更新，不能用單題取代整份索引。
+      if (summary) this.update(id, notes, usage);
+    },
     update(id: string, notes: Note[], usage: Usage) {
       bodies.set(id, Promise.resolve(notes));
       if (notes.length) ids.add(id);
@@ -88,6 +92,10 @@ function makeStore(owner: string, preview?: Preview) {
 
 export type Store = ReturnType<typeof makeStore>;
 const Context = createContext<Store | null>(null);
+
+export function useNotesStore() {
+  return useContext(Context);
+}
 
 export function NotesProvider({ children, demo }: { children: ReactNode; demo?: Preview }) {
   const viewer = useViewer();

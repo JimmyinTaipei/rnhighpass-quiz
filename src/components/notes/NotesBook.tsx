@@ -1,18 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Download } from "lucide-react";
 import { Badge, Button, Disclosure, LinkButton, SearchField, Select } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { groupSubjects } from "@/lib/subject-groups";
 import { chainPaperHref } from "@/lib/chain-store";
 import type { Subject } from "@/lib/types";
-import { downloadNotes, getNotePage } from "@/lib/notes/actions";
-import { notePage, withNoteTitles, type Filter } from "@/lib/notes/collection";
+import { deleteNote, downloadNotes, getNotePage, saveNote } from "@/lib/notes/actions";
+import { notePage, updateNotePage, withNoteTitles, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
 import type { Note } from "@/lib/notes/repo";
-import { NoteBody, updatedAt } from "./NoteBody";
+import { ConfirmDialog, SavedNote } from "./SavedNote";
+import { useNotesStore } from "./NotesProvider";
+import { updatedAt } from "./NoteBody";
 import { Quota } from "./Quota";
+
+const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
 
 type Demo = {
   notes: Note[];
@@ -23,7 +28,7 @@ type Result = ReturnType<typeof withNoteTitles>;
 
 export function NotesBook({
   subjects,
-  usage,
+  usage: initialUsage,
   initial,
   demo,
 }: {
@@ -32,6 +37,13 @@ export function NotesBook({
   initial: Filter;
   demo?: Demo;
 }) {
+  const store = useNotesStore();
+  const [usage, setUsage] = useState(initialUsage);
+  const [editing, setEditing] = useState<string>();
+  const [deleting, setDeleting] = useState<Note>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const locked = !!editing || !!deleting || busy;
   const [filter, setFilter] = useState(initial);
   const [loaded, setLoaded] = useState<{ filter: Filter; result?: Result }>();
   const [downloading, setDownloading] = useState(false);
@@ -73,6 +85,61 @@ export function NotesBook({
     if (next.page) top.current?.scrollIntoView({ block: "start" });
   }
 
+  async function mutate(note: Note, body?: string) {
+    if (!current || !result || busy || demo || !store) return;
+    const row = result.rows.find((item) => item.id === note.target_id);
+    if (!row) return;
+
+    setBusy(true);
+    setError("");
+    try {
+      let items: Note[];
+      let summary: Usage;
+      if (body === undefined) {
+        const response = await deleteNote(note.id);
+        if (!response.ok) throw Error();
+        items = row.items.filter((item) => item.id !== note.id);
+        summary = response.usage;
+      } else {
+        const response = await saveNote(row.id, body, note.id);
+        if (!response.ok) {
+          if (response.reason === "quota") {
+            setUsage(response.usage);
+            setError("空間不足，請縮短筆記後再試。超過額度時仍可改小或刪除筆記");
+          } else if (response.reason === "too_long") {
+            setError("筆記太長，請縮短後再儲存");
+          } else if (response.reason === "missing" || response.reason === "bad_target") {
+            setError("找不到這則筆記或題目，請先複製內容再重新整理");
+          } else {
+            setError("無法儲存，請確認登入狀態");
+          }
+          return;
+        }
+        items = row.items.map((item) => item.id === note.id ? response.note : item);
+        summary = response.usage;
+      }
+
+      const next = updateNotePage(result, filter, row, items);
+      setLoaded({ filter, result: next });
+      setUsage(summary);
+      store.syncBook(row.id, items, summary);
+      setEditing(undefined);
+      toast(body === undefined ? "已刪除筆記" : "已儲存筆記");
+
+      // 跨頁排序或補上下一頁的列才需重讀，單頁編刪不再查 D1。
+      if (result.pages > 1) {
+        if (next.page !== result.page) change({ page: next.page });
+        else setFilter({ ...filter });
+      }
+    } catch {
+      if (body === undefined) toast("無法刪除，請確認登入和網路連線後再試", { tone: "error" });
+      else setError("儲存失敗，請確認網路連線後再試一次");
+    } finally {
+      setBusy(false);
+      setDeleting(undefined);
+    }
+  }
+
   async function download() {
     setDownloading(true);
     try {
@@ -93,14 +160,14 @@ export function NotesBook({
 
   const pager = result && result.pages > 1 && (
     <div className="flex flex-wrap items-center justify-between gap-1 py-2">
-      <Button disabled={!current || result.page <= 1} onClick={() => change({ page: result.page - 1 })}>
+      <Button disabled={locked || !current || result.page <= 1} onClick={() => change({ page: result.page - 1 })}>
         上一頁
       </Button>
       <span className="text-ui text-ink-muted tabular-nums">
         第 {result.page} / {result.pages} 頁
       </span>
       <Button
-        disabled={!current || result.page >= result.pages}
+        disabled={locked || !current || result.page >= result.pages}
         onClick={() => change({ page: result.page + 1 })}
       >
         下一頁
@@ -119,13 +186,13 @@ export function NotesBook({
           loading={downloading}
           variant="gray"
           onClick={download}
-          disabled={!usage.count}
+          disabled={!usage.count || busy}
         >
           匯出 Markdown
         </Button>
       </div>
       <div ref={top} className="scroll-mt-20 space-y-2">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+        <fieldset disabled={locked} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start">
           <Select
             label="科目"
             hideLabel
@@ -143,7 +210,7 @@ export function NotesBook({
                 ))}
               </optgroup>
             ))}
-            {!!result?.counts.none && <option value="none">未分類</option>}
+            {(subject === "none" || !!result?.counts.none) && <option value="none">未分類</option>}
           </Select>
           <SearchField
             className="flex-1"
@@ -161,7 +228,7 @@ export function NotesBook({
                   : "讀取筆記中…"
             }
           />
-        </div>
+        </fieldset>
         {current && !result ? (
           <div role="alert">
             讀不到筆記，請確認網路連線<Button onClick={() => setFilter({ ...filter })}>再試一次</Button>
@@ -212,9 +279,27 @@ export function NotesBook({
                         <div className="divide-y divide-line">
                           {row.items.map((n) => (
                             <div className="space-y-1 py-3" key={n.id}>
-                              {!!n.ai_generated && <Badge>AI 產生</Badge>}
-                              <NoteBody body={n.body} />
-                              <p className="text-meta text-ink-muted">{updatedAt(n.updated_at)}</p>
+                              {editing === n.id ? (
+                                <Editor
+                                  initial={n.body}
+                                  max={usage.max}
+                                  busy={busy}
+                                  cancel={() => setEditing(undefined)}
+                                  onSave={(body) => void mutate(n, body)}
+                                >
+                                  {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
+                                </Editor>
+                              ) : (
+                                <SavedNote
+                                  note={n}
+                                  disabled={!!demo || !store || locked || !current}
+                                  edit={() => {
+                                    setError("");
+                                    setEditing(n.id);
+                                  }}
+                                  remove={() => setDeleting(n)}
+                                />
+                              )}
                             </div>
                           ))}
                         </div>
@@ -233,6 +318,12 @@ export function NotesBook({
           )
         )}
       </div>
+      <ConfirmDialog
+        open={!!deleting}
+        busy={busy}
+        cancel={() => setDeleting(undefined)}
+        remove={() => { if (deleting) void mutate(deleting); }}
+      />
     </div>
   );
 }
