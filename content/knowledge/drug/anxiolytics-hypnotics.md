@@ -137,8 +137,7 @@ Z 類安眠藥（zolpidem、zaleplon、eszopiclone）有出現**夢遊、夢中�
 | 類別 | 代表藥 |
 |---|---|
 | 超短效 | **thiopental**（麻醉誘導） |
-| 短效 | **pentobarbital、secobarbital** |
-| 中效 | amobarbital |
+| 短至中效 | **pentobarbital、secobarbital、amobarbital**（教科書常將 amobarbital 歸中效，國考則常與短效並列對比長效 phenobarbital） |
 | **長效** | **phenobarbital**（Luminal，半衰期約數天，用於抗癲癇） |
 
 :::
@@ -157,9 +156,9 @@ Z 類安眠藥（zolpidem、zaleplon、eszopiclone）有出現**夢遊、夢中�
 
 | 級別 | 品項 |
 |---|---|
-| **第三級** | **flunitrazepam**(FM2)、**triazolam**、**nimetazepam**（一粒眠，2010 年由第四級改列第三級）；短效巴比妥 **amobarbital、pentobarbital、secobarbital** |
-| **第四級** | 多數 BZD：**alprazolam**、**lorazepam**、**diazepam**、**clonazepam**、**chlordiazepoxide**、**midazolam**、**estazolam**、oxazepam、flurazepam、lormetazepam、brotizolam；Z 類 **zolpidem**、**zopiclone**（品項包含異構物，eszopiclone 一併列管）、**zaleplon**；**phenobarbital** |
-| 不列管 | **buspirone**、**ramelteon**、抗組織胺類安眠藥 |
+| **第三級** | **flunitrazepam**(FM2)、**triazolam**、**nimetazepam**（一粒眠，2006 年 8 月由第四級改列第三級）；短效巴比妥 **amobarbital、pentobarbital、secobarbital** |
+| **第四級** | 多數 BZD：**alprazolam**、**lorazepam**、**diazepam**、**clonazepam**、**chlordiazepoxide**、**midazolam**、**estazolam**、oxazepam、**temazepam**、**clorazepate**、flurazepam、lormetazepam、brotizolam；Z 類 **zolpidem**、**zopiclone**（品項包含異構物，eszopiclone 一併列管）、**zaleplon**；**phenobarbital** |
+| 不列管 | **buspirone**、**ramelteon**、**lemborexant**、**daridorexant**、抗組織胺類安眠藥 |
 
 :::
 
@@ -219,8 +218,8 @@ Z 類安眠藥（zolpidem、zaleplon、eszopiclone）有出現**夢遊、夢中�
 2. 處置：維持呼吸道、呼吸與循環，必要時使用解毒劑 **flumazenil**
 3. **flumazenil**
    1. **BZ 受體競爭性拮抗劑**，只對 BZD（與部分 Z 類）有效，不能逆轉巴比妥或酒精
-   2. **半衰期短**，作用消退後可能**再度鎮靜**，需觀察
-   3. 對**長期依賴者**可能誘發**戒斷與痙攣**；合併三環抗憂鬱劑過量者痙攣風險高，使用時要小劑量分次給並準備處理痙攣
+   2. **半衰期短（約 50–54 分鐘）**，作用消退後可能**再度鎮靜**，需持續觀察；成人常規起始劑量為 **0.2 mg IV（15–30 秒內）**，必要時每 1 分鐘追加 0.3 mg（最大累積劑量通常 3 mg）
+   3. **禁忌與高風險**：**長期 BZD 依賴者**可能誘發嚴重戒斷與痙攣；**疑似或已知合併三環抗憂鬱劑(TCA)過量者禁用**（恐誘發難治性癲癇與致命心律不整），以及因癲癇重積狀態使用 BZD 控制者亦禁用，應改採支持療法
 
 ## 交互作用 {#interactions}
 

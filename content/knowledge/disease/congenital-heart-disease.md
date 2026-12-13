@@ -24,8 +24,8 @@ references:
     url: https://doi.org/10.1161/CIR.0b013e318293688f
     note: 已矯正者依一般兒童運動建議、說話測試
   - title: Pfizer. Prostin VR Pediatric(alprostadil)仿單，黑框警語：新生兒呼吸暫停
-    url: https://labeling.pfizer.com/ShowLabeling.aspx?id=611
-    note: PGE1 呼吸暫停、發燒、皮膚潮紅、低血壓(網址待核對)
+    url: https://labeling.pfizer.com/ShowLabeling.aspx?id=604
+    note: 黑框警語：呼吸暫停（發生率約 10–12%，< 2 kg 及輸注第 1 小時最常見，須備呼吸器）；常見發燒(14%)、皮膚潮紅(10%)、低血壓(4%)
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---

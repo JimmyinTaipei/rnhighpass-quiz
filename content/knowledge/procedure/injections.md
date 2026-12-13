@@ -22,9 +22,9 @@ references:
     note: 只參考
   - title: CDC. Vaccine Administration — General Best Practice Guidelines for Immunization(ACIP)
     url: https://www.cdc.gov/vaccines/hcp/imz-best-practices/vaccine-administration.html
-  - title: 衛生福利部疾病管制署。結核菌素測驗判讀
+  - title: 衛生福利部疾病管制署《結核病診治指引》結核菌素皮膚測驗判讀標準
     url: https://www.cdc.gov.tw/
-    note: 課本引用；寫頁時未取得原文，判讀值以課本為準
+    note: TST 三層陽性切點(≥ 5 / ≥ 10 / ≥ 15 mm)
 ---
 **注射**是把無菌藥液經針頭打進組織或血管，吸收快、劑量準，適合急症、不能口服或需要局部作用（皮膚試驗）的情況，但會痛、有感染與針扎風險，而且一旦打進去就收不回來。依深度分為**皮內、皮下、肌肉、靜脈**四種。給藥共通原則（三讀五對、醫囑、劑量計算）見 [[medication-administration-principles]]；靜脈輸液與留置針見 [[iv-therapy]]
 
@@ -246,7 +246,7 @@ Ampicillin 500 mg/vial 加 5 mL 稀釋＝100 mg/mL；要 250 mg → 抽 2.5 mL�
    4. 嚴重過敏時急救用 **1:1,000 腎上腺素**，見 [[anaphylaxis#epinephrine]]
 5. **結核菌素試驗**（Tuberculin skin test, TST；PPD）
    1. 皮內 0.1 mL，**48–72 小時**看**硬結**（不是紅暈）大小
-   2. 課本：接種過卡介苗者 **≥ 10 mm** 為陽性；未接種、免疫功能不全或用免疫抑制劑者 **≥ 5 mm** 為陽性
+   2. 陽性切點（來源：[疾管署《結核病診治指引》](https://www.cdc.gov.tw/)）：**≥ 5 mm**（未曾接種卡介苗或免疫功能不全／低下者）、**≥ 10 mm**（> 6 歲且距卡介苗 > 6 年，或具結核病高危險因素／接觸史者）、**≥ 15 mm**（曾接種卡介苗且 ≤ 6 歲或距接種 ≤ 6 年且無危險因素者）；課本舊題常簡化為接種過卡介苗 ≥ 10 mm、未接種或免疫低下 ≥ 5 mm
    3. 結核感染的其他檢驗見 [[tuberculosis#infection-tests]]
 
 ::questions{ids="115-3_OP_020,115-2_FA_009"}

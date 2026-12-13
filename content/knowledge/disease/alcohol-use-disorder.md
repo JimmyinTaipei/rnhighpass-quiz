@@ -21,7 +21,7 @@ summary: |
 references:
   - title: 長庚醫院急診流程指引：酒精戒斷症候群(AWS)
     url: https://cghdpt.cgmh.org.tw/encode/L1U3GAEgOxIvVT8eB1VYGwFVKwMAHlQBLiMnAS4KJwI5NFwFOQooWC8zPFwsMw4cOg0gXTkOXVs6HQ5ZLCMgHzkjCQA6DQ4dACA_BQ
-    note: 停酒或減量後 6–36 小時發生、維持 5–7 天；約 5% 於 48–96 小時出現震顫性譫妄、持續 1–5 天、未治療致死率約 5%、易合併低血鉀與低血鎂；CIWA-Ar > 16 分或震顫性譫妄需住院；BZD 為主
+    note: 停酒或減量後 6–36 小時發生、維持 5–7 天；約 5% 於 48–96 小時出現震顫性譫妄、持續 1–5 天、未治療致死率高達 15–35%（妥善治療可降至 1–5%）、易合併低血鉀與低血鎂；CIWA-Ar > 16 分或震顫性譫妄需住院；BZD 為主
   - title: NICE CG100. Alcohol-use disorders：diagnosis and management of physical complications(2010，2017 更新)
     url: https://www.nice.org.uk/guidance/cg100
     note: 只參考，用自己的話整理症狀觸發式 BZD、震顫性譫妄用 lorazepam、高風險者給予 thiamine
@@ -123,7 +123,7 @@ references:
 :::
 
 - 戒斷整體約持續 **5–7 天**
-- 震顫性譫妄**未治療致死率約 5%**，常合併頭部外傷、心律不整、心肌梗塞、脫水、吸入性肺炎、**低血鉀與低血鎂**
+- 震顫性譫妄**未治療致死率高達 15–35%**（經適當治療可降至 **1–5%**；來源：[NEJM 2014](https://doi.org/10.1056/NEJMra1407298)），常合併頭部外傷、心律不整、心肌梗塞、脫水、吸入性肺炎、**低血鉀與低血鎂**
 - 和鴉片類戒斷不同，酒精戒斷**可能致命**
 
 ### 評估：CIWA-Ar {#ciwa-ar}

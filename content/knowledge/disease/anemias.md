@@ -25,7 +25,11 @@ references:
   - title: "Ko CW, et al. AGA Clinical Practice Update on Management of Iron Deficiency Anemia: Expert Review. Gastroenterology 2020"
     note: 口服鐵每天最多 1 次、隔日服用；本輪只讀到摘要與二手整理
   - title: "Devalia V, et al. Guidelines for the diagnosis and treatment of cobalamin and folate disorders. Br J Haematol 2014;166:496–513"
-    note: 惡性貧血診斷與口服 B12；原文待核對
+    url: https://doi.org/10.1111/bjh.12959
+    note: 惡性貧血診斷以抗內在因子抗體為主、席林氏測驗已淘汰；口服 B12 不建議用於惡性貧血起始治療，僅維持期或無症狀輕度缺乏者考慮(Grade 2C)
+  - title: "NICE NG239: Vitamin B12 deficiency in over 16s: diagnosis and management (2024)"
+    url: https://www.nice.org.uk/guidance/ng239
+    note: 確診或懷疑自體免疫性胃炎（惡性貧血）、全胃切除或末端迴腸完全切除者應採終生肌肉注射維生素 B12
   - title: "Barbui T, et al. Philadelphia chromosome-negative classical myeloproliferative neoplasms: revised management recommendations from European LeukemiaNet. Leukemia 2018;32:1057–1069"
     note: 真性紅血球增多症放血目標 Hct < 45%、低劑量 aspirin；本輪只讀到二手整理(AAFP 2021 Rapid Evidence Review)
   - title: Thalassaemia International Federation. Guidelines for the Management of Transfusion-Dependent β-Thalassaemia, 4th ed. (2021) & 5th ed. (2025)
@@ -167,7 +171,7 @@ references:
 - 表現：貧血症狀（蒼白、喘、心悸）＋**牛肉色光滑舌炎**＋**手腳麻木、運動協調變差**＋輕微黃疸
 - 診斷：血清 B12 低、**抗內在因子抗體**；國考答案是**席林氏測驗**（測 B12 吸收），BSH 2014 指出此測驗已不使用（試劑停產），現行以抗體檢查為主（《內外科護理學》仍列席林氏測驗）
 - **費城染色體**是慢性骨髓性白血病的檢查，與惡性貧血無關；**骨髓切片不是確診方法**
-- 治療：**終生**補充維生素 B12；國考答案是**終生肌肉注射**；BSH 2014 認為高劑量口服 B12 也可作為替代（**待核對原文**）；神經症狀者先用注射
+- 治療：**終生**補充維生素 B12；國考答案與現行 **NICE NG239(2024)** 皆建議確診或懷疑惡性貧血（自體免疫性胃炎）者採**終生肌肉注射**；BSH 2014 亦指出口服 B12 不適合用於惡性貧血起始治療或有神經症狀者，僅於維持期或無症狀輕度缺乏時可考慮高劑量口服（≥ 1,000 mcg/天，Grade 2C）
 - 全胃切除後要預防性補充 **B12**（術後營養見 [[upper-gi-disorders#dumping]]）
 
 ::questions{ids="107-2_BM_041,110-1_BM_066,108-2_MS_030,107-2_MS_043,108-1_MS_040,110-2_MS_043,113-2_MS_021,113-2_MS_010,107-1_BM_041,109-2_BM_045"}

@@ -112,7 +112,7 @@ references:
 
 1. **給氧**，必要時插管與呼吸器
 2. 在血流動力學監測下才**謹慎給液**；給液後心輸出量沒增加就停
-3. **強心劑**：dobutamine 增加收縮力；低血壓明顯時用 norepinephrine 或高劑量 dopamine（見 [[inotropes#cardiogenic-shock]]）
+3. **升壓劑與強心劑**：低血壓明顯時以 **norepinephrine** 為首選升壓劑（較 dopamine 少心律不整且死亡率較低；舊教科書曾列高劑量 dopamine），並可視灌流加上強心劑 **dobutamine** 增加收縮力（*The ICU Book* 5e p.291；見 [[inotropes#cardiogenic-shock]]）
 4. 收縮壓 < 90 mmHg **不用血管擴張劑**（如 nitroglycerin）
 5. 嗎啡止痛與減少交感刺激，但會**擴張血管、降低靜脈回流（前負荷）與後負荷** → 小心監測血壓與呼吸
 6. 控制心律不整；嚴重傳導阻斷給 atropine 或節律器（見 [[arrhythmias#pacemaker]]）
@@ -130,7 +130,7 @@ references:
 
 | 類型 | 重點處置 |
 |---|---|
-| 敗血性 | 1 小時內抽血液培養、給廣效抗生素、晶體液 30 mL/kg、norepinephrine 維持 MAP ≥ 65（見 [[sepsis#hour-1-bundle]]） |
+| 敗血性 | 敗血性休克 **1 小時內**抽血液培養、測乳酸並給廣效抗生素；**前 3 小時內**完成至少 **30 mL/kg** 晶體液（Hour-1 Bundle 為 1 小時內開始迅速輸注）；首選 **norepinephrine** 維持 **MAP ≥ 65 mmHg**（來源：[SSC 2021](https://doi.org/10.1097/CCM.0000000000005337)；見 [[sepsis#hour-1-bundle]]） |
 | 過敏性 | **立即肌肉注射 epinephrine**、停止過敏原（輸血反應就停輸血）、平躺抬腿、輸液（見 [[anaphylaxis#emergency-treatment]]） |
 | 神經性 | 維持呼吸道與通氣、輸液、抬高下肢、升壓劑；心跳過慢(< 40)給 atropine |
 

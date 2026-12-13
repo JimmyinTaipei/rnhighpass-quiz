@@ -23,8 +23,12 @@ references:
     note: 僅作為撰寫參考
   - title: "Ko CW, et al. AGA Clinical Practice Update on Management of Iron Deficiency Anemia: Expert Review. Gastroenterology 2020"
     note: 每天最多 1 次、隔日服用；本輪只讀到摘要與二手整理
-  - title: "KDIGO Clinical Practice Guideline for Anemia in Chronic Kidney Disease. Kidney Int Suppl 2012;2:279–335"
-    note: 透析病人 ESA 治療時 Hb 不刻意超過 11.5 g/dL；台灣健保給付條件待核對
+  - title: "KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in Chronic Kidney Disease. Kidney Int 2026;109(1S):S1–S99"
+    url: https://doi.org/10.1016/j.kint.2025.06.006
+    note: 維持 Hb < 11.5 g/dL 為唯一 Grade 1 強建議；透析病人 Hb 9.0–10.0 g/dL 考慮起始；新增口服 HIF-PHI 二線替代
+  - title: 衛生福利部中央健康保險署 藥品給付規定 4.1.1（紅血球生成素）
+    url: https://www.nhi.gov.tw
+    note: 透析或第 5 期慢性腎病 Hb < 9 g/dL 起始、目標 10 g/dL、Hb > 11 g/dL 應暫停
   - title: Thalassaemia International Federation. Guidelines for the Management of Transfusion-Dependent Thalassaemia, 4th ed. (2021) & 5th ed. (2025)
     url: https://thalassaemia.org.cy/
     note: 排鐵劑開始門檻與維生素 C 併用規範
@@ -77,7 +81,7 @@ references:
    1. 配**維生素 C**或**柑橘汁**提高吸收（AGA 2020 也建議，但證據較弱）
    2. **錯開**：茶與咖啡（鞣酸）、**牛奶與鈣片**、**制酸劑與 PPI**、**四環黴素與 fluoroquinolone**（互相螯合）、高纖與全穀的植酸（玉米）；臨床與制酸劑、鈣片、四環黴素等建議間隔 **2 小時**（華杏《成人內外科護理學》上冊；基護考題 107-2_FA_016 考一般互斥口服藥間隔 30 分鐘）
    3. 副作用：噁心、上腹痛、**便秘**（或腹瀉）、**黑便**（正常，但要和柏油便的出血區分）
-   4. 液態鐵劑用**吸管**、服後漱口或刷牙，避免**牙齒染色**；不要加水稀釋到失去效果
+   4. 液態鐵劑**可先以開水或酸性果汁稀釋**（稀釋不會減弱藥效，反可減少黏膜刺激），再以**吸管**飲用並於服後立刻**漱口或刷牙**，以防**牙齒染色**（華杏《成人內外科護理學》上冊）
    5. 血紅素恢復正常後，仍須**續補口服鐵約 3 個月**以補足體內儲存鐵並追蹤鐵蛋白，避免早期復發（來源：[BSG 2021 缺鐵性貧血指引](https://doi.org/10.1136/gutjnl-2021-325210)）
    6. AGA 2020：口服鐵**每天最多 1 次**，**隔日服用**吸收率相近或更好；國考仍以「每天、兩餐之間」為答案
    7. 糞便潛血檢查前要先停鐵劑（見 [[admission-discharge-specimens#specimen-principles]]）
@@ -115,7 +119,7 @@ references:
 
 | 藥物 | 用途 | 用法與護理 |
 |---|---|---|
-| **維生素 B12**（cyanocobalamin、hydroxocobalamin） | **惡性貧血**、**全胃切除**、迴腸切除、純素食者 | 惡性貧血與全胃切除需**終生**補充；國考答案為**終生肌肉注射**；BSH 2014 認為高劑量口服也可替代（待核對）；神經症狀者先用注射 |
+| **維生素 B12**（cyanocobalamin、hydroxocobalamin） | **惡性貧血**、**全胃切除**、迴腸切除、純素食者 | 惡性貧血與全胃切除需**終生**補充；國考與 **NICE NG239 (2024)** 均建議自體免疫性胃炎（惡性貧血）、全胃切除或完整末端迴腸切除採**終生肌肉注射**（原 BSH 2014 亦不建議惡性貧血初期口服）；其他吸收不良原因可考慮高劑量口服（**≥ 1 mg／日**）替代，神經症狀者優先注射（來源：[NICE NG239](https://www.nice.org.uk/guidance/ng239)） |
 | **葉酸**(folic acid) | 葉酸缺乏、懷孕、溶血性貧血、透析、methotrexate 治療 | 口服；**透析病人在透析結束後服用**（水溶性，會被透析清除）；單補葉酸**不能**改善 B12 缺乏的神經病變 |
 | Leucovorin(folinic acid) | 大劑量 methotrexate 的解救 | 化療護理見 [[antineoplastics]] |
 
@@ -133,7 +137,7 @@ references:
 - 用法：皮下或透析時靜脈注射
 - 開始前與治療中
    1. **先補足鐵**：鐵不夠時 ESA 效果差；**靜脈鐵**可減少 ESA 用量；國考的治療準則是鐵蛋白 > 200 ng/mL、運鐵蛋白飽和度 > 20%
-   2. 目標**不宜過高**：KDIGO 2012 建議 Hb 不刻意超過 11.5 g/dL（過高會增加中風、血栓與死亡）；台灣健保給付條件以健保署公告為準（**待核對**）
+   2. 目標**不宜過高**：**KDIGO 2026 指引**維持 Hb **< 11.5 g/dL**（唯一 Grade 1 強建議，過高會增加中風、血栓與死亡；透析病人於 Hb **9.0–10.0 g/dL** 考慮起始，新增口服 HIF-PHI 為二線替代且不與 ESA 併用）；**台灣健保藥品給付規定 4.1.1**：透析或第 5 期慢性腎病(eGFR < 15) **Hb < 9 g/dL** 起始、目標 **10 g/dL**，**Hb > 11 g/dL** 或治療第 6–8 週上升未達 1 g/dL 應暫停，且用前與每 3–6 個月評估鐵存量（Hb ≤ 8 g/dL 時非透析 ferritin < 100 ng/mL、透析 < 200 ng/mL 疑缺鐵；來源：[衛福部健保署](https://www.nhi.gov.tw)）
    3. 監測**血壓**（高血壓最常見）、Hb、鐵狀態；血壓控制不好（惡性高血壓）不宜使用
 - 副作用：**高血壓**、**血栓**（含透析管路）、癲癇、純紅血球再生不良（罕見）
 - 腎性貧血的成因與飲食見 [[chronic-kidney-disease#anemia]]

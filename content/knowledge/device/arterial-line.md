@@ -19,8 +19,11 @@ summary: |
 references:
   - title: 華杏《內外科護理學》上冊，第 10 章心臟疾病之護理：血液動力學監測、動脈導管(圖)；第 6 章休克的血壓評估
     note: 適應症、Allen 試驗、比較對側脈搏、不可給藥、拔除加壓 5 分鐘、休克時袖帶血壓低估；僅作為撰寫參考
-  - title: Marino PL. The ICU Book 5th ed(2025)，Arterial blood pressure monitoring
-    note: 只參考；阻尼與方波測試、零點位置
+  - title: Marino PL. The ICU Book 5th ed(2025)，Ch.14 Blood Pressure Monitoring & Ch.3 Arterial Catheters
+    note: Ch.14(p.252–255)周邊動脈波形收縮壓放大、MAP 目標 ≥ 65 mmHg；Ch.3(p.54)動脈導管沖洗液
+  - title: StatPearls：Arterial Pressure Monitoring(NBK556127)、Arterial Lines(NBK499989)、Allen Test(NBK507816)
+    url: https://www.ncbi.nlm.nih.gov/books/NBK556127/
+    note: 靜脈靜水壓軸對位與歸零、阻尼與方波測試、300 mmHg 加壓袋沖洗系統與 Allen 試驗
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---
@@ -31,7 +34,7 @@ references:
 - 適應症：**休克**或血壓不穩、持續滴注**升壓劑或降壓劑**、大手術、需**頻繁抽動脈血**
 - 休克時周邊血管收縮，袖帶血壓常**低估**，動脈導管較準
 - 置入橈動脈前做 **Allen 試驗**，確認**尺動脈**能供應手掌；股動脈不需要（內外上冊；見 [[abg#nursing]]）
-- 壓力轉換器對準**腋中線第 4 肋間**並**歸零**；轉換器太低讀數偏高、太高讀數偏低
+- 壓力轉換器對準**靜脈靜水壓軸（第 4 肋間與腋中線交點，與右心房同高）**並**歸零**；轉換器太低讀數偏高、太高讀數偏低
 - 沖洗系統：加壓袋維持 **300 mmHg**，經限流裝置以約 **3 mL/h**(1–3 mL/h)持續慢速沖洗，避免血液逆流與血塊阻塞（來源：[StatPearls: Arterial Lines](https://www.ncbi.nlm.nih.gov/books/NBK499989/)）
 - **不可由動脈導管給藥**
 - 定時**比較對側肢體**的脈搏、顏色、溫度、感覺，及早發現缺血
@@ -97,7 +100,7 @@ references:
 
 | 項目 | 做法 |
 |---|---|
-| 對位與歸零 | 轉換器對準**腋中線第 4 肋間**；開機、更換管路、姿勢改變、數值可疑時重新**歸零** |
+| 對位與歸零 | 轉換器對準**靜脈靜水壓軸（第 4 肋間與腋中線交點）**；**姿勢改變時須重新對位**，開機、更換管路、數值可疑或依院內規範重新**歸零** |
 | 管路 | 全部接頭鎖緊；排除氣泡；加壓袋維持壓力與輸液量 |
 | 警示 | 高低血壓警示一定要開；**接頭鬆脫會大量出血** |
 | 肢體循環 | 定時比較兩側脈搏、顏色、溫度、感覺、微血管回填 |

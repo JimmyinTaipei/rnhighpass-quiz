@@ -102,9 +102,9 @@ references:
 
 ::questions{ids="112-2_MS_044"}
 
-## 良性皮膚腫瘤 {#benign-tumors}
+## 良性皮膚腫瘤與癌前病變 {#benign-tumors}
 
-:::table{#kb-skin-diseases-benign-tumors-90e531c7 title="皮膚病灶與皮膚疾病、皮膚腫瘤｜良性皮膚腫瘤：腫瘤／來源與特徵"}
+:::table{#kb-skin-diseases-benign-tumors-90e531c7 title="皮膚病灶與皮膚疾病、皮膚腫瘤｜良性皮膚腫瘤與癌前病變：腫瘤／來源與特徵"}
 
 | 腫瘤 | 來源與特徵 |
 |---|---|

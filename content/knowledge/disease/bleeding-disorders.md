@@ -27,7 +27,7 @@ references:
   - title: "Taylor FB Jr, et al. Towards definition, clinical and laboratory criteria, and a scoring system for disseminated intravascular coagulation. Thromb Haemost 2001;86:1327–1330"
     note: ISTH 明顯 DIC 計分 ≥ 5 分
   - title: 衛生福利部中央健康保險署，藥品給付規定 4.2.7(emicizumab)，2026-03-01 修訂
-    note: 嚴重 A 型血友病(FVIII < 1%)無抑制物者也可用於預防性治療；條文細節待核對
+    note: 112/7/1 起有條件納入嚴重(FVIII < 1%)無抗體 A 型血友病預防性治療；115/3/1 生效修訂（健保審字第 1150051297 號）取消原 12 歲以下、ABR > 6、曾腦出血、目標關節出血等附加限制，初次使用仍須經事前審查核准
 ---
 出血疾病依問題出在哪一段止血過程，分成血管、血小板與凝血因子三類。本頁整理出血的鑑別與原因、血小板減少與出血預防、ITP、血友病、類血友病、維生素 K 缺乏與新生兒出血、DIC；止血與凝血瀑布見 [[blood-hemostasis#hemostasis]]，檢驗判讀見 [[coagulation-tests]]，血友病與類血友病的遺傳見 [[single-gene-disorders#hemophilia]]，DIC 的病理機轉見 [[thrombosis-embolism-infarction#dic]]
 
@@ -106,8 +106,8 @@ references:
    5. 藥物：**不用 aspirin、NSAID**，避免 heparin、warfarin；止痛用 acetaminophen
    6. 觀察：瘀點、黑便、血尿、牙齦出血、月經量、頭痛與意識改變
 - 依醫囑輸**血小板濃厚液**；化療造成的血小板減少見 [[cancer-treatment-toxicities#thrombocytopenia]]
-- **肝素誘發的血小板減少（Heparin-induced thrombocytopenia，HIT）**：用 heparin 5–10 天後血小板下降並反而**形成血栓**，要停所有 heparin、改用 argatroban 等（見 [[anticoagulants#adverse-effects]]）
-- 其他：**血栓性血小板減少性紫斑症（Thrombotic thrombocytopenic purpura，TTP）**與**溶血性尿毒症候群（Hemolytic uremic syndrome，HUS）**是微血管內形成血小板血栓，消耗血小板並溶血；骨髓**巨核細胞減少**的血小板減少是**再生不良性貧血**（見 [[anemias#aplastic]]）
+- **肝素誘發的血小板減少(Heparin-induced thrombocytopenia, HIT)**：用 heparin 5–10 天後血小板下降並反而**形成血栓**，要停所有 heparin、改用 argatroban 等（見 [[anticoagulants#adverse-effects]]）
+- 其他：**血栓性血小板減少性紫斑症(Thrombotic thrombocytopenic purpura, TTP)**與**溶血性尿毒症候群(Hemolytic uremic syndrome, HUS)**是微血管內形成血小板血栓，消耗血小板並溶血；TTP（首選治療為血漿置換術）、HUS 與 HIT 原則上**避免常規輸注血小板**，以免加重微血管血栓（危及生命出血除外）；骨髓**巨核細胞減少**的血小板減少是**再生不良性貧血**（見 [[anemias#aplastic]]）
 
 ::questions{ids="106-2_makeup_MS_041,108-1_MS_035,110-1_MS_039,112-1_MS_040,110-2_MS_037,113-3_FA_021"}
 
@@ -129,7 +129,7 @@ references:
 - 病程分期(ASH 2019)：新診斷 < 3 個月、持續性 3–12 個月、**慢性 > 12 個月**
 - 治療
    1. 兒童新診斷、**無或只有輕微皮膚出血**：ASH 2019 建議**觀察**，不論血小板多少；門診追蹤即可
-   2. 有明顯黏膜出血或需要快速提升：**類固醇**(prednisolone)或**靜脈免疫球蛋白（Intravenous immunoglobulin，IVIG）**；嚴重出血輸血小板（會被破壞，效果短）
+   2. 有明顯黏膜出血或需要快速提升：**類固醇**(prednisolone)或**靜脈免疫球蛋白(Intravenous immunoglobulin, IVIG)**；嚴重出血輸血小板（會被破壞，效果短）
    3. 慢性：血小板生成素受體促效劑、rituximab；**脾臟切除**——課本寫 **5 歲以上、持續 1 年以上**才考慮（《兒科護理學》），不在 3 歲前做；切除後要預防感染（疫苗、發燒就醫）
 - 國考常考的「類固醇治療」仍是正確答案；觀察策略是現行指引的補充
 - 護理
@@ -143,7 +143,7 @@ references:
 ## 血友病 {#hemophilia}
 
 - 遺傳與檢驗重點（見 [[single-gene-disorders#hemophilia]]）：**X 性聯隱性**、患者幾乎都是男性；**A 型缺第八因子**（約 80–85%）、**B 型缺第九因子**；**aPTT 與凝血時間延長**，出血時間、PT、血小板正常
-- 嚴重度依凝血因子活性：**< 1% 重度**（自發性關節與肌肉出血）、1–5% 中度、5–40% 輕度（手術或外傷後才出血）
+- 嚴重度依凝血因子活性：**< 1% 重度**（自發性關節與肌肉出血）、1–5% 中度、**> 5–40%** 輕度（手術或外傷後才出血）
 - 表現
    1. 學步時開始容易**瘀青**；刷牙**牙齦出血**、換牙或拔牙出血不止
    2. **關節血腫**：最常在**膝關節**，其次肘、踝；肩、腕較少；關節腫、熱、痛、活動受限；反覆出血 → **血友病關節病變**（關節變形、攣縮）
@@ -151,7 +151,7 @@ references:
 - 治療
    1. **補充凝血因子**（A 型補 VIII、B 型補 IX），**靜脈注射**；出血時儘早補充
    2. **預防性（規律）補充**：WFH 2020 認為是改變血友病自然病程的唯一方法，減少關節損傷
-   3. **Emicizumab(Hemlibra)**：模仿第八因子功能的單株抗體，**皮下注射**；健保 2026-03-01 起給付範圍擴大到**嚴重(FVIII < 1%)無抑制物**的 A 型血友病預防性治療（健保藥品給付規定 4.2.7，**條文細節待核對**）
+   3. **Emicizumab(Hemlibra)**：模仿第八因子功能的雙特異性單株抗體，**皮下注射**；健保自 2023-07-01 起有條件納入、2026-03-01 起進一步取消原年齡、腦出血與出血次數等附加限制，全面開放**嚴重(FVIII < 1%)無抑制物**的 A 型血友病預防性治療（初次使用須經事前審查核准，健保藥品給付規定 4.2.7）
    4. 輕型 A 型可用 **desmopressin(DDAVP)** 釋放體內儲存的 VIII 與 vWF；tranexamic acid 用於口腔出血
    5. 部分病人產生**抑制物**（抗第八因子抗體），補因子效果變差
 - **關節出血的處理**
