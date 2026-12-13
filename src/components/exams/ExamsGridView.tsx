@@ -89,7 +89,7 @@ export function ExamsGridView({
         description="依梯次與考科瀏覽完整歷年考卷與詳解，不計時、不交卷"
         actions={
           <LinkButton href="/exams/trends" variant="soft" icon={TrendingUp}>
-            國考趨勢
+            國考章節趨勢
           </LinkButton>
         }
       />

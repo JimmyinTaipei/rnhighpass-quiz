@@ -185,7 +185,7 @@ export function parentOf(pathname: string): ParentLink | null {
 /** 手機頂部標題：目前項目的名稱，沒有就用分區名稱 */
 export function titleOf(pathname: string): string {
   if (pathname === "/") return "多保命護理測驗";
-  if (pathname === "/exams/trends") return "國考趨勢";
+  if (pathname === "/exams/trends") return "國考章節趨勢";
   const href = activeItemHref(pathname);
   for (const s of NAV_SECTIONS) {
     const item = s.items.find((i) => i.href === href);

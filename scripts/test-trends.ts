@@ -69,7 +69,9 @@ registerHooks({
 
 const {
   calcSharePct,
+  classifySubjectQuadrants,
   computeChapterRangeMetrics,
+  computeSubjectConcentration,
   computeSubjectRangeMetrics,
   formatDeltaDiff,
   formatDeltaPct,
@@ -409,6 +411,160 @@ await test("分母為 0 不產生 NaN 或 Infinity", () => {
     assert.ok(Number.isFinite(chM.deltaPp) && chM.deltaPp === 0);
     assert.ok(chM.rangeShares.every((v) => Number.isFinite(v) && v === 0));
   }
+});
+
+await test("各科核心集中度（80/20）：三種區間完整涵蓋 11 科且排序、比例與年年必考正確", () => {
+  assert.ok(trends);
+  for (const range of ["5y", "3y", "10y"] as const) {
+    const chMetrics = computeChapterRangeMetrics(trends, range);
+    const rows = computeSubjectConcentration(trends.subjects, chMetrics);
+    assert.equal(rows.length, trends.subjects.length, `區間 ${range} 應回傳全部 11 科`);
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      assert.ok(r.top3Share >= 0 && r.top3Share <= 100.0001);
+      assert.ok(r.top5Share >= r.top3Share - 1e-9 && r.top5Share <= 100.0001);
+      assert.ok(r.everyYearCount >= 0 && r.everyYearCount <= r.chapterCount);
+      if (r.chapterCount <= 5 && r.rangeTotal > 0) {
+        assert.ok(
+          Math.abs(r.top5Share - 100) < 0.01,
+          `${r.subject.id} 僅 ${r.chapterCount} 章，前 5 章佔比應為 100%`,
+        );
+      }
+      if (i > 0) {
+        assert.ok(
+          rows[i - 1].top3Share >= r.top3Share - 1e-9,
+          `區間 ${range} 集中度排序應由高到低`,
+        );
+      }
+    }
+  }
+
+  // 合成邊界：少於 3 章的科目、含 0 題章節與全 0 科目
+  const baseSubj = trends.subjects[0];
+  const baseCh = trends.chapters[0];
+  const makeMetric = (
+    id: number,
+    subjectId: string,
+    rangeCounts: number[],
+    rangeShare: number,
+    deltaPp = 0,
+  ): TrendsMod.ComputedChapterMetric => ({
+    chapter: { ...baseCh, id, subjectId, orderIndex: id },
+    rangeCounts,
+    rangeSubjectTotals: rangeCounts.map(() => 10),
+    rangeShares: rangeCounts.map((c) => c * 10),
+    rangeCount: rangeCounts.reduce((a, b) => a + b, 0),
+    rangeSubjectTotal: 10,
+    rangeShare,
+    recentCount: 0,
+    prevCount: 0,
+    diffCount: 0,
+    recentSubjectTotal: 10,
+    prevSubjectTotal: 10,
+    recentShare: rangeShare,
+    prevShare: rangeShare - deltaPp,
+    deltaPp,
+    pctCount: null,
+  });
+
+  const synthSubjects: TrendsMod.TrendsSubjectEntry[] = [
+    { ...baseSubj, id: "s_small", orderIndex: 1, chapterCount: 2 },
+    { ...baseSubj, id: "s_zero", orderIndex: 2, chapterCount: 2 },
+  ];
+  const synthMetrics = [
+    makeMetric(1, "s_small", [3, 2, 1], 60),
+    makeMetric(2, "s_small", [0, 4, 0], 40),
+    makeMetric(3, "s_zero", [0, 0, 0], 0),
+    makeMetric(4, "s_zero", [0, 0, 0], 0),
+  ];
+  const synthRows = computeSubjectConcentration(synthSubjects, synthMetrics);
+  assert.equal(synthRows[0].subject.id, "s_small");
+  assert.equal(synthRows[0].top3Share, 100);
+  assert.equal(synthRows[0].top5Share, 100);
+  assert.equal(synthRows[0].everyYearCount, 1);
+
+  assert.equal(synthRows[1].subject.id, "s_zero");
+  assert.equal(synthRows[1].top3Share, 0);
+  assert.equal(synthRows[1].top5Share, 0);
+  assert.equal(synthRows[1].everyYearCount, 0);
+});
+
+await test("當科四象限分類：實測完整分割且邊界值與 0 題章節歸類正確", () => {
+  assert.ok(trends);
+  for (const range of ["5y", "3y", "10y"] as const) {
+    const chMetrics = computeChapterRangeMetrics(trends, range);
+    for (const s of trends.subjects) {
+      const subChs = chMetrics.filter((m) => m.chapter.subjectId === s.id);
+      const q = classifySubjectQuadrants(subChs);
+      const totalClassified = q.priority.length + q.core.length + q.rising.length + q.low.length;
+      assert.equal(totalClassified, subChs.length, `${s.id} (${range}) 四象限章數加總不符`);
+      assert.ok(
+        Math.abs(q.avgShare - 100 / subChs.length) < 0.01,
+        `${s.id} (${range}) 平均佔比應約為 100/${subChs.length}`,
+      );
+      for (const m of q.priority) {
+        assert.ok(m.rangeShare > q.avgShare && m.deltaPp > 0);
+      }
+      for (const m of q.core) {
+        assert.ok(m.rangeShare > q.avgShare && m.deltaPp <= 1e-9);
+      }
+      for (const m of q.rising) {
+        assert.ok(m.rangeShare <= q.avgShare + 1e-9 && m.deltaPp > 0);
+      }
+      for (const m of q.low) {
+        assert.ok(m.rangeShare <= q.avgShare + 1e-9 && m.deltaPp <= 1e-9);
+      }
+    }
+  }
+
+  // 空陣列邊界
+  const emptyQ = classifySubjectQuadrants([]);
+  assert.equal(emptyQ.avgShare, 0);
+  assert.equal(emptyQ.priority.length + emptyQ.core.length + emptyQ.rising.length + emptyQ.low.length, 0);
+
+  // 合成邊界：剛好等於平均、deltaPp = 0、0 題章節
+  const baseCh = trends.chapters[0];
+  const mk = (id: number, rangeShare: number, deltaPp: number): TrendsMod.ComputedChapterMetric => ({
+    chapter: { ...baseCh, id, orderIndex: id },
+    rangeCounts: rangeShare > 0 ? [1, 1, 1] : [0, 0, 0],
+    rangeSubjectTotals: [10, 10, 10],
+    rangeShares: [rangeShare, rangeShare, rangeShare],
+    rangeCount: rangeShare > 0 ? 3 : 0,
+    rangeSubjectTotal: 30,
+    rangeShare,
+    recentCount: 0,
+    prevCount: 0,
+    diffCount: 0,
+    recentSubjectTotal: 30,
+    prevSubjectTotal: 30,
+    recentShare: rangeShare,
+    prevShare: rangeShare - deltaPp,
+    deltaPp,
+    pctCount: null,
+  });
+
+  // 5 章平均 = (40 + 30 + 20 + 10 + 0) / 5 = 20
+  const synthQ = classifySubjectQuadrants([
+    mk(1, 40, 2.5), // 高佔比 + 升溫 → priority
+    mk(2, 30, 0), // 高佔比 + 持平（deltaPp = 0）→ core
+    mk(3, 20, 1.2), // 剛好等於平均（20）+ 升溫 → rising
+    mk(4, 10, -1.5), // 低於平均 + 降溫 → low
+    mk(5, 0, 0), // 0 題章節 → low
+  ]);
+  assert.equal(synthQ.avgShare, 20);
+  assert.deepEqual(synthQ.priority.map((m) => m.chapter.id), [1]);
+  assert.deepEqual(synthQ.core.map((m) => m.chapter.id), [2]);
+  assert.deepEqual(synthQ.rising.map((m) => m.chapter.id), [3]);
+  assert.deepEqual(synthQ.low.map((m) => m.chapter.id), [4, 5]);
+
+  // 全 0 題科目：avgShare = 0，所有章節都進 low
+  const allZeroQ = classifySubjectQuadrants([mk(11, 0, 0), mk(12, 0, 0)]);
+  assert.equal(allZeroQ.avgShare, 0);
+  assert.equal(allZeroQ.priority.length, 0);
+  assert.equal(allZeroQ.core.length, 0);
+  assert.equal(allZeroQ.rising.length, 0);
+  assert.deepEqual(allZeroQ.low.map((m) => m.chapter.id), [11, 12]);
 });
 
 console.log(`\n全部通過（${passed}/${passed}）`);
