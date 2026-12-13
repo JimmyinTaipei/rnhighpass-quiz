@@ -14,6 +14,7 @@ import { BackButton } from "@/components/shell/TitleBack";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 import { usePreferences } from "@/lib/preferences";
 import { isFiltering, parseSittingFilter, type SittingFilter } from "@/lib/sitting-filter";
+import { ArticleNotes } from "@/components/notes/TargetNotesDrawer";
 import type { TocNode } from "./toc";
 
 const EMPTY_FILTER: SittingFilter = { from: null, to: null };
@@ -287,8 +288,9 @@ export function ArticleShell({
     [slug, activeId, collapsed, reveal, toc, examFilter, hasGlobalScope, showAllExams, restoreExamScope],
   );
 
+  const content = <ArticleNotes slug={slug} toc={toc}>{children}</ArticleNotes>;
   if (isPanel) {
-    return <ArticleContext.Provider value={value}>{children}</ArticleContext.Provider>;
+    return <ArticleContext.Provider value={value}>{content}</ArticleContext.Provider>;
   }
 
   return (
@@ -308,7 +310,7 @@ export function ArticleShell({
           </div>
         </aside>
 
-        <main className="min-w-0">{children}</main>
+        <main className="min-w-0">{content}</main>
       </div>
 
       {/* 窄螢幕:目錄改成底部抽屜(章節頁共用 TocDrawer) */}

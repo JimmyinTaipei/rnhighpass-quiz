@@ -1,3 +1,4 @@
+import { isNoteType } from "@/lib/notes/sources";
 import { getNoteUsage } from "@/lib/notes/actions";
 import type { Subject } from "@/lib/types";
 import { NotesBook } from "./NotesBook";
@@ -6,11 +7,13 @@ export async function BookSection({
   existing,
   subjects,
   subject,
+  source,
   page,
 }: {
   existing?: Awaited<ReturnType<typeof getNoteUsage>>;
   subjects: Subject[];
   subject: string | null;
+  source?: unknown;
   page: number;
 }) {
   const summary = existing ?? await getNoteUsage().catch(() => null);
@@ -20,9 +23,10 @@ export async function BookSection({
     <NotesBook
       subjects={subjects}
       usage={summary.usage}
-      canEdit={summary.canEdit}
+      editable={summary.editable}
       initial={{
         text: "",
+        source: isNoteType(source) ? source : "",
         subject: valid && subject ? subject : "",
         page: Number.isSafeInteger(page) && page > 0 ? page : 1,
       }}

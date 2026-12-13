@@ -1,0 +1,153 @@
+// node scripts/test-notes-targets.mjs （Node 22）。只使用記憶體 SQLite 與現有 0001。
+import assert from "node:assert/strict";
+import { globSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+
+const require = createRequire(import.meta.url);
+const { build } = require("../" + globSync("node_modules/.pnpm/esbuild@*/node_modules/esbuild")[0]);
+const sql = new DatabaseSync(":memory:");
+sql.exec(readFileSync("database/d1-notes/migrations/0001_init.sql", "utf8"));
+let queries = [];
+const db = {
+  prepare(text) {
+    return {
+      bind(...values) {
+        const run = () => {
+          queries.push(text);
+          return sql.prepare(text).all(...values.map(v => v instanceof ArrayBuffer ? new Uint8Array(v) : v));
+        };
+        return { first: async () => run()[0], all: async () => ({ results: run() }) };
+      },
+    };
+  },
+  batch: async statements => Promise.all(statements.map(statement => statement.all())),
+};
+
+// 替換外部身分與 binding，實際執行 access、action、靜態索引、SQL 及 gzip。
+const session = { user: { id: "a" }, dev: true, db };
+const { outputFiles } = await build({
+  entryPoints: ["src/lib/notes/actions.ts"], bundle: true, write: false, platform: "node", packages: "external",
+  plugins: [{ name: "local-session", setup(builder) {
+    builder.onLoad({ filter: /src\/lib\/(dev-mode|data|notes\/db)\.ts$/ }, () => ({
+      contents: "export const getDevMode=async()=>session.dev, getCurrentUser=async()=>session.user, notesDb=()=>session.db;",
+    }));
+  } }],
+});
+const mod = { exports: {} };
+new Function("require", "session", "module", outputFiles[0].text)(require, session, mod);
+const { saveNote, getTargetNotes, getPageNoteTargets, deleteNote } = mod.exports;
+const slug = "obstetric-nursing-foundations";
+const pdf = "tbl_obs_ch01_care_models";
+const pair = "kb-obstetric-nursing-foundations-care-models-comparison";
+const pure = "kb-obstetric-nursing-foundations-family-centered-0f16cac1";
+const denied = { ok: false, reason: "not_allowed" };
+
+test("整篇、段落、合併考點、配對表及兩種單邊表", async () => {
+  for (const [type, id, canonical] of [
+    ["kb", slug, slug], ["kb", slug+"#history", slug+"#history"],
+    ["kb", slug+"#exam-points", slug+"#summary"], ["table", pdf, pair],
+    ["table", pure, pure], ["table", "tbl_生解Ch05_motor_neuron_and_posture", "tbl_生解Ch05_motor_neuron_and_posture"],
+  ]) {
+    const saved = await saveNote(type, id, "複習" + id);
+    assert.equal(saved.ok, true, id);
+    assert.equal(saved.note.target_id, canonical);
+    if (type === "kb" || id === pure) assert.equal(saved.note.subject, "08_產科");
+    assert.deepEqual((await getTargetNotes(type, canonical)).notes, [saved.note]);
+  }
+  queries = [];
+  const summary = await getPageNoteTargets("kb", slug);
+  assert.equal(queries.length, 1);
+  assert.doesNotMatch(queries[0], /body_gz/);
+  assert.equal(summary.usage.count, 6);
+  assert.equal(summary.targets.length, 5);
+  assert.equal((await getPageNoteTargets("table", pdf)).targets[0].target_id, pair);
+});
+
+test("拒絕非法目標、自由筆記及尚未開放的來源 AI", async () => {
+  for (const [type, id] of [["kb","toString"],["kb","__proto__"],["kb",slug+"#"],["kb",slug+"#xx"],
+    ["kb",slug+"#history#"],["table","tbl_unknown"],["table","kb-unknown"],["table",slug],["kb",null]]) {
+    assert.equal((await saveNote(type,id,"x")).reason, "bad_target");
+    assert.equal((await getTargetNotes(type,id)).reason, "bad_target");
+  }
+  assert.deepEqual(await saveNote("free", "", "x"), denied);
+  assert.deepEqual(await saveNote("kb", slug, "x", undefined, true), denied);
+});
+
+test("跨帳號與跨目標隔離，關閉後禁止讀寫內容頁，保留本人刪除權", async () => {
+  const { note } = await saveNote("table", pdf, "私人");
+  assert.equal((await saveNote("table", pure, "x", note.id)).reason, "missing");
+  assert.deepEqual(await deleteNote("kb", note.id), denied);
+  session.user = { id: "b" };
+  assert.deepEqual((await getTargetNotes("table", pdf)).notes, []);
+  assert.deepEqual((await getPageNoteTargets("kb", slug)).targets, []);
+  assert.equal((await saveNote("table", pdf, "x", note.id)).reason, "missing");
+  assert.deepEqual(await deleteNote("table", note.id), denied);
+  session.user = { id: "a" };
+  session.dev = false;
+  queries = [];
+  for (const [type,id] of [["kb",slug],["table",pdf]]) {
+    assert.deepEqual(await saveNote(type,id,"x"), denied);
+    assert.deepEqual(await getTargetNotes(type,id), denied);
+    assert.deepEqual(await getPageNoteTargets(type,id), denied);
+  }
+  assert.equal(queries.length, 0);
+  assert.equal((await deleteNote("table", note.id)).ok, true);
+  session.dev = true;
+});
+
+test("收藏本跨來源、就地編輯、唯讀匯出、連結與轉義", async () => {
+  const { getNotePage, getNoteUsage, downloadNotes } = mod.exports;
+  const filter = { text: "", subject: "", page: 1 };
+  const question = await saveNote("question", "113-2_MS_012", "題目複習");
+  assert(question.ok);
+  const a = await saveNote("kb", slug + "#history", "命中");
+  assert(a.ok);
+  const hit = await getNotePage({ ...filter, text: "命中", source: "kb" });
+  assert.equal(hit.result.total, 1);
+  const row = hit.result.rows[0];
+  assert.equal(row.href, "/learn/" + slug + "#history");
+  assert.equal(row.title, "〈產科護理概論〉・產科照護的演進");
+  assert.equal(row.items.length, 2);
+  assert.equal((await getNotePage({ ...filter, source: "table", text: "命中" })).result.total, 0);
+  assert.equal((await getNotePage({ ...filter, source: "free" })).reason, "bad_filter");
+  const body = '<script>!</script> ![圖](https://example.org/)\n===\n[假連結](javascript:alert(1))';
+  assert((await saveNote("kb", row.id, body, a.note.id)).ok);
+  session.dev = false;
+  assert.deepEqual((await getNoteUsage()).editable, []);
+  const page = (await getNotePage(filter)).result;
+  assert.deepEqual(page.sourceCounts, { question: 1, kb: 3, table: 3 });
+  assert.equal(page.rows.find(r => r.id === pair).href, "/tables/" + pdf);
+  assert.equal(page.rows.find(r => r.id === pure).href, "/tables/knowledge/" + pure);
+  assert.match(page.rows.find(r => r.type === "question").href, /#q-113-2_MS_012/);
+  assert.deepEqual(await saveNote("kb", row.id, "x", a.note.id), denied);
+  const file = await downloadNotes();
+  assert(file.ok);
+  assert.match(file.markdown, /題目筆記/);
+  assert.match(file.markdown, /表格筆記/);
+  assert.match(file.markdown, /知識庫筆記/);
+  assert(file.markdown.includes("https://quiz.rnhighpass.com/learn/" + slug + "#history"));
+  assert(file.markdown.includes("https://quiz.rnhighpass.com/tables/" + pdf));
+  assert.doesNotMatch(file.markdown, /<script>|!\[圖\]|javascript:|^===/m);
+  assert.equal((await deleteNote("kb", a.note.id)).ok, true);
+  session.user = { id: "b" };
+  assert.deepEqual(await getNotePage(filter), denied);
+  assert.deepEqual(await downloadNotes(), denied);
+  session.user = null;
+  assert.deepEqual(await getNotePage(filter), denied);
+  assert.deepEqual(await downloadNotes(), denied);
+  session.user = { id: "a" };
+  session.dev = true;
+});
+
+test("所有配對表兩種 ID 共用同一筆，所有純 PDF 均可開啟", async () => {
+  const pairs = require("../src/data/table-pairs.json");
+  const { tables } = require("../public/content-data/tables.json");
+  for (const { id } of tables) {
+    const summary = await getPageNoteTargets("table", id);
+    assert(summary.ok, id);
+    if (!pairs[id]) continue;
+    assert.deepEqual(summary, await getPageNoteTargets("table", pairs[id].kb));
+  }
+});

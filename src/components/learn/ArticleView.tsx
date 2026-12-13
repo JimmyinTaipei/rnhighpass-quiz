@@ -2,6 +2,7 @@ import Link from "next/link";
 import { visit } from "unist-util-visit";
 import type { Root } from "hast";
 import { FilePenLine } from "lucide-react";
+import { ArticleNoteButton } from "@/components/notes/TargetNotesDrawer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ExamPresence } from "@/components/learn/ExamPresence";
 import { ReportButton } from "@/components/report/ReportButton";
@@ -206,10 +207,10 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
     >
       <header className="mb-6 flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          {/* 全站同一規則：標題右邊依序是回報(旗子)、收藏(星號)，同題目卡 */}
+          {/* 回報、筆記、收藏 */}
           <div className="flex items-start justify-between gap-3">
             <h1 className={`${isPanel ? "text-display" : "text-hero"} min-w-0 font-bold text-deep`}>{article.title}</h1>
-            <div className={`flex shrink-0 items-center gap-5 ${isPanel ? "pt-1" : "pt-2"}`}>
+            <div className={`flex shrink-0 items-center gap-3 ${isPanel ? "pt-1" : "pt-2"}`}>
               <ReportButton
                 title="建議改進"
                 targetLabel={`知識頁「${article.title}」`}
@@ -217,6 +218,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
                 categories={KNOWLEDGE_REPORT_CATEGORIES}
                 pagePath={`/learn/${slug}`}
               />
+              <ArticleNoteButton />
               <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
             </div>
           </div>

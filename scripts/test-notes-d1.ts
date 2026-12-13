@@ -17,7 +17,7 @@ export async function testNotes() {
     assert.equal(u.count,count);
     output.push("count="+count+" bytes="+u.bytes+" OK");
   }
-  const disabled = await Promise.all([actions.getMyNotedQuestionIds(),actions.getQuestionNotes(q),actions.saveNote(q,"x"),actions.deleteNote("x"),actions.getNoteUsage()]);
+  const disabled = await Promise.all([actions.getMyNotedQuestionIds(),actions.getTargetNotes("question",q),actions.saveNote("question",q,"x"),actions.deleteNote("question","x"),actions.getNoteUsage()]);
   assert(disabled.every(r => !r.ok && r.reason==="not_allowed"));
   output.push("5 actions: not_allowed");
   try {

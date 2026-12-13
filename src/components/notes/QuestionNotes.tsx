@@ -9,6 +9,7 @@ import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Button, LinkButton } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { deleteNote, saveNote } from "@/lib/notes/actions";
+import type { NoteType } from "@/lib/notes/sources";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";
@@ -22,14 +23,16 @@ const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p
 export default function QuestionNotes({
   store,
   id,
+  type = "question",
   question,
 }: {
   store: Store;
   id: string;
+  type?: NoteType;
   question?: Question;
 }) {
   const viewer = useViewer();
-  const canAsk = question && !store.preview && viewer.userId === store.owner &&
+  const canAsk = type === "question" && question && !store.preview && viewer.userId === store.owner &&
     permissions(viewer).canUseAiScope("question");
   // 首次展開才掛載，之後只隱藏，保留進行中的請求與未存回答。
   const [aiPanel, setAiPanel] = useState<"initial" | "open" | "closed">("initial");
@@ -45,7 +48,7 @@ export default function QuestionNotes({
   useEffect(() => {
     if (guest) return;
     let live = true;
-    Promise.all([store.load(id), store.start()])
+    Promise.all([store.load(id, type), store.start()])
       .then(([notes, usage]) => {
         if (live) setData({ notes, usage });
       })
@@ -55,7 +58,7 @@ export default function QuestionNotes({
     return () => {
       live = false;
     };
-  }, [id, store, guest, version, attempt]);
+  }, [id, type, store, guest, version, attempt]);
   if (guest)
     return (
       <div className="flex flex-wrap items-center gap-3 py-4 text-ui">
@@ -106,6 +109,7 @@ export default function QuestionNotes({
             ok: true as const,
             note: {
               id: existing?.id ?? crypto.randomUUID(),
+              target_type: type,
               target_id: id,
               subject: null,
               body,
@@ -115,17 +119,17 @@ export default function QuestionNotes({
             },
             usage: { ...usage, count: usage.count + (existing ? 0 : 1) },
           }
-        : await saveNote(id, body, existing?.id, aiGenerated);
+        : await saveNote(type, id, body, existing?.id, aiGenerated);
       if (!result.ok) {
         if (result.reason === "quota") {
-          store.update(id, notes, result.usage);
+          store.update(id, notes, result.usage, type);
           setError("quota");
         } else
           setError(
             result.reason === "too_long"
               ? "筆記太長，請縮短後再儲存"
               : result.reason === "bad_target"
-                ? "找不到這一題，請先複製筆記再重新整理"
+                ? "找不到原始內容，請先複製筆記再重新整理"
                 : result.reason === "missing"
                   ? "找不到這則筆記，請先複製內容再重新整理"
                   : "無法儲存，請確認登入狀態",
@@ -136,6 +140,7 @@ export default function QuestionNotes({
         id,
         existing ? notes.map((n) => (n.id === editing ? result.note : n)) : [...notes, result.note],
         result.usage,
+        type,
       );
       edit(null);
       return true;
@@ -152,12 +157,13 @@ export default function QuestionNotes({
     try {
       const result = store.preview
         ? { ok: true, usage: { ...usage, count: usage.count - 1, bytes: Math.max(0, usage.bytes - 250) } }
-        : await deleteNote(deleting);
+        : await deleteNote(type, deleting);
       if (!result.ok) throw Error();
       store.update(
         id,
         notes.filter((n) => n.id !== deleting),
         result.usage,
+        type,
       );
       toast("已刪除筆記");
       setError("");
@@ -201,7 +207,7 @@ export default function QuestionNotes({
       {editing === "" && <div className="py-3">{form()}</div>}
       {editing === null && (
         <div className="space-y-2 py-3">
-          {!notes.length && <p className="text-ui text-ink-muted">這題還沒有筆記</p>}
+          {!notes.length && <p className="text-ui text-ink-muted">{type === "question" ? "這題還沒有筆記" : "還沒有筆記，按下方按鈕開始寫"}</p>}
           {full && (
             <>
               <Quota usage={usage} />

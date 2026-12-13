@@ -6,10 +6,10 @@ import { Download } from "lucide-react";
 import { Badge, Button, Disclosure, LinkButton, SearchField, Select } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { groupSubjects } from "@/lib/subject-groups";
-import { chainPaperHref } from "@/lib/chain-store";
+import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
 import type { Subject } from "@/lib/types";
 import { deleteNote, downloadNotes, getNotePage, saveNote } from "@/lib/notes/actions";
-import { notePage, updateNotePage, withNoteTitles, type Filter } from "@/lib/notes/collection";
+import { notePage, updateNotePage, withNoteTitles, type NoteOrigin, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
 import type { Note } from "@/lib/notes/repo";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
@@ -21,21 +21,31 @@ const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p
 
 type Demo = {
   notes: Note[];
-  sources: ReadonlyMap<string, string>;
+  sources: ReadonlyMap<string, NoteOrigin>;
   file: { filename: string; markdown: string };
 };
 type Result = ReturnType<typeof withNoteTitles>;
 
+function originLink(href: string, filter: Filter) {
+  const params = new URLSearchParams({ tab: "notes" });
+  if (filter.source) params.set("noteSource", filter.source);
+  if (filter.subject) params.set("subject", filter.subject);
+  if (!filter.text && filter.page > 1) params.set("g", String(filter.page));
+  const [path, hash] = href.split("#");
+  const separator = path.includes("?") ? "&" : "?";
+  return path + separator + "returnTo=" + encodeURIComponent("/favorites?" + params) + (hash ? "#" + hash : "");
+}
+
 export function NotesBook({
   subjects,
   usage: initialUsage,
-  canEdit = false,
+  editable = [],
   initial,
   demo,
 }: {
   subjects: Subject[];
   usage: Usage;
-  canEdit?: boolean;
+  editable?: NoteType[];
   initial: Filter;
   demo?: Demo;
 }) {
@@ -46,14 +56,29 @@ export function NotesBook({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const locked = !!editing || !!deleting || busy;
-  const [filter, setFilter] = useState(initial);
+  const [filter, setFilter] = useState<Filter>(() => {
+    // 返回時 Next 可能重用首次進頁的伺服器 props，優先還原 replaceState 留下的條件。
+    if (typeof window === "undefined" || demo) return initial;
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("noteSource");
+    const subject = params.get("subject");
+    const page = Number(params.get("g"));
+    return {
+      source: isNoteType(source) ? source : "",
+      subject: subject && (subject === "none" || subjects.some(s => s.id === subject)) ? subject : "",
+      text: "",
+      page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+    };
+  });
   const [loaded, setLoaded] = useState<{ filter: Filter; result?: Result }>();
   const [downloading, setDownloading] = useState(false);
   const toast = useToast();
   const top = useRef<HTMLDivElement>(null);
   const current = loaded?.filter === filter;
   const result = loaded?.result;
-  const { text, subject } = filter;
+  const { text, subject, source } = filter;
+  const visible = noteTypes.filter(type => editable.includes(type) || result?.sourceCounts[type]);
+  const readOnly = visible.filter(type => !editable.includes(type));
 
   useEffect(() => {
     let live = true;
@@ -77,8 +102,10 @@ export function NotesBook({
   function change(next: Partial<Filter>) {
     const updated = { ...filter, page: 1, ...next };
     setFilter(updated);
-    // 私人筆記關鍵字不進網址，只記住科目與頁碼
+    // 私人筆記關鍵字不進網址，只記住來源、科目與頁碼
     const url = new URL(location.href);
+    if (updated.source) url.searchParams.set("noteSource", updated.source);
+    else url.searchParams.delete("noteSource");
     if (updated.subject) url.searchParams.set("subject", updated.subject);
     else url.searchParams.delete("subject");
     if (updated.page > 1 && !updated.text) url.searchParams.set("g", String(updated.page));
@@ -88,8 +115,8 @@ export function NotesBook({
   }
 
   async function mutate(note: Note, body?: string) {
-    if (!current || !result || busy || demo || (body !== undefined && !canEdit)) return;
-    const row = result.rows.find((item) => item.id === note.target_id);
+    if (!current || !result || busy || demo || (body !== undefined && !editable.includes(note.target_type))) return;
+    const row = result.rows.find((item) => item.type === note.target_type && item.id === note.target_id);
     if (!row) return;
 
     setBusy(true);
@@ -98,12 +125,12 @@ export function NotesBook({
       let items: Note[];
       let summary: Usage;
       if (body === undefined) {
-        const response = await deleteNote(note.id);
+        const response = await deleteNote(note.target_type, note.id);
         if (!response.ok) throw Error();
         items = row.items.filter((item) => item.id !== note.id);
         summary = response.usage;
       } else {
-        const response = await saveNote(row.id, body, note.id);
+        const response = await saveNote(note.target_type, row.id, body, note.id);
         if (!response.ok) {
           if (response.reason === "quota") {
             setUsage(response.usage);
@@ -111,7 +138,7 @@ export function NotesBook({
           } else if (response.reason === "too_long") {
             setError("筆記太長，請縮短後再儲存");
           } else if (response.reason === "missing" || response.reason === "bad_target") {
-            setError("找不到這則筆記或題目，請先複製內容再重新整理");
+            setError("找不到這則筆記或來源，請先複製內容再重新整理");
           } else {
             setError("無法儲存，請確認登入狀態");
           }
@@ -124,12 +151,14 @@ export function NotesBook({
       const next = updateNotePage(result, filter, row, items);
       setLoaded({ filter, result: next });
       setUsage(summary);
-      store?.syncBook(row.id, items, summary);
+      if (row.type === "question") store?.syncBook(row.id, items, summary);
       setEditing(undefined);
       toast(body === undefined ? "已刪除筆記" : "已儲存筆記");
 
       // 跨頁排序或補上下一頁的列才需重讀，單頁編刪不再查 D1。
-      if (result.pages > 1) {
+      if (source && !editable.includes(source) && !next.sourceCounts[source]) {
+        change({ source: "" });
+      } else if (result.pages > 1) {
         if (next.page !== result.page) change({ page: next.page });
         else setFilter({ ...filter });
       }
@@ -193,11 +222,19 @@ export function NotesBook({
           匯出 Markdown
         </Button>
       </div>
-      {!canEdit && !demo && (
-        <p className="text-ui text-ink-muted">題目筆記目前未開放，已存的內容仍可查看、匯出或刪除</p>
+      {!!readOnly.length && !demo && (
+        <p className="text-ui text-ink-muted">{readOnly.map(type => sourceLabels[type]).join("、")}筆記目前未開放，已存的內容仍可查看、匯出或刪除</p>
       )}
       <div ref={top} className="scroll-mt-20 space-y-2">
         <fieldset disabled={locked} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start">
+          <Select
+            label="來源" hideLabel className="sm:w-36"
+            value={source ?? ""}
+            onChange={e => change({ source: isNoteType(e.target.value) ? e.target.value : "" })}
+          >
+            <option value="">全部來源</option>
+            {visible.map(type => <option key={type} value={type}>{sourceLabels[type]}</option>)}
+          </Select>
           <Select
             label="科目"
             hideLabel
@@ -210,7 +247,7 @@ export function NotesBook({
               <optgroup key={g.id} label={g.label}>
                 {g.subjects.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name}（{result?.counts[s.id] ?? 0} 題）
+                    {s.name}（{result?.counts[s.id] ?? 0} 組）
                   </option>
                 ))}
               </optgroup>
@@ -227,7 +264,7 @@ export function NotesBook({
             onClear={() => change({ text: "" })}
             countText={
               current && result
-                ? "共 " + result.total + " 題，最近更新在前"
+                ? "共 " + result.total + " 組，最近更新在前"
                 : current
                   ? undefined
                   : "讀取筆記中…"
@@ -244,24 +281,24 @@ export function NotesBook({
               {pager}
               {!result.rows.length ? (
                 <p className="py-6 text-ui text-ink-muted">
-                  {subject || text ? (
+                  {subject || text || source ? (
                     <>
                       找不到符合的筆記
-                      <Button variant="plain" onClick={() => change({ subject: "", text: "" })}>
+                      <Button variant="plain" onClick={() => change({ source: "", subject: "", text: "" })}>
                         清除篩選
                       </Button>
                     </>
                   ) : (
-                    canEdit || demo ? "還沒有筆記。在題目的詳解旁按「筆記」就能寫" : "已沒有儲存的筆記"
+                    editable.length || demo ? "還沒有筆記。在閱讀或複習時按「筆記」就能寫" : "已沒有儲存的筆記"
                   )}
                 </p>
               ) : (
                 <div className="divide-y divide-line border-y border-line">
                   {result.rows.map((row) => {
-                    const href = chainPaperHref(row.id);
+                    const href = row.href && originLink(row.href, filter);
                     return (
                       <Disclosure
-                        key={row.id}
+                        key={row.key}
                         className="py-2"
                         title={
                           <>
@@ -298,7 +335,7 @@ export function NotesBook({
                                 <SavedNote
                                   note={n}
                                   disabled={!!demo || locked || !current}
-                                  edit={!canEdit ? undefined : () => {
+                                  edit={!editable.includes(row.type) ? undefined : () => {
                                     setError("");
                                     setEditing(n.id);
                                   }}
@@ -310,7 +347,7 @@ export function NotesBook({
                         </div>
                         {href && (
                           <LinkButton variant="plain" href={href}>
-                            看題目
+                            {row.type === "kb" ? "看原文" : row.type === "table" ? "看表格" : "看題目"}
                           </LinkButton>
                         )}
                       </Disclosure>

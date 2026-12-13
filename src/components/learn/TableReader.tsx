@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X } from "lucide-react";
+import { TableNoteButton } from "@/components/notes/TargetNotesDrawer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 
 const TableReaderContext = createContext<(() => void) | null>(null);
@@ -58,6 +59,7 @@ export function TableReader({ tableId, title, standaloneHref, onClose, children 
         <div className="kb-table-reader-layout on-white">
           <header className="kb-table-reader-header">
             <h2 id={titleId} className="min-w-0 flex-1 text-base font-semibold text-deep">{title}</h2>
+            <TableNoteButton id={tableId} title={title} />
             <FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite" />
             <button type="button" autoFocus onClick={onClose} aria-label="關閉表格" className="kb-table-icon-button">
               <X size={20} aria-hidden />

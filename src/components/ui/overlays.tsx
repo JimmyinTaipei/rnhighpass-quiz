@@ -110,6 +110,7 @@ function useNativeDialog(open: boolean, onClose: () => void) {
 
   const handlers = {
     onCancel(e: React.SyntheticEvent) {
+      e.stopPropagation(); // 巢狀對話框只關閉最上層
       e.preventDefault(); // 不讓瀏覽器直接關掉，先播出場動畫
       onClose();
     },
@@ -159,6 +160,8 @@ export function Dialog({ open, onClose, title, children, actions }: DialogProps)
 // ---------- 面板 ----------
 
 interface SheetProps {
+  /** 在原生對話框內開第二層時，保留父層的樣式與 DOM 範圍 */
+  container?: HTMLElement | null;
   open: boolean;
   onClose: () => void;
   title: string;
@@ -169,7 +172,7 @@ interface SheetProps {
 }
 
 /** 手機從底部升起、md(768px)以上從右側滑入。內容自己捲動，不帶動背後的頁面 */
-export function Sheet({ open, onClose, title, children, footer, subheader }: SheetProps) {
+export function Sheet({ open, onClose, title, children, footer, subheader, container }: SheetProps) {
   const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
   const id = useId();
   if (!mounted) return null;
@@ -189,7 +192,7 @@ export function Sheet({ open, onClose, title, children, footer, subheader }: She
         {footer && <footer className="flex shrink-0 justify-end gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</footer>}
       </div>
     </dialog>,
-    portalRoot(),
+    container ?? portalRoot(),
   );
 }
 

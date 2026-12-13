@@ -41,21 +41,12 @@ export async function withNotes<T>(
   return run(notesDb(), session.user.id);
 }
 
-// 只供收藏本／設定管理本人既有資料。題卡、寫入及 AI 一律走 withNotes。
-// 是否已有資料直接使用同一筆 SQL 的結果，避免額外查詢或信任客戶端。
-export async function withManagedNotes<T>(
-  scope: NoteScope,
-  run: (
-    db: D1Database,
-    user: string,
-    rights: ReturnType<typeof permissions>,
-    canRead: (hasOwnData: boolean) => boolean,
-  ) => Promise<T>,
+// 僅確認主站與登入身分。摘要須分別檢查來源，管理舊資料以 SQL 限本人。
+// 讀取單目標、寫入和 AI 仍須走 withNotes。
+export async function withNotesAccount<T>(
+  run: (db: D1Database, user: string, rights: ReturnType<typeof permissions>) => Promise<T>,
 ) {
   const session = await access();
   if (!session) return { ok: false, reason: "not_allowed" } as const;
-  const { rights, user } = session;
-  return run(notesDb(), user.id, rights, (hasOwnData) =>
-    rights.canUseNotesScope(scope) || rights.canReadClosedData(scope, hasOwnData),
-  );
+  return run(notesDb(), session.user.id, session.rights);
 }

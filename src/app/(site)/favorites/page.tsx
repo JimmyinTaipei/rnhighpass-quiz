@@ -159,7 +159,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
 
         <div role="tabpanel" aria-labelledby={`favorites-tab-${activeTab}`}>
           {activeTab === "notes" ? (
-            <BookSection existing={existing} subjects={subjects} subject={requested} page={Number(searchParams.g)} />
+            <BookSection source={searchParams.noteSource} existing={existing} subjects={subjects} subject={requested} page={Number(searchParams.g)} />
           ) : activeTab === "tables" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
