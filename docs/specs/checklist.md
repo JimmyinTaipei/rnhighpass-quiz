@@ -13,9 +13,19 @@
 | 國考趨勢分析頁 | Neon | high | [exam-trends-plan](exam-trends-plan.md) | -d／neon-trends | ✅ 做完 2e984b7f，等 A 審（12-15） |
 | 表格合併收尾 TM-1～3 | Neon | high | [table-merge-wrapup](table-merge-wrapup.md) | -c／neon-tm | ✅ 做完 9a74140c，等 A 審（12-15）；22 張等 C-2 合併後再做 |
 | C-2 知識頁高風險檢查 | Neon | high | [c2-knowledge-check](c2-knowledge-check.md) | -s1／neon-c2 | ✅ 全 10 批 95 篇做完 a4ba7fc9，等 A 深入審（12-15） |
-| L-1 筆記與 AI 開放準備 | Codex Astra | high | [launch-open-notes-ai](launch-open-notes-ai.md) | -h／codex-l1 | 🔧 製作中 |
+| L-1 筆記與 AI 開放準備 | Codex Astra | high | [launch-open-notes-ai](launch-open-notes-ai.md) | -h／codex-l1 | 待審，含 codex-n2d 定案補件 |
 | 發布前程式檢測（只記錄） | Codex Astra | high | 交辦提示詞第 3 節 | 不需要 | ⬜ 等「功能做完了」 |
 | E-3 操作走查 | Neon | medium | external-review 第三節＋本檔第四節 | 不需要 | ⬜ 等程式檢測修完 |
+
+### 筆記第一階段交接
+
+- L-1（12-13 Codex B：待審，分支 codex-l1，commit 145d11c5，另含 codex-n2d 補件 3287dbb8，等 A 審權限與舊資料管理）
+- N-2a（12-13 Codex B：待審，分支 codex-n2a，commit d86fedd4）
+- N-2b（12-13 Codex B：待審，分支 codex-n2b，commit 4daf3186）
+- N-2c（12-13 Codex B：待審，分支 codex-n2c，commit 8263cc72，等 A 審編刪）
+- N-2d（12-13 Codex B：待審，分支 codex-n2d，commit d1788297，含 3287dbb8，等 A 審編刪與唯讀權限）
+
+[總報告](reports/report-batch-notes-p1.md)。公開開關與 CSP 強制執行均關閉。L-2 由 A 與使用者進行真金鑰、CSP、帳號隔離及條款適用性驗收。3400 已關閉，已清除 -h 的 .next
 
 **給製作者**：狀態行寫在上表「狀態」欄或表下，不打勾。12-13 以前開的分支（neon-*、codex-l1）若把狀態寫進舊檔 `docs/specs/checklist-2026-12-10.md`，合併時會出現「修改／刪除」衝突：A 用 `git rm` 解掉，狀態抄到本檔
 
