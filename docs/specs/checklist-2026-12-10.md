@@ -57,6 +57,21 @@ F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62
 - Codex 3、4 可以接在 1、2 的分支後面，但等級不同就換對話，分支照接
 - Neon 兩條線不同 worktree：C-2 用 `-s1`、E-3 不需要 worktree（走正式站）
 
+## 12-13 分工（使用者 12-13 定案）
+
+使用者 12-13：U1 筆記、U2 AI **照發布時開放規劃**（發布前喊暫停才不開）；Astra 最高只開 high；趨勢頁現在做；表格合併收尾可規劃；程式檢測在功能做完後交 Astra，走查之後交 Neon
+
+| 項目 | 誰 | effort | 規格 | worktree／分支 |
+|---|---|---|---|---|
+| 國考趨勢分析頁 | Neon | high | [exam-trends-plan](exam-trends-plan.md) | -d／neon-trends |
+| L-1 筆記與 AI 開放準備（開關、U2b 教學頁、隱私頁） | Codex Astra | high | [launch-open-notes-ai](launch-open-notes-ai.md) | -h／codex-l1 |
+| 表格合併收尾 TM-1～3 | Neon | high | [table-merge-wrapup](table-merge-wrapup.md) | -c／neon-tm |
+| C-2 知識頁高風險檢查 | Neon | high | [c2-knowledge-check](c2-knowledge-check.md) | -s1／neon-c2（第 4 批） |
+| 發布前程式檢測（只記錄） | Codex Astra | high | 交辦提示詞第 6 節 | 不需要 |
+| E-3 操作走查 | Neon | medium | external-review 第三節 | 不需要 |
+
+U2a-2（12-13 Opus：已合併 main，未部署）
+
 ## Neon 佇列（12-11 整理，Neon 預計 12-13 恢復）
 
 目前 A：Opus（角色與狀態行格式見 agent-workflow 第八節）

@@ -129,6 +129,7 @@
 **發布當天**
 
 1. **清空更新紀錄**：`src/data/changelog.ts` 的舊項目全部刪掉，只留一筆「正式上線」（使用者 12-08 決定；更新橫條會對回訪的人顯示這一筆）
+1. **開放筆記與 AI 問答**（使用者 12-13 決定照開放規劃，發布前沒喊暫停就做）：`src/lib/notes/config.ts` 的 `NOTES_PUBLIC`、`src/lib/ai/config.ts` 的 `AI_PUBLIC` 改 true（L-1 做完後才有 AI_PUBLIC）；CSP_ENFORCE 依使用者 U2a 實測結果
 1. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
 2. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：
    - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
