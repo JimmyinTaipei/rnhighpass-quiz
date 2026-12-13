@@ -66,12 +66,12 @@
 - [x] `U1-b5`：收藏本多來源搜尋、篩選、返回與匯出（12-13 A 獨立審查通過，已合併並部署 `efd0efff`，原 commit `7bb0bbd0`）
 
 ### 第三階段：自由筆記與整理（[notes-phase-3](notes-phase-3.md)，`0002_notes_meta.sql` 已於 12-13 核准）
-- [ ] `U1-d1`：自由筆記（標題、科目／不分類、搜尋、匯出；不直接問 AI）（必 A 審）
-- [ ] `U1-d2`：置頂、分類與整理
-- [ ] `K3-a`：個人筆記四種低飽和背景色（淺／深色對比驗證）
-- [ ] `U2-d1`：AI 回答追加到已有筆記
-- [ ] `U2-d2`：AI 回答加入自由筆記
-- [ ] `U1-e`：容量分類與管理（必 A 審）
+- [ ] `U1-d1`：自由筆記（標題、科目／不分類、搜尋、匯出；不直接問 AI）（必 A 審）（12-14 Codex Astra：待審，分支 codex-u1-d1，commit ba811927，卡在 A 獨立審查）
+- [ ] `U1-d2`：置頂、分類與整理（12-14 Codex Astra：待審，分支 codex-u1-d2，commit f36fd972，卡在 A 獨立審查）
+- [ ] `K3-a`：個人筆記四種低飽和背景色（淺／深色對比驗證）（12-14 Codex Astra：待審，分支 codex-k3-a，commit d2f19424，卡在 A 獨立審查）
+- [ ] `U2-d1`：AI 回答追加到已有筆記（12-14 Codex Astra：待審，分支 codex-u2-d1，commit 013cedb0，卡在 A 獨立審查）
+- [ ] `U2-d2`：AI 回答加入自由筆記（12-14 Codex Astra：待審，分支 codex-u2-d2，commit 31ea718b，卡在 A 獨立審查）
+- [ ] `U1-e`：容量分類與管理（必 A 審）（12-14 Codex Astra：待審，分支 codex-u1-e，commit 6e26d185，卡在 A 獨立審查）
 
 ### 第四階段：知識庫螢光筆（[notes-phase-4](notes-phase-4.md)，提前 DEV 實測、不急公開；`0003_highlights.sql` 已於 12-13 核准）
 - [ ] `K3-b0`：定位設計與文章修改測試（必 A 審）
