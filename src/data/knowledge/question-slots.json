@@ -7729,7 +7729,7 @@
     "limit": null
   },
   {
-    "qkey": "newborn-assessment#physical-maturity",
+    "qkey": "newborn-assessment#neuromuscular",
     "tag": null,
     "adm": null,
     "drug": null,
@@ -42291,17 +42291,7 @@
       "115-1_MS_028",
       "108-2_FA_039",
       "114-1_FA_019",
-      "111-2_FA_046"
-    ],
-    "limit": null
-  },
-  {
-    "qkey": "positioning-body-mechanics#exam-positions",
-    "tag": null,
-    "adm": null,
-    "drug": null,
-    "keyword": null,
-    "ids": [
+      "111-2_FA_046",
       "114-3_FA_019",
       "112-2_FA_034",
       "111-1_FA_035",

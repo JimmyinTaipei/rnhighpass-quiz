@@ -165,22 +165,22 @@ references:
 
 ### 前列腺素類藥物 {#prostaglandin-drugs}
 
-:::table{#kb-antihistamines-autacoids-prostaglandin-drugs-48d51ea2 title="抗組織胺與自泌素藥物｜前列腺素類藥物：藥物／類型／用途與重點"}
+:::table{#kb-antihistamines-autacoids-prostaglandin-drugs-48d51ea2 title="抗組織胺與自泌素藥物｜前列腺素類藥物與抑制劑：藥物／類型／用途與重點"}
 
 | 藥物 | 類型 | 用途與重點 |
 |---|---|---|
-| **Alprostadil**(PGE1) | 注射 | **維持動脈導管開放**：用於**導管依賴型先天性心臟病**（例如**大血管轉位**、肺動脈閉鎖等），**副作用呼吸暫停、發燒、低血壓**，需**監測呼吸**；**海綿體注射**用於**勃起功能障礙** |
+| **Alprostadil**(PGE1) | 注射 | **維持動脈導管開放**：用於**導管依賴型先天性心臟病**（例如**大血管轉位**、法洛氏四重症、肺動脈閉鎖等），**副作用呼吸暫停、發燒、低血壓**，需**監測呼吸**；**海綿體注射**用於**勃起功能障礙** |
 | **Misoprostol**（PGE1 類似物） | 口服 | **預防 NSAID 引起的胃潰瘍**；**懷孕婦女禁用**（會引起子宮收縮） |
 | **Dinoprostone**(PGE2) | 陰道栓劑、凝膠 | **子宮頸成熟與引產**；使用後要**監測子宮收縮與胎心**，**過度收縮**要處理 |
 | **Carboprost**（PGF2α 衍生物） | 肌肉注射 | **產後出血**（子宮收縮乏力）；氣喘者慎用 |
-| **Epoprostenol**(PGI2) | 靜脈輸注 | **肺動脈高壓**，半衰期極短，**不可中斷** |
-| **Latanoprost**（PGF2α 類似物） | 眼藥水 | **青光眼降眼壓** |
+| **Epoprostenol、Iloprost**(PGI2) | 靜脈輸注／吸入 | **肺動脈高壓**（強效血管擴張、抑制血小板聚集），epoprostenol 半衰期極短**不可中斷**；注意低血壓、臉部潮紅 |
+| **Latanoprost**（PGF2α 類似物） | 眼藥水 | **開角型青光眼降眼壓**（增加房水排出）；副作用虹膜色素沉著、睫毛變長變密 |
+| **Indomethacin、Ibuprofen**（NSAID，COX 抑制劑） | 靜脈注射 | 抑制前列腺素合成，用於**關閉早產兒開放性動脈導管**(PDA)（與 PGE1 作用相反）；注意**腎血流下降（少尿）**、腸胃出血與血小板抑制 |
 
 :::
 
-1. **NSAID（例如 indomethacin、ibuprofen）**用於**關閉動脈導管**（早產兒開放性動脈導管）；**PGE1 則是打開**，兩者作用相反
-2. 與 NSAID、aspirin 的作用與副作用相反，所以**PGE 與 NSAID 不是同類藥物**
-3. 先天性心臟病兒童的 PGE1、indomethacin、digoxin 等用藥護理見 [[congenital-heart-disease#drugs]]
+1. 與 NSAID、aspirin 的作用與副作用相反，所以 **PGE 與 NSAID 不是同類藥物**
+2. 先天性心臟病兒童的 PGE1、indomethacin、digoxin 等用藥護理見 [[congenital-heart-disease#drugs]]
 
 ::questions{ids="114-3_OP_041,110-2_OP_066,108-1_OP_070,107-2_OP_071,105-2_BM_053"}
 
