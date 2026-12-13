@@ -242,7 +242,9 @@ export default function QuestionNotes({
             uid={store.owner}
             question={question}
             busy={busy}
-            full={full || error === "quota"}
+            max={usage.max}
+            full={full}
+            quotaError={error === "quota"}
             save={(body) => save(body, true)}
           />
         </div>
