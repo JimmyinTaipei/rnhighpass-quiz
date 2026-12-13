@@ -19,12 +19,14 @@ test("刪掉最後一頁唯一一題後頁碼回到前頁，小計保留其他�
   assert.deepEqual([next.page, next.pages, next.total, next.counts.s], [1, 1, 20, 20]);
 });
 
-test("搜尋失去命中不扣科目小計，保留同題另一則", () => {
+test("搜尋失去命中會同步扣科目小計，並排除本科條件計算其他科組數", () => {
   const query = { ...filter, text: "命中" };
   const hit = { ...notes[0], id: "second", body: "命中" };
-  const page = withNoteTitles(notePage([...notes, hit], query), new Map());
-  const next = updateNotePage(page, query, page.rows[0], [notes[0]]);
-  assert.deepEqual([next.total, next.counts.s, next.rows.length], [0, 21, 0]);
+  const otherSubj = { ...notes[1], id: "other", target_id: "q_other", subject: "t", body: "也命中" };
+  const page = withNoteTitles(notePage([...notes, hit, otherSubj], { ...query, subject: "s" }), new Map());
+  assert.deepEqual([page.total, page.counts.s, page.counts.t], [1, 1, 1]);
+  const next = updateNotePage(page, { ...query, subject: "s" }, page.rows[0], [notes[0]]);
+  assert.deepEqual([next.total, next.counts.s, next.counts.t, next.rows.length], [0, 0, 1, 0]);
 });
 
 test("編輯重排最新預覽、時間與 AI 標記，題數不變", () => {

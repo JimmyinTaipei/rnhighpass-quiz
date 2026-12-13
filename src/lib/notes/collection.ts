@@ -26,12 +26,13 @@ export function notePage(notes: Note[], filter: Filter) {
   const hits = groupNotes(notes).flatMap((group) => {
     sourceCounts[group.type]++;
     if (filter.source && filter.source !== group.type) return [];
-    counts[group.subject] = (counts[group.subject] ?? 0) + 1;
-    if (filter.subject && group.subject !== filter.subject) return [];
     const match = query
       ? group.items.find((note) => plainNote(note.body).toLowerCase().includes(query))
       : group.latest;
-    return match ? [{ ...group, previewAI: !!match.ai_generated, preview: plainNote(match.body) }] : [];
+    if (!match) return [];
+    counts[group.subject] = (counts[group.subject] ?? 0) + 1;
+    if (filter.subject && group.subject !== filter.subject) return [];
+    return [{ ...group, previewAI: !!match.ai_generated, preview: plainNote(match.body) }];
   });
   const pages = Math.max(1, Math.ceil(hits.length / pageSize));
   const page = Math.max(1, Math.min(pages, Math.floor(filter.page) || 1));

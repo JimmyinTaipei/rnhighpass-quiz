@@ -252,7 +252,9 @@ export function NotesBook({
                 ))}
               </optgroup>
             ))}
-            {(subject === "none" || !!result?.counts.none) && <option value="none">未分類</option>}
+            {(subject === "none" || !!result?.counts.none) && (
+              <option value="none">未分類（{result?.counts.none ?? 0} 組）</option>
+            )}
           </Select>
           <SearchField
             className="flex-1"
