@@ -29,7 +29,7 @@ export default async function SubjectsPage() {
       practiceHrefFor={(s) => `/quiz?subject=${encodeURIComponent(s.id)}`}
       headerAction={
         <LinkButton href="/exams/trends" variant="soft" icon={TrendingUp}>
-          看全部章節趨勢
+          國考章節趨勢
         </LinkButton>
       }
       intro={<ContinueReading />}

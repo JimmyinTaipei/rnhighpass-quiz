@@ -3,12 +3,10 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import { BarPlot } from "@/components/ui/bar-chart";
 import { Segmented } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import {
   Badge,
-  buttonClass,
   Card,
   FOCUS,
   SectionTitle,
@@ -16,7 +14,9 @@ import {
 } from "@/components/ui/primitives";
 import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import {
+  classifySubjectQuadrants,
   computeChapterRangeMetrics,
+  computeSubjectConcentration,
   computeSubjectRangeMetrics,
   formatDeltaDiff,
   formatDeltaPct,
@@ -31,12 +31,15 @@ import {
   type ExamTrendsData,
   type HeatmapRangeSortKey,
   type HeatLevel,
+  type StrategyQuadrantKey,
+  type SubjectConcentration,
+  type SubjectQuadrantResult,
   type TrendsMetricMode,
+  type TrendsRangeInfo,
   type TrendsRangeKey,
 } from "@/lib/trends";
 import { cn } from "@/lib/utils";
 
-const SUBJECT_BAR_PLOT_PX = 48;
 const subscribeNothing = () => () => {};
 
 const HEAT_CELL_CLASS: Record<HeatLevel, string> = {
@@ -48,10 +51,42 @@ const HEAT_CELL_CLASS: Record<HeatLevel, string> = {
 };
 
 const QUICK_LINKS = [
-  { href: "#subjects", label: "各科概況" },
   { href: "#heatmap", label: "章節熱度圖" },
   { href: "#movers", label: "升溫／降溫排行" },
+  { href: "#strategy", label: "章節策略分析" },
 ] as const;
+
+const QUADRANT_META: {
+  key: StrategyQuadrantKey;
+  title: string;
+  subtitle: string;
+  tone: "blue" | "outline" | "neutral";
+}[] = [
+  {
+    key: "priority",
+    title: "優先衝刺",
+    subtitle: "高佔比＋近期升溫，投資報酬率最高",
+    tone: "blue",
+  },
+  {
+    key: "core",
+    title: "穩定基本盤",
+    subtitle: "高佔比＋持平或微降，仍是核心必讀大章",
+    tone: "outline",
+  },
+  {
+    key: "rising",
+    title: "升溫黑馬",
+    subtitle: "中低佔比＋近期升溫，留意新興考點動向",
+    tone: "blue",
+  },
+  {
+    key: "low",
+    title: "低頻放後面",
+    subtitle: "中低佔比＋降溫或多次 0 題，時間有限可最後看",
+    tone: "neutral",
+  },
+];
 
 function DeltaBadge({
   metric,
@@ -172,9 +207,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
     [data, range],
   );
 
-  const rangeTotalQuestions = subjectMetrics[0]?.rangeTotalQuestions ?? 0;
-
-  const selectSubject = (id: string, scrollToHeatmap = false) => {
+  const selectSubject = (id: string) => {
     if (!subjectIds.has(id)) return;
     setChosenSubjectId(id);
     try {
@@ -183,9 +216,6 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
       window.history.replaceState(window.history.state, "", url);
     } catch {
       // 忽略瀏覽器不允許修改歷史狀態的情況
-    }
-    if (scrollToHeatmap) {
-      document.getElementById("heatmap")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -229,6 +259,16 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
     [chapterMetrics, metric],
   );
 
+  const concentrationRows = useMemo(
+    () => computeSubjectConcentration(subjects, chapterMetrics),
+    [subjects, chapterMetrics],
+  );
+
+  const activeSubjectQuadrants = useMemo(
+    () => classifySubjectQuadrants(subjectChapters),
+    [subjectChapters],
+  );
+
   const sittingSummary = useMemo(() => summarizeYearSittings(yearDetails), [yearDetails]);
   const tenYearSplitIdx = useMemo(
     () =>
@@ -246,14 +286,14 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
       <div className="space-y-3">
         <PageHeader
           className="mb-0"
-          title="國考趨勢"
+          title="國考章節趨勢"
           meta={
             <span className="tabular-nums">
               主章題統計（不含跨章收錄）・目前區間：{rangeInfo.label}｜升降比較：
               {rangeInfo.compareLabel}
             </span>
           }
-          description="從歷年護理師國考主章題整理各科出題佔比與題數分布、單科章節熱度圖，以及升溫與降溫章節"
+          description="從歷年護理師國考主章題整理單科章節熱度圖、全科升溫與降溫排行，以及各科集中度與四象限策略分析"
         />
 
         {/* 全域指標與年份區間工具列 */}
@@ -278,16 +318,12 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
           <p className="text-meta leading-relaxed text-ink-muted">
             {metric === "share" ? (
               <>
-                分母口徑：
-                <strong className="font-medium text-ink">各科概況</strong>
-                以「當年／區間全考卷總題數」為分母；
-                <strong className="font-medium text-ink">章節熱度圖與排行</strong>
-                以「所屬科目總題數」為分母，增減以百分點計算（例如 10.0%→12.4% 為 +2.4
-                個百分點），跨 80→50 題改制仍可穩定比較
+                分母口徑：以「所屬科目總題數」為分母計算各章佔比（%），增減以百分點計算（例如
+                10.0%→12.4% 為 +2.4 個百分點），跨 80→50 題改制仍可穩定比較
               </>
             ) : (
               <>
-                題數口徑：各科與各章皆統計主章題絕對題數（不含跨章收錄）。因 111-2 基醫與 112-3
+                題數口徑：統計各章主章題絕對題數（不含跨章收錄）。因 111-2 基醫與 112-3
                 全科由每卷 80 題縮為 50 題，跨年度比較建議切回「佔比（%）」
               </>
             )}
@@ -310,158 +346,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
         </nav>
       </div>
 
-      {/* 1. 各科概況 */}
-      <section id="subjects" aria-labelledby="heading-subjects" className="scroll-mt-20">
-        <SectionTitle
-          id="heading-subjects"
-          action={
-            <span className="text-meta text-ink-muted tabular-nums">
-              {subjects.length} 科・{rangeInfo.label}主章{" "}
-              {rangeTotalQuestions.toLocaleString("zh-TW")} 題
-            </span>
-          }
-        >
-          各科概況
-        </SectionTitle>
-        <p className="mb-3 text-meta text-ink-muted">
-          {metric === "share"
-            ? range === "10y"
-              ? `每列為該科 ${rangeInfo.label} 逐年佔該年全考卷總題數百分比（%），深色長條為近 5 年（${rangeInfo.recentYears[0]}–${rangeInfo.recentYears[1]}）；點擊任一長條可看當年佔比與題數`
-              : `每列為該科 ${rangeInfo.label} 逐年佔該年全考卷總題數百分比（%）；點擊任一長條可看當年佔比與題數`
-            : range === "10y"
-              ? `每列為該科 ${rangeInfo.label} 逐年主章題數，深色長條為近 5 年（${rangeInfo.recentYears[0]}–${rangeInfo.recentYears[1]}）；點擊任一長條可看當年題數`
-              : `每列為該科 ${rangeInfo.label} 逐年主章題數；點擊任一長條可看當年題數`}
-        </p>
-
-        <Card padding="none">
-          <ul className="divide-y divide-line">
-            {subjectMetrics.map((m) => {
-              const s = m.subject;
-              const isSelected = activeSubject?.id === s.id;
-              return (
-                <li
-                  key={s.id}
-                  data-group={s.examGroupId}
-                  className="px-4 py-3.5 transition-colors duration-(--dur-fast)"
-                >
-                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
-                    {/* 科名與跳熱度圖 */}
-                    <div className="flex items-start justify-between gap-2 md:w-48 md:shrink-0 md:flex-col md:gap-1">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span
-                            aria-hidden
-                            className="h-4 w-1 shrink-0 rounded-full bg-subj-accent"
-                          />
-                          <span className="text-ui font-semibold text-subj-deep">{s.name}</span>
-                          <span className="text-meta text-ink-muted">
-                            {EXAM_GROUP_LABELS[s.examGroupId]}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-meta text-ink-muted tabular-nums">
-                          {metric === "share" ? (
-                            <>
-                              {s.chapterCount} 章・{rangeInfo.shortLabel}佔比{" "}
-                              <span className="font-medium text-ink-strong">
-                                {formatSharePct(m.rangeShare)}
-                              </span>
-                              （{m.rangeCount.toLocaleString("zh-TW")} 題）
-                            </>
-                          ) : (
-                            <>
-                              {s.chapterCount} 章・{rangeInfo.shortLabel}{" "}
-                              {m.rangeCount.toLocaleString("zh-TW")} 題
-                            </>
-                          )}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => selectSubject(s.id, true)}
-                        className={cn(
-                          buttonClass({ variant: isSelected ? "soft" : "plain" }),
-                          "shrink-0 px-2.5",
-                        )}
-                      >
-                        看熱度
-                      </button>
-                    </div>
-
-                    {/* 選定區間逐年小長條（共用 BarPlot） */}
-                    <div className="min-w-0 flex-1">
-                      <BarPlot
-                        plotPx={SUBJECT_BAR_PLOT_PX}
-                        summary={
-                          metric === "share"
-                            ? `${s.name} ${rangeInfo.label}各年佔全考卷比例：${rangeInfo.years
-                                .map(
-                                  (y, idx) =>
-                                    `${y}年${formatSharePct(m.rangeShares[idx] ?? 0)}（${m.rangeCounts[idx] ?? 0}題）`,
-                                )
-                                .join("、")}`
-                            : `${s.name} ${rangeInfo.label}各年主章題數：${rangeInfo.years
-                                .map((y, idx) => `${y}年${m.rangeCounts[idx] ?? 0}題`)
-                                .join("、")}`
-                        }
-                        items={rangeInfo.years.map((year, idx) => {
-                          const cnt = m.rangeCounts[idx] ?? 0;
-                          const share = m.rangeShares[idx] ?? 0;
-                          const val = metric === "share" ? Number(share.toFixed(1)) : cnt;
-                          return {
-                            key: year,
-                            value: val,
-                            fill:
-                              cnt === 0
-                                ? "bg-line"
-                                : range === "10y" && year < rangeInfo.recentYears[0]
-                                  ? "bg-fill-strong"
-                                  : "bg-subj-accent",
-                            label:
-                              metric === "share"
-                                ? `${year} 年 ${formatSharePct(share)}（${cnt} 題）`
-                                : `${year} 年 ${cnt} 題`,
-                          };
-                        })}
-                        startLabel={`${rangeInfo.years[0]} 年`}
-                        endLabel={`${rangeInfo.years[rangeInfo.years.length - 1]} 年`}
-                      />
-                    </div>
-
-                    {/* 前後期比較 */}
-                    <div className="flex items-baseline justify-between gap-2 border-t border-line pt-2 text-meta tabular-nums md:w-48 md:shrink-0 md:flex-col md:items-end md:border-t-0 md:pt-0">
-                      {metric === "share" ? (
-                        <span className="text-ink-muted">
-                          前 {rangeInfo.compareSpan} 年 {formatSharePct(m.prevShare)} → 近{" "}
-                          {rangeInfo.compareSpan} 年{" "}
-                          <span className="font-medium text-ink-strong">
-                            {formatSharePct(m.recentShare)}
-                          </span>
-                        </span>
-                      ) : (
-                        <span className="text-ink-muted">
-                          前 {rangeInfo.compareSpan} 年 {m.prevCount.toLocaleString("zh-TW")} → 近{" "}
-                          {rangeInfo.compareSpan} 年{" "}
-                          <span className="font-medium text-ink-strong">
-                            {m.recentCount.toLocaleString("zh-TW")} 題
-                          </span>
-                        </span>
-                      )}
-                      <DeltaBadge
-                        metric={metric}
-                        deltaPp={m.deltaPp}
-                        diffCount={m.diffCount}
-                        pctCount={m.pctCount}
-                      />
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </Card>
-      </section>
-
-      {/* 2. 章節熱度圖 */}
+      {/* 1. 章節熱度圖 */}
       <section id="heatmap" aria-labelledby="heading-heatmap" className="scroll-mt-20">
         <SectionTitle
           id="heading-heatmap"
@@ -734,7 +619,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
         </Card>
       </section>
 
-      {/* 3. 升溫／降溫排行 */}
+      {/* 2. 升溫／降溫排行 */}
       <section id="movers" aria-labelledby="heading-movers" className="scroll-mt-20">
         <SectionTitle
           id="heading-movers"
@@ -771,12 +656,25 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
         </div>
       </section>
 
+      {/* 3. 章節策略分析（預設收合） */}
+      <section id="strategy" aria-labelledby="heading-strategy" className="scroll-mt-20">
+        <StrategyAnalysisCard
+          rangeInfo={rangeInfo}
+          concentrationRows={concentrationRows}
+          activeSubjectName={activeSubject?.name ?? ""}
+          activeSubjectId={activeSubject?.id ?? ""}
+          activeSubjectGroupId={activeSubject?.examGroupId}
+          quadrants={activeSubjectQuadrants}
+          onSelectSubject={selectSubject}
+        />
+      </section>
+
       {/* 頁尾口徑與考制註記 */}
       <Card as="aside" padding="sm" aria-label="統計口徑與考制註記" className="text-meta text-ink-muted">
         <h2 className="mb-2 text-ui font-semibold text-ink-strong">統計口徑與考制註記</h2>
         <ul className="list-disc space-y-1.5 pl-5 leading-relaxed">
           <li>
-            本頁一律計算各章主章題（不含跨章收錄），與各章考點地圖頁首的「國考趨勢」口徑一致。全題庫共{" "}
+            本頁一律計算各章主章題（不含跨章收錄），與各章考點地圖頁首的「國考章節趨勢」口徑一致。全題庫共{" "}
             {totalQuestions.toLocaleString("zh-TW")} 題（{allRangeText}），提供近 3 年、近 5 年與近
             10 年（{tenYearRangeText}）切換檢視
           </li>
@@ -889,6 +787,289 @@ function RankingCard({
           })}
         </ol>
       )}
+    </Card>
+  );
+}
+
+function StrategyAnalysisCard({
+  rangeInfo,
+  concentrationRows,
+  activeSubjectName,
+  activeSubjectId,
+  activeSubjectGroupId,
+  quadrants,
+  onSelectSubject,
+}: {
+  rangeInfo: TrendsRangeInfo;
+  concentrationRows: SubjectConcentration[];
+  activeSubjectName: string;
+  activeSubjectId: string;
+  activeSubjectGroupId?: string;
+  quadrants: SubjectQuadrantResult;
+  onSelectSubject: (id: string) => void;
+}) {
+  return (
+    <Card padding="none">
+      <details className="group">
+        <summary
+          id="heading-strategy"
+          className={cn(
+            "flex min-h-(--tap) cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-(--dur-fast) hover:bg-hover [&::-webkit-details-marker]:hidden",
+            FOCUS,
+          )}
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <ChevronRight
+              size={18}
+              aria-hidden
+              className="shrink-0 text-ink-muted transition-transform duration-(--dur-fast) group-open:rotate-90"
+            />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-title font-bold text-ink-strong">章節策略分析</h2>
+                <Badge tone="outline">分析報告</Badge>
+              </div>
+              <p className="mt-0.5 text-meta text-ink-muted">
+                展開檢視 11 科核心集中度（80/20）與「{activeSubjectName}」四象限章節分類（跟隨{" "}
+                {rangeInfo.label}）
+              </p>
+            </div>
+          </div>
+          <span className="shrink-0 text-meta font-medium text-blue-deep">
+            <span className="group-open:hidden">展開分析</span>
+            <span className="hidden group-open:inline">收合</span>
+          </span>
+        </summary>
+
+        <div className="space-y-8 border-t border-line px-4 py-5 sm:px-6">
+          {/* 分析 1：各科核心集中度（80/20） */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-ui font-semibold text-ink-strong">
+                一、各科核心集中度（80/20）
+              </h3>
+              <span className="text-meta text-ink-muted tabular-nums">
+                依 {rangeInfo.label} 前 3 章涵蓋率排序
+              </span>
+            </div>
+            <p className="text-meta leading-relaxed text-ink-muted">
+              統計各科「前 3 章／前 5 章」涵蓋本科考題百分比，以及這 {rangeInfo.spanYears}{" "}
+              年每年皆至少出 1 題的「年年必考」章數，方便判斷哪科適合先集中攻大章、哪科出題較分散；點科名可同步切換下方四象限與上方熱度圖
+            </p>
+
+            <div
+              className="overflow-x-auto rounded-btn border border-line"
+              role="region"
+              aria-label={`各科 ${rangeInfo.label} 核心集中度表`}
+            >
+              <table className="w-full border-collapse text-meta tabular-nums">
+                <thead>
+                  <tr className="border-b border-line bg-inset text-ink-muted">
+                    <th
+                      scope="col"
+                      className="min-w-36 px-3 py-2.5 text-left font-semibold text-ink-strong"
+                    >
+                      科目
+                    </th>
+                    <th
+                      scope="col"
+                      className="min-w-36 px-3 py-2.5 text-right font-semibold text-ink-strong whitespace-nowrap"
+                    >
+                      前 3 章佔比
+                    </th>
+                    <th
+                      scope="col"
+                      className="min-w-28 px-3 py-2.5 text-right font-semibold text-ink-strong whitespace-nowrap"
+                    >
+                      前 5 章佔比
+                    </th>
+                    <th
+                      scope="col"
+                      className="min-w-28 px-3 py-2.5 text-right font-semibold text-ink-strong whitespace-nowrap"
+                    >
+                      年年必考
+                    </th>
+                    <th
+                      scope="col"
+                      className="min-w-24 px-3 py-2.5 text-right font-semibold text-ink-strong whitespace-nowrap"
+                    >
+                      集中程度
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {concentrationRows.map((row) => {
+                    const s = row.subject;
+                    const isSelected = s.id === activeSubjectId;
+                    const level =
+                      row.top3Share >= 50
+                        ? { label: "高度集中", tone: "blue" as const }
+                        : row.top3Share < 35
+                          ? { label: "分布較散", tone: "neutral" as const }
+                          : { label: "中等集中", tone: "outline" as const };
+                    const barPct = Math.max(0, Math.min(100, Math.round(row.top3Share)));
+
+                    return (
+                      <tr
+                        key={s.id}
+                        data-group={s.examGroupId}
+                        className={cn(
+                          "transition-colors duration-(--dur-fast)",
+                          isSelected ? "bg-subj-light" : "hover:bg-hover",
+                        )}
+                      >
+                        <th scope="row" className="px-3 py-1.5 text-left font-normal">
+                          <button
+                            type="button"
+                            onClick={() => onSelectSubject(s.id)}
+                            className={cn(
+                              "inline-flex min-h-(--tap) items-center gap-2 rounded-chip px-1 py-0.5 text-left",
+                              FOCUS,
+                            )}
+                            title={`切換熱度圖與四象限至${s.name}`}
+                          >
+                            <span
+                              aria-hidden
+                              className="h-3.5 w-1 shrink-0 rounded-full bg-subj-accent"
+                            />
+                            <span className="text-ui font-medium text-ink-strong">{s.name}</span>
+                            <span className="text-meta text-ink-muted">
+                              {row.chapterCount} 章
+                            </span>
+                          </button>
+                        </th>
+                        <td className="px-3 py-2 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center justify-end gap-2">
+                            <span
+                              aria-hidden
+                              className="hidden h-2 w-16 overflow-hidden rounded-full bg-inset sm:inline-block"
+                            >
+                              <span
+                                className="block h-full rounded-full bg-subj-accent"
+                                style={{ width: `${barPct}%` }}
+                              />
+                            </span>
+                            <span className="font-semibold text-ink-strong">
+                              {formatSharePct(row.top3Share)}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3 py-2 text-right font-medium text-ink whitespace-nowrap">
+                          {formatSharePct(row.top5Share)}
+                          {row.chapterCount <= 5 && (
+                            <span className="ml-1 text-ink-muted">（全科）</span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2 text-right text-ink whitespace-nowrap">
+                          {row.everyYearCount} / {row.chapterCount} 章
+                        </td>
+                        <td className="px-3 py-2 text-right whitespace-nowrap">
+                          <Badge tone={level.tone}>{level.label}</Badge>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 分析 2：當科四象限分類 */}
+          <div className="space-y-3" data-group={activeSubjectGroupId}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-ui font-semibold text-ink-strong">
+                  二、{activeSubjectName} 四象限章節分類
+                </h3>
+                <Badge tone="subject">{activeSubjectName}</Badge>
+              </div>
+              <span className="text-meta text-ink-muted tabular-nums">
+                本科平均佔比 {formatSharePct(quadrants.avgShare)}｜{rangeInfo.compareLabel}
+              </span>
+            </div>
+            <p className="text-meta leading-relaxed text-ink-muted">
+              依熱度圖目前選中科目，將各章按「{rangeInfo.shortLabel}佔比高於／不高於本科平均{" "}
+              {formatSharePct(quadrants.avgShare)}」與「近期佔比升溫（&gt; 0）／持平或降溫（≤
+              0）」分為四組，點擊章節可前往該章考點地圖
+            </p>
+
+            <div className="grid gap-3 md:grid-cols-2">
+              {QUADRANT_META.map((q) => {
+                const items = quadrants[q.key];
+                return (
+                  <div
+                    key={q.key}
+                    className="flex flex-col rounded-btn border border-line bg-inset p-3.5"
+                  >
+                    <div className="mb-2.5 flex items-start justify-between gap-2 border-b border-line pb-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h4 className="text-ui font-semibold text-ink-strong">{q.title}</h4>
+                          <Badge tone={q.tone}>{items.length} 章</Badge>
+                        </div>
+                        <p className="mt-0.5 text-meta text-ink-muted">{q.subtitle}</p>
+                      </div>
+                    </div>
+
+                    {items.length === 0 ? (
+                      <p className="py-4 text-center text-meta text-ink-muted">此象限目前無章節</p>
+                    ) : (
+                      <ul className="divide-y divide-line">
+                        {items.map((m) => {
+                          const ch = m.chapter;
+                          const ppVal =
+                            Math.round((Number.isFinite(m.deltaPp) ? m.deltaPp : 0) * 10) / 10;
+                          const up = ppVal > 0;
+                          const down = ppVal < 0;
+                          const symbol = up ? "▲" : down ? "▼" : "—";
+                          return (
+                            <li key={ch.id}>
+                              <Link
+                                href={`/chapters/${ch.id}?view=map`}
+                                className={cn(
+                                  "flex min-h-(--tap) items-center justify-between gap-2 rounded-chip px-1.5 py-2 no-underline transition-colors duration-(--dur-fast) hover:bg-hover",
+                                  FOCUS,
+                                )}
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <span className="mr-1.5 text-meta font-semibold text-subj-deep tabular-nums">
+                                    {ch.chapterNo}
+                                  </span>
+                                  <span className="text-ui font-medium text-ink-strong [overflow-wrap:anywhere]">
+                                    {ch.title}
+                                  </span>
+                                </div>
+                                <div className="shrink-0 text-right text-meta tabular-nums whitespace-nowrap">
+                                  <div className="font-semibold text-ink-strong">
+                                    {formatSharePct(m.rangeShare)}
+                                  </div>
+                                  <div
+                                    className={cn(
+                                      up ? "font-medium text-blue-deep" : "text-ink-muted",
+                                    )}
+                                  >
+                                    <span aria-hidden>{symbol} </span>
+                                    {formatShareDeltaPp(m.deltaPp)}
+                                  </div>
+                                </div>
+                                <ChevronRight
+                                  size={16}
+                                  aria-hidden
+                                  className="shrink-0 text-ink-muted"
+                                />
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </details>
     </Card>
   );
 }

@@ -28,14 +28,14 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
 
   return (
     <section
-      aria-label="國考出題趨勢"
+      aria-label="國考章節趨勢"
       className="mb-4 rounded-card border border-line bg-card px-4 py-3.5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="rounded-chip bg-subj-light px-2 py-0.5 text-meta font-semibold text-subj-ink">
-              國考趨勢
+              國考章節趨勢
             </span>
             <p className="text-ui font-semibold text-ink-strong tabular-nums">
               近 5 年 {recent5.toLocaleString("zh-TW")} 題，前 5 年{" "}

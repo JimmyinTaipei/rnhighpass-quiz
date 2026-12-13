@@ -636,3 +636,144 @@ export function rankRangeTrendChapters(
     .slice(0, limit);
 }
 
+export type StrategyQuadrantKey = "priority" | "core" | "rising" | "low";
+
+export interface SubjectConcentration {
+  subject: TrendsSubjectEntry;
+  chapterCount: number;
+  rangeTotal: number;
+  top3Count: number;
+  top3Share: number;
+  top5Count: number;
+  top5Share: number;
+  /** 選定區間內每年皆至少出 1 題的章數 */
+  everyYearCount: number;
+}
+
+export interface SubjectQuadrantResult {
+  /** 本科各章在選定區間的平均佔比（0–100） */
+  avgShare: number;
+  /** 優先衝刺：高佔比（> 平均）＋升溫（deltaPp > 0） */
+  priority: ComputedChapterMetric[];
+  /** 穩定基本盤：高佔比（> 平均）＋持平或微降（deltaPp ≤ 0） */
+  core: ComputedChapterMetric[];
+  /** 升溫黑馬：中低佔比（≤ 平均）＋升溫（deltaPp > 0） */
+  rising: ComputedChapterMetric[];
+  /** 低頻放後面：中低佔比（≤ 平均）＋持平／降溫（deltaPp ≤ 0） */
+  low: ComputedChapterMetric[];
+}
+
+const FLOAT_EPS = 1e-9;
+
+/**
+ * 計算各科核心集中度（80/20）：
+ * - 前 3 章／前 5 章涵蓋本科選定區間考題比例
+ * - 選定區間內每年皆至少出 1 題（年年必考）的章數
+ * - 依前 3 章涵蓋率由高到低排序，方便辨識適合集中攻大章或較分散的科目
+ */
+export function computeSubjectConcentration(
+  subjects: readonly TrendsSubjectEntry[],
+  chapterMetrics: readonly ComputedChapterMetric[],
+): SubjectConcentration[] {
+  const bySubject = new Map<string, ComputedChapterMetric[]>();
+  for (const m of chapterMetrics) {
+    const list = bySubject.get(m.chapter.subjectId);
+    if (list) {
+      list.push(m);
+    } else {
+      bySubject.set(m.chapter.subjectId, [m]);
+    }
+  }
+
+  return subjects
+    .map((subject) => {
+      const chs = bySubject.get(subject.id) ?? [];
+      const sorted = [...chs].sort(
+        (a, b) =>
+          b.rangeCount - a.rangeCount ||
+          b.rangeShare - a.rangeShare ||
+          a.chapter.orderIndex - b.chapter.orderIndex ||
+          a.chapter.id - b.chapter.id,
+      );
+      const rangeTotal = sorted.reduce((acc, m) => acc + m.rangeCount, 0);
+      const top3Count = sorted.slice(0, 3).reduce((acc, m) => acc + m.rangeCount, 0);
+      const top5Count = sorted.slice(0, 5).reduce((acc, m) => acc + m.rangeCount, 0);
+      const everyYearCount = sorted.filter(
+        (m) => m.rangeCounts.length > 0 && m.rangeCounts.every((c) => c > 0),
+      ).length;
+
+      return {
+        subject,
+        chapterCount: sorted.length,
+        rangeTotal,
+        top3Count,
+        top3Share: calcSharePct(top3Count, rangeTotal),
+        top5Count,
+        top5Share: calcSharePct(top5Count, rangeTotal),
+        everyYearCount,
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.top3Share - a.top3Share ||
+        b.top5Share - a.top5Share ||
+        a.subject.orderIndex - b.subject.orderIndex,
+    );
+}
+
+/**
+ * 單科章節四象限分類（依區間佔比是否高於本科平均 × 近期佔比是否升溫）：
+ * - 優先衝刺：rangeShare > avgShare 且 deltaPp > 0
+ * - 穩定基本盤：rangeShare > avgShare 且 deltaPp ≤ 0
+ * - 升溫黑馬：rangeShare ≤ avgShare 且 deltaPp > 0
+ * - 低頻放後面：rangeShare ≤ avgShare 且 deltaPp ≤ 0
+ */
+export function classifySubjectQuadrants(
+  subjectChapters: readonly ComputedChapterMetric[],
+): SubjectQuadrantResult {
+  if (subjectChapters.length === 0) {
+    return { avgShare: 0, priority: [], core: [], rising: [], low: [] };
+  }
+
+  const shareSum = subjectChapters.reduce((acc, m) => acc + m.rangeShare, 0);
+  const avgShare = shareSum / subjectChapters.length;
+
+  const priority: ComputedChapterMetric[] = [];
+  const core: ComputedChapterMetric[] = [];
+  const rising: ComputedChapterMetric[] = [];
+  const low: ComputedChapterMetric[] = [];
+
+  for (const m of subjectChapters) {
+    const isHighShare = m.rangeShare > avgShare + FLOAT_EPS;
+    const isRising = m.deltaPp > FLOAT_EPS;
+    if (isHighShare && isRising) {
+      priority.push(m);
+    } else if (isHighShare) {
+      core.push(m);
+    } else if (isRising) {
+      rising.push(m);
+    } else {
+      low.push(m);
+    }
+  }
+
+  const byShareDesc = (a: ComputedChapterMetric, b: ComputedChapterMetric) =>
+    b.rangeShare - a.rangeShare ||
+    b.deltaPp - a.deltaPp ||
+    a.chapter.orderIndex - b.chapter.orderIndex ||
+    a.chapter.id - b.chapter.id;
+
+  const byMomentumDesc = (a: ComputedChapterMetric, b: ComputedChapterMetric) =>
+    b.deltaPp - a.deltaPp ||
+    b.rangeShare - a.rangeShare ||
+    a.chapter.orderIndex - b.chapter.orderIndex ||
+    a.chapter.id - b.chapter.id;
+
+  priority.sort(byShareDesc);
+  core.sort(byShareDesc);
+  rising.sort(byMomentumDesc);
+  low.sort(byShareDesc);
+
+  return { avgShare, priority, core, rising, low };
+}
+
