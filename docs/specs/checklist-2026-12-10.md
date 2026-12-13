@@ -63,7 +63,7 @@ F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62
 
 | 項目 | 誰 | effort | 規格 | worktree／分支 |
 |---|---|---|---|---|
-| 國考趨勢分析頁 | Neon | high | [exam-trends-plan](exam-trends-plan.md) | -d／neon-trends |
+| 國考趨勢分析頁 | Neon | high | [exam-trends-plan](exam-trends-plan.md) | -d／neon-trends（12-13 Neon B：待審，分支 neon-trends，commit 1161ae96，卡在 無，見 [回報](reports/report-trends.md)） |
 | L-1 筆記與 AI 開放準備（開關、U2b 教學頁、隱私頁） | Codex Astra | high | [launch-open-notes-ai](launch-open-notes-ai.md) | -h／codex-l1 |
 | 表格合併收尾 TM-1～3 | Neon | high | [table-merge-wrapup](table-merge-wrapup.md) | -c／neon-tm |
 | C-2 知識頁高風險檢查 | Neon | high | [c2-knowledge-check](c2-knowledge-check.md) | -s1／neon-c2（第 4 批） |
