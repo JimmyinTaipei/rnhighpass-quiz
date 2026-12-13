@@ -34,11 +34,11 @@ export function AskAI(props: Props) {
     <Panel {...props} key={status} status={status} />
   ) : (
     <div className="space-y-2 py-4 text-ui">
-      <strong>問 AI</strong>
-      <p className="text-ink-muted">先到設定頁貼上 Google AI Studio 金鑰（只存在這台裝置，換裝置要重貼）</p>
-      <LinkButton href="/settings#ai" variant="gray">
-        前往設定
-      </LinkButton>
+      <p className="text-ink-muted">先到設定頁貼上 Google AI Studio 金鑰</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <LinkButton href="/guide/ai-key" variant="plain">怎麼申請金鑰</LinkButton>
+        <LinkButton href="/settings#ai" variant="gray">前往設定</LinkButton>
+      </div>
     </div>
   );
 }

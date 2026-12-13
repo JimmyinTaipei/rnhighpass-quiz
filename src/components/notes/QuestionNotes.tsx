@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { Ellipsis, Pencil, Plus, Trash2 } from "lucide-react";
+import { Ellipsis, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { permissions } from "@/lib/notes/permissions";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Badge, Button, LinkButton } from "@/components/ui/primitives";
 import { Menu, Dialog, useToast } from "@/components/ui/overlays";
@@ -26,6 +28,11 @@ export default function QuestionNotes({
   id: string;
   question?: Question;
 }) {
+  const viewer = useViewer();
+  const canAsk = question && !store.preview && viewer.userId === store.owner &&
+    permissions(viewer).canUseAiScope("question");
+  // 首次展開才掛載，之後只隱藏，保留進行中的請求與未存回答。
+  const [aiPanel, setAiPanel] = useState<"initial" | "open" | "closed">("initial");
   const guest = store.owner === "guest" || store.preview?.state === "guest";
   const [data, setData] = useState<{ notes: Note[]; usage: Usage }>();
   const [editing, setEditing] = useState<string | null>(store.preview?.state === "editing" ? "1" : null);
@@ -79,6 +86,7 @@ export default function QuestionNotes({
   const { notes, usage } = data;
   const full = usage.bytes >= usage.quota;
   function edit(value: string | null) {
+    if (value !== null && aiPanel === "open") setAiPanel("closed");
     setEditing(value);
     setError("");
   }
@@ -209,13 +217,27 @@ export default function QuestionNotes({
               </LinkButton>
             </>
           )}
-          <Button variant="gray" icon={Plus} disabled={full || busy} onClick={() => edit("")}>
-            新增筆記
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="gray" size="lg" className="px-4" icon={Plus} disabled={full || busy} onClick={() => edit("")}>
+              新增筆記
+            </Button>
+            {canAsk && (
+              <Button
+                variant="gray"
+                size="lg"
+                className="px-4"
+                icon={Sparkles}
+                aria-expanded={aiPanel === "open"}
+                onClick={() => setAiPanel(aiPanel === "open" ? "closed" : "open")}
+              >
+                {aiPanel === "open" ? "收合 AI" : "問 AI"}
+              </Button>
+            )}
+          </div>
         </div>
       )}
-      {question && !store.preview && (
-        <div hidden={editing !== null}>
+      {canAsk && aiPanel !== "initial" && (
+        <div hidden={editing !== null || aiPanel !== "open"}>
           <AskAI
             uid={store.owner}
             question={question}
