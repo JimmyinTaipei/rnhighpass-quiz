@@ -50,3 +50,17 @@
 
 1. **真實 Supabase 登入態／正式寫入與離線補送實測**：依環境規範不改正式 Supabase、不跑 `next build`、不部署，故「真實登入跨帳號切換／`DeleteMyData` 實際執行後端 RPC」、「真實 `record_answer_events` 寫入確認後顯示『已移出錯題 N 題』」、「`NationalPlanForm` 真實提交後 `toast`」與「真實連線斷開／恢復的瀏覽器離線補送」以單元測試與本機 dev 預覽驗證；建議由 A 審核並於合併後或 E-3 操作走查階段以真實測試帳號實測。
 2. **整批未合併、未部署、未打勾**：`docs/specs/checklist.md` 第三節僅補上待審狀態行，停下來等候 A 審查三包 diff 與決定合併順序（涉及作答與個人資料清除路徑）。
+
+## 審查
+
+2026-12-13 A（審查與進度負責人，非製作者）。**UT-0、UT-1、UT-2 三包全部通過（附 E-3 真實帳號回歸條件，不擋合併 `main`）**。
+
+| 項目 | 結果 | 獨立核對摘要 |
+| --- | --- | --- |
+| `UT-0` D2 同組續答與資料清除 | **通過** | `POST /api/quiz/resume-questions` 僅讀靜態題庫、嚴格驗證 ID 與上限、0 cookie、`proxy.ts` 跳過 Supabase refresh；`DeleteMyData.tsx` 與 `logout-cleanup.ts` 正確整合 `clearResumableQuiz(userId)` 且未更動 L-1 權限與筆記清除；獨立重跑 `test-quiz-resume.ts` 10/10 全過 |
+| `UT-1` 模擬考 D1／D4 與七項改善 | **通過** | 抽查 `ut1-result-1440.png`，畫面字母與「原卷 X」、分數格式、「查看本卷詳解」與計分說明均符合規格；獨立重跑 `test-mock-exam-ut1.ts` 5/5 全過 |
+| `UT-2` D1／D3／D5 與七項改善 | **通過** | 抽查 `ut2-quiz-d1-1440.png`，選項原卷對照與詳解提示清楚；獨立重跑 `test-ut2.ts` 5/5 全過；`src/lib/notes/` 與 `src/lib/ai/` 0 異動 |
+| 護欄與 3,000 人用量 | **通過** | 獨立重跑 `check-ui.mjs`（0 新增）、`supabase-usage-audit.mjs --strict`（0 新增查詢，內容表 0）、`docs-sync-check.mjs` 全過 |
+
+**合併後回歸條件（併入 E-3 操作走查，不擋合併）**：
+1. 部署後以真實測試帳號實測：跨帳號切換與 `DeleteMyData` 清除、真實作答寫入後「已移出錯題 N 題」顯示、`NationalPlanForm` 提交 toast 與斷網補送。
