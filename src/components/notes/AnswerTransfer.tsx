@@ -72,8 +72,8 @@ export function AnswerTransfer({ destination, question, answer, max, disabled, c
           <Button variant="primary" loading={busy} disabled={disabled || !selected || tooLong} onClick={submit}>追加問答</Button>
         </>}>
         <div className="space-y-3">
-          <Select label="選擇筆記" value={id} disabled={busy} onChange={e => { select(e.target.value); setError(""); }}>
-            {notes.map(n => <option key={n.id} value={n.id}>{Array.from(plainNote(n.body)).slice(0, 30).join("")} · {updatedAt(n.updated_at)}</option>)}
+          <Select label="選擇筆記" hint={selected && updatedAt(selected.updated_at)} value={id} disabled={busy} onChange={e => { select(e.target.value); setError(""); }}>
+            {notes.map(n => <option key={n.id} value={n.id}>{Array.from(plainNote(n.body)).slice(0, 30).join("")}</option>)}
           </Select>
           <p>完整問答會加在筆記末尾，並標記「AI 產生」</p>
           {(tooLong || error) && <p role="alert" className="text-incorrect-ink">{tooLong ? shorten : error}</p>}

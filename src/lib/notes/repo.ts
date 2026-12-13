@@ -7,7 +7,19 @@ import { appendAnswer, plainNote } from "./format";
 import { estimate, type Limits, type Usage } from "./quota";
 
 export type FreeMeta = { title: string; subject: string | null };
-export type Note = { bg_color?: Background | null; pinned?: 0 | 1; title?: string | null; target_type: NoteType; id: string; target_id: string; subject: string | null; ai_generated?: 0 | 1; body: string; created_at: number; updated_at: number };
+export type Note = {
+  id: string;
+  target_type: NoteType;
+  target_id: string;
+  subject: string | null;
+  title?: string | null;
+  pinned?: 0 | 1;
+  bg_color?: Background | null;
+  ai_generated?: 0 | 1;
+  body: string;
+  created_at: number;
+  updated_at: number;
+};
 type Row = Omit<Note, "body"> & { body_gz: number[] | ArrayBuffer };
 type Counts = Pick<Usage, "bytes" | "count">;
 
@@ -141,7 +153,9 @@ export async function save(db: D1Database, user: string, raw: string, body: stri
 
 // 只取目標那一則。比對原始 BLOB、標題與時間，避免並行追加或編輯互相覆蓋。
 export async function appendAI(db: D1Database, user: string, type: NoteType, target: string, id: string, answer: string) {
-  if (typeof id !== "string" || !id || typeof answer !== "string" || !plainNote(answer).trim())
+  if (typeof answer !== "string" || new TextEncoder().encode(answer).length > 8192)
+    return { ok: false, reason: "too_long" } as const;
+  if (typeof id !== "string" || !id || !plainNote(answer).trim())
     return { ok: false, reason: "missing" } as const;
   const row = await db.prepare(`SELECT id,target_type,target_id,title,subject,pinned,bg_color,body_gz,created_at,updated_at
     FROM notes WHERE user_id=? AND target_type=? AND target_id=? AND id=?`)
@@ -187,7 +201,10 @@ export async function freeChoices(db: D1Database, user: string) {
   return choices;
 }
 
-export type MetaChange = { field: "bg_color"; value: Background | null } | { field: "pinned"; value: boolean } | { field: "subject"; value: string | null };
+export type MetaChange =
+  | { field: "bg_color"; value: Background | null }
+  | { field: "pinned"; value: boolean }
+  | { field: "subject"; value: string | null };
 
 export async function changeMeta(db: D1Database, user: string, type: NoteType, id: string, change: MetaChange) {
   if (typeof id !== "string" || !id) return null;
@@ -210,4 +227,39 @@ export async function remove(db: D1Database, user: string, id: string, type: Not
     usageQuery(db,user),
   ]);
   return deleted.results.length ? usage(await limitsFor(db,user),summary.results[0]) : null;
+}
+
+export type Category = Counts & { target_type: NoteType };
+export async function categories(db: D1Database, user: string) {
+  const rows = await db.prepare(`SELECT target_type,SUM(body_bytes) AS bytes,COUNT(*) AS count
+    FROM notes WHERE user_id=? GROUP BY target_type`).bind(user).all<Category>();
+  return rows.results;
+}
+
+export type Selection = { id: string; updated_at: number };
+export async function largestNotes(db: D1Database, user: string, type: NoteType | "", page: number) {
+  const query = db.prepare(`SELECT id,title,target_type,target_id,updated_at,body_bytes,body_gz FROM notes
+    WHERE user_id=? ${type ? "AND target_type=?" : ""}
+    ORDER BY body_bytes DESC,id LIMIT 21 OFFSET ?`);
+  const { results } = await query.bind(user, ...(type ? [type] : []), page * 20).all<Row & { body_bytes: number }>();
+  const items = await Promise.all(results.slice(0, 20).map(async row => ({
+    id: row.id, updated_at: row.updated_at, type: row.target_type, bytes: row.body_bytes,
+    target: row.target_id, title: row.title,
+    preview: Array.from(plainNote((await decode(row)).body).trim()).slice(0, 80).join(""),
+  })));
+  return { items, more: results.length > 20 };
+}
+
+export async function removeSelected(db: D1Database, user: string, selected: Selection[]) {
+  // 整批須屬於本人且版本未變。先固定命中集合，避免逐列觸發器影響判斷。
+  const targets = JSON.stringify(selected.map(({ id, updated_at }) => [id, updated_at]));
+  const write = db.prepare(`WITH matched AS MATERIALIZED (
+      SELECT n.id FROM json_each(?) j JOIN notes n ON n.id=json_extract(j.value,'$[0]')
+      WHERE n.user_id=? AND n.updated_at=json_extract(j.value,'$[1]')
+    )
+    DELETE FROM notes WHERE user_id=? AND id IN (SELECT id FROM matched)
+      AND (SELECT count(*) FROM matched)=? RETURNING id`).bind(targets, user, user, selected.length);
+  const limits = await limitsFor(db, user);
+  const [deleted, summary] = await db.batch<Counts>([write, usageQuery(db, user)]);
+  return deleted.results.length === selected.length ? usage(limits, summary.results[0]) : null;
 }

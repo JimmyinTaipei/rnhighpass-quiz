@@ -280,3 +280,57 @@ test("題目 AI 轉存自由筆記，保留來源與標記，清單隔離且關�
   session.dev = true;
   session.user = { id: "a" };
 });
+
+test("分類加總、最大筆記、批次跨帳號或過期整批拒絕、關閉後可刪本人資料", async () => {
+  const { getNoteCategories, getLargestNotes, deleteSelectedNotes, saveFreeNote, getNoteUsage } = mod.exports;
+  session.user = { id: "batch-a" };
+  const a = await saveNote("kb", slug, "一");
+  const b = await saveFreeNote({ title: "第二則", subject: null }, "abcdefghijklmnop");
+  session.user = { id: "batch-b" };
+  const c = await saveNote("table", pdf, "其他人的");
+  session.user = { id: "batch-a" };
+  session.dev = false;
+  queries = [];
+  const groups = await getNoteCategories();
+  assert.equal(queries.length, 1);
+  assert.doesNotMatch(queries[0], /body_gz/);
+  assert.equal(groups.rows.length, 2);
+  assert.equal(groups.rows.reduce((sum, row) => sum + row.bytes, 0), b.usage.bytes);
+  assert.equal((await getLargestNotes("", 0)).items[0].id, b.note.id);
+  assert.equal((await getLargestNotes("kb", 0)).items.length, 1);
+  for (const invalid of [[], [a.note, a.note], [a.note, c.note], [a.note, { ...b.note, updated_at: 0 }], [null]]) {
+    assert(!(await deleteSelectedNotes(invalid)).ok);
+    assert.equal((await getNoteUsage()).usage.count, 2);
+  }
+  const deleted = await deleteSelectedNotes([a.note, b.note]);
+  assert.equal(deleted.usage.count, 0);
+  assert.equal(deleted.usage.bytes, 0);
+  assert.deepEqual(await getNoteCategories(), denied);
+  session.user = { id: "batch-b" };
+  assert.equal((await getNoteUsage()).usage.count, 1);
+  assert.equal((await deleteSelectedNotes([c.note])).usage.count, 0);
+  session.user = null;
+  assert.deepEqual(await deleteSelectedNotes([b.note]), denied);
+  session.user = { id: "a" };
+  session.dev = true;
+});
+
+test("預設 1 MiB 與單則 8 KiB 邊界含標題，超額追加不動原文與用量", async () => {
+  session.user = { id: "limits" };
+  const { saveFreeNote, transferQuestionAnswer, getNoteUsage, getNotePage } = mod.exports;
+  const meta = { title: "字", subject: null };
+  const full = await saveFreeNote(meta, "x".repeat(8189));
+  assert.equal(full.usage.max, 8192);
+  assert.equal(full.usage.quota, 1048576);
+  assert.equal((await saveFreeNote(meta, "x".repeat(8190))).reason, "too_long");
+  const add = id => transferQuestionAnswer("113-2_MS_012", "AI 回答", { id });
+  assert.equal((await add(full.note.id)).reason, "too_long");
+  const small = await saveFreeNote(meta, "原文");
+  // 在記憶體 SQLite 製造其他筆記占滿額度的帳戶狀態。
+  sql.prepare("UPDATE note_usage SET bytes=? WHERE user_id=?").run(1048576, "limits");
+  assert.equal((await add(small.note.id)).reason, "quota");
+  assert.equal((await getNoteUsage()).usage.bytes, 1048576);
+  const page = await getNotePage({ subject: "", text: "原文", page: 1 });
+  assert.equal(page.result.rows[0].preview, "原文");
+  session.user = { id: "a" };
+});

@@ -16,6 +16,7 @@ import type { FreeMeta, MetaChange, Note } from "@/lib/notes/repo";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
 import { useNotesStore } from "./NotesProvider";
 import { updatedAt } from "./NoteBody";
+import { SpaceManager } from "./SpaceManager";
 import { Quota } from "./Quota";
 
 const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
@@ -81,10 +82,15 @@ export function NotesBook({
   const visible = noteTypes.filter(type => editable.includes(type) || result?.sourceCounts[type]);
   const readOnly = visible.filter(type => !editable.includes(type));
 
+  const archivedEmpty = !demo && !editable.length && !usage.count;
   useEffect(() => {
     let live = true;
     async function load() {
       try {
+        if (archivedEmpty) {
+          if (live) setLoaded({ filter, result: withNoteTitles(notePage([], filter), new Map()) });
+          return;
+        }
         const response = demo
           ? { ok: true, result: withNoteTitles(notePage(demo.notes, filter), demo.sources) }
           : await getNotePage(filter);
@@ -98,7 +104,7 @@ export function NotesBook({
       live = false;
       clearTimeout(timer);
     };
-  }, [filter, demo]);
+  }, [filter, demo, archivedEmpty]);
 
   function change(next: Partial<Filter>) {
     const updated = { ...filter, page: 1, ...next };
@@ -215,8 +221,10 @@ export function NotesBook({
       link.download = file.filename;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
+      return true;
     } catch {
       toast("匯出失敗，請確認登入和網路連線後再試", { tone: "error" });
+      return false;
     } finally {
       setDownloading(false);
     }
@@ -245,6 +253,12 @@ export function NotesBook({
         <div className="min-w-0 flex-auto">
           <Quota usage={usage} />
         </div>
+        {!demo && <SpaceManager usage={usage} disabled={locked || !current || downloading || archivedEmpty}
+          visible={visible} download={download} onDeleted={summary => {
+            setUsage(summary);
+            store?.invalidateBook();
+            change({ source: "", subject: "", text: "" });
+          }} />}
         <Button
           icon={Download}
           loading={downloading}
@@ -260,7 +274,7 @@ export function NotesBook({
           cancel={() => setEditing(undefined)} save={create} />
       ) : editable.includes("free") && (
         <div className="flex justify-end">
-          <Button variant="primary" icon={Plus} disabled={locked || usage.bytes >= usage.quota}
+          <Button variant={editing ? "gray" : "primary"} icon={Plus} disabled={locked || usage.bytes >= usage.quota}
             onClick={() => { setEditing("new"); setError(""); }}>新增自由筆記</Button>
         </div>
       )}

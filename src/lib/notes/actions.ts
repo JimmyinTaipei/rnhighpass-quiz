@@ -3,7 +3,11 @@
 import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
-import { freeChoices, appendAI, type MetaChange, changeMeta, type FreeMeta, pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
+import {
+  appendAI, categories, changeMeta, freeChoices, largestNotes, notedIds, pageSummary,
+  readNotes, readUsage, remove, removeSelected, save,
+  type FreeMeta, type MetaChange, type Selection,
+} from "./repo";
 
 export async function getMyNotedQuestionIds() {
   return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
@@ -131,5 +135,32 @@ export async function downloadNotes() {
     if (!rights.canUseAnyNotes && !notes.length) return { ok: false, reason: "not_allowed" } as const;
     const { exportNotes } = await import("./export");
     return { ok: true, ...(await exportNotes(notes)) } as const;
+  });
+}
+
+export async function getNoteCategories() {
+  return withNotesAccount(async (db, user, rights) => {
+    const rows = await categories(db, user);
+    if (!rights.canUseAnyNotes && !rows.length) return denied;
+    return { ok: true, rows } as const;
+  });
+}
+
+export async function getLargestNotes(type: NoteType | "", page: number) {
+  if ((type !== "" && !isNoteType(type)) || !Number.isSafeInteger(page) || page < 0 || page > 100000) return invalid;
+  return withNotesAccount(async (db, user, rights) => {
+    const result = await largestNotes(db, user, type, page);
+    if (!rights.canUseAnyNotes && !result.items.length) return denied;
+    return { ok: true, ...result } as const;
+  });
+}
+
+export async function deleteSelectedNotes(selected: Selection[]) {
+  if (!Array.isArray(selected) || !selected.length || selected.length > 20 ||
+    selected.some(item => typeof item?.id !== "string" || !item.id || item.id.length > 80 || !Number.isSafeInteger(item.updated_at)) ||
+    new Set(selected.map(item => item.id)).size !== selected.length) return invalid;
+  return withNotesAccount(async (db, user) => {
+    const usage = await removeSelected(db, user, selected);
+    return usage ? { ok: true, usage } as const : denied;
   });
 }
