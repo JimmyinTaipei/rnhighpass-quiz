@@ -1,5 +1,6 @@
 "use client";
 
+import { permissions } from "@/lib/notes/permissions";
 import {
   createContext,
   useContext,
@@ -14,7 +15,6 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
-import { NOTES_PUBLIC } from "@/lib/notes/config";
 import { getMyNotedQuestionIds, getQuestionNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
 import type { Note } from "@/lib/notes/repo";
@@ -76,6 +76,10 @@ function makeStore(owner: string, preview?: Preview) {
       }
       return request;
     },
+    syncBook(id: string, notes: Note[], usage: Usage) {
+      // 收藏本切換分頁不換路徑。已有題號快取才更新，不能用單題取代整份索引。
+      if (summary) this.update(id, notes, usage);
+    },
     update(id: string, notes: Note[], usage: Usage) {
       bodies.set(id, Promise.resolve(notes));
       if (notes.length) ids.add(id);
@@ -89,18 +93,21 @@ function makeStore(owner: string, preview?: Preview) {
 export type Store = ReturnType<typeof makeStore>;
 const Context = createContext<Store | null>(null);
 
+export function useNotesStore() {
+  return useContext(Context);
+}
+
 export function NotesProvider({ children, demo }: { children: ReactNode; demo?: Preview }) {
   const viewer = useViewer();
   const path = usePathname();
+  const rights = permissions(viewer);
   const owner = demo
     ? "preview"
     : viewer.loading
       ? null
-      : NOTES_PUBLIC
-        ? (viewer.userId ?? "guest")
-        : viewer.devMode && viewer.admin
-          ? viewer.userId
-          : null;
+      : rights.canUseNotesScope("question")
+        ? viewer.userId
+        : rights.showLogin("question") ? "guest" : null;
   // 切帳號或換頁時丟掉快取，不重掛底下的作答元件
   const key = owner && owner + ":" + path;
   const store = useMemo(() => (owner && key ? makeStore(owner, demo) : null), [owner, key, demo]);

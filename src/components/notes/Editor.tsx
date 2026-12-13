@@ -163,7 +163,7 @@ export default function Editor({
   busy: boolean;
   onSave: (body: string) => void;
   cancel: () => void;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);

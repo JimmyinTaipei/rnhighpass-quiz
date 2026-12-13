@@ -1,11 +1,12 @@
 import { Card, LinkButton, SectionTitle } from "@/components/ui/primitives";
-import { canUseNotes } from "@/lib/notes/access";
+import { canUseAnyNotes } from "@/lib/notes/access";
 import { getNoteUsage } from "@/lib/notes/actions";
+import { ArchivedData } from "./ArchivedData";
 import { AISettings } from "./AISettings";
 import { Quota } from "./Quota";
 
 export async function SettingsQuota() {
-  if (!(await canUseNotes())) return null;
+  if (!(await canUseAnyNotes())) return <ArchivedData />;
   const summary = await getNoteUsage().catch(() => null);
   if (summary && !summary.ok) return null;
   return (

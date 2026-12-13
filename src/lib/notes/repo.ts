@@ -84,7 +84,7 @@ export async function save(db: D1Database, user: string, target: string, body: s
   const current = usage(limits,summary.results[0]);
   const row = changed.results[0];
   if (!row) {
-    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_id=? AND id=?")
+    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_type='question' AND target_id=? AND id=?")
       .bind(user,target,id).first()) return { ok:false, reason:"missing" } as const;
     return { ok:false, reason:"quota", usage:current, remaining:estimate(current).remaining } as const;
   }
@@ -93,9 +93,9 @@ export async function save(db: D1Database, user: string, target: string, body: s
 }
 
 export async function remove(db: D1Database, user: string, id: string) {
-  const [,summary] = await db.batch<Counts>([
-    db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type='question'").bind(user,id),
+  const [deleted,summary] = await db.batch<Counts>([
+    db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type='question' RETURNING id").bind(user,id),
     usageQuery(db,user),
   ]);
-  return usage(await limitsFor(db,user),summary.results[0]);
+  return deleted.results.length ? usage(await limitsFor(db,user),summary.results[0]) : null;
 }

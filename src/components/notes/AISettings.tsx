@@ -1,8 +1,9 @@
 "use client";
 
+import { permissions } from "@/lib/notes/permissions";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { Button, Card, Checkbox, SectionTitle, TextField } from "@/components/ui/primitives";
+import { Button, Card, Checkbox, LinkButton, SectionTitle, TextField } from "@/components/ui/primitives";
 import { Segmented } from "@/components/ui/controls";
 import { Dialog } from "@/components/ui/overlays";
 import { AI_MODELS, price, type Mode } from "@/lib/ai/config";
@@ -11,7 +12,7 @@ import { snapshot, subscribeUsage, summary, updateUsage } from "@/lib/ai/usage";
 
 export function AISettings() {
   const viewer = useViewer();
-  if (viewer.loading || !viewer.userId || !viewer.admin || !viewer.devMode) return null;
+  if (viewer.loading || !viewer.userId || !permissions(viewer).canUseAnyAi) return null;
   return <Settings key={viewer.userId} uid={viewer.userId} />;
 }
 
@@ -48,10 +49,12 @@ function Settings({ uid }: { uid: string }) {
       <SectionTitle className="px-1">AI 問答（用你自己的 Google 金鑰）</SectionTitle>
       <Card as="div" padding="sm" className="space-y-4 text-ui">
         <div className="space-y-2">
+          <p className="font-medium text-warning-ink">Google AI Studio 限年滿 18 歲使用。未滿 18 歲（例如五專低年級同學）請勿申請或啟用此功能</p>
           <div className="flex flex-wrap justify-between gap-1">
             <strong>Google AI Studio 金鑰</strong>
             <span className="text-ink-muted">{status ? "••••" + status.slice(-4) : "未設定"}</span>
           </div>
+          <LinkButton variant="plain" href="/guide/ai-key">怎麼申請金鑰</LinkButton>
           <TextField
             ref={input}
             type="password"
@@ -170,7 +173,8 @@ function Settings({ uid }: { uid: string }) {
         }
       >
         <div className="max-h-[55dvh] space-y-3 overflow-y-auto">
-          <p>本功能限年滿 18 歲使用。不啟用也能做題、看詳解和寫筆記。</p>
+          <LinkButton variant="plain" href="/guide/ai-key">怎麼申請金鑰</LinkButton>
+          <p>這是選用的進階工具。未滿 18 歲（例如五專低年級同學）請勿申請或啟用。不啟用也能做題、看詳解和寫筆記</p>
           <p>
             請自行管理金鑰、額度和付款。Google
             按專案與用量計費，估價可能低於實付金額。多保命不另收費，也無法個別處理 Google
@@ -178,7 +182,7 @@ function Settings({ uid }: { uid: string }) {
           </p>
           <p>
             金鑰只存在這台裝置。題目、詳解和提問由瀏覽器直接傳給
-            Google，免費服務的內容可能用於產品改善及人工審閱。請勿輸入病人資料、個資或機密。按「存進筆記」後，問題與回答會存入網站帳號。
+            Google，免費服務的內容可能用於產品改善及人工審閱。請勿輸入病人資料、個資或機密。只有你選擇儲存的問答內容會存入網站帳號。
           </p>
           <p>
             AI 可能答錯，請以考選部公布答案為準並核對教材。僅供考試學習，不可用於臨床照護或醫療決策。Google

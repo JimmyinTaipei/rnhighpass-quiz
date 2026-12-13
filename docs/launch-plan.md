@@ -11,9 +11,9 @@
 |---|---|
 | 發布日 | **目標 2027-01-01**；保留既有 **12/20 功能凍結**（12/20 後使用者或測試者提出的新功能與改善由 A 另行確認安排） |
 | 線上版本 | **577fa546**（12-13：U2a AI 問答存進筆記（dev mode）、F-3b 科目色、39-B2）；前一版 6c5b0f77（G-1b 訪客臨時測驗）。更早的版本串見封存檔 |
-| main 已合併、未部署 | U2a-2（問 AI 提示詞依 Neon 審查修正） |
+| main 已合併、未部署 | U2a-2（問 AI 提示詞修正）、筆記與 AI 第一階段（`L-1`, `N-2a`～`N-2d`，所有公開開關維持 `false`） |
 | 等 A 審、合併 | Neon 三條：`neon-c2`（C-2 知識頁 95 篇 310 條）、`neon-tm`（表格合併收尾 +26 對）、`neon-trends`（國考趨勢頁 `/exams/trends`） |
-| 製作中 | Astra high：筆記與 AI 第一階段（`L-1`, `N-2a`～`N-2d`，[notes-phase-1](specs/notes-phase-1.md)） |
+| 製作中 | 待開工：Duet UT-0～2（Neon）；筆記第二階段待 12-15 `neon-c2`/`tm` 合併後開工 |
 | 正式網址 | `quiz.rnhighpass.com`；封測期間 noindex（第四節發布當天拿掉） |
 | 資料庫 | Supabase 18 MB（上限 500 MB），migration 到 0028；筆記在 D1、AI 不經伺服器，都不增加 Supabase 用量（[capacity-tiers](specs/capacity-tiers.md)） |
 | 已上線的大項 | S1 題目靜態化、D 線國考模式、R1–R3 總檢查與修正、W1 錯題標記、作答事件化（0028）、U1 個人筆記與 U2a AI 問答（dev mode）、G-1 訪客臨時測驗、39 疾病索引、F-1 整卷作答方式 |
@@ -23,7 +23,7 @@
 
 | # | 什麼時候 | 誰 | 做什麼 | 狀態 |
 |---|---|---|---|---|
-| 1 | 進行中（最優先） | Astra high → A 審 | **筆記與 AI 第一階段**（`L-1`～`N-2d`）→ A 審（牽涉權限與資料讀寫，必非製作者審）→ 合併 | 🔧 |
+| 1 | 12-13 完成 | Astra high → A 審 | **筆記與 AI 第一階段**（`L-1`～`N-2d`）→ A 獨立審查通過 → 已合併 `main`（待部署） | ✅ |
 | 2 | 12-15（週二） | Opus (A) | **Neon 三條深入審查**：C-2 抽查 64 條＋4 條新法規日期查證 → 依序合併 `neon-c2` → `neon-tm` → `neon-trends`，每合一條重跑靜態匯出 → `check-links.mjs` → 部署（同步帶出 U2a-2 與第一階段） | ⬜ |
 | 3 | 與 1 錯開本機執行（1 優先用共用檔與 dev server） | Neon high／medium | **[Duet 使用者測試修正](specs/duet-ut-2026-12-13.md)**：依序 `UT-0`（high，同組續答 P0）→ `UT-1`（medium，國考模擬）→ `UT-2`（high，刷題與複習）→ A 審合併 | ⬜ |
 | 4 | 1 部署後盡早 | 使用者＋A | **第一階段 `L-2` 驗收**：使用者真金鑰實測 U2a、正式站 CSP Console 驗證（決定 `CSP_ENFORCE`）、18 歲與條款拍板 | ⬜ |

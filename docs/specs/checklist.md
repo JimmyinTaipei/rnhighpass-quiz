@@ -13,7 +13,7 @@
 | 國考趨勢分析頁 | Neon | high | [exam-trends-plan](exam-trends-plan.md) | -d／neon-trends | ✅ 做完 2e984b7f，等 A 審（12-15） |
 | 表格合併收尾 TM-1～3 | Neon | high | [table-merge-wrapup](table-merge-wrapup.md) | -c／neon-tm | ✅ 做完 9a74140c，等 A 審（12-15）；22 張等 C-2 合併後再做 |
 | C-2 知識頁高風險檢查 | Neon | high | [c2-knowledge-check](c2-knowledge-check.md) | -s1／neon-c2 | ✅ 全 10 批 95 篇做完 a4ba7fc9，等 A 深入審（12-15） |
-| 筆記第一階段（`L-1`, `N-2a`～`N-2d`） | Codex Astra | high | [launch-open-notes-ai](launch-open-notes-ai.md)／[notes-phase-1](notes-phase-1.md) | -h／codex-n2d (`86f32b5b`) | ✅ A 獨立審查通過，待合併 `main` |
+| 筆記第一階段（`L-1`, `N-2a`～`N-2d`） | Codex Astra | high | [launch-open-notes-ai](launch-open-notes-ai.md)／[notes-phase-1](notes-phase-1.md) | -h／codex-n2d（已移除） | ✅ 12-13 A 審通過並合併 `main`（待部署） |
 | 發布前程式檢測（只記錄） | Codex Astra | high | 交辦提示詞第 3 節 | 不需要 | ⬜ 等「功能做完了」 |
 | E-3 操作走查 | Neon | medium | external-review 第三節＋本檔第四節 | 不需要 | ⬜ 等程式檢測修完 |
 
@@ -49,12 +49,12 @@
 
 > 2026-12-13 使用者重新定案：正式發布目標 2027/1/1，保留 12/20 功能凍結規定（凍結後新需求由 A 另行確認安排）。個人筆記盡量於發布前完成並開放，題目 AI 維持發布時開放規劃，知識庫／表格 AI 與螢光筆提前於 DEV 製作驗收。每階段可獨立驗收。
 
-### 第一階段：現有題目筆記完善與公開準備（[notes-phase-1](notes-phase-1.md)，A 獨立審查通過，待合併 `main`）
-- [ ] `L-1`：雙總開關＋按來源獨立公開控制、伺服器驗證、U2b 金鑰教學頁、隱私頁（12-13 A 審通過，分支 `codex-l1` `145d11c5`＋補件 `3287dbb8`，待合併）
-- [ ] `N-2a`：題目 AI 預設收合、與新增筆記並列（12-13 A 審通過，分支 `codex-n2a` `d86fedd4`，待合併）
-- [ ] `N-2b`：AI 回答複製全文、選取部分儲存、編輯後儲存（12-13 A 審通過，分支 `codex-n2b` `4daf3186`，待合併）
-- [ ] `N-2c`：個人及 AI 筆記刪除、確認與來源標示完善（12-13 A 審通過，分支 `codex-n2c` `8263cc72`，待合併）
-- [ ] `N-2d`：收藏本直接編輯與刪除筆記（12-13 A 審通過，分支 `codex-n2d` `d1788297`＋`86f32b5b`，待合併）
+### 第一階段：現有題目筆記完善與公開準備（[notes-phase-1](notes-phase-1.md)，✅ 五包已合併 `main`，待部署與 `L-2` 驗收）
+- [x] `L-1`：雙總開關＋按來源獨立公開控制、伺服器驗證、U2b 金鑰教學頁、隱私頁（12-13 A 審通過，已合併 `main`，原分支 `codex-l1` `145d11c5`＋補件 `3287dbb8`）
+- [x] `N-2a`：題目 AI 預設收合、與新增筆記並列（12-13 A 審通過，已合併 `main`，`d86fedd4`）
+- [x] `N-2b`：AI 回答複製全文、選取部分儲存、編輯後儲存（12-13 A 審通過，已合併 `main`，`4daf3186`）
+- [x] `N-2c`：個人及 AI 筆記刪除、確認與來源標示完善（12-13 A 審通過，已合併 `main`，`8263cc72`）
+- [x] `N-2d`：收藏本直接編輯與刪除筆記（12-13 A 審通過，已合併 `main`，`d1788297`＋`86f32b5b`）
 - [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP 驗證（`CSP_ENFORCE`）、條款與公開前總驗收（A＋使用者簽核）
 
 ### 第二階段：知識庫與表格筆記（[notes-phase-2](notes-phase-2.md)，建議 `neon-c2`／`neon-tm` 合併後整合）

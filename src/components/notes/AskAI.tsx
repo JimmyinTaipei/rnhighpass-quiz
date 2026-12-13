@@ -1,9 +1,11 @@
 "use client";
 
+import { permissions } from "@/lib/notes/permissions";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button, Checkbox, LinkButton, Textarea } from "@/components/ui/primitives";
 import { Segmented } from "@/components/ui/controls";
-import { Dialog } from "@/components/ui/overlays";
+import dynamic from "next/dynamic";
+import { Dialog, useToast } from "@/components/ui/overlays";
 import { AI_MODELS, price, type Mode } from "@/lib/ai/config";
 import { keyStatus, subscribeKey, skipNeonConfirm, rememberNeon } from "@/lib/ai/key-store";
 import { defaultQuestionFor, maxQuestion, shortcuts } from "@/lib/ai/prompt";
@@ -18,6 +20,8 @@ type Props = {
   question: Question;
   busy: boolean;
   full: boolean;
+  quotaError: boolean;
+  max: number;
   save: (body: string) => Promise<boolean | undefined>;
 };
 export function AskAI(props: Props) {
@@ -28,21 +32,21 @@ export function AskAI(props: Props) {
     () => "",
   );
   // U1 若先開放給學生，AI 仍須等另行審核。
-  if (!viewer.admin || !viewer.devMode || viewer.userId !== props.uid) return null;
+  if (!permissions(viewer).canUseAiScope("question") || viewer.userId !== props.uid) return null;
   return status ? (
     <Panel {...props} key={status} status={status} />
   ) : (
     <div className="space-y-2 py-4 text-ui">
-      <strong>問 AI</strong>
-      <p className="text-ink-muted">先到設定頁貼上 Google AI Studio 金鑰（只存在這台裝置，換裝置要重貼）</p>
-      <LinkButton href="/settings#ai" variant="gray">
-        前往設定
-      </LinkButton>
+      <p className="text-ink-muted">先到設定頁貼上 Google AI Studio 金鑰</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <LinkButton href="/guide/ai-key" variant="plain">怎麼申請金鑰</LinkButton>
+        <LinkButton href="/settings#ai" variant="gray">前往設定</LinkButton>
+      </div>
     </div>
   );
 }
 
-function Panel({ uid, question, busy, full, save, status }: Props & { status: string }) {
+function Panel({ uid, question, busy, full, quotaError, max, save, status }: Props & { status: string }) {
   const defaultQuestion = defaultQuestionFor(question.answer);
   const [mode, setMode] = useState<Mode>(() => summary(snapshot(uid)).mode);
   const [text, setText] = useState("");
@@ -160,7 +164,16 @@ function Panel({ uid, question, busy, full, save, status }: Props & { status: st
           {reply.answer && (
             <>
               <p className="font-medium [overflow-wrap:anywhere]">{reply.question}</p>
-              <NoteBody body={reply.answer} />
+              <Answer
+                answer={reply.answer}
+                question={reply.question}
+                busy={busy}
+                full={full}
+                max={max}
+                save={save}
+                close={close}
+                retry={() => void send()}
+              />
             </>
           )}
           {(reply.answer || reply.micro !== undefined) && (
@@ -176,35 +189,13 @@ function Panel({ uid, question, busy, full, save, status }: Props & { status: st
               {reply.warning}
             </p>
           )}
-          {reply.answer && (
-            <>
-              {full && (
-                <div role="alert" className="text-incorrect-ink">
-                  筆記空間已滿，可以到收藏本匯出舊筆記後刪除
-                  <LinkButton href="/favorites?tab=notes" variant="plain">
-                    前往收藏本
-                  </LinkButton>
-                </div>
-              )}
-              <div className="flex flex-wrap justify-end gap-2">
-                <Button variant="plain" disabled={busy} onClick={close}>
-                  關閉
-                </Button>
-                <Button variant="gray" disabled={busy} onClick={() => void send()}>
-                  再問一次
-                </Button>
-                <Button
-                  variant="primary"
-                  disabled={full || busy}
-                  loading={busy}
-                  onClick={async () => {
-                    if (await save("**問：**" + reply.question + "\n\n" + reply.answer)) close();
-                  }}
-                >
-                  存進筆記
-                </Button>
-              </div>
-            </>
+          {reply.answer && (full || quotaError) && (
+            <div role="alert" className="text-incorrect-ink">
+              筆記空間不足，請縮短內容或到收藏本匯出舊筆記後刪除
+              <LinkButton href="/favorites?tab=notes" variant="plain">
+                前往收藏本
+              </LinkButton>
+            </div>
           )}
         </div>
       )}
@@ -235,5 +226,93 @@ function Panel({ uid, question, busy, full, save, status }: Props & { status: st
         />
       </Dialog>
     </section>
+  );
+}
+
+const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
+
+function Answer({
+  answer, question, busy, full, max, save, close, retry,
+}: Pick<Props, "busy" | "full" | "max" | "save"> & {
+  answer: string;
+  question: string;
+  close: () => void;
+  retry: () => void;
+}) {
+  const toast = useToast();
+  const content = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState("");
+  const [editing, setEditing] = useState(false);
+  const header = "**問：**" + question + "\n\n";
+
+  useEffect(() => {
+    if (editing) return;
+    function readSelection() {
+      const selection = window.getSelection();
+      const inside = selection?.rangeCount === 1 && !selection.isCollapsed &&
+        content.current?.contains(selection.getRangeAt(0).commonAncestorContainer);
+      setSelected(inside ? selection.toString().trim() : "");
+    }
+    document.addEventListener("selectionchange", readSelection);
+    return () => document.removeEventListener("selectionchange", readSelection);
+  }, [editing]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(answer);
+      toast("已複製回答");
+    } catch {
+      toast("無法自動複製，請選取回答後手動複製", { tone: "error" });
+    }
+  }
+
+  async function store(body: string) {
+    if (!busy && !full && await save(body)) close();
+  }
+
+  if (editing) {
+    return (
+      <Editor
+        initial={header + answer}
+        max={max}
+        busy={busy}
+        cancel={() => setEditing(false)}
+        onSave={store}
+      />
+    );
+  }
+
+  return (
+    <>
+      <div ref={content} data-answer className="select-text">
+        <NoteBody body={answer} />
+      </div>
+      <div className="flex flex-wrap justify-end gap-x-2 gap-y-4">
+        <Button variant="plain" disabled={busy} onClick={close}>關閉</Button>
+        <Button variant="gray" disabled={busy} onClick={retry}>再問一次</Button>
+        <Button variant="gray" onClick={copy}>複製全文</Button>
+        <Button
+          variant="gray"
+          disabled={full || busy || !selected}
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={() => void store(header + selected)}
+        >
+          儲存選取
+        </Button>
+        <Button
+          variant="gray"
+          disabled={full || busy}
+          onClick={() => {
+            setSelected("");
+            setEditing(true);
+          }}
+        >
+          編輯後儲存
+        </Button>
+        <Button variant="primary" disabled={full || busy} loading={busy} onClick={() => void store(header + answer)}>
+          存進筆記
+        </Button>
+      </div>
+    </>
   );
 }

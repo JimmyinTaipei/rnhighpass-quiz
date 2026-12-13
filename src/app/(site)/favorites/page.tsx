@@ -1,4 +1,5 @@
-import { canUseNotes } from "@/lib/notes/access";
+import { getNoteUsage } from "@/lib/notes/actions";
+import { canUseAnyNotes } from "@/lib/notes/access";
 import { BookSection } from "@/components/notes/BookSection";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
@@ -59,7 +60,10 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const searchParams = await props.searchParams;
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
-  const notesEnabled = await canUseNotes();
+  const open = await canUseAnyNotes();
+  // 關閉時只在使用者明確前往已存筆記時讀取，沿用 BookSection 原本的額度查詢。
+  const existing = !open && rawTab === "notes" ? await getNoteUsage() : undefined;
+  const notesEnabled = open || existing?.ok;
   const activeTab = notesEnabled && rawTab === "notes" ? "notes" : parseFavoriteTab(rawTab);
 
   const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([
@@ -155,7 +159,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
 
         <div role="tabpanel" aria-labelledby={`favorites-tab-${activeTab}`}>
           {activeTab === "notes" ? (
-            <BookSection subjects={subjects} subject={requested} page={Number(searchParams.g)} />
+            <BookSection existing={existing} subjects={subjects} subject={requested} page={Number(searchParams.g)} />
           ) : activeTab === "tables" ? (
             <>
               <p className="mb-4 text-meta text-ink-muted">
