@@ -442,7 +442,7 @@ references:
 | **SGLT2i**（empagliflozin、dapagliflozin） | 2a | **I** | **I**（不論 EF） |
 | **MRA**(spironolactone;finerenone) | 2b | IIa（特定病人） | **I**（類固醇或非類固醇 MRA，不論 EF） |
 | ARNI / ARB | 2b | IIa（特定病人） | IIb(ACEI/ARB/ARNI) |
-| **GLP-1 RA**（semaglutide、tirzepatide） | 未提及（指引早於試驗） | 僅介紹 STEP-HFpEF 試驗 | **IIa**:LVEF ≥ 45% 且 BMI ≥ 30，改善體重、活動力與生活品質 |
+| **GLP-1 RA**（semaglutide、tirzepatide） | 未提及（指引早於試驗） | 肥胖者減重藥物 **I**(LOE B) | **IIa**:LVEF ≥ 45% 且 BMI ≥ 30，改善體重、活動力與生活品質 |
 
 :::
 
@@ -565,7 +565,8 @@ references:
 - **限水**：只在**嚴重心衰竭或低血鈉**時限制
   1. 每日約 **1.5–2 L**（包含湯、飲料、水果中的水分）
   2. ESC：急性失代償期「攝水量少於尿量」；低血鈉者個別評估是否限水（來源：[2026 ESC 心衰竭指引](https://doi.org/10.1093/eurheartj/ehag100) p.48）
-  3. 口渴時可含冰塊、嚼口香糖、小杯子分次喝
+  3. 2022 AHA/ACC/HFSA 僅對末期心衰竭併低血鈉列可考慮(Class 2b)，2025 FRESH-UP 試驗亦顯示穩定慢性心衰竭常規限水（≤ 1.5 L/天）無額外益處且增加口渴不適，一般穩定病人不需常規嚴格限水（來源：[FRESH-UP, *Nature Medicine* 2025](https://doi.org/10.1038/s41591-025-03628-4)）
+  4. 口渴時可含冰塊、嚼口香糖、小杯子分次喝
 - **少量多餐**、易消化；維持理想體重，但注意**心因性惡病質**（營養不良）
 - 使用 ACEI/ARB/ARNI/MRA 者避免**代鹽**（氯化鉀）與大量高鉀食物；使用排鉀利尿劑與毛地黃者則要**攝取足夠的鉀**（香蕉、柑橘、深綠色蔬菜）——要依自己的藥物與血鉀值判斷
 - **限酒**（酒精性心肌病變者應戒酒）、戒菸（一氧化碳與血紅素結合，降低攜氧能力、增加心肌耗氧）

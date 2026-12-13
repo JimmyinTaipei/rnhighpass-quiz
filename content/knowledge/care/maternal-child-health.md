@@ -128,7 +128,7 @@ references:
 
 :::
 
-- WHO 2025 年全球目標：6 個月以下**純母乳哺育率 ≥ 50%**（107-1 題）
+- WHO 全球營養目標：6 個月以下**純母乳哺育率 2025 年目標為 ≥ 50%**（107-1_PC_051、108-2_OP_054 考點）；WHA78 (2025) 已展延並上調至 **2030 年 ≥ 60%**（來源：[WHO Global Nutrition Targets](https://www.who.int/)）
 - 母乳哺育降低兒童肥胖風險，**不因擔心嬰兒過重而提早停餵**（115-1 題，見 [[family-nursing#nursing-process]]）
 
 :::table{#kb-maternal-child-health-breastfeeding-ff030cbd title="婦幼衛生｜母乳哺育與母嬰親善：哺乳法規／內容"}

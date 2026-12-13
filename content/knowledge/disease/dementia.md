@@ -229,7 +229,7 @@ references:
 
 ## 治療 {#treatment}
 
-1. **藥物**：輕中度用乙醯膽鹼酯酶抑制劑，中重度用 memantine，都只能延緩症狀，見 [[anti-dementia-drugs]]
+1. **藥物**：傳統症狀治療為輕中度用乙醯膽鹼酯酶抑制劑（donepezil 亦用於重度）、中重度用 memantine，皆屬延緩症狀而非治癒；新一代疾病修飾抗類澱粉蛋白單株抗體（lecanemab、donanemab）台灣已於 2025 年核准用於早期阿茲海默症自費施打（截至 2026 年暫未納健保），詳見 [[anti-dementia-drugs]]
 2. **非藥物介入**
    1. **現實導向**：時鐘、日曆、明顯標示，隨時提供人時地的訊息
    2. **懷舊治療**：翻閱相簿、談過去成功的經驗，提升自尊（見 [[group-family-therapy#group-types]]）

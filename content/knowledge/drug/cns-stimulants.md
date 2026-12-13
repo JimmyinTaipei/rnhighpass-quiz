@@ -46,7 +46,7 @@ references:
 - methylphenidate(Ritalin)屬**中樞神經興奮劑**，不是情緒穩定劑、抗癲癇或抗憂鬱劑
 - methylphenidate 可**促進多巴胺釋放**（107-1-精社-32 答案；主要機轉是抑制多巴胺與正腎上腺素回收）；常見副作用是**心跳加快與血壓升高**（不是血壓降低）、**食慾不振**、失眠
 - **服藥時間**：早上或早餐後，**不是傍晚至夜間**；寒暑假或放假時**可經醫師評估暫停**（藥物假期），不是「每 2 個月固定停一次」，也不是「絕對不能停」
-- **atomoxetine、dextroamphetamine、methylphenidate** 都可治療 ADHD；**theophylline 不行**
+- **atomoxetine 屬非興奮劑**（選擇性正腎上腺素再回收抑制劑），與中樞神經興奮劑 **dextroamphetamine、methylphenidate** 都可治療 ADHD，**theophylline 不行**（⚠️ 國考舊題瑕疵提醒：114-3_OP_026 正解 (D) 誤將 atomoxetine 並列於中樞神經興奮劑舉例中，該題係以刪去法作答，藥理分類仍以非興奮劑為準）
 - **咖啡因**的作用標的是**腺苷(adenosine)受體**；也是**磷酸雙酯酶(PDE)抑制劑**
 - ADHD 主要與**多巴胺與正腎上腺素**功能異常有關，不是血清素
 
