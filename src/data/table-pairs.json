@@ -44,6 +44,11 @@
     "primary": "kb",
     "questions": 7
   },
+  "tbl_admin_clinical_ladder": {
+    "kb": "kb-clinical-ladder-training-clinical-ladder-54999f15",
+    "primary": "kb",
+    "questions": 10
+  },
   "tbl_admin_communication_directions": {
     "kb": "kb-organizational-communication-channels-532ed273",
     "primary": "kb",
@@ -84,6 +89,11 @@
     "primary": "kb",
     "questions": 13
   },
+  "tbl_admin_modern_theories": {
+    "kb": "kb-management-theories-modern-6587574e",
+    "primary": "kb",
+    "questions": 3
+  },
   "tbl_admin_nursing_care_models": {
     "kb": "kb-nursing-care-models-models-7c820f76",
     "primary": "kb",
@@ -109,6 +119,16 @@
     "primary": "kb",
     "questions": 13
   },
+  "tbl_admin_qc_risk_tools": {
+    "kb": "kb-quality-improvement-tools-seven-tools-bd83d7b2",
+    "primary": "kb",
+    "questions": 10
+  },
+  "tbl_admin_rca_fmea": {
+    "kb": "kb-quality-improvement-tools-rca-fmea-34e03e74",
+    "primary": "kb",
+    "questions": 2
+  },
   "tbl_admin_scheduling_types": {
     "kb": "kb-nurse-scheduling-types-0d648ab3",
     "primary": "kb",
@@ -119,10 +139,20 @@
     "primary": "pdf",
     "questions": 5
   },
+  "tbl_admin_xy_z_theory": {
+    "kb": "kb-management-theories-neoclassical-22956138",
+    "primary": "kb",
+    "questions": 8
+  },
   "tbl_anaerobes_clostridium_comparison": {
     "kb": "kb-anaerobes-overview-6627d8bf",
     "primary": "kb",
     "questions": 14
+  },
+  "tbl_analgesia_gout_drugs": {
+    "kb": "kb-gout-drugs-flare-0c942759",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_analgesia_opioid_toxicity_vs_withdrawal": {
     "kb": "kb-opioids-toxicity-withdrawal-comparison",
@@ -138,6 +168,11 @@
     "kb": "kb-antihistamines-autacoids-generations-15fc6350",
     "primary": "kb",
     "questions": 8
+  },
+  "tbl_autacoids_prostaglandins_clinical_use": {
+    "kb": "kb-antihistamines-autacoids-prostaglandin-drugs-48d51ea2",
+    "primary": "kb",
+    "questions": 7
   },
   "tbl_bact_endo_vs_exo": {
     "kb": "kb-microbial-pathogenesis-toxins-09dd0ac9",
@@ -158,6 +193,11 @@
     "kb": "kb-antiplatelets-mechanism-25c3c49a",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_blood_heparin_vs_warfarin": {
+    "kb": "kb-anticoagulants-heparin-0ccc22b8",
+    "primary": "kb",
+    "questions": 23
   },
   "tbl_blood_iron_administration": {
     "kb": "kb-hematinics-iron-81961a7b",
@@ -208,6 +248,11 @@
     "kb": "kb-heat-cold-therapy-local-effects-59f34ee4",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_comfort_clinical_positions": {
+    "kb": "kb-positioning-body-mechanics-general-positions-4247a53e",
+    "primary": "kb",
+    "questions": 12
   },
   "tbl_comfort_oral_care_solutions": {
     "kb": "kb-hygiene-comfort-care-oral-solutions-a399e096",
@@ -269,6 +314,11 @@
     "primary": "kb",
     "questions": 3
   },
+  "tbl_community_elderly_welfare_institutions": {
+    "kb": "kb-long-term-care-institutional-3ae43768",
+    "primary": "kb",
+    "questions": 4
+  },
   "tbl_community_frailty_tools": {
     "kb": "kb-older-adult-chronic-disease-frailty-25f569da",
     "primary": "kb",
@@ -288,6 +338,11 @@
     "kb": "kb-lipid-profile-metabolic-syndrome-6c5f34d8",
     "primary": "kb",
     "questions": 7
+  },
+  "tbl_community_mohw_departments": {
+    "kb": "kb-health-administration-system-departments-330aa5a0",
+    "primary": "kb",
+    "questions": 6
   },
   "tbl_community_nurse_roles": {
     "kb": "kb-community-health-nursing-intro-roles-9c543155",
@@ -328,6 +383,11 @@
     "kb": "kb-valvular-heart-disease-valve-types-15ad2d23",
     "primary": "kb",
     "questions": 5
+  },
+  "tbl_cv_vaughan_williams": {
+    "kb": "kb-antiarrhythmics-mechanism-923e8196",
+    "primary": "kb",
+    "questions": 13
   },
   "tbl_dopamine_dose_effects": {
     "kb": "kb-adrenergic-agonists-pressors-701425ce",
@@ -699,6 +759,11 @@
     "primary": "kb",
     "questions": 7
   },
+  "tbl_neuro_sci_complications": {
+    "kb": "kb-spinal-cord-injury-spinal-neurogenic-shock-1935061f",
+    "primary": "kb",
+    "questions": 9
+  },
   "tbl_nur_rec_order_types": {
     "kb": "kb-documentation-orders-order-types-778dcf01",
     "primary": "kb",
@@ -1004,6 +1069,11 @@
     "primary": "kb",
     "questions": 8
   },
+  "tbl_peds_ballard_score_comparison": {
+    "kb": "kb-newborn-assessment-neuromuscular-deb2b031",
+    "primary": "kb",
+    "questions": 11
+  },
   "tbl_peds_cleft_lip_vs_palate_care": {
     "kb": "kb-pediatric-gi-cleft-12c6783f",
     "primary": "kb",
@@ -1184,6 +1254,11 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_psy_dissociative_dx": {
+    "kb": "kb-somatic-dissociative-disorders-dissociative-comparison-4f7a8a8d",
+    "primary": "kb",
+    "questions": 1
+  },
   "tbl_psy_dopamine_pathways": {
     "kb": "kb-neurotransmitters-psychiatry-dopamine-pathways-a51106da",
     "primary": "kb",
@@ -1194,10 +1269,20 @@
     "primary": "kb",
     "questions": 2
   },
+  "tbl_psy_eating_disorders_comparison": {
+    "kb": "kb-eating-disorders-comparison-30322003",
+    "primary": "kb",
+    "questions": 9
+  },
   "tbl_psy_ect_overview": {
     "kb": "kb-depressive-disorder-ect-overview",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_psy_eps_nms": {
+    "kb": "kb-antipsychotics-eps-e52e204f",
+    "primary": "kb",
+    "questions": 4
   },
   "tbl_psy_etiology_3factors": {
     "kb": "kb-schizophrenia-stress-vulnerability-a9ffd129",
@@ -1209,10 +1294,20 @@
     "primary": "kb",
     "questions": 3
   },
+  "tbl_psy_nms_differential": {
+    "kb": "kb-antipsychotics-nms-9710f830",
+    "primary": "kb",
+    "questions": 2
+  },
   "tbl_psy_operant_conditioning_techniques": {
     "kb": "kb-individual-cognitive-behavioral-therapy-reinforcement-945718f2",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_psy_personality_disorders_clusters": {
+    "kb": "kb-personality-disorders-cluster-a-f291b780",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_psy_pos_vs_neg_symptoms": {
     "kb": "kb-schizophrenia-symptom-domains-9c583858",
@@ -1228,6 +1323,11 @@
     "kb": "kb-schizophrenia-restraint-isolation-rules",
     "primary": "kb",
     "questions": 12
+  },
+  "tbl_psy_somatic_dissociative_dx": {
+    "kb": "kb-somatic-dissociative-disorders-somatic-comparison-e12e1609",
+    "primary": "kb",
+    "questions": 5
   },
   "tbl_psy_thought_disorders_diff": {
     "kb": "kb-schizophrenia-spectrum-dca06ecf",
@@ -1289,6 +1389,11 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_resp_airway_zones": {
+    "kb": "kb-respiratory-anatomy-bronchial-tree-4a6774f5",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_resp_curve_shift": {
     "kb": "kb-gas-exchange-transport-oxygen-transport-6636468c",
     "primary": "kb",
@@ -1303,6 +1408,11 @@
     "kb": "kb-respiratory-assessment-chest-findings-comparison",
     "primary": "kb",
     "questions": 7
+  },
+  "tbl_sensory_inner_ear_receptors": {
+    "kb": "kb-special-senses-balance-8aa419b3",
+    "primary": "kb",
+    "questions": 2
   },
   "tbl_sensory_lingual_papillae": {
     "kb": "kb-special-senses-taste-smell-bc1d11b9",
@@ -1344,6 +1454,11 @@
     "primary": "kb",
     "questions": 10
   },
+  "tbl_tumor_tnm_grading_system": {
+    "kb": "kb-neoplasia-tnm-523900bf",
+    "primary": "kb",
+    "questions": 5
+  },
   "tbl_virology_enveloped_vs_naked": {
     "kb": "kb-microbial-pathogenesis-virus-structure-ef05b549",
     "primary": "kb",
@@ -1354,6 +1469,11 @@
     "primary": "kb",
     "questions": 15
   },
+  "tbl_virology_herpesviridae_family": {
+    "kb": "kb-herpesviruses-overview-2c5cdc94",
+    "primary": "kb",
+    "questions": 17
+  },
   "tbl_virology_oncogenic_viruses": {
     "kb": "kb-neoplasia-biological-bf081d76",
     "primary": "kb",
@@ -1363,6 +1483,16 @@
     "kb": "kb-prions-prion-bd384146",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_vital_statistics_fertility": {
+    "kb": "kb-vital-statistics-fertility-479aa38d",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_vital_statistics_infant_maternal": {
+    "kb": "kb-vital-statistics-maternal-infant-b780e288",
+    "primary": "kb",
+    "questions": 9
   },
   "tbl_vital_statistics_population_dependency": {
     "kb": "kb-vital-statistics-dependency-dd01e9bb",

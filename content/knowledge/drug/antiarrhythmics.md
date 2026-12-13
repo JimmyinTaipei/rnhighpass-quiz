@@ -52,26 +52,17 @@ references:
 
 心室肌動作電位：第 0 期 Na⁺ 流入去極化 → 第 1 期短暫 K⁺ 流出、初期再極化 → 第 2 期高原期（Ca²⁺ 流入） → 第 3 期 K⁺ 流出再極化 → 第 4 期靜止；竇房結與房室結的去極化靠 **Ca²⁺**，第 4 期緩慢自發去極化決定心跳快慢
 
-:::table{#kb-antiarrhythmics-mechanism-923e8196 title="抗心律不整藥｜作用機轉：四類分法：類別／擋什麼／對心電圖與電生理的影響／代表藥"}
+:::table{#kb-antiarrhythmics-mechanism-923e8196 title="抗心律不整藥｜Vaughan Williams 分類與作用機轉：類別／機轉與動作電位／代表藥／重點與副作用"}
 
-| 類別 | 擋什麼 | 對心電圖與電生理的影響 | 代表藥 |
+| 類別 | 機轉與動作電位 | 代表藥 | 重點與副作用 |
 |---|---|---|---|
-| **I 鈉離子通道阻斷劑** | 第 0 期 Na⁺ | 傳導變慢、QRS 變寬 | 見下表 |
-| **II β 阻斷劑** | β₁ 受體（交感） | **第 4 期斜率下降** → 竇房結變慢；**房室傳導變慢**、PR 延長 | propranolol、metoprolol、**esmolol**（靜脈、短效） |
-| **III 鉀離子通道阻斷劑** | 第 3 期 K⁺ 流出 | **延長動作電位與不反應期**、**QT 延長** | **amiodarone**、**sotalol**、dronedarone、ibutilide、dofetilide、bretylium |
-| **IV 鈣離子阻斷劑**（非 DHP 類） | L 型鈣通道 | 竇房結、**房室結**傳導變慢 | **verapamil**、**diltiazem** |
-
-:::
-
-第 I 類再分三小類（依對動作電位時間的影響）：
-
-:::table{#kb-antiarrhythmics-mechanism-8ccc7977 title="抗心律不整藥｜作用機轉：四類分法：小類／動作電位時間／藥物／重點"}
-
-| 小類 | 動作電位時間 | 藥物 | 重點 |
-|---|---|---|---|
-| IA | 延長 | quinidine、**procainamide**、disopyramide | procainamide 長期 → **類紅斑性狼瘡**（抗組織蛋白抗體）；quinidine → 金雞納中毒（耳鳴、視力模糊）、腹瀉；都會 QT 延長、TdP |
-| IB | 縮短 | **lidocaine**、mexiletine、tocainide、**phenytoin** | 作用在**心室**（缺血心肌）；lidocaine 只能靜脈（首渡效應大），也是**局部麻醉劑**；過量 → **中樞神經毒性**（嗜睡、口周麻木、抽搐） |
-| IC | 幾乎不變 | **flecainide**、propafenone | **最強烈抑制鈉通道** → 傳導過慢、QRS 變寬 → **促心律不整**；心肌梗塞後與結構性心臟病避免（CAST 試驗死亡率增加） |
+| **IA**（鈉通道阻斷） | 中度阻斷第 0 期 Na⁺，**延長**動作電位時間(APD)與 QT | quinidine、**procainamide**、disopyramide | procainamide 長期 → **藥物性紅斑性狼瘡**（抗組織蛋白抗體）；quinidine → 金雞納中毒（耳鳴、視力模糊）、腹瀉；皆可致 QT 延長、TdP |
+| **IB**（鈉通道阻斷） | 輕度阻斷第 0 期 Na⁺，**縮短** APD | **lidocaine**、mexiletine、tocainide、**phenytoin** | 作用在缺血**心室**肌；lidocaine 只能靜脈（首渡效應大），兼具**局部麻醉**，過量致**中樞神經毒性**；phenytoin 可治毛地黃中毒心室心律不整 |
+| **IC**（鈉通道阻斷） | **最強**阻斷第 0 期 Na⁺，傳導顯著變慢、QRS 變寬，APD **幾乎不變** | **flecainide**、propafenone | 促心律不整風險高，心肌梗塞後與結構性心臟病禁用（CAST 試驗死亡率增加） |
+| **II**（β 阻斷劑） | 阻斷 β₁ 受體，**第 4 期斜率下降** → 竇房結與**房室傳導變慢**、PR 延長 | propranolol、metoprolol、atenolol、**esmolol**（靜脈短效） | 降低竇房結自主性與耗氧；**氣喘病人禁用非選擇性 β 阻斷劑** |
+| **III**（鉀通道阻斷） | 阻斷第 3 期 K⁺ 流出，**延長動作電位與不反應期(ERP)**、**QT 延長** | **amiodarone**、**sotalol**、dronedarone、ibutilide、dofetilide | amiodarone 含碘（甲狀腺異常、肺纖維化、角膜微沉積）；sotalol 兼 β 阻斷活性 |
+| **IV**（鈣通道阻斷） | 阻斷非 DHP 類 L 型 Ca²⁺ 通道，竇房結與**房室結**傳導變慢 | **verapamil**、**diltiazem** | 控制心房顫動心室率與 PSVT；避免與靜脈 β 阻斷劑併用防重度心搏過緩 |
+| 其他類別 | 活化 A1 腺苷受體（開 K⁺、抑 Ca²⁺）；或抑制 Na⁺／K⁺-ATPase | **adenosine**、**digoxin** | adenosine 為 **PSVT 急性首選**（極速靜脈推注）；digoxin 治療指數狹窄 |
 
 :::
 
