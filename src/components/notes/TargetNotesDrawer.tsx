@@ -6,7 +6,7 @@ import { createContext, useContext, useMemo, useState, useSyncExternalStore, typ
 import type { TocNode } from "@/components/learn/toc";
 import { Sheet } from "@/components/ui/overlays";
 import { Segmented } from "@/components/ui/controls";
-import { Button, ListCard, ListRow } from "@/components/ui/primitives";
+import { Button, IconButton, ListCard, ListRow } from "@/components/ui/primitives";
 import { usePageNotes, type Store } from "./NotesProvider";
 
 const TargetNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
@@ -35,6 +35,28 @@ export function ArticleNoteButton() {
   const ctx = useContext(ArticleContext);
   if (!ctx) return null;
   return <NoteButton label="文章筆記" count={ctx.total} open={() => ctx.open(ctx.slug)} />;
+}
+
+export function SectionNoteButton({ id, title }: Section) {
+  const ctx = useContext(ArticleContext);
+  if (!ctx) return null;
+  const target = ctx.slug + "#" + id;
+  const count = ctx.store.count("kb", target);
+  return (
+    <IconButton
+      aria-haspopup="dialog"
+      label={title + "的段落筆記" + (count ? "，" + count + " 則" : "")}
+      className={"size-(--tap) after:inset-0 " + (count ? "text-blue-deep" :
+        "text-ink-muted [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/heading:opacity-100 focus-visible:opacity-100")}
+      onClick={event => {
+        event.currentTarget.focus({ preventScroll: true });
+        ctx.open(target);
+      }}
+    >
+      <NotebookPen size={17} aria-hidden />
+      {count > 0 && <span className="absolute top-2 right-2 size-1.5 rounded-full bg-blue-accent" aria-hidden />}
+    </IconButton>
+  );
 }
 
 export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNode[]; children: ReactNode }) {

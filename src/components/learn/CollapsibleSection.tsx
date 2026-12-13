@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
+import { SectionNoteButton } from "@/components/notes/TargetNotesDrawer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ReportButton } from "@/components/report/ReportButton";
 import { KNOWLEDGE_REPORT_CATEGORIES } from "@/lib/report-fields";
@@ -112,6 +113,7 @@ export function CollapsibleSection({
             </button>
           )}
         </Heading>
+        <SectionNoteButton id={id} title={title} />
         {canFavorite && (
           // 回報(旗子)、收藏(星號)，順序同題目卡。星號一直顯示；旗子在有滑鼠的裝置滑到標題才出現
           // (每段都有一面旗子太吵)，觸控裝置沒有滑過的動作，所以一直顯示
