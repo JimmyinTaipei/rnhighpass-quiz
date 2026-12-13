@@ -57,15 +57,13 @@
 - [x] `N-2d`：收藏本直接編輯與刪除筆記（12-13 A 審通過，已合併 `main`，`d1788297`＋`86f32b5b`）
 - [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP 驗證（`CSP_ENFORCE`）、條款與公開前總驗收（A＋使用者簽核）
 
-### 第二階段：知識庫與表格筆記（[notes-phase-2](notes-phase-2.md)，建議 `neon-c2`／`neon-tm` 合併後整合）
-- [ ] `U1-b0`：多來源共用資料層（沿用 `0001` schema）（必 A 審）（12-13 B：待審，分支 codex-u1-b0，commit 7e14d853）
-- [ ] `U1-b1`：知識庫整篇文章筆記（12-13 B：待審，分支 codex-u1-b1，commit 652a9de0）
-- [ ] `U1-b2`：知識庫個別段落筆記（低干擾單一入口）（12-13 B：待審，分支 codex-u1-b2，commit c12af39c）
-- [ ] `U1-b3`：知識庫內嵌表格筆記（含 `TableReader` 放大閱讀）（12-13 B：待審，分支 codex-u1-b3，commit 8750d6f5）
-- [ ] `U1-b4`：獨立比較表筆記（與內嵌表格共用鍵值）（12-13 B：待審，分支 codex-u1-b4，commit 55a03a92）
-- [ ] `U1-b5`：收藏本多來源搜尋、篩選、返回與匯出（必 A 審）（12-13 B：待審，分支 codex-u1-b5，commit 7bb0bbd0）
-
-第二階段交接見 [總報告與驗收證據](reports/report-batch-notes-p2.md)。U1-b0、U1-b5 請 A 審查，其餘待抽查。3400 已關閉，.next 已移除，未合併、未部署，公開開關維持關閉
+### 第二階段：知識庫與表格筆記（[notes-phase-2](notes-phase-2.md)，✅ 六包已由 A 獨立審查通過、合併並部署 `efd0efff` DEV）
+- [x] `U1-b0`：多來源共用資料層（沿用 `0001` schema）（12-13 A 獨立審查通過，已合併並部署 `efd0efff`，原 commit `7e14d853`）
+- [x] `U1-b1`：知識庫整篇文章筆記（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `652a9de0`）
+- [x] `U1-b2`：知識庫個別段落筆記（低干擾單一入口）（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `c12af39c`）
+- [x] `U1-b3`：知識庫內嵌表格筆記（含 `TableReader` 放大閱讀）（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `8750d6f5`）
+- [x] `U1-b4`：獨立比較表筆記（與內嵌表格共用鍵值）（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `55a03a92`）
+- [x] `U1-b5`：收藏本多來源搜尋、篩選、返回與匯出（12-13 A 獨立審查通過，已合併並部署 `efd0efff`，原 commit `7bb0bbd0`）
 
 ### 第三階段：自由筆記與整理（[notes-phase-3](notes-phase-3.md)，`0002_notes_meta.sql` 已於 12-13 核准）
 - [ ] `U1-d1`：自由筆記（標題、科目／不分類、搜尋、匯出；不直接問 AI）（必 A 審）
