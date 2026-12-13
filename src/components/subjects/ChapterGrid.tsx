@@ -66,7 +66,7 @@ export function ChapterGrid({
           const trend = chapterTrends?.get(c.id);
           const recent5 = trend?.recent5 ?? null;
           const recentRangeTitle = trend
-            ? `${trend.recentYears[0]}–${trend.recentYears[1]} 年主章題`
+            ? `${trend.recentYears[0]}–${trend.recentYears[1]} 年本章題目`
             : undefined;
           return (
             <Link

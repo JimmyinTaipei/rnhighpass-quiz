@@ -83,6 +83,50 @@ export function computeChapterStats(
   }));
 }
 
+/**
+ * 統計「正確率最低的 N 章」（R3 P1 / UT-2 #2）：
+ * 排除 0 題章節（answered <= 0 或 accuracy === null），依正確率由低到高排序（同分維持原章序），
+ * 未滿上限時不以空章補滿。
+ */
+export function selectWeakestChapters<T extends { answered: number; accuracy: number | null }>(
+  rows: readonly T[],
+  limit = 6,
+): T[] {
+  return rows
+    .map((row, index) => ({ row, index }))
+    .filter(({ row }) => row.answered > 0 && row.accuracy !== null)
+    .sort((a, b) => (a.row.accuracy as number) - (b.row.accuracy as number) || a.index - b.index)
+    .slice(0, Math.max(0, limit))
+    .map(({ row }) => row);
+}
+
+export interface MistakeRemovalCandidate {
+  questionId: string;
+  isCorrect: boolean;
+  saveStatus?: "saving" | "saving_unqueued" | "saved" | "queued" | "failed" | "discarded";
+}
+
+/**
+ * D3 錯題移出回饋（UT-2）：
+ * 只算「本輪原屬目前錯題、已確認寫入伺服器（saveStatus === "saved"）且本輪答對」的不重複題目。
+ * 待同步（queued）、送出中（saving / saving_unqueued）、失敗（failed）或已作廢（discarded）不計入。
+ */
+export function computeRemovedMistakeCount(
+  priorMistakeIds: ReadonlySet<string> | readonly string[] | undefined,
+  candidates: readonly MistakeRemovalCandidate[],
+): number {
+  if (!priorMistakeIds) return 0;
+  const priorSet = priorMistakeIds instanceof Set ? priorMistakeIds : new Set(priorMistakeIds);
+  if (priorSet.size === 0) return 0;
+  const removed = new Set<string>();
+  for (const item of candidates) {
+    if (!item.isCorrect) continue;
+    if (item.saveStatus !== "saved") continue;
+    if (priorSet.has(item.questionId)) removed.add(item.questionId);
+  }
+  return removed.size;
+}
+
 // ===== 選項打亂 =====
 
 export const OPTION_KEYS = ["A", "B", "C", "D"] as const;

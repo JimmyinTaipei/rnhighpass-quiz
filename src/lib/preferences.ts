@@ -39,7 +39,7 @@ export interface Preferences {
 export const DEFAULT_PREFERENCES: Preferences = {
   feedback: "immediate",
   timer: false,
-  shuffleOptions: true,
+  shuffleOptions: false,
   scope: null,
   theme: DEFAULT_THEME,
   overallProgress: DEFAULT_OVERALL_PROGRESS,

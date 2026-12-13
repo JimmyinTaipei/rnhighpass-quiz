@@ -68,9 +68,12 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { setPreference, usePreferences, type Preferences } from "@/lib/preferences";
 import { useIsClient } from "@/lib/use-is-client";
 import {
+  computeRemovedMistakeCount,
+  formatDisplayCorrectAnswer,
   isAnswerCorrect,
   OPTION_KEYS,
   shuffledOptionOrder,
+  toDisplayOptionLetter,
   type OptionKey,
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
@@ -109,6 +112,8 @@ interface ChapterQuizRunnerProps {
   scopeLabel: string;
   /** 整卷一般作答隱藏計時介面；每題作答紀錄沿用既有欄位 */
   hideTimer?: boolean;
+  /** D1：歷年考題整卷一般作答強制維持原卷選項順序，不更動也不回寫全站偏好 */
+  forceOriginalOptionOrder?: boolean;
   questions: Question[];
   isLoggedIn: boolean;
   /** 登入使用者 id（用於分帳號的 outbox 暫存鍵；未傳時退回 useViewer().userId） */
@@ -137,6 +142,8 @@ interface ChapterQuizRunnerProps {
   initialIndex?: number;
   /** W1：各題先前的累計答錯次數（供手滑點錯顯示「複習排程保留」提示） */
   priorWrongCounts?: Record<string, number>;
+  /** D3：本輪開始前已屬於「目前錯題」的題目 ID（僅作移出回饋統計，不新增資料庫查詢） */
+  priorMistakeIds?: readonly string[];
 }
 
 interface AnswerState {
@@ -281,6 +288,7 @@ function buildRestoredBootstrap(
 function ChapterQuizRunnerInner({
   scopeLabel,
   hideTimer = false,
+  forceOriginalOptionOrder = false,
   questions,
   isLoggedIn,
   userId: userIdProp,
@@ -294,6 +302,7 @@ function ChapterQuizRunnerInner({
   initialResume,
   previewMode = false,
   priorWrongCounts,
+  priorMistakeIds,
   initialIndex = 0,
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
@@ -305,6 +314,7 @@ function ChapterQuizRunnerInner({
   const showMarkControls = !isPreviewMode;
   const resumableActive = canSave && Boolean(resumeSession);
   const prefs = usePreferences();
+  const effectiveShuffleOptions = !forceOriginalOptionOrder && prefs.shuffleOptions;
   const showTimer = !hideTimer && prefs.timer;
   const [bootstrap] = useState(() => buildRestoredBootstrap(initialResume, effectiveUserId));
   const [answers, setAnswers] = useState<Record<string, AnswerState>>(() => bootstrap.answers);
@@ -1034,6 +1044,9 @@ function ChapterQuizRunnerInner({
     const onPop = (e: PopStateEvent) => {
       // 承上題跳轉推的那一筆歷史：返回／前進由共用模組處理，不要當成離開做題
       if (handleChainPop(e)) return;
+      // 關閉知識面板（/k/<slug> → router.back()）會退回我們自己的 quizGuard 歷史項目，
+      // 或在兩個知識面板間返回仍停在 /k/：只收面板，不觸發離開確認（R2-02 / UT-2 #1）
+      if (e.state?.quizGuard || window.location.pathname.startsWith("/k/")) return;
       if (guestQuiz && !latest.current.recordOnLeave) return;
       if (
         latest.current.finished ||
@@ -1130,9 +1143,9 @@ function ChapterQuizRunnerInner({
 
   // 承上題（批次 25）：這次題目裡有上一題就直接切過去，不算作答、不動計時；
   // 預覽只在「立即對答且已送出」時標出正解，交卷後才對答的不劇透
-  const chainRef = useRef({ questions, answers, orders, isImmediate, goTo });
+  const chainRef = useRef({ questions, answers, orders, effectiveShuffleOptions, isImmediate, goTo });
   useLayoutEffect(() => {
-    chainRef.current = { questions, answers, orders, isImmediate, goTo };
+    chainRef.current = { questions, answers, orders, effectiveShuffleOptions, isImmediate, goTo };
   });
   useEffect(() => {
     registerChainQuestions(questions.map((q) => toChainQuestion(q)));
@@ -1160,7 +1173,8 @@ function ChapterQuizRunnerInner({
           revealed: Boolean(a?.submitted) && rawSelected !== null && chainRef.current.isImmediate(id),
         };
       },
-      orderOf: (id) => chainRef.current.orders[id] ?? null,
+      orderOf: (id) =>
+        chainRef.current.effectiveShuffleOptions ? (chainRef.current.orders[id] ?? null) : null,
     });
   }, [questions]);
 
@@ -1382,10 +1396,10 @@ function ChapterQuizRunnerInner({
     setLockedFeedback(target);
   };
 
-  // 畫面上的選項順序(與 QuestionCard 的顯示規則一致)，快捷鍵 1–4 / A–D 依此對應
+  // D1：畫面上的選項順序(作答前後一致，與 QuestionCard 規則一致)，快捷鍵 1–4 / A–D 依此對應
   const displayOrder = useMemo<readonly OptionKey[]>(
-    () => (question && prefs.shuffleOptions && !revealed ? (orders[question.id] ?? OPTION_KEYS) : OPTION_KEYS),
-    [question, prefs.shuffleOptions, revealed, orders],
+    () => (question && effectiveShuffleOptions ? (orders[question.id] ?? OPTION_KEYS) : OPTION_KEYS),
+    [question, effectiveShuffleOptions, orders],
   );
 
   // 第一次進作答頁顯示可關閉的操作提示小卡（關掉記在 localStorage，只出現一次）
@@ -1414,8 +1428,8 @@ function ChapterQuizRunnerInner({
     if (finished) return;
     const onKey = (e: KeyboardEvent) => {
       if (dialog || e.metaKey || e.ctrlKey || e.altKey) return;
-      // 登入提示開啟時不讓作答快捷鍵穿透對話框。
-      if (guestQuiz && (guestMark || document.querySelector("dialog[open]"))) return;
+      // 對話框或知識面板開啟時不讓作答快捷鍵穿透。
+      if (guestMark || document.querySelector("dialog[open], [data-panel-scroll]")) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
       // 焦點在互動元素上時，Enter 與 Space 一律交給元素本身執行，不可跳題或誤交卷（F-1）
@@ -1513,6 +1527,16 @@ function ChapterQuizRunnerInner({
     const accuracy = total === 0 ? 0 : Math.round((correctCount / total) * 100);
     // 交卷時一定會設定 finishedAt；系統時鐘回撥時不顯示負數
     const spent = Math.max(0, (finishedAt ?? startedAt) - startedAt);
+    const removedMistakeCount = canSave
+      ? computeRemovedMistakeCount(
+          priorMistakeIds,
+          results.map((r) => ({
+            questionId: r.q.id,
+            isCorrect: r.correct,
+            saveStatus: answerSaves[r.q.id]?.status,
+          })),
+        )
+      : 0;
 
     return (
       <div>
@@ -1578,21 +1602,40 @@ function ChapterQuizRunnerInner({
               )}
             </p>
           )}
+          {canSave && removedMistakeCount > 0 && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-btn border border-line bg-inset px-3.5 py-2.5">
+              <p role="status" className="text-ui font-medium text-correct-ink">
+                已移出錯題 {removedMistakeCount} 題
+              </p>
+              <LinkButton href="/mistakes" variant="soft" size="md">
+                查看錯題管理
+              </LinkButton>
+            </div>
+          )}
         </Card>
 
         {guestMarkDialog}
         <WrongQuestionList
-          sheetCells={results.map((r, i) => ({
-            id: r.q.id,
-            number: i + 1,
-            answer: r.choice ?? "",
-            outcome: r.choice === null ? "unanswered" : r.correct ? "correct" : "wrong",
-            correctAnswer: r.q.answer,
-          }))}
+          sheetCells={results.map((r, i) => {
+            const order = effectiveShuffleOptions ? (orders[r.q.id] ?? OPTION_KEYS) : OPTION_KEYS;
+            const shownChoice =
+              r.choice === null || r.choice === DONT_KNOW_OPTION
+                ? ""
+                : toDisplayOptionLetter(r.choice, order);
+            const correctInfo = formatDisplayCorrectAnswer(r.q.answer, order);
+            return {
+              id: r.q.id,
+              number: i + 1,
+              answer: shownChoice,
+              outcome: r.choice === null ? "unanswered" : r.correct ? "correct" : "wrong",
+              correctAnswer: correctInfo.display,
+            };
+          })}
           wrong={wrong.map(({ q, choice }) => ({
             q,
             choice,
             number: questions.indexOf(q) + 1,
+            optionOrder: effectiveShuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : undefined,
           }))}
           knowledgeByQuestion={knowledgeByQuestion}
           devMode={devMode}
@@ -1624,14 +1667,12 @@ function ChapterQuizRunnerInner({
     const a = answers[q.id];
     const choice = recordedChoice(a, q.id);
     const qImmediate = isImmediate(q.id);
-    // 交卷後對答：顯示畫面上的字母(選項可能打亂)；立即對答已揭曉，顯示原始字母並標對錯
-    const order = prefs.shuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : OPTION_KEYS;
+    // D1：立即對答與交卷後對答一律顯示畫面上的字母，不於揭曉時跳換
+    const order = effectiveShuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : OPTION_KEYS;
     const shown =
       choice === null || choice === DONT_KNOW_OPTION
         ? ""
-        : qImmediate
-          ? choice
-          : OPTION_KEYS[order.indexOf(choice)];
+        : toDisplayOptionLetter(choice, order);
     return {
       id: q.id,
       number: i + 1,
@@ -1713,7 +1754,13 @@ function ChapterQuizRunnerInner({
               {isCurrentUnsure ? (
                 <>
                   <span className="font-semibold text-correct-ink">答對了。</span>
-                  <span className="text-warning-ink">你標了不確定，明天會再出一次</span>
+                  <span className="text-warning-ink">你標了不確定，明天會再出一次</span>{" "}
+                  <Link
+                    href="/mistakes?tab=unsure"
+                    className="font-medium text-blue-deep underline underline-offset-2 hover:opacity-80"
+                  >
+                    查看不確定但答對
+                  </Link>
                 </>
               ) : (
                 <span className="font-semibold text-correct-ink">答對了</span>
@@ -1724,12 +1771,16 @@ function ChapterQuizRunnerInner({
         );
       }
       const isDontKnow = current.selected === DONT_KNOW_OPTION;
+      const correctInfo = formatDisplayCorrectAnswer(question.answer, displayOrder);
+      const correctSummary = correctInfo.isBonus
+        ? "本題送分"
+        : correctInfo.isShuffled && correctInfo.displayLetters.length > 0
+          ? `正確答案是 ${correctInfo.display}（原卷 ${correctInfo.original}）`
+          : `正確答案是 ${correctInfo.display}`;
       return (
         <div className="mb-3 space-y-2.5">
           <p role="status" className="text-ui font-semibold text-incorrect-ink">
-            {isDontKnow
-              ? `不會：這題記為答錯，正確答案是 ${question.answer}`
-              : `答錯了，正確答案是 ${question.answer}`}
+            {isDontKnow ? `不會：這題記為答錯，${correctSummary}` : `答錯了，${correctSummary}`}
           </p>
           {showMarkControls && (
             <ErrorMarkBar
@@ -1839,8 +1890,8 @@ function ChapterQuizRunnerInner({
           knowledge={knowledgeByQuestion?.[question.id]}
           devMode={devMode}
           previewMode={isPreviewMode}
-          shuffleOptions={prefs.shuffleOptions}
-          optionOrder={orders[question.id]}
+          shuffleOptions={effectiveShuffleOptions}
+          optionOrder={effectiveShuffleOptions ? orders[question.id] : OPTION_KEYS}
           selected={current.selected}
           onSelect={(key) => select(key, canSave ? Date.now() : 0)}
           reveal={revealed}
@@ -1853,7 +1904,11 @@ function ChapterQuizRunnerInner({
 
       {immediate && current.first !== null && current.selected !== current.first && (
         <p className="-mt-2 mb-3 text-meta text-ink-muted">
-          已看過答案，紀錄以第一次作答（{current.first}）為準。
+          已看過答案，紀錄以第一次作答（
+          {current.first === DONT_KNOW_OPTION
+            ? "不會"
+            : toDisplayOptionLetter(current.first, displayOrder)}
+          ）為準。
         </p>
       )}
 
@@ -1988,14 +2043,23 @@ function ChapterQuizRunnerInner({
             />
           </div>
         )}
-        <div className="-mx-2 border-b border-card-border py-1">
-          <Switch
-            label="選項打亂"
-            hint="作答前打亂 A–D 的順序，避免記位置"
-            checked={prefs.shuffleOptions}
-            onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
-          />
-        </div>
+        {forceOriginalOptionOrder ? (
+          <SettingRow
+            label="選項順序"
+            hint="歷年整卷一般作答固定維持原卷順序，不會更動你的全站刷題偏好"
+          >
+            <span className="text-meta font-medium text-ink-muted">原卷順序</span>
+          </SettingRow>
+        ) : (
+          <div className="-mx-2 border-b border-card-border py-1">
+            <Switch
+              label="選項打亂"
+              hint="作答前打亂 A–D 的順序，避免記位置"
+              checked={prefs.shuffleOptions}
+              onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
+            />
+          </div>
+        )}
         <SettingRow label="操作說明" hint="快捷鍵與跳題方式">
           <Button size="md" onClick={() => setDialog("shortcuts")}>
             查看

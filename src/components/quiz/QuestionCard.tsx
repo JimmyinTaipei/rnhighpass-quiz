@@ -19,8 +19,10 @@ import { LOGIN_HINT_COPY, claimFirstWrongHintForScope } from "@/lib/login-hints"
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import {
   OPTION_KEYS,
+  formatDisplayCorrectAnswer,
   isAnswerCorrect,
   isBonusAnswer,
+  isOptionOrderShuffled,
   parseAcceptedAnswers,
   shuffledOptionOrder,
   type OptionKey,
@@ -81,9 +83,8 @@ export interface QuestionCardProps {
    */
   devMode?: boolean;
   /**
-   * 作答前打亂選項順序(預設開)。作答後位置不動(剛點的選項不會跳走)，只把左邊的字母
-   * 換回原始字母，詳解裡的「(D)」才對得上。
-   * 瀏覽模式與 revealAnswer(已作答的回顧)本來就是作答後狀態，不會打亂。
+   * 作答前是否打亂選項順序（D1：預設關閉，維持原序；開啟或外部傳入打亂順序時，
+   * 揭曉後維持畫面位置與畫面字母不跳動，另標「原卷 X」並在詳解前提示字母以原卷為準）。
    */
   shuffleOptions?: boolean;
   /**
@@ -128,7 +129,7 @@ export function QuestionCard({
   knowledge,
   images,
   devMode: devModeProp = false,
-  shuffleOptions = true,
+  shuffleOptions = false,
   selected: selectedProp,
   onSelect,
   reveal,
@@ -227,9 +228,17 @@ export function QuestionCard({
   ].filter((s): s is { label: string; text: string; emphasis: boolean } => !!s.text);
   const isCorrect =
     selected !== null && selected !== "" && isAnswerCorrect(question.answer, selected);
-  // 打亂的順序作答前後都一樣；字母作答前用位置(A–D 由上到下)，作答後換回原始字母
-  const displayOrder: readonly OptionKey[] =
-    needsShuffle && isClient ? (optionOrder ?? restored?.order ?? shuffledOrder) : OPTION_KEYS;
+  // D1：打亂順序時作答前後位置與畫面字母都維持不變；揭曉後另標「原卷 X」並於詳解前提示以原卷為準。
+  // 掃描圖固定選項由 shuffledOptionOrder 回傳 OPTION_KEYS，isOptionOrderShuffled 為 false，只顯示一套字母。
+  const displayOrder: readonly OptionKey[] = browseMode
+    ? OPTION_KEYS
+    : optionOrder !== undefined
+      ? (shuffleOptions || revealAnswer !== undefined ? optionOrder : OPTION_KEYS)
+      : needsShuffle && isClient
+        ? (restored?.order ?? shuffledOrder)
+        : OPTION_KEYS;
+  const isShuffledDisplay = !browseMode && isOptionOrderShuffled(displayOrder);
+  const correctInfo = formatDisplayCorrectAnswer(question.answer, displayOrder);
   const optionsHidden = needsShuffle && !revealed && !isClient;
   const viewToSave = restoredQuestions && !controlled && !browseMode && (selected !== null || peek)
     ? JSON.stringify({ selected, peek, correctExplanationOpen, order: displayOrder })
@@ -367,14 +376,10 @@ export function QuestionCard({
         <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
           {displayOrder.map((key, position) => {
             if (!options[key]) return null;
-            const label = revealed ? key : OPTION_KEYS[position];
+            const label = OPTION_KEYS[position];
             const rowState = optionState(key);
-            // 批次 32b #2：打亂選項時，送出後字母換回原題字母；在「你的答案」「正解」那列補一句作答時的字母
-            const hint =
-              revealed && needsShuffle && isClient && label !== OPTION_KEYS[position] &&
-              (rowState === "correct" || rowState === "incorrect" || rowState === "missed")
-                ? `作答時是 ${OPTION_KEYS[position]}`
-                : undefined;
+            // D1：亂序時揭曉後維持畫面字母，另在右側標「原卷 X」供對照詳解
+            const hint = revealed && isShuffledDisplay ? `原卷 ${key}` : undefined;
             return (
               <OptionRow
                 key={key}
@@ -428,12 +433,15 @@ export function QuestionCard({
           {(showAll || !(hideExplanationWhenCorrect && isCorrect) || correctExplanationOpen) && (
             // 作答後、按「看答案」後詳解淡入(不動高度)；整章直接顯示答案時一開始就在，不需要
             <div className={`mt-5 ${browseMode ? "" : "fade-in"}`}>
-              <div className="mb-2 flex items-center gap-2 font-bold text-deep">
+              <div className="mb-2 flex flex-wrap items-center gap-2 font-bold text-deep">
                 <BookOpenCheck size={18} />
                 <span>詳解</span>
                 {bonus && <Badge tone="warning">送分題</Badge>}
                 {!bonus && accepted.length > 1 && (
-                  <Badge tone="warning">爭議題・正解 {accepted.join("、")}</Badge>
+                  <Badge tone="warning">
+                    爭議題・正解 {correctInfo.displayLetters.join("、")}
+                    {isShuffledDisplay ? `（原卷 ${correctInfo.originalLetters.join("、")}）` : ""}
+                  </Badge>
                 )}
                 {!bonus && accepted.length === 0 && (
                   <span className="rounded-chip bg-warning-bg px-1.5 py-0.5 text-meta font-semibold text-warning-ink">
@@ -442,10 +450,14 @@ export function QuestionCard({
                 )}
                 {!bonus && accepted.length === 1 && ((!showAll && !isCorrect) || (showAll && hasNoOptions)) && (
                   <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-text">
-                    正解 {question.answer}
+                    正解 {correctInfo.display}
+                    {isShuffledDisplay ? `（原卷 ${correctInfo.original}）` : ""}
                   </span>
                 )}
               </div>
+              {isShuffledDisplay && (
+                <p className="mb-2 px-3.5 text-meta text-ink-muted">詳解中的字母以原卷為準</p>
+              )}
               {explanationSections.length > 0 ? (
                 <div className="space-y-2">
                   {explanationSections.map((section) => (

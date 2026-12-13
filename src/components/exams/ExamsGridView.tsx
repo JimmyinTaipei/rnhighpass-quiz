@@ -85,8 +85,8 @@ export function ExamsGridView({
 
       <PageHeader
         className="mb-0 [&_h1]:max-md:sr-only"
-        title="歷年考題瀏覽"
-        description="依梯次與考科瀏覽完整歷屆考卷與詳解，不計時、不交卷"
+        title="歷年考題"
+        description="依梯次與考科瀏覽完整歷年考卷與詳解，不計時、不交卷"
       />
 
       {sittingsDesc.length === 0 ? (
@@ -100,7 +100,7 @@ export function ExamsGridView({
               </LinkButton>
             }
           >
-            暫時讀不到考卷清單，可以先從各科目章節瀏覽歷屆試題
+            暫時讀不到考卷清單，可以先從各科目章節瀏覽歷年考題
           </EmptyState>
         </Card>
       ) : (

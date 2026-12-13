@@ -224,7 +224,7 @@ export function ArchivedPlansSection({
       >
         <p className="text-ui text-ink">
           {deleteTarget?.kind === "national"
-            ? "刪除後無法復原，作答紀錄、錯題與收藏都會保留。"
+            ? `會刪除「${deleteTarget.title}」這個國考目標。刪除後無法復原，作答紀錄、錯題與收藏都會保留。`
             : `會刪除「${deleteTarget?.title}」這筆考試目標。刪除後無法復原，作答紀錄、錯題與收藏都會保留。`}
         </p>
         {deleteError && (

@@ -143,7 +143,7 @@ export function HomeTodayCard({
       title: `弱點加強：${weak.label}`,
       meta: `近 7 天錯 ${weak.wrong} 題`,
       href: `/chapters/${weak.id}/quiz`,
-      cta: "去練習",
+      cta: "刷本章",
     });
   }
 
@@ -219,7 +219,7 @@ export function HomeTodayCard({
             <div className={cn("flex flex-col gap-3 pt-3", !compactResume && "mt-auto")}>
               {rows.length === 0 && (
                 // 手機隱藏（批次 27 後續）：未登入手機首頁要讓「快速前往」不用捲就看到；電腦版保留
-                <p className="hidden text-ui text-ink md:block">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
+                <p className="hidden text-ui text-ink md:block">護理師國考分章歷年考題、知識庫重點整理、比較表與線上刷題</p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="min-w-0 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>

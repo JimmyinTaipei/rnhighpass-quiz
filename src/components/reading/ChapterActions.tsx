@@ -78,7 +78,7 @@ export function StartChapterQuiz() {
         </label>
       )}
       <Link href={quizHref} className={buttonClass({ variant: "subject", size: "lg" })}>
-        <ListChecks size={18} /> 開始測驗
+        <ListChecks size={18} /> 刷本章
       </Link>
     </div>
   );

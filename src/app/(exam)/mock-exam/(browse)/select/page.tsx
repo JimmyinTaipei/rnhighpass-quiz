@@ -54,7 +54,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
           )}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-ink">
-          以國考歷屆試題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
+          以國考歷年考題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
           {mockSite
             ? "不需要登入，作答進度保存在這台裝置的瀏覽器。"
             : user
@@ -90,7 +90,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
           <li>
             {mockSite
               ? "交卷後顯示分數與每題對錯，不提供詳解。"
-              : "交卷後顯示分數與每題對錯，並可前往歷年考題瀏覽頁查看本卷詳解。"}
+              : "交卷後顯示分數與每題對錯，並可前往歷年考題頁查看本卷詳解。"}
           </li>
         </ol>
       </section>

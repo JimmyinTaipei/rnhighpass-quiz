@@ -4,10 +4,10 @@
 
 export const QUESTION_SETS = {
   S1: { name: "全題庫", word: "歷年考題" },
-  S2: { name: "主章題", word: "主章" },
+  S2: { name: "本章題目", word: "本章題目" },
   S3: { name: "跨章收錄題", word: "跨章收錄" },
   S4: { name: "小節考頻", word: "歷年" },
-  S5: { name: "疾病標籤題", word: "標籤" },
+  S5: { name: "疾病標籤題", word: "相關考題" },
   S6: { name: "知識頁對照題", word: "相關考題" },
   S7: { name: "段落練習題", word: "本段練習" },
   S8: { name: "表格引用題", word: "用到這張表的題" },
@@ -36,8 +36,8 @@ export function chapterCountText(main: number, cross: number): string {
   return cross > 0 ? `${questionCountText("S2", main)}・${questionCountText("S3", cross)}` : questionCountText("S2", main);
 }
 
-/** 只放得下一個數字的地方(章節格、側欄)顯示主章題數，科目頁標題列放這句說明(口徑規則 2) */
-export const MAIN_COUNT_NOTE = "題數為主章題；跨章收錄的題目在章節內另列";
+/** 只放得下一個數字的地方(章節格、側欄)顯示本章題目數，科目頁標題列放這句說明(口徑規則 2) */
+export const MAIN_COUNT_NOTE = "題數為本章題目；跨章收錄的題目在章節內另列";
 
 /** 知識頁頁首下方的說明(規格第五節第 1 段) */
 export const ARTICLE_SLOT_NOTE = "段落練習是從相關考題挑出與該段最接近的題目，兩邊題目不完全相同";
@@ -67,7 +67,7 @@ export function scopeChapterCountText(
 ): string {
   const mainPart = scopeCountText(shownMain, totalMain);
   if (totalCross === 0) return mainPart;
-  return `${mainPart}（主章）・跨章收錄 ${shownCross.toLocaleString("zh-TW")}／${totalCross.toLocaleString("zh-TW")} 題`;
+  return `${mainPart}（本章題目）・跨章收錄 ${shownCross.toLocaleString("zh-TW")}／${totalCross.toLocaleString("zh-TW")} 題`;
 }
 
 /** 考點總覽章頁首：「歷年 150 題（含跨章收錄）」(口徑規則 3) */
@@ -80,7 +80,7 @@ export function unionCountText(count: number): string {
   return `${questionCountText("S6", count)}（不重複）`;
 }
 
-/** 章節小節對應知識頁段落的題數：「相關 12 題」(B-3) */
+/** 章節小節對應知識頁段落的題數：「相關考題 12 題」(D5) */
 export function relatedSectionCountText(count: number): string {
-  return `相關 ${count.toLocaleString("zh-TW")} 題`;
+  return `相關考題 ${count.toLocaleString("zh-TW")} 題`;
 }

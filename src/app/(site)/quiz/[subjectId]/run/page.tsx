@@ -11,7 +11,7 @@ import {
   yearToSittingBounds,
 } from "@/lib/data";
 import { LoginRequired } from "@/components/auth/LoginRequired";
-import { answeredIds, EMPTY_ANSWER_DATA, everWrongIds } from "@/lib/answer-state";
+import { answeredIds, currentMistakeIds, EMPTY_ANSWER_DATA, everWrongIds } from "@/lib/answer-state";
 import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
@@ -205,6 +205,14 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
           reviewHref={`/quiz/${params.subjectId}`}
           reviewLabel="回到刷題設定"
           resumeSession={resumeSession}
+          priorMistakeIds={
+            pool === "wrong"
+              ? (() => {
+                  const set = new Set(currentMistakeIds(history.states));
+                  return questions.map((q) => q.id).filter((id) => set.has(id));
+                })()
+              : undefined
+          }
         />
       )}
     </main>

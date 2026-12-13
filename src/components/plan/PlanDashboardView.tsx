@@ -501,7 +501,7 @@ export function PlanDashboardView({
         }
       >
         <p className="text-ui text-ink">
-          刪除後無法復原，作答紀錄、錯題與收藏都會保留。
+          會刪除「{plan.title}」這個國考目標。刪除後無法復原，作答紀錄、錯題與收藏都會保留。
         </p>
         {deleteError && (
           <Notice tone="incorrect" className="mt-3">

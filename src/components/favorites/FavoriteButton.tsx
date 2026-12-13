@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
 import { Button } from "@/components/ui/primitives";
@@ -23,6 +23,7 @@ interface FavoriteButtonProps {
 export function FavoriteButton({ questionId, guestQuiz = false, kind = "question", label = "這一題", size = 18, className = "" }: FavoriteButtonProps) {
   const favorites = useFavorites();
   const toast = useToast();
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
   useEffect(() => {
@@ -37,14 +38,20 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
 
   const actionLabel = loggedIn === null ? "正在確認登入狀態，請稍候" : active ? `取消收藏${label}` : `收藏${label}`;
 
+  const openLoginDialog = () => {
+    // 確保開啟登入對話框前焦點在星號按鈕本身（Safari／面板內點按鈕時 activeElement 可能停在面板頂端）
+    buttonRef.current?.focus({ preventScroll: true });
+    setLoginOpen(true);
+  };
+
   const onClick = async () => {
     if (loggedIn === false) {
-      setLoginOpen(true);
+      openLoginDialog();
       return;
     }
     setHint(null);
     const failure = await favorites.toggle(questionId, kind);
-    if (failure === "not_logged_in") setLoginOpen(true);
+    if (failure === "not_logged_in") openLoginDialog();
     else if (failure === "favorites_limit") setHint("收藏已達上限");
     else if (failure) setHint("收藏失敗，請再試一次");
     else if (active) {
@@ -67,6 +74,7 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
   return (
     <span className="relative inline-flex">
       <button
+        ref={buttonRef}
         type="button"
         onClick={onClick}
         aria-pressed={active}
@@ -80,17 +88,20 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
       >
         <Star size={size} fill={active ? "currentColor" : "none"} />
       </button>
-      {loginOpen && (
-        <Dialog open onClose={() => setLoginOpen(false)} title="登入後才能收藏" actions={
+      <Dialog
+        open={loginOpen}
+        onClose={() => setLoginOpen(false)}
+        title="登入後才能收藏"
+        actions={
           <>
             <Button variant="plain" onClick={() => setLoginOpen(false)}>取消</Button>
             <CurrentPageLogin />
           </>
-        }>
-          登入後就能把{label}存進收藏本，換裝置也能查看
-          {guestQuiz && "。離開後這輪不會保存"}
-        </Dialog>
-      )}
+        }
+      >
+        登入後就能把{label}存進收藏本，換裝置也能查看
+        {guestQuiz && "。離開後這輪不會保存"}
+      </Dialog>
       {hint && (
         <span
           role="status"

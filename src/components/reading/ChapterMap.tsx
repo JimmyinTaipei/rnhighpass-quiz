@@ -82,7 +82,7 @@ function Block({
               href={`/chapters/${chapterId}/quiz?topic=${tid}`}
               className={buttonClass({ variant: "soft" })}
             >
-              <ListChecks size={13} /> 練這節
+              <ListChecks size={13} /> 刷本節
             </Link>
           )}
         </div>

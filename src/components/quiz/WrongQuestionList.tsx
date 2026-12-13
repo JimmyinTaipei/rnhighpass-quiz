@@ -5,7 +5,12 @@ import { ArrowUp, ChevronRight } from "lucide-react";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { Button, SectionTitle } from "@/components/ui/primitives";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
-import type { OptionKey } from "@/lib/quiz-utils";
+import {
+  formatDisplayCorrectAnswer,
+  isOptionOrderShuffled,
+  toDisplayOptionLetter,
+  type OptionKey,
+} from "@/lib/quiz-utils";
 import type { Question } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { QuestionCard } from "./QuestionCard";
@@ -19,6 +24,8 @@ export interface WrongItem {
   choice: OptionKey | "" | null;
   /** 這題在整輪裡的題號（1 起算），跟答案方格上的 [N] 一致 */
   number: number;
+  /** D1：本輪若開啟選項打亂，傳入該題顯示順序以維持畫面字母與原卷對照 */
+  optionOrder?: readonly OptionKey[];
 }
 
 interface WrongQuestionListProps {
@@ -124,8 +131,14 @@ export function WrongQuestionList({
             答錯的題目（{wrong.length} 題）
           </SectionTitle>
           <ul className="space-y-2">
-            {wrong.map(({ q, choice, number }) => {
+            {wrong.map(({ q, choice, number, optionOrder }) => {
               const isOpen = open.has(q.id);
+              const shuffled = isOptionOrderShuffled(optionOrder);
+              const shownChoice =
+                choice !== null && choice !== DONT_KNOW_OPTION
+                  ? toDisplayOptionLetter(choice, optionOrder)
+                  : null;
+              const correctInfo = formatDisplayCorrectAnswer(q.answer, optionOrder);
               return (
                 <li key={q.id} id={`result-${q.id}`} className="scroll-mt-20 rounded-card border border-line bg-card">
                   <div className="flex items-center gap-2 pr-2">
@@ -147,11 +160,16 @@ export function WrongQuestionList({
                           <span className="font-semibold text-incorrect-text">不會</span>
                         ) : (
                           <>
-                            你的答案 <span className="font-semibold text-incorrect-text">{choice ?? "—"}</span>
+                            你的答案{" "}
+                            <span className="font-semibold text-incorrect-text">{shownChoice ?? "—"}</span>
+                            {shuffled && shownChoice && <span>（原卷 {choice}）</span>}
                           </>
                         )}{" "}
                         → 正解{" "}
-                        <span className="font-semibold text-correct-text">{q.answer}</span>
+                        <span className="font-semibold text-correct-text">{correctInfo.display}</span>
+                        {shuffled && !correctInfo.isBonus && correctInfo.displayLetters.length > 0 && (
+                          <span>（原卷 {correctInfo.original}）</span>
+                        )}
                       </span>
                     </button>
                     {isOpen && (
@@ -172,6 +190,8 @@ export function WrongQuestionList({
                         isLoggedIn={false}
                         guestQuiz={guestQuiz}
                         revealAnswer={choice ?? undefined}
+                        shuffleOptions={shuffled}
+                        optionOrder={shuffled ? optionOrder : undefined}
                         knowledge={knowledgeByQuestion?.[q.id]}
                         devMode={devMode}
                         previewMode={previewMode}

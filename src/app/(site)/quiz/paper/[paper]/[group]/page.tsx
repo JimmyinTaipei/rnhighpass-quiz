@@ -120,6 +120,7 @@ export default async function PaperQuizPage(
         userId={user.id}
         devMode={devMode}
         hideTimer={fullPaper}
+        forceOriginalOptionOrder={fullPaper}
         reviewHref={fullPaper ? examPaperBrowseHref(paper, group) : "/plan"}
         reviewLabel={fullPaper ? "回考卷" : "回目標頁"}
         recentActivity={{ kind: "paper", paper: paperKeyFromSittingGroup(paper, group) }}

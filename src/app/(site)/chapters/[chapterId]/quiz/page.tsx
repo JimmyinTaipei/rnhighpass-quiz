@@ -310,6 +310,9 @@ export default async function ChapterQuizPage(
         resumeSession={resumeSession}
         initialIndex={initialIndex}
         priorWrongCounts={priorWrongCounts}
+        priorMistakeIds={
+          wrongOnly ? orderedQuestions.map((q) => q.id) : undefined
+        }
       />
     </main>
   );

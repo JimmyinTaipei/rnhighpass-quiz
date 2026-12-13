@@ -61,7 +61,7 @@ export function FavoritesQuestionSection({
         title="還沒有收藏的題目"
         action={
           <LinkButton href="/quiz" variant="primary">
-            去做題
+            去刷題
           </LinkButton>
         }
       >
