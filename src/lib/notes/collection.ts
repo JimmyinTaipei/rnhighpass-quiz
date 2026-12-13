@@ -1,27 +1,31 @@
-import { noteQuestionTitle } from "../question-label";
+import { noteSourceKey, type NoteType } from "./sources";
 import { plainNote } from "./format";
 import type { Note } from "./repo";
 
-export type Filter = { text: string; subject: string; page: number };
+export type Filter = { source?: NoteType | ""; text: string; subject: string; page: number };
 export const pageSize = 20;
 export function groupNotes(notes: Note[]) {
   const groups = new Map<string, Note[]>();
   for (const note of notes) {
-    const group = groups.get(note.target_id);
+    const key = noteSourceKey(note.target_type, note.target_id);
+    const group = groups.get(key);
     if (group) group.push(note);
-    else groups.set(note.target_id, [note]);
+    else groups.set(key, [note]);
   }
-  return Array.from(groups, ([id, items]) => {
+  return Array.from(groups, ([key, items]) => {
     const latest = items.reduce((a, b) => (a.updated_at >= b.updated_at ? a : b));
-    return { id, subject: latest.subject ?? "none", latest, items };
-  }).sort((a, b) => b.latest.updated_at - a.latest.updated_at || a.id.localeCompare(b.id));
+    return { key, id: latest.target_id, type: latest.target_type, subject: latest.subject ?? "none", latest, items };
+  }).sort((a, b) => b.latest.updated_at - a.latest.updated_at || a.key.localeCompare(b.key));
 }
 
-// 傳入資料依建立時間排序。搜尋以題為單位，預覽優先顯示命中的那一則。
+// 傳入資料依建立時間排序。搜尋以來源與目標為單位，預覽優先顯示命中的那一則。
 export function notePage(notes: Note[], filter: Filter) {
   const query = filter.text.trim().toLowerCase();
   const counts: Record<string, number> = {};
+  const sourceCounts = { question: 0, kb: 0, table: 0 };
   const hits = groupNotes(notes).flatMap((group) => {
+    sourceCounts[group.type]++;
+    if (filter.source && filter.source !== group.type) return [];
     counts[group.subject] = (counts[group.subject] ?? 0) + 1;
     if (filter.subject && group.subject !== filter.subject) return [];
     const match = query
@@ -33,27 +37,35 @@ export function notePage(notes: Note[], filter: Filter) {
   const page = Math.max(1, Math.min(pages, Math.floor(filter.page) || 1));
   const rows = hits
     .slice((page - 1) * pageSize, page * pageSize)
-    .map(({ id, subject, latest, items, previewAI, preview }) => ({
-      id,
+    .map(({ id, key, type, subject, latest, items, previewAI, preview }) => ({
+      id, key, type,
       subject,
       updated: latest.updated_at,
       items,
       previewAI,
       preview,
     }));
-  return { page, pages, total: hits.length, counts, rows };
+  return { page, pages, total: hits.length, counts, sourceCounts, rows };
 }
 
 // 只回傳標題，不把靜態題幹帶進收藏本清單
-export function withNoteTitles(page: ReturnType<typeof notePage>, sources: ReadonlyMap<string, string>) {
+export type NoteOrigin = { title: string; href: string | null; stem?: string };
+
+export function withNoteTitles(
+  page: ReturnType<typeof notePage>,
+  origins: ReadonlyMap<string, NoteOrigin>,
+) {
   return {
     ...page,
-    rows: page.rows.map((row) => ({ ...row, title: noteQuestionTitle(row.id, sources.get(row.id)) })),
+    rows: page.rows.map((row) => {
+      const origin = origins.get(row.key);
+      return { ...row, title: origin?.title ?? row.id, href: origin?.href ?? null };
+    }),
   };
 }
 
-// 收藏本每列含同題所有筆記，可在本機重算摘要、搜尋命中和排序。
-// 科目小計涵蓋未載入的其他頁，只有整題移除或換科目才調整。
+// 收藏本每列含同一目標的所有筆記，可在本機重算摘要、搜尋命中和排序。
+// 科目小計涵蓋未載入的其他頁，只有整組移除或換科目才調整。
 export function updateNotePage(
   page: ReturnType<typeof withNoteTitles>,
   filter: Filter,
@@ -61,15 +73,17 @@ export function updateNotePage(
   items: Note[],
 ) {
   const counts = { ...page.counts };
+  const sourceCounts = { ...page.sourceCounts };
+  if (!items.length) sourceCounts[row.type]--;
   const next = notePage(items, { ...filter, page: 1 });
   if (!next.counts[row.subject]) {
     counts[row.subject]--;
     for (const subject of Object.keys(next.counts)) counts[subject] = (counts[subject] ?? 0) + 1;
   }
-  const rows = page.rows.filter((other) => other.id !== row.id);
-  if (next.rows.length) rows.push({ ...next.rows[0], title: row.title });
-  rows.sort((a, b) => b.updated - a.updated || a.id.localeCompare(b.id));
+  const rows = page.rows.filter((other) => other.key !== row.key);
+  if (next.rows.length) rows.push({ ...row, ...next.rows[0] });
+  rows.sort((a, b) => b.updated - a.updated || a.key.localeCompare(b.key));
   const total = page.total + rows.length - page.rows.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
-  return { rows, counts, total, pages, page: Math.min(page.page, pages) };
+  return { rows, counts, sourceCounts, total, pages, page: Math.min(page.page, pages) };
 }

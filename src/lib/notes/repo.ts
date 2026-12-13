@@ -1,5 +1,6 @@
 import { cache } from "react";
-import { resolveTarget, type NoteType } from "./targets";
+import { resolveTarget } from "./targets";
+import type { NoteType } from "./sources";
 import { plainNote } from "./format";
 import { estimate, type Limits, type Usage } from "./quota";
 

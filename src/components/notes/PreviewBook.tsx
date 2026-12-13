@@ -1,4 +1,6 @@
 import { staticSource } from "@/lib/content/static-source";
+import { noteOrigins } from "@/lib/notes/origins";
+import { groupNotes, type NoteOrigin } from "@/lib/notes/collection";
 import { exportNotes } from "@/lib/notes/export";
 import type { Subject } from "@/lib/types";
 import { sample } from "./sample";
@@ -24,7 +26,7 @@ async function previewData() {
       }),
     ),
   );
-  return { notes, sources: new Map(questions.map((q) => [q.id, q.source_text])) };
+  return { notes, sources: await noteOrigins(groupNotes(notes)) };
 }
 
 export async function previewNotes() {
@@ -32,7 +34,7 @@ export async function previewNotes() {
 }
 
 export async function PreviewBook({ subjects, empty }: { subjects: Subject[]; empty: boolean }) {
-  const { notes, sources } = empty ? { notes: [], sources: new Map<string, string>() } : await previewData();
+  const { notes, sources } = empty ? { notes: [], sources: new Map<string, NoteOrigin>() } : await previewData();
   const file = await exportNotes(notes);
   return (
     <NotesBook

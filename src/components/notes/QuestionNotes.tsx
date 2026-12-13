@@ -9,7 +9,7 @@ import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Button, LinkButton } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { deleteNote, saveNote } from "@/lib/notes/actions";
-import type { NoteType } from "@/lib/notes/targets";
+import type { NoteType } from "@/lib/notes/sources";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";

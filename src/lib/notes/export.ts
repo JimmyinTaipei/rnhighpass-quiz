@@ -1,6 +1,6 @@
-import { chainPaperHref } from "../chain-store";
+import { noteOrigins } from "./origins";
 import { staticSource } from "../content/static-source";
-import { noteQuestionTitle } from "../question-label";
+import { sourceLabels } from "./sources";
 import { parseNote, type Preset } from "./format";
 import type { Note } from "./repo";
 import { groupNotes } from "./collection";
@@ -17,7 +17,10 @@ function literal(text: string) {
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replace(/([\\*`_{}\[\]()#+.!|~\-])/g, "\\$1");
+    .replace(/([\\*`_{}\[\]()#+.!|~\-])/g, "\\$1")
+    .replaceAll(":", "&#58;")
+    .replaceAll("@", "&#64;")
+    .replaceAll("=", "&#61;");
 }
 
 export function markdownBody(body: string) {
@@ -52,21 +55,21 @@ export function markdownBody(body: string) {
 
 export async function exportNotes(notes: Note[]) {
   const groups = groupNotes(notes);
-  const [subjects, questions] = await Promise.all([
+  const [subjects, origins] = await Promise.all([
     staticSource.getSubjects(),
-    staticSource.getQuestionMetaByIds(groups.map((g) => g.id)),
+    noteOrigins(groups),
   ]);
-  const byId = new Map(questions.map((q) => [q.id, q]));
   const names = new Map(subjects.map((s) => [s.id, s.name]));
   const lines = ["# 多保命筆記", ""];
   for (const subject of new Set(groups.map((g) => g.subject))) {
-    lines.push("## " + (names.get(subject) ?? "未分類"), "");
+    lines.push("## " + literal(names.get(subject) ?? "未分類"), "");
     for (const group of groups.filter((g) => g.subject === subject)) {
-      const q = byId.get(group.id);
-      const href = chainPaperHref(group.id);
-      const title = noteQuestionTitle(group.id, q?.source_text);
-      lines.push("### " + (href ? "[" + title + "](https://quiz.rnhighpass.com" + href + ")" : title), "");
-      if (q) lines.push(literal(Array.from(q.stem.replace(/\s+/g, " ")).slice(0, 40).join("").trimEnd()), "");
+      const origin = origins.get(group.key);
+      const title = literal((origin?.title ?? group.id).replace(/\s+/g, " "));
+      const href = origin?.href?.replaceAll("(", "%28").replaceAll(")", "%29");
+      const heading = href ? "[" + title + "](https://quiz.rnhighpass.com" + href + ")" : title;
+      lines.push("### " + sourceLabels[group.type] + "筆記 · " + heading, "");
+      if (origin?.stem) lines.push(literal(Array.from(origin.stem.replace(/\s+/g, " ")).slice(0, 40).join("").trimEnd()), "");
       for (const item of group.items) {
         lines.push(
           "建立於 " + timestamp(item.created_at) + " · 更新於 " + timestamp(item.updated_at) + (item.ai_generated ? " · AI 產生" : ""),

@@ -34,3 +34,16 @@ test("編輯重排最新預覽、時間與 AI 標記，題數不變", () => {
   const first = next.rows[0];
   assert.deepEqual([first.id, first.updated, first.preview, first.previewAI, next.total], ["q0", 10, "重點", true, 2]);
 });
+
+test("同 ID 不同來源分開，刪掉最後一則只影響該來源與科目", () => {
+  const kb = { ...notes[0], id: "kb", target_type: "kb" as const };
+  const table = { ...notes[0], id: "table", target_type: "table" as const };
+  const page = withNoteTitles(notePage([kb, table, ...notes], filter), new Map());
+  assert.equal(page.total, 23);
+  const one = withNoteTitles(notePage([kb, table], filter), new Map());
+  const next = updateNotePage(one, filter, one.rows.find(row => row.type === "kb")!, []);
+  assert.deepEqual(next.sourceCounts, { kb: 0, table: 1, question: 0 });
+  assert.equal(next.rows[0].type, "table");
+  assert.equal(next.counts.s, 1);
+  assert.equal(notePage([kb, table, ...notes], { ...filter, source: "table" }).total, 1);
+});

@@ -17,7 +17,7 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
 import { getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
-import type { NoteType } from "@/lib/notes/targets";
+import { noteSourceKey as keyOf, type NoteType } from "@/lib/notes/sources";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 
@@ -25,7 +25,6 @@ const QuestionNotes = dynamic(() => import("./QuestionNotes"), { loading: () => 
 
 type Preview = { state: string; notes: Note[]; usage: Usage };
 type Page = { type: "kb" | "table"; id: string };
-const keyOf = (type: NoteType, id: string) => type + ":" + id;
 
 function makeStore(owner: string, preview?: Preview, page?: Page) {
   const listeners = new Set<() => void>();

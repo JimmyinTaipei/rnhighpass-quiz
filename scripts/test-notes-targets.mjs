@@ -96,3 +96,58 @@ test("跨帳號與跨目標隔離，關閉後禁止讀寫內容頁，保留本�
   assert.equal((await deleteNote("table", note.id)).ok, true);
   session.dev = true;
 });
+
+test("收藏本跨來源、就地編輯、唯讀匯出、連結與轉義", async () => {
+  const { getNotePage, getNoteUsage, downloadNotes } = mod.exports;
+  const filter = { text: "", subject: "", page: 1 };
+  const question = await saveNote("question", "113-2_MS_012", "題目複習");
+  assert(question.ok);
+  const a = await saveNote("kb", slug + "#history", "命中");
+  assert(a.ok);
+  const hit = await getNotePage({ ...filter, text: "命中", source: "kb" });
+  assert.equal(hit.result.total, 1);
+  const row = hit.result.rows[0];
+  assert.equal(row.href, "/learn/" + slug + "#history");
+  assert.equal(row.title, "〈產科護理概論〉・產科照護的演進");
+  assert.equal(row.items.length, 2);
+  assert.equal((await getNotePage({ ...filter, source: "table", text: "命中" })).result.total, 0);
+  assert.equal((await getNotePage({ ...filter, source: "free" })).reason, "bad_filter");
+  const body = '<script>!</script> ![圖](https://example.org/)\n===\n[假連結](javascript:alert(1))';
+  assert((await saveNote("kb", row.id, body, a.note.id)).ok);
+  session.dev = false;
+  assert.deepEqual((await getNoteUsage()).editable, []);
+  const page = (await getNotePage(filter)).result;
+  assert.deepEqual(page.sourceCounts, { question: 1, kb: 3, table: 3 });
+  assert.equal(page.rows.find(r => r.id === pair).href, "/tables/" + pdf);
+  assert.equal(page.rows.find(r => r.id === pure).href, "/tables/knowledge/" + pure);
+  assert.match(page.rows.find(r => r.type === "question").href, /#q-113-2_MS_012/);
+  assert.deepEqual(await saveNote("kb", row.id, "x", a.note.id), denied);
+  const file = await downloadNotes();
+  assert(file.ok);
+  assert.match(file.markdown, /題目筆記/);
+  assert.match(file.markdown, /表格筆記/);
+  assert.match(file.markdown, /知識庫筆記/);
+  assert(file.markdown.includes("https://quiz.rnhighpass.com/learn/" + slug + "#history"));
+  assert(file.markdown.includes("https://quiz.rnhighpass.com/tables/" + pdf));
+  assert.doesNotMatch(file.markdown, /<script>|!\[圖\]|javascript:|^===/m);
+  assert.equal((await deleteNote("kb", a.note.id)).ok, true);
+  session.user = { id: "b" };
+  assert.deepEqual(await getNotePage(filter), denied);
+  assert.deepEqual(await downloadNotes(), denied);
+  session.user = null;
+  assert.deepEqual(await getNotePage(filter), denied);
+  assert.deepEqual(await downloadNotes(), denied);
+  session.user = { id: "a" };
+  session.dev = true;
+});
+
+test("所有配對表兩種 ID 共用同一筆，所有純 PDF 均可開啟", async () => {
+  const pairs = require("../src/data/table-pairs.json");
+  const { tables } = require("../public/content-data/tables.json");
+  for (const { id } of tables) {
+    const summary = await getPageNoteTargets("table", id);
+    assert(summary.ok, id);
+    if (!pairs[id]) continue;
+    assert.deepEqual(summary, await getPageNoteTargets("table", pairs[id].kb));
+  }
+});

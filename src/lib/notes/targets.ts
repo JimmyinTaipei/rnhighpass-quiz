@@ -4,12 +4,7 @@ import { knowledgeIndex, loadArticle } from "../knowledge";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "../knowledge/tables";
 import { pairForKb, tablePairKey } from "../table-pairs";
 import type { KnowledgeSection } from "../knowledge/types";
-
-export const noteTypes = ["question", "kb", "table"] as const;
-export type NoteType = typeof noteTypes[number];
-export function isNoteType(value: unknown): value is NoteType {
-  return noteTypes.some(type => type === value);
-}
+import type { NoteType } from "./sources";
 
 // 跨科文章以第一個對應章節為主，沒有章節時保留未分類。
 async function articleSubject(slug: string) {

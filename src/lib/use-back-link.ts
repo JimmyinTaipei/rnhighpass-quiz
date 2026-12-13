@@ -27,7 +27,9 @@ export function useBackLink() {
     e.preventDefault();
     // 點擊當下才讀網址，不用 useSearchParams，免得每個放返回鍵的頁面都要包 Suspense
     const returnTo = new URLSearchParams(window.location.search).get("returnTo");
-    const fallback = returnTo ? searchReturnHref(returnTo) : parent?.href;
+    // 僅接受筆記分頁產生的站內路徑，其餘沿用搜尋頁的白名單。
+    const notes = returnTo && /^\/favorites\?tab=notes(?:&(?:noteSource|subject|g)=[\w%.-]+)*$/.test(returnTo);
+    const fallback = notes ? returnTo : returnTo ? searchReturnHref(returnTo) : parent?.href;
     const goUp = () => {
       if (!fallback) return;
       markNextVisitReplace();
