@@ -13,7 +13,8 @@
 | 線上版本 | **577fa546**（12-13：U2a AI 問答存進筆記（dev mode）、F-3b 科目色、39-B2）；前一版 6c5b0f77（G-1b 訪客臨時測驗）。更早的版本串見封存檔 |
 | main 已合併、未部署 | U2a-2（問 AI 提示詞修正）、筆記與 AI 第一階段（`L-1`, `N-2a`～`N-2d`，所有公開開關維持 `false`） |
 | 等 A 審、合併 | Neon 三條：`neon-c2`（C-2 知識頁 95 篇 310 條）、`neon-tm`（表格合併收尾 +26 對）、`neon-trends`（國考趨勢頁 `/exams/trends`） |
-| 製作中 | 待開工：Duet UT-0～2（Neon）；筆記第二階段待 12-15 `neon-c2`/`tm` 合併後開工 |
+| 硬碟空間 | 目前剩約 **4.5 GB**（部署需 ≥ 9 GB）；**暫緩部署**，待 12-15 審併並移除 `-c`／`-d`／`-s1` 三個 worktree 釋出空間後再部署 |
+| 製作中 | Duet UT-0～2（Neon 開工中）；筆記第二階段待 12-15 `neon-c2`/`tm` 合併後開工 |
 | 正式網址 | `quiz.rnhighpass.com`；封測期間 noindex（第四節發布當天拿掉） |
 | 資料庫 | Supabase 18 MB（上限 500 MB），migration 到 0028；筆記在 D1、AI 不經伺服器，都不增加 Supabase 用量（[capacity-tiers](specs/capacity-tiers.md)） |
 | 已上線的大項 | S1 題目靜態化、D 線國考模式、R1–R3 總檢查與修正、W1 錯題標記、作答事件化（0028）、U1 個人筆記與 U2a AI 問答（dev mode）、G-1 訪客臨時測驗、39 疾病索引、F-1 整卷作答方式 |
@@ -51,7 +52,10 @@
 **發布當天**
 
 1. **清空更新紀錄**：`src/data/changelog.ts` 的舊項目全部刪掉，只留一筆「正式上線」（使用者 12-08 決定；更新橫條會對回訪的人顯示這一筆）
-2. **開放筆記與 AI 問答**（使用者 12-13 決定照開放規劃，發布前沒喊暫停就做）：`src/lib/notes/config.ts` 的 `NOTES_PUBLIC`、`src/lib/ai/config.ts` 的 `AI_PUBLIC` 改 true（L-1 做完後才有 AI_PUBLIC）；CSP_ENFORCE 依使用者 U2a 實測結果
+2. **開放筆記與 AI 問答**（依各階段驗收結果決定開啟哪些來源；發布前喊暫停就不開）：
+   - 題目筆記：`src/lib/notes/config.ts` 的 `NOTES_PUBLIC = true`、`NOTES_SCOPE_PUBLIC.question = true`（若第二／三階段亦驗收完成，一併開啟 `kb`、`table`、`free`）
+   - 題目 AI（須先過 `L-2` 驗收）：`src/lib/ai/config.ts` 的 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`；`CSP_ENFORCE` 依正式站 Console 實測結果切換為 `true`
+   - 知識庫／表格 AI 與螢光筆未驗收前維持 `false`
 3. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
 4. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：
    - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
