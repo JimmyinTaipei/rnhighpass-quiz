@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Smartphone } from "lucide-react";
 import { PageHeader } from "@/components/ui/page";
-import { Card, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
+import { Card, FOCUS, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
 
@@ -46,12 +47,33 @@ export default function GuideIndexPage() {
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <PageHeader
         title="使用說明"
-        description="常見操作與裝置設定教學"
-        className="mb-6"
+        description="常見操作、裝置設定與帳號資料同步說明"
+        className="mb-4"
       />
 
-      <section>
-        <SectionTitle className="px-1">裝置與環境</SectionTitle>
+      <nav aria-label="使用說明目錄" className="mb-6 flex flex-wrap gap-2">
+        <a
+          href="#device"
+          className={cn(
+            "inline-flex min-h-(--tap) items-center rounded-full border border-line bg-card px-3.5 text-ui font-medium text-ink transition-colors duration-(--dur-fast) hover:bg-hover hover:text-blue-deep",
+            FOCUS,
+          )}
+        >
+          裝置與環境
+        </a>
+        <a
+          href="#data-location"
+          className={cn(
+            "inline-flex min-h-(--tap) items-center rounded-full border border-line bg-card px-3.5 text-ui font-medium text-ink transition-colors duration-(--dur-fast) hover:bg-hover hover:text-blue-deep",
+            FOCUS,
+          )}
+        >
+          哪些資料會跟著帳號
+        </a>
+      </nav>
+
+      <section id="device" aria-labelledby="device-h" className="scroll-mt-6">
+        <SectionTitle id="device-h" className="px-1">裝置與環境</SectionTitle>
         <ListCard label="使用說明列表">
           {GUIDES.map((g) => {
             const Icon = g.icon;
@@ -74,7 +96,7 @@ export default function GuideIndexPage() {
 
       <section id="data-location" aria-labelledby="data-location-h" className="mt-8 scroll-mt-6">
         <SectionTitle id="data-location-h" className="px-1">
-          資料存在哪裡
+          哪些資料會跟著帳號
         </SectionTitle>
         <p className="mb-3 px-1 text-meta text-ink-muted">
           換手機或換電腦時，登入同一個 Google 帳號就能取回「跟著帳號」的資料；「只在這台裝置」的要重新設定

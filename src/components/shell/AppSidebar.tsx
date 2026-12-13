@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
-import { Inbox, LineChart, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
+import { Inbox, LineChart, Palette, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
 import { lockScroll } from "@/components/ui/overlays";
 import { IconButton } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
@@ -19,6 +19,7 @@ import {
 const DEV_ITEMS: Pick<NavItem, "href" | "label" | "icon">[] = [
   { href: "/admin/analytics", label: "使用統計", icon: LineChart },
   { href: "/admin/reports", label: "回報管理", icon: Inbox },
+  { href: "/admin/ui", label: "UI 對照庫", icon: Palette },
 ];
 
 /** 閱讀類頁面：側邊欄預設收成圖示列，把寬度讓給內容(iPad Notes 的做法) */

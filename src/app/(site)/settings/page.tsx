@@ -1,16 +1,50 @@
 import { SettingsQuota } from "@/components/notes/SettingsQuota";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { BookOpenText, ChevronRight, Flag, Heart, ShieldCheck, type LucideIcon } from "lucide-react";
 import { BasicsModeSetting } from "@/components/learn/BasicsModeSetting";
 import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
 import { OverallProgressSetting } from "@/components/settings/OverallProgressSetting";
 import { ThemeSetting } from "@/components/settings/ThemeSetting";
 import { PageHeader } from "@/components/ui/page";
-import { Card, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
+import { Card, FOCUS, SectionTitle } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "更多＆設定",
   description: "調整外觀深淺色模式與全域題目梯次範圍等個人偏好設定",
 };
+
+const HELP_SHORTCUTS: { href: string; title: string; meta: string; icon: LucideIcon; tint: string }[] = [
+  {
+    href: "/guide",
+    title: "使用說明",
+    meta: "加入主畫面與資料同步",
+    icon: BookOpenText,
+    tint: "bg-blue-deep",
+  },
+  {
+    href: "/report",
+    title: "問題回報",
+    meta: "題目錯誤、版面或建議",
+    icon: Flag,
+    tint: "bg-warning",
+  },
+  {
+    href: "/privacy",
+    title: "隱私與資料",
+    meta: "保存方式與帳號刪除",
+    icon: ShieldCheck,
+    tint: "bg-correct",
+  },
+  {
+    href: "/support",
+    title: "贊助我們",
+    meta: "免費使用、小額支持維運",
+    icon: Heart,
+    tint: "bg-favorite",
+  },
+];
 
 /**
  * 設定頁：集中管理只存在這台裝置的個人偏好（外觀、題目範圍、閱讀）。
@@ -29,6 +63,38 @@ export default function SettingsPage() {
         }
         className="mb-5"
       />
+
+      {/* 平板與電腦（md 以上）：頂部精簡雙欄協助與資源捷徑卡，讓首屏同時看到協助入口與常用設定；手機版維持由「我的」進入協助，不重複 */}
+      <section id="help" aria-labelledby="help-h" className="mb-6 hidden scroll-mt-6 md:block">
+        <SectionTitle id="help-h" className="px-1">協助與資源</SectionTitle>
+        <div className="grid grid-cols-2 gap-2.5">
+          {HELP_SHORTCUTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "flex min-h-(--option-h) items-center gap-3 rounded-card border border-line bg-card px-3.5 py-2.5 transition-colors duration-(--dur-fast) hover:bg-hover",
+                  FOCUS,
+                )}
+              >
+                <span className={`flex size-8 shrink-0 items-center justify-center rounded-btn text-on-deep ${item.tint}`}>
+                  <Icon size={16} aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-ui font-medium text-ink-strong">{item.title}</span>
+                  <span className="block truncate text-meta text-ink-muted">{item.meta}</span>
+                </span>
+                <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
+              </Link>
+            );
+          })}
+        </div>
+        <p className="mt-2 px-1 text-meta text-ink-muted">
+          其他網站：之後會放多保命的其他網站與學習資源
+        </p>
+      </section>
 
       <section id="appearance" className="mb-6 scroll-mt-6">
         <SectionTitle className="px-1">外觀</SectionTitle>
@@ -70,39 +136,8 @@ export default function SettingsPage() {
         </p>
       </section>
 
-      {/* 手機不顯示：「我的」頁已經有「協助」分組；電腦版沒有那個分組，所以保留 */}
-      <section id="help" className="mb-6 hidden scroll-mt-6 md:block">
-        <SectionTitle className="px-1">說明與支援</SectionTitle>
-        <ListCard label="說明與支援">
-          <ListRow
-            href="/support"
-            title="贊助我們"
-            meta="所有功能永遠免費；歡迎小額支持網站維運"
-          />
-          <ListRow
-            href="/guide"
-            title="使用說明"
-            meta="把網站加入主畫面等操作教學"
-          />
-          <ListRow
-            href="/report"
-            title="問題回報"
-            meta="回報題目錯誤、版面問題或使用建議"
-          />
-          <ListRow
-            href="/privacy"
-            title="隱私與資料"
-            meta="資料保存方式、本機紀錄與帳號刪除說明"
-          />
-          <ListRow
-            href="/guide#data-location"
-            title="哪些資料會跟著帳號？"
-            meta="換裝置時，哪些會帶著走、哪些要重設"
-          />
-        </ListCard>
-      </section>
-
-      <section id="sites" className="mb-6 scroll-mt-6">
+      {/* 手機（< md）保留底部「其他網站」區塊；md 以上已整合至頂部「協助與資源」 */}
+      <section id="sites" className="mb-6 scroll-mt-6 md:hidden">
         <SectionTitle className="px-1">其他網站</SectionTitle>
         <Card as="div" padding="sm">
           <p className="text-ui text-ink-muted">之後會放多保命的其他網站與學習資源</p>
