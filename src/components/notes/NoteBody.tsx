@@ -47,9 +47,9 @@ export function block(prefix: string): {
   }
 }
 
-export function updatedAt(ms: number) {
+export function updatedAt(ms: number, created?: number) {
   const d = new Date(ms + 8 * 3600000);
-  return "更新於 " + (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + d.toISOString().slice(11, 16);
+  return (ms === created ? "建立於 " : "更新於 ") + (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + d.toISOString().slice(11, 16);
 }
 
 export function NoteBody({ body }: { body: string }) {

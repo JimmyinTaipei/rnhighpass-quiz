@@ -2,17 +2,17 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { Ellipsis, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
 import { permissions } from "@/lib/notes/permissions";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
-import { Badge, Button, LinkButton } from "@/components/ui/primitives";
-import { Menu, Dialog, useToast } from "@/components/ui/overlays";
+import { Button, LinkButton } from "@/components/ui/primitives";
+import { useToast } from "@/components/ui/overlays";
 import { deleteNote, saveNote } from "@/lib/notes/actions";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";
-import { NoteBody, updatedAt } from "./NoteBody";
+import { ConfirmDialog, SavedNote } from "./SavedNote";
 import type { Question } from "@/lib/types";
 import { AskAI } from "./AskAI";
 import { Quota } from "./Quota";
@@ -96,6 +96,10 @@ export default function QuestionNotes({
     setError("");
     try {
       const existing = aiGenerated ? undefined : notes.find((n) => n.id === editing);
+      if (!aiGenerated && editing && !existing) {
+        setError("找不到這則筆記，請先複製內容再重新整理");
+        return;
+      }
       const now = Date.now();
       const result = store.preview
         ? {
@@ -105,6 +109,7 @@ export default function QuestionNotes({
               target_id: id,
               subject: null,
               body,
+              ai_generated: existing?.ai_generated ?? (aiGenerated ? 1 as const : 0 as const),
               created_at: existing?.created_at ?? now,
               updated_at: now,
             },
@@ -142,7 +147,7 @@ export default function QuestionNotes({
   }
 
   async function remove() {
-    if (!deleting) return;
+    if (!deleting || busy) return;
     setBusy(true);
     try {
       const result = store.preview
@@ -184,24 +189,12 @@ export default function QuestionNotes({
           {editing === note.id ? (
             form(note)
           ) : (
-            <>
-              {!!note.ai_generated && <Badge className="mb-1">AI 產生</Badge>}
-              <div className="flex items-start gap-2">
-                <NoteBody body={note.body} />
-                {editing === null && !busy && (
-                  <Menu
-                    label="筆記選單"
-                    items={[
-                      { label: "編輯", icon: Pencil, onSelect: () => edit(note.id) },
-                      { label: "刪除", icon: Trash2, danger: true, onSelect: () => setDeleting(note.id) },
-                    ]}
-                  >
-                    <Ellipsis size={20} />
-                  </Menu>
-                )}
-              </div>
-              <p className="mt-1 text-meta text-ink-muted">{updatedAt(note.updated_at)}</p>
-            </>
+            <SavedNote
+              note={note}
+              disabled={editing !== null || busy}
+              edit={() => edit(note.id)}
+              remove={() => setDeleting(note.id)}
+            />
           )}
         </div>
       ))}
@@ -254,25 +247,12 @@ export default function QuestionNotes({
           {error}
         </p>
       )}
-      <Dialog
+      <ConfirmDialog
         open={!!deleting}
-        title="刪除這則筆記？"
-        onClose={() => {
-          if (!busy) setDeleting(undefined);
-        }}
-        actions={
-          <>
-            <Button variant="plain" disabled={busy} onClick={() => setDeleting(undefined)}>
-              取消
-            </Button>
-            <Button variant="danger" loading={busy} onClick={remove}>
-              刪除
-            </Button>
-          </>
-        }
-      >
-        刪除後無法復原
-      </Dialog>
+        busy={busy}
+        cancel={() => setDeleting(undefined)}
+        remove={remove}
+      />
     </div>
   );
 }
