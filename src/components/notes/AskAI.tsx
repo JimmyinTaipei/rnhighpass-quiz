@@ -6,7 +6,7 @@ import { Segmented } from "@/components/ui/controls";
 import { Dialog } from "@/components/ui/overlays";
 import { AI_MODELS, price, type Mode } from "@/lib/ai/config";
 import { keyStatus, subscribeKey, skipNeonConfirm, rememberNeon } from "@/lib/ai/key-store";
-import { defaultQuestion, maxQuestion, shortcuts } from "@/lib/ai/prompt";
+import { defaultQuestionFor, maxQuestion, shortcuts } from "@/lib/ai/prompt";
 import { snapshot, summary, updateUsage } from "@/lib/ai/usage";
 import { ask, type Result } from "@/lib/ai/gemini";
 import type { Question } from "@/lib/types";
@@ -43,6 +43,7 @@ export function AskAI(props: Props) {
 }
 
 function Panel({ uid, question, busy, full, save, status }: Props & { status: string }) {
+  const defaultQuestion = defaultQuestionFor(question.answer);
   const [mode, setMode] = useState<Mode>(() => summary(snapshot(uid)).mode);
   const [text, setText] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -121,7 +122,7 @@ function Panel({ uid, question, busy, full, save, status }: Props & { status: st
             ))}
           </div>
           <p className="text-meta text-ink-muted">
-            留白會直接解釋正解。請勿輸入病人資料。{text.length}／{maxQuestion}
+            留白時會問「{defaultQuestion}」。請勿輸入病人資料。{text.length}／{maxQuestion}
           </p>
           <div className="flex flex-wrap items-center justify-end gap-3">
             <span className="mr-auto text-meta text-ink-muted">

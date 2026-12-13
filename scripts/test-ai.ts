@@ -1,5 +1,6 @@
 // 用鎖檔內的 esbuild 將測試及相依的 TypeScript 打包到暫存目錄，再以 node --test 執行。
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test, { beforeEach } from "node:test";
 import { clearLocalActivityOnLogout } from "../src/lib/logout-cleanup";
 import {
@@ -12,7 +13,7 @@ import {
   skipNeonConfirm,
   rememberNeon,
 } from "../src/lib/ai/key-store";
-import { prompt, shortcuts, defaultQuestion } from "../src/lib/ai/prompt";
+import { prompt, shortcuts } from "../src/lib/ai/prompt";
 import { ask, parseReply } from "../src/lib/ai/gemini";
 import { price } from "../src/lib/ai/config";
 import { snapshot, summary, updateUsage, month, clearUsage } from "../src/lib/ai/usage";
@@ -88,11 +89,11 @@ test("身分與金鑰不進提示詞，保留更正及送分，詳解依字元�
   const p = prompt(q, "  ");
   const d = JSON.parse(p.contents[0].parts[0].text);
   assert.equal(d.題號, "113-2 內外 第 12 題");
-  assert.equal(d.學生問題, defaultQuestion);
+  assert.equal(d.學生問題, "請解釋這題為什麼選這個答案");
   assert.equal(d.考選部答案, q.answer);
   assert.deepEqual(Object.values(d.選項), ["甲", "乙", "丙", "丁"]);
   assert.equal(d.現有詳解, "字".repeat(2999) + "🙂");
-  assert.match(p.systemInstruction.parts[0].text, /以考選部公布的答案為準/);
+  assert.match(p.systemInstruction.parts[0].text, /以考選部公布的最終答案為準/);
   assert(!JSON.stringify(p).includes(secret));
   assert.equal(shortcuts(q.answer)[2], "為什麼答案是（C）？");
   assert.equal(shortcuts(q.answer)[0], "為什麼不是（A）？");
@@ -101,6 +102,42 @@ test("身分與金鑰不進提示詞，保留更正及送分，詳解依字元�
   const custom = prompt({ ...q, answer: "送分", correct_reason: "原因" }, "為什麼？");
   assert.match(custom.contents[0].parts[0].text, /送分.*原因.*為什麼？/);
   assert.equal(prompt(q, "問".repeat(301)).question.length, 300);
+});
+for (const [id, title, answer, question] of [
+  ["106-2_MS_027", "106-2 內外 第 27 題", "送分", "請解釋這題為什麼送分"],
+  ["106-2_makeup_OP_002", "106-2 補考 產兒 第 2 題", "A or B", "請解釋這題為什麼這些選項都算正解"],
+  ["115-3_BM_010", "115-3 基醫 第 10 題", "D(原為C)", "請解釋這題為什麼選這個答案"],
+  ["105-2_BM_024", "105-2 基醫 第 24 題", "B", "請解釋這題為什麼選這個答案"],
+]) {
+  test(id + " 留白提問與題庫 JSON", () => {
+    const paper = id.slice(0, id.lastIndexOf("_"));
+    const { questions }: { questions: Question[] } = JSON.parse(
+      readFileSync(`public/content-data/papers/${paper}.json`, "utf8"),
+    );
+    const item = questions.find((entry) => entry.id === id);
+    assert(item);
+    const result = prompt(item, "");
+    const data = JSON.parse(result.contents[0].parts[0].text);
+    assert.equal(result.question, question);
+    assert.equal(data.學生問題, question);
+    assert.equal(data.題號, title);
+    assert.equal(data.題幹, item.stem);
+    assert.equal(data.考選部答案, answer);
+    assert(data.現有詳解.length > 0);
+    if (id === "105-2_BM_024") {
+      assert.deepEqual(data.選項, { A: "", B: "", C: "", D: "" });
+      assert.equal(data.附圖, "系統未提供圖片");
+    } else {
+      assert.deepEqual(data.選項, { A: item.option_a, B: item.option_b, C: item.option_c, D: item.option_d });
+      assert(!("附圖" in data));
+    }
+  });
+}
+test("如圖、下圖或全空白選項各自觸發缺圖提示，單一空白不觸發", () => {
+  const data = (changes: Partial<Question>) => JSON.parse(prompt({ ...q, ...changes }, " ").contents[0].parts[0].text);
+  for (const stem of ["如圖所示", "請看下圖"]) assert.equal(data({ stem }).附圖, "系統未提供圖片");
+  assert.equal(data({ option_a: " ", option_b: "", option_c: "", option_d: "" }).附圖, "系統未提供圖片");
+  assert(!("附圖" in data({ option_a: "" })));
 });
 test("牌價、思考、空正文、截斷、600 字", () => {
   assert.equal(price("fast"), "0.49");
