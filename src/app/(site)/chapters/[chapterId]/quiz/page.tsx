@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
+import { ResumableQuizLoader } from "@/components/quiz/ResumableQuizLoader";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { answeredIds, currentMistakeIds, EMPTY_ANSWER_DATA } from "@/lib/answer-state";
+import { buildChapterResumeScopeKey } from "@/lib/quiz-resume";
 import {
   getCurrentUser,
   getAnswerData,
@@ -54,9 +56,10 @@ export default async function ChapterQuizPage(
   const returnToPlan =
     returnParam === "plan" || returnParam === "plan-school" || returnParam === "plan-national";
   const urlFilter = parseSittingFilter(searchParams);
-  // ?q=N:從第 N 題開始（首頁「繼續上次」帶進來，批次 32b #4）；不放進 selfQuery，繼續連結每次由進度重算
+  // ?q=N:從第 N 題開始（舊書籤相容）；?resume=<roundId>:同組續答（D2 / UT-0）
   const startQ = typeof searchParams.q === "string" ? Number(searchParams.q) : NaN;
   const initialIndex = Number.isInteger(startQ) && startQ >= 1 ? startQ - 1 : 0;
+  const resumeParam = typeof searchParams.resume === "string" ? searchParams.resume.trim() : "";
   const selfQuery = new URLSearchParams();
   if (topicParam) selfQuery.set("topic", String(topicParam));
   if (withCross) selfQuery.set("xchap", "1");
@@ -160,6 +163,61 @@ export default async function ChapterQuizPage(
     );
   }
 
+  const baseLabel = `${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
+    scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
+  }${withCross ? "（含跨章收錄）" : ""}`;
+  const continueLabel = `${subject?.name ?? ""} ${chapter.chapter_no} ${
+    scopeTopic ? scopeTopic.heading_text : chapter.title
+  }`.trim();
+  const continueHref = `/chapters/${chapter.id}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`;
+  const resumeSession = {
+    kind: "chapter" as const,
+    label: continueLabel,
+    baseHref: continueHref,
+    scopeKey: buildChapterResumeScopeKey({
+      chapterId: chapter.id,
+      topicId: scopeTopic?.id ?? null,
+      withCross,
+      unansweredOnly,
+      wrongOnly,
+      from: sittingFilter.from ?? null,
+      to: sittingFilter.to ?? null,
+    }),
+  };
+  const priorWrongCounts = Object.fromEntries(
+    answerData.states
+      .filter((s) => s.wrongCount > 0)
+      .map((s) => [s.questionId, s.wrongCount]),
+  );
+
+  // D2 / UT-0：新題池／錯題池會隨答題縮小，明確續答（?resume=）必須在「沒有符合條件」判斷前先處理，
+  // 直接用本章／本節完整範圍題庫驗證並還原原組題目，絕不默默換題。
+  if (resumeParam) {
+    return (
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+        <ResumableQuizLoader
+          resumeId={resumeParam}
+          userId={user?.id ?? null}
+          resumeSession={resumeSession}
+          resumePool={scopedQuestions}
+          resumeKnowledge={knowledgeForQuestions(scopedQuestions.map((q) => q.id))}
+          scopeLabel={
+            unansweredOnly
+              ? `${baseLabel}・未做續答`
+              : wrongOnly
+                ? `${baseLabel}・錯題續答`
+                : baseLabel
+          }
+          devMode={devMode}
+          reviewHref={reviewHref}
+          reviewLabel={reviewLabel}
+          mode={wrongOnly ? "mistakes" : undefined}
+          priorWrongCounts={priorWrongCounts}
+        />
+      </main>
+    );
+  }
+
   let orderedQuestions = scopedQuestions;
   if (unansweredOnly) {
     const answered = new Set(answeredIds(answerData.states));
@@ -231,14 +289,6 @@ export default async function ChapterQuizPage(
     }
   }
 
-  const baseLabel = `${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
-    scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
-  }${withCross ? "（含跨章收錄）" : ""}`;
-  const continueLabel = `${subject?.name ?? ""} ${chapter.chapter_no} ${
-    scopeTopic ? scopeTopic.heading_text : chapter.title
-  }`.trim();
-  const continueHref = `/chapters/${chapter.id}/quiz${selfQuery.size ? `?${selfQuery}` : ""}`;
-
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <ChapterQuizRunner
@@ -257,13 +307,9 @@ export default async function ChapterQuizPage(
         reviewHref={reviewHref}
         reviewLabel={reviewLabel}
         mode={wrongOnly ? "mistakes" : undefined}
-        recentActivity={{ kind: "chapter", label: continueLabel, href: continueHref, resumable: true }}
+        resumeSession={resumeSession}
         initialIndex={initialIndex}
-        priorWrongCounts={Object.fromEntries(
-          answerData.states
-            .filter((s) => s.wrongCount > 0)
-            .map((s) => [s.questionId, s.wrongCount]),
-        )}
+        priorWrongCounts={priorWrongCounts}
       />
     </main>
   );

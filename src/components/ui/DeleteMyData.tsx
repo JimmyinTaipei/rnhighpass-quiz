@@ -17,6 +17,8 @@ import {
   revokeAdoptedGuestSessionsForUser,
 } from "@/lib/mock-exam/session";
 import { clearAnswerProgressCache } from "@/lib/quiz-index";
+import { clearResumableQuiz } from "@/lib/quiz-resume";
+import { clearRecentQuizzes } from "@/lib/recent-quiz";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Dialog } from "./overlays";
@@ -116,9 +118,11 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                       clearOutbox(res.userId);
                       clearUserMockExamStorage(res.userId);
                       clearAnswerProgressCache(res.userId);
+                      clearResumableQuiz(res.userId);
                     } else {
                       clearAnswerProgressCache();
                     }
+                    clearRecentQuizzes();
                     markAnswersDirty();
                     clearEndedPromptHistory();
                     await Promise.all([viewer.refresh(), favorites?.refresh()]);
