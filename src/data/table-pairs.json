@@ -174,6 +174,11 @@
     "primary": "kb",
     "questions": 7
   },
+  "tbl_autonomic_receptors": {
+    "kb": "kb-autonomic-nervous-system-receptor-types-bae3f4ff",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_bact_endo_vs_exo": {
     "kb": "kb-microbial-pathogenesis-toxins-09dd0ac9",
     "primary": "kb",
@@ -439,6 +444,11 @@
     "primary": "kb",
     "questions": 21
   },
+  "tbl_endo_dka_vs_hhs_vs_hypoglycemia": {
+    "kb": "kb-diabetes-dka-vs-hhs-40747663",
+    "primary": "kb",
+    "questions": 25
+  },
   "tbl_endo_oral_hypoglycemic_agents": {
     "kb": "kb-diabetes-drug-classes-36e0f613",
     "primary": "kb",
@@ -494,6 +504,11 @@
     "primary": "kb",
     "questions": 8
   },
+  "tbl_epidem_experimental_designs": {
+    "kb": "kb-epidemiology-experimental-cc1ba542",
+    "primary": "kb",
+    "questions": 3
+  },
   "tbl_epidem_prevention_levels": {
     "kb": "kb-epidemiology-prevention-levels-fb558f16",
     "primary": "kb",
@@ -503,6 +518,11 @@
     "kb": "kb-epidemiology-screening-indices-7e17ad0a",
     "primary": "kb",
     "questions": 11
+  },
+  "tbl_epidem_study_designs": {
+    "kb": "kb-epidemiology-study-designs-bd3d9000",
+    "primary": "kb",
+    "questions": 16
   },
   "tbl_FA_bandage_techniques": {
     "kb": "kb-bandaging-techniques-c63f2a18",
@@ -534,6 +554,11 @@
     "primary": "kb",
     "questions": 13
   },
+  "tbl_GI_antidiarrheals": {
+    "kb": "kb-gi-drugs-antidiarrheals-51335de8",
+    "primary": "kb",
+    "questions": 4
+  },
   "tbl_GI_antiemetic_agents": {
     "kb": "kb-gi-drugs-antiemetics-777cc2ce",
     "primary": "kb",
@@ -561,6 +586,11 @@
   },
   "tbl_GI_JaundiceComparison": {
     "kb": "kb-biliary-pancreatic-obstructive-jaundice-405d153c",
+    "primary": "kb",
+    "questions": 5
+  },
+  "tbl_GI_laxatives_antidiarrheal": {
+    "kb": "kb-gi-drugs-laxatives-c6b3a6bc",
     "primary": "kb",
     "questions": 5
   },
@@ -694,6 +724,11 @@
     "primary": "kb",
     "questions": 6
   },
+  "tbl_micro_chemical_disinfectants": {
+    "kb": "kb-asepsis-sterilization-chemical-disinfectants-bb3c8398",
+    "primary": "kb",
+    "questions": 4
+  },
   "tbl_micro_neisseria_comparison": {
     "kb": "kb-gram-negative-bacteria-neisseria-comparison",
     "primary": "kb",
@@ -709,6 +744,11 @@
     "primary": "kb",
     "questions": 8
   },
+  "tbl_micro_sterilization_disinfection": {
+    "kb": "kb-asepsis-sterilization-physical-methods-d27ba1e4",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_micro_syphilis_stages": {
     "kb": "kb-sexually-transmitted-infections-syphilis-stages-d360c630",
     "primary": "kb",
@@ -723,6 +763,11 @@
     "kb": "kb-kidney-urinary-physiology-micturition-91fcf10d",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_ms_arthritis_differential": {
+    "kb": "kb-osteoarthritis-clinical-169e70c9",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_MS_normal_aging_changes": {
     "kb": "kb-older-adult-chronic-disease-aging-ef2e1645",
@@ -824,6 +869,16 @@
     "primary": "kb",
     "questions": 3
   },
+  "tbl_obs_prenatal_chromosomal_tests": {
+    "kb": "kb-prenatal-assessment-diagnostic-tests-76a0a7ad",
+    "primary": "kb",
+    "questions": 8
+  },
+  "tbl_obs_prenatal_screening_tests": {
+    "kb": "kb-prenatal-assessment-screening-0b58b4f6",
+    "primary": "kb",
+    "questions": 6
+  },
   "tbl_obstetrics_bishop_score": {
     "kb": "kb-labor-complications-bishop-score-2f2cb689",
     "primary": "kb",
@@ -923,6 +978,11 @@
     "kb": "kb-inflammation-repair-mediators-cacce449",
     "primary": "kb",
     "questions": 5
+  },
+  "tbl_patho_intracranial_hemorrhage": {
+    "kb": "kb-brain-anatomy-hematoma-basics-3dcec174",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_patho_jaundice_types": {
     "kb": "kb-liver-biliary-pancreas-bilirubin-4fd779e8",
@@ -1459,6 +1519,11 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_vaccines_classification_and_contraindications": {
+    "kb": "kb-immunization-vaccine-types-dcdd7a42",
+    "primary": "kb",
+    "questions": 22
+  },
   "tbl_virology_enveloped_vs_naked": {
     "kb": "kb-microbial-pathogenesis-virus-structure-ef05b549",
     "primary": "kb",
@@ -1549,6 +1614,16 @@
     "primary": "kb",
     "questions": 3
   },
+  "tbl_生解Ch02_dermis_subcutaneous": {
+    "kb": "kb-skin-dermis-6fa86364",
+    "primary": "kb",
+    "questions": 1
+  },
+  "tbl_生解Ch02_epidermis_vs_dermis": {
+    "kb": "kb-skin-epidermal-layers-992cda70",
+    "primary": "kb",
+    "questions": 5
+  },
   "tbl_生解Ch02_sensory_receptors": {
     "kb": "kb-skin-cutaneous-receptors",
     "primary": "kb",
@@ -1556,6 +1631,11 @@
   },
   "tbl_生解Ch02_skin_glands": {
     "kb": "kb-skin-glands-244f94d0",
+    "primary": "kb",
+    "questions": 4
+  },
+  "tbl_生解Ch03_fetal_skull_and_diameters": {
+    "kb": "kb-labor-process-fetal-skull-6ddecff1",
     "primary": "kb",
     "questions": 4
   },
@@ -1593,6 +1673,16 @@
     "kb": "kb-cranial-nerves-parasympathetic-glands-dab240c8",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_生解Ch05_decorticate_decerebrate": {
+    "kb": "kb-brain-anatomy-brainstem-lesions-d558aad2",
+    "primary": "kb",
+    "questions": 1
+  },
+  "tbl_生解Ch05_motor_neuron_and_posture": {
+    "kb": "kb-spinal-cord-spinal-nerves-umn-lmn-d6d1de02",
+    "primary": "kb",
+    "questions": 2
   },
   "tbl_生解Ch05_neuroglia_classification": {
     "kb": "kb-neuron-synapse-glia-7eadd818",
