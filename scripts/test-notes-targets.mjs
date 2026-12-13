@@ -209,3 +209,13 @@ test("置頂優先、科目改為未分類，輕量更新不讀寫內文與額�
   session.user = { id: "a" };
   assert(!(await updateNoteMeta("free", note.id, pin)).ok);
 });
+
+test("背景色只接受白名單與 null，換色不改內文或額度", async () => {
+  const { note, usage } = await saveNote("kb", slug, "底色");
+  const set = value => mod.exports.updateNoteMeta("kb", note.id, { field: "bg_color", value });
+  queries = [];
+  for (const value of ["cream", "mint", "mist", "blush", null]) assert.equal((await set(value)).meta.bg_color, value);
+  for (const value of ["__proto__", "red", {}, 1]) assert(!(await set(value)).ok);
+  assert.doesNotMatch(queries.join(" "), /body_gz|body_bytes|note_usage/);
+  assert.deepEqual((await mod.exports.getNoteUsage()).usage, usage);
+});

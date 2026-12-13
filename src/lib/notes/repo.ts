@@ -1,3 +1,4 @@
+import { backgrounds, type Background } from "./contrast";
 import { staticSource } from "../content/static-source";
 import { cache } from "react";
 import { resolveTarget } from "./targets";
@@ -6,7 +7,7 @@ import { plainNote } from "./format";
 import { estimate, type Limits, type Usage } from "./quota";
 
 export type FreeMeta = { title: string; subject: string | null };
-export type Note = { pinned?: 0 | 1; title?: string | null; target_type: NoteType; id: string; target_id: string; subject: string | null; ai_generated?: 0 | 1; body: string; created_at: number; updated_at: number };
+export type Note = { bg_color?: Background | null; pinned?: 0 | 1; title?: string | null; target_type: NoteType; id: string; target_id: string; subject: string | null; ai_generated?: 0 | 1; body: string; created_at: number; updated_at: number };
 type Row = Omit<Note, "body"> & { body_gz: number[] | ArrayBuffer };
 type Counts = Pick<Usage, "bytes" | "count">;
 
@@ -83,7 +84,7 @@ export async function pageSummary(db: D1Database, user: string, slug: string | n
 }
 
 export async function readNotes(db: D1Database, user: string, target?: string, type: NoteType | "all" = "question") {
-  const query = db.prepare(`SELECT pinned,title,id,target_type,target_id,subject,ai_generated,body_gz,created_at,updated_at FROM notes
+  const query = db.prepare(`SELECT bg_color,pinned,title,id,target_type,target_id,subject,ai_generated,body_gz,created_at,updated_at FROM notes
     WHERE user_id = ? AND ${type === "all" ? "target_type IN ('question','kb','table','free')" : "target_type=?"}
     ${target === undefined ? "" : "AND target_id = ?"} ORDER BY created_at,id`);
   const params = [user];
@@ -120,13 +121,13 @@ export async function save(db: D1Database, user: string, raw: string, body: stri
   const used = "COALESCE((SELECT bytes FROM note_usage WHERE user_id = ?),0)";
   const write = id === undefined
     ? db.prepare(`INSERT INTO notes(id,user_id,target_type,target_id,subject,body_gz,body_bytes,ai_generated,created_at,updated_at,title)
-        SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE ${used} + ? <= ? RETURNING id,created_at,ai_generated,pinned`)
+        SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE ${used} + ? <= ? RETURNING id,created_at,ai_generated,pinned,bg_color`)
       .bind(crypto.randomUUID(),user,type,target,subject,blob,size,aiGenerated ? 1 : 0,now,now,title,user,size,limits.quota)
     : db.prepare(`UPDATE notes SET body_gz=?,body_bytes=?,updated_at=?,subject=?,title=?
         WHERE user_id = ? AND target_type=? AND target_id=? AND id=?
-        AND (? < body_bytes OR ${used} - body_bytes + ? <= ?) RETURNING id,created_at,ai_generated,pinned`)
+        AND (? < body_bytes OR ${used} - body_bytes + ? <= ?) RETURNING id,created_at,ai_generated,pinned,bg_color`)
       .bind(blob,size,now,subject,title,user,type,target,id,size,user,size,limits.quota);
-  const [changed,summary] = await db.batch<Counts & Pick<Note,"id"|"created_at"|"ai_generated"|"pinned">>([write,usageQuery(db,user)]);
+  const [changed,summary] = await db.batch<Counts & Pick<Note,"id"|"created_at"|"ai_generated"|"pinned"|"bg_color">>([write,usageQuery(db,user)]);
   const current = usage(limits,summary.results[0]);
   const row = changed.results[0];
   if (!row) {
@@ -134,23 +135,25 @@ export async function save(db: D1Database, user: string, raw: string, body: stri
       .bind(user,type,target,id).first()) return { ok:false, reason:"missing" } as const;
     return { ok:false, reason:"quota", usage:current, remaining:estimate(current).remaining } as const;
   }
-  const note: Note = { pinned:row.pinned, title, id:row.id, target_type:type, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:now, body };
+  const note: Note = { bg_color:row.bg_color, pinned:row.pinned, title, id:row.id, target_type:type, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:now, body };
   return { ok:true, note, usage:current } as const;
 }
 
-export type MetaChange = { field: "pinned"; value: boolean } | { field: "subject"; value: string | null };
+export type MetaChange = { field: "bg_color"; value: Background | null } | { field: "pinned"; value: boolean } | { field: "subject"; value: string | null };
 
 export async function changeMeta(db: D1Database, user: string, type: NoteType, id: string, change: MetaChange) {
   if (typeof id !== "string" || !id) return null;
   if (change?.field === "subject") {
     if (type !== "free" || (change.value !== null && !(await staticSource.getSubjects()).some(s => s.id === change.value)))
       return null;
+  } else if (change?.field === "bg_color") {
+    if (change.value !== null && (typeof change.value !== "string" || !Object.hasOwn(backgrounds, change.value))) return null;
   } else if (change?.field !== "pinned" || typeof change.value !== "boolean") return null;
   // 欄名限於上述白名單。只改整理欄位，不觸發 AFTER UPDATE OF body_bytes。
   const value = change.field === "pinned" ? Number(change.value) : change.value;
   return db.prepare(`UPDATE notes SET ${change.field}=?, updated_at=?
-    WHERE user_id=? AND target_type=? AND id=? RETURNING pinned,subject,updated_at`)
-    .bind(value, Date.now(), user, type, id).first<Pick<Note,"pinned"|"subject"|"updated_at">>();
+    WHERE user_id=? AND target_type=? AND id=? RETURNING bg_color,pinned,subject,updated_at`)
+    .bind(value, Date.now(), user, type, id).first<Pick<Note,"bg_color"|"pinned"|"subject"|"updated_at">>();
 }
 
 export async function remove(db: D1Database, user: string, id: string, type: NoteType = "question") {

@@ -1,6 +1,17 @@
 import type { Hex } from "./format";
 
-// 對應 globals.css 的 --color-card。筆記與編輯區均使用 bg-card
+// 與 globals.css 由 test-notes-contrast.mjs 比對。編輯器固定用 card。
+export const backgrounds = {
+  cream: { light: "#FFF5D9", dark: "#383125", label: "柔和奶黃", css: "bg-note-bg-cream" },
+  mint: { light: "#E4F6EB", dark: "#203730", label: "薄荷綠", css: "bg-note-bg-mint" },
+  mist: { light: "#E8F2FC", dark: "#223449", label: "霧藍", css: "bg-note-bg-mist" },
+  blush: { light: "#FCEBF0", dark: "#3E2B36", label: "淡粉紅", css: "bg-note-bg-blush" },
+} as const;
+export type Background = keyof typeof backgrounds;
+export function backgroundClass(bg?: Background | null) {
+  return bg ? backgrounds[bg].css + " rounded-btn p-3" : "";
+}
+
 export const card = { light: "#FFFFFF", dark: "#181C24" } as const;
 
 function linear(hex: Hex) {
@@ -30,8 +41,8 @@ function channel(x: number) {
 
 // OKLab 的 a、b 不變即固定 OKLCH 色度與色相。調整 L 等於同時平移三個 LMS 立方根。
 // 每一步以裁切、量化後的實際 sRGB 檢查對比。
-export function readable(hex: Hex, theme: keyof typeof card): Hex {
-  const bg = card[theme];
+export function readable(hex: Hex, theme: keyof typeof card, background?: Background | null): Hex {
+  const bg = background ? backgrounds[background][theme] : card[theme];
   if (contrast(hex, bg) >= 4.5) return hex;
   const [r, g, b] = linear(hex);
   const l = Math.cbrt(0.41222147 * r + 0.53633254 * g + 0.05144599 * b);

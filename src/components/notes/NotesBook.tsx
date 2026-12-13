@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { Download, Pin, Plus } from "lucide-react";
 import { Badge, Button, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
+import { backgroundClass } from "@/lib/notes/contrast";
 import { groupSubjects } from "@/lib/subject-groups";
 import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
 import type { Subject } from "@/lib/types";
@@ -354,7 +355,7 @@ export function NotesBook({
                                 {row.items.length} 則
                               </span>
                             </span>
-                            <span className="mt-1 line-clamp-2 whitespace-pre-line font-normal text-ink [overflow-wrap:anywhere] group-open:hidden">
+                            <span className={"mt-1 line-clamp-2 whitespace-pre-line font-normal text-ink [overflow-wrap:anywhere] group-open:hidden " + backgroundClass(row.previewBg)}>
                               {row.previewAI && <Badge>AI 產生</Badge>} {row.preview}
                             </span>
                             <span className="mt-1 block text-meta font-normal text-ink-muted group-open:hidden">

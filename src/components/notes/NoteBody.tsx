@@ -1,5 +1,5 @@
 import { normalizeHex, parseNote, type Color, type Preset } from "@/lib/notes/format";
-import { readable } from "@/lib/notes/contrast";
+import { readable, type Background } from "@/lib/notes/contrast";
 
 export const ink: Record<Preset, string> = {
   紅: "text-note-red",
@@ -7,10 +7,10 @@ export const ink: Record<Preset, string> = {
   綠: "text-note-green",
 };
 
-export function noteInk(color: Color) {
+export function noteInk(color: Color, bg?: Background | null) {
   const hex = normalizeHex(color);
   return hex
-    ? { color: "light-dark(" + readable(hex, "light") + ", " + readable(hex, "dark") + ")" }
+    ? { color: "light-dark(" + readable(hex, "light", bg) + ", " + readable(hex, "dark", bg) + ")" }
     : { className: ink[color as Preset] };
 }
 
@@ -52,16 +52,16 @@ export function updatedAt(ms: number, created?: number) {
   return (ms === created ? "建立於 " : "更新於 ") + (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + d.toISOString().slice(11, 16);
 }
 
-export function NoteBody({ body }: { body: string }) {
+export function NoteBody({ body, bg }: { body: string; bg?: Background | null }) {
   return (
-    <div className="min-w-0 flex-1 whitespace-pre-wrap bg-card text-body text-ink [overflow-wrap:anywhere]">
+    <div className={"min-w-0 flex-1 whitespace-pre-wrap text-body text-ink [overflow-wrap:anywhere]" + (bg ? "" : " bg-card")}>
       {parseNote(body).map(({ prefix, runs }, i) => {
         const { tag: Tag, style, number } = block(prefix);
         return (
           <Tag key={i} className={style} data-number={number}>
             {!runs.length && <br />}
             {runs.map(({ text, bold, italic, color }, j) => {
-              const attrs = color && noteInk(color);
+              const attrs = color && noteInk(color, bg);
               const content = italic ? <em>{text}</em> : text;
               return (
                 <span

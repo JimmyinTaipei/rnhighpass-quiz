@@ -41,17 +41,18 @@ export function notePage(notes: Note[], filter: Filter) {
     if (!match) return [];
     counts[group.subject] = (counts[group.subject] ?? 0) + 1;
     if (filter.subject && group.subject !== filter.subject) return [];
-    return [{ ...group, previewAI: !!match.ai_generated, preview: plainNote(match.body) }];
+    return [{ ...group, previewBg: match.bg_color, previewAI: !!match.ai_generated, preview: plainNote(match.body) }];
   });
   const pages = Math.max(1, Math.ceil(hits.length / pageSize));
   const page = Math.max(1, Math.min(pages, Math.floor(filter.page) || 1));
   const rows = hits
     .slice((page - 1) * pageSize, page * pageSize)
-    .map(({ id, key, type, subject, latest, items, previewAI, preview }) => ({
+    .map(({ id, key, type, subject, latest, items, previewBg, previewAI, preview }) => ({
       id, key, type,
       subject,
       updated: latest.updated_at,
       items,
+      previewBg,
       previewAI,
       preview,
     }));
