@@ -28,6 +28,16 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-13-b",
+    date: "2026-12-13",
+    items: [
+      {
+        text: "新增「國考趨勢」分析頁：可切換「佔比（%）／題數」與「近 5 年／近 3 年／近 10 年」，查看 11 科配比、單科章節熱度圖與升溫／降溫章節排行",
+        href: "/exams/trends",
+      },
+    ],
+  },
+  {
     id: "2026-12-13",
     date: "2026-12-13",
     items: [
