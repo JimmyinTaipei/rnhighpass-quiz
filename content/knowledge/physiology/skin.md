@@ -65,7 +65,7 @@ references:
 
 :::
 
-- 新細胞從基底層推到角質層再脫落，約需 4 週（待核對）
+- 新細胞從基底層推到角質層再脫落約需 4 週（[OpenStax Sec. 5.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin)記載角質層整層更新約 4 週，全表皮更新文獻常見約 28–45 天）
 - 表皮**沒有血管**，靠真皮乳頭層微血管擴散供應養分；所以只傷到表皮的擦傷不會流血
 
 ::questions{ids="110-2_BM_009,107-1_BM_001,106-1_BM_001,108-2_BM_002"}

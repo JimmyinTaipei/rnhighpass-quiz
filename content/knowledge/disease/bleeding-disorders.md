@@ -23,7 +23,7 @@ references:
   - title: "Neunert C, et al. American Society of Hematology 2019 guidelines for immune thrombocytopenia. Blood Adv 2019;3:3829–3866"
     note: 兒童新診斷 ITP 無或輕微出血以觀察為主；本輪只讀到摘要與二手整理
   - title: "Srivastava A, et al. WFH Guidelines for the Management of Hemophilia, 3rd edition. Haemophilia 2020;26 Suppl 6:1–158"
-    note: 預防性補充凝血因子；本輪只讀到摘要，關節出血冰敷段待核對原文
+    note: 預防性補充凝血因子為改變自然病程之標準；Chapter 7 Recommendation 7.2.6 建議關節出血除補充凝血因子外可併用 RICE（休息、冰敷、加壓、抬高），出血控制後逐步恢復活動
   - title: "Taylor FB Jr, et al. Towards definition, clinical and laboratory criteria, and a scoring system for disseminated intravascular coagulation. Thromb Haemost 2001;86:1327–1330"
     note: ISTH 明顯 DIC 計分 ≥ 5 分
   - title: 衛生福利部中央健康保險署，藥品給付規定 4.2.7(emicizumab)，2026-03-01 修訂

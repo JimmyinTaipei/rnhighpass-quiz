@@ -27,9 +27,9 @@ references:
   - title: American Heart Association. 2025 Guidelines for CPR and ECC 摘要中文版(JN-1568)
     url: https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines
     note: ROSC 後 MAP ≥ 65 mmHg；頑固性心因性休克可考慮臨時機械循環支持
-  - title: American College of Surgeons. ATLS Advanced Trauma Life Support, 10th ed.(2018)
+  - title: American College of Surgeons. ATLS Advanced Trauma Life Support, 10th ed.(2018) & 11th ed.(2025)
     url: https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/
-    note: 出血分級；大量輸血與限制晶體液(原文待核對)
+    note: 出血分級；限制初始溫等張晶體液 1 L、提早 1:1:1 平衡輸血與傷害控制復甦(DCR)
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---
@@ -100,7 +100,7 @@ references:
 1. **控制出血**：外傷直接加壓、必要時手術或介入止血
 2. **兩條大管徑（14 或 16 G）周邊靜脈**，遠離受傷部位；短而粗的周邊管路流速比中心靜脈導管快（Poiseuille 定律，*The ICU Book* 5e p.272–273）
 3. 先給**晶體液**（乳酸林格氏液、0.9% 生理食鹽水）；出血量大要**輸血**（紅血球、血漿、血小板依比例）
-4. 傳統 **3 : 1 法則**：每失血 1 mL 補 3 mL 晶體液；現行創傷照護傾向**限制大量晶體液、早期輸血**（ATLS 第 10 版，待核對原文）
+4. 傳統 **3 : 1 法則**（每失血 1 mL 補 3 mL 晶體液）已過時；ATLS 第 10 版(2018)限制成人初始溫等張晶體液為 **1 L**（兒童 20 mL/kg），反應不佳或第三、四級出血即提早啟動平衡輸血（紅血球：血漿：血小板 = **1 : 1 : 1**），**ATLS 第 11 版(2025)**更進一步減少晶體液橋接以預防凝血異常、低體溫與酸中毒（來源：[ACS ATLS 10e/11e](https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/)；*The ICU Book* 5e p.277–278）
 5. 大量輸液與輸血要**加溫**，預防低體溫（低體溫、酸中毒、凝血異常會互相惡化）
 6. 失血分級見 [[edema-shock#hemorrhage-class]]
 
@@ -149,7 +149,7 @@ references:
 
 - **平躺、下肢抬高約 30 度**，增加靜脈回流
 - 頭低腳高(Trendelenburg)會讓腹腔臟器壓迫橫膈、影響呼吸，增加回心血量的效果也不比被動抬腿好，不常規使用（內外上冊實證護理）
-- 心因性休克合併肺水腫不抬腿，採半坐臥較好呼吸（待核對）
+- 心因性休克合併急性肺水腫不抬腿（以免增加靜脈回流加重肺充血），血壓可耐受時採**半坐臥**利於呼吸；若嚴重低血壓仍以平躺優先維持腦灌流（華杏《內外科護理學》上冊第 6 章）
 - 疑脊椎損傷維持軸線，不隨意改變姿勢
 
 ### 體溫 {#temperature}
@@ -173,7 +173,7 @@ references:
 - 抗休克褲(MAST)把下肢與腹部的血擠回中央，傳統用於骨盆或下肢骨折出血
 - 禁忌：頭部外傷、胸腔內出血、肺水腫、張力性氣胸、心包膜填塞
 - 移除要**從腹部開始慢慢放氣**，血壓下降 5 mmHg 以上就停；不可一次全部移除
-- 現在到院前救護已很少使用（待核對）
+- Cochrane 系統性回顧(CD001856)與現代 ATLS 指引顯示抗休克褲無助降低死亡率，反可能加重胸腹出血、酸中毒與腔室症候群，現代到院前創傷救護已淘汰不再常規使用（骨盆骨折改用骨盆固定帶）
 
 ## 護理評估 {#assessment}
 
@@ -194,7 +194,7 @@ references:
 
 依內外上冊重新整理
 
-- 休克指數（心跳 ÷ 收縮壓）> 1 提示休克（待核對來源）
+- 休克指數（Shock Index = 心跳 ÷ 收縮壓，Allgöwer & Burri 1967）正常約 **0.5–0.7**，> 0.9 警示潛在休克，**≥ 1.0** 高度提示休克與嚴重血流動力學不穩
 - 改善的表現：**意識變清楚**、心跳回到正常範圍、皮膚變暖、尿量回升、乳酸下降、不靠升壓劑也能維持 MAP ≥ 65
 - 常見護理問題：體液容積缺失、心輸出量減少、無效性周邊組織灌流、氣體交換障礙、體溫過低、感染危險（侵入性管路）、焦慮與恐懼
 - 管路多、感染風險高：無菌技術維護中心靜脈導管與導尿管；集中護理活動讓病人休息

@@ -19,8 +19,8 @@ references:
     note: 手術為首選；藥物為體抑素類似物、pegvisomant、cabergoline
   - title: 郭綜合醫院 藥品資訊：PITRESSIN 必壓生注射液(vasopressin)
     url: https://www.ktgh.com.tw/ktgh/Home/WesternMedDetail/DA6E2ACB398C4E9ED36F19F911ECDE8A
-  - title: ACOG Practice Bulletin No. 107:Induction of Labor(2009)
-    note: 催產素起始與增加劑量依各院流程；本頁未列具體 mU/min，標待核對
+  - title: ACOG Practice Bulletin No. 107:Induction of Labor(2009)；ACOG CPG No. 8(2024)與 No. 9(2025)
+    note: 催產素低劑量起始 0.5–2 mU/min（每 15–40 分鐘增 1–2 mU/min）、高劑量起始 4–6 mU/min；實際依醫囑與院內流程
   - title: OpenStax. Pharmacology for Nurses(CC BY-NC-SA 4.0)；藥理學、內外科護理學、產科護理學(國考書)
     note: 僅作為撰寫與核對考點參考，本頁文字為重新整理撰寫
 ---
@@ -120,7 +120,7 @@ references:
    1. **引產**、**加強子宮收縮**（產程遲滯）
    2. 胎盤娩出後**預防與治療產後出血**（例如 10 IU 加入 1 L 點滴滴注，依醫囑）
    3. 鼻噴劑曾用於促進**射乳**（現在少用）
-- **給藥**：**靜脈滴注**，用**輸液幫浦**、接在主線的**側管**，可隨時關掉；從低劑量開始、依宮縮逐步調高（起始與增加的 mU/min 依各院流程，**待核對**）
+- **給藥**：**靜脈滴注**，用**輸液幫浦**、接在主線的**側管**，可隨時關掉；國考強調**從低劑量開始**、依宮縮逐步調高（ACOG 低劑量方案起始 **0.5–2 mU/min**，每 **15–40 分鐘**增加 **1–2 mU/min**；高劑量方案起始 4–6 mU/min，實際依醫囑與院內流程；來源：ACOG PB 107／CPG No. 8、9）
 - **監測**：**連續電子胎兒監測**（宮縮頻率、持續時間、強度與胎心率）、**血壓**、脈搏、呼吸、**輸出入量**；血糖不是必要監測
 - **立即停止**的情況
    1. 宮縮**過頻**（10 分鐘超過 5 次、間隔 2 分鐘以內）或**持續太久**（超過約 90 秒）、子宮張力過高

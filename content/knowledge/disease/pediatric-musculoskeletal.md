@@ -18,7 +18,7 @@ references:
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Negrini S, et al. 2016 SOSORT guidelines: orthopaedic and rehabilitation treatment of idiopathic scoliosis during growth. Scoliosis Spinal Disord 2018"
     url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5795289/
-    note: 背架可治療青少年特發性脊柱側彎(證據等級 I)；Cobb 角門檻與每日配戴時數原文待讀
+    note: 背架為生長中中度特發性脊柱側彎（約 20–25° 至 40–45°）主要保守治療（證據等級 I），全天型處方常為每日 18–23 小時且具劑量效應，並搭配 PSSE 運動；手術評估門檻多為 Cobb 角 > 45–50°
 ---
 兒童骨骼還在生長，先天或發育中的問題若能早期發現，多數可以用吊帶、背架、石膏矯正，不需要手術。本頁整理髖關節發育不良、馬蹄內翻足、脊柱側彎、扁平足、生長痛、幼年特發性關節炎與皮肌炎；兒童骨折與石膏照護見 [[fractures#pediatric]]，成骨不全、軟骨發育不全、裘馨氏肌失養症見 [[single-gene-disorders]]，兒童骨肉瘤見 [[pediatric-cancers#bone-tumors]]
 
@@ -136,15 +136,15 @@ references:
 ::figure{src="/knowledge-images/msk-scoliosis-adams.svg" labels="msk-scoliosis-adams" alt="脊柱側彎：左為站立背面（兩肩不等高、肩胛骨一側突出、腰線不對稱），右為前彎試驗由背後看到單側肋骨隆起（簡易示意圖，之後換成 AI 底圖）"}
 
 - 篩檢：學校健康檢查（見 [[school-health]]）；確診用**全脊椎 X 光**，量 **Cobb 角**；追蹤用 X 光，不常規做電腦斷層
-- 治療（教科書與國考詳解常用的分法，SOSORT 2016 原文待核對）
+- 治療（依骨骼成熟度、Cobb 角與惡化風險分層，結合教科書國考分法與 [2016 SOSORT 國際指引](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5795289/)）
 
 :::table{#kb-pediatric-musculoskeletal-scoliosis-9bc40871 title="兒童骨骼肌肉疾病｜脊柱側彎：Cobb 角（骨骼未成熟）／處置／照護重點"}
 
 | Cobb 角（骨骼未成熟） | 處置 | 照護重點 |
 | --- | --- | --- |
 | 約 < 20–25 度 | **定期追蹤**（每 4–6 個月）、運動與姿勢訓練，可**游泳** | 依約回診追蹤 |
-| 約 20–25 到 40 度 | **背架**，每天約 **23 小時**（SOSORT 共識也接受約 18 小時以上），**穿到骨骼成熟** | 背架內穿無縫棉衣，留意壓迫處皮膚 |
-| 約 > 40–45 度 | **脊柱融合術**（後側固定與植骨） | 術後維持脊柱軸線翻身，留意下肢神經功能並練習肺擴張 |
+| 約 20–25 到 40 度 | **背架**，每天約 **23 小時**（SOSORT 共識接受全天型每日 18–23 小時），**穿到骨骼成熟**，並搭配特定脊柱側彎物理治療運動(PSSE) | 背架內穿無縫棉衣，留意壓迫處皮膚 |
+| 約 > 40–45 度（SOSORT 2016 手術評估門檻多為 **> 45–50 度**） | **脊柱融合術**（後側固定與植骨） | 術後維持脊柱軸線翻身，留意下肢神經功能並練習肺擴張 |
 
 :::
 

@@ -16,9 +16,11 @@ summary: |
   家庭治療把家庭當成動態系統，問題是系統的產物；目標是改善溝通、互動與家庭功能
 references:
   - title: OpenStax. Psychiatric-Mental Health Nursing, Ch.5.4 Family Support Systems(CC BY-NC-SA 4.0)
-    note: 僅作為撰寫參考(鮑恩家庭系統理論的八個概念)；本頁文字與表格為重新整理撰寫，未使用其圖
+    note: 僅作為撰寫參考（鮑恩家庭系統理論的八個概念）；本頁文字與表格為重新整理撰寫，未使用其圖
+  - title: Yalom ID, Leszcz M. The Theory and Practice of Group Psychotherapy, 6th ed. Basic Books, 2020
+    note: 11 項團體療效因子與小團體理想人數（7–8 人，可接受範圍 5–10 人）
   - title: 國考書《精神科護理》與歷屆題目
-    note: Yalom 療效因子、團體發展階段、米紐慶與策略性家庭治療等為教科書通則，只用國考書與歷屆題核對考點，未讀 Yalom 原典(待核對)；歷屆題的 AI 詳解只用來判斷考點，爭議題依考選部公布答案並在頁內標註
+    note: Yalom 療效因子、團體發展階段、米紐慶與策略性家庭治療等為教科書通則，以國考書與歷屆題核對考點；歷屆題的 AI 詳解只用來判斷考點，爭議題依考選部公布答案並在頁內標註
 ---
 **團體治療**是由治療者帶領一群有相似或不同問題的成員，透過成員之間的互動來改變；**家庭治療**則把整個家庭當成一個系統，不把問題放在某一個人身上。兩者都以**人際互動**為治療媒介。個別、行為與認知治療見 [[individual-cognitive-behavioral-therapy]]，環境與活動治療見 [[milieu-therapy]]，相關理論背景見 [[psychodynamic-theories]]
 

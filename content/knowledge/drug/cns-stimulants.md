@@ -74,9 +74,9 @@ references:
 |---|---|---|
 | **methylphenidate 短效**（利他能 Ritalin） | 興奮劑 | 作用約 3–4 小時，每天需服 2–3 次；起效快 |
 | **methylphenidate 長效**（利長能 Ritalin LA、專思達 Concerta） | 興奮劑 | 每天早上一次，作用約 8–12 小時；**不可磨碎或嚼碎** |
-| **amphetamine 類**（dextroamphetamine、lisdexamfetamine） | 興奮劑 | 國外常用；台灣的可及性待核對 |
+| **amphetamine 類**（dextroamphetamine、lisdexamfetamine） | 興奮劑 | 國外常用於 ADHD；**台灣目前無核准上市藥證**，且列為**第二級管制藥品**（來源：[TFDA 管制藥品分級](https://www.fda.gov.tw/tc/siteListContent.aspx?sid=50&id=2036)） |
 | **atomoxetine**（思銳 Strattera） | 非興奮劑 | 正腎上腺素再回收抑制劑；需數週才完全見效；適合合併抽動、焦慮或擔心濫用者；注意食慾下降、腸胃不適，以及青少年**自殺意念**的警語 |
-| guanfacine、clonidine | α2 促效劑 | 非興奮劑的選擇，可能嗜睡、低血壓 |
+| guanfacine、clonidine | α2 促效劑 | 非興奮劑二線選擇，可能嗜睡、低血壓；**guanfacine 台灣目前無正式藥證**，clonidine 用於 ADHD 屬仿單外使用（TFDA；NICE NG87） |
 | **modafinil**（普衛醒 Provigil） | 促醒劑 | 用於猝睡症之日間過度嗜睡，台灣列**第四級管制藥品**，作用機轉與傳統興奮劑不同（TFDA 仿單與管制藥品分級表） |
 | **咖啡因** | 甲基黃嘌呤 | 提神；早產兒呼吸暫停也會使用；過量導致心悸、焦慮、失眠 |
 

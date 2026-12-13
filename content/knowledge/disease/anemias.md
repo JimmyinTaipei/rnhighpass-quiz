@@ -28,8 +28,12 @@ references:
     note: 惡性貧血診斷與口服 B12；原文待核對
   - title: "Barbui T, et al. Philadelphia chromosome-negative classical myeloproliferative neoplasms: revised management recommendations from European LeukemiaNet. Leukemia 2018;32:1057–1069"
     note: 真性紅血球增多症放血目標 Hct < 45%、低劑量 aspirin；本輪只讀到二手整理(AAFP 2021 Rapid Evidence Review)
-  - title: Thalassaemia International Federation. Guidelines for the Management of Transfusion Dependent Thalassaemia, 4th ed. 2021
-    note: 排鐵治療；細節待核對原文
+  - title: Thalassaemia International Federation. Guidelines for the Management of Transfusion-Dependent β-Thalassaemia, 4th ed. (2021) & 5th ed. (2025)
+    url: https://thalassaemia.org.cy/
+    note: 輸血前 Hb 9.5–10.5 g/dL、排鐵門檻（累計輸血 10–20 次或鐵蛋白持續 > 1,000 μg/L）與維生素 C 安全上限 2–3 mg/kg/day
+  - title: "Snook J, et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut 2021;70:2030–2051"
+    url: https://doi.org/10.1136/gutjnl-2021-325210
+    note: 缺鐵性貧血 Hb 恢復正常後繼續口服補鐵約 3 個月以填滿儲存鐵
 ---
 貧血是紅血球數目、血紅素或血比容低於同年齡、同性別的正常值，使血液攜氧能力下降。本頁整理貧血的分類與共同照護、缺鐵性貧血、巨球性貧血（維生素 B12 與葉酸缺乏）、再生不良性貧血、溶血性貧血（含海洋性貧血與蠶豆症的照護），以及紅血球增多症；血球生成與鐵代謝見 [[blood-hemostasis]]，檢驗數值見 [[complete-blood-count#anemia]]，鐵劑、B12、EPO 與排鐵劑見 [[hematinics]]，海洋性貧血與蠶豆症的遺傳見 [[single-gene-disorders]]
 
@@ -134,7 +138,7 @@ references:
    3. 口服鐵劑：**兩餐之間**或飯前 1 小時；配果汁；**不與牛奶、制酸劑、四環黴素併服**；液態鐵劑用**吸管**、服後漱口，避免牙齒染色；**黑便**是正常現象；腸胃不適可改飯後（吸收變差）
    4. 新說法：AGA 2020 建議口服鐵**每天最多 1 次**，**隔日服用**吸收率相近或更好、腸胃副作用較少；國考仍以「兩餐之間、每天服用」為答案
    5. 肌肉注射鐵劑：**Z 字型深部肌肉注射**、抽藥後**換針頭**、注射後停 5–10 秒再拔針、**不搓揉**；現行多改用**靜脈鐵劑**（注射鐵的做法見 [[hematinics#iron]]）
-- 補鐵後網狀紅血球約 1 週上升、Hb 約 2 個月恢復，之後**繼續補 3 個月**填滿儲存鐵（常用建議，待核對）
+- 補鐵後網狀紅血球約 5–10 天（約 1 週）上升、Hb 約 6–8 週（約 2 個月）恢復，之後應**繼續補鐵約 3 個月**填滿儲存鐵（來源：[BSG 2021 指引](https://doi.org/10.1136/gutjnl-2021-325210)）
 
 ::questions{ids="113-1_BM_026,106-2_BM_041,110-1_MS_042,109-1_MS_033,112-2_MS_038,113-1_OP_041,105-2_OP_029,106-1_OP_009,106-2_OP_032,106-2_MS_037,112-3_MS_023,108-1_OP_047,111-1_MS_035,107-2_MS_042,111-2_MS_039,115-1_OP_041,111-2_OP_068,112-3_OP_041,111-1_OP_067"}
 
@@ -210,10 +214,10 @@ references:
 - 輕型（帶因）：不需治療，**不要誤補鐵**；婚前、產前篩檢與遺傳諮詢（見 [[single-gene-disorders#thalassemia]]）
 - **重型 β 海洋性貧血**
    1. 表現：出生約 6 個月後開始嚴重貧血、肝脾腫大、生長遲緩；骨髓擴張造成**頭大、顴骨隆起、塌鼻**
-   2. **定期輸血**：維持血紅素，抑制骨髓過度擴張（輸血前目標值依 TIF 指引，**待核對**）
+   2. **定期輸血**：一般維持**輸血前 Hb 9.5–10.5 g/dL**（每 3–4 週一次，避免 < 9 g/dL；合併心臟病變者可提高至 10–11 g/dL），以抑制無效造血與骨髓過度擴張(TIF 2025)
    3. **鐵沉積**：反覆輸血 → 鐵沉積在皮膚（**青銅色**）、心臟（心衰竭、心律不整，最常見死因）、肝臟、胰臟（糖尿病）、內分泌腺（生長與青春期延遲）；所以規律輸血的孩子**不是蒼白**，而是青銅色
-   4. **排鐵治療**：deferoxamine(Desferal)**皮下輸注**，用輸注幫浦在**晚上睡覺時**慢慢打；排出的鐵使尿液呈**橘紅色**，是正常現象；配合醫囑補充**維生素 C** 增加排鐵；也有口服排鐵劑（用藥細節見 [[hematinics#chelators]]）
-   5. 開始排鐵的時機依輸血次數與鐵蛋白決定（通常在幼兒期），**不是等到 5–7 歲**（114-1-產兒-41）
+   4. **排鐵治療**：deferoxamine(Desferal)**皮下輸注**，用輸注幫浦在**晚上睡覺時**慢慢打；排出的鐵使尿液呈**橘紅色**，是正常現象；配合醫囑於輸注時低劑量補充**維生素 C**（TIF 建議上限 2–3 mg/kg/day，高劑量恐加重心臟鐵毒性）增加排鐵；也有口服排鐵劑（用藥細節見 [[hematinics#chelators]]）
+   5. 開始排鐵的時機依輸血次數與鐵蛋白決定（TIF 指引：通常於累計輸血 **10–20 次後**或血清鐵蛋白持續 **> 1,000 μg/L** 時啟動，多在幼兒期），**不是等到 5–7 歲**（114-1-產兒-41）
    6. **脾臟切除**：脾腫大或輸血需求太高時考慮；術後易受**有莢膜細菌**感染，需肺炎鏈球菌等疫苗與發燒立即就醫
    7. **造血幹細胞移植**是唯一根治方法
 - 家庭照護：長期反覆住院，**以家庭為中心**；新住民家庭**尊重原有文化習慣與常規**、使用專業翻譯，不只配合單一文化，也不要請家人代翻

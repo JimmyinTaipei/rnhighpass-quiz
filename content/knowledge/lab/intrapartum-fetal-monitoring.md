@@ -22,14 +22,12 @@ references:
   - title: Macones GA, et al. The 2008 National Institute of Child Health and Human Development workshop report on electronic fetal monitoring. Obstet Gynecol 2008;112:661–666
     url: https://doi.org/10.1097/AOG.0b013e3181841395
     note: 基準線、變異性、加速與減速的定義、三級分類
-  - title: ACOG Practice Bulletin No. 106：Intrapartum Fetal Heart Rate Monitoring(2009，2019 確認)
-    url: https://doi.org/10.1097/AOG.0b013e3181aef106
-    note: 三級分類與處置原則
+  - title: ACOG Clinical Practice Guideline No. 10：Intrapartum Fetal Heart Rate Monitoring(2025)
+    url: https://doi.org/10.1097/AOG.0000000000006049
+    note: 正式取代 PB No. 106(2009)、PB No. 116(2010)與 2022 給氧 Advisory；維持三級分類並明確反對對血氧正常產婦之第二、三類圖形常規給氧
   - title: World Health Organization. WHO recommendations：Intrapartum care for a positive childbirth experience(2018)
     url: https://www.who.int/publications/i/item/9789241550215
     note: 低危險產婦間歇性聽診的頻率；只引用數字
-  - title: ACOG Practice Advisory：Oxygen Supplementation in the Setting of Category II or III Fetal Heart Tracings(2022)
-    note: 第二類圖形常規給氧證據不足(原文連結待核對)
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---
@@ -229,7 +227,7 @@ references:
 3. **加快靜脈輸液**（林格氏液等不含催產素的主線）、**矯正母親低血壓**（例如硬膜外麻醉後）
 4. **給氧**：依醫囑面罩 8–10 L/分
    1. 課本與考題仍列為處置之一
-   2. ACOG 2022 認為對第二類圖形**常規給母親氧氣**的證據不足，依各院規定
+   2. **ACOG 2025 臨床指引**（整合 2022 建議）明確反對對血氧正常產婦的第二、三類圖形常規給氧，僅母親低血氧時才給氧（國考舊題仍將面罩給氧 8–10 L/分列為子宮內復甦標準處置；來源：[ACOG CPG No. 10, 2025](https://doi.org/10.1097/AOG.0000000000006049)）
 5. **陰道內診**：變異性減速、延長減速時確認有無**臍帶脫垂**、急產
 6. **通知醫師**，持續監測並記錄；準備可能的緊急娩出（真空吸引、產鉗或剖腹產）
 7. 向產婦與家屬說明，減輕焦慮

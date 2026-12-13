@@ -28,7 +28,7 @@ references:
   - title: WHO. Global Age-friendly Cities：A Guide(2007)
     note: 高齡友善城市八大面向
   - title: 國考歷屆題與 AI 詳解
-    note: 只用來判斷考點；Lalonde 各因素影響比例、Beattie 模式、社會生態模式的分層依國考詳解整理，課本未寫，數字標「待核對」
+    note: 只用來判斷考點；Lalonde 量化比例依 Dever(1976)／美國 CDC(1977)核對，Beattie 四象限依 Beattie(1991)核對，社會生態模式五層依 McLeroy et al.(1988)核對
 ---
 健康促進是「讓人們更能掌控並改善自己健康」的**過程**，對象是**全體民眾**，做法不只是衛教，還包括政策、環境與社區行動。這頁整理健康促進的概念、國際憲章與國內政策、菸害防制，以及國考最常考的行為改變理論；衛生教育的教學方法、目標與評價見 [[health-education]]，三段五級見 [[epidemiology#prevention-levels]]
 
@@ -125,7 +125,7 @@ references:
 ### 健康決定因素 {#determinants}
 
 - **Lalonde 報告**（1974，加拿大衛生福利部長）：影響健康的四大因素
-   1. **生活型態**（影響最大；國考詳解常寫約 50%，比例待核對）
+   1. **生活型態**（影響最大；Lalonde 1974 原報告未定百分比，後續 Dever 1976 與美國 CDC 1977 套用此架構估算約為生活型態 50%、環境 20%、人類生物學 20%、健康照護體系 10%）
    2. 環境
    3. 人類生物學（遺傳）
    4. 健康照護體系
@@ -174,7 +174,7 @@ references:
 
 :::
 
-- 課本寫到 2016 上海；1997、2005、2009、2013 與 2021 的主題待核對 WHO 原文
+- 1986–2021 歷屆會議文件與主題依 WHO 全球健康促進大會(Global Conferences on Health Promotion)原文整理（來源：[WHO](https://www.who.int/publications/m/item/the-geneva-charter-for-well-being)）
 
 ### 健康城市與高齡友善城市 {#healthy-cities}
 

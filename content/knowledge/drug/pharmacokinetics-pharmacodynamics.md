@@ -21,9 +21,9 @@ references:
   - title: OpenStax. Pharmacology for Nurses, Chapter 1–2(Introduction to pharmacology, Pharmacokinetics and pharmacodynamics)
     url: https://openstax.org/details/books/pharmacology
     note: 僅作為撰寫參考，本頁文字與表格重新整理撰寫
-  - title: 衛生福利部食品藥物管理署。學名藥生體相等性試驗相關規範
-    url: https://www.fda.gov.tw
-    note: 學名藥與原廠藥以 AUC、Cmax 判定生體相等(條文待核對)
+  - title: 衛生福利部。《藥品生體可用率及生體相等性試驗作業準則》第 17、18 條
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030065
+    note: 第 17 條規定以血中濃度評估時比較 Cmax 與 AUC；第 18 條規定參數取對數值計算 90% 信賴區間，反對數值原則上須落於 80.00%–125.00%（高變異且非狹窄治療濃度範圍藥品之 Cmax 符合條件得放寬至 75.00%–133.00%）
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---

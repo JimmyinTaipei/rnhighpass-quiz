@@ -64,8 +64,8 @@ references:
 內外上冊的概念重新整理；充放氣以心電圖或動脈壓波形觸發
 
 - 一句話：**舒張期充氣、加灌流；收縮期放氣、減負荷**
-- 反搏比例 1 : 1 表示每次心跳都輔助；脫離時逐步降到 1 : 2、1 : 3（待核對）
-- 嚴重主動脈瓣閉鎖不全、主動脈剝離、嚴重周邊動脈疾病不適合使用（待核對）
+- 反搏比例 **1 : 1** 表示每次心跳皆輔助；血行動力穩定準備脫離時，逐步降至 **1 : 2、1 : 3**（視機型可至 1 : 4），且不可長時間停機留置體內以免形成血栓（來源：[StatPearls: Intra-Aortic Balloon Pump](https://www.ncbi.nlm.nih.gov/books/NBK542233/)）
+- **絕對禁忌症**：中至重度**主動脈瓣閉鎖不全**（舒張期充氣會加重逆流回左心室）、**主動脈剝離**；**相對禁忌／高風險**：嚴重周邊動脈或主動脈–髂動脈疾病、腹主動脈瘤、無法控制的出血或敗血症（來源：*The ICU Book* 5e p.293；[StatPearls NBK542233](https://www.ncbi.nlm.nih.gov/books/NBK542233/)）
 
 ### 護理重點 {#iabp-nursing}
 
@@ -84,7 +84,7 @@ references:
 
 :::
 
-依內外上冊與 ICU Book 重新整理；床頭角度與移位觀察為一般重症護理原則（待核對）
+依內外上冊、[StatPearls(NBK542233)](https://www.ncbi.nlm.nih.gov/books/NBK542233/)與 AACN 重症護理實務原則整理；*The ICU Book* 5e p.293–294 另提醒若下肢出現**感覺或運動功能喪失**須立即移除導管
 
 - 書上寫 IABP 病人維持 MAP 約 60–80 mmHg、拔除後穿刺處加壓並觀察約 24 小時；實際目標與加壓方式依醫囑與院內規範
 
@@ -102,7 +102,7 @@ references:
 
 :::
 
-依 ICU Book 整理（待核對）
+依 *The ICU Book* 5e p.294–295 與 [StatPearls(NBK542233)](https://www.ncbi.nlm.nih.gov/books/NBK542233/)整理；氣球破裂致氦氣管路見血時須立即停機(standby)並通知醫師儘速拔除，不可長時間留置體內
 
 ## 葉克膜(ECMO) {#ecmo}
 

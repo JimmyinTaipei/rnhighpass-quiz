@@ -20,8 +20,9 @@ references:
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
   - title: "Yokoe M, et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholecystitis. J Hepatobiliary Pancreat Sci 2018;25:41–54"
     note: 局部發炎、全身發炎、影像三類診斷依據；本輪讀摘要
-  - title: "Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol 2024;119:419–437"
-    note: 診斷 3 項中 2 項、乳酸林格氏液、輕症早期由口進食；本輪讀摘要與二手整理
+  - title: "Tenner S, et al. American College of Gastroenterology Guidelines: Management of Acute Pancreatitis. Am J Gastroenterol 2024;119(3):419–437"
+    url: https://doi.org/10.14309/ajg.0000000000002645
+    note: PMID 38857482；診斷 3 項中 2 項、中度積極乳酸林格氏液、輕症 24–48 小時早期由口進食低脂固體飲食
   - title: "Banks PA, et al. Classification of acute pancreatitis — 2012: revision of the Atlanta classification. Gut 2013;62:102–111"
     note: 輕度、中重度、重度分級
 ---
@@ -147,7 +148,7 @@ references:
    3. **中度積極輸液**（ACG 2024 建議優先選**乳酸林格氏液**，避免過度積極輸液導致液體過荷），監測輸出入量、血壓、尿量
    4. 監測**血鈣**（Chvostek、Trousseau）、血糖、呼吸
    5. 恢復期**低脂**、少量多餐、**戒酒**；國考 114-1 視「低脂肪、低蛋白、高醣」為正確，康復期「高脂」一定錯
-- 新舊說法：國考與課本強調腹痛未緩解前禁食；ACG 2024 建議輕症在 **24–48 小時內**可由口進食低脂軟食，不需等到澱粉酶正常（二手，原文待核對）
+- 新舊說法：國考與課本強調腹痛未緩解前禁食；ACG 2024 建議輕症在可耐受下於 **24–48 小時內**早期由口進食**低脂固體飲食**（不需先從清流質漸進，也不需等到澱粉酶正常；來源：[ACG 2024 指引](https://doi.org/10.14309/ajg.0000000000002645)）
 
 ::questions{ids="115-3_MS_008,115-1_MS_006,114-1_MS_009,113-3_MS_010,112-3_MS_011,110-1_MS_015,107-2_MS_016,105-2_MS_011"}
 

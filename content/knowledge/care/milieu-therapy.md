@@ -17,8 +17,15 @@ summary: |
 references:
   - title: OpenStax. Psychiatric-Mental Health Nursing, Ch.2.3 與 Ch.5.3 Community Support Systems(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考(治療性社區與環境治療的目標、護理角色)；本頁文字與表格為重新整理撰寫，未使用其圖
+  - title: Gunderson JG. Defining the therapeutic processes in psychiatric milieus. Psychiatry 1978;41(4):327–335
+    note: 環境治療五大治療功能原典
+  - title: Menninger Clinic／Folsom 態度治療(Attitude Therapy)五態度框架
+    note: 主動友善、被動友善、就事論事、堅定溫和、無要求
+  - title: 精神衛生法；精神復健機構設立擴充許可及管理辦法(全國法規資料庫)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020030
+    note: 台灣精神復健機構分類與法規依據（管理辦法 pcode=L0010006）
   - title: 國考書《精神科護理》與歷屆題目
-    note: 環境治療五大功能、門寧格態度治療與台灣精神復健機構分類為教科書與國考通則，只用國考書與歷屆題核對考點(待核對原典)；歷屆題的 AI 詳解只用來判斷考點
+    note: 環境治療五大功能、門寧格態度治療與台灣精神復健機構分類為教科書與國考通則，以國考書與歷屆題核對考點；歷屆題的 AI 詳解只用來判斷考點
 ---
 **環境治療**把病房、日間留院、康復之家等整個環境當成治療工具：透過**安全、結構化、支持性**的環境與人際互動，讓病人學習適應、增進自主與自我價值。護理人員與病人相處的時間最長，所以是環境治療最重要的執行者。團體與家庭治療見 [[group-family-therapy]]，行為與認知治療見 [[individual-cognitive-behavioral-therapy]]，社區精神醫療服務的大架構見 [[community-mental-health]]
 
