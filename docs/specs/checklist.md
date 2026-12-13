@@ -28,7 +28,7 @@
 - [x] 5. 依序合併 `neon-c2` → `neon-tm` → `neon-trends` 並重跑 `export_all_static.sh`、`build-knowledge.mjs`，移除三座 worktree（12-13 A 完成）
 - [ ] 6. 合併後開 server 補跑 `node scripts/check-links.mjs`（C-2 沒跑）；部署
 - [x] 7. C-2 留下的小包：`primary-immunodeficiency` 預抽 30 題有 25 題其實是 HIV/AIDS，改掛 `hiv-aids`（12-13 A 審通過並合併 `main`，`f63ef434`：修正 `primary-immunodeficiency.md` 精準 5 題、補掛 `115-3_MS_045` 至 `hiv-aids.md`）
-- [ ] 8. TM 剩 22 張（C-2 合併後）：照 report-tm 延後清單交 Neon high
+- [ ] 8. TM 剩 22 張（C-2 合併後）：照 report-tm 延後清單交 Neon high（2026-12-14 Neon high：待審，分支 `neon-tm-22`，commit `bc6c6bb9`，分章 `650a648`／`ec8d19b`）
 - [x] 9. 兒科 Ch09「兒童循環系統之解剖生理與評估」對到成人 CABG 段落（Duet R1-24）：（12-13 A 審通過並合併 `main`，`f63ef434`：清理 `coronary-artery-disease#cabg` 6 題心導管、補入 `108-2_MS_022`）
 
 ## 三、Duet 使用者測試修正（規劃見 [duet-ut-2026-12-13](duet-ut-2026-12-13.md)）
