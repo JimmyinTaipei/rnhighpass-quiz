@@ -384,6 +384,11 @@
     "primary": "kb",
     "questions": 5
   },
+  "tbl_cv_vaughan_williams": {
+    "kb": "kb-antiarrhythmics-mechanism-923e8196",
+    "primary": "kb",
+    "questions": 13
+  },
   "tbl_dopamine_dose_effects": {
     "kb": "kb-adrenergic-agonists-pressors-701425ce",
     "primary": "kb",
@@ -753,6 +758,11 @@
     "kb": "kb-spinal-cord-injury-bladder-bowel-3dbbf1e3",
     "primary": "kb",
     "questions": 7
+  },
+  "tbl_neuro_sci_complications": {
+    "kb": "kb-spinal-cord-injury-spinal-neurogenic-shock-1935061f",
+    "primary": "kb",
+    "questions": 9
   },
   "tbl_nur_rec_order_types": {
     "kb": "kb-documentation-orders-order-types-778dcf01",
@@ -1259,6 +1269,11 @@
     "primary": "kb",
     "questions": 2
   },
+  "tbl_psy_eating_disorders_comparison": {
+    "kb": "kb-eating-disorders-comparison-30322003",
+    "primary": "kb",
+    "questions": 9
+  },
   "tbl_psy_ect_overview": {
     "kb": "kb-depressive-disorder-ect-overview",
     "primary": "kb",
@@ -1288,6 +1303,11 @@
     "kb": "kb-individual-cognitive-behavioral-therapy-reinforcement-945718f2",
     "primary": "kb",
     "questions": 6
+  },
+  "tbl_psy_personality_disorders_clusters": {
+    "kb": "kb-personality-disorders-cluster-a-f291b780",
+    "primary": "kb",
+    "questions": 8
   },
   "tbl_psy_pos_vs_neg_symptoms": {
     "kb": "kb-schizophrenia-symptom-domains-9c583858",
@@ -1448,6 +1468,11 @@
     "kb": "kb-viral-hepatitis-comparison-f04db569",
     "primary": "kb",
     "questions": 15
+  },
+  "tbl_virology_herpesviridae_family": {
+    "kb": "kb-herpesviruses-overview-2c5cdc94",
+    "primary": "kb",
+    "questions": 17
   },
   "tbl_virology_oncogenic_viruses": {
     "kb": "kb-neoplasia-biological-bf081d76",

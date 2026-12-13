@@ -3733,7 +3733,8 @@
       "112-2_PC_076",
       "111-2_PC_072",
       "105-1_PC_076",
-      "107-2_PC_078"
+      "107-2_PC_078",
+      "112-3_PC_025"
     ]
   },
   "maternal-child-health#overview": {
@@ -3954,7 +3955,7 @@
   "newborn-assessment#genitalia": {
     "auto": []
   },
-  "newborn-assessment#physical-maturity": {
+  "newborn-assessment#neuromuscular": {
     "auto": []
   },
   "newborn-assessment#classification": {
@@ -9861,7 +9862,8 @@
       "109-1_PC_026",
       "109-2_PC_030",
       "108-1_PC_026",
-      "115-1_PC_016"
+      "115-1_PC_016",
+      "105-2_PC_038"
     ]
   },
   "pheochromocytoma-aldosteronism#pheochromocytoma": {
@@ -10864,7 +10866,8 @@
       "113-1_FA_019",
       "112-3_MS_049",
       "112-3_MS_004",
-      "112-3_MS_001"
+      "112-3_MS_001",
+      "113-1_OP_024"
     ]
   },
   "stroke#types": {
@@ -11648,7 +11651,8 @@
       "111-2_BM_036",
       "111-1_BM_051",
       "110-2_MS_079",
-      "115-3_BM_035"
+      "115-3_BM_035",
+      "109-2_BM_050"
     ]
   },
   "antibiotics-overview#mechanism": {
@@ -12859,7 +12863,8 @@
       "114-2_MS_027"
     ],
     "excluded": [
-      "114-3_BM_035"
+      "114-3_BM_035",
+      "114-2_MS_027"
     ]
   },
   "hematinics#iron": {
@@ -18153,9 +18158,6 @@
     "auto": []
   },
   "positioning-body-mechanics#general-positions": {
-    "auto": []
-  },
-  "positioning-body-mechanics#exam-positions": {
     "auto": []
   },
   "positioning-body-mechanics#support-devices": {
