@@ -38,6 +38,8 @@ export interface NotebookIndex {
   marksById: Map<string, number>;
   /** W1：題目 -> 最後一次選項（"" 表示不會，看答案） */
   lastOptionById: Map<string, string>;
+  /** D3：目前錯題 ID 集合（由既有作答狀態算出，不另查資料庫） */
+  mistakeIds: string[];
   totals: { mistakes: number; favorites: number; unsure: number };
 }
 
@@ -83,6 +85,7 @@ export async function loadNotebookIndex(source: ExtendedNotebookSource): Promise
     dateById,
     marksById,
     lastOptionById,
+    mistakeIds,
     totals: { mistakes: mistakeIds.length, favorites: favorites.length, unsure: unsureIds.length },
   };
 }

@@ -155,7 +155,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                 title="目前沒有標記不確定的題目"
                 action={
                   <LinkButton href="/quiz" variant="primary">
-                    去做題
+                    去刷題
                   </LinkButton>
                 }
               >
@@ -167,7 +167,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                 title="目前沒有錯題，繼續保持"
                 action={
                   <LinkButton href="/quiz" variant="primary">
-                    去做題
+                    去刷題
                   </LinkButton>
                 }
               >

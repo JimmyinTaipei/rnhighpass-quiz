@@ -41,7 +41,7 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
               近 5 年 {recent5.toLocaleString("zh-TW")} 題，前 5 年{" "}
               {prev5.toLocaleString("zh-TW")} 題
             </p>
-            <span className="text-meta text-ink-muted">只算主章題，不含跨章收錄</span>
+            <span className="text-meta text-ink-muted">只算本章題目，不含跨章收錄</span>
           </div>
 
           <div className="space-y-1.5" aria-hidden>
@@ -76,7 +76,7 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
           </div>
 
           <p className="text-meta text-ink-muted tabular-nums">
-            以本章主章題統計（歷年共 {total.toLocaleString("zh-TW")} 題）
+            以本章題目統計（歷年共 {total.toLocaleString("zh-TW")} 題）
           </p>
         </div>
 

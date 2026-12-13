@@ -34,7 +34,7 @@ export function BackButton({
   const { parent, onClick } = useBackLink();
   const slot = useRef<HTMLDivElement>(null);
   const [out, setOut] = useState(false);
-  const [left, setLeft] = useState(12);
+  const [floatLeft, setFloatLeft] = useState<number | null>(null);
 
   useEffect(() => {
     const el = slot.current;
@@ -47,15 +47,41 @@ export function BackButton({
     return () => io.disconnect();
   }, [float, parent]);
 
+  // 浮動返回鈕只放在內容欄左側的空白留白區，不蓋住正文或卡片（R3 P3 / UT-2 #6）；
+  // 左側留白不足 108px（例如 1024px 寬或 max-w-5xl 滿寬頁）時不浮出，避免壓字
   useLayoutEffect(() => {
     if (!float || !out) return;
     const measure = () => {
-      const r = slot.current?.getBoundingClientRect();
-      if (r) setLeft(Math.max(12, r.left));
+      const el = slot.current;
+      if (!el) return;
+      const mainEl = el.closest("main");
+      const slotRect = el.getBoundingClientRect();
+      const contentLeft = mainEl
+        ? mainEl.getBoundingClientRect().left + parseFloat(getComputedStyle(mainEl).paddingLeft || "0")
+        : slotRect.left;
+      const railLeft = mainEl?.parentElement ? mainEl.parentElement.getBoundingClientRect().left : 0;
+      const gutter = contentLeft - railLeft;
+      if (gutter >= 108) {
+        setFloatLeft(Math.max(railLeft + 8, contentLeft - 96));
+      } else {
+        setFloatLeft(null);
+      }
     };
     measure();
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    const mainEl = slot.current?.closest("main");
+    const ro =
+      typeof ResizeObserver !== "undefined" && mainEl
+        ? new ResizeObserver(measure)
+        : null;
+    if (ro && mainEl) {
+      ro.observe(mainEl);
+      if (mainEl.parentElement) ro.observe(mainEl.parentElement);
+    }
+    return () => {
+      window.removeEventListener("resize", measure);
+      ro?.disconnect();
+    };
   }, [float, out]);
 
   if (!parent) return null;
@@ -70,10 +96,10 @@ export function BackButton({
   return (
     <div ref={slot} data-title-back className={cn("-ml-2 shrink-0 print:hidden", show, className)}>
       {button}
-      {float && out && (
+      {float && out && floatLeft !== null && (
         <div
           className="ui-pop fixed z-40 rounded-full border border-line bg-card px-1 py-0.5 shadow-pop"
-          style={{ top: "calc(var(--chrome-top) + 8px)", left }}
+          style={{ top: "calc(var(--chrome-top) + 8px)", left: floatLeft }}
         >
           {button}
         </div>

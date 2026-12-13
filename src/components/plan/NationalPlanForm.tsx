@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDays } from "lucide-react";
 import { SittingScopePicker } from "@/components/reading/SittingScopePicker";
+import { useToast } from "@/components/ui/overlays";
 import {
   Button,
   Card,
@@ -70,6 +71,7 @@ function NationalPlanFormInner({
 }: NationalPlanFormProps) {
   const router = useRouter();
   const viewer = useViewer();
+  const toast = useToast();
   const [pending, startTransition] = useTransition();
 
   const upcomingExams = useMemo(() => getUpcomingNationalExams(todayIso), [todayIso]);
@@ -169,6 +171,7 @@ function NationalPlanFormInner({
         if (syncGlobal) {
           setPreference("scope", sittingScope);
         }
+        toast(isEdit ? "已更新國考目標" : "已建立國考目標");
         await viewer.refresh();
         // 修改：回國考目標頁看結果；第一次建立：回首頁看新的目標卡
         router.push(isEdit ? "/plan" : "/");

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
+import { ResumableQuizLoader } from "@/components/quiz/ResumableQuizLoader";
 import {
   getCurrentUser,
   getChapters,
@@ -10,13 +11,15 @@ import {
   yearToSittingBounds,
 } from "@/lib/data";
 import { LoginRequired } from "@/components/auth/LoginRequired";
-import { answeredIds, EMPTY_ANSWER_DATA, everWrongIds } from "@/lib/answer-state";
+import { answeredIds, currentMistakeIds, EMPTY_ANSWER_DATA, everWrongIds } from "@/lib/answer-state";
 import { getDevMode } from "@/lib/dev-mode";
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { buttonClass } from "@/components/ui/primitives";
+import { getServerQuizIndex } from "@/lib/quiz-index-server";
+import { buildCustomResumeScopeKey } from "@/lib/quiz-resume";
 import { safeDecodeURIComponent } from "@/lib/routes";
-import { parseSittingFilter } from "@/lib/sitting-filter";
+import { matchesSitting, parseSittingFilter } from "@/lib/sitting-filter";
 
 export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/run">) {
   const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
@@ -55,6 +58,89 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
   // 題目來源：all 全部 / new 沒做過 / wrong 曾答錯(任何一次答錯都算)
   const poolParam = str(searchParams.pool);
   const pool = poolParam === "new" || poolParam === "wrong" ? poolParam : "all";
+  const resumeParam = str(searchParams.resume)?.trim() ?? "";
+
+  const selfQuery = new URLSearchParams();
+  selfQuery.set("chapters", chapterIds.join(","));
+  const rawFrom = str(searchParams.from);
+  const rawTo = str(searchParams.to);
+  if (rawFrom) selfQuery.set("from", rawFrom);
+  if (rawTo) selfQuery.set("to", rawTo);
+  if (str(searchParams.count)) selfQuery.set("count", str(searchParams.count)!);
+  if (str(searchParams.order)) selfQuery.set("order", str(searchParams.order)!);
+  if (str(searchParams.pool)) selfQuery.set("pool", str(searchParams.pool)!);
+  const baseHref = `/quiz/${params.subjectId}/run?${selfQuery}`;
+
+  const singleChapter =
+    chapterIds.length === 1 ? ownChapters.find((c) => c.id === chapterIds[0]) : undefined;
+  const resumeLabel = singleChapter
+    ? `${subject.name} ${singleChapter.chapter_no} ${singleChapter.title}`.trim()
+    : `${subject.name} ${chapterIds.length} 章刷題`;
+  const resumeSession = {
+    kind: "custom" as const,
+    label: resumeLabel,
+    baseHref,
+    scopeKey: buildCustomResumeScopeKey({
+      subjectId: subject.id,
+      chapterIds,
+      from: sitting.from ?? (Number.isFinite(fromYear) ? String(fromYear) : null),
+      to: sitting.to ?? (Number.isFinite(toYear) ? String(toYear) : null),
+      count: Number.isFinite(count) ? count : null,
+      order,
+      pool,
+    }),
+  };
+
+  // D2 / UT-0：明確續答（?resume=）在「沒有符合條件」判斷與重新抽樣之前先處理，
+  // 僅用靜態 quiz-index 驗證章節與梯次範圍（0 新增 Supabase 查詢），再依已保存題號取回原組。
+  if (resumeParam) {
+    const [devMode, quizIndex] = await Promise.all([getDevMode(), getServerQuizIndex()]);
+    const chapterSet = new Set(chapterIds);
+    const allowedQuestionIds: string[] = [];
+    if (quizIndex) {
+      for (const rows of Object.values(quizIndex.subjects)) {
+        for (const [qid, cid, sittingIdx] of rows) {
+          if (!chapterSet.has(cid)) continue;
+          const sk = quizIndex.sittings[sittingIdx];
+          if (!sk) continue;
+          const isMakeup = sk.endsWith("m");
+          const examSitting = isMakeup ? sk.slice(0, -1) : sk;
+          if ("sittingFrom" in bounds && bounds.sittingFrom && examSitting < bounds.sittingFrom) continue;
+          if ("sittingTo" in bounds && bounds.sittingTo && examSitting > bounds.sittingTo) continue;
+          if (
+            "sittingKeys" in bounds &&
+            bounds.sittingKeys &&
+            !matchesSitting({ exam_sitting: examSitting, is_makeup: isMakeup }, bounds.sittingKeys)
+          ) {
+            continue;
+          }
+          allowedQuestionIds.push(qid);
+        }
+      }
+    }
+    return (
+      <main
+        data-group={subjectGroup(subject)}
+        className="mx-auto w-full max-w-3xl flex-1 px-4 py-8"
+      >
+        <ResumableQuizLoader
+          resumeId={resumeParam}
+          userId={user.id}
+          resumeSession={resumeSession}
+          allowedQuestionIds={allowedQuestionIds}
+          scopeLabel={
+            singleChapter
+              ? `${subject.name} / ${singleChapter.chapter_no} ${singleChapter.title}`
+              : undefined
+          }
+          scopeLabelPrefix={!singleChapter ? `${subject.name} / ${chapterIds.length} 章` : undefined}
+          devMode={devMode}
+          reviewHref={`/quiz/${params.subjectId}`}
+          reviewLabel="回到刷題設定"
+        />
+      </main>
+    );
+  }
 
   const [devMode, history] = await Promise.all([
     getDevMode(),
@@ -72,16 +158,15 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
   });
   const allPoolHref = (() => {
     const p = new URLSearchParams();
-    for (const [k, v] of Object.entries(searchParams)) if (typeof v === "string" && k !== "pool") p.set(k, v);
+    for (const [k, v] of Object.entries(searchParams)) {
+      if (typeof v === "string" && k !== "pool" && k !== "resume" && k !== "q") p.set(k, v);
+    }
     return `/quiz/${params.subjectId}/run?${p}`;
   })();
 
-  const scopeLabel =
-    chapterIds.length === 1
-      ? `${subject.name} / ${ownChapters.find((c) => c.id === chapterIds[0])?.chapter_no ?? ""} ${
-          ownChapters.find((c) => c.id === chapterIds[0])?.title ?? ""
-        }`
-      : `${subject.name} / ${chapterIds.length} 章・${questions.length} 題`;
+  const scopeLabel = singleChapter
+    ? `${subject.name} / ${singleChapter.chapter_no} ${singleChapter.title}`
+    : `${subject.name} / ${chapterIds.length} 章・${questions.length} 題`;
 
   return (
     <main
@@ -119,7 +204,15 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
           devMode={devMode}
           reviewHref={`/quiz/${params.subjectId}`}
           reviewLabel="回到刷題設定"
-          recentActivity={{ kind: "chapter", label: `${subject.name} ${chapterIds.length} 章刷題` }}
+          resumeSession={resumeSession}
+          priorMistakeIds={
+            pool === "wrong"
+              ? (() => {
+                  const set = new Set(currentMistakeIds(history.states));
+                  return questions.map((q) => q.id).filter((id) => set.has(id));
+                })()
+              : undefined
+          }
         />
       )}
     </main>

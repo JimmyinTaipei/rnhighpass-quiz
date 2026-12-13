@@ -69,11 +69,11 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
             href={quizHref}
             variant="primary"
             icon={ListChecks}
-            aria-label="練本篇相關考題"
+            aria-label="刷本篇相關考題"
             className="col-start-2 row-start-2 sm:row-start-1"
           >
-            <span className="sm:hidden">練相關考題</span>
-            <span className="max-sm:hidden">練本篇相關考題</span>
+            <span className="sm:hidden">刷相關考題</span>
+            <span className="max-sm:hidden">刷本篇相關考題</span>
           </LinkButton>
         )}
       </div>

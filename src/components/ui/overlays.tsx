@@ -60,12 +60,51 @@ function useNativeDialog(open: boolean, onClose: () => void) {
     const dialog = ref.current;
     if (!mounted || !dialog) return;
     const trigger = document.activeElement;
+    // 記錄視窗與面板內捲動容器的位置（如知識面板 [data-panel-scroll]），
+    // 避免關閉原生 <dialog> 或還原焦點時捲動跳回頁首（R1-08 / UT-2 #4）
+    const savedWindowX = window.scrollX;
+    const savedWindowY = window.scrollY;
+    const scrollers = new Map<HTMLElement, { top: number; left: number }>();
+    for (const el of document.querySelectorAll<HTMLElement>("[data-panel-scroll]")) {
+      scrollers.set(el, { top: el.scrollTop, left: el.scrollLeft });
+    }
+    if (trigger instanceof HTMLElement) {
+      let parent = trigger.parentElement;
+      while (parent && parent !== document.body && parent !== document.documentElement) {
+        if (parent.scrollHeight > parent.clientHeight || parent.scrollWidth > parent.clientWidth) {
+          if (!scrollers.has(parent)) {
+            scrollers.set(parent, { top: parent.scrollTop, left: parent.scrollLeft });
+          }
+        }
+        parent = parent.parentElement;
+      }
+    }
+    const restoreScroll = () => {
+      for (const [el, pos] of scrollers) {
+        if (el.isConnected) {
+          if (el.scrollTop !== pos.top) el.scrollTop = pos.top;
+          if (el.scrollLeft !== pos.left) el.scrollLeft = pos.left;
+        }
+      }
+      if (window.scrollX !== savedWindowX || window.scrollY !== savedWindowY) {
+        window.scrollTo(savedWindowX, savedWindowY);
+      }
+    };
     dialog.showModal();
     const unlock = lockScroll();
     return () => {
       dialog.close();
       unlock();
-      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
+      if (
+        trigger instanceof HTMLElement &&
+        trigger.isConnected &&
+        trigger !== document.body &&
+        trigger !== document.documentElement
+      ) {
+        trigger.focus({ preventScroll: true });
+      }
+      restoreScroll();
+      requestAnimationFrame(restoreScroll);
     };
   }, [mounted]);
 

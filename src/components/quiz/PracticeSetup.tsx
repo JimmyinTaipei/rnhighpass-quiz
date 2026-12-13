@@ -268,6 +268,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
       : chosen.reduce((sum, id) => sum + (inRange.allByChapter.get(id) ?? 0), 0)
     : null;
   const limit = count === "all" ? null : count === "custom" ? customCount : Number(count);
+  const isCalculating = !indexError && !statusError && (total == null || !poolReady);
   const willPick = total == null || !poolReady ? 0 : limit == null ? total : Math.min(limit, total);
 
   const toggleChapter = (id: number) =>
@@ -394,8 +395,16 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   );
 
   const startButton = (block?: boolean) => (
-    <Button variant="primary" size="lg" block={block} icon={Play} disabled={!willPick} loading={starting} onClick={start}>
-      開始（{willPick} 題）
+    <Button
+      variant="primary"
+      size="lg"
+      block={block}
+      icon={isCalculating ? undefined : Play}
+      disabled={isCalculating || !willPick}
+      loading={starting || isCalculating}
+      onClick={start}
+    >
+      {isCalculating ? "計算中…" : `開始刷題（${willPick} 題）`}
     </Button>
   );
 
@@ -527,28 +536,19 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
         </aside>
       </div>
 
-      {/* 窄螢幕：其他設定放下面，摘要與開始黏在底部(手機在頁籤上方) */}
+      {/* 窄螢幕：摘要、其他設定與開始按鈕留在正常文流卡片中，避免底部固定列蓋住章節勾選框（R2-08 / UT-2 #3） */}
       <div className="mt-4 space-y-4 lg:hidden">
-        <Card padding="sm" className="space-y-4">
+        <Card padding="sm" className="space-y-4 p-4 sm:p-5">
+          <Summary
+            total={poolReady ? total : null}
+            allTimeTotal={poolReady && isNarrowed ? allTimeTotal : null}
+          />
           {extras}
+          {startButton(true)}
           <Button variant="plain" size="lg" block onClick={reset}>
             還原預設條件
           </Button>
         </Card>
-      </div>
-      {/* -mb-8：外層 main 有 py-8 的下內距；黏性列的活動範圍只到 main 內容區底，不抵銷的話捲到最底會往上飄、
-          下面留 2rem 空白（批次 B 35-11）。抵銷後貼齊底部頁籤上緣 */}
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-20 -mx-4 -mb-8 mt-4 border-t border-line bg-card/90 px-4 py-2.5 backdrop-blur-xl md:bottom-0 md:pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden">
-        <div className="flex items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <Summary
-              total={poolReady ? total : null}
-              allTimeTotal={poolReady && isNarrowed ? allTimeTotal : null}
-              compact
-            />
-          </div>
-          {startButton()}
-        </div>
       </div>
     </>
   );

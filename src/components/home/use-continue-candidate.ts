@@ -10,30 +10,37 @@ import {
   type NationalPlan,
 } from "@/lib/plans";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
+import { withResumeParam } from "@/lib/quiz-resume";
+import { useResumableQuiz } from "@/lib/use-quiz-resume";
 import { chapterHref, lastPosition, useReadingStore } from "@/lib/reading-position";
-import { resumeTarget, useRecentChapterQuiz, useRecentPaperQuiz } from "@/lib/recent-quiz";
+import { useRecentPaperQuiz } from "@/lib/recent-quiz";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS } from "@/lib/subject-groups";
 
 export interface ContinueCandidate {
+  kind?: "reading" | "paper" | "quiz";
   label: string;
+  /** 續答目前位置，例：「第 4／20 題」 */
+  progressLabel?: string;
   href: string;
   updatedAt: number;
-  /** 按鈕文字；沒給就用「繼續」（章節作答全部答完時是「再練一次」） */
+  /** 按鈕文字：閱讀「繼續讀」、有效練習「繼續刷題」、已完成「再練一次」 */
   cta?: string;
+  complete?: boolean;
 }
 
 /**
- * 首頁「繼續上次」要去哪（H-5，批次 24b 從 HomeHeroActionsView 搬出來）：
- * 依最近一次活動時間挑選：知識頁閱讀、做到一半的考卷（國考目標繼續算法）、章節測驗；三者皆無回 null。
- * 資料都在瀏覽器（localStorage）或首頁已經讀到的作答紀錄，不新增查詢。
+ * 首頁「繼續上次」要去哪（H-5，D2 / UT-0 更新）：
+ * 依最近一次活動時間挑選：知識頁閱讀、做到一半的考卷（國考目標繼續算法）、同帳號最近一輪章節／自選刷題；三者皆無回 null。
+ * 資料都在瀏覽器（localStorage）或首頁已經讀到的作答紀錄，不新增 Supabase 查詢。
  */
 export function useContinueCandidate(
   plan: NationalPlan | null,
   answerEntries: CompactAnswerEntry[],
+  userId?: string | null,
 ): ContinueCandidate | null {
   const readingStore = useReadingStore();
-  const recentChapterQuiz = useRecentChapterQuiz();
+  const resumableQuiz = useResumableQuiz(userId ?? null);
   const recentPaperQuiz = useRecentPaperQuiz();
   const [index, setIndex] = useState<QuizIndex | null>(null);
 
@@ -66,28 +73,44 @@ export function useContinueCandidate(
     const localMs =
       recentPaperQuiz && recentPaperQuiz.paper === target.paper ? recentPaperQuiz.updatedAt : 0;
     return {
+      kind: "paper",
       label: `${sittingLabel(target.sitting)} ${EXAM_GROUP_LABELS[target.group]}`,
       href: planContinueHref(target),
       updatedAt: Math.max(serverDayMs, localMs),
+      cta: "繼續",
     };
   }, [plan, index, records, recentPaperQuiz]);
 
   const readingPos = lastPosition(readingStore);
   const readingCandidate: ContinueCandidate | null = readingPos
-    ? { label: readingPos.label, href: chapterHref(readingPos), updatedAt: readingPos.updatedAt ?? 1 }
+    ? {
+        kind: "reading",
+        label: readingPos.label,
+        href: chapterHref(readingPos),
+        updatedAt: readingPos.updatedAt ?? 1,
+        cta: "繼續讀",
+      }
     : null;
 
-  const chapterQuizCandidate: ContinueCandidate | null = recentChapterQuiz
-    ? (() => {
-        // 批次 32b #4：還有未答的題就跳到第一題未答；全部答完改成「再練一次」
-        const target = resumeTarget(recentChapterQuiz);
-        return {
-          label: recentChapterQuiz.label,
-          href: target.href,
-          updatedAt: recentChapterQuiz.updatedAt,
-          cta: target.complete ? "再練一次" : undefined,
-        };
-      })()
+  const chapterQuizCandidate: ContinueCandidate | null = resumableQuiz
+    ? resumableQuiz.complete
+      ? {
+          kind: "quiz",
+          label: resumableQuiz.label,
+          href: resumableQuiz.baseHref,
+          updatedAt: resumableQuiz.updatedAt,
+          cta: "再練一次",
+          complete: true,
+        }
+      : {
+          kind: "quiz",
+          label: resumableQuiz.label,
+          progressLabel: `第 ${resumableQuiz.currentIndex + 1}／${resumableQuiz.questionIds.length} 題`,
+          href: withResumeParam(resumableQuiz.baseHref, resumableQuiz.roundId),
+          updatedAt: resumableQuiz.updatedAt,
+          cta: "繼續刷題",
+          complete: false,
+        }
     : null;
 
   const candidates = [readingCandidate, paperCandidate, chapterQuizCandidate].filter(

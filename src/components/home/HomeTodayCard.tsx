@@ -2,6 +2,7 @@
 
 import { BookOpen, CalendarCheck, ChevronRight, TrendingDown, type LucideIcon } from "lucide-react";
 import { useContinueCandidate, type ContinueCandidate } from "@/components/home/use-continue-candidate";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
 import { LinkButton } from "@/components/ui/primitives";
@@ -16,6 +17,8 @@ export interface WeakChapterPick {
 
 interface HomeTodayCardProps {
   isLoggedIn: boolean;
+  /** 目前登入帳號 id（用於分帳號讀取同組續答暫存；未傳時退回 useViewer().userId） */
+  userId?: string | null;
   /** 今天該複習幾題（間隔複習，只算錯題）；未登入為 0 */
   dueCount: number;
   /** 今天該複習的組成說明（錯題＋不確定但答對＋到期複習）；null 或沒給就用預設副標 */
@@ -37,12 +40,16 @@ interface HomeTodayCardProps {
 function TodayRow({
   icon: Icon,
   title,
+  titleSuffix,
   meta,
+  mobileMeta,
   action,
 }: {
   icon: LucideIcon;
   title: string;
+  titleSuffix?: string;
   meta?: string;
+  mobileMeta?: string;
   action: React.ReactNode;
 }) {
   return (
@@ -51,8 +58,14 @@ function TodayRow({
         <Icon size={18} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-ui font-semibold text-ink-strong">{title}</p>
+        <p className="flex min-w-0 items-baseline text-ui font-semibold text-ink-strong">
+          <span className="truncate">{title}</span>
+          {titleSuffix && <span className="hidden shrink-0 tabular-nums sm:inline">{titleSuffix}</span>}
+        </p>
         {meta && <p className="truncate text-meta text-ink-muted">{meta}</p>}
+        {!meta && mobileMeta && (
+          <p className="truncate text-meta text-ink-muted tabular-nums sm:hidden">{mobileMeta}</p>
+        )}
       </div>
       {action}
     </li>
@@ -67,6 +80,7 @@ function TodayRow({
  */
 export function HomeTodayCard({
   isLoggedIn,
+  userId: userIdProp,
   dueCount,
   dueNote,
   weak,
@@ -77,10 +91,21 @@ export function HomeTodayCard({
   demoContinue,
   dateLabel,
 }: HomeTodayCardProps) {
-  const detected = useContinueCandidate(plan, answerEntries);
+  const viewer = useViewer();
+  const activeUserId = isLoggedIn ? (userIdProp ?? viewer.userId) : null;
+  const detected = useContinueCandidate(plan, answerEntries, activeUserId);
   const resume = demoContinue === undefined ? detected : demoContinue;
 
-  type Row = { key: string; icon: LucideIcon; title: string; meta?: string; href: string; cta: string };
+  type Row = {
+    key: string;
+    icon: LucideIcon;
+    title: string;
+    titleSuffix?: string;
+    meta?: string;
+    mobileMeta?: string;
+    href: string;
+    cta: string;
+  };
   const rows: Row[] = [];
   if (isLoggedIn && dueCount > 0) {
     rows.push({
@@ -93,12 +118,22 @@ export function HomeTodayCard({
     });
   }
   if (resume) {
+    const resumePrefix =
+      resume.kind === "quiz"
+        ? resume.complete
+          ? "再練一次｜"
+          : "繼續刷題｜"
+        : resume.kind === "reading"
+          ? "繼續讀｜"
+          : "繼續上次：";
     rows.push({
       key: "resume",
       icon: BookOpen,
-      title: `繼續上次：${resume.label}`,
+      title: `${resumePrefix}${resume.label}`,
+      titleSuffix: resume.progressLabel ? `・${resume.progressLabel}` : undefined,
+      mobileMeta: resume.progressLabel,
       href: resume.href,
-      cta: resume.cta ?? "繼續",
+      cta: resume.cta ?? (resume.kind === "reading" ? "繼續讀" : "繼續"),
     });
   }
   if (isLoggedIn && weak) {
@@ -108,7 +143,7 @@ export function HomeTodayCard({
       title: `弱點加強：${weak.label}`,
       meta: `近 7 天錯 ${weak.wrong} 題`,
       href: `/chapters/${weak.id}/quiz`,
-      cta: "去練習",
+      cta: "刷本章",
     });
   }
 
@@ -142,8 +177,19 @@ export function HomeTodayCard({
           {compactResume && (
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-meta text-ink-muted">上次讀到</p>
-                <p className="truncate text-title font-bold text-ink-strong">{compactResume.label}</p>
+                <p className="text-meta text-ink-muted">
+                  {compactResume.kind === "quiz"
+                    ? compactResume.complete
+                      ? "上次刷題已完成"
+                      : "繼續刷題"
+                    : "上次讀到"}
+                </p>
+                <p className="flex min-w-0 items-baseline text-title font-bold text-ink-strong">
+                  <span className="truncate">{compactResume.label}</span>
+                  {compactResume.progressLabel && (
+                    <span className="shrink-0 tabular-nums">・{compactResume.progressLabel}</span>
+                  )}
+                </p>
               </div>
               <LinkButton href={compactResume.href} variant="primary" size="lg" iconEnd={ChevronRight} className="shrink-0">
                 {compactResume.cta ?? "繼續讀"}
@@ -157,7 +203,9 @@ export function HomeTodayCard({
                   key={r.key}
                   icon={r.icon}
                   title={r.title}
+                  titleSuffix={r.titleSuffix}
                   meta={r.meta}
+                  mobileMeta={r.mobileMeta}
                   action={
                     <LinkButton href={r.href} variant={i === primaryIndex ? "primary" : "soft"}>
                       {r.cta}
@@ -171,7 +219,7 @@ export function HomeTodayCard({
             <div className={cn("flex flex-col gap-3 pt-3", !compactResume && "mt-auto")}>
               {rows.length === 0 && (
                 // 手機隱藏（批次 27 後續）：未登入手機首頁要讓「快速前往」不用捲就看到；電腦版保留
-                <p className="hidden text-ui text-ink md:block">護理師國考分章歷屆考題、知識庫重點整理、比較表與線上測驗</p>
+                <p className="hidden text-ui text-ink md:block">護理師國考分章歷年考題、知識庫重點整理、比較表與線上刷題</p>
               )}
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="min-w-0 text-meta text-ink-muted">登入後才會記錄作答與錯題</p>

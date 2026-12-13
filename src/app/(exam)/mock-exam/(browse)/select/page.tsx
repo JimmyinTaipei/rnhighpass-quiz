@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Clock, FileText } from "lucide-react";
+import { MockExamSelectClient } from "@/components/mock-exam/MockExamSelectClient";
 import { getExamPapers } from "@/lib/mock-exam/data";
 import { getCurrentUser } from "@/lib/data";
 import { isMockOnly } from "@/lib/site-mode";
@@ -55,7 +54,7 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
           )}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-ink">
-          以國考歷屆試題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
+          以國考歷年考題模擬電腦化測驗：一次一題、可註記、可瀏覽作答情形，每科 60 分鐘。
           {mockSite
             ? "不需要登入，作答進度保存在這台裝置的瀏覽器。"
             : user
@@ -64,78 +63,35 @@ export default async function MockExamHome(props: PageProps<"/mock-exam/select">
         </p>
       </section>
 
-      <form className="flex flex-wrap items-center gap-2 text-sm" action="/mock-exam/select">
-        <label htmlFor="paper" className="font-medium text-strong">
-          考試梯次
-        </label>
-        <select
-          id="paper"
-          name="paper"
-          defaultValue={slug}
-          className="rounded-btn border border-card-border bg-card px-2 py-1.5 text-sm text-strong"
-        >
-          {sittings.map((p) => (
-            <option key={paperSlug(p)} value={paperSlug(p)}>
-              {formatSitting(p.sitting, p.isMakeup)}
-            </option>
-          ))}
-        </select>
-        <button
-          type="submit"
-          className="rounded-btn border border-card-border bg-card px-3 py-1.5 font-medium text-ink hover:border-accent"
-        >
-          切換
-        </button>
-      </form>
-
-      <section>
-        <h2 className="mb-3 text-lg font-bold text-deep">
-          {formatSitting(current.sitting, current.isMakeup)}・請選擇科目
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((g) =>
-            g.count > 0 ? (
-              <Link
-                key={g.id}
-                href={`/mock-exam/${slug}/${g.id}`}
-                className="group rounded-card border border-card-border bg-card p-5 transition-colors hover:border-accent hover:bg-hover"
-              >
-                <p className="mb-3 font-bold text-deep group-hover:text-accent">{g.name}</p>
-                <p className="flex items-center gap-4 text-xs text-muted">
-                  <span className="flex items-center gap-1">
-                    <FileText size={14} />
-                    {g.count} 題
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Clock size={14} />
-                    60 分鐘
-                  </span>
-                </p>
-              </Link>
-            ) : (
-              <div
-                key={g.id}
-                className="rounded-card border border-dashed border-card-border p-5 text-muted"
-              >
-                <p className="mb-3 font-bold">{g.name}</p>
-                <p className="text-xs">這一次沒有題目資料</p>
-              </div>
-            ),
-          )}
-        </div>
-      </section>
+      <MockExamSelectClient
+        sittings={sittings.map((p) => ({
+          slug: paperSlug(p),
+          label: formatSitting(p.sitting, p.isMakeup),
+        }))}
+        currentSlug={slug}
+        currentTitle={formatSitting(current.sitting, current.isMakeup)}
+        groups={groups}
+        simplified={!mockSite}
+        userId={user?.id ?? null}
+      />
 
       <section className="rounded-card border border-card-border bg-card px-5 py-4 text-base leading-relaxed text-ink">
         <h2 className="mb-2 font-bold text-deep">作答說明</h2>
         <ol className="list-decimal space-y-1 pl-5">
-          <li>
-            畫面將提供勾選顯示成績選項，請選擇每節考試結束後是否顯示當節成績，或當次考試結束後是否顯示各科成績，選擇後請按【確定】鈕。
-          </li>
+          {mockSite && (
+            <li>
+              畫面將提供勾選顯示成績選項，請選擇每節考試結束後是否顯示當節成績，或當次考試結束後是否顯示各科成績，選擇後請按【確定】鈕。
+            </li>
+          )}
           <li>試題以一次一題方式顯示，可用「上一題／下一題」或下拉選單跳題。</li>
           <li>每位應考人的選項順序不同，本系統同樣會打亂 (A)(B)(C)(D) 的順序。</li>
           <li>沒把握的題目可以點選「輔助作答註記」，之後在「瀏覽作答情形」中快速找到。</li>
           <li>全部題目作答完才能「結束作答」；時間到系統會自動交卷。</li>
-          <li>交卷後顯示分數與每題對錯，不提供詳解。</li>
+          <li>
+            {mockSite
+              ? "交卷後顯示分數與每題對錯，不提供詳解。"
+              : "交卷後顯示分數與每題對錯，並可前往歷年考題頁查看本卷詳解。"}
+          </li>
         </ol>
       </section>
     </div>

@@ -1,12 +1,16 @@
-// 成績頁的離開攔截：模擬考外框（layout，server 元件）的「回首頁」連結要知道
-// 「這次作答還沒存進帳號」，才能先問使用者要不要保留。
-// MockExamSession 在成績頁登記一個 guard，離開成績頁或卸載時取消登記；外框的 HomeLink 點擊時來問。
+// 模擬考離開攔截：模擬考外框（layout，server 元件）的「← 返回／回首頁」連結要知道
+// 目前是否正在考試中（計時不會暫停）或成績頁有未存進帳號的作答，先跳出確認視窗。
+// MockExamSession 在作答中／成績頁登記 guard，離開或卸載時取消登記；外框的 HomeLink 點擊時查詢。
 
 export interface LeaveGuard {
-  /** 這次作答還沒存進帳號，離開前要問 */
+  /** in_progress：考試計時中返回確認（R4 P1-2）；unsaved_result：未存帳號成績詢問是否保留 */
+  kind?: "in_progress" | "unsaved_result";
+  /** 離開前是否要跳確認視窗 */
   shouldAsk: () => boolean;
-  /** 使用者選「不保留」：清掉這台裝置上這次作答的存檔 */
-  discard: () => void;
+  /** 使用者選「不保留」（unsaved_result）：清掉這台裝置上這次作答的存檔 */
+  discard?: () => void;
+  /** 使用者確認離開前呼叫（例如關閉 beforeunload 避免瀏覽器再跳第二次確認） */
+  onConfirmLeave?: () => void;
 }
 
 let current: LeaveGuard | null = null;

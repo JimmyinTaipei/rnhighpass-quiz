@@ -2,8 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookmarkCheck, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
-import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
+import { BookmarkCheck, BookOpen, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import {
+  formatDisplayCorrectAnswer,
+  isAnswerCorrect,
+  isBonusAnswer,
+  isOptionOrderShuffled,
+  OPTION_KEYS,
+  parseAcceptedAnswers,
+  toDisplayOptionLetter,
+} from "@/lib/quiz-utils";
 import {
   ANSWER_SAVE_STATUS_COPY,
   PREVIEW_MODE_NO_RECORD_COPY,
@@ -11,7 +19,9 @@ import {
 } from "@/lib/answer-outbox";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import type { MockQuestion } from "@/lib/mock-exam/data";
+import { parsePaperSlug } from "@/lib/mock-exam/labels";
 import type { ExamResult, ExamSession } from "@/lib/mock-exam/session";
+import { examPaperBrowseHref, isExamGroupId } from "@/lib/plans";
 import { AnswerSheet } from "./AnswerSheet";
 import { QuestionStem, optionText } from "./QuestionView";
 import { RichText } from "./RichText";
@@ -22,17 +32,30 @@ export function correctAnswerLabel(answer: string) {
   return accepted.length > 0 ? accepted.join("/") : answer.trim() || "—";
 }
 
+export function mockExamPaperBrowseHref(paperSlug: string, groupId: string): string | null {
+  const parsed = parsePaperSlug(paperSlug);
+  if (!parsed || !isExamGroupId(groupId)) return null;
+  const sittingKey = parsed.isMakeup ? `${parsed.sitting}m` : parsed.sitting;
+  return examPaperBrowseHref(sittingKey, groupId);
+}
+
 /**
- * 交卷後的成績頁：分數 + 每題對錯。依需求不顯示詳解。
- * 答案一律用「原始」選項字母(題本上的 A–D)，方便對照題本。
+ * 交卷後的成績頁（D1 模擬考、D4 詳解、UT-1）：
+ * - 題號格的作答與正解皆依作答當下的畫面字母顯示（沿用 session.orders）
+ * - 點開題目依作答順序呈現，並另標「原卷 X」方便對照歷年考卷詳解
+ * - 判分與寫入資料庫仍以原始字母為準
  */
 export function ResultView({
+  paperSlug,
+  groupId,
   title,
   subjectName,
   questions,
   session,
   result,
   onRestart,
+  simplified = false,
+  isLoggedIn = false,
   saveStatus = "idle",
   saveMessage = null,
   previewMode = false,
@@ -41,12 +64,17 @@ export function ResultView({
   onBeforeLogin,
   adoptedSaved = false,
 }: {
+  paperSlug: string;
+  groupId: string;
   title: string;
   subjectName: string;
   questions: MockQuestion[];
   session: ExamSession;
   result: ExamResult;
   onRestart: () => void;
+  /** 主站模擬考（非獨立考場站）才顯示「查看本卷詳解」與「查看錯題管理」 */
+  simplified?: boolean;
+  isLoggedIn?: boolean;
   saveStatus?: AnswerSaveStatus;
   saveMessage?: string | null;
   previewMode?: boolean;
@@ -61,12 +89,21 @@ export function ResultView({
   const [openId, setOpenId] = useState<string | null>(null);
   const openQuestion = questions.find((q) => q.id === openId);
   const openIndex = questions.findIndex((q) => q.id === openId);
+  const openOrder = openQuestion ? (session.orders[openQuestion.id] ?? [...OPTION_KEYS]) : [...OPTION_KEYS];
+  const openIsShuffled = isOptionOrderShuffled(openOrder);
   const openBonus = openQuestion ? isBonusAnswer(openQuestion.answer) : false;
   const openAccepted = openQuestion ? parseAcceptedAnswers(openQuestion.answer) : [];
+  const openCorrectInfo = openQuestion
+    ? formatDisplayCorrectAnswer(openQuestion.answer, openOrder)
+    : null;
+  const openMyOrig = openQuestion ? session.answers[openQuestion.id] : undefined;
+  const openMyDisplay = openMyOrig ? toDisplayOptionLetter(openMyOrig, openOrder) : null;
+
   const usedMinutes = Math.max(
     1,
     Math.round(Math.max(0, (session.finishedAt ?? session.startedAt) - session.startedAt) / 60000),
   );
+  const browseHref = simplified ? mockExamPaperBrowseHref(paperSlug, groupId) : null;
 
   return (
     <div className="space-y-6">
@@ -123,7 +160,10 @@ export function ResultView({
         <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
           <div>
             <p className="text-xs text-muted">得分</p>
-            <p className="text-5xl font-bold text-deep">{result.score}</p>
+            <p className="text-5xl font-bold text-deep tabular-nums">
+              {result.score}
+              <span className="ml-1.5 text-2xl font-semibold text-muted">/ 100</span>
+            </p>
           </div>
           {/* 批次 sA-2 #4：標籤 text-ui、數字 text-display，跟左邊的大分數協調（原本都是 14px） */}
           <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-ui sm:grid-cols-4 sm:gap-x-6">
@@ -147,6 +187,7 @@ export function ResultView({
         </div>
         <p className="mt-4 text-xs text-muted">
           分數依本站題庫答案計算（送分題一律給分），僅供練習參考。
+          {simplified && "未作答題目不會加入錯題管理；已作答題目會計入歷年完成進度。"}
         </p>
         {previewMode ? (
           <p
@@ -175,36 +216,67 @@ export function ResultView({
       <section>
         <h2 className="mb-2 text-base font-bold text-deep">作答結果</h2>
         <p className="mb-3 text-xs text-muted">
-          答案以題本原始選項字母顯示（作答時選項順序有打亂）。點題號可查看題目。
+          題號格的作答與正解依作答時的畫面字母顯示；點題號可依作答順序展開，並同時標示原卷字母。
         </p>
         <AnswerSheet
           activeId={openId ?? undefined}
           onSelect={(id) => setOpenId((prev) => (prev === id ? null : id))}
-          cells={questions.map((q, i) => ({
-            id: q.id,
-            number: i + 1,
-            answer: session.answers[q.id] ?? "",
-            mark: session.marks[q.id],
-            outcome: result.outcomes[q.id],
-            correctAnswer: correctAnswerLabel(q.answer),
-          }))}
+          cells={questions.map((q, i) => {
+            const order = session.orders[q.id] ?? [...OPTION_KEYS];
+            const origChoice = session.answers[q.id];
+            const displayChoice = origChoice ? toDisplayOptionLetter(origChoice, order) : "";
+            const correctInfo = formatDisplayCorrectAnswer(q.answer, order);
+            return {
+              id: q.id,
+              number: i + 1,
+              answer: displayChoice,
+              mark: session.marks[q.id],
+              outcome: result.outcomes[q.id],
+              correctAnswer: correctInfo.display,
+            };
+          })}
         />
       </section>
 
-      {openQuestion && (
+      {openQuestion && openCorrectInfo && (
         <section className="rounded-card border border-card-border bg-card p-5">
-          <p className="mb-3 text-sm text-strong">
-            第 <span className="font-bold text-incorrect">{openIndex + 1}</span> 題
-          </p>
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 text-sm text-strong">
+            <p>
+              第 <span className="font-bold text-incorrect">{openIndex + 1}</span> 題
+            </p>
+            <p className="text-xs text-muted">
+              {openMyDisplay && openMyOrig ? (
+                <>
+                  你的答案：
+                  <span
+                    className={
+                      isAnswerCorrect(openQuestion.answer, openMyOrig)
+                        ? "font-semibold text-correct-ink"
+                        : "font-semibold text-incorrect-ink"
+                    }
+                  >
+                    {openMyDisplay}
+                  </span>
+                  {openIsShuffled && `（原卷 ${openMyOrig}）`}
+                </>
+              ) : (
+                "未作答"
+              )}
+              {" ・ "}
+              正解：<span className="font-semibold text-correct-ink">{openCorrectInfo.display}</span>
+              {!openCorrectInfo.isBonus && openIsShuffled && `（原卷 ${openCorrectInfo.original}）`}
+            </p>
+          </div>
           <QuestionStem question={openQuestion} />
           <ul className="mt-3 space-y-2">
-            {OPTION_KEYS.map((key) => {
-              const isCorrect = openBonus || openAccepted.includes(key);
-              const isMine = session.answers[openQuestion.id] === key;
-              const text = optionText(openQuestion, key);
+            {openOrder.map((origKey, idx) => {
+              const displayKey = OPTION_KEYS[idx];
+              const isCorrect = openBonus || openAccepted.includes(origKey);
+              const isMine = openMyOrig === origKey;
+              const text = optionText(openQuestion, origKey);
               return (
                 <li
-                  key={key}
+                  key={origKey}
                   className={`flex items-start gap-3 rounded-btn border px-3 py-2.5 ${
                     isCorrect
                       ? "border-correct bg-correct-bg text-correct-text"
@@ -213,7 +285,12 @@ export function ResultView({
                         : "border-card-border text-ink"
                   }`}
                 >
-                  <span className="shrink-0 font-medium">({key})</span>
+                  <span className="shrink-0 font-medium">
+                    ({displayKey})
+                    {openIsShuffled && (
+                      <span className="ml-1 text-xs font-normal text-muted">原卷 {origKey}</span>
+                    )}
+                  </span>
                   <span className="flex-1">{text ? <RichText text={text} /> : null}</span>
                   {isMine && (
                     <span className="shrink-0 text-xs font-medium">你的答案</span>
@@ -232,27 +309,57 @@ export function ResultView({
               題庫答案：{openQuestion.answer.trim() || "（未填）"}
             </p>
           )}
-          {!session.answers[openQuestion.id] && (
+          {!openMyOrig && (
             <p className="mt-3 text-xs text-muted">這題沒有作答。</p>
           )}
         </section>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        <Link
-          href="/mock-exam/select"
-          className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
-        >
-          選擇其他考卷
-        </Link>
-        <button
-          type="button"
-          onClick={onRestart}
-          className="flex items-center gap-2 rounded-btn bg-deep px-5 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
-        >
-          <RotateCcw size={16} />
-          重新考這份
-        </button>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/mock-exam/select"
+              className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
+            >
+              選擇其他考卷
+            </Link>
+            <button
+              type="button"
+              onClick={onRestart}
+              className={
+                browseHref
+                  ? "flex items-center gap-2 rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
+                  : "flex items-center gap-2 rounded-btn bg-deep px-5 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
+              }
+            >
+              <RotateCcw size={16} />
+              重新考這份
+            </button>
+            {simplified && isLoggedIn && (
+              <Link
+                href="/mistakes"
+                className="rounded-btn border border-card-border bg-card px-5 py-2.5 text-sm font-medium text-ink hover:bg-page"
+              >
+                查看錯題管理
+              </Link>
+            )}
+          </div>
+          {browseHref && (
+            <Link
+              href={browseHref}
+              className="flex items-center gap-2 rounded-btn bg-deep px-5 py-2.5 text-sm font-medium text-on-accent hover:opacity-90"
+            >
+              <BookOpen size={16} />
+              查看本卷詳解
+            </Link>
+          )}
+        </div>
+        {browseHref && (
+          <p className="text-xs text-muted">
+            「查看本卷詳解」會前往歷年考題頁（預設收合答案，可在上方開啟「直接顯示答案」或逐題展開），不會啟動新作答或重新計次。
+          </p>
+        )}
       </div>
     </div>
   );

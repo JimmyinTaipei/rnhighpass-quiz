@@ -39,23 +39,25 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
         </div>
       </aside>
 
-      <details className="group rounded-card border border-line bg-card px-4 py-1.5 @3xl:hidden">
-        <summary
-          aria-label={`切換疾病，目前為 ${current || "疾病標籤"}`}
-          className="flex min-h-(--tap) cursor-pointer list-none items-center justify-between gap-2 text-ui font-medium text-subj-deep [&::-webkit-details-marker]:hidden"
-        >
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="truncate">{current || "疾病標籤"}</span>
-            <span className="shrink-0 whitespace-nowrap text-meta font-normal text-ink-muted">切換疾病</span>
-          </span>
-          <ChevronDown
-            size={18}
-            aria-hidden
-            className="shrink-0 text-subj-deep transition-transform duration-(--dur-fast) group-open:rotate-180 motion-reduce:transition-none"
-          />
-        </summary>
-        <div className="max-h-[50dvh] overflow-y-auto overscroll-contain border-t border-line pb-2 pt-2"><DiseaseListBody tags={tags} current={current} /></div>
-      </details>
+      {current !== "" && (
+        <details className="group rounded-card border border-line bg-card px-4 py-1.5 @3xl:hidden">
+          <summary
+            aria-label={`切換疾病，目前為 ${current}`}
+            className="flex min-h-(--tap) cursor-pointer list-none items-center justify-between gap-2 text-ui font-medium text-subj-deep [&::-webkit-details-marker]:hidden"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate">{current}</span>
+              <span className="shrink-0 whitespace-nowrap text-meta font-normal text-ink-muted">切換疾病</span>
+            </span>
+            <ChevronDown
+              size={18}
+              aria-hidden
+              className="shrink-0 text-subj-deep transition-transform duration-(--dur-fast) group-open:rotate-180 motion-reduce:transition-none"
+            />
+          </summary>
+          <div className="max-h-[50dvh] overflow-y-auto overscroll-contain border-t border-line pb-2 pt-2"><DiseaseListBody tags={tags} current={current} /></div>
+        </details>
+      )}
     </>
   );
 }
@@ -99,8 +101,8 @@ const COUNT_SECTIONS = [
   { label: "1 題", min: 1, max: 1 },
 ];
 
-/** 電腦與手機共用側欄內容，各自保有搜尋和展開狀態。 */
-function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current: string }) {
+/** 電腦與手機共用側欄內容，各自保有搜尋和展開狀態；也供 `/diseases` 索引頁使用。 */
+export function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current: string }) {
   const inputId = useId();
   const composing = useRef(false);
   const listHeading = useRef<HTMLHeadingElement>(null);

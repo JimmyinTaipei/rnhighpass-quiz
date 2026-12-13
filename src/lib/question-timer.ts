@@ -73,6 +73,45 @@ export class QuestionTimer {
     return clampAnswerSecondsFromMs(ms);
   }
 
+  /** 取得目前各題累計毫秒數快照（供同組續答保存尚未送出題目的計時） */
+  snapshot(now = Date.now()): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const [id, ms] of this.accumulatedMs.entries()) {
+      if (ms > 0) out[id] = Math.round(ms);
+    }
+    if (
+      this.activeId &&
+      this.startedAt !== null &&
+      !this.paused &&
+      !this.frozen.has(this.activeId)
+    ) {
+      const total = (this.accumulatedMs.get(this.activeId) ?? 0) + Math.max(0, now - this.startedAt);
+      if (total > 0) out[this.activeId] = Math.round(total);
+    }
+    return out;
+  }
+
+  /** 從續答快照還原累計毫秒數與已凍結題目，必須在 enter() 之前呼叫 */
+  restore(accumulatedMs?: Record<string, number>, frozenIds?: Iterable<string>): void {
+    this.accumulatedMs.clear();
+    this.frozen.clear();
+    this.activeId = null;
+    this.startedAt = null;
+    this.paused = false;
+    if (accumulatedMs) {
+      for (const [id, ms] of Object.entries(accumulatedMs)) {
+        if (typeof ms === "number" && Number.isFinite(ms) && ms > 0) {
+          this.accumulatedMs.set(id, ms);
+        }
+      }
+    }
+    if (frozenIds) {
+      for (const id of frozenIds) {
+        if (typeof id === "string" && id) this.frozen.add(id);
+      }
+    }
+  }
+
   /** 重測一次時清空全部狀態 */
   reset(firstQuestionId: string | null = null, now = Date.now()): void {
     this.accumulatedMs.clear();

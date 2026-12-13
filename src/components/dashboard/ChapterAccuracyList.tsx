@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button, FOCUS, ProgressBar } from "@/components/ui/primitives";
+import { selectWeakestChapters } from "@/lib/quiz-utils";
 import { cn } from "@/lib/utils";
 
 export interface ChapterAccuracyRow {
@@ -22,23 +23,25 @@ export interface ChapterAccuracyRow {
 const COLLAPSED_COUNT = 6;
 
 /**
- * 各章正確率與涵蓋率（做題統計頁）。章多的科先只列正確率最低的 6 章（沒作答過的章排在後面補滿），
- * 其餘按「展開全部 N 章」，展開後依章節順序列出。長清單規則見 docs/網站/UI/設計規範.md。
+ * 各章正確率與涵蓋率（做題統計頁）。章多的科先只列「已作答且正確率最低」的最多 6 章，
+ * 排除 0 題章節、未滿 6 章不補空章（R3 P1 / UT-2 #2）；其餘按「展開全部 N 章」，展開後依章節順序列出。
  */
 export function ChapterAccuracyList({ rows }: { rows: ChapterAccuracyRow[] }) {
   const [expanded, setExpanded] = useState(false);
   const collapsible = rows.length > COLLAPSED_COUNT;
-  const weakest = collapsible
-    ? [...rows]
-        .sort((a, b) => (a.accuracy ?? 101) - (b.accuracy ?? 101) || rows.indexOf(a) - rows.indexOf(b))
-        .slice(0, COLLAPSED_COUNT)
-    : rows;
+  const weakest = collapsible ? selectWeakestChapters(rows, COLLAPSED_COUNT) : rows;
   const visible = collapsible && !expanded ? weakest : rows;
 
   return (
     <>
       {collapsible && !expanded && (
-        <p className="mb-1 px-2 text-meta text-ink-muted">正確率最低的 {COLLAPSED_COUNT} 章（共 {rows.length} 章）</p>
+        <p className="mb-1 px-2 text-meta text-ink-muted">
+          {weakest.length === 0
+            ? `此科目目前尚未作答（共 ${rows.length} 章）`
+            : weakest.length < COLLAPSED_COUNT
+              ? `正確率最低的 ${weakest.length} 章（僅列已作答，共 ${rows.length} 章）`
+              : `正確率最低的 ${COLLAPSED_COUNT} 章（共 ${rows.length} 章）`}
+        </p>
       )}
       <div className="flex flex-col gap-1">
         {visible.map((r) => {
@@ -61,7 +64,7 @@ export function ChapterAccuracyList({ rows }: { rows: ChapterAccuracyRow[] }) {
                   tone="subject"
                   className="flex-1"
                 />
-                <span className="w-36 shrink-0 text-right text-meta text-ink-muted tabular-nums">{r.progressText}</span>
+                <span className="min-w-36 shrink-0 text-right text-meta text-ink-muted tabular-nums">{r.progressText}</span>
               </div>
               <span
                 className={cn(

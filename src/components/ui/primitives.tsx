@@ -287,7 +287,7 @@ interface OptionRowProps {
   /** 作答後鎖住 */
   locked?: boolean;
   onSelect?: () => void;
-  /** 選項打亂後，送出時字母已換回原題字母：這裡寫作答時它在畫面上的字母，例如「作答時是 B」 */
+  /** 選項打亂揭曉後維持畫面字母，這裡補原卷字母對照，例如「原卷 C」 */
   hint?: string;
   children: ReactNode;
 }

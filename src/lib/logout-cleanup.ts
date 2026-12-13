@@ -1,6 +1,7 @@
 import { clearKey } from "./ai/key-store";
 import { clearOutbox, type StorageLike } from "./answer-outbox";
 import { clearUserMockExamStorage, type KeyedStorageLike } from "./mock-exam/session";
+import { clearResumableQuiz } from "./quiz-resume";
 import { clearReadingPositions } from "./reading-position";
 import { clearRecentQuizzes } from "./recent-quiz";
 
@@ -142,4 +143,5 @@ export function clearUserDeviceAnswersOnLogout(
   if (!userId || !userId.trim()) return;
   clearOutbox(userId, storage);
   clearUserMockExamStorage(userId, storage);
+  clearResumableQuiz(userId, { storage });
 }

@@ -6,6 +6,7 @@ import { shuffled } from "@/lib/quiz-utils";
 import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
 import { parseNotebookSource, UNCATEGORIZED } from "@/lib/notebook";
+import { currentMistakeIds } from "@/lib/answer-state";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { subjectGroup } from "@/lib/subject-groups";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
@@ -93,6 +94,10 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
           reviewHref={backHref}
           reviewLabel={backLabel}
           mode={isFavorites ? "quiz" : "mistakes"}
+          priorMistakeIds={(() => {
+            const set = new Set(index.mistakeIds);
+            return questions.map((q) => q.id).filter((id) => set.has(id));
+          })()}
           priorWrongCounts={Object.fromEntries(
             questions.flatMap((q) => {
               const wc = index.history.get(q.id)?.wrongCount ?? 0;
@@ -116,6 +121,8 @@ async function DueReview() {
   const ids = schedule.due.slice(0, DUE_LIMIT).map((i) => i.questionId);
   const questions = shuffled(await getQuestionsByIds(ids));
   const wrongCountById = new Map(answerData.states.map((s) => [s.questionId, s.wrongCount]));
+  const priorMistakeSet = new Set(currentMistakeIds(answerData.states));
+  const priorMistakeIds = questions.map((q) => q.id).filter((id) => priorMistakeSet.has(id));
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
@@ -140,6 +147,7 @@ async function DueReview() {
           reviewHref="/"
           reviewLabel="回首頁"
           mode="review"
+          priorMistakeIds={priorMistakeIds}
           priorWrongCounts={Object.fromEntries(
             questions.flatMap((q) => {
               const wc = wrongCountById.get(q.id) ?? 0;

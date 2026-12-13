@@ -243,11 +243,11 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
   matcher: [
-    // 知識頁(/learn/<slug>)、比較表 API(/api/tables/…)與靜態檔／資料
+    // 知識頁(/learn/<slug>)、比較表 API(/api/tables/…)、續答靜態題庫 API(/api/quiz/resume-questions)與靜態檔／資料
     // (manifest.webmanifest、robots.txt、sitemap.xml、quiz-index.json、knowledge-data、content-data、search-data)
     // 是公開內容，不需要刷新 session；跳過 proxy 以免每次請求跑 Supabase 驗證或帶上 Set-Cookie 導致 CDN 不快取；
     // /k/<slug> 進 proxy 只做靜態 slug 驗證（無效回 404、有效立即放行不碰 Supabase）；
     // /learn/<slug>/quiz 與需要保護的路徑仍會經過
-    '/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|quiz-index\\.json$|learn/[^/]+/?$|knowledge-data/|content-data/|search-data/|api/tables/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest\\.webmanifest$|robots\\.txt$|sitemap\\.xml$|quiz-index\\.json$|learn/[^/]+/?$|knowledge-data/|content-data/|search-data/|api/tables/|api/quiz/resume-questions$|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

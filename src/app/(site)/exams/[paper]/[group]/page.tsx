@@ -46,7 +46,7 @@ export async function generateMetadata(
   }
   const label = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
   return {
-    title: `${label}｜歷年考題瀏覽`,
+    title: `${label}｜歷年考題`,
     description: `${label}護理師國考歷年考題完整題目與詳解瀏覽`,
     alternates: { canonical: examPaperBrowseHref(sitting, group) },
   };
@@ -103,7 +103,7 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         title={paperTitle}
         subtitle={
           <Link href="/exams" className="hover:text-subj-deep">
-            歷年考題瀏覽
+            歷年考題
           </Link>
         }
         meta={

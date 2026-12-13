@@ -1,6 +1,7 @@
 import { DemoNotes } from "@/components/notes/DemoNotes";
 import { notFound } from "next/navigation";
 import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
+import { ResumableQuizLoader } from "@/components/quiz/ResumableQuizLoader";
 import {
   getChapter,
   getQuestionsByTopicIds,
@@ -8,6 +9,7 @@ import {
   getTopics,
 } from "@/lib/data";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
+import { buildChapterResumeScopeKey } from "@/lib/quiz-resume";
 
 /**
  * 開發用作答頁預覽：/dev/quiz?chapter=411(&topic=<id>)
@@ -25,9 +27,10 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
   const previewParam = searchParams.preview === "1";
   // ?demo-login=1：假裝已登入（只為了在預覽頁看「不確定」按鈕與小標；沒有真的 session，離開時的寫入會被伺服器拒絕）
   const demoLogin = searchParams["demo-login"] === "1";
-  // ?q=N：從第 N 題開始（驗證首頁「繼續」跳到第一題未答，批次 32b #4）
+  // ?q=N：從第 N 題開始；?resume=<roundId>：同組續答開發預覽（搭配 ?demo-login=1）
   const startQ = typeof searchParams.q === "string" ? Number(searchParams.q) : NaN;
   const initialIndex = Number.isInteger(startQ) && startQ >= 1 ? startQ - 1 : 0;
+  const resumeParam = typeof searchParams.resume === "string" ? searchParams.resume.trim() : "";
   if (!Number.isInteger(chapterIdNum)) notFound();
 
   const chapter = await getChapter(chapterIdNum);
@@ -55,32 +58,61 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
 
   if (orderedQuestions.length === 0) notFound();
 
+  const devBaseHref = `/dev/quiz?chapter=${chapterIdNum}${topicParam ? `&topic=${topicParam}` : ""}${demoLogin ? "&demo-login=1" : ""}`;
+  const devLabel = `${subject?.name ?? ""} ${chapter.chapter_no} ${
+    scopeTopic ? scopeTopic.heading_text : chapter.title
+  }`.trim();
+  const devResumeSession = demoLogin
+    ? {
+        kind: "chapter" as const,
+        label: devLabel,
+        baseHref: devBaseHref,
+        scopeKey: buildChapterResumeScopeKey({
+          chapterId: chapter.id,
+          topicId: scopeTopic?.id ?? null,
+          withCross: false,
+          unansweredOnly: false,
+          wrongOnly: false,
+          from: null,
+          to: null,
+        }),
+      }
+    : undefined;
+
   const content = (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
       <p className="mb-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
         開發用預覽：不登入、不記錄作答
       </p>
-      <ChapterQuizRunner
-        scopeLabel={`${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
-          scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
-        }`}
-        questions={orderedQuestions}
-        knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
-        isLoggedIn={demoLogin}
-        userId={demoLogin ? "dev-demo" : undefined}
-        previewMode={previewParam}
-        reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
-        reviewLabel="回到本章"
-        initialIndex={initialIndex}
-        recentActivity={{
-          kind: "chapter",
-          resumable: true,
-          href: `/dev/quiz?chapter=${chapterIdNum}${topicParam ? `&topic=${topicParam}` : ""}${demoLogin ? "&demo-login=1" : ""}`,
-          label: `${subject?.name ?? ""} ${chapter.chapter_no} ${
-            scopeTopic ? scopeTopic.heading_text : chapter.title
-          }`.trim(),
-        }}
-      />
+      {resumeParam && devResumeSession ? (
+        <ResumableQuizLoader
+          resumeId={resumeParam}
+          userId="dev-demo"
+          resumeSession={devResumeSession}
+          resumePool={orderedQuestions}
+          resumeKnowledge={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
+          scopeLabel={`${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
+            scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
+          }`}
+          reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
+          reviewLabel="回到本章"
+        />
+      ) : (
+        <ChapterQuizRunner
+          scopeLabel={`${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
+            scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
+          }`}
+          questions={orderedQuestions}
+          knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
+          isLoggedIn={demoLogin}
+          userId={demoLogin ? "dev-demo" : undefined}
+          previewMode={previewParam}
+          reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
+          reviewLabel="回到本章"
+          initialIndex={initialIndex}
+          resumeSession={devResumeSession}
+        />
+      )}
     </main>
   );
   return searchParams.notes === "1" ? <DemoNotes state="quiz">{content}</DemoNotes> : content;

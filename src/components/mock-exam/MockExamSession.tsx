@@ -734,6 +734,18 @@ function ExamRunner({
     [session, questions],
   );
 
+  // 考試進行中按外框「← 返回／回首頁」：先確認「考試還在計時」，離開時保留進度且不暫停倒數（R4 P1-2）
+  useEffect(() => {
+    if (!inProgress) return;
+    return setLeaveGuard({
+      kind: "in_progress",
+      shouldAsk: () => true,
+      onConfirmLeave: () => {
+        skipBeforeUnloadRef.current = true;
+      },
+    });
+  }, [inProgress]);
+
   // 成績頁按外框的「回首頁」時，這次作答還沒存進帳號就先問要不要保留（HomeLink 讀這個 guard）。
   // 還沒存＝未登入的歷年考題模擬（只存在這台裝置，成績頁會顯示登入儲存卡片），或登入了但儲存失敗；
   // 已經存進帳號、排在 outbox 等待重送（queued）、管理者預覽、模擬考站（沒有帳號）都不用問
@@ -743,6 +755,7 @@ function ExamRunner({
   useEffect(() => {
     if (phase !== "result" || !unsavedResult) return;
     return setLeaveGuard({
+      kind: "unsaved_result",
       shouldAsk: () => true,
       discard: () => {
         if (adoptedFromGuest && session) {
@@ -750,6 +763,9 @@ function ExamRunner({
           clearAdoptIntent();
         }
         clearSession(paperSlug, groupId, storageScope);
+      },
+      onConfirmLeave: () => {
+        skipBeforeUnloadRef.current = true;
       },
     });
   }, [phase, unsavedResult, adoptedFromGuest, session, paperSlug, groupId, questions, storageScope]);
@@ -925,12 +941,16 @@ function ExamRunner({
   if (phase === "result" && result) {
     return (
       <ResultView
+        paperSlug={paperSlug}
+        groupId={groupId}
         title={title}
         subjectName={subjectName}
         questions={questions}
         session={session}
         result={result}
         onRestart={restart}
+        simplified={simplified}
+        isLoggedIn={Boolean(userId)}
         saveStatus={canSaveToAccount ? saveStatus : "idle"}
         saveMessage={canSaveToAccount ? saveMessage : null}
         previewMode={isPreviewMode}
@@ -972,6 +992,7 @@ function ExamRunner({
   // ===== 作答中 =====
   const answeredCount = questions.filter((q) => session.answers[q.id]).length;
   const unansweredCount = questions.length - answeredCount;
+  const markedCount = questions.filter((q) => Boolean(session.marks[q.id])).length;
   const allAnswered = unansweredCount === 0;
   const index = Math.min(session.index, questions.length - 1);
   const question = questions[index];
@@ -1045,6 +1066,32 @@ function ExamRunner({
           {PREVIEW_MODE_NO_RECORD_COPY}
         </div>
       )}
+      {/* 固定在上方列的剩餘時間與進度（R4 P2-2）：捲動長題目或題號總表時仍看得到倒數 */}
+      <div
+        role="region"
+        aria-label="考試倒數與作答進度"
+        className="sticky top-[calc(var(--chrome-top)+3.5rem)] z-20 flex flex-wrap items-center justify-between gap-2 rounded-card border border-card-border bg-card px-4 py-2 text-sm shadow-pop"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="truncate font-medium text-strong">{subjectName}</span>
+          <span className="shrink-0 text-xs text-muted tabular-nums">
+            已答 {answeredCount} / {questions.length} 題
+            {markedCount > 0 && `・註記 ${markedCount} 題`}
+          </span>
+        </div>
+        <div className="flex shrink-0 items-baseline gap-1.5">
+          <span className="text-xs text-muted">剩餘時間</span>
+          <span
+            className={`font-mono text-base font-bold tabular-nums ${
+              isWarning ? "animate-pulse text-incorrect" : "text-deep"
+            }`}
+            aria-live={isWarning ? "polite" : "off"}
+          >
+            {formatClock(remaining)}
+          </span>
+        </div>
+      </div>
+
       {/* 頂部資訊列 */}
       <header className="overflow-hidden rounded-card border border-card-border bg-card">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
@@ -1242,7 +1289,14 @@ function ExamRunner({
               <p>正式國考沒有這個選項，必須全部作答完才能結束作答。</p>
               <p className="mt-2">
                 目前還有 <span className="font-bold text-incorrect">{unansweredCount}</span>{" "}
-                題未作答，未作答的題目以 0 分計算。確定要交卷嗎？
+                題未作答，未作答的題目以 0 分計算
+                {markedCount > 0 && (
+                  <>
+                    ；還有 <span className="font-bold text-warning-ink">{markedCount}</span>{" "}
+                    題有註記
+                  </>
+                )}
+                。確定要交卷嗎？
               </p>
             </>
           }
@@ -1395,6 +1449,39 @@ function ConfirmScreen({
           </div>
         </section>
       )}
+      {saved && (
+        <section
+          aria-label="繼續先前的作答"
+          className="mb-4 flex flex-col gap-3 rounded-card border border-accent bg-light/60 p-5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="space-y-1 text-sm text-ink">
+            <p className="font-bold text-deep">你有一份還沒交卷的作答</p>
+            <p className="tabular-nums">
+              已作答 {savedAnswered} / {count} 題，剩餘{" "}
+              <span className="font-mono font-semibold text-deep">
+                {formatClock(remainingMs(saved, now))}
+              </span>
+              （離開期間倒數不會暫停）
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleStart}
+              className="rounded-btn border border-card-border bg-card px-4 py-2 text-sm font-medium text-ink hover:bg-page"
+            >
+              重新開始
+            </button>
+            <button
+              type="button"
+              onClick={onResume}
+              className="rounded-btn bg-deep px-5 py-2 text-sm font-medium text-on-accent hover:opacity-90"
+            >
+              繼續作答
+            </button>
+          </div>
+        </section>
+      )}
       <div className="rounded-card border border-card-border bg-card p-6 sm:p-8">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-strong">
           <dt className="text-muted">考試名稱</dt>
@@ -1426,7 +1513,7 @@ function ConfirmScreen({
             應試作答時，每位應考人電腦螢幕畫面顯示的題號、選項順序均不相同（即 (A)、(B)、(C)、(D)
             四個選項次序不同）。<span className="text-muted">（選項順序已打亂，與題本不同）</span>
           </li>
-          <li>應考人以滑鼠逐題點選試題選項作答。</li>
+          <li>應考人逐題點選試題選項作答。</li>
           <li>試題每次顯示一題，題目較長時可使用螢幕捲軸瀏覽。</li>
           <li>沒把握或想之後再作答的題目，可以點選註記，事後再回來作答。</li>
           <li>全部題目作答完才能按「結束作答」；時間到會自動交卷。</li>
@@ -1445,13 +1532,6 @@ function ConfirmScreen({
             <p className="mt-1 font-medium text-warning-ink">{PREVIEW_MODE_NO_RECORD_COPY}</p>
           )}
         </NoteBox>
-
-        {saved && (
-          <div className="mt-6 rounded-btn border border-accent bg-light/60 p-4 text-sm text-ink">
-            你有一份還沒交卷的作答（已作答 {savedAnswered} / {count} 題，剩餘{" "}
-            {formatClock(remainingMs(saved, now))}）。
-          </div>
-        )}
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {/* 20b：取消在左、確定（主要動作）在右 */}

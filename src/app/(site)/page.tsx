@@ -224,11 +224,23 @@ export default async function Home(props: PageProps<"/">) {
             today={
               <HomeTodayCard
                 isLoggedIn
+                userId="dev-demo"
                 dueCount={12}
                 weak={{ id: 1, label: "藥理 Ch03 自主神經藥物", wrong: 8 }}
                 plan={demoPlan}
                 answerEntries={demoAnswerEntries}
-                demoContinue={{ label: "內外 Ch05 呼吸系統", href: "/subjects" , updatedAt: 1 }}
+                demoContinue={
+                  searchParams["demo-resume"] === "local"
+                    ? undefined
+                    : {
+                        kind: "quiz",
+                        label: "兒科 Ch09 兒童循環系統之解剖生理與評估",
+                        progressLabel: "第 4／20 題",
+                        href: "/dev/quiz?chapter=411&demo-login=1",
+                        cta: "繼續刷題",
+                        updatedAt: 1,
+                      }
+                }
                 dateLabel={homeDateLabel(todayIso)}
               />
             }
@@ -254,7 +266,7 @@ export default async function Home(props: PageProps<"/">) {
           />
         ) : showMember && !wasRedirected ? (
           <Suspense fallback={<HomeLoggedInSkeleton />}>
-            <HomeLoggedIn todayIso={todayIso} />
+            <HomeLoggedIn todayIso={todayIso} userId={user?.id ?? null} />
           </Suspense>
         ) : (
           <HomeGuestView

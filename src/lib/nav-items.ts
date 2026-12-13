@@ -51,7 +51,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/learn", label: "知識庫", icon: Library, prefixes: ["/learn", "/k"] },
       { href: "/subjects", label: "科目", icon: BookOpen, prefixes: ["/subjects", "/chapters"] },
-      { href: "/exams", label: "歷年考題瀏覽", icon: FileText },
+      { href: "/exams", label: "歷年考題", icon: FileText },
       { href: "/diseases", label: "疾病索引", icon: Stethoscope },
       { href: "/tables", label: "比較表", icon: Table2 },
     ],
@@ -158,7 +158,7 @@ export function parentOf(pathname: string): ParentLink | null {
     case "tables":
       return b ? { href: "/tables", label: "比較表" } : null;
     case "exams":
-      return b ? { href: "/exams", label: "歷年考題瀏覽" } : null;
+      return b ? { href: "/exams", label: "歷年考題" } : null;
     case "quiz":
       if (b === "review") return { href: "/mistakes", label: "錯題管理" };
       if (c === "run") return { href: `/quiz/${b}`, label: "刷題設定" };

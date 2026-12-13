@@ -17,7 +17,7 @@ import { matchesNationalScopeId, toCompactAnswerEntries } from "@/lib/plans";
  * 全部沿用原本首頁各卡已經在讀的資料（getUserPlans／getAnswerData 有 React.cache，同一個請求只查一次；
  * loadDashboard 與 loadReviewSchedule 是原本 HomeDashboardCard、HomeReviewCard 的），不新增任何 Supabase 查詢。
  */
-export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
+export async function HomeLoggedIn({ todayIso, userId }: { todayIso: string; userId?: string | null }) {
   const [plansResult, , dash, review] = await Promise.all([
     getUserPlans(),
     getAnswerData(),
@@ -56,6 +56,7 @@ export async function HomeLoggedIn({ todayIso }: { todayIso: string }) {
       today={
         <HomeTodayCard
           isLoggedIn
+          userId={userId ?? null}
           dueCount={review.due.length}
           dueNote={describeDueBreakdown(review.due)}
           weak={weak[0] ? { id: weak[0].id, label: `${weak[0].subjectName} ${weak[0].label}`, wrong: weak[0].wrong } : null}

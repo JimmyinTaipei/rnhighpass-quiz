@@ -37,6 +37,7 @@ function usePanelBasics(panelRef: React.RefObject<HTMLDivElement | null>, onEsca
     escRef.current = onEscape;
   });
   useEffect(() => {
+    const prevFocus = document.activeElement;
     panelRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !e.defaultPrevented) {
@@ -49,6 +50,14 @@ function usePanelBasics(panelRef: React.RefObject<HTMLDivElement | null>, onEsca
     return () => {
       window.removeEventListener("keydown", onKey);
       unlock();
+      if (
+        prevFocus instanceof HTMLElement &&
+        prevFocus.isConnected &&
+        prevFocus !== document.body &&
+        prevFocus !== document.documentElement
+      ) {
+        prevFocus.focus({ preventScroll: true });
+      }
     };
   }, [panelRef]);
 }
