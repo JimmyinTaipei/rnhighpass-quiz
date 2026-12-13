@@ -1,6 +1,6 @@
 # 規格 C1：考點筆記整合進知識頁重點摘要
 
-> 建立：2026-11-13（Fable 規劃）｜總規劃見 [launch-plan.md](../launch-plan.md)
+> 建立：2026-11-13（Fable 規劃）｜總規劃見 [launch-plan.md](../../launch-plan.md)
 > 對應 backlog：L4（改為取消）
 > 目標：網站上只有一種「重點」——知識頁的重點摘要；章節頁負責把人帶過去
 

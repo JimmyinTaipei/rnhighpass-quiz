@@ -266,7 +266,7 @@ CREATE TABLE note_quota_overrides (user_id TEXT PRIMARY KEY, quota_bytes INTEGER
 ### 文件
 
 - 新增說明頁 `docs/網站/收藏/個人筆記.md`（照 docs/網站/README.md 的格式，含「支援的頁面」表與 3,000 人用量）；更新 [收藏本](../網站/收藏/收藏本.md)、[刪除我的資料](../網站/基本運作/刪除我的資料.md)、[額度與容量](../網站/基本運作/額度與容量.md)、[架構](../網站/基本運作/架構.md)（多了 D1 notes）、[跟帳號走的資料](../網站/同步/跟帳號走的資料.md)、設計規範顏色節
-- checklist（[checklist-2026-12-10](checklist-2026-12-10.md) Neon 佇列第 8 列）寫狀態行，不打勾
+- checklist（[checklist](checklist.md)）寫狀態行，不打勾
 
 ## 十二、要停下來回報的情況
 

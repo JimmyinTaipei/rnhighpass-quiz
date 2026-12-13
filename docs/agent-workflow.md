@@ -120,7 +120,7 @@ Opus 額度吃緊時，審查與進度管理可以交給 Neon 的一個對話。
 
 ### 2. 單一進度來源
 
-- 進行中的清單只看一份：目前是 [checklist-2026-12-10](specs/checklist-2026-12-10.md)（含「Neon 佇列」）。長期順序看 [feature-backlog](feature-backlog.md)，部署紀錄看 [launch-plan](launch-plan.md)
+- 進行中的清單只看一份：[specs/checklist](specs/checklist.md)（12-13 起不加日期，舊的 checklist-2026-12-10 已封存）。長期順序看 [feature-backlog](feature-backlog.md)，部署紀錄看 [launch-plan](launch-plan.md)
 - 每一項的狀態寫在該項後面，固定格式：`（<日期> <誰>：<狀態>，分支 <名稱>，commit <短碼>，卡在 <…>）`。狀態只用：**規格中／製作中／待審／退回／已合併／已部署**
 - 對話要結束（額度用完、換對話）前，一定要先寫狀態行。下一個接手的人只讀 checklist＋report 就能接，不靠對話記憶
 
