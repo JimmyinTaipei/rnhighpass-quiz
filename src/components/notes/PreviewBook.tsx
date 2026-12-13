@@ -15,6 +15,7 @@ async function previewData() {
     (i === 0 ? sample : [i % 2 ? "先遮住詳解，回想這題的**關鍵詞**" : "下週重新練習，再比對選項"]).map(
       (body, j) => ({
         id: q.id + "-" + j,
+        target_type: "question" as const,
         target_id: q.id,
         subject: chapters.get(q.primary_chapter_id ?? 0) ?? null,
         body,

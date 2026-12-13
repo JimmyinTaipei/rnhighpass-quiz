@@ -1,32 +1,57 @@
 "use server";
 
 import { withManagedNotes, withNotes } from "./access";
-import { notedIds, readNotes, readUsage, remove, save } from "./repo";
+import { articleTables, isNoteType, kbTarget, resolveTarget, type NoteType } from "./targets";
+import { pageSummary, notedIds, readNotes, readUsage, remove, save } from "./repo";
 
 export async function getMyNotedQuestionIds() {
   return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
 }
 
-export async function getQuestionNotes(questionId: string) {
-  return withNotes("question", async (db, user) => {
-    if (typeof questionId !== "string") return { ok: false, reason: "bad_target" } as const;
-    return { ok: true, notes: await readNotes(db, user, questionId) } as const;
+const denied = { ok: false, reason: "not_allowed" } as const;
+const invalid = { ok: false, reason: "bad_target" } as const;
+
+export async function getPageNoteTargets(type: "kb" | "table", id: string) {
+  if (type !== "kb" && type !== "table") return denied;
+  // 文章可只開表格，兩種來源分別授權。管理舊資料的例外不適用於內容頁。
+  return withManagedNotes(type, async (db, user, rights) => {
+    const kb = type === "kb" && rights.canUseNotesScope("kb");
+    const table = rights.canUseNotesScope("table");
+    if (!kb && !table) return denied;
+    if (type === "table") {
+      const target = await resolveTarget(type, id);
+      if (!target) return invalid;
+      return { ok: true, ...await pageSummary(db, user, null, [target.id]) } as const;
+    }
+    if (typeof id !== "string" || id.includes("#") || !kbTarget(id)) return invalid;
+    const tables = table ? await articleTables(id) : [];
+    return { ok: true, ...await pageSummary(db, user, kb ? id : null, tables) } as const;
   });
 }
 
-export async function saveNote(questionId: string, body: string, id?: string, aiGenerated = false) {
-  return withNotes("question", async (db, user) => {
+export async function getTargetNotes(type: NoteType, id: string) {
+  if (!isNoteType(type)) return denied;
+  return withNotes(type, async (db, user) => {
+    const target = await resolveTarget(type, id);
+    if (!target) return invalid;
+    return { ok: true, notes: await readNotes(db, user, target.id, type) } as const;
+  });
+}
+
+export async function saveNote(type: NoteType, target: string, body: string, id?: string, aiGenerated = false) {
+  if (!isNoteType(type)) return denied;
+  return withNotes(type, async (db, user) => {
     if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
-    return save(db, user, questionId, body, id, aiGenerated);
+    return save(db, user, target, body, id, aiGenerated, type);
   }, aiGenerated === true);
 }
 
-export async function deleteNote(id: string) {
-  return withManagedNotes("question", async (db, user) => {
-    if (typeof id !== "string" || !id) return { ok: false, reason: "not_allowed" } as const;
-    // DELETE 本身限定本人、來源與 id，RETURNING 只在確實刪到該筆時才回傳用量。
-    const usage = await remove(db, user, id);
-    if (!usage) return { ok: false, reason: "not_allowed" } as const;
+export async function deleteNote(type: NoteType, id: string) {
+  if (!isNoteType(type)) return denied;
+  return withManagedNotes(type, async (db, user) => {
+    if (typeof id !== "string" || !id) return denied;
+    const usage = await remove(db, user, id, type);
+    if (!usage) return denied;
     return { ok: true, usage } as const;
   });
 }
@@ -34,7 +59,6 @@ export async function deleteNote(id: string) {
 export async function getNoteUsage() {
   return withManagedNotes("question", async (db, user, rights, canRead) => {
     const usage = await readUsage(db, user);
-    // 第一階段 note_usage 只含題目。多來源後整體額度仍共用，內容另依來源確認。
     if (!rights.canUseAnyNotes && !canRead(usage.count > 0)) return { ok: false, reason: "not_allowed" } as const;
     return { ok: true, usage, canEdit: rights.canUseNotesScope("question") } as const;
   });

@@ -5,6 +5,7 @@ import { notePage, updateNotePage, withNoteTitles } from "../src/lib/notes/colle
 const filter = { text: "", subject: "", page: 1 };
 const notes = Array.from({ length: 21 }, (_, index) => ({
   id: String(index),
+  target_type: "question" as const,
   target_id: "q" + index,
   subject: "s",
   body: "筆記" + index,

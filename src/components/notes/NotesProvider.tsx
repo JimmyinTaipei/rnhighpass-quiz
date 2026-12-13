@@ -15,18 +15,23 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
-import { getMyNotedQuestionIds, getQuestionNotes } from "@/lib/notes/actions";
+import { getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
+import type { NoteType } from "@/lib/notes/targets";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 
 const QuestionNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
 
 type Preview = { state: string; notes: Note[]; usage: Usage };
-function makeStore(owner: string, preview?: Preview) {
+type Page = { type: "kb" | "table"; id: string };
+const keyOf = (type: NoteType, id: string) => type + ":" + id;
+
+function makeStore(owner: string, preview?: Preview, page?: Page) {
   const listeners = new Set<() => void>();
   const bodies = new Map<string, Promise<Note[]>>();
-  let ids = new Set(preview?.notes.map((n) => n.target_id));
+  const counts = new Map<string, number>();
+  for (const n of preview?.notes ?? []) counts.set(keyOf(n.target_type, n.target_id), 1);
   let summary: Promise<Usage> | undefined;
   let version = 0;
   function notify() {
@@ -43,36 +48,41 @@ function makeStore(owner: string, preview?: Preview) {
       };
     },
     snapshot: () => version,
-    has: (id: string) => ids.has(id),
+    has: (id: string) => counts.has(keyOf("question", id)),
+    count: (type: NoteType, id: string) => counts.get(keyOf(type, id)) ?? 0,
     start() {
       if (preview) return summary ?? Promise.resolve(preview.usage);
-      return (summary ??= getMyNotedQuestionIds()
-        .then((result) => {
-          if (!result.ok) throw Error(result.reason);
-          ids = new Set(result.ids);
-          notify();
-          return result.usage;
-        })
-        .catch((error) => {
-          summary = undefined;
-          throw error;
-        }));
+      return (summary ??= (async () => {
+        const result = page ? await getPageNoteTargets(page.type, page.id) : await getMyNotedQuestionIds();
+        if (!result.ok) throw Error(result.reason);
+        if ("targets" in result) {
+          for (const row of result.targets) counts.set(keyOf(row.target_type, row.target_id), row.cnt);
+        } else {
+          for (const id of result.ids) counts.set(keyOf("question", id), 1);
+        }
+        notify();
+        return result.usage;
+      })().catch((error) => {
+        summary = undefined;
+        throw error;
+      }));
     },
-    load(id: string) {
-      let request = bodies.get(id);
+    load(id: string, type: NoteType = "question") {
+      const key = keyOf(type, id);
+      let request = bodies.get(key);
       if (!request) {
         request = preview
           ? Promise.resolve(preview.notes.filter((n) => n.target_id === id))
-          : getQuestionNotes(id)
+          : getTargetNotes(type, id)
               .then((r) => {
                 if (!r.ok) throw Error(r.reason);
                 return r.notes;
               })
               .catch((error) => {
-                bodies.delete(id);
+                bodies.delete(key);
                 throw error;
               });
-        bodies.set(id, request);
+        bodies.set(key, request);
       }
       return request;
     },
@@ -80,10 +90,11 @@ function makeStore(owner: string, preview?: Preview) {
       // 收藏本切換分頁不換路徑。已有題號快取才更新，不能用單題取代整份索引。
       if (summary) this.update(id, notes, usage);
     },
-    update(id: string, notes: Note[], usage: Usage) {
-      bodies.set(id, Promise.resolve(notes));
-      if (notes.length) ids.add(id);
-      else ids.delete(id);
+    update(id: string, notes: Note[], usage: Usage, type: NoteType = "question") {
+      const key = keyOf(type, id);
+      bodies.set(key, Promise.resolve(notes));
+      if (notes.length) counts.set(key, notes.length);
+      else counts.delete(key);
       summary = Promise.resolve(usage);
       notify();
     },
@@ -95,6 +106,21 @@ const Context = createContext<Store | null>(null);
 
 export function useNotesStore() {
   return useContext(Context);
+}
+
+// 文章或獨立表各自只有一份摘要 Promise，帳號或可用來源改變立即換快取。
+export function usePageNotes(type: Page["type"], id: string) {
+  const viewer = useViewer();
+  const rights = permissions(viewer);
+  const kb = type === "kb" && (rights.canUseNotesScope("kb") || rights.showLogin("kb"));
+  const table = rights.canUseNotesScope("table") || rights.showLogin("table");
+  const owner = viewer.loading ? null : viewer.userId ?? "guest";
+  const store = useMemo(() => owner && (kb || table) ? makeStore(owner, undefined, { type, id }) : null,
+    [owner, kb, table, type, id]);
+  useEffect(() => {
+    if (store && store.owner !== "guest") void store.start().catch(() => {});
+  }, [store]);
+  return { store, kb, table };
 }
 
 export function NotesProvider({ children, demo }: { children: ReactNode; demo?: Preview }) {

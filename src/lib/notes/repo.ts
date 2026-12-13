@@ -1,9 +1,9 @@
 import { cache } from "react";
-import { staticSource } from "../content/static-source";
+import { resolveTarget, type NoteType } from "./targets";
 import { plainNote } from "./format";
 import { estimate, type Limits, type Usage } from "./quota";
 
-export type Note = { id: string; target_id: string; subject: string | null; ai_generated?: 0 | 1; body: string; created_at: number; updated_at: number };
+export type Note = { target_type: NoteType; id: string; target_id: string; subject: string | null; ai_generated?: 0 | 1; body: string; created_at: number; updated_at: number };
 type Row = Omit<Note, "body"> & { body_gz: number[] | ArrayBuffer };
 type Counts = Pick<Usage, "bytes" | "count">;
 
@@ -45,11 +45,48 @@ async function decode({ body_gz, ...row }: Row): Promise<Note> {
   return { ...row, body: await new Response(stream).text() };
 }
 
-export async function readNotes(db: D1Database, user: string, question?: string) {
-  const query = db.prepare(`SELECT id,target_id,subject,ai_generated,body_gz,created_at,updated_at FROM notes
-    WHERE user_id = ? AND target_type='question' ${question === undefined ? "" : "AND target_id = ?"}
-    ORDER BY created_at,id`);
-  const { results } = await (question === undefined ? query.bind(user) : query.bind(user,question)).all<Row>();
+export type TargetCount = { target_type: NoteType; target_id: string; cnt: number };
+
+// 精確比對整篇、以二進位範圍查「slug#」前綴，每支都走 notes_user_target。
+// LEFT JOIN 保證空頁仍能取得額度，不必再叫 readUsage。
+export async function pageSummary(db: D1Database, user: string, slug: string | null, tables: string[]) {
+  const result = await db.prepare(`
+    WITH targets AS (
+      SELECT target_type,target_id,count(*) AS cnt FROM notes
+      WHERE user_id=? AND target_type='kb' AND target_id=? GROUP BY target_id
+      UNION ALL
+      SELECT target_type,target_id,count(*) FROM notes
+      WHERE user_id=? AND target_type='kb' AND target_id>=? AND target_id<? GROUP BY target_id
+      UNION ALL
+      SELECT target_type,target_id,count(*) FROM notes
+      WHERE user_id=? AND target_type='table' AND target_id IN (SELECT value FROM json_each(?))
+      GROUP BY target_id
+    ), budget AS (
+      SELECT COALESCE((SELECT quota_bytes FROM note_quota_overrides WHERE user_id=?),
+        CAST((SELECT value FROM note_settings WHERE key='quota_bytes') AS INTEGER)) AS quota,
+        CAST((SELECT value FROM note_settings WHERE key='note_max_bytes') AS INTEGER) AS max
+    )
+    SELECT targets.*,budget.*,u.bytes,u.count FROM budget
+      LEFT JOIN note_usage u ON u.user_id=? LEFT JOIN targets ON 1
+  `).bind(user,slug,user,slug && slug+"#",slug && slug+"$",user,JSON.stringify(tables),user,user)
+    .all<TargetCount & Usage>();
+  const row = result.results[0];
+  if (!Number.isSafeInteger(row?.quota) || !Number.isSafeInteger(row?.max)) throw Error("note_settings");
+  return {
+    targets: result.results.flatMap(({ target_type, target_id, cnt }) =>
+      target_type ? [{ target_type, target_id, cnt }] : []),
+    usage: usage({ quota: row.quota, max: row.max },row),
+  };
+}
+
+export async function readNotes(db: D1Database, user: string, target?: string, type: NoteType | "all" = "question") {
+  const query = db.prepare(`SELECT id,target_type,target_id,subject,ai_generated,body_gz,created_at,updated_at FROM notes
+    WHERE user_id = ? AND ${type === "all" ? "target_type IN ('question','kb','table')" : "target_type=?"}
+    ${target === undefined ? "" : "AND target_id = ?"} ORDER BY created_at,id`);
+  const params = [user];
+  if (type !== "all") params.push(type);
+  if (target !== undefined) params.push(target);
+  const { results } = await query.bind(...params).all<Row>();
   const notes: Note[] = [];
   for (let i = 0; i < results.length; i += 32) {
     notes.push(...await Promise.all(results.slice(i,i+32).map(decode)));
@@ -57,16 +94,15 @@ export async function readNotes(db: D1Database, user: string, question?: string)
   return notes;
 }
 
-export async function save(db: D1Database, user: string, target: string, body: string, id?: string, aiGenerated = false) {
-  if (typeof target !== "string" || !/^[\w-]{1,80}$/.test(target)) return { ok:false, reason:"bad_target" } as const;
+export async function save(db: D1Database, user: string, raw: string, body: string, id?: string, aiGenerated = false, type: NoteType = "question") {
+  if (id !== undefined && (typeof id !== "string" || !id)) return { ok:false, reason:"missing" } as const;
+  const resolved = await resolveTarget(type, raw);
+  if (!resolved) return { ok:false, reason:"bad_target" } as const;
+  const { id: target, subject } = resolved;
   const limits = await limitsFor(db,user);
   if (typeof body !== "string" || new TextEncoder().encode(body).length > limits.max)
     return { ok:false, reason:"too_long" } as const;
   if (!plainNote(body).trim()) return { ok:false, reason:"empty" } as const;
-  const [q] = await staticSource.getQuestionMetaByIds([target]);
-  if (!q) return { ok:false, reason:"bad_target" } as const;
-  const chapter = q.primary_chapter_id && await staticSource.getChapter(q.primary_chapter_id);
-  const subject = chapter ? chapter.subject_id : null;
   const blob = await gzip(body);
   const size = blob.byteLength;
   const now = Date.now();
@@ -74,27 +110,27 @@ export async function save(db: D1Database, user: string, target: string, body: s
   const used = "COALESCE((SELECT bytes FROM note_usage WHERE user_id = ?),0)";
   const write = id === undefined
     ? db.prepare(`INSERT INTO notes(id,user_id,target_type,target_id,subject,body_gz,body_bytes,ai_generated,created_at,updated_at)
-        SELECT ?,?,'question',?,?,?,?,?,?,? WHERE ${used} + ? <= ? RETURNING id,created_at,ai_generated`)
-      .bind(crypto.randomUUID(),user,target,subject,blob,size,aiGenerated ? 1 : 0,now,now,user,size,limits.quota)
+        SELECT ?,?,?,?,?,?,?,?,?,? WHERE ${used} + ? <= ? RETURNING id,created_at,ai_generated`)
+      .bind(crypto.randomUUID(),user,type,target,subject,blob,size,aiGenerated ? 1 : 0,now,now,user,size,limits.quota)
     : db.prepare(`UPDATE notes SET body_gz=?,body_bytes=?,updated_at=?,subject=?
-        WHERE user_id = ? AND target_type='question' AND target_id=? AND id=?
+        WHERE user_id = ? AND target_type=? AND target_id=? AND id=?
         AND (? < body_bytes OR ${used} - body_bytes + ? <= ?) RETURNING id,created_at,ai_generated`)
-      .bind(blob,size,now,subject,user,target,id,size,user,size,limits.quota);
+      .bind(blob,size,now,subject,user,type,target,id,size,user,size,limits.quota);
   const [changed,summary] = await db.batch<Counts & Pick<Note,"id"|"created_at"|"ai_generated">>([write,usageQuery(db,user)]);
   const current = usage(limits,summary.results[0]);
   const row = changed.results[0];
   if (!row) {
-    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_type='question' AND target_id=? AND id=?")
-      .bind(user,target,id).first()) return { ok:false, reason:"missing" } as const;
+    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_type=? AND target_id=? AND id=?")
+      .bind(user,type,target,id).first()) return { ok:false, reason:"missing" } as const;
     return { ok:false, reason:"quota", usage:current, remaining:estimate(current).remaining } as const;
   }
-  const note: Note = { id:row.id, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:now, body };
+  const note: Note = { id:row.id, target_type:type, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:now, body };
   return { ok:true, note, usage:current } as const;
 }
 
-export async function remove(db: D1Database, user: string, id: string) {
+export async function remove(db: D1Database, user: string, id: string, type: NoteType = "question") {
   const [deleted,summary] = await db.batch<Counts>([
-    db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type='question' RETURNING id").bind(user,id),
+    db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type=? RETURNING id").bind(user,id,type),
     usageQuery(db,user),
   ]);
   return deleted.results.length ? usage(await limitsFor(db,user),summary.results[0]) : null;

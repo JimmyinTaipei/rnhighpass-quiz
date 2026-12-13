@@ -10,6 +10,7 @@ export function DemoNotes({ state, children }: { state: string; children?: React
     : sample.map((body, i) => ({
         body,
         id: String(i + 1),
+        target_type: "question" as const,
         target_id: id,
         subject: "01_生解",
         created_at: 1797082200000 + i * 3600000,

@@ -98,12 +98,12 @@ export function NotesBook({
       let items: Note[];
       let summary: Usage;
       if (body === undefined) {
-        const response = await deleteNote(note.id);
+        const response = await deleteNote(note.target_type, note.id);
         if (!response.ok) throw Error();
         items = row.items.filter((item) => item.id !== note.id);
         summary = response.usage;
       } else {
-        const response = await saveNote(row.id, body, note.id);
+        const response = await saveNote(note.target_type, row.id, body, note.id);
         if (!response.ok) {
           if (response.reason === "quota") {
             setUsage(response.usage);
