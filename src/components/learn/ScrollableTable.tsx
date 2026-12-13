@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Maximize2 } from "lucide-react";
+import { TableNoteButton, useTableNotesEnabled } from "@/components/notes/TargetNotesDrawer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { TableReader } from "./TableReader";
 
@@ -47,15 +48,17 @@ export function ScrollableTable({
   }, []);
 
   const table = <table {...props} aria-label={title ?? props["aria-label"]} />;
+  const notesEnabled = useTableNotesEnabled();
   const canExpand = !!tableId && !!title && !standalone;
 
   return (
     <div className={`kb-table-block relative min-w-0 max-w-full${standalone ? "" : " my-4"}`}>
       {canExpand && (
-        <div className="kb-table-toolbar" aria-label="表格操作">
+        <div className={notesEnabled ? "kb-table-toolbar static! justify-end py-1 pr-2" : "kb-table-toolbar"} aria-label="表格操作">
           <button type="button" className="kb-table-expand" onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpen(true); }} aria-haspopup="dialog" aria-label={`放大閱讀：${title}`}>
             <Maximize2 size={14} aria-hidden /> 放大閱讀
           </button>
+          <TableNoteButton id={tableId} title={title} />
           <span className="kb-table-inline-favorite">
             <FavoriteButton questionId={tableId} kind="table" label="這張表格" className="kb-table-favorite kb-content-favorite" />
           </span>
@@ -63,7 +66,7 @@ export function ScrollableTable({
       )}
       <div
         ref={ref}
-        className={`kb-table-wrap overflow-x-auto ${standalone ? "rounded-card border border-line" : "rounded-btn border border-card-border"}${canExpand ? " kb-table-with-actions" : ""}`}
+        className={`kb-table-wrap overflow-x-auto ${standalone ? "rounded-card border border-line" : "rounded-btn border border-card-border"}${canExpand && !notesEnabled ? " kb-table-with-actions" : ""}`}
         tabIndex={0}
         role="region"
         aria-label={`${title ?? "表格"}，可左右捲動`}

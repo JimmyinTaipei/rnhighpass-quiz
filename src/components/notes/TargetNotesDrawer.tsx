@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { NotebookPen } from "lucide-react";
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { tablePairKey } from "@/lib/table-pairs";
 import type { TocNode } from "@/components/learn/toc";
 import { Sheet } from "@/components/ui/overlays";
 import { Segmented } from "@/components/ui/controls";
@@ -11,12 +12,12 @@ import { usePageNotes, type Store } from "./NotesProvider";
 
 const TargetNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
 
-function NoteButton({ label, count, open }: { label: string; count: number; open: () => void }) {
+function NoteButton({ label, count, open }: { label: string; count: number; open: (button: HTMLButtonElement) => void }) {
   return (
     <Button
       variant="plain" icon={NotebookPen} aria-haspopup="dialog"
       aria-label={label + (count ? "，已有筆記" : "")}
-      onClick={event => { event.currentTarget.focus({ preventScroll: true }); open(); }}
+      onClick={event => { event.currentTarget.focus({ preventScroll: true }); open(event.currentTarget); }}
     >
       筆記{count > 0 && <span className="size-2 rounded-full bg-blue-accent" aria-hidden />}
     </Button>
@@ -60,7 +61,7 @@ export function SectionNoteButton({ id, title }: Section) {
 }
 
 export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNode[]; children: ReactNode }) {
-  const { kb, store } = usePageNotes("kb", slug);
+  const { kb, table, store } = usePageNotes("kb", slug);
   const sections = useMemo(() => flatten(toc), [toc]);
   const [selection, select] = useState<{ store: Store; id: string }>();
   const active = store && kb && selection?.store === store ? selection.id : undefined;
@@ -73,7 +74,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
 
   return (
     <ArticleContext.Provider value={actions}>
-      {children}
+      <TableContext.Provider value={table ? store : null}>{children}</TableContext.Provider>
       {actions && (
         <Sheet open={active !== undefined} title="知識庫筆記" onClose={() => select(undefined)}>
           <div className="space-y-3 p-4">
@@ -109,3 +110,39 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
 
 const zero = () => 0;
 const noopSubscribe = () => () => {};
+
+const TableContext = createContext<Store | null>(null);
+
+export function useTableNotesEnabled() {
+  return !!useContext(TableContext);
+}
+
+export function TableNoteButton({ id, title }: Section) {
+  const store = useContext(TableContext);
+  return store ? <TableDrawer key={store.owner} store={store} id={tablePairKey(id)} title={title} /> : null;
+}
+
+function TableDrawer({ store, id, title }: Section & { store: Store }) {
+  useSyncExternalStore(store.subscribe, store.snapshot, zero);
+  const [open, setOpen] = useState(false);
+  const [container, setContainer] = useState<HTMLDialogElement | null>(null);
+  return (
+    <>
+      <NoteButton label={"表格筆記｜" + title} count={store.count("table", id)} open={button => {
+        setContainer(button.closest("dialog"));
+        setOpen(true);
+      }} />
+      <Sheet
+        open={open}
+        title="表格筆記"
+        container={container}
+        onClose={() => setOpen(false)}
+      >
+        <div className="p-4">
+          <h3 className="text-body font-semibold">{title}</h3>
+          <TargetNotes key={id} type="table" store={store} id={id} />
+        </div>
+      </Sheet>
+    </>
+  );
+}
