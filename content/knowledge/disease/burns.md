@@ -221,7 +221,7 @@ references:
 
 ## 醫療與護理處置 {#management}
 
-::questions{ids="112-3_OP_026"}
+::questions{ids="115-3_MS_020,112-3_OP_026"}
 
 ### 急救期：呼吸道與輸液 {#resuscitation}
 

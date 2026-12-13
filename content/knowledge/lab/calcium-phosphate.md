@@ -111,6 +111,8 @@ references:
 
 ## 偏高：高血鈣 {#high}
 
+::questions{ids="115-3_BM_027"}
+
 ### 原因 {#high-causes}
 
 :::table{#kb-calcium-phosphate-high-causes-c67e0798 title="血清鈣與磷｜原因：類別／原因"}
