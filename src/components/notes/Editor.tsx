@@ -156,6 +156,7 @@ export default function Editor({
   busy,
   onSave,
   cancel,
+  onDirtyChange,
   children,
 }: {
   initial: string;
@@ -163,12 +164,21 @@ export default function Editor({
   busy: boolean;
   onSave: (body: string) => void;
   cancel: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const [body, setBody] = useState(initial);
   const [raw, setRaw] = useState(false);
+
+  const dirty = body !== initial;
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+  useEffect(() => () => {
+    onDirtyChange?.(false);
+  }, [onDirtyChange]);
 
   const [active, setActive] = useState(() => {
     const { prefix, runs } = parseNote(initial)[0];

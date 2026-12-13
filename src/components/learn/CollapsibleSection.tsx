@@ -113,28 +113,29 @@ export function CollapsibleSection({
             </button>
           )}
         </Heading>
-        <SectionNoteButton id={id} title={title} />
-        {canFavorite && (
-          // 回報(旗子)、收藏(星號)，順序同題目卡。星號一直顯示；旗子在有滑鼠的裝置滑到標題才出現
-          // (每段都有一面旗子太吵)，觸控裝置沒有滑過的動作，所以一直顯示
-          <div className="kb-section-actions flex shrink-0 items-center gap-4">
+        {/* 動作順序：疑慮（建議改進）→ 筆記 → 星星，避免電腦版疑慮隱藏時筆記與星星跳位 */}
+        <div className="kb-section-actions flex shrink-0 items-center gap-3 sm:gap-4">
+          {canFavorite && (
             <span className="inline-flex [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/heading:opacity-100 [@media(hover:hover)]:focus-within:opacity-100">
               <ReportButton
-              title="建議改進"
-              targetLabel={`段落「${number.trim()}${title}」`}
-              defaultCategory="suggestion"
-              categories={KNOWLEDGE_REPORT_CATEGORIES}
-              pagePath={`/learn/${ctx.slug}#${id}`}
+                title="建議改進"
+                targetLabel={`段落「${number.trim()}${title}」`}
+                defaultCategory="suggestion"
+                categories={KNOWLEDGE_REPORT_CATEGORIES}
+                pagePath={`/learn/${ctx.slug}#${id}`}
               />
             </span>
+          )}
+          <SectionNoteButton id={id} title={title} />
+          {canFavorite && (
             <FavoriteButton
               questionId={`${ctx.slug}#${id}`}
               kind="knowledge"
               label="這一段"
               className="kb-content-favorite"
             />
-          </div>
-        )}
+          )}
+        </div>
         {titleEditor}
       </div>
       {/* hidden → 顯示時 CSS 動畫會重新播一次，所以每次展開都會淡入；收起維持瞬間 */}

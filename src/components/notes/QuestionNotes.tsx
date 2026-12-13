@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { Plus, Sparkles } from "lucide-react";
+import { ChevronDown, Plus, Sparkles } from "lucide-react";
 import { permissions } from "@/lib/notes/permissions";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
@@ -25,11 +25,15 @@ export default function QuestionNotes({
   id,
   type = "question",
   question,
+  onDirtyChange,
+  onBusyChange,
 }: {
   store: Store;
   id: string;
   type?: NoteType;
   question?: Question;
+  onDirtyChange?: (dirty: boolean) => void;
+  onBusyChange?: (busy: boolean) => void;
 }) {
   const viewer = useViewer();
   const canAsk = type === "question" && question && !store.preview && viewer.userId === store.owner &&
@@ -44,6 +48,16 @@ export default function QuestionNotes({
   const [error, setError] = useState("");
   const [attempt, retry] = useState(0);
   const toast = useToast();
+  useEffect(() => {
+    onBusyChange?.(busy);
+  }, [busy, onBusyChange]);
+  useEffect(() => {
+    if (editing === null) onDirtyChange?.(false);
+  }, [editing, onDirtyChange]);
+  useEffect(() => () => {
+    onDirtyChange?.(false);
+    onBusyChange?.(false);
+  }, [onDirtyChange, onBusyChange]);
   const version = useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot);
   useEffect(() => {
     if (guest) return;
@@ -176,7 +190,14 @@ export default function QuestionNotes({
   }
 
   const form = (note?: Note) => (
-    <Editor initial={note?.body ?? ""} max={usage.max} busy={busy} onSave={save} cancel={() => edit(null)}>
+    <Editor
+      initial={note?.body ?? ""}
+      max={usage.max}
+      busy={busy}
+      onSave={save}
+      cancel={() => edit(null)}
+      onDirtyChange={onDirtyChange}
+    >
       {usage.bytes >= usage.quota * 0.8 && <Quota usage={usage} />}
       {(error === "quota" || full) && (
         <div role="alert" className="text-ui text-incorrect-ink">
@@ -230,6 +251,13 @@ export default function QuestionNotes({
                 onClick={() => setAiPanel(aiPanel === "open" ? "closed" : "open")}
               >
                 {aiPanel === "open" ? "收合 AI" : "問 AI"}
+                <ChevronDown
+                  size={16}
+                  aria-hidden
+                  className={`transition-transform duration-(--dur-fast) motion-reduce:transition-none ${
+                    aiPanel === "open" ? "rotate-180" : ""
+                  }`}
+                />
               </Button>
             )}
           </div>
