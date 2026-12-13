@@ -74,7 +74,7 @@ F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62
 
 | 順序 | 項目 | 備註 |
 | --- | --- | --- |
-| 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格 [c2-knowledge-check](c2-knowledge-check.md) |
+| 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格 [c2-knowledge-check](c2-knowledge-check.md)<br>（2026-12-13 Neon high：階段 1A–4 全部完成（95 篇、310 條全數套用並通過自動化驗收），分支 `neon-c2`，**待 Opus 審與部署**，見 [c2-收尾報告](../知識庫/c2-收尾報告.md)） |
 | 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見整批回報（見 git 歷史）） |
 | 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 notes-n1（見 git 歷史），交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫）<br>（2026-12-12 Codex B：待審，分支 codex-n1b，commit 30b26f42，卡在 等 Opus 審核，含 codex-n1a 的 2ac9cf4d，見整批回報（見 git 歷史））<br>（12-12 Opus：已合併（審過），分支 codex-n1b，commit 30b26f42，未部署） |
 | 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 f3a（見 git 歷史），交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定<br>（12-12 Codex B：待審，分支 codex-f3a，commit a5757f1f，卡在 無，見 回報（見 git 歷史））<br>（12-12 Opus：已合併（審過），F-3a a5757f1f、G-1a a7f43d1a） |
