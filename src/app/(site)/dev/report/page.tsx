@@ -20,7 +20,7 @@ export default function DevReportPreviewPage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <p className="mb-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">開發用預覽：假資料</p>
       <Card>
         <SectionTitle className="mb-3">我的回報</SectionTitle>

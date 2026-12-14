@@ -98,7 +98,7 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
   const paperTitle = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
 
   return (
-    <main data-group={group} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main data-group={group} className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <PageHeader
         title={paperTitle}
         subtitle={

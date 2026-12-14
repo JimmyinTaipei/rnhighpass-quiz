@@ -39,9 +39,9 @@ function test(name: string, fn: () => void) {
   console.log(`✓ ${name}`);
 }
 
-test("已合併對照表筆數完整且雙向一致（294 對）", () => {
+test("已合併對照表筆數完整且雙向一致（338 對）", () => {
   const entries = Object.entries(pairsRaw);
-  assert.equal(entries.length, 294);
+  assert.equal(entries.length, 338);
   for (const [pdfId, v] of entries) {
     assert.equal(pairForPdf(pdfId)?.kb, v.kb);
     assert.equal(pairForKb(v.kb)?.pdf, pdfId);
@@ -64,7 +64,7 @@ test("canonicalTableHref：已合併 kb 與 pdf 皆指向 /tables/<tbl_…>，�
   assert.equal(canonicalTableHref(pdfOnly.id), `/tables/${encodeURIComponent(pdfOnly.id)}`);
 });
 
-test("favoriteTableIdForPdf：已合併 294 張回傳對應 kb-…，僅 PDF 90 張回傳 null", () => {
+test("favoriteTableIdForPdf：已合併 338 張回傳對應 kb-…，僅 PDF 57 張回傳 null（共 395 張）", () => {
   let mergedCount = 0;
   let pdfOnlyCount = 0;
   for (const t of allPdfTables) {
@@ -77,8 +77,9 @@ test("favoriteTableIdForPdf：已合併 294 張回傳對應 kb-…，僅 PDF 90 
       assert.equal(favId, null, `僅 PDF 表 ${t.id} 不應有收藏 ID`);
     }
   }
-  assert.equal(mergedCount, 294);
-  assert.equal(pdfOnlyCount, 90);
+  assert.equal(mergedCount, 338);
+  assert.equal(pdfOnlyCount, 57);
+  assert.equal(allPdfTables.length, 395);
 });
 
 test("mergedKnowledgeTableRedirect：已合併 kb 轉址並保留 query，未合併與非此路徑回傳 null", () => {

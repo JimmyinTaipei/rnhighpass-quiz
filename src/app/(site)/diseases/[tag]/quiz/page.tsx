@@ -63,7 +63,7 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
       showAll.set("to", sittings[sittings.length - 1]);
     }
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
         <Card padding="none">
           <EmptyState
             title={show === "all" ? "這個範圍沒有題目" : diseaseEmptyText[show]}
@@ -91,7 +91,7 @@ export default async function DiseaseQuizPage(props: PageProps<"/diseases/[tag]/
   const questions = shuffled(scoped);
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <ChapterQuizRunner
         scopeLabel={`疾病 / ${tag}・${questions.length} 題`}
         questions={questions}

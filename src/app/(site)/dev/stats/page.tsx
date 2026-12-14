@@ -197,7 +197,7 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
           data={dashboard}
           rangeHref={() => "/dev/stats"}
           subjectId={subjectId}
-          header={<PageHeader title="做題統計" className="max-md:sr-only mb-4" />}
+          header={<PageHeader hideBack title="做題統計" className="max-md:sr-only mb-4" />}
         />
 
         {reasons.total > 0 && (

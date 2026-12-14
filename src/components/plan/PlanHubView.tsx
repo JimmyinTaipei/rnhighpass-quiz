@@ -109,7 +109,7 @@ export function PlanHubView({
     ) : null;
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-8">
       {isDemo && (
         <Notice tone="warning">
           本機開發預覽（使用假目標與假作答紀錄，不會寫入資料庫）

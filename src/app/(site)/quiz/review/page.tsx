@@ -70,7 +70,7 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
   return (
     <main
       data-group={subject ? subjectGroup(subject) : undefined}
-      className="mx-auto w-full max-w-3xl flex-1 px-4 py-8"
+      className="mx-auto w-full max-w-4xl flex-1 px-4 py-8"
     >
       {questions.length === 0 ? (
         <div>
@@ -125,7 +125,7 @@ async function DueReview() {
   const priorMistakeIds = questions.map((q) => q.id).filter((id) => priorMistakeSet.has(id));
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       {questions.length === 0 ? (
         <div>
           <h1 className="mb-2 text-display font-bold text-strong">今天的複習都做完了</h1>

@@ -56,7 +56,7 @@ export function ExamEndedBanner({
       aria-label="考試結束確認"
       className="border-b border-line bg-card"
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-3">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-3">
         <div className="flex min-w-0 items-start gap-2.5">
           <CalendarCheck size={18} aria-hidden className="mt-0.5 shrink-0 text-blue-accent" />
           <div className="min-w-0">

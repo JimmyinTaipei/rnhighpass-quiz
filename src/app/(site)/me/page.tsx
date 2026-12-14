@@ -149,7 +149,7 @@ export default async function MePage() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       <MeScopeRedirect />
       {/* 手機：頂欄已經寫了「我的」，大標題只留給螢幕閱讀器（批次 27a） */}
       <PageHeader title="我的" className="mb-0 md:mb-5 [&_h1]:max-md:sr-only" />

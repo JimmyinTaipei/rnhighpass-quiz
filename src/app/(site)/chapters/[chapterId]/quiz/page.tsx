@@ -140,7 +140,7 @@ export default async function ChapterQuizPage(
     }
     const showAllHref = `/chapters/${chapter.id}/quiz${allQs.size ? `?${allQs}` : ""}`;
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
         <Card padding="none">
           <EmptyState
             title="這個範圍沒有題目"
@@ -194,7 +194,7 @@ export default async function ChapterQuizPage(
   // 直接用本章／本節完整範圍題庫驗證並還原原組題目，絕不默默換題。
   if (resumeParam) {
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
         <ResumableQuizLoader
           resumeId={resumeParam}
           userId={user?.id ?? null}
@@ -231,7 +231,7 @@ export default async function ChapterQuizPage(
       if (urlFilter.to) redoQs.set("to", urlFilter.to);
       const redoHref = `/chapters/${chapter.id}/quiz${redoQs.size ? `?${redoQs}` : ""}`;
       return (
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
           <Card padding="none">
             <EmptyState
               icon={CheckCircle2}
@@ -265,7 +265,7 @@ export default async function ChapterQuizPage(
       if (urlFilter.to) redoQs.set("to", urlFilter.to);
       const redoHref = `/chapters/${chapter.id}/quiz${redoQs.size ? `?${redoQs}` : ""}`;
       return (
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
           <Card padding="none">
             <EmptyState
               icon={CheckCircle2}
@@ -290,7 +290,7 @@ export default async function ChapterQuizPage(
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <ChapterQuizRunner
         scopeLabel={
           unansweredOnly

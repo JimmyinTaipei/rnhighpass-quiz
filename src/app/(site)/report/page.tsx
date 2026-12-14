@@ -19,7 +19,7 @@ export default async function ReportPage() {
   const canWithdraw = reports.some((r) => r.status === "new") ? await canWithdrawReports() : false;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
         <PageHeader
           title="問題回報"

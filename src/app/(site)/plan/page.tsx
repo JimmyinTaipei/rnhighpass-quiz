@@ -229,7 +229,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
 
   if (demoParam === "unavailable") {
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <PageHeader title="考試目標" />
         <Notice
           tone="warning"
@@ -275,7 +275,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
 
   if (plansResult.unavailable) {
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <PageHeader title="考試目標" />
         <Notice
           tone="warning"

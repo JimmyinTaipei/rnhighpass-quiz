@@ -121,7 +121,7 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
     return (
       <main
         data-group={subjectGroup(subject)}
-        className="mx-auto w-full max-w-3xl flex-1 px-4 py-8"
+        className="mx-auto w-full max-w-4xl flex-1 px-4 py-8"
       >
         <ResumableQuizLoader
           resumeId={resumeParam}
@@ -171,7 +171,7 @@ export default async function QuizRunPage(props: PageProps<"/quiz/[subjectId]/ru
   return (
     <main
       data-group={subjectGroup(subject)}
-      className="mx-auto w-full max-w-3xl flex-1 px-4 py-8"
+      className="mx-auto w-full max-w-4xl flex-1 px-4 py-8"
     >
       {questions.length === 0 ? (
         <div>

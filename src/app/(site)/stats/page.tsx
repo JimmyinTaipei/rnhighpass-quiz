@@ -113,7 +113,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
 
   if (states.length === 0) {
     return (
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8">
         {/* 批次 32b #5：從做題頁離開回來時，作答寫入完成後重抓最新數字 */}
         <AnswersRefreshOnMount />
         <Card>
@@ -144,7 +144,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
           data={dashboard}
           rangeHref={(r) => href({ range: r })}
           subjectId={subjectId}
-          header={<PageHeader title="做題統計" className="max-md:sr-only mb-4" />}
+          header={<PageHeader hideBack title="做題統計" className="max-md:sr-only mb-4" />}
         />
 
         {reasons.total > 0 && (

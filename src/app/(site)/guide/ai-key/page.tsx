@@ -20,7 +20,7 @@ const title = "mb-2 text-title font-semibold text-ink-strong";
 
 export default function KeyGuide() {
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-5 px-4 py-6 text-ui leading-relaxed text-ink">
+    <main className="mx-auto w-full max-w-4xl space-y-5 px-4 py-6 text-ui leading-relaxed text-ink">
       <PageHeader title="怎麼申請 Google AI Studio 金鑰" />
       <Notice tone="warning">
         <p className="mb-2 font-semibold">未滿 18 歲（例如五專低年級同學）請勿申請或啟用此功能</p>
