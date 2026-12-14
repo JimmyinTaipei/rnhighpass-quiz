@@ -58,13 +58,13 @@ function TodayRow({
         <Icon size={18} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="flex min-w-0 items-baseline text-ui font-semibold text-ink-strong">
-          <span className="truncate">{title}</span>
-          {titleSuffix && <span className="hidden shrink-0 tabular-nums sm:inline">{titleSuffix}</span>}
+        <p className="line-clamp-2 text-ui leading-snug font-semibold break-words text-ink-strong">
+          <span>{title}</span>
+          {titleSuffix && <span className="hidden tabular-nums sm:inline">{titleSuffix}</span>}
         </p>
-        {meta && <p className="truncate text-meta text-ink-muted">{meta}</p>}
+        {meta && <p className="mt-0.5 line-clamp-2 text-meta leading-snug break-words text-ink-muted">{meta}</p>}
         {!meta && mobileMeta && (
-          <p className="truncate text-meta text-ink-muted tabular-nums sm:hidden">{mobileMeta}</p>
+          <p className="mt-0.5 truncate text-meta text-ink-muted tabular-nums sm:hidden">{mobileMeta}</p>
         )}
       </div>
       {action}
@@ -157,7 +157,7 @@ export function HomeTodayCard({
     <DashCard className={cn("flex flex-col", !compactResume && "h-full")}>
       <DashCardTitle
         action={
-          dateLabel && <span className="text-meta font-medium text-ink-muted tabular-nums md:hidden">{dateLabel}</span>
+          dateLabel && <span className="text-meta font-medium text-ink-muted tabular-nums lg:hidden">{dateLabel}</span>
         }
       >
         {isLoggedIn ? "今天做這些" : "開始讀書"}

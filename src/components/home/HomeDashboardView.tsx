@@ -24,10 +24,10 @@ export function homeDateLabel(todayIso: string): string {
 export function HomeHeader({ todayIso }: { todayIso: string }) {
   return (
     <header className="flex items-baseline justify-between gap-3">
-      <h1 className="sr-only text-display font-bold tracking-tight text-(color:--hb-ink) md:not-sr-only">
+      <h1 className="sr-only text-display font-bold tracking-tight text-(color:--hb-ink) lg:not-sr-only">
         多保命護理測驗
       </h1>
-      <p className="hidden shrink-0 text-ui font-medium text-(color:--hb-ink-muted) tabular-nums md:ml-auto md:block">
+      <p className="hidden shrink-0 text-ui font-medium text-(color:--hb-ink-muted) tabular-nums lg:ml-auto lg:block">
         {homeDateLabel(todayIso)}
       </p>
     </header>
@@ -68,7 +68,7 @@ export function HomeFrame({
   return (
     <div
       data-content-frame
-      className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-3 pb-[calc(var(--hb-wave-h)+4rem+env(safe-area-inset-bottom))] md:px-6 md:pt-6 md:pb-[calc(var(--hb-wave-h)+0.5rem)]"
+      className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-3 pb-[calc(var(--hb-wave-h)+4rem+env(safe-area-inset-bottom))] md:px-6 md:pt-6 lg:pb-[calc(var(--hb-wave-h)+0.5rem)]"
     >
       <HomeHeader todayIso={todayIso} />
       {notices}
@@ -100,8 +100,8 @@ export function HomeDashboardView({
   const hasWeak = weak.length > 0;
   return (
     <div className="grid grid-cols-12 gap-3 md:gap-4">
-      <div className="order-2 col-span-12 flex flex-col gap-3 md:order-1 md:col-span-6 lg:col-span-5">{goal}</div>
-      <div className="order-1 col-span-12 md:order-2 md:col-span-6 lg:col-span-7">{today}</div>
+      <div className="order-2 col-span-12 flex flex-col gap-3 lg:order-1 lg:col-span-5">{goal}</div>
+      <div className="order-1 col-span-12 lg:order-2 lg:col-span-7">{today}</div>
 
       {stats && hasWeek && (
         <div className="order-3 col-span-12 hidden md:block">
@@ -144,8 +144,8 @@ export function HomeLoggedInSkeleton() {
   const box = "rounded-card border border-line bg-card shadow-(--shadow-dash) motion-safe:animate-pulse";
   return (
     <div aria-hidden className="grid grid-cols-12 gap-3 md:gap-4">
-      <div className={`${box} order-2 col-span-12 h-40 md:order-1 md:col-span-6 md:h-56 lg:col-span-5`} />
-      <div className={`${box} order-1 col-span-12 h-48 md:order-2 md:col-span-6 md:h-56 lg:col-span-7`} />
+      <div className={`${box} order-2 col-span-12 h-40 lg:order-1 lg:col-span-5 lg:h-56`} />
+      <div className={`${box} order-1 col-span-12 h-48 lg:order-2 lg:col-span-7 lg:h-56`} />
       <div className={`${box} order-3 col-span-12 hidden h-24 md:block`} />
       <div className={`${box} order-5 col-span-12 h-28`} />
     </div>

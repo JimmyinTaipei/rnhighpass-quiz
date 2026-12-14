@@ -221,6 +221,7 @@ export function NotesBook({
       link.download = file.filename;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
+      toast("已下載 Markdown 筆記");
       return true;
     } catch {
       toast("匯出失敗，請確認登入和網路連線後再試", { tone: "error" });

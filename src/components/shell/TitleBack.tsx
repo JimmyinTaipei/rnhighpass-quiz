@@ -21,7 +21,7 @@ const BTN =
  */
 export function BackButton({
   className,
-  show = "hidden md:block",
+  show = "hidden lg:block",
   float = false,
 }: {
   /** 外層的間距等樣式 */

@@ -144,9 +144,9 @@ export function AppSidebar({ account }: AppSidebarProps) {
     };
   }, [overlay]);
 
-  // 使用者選過就照他的；沒選過：閱讀頁預設圖示列，其他頁預設 1180px 以上才展開（寬度只在 CSS 判斷，不會閃一下）
+  // 使用者選過就照他的；沒選過：閱讀頁預設圖示列，其他頁 ≥ 1024px 預設展開（寬度只在 CSS 判斷，不會閃一下）
   const userPref = prefs[kind];
-  const mode: "lg" | "wide" | "never" = userPref == null ? (reading ? "never" : "wide") : userPref ? "lg" : "never";
+  const mode: "lg" | "wide" | "never" = userPref == null ? (reading ? "never" : "lg") : userPref ? "lg" : "never";
   const effectivePath = pendingHref ?? pathname;
   const section = sectionOf(effectivePath);
   const activeHref = activeItemHref(effectivePath);
@@ -165,8 +165,8 @@ export function AppSidebar({ account }: AppSidebarProps) {
   const toggle = () => {
     // lg 以上切換「釘住」；更窄時只開關浮層
     if (window.matchMedia("(min-width: 1024px)").matches) {
-      // 目前畫面上實際是不是展開的：沒選過時看 1180px，選過就是他的選擇
-      const pinnedNow = userPref ?? (!reading && window.matchMedia("(min-width: 1180px)").matches);
+      // 目前畫面上實際是不是展開的：沒選過時非閱讀頁預設展開，選過就是他的選擇
+      const pinnedNow = userPref ?? !reading;
       const next = !pinnedNow;
       writePref(kind, next);
       setPrefs((p) => ({ ...p, [kind]: next }));
@@ -189,7 +189,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
   return (
     <>
       <aside
-        className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar transition-[width] duration-200 ease-out motion-reduce:transition-none md:block ${
+        className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar transition-[width] duration-200 ease-out motion-reduce:transition-none lg:block ${
           WIDTH[mode]
         }`}
       >
@@ -211,7 +211,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
           role="dialog"
           aria-modal="true"
           aria-label="主選單"
-          className="fixed inset-0 z-40 hidden md:block"
+          className="fixed inset-0 z-40 hidden lg:block"
         >
           <button
             type="button"
@@ -296,9 +296,9 @@ function SidebarBody({
   const effectiveActiveHref = activeDevHref ? null : activeHref;
 
   return (
-    <nav aria-label="主選單" className="flex h-full flex-col gap-1 px-2.5 pt-[calc(0.75rem+var(--chrome-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <nav aria-label="主選單" className="flex h-full flex-col gap-0.5 px-2.5 pt-[calc(0.5rem+var(--chrome-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))]">
       {/* 2026-12-04：切換鈕放在最左邊(Logo 前面)，收合與展開時都在同一個位置，滑鼠不用移動就能再按一次 */}
-      <div className={`mb-2 flex shrink-0 items-center gap-1 px-1 ${row}`}>
+      <div className={`mb-1 flex shrink-0 items-center gap-1 px-1 ${row}`}>
         <IconButton ref={toggleRef} label={toggleLabel} onClick={onToggle} className="text-ink-muted hover:text-blue-deep">
           {expanded === "lg" ? (
             <>
@@ -321,7 +321,7 @@ function SidebarBody({
         </Link>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pb-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pb-1">
         {NAV_SECTIONS.map((s) =>
           s.items.length === 0 ? (
             <SidebarLink
@@ -375,7 +375,7 @@ function SidebarBody({
         )}
       </div>
 
-      <div className="shrink-0 border-t border-line pt-3">
+      <div className="shrink-0 border-t border-line pt-2">
         <div className={showWhen(expanded, "block")}>{account}</div>
         {/* 收合時帳號區放不下，改成連到「我的」 */}
         <Link
@@ -405,13 +405,13 @@ function SidebarGroup({
   expanded: Expanded;
 }) {
   return (
-    <div className="mt-3">
-      <p className={`${showWhen(expanded, "block")} mb-1 px-3 text-meta font-semibold tracking-wide text-ink-muted`}>
+    <div className="mt-2">
+      <p className={`${showWhen(expanded, "block")} mb-0.5 px-3 text-meta font-semibold tracking-wide text-ink-muted`}>
         {section.label}
       </p>
       {/* 收合時用一條細線分隔群組，取代群組標題 */}
       <div
-        className={`${COLLAPSED_RULE[expanded]} mx-3 mb-2 border-t border-line`}
+        className={`${COLLAPSED_RULE[expanded]} mx-3 mb-1.5 border-t border-line`}
       />
       <div className="flex flex-col gap-0.5">
         {section.items.map((item) => (
@@ -455,7 +455,7 @@ function SidebarLink({
       title={item.label}
       aria-current={active ? "page" : undefined}
       aria-busy={showLoading || undefined}
-      className={`flex items-center gap-3 rounded-btn px-3 py-2 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
+      className={`flex items-center gap-3 rounded-btn px-3 py-1.5 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
         active ? "bg-blue-light font-semibold text-blue-ink" : "text-ink hover:bg-hover hover:text-blue-deep"
       }`}
     >

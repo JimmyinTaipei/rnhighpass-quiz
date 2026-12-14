@@ -109,7 +109,7 @@ export function ScrollTopButton() {
       title="回到頂端"
       tabIndex={pastFirstScreen ? 0 : -1}
       aria-hidden={!pastFirstScreen}
-      className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem))] z-30 flex size-11 items-center justify-center rounded-full border border-line bg-card/90 text-blue-accent shadow-pop backdrop-blur-xl transition-[opacity,translate] duration-(--dur) ease-out hover:bg-hover focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none md:right-(--desktop-float-right,1.5rem) md:bottom-6 ${
+      className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem))] z-30 flex size-11 items-center justify-center rounded-full border border-line bg-card/90 text-blue-accent shadow-pop backdrop-blur-xl transition-[opacity,translate] duration-(--dur) ease-out hover:bg-hover focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none lg:right-(--desktop-float-right,1.5rem) lg:bottom-6 ${
         show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

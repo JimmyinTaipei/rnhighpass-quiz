@@ -276,9 +276,9 @@ body {
 @property --hb-sun { syntax: "<color>"; inherits: true; initial-value: #FCEFC7; }
 @property --hb-cloud-fill { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
 
-/* 底部有固定頁籤時(手機)，海浪貼在頁籤上方；md 以上沒有底部頁籤 */
+/* 底部有固定頁籤時(手機與直式平板 <1024px)，海浪貼在頁籤上方；lg 以上沒有底部頁籤 */
 :root { --chrome-bottom: 0px; }
-@media (max-width: 47.99rem) {
+@media (max-width: 63.99rem) {
   :root { --chrome-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
@@ -316,7 +316,7 @@ body {
   /* 換時段時天空顏色 600ms 漸變（上面 @property 讓顏色變數可以插值） */
   transition: --hb-sky-top 600ms ease, --hb-sky-mid 600ms ease, --hb-sky-bottom 600ms ease, --hb-sun 600ms ease, --hb-cloud-fill 600ms ease;
 }
-@media (min-width: 768px) { .home-backdrop { top: var(--chrome-top); } }
+@media (min-width: 1024px) { .home-backdrop { top: var(--chrome-top); } }
 
 /* 天空隨台灣時間變色（淺色模式才套；深色模式本來就是夜景，下面深色區塊的值優先）。
    day 就是上面的預設值。時段由 HomeBackdrop 在瀏覽器端判斷（伺服器端先給 day） */
@@ -349,11 +349,11 @@ body {
 
 .hb-cloud { position: absolute; height: auto; animation: hb-drift var(--cd, 22s) ease-in-out infinite alternate; }
 .hb-cloud--a { width: 150px; top: 7%; right: -30px; --cd: 24s; --dx: -56px; }
-.hb-cloud--b { width: 110px; top: 30%; left: -24px; --cd: 28s; --dx: 48px; opacity: .85; }
+.hb-cloud--b { width: 110px; top: 30%; left: -24px; --cd: 28s; --dx: 48px; opacity: .85; display: none; }
 .hb-cloud--c { width: 90px; top: 50%; right: 12%; --cd: 20s; --dx: -40px; opacity: .7; display: none; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hb-cloud--a { width: 220px; top: 9%; right: 3%; }
-  .hb-cloud--b { width: 160px; top: 24%; left: 22%; } /* 左邊 ~240px 是側邊欄，雲放在內容欄裡 */
+  .hb-cloud--b { display: block; width: 160px; top: 24%; left: 22%; } /* 左邊 ~240px 是側邊欄，雲放在內容欄裡 */
   .hb-cloud--c { display: block; top: 56%; right: 24%; width: 110px; }
 }
 
@@ -608,14 +608,14 @@ html {
   background: color-mix(in srgb, var(--color-page) 35%, transparent);
   backdrop-filter: blur(5px);
 }
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   :root {
     --desk-bar: var(--chrome-top);
   }
 }
 /* 內容欄頂端的狀態列底(app/(site)/layout.tsx)：實心底色佔掉 --chrome-top 高度並黏在頂端 */
 .safe-top-strip { display: none; }
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .safe-top-strip { display: block; }
 }
 html {
@@ -643,7 +643,7 @@ button,
 /* 作答頁(ChapterQuizRunner)的作答列在手機上固定在底部：作答列出現時藏起底部頁籤，
    作答列就在頁籤原本的位置(主站外框已經替頁籤留了 3.5rem＋safe area 的底部空間)。
    交卷後的結果頁沒有作答列，頁籤自動回來。 */
-@media (max-width: 47.99rem) {
+@media (max-width: 63.99rem) {
   :root:has(.quiz-answer-bar) nav[aria-label="主選單"] {
     display: none;
   }
