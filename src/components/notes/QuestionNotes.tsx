@@ -48,6 +48,7 @@ export default function QuestionNotes({
   const viewer = useViewer();
   const source = type === "question" && question ? { question }
     : type === "kb" && id.includes("#") && aiInput?.kind === "kb_section" ? { input: aiInput }
+    : type === "table" && aiInput?.kind === "table" ? { input: aiInput }
     : null;
   const canAsk = source && type !== "free" && !store.preview && !viewer.loading &&
     viewer.userId === store.owner && permissions(viewer).canUseAiScope(type);

@@ -58,7 +58,7 @@ export function ComparisonTableView({
         ariaLabel={`${table.title}，可左右捲動`}
         scrollClassName="rounded-card border border-line"
       >
-        <table className="w-full min-w-[720px] border-collapse text-left text-sm print:min-w-0 print:text-xs">
+        <table data-note-grid={table.id} className="w-full min-w-[720px] border-collapse text-left text-sm print:min-w-0 print:text-xs">
           <thead>
             <tr className="bg-subj-light">
               {table.headers.map((h, i) => (

@@ -42,6 +42,7 @@ export function TableReader({ tableId, title, standaloneHref, onClose, children 
     <TableReaderContext.Provider value={onClose}>
       <dialog
         ref={dialogRef}
+        data-note-table=""
         aria-labelledby={titleId}
         className="kb-table-reader"
         data-ui="apple"

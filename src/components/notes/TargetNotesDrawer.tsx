@@ -5,6 +5,7 @@ import { NotebookPen, Plus } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { permissions } from "@/lib/notes/permissions";
+import type { KbPromptInput } from "@/lib/ai/kb-prompt";
 import { sectionPromptInput } from "./highlight-dom";
 import { serializeNote } from "@/lib/notes/format";
 import { tablePairKey } from "@/lib/table-pairs";
@@ -223,9 +224,30 @@ export function TableNoteButton({ id, title }: Section) {
   return store ? <TableDrawer key={store.owner} store={store} id={tablePairKey(id)} title={title} iconOnly /> : null;
 }
 
+// 限定觸發按鈕所屬的表格，避免把同頁其他表格、DEV 表單或筆記內容帶入。
+function tablePromptInput(button: HTMLButtonElement, id: string, tableTitle: string): KbPromptInput | undefined {
+  const host = button.closest<HTMLElement>("[data-note-table]");
+  const grid = host?.querySelector<HTMLTableElement>("table[data-note-grid]");
+  if (!grid || !grid.dataset.noteGrid || tablePairKey(grid.dataset.noteGrid) !== id) return;
+  const cells = (row: HTMLTableRowElement) => Array.from(row.cells, cell => {
+    const copy = cell.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("button, dialog, input, textarea, [contenteditable]").forEach(el => el.remove());
+    copy.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+    return copy.textContent.trim();
+  });
+  const head = grid.tHead?.rows[0];
+  const headers = head ? cells(head) : [];
+  const rows = Array.from(grid.rows).filter(row => row !== head).map(cells);
+  if (!rows.length) return;
+  const articleTitle = grid.dataset.sourceArticle || host?.dataset.noteTable;
+  return { kind: "table", tableTitle, articleTitle, table: { headers, rows } };
+}
+
 function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: Store; iconOnly?: boolean }) {
   useSyncExternalStore(store.subscribe, store.snapshot, zero);
   const [open, setOpen] = useState(false);
+  const canAsk = permissions(useViewer()).canUseAiScope("table");
+  const [aiInput, setAiInput] = useState<KbPromptInput>();
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
@@ -243,6 +265,7 @@ function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: 
 
   const openFrom = (button: HTMLButtonElement) => {
     setContainer(button.closest("dialog"));
+    setAiInput(canAsk ? tablePromptInput(button, id, title) : undefined);
     setOpen(true);
   };
 
@@ -275,6 +298,7 @@ function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: 
           <TargetNotes
             key={id}
             type="table"
+            aiInput={aiInput}
             store={store}
             id={id}
             onDirtyChange={setDirty}

@@ -22,6 +22,7 @@ import { isMergedExamPoints } from "./toc";
 
 export interface RenderContext {
   tableStandalone?: boolean;
+  embedTitle?: string;
   article: KnowledgeArticle;
   questions: Map<string, Question[]>;
   tablesByQuestion: Map<string, ComparisonTable[]>;
@@ -177,7 +178,7 @@ function EmbeddedBlock({ target, mode, ctx }: { target: string; mode?: string; c
 
   // 「想打好基礎」:段落引用顯示整段,整頁引用顯示該頁 summary;預設收合
   if (mode === "basics") {
-    const inner: RenderContext = { ...ctx, embedDepth: ctx.embedDepth + 1 };
+    const inner: RenderContext = { ...ctx, embedDepth: ctx.embedDepth + 1, embedTitle: embed.articleTitle };
     return (
       <BasicsBox title={embed.section?.title ?? embed.articleTitle} fullHref={hrefFor(target)}>
         {embed.section && ctx.embedDepth < MAX_EMBED_DEPTH ? (
@@ -203,7 +204,7 @@ function EmbeddedBlock({ target, mode, ctx }: { target: string; mode?: string; c
   const places = (knowledgeIndex.embeds[target] ?? [])
     .map(previewFor)
     .filter((p): p is KnowledgePreview => p !== null);
-  const inner: RenderContext = { ...ctx, embedDepth: ctx.embedDepth + 1 };
+  const inner: RenderContext = { ...ctx, embedDepth: ctx.embedDepth + 1, embedTitle: embed.articleTitle };
 
   return (
     <div className="kb-embed my-4 border-l-[3px] border-accent py-1 pl-4">
@@ -261,6 +262,7 @@ export function renderHast(root: Root, ctx: RenderContext) {
       return (
         <ScrollableTable
           {...props}
+          data-source-article={ctx.embedTitle ?? ctx.article.title}
           standalone={ctx.tableStandalone}
           standaloneHref={tableId ? canonicalTableHref(tableId) : undefined}
         />

@@ -25,15 +25,22 @@ export function AskAI({ question, input, ...panel }: Props) {
     );
   }
 
+  const table = input.kind === "table";
   return (
     <AiAskPanel
       {...panel}
-      scope="kb"
+      scope={table ? "table" : "kb"}
       cacheKey={replyCacheKey(input.kind, panel.destination.target)}
       defaultQuestion={defaultKbQuestionFor(input.kind)}
       shortcuts={kbShortcuts(input.kind)}
-      title="問 AI・這個段落"
-      contextPreview={<p className="text-meta text-ink-muted">只提供文章與段落標題、這段原文（最多 3,000 字）和你的問題</p>}
+      title={table ? "問 AI・整張表格" : "問 AI・這個段落"}
+      contextPreview={
+        <p className="text-meta text-ink-muted">
+          {table
+            ? "提供表格標題、來源篇名、整表內容（最多 3,500 字）和你的問題"
+            : "只提供文章與段落標題、這段原文（最多 3,000 字）和你的問題"}
+        </p>
+      }
       unitLabel="次"
       request={(asked, mode, signal) => askPrompt(panel.uid, kbPrompt(input, asked, mode), mode, signal)}
     />
