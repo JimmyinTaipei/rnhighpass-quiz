@@ -54,8 +54,8 @@ export default function SiteLayout({
                 <ChangelogBanner />
                 {/* 國考目標生命週期：清除舊版本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
                 <PlanLifecycle />
-                {/* 手機底部頁籤 3.5rem + Home 指示條，內容不能被蓋住 */}
-                <div className="flex flex-1 flex-col pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+                {/* 手機底部頁籤 3.5rem + 安全底距 1rem + Home 指示條，內容不能被蓋住（Muse #11） */}
+                <div className="flex flex-1 flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
                   {children}
                 </div>
               </div>

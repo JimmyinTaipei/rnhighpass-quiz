@@ -119,19 +119,32 @@ interface Props {
   initialFilter?: SittingFilter;
 }
 
-/** 上次的條件存在 localStorage，伺服器端讀不到：等到瀏覽器端才畫，初始值直接用記住的條件 */
-export function PracticeSetup(props: Props) {
-  const isClient = useIsClient();
-  if (!isClient)
-    return (
+function PracticeSetupSkeleton() {
+  return (
+    <div aria-hidden className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <Card padding="sm">
         <div className="space-y-3">
           <Skeleton className="h-5 w-24" />
           <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-4/5" />
+          <Skeleton className="h-10 w-3/4" />
         </div>
       </Card>
-    );
+      <Card padding="sm" className="space-y-4 p-4 sm:p-5">
+        <Skeleton className="h-8 w-32" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-11 w-full" />
+      </Card>
+    </div>
+  );
+}
+
+/** 上次的條件存在 localStorage，伺服器端讀不到：等到瀏覽器端才畫，初始值直接用記住的條件 */
+export function PracticeSetup(props: Props) {
+  const isClient = useIsClient();
+  if (!isClient) return <PracticeSetupSkeleton />;
   return <PracticeSetupForm {...props} />;
 }
 
@@ -150,6 +163,8 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   const [localRange, setLocalRange] = useState<{ from: string; to: string } | null>(null);
   const [count, setCount] = useState<Count>(saved.count ?? DEFAULTS.count);
   const [customCount, setCustomCount] = useState<number>(saved.customCount ?? DEFAULTS_CUSTOM_COUNT);
+  const [customCountHint, setCustomCountHint] = useState<string | null>(null);
+  const [resetSeq, setResetSeq] = useState(0);
   const [order, setOrder] = useState<Order>(saved.order ?? DEFAULTS.order);
   const [pool, setPoolState] = useState<Pool>(saved.pool ?? DEFAULTS.pool);
   const [status, setStatus] = useState<{ loggedIn: boolean; answered: Set<string>; wrong: Set<string> } | null>(null);
@@ -290,16 +305,22 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   };
 
   // 全部還原：章節（所有科目）、考試範圍（回到網址／全域範圍）、題數（含自訂題數）、題目順序、
-  // 做題狀態，以及存在偏好設定的「選項打亂」「答案顯示」（20b：之前只還原前五項，選項打亂不會回「打亂」）
+  // 做題狀態，以及存在偏好設定的「選項打亂」「答案顯示」；還原後收合次要折疊區並保持捲動位置（Muse #14）
   const reset = () => {
+    const scrollY = window.scrollY;
     setPicked({});
     setLocalRange(null);
     setCount(DEFAULTS.count);
     setCustomCount(DEFAULTS_CUSTOM_COUNT);
+    setCustomCountHint(null);
     setOrder(DEFAULTS.order);
     setPool(DEFAULTS.pool);
+    setResetSeq((n) => n + 1);
     setPreference("shuffleOptions", DEFAULT_PREFERENCES.shuffleOptions);
     setPreference("feedback", DEFAULT_PREFERENCES.feedback);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+    });
   };
 
   const start = () => {
@@ -338,20 +359,36 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
           ]}
         />
         {count === "custom" && (
-          <div className="mt-2 flex items-start gap-2">
-            <TextField
-              label="自訂題數"
-              hideLabel
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={999}
-              value={customCount || ""}
-              onChange={(e) => setCustomCount(Math.max(0, Math.min(999, Math.floor(Number(e.target.value) || 0))))}
-              error={customCount < 1 ? "請輸入 1 以上的題數" : undefined}
-              className="min-w-0 max-w-44 flex-1"
-            />
-            <span className="flex min-h-(--tap) items-center text-ui text-ink">題</span>
+          <div className="mt-2">
+            <div className="flex items-start gap-2">
+              <TextField
+                label="自訂題數"
+                hideLabel
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={999}
+                value={customCount || ""}
+                onChange={(e) => {
+                  const raw = Math.floor(Number(e.target.value) || 0);
+                  if (raw > 999) {
+                    setCustomCount(999);
+                    setCustomCountHint("單次自訂題數上限為 999 題，已自動調整為 999");
+                  } else {
+                    setCustomCount(Math.max(0, raw));
+                    setCustomCountHint(null);
+                  }
+                }}
+                error={customCount < 1 ? "請輸入 1 以上的題數" : undefined}
+                className="min-w-0 max-w-44 flex-1"
+              />
+              <span className="flex min-h-(--tap) items-center text-ui text-ink">題</span>
+            </div>
+            {customCountHint && (
+              <p role="status" className="mt-1 text-meta text-warning-ink">
+                {customCountHint}
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -418,26 +455,19 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
       </Notice>
     );
 
+  // 索引載入完成前整頁同步顯示骨架，避免左欄骨架與右／下欄內容不同步跳動（Muse #13）
+  if (!index || !inRange) return <PracticeSetupSkeleton />;
+
   return (
     <>
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4">
-          {!index || !inRange ? (
-            <Card padding="sm">
-              <div className="space-y-3">
-                <Skeleton className="h-5 w-24" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-4/5" />
-              </div>
-            </Card>
-          ) : (
-            <Card padding="sm" className="divide-y divide-line [&>details]:py-1">
+          <Card padding="sm" className="divide-y divide-line [&>details]:py-1">
               <div className="pb-3">
                 <h2 className="mb-2 text-ui font-semibold text-ink-strong">科目</h2>
                 <SubjectPicker responsive subjects={subjects} counts={inRange.bySubject} selected={subject} onChange={setSubject} />
               </div>
-              <Disclosure title="章節" meta={chapterSummary} defaultOpen key={`ch-${subject}`}>
+              <Disclosure title="章節" meta={chapterSummary} defaultOpen key={`ch-${subject}-${resetSeq}`}>
                 <div className="mb-1 flex flex-wrap gap-2">
                   <Button size="lg" onClick={() => setPicked((p) => ({ ...p, [subject]: subjectChapters.map((c) => c.id) }))}>整科全選</Button>
                   <Button variant="plain" size="lg" disabled={chosen.length === 0} onClick={() => setPicked((p) => ({ ...p, [subject]: [] }))}>
@@ -462,7 +492,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
                   ))}
                 </div>
               </Disclosure>
-              <Disclosure title="考試範圍" meta={rangeSummary} defaultOpen={isNarrowed}>
+              <Disclosure key={`range-${resetSeq}`} title="考試範圍" meta={rangeSummary} defaultOpen={resetSeq === 0 && isNarrowed}>
                 <div className="space-y-2">
                   <SittingRangeSelect
                     sittings={sittings}
@@ -494,7 +524,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
                   </div>
                 </div>
               </Disclosure>
-              <Disclosure title="做題狀態" meta={poolSummary} defaultOpen={pool !== "all"}>
+              <Disclosure key={`pool-${resetSeq}`} title="做題狀態" meta={poolSummary} defaultOpen={resetSeq === 0 && pool !== "all"}>
                 <Segmented label="做題狀態" value={pool} onChange={setPool} options={POOL_OPTIONS} />
                 <p className="mt-1.5 text-meta text-ink-muted">依你的作答紀錄篩選，篩完才套用題數</p>
                 {pool !== "all" && status && !status.loggedIn && (
@@ -512,8 +542,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
                 )}
                 {statusError && <p className="mt-1.5 text-meta text-incorrect-ink">讀不到作答紀錄，請重新整理頁面再試一次</p>}
               </Disclosure>
-            </Card>
-          )}
+          </Card>
         </div>
 
         {/* 寬螢幕：摘要與開始固定在右邊 */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { ProgressBar } from "@/components/ui/primitives";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useAnswerProgress } from "@/lib/quiz-index";
 import { useShowOverallProgress } from "@/lib/use-overall-progress";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ export function ProgressMeter({
   total,
   label,
   showStats = false,
+  reserveSpace = false,
   className,
 }: {
   subjectId?: string;
@@ -23,11 +25,26 @@ export function ProgressMeter({
   total: number;
   label: string;
   showStats?: boolean;
+  /** 科目卡片預留進度條固定高度，避免資料載入後突然撐開造成 CLS（Muse #13） */
+  reserveSpace?: boolean;
   className?: string;
 }) {
   const showOverallProgress = useShowOverallProgress();
   const progress = useAnswerProgress(showOverallProgress);
-  if (!showOverallProgress || !progress || total === 0) return null;
+  if (total === 0) return null;
+  if (!showOverallProgress || !progress) {
+    if (!reserveSpace || showStats) return null;
+    return (
+      <span aria-hidden className={cn("flex h-5 items-center gap-2", className)}>
+        {showOverallProgress && !progress && (
+          <>
+            <Skeleton className="h-1.5 flex-1 rounded-full" />
+            <Skeleton className="h-3.5 w-10 shrink-0 rounded-full" />
+          </>
+        )}
+      </span>
+    );
+  }
   const done = Math.min(
     total,
     chapterId != null
@@ -76,7 +93,7 @@ export function ProgressMeter({
   }
 
   return (
-    <span className={cn("flex items-center gap-2", className)}>
+    <span className={cn("flex h-5 items-center gap-2", className)}>
       <ProgressBar value={done} max={total} label={`${label} 已做 ${pctText}`} tone="subject" className="flex-1" />
       <span className="shrink-0 text-meta tabular-nums text-ink-muted" title={`已做 ${done}／主章 ${total} 題`}>
         已做 {pctText}

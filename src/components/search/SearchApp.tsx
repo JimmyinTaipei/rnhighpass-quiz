@@ -142,12 +142,27 @@ export function SearchApp({
   const restoreY = useRef<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const pills = useRef<HTMLElement>(null);
+  const [pillsFadeLeft, setPillsFadeLeft] = useState(false);
+  const [pillsFadeRight, setPillsFadeRight] = useState(false);
 
-  // 選中的科目膠囊捲進畫面(手機一排放不下)
+  // 選中的科目膠囊捲進畫面(手機一排放不下)＋更新左右捲動漸層提示（Muse #10）
   useEffect(() => {
     const nav = pills.current;
-    const on = nav?.querySelector<HTMLElement>("[aria-pressed=true]");
-    if (nav && on) nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "instant" });
+    if (!nav) return;
+    const updateFade = () => {
+      setPillsFadeRight(nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 4);
+      setPillsFadeLeft(nav.scrollLeft > 4);
+    };
+    const on = nav.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (on) nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: "instant" });
+    updateFade();
+    nav.addEventListener("scroll", updateFade, { passive: true });
+    const ro = new ResizeObserver(updateFade);
+    ro.observe(nav);
+    return () => {
+      nav.removeEventListener("scroll", updateFade);
+      ro.disconnect();
+    };
   }, [subject]);
 
   const state: SearchState = { q: q.trim(), scope, subject, chapter, from, to, type, qf: qFields, kf: kFields, tf: tFields };
@@ -298,6 +313,15 @@ export function SearchApp({
     setTFields([...TABLE_SEARCH_FIELDS]);
     setFieldHint(null);
   };
+  const clearAllConditions = () => {
+    setText("");
+    setQ("");
+    setQueryTruncated(false);
+    setScope("all");
+    clearFilters();
+    resetLimits();
+    input.current?.focus();
+  };
 
   const count = (kind: Kind) => results?.[kind].total ?? 0;
   const knowledgeShown = !subject;
@@ -416,15 +440,31 @@ export function SearchApp({
         </p>
       )}
 
-      {/* 科目膠囊＋各科命中數 */}
-      <nav ref={pills} aria-label="科目範圍" className="no-scrollbar relative -mx-4 mt-4 overflow-x-auto overflow-y-hidden px-4 py-1.5">
-        <div className="flex w-max gap-2">
-          <Chip selected={!subject} onToggle={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</Chip>
-          {searchMeta.subjects.map(([id, name]) => (
-            <Chip key={id} selected={subject === id} onToggle={() => changeSubject(id)} count={hasQuery && search.complete && results ? results.bySubject[id] : undefined}>{name}</Chip>
-          ))}
-        </div>
-      </nav>
+      {/* 科目膠囊＋各科命中數（手機橫捲列左右緣漸層提示，避免誤以為後面切斷沒科目） */}
+      <div className="relative -mx-4 mt-4">
+        <nav ref={pills} aria-label="科目範圍" className="no-scrollbar overflow-x-auto overflow-y-hidden px-4 py-1.5">
+          <div className="flex w-max gap-2">
+            <Chip selected={!subject} onToggle={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</Chip>
+            {searchMeta.subjects.map(([id, name]) => (
+              <Chip key={id} selected={subject === id} onToggle={() => changeSubject(id)} count={hasQuery && search.complete && results ? results.bySubject[id] : undefined}>{name}</Chip>
+            ))}
+          </div>
+        </nav>
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-linear-to-r from-page via-page/80 to-transparent transition-opacity duration-(--dur-fast)",
+            pillsFadeLeft ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-linear-to-l from-page via-page/80 to-transparent transition-opacity duration-(--dur-fast)",
+            pillsFadeRight ? "opacity-100" : "opacity-0",
+          )}
+        />
+      </div>
 
       {/* 分類標籤＋命中數(維持一頁多類) */}
       <Tabs<SearchScope>
@@ -480,7 +520,12 @@ export function SearchApp({
                 <FilterSelect label="梯次：從" value={from} className="min-w-0 flex-1"
                   onChange={(value) => {
                     setFrom(value);
-                    if (value && to && value > to) setTo(value);
+                    if (value && to && value > to) {
+                      setTo(value);
+                      setFieldHint(`結束梯次早於起始梯次，已自動對齊為「${sittingLabel(value)}」`);
+                    } else {
+                      setFieldHint(null);
+                    }
                   }}
                 >
                   <option value="">不限</option>
@@ -489,7 +534,12 @@ export function SearchApp({
                 <FilterSelect label="到" value={to} className="min-w-0 flex-1"
                   onChange={(value) => {
                     setTo(value);
-                    if (value && from && value < from) setFrom(value);
+                    if (value && from && value < from) {
+                      setFrom(value);
+                      setFieldHint(`起始梯次晚於結束梯次，已自動對齊為「${sittingLabel(value)}」`);
+                    } else {
+                      setFieldHint(null);
+                    }
                   }}
                 >
                   <option value="">不限</option>
@@ -562,7 +612,7 @@ export function SearchApp({
             total={loading?.total ?? expectedPackTotal}
           />
         )}
-        {hasQuery && search.complete && results && (
+        {hasQuery && search.complete && results && grandTotal > 0 && (
           <ResultsView
             results={results}
             scope={scope}
@@ -575,10 +625,11 @@ export function SearchApp({
             setOpen={setOpen}
             onMore={(k) => setLimits((l) => ({ ...l, [k]: l[k] + STEP }))}
             onScope={changeScope}
+            onClearAll={clearAllConditions}
           />
         )}
         {hasQuery && results && search.complete && grandTotal === 0 && (
-          <NoResults q={search.q} filtered={!!(subject || filtersActive)} onClear={clearFilters} />
+          <NoResults q={search.q} filtered={!!(subject || filtersActive)} onClear={clearFilters} onClearAll={clearAllConditions} />
         )}
       </div>
     </main>
@@ -648,7 +699,7 @@ function EmptyHelp({ recent, onPick, onClear }: { recent: string[]; onPick: (k: 
   );
 }
 
-function NoResults({ q, filtered, onClear }: { q: string; filtered: boolean; onClear: () => void }) {
+function NoResults({ q, filtered, onClear, onClearAll }: { q: string; filtered: boolean; onClear: () => void; onClearAll: () => void }) {
   return (
     <div className="rounded-card border border-line bg-card p-5 text-ui text-ink">
       <p className="font-medium text-ink-strong">找不到「{q}」</p>
@@ -657,12 +708,15 @@ function NoResults({ q, filtered, onClear }: { q: string; filtered: boolean; onC
         <li>多個關鍵字要全部出現才算符合，少打一個試試</li>
         <li>題號要有連字號，例如 {SOURCE_EXAMPLE}、113-1-基醫</li>
       </ul>
-      {filtered && <button type="button" onClick={onClear} className={cn(buttonClass({ variant: "gray" }), "mt-3")}>清除科目與篩選，搜全部</button>}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {filtered && <button type="button" onClick={onClear} className={buttonClass({ variant: "gray" })}>清除科目與篩選，搜全部</button>}
+        <button type="button" onClick={onClearAll} className={buttonClass({ variant: filtered ? "plain" : "gray" })}>清除條件</button>
+      </div>
     </div>
   );
 }
 
-function ResultsView({ results, scope, kinds, terms, href, domains, categories, open, setOpen, onMore, onScope }: {
+function ResultsView({ results, scope, kinds, terms, href, domains, categories, open, setOpen, onMore, onScope, onClearAll }: {
   results: SearchResults;
   scope: SearchScope;
   kinds: { key: Kind; label: string }[];
@@ -674,13 +728,25 @@ function ResultsView({ results, scope, kinds, terms, href, domains, categories, 
   setOpen: (fn: (s: Set<string>) => Set<string>) => void;
   onMore: (k: Kind) => void;
   onScope: (s: SearchScope) => void;
+  onClearAll: () => void;
 }) {
   const shown = scope === "all" ? kinds : kinds.filter((k) => k.key === scope);
   return (
     <div className="space-y-8">
       {shown.map(({ key, label }) => {
         const total = results[key].total;
-        if (!total) return scope === "all" ? null : <p key={key} className="text-ui text-ink-muted">這個分類沒有符合的結果</p>;
+        if (!total) {
+          if (scope === "all") return null;
+          return (
+            <div key={key} className="rounded-card border border-line bg-card p-5 text-ui text-ink">
+              <p className="text-ink-muted">這個分類沒有符合的結果</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" onClick={() => onScope("all")} className={buttonClass({ variant: "gray" })}>看全部結果</button>
+                <button type="button" onClick={onClearAll} className={buttonClass({ variant: "plain" })}>清除條件</button>
+              </div>
+            </div>
+          );
+        }
         const items = results[key].items;
         return (
           <section key={key} aria-labelledby={`results-${key}`}>

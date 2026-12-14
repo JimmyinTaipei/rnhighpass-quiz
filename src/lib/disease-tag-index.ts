@@ -14,6 +14,16 @@ export function loadDiseaseTags(): Promise<DiseaseTagRow[]> {
       if (!res.ok) throw new Error(`disease-tags.json ${res.status}`);
       return res.json() as Promise<DiseaseTagRow[]>;
     })
+    .then((rows) => {
+      // 防禦性去重：確保相同疾病名稱只保留一筆（Muse #14）
+      const seen = new Set<string>();
+      return rows.filter(([tag]) => {
+        const key = tag.trim();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    })
     .catch((err) => {
       pending = null; // 失敗不要卡住，下次再試
       throw err;

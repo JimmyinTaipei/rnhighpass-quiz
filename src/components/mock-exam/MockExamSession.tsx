@@ -1083,16 +1083,17 @@ function ExamRunner({
           {PREVIEW_MODE_NO_RECORD_COPY}
         </div>
       )}
-      {/* 固定在上方列的剩餘時間與進度（R4 P2-2）：捲動長題目或題號總表時仍看得到倒數 */}
+      {/* 固定在上方列的剩餘時間與進度（R4 P2-2；Muse #14 精簡為單一組資訊，不與下方頁首重複） */}
       <div
         role="region"
         aria-label="考試倒數與作答進度"
         className="sticky top-[calc(var(--chrome-top)+3.5rem)] z-20 flex flex-wrap items-center justify-between gap-2 rounded-card border border-card-border bg-card px-4 py-2 text-sm shadow-pop"
       >
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5">
           <span className="truncate font-medium text-strong">{subjectName}</span>
           <span className="shrink-0 text-xs text-muted tabular-nums">
             已答 {answeredCount} / {questions.length} 題
+            {unansweredCount > 0 && `・未答 ${unansweredCount} 題`}
             {markedCount > 0 && `・註記 ${markedCount} 題`}
           </span>
         </div>
@@ -1102,28 +1103,14 @@ function ExamRunner({
         </div>
       </div>
 
-      {/* 頂部資訊列 */}
+      {/* 頂部資訊列：保留考場基本資料與操作按鈕，進度與倒數由上方黏性列單一呈現 */}
       <header className="overflow-hidden rounded-card border border-card-border bg-card">
         <div className="bg-light px-4 py-2 text-sm font-bold text-deep">考試名稱：{title}</div>
-        <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
-          <div className="space-y-2 text-sm text-ink">
-            <p className="flex flex-wrap gap-x-8 gap-y-1">
-              <span>姓名：{MOCK_CANDIDATE.name}</span>
-              <span>應試座位：{MOCK_CANDIDATE.seat}</span>
-            </p>
-            <p>
-              科目：<span className="font-medium text-strong">{subjectName}</span>
-            </p>
-            <dl className="flex flex-wrap gap-x-5 gap-y-1">
-              <Stat label="題數" value={questions.length} />
-              <Stat label="已作答題數" value={answeredCount} />
-              <Stat label="未作答題數" value={unansweredCount} />
-              <div className="flex items-baseline gap-1" aria-hidden="true">
-                <dt>剩餘時間：</dt>
-                <dd><CountdownClock session={session} /></dd>
-              </div>
-            </dl>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink">
+            <span>姓名：{MOCK_CANDIDATE.name}</span>
+            <span>應試座位：{MOCK_CANDIDATE.seat}</span>
+          </p>
           <div className="flex flex-col items-end gap-2">
             <div className="flex flex-wrap justify-end gap-2">
               {phase === "exam" ? (
@@ -1327,15 +1314,6 @@ function ExamRunner({
           onCancel={() => setDialog(null)}
         />
       )}
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex items-baseline gap-1">
-      <dt>{label}：</dt>
-      <dd className="font-bold text-incorrect">{value}</dd>
     </div>
   );
 }

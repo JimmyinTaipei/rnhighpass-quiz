@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowLeft, House } from "lucide-react";
-import { cameFromSite } from "@/lib/nav-history";
 import { Button } from "@/components/ui/primitives";
 import { Dialog } from "@/components/ui/overlays";
 import { getLeaveGuard, type LeaveGuard } from "@/lib/mock-exam/leave-guard";
@@ -14,18 +14,22 @@ import { getLeaveGuard, type LeaveGuard } from "@/lib/mock-exam/leave-guard";
  * - 其他時候直接返回站內上一頁或目標頁
  */
 export function HomeLink({ href, label, className, back = false }: { href: string; label: string; className?: string; back?: boolean }) {
+  const pathname = usePathname();
   const [dialogKind, setDialogKind] = useState<LeaveGuard["kind"] | null>(null);
+  // 模擬考作答頁固定回模擬考列表（/mock-exam/select），不依瀏覽歷史跳去收藏本等無關頁（Muse #14）；
+  // 選單頁（/mock-exam/select）則固定回首頁（href）
+  const isSelectPage = pathname === "/mock-exam/select" || pathname === "/mock-exam";
+  const targetHref = back && !isSelectPage ? "/mock-exam/select" : href;
 
   const go = () => {
     getLeaveGuard()?.onConfirmLeave?.();
-    if (back && cameFromSite()) window.history.back();
-    else window.location.assign(href);
+    window.location.assign(targetHref);
   };
 
   return (
     <>
       <a
-        href={href}
+        href={targetHref}
         className={className}
         onClick={(e) => {
           if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -33,9 +37,6 @@ export function HomeLink({ href, label, className, back = false }: { href: strin
           if (guard?.shouldAsk()) {
             e.preventDefault();
             setDialogKind(guard.kind ?? "unsaved_result");
-          } else if (back && cameFromSite()) {
-            e.preventDefault();
-            window.history.back();
           }
         }}
       >
