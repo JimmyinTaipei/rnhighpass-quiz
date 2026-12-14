@@ -147,6 +147,9 @@ test("牌價、思考、空正文、截斷（快速 1,200 字／仔細 3,000 字
   assert.equal(AI_MODELS.careful.estimatedSeconds, 10);
   assert.match(systemFor("fast"), /300～500 字/);
   assert.match(systemFor("careful"), /不設固定字數上限/);
+  assert.match(systemFor("fast"), /Markdown 表格/);
+  assert.match(systemFor("careful"), /Markdown 表格/);
+  assert.match(systemFor("fast"), /不使用程式碼框或圖片/);
   const fastOver = parseReply("fast", {
     candidates: [{ content: { parts: [{ thought: true, text: "hidden" }, { text: "問".repeat(1201) }] } }],
     usageMetadata: { promptTokenCount: 1500, thoughtsTokenCount: 1024, candidatesTokenCount: 700 },

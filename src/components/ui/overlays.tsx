@@ -186,6 +186,52 @@ interface SheetProps {
 export function Sheet({ open, onClose, title, children, footer, subheader, container }: SheetProps) {
   const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
   const id = useId();
+
+  // iPad／手機虛擬鍵盤彈出時，以 visualViewport 縮放面板高度，避免抽屜底部的儲存／取消鈕被鍵盤遮住
+  useEffect(() => {
+    if (!mounted) return;
+    const dialog = ref.current;
+    const vv = window.visualViewport;
+    if (!dialog || !vv) return;
+    const clear = () => {
+      dialog.style.top = "";
+      dialog.style.bottom = "";
+      dialog.style.height = "";
+      dialog.style.maxHeight = "";
+    };
+    const sync = () => {
+      const keyboardInset = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      const keyboardOpen = keyboardInset > 80 || window.innerHeight - vv.height > 80;
+      if (!keyboardOpen) {
+        clear();
+        return;
+      }
+      const isSide = window.matchMedia("(min-width: 48rem)").matches;
+      const height = Math.max(200, Math.round(vv.height));
+      if (isSide) {
+        dialog.style.top = `${Math.max(0, Math.round(vv.offsetTop))}px`;
+        dialog.style.bottom = "";
+        dialog.style.height = `${height}px`;
+        dialog.style.maxHeight = `${height}px`;
+      } else {
+        dialog.style.top = "";
+        dialog.style.bottom = `${keyboardInset}px`;
+        dialog.style.height = "";
+        dialog.style.maxHeight = `${Math.max(200, height - 16)}px`;
+      }
+    };
+    sync();
+    vv.addEventListener("resize", sync);
+    vv.addEventListener("scroll", sync);
+    window.addEventListener("resize", sync);
+    return () => {
+      vv.removeEventListener("resize", sync);
+      vv.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      clear();
+    };
+  }, [mounted, ref]);
+
   if (!mounted) return null;
   return createPortal(
     <dialog ref={ref} aria-labelledby={id} data-closing={closing || undefined} className="ui-sheet on-white bg-card text-ink shadow-pop" {...handlers}>

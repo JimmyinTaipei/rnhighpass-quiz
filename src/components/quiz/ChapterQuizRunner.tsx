@@ -1899,21 +1899,15 @@ function ChapterQuizRunnerInner({
       onClick={toggleCurrentUnsure}
       title="不確定（快捷鍵 U）"
       className={cn(
-        "group -my-1.5 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center rounded-full text-meta whitespace-nowrap",
+        "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-meta whitespace-nowrap transition-colors duration-(--dur-fast) after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
         FOCUS,
+        isCurrentUnsure
+          ? "border border-warning bg-warning-bg font-medium text-warning-ink"
+          : "border border-line bg-card text-ink hover:bg-hover",
       )}
     >
-      <span
-        className={cn(
-          "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors duration-(--dur-fast)",
-          isCurrentUnsure
-            ? "border border-warning bg-warning-bg font-medium text-warning-ink"
-            : "border border-line bg-card text-ink group-hover:bg-hover",
-        )}
-      >
-        <HelpCircle size={14} aria-hidden />
-        不確定
-      </span>
+      <HelpCircle size={14} aria-hidden />
+      不確定
     </button>
   ) : null;
 

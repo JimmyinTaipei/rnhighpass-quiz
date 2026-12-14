@@ -139,7 +139,7 @@ export function ZoomableFigureImage({
   }, [open, zoomIndex, changeZoom]);
 
   const toolButton =
-    "flex h-9 min-w-9 items-center justify-center rounded-btn px-2 text-lightbox-ink/90 transition-colors hover:bg-lightbox-ink/15 disabled:opacity-40 disabled:hover:bg-transparent";
+    "flex h-9 min-w-9 items-center justify-center rounded-btn px-2 text-lightbox-ink/90 transition-colors hover:bg-lightbox-ink/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lightbox-ink disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
     <>

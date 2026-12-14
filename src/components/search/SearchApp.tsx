@@ -415,7 +415,7 @@ export function SearchApp({
                 type="button"
                 aria-label="清除關鍵字"
                 onClick={() => { setText(""); setQ(""); setQueryTruncated(false); input.current?.focus(); }}
-                className={cn("absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-hover", FOCUS)}
+                className={cn("absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-btn text-ink-muted hover:bg-hover", FOCUS)}
               >
                 <X size={16} aria-hidden />
               </button>

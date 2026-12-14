@@ -4,7 +4,6 @@ import { ComingSoon } from "@/components/learn/ComingSoon";
 import { OrganGroups } from "@/components/learn/OrganGroups";
 import { LearnBrowseMenu } from "@/components/learn/LearnBrowseMenu";
 import { SearchBox } from "@/components/search/SearchBox";
-import { BackButton } from "@/components/shell/TitleBack";
 import { PageHeader } from "@/components/ui/page";
 import { byExamCount } from "@/lib/knowledge";
 import { groupByOrgan } from "@/lib/knowledge/grouping";
@@ -31,7 +30,6 @@ export default async function LearnPedsPage(props: PageProps<"/learn/peds">) {
   const articles = pedsArticles();
   return (
     <div>
-      <BackButton show="hidden md:block lg:hidden" className="mb-2" />
       <PageHeader
         hideBack
         subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}

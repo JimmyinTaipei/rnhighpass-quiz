@@ -18,10 +18,10 @@ export function PageHeader({ title, subtitle, description, actions, meta, size =
     <header className={cn("mb-6 flex flex-col items-start", className)}>
       {!hideBack && <TitleBack className="mb-1" />}
       <div className="w-full min-w-0">
-        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere]", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>
-          {/* max-w-full：窄螢幕兩顆鈕放不下時換行，不要擠出畫面 */}
-          {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 sm:flex-nowrap">
+          <h1 className={cn("min-w-0 font-bold text-ink-strong [overflow-wrap:anywhere] sm:flex-1", size === "hero" ? "text-hero" : "text-display")}>{title}</h1>
+          {/* max-w-full：手機窄螢幕（<640px）折到下一排；sm／768px 以上與電腦版統一靠右排列 */}
+          {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div>}
         </div>
         {subtitle && <p className="mt-0.5 text-ui text-ink-muted">{subtitle}</p>}
         {meta && <div className="mt-1 text-meta text-ink-muted">{meta}</div>}

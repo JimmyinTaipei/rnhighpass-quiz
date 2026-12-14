@@ -251,9 +251,10 @@ function Panels({
               <>
                 筆記
                 {store.has(id) && (
-                  <span className="ml-1 text-blue-accent" aria-label="已有筆記">
-                    •
-                  </span>
+                  <>
+                    <span className="ml-1.5 inline-block size-2.5 shrink-0 rounded-full bg-blue-deep" aria-hidden />
+                    <span className="sr-only">（已有筆記）</span>
+                  </>
                 )}
               </>
             ),

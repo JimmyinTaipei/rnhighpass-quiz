@@ -20,7 +20,18 @@ import {
   IndentDecrease,
 } from "lucide-react";
 import { Button, IconButton, Select, Textarea } from "@/components/ui/primitives";
-import { blockPattern, parseNote, plainNote, serializeNote, type Color, type Line } from "@/lib/notes/format";
+import {
+  blockPattern,
+  indentPrefix,
+  listPrefixInfo,
+  MAX_INDENT_LEVEL,
+  nextListPrefix,
+  parseNote,
+  plainNote,
+  serializeNote,
+  type Color,
+  type Line,
+} from "@/lib/notes/format";
 import { ColorMenu } from "./ColorMenu";
 import { DiscardDraftDialog } from "./DraftGuards";
 import { block, noteInk } from "./NoteBody";
@@ -33,8 +44,30 @@ const schema = new Schema({
       attrs: { prefix: { default: "" } },
       toDOM(n) {
         const { tag, style, number } = block(n.attrs.prefix);
-        return [tag, { class: style, "data-number": number }, 0];
+        const attrs: Record<string, string> = {};
+        if (style) attrs.class = style;
+        if (n.attrs.prefix) attrs["data-prefix"] = n.attrs.prefix;
+        if (number) attrs["data-number"] = number;
+        return [tag, attrs, 0];
       },
+      parseDOM: [
+        {
+          tag: "p, h1, h2, h3, blockquote",
+          getAttrs(dom) {
+            if (!(dom instanceof HTMLElement)) return { prefix: "" };
+            const explicit = dom.getAttribute("data-prefix");
+            if (explicit !== null) return { prefix: explicit };
+            const num = dom.getAttribute("data-number");
+            if (num) return { prefix: num + " " };
+            const tag = dom.tagName.toLowerCase();
+            if (tag === "h1") return { prefix: "# " };
+            if (tag === "h2") return { prefix: "## " };
+            if (tag === "h3") return { prefix: "### " };
+            if (tag === "blockquote") return { prefix: "> " };
+            return { prefix: "" };
+          },
+        },
+      ],
     },
     text: { inline: true },
   },
@@ -43,11 +76,32 @@ const schema = new Schema({
       attrs: { name: {} },
       toDOM(m) {
         const { className, color } = noteInk(m.attrs.name);
-        return ["span", color ? { style: "color:" + color } : { class: className }, 0];
+        return [
+          "span",
+          color
+            ? { style: "color:" + color, "data-note-color": m.attrs.name }
+            : { class: className, "data-note-color": m.attrs.name },
+          0,
+        ];
       },
+      parseDOM: [
+        {
+          tag: "span[data-note-color]",
+          getAttrs(dom) {
+            const name = (dom as HTMLElement).getAttribute("data-note-color");
+            return name ? { name } : false;
+          },
+        },
+      ],
     },
-    italic: { toDOM: () => ["em", 0] },
-    bold: { toDOM: () => ["strong", 0] },
+    italic: {
+      toDOM: () => ["em", 0],
+      parseDOM: [{ tag: "em" }, { tag: "i" }],
+    },
+    bold: {
+      toDOM: () => ["strong", 0],
+      parseDOM: [{ tag: "strong" }, { tag: "b" }],
+    },
   },
 });
 
@@ -97,21 +151,44 @@ function setPrefix(prefix: string): Command {
   };
 }
 
+function indentList(delta: 1 | -1): Command {
+  return (state, dispatch) => {
+    const { from, to } = state.selection;
+    let hasList = false;
+    let changed = false;
+    const tr = state.tr;
+    state.doc.nodesBetween(from, to, (n, pos) => {
+      if (!n.isTextblock) return;
+      const prefix: string = n.attrs.prefix;
+      if (!listPrefixInfo(prefix)) return;
+      hasList = true;
+      const next = indentPrefix(prefix, delta);
+      if (next !== prefix) {
+        tr.setNodeMarkup(pos, undefined, { prefix: next });
+        changed = true;
+      }
+    });
+    if (!hasList) return false;
+    if (changed) dispatch?.(tr);
+    return true;
+  };
+}
+
 const exitBlock: Command = (state, dispatch) => {
   const { $from, empty } = state.selection;
   return empty && !$from.parentOffset && !!$from.parent.attrs.prefix && setPrefix("")(state, dispatch);
 };
 
 const nextLine: Command = (state, dispatch) => {
-  const { $from, empty, from } = state.selection;
+  const { $from, $to, empty } = state.selection;
   const prefix: string = $from.parent.attrs.prefix;
-  if (!prefix || !empty) return false;
-  if (!$from.parent.content.size) return exitBlock(state, dispatch);
-  const next = prefix.startsWith("#")
-    ? ""
-    : prefix.replace(/\d+/, (n) => String(Math.min(999999999, Number(n) + 1)));
+  if (!prefix) return false;
+  if (empty && !$from.parent.content.size) return exitBlock(state, dispatch);
+  if (!$from.sameParent($to)) return false;
+  const next = nextListPrefix(prefix);
+  const tr = empty ? state.tr : state.tr.deleteSelection();
   dispatch?.(
-    state.tr.split(from, 1, [{ type: schema.nodes.paragraph, attrs: { prefix: next } }]).scrollIntoView(),
+    tr.split(tr.selection.from, 1, [{ type: schema.nodes.paragraph, attrs: { prefix: next } }]).scrollIntoView(),
   );
   return true;
 };
@@ -119,7 +196,7 @@ const nextLine: Command = (state, dispatch) => {
 const rules = [
   new InputRule(new RegExp(blockPattern.source + "$"), (state, match, start, end) => {
     const pos = state.doc.resolve(start);
-    if (pos.parentOffset) return null;
+    if (pos.parentOffset || pos.parent.attrs.prefix) return null;
     return state.tr.delete(start, end).setNodeMarkup(pos.before(), undefined, { prefix: match[0] });
   }),
   new InputRule(/(?<![\\*])(\*{1,2})([^*]+)\1$/, (state, match, start, end) => {
@@ -172,11 +249,48 @@ export default function Editor({
   draftRef?: RefObject<string>;
   children?: ReactNode;
 }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const actionBarRef = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const [body, setBody] = useState(initial);
   const [raw, setRaw] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [inDialog, setInDialog] = useState(false);
+  const [kbInset, setKbInset] = useState(0);
+
+  // iPad／手機虛擬鍵盤彈出時，保持編輯器底部「取消／儲存」列在可視區上方；
+  // 抽屜（<dialog>）內由 Sheet 自身縮放高度，頁面內編輯器則依 visualViewport 抬高 sticky 底距。
+  useEffect(() => {
+    const insideDialog = Boolean(wrapRef.current?.closest("dialog"));
+    setInDialog(insideDialog);
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const ensureActionVisible = () => {
+      const wrap = wrapRef.current;
+      const bar = actionBarRef.current;
+      if (!wrap || !bar || !wrap.contains(document.activeElement)) return;
+      const visibleBottom = vv.offsetTop + vv.height;
+      const rect = bar.getBoundingClientRect();
+      if (rect.bottom > visibleBottom + 4 || rect.top < vv.offsetTop) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        bar.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    };
+    const sync = () => {
+      const inset = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      const open = inset > 80 || window.innerHeight - vv.height > 80;
+      setKbInset(!insideDialog && open ? inset : 0);
+      if (open) requestAnimationFrame(ensureActionVisible);
+    };
+    sync();
+    vv.addEventListener("resize", sync);
+    vv.addEventListener("scroll", sync);
+    return () => {
+      vv.removeEventListener("resize", sync);
+      vv.removeEventListener("scroll", sync);
+    };
+  }, []);
 
   const dirty = body !== initial || extraDirty;
   useEffect(() => {
@@ -216,6 +330,8 @@ export default function Editor({
             "Mod-b": bold,
             "Mod-i": italic,
             Enter: nextLine,
+            Tab: indentList(1),
+            "Shift-Tab": indentList(-1),
             Backspace: chainCommands(undoInputRule, exitBlock),
             "Shift-Enter": baseKeymap.Enter,
           }),
@@ -296,7 +412,23 @@ export default function Editor({
 
   const left = max - new TextEncoder().encode(body).length;
   return (
-    <div className="space-y-2" onKeyDown={(e) => e.stopPropagation()}>
+    <div
+      ref={wrapRef}
+      className="space-y-2"
+      onKeyDown={(e) => e.stopPropagation()}
+      onFocusCapture={() => {
+        const vv = window.visualViewport;
+        const bar = actionBarRef.current;
+        if (!vv || !bar) return;
+        requestAnimationFrame(() => {
+          const rect = bar.getBoundingClientRect();
+          if (rect.bottom > vv.offsetTop + vv.height + 4) {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            bar.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+          }
+        });
+      }}
+    >
       <div className="@container rounded-btn border border-line-strong bg-card focus-within:border-blue-accent">
         <Toolbar busy={busy} raw={raw} active={active} run={apply} toggleMode={toggleMode} />
         {raw && (
@@ -319,7 +451,14 @@ export default function Editor({
         </p>
       )}
       {children}
-      <div className="flex justify-end gap-2">
+      <div
+        ref={actionBarRef}
+        style={kbInset > 0 ? { bottom: kbInset } : undefined}
+        className={
+          "sticky z-10 flex justify-end gap-2 border-t border-line bg-card py-2" +
+          (inDialog ? " bottom-0" : " bottom-(--chrome-bottom)")
+        }
+      >
         <Button
           variant="plain"
           disabled={busy}
@@ -375,16 +514,17 @@ function Toolbar({
     run(command);
   }
   const { prefix } = active;
-  const numbered = /\d/.test(prefix);
-  const bullet = /[-*]/.test(prefix);
+  const listInfo = listPrefixInfo(prefix);
+  const numbered = listInfo?.kind === "ordered";
+  const bullet = listInfo?.kind === "bullet";
+  const indentLevel = listInfo?.level ?? 0;
   const quote = prefix === "> ";
-  const nested = prefix.startsWith(" ");
 
-  const tool = (label: string, command: Command, on: boolean, icon: ReactNode) => (
+  const tool = (label: string, command: Command, on: boolean, icon: ReactNode, disabled = false) => (
     <IconButton
       key={label}
       label={label}
-      disabled={busy}
+      disabled={busy || disabled}
       pressed={on}
       className="size-11 after:inset-0"
       onMouseDown={(e) => e.preventDefault()}
@@ -411,13 +551,12 @@ function Toolbar({
       </Select>
       {tool("編號列點", setPrefix(numbered ? "" : "1. "), numbered, <ListOrdered size={18} />)}
       {tool("引用", setPrefix(quote ? "" : "> "), quote, <Quote size={18} />)}
-      {(bullet || numbered) &&
-        tool(
-          nested ? "減少縮排" : "增加縮排",
-          setPrefix(nested ? prefix.trimStart() : "  " + prefix),
-          nested,
-          nested ? <IndentDecrease size={18} /> : <IndentIncrease size={18} />,
-        )}
+      {(bullet || numbered) && (
+        <>
+          {tool("減少縮排", indentList(-1), false, <IndentDecrease size={18} />, indentLevel <= 0)}
+          {tool("增加縮排", indentList(1), false, <IndentIncrease size={18} />, indentLevel >= MAX_INDENT_LEVEL)}
+        </>
+      )}
     </>
   );
   return (

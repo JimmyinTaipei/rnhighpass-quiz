@@ -6,7 +6,39 @@ export type Color = Preset | Hex;
 export type Run = { text: string; bold?: boolean; italic?: boolean; color?: Color };
 // 保留原始列點符號、縮排與序號，切換原文模式時不重排
 export type Line = { prefix: string; runs: Run[] };
-export const blockPattern = /^(?:#{1,3}|>|(?: {2}| {4})?(?:[-*]|\d{1,9}\.)) /;
+export const MAX_INDENT_LEVEL = 4;
+export const blockPattern = /^(?:#{1,3}|>|(?: {2}){0,4}(?:[-*]|\d{1,9}\.)) /;
+
+export function listPrefixInfo(prefix: string): {
+  level: number;
+  kind: "bullet" | "ordered";
+  marker: string;
+} | null {
+  const m = /^((?: {2}){0,4})([-*]|\d{1,9}\.) $/.exec(prefix);
+  if (!m) return null;
+  return {
+    level: m[1].length / 2,
+    kind: m[2] === "-" || m[2] === "*" ? "bullet" : "ordered",
+    marker: m[2],
+  };
+}
+
+export function indentPrefix(prefix: string, delta: 1 | -1): string {
+  const info = listPrefixInfo(prefix);
+  if (!info) return prefix;
+  const nextLevel = Math.max(0, Math.min(MAX_INDENT_LEVEL, info.level + delta));
+  return "  ".repeat(nextLevel) + info.marker + " ";
+}
+
+export function nextListPrefix(prefix: string): string {
+  if (!prefix || prefix.startsWith("#")) return "";
+  const info = listPrefixInfo(prefix);
+  if (info?.kind === "ordered") {
+    const nextNum = Math.min(999999999, Number(info.marker.slice(0, -1)) + 1);
+    return "  ".repeat(info.level) + nextNum + ". ";
+  }
+  return prefix;
+}
 
 export function normalizeHex(value: string): Hex | undefined {
   if (!/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(value)) return;
@@ -57,11 +89,125 @@ export function parseNote(body: string): Line[] {
   return body.split(/\r\n?|\n/).map((line) => {
     const delimiter = /^ *```/.test(line);
     if (delimiter) fence = !fence;
-    if (delimiter || fence || /^\s*\|.*\|\s*$/.test(line))
+    if (delimiter || fence || isPipeRow(line))
       return { prefix: "", runs: line ? [{ text: line }] : [] };
     const prefix = line.match(blockPattern)?.[0] ?? "";
     return { prefix, runs: parseRuns(line.slice(prefix.length)) };
   });
+}
+
+export type TableAlign = "left" | "center" | "right" | null;
+export type NoteTable = {
+  headers: Run[][];
+  alignments: TableAlign[];
+  rows: Run[][][];
+};
+export type NoteBlock =
+  | { kind: "line"; line: Line }
+  | { kind: "table"; table: NoteTable };
+
+function isPipeRow(line: string): boolean {
+  return /^\s*\|.*\|\s*$/.test(line);
+}
+
+function splitTableCells(line: string): string[] {
+  const trimmed = line.trim();
+  const inner = trimmed.slice(1, -1);
+  const cells: string[] = [];
+  let cur = "";
+  let inCode = false;
+  let braceDepth = 0;
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i];
+    if (ch === "\\" && inner[i + 1] === "|") {
+      cur += "|";
+      i++;
+    } else if (ch === "`") {
+      inCode = !inCode;
+      cur += ch;
+    } else if (!inCode && ch === "{") {
+      braceDepth++;
+      cur += ch;
+    } else if (!inCode && ch === "}" && braceDepth > 0) {
+      braceDepth--;
+      cur += ch;
+    } else if (!inCode && braceDepth === 0 && ch === "|") {
+      cells.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function parseTableSeparator(line: string, expectedCols: number): TableAlign[] | null {
+  if (!isPipeRow(line) || expectedCols === 0) return null;
+  const cells = splitTableCells(line);
+  if (cells.length !== expectedCols) return null;
+  const pattern = expectedCols === 1 ? /^:?-{3,}:?$/ : /^:?-{1,}:?$/;
+  const aligns: TableAlign[] = [];
+  for (const cell of cells) {
+    if (!pattern.test(cell)) return null;
+    const left = cell.startsWith(":");
+    const right = cell.endsWith(":");
+    aligns.push(left && right ? "center" : right ? "right" : left ? "left" : null);
+  }
+  return aligns;
+}
+
+function parseTableCell(cell: string): Run[] {
+  return parseRuns(cell.replace(/<br\s*\/?>/gi, "\n"));
+}
+
+/** 閱讀端解析：保留逐行結構，並將標準 Markdown 表格（表頭＋分隔列＋資料列）轉成結構化表格區塊 */
+export function parseNoteBlocks(body: string): NoteBlock[] {
+  const rawLines = body.split(/\r\n?|\n/);
+  const blocks: NoteBlock[] = [];
+  let fence = false;
+
+  for (let i = 0; i < rawLines.length; i++) {
+    const raw = rawLines[i];
+    const delimiter = /^ *```/.test(raw);
+    if (delimiter) fence = !fence;
+    if (delimiter || fence) {
+      blocks.push({ kind: "line", line: { prefix: "", runs: raw ? [{ text: raw }] : [] } });
+      continue;
+    }
+
+    if (isPipeRow(raw) && i + 1 < rawLines.length) {
+      const headerCells = splitTableCells(raw);
+      const alignments = parseTableSeparator(rawLines[i + 1], headerCells.length);
+      if (alignments) {
+        const headers = headerCells.map(parseTableCell);
+        const rows: Run[][][] = [];
+        let j = i + 2;
+        while (j < rawLines.length && !/^ *```/.test(rawLines[j]) && isPipeRow(rawLines[j])) {
+          const cells = splitTableCells(rawLines[j]);
+          const normalized: Run[][] = [];
+          for (let c = 0; c < headers.length; c++) {
+            normalized.push(c < cells.length ? parseTableCell(cells[c]) : []);
+          }
+          rows.push(normalized);
+          j++;
+        }
+        blocks.push({ kind: "table", table: { headers, alignments, rows } });
+        i = j - 1;
+        continue;
+      }
+    }
+
+    if (isPipeRow(raw)) {
+      blocks.push({ kind: "line", line: { prefix: "", runs: raw ? [{ text: raw }] : [] } });
+      continue;
+    }
+
+    const prefix = raw.match(blockPattern)?.[0] ?? "";
+    blocks.push({ kind: "line", line: { prefix, runs: parseRuns(raw.slice(prefix.length)) } });
+  }
+
+  return blocks;
 }
 
 export function serializeNote(lines: Line[]): string {

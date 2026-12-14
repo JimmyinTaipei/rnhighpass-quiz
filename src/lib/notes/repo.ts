@@ -270,6 +270,107 @@ export async function changeMeta(
   return { ok: true, meta } as const;
 }
 
+export type RestoreInput = {
+  target_type: NoteType;
+  target_id: string;
+  body: string;
+  title?: string | null;
+  subject: string | null;
+  pinned?: 0 | 1;
+  bg_color?: Background | null;
+  ai_generated?: 0 | 1;
+};
+
+/** 刪除後即時復原：重新建立筆記並還原標題、科目、置頂、背景色與 AI 標記，額度檢查放進同一個 INSERT */
+export async function restore(db: D1Database, user: string, input: RestoreInput) {
+  const type = input.target_type;
+  const pinned = input.pinned ? 1 : 0;
+  const aiGenerated = input.ai_generated ? 1 : 0;
+  const bgColor = input.bg_color ?? null;
+  if (bgColor !== null && (typeof bgColor !== "string" || !Object.hasOwn(backgrounds, bgColor))) {
+    return { ok: false, reason: "bad_target" } as const;
+  }
+  let target = "";
+  let subject: string | null = null;
+  let title: string | null = null;
+  if (type === "free") {
+    const rawTitle = input.title ?? "";
+    if (
+      input.target_id !== "" ||
+      typeof rawTitle !== "string" ||
+      Array.from(rawTitle).length > 80 ||
+      /[\r\n\0]/.test(rawTitle)
+    ) {
+      return { ok: false, reason: "bad_title" } as const;
+    }
+    if (input.subject !== null && !(await staticSource.getSubjects()).some((s) => s.id === input.subject)) {
+      return { ok: false, reason: "bad_subject" } as const;
+    }
+    title = rawTitle.trim() || null;
+    subject = input.subject;
+  } else {
+    const resolved = await resolveTarget(type, input.target_id);
+    if (!resolved) return { ok: false, reason: "bad_target" } as const;
+    target = resolved.id;
+    subject = resolved.subject;
+  }
+  const limits = await limitsFor(db, user);
+  if (typeof input.body !== "string" || new TextEncoder().encode((title ?? "") + input.body).length > limits.max) {
+    return { ok: false, reason: "too_long" } as const;
+  }
+  if (!plainNote(input.body).trim()) return { ok: false, reason: "empty" } as const;
+  const blob = await gzip(input.body);
+  const size = blob.byteLength;
+  const now = Date.now();
+  const used = "COALESCE((SELECT bytes FROM note_usage WHERE user_id = ?),0)";
+  const write = db
+    .prepare(
+      `INSERT INTO notes(id,user_id,target_type,target_id,subject,body_gz,body_bytes,ai_generated,created_at,updated_at,title,pinned,bg_color)
+       SELECT ?,?,?,?,?,?,?,?,?,?,?,?,? WHERE ${used} + ? <= ?
+       RETURNING id,created_at,updated_at,ai_generated,pinned,bg_color`,
+    )
+    .bind(
+      crypto.randomUUID(),
+      user,
+      type,
+      target,
+      subject,
+      blob,
+      size,
+      aiGenerated,
+      now,
+      now,
+      title,
+      pinned,
+      bgColor,
+      user,
+      size,
+      limits.quota,
+    );
+  const [changed, summary] = await db.batch<
+    Counts & Pick<Note, "id" | "created_at" | "updated_at" | "ai_generated" | "pinned" | "bg_color">
+  >([write, usageQuery(db, user)]);
+  const current = usage(limits, summary.results[0]);
+  const row = changed.results[0];
+  if (!row) {
+    return { ok: false, reason: "quota", usage: current, remaining: estimate(current).remaining } as const;
+  }
+  const note: Note = {
+    bg_color: row.bg_color,
+    pinned: row.pinned,
+    title,
+    id: row.id,
+    target_type: type,
+    ai_generated: row.ai_generated,
+    target_id: target,
+    subject,
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+    body: input.body,
+  };
+  return { ok: true, note, usage: current } as const;
+}
+
 export async function remove(db: D1Database, user: string, id: string, type: NoteType = "question") {
   const [deleted,summary] = await db.batch<Counts>([
     db.prepare("DELETE FROM notes WHERE user_id = ? AND id=? AND target_type=? RETURNING id").bind(user,id,type),

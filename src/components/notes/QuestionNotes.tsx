@@ -9,7 +9,7 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Button, LinkButton } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
-import { deleteNote, saveNote, updateNoteMeta } from "@/lib/notes/actions";
+import { deleteNote, restoreNote, saveNote, updateNoteMeta } from "@/lib/notes/actions";
 import type { NoteType } from "@/lib/notes/sources";
 import { byPriority } from "@/lib/notes/collection";
 import type { MetaChange, Note } from "@/lib/notes/repo";
@@ -63,6 +63,10 @@ export default function QuestionNotes({
   const [error, setError] = useState("");
   const [attempt, retry] = useState(0);
   const draftRef = useRef("");
+  const viewerRef = useRef(viewer);
+  useEffect(() => {
+    viewerRef.current = viewer;
+  }, [viewer]);
   const toast = useToast();
   useEffect(() => {
     onBusyChange?.(busy);
@@ -249,6 +253,7 @@ export default function QuestionNotes({
     }
     setBusy(true);
     try {
+      const deletedNote = notes.find((n) => n.id === deleting);
       const result = store.preview
         ? { ok: true as const, usage: { ...usage, count: usage.count - 1, bytes: Math.max(0, usage.bytes - 250) } }
         : await deleteNote(type, deleting, store.owner);
@@ -265,7 +270,72 @@ export default function QuestionNotes({
         result.usage,
         type,
       );
-      toast("已刪除筆記");
+      if (deletedNote) {
+        const deletedOwner = store.owner;
+        const snapshot = {
+          target_type: deletedNote.target_type,
+          target_id: deletedNote.target_id,
+          body: deletedNote.body,
+          title: deletedNote.title ?? null,
+          subject: deletedNote.subject,
+          pinned: deletedNote.pinned,
+          bg_color: deletedNote.bg_color ?? null,
+          ai_generated: deletedNote.ai_generated,
+        };
+        let restoredOnce = false;
+        toast("已刪除筆記", {
+          action: {
+            label: "復原",
+            run: () => {
+              if (restoredOnce) return;
+              restoredOnce = true;
+              if (store.preview) {
+                void store.load(id, type).then((latest) => {
+                  const merged = latest.some((n) => n.id === deletedNote.id) ? latest : [...latest, deletedNote];
+                  store.update(id, merged, usage, type);
+                  toast("已復原筆記");
+                });
+                return;
+              }
+              const currentViewer = viewerRef.current;
+              if (currentViewer.loading) {
+                toast(ACCOUNT_UNKNOWN_NOTE_COPY, { tone: "error" });
+                return;
+              }
+              if (!deletedOwner || deletedOwner === "guest" || currentViewer.userId !== deletedOwner) {
+                toast("登入帳號已變更，無法復原筆記", { tone: "error" });
+                return;
+              }
+              void restoreNote(snapshot, deletedOwner)
+                .then(async (res) => {
+                  if (!res.ok) {
+                    if (res.reason === "account_changed") {
+                      toast("登入帳號已變更，無法復原筆記", { tone: "error" });
+                    } else if (res.reason === "quota") {
+                      toast("筆記空間已滿，無法復原", { tone: "error" });
+                    } else {
+                      toast("無法復原筆記，請稍後再試", { tone: "error" });
+                    }
+                    return;
+                  }
+                  try {
+                    const latest = await store.load(id, type);
+                    const merged = latest.some((n) => n.id === res.note.id) ? latest : [...latest, res.note];
+                    store.update(id, merged, res.usage, type);
+                  } catch {
+                    store.reload(id, type);
+                  }
+                  toast("已復原筆記");
+                })
+                .catch(() => {
+                  toast("無法復原筆記，請確認網路連線後再試", { tone: "error" });
+                });
+            },
+          },
+        });
+      } else {
+        toast("已刪除筆記");
+      }
       setError("");
     } catch {
       setError("無法刪除，請確認登入和網路連線後再試");

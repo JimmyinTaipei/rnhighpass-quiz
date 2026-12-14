@@ -8,7 +8,6 @@ import { FilterSheet } from "@/components/learn/FilterSheet";
 import { OrganGroups } from "@/components/learn/OrganGroups";
 import { LearnBrowseMenu } from "@/components/learn/LearnBrowseMenu";
 import { SearchBox } from "@/components/search/SearchBox";
-import { BackButton } from "@/components/shell/TitleBack";
 import { Segmented } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, Chip, EmptyState, LinkButton, SectionTitle } from "@/components/ui/primitives";
@@ -85,7 +84,6 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
       a.system === id ? undefined : `主分類:${getDomain(a.system)?.name ?? a.system}`;
     return (
       <div>
-        <BackButton show="hidden md:block lg:hidden" className="mb-2" />
         <PageHeader
           hideBack
           subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}
@@ -134,7 +132,6 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
 
   return (
     <div>
-      <BackButton show="hidden md:block lg:hidden" className="mb-2" />
       <PageHeader
         hideBack
         subtitle={`知識庫・${DOMAIN_KIND_LABELS[domain.kind]}`}

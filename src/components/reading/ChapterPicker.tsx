@@ -117,7 +117,7 @@ export function ChapterPicker({
             type="button"
             aria-label="關閉提示"
             onClick={dismissHint}
-            className="-my-2.5 -mr-2 flex min-h-(--tap) min-w-(--tap) shrink-0 items-center justify-center rounded-full text-subj-ink/80 hover:bg-subj-mid hover:text-subj-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-subj-accent"
+            className="-my-2.5 -mr-2 flex min-h-(--tap) min-w-(--tap) shrink-0 items-center justify-center rounded-btn text-subj-ink/80 hover:bg-subj-mid hover:text-subj-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-subj-accent"
           >
             <X size={13} aria-hidden />
           </button>
