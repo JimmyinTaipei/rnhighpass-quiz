@@ -60,12 +60,12 @@
 
 > `notes-table-ui-polish`（2026-12-14 A：已合併，分支 neon-notes-table-ui-polish，commit `455e63c3`，已通過 A 獨立審查並移除 worktree）[製作回報](reports/report-notes-table-ui-polish.md)
 
-### 第四階段：知識庫螢光筆（[notes-phase-4](notes-phase-4.md)，提前 DEV 實測、不急公開；`0003_highlights.sql` 已於 12-13 核准）
-- [ ] `K3-b0`：定位設計與文章修改測試（必 A 審）（12-14 Codex D：待審，分支 phase4-k3-b0，commit c363a21e，卡在 A 獨立審查）
-- [ ] `K3-b1`：知識庫正文選字與四色螢光原型（12-14 Codex D：待審，分支 phase4-k3-b1，commit a1d3c32a，卡在 A 抽查）
-- [ ] `K3-b2`：永久儲存、跨裝置同步、共用 1 MiB 額度（必 A 審）（12-14 Codex D：待審，分支 phase4-k3-b2，commit d5b331fd，卡在 A 獨立審查）
-- [ ] `K3-b3`：清除、復原、隱藏與 orphan 安全清單（12-14 Codex D：待審，分支 phase4-k3-b3，commit a9fdcada，卡在 A 抽查）
-- [ ] `K3-b4`：選字加入筆記（12-14 Codex D：待審，分支 phase4-k3-b4，commit 947e758a，卡在 A 抽查）
+### 第四階段：知識庫螢光筆（[notes-phase-4](notes-phase-4.md)，提前 DEV 實測、不急公開；`0003_highlights.sql` 已於 12-13 核准，**部署前必先套遠端 D1 `0003`**）
+- [x] `K3-b0`：定位設計與文章修改測試（必 A 審）（12-14 A：已合併，commit `c363a21e`，A 獨立審查通過）
+- [x] `K3-b1`：知識庫正文選字與四色螢光原型（12-14 A：已合併，commit `a1d3c32a`，預留 `U2-c3` 插槽）
+- [x] `K3-b2`：永久儲存、跨裝置同步、共用 1 MiB 額度（必 A 審）（12-14 A：已合併，commit `d5b331fd`，A 獨立審查通過；`NOTES_SCOPE_PUBLIC.highlight = false`）
+- [x] `K3-b3`：清除、復原、隱藏與 orphan 安全清單（12-14 A：已合併，commit `a9fdcada`）
+- [x] `K3-b4`：選字加入筆記（12-14 A：已合併，commit `947e758a`，已移除暫存 worktree）[整批回報](reports/report-batch-phase4.md)
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，提前 DEV 製作驗收、可延後公開）
@@ -82,7 +82,7 @@
 - [ ] **全站「匯出」功能檢查、自訂程度建議與固定模板定案**（目標 **2027-01-01 發布前**拍板搞定｜可交 Astra／Neon／Opus 盤點並提案，**須給使用者審閱模板與自訂程度後拍板**，再排製作）
 - [ ] D-4 後台改題同時存會互蓋（讀後整份寫回）、修改紀錄與待套用修改不在同一交易；只有站長一人，低優先
 - [ ] `database/scripts/lib/parse_chapters.py` 的 `parse_question_block` 遇圖片行清掉 `current` 導致 10 題掃描附圖題漏掉圖後選項原文（`fix-core-1` 已先補純字母選項，解析器修正另排 A 處理）
-- [ ] `scripts/test-spaced-review.ts:123` 既有舊斷言（「錯題管理」在「刷題」，實際已移至「我的」）待同步更新
+- [x] `scripts/test-spaced-review.ts:123` 既有舊斷言（「錯題管理」在「刷題」，實際已移至「我的」）已於 Phase 4 順手同步更新（`e18c64a5`）
 
 ## 七、外部審查與 Muse 三輪黑箱測試整合修正清單（12-14 全數完成並部署 `cc4dce01`）
 

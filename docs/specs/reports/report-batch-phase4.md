@@ -57,3 +57,8 @@
 `NOTES_SCOPE_PUBLIC.highlight = false`，K3-b5 未製作。A 請先獨立審查 b0 與 b2，包含 b4 的定位結果傳遞及抽屜用量變動。部署窗口若採用此版，須由 A 在啟用新版清除邏輯前確認 0003 已就緒，否則四表 batch 會失敗。無其他待決事項。
 
 D 的 3200 已關閉、.next 已清除，保留工作樹及本機 D1 供審查。未合併、未部署、未套遠端 migration。
+
+## 審查（A 獨立審查通過）
+
+- 審查人：A（2026-12-14 獨立審查 `K3-b0` 定位演算法、`K3-b2` D1 `0003_highlights.sql`／`highlights-repo.ts`／`highlights-actions.ts`／`deleteMyData` 與四色淺深色截圖全數通過並合併 `main`）
+- 審查重點：`highlights-anchor.ts` 嚴格不摺疊數字／單位／醫學符號、原段存在絕不跨段猜測、無法確定必回 orphan；`highlights-repo.ts` 完整白名單驗證＋色名長度差亦計入原子額度檢查＋`updated_at` 樂觀鎖；`NOTES_SCOPE_PUBLIC.highlight = false`；**提醒：下次部署前務必先對遠端 D1 套用 `0003_highlights.sql`**。
