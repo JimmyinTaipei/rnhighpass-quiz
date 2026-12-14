@@ -7,17 +7,16 @@
 
 ---
 
-## 一、現況核對（2026-12-13 main 程式碼與部署紀錄）
+## 一、現況核對（2026-12-14 深夜更新，線上版本 `2a501cdb`）
 
 舊文件（`personal-notes-plan.md`、`personal-notes-u1.md`、`notes-u2.md`）與實際程式及線上狀態有落差，接手者一律以下表為準：
 
 | 項目 | 實作狀態 | main 合併 | 線上部署 | 對外公開 | 說明 |
 | --- | --- | --- | --- | --- | --- |
-| U1 個人筆記（題目筆記、收藏本筆記分頁、額度、匯出 Markdown、D1 `0001_init.sql`、`deleteMyData` 清除）＋N-1 編輯器與自訂字色 | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`70c1cade`、`414ae1ca`） | ❌ 尚未公開 | `src/lib/notes/config.ts` 的 `NOTES_PUBLIC = false`，僅管理員 DEV 可用 |
-| U2a 題目 AI 問答（瀏覽器直連 Gemini Hydrogen MEDIUM / Neon HIGH、C 方案、使用須知、Neon 確認、本機預算、CSP Report-Only） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`577fa546`） | ❌ 尚未公開 | 尚無 `AI_PUBLIC` 開關，目前程式寫死 `admin && devMode`；待使用者真金鑰實測與 `CSP_ENFORCE` 評估 |
-| U2a-2 題目 AI 提示詞醫學面修正（送分、複數正解、更正題、附圖防臆測、臨床免責） | ✅ 已實作 | ✅ 已合併（`45d0f6d5`） | ⬜ 未部署 | ❌ 尚未公開 | 已通過 A 抽查，隨下次部署上線 |
-| L-1 筆記與 AI 開放準備 | ⬜ 尚未開工 | ❌ 未合併 | ❌ 未部署 | ❌ 尚未公開 | 舊清單原標「製作中」，但實際尚無 `codex-l1` 分支與 `-h` worktree；改依新版 [launch-open-notes-ai](launch-open-notes-ai.md) 與 [第一階段](notes-phase-1.md) 執行 |
-| 知識庫／表格／自由筆記／螢光筆／知識庫與表格 AI | ⬜ 尚未實作 | — | — | ❌ 尚未公開 | D1 `notes.target_type` 已預留 `'question','kb','table','free'`，但 `repo.ts` 目前僅開放 `'question'` |
+| 第一～三階段個人筆記（題目／知識庫／表格／自由筆記、置頂、四色背景、AI 轉存、空間管理、`0002_notes_meta.sql`、Markdown 表格渲染、4 層縮排、Undo 復原） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`2a501cdb`） | ✅ **已正式公開** | `7dcd4065` 起 `NOTES_PUBLIC = true` 且 `question`、`kb`、`table`、`free` 四種來源全開 |
+| 第一階段題目 AI 問答（U2a＋U2a-2＋L-1＋`ai-ux-polish`＋Markdown 表格輸出＋本機最近 10 題自動暫存） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`2a501cdb`） | 🔜 **下一版正式開放** | 12-14 使用者完成真金鑰實測並核准下一版切 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`（同版切 `CSP_ENFORCE = true`）；後續補 LaTeX（`$...$`）渲染與 `/guide/ai-key` 教學圖片 |
+| 第四階段：知識庫螢光筆（`K3-b0`～`K3-b4`，`0003_highlights.sql` 已核准） | ⬜ 尚未開工 | — | — | ❌ 尚未公開 | 優先度提高，提前設計與 DEV 實測，不急公開 |
+| 第五階段：知識庫與表格 AI（`U2-c0`～`U2-c4`） | ⬜ 尚未開工 | — | — | ❌ 尚未公開 | 提前 DEV 製作驗收，可延後公開 |
 
 ---
 

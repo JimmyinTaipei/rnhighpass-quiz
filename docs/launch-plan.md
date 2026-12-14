@@ -27,7 +27,7 @@
 
 | # | 什麼時候 | 誰 | 做什麼 | 狀態 |
 |---|---|---|---|---|
-| 4 | 現在 | 使用者＋A | **第一階段 `L-2` 驗收**：使用者真金鑰實測 U2a、正式站 CSP Console 驗證（決定 `CSP_ENFORCE`）；第二、三階段筆記一起驗收（18 歲與條款 12-13 已定案） | ⬜ |
+| 4 | 下一版即開 | A | **開放題目 AI＋結案 `L-2`**：使用者 12-14 已核准下一版開放題目 AI（`AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`），同版掃描 `fetch`/`WebSocket` 網域並切 `CSP_ENFORCE = true` 上預覽站實測（個人筆記第一～三階段已於 `7dcd4065` 正式公開） | ⬜ |
 | 7 | 現在可開 | A → Astra high → Neon medium | **發布前深度檢測 1A～1C**（只記錄，[交辦提示詞](specs/交辦提示詞.md) 第 1A～1C 節；另補跑 `check-links.mjs`）→ 修 → **E-3 操作走查**（含全新帳號與 UT 回歸）→ 修 | ⬜ |
 | 8 | 12/20 | A | **功能凍結**（保留原規定；12/20 後新需求／改善與第四、五階段 DEV 製作由 A 另行確認安排） | ⬜ |
 | 9 | 凍結後／不擋發布 | 待派（DEV 驗收） | **筆記第四階段**（`K3-b0`～`b4` 知識庫螢光筆，待拍板 `0003`）與 **第五階段**（`U2-c0`～`c4` 知識庫與表格 AI，提前 DEV 製作驗收、可延後公開） | ⬜ |
@@ -50,9 +50,8 @@
 **發布當天**
 
 1. **清空更新紀錄**：`src/data/changelog.ts` 的舊項目全部刪掉，只留一筆「正式上線」（使用者 12-08 決定；更新橫條會對回訪的人顯示這一筆）
-2. **開放筆記與 AI 問答**（依各階段驗收結果決定開啟哪些來源；發布前喊暫停就不開）：
-   - 題目筆記：`src/lib/notes/config.ts` 的 `NOTES_PUBLIC = true`、`NOTES_SCOPE_PUBLIC.question = true`（若第二／三階段亦驗收完成，一併開啟 `kb`、`table`、`free`）
-   - 題目 AI（須先過 `L-2` 驗收）：`src/lib/ai/config.ts` 的 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`；`CSP_ENFORCE` 依正式站 Console 實測結果切換為 `true`
+2. **確認筆記與 AI 公開狀態**：
+   - 個人筆記四種來源（`question`、`kb`、`table`、`free`）已於 `7dcd4065` 正式公開；題目 AI（`AI_PUBLIC`、`AI_SCOPE_PUBLIC.question`）與 `CSP_ENFORCE = true` 已核准於下一個版本提前開啟
    - 知識庫／表格 AI 與螢光筆未驗收前維持 `false`
 3. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
 4. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：

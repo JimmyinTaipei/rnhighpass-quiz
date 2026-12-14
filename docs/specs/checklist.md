@@ -38,12 +38,12 @@
 > 2026-12-13 使用者定案：正式發布目標 2027/1/1，保留 12/20 功能凍結（凍結後新需求由 A 另行確認安排）。個人筆記盡量發布前開放，題目 AI 維持發布時開放規劃，知識庫／表格 AI 與螢光筆提前於 DEV 製作驗收
 
 ### 驗收（第一～三階段都已部署 DEV）
-- [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP Console 0 違規 → `CSP_ENFORCE = true`、公開前總驗收（A＋使用者簽核；紀錄表在工作區根目錄 `U2a實測紀錄-2026-12-13.md`）——（12-14 使用者已完成真實金鑰 7 次實測、筆記／匯出／登出清除／dev mode 關閉全數通過；`ai-ux-polish` 已合併待部署；剩 `CSP_ENFORCE = true` 切前掃描與預覽站實測）
-- [x] `ai-ux-polish`（12-14 使用者 L-2 實測 10 項改善）：（2026-12-14 A：已合併，分支 neon-ai-ux-polish，commit `54c3c2a1`，已審查通過並移除 worktree）[製作回報](reports/report-ai-ux-polish.md)
+- [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP Console 0 違規 → `CSP_ENFORCE = true`、公開前總驗收（A＋使用者簽核；紀錄表在工作區根目錄 `U2a實測紀錄-2026-12-13.md`）——（**12-14 使用者已核准下一版正式開放題目 AI**：`AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`；同版完成前端 `fetch`/`WebSocket` 網域掃描後切 `CSP_ENFORCE = true` 並於預覽站實測即結案）
+- [x] `ai-ux-polish`（12-14 使用者 L-2 實測 10 項改善）：（2026-12-14 A：已部署 `2a501cdb`，commit `54c3c2a1`）
 - [x] 第二階段（[notes-phase-2](notes-phase-2.md)，知識庫與表格筆記）使用者驗收 → 已於 `7dcd4065` 正式公開 `kb`、`table`
 - [x] 第三階段（[notes-phase-3](notes-phase-3.md)，自由筆記、置頂、四色、AI 轉存、空間管理）使用者驗收 → 已於 `7dcd4065` 正式公開 `free`
-- [ ] **CSP 切換確認**：掃描前端 `fetch`/`WebSocket` 網域後切 `CSP_ENFORCE = true` 並於預覽站實測（修正 `Report-Only` 缺 `report-to` 被 Chrome 略過問題）
-- [ ] **AI 回答句尾「。」（保留評估）**：比照站內其他文案，前提是不降低回答品質（目前暫不動 prompt）
+- [ ] **下一版開放題目 AI＋切 `CSP_ENFORCE = true`**：開啟 `src/lib/ai/config.ts` 的 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`，並於掃描前端 `fetch`/`WebSocket` 網域後切 `CSP_ENFORCE = true` 上預覽站實測
+- [ ] **後續記錄（不擋開放）**：① 筆記與 AI 支援 LaTeX（`$...$`，如 `$TXA_2$`、`$PGI_2$`）；② `/guide/ai-key`「怎麼申請金鑰」補附教學圖片；③ AI 回答句尾「。」（保留評估，不降品質才做）
 
 ### 12-14 使用者筆記與 iPad 實機實測回饋（已合併 `455e63c3`，完整紀錄見根目錄 `筆記實測清單-2026-12-14.md`）
 - [x] **#1/#2 編輯器縮排與編號清單**：`Tab`/`Shift+Tab` 多層縮排（4 層）；修正輸入 `2. ` 合併到下一行、以及 `1. `/`2. ` 按 Enter 編號消失
