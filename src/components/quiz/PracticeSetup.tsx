@@ -11,7 +11,9 @@ import { scopeCountText } from "@/lib/question-sets";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { useIsClient } from "@/lib/use-is-client";
 import { SittingRangeSelect } from "@/components/reading/SittingControls";
-import { Button, Card, Checkbox, Chip, Disclosure, LinkButton, Notice, TextField } from "@/components/ui/primitives";
+import { SubjectPicker } from "@/components/subjects/SubjectPicker";
+import { subjectGroup } from "@/lib/subject-groups";
+import { Button, Card, Checkbox, Disclosure, LinkButton, Notice, TextField } from "@/components/ui/primitives";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/controls";
 
@@ -231,6 +233,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   const toIdx = sittings.indexOf(toKey);
   const isNarrowed = sittings.length > 0 && (fromIdx > 0 || toIdx < sittings.length - 1);
 
+  const currentSubject = subjects.find((s) => s.id === subject);
   const subjectChapters = useMemo(() => chapters.filter((c) => c.subject_id === subject), [chapters, subject]);
   const chosen = (picked[subject] ?? []).filter((id) => subjectChapters.some((c) => c.id === id));
   const poolReady = pool === "all" || status !== null;
@@ -419,17 +422,6 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     <>
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4">
-          <Card padding="sm">
-            <h2 className="mb-2 text-ui font-semibold text-ink-strong">科目</h2>
-            <div role="group" aria-label="科目" className="flex flex-wrap gap-2">
-              {subjects.map((s) => (
-                <Chip key={s.id} selected={s.id === subject} onToggle={() => setSubject(s.id)} count={inRange?.bySubject.get(s.id)}>
-                  {s.name}
-                </Chip>
-              ))}
-            </div>
-          </Card>
-
           {!index || !inRange ? (
             <Card padding="sm">
               <div className="space-y-3">
@@ -441,6 +433,10 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
             </Card>
           ) : (
             <Card padding="sm" className="divide-y divide-line [&>details]:py-1">
+              <div className="pb-3">
+                <h2 className="mb-2 text-ui font-semibold text-ink-strong">科目</h2>
+                <SubjectPicker responsive subjects={subjects} counts={inRange.bySubject} selected={subject} onChange={setSubject} />
+              </div>
               <Disclosure title="章節" meta={chapterSummary} defaultOpen key={`ch-${subject}`}>
                 <div className="mb-1 flex flex-wrap gap-2">
                   <Button size="lg" onClick={() => setPicked((p) => ({ ...p, [subject]: subjectChapters.map((c) => c.id) }))}>整科全選</Button>
@@ -449,7 +445,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
                   </Button>
                 </div>
                 <p className="mb-1 text-meta text-ink-muted">沒有勾選時，出整科的題目</p>
-                <div className="grid gap-x-4 md:grid-cols-2">
+                <div data-group={currentSubject && subjectGroup(currentSubject)} className="grid gap-x-4 md:grid-cols-2">
                   {subjectChapters.map((c) => (
                     <Checkbox
                       key={c.id}
@@ -457,7 +453,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
                       onChange={() => toggleChapter(c.id)}
                       label={
                         <>
-                          <span className="mr-1.5 text-meta text-ink-muted">{c.chapter_no}</span>
+                          <span className="mr-1.5 text-meta text-subj-ink">{c.chapter_no}</span>
                           {c.title}
                         </>
                       }

@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Link from "next/link";
 import { FOCUS } from "@/components/ui/primitives";
 import { groupSubjects } from "@/lib/subject-groups";
@@ -6,13 +7,15 @@ import type { Subject } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { SubjectSelectNav } from "@/components/subjects/SubjectSelectNav";
 
-interface SubjectPickerProps {
+type SubjectPickerProps = (
+  | { hrefFor: (id: string) => string; onChange?: never }
+  | { hrefFor?: never; onChange: (id: string) => void }
+) & {
   subjects: Subject[];
   /** 每科的數字(錯題數、作答數…)；沒有的科目視為 0 並淡化 */
   counts: Map<string, number>;
   selected: string | null;
-  /** 產生切換到某科的連結(server component，可以直接傳函式) */
-  hrefFor: (subjectId: string) => string;
+  chapterCounts?: Map<string, number>;
   unit?: string;
   /** 膠囊（全圓角）；預設是小方塊。比較表用，和全站搜尋的科目篩選同形 */
   pill?: boolean;
@@ -21,22 +24,28 @@ interface SubjectPickerProps {
   /** 手機用分組下拉，sm 起用分組膠囊。 */
   responsive?: boolean;
   className?: string;
-}
+};
 
 /**
  * 科目選擇器：依五大類分組的一排小方塊，每塊顯示數字。
  * 錯題管理、收藏本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
  */
-export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題", pill = false, asSelect = false, responsive = false, className }: SubjectPickerProps) {
+export function SubjectPicker({ subjects, counts, selected, hrefFor, onChange, chapterCounts, unit = "題", pill = false, asSelect = false, responsive = false, className }: SubjectPickerProps) {
+  const radioName = useId();
+  const display = (id: string) => {
+    const prefix = chapterCounts ? `${chapterCounts.get(id) ?? 0} 章・` : "";
+    return `${prefix}${counts.get(id) ?? 0} ${unit}`;
+  };
   const groups = groupSubjects(subjects);
   const uncategorized = counts.get(UNCATEGORIZED) ?? 0;
 
   let select;
   if (asSelect || responsive) {
-    const opt = (id: string, name: string) => ({ value: id, label: `${name}（${counts.get(id) ?? 0}${unit}）`, href: hrefFor(id) });
+    const opt = (id: string, name: string) => ({ value: id, label: `${name}（${display(id)}）`, href: hrefFor?.(id) });
     select = (
       <SubjectSelectNav
         value={selected}
+        onChange={onChange}
         className={cn(className, responsive && "sm:hidden")}
         groups={[
           ...groups.map((g) => ({ label: g.label, options: g.subjects.map((s) => opt(s.id, s.name)) })),
@@ -51,38 +60,45 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
   const chip = (id: string, name: string, group?: string) => {
     const count = counts.get(id) ?? 0;
     const active = selected === id;
-    return (
-      <Link
-        key={id}
-        href={hrefFor(id)}
-        prefetch={responsive ? false : undefined}
-        scroll={false}
-        data-group={group}
-        aria-current={active ? "page" : undefined}
-        className={cn(
-          "flex items-center gap-1.5 border text-ui transition-colors duration-(--dur-fast)",
-          pill || responsive ? "min-h-9 rounded-full px-3.5 py-1" : "rounded-btn px-2.5 py-1.5",
-          FOCUS,
-          active
-            ? "border-subj-accent bg-subj-light font-bold text-subj-ink"
-            : count === 0
-              ? "border-line bg-card text-ink-muted opacity-60 hover:opacity-100"
-              : "border-line bg-card text-ink hover:bg-hover",
-        )}
-      >
+    const styles = cn(
+      "flex items-center gap-1.5 border text-ui transition-colors duration-(--dur-fast)",
+      pill || responsive ? "min-h-(--tap) rounded-full px-3.5 py-1" : "rounded-btn px-2.5 py-1.5",
+      FOCUS,
+      active
+        ? "border-subj-accent bg-subj-light font-bold text-subj-ink"
+        : count === 0
+          ? "border-line bg-card text-ink-muted opacity-60 hover:opacity-100"
+          : "border-line bg-card text-ink hover:bg-hover",
+    );
+    const body = (
+      <>
         <span>{name}</span>
         <span className={cn("text-meta tabular-nums", active ? "text-subj-ink" : "text-ink-muted")}>
-          {count}
-          {unit}
+          {display(id)}
         </span>
+      </>
+    );
+    if (onChange) {
+      return (
+        <label key={id} data-group={group} className={cn(styles, "cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-deep")}>
+          <input type="radio" name={radioName} value={id} checked={active} onChange={() => onChange(id)} className="sr-only" />
+          {body}
+        </label>
+      );
+    }
+    return (
+      <Link key={id} href={hrefFor(id)} prefetch={responsive ? false : undefined} scroll={false}
+        data-group={group} aria-current={active ? "page" : undefined} className={styles}>
+        {body}
       </Link>
     );
   };
 
+  const Group = onChange ? "div" : "nav";
   return (
     <>
       {select}
-      <nav aria-label="選擇科目" className={cn("flex-col gap-2", responsive ? "hidden sm:flex" : "flex")}>
+      <Group role={onChange ? "radiogroup" : undefined} aria-label="選擇科目" className={cn("flex-col gap-2", responsive ? "hidden sm:flex" : "flex")}>
         {groups.map((g) => (
           <div key={g.id} className="flex flex-wrap items-center gap-1.5">
             <span className="w-18 shrink-0 text-meta text-ink-muted">{g.label}</span>
@@ -95,7 +111,7 @@ export function SubjectPicker({ subjects, counts, selected, hrefFor, unit = "題
             {chip(UNCATEGORIZED, "未分類")}
           </div>
         )}
-      </nav>
+      </Group>
     </>
   );
 }

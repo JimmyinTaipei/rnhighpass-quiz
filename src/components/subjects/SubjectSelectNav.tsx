@@ -5,7 +5,7 @@ import { Select } from "@/components/ui/primitives";
 
 export interface SubjectSelectGroup {
   label: string;
-  options: { value: string; label: string; href: string }[];
+  options: { value: string; label: string; href?: string }[];
 }
 
 /**
@@ -17,10 +17,12 @@ export function SubjectSelectNav({
   value,
   label = "科目",
   className,
+  onChange,
 }: {
   groups: SubjectSelectGroup[];
   value: string | null;
   label?: string;
+  onChange?: (id: string) => void;
   className?: string;
 }) {
   const router = useRouter();
@@ -32,6 +34,7 @@ export function SubjectSelectNav({
       value={value ?? ""}
       className={className}
       onChange={(e) => {
+        if (onChange) return onChange(e.target.value);
         const href = hrefOf.get(e.target.value);
         if (href) router.push(href, { scroll: false });
       }}

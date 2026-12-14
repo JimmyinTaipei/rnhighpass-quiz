@@ -35,3 +35,6 @@ export const pillSubjectSoft = `${pillBase} bg-subj-light font-medium text-subj-
 /** 大顆主要按鈕(首頁、空狀態) */
 export const buttonLarge =
   "inline-flex items-center justify-center gap-2 rounded-full bg-deep px-6 py-3 text-[0.9375rem] font-semibold text-on-accent transition-opacity hover:opacity-90";
+
+/** 送出型搜尋入口與結果頁共用。 */
+export const searchInputClass = "min-h-(--tap) w-full rounded-btn border border-line-strong bg-card py-2 pr-10 pl-10 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 [&::-webkit-search-cancel-button]:hidden";
