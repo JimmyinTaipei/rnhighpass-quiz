@@ -2,6 +2,8 @@ import Link from "next/link";
 import { visit } from "unist-util-visit";
 import type { Root } from "hast";
 import { FilePenLine } from "lucide-react";
+import { HighlightLayer } from "@/components/notes/HighlightLayer";
+import { isMockOnly } from "@/lib/site-mode";
 import { ArticleNoteButton } from "@/components/notes/TargetNotesDrawer";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ExamPresence } from "@/components/learn/ExamPresence";
@@ -254,6 +256,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             )}
           </p>
           {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
+          {!isPanel && !isMockOnly() && <HighlightLayer slug={slug} />}
           {ctx.editSlug && (
             <div className="mt-2">
               <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />
@@ -295,7 +298,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
         </div>
       </header>
 
-      <div className="kb-prose">{renderHast(article.intro, ctx)}</div>
+      <div className="kb-prose" data-hl-section="_intro">{renderHast(article.intro, ctx)}</div>
 
       <div className="mt-6">
         {article.sections.map((s) => (

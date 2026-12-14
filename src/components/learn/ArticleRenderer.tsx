@@ -245,9 +245,9 @@ export function renderHast(root: Root, ctx: RenderContext) {
       </KnowledgeLink>
     ),
     "k-embed": ({ target, mode }: { target: string; mode?: string }) => (
-      <EmbeddedBlock target={target} mode={mode} ctx={ctx} />
+      <div data-hl-exclude=""><EmbeddedBlock target={target} mode={mode} ctx={ctx} /></div>
     ),
-    "k-questions": ({ qkey }: { qkey: string }) => <RelatedQuestions qkey={qkey} ctx={ctx} />,
+    "k-questions": ({ qkey }: { qkey: string }) => ctx.hoistQuestions ? null : <div data-hl-exclude=""><RelatedQuestions qkey={qkey} ctx={ctx} /></div>,
     "k-callout": ({ kind, title, children }: { kind: CalloutKind; title?: string; children: React.ReactNode }) => (
       <Callout kind={kind} title={title}>
         {children}
@@ -293,11 +293,11 @@ export function SectionView({ section, ctx }: { section: KnowledgeSection; ctx: 
       {ctx.embedDepth === 0 && section.id === "questions" && (
         <p className="mb-3 text-meta text-muted">尚未分配至個別段落的相關考題</p>
       )}
-      <div className="kb-prose">{renderHast(section.content, inner)}</div>
+      <div className="kb-prose" data-hl-section={ctx.embedDepth === 0 ? section.id : undefined}>{renderHast(section.content, inner)}</div>
       {section.children.map((c) =>
         isMergedExamPoints(section, c) ? (
           // 國考常考點也是重點:不顯示子標題,條列直接接在重點後面(錨點留著,舊連結還能跳到這裡)
-          <div key={c.id} id={c.id} className="kb-prose kb-merged-points">
+          <div key={c.id} id={c.id} data-hl-section={ctx.embedDepth === 0 ? c.id : undefined} className="kb-prose kb-merged-points">
             {renderHast(c.content, inner)}
           </div>
         ) : (

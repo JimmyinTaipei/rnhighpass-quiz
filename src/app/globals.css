@@ -110,6 +110,10 @@
   --color-note-bg-mint: #E4F6EB;
   --color-note-bg-mist: #E8F2FC;
   --color-note-bg-blush: #FCEBF0;
+  --color-hl-cream: #FFE69D;
+  --color-hl-mint: #B9E8CC;
+  --color-hl-mist: #C6E1FA;
+  --color-hl-blush: #F9CDDC;
 
   /* ===== UI system 新增(docs/網站/UI/設計規範.md、docs/archive/specs-2026-12/ui-system.md 第四節) ===== */
   --color-line-strong: #868C99;   /* 輸入框、勾選框外框：白底 3.4:1 */
@@ -1005,6 +1009,10 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   --color-note-bg-mint: #203730;
   --color-note-bg-mist: #223449;
   --color-note-bg-blush: #3E2B36;
+  --color-hl-cream: #62522B;
+  --color-hl-mint: #285846;
+  --color-hl-mist: #344F71;
+  --color-hl-blush: #683D52;
   --color-warning: #E6A23C;
   --color-warning-bg: #332512;
   --color-warning-ink: #FDE0A8;
@@ -1152,6 +1160,10 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --color-note-bg-mint: #203730;
     --color-note-bg-mist: #223449;
     --color-note-bg-blush: #3E2B36;
+    --color-hl-cream: #62522B;
+    --color-hl-mint: #285846;
+    --color-hl-mist: #344F71;
+    --color-hl-blush: #683D52;
     --color-warning: #E6A23C;
     --color-warning-bg: #332512;
     --color-warning-ink: #FDE0A8;
@@ -1259,3 +1271,9 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   min-width: 0;
   text-align: left;
 }
+
+/* 原文螢光固定使用正文強調字色，包含超連結與行內程式碼 */
+.kb-prose ::highlight(kb-cream), .kb-prose::highlight(kb-cream) { background-color: var(--color-hl-cream); color: var(--kb-prose-strong); }
+.kb-prose ::highlight(kb-mint), .kb-prose::highlight(kb-mint) { background-color: var(--color-hl-mint); color: var(--kb-prose-strong); }
+.kb-prose ::highlight(kb-mist), .kb-prose::highlight(kb-mist) { background-color: var(--color-hl-mist); color: var(--kb-prose-strong); }
+.kb-prose ::highlight(kb-blush), .kb-prose::highlight(kb-blush) { background-color: var(--color-hl-blush); color: var(--kb-prose-strong); }

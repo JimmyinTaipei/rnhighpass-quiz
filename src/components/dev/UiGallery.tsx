@@ -350,6 +350,10 @@ function ColorsSection() {
         <Card padding="sm">
           <SectionTitle>文字 ≥ 4.5:1</SectionTitle>
           <ul className="divide-y divide-line">
+            <ContrastRow fg="text-ink-strong" bg="bg-hl-cream" min={4.5} />
+            <ContrastRow fg="text-ink-strong" bg="bg-hl-mint" min={4.5} />
+            <ContrastRow fg="text-ink-strong" bg="bg-hl-mist" min={4.5} />
+            <ContrastRow fg="text-ink-strong" bg="bg-hl-blush" min={4.5} />
             <ContrastRow fg="text-ink-strong" bg="bg-card" min={4.5} />
             <ContrastRow fg="text-ink" bg="bg-card" min={4.5} />
             <ContrastRow fg="text-ink-muted" bg="bg-card" min={4.5} />

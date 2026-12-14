@@ -24,3 +24,16 @@ for (const key of Object.keys(backgrounds)) {
     console.log(key, mode, ...[...ratios, min].map(r => r.toFixed(5)));
   }
 }
+
+for (const key of ["cream", "mint", "mist", "blush"]) {
+  const bg = palette("hl-" + key);
+  const ink = [...css.matchAll(/--kb-prose-strong: *(#[0-9A-Fa-f]{6});/g)].map(m => m[1]);
+  assert.equal(ink.length, 3);
+  assert.equal(ink[1], ink[2]);
+  for (const mode of ["light", "dark"]) {
+    assert.notEqual(bg[mode], backgrounds[key][mode]);
+    const ratio = contrast(ink[mode === "light" ? 0 : 1], bg[mode]);
+    assert(ratio >= 4.5);
+    console.log("highlight", key, mode, ratio.toFixed(2));
+  }
+}
