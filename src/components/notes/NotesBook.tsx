@@ -2,9 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { Download, Pin, Plus } from "lucide-react";
 import { Badge, Button, Chip, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
+import { useNotesDraftGuard } from "@/components/favorites/FavoritesTabShell";
+import { useViewer } from "@/components/viewer/ViewerProvider";
+import { ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
 import { backgroundClass } from "@/lib/notes/contrast";
 import { groupSubjects } from "@/lib/subject-groups";
 import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
@@ -13,6 +17,7 @@ import { deleteNote, downloadNotes, getNotePage, updateNoteMeta, saveFreeNote, s
 import { notePage, updateNotePage, withNoteTitles, type NoteOrigin, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
 import type { FreeMeta, MetaChange, Note } from "@/lib/notes/repo";
+import { DiscardDraftDialog, DraftRescueAlert, QuotaExceededAlert, type DraftAlertKind } from "./DraftGuards";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
 import { useNotesStore } from "./NotesProvider";
 import { updatedAt } from "./NoteBody";
@@ -39,24 +44,35 @@ function originLink(href: string, filter: Filter) {
 }
 
 export function NotesBook({
+  owner,
   subjects,
   usage: initialUsage,
   editable = [],
   initial,
   demo,
 }: {
+  owner?: string;
   subjects: Subject[];
   usage: Usage;
   editable?: NoteType[];
   initial: Filter;
   demo?: Demo;
 }) {
+  const viewer = useViewer();
+  const router = useRouter();
+  const draftGuard = useNotesDraftGuard();
   const store = useNotesStore();
   const [usage, setUsage] = useState(initialUsage);
   const [editing, setEditing] = useState<string>();
+  const [draftOwner, setDraftOwner] = useState<string | null>(null);
+  const [draftDirty, setDraftDirty] = useState(false);
   const [deleting, setDeleting] = useState<Note>();
+  const [confirmReload, setConfirmReload] = useState(false);
+  const [pendingLeave, setPendingLeave] = useState<{ description: string; proceed: () => void } | null>(null);
+  const [loadAccountChanged, setLoadAccountChanged] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const draftRef = useRef("");
   const locked = !!editing || !!deleting || busy;
   const [filter, setFilter] = useState<Filter>(() => {
     // 返回時 Next 可能重用首次進頁的伺服器 props，優先還原 replaceState 留下的條件。
@@ -82,21 +98,79 @@ export function NotesBook({
   const visible = noteTypes.filter(type => editable.includes(type) || result?.sourceCounts[type]);
   const readOnly = visible.filter(type => !editable.includes(type));
 
+  useEffect(() => {
+    draftGuard?.setDraftState({ dirty: draftDirty, busy });
+  }, [draftGuard, draftDirty, busy]);
+  useEffect(() => () => {
+    draftGuard?.setDraftState({ dirty: false, busy: false });
+  }, [draftGuard]);
+
+  function openEditor(nextEditing: string) {
+    setEditing(nextEditing);
+    setDraftOwner(owner ?? (!viewer.loading ? viewer.userId : null));
+    setDraftDirty(false);
+    setConfirmReload(false);
+    setError("");
+  }
+
+  function closeEditor() {
+    setEditing(undefined);
+    setDraftOwner(null);
+    setDraftDirty(false);
+    setConfirmReload(false);
+    setError("");
+  }
+
+  function requestLeave(proceed: () => void, description: string) {
+    if (busy) return;
+    if (!draftDirty) {
+      proceed();
+      return;
+    }
+    if (draftGuard) draftGuard.requestLeave(proceed, description);
+    else setPendingLeave({ description, proceed });
+  }
+
+  function checkOwner(fixedOwner?: string | null): string | "account_unknown" | "account_changed" {
+    if (viewer.loading) return "account_unknown";
+    const expected = fixedOwner ?? owner;
+    if (!expected || viewer.userId !== expected) return "account_changed";
+    return expected;
+  }
+
   const archivedEmpty = !demo && !editable.length && !usage.count;
   useEffect(() => {
     let live = true;
     async function load() {
       try {
         if (archivedEmpty) {
-          if (live) setLoaded({ filter, result: withNoteTitles(notePage([], filter), new Map()) });
+          if (live) {
+            setLoadAccountChanged(false);
+            setLoaded({ filter, result: withNoteTitles(notePage([], filter), new Map()) });
+          }
           return;
         }
         const response = demo
-          ? { ok: true, result: withNoteTitles(notePage(demo.notes, filter), demo.sources) }
-          : await getNotePage(filter);
-        if (live) setLoaded({ filter, result: response.ok ? response.result : undefined });
+          ? { ok: true as const, owner: "demo", result: withNoteTitles(notePage(demo.notes, filter), demo.sources) }
+          : await getNotePage(filter, owner);
+        if (!live) return;
+        if (!response.ok) {
+          setLoadAccountChanged(response.reason === "account_changed");
+          setLoaded({ filter });
+          return;
+        }
+        if (!demo && owner && response.owner !== owner) {
+          setLoadAccountChanged(true);
+          setLoaded({ filter });
+          return;
+        }
+        setLoadAccountChanged(false);
+        setLoaded({ filter, result: response.result });
       } catch {
-        if (live) setLoaded({ filter });
+        if (live) {
+          setLoadAccountChanged(false);
+          setLoaded({ filter });
+        }
       }
     }
     const timer = setTimeout(load, filter.text ? 280 : 0);
@@ -104,7 +178,7 @@ export function NotesBook({
       live = false;
       clearTimeout(timer);
     };
-  }, [filter, demo, archivedEmpty]);
+  }, [filter, demo, archivedEmpty, owner]);
 
   function change(next: Partial<Filter>) {
     const updated = { ...filter, page: 1, ...next };
@@ -126,6 +200,17 @@ export function NotesBook({
     const row = result.rows.find((item) => item.items.some(n => n.id === note.id));
     if (!row) return;
 
+    const checked = checkOwner(body !== undefined ? draftOwner : owner);
+    if (checked === "account_unknown" || checked === "account_changed") {
+      if (body !== undefined) {
+        setError(checked);
+      } else {
+        toast(checked === "account_unknown" ? ACCOUNT_UNKNOWN_NOTE_COPY : "登入帳號已變更，請重新整理後再操作", { tone: "error" });
+        setDeleting(undefined);
+      }
+      return;
+    }
+
     setBusy(true);
     setError("");
     try {
@@ -134,23 +219,49 @@ export function NotesBook({
       if (meta && meta.title.trim() === (note.title ?? "") && body === note.body)
         changeOnly = { field: "subject", value: meta.subject };
       if (changeOnly) {
-        const response = await updateNoteMeta(note.target_type, note.id, changeOnly);
-        if (!response.ok) throw Error();
+        const response = await updateNoteMeta(note.target_type, note.id, changeOnly, {
+          expectedUserId: checked,
+          expectedUpdatedAt: meta ? note.updated_at : undefined,
+        });
+        if (!response.ok) {
+          if (meta) {
+            if (response.reason === "conflict" || response.reason === "account_changed") {
+              setError(response.reason);
+            } else {
+              setError("找不到這則筆記或來源，請先複製內容再重新整理");
+            }
+            return;
+          }
+          if (response.reason === "account_changed") {
+            toast("登入帳號已變更，請重新整理後再操作", { tone: "error" });
+            return;
+          }
+          throw Error();
+        }
         items = row.items.map(item => item.id === note.id ? { ...item, ...response.meta } : item);
         summary = usage;
       } else if (body === undefined) {
-        const response = await deleteNote(note.target_type, note.id);
-        if (!response.ok) throw Error();
+        const response = await deleteNote(note.target_type, note.id, checked);
+        if (!response.ok) {
+          if (response.reason === "account_changed") {
+            toast("登入帳號已變更，請重新整理後再操作", { tone: "error" });
+            return;
+          }
+          throw Error();
+        }
         items = row.items.filter((item) => item.id !== note.id);
         summary = response.usage;
       } else {
+        const guard = { expectedUserId: checked, expectedUpdatedAt: note.updated_at };
         const response = meta
-          ? await saveFreeNote(meta, body, note.id)
-          : await saveNote(note.target_type, row.id, body, note.id);
+          ? await saveFreeNote(meta, body, note.id, guard)
+          : await saveNote(note.target_type, row.id, body, note.id, false, guard);
         if (!response.ok) {
           if (response.reason === "quota") {
             setUsage(response.usage);
-            setError("空間不足，請縮短筆記後再試。超過額度時仍可改小或刪除筆記");
+            setError("quota");
+          } else if (response.reason === "conflict" || response.reason === "account_changed") {
+            setError(response.reason);
           } else if (response.reason === "too_long") {
             setError("筆記太長，請縮短後再儲存");
           } else if (response.reason === "missing" || response.reason === "bad_target") {
@@ -168,7 +279,7 @@ export function NotesBook({
       setLoaded({ filter, result: next });
       setUsage(summary);
       if (row.type === "question") store?.syncBook(row.id, items, summary);
-      setEditing(undefined);
+      closeEditor();
       toast(!changeOnly && body === undefined ? "已刪除筆記" : "已儲存筆記");
 
       // 跨頁排序或補上下一頁的列才需重讀，單頁編刪不再查 D1。
@@ -190,17 +301,30 @@ export function NotesBook({
 
   async function create(meta: FreeMeta, body: string) {
     if (busy || demo || !editable.includes("free")) return;
+    const checked = checkOwner(draftOwner);
+    if (checked === "account_unknown" || checked === "account_changed") {
+      setError(checked);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const response = await saveFreeNote(meta, body);
+      const response = await saveFreeNote(meta, body, undefined, { expectedUserId: checked });
       if (!response.ok) {
-        if (response.reason === "quota") setUsage(response.usage);
-        setError(response.reason === "quota" ? "空間不足，請縮短筆記再試" : "無法儲存，請檢查標題、科目與登入狀態");
+        if (response.reason === "quota") {
+          setUsage(response.usage);
+          setError("quota");
+        } else if (response.reason === "account_changed") {
+          setError("account_changed");
+        } else if (response.reason === "too_long") {
+          setError("筆記太長，請縮短後再儲存");
+        } else {
+          setError("無法儲存，請檢查標題、科目與登入狀態");
+        }
         return;
       }
       setUsage(response.usage);
-      setEditing(undefined);
+      closeEditor();
       change({ source: "free", subject: "", text: "" });
       toast("已新增自由筆記");
     } catch {
@@ -213,8 +337,14 @@ export function NotesBook({
   async function download() {
     setDownloading(true);
     try {
-      const file = demo ? { ok: true, ...demo.file } : await downloadNotes();
-      if (!file.ok) throw Error();
+      const file = demo ? { ok: true as const, owner: "demo", ...demo.file } : await downloadNotes(owner);
+      if (!file.ok || (!demo && owner && file.owner !== owner)) {
+        if (!file.ok && file.reason === "account_changed") {
+          toast("登入帳號已變更，請重新整理後再匯出", { tone: "error" });
+          return false;
+        }
+        throw Error();
+      }
       const url = URL.createObjectURL(new Blob([file.markdown], { type: "text/markdown;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
@@ -230,6 +360,9 @@ export function NotesBook({
       setDownloading(false);
     }
   }
+
+  const rescueKind: DraftAlertKind | null =
+    error === "conflict" || error === "account_changed" || error === "account_unknown" ? error : null;
 
   const pager = result && result.pages > 1 && (
     <div className="flex flex-wrap items-center justify-between gap-1 py-2">
@@ -254,7 +387,7 @@ export function NotesBook({
         <div className="min-w-0 flex-auto">
           <Quota usage={usage} />
         </div>
-        {!demo && <SpaceManager usage={usage} disabled={locked || !current || downloading || archivedEmpty}
+        {!demo && <SpaceManager owner={owner} usage={usage} disabled={locked || !current || downloading || archivedEmpty}
           visible={visible} download={download} onDeleted={summary => {
             setUsage(summary);
             store?.invalidateBook();
@@ -271,12 +404,19 @@ export function NotesBook({
         </Button>
       </div>
       {editing === "new" ? (
-        <FreeEditor subjects={subjects} busy={busy} max={usage.max} error={error}
-          cancel={() => setEditing(undefined)} save={create} />
+        <FreeEditor
+          subjects={subjects}
+          busy={busy}
+          max={usage.max}
+          error={error}
+          onDirtyChange={setDraftDirty}
+          cancel={closeEditor}
+          save={create}
+        />
       ) : editable.includes("free") && (
         <div className="flex justify-end">
           <Button variant={editing ? "gray" : "primary"} icon={Plus} disabled={locked || usage.bytes >= usage.quota}
-            onClick={() => { setEditing("new"); setError(""); }}>新增自由筆記</Button>
+            onClick={() => openEditor("new")}>新增自由筆記</Button>
         </div>
       )}
       {!!readOnly.length && !demo && (
@@ -332,8 +472,15 @@ export function NotesBook({
           />
         </fieldset>
         {current && !result ? (
-          <div role="alert">
-            讀不到筆記，請確認網路連線<Button onClick={() => setFilter({ ...filter })}>再試一次</Button>
+          <div role="alert" className="text-ui text-incorrect-ink">
+            {loadAccountChanged ? (
+              "登入帳號已變更，請重新整理頁面"
+            ) : (
+              <>
+                讀不到筆記，請確認網路連線
+                <Button onClick={() => setFilter({ ...filter })}>再試一次</Button>
+              </>
+            )}
           </div>
         ) : (
           result && (
@@ -384,26 +531,45 @@ export function NotesBook({
                           {row.items.map((n) => (
                             <div className="space-y-1 py-3" key={n.id}>
                               {editing === n.id && row.type === "free" ? (
-                                <FreeEditor note={n} subjects={subjects} busy={busy} max={usage.max} error={error}
-                                  cancel={() => setEditing(undefined)} save={(meta, body) => mutate(n, body, meta)} />
+                                <FreeEditor
+                                  note={n}
+                                  subjects={subjects}
+                                  busy={busy}
+                                  max={usage.max}
+                                  error={error}
+                                  onDirtyChange={setDraftDirty}
+                                  onReload={() => setConfirmReload(true)}
+                                  cancel={closeEditor}
+                                  save={(meta, body) => mutate(n, body, meta)}
+                                />
                               ) : editing === n.id ? (
                                 <Editor
                                   initial={n.body}
                                   max={usage.max}
                                   busy={busy}
-                                  cancel={() => setEditing(undefined)}
+                                  draftRef={draftRef}
+                                  onDirtyChange={setDraftDirty}
+                                  cancel={closeEditor}
                                   onSave={(body) => void mutate(n, body)}
                                 >
-                                  {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
+                                  {error === "quota" ? (
+                                    <QuotaExceededAlert getDraft={() => draftRef.current} inBook />
+                                  ) : rescueKind ? (
+                                    <DraftRescueAlert
+                                      kind={rescueKind}
+                                      getDraft={() => draftRef.current}
+                                      busy={busy}
+                                      onReload={rescueKind === "conflict" ? () => setConfirmReload(true) : undefined}
+                                    />
+                                  ) : (
+                                    error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>
+                                  )}
                                 </Editor>
                               ) : (
                                 <SavedNote
                                   note={n}
                                   disabled={!!demo || locked || !current}
-                                  edit={!editable.includes(row.type) ? undefined : () => {
-                                    setError("");
-                                    setEditing(n.id);
-                                  }}
+                                  edit={!editable.includes(row.type) ? undefined : () => openEditor(n.id)}
                                   change={editable.includes(row.type) ? patch => void mutate(n, undefined, undefined, patch) : undefined}
                                   remove={() => setDeleting(n)}
                                 />
@@ -412,7 +578,21 @@ export function NotesBook({
                           ))}
                         </div>
                         {href && (
-                          <LinkButton variant="plain" href={href}>
+                          <LinkButton
+                            variant="plain"
+                            href={href}
+                            onClick={(e) => {
+                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                              if (busy) {
+                                e.preventDefault();
+                                return;
+                              }
+                              if (draftDirty) {
+                                e.preventDefault();
+                                requestLeave(() => router.push(href), "離開目前頁面後，剛才編輯的內容將會遺失");
+                              }
+                            }}
+                          >
                             {row.type === "kb" ? "看原文" : row.type === "table" ? "看表格" : "看題目"}
                           </LinkButton>
                         )}
@@ -432,21 +612,61 @@ export function NotesBook({
         cancel={() => setDeleting(undefined)}
         remove={() => { if (deleting) void mutate(deleting); }}
       />
+      <DiscardDraftDialog
+        open={confirmReload}
+        description="重新載入最新內容後，剛才編輯的草稿將會遺失。建議先按「複製草稿」再繼續"
+        onKeep={() => setConfirmReload(false)}
+        onDiscard={() => {
+          closeEditor();
+          setFilter({ ...filter });
+        }}
+      />
+      <DiscardDraftDialog
+        open={pendingLeave !== null}
+        description={pendingLeave?.description ?? "離開目前頁面後，剛才編輯的內容將會遺失"}
+        onKeep={() => setPendingLeave(null)}
+        onDiscard={() => {
+          const action = pendingLeave;
+          setPendingLeave(null);
+          closeEditor();
+          action?.proceed();
+        }}
+      />
     </div>
   );
 }
 
-function FreeEditor({ note, subjects, busy, max, error, cancel, save }: {
+function FreeEditor({
+  note,
+  subjects,
+  busy,
+  max,
+  error,
+  onDirtyChange,
+  onReload,
+  cancel,
+  save,
+}: {
   note?: Note;
   subjects: Subject[];
   busy: boolean;
   max: number;
   error: string;
+  onDirtyChange?: (dirty: boolean) => void;
+  onReload?: () => void;
   cancel: () => void;
   save: (meta: FreeMeta, body: string) => void;
 }) {
-  const [title, setTitle] = useState(note?.title ?? "");
-  const [subject, setSubject] = useState(note?.subject ?? null);
+  const initialTitle = note?.title ?? "";
+  const initialSubject = note?.subject ?? null;
+  const [title, setTitle] = useState(initialTitle);
+  const [subject, setSubject] = useState(initialSubject);
+  const bodyRef = useRef(note?.body ?? "");
+  const metaDirty = title !== initialTitle || subject !== initialSubject;
+  const rescueKind: DraftAlertKind | null =
+    error === "conflict" || error === "account_changed" || error === "account_unknown" ? error : null;
+  const getDraft = () => (title.trim() ? title.trim() + "\n\n" + bodyRef.current : bodyRef.current);
+
   return (
     <section className="space-y-3">
       <h3 className="font-semibold">{note ? "編輯自由筆記" : "新增自由筆記"}</h3>
@@ -463,9 +683,28 @@ function FreeEditor({ note, subjects, busy, max, error, cancel, save }: {
           ))}
         </Select>
       </fieldset>
-      <Editor initial={note?.body ?? ""} max={max - new TextEncoder().encode(title.trim()).length}
-        busy={busy} cancel={cancel} onSave={body => save({ title, subject }, body)}>
-        {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
+      <Editor
+        initial={note?.body ?? ""}
+        max={max - new TextEncoder().encode(title.trim()).length}
+        busy={busy}
+        extraDirty={metaDirty}
+        draftRef={bodyRef}
+        onDirtyChange={onDirtyChange}
+        cancel={cancel}
+        onSave={body => save({ title, subject }, body)}
+      >
+        {error === "quota" ? (
+          <QuotaExceededAlert getDraft={getDraft} inBook />
+        ) : rescueKind ? (
+          <DraftRescueAlert
+            kind={rescueKind}
+            getDraft={getDraft}
+            busy={busy}
+            onReload={rescueKind === "conflict" ? onReload : undefined}
+          />
+        ) : (
+          error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>
+        )}
       </Editor>
     </section>
   );

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { ChevronDown, Plus, Sparkles } from "lucide-react";
+import { ACCOUNT_CHANGED_NOTE_COPY, ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
 import { permissions } from "@/lib/notes/permissions";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
@@ -14,6 +15,7 @@ import { byPriority } from "@/lib/notes/collection";
 import type { MetaChange, Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";
+import { DiscardDraftDialog, DraftRescueAlert, QuotaExceededAlert, type DraftAlertKind } from "./DraftGuards";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
 import type { Question } from "@/lib/types";
 import { AskAI } from "./AskAI";
@@ -44,10 +46,13 @@ export default function QuestionNotes({
   const guest = store.owner === "guest" || store.preview?.state === "guest";
   const [data, setData] = useState<{ notes: Note[]; usage: Usage }>();
   const [editing, setEditing] = useState<string | null>(store.preview?.state === "editing" ? "1" : null);
+  const [draftOwner, setDraftOwner] = useState<string | null>(store.preview?.state === "editing" ? store.owner : null);
   const [deleting, setDeleting] = useState<string>();
+  const [confirmReload, setConfirmReload] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [attempt, retry] = useState(0);
+  const draftRef = useRef("");
   const toast = useToast();
   useEffect(() => {
     onBusyChange?.(busy);
@@ -67,8 +72,14 @@ export default function QuestionNotes({
       .then(([notes, usage]) => {
         if (live) setData({ notes, usage });
       })
-      .catch(() => {
-        if (live) setError("讀不到筆記，請確認網路連線");
+      .catch((err: unknown) => {
+        if (live) {
+          setError(
+            err instanceof Error && err.message === "account_changed"
+              ? "登入帳號已變更，請重新整理頁面"
+              : "讀不到筆記，請確認網路連線",
+          );
+        }
       });
     return () => {
       live = false;
@@ -106,10 +117,23 @@ export default function QuestionNotes({
   function edit(value: string | null) {
     if (value !== null && aiPanel === "open") setAiPanel("closed");
     setEditing(value);
+    setDraftOwner(value === null ? null : store.owner);
+    setConfirmReload(false);
     setError("");
   }
 
   async function save(body: string, aiGenerated = false) {
+    const expectedOwner = aiGenerated ? store.owner : (draftOwner ?? store.owner);
+    if (!store.preview) {
+      if (viewer.loading) {
+        setError("account_unknown");
+        return;
+      }
+      if (!expectedOwner || expectedOwner === "guest" || viewer.userId !== expectedOwner) {
+        setError("account_changed");
+        return;
+      }
+    }
     setBusy(true);
     setError("");
     try {
@@ -134,12 +158,17 @@ export default function QuestionNotes({
             },
             usage: { ...usage, count: usage.count + (existing ? 0 : 1) },
           }
-        : await saveNote(type, id, body, existing?.id, aiGenerated);
+        : await saveNote(type, id, body, existing?.id, aiGenerated, {
+            expectedUserId: expectedOwner,
+            expectedUpdatedAt: existing?.updated_at,
+          });
       if (!result.ok) {
         if (result.reason === "quota") {
           store.update(id, notes, result.usage, type);
           setError("quota");
-        } else
+        } else if (result.reason === "conflict" || result.reason === "account_changed") {
+          setError(result.reason);
+        } else {
           setError(
             result.reason === "too_long"
               ? "筆記太長，請縮短後再儲存"
@@ -149,6 +178,7 @@ export default function QuestionNotes({
                   ? "找不到這則筆記，請先複製內容再重新整理"
                   : "無法儲存，請確認登入狀態",
           );
+        }
         return;
       }
       store.update(
@@ -168,11 +198,25 @@ export default function QuestionNotes({
 
   async function changeMeta(note: Note, change: MetaChange) {
     if (busy || store.preview) return;
+    if (viewer.loading) {
+      setError(ACCOUNT_UNKNOWN_NOTE_COPY);
+      return;
+    }
+    if (!store.owner || viewer.userId !== store.owner) {
+      setError("登入帳號已變更，請重新整理後再操作");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const result = await updateNoteMeta(type, note.id, change);
-      if (!result.ok) throw Error();
+      const result = await updateNoteMeta(type, note.id, change, { expectedUserId: store.owner });
+      if (!result.ok) {
+        if (result.reason === "account_changed") {
+          setError("登入帳號已變更，請重新整理後再操作");
+          return;
+        }
+        throw Error();
+      }
       store.update(id, notes.map(n => n.id === note.id ? { ...n, ...result.meta } : n), usage, type);
     } catch {
       setError("無法更新，請確認登入和網路連線後再試");
@@ -183,12 +227,28 @@ export default function QuestionNotes({
 
   async function remove() {
     if (!deleting || busy) return;
+    if (!store.preview && viewer.loading) {
+      setError(ACCOUNT_UNKNOWN_NOTE_COPY);
+      setDeleting(undefined);
+      return;
+    }
+    if (!store.preview && (!store.owner || viewer.userId !== store.owner)) {
+      setError("登入帳號已變更，請重新整理後再操作");
+      setDeleting(undefined);
+      return;
+    }
     setBusy(true);
     try {
       const result = store.preview
-        ? { ok: true, usage: { ...usage, count: usage.count - 1, bytes: Math.max(0, usage.bytes - 250) } }
-        : await deleteNote(type, deleting);
-      if (!result.ok) throw Error();
+        ? { ok: true as const, usage: { ...usage, count: usage.count - 1, bytes: Math.max(0, usage.bytes - 250) } }
+        : await deleteNote(type, deleting, store.owner);
+      if (!result.ok) {
+        if (result.reason === "account_changed") {
+          setError("登入帳號已變更，請重新整理後再操作");
+          return;
+        }
+        throw Error();
+      }
       store.update(
         id,
         notes.filter((n) => n.id !== deleting),
@@ -205,23 +265,30 @@ export default function QuestionNotes({
     }
   }
 
+  const rescueKind: DraftAlertKind | null =
+    error === "conflict" || error === "account_changed" || error === "account_unknown" ? error : null;
+
   const form = (note?: Note) => (
     <Editor
       initial={note?.body ?? ""}
       max={usage.max}
       busy={busy}
+      draftRef={draftRef}
       onSave={save}
       cancel={() => edit(null)}
       onDirtyChange={onDirtyChange}
     >
       {usage.bytes >= usage.quota * 0.8 && <Quota usage={usage} />}
       {(error === "quota" || full) && (
-        <div role="alert" className="text-ui text-incorrect-ink">
-          筆記空間已滿，可以到收藏本匯出舊筆記後刪除
-          <LinkButton href="/favorites?tab=notes" variant="plain">
-            前往收藏本
-          </LinkButton>
-        </div>
+        <QuotaExceededAlert getDraft={() => draftRef.current} />
+      )}
+      {rescueKind && (
+        <DraftRescueAlert
+          kind={rescueKind}
+          getDraft={() => draftRef.current}
+          busy={busy}
+          onReload={rescueKind === "conflict" ? () => setConfirmReload(true) : undefined}
+        />
       )}
     </Editor>
   );
@@ -285,6 +352,7 @@ export default function QuestionNotes({
           <AskAI
             uid={store.owner}
             destination={{
+              owner: store.owner,
               type, target: id, notes, allowFree: permissions(viewer).canUseNotesScope("free"),
               saved: (note, nextUsage) => store.update(id, notes.map(n => n.id === note.id ? note : n), nextUsage, type),
             }}
@@ -297,9 +365,15 @@ export default function QuestionNotes({
           />
         </div>
       )}
-      {error && error !== "quota" && (
+      {error && error !== "quota" && !(editing !== null && rescueKind) && (
         <p role="alert" className="py-2 text-ui text-incorrect-ink">
-          {error}
+          {error === "account_changed"
+            ? ACCOUNT_CHANGED_NOTE_COPY
+            : error === "account_unknown"
+              ? ACCOUNT_UNKNOWN_NOTE_COPY
+              : error === "conflict"
+                ? "這則筆記已在其他分頁或裝置更新，請重新載入最新內容"
+                : error}
         </p>
       )}
       <ConfirmDialog
@@ -307,6 +381,16 @@ export default function QuestionNotes({
         busy={busy}
         cancel={() => setDeleting(undefined)}
         remove={remove}
+      />
+      <DiscardDraftDialog
+        open={confirmReload}
+        description="重新載入最新內容後，剛才編輯的草稿將會遺失。建議先按「複製草稿」再繼續"
+        onKeep={() => setConfirmReload(false)}
+        onDiscard={() => {
+          setConfirmReload(false);
+          edit(null);
+          store.reload(id, type);
+        }}
       />
     </div>
   );

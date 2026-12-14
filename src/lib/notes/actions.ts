@@ -9,14 +9,24 @@ import {
   type FreeMeta, type MetaChange, type Selection,
 } from "./repo";
 
-export async function getMyNotedQuestionIds() {
-  return withNotes("question", async (db, user) => ({ ok: true, ...(await notedIds(db, user)) }) as const);
+export type NoteGuardOptions = {
+  expectedUserId?: string | null;
+  expectedUpdatedAt?: number;
+};
+
+export async function getMyNotedQuestionIds(expectedUserId?: string | null) {
+  return withNotes(
+    "question",
+    async (db, user) => ({ ok: true, owner: user, ...(await notedIds(db, user)) }) as const,
+    false,
+    expectedUserId,
+  );
 }
 
 const denied = { ok: false, reason: "not_allowed" } as const;
 const invalid = { ok: false, reason: "bad_target" } as const;
 
-export async function getPageNoteTargets(type: "kb" | "table", id: string) {
+export async function getPageNoteTargets(type: "kb" | "table", id: string, expectedUserId?: string | null) {
   if (type !== "kb" && type !== "table") return denied;
   // 文章可只開表格，兩種來源分別授權。管理舊資料的例外不適用於內容頁。
   return withNotesAccount(async (db, user, rights) => {
@@ -26,45 +36,71 @@ export async function getPageNoteTargets(type: "kb" | "table", id: string) {
     if (type === "table") {
       const target = await resolveTarget(type, id);
       if (!target) return invalid;
-      return { ok: true, ...await pageSummary(db, user, null, [target.id]) } as const;
+      return { ok: true, owner: user, ...await pageSummary(db, user, null, [target.id]) } as const;
     }
     if (typeof id !== "string" || id.includes("#") || !kbTarget(id)) return invalid;
     const tables = table ? await articleTables(id) : [];
-    return { ok: true, ...await pageSummary(db, user, kb ? id : null, tables) } as const;
-  });
+    return { ok: true, owner: user, ...await pageSummary(db, user, kb ? id : null, tables) } as const;
+  }, expectedUserId);
 }
 
-export async function getTargetNotes(type: NoteType, id: string) {
+export async function getTargetNotes(type: NoteType, id: string, expectedUserId?: string | null) {
   if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     const target = await resolveTarget(type, id);
     if (!target) return invalid;
-    return { ok: true, notes: await readNotes(db, user, target.id, type) } as const;
-  });
+    return { ok: true, owner: user, notes: await readNotes(db, user, target.id, type) } as const;
+  }, false, expectedUserId);
 }
 
-export async function saveNote(type: NoteType, target: string, body: string, id?: string, aiGenerated = false) {
+export async function saveNote(
+  type: NoteType,
+  target: string,
+  body: string,
+  id?: string,
+  aiGenerated = false,
+  options?: NoteGuardOptions,
+) {
   if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
-    return save(db, user, target, body, id, aiGenerated, type);
-  }, aiGenerated === true);
+    if (id !== undefined && !Number.isSafeInteger(options?.expectedUpdatedAt)) {
+      return { ok: false, reason: "conflict" } as const;
+    }
+    return save(db, user, target, body, id, aiGenerated, type, undefined, options?.expectedUpdatedAt);
+  }, aiGenerated === true, options?.expectedUserId ?? "");
 }
 
-export async function appendAnswerToNote(type: NoteType, target: string, id: string, answer: string) {
+export async function appendAnswerToNote(
+  type: NoteType,
+  target: string,
+  id: string,
+  answer: string,
+  expectedUserId?: string | null,
+) {
   if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
     const resolved = await resolveTarget(type, target);
     if (!resolved) return invalid;
     return appendAI(db, user, type, resolved.id, id, answer);
-  }, true);
+  }, true, expectedUserId ?? "");
 }
 
-export async function getFreeChoices() {
-  return withNotes("free", async (db, user) => ({ ok: true, choices: await freeChoices(db, user) }) as const, "question");
+export async function getFreeChoices(expectedUserId?: string | null) {
+  return withNotes(
+    "free",
+    async (db, user) => ({ ok: true, owner: user, choices: await freeChoices(db, user) }) as const,
+    "question",
+    expectedUserId,
+  );
 }
 
-export async function transferQuestionAnswer(target: string, answer: string, destination: { title: string } | { id: string }) {
+export async function transferQuestionAnswer(
+  target: string,
+  answer: string,
+  destination: { title: string } | { id: string },
+  expectedUserId?: string | null,
+) {
   return withNotes("free", async (db, user) => {
     if (typeof answer !== "string" || !answer.trim() || !destination || typeof destination !== "object") return invalid;
     const source = await resolveTarget("question", target);
@@ -75,40 +111,49 @@ export async function transferQuestionAnswer(target: string, answer: string, des
     const body = answer + "\n\n來源：https://quiz.rnhighpass.com" + path;
     if ("id" in destination) return appendAI(db, user, "free", "", destination.id, body);
     return save(db, user, "", body, undefined, true, "free", { title: destination.title, subject: source.subject });
-  }, "question");
+  }, "question", expectedUserId ?? "");
 }
 
-export async function saveFreeNote(meta: FreeMeta, body: string, id?: string) {
-  return withNotes("free", (db, user) => save(db, user, "", body, id, false, "free", meta));
+export async function saveFreeNote(meta: FreeMeta, body: string, id?: string, options?: NoteGuardOptions) {
+  return withNotes("free", async (db, user) => {
+    if (id !== undefined && !Number.isSafeInteger(options?.expectedUpdatedAt)) {
+      return { ok: false, reason: "conflict" } as const;
+    }
+    return save(db, user, "", body, id, false, "free", meta, options?.expectedUpdatedAt);
+  }, false, options?.expectedUserId ?? "");
 }
 
-export async function updateNoteMeta(type: NoteType, id: string, change: MetaChange) {
+export async function updateNoteMeta(
+  type: NoteType,
+  id: string,
+  change: MetaChange,
+  options?: NoteGuardOptions,
+) {
   if (!isNoteType(type)) return denied;
   return withNotes(type, async (db, user) => {
-    const meta = await changeMeta(db, user, type, id, change);
-    return meta ? { ok: true, meta } as const : invalid;
-  });
+    return changeMeta(db, user, type, id, change, options?.expectedUpdatedAt);
+  }, false, options?.expectedUserId ?? "");
 }
 
-export async function deleteNote(type: NoteType, id: string) {
+export async function deleteNote(type: NoteType, id: string, expectedUserId?: string | null) {
   if (!isNoteType(type)) return denied;
   return withNotesAccount(async (db, user) => {
     if (typeof id !== "string" || !id) return denied;
     const usage = await remove(db, user, id, type);
     if (!usage) return denied;
     return { ok: true, usage } as const;
-  });
+  }, expectedUserId ?? "");
 }
 
-export async function getNoteUsage() {
+export async function getNoteUsage(expectedUserId?: string | null) {
   return withNotesAccount(async (db, user, rights) => {
     const usage = await readUsage(db, user);
     if (!rights.canUseAnyNotes && !usage.count) return { ok: false, reason: "not_allowed" } as const;
-    return { ok: true, usage, editable: noteTypes.filter(rights.canUseNotesScope) } as const;
-  });
+    return { ok: true, owner: user, usage, editable: noteTypes.filter(rights.canUseNotesScope) } as const;
+  }, expectedUserId);
 }
 
-export async function getNotePage(filter: import("./collection").Filter) {
+export async function getNotePage(filter: import("./collection").Filter, expectedUserId?: string | null) {
   return withNotesAccount(async (db, user, rights) => {
     if (
       typeof filter?.text !== "string" ||
@@ -125,42 +170,42 @@ export async function getNotePage(filter: import("./collection").Filter) {
     }
     const page = notePage(notes, filter);
     const { noteOrigins } = await import("./origins");
-    return { ok: true, result: withNoteTitles(page, await noteOrigins(page.rows)) } as const;
-  });
+    return { ok: true, owner: user, result: withNoteTitles(page, await noteOrigins(page.rows)) } as const;
+  }, expectedUserId);
 }
 
-export async function downloadNotes() {
+export async function downloadNotes(expectedUserId?: string | null) {
   return withNotesAccount(async (db, user, rights) => {
     const notes = await readNotes(db, user, undefined, "all");
     if (!rights.canUseAnyNotes && !notes.length) return { ok: false, reason: "not_allowed" } as const;
     const { exportNotes } = await import("./export");
-    return { ok: true, ...(await exportNotes(notes)) } as const;
-  });
+    return { ok: true, owner: user, ...(await exportNotes(notes)) } as const;
+  }, expectedUserId);
 }
 
-export async function getNoteCategories() {
+export async function getNoteCategories(expectedUserId?: string | null) {
   return withNotesAccount(async (db, user, rights) => {
     const rows = await categories(db, user);
     if (!rights.canUseAnyNotes && !rows.length) return denied;
-    return { ok: true, rows } as const;
-  });
+    return { ok: true, owner: user, rows } as const;
+  }, expectedUserId);
 }
 
-export async function getLargestNotes(type: NoteType | "", page: number) {
+export async function getLargestNotes(type: NoteType | "", page: number, expectedUserId?: string | null) {
   if ((type !== "" && !isNoteType(type)) || !Number.isSafeInteger(page) || page < 0 || page > 100000) return invalid;
   return withNotesAccount(async (db, user, rights) => {
     const result = await largestNotes(db, user, type, page);
     if (!rights.canUseAnyNotes && !result.items.length) return denied;
-    return { ok: true, ...result } as const;
-  });
+    return { ok: true, owner: user, ...result } as const;
+  }, expectedUserId);
 }
 
-export async function deleteSelectedNotes(selected: Selection[]) {
+export async function deleteSelectedNotes(selected: Selection[], expectedUserId?: string | null) {
   if (!Array.isArray(selected) || !selected.length || selected.length > 20 ||
     selected.some(item => typeof item?.id !== "string" || !item.id || item.id.length > 80 || !Number.isSafeInteger(item.updated_at)) ||
     new Set(selected.map(item => item.id)).size !== selected.length) return invalid;
   return withNotesAccount(async (db, user) => {
     const usage = await removeSelected(db, user, selected);
     return usage ? { ok: true, usage } as const : denied;
-  });
+  }, expectedUserId ?? "");
 }

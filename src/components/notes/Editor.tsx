@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Fragment, Schema, Slice } from "prosemirror-model";
 import { EditorState, type Command } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
@@ -22,6 +22,7 @@ import {
 import { Button, IconButton, Select, Textarea } from "@/components/ui/primitives";
 import { blockPattern, parseNote, plainNote, serializeNote, type Color, type Line } from "@/lib/notes/format";
 import { ColorMenu } from "./ColorMenu";
+import { DiscardDraftDialog } from "./DraftGuards";
 import { block, noteInk } from "./NoteBody";
 
 const schema = new Schema({
@@ -157,6 +158,8 @@ export default function Editor({
   onSave,
   cancel,
   onDirtyChange,
+  extraDirty = false,
+  draftRef,
   children,
 }: {
   initial: string;
@@ -165,20 +168,35 @@ export default function Editor({
   onSave: (body: string) => void;
   cancel: () => void;
   onDirtyChange?: (dirty: boolean) => void;
+  extraDirty?: boolean;
+  draftRef?: RefObject<string>;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const [body, setBody] = useState(initial);
   const [raw, setRaw] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
 
-  const dirty = body !== initial;
+  const dirty = body !== initial || extraDirty;
+  useEffect(() => {
+    if (draftRef) draftRef.current = body;
+  }, [body, draftRef]);
   useEffect(() => {
     onDirtyChange?.(dirty);
   }, [dirty, onDirtyChange]);
   useEffect(() => () => {
     onDirtyChange?.(false);
   }, [onDirtyChange]);
+  useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [dirty]);
 
   const [active, setActive] = useState(() => {
     const { prefix, runs } = parseNote(initial)[0];
@@ -302,7 +320,18 @@ export default function Editor({
       )}
       {children}
       <div className="flex justify-end gap-2">
-        <Button variant="plain" disabled={busy} onClick={cancel}>
+        <Button
+          variant="plain"
+          disabled={busy}
+          onClick={() => {
+            if (busy) return;
+            if (dirty) {
+              setConfirmCancel(true);
+              return;
+            }
+            cancel();
+          }}
+        >
           取消
         </Button>
         <Button
@@ -314,6 +343,15 @@ export default function Editor({
           儲存
         </Button>
       </div>
+      <DiscardDraftDialog
+        open={confirmCancel}
+        description="取消編輯後，剛才編輯的內容將會遺失"
+        onKeep={() => setConfirmCancel(false)}
+        onDiscard={() => {
+          setConfirmCancel(false);
+          cancel();
+        }}
+      />
     </div>
   );
 }

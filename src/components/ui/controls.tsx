@@ -3,7 +3,7 @@
 // 需要鍵盤操作的切換元件(docs/網站/UI/設計規範.md)。沒有狀態的元件在 primitives.tsx。
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { FOCUS } from "./primitives";
 
@@ -96,7 +96,23 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
  * 同一頁並列的幾個檢視(搜尋種類、題本分頁)。底線用科目色，沒有 [data-group] 時是品牌藍。
  * 內容區請加 role="tabpanel" 與 aria-labelledby={`${idPrefix}-${value}`}。
  */
-export function Tabs<T extends string>({ label, tabs, value, onChange, idPrefix = "tab", className }: { label: string; tabs: Choice<T>[]; value: T; onChange?: (v: T) => void; idPrefix?: string; className?: string }) {
+export function Tabs<T extends string>({
+  label,
+  tabs,
+  value,
+  onChange,
+  onBeforeNavigate,
+  idPrefix = "tab",
+  className,
+}: {
+  label: string;
+  tabs: Choice<T>[];
+  value: T;
+  onChange?: (v: T) => void;
+  onBeforeNavigate?: (v: T, href: string, e: MouseEvent<HTMLAnchorElement>) => void;
+  idPrefix?: string;
+  className?: string;
+}) {
   const { group, onKeyDown } = useArrowKeys(tabs, value, onChange);
   return (
     <div className={cn("border-b border-line", className)}>
@@ -116,7 +132,20 @@ export function Tabs<T extends string>({ label, tabs, value, onChange, idPrefix 
             ),
           } as const;
           return t.href ? (
-            <Link key={t.value} href={t.href} scroll={false} {...props}>
+            <Link
+              key={t.value}
+              href={t.href}
+              scroll={false}
+              onClick={
+                onBeforeNavigate
+                  ? (e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      onBeforeNavigate(t.value, t.href!, e);
+                    }
+                  : undefined
+              }
+              {...props}
+            >
               {t.label}
             </Link>
           ) : (

@@ -13,16 +13,16 @@ import { Quota } from "./Quota";
 
 type Page = Awaited<ReturnType<typeof largestNotes>>;
 
-function Breakdown() {
+function Breakdown({ owner }: { owner?: string }) {
   const [rows, setRows] = useState<Category[] | null | undefined>();
   const [attempt, retry] = useState(0);
   useEffect(() => {
     let live = true;
-    const timer = setTimeout(() => getNoteCategories().then(result => {
-      if (live) setRows(result.ok ? result.rows : null);
+    const timer = setTimeout(() => getNoteCategories(owner).then(result => {
+      if (live) setRows(result.ok && (!owner || result.owner === owner) ? result.rows : null);
     }).catch(() => { if (live) setRows(null); }), 0);
     return () => { live = false; clearTimeout(timer); };
-  }, [attempt]);
+  }, [attempt, owner]);
   if (rows === undefined) return <p role="status">讀取空間用量中…</p>;
   if (!rows) return <p role="alert">無法讀取用量，請確認網路連線
     <Button onClick={() => { setRows(undefined); retry(n => n + 1); }}>再試一次</Button>
@@ -49,19 +49,20 @@ function Breakdown() {
   );
 }
 
-export function QuotaDetails() {
+export function QuotaDetails({ owner }: { owner?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="mt-2 space-y-2">
       <Button variant="plain" iconEnd={ChevronDown} aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? "收合" : "查看"}空間明細
       </Button>
-      {open && <Breakdown />}
+      {open && <Breakdown owner={owner} />}
     </div>
   );
 }
 
-export function SpaceManager({ usage, disabled, download, onDeleted, visible }: {
+export function SpaceManager({ owner, usage, disabled, download, onDeleted, visible }: {
+  owner?: string;
   usage: Usage;
   disabled: boolean;
   visible: NoteType[];
@@ -91,8 +92,14 @@ export function SpaceManager({ usage, disabled, download, onDeleted, visible }: 
     setError("");
     try {
       if (backup && !await download()) return;
-      const result = await getLargestNotes(type, index);
-      if (!result.ok) throw Error();
+      const result = await getLargestNotes(type, index, owner);
+      if (!result.ok || (owner && result.owner !== owner)) {
+        if (!result.ok && result.reason === "account_changed") {
+          setError("登入帳號已變更，請重新整理後再操作");
+          return;
+        }
+        throw Error();
+      }
       setSource(type);
       setPage(index);
       setList(result);
@@ -110,8 +117,14 @@ export function SpaceManager({ usage, disabled, download, onDeleted, visible }: 
     setError("");
     try {
       const selected = list.items.filter(n => checked.includes(n.id)).map(({ id, updated_at }) => ({ id, updated_at }));
-      const result = await deleteSelectedNotes(selected);
-      if (!result.ok) throw Error();
+      const result = await deleteSelectedNotes(selected, owner);
+      if (!result.ok) {
+        if (result.reason === "account_changed") {
+          setError("登入帳號已變更，請重新整理後再操作");
+          return;
+        }
+        throw Error();
+      }
       onDeleted(result.usage);
       toast("已刪除 " + selected.length + " 則筆記");
       setOpen(false);
@@ -137,7 +150,7 @@ export function SpaceManager({ usage, disabled, download, onDeleted, visible }: 
           {error && <p role="alert" className="text-incorrect-ink">{error}</p>}
           <div hidden={!!list} className="space-y-5">
               <Quota usage={usage} />
-              {open && <Breakdown />}
+              {open && <Breakdown owner={owner} />}
               <div className="space-y-3 border-t border-line pt-4">
                 <p>建議先匯出全部筆記，確認檔案已下載，再勾選要刪除的筆記</p>
                 <Button block icon={Download} variant="primary" size="lg" loading={busy}

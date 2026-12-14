@@ -5,9 +5,10 @@ import { NotebookPen, Plus } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { tablePairKey } from "@/lib/table-pairs";
 import type { TocNode } from "@/components/learn/toc";
-import { Dialog, Sheet } from "@/components/ui/overlays";
+import { Sheet } from "@/components/ui/overlays";
 import { Segmented } from "@/components/ui/controls";
 import { Button, IconButton, ListCard, ListRow } from "@/components/ui/primitives";
+import { DiscardDraftDialog } from "./DraftGuards";
 import { usePageNotes, type Store } from "./NotesProvider";
 
 const TargetNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
@@ -78,11 +79,11 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
 
   const requestSwitch = useCallback((id: string) => {
     if (!store || busy) return;
-    if (active !== undefined && active !== id && dirty) {
+    if (active === id) return;
+    if (active !== undefined && dirty) {
       setPendingAction({ kind: "switch", id });
       return;
     }
-    setDirty(false);
     select({ store, id });
   }, [store, busy, active, dirty]);
 
@@ -118,7 +119,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
               )}
               {active ? (
                 <TargetNotes
-                  key={active}
+                  key={actions.store.owner + ":" + active}
                   type="kb"
                   store={actions.store}
                   id={active}
@@ -157,34 +158,22 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
               )}
             </div>
           </Sheet>
-          <Dialog
+          <DiscardDraftDialog
             open={pendingAction !== null}
-            onClose={() => setPendingAction(null)}
-            title="尚未儲存筆記"
-            actions={
-              <>
-                <Button variant="plain" autoFocus onClick={() => setPendingAction(null)}>
-                  繼續編輯
-                </Button>
-                <Button
-                  variant="danger"
-                  onClick={() => {
-                    const action = pendingAction;
-                    setPendingAction(null);
-                    setDirty(false);
-                    if (action?.kind === "close") select(undefined);
-                    else if (action?.kind === "switch") select({ store: actions.store, id: action.id });
-                  }}
-                >
-                  捨棄草稿
-                </Button>
-              </>
+            description={
+              pendingAction?.kind === "close"
+                ? "關閉後，剛才編輯的內容將會遺失"
+                : "切換後，剛才編輯的內容將會遺失"
             }
-          >
-            {pendingAction?.kind === "close"
-              ? "關閉後，剛才編輯的內容將會遺失"
-              : "切換後，剛才編輯的內容將會遺失"}
-          </Dialog>
+            onKeep={() => setPendingAction(null)}
+            onDiscard={() => {
+              const action = pendingAction;
+              setPendingAction(null);
+              setDirty(false);
+              if (action?.kind === "close") select(undefined);
+              else if (action?.kind === "switch") select({ store: actions.store, id: action.id });
+            }}
+          />
         </>
       )}
     </ArticleContext.Provider>
@@ -246,30 +235,16 @@ function TableDrawer({ store, id, title }: Section & { store: Store }) {
           />
         </div>
       </Sheet>
-      <Dialog
+      <DiscardDraftDialog
         open={confirmClose}
-        onClose={() => setConfirmClose(false)}
-        title="尚未儲存筆記"
-        actions={
-          <>
-            <Button variant="plain" autoFocus onClick={() => setConfirmClose(false)}>
-              繼續編輯
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                setConfirmClose(false);
-                setDirty(false);
-                setOpen(false);
-              }}
-            >
-              捨棄草稿
-            </Button>
-          </>
-        }
-      >
-        關閉後，剛才編輯的內容將會遺失
-      </Dialog>
+        description="關閉後，剛才編輯的內容將會遺失"
+        onKeep={() => setConfirmClose(false)}
+        onDiscard={() => {
+          setConfirmClose(false);
+          setDirty(false);
+          setOpen(false);
+        }}
+      />
     </>
   );
 }

@@ -21,6 +21,7 @@ export async function BookSection({
   const valid = subject === "none" || subjects.some((s) => s.id === subject);
   return (
     <NotesBook
+      owner={summary.owner}
       subjects={subjects}
       usage={summary.usage}
       editable={summary.editable}

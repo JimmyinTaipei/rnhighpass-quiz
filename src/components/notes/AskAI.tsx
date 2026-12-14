@@ -14,6 +14,7 @@ import { ask, type Result } from "@/lib/ai/gemini";
 import type { Question } from "@/lib/types";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { AnswerTransfer, type Destination } from "./AnswerTransfer";
+import { QuotaExceededAlert } from "./DraftGuards";
 import { NoteBody } from "./NoteBody";
 
 type Props = {
@@ -193,12 +194,7 @@ function Panel({ destination, uid, question, busy, full, quotaError, max, save, 
             </p>
           )}
           {reply.answer && (full || quotaError) && (
-            <div role="alert" className="text-incorrect-ink">
-              筆記空間不足，請縮短內容或到收藏本匯出舊筆記後刪除
-              <LinkButton href="/favorites?tab=notes" variant="plain">
-                前往收藏本
-              </LinkButton>
-            </div>
+            <QuotaExceededAlert getDraft={() => reply.answer!} draftLabel="回答" />
           )}
         </div>
       )}
