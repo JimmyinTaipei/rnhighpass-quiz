@@ -3,6 +3,8 @@ import type { Mode } from "./config";
 const PREFIX = "ai:reply-cache:v1:";
 export const MAX_CACHED_REPLIES = 10;
 
+export type ReplyCacheKind = "question" | "kb_section" | "kb_selection" | "table";
+
 export type CachedReply = {
   questionId: string;
   question: string;
@@ -12,6 +14,35 @@ export type CachedReply = {
   simulated?: boolean;
   savedAt: number;
 };
+
+function shortHash(value: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+/**
+ * 產生區分來源的本機暫存鍵（question / kb_section / kb_selection / table）。
+ * 選取原文等較長細節以穩定短雜湊區分，避免鍵值過長或跨情境碰撞。
+ */
+export function replyCacheKey(kind: ReplyCacheKind, targetId: string, detail?: string): string {
+  const target = targetId.trim();
+  if (!target) return "";
+  if (!detail) return `${kind}:${target}`;
+  const cleaned = detail.replace(/\s+/g, " ").trim();
+  return cleaned ? `${kind}:${target}:${shortHash(cleaned)}` : `${kind}:${target}`;
+}
+
+function matchesKey(storedKey: string, lookupKey: string): boolean {
+  if (storedKey === lookupKey) return true;
+  if (lookupKey.startsWith("question:")) {
+    return storedKey === lookupKey.slice("question:".length);
+  }
+  return false;
+}
 
 function cacheKey(uid: string) {
   return PREFIX + uid;
@@ -47,13 +78,13 @@ function writeAll(uid: string, items: CachedReply[]) {
   }
 }
 
-export function readReplyCache(uid: string, questionId: string): CachedReply | null {
-  return readAll(uid).find((item) => item.questionId === questionId) ?? null;
+export function readReplyCache(uid: string, key: string): CachedReply | null {
+  return readAll(uid).find((item) => matchesKey(item.questionId, key)) ?? null;
 }
 
 export function writeReplyCache(uid: string, entry: Omit<CachedReply, "savedAt">) {
   if (!uid || !entry.questionId || !entry.answer) return;
-  const rest = readAll(uid).filter((item) => item.questionId !== entry.questionId);
+  const rest = readAll(uid).filter((item) => !matchesKey(item.questionId, entry.questionId));
   const next: CachedReply = {
     questionId: entry.questionId,
     question: entry.question,
@@ -66,10 +97,10 @@ export function writeReplyCache(uid: string, entry: Omit<CachedReply, "savedAt">
   writeAll(uid, [next, ...rest].slice(0, MAX_CACHED_REPLIES));
 }
 
-export function removeReplyCache(uid: string, questionId: string) {
-  if (!uid || !questionId) return;
+export function removeReplyCache(uid: string, key: string) {
+  if (!uid || !key) return;
   const items = readAll(uid);
-  const next = items.filter((item) => item.questionId !== questionId);
+  const next = items.filter((item) => !matchesKey(item.questionId, key));
   if (next.length !== items.length) writeAll(uid, next);
 }
 
