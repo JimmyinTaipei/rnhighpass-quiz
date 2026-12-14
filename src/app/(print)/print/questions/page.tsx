@@ -5,16 +5,18 @@ import {
   getQuestionsByIds,
   getQuestionsByTopicIds,
   getSubject,
+  getTableChapterCounts,
   getTablesForQuestions,
   getTopics,
 } from "@/lib/data";
+import { selectChapterTables } from "@/lib/table-placement";
 import { requireUser } from "@/lib/auth";
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import { isFiltering, matchesSitting, parseSittingFilter } from "@/lib/sitting-filter";
 import { parseNotebookSource, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex } from "@/lib/notebook-data";
-import type { Question } from "@/lib/types";
+import type { ComparisonTable, Question } from "@/lib/types";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
 import { answerLabel, PrintExplanation, PrintQuestion } from "@/components/print/PrintQuestion";
 import { ComparisonTableView } from "@/components/tables/ComparisonTableView";
@@ -37,6 +39,8 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
 
   let questions: Question[] = [];
   let title = "";
+  // 章節匯出時保留未篩梯次的整章題號與章節 ID，讓「相關比較表」與章節頁匯總規則一致
+  let chapterTableCtx: { chapterId: number; fullQuestionIds: string[] } | null = null;
 
   if (source === "mistakes" || source === "favorites") {
     // 個人資料：一定要登入，而且題目清單由 server 依登入者計算
@@ -74,6 +78,8 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
     questions = topics
       .flatMap((t) => [...(mainByTopic.get(t.id) ?? []), ...(crossIds.get(t.id) ?? []).flatMap((id) => crossById.get(id) ?? [])])
       .filter((q) => !seen.has(q.id) && (seen.add(q.id), true));
+    const fullQuestionIds = questions.map((q) => q.id);
+    chapterTableCtx = { chapterId, fullQuestionIds };
     // from／to：章節頁目前的梯次範圍（D-1），只匯出範圍內的題，標題註明範圍
     const sitting = parseSittingFilter(sp);
     const ranged = isFiltering(sitting);
@@ -93,9 +99,25 @@ export default async function PrintQuestionsPage(props: PageProps<"/print/questi
     notFound();
   }
 
-  const tables = withTables && questions.length > 0
-    ? dedupeTables(await getTablesForQuestions(questions.map((q) => q.id)))
-    : [];
+  let tables: ComparisonTable[] = [];
+  if (withTables && questions.length > 0) {
+    if (chapterTableCtx) {
+      const [fullByQ, counts] = await Promise.all([
+        getTablesForQuestions(chapterTableCtx.fullQuestionIds),
+        getTableChapterCounts(),
+      ]);
+      const allowedIds = new Set(
+        selectChapterTables(fullByQ, chapterTableCtx.chapterId, counts).map((t) => t.id),
+      );
+      const shownIds = new Set(questions.map((q) => q.id));
+      const shownByQ = new Map(
+        [...fullByQ.entries()].filter(([qid]) => shownIds.has(qid)),
+      );
+      tables = dedupeTables(shownByQ).filter((t) => allowedIds.has(t.id));
+    } else {
+      tables = dedupeTables(await getTablesForQuestions(questions.map((q) => q.id)));
+    }
+  }
 
   // 工具列的選項連結：保留其他參數，只換一個
   const hrefWith = (key: string, value: string) => {

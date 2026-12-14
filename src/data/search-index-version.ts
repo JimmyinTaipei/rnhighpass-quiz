@@ -8,7 +8,7 @@ export const SEARCH_INDEX_VERSIONS: Record<string, string> = {
   "q-06.json": "04ce6ed507",
   "q-07.json": "caba4497dc",
   "q-08.json": "84886be80a",
-  "q-09.json": "453244ff16",
+  "q-09.json": "394640bd89",
   "q-10.json": "ea98325709",
   "q-11.json": "380db02b02",
   "tables.json": "598dd6b486"
