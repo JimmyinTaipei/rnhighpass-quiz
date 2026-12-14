@@ -30,7 +30,7 @@ function Breakdown({ owner }: { owner?: string }) {
   const total = rows.reduce((sum, row) => sum + row.bytes, 0);
   return (
     <div className="space-y-3 text-ui">
-      <h3 className="font-semibold">各類筆記占已用空間的比例</h3>
+      <h3 className="font-semibold">各類筆記占全部筆記用量的比例</h3>
       {noteTypes.map(type => {
         const row = rows.find(r => r.target_type === type);
         const portion = total && row ? 100 * row.bytes / total : 0;
@@ -44,7 +44,6 @@ function Breakdown({ owner }: { owner?: string }) {
           </div>
         );
       })}
-      <p className="flex justify-between text-ink-muted"><span>螢光（尚未開放）</span>0 則 · 0%</p>
     </div>
   );
 }

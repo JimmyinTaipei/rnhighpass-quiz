@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { NotebookPen, Plus } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { serializeNote } from "@/lib/notes/format";
 import { tablePairKey } from "@/lib/table-pairs";
 import type { TocNode } from "@/components/learn/toc";
 import { Sheet } from "@/components/ui/overlays";
@@ -30,8 +31,18 @@ function flatten(toc: TocNode[]): Section[] {
   return toc.flatMap(node => [{ id: node.id, title: node.title }, ...flatten(node.children)]);
 }
 
-type ArticleActions = { store: Store; slug: string; open: (id: string) => void; total: number };
+type ArticleActions = { store: Store; slug: string; open: (id: string, draft?: string) => void; noteTarget: (section: string) => string; total: number };
 const ArticleContext = createContext<ArticleActions | null>(null);
+
+export function useHighlightNotes() {
+  const ctx = useContext(ArticleContext);
+  if (!ctx || ctx.store.owner === "guest") return null;
+  const quote = (section: string, text: string) => {
+    const draft = serializeNote([{ prefix: "> ", runs: [{ text }] }]) + "\n";
+    ctx.open(ctx.noteTarget(section), draft);
+  };
+  return { quote, adjustUsage: ctx.store.adjustUsage };
+}
 
 export function ArticleNoteButton() {
   const ctx = useContext(ArticleContext);
@@ -61,12 +72,12 @@ export function SectionNoteButton({ id, title }: Section) {
   );
 }
 
-type PendingDrawerAction = { kind: "close" } | { kind: "switch"; id: string };
+type PendingDrawerAction = { kind: "close" } | { kind: "switch"; id: string; draft?: string };
 
 export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNode[]; children: ReactNode }) {
   const { kb, table, store } = usePageNotes("kb", slug);
   const sections = useMemo(() => flatten(toc), [toc]);
-  const [selection, select] = useState<{ store: Store; id: string }>();
+  const [selection, select] = useState<{ store: Store; id: string; draft?: string }>();
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [pendingAction, setPendingAction] = useState<PendingDrawerAction | null>(null);
@@ -77,14 +88,14 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
   const unmarked = store && kb ? sections.filter(s => !store.count("kb", slug + "#" + s.id)) : [];
   const total = store ? marked.reduce((sum, s) => sum + store.count("kb", slug + "#" + s.id), store.count("kb", slug)) : 0;
 
-  const requestSwitch = useCallback((id: string) => {
+  const requestSwitch = useCallback((id: string, draft?: string) => {
     if (!store || busy) return;
     if (active === id) return;
     if (active !== undefined && dirty) {
-      setPendingAction({ kind: "switch", id });
+      setPendingAction({ kind: "switch", id, draft });
       return;
     }
-    select({ store, id });
+    select({ store, id, draft });
   }, [store, busy, active, dirty]);
 
   const requestClose = useCallback(() => {
@@ -96,7 +107,12 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
     select(undefined);
   }, [busy, dirty]);
 
-  const actions = kb && store ? { store, slug, total, open: requestSwitch } : null;
+  function noteTarget(section: string) {
+    if (sections.some(s => s.id === section)) return slug + "#" + section;
+    // 合併進重點摘要的常考點不在目錄。頁首與已刪段落則回整篇。
+    return section === "exam-points" && sections.some(s => s.id === "summary") ? slug + "#summary" : slug;
+  }
+  const actions = kb && store ? { store, slug, total, open: requestSwitch, noteTarget } : null;
   const current = sections.find(s => slug + "#" + s.id === active);
 
   return (
@@ -123,6 +139,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
                   type="kb"
                   store={actions.store}
                   id={active}
+                  initialQuote={selection?.draft}
                   onDirtyChange={setDirty}
                   onBusyChange={setBusy}
                 />
@@ -171,7 +188,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
               setPendingAction(null);
               setDirty(false);
               if (action?.kind === "close") select(undefined);
-              else if (action?.kind === "switch") select({ store: actions.store, id: action.id });
+              else if (action?.kind === "switch") select({ store: actions.store, id: action.id, draft: action.draft });
             }}
           />
         </>

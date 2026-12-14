@@ -127,3 +127,12 @@ for (const hex of ["#000000", "#FFFF00", "#1A73E8"]) {
   }
 }
 console.log("format, literal text and contrast passed");
+
+// 原文中的筆記語法必須保留字面，不可把引用轉成格式指令。
+for (const text of ["摘要 1", "**原文**", "{紅|原文}", "HCO₃⁻ 22–26"]) {
+  const draft = serializeNote([{ prefix: "> ", runs: [{ text }] }]) + "\n";
+  const lines = parseNote(draft);
+  assert.equal(lines[0].prefix, "> ");
+  assert.equal(plainNote(draft), text + "\n");
+  assert.equal(lines[1].prefix, "");
+}

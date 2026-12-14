@@ -20,7 +20,7 @@ export async function clearMyNotes(userId: string, getDb = notesDb) {
   }
   try {
     // 先移除用量，使逐列刪除時 trigger 不會反覆更新同一列
-    const results = await db.batch(["note_usage", "notes", "note_quota_overrides"].map(table =>
+    const results = await db.batch(["note_usage", "notes", "highlights", "note_quota_overrides"].map(table =>
       db.prepare("DELETE FROM " + table + " WHERE user_id = ?").bind(userId)));
     if (results.every(r => r.success)) return { ok: true as const };
   } catch {

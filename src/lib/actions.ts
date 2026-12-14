@@ -914,8 +914,9 @@ export async function deleteMyData(
       const client = supabase ?? (await createClient());
       const deleted = await deleteUserDataWithRpc(userId, () => client.rpc("delete_my_data"));
       if (!deleted.ok) return deleted;
-      const { clearMyNotes } = await import("./notes/db");
-      return clearMyNotes(userId);
+      // 不受功能開關限制，同一批清除筆記、螢光、用量和額度覆寫。
+      const { clearMyNotes: clearNotesAndHighlights } = await import("./notes/db");
+      return clearNotesAndHighlights(userId);
     },
   });
   if (!result.ok) return result;
