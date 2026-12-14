@@ -10,8 +10,9 @@ import { taipeiDay } from "@/lib/spaced-review";
 
 const RANGE_LABELS: Record<DashboardRange, string> = { "7": "近 7 天", "14": "近 14 天", "30": "近 30 天", all: "全部", custom: "自訂" };
 
-/** 各張卡的錨點（頁首小目錄跳轉用，批次 C 41-7） */
+/** 各張卡的錨點（左側常駐目錄／窄版目錄抽屜跳轉用） */
 export const STATS_SECTION_IDS = {
+  overview: "stats-overview",
   seconds: "stats-seconds",
   daily: "stats-daily",
   weakChapters: "stats-weak-chapters",
@@ -103,7 +104,7 @@ export function Dashboard({
   data: DashboardData;
   rangeHref: (r: DashboardRange) => string;
   subjectId?: string | null;
-  /** 第一張卡最上面（頁標題與小目錄） */
+  /** 第一張卡最上面（頁標題） */
   header?: React.ReactNode;
 }) {
   const { kpi } = data;
@@ -119,7 +120,7 @@ export function Dashboard({
 
   return (
     <>
-      <Card>
+      <Card id={STATS_SECTION_IDS.overview} className={STATS_ANCHOR_CLASS}>
         {header}
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">

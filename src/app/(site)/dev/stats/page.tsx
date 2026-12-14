@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ChapterAccuracyList } from "@/components/dashboard/ChapterAccuracyList";
 import { Dashboard, STATS_ANCHOR_CLASS, STATS_SECTION_IDS } from "@/components/dashboard/Dashboard";
-import { StatsToc } from "@/components/dashboard/StatsToc";
+import { StatsToc, type StatsTocItem } from "@/components/dashboard/StatsToc";
 import { MistakeReasonsCard } from "@/components/dashboard/MistakeReasonsCard";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { PageHeader } from "@/components/ui/page";
@@ -178,69 +178,70 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
     subjects.map((s, i) => [s.id, Math.max(0, 84 - i * 7)]),
   );
 
+  const tocItems: StatsTocItem[] = [
+    { id: STATS_SECTION_IDS.overview, label: "統計總覽" },
+    { id: STATS_SECTION_IDS.seconds, label: "作答秒數" },
+    { id: STATS_SECTION_IDS.daily, label: "近 30 天每日作答" },
+    { id: STATS_SECTION_IDS.weakChapters, label: "弱點章節" },
+    { id: STATS_SECTION_IDS.weakTags, label: "弱點標籤" },
+    { id: STATS_SECTION_IDS.subjectMistakes, label: "各科目前錯題" },
+    ...(reasons.total > 0 ? [{ id: STATS_SECTION_IDS.reasons, label: "錯在哪" }] : []),
+    ...(subjectId ? [{ id: STATS_SECTION_IDS.chapters, label: "各章正確率" }] : []),
+  ];
+
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
-      <Dashboard
-        data={dashboard}
-        rangeHref={() => "/dev/stats"}
-        subjectId={subjectId}
-        header={
-          <>
-            <PageHeader title="做題統計" className="max-md:sr-only mb-4" />
-            <StatsToc
-              items={[
-                { id: STATS_SECTION_IDS.seconds, label: "作答秒數" },
-                { id: STATS_SECTION_IDS.daily, label: "每日作答" },
-                { id: STATS_SECTION_IDS.weakChapters, label: "弱點章節" },
-                { id: STATS_SECTION_IDS.weakTags, label: "弱點標籤" },
-                { id: STATS_SECTION_IDS.subjectMistakes, label: "各科目前錯題" },
-                { id: STATS_SECTION_IDS.reasons, label: "錯在哪" },
-                { id: STATS_SECTION_IDS.chapters, label: "各章正確率" },
-              ]}
-            />
-          </>
-        }
-      />
+    <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-6 px-4 py-8 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)]">
+      <StatsToc items={tocItems} />
+      <main className="flex min-w-0 flex-col gap-6">
+        <Dashboard
+          data={dashboard}
+          rangeHref={() => "/dev/stats"}
+          subjectId={subjectId}
+          header={<PageHeader title="做題統計" className="max-md:sr-only mb-4" />}
+        />
 
-      {reasons.total > 0 && (
-        <Card id={STATS_SECTION_IDS.reasons} className={STATS_ANCHOR_CLASS}>
-          <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
-        </Card>
-      )}
+        {reasons.total > 0 && (
+          <Card id={STATS_SECTION_IDS.reasons} className={STATS_ANCHOR_CLASS}>
+            <MistakeReasonsCard data={reasons} subjectNames={subjectNames} />
+          </Card>
+        )}
 
-      <Card id={STATS_SECTION_IDS.chapters} className={STATS_ANCHOR_CLASS}>
-        <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
-        <p className="mb-4 text-meta text-ink-muted">
-          正確率以每題最近一次作答為準；涵蓋率 = 已作答題數 / 該章總題數。
-        </p>
-        <div className="mb-6">
-          <SubjectPicker
-            subjects={subjects}
-            counts={answeredBySubject}
-            selected={subjectId}
-            hrefFor={() => "/dev/stats"}
-            responsive
-          />
-        </div>
-        <div data-group={subject ? subjectGroup(subject) : undefined}>
-          <ChapterAccuracyList
-            rows={subjectChapters.map((c, idx) => {
-              const total = totalByChapter.get(c.id) ?? 60;
-              const noData = idx % 8 === 7;
-              const answered = noData ? 0 : Math.min(total, Math.round(total * Math.max(0.1, 0.85 - (idx % 8) * 0.1)));
-              return {
-                id: c.id,
-                label: `${c.chapter_no} ${c.title}`,
-                href: `/chapters/${c.id}`,
-                answered,
-                total,
-                accuracy: noData ? null : idx % 8 === 1 ? 54 : 88 - (idx % 8) * 5,
-                progressText: `已做 ${answered.toLocaleString("zh-TW")}／${questionCountText("S2", total)}`,
-              };
-            })}
-          />
-        </div>
-      </Card>
-    </main>
+        {subjectId && (
+          <Card id={STATS_SECTION_IDS.chapters} className={STATS_ANCHOR_CLASS}>
+            <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
+            <p className="mb-4 text-meta text-ink-muted">
+              正確率以每題最近一次作答為準；涵蓋率 = 已作答題數 / 該章總題數。
+            </p>
+            <div className="mb-6">
+              <SubjectPicker
+                subjects={subjects}
+                counts={answeredBySubject}
+                selected={subjectId}
+                hrefFor={() => "/dev/stats"}
+                responsive
+              />
+            </div>
+            <div data-group={subject ? subjectGroup(subject) : undefined}>
+              <ChapterAccuracyList
+                rows={subjectChapters.map((c, idx) => {
+                  const total = totalByChapter.get(c.id) ?? 60;
+                  const noData = idx % 8 === 7;
+                  const answered = noData ? 0 : Math.min(total, Math.round(total * Math.max(0.1, 0.85 - (idx % 8) * 0.1)));
+                  return {
+                    id: c.id,
+                    label: `${c.chapter_no} ${c.title}`,
+                    href: `/chapters/${c.id}`,
+                    answered,
+                    total,
+                    accuracy: noData ? null : idx % 8 === 1 ? 54 : 88 - (idx % 8) * 5,
+                    progressText: `已做 ${answered.toLocaleString("zh-TW")}／${questionCountText("S2", total)}`,
+                  };
+                })}
+              />
+            </div>
+          </Card>
+        )}
+      </main>
+    </div>
   );
 }
