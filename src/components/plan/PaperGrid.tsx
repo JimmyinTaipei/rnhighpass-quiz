@@ -150,20 +150,22 @@ export function PaperGrid({
 
   return (
     <div className="space-y-4">
-      <div data-group="BM" className="flex flex-wrap items-center gap-3 text-meta text-ink-muted" aria-label="方格狀態圖例">
+      <div className="flex flex-wrap items-center gap-3 text-meta text-ink-muted" aria-label="方格狀態圖例">
         {isLoggedIn ? (
           <>
             <span className="inline-flex items-center gap-1.5">
               <span aria-hidden className="inline-block size-3.5 rounded-chip border border-line bg-inset" />
-              空白（未作答）
+              未作答
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block size-3.5 rounded-chip border border-subj-accent bg-subj-light" />
-              部分完成
+              <span aria-hidden className="inline-block size-3.5 rounded-chip border border-blue-accent bg-blue-light" />
+              部分完成（依考科淺色顯示）
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block size-3.5 rounded-chip border border-subj-deep bg-subj-deep" />
-              已完成
+              <span aria-hidden className="inline-flex size-3.5 items-center justify-center rounded-chip border border-blue-deep bg-blue-deep text-on-deep">
+                <Check size={10} strokeWidth={3} />
+              </span>
+              已完成（考科深色＋勾號）
             </span>
           </>
         ) : (

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
 import { Inbox, LineChart, Palette, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
 import { lockScroll } from "@/components/ui/overlays";
-import { IconButton } from "@/components/ui/primitives";
+import { IconButton, Spinner } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { markSearchDirectEntry } from "@/lib/nav-history";
 import {
@@ -100,12 +100,21 @@ export function AppSidebar({ account }: AppSidebarProps) {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // 換頁就收起浮層
+  // 換頁就收起浮層並清除樂觀高亮
   const [lastPath, setLastPath] = useState(pathname);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOverlay(false);
+    setPendingHref(null);
   }
+
+  // 若導覽被離開確認攔截或中斷，5 秒後自動還原樂觀狀態
+  useEffect(() => {
+    if (!pendingHref) return;
+    const t = setTimeout(() => setPendingHref(null), 5000);
+    return () => clearTimeout(t);
+  }, [pendingHref]);
 
   // iPad 浮層模式：Esc 關閉、鎖背景捲動、焦點移入並在關閉後還原（F-2）
   useEffect(() => {
@@ -138,8 +147,15 @@ export function AppSidebar({ account }: AppSidebarProps) {
   // 使用者選過就照他的；沒選過：閱讀頁預設圖示列，其他頁預設 1180px 以上才展開（寬度只在 CSS 判斷，不會閃一下）
   const userPref = prefs[kind];
   const mode: "lg" | "wide" | "never" = userPref == null ? (reading ? "never" : "wide") : userPref ? "lg" : "never";
-  const section = sectionOf(pathname);
-  const activeHref = activeItemHref(pathname);
+  const effectivePath = pendingHref ?? pathname;
+  const section = sectionOf(effectivePath);
+  const activeHref = activeItemHref(effectivePath);
+
+  const handleSelectHref = (href: string, e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (href === pathname) return;
+    setPendingHref(href);
+  };
 
   const closeOverlay = () => {
     restoreFocusRef.current = true;
@@ -181,7 +197,9 @@ export function AppSidebar({ account }: AppSidebarProps) {
           expanded={mode}
           section={section}
           activeHref={activeHref}
-          pathname={pathname}
+          pathname={effectivePath}
+          pendingHref={pendingHref}
+          onSelectHref={handleSelectHref}
           devMode={devMode}
           account={account}
           onToggle={toggle}
@@ -206,7 +224,9 @@ export function AppSidebar({ account }: AppSidebarProps) {
               expanded="always"
               section={section}
               activeHref={activeHref}
-              pathname={pathname}
+              pathname={effectivePath}
+              pendingHref={pendingHref}
+              onSelectHref={handleSelectHref}
               devMode={devMode}
               account={account}
               onToggle={closeOverlay}
@@ -249,6 +269,8 @@ function SidebarBody({
   section,
   activeHref,
   pathname,
+  pendingHref,
+  onSelectHref,
   devMode,
   account,
   onToggle,
@@ -258,6 +280,8 @@ function SidebarBody({
   section: string;
   activeHref: string | null;
   pathname: string;
+  pendingHref: string | null;
+  onSelectHref: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;
   devMode: boolean;
   account: React.ReactNode;
   onToggle: () => void;
@@ -266,6 +290,10 @@ function SidebarBody({
   // 釘住(lg)時：lg 以上是展開的，按了會收合；更窄時看到的是圖示列，按了會展開浮層
   const toggleLabel = expanded === "always" ? "收合側邊欄" : expanded === "never" ? "展開側邊欄" : "切換側邊欄";
   const row = ROW_ALIGN[expanded];
+  const activeDevHref = devMode
+    ? (DEV_ITEMS.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.href ?? null)
+    : null;
+  const effectiveActiveHref = activeDevHref ? null : activeHref;
 
   return (
     <nav aria-label="主選單" className="flex h-full flex-col gap-1 px-2.5 pt-[calc(0.75rem+var(--chrome-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
@@ -299,11 +327,20 @@ function SidebarBody({
             <SidebarLink
               key={s.key}
               item={s}
-              active={section === s.key}
+              active={effectiveActiveHref === null && activeDevHref === null && section === s.key}
+              loading={pendingHref === s.href}
+              onSelect={onSelectHref}
               expanded={expanded}
             />
           ) : (
-            <SidebarGroup key={s.key} section={s} activeHref={activeHref} expanded={expanded} />
+            <SidebarGroup
+              key={s.key}
+              section={s}
+              activeHref={effectiveActiveHref}
+              pendingHref={pendingHref}
+              onSelectHref={onSelectHref}
+              expanded={expanded}
+            />
           ),
         )}
 
@@ -327,7 +364,9 @@ function SidebarBody({
                 <SidebarLink
                   key={item.href}
                   item={item}
-                  active={pathname === item.href || pathname.startsWith(`${item.href}/`)}
+                  active={activeDevHref === item.href}
+                  loading={pendingHref === item.href}
+                  onSelect={onSelectHref}
                   expanded={expanded}
                 />
               ))}
@@ -355,10 +394,14 @@ function SidebarBody({
 function SidebarGroup({
   section,
   activeHref,
+  pendingHref,
+  onSelectHref,
   expanded,
 }: {
   section: NavSection;
   activeHref: string | null;
+  pendingHref: string | null;
+  onSelectHref: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;
   expanded: Expanded;
 }) {
   return (
@@ -372,7 +415,14 @@ function SidebarGroup({
       />
       <div className="flex flex-col gap-0.5">
         {section.items.map((item) => (
-          <SidebarLink key={item.href} item={item} active={activeHref === item.href} expanded={expanded} />
+          <SidebarLink
+            key={item.href}
+            item={item}
+            active={activeHref === item.href}
+            loading={pendingHref === item.href}
+            onSelect={onSelectHref}
+            expanded={expanded}
+          />
         ))}
       </div>
     </div>
@@ -382,28 +432,43 @@ function SidebarGroup({
 function SidebarLink({
   item,
   active,
+  loading = false,
+  onSelect,
   expanded,
 }: {
   item: Pick<NavItem, "href" | "label" | "icon">;
   active: boolean;
+  loading?: boolean;
+  onSelect: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;
   expanded: Expanded;
 }) {
   const Icon = item.icon;
   const row = ROW_ALIGN[expanded];
+  const showLoading = loading && item.href === "/mock-exam";
   return (
     <Link
       href={item.href}
-      onClick={() => {
+      onClick={(e) => {
         if (item.href === "/search") markSearchDirectEntry();
+        onSelect(item.href, e);
       }}
       title={item.label}
       aria-current={active ? "page" : undefined}
+      aria-busy={showLoading || undefined}
       className={`flex items-center gap-3 rounded-btn px-3 py-2 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
         active ? "bg-blue-light font-semibold text-blue-ink" : "text-ink hover:bg-hover hover:text-blue-deep"
       }`}
     >
-      <Icon size={19} strokeWidth={active ? 2.3 : 1.9} className="shrink-0" />
-      <span className={`${showWhen(expanded)} truncate`}>{item.label}</span>
+      {showLoading ? (
+        <span className="inline-flex shrink-0 items-center">
+          <Spinner size={18} label={`正在前往${item.label}`} />
+        </span>
+      ) : (
+        <Icon size={19} strokeWidth={active ? 2.3 : 1.9} className="shrink-0" />
+      )}
+      <span className={`${showWhen(expanded)} truncate`}>
+        {showLoading ? `${item.label}（載入中…）` : item.label}
+      </span>
     </Link>
   );
 }

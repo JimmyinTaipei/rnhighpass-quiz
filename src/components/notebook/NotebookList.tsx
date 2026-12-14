@@ -15,6 +15,7 @@ import {
   EmptyState,
   FOCUS,
   LinkButton,
+  SearchField,
   SectionTitle,
   Select,
 } from "@/components/ui/primitives";
@@ -140,6 +141,8 @@ export function NotebookList({
   };
   const [cancelledUnsureIds, setCancelledUnsureIds] = useState<Set<string>>(() => new Set());
   const [cancellingUnsureId, setCancellingUnsureId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
 
   const markSenderRef = useRef<DebouncedMarkSender | null>(null);
   const userIdRef = useRef(userId);
@@ -277,6 +280,21 @@ export function NotebookList({
   }, [source, groups, marksById]);
 
   const visibleGroups = useMemo(() => {
+    const matchesQuery = (groupLabel: string, item: NotebookItem) => {
+      if (!normalizedQuery) return true;
+      const q = item.question;
+      return (
+        groupLabel.toLowerCase().includes(normalizedQuery) ||
+        q.source_text.toLowerCase().includes(normalizedQuery) ||
+        stripQuestionLinks(q.stem).toLowerCase().includes(normalizedQuery) ||
+        q.option_a.toLowerCase().includes(normalizedQuery) ||
+        q.option_b.toLowerCase().includes(normalizedQuery) ||
+        q.option_c.toLowerCase().includes(normalizedQuery) ||
+        q.option_d.toLowerCase().includes(normalizedQuery) ||
+        (q.key_point?.toLowerCase().includes(normalizedQuery) ?? false)
+      );
+    };
+
     if (source === "favorites") {
       if (!syncWithFavorites || favorites?.loggedIn !== true) return groups;
       return groups
@@ -294,23 +312,26 @@ export function NotebookList({
       return groups
         .map((g) => ({
           ...g,
-          items: g.items.filter((item) => !cancelledUnsureIds.has(item.question.id)),
+          items: g.items.filter(
+            (item) => !cancelledUnsureIds.has(item.question.id) && matchesQuery(g.label, item),
+          ),
         }))
         .filter((g) => g.items.length > 0);
     }
-    // mistakes：依選擇的錯因、錯幾次以上篩選（兩個條件並用）
-    if (reasonFilter === "all" && minWrong === 0) return groups;
+    // mistakes：依選擇的錯因、錯幾次以上與關鍵字篩選（三個條件並用）
+    if (reasonFilter === "all" && minWrong === 0 && !normalizedQuery) return groups;
     return groups
       .map((g) => ({
         ...g,
         items: g.items.filter(
           (item) =>
             item.wrongCount >= minWrong &&
-            matchesMistakeReasonFilter(marksById[item.question.id] ?? 0, reasonFilter),
+            matchesMistakeReasonFilter(marksById[item.question.id] ?? 0, reasonFilter) &&
+            matchesQuery(g.label, item),
         ),
       }))
       .filter((g) => g.items.length > 0);
-  }, [source, syncWithFavorites, favorites, groups, cancelledUnsureIds, reasonFilter, minWrong, marksById]);
+  }, [source, syncWithFavorites, favorites, groups, cancelledUnsureIds, reasonFilter, minWrong, marksById, normalizedQuery]);
 
   const visibleIdSet = useMemo(
     () => new Set(visibleGroups.flatMap((g) => g.items.map((i) => i.question.id))),
@@ -326,7 +347,11 @@ export function NotebookList({
     return next;
   };
 
-  const openKeys = openChapters ?? new Set(visibleGroups.slice(0, 1).map((g) => g.chapterId));
+  const openKeys =
+    openChapters ??
+    new Set(
+      (normalizedQuery ? visibleGroups : visibleGroups.slice(0, 1)).map((g) => g.chapterId),
+    );
   const activeSelectedIds = [...selected].filter((id) => visibleIdSet.has(id));
   const selectedIds = activeSelectedIds.slice(0, MAX_SELECTED);
   const encodedIds = encodeURIComponent(selectedIds.join(","));
@@ -349,7 +374,7 @@ export function NotebookList({
     );
   }
 
-  if (source === "unsure" && total === 0) {
+  if (source === "unsure" && total === 0 && !normalizedQuery) {
     return (
       <EmptyState
         icon={CheckCircle2}
@@ -418,34 +443,54 @@ export function NotebookList({
         </span>
       </SectionTitle>
 
-      {/* W1：錯題分頁依原因篩選（全部、4 個錯因、未標記、錯 2 次以上）。
-          選項 6 個、一次只能選一個 → 下拉選單（批次 C 40-2）；「錯 2 次以上」與其他項目互斥（40-4） */}
-      {source === "mistakes" && reasonCounts && (
-        <div className="mb-4 sm:max-w-xs">
-          <Select
-            label="依錯題原因篩選"
-            hideLabel
-            value={minWrong >= 2 ? "repeated" : String(reasonFilter)}
-            onChange={(e) => {
-              const v = e.target.value;
-              if (v === "repeated") {
-                setReasonFilter("all");
-                setMinWrong(2);
-              } else {
-                setMinWrong(0);
-                setReasonFilter(parseMistakeReasonFilter(v));
-              }
-            }}
-          >
-            <option value="all">全部（{reasonCounts.all}）</option>
-            {ERROR_REASON_OPTIONS.map((opt) => (
-              <option key={opt.bit} value={String(opt.bit)}>
-                {opt.label}（{reasonCounts.byBit[opt.bit]}）
-              </option>
-            ))}
-            <option value="unmarked">未標記（{reasonCounts.unmarked}）</option>
-            <option value="repeated">錯 2 次以上（{reasonCounts.repeated}）</option>
-          </Select>
+      {/* W1＋Muse #5：錯題管理依原因篩選與關鍵字即時篩選（共用 SearchField） */}
+      {(source === "mistakes" || source === "unsure") && (
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start">
+          <div className="min-w-0 flex-1">
+            <SearchField
+              label="篩選本科題目"
+              hideLabel
+              placeholder="篩選題目、關鍵字或來源…"
+              value={query}
+              onChange={(e) => {
+                setOpenChapters(null);
+                setQuery(e.currentTarget.value);
+              }}
+              onClear={() => {
+                setOpenChapters(null);
+                setQuery("");
+              }}
+              hint={normalizedQuery ? `共 ${total} 筆符合` : undefined}
+            />
+          </div>
+          {source === "mistakes" && reasonCounts && (
+            <div className="sm:w-56 sm:shrink-0">
+              <Select
+                label="依錯題原因篩選"
+                hideLabel
+                value={minWrong >= 2 ? "repeated" : String(reasonFilter)}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  if (v === "repeated") {
+                    setReasonFilter("all");
+                    setMinWrong(2);
+                  } else {
+                    setMinWrong(0);
+                    setReasonFilter(parseMistakeReasonFilter(v));
+                  }
+                }}
+              >
+                <option value="all">全部（{reasonCounts.all}）</option>
+                {ERROR_REASON_OPTIONS.map((opt) => (
+                  <option key={opt.bit} value={String(opt.bit)}>
+                    {opt.label}（{reasonCounts.byBit[opt.bit]}）
+                  </option>
+                ))}
+                <option value="unmarked">未標記（{reasonCounts.unmarked}）</option>
+                <option value="repeated">錯 2 次以上（{reasonCounts.repeated}）</option>
+              </Select>
+            </div>
+          )}
         </div>
       )}
 
@@ -485,23 +530,28 @@ export function NotebookList({
         </div>
       )}
 
-      {source === "mistakes" && visibleGroups.length === 0 ? (
+      {(source === "mistakes" || source === "unsure") && visibleGroups.length === 0 ? (
         <EmptyState
           icon={CheckCircle2}
-          title="這個分類目前沒有題目"
+          title={normalizedQuery ? "找不到符合關鍵字的題目" : "這個分類目前沒有題目"}
           action={
             <Button
               variant="gray"
               onClick={() => {
-                setReasonFilter("all");
-                setMinWrong(0);
+                setQuery("");
+                if (source === "mistakes") {
+                  setReasonFilter("all");
+                  setMinWrong(0);
+                }
               }}
             >
-              顯示全部錯題
+              {normalizedQuery ? "清除篩選條件" : "顯示全部錯題"}
             </Button>
           }
         >
-          可以切換其他錯因或取消「錯 2 次以上」，或先在錯題列表按「補標原因」分類
+          {normalizedQuery
+            ? "可以試著縮短關鍵字，或切換其他科目查看"
+            : "可以切換其他錯因或取消「錯 2 次以上」，或先在錯題列表按「補標原因」分類"}
         </EmptyState>
       ) : (
         <div className="space-y-3">

@@ -3,6 +3,7 @@
 import { OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { ChainOriginContext } from "@/components/chain/ChainLink";
+import { ExamImage } from "@/components/ui/ExamImage";
 import { RichText, examImageSrc } from "./RichText";
 
 const OPTION_FIELD: Record<OptionKey, "option_a" | "option_b" | "option_c" | "option_d"> = {
@@ -23,8 +24,7 @@ export function QuestionStem({ question }: { question: MockQuestion }) {
         <RichText text={question.stem} />
       </p>
       {question.images.map((filename) => (
-        // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
-        <img
+        <ExamImage
           key={filename}
           src={examImageSrc(filename)}
           alt="題目附圖"

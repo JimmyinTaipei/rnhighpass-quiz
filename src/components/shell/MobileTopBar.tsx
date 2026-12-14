@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, Settings } from "lucide-react";
 import { useMobileBarHidden } from "@/components/shell/BackOverride";
+import { Spinner } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { segmentHomeOf, segmentsFor, titleOf } from "@/lib/nav-items";
 import { useBackLink } from "@/lib/use-back-link";
@@ -83,6 +84,17 @@ function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathn
   const scrollRef = useRef<HTMLDivElement>(null);
   const [fadeRight, setFadeRight] = useState(false);
   const [fadeLeft, setFadeLeft] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setPendingHref(null);
+  }
+  useEffect(() => {
+    if (!pendingHref) return;
+    const t = setTimeout(() => setPendingHref(null), 5000);
+    return () => clearTimeout(t);
+  }, [pendingHref]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -117,15 +129,22 @@ function MobileSegmentBar({ segments, pathname }: { segments: SegmentList; pathn
           className="segmented no-scrollbar flex w-full overflow-x-auto overflow-y-hidden"
         >
           {segments.map((s) => {
-            const active = s.href === segmentHomeOf(pathname);
+            const active = pendingHref ? s.href === pendingHref : s.href === segmentHomeOf(pathname);
+            const showLoading = pendingHref === s.href && s.href === "/mock-exam";
             return (
               <Link
                 key={s.href}
                 href={s.href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  if (s.href !== pathname) setPendingHref(s.href);
+                }}
                 aria-current={active ? "page" : undefined}
-                className="shrink-0 whitespace-nowrap text-center"
+                aria-busy={showLoading || undefined}
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap text-center"
               >
-                {s.label}
+                {showLoading && <Spinner size={14} label={`正在前往${s.label}`} />}
+                {showLoading ? "載入中…" : s.label}
               </Link>
             );
           })}

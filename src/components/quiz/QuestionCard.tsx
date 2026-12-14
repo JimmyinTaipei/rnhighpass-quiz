@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff } from "lucide-react";
 import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
+import { ExamImage } from "@/components/ui/ExamImage";
 import { DiseaseTagPopover } from "@/components/quiz/DiseaseTagPopover";
 import { submitAnswers } from "@/lib/actions";
 import {
@@ -344,7 +345,7 @@ export function QuestionCard({
           {unsureBadge && <Badge tone={unsureMuted ? "neutral" : "warning"}>不確定</Badge>}
         </div>
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-          <ReportButton questionId={question.id} targetLabel={question.source_text} />
+          <ReportButton questionId={question.id} targetLabel={question.source_text} title="回報題目問題" />
           <FavoriteButton questionId={question.id} guestQuiz={guestQuiz} />
         </div>
       </div>
@@ -356,8 +357,7 @@ export function QuestionCard({
       {resolvedImages.length > 0 && (
         <div className="mb-4 space-y-2">
           {resolvedImages.map((filename) => (
-            // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
-            <img
+            <ExamImage
               key={filename}
               src={examImageSrc(filename)}
               alt="題目附圖"
@@ -465,10 +465,12 @@ export function QuestionCard({
                     </section>
                   ))}
                 </div>
-              ) : (
+              ) : question.explanation_text?.trim() ? (
                 <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
                   {question.explanation_text}
                 </p>
+              ) : (
+                <p className="px-3.5 py-1.5 text-ui text-ink-muted">本題目前暫無詳解</p>
               )}
               {tables && tables.length > 0 && (
                 // 批次 33a-3：表格跟四段詳解一樣有標題；位置在【延伸提醒】之後、相關知識頁之前（舊題只有 explanation_text 時接在全文後面）

@@ -68,6 +68,8 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
           },
         },
       });
+    } else {
+      toast(`已收藏${label}`);
     }
   };
 
@@ -81,8 +83,13 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
         disabled={loggedIn === null || (!guestQuiz && favorites.isPending(questionId, kind))}
         aria-label={actionLabel}
         title={actionLabel}
-        className={`favorite-button relative rounded-btn p-1 transition-colors after:absolute after:-inset-2.5 after:content-[''] ${
-          active ? "text-favorite" : "text-ink-muted hover:text-favorite"
+        aria-busy={loggedIn === null || undefined}
+        className={`favorite-button relative rounded-btn p-1 transition-[color,opacity] duration-(--dur-fast) after:absolute after:-inset-2.5 after:content-[''] ${
+          loggedIn === null
+            ? "pointer-events-none opacity-0"
+            : active
+              ? "text-favorite"
+              : "text-ink-muted hover:text-favorite"
         } ${className}`}
         data-active={active || undefined}
       >

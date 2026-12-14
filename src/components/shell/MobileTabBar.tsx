@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
 import { markSearchDirectEntry } from "@/lib/nav-history";
-import { NAV_SECTIONS, sectionOf } from "@/lib/nav-items";
+import { NAV_SECTIONS, sectionOf, type SectionKey } from "@/lib/nav-items";
 
 /**
  * 手機底部頁籤，對應 iOS 的 tab bar。五格就是側邊欄的五個分區，
@@ -12,7 +13,19 @@ import { NAV_SECTIONS, sectionOf } from "@/lib/nav-items";
  */
 export function MobileTabBar() {
   const pathname = usePagePathname();
-  const current = sectionOf(pathname);
+  const [lastPath, setLastPath] = useState(pathname);
+  const [pendingKey, setPendingKey] = useState<SectionKey | null>(null);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setPendingKey(null);
+  }
+  useEffect(() => {
+    if (!pendingKey) return;
+    const t = setTimeout(() => setPendingKey(null), 5000);
+    return () => clearTimeout(t);
+  }, [pendingKey]);
+
+  const current = pendingKey ?? sectionOf(pathname);
 
   return (
     <nav
@@ -27,8 +40,10 @@ export function MobileTabBar() {
             <Link
               key={s.key}
               href={s.href}
-              onClick={() => {
+              onClick={(e) => {
                 if (s.href === "/search") markSearchDirectEntry();
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                if (s.href !== pathname) setPendingKey(s.key);
               }}
               aria-current={active ? "page" : undefined}
               className={`flex flex-1 flex-col items-center justify-center gap-0.5 active:opacity-60 ${

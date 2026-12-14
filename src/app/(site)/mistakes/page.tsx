@@ -9,7 +9,7 @@ import { WeakArticles } from "@/components/learn/WeakArticles";
 import { requireUser } from "@/lib/auth";
 import { mistakeReasonParam, parseMistakeReasonFilter } from "@/lib/answer-marks";
 import { getDevMode } from "@/lib/dev-mode";
-import { busiestSubject, groupByChapter, UNCATEGORIZED } from "@/lib/notebook";
+import { groupByChapter, mostRecentSubject, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { legacyMistakesRedirect } from "@/lib/routes";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -65,11 +65,11 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
   ]);
   const { subjects, countsBySubject, totals } = index;
 
-  // 指定的科目沒有題目時(例如剛答對最後一題)，退回題數最多的科目
+  // 未指定科目或該科已清空時，預設落在最近答錯（或最近標記）的科目，不再硬停基護（Muse #5 定案 A）
   const subjectId =
     requested && (countsBySubject.get(requested) ?? 0) > 0
       ? requested
-      : busiestSubject(countsBySubject, subjects);
+      : mostRecentSubject(index.metas, index.dateById, index.chapterById, countsBySubject, subjects);
 
   const ids = subjectId ? idsForSubject(index, subjectId) : [];
   const questions = ids.length > 0 ? await getQuestionsByIds(ids) : [];
