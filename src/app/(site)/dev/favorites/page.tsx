@@ -5,7 +5,7 @@ import { KnowledgeFavoriteList, type KnowledgeFavoriteGroup } from "@/components
 import { NotebookList, type NotebookGroup } from "@/components/notebook/NotebookList";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
-import { Tabs } from "@/components/ui/controls";
+import { FavoritesTabShell } from "@/components/favorites/FavoritesTabShell";
 import { PageHeader } from "@/components/ui/page";
 import { Card } from "@/components/ui/primitives";
 import { getAllChapters, getAllTables, getQuestionsByTopicIds, getSubjects, getTopics } from "@/lib/data";
@@ -113,11 +113,10 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
       <Card as="div" className="flex-1">
         <PageHeader title="收藏本" className="mb-4" />
 
-        <Tabs
+        <FavoritesTabShell
           label="收藏本分頁"
           idPrefix="dev-favorites-tab"
-          value={activeTab}
-          className="mb-4"
+          activeTab={activeTab}
           tabs={[
             {
               value: "questions",
@@ -148,9 +147,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
             },
             { value: "notes", href: tabHref("notes"), label: "筆記" },
           ]}
-        />
-
-        <div role="tabpanel" aria-labelledby={`dev-favorites-tab-${activeTab}`}>
+        >
           {activeTab === "notes" ? (
             <PreviewBook subjects={subjects} empty={searchParams.state === "empty"} />
           ) : activeTab === "tables" ? (
@@ -186,7 +183,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
               </div>
             </>
           )}
-        </div>
+        </FavoritesTabShell>
       </Card>
     </main>
   );

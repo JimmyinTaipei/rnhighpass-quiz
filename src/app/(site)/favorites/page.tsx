@@ -16,7 +16,7 @@ import { getDevMode } from "@/lib/dev-mode";
 import { busiestSubject, groupByChapter, subjectIdOf, UNCATEGORIZED } from "@/lib/notebook";
 import { idsForSubject, loadNotebookIndex } from "@/lib/notebook-data";
 import { subjectGroup } from "@/lib/subject-groups";
-import { Tabs } from "@/components/ui/controls";
+import { FavoritesTabShell } from "@/components/favorites/FavoritesTabShell";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { FavoritesQuestionSection } from "@/components/notebook/FavoritesQuestionSection";
@@ -141,11 +141,10 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
           tables={tableRows.map((r) => r.table_id)}
         />
 
-        <Tabs
+        <FavoritesTabShell
           label="收藏本分頁"
           idPrefix="favorites-tab"
-          value={activeTab}
-          className="mb-4"
+          activeTab={activeTab}
           tabs={tabs.map((t) => ({
             value: t.key,
             href: tabHref(t.key),
@@ -155,9 +154,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
               </>
             ),
           }))}
-        />
-
-        <div role="tabpanel" aria-labelledby={`favorites-tab-${activeTab}`}>
+        >
           {activeTab === "notes" ? (
             <BookSection source={searchParams.noteSource} existing={existing} subjects={subjects} subject={requested} page={Number(searchParams.g)} />
           ) : activeTab === "tables" ? (
@@ -209,7 +206,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
               devMode={devMode}
             />
           )}
-        </div>
+        </FavoritesTabShell>
       </Card>
     </main>
   );

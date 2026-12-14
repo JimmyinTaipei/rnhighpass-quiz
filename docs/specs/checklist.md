@@ -152,6 +152,8 @@
 - [ ] **A11（低）**：`DeleteMyData` 確認框固定說明「若有」的舊筆記、AI 筆記與本機 AI 金鑰／設定
 - [ ] **A14（低）**：修正 `scripts/test-notes-targets.mjs` 每案獨立 session／設定注入與表格配對預期，恢復 12/12 通過
 
+> （2026-12-14 Neon-B：待審，分支 audit-1-notes-guard，必由 A 獨立審查）[製作回報](reports/report-audit-1-notes-guard.md)
+
 #### 第 2 包：`audit-2-quiz-safety` 作答防誤答、防丟成績與快取／身分安全（建議 **Neon high**）
 - [ ] **C01（高）**：選項行內 `<ExamImage inline />` 破圖「重試」移出 radio 按鈕並阻斷冒泡、消除巢狀按鈕，避免點擊／鍵盤重試誤觸作答
 - [ ] **B02（高）**：`ChapterQuizRunner` 全域左右鍵排除已 `defaultPrevented` 與 `tablist`/`menu` 內事件；按鈕／手勢／題號格／交卷前檢查題目筆記草稿

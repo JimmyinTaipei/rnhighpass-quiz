@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { ACCOUNT_CHANGED_REASON, verifyExpectedNoteUser } from "../account-guard";
 import { getDevMode } from "../dev-mode";
 import { getCurrentUser } from "../data";
 import { isMockOnly } from "../site-mode";
@@ -31,10 +32,15 @@ export async function withNotes<T>(
   scope: NoteScope,
   run: (db: D1Database, user: string) => Promise<T>,
   requireAi: boolean | "question" = false,
+  expectedUserId?: string | null,
 ) {
   const session = await access();
+  if (!session) return { ok: false, reason: "not_allowed" } as const;
+  if (expectedUserId !== undefined) {
+    const guard = verifyExpectedNoteUser(session.user.id, expectedUserId);
+    if (!guard.ok) return { ok: false, reason: ACCOUNT_CHANGED_REASON } as const;
+  }
   if (
-    !session ||
     !session.rights.canUseNotesScope(scope) ||
     (requireAi === true && (scope !== "question" || !session.rights.canUseAiScope(scope))) ||
     (requireAi === "question" && !session.rights.canUseAiScope("question"))
@@ -46,8 +52,13 @@ export async function withNotes<T>(
 // 讀取單目標、寫入和 AI 仍須走 withNotes。
 export async function withNotesAccount<T>(
   run: (db: D1Database, user: string, rights: ReturnType<typeof permissions>) => Promise<T>,
+  expectedUserId?: string | null,
 ) {
   const session = await access();
   if (!session) return { ok: false, reason: "not_allowed" } as const;
+  if (expectedUserId !== undefined) {
+    const guard = verifyExpectedNoteUser(session.user.id, expectedUserId);
+    if (!guard.ok) return { ok: false, reason: ACCOUNT_CHANGED_REASON } as const;
+  }
   return run(notesDb(), session.user.id, session.rights);
 }

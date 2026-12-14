@@ -11,17 +11,17 @@ import { isMockOnly } from "@/lib/site-mode";
 export function ArchivedData() {
   const viewer = useViewer();
   if (isMockOnly() || viewer.loading || !viewer.userId) return null;
-  return <Lookup key={viewer.userId} />;
+  return <Lookup key={viewer.userId} owner={viewer.userId} />;
 }
 
-function Lookup() {
+function Lookup({ owner }: { owner: string }) {
   const [state, setState] = useState<"idle" | "loading" | "found" | "empty" | "error">("idle");
 
   async function lookup() {
     setState("loading");
     try {
-      const result = await getNoteUsage();
-      setState(result.ok && result.usage.count ? "found" : "empty");
+      const result = await getNoteUsage(owner);
+      setState(result.ok && result.owner === owner && result.usage.count ? "found" : "empty");
     } catch {
       setState("error");
     }
@@ -32,7 +32,7 @@ function Lookup() {
       <Button variant="plain" loading={state === "loading"} onClick={lookup}>
         查詢已停用功能的個人資料
       </Button>
-      {state === "found" && <QuotaDetails />}
+      {state === "found" && <QuotaDetails owner={owner} />}
       <div role="status">
         {state === "empty" && "沒有可管理的舊資料"}
         {state === "error" && "讀不到資料，請確認網路連線後再試"}

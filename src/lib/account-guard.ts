@@ -10,6 +10,8 @@ export const NOT_LOGGED_IN_REASON = "not_logged_in" as const;
 
 export const ACCOUNT_CHANGED_DELETE_COPY = "登入帳號已變更，請重新整理後再操作";
 export const ACCOUNT_CHANGED_ANSWER_COPY = "登入帳號已變更，這次作答會在原帳號重新登入後補送";
+export const ACCOUNT_CHANGED_NOTE_COPY = "登入帳號已變更，草稿已保留在畫面。請先複製內容，或切回原帳號後再儲存";
+export const ACCOUNT_UNKNOWN_NOTE_COPY = "正在確認登入狀態，暫停儲存，請稍候再試";
 
 export type AccountGuardResult =
   | { ok: true; userId: string }
@@ -52,6 +54,25 @@ export function verifyExpectedSubmitUser(
   const actual = normalizeUid(actualUserId);
   if (!actual) return { ok: false, reason: NOT_LOGGED_IN_REASON };
   if (actual !== expected) return { ok: false, reason: ACCOUNT_CHANGED_REASON };
+  return { ok: true, userId: actual };
+}
+
+/**
+ * 個人筆記寫入／轉存／讀取的帳號核對（A01）：
+ * - 伺服器未登入 → not_logged_in
+ * - 缺少預期帳號或與目前登入帳號不符 → account_changed（不寫入，保留草稿）
+ * - 實際 SQL 一律只採伺服器認證的 userId
+ */
+export function verifyExpectedNoteUser(
+  actualUserId: string | null | undefined,
+  expectedUserId: string | null | undefined,
+): AccountGuardResult {
+  const actual = normalizeUid(actualUserId);
+  if (!actual) return { ok: false, reason: NOT_LOGGED_IN_REASON };
+  const expected = normalizeUid(expectedUserId);
+  if (!expected || actual !== expected) {
+    return { ok: false, reason: ACCOUNT_CHANGED_REASON };
+  }
   return { ok: true, userId: actual };
 }
 

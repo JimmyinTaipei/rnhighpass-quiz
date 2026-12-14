@@ -3,13 +3,17 @@
 import { useState } from "react";
 import { Button, SearchField, TextField, Select } from "@/components/ui/primitives";
 import { Dialog, useToast } from "@/components/ui/overlays";
+import { ACCOUNT_CHANGED_NOTE_COPY, ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { getFreeChoices, transferQuestionAnswer, appendAnswerToNote } from "@/lib/notes/actions";
 import { appendAnswer, plainNote } from "@/lib/notes/format";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
+import { QuotaExceededAlert } from "./DraftGuards";
 import { updatedAt } from "./NoteBody";
 
 export type Destination = {
+  owner: string;
   type: Note["target_type"];
   target: string;
   notes: Note[];
@@ -25,7 +29,8 @@ export function AnswerTransfer({ destination, question, answer, max, disabled, c
   disabled: boolean;
   close: () => void;
 }) {
-  const { notes, type, target, saved } = destination;
+  const { owner, notes, type, target, saved } = destination;
+  const viewer = useViewer();
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [id, select] = useState("");
@@ -37,13 +42,28 @@ export function AnswerTransfer({ destination, question, answer, max, disabled, c
 
   async function submit() {
     if (busy || disabled || !selected || tooLong) return;
+    if (viewer.loading) {
+      setError(ACCOUNT_UNKNOWN_NOTE_COPY);
+      return;
+    }
+    if (!owner || viewer.userId !== owner) {
+      setError(ACCOUNT_CHANGED_NOTE_COPY);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const result = await appendAnswerToNote(type, target, id, answer);
+      const result = await appendAnswerToNote(type, target, id, answer, owner);
       if (!result.ok) {
-        setError(result.reason === "too_long" ? shorten : result.reason === "quota"
-          ? "筆記空間不足，請先到收藏本整理" : "無法追加，請複製回答後重新整理，確認筆記與權限");
+        setError(
+          result.reason === "too_long"
+            ? shorten
+            : result.reason === "quota"
+              ? "quota"
+              : result.reason === "account_changed"
+                ? ACCOUNT_CHANGED_NOTE_COPY
+                : "無法追加，請複製回答後重新整理，確認筆記與權限",
+        );
         return;
       }
       saved(result.note, result.usage);
@@ -76,7 +96,11 @@ export function AnswerTransfer({ destination, question, answer, max, disabled, c
             {notes.map(n => <option key={n.id} value={n.id}>{Array.from(plainNote(n.body)).slice(0, 30).join("")}</option>)}
           </Select>
           <p>完整問答會加在筆記末尾，並標記「AI 產生」</p>
-          {(tooLong || error) && <p role="alert" className="text-incorrect-ink">{tooLong ? shorten : error}</p>}
+          {error === "quota" ? (
+            <QuotaExceededAlert getDraft={() => answer} draftLabel="回答" />
+          ) : (
+            (tooLong || error) && <p role="alert" className="text-incorrect-ink">{tooLong ? shorten : error}</p>
+          )}
         </div>
       </Dialog>
     </>
@@ -92,6 +116,7 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
   disabled: boolean;
   close: () => void;
 }) {
+  const viewer = useViewer();
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState(() => Array.from(question.replace(/\s+/g, " ")).slice(0, 80).join(""));
@@ -108,10 +133,25 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
     setError("");
     setAppend(true);
     if (choices) return;
+    if (viewer.loading) {
+      setError(ACCOUNT_UNKNOWN_NOTE_COPY);
+      return;
+    }
+    if (!destination.owner || viewer.userId !== destination.owner) {
+      setError(ACCOUNT_CHANGED_NOTE_COPY);
+      return;
+    }
     setBusy(true);
     try {
-      const response = await getFreeChoices();
-      if (!response.ok) throw Error();
+      const response = await getFreeChoices(destination.owner);
+      if (!response.ok || response.owner !== destination.owner) {
+        setError(
+          !response.ok && response.reason === "account_changed"
+            ? ACCOUNT_CHANGED_NOTE_COPY
+            : "讀不到自由筆記，請確認登入與網路連線，再選一次「追加」",
+        );
+        return;
+      }
       setChoices(response.choices);
     } catch {
       setError("讀不到自由筆記，請確認登入與網路連線，再選一次「追加」");
@@ -122,14 +162,33 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
 
   async function submit() {
     if (busy || disabled || !valid) return;
+    if (viewer.loading) {
+      setError(ACCOUNT_UNKNOWN_NOTE_COPY);
+      return;
+    }
+    if (!destination.owner || viewer.userId !== destination.owner) {
+      setError(ACCOUNT_CHANGED_NOTE_COPY);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const result = await transferQuestionAnswer(destination.target, answer, append ? { id } : { title });
+      const result = await transferQuestionAnswer(
+        destination.target,
+        answer,
+        append ? { id } : { title },
+        destination.owner,
+      );
       if (!result.ok) {
-        setError(result.reason === "too_long" ? "合併後超過 8 KiB，請改存成新筆記或精簡內容"
-          : result.reason === "quota" ? "空間不足，請先到收藏本整理"
-          : "無法儲存，請複製回答後重新整理，確認筆記與權限");
+        setError(
+          result.reason === "too_long"
+            ? "合併後超過 8 KiB，請改存成新筆記或精簡內容"
+            : result.reason === "quota"
+              ? "quota"
+              : result.reason === "account_changed"
+                ? ACCOUNT_CHANGED_NOTE_COPY
+                : "無法儲存，請複製回答後重新整理，確認筆記與權限",
+        );
         return;
       }
       destination.saved(result.note, result.usage);
@@ -175,7 +234,11 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
             </>
           )}
           <p>{!append && "科目沿用原題。"}保留題目連結與完整問答，並標記「AI 產生」</p>
-          {error && <p role="alert" className="text-incorrect-ink">{error}</p>}
+          {error === "quota" ? (
+            <QuotaExceededAlert getDraft={() => answer} draftLabel="回答" />
+          ) : (
+            error && <p role="alert" className="text-incorrect-ink">{error}</p>
+          )}
         </fieldset>
       </Dialog>
     </>

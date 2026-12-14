@@ -52,8 +52,12 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
     start() {
       if (preview) return summary ?? Promise.resolve(preview.usage);
       return (summary ??= (async () => {
-        const result = page ? await getPageNoteTargets(page.type, page.id) : await getMyNotedQuestionIds();
-        if (!result.ok) throw Error(result.reason);
+        const result = page
+          ? await getPageNoteTargets(page.type, page.id, owner)
+          : await getMyNotedQuestionIds(owner);
+        if (!result.ok || result.owner !== owner) {
+          throw Error(result.ok ? "account_changed" : result.reason);
+        }
         if ("targets" in result) {
           for (const row of result.targets) counts.set(keyOf(row.target_type, row.target_id), row.cnt);
         } else {
@@ -72,9 +76,11 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
       if (!request) {
         request = preview
           ? Promise.resolve(preview.notes.filter((n) => n.target_id === id))
-          : getTargetNotes(type, id)
+          : getTargetNotes(type, id, owner)
               .then((r) => {
-                if (!r.ok) throw Error(r.reason);
+                if (!r.ok || r.owner !== owner) {
+                  throw Error(r.ok ? "account_changed" : r.reason);
+                }
                 return r.notes;
               })
               .catch((error) => {
@@ -84,6 +90,11 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
         bodies.set(key, request);
       }
       return request;
+    },
+    reload(id: string, type: NoteType = "question") {
+      bodies.delete(keyOf(type, id));
+      if (!preview) summary = undefined;
+      notify();
     },
     invalidateBook() {
       counts.clear();

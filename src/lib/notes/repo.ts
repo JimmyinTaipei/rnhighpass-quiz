@@ -110,8 +110,21 @@ export async function readNotes(db: D1Database, user: string, target?: string, t
   return notes;
 }
 
-export async function save(db: D1Database, user: string, raw: string, body: string, id?: string, aiGenerated = false, type: NoteType = "question", free?: FreeMeta) {
+export async function save(
+  db: D1Database,
+  user: string,
+  raw: string,
+  body: string,
+  id?: string,
+  aiGenerated = false,
+  type: NoteType = "question",
+  free?: FreeMeta,
+  expectedUpdatedAt?: number,
+) {
   if (id !== undefined && (typeof id !== "string" || !id)) return { ok:false, reason:"missing" } as const;
+  if (id !== undefined && expectedUpdatedAt !== undefined && (!Number.isSafeInteger(expectedUpdatedAt) || expectedUpdatedAt < 0)) {
+    return { ok:false, reason:"conflict" } as const;
+  }
   if (type === "free") {
     if (raw !== "" || typeof free?.title !== "string" || Array.from(free.title).length > 80 || /[\r\n\0]/.test(free.title))
       return { ok:false, reason:"bad_title" } as const;
@@ -129,25 +142,33 @@ export async function save(db: D1Database, user: string, raw: string, body: stri
   const blob = await gzip(body);
   const size = blob.byteLength;
   const now = Date.now();
-  // 把額度條件放進異動本身，避免兩個分頁同時用到最後一份空間
+  const checkVersion = expectedUpdatedAt !== undefined;
+  // 把額度與版本條件放進異動本身，避免兩個分頁同時用到最後一份空間或舊編輯稿覆蓋新版本
   const used = "COALESCE((SELECT bytes FROM note_usage WHERE user_id = ?),0)";
   const write = id === undefined
     ? db.prepare(`INSERT INTO notes(id,user_id,target_type,target_id,subject,body_gz,body_bytes,ai_generated,created_at,updated_at,title)
-        SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE ${used} + ? <= ? RETURNING id,created_at,ai_generated,pinned,bg_color`)
+        SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE ${used} + ? <= ? RETURNING id,created_at,updated_at,ai_generated,pinned,bg_color`)
       .bind(crypto.randomUUID(),user,type,target,subject,blob,size,aiGenerated ? 1 : 0,now,now,title,user,size,limits.quota)
-    : db.prepare(`UPDATE notes SET body_gz=?,body_bytes=?,updated_at=?,subject=?,title=?
-        WHERE user_id = ? AND target_type=? AND target_id=? AND id=?
-        AND (? < body_bytes OR ${used} - body_bytes + ? <= ?) RETURNING id,created_at,ai_generated,pinned,bg_color`)
-      .bind(blob,size,now,subject,title,user,type,target,id,size,user,size,limits.quota);
-  const [changed,summary] = await db.batch<Counts & Pick<Note,"id"|"created_at"|"ai_generated"|"pinned"|"bg_color">>([write,usageQuery(db,user)]);
+    : db.prepare(`UPDATE notes SET body_gz=?,body_bytes=?,
+        updated_at=CASE WHEN ? > updated_at THEN ? ELSE updated_at + 1 END,subject=?,title=?
+        WHERE user_id = ? AND target_type=? AND target_id=? AND id=?${checkVersion ? " AND updated_at = ?" : ""}
+        AND (? < body_bytes OR ${used} - body_bytes + ? <= ?) RETURNING id,created_at,updated_at,ai_generated,pinned,bg_color`)
+      .bind(blob,size,now,now,subject,title,user,type,target,id,...(checkVersion ? [expectedUpdatedAt] : []),size,user,size,limits.quota);
+  const [changed,summary] = await db.batch<Counts & Pick<Note,"id"|"created_at"|"updated_at"|"ai_generated"|"pinned"|"bg_color">>([write,usageQuery(db,user)]);
   const current = usage(limits,summary.results[0]);
   const row = changed.results[0];
   if (!row) {
-    if (id !== undefined && !await db.prepare("SELECT id FROM notes WHERE user_id = ? AND target_type=? AND target_id=? AND id=?")
-      .bind(user,type,target,id).first()) return { ok:false, reason:"missing" } as const;
+    if (id !== undefined) {
+      const existing = await db.prepare("SELECT updated_at FROM notes WHERE user_id = ? AND target_type=? AND target_id=? AND id=?")
+        .bind(user,type,target,id).first<{ updated_at: number }>();
+      if (!existing) return { ok:false, reason:"missing" } as const;
+      if (checkVersion && existing.updated_at !== expectedUpdatedAt) {
+        return { ok:false, reason:"conflict", updated_at:existing.updated_at } as const;
+      }
+    }
     return { ok:false, reason:"quota", usage:current, remaining:estimate(current).remaining } as const;
   }
-  const note: Note = { bg_color:row.bg_color, pinned:row.pinned, title, id:row.id, target_type:type, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:now, body };
+  const note: Note = { bg_color:row.bg_color, pinned:row.pinned, title, id:row.id, target_type:type, ai_generated:row.ai_generated, target_id:target, subject, created_at:row.created_at, updated_at:row.updated_at, body };
   return { ok:true, note, usage:current } as const;
 }
 
@@ -167,7 +188,7 @@ export async function appendAI(db: D1Database, user: string, type: NoteType, tar
   if (new TextEncoder().encode((note.title ?? "") + body).length > limits.max)
     return { ok: false, reason: "too_long" } as const;
   const blob = await gzip(body);
-  const now = Date.now();
+  const now = Math.max(Date.now(), note.updated_at + 1);
   const original = Array.isArray(row.body_gz) ? Uint8Array.from(row.body_gz).buffer : row.body_gz;
   const write = db.prepare(`UPDATE notes SET body_gz=?,body_bytes=?,updated_at=?,ai_generated=1
     WHERE user_id=? AND target_type=? AND target_id=? AND id=? AND updated_at=? AND body_gz=? AND title IS ?
@@ -206,19 +227,47 @@ export type MetaChange =
   | { field: "pinned"; value: boolean }
   | { field: "subject"; value: string | null };
 
-export async function changeMeta(db: D1Database, user: string, type: NoteType, id: string, change: MetaChange) {
-  if (typeof id !== "string" || !id) return null;
+export async function changeMeta(
+  db: D1Database,
+  user: string,
+  type: NoteType,
+  id: string,
+  change: MetaChange,
+  expectedUpdatedAt?: number,
+) {
+  if (typeof id !== "string" || !id) return { ok: false, reason: "bad_target" } as const;
+  if (expectedUpdatedAt !== undefined && (!Number.isSafeInteger(expectedUpdatedAt) || expectedUpdatedAt < 0)) {
+    return { ok: false, reason: "conflict" } as const;
+  }
   if (change?.field === "subject") {
     if (type !== "free" || (change.value !== null && !(await staticSource.getSubjects()).some(s => s.id === change.value)))
-      return null;
+      return { ok: false, reason: "bad_target" } as const;
   } else if (change?.field === "bg_color") {
-    if (change.value !== null && (typeof change.value !== "string" || !Object.hasOwn(backgrounds, change.value))) return null;
-  } else if (change?.field !== "pinned" || typeof change.value !== "boolean") return null;
+    if (change.value !== null && (typeof change.value !== "string" || !Object.hasOwn(backgrounds, change.value))) {
+      return { ok: false, reason: "bad_target" } as const;
+    }
+  } else if (change?.field !== "pinned" || typeof change.value !== "boolean") {
+    return { ok: false, reason: "bad_target" } as const;
+  }
   // 欄名限於上述白名單。只改整理欄位，不觸發 AFTER UPDATE OF body_bytes。
   const value = change.field === "pinned" ? Number(change.value) : change.value;
-  return db.prepare(`UPDATE notes SET ${change.field}=?, updated_at=?
-    WHERE user_id=? AND target_type=? AND id=? RETURNING bg_color,pinned,subject,updated_at`)
-    .bind(value, Date.now(), user, type, id).first<Pick<Note,"bg_color"|"pinned"|"subject"|"updated_at">>();
+  const now = Date.now();
+  const checkVersion = expectedUpdatedAt !== undefined;
+  const meta = await db.prepare(`UPDATE notes SET ${change.field}=?,
+    updated_at=CASE WHEN ? > updated_at THEN ? ELSE updated_at + 1 END
+    WHERE user_id=? AND target_type=? AND id=?${checkVersion ? " AND updated_at=?" : ""}
+    RETURNING bg_color,pinned,subject,updated_at`)
+    .bind(value, now, now, user, type, id, ...(checkVersion ? [expectedUpdatedAt] : []))
+    .first<Pick<Note, "bg_color" | "pinned" | "subject" | "updated_at">>();
+  if (!meta) {
+    if (checkVersion) {
+      const existing = await db.prepare("SELECT id FROM notes WHERE user_id=? AND target_type=? AND id=?")
+        .bind(user, type, id).first();
+      if (existing) return { ok: false, reason: "conflict" } as const;
+    }
+    return { ok: false, reason: "bad_target" } as const;
+  }
+  return { ok: true, meta } as const;
 }
 
 export async function remove(db: D1Database, user: string, id: string, type: NoteType = "question") {
