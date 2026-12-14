@@ -116,3 +116,15 @@
   - `docs/網站/導覽/側欄與底部頁籤.md`
   - `docs/網站/複習/今天做這些.md`
 - 執行 `node scripts/docs-sync-check.mjs`：上述 4 份核心說明頁皆標記為「已更新」；其餘連帶列出之檔案（如 `docs/網站/UI/元件.md`、`docs/網站/導覽/目錄.md`、`docs/網站/複習/錯題管理.md`、`docs/網站/閱讀/比較表.md`、`docs/知識庫/c2-*.md` 等）本次未改變其核心資料模型或既有文件已涵蓋。
+
+---
+
+## 審查
+
+- **審查人**：A（2026-12-14，獨立審查）
+- **結論**：**通過，已合併 `main`（`22f20b6c`）**
+- **逐項結果**：
+  1. **公開開關與安全邊界**：通過。`src/lib/notes/config.ts` 開啟 `NOTES_PUBLIC = true` 與 `question/kb/table/free = true`、`highlight = false`；確認 `src/lib/ai/` 0 異動（`AI_PUBLIC` 維持關閉）；`favorites/page.tsx` 的 R6-03 唯讀防禦僅在 `open === false` 執行且加 `.catch()`，開啟時 0 額外 D1 查詢。
+  2. **R5-08（500px 6 頁橫向捲軸）**：通過。精準定位 `MobileTopBar` `DEV` 徽章 `after:-inset-2.5` 溢寬根因並修正，390／500px 12/12 頁實測 0 橫捲。
+  3. **R5-01／R5-11（筆記選單往上開＋匯出 toast）**：通過。
+  4. **R6-06 方案 A／R6-07／R6-14／R6-15／R5-09**：通過。已抽查 768／1024／500 截圖，768 底部導覽＋單欄不截字無空框、1024 左側展開 0 捲軸、比較表 `h1` 可見。
