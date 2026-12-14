@@ -8,18 +8,18 @@
 
 | 項目 | 誰 | effort | 規格 | 狀態 |
 |---|---|---|---|---|
-| 發布前深度檢測 1A 程式、資料流與安全（只記錄） | Codex Astra | high | 交辦提示詞 1A | ⬜ 現在可開 |
-| 發布前深度檢測 1B UX 與互動流程（只記錄） | Codex Astra | high | 交辦提示詞 1B | ⬜ 現在可開 |
-| 發布前深度檢測 1C UI、RWD、深色模式與效能（只記錄） | Codex Astra | medium／high | 交辦提示詞 1C | ⬜ 現在可開 |
-| 1A～1C 修正 | 待派 | — | 依三份報告 | ⬜ |
-| E-3 操作走查（見第四節） | Neon | medium | external-review 第三節＋本檔第四節 | ⬜ 等 1A～1C 修完、凍結前最後部署 |
+| 發布前深度檢測 4A 程式、資料流與安全（只記錄） | Codex Astra | high | 交辦提示詞 4A | ⬜ 現在可開（三包已部署 `cc4dce01`） |
+| 發布前深度檢測 4B UX 與互動流程（只記錄） | Codex Astra | high | 交辦提示詞 4B | ⬜ 現在可開（三包已部署 `cc4dce01`） |
+| 發布前深度檢測 4C UI、RWD、深色模式與效能（只記錄） | Codex Astra | medium／high | 交辦提示詞 4C | ⬜ 現在可開（三包已部署 `cc4dce01`） |
+| 4A～4C 修正 | 待派 | — | 依三份報告 | ⬜ |
+| E-3 操作走查（見第四節） | Neon | medium | external-review 第三節＋本檔第四節 | ⬜ 等 4A～4C 修完、凍結前最後部署 |
 
 **給製作者**：狀態行寫在上表「狀態」欄或表下，不打勾
 
 ## 二、C-2 收尾（A）
 
 - [ ] 1. C-2 抽查（12-15 週二 Opus 複核）：[c2-收尾報告](../知識庫/c2-收尾報告.md) 第四節 64 條（⚠️ 二核修正、原信心中、⭐ 優先抽查）
-- [ ] 2. 開 server 補跑 `node scripts/check-links.mjs`（C-2 合併後一直沒跑；之後的部署都沒補）
+- [x] 2. 開 server 補跑 `node scripts/check-links.mjs`（12-14 對正式站 `cc4dce01` 實測：33 種子頁、479 個去重連結，200 OK 477、307 Redirect 2、異常 0、404 探針通過）
 
 ## 三、發布前檢查（launch-plan 第三節，先指定負責人）
 
@@ -66,7 +66,7 @@
 - [ ] `database/scripts/lib/parse_chapters.py` 的 `parse_question_block` 遇圖片行清掉 `current` 導致 10 題掃描附圖題漏掉圖後選項原文（`fix-core-1` 已先補純字母選項，解析器修正另排 A 處理）
 - [ ] `scripts/test-spaced-review.ts:123` 既有舊斷言（「錯題管理」在「刷題」，實際已移至「我的」）待同步更新
 
-## 七、外部審查與 Muse 三輪黑箱測試整合修正清單（12-14 全數定案，分三包執行）
+## 七、外部審查與 Muse 三輪黑箱測試整合修正清單（12-14 全數完成並部署 `cc4dce01`）
 
 > 來源：2026-12-14 外部 AI 靜態審查（13 項）＋ Muse 三輪真機黑箱測試（1920px 桌機／500px 手機／iPhone 深色模式）。完整交辦提示詞見 [交辦提示詞.md](交辦提示詞.md) 第 1～3 節。
 
