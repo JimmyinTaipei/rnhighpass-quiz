@@ -79,17 +79,17 @@
 
 > （12-14 A：已合併，分支 fix-core-1，commit 4b87313d／合併 810b670c，已通過 A 獨立審查並移除暫存 worktree）[製作回報](reports/report-fix-core-1.md)
 
-### 第 2 包：`fix-flow-2` 刷題、檢討、錯題管理與模擬考流程優化（建議 Astra medium／Neon medium）
-- [ ] **Muse #3**：練習與模擬考檢討頁補「全部／錯題／註記／未作答」篩選，未作答題可檢討且點題號格能定位展開
-- [ ] **Muse #4（定案 A）**：側欄／底欄點擊當下樂觀切換高亮＋避免雙高亮；「國考模擬」入口補點擊即時 loading 回饋
-- [ ] **Muse #5（定案 A）**：錯題管理預設改為「最近答錯的科目（或記住上次科目）」並加上 `SearchField` 搜尋框
-- [ ] **Muse #6**：歷年考題圖例同步改為科目色／完成勾號說明（移除舊粉紅／深紅文案）
-- [ ] **Muse #7**：旗幟補清楚 tooltip（「回報題目問題」）；星號收藏／取消補 toast 回饋並消除重整初幀閃爍
-- [ ] **Muse #8**：離開警告文案改白話；模擬考補「放棄本次（不計分）」＋二次確認
-- [ ] **Muse #9**：作答底欄改寫為明確格式（例：「第 2/2 題 · 尚有 1 題未答」）
-- [ ] **靜態 P1-2（定案 A）／P1-3／P1-4／P2-1～P2-4 前半**：練習結果頁有未答題時並列「已答正確率」與「作答進度」；封裝 `<ExamImage />` 補 `onError` 與 `loading="lazy"`；新增 `(exam)` 與 `(print)` `error.tsx`；無詳解提示、`ArticleRenderer` `JSON.parse` `try/catch`、`AnswerSheet` 未答格補 `aria-label` 與 `—`、刪 5 份未引用 `114-3_*.json`
+### 第 2 包：`fix-flow-2` 刷題、檢討、錯題管理與模擬考流程優化（已合併 `08296bbf`）
+- [x] **Muse #3**：練習與模擬考檢討頁補「全部／錯題／註記／未作答」篩選，未作答題可檢討且點題號格能定位展開
+- [x] **Muse #4（定案 A）**：側欄／底欄點擊當下樂觀切換高亮＋避免雙高亮；「國考模擬」入口補點擊即時 loading 回饋
+- [x] **Muse #5（定案 A）**：錯題管理預設改為「最近答錯的科目（或記住上次科目）」並加上 `SearchField` 搜尋框
+- [x] **Muse #6**：歷年考題圖例同步改為科目色／完成勾號說明（移除舊粉紅／深紅文案）
+- [x] **Muse #7**：旗幟補清楚 tooltip（「回報題目問題」）；星號收藏／取消補 toast 回饋並消除重整初幀閃爍
+- [x] **Muse #8**：離開警告文案改白話；模擬考補「放棄本次（不計分）」＋二次確認
+- [x] **Muse #9**：作答底欄改寫為明確格式（例：「第 2/2 題 · 尚有 1 題未答」）
+- [x] **靜態 P1-2（定案 A）／P1-3／P1-4／P2-1～P2-4 前半**：練習結果頁有未答題時並列「已答正確率」與「作答進度」；封裝 `<ExamImage />` 補 `onError` 與 `loading="lazy"`；新增 `(exam)` 與 `(print)` `error.tsx`；無詳解提示、`ArticleRenderer` `JSON.parse` `try/catch`、`AnswerSheet` 未答格補 `aria-label` 與 `—`、刪 5 份未引用 `114-3_*.json`
 
-> （2026-12-14 Neon medium：待審，分支 fix-flow-2，已自審完成）[製作回報](reports/report-fix-flow-2.md)
+> （12-14 A：已合併，分支 fix-flow-2，commit 3cf4995d／合併 08296bbf，已自審並經 A 抽查通過，已移除暫存 worktree）[製作回報](reports/report-fix-flow-2.md)
 
 ### 第 3 包：`fix-mobile-3` 手機真機視覺與細節收尾（建議 Neon medium）
 - [ ] **Muse #10**：搜尋頁手機科目橫捲列加右緣漸層提示；知識庫搜尋框 placeholder 縮短不截斷

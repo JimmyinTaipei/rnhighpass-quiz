@@ -99,3 +99,4 @@
   6. Muse #7 旗幟 tooltip 與星號回饋／防閃爍：通過（`title="回報題目問題"`、收藏補 toast、`sessionStorage` 快取＋確認前隱藏空星）
   7. Muse #8＋#9 白話離開警告、模擬考放棄不計分、作答底欄文案：通過（文案已全面白話化，底欄顯示「第 1/11 題 · 尚有 11 題未答」，模擬考補「放棄本次（不計分）」＋紅色二次確認）
   8. 靜態 P1-3／P1-4／P2-1～P2-4 前半：通過（`<ExamImage />`、兩處 `error.tsx`、無詳解提示、`ArticleRenderer` `try/catch`、`AnswerSheet` `aria-label` 與 `—`、刪除 5 份 `114-3_*.json`）
+- **A 抽查覆核**（2026-12-14）：已抽查 `FavoritesProvider` 帳號分區 `sessionStorage` 快取與登出清除、`MockExamSession` 放棄本次不計分二次確認、`ChapterQuizRunner`、`ExamImage` 及 4 張 1440／390 淺深色截圖，**通過並合併 `main`（`08296bbf`）**。
