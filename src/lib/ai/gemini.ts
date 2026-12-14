@@ -1,6 +1,7 @@
 import { AI_MODELS, GEMINI_ORIGIN, microTwd, type Mode } from "./config";
 import { readKey } from "./key-store";
 import { prompt } from "./prompt";
+import type { GeminiPromptPayload } from "./kb-prompt";
 import type { Question } from "../types";
 
 type ResponseBody = {
@@ -63,20 +64,29 @@ function failure(status: number): Result {
 
 let pending = false;
 let mockCount = 0;
-export async function ask(
+const DEFAULT_MOCK_ANSWER =
+  "先看題幹要求的**判斷條件**，再比較各選項。\n### 比較方式\n- 找出題目中的關鍵詞\n- 逐一核對選項是否符合條件\n這是測試回答，請以考選部公布的答案為準。";
+
+export type AskPromptOptions = {
+  mockAnswer?: string;
+  busyError?: string;
+};
+
+export async function askPrompt(
   uid: string,
-  q: Question,
-  text: string,
+  payload: GeminiPromptPayload,
   mode: Mode,
   signal: AbortSignal,
+  options?: AskPromptOptions,
 ): Promise<Result> {
-  if (pending) return { error: "請等上一題回答完成，或先取消提問" };
+  if (pending) return { error: options?.busyError ?? "請等上一個提問完成，或先取消提問" };
   const key = readKey(uid);
   if (!key) return { error: "請先到設定頁儲存金鑰" };
   pending = true;
   try {
     if (
       process.env.NODE_ENV === "development" &&
+      typeof location !== "undefined" &&
       new URLSearchParams(location.search).get("aimock") === "1"
     ) {
       await new Promise<void>((resolve, reject) => {
@@ -99,7 +109,7 @@ export async function ask(
             content: {
               parts: [
                 {
-                  text: "先看題幹要求的**判斷條件**，再比較各選項。\n### 比較方式\n- 找出題目中的關鍵詞\n- 逐一核對選項是否符合條件\n這是測試回答，請以考選部公布的答案為準。",
+                  text: options?.mockAnswer ?? DEFAULT_MOCK_ANSWER,
                 },
               ],
             },
@@ -113,7 +123,7 @@ export async function ask(
       });
       return { ...reply, simulated: true };
     }
-    const { systemInstruction, contents } = prompt(q, text, mode);
+    const { systemInstruction, contents } = payload;
     const { id, maxOutputTokens, thinkingLevel } = AI_MODELS[mode];
     const response = await fetch(GEMINI_ORIGIN + "/v1beta/models/" + id + ":generateContent", {
       method: "POST",
@@ -135,4 +145,16 @@ export async function ask(
   } finally {
     pending = false;
   }
+}
+
+export async function ask(
+  uid: string,
+  q: Question,
+  text: string,
+  mode: Mode,
+  signal: AbortSignal,
+): Promise<Result> {
+  return askPrompt(uid, prompt(q, text, mode), mode, signal, {
+    busyError: "請等上一題回答完成，或先取消提問",
+  });
 }

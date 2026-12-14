@@ -16,7 +16,13 @@ import {
 import { prompt, shortcuts, systemFor } from "../src/lib/ai/prompt";
 import { ask, parseReply } from "../src/lib/ai/gemini";
 import { AI_MODELS, price } from "../src/lib/ai/config";
-import { MAX_CACHED_REPLIES, readReplyCache, removeReplyCache, writeReplyCache } from "../src/lib/ai/draft-cache";
+import {
+  MAX_CACHED_REPLIES,
+  readReplyCache,
+  removeReplyCache,
+  replyCacheKey,
+  writeReplyCache,
+} from "../src/lib/ai/draft-cache";
 import { snapshot, summary, updateUsage, month, clearUsage } from "../src/lib/ai/usage";
 import type { Question } from "../src/lib/types";
 
@@ -192,6 +198,40 @@ test("本機自動暫存：最近 10 題淘汰最舊、分帳號隔離、清除�
   assert.equal(readReplyCache("a", "q-12"), null);
   clearLocalActivityOnLogout();
   assert.equal(readReplyCache("a", "q-3"), null);
+});
+test("本機暫存鍵區分題目／段落／選字／表格，並相容舊題目鍵與登出全清", () => {
+  const qKey = replyCacheKey("question", "113-2_MS_012");
+  const secKey = replyCacheKey("kb_section", "abg#summary");
+  const selA = replyCacheKey("kb_selection", "abg#summary", "PaCO₂ 上升");
+  const selB = replyCacheKey("kb_selection", "abg#summary", "HCO₃⁻ 代償");
+  const tblKey = replyCacheKey("table", "kb-abg-1");
+  assert.equal(new Set([qKey, secKey, selA, selB, tblKey]).size, 5);
+  assert.equal(selA, replyCacheKey("kb_selection", "abg#summary", "  PaCO₂   上升 "));
+
+  // 相容舊版未加 question: 前綴的暫存項目
+  writeReplyCache("a", { questionId: "113-2_MS_012", question: "舊問", answer: "舊答", mode: "fast" });
+  assert.equal(readReplyCache("a", qKey)?.answer, "舊答");
+  writeReplyCache("a", { questionId: qKey, question: "新問", answer: "新答", mode: "careful" });
+  assert.equal(readReplyCache("a", qKey)?.answer, "新答");
+
+  writeReplyCache("a", { questionId: secKey, question: "段落問", answer: "段落答", mode: "fast" });
+  writeReplyCache("a", { questionId: selA, question: "選字問A", answer: "選字答A", mode: "fast" });
+  writeReplyCache("a", { questionId: selB, question: "選字問B", answer: "選字答B", mode: "careful" });
+  writeReplyCache("a", { questionId: tblKey, question: "表格問", answer: "表格答", mode: "fast" });
+
+  assert.equal(readReplyCache("a", secKey)?.answer, "段落答");
+  assert.equal(readReplyCache("a", selA)?.answer, "選字答A");
+  assert.equal(readReplyCache("a", selB)?.answer, "選字答B");
+  assert.equal(readReplyCache("a", tblKey)?.answer, "表格答");
+
+  removeReplyCache("a", secKey);
+  assert.equal(readReplyCache("a", secKey), null);
+  assert.equal(readReplyCache("a", tblKey)?.answer, "表格答");
+
+  assert(clearKey());
+  assert.equal(readReplyCache("a", qKey), null);
+  assert.equal(readReplyCache("a", selA), null);
+  assert.equal(readReplyCache("a", tblKey), null);
 });
 test("台灣每月、分帳號、80% 和 100% 各一次、刪除", () => {
   assert.equal(month(Date.parse("2026-12-31T16:00:00Z")), "2027-01");
