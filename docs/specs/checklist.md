@@ -61,11 +61,11 @@
 > `notes-table-ui-polish`（2026-12-14 A：已合併，分支 neon-notes-table-ui-polish，commit `455e63c3`，已通過 A 獨立審查並移除 worktree）[製作回報](reports/report-notes-table-ui-polish.md)
 
 ### 第四階段：知識庫螢光筆（[notes-phase-4](notes-phase-4.md)，提前 DEV 實測、不急公開；`0003_highlights.sql` 已於 12-13 核准）
-- [ ] `K3-b0`：定位設計與文章修改測試（必 A 審）
-- [ ] `K3-b1`：知識庫正文選字與四色螢光原型
-- [ ] `K3-b2`：永久儲存、跨裝置同步、共用 1 MiB 額度（必 A 審）
-- [ ] `K3-b3`：清除、復原、隱藏與 orphan 安全清單
-- [ ] `K3-b4`：選字加入筆記
+- [ ] `K3-b0`：定位設計與文章修改測試（必 A 審）（12-14 Codex D：待審，分支 phase4-k3-b0，commit c363a21e，卡在 A 獨立審查）
+- [ ] `K3-b1`：知識庫正文選字與四色螢光原型（12-14 Codex D：待審，分支 phase4-k3-b1，commit a1d3c32a，卡在 A 抽查）
+- [ ] `K3-b2`：永久儲存、跨裝置同步、共用 1 MiB 額度（必 A 審）（12-14 Codex D：待審，分支 phase4-k3-b2，commit d5b331fd，卡在 A 獨立審查）
+- [ ] `K3-b3`：清除、復原、隱藏與 orphan 安全清單（12-14 Codex D：待審，分支 phase4-k3-b3，commit a9fdcada，卡在 A 抽查）
+- [ ] `K3-b4`：選字加入筆記（12-14 Codex D：待審，分支 phase4-k3-b4，commit 947e758a，卡在 A 抽查）
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，提前 DEV 製作驗收、可延後公開）
