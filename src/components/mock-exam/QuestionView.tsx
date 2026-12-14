@@ -1,10 +1,18 @@
 "use client";
 
+import { useState } from "react";
+import { RotateCcw } from "lucide-react";
 import { OPTION_KEYS, type OptionKey } from "@/lib/quiz-utils";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { ChainOriginContext } from "@/components/chain/ChainLink";
 import { ExamImage } from "@/components/ui/ExamImage";
-import { RichText, examImageSrc } from "./RichText";
+import {
+  RichText,
+  examImageSrc,
+  retryOptionInlineImages,
+  updateFailedInlineImages,
+  type FailedInlineImage,
+} from "./RichText";
 
 const OPTION_FIELD: Record<OptionKey, "option_a" | "option_b" | "option_c" | "option_d"> = {
   A: "option_a",
@@ -58,6 +66,32 @@ export function QuestionView({
   onSelect,
   onZoom,
 }: QuestionViewProps) {
+  const [imageState, setImageState] = useState<{
+    questionId: string;
+    failedByOption: Record<string, FailedInlineImage[]>;
+    retryAttempts: Record<string, number>;
+  }>({ questionId: question.id, failedByOption: {}, retryAttempts: {} });
+  const failedByOption = imageState.questionId === question.id ? imageState.failedByOption : {};
+  const retryAttempts = imageState.questionId === question.id ? imageState.retryAttempts : {};
+  const handleImageFailedChange = (optionKey: OptionKey, image: FailedInlineImage, failed: boolean) => {
+    setImageState((prev) => {
+      const base =
+        prev.questionId === question.id
+          ? prev
+          : { questionId: question.id, failedByOption: {}, retryAttempts: {} };
+      return {
+        ...base,
+        failedByOption: updateFailedInlineImages(base.failedByOption, optionKey, image, failed),
+      };
+    });
+  };
+  const handleRetryOptionImages = (optionKey: OptionKey) => {
+    setImageState((prev) => {
+      if (prev.questionId !== question.id) return prev;
+      const next = retryOptionInlineImages(prev.failedByOption, prev.retryAttempts, optionKey);
+      return { questionId: question.id, ...next };
+    });
+  };
   const pointsLabel = Number.isInteger(points) ? points : points.toFixed(2);
   return (
     <ChainOriginContext.Provider value={question.id}>
@@ -106,25 +140,58 @@ export function QuestionView({
             const displayKey = OPTION_KEYS[position];
             const text = optionText(question, original);
             const checked = selected === original;
+            const failedImages = failedByOption[original] ?? [];
             return (
-              <label
-                key={original}
-                className={`flex cursor-pointer items-start gap-3 rounded-btn border px-3 py-2.5 transition-colors ${
-                  checked
-                    ? "border-accent bg-light"
-                    : "border-transparent hover:border-card-border hover:bg-page"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name={`q-${question.id}`}
-                  checked={checked}
-                  onChange={() => onSelect(original)}
-                  className="mt-1.5 size-4 shrink-0 accent-[var(--color-deep)]"
-                />
-                <span className="shrink-0 text-strong">({displayKey})</span>
-                <span className="text-strong">{text ? <RichText text={text} /> : null}</span>
-              </label>
+              <div key={original} className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                <label
+                  className={`flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-btn border px-3 py-2.5 transition-colors ${
+                    checked
+                      ? "border-accent bg-light"
+                      : "border-transparent hover:border-card-border hover:bg-page"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name={`q-${question.id}`}
+                    checked={checked}
+                    onChange={() => onSelect(original)}
+                    className="mt-1.5 size-4 shrink-0 accent-[var(--color-deep)]"
+                  />
+                  <span className="shrink-0 text-strong">({displayKey})</span>
+                  <span className="text-strong">
+                    {text ? (
+                      <RichText
+                        text={text}
+                        inlineImages={{
+                          externalRetry: true,
+                          retryAttempts,
+                          onImageFailedChange: (img, failed) => handleImageFailedChange(original, img, failed),
+                        }}
+                      />
+                    ) : null}
+                  </span>
+                </label>
+                {failedImages.length > 0 && (
+                  <button
+                    type="button"
+                    aria-label={`重試載入選項 (${displayKey}) 圖片（${failedImages.map((img) => img.alt).join("、")}）`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleRetryOptionImages(original);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.stopPropagation();
+                      }
+                    }}
+                    className="inline-flex min-h-(--tap) shrink-0 items-center gap-1.5 rounded-btn border border-card-border bg-page px-3 text-xs font-medium text-deep hover:bg-light"
+                  >
+                    <RotateCcw size={13} aria-hidden />
+                    重試圖片
+                  </button>
+                )}
+              </div>
             );
           })}
         </fieldset>

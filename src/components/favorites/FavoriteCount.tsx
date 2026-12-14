@@ -2,7 +2,10 @@
 
 import { useFavorites, type FavoriteKind } from "./FavoritesProvider";
 
-export function FavoriteCount({ kind, initialCount }: { kind: FavoriteKind; initialCount: number }) {
+export function FavoriteCount({ kind, initialCount }: { kind: FavoriteKind; initialCount: number | null }) {
   const favorites = useFavorites();
-  return <>{favorites?.loggedIn === true ? favorites.count(kind) : initialCount}</>;
+  if (favorites?.loggedIn === true) {
+    return <>{favorites.count(kind)}</>;
+  }
+  return <>{initialCount ?? "—"}</>;
 }

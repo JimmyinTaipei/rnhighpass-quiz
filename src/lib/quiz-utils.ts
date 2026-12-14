@@ -103,13 +103,13 @@ export function selectWeakestChapters<T extends { answered: number; accuracy: nu
 export interface MistakeRemovalCandidate {
   questionId: string;
   isCorrect: boolean;
-  saveStatus?: "saving" | "saving_unqueued" | "saved" | "queued" | "failed" | "discarded";
+  saveStatus?: "saving" | "saving_unqueued" | "saved" | "saved_late" | "queued" | "failed" | "discarded";
 }
 
 /**
- * D3 錯題移出回饋（UT-2）：
- * 只算「本輪原屬目前錯題、已確認寫入伺服器（saveStatus === "saved"）且本輪答對」的不重複題目。
- * 待同步（queued）、送出中（saving / saving_unqueued）、失敗（failed）或已作廢（discarded）不計入。
+ * D3／A07 錯題移出回饋（UT-2／audit-2）：
+ * 只算「本輪原屬目前錯題、已確認寫入伺服器且更新最新狀態（saveStatus === "saved"，不含 late 舊事件）且本輪答對」的不重複題目。
+ * 待同步（queued）、送出中（saving / saving_unqueued）、晚到未改最新狀態（saved_late）、失敗（failed）或已作廢（discarded）不計入。
  */
 export function computeRemovedMistakeCount(
   priorMistakeIds: ReadonlySet<string> | readonly string[] | undefined,

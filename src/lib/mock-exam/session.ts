@@ -276,6 +276,42 @@ export function saveSession(
   }
 }
 
+/** 核對讀回的快照是否與剛交卷的場次、交卷時間與各題答案完全一致（B05） */
+export function isSameFinishedSnapshotWithAnswers(
+  expected: ExamSession,
+  actual: ExamSession | null,
+  questions: readonly MockQuestion[],
+): boolean {
+  if (!actual) return false;
+  if (actual.startedAt !== expected.startedAt) return false;
+  if (expected.finishedAt === null || actual.finishedAt !== expected.finishedAt) return false;
+  for (const q of questions) {
+    if ((actual.answers[q.id] ?? undefined) !== (expected.answers[q.id] ?? undefined)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * B05：登入承接或保留離開前，重寫並立即回讀核對同場交卷快照。
+ * 僅在寫入成功且回讀的 startedAt、finishedAt 與所有答案一致時回傳 true。
+ */
+export function persistAndVerifyFinishedSession(
+  paperSlug: string,
+  groupId: string,
+  session: ExamSession,
+  questions: MockQuestion[],
+  storageScope?: string,
+  storage?: StorageLike | null,
+): boolean {
+  if (session.finishedAt === null) return false;
+  const written = saveSession(paperSlug, groupId, session, storageScope, storage);
+  if (!written) return false;
+  const readBack = loadSession(paperSlug, groupId, questions, storageScope, storage);
+  return isSameFinishedSnapshotWithAnswers(session, readBack, questions);
+}
+
 export interface InProgressMockExamSummary {
   paperSlug: string;
   groupId: string;

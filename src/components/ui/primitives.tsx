@@ -291,14 +291,16 @@ interface OptionRowProps {
   onSelect?: () => void;
   /** 選項打亂揭曉後維持畫面字母，這裡補原卷字母對照，例如「原卷 C」 */
   hint?: string;
+  /** C01：放在選項按鈕外同列的輔助動作（例如行內圖片載入失敗時的「重試圖片」，避免巢狀按鈕） */
+  aside?: ReactNode;
   children: ReactNode;
 }
 
 /** 題目選項。整列可點，高度 ≥ --option-h；答對、答錯除了顏色還有圖示與文字(不只靠紅綠) */
-export function OptionRow({ letter, state, multi, locked, onSelect, hint, children }: OptionRowProps) {
+export function OptionRow({ letter, state, multi, locked, onSelect, hint, aside, children }: OptionRowProps) {
   const chosen = state === "selected" || state === "correct" || state === "incorrect";
   const note = OPTION_NOTE[state];
-  return (
+  const optionButton = (
     <button
       type="button"
       role={multi ? "checkbox" : "radio"}
@@ -307,7 +309,8 @@ export function OptionRow({ letter, state, multi, locked, onSelect, hint, childr
       data-state={state}
       onClick={locked ? undefined : onSelect}
       className={cn(
-        "flex min-h-(--option-h) w-full items-start gap-3 rounded-btn border px-3 py-3 text-left text-ui text-ink-strong",
+        "flex min-h-(--option-h) items-start gap-3 rounded-btn border px-3 py-3 text-left text-ui text-ink-strong",
+        aside ? "min-w-0 flex-1" : "w-full",
         "transition-[background-color,border-color,opacity] duration-(--dur-fast) ease-out",
         FOCUS,
         OPTION[state],
@@ -348,6 +351,13 @@ export function OptionRow({ letter, state, multi, locked, onSelect, hint, childr
         </span>
       )}
     </button>
+  );
+  if (!aside) return optionButton;
+  return (
+    <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+      {optionButton}
+      <div className="shrink-0">{aside}</div>
+    </div>
   );
 }
 

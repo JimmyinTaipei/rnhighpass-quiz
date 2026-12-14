@@ -20,9 +20,11 @@ import { submitAnswers } from "@/lib/actions";
 import { subscribeAuthSync } from "@/lib/auth-sync";
 import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
+  ANSWER_SAVE_STATUS_COPY,
   PREVIEW_MODE_NO_RECORD_COPY,
   enqueueOutbox,
   flushOutbox,
+  readFailedOutbox,
   readOutbox,
   readOutboxBackoff,
   submitAnswersChunked,
@@ -44,6 +46,7 @@ import {
   GUEST_STORAGE_SCOPE,
   loadSession,
   mockExamRecordedFlagKey,
+  persistAndVerifyFinishedSession,
   remainingMs,
   resolveSessionForUser,
   saveAdoptIntent,
@@ -425,18 +428,30 @@ function ExamRunner({
       const hasAnswered = questions.some((q) => Boolean(cur.answers[q.id]));
       setSaveStatus(hasAnswered ? "saving" : "idle");
     }
-    update((s) => {
-      if (s.finishedAt) return s;
-      return { ...addElapsedToSession(s, nowTs), finishedAt: Math.min(nowTs, s.startedAt + EXAM_DURATION_MS) };
-    });
+    const finishedSession: ExamSession = {
+      ...addElapsedToSession(cur, nowTs),
+      finishedAt: Math.min(nowTs, cur.startedAt + EXAM_DURATION_MS),
+    };
+    sessionRef.current = finishedSession;
+    const verified = persistAndVerifyFinishedSession(
+      paperSlug,
+      groupId,
+      finishedSession,
+      questions,
+      storageScope,
+    );
+    setSession(finishedSession);
+    setSessionSaveFailed(!verified);
     questionEnteredAtRef.current = null;
     setDialog(null);
     setPhase(simplified ? "result" : "ended");
-  }, [update, addElapsedToSession, simplified, canSaveToAccount, questions, canWrite]);
+  }, [addElapsedToSession, simplified, canSaveToAccount, questions, canWrite, paperSlug, groupId, storageScope]);
 
   // 主站已登入歷年考題模擬（含未登入考完後剛登入承接的那場）：交卷後把作答記到帳號。
   // 成功後才寫 localStorage 旗標（並清除對應的 guest 存檔）；送出失敗或網路中斷時寫入 outbox 並移除記憶體防重送旗標，避免誤當成已記錄。
   const recordedSessionsRef = useRef<Set<string>>(new Set());
+  const submittingFlagRef = useRef<string | null>(null);
+  const acceptedIdsByFlagRef = useRef<Map<string, Set<string>>>(new Map());
   const mountedRef = useRef(true);
   const activeFlagRef = useRef<string | null>(null);
   const skipBeforeUnloadRef = useRef(false);
@@ -527,86 +542,176 @@ function ExamRunner({
   }, [canSaveToAccount, userId, storageScope, paperSlug, groupId, questions]);
 
   const finishedAt = session?.finishedAt;
-  useEffect(() => {
-    if (!canSaveToAccount || !userId || !session || !finishedAt) return;
-    if (adoptedFromGuest) {
-      saveSession(paperSlug, groupId, session, storageScope);
-    }
-    const flag = recordedFlagKey(storageScope, paperSlug, groupId, session.startedAt);
-    activeFlagRef.current = flag;
-    if (recordedSessionsRef.current.has(flag)) return;
-    if (isRecordedInStorage(flag)) {
-      recordedSessionsRef.current.add(flag);
+  const submitFinishedSession = useCallback(
+    async (targetSession: ExamSession, options?: { manualRetry?: boolean }) => {
+      if (!canSaveToAccount || !userId || targetSession.finishedAt === null) return;
+      const targetFinishedAt = targetSession.finishedAt;
       if (adoptedFromGuest) {
-        clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, finishedAt);
-        clearAdoptIntent();
+        saveSession(paperSlug, groupId, targetSession, storageScope);
       }
-      return;
-    }
-    const rows = questions.flatMap((q) => {
-      const selected = session.answers[q.id];
-      if (!selected) return [];
-      const seconds = clampAnswerSecondsFromMs(session.spentMs?.[q.id]);
-      return [
-        {
-          questionId: q.id,
-          selectedOption: selected,
-          isCorrect: isAnswerCorrect(q.answer, selected),
-          at: session.answeredAt?.[q.id] ?? finishedAt,
-          ...(seconds > 0 ? { seconds } : {}),
-        },
-      ];
-    });
-    if (rows.length === 0) {
-      recordedSessionsRef.current.add(flag);
-      if (adoptedFromGuest) {
-        clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, finishedAt);
-        clearAdoptIntent();
-      }
-      return;
-    }
-    recordedSessionsRef.current.add(flag);
-    const submittedAt = Date.now();
-    void (async () => {
-      const res = await submitAnswersChunked({
-        userId,
-        rows: rows.map((r) => ({
-          questionId: r.questionId,
-          selectedOption: r.selectedOption,
-          isCorrect: r.isCorrect,
-          ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
-          at: r.at,
-          recordedFlag: flag,
-        })),
-        quizMode: "mock",
-        submitFn: submitAnswers,
-        now: submittedAt,
-        onBatchSuccess: () => markAnswersDirty(),
-      });
-      if (res.ok) {
-        try {
-          localStorage.setItem(flag, "1");
-        } catch {
-          // 無痕或停用 storage 時略過
-        }
-        const clearedGuest = clearMatchingGuestSession(
-          paperSlug,
-          groupId,
-          questions,
-          session.startedAt,
-          finishedAt,
-        );
-        if (adoptedFromGuest || clearedGuest) {
+      const flag = recordedFlagKey(storageScope, paperSlug, groupId, targetSession.startedAt);
+      activeFlagRef.current = flag;
+      if (submittingFlagRef.current === flag) return;
+      if (!options?.manualRetry && recordedSessionsRef.current.has(flag)) return;
+      if (isRecordedInStorage(flag)) {
+        recordedSessionsRef.current.add(flag);
+        if (adoptedFromGuest) {
+          clearMatchingGuestSession(paperSlug, groupId, questions, targetSession.startedAt, targetFinishedAt);
           clearAdoptIntent();
         }
         if (mountedRef.current && activeFlagRef.current === flag) {
           setSaveStatus("saved");
           setSaveMessage(null);
-          if (adoptedFromGuest || clearedGuest) {
-            setAdoptedSaved(true);
-          }
         }
-      } else {
+        return;
+      }
+
+      const alreadyAccepted = acceptedIdsByFlagRef.current.get(flag) ?? new Set<string>();
+      const rows = questions.flatMap((q) => {
+        const selected = targetSession.answers[q.id];
+        if (!selected || alreadyAccepted.has(q.id)) return [];
+        const seconds = clampAnswerSecondsFromMs(targetSession.spentMs?.[q.id]);
+        return [
+          {
+            questionId: q.id,
+            selectedOption: selected,
+            isCorrect: isAnswerCorrect(q.answer, selected),
+            at: targetSession.answeredAt?.[q.id] ?? targetFinishedAt,
+            ...(seconds > 0 ? { seconds } : {}),
+          },
+        ];
+      });
+      if (rows.length === 0) {
+        recordedSessionsRef.current.add(flag);
+        if (alreadyAccepted.size > 0) {
+          try {
+            localStorage.setItem(flag, "1");
+          } catch {
+            // 無痕或停用 storage 時略過
+          }
+          const clearedGuest = clearMatchingGuestSession(
+            paperSlug,
+            groupId,
+            questions,
+            targetSession.startedAt,
+            targetFinishedAt,
+          );
+          if (adoptedFromGuest || clearedGuest) clearAdoptIntent();
+          if (mountedRef.current && activeFlagRef.current === flag) {
+            setSaveStatus("saved");
+            setSaveMessage(null);
+            if (adoptedFromGuest || clearedGuest) setAdoptedSaved(true);
+          }
+        } else if (adoptedFromGuest) {
+          clearMatchingGuestSession(paperSlug, groupId, questions, targetSession.startedAt, targetFinishedAt);
+          clearAdoptIntent();
+        }
+        return;
+      }
+
+      recordedSessionsRef.current.add(flag);
+      submittingFlagRef.current = flag;
+      if (mountedRef.current && activeFlagRef.current === flag) {
+        setSaveStatus("saving");
+        setSaveMessage(null);
+      }
+
+      try {
+        const submittedAt = Date.now();
+        const res = await submitAnswersChunked({
+          userId,
+          rows: rows.map((r) => ({
+            questionId: r.questionId,
+            selectedOption: r.selectedOption,
+            isCorrect: r.isCorrect,
+            ...(r.seconds !== undefined ? { seconds: r.seconds } : {}),
+            at: r.at,
+            recordedFlag: flag,
+          })),
+          quizMode: "mock",
+          submitFn: submitAnswers,
+          now: submittedAt,
+          onBatchSuccess: () => markAnswersDirty(),
+        });
+
+        if (res.acceptedIds.length > 0) {
+          const nextAccepted = new Set(alreadyAccepted);
+          for (const id of res.acceptedIds) nextAccepted.add(id);
+          acceptedIdsByFlagRef.current.set(flag, nextAccepted);
+        }
+
+        const totalAccepted = acceptedIdsByFlagRef.current.get(flag)?.size ?? 0;
+
+        if (res.ok && res.status === "saved") {
+          try {
+            localStorage.setItem(flag, "1");
+          } catch {
+            // 無痕或停用 storage 時略過
+          }
+          const clearedGuest = clearMatchingGuestSession(
+            paperSlug,
+            groupId,
+            questions,
+            targetSession.startedAt,
+            targetFinishedAt,
+          );
+          if (adoptedFromGuest || clearedGuest) {
+            clearAdoptIntent();
+          }
+          if (mountedRef.current && activeFlagRef.current === flag) {
+            setSaveStatus("saved");
+            const hasMixedNote = (res.expiredIds?.length ?? 0) > 0 || (res.resetRejectedIds?.length ?? 0) > 0;
+            setSaveMessage(hasMixedNote ? res.message : null);
+            if (adoptedFromGuest || clearedGuest) {
+              setAdoptedSaved(true);
+            }
+          }
+          return;
+        }
+
+        // A06：過期或全批遭重置拒收（0 題被伺服器接受）→ 停止重送，不寫 recorded 旗標，不標成「作答已記錄」
+        if (res.status === "discarded") {
+          if (totalAccepted > 0) {
+            try {
+              localStorage.setItem(flag, "1");
+            } catch {
+              // ignore
+            }
+            const clearedGuest = clearMatchingGuestSession(
+              paperSlug,
+              groupId,
+              questions,
+              targetSession.startedAt,
+              targetFinishedAt,
+            );
+            if (adoptedFromGuest || clearedGuest) clearAdoptIntent();
+            if (mountedRef.current && activeFlagRef.current === flag) {
+              const skippedCount = (res.expiredIds?.length ?? 0) + (res.resetRejectedIds?.length ?? 0);
+              setSaveStatus("saved");
+              setSaveMessage(
+                skippedCount > 0
+                  ? `已儲存 ${totalAccepted} 題，另有 ${skippedCount} 題已過期或作廢未寫入紀錄。`
+                  : null,
+              );
+              if (adoptedFromGuest || clearedGuest) setAdoptedSaved(true);
+            }
+            return;
+          }
+          if (mountedRef.current && activeFlagRef.current === flag) {
+            setSaveStatus("discarded");
+            setSaveMessage(res.message);
+          }
+          return;
+        }
+
+        if (res.status === "idle") {
+          if (mountedRef.current && activeFlagRef.current === flag) {
+            setSaveStatus("idle");
+            setSaveMessage(null);
+          }
+          return;
+        }
+
         if (res.reason !== ACCOUNT_CHANGED_REASON) {
           recordedSessionsRef.current.delete(flag);
         }
@@ -614,9 +719,19 @@ function ExamRunner({
           setSaveStatus(res.status);
           setSaveMessage(res.message);
         }
+      } finally {
+        if (submittingFlagRef.current === flag) {
+          submittingFlagRef.current = null;
+        }
       }
-    })();
-  }, [canSaveToAccount, adoptedFromGuest, session, finishedAt, questions, paperSlug, groupId, storageScope, userId]);
+    },
+    [canSaveToAccount, adoptedFromGuest, userId, questions, paperSlug, groupId, storageScope],
+  );
+
+  useEffect(() => {
+    if (!canSaveToAccount || !userId || !session || !finishedAt) return;
+    void submitFinishedSession(session);
+  }, [canSaveToAccount, userId, session, finishedAt, submitFinishedSession]);
 
   // 若使用者仍停在成績頁且恢復連線（或由全站補送完成），自動補送 outbox 並更新狀態
   useEffect(() => {
@@ -647,6 +762,21 @@ function ExamRunner({
           if (adoptedFromGuest || clearedGuest) {
             setAdoptedSaved(true);
           }
+        }
+        return;
+      }
+      const stillQueued = readOutbox(userId).some((e) => e.recordedFlag === flag);
+      if (stillQueued) return;
+      const inFailed = readFailedOutbox(userId).some((e) => e.recordedFlag === flag);
+      if (mountedRef.current && activeFlagRef.current === flag) {
+        if (inFailed) {
+          setSaveStatus("failed");
+          setSaveMessage(ANSWER_SAVE_STATUS_COPY.failed);
+        } else {
+          // A06：佇列已清空但未寫入 recorded 旗標（過期或遭重置拒收），不標成「作答已記錄」
+          recordedSessionsRef.current.add(flag);
+          setSaveStatus("discarded");
+          setSaveMessage(ANSWER_SAVE_STATUS_COPY.discarded);
         }
       }
     };
@@ -782,11 +912,37 @@ function ExamRunner({
   }, [phase, finishedAnswered, planPaperKey]);
   const unsavedResult =
     finishedAnswered && !isPreviewMode && ((simplified && !userId) || (canSaveToAccount && saveStatus === "failed"));
+  const retryLocalSessionSave = useCallback(() => {
+    const cur = sessionRef.current;
+    if (!cur || cur.finishedAt === null) return false;
+    const verified = persistAndVerifyFinishedSession(paperSlug, groupId, cur, questions, storageScope);
+    setSessionSaveFailed(!verified);
+    return verified;
+  }, [paperSlug, groupId, questions, storageScope]);
+
+  const abandonResultAndLeave = useCallback(() => {
+    const cur = sessionRef.current;
+    if (adoptedFromGuest && cur) {
+      clearMatchingGuestSession(paperSlug, groupId, questions, cur.startedAt, cur.finishedAt);
+      clearAdoptIntent();
+    }
+    clearSession(paperSlug, groupId, storageScope);
+    skipBeforeUnloadRef.current = true;
+    router.push("/mock-exam/select");
+  }, [adoptedFromGuest, paperSlug, groupId, questions, storageScope, router]);
+
+  const retrySaveResult = useCallback(() => {
+    const cur = sessionRef.current;
+    if (!canSaveToAccount || !cur || cur.finishedAt === null) return;
+    void submitFinishedSession(cur, { manualRetry: true });
+  }, [canSaveToAccount, submitFinishedSession]);
+
   useEffect(() => {
     if (phase !== "result" || !unsavedResult) return;
     return setLeaveGuard({
       kind: "unsaved_result",
       shouldAsk: () => true,
+      persistBeforeKeep: retryLocalSessionSave,
       discard: () => {
         if (adoptedFromGuest && session) {
           clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, session.finishedAt);
@@ -798,7 +954,7 @@ function ExamRunner({
         skipBeforeUnloadRef.current = true;
       },
     });
-  }, [phase, unsavedResult, adoptedFromGuest, session, paperSlug, groupId, questions, storageScope]);
+  }, [phase, unsavedResult, adoptedFromGuest, session, paperSlug, groupId, questions, storageScope, retryLocalSessionSave]);
 
   const pendingGuestSummary = useMemo(() => {
     if (!pendingGuest || pendingGuest.finishedAt === null) return null;
@@ -998,6 +1154,8 @@ function ExamRunner({
         onBeforeLogin={
           simplified && !userId && !isPreviewMode && session.finishedAt !== null
             ? () => {
+                // B05：登入承接前先重寫並回讀同場交卷快照；寫入失敗時留在成績頁不導頁
+                if (!retryLocalSessionSave()) return false;
                 const nonce = createAdoptNonce();
                 saveAdoptIntent({
                   paperSlug,
@@ -1011,6 +1169,9 @@ function ExamRunner({
               }
             : undefined
         }
+        onRetrySave={canSaveToAccount ? retrySaveResult : undefined}
+        onRetryLocalSave={retryLocalSessionSave}
+        onAbandonAndLeave={abandonResultAndLeave}
         adoptedSaved={adoptedSaved}
       />
     );

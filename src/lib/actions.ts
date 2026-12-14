@@ -3,7 +3,9 @@
 import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
-import { getAnswerData, getCurrentUser } from "./data";
+import { getAnswerData, getCurrentUser, getCurrentUserStatus } from "./data";
+import type { FavoriteIdsCategoryResult } from "./favorites-state";
+import type { AuthStatus } from "./viewer-auth";
 import { answeredIds, everWrongIds } from "./answer-state";
 import { isValidMarks } from "./answer-marks";
 import { DEV_MODE_COOKIE } from "./dev-mode";
@@ -657,21 +659,57 @@ export async function listAnswerStatus(): Promise<{
   };
 }
 
-/** 目前使用者收藏的題目 id 與知識頁(給 FavoritesProvider 在 client 掛載後抓一次) */
-export async function listFavoriteIds(): Promise<{ loggedIn: boolean; ids: string[]; knowledge: string[]; tables: string[] }> {
+export interface ListFavoriteIdsResult {
+  status: AuthStatus;
+  loggedIn: boolean;
+  userId: string | null;
+  questions: FavoriteIdsCategoryResult;
+  knowledge: FavoriteIdsCategoryResult;
+  tables: FavoriteIdsCategoryResult;
+}
+
+/** 目前使用者收藏的題目 id、知識頁與表格(給 FavoritesProvider 在 client 掛載後抓一次；A09 逐類回傳成功／失敗) */
+export async function listFavoriteIds(): Promise<ListFavoriteIdsResult> {
+  const auth = await getCurrentUserStatus();
+  if (auth.status === "unavailable") {
+    return {
+      status: "unavailable",
+      loggedIn: false,
+      userId: null,
+      questions: { ok: false, ids: [] },
+      knowledge: { ok: false, ids: [] },
+      tables: { ok: false, ids: [] },
+    };
+  }
+  if (auth.status === "unauthenticated") {
+    return {
+      status: "unauthenticated",
+      loggedIn: false,
+      userId: null,
+      questions: { ok: true, ids: [] },
+      knowledge: { ok: true, ids: [] },
+      tables: { ok: true, ids: [] },
+    };
+  }
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { loggedIn: false, ids: [], knowledge: [], tables: [] };
   const [questions, knowledge, tables] = await Promise.all([
-    supabase.from("user_favorites").select("question_id").eq("user_id", userData.user.id).limit(5000),
-    supabase.from("user_knowledge_favorites").select("target").eq("user_id", userData.user.id).limit(5000),
-    supabase.from("user_table_favorites").select("table_id").eq("user_id", userData.user.id).limit(5000),
+    supabase.from("user_favorites").select("question_id").eq("user_id", auth.user.id).limit(5000),
+    supabase.from("user_knowledge_favorites").select("target").eq("user_id", auth.user.id).limit(5000),
+    supabase.from("user_table_favorites").select("table_id").eq("user_id", auth.user.id).limit(5000),
   ]);
   return {
+    status: "authenticated",
     loggedIn: true,
-    ids: questions.error ? [] : (questions.data ?? []).map((r) => r.question_id),
-    knowledge: knowledge.error ? [] : (knowledge.data ?? []).map((r) => r.target),
-    tables: tables.error ? [] : (tables.data ?? []).map((r) => r.table_id),
+    userId: auth.user.id,
+    questions: questions.error
+      ? { ok: false, ids: [] }
+      : { ok: true, ids: (questions.data ?? []).map((r) => r.question_id) },
+    knowledge: knowledge.error
+      ? { ok: false, ids: [] }
+      : { ok: true, ids: (knowledge.data ?? []).map((r) => r.target) },
+    tables: tables.error
+      ? { ok: false, ids: [] }
+      : { ok: true, ids: (tables.data ?? []).map((r) => r.table_id) },
   };
 }
 

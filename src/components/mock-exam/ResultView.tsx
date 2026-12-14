@@ -63,6 +63,9 @@ export function ResultView({
   sessionSaveFailed = false,
   loginNextPath,
   onBeforeLogin,
+  onRetrySave,
+  onRetryLocalSave,
+  onAbandonAndLeave,
   adoptedSaved = false,
 }: {
   paperSlug: string;
@@ -82,8 +85,14 @@ export function ResultView({
   sessionSaveFailed?: boolean;
   /** 主站未登入者交卷後顯示登入儲存卡片，並指定登入後回跳這張考卷的路徑 */
   loginNextPath?: string;
-  /** 按下登入儲存卡片的登入鈕前呼叫（用於寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑） */
-  onBeforeLogin?: () => string | void;
+  /** 按下登入儲存卡片的登入鈕前呼叫（回傳 false 時中止導頁，例如本機快照寫入失敗） */
+  onBeforeLogin?: () => string | false | void;
+  /** B20：成績寫入帳號失敗（saveStatus === "failed"）時手動重試送出 */
+  onRetrySave?: () => void;
+  /** B05：本機交卷快照寫入失敗時，重新寫入並回讀核對 */
+  onRetryLocalSave?: () => boolean;
+  /** B05：本機存檔失敗時明確放棄本次成績並離開 */
+  onAbandonAndLeave?: () => void;
   /** 剛從本機 guest 存檔承接並成功入帳時顯示提示 */
   adoptedSaved?: boolean;
 }) {
@@ -163,40 +172,99 @@ export function ResultView({
       {sessionSaveFailed && !loginNextPath && saveStatus !== "saved" && (
         <div
           role="alert"
-          className="rounded-card border border-warning/40 bg-warning-bg px-4 py-2.5 text-sm font-medium text-warning-ink"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-warning/40 bg-warning-bg px-4 py-3 text-sm font-medium text-warning-ink"
         >
-          瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答
+          <span>瀏覽器無法寫入本機存檔，重新整理或離開頁面會遺失這次成績</span>
+          {(onRetryLocalSave || onAbandonAndLeave) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {onAbandonAndLeave && (
+                <button
+                  type="button"
+                  onClick={onAbandonAndLeave}
+                  className="inline-flex min-h-8 items-center rounded-full border border-incorrect/40 bg-incorrect-bg px-3 py-1 text-xs font-medium text-incorrect-ink hover:opacity-85"
+                >
+                  放棄並離開
+                </button>
+              )}
+              {onRetryLocalSave && (
+                <button
+                  type="button"
+                  onClick={() => onRetryLocalSave()}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-full bg-deep px-3 py-1 text-xs font-medium text-on-accent hover:opacity-90"
+                >
+                  <RotateCcw size={13} aria-hidden />
+                  重試儲存
+                </button>
+              )}
+            </div>
+          )}
         </div>
       )}
       {loginNextPath && (
-        <section
-          aria-label="登入儲存作答紀錄"
-          className="flex flex-col gap-4 rounded-card border border-line bg-card p-5 md:flex-row md:items-center md:justify-between"
-        >
-          <div className="flex items-start gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-btn bg-blue-light text-blue-deep"
-            >
-              <BookmarkCheck size={18} />
-            </span>
+        sessionSaveFailed ? (
+          <section
+            aria-label="本機存檔失敗"
+            role="alert"
+            className="flex flex-col gap-4 rounded-card border border-warning/40 bg-warning-bg p-5 md:flex-row md:items-center md:justify-between"
+          >
             <div className="space-y-1">
-              <p className="text-ui font-semibold text-ink-strong">
-                登入後可把這次作答與錯題存進你的帳號
+              <p className="text-ui font-semibold text-warning-ink">
+                無法寫入本機存檔，暫時不能前往登入承接
               </p>
-              <p className="text-meta text-ink-muted">
-                {sessionSaveFailed
-                  ? "瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答"
-                  : hasWrong
-                    ? "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理"
-                    : "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄"}
+              <p className="text-meta text-warning-ink">
+                瀏覽器停用了本機儲存或空間不足。若現在前往登入或離開頁面，這次模擬考成績會遺失；請先清理空間後按「重試儲存」，或選擇「放棄並離開」
               </p>
             </div>
-          </div>
-          <div className="shrink-0">
-            <GoogleLoginButton next={loginNextPath} onBeforeLogin={onBeforeLogin} />
-          </div>
-        </section>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {onAbandonAndLeave && (
+                <button
+                  type="button"
+                  onClick={onAbandonAndLeave}
+                  className="inline-flex min-h-(--tap) items-center rounded-full border border-incorrect/40 bg-incorrect-bg px-4 py-2 text-ui font-medium text-incorrect-ink hover:opacity-85"
+                >
+                  放棄並離開
+                </button>
+              )}
+              {onRetryLocalSave && (
+                <button
+                  type="button"
+                  onClick={() => onRetryLocalSave()}
+                  className="inline-flex min-h-(--tap) items-center gap-1.5 rounded-full bg-deep px-4 py-2 text-ui font-semibold text-on-accent hover:opacity-90"
+                >
+                  <RotateCcw size={15} aria-hidden />
+                  重試儲存
+                </button>
+              )}
+            </div>
+          </section>
+        ) : (
+          <section
+            aria-label="登入儲存作答紀錄"
+            className="flex flex-col gap-4 rounded-card border border-line bg-card p-5 md:flex-row md:items-center md:justify-between"
+          >
+            <div className="flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-btn bg-blue-light text-blue-deep"
+              >
+                <BookmarkCheck size={18} />
+              </span>
+              <div className="space-y-1">
+                <p className="text-ui font-semibold text-ink-strong">
+                  登入後可把這次作答與錯題存進你的帳號
+                </p>
+                <p className="text-meta text-ink-muted">
+                  {hasWrong
+                    ? "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理"
+                    : "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄"}
+                </p>
+              </div>
+            </div>
+            <div className="shrink-0">
+              <GoogleLoginButton next={loginNextPath} onBeforeLogin={onBeforeLogin} />
+            </div>
+          </section>
+        )
       )}
 
       {adoptedSaved && (
@@ -268,20 +336,37 @@ export function ResultView({
           </p>
         ) : (
           saveStatus !== "idle" && !(adoptedSaved && saveStatus === "saved") && (
-            <p
-              className={`mt-2 border-t border-card-border pt-2.5 text-xs ${
+            <div
+              role={
+                saveStatus === "failed" || saveStatus === "account_changed" || saveStatus === "discarded"
+                  ? "status"
+                  : undefined
+              }
+              className={`mt-2 flex flex-wrap items-center gap-3 border-t border-card-border pt-2.5 text-xs ${
                 saveStatus === "failed"
                   ? "text-incorrect-ink"
-                  : saveStatus === "queued" || saveStatus === "account_changed"
+                  : saveStatus === "queued" || saveStatus === "account_changed" || saveStatus === "discarded"
                     ? "text-warning-ink"
                     : "text-muted"
               }`}
             >
-              {saveMessage ??
-                (saveStatus === "saved" && !hasWrong
-                  ? "作答已記錄。"
-                  : ANSWER_SAVE_STATUS_COPY[saveStatus])}
-            </p>
+              <span>
+                {saveMessage ??
+                  (saveStatus === "saved" && !hasWrong
+                    ? "作答已記錄。"
+                    : ANSWER_SAVE_STATUS_COPY[saveStatus])}
+              </span>
+              {saveStatus === "failed" && onRetrySave && (
+                <button
+                  type="button"
+                  onClick={onRetrySave}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-full border border-incorrect/40 bg-incorrect-bg px-3 py-1 font-medium text-incorrect-ink transition-opacity hover:opacity-85"
+                >
+                  <RotateCcw size={13} aria-hidden />
+                  重試儲存這次成績
+                </button>
+              )}
+            </div>
           )
         )}
       </section>

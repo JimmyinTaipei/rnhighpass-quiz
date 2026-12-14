@@ -22,6 +22,7 @@ export type SavedAnswerSaveStatus =
   | "saving"
   | "saving_unqueued"
   | "saved"
+  | "saved_late"
   | "queued"
   | "failed"
   | "discarded";
@@ -105,6 +106,7 @@ const VALID_SAVE_STATUS = new Set<string>([
   "saving",
   "saving_unqueued",
   "saved",
+  "saved_late",
   "queued",
   "failed",
   "discarded",

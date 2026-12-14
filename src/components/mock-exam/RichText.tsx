@@ -6,6 +6,14 @@
 
 import { ChainLink } from "@/components/chain/ChainLink";
 import { ExamImage } from "@/components/ui/ExamImage";
+import {
+  examImageSrc,
+  retryOptionInlineImages,
+  updateFailedInlineImages,
+  type FailedInlineImage,
+} from "@/lib/exam-inline-images";
+
+export { examImageSrc, retryOptionInlineImages, updateFailedInlineImages, type FailedInlineImage };
 
 const IMAGE_SOURCE = String.raw`!\[([^\]|]*)(?:\|([\d.]+)cm)?\]\((?:images\/)?([^)]+)\)`;
 const LINK_SOURCE = String.raw`\[([^\]]+)\]\(#([\w-]+)\)`;
@@ -13,19 +21,32 @@ const QUESTION_LINK_PATTERN = new RegExp(LINK_SOURCE, "g");
 /** 原始題本的 1cm 大約等於畫面上 38px */
 const PX_PER_CM = 38;
 
-export function examImageSrc(filename: string) {
-  return `/exam-images/${encodeURIComponent(filename)}`;
-}
-
 /** 去除題組承上題的原始 Markdown 連結語法，僅保留可讀文字 */
 export function stripQuestionLinks(text: string): string {
   return text.replace(QUESTION_LINK_PATTERN, "$1");
 }
 
+export interface InlineImageControl {
+  /** C01：移出重試按鈕至外層，避免 <button> 巢狀在選項按鈕內 */
+  externalRetry?: boolean;
+  /** 各圖片的重試次數（依 src 索引） */
+  retryAttempts?: Readonly<Record<string, number>>;
+  /** 回報圖片載入失敗或恢復 */
+  onImageFailedChange?: (image: FailedInlineImage, failed: boolean) => void;
+}
+
 /**
  * @param chain 承上題連結要不要做成可點的小標籤（預覽卡裡面再放標籤會一層疊一層，所以關掉）
  */
-export function RichText({ text, chain = true }: { text: string; chain?: boolean }) {
+export function RichText({
+  text,
+  chain = true,
+  inlineImages,
+}: {
+  text: string;
+  chain?: boolean;
+  inlineImages?: InlineImageControl;
+}) {
   const source = chain ? text : stripQuestionLinks(text);
   const pattern = new RegExp(`${IMAGE_SOURCE}|${LINK_SOURCE}`, "g");
   const parts: React.ReactNode[] = [];
@@ -38,12 +59,21 @@ export function RichText({ text, chain = true }: { text: string; chain?: boolean
       parts.push(<ChainLink key={start} label={m[4]} targetId={m[5]} />);
     } else {
       const widthCm = m[2] ? Number(m[2]) : null;
+      const src = examImageSrc(m[3]);
+      const alt = m[1] || "題目附圖";
       parts.push(
         <ExamImage
           key={start}
-          src={examImageSrc(m[3])}
-          alt={m[1] || "題目附圖"}
+          src={src}
+          alt={alt}
           inline
+          externalRetry={inlineImages?.externalRetry}
+          retryAttempt={inlineImages?.retryAttempts?.[src]}
+          onFailedChange={
+            inlineImages?.onImageFailedChange
+              ? (failed) => inlineImages.onImageFailedChange?.({ src, alt }, failed)
+              : undefined
+          }
           className="exam-inline-img mx-1 inline-block max-w-full align-middle"
           style={widthCm ? { width: `${widthCm * PX_PER_CM}px` } : undefined}
         />,

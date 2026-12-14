@@ -3,12 +3,14 @@ import { canUseAnyNotes } from "@/lib/notes/access";
 import { BookSection } from "@/components/notes/BookSection";
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
-import { getCurrentUser, getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
+import { getCurrentUserStatus, getAllTables, getKnowledgeFavorites, getQuestionsByIds, getTableFavorites } from "@/lib/data";
 import { loadKnowledgeTableIndex } from "@/lib/knowledge/tables";
 import { resolveTableFavorite } from "@/lib/table-pairs";
 import { TableFavoriteList } from "@/components/notebook/TableFavoriteList";
 import { FavoriteCount } from "@/components/favorites/FavoriteCount";
+import { FavoriteLoadError, PartialFavoritesWarning } from "@/components/favorites/FavoriteLoadError";
 import { FavoritesSnapshotSync } from "@/components/favorites/FavoritesSnapshotSync";
+import type { FavoriteKind } from "@/lib/favorites-state";
 import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
 import { groupKnowledgeFavoritesWithLookup } from "@/lib/knowledge-favorites";
 import { LoginRequired } from "@/components/auth/LoginRequired";
@@ -55,8 +57,19 @@ export const metadata: Metadata = {
 };
 
 export default async function FavoritesPage(props: PageProps<"/favorites">) {
-  const user = await getCurrentUser();
-  if (!user) return <LoginRequired title="收藏本" />;
+  const auth = await getCurrentUserStatus();
+  if (auth.status === "unauthenticated") return <LoginRequired title="收藏本" />;
+  if (auth.status === "unavailable") {
+    return (
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
+        <Card as="div" className="flex-1">
+          <PageHeader title="收藏本" className="mb-4" />
+          <FavoriteLoadError kind="question" authUnavailable />
+        </Card>
+      </main>
+    );
+  }
+  const user = auth.user;
   const searchParams = await props.searchParams;
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
@@ -66,7 +79,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const notesEnabled = open || Boolean(existing?.ok);
   const activeTab = notesEnabled && rawTab === "notes" ? "notes" : parseFavoriteTab(rawTab);
 
-  const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([
+  const [index, devMode, knowledgeRes, tableRes, tableIndex, allTables] = await Promise.all([
     loadNotebookIndex("favorites"),
     getDevMode(),
     getKnowledgeFavorites(),
@@ -74,8 +87,13 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
     activeTab === "tables" ? loadKnowledgeTableIndex() : Promise.resolve(null),
     activeTab === "tables" ? getAllTables() : Promise.resolve(null),
   ]);
+  const questionsOk = !index.favoritesFailed;
+  const knowledgeOk = knowledgeRes.ok;
+  const tableOk = tableRes.ok;
+  const knowledgeRows = knowledgeRes.items;
+  const tableRows = tableRes.items;
   const pdfTitleById = new Map((allTables ?? []).map((t) => [t.id, t.title]));
-  const groupedKnowledge = activeTab === "knowledge"
+  const groupedKnowledge = activeTab === "knowledge" && knowledgeOk
     ? groupKnowledgeFavorites(knowledgeRows)
     : { groups: [], missing: [] };
   const { subjects, countsBySubject, totals } = index;
@@ -123,23 +141,35 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
     : "";
 
   const tabs: { key: FavoriteTab; label: string; count: React.ReactNode }[] = [
-    { key: "questions", label: "題目", count: <FavoriteCount kind="question" initialCount={totals.favorites} /> },
-    { key: "knowledge", label: "知識頁", count: <FavoriteCount kind="knowledge" initialCount={knowledgeRows.length} /> },
-    { key: "tables", label: "表格", count: <FavoriteCount kind="table" initialCount={tableRows.length} /> },
+    { key: "questions", label: "題目", count: <FavoriteCount kind="question" initialCount={questionsOk ? totals.favorites : null} /> },
+    { key: "knowledge", label: "知識頁", count: <FavoriteCount kind="knowledge" initialCount={knowledgeOk ? knowledgeRows.length : null} /> },
+    { key: "tables", label: "表格", count: <FavoriteCount kind="table" initialCount={tableOk ? tableRows.length : null} /> },
   ];
   if (notesEnabled) tabs.push({ key: "notes", label: "筆記", count: null });
+
+  const nonActiveFailedKinds: FavoriteKind[] = [
+    ...(!questionsOk && activeTab !== "questions" ? (["question"] as const) : []),
+    ...(!knowledgeOk && activeTab !== "knowledge" ? (["knowledge"] as const) : []),
+    ...(!tableOk && activeTab !== "tables" ? (["table"] as const) : []),
+  ];
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
       <Card as="div" className="flex-1">
         <PageHeader title="收藏本" className="mb-4" />
-        {/* 37-1：數字與清單同一個來源（這頁剛查到的），不用進站時的舊快取 */}
+        {/* 37-1／A09／B16：只以本次查詢成功的類別對齊全站快取，失敗類別傳 undefined 保留先前快取 */}
         <FavoritesSnapshotSync
           userId={user.id}
-          ids={[...index.dateById.keys()]}
-          knowledge={knowledgeRows.map((r) => r.target)}
-          tables={tableRows.map((r) => r.table_id)}
+          ids={questionsOk ? [...index.dateById.keys()] : undefined}
+          knowledge={knowledgeOk ? knowledgeRows.map((r) => r.target) : undefined}
+          tables={tableOk ? tableRows.map((r) => r.table_id) : undefined}
+          errors={{
+            question: !questionsOk,
+            knowledge: !knowledgeOk,
+            table: !tableOk,
+          }}
         />
+        <PartialFavoritesWarning failedKinds={nonActiveFailedKinds} />
 
         <FavoritesTabShell
           label="收藏本分頁"
@@ -158,28 +188,38 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
           {activeTab === "notes" ? (
             <BookSection source={searchParams.noteSource} existing={existing} subjects={subjects} subject={requested} page={Number(searchParams.g)} />
           ) : activeTab === "tables" ? (
-            <>
-              <p className="mb-4 text-meta text-ink-muted">
-                收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
-              </p>
-              <TableFavoriteList
-                systemOrder={SYSTEM_ORDER}
-                items={tableRows.map(({ table_id }) => {
-                  const kbTable = tableIndex?.[table_id] ?? null;
-                  return {
-                    id: table_id,
-                    table: resolveTableFavorite(table_id, kbTable, pdfTitleById),
-                    ...systemForArticleSlug(kbTable?.articleSlug),
-                  };
-                })}
-              />
-            </>
+            !tableOk ? (
+              <FavoriteLoadError kind="table" />
+            ) : (
+              <>
+                <p className="mb-4 text-meta text-ink-muted">
+                  收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
+                </p>
+                <TableFavoriteList
+                  systemOrder={SYSTEM_ORDER}
+                  items={tableRows.map(({ table_id }) => {
+                    const kbTable = tableIndex?.[table_id] ?? null;
+                    return {
+                      id: table_id,
+                      table: resolveTableFavorite(table_id, kbTable, pdfTitleById),
+                      ...systemForArticleSlug(kbTable?.articleSlug),
+                    };
+                  })}
+                />
+              </>
+            )
           ) : activeTab === "knowledge" ? (
-            <KnowledgeFavoriteList
-              groups={groupedKnowledge.groups}
-              missing={groupedKnowledge.missing}
-              systemOrder={SYSTEM_ORDER}
-            />
+            !knowledgeOk ? (
+              <FavoriteLoadError kind="knowledge" />
+            ) : (
+              <KnowledgeFavoriteList
+                groups={groupedKnowledge.groups}
+                missing={groupedKnowledge.missing}
+                systemOrder={SYSTEM_ORDER}
+              />
+            )
+          ) : !questionsOk ? (
+            <FavoriteLoadError kind="question" />
           ) : !subjectId ? (
             <EmptyState
               icon={Star}
