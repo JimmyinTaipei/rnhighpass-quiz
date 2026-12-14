@@ -42,6 +42,28 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-14-b",
+    date: "2026-12-14",
+    items: [
+      {
+        text: "修正練習頁按瀏覽器「上一頁」時作答與離開確認視窗異常消失的問題，並優化作答後首頁／統計／錯題數字即時刷新與計算範圍說明",
+        href: "/quiz",
+      },
+      {
+        text: "練習與模擬考檢討頁新增「全部／錯題／註記／未作答」篩選與點題號格快速定位；模擬考新增「放棄本次（不計分）」按鈕，選單頁同步支援深色模式",
+        href: "/mock-exam/select",
+      },
+      {
+        text: "錯題管理預設改落最近答錯科目並新增即時關鍵字搜尋；掃描附圖題補齊選項作答與列印附圖",
+        href: "/mistakes",
+      },
+      {
+        text: "手機版體驗細節收尾：底部導覽與作答列改實底不透字、搜尋科目橫捲加右緣提示、補齊統計頁手機主標題與安全底距",
+        href: "/search",
+      },
+    ],
+  },
+  {
     id: "2026-12-14",
     date: "2026-12-14",
     items: [
