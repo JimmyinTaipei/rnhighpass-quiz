@@ -42,6 +42,28 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-14",
+    date: "2026-12-14",
+    items: [
+      {
+        text: "做題統計改為電腦版左側常駐目錄、手機與平板右下角浮動目錄，瀏覽下方圖表不用再滑回最頂端",
+        href: "/stats",
+      },
+      {
+        text: "統一全站操作體驗：刷題頁手機改用五考科分組下拉與章節同卡、錯題本與收藏本新增「全部展開／收合」、全站梯次「從／到」排序一致",
+        href: "/quiz",
+      },
+      {
+        text: "整理「更多＆設定」頂部協助捷徑卡、更新紀錄改為右側直接點「前往 →」、統一電腦版各頁寬度與回到頂端按鈕對齊",
+        href: "/settings",
+      },
+      {
+        text: "完成最後 22 張比較表與知識頁整合（全站共 338 對合併表），並修正免疫缺乏與兒科心導管相關考題對照",
+        href: "/tables",
+      },
+    ],
+  },
+  {
     id: "2026-12-13-b",
     date: "2026-12-13",
     items: [
