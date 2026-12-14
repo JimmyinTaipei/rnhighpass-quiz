@@ -159,16 +159,18 @@ export function NotesProvider({ children, demo }: { children: ReactNode; demo?: 
 export function Explanation({
   questionId,
   question,
+  onDirtyChange,
   children,
 }: {
   questionId: string;
   question?: Question;
+  onDirtyChange?: (dirty: boolean) => void;
   children: ReactNode;
 }) {
   const store = useContext(Context);
   if (!store) return children;
   return (
-    <Panels key={store.owner + questionId} store={store} id={questionId} question={question}>
+    <Panels key={store.owner + questionId} store={store} id={questionId} question={question} onDirtyChange={onDirtyChange}>
       {children}
     </Panels>
   );
@@ -178,11 +180,13 @@ function Panels({
   store,
   id,
   question,
+  onDirtyChange,
   children,
 }: {
   store: Store;
   question?: Question;
   id: string;
+  onDirtyChange?: (dirty: boolean) => void;
   children: ReactNode;
 }) {
   const prefix = useId();
@@ -224,7 +228,7 @@ function Panels({
       </div>
       {opened && (
         <div role="tabpanel" aria-labelledby={prefix + "-notes"} hidden={tab !== "notes"}>
-          <QuestionNotes store={store} id={id} question={question} />
+          <QuestionNotes store={store} id={id} question={question} onDirtyChange={onDirtyChange} />
         </div>
       )}
     </>

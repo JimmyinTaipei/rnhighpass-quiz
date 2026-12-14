@@ -1,11 +1,28 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { listFavoriteIds, setFavorite, setKnowledgeFavorite, setTableFavorite } from "@/lib/actions";
+import {
+  listFavoriteIds,
+  setFavorite,
+  setKnowledgeFavorite,
+  setTableFavorite,
+  type ListFavoriteIdsResult,
+} from "@/lib/actions";
+import {
+  ALL_FAVORITE_ERRORS,
+  NO_FAVORITE_ERRORS,
+  favoriteKeyOf,
+  hasAnySuccessfulCategory,
+  mergeFavoriteSets,
+  type FavoriteFailedMap,
+  type FavoriteKind,
+  type PartialFavoriteSnapshot,
+} from "@/lib/favorites-state";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 
-/** question = 題目 id；knowledge = "slug" / "slug#段落id"；table = 持久 kb- 表格 id */
-export type FavoriteKind = "question" | "knowledge" | "table";
+export type { FavoriteKind, PartialFavoriteSnapshot };
+
+export type FavoriteSnapshot = PartialFavoriteSnapshot;
 
 interface FavoritesContextValue {
   /** null = 還在載入 */
@@ -13,6 +30,8 @@ interface FavoritesContextValue {
   isFavorite: (id: string, kind?: FavoriteKind) => boolean;
   isPending: (id: string, kind?: FavoriteKind) => boolean;
   count: (kind: FavoriteKind) => number;
+  /** A09／B16：各類收藏最近一次查詢是否失敗（失敗的類別仍保留上一份同帳號快取） */
+  failedKinds: FavoriteFailedMap;
   /** 成功回傳 null；失敗回傳原因(狀態已自動退回) */
   toggle: (
     id: string,
@@ -20,32 +39,17 @@ interface FavoritesContextValue {
     /** 指定要變成的狀態（復原用）；不給就是反轉目前狀態 */
     to?: boolean,
   ) => Promise<"not_logged_in" | "favorites_limit" | "failed" | null>;
-  /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」等情境立即同步） */
+  /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」與讀取失敗重試等情境立即同步） */
   refresh: () => Promise<void>;
   /**
-   * 用伺服器剛查到的收藏清單覆蓋快取（37-1：收藏本頁 server 端本來就查了完整清單，
-   * 直接拿來對齊，不另外查資料庫）。userId 跟目前登入者不同就忽略；送出中的那幾個保留本機狀態
+   * 用伺服器剛查到的收藏清單逐類更新快取（37-1／A09／B16：
+   * 只覆蓋本次查詢成功的類別；失敗的類別保留上一份同帳號快取。
+   * userId 跟目前登入者不同就忽略；送出中的那幾個保留本機狀態）
    */
-  hydrate: (userId: string, snapshot: FavoriteSnapshot) => void;
-}
-
-export interface FavoriteSnapshot {
-  ids: string[];
-  knowledge: string[];
-  tables: string[];
+  hydrate: (userId: string, snapshot: PartialFavoriteSnapshot) => void;
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
-
-/**
- * 收藏狀態的 client 端快取。
- *
- * 刻意在掛載後才用 action 抓，而不是在 (site)/layout 裡 server 端查：
- * layout 讀 cookies 會讓各頁的 loading.tsx 失效(見 NavBar 的註解)。
- * 收藏清單通常只有幾十到幾百個 id，抓一次整站共用。題目與知識頁分兩組存，key 加上前綴。
- * 跟著 ViewerProvider 的 viewer.userId 變動自動同步：登出立即清空、換帳號重新載入。
- */
-const keyOf = (id: string, kind: FavoriteKind) => `${kind}:${id}`;
 
 /** 分頁藏在背景超過這麼久，回到前景時重新抓一次（37-1：另一台裝置改過收藏，這台的星號與數字才會對上） */
 const STALE_AFTER_HIDDEN_MS = 30 * 60 * 1000;
@@ -79,82 +83,129 @@ function clearSessionCache(userId: string) {
   }
 }
 
-function buildIdSet(res: FavoriteSnapshot): Set<string> {
-  return new Set([
-    ...res.ids.map((id) => keyOf(id, "question")),
-    ...res.knowledge.map((t) => keyOf(t, "knowledge")),
-    ...res.tables.map((t) => keyOf(t, "table")),
-  ]);
+function isUserScopeKey(key: string): boolean {
+  return key !== "loading" && key !== "anon" && key !== "unavailable";
+}
+
+function toPartialSnapshot(res: ListFavoriteIdsResult): PartialFavoriteSnapshot {
+  return {
+    ...(res.questions.ok ? { ids: res.questions.ids } : {}),
+    ...(res.knowledge.ok ? { knowledge: res.knowledge.ids } : {}),
+    ...(res.tables.ok ? { tables: res.tables.ids } : {}),
+    errors: {
+      question: !res.questions.ok,
+      knowledge: !res.knowledge.ok,
+      table: !res.tables.ok,
+    },
+  };
 }
 
 export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const viewer = useViewer();
-  const viewerKey = viewer.loading ? "loading" : viewer.loggedIn && viewer.userId ? viewer.userId : "anon";
+  const viewerKey = viewer.loading
+    ? "loading"
+    : viewer.authStatus === "unavailable"
+      ? "unavailable"
+      : viewer.loggedIn && viewer.userId
+        ? viewer.userId
+        : "anon";
   const [prevViewerKey, setPrevViewerKey] = useState(viewerKey);
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
   const [ids, setIds] = useState<Set<string>>(() => new Set());
+  const [failedKinds, setFailedKinds] = useState<FavoriteFailedMap>(NO_FAVORITE_ERRORS);
   const pendingRef = useRef(new Set<string>());
   const [pending, setPending] = useState<Set<string>>(() => new Set());
   const requestSeqRef = useRef(0);
   const activeKeyRef = useRef(viewerKey);
 
-  // 帳號切換或登出時在同一次 render 立即清空，不殘留前一個帳號的星號畫面；
+  // 帳號切換或確認登出時立即清空，不殘留前一個帳號的星號畫面；
+  // A08／A09：暫時無法驗證（unavailable）時保留原同帳號快取，不誤清 sessionStorage；
   // 同一分頁重整且 sessionStorage 有同帳號快取時先帶入，消除星號初幀閃爍（Muse #7）
   if (prevViewerKey !== viewerKey) {
     setPrevViewerKey(viewerKey);
     setPending(new Set());
     if (viewerKey === "anon") {
-      if (prevViewerKey !== "loading" && prevViewerKey !== "anon") clearSessionCache(prevViewerKey);
+      if (isUserScopeKey(prevViewerKey)) clearSessionCache(prevViewerKey);
       setIds(new Set());
       setLoggedIn(false);
+      setFailedKinds(NO_FAVORITE_ERRORS);
     } else if (viewerKey === "loading") {
       setIds(new Set());
       setLoggedIn(null);
+      setFailedKinds(NO_FAVORITE_ERRORS);
+    } else if (viewerKey === "unavailable") {
+      setFailedKinds(ALL_FAVORITE_ERRORS);
     } else {
       const cached = typeof window !== "undefined" ? readSessionCache(viewerKey) : null;
       setIds(cached ?? new Set());
       setLoggedIn(cached ? true : null);
+      setFailedKinds(NO_FAVORITE_ERRORS);
     }
   }
 
-  /** 用新的完整清單取代快取，但送出中的收藏保留本機（樂觀）狀態，避免閃回 */
-  const applyFresh = useCallback((fresh: Set<string>) => {
+  /** A09／B16：逐類覆蓋快取，失敗類別保留既有同帳號快取；送出中的收藏保留本機（樂觀）狀態 */
+  const applyPartial = useCallback((targetUserId: string, snapshot: PartialFavoriteSnapshot) => {
     setIds((prev) => {
-      const result = pendingRef.current.size === 0 ? fresh : new Set(fresh);
-      if (pendingRef.current.size > 0) {
-        for (const key of pendingRef.current) {
-          if (prev.has(key)) result.add(key);
-          else result.delete(key);
-        }
+      const merged = mergeFavoriteSets(prev, snapshot, pendingRef.current);
+      if (isUserScopeKey(targetUserId) && hasAnySuccessfulCategory(snapshot)) {
+        writeSessionCache(targetUserId, merged);
       }
-      if (activeKeyRef.current !== "loading" && activeKeyRef.current !== "anon") {
-        writeSessionCache(activeKeyRef.current, result);
-      }
-      return result;
+      return merged;
     });
+    if (snapshot.errors) {
+      setFailedKinds((prev) => ({
+        question: snapshot.errors?.question ?? prev.question,
+        knowledge: snapshot.errors?.knowledge ?? prev.knowledge,
+        table: snapshot.errors?.table ?? prev.table,
+      }));
+    }
   }, []);
 
+  const applyServerResult = useCallback(
+    (targetUserId: string, res: ListFavoriteIdsResult) => {
+      if (res.status === "unavailable") {
+        // A08／A09：暫時無法驗證身分，不切回訪客、不清空快取
+        setFailedKinds(ALL_FAVORITE_ERRORS);
+        return;
+      }
+      if (res.status === "unauthenticated") {
+        if (isUserScopeKey(targetUserId)) clearSessionCache(targetUserId);
+        setLoggedIn(false);
+        setIds(new Set());
+        setFailedKinds(NO_FAVORITE_ERRORS);
+        return;
+      }
+      if (res.userId && isUserScopeKey(targetUserId) && res.userId !== targetUserId) {
+        return;
+      }
+      const ownerId = res.userId ?? targetUserId;
+      setLoggedIn(true);
+      applyPartial(ownerId, toPartialSnapshot(res));
+    },
+    [applyPartial],
+  );
+
   const fetchAndApply = useCallback(async () => {
+    const targetKey = activeKeyRef.current;
+    if (!isUserScopeKey(targetKey)) return;
     const seq = ++requestSeqRef.current;
     try {
       const res = await listFavoriteIds();
       if (seq !== requestSeqRef.current) return;
-      setLoggedIn(res.loggedIn);
-      if (res.loggedIn) applyFresh(buildIdSet(res));
-      else setIds(new Set());
+      applyServerResult(targetKey, res);
     } catch {
       if (seq !== requestSeqRef.current) return;
-      setLoggedIn(false);
-      setIds(new Set());
+      // A09：暫時網路或伺服器例外時保留既有同帳號快取，不誤判為未登入
+      setFailedKinds(ALL_FAVORITE_ERRORS);
     }
-  }, [applyFresh]);
+  }, [applyServerResult]);
 
   useEffect(() => {
     activeKeyRef.current = viewerKey;
     pendingRef.current.clear();
 
-    if (viewerKey === "loading" || viewerKey === "anon") {
-      // 讓進行中的舊請求失效（未登入或登出時 0 次 Supabase 查詢）
+    if (!isUserScopeKey(viewerKey)) {
+      // 讓進行中的舊請求失效（未登入、登出或暫時無法驗證時 0 次 Supabase 查詢）
       requestSeqRef.current += 1;
       return;
     }
@@ -164,30 +215,22 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     listFavoriteIds()
       .then((res) => {
         if (cancelled || seq !== requestSeqRef.current) return;
-        setLoggedIn(res.loggedIn);
-        if (res.loggedIn) {
-          const next = buildIdSet(res);
-          writeSessionCache(viewerKey, next);
-          setIds(next);
-        } else {
-          clearSessionCache(viewerKey);
-          setIds(new Set());
-        }
+        applyServerResult(viewerKey, res);
       })
       .catch(() => {
         if (cancelled || seq !== requestSeqRef.current) return;
-        setLoggedIn(false);
-        setIds(new Set());
+        // A09：保留上一份同帳號快取並標記讀取失敗
+        setFailedKinds(ALL_FAVORITE_ERRORS);
       });
     return () => {
       cancelled = true;
     };
-  }, [viewerKey]);
+  }, [viewerKey, applyServerResult]);
 
   // 37-1：分頁在背景放很久（例：手機取消收藏時電腦開著），回到前景時重新抓一次。
   // 只有藏超過 30 分鐘才抓，3,000 人一天約數千次輕量查詢（3 個 select，只回 id）
   useEffect(() => {
-    if (viewerKey === "loading" || viewerKey === "anon") return;
+    if (!isUserScopeKey(viewerKey)) return;
     let hiddenAt: number | null = null;
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
@@ -202,14 +245,14 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   }, [viewerKey, fetchAndApply]);
 
   const hydrate = useCallback(
-    (userId: string, snapshot: FavoriteSnapshot) => {
+    (userId: string, snapshot: PartialFavoriteSnapshot) => {
       if (activeKeyRef.current !== userId) return;
-      // 讓還在路上的舊 listFavoriteIds 結果失效，以伺服器這份為準
+      // 讓還在路上的舊 listFavoriteIds 結果失效，以伺服器這份逐類結果為準
       requestSeqRef.current += 1;
       setLoggedIn(true);
-      applyFresh(buildIdSet(snapshot));
+      applyPartial(userId, snapshot);
     },
-    [applyFresh],
+    [applyPartial],
   );
 
   const refresh = useCallback(async () => {
@@ -219,22 +262,25 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       requestSeqRef.current += 1;
       setLoggedIn(false);
       setIds(new Set());
+      setFailedKinds(NO_FAVORITE_ERRORS);
       return;
     }
+    if (!isUserScopeKey(activeKeyRef.current)) return;
     await fetchAndApply();
   }, [fetchAndApply]);
 
   const isFavorite = useCallback(
-    (id: string, kind: FavoriteKind = "question") => ids.has(keyOf(id, kind)),
+    (id: string, kind: FavoriteKind = "question") => ids.has(favoriteKeyOf(id, kind)),
     [ids],
   );
 
   const toggle = useCallback(
     async (id: string, kind: FavoriteKind = "question", to?: boolean) => {
       if (loggedIn === false) return "not_logged_in" as const;
-      const key = keyOf(id, kind);
+      const key = favoriteKeyOf(id, kind);
       if (pendingRef.current.has(key)) return null;
       const capturedViewerKey = activeKeyRef.current;
+      if (!isUserScopeKey(capturedViewerKey)) return "failed" as const;
       pendingRef.current.add(key);
       setPending(new Set(pendingRef.current));
       const next = to ?? !ids.has(key);
@@ -243,7 +289,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           const copy = new Set(prev);
           if (on) copy.add(key);
           else copy.delete(key);
-          if (capturedViewerKey !== "loading" && capturedViewerKey !== "anon") {
+          if (isUserScopeKey(capturedViewerKey)) {
             writeSessionCache(capturedViewerKey, copy);
           }
           return copy;
@@ -284,8 +330,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     <FavoritesContext.Provider value={{
       loggedIn,
       isFavorite,
-      isPending: (id, kind = "question") => pending.has(keyOf(id, kind)),
+      isPending: (id, kind = "question") => pending.has(favoriteKeyOf(id, kind)),
       count: (kind) => [...ids].filter((key) => key.startsWith(`${kind}:`)).length,
+      failedKinds,
       toggle,
       refresh,
       hydrate,

@@ -731,8 +731,29 @@ export function NotebookList({
                             unsureBadge={source === "unsure"}
                             onAnswered={(_key, correct) => {
                               markSenderRef.current?.cancelQuestion(question.id);
-                              if (source === "mistakes" && correct && !hasSlipMark(itemMarks)) {
+                              // A07／B18：離線或送出中先給即時「答對了」回饋，待伺服器確認寫入且非 late 舊事件再宣告移出
+                              if (
+                                source === "mistakes" &&
+                                correct &&
+                                !hasSlipMark(itemMarks) &&
+                                typeof navigator !== "undefined" &&
+                                navigator.onLine === false
+                              ) {
+                                toast("答對了，待恢復連線後同步移出錯題");
+                              }
+                            }}
+                            onAnswerPersistResult={(outcome, correct) => {
+                              if (source !== "mistakes" || !correct || hasSlipMark(itemMarks)) return;
+                              if (outcome === "saved") {
                                 toast("答對了，這題已移出錯題");
+                              } else if (outcome === "queued") {
+                                if (typeof navigator === "undefined" || navigator.onLine !== false) {
+                                  toast("答對了，待恢復連線後同步移出錯題");
+                                }
+                              } else if (outcome === "saved_late") {
+                                toast("答對了（其他裝置已有較新紀錄，這題依最新狀態為準）");
+                              } else {
+                                toast("答對了，但紀錄尚未寫入，這題仍留在錯題管理", { tone: "error" });
                               }
                             }}
                             belowOptions={

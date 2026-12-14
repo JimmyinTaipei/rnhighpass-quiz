@@ -4,8 +4,8 @@ import { Explanation } from "@/components/notes/NotesProvider";
 import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff } from "lucide-react";
-import { Badge, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
+import { BookOpen, BookOpenCheck, BookOpenText, ChevronRight, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { Badge, Button, OptionRow, buttonClass, type OptionState } from "@/components/ui/primitives";
 import { ExamImage } from "@/components/ui/ExamImage";
 import { DiseaseTagPopover } from "@/components/quiz/DiseaseTagPopover";
 import { submitAnswers } from "@/lib/actions";
@@ -13,6 +13,7 @@ import {
   ANSWER_OUTBOX_FLUSHED_EVENT,
   ANSWER_SAVE_STATUS_COPY,
   PREVIEW_MODE_NO_RECORD_COPY,
+  readFailedOutbox,
   readOutbox,
   submitAnswersChunked,
 } from "@/lib/answer-outbox";
@@ -33,7 +34,13 @@ import { RestoredQuestionsContext } from "@/lib/use-restore-on-back";
 import { LINK_PILL } from "@/lib/ui";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { TableModalLink } from "@/components/tables/TableModalLink";
-import { RichText, examImageSrc } from "@/components/mock-exam/RichText";
+import {
+  RichText,
+  examImageSrc,
+  retryOptionInlineImages,
+  updateFailedInlineImages,
+  type FailedInlineImage,
+} from "@/components/mock-exam/RichText";
 import { ChainOriginContext } from "@/components/chain/ChainLink";
 import {
   chainRestoreFor,
@@ -50,6 +57,14 @@ import type { ChapterRef } from "@/lib/data";
 import type { ComparisonTable, Question } from "@/lib/types";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 
+export type AnswerPersistOutcome =
+  | "saved"
+  | "saved_late"
+  | "queued"
+  | "failed"
+  | "account_changed"
+  | "discarded";
+
 export interface QuestionCardProps {
   question: Question;
   listNumber?: number;
@@ -58,6 +73,8 @@ export interface QuestionCardProps {
   /** 登入使用者 id（由有登入的 SSR 頁面傳入，用於分帳號的 outbox 暫存鍵；未傳時退回 useViewer().userId） */
   userId?: string | null;
   onAnswered?: (selected: string, correct: boolean) => void;
+  /** A07／B18：非受控作答完成寫入（或補送結算）後的確認回報，供錯題管理顯示精確移出回饋 */
+  onAnswerPersistResult?: (outcome: AnswerPersistOutcome, correct: boolean) => void;
   hideExplanationWhenCorrect?: boolean;
   revealAnswer?: string;
   /**
@@ -109,6 +126,8 @@ export interface QuestionCardProps {
   unsureMuted?: boolean;
   /** 選項下方、詳解上方的插槽（做題頁的「不會，看答案／不確定／送出」列、結果文字、錯因標記） */
   belowOptions?: ReactNode;
+  /** B02：回報題目筆記草稿是否有未儲存變更，供作答頁換題／交卷前提示 */
+  onNotesDirtyChange?: (dirty: boolean) => void;
 }
 
 /** 確認登入狀態超過此毫秒數才顯示文字提示，避免正常快回應時閃爍（18b #8） */
@@ -121,6 +140,7 @@ export function QuestionCard({
   isLoggedIn: isLoggedInProp,
   userId: userIdProp,
   onAnswered,
+  onAnswerPersistResult,
   hideExplanationWhenCorrect = false,
   revealAnswer,
   browseMode = false,
@@ -140,6 +160,7 @@ export function QuestionCard({
   unsureBadge = false,
   unsureMuted = false,
   belowOptions,
+  onNotesDirtyChange,
 }: QuestionCardProps) {
   // 靜態頁(知識頁、搜尋頁)由伺服器傳進來的都是 false，實際狀態以瀏覽器端讀到的使用者為準
   const viewer = useViewer();
@@ -157,10 +178,36 @@ export function QuestionCard({
     (revealAnswer as OptionKey | "" | undefined) ?? (controlled || browseMode ? null : chainRestoreFor(question.id)),
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected ?? restored?.selected ?? null;
-  const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed">("idle");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed" | "discarded">("idle");
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
   const [slowAuthWait, setSlowAuthWait] = useState(false);
+  const [optionImageState, setOptionImageState] = useState<{
+    questionId: string;
+    failedByOption: Record<string, FailedInlineImage[]>;
+    retryAttempts: Record<string, number>;
+  }>({ questionId: question.id, failedByOption: {}, retryAttempts: {} });
+  const failedOptionImages = optionImageState.questionId === question.id ? optionImageState.failedByOption : {};
+  const optionImageRetries = optionImageState.questionId === question.id ? optionImageState.retryAttempts : {};
+  const handleOptionImageFailedChange = (optionKey: OptionKey, image: FailedInlineImage, failed: boolean) => {
+    setOptionImageState((prev) => {
+      const base =
+        prev.questionId === question.id
+          ? prev
+          : { questionId: question.id, failedByOption: {}, retryAttempts: {} };
+      return {
+        ...base,
+        failedByOption: updateFailedInlineImages(base.failedByOption, optionKey, image, failed),
+      };
+    });
+  };
+  const handleRetryOptionImages = (optionKey: OptionKey) => {
+    setOptionImageState((prev) => {
+      if (prev.questionId !== question.id) return prev;
+      const next = retryOptionInlineImages(prev.failedByOption, prev.retryAttempts, optionKey);
+      return { questionId: question.id, ...next };
+    });
+  };
   const [isPending, startTransition] = useTransition();
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
   // 所以 hydration 完成(isClient)前不使用它，先把選項藏起來，避免先看到原順序再跳動。
@@ -247,23 +294,64 @@ export function QuestionCard({
     ? JSON.stringify({ selected, peek, correctExplanationOpen, order: displayOrder })
     : undefined;
 
+  const answerAtRef = useRef(0);
+  const answerCorrectRef = useRef(false);
+  const onAnswerPersistResultRef = useRef(onAnswerPersistResult);
+  useEffect(() => {
+    onAnswerPersistResultRef.current = onAnswerPersistResult;
+  }, [onAnswerPersistResult]);
+
   useEffect(() => {
     if (saveStatus !== "queued") return;
-    const onFlushed = () => {
-      const stillQueued = readOutbox(effectiveUserId).some((e) => e.questionId === question.id);
-      if (!stillQueued) {
+    const onFlushed = (event: Event) => {
+      const targetAt = answerAtRef.current;
+      const matches = (entry: { questionId: string; at: number }) =>
+        entry.questionId === question.id && (targetAt === 0 || entry.at === targetAt);
+      const detail =
+        event instanceof CustomEvent && event.detail?.userId === effectiveUserId ? event.detail : null;
+      const applied: Array<{ questionId: string; at: number }> = detail?.applied ?? [];
+      const discarded: Array<{ questionId: string; at: number }> = detail?.discarded ?? [];
+      const outdated: Array<{ questionId: string; at: number }> = detail?.outdated ?? [];
+
+      if (discarded.some(matches)) {
+        setSaveStatus("discarded");
+        setSaveMessage(ANSWER_SAVE_STATUS_COPY.discarded);
+        onAnswerPersistResultRef.current?.("discarded", answerCorrectRef.current);
+        return;
+      }
+      if (outdated.some(matches)) {
         setSaveStatus("idle");
         setSaveMessage(null);
+        onAnswerPersistResultRef.current?.("saved_late", answerCorrectRef.current);
+        return;
+      }
+      if (applied.some(matches)) {
+        setSaveStatus("idle");
+        setSaveMessage(null);
+        onAnswerPersistResultRef.current?.("saved", answerCorrectRef.current);
+        return;
+      }
+
+      const stillQueued = readOutbox(effectiveUserId).some(matches);
+      if (!stillQueued) {
+        const failed = readFailedOutbox(effectiveUserId).some(matches);
+        if (failed) {
+          setSaveStatus("failed");
+          setSaveMessage(ANSWER_SAVE_STATUS_COPY.failed);
+          onAnswerPersistResultRef.current?.("failed", answerCorrectRef.current);
+        } else {
+          setSaveStatus("idle");
+          setSaveMessage(null);
+        }
       }
     };
     window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
     return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
   }, [saveStatus, effectiveUserId, question.id]);
 
-  const answerAtRef = useRef(0);
-
   function persistAnswer(key: OptionKey, correct: boolean, submittedAt = answerAtRef.current) {
     answerAtRef.current = submittedAt;
+    answerCorrectRef.current = correct;
     // 預覽模式（套用待發布 content_edits）一律不入帳、不進 outbox（18b #10）
     if (isPreviewMode) return;
     const uid = effectiveUserId;
@@ -278,12 +366,19 @@ export function QuestionCard({
         now: Date.now(),
         onBatchSuccess: () => markAnswersDirty(),
       });
-      if (res.ok) {
+      const accepted = res.acceptedIds.includes(question.id);
+      const isLate = Boolean(res.lateIds?.includes(question.id));
+      if (res.ok && accepted) {
         setSaveStatus("idle");
         setSaveMessage(null);
+        onAnswerPersistResultRef.current?.(isLate ? "saved_late" : "saved", correct);
       } else {
-        setSaveStatus(res.status === "saved" ? "idle" : res.status);
+        const nextStatus = res.status === "saved" ? "idle" : res.status;
+        setSaveStatus(nextStatus);
         setSaveMessage(res.message);
+        if (nextStatus !== "idle") {
+          onAnswerPersistResultRef.current?.(nextStatus, correct);
+        }
       }
     });
   }
@@ -392,6 +487,7 @@ export function QuestionCard({
             const rowState = optionState(key);
             // D1：亂序時揭曉後維持畫面字母，另在右側標「原卷 X」供對照詳解
             const hint = revealed && isShuffledDisplay ? `原卷 ${key}` : undefined;
+            const failedImages = failedOptionImages[key] ?? [];
             return (
               <OptionRow
                 key={key}
@@ -400,8 +496,40 @@ export function QuestionCard({
                 state={rowState}
                 locked={locked || waitingAuth}
                 onSelect={() => handleSelect(key, Date.now())}
+                aside={
+                  failedImages.length > 0 ? (
+                    <Button
+                      type="button"
+                      variant="gray"
+                      size="md"
+                      icon={RotateCcw}
+                      aria-label={`重試載入選項 ${label} 圖片（${failedImages.map((img) => img.alt).join("、")}）`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleRetryOptionImages(key);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.stopPropagation();
+                        }
+                      }}
+                    >
+                      重試圖片
+                    </Button>
+                  ) : undefined
+                }
               >
-                {!imageOnly && <RichText text={options[key]} />}
+                {!imageOnly && (
+                  <RichText
+                    text={options[key]}
+                    inlineImages={{
+                      externalRetry: true,
+                      retryAttempts: optionImageRetries,
+                      onImageFailedChange: (img, failed) => handleOptionImageFailedChange(key, img, failed),
+                    }}
+                  />
+                )}
               </OptionRow>
             );
           })}
@@ -429,7 +557,7 @@ export function QuestionCard({
       )}
 
       {revealed && (
-        <Explanation questionId={question.id} question={question}>
+        <Explanation questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}>
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button
               type="button"
@@ -576,6 +704,11 @@ export function QuestionCard({
           {!isPreviewMode && !isPending && saveStatus === "account_changed" && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
               {saveMessage ?? ANSWER_SAVE_STATUS_COPY.account_changed}
+            </p>
+          )}
+          {!isPreviewMode && !isPending && saveStatus === "discarded" && (
+            <p role="status" className="mt-2 text-meta text-warning-ink">
+              {saveMessage ?? ANSWER_SAVE_STATUS_COPY.discarded}
             </p>
           )}
           {!isPreviewMode && !isPending && saveStatus === "failed" && (

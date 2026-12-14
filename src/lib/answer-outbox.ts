@@ -60,7 +60,14 @@ const MOCK_RECORDED_FLAG_PREFIX = "mock-exam:recorded:";
 export const FLUSH_BATCH_MAX_ROWS = 500;
 export const FLUSH_BATCH_MAX_PAPERS = 50;
 
-export type AnswerSaveStatus = "idle" | "saving" | "saved" | "queued" | "failed" | "account_changed";
+export type AnswerSaveStatus =
+  | "idle"
+  | "saving"
+  | "saved"
+  | "queued"
+  | "failed"
+  | "account_changed"
+  | "discarded";
 
 export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, string> = {
   saving: "儲存中…",
@@ -68,6 +75,7 @@ export const ANSWER_SAVE_STATUS_COPY: Record<Exclude<AnswerSaveStatus, "idle">, 
   queued: "網路不穩，作答先存在這台裝置，連上網路後會自動補送",
   failed: "這次作答沒有存到，請再試一次",
   account_changed: ACCOUNT_CHANGED_ANSWER_COPY,
+  discarded: "這批作答已過期或早於資料清除時間，未寫入紀錄。",
 };
 
 /** 管理者預覽待發布修訂作答時的固定提示（18b #10） */
@@ -1595,12 +1603,23 @@ async function runFlushOutbox(
     if (settled.length > 0) {
       const outdated = removeMarksForDiscardedAnswers(uid, settled, result, storage, getNow());
       const remaining = removeOutboxEntries(uid, settled, storage, getNow());
-      maybeWriteRecordedFlags(uid, settled, remaining, flagStore);
+      // A06：只有伺服器確認收下（含 duplicate）的項目才寫入 mock-exam recorded 旗標，rejected_reset 不算已記錄
+      maybeWriteRecordedFlags(uid, accepted, remaining, flagStore);
       flushed += accepted.length;
       clearOutboxBackoff(uid, storage);
       if (accepted.length > 0) onBatchSuccess?.();
       if (storage === undefined) {
-        dispatchWindowEvent(ANSWER_OUTBOX_FLUSHED_EVENT, { userId: uid, discarded: ignored, outdated });
+        const lateKeys = new Set(
+          result.eventResults?.filter(({ status }) => status === "late").map(({ k }) => k),
+        );
+        const applied = accepted.filter((row) => !lateKeys.has(answerEventKey(uid, row)));
+        dispatchWindowEvent(ANSWER_OUTBOX_FLUSHED_EVENT, {
+          userId: uid,
+          accepted,
+          applied,
+          discarded: ignored,
+          outdated,
+        });
       }
     }
 
@@ -1880,9 +1899,10 @@ export interface SubmitAnswersChunkedOptions {
 
 export interface SubmitAnswersChunkedResult {
   ok: boolean;
-  status: Exclude<AnswerSaveStatus, "idle" | "saving">;
+  status: Exclude<AnswerSaveStatus, "saving">;
   message: string;
   acceptedIds: string[];
+  expiredIds?: string[];
   resetRejectedIds?: string[];
   lateIds?: string[];
   queuedIds: string[];
@@ -1919,6 +1939,21 @@ export async function submitAnswersChunked(
     };
   }
 
+  if (options.rows.length === 0) {
+    return {
+      ok: true,
+      status: "idle",
+      message: "",
+      acceptedIds: [],
+      expiredIds: [],
+      resetRejectedIds: [],
+      lateIds: [],
+      queuedIds: [],
+      failedIds: [],
+      isNetworkError: false,
+    };
+  }
+
   const normalizedRows: Array<{
     questionId: string;
     selectedOption: AnswerOption;
@@ -1928,12 +1963,24 @@ export async function submitAnswersChunked(
     at: number;
     recordedFlag?: string;
   }> = [];
+  const expiredIds: string[] = [];
   for (const r of options.rows) {
+    const rawAt = r.at ?? now;
+    const isExpired =
+      typeof r.questionId === "string" &&
+      r.questionId.trim().length > 0 &&
+      typeof rawAt === "number" &&
+      Number.isSafeInteger(rawAt) &&
+      now - rawAt > ANSWER_OUTBOX_MAX_AGE_MS;
+    if (isExpired) {
+      expiredIds.push(r.questionId);
+      continue;
+    }
     const entry = normalizeEntry(
       {
         questionId: r.questionId,
         selectedOption: r.selectedOption,
-        at: r.at ?? now,
+        at: rawAt,
         tries: 0,
         seconds: r.seconds,
         unsure: r.unsure,
@@ -1954,13 +2001,21 @@ export async function submitAnswersChunked(
   }
 
   if (normalizedRows.length === 0) {
+    const isAllExpired = expiredIds.length > 0;
     return {
-      ok: true,
-      status: "saved",
-      message: ANSWER_SAVE_STATUS_COPY.saved,
+      ok: false,
+      status: "discarded",
+      message: isAllExpired
+        ? "這批作答已超過 30 天有效期限，未寫入紀錄。"
+        : ANSWER_SAVE_STATUS_COPY.discarded,
       acceptedIds: [],
+      expiredIds,
+      resetRejectedIds: [],
+      lateIds: [],
       queuedIds: [],
       failedIds: [],
+      reason: isAllExpired ? "expired" : "discarded",
+      retryable: false,
       isNetworkError: false,
     };
   }
@@ -2138,11 +2193,50 @@ export async function submitAnswersChunked(
 
   const unacceptedCount = queuedIds.length + failedIds.length;
   if (unacceptedCount === 0) {
+    // A06：所有題目皆過期或遭重置拒收／作廢（0 題被伺服器接受）時，不標成「作答已記錄」
+    if (acceptedIds.length === 0) {
+      const message =
+        resetRejectedIds.length > 0 && expiredIds.length === 0
+          ? "這批作答早於資料清除時間，已略過且未寫入紀錄。"
+          : expiredIds.length > 0 && resetRejectedIds.length === 0
+            ? "這批作答已超過 30 天有效期限，未寫入紀錄。"
+            : ANSWER_SAVE_STATUS_COPY.discarded;
+      return {
+        ok: false,
+        status: "discarded",
+        message,
+        acceptedIds: [],
+        expiredIds,
+        resetRejectedIds,
+        lateIds,
+        queuedIds: [],
+        failedIds: [],
+        reason:
+          resetRejectedIds.length > 0 && expiredIds.length === 0
+            ? "rejected_reset"
+            : expiredIds.length > 0 && resetRejectedIds.length === 0
+              ? "expired"
+              : "discarded",
+        retryable: false,
+        isNetworkError: false,
+      };
+    }
+
+    const skippedCount = expiredIds.length + resetRejectedIds.length;
+    const message =
+      skippedCount === 0
+        ? ANSWER_SAVE_STATUS_COPY.saved
+        : expiredIds.length > 0 && resetRejectedIds.length === 0
+          ? `已儲存 ${acceptedIds.length} 題，另有 ${expiredIds.length} 題已超過 30 天未寫入紀錄。`
+          : resetRejectedIds.length > 0 && expiredIds.length === 0
+            ? `已儲存 ${acceptedIds.length} 題，另有 ${resetRejectedIds.length} 題早於資料清除時間未寫入紀錄。`
+            : `已儲存 ${acceptedIds.length} 題，另有 ${skippedCount} 題已過期或作廢未寫入紀錄。`;
     return {
       ok: true,
       status: "saved",
-      message: acceptedIds.length > 0 ? ANSWER_SAVE_STATUS_COPY.saved : "",
+      message,
       acceptedIds,
+      expiredIds,
       resetRejectedIds,
       lateIds,
       queuedIds: [],

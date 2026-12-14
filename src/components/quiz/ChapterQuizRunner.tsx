@@ -21,6 +21,7 @@ import {
 import { ErrorMarkBar } from "./ErrorMarkBar";
 import { QuestionCard } from "./QuestionCard";
 import { WrongQuestionList } from "./WrongQuestionList";
+import { DiscardDraftDialog } from "@/components/notes/DraftGuards";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
 import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { setAnswerMarks, submitAnswers, type AnswerRow } from "@/lib/actions";
@@ -174,6 +175,7 @@ const EMPTY_ANSWER_STATE: AnswerState = {
 };
 
 type Dialog = null | "leave" | "submit" | "sheet" | "settings" | "shortcuts";
+type PendingNoteAction = { kind: "goto"; index: number; animate: boolean } | { kind: "submit" };
 
 function formatClock(ms: number) {
   const total = Math.floor(Math.max(0, ms) / 1000);
@@ -275,7 +277,9 @@ function buildRestoredBootstrap(
           ? "queued"
           : saved.st === "discarded"
             ? "discarded"
-            : "saved";
+            : saved.st === "saved_late"
+              ? "saved_late"
+              : "saved";
       answerSaves[id] = { at: saved.at, status };
     }
   }
@@ -289,8 +293,11 @@ function buildRestoredBootstrap(
   } else if (statuses.includes("queued")) {
     saveStatus = "queued";
     saveMessage = ANSWER_SAVE_STATUS_COPY.queued;
-  } else if (statuses.includes("saved")) {
+  } else if (statuses.includes("saved") || statuses.includes("saved_late")) {
     saveStatus = "saved";
+  } else if (statuses.includes("discarded")) {
+    saveStatus = "discarded";
+    saveMessage = ANSWER_SAVE_STATUS_COPY.discarded;
   }
 
   return { answers, recorded, answerSaves, saveStatus, saveMessage };
@@ -346,6 +353,13 @@ function ChapterQuizRunnerInner({
   const [saveMessage, setSaveMessage] = useState<string | null>(() => bootstrap.saveMessage);
   const [guestMark, setGuestMark] = useState<"不確定" | "錯因" | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [noteDirty, setNoteDirty] = useState(false);
+  const noteDirtyRef = useRef(false);
+  const [pendingNoteAction, setPendingNoteAction] = useState<PendingNoteAction | null>(null);
+  const handleNotesDirtyChange = useCallback((dirty: boolean) => {
+    noteDirtyRef.current = dirty;
+    setNoteDirty(dirty);
+  }, []);
   const [tipDismissed, setTipDismissed] = useState(false);
   const [resumeStorageFailed, setResumeStorageFailed] = useState(false);
   const [hasPersistedResume, setHasPersistedResume] = useState(Boolean(initialResume));
@@ -452,6 +466,7 @@ function ChapterQuizRunnerInner({
   // ---- 記錄（先由 bootstrap 還原已記錄與 outbox 待補送題，再啟動寫入與計時） ----
   const recordedRef = useRef<Set<string>>(bootstrap.recorded);
   const discardedAnswersRef = useRef(new Map<string, number>());
+  const removedToastShownRef = useRef<Set<string>>(new Set());
   const mountedRef = useRef(true);
   const roundRef = useRef(0);
   // 鎖定這輪作答開始時的預期帳號，避免其他分頁換帳號後把舊作答掛到新帳號
@@ -838,13 +853,14 @@ function ChapterQuizRunnerInner({
 
       const acceptedSet = new Set(res.acceptedIds);
       const ignored = new Set(res.resetRejectedIds);
+      const expired = new Set(res.expiredIds);
       const late = new Set(res.lateIds);
       const queued = new Set(res.queuedIds);
       const ignoredMarks = marksToSync.filter((mark) => ignored.has(mark.questionId) || late.has(mark.questionId));
       if (ignoredMarks.length > 0) removeMarkOutboxEntries(uid, ignoredMarks);
       if (mountedRef.current && currentRound === roundRef.current) {
         for (const row of batchItems) {
-          if (ignored.has(row.questionId) || late.has(row.questionId)) {
+          if (ignored.has(row.questionId) || expired.has(row.questionId) || late.has(row.questionId)) {
             discardedAnswersRef.current.set(row.questionId, row.at);
           }
         }
@@ -852,12 +868,45 @@ function ChapterQuizRunnerInner({
           const next = { ...prev };
           for (const row of batchItems) {
             const id = row.questionId;
-            const status = ignored.has(id) ? "discarded" : acceptedSet.has(id) ? "saved" :
-              res.status !== "failed" && queued.has(id) ? "queued" : "failed";
+            const status: SavedAnswerSaveStatus =
+              ignored.has(id) || expired.has(id)
+                ? "discarded"
+                : acceptedSet.has(id)
+                  ? late.has(id)
+                    ? "saved_late"
+                    : "saved"
+                  : res.status !== "failed" && queued.has(id)
+                    ? "queued"
+                    : "failed";
             next[id] = { at: row.at, status };
           }
           return next;
         });
+
+        // A07／B18：錯題重做／今日複習立即對答時，僅於確認寫入且非 late 舊事件後才宣告「已移出錯題」
+        if (
+          !latest.current.finished &&
+          (latest.current.mode === "mistakes" || latest.current.mode === "review")
+        ) {
+          const correctMistakeRows = rows.filter(
+            (r) => r.isCorrect && priorMistakeSet.has(r.questionId),
+          );
+          if (correctMistakeRows.length === 1) {
+            const target = correctMistakeRows[0];
+            if (acceptedSet.has(target.questionId) && !late.has(target.questionId)) {
+              if (!removedToastShownRef.current.has(target.questionId)) {
+                removedToastShownRef.current.add(target.questionId);
+                toast("答對了，這題已移出錯題");
+              }
+            } else if (acceptedSet.has(target.questionId) && late.has(target.questionId)) {
+              toast("答對了（其他裝置已有較新紀錄，這題依最新狀態為準）");
+            } else if (res.status !== "failed" && queued.has(target.questionId)) {
+              toast("答對了，待恢復連線後同步移出錯題");
+            } else {
+              toast("答對了，但紀錄尚未寫入，這題仍留在錯題管理", { tone: "error" });
+            }
+          }
+        }
       }
 
       // W1：作答確認寫入後，立刻依序送出對應題目的錯因／手滑標記
@@ -879,14 +928,24 @@ function ChapterQuizRunnerInner({
       if (res.ok) {
         if (mountedRef.current && roundRef.current === currentRound) {
           setSaveStatus(res.acceptedIds.length > 0 ? "saved" : "idle");
-          setSaveMessage(null);
+          const hasMixedNote = (res.expiredIds?.length ?? 0) > 0 || (res.resetRejectedIds?.length ?? 0) > 0;
+          setSaveMessage(hasMixedNote ? res.message : null);
         }
         return;
       }
-      // 僅把沒被伺服器收下、也沒留在 outbox 等補送的題目移出 recordedRef（account_changed 保留在原帳號 outbox，本輪不再重試）；
+      // 僅把沒被伺服器收下、也沒留在 outbox 等補送的題目移出 recordedRef（account_changed 與 discarded 本輪不再重試）；
       // 已留在 outbox 的交給 AnswerOutboxSync 補送，這裡再送一次會重複計次（批次 32a）
-      if (roundRef.current === currentRound && res.reason !== ACCOUNT_CHANGED_REASON) {
-        const keptSet = new Set([...res.acceptedIds, ...res.queuedIds, ...(res.resetRejectedIds ?? [])]);
+      if (
+        roundRef.current === currentRound &&
+        res.reason !== ACCOUNT_CHANGED_REASON &&
+        res.status !== "discarded"
+      ) {
+        const keptSet = new Set([
+          ...res.acceptedIds,
+          ...res.queuedIds,
+          ...(res.resetRejectedIds ?? []),
+          ...(res.expiredIds ?? []),
+        ]);
         for (const r of rows) {
           if (!keptSet.has(r.questionId)) {
             recordedRef.current.delete(r.questionId);
@@ -898,7 +957,7 @@ function ChapterQuizRunnerInner({
         setSaveMessage(res.message);
       }
     })();
-  }, [canSave, pendingRows]);
+  }, [canSave, pendingRows, priorMistakeSet, toast]);
 
   // 跨分頁登出／換帳號強制重載前，先把未送出的答案存進原帳號 outbox（並解除送出中標記），再放行重載
   useEffect(() => {
@@ -965,6 +1024,7 @@ function ChapterQuizRunnerInner({
       const queued = readOutbox(uid);
       const failed = readFailedOutbox(uid);
       const detail = event instanceof CustomEvent && event.detail?.userId === uid ? event.detail : null;
+      const applied: Array<{ questionId: string; at: number }> = detail?.applied ?? [];
       const discarded: Array<{ questionId: string; at: number }> = detail?.discarded ?? [];
       const outdated: Array<{ questionId: string; at: number }> = detail?.outdated ?? [];
       for (const row of outdated) {
@@ -972,20 +1032,57 @@ function ChapterQuizRunnerInner({
           discardedAnswersRef.current.set(row.questionId, row.at);
         }
       }
+      const newlyConfirmedRemovedIds: string[] = [];
       setAnswerSaves((prev) => {
         let next = prev;
         for (const [id, row] of Object.entries(prev)) {
           if (row.status !== "queued" && row.status !== "failed") continue;
           const matches = (entry: { questionId: string; at: number }) => entry.questionId === id && entry.at === row.at;
-          const status = discarded.some(matches) ? "discarded" : failed.some(matches) ? "failed" :
-            queued.some(matches) ? "queued" : row.status === "queued" ? "saved" : row.status;
+          const status: SavedAnswerSaveStatus = discarded.some(matches)
+            ? "discarded"
+            : outdated.some(matches)
+              ? "saved_late"
+              : applied.some(matches)
+                ? "saved"
+                : failed.some(matches)
+                  ? "failed"
+                  : queued.some(matches)
+                    ? "queued"
+                    : row.status === "queued"
+                      ? detail
+                        ? "discarded"
+                        : "saved_late"
+                      : row.status;
           if (status !== row.status) {
             if (next === prev) next = { ...prev };
             next[id] = { ...row, status };
+            if (status === "saved") {
+              newlyConfirmedRemovedIds.push(id);
+            }
           }
         }
         return next;
       });
+      if (
+        newlyConfirmedRemovedIds.length > 0 &&
+        !latest.current.finished &&
+        (latest.current.mode === "mistakes" || latest.current.mode === "review")
+      ) {
+        const confirmedMistakes = newlyConfirmedRemovedIds.filter((id) => {
+          if (!priorMistakeSet.has(id) || removedToastShownRef.current.has(id)) return false;
+          const q = questions.find((item) => item.id === id);
+          const choice = latest.current.recordedChoice(latest.current.answers[id], id);
+          return Boolean(q && choice !== null && choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice));
+        });
+        if (confirmedMistakes.length > 0) {
+          for (const id of confirmedMistakes) removedToastShownRef.current.add(id);
+          toast(
+            confirmedMistakes.length === 1
+              ? "已同步，這題已移出錯題"
+              : `已同步，共 ${confirmedMistakes.length} 題已移出錯題`,
+          );
+        }
+      }
       if (saveStatus === "queued" && event.type === ANSWER_OUTBOX_FLUSHED_EVENT) {
         const { answers: a, recordedChoice: pick } = latest.current;
         const belongsToRound = (entry: { questionId: string; at: number }) =>
@@ -994,8 +1091,14 @@ function ChapterQuizRunnerInner({
           setSaveStatus("failed");
           setSaveMessage(ANSWER_SAVE_STATUS_COPY.failed);
         } else if (!queued.some(belongsToRound)) {
-          setSaveStatus("saved");
-          setSaveMessage(null);
+          const hadAnyAccepted = applied.some(belongsToRound) || outdated.some(belongsToRound);
+          if (hadAnyAccepted) {
+            setSaveStatus("saved");
+            setSaveMessage(null);
+          } else if (discarded.some(belongsToRound)) {
+            setSaveStatus("discarded");
+            setSaveMessage(ANSWER_SAVE_STATUS_COPY.discarded);
+          }
         }
       }
     };
@@ -1007,7 +1110,7 @@ function ChapterQuizRunnerInner({
       window.removeEventListener(ANSWER_OUTBOX_CHANGED_EVENT, sync);
       window.removeEventListener("storage", sync);
     };
-  }, [canSave, saveStatus]);
+  }, [canSave, saveStatus, priorMistakeSet, questions, toast]);
 
   // 從側邊欄、頁籤等攔不到的連結離開：
   // - 可續答模式：保存本機續答快照，交卷後顯示未交卷的答案不提前送出（保留續答後改答語意）
@@ -1083,7 +1186,7 @@ function ChapterQuizRunnerInner({
       e.stopImmediatePropagation();
       if (
         latest.current.finished ||
-        (!hasPending() && !latest.current.autoSave && !(latest.current.resumableActive && roundPersistedRef.current))
+        (!noteDirtyRef.current && !hasPending() && !latest.current.autoSave && !(latest.current.resumableActive && roundPersistedRef.current))
       ) {
         leavingRef.current = true;
         if (history.length > 2) history.back();
@@ -1135,13 +1238,23 @@ function ChapterQuizRunnerInner({
   };
 
   // ---- 作答 ----
+  const applyGoTo = useCallback((next: number, animate = true) => {
+    setNav({ dir: next < latest.current.index ? -1 : 1, animate });
+    setIndex(next);
+  }, []);
+
   const goTo = useCallback(
     (i: number, animate = true) => {
       const next = Math.max(0, Math.min(questions.length - 1, i));
-      setNav({ dir: next < index ? -1 : 1, animate });
-      setIndex(next);
+      if (next === latest.current.index) return;
+      if (noteDirtyRef.current) {
+        setDialog(null);
+        setPendingNoteAction({ kind: "goto", index: next, animate });
+        return;
+      }
+      applyGoTo(next, animate);
     },
-    [questions.length, index],
+    [questions.length, applyGoTo],
   );
 
   // 換題後把題目卡留在頂列正下方（批次 sA-2 #2）：捲到詳解深處再按下一題時，
@@ -1184,9 +1297,11 @@ function ChapterQuizRunnerInner({
         const i = chainRef.current.questions.findIndex((q) => q.id === id);
         if (i < 0) return;
         chainRef.current.goTo(i, true);
-        // 換了題由上面的 index effect 捲；同一題（已經在這題）就直接對齊一次
-        requestAnimationFrame(() => scrollToQuestionRef.current());
-        flashCard(id);
+        if (!noteDirtyRef.current) {
+          // 換了題由上面的 index effect 捲；同一題（已經在這題）就直接對齊一次
+          requestAnimationFrame(() => scrollToQuestionRef.current());
+          flashCard(id);
+        }
       },
       numberOf: (id) => {
         const i = chainRef.current.questions.findIndex((q) => q.id === id);
@@ -1228,10 +1343,7 @@ function ChapterQuizRunnerInner({
     if (lockedFeedback === null) setLockedFeedback(feedback);
     const secs = getQuestionTimer()?.freeze(question.id, at) ?? 0;
     const correct = isAnswerCorrect(question.answer, picked);
-    // R3 P1：錯題重做／今日複習答對錯題時給輕量回饋，不再無聲移出
-    if (canSave && correct && (mode === "mistakes" || mode === "review") && priorMistakeSet.has(question.id)) {
-      toast("答對了，這題已移出錯題");
-    }
+    // A07／B18：立即顯示下方已呈現「答對了」回饋；「這題已移出錯題」改於 flush 確認伺服器寫入且非 late 後再顯示 toast
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
       if (a.submitted) return prev;
@@ -1349,9 +1461,18 @@ function ChapterQuizRunnerInner({
     window.scrollTo({ top: 0 });
   };
 
-  const requestSubmit = () => {
+  const proceedSubmit = () => {
     if (answeredCount < questions.length) setDialog("submit");
     else submit();
+  };
+
+  const requestSubmit = () => {
+    if (noteDirtyRef.current) {
+      setDialog(null);
+      setPendingNoteAction({ kind: "submit" });
+      return;
+    }
+    proceedSubmit();
   };
 
   const retry = () => {
@@ -1364,6 +1485,7 @@ function ChapterQuizRunnerInner({
     latest.current.abandoned = false;
     recordedRef.current = new Set();
     discardedAnswersRef.current.clear();
+    removedToastShownRef.current.clear();
     latest.current.recordOnLeave = true;
     setResumeStorageFailed(false);
     setHasPersistedResume(false);
@@ -1379,6 +1501,9 @@ function ChapterQuizRunnerInner({
     setSeenIds(new Set());
     setFeedbackSwitchedToImmediate(false);
     setPendingFeedback(null);
+    noteDirtyRef.current = false;
+    setNoteDirty(false);
+    setPendingNoteAction(null);
     setStartedAt(Date.now());
     setOrders(Object.fromEntries(questions.map((q) => [q.id, shuffledOptionOrder(q)])));
     setRound((r) => r + 1);
@@ -1465,7 +1590,7 @@ function ChapterQuizRunnerInner({
   const keyHandler = useRef<((e: KeyboardEvent) => void) | null>(null);
   useLayoutEffect(() => {
     keyHandler.current = (e: KeyboardEvent) => {
-      if (dialog || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || dialog || pendingNoteAction || e.metaKey || e.ctrlKey || e.altKey) return;
       // 對話框或知識面板開啟時不讓作答快捷鍵穿透。
       if (guestMark || document.querySelector("dialog[open], [data-panel-scroll]")) return;
       const t = e.target as HTMLElement | null;
@@ -1474,6 +1599,13 @@ function ChapterQuizRunnerInner({
       if (
         (e.key === "Enter" || e.key === " ") &&
         t?.closest("button, a, summary, [role='button'], [role='radio'], [role='checkbox'], [role='tab']")
+      ) {
+        return;
+      }
+      // B02：頁籤列與選單內的左右鍵交給元件自身切換，不可冒泡觸發換題
+      if (
+        (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+        t?.closest("[role='tab'], [role='tablist'], [role='menu']")
       ) {
         return;
       }
@@ -1530,7 +1662,7 @@ function ChapterQuizRunnerInner({
   const onTouchEnd = (e: React.TouchEvent) => {
     const start = touch.current;
     touch.current = null;
-    if (!start) return;
+    if (!start || dialog || pendingNoteAction) return;
     const p = e.changedTouches[0];
     const dx = p.clientX - start.x;
     const dy = p.clientY - start.y;
@@ -1668,7 +1800,7 @@ function ChapterQuizRunnerInner({
                   ? "text-warning-ink"
                   : saveStatus === "failed"
                     ? "text-incorrect-ink"
-                    : saveStatus === "queued" || saveStatus === "account_changed"
+                    : saveStatus === "queued" || saveStatus === "account_changed" || saveStatus === "discarded"
                       ? "text-warning-ink"
                       : "text-ink-muted"
               }`}
@@ -1798,8 +1930,11 @@ function ChapterQuizRunnerInner({
     ...(queuedCount > 0 ? [`有 ${queuedCount} 題已先記在這台裝置，恢復連線後會自動同步`] : []),
   ];
   if (leaveMessages.length === 0) {
-    leaveMessages.push(Object.values(answerSaves).some((row) => row.status === "saved")
-      ? "作答已自動儲存" : "沒有待儲存的作答");
+    leaveMessages.push(
+      Object.values(answerSaves).some((row) => row.status === "saved" || row.status === "saved_late")
+        ? "作答已自動儲存"
+        : "沒有待儲存的作答",
+    );
   }
 
   const belowOptionsNode = (() => {
@@ -1973,6 +2108,7 @@ function ChapterQuizRunnerInner({
           unsureBadge={showCurrentUnsureBadge}
           unsureMuted={muteCurrentUnsureBadge}
           belowOptions={belowOptionsNode}
+          onNotesDirtyChange={handleNotesDirtyChange}
           guestQuiz={guestQuiz}
         />
       </motion.div>
@@ -2074,8 +2210,9 @@ function ChapterQuizRunnerInner({
             cells={sheetCells}
             activeId={question.id}
             onSelect={(id) => {
-              goTo(questions.findIndex((q) => q.id === id));
+              const targetIdx = questions.findIndex((q) => q.id === id);
               setDialog(null);
+              if (targetIdx >= 0) goTo(targetIdx);
             }}
           />
         </div>
@@ -2275,7 +2412,34 @@ function ChapterQuizRunnerInner({
         ) : isPreviewMode ? (
           PREVIEW_MODE_NO_RECORD_COPY
         ) : null}
+        {noteDirty && (
+          <p className="mt-2 text-meta text-warning-ink">
+            目前這題還有尚未儲存的筆記草稿，離開後草稿將會遺失
+          </p>
+        )}
       </Dialog>
+
+      <DiscardDraftDialog
+        open={pendingNoteAction !== null}
+        description={
+          pendingNoteAction?.kind === "submit"
+            ? "目前這題還有尚未儲存的筆記草稿，交卷後草稿將會遺失。確定要捨棄草稿並交卷嗎？"
+            : "目前這題還有尚未儲存的筆記草稿，切換題目後草稿將會遺失。確定要捨棄草稿並換題嗎？"
+        }
+        onKeep={() => setPendingNoteAction(null)}
+        onDiscard={() => {
+          const action = pendingNoteAction;
+          setPendingNoteAction(null);
+          if (!action) return;
+          if (action.kind === "goto") {
+            noteDirtyRef.current = false;
+            setNoteDirty(false);
+            applyGoTo(action.index, action.animate);
+          } else {
+            proceedSubmit();
+          }
+        }}
+      />
     </div>
   );
 }

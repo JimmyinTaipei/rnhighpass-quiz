@@ -11,8 +11,8 @@ interface GoogleLoginButtonProps {
   /** 大尺寸時的層級：首頁「開始讀書」才是主要動作，登入用白底的次要樣式。
    *  主要樣式和全站主要按鈕一樣用粉彩底深字(深藍實心看起來比主要按鈕還重，會搶走層級) */
   tone?: 'primary' | 'secondary'
-  /** 點擊登入前執行的選填回呼（例：寫入本機承接意圖標記並回傳帶 nonce 的 next 路徑），不影響其他呼叫點 */
-  onBeforeLogin?: () => string | void
+  /** 點擊登入前執行的選填回呼（回傳 false 時中止登入導頁，例如本機交卷快照寫入驗證失敗；回傳字串覆蓋 next 路徑） */
+  onBeforeLogin?: () => string | false | void
   /** 放進格線時填滿所在欄位寬度（不套固定 220px） */
   fill?: boolean
 }
@@ -25,6 +25,7 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary', onB
   const handleLogin = async () => {
     if (pending) return
     const nextOverride = onBeforeLogin?.()
+    if (nextOverride === false) return
     const resolvedNext = typeof nextOverride === 'string' && nextOverride ? nextOverride : next
     setPending(true)
     setError(null)

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/data";
+import { getCurrentUserStatus } from "@/lib/data";
 import { isAdmin } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
 import { getUserPlans } from "@/lib/plan-data";
@@ -12,9 +12,26 @@ export const dynamic = "force-dynamic";
 const noStore = { "Cache-Control": "private, no-store" };
 
 export async function GET() {
-  const user = await getCurrentUser();
-  if (!user) {
+  const auth = await getCurrentUserStatus();
+  if (auth.status === "unavailable") {
+    // A08：暫時無法向 Auth 服務驗證身分時回 503 與 unavailable，讓前端保留本機金鑰不誤清
     const body: Viewer = {
+      authStatus: "unavailable",
+      loggedIn: false,
+      userId: null,
+      displayName: null,
+      admin: false,
+      devMode: false,
+      activePlan: null,
+      activeSchoolPlans: [],
+      hasExpiredSchoolPlans: false,
+      hasAnyPlan: false,
+    };
+    return NextResponse.json(body, { status: 503, headers: noStore });
+  }
+  if (auth.status === "unauthenticated") {
+    const body: Viewer = {
+      authStatus: "unauthenticated",
       loggedIn: false,
       userId: null,
       displayName: null,
@@ -27,6 +44,7 @@ export async function GET() {
     };
     return NextResponse.json(body, { headers: noStore });
   }
+  const user = auth.user;
   const [admin, devMode, plansResult] = await Promise.all([
     isAdmin(),
     getDevMode(),
@@ -35,6 +53,7 @@ export async function GET() {
   // 顯示 Google 名稱而不是 email：截圖分享時不會把 email 露出去
   const meta = user.user_metadata as { full_name?: string; name?: string } | undefined;
   const body: Viewer = {
+    authStatus: "authenticated",
     loggedIn: true,
     userId: user.id,
     displayName: meta?.full_name ?? meta?.name ?? "已登入",

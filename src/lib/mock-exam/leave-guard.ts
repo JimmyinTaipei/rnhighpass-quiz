@@ -7,6 +7,8 @@ export interface LeaveGuard {
   kind?: "in_progress" | "unsaved_result";
   /** 離開前是否要跳確認視窗 */
   shouldAsk: () => boolean;
+  /** B05：使用者選「保留」前先重寫並回讀核對同場交卷快照，回傳 false 時留在成績頁提示 */
+  persistBeforeKeep?: () => boolean;
   /** 使用者選「不保留」（unsaved_result）：清掉這台裝置上這次作答的存檔 */
   discard?: () => void;
   /** 使用者確認離開前呼叫（例如關閉 beforeunload 避免瀏覽器再跳第二次確認） */

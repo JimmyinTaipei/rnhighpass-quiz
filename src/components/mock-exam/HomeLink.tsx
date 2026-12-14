@@ -16,6 +16,7 @@ import { getLeaveGuard, type LeaveGuard } from "@/lib/mock-exam/leave-guard";
 export function HomeLink({ href, label, className, back = false }: { href: string; label: string; className?: string; back?: boolean }) {
   const pathname = usePathname();
   const [dialogKind, setDialogKind] = useState<LeaveGuard["kind"] | null>(null);
+  const [keepFailed, setKeepFailed] = useState(false);
   // 模擬考作答頁固定回模擬考列表（/mock-exam/select），不依瀏覽歷史跳去收藏本等無關頁（Muse #14）；
   // 選單頁（/mock-exam/select）則固定回首頁（href）
   const isSelectPage = pathname === "/mock-exam/select" || pathname === "/mock-exam";
@@ -24,6 +25,22 @@ export function HomeLink({ href, label, className, back = false }: { href: strin
   const go = () => {
     getLeaveGuard()?.onConfirmLeave?.();
     window.location.assign(targetHref);
+  };
+
+  const closeDialog = () => {
+    setKeepFailed(false);
+    setDialogKind(null);
+  };
+
+  const tryKeepAndLeave = () => {
+    const guard = getLeaveGuard();
+    if (guard?.persistBeforeKeep && !guard.persistBeforeKeep()) {
+      setKeepFailed(true);
+      return;
+    }
+    setKeepFailed(false);
+    setDialogKind(null);
+    go();
   };
 
   return (
@@ -36,6 +53,7 @@ export function HomeLink({ href, label, className, back = false }: { href: strin
           const guard = getLeaveGuard();
           if (guard?.shouldAsk()) {
             e.preventDefault();
+            setKeepFailed(false);
             setDialogKind(guard.kind ?? "unsaved_result");
           }
         }}
@@ -46,17 +64,17 @@ export function HomeLink({ href, label, className, back = false }: { href: strin
 
       <Dialog
         open={dialogKind === "in_progress"}
-        onClose={() => setDialogKind(null)}
+        onClose={closeDialog}
         title="考試還在計時，確定要離開嗎？"
         actions={
           <>
-            <Button variant="plain" onClick={() => setDialogKind(null)}>
+            <Button variant="plain" onClick={closeDialog}>
               繼續作答
             </Button>
             <Button
               variant="primary"
               onClick={() => {
-                setDialogKind(null);
+                closeDialog();
                 go();
               }}
             >
@@ -70,34 +88,50 @@ export function HomeLink({ href, label, className, back = false }: { href: strin
 
       <Dialog
         open={dialogKind === "unsaved_result"}
-        onClose={() => setDialogKind(null)}
-        title="要保留這次的作答嗎？"
+        onClose={closeDialog}
+        title={keepFailed ? "無法寫入本機存檔" : "要保留這次的作答嗎？"}
         actions={
-          <>
-            <Button
-              variant="danger"
-              onClick={() => {
-                getLeaveGuard()?.discard?.();
-                setDialogKind(null);
-                go();
-              }}
-            >
-              不保留
-            </Button>
-            <Button
-              variant="primary"
-              autoFocus
-              onClick={() => {
-                setDialogKind(null);
-                go();
-              }}
-            >
-              保留
-            </Button>
-          </>
+          keepFailed ? (
+            <>
+              <Button variant="plain" onClick={closeDialog}>
+                留在成績頁
+              </Button>
+              <Button
+                variant="danger"
+                onClick={() => {
+                  getLeaveGuard()?.discard?.();
+                  closeDialog();
+                  go();
+                }}
+              >
+                放棄並離開
+              </Button>
+              <Button variant="primary" autoFocus onClick={tryKeepAndLeave}>
+                重試儲存
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="danger"
+                onClick={() => {
+                  getLeaveGuard()?.discard?.();
+                  closeDialog();
+                  go();
+                }}
+              >
+                不保留
+              </Button>
+              <Button variant="primary" autoFocus onClick={tryKeepAndLeave}>
+                保留
+              </Button>
+            </>
+          )
         }
       >
-        這次作答還沒存進你的帳號。選「保留」會先留在這台裝置，之後可以再存；選「不保留」會清除這台裝置上的這次作答
+        {keepFailed
+          ? "瀏覽器停用了本機儲存或空間不足，無法確認這次交卷成績已存好。現在離開會取不回這次成績；請先清理空間後按「重試儲存」，或選擇「放棄並離開」"
+          : "這次作答還沒存進你的帳號。選「保留」會先留在這台裝置，之後可以再存；選「不保留」會清除這台裝置上的這次作答"}
       </Dialog>
     </>
   );

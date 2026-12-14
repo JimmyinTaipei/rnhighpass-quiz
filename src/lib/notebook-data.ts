@@ -40,16 +40,20 @@ export interface NotebookIndex {
   lastOptionById: Map<string, string>;
   /** D3：目前錯題 ID 集合（由既有作答狀態算出，不另查資料庫） */
   mistakeIds: string[];
+  /** A09／B16：題目收藏查詢是否失敗（僅 source === "favorites" 時有意義） */
+  favoritesFailed: boolean;
   totals: { mistakes: number; favorites: number; unsure: number };
 }
 
 export async function loadNotebookIndex(source: ExtendedNotebookSource): Promise<NotebookIndex> {
-  const [{ states }, favorites, chapters, subjects] = await Promise.all([
+  const [{ states }, favoritesRes, chapters, subjects] = await Promise.all([
     getAnswerData(),
-    source === "favorites" ? getFavorites() : Promise.resolve([]),
+    source === "favorites" ? getFavorites() : Promise.resolve({ ok: true, items: [] }),
     getAllChapters(),
     getSubjects(),
   ]);
+  const favorites = favoritesRes.items;
+  const favoritesFailed = source === "favorites" && !favoritesRes.ok;
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
   const history = answerHistoryByQuestion(states);
   const mistakeIds = currentMistakeIds(states);
@@ -86,6 +90,7 @@ export async function loadNotebookIndex(source: ExtendedNotebookSource): Promise
     marksById,
     lastOptionById,
     mistakeIds,
+    favoritesFailed,
     totals: { mistakes: mistakeIds.length, favorites: favorites.length, unsure: unsureIds.length },
   };
 }

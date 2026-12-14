@@ -140,7 +140,7 @@ function PreviewBody({ originId, targetId }: { originId: string; targetId: strin
                 state={optionStateFor(key, q, state)}
                 locked
               >
-                <RichText text={q.options[key]} chain={false} />
+                <RichText text={q.options[key]} chain={false} inlineImages={{ externalRetry: true }} />
               </OptionRow>
             );
           })}

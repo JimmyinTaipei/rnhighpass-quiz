@@ -12,6 +12,11 @@ import {
 } from "@/lib/auth-sync";
 import { reconcileKey } from "@/lib/ai/key-store";
 import { clearTabActivityOnAccountChange } from "@/lib/logout-cleanup";
+import {
+  classifyApiMeHttpResponse,
+  shouldReconcileAiKeyForStatus,
+  type AuthStatus,
+} from "@/lib/viewer-auth";
 
 export type ViewerActivePlan = {
   id: string;
@@ -28,6 +33,8 @@ export type ViewerSchoolPlan = {
 };
 
 export type Viewer = {
+  /** A08：authenticated（已登入）／unauthenticated（確認未登入）／unavailable（暫時無法驗證） */
+  authStatus: AuthStatus;
   loggedIn: boolean;
   userId: string | null;
   displayName: string | null;
@@ -48,6 +55,7 @@ type ViewerState = Viewer & {
 };
 
 const anonymous: Viewer = {
+  authStatus: "unauthenticated",
   loggedIn: false,
   userId: null,
   displayName: null,
@@ -59,14 +67,33 @@ const anonymous: Viewer = {
   hasAnyPlan: false,
 };
 
+const unavailableViewer: Viewer = {
+  ...anonymous,
+  authStatus: "unavailable",
+};
+
 const ViewerContext = createContext<ViewerState>({ ...anonymous, loading: true, refresh: async () => {} });
 
 async function fetchViewer(): Promise<Viewer | null> {
   try {
     const res = await fetch("/api/me", { cache: "no-store" });
-    if (res.ok) return (await res.json()) as Viewer;
+    let data: Partial<Viewer> | null = null;
+    try {
+      data = (await res.json()) as Partial<Viewer>;
+    } catch {
+      data = null;
+    }
+    const status = classifyApiMeHttpResponse(res.ok, data);
+    if (status === "unavailable" || !data) return null;
+    return {
+      ...anonymous,
+      ...data,
+      authStatus: status,
+      loggedIn: status === "authenticated",
+      userId: status === "authenticated" ? (data.userId ?? null) : null,
+    };
   } catch {
-    // 網路失敗就維持目前狀態
+    // 網路失敗就視為暫時無法驗證
   }
   return null;
 }
@@ -130,10 +157,13 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
   const applyFetchedViewer = useCallback(
     (next: Viewer, options?: { broadcast?: boolean; initial?: boolean }) => {
       const prevUid = currentUidRef.current;
-      const nextUid = next.loggedIn ? next.userId : null;
+      const nextUid = next.authStatus === "authenticated" ? next.userId : null;
       const shouldBroadcast = options?.broadcast ?? true;
 
-      reconcileKey(nextUid);
+      // A08：只有在確認已登入或確認未登入時才校對 AI 金鑰；暫時無法驗證絕不清金鑰
+      if (shouldReconcileAiKeyForStatus(next.authStatus)) {
+        reconcileKey(nextUid);
+      }
       currentUidRef.current = nextUid;
       loadingRef.current = false;
       setViewer(next);
@@ -150,6 +180,13 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
     [handleUidTransition],
   );
 
+  const applyUnavailableViewer = useCallback(() => {
+    // A08：Auth 暫時失敗時不呼叫 reconcileKey(null)，保留有效 AI 金鑰；暫停個人操作待恢復後重試
+    loadingRef.current = false;
+    setViewer(unavailableViewer);
+    setLoading(false);
+  }, []);
+
   const refresh = useCallback(
     async (options?: { broadcast?: boolean }) => {
       lastFetchAtRef.current = Date.now();
@@ -157,11 +194,10 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       if (next) {
         applyFetchedViewer(next, { broadcast: options?.broadcast ?? true });
       } else {
-        loadingRef.current = false;
-        setLoading(false);
+        applyUnavailableViewer();
       }
     },
-    [applyFetchedViewer],
+    [applyFetchedViewer, applyUnavailableViewer],
   );
 
   useEffect(() => {
@@ -172,14 +208,13 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       if (next) {
         applyFetchedViewer(next, { initial: true });
       } else {
-        loadingRef.current = false;
-        setLoading(false);
+        applyUnavailableViewer();
       }
     });
     return () => {
       active = false;
     };
-  }, [applyFetchedViewer]);
+  }, [applyFetchedViewer, applyUnavailableViewer]);
 
   // 監聽其他分頁的登出／換帳號通知（BroadcastChannel，不支援時退回 storage event）
   useEffect(() => {
@@ -230,8 +265,8 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       if (!isPrivatePagePath(window.location.pathname)) return;
       const expectedUid = currentUidRef.current;
       void fetchViewer().then((next) => {
-        if (!next) return;
-        const nextUid = next.loggedIn ? next.userId : null;
+        if (!next || !shouldReconcileAiKeyForStatus(next.authStatus)) return;
+        const nextUid = next.authStatus === "authenticated" ? next.userId : null;
         reconcileKey(nextUid);
         if (nextUid !== expectedUid && !reloadingRef.current) {
           reloadingRef.current = true;

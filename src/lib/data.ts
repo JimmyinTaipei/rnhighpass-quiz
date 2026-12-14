@@ -3,6 +3,8 @@ import { buildTreeNodesFromRefs, type TreeNode } from "./reading-nav";
 import { crossIdsByTopic } from "./cross-placement";
 import { createClient } from "./supabase-server";
 import { isMissingRpcFunctionError } from "./db-errors";
+import { classifyAuthUserResponse, type AuthUserLookupResult } from "./viewer-auth";
+import type { FavoriteCategoryResult } from "./favorites-state";
 import type { ErrorReport, ReportStatus } from "./report-fields";
 import type {
   CapacityRow,
@@ -242,10 +244,27 @@ export async function getTableChapterCounts(): Promise<
 
 // ===== 使用者登入與個人資料（維持直連 Supabase） =====
 
+/**
+ * A08：區分「已登入」、「確認未登入」與「暫時無法驗證（Auth 暫時錯誤）」。
+ * 同一個 request 內以 React cache 共用結果，避免重複呼叫 Auth。
+ */
+export const getCurrentUserStatus = cache(async (): Promise<AuthUserLookupResult<NonNullable<Awaited<ReturnType<Awaited<ReturnType<typeof createClient>>["auth"]["getUser"]>>["data"]["user"]>>> => {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getUser();
+    return classifyAuthUserResponse(data.user, error);
+  } catch (err) {
+    return {
+      status: "unavailable",
+      user: null,
+      errorMessage: err instanceof Error ? err.message : undefined,
+    };
+  }
+});
+
 export async function getCurrentUser() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  return data.user;
+  const res = await getCurrentUserStatus();
+  return res.user;
 }
 
 /**
@@ -334,47 +353,54 @@ export interface FavoriteRow {
   created_at: string;
 }
 
-/** 目前使用者的收藏(新到舊)。migration 還沒套用時回空陣列 */
-export async function getFavorites(): Promise<FavoriteRow[]> {
+/** 目前使用者的收藏(新到舊)。A09／B16：回傳 ok 區分成功空陣列與查詢失敗 */
+export async function getFavorites(): Promise<FavoriteCategoryResult<FavoriteRow>> {
+  const auth = await getCurrentUserStatus();
+  if (auth.status === "unavailable") return { ok: false, items: [] };
+  if (auth.status === "unauthenticated") return { ok: true, items: [] };
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return [];
   const { data, error } = await supabase
     .from("user_favorites")
     .select("question_id, created_at")
-    .eq("user_id", userData.user.id)
+    .eq("user_id", auth.user.id)
     .order("created_at", { ascending: false })
     .limit(5000);
-  if (error) return [];
-  return data ?? [];
+  if (error) return { ok: false, items: [] };
+  return { ok: true, items: data ?? [] };
 }
 
 // ===== 知識頁收藏(migration 0014) =====
 
 /** 目前使用者收藏的知識頁與段落(新到舊)。target = "slug" 或 "slug#段落id" */
-export async function getKnowledgeFavorites(): Promise<{ target: string; created_at: string }[]> {
+export async function getKnowledgeFavorites(): Promise<
+  FavoriteCategoryResult<{ target: string; created_at: string }>
+> {
+  const auth = await getCurrentUserStatus();
+  if (auth.status === "unavailable") return { ok: false, items: [] };
+  if (auth.status === "unauthenticated") return { ok: true, items: [] };
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return [];
   const { data, error } = await supabase
     .from("user_knowledge_favorites")
     .select("target, created_at")
-    .eq("user_id", userData.user.id)
+    .eq("user_id", auth.user.id)
     .order("created_at", { ascending: false })
     .limit(5000);
-  if (error) return [];
-  return data ?? [];
+  if (error) return { ok: false, items: [] };
+  return { ok: true, items: data ?? [] };
 }
 
-export async function getTableFavorites(): Promise<{ table_id: string; created_at: string }[]> {
+export async function getTableFavorites(): Promise<
+  FavoriteCategoryResult<{ table_id: string; created_at: string }>
+> {
+  const auth = await getCurrentUserStatus();
+  if (auth.status === "unavailable") return { ok: false, items: [] };
+  if (auth.status === "unauthenticated") return { ok: true, items: [] };
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return [];
   const { data, error } = await supabase.from("user_table_favorites")
-    .select("table_id, created_at").eq("user_id", userData.user.id)
+    .select("table_id, created_at").eq("user_id", auth.user.id)
     .order("created_at", { ascending: false }).limit(5000);
-  if (error) return [];
-  return data ?? [];
+  if (error) return { ok: false, items: [] };
+  return { ok: true, items: data ?? [] };
 }
 
 // ===== 站長匿名統計(migration 0012) =====
