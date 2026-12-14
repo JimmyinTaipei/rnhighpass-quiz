@@ -39,7 +39,7 @@ export function ProgressRing({
         />
       </svg>
       <span className="absolute inset-0 flex items-center justify-center text-meta font-semibold text-ink-strong tabular-nums">
-        {Math.round(pct)}%
+        {pct > 0 && pct < 1 ? "<1" : Math.round(pct)}%
       </span>
     </div>
   );

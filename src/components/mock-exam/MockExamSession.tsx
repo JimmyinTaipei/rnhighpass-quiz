@@ -99,6 +99,29 @@ function formatClock(ms: number) {
   return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
+function CountdownClock({ session, live = false }: { session: ExamSession; live?: boolean }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    const timer = setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, []);
+  const remaining = remainingMs(session, now);
+  const warning = remaining <= TIME_WARNING_MS;
+  return (
+    <span
+      className={`font-mono text-base font-bold tabular-nums ${warning ? "animate-pulse text-incorrect" : "text-deep"}`}
+      aria-live={live ? (warning ? "polite" : "off") : undefined}
+    >
+      {formatClock(remaining)}
+    </span>
+  );
+}
+
 function formatFinishedAt(ts: number) {
   const d = new Date(ts);
   const month = d.getMonth() + 1;
@@ -271,7 +294,6 @@ function ExamRunner({
   );
   const [adoptedSaved, setAdoptedSaved] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
-  const [now, setNow] = useState(() => Date.now());
   /** 顯示成績選項頁的選擇，開始作答時寫進 session */
   const [showScore, setShowScore] = useState(true);
   /** 最近一次瀏覽器存檔是否失敗（含初始寫入測試；18b #9） */
@@ -392,7 +414,7 @@ function ExamRunner({
 
   const finish = useCallback(() => {
     const cur = sessionRef.current;
-    if (!cur || !canWrite()) return;
+    if (!cur || cur.finishedAt !== null || !canWrite()) return;
     const nowTs = Date.now();
     if (canSaveToAccount) {
       const hasAnswered = questions.some((q) => Boolean(cur.answers[q.id]));
@@ -690,33 +712,24 @@ function ExamRunner({
     };
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
-  // 計時器：每秒用 startedAt 重算剩餘時間(不是自己累加)，背景分頁被節流也不會跑掉。
-  // 啟動時先同步 tick 一次；時間到就自動交卷。
+  // 只有持鎖分頁能交卷。背景分頁恢復時按絕對截止時間重排，避免計時器節流。
   useEffect(() => {
     if (!inProgress || !ownsLock || startedAt === undefined) return;
     const deadline = startedAt + EXAM_DURATION_MS;
-    const tick = () => {
-      const t = Date.now();
-      setNow(t);
-      if (t >= deadline) finish();
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      clearTimeout(timer);
+      const delay = deadline - Date.now();
+      if (delay <= 0) finish();
+      else timer = setTimeout(schedule, delay);
     };
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", schedule);
+    };
   }, [inProgress, ownsLock, startedAt, finish]);
-
-  // 確認頁有未交卷存檔時也要持續倒數，避免剩餘時間停在進頁當下
-  const savedStartedAt = saved?.startedAt;
-  const savedFinished = saved?.finishedAt != null;
-  useEffect(() => {
-    if (phase !== "confirm" || savedStartedAt === undefined || savedFinished) return;
-    const tick = () => setNow(Date.now());
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, [phase, savedStartedAt, savedFinished]);
-
-  const remaining = session ? remainingMs(session, now) : 0;
 
   // 作答中離開頁面時提醒(進度有存，但避免誤觸)
   useEffect(() => {
@@ -813,7 +826,6 @@ function ExamRunner({
       sessionRef.current = s;
       setSession(s);
       setSaved(null);
-      setNow(Date.now());
       setDialog(null);
       setSaveStatus("idle");
       setSaveMessage(null);
@@ -887,7 +899,6 @@ function ExamRunner({
         subjectName={subjectName}
         count={questions.length}
         saved={saved}
-        now={now}
         sessionSaveFailed={sessionSaveFailed}
         previewMode={isPreviewMode}
         showLoginPrompt={simplified && !userId && !isPreviewMode}
@@ -998,7 +1009,6 @@ function ExamRunner({
   const question = questions[index];
   const order = session.orders[question.id] ?? [...OPTION_KEYS];
   const points = 100 / questions.length;
-  const isWarning = remaining <= TIME_WARNING_MS;
 
   const goTo = (i: number) => {
     const nowTs = Date.now();
@@ -1081,14 +1091,7 @@ function ExamRunner({
         </div>
         <div className="flex shrink-0 items-baseline gap-1.5">
           <span className="text-xs text-muted">剩餘時間</span>
-          <span
-            className={`font-mono text-base font-bold tabular-nums ${
-              isWarning ? "animate-pulse text-incorrect" : "text-deep"
-            }`}
-            aria-live={isWarning ? "polite" : "off"}
-          >
-            {formatClock(remaining)}
-          </span>
+          <CountdownClock session={session} live />
         </div>
       </div>
 
@@ -1108,16 +1111,9 @@ function ExamRunner({
               <Stat label="題數" value={questions.length} />
               <Stat label="已作答題數" value={answeredCount} />
               <Stat label="未作答題數" value={unansweredCount} />
-              <div className="flex items-baseline gap-1">
+              <div className="flex items-baseline gap-1" aria-hidden="true">
                 <dt>剩餘時間：</dt>
-                <dd
-                  className={`font-mono text-base font-bold tabular-nums ${
-                    isWarning ? "animate-pulse text-incorrect" : "text-deep"
-                  }`}
-                  aria-live={isWarning ? "polite" : "off"}
-                >
-                  {formatClock(remaining)}
-                </dd>
+                <dd><CountdownClock session={session} /></dd>
               </div>
             </dl>
           </div>
@@ -1344,7 +1340,6 @@ function ConfirmScreen({
   subjectName,
   count,
   saved,
-  now,
   sessionSaveFailed,
   previewMode,
   showLoginPrompt,
@@ -1362,7 +1357,6 @@ function ConfirmScreen({
   subjectName: string;
   count: number;
   saved: ExamSession | null;
-  now: number;
   sessionSaveFailed: boolean;
   previewMode: boolean;
   /** 主站未登入作答：開始前提示登入可儲存作答紀錄（每台裝置第一次跳卡，之後只留小字） */
@@ -1459,7 +1453,7 @@ function ConfirmScreen({
             <p className="tabular-nums">
               已作答 {savedAnswered} / {count} 題，剩餘{" "}
               <span className="font-mono font-semibold text-deep">
-                {formatClock(remainingMs(saved, now))}
+                <CountdownClock session={saved} />
               </span>
               （離開期間倒數不會暫停）
             </p>

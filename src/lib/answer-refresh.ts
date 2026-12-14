@@ -5,6 +5,19 @@ const ANSWERS_DIRTY_STORAGE_KEY = "rnhighpass:answers-dirty:v1";
 
 export const ANSWERS_SAVED_EVENT = "answers:saved";
 
+// sessionStorage 被停用時，仍讓同一份文件內的路由切換收到作答變更。
+let memoryDirtyAt = 0;
+const memorySeen = new Map<string, number>();
+
+function rememberDirty(at: number) {
+  memoryDirtyAt = Math.max(memoryDirtyAt, at);
+  try {
+    window.sessionStorage.setItem(DIRTY_AT_KEY, String(memoryDirtyAt));
+  } catch {
+    // 使用分頁記憶體
+  }
+}
+
 let tabSenderId: string | null = null;
 function getSenderId(): string {
   if (tabSenderId) return tabSenderId;
@@ -51,12 +64,7 @@ export function subscribeCrossTabAnswersDirty(onDirty: () => void): () => void {
     if (!raw || typeof raw !== "object") return;
     const obj = raw as { ts?: unknown; senderId?: unknown };
     if (typeof obj.senderId === "string" && obj.senderId === selfId) return;
-    try {
-      const ts = typeof obj.ts === "number" && Number.isFinite(obj.ts) ? obj.ts : Date.now();
-      window.sessionStorage.setItem(DIRTY_AT_KEY, String(ts));
-    } catch {
-      // ignore
-    }
+    rememberDirty(typeof obj.ts === "number" && Number.isFinite(obj.ts) ? obj.ts : Date.now());
     onDirty();
   };
 
@@ -94,35 +102,38 @@ export function subscribeCrossTabAnswersDirty(onDirty: () => void): () => void {
 
 /** 作答送出或刪除成功後寫入時間戳並廣播本分頁與跨分頁事件，讓首頁、/plan 與 ProgressMeter 重讀。 */
 export function markAnswersDirty(): void {
+  if (typeof window === "undefined") return;
   const now = Date.now();
-  try {
-    window.sessionStorage.setItem(DIRTY_AT_KEY, String(now));
-    window.dispatchEvent(new Event(ANSWERS_SAVED_EVENT));
-  } catch {
-    // sessionStorage 無法存取時略過
-  }
+  rememberDirty(now);
+  window.dispatchEvent(new Event(ANSWERS_SAVED_EVENT));
   broadcastAnswersDirty(now);
 }
 
-/**
- * 比對目前頁面（pathname）看過的時間與最新作答送出時間。
- * 若 dirty-at > seen，更新該頁的 seen 時間戳並回傳 true；否則回傳 false。
- */
-export function checkAnswersDirty(pathname: string): boolean {
+/** 先讀取變更時間，讓頁面在刷新完成後才確認該次變更，避免途中換頁漏掉更新。 */
+export function pendingAnswersAt(pathname: string): number {
   try {
-    const rawDirty = window.sessionStorage.getItem(DIRTY_AT_KEY);
-    if (!rawDirty) return false;
-    const dirtyAt = Number(rawDirty);
-    if (!Number.isFinite(dirtyAt)) return false;
-
-    const seenKey = `${SEEN_PREFIX}${pathname}`;
-    const rawSeen = window.sessionStorage.getItem(seenKey);
-    const seenAt = rawSeen ? Number(rawSeen) : 0;
-    if (Number.isFinite(seenAt) && dirtyAt <= seenAt) return false;
-
-    window.sessionStorage.setItem(seenKey, String(dirtyAt));
-    return true;
+    const dirty = Number(window.sessionStorage.getItem(DIRTY_AT_KEY));
+    const seen = Number(window.sessionStorage.getItem(SEEN_PREFIX + pathname)) || 0;
+    return Number.isFinite(dirty) && dirty > seen ? dirty : 0;
   } catch {
-    return false;
+    return memoryDirtyAt > (memorySeen.get(pathname) ?? 0) ? memoryDirtyAt : 0;
   }
+}
+
+export function markAnswersSeen(pathname: string, at: number): void {
+  memorySeen.set(pathname, Math.max(memorySeen.get(pathname) ?? 0, at));
+  try {
+    const key = SEEN_PREFIX + pathname;
+    const seen = Number(window.sessionStorage.getItem(key)) || 0;
+    if (at > seen) window.sessionStorage.setItem(key, String(at));
+  } catch {
+    // 停用儲存時仍可收到當頁事件
+  }
+}
+
+/** 純前端進度快取失效後即可標成已讀。 */
+export function checkAnswersDirty(pathname: string): boolean {
+  const at = pendingAnswersAt(pathname);
+  if (at) markAnswersSeen(pathname, at);
+  return at > 0;
 }

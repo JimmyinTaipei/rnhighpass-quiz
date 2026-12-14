@@ -104,7 +104,6 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-8">
       {/* 批次 32b #5：從做題頁離開回來時，作答寫入完成後重抓最新數字 */}
-      <AnswersRefreshOnMount />
       <Card as="div" className="flex-1">
         <PageHeader
           title="錯題管理"
@@ -128,24 +127,27 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
           </Link>
         )}
 
-        <Tabs
-          label="錯題管理分類"
-          idPrefix="mistakes-tab"
-          value={activeTab}
-          className="mb-5"
-          tabs={[
-            {
-              value: "mistakes",
-              href: "/mistakes",
-              label: `錯題（${totals.mistakes}）`,
-            },
-            {
-              value: "unsure",
-              href: "/mistakes?tab=unsure",
-              label: `不確定但答對（${totals.unsure}）`,
-            },
-          ]}
-        />
+        <AnswersRefreshOnMount>
+          <Tabs
+            label="錯題管理分類"
+            idPrefix="mistakes-tab"
+            value={activeTab}
+            className="mb-1"
+            tabs={[
+              {
+                value: "mistakes",
+                href: "/mistakes",
+                label: `錯題（${totals.mistakes}）`,
+              },
+              {
+                value: "unsure",
+                href: "/mistakes?tab=unsure",
+                label: `不確定但答對（${totals.unsure}）`,
+              },
+            ]}
+          />
+          <p className="mb-4 text-meta text-ink-muted">全科按最近一次作答計算，錯題不含手滑</p>
+        </AnswersRefreshOnMount>
 
         <div role="tabpanel" aria-labelledby={`mistakes-tab-${activeTab}`}>
           {!subjectId ? (

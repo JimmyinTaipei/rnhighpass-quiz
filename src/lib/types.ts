@@ -90,7 +90,6 @@ export interface QuestionImage {
   caption: string | null;
   image_type: string | null;
   source_kind: "ai_generated" | "scanned_exam";
-  storage_path: string | null;
 }
 
 export type QuizMode = "practice" | "chapter" | "tag" | "mistakes" | "quiz";

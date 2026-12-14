@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Target } from "lucide-react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { ProgressRing } from "@/components/home/ProgressRing";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
@@ -138,21 +139,24 @@ export function HomePlanCardView({
       {/* 國考列 */}
       {plan && (
         <div className="flex items-center gap-4">
-          <ProgressRing
-            value={progress?.answeredCount ?? 0}
-            max={progress?.questionCount ?? 1}
-            label="國考目標完成進度"
-          />
+          {progress ? (
+            <ProgressRing
+              value={progress.answeredCount}
+              max={progress.questionCount}
+              label="國考目標完成進度"
+            />
+          ) : !indexError && <Skeleton className="size-16 shrink-0 rounded-full" />}
           <div className="min-w-0 flex-1">
             <p className="truncate text-meta text-ink-muted">{plan.title}</p>
             <p className="text-display font-bold text-ink-strong tabular-nums">{nationalCountdown}</p>
-            <p className="truncate text-meta text-ink-muted tabular-nums">
-              {indexError
-                ? "讀不到題庫索引，請重新整理再試"
-                : progress
-                  ? `已練 ${progress.answeredCount.toLocaleString("zh-TW")}／${progress.questionCount.toLocaleString("zh-TW")} 題`
-                  : "計算進度中…"}
-            </p>
+            {indexError ? (
+              <p className="text-meta text-ink-muted">讀不到題庫索引，請重新整理再試</p>
+            ) : progress ? (
+              <p className="text-meta text-ink-muted tabular-nums">
+                已練 {progress.answeredCount.toLocaleString("zh-TW")}／{progress.questionCount.toLocaleString("zh-TW")} 題
+                <span className="block">目標範圍內，同題只算一次</span>
+              </p>
+            ) : <Skeleton className="mt-1 h-8 w-36" />}
           </div>
         </div>
       )}
@@ -181,6 +185,7 @@ export function HomePlanCardView({
                       {pct !== null && `・${pct}%`}
                     </span>
                   </p>
+                  {!stat && !indexError && <Skeleton className="mt-1 h-2 w-full" />}
                   {stat && (
                     <ProgressBar
                       value={stat.answered}

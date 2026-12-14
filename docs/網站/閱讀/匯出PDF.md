@@ -2,7 +2,7 @@
 
 > 對應程式：`src/app/(print)/`、`src/components/print/PrintToolbar.tsx`、`src/components/print/PrintQuestion.tsx`、`src/components/reading/ChapterActions.tsx`、`src/lib/notebook-data.ts`
 > 改了要連帶更新：[比較表](比較表.md)、[歷年考題瀏覽](歷年考題瀏覽.md)、[跨章收錄](../題目/跨章收錄.md)
-> 最後核對：2026-12-11（D-1 章節匯出跟梯次範圍）
+> 最後核對：2026-12-14（列印附圖）
 
 ## 精簡版
 
@@ -16,6 +16,7 @@
 
 ### 規則
 
+- 題幹下方會印出附圖，單圖列印高度最多 9 公分。四項文字都空白且有圖時，另印 (A)～(D) 供作答
 - 匯出會開列印版，可從瀏覽器存成 PDF
 - 章節匯出依章節、跨章選項與目前的梯次範圍取題，標題會附範圍（例如「・近 5 年」）
 - 列印頁使用自己的外框和淺色呈現
