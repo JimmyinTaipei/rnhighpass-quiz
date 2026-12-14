@@ -15,7 +15,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 第一～三階段個人筆記（題目／知識庫／表格／自由筆記、置頂、四色背景、AI 轉存、空間管理、`0002_notes_meta.sql`、Markdown 表格渲染、4 層縮排、Undo 復原） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`2a501cdb`） | ✅ **已正式公開** | `7dcd4065` 起 `NOTES_PUBLIC = true` 且 `question`、`kb`、`table`、`free` 四種來源全開 |
 | 第一階段題目 AI 問答（U2a＋U2a-2＋L-1＋`ai-ux-polish`＋Markdown 表格輸出＋本機最近 10 題自動暫存） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`2a501cdb`） | 🔜 **下一版正式開放** | 12-14 使用者完成真金鑰實測並核准下一版切 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`（同版切 `CSP_ENFORCE = true`）；後續補 LaTeX（`$...$`）渲染與 `/guide/ai-key` 教學圖片 |
-| 第四階段：知識庫螢光筆（`K3-b0`～`K3-b4`，`0003_highlights.sql` 已核准） | ⬜ 尚未開工 | — | — | ❌ 尚未公開 | 優先度提高，提前設計與 DEV 實測，不急公開 |
+| 第四階段：知識庫螢光筆（`K3-b0`～`K3-b4`，`0003_highlights.sql` 已套遠端 D1） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`f21c1e8f`） | ❌ DEV 驗收中 | `NOTES_SCOPE_PUBLIC.highlight = false`，管理員 DEV 可實測四色螢光、換色／5 秒復原、暫時隱藏、orphan 清單與選字加入筆記；`K3-b5` 發布後評估 |
 | 第五階段：知識庫與表格 AI（`U2-c0`～`U2-c4`） | ⬜ 尚未開工 | — | — | ❌ 尚未公開 | 提前 DEV 製作驗收，可延後公開 |
 
 ---
