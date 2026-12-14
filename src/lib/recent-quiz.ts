@@ -10,6 +10,7 @@ import { useSyncExternalStore } from "react";
 
 const CHAPTER_QUIZ_KEY = "quiz:last-chapter:v1";
 const PAPER_QUIZ_KEY = "quiz:last-paper:v1";
+const ABANDONED_PAPERS_KEY = "quiz:abandoned-papers:v1";
 
 export interface RecentChapterQuiz {
   label: string;
@@ -187,6 +188,71 @@ export function writeRecentPaperQuiz(paper: string): void {
   } catch {
     return;
   }
+  clearAbandonedPaper(paper);
+  notifyListeners();
+}
+
+const EMPTY_STRING_SET: ReadonlySet<string> = new Set();
+let cachedAbandonedRaw: string | null = null;
+let cachedAbandonedValue: ReadonlySet<string> = EMPTY_STRING_SET;
+
+function parseAbandonedPapers(raw: string | null): ReadonlySet<string> {
+  if (!raw) return EMPTY_STRING_SET;
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return EMPTY_STRING_SET;
+    const items = parsed.filter((v): v is string => typeof v === "string" && v.trim().length > 0);
+    return items.length > 0 ? new Set(items) : EMPTY_STRING_SET;
+  } catch {
+    return EMPTY_STRING_SET;
+  }
+}
+
+function abandonedSnapshot(): ReadonlySet<string> {
+  const raw = readRaw(ABANDONED_PAPERS_KEY);
+  if (raw === cachedAbandonedRaw) return cachedAbandonedValue;
+  cachedAbandonedRaw = raw;
+  cachedAbandonedValue = parseAbandonedPapers(raw);
+  return cachedAbandonedValue;
+}
+
+/** 曾按「放棄本次（不計分）」而從學習計畫「上次做到」排除的考卷清單（R6-10） */
+export function useAbandonedPapers(): ReadonlySet<string> {
+  return useSyncExternalStore(subscribe, abandonedSnapshot, () => EMPTY_STRING_SET);
+}
+
+/** 放棄模擬考時呼叫：排除學習計畫「上次做到」的該卷紀錄，若 quiz:last-paper:v1 正好是該卷一併清除（R6-10） */
+export function markAbandonedPaper(paper: string): void {
+  if (typeof window === "undefined" || !paper.trim()) return;
+  try {
+    const prev = paperSnapshot();
+    if (prev && prev.paper === paper) {
+      window.localStorage.removeItem(PAPER_QUIZ_KEY);
+      cachedPaperRaw = null;
+      cachedPaperValue = null;
+    }
+    const next = new Set(abandonedSnapshot());
+    next.add(paper);
+    window.localStorage.setItem(ABANDONED_PAPERS_KEY, JSON.stringify([...next]));
+  } catch {
+    return;
+  }
+  notifyListeners();
+}
+
+/** 重新完成或開始該卷練習時移出排除清單，恢復「上次做到」追蹤 */
+export function clearAbandonedPaper(paper: string): void {
+  if (typeof window === "undefined" || !paper.trim()) return;
+  try {
+    const current = abandonedSnapshot();
+    if (!current.has(paper)) return;
+    const next = new Set(current);
+    next.delete(paper);
+    if (next.size === 0) window.localStorage.removeItem(ABANDONED_PAPERS_KEY);
+    else window.localStorage.setItem(ABANDONED_PAPERS_KEY, JSON.stringify([...next]));
+  } catch {
+    return;
+  }
   notifyListeners();
 }
 
@@ -195,6 +261,7 @@ export function clearRecentQuizzes(): void {
   try {
     window.localStorage.removeItem(CHAPTER_QUIZ_KEY);
     window.localStorage.removeItem(PAPER_QUIZ_KEY);
+    window.localStorage.removeItem(ABANDONED_PAPERS_KEY);
   } catch {
     // ignore
   }
@@ -202,5 +269,7 @@ export function clearRecentQuizzes(): void {
   cachedChapterValue = null;
   cachedPaperRaw = null;
   cachedPaperValue = null;
+  cachedAbandonedRaw = null;
+  cachedAbandonedValue = EMPTY_STRING_SET;
   notifyListeners();
 }

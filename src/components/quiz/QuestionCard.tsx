@@ -368,7 +368,24 @@ export function QuestionCard({
       )}
 
       {(!hasNoOptions || imageOnly) && (
-        <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
+        <div
+          role="radiogroup"
+          aria-label="選項"
+          onKeyDown={(e) => {
+            if ((e.key !== "ArrowDown" && e.key !== "ArrowUp") || e.altKey || e.ctrlKey || e.metaKey) return;
+            const radios = Array.from(
+              e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"], [role="checkbox"]'),
+            ).filter((el) => !el.disabled);
+            if (radios.length === 0) return;
+            const currentIdx = radios.indexOf(document.activeElement as HTMLButtonElement);
+            if (currentIdx === -1) return;
+            e.preventDefault();
+            const delta = e.key === "ArrowDown" ? 1 : -1;
+            const nextIdx = (currentIdx + delta + radios.length) % radios.length;
+            radios[nextIdx]?.focus();
+          }}
+          className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}
+        >
           {displayOrder.map((key, position) => {
             if (!imageOnly && !options[key]?.trim()) return null;
             const label = OPTION_KEYS[position];

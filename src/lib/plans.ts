@@ -605,13 +605,17 @@ export function computeNationalPlanAnalytics(
  * 2. 範圍內最新、完成度最低的一卷
  * 3. 若範圍內全部考卷都已完成則回 null
  */
-export function pickContinuePaper(analytics: NationalPlanAnalytics): ContinuePaperTarget | null {
+export function pickContinuePaper(
+  analytics: NationalPlanAnalytics,
+  options?: { excludePapers?: ReadonlySet<string> },
+): ContinuePaperTarget | null {
   const incomplete = Object.values(analytics.papers).filter(
     (p) => p.inScope && p.total > 0 && p.answered < p.total,
   );
   if (incomplete.length === 0) return null;
 
-  const started = incomplete.filter((p) => p.answered > 0);
+  const excludePapers = options?.excludePapers;
+  const started = incomplete.filter((p) => p.answered > 0 && !excludePapers?.has(p.paper));
   if (started.length > 0) {
     started.sort(
       (a, b) =>

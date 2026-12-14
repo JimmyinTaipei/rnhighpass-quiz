@@ -80,9 +80,9 @@ export function HomeFrame({
 
 /**
  * 已登入的 Dashboard 版面（md 以上是格子，手機單欄）：
- * - lg（電腦、iPad 橫向）：目標（5）｜今天做這些（7）／「這週」卡（整列，批次 27b）／弱點章節（整列）；快速前往只在手機（<md）顯示
- * - md（iPad 直向）：同上，第一列目標與今天做這些各佔一半；手機（<md）單欄，順序：今天做這些 → 目標 → 快速前往（批次 27a：手機不放數字卡與弱點章節，快速前往不用捲就看得到）
- * 沒有作答紀錄時沒有「這週」卡與弱點章節，快速前往佔滿一列。
+ * - DOM 順序與所有斷點視覺順序一致（R6-12，不使用 order-* 顛倒 Tab／讀屏順序）：
+ *   今天做這些（lg:7）→ 我的目標（lg:5）→「這週」卡（整列，md 以上）→ 弱點章節（整列，md 以上）→ 快速前往（<md）
+ * 沒有作答紀錄時沒有「這週」卡與弱點章節。
  * 各格的內容（goal、today）由呼叫端傳進來，這裡只管排版。
  */
 export function HomeDashboardView({
@@ -100,21 +100,21 @@ export function HomeDashboardView({
   const hasWeak = weak.length > 0;
   return (
     <div className="grid grid-cols-12 gap-3 md:gap-4">
-      <div className="order-2 col-span-12 flex flex-col gap-3 lg:order-1 lg:col-span-5">{goal}</div>
-      <div className="order-1 col-span-12 lg:order-2 lg:col-span-7">{today}</div>
+      <div className="col-span-12 lg:col-span-7">{today}</div>
+      <div className="col-span-12 flex flex-col gap-3 lg:col-span-5">{goal}</div>
 
       {stats && hasWeek && (
-        <div className="order-3 col-span-12 hidden md:block">
+        <div className="col-span-12 hidden md:block">
           <HomeWeekCard week={stats} />
         </div>
       )}
 
       {hasWeak && (
-        <div className="order-4 hidden md:col-span-12 md:block">
+        <div className="hidden md:col-span-12 md:block">
           <HomeWeakCard rows={weak} />
         </div>
       )}
-      <div className="order-5 col-span-12 md:hidden">
+      <div className="col-span-12 md:hidden">
         <HomeQuickLinks isLoggedIn />
       </div>
     </div>
@@ -144,10 +144,10 @@ export function HomeLoggedInSkeleton() {
   const box = "rounded-card border border-line bg-card shadow-(--shadow-dash) motion-safe:animate-pulse";
   return (
     <div aria-hidden className="grid grid-cols-12 gap-3 md:gap-4">
-      <div className={`${box} order-2 col-span-12 h-40 lg:order-1 lg:col-span-5 lg:h-56`} />
-      <div className={`${box} order-1 col-span-12 h-48 lg:order-2 lg:col-span-7 lg:h-56`} />
-      <div className={`${box} order-3 col-span-12 hidden h-24 md:block`} />
-      <div className={`${box} order-5 col-span-12 h-28`} />
+      <div className={`${box} col-span-12 h-48 lg:col-span-7 lg:h-56`} />
+      <div className={`${box} col-span-12 h-40 lg:col-span-5 lg:h-56`} />
+      <div className={`${box} col-span-12 hidden h-24 md:block`} />
+      <div className={`${box} col-span-12 h-28 md:hidden`} />
     </div>
   );
 }

@@ -80,7 +80,7 @@ import {
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
 import { Button, Card, EmptyState, FOCUS, IconButton, LinkButton, Notice, Stat, Switch, buttonClass } from "@/components/ui/primitives";
-import { Dialog, Sheet } from "@/components/ui/overlays";
+import { Dialog, Sheet, useToast } from "@/components/ui/overlays";
 import { useHideMobileTopBar } from "@/components/shell/BackOverride";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
@@ -317,6 +317,8 @@ function ChapterQuizRunnerInner({
   initialIndex = 0,
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
+  const toast = useToast();
+  const priorMistakeSet = useMemo(() => new Set(priorMistakeIds ?? []), [priorMistakeIds]);
   const viewer = useViewer();
   const effectiveUserId = isLoggedIn ? userIdProp ?? viewer.userId : null;
   const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
@@ -1226,6 +1228,10 @@ function ChapterQuizRunnerInner({
     if (lockedFeedback === null) setLockedFeedback(feedback);
     const secs = getQuestionTimer()?.freeze(question.id, at) ?? 0;
     const correct = isAnswerCorrect(question.answer, picked);
+    // R3 P1：錯題重做／今日複習答對錯題時給輕量回饋，不再無聲移出
+    if (canSave && correct && (mode === "mistakes" || mode === "review") && priorMistakeSet.has(question.id)) {
+      toast("答對了，這題已移出錯題");
+    }
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
       if (a.submitted) return prev;
@@ -1761,15 +1767,21 @@ function ChapterQuizRunnerInner({
       onClick={toggleCurrentUnsure}
       title="不確定（快捷鍵 U）"
       className={cn(
-        "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-meta whitespace-nowrap transition-colors duration-(--dur-fast) after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-['']",
+        "group -my-1.5 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center rounded-full text-meta whitespace-nowrap",
         FOCUS,
-        isCurrentUnsure
-          ? "border border-warning bg-warning-bg font-medium text-warning-ink"
-          : "border border-line bg-card text-ink hover:bg-hover",
       )}
     >
-      <HelpCircle size={14} aria-hidden />
-      不確定
+      <span
+        className={cn(
+          "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors duration-(--dur-fast)",
+          isCurrentUnsure
+            ? "border border-warning bg-warning-bg font-medium text-warning-ink"
+            : "border border-line bg-card text-ink group-hover:bg-hover",
+        )}
+      >
+        <HelpCircle size={14} aria-hidden />
+        不確定
+      </span>
     </button>
   ) : null;
 
