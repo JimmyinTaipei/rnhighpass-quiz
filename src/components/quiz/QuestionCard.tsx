@@ -1,6 +1,6 @@
 "use client";
 
-import { Explanation } from "@/components/notes/NotesProvider";
+import { Explanation, ExplanationAskAIButton } from "@/components/notes/NotesProvider";
 import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -594,6 +594,7 @@ export function QuestionCard({
                     {isShuffledDisplay ? `（原卷 ${correctInfo.original}）` : ""}
                   </span>
                 )}
+                <ExplanationAskAIButton />
               </div>
               {isShuffledDisplay && (
                 <p className="mb-2 px-3.5 text-meta text-ink-muted">詳解中的字母以原卷為準</p>

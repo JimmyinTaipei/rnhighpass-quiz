@@ -39,6 +39,7 @@
 
 ### 驗收（第一～三階段都已部署 DEV）
 - [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP Console 0 違規 → `CSP_ENFORCE = true`、公開前總驗收（A＋使用者簽核；紀錄表在工作區根目錄 `U2a實測紀錄-2026-12-13.md`）
+- [ ] `ai-ux-polish`（12-14 使用者 L-2 實測 10 項改善）：（2026-12-14 Neon：待審，分支 neon-ai-ux-polish）[製作回報](reports/report-ai-ux-polish.md)
 - [ ] 第二階段（[notes-phase-2](notes-phase-2.md)，知識庫與表格筆記）使用者驗收 → 決定發布時是否開 `kb`、`table`
 - [ ] 第三階段（[notes-phase-3](notes-phase-3.md)，自由筆記、置頂、四色、AI 轉存、空間管理）使用者驗收 → 決定是否開 `free`
 

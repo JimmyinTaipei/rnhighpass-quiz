@@ -7,6 +7,7 @@ import { Segmented } from "@/components/ui/controls";
 import dynamic from "next/dynamic";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { AI_MODELS, price, type Mode } from "@/lib/ai/config";
+import { readReplyCache, removeReplyCache, writeReplyCache } from "@/lib/ai/draft-cache";
 import { keyStatus, subscribeKey, skipNeonConfirm, rememberNeon } from "@/lib/ai/key-store";
 import { defaultQuestionFor, maxQuestion, shortcuts } from "@/lib/ai/prompt";
 import { snapshot, summary, updateUsage } from "@/lib/ai/usage";
@@ -49,14 +50,33 @@ export function AskAI(props: Props) {
   );
 }
 
+type ReplyState = Result & {
+  question: string;
+  mode: Mode;
+  warning: string;
+  cached?: boolean;
+};
+
 function Panel({ destination, uid, question, busy, full, quotaError, max, save, status }: Props & { status: string }) {
   const defaultQuestion = defaultQuestionFor(question.answer);
-  const [mode, setMode] = useState<Mode>(() => summary(snapshot(uid)).mode);
+  const [reply, setReply] = useState<ReplyState | undefined>(() => {
+    const cached = readReplyCache(uid, question.id);
+    if (!cached) return undefined;
+    return {
+      answer: cached.answer,
+      question: cached.question,
+      mode: cached.mode,
+      micro: cached.micro,
+      simulated: cached.simulated,
+      warning: "",
+      cached: true,
+    };
+  });
+  const [mode, setMode] = useState<Mode>(() => reply?.mode ?? summary(snapshot(uid)).mode);
   const [text, setText] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [remember, setRemember] = useState(false);
   const [pending, setPending] = useState(false);
-  const [reply, setReply] = useState<Result & { question: string; mode: Mode; warning: string }>();
   const current = useRef<AbortController | null>(null);
   useEffect(() => () => current.current?.abort(), []);
 
@@ -82,12 +102,30 @@ function Panel({ destination, uid, question, busy, full, quotaError, max, save, 
       result.simulated || result.micro === undefined
         ? ""
         : updateUsage(uid, { used: mode, micro: result.micro });
-    setReply({ ...result, question: asked, mode, warning });
+    if (result.answer) {
+      writeReplyCache(uid, {
+        questionId: question.id,
+        question: asked,
+        answer: result.answer,
+        mode,
+        micro: result.micro,
+        simulated: result.simulated,
+      });
+    }
+    setReply({ ...result, question: asked, mode, warning, cached: Boolean(result.answer) });
   }
 
   function close() {
+    removeReplyCache(uid, question.id);
     setReply(undefined);
     setText("");
+  }
+
+  function reask() {
+    if (!reply) return;
+    setText(reply.question);
+    setMode(reply.mode);
+    setReply(undefined);
   }
   const choices: Mode[] = ["fast", "careful"];
   return (
@@ -132,8 +170,8 @@ function Panel({ destination, uid, question, busy, full, quotaError, max, save, 
             留白時會問「{defaultQuestion}」。請勿輸入病人資料。{text.length}／{maxQuestion}
           </p>
           <div className="flex flex-wrap items-center justify-end gap-3">
-            <span className="mr-auto text-meta text-ink-muted">
-              {AI_MODELS[mode].name} · 約 NT${price(mode)}／題
+            <span className="mr-auto text-meta text-ink-muted tabular-nums">
+              {AI_MODELS[mode].name} · 約 NT${price(mode)}／題 · 約 {AI_MODELS[mode].estimatedSeconds} 秒
               {mode === "careful" ? "（需啟用付費）" : "（付費專案也會計費）"}
             </span>
             {pending && (
@@ -166,6 +204,14 @@ function Panel({ destination, uid, question, busy, full, quotaError, max, save, 
           )}
           {reply.answer && (
             <>
+              {reply.cached && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-btn bg-inset px-3 py-1.5 text-meta text-ink-muted">
+                  <span>系統自動暫存 · 尚未存入帳號筆記</span>
+                  <Button variant="plain" disabled={busy} onClick={close} className="-my-1 -mr-1">
+                    清除暫存
+                  </Button>
+                </div>
+              )}
               <p className="font-medium [overflow-wrap:anywhere]">{reply.question}</p>
               <Answer
                 destination={destination}
@@ -176,7 +222,7 @@ function Panel({ destination, uid, question, busy, full, quotaError, max, save, 
                 max={max}
                 save={save}
                 close={close}
-                retry={() => void send()}
+                reask={reask}
               />
             </>
           )}
@@ -231,12 +277,12 @@ function Panel({ destination, uid, question, busy, full, quotaError, max, save, 
 const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
 
 function Answer({
-  destination, answer, question, busy, full, max, save, close, retry,
+  destination, answer, question, busy, full, max, save, close, reask,
 }: Pick<Props, "destination" | "busy" | "full" | "max" | "save"> & {
   answer: string;
   question: string;
   close: () => void;
-  retry: () => void;
+  reask: () => void;
 }) {
   const toast = useToast();
   const content = useRef<HTMLDivElement>(null);
@@ -286,33 +332,43 @@ function Answer({
       <div ref={content} data-answer className="select-text">
         <NoteBody body={answer} />
       </div>
-      <div className="flex flex-wrap justify-end gap-x-2 gap-y-4">
-        <Button variant="plain" disabled={busy} onClick={close}>關閉</Button>
-        <Button variant="gray" disabled={busy} onClick={retry}>再問一次</Button>
-        <Button variant="gray" onClick={copy}>複製全文</Button>
-        <Button
-          variant="gray"
-          disabled={full || busy || !selected}
-          onPointerDown={(event) => event.preventDefault()}
-          onClick={() => void store(header + selected)}
-        >
-          儲存選取
-        </Button>
-        <Button
-          variant="gray"
-          disabled={full || busy}
-          onClick={() => {
-            setSelected("");
-            setEditing(true);
-          }}
-        >
-          編輯後儲存
-        </Button>
-        <AnswerTransfer destination={destination} disabled={busy || full} max={max}
-          question={question} answer={header + answer} close={close} />
-        <Button variant="primary" disabled={full || busy} loading={busy} onClick={() => void store(header + answer)}>
-          存成新筆記
-        </Button>
+      <div className="space-y-3 border-t border-line pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-meta text-ink-muted">操作這則回答</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="plain" disabled={busy} onClick={close}>關閉</Button>
+            <Button variant="gray" disabled={busy} onClick={reask}>重新提問</Button>
+            <Button variant="gray" onClick={copy}>複製全文</Button>
+          </div>
+        </div>
+        <div className="space-y-2 border-t border-line pt-3">
+          <span className="block text-meta text-ink-muted">存到筆記</span>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <Button
+              variant="gray"
+              disabled={full || busy || !selected}
+              onPointerDown={(event) => event.preventDefault()}
+              onClick={() => void store(header + selected)}
+            >
+              儲存選取
+            </Button>
+            <Button
+              variant="gray"
+              disabled={full || busy}
+              onClick={() => {
+                setSelected("");
+                setEditing(true);
+              }}
+            >
+              編輯後儲存
+            </Button>
+            <AnswerTransfer destination={destination} disabled={busy || full} max={max}
+              question={question} answer={header + answer} close={close} />
+            <Button variant="primary" disabled={full || busy} loading={busy} onClick={() => void store(header + answer)}>
+              存成新筆記
+            </Button>
+          </div>
+        </div>
       </div>
     </>
   );

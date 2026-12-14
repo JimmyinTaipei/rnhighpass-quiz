@@ -1,3 +1,5 @@
+import { clearAllReplyCaches } from "./draft-cache";
+
 export const KEY = "ai:gemini-key:v1";
 const CONFIRMED = "ai:neon-confirmed:v1";
 const CHANGED = "ai:key-changed";
@@ -21,8 +23,10 @@ function notify() {
 export function clearKey(storage?: Pick<Storage, "removeItem"> | null) {
   try {
     const target = storage === undefined ? localStorage : storage;
+    const owner = storage === undefined ? entry()?.uid : undefined;
     target?.removeItem(KEY);
     target?.removeItem(CONFIRMED);
+    clearAllReplyCaches(target, owner);
     if (storage === undefined) notify();
     return true;
   } catch {

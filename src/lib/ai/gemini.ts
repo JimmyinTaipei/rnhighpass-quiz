@@ -46,10 +46,11 @@ export function parseReply(mode: Mode, data: ResponseBody): Result {
       micro,
       error: truncated ? "已達輸出上限，還沒有產生回答，Google 仍可能計費" : "沒有取得回答，請調整問題後再試",
     };
+  const limit = AI_MODELS[mode].maxAnswerChars;
   const chars = Array.from(body);
   return {
     micro,
-    answer: chars.slice(0, 600).join("") + (truncated || chars.length > 600 ? "\n（回答過長已截斷）" : ""),
+    answer: chars.slice(0, limit).join("") + (truncated || chars.length > limit ? "\n（回答過長已截斷）" : ""),
   };
 }
 
@@ -112,7 +113,7 @@ export async function ask(
       });
       return { ...reply, simulated: true };
     }
-    const { systemInstruction, contents } = prompt(q, text);
+    const { systemInstruction, contents } = prompt(q, text, mode);
     const { id, maxOutputTokens, thinkingLevel } = AI_MODELS[mode];
     const response = await fetch(GEMINI_ORIGIN + "/v1beta/models/" + id + ":generateContent", {
       method: "POST",

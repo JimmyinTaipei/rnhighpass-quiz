@@ -31,7 +31,7 @@ export function ChapterMap({ chapterId, data, topics, trend }: ChapterMapProps) 
   const blockCount = data.blocks.reduce((n, b) => n + 1 + b.children.length, 0);
 
   return (
-    <div>
+    <div data-chapter-map>
       {trend && <ChapterTrendBar trend={trend} />}
       <p className="mb-4 text-meta text-ink-muted">
         {chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withKnowledge}/{data.blocks.length} 節有知識重點
@@ -61,10 +61,11 @@ function Block({
   return (
     <section
       id={tid ? `map-${tid}` : undefined}
+      data-map-topic={level === 2 && tid ? tid : undefined}
       className={
         level === 2
-          ? "mb-3 scroll-mt-4 rounded-card bg-inset p-4 sm:p-5"
-          : "scroll-mt-4 py-2.5 first:pt-1 last:pb-1"
+          ? "mb-3 scroll-mt-[calc(4rem+var(--chrome-top))] rounded-card bg-inset p-4 sm:p-5"
+          : "scroll-mt-[calc(4rem+var(--chrome-top))] py-2.5 first:pt-1 last:pb-1"
       }
     >
       {/* 手機上標題獨佔一行，考頻與「練這節」放下一行，長標題才不會被擠成直的 */}
