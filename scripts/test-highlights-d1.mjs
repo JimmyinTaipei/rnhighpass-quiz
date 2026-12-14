@@ -1,0 +1,163 @@
+// node scripts/test-highlights-d1.mjs — 真實 actions、權限與 migration，僅替換外部認證及 D1 binding。
+import assert from "node:assert/strict";
+import { globSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+
+const require = createRequire(import.meta.url);
+const { build } = require("../" + globSync("node_modules/.pnpm/esbuild@*/node_modules/esbuild")[0]);
+const { outputFiles } = await build({
+  stdin: {
+    contents: 'export * from "./src/lib/notes/highlights-actions"; export {deleteMyData} from "./src/lib/actions";',
+    resolveDir: process.cwd(),
+  },
+  write: false, bundle: true, platform: "node", packages: "external",
+  plugins: [{
+    name: "local-only",
+    setup(builder) {
+      builder.onLoad({ filter: /src\/lib\/dev-mode\.ts$/ }, () => ({
+        contents: 'export const DEV_MODE_COOKIE="devmode", getDevMode=async()=>session.dev;',
+      }));
+      builder.onLoad({ filter: /src\/lib\/data\.ts$/ }, () => ({
+        contents: "export const getCurrentUser=async()=>session.user, getCurrentUserStatus=async()=>null, getAnswerData=async()=>null;",
+      }));
+      builder.onLoad({ filter: /src\/lib\/supabase-server\.ts$/ }, () => ({
+        contents: "export const createClient=async()=>({auth:{getUser:async()=>({data:{user:session.user}})},rpc:session.rpc});",
+      }));
+    },
+  }],
+});
+function setup() {
+  const sql = new DatabaseSync(":memory:");
+  for (const path of globSync("database/d1-notes/migrations/*.sql").sort()) sql.exec(readFileSync(path, "utf8"));
+  const queries = [], batches = [];
+  const db = {
+    prepare(text) {
+      return { bind(...args) {
+        function run() {
+          queries.push(text);
+          return sql.prepare(text).all(...args);
+        }
+        return { first: async () => run()[0], all: async () => ({ success: true, results: run() }) };
+      }};
+    },
+    async batch(list) {
+      batches.push(list.length);
+      return Promise.all(list.map(q => q.all()));
+    },
+  };
+  const session = {
+    dev: true, user: { id: "a" },
+    rpc: async name => {
+      assert.equal(name, "delete_my_data");
+      return { data: session.user.id, error: null };
+    },
+  };
+  function device() {
+    const mod = { exports: {} };
+    function localRequire(name) {
+      if (name === "@opennextjs/cloudflare") return { getCloudflareContext: () => ({ env: { NOTES_DB: db } }) };
+      if (name === "next/cache") return { refresh() {}, revalidatePath() {} };
+      return require(name);
+    }
+    new Function("module", "require", "session", outputFiles[0].text)(mod, localRequire, session);
+    return mod.exports;
+  }
+  return { session, sql, queries, batches, device, ...device() };
+}
+const input = {
+  slug: "abg", section_id: "summary", quote: "重點", prefix: "前文", suffix: "後文",
+  color: "mint", start_offset: 2, end_offset: 4, content_hash: "0123456789abcdef",
+};
+const note = "INSERT INTO notes(id,user_id,target_type,target_id,body_gz,body_bytes,created_at,updated_at) VALUES ('n','a','kb','abg',x'00',?,1,1)";
+test("一篇一次、第二裝置讀回、換色與版本衝突", async () => {
+  const env = setup();
+  const { mark } = await env.addHighlight({ ...input, body_bytes: 1 }, "a");
+  assert(mark.body_bytes > 200);
+  assert.equal(env.queries.length, 1);
+  assert.match(env.queries[0], /INSERT INTO highlights[^]*SELECT/);
+  const second = env.device();
+  const article = await second.getArticleHighlights("abg", "a");
+  assert.equal(env.queries.length, 2);
+  assert.deepEqual(article.marks, [mark]);
+  const updated = await second.changeHighlightColor(mark, "blush", "a");
+  assert.equal(updated.mark.body_bytes, mark.body_bytes + 1);
+  assert.equal((await env.deleteHighlight(mark, "a")).reason, "conflict");
+  assert.equal((await env.getArticleHighlights("abg", "a")).marks[0].color, "blush");
+});
+test("筆記和螢光共用 1 MiB、同時搶最後空間、滿額可刪、復原重驗額度", async () => {
+  const env = setup();
+  const { mark } = await env.addHighlight(input, "a");
+  const usage = () => env.sql.prepare("SELECT bytes,count FROM note_usage WHERE user_id='a'").get();
+  assert.equal(usage().bytes, mark.body_bytes);
+  env.sql.prepare(note).run(1048576 - 2 * mark.body_bytes);
+  const both = await Promise.all([env.addHighlight(input, "a"), env.addHighlight(input, "a")]);
+  assert.equal(both.filter(r => r.ok).length, 1);
+  assert.equal(both.find(r => !r.ok).reason, "quota");
+  assert.deepEqual({ ...usage() }, { bytes: 1048576, count: 3 });
+  assert.equal((await env.changeHighlightColor(mark, "cream", "a")).ok, false);
+  assert((await env.deleteHighlight(mark, "a")).ok);
+  assert.equal(usage().bytes, 1048576 - mark.body_bytes);
+  env.sql.exec("INSERT INTO note_quota_overrides VALUES ('a',1)");
+  assert.equal((await env.addHighlight(mark, "a")).reason, "quota");
+  env.sql.exec("DELETE FROM note_quota_overrides");
+  assert((await env.addHighlight(mark, "a")).ok);
+  assert.equal(usage().bytes, 1048576);
+});
+test("靜態索引、摘要、白名單、長度與位移", async () => {
+  const env = setup();
+  for (const patch of [{ slug: "abg#summary" }, { slug: "__proto__" }, { section_id: "missing" },
+    { quote: "文".repeat(401), end_offset: 403 }, { prefix: "文".repeat(33) }, { end_offset: -1 },
+    { suffix: "文".repeat(33) }, { content_hash: "" }, { color: "red" }]) {
+    assert.equal((await env.addHighlight({ ...input, ...patch }, "a")).reason, "bad_target");
+  }
+  assert.equal(env.queries.length, 0);
+  assert((await env.addHighlight({ ...input, section_id: "_intro" }, "a")).ok);
+});
+test("未登入、非 DEV、mock、缺少或錯誤身分全數拒絕，SQL 再限本人", async () => {
+  const env = setup();
+  const { mark } = await env.addHighlight(input, "a");
+  async function denied(uid, reason) {
+    for (const r of await Promise.all([env.getArticleHighlights("abg", uid), env.addHighlight(input, uid),
+      env.changeHighlightColor(mark, "cream", uid), env.deleteHighlight(mark, uid)])) assert.equal(r.reason, reason);
+  }
+  env.session.dev = false;
+  await denied("a", "not_allowed");
+  env.session.user = null;
+  await denied("a", "not_allowed");
+  env.session.dev = true;
+  env.session.user = { id: "b" };
+  const old = process.env.SITE_MODE;
+  try {
+    process.env.SITE_MODE = "mock";
+    await denied("b", "not_allowed");
+  } finally {
+    if (old === undefined) delete process.env.SITE_MODE;
+    else process.env.SITE_MODE = old;
+  }
+  await denied("a", "account_changed");
+  await denied(undefined, "account_changed");
+  assert.equal(env.queries.length, 1);
+  assert.deepEqual((await env.getArticleHighlights("abg","b")).marks, []);
+  assert.equal((await env.changeHighlightColor(mark,"mist","b")).ok, false);
+  assert.equal((await env.deleteHighlight(mark,"b")).ok, false);
+  assert.equal(env.sql.prepare("SELECT color FROM highlights").get().color, "mint");
+});
+test("deleteMyData 本人四表同 batch，關閉功能仍清除，不動別人", async () => {
+  const env = setup();
+  await env.addHighlight(input, "a");
+  env.sql.prepare(note).run(10);
+  env.sql.exec("INSERT INTO note_quota_overrides VALUES ('a',1000)");
+  env.session.user = { id: "b" };
+  await env.addHighlight(input, "b");
+  env.session.dev = false;
+  assert.equal((await env.deleteMyData("刪除", "a")).ok, false);
+  assert.deepEqual(env.batches, []);
+  env.session.user = { id: "a" };
+  assert((await env.deleteMyData("刪除", "a")).ok);
+  assert.deepEqual(env.batches, [4]);
+  for (const table of ["notes", "highlights", "note_usage", "note_quota_overrides"])
+    assert.equal(env.sql.prepare("SELECT count(*) n FROM " + table + " WHERE user_id='a'").get().n, 0);
+  assert.equal(env.sql.prepare("SELECT user_id FROM highlights").get().user_id, "b");
+});
