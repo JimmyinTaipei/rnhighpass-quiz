@@ -63,20 +63,37 @@
 
 - [ ] D-4 後台改題同時存會互蓋（讀後整份寫回）、修改紀錄與待套用修改不在同一交易；只有站長一人，低優先
 
-## 七、外部 AI 靜態審查修正清單（12-14，共 13 項已分級）
+## 七、外部審查與 Muse 三輪黑箱測試整合修正清單（12-14 全數定案，分三包執行）
 
-### 1. 直接修（真實 Bug／效能／隱私，12-14 定案，見交辦提示詞第 1 節）
-- [ ] **P0-1**：10 題掃描附圖題（`option_a`～`d` 空但有 `images`）在練習模式／瀏覽頁無法作答 → `QuestionCard` 補純字母 `(A)`～`(D)`、`ChapterQuizRunner` 放寬快捷鍵條件
-- [ ] **P0-3**：列印元件 `PrintQuestion.tsx` 遺漏 `question.images` → 補印題幹附圖與純字母選項
-- [ ] **P1-1**：計時器每秒觸發整個作答頁 Re-render＋`ChapterQuizRunner` keydown listener 每秒重綁 → 拆獨立 `<ElapsedClock />`／`<CountdownClock />`、補 ref／依賴陣列、`sheetCells` 加 `useMemo`
-- [ ] **P1-2（12-14 定案 A）**：維持模擬考送分題一律給分、練習模式未答不算答對；僅在練習結果頁有未答題時並列顯示「已答正確率」與「作答進度（已答／總題數）」
-- [ ] **P1-5（前半）**：靜態題庫 JSON 外洩 17 筆本機路徑 `storage_path: "/Users/jimmy/..."` → 匯出腳本剔除未使用的 `storage_path` 並重跑靜態匯出
-- [ ] **P1-6**：模擬考掃描圖題誤顯示「選項尚未建檔，請先略過」＋倒數雙重 `aria-live` 衝突 → 排除有圖題目、`<header>` 倒數加 `aria-hidden="true"`
-- [ ] **P1-3**：題目附圖封裝 `<ExamImage />` 補 `onError` 破圖降級提示與 `loading="lazy"`
-- [ ] **P1-4**：補上 `src/app/(exam)/mock-exam/error.tsx` 與 `src/app/(print)/error.tsx` 獨立 Error Boundary
-- [ ] **P2-1／P2-2／P2-3／P2-4（前半）**：無詳解空狀態提示、`ArticleRenderer` `JSON.parse(labels)` 加 `try/catch`、`AnswerSheet` 未答格補 `aria-label` 與 `—`、清理 5 份未引用舊檔 `src/data/mock-exam/114-3_*.json`
+> 來源：2026-12-14 外部 AI 靜態審查（13 項）＋ Muse 三輪真機黑箱測試（1920px 桌機／500px 手機／iPhone 深色模式）。完整交辦提示詞見 [交辦提示詞.md](交辦提示詞.md) 第 1～3 節。
 
-### 2. 已涵蓋／定案不改
-- `P0-2` 模擬考初始 Payload 含 `answer`（12-14 定案不改）：自主練習站，刻意維持純靜態 0 伺服器壓力與離線／弱網秒批改
-- `P1-5（後半）` `CSP_ENFORCE = false`：已排在第五節 `L-2`（真金鑰實測 0 違規後開啟）
-- `P2-4（後半）` 封測 `X-Robots-Tag: noindex, nofollow`：已列在 `launch-plan.md` 第三節發布當天清單第 3 步移除
+### 第 1 包：`fix-core-1` 數據可信度、掃描附圖題與計時器效能（建議 Astra high／medium）
+- [ ] **Muse #1（P0）**：練習頁按瀏覽器「上一頁」時離開確認視窗自行消失、畫面退回未作答且重答重複計次 → 追查根因並修正、同場次同題冪等不重複計次
+- [ ] **Muse #2（定案 A）**：修正答題後「已練」快取未即時刷新，各處數字補上簡短口徑標示（目標範圍內／含跨章），載入中用骨架消除 `0%` 閃爍
+- [ ] **靜態 P0-1／P0-3／P1-6**：10 題掃描附圖題（`option_a`～`d` 空但有 `images`）於 `QuestionCard` 補純字母 `(A)`～`(D)`、`ChapterQuizRunner` 放寬快捷鍵、`PrintQuestion` 補印附圖與純字母、`QuestionView` 排除有圖題目不誤跳「請先略過」、模擬考 `<header>` 倒數加 `aria-hidden="true"` 消雙重 `aria-live`
+- [ ] **靜態 P1-1**：計時器抽獨立 `<ElapsedClock />`／`<CountdownClock />` 消除每秒全頁重繪；`ChapterQuizRunner` `keydown` 用 ref 補依賴陣列；`sheetCells` 加 `useMemo`
+- [ ] **靜態 P1-5 前半**：匯出腳本剔除前端未使用的 `storage_path`（清除 17 筆 `/Users/jimmy/...` 本機路徑）並重跑靜態匯出
+
+### 第 2 包：`fix-flow-2` 刷題、檢討、錯題管理與模擬考流程優化（建議 Astra medium／Neon medium）
+- [ ] **Muse #3**：練習與模擬考檢討頁補「全部／錯題／註記／未作答」篩選，未作答題可檢討且點題號格能定位展開
+- [ ] **Muse #4（定案 A）**：側欄／底欄點擊當下樂觀切換高亮＋避免雙高亮；「國考模擬」入口補點擊即時 loading 回饋
+- [ ] **Muse #5（定案 A）**：錯題管理預設改為「最近答錯的科目（或記住上次科目）」並加上 `SearchField` 搜尋框
+- [ ] **Muse #6**：歷年考題圖例同步改為科目色／完成勾號說明（移除舊粉紅／深紅文案）
+- [ ] **Muse #7**：旗幟補清楚 tooltip（「回報題目問題」）；星號收藏／取消補 toast 回饋並消除重整初幀閃爍
+- [ ] **Muse #8**：離開警告文案改白話；模擬考補「放棄本次（不計分）」＋二次確認
+- [ ] **Muse #9**：作答底欄改寫為明確格式（例：「第 2/2 題 · 尚有 1 題未答」）
+- [ ] **靜態 P1-2（定案 A）／P1-3／P1-4／P2-1～P2-4 前半**：練習結果頁有未答題時並列「已答正確率」與「作答進度」；封裝 `<ExamImage />` 補 `onError` 與 `loading="lazy"`；新增 `(exam)` 與 `(print)` `error.tsx`；無詳解提示、`ArticleRenderer` `JSON.parse` `try/catch`、`AnswerSheet` 未答格補 `aria-label` 與 `—`、刪 5 份未引用 `114-3_*.json`
+
+### 第 3 包：`fix-mobile-3` 手機真機視覺與細節收尾（建議 Neon medium）
+- [ ] **Muse #10**：搜尋頁手機科目橫捲列加右緣漸層提示；知識庫搜尋框 placeholder 縮短不截斷
+- [ ] **Muse #11**：底部導覽與作答底欄改不透明實底（解決深色模式透字），補齊頁面底部安全間距（不遮首頁頁尾）
+- [ ] **Muse #12**：統計頁補主標題、調整底部安全距不讓浮動目錄遮圖表；結果頁只留一個返回鈕；勾選框觸控熱區 ≥ 44px
+- [ ] **Muse #13 前半**：科目卡片進度條預留固定高度防 CLS 跳動；篩選頁骨架同步切換
+- [ ] **Muse #14（有效細節）**：搜尋空態補「清除條件」鈕；模擬考返回鈕固定回列表；模擬考選單頁跟隨深色模式；疾病索引檢核去重；篩選自動修正給輕量提示；還原預設不跳捲動；精簡模擬考重複資訊
+
+### 已定案不改／已涵蓋項目
+- `靜態 P0-2`（模擬考初始 Payload 含 `answer`）：自主練習站，維持純靜態 0 壓力與離線秒批改
+- `靜態 P1-5 後半`（`CSP_ENFORCE = false`）：已排在第五節 `L-2`
+- `靜態 P2-4 後半`（`noindex`）：已列在 `launch-plan.md` 發布當天第 3 步
+- `Muse #14 DEV 按鈕`：誤報（僅站長帳號可見）
+- `Muse #13 桌面 864px 寬度與收藏本 5 排膠囊`、`Muse #12 手機頂欄＋大標題`：刻意設計，維持現狀
