@@ -57,6 +57,10 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
         text: "直式平板改用底部導覽與單欄首頁避免截字、修正手機橫向捲軸，並補齊錯題答對移出提示與按鈕觸控熱區",
         href: "/",
       },
+      {
+        text: "強化個人筆記防丟稿／防覆蓋保護、模擬考存檔失敗重試，以及網路不穩時的收藏與登入狀態保護",
+        href: "/favorites",
+      },
     ],
   },
   {
