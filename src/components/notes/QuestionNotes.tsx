@@ -17,6 +17,7 @@ import type { Usage } from "@/lib/notes/quota";
 import type { Store } from "./NotesProvider";
 import { DiscardDraftDialog, DraftRescueAlert, QuotaExceededAlert, type DraftAlertKind } from "./DraftGuards";
 import { ConfirmDialog, SavedNote } from "./SavedNote";
+import type { KbPromptInput } from "@/lib/ai/kb-prompt";
 import type { Question } from "@/lib/types";
 import { AskAI } from "./AskAI";
 import { Quota } from "./Quota";
@@ -28,6 +29,7 @@ export default function QuestionNotes({
   id,
   type = "question",
   question,
+  aiInput,
   openAiSignal = 0,
   initialQuote,
   onDirtyChange,
@@ -37,14 +39,18 @@ export default function QuestionNotes({
   id: string;
   type?: NoteType;
   question?: Question;
+  aiInput?: KbPromptInput;
   openAiSignal?: number;
   initialQuote?: string;
   onDirtyChange?: (dirty: boolean) => void;
   onBusyChange?: (busy: boolean) => void;
 }) {
   const viewer = useViewer();
-  const canAsk = type === "question" && question && !store.preview && viewer.userId === store.owner &&
-    permissions(viewer).canUseAiScope("question");
+  const source = type === "question" && question ? { question }
+    : type === "kb" && id.includes("#") && aiInput?.kind === "kb_section" ? { input: aiInput }
+    : null;
+  const canAsk = source && type !== "free" && !store.preview && !viewer.loading &&
+    viewer.userId === store.owner && permissions(viewer).canUseAiScope(type);
   // 首次展開才掛載，之後只隱藏，保留進行中的請求與未存回答。
   const [aiPanel, setAiPanel] = useState<"initial" | "open" | "closed">(() =>
     openAiSignal > 0 ? "open" : "initial",
@@ -441,9 +447,9 @@ export default function QuestionNotes({
             destination={{
               owner: store.owner,
               type, target: id, notes, allowFree: permissions(viewer).canUseNotesScope("free"),
-              saved: (note, nextUsage) => store.update(id, notes.map(n => n.id === note.id ? note : n), nextUsage, type),
+              saved: (note, nextUsage) => store.update(id, note.target_type === "free" ? notes : notes.map(n => n.id === note.id ? note : n), nextUsage, type),
             }}
-            question={question}
+            {...source}
             busy={busy}
             max={usage.max}
             full={full}

@@ -41,3 +41,10 @@ for (const mock of [false, true]) {
     });
   }
 }
+
+test("正式設定僅題目 AI 公開，管理員 DEV 三種可用，考場全關", () => {
+  const admin = { userId: "admin", admin: true, devMode: true };
+  assert.deepEqual(aiScopes.map(permissions({ userId: "user", admin: false, devMode: false }, false).canUseAiScope), [true, false, false]);
+  assert.deepEqual(aiScopes.map(permissions(admin, false).canUseAiScope), [true, true, true]);
+  assert.deepEqual(aiScopes.map(permissions(admin, true).canUseAiScope), [false, false, false]);
+});

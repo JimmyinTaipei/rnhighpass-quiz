@@ -5,8 +5,9 @@ import { Button, SearchField, TextField, Select } from "@/components/ui/primitiv
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { ACCOUNT_CHANGED_NOTE_COPY, ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { getFreeChoices, transferQuestionAnswer, appendAnswerToNote } from "@/lib/notes/actions";
+import { getFreeChoices, transferAnswerToFree, appendAnswerToNote } from "@/lib/notes/actions";
 import { appendAnswer, plainNote } from "@/lib/notes/format";
+import type { AiScope } from "@/lib/ai/config";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 import { QuotaExceededAlert } from "./DraftGuards";
@@ -14,7 +15,7 @@ import { updatedAt } from "./NoteBody";
 
 export type Destination = {
   owner: string;
-  type: Note["target_type"];
+  type: AiScope;
   target: string;
   notes: Note[];
   allowFree: boolean;
@@ -83,7 +84,7 @@ export function AnswerTransfer({ destination, question, answer, max, disabled, c
         setError("");
         setOpen(true);
       }}>追加到已有筆記</Button>
-      {destination.allowFree && type === "question" && (
+      {destination.allowFree && (
         <FreeTransfer destination={destination} question={question} answer={answer} disabled={disabled} close={close} />
       )}
       <Dialog open={open} title="追加到已有筆記" onClose={() => { if (!busy) setOpen(false); }}
@@ -143,7 +144,7 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
     }
     setBusy(true);
     try {
-      const response = await getFreeChoices(destination.owner);
+      const response = await getFreeChoices(destination.type, destination.owner);
       if (!response.ok || response.owner !== destination.owner) {
         setError(
           !response.ok && response.reason === "account_changed"
@@ -173,7 +174,8 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
     setBusy(true);
     setError("");
     try {
-      const result = await transferQuestionAnswer(
+      const result = await transferAnswerToFree(
+        destination.type,
         destination.target,
         answer,
         append ? { id } : { title },
@@ -233,7 +235,7 @@ function FreeTransfer({ destination, question, answer, disabled, close }: {
               ) : <p>找不到筆記，請改用其他關鍵字或新建</p>}
             </>
           )}
-          <p>{!append && "科目沿用原題。"}保留題目連結與完整問答，並標記「AI 產生」</p>
+          <p>{!append && "科目沿用原始來源。"}保留來源連結與完整問答，並標記「AI 產生」</p>
           {error === "quota" ? (
             <QuotaExceededAlert getDraft={() => answer} draftLabel="回答" />
           ) : (

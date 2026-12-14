@@ -255,8 +255,14 @@ export function appendAnswer(body: string, answer: string) {
   return body + "\n\n---\n\n" + answer;
 }
 
-// 僅將本站固定格式的題目來源行轉成連結，其他輸入仍視為純文字。
-export function questionSource(line: Line) {
+// 只認本站三種固定來源路徑，其他輸入仍視為純文字。
+export function answerSource(line: Line) {
   if (line.prefix || line.runs.length !== 1) return null;
-  return /^來源：(https:\/\/quiz\.rnhighpass\.com\/exams\/[\w-]+\/(?:BM|FA|MS|OP|PC)#q-[\w-]+)$/.exec(line.runs[0].text)?.[1] ?? null;
+  const href = line.runs[0].text.match(/^來源：(https:\/\/quiz\.rnhighpass\.com\/\S+)$/)?.[1];
+  if (!href) return null;
+  const path = href.slice("https://quiz.rnhighpass.com".length);
+  if (/^\/exams\/[\w-]+\/(?:BM|FA|MS|OP|PC)#q-[\w-]+$/.test(path)) return { href, label: "來源題目" };
+  if (/^\/learn\/[\w%-]+#[\w%-]+$/.test(path)) return { href, label: "來源段落" };
+  if (/^\/tables\/(?:knowledge\/kb-|tbl_)[\w%-]+$/.test(path)) return { href, label: "來源表格" };
+  return null;
 }

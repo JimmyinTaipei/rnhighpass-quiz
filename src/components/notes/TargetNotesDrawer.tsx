@@ -2,7 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { NotebookPen, Plus } from "lucide-react";
-import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useViewer } from "@/components/viewer/ViewerProvider";
+import { permissions } from "@/lib/notes/permissions";
+import { sectionPromptInput } from "./highlight-dom";
 import { serializeNote } from "@/lib/notes/format";
 import { tablePairKey } from "@/lib/table-pairs";
 import type { TocNode } from "@/components/learn/toc";
@@ -72,12 +75,15 @@ export function SectionNoteButton({ id, title }: Section) {
   );
 }
 
-type PendingDrawerAction = { kind: "close" } | { kind: "switch"; id: string; draft?: string };
+type DrawerTarget = { id: string; draft?: string; aiInput?: ReturnType<typeof sectionPromptInput> };
+type PendingDrawerAction = { kind: "close" } | ({ kind: "switch" } & DrawerTarget);
 
 export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNode[]; children: ReactNode }) {
+  const contentId = useId();
+  const canAsk = permissions(useViewer()).canUseAiScope("kb");
   const { kb, table, store } = usePageNotes("kb", slug);
   const sections = useMemo(() => flatten(toc), [toc]);
-  const [selection, select] = useState<{ store: Store; id: string; draft?: string }>();
+  const [selection, select] = useState<DrawerTarget & { store: Store }>();
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [pendingAction, setPendingAction] = useState<PendingDrawerAction | null>(null);
@@ -91,12 +97,15 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
   const requestSwitch = useCallback((id: string, draft?: string) => {
     if (!store || busy) return;
     if (active === id) return;
+    const section = canAsk && sections.find(s => slug + "#" + s.id === id);
+    const article = section && document.getElementById(contentId)?.querySelector("article");
+    const aiInput = section && article ? sectionPromptInput(article, section.id, section.title) : undefined;
     if (active !== undefined && dirty) {
-      setPendingAction({ kind: "switch", id, draft });
+      setPendingAction({ kind: "switch", id, draft, aiInput });
       return;
     }
-    select({ store, id, draft });
-  }, [store, busy, active, dirty]);
+    select({ store, id, draft, aiInput });
+  }, [store, busy, active, dirty, canAsk, sections, slug, contentId]);
 
   const requestClose = useCallback(() => {
     if (busy) return;
@@ -117,7 +126,9 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
 
   return (
     <ArticleContext.Provider value={actions}>
-      <TableContext.Provider value={table ? store : null}>{children}</TableContext.Provider>
+      <TableContext.Provider value={table ? store : null}>
+        <div id={contentId} className="contents">{children}</div>
+      </TableContext.Provider>
       {actions && (
         <>
           <Sheet open={active !== undefined} title="知識庫筆記" onClose={requestClose}>
@@ -140,6 +151,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
                   store={actions.store}
                   id={active}
                   initialQuote={selection?.draft}
+                  aiInput={selection?.aiInput}
                   onDirtyChange={setDirty}
                   onBusyChange={setBusy}
                 />
@@ -188,7 +200,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
               setPendingAction(null);
               setDirty(false);
               if (action?.kind === "close") select(undefined);
-              else if (action?.kind === "switch") select({ store: actions.store, id: action.id, draft: action.draft });
+              else if (action?.kind === "switch") select({ store: actions.store, id: action.id, draft: action.draft, aiInput: action.aiInput });
             }}
           />
         </>

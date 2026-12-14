@@ -67,3 +67,13 @@ export function locateRange(slug: string, sections: Index, anchor: Anchor) {
   range.setEnd(last.node, last.offset + 1);
   return crossesExcluded(part.root, range) ? null : { range, hit, part };
 }
+
+// 只索引當次開啟的段落，沿用選字的原文邊界。沒有正文時不回退讀取整篇。
+export function sectionPromptInput(article: HTMLElement, id: string, sectionTitle: string) {
+  const root = article.querySelector<HTMLElement>(prose + '[data-hl-section="' + CSS.escape(id) + '"]');
+  if (!root || root.closest("article") !== article) return;
+  const sectionText = indexSection(root).text;
+  if (!sectionText) return;
+  const articleTitle = article.querySelector("header h1")?.textContent ?? "";
+  return { kind: "kb_section" as const, articleTitle, sectionTitle, sectionText };
+}
