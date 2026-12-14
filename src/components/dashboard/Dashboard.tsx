@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight, Flame, Tag } from "lucide-react";
-import { Badge, Card, Chip, FOCUS, ProgressBar, SectionTitle } from "@/components/ui/primitives";
+import { Badge, buttonClass, Card, Chip, FOCUS, ProgressBar, SectionTitle } from "@/components/ui/primitives";
 import { CustomPeriodForm } from "./CustomPeriodForm";
 import { CUSTOM_MAX_DAYS, WEAK_SPOT_MIN, dayInputValue, streakTone, type DashboardData, type DashboardRange } from "@/lib/dashboard";
 import { formatSeconds } from "@/lib/stats-marks";
@@ -272,21 +272,18 @@ export function Dashboard({
                   <span className="text-ink-muted tabular-nums">{t.wrongQuestions}</span>
                 </>
               );
-              // 膠囊稍微放大（批次 C 41-9）：字 text-ui、高 36px
-              const cls = "inline-flex min-h-9 items-center gap-1.5 rounded-full bg-fill px-3.5 py-1.5 text-ui text-ink";
               // 只有疾病標籤有對應頁面
               return t.type === "dz" ? (
                 <Link
                   key={`${t.type}:${t.value}`}
                   href={`/diseases/${encodeURIComponent(t.value)}`}
-                  className={cn(cls, "no-underline transition-colors duration-(--dur-fast) hover:bg-hover", FOCUS)}
+                  className={buttonClass({ variant: "soft", size: "lg" })}
                 >
                   {chip}
+                  <ChevronRight size={14} aria-hidden />
                 </Link>
               ) : (
-                <span key={`${t.type}:${t.value}`} className={cls}>
-                  {chip}
-                </span>
+                <Badge key={`${t.type}:${t.value}`}>{chip}</Badge>
               );
             })}
           </div>

@@ -1,3 +1,4 @@
+import { subjectGroup } from "../subject-groups";
 import { cache } from "react";
 import { getTopDiseaseTags } from "./disease-tags";
 import { isMockGroupId, type MockGroupId, type PaperKey } from "../mock-exam/labels";
@@ -553,11 +554,13 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
         if (excludeChapterId !== null && cid === excludeChapterId) continue;
         const ch = chapterById.get(cid);
         if (!ch) continue;
+        const subject = subjectById.get(ch.subject_id);
         list.push({
           id: ch.id,
           chapter_no: ch.chapter_no,
           title: ch.title,
-          subjectName: subjectById.get(ch.subject_id)?.name ?? "",
+          subjectName: subject?.name ?? "",
+          group: subject && subjectGroup(subject),
         });
       }
       if (list.length > 0) {

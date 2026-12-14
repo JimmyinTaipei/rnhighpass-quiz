@@ -11,6 +11,7 @@ import { ArrowLeft, ChevronRight, History, Search, SlidersHorizontal, X } from "
 import { backToPreviousPage, shouldShowSearchBack } from "@/lib/nav-history";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { NativeSelect } from "@/components/ui/NativeSelect";
 import { Tabs } from "@/components/ui/controls";
 import { Badge, Chip, Button, Checkbox, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
 import { searchInputClass } from "@/lib/ui";
@@ -619,7 +620,7 @@ function FilterSelect({ label, value, onChange, children, className, disabled }:
   return (
     <label className={cn("flex flex-col gap-1 text-meta text-ink", disabled && "opacity-50", className)}>
       {label}
-      <select value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-base text-ink-strong">{children}</select>
+      <NativeSelect value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>{children}</NativeSelect>
     </label>
   );
 }

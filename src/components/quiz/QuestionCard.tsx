@@ -336,11 +336,8 @@ export function QuestionCard({
               第 {listNumber} 題
             </span>
           )}
-          <span
-            aria-hidden={listNumber !== undefined ? true : undefined}
-            className="rounded-full bg-fill px-2.5 py-0.5 text-meta font-medium text-ink"
-          >
-            {question.source_text}
+          <span aria-hidden={listNumber !== undefined ? true : undefined}>
+            <Badge className="whitespace-normal">{question.source_text}</Badge>
           </span>
           {unsureBadge && <Badge tone={unsureMuted ? "neutral" : "warning"}>不確定</Badge>}
         </div>
@@ -513,6 +510,7 @@ export function QuestionCard({
                     {otherChapters.map((c) => (
                       <Link
                         key={c.id}
+                        data-group={c.group ?? "none"}
                         href={`/chapters/${c.id}`}
                         className={`${LINK_PILL} bg-(--surface-row) text-ink hover:bg-subj-light hover:text-subj-ink`}
                       >

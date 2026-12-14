@@ -55,7 +55,7 @@ export function ChapterAccuracyList({ rows }: { rows: ChapterAccuracyRow[] }) {
                 FOCUS,
               )}
             >
-              <span className="truncate text-ui text-ink-strong">{r.label}</span>
+              <span className="truncate border-l-2 border-subj-accent pl-2 text-ui text-ink-strong">{r.label}</span>
               <div className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
                 <ProgressBar
                   value={r.answered}

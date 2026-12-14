@@ -1,5 +1,7 @@
 "use client";
 
+import { groupSubjects } from "@/lib/subject-groups";
+
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDays, Trash2 } from "lucide-react";
@@ -350,15 +352,19 @@ function SchoolPlanFormInner({
               <option value="" disabled>
                 請選擇科目
               </option>
-              {subjects.map((s) => {
-                const n = counts?.bySubject.get(s.id);
-                return (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                    {n != null ? `（${n} 題）` : ""}
-                  </option>
-                );
-              })}
+              {groupSubjects(subjects).map((group) => (
+                <optgroup key={group.id} label={group.label}>
+                  {group.subjects.map((s) => {
+                    const n = counts?.bySubject.get(s.id);
+                    return (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                        {n != null ? `（${n} 題）` : ""}
+                      </option>
+                    );
+                  })}
+                </optgroup>
+              ))}
             </Select>
 
             {subjectError && (

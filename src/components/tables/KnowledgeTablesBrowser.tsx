@@ -69,11 +69,12 @@ export function KnowledgeTablesBrowser({
   }, [q, sys, cat]);
 
   const terms = useMemo(() => queryTerms(q), [q]);
-  const autoOpen = terms.length > 0;
-  // 有沒有篩選文字切換時，手動展開／收起的紀錄作廢（在 render 中調整 state，不用 effect）
-  const [prevAutoOpen, setPrevAutoOpen] = useState(autoOpen);
-  if (prevAutoOpen !== autoOpen) {
-    setPrevAutoOpen(autoOpen);
+  const autoOpen = terms.length > 0 || !!sys || !!cat;
+  // 只在換篩選條件時重置手動開合，翻頁時保留。
+  const filterKey = JSON.stringify([terms, sys, cat]);
+  const [previousFilter, setPreviousFilter] = useState(filterKey);
+  if (previousFilter !== filterKey) {
+    setPreviousFilter(filterKey);
     setToggled(new Set());
   }
   const isOpen = (slug: string) => toggled.has(slug) !== autoOpen;

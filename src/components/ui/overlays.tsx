@@ -231,13 +231,15 @@ export function Menu({ label, items, children, align = "end" }: { label: string;
   }, [open, close]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!open) return;
     if (e.key === "Escape") {
+      e.preventDefault();
       e.stopPropagation();
       close(true);
       return;
     }
     if (e.key === "Tab") {
-      close(false);
+      close(true);
       return;
     }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;

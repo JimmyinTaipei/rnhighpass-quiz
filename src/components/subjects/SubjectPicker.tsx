@@ -27,8 +27,8 @@ type SubjectPickerProps = (
 };
 
 /**
- * 科目選擇器：依五大類分組的一排小方塊，每塊顯示數字。
- * 錯題管理、收藏本、統計、比較表共用。每一塊掛 data-group，顏色跟著科目類別走。
+ * 分組選科。伺服器頁面傳 hrefFor，客戶端本地單選傳 onChange。
+ * 同名 radio 跨五組提供單一 Tab 停靠點與原生方向鍵操作。
  */
 export function SubjectPicker({ subjects, counts, selected, hrefFor, onChange, chapterCounts, unit = "題", pill = false, asSelect = false, responsive = false, className }: SubjectPickerProps) {
   const radioName = useId();

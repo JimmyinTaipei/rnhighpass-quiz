@@ -60,7 +60,11 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
     byChapter.set(q.primary_chapter_id, (byChapter.get(q.primary_chapter_id) ?? 0) + 1);
   }
   const chapterRows = [...byChapter.entries()]
-    .map(([id, count]) => ({ chapter: chapterById.get(id), count }))
+    .map(([id, count]) => {
+      const chapter = chapterById.get(id);
+      const subject = chapter && subjectById.get(chapter.subject_id);
+      return { chapter, count, subject };
+    })
     .filter((r) => r.chapter)
     .sort((a, b) => b.count - a.count);
 
@@ -108,9 +112,10 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
               {questionCountText("S8", questions.length)}・各章分佈
             </SectionTitle>
             <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-              {chapterRows.map(({ chapter, count }) => (
+              {chapterRows.map(({ chapter, count, subject }) => (
                 <Link
                   key={chapter!.id}
+                  data-group={subject ? subjectGroup(subject) : "none"}
                   href={`/chapters/${chapter!.id}`}
                   className={cn(
                     "flex items-center justify-between gap-2 rounded-card bg-inset p-3 text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
@@ -119,7 +124,7 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
                 >
                   <span className="min-w-0">
                     <span className="block text-meta text-ink-muted">
-                      {subjectById.get(chapter!.subject_id)?.name ?? chapter!.subject_id}
+                      {subject?.name ?? chapter!.subject_id}
                     </span>
                     <span className="block font-medium text-subj-deep">
                       {chapter!.chapter_no} {chapter!.title}

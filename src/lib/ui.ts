@@ -8,7 +8,7 @@ export const LINK_PILL =
   "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 py-1 text-meta font-medium transition-colors duration-(--dur-fast) after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-deep";
 
 /** 使用者選定的原生白底選單，與 UI 對照庫共用。 */
-export const nativeSelectClass = "min-h-11 w-full min-w-0 appearance-none rounded-btn border border-card-border bg-card py-2 pr-9 pl-3 text-base text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50";
+export const nativeSelectClass = "min-h-(--tap) w-full min-w-0 appearance-none rounded-btn border border-line-strong bg-card py-2 pr-9 pl-3 text-base text-ink-strong focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-blue-deep disabled:cursor-not-allowed disabled:bg-hover disabled:text-ink-muted";
 
 // 寫成字串常數而不是元件：呼叫端可能是 <Link>、<button> 或 <a>，直接接 className 最簡單。
 

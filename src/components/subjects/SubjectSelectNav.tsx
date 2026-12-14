@@ -9,8 +9,7 @@ export interface SubjectSelectGroup {
 }
 
 /**
- * 科目下拉選單（單選、選項多 → 下拉，批次 B 共通原則 1）。選了就用網址切換，和 SubjectPicker 的膠囊同一套連結。
- * 由 SubjectPicker 的 asSelect 使用；分組標題用 optgroup。
+ * SubjectPicker 下拉版與膠囊共用選項。刷題與趨勢交給 onChange，導覽使用各選項的 href。
  */
 export function SubjectSelectNav({
   groups,

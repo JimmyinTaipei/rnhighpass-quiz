@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/NativeSelect";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { updateReportStatus } from "@/lib/actions";
@@ -67,10 +68,10 @@ export function ReportAdminRow({
         </p>
       ) : (
         <div className="flex flex-wrap items-start gap-2">
-          <select
+          <NativeSelect
             value={status}
             onChange={(e) => setStatus(e.target.value as ReportStatus)}
-            className="rounded-btn border border-card-border bg-card px-2 py-1.5 text-xs"
+            density="compact"
             aria-label="處理狀態"
           >
             {ADMIN_SETTABLE_REPORT_STATUSES.map((s) => (
@@ -78,7 +79,7 @@ export function ReportAdminRow({
                 {REPORT_STATUS_LABELS[s]}
               </option>
             ))}
-          </select>
+          </NativeSelect>
           <input
             value={note}
             onChange={(e) => setNote(e.target.value)}
