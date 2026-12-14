@@ -117,12 +117,12 @@ function makeState(
   assert.equal(isProtectedPath("/learn"), false);
 }
 
-// 6. 導覽分區、手機三格分段切換、返回鍵與標題
+// 6. 導覽分區、批次 30 手機分段切換、返回鍵與標題
 {
   const practice = NAV_SECTIONS.find((s) => s.key === "practice");
   assert.deepEqual(
     practice?.items.map((i) => `${i.label}:${i.href}`),
-    ["刷題:/quiz", "國考模擬:/mock-exam", "錯題管理:/mistakes"],
+    ["刷題:/quiz", "國考模擬:/mock-exam"],
   );
   const me = NAV_SECTIONS.find((s) => s.key === "me");
   assert.deepEqual(
@@ -130,6 +130,7 @@ function makeState(
     [
       "考試目標:/plan",
       "收藏本:/favorites",
+      "錯題管理:/mistakes",
       "做題統計:/stats",
       "更多＆設定:/settings",
     ],
@@ -137,18 +138,20 @@ function makeState(
   assert.equal(sectionOf("/report"), "me");
   assert.equal(sectionOf("/privacy"), "me");
   assert.deepEqual(
-    segmentsFor("/mistakes")?.map((i) => i.label),
-    ["刷題", "國考模擬", "錯題管理"],
+    segmentsFor("/quiz")?.map((i) => i.label),
+    ["刷題", "國考模擬"],
   );
   assert.equal(segmentsFor("/favorites"), null);
-  assert.equal(sectionOf("/mistakes"), "practice");
+  assert.equal(segmentsFor("/mistakes"), null);
+  assert.equal(sectionOf("/mistakes"), "me");
+  assert.equal(sectionOf("/quiz/review"), "me");
   assert.equal(sectionOf("/favorites"), "me");
   assert.equal(activeItemHref("/mistakes"), "/mistakes");
   assert.equal(activeItemHref("/favorites"), "/favorites");
   assert.equal(activeItemHref("/quiz/review"), "/mistakes");
   assert.deepEqual(parentOf("/favorites"), { href: "/me", label: "我的" });
   assert.deepEqual(parentOf("/quiz/review"), { href: "/mistakes", label: "錯題管理" });
-  assert.equal(parentOf("/mistakes"), null);
+  assert.deepEqual(parentOf("/mistakes"), { href: "/me", label: "我的" });
   assert.equal(titleOf("/mistakes"), "錯題管理");
   assert.equal(titleOf("/favorites"), "收藏本");
 }
