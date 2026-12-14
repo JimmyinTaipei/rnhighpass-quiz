@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useFavoriteSystem } from "./useFavoriteSystem";
 import { Table2 } from "lucide-react";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
@@ -32,7 +33,6 @@ export function TableFavoriteList({
   syncWithFavorites?: boolean;
 }) {
   const favorites = useFavorites();
-  const [selectedSystem, setSelectedSystem] = useState("");
 
   const visible = items.filter(
     (item) =>
@@ -64,6 +64,7 @@ export function TableFavoriteList({
       return a.name.localeCompare(b.name, "zh-Hant");
     });
   }, [visible, systemOrder]);
+  const [effectiveSystem, setSelectedSystem] = useFavoriteSystem(systemSections);
 
   if (!visible.length) {
     return (
@@ -81,8 +82,6 @@ export function TableFavoriteList({
     );
   }
 
-  const effectiveSystem =
-    selectedSystem && systemSections.some((s) => s.key === selectedSystem) ? selectedSystem : "";
   const dropdownOptions = systemSections.map((s) => ({
     key: s.key,
     name: s.name,

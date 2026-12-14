@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useFavoriteSystem } from "./useFavoriteSystem";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
@@ -32,7 +33,6 @@ export function KnowledgeFavoriteList({
   syncWithFavorites?: boolean;
 }) {
   const favorites = useFavorites();
-  const [selectedSystem, setSelectedSystem] = useState("");
 
   const isVisible = (target: string) =>
     !syncWithFavorites ||
@@ -82,6 +82,7 @@ export function KnowledgeFavoriteList({
       return a.name.localeCompare(b.name, "zh-Hant");
     });
   }, [visibleGroups, visibleMissing, systemOrder]);
+  const [effectiveSystem, setSelectedSystem] = useFavoriteSystem(systemSections);
 
   if (visibleGroups.length === 0 && visibleMissing.length === 0) {
     return (
@@ -99,8 +100,6 @@ export function KnowledgeFavoriteList({
     );
   }
 
-  const effectiveSystem =
-    selectedSystem && systemSections.some((s) => s.key === selectedSystem) ? selectedSystem : "";
   const totalCount = visibleGroups.length + visibleMissing.length;
   const dropdownOptions = systemSections.map((s) => ({
     key: s.key,

@@ -1,3 +1,4 @@
+import type { ExamGroupId } from "../subject-groups";
 import type { MockGroupId, PaperKey } from "../mock-exam/labels";
 import type { MockQuestionData } from "@/data/mock-exam";
 import type { SittingFilter } from "../sitting-filter";
@@ -28,6 +29,7 @@ export interface ChapterRef {
   chapter_no: string;
   title: string;
   subjectName: string;
+  group?: ExamGroupId;
 }
 
 export interface DiseaseTagSummary {

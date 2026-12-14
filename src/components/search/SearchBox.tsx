@@ -12,6 +12,7 @@ import {
   searchParameters,
   type SearchScope,
 } from "@/lib/search";
+import { searchInputClass } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
 export type { SearchScope } from "@/lib/search";
@@ -80,7 +81,7 @@ export function SearchBox({
                 ? "搜尋知識庫：疾病、藥物、檢驗…"
                 : `搜尋知識庫、考古題，或輸入題號（例：${SOURCE_EXAMPLE}）`
             }
-            className="min-h-(--tap) w-full rounded-btn border border-line-strong bg-card py-2 pr-10 pl-10 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 [&::-webkit-search-cancel-button]:hidden"
+            className={searchInputClass}
           />
           {value && (
             <button

@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { questionCountText } from "@/lib/question-sets";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Filter, Stethoscope, X } from "lucide-react";
+import { ChevronDown, Stethoscope } from "lucide-react";
 import { filterDiseaseTags, loadDiseaseTags, type DiseaseTagRow } from "@/lib/disease-tag-index";
 import { clampSearchQuery, SEARCH_QUERY_MAX_CHARS, SEARCH_QUERY_TOO_LONG_COPY } from "@/lib/search";
-import { Button } from "@/components/ui/primitives";
+import { Button, SearchField } from "@/components/ui/primitives";
 import { BackButton } from "@/components/shell/TitleBack";
 import type { DiseaseTagSummary } from "@/lib/data";
 
@@ -103,7 +103,6 @@ const COUNT_SECTIONS = [
 
 /** 電腦與手機共用側欄內容，各自保有搜尋和展開狀態；也供 `/diseases` 索引頁使用。 */
 export function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; current: string }) {
-  const inputId = useId();
   const composing = useRef(false);
   const listHeading = useRef<HTMLHeadingElement>(null);
   const [text, setText] = useState("");
@@ -150,39 +149,20 @@ export function DiseaseListBody({ tags, current }: { tags: DiseaseTagSummary[]; 
         <span className="min-w-0 flex-1 truncate">依疾病瀏覽</span>
       </div>
 
-      <div className="relative mb-1.5">
-        <label htmlFor={inputId} className="sr-only">篩選疾病</label>
-        <Filter size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-ink-muted" />
-        <input
-          id={inputId}
-          type="search"
-          enterKeyHint="search"
-          autoComplete="off"
-          data-max-chars={SEARCH_QUERY_MAX_CHARS}
-          value={text}
-          placeholder="篩選疾病"
-          onFocus={ensureLoaded}
-          onChange={(e) => typed(e.target.value)}
-          onCompositionStart={() => { composing.current = true; }}
-          onCompositionEnd={(e) => { composing.current = false; typed(e.currentTarget.value); }}
-          className="min-h-9 w-full rounded-btn border border-line-strong bg-card py-1.5 pr-8 pl-8 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 md:text-ui [&::-webkit-search-cancel-button]:hidden"
-        />
-        {text && (
-          <button
-            type="button"
-            aria-label="清除篩選"
-            onClick={() => { setText(""); setTruncated(false); }}
-            className="absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-hover"
-          >
-            <X size={14} aria-hidden />
-          </button>
-        )}
-      </div>
-      {searching && result && (
-        <p role="status" className="mb-1.5 px-2 text-meta text-ink-muted tabular-nums">
-          共 {(result.shown.length + result.more).toLocaleString("zh-TW")} 筆
-        </p>
-      )}
+      <SearchField
+        className="mb-1.5"
+        label="篩選疾病"
+        autoComplete="off"
+        data-max-chars={SEARCH_QUERY_MAX_CHARS}
+        value={text}
+        placeholder="篩選疾病"
+        onFocus={ensureLoaded}
+        onChange={(e) => typed(e.target.value)}
+        onCompositionStart={() => { composing.current = true; }}
+        onCompositionEnd={(e) => { composing.current = false; typed(e.currentTarget.value); }}
+        onClear={() => { setText(""); setTruncated(false); }}
+        countText={searching && result && `共 ${(result.shown.length + result.more).toLocaleString("zh-TW")} 筆`}
+      />
       {truncated && (
         <p role="status" className="px-2 pb-1 text-meta text-warning-ink">
           {SEARCH_QUERY_TOO_LONG_COPY}

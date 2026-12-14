@@ -41,6 +41,7 @@ export function SystemDropdown({
 }: SystemDropdownProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const listId = useId();
   const activeOption = value ? options.find((o) => o.key === value) : null;
   const activeLabel = activeOption ? activeOption.name : "全部";
@@ -50,29 +51,47 @@ export function SystemDropdown({
     const onPointerDown = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    rootRef.current?.querySelector<HTMLElement>('[role="option"][aria-selected="true"]')?.focus();
     document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
+    return () => document.removeEventListener("mousedown", onPointerDown);
   }, [open]);
 
   const choose = (key: string) => {
-    onChange(key);
     setOpen(false);
+    trigger.current?.focus();
+    onChange(key);
   };
 
   return (
-    <div ref={rootRef} className={cn("relative", className)}>
+    <div
+      ref={rootRef}
+      className={cn("relative", className)}
+      onKeyDown={(e) => {
+        if (open && (e.key === "Escape" || e.key === "Tab")) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          setOpen(false);
+          trigger.current?.focus();
+          return;
+        }
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        if (!open) return setOpen(true);
+        const items = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="option"]')];
+        const i = items.indexOf(document.activeElement as HTMLElement);
+        const next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1
+          : (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next]?.focus();
+      }}
+    >
       <button
+        ref={trigger}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
         onClick={() => setOpen((v) => !v)}
         className={cn(
           "inline-flex min-h-(--tap) w-full items-center justify-between gap-2 rounded-btn border border-line-strong bg-card px-3 text-ui text-ink-strong transition-colors duration-(--dur-fast) hover:bg-hover sm:w-auto sm:min-w-44",
@@ -100,35 +119,21 @@ export function SystemDropdown({
           aria-label={`${prefix}篩選`}
           className="ui-pop absolute left-0 z-30 mt-1 max-h-80 w-full min-w-56 max-w-[calc(100vw-2rem)] origin-top-left overflow-y-auto rounded-card border border-line bg-card p-1.5 shadow-pop sm:w-64"
         >
-          <li role="option" aria-selected={value === ""}>
-            <button
-              type="button"
-              onClick={() => choose("")}
-              className={cn(
-                "flex min-h-10 w-full items-center gap-2 rounded-btn px-2.5 py-1.5 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
-                FOCUS,
-                value === "" ? "bg-blue-light font-semibold text-blue-ink" : "text-ink-strong",
-              )}
-            >
-              <span className="min-w-0 flex-1 truncate">全部</span>
-              <span className="shrink-0 text-meta font-normal text-ink-muted tabular-nums">
-                {totalCount.toLocaleString("zh-TW")} {unit}
-              </span>
-              {value === "" && <Check size={15} aria-hidden className="shrink-0 text-blue-deep" />}
-            </button>
-          </li>
-
-          {options.map((opt) => {
+          {[{ key: "", name: "全部", count: totalCount }, ...options].map((opt) => {
             const selected = value === opt.key;
             const empty = opt.count === 0;
             return (
-              <li key={opt.key} role="option" aria-selected={selected}>
+              <li key={opt.key} role="none">
                 <button
                   type="button"
+                  role="option"
+                  aria-selected={selected}
+                  tabIndex={-1}
                   onClick={() => choose(opt.key)}
                   className={cn(
                     "flex min-h-10 w-full items-center gap-2 rounded-btn px-2.5 py-1.5 text-left text-ui transition-colors duration-(--dur-fast) hover:bg-hover",
                     FOCUS,
+                    "focus-visible:-outline-offset-2",
                     selected
                       ? "bg-blue-light font-semibold text-blue-ink"
                       : empty

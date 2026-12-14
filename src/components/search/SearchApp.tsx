@@ -11,7 +11,10 @@ import { ArrowLeft, ChevronRight, History, Search, SlidersHorizontal, X } from "
 import { backToPreviousPage, shouldShowSearchBack } from "@/lib/nav-history";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { Badge, Button, Checkbox, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
+import { NativeSelect } from "@/components/ui/NativeSelect";
+import { Tabs } from "@/components/ui/controls";
+import { Badge, Chip, Button, Checkbox, ProgressBar, FOCUS, Notice, buttonClass } from "@/components/ui/primitives";
+import { searchInputClass } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { scopeRangeLabel } from "@/lib/global-scope";
 import { usePreferences } from "@/lib/preferences";
@@ -381,7 +384,7 @@ export function SearchApp({
               onCompositionStart={() => { composing.current = true; }}
               onCompositionEnd={(e) => { composing.current = false; typed(e.currentTarget.value); }}
               placeholder={subject ? `搜尋${subjectName.get(subject)}的題目與表格…` : "輸入關鍵字或題號"}
-              className="min-h-(--tap) w-full rounded-btn border border-line-strong bg-card py-2 pr-10 pl-10 text-base text-ink-strong placeholder:text-ink-muted focus:border-blue-accent focus:outline-none focus:ring-2 focus:ring-blue-accent/30 [&::-webkit-search-cancel-button]:hidden"
+              className={searchInputClass}
             />
             {text && (
               <button
@@ -414,30 +417,34 @@ export function SearchApp({
       )}
 
       {/* 科目膠囊＋各科命中數 */}
-      <nav ref={pills} aria-label="科目範圍" className="no-scrollbar -mx-4 mt-4 overflow-x-auto overflow-y-hidden px-4 pb-1">
+      <nav ref={pills} aria-label="科目範圍" className="no-scrollbar relative -mx-4 mt-4 overflow-x-auto overflow-y-hidden px-4 py-1.5">
         <div className="flex w-max gap-2">
-          <SubjectPill selected={!subject} onClick={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</SubjectPill>
+          <Chip selected={!subject} onToggle={() => changeSubject("")} count={hasQuery && results && search.complete && !subject ? grandTotal : undefined}>全部科目</Chip>
           {searchMeta.subjects.map(([id, name]) => (
-            <SubjectPill key={id} selected={subject === id} onClick={() => changeSubject(id)} count={hasQuery && search.complete && results ? results.bySubject[id] : undefined}>{name}</SubjectPill>
+            <Chip key={id} selected={subject === id} onToggle={() => changeSubject(id)} count={hasQuery && search.complete && results ? results.bySubject[id] : undefined}>{name}</Chip>
           ))}
         </div>
       </nav>
 
       {/* 分類標籤＋命中數(維持一頁多類) */}
-      <div className="mt-3 border-b border-line">
-        <div role="tablist" aria-label="內容種類" className="no-scrollbar -mb-px flex gap-1 overflow-x-auto overflow-y-hidden">
-          {[{ key: "all" as SearchScope, label: "全部" }, ...kinds].map((k) => {
-            const on = scope === k.key;
-            const n = k.key === "all" ? grandTotal : count(k.key as Kind);
-            return (
-              <button key={k.key} type="button" role="tab" aria-selected={on} onClick={() => changeScope(k.key)} className={cn("inline-flex min-h-(--tap) shrink-0 items-center gap-1.5 border-b-2 px-3 text-ui whitespace-nowrap transition-colors duration-(--dur-fast)", FOCUS, "focus-visible:-outline-offset-2", on ? "border-blue-accent font-semibold text-blue-deep" : "border-transparent text-ink-muted hover:text-ink-strong")}>
-                {k.label}
-                {hasQuery && search.complete && results && <span className={cn("tabular-nums text-meta", on ? "text-blue-deep" : "text-ink-muted")}>{n.toLocaleString()}</span>}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <Tabs<SearchScope>
+        className="mt-3"
+        label="內容種類"
+        idPrefix="search-kind"
+        value={scope}
+        onChange={changeScope}
+        tabs={[{ key: "all" as const, label: "全部" }, ...kinds].map((k) => ({
+          value: k.key,
+          label: <>
+            {k.label}
+            {hasQuery && search.complete && results && (
+              <span className="ml-1.5 text-meta tabular-nums">
+                {(k.key === "all" ? grandTotal : count(k.key)).toLocaleString()}
+              </span>
+            )}
+          </>,
+        }))}
+      />
 
       {/* 更多篩選：三欄（知識庫、考古題、表格），順序和上方分頁一致，每欄放自己的條件 */}
       <details className="group/filters mt-3" open={filtersActive || undefined}>
@@ -546,7 +553,7 @@ export function SearchApp({
 
       {search.error && <Notice tone="incorrect" className="mt-4" action={<button type="button" className={buttonClass({ variant: "plain" })} onClick={() => { setQ(""); setTimeout(() => setQ(text), 0); }}>重試</button>}>部分搜尋資料下載失敗（{search.error}），結果可能不完整</Notice>}
 
-      <div className="mt-5 flex-1">
+      <div role="tabpanel" aria-labelledby={`search-kind-${scope}`} className="mt-5 flex-1">
         {!hasQuery && <EmptyHelp recent={recent} onPick={(k) => { const c = clampSearchQuery(k); setText(c.value); setQ(c.value); setQueryTruncated(c.truncated); }} onClear={() => { setRecent([]); writeStorage("local", RECENT_KEY, null); }} />}
         {/* 首次下載搜尋包期間以單一載入區塊取代分批插入結果區，避免進度條消失與知識庫插在考古題上方造成大幅 CLS（H-1） */}
         {isInitialLoading && (
@@ -600,20 +607,6 @@ function SearchLoadingPanel({ done, total }: { done: number; total: number }) {
   );
 }
 
-function SubjectPill({ selected, onClick, count, children }: { selected: boolean; onClick: () => void; count?: number; children: ReactNode }) {
-  return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={cn(
-      "relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-meta whitespace-nowrap transition-colors duration-(--dur-fast)",
-      FOCUS,
-      selected ? "bg-blue-deep font-medium text-on-deep" : "border border-line bg-card text-ink hover:bg-hover",
-      count === 0 && !selected && "text-ink-muted",
-    )}>
-      {children}
-      {count != null && <span className={cn("tabular-nums", selected ? "text-on-deep" : "text-ink-muted")}>{count.toLocaleString()}</span>}
-    </button>
-  );
-}
-
 function FieldCheckboxes({ legend, disabled, children }: { legend: string; disabled?: boolean; children: ReactNode }) {
   return (
     <fieldset disabled={disabled} className="flex flex-col gap-1">
@@ -627,7 +620,7 @@ function FilterSelect({ label, value, onChange, children, className, disabled }:
   return (
     <label className={cn("flex flex-col gap-1 text-meta text-ink", disabled && "opacity-50", className)}>
       {label}
-      <select value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} className="min-h-9 rounded-btn border border-line bg-card px-2 text-base text-ink-strong">{children}</select>
+      <NativeSelect value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>{children}</NativeSelect>
     </label>
   );
 }

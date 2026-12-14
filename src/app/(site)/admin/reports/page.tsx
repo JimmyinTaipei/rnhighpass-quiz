@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Chip } from "@/components/ui/primitives";
 import { notFound } from "next/navigation";
 import { getDevMode } from "@/lib/dev-mode";
 import { getAllReports, getQuestionsByIds } from "@/lib/data";
@@ -35,17 +35,13 @@ export default async function AdminReportsPage(props: PageProps<"/admin/reports"
         <h1 className="mb-4 text-2xl font-bold text-deep">回報管理</h1>
         <div className="mb-6 flex flex-wrap gap-2">
           {filters.map((f) => (
-            <Link
+            <Chip
               key={f.key}
               href={`/admin/reports?status=${f.key}`}
-              className={`rounded-full border px-3 py-1 text-xs ${
-                (status ?? "all") === f.key
-                  ? "border-subj-accent bg-subj-light font-medium text-subj-ink"
-                  : "border-card-border text-ink"
-              }`}
+              selected={(status ?? "all") === f.key}
             >
               {f.label}
-            </Link>
+            </Chip>
           ))}
         </div>
         {reports.length === 0 ? (

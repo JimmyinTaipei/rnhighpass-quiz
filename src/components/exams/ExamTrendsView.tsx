@@ -10,9 +10,9 @@ import {
   Card,
   FOCUS,
   SectionTitle,
-  Select,
+  buttonClass,
 } from "@/components/ui/primitives";
-import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER } from "@/lib/subject-groups";
+import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import {
   classifySubjectQuadrants,
   computeChapterRangeMetrics,
@@ -219,14 +219,6 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
     }
   };
 
-  const groupedSubjects = useMemo(() => {
-    return EXAM_GROUP_ORDER.map((gid) => ({
-      id: gid,
-      label: EXAM_GROUP_LABELS[gid],
-      subjects: subjectMetrics.filter((m) => m.subject.examGroupId === gid),
-    })).filter((g) => g.subjects.length > 0);
-  }, [subjectMetrics]);
-
   const activeSubjectMetric = useMemo(
     () => subjectMetrics.find((m) => m.subject.id === selectedSubjectId) ?? subjectMetrics[0],
     [subjectMetrics, selectedSubjectId],
@@ -335,10 +327,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
             <a
               key={item.href}
               href={item.href}
-              className={cn(
-                "inline-flex min-h-8 items-center rounded-full border border-line bg-card px-3 py-1 text-meta font-medium text-ink transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong",
-                FOCUS,
-              )}
+              className={buttonClass({ variant: "gray", size: "lg" })}
             >
               {item.label}
             </a>
@@ -364,67 +353,14 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
 
         {/* 選一科：手機分組下拉、桌機五大類分組膠囊（元件橫向比較規則） */}
         <div className="mb-3 space-y-3">
-          <div className="sm:hidden">
-            <Select
-              label="選擇科目"
-              value={activeSubject?.id ?? ""}
-              onChange={(e) => selectSubject(e.target.value)}
-            >
-              {groupedSubjects.map((g) => (
-                <optgroup key={g.id} label={g.label}>
-                  {g.subjects.map((m) => (
-                    <option key={m.subject.id} value={m.subject.id}>
-                      {m.subject.name}（{m.subject.chapterCount} 章・{rangeInfo.shortLabel}{" "}
-                      {m.rangeCount} 題）
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </Select>
-          </div>
-
-          <div
-            role="radiogroup"
-            aria-label="選擇科目"
-            className="hidden flex-col gap-2 sm:flex"
-          >
-            {groupedSubjects.map((g) => (
-              <div key={g.id} className="flex flex-wrap items-center gap-1.5">
-                <span className="w-20 shrink-0 text-meta text-ink-muted">{g.label}</span>
-                {g.subjects.map((m) => {
-                  const s = m.subject;
-                  const active = activeSubject?.id === s.id;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      data-group={g.id}
-                      onClick={() => selectSubject(s.id)}
-                      className={cn(
-                        "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-ui transition-colors duration-(--dur-fast)",
-                        FOCUS,
-                        active
-                          ? "border-subj-accent bg-subj-light font-semibold text-subj-ink"
-                          : "border-line bg-card text-ink hover:bg-hover",
-                      )}
-                    >
-                      <span>{s.name}</span>
-                      <span
-                        className={cn(
-                          "text-meta tabular-nums",
-                          active ? "text-subj-ink" : "text-ink-muted",
-                        )}
-                      >
-                        {s.chapterCount} 章
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
+          <SubjectPicker
+            responsive
+            subjects={subjects.map((s) => ({ id: s.id, name: s.name, order_index: s.orderIndex }))}
+            selected={activeSubject?.id ?? null}
+            onChange={selectSubject}
+            counts={new Map(subjectMetrics.map((m) => [m.subject.id, m.rangeCount]))}
+            chapterCounts={new Map(subjects.map((s) => [s.id, s.chapterCount]))}
+          />
 
           {/* 排序與圖例 */}
           <div className="flex flex-wrap items-center justify-between gap-2">

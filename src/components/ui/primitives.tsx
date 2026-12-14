@@ -7,7 +7,8 @@
 
 import Link from "next/link";
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronRight, Filter, Info, X, type LucideIcon } from "lucide-react";
+import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronRight, Filter, Info, X, type LucideIcon } from "lucide-react";
+import { NativeSelect } from "./NativeSelect";
 import { cn } from "@/lib/utils";
 
 /** 鍵盤焦點：所有可點元件共用 */
@@ -576,17 +577,14 @@ export function Select({ label, hideLabel, hint, options, children, className, i
   const id = givenId ?? auto;
   return (
     <FieldFrame id={id} label={label} hideLabel={hideLabel} hint={hint} className={className}>
-      <div className="relative">
-        <select id={id} aria-describedby={hint ? `${id}-msg` : undefined} className={cn(FIELD, "appearance-none pr-9")} {...rest}>
-          {options?.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-          {children}
-        </select>
-        <ChevronDown size={16} aria-hidden className="pointer-events-none absolute inset-y-0 right-3 my-auto text-ink-muted" />
-      </div>
+      <NativeSelect id={id} aria-describedby={hint ? `${id}-msg` : undefined} {...rest}>
+        {options?.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+        {children}
+      </NativeSelect>
     </FieldFrame>
   );
 }

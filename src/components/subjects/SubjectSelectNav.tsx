@@ -5,22 +5,23 @@ import { Select } from "@/components/ui/primitives";
 
 export interface SubjectSelectGroup {
   label: string;
-  options: { value: string; label: string; href: string }[];
+  options: { value: string; label: string; href?: string }[];
 }
 
 /**
- * 科目下拉選單（單選、選項多 → 下拉，批次 B 共通原則 1）。選了就用網址切換，和 SubjectPicker 的膠囊同一套連結。
- * 由 SubjectPicker 的 asSelect 使用；分組標題用 optgroup。
+ * SubjectPicker 下拉版與膠囊共用選項。刷題與趨勢交給 onChange，導覽使用各選項的 href。
  */
 export function SubjectSelectNav({
   groups,
   value,
   label = "科目",
   className,
+  onChange,
 }: {
   groups: SubjectSelectGroup[];
   value: string | null;
   label?: string;
+  onChange?: (id: string) => void;
   className?: string;
 }) {
   const router = useRouter();
@@ -32,6 +33,7 @@ export function SubjectSelectNav({
       value={value ?? ""}
       className={className}
       onChange={(e) => {
+        if (onChange) return onChange(e.target.value);
         const href = hrefOf.get(e.target.value);
         if (href) router.push(href, { scroll: false });
       }}

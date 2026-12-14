@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Download, Pin, Plus } from "lucide-react";
-import { Badge, Button, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
+import { Badge, Button, Chip, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
 import { backgroundClass } from "@/lib/notes/contrast";
 import { groupSubjects } from "@/lib/subject-groups";
@@ -282,15 +282,16 @@ export function NotesBook({
         <p className="text-ui text-ink-muted">{readOnly.map(type => sourceLabels[type]).join("、")}目前未開放，已存的內容仍可查看、匯出或刪除</p>
       )}
       <div ref={top} className="scroll-mt-20 space-y-2">
+        <fieldset disabled={locked} className="flex flex-wrap gap-x-2 gap-y-3 py-1.5 disabled:opacity-50">
+          <legend className="sr-only">來源</legend>
+          <Chip selected={!source} onToggle={() => change({ source: "" })}>全部來源</Chip>
+          {visible.map(type => (
+            <Chip key={type} selected={source === type} onToggle={() => change({ source: type })}>
+              {sourceLabels[type]}
+            </Chip>
+          ))}
+        </fieldset>
         <fieldset disabled={locked} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start">
-          <Select
-            label="來源" hideLabel className="sm:w-36"
-            value={source ?? ""}
-            onChange={e => change({ source: isNoteType(e.target.value) ? e.target.value : "" })}
-          >
-            <option value="">全部來源</option>
-            {visible.map(type => <option key={type} value={type}>{sourceLabels[type]}</option>)}
-          </Select>
           <Select
             label="科目"
             hideLabel

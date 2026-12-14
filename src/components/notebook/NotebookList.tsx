@@ -99,6 +99,7 @@ export function NotebookList({
 }: NotebookListProps) {
   const favorites = useFavorites();
   const toast = useToast();
+  const [openChapters, setOpenChapters] = useState<Set<number | null> | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
@@ -117,6 +118,7 @@ export function NotebookList({
   const [reasonFilter, setReasonFilterState] = useState<MistakeReasonFilter>(initialReason);
   // 切換篩選時網址跟著變（`?reason=8`），用 replaceState：不新增瀏覽紀錄、不重跑伺服器頁面
   const setReasonFilter = (next: MistakeReasonFilter) => {
+    setOpenChapters(null);
     setReasonFilterState(next);
     if (source !== "mistakes") return;
     const url = new URL(window.location.href);
@@ -128,6 +130,7 @@ export function NotebookList({
   const [minWrong, setMinWrongState] = useState(initialMinWrong);
   // 「錯 2 次以上」和原因篩選並用；網址 `?min=2`，同樣用 replaceState
   const setMinWrong = (next: number) => {
+    setOpenChapters(null);
     setMinWrongState(next);
     if (source !== "mistakes") return;
     const url = new URL(window.location.href);
@@ -323,6 +326,7 @@ export function NotebookList({
     return next;
   };
 
+  const openKeys = openChapters ?? new Set(visibleGroups.slice(0, 1).map((g) => g.chapterId));
   const activeSelectedIds = [...selected].filter((id) => visibleIdSet.has(id));
   const selectedIds = activeSelectedIds.slice(0, MAX_SELECTED);
   const encodedIds = encodeURIComponent(selectedIds.join(","));
@@ -501,10 +505,32 @@ export function NotebookList({
         </EmptyState>
       ) : (
         <div className="space-y-3">
-          {visibleGroups.map((g, gi) => (
+          {visibleGroups.length > 1 && (
+            <div className="flex justify-end gap-1">
+              <Button variant="plain" disabled={visibleGroups.every((g) => openKeys.has(g.chapterId))}
+                onClick={() => setOpenChapters(new Set(visibleGroups.map((g) => g.chapterId)))}>
+                全部展開
+              </Button>
+              <Button variant="plain" disabled={!visibleGroups.some((g) => openKeys.has(g.chapterId))}
+                onClick={() => setOpenChapters(new Set())}>
+                全部收合
+              </Button>
+            </div>
+          )}
+          {visibleGroups.map((g) => (
             <details
               key={g.chapterId ?? "none"}
-              open={gi < 2}
+              open={openKeys.has(g.chapterId)}
+              onToggle={(event) => {
+                const open = event.currentTarget.open;
+                if (open === openKeys.has(g.chapterId)) return;
+                setOpenChapters((prev) => {
+                  const next = new Set(prev ?? openKeys);
+                  if (open) next.add(g.chapterId);
+                  else next.delete(g.chapterId);
+                  return next;
+                });
+              }}
               className="group rounded-card border border-line bg-inset"
             >
               <summary
@@ -518,7 +544,7 @@ export function NotebookList({
                   aria-hidden
                   className="shrink-0 text-ink-muted transition-transform duration-(--dur-fast) group-open:rotate-90"
                 />
-                <span className="min-w-0 flex-1">{g.label}</span>
+                <span className="min-w-0 flex-1 border-l-2 border-subj-accent pl-2">{g.label}</span>
                 <span
                   className="text-meta font-normal text-ink-muted tabular-nums"
                   title={source === "unsure" ? `${g.items.length} 題` : questionCountText(setCode, g.items.length)}
