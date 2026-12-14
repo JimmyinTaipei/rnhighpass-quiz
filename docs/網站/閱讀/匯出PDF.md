@@ -2,7 +2,7 @@
 
 > 對應程式：`src/app/(print)/`、`src/components/print/PrintToolbar.tsx`、`src/components/print/PrintQuestion.tsx`、`src/components/reading/ChapterActions.tsx`、`src/lib/notebook-data.ts`
 > 改了要連帶更新：[比較表](比較表.md)、[歷年考題瀏覽](歷年考題瀏覽.md)、[跨章收錄](../題目/跨章收錄.md)
-> 最後核對：2026-12-14（fix-flow-2：列印路由錯誤邊界）
+> 最後核對：2026-12-14（r6-content：章節匯出附表規則與章節頁一致）
 
 ## 精簡版
 
@@ -94,7 +94,7 @@
 9. 自選讀到正文後仍按原始傳入順序組題
 10. 個人清單先由 requireUser 核對，再從 NotebookIndex 的科目題號查正文
 11. 答案模式與附表是連結 query，點選保留既有其他欄位
-12. 附表模式查實際題目的表格引用，再去重
+12. 附表模式查實際題目的表格引用並去重；章節匯出比照章節頁「本章相關比較表」規則篩除零星單題外章表
 13. 列印按鈕直接呼叫 window.print()，頁面沒有等待下載的 server action
 14. 答案文末從下一頁開始，並列每題來源字樣
 15. 列印版依輸出集合以 1 起算序號，不把原始來源題號當頁面順序

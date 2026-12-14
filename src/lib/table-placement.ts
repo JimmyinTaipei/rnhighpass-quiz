@@ -126,3 +126,46 @@ export function tableCountsBySubject(placed: PlacedTable[]): Map<string, number>
   for (const t of placed) m.set(t.subjectId, (m.get(t.subjectId) ?? 0) + 1);
   return m;
 }
+
+/**
+ * 篩選適合列在「本章相關比較表」匯總區的比較表，排除僅由單一零星題／單一跨章題帶入的外章表。
+ *
+ * 規則：一張比較表出現在本章匯總區，須符合下列其一：
+ * 1. 本章（主章題＋跨章收錄題）至少有 2 題引用該表；或
+ * 2. 本章為該表在全題庫中主章引用數最高者（含並列最高且 ≥ 1 題），確保全庫僅 1 題的小表不會從主歸屬章節消失。
+ *
+ * 註：單題詳解下方的比較表連結仍依每題各自的 `tablesByQuestion` 完整保留，不受此彙總篩選影響。
+ */
+export function selectChapterTables(
+  byQuestion: Map<string, ComparisonTable[]>,
+  chapterId: number,
+  tableChapterCounts: { table_id: string; chapter_id: number; question_count: number }[],
+): ComparisonTable[] {
+  const maxMainByTable = new Map<string, number>();
+  const chapterMainByTable = new Map<string, number>();
+  for (const row of tableChapterCounts) {
+    const prev = maxMainByTable.get(row.table_id) ?? 0;
+    if (row.question_count > prev) maxMainByTable.set(row.table_id, row.question_count);
+    if (row.chapter_id === chapterId) chapterMainByTable.set(row.table_id, row.question_count);
+  }
+
+  const hits = new Map<string, { table: ComparisonTable; count: number }>();
+  for (const tables of byQuestion.values()) {
+    const perQuestion = new Set<string>();
+    for (const t of tables) {
+      if (perQuestion.has(t.id)) continue;
+      perQuestion.add(t.id);
+      const entry = hits.get(t.id);
+      if (entry) entry.count += 1;
+      else hits.set(t.id, { table: t, count: 1 });
+    }
+  }
+
+  const kept: ComparisonTable[] = [];
+  for (const { table, count } of hits.values()) {
+    const myMain = chapterMainByTable.get(table.id) ?? 0;
+    const maxMain = maxMainByTable.get(table.id) ?? 0;
+    if (count >= 2 || (myMain > 0 && myMain === maxMain)) kept.push(table);
+  }
+  return kept.sort((a, b) => a.title.localeCompare(b.title, "zh-Hant"));
+}

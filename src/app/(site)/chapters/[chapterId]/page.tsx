@@ -9,7 +9,6 @@ import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
 import { RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import {
-  dedupeTables,
   getAllChapterQuestionCounts,
   getChapter,
   getChapterTrend,
@@ -19,9 +18,11 @@ import {
   getQuestionsByIds,
   getQuestionsByTopicIds,
   getSubject,
+  getTableChapterCounts,
   getTablesForQuestions,
   getTopics,
 } from "@/lib/data";
+import { selectChapterTables } from "@/lib/table-placement";
 import { TableModalLink } from "@/components/tables/TableModalLink";
 import { buildChapterContent, hasContent } from "@/lib/topic-tree";
 import { getDevMode } from "@/lib/dev-mode";
@@ -94,15 +95,16 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       return q && !mainIds.has(id) ? [[id, q] as const] : [];
     }),
   ).values()];
-  // 比較表整章查一次，往下傳給每個主題；匯總區則是把它去重攤平
+  // 比較表整章查一次，往下傳給每個主題（單題各自保留）；匯總區依章節相關度篩選，排除零星單題外章表
   const questionIds = [...questions, ...crossQuestions].map((q) => q.id);
-  const [tablesByQuestion, otherChaptersByQuestion, diseaseTagsByQuestion] = await Promise.all([
+  const [tablesByQuestion, tableChapterCounts, otherChaptersByQuestion, diseaseTagsByQuestion] = await Promise.all([
     getTablesForQuestions(questionIds),
+    getTableChapterCounts(),
     // 「其他章節」= question_chapters 扣掉當前這一章
     getOtherChaptersForQuestions(questionIds, chapterIdNum),
     getDiseaseTagsForQuestions(questionIds),
   ]);
-  const chapterTables = dedupeTables(tablesByQuestion);
+  const chapterTables = selectChapterTables(tablesByQuestion, chapterIdNum, tableChapterCounts);
   const knowledgeByQuestion = knowledgeForQuestions(questionIds);
   const { filter: sittingFilter } = resolveSittingFilter(searchParams, globalScope);
   const allChapterSittings = sittingsOf([...questions, ...crossQuestions]);
