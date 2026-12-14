@@ -104,3 +104,15 @@
   - `docs/網站/收藏/收藏本.md`（標示「已更新」）
   - `docs/網站/基本運作/刪除我的資料.md`（標示「已更新」）
 - 跨頁面功能未增減支援頁面，說明頁的「支援的頁面」表無須增刪。
+
+---
+
+## 審查
+
+- **審查人**：A（2026-12-14，獨立審查）
+- **結論**：**通過，已合併 `main`（`04c7cf4d`）**
+- **逐項結果**：
+  1. **A01（跨帳號防護）**：通過。`verifyExpectedNoteUser` 於 `withNotes`／`withNotesAccount` D1 查詢前即核對 `session.user.id === expectedUserId`，SQL 僅採伺服器認證 UID；測試涵蓋 7 個寫入／刪改 action。
+  2. **A02（一般編輯防覆蓋）**：通過。0 migration 下嚴格單調遞增 `updated_at` 搭配 `AND updated_at = ?` 條件更新，衝突回 `conflict` 並保留草稿。
+  3. **B01／B03／B04（防丟稿＋超額保護）**：通過。已抽查 `audit1-quota-1440.png`、`audit1-discard-500.png`，複製草稿＋新分頁另開收藏本與「繼續編輯／捨棄草稿」對話框均清楚到位。
+  4. **A11／A14**：通過。刪除確認框固定文案完整；`test-notes-targets.mjs` 14/14 通過；確認 `src/lib/ai/` 0 異動。
