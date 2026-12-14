@@ -1,5 +1,7 @@
 "use server";
 
+import type { AiScope } from "../ai/config";
+import { canonicalTableHref } from "../table-pairs";
 import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
@@ -53,6 +55,10 @@ export async function getTargetNotes(type: NoteType, id: string, expectedUserId?
   }, false, expectedUserId);
 }
 
+function validAiTarget(type: AiScope, target: string) {
+  return type !== "kb" || (typeof target === "string" && target.includes("#"));
+}
+
 export async function saveNote(
   type: NoteType,
   target: string,
@@ -63,6 +69,7 @@ export async function saveNote(
 ) {
   if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
+    if (aiGenerated && (!validAiTarget(type, target) || id !== undefined)) return denied;
     if (typeof aiGenerated !== "boolean") return { ok: false, reason: "bad_flag" } as const;
     if (id !== undefined && !Number.isSafeInteger(options?.expectedUpdatedAt)) {
       return { ok: false, reason: "conflict" } as const;
@@ -80,38 +87,47 @@ export async function appendAnswerToNote(
 ) {
   if (!isNoteType(type) || type === "free") return denied;
   return withNotes(type, async (db, user) => {
+    if (!validAiTarget(type, target)) return denied;
     const resolved = await resolveTarget(type, target);
     if (!resolved) return invalid;
     return appendAI(db, user, type, resolved.id, id, answer);
   }, true, expectedUserId ?? "");
 }
 
-export async function getFreeChoices(expectedUserId?: string | null) {
+export async function getFreeChoices(type: AiScope, expectedUserId?: string | null) {
+  if (!isAiSource(type)) return denied;
   return withNotes(
     "free",
     async (db, user) => ({ ok: true, owner: user, choices: await freeChoices(db, user) }) as const,
-    "question",
-    expectedUserId,
+    type,
+    expectedUserId ?? "",
   );
 }
 
-export async function transferQuestionAnswer(
+function isAiSource(type: unknown): type is AiScope {
+  return type === "question" || type === "kb" || type === "table";
+}
+
+export async function transferAnswerToFree(
+  type: AiScope,
   target: string,
   answer: string,
   destination: { title: string } | { id: string },
   expectedUserId?: string | null,
 ) {
+  if (!isAiSource(type) || !validAiTarget(type, target)) return denied;
   return withNotes("free", async (db, user) => {
     if (typeof answer !== "string" || !answer.trim() || !destination || typeof destination !== "object") return invalid;
-    const source = await resolveTarget("question", target);
+    const source = await resolveTarget(type, target);
     if (!source) return invalid;
-    const { chainPaperHref } = await import("../chain-store");
-    const path = chainPaperHref(source.id);
+    const path = type === "table" ? canonicalTableHref(source.id)
+      : type === "kb" ? "/learn/" + source.id.split("#").map(encodeURIComponent).join("#")
+      : (await import("../chain-store")).chainPaperHref(source.id);
     if (!path) return invalid;
     const body = answer + "\n\n來源：https://quiz.rnhighpass.com" + path;
     if ("id" in destination) return appendAI(db, user, "free", "", destination.id, body);
     return save(db, user, "", body, undefined, true, "free", { title: destination.title, subject: source.subject });
-  }, "question", expectedUserId ?? "");
+  }, type, expectedUserId ?? "");
 }
 
 export async function saveFreeNote(meta: FreeMeta, body: string, id?: string, options?: NoteGuardOptions) {
@@ -147,7 +163,10 @@ export async function deleteNote(type: NoteType, id: string, expectedUserId?: st
 
 export async function restoreNote(input: RestoreInput, expectedUserId?: string | null) {
   if (!input || typeof input !== "object" || !isNoteType(input.target_type)) return denied;
-  return withNotes(input.target_type, async (db, user) => restore(db, user, input), false, expectedUserId ?? "");
+  const type = input.target_type;
+  const requireAi = !!input.ai_generated && type !== "free";
+  if (requireAi && !validAiTarget(type, input.target_id)) return denied;
+  return withNotes(type, async (db, user) => restore(db, user, input), requireAi, expectedUserId ?? "");
 }
 
 export async function getNoteUsage(expectedUserId?: string | null) {

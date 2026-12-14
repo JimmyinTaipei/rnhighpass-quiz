@@ -154,7 +154,7 @@ test("1. 整篇、段落、合併考點、配對表及兩種單邊表", async ()
   assert.equal(tableSummary.targets[0].target_id, pair);
 });
 
-test("2. 拒絕非法目標、自由筆記及尚未開放的來源 AI", async () => {
+test("2. 拒絕非法目標、自由筆記及整篇文章 AI", async () => {
   const env = createEnv({ config: CONFIG_ALL_OPEN, dev: true });
   const { saveNote, getTargetNotes } = env.actions;
   const uid = env.uid();
@@ -438,7 +438,8 @@ test("9. 只追加到本人同題，保留原文、AI 標誌，超過單則或�
   env.session.user = { id: "other" };
   assert.equal((await add("x", "other")).reason, "missing");
 
-  // 一般使用者（AI 未公開）：拒絕追加
+  // 明確關閉題目來源，避免依賴正式公開狀態。
+  env.useConfig({ ...CONFIG_ALL_OPEN, noteScopes: { ...CONFIG_ALL_OPEN.noteScopes, question: false } });
   env.session.user = { id: "append" };
   env.session.dev = false;
   assert.deepEqual(await add("x", "append"), denied);
@@ -472,7 +473,7 @@ test("9. 只追加到本人同題，保留原文、AI 標誌，超過單則或�
 test("10. 題目 AI 轉存自由筆記，保留來源與標記，清單隔離且關閉時拒絕", async () => {
   const env = createEnv({ user: { id: "transfer" }, config: CONFIG_ALL_OPEN, dev: true });
   const q = "113-2_MS_012";
-  const create = (uid = "transfer") => env.actions.transferQuestionAnswer(q, "問答", { title: "我的提問" }, uid);
+  const create = (uid = "transfer") => env.actions.transferAnswerToFree("question", q, "問答", { title: "我的提問" }, uid);
 
   const a = await create();
   assert(a.ok);
@@ -481,24 +482,26 @@ test("10. 題目 AI 轉存自由筆記，保留來源與標記，清單隔離且
   assert.match(a.note.body, /#q-113-2_MS_012/);
 
   const b = await env.actions.saveFreeNote({ title: "", subject: null }, "舊筆記", undefined, { expectedUserId: "transfer" });
-  const add = (uid = "transfer") => env.actions.transferQuestionAnswer(q, "補充", { id: b.note.id }, uid);
+  const add = (uid = "transfer") => env.actions.transferAnswerToFree("question", q, "補充", { id: b.note.id }, uid);
   const result = await add();
   assert.equal(result.note.subject, null);
   assert.equal(result.note.ai_generated, 1);
   assert.match(result.note.body, /^舊筆記[\s\S]*補充/);
   assert.match((await env.actions.downloadNotes("transfer")).markdown, /\[來源題目\]\(https:\/\/quiz\.rnhighpass\.com\/exams\/113-2\/MS#q-113-2_MS_012\)/);
 
-  const choices = await env.actions.getFreeChoices("transfer");
+  const choices = await env.actions.getFreeChoices("question", "transfer");
   assert.equal(choices.owner, "transfer");
   assert.deepEqual(choices.choices.map((c) => c.title).sort(), ["我的提問", "舊筆記"]);
 
   env.session.user = { id: "other" };
-  assert.deepEqual((await env.actions.getFreeChoices("other")).choices, []);
+  assert.deepEqual((await env.actions.getFreeChoices("question", "other")).choices, []);
   assert.equal((await add("other")).reason, "missing");
 
   env.session.dev = false;
+  assert.equal((await create("other")).ok, true);
+  env.useConfig({ ...CONFIG_ALL_OPEN, noteScopes: { ...CONFIG_ALL_OPEN.noteScopes, free: false } });
   assert.deepEqual(await create("other"), denied);
-  assert.deepEqual(await env.actions.getFreeChoices("other"), denied);
+  assert.deepEqual(await env.actions.getFreeChoices("question", "other"), denied);
 });
 
 test("11. 分類加總、最大筆記、批次跨帳號或過期整批拒絕、關閉後可刪本人資料", async () => {
@@ -551,7 +554,7 @@ test("12. 預設 1 MiB 與單則 8 KiB 邊界含標題，超額追加不動原�
     (await env.actions.saveFreeNote(meta, "x".repeat(8190), undefined, { expectedUserId: "limits" })).reason,
     "too_long",
   );
-  const add = (id) => env.actions.transferQuestionAnswer("113-2_MS_012", "AI 回答", { id }, "limits");
+  const add = (id) => env.actions.transferAnswerToFree("question", "113-2_MS_012", "AI 回答", { id }, "limits");
   assert.equal((await add(full.note.id)).reason, "too_long");
 
   const small = await env.actions.saveFreeNote(meta, "原文", undefined, { expectedUserId: "limits" });
@@ -580,7 +583,7 @@ test("A01. 換帳號空窗與缺預期帳號：新增、轉存、編刪與讀取
     accountChanged,
   );
   assert.deepEqual(
-    await env.actions.transferQuestionAnswer(q, "A 問答", { title: "轉存" }, "user-a"),
+    await env.actions.transferAnswerToFree("question", q, "A 問答", { title: "轉存" }, "user-a"),
     accountChanged,
   );
   assert.deepEqual(
@@ -597,14 +600,14 @@ test("A01. 換帳號空窗與缺預期帳號：新增、轉存、編刪與讀取
   // 缺少 expectedUserId（身分未明）也不得寫入
   assert.deepEqual(await env.actions.saveNote("kb", slug, "無主草稿"), accountChanged);
   assert.deepEqual(await env.actions.saveFreeNote({ title: "無主", subject: null }, "內容"), accountChanged);
-  assert.deepEqual(await env.actions.transferQuestionAnswer(q, "無主問答", { title: "轉存" }), accountChanged);
+  assert.deepEqual(await env.actions.transferAnswerToFree("question", q, "無主問答", { title: "轉存" }), accountChanged);
 
   // 讀取帶入舊 expectedUserId 亦回傳 account_changed
   assert.deepEqual(await env.actions.getMyNotedQuestionIds("user-a"), accountChanged);
   assert.deepEqual(await env.actions.getPageNoteTargets("kb", slug, "user-a"), accountChanged);
   assert.deepEqual(await env.actions.getTargetNotes("question", q, "user-a"), accountChanged);
   assert.deepEqual(await env.actions.getNotePage({ text: "", subject: "", page: 1 }, "user-a"), accountChanged);
-  assert.deepEqual(await env.actions.getFreeChoices("user-a"), accountChanged);
+  assert.deepEqual(await env.actions.getFreeChoices("question", "user-a"), accountChanged);
   assert.deepEqual(await env.actions.getNoteUsage("user-a"), accountChanged);
   assert.deepEqual(await env.actions.getNoteCategories("user-a"), accountChanged);
   assert.deepEqual(await env.actions.getLargestNotes("", 0, "user-a"), accountChanged);
@@ -771,4 +774,55 @@ test("15. 刪除後即時復原（restoreNote）：完整救回內容、標題�
   assert.equal(restored.note.pinned, 1);
   assert.equal(restored.note.bg_color, "mint");
   assert.equal(restored.usage.count, 1);
+});
+
+for (const [type, target, canonical, href, label] of [
+  ["kb", slug + "#history", slug + "#history", "/learn/" + slug + "#history", "來源段落"],
+  ["table", pdf, pair, "/tables/" + pdf, "來源表格"],
+  ["table", pure, pure, "/tables/knowledge/" + pure, "來源表格"],
+]) {
+  test("U2-c1 來源權限、跨帳號、追加和自由筆記 " + target, async () => {
+    const env = createEnv({ dev: false });
+    const actions = env.actions;
+    const save = (uid = "a") => actions.saveNote(type, target, "回答", undefined, true, { expectedUserId: uid });
+    const append = (id, uid = "a") => actions.appendAnswerToNote(type, target, id, "補充", uid);
+    const transfer = (dest, uid = "a") => actions.transferAnswerToFree(type, target, "問答", dest, uid);
+    const dest = { title: "重點" };
+    assert.deepEqual(await save(), denied);
+    assert.deepEqual(await actions.restoreNote({ target_type: type, target_id: target, body: "x", ai_generated: 1 }, "a"), denied);
+    assert.deepEqual(await append("x"), denied);
+    assert.deepEqual(await transfer(dest), denied);
+    assert.deepEqual(await actions.getFreeChoices(type, "a"), denied);
+    assert.equal(env.queries.length, 0);
+    env.session.dev = true;
+    assert.deepEqual(await save("b"), accountChanged);
+    assert.deepEqual(await transfer(dest, "b"), accountChanged);
+    const created = await save();
+    assert.equal(created.note.target_id, canonical);
+    assert.equal(created.note.ai_generated, 1);
+    const original = await actions.saveNote(type, target, "原文", undefined, false, { expectedUserId: "a" });
+    assert.deepEqual(await append(original.note.id, "b"), accountChanged);
+    const added = await append(original.note.id);
+    assert.equal(added.note.ai_generated, 1);
+    assert.equal(added.note.body, "原文\n\n---\n\n補充");
+    const free = await transfer(dest);
+    assert.equal(free.note.target_type, "free");
+    assert.equal(free.note.subject, created.note.subject);
+    assert.equal(free.note.ai_generated, 1);
+    assert.ok(free.note.body.endsWith("https://quiz.rnhighpass.com" + href));
+    assert.equal((await transfer({ id: free.note.id })).note.ai_generated, 1);
+    assert.equal((await actions.getFreeChoices(type, "a")).choices.length, 1);
+    assert.ok((await actions.downloadNotes("a")).markdown.includes("[" + label + "](https://quiz.rnhighpass.com" + href + ")"));
+    env.session.user = { id: "b" };
+    assert.equal((await transfer({ id: free.note.id }, "b")).reason, "missing");
+    assert.equal((await append(original.note.id, "b")).reason, "missing");
+  });
+}
+
+test("U2-c1 不允許整篇追加、轉存或偽造來源", async () => {
+  const { actions } = createEnv();
+  assert.deepEqual(await actions.appendAnswerToNote("kb", slug, "id", "回答", "a"), denied);
+  for (const type of ["kb", "free", "highlight", "toString", false]) {
+    assert.deepEqual(await actions.transferAnswerToFree(type, slug, "回答", { title: "x" }, "a"), denied);
+  }
 });

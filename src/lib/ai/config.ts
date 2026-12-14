@@ -32,7 +32,7 @@ export const AI_MODELS = {
 } as const;
 export type Mode = keyof typeof AI_MODELS;
 export const USD_TO_TWD = 32;
-export const CSP_ENFORCE = false;
+export const CSP_ENFORCE = true;
 export const GEMINI_ORIGIN = "https://generativelanguage.googleapis.com";
 export const DEFAULT_BUDGET = 300;
 
@@ -45,9 +45,9 @@ export function price(mode: Mode) {
   return (microTwd(mode, 1500, 700 + AI_MODELS[mode].estimatedThoughts) / 1e6).toFixed(2);
 }
 
-export const AI_PUBLIC = false;
+export const AI_PUBLIC = true;
 export const AI_SCOPE_PUBLIC = {
-  question: false,
+  question: true,
   kb: false,
   table: false,
 } as const;

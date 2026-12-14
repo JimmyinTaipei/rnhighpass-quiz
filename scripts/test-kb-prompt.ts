@@ -17,6 +17,7 @@ import {
   kbSelectionPrompt,
   kbShortcuts,
   kbSystemFor,
+  selectionContext,
   serializeTableMarkdown,
   tablePrompt,
 } from "../src/lib/ai/kb-prompt";
@@ -301,4 +302,17 @@ test("askPrompt：通用呼叫沿用 x-goog-api-key、credentials: omit、redire
   const aborted = askPrompt("u1", payload, "fast", controller.signal);
   controller.abort();
   assert.match((await aborted).error!, /已取消提問/);
+});
+
+test("選字上下文以實際 UTF-16 位移取景，兼顧段首、段尾和重複句", () => {
+  const quote = "𠮷".repeat(400);
+  for (const [a, b] of [[0, 1900], [2000, 0], [2000, 2000], [1, 2]]) {
+    const before = "𠮷".repeat(a) + "前";
+    const after = "後" + "乙".repeat(b);
+    const input = before + quote + after;
+    const context = selectionContext(input, before.length, before.length + quote.length);
+    assert.equal(Array.from(context).length, Math.min(1500, Array.from(input).length));
+    assert.ok(context.includes("前" + quote + "後"));
+    assert.doesNotMatch(context, /[\uD800-\uDFFF]/u);
+  }
 });

@@ -176,6 +176,16 @@ export function kbSectionPrompt(
   };
 }
 
+// DOM 位移用 UTF-16。先切到選字兩端再按碼點取前後文，段尾的選字也會落在視窗內。
+export function selectionContext(text: string, start: number, end: number): string {
+  const selected = text.slice(start, end);
+  const room = MAX_SELECTION_CONTEXT_CHARS - Array.from(selected).length;
+  const before = Array.from(text.slice(0, start));
+  const after = Array.from(text.slice(end));
+  const left = Math.min(before.length, Math.max(Math.floor(room / 2), room - after.length));
+  return before.slice(before.length - left).join("") + selected + after.slice(0, room - left).join("");
+}
+
 export function kbSelectionPrompt(
   input: KbSelectionInput,
   text: string,

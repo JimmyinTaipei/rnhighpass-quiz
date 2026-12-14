@@ -68,7 +68,7 @@ export function TableDetailLayout({
   );
 
   return (
-    <main data-group={group} className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-4 py-8">
+    <main data-note-table={source?.articleTitle ?? ""} data-group={group} className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col px-4 py-8">
       {/* 沒有目錄的頁面：返回鍵放在內容卡外面的左上角（跟有目錄的頁面同一條水平線），標題捲出畫面後浮出 */}
       <BackButton float className="mb-2" />
       <Card as="div" className="flex-1">

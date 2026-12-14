@@ -2,7 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { NotebookPen, Plus } from "lucide-react";
-import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useViewer } from "@/components/viewer/ViewerProvider";
+import { permissions } from "@/lib/notes/permissions";
+import type { KbPromptInput, KbSelectionInput } from "@/lib/ai/kb-prompt";
+import { sectionPromptInput } from "./highlight-dom";
 import { serializeNote } from "@/lib/notes/format";
 import { tablePairKey } from "@/lib/table-pairs";
 import type { TocNode } from "@/components/learn/toc";
@@ -31,7 +35,14 @@ function flatten(toc: TocNode[]): Section[] {
   return toc.flatMap(node => [{ id: node.id, title: node.title }, ...flatten(node.children)]);
 }
 
-type ArticleActions = { store: Store; slug: string; open: (id: string, draft?: string) => void; noteTarget: (section: string) => string; total: number };
+type SelectedText = Pick<KbSelectionInput, "selection" | "context">;
+type ArticleActions = {
+  store: Store;
+  slug: string;
+  open: (id: string, draft?: string, selected?: SelectedText) => void;
+  noteTarget: (section: string) => string;
+  total: number;
+};
 const ArticleContext = createContext<ArticleActions | null>(null);
 
 export function useHighlightNotes() {
@@ -41,7 +52,12 @@ export function useHighlightNotes() {
     const draft = serializeNote([{ prefix: "> ", runs: [{ text }] }]) + "\n";
     ctx.open(ctx.noteTarget(section), draft);
   };
-  return { quote, adjustUsage: ctx.store.adjustUsage };
+  const askFor = (section: string) => {
+    const target = ctx.noteTarget(section);
+    if (target === ctx.slug) return;
+    return (selected: SelectedText) => ctx.open(target, undefined, selected);
+  };
+  return { quote, askFor, adjustUsage: ctx.store.adjustUsage };
 }
 
 export function ArticleNoteButton() {
@@ -72,12 +88,15 @@ export function SectionNoteButton({ id, title }: Section) {
   );
 }
 
-type PendingDrawerAction = { kind: "close" } | { kind: "switch"; id: string; draft?: string };
+type DrawerTarget = { id: string; draft?: string; aiInput?: KbPromptInput };
+type PendingDrawerAction = { kind: "close" } | ({ kind: "switch" } & DrawerTarget);
 
 export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNode[]; children: ReactNode }) {
+  const contentId = useId();
+  const canAsk = permissions(useViewer()).canUseAiScope("kb");
   const { kb, table, store } = usePageNotes("kb", slug);
   const sections = useMemo(() => flatten(toc), [toc]);
-  const [selection, select] = useState<{ store: Store; id: string; draft?: string }>();
+  const [selection, select] = useState<DrawerTarget & { store: Store }>();
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [pendingAction, setPendingAction] = useState<PendingDrawerAction | null>(null);
@@ -88,15 +107,23 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
   const unmarked = store && kb ? sections.filter(s => !store.count("kb", slug + "#" + s.id)) : [];
   const total = store ? marked.reduce((sum, s) => sum + store.count("kb", slug + "#" + s.id), store.count("kb", slug)) : 0;
 
-  const requestSwitch = useCallback((id: string, draft?: string) => {
+  const requestSwitch = useCallback((id: string, draft?: string, selected?: SelectedText) => {
     if (!store || busy) return;
     if (active === id) return;
+    const section = canAsk && sections.find(s => slug + "#" + s.id === id);
+    const article = section && document.getElementById(contentId)?.querySelector("article");
+    let aiInput: KbPromptInput | undefined;
+    if (section && article) {
+      aiInput = selected
+        ? { kind: "kb_selection", articleTitle: article.querySelector("header h1")?.textContent ?? "", sectionTitle: section.title, ...selected }
+        : sectionPromptInput(article, section.id, section.title);
+    }
     if (active !== undefined && dirty) {
-      setPendingAction({ kind: "switch", id, draft });
+      setPendingAction({ kind: "switch", id, draft, aiInput });
       return;
     }
-    select({ store, id, draft });
-  }, [store, busy, active, dirty]);
+    select({ store, id, draft, aiInput });
+  }, [store, busy, active, dirty, canAsk, sections, slug, contentId]);
 
   const requestClose = useCallback(() => {
     if (busy) return;
@@ -117,7 +144,9 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
 
   return (
     <ArticleContext.Provider value={actions}>
-      <TableContext.Provider value={table ? store : null}>{children}</TableContext.Provider>
+      <TableContext.Provider value={table ? store : null}>
+        <div id={contentId} className="contents">{children}</div>
+      </TableContext.Provider>
       {actions && (
         <>
           <Sheet open={active !== undefined} title="知識庫筆記" onClose={requestClose}>
@@ -140,6 +169,8 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
                   store={actions.store}
                   id={active}
                   initialQuote={selection?.draft}
+                  aiInput={selection?.aiInput}
+                  openAiSignal={selection?.aiInput?.kind === "kb_selection" ? 1 : 0}
                   onDirtyChange={setDirty}
                   onBusyChange={setBusy}
                 />
@@ -188,7 +219,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
               setPendingAction(null);
               setDirty(false);
               if (action?.kind === "close") select(undefined);
-              else if (action?.kind === "switch") select({ store: actions.store, id: action.id, draft: action.draft });
+              else if (action?.kind === "switch") select({ store: actions.store, id: action.id, draft: action.draft, aiInput: action.aiInput });
             }}
           />
         </>
@@ -211,9 +242,30 @@ export function TableNoteButton({ id, title }: Section) {
   return store ? <TableDrawer key={store.owner} store={store} id={tablePairKey(id)} title={title} iconOnly /> : null;
 }
 
+// 限定觸發按鈕所屬的表格，避免把同頁其他表格、DEV 表單或筆記內容帶入。
+function tablePromptInput(button: HTMLButtonElement, id: string, tableTitle: string): KbPromptInput | undefined {
+  const host = button.closest<HTMLElement>("[data-note-table]");
+  const grid = host?.querySelector<HTMLTableElement>("table[data-note-grid]");
+  if (!grid || !grid.dataset.noteGrid || tablePairKey(grid.dataset.noteGrid) !== id) return;
+  const cells = (row: HTMLTableRowElement) => Array.from(row.cells, cell => {
+    const copy = cell.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("button, dialog, input, textarea, [contenteditable]").forEach(el => el.remove());
+    copy.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+    return copy.textContent.trim();
+  });
+  const head = grid.tHead?.rows[0];
+  const headers = head ? cells(head) : [];
+  const rows = Array.from(grid.rows).filter(row => row !== head).map(cells);
+  if (!rows.length) return;
+  const articleTitle = grid.dataset.sourceArticle || host?.dataset.noteTable;
+  return { kind: "table", tableTitle, articleTitle, table: { headers, rows } };
+}
+
 function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: Store; iconOnly?: boolean }) {
   useSyncExternalStore(store.subscribe, store.snapshot, zero);
   const [open, setOpen] = useState(false);
+  const canAsk = permissions(useViewer()).canUseAiScope("table");
+  const [aiInput, setAiInput] = useState<KbPromptInput>();
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
@@ -231,6 +283,7 @@ function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: 
 
   const openFrom = (button: HTMLButtonElement) => {
     setContainer(button.closest("dialog"));
+    setAiInput(canAsk ? tablePromptInput(button, id, title) : undefined);
     setOpen(true);
   };
 
@@ -263,6 +316,7 @@ function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: 
           <TargetNotes
             key={id}
             type="table"
+            aiInput={aiInput}
             store={store}
             id={id}
             onDirtyChange={setDirty}

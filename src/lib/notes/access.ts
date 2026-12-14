@@ -3,6 +3,7 @@ import { ACCOUNT_CHANGED_REASON, verifyExpectedNoteUser } from "../account-guard
 import { getDevMode } from "../dev-mode";
 import { getCurrentUser } from "../data";
 import { isMockOnly } from "../site-mode";
+import type { AiScope } from "../ai/config";
 import type { NoteScope } from "./config";
 import { permissions } from "./permissions";
 import { notesDb } from "./db";
@@ -31,7 +32,7 @@ export async function canUseAnyNotes() {
 export async function withNotes<T>(
   scope: NoteScope,
   run: (db: D1Database, user: string) => Promise<T>,
-  requireAi: boolean | "question" = false,
+  requireAi: boolean | AiScope = false,
   expectedUserId?: string | null,
 ) {
   const session = await access();
@@ -40,10 +41,11 @@ export async function withNotes<T>(
     const guard = verifyExpectedNoteUser(session.user.id, expectedUserId);
     if (!guard.ok) return { ok: false, reason: ACCOUNT_CHANGED_REASON } as const;
   }
+  // 同目標存檔以目標驗權，轉存則另驗原始 AI 來源。
+  const source = requireAi === true ? scope : requireAi;
   if (
     !session.rights.canUseNotesScope(scope) ||
-    (requireAi === true && (scope !== "question" || !session.rights.canUseAiScope(scope))) ||
-    (requireAi === "question" && !session.rights.canUseAiScope("question"))
+    (source !== false && (source === "free" || source === "highlight" || !session.rights.canUseAiScope(source)))
   ) return { ok: false, reason: "not_allowed" } as const;
   return run(notesDb(), session.user.id);
 }

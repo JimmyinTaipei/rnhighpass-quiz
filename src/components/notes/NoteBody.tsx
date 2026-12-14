@@ -2,7 +2,7 @@ import {
   listPrefixInfo,
   normalizeHex,
   parseNoteBlocks,
-  questionSource,
+  answerSource,
   type Color,
   type Preset,
   type Run,
@@ -146,8 +146,8 @@ export function NoteBody({ body, bg }: { body: string; bg?: Background | null })
           );
         }
         const { line } = entry;
-        const source = questionSource(line);
-        if (source) return <a key={i} className="inline-flex min-h-(--tap) items-center underline" href={source}>查看來源題目</a>;
+        const source = answerSource(line);
+        if (source) return <a key={i} className="inline-flex min-h-(--tap) items-center underline" href={source.href}>查看{source.label}</a>;
         const { prefix, runs } = line;
         const { tag: Tag, style, number } = block(prefix);
         return (

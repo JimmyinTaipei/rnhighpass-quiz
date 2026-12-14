@@ -6,6 +6,7 @@ import { addHighlight, changeHighlightColor, deleteHighlight, getArticleHighligh
 import type { ArticleHighlight as Mark, HighlightColor as Color } from "@/lib/notes/highlights-repo";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { Button, IconButton, Switch } from "@/components/ui/primitives";
+import { selectionContext } from "@/lib/ai/kb-prompt";
 import { permissions } from "@/lib/notes/permissions";
 import { createAnchor, type Anchor } from "@/lib/notes/highlights-anchor";
 import { useHighlightNotes } from "./TargetNotesDrawer";
@@ -23,8 +24,29 @@ type Sections = ReturnType<typeof indexArticle>;
 
 export function HighlightLayer({ slug }: { slug: string }) {
   const viewer = useViewer();
-  if (viewer.loading || !viewer.userId || !permissions(viewer).canUseNotesScope("highlight")) return null;
-  return <Layer key={viewer.userId + ":" + slug} slug={slug} owner={viewer.userId} />;
+  const notes = useHighlightNotes();
+  const rights = permissions(viewer);
+  const highlight = rights.canUseNotesScope("highlight");
+  const canAsk = rights.canUseAiScope("kb");
+  if (viewer.loading || !viewer.userId || (!highlight && !canAsk)) return null;
+  return (
+    <Layer
+      key={[viewer.userId, slug, highlight, canAsk].join(":")}
+      slug={slug}
+      owner={viewer.userId}
+      highlight={highlight}
+      selectionAction={canAsk ? (anchor, text, close) => {
+        const ask = notes?.askFor(anchor.section_id);
+        if (!ask) return null;
+        return (
+          <Button variant="plain" className="px-2" aria-haspopup="dialog" onClick={() => {
+            close();
+            ask({ selection: anchor.quote, context: selectionContext(text, anchor.start_offset, anchor.end_offset) });
+          }}>問 AI</Button>
+        );
+      } : undefined}
+    />
+  );
 }
 
 function usePainting(slug: string, sections: Sections | undefined, marks: Mark[], hidden: boolean) {
@@ -32,7 +54,7 @@ function usePainting(slug: string, sections: Sections | undefined, marks: Mark[]
   const [orphans, setOrphans] = useState<Mark[]>([]);
   useEffect(() => {
     if (!sections) return;
-    const groups = new Map(colors.map(color => [color, new Highlight()]));
+    const groups = new Map((hidden ? [] : colors).map(color => [color, new Highlight()]));
     const missing: Mark[] = [];
     const placed: { range: Range; mark: Mark; anchor: Anchor }[] = [];
     for (const mark of marks) {
@@ -95,35 +117,43 @@ function usePainting(slug: string, sections: Sections | undefined, marks: Mark[]
   return { menu, setMenu, orphans };
 }
 
-// U2-c3 日後可傳入選字問 AI 動作。
-function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; selectionAction?: (anchor: Anchor) => ReactNode }) {
+function Layer({ slug, owner, highlight, selectionAction }: {
+  slug: string;
+  owner: string;
+  highlight: boolean;
+  selectionAction?: (anchor: Anchor, text: string, close: () => void) => ReactNode;
+}) {
   const notes = useHighlightNotes();
-  const quote = notes?.quote;
+  const quote = highlight ? notes?.quote : undefined;
   const host = useRef<HTMLDivElement>(null);
   const [sections, setSections] = useState<Sections>();
+  const [paintable, setPaintable] = useState(false);
   const [marks, setMarks] = useState<Mark[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [hidden, setHidden] = useState(false);
   const [removing, setRemoving] = useState<Mark>();
-  const { menu, setMenu, orphans } = usePainting(slug, sections, marks, hidden);
+  const { menu, setMenu, orphans } = usePainting(slug, sections, marks, hidden || !paintable);
   const toast = useToast();
   const request = useRef<ReturnType<typeof getArticleHighlights> | null>(null);
   useEffect(() => {
     const article = host.current?.closest("article");
-    if (!article || !CSS.highlights || typeof Highlight === "undefined") return;
+    if (!article) return;
+    // 選字 AI 獨立於螢光權限、CSS Highlight 支援和標記載入結果。
+    const frame = requestAnimationFrame(() => setSections(indexArticle(article)));
+    if (!highlight || !CSS.highlights || typeof Highlight === "undefined") return () => cancelAnimationFrame(frame);
     let live = true;
     // 同一篇同一身分共用一次請求，包含 Strict Mode 重跑 effect。
     const result = request.current ??= getArticleHighlights(slug, owner);
     result.then(data => {
       if (!live) return;
       if (data.ok && data.owner === owner) {
-        setSections(indexArticle(article));
+        setPaintable(true);
         setMarks(data.marks);
       } else if (!data.ok && data.reason !== "not_allowed") setError("帳號已變更，請重新整理");
     }).catch(() => { if (live) setError("讀不到螢光標記，請重新整理"); });
-    return () => { live = false; };
-  }, [slug, owner]);
+    return () => { live = false; cancelAnimationFrame(frame); };
+  }, [slug, owner, highlight]);
 
   function close() {
     setMenu(undefined);
@@ -177,10 +207,12 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
   const rect = menu?.rect;
   const editing = menu?.editing;
   const anchor = typeof menu?.selection === "object" ? menu.selection : undefined;
+  const part = anchor && sections?.find(s => s.id === anchor.section_id && s.hash === anchor.content_hash);
+  const action = anchor && !editing && part && !busy ? selectionAction?.(anchor, part.text, close) : null;
   return (
     <div ref={host}>
       {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
-      {sections && (
+      {paintable && (
         <Switch className="ml-auto w-fit" label="暫時隱藏螢光" checked={hidden}
           onChange={event => { close(); setHidden(event.target.checked); }} />
       )}
@@ -211,11 +243,11 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
         </>}>
         原文將從清單移除，刪除後無法復原
       </Dialog>
-      {menu && rect && (
+      {menu && rect && (paintable || action || (highlight && quote && anchor)) && (
         <div role="group" data-hl-menu="" aria-label={editing ? "螢光換色與清除" : "選字工具列"}
           className="fixed z-50 flex w-max max-w-[calc(100vw-1rem)] flex-wrap items-center justify-center rounded-card border border-line bg-card p-1 text-ui text-ink shadow-pop"
           style={{
-            left: "clamp(min(50vw, 10rem), " + (rect.left + rect.width / 2) + "px, max(50vw, 100vw - 10rem))",
+            left: "clamp(min(50vw, 12rem), " + (rect.left + rect.width / 2) + "px, max(50vw, 100vw - 12rem))",
             transform: "translateX(-50%)",
             top: "clamp(calc(var(--chrome-top) + 3.5rem), " + (rect.top > 140 ? rect.top - 70 : rect.bottom + 10) + "px, calc(100dvh - var(--chrome-bottom) - 5rem))",
           }}
@@ -223,7 +255,7 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
         >
           {!anchor ? <p className="p-2">{menu.selection as string}</p> : <>
             {editing && <span className="pl-2 text-meta">換色</span>}
-            {colors.map(color => (
+            {paintable && colors.map(color => (
               <IconButton disabled={busy} key={color} label={palette[color][0]}
                 pressed={editing && editing.color === color} onClick={() => write(anchor, color, editing)}>
                 <span className={"size-6 rounded-full border border-line-strong " + palette[color][1]} />
@@ -235,7 +267,7 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
                   close();
                   quote(anchor.section_id, anchor.quote);
                 }}>加入筆記</Button>}
-                {selectionAction?.(anchor)}
+                {action}
               </>}
           </>}
         </div>
