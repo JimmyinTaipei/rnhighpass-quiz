@@ -14,13 +14,13 @@
 | 2 | **表格合併收尾**（TM-1～3＋TM-22）：一對二、不合併複看、100 筆不一致、延後 22 張 | Neon high | ✅ 已部署（全站 338 對，延後歸零） |
 | 3 | **國考趨勢分析頁** `/exams/trends`（[計畫](archive/specs-2026-12/exam-trends-plan.md)） | Neon high | ✅ 已部署 |
 | 4 | **個人筆記**（U1）＋筆記調整（N-1） | Codex Astra high | ✅ **已正式公開**（`7dcd4065` 起四種來源全開） |
-| 5 | **AI 回答存進筆記**（U2a＋U2a-2）＋實測優化（`ai-ux-polish`／表格支援） | Codex Astra high／Neon | ✅ 12-14 實測驗收通過（`2a501cdb`）；**使用者核准下一版正式開放題目 AI**（同版切 `CSP_ENFORCE = true`） |
-| 6 | **筆記與 AI 第一階段**（`L-1`, `N-2a`～`N-2d`, `L-2`）：按來源獨立開關、教學與隱私頁、題目 AI 收合與部分儲存、收藏本編刪、公開前驗收（[規格](specs/notes-phase-1.md)） | Codex Astra high | ✅ 實測與改善全數上線（`2a501cdb`）；**下一版切 `AI_PUBLIC = true`、`CSP_ENFORCE = true` 即結案** |
+| 5 | **AI 回答存進筆記**（U2a＋U2a-2）＋實測優化（`ai-ux-polish`／表格支援） | Codex Astra high／Neon | ✅ **已正式公開**（`decd8b08` 開啟題目 AI 與 `CSP_ENFORCE = true`） |
+| 6 | **筆記與 AI 第一階段**（`L-1`, `N-2a`～`N-2d`, `L-2`）：按來源獨立開關、教學與隱私頁、題目 AI 收合與部分儲存、收藏本編刪、公開前驗收（[規格](specs/notes-phase-1.md)） | Codex Astra high | ✅ **已結案公開**（`decd8b08`） |
 | 7 | **Duet 使用者測試修正** UT-0～2（[規劃](specs/duet-ut-2026-12-13.md)） | Neon high／medium | ✅ 已部署 |
 | 8 | **筆記第二階段：知識庫與表格筆記**（`U1-b0`～`U1-b5`，[規格](specs/notes-phase-2.md)） | Astra high | ✅ **已正式公開**（`7dcd4065`） |
 | 9 | **筆記第三階段：自由筆記、置頂、四色背景色、AI 轉存與容量管理**（`U1-d1`～`U1-e`, `K3-a`, `U2-d1`～`d2`，[規格](specs/notes-phase-3.md)） | Astra high | ✅ **已正式公開**（`7dcd4065`） |
-| 10 | **第四階段：知識庫螢光筆**（`K3-b0`～`K3-b4`，[規格](specs/notes-phase-4.md)；`K3-b5` 發布後評估） | 待派 | ⬜ 優先度提高：提前設計與 DEV 實測，不急公開 |
-| 11 | **第五階段：知識庫與表格 AI**（`U2-c0`～`U2-c4`，[規格](specs/notes-phase-5.md)） | 待派（含 Neon 醫學面審） | ⬜ 提前於 DEV 製作驗收，可延後公開 |
+| 10 | **第四階段：知識庫螢光筆**（`K3-b0`～`K3-b4`，[規格](specs/notes-phase-4.md)；`K3-b5` 發布後評估） | Codex Astra high | ✅ **已部署 DEV**（`f21c1e8f`，已套遠端 `0003`，待使用者實機驗收決定公開） |
+| 11 | **第五階段：知識庫與表格 AI**（`U2-c0`～`U2-c4`，[規格](specs/notes-phase-5.md)） | Neon high＋Codex Astra high | ✅ **已部署 DEV**（`decd8b08`，`kb`/`table` 維持 `false`，待使用者 DEV 驗收） |
 | 12 | **公開留言**（U3）：審核後才公開 | 待定 | ⬜ 最後；先做審核後台 |
 
 - 4～12 只給登入者；每人預設 1 MiB 空間（所有筆記與螢光共用，不提高容量），容量退路見 [personal-notes-plan](specs/personal-notes-plan.md) 第十一節與 [notes-roadmap-v2](specs/notes-roadmap-v2.md)

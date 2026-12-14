@@ -37,12 +37,12 @@
 
 > 2026-12-13 使用者定案：正式發布目標 2027/1/1，保留 12/20 功能凍結（凍結後新需求由 A 另行確認安排）。個人筆記盡量發布前開放，題目 AI 維持發布時開放規劃，知識庫／表格 AI 與螢光筆提前於 DEV 製作驗收
 
-### 驗收（第一～三階段都已部署 DEV）
-- [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP Console 0 違規 → `CSP_ENFORCE = true`、公開前總驗收（A＋使用者簽核；紀錄表在工作區根目錄 `U2a實測紀錄-2026-12-13.md`）——（**12-14 使用者已核准下一版正式開放題目 AI**：`AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`；同版完成前端 `fetch`/`WebSocket` 網域掃描後切 `CSP_ENFORCE = true` 並於預覽站實測即結案）
+### 驗收（第一～三階段已正式公開；第四、五階段已上線 DEV）
+- [x] `L-2`：登入、權限、使用者真實金鑰實測、CSP Console 0 違規 → `CSP_ENFORCE = true`、公開前總驗收（已於 `decd8b08` 正式開啟 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`、`CSP_ENFORCE = true`，預覽站 Chrome 0 錯誤 0 違規結案；紀錄表在根目錄 `U2a實測紀錄-2026-12-13.md`）
 - [x] `ai-ux-polish`（12-14 使用者 L-2 實測 10 項改善）：（2026-12-14 A：已部署 `2a501cdb`，commit `54c3c2a1`）
 - [x] 第二階段（[notes-phase-2](notes-phase-2.md)，知識庫與表格筆記）使用者驗收 → 已於 `7dcd4065` 正式公開 `kb`、`table`
 - [x] 第三階段（[notes-phase-3](notes-phase-3.md)，自由筆記、置頂、四色、AI 轉存、空間管理）使用者驗收 → 已於 `7dcd4065` 正式公開 `free`
-- [ ] **下一版開放題目 AI＋切 `CSP_ENFORCE = true`**：開啟 `src/lib/ai/config.ts` 的 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`，並於掃描前端 `fetch`/`WebSocket` 網域後切 `CSP_ENFORCE = true` 上預覽站實測
+- [x] **開放題目 AI＋切 `CSP_ENFORCE = true`**：已於 `decd8b08` 正式上線（`AI_SCOPE_PUBLIC.kb`、`table` 與 `highlight` 維持 `false`）
 - [ ] **後續記錄（不擋開放）**：① 筆記與 AI 支援 LaTeX（`$...$`，如 `$TXA_2$`、`$PGI_2$`）；② `/guide/ai-key`「怎麼申請金鑰」補附教學圖片；③ AI 回答句尾「。」（保留評估，不降品質才做）
 
 ### 12-14 使用者筆記與 iPad 實機實測回饋（已合併 `455e63c3`，完整紀錄見根目錄 `筆記實測清單-2026-12-14.md`）
@@ -68,12 +68,12 @@
 - [x] `K3-b4`：選字加入筆記（12-14 A：已合併，commit `947e758a`，已移除暫存 worktree）[整批回報](reports/report-batch-phase4.md)
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 
-### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，提前 DEV 製作驗收、可延後公開）
-- [x] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）（2026-12-14 A：已合併，commit `2ba55b1e`，A 獨立審查通過）
-- [ ] `U2-c1`：知識段落 AI（2026-12-14 Codex：待審，分支 `phase5-u2-c1`，commit `7e6b4fac`）[回報](reports/report-u2-c1.md)
-- [ ] `U2-c2`：整張表格 AI（2026-12-14 Codex：待審，分支 `phase5-u2-c2`，commit `d85fa9e3`）[回報](reports/report-u2-c2.md)
-- [ ] `U2-c3`：選取知識原文 AI（2026-12-14 Codex：待審，分支 `phase5-u2-c3`，commit `e54d3c87`）[回報](reports/report-u2-c3.md) [整批回報](reports/report-batch-phase5-2.md)
-- [x] `U2-c4`：共用回答管理與儲存（必 A 審）（2026-12-14 A：已合併，commit `aee24112`，A 獨立審查通過，已移除暫存 worktree）[整批回報](reports/report-batch-phase5-1.md)
+### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
+- [x] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）（2026-12-14 A：已部署 `decd8b08`，commit `2ba55b1e`）
+- [x] `U2-c1`：知識段落 AI（2026-12-15 A：已部署 `decd8b08`，commit `7e6b4fac`）
+- [x] `U2-c2`：整張表格 AI（2026-12-15 A：已部署 `decd8b08`，commit `d85fa9e3`）
+- [x] `U2-c3`：選取知識原文 AI（2026-12-15 A：已部署 `decd8b08`，commit `e54d3c87`）
+- [x] `U2-c4`：共用回答管理與儲存（必 A 審）（2026-12-14 A：已部署 `decd8b08`，commit `aee24112`）
 
 已定案的設計（功能關閉時的資料規則、0002／0003 核准、知識庫筆記入口、AI 部分儲存、18 歲門檻）見封存檔第五節與 [notes-roadmap-v2](notes-roadmap-v2.md) 第九節
 
