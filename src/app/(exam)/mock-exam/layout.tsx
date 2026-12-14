@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeLink } from "@/components/mock-exam/HomeLink";
+import { MockExamThemeShell } from "@/components/mock-exam/MockExamThemeShell";
 import { ChainReturnPill } from "@/components/chain/ChainReturnPill";
 import { SITE_HOME } from "@/lib/mock-exam/labels";
 import { isMockOnly } from "@/lib/site-mode";
@@ -22,7 +23,7 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
     : { ...SITE_HOME, href: "/", label: "回首頁" };
 
   return (
-    <>
+    <MockExamThemeShell>
       <header className="sticky top-0 z-30 border-b border-card-border bg-card pt-(--chrome-top)">
         <div
           className={`mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 ${
@@ -58,6 +59,6 @@ export default function MockExamLayout({ children }: { children: React.ReactNode
         本系統為模擬練習，介面與實際考試可能不同，正式考試以考選部公告為準。
       </footer>
       <ChainReturnPill placement="exam" />
-    </>
+    </MockExamThemeShell>
   );
 }

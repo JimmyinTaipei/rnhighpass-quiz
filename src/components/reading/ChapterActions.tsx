@@ -67,7 +67,7 @@ export function StartChapterQuiz() {
   return (
     <div className="flex shrink-0 flex-wrap items-center gap-3">
       {ctx.crossCount > 0 && ctx.hasMain && (
-        <label className="flex min-h-9 cursor-pointer items-center gap-1.5 text-meta text-ink">
+        <label className="-ml-1 flex min-h-(--tap) cursor-pointer items-center gap-2 rounded-btn px-1.5 text-meta text-ink hover:bg-hover">
           <input
             type="checkbox"
             checked={ctx.withCross}

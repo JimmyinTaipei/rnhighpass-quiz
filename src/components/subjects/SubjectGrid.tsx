@@ -90,7 +90,7 @@ export function SubjectGrid({
                   <span className="min-w-0 flex-1">
                     <span className={`block text-body font-semibold text-ink-strong ${practiceHrefFor ? "min-h-8 pr-20 leading-8" : ""}`}>{s.name}</span>
                     {questionTotals?.[s.id] ? (
-                      <ProgressMeter subjectId={s.id} total={questionTotals[s.id]} label={s.name} className="mt-1" />
+                      <ProgressMeter subjectId={s.id} total={questionTotals[s.id]} label={s.name} reserveSpace className="mt-1" />
                     ) : null}
                   </span>
                 </>

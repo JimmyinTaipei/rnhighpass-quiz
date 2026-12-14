@@ -1604,8 +1604,8 @@ function ChapterQuizRunnerInner({
 
     return (
       <div>
-        {/* 回到開始這輪測驗的頁面（21c）；位置同全站返回鍵：左上角 */}
-        <div className="mb-2">
+        {/* 回到開始這輪測驗的頁面（21c）；手機由 MobileTopBar 提供單一返回鍵，電腦版顯示於左上角（Muse #12） */}
+        <div className="mb-2 hidden md:block">
           <LinkButton href={reviewHref} variant="plain" icon={ArrowLeft} className="-ml-2">
             返回
           </LinkButton>
@@ -1975,10 +1975,10 @@ function ChapterQuizRunnerInner({
         </p>
       )}
 
-      {/* 作答列。手機固定在螢幕底部(取代底部頁籤的位置，見 globals.css 的 .quiz-answer-bar)，
+      {/* 作答列（Muse #11 實底不透明，避免深色模式文字透出疊影）。手機固定在螢幕底部(取代底部頁籤的位置，見 globals.css 的 .quiz-answer-bar)，
           三顆一樣大、至少 44px 高，詳解再長都按得到；md 以上接在題卡下方，
           題卡＋詳解比視窗長時黏在視窗底部(2026-12-04，原本要捲到最下面才按得到) */}
-      <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-card-border/70 bg-card/85 px-4 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur-xl backdrop-saturate-150 md:sticky md:-mx-4 md:mt-1 md:z-20 md:border-line md:bg-page/85 md:py-3">
+      <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card px-4 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] md:sticky md:-mx-4 md:mt-1 md:z-20 md:border-line md:bg-page md:py-3">
         <button
           type="button"
           onClick={() => goTo(index - 1)}

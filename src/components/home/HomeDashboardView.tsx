@@ -68,7 +68,7 @@ export function HomeFrame({
   return (
     <div
       data-content-frame
-      className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-3 pb-[calc(var(--hb-wave-h)+3.5rem)] md:px-6 md:pt-6 md:pb-[calc(var(--hb-wave-h)+0.5rem)]"
+      className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pt-3 pb-[calc(var(--hb-wave-h)+4rem+env(safe-area-inset-bottom))] md:px-6 md:pt-6 md:pb-[calc(var(--hb-wave-h)+0.5rem)]"
     >
       <HomeHeader todayIso={todayIso} />
       {notices}

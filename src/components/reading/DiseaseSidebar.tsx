@@ -25,7 +25,8 @@ interface DiseaseSidebarProps {
  */
 export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
   const pathname = usePathname();
-  const current = decodeURIComponent(pathname.replace(/^\/diseases\/?/, ""));
+  const rawSlug = pathname.replace(/^\/diseases\/?/, "").split("/")[0] ?? "";
+  const current = decodeURIComponent(rawSlug);
 
   return (
     <>
