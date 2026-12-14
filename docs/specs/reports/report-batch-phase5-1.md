@@ -46,3 +46,8 @@
 - 已在 `docs/specs/checklist.md` 補上 `U2-c0`、`U2-c4` 狀態行（未打勾）。
 - 已關閉 3200 dev server（`pgrep -fl "next dev"` 無殘留），已刪除 `../rnhighpass-quiz-d/.next`。
 - **下一步**：請 A 獨立審查 `phase5-u2-c0`（`U2-c0`，含醫學面）與 `phase5-u2-c4`（`U2-c4`），審查通過後再決定合併與展開第 2 批（`U2-c1`～`U2-c3`）。
+
+## 審查（A 獨立審查通過）
+
+- 審查人：A（2026-12-14 獨立審查 `kb-prompt.ts`、`gemini.ts`、`draft-cache.ts`、`AiAskPanel.tsx`、`AskAI.tsx` 全數通過並合併 `main`）
+- 審查重點：三情境截斷與防注入封裝完整、已對齊快速／仔細最新字數與 Markdown 表格標準、`gemini.ts` `askPrompt` 保留全部安全標頭、`draft-cache.ts` 向後相容舊題目鍵且登出全清；已將 `access.ts:45` 與 `AnswerTransfer.tsx` 放寬事項補進第 2 批交辦提示詞。

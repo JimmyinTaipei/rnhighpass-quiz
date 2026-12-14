@@ -69,11 +69,11 @@
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，提前 DEV 製作驗收、可延後公開）
-- [ ] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）（2026-12-14 Neon-D：待審，分支 phase5-u2-c0，commit 2ba55b1e）
+- [x] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）（2026-12-14 A：已合併，commit `2ba55b1e`，A 獨立審查通過）
 - [ ] `U2-c1`：知識段落 AI
 - [ ] `U2-c2`：整張表格 AI
 - [ ] `U2-c3`：選取知識原文 AI
-- [ ] `U2-c4`：共用回答管理與儲存（必 A 審）（2026-12-14 Neon-D：待審，分支 phase5-u2-c4，commit aee24112）
+- [x] `U2-c4`：共用回答管理與儲存（必 A 審）（2026-12-14 A：已合併，commit `aee24112`，A 獨立審查通過，已移除暫存 worktree）[整批回報](reports/report-batch-phase5-1.md)
 
 已定案的設計（功能關閉時的資料規則、0002／0003 核准、知識庫筆記入口、AI 部分儲存、18 歲門檻）見封存檔第五節與 [notes-roadmap-v2](notes-roadmap-v2.md) 第九節
 
