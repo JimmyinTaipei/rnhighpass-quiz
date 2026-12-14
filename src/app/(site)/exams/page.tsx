@@ -47,7 +47,7 @@ export default async function ExamsPage(props: PageProps<"/exams">) {
   if (demoParam === "active") {
     const { sittingsDesc, cells } = buildPaperGridData(papers, buildDevDemoAnsweredIds());
     return (
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <ExamsGridView
           sittingsDesc={sittingsDesc}
           cells={cells}
@@ -66,7 +66,7 @@ export default async function ExamsPage(props: PageProps<"/exams">) {
   );
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <ExamsGridView
         sittingsDesc={sittingsDesc}
         cells={cells}

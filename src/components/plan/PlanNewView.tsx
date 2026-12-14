@@ -59,7 +59,7 @@ export function PlanNewView({
         : "設定國考目標";
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-8">
       <PageHeader
         className="mb-0"
         subtitle="考試目標"

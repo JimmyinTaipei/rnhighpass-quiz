@@ -67,7 +67,7 @@ export default async function KnowledgeQuizPage(props: PageProps<"/learn/[slug]/
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       {questions.length === 0 ? (
         <Card padding="none">
           <EmptyState

@@ -221,7 +221,7 @@ export function WrongQuestionList({
         <button
           type="button"
           onClick={backToSheet}
-          className="fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem)+3.25rem)] z-30 inline-flex h-11 items-center gap-1.5 rounded-full border border-line bg-card/90 px-4 text-ui font-medium text-blue-accent shadow-pop backdrop-blur-xl transition-colors duration-(--dur-fast) hover:bg-hover md:right-6 md:bottom-20"
+          className="fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem)+3.25rem)] z-30 inline-flex h-11 items-center gap-1.5 rounded-full border border-line bg-card/90 px-4 text-ui font-medium text-blue-accent shadow-pop backdrop-blur-xl transition-colors duration-(--dur-fast) hover:bg-hover md:right-(--desktop-float-right,1.5rem) md:bottom-20"
         >
           <ArrowUp size={16} aria-hidden /> 答案表
         </button>

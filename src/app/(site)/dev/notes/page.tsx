@@ -7,7 +7,7 @@ export default async function NotesPreview({ searchParams }: { searchParams: Pro
   if (process.env.NODE_ENV !== "development" || isMockOnly()) notFound();
   const { state = "empty" } = await searchParams;
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-6">
+    <main className="mx-auto w-full max-w-4xl px-4 py-6">
       <Card>
         <DemoNotes state={state} />
       </Card>

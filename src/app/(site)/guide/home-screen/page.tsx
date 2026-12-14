@@ -325,7 +325,7 @@ function StepSection({ steps }: { steps: StepItem[] }) {
 
 export default function HomeScreenGuidePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <PageHeader
         title="把網站加入主畫面"
         description="加到手機或平板主畫面後，可以一鍵全螢幕開啟，操作起來更像獨立 App"

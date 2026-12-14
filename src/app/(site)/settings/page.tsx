@@ -52,7 +52,7 @@ const HELP_SHORTCUTS: { href: string; title: string; meta: string; icon: LucideI
  */
 export default function SettingsPage() {
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
       {/* 手機標題「設定」（從「我的」右上角進來）；電腦版維持「更多＆設定」 */}
       <PageHeader
         title={

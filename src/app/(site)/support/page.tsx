@@ -20,7 +20,7 @@ const TD = "border-b border-line px-2 py-2 align-top text-ui text-ink";
  */
 export default function SupportPage() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-8">
       <Card>
         <PageHeader
           title="贊助我們"

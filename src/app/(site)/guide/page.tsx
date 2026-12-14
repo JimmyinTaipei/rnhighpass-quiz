@@ -44,7 +44,7 @@ const ON_THIS_DEVICE = [
 
 export default function GuideIndexPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <PageHeader
         title="使用說明"
         description="常見操作、裝置設定與帳號資料同步說明"

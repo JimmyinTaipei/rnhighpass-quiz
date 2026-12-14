@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function ExamsLoading() {
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-8" aria-busy="true">
+    <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-8" aria-busy="true">
       <div className="space-y-2">
         <Skeleton className="h-8 w-36" />
         <Skeleton className="h-5 w-80" />

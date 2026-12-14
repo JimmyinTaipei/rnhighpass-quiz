@@ -21,7 +21,7 @@ export default async function PrivacyPage() {
   const ai = rights.anyAiPublic || rights.canUseAnyAi;
   const h2 = "mt-6 mb-2 text-title font-semibold text-blue-deep";
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <Card>
         <PageHeader title="隱私與資料" className="mb-4" />
         <div className="space-y-2 text-ui leading-relaxed text-ink-strong">

@@ -72,7 +72,7 @@ export default async function PaperQuizPage(
 
   if (questionIds.length === 0) {
     return (
-      <main data-group={group} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <main data-group={group} className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
         <Card padding="none">
           <EmptyState
             icon={CheckCircle2}
@@ -110,7 +110,7 @@ export default async function PaperQuizPage(
   if (orderedQuestions.length === 0) notFound();
 
   return (
-    <main data-group={group} className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+    <main data-group={group} className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <ChapterQuizRunner
         key={fullPaper ? "full" : "unanswered"}
         scopeLabel={`${paperTitle}・${fullPaper ? "整卷" : "還沒做的"} ${questionCountText("S9", orderedQuestions.length)}`}

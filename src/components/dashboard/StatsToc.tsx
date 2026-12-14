@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BackButton } from "@/components/shell/TitleBack";
 import { TocDrawer } from "@/components/shell/TocDrawer";
 import { FOCUS } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
@@ -125,8 +126,11 @@ export function StatsToc({ items }: { items: StatsTocItem[] }) {
 
   return (
     <>
+      {/* 目錄欄放不下、改成抽屜時：返回鍵放在內容外面的左上角（lg 以上它在目錄上方）；手機用頂部列的返回鍵 */}
+      <BackButton show="hidden md:block lg:hidden" className="-mb-2" />
       <aside className="hidden lg:block">
         <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
+          <BackButton show="block" className="mb-2" />
           <nav aria-label="本頁目錄" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-10 pr-1">
             <p className="mb-2 px-2.5 text-ui font-semibold text-blue-deep">做題統計</p>
             {renderList(false)}
