@@ -22,8 +22,8 @@ export const STATS_SECTION_IDS = {
   chapters: "stats-chapters",
 } as const;
 
-/** 錨點跳轉要讓開手機頂欄／電腦頂端（scroll-margin-top） */
-export const STATS_ANCHOR_CLASS = "scroll-mt-[calc(3.5rem+var(--chrome-top))] md:scroll-mt-[calc(var(--desk-bar)+1rem)]";
+/** 錨點跳轉要讓開手機／直式平板頂欄／電腦頂端（scroll-margin-top） */
+export const STATS_ANCHOR_CLASS = "scroll-mt-[calc(3.5rem+var(--chrome-top))] lg:scroll-mt-[calc(var(--desk-bar)+1rem)]";
 
 const STREAK_TEXT = { normal: "", warm: "text-warning-ink", hot: "text-incorrect-ink" } as const;
 

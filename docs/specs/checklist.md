@@ -58,6 +58,8 @@
 - [x] **#11 同時編輯防覆蓋差異比較（拍板不做）**：維持現有衝突提示＋保留草稿即可
 - [ ] **#12 做題統計頁內容置中**：仿照科目頁讓中間白色內容區塊置中
 
+> `notes-table-ui-polish`（2026-12-14 Neon：待審，分支 neon-notes-table-ui-polish）[製作回報](reports/report-notes-table-ui-polish.md)
+
 ### 第四階段：知識庫螢光筆（[notes-phase-4](notes-phase-4.md)，提前 DEV 實測、不急公開；`0003_highlights.sql` 已於 12-13 核准）
 - [ ] `K3-b0`：定位設計與文章修改測試（必 A 審）
 - [ ] `K3-b1`：知識庫正文選字與四色螢光原型

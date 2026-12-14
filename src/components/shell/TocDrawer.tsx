@@ -11,8 +11,8 @@ import { SCROLL_TOP_LINGER_MS } from "@/components/shell/ScrollTopButton";
  * 按鈕疊在「回到頂端」(ScrollTopButton，size-11)上方，兩顆不重疊；手機還要讓開底部頁籤。
  * 捲動時（上滑下滑都算）和「回到頂端」一起出現，停止捲動後比回到頂端多留 2 秒才淡出；頁面頂端附近與鍵盤聚焦時一定看得到。
  */
-/** 目錄欄出現時就不需要這顆鈕。知識頁看視窗寬度(lg)；章節頁看內容區寬度(容器查詢，右側知識面板打開時會變窄) */
-const HIDE = { lg: "lg:hidden", container: "@3xl:hidden" } as const;
+/** 目錄欄出現時就不需要這顆鈕。知識頁看視窗寬度(lg)；章節頁與統計頁須同時滿足視窗 ≥lg 且內容區 ≥@3xl（右側面板打開變窄時仍顯示） */
+const HIDE = { lg: "lg:hidden", container: "lg:@3xl:hidden" } as const;
 
 /** 停止捲動後，目錄鈕比回到頂端多留的時間 */
 const TOC_EXTRA_LINGER_MS = 2000;

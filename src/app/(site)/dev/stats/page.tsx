@@ -190,9 +190,10 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
   ];
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-6 px-4 py-8 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)]">
-      <StatsToc items={tocItems} />
-      <main className="flex min-w-0 flex-col gap-6">
+    <div className="@container flex w-full flex-1 flex-col">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-6 px-4 pt-6 pb-24 md:pt-8 lg:pb-8 lg:@3xl:grid-cols-[240px_minmax(0,1fr)] lg:@6xl:max-w-none lg:@6xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
+        <StatsToc items={tocItems} />
+        <main className="flex min-w-0 flex-col gap-6 lg:@3xl:col-start-2">
         <Dashboard
           data={dashboard}
           rangeHref={() => "/dev/stats"}
@@ -242,6 +243,7 @@ export default async function DevStatsPreviewPage(props: PageProps<"/dev/stats">
           </Card>
         )}
       </main>
+      </div>
     </div>
   );
 }

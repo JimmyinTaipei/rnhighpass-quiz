@@ -31,7 +31,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
   return (
     <>
       {/* 欄位與章節頁、知識頁同一套（ReadingFrame）：返回鍵在目錄最上面、跟目錄一起 sticky */}
-      <aside className="hidden @3xl:block @6xl:w-[240px] @6xl:justify-self-end">
+      <aside className="hidden lg:@3xl:block lg:@6xl:w-[240px] lg:@6xl:justify-self-end">
         <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
           <BackButton show="block" className="mb-2" />
           <nav aria-label="疾病標籤" className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">
@@ -41,7 +41,7 @@ export function DiseaseSidebar({ tags }: DiseaseSidebarProps) {
       </aside>
 
       {current !== "" && (
-        <details className="group rounded-card border border-line bg-card px-4 py-1.5 @3xl:hidden">
+        <details className="group rounded-card border border-line bg-card px-4 py-1.5 lg:@3xl:hidden">
           <summary
             aria-label={`切換疾病，目前為 ${current}`}
             className="flex min-h-(--tap) cursor-pointer list-none items-center justify-between gap-2 text-ui font-medium text-subj-deep [&::-webkit-details-marker]:hidden"

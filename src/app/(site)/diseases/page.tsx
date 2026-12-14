@@ -34,13 +34,13 @@ export default async function DiseasesPage() {
         </p>
       </div>
 
-      {/* 手機／窄螢幕：直接顯示可篩選與可展開全部的疾病清單 */}
-      <Card padding="sm" className="@3xl:hidden">
+      {/* 手機／直式平板／窄螢幕：直接顯示可篩選與可展開全部的疾病清單 */}
+      <Card padding="sm" className="lg:@3xl:hidden">
         <DiseaseListBody tags={tags} current="" />
       </Card>
 
       {/* 桌機／寬螢幕：左側側欄已有完整搜尋與展開清單，右側以常見疾病格呈現 */}
-      <section aria-label="常見疾病" className="hidden @3xl:block">
+      <section aria-label="常見疾病" className="hidden lg:@3xl:block">
         <p className="mb-3 text-meta text-ink-muted">
           常見疾病（左側可依名稱篩選或展開全部疾病標籤）
         </p>

@@ -126,9 +126,8 @@ export function StatsToc({ items }: { items: StatsTocItem[] }) {
 
   return (
     <>
-      {/* 目錄欄放不下、改成抽屜時：返回鍵放在內容外面的左上角（lg 以上它在目錄上方）；手機用頂部列的返回鍵 */}
-      <BackButton show="hidden md:block lg:hidden" className="-mb-2" />
-      <aside className="hidden lg:block">
+      <BackButton show="hidden lg:block lg:@3xl:hidden" className="-mb-2" />
+      <aside className="hidden lg:@3xl:block lg:@6xl:w-[240px] lg:@6xl:justify-self-end">
         <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
           <BackButton show="block" className="mb-2" />
           <nav aria-label="本頁目錄" className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-10 pr-1">
@@ -142,7 +141,7 @@ export function StatsToc({ items }: { items: StatsTocItem[] }) {
         open={drawerOpen}
         onOpen={() => setDrawerOpen(true)}
         onClose={() => setDrawerOpen(false)}
-        hideAt="lg"
+        hideAt="container"
         title="本頁目錄"
       >
         <nav aria-label="本頁目錄">{renderList(true)}</nav>

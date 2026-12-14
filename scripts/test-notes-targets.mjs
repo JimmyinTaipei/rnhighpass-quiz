@@ -698,3 +698,77 @@ test("A02. 一般編輯與自由筆記標題／科目核對版本號，防覆蓋
   assert.equal(savedFree.subject, "07_內外");
   assert.equal(savedFree.body, "他機正文");
 });
+
+test("15. 刪除後即時復原（restoreNote）：完整救回內容、標題、科目、背景色與置頂，並擋跨帳號與無效背景色", async () => {
+  const env = createEnv({ user: { id: "user-a" }, config: CONFIG_ALL_OPEN, dev: false });
+  const created = await env.actions.saveFreeNote(
+    { title: "心衰竭藥物整理", subject: "07_內外" },
+    "| 藥物 | 機轉 |\n|---|---|\n| Digoxin | 正性肌力 |",
+    undefined,
+    { expectedUserId: "user-a" },
+  );
+  assert(created.ok);
+  const pinned = await env.actions.updateNoteMeta("free", created.note.id, { field: "pinned", value: true }, { expectedUserId: "user-a" });
+  assert(pinned.ok);
+  const bg = await env.actions.updateNoteMeta("free", created.note.id, { field: "bg_color", value: "mint" }, { expectedUserId: "user-a" });
+  assert(bg.ok);
+
+  const deleted = await env.actions.deleteNote("free", created.note.id, "user-a");
+  assert(deleted.ok);
+  assert.equal(deleted.usage.count, 0);
+
+  // 跨帳號復原必須被擋
+  env.session.user = { id: "user-b" };
+  const cross = await env.actions.restoreNote(
+    {
+      target_type: "free",
+      target_id: "",
+      body: created.note.body,
+      title: "心衰竭藥物整理",
+      subject: "07_內外",
+      pinned: 1,
+      bg_color: "mint",
+      ai_generated: 0,
+    },
+    "user-a",
+  );
+  assert.deepEqual(cross, { ok: false, reason: "account_changed" });
+
+  // 回到原帳號，無效背景色被拒，正常還原完整保留全部欄位
+  env.session.user = { id: "user-a" };
+  const badBg = await env.actions.restoreNote(
+    {
+      target_type: "free",
+      target_id: "",
+      body: created.note.body,
+      title: "心衰竭藥物整理",
+      subject: "07_內外",
+      pinned: 1,
+      bg_color: "invalid",
+      ai_generated: 0,
+    },
+    "user-a",
+  );
+  assert.deepEqual(badBg, { ok: false, reason: "bad_target" });
+
+  const restored = await env.actions.restoreNote(
+    {
+      target_type: "free",
+      target_id: "",
+      body: created.note.body,
+      title: "心衰竭藥物整理",
+      subject: "07_內外",
+      pinned: 1,
+      bg_color: "mint",
+      ai_generated: 0,
+    },
+    "user-a",
+  );
+  assert(restored.ok);
+  assert.equal(restored.note.title, "心衰竭藥物整理");
+  assert.equal(restored.note.subject, "07_內外");
+  assert.equal(restored.note.body, created.note.body);
+  assert.equal(restored.note.pinned, 1);
+  assert.equal(restored.note.bg_color, "mint");
+  assert.equal(restored.usage.count, 1);
+});

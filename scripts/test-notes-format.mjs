@@ -1,5 +1,15 @@
 import assert from "node:assert/strict";
-import { normalizeHex, parseNote, plainNote, serializeNote } from "../src/lib/notes/format.ts";
+import {
+  indentPrefix,
+  listPrefixInfo,
+  MAX_INDENT_LEVEL,
+  nextListPrefix,
+  normalizeHex,
+  parseNote,
+  parseNoteBlocks,
+  plainNote,
+  serializeNote,
+} from "../src/lib/notes/format.ts";
 import { card, contrast, readable } from "../src/lib/notes/contrast.ts";
 
 const roundTrips = [
@@ -9,8 +19,9 @@ const roundTrips = [
   "# <script>alert('test')</script>",
   "# 一\n## 二\n### 三",
   "*斜體*與**粗體**，***兩者***",
-  "- 一\n  * 二\n    - 三",
-  "1. 一\n  1. 一之一\n2. 二",
+  "- 一\n  * 二\n    - 三\n      - 四\n        - 五",
+  "1. 一\n  1. 一之一\n    1. 一之一之一\n      1. 四層\n        1. 五層\n2. 二",
+  "| 藥物 | 機轉 | 副作用 |\n| :--- | :---: | ---: |\n| **NTG** | 擴張冠狀動脈 | 頭痛 |",
   "> 引用",
   "{#1A73E8|*藍*}{#000000|黑}",
   "{#abcdef|小寫}",
@@ -48,11 +59,61 @@ for (const s of [
   "[x](javascript:alert(1))",
   "{#GG0000|字}",
   "![*x*](link)",
-  "      - 層",
+  "          - 層",
 ]) {
   assert.equal(plainNote(s), s);
   assert.equal(parseNote(s)[0].runs[0].color, undefined);
 }
+// 多層縮排（Tab / Shift+Tab）與有序清單 Enter 遞增測試
+assert.equal(MAX_INDENT_LEVEL, 4);
+assert.deepEqual(listPrefixInfo("      2. "), { level: 3, kind: "ordered", marker: "2." });
+assert.deepEqual(listPrefixInfo("        - "), { level: 4, kind: "bullet", marker: "-" });
+assert.equal(listPrefixInfo("# "), null);
+assert.equal(indentPrefix("- ", 1), "  - ");
+assert.equal(indentPrefix("  - ", 1), "    - ");
+assert.equal(indentPrefix("    - ", 1), "      - ");
+assert.equal(indentPrefix("      - ", 1), "        - ");
+assert.equal(indentPrefix("        - ", 1), "        - ");
+assert.equal(indentPrefix("        2. ", -1), "      2. ");
+assert.equal(indentPrefix("2. ", -1), "2. ");
+assert.equal(nextListPrefix("1. "), "2. ");
+assert.equal(nextListPrefix("2. "), "3. ");
+assert.equal(nextListPrefix("    1. "), "    2. ");
+assert.equal(nextListPrefix("  - "), "  - ");
+assert.equal(nextListPrefix("## "), "");
+assert.equal(nextListPrefix("> "), "> ");
+
+// Markdown 表格閱讀端解析（標準表格、對齊、行內樣式、跳脫、安全、圍欄內不解析）
+const mdTable = [
+  "比較重點：",
+  "| 項目 | **機轉** | 數值 |",
+  "| :--- | :---: | ---: |",
+  "| A\\|B | {紅|抑制}<br>第二行 | *10* |",
+  "| <script>x</script> | 一般 |",
+].join("\n");
+assert.equal(serializeNote(parseNote(mdTable)), mdTable);
+const blocks = parseNoteBlocks(mdTable);
+assert.equal(blocks.length, 2);
+assert.equal(blocks[0].kind, "line");
+assert.equal(blocks[1].kind, "table");
+if (blocks[1].kind === "table") {
+  assert.deepEqual(blocks[1].table.alignments, ["left", "center", "right"]);
+  assert.equal(blocks[1].table.headers.length, 3);
+  assert.equal(blocks[1].table.headers[1][0].bold, true);
+  assert.equal(blocks[1].table.rows.length, 2);
+  assert.equal(blocks[1].table.rows[0][0][0].text, "A|B");
+  assert.equal(blocks[1].table.rows[0][1][0].color, "紅");
+  assert.equal(blocks[1].table.rows[0][1][1].text, "\n第二行");
+  assert.equal(blocks[1].table.rows[0][2][0].italic, true);
+  assert.equal(blocks[1].table.rows[1][0].map((r) => r.text).join(""), "<script>x</script>");
+  assert.deepEqual(blocks[1].table.rows[1][2], []);
+}
+// 單行管線（沒有分隔列）與程式碼框內管線不誤判為表格
+assert.equal(parseNoteBlocks("| **單行** |").every((b) => b.kind === "line"), true);
+assert.equal(
+  parseNoteBlocks("```\n| A | B |\n|---|---|\n| 1 | 2 |\n```").every((b) => b.kind === "line"),
+  true,
+);
 assert.equal(normalizeHex("#aB0"), "#AABB00");
 assert.equal(normalizeHex("#1a73e8"), "#1A73E8");
 for (const s of ["123456", "#1234", "#12Z", "#AABBCCDD", ""]) assert.equal(normalizeHex(s), undefined);

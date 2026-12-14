@@ -103,7 +103,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 
   return (
     <div data-group={subjectGroup(subject)} className="contents">
-      <aside className="hidden @3xl:block @6xl:w-[240px] @6xl:justify-self-end">
+      <aside className="hidden lg:@3xl:block lg:@6xl:w-[240px] lg:@6xl:justify-self-end">
         {/* 返回鍵、章名選單在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵與選單不會捲走 */}
         <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
           <BackButton show="block" className="mb-2" />

@@ -13,7 +13,7 @@ import { backgroundClass } from "@/lib/notes/contrast";
 import { groupSubjects } from "@/lib/subject-groups";
 import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
 import type { Subject } from "@/lib/types";
-import { deleteNote, downloadNotes, getNotePage, updateNoteMeta, saveFreeNote, saveNote } from "@/lib/notes/actions";
+import { deleteNote, downloadNotes, getNotePage, restoreNote, updateNoteMeta, saveFreeNote, saveNote } from "@/lib/notes/actions";
 import { notePage, updateNotePage, withNoteTitles, type NoteOrigin, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
 import type { FreeMeta, MetaChange, Note } from "@/lib/notes/repo";
@@ -73,6 +73,17 @@ export function NotesBook({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const draftRef = useRef("");
+  const mountedRef = useRef(true);
+  const viewerRef = useRef(viewer);
+  useEffect(() => {
+    viewerRef.current = viewer;
+  }, [viewer]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   const locked = !!editing || !!deleting || busy;
   const [filter, setFilter] = useState<Filter>(() => {
     // 返回時 Next 可能重用首次進頁的伺服器 props，優先還原 replaceState 留下的條件。
@@ -280,7 +291,66 @@ export function NotesBook({
       setUsage(summary);
       if (row.type === "question") store?.syncBook(row.id, items, summary);
       closeEditor();
-      toast(!changeOnly && body === undefined ? "已刪除筆記" : "已儲存筆記");
+      if (!changeOnly && body === undefined) {
+        if (editable.includes(note.target_type)) {
+          const snapshot = {
+            target_type: note.target_type,
+            target_id: note.target_id,
+            body: note.body,
+            title: note.title ?? null,
+            subject: note.subject,
+            pinned: note.pinned,
+            bg_color: note.bg_color ?? null,
+            ai_generated: note.ai_generated,
+          };
+          const deletedOwner = checked;
+          let restoredOnce = false;
+          toast("已刪除筆記", {
+            action: {
+              label: "復原",
+              run: () => {
+                if (restoredOnce) return;
+                restoredOnce = true;
+                const currentViewer = viewerRef.current;
+                if (currentViewer.loading) {
+                  toast(ACCOUNT_UNKNOWN_NOTE_COPY, { tone: "error" });
+                  return;
+                }
+                if (currentViewer.userId !== deletedOwner) {
+                  toast("登入帳號已變更，無法復原筆記", { tone: "error" });
+                  return;
+                }
+                void restoreNote(snapshot, deletedOwner)
+                  .then((res) => {
+                    if (!res.ok) {
+                      if (res.reason === "account_changed") {
+                        toast("登入帳號已變更，無法復原筆記", { tone: "error" });
+                      } else if (res.reason === "quota") {
+                        toast("筆記空間已滿，無法復原", { tone: "error" });
+                      } else {
+                        toast("無法復原筆記，請稍後再試", { tone: "error" });
+                      }
+                      return;
+                    }
+                    store?.invalidateBook();
+                    if (mountedRef.current) {
+                      setUsage(res.usage);
+                      setFilter((prev) => ({ ...prev }));
+                    }
+                    toast("已復原筆記");
+                  })
+                  .catch(() => {
+                    toast("無法復原筆記，請確認網路連線後再試", { tone: "error" });
+                  });
+              },
+            },
+          });
+        } else {
+          toast("已刪除筆記");
+        }
+      } else {
+        toast("已儲存筆記");
+      }
 
       // 跨頁排序或補上下一頁的列才需重讀，單頁編刪不再查 D1。
       if (source && !editable.includes(source) && !next.sourceCounts[source]) {

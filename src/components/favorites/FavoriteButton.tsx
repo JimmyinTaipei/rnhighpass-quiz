@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
-import { Button } from "@/components/ui/primitives";
+import { Button, FOCUS } from "@/components/ui/primitives";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { useFavorites, type FavoriteKind } from "./FavoritesProvider";
 
@@ -84,7 +84,7 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
         aria-label={actionLabel}
         title={actionLabel}
         aria-busy={loggedIn === null || undefined}
-        className={`favorite-button relative -m-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center rounded-btn transition-[color,opacity] duration-(--dur-fast) ${
+        className={`favorite-button relative -m-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center rounded-btn transition-[color,opacity] duration-(--dur-fast) ${FOCUS} ${
           loggedIn === null
             ? "pointer-events-none opacity-0"
             : active

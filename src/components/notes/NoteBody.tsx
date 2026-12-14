@@ -1,4 +1,13 @@
-import { questionSource, normalizeHex, parseNote, type Color, type Preset } from "@/lib/notes/format";
+import {
+  listPrefixInfo,
+  normalizeHex,
+  parseNoteBlocks,
+  questionSource,
+  type Color,
+  type Preset,
+  type Run,
+  type TableAlign,
+} from "@/lib/notes/format";
 import { readable, type Background } from "@/lib/notes/contrast";
 
 export const ink: Record<Preset, string> = {
@@ -13,6 +22,17 @@ export function noteInk(color: Color, bg?: Background | null) {
     ? { color: "light-dark(" + readable(hex, "light", bg) + ", " + readable(hex, "dark", bg) + ")" }
     : { className: ink[color as Preset] };
 }
+
+const BULLET_LEVELS = [
+  "ml-5 list-item list-disc",
+  "ml-10 list-item list-[circle]",
+  "ml-15 list-item list-[square]",
+  "ml-20 list-item list-disc",
+  "ml-25 list-item list-[circle]",
+] as const;
+
+const NUMBER_LEVELS = ["ml-7", "ml-12", "ml-17", "ml-22", "ml-27"] as const;
+const NUMBER_WIDE_LEVELS = ["ml-28", "ml-32", "ml-36", "ml-40", "ml-44"] as const;
 
 export function block(prefix: string): {
   tag: "p" | "h1" | "h2" | "h3" | "blockquote";
@@ -31,18 +51,23 @@ export function block(prefix: string): {
     case "":
       return { tag: "p", style: "" };
     default: {
-      const indent = prefix.startsWith(" ") ? "ml-10" : "ml-5";
-      const wide = prefix.trim().length > 3;
-      const numberIndent = prefix.startsWith(" ") ? (wide ? "ml-32" : "ml-12") : wide ? "ml-28" : "ml-7";
-      return /\d/.test(prefix)
-        ? {
-            tag: "p",
-            style:
-              numberIndent +
-              " relative before:absolute before:right-full before:pr-1 before:whitespace-nowrap before:content-[attr(data-number)]",
-            number: prefix.trim(),
-          }
-        : { tag: "p", style: indent + " list-item list-disc" };
+      const info = listPrefixInfo(prefix);
+      const level = info?.level ?? (prefix.startsWith(" ") ? 1 : 0);
+      if (info?.kind === "ordered" || /\d/.test(prefix)) {
+        const wide = prefix.trim().length > 3;
+        const numberIndent = (wide ? NUMBER_WIDE_LEVELS : NUMBER_LEVELS)[Math.min(level, NUMBER_LEVELS.length - 1)];
+        return {
+          tag: "p",
+          style:
+            numberIndent +
+            " relative before:absolute before:right-full before:pr-1 before:whitespace-nowrap before:content-[attr(data-number)]",
+          number: prefix.trim(),
+        };
+      }
+      return {
+        tag: "p",
+        style: BULLET_LEVELS[Math.min(level, BULLET_LEVELS.length - 1)],
+      };
     }
   }
 }
@@ -52,10 +77,75 @@ export function updatedAt(ms: number, created?: number) {
   return (ms === created ? "建立於 " : "更新於 ") + (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + d.toISOString().slice(11, 16);
 }
 
+function alignClass(align: TableAlign) {
+  if (align === "center") return "text-center";
+  if (align === "right") return "text-right";
+  return "text-left";
+}
+
+function renderRuns(runs: Run[], bg?: Background | null) {
+  return runs.map(({ text, bold, italic, color }, j) => {
+    const attrs = color && noteInk(color, bg);
+    const content = italic ? <em>{text}</em> : text;
+    return (
+      <span
+        key={j}
+        className={attrs?.className}
+        style={attrs?.color ? { color: attrs.color } : undefined}
+      >
+        {bold ? <strong>{content}</strong> : content}
+      </span>
+    );
+  });
+}
+
 export function NoteBody({ body, bg }: { body: string; bg?: Background | null }) {
   return (
     <div className={"min-w-0 flex-1 whitespace-pre-wrap text-body text-ink [overflow-wrap:anywhere]" + (bg ? "" : " bg-card")}>
-      {parseNote(body).map((line, i) => {
+      {parseNoteBlocks(body).map((entry, i) => {
+        if (entry.kind === "table") {
+          const { headers, alignments, rows } = entry.table;
+          return (
+            <div
+              key={i}
+              className="my-2 max-w-full overflow-x-auto rounded-btn border border-line bg-card"
+              tabIndex={0}
+              role="region"
+              aria-label="筆記表格，可左右捲動"
+            >
+              <table className="w-full border-collapse text-ui leading-snug whitespace-normal [overflow-wrap:break-word]">
+                <thead>
+                  <tr className="bg-sidebar">
+                    {headers.map((cell, col) => (
+                      <th
+                        key={col}
+                        scope="col"
+                        className={`min-w-24 border-b border-line px-3 py-2 align-top font-semibold whitespace-pre-line text-blue-deep ${alignClass(alignments[col])}`}
+                      >
+                        {renderRuns(cell, null)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, r) => (
+                    <tr key={r} className="last:[&>td]:border-b-0">
+                      {row.map((cell, col) => (
+                        <td
+                          key={col}
+                          className={`min-w-24 border-b border-line bg-card px-3 py-2 align-top whitespace-pre-line text-ink ${alignClass(alignments[col])}`}
+                        >
+                          {renderRuns(cell, null)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+        const { line } = entry;
         const source = questionSource(line);
         if (source) return <a key={i} className="inline-flex min-h-(--tap) items-center underline" href={source}>查看來源題目</a>;
         const { prefix, runs } = line;
@@ -63,19 +153,7 @@ export function NoteBody({ body, bg }: { body: string; bg?: Background | null })
         return (
           <Tag key={i} className={style} data-number={number}>
             {!runs.length && <br />}
-            {runs.map(({ text, bold, italic, color }, j) => {
-              const attrs = color && noteInk(color, bg);
-              const content = italic ? <em>{text}</em> : text;
-              return (
-                <span
-                  key={j}
-                  className={attrs?.className}
-                  style={attrs?.color ? { color: attrs.color } : undefined}
-                >
-                  {bold ? <strong>{content}</strong> : content}
-                </span>
-              );
-            })}
+            {renderRuns(runs, bg)}
           </Tag>
         );
       })}

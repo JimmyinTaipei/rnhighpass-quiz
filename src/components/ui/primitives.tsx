@@ -114,7 +114,7 @@ export function IconButton({ label, pressed, className, children, type = "button
       title={label}
       aria-pressed={pressed}
       className={cn(
-        "relative inline-flex size-(--tap) shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-(--dur-fast)",
+        "relative inline-flex size-(--tap) shrink-0 items-center justify-center rounded-btn text-ink transition-colors duration-(--dur-fast)",
         "hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40",
         FOCUS,
         pressed && "bg-blue-light text-blue-ink hover:bg-blue-light",
@@ -568,7 +568,7 @@ export function SearchField({
               type="button"
               aria-label="清除篩選"
               onClick={onClear}
-              className={cn("flex size-9 items-center justify-center rounded-full text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong", FOCUS)}
+              className={cn("flex size-9 items-center justify-center rounded-btn text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong", FOCUS)}
             >
               <X size={16} aria-hidden />
             </button>

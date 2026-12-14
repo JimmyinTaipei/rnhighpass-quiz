@@ -93,7 +93,7 @@ export function SearchBox({
                 inputRef.current?.focus();
               }}
               className={cn(
-                "absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong",
+                "absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-btn text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong",
                 FOCUS,
               )}
             >

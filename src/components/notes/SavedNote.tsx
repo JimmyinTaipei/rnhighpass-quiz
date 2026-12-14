@@ -86,7 +86,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      刪除後無法復原
+      刪除後可在數秒內點「復原」救回，之後將無法復原
     </Dialog>
   );
 }

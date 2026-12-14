@@ -20,7 +20,7 @@ function NoteButton({ label, count, open }: { label: string; count: number; open
       aria-label={label + (count ? "，已有筆記" : "")}
       onClick={event => { event.currentTarget.focus({ preventScroll: true }); open(event.currentTarget); }}
     >
-      筆記{count > 0 && <span className="size-2 rounded-full bg-blue-accent" aria-hidden />}
+      筆記{count > 0 && <span className="size-2.5 shrink-0 rounded-full bg-blue-deep" aria-hidden />}
     </Button>
   );
 }
@@ -56,7 +56,7 @@ export function SectionNoteButton({ id, title }: Section) {
       }}
     >
       <NotebookPen size={17} aria-hidden />
-      {count > 0 && <span className="absolute top-1 right-1 size-1.5 rounded-full bg-blue-accent" aria-hidden />}
+      {count > 0 && <span className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-blue-deep ring-2 ring-card" aria-hidden />}
     </IconButton>
   );
 }
@@ -191,16 +191,17 @@ export function useTableNotesEnabled() {
 
 export function TableNoteButton({ id, title }: Section) {
   const store = useContext(TableContext);
-  return store ? <TableDrawer key={store.owner} store={store} id={tablePairKey(id)} title={title} /> : null;
+  return store ? <TableDrawer key={store.owner} store={store} id={tablePairKey(id)} title={title} iconOnly /> : null;
 }
 
-function TableDrawer({ store, id, title }: Section & { store: Store }) {
+function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: Store; iconOnly?: boolean }) {
   useSyncExternalStore(store.subscribe, store.snapshot, zero);
   const [open, setOpen] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
   const [container, setContainer] = useState<HTMLDialogElement | null>(null);
+  const count = store.count("table", id);
 
   const requestClose = useCallback(() => {
     if (busy) return;
@@ -211,12 +212,29 @@ function TableDrawer({ store, id, title }: Section & { store: Store }) {
     setOpen(false);
   }, [busy, dirty]);
 
+  const openFrom = (button: HTMLButtonElement) => {
+    setContainer(button.closest("dialog"));
+    setOpen(true);
+  };
+
   return (
     <>
-      <NoteButton label={"表格筆記｜" + title} count={store.count("table", id)} open={button => {
-        setContainer(button.closest("dialog"));
-        setOpen(true);
-      }} />
+      {iconOnly ? (
+        <IconButton
+          aria-haspopup="dialog"
+          label={"表格筆記｜" + title + (count ? "，" + count + " 則" : "")}
+          className={count ? "text-blue-deep" : "text-ink-muted hover:text-blue-deep"}
+          onClick={(event) => {
+            event.currentTarget.focus({ preventScroll: true });
+            openFrom(event.currentTarget);
+          }}
+        >
+          <NotebookPen size={18} aria-hidden />
+          {count > 0 && <span className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-blue-deep ring-2 ring-card" aria-hidden />}
+        </IconButton>
+      ) : (
+        <NoteButton label={"表格筆記｜" + title} count={count} open={openFrom} />
+      )}
       <Sheet
         open={open}
         title="表格筆記"

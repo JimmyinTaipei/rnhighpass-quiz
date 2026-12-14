@@ -5,8 +5,8 @@ import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
 import {
   appendAI, categories, changeMeta, freeChoices, largestNotes, notedIds, pageSummary,
-  readNotes, readUsage, remove, removeSelected, save,
-  type FreeMeta, type MetaChange, type Selection,
+  readNotes, readUsage, remove, removeSelected, restore, save,
+  type FreeMeta, type MetaChange, type RestoreInput, type Selection,
 } from "./repo";
 
 export type NoteGuardOptions = {
@@ -143,6 +143,11 @@ export async function deleteNote(type: NoteType, id: string, expectedUserId?: st
     if (!usage) return denied;
     return { ok: true, usage } as const;
   }, expectedUserId ?? "");
+}
+
+export async function restoreNote(input: RestoreInput, expectedUserId?: string | null) {
+  if (!input || typeof input !== "object" || !isNoteType(input.target_type)) return denied;
+  return withNotes(input.target_type, async (db, user) => restore(db, user, input), false, expectedUserId ?? "");
 }
 
 export async function getNoteUsage(expectedUserId?: string | null) {

@@ -25,13 +25,14 @@ export function ReadingFrame({ sidebar, children, bare = false }: ReadingFramePr
   // 目錄靠在內容左邊(第三欄留白與第一欄對稱)。
   // 欄數看「內容區」的寬度(容器查詢)而不是視窗寬度：右側知識面板打開、左側導覽展開時內容區會變窄，
   // 用視窗寬度判斷會在窄的內容區硬排三欄(2026-12-04 使用者回報擠成一條)。
-  // @3xl = 48rem 起兩欄；@6xl = 72rem(240 目錄＋54rem 內容＋間距)起三欄
+  // lg（≥1024px）且內容區 ≥@3xl（48rem）起兩欄；<1024px（含 768px 直式 iPad）跟手機統一收合常駐目錄、用右下角浮動「目錄」抽屜；
+  // lg:@6xl（72rem = 240 目錄＋54rem 內容＋間距）起三欄對稱置中
   return (
     <div className="@container flex w-full flex-1 flex-col">
-      <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-4 px-4 py-4 md:gap-6 md:py-8 @3xl:grid-cols-[240px_minmax(0,1fr)] @6xl:max-w-none @6xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
-        {/* 目錄欄放不下、改成抽屜時：返回鍵放在內容外面的左上角（目錄欄出現時它在目錄上方，見各 Sidebar）；
-            手機（md 以下）用頂部列的返回鍵 */}
-        <BackButton show="hidden md:block @3xl:hidden" className="-mb-2" />
+      <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-4 px-4 py-4 md:gap-6 md:py-8 lg:@3xl:grid-cols-[240px_minmax(0,1fr)] lg:@6xl:max-w-none lg:@6xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
+        {/* 電腦版（≥lg）但內容區變窄（<@3xl，目錄欄收進抽屜）時：返回鍵放在內容外面的左上角；
+            手機與直式平板（<lg）統一用 MobileTopBar 的返回鍵，避免重複返回 */}
+        <BackButton show="hidden lg:block lg:@3xl:hidden" className="-mb-2" />
         {sidebar}
         {/* 內容固定放第二欄：就算目錄沒畫出來也不會掉進窄的第一欄
             md 以上是白色面板；手機上不包面板，省下兩層內距讓題目與選項有足夠寬度
@@ -39,8 +40,8 @@ export function ReadingFrame({ sidebar, children, bare = false }: ReadingFramePr
         <main
           className={
             bare
-              ? "min-w-0 @3xl:col-start-2"
-              : "md-on-white min-w-0 @3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6"
+              ? "min-w-0 lg:@3xl:col-start-2"
+              : "md-on-white min-w-0 lg:@3xl:col-start-2 md:rounded-card md:border md:border-line md:bg-card md:p-6"
           }
         >
           {children}
