@@ -51,6 +51,50 @@ export function busiestSubject(counts: Map<string, number>, subjects: Subject[])
   return best;
 }
 
+/**
+ * 最近答錯（或最近標記）的科目（Muse #5 定案 A）：
+ * 依每科最新一筆日期排序；同日時取題數較多者，再依課綱順序；若無日期資料則退回 busiestSubject。
+ */
+export function mostRecentSubject(
+  questions: HasChapter[],
+  dateById: Map<string, string | null>,
+  chapterById: Map<number, Chapter>,
+  counts: Map<string, number>,
+  subjects: Subject[],
+): string | null {
+  const latestBySubject = new Map<string, string>();
+  for (const q of questions) {
+    const d = dateById.get(q.id);
+    if (!d) continue;
+    const sid = subjectIdOf(q, chapterById);
+    const prev = latestBySubject.get(sid);
+    if (!prev || d > prev) latestBySubject.set(sid, d);
+  }
+  if (latestBySubject.size === 0) return busiestSubject(counts, subjects);
+
+  const orderById = new Map(subjects.map((s) => [s.id, s.order_index]));
+  let best: string | null = null;
+  let bestDate = "";
+  let bestCount = -1;
+  let bestOrder = Number.POSITIVE_INFINITY;
+
+  for (const [sid, date] of latestBySubject) {
+    const count = counts.get(sid) ?? 0;
+    if (count <= 0) continue;
+    const order = orderById.get(sid) ?? Number.POSITIVE_INFINITY;
+    const isNewer = date > bestDate;
+    const isSameDayMore = date === bestDate && count > bestCount;
+    const isSameDaySameCountEarlier = date === bestDate && count === bestCount && order < bestOrder;
+    if (isNewer || isSameDayMore || isSameDaySameCountEarlier) {
+      best = sid;
+      bestDate = date;
+      bestCount = count;
+      bestOrder = order;
+    }
+  }
+  return best ?? busiestSubject(counts, subjects);
+}
+
 export interface AnswerHistory {
   wrongCount: number;
   /** 目前仍是錯題時的最後作答日(就是最後一次答錯)；只顯示月／日，不需要時間 */

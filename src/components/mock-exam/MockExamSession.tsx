@@ -89,7 +89,7 @@ interface MockExamSessionProps {
 const SESSION_SAVE_FAILED_COPY = "瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答";
 
 type Phase = "confirm" | "scoreOptions" | "waiting" | "exam" | "overview" | "ended" | "result";
-type Dialog = "submit" | "submitAgain" | "early" | "restart" | null;
+type Dialog = "submit" | "submitAgain" | "early" | "restart" | "abandon" | null;
 
 function formatClock(ms: number) {
   const total = Math.ceil(Math.max(0, ms) / 1000);
@@ -856,6 +856,13 @@ function ExamRunner({
     window.scrollTo(0, 0);
   }
 
+  const abandonExam = useCallback(() => {
+    clearSession(paperSlug, groupId, storageScope);
+    skipBeforeUnloadRef.current = true;
+    setDialog(null);
+    router.push("/mock-exam/select");
+  }, [paperSlug, groupId, storageScope, router]);
+
   function restart() {
     if (adoptedFromGuest && session) {
       clearMatchingGuestSession(paperSlug, groupId, questions, session.startedAt, session.finishedAt);
@@ -1151,15 +1158,24 @@ function ExamRunner({
             {!allAnswered && (
               <p className="text-xs text-muted">全部作答完才能結束作答</p>
             )}
-            <button
-              type="button"
-              onClick={() => setDialog("early")}
-              className="flex items-center gap-1 rounded-full border border-dashed border-warning px-2.5 py-0.5 text-xs text-ink hover:bg-warning/10"
-            >
-              <Flag size={12} className="text-warning" />
-              提前交卷
-              <span className="text-warning">（國考無此選項・僅供練習用）</span>
-            </button>
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDialog("abandon")}
+                className="flex items-center gap-1 rounded-full border border-dashed border-card-border px-2.5 py-0.5 text-xs text-muted hover:border-incorrect hover:text-incorrect-ink"
+              >
+                放棄本次（不計分）
+              </button>
+              <button
+                type="button"
+                onClick={() => setDialog("early")}
+                className="flex items-center gap-1 rounded-full border border-dashed border-warning px-2.5 py-0.5 text-xs text-ink hover:bg-warning/10"
+              >
+                <Flag size={12} className="text-warning" />
+                提前交卷
+                <span className="text-warning">（國考無此選項・僅供練習用）</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -1274,6 +1290,16 @@ function ExamRunner({
           title="注意：結束作答視同繳卷"
           message="再次確認是否結束本次應考？"
           onConfirm={finish}
+          onCancel={() => setDialog(null)}
+        />
+      )}
+      {dialog === "abandon" && (
+        <ConfirmDialog
+          title="放棄本次模擬考？"
+          message="本次作答將直接清除，不會計分，也不會寫入作答紀錄或錯題管理。確定要放棄嗎？"
+          confirmLabel="確定放棄"
+          danger
+          onConfirm={abandonExam}
           onCancel={() => setDialog(null)}
         />
       )}

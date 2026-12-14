@@ -1585,8 +1585,10 @@ function ChapterQuizRunnerInner({
     });
     const correctCount = results.filter((r) => r.correct).length;
     const unanswered = results.filter((r) => r.choice === null).length;
+    const answeredTotal = total - unanswered;
     const wrong = results.filter((r) => r.choice !== null && !r.correct);
     const accuracy = total === 0 ? 0 : Math.round((correctCount / total) * 100);
+    const answeredAccuracy = answeredTotal === 0 ? 0 : Math.round((correctCount / answeredTotal) * 100);
     // 交卷時一定會設定 finishedAt；系統時鐘回撥時不顯示負數
     const spent = Math.max(0, (finishedAt ?? startedAt) - startedAt);
     const removedMistakeCount = canSave
@@ -1612,10 +1614,29 @@ function ChapterQuizRunnerInner({
         {/* 2026-12-04 B2 第 4 組(使用者選 A)：成績放大成一張卡，數字用統計頁同一個 Stat */}
         <Card className="mb-6">
           <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
-            <div>
-              <div className="text-hero font-bold leading-none text-blue-deep tabular-nums">{accuracy}%</div>
-              <div className="mt-1.5 text-meta text-ink-muted">正確率（{correctCount} / {total} 題）</div>
-            </div>
+            {unanswered > 0 ? (
+              <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+                <div>
+                  <div className="text-hero font-bold leading-none text-blue-deep tabular-nums">
+                    {answeredTotal === 0 ? "—" : `${answeredAccuracy}%`}
+                  </div>
+                  <div className="mt-1.5 text-meta text-ink-muted tabular-nums">
+                    已答正確率（{correctCount} / {answeredTotal} 題）
+                  </div>
+                </div>
+                <div>
+                  <div className="text-display font-bold leading-none text-ink-strong tabular-nums">
+                    {answeredTotal} / {total}
+                  </div>
+                  <div className="mt-1.5 text-meta text-ink-muted">作答進度（已答／總題數）</div>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div className="text-hero font-bold leading-none text-blue-deep tabular-nums">{accuracy}%</div>
+                <div className="mt-1.5 text-meta text-ink-muted">正確率（{correctCount} / {total} 題）</div>
+              </div>
+            )}
             <div className="flex flex-wrap gap-x-8 gap-y-3">
               <Stat value={correctCount} label="答對" />
               <Stat value={wrong.length} label="答錯" />
@@ -1624,7 +1645,7 @@ function ChapterQuizRunnerInner({
                 <Stat
                   value={formatClock(spent)}
                   label="用時"
-                  hint={total - unanswered > 0 ? `每題平均 ${Math.round(spent / 1000 / (total - unanswered))} 秒` : undefined}
+                  hint={answeredTotal > 0 ? `每題平均 ${Math.round(spent / 1000 / answeredTotal)} 秒` : undefined}
                 />
               )}
             </div>
@@ -1693,10 +1714,12 @@ function ChapterQuizRunnerInner({
               correctAnswer: correctInfo.display,
             };
           })}
-          wrong={wrong.map(({ q, choice }) => ({
+          items={results.map(({ q, choice, correct }, i) => ({
             q,
             choice,
-            number: questions.indexOf(q) + 1,
+            number: i + 1,
+            outcome: choice === null ? "unanswered" : correct ? "correct" : "wrong",
+            marked: Boolean(answers[q.id]?.marks),
             optionOrder: effectiveShuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : undefined,
           }))}
           knowledgeByQuestion={knowledgeByQuestion}
@@ -1705,7 +1728,7 @@ function ChapterQuizRunnerInner({
           canMark={canSave}
           guestQuiz={guestQuiz}
           marksById={Object.fromEntries(
-            wrong.map(({ q }) => [q.id, answers[q.id]?.marks ?? 0]),
+            results.map(({ q }) => [q.id, answers[q.id]?.marks ?? 0]),
           )}
           priorWrongCounts={priorWrongCounts}
           onChangeMarks={promptForReason ?? handleResultMarksChange}
@@ -1758,9 +1781,9 @@ function ChapterQuizRunnerInner({
   const failedCount = Object.values(answerSaves).filter((row) => row.status === "failed").length;
   const leaveMessages = [
     ...(failedCount > 0 ? [saveStatus === "failed" && saveMessage ? saveMessage : ANSWER_SAVE_STATUS_COPY.failed] : []),
-    ...(savingCount > 0 ? [`最後 ${savingCount} 題還在儲存，離開後會自動補送`] : []),
-    ...(savingUnqueuedCount > 0 ? [`最後 ${savingUnqueuedCount} 題還在儲存，瀏覽器無法暫存`] : []),
-    ...(queuedCount > 0 ? [`${queuedCount} 題先存在這台裝置，連上網路後會自動補送`] : []),
+    ...(savingCount > 0 ? [`還有 ${savingCount} 題正在儲存，離開後會在背景自動完成`] : []),
+    ...(savingUnqueuedCount > 0 ? [`還有 ${savingUnqueuedCount} 題正在儲存，建議稍等幾秒再離開`] : []),
+    ...(queuedCount > 0 ? [`有 ${queuedCount} 題已先記在這台裝置，恢復連線後會自動同步`] : []),
   ];
   if (leaveMessages.length === 0) {
     leaveMessages.push(Object.values(answerSaves).some((row) => row.status === "saved")
@@ -1981,15 +2004,16 @@ function ChapterQuizRunnerInner({
             <span className="tabular-nums">
               <span className="hidden md:inline">第 </span>
               <span className="font-semibold text-ink-strong">{index + 1}</span>
-              <span className="text-ink-muted">
-                <span className="md:hidden"> / {questions.length}</span>
-                <span className="hidden md:inline"> 題・共 {questions.length} 題</span>
+              <span className="text-ink-muted">/{questions.length}</span>
+              <span className="hidden text-ink-muted md:inline">
+                {" "}題 · {questions.length - answeredCount > 0 ? `尚有 ${questions.length - answeredCount} 題未答` : "已全答"}
               </span>
-              {recordedChoice(current, question.id) === null && <span className="ml-1 hidden text-meta text-ink-muted md:inline">未答</span>}
             </span>
             <ChevronDown size={16} aria-hidden className="text-ink-muted" />
             <select
-              aria-label={`跳到第幾題，目前第 ${index + 1} 題，共 ${questions.length} 題`}
+              aria-label={`跳到第幾題，目前第 ${index + 1}/${questions.length} 題，${
+                questions.length - answeredCount > 0 ? `尚有 ${questions.length - answeredCount} 題未答` : "已全答"
+              }`}
               value={index}
               onChange={(e) => goTo(Number(e.target.value))}
               className="absolute inset-0 cursor-pointer appearance-none text-base opacity-0"
@@ -2221,13 +2245,13 @@ function ChapterQuizRunnerInner({
               ))
             ) : (
               <p className="text-ui text-ink">
-                已選 {answeredCount} 題尚未交卷，保留進度後可從首頁接續這組題目並修改答案
+                已作答 {answeredCount} 題，離開後這場進度會保留，下次可從首頁繼續
               </p>
             )}
             <p className="text-meta text-ink-muted">
               {resumeStorageFailed
-                ? "目前無法寫入本機暫存，離開後可能無法接續同一組題目"
-                : "選擇「放棄本輪」只會清除本機接續暫存，不會刪除已送出或待補送的作答紀錄"}
+                ? "目前無法保留這場進度，離開後下次需重新開始"
+                : "離開後這場進度會保留，下次可繼續；選擇「放棄本輪」會結束這場進度，不會影響已記錄的成績"}
             </p>
           </div>
         ) : answeredCount === 0 ? (

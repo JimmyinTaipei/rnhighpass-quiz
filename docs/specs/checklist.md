@@ -89,6 +89,8 @@
 - [ ] **Muse #9**：作答底欄改寫為明確格式（例：「第 2/2 題 · 尚有 1 題未答」）
 - [ ] **靜態 P1-2（定案 A）／P1-3／P1-4／P2-1～P2-4 前半**：練習結果頁有未答題時並列「已答正確率」與「作答進度」；封裝 `<ExamImage />` 補 `onError` 與 `loading="lazy"`；新增 `(exam)` 與 `(print)` `error.tsx`；無詳解提示、`ArticleRenderer` `JSON.parse` `try/catch`、`AnswerSheet` 未答格補 `aria-label` 與 `—`、刪 5 份未引用 `114-3_*.json`
 
+> （2026-12-14 Neon medium：待審，分支 fix-flow-2，已自審完成）[製作回報](reports/report-fix-flow-2.md)
+
 ### 第 3 包：`fix-mobile-3` 手機真機視覺與細節收尾（建議 Neon medium）
 - [ ] **Muse #10**：搜尋頁手機科目橫捲列加右緣漸層提示；知識庫搜尋框 placeholder 縮短不截斷
 - [ ] **Muse #11**：底部導覽與作答底欄改不透明實底（解決深色模式透字），補齊頁面底部安全間距（不遮首頁頁尾）

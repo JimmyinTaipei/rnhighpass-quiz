@@ -49,6 +49,35 @@ const keyOf = (id: string, kind: FavoriteKind) => `${kind}:${id}`;
 
 /** 分頁藏在背景超過這麼久，回到前景時重新抓一次（37-1：另一台裝置改過收藏，這台的星號與數字才會對上） */
 const STALE_AFTER_HIDDEN_MS = 30 * 60 * 1000;
+const SESSION_CACHE_PREFIX = "favorites:cache:v1:";
+
+function readSessionCache(userId: string): Set<string> | null {
+  try {
+    const raw = sessionStorage.getItem(`${SESSION_CACHE_PREFIX}${userId}`);
+    if (!raw) return null;
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return null;
+    return new Set(arr.filter((v): v is string => typeof v === "string"));
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionCache(userId: string, nextIds: Set<string>) {
+  try {
+    sessionStorage.setItem(`${SESSION_CACHE_PREFIX}${userId}`, JSON.stringify([...nextIds]));
+  } catch {
+    // 略過私密模式或容量不足
+  }
+}
+
+function clearSessionCache(userId: string) {
+  try {
+    sessionStorage.removeItem(`${SESSION_CACHE_PREFIX}${userId}`);
+  } catch {
+    // ignore
+  }
+}
 
 function buildIdSet(res: FavoriteSnapshot): Set<string> {
   return new Set([
@@ -69,24 +98,39 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const requestSeqRef = useRef(0);
   const activeKeyRef = useRef(viewerKey);
 
-  // 帳號切換或登出時在同一次 render 立即清空，不殘留前一個帳號的星號畫面
+  // 帳號切換或登出時在同一次 render 立即清空，不殘留前一個帳號的星號畫面；
+  // 同一分頁重整且 sessionStorage 有同帳號快取時先帶入，消除星號初幀閃爍（Muse #7）
   if (prevViewerKey !== viewerKey) {
     setPrevViewerKey(viewerKey);
-    setIds(new Set());
     setPending(new Set());
-    setLoggedIn(viewerKey === "anon" ? false : null);
+    if (viewerKey === "anon") {
+      if (prevViewerKey !== "loading" && prevViewerKey !== "anon") clearSessionCache(prevViewerKey);
+      setIds(new Set());
+      setLoggedIn(false);
+    } else if (viewerKey === "loading") {
+      setIds(new Set());
+      setLoggedIn(null);
+    } else {
+      const cached = typeof window !== "undefined" ? readSessionCache(viewerKey) : null;
+      setIds(cached ?? new Set());
+      setLoggedIn(cached ? true : null);
+    }
   }
 
   /** 用新的完整清單取代快取，但送出中的收藏保留本機（樂觀）狀態，避免閃回 */
   const applyFresh = useCallback((fresh: Set<string>) => {
     setIds((prev) => {
-      if (pendingRef.current.size === 0) return fresh;
-      const merged = new Set(fresh);
-      for (const key of pendingRef.current) {
-        if (prev.has(key)) merged.add(key);
-        else merged.delete(key);
+      const result = pendingRef.current.size === 0 ? fresh : new Set(fresh);
+      if (pendingRef.current.size > 0) {
+        for (const key of pendingRef.current) {
+          if (prev.has(key)) result.add(key);
+          else result.delete(key);
+        }
       }
-      return merged;
+      if (activeKeyRef.current !== "loading" && activeKeyRef.current !== "anon") {
+        writeSessionCache(activeKeyRef.current, result);
+      }
+      return result;
     });
   }, []);
 
@@ -121,7 +165,14 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       .then((res) => {
         if (cancelled || seq !== requestSeqRef.current) return;
         setLoggedIn(res.loggedIn);
-        setIds(res.loggedIn ? buildIdSet(res) : new Set());
+        if (res.loggedIn) {
+          const next = buildIdSet(res);
+          writeSessionCache(viewerKey, next);
+          setIds(next);
+        } else {
+          clearSessionCache(viewerKey);
+          setIds(new Set());
+        }
       })
       .catch(() => {
         if (cancelled || seq !== requestSeqRef.current) return;
@@ -192,6 +243,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           const copy = new Set(prev);
           if (on) copy.add(key);
           else copy.delete(key);
+          if (capturedViewerKey !== "loading" && capturedViewerKey !== "anon") {
+            writeSessionCache(capturedViewerKey, copy);
+          }
           return copy;
         });
       apply(next); // optimistic

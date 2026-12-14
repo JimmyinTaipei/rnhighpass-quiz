@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BookmarkCheck, BookOpen, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { ArrowUp, BookmarkCheck, BookOpen, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import {
   formatDisplayCorrectAnswer,
   isAnswerCorrect,
@@ -86,7 +86,56 @@ export function ResultView({
   /** 剛從本機 guest 存檔承接並成功入帳時顯示提示 */
   adoptedSaved?: boolean;
 }) {
+  const [filter, setFilter] = useState<"all" | "wrong" | "marked" | "unanswered">("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  const sheetSectionRef = useRef<HTMLElement>(null);
+  const detailRef = useRef<HTMLElement>(null);
+
+  const allCells = useMemo(
+    () =>
+      questions.map((q, i) => {
+        const order = session.orders[q.id] ?? [...OPTION_KEYS];
+        const origChoice = session.answers[q.id];
+        const displayChoice = origChoice ? toDisplayOptionLetter(origChoice, order) : "";
+        const correctInfo = formatDisplayCorrectAnswer(q.answer, order);
+        return {
+          id: q.id,
+          number: i + 1,
+          answer: displayChoice,
+          mark: session.marks[q.id],
+          outcome: result.outcomes[q.id],
+          correctAnswer: correctInfo.display,
+        };
+      }),
+    [questions, session.orders, session.answers, session.marks, result.outcomes],
+  );
+
+  const filterCounts = useMemo(
+    () => ({
+      all: allCells.length,
+      wrong: allCells.filter((c) => c.outcome === "wrong").length,
+      marked: allCells.filter((c) => Boolean(c.mark)).length,
+      unanswered: allCells.filter((c) => c.outcome === "unanswered").length,
+    }),
+    [allCells],
+  );
+
+  const visibleCells = useMemo(() => {
+    if (filter === "all") return allCells;
+    if (filter === "wrong") return allCells.filter((c) => c.outcome === "wrong");
+    if (filter === "marked") return allCells.filter((c) => Boolean(c.mark));
+    return allCells.filter((c) => c.outcome === "unanswered");
+  }, [allCells, filter]);
+
+  useEffect(() => {
+    if (!openId) return;
+    const frame = requestAnimationFrame(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detailRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [openId]);
+
   const openQuestion = questions.find((q) => q.id === openId);
   const openIndex = questions.findIndex((q) => q.id === openId);
   const openOrder = openQuestion ? (session.orders[openQuestion.id] ?? [...OPTION_KEYS]) : [...OPTION_KEYS];
@@ -213,59 +262,96 @@ export function ResultView({
         )}
       </section>
 
-      <section>
+      <section ref={sheetSectionRef} className="scroll-mt-20">
         <h2 className="mb-2 text-base font-bold text-deep">作答結果</h2>
         <p className="mb-3 text-xs text-muted">
           題號格的作答與正解依作答時的畫面字母顯示；點題號可依作答順序展開，並同時標示原卷字母。
         </p>
-        <AnswerSheet
-          activeId={openId ?? undefined}
-          onSelect={(id) => setOpenId((prev) => (prev === id ? null : id))}
-          cells={questions.map((q, i) => {
-            const order = session.orders[q.id] ?? [...OPTION_KEYS];
-            const origChoice = session.answers[q.id];
-            const displayChoice = origChoice ? toDisplayOptionLetter(origChoice, order) : "";
-            const correctInfo = formatDisplayCorrectAnswer(q.answer, order);
-            return {
-              id: q.id,
-              number: i + 1,
-              answer: displayChoice,
-              mark: session.marks[q.id],
-              outcome: result.outcomes[q.id],
-              correctAnswer: correctInfo.display,
-            };
+        <div role="group" aria-label="檢討題目篩選" className="mb-3 flex flex-wrap gap-2">
+          {(
+            [
+              { key: "all", label: "全部", count: filterCounts.all },
+              { key: "wrong", label: "錯題", count: filterCounts.wrong },
+              { key: "marked", label: "註記", count: filterCounts.marked },
+              { key: "unanswered", label: "未作答", count: filterCounts.unanswered },
+            ] as const
+          ).map((opt) => {
+            const active = filter === opt.key;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(opt.key)}
+                className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-deep text-on-accent"
+                    : "border border-card-border bg-card text-ink hover:bg-page"
+                }`}
+              >
+                <span>{opt.label}</span>
+                <span className="tabular-nums opacity-80">{opt.count}</span>
+              </button>
+            );
           })}
-        />
+        </div>
+        {visibleCells.length === 0 ? (
+          <p className="rounded-card border border-card-border bg-card px-4 py-6 text-center text-sm text-muted">
+            這個篩選條件下沒有題目。
+          </p>
+        ) : (
+          <AnswerSheet
+            activeId={openId ?? undefined}
+            onSelect={(id) => setOpenId(id)}
+            cells={visibleCells}
+          />
+        )}
       </section>
 
       {openQuestion && openCorrectInfo && (
-        <section className="rounded-card border border-card-border bg-card p-5">
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 text-sm text-strong">
+        <section
+          ref={detailRef}
+          id="mock-review-detail"
+          className="scroll-mt-20 rounded-card border border-card-border bg-card p-5"
+        >
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-strong">
             <p>
               第 <span className="font-bold text-incorrect">{openIndex + 1}</span> 題
             </p>
-            <p className="text-xs text-muted">
-              {openMyDisplay && openMyOrig ? (
-                <>
-                  你的答案：
-                  <span
-                    className={
-                      isAnswerCorrect(openQuestion.answer, openMyOrig)
-                        ? "font-semibold text-correct-ink"
-                        : "font-semibold text-incorrect-ink"
-                    }
-                  >
-                    {openMyDisplay}
-                  </span>
-                  {openIsShuffled && `（原卷 ${openMyOrig}）`}
-                </>
-              ) : (
-                "未作答"
-              )}
-              {" ・ "}
-              正解：<span className="font-semibold text-correct-ink">{openCorrectInfo.display}</span>
-              {!openCorrectInfo.isBonus && openIsShuffled && `（原卷 ${openCorrectInfo.original}）`}
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-xs text-muted">
+                {openMyDisplay && openMyOrig ? (
+                  <>
+                    你的答案：
+                    <span
+                      className={
+                        isAnswerCorrect(openQuestion.answer, openMyOrig)
+                          ? "font-semibold text-correct-ink"
+                          : "font-semibold text-incorrect-ink"
+                      }
+                    >
+                      {openMyDisplay}
+                    </span>
+                    {openIsShuffled && `（原卷 ${openMyOrig}）`}
+                  </>
+                ) : (
+                  "未作答"
+                )}
+                {" ・ "}
+                正解：<span className="font-semibold text-correct-ink">{openCorrectInfo.display}</span>
+                {!openCorrectInfo.isBonus && openIsShuffled && `（原卷 ${openCorrectInfo.original}）`}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  sheetSectionRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+                }}
+                className="inline-flex items-center gap-1 rounded-btn border border-card-border px-2 py-1 text-xs font-medium text-muted hover:bg-page hover:text-strong"
+              >
+                回到答案表 <ArrowUp size={12} aria-hidden />
+              </button>
+            </div>
           </div>
           <QuestionStem question={openQuestion} />
           <ul className="mt-3 space-y-2">

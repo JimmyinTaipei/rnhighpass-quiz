@@ -5,6 +5,7 @@
 // 在沒有題目脈絡的地方（列印、成績回顧）ChainLink 自己退回純文字，不露出原始語法與內部題號 ID。
 
 import { ChainLink } from "@/components/chain/ChainLink";
+import { ExamImage } from "@/components/ui/ExamImage";
 
 const IMAGE_SOURCE = String.raw`!\[([^\]|]*)(?:\|([\d.]+)cm)?\]\((?:images\/)?([^)]+)\)`;
 const LINK_SOURCE = String.raw`\[([^\]]+)\]\(#([\w-]+)\)`;
@@ -38,11 +39,11 @@ export function RichText({ text, chain = true }: { text: string; chain?: boolean
     } else {
       const widthCm = m[2] ? Number(m[2]) : null;
       parts.push(
-        // eslint-disable-next-line @next/next/no-img-element -- 靜態掃描圖，尺寸不固定，不需要 next/image 的最佳化
-        <img
+        <ExamImage
           key={start}
           src={examImageSrc(m[3])}
           alt={m[1] || "題目附圖"}
+          inline
           className="exam-inline-img mx-1 inline-block max-w-full align-middle"
           style={widthCm ? { width: `${widthCm * PX_PER_CM}px` } : undefined}
         />,

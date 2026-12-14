@@ -70,7 +70,15 @@ function Figure({ src, alt, labels }: { src: string; alt: string; labels?: strin
   const name = src.replace("/knowledge-images/", "");
   const credit = imageCredits[name];
   // labels 是建置時從 labels/*.json 讀進來並檢查過的 JSON 字串(::figure 才有)
-  const parsed = labels ? (JSON.parse(labels) as FigureLabel[]) : null;
+  let parsed: FigureLabel[] | null = null;
+  if (labels) {
+    try {
+      const raw = JSON.parse(labels);
+      if (Array.isArray(raw)) parsed = raw as FigureLabel[];
+    } catch {
+      parsed = null;
+    }
+  }
   return (
     <figure className="my-5">
       {parsed ? <LabeledFigure src={src} alt={alt} labels={parsed} /> : <ZoomableFigureImage src={src} alt={alt} />}

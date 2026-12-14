@@ -44,10 +44,21 @@ export function AnswerSheet({
           : cell.answer
             ? "bg-light/60 text-strong"
             : "bg-incorrect-bg text-incorrect-text";
+        const statusLabel = cell.outcome
+          ? cell.outcome === "correct"
+            ? `答對，作答 ${cell.answer || "—"}`
+            : cell.outcome === "wrong"
+              ? `答錯，作答 ${cell.answer || "—"}，正解 ${cell.correctAnswer ?? "—"}`
+              : `未作答，正解 ${cell.correctAnswer ?? "—"}`
+          : cell.answer
+            ? `已作答 ${cell.answer}`
+            : "未作答";
+        const cellAriaLabel = `第 ${cell.number} 題，${statusLabel}${mark ? `，已註記${mark.label}` : ""}`;
         return (
           <button
             key={cell.id}
             type="button"
+            aria-label={cellAriaLabel}
             onClick={() => onSelect(cell.id)}
             className={`flex flex-col border-b border-r border-card-border text-center transition-colors hover:bg-light/40 ${
               activeId === cell.id ? "ring-2 ring-inset ring-accent" : ""
@@ -56,13 +67,13 @@ export function AnswerSheet({
             <span className="flex items-center justify-center gap-0.5 bg-card py-1 text-xs font-medium text-accent">
               [{cell.number}]
               {mark && (
-                <span className={`${mark.className} text-[0.625rem]`} aria-label={mark.label}>
+                <span className={`${mark.className} text-[0.625rem]`} aria-hidden="true">
                   {mark.symbol}
                 </span>
               )}
             </span>
             <span className={`flex min-h-8 flex-col items-center justify-center py-1 text-sm font-medium ${answerStyle}`}>
-              <span>{cell.answer || (cell.outcome ? "—" : "")}</span>
+              <span>{cell.answer || "—"}</span>
               {cell.correctAnswer !== undefined && cell.outcome !== "correct" && (
                 <span className="text-[0.625rem] font-normal">正解 {cell.correctAnswer}</span>
               )}
