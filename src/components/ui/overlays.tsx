@@ -501,7 +501,7 @@ interface ToastItem {
   tone: "neutral" | "error";
   action?: { label: string; run: () => void };
 }
-type PushToast = (text: string, opts?: { tone?: ToastItem["tone"]; action?: ToastItem["action"] }) => void;
+type PushToast = (text: string, opts?: { durationMs?: number; tone?: ToastItem["tone"]; action?: ToastItem["action"] }) => void;
 
 const ToastContext = createContext<PushToast>(() => {});
 
@@ -517,7 +517,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const push = useCallback<PushToast>((text, opts) => {
     const id = ++seq.current;
     setList((l) => [...l.slice(-2), { id, text, tone: opts?.tone ?? "neutral", action: opts?.action }]);
-    window.setTimeout(() => setList((l) => l.filter((t) => t.id !== id)), opts?.action ? 6000 : 3200);
+    window.setTimeout(() => setList((l) => l.filter((t) => t.id !== id)), opts?.durationMs ?? (opts?.action ? 6000 : 3200));
   }, []);
   const value = useMemo(() => push, [push]);
 
