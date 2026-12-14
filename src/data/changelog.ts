@@ -42,6 +42,24 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-14-c",
+    date: "2026-12-14",
+    items: [
+      {
+        text: "個人筆記正式開放！登入後可在題目、知識頁、比較表與收藏本自由筆記記錄重點、置頂、標色與匯出 Markdown",
+        href: "/favorites?tab=notes",
+      },
+      {
+        text: "國考模擬成績頁支援深色模式、展開直接看該題詳解、補上 60 分及格線標示，放棄模擬考同步清除「上次做到」紀錄",
+        href: "/mock-exam/select",
+      },
+      {
+        text: "直式平板改用底部導覽與單欄首頁避免截字、修正手機橫向捲軸，並補齊錯題答對移出提示與按鈕觸控熱區",
+        href: "/",
+      },
+    ],
+  },
+  {
     id: "2026-12-14-b",
     date: "2026-12-14",
     items: [
