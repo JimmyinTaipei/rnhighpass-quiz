@@ -208,9 +208,10 @@ export interface MenuItem {
   danger?: boolean;
 }
 
-/** ⋯ 選單：貼著按鈕往下展開。Esc、點外面關閉；上下鍵移動；關閉後焦點回到按鈕 */
+/** ⋯ 選單：貼著按鈕展開；靠近視窗底部時自動往上展開。Esc、點外面關閉；上下鍵移動；關閉後焦點回到按鈕 */
 export function Menu({ label, items, children, align = "end" }: { label: string; items: MenuItem[]; children: ReactNode; align?: "start" | "end" }) {
   const [open, setOpen] = useState(false);
+  const [dropUp, setDropUp] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -219,6 +220,26 @@ export function Menu({ label, items, children, align = "end" }: { label: string;
     setOpen(false);
     if (refocus) trigger.current?.focus();
   }, []);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const btn = trigger.current;
+    const menu = list.current;
+    if (!btn || !menu) return;
+    const place = () => {
+      const rect = btn.getBoundingClientRect();
+      const menuHeight = menu.offsetHeight;
+      const mobileShell = window.innerWidth < 1024;
+      const bottomInset = mobileShell ? 68 : 12;
+      const topInset = mobileShell ? 56 : 12;
+      const spaceBelow = window.innerHeight - rect.bottom - bottomInset;
+      const spaceAbove = rect.top - topInset;
+      setDropUp(spaceBelow < menuHeight + 8 && spaceAbove > spaceBelow);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -262,8 +283,11 @@ export function Menu({ label, items, children, align = "end" }: { label: string;
           role="menu"
           aria-label={label}
           className={cn(
-            "ui-pop absolute top-full z-50 mt-1 w-64 max-w-[calc(100vw-2rem)] rounded-card bg-card py-1.5 shadow-pop",
-            align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
+            "ui-pop absolute z-50 w-64 max-w-[calc(100vw-2rem)] rounded-card bg-card py-1.5 shadow-pop",
+            dropUp ? "bottom-full mb-1" : "top-full mt-1",
+            align === "end"
+              ? dropUp ? "right-0 origin-bottom-right" : "right-0 origin-top-right"
+              : dropUp ? "left-0 origin-bottom-left" : "left-0 origin-top-left",
           )}
         >
           {items.map((it) => {
@@ -445,8 +469,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {isClient &&
         createPortal(
-          // 手機在底部頁籤上方，電腦在右下
-          <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-60 flex flex-col items-center gap-2 px-4 pb-[calc(env(safe-area-inset-bottom)+4.5rem)] md:items-end md:pb-6">
+          // 手機與直式平板(<1024px)在底部頁籤上方，電腦(≥1024px)在右下
+          <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-60 flex flex-col items-center gap-2 px-4 pb-[calc(env(safe-area-inset-bottom)+4.5rem)] lg:items-end lg:pb-6">
             {list.map((t) => (
               <div
                 key={t.id}

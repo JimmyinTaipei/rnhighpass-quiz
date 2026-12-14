@@ -29,7 +29,7 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
   if (useMobileBarHidden()) return null;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-card pt-(--chrome-top) md:hidden">
+    <header className="sticky top-0 z-30 overflow-x-clip border-b border-line bg-card pt-(--chrome-top) lg:hidden">
       <div className="flex h-12 items-center gap-1 px-2">
         {parent ? (
           <Link
@@ -57,7 +57,7 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
               href="/me"
               title="DEV mode：修改要拉回題庫並部署後才生效（前往我的頁面）"
               aria-label="DEV mode，前往我的頁面"
-              className="relative rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-meta font-bold text-warning-ink transition-opacity active:opacity-70 after:absolute after:-inset-2.5"
+              className="relative rounded-full border border-warning bg-warning-bg px-2 py-0.5 text-meta font-bold text-warning-ink transition-opacity active:opacity-70 after:absolute after:-inset-y-2.5 after:-left-2.5 after:-right-2"
             >
               DEV
             </Link>

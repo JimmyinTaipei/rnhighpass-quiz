@@ -107,7 +107,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
       <Card as="div" className="flex-1">
         <PageHeader
           title="錯題管理"
-          className="mb-4 [&_h1]:max-md:sr-only"
+          className="mb-4"
         />
 
         {schedule.due.length > 0 && (

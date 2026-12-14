@@ -61,9 +61,9 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const rawTab = typeof searchParams.tab === "string" ? searchParams.tab : undefined;
   const requested = typeof searchParams.subject === "string" ? searchParams.subject : null;
   const open = await canUseAnyNotes();
-  // 關閉時只在使用者明確前往已存筆記時讀取，沿用 BookSection 原本的額度查詢。
-  const existing = !open && rawTab === "notes" ? await getNoteUsage() : undefined;
-  const notesEnabled = open || existing?.ok;
+  // 關閉時仍檢查本人是否已有舊筆記（單次輕量 D1 摘要查詢），有舊筆記就顯示唯讀分頁讓使用者查看、匯出或刪除（R6-03）。
+  const existing = !open ? await getNoteUsage().catch(() => undefined) : undefined;
+  const notesEnabled = open || Boolean(existing?.ok);
   const activeTab = notesEnabled && rawTab === "notes" ? "notes" : parseFavoriteTab(rawTab);
 
   const [index, devMode, knowledgeRows, tableRows, tableIndex, allTables] = await Promise.all([

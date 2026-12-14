@@ -495,7 +495,7 @@ export function NotebookList({
       )}
 
       {selecting && source !== "unsure" && (
-        <div className="sticky top-[calc(3rem+var(--chrome-top))] z-10 mb-3 flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-ui md:top-(--desk-bar)">
+        <div className="sticky top-[calc(3rem+var(--chrome-top))] z-10 mb-3 flex flex-wrap items-center gap-3 rounded-btn border border-subj-accent bg-subj-light px-3 py-2 text-ui lg:top-(--desk-bar)">
           <span className="text-subj-ink tabular-nums">
             已選 {activeSelectedIds.length} 題
             {activeSelectedIds.length > MAX_SELECTED && `（一次最多 ${MAX_SELECTED} 題）`}

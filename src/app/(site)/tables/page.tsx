@@ -98,7 +98,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
       <Card as="div" className="flex-1">
         <PageHeader
           title="比較表"
-          className="mb-4 [&_h1]:max-md:sr-only"
+          className="mb-4"
           description={
             source === "kb" ? (
               <>知識庫各頁裡的表格，可依系統與類型篩選；和考題比較表內容相同的，列在「考題比較表」並標示出處。</>
