@@ -65,20 +65,18 @@
 
 ## 七、外部 AI 靜態審查修正清單（12-14，共 13 項已分級）
 
-### 1. 直接修（真實 Bug／效能／隱私，無爭議）
+### 1. 直接修（真實 Bug／效能／隱私，12-14 定案，見交辦提示詞第 1 節）
 - [ ] **P0-1**：10 題掃描附圖題（`option_a`～`d` 空但有 `images`）在練習模式／瀏覽頁無法作答 → `QuestionCard` 補純字母 `(A)`～`(D)`、`ChapterQuizRunner` 放寬快捷鍵條件
 - [ ] **P0-3**：列印元件 `PrintQuestion.tsx` 遺漏 `question.images` → 補印題幹附圖與純字母選項
 - [ ] **P1-1**：計時器每秒觸發整個作答頁 Re-render＋`ChapterQuizRunner` keydown listener 每秒重綁 → 拆獨立 `<ElapsedClock />`／`<CountdownClock />`、補 ref／依賴陣列、`sheetCells` 加 `useMemo`
+- [ ] **P1-2（12-14 定案 A）**：維持模擬考送分題一律給分、練習模式未答不算答對；僅在練習結果頁有未答題時並列顯示「已答正確率」與「作答進度（已答／總題數）」
 - [ ] **P1-5（前半）**：靜態題庫 JSON 外洩 17 筆本機路徑 `storage_path: "/Users/jimmy/..."` → 匯出腳本剔除未使用的 `storage_path` 並重跑靜態匯出
 - [ ] **P1-6**：模擬考掃描圖題誤顯示「選項尚未建檔，請先略過」＋倒數雙重 `aria-live` 衝突 → 排除有圖題目、`<header>` 倒數加 `aria-hidden="true"`
 - [ ] **P1-3**：題目附圖封裝 `<ExamImage />` 補 `onError` 破圖降級提示與 `loading="lazy"`
 - [ ] **P1-4**：補上 `src/app/(exam)/mock-exam/error.tsx` 與 `src/app/(print)/error.tsx` 獨立 Error Boundary
 - [ ] **P2-1／P2-2／P2-3／P2-4（前半）**：無詳解空狀態提示、`ArticleRenderer` `JSON.parse(labels)` 加 `try/catch`、`AnswerSheet` 未答格補 `aria-label` 與 `—`、清理 5 份未引用舊檔 `src/data/mock-exam/114-3_*.json`
 
-### 2. 待使用者拍板（設計／成本取捨）
-- [ ] **P0-2**：模擬考交卷前 `answer` 隨 RSC Payload 傳到前端（是否為練習站刻意維持純靜態 0 請求，或主站改交卷才向伺服器取答案）
-- [ ] **P1-2**：練習模式 vs 模擬考對「送分題／未答題」的正確率口徑（是否維持各自合理規則，僅在練習結果頁有未答題時並列「已答正確率」與「全卷作答率」）
-
-### 3. 已涵蓋／想太多（不另修）
+### 2. 已涵蓋／定案不改
+- `P0-2` 模擬考初始 Payload 含 `answer`（12-14 定案不改）：自主練習站，刻意維持純靜態 0 伺服器壓力與離線／弱網秒批改
 - `P1-5（後半）` `CSP_ENFORCE = false`：已排在第五節 `L-2`（真金鑰實測 0 違規後開啟）
 - `P2-4（後半）` 封測 `X-Robots-Tag: noindex, nofollow`：已列在 `launch-plan.md` 第三節發布當天清單第 3 步移除
