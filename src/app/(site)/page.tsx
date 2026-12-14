@@ -1,12 +1,11 @@
 import { Suspense } from "react";
-import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import { GuestHomePlanCard, HomePlanCardEmpty, HomePlanCardView } from "@/components/plan/HomePlanCardView";
 import { Card, Notice } from "@/components/ui/primitives";
 import { FirstVisitCardView } from "@/components/home/FirstVisitCard";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
-import { HomeDashboardView, HomeFrame, HomeGuestView, homeDateLabel } from "@/components/home/HomeDashboardView";
+import { HomeDashboardView, HomeFrame, HomeGuestView, HomeLoggedInSkeleton, homeDateLabel } from "@/components/home/HomeDashboardView";
 import { HomeFirstVisit } from "@/components/home/HomeFirstVisit";
-import { HomeLoggedIn, HomeLoggedInSkeleton } from "@/components/home/HomeLoggedIn";
+import { HomeLoggedIn } from "@/components/home/HomeLoggedIn";
 import { HomeTodayCard } from "@/components/home/HomeTodayCard";
 import { getNextNationalExam, todayTaipeiIso } from "@/data/exam-calendar";
 import { getAllChapters, getCurrentUser } from "@/lib/data";
@@ -204,7 +203,6 @@ export default async function Home(props: PageProps<"/">) {
   return (
     // 外層是 .home-stage（globals.css）：把固定背景剪回內容欄。背景 fixed，捲動時不動，海浪貼在畫面底
     <main className="home-stage flex w-full flex-1 flex-col">
-      <AnswersRefreshOnMount />
       <HomeBackdrop />
       <HomeFrame todayIso={todayIso} notices={notices}>
         {demoDashboard ? (

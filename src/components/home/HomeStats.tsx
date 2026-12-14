@@ -105,7 +105,7 @@ export function HomeWeekCard({ week }: { week: WeekCompare }) {
           />
         </div>
         <div className="grid min-w-0 flex-1 grid-cols-2 gap-4 pb-0.5">
-          <WeekStat label="作答" value={`${answered.toLocaleString("zh-TW")} 題`} compare={answeredCompare} />
+          <WeekStat label="作答（全科，重做另計）" value={`${answered.toLocaleString("zh-TW")} 題`} compare={answeredCompare} />
           <WeekStat label="正確率" value={accuracy == null ? "—" : `${accuracy}%`} compare={accuracyCompare} />
         </div>
       </div>

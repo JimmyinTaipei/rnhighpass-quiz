@@ -74,6 +74,8 @@
 - [ ] **靜態 P1-1**：計時器抽獨立 `<ElapsedClock />`／`<CountdownClock />` 消除每秒全頁重繪；`ChapterQuizRunner` `keydown` 用 ref 補依賴陣列；`sheetCells` 加 `useMemo`
 - [ ] **靜態 P1-5 前半**：匯出腳本剔除前端未使用的 `storage_path`（清除 17 筆 `/Users/jimmy/...` 本機路徑）並重跑靜態匯出
 
+> （12-14 Codex B：待審，分支 fix-core-1，commit 4b87313d，卡在 A 獨立審查作答寫入）依使用者決定，10 題圖後選項原文的解析器另交 A 處理。[製作回報](reports/report-fix-core-1.md)
+
 ### 第 2 包：`fix-flow-2` 刷題、檢討、錯題管理與模擬考流程優化（建議 Astra medium／Neon medium）
 - [ ] **Muse #3**：練習與模擬考檢討頁補「全部／錯題／註記／未作答」篩選，未作答題可檢討且點題號格能定位展開
 - [ ] **Muse #4（定案 A）**：側欄／底欄點擊當下樂觀切換高亮＋避免雙高亮；「國考模擬」入口補點擊即時 loading 回饋

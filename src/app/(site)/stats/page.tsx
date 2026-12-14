@@ -139,13 +139,14 @@ export default async function StatsPage(props: PageProps<"/stats">) {
       <StatsToc items={tocItems} />
       <main className="flex min-w-0 flex-col gap-6">
         {/* 批次 32b #5：從做題頁離開回來時，作答寫入完成後重抓最新數字 */}
-        <AnswersRefreshOnMount />
-        <Dashboard
-          data={dashboard}
-          rangeHref={(r) => href({ range: r })}
-          subjectId={subjectId}
-          header={<PageHeader hideBack title="做題統計" className="max-md:sr-only mb-4" />}
-        />
+        <AnswersRefreshOnMount>
+          <Dashboard
+            data={dashboard}
+            rangeHref={(r) => href({ range: r })}
+            subjectId={subjectId}
+            header={<PageHeader hideBack title="做題統計" className="max-md:sr-only mb-4" />}
+          />
+        </AnswersRefreshOnMount>
 
         {reasons.total > 0 && (
           <Card id={STATS_SECTION_IDS.reasons} className={STATS_ANCHOR_CLASS}>

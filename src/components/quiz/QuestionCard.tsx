@@ -193,7 +193,9 @@ export function QuestionCard({
   const isBrowsePage = mode === "chapter" || mode === "exam";
   const canPeek = isBrowsePage && !browseMode && !controlled && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
-  const hasNoOptions = OPTION_KEYS.every((k) => !options[k]);
+  const resolvedImages = images ?? question.images ?? [];
+  const hasNoOptions = OPTION_KEYS.every((k) => !options[k]?.trim());
+  const imageOnly = hasNoOptions && resolvedImages.length > 0;
   // 是否顯示對錯與詳解。非受控時「選了就揭曉」(原本的行為)
   const revealed = showAll || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
   // 是否不能再改答：揭曉之後就鎖住(受控的交卷後對答模式在交卷前可以一直改)
@@ -351,28 +353,24 @@ export function QuestionCard({
         <RichText text={question.stem} />
       </p>
 
-      {(() => {
-        const resolvedImages = images ?? question.images;
-        if (!resolvedImages || resolvedImages.length === 0) return null;
-        return (
-          <div className="mb-4 space-y-2">
-            {resolvedImages.map((filename) => (
-              // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
-              <img
-                key={filename}
-                src={examImageSrc(filename)}
-                alt="題目附圖"
-                className="exam-figure-img max-h-96 max-w-full rounded-btn border border-line bg-figure"
-              />
-            ))}
-          </div>
-        );
-      })()}
+      {resolvedImages.length > 0 && (
+        <div className="mb-4 space-y-2">
+          {resolvedImages.map((filename) => (
+            // eslint-disable-next-line @next/next/no-img-element -- 考卷掃描圖，尺寸不一
+            <img
+              key={filename}
+              src={examImageSrc(filename)}
+              alt="題目附圖"
+              className="exam-figure-img max-h-96 max-w-full rounded-btn border border-line bg-figure"
+            />
+          ))}
+        </div>
+      )}
 
-      {!hasNoOptions && (
+      {(!hasNoOptions || imageOnly) && (
         <div role="radiogroup" aria-label="選項" className={`mb-4 space-y-2 ${optionsHidden ? "invisible" : ""}`}>
           {displayOrder.map((key, position) => {
-            if (!options[key]) return null;
+            if (!imageOnly && !options[key]?.trim()) return null;
             const label = OPTION_KEYS[position];
             const rowState = optionState(key);
             // D1：亂序時揭曉後維持畫面字母，另在右側標「原卷 X」供對照詳解
@@ -380,13 +378,13 @@ export function QuestionCard({
             return (
               <OptionRow
                 key={key}
-                letter={label}
+                letter={imageOnly ? `(${label})` : label}
                 hint={hint}
                 state={rowState}
                 locked={locked || waitingAuth}
                 onSelect={() => handleSelect(key, Date.now())}
               >
-                <RichText text={options[key]} />
+                {!imageOnly && <RichText text={options[key]} />}
               </OptionRow>
             );
           })}

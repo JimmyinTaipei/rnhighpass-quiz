@@ -431,7 +431,7 @@ def load_dataset_from_supabase() -> dict:
             images = fetch_json_rows(
                 cur,
                 "SELECT row_to_json(t) FROM ("
-                "  SELECT id, filename, question_id, option_letter, caption, image_type, source_kind, storage_path"
+                "  SELECT id, filename, question_id, option_letter, caption, image_type, source_kind"
                 "  FROM images"
                 "  ORDER BY question_id, filename, id"
                 ") t",
@@ -729,7 +729,6 @@ def load_dataset_from_source(id_map_meta_path: Path) -> dict:
                 "caption": img["caption"],
                 "image_type": img["image_type"],
                 "source_kind": img["source_kind"],
-                "storage_path": img["storage_path"],
             }
         )
     images.sort(

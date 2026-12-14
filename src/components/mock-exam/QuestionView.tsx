@@ -95,7 +95,7 @@ export function QuestionView({
       <div style={{ fontSize: `${zoom}%` }}>
         <QuestionStem question={question} />
 
-        {OPTION_KEYS.every((k) => !optionText(question, k)) && (
+        {question.images.length === 0 && OPTION_KEYS.every((k) => !optionText(question, k)?.trim()) && (
           <p className="mt-3 rounded-btn bg-warning/10 px-3 py-2 text-sm text-ink">
             本題選項文字尚未建檔，請先略過（作答不影響其他題目）。
           </p>

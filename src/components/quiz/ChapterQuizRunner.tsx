@@ -49,6 +49,7 @@ import {
 import { createDebouncedMarkSender, type DebouncedMarkSender } from "@/lib/mark-queue";
 import { QuestionTimer } from "@/lib/question-timer";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
+import { registerQuizGuard } from "@/lib/quiz-history";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { writeRecentChapterQuiz, writeRecentPaperQuiz } from "@/lib/recent-quiz";
 import {
@@ -56,6 +57,7 @@ import {
   clearResumableQuiz,
   encodeOptionOrder,
   generateRoundId,
+  readResumableQuizSnapshot,
   stripResumeParam,
   withResumeParam,
   writeResumableQuiz,
@@ -178,6 +180,15 @@ function formatClock(ms: number) {
   const m = Math.floor(total / 60);
   const s = total % 60;
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function ElapsedClock({ startedAt }: { startedAt: number }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return formatClock(now - startedAt);
 }
 
 /**
@@ -354,7 +365,6 @@ function ChapterQuizRunnerInner({
   );
   const [pendingFeedback, setPendingFeedback] = useState<Preferences["feedback"] | null>(null);
   const [startedAt, setStartedAt] = useState(() => Date.now() - (initialResume?.elapsedMs ?? 0));
-  const [now, setNow] = useState(() => Date.now());
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const [round, setRound] = useState(0);
   // 每題的選項順序在開始時決定一次，快捷鍵才能對到畫面上的位置
@@ -366,6 +376,8 @@ function ChapterQuizRunnerInner({
   const roundIdRef = useRef<string>(initialResume?.roundId ?? generateRoundId());
   const roundPersistedRef = useRef<boolean>(Boolean(initialResume));
   const abandonedRef = useRef<boolean>(false);
+  const leavingRef = useRef(false);
+  const guardHref = useRef("");
 
   const feedback = lockedFeedback ?? prefs.feedback;
   const question = questions[index];
@@ -548,6 +560,18 @@ function ChapterQuizRunnerInner({
         };
       }
 
+      // 舊頁面重返同一輪時，不能用缺題或新的時間戳覆蓋已送出的事件。
+      const saved = roundPersistedRef.current ? readResumableQuizSnapshot(uid) : null;
+      if (saved?.roundId === roundIdRef.current && saved.scopeKey === resumeSession.scopeKey) {
+        for (const [id, prior] of Object.entries(saved.answers)) {
+          const answer = serializedAnswers[id];
+          if (prior.rec && (!answer || prior.at !== answer.at || (!answer.rec && !answer.st))) {
+            recordedRef.current.add(id);
+            serializedAnswers[id] = prior;
+          }
+        }
+      }
+
       const qMs = questionTimerRef.current?.snapshot(nowTs);
       const res = writeResumableQuiz({
         v: 2,
@@ -585,12 +609,13 @@ function ChapterQuizRunnerInner({
       }
 
       // 讓重新整理（F5）自動帶 ?resume=<roundId> 回到同一組；保留 history.state 含 quizGuard
-      if (!isComplete && typeof window !== "undefined") {
+      if (!isFinished && mountedRef.current && !leavingRef.current && window.history.state?.quizGuard) {
         try {
           const curUrl = new URL(window.location.href);
           if (curUrl.searchParams.get("resume") !== roundIdRef.current) {
             const nextHref = withResumeParam(`${curUrl.pathname}${curUrl.search}${curUrl.hash}`, roundIdRef.current);
             window.history.replaceState(window.history.state, "", nextHref);
+            guardHref.current = window.location.href;
           }
         } catch {
           // ignore
@@ -774,6 +799,8 @@ function ChapterQuizRunnerInner({
       inFlightMemoryOnlyRef.current += 1;
     }
     rows.forEach((r) => recordedRef.current.add(r.questionId));
+    // outbox 已落盤就同步保存 rec，避免成功回應清掉佇列、React 尚未回寫前重整。
+    if (preEnqueued.written && latest.current.resumableActive) persistResumeRef.current();
     if (mountedRef.current) {
       setAnswerSaves((prev) => {
         const next = { ...prev };
@@ -1037,33 +1064,39 @@ function ChapterQuizRunnerInner({
   // 保留 Next router 自己的 history.state(只多一個標記)，否則它在返回時會整頁重新載入。
   // 已經在 guard 上就不再推(開發模式 Strict Mode 會讓 effect 跑兩次)。
   useEffect(() => {
-    const pushGuard = () => {
-      if (!history.state?.quizGuard) history.pushState({ ...history.state, quizGuard: true }, "");
-    };
-    pushGuard();
+    if (!history.state?.quizGuard) history.pushState({ ...history.state, quizGuard: true }, "");
+    const guardState = history.state;
+    const path = window.location.pathname;
+    guardHref.current = window.location.href;
+    leavingRef.current = false;
     const onPop = (e: PopStateEvent) => {
       // 承上題跳轉推的那一筆歷史：返回／前進由共用模組處理，不要當成離開做題
       if (handleChainPop(e)) return;
       // 關閉知識面板（/k/<slug> → router.back()）會退回我們自己的 quizGuard 歷史項目，
       // 或在兩個知識面板間返回仍停在 /k/：只收面板，不觸發離開確認（R2-02 / UT-2 #1）
       if (e.state?.quizGuard || window.location.pathname.startsWith("/k/")) return;
-      if (guestQuiz && !latest.current.recordOnLeave) return;
+      if (leavingRef.current || window.location.pathname !== path) return;
+      // 底下那筆是尚未加 ?resume 的舊路由。先於 App Router 攔住，
+      // 否則它會還原舊樹、卸載本輪和剛開啟的離開確認框。
+      e.stopImmediatePropagation();
       if (
         latest.current.finished ||
         (!hasPending() && !latest.current.autoSave && !(latest.current.resumableActive && roundPersistedRef.current))
       ) {
-        history.back();
+        leavingRef.current = true;
+        if (history.length > 2) history.back();
+        else router.replace(reviewHref);
         return;
       }
-      pushGuard();
+      history.pushState(guardState, "", guardHref.current);
       latest.current.recordOnLeave = true;
       setDialog("leave");
     };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, [guestQuiz, hasPending]);
+    return registerQuizGuard(onPop);
+  }, [hasPending, router, reviewHref]);
 
   const navigateOut = () => {
+    leavingRef.current = true;
     setDialog(null);
     // 回到來源頁：前面還有頁面就退兩步(跳過我們推的那一筆 guard)，
     // 直接開這一頁(新分頁、書籤)時前面沒有東西，改去 reviewHref
@@ -1098,13 +1131,6 @@ function ChapterQuizRunnerInner({
     }
     navigateOut();
   };
-
-  // ---- 計時 ----
-  useEffect(() => {
-    if (!showTimer || finished) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [showTimer, finished]);
 
   // ---- 作答 ----
   const goTo = useCallback(
@@ -1202,6 +1228,7 @@ function ChapterQuizRunnerInner({
     const correct = isAnswerCorrect(question.answer, picked);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
+      if (a.submitted) return prev;
       return {
         ...prev,
         [question.id]: {
@@ -1227,6 +1254,7 @@ function ChapterQuizRunnerInner({
     const secs = getQuestionTimer()?.freeze(question.id, at) ?? 0;
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
+      if (a.submitted) return prev;
       return {
         ...prev,
         [question.id]: {
@@ -1300,7 +1328,10 @@ function ChapterQuizRunnerInner({
     });
   }, [question, isImmediate]);
 
+  const submittedRef = useRef(false);
   const submit = () => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
     const doneAt = Date.now();
     if (canSave) flush();
     if (resumableActive) {
@@ -1319,6 +1350,7 @@ function ChapterQuizRunnerInner({
 
   const retry = () => {
     resultMarkSenderRef.current?.flushAll();
+    submittedRef.current = false;
     roundRef.current += 1;
     roundIdRef.current = generateRoundId();
     roundPersistedRef.current = false;
@@ -1342,13 +1374,13 @@ function ChapterQuizRunnerInner({
     setFeedbackSwitchedToImmediate(false);
     setPendingFeedback(null);
     setStartedAt(Date.now());
-    setNow(Date.now());
     setOrders(Object.fromEntries(questions.map((q) => [q.id, shuffledOptionOrder(q)])));
     setRound((r) => r + 1);
     if (resumableActive && typeof window !== "undefined") {
       try {
         const cleanHref = stripResumeParam(`${window.location.pathname}${window.location.search}${window.location.hash}`);
         window.history.replaceState(window.history.state, "", cleanHref);
+        guardHref.current = window.location.href;
       } catch {
         // ignore
       }
@@ -1424,9 +1456,9 @@ function ChapterQuizRunnerInner({
   };
 
   // ---- 快捷鍵 ----
-  useEffect(() => {
-    if (finished) return;
-    const onKey = (e: KeyboardEvent) => {
+  const keyHandler = useRef<((e: KeyboardEvent) => void) | null>(null);
+  useLayoutEffect(() => {
+    keyHandler.current = (e: KeyboardEvent) => {
       if (dialog || e.metaKey || e.ctrlKey || e.altKey) return;
       // 對話框或知識面板開啟時不讓作答快捷鍵穿透。
       if (guestMark || document.querySelector("dialog[open], [data-panel-scroll]")) return;
@@ -1444,7 +1476,10 @@ function ChapterQuizRunnerInner({
       if (k.length === 1 && pos >= 0) {
         const key = displayOrder[pos];
         const opt = question && key ? question[`option_${key.toLowerCase()}` as "option_a"] : "";
-        if (key && opt && !revealed) {
+        const imageOnly = question?.images?.length && OPTION_KEYS.every(
+          (k) => !question[`option_${k.toLowerCase()}` as "option_a"]?.trim(),
+        );
+        if (key && (opt?.trim() || imageOnly) && !revealed) {
           e.preventDefault();
           select(key, canSave ? Date.now() : 0);
         }
@@ -1472,9 +1507,13 @@ function ChapterQuizRunnerInner({
         setDialog("shortcuts");
       }
     };
+  });
+  useEffect(() => {
+    if (finished) return;
+    const onKey = (e: KeyboardEvent) => keyHandler.current?.(e);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [finished]);
 
   // ---- 手勢 ----
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -1509,6 +1548,29 @@ function ChapterQuizRunnerInner({
       離開後這輪不會保存。登入後可以把之後的作答存下來
     </Dialog>
   );
+
+  const sheetCells = useMemo<AnswerSheetCell[]>(() => questions.map((q, i) => {
+    const a = answers[q.id];
+    const choice = recordedChoice(a, q.id);
+    const qImmediate = isImmediate(q.id);
+    // D1：立即對答與交卷後對答一律顯示畫面上的字母，不於揭曉時跳換
+    const order = effectiveShuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : OPTION_KEYS;
+    const shown =
+      choice === null || choice === DONT_KNOW_OPTION
+        ? ""
+        : toDisplayOptionLetter(choice, order);
+    return {
+      id: q.id,
+      number: i + 1,
+      answer: shown,
+      outcome:
+        qImmediate && choice !== null
+          ? choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice)
+            ? "correct"
+            : "wrong"
+          : undefined,
+    };
+  }), [questions, answers, recordedChoice, isImmediate, effectiveShuffleOptions, orders]);
 
   // ---- 結果頁 ----
   if (finished) {
@@ -1663,28 +1725,6 @@ function ChapterQuizRunnerInner({
   if (!question) return null;
 
   const isLast = index === questions.length - 1;
-  const sheetCells: AnswerSheetCell[] = questions.map((q, i) => {
-    const a = answers[q.id];
-    const choice = recordedChoice(a, q.id);
-    const qImmediate = isImmediate(q.id);
-    // D1：立即對答與交卷後對答一律顯示畫面上的字母，不於揭曉時跳換
-    const order = effectiveShuffleOptions ? (orders[q.id] ?? OPTION_KEYS) : OPTION_KEYS;
-    const shown =
-      choice === null || choice === DONT_KNOW_OPTION
-        ? ""
-        : toDisplayOptionLetter(choice, order);
-    return {
-      id: q.id,
-      number: i + 1,
-      answer: shown,
-      outcome:
-        qImmediate && choice !== null
-          ? choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice)
-            ? "correct"
-            : "wrong"
-          : undefined,
-    };
-  });
 
   const isCurrentUnsure = canSave && hasUnsureMark(current.marks);
   // 不確定小標一律顯示在題號旁（批次 30）；答錯後改灰色、不能切換，讓使用者知道標記有存
@@ -1813,7 +1853,7 @@ function ChapterQuizRunnerInner({
           {showTimer && (
             <span className="flex items-center gap-1 text-ui font-medium tabular-nums text-ink-strong">
               <Timer size={15} className="text-muted" />
-              {formatClock(now - startedAt)}
+              <ElapsedClock startedAt={startedAt} />
             </span>
           )}
           <button type="button" onClick={() => setDialog("sheet")} className={grayBtn} aria-label="瀏覽作答情形">

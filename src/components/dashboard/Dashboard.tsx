@@ -145,7 +145,7 @@ export function Dashboard({
           )}
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Tile label={`題次（${periodText}）`} value={`${kpi.answered}`} />
+            <Tile label={`題次（${periodText}）`} value={`${kpi.answered}`} sub="全科，重做另計" />
             <Tile
               label={`正確率（${periodText}）`}
               value={kpi.accuracy == null ? "—" : `${kpi.accuracy}%`}
@@ -161,6 +161,7 @@ export function Dashboard({
             <Tile
               label="目前錯題"
               value={`${kpi.currentMistakes}`}
+              sub="全科看最近一次，不含手滑"
               action={
                 <Link
                   href="/mistakes"

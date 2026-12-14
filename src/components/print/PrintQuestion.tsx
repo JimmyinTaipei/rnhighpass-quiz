@@ -1,6 +1,6 @@
 import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-utils";
 import type { Question } from "@/lib/types";
-import { RichText } from "@/components/mock-exam/RichText";
+import { examImageSrc, RichText } from "@/components/mock-exam/RichText";
 
 /** 詳解四欄(沒有就用 explanation_text)，與 QuestionCard 的顯示規則一致 */
 export function explanationParts(q: Question): { label: string; text: string }[] {
@@ -44,6 +44,7 @@ export function PrintQuestion({
   showAnswer: boolean;
 }) {
   const options = [question.option_a, question.option_b, question.option_c, question.option_d];
+  const imageOnly = Boolean(question.images?.length) && options.every((text) => !text?.trim());
   const bonus = isBonusAnswer(question.answer);
   const accepted = parseAcceptedAnswers(question.answer);
   return (
@@ -55,9 +56,18 @@ export function PrintQuestion({
       <p className="mb-2 whitespace-pre-wrap leading-relaxed text-ink-strong">
         <RichText text={question.stem} />
       </p>
-      <ol className="space-y-0.5 pl-1">
+      {question.images?.map((filename) => (
+        // eslint-disable-next-line @next/next/no-img-element -- 列印原卷附圖，依紙張限制高度
+        <img
+          key={filename}
+          src={examImageSrc(filename)}
+          alt="題目附圖"
+          className="mb-2 max-h-96 max-w-full break-inside-avoid object-contain print:max-h-[9cm]"
+        />
+      ))}
+      <ol className={imageOnly ? "flex gap-4 pl-1" : "space-y-0.5 pl-1"}>
         {OPTION_KEYS.map((key, i) =>
-          options[i] ? (
+          imageOnly || options[i] ? (
             <li
               key={key}
               className={
@@ -66,7 +76,7 @@ export function PrintQuestion({
                   : "text-ink-strong"
               }
             >
-              ({key}) <RichText text={options[i]} />
+              ({key}) {!imageOnly && <RichText text={options[i]} />}
             </li>
           ) : null,
         )}
