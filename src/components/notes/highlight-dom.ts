@@ -65,5 +65,5 @@ export function locateRange(slug: string, sections: Index, anchor: Anchor) {
   const range = new Range();
   range.setStart(first.node, first.offset);
   range.setEnd(last.node, last.offset + 1);
-  return crossesExcluded(part.root, range) ? null : { range, hit };
+  return crossesExcluded(part.root, range) ? null : { range, hit, part };
 }

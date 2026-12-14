@@ -7,7 +7,8 @@ import type { ArticleHighlight as Mark, HighlightColor as Color } from "@/lib/no
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { Button, IconButton, Switch } from "@/components/ui/primitives";
 import { permissions } from "@/lib/notes/permissions";
-import type { Anchor } from "@/lib/notes/highlights-anchor";
+import { createAnchor, type Anchor } from "@/lib/notes/highlights-anchor";
+import { useHighlightNotes } from "./TargetNotesDrawer";
 import { indexArticle, locateRange, selectionAnchor } from "./highlight-dom";
 
 const palette = {
@@ -37,9 +38,9 @@ function usePainting(slug: string, sections: Sections | undefined, marks: Mark[]
     for (const mark of marks) {
       const located = locateRange(slug, sections, mark);
       if (!located) { missing.push(mark); continue; }
-      const { range } = located;
-      const anchor = selectionAnchor(slug, sections, range);
-      if (!anchor || typeof anchor === "string") { missing.push(mark); continue; }
+      const { range, part, hit } = located;
+      const anchor = createAnchor(slug, part, hit.start_offset, hit.end_offset, part.id);
+      if (!anchor) { missing.push(mark); continue; }
       placed.push({ range, mark, anchor });
       groups.get(mark.color)?.add(range);
     }
@@ -96,6 +97,8 @@ function usePainting(slug: string, sections: Sections | undefined, marks: Mark[]
 
 // U2-c3 日後可傳入選字問 AI 動作。
 function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; selectionAction?: (anchor: Anchor) => ReactNode }) {
+  const notes = useHighlightNotes();
+  const quote = notes?.quote;
   const host = useRef<HTMLDivElement>(null);
   const [sections, setSections] = useState<Sections>();
   const [marks, setMarks] = useState<Mark[]>([]);
@@ -136,6 +139,7 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
           result.reason === "quota_or_conflict" ? "空間不足或標記已變更，請重新整理" : "無法儲存，請重新整理再試", { tone: "error" });
         return;
       }
+      notes?.adjustUsage(result.mark.body_bytes - (editing?.body_bytes ?? 0), editing ? 0 : 1);
       setMarks(prev => editing ? prev.map(m => m.id === editing.id ? result.mark : m) : [...prev, result.mark]);
       if (restore) toast("已復原螢光");
       else { setHidden(false); close(); }
@@ -152,6 +156,7 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
         toast("無法清除，請重新整理再試", { tone: "error" });
         return;
       }
+      notes?.adjustUsage(-result.mark.body_bytes, -1);
       setMarks(prev => prev.filter(m => m.id !== mark.id));
       close();
       if (anchor) {
@@ -191,6 +196,7 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
                     try { await navigator.clipboard.writeText(mark.quote); toast("已複製原文，可貼到筆記"); }
                     catch { toast("請選取原文後手動複製", { tone: "error" }); }
                   }}>複製原文</Button>
+                  {quote && <Button variant="gray" onClick={() => quote(mark.section_id, mark.quote)}>加入筆記</Button>}
                   <Button variant="danger" disabled={busy} onClick={() => setRemoving(mark)}>刪除</Button>
                 </div>
               </li>
@@ -207,7 +213,7 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
       </Dialog>
       {menu && rect && (
         <div role="group" data-hl-menu="" aria-label={editing ? "螢光換色與清除" : "選字工具列"}
-          className="fixed z-50 flex w-fit max-w-[calc(100vw-1rem)] flex-wrap items-center justify-center rounded-card border border-line bg-card p-1 text-ui text-ink shadow-pop"
+          className="fixed z-50 flex w-max max-w-[calc(100vw-1rem)] flex-wrap items-center justify-center rounded-card border border-line bg-card p-1 text-ui text-ink shadow-pop"
           style={{
             left: "clamp(min(50vw, 10rem), " + (rect.left + rect.width / 2) + "px, max(50vw, 100vw - 10rem))",
             transform: "translateX(-50%)",
@@ -224,7 +230,13 @@ function Layer({ slug, owner, selectionAction }: { slug: string; owner: string; 
               </IconButton>
             ))}
             {editing ? <Button variant="danger" disabled={busy} onClick={() => clear(editing, anchor)}>清除</Button>
-              : selectionAction?.(anchor)}
+              : <>
+                {quote && <Button variant="plain" disabled={busy} onClick={() => {
+                  close();
+                  quote(anchor.section_id, anchor.quote);
+                }}>加入筆記</Button>}
+                {selectionAction?.(anchor)}
+              </>}
           </>}
         </div>
       )}

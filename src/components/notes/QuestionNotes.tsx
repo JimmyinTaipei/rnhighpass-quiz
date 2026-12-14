@@ -29,6 +29,7 @@ export default function QuestionNotes({
   type = "question",
   question,
   openAiSignal = 0,
+  initialQuote,
   onDirtyChange,
   onBusyChange,
 }: {
@@ -37,6 +38,7 @@ export default function QuestionNotes({
   type?: NoteType;
   question?: Question;
   openAiSignal?: number;
+  initialQuote?: string;
   onDirtyChange?: (dirty: boolean) => void;
   onBusyChange?: (busy: boolean) => void;
 }) {
@@ -50,13 +52,14 @@ export default function QuestionNotes({
   const [prevAiSignal, setPrevAiSignal] = useState(openAiSignal);
   const guest = store.owner === "guest" || store.preview?.state === "guest";
   const [data, setData] = useState<{ notes: Note[]; usage: Usage }>();
-  const [editing, setEditing] = useState<string | null>(store.preview?.state === "editing" ? "1" : null);
+  const [quote, setQuote] = useState(initialQuote);
+  const [editing, setEditing] = useState<string | null>(initialQuote ? "" : store.preview?.state === "editing" ? "1" : null);
   if (openAiSignal > prevAiSignal) {
     setPrevAiSignal(openAiSignal);
     setAiPanel("open");
     setEditing(null);
   }
-  const [draftOwner, setDraftOwner] = useState<string | null>(store.preview?.state === "editing" ? store.owner : null);
+  const [draftOwner, setDraftOwner] = useState<string | null>(initialQuote || store.preview?.state === "editing" ? store.owner : null);
   const [deleting, setDeleting] = useState<string>();
   const [confirmReload, setConfirmReload] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -130,6 +133,7 @@ export default function QuestionNotes({
   const full = usage.bytes >= usage.quota;
   function edit(value: string | null) {
     if (value !== null && aiPanel === "open") setAiPanel("closed");
+    setQuote(undefined);
     setEditing(value);
     setDraftOwner(value === null ? null : store.owner);
     setConfirmReload(false);
@@ -350,7 +354,9 @@ export default function QuestionNotes({
 
   const form = (note?: Note) => (
     <Editor
-      initial={note?.body ?? ""}
+      initial={note?.body ?? quote ?? ""}
+      extraDirty={!!quote}
+      startAtEnd={!!quote}
       max={usage.max}
       busy={busy}
       draftRef={draftRef}
@@ -374,6 +380,7 @@ export default function QuestionNotes({
   );
   return (
     <div className="divide-y divide-line">
+      {quote && editing === "" && <div className="py-3">{form()}</div>}
       {[...notes].sort(byPriority).map((note) => (
         <div className="py-4" key={note.id}>
           {editing === note.id ? (
@@ -389,7 +396,7 @@ export default function QuestionNotes({
           )}
         </div>
       ))}
-      {editing === "" && <div className="py-3">{form()}</div>}
+      {!quote && editing === "" && <div className="py-3">{form()}</div>}
       {editing === null && (
         <div className="space-y-2 py-3">
           {!notes.length && <p className="text-ui text-ink-muted">{type === "question" ? "這題還沒有筆記" : "還沒有筆記，按下方按鈕開始寫"}</p>}

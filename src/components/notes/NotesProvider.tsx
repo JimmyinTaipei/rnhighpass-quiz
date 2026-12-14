@@ -100,6 +100,15 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
       if (!preview) summary = undefined;
       notify();
     },
+    // 螢光共用額度。沿用已載入的頁面摘要，不為更新抽屜提示重讀文章。
+    adjustUsage(bytes: number, count: number) {
+      if (!summary) return;
+      summary = summary.then(usage => ({
+        ...usage, bytes: Math.max(0, usage.bytes + bytes), count: Math.max(0, usage.count + count),
+      }));
+      void summary.catch(() => {});
+      notify();
+    },
     invalidateBook() {
       counts.clear();
       bodies.clear();

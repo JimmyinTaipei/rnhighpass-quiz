@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Fragment, Schema, Slice } from "prosemirror-model";
-import { EditorState, type Command } from "prosemirror-state";
+import { EditorState, Selection, type Command } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import { baseKeymap, chainCommands, toggleMark } from "prosemirror-commands";
 import { keymap } from "prosemirror-keymap";
@@ -236,6 +236,7 @@ export default function Editor({
   cancel,
   onDirtyChange,
   extraDirty = false,
+  startAtEnd = false,
   draftRef,
   children,
 }: {
@@ -246,6 +247,7 @@ export default function Editor({
   cancel: () => void;
   onDirtyChange?: (dirty: boolean) => void;
   extraDirty?: boolean;
+  startAtEnd?: boolean;
   draftRef?: RefObject<string>;
   children?: ReactNode;
 }) {
@@ -385,12 +387,13 @@ export default function Editor({
       },
     });
     view.current = editor;
+    if (startAtEnd) editor.dispatch(editor.state.tr.setSelection(Selection.atEnd(editor.state.doc)));
     editor.focus();
     return () => {
       editor.destroy();
       view.current = null;
     };
-  }, [initial]);
+  }, [initial, startAtEnd]);
   useEffect(() => {
     view.current?.setProps({ editable: () => !busy });
   }, [busy]);
