@@ -3,6 +3,7 @@
 import { permissions } from "@/lib/notes/permissions";
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -11,10 +12,13 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { Sparkles } from "lucide-react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
+import { Button } from "@/components/ui/primitives";
+import { keyStatus, subscribeKey } from "@/lib/ai/key-store";
 import { getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
 import { noteSourceKey as keyOf, type NoteType } from "@/lib/notes/sources";
@@ -119,9 +123,35 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
 
 export type Store = ReturnType<typeof makeStore>;
 const Context = createContext<Store | null>(null);
+const AskAIActionContext = createContext<(() => void) | null>(null);
 
 export function useNotesStore() {
   return useContext(Context);
+}
+
+/** 詳解區直達「問 AI」按鈕：僅於已登入＋具題目 AI 權限＋本機已存有金鑰時顯示 */
+export function ExplanationAskAIButton() {
+  const viewer = useViewer();
+  const openAskAI = useContext(AskAIActionContext);
+  const status = useSyncExternalStore(
+    subscribeKey,
+    () => (viewer.userId ? keyStatus(viewer.userId) : ""),
+    () => "",
+  );
+  if (
+    !openAskAI ||
+    viewer.loading ||
+    !viewer.userId ||
+    !permissions(viewer).canUseAiScope("question") ||
+    !status
+  ) {
+    return null;
+  }
+  return (
+    <Button variant="soft" icon={Sparkles} onClick={openAskAI} className="ml-auto">
+      問 AI
+    </Button>
+  );
 }
 
 // 文章或獨立表各自只有一份摘要 Promise，帳號或可用來源改變立即換快取。
@@ -192,6 +222,13 @@ function Panels({
   const prefix = useId();
   const [tab, setTab] = useState(store.preview?.state && store.preview.state !== "quiz" ? "notes" : "answer");
   const [opened, setOpened] = useState(tab === "notes");
+  const [aiOpenSeq, setAiOpenSeq] = useState(0);
+  const openAskAI = useCallback(() => {
+    setTab("notes");
+    setOpened(true);
+    setAiOpenSeq((n) => n + 1);
+  }, []);
+  const canOpenAi = Boolean(question && !store.preview && store.owner !== "guest");
   useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot);
   useEffect(() => {
     if (store.owner !== "guest") void store.start().catch(() => {});
@@ -224,11 +261,19 @@ function Panels({
         ]}
       />
       <div role="tabpanel" aria-labelledby={prefix + "-answer"} hidden={tab !== "answer"}>
-        {children}
+        <AskAIActionContext.Provider value={canOpenAi ? openAskAI : null}>
+          {children}
+        </AskAIActionContext.Provider>
       </div>
       {opened && (
         <div role="tabpanel" aria-labelledby={prefix + "-notes"} hidden={tab !== "notes"}>
-          <QuestionNotes store={store} id={id} question={question} onDirtyChange={onDirtyChange} />
+          <QuestionNotes
+            store={store}
+            id={id}
+            question={question}
+            openAiSignal={aiOpenSeq}
+            onDirtyChange={onDirtyChange}
+          />
         </div>
       )}
     </>

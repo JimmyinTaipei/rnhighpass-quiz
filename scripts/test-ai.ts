@@ -13,9 +13,10 @@ import {
   skipNeonConfirm,
   rememberNeon,
 } from "../src/lib/ai/key-store";
-import { prompt, shortcuts } from "../src/lib/ai/prompt";
+import { prompt, shortcuts, systemFor } from "../src/lib/ai/prompt";
 import { ask, parseReply } from "../src/lib/ai/gemini";
-import { price } from "../src/lib/ai/config";
+import { AI_MODELS, price } from "../src/lib/ai/config";
+import { MAX_CACHED_REPLIES, readReplyCache, removeReplyCache, writeReplyCache } from "../src/lib/ai/draft-cache";
 import { snapshot, summary, updateUsage, month, clearUsage } from "../src/lib/ai/usage";
 import type { Question } from "../src/lib/types";
 
@@ -139,15 +140,28 @@ test("如圖、下圖或全空白選項各自觸發缺圖提示，單一空白�
   assert.equal(data({ option_a: " ", option_b: "", option_c: "", option_d: "" }).附圖, "系統未提供圖片");
   assert(!("附圖" in data({ option_a: "" })));
 });
-test("牌價、思考、空正文、截斷、600 字", () => {
+test("牌價、思考、空正文、截斷（快速 1,200 字／仔細 3,000 字）與預估秒數", () => {
   assert.equal(price("fast"), "0.49");
   assert.equal(price("careful"), "1.46");
-  const r = parseReply("careful", {
-    candidates: [{ content: { parts: [{ thought: true, text: "hidden" }, { text: "問".repeat(601) }] } }],
+  assert.equal(AI_MODELS.fast.estimatedSeconds, 5);
+  assert.equal(AI_MODELS.careful.estimatedSeconds, 10);
+  assert.match(systemFor("fast"), /300～500 字/);
+  assert.match(systemFor("careful"), /不設固定字數上限/);
+  const fastOver = parseReply("fast", {
+    candidates: [{ content: { parts: [{ thought: true, text: "hidden" }, { text: "問".repeat(1201) }] } }],
+    usageMetadata: { promptTokenCount: 1500, thoughtsTokenCount: 1024, candidatesTokenCount: 700 },
+  });
+  assert.equal(fastOver.answer, "問".repeat(1200) + "\n（回答過長已截斷）");
+  const carefulOk = parseReply("careful", {
+    candidates: [{ content: { parts: [{ text: "問".repeat(1500) }] } }],
     usageMetadata: { promptTokenCount: 1500, thoughtsTokenCount: 2048, candidatesTokenCount: 700 },
   });
-  assert.equal(r.answer, "問".repeat(600) + "\n（回答過長已截斷）");
-  assert.equal(r.micro, 1463040);
+  assert.equal(carefulOk.answer, "問".repeat(1500));
+  assert.equal(carefulOk.micro, 1463040);
+  const carefulOver = parseReply("careful", {
+    candidates: [{ content: { parts: [{ text: "問".repeat(3001) }] } }],
+  });
+  assert.equal(carefulOver.answer, "問".repeat(3000) + "\n（回答過長已截斷）");
   assert.match(parseReply("fast", { candidates: [{ finishReason: "MAX_TOKENS" }] }).error!, /計費/);
   assert.match(
     parseReply("fast", {
@@ -155,6 +169,26 @@ test("牌價、思考、空正文、截斷、600 字", () => {
     }).answer!,
     /截斷/,
   );
+});
+test("本機自動暫存：最近 10 題淘汰最舊、分帳號隔離、清除與登出清空", () => {
+  for (let i = 1; i <= MAX_CACHED_REPLIES + 2; i++) {
+    writeReplyCache("a", {
+      questionId: `q-${i}`,
+      question: `問題 ${i}`,
+      answer: `回答 ${i}`,
+      mode: i % 2 === 0 ? "careful" : "fast",
+      micro: i * 1000,
+    });
+  }
+  assert.equal(readReplyCache("a", "q-1"), null);
+  assert.equal(readReplyCache("a", "q-2"), null);
+  assert.equal(readReplyCache("a", "q-3")?.answer, "回答 3");
+  assert.equal(readReplyCache("a", "q-12")?.answer, "回答 12");
+  assert.equal(readReplyCache("b", "q-12"), null);
+  removeReplyCache("a", "q-12");
+  assert.equal(readReplyCache("a", "q-12"), null);
+  clearLocalActivityOnLogout();
+  assert.equal(readReplyCache("a", "q-3"), null);
 });
 test("台灣每月、分帳號、80% 和 100% 各一次、刪除", () => {
   assert.equal(month(Date.parse("2026-12-31T16:00:00Z")), "2027-01");
@@ -200,7 +234,7 @@ test("Google 直連、單一請求、取消、錯誤不洩漏也不重送", asyn
     assert.equal(new Headers(options.headers).get("x-goog-api-key"), secret);
     assert(!String(options.body).includes(secret));
     assert.deepEqual(JSON.parse(String(options.body)).generationConfig, {
-      maxOutputTokens: 2948,
+      maxOutputTokens: 6144,
       thinkingConfig: { thinkingLevel: "HIGH" },
     });
     return new Response(secret, { status: 429 });

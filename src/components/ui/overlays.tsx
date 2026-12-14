@@ -138,15 +138,26 @@ interface DialogProps {
   children?: ReactNode;
   /** 按鈕列；主要動作放最後(右邊) */
   actions: ReactNode;
+  /** 彈窗寬度：sm（預設，確認框）、lg（須知與長文說明，md 以上放寬至 max-w-xl） */
+  size?: "sm" | "lg";
 }
 
 /** 需要使用者決定才能繼續的事(交卷、清除、刪除)。一般訊息不要用它 */
-export function Dialog({ open, onClose, title, children, actions }: DialogProps) {
+export function Dialog({ open, onClose, title, children, actions, size = "sm" }: DialogProps) {
   const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
   const id = useId();
   if (!mounted) return null;
   return createPortal(
-    <dialog ref={ref} aria-labelledby={id} data-closing={closing || undefined} className="ui-dialog on-white w-[calc(100%-2rem)] max-w-sm rounded-card bg-card p-5 text-ink shadow-pop" {...handlers}>
+    <dialog
+      ref={ref}
+      aria-labelledby={id}
+      data-closing={closing || undefined}
+      className={cn(
+        "ui-dialog on-white w-[calc(100%-2rem)] rounded-card bg-card p-5 text-ink shadow-pop",
+        size === "lg" ? "max-w-sm md:max-w-xl" : "max-w-sm",
+      )}
+      {...handlers}
+    >
       <h2 id={id} className="text-title font-semibold text-ink-strong">
         {title}
       </h2>

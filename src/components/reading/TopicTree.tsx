@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { TreeNode } from "@/lib/reading-nav";
 import { topicNumber } from "@/lib/topic-number";
 import { questionCountText, chapterCountText } from "@/lib/question-sets";
@@ -59,6 +60,34 @@ function TreeLevel({
 }) {
   if (nodes.length === 0) return null;
   return (
+    <TreeBranch
+      nodes={nodes}
+      numbers={numbers}
+      depth={depth}
+      activeId={activeId}
+      onNavigate={onNavigate}
+    />
+  );
+}
+
+function TreeBranch({
+  nodes,
+  numbers,
+  depth,
+  activeId,
+  onNavigate,
+}: {
+  nodes: TreeNode[];
+  numbers?: Record<number, string>;
+  depth: number;
+  activeId: number | null;
+  onNavigate?: () => void;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  return (
     <ul className={depth > 0 ? "ml-3 border-l border-card-border pl-2" : ""}>
       {nodes.map((node, i) => {
         const active = activeId === node.id;
@@ -69,8 +98,25 @@ function TreeLevel({
             <a
               href={hash}
               onClick={(e) => {
-                // 同一頁的錨點：自己展開目標與祖先再捲過去(重複點同一節也要有反應)
                 e.preventDefault();
+                const inMap = Boolean(document.querySelector("[data-chapter-map]"));
+                if (inMap) {
+                  // 考點總覽：點大標題（H2）直接捲到右側考點區塊；點小節（H3）或未收錄大標題自動切換到題目瀏覽並定位
+                  const mapTarget = depth === 0 ? document.getElementById(`map-${node.id}`) : null;
+                  if (mapTarget) {
+                    history.replaceState(null, "", `#map-${node.id}`);
+                    mapTarget.scrollIntoView({ block: "start", behavior: "smooth" });
+                    onNavigate?.();
+                    return;
+                  }
+                  const params = new URLSearchParams(searchParams.toString());
+                  params.set("view", "quiz");
+                  const query = params.toString();
+                  router.replace(`${pathname}${query ? `?${query}` : ""}#topic-${node.id}`, { scroll: false });
+                  onNavigate?.();
+                  return;
+                }
+                // 同一頁的錨點：自己展開目標與祖先再捲過去(重複點同一節也要有反應)
                 history.pushState(null, "", hash);
                 openTopic(`topic-${node.id}`, true);
                 onNavigate?.();

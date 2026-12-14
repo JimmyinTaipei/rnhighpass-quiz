@@ -2,11 +2,11 @@ import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, HelpCircle } from "lucide-react";
-import { getQuestionsByIds } from "@/lib/data";
+import { CheckCircle2, HelpCircle, RotateCcw } from "lucide-react";
+import { LoginRequiredPage } from "@/components/auth/LoginRequired";
+import { getCurrentUser, getQuestionsByIds } from "@/lib/data";
 import { weakArticles } from "@/lib/knowledge/exam";
 import { WeakArticles } from "@/components/learn/WeakArticles";
-import { requireUser } from "@/lib/auth";
 import { mistakeReasonParam, parseMistakeReasonFilter } from "@/lib/answer-marks";
 import { getDevMode } from "@/lib/dev-mode";
 import { groupByChapter, mostRecentSubject, UNCATEGORIZED } from "@/lib/notebook";
@@ -56,7 +56,19 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
   if (reasonParam) nextParams.set("reason", reasonParam);
   if (minWrong) nextParams.set("min", String(minWrong));
   const nextQuery = nextParams.toString();
-  const user = await requireUser(nextQuery ? `/mistakes?${nextQuery}` : "/mistakes");
+  const nextPath = nextQuery ? `/mistakes?${nextQuery}` : "/mistakes";
+  const user = await getCurrentUser();
+  if (!user) {
+    return (
+      <LoginRequiredPage
+        title="錯題管理"
+        icon={RotateCcw}
+        heading="登入後使用錯題管理"
+        description="答錯與標記不確定的題目會自動依科目與章節整理，並安排間隔複習提醒，方便集中重做與追蹤訂正進度。未登入仍可以瀏覽題目、知識頁與試答，只是不會記錄"
+        next={nextPath}
+      />
+    );
+  }
 
   const [index, devMode, schedule] = await Promise.all([
     loadNotebookIndex(activeTab),

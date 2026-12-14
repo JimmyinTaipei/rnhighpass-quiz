@@ -28,6 +28,7 @@ export default function QuestionNotes({
   id,
   type = "question",
   question,
+  openAiSignal = 0,
   onDirtyChange,
   onBusyChange,
 }: {
@@ -35,6 +36,7 @@ export default function QuestionNotes({
   id: string;
   type?: NoteType;
   question?: Question;
+  openAiSignal?: number;
   onDirtyChange?: (dirty: boolean) => void;
   onBusyChange?: (busy: boolean) => void;
 }) {
@@ -42,10 +44,18 @@ export default function QuestionNotes({
   const canAsk = type === "question" && question && !store.preview && viewer.userId === store.owner &&
     permissions(viewer).canUseAiScope("question");
   // 首次展開才掛載，之後只隱藏，保留進行中的請求與未存回答。
-  const [aiPanel, setAiPanel] = useState<"initial" | "open" | "closed">("initial");
+  const [aiPanel, setAiPanel] = useState<"initial" | "open" | "closed">(() =>
+    openAiSignal > 0 ? "open" : "initial",
+  );
+  const [prevAiSignal, setPrevAiSignal] = useState(openAiSignal);
   const guest = store.owner === "guest" || store.preview?.state === "guest";
   const [data, setData] = useState<{ notes: Note[]; usage: Usage }>();
   const [editing, setEditing] = useState<string | null>(store.preview?.state === "editing" ? "1" : null);
+  if (openAiSignal > prevAiSignal) {
+    setPrevAiSignal(openAiSignal);
+    setAiPanel("open");
+    setEditing(null);
+  }
   const [draftOwner, setDraftOwner] = useState<string | null>(store.preview?.state === "editing" ? store.owner : null);
   const [deleting, setDeleting] = useState<string>();
   const [confirmReload, setConfirmReload] = useState(false);

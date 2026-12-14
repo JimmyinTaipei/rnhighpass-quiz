@@ -142,7 +142,12 @@ function useTopicScrollSpy(pathname: string): number | null {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const nodes = document.querySelectorAll<HTMLElement>("details[data-topic][id^='topic-']");
+      const topicNodes = document.querySelectorAll<HTMLElement>("details[data-topic][id^='topic-']");
+      const mapNodes = topicNodes.length
+        ? null
+        : document.querySelectorAll<HTMLElement>("section[data-map-topic][id^='map-']");
+      const nodes = mapNodes ?? topicNodes;
+      const prefix = mapNodes ? "map-" : "topic-";
       let current: string | null = null;
       for (const el of nodes) {
         if (el.getBoundingClientRect().top > 140) break;
@@ -150,7 +155,7 @@ function useTopicScrollSpy(pathname: string): number | null {
       }
       // 還沒捲過任何一節時反白第一節(同知識頁)
       current ??= nodes[0]?.id ?? null;
-      setActiveId(current ? Number(current.slice("topic-".length)) : null);
+      setActiveId(current ? Number(current.slice(prefix.length)) : null);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

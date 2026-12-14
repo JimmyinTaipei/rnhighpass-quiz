@@ -615,12 +615,19 @@ export function Select({ label, hideLabel, hint, options, children, className, i
 
 // ---------- 進度、數字 ----------
 
-export function ProgressBar({ value, max, label, tone = "blue", className }: { value: number; max: number; label: string; tone?: "blue" | "subject" | "correct"; className?: string }) {
+export function ProgressBar({ value, max, label, tone = "blue", className }: { value: number; max: number; label: string; tone?: "blue" | "subject" | "correct" | "warning" | "incorrect"; className?: string }) {
   const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   return (
     <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} className={cn("h-1.5 overflow-hidden rounded-full bg-fill", className)}>
       <div
-        className={cn("h-full rounded-full transition-[width] duration-(--dur) ease-(--ease-out)", tone === "blue" && "bg-blue-accent", tone === "subject" && "bg-subj-accent", tone === "correct" && "bg-correct")}
+        className={cn(
+          "h-full rounded-full transition-[width] duration-(--dur) ease-(--ease-out)",
+          tone === "blue" && "bg-blue-accent",
+          tone === "subject" && "bg-subj-accent",
+          tone === "correct" && "bg-correct",
+          tone === "warning" && "bg-warning",
+          tone === "incorrect" && "bg-incorrect",
+        )}
         style={{ width: `${pct}%` }}
       />
     </div>

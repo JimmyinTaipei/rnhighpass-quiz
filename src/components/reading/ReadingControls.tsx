@@ -37,8 +37,12 @@ export function TopicHashOpener() {
       if (id) openTopic(id);
     };
     openTarget();
+    const raf = requestAnimationFrame(openTarget);
     window.addEventListener("hashchange", openTarget);
-    return () => window.removeEventListener("hashchange", openTarget);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", openTarget);
+    };
   }, []);
 
   // 手機用短字（展開、收合）＋圖示，完整名稱放 aria-label；sm 以上顯示全名

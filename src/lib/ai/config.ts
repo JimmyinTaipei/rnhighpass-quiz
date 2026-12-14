@@ -13,7 +13,9 @@ export const AI_MODELS = {
     outputUsdPerMTok: 7.5,
     thinkingLevel: "MEDIUM",
     estimatedThoughts: 1024,
-    maxOutputTokens: 1924,
+    estimatedSeconds: 5,
+    maxOutputTokens: 3072,
+    maxAnswerChars: 1200,
   },
   careful: {
     id: "gemini-4-neon",
@@ -23,7 +25,9 @@ export const AI_MODELS = {
     outputUsdPerMTok: 15,
     thinkingLevel: "HIGH",
     estimatedThoughts: 2048,
-    maxOutputTokens: 2948,
+    estimatedSeconds: 10,
+    maxOutputTokens: 6144,
+    maxAnswerChars: 3000,
   },
 } as const;
 export type Mode = keyof typeof AI_MODELS;

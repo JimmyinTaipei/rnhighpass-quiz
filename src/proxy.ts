@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isInvalidDynamicRoute } from '@/lib/route-validation'
-import { legacyMistakesRedirect, loginRedirectPath } from '@/lib/routes'
+import { legacyMistakesRedirect } from '@/lib/routes'
 import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
 import { mergedKnowledgeTableRedirect } from '@/lib/table-pairs'
@@ -188,7 +188,6 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
 
   // 觸發 token 刷新(過期時會透過 setAll 寫回新 cookie)；外加短逾時與 try/catch，
   // Supabase 變慢或故障時公開頁降級為未登入繼續渲染，避免整頁 500（K-1）。
-  let isLoggedIn = false
   let timeoutId: ReturnType<typeof setTimeout> | undefined
   try {
     const claimsPromise = supabase.auth.getClaims()
@@ -204,8 +203,6 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
       console.warn('[proxy] getClaims timed out; degrading to unauthenticated')
     } else if (result.error) {
       console.warn('[proxy] getClaims returned error; degrading to unauthenticated')
-    } else {
-      isLoggedIn = !!result.data?.claims
     }
   } catch (err) {
     console.warn(
@@ -217,7 +214,7 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
   }
 
   // 舊版「我的題本」收藏分頁網址轉到「收藏本」(未登入也會先轉成新網址，登入後直接落到新頁)
-  const { search, searchParams } = request.nextUrl
+  const { searchParams } = request.nextUrl
   const legacyTarget = legacyMistakesRedirect(pathname, searchParams)
   if (legacyTarget) {
     const redirectResponse = redirectFromProxy(legacyTarget, request)
@@ -227,16 +224,7 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
     return applyAuthCacheHeaders(redirectResponse)
   }
 
-  // 錯題管理保留原導向。測驗、收藏本與統計在各頁驗身分，訪客只顯示登入說明。
-  if (!isLoggedIn && (pathname === '/mistakes' || pathname.startsWith('/mistakes/'))) {
-    const redirectResponse = redirectFromProxy(loginRedirectPath(pathname + search), request)
-    // 關鍵:上面 getClaims() 可能剛刷新了 token 並把新 cookie 寫在 response 上。
-    // 導向會換一個 response 物件,必須把 cookie 與禁止快取標頭一併帶過去,否則剛刷新的 session 會遺失或被誤快取。
-    response.cookies.getAll().forEach((cookie) => {
-      redirectResponse.cookies.set(cookie)
-    })
-    return applyAuthCacheHeaders(redirectResponse)
-  }
+  // 錯題管理、測驗、收藏本與統計皆在各頁驗身分，訪客只顯示登入說明，不在 proxy 強制導走。
 
   return applyAuthCacheHeaders(response)
 }
