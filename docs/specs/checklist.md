@@ -62,19 +62,21 @@
 ## 六、待排小項
 
 - [ ] D-4 後台改題同時存會互蓋（讀後整份寫回）、修改紀錄與待套用修改不在同一交易；只有站長一人，低優先
+- [ ] `database/scripts/lib/parse_chapters.py` 的 `parse_question_block` 遇圖片行清掉 `current` 導致 10 題掃描附圖題漏掉圖後選項原文（`fix-core-1` 已先補純字母選項，解析器修正另排 A 處理）
+- [ ] `scripts/test-spaced-review.ts:123` 既有舊斷言（「錯題管理」在「刷題」，實際已移至「我的」）待同步更新
 
 ## 七、外部審查與 Muse 三輪黑箱測試整合修正清單（12-14 全數定案，分三包執行）
 
 > 來源：2026-12-14 外部 AI 靜態審查（13 項）＋ Muse 三輪真機黑箱測試（1920px 桌機／500px 手機／iPhone 深色模式）。完整交辦提示詞見 [交辦提示詞.md](交辦提示詞.md) 第 1～3 節。
 
-### 第 1 包：`fix-core-1` 數據可信度、掃描附圖題與計時器效能（建議 Astra high／medium）
-- [ ] **Muse #1（P0）**：練習頁按瀏覽器「上一頁」時離開確認視窗自行消失、畫面退回未作答且重答重複計次 → 追查根因並修正、同場次同題冪等不重複計次
-- [ ] **Muse #2（定案 A）**：修正答題後「已練」快取未即時刷新，各處數字補上簡短口徑標示（目標範圍內／含跨章），載入中用骨架消除 `0%` 閃爍
-- [ ] **靜態 P0-1／P0-3／P1-6**：10 題掃描附圖題（`option_a`～`d` 空但有 `images`）於 `QuestionCard` 補純字母 `(A)`～`(D)`、`ChapterQuizRunner` 放寬快捷鍵、`PrintQuestion` 補印附圖與純字母、`QuestionView` 排除有圖題目不誤跳「請先略過」、模擬考 `<header>` 倒數加 `aria-hidden="true"` 消雙重 `aria-live`
-- [ ] **靜態 P1-1**：計時器抽獨立 `<ElapsedClock />`／`<CountdownClock />` 消除每秒全頁重繪；`ChapterQuizRunner` `keydown` 用 ref 補依賴陣列；`sheetCells` 加 `useMemo`
-- [ ] **靜態 P1-5 前半**：匯出腳本剔除前端未使用的 `storage_path`（清除 17 筆 `/Users/jimmy/...` 本機路徑）並重跑靜態匯出
+### 第 1 包：`fix-core-1` 數據可信度、掃描附圖題與計時器效能（已合併 `810b670c`）
+- [x] **Muse #1（P0）**：練習頁按瀏覽器「上一頁」時離開確認視窗自行消失、畫面退回未作答且重答重複計次 → 追查根因並修正、同場次同題冪等不重複計次
+- [x] **Muse #2（定案 A）**：修正答題後「已練」快取未即時刷新，各處數字補上簡短口徑標示（目標範圍內／含跨章），載入中用骨架消除 `0%` 閃爍
+- [x] **靜態 P0-1／P0-3／P1-6**：10 題掃描附圖題（`option_a`～`d` 空但有 `images`）於 `QuestionCard` 補純字母 `(A)`～`(D)`、`ChapterQuizRunner` 放寬快捷鍵、`PrintQuestion` 補印附圖與純字母、`QuestionView` 排除有圖題目不誤跳「請先略過」、模擬考 `<header>` 倒數加 `aria-hidden="true"` 消雙重 `aria-live`
+- [x] **靜態 P1-1**：計時器抽獨立 `<ElapsedClock />`／`<CountdownClock />` 消除每秒全頁重繪；`ChapterQuizRunner` `keydown` 用 ref 補依賴陣列；`sheetCells` 加 `useMemo`
+- [x] **靜態 P1-5 前半**：匯出腳本剔除前端未使用的 `storage_path`（清除 17 筆 `/Users/jimmy/...` 本機路徑）並重跑靜態匯出
 
-> （12-14 Codex B：待審，分支 fix-core-1，commit 4b87313d，卡在 A 獨立審查作答寫入）依使用者決定，10 題圖後選項原文的解析器另交 A 處理。[製作回報](reports/report-fix-core-1.md)
+> （12-14 A：已合併，分支 fix-core-1，commit 4b87313d／合併 810b670c，已通過 A 獨立審查並移除暫存 worktree）[製作回報](reports/report-fix-core-1.md)
 
 ### 第 2 包：`fix-flow-2` 刷題、檢討、錯題管理與模擬考流程優化（建議 Astra medium／Neon medium）
 - [ ] **Muse #3**：練習與模擬考檢討頁補「全部／錯題／註記／未作答」篩選，未作答題可檢討且點題號格能定位展開
