@@ -47,7 +47,7 @@ export default function QuestionNotes({
 }) {
   const viewer = useViewer();
   const source = type === "question" && question ? { question }
-    : type === "kb" && id.includes("#") && aiInput?.kind === "kb_section" ? { input: aiInput }
+    : type === "kb" && id.includes("#") && (aiInput?.kind === "kb_section" || aiInput?.kind === "kb_selection") ? { input: aiInput }
     : type === "table" && aiInput?.kind === "table" ? { input: aiInput }
     : null;
   const canAsk = source && type !== "free" && !store.preview && !viewer.loading &&
@@ -385,24 +385,26 @@ export default function QuestionNotes({
       )}
     </Editor>
   );
+  const selectionOpen = aiInput?.kind === "kb_selection" && aiPanel === "open";
+  const savedNotes = [...notes].sort(byPriority).map((note) => (
+    <div className="py-4" key={note.id}>
+      {editing === note.id ? (
+        form(note)
+      ) : (
+        <SavedNote
+          note={note}
+          disabled={editing !== null || busy}
+          edit={() => edit(note.id)}
+          change={store.preview ? undefined : patch => void changeMeta(note, patch)}
+          remove={() => setDeleting(note.id)}
+        />
+      )}
+    </div>
+  ));
   return (
     <div className="divide-y divide-line">
       {quote && editing === "" && <div className="py-3">{form()}</div>}
-      {[...notes].sort(byPriority).map((note) => (
-        <div className="py-4" key={note.id}>
-          {editing === note.id ? (
-            form(note)
-          ) : (
-            <SavedNote
-              note={note}
-              disabled={editing !== null || busy}
-              edit={() => edit(note.id)}
-              change={store.preview ? undefined : patch => void changeMeta(note, patch)}
-              remove={() => setDeleting(note.id)}
-            />
-          )}
-        </div>
-      ))}
+      {!selectionOpen && savedNotes}
       {!quote && editing === "" && <div className="py-3">{form()}</div>}
       {editing === null && (
         <div className="space-y-2 py-3">
@@ -459,6 +461,7 @@ export default function QuestionNotes({
           />
         </div>
       )}
+      {selectionOpen && savedNotes}
       {error && error !== "quota" && !(editing !== null && rescueKind) && (
         <p role="alert" className="py-2 text-ui text-incorrect-ink">
           {error === "account_changed"

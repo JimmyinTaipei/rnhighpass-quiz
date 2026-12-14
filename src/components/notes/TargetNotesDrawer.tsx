@@ -5,7 +5,7 @@ import { NotebookPen, Plus } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { permissions } from "@/lib/notes/permissions";
-import type { KbPromptInput } from "@/lib/ai/kb-prompt";
+import type { KbPromptInput, KbSelectionInput } from "@/lib/ai/kb-prompt";
 import { sectionPromptInput } from "./highlight-dom";
 import { serializeNote } from "@/lib/notes/format";
 import { tablePairKey } from "@/lib/table-pairs";
@@ -35,7 +35,14 @@ function flatten(toc: TocNode[]): Section[] {
   return toc.flatMap(node => [{ id: node.id, title: node.title }, ...flatten(node.children)]);
 }
 
-type ArticleActions = { store: Store; slug: string; open: (id: string, draft?: string) => void; noteTarget: (section: string) => string; total: number };
+type SelectedText = Pick<KbSelectionInput, "selection" | "context">;
+type ArticleActions = {
+  store: Store;
+  slug: string;
+  open: (id: string, draft?: string, selected?: SelectedText) => void;
+  noteTarget: (section: string) => string;
+  total: number;
+};
 const ArticleContext = createContext<ArticleActions | null>(null);
 
 export function useHighlightNotes() {
@@ -45,7 +52,12 @@ export function useHighlightNotes() {
     const draft = serializeNote([{ prefix: "> ", runs: [{ text }] }]) + "\n";
     ctx.open(ctx.noteTarget(section), draft);
   };
-  return { quote, adjustUsage: ctx.store.adjustUsage };
+  const askFor = (section: string) => {
+    const target = ctx.noteTarget(section);
+    if (target === ctx.slug) return;
+    return (selected: SelectedText) => ctx.open(target, undefined, selected);
+  };
+  return { quote, askFor, adjustUsage: ctx.store.adjustUsage };
 }
 
 export function ArticleNoteButton() {
@@ -76,7 +88,7 @@ export function SectionNoteButton({ id, title }: Section) {
   );
 }
 
-type DrawerTarget = { id: string; draft?: string; aiInput?: ReturnType<typeof sectionPromptInput> };
+type DrawerTarget = { id: string; draft?: string; aiInput?: KbPromptInput };
 type PendingDrawerAction = { kind: "close" } | ({ kind: "switch" } & DrawerTarget);
 
 export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNode[]; children: ReactNode }) {
@@ -95,12 +107,17 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
   const unmarked = store && kb ? sections.filter(s => !store.count("kb", slug + "#" + s.id)) : [];
   const total = store ? marked.reduce((sum, s) => sum + store.count("kb", slug + "#" + s.id), store.count("kb", slug)) : 0;
 
-  const requestSwitch = useCallback((id: string, draft?: string) => {
+  const requestSwitch = useCallback((id: string, draft?: string, selected?: SelectedText) => {
     if (!store || busy) return;
     if (active === id) return;
     const section = canAsk && sections.find(s => slug + "#" + s.id === id);
     const article = section && document.getElementById(contentId)?.querySelector("article");
-    const aiInput = section && article ? sectionPromptInput(article, section.id, section.title) : undefined;
+    let aiInput: KbPromptInput | undefined;
+    if (section && article) {
+      aiInput = selected
+        ? { kind: "kb_selection", articleTitle: article.querySelector("header h1")?.textContent ?? "", sectionTitle: section.title, ...selected }
+        : sectionPromptInput(article, section.id, section.title);
+    }
     if (active !== undefined && dirty) {
       setPendingAction({ kind: "switch", id, draft, aiInput });
       return;
@@ -153,6 +170,7 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
                   id={active}
                   initialQuote={selection?.draft}
                   aiInput={selection?.aiInput}
+                  openAiSignal={selection?.aiInput?.kind === "kb_selection" ? 1 : 0}
                   onDirtyChange={setDirty}
                   onBusyChange={setBusy}
                 />
