@@ -72,7 +72,8 @@
 
 ## 審查
 
-- 審查人：Neon（自審，待 A 抽查合併）
+- 審查人：Neon（自審）＋ **A（2026-12-14 獨立抽查關鍵 diff 與截圖通過並合併 `main`）**
+- 備註：已確認 `src/proxy.ts` 與 `mistakes/page.tsx` 未影響登入安全與舊網址轉址、`draft-cache.ts` 與 `key-store.ts` 登出清除完整且不寫入 D1、`AI_PUBLIC` 與 `CSP_ENFORCE` 維持 `false`。
 - 日期：2026-12-14
 - 結果：
   1. AI 須知彈窗加寬與全裝置列點：**通過**（1440px 寬 576px、390px 寬 358px，4 項法律／18 歲／隱私／免責列點完整）
