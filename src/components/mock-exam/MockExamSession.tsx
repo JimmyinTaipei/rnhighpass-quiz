@@ -51,6 +51,8 @@ import {
   type ExamSession,
   type Mark,
 } from "@/lib/mock-exam/session";
+import { clearAbandonedPaper, markAbandonedPaper } from "@/lib/recent-quiz";
+import { mockSlugToSittingKey } from "@/lib/plans";
 import { useIsClient } from "@/lib/use-is-client";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { Button } from "@/components/ui/primitives";
@@ -58,6 +60,7 @@ import { AnswerSheet } from "./AnswerSheet";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { GuestLoginPrompt } from "./GuestLoginPrompt";
 import { MARK_OPTIONS } from "./marks";
+import { useSetMockExamSiteTheme } from "./MockExamThemeShell";
 import { NoteBox } from "./NoteBox";
 import { QuestionView } from "./QuestionView";
 import { useMockExamLock } from "@/lib/mock-exam/use-session-lock";
@@ -280,6 +283,8 @@ function ExamRunner({
 }: MockExamSessionProps & { storageScope?: string }) {
   const router = useRouter();
   const pathname = usePathname();
+  const setSiteTheme = useSetMockExamSiteTheme();
+  const planPaperKey = `${mockSlugToSittingKey(paperSlug)}_${groupId}`;
   const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
   const canSaveToAccount = simplified && Boolean(userId) && !isPreviewMode;
   const [initial] = useState(() =>
@@ -759,10 +764,22 @@ function ExamRunner({
     });
   }, [inProgress]);
 
+  // R6-02：成績頁（phase === "result"）跟隨系統／站內深色模式；作答與其他階段維持仿真考場淺色
+  useEffect(() => {
+    setSiteTheme?.(phase === "result");
+    return () => setSiteTheme?.(false);
+  }, [phase, setSiteTheme]);
+
   // 成績頁按外框的「回首頁」時，這次作答還沒存進帳號就先問要不要保留（HomeLink 讀這個 guard）。
   // 還沒存＝未登入的歷年考題模擬（只存在這台裝置，成績頁會顯示登入儲存卡片），或登入了但儲存失敗；
   // 已經存進帳號、排在 outbox 等待重送（queued）、管理者預覽、模擬考站（沒有帳號）都不用問
   const finishedAnswered = Boolean(session?.finishedAt) && questions.some((q) => Boolean(session?.answers[q.id]));
+  // 重新完成這張考卷並交卷有作答時，恢復學習計畫的「上次做到」追蹤
+  useEffect(() => {
+    if (phase === "result" && finishedAnswered) {
+      clearAbandonedPaper(planPaperKey);
+    }
+  }, [phase, finishedAnswered, planPaperKey]);
   const unsavedResult =
     finishedAnswered && !isPreviewMode && ((simplified && !userId) || (canSaveToAccount && saveStatus === "failed"));
   useEffect(() => {
@@ -858,10 +875,12 @@ function ExamRunner({
 
   const abandonExam = useCallback(() => {
     clearSession(paperSlug, groupId, storageScope);
+    // R6-10：同步清除／排除學習計畫的「上次做到」紀錄，避免放棄後仍殘留進度
+    markAbandonedPaper(planPaperKey);
     skipBeforeUnloadRef.current = true;
     setDialog(null);
     router.push("/mock-exam/select");
-  }, [paperSlug, groupId, storageScope, router]);
+  }, [paperSlug, groupId, storageScope, planPaperKey, router]);
 
   function restart() {
     if (adoptedFromGuest && session) {
@@ -1149,9 +1168,11 @@ function ExamRunner({
               <button
                 type="button"
                 onClick={() => setDialog("abandon")}
-                className="flex items-center gap-1 rounded-full border border-dashed border-card-border px-2.5 py-0.5 text-xs text-muted hover:border-incorrect hover:text-incorrect-ink"
+                className="group -my-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center text-xs text-muted"
               >
-                放棄本次（不計分）
+                <span className="flex items-center gap-1 rounded-full border border-dashed border-card-border px-2.5 py-0.5 transition-colors group-hover:border-incorrect group-hover:text-incorrect-ink">
+                  放棄本次（不計分）
+                </span>
               </button>
               <button
                 type="button"

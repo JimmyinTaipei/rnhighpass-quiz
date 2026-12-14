@@ -722,6 +722,11 @@ export function createStaticSource(reader: StaticDataReader = readPublicData): C
       option_d: q.option_d,
       answer: q.answer,
       images: stemImagesOf(q.images),
+      key_point: q.key_point ?? null,
+      correct_reason: q.correct_reason ?? null,
+      wrong_options_reason: q.wrong_options_reason ?? null,
+      extra_notes: q.extra_notes ?? null,
+      explanation_text: q.explanation_text ?? null,
     }));
   },
   };

@@ -34,8 +34,15 @@ export async function getExamPapers(): Promise<ExamPaper[]> {
     .sort((a, b) => b.sitting.localeCompare(a.sitting));
 }
 
-/** 考試中會用到的題目欄位(匯出時就已經不含詳解)；管理者預覽待發布修訂時會標記 preview_edit */
-export type MockQuestion = MockQuestionData & { preview_edit?: boolean };
+/** 考試中會用到的題目欄位；主站歷年考題模擬額外帶詳解供成績頁展開檢討，獨立考場站維持不含詳解；管理者預覽待發布修訂時會標記 preview_edit */
+export type MockQuestion = MockQuestionData & {
+  preview_edit?: boolean;
+  key_point?: string | null;
+  correct_reason?: string | null;
+  wrong_options_reason?: string | null;
+  extra_notes?: string | null;
+  explanation_text?: string | null;
+};
 
 export async function getMockExamPaper(
   paper: PaperKey,

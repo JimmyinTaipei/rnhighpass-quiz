@@ -66,29 +66,29 @@ export function QuestionView({
         <span className="text-base text-strong">
           第 <span className="font-bold text-incorrect">{number}</span> 題（{pointsLabel}分）
         </span>
-        <span className="flex items-center gap-2 text-xs">
+        <span className="flex items-center text-xs">
           <button
             type="button"
             onClick={() => onZoom(Math.min(200, zoom + 10))}
-            className="text-incorrect underline hover:opacity-70"
+            className="-my-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center text-incorrect underline hover:opacity-70"
           >
             放大
           </button>
           <button
             type="button"
             onClick={() => onZoom(100)}
-            className="text-incorrect underline hover:opacity-70"
+            className="-my-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center text-incorrect underline hover:opacity-70"
           >
             還原
           </button>
           <button
             type="button"
             onClick={() => onZoom(Math.max(70, zoom - 10))}
-            className="text-accent underline hover:opacity-70"
+            className="-my-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center text-accent underline hover:opacity-70"
           >
             縮小
           </button>
-          <span className="text-muted">（顯示比例：{zoom}%）</span>
+          <span className="ml-1 text-muted">（顯示比例：{zoom}%）</span>
         </span>
       </div>
 

@@ -54,7 +54,7 @@ export function ReportButton({
         <IconButton
           label={title}
           onClick={openSheet}
-          className="-m-1.5 text-ink-muted hover:text-incorrect-ink"
+          className="-m-2 text-ink-muted hover:text-incorrect-ink"
         >
           <Flag size={16} aria-hidden />
         </IconButton>

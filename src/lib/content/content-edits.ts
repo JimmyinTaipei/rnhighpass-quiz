@@ -96,7 +96,7 @@ export function applyMockQuestionEdit(
   question: MockQuestion,
   edit: PendingContentEdit,
 ): MockQuestion {
-  const mockFields: readonly (EditableQuestionField & keyof MockQuestion)[] = [
+  const requiredFields: readonly (EditableQuestionField & keyof MockQuestion)[] = [
     "stem",
     "option_a",
     "option_b",
@@ -104,16 +104,33 @@ export function applyMockQuestionEdit(
     "option_d",
     "answer",
   ];
+  const optionalFields: readonly (EditableQuestionField & keyof MockQuestion)[] = [
+    "key_point",
+    "correct_reason",
+    "wrong_options_reason",
+    "extra_notes",
+    "explanation_text",
+  ];
   const patch: Partial<MockQuestion> = {};
-  let changed = false;
-  for (const field of mockFields) {
+  let examChanged = false;
+  let explanationChanged = false;
+  for (const field of requiredFields) {
     const raw = edit.fields[field];
     if (typeof raw === "string") {
       patch[field] = raw;
-      changed = true;
+      examChanged = true;
     }
   }
-  return changed ? { ...question, ...patch, preview_edit: true } : question;
+  for (const field of optionalFields) {
+    if (!(field in edit.fields)) continue;
+    const raw = edit.fields[field];
+    if (raw === null || typeof raw === "string") {
+      (patch as Record<string, string | null>)[field] = raw;
+      explanationChanged = true;
+    }
+  }
+  if (!examChanged && !explanationChanged) return question;
+  return examChanged ? { ...question, ...patch, preview_edit: true } : { ...question, ...patch };
 }
 
 /** 將未套用的 content_edits 欄位疊加到靜態 ComparisonTable（不變動原物件） */

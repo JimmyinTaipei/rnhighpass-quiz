@@ -3,6 +3,7 @@ import { AlertCircle, ChevronRight } from "lucide-react";
 import { getCurrentUser, getAllChapters, getSubjects } from "@/lib/data";
 import { LoginRequired } from "@/components/auth/LoginRequired";
 import { loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
+import { describeDueBreakdown } from "@/lib/spaced-review";
 import { parseSittingFilter } from "@/lib/sitting-filter";
 import { PracticeSetup } from "@/components/quiz/PracticeSetup";
 
@@ -30,6 +31,7 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
   ]);
   const mistakes = notebook.totals.mistakes;
   const due = review.due.length;
+  const dueBreakdown = describeDueBreakdown(review.due);
   const wanted = typeof searchParams.subject === "string" ? searchParams.subject : undefined;
   const initialSubject = wanted && subjects.some((s) => s.id === wanted) ? wanted : undefined;
   const initialFilter = parseSittingFilter(searchParams);
@@ -53,7 +55,9 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
             <span className="block font-bold text-ink-strong">錯題重做</span>
             <span className="block text-meta text-ink">
               {due > 0
-                ? `今天該複習 ${due} 題（錯題共 ${mistakes} 題）`
+                ? dueBreakdown
+                  ? `今天該複習 ${due} 題（${dueBreakdown}；錯題共 ${mistakes} 題）`
+                  : `今天該複習 ${due} 題（錯題共 ${mistakes} 題）`
                 : mistakes > 0
                   ? `錯題管理裡有 ${mistakes} 題錯題`
                   : "答錯的題目會自動收進錯題管理"}

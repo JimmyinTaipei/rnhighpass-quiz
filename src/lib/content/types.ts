@@ -77,7 +77,14 @@ export interface PaperBrowseQuestion {
   images: string[];
 }
 
-export type MockQuestion = MockQuestionData & { preview_edit?: boolean };
+export type MockQuestion = MockQuestionData & {
+  preview_edit?: boolean;
+  key_point?: string | null;
+  correct_reason?: string | null;
+  wrong_options_reason?: string | null;
+  extra_notes?: string | null;
+  explanation_text?: string | null;
+};
 
 // ===== 靜態檔結構（public/content-data/，由 database/scripts/export_static_content.py 產生） =====
 

@@ -105,7 +105,7 @@ interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
   ref?: Ref<HTMLButtonElement>;
 }
 
-/** 只有圖示的按鈕。外觀 36px，::after 外擴到 44px */
+/** 只有圖示的按鈕。點擊熱區直接滿足 --tap（44px，觸控 48px） */
 export function IconButton({ label, pressed, className, children, type = "button", ...rest }: IconButtonProps) {
   return (
     <button
@@ -114,8 +114,8 @@ export function IconButton({ label, pressed, className, children, type = "button
       title={label}
       aria-pressed={pressed}
       className={cn(
-        "relative inline-flex size-9 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-(--dur-fast)",
-        "after:absolute after:-inset-1 after:content-[''] hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40",
+        "relative inline-flex size-(--tap) shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-(--dur-fast)",
+        "hover:bg-hover disabled:cursor-not-allowed disabled:opacity-40",
         FOCUS,
         pressed && "bg-blue-light text-blue-ink hover:bg-blue-light",
         className,
@@ -266,7 +266,8 @@ const OPTION: Record<OptionState, string> = {
   incorrect: "border-incorrect bg-incorrect-bg",
   // 正解但沒選到：底色和答對一樣，字母圈維持空心，和「選了、答對」區分
   missed: "border-correct bg-correct-bg",
-  dimmed: "border-line bg-card opacity-60",
+  // R6-04：改用文字色淡化而非整列 opacity-60，確保內文與「原卷 X」在淺／深色皆達 WCAG AA ≥ 4.5:1
+  dimmed: "border-line bg-card text-ink-muted",
 };
 /** 字母圈：未選空心灰框；選了的實心；沒選到的正解空心綠框 */
 const OPTION_LETTER: Record<OptionState, string> = {
@@ -330,7 +331,20 @@ export function OptionRow({ letter, state, multi, locked, onSelect, hint, childr
               {note}
             </span>
           )}
-          {hint && <span className="text-meta font-normal text-ink-muted">（{hint}）</span>}
+          {hint && (
+            <span
+              className={cn(
+                "text-meta font-normal",
+                state === "correct" || state === "missed"
+                  ? "text-correct-ink"
+                  : state === "incorrect"
+                    ? "text-incorrect-ink"
+                    : "text-ink",
+              )}
+            >
+              （{hint}）
+            </span>
+          )}
         </span>
       )}
     </button>

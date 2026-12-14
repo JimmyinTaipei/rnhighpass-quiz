@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, BookmarkCheck, BookOpen, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { ArrowUp, BookmarkCheck, BookOpen, BookOpenCheck, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import {
   formatDisplayCorrectAnswer,
   isAnswerCorrect,
@@ -18,6 +18,7 @@ import {
   type AnswerSaveStatus,
 } from "@/lib/answer-outbox";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
+import { explanationParts } from "@/components/print/PrintQuestion";
 import type { MockQuestion } from "@/lib/mock-exam/data";
 import { parsePaperSlug } from "@/lib/mock-exam/labels";
 import type { ExamResult, ExamSession } from "@/lib/mock-exam/session";
@@ -147,6 +148,9 @@ export function ResultView({
     : null;
   const openMyOrig = openQuestion ? session.answers[openQuestion.id] : undefined;
   const openMyDisplay = openMyOrig ? toDisplayOptionLetter(openMyOrig, openOrder) : null;
+  const openExplanationParts = openQuestion ? explanationParts(openQuestion) : [];
+  const passed = result.score >= 60;
+  const hasWrong = result.wrong > 0;
 
   const usedMinutes = Math.max(
     1,
@@ -183,7 +187,9 @@ export function ResultView({
               <p className="text-meta text-ink-muted">
                 {sessionSaveFailed
                   ? "瀏覽器無法儲存進度，重新整理或關閉頁面會遺失作答"
-                  : "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理"}
+                  : hasWrong
+                    ? "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理"
+                    : "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄"}
               </p>
             </div>
           </div>
@@ -199,7 +205,11 @@ export function ResultView({
           className="flex items-center gap-2.5 rounded-card border border-correct/40 bg-correct-bg px-4 py-3 text-ui font-medium text-correct-ink"
         >
           <CheckCircle2 size={18} className="shrink-0 text-correct" />
-          <span>已將這次模擬考作答儲存到你的帳號，答錯的題目已收進錯題管理</span>
+          <span>
+            {hasWrong
+              ? "已將這次模擬考作答儲存到你的帳號，答錯的題目已收進錯題管理"
+              : "已將這次模擬考作答儲存到你的帳號"}
+          </span>
         </div>
       )}
 
@@ -209,10 +219,21 @@ export function ResultView({
         <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
           <div>
             <p className="text-xs text-muted">得分</p>
-            <p className="text-5xl font-bold text-deep tabular-nums">
-              {result.score}
-              <span className="ml-1.5 text-2xl font-semibold text-muted">/ 100</span>
-            </p>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+              <p className="text-5xl font-bold text-deep tabular-nums">
+                {result.score}
+                <span className="ml-1.5 text-2xl font-semibold text-muted">/ 100</span>
+              </p>
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-meta font-semibold ${
+                  passed
+                    ? "bg-correct-bg text-correct-ink"
+                    : "bg-incorrect-bg text-incorrect-ink"
+                }`}
+              >
+                {passed ? "達及格線" : "未達及格線"}（60 分及格）
+              </span>
+            </div>
           </div>
           {/* 批次 sA-2 #4：標籤 text-ui、數字 text-display，跟左邊的大分數協調（原本都是 14px） */}
           <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-ui sm:grid-cols-4 sm:gap-x-6">
@@ -256,7 +277,10 @@ export function ResultView({
                     : "text-muted"
               }`}
             >
-              {saveMessage ?? ANSWER_SAVE_STATUS_COPY[saveStatus]}
+              {saveMessage ??
+                (saveStatus === "saved" && !hasWrong
+                  ? "作答已記錄。"
+                  : ANSWER_SAVE_STATUS_COPY[saveStatus])}
             </p>
           )
         )}
@@ -282,7 +306,10 @@ export function ResultView({
                 key={opt.key}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(opt.key)}
+                onClick={() => {
+                  setFilter(opt.key);
+                  setOpenId(null);
+                }}
                 className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
                   active
                     ? "bg-deep text-on-accent"
@@ -374,7 +401,17 @@ export function ResultView({
                   <span className="shrink-0 font-medium">
                     ({displayKey})
                     {openIsShuffled && (
-                      <span className="ml-1 text-xs font-normal text-muted">原卷 {origKey}</span>
+                      <span
+                        className={`ml-1 text-xs font-normal ${
+                          isCorrect
+                            ? "text-correct-ink"
+                            : isMine
+                              ? "text-incorrect-ink"
+                              : "text-ink"
+                        }`}
+                      >
+                        原卷 {origKey}
+                      </span>
                     )}
                   </span>
                   <span className="flex-1">{text ? <RichText text={text} /> : null}</span>
@@ -398,6 +435,29 @@ export function ResultView({
           {!openMyOrig && (
             <p className="mt-3 text-xs text-muted">這題沒有作答。</p>
           )}
+          <div className="mt-4 border-t border-card-border pt-4">
+            <div className="mb-2 flex items-center gap-2 font-bold text-deep">
+              <BookOpenCheck size={18} aria-hidden />
+              <span>詳解</span>
+            </div>
+            {openIsShuffled && (
+              <p className="mb-2 text-meta text-ink-muted">詳解中的字母以原卷為準</p>
+            )}
+            {openExplanationParts.length > 0 ? (
+              <div className="space-y-2.5">
+                {openExplanationParts.map((part) => (
+                  <section key={part.label}>
+                    <h3 className="mb-1 text-ui font-bold text-deep">【{part.label}】</h3>
+                    <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
+                      <RichText text={part.text} />
+                    </p>
+                  </section>
+                ))}
+              </div>
+            ) : (
+              <p className="text-ui text-ink-muted">本題目前暫無詳解</p>
+            )}
+          </div>
         </section>
       )}
 

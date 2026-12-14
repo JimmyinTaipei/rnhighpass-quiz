@@ -13,7 +13,7 @@ import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
 import { withResumeParam } from "@/lib/quiz-resume";
 import { useResumableQuiz } from "@/lib/use-quiz-resume";
 import { chapterHref, lastPosition, useReadingStore } from "@/lib/reading-position";
-import { useRecentPaperQuiz } from "@/lib/recent-quiz";
+import { useAbandonedPapers, useRecentPaperQuiz } from "@/lib/recent-quiz";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS } from "@/lib/subject-groups";
 
@@ -42,6 +42,7 @@ export function useContinueCandidate(
   const readingStore = useReadingStore();
   const resumableQuiz = useResumableQuiz(userId ?? null);
   const recentPaperQuiz = useRecentPaperQuiz();
+  const abandonedPapers = useAbandonedPapers();
   const [index, setIndex] = useState<QuizIndex | null>(null);
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export function useContinueCandidate(
   const paperCandidate = useMemo<ContinueCandidate | null>(() => {
     if (!plan || !index || records.length === 0) return null;
     const analytics = computeNationalPlanAnalytics(index, plan.scope, records);
-    const target = pickContinuePaper(analytics);
+    const target = pickContinuePaper(analytics, { excludePapers: abandonedPapers });
     if (!target || target.reason !== "recent_incomplete") return null;
 
     const stats = analytics.papers[target.paper];
@@ -79,7 +80,7 @@ export function useContinueCandidate(
       updatedAt: Math.max(serverDayMs, localMs),
       cta: "繼續",
     };
-  }, [plan, index, records, recentPaperQuiz]);
+  }, [plan, index, records, recentPaperQuiz, abandonedPapers]);
 
   const readingPos = lastPosition(readingStore);
   const readingCandidate: ContinueCandidate | null = readingPos

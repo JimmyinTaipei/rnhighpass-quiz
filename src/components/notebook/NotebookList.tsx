@@ -729,8 +729,11 @@ export function NotebookList({
                             userId={userId}
                             devMode={devMode}
                             unsureBadge={source === "unsure"}
-                            onAnswered={() => {
+                            onAnswered={(_key, correct) => {
                               markSenderRef.current?.cancelQuestion(question.id);
+                              if (source === "mistakes" && correct && !hasSlipMark(itemMarks)) {
+                                toast("答對了，這題已移出錯題");
+                              }
                             }}
                             belowOptions={
                               source === "mistakes" ? (

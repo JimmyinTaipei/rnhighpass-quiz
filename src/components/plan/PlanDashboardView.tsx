@@ -33,6 +33,7 @@ import {
   type UserPlan,
 } from "@/lib/plans";
 import { loadIndex, type QuizIndex } from "@/lib/quiz-index";
+import { useAbandonedPapers } from "@/lib/recent-quiz";
 import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
@@ -119,9 +120,11 @@ export function PlanDashboardView({
     [index, plan.scope, records],
   );
 
+  const abandonedPapers = useAbandonedPapers();
+
   const continueTarget = useMemo(
-    () => (analytics ? pickContinuePaper(analytics) : null),
-    [analytics],
+    () => (analytics ? pickContinuePaper(analytics, { excludePapers: abandonedPapers }) : null),
+    [analytics, abandonedPapers],
   );
 
   const days = plan.examDate ? daysUntilExam(plan.examDate, todayIso) : null;

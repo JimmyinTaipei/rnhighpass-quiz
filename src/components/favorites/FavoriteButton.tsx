@@ -84,7 +84,7 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
         aria-label={actionLabel}
         title={actionLabel}
         aria-busy={loggedIn === null || undefined}
-        className={`favorite-button relative rounded-btn p-1 transition-[color,opacity] duration-(--dur-fast) after:absolute after:-inset-2.5 after:content-[''] ${
+        className={`favorite-button relative -m-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center rounded-btn transition-[color,opacity] duration-(--dur-fast) ${
           loggedIn === null
             ? "pointer-events-none opacity-0"
             : active

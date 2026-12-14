@@ -2,15 +2,25 @@ import { isBonusAnswer, OPTION_KEYS, parseAcceptedAnswers } from "@/lib/quiz-uti
 import type { Question } from "@/lib/types";
 import { examImageSrc, RichText } from "@/components/mock-exam/RichText";
 
-/** 詳解四欄(沒有就用 explanation_text)，與 QuestionCard 的顯示規則一致 */
-export function explanationParts(q: Question): { label: string; text: string }[] {
+export interface ExplanationSource {
+  key_point?: string | null;
+  correct_reason?: string | null;
+  wrong_options_reason?: string | null;
+  extra_notes?: string | null;
+  explanation_text?: string | null;
+}
+
+/** 詳解四欄(沒有就用 explanation_text)，與 QuestionCard 的顯示規則一致；皆無內容時回空陣列 */
+export function explanationParts(q: ExplanationSource): { label: string; text: string }[] {
   const parts = [
-    { label: "考點", text: q.key_point },
-    { label: "正解原因", text: q.correct_reason },
-    { label: "其他選項為何錯", text: q.wrong_options_reason },
-    { label: "延伸提醒", text: q.extra_notes },
+    { label: "考點", text: q.key_point?.trim() },
+    { label: "正解原因", text: q.correct_reason?.trim() },
+    { label: "其他選項為何錯", text: q.wrong_options_reason?.trim() },
+    { label: "延伸提醒", text: q.extra_notes?.trim() },
   ].filter((p): p is { label: string; text: string } => !!p.text);
-  return parts.length > 0 ? parts : [{ label: "詳解", text: q.explanation_text }];
+  if (parts.length > 0) return parts;
+  const fallback = q.explanation_text?.trim();
+  return fallback ? [{ label: "詳解", text: fallback }] : [];
 }
 
 export function answerLabel(q: Question): string {
