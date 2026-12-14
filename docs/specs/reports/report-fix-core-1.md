@@ -282,3 +282,23 @@
 - `public/content-data/papers/115-2_OP.json` 重匯並移除 storage_path
 - `public/content-data/papers/115-2_PC.json` 重匯並移除 storage_path
 - `public/content-data/version.json` 更新匯出雜湊與時間
+
+## 審查
+
+- **審查人**：A（2026-12-14，獨立審查）
+- **結論**：**通過，准予合併 `main`**
+
+### 逐項審查結果
+1. **Muse #1（上一頁洗掉答案、確認框消失、重答重複計次）**：**通過**。
+   - 根因定位正確（App Router 早於元件註冊 `popstate` 導致退回無 `?resume=` 舊紀錄並卸載確認框）。
+   - `instrumentation-client.ts` + `quiz-history.ts` 僅在練習頁掛載且退回同路徑底層紀錄時攔截，承上題、知識面板與已確認離開（`leavingRef`）皆正常放行。
+   - 寫入與冪等保護到位：outbox 落盤立即同步保存 `rec`、`persistResume` 保留已送出事件不讓舊畫面覆寫、`select`/`markDontKnow` 擋已送出題目、`submit` 用 `submittedRef` 擋連點且 `retry` 正確重設。
+2. **Muse #2（數字刷新、口徑標示、載入骨架）**：**通過**。
+   - `AnswersRefreshOnMount` 改為 `useTransition` 刷新完成後才 `markAnswersSeen`，涵蓋本分頁、跨分頁、`pageshow` 與 `visibilitychange`；等待期間顯示骨架；首頁／統計／錯題口徑標示清楚；`ProgressRing` 補 `<1%` 顯示。
+3. **10 題掃描附圖題（靜態 P0-1／P0-3／P1-6）**：**通過**。
+   - `QuestionCard`、`ChapterQuizRunner` 快捷鍵、`PrintQuestion`、`QuestionView` 與 `MockExamSession` 雙重 `aria-live` 均依規格修正；截圖確認 1440／390 淺深色正常顯示 `(A)`～`(D)`。
+   - 另將 `database/scripts/lib/parse_chapters.py` 圖片行後漏抓選項文字一案列入 `checklist.md` 待排小項，後續另行處理。
+4. **計時器與鍵盤效能（靜態 P1-1）**：**通過**。
+   - `<ElapsedClock />` 與 `<CountdownClock />` 成功隔離每秒重繪；模擬考到期交卷改單次 `setTimeout` + `visibilitychange` 校時並限持鎖分頁；`keydown` 改 ref 穩定綁定、`sheetCells` 加 `useMemo`。
+5. **清除靜態 JSON 本機路徑（靜態 P1-5 前半）**：**通過**。
+   - 資料庫與離線兩條匯出路徑均移除 `storage_path`，`public/content-data/` 零 `/Users/` 殘留。
