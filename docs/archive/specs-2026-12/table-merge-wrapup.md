@@ -1,7 +1,7 @@
 # 表格合併收尾（交 Neon high）
 
 > 建立：2026-12-13 Opus（使用者 12-13：可以規劃）
-> 前情：[table-merge](../archive/specs-2026-12/table-merge.md)（機制與第八節選項）、[playbook](../archive/specs-2026-12/table-merge-playbook.md)；對照表 `/Users/jimmy/Projects/多保命護理分章/tables/merge-ledger.json`
+> 前情：[table-merge](table-merge.md)（機制與第八節選項）、[playbook](table-merge-playbook.md)；對照表 `/Users/jimmy/Projects/多保命護理分章/tables/merge-ledger.json`
 > 原則：**表格合併是融合**，可刪減、不必逐格比對；照 AI 建議直接做，最後給使用者一份摘要抽看即可（不逐張決定）
 
 ## 一、現況（12-13 ledger）
