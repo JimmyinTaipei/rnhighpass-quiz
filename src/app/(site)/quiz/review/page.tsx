@@ -5,7 +5,7 @@ import { getCurrentUser, getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { shuffled } from "@/lib/quiz-utils";
 import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
-import { parseNotebookSource, reviewReturnHref, UNCATEGORIZED } from "@/lib/notebook";
+import { parseNotebookSource, reviewFilter, reviewReturnHref, UNCATEGORIZED } from "@/lib/notebook";
 import { currentMistakeIds } from "@/lib/answer-state";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -27,7 +27,7 @@ const DUE_LIMIT = 50;
 
 /**
  * 重做某一科的錯題或收藏。題目清單在 server 端依登入者身分重新計算，
- * URL 只帶「來源 + 科目」，不帶題目 id。
+ * 依來源、科目與篩選條件取得允許重做的題目，再與選取清單取交集。
  * source=due 是間隔複習的「今日複習」：跨科目，題目由作答紀錄排程(lib/spaced-review.ts)。
  */
 export default async function ReviewPage(props: PageProps<"/quiz/review">) {
@@ -46,7 +46,10 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
   if (!user) return <LoginRequired />;
 
   const [index, devMode] = await Promise.all([loadNotebookIndex(source), getDevMode()]);
-  const subjectIds = subjectId ? idsForSubject(index, subjectId) : [];
+  const matches = reviewFilter(searchParams);
+  const subjectIds = (subjectId ? idsForSubject(index, subjectId) : []).filter(
+    id => source !== "mistakes" || matches(index.marksById.get(id) ?? 0, index.history.get(id)?.wrongCount ?? 0),
+  );
   const allowedIds = new Set(subjectIds);
   const ids = requestedIds ? requestedIds.filter((id) => allowedIds.has(id)) : subjectIds;
   // 重做時打亂題目順序，避免照著清單順序背答案

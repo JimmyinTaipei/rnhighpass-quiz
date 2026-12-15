@@ -114,6 +114,9 @@ export default function SettingsPage() {
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
           不影響考點地圖考頻、搜尋、國考模擬與錯題本
         </p>
+        <p className="mt-1.5 px-1 text-meta text-ink-muted">
+          即使開啟選項打亂，歷年考題整卷作答仍維持原卷順序
+        </p>
       </section>
 
       <section id="progress" className="mb-6 scroll-mt-6">

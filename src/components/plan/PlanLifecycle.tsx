@@ -283,7 +283,7 @@ export function PlanLifecycle() {
         onClose={() => {
           if (pendingAction !== "delete") setConfirmDeleteNational(false);
         }}
-        title="刪除國考目標"
+        title={`刪除國考目標（${candidate?.examDate ?? "未設日期"}）`}
         actions={
           <>
             <Button variant="plain" disabled={pendingAction === "delete"} onClick={() => setConfirmDeleteNational(false)}>

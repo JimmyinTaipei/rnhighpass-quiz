@@ -12,10 +12,35 @@ import {
 } from "@/lib/answer-refresh";
 
 /** 只在離開後有本分頁確認的新作答時更新，不訂閱一般標記或跨分頁事件。 */
-export function AnswerReturnRefresh({ path, owner }: { path: AnswerListPath; owner: string }) {
+export function AnswerReturnRefresh({ path, owner, children }: {
+  path: AnswerListPath;
+  owner: string;
+  children?: ReactNode;
+}) {
   const router = useRouter();
-  useLayoutEffect(() => watchAnswerReturn(path, owner, () => router.refresh()), [path, owner, router]);
-  return null;
+  const [waiting, setWaiting] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const [refreshed, setRefreshed] = useState(0);
+  const maskProgress = Boolean(children);
+
+  useLayoutEffect(() => watchAnswerReturn(path, owner, claim => {
+    // history.back() 恢復舊樹時先遮住快取數字，不在路由掛載的 layout effect 中搶跑刷新。
+    queueMicrotask(() => {
+      if (!claim()) return;
+      const at = pendingAnswersAt(path);
+      startTransition(() => {
+        router.refresh();
+        setRefreshed(at);
+      });
+    });
+  }, maskProgress ? setWaiting : undefined), [path, owner, router, maskProgress]);
+
+  useLayoutEffect(() => {
+    if (!pending && refreshed) markAnswersSeen(path, refreshed);
+  }, [pending, path, refreshed]);
+
+  if (!children) return null;
+  return waiting || pending ? <SkeletonCard /> : children;
 }
 
 /** 刷新前遮住路由快取中的舊數字，完成後才消耗這次通知。 */

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, FileDown, ListChecks, RotateCcw, Star } from "lucide-react";
+import { useAdjustUnsureCount } from "./UnsureCounts";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { ErrorMarkBar } from "@/components/quiz/ErrorMarkBar";
 import { QuestionCard } from "@/components/quiz/QuestionCard";
@@ -263,10 +264,12 @@ export function NotebookList({
     });
   };
 
+  const adjustUnsure = useAdjustUnsureCount();
   const handleCancelUnsure = async (questionId: string) => {
-    if (cancellingUnsureId) return;
+    if (cancellingUnsureId || cancelledUnsureIds.has(questionId)) return;
+    setCancelledUnsureIds(prev => new Set(prev).add(questionId));
+    adjustUnsure(1);
     if (readOnlyMarks || !userId) {
-      setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
       toast("已取消不確定標記");
       return;
     }
@@ -276,10 +279,15 @@ export function NotebookList({
       const status = await persistMarks(userId, questionId, 0);
       if (userIdRef.current !== userId) return;
       if (status === "full" || status === "rejected") {
+        adjustUnsure(-1);
+        setCancelledUnsureIds(prev => {
+          const next = new Set(prev);
+          next.delete(questionId);
+          return next;
+        });
         setFailed(prev => ({ ...prev, [questionId]: { marks: 0, reason: status } }));
         return;
       }
-      setCancelledUnsureIds(prev => new Set(prev).add(questionId));
       toast(status === "saved" ? "已取消不確定標記" : "已先取消，稍後會自動同步");
     } finally {
       setCancellingUnsureId(null);

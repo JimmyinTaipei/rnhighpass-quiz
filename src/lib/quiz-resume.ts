@@ -467,6 +467,15 @@ export function subscribeResumableQuiz(listener: () => void): () => void {
   };
 }
 
+/** 舊頁的背景存檔不可覆蓋另一頁已推進的同輪位置，也不可復活已放棄的輪次。 */
+export function ownsResumeSnapshot(
+  saved: ResumableQuizSession | null,
+  roundId: string,
+  lastWrite: number | undefined,
+): boolean {
+  return lastWrite === undefined || (saved?.roundId === roundId && saved.updatedAt === lastWrite);
+}
+
 export function writeResumableQuiz(
   session: ResumableQuizSession,
   storage?: QuizResumeStorageLike | null,

@@ -291,8 +291,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     (plansResult.national || plansResult.archivedNational.length > 0 ? "national" : "school");
 
   return (
-    <>
-      <AnswerReturnRefresh path="/plan" owner={user.id} />
+    <AnswerReturnRefresh path="/plan" owner={user.id}>
       <PlanHubView
         initialTab={initialTab}
         nationalPlan={plansResult.national}
@@ -304,6 +303,6 @@ export default async function PlanPage(props: PageProps<"/plan">) {
         answerEntries={toCompactAnswerEntries(answerData.states)}
         todayIso={todayIso}
       />
-    </>
+    </AnswerReturnRefresh>
   );
 }

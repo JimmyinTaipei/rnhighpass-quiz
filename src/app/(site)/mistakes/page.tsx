@@ -1,3 +1,4 @@
+import { UnsureCounts, UnsureLabel, UnsureSubjects } from "@/components/notebook/UnsureCounts";
 import { AnswerReturnRefresh } from "@/components/plan/AnswersRefreshOnMount";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -106,10 +107,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
 
   const subject = subjects.find((s) => s.id === subjectId);
   const subjectName = subjectId === UNCATEGORIZED ? "未分類" : (subject?.name ?? "");
-  const subjectHref = (id: string) =>
-    activeTab === "unsure"
-      ? `/mistakes?tab=unsure&subject=${encodeURIComponent(id)}`
-      : `/mistakes?subject=${encodeURIComponent(id)}`;
+  const subjectHref = (id: string) => `/mistakes?subject=${encodeURIComponent(id)}`;
   const scopeQuery = subjectId ? `source=mistakes&subject=${encodeURIComponent(subjectId)}` : "";
 
   return (
@@ -139,83 +137,89 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
         )}
 
         <AnswerReturnRefresh path="/mistakes" owner={user.id} />
-        <Tabs
-          label="錯題管理分類"
-          idPrefix="mistakes-tab"
-          value={activeTab}
-          className="mb-1"
-          tabs={[
-            {
-              value: "mistakes",
-              href: "/mistakes",
-              label: `錯題（${totals.mistakes}）`,
-            },
-            {
-              value: "unsure",
-              href: "/mistakes?tab=unsure",
-              label: `不確定但答對（${totals.unsure}）`,
-            },
-          ]}
-        />
-        <p className="mb-4 text-meta text-ink-muted">全科按最近一次作答計算，錯題不含手滑</p>
-        <div role="tabpanel" aria-labelledby={`mistakes-tab-${activeTab}`}>
-          {!subjectId ? (
-            activeTab === "unsure" ? (
-              <EmptyState
-                icon={HelpCircle}
-                title="目前沒有標記不確定的題目"
-                action={
-                  <LinkButton href="/quiz" variant="primary">
-                    去刷題
-                  </LinkButton>
-                }
-              >
-                答對後按「不確定」（快捷鍵 U）的題目會列在這裡，並安排 1 天後再複習一次
-              </EmptyState>
+        <UnsureCounts key={activeTab === "unsure" ? JSON.stringify([user.id, subjectId, ids]) : activeTab}>
+          <Tabs
+            label="錯題管理分類"
+            idPrefix="mistakes-tab"
+            value={activeTab}
+            className="mb-1"
+            tabs={[
+              {
+                value: "mistakes",
+                href: "/mistakes",
+                label: `錯題（${totals.mistakes}）`,
+              },
+              {
+                value: "unsure",
+                href: "/mistakes?tab=unsure",
+                label: <UnsureLabel total={totals.unsure} />,
+              },
+            ]}
+          />
+          <p className="mb-4 text-meta text-ink-muted">全科按最近一次作答計算，錯題不含手滑</p>
+          <div role="tabpanel" aria-labelledby={`mistakes-tab-${activeTab}`}>
+            {!subjectId ? (
+              activeTab === "unsure" ? (
+                <EmptyState
+                  icon={HelpCircle}
+                  title="目前沒有標記不確定的題目"
+                  action={
+                    <LinkButton href="/quiz" variant="primary">
+                      去刷題
+                    </LinkButton>
+                  }
+                >
+                  答對後按「不確定」（快捷鍵 U）的題目會列在這裡，並安排 1 天後再複習一次
+                </EmptyState>
+              ) : (
+                <EmptyState
+                  icon={CheckCircle2}
+                  title="目前沒有錯題，繼續保持"
+                  action={
+                    <LinkButton href="/quiz" variant="primary">
+                      去刷題
+                    </LinkButton>
+                  }
+                >
+                  答錯的題目會自動收錄到這裡，答對後自動移出
+                </EmptyState>
+              )
             ) : (
-              <EmptyState
-                icon={CheckCircle2}
-                title="目前沒有錯題，繼續保持"
-                action={
-                  <LinkButton href="/quiz" variant="primary">
-                    去刷題
-                  </LinkButton>
-                }
-              >
-                答錯的題目會自動收錄到這裡，答對後自動移出
-              </EmptyState>
-            )
-          ) : (
-            <>
-              {activeTab === "mistakes" && (
-                <WeakArticles articles={weakArticles([...index.dateById.keys()])} />
-              )}
-              <div className="mb-6">
-                <SubjectPicker
-                  subjects={subjects}
-                  counts={countsBySubject}
-                  selected={subjectId}
-                  hrefFor={subjectHref}
-                  responsive
-                />
-              </div>
-              <div data-group={subject ? subjectGroup(subject) : undefined}>
-                <NotebookList
-                  key={`${activeTab}-${subjectId}`}
-                  source={activeTab}
-                  subjectName={subjectName}
-                  groups={groups}
-                  reviewHref={`/quiz/review?${scopeQuery}`}
-                  exportHref={`/print/questions?${scopeQuery}`}
-                  userId={user.id}
-                  devMode={devMode}
-                  initialReason={reasonFilter}
-                  initialMinWrong={minWrong}
-                />
-              </div>
-            </>
-          )}
-        </div>
+              <>
+                {activeTab === "mistakes" && (
+                  <WeakArticles articles={weakArticles([...index.dateById.keys()])} />
+                )}
+                <div className="mb-6">
+                  {activeTab === "unsure" ? (
+                    <UnsureSubjects subjects={subjects} counts={countsBySubject} selected={subjectId} />
+                  ) : (
+                    <SubjectPicker
+                      subjects={subjects}
+                      counts={countsBySubject}
+                      selected={subjectId}
+                      hrefFor={subjectHref}
+                      responsive
+                    />
+                  )}
+                </div>
+                <div data-group={subject ? subjectGroup(subject) : undefined}>
+                  <NotebookList
+                    key={`${activeTab}-${subjectId}`}
+                    source={activeTab}
+                    subjectName={subjectName}
+                    groups={groups}
+                    reviewHref={`/quiz/review?${scopeQuery}`}
+                    exportHref={`/print/questions?${scopeQuery}`}
+                    userId={user.id}
+                    devMode={devMode}
+                    initialReason={reasonFilter}
+                    initialMinWrong={minWrong}
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        </UnsureCounts>
       </Card>
     </main>
   );

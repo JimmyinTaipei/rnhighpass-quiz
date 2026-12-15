@@ -2,7 +2,7 @@
 // 不 import 任何 server-only 模組，方便之後單獨測試。
 
 import { SUBJECT_DISPLAY_NAMES } from "./subject-groups";
-import { mistakeReasonParam, parseMistakeReasonFilter } from "./answer-marks";
+import { matchesMistakeReasonFilter, mistakeReasonParam, parseMistakeReasonFilter } from "./answer-marks";
 import type { Chapter, Subject } from "./types";
 import { currentMistakeIds, dayToIso, unsureCorrectIds, type QuestionState } from "./answer-state";
 
@@ -10,6 +10,14 @@ import { currentMistakeIds, dayToIso, unsureCorrectIds, type QuestionState } fro
 export const UNCATEGORIZED = "none";
 
 export type NotebookSource = "mistakes" | "favorites";
+
+/** 重做仍須在伺服器重驗篩選條件，選取的 IDs 只能再縮小範圍。 */
+export function reviewFilter(params: { reason?: string | string[]; min?: string | string[] }) {
+  const reason = parseMistakeReasonFilter(typeof params.reason === "string" ? params.reason : undefined);
+  const minWrong = params.min === "2" ? 2 : 0;
+  return (marks: number, wrongCount: number) =>
+    matchesMistakeReasonFilter(marks, reason) && wrongCount >= minWrong;
+}
 
 export function parseNotebookSource(raw: string | undefined): NotebookSource {
   return raw === "favorites" ? "favorites" : "mistakes";
