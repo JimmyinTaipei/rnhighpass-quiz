@@ -1,3 +1,6 @@
+import { PlanReadError } from "@/components/plan/PlanReadError";
+import { redirect } from "next/navigation";
+import { safeNextPath } from "@/lib/routes";
 import type { Metadata } from "next";
 import { PlanLoginRequired } from "@/components/plan/PlanLoginRequired";
 import { PlanNewView } from "@/components/plan/PlanNewView";
@@ -20,12 +23,18 @@ export default async function NewPlanPage(props: PageProps<"/plan/new">) {
   const [searchParams, user] = await Promise.all([props.searchParams, getCurrentUser()]);
 
   const rawKindForNext = typeof searchParams.kind === "string" ? searchParams.kind : "";
+  const rawEdit = typeof searchParams.edit === "string" ? searchParams.edit.trim() : "";
+  const validEdit = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(rawEdit);
+  if (searchParams.edit !== undefined && !validEdit) {
+    redirect("/plan?tab=school");
+  }
+  const editSchoolPlanId = validEdit ? rawEdit.toLowerCase() : null;
   if (!user) {
     const nextPath =
       rawKindForNext === "school" || rawKindForNext === "national"
         ? `/plan/new?kind=${rawKindForNext}`
         : "/plan/new";
-    return <PlanLoginRequired next={nextPath} title="設定考試目標" />;
+    return <PlanLoginRequired next={safeNextPath(editSchoolPlanId ? `/plan/new?kind=school&edit=${editSchoolPlanId}` : nextPath)} title="設定考試目標" />;
   }
 
   const [plansResult, subjects, chapters] = await Promise.all([
@@ -34,8 +43,7 @@ export default async function NewPlanPage(props: PageProps<"/plan/new">) {
     getAllChapters(),
   ]);
 
-  const rawEdit = typeof searchParams.edit === "string" ? searchParams.edit.trim() : "";
-  const editSchoolPlanId = rawEdit || null;
+  if (plansResult.unavailable) return <PlanReadError failed={plansResult.readFailed} />;
   const rawKind = typeof searchParams.kind === "string" ? searchParams.kind : "";
   const initialKind: PlanKind =
     editSchoolPlanId || rawKind === "school" ? "school" : "national";
@@ -48,6 +56,7 @@ export default async function NewPlanPage(props: PageProps<"/plan/new">) {
 
   return (
     <PlanNewView
+      empty={!existingNationalPlan && !plansResult.archivedNational.length && !allUserSchools.length}
       initialKind={initialKind}
       editSchoolPlanId={editSchoolPlanId}
       existingNationalPlan={existingNationalPlan}

@@ -253,7 +253,7 @@ export function Sheet({ open, onClose, restoreTarget, title, children, footer, s
           </IconButton>
         </header>
         {subheader && <div className="relative z-10 shrink-0">{subheader}</div>}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        <div className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", !footer && "pb-[max(0px,calc(env(safe-area-inset-bottom)-1rem))]")}>{children}</div>
         {footer && <footer className="flex shrink-0 justify-end gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</footer>}
       </div>
     </dialog>,

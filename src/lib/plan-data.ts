@@ -32,6 +32,7 @@ export interface UserPlansResult {
   archivedSchool: SchoolPlan[];
   /** 資料庫裡 status 仍為 active、但考試日已過的學校考試 ID（由生命週期元件靜默歸檔） */
   expiredActiveSchoolIds: string[];
+  readFailed?: boolean;
   unavailable: boolean;
 }
 
@@ -56,10 +57,10 @@ const EMPTY_PLANS: UserPlansResult = {
  * - 純讀取不寫資料庫；過期的進行中學校考試在記憶體內先歸入 archivedSchool，
  *   再由 PlanLifecycle 靜默更新 status='archived'
  */
-export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
+async function readUserPlans(): Promise<UserPlansResult> {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return EMPTY_PLANS;
+  if (!userData.user) return { ...EMPTY_PLANS, unavailable: true, readFailed: true };
 
   const { data, error } = await supabase
     .from("user_plans")
@@ -68,8 +69,8 @@ export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
     .order("updated_at", { ascending: false })
     .limit(100);
 
-  if (error) {
-    return { ...EMPTY_PLANS, unavailable: true };
+  if (error || !data) {
+    return { ...EMPTY_PLANS, unavailable: true, readFailed: !isPlanTableMissingError(error) };
   }
 
   const rows = (data ?? []) as RawUserPlanRow[];
@@ -101,6 +102,14 @@ export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
     expiredActiveSchoolIds: partitioned.expiredActiveIds,
     unavailable: false,
   };
+}
+
+export const getUserPlans = cache(async (): Promise<UserPlansResult> => {
+  try {
+    return await readUserPlans();
+  } catch {
+    return { ...EMPTY_PLANS, unavailable: true, readFailed: true };
+  }
 });
 
 /**

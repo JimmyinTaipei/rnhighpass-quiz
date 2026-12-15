@@ -168,7 +168,7 @@ export function QuestionCard({
   const viewerReady = !viewer.loading;
   const isLoggedIn = !guestQuiz && (isLoggedInProp || viewer.loggedIn);
   const effectiveUserId = guestQuiz ? null : userIdProp ?? viewer.userId;
-  const devMode = devModeProp || viewer.devMode;
+  const devMode = viewer.loading ? devModeProp : viewer.devMode;
   const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
   const restoredQuestions = useContext(RestoredQuestionsContext);
@@ -556,8 +556,9 @@ export function QuestionCard({
         </button>
       )}
 
-      {revealed && (
-        <Explanation questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}>
+      {(revealed || !controlled) && (
+        <Explanation revealed={revealed} questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}>
+          {revealed && <>
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button
               type="button"
@@ -684,6 +685,7 @@ export function QuestionCard({
               )}
             </div>
           )}
+          </>}
         </Explanation>
       )}
 

@@ -30,7 +30,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="主選單"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div className="flex h-14">
         {NAV_SECTIONS.map((s) => {

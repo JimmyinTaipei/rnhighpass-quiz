@@ -10,7 +10,6 @@ export const SCROLL_TOP_LINGER_MS = 1000;
 
 /** 電腦版對齊白色主內容區右緣的幾何常數 */
 const DESKTOP_MIN_WIDTH = 1024;
-const BUTTON_SIZE = 44; // size-11
 const EDGE_GAP = 16; // 與白色主內容區右緣的間距
 const VIEWPORT_MARGIN = 16; // 距視窗最右緣的最小保留
 const DEFAULT_RIGHT_PX = 24; // md:right-6
@@ -65,10 +64,11 @@ export function ScrollTopButton() {
         style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== "transparent";
       const pr = hasOwnBg ? 0 : parseFloat(style.paddingRight || "0");
       const contentRight = rect.right - pr;
+      const width = document.getElementById("site-floats")?.offsetWidth ?? 0;
       const rightGutter = vw - contentRight;
       const nextRight =
-        rightGutter >= EDGE_GAP + BUTTON_SIZE + VIEWPORT_MARGIN
-          ? Math.max(VIEWPORT_MARGIN, Math.round(rightGutter - EDGE_GAP - BUTTON_SIZE))
+        rightGutter >= EDGE_GAP + width + VIEWPORT_MARGIN
+          ? Math.max(VIEWPORT_MARGIN, Math.round(rightGutter - EDGE_GAP - width))
           : DEFAULT_RIGHT_PX;
       root.style.setProperty("--desktop-float-right", `${nextRight}px`);
     };
@@ -82,6 +82,8 @@ export function ScrollTopButton() {
       if (typeof ResizeObserver !== "undefined" && target) {
         ro = new ResizeObserver(measure);
         ro.observe(target);
+        const floats = document.getElementById("site-floats");
+        if (floats) ro.observe(floats);
         if (target.parentElement) ro.observe(target.parentElement);
       }
     };
@@ -109,8 +111,8 @@ export function ScrollTopButton() {
       title="回到頂端"
       tabIndex={pastFirstScreen ? 0 : -1}
       aria-hidden={!pastFirstScreen}
-      className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem))] z-30 flex size-11 items-center justify-center rounded-full border border-line bg-card/90 text-blue-accent shadow-pop backdrop-blur-xl transition-[opacity,translate] duration-(--dur) ease-out hover:bg-hover focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none lg:right-(--desktop-float-right,1.5rem) lg:bottom-6 ${
-        show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      className={`order-last flex size-11 items-center justify-center rounded-full border border-line bg-card/90 text-blue-accent shadow-pop backdrop-blur-xl transition-[opacity,translate] duration-(--dur) ease-out hover:bg-hover focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none ${
+        show ? "opacity-100" : "absolute pointer-events-none opacity-0 focus-visible:static"
       }`}
     >
       <ArrowUp size={20} strokeWidth={2.2} />

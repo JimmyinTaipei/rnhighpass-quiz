@@ -38,9 +38,25 @@ function usePanelBasics(panelRef: React.RefObject<HTMLDivElement | null>, onEsca
   });
   useEffect(() => {
     const prevFocus = document.activeElement;
-    panelRef.current?.focus({ preventScroll: true });
+    const panel = panelRef.current;
+    const background = document.querySelectorAll<HTMLElement>("[data-panel-background]");
+    const changed = [...background].filter(el => !el.inert && !el.contains(panel));
+    for (const el of changed) el.inert = true;
+    panel?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) {
+      if (!panel || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      if (e.key === "Tab") {
+        const controls = [...panel.querySelectorAll<HTMLElement>("a[href],button,input,select,textarea,[tabindex],[contenteditable=true]")]
+          .filter(el => el.tabIndex >= 0 && !el.matches(":disabled") && el.getClientRects().length && !el.closest("[inert]"));
+        const first = controls[0] ?? panel;
+        const last = controls.at(-1) ?? panel;
+        const current = document.activeElement;
+        if (!panel.contains(current) || current === panel || current === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
+      if (e.key === "Escape") {
         e.preventDefault();
         escRef.current();
       }
@@ -50,6 +66,7 @@ function usePanelBasics(panelRef: React.RefObject<HTMLDivElement | null>, onEsca
     return () => {
       window.removeEventListener("keydown", onKey);
       unlock();
+      for (const el of changed) el.inert = false;
       if (
         prevFocus instanceof HTMLElement &&
         prevFocus.isConnected &&

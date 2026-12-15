@@ -119,7 +119,8 @@ export async function askPrompt(
             content: {
               parts: [
                 {
-                  text: options?.mockAnswer ?? DEFAULT_MOCK_ANSWER,
+                  text: (options?.mockAnswer ?? DEFAULT_MOCK_ANSWER) +
+                    "\n\n公式示例：$TXA_2$、$PGI_2$、$Ca^{2+}$、$PaCO_2$、$\\frac{1}{2}$\n$$K^+ > 5.5$$",
                 },
               ],
             },

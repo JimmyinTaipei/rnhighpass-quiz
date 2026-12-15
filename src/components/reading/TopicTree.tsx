@@ -123,15 +123,15 @@ function TreeBranch({
               }}
               title={node.questionCount + node.crossCount > 0 ? chapterCountText(node.questionCount, node.crossCount) : undefined}
               className={`flex items-baseline gap-2 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent ${
-                active ? "bg-subj-light font-semibold text-subj-deep" : onPath ? "font-medium text-subj-deep" : "text-ink"
+                active ? "bg-subj-light font-semibold text-subj-ink" : onPath ? "font-medium text-subj-deep" : "text-ink"
               }`}
             >
-              <span className="shrink-0 tabular-nums text-muted">
+              <span className="shrink-0 tabular-nums">
                 {numbers?.[node.id] ?? topicNumber(depth, i)}
               </span>
               <span className="min-w-0 flex-1">{node.label}</span>
               {node.questionCount > 0 && (
-                <span className="shrink-0 whitespace-nowrap text-meta font-normal text-muted tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
+                <span className="shrink-0 whitespace-nowrap text-meta font-normal tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
                   {node.questionCount} 題
                 </span>
               )}

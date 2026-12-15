@@ -1,7 +1,7 @@
 import { noteOrigins } from "./origins";
 import { staticSource } from "../content/static-source";
 import { sourceLabels } from "./sources";
-import { answerSource, parseNote, type Preset } from "./format";
+import { answerSource, escapeOutsideMath, parseNote, type Preset } from "./format";
 import type { Note } from "./repo";
 import { freeTitle, groupNotes } from "./collection";
 
@@ -42,7 +42,7 @@ export function markdownBody(body: string) {
         prefix +
         runs
           .map(({ text, bold, italic, color }) => {
-            let content = literal(text);
+            let content = escapeOutsideMath(text, literal);
             if (italic) content = "<em>" + content + "</em>";
             if (bold) content = "<strong>" + content + "</strong>";
             if (!color) return content;

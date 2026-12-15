@@ -368,7 +368,9 @@ function ColorsSection() {
             <ContrastRow fg="text-lightbox-ink" bg="bg-lightbox/85" min={4.5} label="text-lightbox-ink on bg-lightbox/85（圖片放大標籤）" />
             <ContrastRow fg="text-correct-ink" bg="bg-correct-bg" min={4.5} />
             <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-bg" min={4.5} />
-            <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-strong" min={4.5} />
+            <ContrastRow fg="text-ink-strong" bg="bg-card" min={4.5} label="檢討題號、答案表、放棄本次" />
+              <ContrastRow fg="text-ink-strong" bg="bg-hover" min={4.5} label="答案表懸停" />
+              <ContrastRow fg="text-incorrect-ink" bg="bg-incorrect-strong" min={4.5} />
             <ContrastRow fg="text-warning-ink" bg="bg-warning-bg" min={4.5} />
             <ContrastRow fg="text-warning-ink" bg="bg-sidebar" min={4.5} />
             <ContrastRow fg="text-incorrect-ink" bg="bg-sidebar" min={4.5} />
@@ -403,7 +405,7 @@ function ColorsSection() {
                     <ContrastRow fg="text-subj-deep" bg="bg-card" min={4.5} label={`${g.code} subj-deep on card`} />
                     <ContrastRow fg="text-subj-ink" bg="bg-subj-mid" min={4.5} label={`${g.code} subj-ink on subj-mid`} />
                     <ContrastRow fg="text-subj-ink" bg="bg-subj-light" min={4.5} label={`${g.code} subj-ink on subj-light(soft 按鈕、科目標籤)`} />
-                    <ContrastRow fg="text-subj-deep" bg="bg-subj-light" min={3} label={`${g.code} subj-deep on subj-light(現有淡色科目膠囊，只到 3:1)`} />
+                    <ContrastRow fg="text-subj-ink" bg="bg-subj-light" min={4.5} label={`${g.code} 章節選中列`} />
                   </ul>
                 </li>
               ))}

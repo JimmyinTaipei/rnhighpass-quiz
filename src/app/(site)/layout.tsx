@@ -43,7 +43,7 @@ export default function SiteLayout({
             <BackOverrideProvider>
             {/* 外框不讀 cookie：登入狀態與 dev mode 由 ViewerProvider 在瀏覽器端讀 /api/me，
                 知識頁才能預先產生成靜態頁(docs/網站/基本運作/部署與回復.md) */}
-            <div className="flex flex-1">
+            <div data-panel-background="" className="flex flex-1">
               <AppSidebar account={<UserStatus />} />
               <div className="flex min-w-0 flex-1 flex-col">
                 <MobileTopBar trailing={<UserStatus variant="mobile" />} />
@@ -60,12 +60,14 @@ export default function SiteLayout({
                 </div>
               </div>
             </div>
-            <MobileTabBar />
-            <ScrollTopButton />
-            <ChainReturnPill />
+            <div data-panel-background="" className="contents"><MobileTabBar /></div>
+            <div data-panel-background="" id="site-floats" className="pointer-events-none fixed right-3 bottom-[calc(var(--chrome-bottom)+1rem)] z-30 flex [&>:not(.opacity-0)]:pointer-events-auto max-w-[calc(100vw-2rem)] flex-col items-end gap-2 lg:right-(--desktop-float-right,1.5rem) lg:bottom-[max(1.5rem,env(safe-area-inset-bottom))] lg:items-start">
+              <AnswerOutboxSync />
+              <ChainReturnPill />
+              <ScrollTopButton />
+            </div>
             <NavHistoryTracker />
             <ScopeCookieSync />
-            <AnswerOutboxSync />
             {panel}
             </BackOverrideProvider>
           </ToastProvider>

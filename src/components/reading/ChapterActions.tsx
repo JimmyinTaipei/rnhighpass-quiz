@@ -4,7 +4,6 @@ import { createContext, useContext, useState } from "react";
 import Link from "next/link";
 import { FileDown, ListChecks } from "lucide-react";
 import { buttonClass } from "@/components/ui/primitives";
-import { pillGray } from "@/lib/ui";
 
 /**
  * 章節頁的「開始測驗」「匯出本章 PDF」(規格 A 第六節第 3 點)：
@@ -99,11 +98,11 @@ export function ExportChapterPdf() {
       target="_blank"
       aria-label="匯出本章 PDF"
       title="匯出本章 PDF"
-      className={`${pillGray} max-sm:px-2.5`}
+      className={buttonClass({ variant: "gray" })}
     >
       <FileDown size={14} aria-hidden />
-      <span className="sm:hidden">匯出</span>
-      <span className="max-sm:hidden">匯出本章 PDF</span>
+      <span className="@lg/controls:hidden">匯出</span>
+      <span className="hidden @lg/controls:inline">匯出本章 PDF</span>
     </Link>
   );
 }

@@ -7,7 +7,7 @@ import { GlobalScopeSetting } from "@/components/settings/GlobalScopeSetting";
 import { OverallProgressSetting } from "@/components/settings/OverallProgressSetting";
 import { ThemeSetting } from "@/components/settings/ThemeSetting";
 import { PageHeader } from "@/components/ui/page";
-import { Card, FOCUS, SectionTitle } from "@/components/ui/primitives";
+import { Card, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -135,6 +135,8 @@ export default function SettingsPage() {
           知識頁裡補背景知識的收合區塊
         </p>
       </section>
+
+      <LinkButton href="/privacy#delete" variant="plain">刪除紀錄</LinkButton>
 
       {/* 手機（< md）保留底部「其他網站」區塊；md 以上已整合至頂部「協助與資源」 */}
       <section id="sites" className="mb-6 scroll-mt-6 md:hidden">

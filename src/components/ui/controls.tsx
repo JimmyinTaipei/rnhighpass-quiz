@@ -102,6 +102,7 @@ export function Tabs<T extends string>({
   value,
   onChange,
   onBeforeNavigate,
+  panelId,
   idPrefix = "tab",
   className,
 }: {
@@ -110,6 +111,7 @@ export function Tabs<T extends string>({
   value: T;
   onChange?: (v: T) => void;
   onBeforeNavigate?: (v: T, href: string, e: MouseEvent<HTMLAnchorElement>) => void;
+  panelId?: string;
   idPrefix?: string;
   className?: string;
 }) {
@@ -123,6 +125,7 @@ export function Tabs<T extends string>({
             id: `${idPrefix}-${t.value}`,
             role: "tab",
             "aria-selected": on,
+            "aria-controls": panelId,
             tabIndex: on ? 0 : -1,
             className: cn(
               "inline-flex min-h-(--tap) shrink-0 items-center border-b-2 px-3 text-ui whitespace-nowrap no-underline transition-colors duration-(--dur-fast)",

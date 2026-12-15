@@ -1,5 +1,6 @@
 "use client";
 
+import { takeNoteReturn } from "./login-return";
 import { permissions } from "@/lib/notes/permissions";
 import {
   createContext,
@@ -213,32 +214,36 @@ export function NotesProvider({ children, demo }: { children: ReactNode; demo?: 
 }
 
 export function Explanation({
+  revealed = true,
   questionId,
   question,
   onDirtyChange,
   children,
 }: {
+  revealed?: boolean;
   questionId: string;
   question?: Question;
   onDirtyChange?: (dirty: boolean) => void;
   children: ReactNode;
 }) {
   const store = useContext(Context);
-  if (!store) return children;
+  if (!store) return revealed ? children : null;
   return (
-    <Panels key={store.owner + questionId} store={store} id={questionId} question={question} onDirtyChange={onDirtyChange}>
+    <Panels revealed={revealed} key={store.owner + questionId} store={store} id={questionId} question={question} onDirtyChange={onDirtyChange}>
       {children}
     </Panels>
   );
 }
 
 function Panels({
+  revealed,
   store,
   id,
   question,
   onDirtyChange,
   children,
 }: {
+  revealed: boolean;
   store: Store;
   question?: Question;
   id: string;
@@ -257,11 +262,22 @@ function Panels({
   const canOpenAi = Boolean(question && !store.preview && store.owner !== "guest");
   useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot);
   useEffect(() => {
-    if (store.owner !== "guest") void store.start().catch(() => {});
-  }, [store]);
+    if (revealed && store.owner !== "guest") void store.start().catch(() => {});
+  }, [store, revealed]);
+  useEffect(() => {
+    if (store.preview || store.owner === "guest") return;
+    const frame = requestAnimationFrame(() => {
+      if (!takeNoteReturn("question", value => value === id)) return;
+      setTab("notes");
+      setOpened(true);
+      document.getElementById("q-" + id)?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [store, id]);
+  if (!revealed && !opened) return null;
   return (
     <>
-      <Tabs
+      {revealed && <Tabs
         label="題目內容"
         idPrefix={prefix}
         value={tab}
@@ -286,14 +302,14 @@ function Panels({
             ),
           },
         ]}
-      />
+      />}
       <div role="tabpanel" aria-labelledby={prefix + "-answer"} hidden={tab !== "answer"}>
         <AskAIActionContext.Provider value={canOpenAi ? openAskAI : null}>
           {children}
         </AskAIActionContext.Provider>
       </div>
       {opened && (
-        <div role="tabpanel" aria-labelledby={prefix + "-notes"} hidden={tab !== "notes"}>
+        <div role={revealed ? "tabpanel" : "region"} aria-label={revealed ? undefined : "題目筆記"} aria-labelledby={revealed ? prefix + "-notes" : undefined} hidden={tab !== "notes"}>
           <QuestionNotes
             store={store}
             id={id}

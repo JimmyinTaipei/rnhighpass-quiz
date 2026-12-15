@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { noteLoginPath } from "./login-return";
 import dynamic from "next/dynamic";
 import { ChevronDown, Plus, Sparkles } from "lucide-react";
 import { ACCOUNT_CHANGED_NOTE_COPY, ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
@@ -113,7 +114,7 @@ export default function QuestionNotes({
     return (
       <div className="flex flex-wrap items-center gap-3 py-4 text-ui">
         登入後可以寫筆記
-        <GoogleLoginButton compact onBeforeLogin={() => location.pathname + location.search} />
+        <GoogleLoginButton compact onBeforeLogin={() => noteLoginPath(type, id)} />
       </div>
     );
   if (!data)

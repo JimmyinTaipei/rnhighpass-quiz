@@ -1,8 +1,9 @@
 "use client";
 
+import { takeNoteReturn } from "./login-return";
 import dynamic from "next/dynamic";
 import { NotebookPen, Plus } from "lucide-react";
-import { createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { permissions } from "@/lib/notes/permissions";
 import type { KbPromptInput, KbSelectionInput } from "@/lib/ai/kb-prompt";
@@ -125,6 +126,18 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
     }
     select({ store, id, draft, aiInput });
   }, [store, busy, active, dirty, canAsk, sections, slug, contentId]);
+
+  useEffect(() => {
+    if (!kb || !store || store.owner === "guest") return;
+    const frame = requestAnimationFrame(() => {
+      const id = takeNoteReturn("kb", value => value === slug || sections.some(s => slug + "#" + s.id === value));
+      if (!id) return;
+      const section = id.split("#")[1];
+      if (section) document.getElementById(section)?.scrollIntoView();
+      requestSwitch(id);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [kb, store, slug, sections, requestSwitch]);
 
   const requestClose = useCallback(() => {
     if (busy) return;

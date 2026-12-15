@@ -3,7 +3,7 @@ export type Preset = (typeof colors)[number];
 export type Hex = `#${string}`;
 export const defaultHex: Hex = "#1A73E8";
 export type Color = Preset | Hex;
-export type Run = { text: string; bold?: boolean; italic?: boolean; color?: Color };
+export type Run = { text: string; math?: "inline" | "display"; bold?: boolean; italic?: boolean; color?: Color };
 // 保留原始列點符號、縮排與序號，切換原文模式時不重排
 export type Line = { prefix: string; runs: Run[] };
 export const MAX_INDENT_LEVEL = 4;
@@ -45,11 +45,36 @@ export function normalizeHex(value: string): Hex | undefined {
   return (value.length === 4 ? value.replace(/[\da-f]/gi, "$&$&") : value).toUpperCase() as Hex;
 }
 
+// 先辨識行內程式碼和跳脫。分隔符內側不可留白，也不跨行或跨另一個 $。
+const formula = /\\\$|\$\$(?![\s$])(?:\\[^\r\n]|[^$\\\r\n])+(?<!\s)\$\$|(?<!\$)\$(?![\s$])(?:\\[^\r\n]|[^$\\\r\n])+(?<!\s)\$(?!\$)/g;
+
+export function mathText(run: Run) {
+  if (run.math === "display") return run.text.slice(2, -2);
+  if (run.math === "inline") return run.text.slice(1, -1);
+  return run.text === "\\$" ? "$" : run.text;
+}
+
+// 編輯器與匯出保留公式原文，只跳脫一般文字。
+export function escapeOutsideMath(text: string, escape: (part: string) => string) {
+  if (!text.includes("$")) return escape(text);
+  let result = "";
+  let pos = 0;
+  for (const m of text.matchAll(new RegExp("`[^`]*`|" + formula.source, "g"))) {
+    const raw = m[0];
+    result += escape(text.slice(pos, m.index));
+    // 匯出檔不得夾帶 HTML、Markdown 連結或圖片。
+    result += raw.startsWith("`") || /[<\[\]`@]|:\/\//.test(raw) ? escape(raw) : raw;
+    pos = m.index + raw.length;
+  }
+  return result + escape(text.slice(pos));
+}
+
 // 一次只處理一行。只有成對的星號才套格式；未閉合的符號留在原位。
 // 先取出不支援的行內語法，避免解析連結標籤或程式碼裡的星號。
 function parseRuns(source: string, color?: Color): Run[] {
-  const tokens =
+  const markup =
     /\\([\\*{}-]|#{1,3}(?= )|>(?= )|\d(?=\d{0,8}\. ))|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<[^>]*>|\{([紅藍綠]|#[\da-fA-F]{6})\|((?:\\.|[^{}\\])+)\}|(\*+)/g;
+  const tokens = source.includes("$") ? new RegExp(markup.source + "|(" + formula.source + ")", "g") : markup;
   const runs: Run[] = [];
   const open: { size: number; index: number }[] = [];
   function add(text: string) {
@@ -58,7 +83,14 @@ function parseRuns(source: string, color?: Color): Run[] {
   let pos = 0;
   for (const m of source.matchAll(tokens)) {
     add(source.slice(pos, m.index));
-    if (m[1]) add(m[1]);
+    if (m[5]) {
+      if (m[5] === "\\$") add(m[5]);
+      else {
+        // 色彩標記的內容會額外跳脫反斜線與大括號。
+        const text = color ? m[5].replace(/\\([\\*{}])/g, "$1") : m[5];
+        runs.push({ text, color, math: text.startsWith("$$") ? "display" : "inline" });
+      }
+    } else if (m[1]) add(m[1]);
     else if (m[2] && !color) runs.push(...parseRuns(m[3], m[2] as Color));
     else if (m[4] && m[4].length <= 6) {
       let count = m[4].length;
@@ -240,7 +272,8 @@ export function serializeNote(lines: Line[]): string {
           if (color) content += "{" + color + "|";
           current = color;
         }
-        const escaped = text.replace(/[\\*{}]/g, "\\$&");
+        const escape = (part: string) => part.replace(/[\\*{}]/g, "\\$&");
+        const escaped = color ? escape(text) : escapeOutsideMath(text, escape);
         const stars = (bold ? "**" : "") + (italic ? "*" : "");
         content += stars + escaped + stars;
       }
@@ -252,7 +285,7 @@ export function serializeNote(lines: Line[]): string {
 
 // 預覽去掉區塊語法，不改儲存、搜尋與編輯器的純文字判斷。
 export function notePreview(body: string) {
-  const text = (runs: Run[]) => runs.map(r => r.text).join("");
+  const text = (runs: Run[]) => runs.map(mathText).join("");
   return parseNoteBlocks(body).flatMap(block => {
     if (block.kind === "divider") return [];
     if (block.kind === "line") return [text(block.line.runs)];

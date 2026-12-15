@@ -1,4 +1,5 @@
 import {
+  mathText,
   listPrefixInfo,
   normalizeHex,
   parseNoteBlocks,
@@ -8,6 +9,7 @@ import {
   type Run,
   type TableAlign,
 } from "@/lib/notes/format";
+import { Formula } from "./Formula";
 import { readable, type Background } from "@/lib/notes/contrast";
 
 export const ink: Record<Preset, string> = {
@@ -84,9 +86,11 @@ function alignClass(align: TableAlign) {
 }
 
 function renderRuns(runs: Run[], bg?: Background | null) {
-  return runs.map(({ text, bold, italic, color }, j) => {
+  return runs.map((run, j) => {
+    const { text, bold, italic, color, math } = run;
     const attrs = color && noteInk(color, bg);
-    const content = italic ? <em>{text}</em> : text;
+    const value = math ? <Formula raw={text} tex={mathText(run)} display={math === "display"} /> : mathText(run);
+    const content = italic ? <em>{value}</em> : value;
     return (
       <span
         key={j}

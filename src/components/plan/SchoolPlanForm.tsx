@@ -56,6 +56,7 @@ interface SchoolPlanFormProps {
   activeSchoolCount: number;
   /** 由 server 傳入台北今日 YYYY-MM-DD */
   todayIso: string;
+  empty?: boolean;
   tableUnavailable?: boolean;
 }
 
@@ -90,6 +91,7 @@ function SchoolPlanFormInner({
   existingPlan,
   activeSchoolCount,
   todayIso,
+  empty,
   tableUnavailable = false,
 }: SchoolPlanFormProps) {
   const router = useRouter();
@@ -129,6 +131,10 @@ function SchoolPlanFormInner({
   const [dateError, setDateError] = useState<string | undefined>(undefined);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const errorSummary = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitError) errorSummary.current?.focus();
+  }, [submitError]);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -271,7 +277,11 @@ function SchoolPlanFormInner({
         title: cleanTitle,
         examDate,
         scope,
-      });
+      }).catch(() => null);
+      if (!res) {
+        setSubmitError("連線中斷，無法確認是否已儲存。請先另開目標頁核對，再決定是否重送");
+        return;
+      }
       if (!res.ok) {
         setSubmitError(res.reason);
         return;
@@ -324,7 +334,11 @@ function SchoolPlanFormInner({
           </Notice>
         )}
 
-        {submitError && <Notice tone="incorrect">{submitError}</Notice>}
+        {submitError && (
+          <div ref={errorSummary} tabIndex={-1} role="alert">
+            <Notice tone="incorrect" action={<LinkButton href="/plan?tab=school" target="_blank" rel="noopener" variant="plain">另開目標頁</LinkButton>}>{submitError}</Notice>
+          </div>
+        )}
 
         <Card className="space-y-6">
           {/* 1. 科目（11 個分章科目） */}
@@ -587,7 +601,7 @@ function SchoolPlanFormInner({
             )}
 
             <div className="flex flex-wrap items-center justify-end gap-3">
-              <LinkButton href="/plan?tab=school" variant="plain" size="lg">
+              <LinkButton href={empty ? "/me" : "/plan?tab=school"} variant="plain" size="lg">
                 {isEdit ? "返回目標頁" : "取消"}
               </LinkButton>
               <Button type="submit" variant="primary" size="lg" loading={pending}>

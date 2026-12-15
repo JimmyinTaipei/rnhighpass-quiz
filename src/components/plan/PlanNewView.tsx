@@ -1,5 +1,6 @@
 "use client";
 
+import { useRegisterBackOverride } from "@/components/shell/BackOverride";
 import { useState } from "react";
 import { NationalPlanForm } from "@/components/plan/NationalPlanForm";
 import { SchoolPlanForm } from "@/components/plan/SchoolPlanForm";
@@ -9,6 +10,7 @@ import type { NationalPlan, PlanKind, SchoolPlan } from "@/lib/plans";
 import type { Chapter, Subject } from "@/lib/types";
 
 interface PlanNewViewProps {
+  empty: boolean;
   initialKind: PlanKind;
   editSchoolPlanId: string | null;
   existingNationalPlan: NationalPlan | null;
@@ -26,6 +28,7 @@ interface PlanNewViewProps {
  * - 帶 ?kind=national|school 時直接切到對應模式（供 A-2 首次進站三選一與目標頁連結使用）
  */
 export function PlanNewView({
+  empty,
   initialKind,
   editSchoolPlanId,
   existingNationalPlan,
@@ -36,6 +39,7 @@ export function PlanNewView({
   todayIso,
   tableUnavailable,
 }: PlanNewViewProps) {
+  useRegisterBackOverride(empty ? { href: "/me", label: "我的" } : null);
   const isEditingSchool = Boolean(editSchoolPlanId);
   const [kind, setKind] = useState<PlanKind>(isEditingSchool ? "school" : initialKind);
   const hasExistingNational = existingNationalPlan !== null;
@@ -80,14 +84,16 @@ export function PlanNewView({
         </div>
       )}
 
-      {kind === "national" ? (
+      {!isEditingSchool && <div hidden={kind !== "national"}>
         <NationalPlanForm
           existingPlan={existingNationalPlan}
           todayIso={todayIso}
           tableUnavailable={tableUnavailable}
         />
-      ) : (
+      </div>}
+      <div hidden={kind !== "school"}>
         <SchoolPlanForm
+          empty={empty}
           subjects={subjects}
           chapters={chapters}
           existingPlan={existingSchoolPlan}
@@ -96,7 +102,7 @@ export function PlanNewView({
           todayIso={todayIso}
           tableUnavailable={tableUnavailable}
         />
-      )}
+      </div>
     </main>
   );
 }

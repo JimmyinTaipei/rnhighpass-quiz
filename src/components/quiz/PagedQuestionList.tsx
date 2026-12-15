@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { Tabs } from "@/components/ui/controls";
 import { Button, FOCUS, Select } from "@/components/ui/primitives";
 import { QuestionCard, type QuestionCardProps } from "@/components/quiz/QuestionCard";
@@ -124,6 +125,7 @@ export function PagedQuestionList({
   const [{ group, pageSize, mountedIds }, setPagination] = useState(() =>
     showGroup(items, clampGroup(initialGroup, items.length, DEFAULT_PAGED_PAGE_SIZE), DEFAULT_PAGED_PAGE_SIZE),
   );
+  const wide = useMediaQuery("(min-width: 40rem)");
   const groupCount = Math.max(1, Math.ceil(items.length / pageSize));
   const [gridOpen, setGridOpen] = useState(false);
   const [statuses, setStatuses] = useState<Record<string, QuestionStatus>>(initialStatuses ?? {});
@@ -241,6 +243,7 @@ export function PagedQuestionList({
               <Tabs
                 label={label}
                 idPrefix="qgroup"
+                panelId="qgroup-panel"
                 className="hidden min-w-0 flex-1 sm:block"
                 tabs={tabs}
                 value={String(group)}
@@ -343,9 +346,10 @@ export function PagedQuestionList({
       </div>
 
       <div
-        role={groupCount > 1 ? "tabpanel" : undefined}
-        id={groupCount > 1 ? `qgroup-panel-${group}` : undefined}
-        aria-labelledby={groupCount > 1 ? `qgroup-${group}` : undefined}
+        role={groupCount > 1 ? wide ? "tabpanel" : "region" : undefined}
+        aria-label={!wide && groupCount > 1 ? `第 ${group} 組，第 ${groupLabel(group, items.length, pageSize)} 題` : undefined}
+        id={groupCount > 1 ? "qgroup-panel" : undefined}
+        aria-labelledby={wide && groupCount > 1 ? `qgroup-${group}` : undefined}
       >
         {items.map((item, index) => (
           mountedIds.has(item.id) && (
@@ -365,12 +369,12 @@ export function PagedQuestionList({
         <div className="mt-2 flex justify-between gap-2 pb-16 md:pb-0">
           {group > 1 && (
             <Button size="lg" icon={ChevronLeft} className="px-3 sm:px-6" onClick={() => select(group - 1, null)}>
-              上一組（{groupLabel(group - 1, items.length, pageSize)}）
+              上一組<span className="sr-only sm:not-sr-only">（{groupLabel(group - 1, items.length, pageSize)}）</span>
             </Button>
           )}
           {group < groupCount ? (
             <Button size="lg" iconEnd={ChevronRight} className="ml-auto px-3 sm:px-6" onClick={() => select(group + 1, null)}>
-              下一組（{groupLabel(group + 1, items.length, pageSize)}）
+              下一組<span className="sr-only sm:not-sr-only">（{groupLabel(group + 1, items.length, pageSize)}）</span>
             </Button>
           ) : (
             <Button variant="plain" size="lg" className="px-3 sm:px-6" onClick={() => select(1, null)}>

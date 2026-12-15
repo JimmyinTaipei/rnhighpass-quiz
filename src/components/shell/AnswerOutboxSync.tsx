@@ -281,7 +281,7 @@ export function AnswerOutboxSync() {
       <div
         role="status"
         aria-live="polite"
-        className="fixed right-4 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 rounded-card border border-line bg-card px-3.5 py-2 shadow-pop lg:bottom-4"
+        className="order-first flex items-center gap-3 rounded-card border border-line bg-card px-3.5 py-2 shadow-pop"
       >
         <span className="flex items-center gap-1.5 text-meta font-medium text-incorrect-ink">
           <AlertCircle size={16} aria-hidden className="shrink-0" />

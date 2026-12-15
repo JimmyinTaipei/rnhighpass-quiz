@@ -1,5 +1,6 @@
 "use client";
 
+import { FloatingItem } from "@/components/shell/FloatingItem";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ChevronRight } from "lucide-react";
 import { AnswerSheet, type AnswerSheetCell } from "@/components/mock-exam/AnswerSheet";
@@ -263,7 +264,7 @@ export function WrongQuestionList({
                           aria-hidden
                           className={cn("shrink-0 text-ink-muted transition-transform duration-(--dur-fast)", isOpen && "rotate-90")}
                         />
-                        <span className="shrink-0 font-semibold tabular-nums text-blue-accent">[{number}]</span>
+                        <span className="shrink-0 font-semibold tabular-nums text-ink-strong">[{number}]</span>
                         <span className="min-w-0 flex-1 truncate text-ink-strong">{stemPreview(q.stem)}</span>
                         {isMarkedItem(item) && (
                           <Badge tone="warning" className="hidden shrink-0 sm:inline-flex">
@@ -353,13 +354,15 @@ export function WrongQuestionList({
 
       {/* 捲離答案方格後，右下浮一顆「答案表」（疊在「回到頂端」上方，兩顆不重疊） */}
       {reviewItems.length > 0 && !sheetVisible && (
+        <FloatingItem>
         <button
           type="button"
           onClick={backToSheet}
-          className="fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem)+3.25rem)] z-30 inline-flex h-11 items-center gap-1.5 rounded-full border border-line bg-card/90 px-4 text-ui font-medium text-blue-accent shadow-pop backdrop-blur-xl transition-colors duration-(--dur-fast) hover:bg-hover md:right-(--desktop-float-right,1.5rem) md:bottom-20"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full border border-line bg-card px-4 text-ui font-medium text-ink-strong shadow-pop backdrop-blur-xl transition-colors duration-(--dur-fast) hover:bg-hover"
         >
           <ArrowUp size={16} aria-hidden /> 答案表
         </button>
+        </FloatingItem>
       )}
     </>
   );

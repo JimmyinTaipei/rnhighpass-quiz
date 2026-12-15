@@ -3,8 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, LayoutGrid, List } from "lucide-react";
 import { VIEW_MODES, type ViewMode } from "@/lib/view-mode";
-import { pillGray, pillSubjectSoft } from "@/lib/ui";
-import { cn } from "@/lib/utils";
+import { Segmented } from "@/components/ui/controls";
+import { buttonClass } from "@/components/ui/primitives";
 
 const VIEW_LABELS: Record<ViewMode, { label: string; shortLabel: string; Icon: typeof List }> = {
   // 2026-12-04 改名：它是各節考頻＋對到的知識頁＋練這節，不是「地圖」
@@ -54,30 +54,24 @@ export function ViewControls({
   };
 
   return (
-    <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+    <div className="@container/controls flex w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
       {modes.length > 1 && (
-        <div className="segmented" data-tone="subject">
-          {modes.map((mode) => {
+        <Segmented<ViewMode>
+          label="章節檢視"
+          value={view}
+          onChange={mode => update({ view: mode === defaultView ? null : mode })}
+          options={modes.map(mode => {
             const { label, shortLabel, Icon } = VIEW_LABELS[mode];
-            const active = view === mode;
-            return (
-              <button
-                key={mode}
-                onClick={() => update({ view: mode === defaultView ? null : mode })}
-                aria-pressed={active}
-                aria-label={label}
-                className="flex items-center gap-1"
-              >
-                <Icon size={14} aria-hidden />
-                <span className="sm:hidden">{shortLabel}</span>
-                <span className="max-sm:hidden">{label}</span>
-              </button>
-            );
+            return { value: mode, label: <span className="flex items-center gap-1">
+              <Icon size={14} aria-hidden />
+              <span aria-hidden className="@lg/controls:hidden">{shortLabel}</span>
+              <span className="sr-only @lg/controls:not-sr-only">{label}</span>
+            </span> };
           })}
-        </div>
+        />
       )}
 
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex max-w-full flex-wrap items-center gap-2">
         {children}
 
         {/* 考點總覽不直接顯示題目，這個開關沒有作用 */}
@@ -86,13 +80,13 @@ export function ViewControls({
             onClick={() => update({ reveal: reveal ? null : "1" })}
             aria-pressed={reveal}
             aria-label="直接顯示答案"
-            className={cn(reveal ? pillSubjectSoft : pillGray, "max-sm:px-2.5")}
+            className={buttonClass({ variant: reveal ? "soft" : "gray" })}
             // 講清楚為什麼這個開關不會影響錯題本
             title="開啟後直接顯示答案與詳解，且不會記錄作答、不收錄錯題本"
           >
             <Eye size={14} aria-hidden />
-            <span className="sm:hidden">答案</span>
-            <span className="max-sm:hidden">直接顯示答案</span>
+            <span className="@lg/controls:hidden">答案</span>
+            <span className="hidden @lg/controls:inline">直接顯示答案</span>
           </button>
         )}
 

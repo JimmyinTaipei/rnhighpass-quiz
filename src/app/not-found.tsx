@@ -7,6 +7,7 @@ export default function NotFound() {
   const showSearch = !isMockOnly();
 
   return (
+    <div data-ui={showSearch ? "apple" : undefined} className="flex flex-1 bg-page text-ink">
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-3 px-4 py-16 text-center">
       <p className="text-5xl font-bold text-muted">404</p>
       <h1 className="text-xl font-bold text-strong">找不到這個頁面</h1>
@@ -22,5 +23,6 @@ export default function NotFound() {
         </LinkButton>
       </div>
     </main>
+    </div>
   );
 }

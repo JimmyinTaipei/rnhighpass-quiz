@@ -31,16 +31,19 @@ const DEMO_QUESTION: Question = {
   ref: null,
 };
 
-export function DemoNotes({ state, children }: { state: string; children?: ReactNode }) {
-  const id = "105-1_BM_001";
+export function DemoNotes({ state, children, questionId }: { state: string; children?: ReactNode; questionId?: string }) {
+  const id = questionId ?? "105-1_BM_001";
+  const bodies = state === "latex"
+    ? ["**換氣過度**\n比較二氧化碳（$CO_2$）與氧氣（$O_2$），注意題目問的是「何者錯誤」\n\n| 氣體 | 分壓記號 |\n| --- | --- |\n| $CO_2$ | $PaCO_2$ |\n| $O_2$ | $PaO_2$ |"]
+    : sample;
   const notes = ["empty", "guest", "quiz"].includes(state)
     ? []
-    : sample.map((body, i) => ({
+    : bodies.map((body, i) => ({
         body,
         id: String(i + 1),
         target_type: "question" as const,
         target_id: id,
-        subject: "01_生解",
+        subject: state === "latex" ? null : "01_生解",
         created_at: 1797082200000 + i * 3600000,
         updated_at: 1797082200000 + i * 3600000,
       }));
