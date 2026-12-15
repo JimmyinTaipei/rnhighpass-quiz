@@ -52,7 +52,7 @@
 1. **清空更新紀錄**：`src/data/changelog.ts` 的舊項目全部刪掉，只留一筆「正式上線」（使用者 12-08 決定；更新橫條會對回訪的人顯示這一筆）
 2. **確認筆記與 AI 公開狀態**：
    - 個人筆記四種來源（`question`、`kb`、`table`、`free`）已於 `7dcd4065` 正式公開；題目 AI（`AI_PUBLIC`、`AI_SCOPE_PUBLIC.question`）與 `CSP_ENFORCE = true` 已核准於下一個版本提前開啟
-   - 知識庫／表格 AI 與螢光筆未驗收前維持 `false`
+   - 知識庫／表格 AI 與螢光筆未驗收前維持 `false`（12-15 使用者拍板：發布時先不開，修好並由 Astra 重測後再開）
 3. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
 4. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：
    - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
