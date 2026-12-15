@@ -10,12 +10,12 @@
 | 項目 | 狀態 |
 |---|---|
 | 發布日 | **目標 2027-01-01**；保留既有 **12/20 功能凍結**（12/20 後使用者或測試者提出的新功能與改善由 A 另行確認安排） |
-| 線上版本 | **decd8b08**（12-15 凌晨：**題目 AI 問答正式公開** `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`、`CSP_ENFORCE = true` 強制模式預覽與正式站均 0 違規；**第五階段知識庫與表格 AI `U2-c0`～`U2-c4` 全部上線 DEV**，`kb`/`table` AI 與 `highlight` 維持 `false`）；前一版 f21c1e8f。更早的版本串見封存檔 |
-| main 已合併、未部署 | **線 1 P1＋P2**（`1f3a2701`：AI 逾時、筆記防丟稿、作答返回與條件刷新）＋**C-2 抽查 #1–#34**（`9314d9fa`：25 篇知識頁修正）；可部署，等硬碟 ≥ 9 GB |
-| 等 A 審、合併 | 無（C-2 64 條清單 12-15 週二 Opus 複核） |
+| 線上版本 | **c002f542**（12-15：線 1 P1＋P2＝AI 逾時、筆記防丟稿與失敗復原、作答返回與答題後才刷新；C-2 抽查 #1–#34 共 25 篇知識頁修正）；前一版 decd8b08（題目 AI 公開、`CSP_ENFORCE = true`；`kb`/`table` AI 與 `highlight` 仍只在 DEV）。更早的版本串見封存檔 |
+| main 已合併、未部署 | 更新紀錄 12-15 一筆（`src/data/changelog.ts`，下次部署帶上） |
+| 等 A 審、合併 | 無 |
 | 發布前檢查 | 第三節 1～5 項尚未指定負責人，其中隱私頁已併入 1A（清單在 [checklist](specs/checklist.md) 第三節） |
-| 硬碟空間 | 約 **9.1 GiB（9.8 GB）**（已移除全部暫存 worktree 與建置快取） |
-| 製作中 | 待 12-15 Opus 覆核 C-2 64 條並接手 4A～4C 第二梯次（`audit-3-rwd-a11y`、`audit-4-flows`） |
+| 硬碟空間 | 約 **11 GiB**（12-15 部署前使用者清理；部署後已刪 `.next`／`.open-next`） |
+| 製作中 | Astra 線 2（P3 登入與目標→P4 RWD 與無障礙）、線 3（P5 資料庫方案）；C-2 抽查 #35–#64（分支 `opus-c2-review`）；規格 [pre-freeze-fixes](specs/pre-freeze-fixes.md)，測試 [e3-分階段測試](specs/e3-分階段測試.md) |
 | 正式網址 | `quiz.rnhighpass.com`；封測期間 noindex（第四節發布當天拿掉） |
 | 資料庫 | Supabase 18 MB（上限 500 MB），migration 到 0028；筆記在 D1、AI 不經伺服器，都不增加 Supabase 用量（[capacity-tiers](specs/capacity-tiers.md)） |
 | 已上線的大項 | S1 題目靜態化、D 線國考模式、R1–R3 總檢查與修正、W1 錯題標記、作答事件化（0028）、U1 個人筆記與 U2a AI 問答（dev mode）、G-1 訪客臨時測驗、39 疾病索引、F-1 整卷作答方式 |

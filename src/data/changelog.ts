@@ -42,6 +42,28 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-15",
+    date: "2026-12-15",
+    items: [
+      {
+        text: "題目「問 AI」開放：登入後用自己的 Gemini 金鑰，在題目的筆記分頁請 AI 解釋，回答可以存進筆記",
+        href: "/guide/ai-key",
+      },
+      {
+        text: "AI 回答等太久會自動停止並告訴你原因，不會卡住下一次提問；筆記寫到一半換頁會先提醒你儲存",
+        href: "/favorites?tab=notes",
+      },
+      {
+        text: "做完題目回到錯題管理、考試目標、刷題時，數字會自動更新；錯題重做結束按返回，會回到原本的篩選",
+        href: "/mistakes",
+      },
+      {
+        text: "修正 25 篇知識頁的劑量、數值與來源（藥理、急救、內分泌、產兒等），每一處都附上可查證的出處",
+        href: "/learn",
+      },
+    ],
+  },
+  {
     id: "2026-12-14-c",
     date: "2026-12-14",
     items: [
