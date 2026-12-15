@@ -12,14 +12,14 @@
 | 發布日 | **目標 2027-01-01**；保留既有 **12/20 功能凍結**（12/20 後使用者或測試者提出的新功能與改善由 A 另行確認安排） |
 | 線上版本 | **7307bdd5**（12-15：線 2 P3 登入回跳與目標、P4 RWD 與無障礙、P6 筆記與 AI 公式 KaTeX（字母正體）、12-15 更新紀錄）；Supabase **0030** 已套用（A05 同日重做連對不再多算；正式庫另有其他對話套用的 0029_site_health）；前一版 c002f542（線 1＋C-2 #1–#34）。更早的版本串見封存檔 |
 | main 已合併、未部署 | 無 |
-| 等 A 審、合併 | 無 |
-| 發布前檢查 | 第三節 1～5 項尚未指定負責人，其中隱私頁已併入 1A（清單在 [checklist](specs/checklist.md) 第三節） |
-| 硬碟空間 | 約 **8 GiB**（12-15 部署後已刪 `.next`／`.open-next`；下次部署前需清到 ≥ 9 GB） |
-| 製作中 | C-2 抽查 #35–#64（分支 `opus-c2-review`）；E3 分階段測試可全面開始，見 [e3-分階段測試](specs/e3-分階段測試.md)；A03（發布後）、A04（發布後首個維護窗口）見 [P5 報告](specs/reports/report-db-a03-a05.md) |
+| 等 A 審、合併 | 無（Astra `astra-4b-fixes` 送出後在這裡） |
+| 發布前檢查 | checklist 第三節 1～7 項：1～4 待指定負責人（隱私頁已併入 1A）；5 4B 必修交 Astra；6 B04 Cloudflare 流量限制由使用者設；7 發布後項目（清單在 [checklist](specs/checklist.md) 第三節） |
+| 硬碟空間 | 約 **7 GiB**（12-15 晚；下次部署前需清到 ≥ 9 GB） |
+| 製作中 | Astra 4B 發布前必修（交辦第 10 節）；Neon E3-0 螢光筆＋知識／表格 AI 實測；C-2 抽查 #35–#64（分支 `opus-c2-review`，使用者晚點用 Opus xhigh）；E3 其餘階段見 [e3-分階段測試](specs/e3-分階段測試.md)（E3-1／4／8 未登入部分已由 Astra 自動化完成）；A03（發布後）、A04（發布後首個維護窗口）見 [P5 報告](specs/reports/report-db-a03-a05.md) |
 | 正式網址 | `quiz.rnhighpass.com`；封測期間 noindex（第四節發布當天拿掉） |
-| 資料庫 | Supabase 18 MB（上限 500 MB），migration 到 0028；筆記在 D1、AI 不經伺服器，都不增加 Supabase 用量（[capacity-tiers](specs/capacity-tiers.md)） |
+| 資料庫 | Supabase 18 MB（上限 500 MB），migration 到 0030（0029 網站存活檢查、0030 A05 連對修正，12-15）；筆記在 D1、AI 不經伺服器，都不增加 Supabase 用量（[capacity-tiers](specs/capacity-tiers.md)） |
 | 已上線的大項 | S1 題目靜態化、D 線國考模式、R1–R3 總檢查與修正、W1 錯題標記、作答事件化（0028）、U1 個人筆記與 U2a AI 問答（dev mode）、G-1 訪客臨時測驗、39 疾病索引、F-1 整卷作答方式 |
-| 交辦方式 | Opus 規劃審核；內容交 Neon high；Duet 修正規劃交 Neon，其餘程式交 Codex Astra（最高 high）；提示詞在 [交辦提示詞](specs/交辦提示詞.md) |
+| 交辦方式 | Opus 規劃審核，可小改文案／文件／單行設定；程式主力交 Codex Astra（最高 high）；Neon 暫緩只留 1～2 個 high；C-2 交 Opus xhigh；提示詞在 [交辦提示詞](specs/交辦提示詞.md) |
 
 ## 二、接下來（依序）
 
@@ -28,7 +28,7 @@
 | # | 什麼時候 | 誰 | 做什麼 | 狀態 |
 |---|---|---|---|---|
 | 4 | ✅ 完成 | A＋使用者 | **第一階段 `L-2` 結案＋題目 AI 正式公開**：已於 `decd8b08` 開啟 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`、`CSP_ENFORCE = true`（預覽站 Chrome 0 違規）；個人筆記四種來源已於 `7dcd4065` 公開；第四階段螢光筆與第五階段知識／表格 AI 皆已上線 DEV | ✅ |
-| 7 | 現在可開 | A → Astra high → Neon medium | **發布前深度檢測 1A～1C**（只記錄，[交辦提示詞](specs/交辦提示詞.md) 第 1A～1C 節；另補跑 `check-links.mjs`）→ 修 → **E-3 操作走查**（含全新帳號與 UT 回歸）→ 修 | ⬜ |
+| 7 | 進行中 | A → Astra → Neon／Duet／Muse | 深度檢測 4A～4C 與凍結前修正線 1～3 已部署（`7307bdd5`）；4B 安全檢查已審，必修交 Astra；**E-3 分階段測試**進行中（[e3-分階段測試](specs/e3-分階段測試.md)）→ 修 | 🔄 |
 | 8 | 12/20 | A | **功能凍結**（保留原規定；12/20 後新需求／改善與第四、五階段 DEV 製作由 A 另行確認安排） | ⬜ |
 | 9 | 凍結後／不擋發布 | 待派（DEV 驗收） | **筆記第四階段**（`K3-b0`～`b4` 知識庫螢光筆，待拍板 `0003`）與 **第五階段**（`U2-c0`～`c4` 知識庫與表格 AI，提前 DEV 製作驗收、可延後公開） | ⬜ |
 | 10 | 2027-01-01 目標 | 使用者＋A | **正式發布**（依第三節清單；依各階段驗收結果開啟對應 `NOTES_SCOPE_PUBLIC`／`AI_SCOPE_PUBLIC`） | ⬜ |
