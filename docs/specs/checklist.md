@@ -199,17 +199,17 @@
 
 > （2026-12-15 A：已部署 `c002f542`，合併 `1f3a2701`，A 獨立審查通過；回報已刪，見 git 歷史）
 
-- [ ] **P3 `astra-f2-login-plan`**（線 2，Astra medium）：B06、B11～B15、B21、R7-02 送分標示
+- [x] **P3 `astra-f2-login-plan`**（線 2，Astra medium）：B06、B11～B15、B21、R7-02 送分標示
 
-> （2026-12-15 C：待審，分支 astra-f2-login-plan，commit a87e922b，卡在 A 獨立審查→ A 12-15 審過，已合併 main `a439719e`，待部署）
+> （2026-12-15 C：待審，分支 astra-f2-login-plan，commit a87e922b，卡在 A 獨立審查→ A 12-15 審過，已合併 main `a439719e`，12-15 部署 `7307bdd5`）
 
-- [ ] **P4 `astra-f2-rwd-a11y`**（線 2，接 P3）：C03～C09、C11、C14、C15、B22、R6-05、R7-04／05、R7 視覺小項
+- [x] **P4 `astra-f2-rwd-a11y`**（線 2，接 P3）：C03～C09、C11、C14、C15、B22、R6-05、R7-04／05、R7 視覺小項
 
-> （2026-12-15 C：待審，分支 astra-f2-rwd-a11y，commit bf0089e4，卡在 自審後待 A 抽查→ A 12-15 審過，已合併 main `a439719e`，待部署）
+> （2026-12-15 C：待審，分支 astra-f2-rwd-a11y，commit bf0089e4，卡在 自審後待 A 抽查→ A 12-15 審過，已合併 main `a439719e`，12-15 部署 `7307bdd5`）
 
-- [ ] **P6 `astra-f2-latex`**（線 2，接 P4）：筆記與 AI 回答支援 `$...$`（KaTeX）、提示詞改用 `$...$`（12-15 使用者要求；A 依使用者決定把公式字母改正體 `formula.css`）
+- [x] **P6 `astra-f2-latex`**（線 2，接 P4）：筆記與 AI 回答支援 `$...$`（KaTeX）、提示詞改用 `$...$`（12-15 使用者要求；A 依使用者決定把公式字母改正體 `formula.css`）
 
-> （2026-12-15 C：待審，分支 astra-f2-latex，commit 888ba639，卡在 自審後待 A 抽查→ A 12-15 審過，已合併 main `a439719e`，待部署）
+> （2026-12-15 C：待審，分支 astra-f2-latex，commit 888ba639，卡在 自審後待 A 抽查→ A 12-15 審過，已合併 main `a439719e`，12-15 部署 `7307bdd5`）
 
 - [ ] **P5 `astra-db-a03-a05`**（線 3，Astra high，只出方案）：A03、A04、A05。12-15 A 審過並合併 main（未套用）。正式庫已有 `0029_site_health`（另一個對話建立、已套用；檔案在 main 未 commit），A05 草稿改號 `0030_unsure_streak.sql`
    1. [x] A05 同日重做連對多算：0030 已於 12-15 套用正式 Supabase（套用前確認正式定義＝0028，權限不變；回復用 `rollback_0030_unsure_streak.sql`）
