@@ -56,6 +56,7 @@ export default async function NewPlanPage(props: PageProps<"/plan/new">) {
 
   return (
     <PlanNewView
+      userId={user.id}
       empty={!existingNationalPlan && !plansResult.archivedNational.length && !allUserSchools.length}
       initialKind={initialKind}
       editSchoolPlanId={editSchoolPlanId}

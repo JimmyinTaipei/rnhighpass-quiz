@@ -20,18 +20,29 @@ function notify() {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(CHANGED));
 }
 
-export function clearKey(storage?: Pick<Storage, "removeItem"> | null) {
+export const AI_CLEANUP_WARNING = "這台裝置可能還留有 AI 金鑰或問答，請清除此網站資料";
+
+export function clearKeyAndCaches(storage?: Pick<Storage, "removeItem"> | null) {
+  const owner = storage === undefined ? entry()?.uid : undefined;
+  let keyCleared = false;
   try {
     const target = storage === undefined ? localStorage : storage;
-    const owner = storage === undefined ? entry()?.uid : undefined;
-    target?.removeItem(KEY);
-    target?.removeItem(CONFIRMED);
-    clearAllReplyCaches(target, owner);
-    if (storage === undefined) notify();
-    return true;
+    if (target) {
+      target.removeItem(KEY);
+      target.removeItem(CONFIRMED);
+      keyCleared = true;
+    }
   } catch {
-    return false;
+    // 仍需獨立嘗試清除問答
   }
+  const cachesCleared = clearAllReplyCaches(storage, owner);
+  if (storage === undefined) notify();
+  return { keyCleared, cachesCleared };
+}
+
+export function clearKey(storage?: Pick<Storage, "removeItem"> | null) {
+  const result = clearKeyAndCaches(storage);
+  return result.keyCleared && result.cachesCleared;
 }
 
 export function storeKey(uid: string, value: string) {
@@ -69,7 +80,7 @@ function entry(): Entry | null {
 export function reconcileKey(uid: string | null, previous?: string) {
   const record = entry();
   if (previous && record && record.uid !== previous) return;
-  if (!uid || record?.uid !== uid) clearKey();
+  if (!uid || record?.uid !== uid) return clearKeyAndCaches();
 }
 export function readKey(uid: string) {
   const record = entry();

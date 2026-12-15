@@ -8,6 +8,7 @@
 export const ACCOUNT_CHANGED_REASON = "account_changed" as const;
 export const NOT_LOGGED_IN_REASON = "not_logged_in" as const;
 
+export const ACCOUNT_CHANGED_FORM_COPY = "登入帳號已變更，請切回原帳號再送出";
 export const ACCOUNT_CHANGED_DELETE_COPY = "登入帳號已變更，請重新整理後再操作";
 export const ACCOUNT_CHANGED_ANSWER_COPY = "登入帳號已變更，這次作答會在原帳號重新登入後補送";
 export const ACCOUNT_CHANGED_NOTE_COPY = "登入帳號已變更，草稿已保留在畫面。請先複製內容，或切回原帳號後再儲存";
@@ -58,12 +59,12 @@ export function verifyExpectedSubmitUser(
 }
 
 /**
- * 個人筆記寫入／轉存／讀取的帳號核對（A01）：
+ * 個人表單與筆記寫入／轉存／讀取的帳號核對：
  * - 伺服器未登入 → not_logged_in
  * - 缺少預期帳號或與目前登入帳號不符 → account_changed（不寫入，保留草稿）
  * - 實際 SQL 一律只採伺服器認證的 userId
  */
-export function verifyExpectedNoteUser(
+export function verifyExpectedFormUser(
   actualUserId: string | null | undefined,
   expectedUserId: string | null | undefined,
 ): AccountGuardResult {
@@ -75,6 +76,8 @@ export function verifyExpectedNoteUser(
   }
   return { ok: true, userId: actual };
 }
+
+export const verifyExpectedNoteUser = verifyExpectedFormUser;
 
 /**
  * 刪除確認框的錯誤訊息格式化（供 DeleteMyData.tsx 與單元測試共用）。

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Flag } from "lucide-react";
-import { useFavorites } from "@/components/favorites/FavoritesProvider";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Sheet } from "@/components/ui/overlays";
 import { Button, IconButton, Spinner } from "@/components/ui/primitives";
 import type { ReportCategory } from "@/lib/report-fields";
@@ -42,7 +42,7 @@ export function ReportButton({
 }: ReportButtonProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const loggedIn = useFavorites()?.loggedIn ?? null;
+  const viewer = useViewer();
   const openSheet = () => {
     setMounted(true);
     setOpen(true);
@@ -74,7 +74,7 @@ export function ReportButton({
               defaultCategory={defaultCategory}
               categories={categories}
               pagePath={pagePath}
-              loggedIn={loggedIn}
+              userId={viewer.loading ? undefined : viewer.userId}
               onDone={() => setOpen(false)}
             />
           </div>

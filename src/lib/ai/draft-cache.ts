@@ -109,19 +109,37 @@ export function clearAllReplyCaches(
   storage?: Pick<Storage, "removeItem"> & Partial<Pick<Storage, "length" | "key">> | null,
   uid?: string,
 ) {
+  let target;
   try {
-    const target = storage === undefined ? localStorage : storage;
-    if (!target) return;
-    if (uid) target.removeItem(cacheKey(uid));
-    if (typeof target.length === "number" && typeof target.key === "function") {
-      const toRemove: string[] = [];
-      for (let i = 0; i < target.length; i++) {
-        const k = target.key(i);
-        if (k && k.startsWith(PREFIX)) toRemove.push(k);
+    target = storage === undefined ? localStorage : storage;
+  } catch {
+    return false;
+  }
+  if (!target) return false;
+  const keys = new Set<string>();
+  if (uid) keys.add(cacheKey(uid));
+  let ok = true;
+  try {
+    const count = target.length;
+    if (typeof count !== "number" || typeof target.key !== "function") {
+      ok = false;
+    } else {
+      for (let i = 0; i < count; i++) {
+        const key = target.key(i);
+        if (key === null) ok = false;
+        if (key?.startsWith(PREFIX)) keys.add(key);
       }
-      for (const k of toRemove) target.removeItem(k);
     }
   } catch {
-    /* 忽略儲存錯誤 */
+    // 即使無法列舉，仍嘗試移除已知帳號的快取
+    ok = false;
   }
+  for (const key of keys) {
+    try {
+      target.removeItem(key);
+    } catch {
+      ok = false;
+    }
+  }
+  return ok;
 }

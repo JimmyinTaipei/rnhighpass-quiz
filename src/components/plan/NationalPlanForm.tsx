@@ -35,6 +35,7 @@ import { EXAM_GROUP_LABELS, EXAM_GROUP_ORDER, type ExamGroupId } from "@/lib/sub
 import { useViewer } from "@/components/viewer/ViewerProvider";
 
 interface NationalPlanFormProps {
+  userId: string;
   /** 若使用者已有進行中的國考目標，帶入後為修改模式 */
   existingPlan: UserPlan | null;
   /** 由 server 傳入台北今日 YYYY-MM-DD，避免 SSR／CSR 跨日不一致 */
@@ -65,12 +66,14 @@ export function NationalPlanForm(props: NationalPlanFormProps) {
 }
 
 function NationalPlanFormInner({
+  userId,
   existingPlan,
   todayIso,
   tableUnavailable = false,
 }: NationalPlanFormProps) {
   const router = useRouter();
   const viewer = useViewer();
+  const [expectedUserId] = useState(userId);
   const toast = useToast();
   const [pending, startTransition] = useTransition();
 
@@ -156,6 +159,7 @@ function NationalPlanFormInner({
     startTransition(async () => {
       try {
         const result = await saveNationalPlan({
+          expectedUserId,
           planId: existingPlan?.id ?? null,
           examDate,
           scope: currentScope,

@@ -6,6 +6,7 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { setAnswerMarks, submitAnswers } from "@/lib/actions";
 import { flushOutbox, readMarkOutbox, readOutbox } from "@/lib/answer-outbox";
+import { AI_CLEANUP_WARNING } from "@/lib/ai/key-store";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { broadcastAuthUidChanged } from "@/lib/auth-sync";
 import {
@@ -59,12 +60,16 @@ export function LogoutButton({ userId }: { userId?: string | null }) {
       setStatus("idle");
       return;
     }
-    clearLocalActivityOnLogout();
+    const cleanup = clearLocalActivityOnLogout();
     if (shouldClearDeviceAnswers && uid) {
       clearUserDeviceAnswersOnLogout(uid);
     }
     if (uid) {
       broadcastAuthUidChanged(uid, null);
+    }
+    // 私人頁更新身分時會直接重載，先讓使用者確認警告。
+    if (!cleanup.keyCleared || !cleanup.cachesCleared) {
+      window.alert("已登出。" + AI_CLEANUP_WARNING);
     }
     setOpen(false);
     setStatus("idle");

@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const { build } = require("../" + globSync("node_modules/.pnpm/esbuild@*/node_modules/esbuild")[0]);
 const { outputFiles } = await build({
   stdin: {
-    contents: 'export * from "./src/lib/notes/highlights-actions"; export {deleteMyData} from "./src/lib/actions";',
+    contents: 'export * from "./src/lib/notes/highlights-actions"; export {deleteMyData, submitReport} from "./src/lib/actions"; export {saveSchoolPlan, saveNationalPlan} from "./src/lib/plan-actions";',
     resolveDir: process.cwd(),
   },
   write: false, bundle: true, platform: "node", packages: "external",
@@ -20,10 +20,10 @@ const { outputFiles } = await build({
         contents: 'export const DEV_MODE_COOKIE="devmode", getDevMode=async()=>session.dev;',
       }));
       builder.onLoad({ filter: /src\/lib\/data\.ts$/ }, () => ({
-        contents: "export const getCurrentUser=async()=>session.user, getCurrentUserStatus=async()=>null, getAnswerData=async()=>null;",
+        contents: "export const getChapters=async()=>[], getSubject=async()=>null, getCurrentUser=async()=>session.user, getCurrentUserStatus=async()=>null, getAnswerData=async()=>null;",
       }));
       builder.onLoad({ filter: /src\/lib\/supabase-server\.ts$/ }, () => ({
-        contents: "export const createClient=async()=>({auth:{getUser:async()=>({data:{user:session.user}})},rpc:session.rpc});",
+        contents: "export const createClient=async()=>({auth:{getUser:async()=>({data:{user:session.user}})},rpc:session.rpc,from:session.from});",
       }));
     },
   }],
@@ -48,7 +48,7 @@ function setup() {
     },
   };
   const session = {
-    dev: true, user: { id: "a" },
+    binding: () => db, dev: true, user: { id: "a" },
     rpc: async name => {
       assert.equal(name, "delete_my_data");
       return { data: session.user.id, error: null };
@@ -57,7 +57,7 @@ function setup() {
   function device() {
     const mod = { exports: {} };
     function localRequire(name) {
-      if (name === "@opennextjs/cloudflare") return { getCloudflareContext: () => ({ env: { NOTES_DB: db } }) };
+      if (name === "@opennextjs/cloudflare") return { getCloudflareContext: () => ({ env: { NOTES_DB: session.binding() } }) };
       if (name === "next/cache") return { refresh() {}, revalidatePath() {} };
       return require(name);
     }
@@ -160,4 +160,59 @@ test("deleteMyData 本人四表同 batch，關閉功能仍清除，不動別人"
   for (const table of ["notes", "highlights", "note_usage", "note_quota_overrides"])
     assert.equal(env.sql.prepare("SELECT count(*) n FROM " + table + " WHERE user_id='a'").get().n, 0);
   assert.equal(env.sql.prepare("SELECT user_id FROM highlights").get().user_id, "b");
+});
+
+test("production 缺綁定或 context 異常不呼叫 RPC，第二階段失敗可重試", async t => {
+  const previous = process.env.NODE_ENV;
+  t.after(() => {
+    if (previous === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previous;
+  });
+  process.env.NODE_ENV = "production";
+  const env = setup();
+  const binding = env.session.binding;
+  let calls = 0;
+  env.session.rpc = async () => {
+    calls++;
+    env.session.binding = () => undefined;
+    return { data: "a", error: null };
+  };
+  for (const missing of [() => undefined, () => ({}), () => { throw Error(); }]) {
+    env.session.binding = missing;
+    const result = await env.deleteMyData("刪除", "a");
+    assert.equal(result.ok, false);
+    assert.match(result.reason, /尚未刪除/);
+    assert.equal(calls, 0);
+  }
+  env.session.binding = binding;
+  const partial = await env.deleteMyData("刪除", "a");
+  assert.equal(partial.ok, false);
+  assert.match(partial.reason, /目標已刪除.*再按一次/);
+  assert.equal(calls, 1);
+  assert.deepEqual(env.batches, []);
+  env.session.binding = binding;
+  env.session.rpc = async () => ({ data: "a", error: null });
+  assert((await env.deleteMyData("刪除", "a")).ok);
+  assert.deepEqual(env.batches, [4]);
+  env.session.binding = () => ({ ...binding(), batch: async () => [{ success: true }] });
+  assert.equal((await env.deleteMyData("刪除", "a")).ok, false);
+  process.env.NODE_ENV = "development";
+  env.session.binding = () => undefined;
+  assert((await env.deleteMyData("刪除", "a")).ok);
+});
+
+test("缺少原帳號或跨帳號送出時，三種表單都在查表前拒絕", async () => {
+  const env = setup();
+  const report = { category: "site", message: "測試回報內容" };
+  for (const expectedUserId of [undefined, " ", "b"]) {
+    for (const action of [env.saveSchoolPlan, env.saveNationalPlan, env.submitReport]) {
+      const result = await action({ ...report, expectedUserId });
+      assert.equal(result.ok, false);
+      assert.match(result.reason, /切回原帳號/);
+    }
+  }
+  let owner;
+  env.session.from = () => ({ insert: row => { owner = row.user_id; return { error: null }; } });
+  assert((await env.submitReport({ ...report, expectedUserId: " a " })).ok);
+  assert.equal(owner, "a");
 });
