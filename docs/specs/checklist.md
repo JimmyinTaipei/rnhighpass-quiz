@@ -82,6 +82,7 @@
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
 - [ ] **AI 用量與預算跟帳號走＋處理時間正計時**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
+  （2026-12-15 C（Codex Astra high）：待審，分支 astra-ai-usage-sync，commit 651db5ef，卡在 A 審查，0004 未套遠端）[回報與截圖](reports/report-astra-ai-usage-sync.md)
 - [ ] **E3-0 結果（12-15 Neon，[報告](reports/report-E3-0-neon-2026-12-15.md)）**：AI 17 次（14 成功、3 次 Hydrogen 60 秒逾時，逾時只在知識 AI）；醫學 11 正確、1 合理拒答、2 小錯（AI 自行補充處：硫酸鎂中毒切點、胰島素混合未註限制）、0 誤導。**12-15 使用者拍板：`highlight`／`kb`／`table` 發布時先不開，修好並由 Astra 重測後再開**（AI 相關重測交 Astra，排在交辦第 11、12、13 節之後）
   1. A 已改：估計秒數 Hydrogen 5→20、Neon 10→30（`config.ts`，未部署）
   2. 待排（會影響已公開的題目 AI 與筆記）：`NoteBody` 同行 `< … >` 吞掉 `$PaCO_2$`；編號清單下 3 空白縮排 `*` 子列點殘留 `*`

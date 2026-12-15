@@ -144,11 +144,13 @@ test("未登入、非 DEV、mock、缺少或錯誤身分全數拒絕，SQL 再�
   assert.equal((await env.deleteHighlight(mark,"b")).ok, false);
   assert.equal(env.sql.prepare("SELECT color FROM highlights").get().color, "mint");
 });
-test("deleteMyData 本人四表同 batch，關閉功能仍清除，不動別人", async () => {
+test("deleteMyData 本人六表同 batch，關閉功能仍清除，不動別人", async () => {
   const env = setup();
   await env.addHighlight(input, "a");
   env.sql.prepare(note).run(10);
   env.sql.exec("INSERT INTO note_quota_overrides VALUES ('a',1000)");
+  env.sql.exec("INSERT INTO ai_prefs VALUES ('a','fast',300,0), ('b','careful',100,0)");
+  env.sql.exec("INSERT INTO ai_usage(user_id,month,updated_at) VALUES ('a','2026-11',0), ('a','2026-12',0), ('b','2026-12',0)");
   env.session.user = { id: "b" };
   await env.addHighlight(input, "b");
   env.session.dev = false;
@@ -156,10 +158,11 @@ test("deleteMyData 本人四表同 batch，關閉功能仍清除，不動別人"
   assert.deepEqual(env.batches, []);
   env.session.user = { id: "a" };
   assert((await env.deleteMyData("刪除", "a")).ok);
-  assert.deepEqual(env.batches, [4]);
-  for (const table of ["notes", "highlights", "note_usage", "note_quota_overrides"])
+  assert.deepEqual(env.batches, [6]);
+  for (const table of ["notes", "highlights", "note_usage", "note_quota_overrides", "ai_usage", "ai_prefs"])
     assert.equal(env.sql.prepare("SELECT count(*) n FROM " + table + " WHERE user_id='a'").get().n, 0);
-  assert.equal(env.sql.prepare("SELECT user_id FROM highlights").get().user_id, "b");
+  for (const table of ["highlights", "ai_usage", "ai_prefs"])
+    assert.equal(env.sql.prepare("SELECT user_id FROM " + table).get().user_id, "b");
 });
 
 test("production 缺綁定或 context 異常不呼叫 RPC，第二階段失敗可重試", async t => {
@@ -193,7 +196,7 @@ test("production 缺綁定或 context 異常不呼叫 RPC，第二階段失敗�
   env.session.binding = binding;
   env.session.rpc = async () => ({ data: "a", error: null });
   assert((await env.deleteMyData("刪除", "a")).ok);
-  assert.deepEqual(env.batches, [4]);
+  assert.deepEqual(env.batches, [6]);
   env.session.binding = () => ({ ...binding(), batch: async () => [{ success: true }] });
   assert.equal((await env.deleteMyData("刪除", "a")).ok, false);
   process.env.NODE_ENV = "development";

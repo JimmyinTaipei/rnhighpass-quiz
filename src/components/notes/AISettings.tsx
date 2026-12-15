@@ -8,7 +8,8 @@ import { Segmented } from "@/components/ui/controls";
 import { Dialog } from "@/components/ui/overlays";
 import { AI_MODELS, price, type Mode } from "@/lib/ai/config";
 import { clearKey, keyStatus, storeKey, subscribeKey } from "@/lib/ai/key-store";
-import { snapshot, subscribeUsage, summary, updateUsage } from "@/lib/ai/usage";
+import { MAX_BUDGET, validBudget } from "@/lib/ai/usage";
+import { useAiUsage } from "@/lib/ai/usage-sync";
 
 export function AISettings() {
   const viewer = useViewer();
@@ -22,27 +23,11 @@ function Settings({ uid }: { uid: string }) {
     () => keyStatus(uid),
     () => "",
   );
-  const data = summary(
-    useSyncExternalStore(
-      subscribeUsage,
-      () => snapshot(uid),
-      () => "",
-    ),
-  );
+  const { data, notice, updateUsage } = useAiUsage(uid);
   const input = useRef<HTMLInputElement>(null);
-  const budget = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
-  const [notice, setNotice] = useState("");
   const [open, setOpen] = useState<"save" | "read" | null>(null);
   const [accepted, setAccepted] = useState(false);
-  const modes: Mode[] = ["fast", "careful"];
-
-  const spent = data.micro / 1e6;
-  const ratio = data.budget > 0 ? spent / data.budget : 0;
-  const percent = Math.round(ratio * 100);
-  const budgetTone = ratio >= 1 ? "incorrect" : ratio >= 0.8 ? "warning" : "blue";
-  const percentTextClass =
-    ratio >= 1 ? "text-incorrect-ink" : ratio >= 0.8 ? "text-warning-ink" : "text-ink-muted";
 
   function confirm() {
     if (open !== "save" || !accepted || !input.current) return;
@@ -117,104 +102,11 @@ function Settings({ uid }: { uid: string }) {
           </div>
         </div>
 
-        {/* 2. 預設回答模式與單價／預估時間 */}
-        <div className="space-y-3 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <strong className="text-ink-strong">預設回答模式</strong>
-            <Segmented
-              label="預設回答模式"
-              options={modes.map((value) => ({ value, label: AI_MODELS[value].label }))}
-              value={data.mode}
-              onChange={(mode) => setNotice(updateUsage(uid, { mode }))}
-            />
-          </div>
-          <div className="space-y-1.5 rounded-btn bg-inset p-3 text-meta">
-            {modes.map((mode) => {
-              const active = data.mode === mode;
-              return (
-                <p
-                  key={mode}
-                  className={
-                    active ? "font-medium text-ink-strong" : "text-ink-muted"
-                  }
-                >
-                  <span>
-                    {AI_MODELS[mode].label} · {AI_MODELS[mode].name}
-                  </span>
-                  <span className="ml-2 tabular-nums">
-                    約 NT${price(mode)}／題 · 約 {AI_MODELS[mode].estimatedSeconds} 秒
-                  </span>
-                  {mode === "careful" && (
-                    <span className="ml-1 text-ink-muted">（需啟用付費）</span>
-                  )}
-                </p>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 3. 本月估價與提醒預算 */}
-        <div className="space-y-3 pt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <div>
-              <strong className="text-ink-strong">本月估價 · {data.month}</strong>
-              <p className="mt-0.5 text-meta text-ink-muted tabular-nums">
-                快速 {data.fast} 次 · 仔細 {data.careful} 次
-              </p>
-            </div>
-            <div className="text-right tabular-nums">
-              <strong className="text-title font-semibold text-ink-strong">
-                NT${spent.toFixed(2)}
-              </strong>
-              <span className="ml-1 text-ui text-ink-muted">
-                / NT${data.budget}
-              </span>
-              <span className={`ml-2 text-meta font-medium ${percentTextClass}`}>
-                （{percent}%）
-              </span>
-            </div>
-          </div>
-          <ProgressBar
-            value={spent}
-            max={data.budget}
-            tone={budgetTone}
-            label={`本月估價 NT$${spent.toFixed(2)}，每月提醒預算 NT$${data.budget}`}
-          />
-          <p className="text-meta text-ink-muted">
-            僅統計此帳號在這台裝置取得用量的提問，按台灣月份累計，未扣免費額度或抵用金。實付金額以 Google
-            帳單為準
-          </p>
-          <div className="flex items-end gap-2">
-            <TextField
-              key={data.budget}
-              ref={budget}
-              type="number"
-              min={1}
-              step={1}
-              label="每月提醒預算（NT$）"
-              defaultValue={data.budget}
-              className="min-w-0 flex-1"
-            />
-            <Button
-              variant="gray"
-              className="mb-1.5"
-              onClick={() => {
-                const value = budget.current?.valueAsNumber;
-                if (!value || !Number.isSafeInteger(value) || value < 1)
-                  return setNotice("請輸入大於零的整數");
-                setNotice(updateUsage(uid, { budget: value }) || "已更新預算");
-              }}
-            >
-              更新預算
-            </Button>
-          </div>
-          <p className="text-meta text-ink-muted">達 80% 和 100% 時各提醒一次，不會停止提問或扣款</p>
-          {notice && (
-            <p role="status" className="text-meta font-medium text-blue-deep">
-              {notice}
-            </p>
-          )}
-        </div>
+        {data ? (
+          <UsageSettings data={data} notice={notice} updateUsage={updateUsage} />
+        ) : (
+          <p role="status" className="pt-4 text-meta text-ink-muted">{notice || "讀取帳號用量中…"}</p>
+        )}
       </Card>
       <Dialog
         open={!!open}
@@ -268,5 +160,127 @@ function Settings({ uid }: { uid: string }) {
         )}
       </Dialog>
     </section>
+  );
+}
+
+function UsageSettings({ data, notice, updateUsage }: {
+  data: NonNullable<ReturnType<typeof useAiUsage>["data"]>;
+  notice: string;
+  updateUsage: ReturnType<typeof useAiUsage>["updateUsage"];
+}) {
+  const budget = useRef<HTMLInputElement>(null);
+  const [validation, setValidation] = useState("");
+  const modes: Mode[] = ["fast", "careful"];
+  const spent = data.micro / 1e6;
+  const ratio = data.budget > 0 ? spent / data.budget : 0;
+  const percent = Math.round(ratio * 100);
+  const budgetTone = ratio >= 1 ? "incorrect" : ratio >= 0.8 ? "warning" : "blue";
+  const percentTextClass =
+    ratio >= 1 ? "text-incorrect-ink" : ratio >= 0.8 ? "text-warning-ink" : "text-ink-muted";
+
+  return (
+    <>
+      {/* 2. 預設回答模式與單價／預估時間 */}
+      <div className="space-y-3 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <strong className="text-ink-strong">預設回答模式</strong>
+          <Segmented
+            label="預設回答模式"
+            options={modes.map((value) => ({ value, label: AI_MODELS[value].label }))}
+            value={data.mode}
+            onChange={(mode) => {
+              setValidation("");
+              void updateUsage({ kind: "mode", mode });
+            }}
+          />
+        </div>
+        <div className="space-y-1.5 rounded-btn bg-inset p-3 text-meta">
+          {modes.map((mode) => {
+            const active = data.mode === mode;
+            return (
+              <p
+                key={mode}
+                className={
+                  active ? "font-medium text-ink-strong" : "text-ink-muted"
+                }
+              >
+                <span>
+                  {AI_MODELS[mode].label} · {AI_MODELS[mode].name}
+                </span>
+                <span className="ml-2 tabular-nums">
+                  約 NT${price(mode)}／題 · 約 {AI_MODELS[mode].estimatedSeconds} 秒
+                </span>
+                {mode === "careful" && (
+                  <span className="ml-1 text-ink-muted">（需啟用付費）</span>
+                )}
+              </p>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 3. 本月估價與提醒預算 */}
+      <div className="space-y-3 pt-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <div>
+            <strong className="text-ink-strong">本月估價 · {data.month}</strong>
+            <p className="mt-0.5 text-meta text-ink-muted tabular-nums">
+              快速 {data.fast} 次 · 仔細 {data.careful} 次
+            </p>
+          </div>
+          <div className="text-right tabular-nums">
+            <strong className="text-title font-semibold text-ink-strong">
+              NT${spent.toFixed(2)}
+            </strong>
+            <span className="ml-1 text-ui text-ink-muted">
+              / NT${data.budget}
+            </span>
+            <span className={`ml-2 text-meta font-medium ${percentTextClass}`}>
+              （{percent}%）
+            </span>
+          </div>
+        </div>
+        <ProgressBar
+          value={spent}
+          max={data.budget}
+          tone={budgetTone}
+          label={`本月估價 NT$${spent.toFixed(2)}，每月提醒預算 NT$${data.budget}`}
+        />
+        <p className="text-meta text-ink-muted">
+          此帳號的用量與預算會跨裝置同步，按台灣月份累計。依牌價估算，非實際帳單，未扣免費額度或抵用金。實付金額以 Google 帳單為準
+        </p>
+        <div className="flex items-end gap-2">
+          <TextField
+            key={data.budget}
+            ref={budget}
+            type="number"
+            min={1}
+            max={MAX_BUDGET}
+            step={1}
+            label="每月提醒預算（NT$）"
+            defaultValue={data.budget}
+            className="min-w-0 flex-1"
+          />
+          <Button
+            variant="gray"
+            className="mb-1.5"
+            onClick={() => {
+              const value = budget.current?.valueAsNumber;
+              if (!value || !validBudget(value)) return setValidation("請輸入 1 到 1,000,000 的整數");
+              setValidation("");
+              void updateUsage({ kind: "budget", budget: value });
+            }}
+          >
+            更新預算
+          </Button>
+        </div>
+        <p className="text-meta text-ink-muted">達 80% 和 100% 時各提醒一次，不會停止提問或扣款</p>
+        {(validation || notice) && (
+          <p role="status" className="text-meta font-medium text-blue-deep">
+            {validation || notice}
+          </p>
+        )}
+      </div>
+    </>
   );
 }
