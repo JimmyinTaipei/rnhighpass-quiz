@@ -26,8 +26,9 @@ references:
     note: 預防性補充凝血因子為改變自然病程之標準；Chapter 7 Recommendation 7.2.6 建議關節出血除補充凝血因子外可併用 RICE（休息、冰敷、加壓、抬高），出血控制後逐步恢復活動
   - title: "Taylor FB Jr, et al. Towards definition, clinical and laboratory criteria, and a scoring system for disseminated intravascular coagulation. Thromb Haemost 2001;86:1327–1330"
     note: ISTH 明顯 DIC 計分 ≥ 5 分
-  - title: 衛生福利部中央健康保險署，藥品給付規定 4.2.7(emicizumab)，2026-03-01 修訂
-    note: 112/7/1 起有條件納入嚴重(FVIII < 1%)無抗體 A 型血友病預防性治療；115/3/1 生效修訂（健保審字第 1150051297 號）取消原 12 歲以下、ABR > 6、曾腦出血、目標關節出血等附加限制，初次使用仍須經事前審查核准
+  - title: 衛生福利部中央健康保險署，「藥品給付規定」修訂對照表第 4 節 4.2.7(emicizumab)，自 115 年 3 月 1 日生效
+    url: https://www.rootlaw.com.tw/Attach/S-Doc/01611502130016-002.pdf
+    note: 112/7/1 起有條件納入嚴重(FVIII < 1%)無抗體 A 型血友病預防性治療；115/3/1 生效修訂取消原 12 歲以下、FVIII 預防已達上限且 ABR > 6、曾腦出血、目標關節半年出血 > 3 次等附加條件，改為初次使用須經事前審查核准
 ---
 出血疾病依問題出在哪一段止血過程，分成血管、血小板與凝血因子三類。本頁整理出血的鑑別與原因、血小板減少與出血預防、ITP、血友病、類血友病、維生素 K 缺乏與新生兒出血、DIC；止血與凝血瀑布見 [[blood-hemostasis#hemostasis]]，檢驗判讀見 [[coagulation-tests]]，血友病與類血友病的遺傳見 [[single-gene-disorders#hemophilia]]，DIC 的病理機轉見 [[thrombosis-embolism-infarction#dic]]
 
@@ -151,7 +152,7 @@ references:
 - 治療
    1. **補充凝血因子**（A 型補 VIII、B 型補 IX），**靜脈注射**；出血時儘早補充
    2. **預防性（規律）補充**：WFH 2020 認為是改變血友病自然病程的唯一方法，減少關節損傷
-   3. **Emicizumab(Hemlibra)**：模仿第八因子功能的雙特異性單株抗體，**皮下注射**；健保自 2023-07-01 起有條件納入、2026-03-01 起進一步取消原年齡、腦出血與出血次數等附加限制，全面開放**嚴重(FVIII < 1%)無抑制物**的 A 型血友病預防性治療（初次使用須經事前審查核准，健保藥品給付規定 4.2.7）
+   3. **Emicizumab(Hemlibra)**：模仿第八因子功能的雙特異性單株抗體，**皮下注射**；健保自 2023-07-01 起有條件納入、2026-03-01 起進一步取消原年齡、腦出血與出血次數等附加限制，全面開放**嚴重(FVIII < 1%)無抑制物**的 A 型血友病預防性治療（初次使用須經事前審查核准；[健保藥品給付規定 4.2.7 修訂對照表](https://www.rootlaw.com.tw/Attach/S-Doc/01611502130016-002.pdf)）
    4. 輕型 A 型可用 **desmopressin(DDAVP)** 釋放體內儲存的 VIII 與 vWF；tranexamic acid 用於口腔出血
    5. 部分病人產生**抑制物**（抗第八因子抗體），補因子效果變差
 - **關節出血的處理**

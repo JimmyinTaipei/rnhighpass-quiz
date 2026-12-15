@@ -25,9 +25,9 @@ references:
     note: 每天最多 1 次、隔日服用；本輪只讀到摘要與二手整理
   - title: "KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in Chronic Kidney Disease. Kidney Int 2026;109(1S):S1–S99"
     url: https://doi.org/10.1016/j.kint.2025.06.006
-    note: 維持 Hb < 11.5 g/dL 為唯一 Grade 1 強建議；透析病人 Hb 9.0–10.0 g/dL 考慮起始；新增口服 HIF-PHI 二線替代
+    note: 維持 Hb < 11.5 g/dL 為唯一 Grade 1 強建議（Rec 3.3.1，1D，p.S24）；透析病人 Hb ≤ 9.0–10.0 g/dL 考慮起始（Rec 3.2.1，2D）；ESA 優先於口服 HIF-PHI（Rec 3.1.1，2D，p.S23），兩者不併用（PP 3.5.1，p.S25）
   - title: 衛生福利部中央健康保險署 藥品給付規定 4.1.1（紅血球生成素）
-    url: https://www.nhi.gov.tw
+    url: https://www.nhi.gov.tw/ch/dl-50602-eba741ca9d5d4ede9355671df8aafd62-1.doc
     note: 透析或第 5 期慢性腎病 Hb < 9 g/dL 起始、目標 10 g/dL、Hb > 11 g/dL 應暫停
   - title: Thalassaemia International Federation. Guidelines for the Management of Transfusion-Dependent Thalassaemia, 4th ed. (2021) & 5th ed. (2025)
     url: https://thalassaemia.org.cy/
@@ -137,7 +137,7 @@ references:
 - 用法：皮下或透析時靜脈注射
 - 開始前與治療中
    1. **先補足鐵**：鐵不夠時 ESA 效果差；**靜脈鐵**可減少 ESA 用量；國考的治療準則是鐵蛋白 > 200 ng/mL、運鐵蛋白飽和度 > 20%
-   2. 目標**不宜過高**：**KDIGO 2026 指引**維持 Hb **< 11.5 g/dL**（唯一 Grade 1 強建議，過高會增加中風、血栓與死亡；透析病人於 Hb **9.0–10.0 g/dL** 考慮起始，新增口服 HIF-PHI 為二線替代且不與 ESA 併用）；**台灣健保藥品給付規定 4.1.1**：透析或第 5 期慢性腎病(eGFR < 15) **Hb < 9 g/dL** 起始、目標 **10 g/dL**，**Hb > 11 g/dL** 或治療第 6–8 週上升未達 1 g/dL 應暫停，且用前與每 3–6 個月評估鐵存量（Hb ≤ 8 g/dL 時非透析 ferritin < 100 ng/mL、透析 < 200 ng/mL 疑缺鐵；來源：[衛福部健保署](https://www.nhi.gov.tw)）
+   2. 目標**不宜過高**：**KDIGO 2026 指引**維持 Hb **< 11.5 g/dL**（唯一 Grade 1 強建議，Rec 3.3.1，1D，過高會增加中風、血栓與死亡；透析病人於 Hb **≤ 9.0–10.0 g/dL** 考慮起始，Rec 3.2.1，2D；口服 HIF-PHI 為 ESA 之後的替代且不與 ESA 併用，Rec 3.1.1、PP 3.5.1；[KDIGO 2026 指引 p.S23–S25](https://doi.org/10.1016/j.kint.2025.06.006)）；**台灣健保藥品給付規定 4.1.1**：透析或第 5 期慢性腎病(eGFR < 15) **Hb < 9 g/dL** 起始、目標 **10 g/dL**，**Hb > 11 g/dL** 或治療第 6–8 週上升未達 1 g/dL 應暫停，且用前與每 3–6 個月評估鐵存量（Hb ≤ 8 g/dL 時非透析 ferritin < 100 ng/mL、透析 < 200 ng/mL 疑缺鐵；來源：[健保署藥品給付規定第 4 節 4.1.1](https://www.nhi.gov.tw/ch/dl-50602-eba741ca9d5d4ede9355671df8aafd62-1.doc)；原文 ferritin 單位誤植為 mg/dL，應為 ng/mL）
    3. 監測**血壓**（高血壓最常見）、Hb、鐵狀態；血壓控制不好（惡性高血壓）不宜使用
 - 副作用：**高血壓**、**血栓**（含透析管路）、癲癇、純紅血球再生不良（罕見）
 - 腎性貧血的成因與飲食見 [[chronic-kidney-disease#anemia]]

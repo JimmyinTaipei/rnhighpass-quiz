@@ -100,7 +100,7 @@ references:
 
 ### H2 受體拮抗劑 {#h2}
 
-- 藥物：**cimetidine**、famotidine、nizatidine、ranitidine（美國 FDA 2020 年因 NDMA 雜質要求撤市；台灣食藥署亦自 2020-08-01 起全面暫停供應、銷售與使用）
+- 藥物：**cimetidine**、famotidine、nizatidine、ranitidine（美國 FDA 2020 年因 NDMA 雜質要求撤市；台灣食藥署亦自 2020-08-01 起全面暫停供應、銷售與使用，[衛福部 109-07-30 新聞稿](https://www.mohw.gov.tw/cp-16-55060-1.html)）
 - 機轉：競爭性拮抗壁細胞的 **H2 受體**，減少胃酸；夜間胃酸抑制效果好
 - **Cimetidine** 特點
    1. **抑制肝臟 CYP450** → warfarin、theophylline、phenytoin 濃度上升
@@ -154,7 +154,7 @@ references:
 
 | 類別 | 藥物 | 用途與重點 |
 |---|---|---|
-| **5-HT3 拮抗劑** | **ondansetron**、granisetron、**palonosetron** | **化療與術後嘔吐**的強力止吐劑；**ondansetron** 有劑量相關 **QT 延長**風險（FDA 限制成人單次 IV 不超過 **16 mg**），**palonosetron** 作用時間長且治療劑量下較無顯著 QTc 延長，心臟病史病人優先考量；副作用頭痛、便秘 |
+| **5-HT3 拮抗劑** | **ondansetron**、granisetron、**palonosetron** | **化療與術後嘔吐**的強力止吐劑；**ondansetron** 有劑量相關 **QT 延長**風險（美國仿單化療止吐每劑 IV 上限 **16 mg**，[ondansetron 注射劑仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a11f61b-2318-4382-2b91-4366e4bb53fa) 2.1、5.2 節），**palonosetron** 作用時間長，QT 研究在 2.25 mg 以下對 QTc 沒有顯著影響（[Aloxi 仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4216772-6c37-4ff0-a575-f758390656e3) 12.2 節），心臟病史病人優先考量（113-3_BM_037 答 palonosetron）；副作用頭痛、便秘 |
 | **D2 拮抗劑** | **metoclopramide**、**prochlorperazine**、domperidone | 抑制延腦化學受器激發區；metoclopramide 會進入中樞 → **錐體外徑症狀**，domperidone 較少進入中樞；metoclopramide 也促進腸胃蠕動 |
 | NK1 拮抗劑 | **aprepitant** | 化療**延遲性**嘔吐，常合併 5-HT3 拮抗劑與 dexamethasone |
 | 類固醇 | **dexamethasone** | 增強其他止吐藥（常與 metoclopramide 或 5-HT3 拮抗劑合用） |
