@@ -34,7 +34,7 @@ import {
 } from "@/lib/notes/format";
 import { ColorMenu } from "./ColorMenu";
 import { DiscardDraftDialog, DraftNavigationGuard } from "./DraftGuards";
-import { block, noteInk } from "./NoteBody";
+import { block, noteInk, NoteBody } from "./NoteBody";
 
 const schema = new Schema({
   nodes: {
@@ -448,6 +448,12 @@ export default function Editor({
         )}
         <div hidden={raw} ref={root} />
       </div>
+      {body.includes("$") && (
+        <details className="text-ui">
+          <summary className="cursor-pointer py-3 text-blue-deep">預覽筆記</summary>
+          <NoteBody body={body} />
+        </details>
+      )}
       {left < max * 0.15 && (
         <p role="status" className={left < 0 ? "text-meta text-incorrect-ink" : "text-meta text-ink-muted"}>
           {left < 0 ? "筆記太長，請縮短後再儲存" : "還能寫 " + Math.floor(left / 3) + " 字"}
