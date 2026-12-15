@@ -33,7 +33,9 @@ export function DiscardDraftDialog({
   description,
   onKeep,
   onDiscard,
+  restoreTarget,
 }: {
+  restoreTarget?: () => HTMLElement | null;
   open: boolean;
   description: string;
   onKeep: () => void;
@@ -43,6 +45,7 @@ export function DiscardDraftDialog({
     <Dialog
       open={open}
       onClose={onKeep}
+      restoreTarget={restoreTarget}
       title="尚未儲存筆記"
       actions={
         <>

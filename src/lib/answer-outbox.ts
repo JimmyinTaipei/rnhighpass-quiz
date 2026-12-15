@@ -1,3 +1,4 @@
+import { beginAnswerWrite } from "./answer-return";
 import { ACCOUNT_CHANGED_ANSWER_COPY, ACCOUNT_CHANGED_REASON } from "./account-guard";
 import {
   ANSWER_OUTBOX_ITEM_PREFIX,
@@ -1434,6 +1435,35 @@ function isResultTransient(result: SubmitAnswersResult): boolean {
   return Boolean(result.reason && TRANSIENT_LEGACY_REASONS.has(result.reason));
 }
 
+// 整次送出（含分批與部分成功）只結算一次。只有實際寫入才通知回程頁面。
+// late 仍寫入活動統計，duplicate、unknown、rejected_reset 不會寫入。
+async function trackSubmission<T>(uid: string, submit: SubmitAnswersFn, run: (send: SubmitAnswersFn) => Promise<T>) {
+  let complete: ReturnType<typeof beginAnswerWrite> | undefined;
+  let written = false;
+  try {
+    return await run(async (...args) => {
+      complete ??= beginAnswerWrite(uid);
+      const result = await submit(...args);
+      if (!written && result.eventResults) {
+        // 只接受這批送出的事件鍵。late 有寫活動紀錄，但不能用來宣告已移出錯題。
+        const sent = new Set(args[0].flatMap(({ questionId, at }) =>
+          at === undefined ? [] : [answerEventKey(uid, { questionId, at })],
+        ));
+        written = result.eventResults.some(({ k, status }) =>
+          sent.has(k) && (status === "ok" || status === "clamped" || status === "late"),
+        );
+      } else if (!written && (result.writtenCount ?? 0) > 0) {
+        written = args[0].some(({ questionId }) =>
+          result.acceptedIds?.includes(questionId) && !result.duplicateIds?.includes(questionId),
+        );
+      }
+      return result;
+    });
+  } finally {
+    complete?.(written);
+  }
+}
+
 function confirmedAnswerEvents<T extends AnswerEventTarget>(
   uid: string,
   batch: readonly T[],
@@ -1442,6 +1472,10 @@ function confirmedAnswerEvents<T extends AnswerEventTarget>(
   if (result.eventResults) {
     const statuses = new Map(result.eventResults.map(({ k, status }) => [k, status]));
     return {
+      applied: batch.filter(row => {
+        const status = statuses.get(answerEventKey(uid, row));
+        return status === "ok" || status === "clamped";
+      }),
       accepted: batch.filter((row) => {
         const status = statuses.get(answerEventKey(uid, row));
         // unknown 已確認完成，可與同批成功的事件一起清除。
@@ -1453,7 +1487,12 @@ function confirmedAnswerEvents<T extends AnswerEventTarget>(
   }
   const acceptedIds = Array.isArray(result.acceptedIds) ? new Set(result.acceptedIds) : null;
   const accepted = (row: T) => acceptedIds ? acceptedIds.has(row.questionId) : result.ok;
-  return { accepted: batch.filter(accepted), ignored: [], unaccepted: batch.filter((row) => !accepted(row)) };
+  return {
+    accepted: batch.filter(accepted),
+    applied: batch.filter(row => accepted(row) && !result.duplicateIds?.includes(row.questionId) && (result.writtenCount ?? 0) > 0),
+    ignored: [],
+    unaccepted: batch.filter(row => !accepted(row)),
+  };
 }
 
 function removeMarksForDiscardedAnswers(
@@ -1598,7 +1637,7 @@ async function runFlushOutbox(
       };
     }
 
-    const { accepted, ignored, unaccepted } = confirmedAnswerEvents(uid, batch, result);
+    const { accepted, applied, ignored, unaccepted } = confirmedAnswerEvents(uid, batch, result);
     const settled = [...accepted, ...ignored];
     if (settled.length > 0) {
       const outdated = removeMarksForDiscardedAnswers(uid, settled, result, storage, getNow());
@@ -1609,10 +1648,6 @@ async function runFlushOutbox(
       clearOutboxBackoff(uid, storage);
       if (accepted.length > 0) onBatchSuccess?.();
       if (storage === undefined) {
-        const lateKeys = new Set(
-          result.eventResults?.filter(({ status }) => status === "late").map(({ k }) => k),
-        );
-        const applied = accepted.filter((row) => !lateKeys.has(answerEventKey(uid, row)));
         dispatchWindowEvent(ANSWER_OUTBOX_FLUSHED_EVENT, {
           userId: uid,
           accepted,
@@ -1858,11 +1893,11 @@ export function flushOutbox(
   if (!uid) return Promise.resolve({ ok: true, flushed: 0, remaining: 0 });
 
   if (options?.storage !== undefined) {
-    return runFlushWithCrossTabLock(uid, submitFn, options);
+    return trackSubmission(uid, submitFn, send => runFlushWithCrossTabLock(uid, send, options));
   }
   let existing = inFlightBrowserFlushes.get(uid);
   if (!existing) {
-    existing = runFlushWithCrossTabLock(uid, submitFn, options).finally(() => {
+    existing = trackSubmission(uid, submitFn, send => runFlushWithCrossTabLock(uid, send, options)).finally(() => {
       inFlightBrowserFlushes.delete(uid);
     });
     inFlightBrowserFlushes.set(uid, existing);
@@ -1905,6 +1940,8 @@ export interface SubmitAnswersChunkedResult {
   expiredIds?: string[];
   resetRejectedIds?: string[];
   lateIds?: string[];
+  /** 確認更新最新答案，排除 late、duplicate、unknown。 */
+  appliedIds?: string[];
   queuedIds: string[];
   failedIds: string[];
   reason?: string;
@@ -1923,6 +1960,10 @@ export interface SubmitAnswersChunkedResult {
 export async function submitAnswersChunked(
   options: SubmitAnswersChunkedOptions,
 ): Promise<SubmitAnswersChunkedResult> {
+  return trackSubmission(options.userId, options.submitFn, submitFn => runSubmission({ ...options, submitFn }));
+}
+
+async function runSubmission(options: SubmitAnswersChunkedOptions): Promise<SubmitAnswersChunkedResult> {
   const uid = normalizeUserId(options.userId);
   const now = options.now ?? Date.now();
   if (!uid) {
@@ -2028,6 +2069,7 @@ export async function submitAnswersChunked(
   const acceptedIds: string[] = [];
   const resetRejectedIds: string[] = [];
   const lateIds: string[] = [];
+  const appliedIds: string[] = [];
   const queuedIds: string[] = [];
   const failedIds: string[] = [];
   let firstErrorReason: string | undefined;
@@ -2137,7 +2179,8 @@ export async function submitAnswersChunked(
       break;
     }
 
-    const { accepted, ignored, unaccepted: unacceptedInBatch } = confirmedAnswerEvents(uid, batch, result);
+    const { accepted, applied, ignored, unaccepted: unacceptedInBatch } = confirmedAnswerEvents(uid, batch, result);
+    appliedIds.push(...applied.map(row => row.questionId));
     const settled = [...accepted, ...ignored];
     if (settled.length > 0) {
       removeMarksForDiscardedAnswers(uid, settled, result, options.storage, now);
@@ -2209,6 +2252,7 @@ export async function submitAnswersChunked(
         expiredIds,
         resetRejectedIds,
         lateIds,
+        appliedIds,
         queuedIds: [],
         failedIds: [],
         reason:
@@ -2239,6 +2283,7 @@ export async function submitAnswersChunked(
       expiredIds,
       resetRejectedIds,
       lateIds,
+      appliedIds,
       queuedIds: [],
       failedIds: [],
       isNetworkError: false,
@@ -2256,6 +2301,7 @@ export async function submitAnswersChunked(
       acceptedIds,
       resetRejectedIds,
       lateIds,
+      appliedIds,
       queuedIds,
       failedIds,
       reason: ACCOUNT_CHANGED_REASON,
@@ -2274,6 +2320,7 @@ export async function submitAnswersChunked(
       acceptedIds,
       resetRejectedIds,
       lateIds,
+      appliedIds,
       queuedIds,
       failedIds,
       reason: "not_logged_in",
@@ -2296,6 +2343,7 @@ export async function submitAnswersChunked(
       acceptedIds,
       resetRejectedIds,
       lateIds,
+      appliedIds,
       queuedIds,
       failedIds,
       reason: firstErrorReason ?? "network_error",
@@ -2322,6 +2370,7 @@ export async function submitAnswersChunked(
       acceptedIds,
       resetRejectedIds,
       lateIds,
+      appliedIds,
       queuedIds,
       failedIds,
       reason: firstErrorReason,
@@ -2343,6 +2392,7 @@ export async function submitAnswersChunked(
     acceptedIds,
     resetRejectedIds,
     lateIds,
+    appliedIds,
     queuedIds,
     failedIds,
     reason: firstErrorReason,

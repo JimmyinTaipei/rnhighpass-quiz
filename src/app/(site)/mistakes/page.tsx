@@ -1,6 +1,5 @@
-import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
+import { AnswerReturnRefresh } from "@/components/plan/AnswersRefreshOnMount";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CheckCircle2, HelpCircle, RotateCcw } from "lucide-react";
 import { LoginRequiredPage } from "@/components/auth/LoginRequired";
@@ -17,7 +16,7 @@ import { Tabs } from "@/components/ui/controls";
 import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, FOCUS, LinkButton } from "@/components/ui/primitives";
 import { SubjectPicker } from "@/components/subjects/SubjectPicker";
-import { NotebookList, type NotebookItem } from "@/components/notebook/NotebookList";
+import { DueReviewLink, NotebookList, type NotebookItem } from "@/components/notebook/NotebookList";
 import { cn } from "@/lib/utils";
 import { describeDueBreakdown } from "@/lib/spaced-review";
 
@@ -123,8 +122,8 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
         />
 
         {schedule.due.length > 0 && (
-          <Link
-            href="/quiz/review?source=due"
+          <DueReviewLink
+            subject={subjectId}
             className={cn(
               "mb-4 flex items-center justify-between gap-3 rounded-card bg-blue-light px-4 py-3 text-ui text-blue-ink transition-colors duration-(--dur-fast) hover:bg-blue-mid",
               FOCUS,
@@ -136,31 +135,29 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
               <span className="mt-0.5 block text-meta text-ink">{describeDueBreakdown(schedule.due) ?? "錯題與不確定題依記憶間隔排程"}</span>
             </span>
             <span className="shrink-0 font-semibold">開始 →</span>
-          </Link>
+          </DueReviewLink>
         )}
 
-        <AnswersRefreshOnMount>
-          <Tabs
-            label="錯題管理分類"
-            idPrefix="mistakes-tab"
-            value={activeTab}
-            className="mb-1"
-            tabs={[
-              {
-                value: "mistakes",
-                href: "/mistakes",
-                label: `錯題（${totals.mistakes}）`,
-              },
-              {
-                value: "unsure",
-                href: "/mistakes?tab=unsure",
-                label: `不確定但答對（${totals.unsure}）`,
-              },
-            ]}
-          />
-          <p className="mb-4 text-meta text-ink-muted">全科按最近一次作答計算，錯題不含手滑</p>
-        </AnswersRefreshOnMount>
-
+        <AnswerReturnRefresh path="/mistakes" owner={user.id} />
+        <Tabs
+          label="錯題管理分類"
+          idPrefix="mistakes-tab"
+          value={activeTab}
+          className="mb-1"
+          tabs={[
+            {
+              value: "mistakes",
+              href: "/mistakes",
+              label: `錯題（${totals.mistakes}）`,
+            },
+            {
+              value: "unsure",
+              href: "/mistakes?tab=unsure",
+              label: `不確定但答對（${totals.unsure}）`,
+            },
+          ]}
+        />
+        <p className="mb-4 text-meta text-ink-muted">全科按最近一次作答計算，錯題不含手滑</p>
         <div role="tabpanel" aria-labelledby={`mistakes-tab-${activeTab}`}>
           {!subjectId ? (
             activeTab === "unsure" ? (

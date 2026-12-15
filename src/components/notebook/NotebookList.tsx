@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, FileDown, ListChecks, RotateCcw, Star } from "lucide-react";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { ErrorMarkBar } from "@/components/quiz/ErrorMarkBar";
@@ -97,8 +98,23 @@ async function persistMarks(uid: string, questionId: string, marks: number) {
     ? "queued" : "full";
 }
 
-type MarkFailure = { marks: number; reason: "rejected" | "full" };
+// 同一張今日複習卡也可從「不確定」進入。只帶清單條件，不複製私人搜尋文字。
+export function DueReviewLink({ subject, children, className }: {
+  subject?: string | null;
+  children: ReactNode;
+  className: string;
+}) {
+  const params = useSearchParams();
+  const query = new URLSearchParams({ source: "due", from: "mistakes" });
+  if (subject) query.set("subject", subject);
+  if (params.get("tab") === "unsure") query.set("tab", "unsure");
+  const reason = mistakeReasonParam(parseMistakeReasonFilter(params.get("reason")));
+  if (reason) query.set("reason", reason);
+  if (params.get("min") === "2") query.set("min", "2");
+  return <Link href={"/quiz/review?" + query} className={className}>{children}</Link>;
+}
 
+type MarkFailure = { marks: number; reason: "rejected" | "full" };
 
 /**
  * 題本清單：章節分組 → 每題一行摘要，點開才渲染完整 QuestionCard。
@@ -112,7 +128,7 @@ export function NotebookList({
   source,
   subjectName,
   groups,
-  reviewHref,
+  reviewHref: baseReviewHref,
   exportHref,
   userId,
   devMode,
@@ -149,7 +165,7 @@ export function NotebookList({
     const param = mistakeReasonParam(next);
     if (param) url.searchParams.set("reason", param);
     else url.searchParams.delete("reason");
-    window.history.replaceState(window.history.state, "", url);
+    window.history.replaceState(null, "", url);
   };
   const [minWrong, setMinWrongState] = useState(initialMinWrong);
   // 「錯 2 次以上」和原因篩選並用；網址 `?min=2`，同樣用 replaceState
@@ -160,14 +176,15 @@ export function NotebookList({
     const url = new URL(window.location.href);
     if (next > 0) url.searchParams.set("min", String(next));
     else url.searchParams.delete("min");
-    window.history.replaceState(window.history.state, "", url);
+    window.history.replaceState(null, "", url);
   };
   const [cancelledUnsureIds, setCancelledUnsureIds] = useState<Set<string>>(() => new Set());
   const [cancellingUnsureId, setCancellingUnsureId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
 
-  const confirmed = useRef({ ...marksById });
+  const confirmed = useRef(marksById);
+  const removed = useRef(new Set<string>());
   const latestMarks = useRef(new Map<string, number>());
   const [failed, setFailed] = useState<Record<string, MarkFailure | undefined>>({});
   const markSenderRef = useRef<DebouncedMarkSender | null>(null);
@@ -187,7 +204,7 @@ export function NotebookList({
       void persistMarks(uid, questionId, marks).then(status => {
         if (userIdRef.current !== uid) return;
         if (status === "saved" || status === "queued") {
-          confirmed.current[questionId] = marks;
+          confirmed.current = { ...confirmed.current, [questionId]: marks };
           return;
         }
         if (latestMarks.current.get(questionId) !== marks) return;
@@ -363,6 +380,11 @@ export function NotebookList({
   const selectedIds = activeSelectedIds.slice(0, MAX_SELECTED);
   const encodedIds = encodeURIComponent(selectedIds.join(","));
   const exportSelectedHref = `/print/questions?source=ids&ids=${encodedIds}`;
+  const filters = new URLSearchParams();
+  const reason = mistakeReasonParam(reasonFilter);
+  if (source === "mistakes" && reason) filters.set("reason", reason);
+  if (source === "mistakes" && minWrong === 2) filters.set("min", "2");
+  const reviewHref = filters.size ? baseReviewHref + (baseReviewHref.includes("?") ? "&" : "?") + filters : baseReviewHref;
   const reviewSelectedHref = `${reviewHref}${reviewHref.includes("?") ? "&" : "?"}ids=${encodedIds}`;
 
   if (source === "favorites" && total === 0) {
@@ -746,29 +768,22 @@ export function NotebookList({
                             userId={userId}
                             devMode={devMode}
                             unsureBadge={source === "unsure"}
-                            onAnswered={(_key, correct) => {
+                            onAnswered={() => {
                               markSenderRef.current?.cancelQuestion(question.id);
-                              // A07／B18：離線或送出中先給即時「答對了」回饋，待伺服器確認寫入且非 late 舊事件再宣告移出
-                              if (
-                                source === "mistakes" &&
-                                correct &&
-                                !hasSlipMark(itemMarks) &&
-                                typeof navigator !== "undefined" &&
-                                navigator.onLine === false
-                              ) {
-                                toast("答對了，待恢復連線後同步移出錯題");
-                              }
+                              latestMarks.current.delete(question.id);
+                              setFailed(prev => ({ ...prev, [question.id]: undefined }));
                             }}
                             onAnswerPersistResult={(outcome, correct) => {
-                              if (source !== "mistakes" || !correct || hasSlipMark(itemMarks)) return;
+                              if (source !== "mistakes") return;
+                              if (!correct && outcome === "saved") removed.current.delete(question.id);
+                              if (!correct || hasSlipMark(itemMarks) || removed.current.has(question.id)) return;
                               if (outcome === "saved") {
+                                removed.current.add(question.id);
                                 toast("答對了，這題已移出錯題");
                               } else if (outcome === "queued") {
-                                if (typeof navigator === "undefined" || navigator.onLine !== false) {
-                                  toast("答對了，待恢復連線後同步移出錯題");
-                                }
+                                toast("答對了，紀錄待同步");
                               } else if (outcome === "saved_late") {
-                                toast("答對了（其他裝置已有較新紀錄，這題依最新狀態為準）");
+                                toast("答對了（未更新這題的最新紀錄）");
                               } else {
                                 toast("答對了，但紀錄尚未寫入，這題仍留在錯題管理", { tone: "error" });
                               }

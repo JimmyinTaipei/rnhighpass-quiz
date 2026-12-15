@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { watchAnswerReturn, type AnswerListPath } from "@/lib/answer-return";
 import { SkeletonCard } from "@/components/ui/Skeleton";
 import {
   ANSWERS_SAVED_EVENT,
@@ -9,6 +10,13 @@ import {
   pendingAnswersAt,
   subscribeCrossTabAnswersDirty,
 } from "@/lib/answer-refresh";
+
+/** 只在離開後有本分頁確認的新作答時更新，不訂閱一般標記或跨分頁事件。 */
+export function AnswerReturnRefresh({ path, owner }: { path: AnswerListPath; owner: string }) {
+  const router = useRouter();
+  useLayoutEffect(() => watchAnswerReturn(path, owner, () => router.refresh()), [path, owner, router]);
+  return null;
+}
 
 /** 刷新前遮住路由快取中的舊數字，完成後才消耗這次通知。 */
 export function AnswersRefreshOnMount({

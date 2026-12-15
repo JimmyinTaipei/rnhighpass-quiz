@@ -36,7 +36,7 @@ const EXIT_MS = 200;
  * open 變 false 時先播出場動畫再卸載。回傳的 close 給元件內部(Esc、點背景、關閉鈕)用，
  * 實際關閉交給呼叫端的 onClose(呼叫端把 open 設成 false)。
  */
-function useNativeDialog(open: boolean, onClose: () => void) {
+function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () => HTMLElement | null) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
@@ -95,6 +95,12 @@ function useNativeDialog(open: boolean, onClose: () => void) {
     return () => {
       dialog.close();
       unlock();
+      // 跳題已改變頁面內容，舊座標和開啟者只適用於取消。
+      const target = restoreTarget?.();
+      if (target?.isConnected) {
+        target.focus({ preventScroll: true });
+        return;
+      }
       if (
         trigger instanceof HTMLElement &&
         trigger.isConnected &&
@@ -106,7 +112,7 @@ function useNativeDialog(open: boolean, onClose: () => void) {
       restoreScroll();
       requestAnimationFrame(restoreScroll);
     };
-  }, [mounted]);
+  }, [mounted, restoreTarget]);
 
   const handlers = {
     onCancel(e: React.SyntheticEvent) {
@@ -132,6 +138,7 @@ function useNativeDialog(open: boolean, onClose: () => void) {
 // ---------- 對話框 ----------
 
 interface DialogProps {
+  restoreTarget?: () => HTMLElement | null;
   open: boolean;
   onClose: () => void;
   title: string;
@@ -143,8 +150,8 @@ interface DialogProps {
 }
 
 /** 需要使用者決定才能繼續的事(交卷、清除、刪除)。一般訊息不要用它 */
-export function Dialog({ open, onClose, title, children, actions, size = "sm" }: DialogProps) {
-  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
+export function Dialog({ open, onClose, restoreTarget, title, children, actions, size = "sm" }: DialogProps) {
+  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose, restoreTarget);
   const id = useId();
   if (!mounted) return null;
   return createPortal(
@@ -171,6 +178,7 @@ export function Dialog({ open, onClose, title, children, actions, size = "sm" }:
 // ---------- 面板 ----------
 
 interface SheetProps {
+  restoreTarget?: () => HTMLElement | null;
   /** 在原生對話框內開第二層時，保留父層的樣式與 DOM 範圍 */
   container?: HTMLElement | null;
   open: boolean;
@@ -183,8 +191,8 @@ interface SheetProps {
 }
 
 /** 手機從底部升起、md(768px)以上從右側滑入。內容自己捲動，不帶動背後的頁面 */
-export function Sheet({ open, onClose, title, children, footer, subheader, container }: SheetProps) {
-  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose);
+export function Sheet({ open, onClose, restoreTarget, title, children, footer, subheader, container }: SheetProps) {
+  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose, restoreTarget);
   const id = useId();
 
   // iPad／手機虛擬鍵盤彈出時，以 visualViewport 縮放面板高度，避免抽屜底部的儲存／取消鈕被鍵盤遮住

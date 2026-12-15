@@ -106,6 +106,19 @@ export interface MistakeRemovalCandidate {
   saveStatus?: "saving" | "saving_unqueued" | "saved" | "saved_late" | "queued" | "failed" | "discarded";
 }
 
+/** 「重測一次」保留未答題的狀態。已答題只把確認寫入且不是手滑的錯答帶入新一輪。 */
+export function mistakesForRetry(
+  previous: ReadonlySet<string>,
+  answered: readonly (MistakeRemovalCandidate & { slip: boolean })[],
+): Set<string> {
+  const next = new Set(previous);
+  for (const row of answered) {
+    if (row.saveStatus === "saved" && !row.isCorrect && !row.slip) next.add(row.questionId);
+    else next.delete(row.questionId);
+  }
+  return next;
+}
+
 /**
  * D3／A07 錯題移出回饋（UT-2／audit-2）：
  * 只算「本輪原屬目前錯題、已確認寫入伺服器且更新最新狀態（saveStatus === "saved"，不含 late 舊事件）且本輪答對」的不重複題目。

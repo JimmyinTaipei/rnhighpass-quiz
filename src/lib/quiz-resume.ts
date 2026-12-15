@@ -70,6 +70,7 @@ export interface ResumableQuizSession {
   currentIndex: number;
   /** 與 questionIds 對應的 4 字元選項排列（例："BADC"） */
   optionOrders: string[];
+  shuffleOptions?: boolean;
   feedback: Preferences["feedback"];
   lockedFeedback: Preferences["feedback"] | null;
   seenIds: string[];
@@ -278,6 +279,7 @@ export function parseResumableQuizRaw(raw: string | null): ResumeLoadResult {
     !Array.isArray(obj.questionIds) ||
     obj.questionIds.length === 0 ||
     obj.questionIds.length > MAX_RESUME_QUESTIONS ||
+    (obj.shuffleOptions !== undefined && typeof obj.shuffleOptions !== "boolean") ||
     !Array.isArray(obj.optionOrders) ||
     obj.optionOrders.length !== obj.questionIds.length ||
     typeof obj.currentIndex !== "number" ||
@@ -364,6 +366,7 @@ export function parseResumableQuizRaw(raw: string | null): ResumeLoadResult {
       questionIds,
       currentIndex: obj.currentIndex,
       optionOrders,
+      ...(typeof obj.shuffleOptions === "boolean" ? { shuffleOptions: obj.shuffleOptions } : {}),
       feedback: obj.feedback,
       lockedFeedback: obj.lockedFeedback,
       seenIds,

@@ -5,7 +5,7 @@ import { getCurrentUser, getAnswerData, getQuestionsByIds } from "@/lib/data";
 import { shuffled } from "@/lib/quiz-utils";
 import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
-import { parseNotebookSource, UNCATEGORIZED } from "@/lib/notebook";
+import { parseNotebookSource, reviewReturnHref, UNCATEGORIZED } from "@/lib/notebook";
 import { currentMistakeIds } from "@/lib/answer-state";
 import { idsForSubject, loadNotebookIndex, loadReviewSchedule } from "@/lib/notebook-data";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -32,7 +32,8 @@ const DUE_LIMIT = 50;
  */
 export default async function ReviewPage(props: PageProps<"/quiz/review">) {
   const searchParams = await props.searchParams;
-  if (searchParams.source === "due") return <DueReview />;
+  const backHref = reviewReturnHref(searchParams);
+  if (searchParams.source === "due") return <DueReview backHref={backHref} />;
   const source = parseNotebookSource(
     typeof searchParams.source === "string" ? searchParams.source : undefined,
   );
@@ -54,10 +55,6 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
   const subject = index.subjects.find((s) => s.id === subjectId);
   const subjectName = subjectId === UNCATEGORIZED ? "未分類" : (subject?.name ?? "");
   const isFavorites = source === "favorites";
-  const backHref = isFavorites
-    ? `/favorites?tab=questions&subject=${encodeURIComponent(subjectId)}`
-    : `/mistakes?subject=${encodeURIComponent(subjectId)}`;
-  const emptyBackHref = isFavorites ? "/favorites" : "/mistakes";
   const backLabel = isFavorites ? "回收藏本" : "回錯題管理";
   const scopePrefix = requestedIds
     ? isFavorites
@@ -77,7 +74,7 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
           <h1 className="mb-2 text-display font-bold text-subj-deep">沒有可以重做的題目</h1>
           <p className="mb-4 text-sm text-muted">這一科目前沒有{isFavorites ? "收藏" : "錯題"}。</p>
           <Link
-            href={emptyBackHref}
+            replace href={backHref}
             className="rounded-btn bg-subj-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90"
           >
             {backLabel}
@@ -110,7 +107,8 @@ export default async function ReviewPage(props: PageProps<"/quiz/review">) {
   );
 }
 
-async function DueReview() {
+async function DueReview({ backHref }: { backHref: string }) {
+  const backLabel = backHref === "/" ? "回首頁" : "回錯題管理";
   const user = await getCurrentUser();
   if (!user) return <LoginRequired />;
   const [schedule, devMode, answerData] = await Promise.all([
@@ -132,8 +130,8 @@ async function DueReview() {
           <p className="mb-4 text-sm text-muted">
             {schedule.upcoming[0] ? `明天有 ${schedule.upcoming[0]} 題要複習。` : "錯題會依記憶間隔自動排進來。"}
           </p>
-          <Link href="/" className="rounded-btn bg-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90">
-            回首頁
+          <Link replace href={backHref} className="rounded-btn bg-deep px-4 py-2 text-sm font-semibold text-on-accent hover:opacity-90">
+            {backLabel}
           </Link>
         </div>
       ) : (
@@ -144,8 +142,8 @@ async function DueReview() {
           isLoggedIn={!!user}
           userId={user.id}
           devMode={devMode}
-          reviewHref="/"
-          reviewLabel="回首頁"
+          reviewHref={backHref}
+          reviewLabel={backLabel}
           mode="review"
           priorMistakeIds={priorMistakeIds}
           priorWrongCounts={Object.fromEntries(

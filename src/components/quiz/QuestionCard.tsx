@@ -367,11 +367,11 @@ export function QuestionCard({
         onBatchSuccess: () => markAnswersDirty(),
       });
       const accepted = res.acceptedIds.includes(question.id);
-      const isLate = Boolean(res.lateIds?.includes(question.id));
+      const applied = res.appliedIds?.includes(question.id);
       if (res.ok && accepted) {
         setSaveStatus("idle");
         setSaveMessage(null);
-        onAnswerPersistResultRef.current?.(isLate ? "saved_late" : "saved", correct);
+        onAnswerPersistResultRef.current?.(applied ? "saved" : "saved_late", correct);
       } else {
         const nextStatus = res.status === "saved" ? "idle" : res.status;
         setSaveStatus(nextStatus);
@@ -445,7 +445,7 @@ export function QuestionCard({
         </div>
       </div>
 
-      <p className="mb-4 text-body whitespace-pre-wrap leading-relaxed font-medium text-strong [overflow-wrap:anywhere]">
+      <p data-question-stem tabIndex={-1} className="mb-4 text-body whitespace-pre-wrap leading-relaxed font-medium text-strong [overflow-wrap:anywhere]">
         <RichText text={question.stem} />
       </p>
 
