@@ -23,12 +23,14 @@ export async function GET(request: Request) {
   }
 
   if (code) {
-    const supabase = await createClient({ responseHeaders: authHeaders })
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) {
-      return finalize(next)
+    try {
+      const supabase = await createClient({ responseHeaders: authHeaders })
+      const { error } = await supabase.auth.exchangeCodeForSession(code)
+      if (!error) return finalize(next)
+    } catch {
+      // 交換授權碼時斷線也提供相同的安全重試入口。
     }
   }
 
-  return finalize('/?error=auth')
+  return finalize(next === '/' ? '/?error=auth' : `/?error=auth&next=${encodeURIComponent(next)}`)
 }

@@ -1,3 +1,4 @@
+import { PlanReadError } from "@/components/plan/PlanReadError";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AnswerReturnRefresh } from "@/components/plan/AnswersRefreshOnMount";
@@ -227,6 +228,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
       ? searchParams["demo-plan"]
       : null;
 
+  if (demoParam === "error") return <PlanReadError failed />;
   if (demoParam === "unavailable") {
     return (
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
@@ -273,23 +275,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     getAnswerData(),
   ]);
 
-  if (plansResult.unavailable) {
-    return (
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <PageHeader title="考試目標" />
-        <Notice
-          tone="warning"
-          action={
-            <LinkButton href="/" variant="plain">
-              回首頁
-            </LinkButton>
-          }
-        >
-          考試目標功能準備中，待資料庫完成更新後即可使用
-        </Notice>
-      </main>
-    );
-  }
+  if (plansResult.unavailable) return <PlanReadError failed={plansResult.readFailed} />;
 
   const hasAny =
     plansResult.national !== null ||
@@ -297,7 +283,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
     plansResult.activeSchool.length > 0 ||
     plansResult.archivedSchool.length > 0;
   if (!hasAny) {
-    redirect("/plan/new");
+    redirect(requestedTab ? `/plan/new?kind=${requestedTab}` : "/plan/new");
   }
 
   const initialTab: PlanKind =

@@ -7,6 +7,7 @@ export interface AnswerSheetCell {
   id: string;
   /** 畫面上的題號(1 起算) */
   number: number;
+  bonus?: boolean;
   /** 格子下半部要顯示的答案文字；空字串代表未作答 */
   answer: string;
   mark?: Mark;
@@ -53,7 +54,7 @@ export function AnswerSheet({
           : cell.answer
             ? `已作答 ${cell.answer}`
             : "未作答";
-        const cellAriaLabel = `第 ${cell.number} 題，${statusLabel}${mark ? `，已註記${mark.label}` : ""}`;
+        const cellAriaLabel = `第 ${cell.number} 題，${cell.bonus ? "送分，" : ""}${statusLabel}${mark ? `，已註記${mark.label}` : ""}`;
         return (
           <button
             key={cell.id}
@@ -73,6 +74,7 @@ export function AnswerSheet({
               )}
             </span>
             <span className={`flex min-h-8 flex-col items-center justify-center py-1 text-sm font-medium ${answerStyle}`}>
+              {cell.bonus && <span className="text-meta">送分</span>}
               <span>{cell.answer || "—"}</span>
               {cell.correctAnswer !== undefined && cell.outcome !== "correct" && (
                 <span className="text-[0.625rem] font-normal">正解 {cell.correctAnswer}</span>

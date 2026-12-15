@@ -19,6 +19,7 @@ import {
 } from "@/lib/plans";
 import { getServerQuizIndex } from "@/lib/quiz-index-server";
 import { safeNextPath } from "@/lib/routes";
+import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -155,7 +156,7 @@ export default async function Home(props: PageProps<"/">) {
 
   const notices = (
     <>
-      {wasRedirected && (
+      {wasRedirected && !authError && (
         <Card as="div" padding="sm" className="w-full text-ui text-ink">
           <p className="font-semibold text-blue-deep">這個功能需要登入</p>
           <p className="mt-1 text-meta text-ink-muted">
@@ -164,7 +165,7 @@ export default async function Home(props: PageProps<"/">) {
         </Card>
       )}
       {authError && (
-        <Notice tone="incorrect" className="w-full text-left">
+        <Notice tone="incorrect" className="w-full text-left" action={<GoogleLoginButton compact next={nextPath} />}>
           登入沒有完成，請再試一次。
         </Notice>
       )}

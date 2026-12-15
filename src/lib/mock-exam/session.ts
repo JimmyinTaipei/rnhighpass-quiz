@@ -514,6 +514,7 @@ export function isMatchingAdoptIntent(
 }
 
 export interface ResolvedMockExamSession {
+  adoptionNotice?: string;
   session: ExamSession | null;
   adoptedFromGuest: boolean;
   /** 本機有可承接的 guest 存檔但缺少相符的登入意圖標記，須先在確認頁詢問使用者 */
@@ -565,10 +566,15 @@ export function resolveSessionForUser(
   const rawIntentPresent = hasRawAdoptIntent(storage);
   const intent = rawIntentPresent ? loadAdoptIntent(storage) : null;
 
+  const requested = adoptNonce && intent?.nonce === adoptNonce && intent.paperSlug === paperSlug &&
+    intent.groupId === groupId && guestSession?.startedAt === intent.startedAt && guestSession.finishedAt === intent.finishedAt;
+  const guestTime = requested ? new Date(intent.finishedAt).toLocaleString("zh-TW") : "";
   if (userSession) {
     const sameAsGuest = isSameSessionSnapshot(userSession, guestSession);
     return {
       session: userSession,
+      ...(adoptNonce && !sameAsGuest ? { adoptionNotice:
+        `帳號已有同卷存檔（${new Date(userSession.startedAt).toLocaleString("zh-TW")} 開始），剛考的那場${guestTime ? "（" + guestTime + " 交卷）" : ""}沒有承接。目前顯示的是帳號存檔，可在這台裝置登出後開啟同卷查看訪客成績` } : {}),
       adoptedFromGuest: sameAsGuest,
       pendingGuestAdoption: null,
       staleAdoptIntent: rawIntentPresent,
@@ -596,6 +602,7 @@ export function resolveSessionForUser(
     session: null,
     adoptedFromGuest: false,
     pendingGuestAdoption: null,
+    ...(adoptNonce ? { adoptionNotice: `剛考的那場${guestTime ? "（" + guestTime + " 交卷）" : ""}沒有承接。找不到這台裝置上 24 小時內的有效交卷存檔` } : {}),
     staleAdoptIntent: rawIntentPresent,
   };
 }

@@ -111,6 +111,7 @@ export function ResultView({
         return {
           id: q.id,
           number: i + 1,
+          bonus: isBonusAnswer(q.answer),
           answer: displayChoice,
           mark: session.marks[q.id],
           outcome: result.outcomes[q.id],
@@ -158,6 +159,7 @@ export function ResultView({
   const openMyOrig = openQuestion ? session.answers[openQuestion.id] : undefined;
   const openMyDisplay = openMyOrig ? toDisplayOptionLetter(openMyOrig, openOrder) : null;
   const openExplanationParts = openQuestion ? explanationParts(openQuestion) : [];
+  const bonusCount = questions.filter(q => isBonusAnswer(q.answer)).length;
   const passed = result.score >= 60;
   const hasWrong = result.wrong > 0;
 
@@ -254,9 +256,7 @@ export function ResultView({
                   登入後可把這次作答與錯題存進你的帳號
                 </p>
                 <p className="text-meta text-ink-muted">
-                  {hasWrong
-                    ? "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄，答錯的題目也會收進錯題管理"
-                    : "目前成績暫存在這台裝置；登入後會自動承接這張考卷的作答紀錄"}
+                  請在交卷後 24 小時內用這台裝置登入。帳號已有同卷存檔時會保留原場次，不會承接這場
                 </p>
               </div>
             </div>
@@ -292,6 +292,7 @@ export function ResultView({
                 {result.score}
                 <span className="ml-1.5 text-2xl font-semibold text-muted">/ 100</span>
               </p>
+              {bonusCount > 0 && <span className="text-meta text-ink">含送分 {bonusCount} 題</span>}
               <span
                 className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-meta font-semibold ${
                   passed

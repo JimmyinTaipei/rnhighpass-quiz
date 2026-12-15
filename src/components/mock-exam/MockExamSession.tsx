@@ -155,6 +155,7 @@ function isRecordedInStorage(flag: string): boolean {
 }
 
 interface InitialState {
+  adoptionNotice?: string;
   phase: Phase;
   session: ExamSession | null;
   /** 上次沒考完的存檔(確認頁用來顯示「繼續作答」) */
@@ -184,6 +185,7 @@ function restore(
     simplified && !previewMode
       ? resolveSessionForUser(paperSlug, groupId, questions, userId, { adoptNonce })
       : {
+          adoptionNotice: undefined,
           session: loadSession(paperSlug, groupId, questions, storageScope),
           adoptedFromGuest: false,
           pendingGuestAdoption: null,
@@ -197,6 +199,7 @@ function restore(
       saved: null,
       adoptedFromGuest: false,
       pendingGuestAdoption: resolved.pendingGuestAdoption,
+      adoptionNotice: resolved.adoptionNotice,
       staleAdoptIntent: resolved.staleAdoptIntent,
       saveFailed: !canPersistSessionStorage(),
     };
@@ -211,6 +214,7 @@ function restore(
       saved: null,
       adoptedFromGuest: resolved.adoptedFromGuest,
       pendingGuestAdoption: null,
+      adoptionNotice: resolved.adoptionNotice,
       staleAdoptIntent: resolved.staleAdoptIntent,
       saveFailed: !canPersistSessionStorage(),
     };
@@ -224,6 +228,7 @@ function restore(
       saved: null,
       adoptedFromGuest: false,
       pendingGuestAdoption: null,
+      adoptionNotice: resolved.adoptionNotice,
       staleAdoptIntent: resolved.staleAdoptIntent,
       saveFailed: !canPersistSessionStorage(),
     };
@@ -234,6 +239,7 @@ function restore(
     saved: existing,
     adoptedFromGuest: false,
     pendingGuestAdoption: null,
+    adoptionNotice: resolved.adoptionNotice,
     staleAdoptIntent: resolved.staleAdoptIntent,
     saveFailed: !canPersistSessionStorage(),
   };
@@ -1055,6 +1061,10 @@ function ExamRunner({
     window.scrollTo(0, 0);
   }
 
+  const adoptionNotice = initial.adoptionNotice && (
+    <p role="status" className="rounded-card bg-warning-bg p-4 text-ui text-warning-ink">{initial.adoptionNotice}</p>
+  );
+
   // ===== 顯示成績選項(step 3-1) =====
   if (phase === "scoreOptions") {
     return (
@@ -1076,6 +1086,8 @@ function ExamRunner({
   // ===== 確認頁 =====
   if (phase === "confirm" || !session) {
     return (
+      <>
+      {adoptionNotice}
       <ConfirmScreen
         title={title}
         subjectName={subjectName}
@@ -1094,6 +1106,7 @@ function ExamRunner({
         onConfirmRestart={proceedToScoreOptions}
         onCancelRestart={() => setDialog(null)}
       />
+      </>
     );
   }
 
@@ -1133,6 +1146,8 @@ function ExamRunner({
 
   if (phase === "result" && result) {
     return (
+      <>
+      {adoptionNotice}
       <ResultView
         paperSlug={paperSlug}
         groupId={groupId}
@@ -1174,6 +1189,7 @@ function ExamRunner({
         onAbandonAndLeave={abandonResultAndLeave}
         adoptedSaved={adoptedSaved}
       />
+      </>
     );
   }
 

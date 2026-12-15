@@ -556,8 +556,9 @@ export function QuestionCard({
         </button>
       )}
 
-      {revealed && (
-        <Explanation questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}>
+      {(revealed || !controlled) && (
+        <Explanation revealed={revealed} questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}>
+          {revealed && <>
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button
               type="button"
@@ -684,6 +685,7 @@ export function QuestionCard({
               )}
             </div>
           )}
+          </>}
         </Explanation>
       )}
 
