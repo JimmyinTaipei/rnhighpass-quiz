@@ -78,7 +78,7 @@
 
 ### P6 `astra-f2-latex`：筆記與 AI 回答支援 `$...$`（12-15 使用者要求，可自審，A 抽查）
 
-使用者偏好用 LaTeX，不要求 AI 改用 Unicode。目標：`$TXA_2$`、`$PGI_2$`、`$Ca^{2+}$`、`$PaCO_2$`、`$\\frac{a}{b}$` 在筆記與 AI 回答裡正確顯示
+使用者偏好用 LaTeX，不要求 AI 改用 Unicode。目標：`$TXA_2$`、`$PGI_2$`、`$Ca^{2+}$`、`$PaCO_2$`、`$\frac{a}{b}$` 在筆記與 AI 回答裡正確顯示
 
 | 項目 | 要做的事 |
 |---|---|
@@ -90,7 +90,7 @@
 | 提示詞 | `src/lib/ai/prompt.ts` 與 `kb-prompt.ts` 改成：化學式、離子、下標上標一律用 `$...$`（例：`$TXA_2$`、`$Ca^{2+}$`、`$PaCO_2$`），不要用 Unicode 上下標；刪掉 `kb-prompt.ts` 第 145 行的「優先 Unicode、不使用 LaTeX」 |
 | 深色模式 | 公式顏色跟著文字色，淺深色都看得清楚 |
 
-**驗收**：做一張樣本清單（寫進 `scripts/test-note-latex.ts`）逐條比對：`$TXA_2$`、`$PGI_2$`、`$Ca^{2+}$`、`$HCO_3^-$`、`$PaCO_2$`、`$\\frac{1}{2}$`、`$$K^+ > 5.5$$`、`NT$300`、`價格 $5 和 $10`、`` `$x$` ``、`\$`、錯誤語法 `$\\frac{1$`；再截圖：題目筆記、AI 回答（`?aimock=1` 改用含公式的假回答）、收藏本預覽、深色模式；CSP 強制下 Console 0 違規
+**驗收**：做一張樣本清單（寫進 `scripts/test-note-latex.ts`）逐條比對：`$TXA_2$`、`$PGI_2$`、`$Ca^{2+}$`、`$HCO_3^-$`、`$PaCO_2$`、`$\frac{1}{2}$`、`$$K^+ > 5.5$$`、`NT$300`、`價格 $5 和 $10`、`` `$x$` ``、`\$`、錯誤語法 `$\frac{1$`；再截圖：題目筆記、AI 回答（`?aimock=1` 改用含公式的假回答）、收藏本預覽、深色模式；CSP 強制下 Console 0 違規
 熱點：`src/lib/notes/format.ts`、`src/components/notes/NoteBody.tsx`、`src/components/notes/AiAskPanel.tsx`、`src/lib/ai/prompt.ts`、`src/lib/ai/kb-prompt.ts`、`package.json`（新增 `katex`，`pnpm install` 後一起 commit lockfile）
 
 ### P5 `astra-db-a03-a05`：資料庫方案（只寫方案，不套用）
