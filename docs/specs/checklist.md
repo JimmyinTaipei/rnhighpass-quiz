@@ -201,17 +201,17 @@
 
 - [ ] **P3 `astra-f2-login-plan`**（線 2，Astra medium）：B06、B11～B15、B21、R7-02 送分標示
 
-> （2026-12-15 C：待審，分支 astra-f2-login-plan，commit a87e922b，卡在 A 獨立審查）
+> （2026-12-15 C：待審，分支 astra-f2-login-plan，commit a87e922b，卡在 A 獨立審查→ A 12-15 審過，已合併 main `a439719e`，待部署）
 
 - [ ] **P4 `astra-f2-rwd-a11y`**（線 2，接 P3）：C03～C09、C11、C14、C15、B22、R6-05、R7-04／05、R7 視覺小項
 
-> （2026-12-15 C：待審，分支 astra-f2-rwd-a11y，commit bf0089e4，卡在 自審後待 A 抽查）
+> （2026-12-15 C：待審，分支 astra-f2-rwd-a11y，commit bf0089e4，卡在 自審後待 A 抽查→ A 12-15 審過，已合併 main `a439719e`，待部署）
 
-- [ ] **P6 `astra-f2-latex`**（線 2，接 P4）：筆記與 AI 回答支援 `$...$`（KaTeX）、提示詞改用 `$...$`（12-15 使用者要求）
+- [ ] **P6 `astra-f2-latex`**（線 2，接 P4）：筆記與 AI 回答支援 `$...$`（KaTeX）、提示詞改用 `$...$`（12-15 使用者要求；A 依使用者決定把公式字母改正體 `formula.css`）
 
-> （2026-12-15 C：待審，分支 astra-f2-latex，commit 888ba639，卡在 自審後待 A 抽查）
+> （2026-12-15 C：待審，分支 astra-f2-latex，commit 888ba639，卡在 自審後待 A 抽查→ A 12-15 審過，已合併 main `a439719e`，待部署）
 
-- [ ] **P5 `astra-db-a03-a05`**（線 3，Astra high，只出方案）：A03、A04、A05；審完由 A 決定 `0029` 是否發布前套用
+- [ ] **P5 `astra-db-a03-a05`**（線 3，Astra high，只出方案）：A03、A04、A05；審完由 A 決定 `0029` 是否發布前套用。⚠️ main 已有別的對話建立、未 commit 的 `database/migrations/0029_site_health.sql`（iOS 小工具網站存活檢查），線 3 回來時要先決定編號，避免撞號
 
 ### 第三梯次（延後到發布後）
 - [ ] C10（後台編輯 label，僅站長）、C12（題圖寬高 CLS，要改匯出流程）、C13（1440 對齊）、C16（字型預載）、A10（舊表配對別名）
