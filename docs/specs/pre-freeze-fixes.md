@@ -10,7 +10,7 @@
 | 線 | 對話等級 | worktree／port | 包（依序，分支接分支） |
 |---|---|---|---|
 | 線 1 | Astra **high** | `../rnhighpass-quiz-d`／3200 | P1 `astra-f1-ai-notes` → P2 `astra-f1-quiz-flow` |
-| 線 2 | Astra **medium** | `../rnhighpass-quiz-s1`／3300 | P3 `astra-f2-login-plan` → P4 `astra-f2-rwd-a11y` |
+| 線 2 | Astra **medium** | `../rnhighpass-quiz-s1`／3300 | P3 `astra-f2-login-plan` → P4 `astra-f2-rwd-a11y` → P6 `astra-f2-latex` |
 | 線 3 | Astra **high** | `../rnhighpass-quiz-c`／不開 dev server | P5 `astra-db-a03-a05`（只出方案與 migration 草稿，**不套用**） |
 
 **三條線可以同時寫程式，但 dev server 全機同時只能一個**（8 GB Mac）：要截圖前先 `pgrep -fl "next dev"`，有別人的就等；截完立刻關。lint／tsc 不受限
@@ -75,6 +75,23 @@
 | R7-04／R7-05 | 500px 手機比較表彈窗水平捲動＋最小欄寬；出處欄的 `*斜體*` 轉成斜體 |
 
 熱點：`src/components/ui/overlays.tsx`（Dialog 與 Sheet 安全距，**捲動還原段落留給 P2**）、`src/components/shell/*`、`src/components/learn/KnowledgePanel.tsx`（只動焦點）、`src/components/mock-exam/ConfirmDialog.tsx`、`GuestLoginPrompt.tsx`、`src/components/reading/*`、`src/app/globals.css`
+
+### P6 `astra-f2-latex`：筆記與 AI 回答支援 `$...$`（12-15 使用者要求，可自審，A 抽查）
+
+使用者偏好用 LaTeX，不要求 AI 改用 Unicode。目標：`$TXA_2$`、`$PGI_2$`、`$Ca^{2+}$`、`$PaCO_2$`、`$\\frac{a}{b}$` 在筆記與 AI 回答裡正確顯示
+
+| 項目 | 要做的事 |
+|---|---|
+| 渲染 | 用 **KaTeX**（`katex` 套件，**自帶 CSS 與字型，放在站內，不用 CDN**，`CSP_ENFORCE = true` 下 Console 0 違規）。接在 `src/lib/notes/format.ts`／`NoteBody.tsx` 的行內解析：`$...$` 行內、`$$...$$` 獨立一行；AI 回答面板（`AiAskPanel`）與所有顯示 `NoteBody` 的地方（題目、知識頁、表格、收藏本、自由筆記）一起生效 |
+| 不誤判 | 開頭 `$` 後面與結尾 `$` 前面不能是空白；`NT$300`、`$300`、單獨一個 `$` 不轉；反引號程式碼內不轉；`\$` 跳脫成普通 `$`；KaTeX 解析失敗時顯示原文（`throwOnError: false`），不讓整則筆記壞掉 |
+| 效能 | KaTeX 只在內容含 `$` 時才動態載入（`import()`），沒有公式的頁面不多載；記錄載入後 JS／CSS 增加多少 KB |
+| 編輯器 | 編輯時保留原文 `$...$`（不做所見即所得）；預覽／存檔後顯示渲染結果 |
+| 其他出口 | 匯出 Markdown 保留原文 `$...$`；收藏本預覽文字（去 Markdown 符號那段）把 `$TXA_2$` 顯示成 `TXA_2` 這類可讀文字，不出現 `$` |
+| 提示詞 | `src/lib/ai/prompt.ts` 與 `kb-prompt.ts` 改成：化學式、離子、下標上標一律用 `$...$`（例：`$TXA_2$`、`$Ca^{2+}$`、`$PaCO_2$`），不要用 Unicode 上下標；刪掉 `kb-prompt.ts` 第 145 行的「優先 Unicode、不使用 LaTeX」 |
+| 深色模式 | 公式顏色跟著文字色，淺深色都看得清楚 |
+
+**驗收**：做一張樣本清單（寫進 `scripts/test-note-latex.ts`）逐條比對：`$TXA_2$`、`$PGI_2$`、`$Ca^{2+}$`、`$HCO_3^-$`、`$PaCO_2$`、`$\\frac{1}{2}$`、`$$K^+ > 5.5$$`、`NT$300`、`價格 $5 和 $10`、`` `$x$` ``、`\$`、錯誤語法 `$\\frac{1$`；再截圖：題目筆記、AI 回答（`?aimock=1` 改用含公式的假回答）、收藏本預覽、深色模式；CSP 強制下 Console 0 違規
+熱點：`src/lib/notes/format.ts`、`src/components/notes/NoteBody.tsx`、`src/components/notes/AiAskPanel.tsx`、`src/lib/ai/prompt.ts`、`src/lib/ai/kb-prompt.ts`、`package.json`（新增 `katex`，`pnpm install` 後一起 commit lockfile）
 
 ### P5 `astra-db-a03-a05`：資料庫方案（只寫方案，不套用）
 
