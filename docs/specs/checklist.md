@@ -33,7 +33,8 @@
 - [ ] 4. 手機實機 iOS Safari、Android Chrome 各走一次（使用者自己測）
 - [x] 5. **4B 安全檢查發布前必修**（[報告](reports/report-audit-B-security.md)，12-15 A 審過）：B01 缺 D1 綁定不可回報已刪除、B02 金鑰清不掉要提示、B03 學校目標／國考目標／回報補原帳號核對、B07 刪除確認列出螢光、B08 修 kb-prompt 測試 → 交 Astra `astra-4b-fixes`（交辦提示詞第 10 節）
   （12-15 A：已部署 `1acbab10`，合併 `a04bb14a`，A 獨立審查通過）
-- [ ] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設，A 給數字；12-15 A 初步建議：只看 POST，同一 IP 10 秒內超過 100 次就擋，門檻放寬是因為校園共用 IP）
+- [x] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設；12-15 A 定案數字：網域方案若是 Free 只能用路徑，規則為「URI Path 不含 `.`」（排除靜態檔）、同一 IP 10 秒超過 300 次 → Block 10 秒；Workers Paid 不會升級網域方案。要精準只算 POST 可改用 Workers 內建 Rate Limiting binding，要改程式，排發布後）
+  （12-15 A：使用者已在 Cloudflare 後台手動設好；A 抽查正式站 6 頁 200、連續 20 次 200，正常瀏覽未被擋）
 - [ ] 7. 發布後：B05 收藏本分頁先讀當頁再解壓、B06 公式整頁排版總量上限；A03、A04、A10 照 P5／4A 排程
 
 ## 四、E-3 分階段測試（合併 E-1、test-walkthrough 第二節劇本與第七節路徑表）
@@ -78,8 +79,8 @@
 - [ ] **E3-0 發現：螢光 `bad_target` 誤拒**（prefix 開頭／suffix 結尾是空白時被 trim 誤判，失敗也沒提示）→ 交 Astra `astra-hl-target`（交辦提示詞第 11 節）；修好前不決定發布開 `highlight`
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
-- [ ] **AI 用量與預算跟帳號走**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
-- [ ] **E3-0 結果（12-15 Neon，[報告](reports/report-E3-0-neon-2026-12-15.md)）**：AI 17 次（14 成功、3 次 Hydrogen 60 秒逾時，逾時只在知識 AI）；醫學 11 正確、1 合理拒答、2 小錯（AI 自行補充處：硫酸鎂中毒切點、胰島素混合未註限制）、0 誤導。Neon 建議 `highlight`／`kb`／`table` 發布時先不開（待使用者拍板）
+- [ ] **AI 用量與預算跟帳號走＋處理時間正計時**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
+- [ ] **E3-0 結果（12-15 Neon，[報告](reports/report-E3-0-neon-2026-12-15.md)）**：AI 17 次（14 成功、3 次 Hydrogen 60 秒逾時，逾時只在知識 AI）；醫學 11 正確、1 合理拒答、2 小錯（AI 自行補充處：硫酸鎂中毒切點、胰島素混合未註限制）、0 誤導。**12-15 使用者拍板：`highlight`／`kb`／`table` 發布時先不開，修好並由 Astra 重測後再開**（AI 相關重測交 Astra，排在交辦第 11、12、13 節之後）
   1. A 已改：估計秒數 Hydrogen 5→20、Neon 10→30（`config.ts`，未部署）
   2. 待排（會影響已公開的題目 AI 與筆記）：`NoteBody` 同行 `< … >` 吞掉 `$PaCO_2$`；編號清單下 3 空白縮排 `*` 子列點殘留 `*`
   3. 待排（`kb` 開放前）：知識 AI 逾時（考慮 90 秒或降思考量）、提示詞補「以考選部公布答案為準」、有子段落的母標題沒有「問 AI」入口

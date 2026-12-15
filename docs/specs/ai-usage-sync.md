@@ -1,4 +1,4 @@
-# AI 用量與預算跟著帳號走（ai-usage-sync）
+# AI 用量與預算跟著帳號走（ai-usage-sync）＋處理時間正計時
 
 > 建立：2026-12-15 A（Opus）。使用者回報：同一帳號在 Safari 看得到本月 AI 用量，iPad、新登入的瀏覽器看不到，預算也回到預設。使用者選定「全部存 D1、跟帳號走」
 > 製作：Codex Astra high，分支 `astra-ai-usage-sync`。熱點檔：`src/lib/ai/usage.ts`、`src/components/notes/AISettings.tsx`、`src/components/notes/AiAskPanel.tsx`、`src/lib/notes/db.ts`（刪除清單）
@@ -50,3 +50,13 @@ AI 用量（當月各模式次數、估價、80%／100% 提醒進度）與設定
 - `docs/網站/同步/只存這台裝置的資料.md` 刪掉 `ai:usage:v1` 那段的「本機」說法，移到 `跟帳號走的資料.md`
 - `docs/網站/基本運作/刪除我的資料.md`、`額度與容量.md`、`docs/specs/U2a-AI問答決策筆記.md` 第 5 點
 - 隱私頁（`src/app/(site)/privacy/page.tsx`）如有寫「AI 用量只存裝置」要改成「AI 用量與預算數字存在帳號（不含問答內容與金鑰）」；文案改動回報給 A 看
+
+## 七、同包：AI 處理時間改正計時（12-15 使用者要求）
+
+`AiAskPanel` 與 `AISettings` 同為熱點檔，併在這包做
+
+1. 送出後按鈕從「回答中（最多 N 秒）」改成正計時，例如「回答中 12 秒（最多 60 秒）」，每秒更新；計時用獨立小元件（比照 `ElapsedClock`），不要讓整個面板每秒重繪
+2. 回答完成後，在回答下方的小字顯示「本次 N 秒」（逾時、取消、失敗也顯示實際等了幾秒）
+3. 計時從真正送出請求開始，到收到回應或中止為止；只存在畫面，不寫入 D1、不記錄
+4. 估計秒數（`estimatedSeconds`，12-15 A 已改 20／30）保留在模式選擇處
+5. 驗收：淺深色 1440 截圖「回答中」與「本次 N 秒」各一張；`aria-live` 不要每秒朗讀（只在完成時朗讀一次）
