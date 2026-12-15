@@ -151,8 +151,8 @@ test("如圖、下圖或全空白選項各自觸發缺圖提示，單一空白�
 test("牌價、思考、空正文、截斷（快速 1,200 字／仔細 3,000 字）與預估秒數", () => {
   assert.equal(price("fast"), "0.49");
   assert.equal(price("careful"), "1.46");
-  assert.equal(AI_MODELS.fast.estimatedSeconds, 5);
-  assert.equal(AI_MODELS.careful.estimatedSeconds, 10);
+  assert.equal(AI_MODELS.fast.estimatedSeconds, 20);
+  assert.equal(AI_MODELS.careful.estimatedSeconds, 30);
   assert.match(systemFor("fast"), /300～500 字/);
   assert.match(systemFor("careful"), /不設固定字數上限/);
   assert.match(systemFor("fast"), /Markdown 表格/);

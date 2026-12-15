@@ -78,7 +78,10 @@
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
 - [ ] **AI 用量與預算跟帳號走**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
-- [ ] **E3-0 發現（12-15 Neon）**：知識 AI 快速（Hydrogen）連兩題 60 秒逾時 → A 請 Neon 再測 1 次題目 AI（已公開）與 1 次知識 AI 仔細模式，區分是全站還是知識 AI 才有；有子段落的母標題筆記抽屜沒有「問 AI」入口（🟡 中）
+- [ ] **E3-0 結果（12-15 Neon，[報告](reports/report-E3-0-neon-2026-12-15.md)）**：AI 17 次（14 成功、3 次 Hydrogen 60 秒逾時，逾時只在知識 AI）；醫學 11 正確、1 合理拒答、2 小錯（AI 自行補充處：硫酸鎂中毒切點、胰島素混合未註限制）、0 誤導。Neon 建議 `highlight`／`kb`／`table` 發布時先不開（待使用者拍板）
+  1. A 已改：估計秒數 Hydrogen 5→20、Neon 10→30（`config.ts`，未部署）
+  2. 待排（會影響已公開的題目 AI 與筆記）：`NoteBody` 同行 `< … >` 吞掉 `$PaCO_2$`；編號清單下 3 空白縮排 `*` 子列點殘留 `*`
+  3. 待排（`kb` 開放前）：知識 AI 逾時（考慮 90 秒或降思考量）、提示詞補「以考選部公布答案為準」、有子段落的母標題沒有「問 AI」入口
 - [x] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）（2026-12-14 A：已部署 `decd8b08`，commit `2ba55b1e`）
 - [x] `U2-c1`：知識段落 AI（2026-12-15 A：已部署 `decd8b08`，commit `7e6b4fac`）
 - [x] `U2-c2`：整張表格 AI（2026-12-15 A：已部署 `decd8b08`，commit `d85fa9e3`）

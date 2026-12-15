@@ -13,7 +13,7 @@ export const AI_MODELS = {
     outputUsdPerMTok: 7.5,
     thinkingLevel: "MEDIUM",
     estimatedThoughts: 1024,
-    estimatedSeconds: 5,
+    estimatedSeconds: 20, // 12-15 Neon 實測 13–45 秒
     maxOutputTokens: 3072,
     maxAnswerChars: 1200,
   },
@@ -25,7 +25,7 @@ export const AI_MODELS = {
     outputUsdPerMTok: 15,
     thinkingLevel: "HIGH",
     estimatedThoughts: 2048,
-    estimatedSeconds: 10,
+    estimatedSeconds: 30, // 12-15 Neon 實測 16–45 秒
     maxOutputTokens: 6144,
     maxAnswerChars: 3000,
   },
