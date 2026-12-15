@@ -64,6 +64,23 @@ for (const s of [
   assert.equal(plainNote(s), s);
   assert.equal(parseNote(s)[0].runs[0].color, undefined);
 }
+// E3-0 的比較符號與編號下的子列點。
+const comparison = "（pH < 7.35），且是由二氧化碳滯留（$PaCO_2$ > 45 mmHg）所引起。";
+const nested = "2. 判讀\n   * **重點**說明\n   * 第二項";
+for (const parse of [parseNote, text => parseNoteBlocks(text).map(block => block.line)]) {
+  const [{ runs }] = parse(comparison);
+  assert.equal(runs.find(run => run.math === "inline")?.text, "$PaCO_2$");
+  assert.equal(runs.map(run => run.text).join(""), comparison);
+  assert.equal(parse('<span title="$x$">')[0].runs.some(run => run.math), false);
+  const [, first, second] = parse(nested);
+  assert.equal(first.prefix, "   * ");
+  assert.equal(second.prefix, "   * ");
+  assert.equal(first.runs[0].bold, true);
+  assert.equal(first.runs.some(run => run.italic), false);
+  assert.equal(first.runs.map(run => run.text).join(""), "重點說明");
+}
+assert.equal(serializeNote(parseNote(nested)), nested);
+assert.deepEqual(listPrefixInfo("   * "), { level: 1, kind: "bullet", marker: "*" });
 // 多層縮排（Tab / Shift+Tab）與有序清單 Enter 遞增測試
 assert.equal(MAX_INDENT_LEVEL, 4);
 assert.deepEqual(listPrefixInfo("      2. "), { level: 3, kind: "ordered", marker: "2." });

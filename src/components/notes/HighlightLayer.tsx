@@ -161,12 +161,14 @@ function Layer({ slug, owner, highlight, selectionAction }: {
   }
 
   async function write(anchor: Anchor, color: Color, editing?: Mark, restore = false) {
+    const showFailure = (message: string) => toast(message, { tone: "error", durationMs: 5000 });
     setBusy(true);
     try {
       const result = editing ? await changeHighlightColor(editing, color, owner) : await addHighlight({ ...anchor, color }, owner);
       if (!result.ok) {
-        toast(result.reason === "quota" ? "筆記空間已滿，請先清理空間" :
-          result.reason === "quota_or_conflict" ? "空間不足或標記已變更，請重新整理" : "無法儲存，請重新整理再試", { tone: "error" });
+        showFailure(result.reason === "bad_target" ? "無法標記這段文字，請重新選取" :
+          result.reason === "quota" ? "筆記空間已滿，請先清理空間" :
+          result.reason === "quota_or_conflict" ? "空間不足或標記已變更，請重新整理" : "無法儲存螢光，請重新整理再試");
         return;
       }
       notes?.adjustUsage(result.mark.body_bytes - (editing?.body_bytes ?? 0), editing ? 0 : 1);
@@ -174,7 +176,7 @@ function Layer({ slug, owner, highlight, selectionAction }: {
       if (restore) toast("已復原螢光");
       else { setHidden(false); close(); }
     } catch {
-      toast("儲存失敗，請確認網路連線", { tone: "error" });
+      showFailure("螢光儲存失敗，請確認網路連線");
     } finally { setBusy(false); }
   }
 

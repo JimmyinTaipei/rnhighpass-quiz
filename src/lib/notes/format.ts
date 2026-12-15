@@ -7,13 +7,15 @@ export type Run = { text: string; math?: "inline" | "display"; bold?: boolean; i
 // 保留原始列點符號、縮排與序號，切換原文模式時不重排
 export type Line = { prefix: string; runs: Run[] };
 export const MAX_INDENT_LEVEL = 4;
-export const blockPattern = /^(?:#{1,3}|>|(?: {2}){0,4}(?:[-*]|\d{1,9}\.)) /;
+// 編號「1. 」下的星號子項也可能對齊三格，保留原始縮排並視為一層。
+export const blockPattern = /^(?:#{1,3}|>| {3}\*|(?: {2}){0,4}(?:[-*]|\d{1,9}\.)) /;
 
 export function listPrefixInfo(prefix: string): {
   level: number;
   kind: "bullet" | "ordered";
   marker: string;
 } | null {
+  if (prefix === "   * ") return { level: 1, kind: "bullet", marker: "*" };
   const m = /^((?: {2}){0,4})([-*]|\d{1,9}\.) $/.exec(prefix);
   if (!m) return null;
   return {
@@ -73,7 +75,7 @@ export function escapeOutsideMath(text: string, escape: (part: string) => string
 // 先取出不支援的行內語法，避免解析連結標籤或程式碼裡的星號。
 function parseRuns(source: string, color?: Color): Run[] {
   const markup =
-    /\\([\\*{}-]|#{1,3}(?= )|>(?= )|\d(?=\d{0,8}\. ))|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<[^>]*>|\{([紅藍綠]|#[\da-fA-F]{6})\|((?:\\.|[^{}\\])+)\}|(\*+)/g;
+    /\\([\\*{}-]|#{1,3}(?= )|>(?= )|\d(?=\d{0,8}\. ))|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<\/?[a-zA-Z][^<>]*>|\{([紅藍綠]|#[\da-fA-F]{6})\|((?:\\.|[^{}\\])+)\}|(\*+)/g;
   const tokens = source.includes("$") ? new RegExp(markup.source + "|(" + formula.source + ")", "g") : markup;
   const runs: Run[] = [];
   const open: { size: number; index: number }[] = [];
