@@ -79,6 +79,7 @@
 - [x] `K3-b4`：選字加入筆記（12-14 A：已合併，commit `947e758a`，已移除暫存 worktree）[整批回報](reports/report-batch-phase4.md)
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 - [ ] **E3-0 發現：螢光 `bad_target` 誤拒**（prefix 開頭／suffix 結尾是空白時被 trim 誤判，失敗也沒提示）→ 交 Astra `astra-hl-target`（交辦提示詞第 11 節）；修好前不決定發布開 `highlight`
+  - （12-15 C／Astra：待審，分支 `astra-hl-target`，commit `8bb67bca`，待 A 審查與 DEV 提示複驗）[回報](reports/report-astra-hl-target.md)
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
 - [ ] **AI 用量與預算跟帳號走＋處理時間正計時**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）

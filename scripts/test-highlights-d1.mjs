@@ -4,6 +4,7 @@ import { globSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
+import { createAnchor, locateAnchor, sectionText } from "../src/lib/notes/highlights-anchor.ts";
 
 const require = createRequire(import.meta.url);
 const { build } = require("../" + globSync("node_modules/.pnpm/esbuild@*/node_modules/esbuild")[0]);
@@ -71,6 +72,37 @@ const input = {
   color: "mint", start_offset: 2, end_offset: 4, content_hash: "0123456789abcdef",
 };
 const note = "INSERT INTO notes(id,user_id,target_type,target_id,body_gz,body_bytes,created_at,updated_at) VALUES ('n','a','kb','abg',x'00',?,1,1)";
+test("正規化段落切出的 32 字邊界空白、段首與段尾都能存回並定位", async () => {
+  const env = setup();
+  const left = " " + "前".repeat(31);
+  const right = "後".repeat(31) + " ";
+  for (const [before, after, prefix, suffix] of [
+    ["首" + left, "末", left, "末"],
+    ["首", right + "末", "首", right],
+    ["", " 末", "", " 末"],
+    ["首 ", "", "首 ", ""],
+  ]) {
+    const section = sectionText(input.section_id, before + input.quote + after);
+    const start = before.length, end = start + input.quote.length;
+    const anchor = createAnchor(input.slug, section, start, end, section.id);
+    assert.equal(anchor.prefix, prefix);
+    assert.equal(anchor.suffix, suffix);
+    const result = await env.addHighlight({ ...anchor, color: input.color }, "a");
+    assert.equal(result.ok, true);
+    const { marks } = await env.device().getArticleHighlights(input.slug, "a");
+    assert.deepEqual(locateAnchor(marks.find(m => m.id === result.mark.id), input.slug, [section]), {
+      kind: "located", section_id: section.id, start_offset: start, end_offset: end,
+    });
+  }
+});
+test("前後文拒絕連續或特殊空白，選字仍不能有首尾空白", async () => {
+  const env = setup();
+  for (const patch of [{ prefix: "  " }, { suffix: "後  文" }, { prefix: "前\t" },
+    { suffix: "\n文" }, { suffix: "\u00a0文" }, { quote: " 重" }, { quote: "重 " }]) {
+    assert.equal((await env.addHighlight({ ...input, ...patch }, "a")).reason, "bad_target");
+  }
+  assert.equal(env.queries.length, 0);
+});
 test("一篇一次、第二裝置讀回、換色與版本衝突", async () => {
   const env = setup();
   const { mark } = await env.addHighlight({ ...input, body_bytes: 1 }, "a");

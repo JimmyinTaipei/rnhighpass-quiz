@@ -36,7 +36,8 @@ function validInput(input: HighlightInput) {
   return (section_id === "_intro" || (section?.slug === slug && section.id === section_id)) &&
     validColor(color) && validText(quote, 400) && !!quote && quote === normalizeText(quote) &&
     validText(prefix, 32) && validText(suffix, 32) &&
-    normalizeText(prefix + quote + suffix) === prefix + quote + suffix &&
+    // 32 字切片的兩端可以剛好是單一空格，不能再 trim。
+    !/ {2}|[^\S ]/u.test(prefix + quote + suffix) &&
     Number.isSafeInteger(start_offset) && start_offset >= prefix.length &&
     (start_offset === prefix.length || Array.from(prefix).length === 32) &&
     Number.isSafeInteger(end_offset) && end_offset === start_offset + quote.length &&
