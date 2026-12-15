@@ -15,7 +15,7 @@
 | 4A～4C 修正 | Neon high（第一梯次）／Codex Astra（第二梯次＋R7） | high／medium | [pre-freeze-fixes](pre-freeze-fixes.md)、本檔第九節 | 第一梯次 ✅；第二梯次 12-15 交 Astra 三條線 |
 | E-3 分階段測試 E3-0～E3-12（見第四節；12-15 E3-0、E3-2、E3-3、E3-4、E3-5、E3-8 完成，修正交辦第 14 節） | Neon high／Duet／Muse／使用者 | — | [e3-分階段測試](e3-分階段測試.md) | ⬜ E3-0 現在可開；E3-6、E3-7 線 1 部署後；其餘線 2 部署後 |
 
-（2026-12-15 製作者 C／Codex Astra medium：待審，分支 astra-e3-fixes，commit 70156575，卡在 A 審查，見 [E3 修正報告](reports/report-astra-e3-fixes.md)）
+（12-15 交辦第 14 節 E3-2／3／5／8 修正＋10 題選項補回：已合併 c40fc51e、部署主站 dc06933b＋考場站 457f242f）
 
 **給製作者**：狀態行寫在上表「狀態」欄或表下，不打勾
 
@@ -81,11 +81,11 @@
 - [x] `K3-b4`：選字加入筆記（12-14 A：已合併，commit `947e758a`，已移除暫存 worktree）[整批回報](reports/report-batch-phase4.md)
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 - [ ] **E3-0 發現：螢光 `bad_target` 誤拒**（prefix 開頭／suffix 結尾是空白時被 trim 誤判，失敗也沒提示）→ 交 Astra `astra-hl-target`（交辦提示詞第 11 節）；修好前不決定發布開 `highlight`
-  - （12-15 C／Astra：待審，分支 `astra-hl-target`，commit `8bb67bca`，待 A 審查與 DEV 提示複驗）[回報](reports/report-astra-hl-target.md)
+  - （12-15 螢光 bad_target＋失敗提示＋NoteBody 渲染：已合併 78d0f7e5、部署 dc06933b；DEV 實際畫面待 E3-0 重測）
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
-- [ ] **AI 用量與預算跟帳號走＋處理時間正計時**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
-  （2026-12-15 C（Codex Astra high）：待審，分支 astra-ai-usage-sync，commit 651db5ef，卡在 A 審查，0004 未套遠端）[回報與截圖](reports/report-astra-ai-usage-sync.md)
+- [x] **AI 用量與預算跟帳號走＋處理時間正計時**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
+  （12-15 已合併 6aea4fcf、遠端 D1 0004 已套、部署 dc06933b；待使用者用 Safari＋iPad 對本月用量）
 - [ ] **E3-0 結果（12-15 Neon，[報告](reports/report-E3-0-neon-2026-12-15.md)）**：AI 17 次（14 成功、3 次 Hydrogen 60 秒逾時，逾時只在知識 AI）；醫學 11 正確、1 合理拒答、2 小錯（AI 自行補充處：硫酸鎂中毒切點、胰島素混合未註限制）、0 誤導。**12-15 使用者拍板：`highlight`／`kb`／`table` 發布時先不開，修好並由 Astra 重測後再開**（AI 相關重測交 Astra，排在交辦第 11、12、13 節之後）
   1. A 已改：估計秒數 Hydrogen 5→20、Neon 10→30（`config.ts`，未部署）
   2. 待排（會影響已公開的題目 AI 與筆記）：`NoteBody` 同行 `< … >` 吞掉 `$PaCO_2$`；編號清單下 3 空白縮排 `*` 子列點殘留 `*`
