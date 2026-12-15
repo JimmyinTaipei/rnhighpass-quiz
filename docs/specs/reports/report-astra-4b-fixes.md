@@ -73,3 +73,14 @@
 3,000 人各操作一次，成功路徑相較原版新增 Supabase 查詢 0、寫入 0、Auth 呼叫 0，D1 讀取 0、寫入 0。綁定檢查只取環境物件，使用既有 getUser，裝置清理只操作瀏覽器。兩庫仍各自交易，後段失敗手動重試會重跑既有刪除流程
 
 未擴大規格，無需使用者決定。未做真人雙分頁或正式服務驗證，未連正式資料庫、未改 migration、未合併或部署。未開 dev server。下一步由 A 審查
+
+## 審查
+
+2026-12-15 A（Opus）獨立審查：**通過**
+
+- B01 通過：RPC 前先 `canClearMyNotes()`，缺綁定不動 Supabase；後段失敗回 ok:false 並說明已刪部分；只有 development 免綁定
+- B02 通過：金鑰與問答快取各自回報，登出不被擋；`reconcileKey` 在帳號不符時不清（回 undefined）會顯示警告，屬保守，可接受
+- B03 通過：三張表單以 `useState` 固定首次 UID，伺服器 `getUser` 比對，SQL 仍用伺服器 UID；國考只核對新建（修改走既有 user_id 條件），符合規格
+- B07、B08 通過
+- 另查：`ReportButton` 改用 `useViewer`，所有使用處（QuestionCard、知識頁、表格頁）都在 `(site)` 的 ViewerProvider 內，`(exam)`、`(print)` 沒有使用，不會卡在「確認登入狀態中」
+- A 重跑：tsc 0 錯、test-highlights-d1 7/7、usage-audit --strict 通過（0 新增）、check-ui 無新增、account-guard 通過
