@@ -127,7 +127,7 @@ references:
 
 - **< 0.5 cm**：多喝水、多活動，觀察約 2 週等自行排出；**> 0.5 cm** 不易自行排出，需積極處理（《內外科護理學》）
 - 藥物：
-   1. **止痛優先**：**NSAIDs 為第一線**（止痛並減少輸尿管痙攣，腎功能不全者慎用）；無法使用或劇痛時依醫囑改用鴉片類（如 morphine），**應避免 meperidine(pethidine)**（其代謝物 normeperidine 具神經毒性，在結石阻塞或腎功能受損時易蓄積引發癲癇；來源：[EAU Urolithiasis Guidelines 2025](https://uroweb.org/guidelines/urolithiasis)）（⚠️ 國考舊題提醒：舊課本曾並列 meperidine，現行臨床用藥安全已不建議使用）
+   1. **止痛優先**：**NSAIDs 為第一線**（止痛並減少輸尿管痙攣，腎功能不全者慎用）；無法使用或劇痛時依醫囑改用鴉片類（如 morphine），**應避免 meperidine(pethidine)**（EAU 指出它比 NSAIDs 更常引起嘔吐、也更常需要追加止痛，用鴉片類時建議選 pethidine 以外的藥，[EAU Urolithiasis Guidelines 3.4.1](https://uroweb.org/guidelines/urolithiasis/chapter/guidelines)；另外長時間使用時代謝物 normeperidine 蓄積可引發癲癇，[Demerol 仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b31d1308-28c3-43f4-e0a6-2f3ed76b8975)）（⚠️ 國考舊題提醒：舊課本曾並列 meperidine，現行臨床用藥安全已不建議使用）
    2. 解痙劑放鬆輸尿管平滑肌
    3. 合併感染先用廣效抗生素
    4. 新指引：遠端輸尿管結石(> 5 mm)可用 **α 阻斷劑**（如 tamsulosin）幫助排石（EAU，European Association of Urology 尿路結石指引）；見 [[alpha-blockers]]
@@ -137,7 +137,7 @@ references:
 
 | 方式 | 適用 | 護理重點 |
 |---|---|---|
-| **體外震波碎石術**(ESWL, extracorporeal shock wave lithotripsy) | **腎、上段輸尿管**結石 | 不需住院；震波與心電圖 **R 波同步**；**孕婦、凝血異常、用抗凝劑者不適用**；術後多喝水約 3,000 mL、**過濾尿液**收集碎石，2–5 天內排出；**嚴重發燒或血尿要回診**；舊課本寫結石 > 2 cm 先放**雙 J 導管**輔助，現行 **EAU 2025 指引對 > 2 cm 腎結石首選 PCNL**（ESWL 主要適用於 < 2 cm、下腎盞 < 1 cm；來源：[EAU 2025](https://uroweb.org/guidelines/urolithiasis)） |
+| **體外震波碎石術**(ESWL, extracorporeal shock wave lithotripsy) | **腎、上段輸尿管**結石 | 不需住院；震波與心電圖 **R 波同步**；**孕婦、凝血異常、用抗凝劑者不適用**；術後多喝水約 3,000 mL、**過濾尿液**收集碎石，2–5 天內排出；**嚴重發燒或血尿要回診**；舊課本寫結石 > 2 cm 先放**雙 J 導管**輔助，現行 **EAU 指引對 > 2 cm 腎結石首選 PCNL**（強建議；ESWL 主要適用於 < 2 cm、下腎盞 < 1 cm；來源：[EAU Urolithiasis Guidelines](https://uroweb.org/guidelines/urolithiasis/chapter/guidelines)） |
 | 經尿道碎石術 | **膀胱**與輸尿管結石 | 半身麻醉、住院 |
 | 經皮腎造瘻碎石術(PCNL, percutaneous nephrolithotomy) | 較大的腎結石 | 全身麻醉；術後**腎造瘻管**引流，觀察尿量與碎石 |
 | 傳統開刀取石 | **鹿角狀**或超過 4 公分的腎結石 | 全身麻醉、大傷口 |

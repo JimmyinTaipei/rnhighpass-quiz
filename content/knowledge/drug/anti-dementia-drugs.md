@@ -68,7 +68,7 @@ references:
    1. **可進入中樞**（三級胺或脂溶性高）：donepezil、rivastigmine、galantamine、physostigmine
    2. **只作用在周邊**（四級銨，不易通過血腦障壁）：neostigmine、pyridostigmine、edrophonium，用在重症肌無力、術後腸蠕動與尿滯留、逆轉肌肉鬆弛劑
 3. 效果：認知、日常功能與整體評估**小幅改善或暫時穩定**，因人而異；**不會**阻止神經退化
-4. **新一代疾病修飾藥物**：抗類澱粉蛋白單株抗體用於**早期**阿茲海默症（輕度認知障礙或輕度失智，且經 PET 或腦脊髓液證實類澱粉蛋白沉積），用藥前須檢測 **APOE 基因型**並以定期**腦部 MRI** 監測腦水腫與微出血(ARIA)；台灣食藥署於 **2025 年**核准 **lecanemab**（樂意保 Leqembi，每兩週靜脈注射）與 **donanemab**（欣智樂 Kisunla，每四週靜脈注射，斑塊清除達標後可評估停藥），2025 年 6 月起於醫學中心自費施打，經健保署專家會議考量長期實證、ARIA 風險與成本效益後**暫未納入健保給付**（截至 2026 年仍為全額自費；TFDA、健保署審議報導）
+4. **新一代疾病修飾藥物**：抗類澱粉蛋白單株抗體用於**早期**阿茲海默症（輕度認知障礙或輕度失智，且經 PET 或腦脊髓液證實類澱粉蛋白沉積），用藥前須檢測 **APOE 基因型**並以定期**腦部 MRI** 監測腦水腫與微出血(ARIA)；台灣食藥署於 **2025 年**核准 **lecanemab**（樂意保 Leqembi，2025-02-17 發證，每兩週靜脈注射）與 **donanemab**（欣智樂 Kisunla，2025-04-07 發證，每四週靜脈注射，斑塊清除達標後可評估停藥），台灣適應症只限 **APOE ε4 異型合子或非帶因者**（同型合子 ARIA 風險較高，美國仿單列為黑框警語），所以用藥前要驗 APOE（[食藥署開放資料平臺](https://data.fda.gov.tw/)許可證衛部菌疫輸字第 001273、001285 號；[DailyMed Leqembi](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1ff786-e577-410a-a273-c4d7d0e4e975)、[Kisunla](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=190352d4-ef62-4679-b4fa-e846e2766afa)）；2025-06-23 起醫院開始自費施打（[科技新報轉中央社 2025-06-23](https://technews.tw/2025/06/23/leqembi-kisunla-hta/)），健保專家諮議會議考量長期療效、成本效益後，先後決議兩款都**暫不建議納入健保給付**，目前仍全額自費（[公視 2025-08-01](https://news.pts.org.tw/article/763555)；[經濟日報 2026-02-01](https://money.udn.com/money/story/5648/9302550)）
 
 ::questions{ids="106-2_PC_019,105-1_BM_051"}
 
