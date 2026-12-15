@@ -37,7 +37,7 @@ references:
 
 - 肛門栓劑吸收的部位是**直腸黏膜**
 - 給栓劑：**左側臥**（右側臥、屈膝仰臥都錯）；深呼吸放鬆，**不要閉氣**；不可用棉枝推；**摸到糞便要避開**（讓藥貼直腸黏膜），或依醫囑先清除
-- 肛門栓劑深度：成人國考答案 **約 6.4–7.6 cm（2.5–3 吋）**(110-1_FA_017)、「約 7 cm」正確(111-2_FA_003)，塞到 10 cm（4 吋）判錯(109-1_FA_007)；兒童肛門栓劑依兒科衛教建議嬰幼兒約 **1.25–2.5 cm**、較大兒童約 **2–5 cm**，推過內括約肌即可（⚠️ 國考舊題提醒：114-1_FA_011 曾將 3 歲兒童「約 2 吋」視為正確敘述，該題錯在右側臥）。**陰道栓劑**推入約 7.5–10 cm，只塞 2 cm 判錯(112-3_FA_010)
+- 肛門栓劑深度：成人國考答案 **約 6.4–7.6 cm（2.5–3 吋）**(110-1_FA_017)、「約 7 cm」正確(111-2_FA_003)，塞到 10 cm（4 吋）判錯(109-1_FA_007)；兒童肛門栓劑推過內括約肌即可，嬰幼兒約 **1.25–2.5 cm**、兒童約 **2.5 cm（1 吋）**（[MedlinePlus](https://medlineplus.gov/druginfo/meds/a601174.html)；[北市聯醫用藥指導單](https://www-ws.gov.taipei/001/Upload/446/relfile/22055/9101903/27f1c2ed-597a-4004-b652-89d3bcbe14db.pdf)；[KidsHealth](https://khpi.kidshealth.org/en/parent/1673.html)）（⚠️ 國考舊題提醒：114-1_FA_011 曾將 3 歲兒童「約 2 吋」視為正確敘述，該題錯在右側臥）。**陰道栓劑**沿後壁推入約 8–10 cm（[Doyle & McCutcheon《Clinical Procedures for Safer Patient Care》6.5](https://med.libretexts.org/Bookshelves/Nursing/Clinical_Procedures_for_Safer_Patient_Care_%28Doyle_and_McCutcheon%29/06%3A_Non-Parenteral_Medication_Administration/6.05%3A_Administering_Medications_Rectally_and_Vaginally)；課本約 5 cm，基護下冊 p.221），只塞 2 cm 判錯(112-3_FA_010)
 - 塞完**用衛生紙壓住肛門到沒有便意**、保持原姿勢 15 分鐘、**保留 15–30 分鐘**；不要立即下床解便；**栓劑前端可塗潤滑劑**
 - 「宜於飯後 1 小時塞入以利用胃結腸反射」是錯的
 - 給藥前病人**腹絞痛、冒冷汗**：**立即停止**、看生命徵象（不是請病人忍耐）
@@ -140,7 +140,7 @@ references:
 1. 吸收：靠**直腸黏膜**微血管，可部分避開肝臟首渡效應；比口服快
 2. 深度
    1. 成人：國考答案約 **6.4–7.6 cm（2.5–3 吋）**(110-1_FA_017)、「約 7 cm」為正確敘述(111-2_FA_003)，塞到 10 cm（4 吋）判錯(109-1_FA_007)；課本概念圖寫「約 2–4 公分」（引 Lowry 2016），與國考答案不同，考試以國考答案為準（來源：蘇麗智《實用基本護理學》下冊第 13 章）
-   2. 兒童：兒科衛教建議嬰幼兒約 **1.25–2.5 cm**、較大兒童約 **2–5 cm**，推過肛門內括約肌即可（來源：成大醫院／衛福部醫院兒童肛門栓劑用藥指導）（⚠️ 國考舊題提醒：114-1_FA_011 曾將 3 歲兒童「約 2 吋」視為正確敘述，該題錯在右側臥）
+   2. 兒童：推過肛門內括約肌即可，嬰兒約 **1.25–2.5 cm**（[MedlinePlus](https://medlineplus.gov/druginfo/meds/a601174.html)；北市聯醫寫嬰幼兒 1.5–2.5 cm，[北市聯醫用藥指導單](https://www-ws.gov.taipei/001/Upload/446/relfile/22055/9101903/27f1c2ed-597a-4004-b652-89d3bcbe14db.pdf)），兒童約 **2.5 cm（1 吋）**([KidsHealth](https://khpi.kidshealth.org/en/parent/1673.html))（⚠️ 國考舊題提醒：114-1_FA_011 曾將 3 歲兒童「約 2 吋」視為正確敘述，該題錯在右側臥）
    3. 原則：推過內括約肌就好，太深會不舒服
 3. 軟便栓劑（Bisacodyl，Dulcolax）的時間
    1. 課本：**飯前約 30 分鐘**塞，配合飯後的胃結腸反射
@@ -155,7 +155,7 @@ references:
 
 1. 用途：陰道感染（念珠菌）、萎縮性陰道炎的荷爾蒙乳膏
 2. 姿勢：**屈膝仰臥**
-3. 戴手套推入陰道約 7.5–10 cm（約一指長，送到後穹窿；課本概念圖約 5 cm；國考 112-3_FA_010 判只塞 2 cm 為錯）；乳膏用塗藥管
+3. 戴手套沿陰道後壁推入約 8–10 cm（約一指長，送到後穹窿；[Doyle & McCutcheon《Clinical Procedures for Safer Patient Care》6.5](https://med.libretexts.org/Bookshelves/Nursing/Clinical_Procedures_for_Safer_Patient_Care_%28Doyle_and_McCutcheon%29/06%3A_Non-Parenteral_Medication_Administration/6.05%3A_Administering_Medications_Rectally_and_Vaginally)）；課本寫約 5 cm（基護下冊 p.221）；國考 112-3_FA_010 判只塞 2 cm 為錯；乳膏用塗藥管
 4. 給藥後**平躺約 15 分鐘**；睡前給藥較不會流出，可墊護墊
 
 ## 吸入法 {#inhalation}

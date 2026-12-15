@@ -245,7 +245,7 @@
 | 無重疊 | drug/antiepileptics.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antifungals.md | 10 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antihistamines-autacoids.md | 4 | 0 | 0 | 0 | — |  |
-| 無重疊 | drug/antineoplastics.md | 16 | 0 | 0 | 0 | — |  |
+| 無重疊 | drug/antineoplastics.md | 12 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antiparasitics.md | 9 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antiparkinson-drugs.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antiplatelets.md | 0 | 0 | 0 | 0 | — |  |
