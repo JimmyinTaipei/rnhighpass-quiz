@@ -13,7 +13,7 @@
 | 線上版本 | **dc06933b**（12-15 深夜：AI 用量跟帳號走＋正計時（D1 0004 已套）、螢光 bad_target＋NoteBody 渲染、E3-2／3／5／8 修正、10 題選項補回；考場站 457f242f）；前一版 27817579（C-2 #35–#64 內容修正、AI 估計秒數 20／30）；前一版 1acbab10（12-15 晚：4B 發布前必修 B01 缺 D1 綁定不刪、B02 金鑰清不掉提示、B03 表單固定原帳號、B07 刪除確認列螢光、B08 測試，合併 `a04bb14a`）；前一版 7307bdd5（12-15：線 2 P3 登入回跳與目標、P4 RWD 與無障礙、P6 筆記與 AI 公式 KaTeX（字母正體）、12-15 更新紀錄）；Supabase **0030** 已套用（A05 同日重做連對不再多算；正式庫另有其他對話套用的 0029_site_health）；前一版 c002f542（線 1＋C-2 #1–#34）。更早的版本串見封存檔 |
 | main 已合併、未部署 | 無 |
 | 等 A 審、合併 | 無（下一批：Astra `astra-ai-usage-sync`、`astra-hl-target`） |
-| 發布前檢查 | checklist 第三節 1～7 項：1～4 待指定負責人（隱私頁已併入 1A）；5 4B 必修交 Astra；6 B04 Cloudflare 流量限制由使用者設；7 發布後項目（清單在 [checklist](specs/checklist.md) 第三節） |
+| 發布前檢查 | [checklist](specs/checklist.md) 第一節（發布前要做完）、第二節（發布前檢查）；發布後項目在第四節。4B 必修、B04 流量限制 12-15 已完成 |
 | 硬碟空間 | 約 **11 GiB**（12-15 晚清 Simulator 與 pnpm 快取後部署） |
 | 製作中 | Astra：AI 用量跟帳號走（第 12 節，D1 0004）、螢光 bad_target（第 11 節）；Neon E3-0 螢光筆＋知識／表格 AI 實測；C-2 抽查 #35–#64（分支 `opus-c2-review`，使用者晚點用 Opus xhigh）；E3 其餘階段見 [e3-分階段測試](specs/e3-分階段測試.md)（E3-1／4／8 未登入部分已由 Astra 自動化完成）；A03（發布後）、A04（發布後首個維護窗口）見 [P5 報告](specs/reports/report-db-a03-a05.md) |
 | 正式網址 | `quiz.rnhighpass.com`；封測期間 noindex（第四節發布當天拿掉） |

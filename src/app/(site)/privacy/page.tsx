@@ -25,7 +25,7 @@ export default async function PrivacyPage() {
       <Card>
         <PageHeader title="隱私與資料" className="mb-4" />
         <div className="space-y-2 text-ui leading-relaxed text-ink-strong">
-          <p>多保命題庫只收集提供功能所需的最少資料，不要求填寫生日、電話等個人資料</p>
+          <p>多保命護理測驗網只收集提供功能所需的最少資料，不要求填寫生日、電話等個人資料</p>
 
           <h2 className={h2}>我們收集什麼</h2>
           <ul className="list-disc space-y-1 pl-5">
