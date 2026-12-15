@@ -15,6 +15,8 @@
 | 4A～4C 修正 | Neon high（第一梯次）／Codex Astra（第二梯次＋R7） | high／medium | [pre-freeze-fixes](pre-freeze-fixes.md)、本檔第九節 | 第一梯次 ✅；第二梯次 12-15 交 Astra 三條線 |
 | E-3 分階段測試 E3-0～E3-12（見第四節；12-15 E3-0、E3-2、E3-3、E3-5、E3-8 完成，修正交辦第 14 節） | Neon high／Duet／Muse／使用者 | — | [e3-分階段測試](e3-分階段測試.md) | ⬜ E3-0 現在可開；E3-6、E3-7 線 1 部署後；其餘線 2 部署後 |
 
+（2026-12-15 製作者 C／Codex Astra medium：待審，分支 astra-e3-fixes，commit 70156575，卡在 A 審查，見 [E3 修正報告](reports/report-astra-e3-fixes.md)）
+
 **給製作者**：狀態行寫在上表「狀態」欄或表下，不打勾
 
 ## 二、C-2 收尾（A）
