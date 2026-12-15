@@ -125,6 +125,7 @@ export default function QuestionNotes({
             <Button
               onClick={() => {
                 setError("");
+                store.retrySummary();
                 retry((n) => n + 1);
               }}
             >

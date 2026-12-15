@@ -62,6 +62,7 @@ function failure(status: number): Result {
   return { error: "Google 暫時無法回答，請稍後再試" };
 }
 
+export const AI_TIMEOUT_SECONDS = { fast: 60, careful: 180 } as const;
 let pending = false;
 let mockCount = 0;
 const DEFAULT_MOCK_ANSWER =
@@ -76,21 +77,30 @@ export async function askPrompt(
   uid: string,
   payload: GeminiPromptPayload,
   mode: Mode,
-  signal: AbortSignal,
+  cancel: AbortSignal,
   options?: AskPromptOptions,
 ): Promise<Result> {
   if (pending) return { error: options?.busyError ?? "請等上一個提問完成，或先取消提問" };
   const key = readKey(uid);
   if (!key) return { error: "請先到設定頁儲存金鑰" };
+  const controller = new AbortController();
+  const { signal } = controller;
+  const abort = () => controller.abort();
+  const timeout = new DOMException("Timeout", "TimeoutError");
+  const timer = setTimeout(() => controller.abort(timeout), AI_TIMEOUT_SECONDS[mode] * 1000);
   pending = true;
   try {
+    if (cancel.aborted) abort();
+    signal.throwIfAborted();
+    cancel.addEventListener("abort", abort, { once: true });
     if (
       process.env.NODE_ENV === "development" &&
       typeof location !== "undefined" &&
       new URLSearchParams(location.search).get("aimock") === "1"
     ) {
       await new Promise<void>((resolve, reject) => {
-        const timer = setTimeout(resolve, 500);
+        const delay = Number(new URLSearchParams(location.search).get("aidelay"));
+        const timer = setTimeout(resolve, delay > 0 ? Math.min(delay, 200_000) : 500);
         signal.addEventListener(
           "abort",
           () => {
@@ -141,9 +151,12 @@ export async function askPrompt(
     if (!response.ok) return failure(response.status);
     return parseReply(mode, await response.json());
   } catch {
-    return { error: signal.aborted ? "已取消提問，Google 仍可能計費" : "連線失敗，請確認網路後再試" };
+    if (signal.reason === timeout) return { error: "提問逾時，原請求可能已計費，系統不會自動重送" };
+    return { error: signal.aborted ? "已取消提問，Google 仍可能計費" : "連線中斷，請確認網路後再試" };
   } finally {
     pending = false;
+    clearTimeout(timer);
+    cancel.removeEventListener("abort", abort);
   }
 }
 

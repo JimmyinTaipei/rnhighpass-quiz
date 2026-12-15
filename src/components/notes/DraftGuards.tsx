@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Copy, ExternalLink, RefreshCw } from "lucide-react";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { Button, LinkButton, Notice } from "@/components/ui/primitives";
@@ -144,5 +144,40 @@ export function DraftRescueAlert({
         )}
       </div>
     </Notice>
+  );
+}
+
+// 保留 Link 原本的返回、分頁與捲動行為。多個編輯器同時有草稿也只確認一次。
+let replaying: HTMLAnchorElement | null = null;
+
+export function DraftNavigationGuard({ busy }: { busy: boolean }) {
+  const [link, setLink] = useState<HTMLAnchorElement | null>(null);
+  useEffect(() => {
+    function intercept(event: MouseEvent) {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(anchor instanceof HTMLAnchorElement) || replaying === anchor ||
+          (anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download") ||
+          anchor.origin !== location.origin || anchor.hasAttribute("data-draft-guarded")) return;
+      if (anchor.pathname === location.pathname && anchor.search === location.search && anchor.hash) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!busy) setLink(anchor);
+    }
+    document.addEventListener("click", intercept, true);
+    return () => document.removeEventListener("click", intercept, true);
+  }, [busy]);
+  return (
+    <DiscardDraftDialog
+      open={!!link}
+      description="離開目前頁面後，所有尚未儲存的筆記內容將會遺失"
+      onKeep={() => setLink(null)}
+      onDiscard={() => {
+        setLink(null);
+        if (!link?.isConnected || busy) return;
+        replaying = link;
+        try { link.click(); } finally { replaying = null; }
+      }}
+    />
   );
 }

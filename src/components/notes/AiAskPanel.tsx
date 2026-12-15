@@ -11,7 +11,7 @@ import { readReplyCache, removeReplyCache, writeReplyCache } from "@/lib/ai/draf
 import { keyStatus, subscribeKey, skipNeonConfirm, rememberNeon } from "@/lib/ai/key-store";
 import { maxQuestion } from "@/lib/ai/prompt";
 import { snapshot, summary, updateUsage } from "@/lib/ai/usage";
-import type { Result } from "@/lib/ai/gemini";
+import { AI_TIMEOUT_SECONDS, type Result } from "@/lib/ai/gemini";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { AnswerTransfer, type Destination } from "./AnswerTransfer";
 import { QuotaExceededAlert } from "./DraftGuards";
@@ -215,7 +215,7 @@ function Panel({
               disabled={busy || pending}
               onClick={() => void send()}
             >
-              {pending ? "回答中…" : "問 AI"}
+              {pending ? `回答中（最多 ${AI_TIMEOUT_SECONDS[mode]} 秒）` : "問 AI"}
             </Button>
           </div>
         </>

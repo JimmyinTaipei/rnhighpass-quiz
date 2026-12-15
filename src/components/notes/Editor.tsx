@@ -33,7 +33,7 @@ import {
   type Line,
 } from "@/lib/notes/format";
 import { ColorMenu } from "./ColorMenu";
-import { DiscardDraftDialog } from "./DraftGuards";
+import { DiscardDraftDialog, DraftNavigationGuard } from "./DraftGuards";
 import { block, noteInk } from "./NoteBody";
 
 const schema = new Schema({
@@ -485,6 +485,7 @@ export default function Editor({
           儲存
         </Button>
       </div>
+      {dirty && <DraftNavigationGuard busy={busy} />}
       <DiscardDraftDialog
         open={confirmCancel}
         description="取消編輯後，剛才編輯的內容將會遺失"

@@ -310,3 +310,31 @@ test("只在 Google 明示安全過濾時提示，略過被擋的片段", () => 
   assert.ok(blocked.micro);
   assert.doesNotMatch(parseReply("fast", {}).error!, /安全過濾/);
 });
+
+test("延遲模擬涵蓋快速與仔細的期限，取消、逾時與斷線後均可再提問", async (t) => {
+  const previous = process.env.NODE_ENV;
+  const env = process.env as Record<string, string | undefined>;
+  env.NODE_ENV = "development";
+  const location = { search: "?aimock=1&aidelay=190000" };
+  Object.assign(globalThis, { location });
+  t.after(() => {
+    if (previous === undefined) delete env.NODE_ENV;
+    else env.NODE_ENV = previous;
+    Reflect.deleteProperty(globalThis, "location");
+  });
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const mock = t.mock.method(globalThis, "fetch", async () => { throw Error("offline"); });
+  for (const mode of ["fast", "careful"] as const) {
+    const run = () => ask("a", q, "", mode, new AbortController().signal);
+    const pending = run();
+    t.mock.timers.tick(mode === "fast" ? 59999 : 179999);
+    assert.match((await run()).error!, /上一題/);
+    t.mock.timers.tick(1);
+    assert.match((await pending).error!, /逾時.*原請求可能已計費/);
+  }
+  assert.equal(mock.mock.callCount(), 0);
+  location.search = "";
+  assert.match((await ask("a", q, "", "fast", new AbortController().signal)).error!, /連線中斷/);
+  assert.match((await ask("a", q, "", "fast", AbortSignal.abort())).error!, /已取消/);
+  assert.equal(mock.mock.callCount(), 1);
+});

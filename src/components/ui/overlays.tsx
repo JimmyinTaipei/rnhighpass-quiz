@@ -266,7 +266,7 @@ export interface MenuItem {
 }
 
 /** ⋯ 選單：貼著按鈕展開；靠近視窗底部時自動往上展開。Esc、點外面關閉；上下鍵移動；關閉後焦點回到按鈕 */
-export function Menu({ label, items, children, align = "end" }: { label: string; items: MenuItem[]; children: ReactNode; align?: "start" | "end" }) {
+export function Menu({ label, items, children, disabled, align = "end" }: { disabled?: boolean; label: string; items: MenuItem[]; children: ReactNode; align?: "start" | "end" }) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -331,10 +331,10 @@ export function Menu({ label, items, children, align = "end" }: { label: string;
 
   return (
     <div ref={wrap} className="relative inline-flex" onKeyDown={onKeyDown}>
-      <IconButton ref={trigger} label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+      <IconButton ref={trigger} label={label} aria-disabled={disabled} aria-haspopup="menu" aria-expanded={open && !disabled} onClick={() => !disabled && setOpen((v) => !v)}>
         {children}
       </IconButton>
-      {open && (
+      {open && !disabled && (
         <div
           ref={list}
           role="menu"

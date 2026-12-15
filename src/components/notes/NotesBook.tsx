@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Download, Pin, Plus } from "lucide-react";
 import { Badge, Button, Chip, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/overlays";
+import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
 import { useNotesDraftGuard } from "@/components/favorites/FavoritesTabShell";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
@@ -13,7 +14,7 @@ import { backgroundClass } from "@/lib/notes/contrast";
 import { groupSubjects } from "@/lib/subject-groups";
 import { isNoteType, noteTypes, sourceLabels, type NoteType } from "@/lib/notes/sources";
 import type { Subject } from "@/lib/types";
-import { deleteNote, downloadNotes, getNotePage, restoreNote, updateNoteMeta, saveFreeNote, saveNote } from "@/lib/notes/actions";
+import { getNoteUsage, deleteNote, downloadNotes, getNotePage, restoreNote, updateNoteMeta, saveFreeNote, saveNote } from "@/lib/notes/actions";
 import { notePage, updateNotePage, withNoteTitles, type NoteOrigin, type Filter } from "@/lib/notes/collection";
 import type { Usage } from "@/lib/notes/quota";
 import type { FreeMeta, MetaChange, Note } from "@/lib/notes/repo";
@@ -41,6 +42,28 @@ function originLink(href: string, filter: Filter) {
   const [path, hash] = href.split("#");
   const separator = path.includes("?") ? "&" : "?";
   return path + separator + "returnTo=" + encodeURIComponent("/favorites?" + params) + (hash ? "#" + hash : "");
+}
+
+export function BookSummary({ summary, ...props }: {
+  summary: Awaited<ReturnType<typeof getNoteUsage>> | null;
+  subjects: Subject[];
+  initial: Filter;
+}) {
+  const [retry, setRetry] = useState<typeof summary>();
+  const [busy, setBusy] = useState(false);
+  const data = summary?.ok ? summary : retry ?? summary;
+  if (data?.ok) return <NotesBook {...props} owner={data.owner} usage={data.usage} editable={data.editable} />;
+  return (
+    <div role="alert" className="flex flex-wrap items-center gap-2">
+      無法讀取筆記，請確認登入狀態與網路連線
+      <Button loading={busy} onClick={async () => {
+        setBusy(true);
+        setRetry(await getNoteUsage().catch(() => null));
+        setBusy(false);
+      }}>重新讀取</Button>
+      {data?.reason === "not_allowed" && <CurrentPageLogin compact />}
+    </div>
+  );
 }
 
 export function NotesBook({
@@ -103,6 +126,14 @@ export function NotesBook({
   const [downloading, setDownloading] = useState(false);
   const toast = useToast();
   const top = useRef<HTMLDivElement>(null);
+  const moved = useRef<{ id: string; message: string } | null>(null);
+  const focusId = useRef<string | null>(null);
+  const activeFilter = useRef(filter);
+  const blocked = useRef(false);
+  useEffect(() => {
+    activeFilter.current = filter;
+    blocked.current = locked;
+  }, [filter, locked]);
   const current = loaded?.filter === filter;
   const result = loaded?.result;
   const { text, subject, source } = filter;
@@ -149,6 +180,23 @@ export function NotesBook({
     return expected;
   }
 
+  const change = useCallback((next: Partial<Filter>, focus?: string) => {
+    moved.current = null;
+    focusId.current = focus ?? null;
+    const updated = { ...filter, page: 1, ...next };
+    setFilter(updated);
+    // 私人筆記關鍵字不進網址，只記住來源、科目與頁碼
+    const url = new URL(location.href);
+    if (updated.source) url.searchParams.set("noteSource", updated.source);
+    else url.searchParams.delete("noteSource");
+    if (updated.subject) url.searchParams.set("subject", updated.subject);
+    else url.searchParams.delete("subject");
+    if (updated.page > 1 && !updated.text) url.searchParams.set("g", String(updated.page));
+    else url.searchParams.delete("g");
+    history.replaceState(history.state, "", url);
+    if (next.page) top.current?.scrollIntoView({ block: "start" });
+  }, [filter]);
+
   const archivedEmpty = !demo && !editable.length && !usage.count;
   useEffect(() => {
     let live = true;
@@ -163,7 +211,7 @@ export function NotesBook({
         }
         const response = demo
           ? { ok: true as const, owner: "demo", result: withNoteTitles(notePage(demo.notes, filter), demo.sources) }
-          : await getNotePage(filter, owner);
+          : await getNotePage(filter, owner, moved.current?.id);
         if (!live) return;
         if (!response.ok) {
           setLoadAccountChanged(response.reason === "account_changed");
@@ -177,6 +225,20 @@ export function NotesBook({
         }
         setLoadAccountChanged(false);
         setLoaded({ filter, result: response.result });
+        const move = moved.current;
+        const page = response.result.locatedPage;
+        moved.current = null;
+        if (move && page && page !== response.result.page) {
+          toast(move.message + "，筆記已移至第 " + page + " 頁", {
+            action: {
+              label: "查看這則",
+              run: () => {
+                if (!mountedRef.current || blocked.current || activeFilter.current !== filter) return;
+                change({ page }, move.id);
+              },
+            },
+          });
+        } else if (move) toast(move.message);
       } catch {
         if (live) {
           setLoadAccountChanged(false);
@@ -189,22 +251,18 @@ export function NotesBook({
       live = false;
       clearTimeout(timer);
     };
-  }, [filter, demo, archivedEmpty, owner]);
+  }, [filter, demo, archivedEmpty, owner, toast, change]);
 
-  function change(next: Partial<Filter>) {
-    const updated = { ...filter, page: 1, ...next };
-    setFilter(updated);
-    // 私人筆記關鍵字不進網址，只記住來源、科目與頁碼
-    const url = new URL(location.href);
-    if (updated.source) url.searchParams.set("noteSource", updated.source);
-    else url.searchParams.delete("noteSource");
-    if (updated.subject) url.searchParams.set("subject", updated.subject);
-    else url.searchParams.delete("subject");
-    if (updated.page > 1 && !updated.text) url.searchParams.set("g", String(updated.page));
-    else url.searchParams.delete("g");
-    history.replaceState(history.state, "", url);
-    if (next.page) top.current?.scrollIntoView({ block: "start" });
-  }
+  useEffect(() => {
+    if (!current || !result || !focusId.current) return;
+    const note = document.getElementById("book-note-" + focusId.current);
+    focusId.current = null;
+    if (!note) return;
+    const details = note.closest("details");
+    if (details) details.open = true;
+    note.focus({ preventScroll: true });
+    note.scrollIntoView({ block: "center" });
+  }, [current, result]);
 
   async function mutate(note: Note, body?: string, meta?: FreeMeta, changeOnly?: MetaChange) {
     if (!current || !result || busy || demo || ((body !== undefined || changeOnly) && !editable.includes(note.target_type))) return;
@@ -292,6 +350,7 @@ export function NotesBook({
       if (row.type === "question") store?.syncBook(row.id, items, summary);
       closeEditor();
       if (!changeOnly && body === undefined) {
+        requestAnimationFrame(() => top.current?.focus({ preventScroll: true }));
         if (editable.includes(note.target_type)) {
           const snapshot = {
             target_type: note.target_type,
@@ -348,6 +407,11 @@ export function NotesBook({
         } else {
           toast("已刪除筆記");
         }
+      } else if (changeOnly && changeOnly.field !== "subject") {
+        const message = changeOnly.field === "bg_color" ? "已更換背景色" : changeOnly.value ? "已置頂" : "已取消置頂";
+        // 多頁本來就要重讀，利用同一批資料定位，不另查 D1。
+        if (result.pages > 1) moved.current = { id: note.id, message };
+        else toast(message);
       } else {
         toast("已儲存筆記");
       }
@@ -492,7 +556,7 @@ export function NotesBook({
       {!!readOnly.length && !demo && (
         <p className="text-ui text-ink-muted">{readOnly.map(type => sourceLabels[type]).join("、")}目前未開放，已存的內容仍可查看、匯出或刪除</p>
       )}
-      <div ref={top} className="scroll-mt-20 space-y-2">
+      <div ref={top} tabIndex={-1} role="region" aria-label="筆記清單" className="scroll-mt-20 space-y-2">
         <fieldset disabled={locked} className="flex flex-wrap gap-x-2 gap-y-3 py-1.5 disabled:opacity-50">
           <legend className="sr-only">來源</legend>
           <Chip selected={!source} onToggle={() => change({ source: "" })}>全部來源</Chip>
@@ -515,13 +579,13 @@ export function NotesBook({
               <optgroup key={g.id} label={g.label}>
                 {g.subjects.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.name}（{result?.counts[s.id] ?? 0} 組）
+                    {s.name}{current && result ? "（" + (result.counts[s.id] ?? 0) + " 組）" : ""}
                   </option>
                 ))}
               </optgroup>
             ))}
             {(subject === "none" || !!result?.counts.none) && (
-              <option value="none">未分類（{result?.counts.none ?? 0} 組）</option>
+              <option value="none">未分類{current && result ? "（" + (result.counts.none ?? 0) + " 組）" : ""}</option>
             )}
           </Select>
           <SearchField
@@ -599,7 +663,7 @@ export function NotesBook({
                       >
                         <div className="divide-y divide-line">
                           {row.items.map((n) => (
-                            <div className="space-y-1 py-3" key={n.id}>
+                            <div id={"book-note-" + n.id} tabIndex={-1} className="space-y-1 py-3" key={n.id}>
                               {editing === n.id && row.type === "free" ? (
                                 <FreeEditor
                                   note={n}
@@ -651,6 +715,7 @@ export function NotesBook({
                           <LinkButton
                             variant="plain"
                             href={href}
+                            data-draft-guarded=""
                             onClick={(e) => {
                               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                               if (busy) {

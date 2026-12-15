@@ -77,6 +77,29 @@ interface NotebookListProps {
 /** 勾選匯出的上限，與 /print/questions 的限制一致 */
 const MAX_SELECTED = 100;
 
+async function persistMarks(uid: string, questionId: string, marks: number) {
+  const at = Date.now();
+  const pending = readOutbox(uid, undefined, at).some(e => e.questionId === questionId);
+  if (!pending && navigator.onLine !== false) {
+    try {
+      const result = await setAnswerMarks(questionId, marks, uid);
+      if (result.ok) {
+        markAnswersDirty();
+        return "saved";
+      }
+      if (!result.retryable) return "rejected";
+    } catch {
+      // 網路中斷時仍需確認本機確實寫入。
+    }
+  }
+  const { written, entries } = enqueueMarkOutbox(uid, [{ questionId, marks, at }]);
+  return written && entries.some(e => e.questionId === questionId && e.marks === marks && e.at === at)
+    ? "queued" : "full";
+}
+
+type MarkFailure = { marks: number; reason: "rejected" | "full" };
+
+
 /**
  * 題本清單：章節分組 → 每題一行摘要，點開才渲染完整 QuestionCard。
  * 收合狀態不掛 QuestionCard，幾百題的錯題本也不會一次渲染幾百張卡。
@@ -144,6 +167,9 @@ export function NotebookList({
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
 
+  const confirmed = useRef({ ...marksById });
+  const latestMarks = useRef(new Map<string, number>());
+  const [failed, setFailed] = useState<Record<string, MarkFailure | undefined>>({});
   const markSenderRef = useRef<DebouncedMarkSender | null>(null);
   const userIdRef = useRef(userId);
   const readOnlyRef = useRef(readOnlyMarks);
@@ -158,23 +184,17 @@ export function NotebookList({
     const sender = createDebouncedMarkSender((questionId, marks) => {
       const uid = userIdRef.current;
       if (readOnlyRef.current || !uid) return;
-      const nowTs = Date.now();
-      const pendingAnswer = readOutbox(uid, undefined, nowTs).some((e) => e.questionId === questionId);
-      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-        enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
-        return;
-      }
-      void setAnswerMarks(questionId, marks, uid)
-        .then((res) => {
-          if (res.ok) {
-            markAnswersDirty();
-          } else if (res.retryable || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-            enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
-          }
-        })
-        .catch(() => {
-          enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
-        });
+      void persistMarks(uid, questionId, marks).then(status => {
+        if (userIdRef.current !== uid) return;
+        if (status === "saved" || status === "queued") {
+          confirmed.current[questionId] = marks;
+          return;
+        }
+        if (latestMarks.current.get(questionId) !== marks) return;
+        const previous = confirmed.current[questionId] ?? 0;
+        setMarksById(prev => ({ ...prev, [questionId]: previous }));
+        setFailed(prev => ({ ...prev, [questionId]: { marks, reason: status } }));
+      });
     });
     markSenderRef.current = sender;
     const flushNow = () => sender.flushAll();
@@ -192,6 +212,8 @@ export function NotebookList({
   }, [source]);
 
   const handleChangeMarks = (questionId: string, nextMarks: number) => {
+    latestMarks.current.set(questionId, nextMarks);
+    setFailed(prev => ({ ...prev, [questionId]: undefined }));
     setMarksById((prev) => ({ ...prev, [questionId]: nextMarks }));
     if (!readOnlyMarks && userId) {
       markSenderRef.current?.schedule(questionId, nextMarks);
@@ -232,31 +254,16 @@ export function NotebookList({
       return;
     }
     setCancellingUnsureId(questionId);
-    const nowTs = Date.now();
+    setFailed(prev => ({ ...prev, [questionId]: undefined }));
     try {
-      const pendingAnswer = readOutbox(userId, undefined, nowTs).some((e) => e.questionId === questionId);
-      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-        enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
-        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-        toast("已取消不確定標記，連上網路後會自動同步");
+      const status = await persistMarks(userId, questionId, 0);
+      if (userIdRef.current !== userId) return;
+      if (status === "full" || status === "rejected") {
+        setFailed(prev => ({ ...prev, [questionId]: { marks: 0, reason: status } }));
         return;
       }
-      const res = await setAnswerMarks(questionId, 0, userId);
-      if (res.ok) {
-        markAnswersDirty();
-        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-        toast("已取消不確定標記");
-      } else if (res.retryable) {
-        enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
-        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-        toast("已先取消，稍後會自動同步");
-      } else {
-        toast("取消失敗，請稍後再試", { tone: "error" });
-      }
-    } catch {
-      enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
-      setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-      toast("已先取消，連上網路後會自動同步");
+      setCancelledUnsureIds(prev => new Set(prev).add(questionId));
+      toast(status === "saved" ? "已取消不確定標記" : "已先取消，稍後會自動同步");
     } finally {
       setCancellingUnsureId(null);
     }
@@ -617,6 +624,7 @@ export function NotebookList({
                   const isSelected = selected.has(question.id);
                   const itemMarks = marksById[question.id] ?? 0;
                   const isEditingMark = editingMarkIds.has(question.id);
+                  const failure = failed[question.id];
                   const isMarked = hasAnyReasonMark(itemMarks);
                   const isSlipped = hasSlipMark(itemMarks);
                   const reasonLabels = getReasonLabels(itemMarks);
@@ -709,6 +717,15 @@ export function NotebookList({
                         )}
                       </div>
 
+                      {failure && (
+                        <div role="alert" className="px-2 text-ui text-incorrect-ink">
+                          {failure.reason === "full" ? "無法暫存，請確認網路與裝置空間" : "伺服器未接受變更，請確認登入狀態"}，已保留原標記
+                          <Button variant="plain" onClick={() => {
+                            if (source === "unsure") void handleCancelUnsure(question.id);
+                            else handleChangeMarks(question.id, failure.marks);
+                          }}>重試</Button>
+                        </div>
+                      )}
                       {source === "mistakes" && isEditingMark && !isOpen && (
                         <div className="px-2 pt-1 pb-2">
                           <ErrorMarkBar

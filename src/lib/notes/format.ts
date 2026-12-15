@@ -103,6 +103,7 @@ export type NoteTable = {
   rows: Run[][][];
 };
 export type NoteBlock =
+  | { kind: "divider" }
   | { kind: "line"; line: Line }
   | { kind: "table"; table: NoteTable };
 
@@ -176,6 +177,10 @@ export function parseNoteBlocks(body: string): NoteBlock[] {
       continue;
     }
 
+    if (raw.trim() === "---") {
+      blocks.push({ kind: "divider" });
+      continue;
+    }
     if (isPipeRow(raw) && i + 1 < rawLines.length) {
       const headerCells = splitTableCells(raw);
       const alignments = parseTableSeparator(rawLines[i + 1], headerCells.length);
@@ -243,6 +248,16 @@ export function serializeNote(lines: Line[]): string {
       return prefix || !blockPattern.test(content) ? prefix + content : content.replace(/^ */, "$&\\");
     })
     .join("\n");
+}
+
+// 預覽去掉區塊語法，不改儲存、搜尋與編輯器的純文字判斷。
+export function notePreview(body: string) {
+  const text = (runs: Run[]) => runs.map(r => r.text).join("");
+  return parseNoteBlocks(body).flatMap(block => {
+    if (block.kind === "divider") return [];
+    if (block.kind === "line") return [text(block.line.runs)];
+    return [block.table.headers, ...block.table.rows].map(row => row.map(text).join(" "));
+  }).join("\n").trim();
 }
 
 export function plainNote(body: string) {

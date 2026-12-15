@@ -136,6 +136,7 @@ export function Tabs<T extends string>({
               key={t.value}
               href={t.href}
               scroll={false}
+              data-draft-guarded={onBeforeNavigate ? "" : undefined}
               onClick={
                 onBeforeNavigate
                   ? (e) => {

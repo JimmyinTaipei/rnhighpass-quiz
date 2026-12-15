@@ -177,7 +177,7 @@ export async function getNoteUsage(expectedUserId?: string | null) {
   }, expectedUserId);
 }
 
-export async function getNotePage(filter: import("./collection").Filter, expectedUserId?: string | null) {
+export async function getNotePage(filter: import("./collection").Filter, expectedUserId?: string | null, locateId?: string) {
   return withNotesAccount(async (db, user, rights) => {
     if (
       typeof filter?.text !== "string" ||
@@ -192,7 +192,7 @@ export async function getNotePage(filter: import("./collection").Filter, expecte
     if (!notes.length && !rights.canUseAnyNotes) {
       return { ok: false, reason: "not_allowed" } as const;
     }
-    const page = notePage(notes, filter);
+    const page = notePage(notes, filter, typeof locateId === "string" ? locateId : undefined);
     const { noteOrigins } = await import("./origins");
     return { ok: true, owner: user, result: withNoteTitles(page, await noteOrigins(page.rows)) } as const;
   }, expectedUserId);

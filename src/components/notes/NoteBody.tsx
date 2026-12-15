@@ -103,6 +103,7 @@ export function NoteBody({ body, bg }: { body: string; bg?: Background | null })
   return (
     <div className={"min-w-0 flex-1 whitespace-pre-wrap text-body text-ink [overflow-wrap:anywhere]" + (bg ? "" : " bg-card")}>
       {parseNoteBlocks(body).map((entry, i) => {
+        if (entry.kind === "divider") return <hr key={i} className="my-3 border-line" />;
         if (entry.kind === "table") {
           const { headers, alignments, rows } = entry.table;
           return (
@@ -113,7 +114,7 @@ export function NoteBody({ body, bg }: { body: string; bg?: Background | null })
               role="region"
               aria-label="筆記表格，可左右捲動"
             >
-              <table className="w-full border-collapse text-ui leading-snug whitespace-normal [overflow-wrap:break-word]">
+              <table style={{ minWidth: headers.length * 8 + "rem" }} className="w-full table-fixed border-collapse text-ui leading-snug whitespace-normal [overflow-wrap:break-word]">
                 <thead>
                   <tr className="bg-sidebar">
                     {headers.map((cell, col) => (

@@ -61,3 +61,11 @@ test("自由筆記依 ID 分開，標題與科目異動後同步命中及排序"
   const lost = updateNotePage(next, query, next.rows[0], [{ ...a, title: "改名", subject: null }]);
   assert.deepEqual([lost.total, lost.counts.none, lost.sourceCounts.free], [1, 0, 2]);
 });
+
+test("從第二頁移到第一頁的置頂筆記可定位，預覽去除格式並保留負號", () => {
+  const changed = [...notes];
+  changed[0] = { ...notes[0], updated_at: 42, body: "# **重點**\n---\n- -1\n| 甲 | 乙 |\n| --- | --- |\n| **A** | *B* |" };
+  const page = notePage(changed, { ...filter, page: 2 }, "0");
+  assert.equal(page.locatedPage, 1);
+  assert.equal(notePage(changed, filter).rows[0].preview, "重點\n-1\n甲 乙\nA B");
+});
