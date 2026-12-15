@@ -73,7 +73,7 @@ references:
 | 藥物 | 類別 | 特點 |
 |---|---|---|
 | **methylphenidate 短效**（利他能 Ritalin） | 興奮劑 | 作用約 3–4 小時，每天需服 2–3 次；起效快 |
-| **methylphenidate 長效**（利長能 Ritalin LA、專思達 Concerta、思有得 Methydur） | 興奮劑 | 每天早上一次；利長能約 **6–8 小時**（膠囊可打開拌少量軟食，微粒**不可嚼碎或壓碎**）；專思達約 **10–12 小時**（OROS 滲透壓錠**須整顆吞服，絕對不可剝半、嚼碎或壓碎**，空殼隨糞便排出屬正常）；思有得約 **12 小時**（整顆吞服不可嚼碎） |
+| **methylphenidate 長效**（利長能 Ritalin LA、專思達 Concerta、思有得 Methydur） | 興奮劑 | 每天早上一次，作用約 **8–12 小時**（臺大醫院單張三種都寫 8–12 小時，長庚兒童醫院單張寫專思達 10–12 小時）；利長能膠囊可打開，把微粒撒在少量涼的軟食上吞服，微粒**不可嚼碎或壓碎**；專思達為 OROS 滲透壓錠，**須整顆吞服，不可剝半、嚼碎或壓碎**，糞便中看到空殼屬正常；思有得為持續性藥效膠囊，也要**整顆吞服**，不可咀嚼、剝半或壓碎（來源：[臺大醫院健康電子報 2022](https://epaper.ntuh.gov.tw/health/202212/PDF/注意力不足及過動症用藥介紹.pdf)、[長庚兒童醫院 ADHD 衛教單張](https://www1.cgmh.org.tw/chldhos/intr/c4f60/Information/ADHD%C3%C4%AA%AB%AAv%C0%F8%BD%C3%B1%D0%B3%E6%B3%B9%20Ritalin%20Concerta_201004.pdf)、[Concerta 仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a88218c-5b18-4220-8f56-526de1a276cd)） |
 | **amphetamine 類**（dextroamphetamine、lisdexamfetamine） | 興奮劑 | 國外常用於 ADHD；**台灣目前無核准上市藥證**，且列為**第二級管制藥品**（來源：[TFDA 管制藥品分級](https://www.fda.gov.tw/tc/siteListContent.aspx?sid=50&id=2036)） |
 | **atomoxetine**（思銳 Strattera） | 非興奮劑 | 正腎上腺素再回收抑制劑；需數週才完全見效；適合合併抽動、焦慮或擔心濫用者；注意食慾下降、腸胃不適，以及青少年**自殺意念**的警語 |
 | guanfacine、clonidine | α2 促效劑 | 非興奮劑二線選擇，可能嗜睡、低血壓；**guanfacine 台灣目前無正式藥證**，clonidine 用於 ADHD 屬仿單外使用（TFDA；NICE NG87） |
@@ -82,7 +82,7 @@ references:
 
 :::
 
-1. 上述作用時間與吞服規範依台灣 TFDA 核准仿單與醫學中心用藥指導整理，實際反應因人而異
+1. 上述作用時間與吞服規範依醫學中心用藥單張與 Concerta 美國仿單整理，各單張寫法略有出入（如短效利他能臺大寫 3–5 小時、長庚寫 3–4 小時），實際反應因人而異
 2. 抗精神病藥（如 risperidone）用於自閉症的激躁與攻擊，不屬於本類，見 [[antipsychotics]]
 
 ::questions{ids="107-2_PC_033"}
@@ -120,7 +120,7 @@ references:
 ### 給藥與觀察 {#nursing-administration}
 
 1. **早上**或**早餐後**給藥；短效劑型的第二劑在中午，避免下午晚些服用
-2. 長效滲透壓錠（如專思達）須整顆吞服，絕對不可剝半、壓碎、磨碎或嚼碎；長效膠囊（如利長能）吞嚥困難時可依仿單打開拌少量軟食立即吞服，但微粒絕不可嚼碎或加熱（TFDA 仿單）
+2. 長效滲透壓錠（專思達）與思有得膠囊須整顆吞服，不可剝半、壓碎或嚼碎；利長能膠囊吞嚥困難時可打開，把微粒撒在少量涼的軟食（如蘋果泥）上吞服，微粒不可嚼碎或磨碎，也不可拌高溫食物（來源：[臺大醫院健康電子報 2022](https://epaper.ntuh.gov.tw/health/202212/PDF/注意力不足及過動症用藥介紹.pdf)、[臺北市立聯合醫院用藥指導單張](https://www-ws.gov.taipei/001/Upload/446/relfile/22055/9101903/8299b4c9-999f-4470-a547-5375eafb86af.pdf)）
 3. 用藥前與用藥期間記錄**身高、體重、心跳、血壓**
 4. 觀察食慾、睡眠、情緒、抽動，以及學校表現的改變（老師的回饋很重要）
 5. 管制藥品要**依規定保存與記錄**

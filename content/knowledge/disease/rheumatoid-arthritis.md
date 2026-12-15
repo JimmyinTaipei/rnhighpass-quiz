@@ -165,11 +165,11 @@ references:
 
 | 類別 | 藥物 | 重點 |
 |---|---|---|
-| **傳統合成 DMARD(csDMARD)** | **methotrexate（MTX，首選）**、sulfasalazine、leflunomide、hydroxychloroquine | **MTX 每週一次**（最大約 **25 mg／週**），**合併葉酸**；副作用**肝毒性、骨髓抑制、口腔潰瘍**；**懷孕、肝病、酗酒、嚴重腎功能不全**避免；**hydroxychloroquine（奎寧類）**須**定期眼科檢查**以防視網膜病變（非聽力損傷） |
+| **傳統合成 DMARD(csDMARD)** | **methotrexate（MTX，首選）**、sulfasalazine、leflunomide、hydroxychloroquine | **MTX 每週一次**（最大約 **25 mg／週**），**合併葉酸**；副作用**肝毒性、骨髓抑制、口腔潰瘍**；**懷孕、肝病、酗酒、嚴重腎功能不全**避免；**hydroxychloroquine（奎寧類）**須**定期眼科檢查**以防視網膜病變（非聽力損傷，110-1_MS_050、115-1_MS_030；篩檢時程見 [AAO 2016](https://doi.org/10.1016/j.ophtha.2016.01.058)） |
 | **TNF 抑制劑** | **etanercept**、**infliximab**、**adalimumab**、golimumab、certolizumab | **阻斷 TNF-α**；用前先**篩檢結核與 B 型肝炎**；**感染風險增加**；不用於初始單藥（MTX 初始療效相近） |
 | **其他生物製劑** | **tocilizumab**（抗 IL-6 受體）、**abatacept**（阻斷共刺激 CD28–B7）、**rituximab**（抗 CD20）、anakinra（IL-1 受體拮抗） | 對 TNF 抑制劑反應不佳時使用 |
 | **JAK 抑制劑** | **tofacitinib、baricitinib、upadacitinib** | **口服**；有**安全性疑慮**（心血管、血栓、感染、惡性腫瘤），限制使用 |
-| **類固醇** | prednisone | **短期低劑量橋接**；**長期副作用多**，**使疤痕與傷口變弱**；**關節感染時禁止關節內注射類固醇** |
+| **類固醇** | prednisone | **短期低劑量橋接**；**長期副作用多**，**使疤痕與傷口變弱**；**關節感染時禁止關節內注射類固醇**（注射前要先排除化膿性關節炎，113-2_MS_030；來源：[Kenalog-40 仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cf970688-cd77-b95c-4bd9-c541590e9722)） |
 | **免疫抑制劑** | azathioprine、**cyclosporine**（**腎毒性、高血壓**） | 較少用 |
 
 :::
