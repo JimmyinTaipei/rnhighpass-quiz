@@ -58,13 +58,13 @@ function TodayRow({
         <Icon size={18} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-ui leading-snug font-semibold break-words text-ink-strong">
+        <p className="text-ui leading-snug font-semibold break-words text-ink-strong">
           <span>{title}</span>
           {titleSuffix && <span className="hidden tabular-nums sm:inline">{titleSuffix}</span>}
         </p>
-        {meta && <p className="mt-0.5 line-clamp-2 text-meta leading-snug break-words text-ink-muted">{meta}</p>}
+        {meta && <p className="mt-0.5 text-meta leading-snug break-words text-ink-muted">{meta}</p>}
         {!meta && mobileMeta && (
-          <p className="mt-0.5 truncate text-meta text-ink-muted tabular-nums sm:hidden">{mobileMeta}</p>
+          <p className="mt-0.5 break-words text-meta text-ink-muted tabular-nums sm:hidden">{mobileMeta}</p>
         )}
       </div>
       {action}
@@ -184,8 +184,8 @@ export function HomeTodayCard({
                       : "繼續刷題"
                     : "上次讀到"}
                 </p>
-                <p className="flex min-w-0 items-baseline text-title font-bold text-ink-strong">
-                  <span className="truncate">{compactResume.label}</span>
+                <p className="flex min-w-0 flex-wrap items-baseline text-title font-bold text-ink-strong">
+                  <span className="min-w-0 break-words">{compactResume.label}</span>
                   {compactResume.progressLabel && (
                     <span className="shrink-0 tabular-nums">・{compactResume.progressLabel}</span>
                   )}

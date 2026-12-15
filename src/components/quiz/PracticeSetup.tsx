@@ -47,8 +47,6 @@ const SAVE_KEY = "practice:last:v1";
 const DEFAULTS = { count: "50" as Count, order: "random" as Order, pool: "all" as Pool };
 const DEFAULTS_CUSTOM_COUNT = 30;
 
-let mountedPracticeSetups = 0;
-
 const POOL_OPTIONS: { value: Pool; label: string }[] = [
   { value: "all", label: "全部" },
   { value: "new", label: "沒做過" },
@@ -170,19 +168,6 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   const [status, setStatus] = useState<{ loggedIn: boolean; answered: Set<string>; wrong: Set<string> } | null>(null);
   const [statusError, setStatusError] = useState(false);
   const [starting, setStarting] = useState(false);
-
-  // 手機版底部有黏性「開始（N 題）」列，通知 ScrollTopButton 上移避開（比照 TocDrawer 的 data-has-toc-drawer）
-  useEffect(() => {
-    mountedPracticeSetups += 1;
-    document.documentElement.dataset.hasPracticeBar = "true";
-    return () => {
-      mountedPracticeSetups -= 1;
-      if (mountedPracticeSetups <= 0) {
-        mountedPracticeSetups = 0;
-        delete document.documentElement.dataset.hasPracticeBar;
-      }
-    };
-  }, []);
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {

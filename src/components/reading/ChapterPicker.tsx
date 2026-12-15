@@ -147,9 +147,9 @@ export function ChapterPicker({
                   setOpen(false);
                 }}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`${itemClass} ${isCurrent ? "bg-subj-light font-medium text-subj-deep" : "text-ink"}`}
+                className={`${itemClass} ${isCurrent ? "bg-subj-light font-medium text-subj-ink" : "text-ink"}`}
               >
-                <span className="w-10 shrink-0 tabular-nums text-muted">{c.chapterNo}</span>
+                <span className="w-10 shrink-0 tabular-nums">{c.chapterNo}</span>
                 <span className="min-w-0 flex-1">{c.title}</span>
                 <SchoolPlanChapterBadge chapterId={c.id} iconOnly />
                 {isCurrent ? (

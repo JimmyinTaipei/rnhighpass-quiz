@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "counts": {
     "hex": 0,
     "arbitraryText": 5,
@@ -8,7 +8,7 @@
     "shadow": 1,
     "palette": 0,
     "hardcodedBW": 0,
-    "pill": 3,
+    "pill": 0,
     "clickDiv": 0
   }
 }

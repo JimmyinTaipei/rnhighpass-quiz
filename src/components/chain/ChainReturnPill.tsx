@@ -94,11 +94,11 @@ export function ChainReturnPill({ placement = "site" }: { placement?: "site" | "
       type="button"
       onClick={chainReturn}
       className={cn(
-        "fixed z-40 inline-flex h-11 items-center gap-1.5 rounded-full bg-blue-deep px-4 text-ui font-medium text-on-deep shadow-pop",
+        "inline-flex h-11 items-center gap-1.5 rounded-full bg-blue-deep px-4 text-ui font-medium text-on-deep shadow-pop",
         "transition-opacity duration-(--dur-fast) hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-accent",
         placement === "site"
-          ? "right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+var(--scroll-top-mobile-offset,1rem)+3.25rem)] md:right-(--desktop-float-right,1.5rem) md:bottom-20"
-          : "right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6",
+          ? "order-1"
+          : "fixed z-40 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-6 md:bottom-6",
       )}
     >
       <Undo2 size={16} aria-hidden />

@@ -168,7 +168,7 @@ export function QuestionCard({
   const viewerReady = !viewer.loading;
   const isLoggedIn = !guestQuiz && (isLoggedInProp || viewer.loggedIn);
   const effectiveUserId = guestQuiz ? null : userIdProp ?? viewer.userId;
-  const devMode = devModeProp || viewer.devMode;
+  const devMode = viewer.loading ? devModeProp : viewer.devMode;
   const isPreviewMode = previewMode || Boolean(question.preview_edit);
   const controlled = onSelect !== undefined;
   const restoredQuestions = useContext(RestoredQuestionsContext);

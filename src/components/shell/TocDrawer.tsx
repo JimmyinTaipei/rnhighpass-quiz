@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FloatingItem } from "./FloatingItem";
 import { List } from "lucide-react";
 import { Sheet } from "@/components/ui/overlays";
 import { useRecentScroll } from "@/lib/use-hide-on-scroll";
@@ -16,8 +17,6 @@ const HIDE = { lg: "lg:hidden", container: "lg:@3xl:hidden" } as const;
 
 /** 停止捲動後，目錄鈕比回到頂端多留的時間 */
 const TOC_EXTRA_LINGER_MS = 2000;
-
-let mountedTocDrawers = 0;
 
 export function TocDrawer({
   open,
@@ -48,30 +47,21 @@ export function TocDrawer({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    mountedTocDrawers += 1;
-    document.documentElement.dataset.hasTocDrawer = "true";
-    return () => {
-      mountedTocDrawers -= 1;
-      if (mountedTocDrawers <= 0) {
-        mountedTocDrawers = 0;
-        delete document.documentElement.dataset.hasTocDrawer;
-      }
-    };
-  }, []);
   return (
     <>
+      <FloatingItem hide={HIDE[hideAt]}>
       <button
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={`fixed right-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)] z-30 flex items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-ui font-medium text-on-accent shadow-pop transition-[opacity,translate] duration-200 ease-out hover:opacity-90 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 lg:right-6 lg:bottom-[calc(1.5rem+2.75rem+0.75rem)] ${HIDE[hideAt]} ${
-          hidden ? "pointer-events-none translate-y-3 opacity-0" : ""
+        className={`order-2 flex min-h-(--tap) items-center gap-1.5 rounded-full bg-deep px-3.5 py-2 text-ui font-medium text-on-accent shadow-pop transition-[opacity,translate] duration-200 ease-out hover:opacity-90 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 ${
+          hidden ? "absolute pointer-events-none opacity-0 focus-visible:static" : ""
         }`}
       >
         <List size={16} aria-hidden /> 目錄
       </button>
+      </FloatingItem>
 
       <Sheet open={open} onClose={onClose} title={title} subheader={header}>
         <div className="p-4 pb-8">{children}</div>

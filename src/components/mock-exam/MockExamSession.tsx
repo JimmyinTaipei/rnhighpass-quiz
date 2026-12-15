@@ -1345,7 +1345,7 @@ function ExamRunner({
               <button
                 type="button"
                 onClick={() => setDialog("abandon")}
-                className="group -my-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center text-xs text-muted"
+                className="group -my-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center text-meta text-ink-strong"
               >
                 <span className="flex items-center gap-1 rounded-full border border-dashed border-card-border px-2.5 py-0.5 transition-colors group-hover:border-incorrect group-hover:text-incorrect-ink">
                   放棄本次（不計分）

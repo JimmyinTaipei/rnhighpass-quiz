@@ -3,17 +3,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --scroll-top-mobile-offset: 1rem;
-}
-
-/* 頁面有 TocDrawer（手機右下角「目錄」鈕）時，讓回到頂端鈕上移避開 */
-:root[data-has-toc-drawer] {
-  --scroll-top-mobile-offset: 3.75rem;
-}
-
-/* 刷題頁手機底部有黏性「開始（N 題）」列時，讓回到頂端鈕上移避開（G-2） */
-:root[data-has-practice-bar] {
-  --scroll-top-mobile-offset: 5rem;
 }
 
 /* ===== 各科色票 =====
@@ -22,7 +11,7 @@
    WCAG AA 正文需 4.5:1)，所以每組多推一階 --subj-deep 專給文字用。
 
    規則：accent 只用於邊框/色塊/選中態；文字一律用 deep。
-   主要按鈕(pillSubject)是 mid 底＋ink 字：保留粉彩底色，字改同色系深色(對比 8:1 以上)，
+   主要按鈕（舊版）是 mid 底＋ink 字：保留粉彩底色，字改同色系深色(對比 8:1 以上)，
    不用白字(白字在粉彩底上只有 2.3–3.2:1，見 docs/archive/docs-2026-12/ui-audit-2026-10-28.md H1)。
 
    機制：這些是「純 CSS 變數」，由下面的 @theme inline 包成
@@ -294,6 +283,10 @@ body {
   --hb-ink-muted: var(--color-ink);
 }
 @media (min-width: 768px) { .home-stage { --hb-wave-h: 130px; } }
+@media (min-width: 768px) and (max-width: 63.99rem) {
+  .home-stage { margin-bottom: -1rem; }
+  .home-stage .hb-cover { display: none; }
+}
 
 .home-backdrop {
   position: fixed; left: 0; right: 0; bottom: var(--chrome-bottom);

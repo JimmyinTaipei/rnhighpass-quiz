@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Popover, useClosePopover } from "@/components/ui/overlays";
+import { LINK_PILL } from "@/lib/ui";
 import { FOCUS, buttonClass } from "@/components/ui/primitives";
 import { loadDiseaseTagArticles, loadDiseaseTags } from "@/lib/disease-tag-index";
 import { diseaseHistoryCountText } from "@/lib/question-sets";
@@ -12,7 +13,7 @@ export function DiseaseTagPopover({ tag }: { tag: string }) {
     <Popover
       label={tag}
       trigger={tag}
-      triggerClassName="min-h-8 rounded-full border border-line px-3 py-1 text-meta text-ink hover:bg-hover"
+      triggerClassName={`${LINK_PILL} border border-line text-ink hover:bg-hover`}
     >
       <DiseaseTagDetails tag={tag} />
     </Popover>

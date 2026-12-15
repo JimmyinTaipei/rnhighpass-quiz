@@ -3,7 +3,7 @@ import { HorizontalScrollHint } from "@/components/ui/HorizontalScrollHint";
 import { formatSubjectCodes } from "@/lib/subject-groups";
 import type { ComparisonTable } from "@/lib/types";
 
-const BOLD_RE = /\*\*([^*]+)\*\*/g;
+const EMPHASIS_RE = /\*\*([^*]+)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*/g;
 const LINE_BREAK_RE = /<br\s*\/?>|\r?\n/gi;
 
 /**
@@ -15,11 +15,11 @@ function renderFormattedCell(text: string): React.ReactNode {
   return lines.map((line, li) => {
     const parts: React.ReactNode[] = [];
     let last = 0;
-    for (const m of line.matchAll(BOLD_RE)) {
+    for (const m of line.matchAll(EMPHASIS_RE)) {
       const start = m.index ?? 0;
       if (start > last) parts.push(line.slice(last, start));
       parts.push(
-        <strong key={start} className="font-semibold">
+        m[2] ? <em key={start}>{m[2]}</em> : <strong key={start} className="font-semibold">
           {m[1]}
         </strong>,
       );
@@ -50,7 +50,7 @@ export function ComparisonTableView({
     <div>
       {showReason && table.reason && (
         <p className="mb-3 rounded-btn border-l-4 border-l-subj-accent bg-subj-light/50 p-3 text-ui leading-relaxed text-ink-strong">
-          {formatSubjectCodes(table.reason)}
+          {renderFormattedCell(formatSubjectCodes(table.reason))}
         </p>
       )}
       {/* 比較表通常有 5~6 欄中文，手機一定放不下 → 水平捲動而不是硬擠 */}
@@ -58,7 +58,7 @@ export function ComparisonTableView({
         ariaLabel={`${table.title}，可左右捲動`}
         scrollClassName="rounded-card border border-line"
       >
-        <table data-note-grid={table.id} className="w-full min-w-[720px] border-collapse text-left text-sm print:min-w-0 print:text-xs">
+        <table data-note-grid={table.id} className="w-full [&_:is(th,td)]:min-w-32 print:[&_:is(th,td)]:min-w-0 min-w-[720px] border-collapse text-left text-sm print:min-w-0 print:text-xs">
           <thead>
             <tr className="bg-subj-light">
               {table.headers.map((h, i) => (

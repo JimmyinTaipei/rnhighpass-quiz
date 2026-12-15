@@ -55,8 +55,8 @@ export function TopicHashOpener() {
         aria-label="全部展開"
         className="max-sm:px-2.5"
       >
-        <span className="sm:hidden">展開</span>
-        <span className="max-sm:hidden">全部展開</span>
+        <span className="@lg/controls:hidden">展開</span>
+        <span className="hidden @lg/controls:inline">全部展開</span>
       </Button>
       <Button
         variant="gray"
@@ -65,8 +65,8 @@ export function TopicHashOpener() {
         aria-label="全部收合"
         className="max-sm:px-2.5"
       >
-        <span className="sm:hidden">收合</span>
-        <span className="max-sm:hidden">全部收合</span>
+        <span className="@lg/controls:hidden">收合</span>
+        <span className="hidden @lg/controls:inline">全部收合</span>
       </Button>
     </>
   );

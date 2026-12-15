@@ -1,3 +1,4 @@
+import { LINK_PILL } from "@/lib/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -143,7 +144,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
             <Link
               key={a.slug}
               href={`/learn/${a.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-blue-light px-3 py-1 text-ui font-medium text-blue-ink hover:bg-blue-mid"
+              className={`${LINK_PILL} bg-blue-light text-blue-ink hover:bg-blue-mid`}
             >
               <Library size={14} /> 知識庫:{a.title}
             </Link>
@@ -154,7 +155,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
               {kbOther.slice(0, 3).map((a, i) => (
                 <span key={a.slug}>
                   {i > 0 && "、"}
-                  <Link href={`/learn/${a.slug}`} className="text-blue-deep hover:underline">
+                  <Link href={`/learn/${a.slug}`} className="inline-flex min-h-(--tap) items-center text-blue-deep hover:underline">
                     {a.title}
                   </Link>
                 </span>
