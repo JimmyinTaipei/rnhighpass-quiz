@@ -13,7 +13,7 @@
 | 發布前深度檢測 4B UX 與互動流程（只記錄） | Codex Astra | high | 交辦提示詞 4B | ✅ 12-14 完成（高 5／中 18／低 4，見 `report-audit-B-ux-flows.md`） |
 | 發布前深度檢測 4C UI、RWD、深色模式與效能（只記錄） | Codex Astra | medium／high | 交辦提示詞 4C | ✅ 12-14 完成（高 1／中 11／低 4，見 `report-audit-C-ui-perf.md`） |
 | 4A～4C 修正 | Neon high（第一梯次）／Codex Astra（第二梯次＋R7） | high／medium | [pre-freeze-fixes](pre-freeze-fixes.md)、本檔第九節 | 第一梯次 ✅；第二梯次 12-15 交 Astra 三條線 |
-| E-3 操作走查（見第四節） | Neon | medium | external-review 第三節＋本檔第四節 | ⬜ 等 4A～4C 修完、凍結前最後部署 |
+| E-3 分階段測試 E3-0～E3-12（見第四節） | Neon high／Duet／Muse／使用者 | — | [e3-分階段測試](e3-分階段測試.md) | ⬜ E3-0 現在可開；E3-6、E3-7 線 1 部署後；其餘線 2 部署後 |
 
 **給製作者**：狀態行寫在上表「狀態」欄或表下，不打勾
 
@@ -29,10 +29,10 @@
 - [ ] 3. R2 每日備份有前一天的檔
 - [ ] 4. 手機實機 iOS Safari、Android Chrome 各走一次（使用者自己測）
 
-## 四、E-3 操作走查（合併 E-1）
+## 四、E-3 分階段測試（合併 E-1、test-walkthrough 第二節劇本與第七節路徑表）
 
-- 內容 = E-1（external-review 第三節 B、C，含全新帳號）＋操作路線：作答→詳解→表格／知識頁→返回、疾病頁、返回連按 5 次、iPad 1024 寬、手機 390
-- 誰：Neon medium（有瀏覽器、可讓使用者手動登入全新帳號）；Duet 4 輪已走過的流程不必重走，回歸 UT-0～2 修過的項目與筆記整合
+- 規格與分工：[e3-分階段測試](e3-分階段測試.md)（E3-0～E3-12，每階段獨立、做完就能停；Duet、Muse 可重走當回歸）
+- 結果寫在該文件第四節進度表；問題由 A 分類成工作包
 
 ## 五、個人筆記、AI 問答與螢光筆（總規劃 [notes-roadmap-v2](notes-roadmap-v2.md)）
 
