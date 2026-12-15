@@ -13,7 +13,7 @@
 | 發布前深度檢測 4B UX 與互動流程（只記錄） | Codex Astra | high | 交辦提示詞 4B | ✅ 12-14 完成（高 5／中 18／低 4，見 `report-audit-B-ux-flows.md`） |
 | 發布前深度檢測 4C UI、RWD、深色模式與效能（只記錄） | Codex Astra | medium／high | 交辦提示詞 4C | ✅ 12-14 完成（高 1／中 11／低 4，見 `report-audit-C-ui-perf.md`） |
 | 4A～4C 修正 | Neon high（第一梯次）／Codex Astra（第二梯次＋R7） | high／medium | [pre-freeze-fixes](pre-freeze-fixes.md)、本檔第九節 | 第一梯次 ✅；第二梯次 12-15 交 Astra 三條線 |
-| E-3 分階段測試 E3-0～E3-12（見第四節） | Neon high／Duet／Muse／使用者 | — | [e3-分階段測試](e3-分階段測試.md) | ⬜ E3-0 現在可開；E3-6、E3-7 線 1 部署後；其餘線 2 部署後 |
+| E-3 分階段測試 E3-0～E3-12（見第四節；12-15 E3-0、E3-2 完成，E3-2 修正交辦第 14 節） | Neon high／Duet／Muse／使用者 | — | [e3-分階段測試](e3-分階段測試.md) | ⬜ E3-0 現在可開；E3-6、E3-7 線 1 部署後；其餘線 2 部署後 |
 
 **給製作者**：狀態行寫在上表「狀態」欄或表下，不打勾
 
@@ -36,6 +36,7 @@
   （12-15 A：已部署 `1acbab10`，合併 `a04bb14a`，A 獨立審查通過）
 - [x] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設；12-15 A 定案數字：網域方案若是 Free 只能用路徑，規則為「URI Path 不含 `.`」（排除靜態檔）、同一 IP 10 秒超過 300 次 → Block 10 秒；Workers Paid 不會升級網域方案。要精準只算 POST 可改用 Workers 內建 Rate Limiting binding，要改程式，排發布後）
   （12-15 A：使用者已在 Cloudflare 後台手動設好；A 抽查正式站 6 頁 200、連續 20 次 200，正常瀏覽未被擋）
+- [ ] 8. **Google 登入對所有人開放**：Google Cloud Console → OAuth 同意畫面（Google Auth Platform → 目標對象）的發布狀態是「正式版／In production」，不是「測試中」（測試中只有名單內帳號能登入）；E3-2 沒有全新帳號可測，改由使用者看這一項（12-15）
 - [ ] 7. 發布後：B05 收藏本分頁先讀當頁再解壓、B06 公式整頁排版總量上限；A03、A04、A10 照 P5／4A 排程
 
 ## 四、E-3 分階段測試（合併 E-1、test-walkthrough 第二節劇本與第七節路徑表）
