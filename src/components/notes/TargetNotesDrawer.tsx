@@ -103,8 +103,9 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
   const active = store && kb && selection?.store === store ? selection.id : undefined;
   // 保持下方文章樹穩定，身分確認後不重掛題卡。
   useSyncExternalStore(store?.subscribe ?? noopSubscribe, store?.snapshot ?? zero, zero);
-  const marked = store && kb ? sections.filter(s => store.count("kb", slug + "#" + s.id)) : [];
-  const unmarked = store && kb ? sections.filter(s => !store.count("kb", slug + "#" + s.id)) : [];
+  const ready = store?.summaryState() === "success";
+  const marked = store && kb && ready ? sections.filter(s => store.count("kb", slug + "#" + s.id)) : [];
+  const unmarked = store && kb && ready ? sections.filter(s => !store.count("kb", slug + "#" + s.id)) : [];
   const total = store ? marked.reduce((sum, s) => sum + store.count("kb", slug + "#" + s.id), store.count("kb", slug)) : 0;
 
   const requestSwitch = useCallback((id: string, draft?: string, selected?: SelectedText) => {
@@ -174,6 +175,13 @@ export function ArticleNotes({ slug, toc, children }: { slug: string; toc: TocNo
                   onDirtyChange={setDirty}
                   onBusyChange={setBusy}
                 />
+              ) : !ready ? (
+                actions.store.summaryState() === "error" ? (
+                  <div role="alert">
+                    無法讀取段落筆記摘要，請確認網路連線
+                    <Button onClick={() => actions.store.retrySummary()}>重新讀取</Button>
+                  </div>
+                ) : <p role="status">讀取段落筆記中…</p>
               ) : (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">

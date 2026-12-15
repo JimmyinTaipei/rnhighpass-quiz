@@ -1,11 +1,11 @@
 import { noteSourceKey, type NoteType } from "./sources";
-import { plainNote } from "./format";
+import { notePreview, plainNote } from "./format";
 import type { Note } from "./repo";
 
 export type Filter = { source?: NoteType | ""; text: string; subject: string; page: number };
 export const pageSize = 20;
 export function freeTitle(note: Note) {
-  return note.title || Array.from(plainNote(note.body).trim().split("\n")[0]).slice(0, 30).join("");
+  return note.title || Array.from(notePreview(note.body).split("\n")[0]).slice(0, 30).join("");
 }
 
 export function byPriority(a: Note, b: Note) {
@@ -28,7 +28,7 @@ export function groupNotes(notes: Note[]) {
 }
 
 // 傳入資料依建立時間排序。搜尋以來源與目標為單位，預覽優先顯示命中的那一則。
-export function notePage(notes: Note[], filter: Filter) {
+export function notePage(notes: Note[], filter: Filter, locateId?: string) {
   const query = filter.text.trim().toLowerCase();
   const counts: Record<string, number> = {};
   const sourceCounts = { question: 0, kb: 0, table: 0, free: 0 };
@@ -41,7 +41,7 @@ export function notePage(notes: Note[], filter: Filter) {
     if (!match) return [];
     counts[group.subject] = (counts[group.subject] ?? 0) + 1;
     if (filter.subject && group.subject !== filter.subject) return [];
-    return [{ ...group, previewBg: match.bg_color, previewAI: !!match.ai_generated, preview: plainNote(match.body) }];
+    return [{ ...group, previewBg: match.bg_color, previewAI: !!match.ai_generated, preview: notePreview(match.body) }];
   });
   const pages = Math.max(1, Math.ceil(hits.length / pageSize));
   const page = Math.max(1, Math.min(pages, Math.floor(filter.page) || 1));
@@ -56,7 +56,9 @@ export function notePage(notes: Note[], filter: Filter) {
       previewAI,
       preview,
     }));
-  return { page, pages, total: hits.length, counts, sourceCounts, rows };
+  const index = locateId ? hits.findIndex(group => group.items.some(n => n.id === locateId)) : -1;
+  const locatedPage = index < 0 ? undefined : Math.floor(index / pageSize) + 1;
+  return { page, pages, total: hits.length, counts, sourceCounts, rows, locatedPage };
 }
 
 // 只回傳標題，不把靜態題幹帶進收藏本清單
@@ -96,5 +98,5 @@ export function updateNotePage(
   rows.sort((a, b) => byPriority(a.items[0], b.items[0]) || a.key.localeCompare(b.key));
   const total = page.total + rows.length - page.rows.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
-  return { rows, counts, sourceCounts, total, pages, page: Math.min(page.page, pages) };
+  return { rows, counts, sourceCounts, total, pages, locatedPage: undefined, page: Math.min(page.page, pages) };
 }

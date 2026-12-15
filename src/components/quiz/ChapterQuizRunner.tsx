@@ -29,6 +29,7 @@ import { BEFORE_AUTH_RELOAD_EVENT } from "@/lib/auth-sync";
 import {
   DONT_KNOW_OPTION,
   hasUnsureMark,
+  hasSlipMark,
   MARK_UNSURE,
   toggleUnsureMark,
 } from "@/lib/answer-marks";
@@ -50,6 +51,8 @@ import {
 import { createDebouncedMarkSender, type DebouncedMarkSender } from "@/lib/mark-queue";
 import { QuestionTimer } from "@/lib/question-timer";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
+import { hasQuizSource, markNextVisitReplace } from "@/lib/nav-history";
+import { useBackLink } from "@/lib/use-back-link";
 import { registerQuizGuard } from "@/lib/quiz-history";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { writeRecentChapterQuiz, writeRecentPaperQuiz } from "@/lib/recent-quiz";
@@ -72,6 +75,7 @@ import { setPreference, usePreferences, type Preferences } from "@/lib/preferenc
 import { useIsClient } from "@/lib/use-is-client";
 import {
   computeRemovedMistakeCount,
+  mistakesForRetry,
   formatDisplayCorrectAnswer,
   isAnswerCorrect,
   OPTION_KEYS,
@@ -82,7 +86,7 @@ import {
 import { EASE_OUT } from "@/lib/motion";
 import { Button, Card, EmptyState, FOCUS, IconButton, LinkButton, Notice, Stat, Switch, buttonClass } from "@/components/ui/primitives";
 import { Dialog, Sheet, useToast } from "@/components/ui/overlays";
-import { useHideMobileTopBar } from "@/components/shell/BackOverride";
+import { useHideMobileTopBar, useRegisterBackOverride } from "@/components/shell/BackOverride";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
 import type { Question } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -325,7 +329,8 @@ function ChapterQuizRunnerInner({
 }: ChapterQuizRunnerProps) {
   const router = useRouter();
   const toast = useToast();
-  const priorMistakeSet = useMemo(() => new Set(priorMistakeIds ?? []), [priorMistakeIds]);
+  const [retryMistakes, setRetryMistakes] = useState<Set<string> | null>(null);
+  const priorMistakeSet = useMemo(() => retryMistakes ?? new Set(priorMistakeIds), [priorMistakeIds, retryMistakes]);
   const viewer = useViewer();
   const effectiveUserId = isLoggedIn ? userIdProp ?? viewer.userId : null;
   const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
@@ -334,7 +339,9 @@ function ChapterQuizRunnerInner({
   const showMarkControls = !isPreviewMode;
   const resumableActive = canSave && Boolean(resumeSession);
   const prefs = usePreferences();
-  const effectiveShuffleOptions = !forceOriginalOptionOrder && prefs.shuffleOptions;
+  // 新快照記錄本輪開關。舊 v2 無法還原當時的開關，沿用原偏好直到第一次選答。
+  const [roundShuffle, setRoundShuffle] = useState(initialResume?.shuffleOptions);
+  const effectiveShuffleOptions = !forceOriginalOptionOrder && (roundShuffle ?? prefs.shuffleOptions);
   const showTimer = !hideTimer && prefs.timer;
   const [bootstrap] = useState(() => buildRestoredBootstrap(initialResume, effectiveUserId));
   const [answers, setAnswers] = useState<Record<string, AnswerState>>(() => bootstrap.answers);
@@ -349,6 +356,8 @@ function ChapterQuizRunnerInner({
   const [finished, setFinished] = useState(false);
   // 作答中手機不顯示網站頂欄（結果頁恢復）：作答列有「‹ 離開」
   useHideMobileTopBar(!finished);
+  useRegisterBackOverride(finished ? { href: reviewHref, label: reviewLabel } : null);
+  const { onClick: returnFromResult } = useBackLink();
   const [saveStatus, setSaveStatus] = useState<AnswerSaveStatus>(() => bootstrap.saveStatus);
   const [saveMessage, setSaveMessage] = useState<string | null>(() => bootstrap.saveMessage);
   const [guestMark, setGuestMark] = useState<"不確定" | "錯因" | null>(null);
@@ -489,6 +498,7 @@ function ChapterQuizRunnerInner({
     answers,
     answerSaves,
     orders,
+    effectiveShuffleOptions,
     index,
     feedback,
     lockedFeedback,
@@ -516,6 +526,7 @@ function ChapterQuizRunnerInner({
       answers,
       answerSaves,
       orders,
+      effectiveShuffleOptions,
       index,
       feedback,
       lockedFeedback,
@@ -600,6 +611,7 @@ function ChapterQuizRunnerInner({
         scopeKey: resumeSession.scopeKey,
         questionIds: questions.map((q) => q.id),
         currentIndex: latest.current.index,
+        shuffleOptions: latest.current.effectiveShuffleOptions,
         optionOrders: questions.map((q) => encodeOptionOrder(latest.current.orders[q.id])),
         feedback: latest.current.feedback,
         lockedFeedback: latest.current.lockedFeedback,
@@ -660,6 +672,7 @@ function ChapterQuizRunnerInner({
     answers,
     answerSaves,
     orders,
+    effectiveShuffleOptions,
     feedback,
     lockedFeedback,
     seenIds,
@@ -855,6 +868,7 @@ function ChapterQuizRunnerInner({
       const ignored = new Set(res.resetRejectedIds);
       const expired = new Set(res.expiredIds);
       const late = new Set(res.lateIds);
+      const applied = new Set(res.appliedIds);
       const queued = new Set(res.queuedIds);
       const ignoredMarks = marksToSync.filter((mark) => ignored.has(mark.questionId) || late.has(mark.questionId));
       if (ignoredMarks.length > 0) removeMarkOutboxEntries(uid, ignoredMarks);
@@ -872,7 +886,7 @@ function ChapterQuizRunnerInner({
               ignored.has(id) || expired.has(id)
                 ? "discarded"
                 : acceptedSet.has(id)
-                  ? late.has(id)
+                  ? !applied.has(id)
                     ? "saved_late"
                     : "saved"
                   : res.status !== "failed" && queued.has(id)
@@ -893,15 +907,15 @@ function ChapterQuizRunnerInner({
           );
           if (correctMistakeRows.length === 1) {
             const target = correctMistakeRows[0];
-            if (acceptedSet.has(target.questionId) && !late.has(target.questionId)) {
+            if (applied.has(target.questionId)) {
               if (!removedToastShownRef.current.has(target.questionId)) {
                 removedToastShownRef.current.add(target.questionId);
                 toast("答對了，這題已移出錯題");
               }
-            } else if (acceptedSet.has(target.questionId) && late.has(target.questionId)) {
-              toast("答對了（其他裝置已有較新紀錄，這題依最新狀態為準）");
+            } else if (acceptedSet.has(target.questionId)) {
+              toast("答對了（未更新這題的最新紀錄）");
             } else if (res.status !== "failed" && queued.has(target.questionId)) {
-              toast("答對了，待恢復連線後同步移出錯題");
+              toast("答對了，紀錄待同步");
             } else {
               toast("答對了，但紀錄尚未寫入，這題仍留在錯題管理", { tone: "error" });
             }
@@ -1024,6 +1038,7 @@ function ChapterQuizRunnerInner({
       const queued = readOutbox(uid);
       const failed = readFailedOutbox(uid);
       const detail = event instanceof CustomEvent && event.detail?.userId === uid ? event.detail : null;
+      const accepted: Array<{ questionId: string; at: number }> = detail?.accepted ?? [];
       const applied: Array<{ questionId: string; at: number }> = detail?.applied ?? [];
       const discarded: Array<{ questionId: string; at: number }> = detail?.discarded ?? [];
       const outdated: Array<{ questionId: string; at: number }> = detail?.outdated ?? [];
@@ -1032,7 +1047,10 @@ function ChapterQuizRunnerInner({
           discardedAnswersRef.current.set(row.questionId, row.at);
         }
       }
-      const newlyConfirmedRemovedIds: string[] = [];
+      const newlyConfirmedRemovedIds = applied.filter(({ questionId, at }) => {
+        const saved = latest.current.answerSaves[questionId];
+        return saved?.at === at && (saved.status === "queued" || saved.status === "failed");
+      }).map(row => row.questionId);
       setAnswerSaves((prev) => {
         let next = prev;
         for (const [id, row] of Object.entries(prev)) {
@@ -1040,10 +1058,10 @@ function ChapterQuizRunnerInner({
           const matches = (entry: { questionId: string; at: number }) => entry.questionId === id && entry.at === row.at;
           const status: SavedAnswerSaveStatus = discarded.some(matches)
             ? "discarded"
-            : outdated.some(matches)
-              ? "saved_late"
-              : applied.some(matches)
-                ? "saved"
+            : applied.some(matches)
+              ? "saved"
+              : accepted.some(matches) || outdated.some(matches)
+                ? "saved_late"
                 : failed.some(matches)
                   ? "failed"
                   : queued.some(matches)
@@ -1056,9 +1074,6 @@ function ChapterQuizRunnerInner({
           if (status !== row.status) {
             if (next === prev) next = { ...prev };
             next[id] = { ...row, status };
-            if (status === "saved") {
-              newlyConfirmedRemovedIds.push(id);
-            }
           }
         }
         return next;
@@ -1091,7 +1106,7 @@ function ChapterQuizRunnerInner({
           setSaveStatus("failed");
           setSaveMessage(ANSWER_SAVE_STATUS_COPY.failed);
         } else if (!queued.some(belongsToRound)) {
-          const hadAnyAccepted = applied.some(belongsToRound) || outdated.some(belongsToRound);
+          const hadAnyAccepted = accepted.some(belongsToRound) || applied.some(belongsToRound) || outdated.some(belongsToRound);
           if (hadAnyAccepted) {
             setSaveStatus("saved");
             setSaveMessage(null);
@@ -1165,16 +1180,39 @@ function ChapterQuizRunnerInner({
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [hasPending]);
 
+  const replaceWithSource = useCallback(() => {
+    markNextVisitReplace();
+    router.replace(reviewHref);
+  }, [router, reviewHref]);
+
+  const navigateOut = useCallback(() => {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    setDialog(null);
+    // 先退掉攔截項，再由 onPop 決定回上一頁或取代底下的作答項。
+    if (history.state?.quizGuard) history.back();
+    else replaceWithSource();
+  }, [replaceWithSource]);
+
   // ---- 返回鍵攔截：多推一筆 history，按返回時先跳出確認 ----
   // 保留 Next router 自己的 history.state(只多一個標記)，否則它在返回時會整頁重新載入。
   // 已經在 guard 上就不再推(開發模式 Strict Mode 會讓 effect 跑兩次)。
   useEffect(() => {
-    if (!history.state?.quizGuard) history.pushState({ ...history.state, quizGuard: true }, "");
+    if (!history.state?.quizGuard) {
+      history.pushState({ ...history.state, quizGuard: true, quizHasSource: hasQuizSource() }, "");
+    }
     const guardState = history.state;
     const path = window.location.pathname;
     guardHref.current = window.location.href;
     leavingRef.current = false;
     const onPop = (e: PopStateEvent) => {
+      // 主動離開略過承上題的同頁紀錄，避免重播跳題或再次要求確認。
+      if (leavingRef.current && window.location.pathname === path) {
+        e.stopImmediatePropagation();
+        if (e.state?.quizGuard || guardState.quizHasSource) history.back();
+        else replaceWithSource();
+        return;
+      }
       // 承上題跳轉推的那一筆歷史：返回／前進由共用模組處理，不要當成離開做題
       if (handleChainPop(e)) return;
       // 關閉知識面板（/k/<slug> → router.back()）會退回我們自己的 quizGuard 歷史項目，
@@ -1189,25 +1227,16 @@ function ChapterQuizRunnerInner({
         (!noteDirtyRef.current && !hasPending() && !latest.current.autoSave && !(latest.current.resumableActive && roundPersistedRef.current))
       ) {
         leavingRef.current = true;
-        if (history.length > 2) history.back();
-        else router.replace(reviewHref);
+        if (guardState.quizHasSource) history.back();
+        else replaceWithSource();
         return;
       }
       history.pushState(guardState, "", guardHref.current);
       latest.current.recordOnLeave = true;
       setDialog("leave");
     };
-    return registerQuizGuard(onPop);
-  }, [hasPending, router, reviewHref]);
-
-  const navigateOut = () => {
-    leavingRef.current = true;
-    setDialog(null);
-    // 回到來源頁：前面還有頁面就退兩步(跳過我們推的那一筆 guard)，
-    // 直接開這一頁(新分頁、書籤)時前面沒有東西，改去 reviewHref
-    if (history.state?.quizGuard && history.length > 2) history.go(-2);
-    else router.replace(reviewHref);
-  };
+    return registerQuizGuard(onPop, navigateOut);
+  }, [hasPending, navigateOut, replaceWithSource]);
 
   const leave = (record: boolean) => {
     latest.current.recordOnLeave = record;
@@ -1271,6 +1300,13 @@ function ChapterQuizRunnerInner({
     if (cardTop >= barBottom) return;
     window.scrollTo({ top: Math.max(0, window.scrollY + cardTop - barBottom - 8) });
   }, []);
+  const sheetJump = useRef<number | null>(null);
+  const restoreJumpTarget = useCallback(() => {
+    if (sheetJump.current === null || sheetJump.current !== latest.current.index) return null;
+    sheetJump.current = null;
+    scrollToQuestion();
+    return cardRef.current?.querySelector<HTMLElement>("[data-question-stem]") ?? null;
+  }, [scrollToQuestion]);
   const scrollToQuestionRef = useRef(scrollToQuestion);
   useLayoutEffect(() => {
     scrollToQuestionRef.current = scrollToQuestion;
@@ -1330,6 +1366,7 @@ function ChapterQuizRunnerInner({
       if (!current.submitted) submitPicked(key, at);
       return;
     }
+    if (roundShuffle === undefined) setRoundShuffle(effectiveShuffleOptions);
     if (lockedFeedback === null) setLockedFeedback(feedback);
     setAnswers((prev) => {
       const a = prev[question.id] ?? EMPTY_ANSWER_STATE;
@@ -1340,6 +1377,7 @@ function ChapterQuizRunnerInner({
   /** 立即顯示模式：選了答案就揭曉並凍結單題計時 */
   const submitPicked = (picked: OptionKey, at: number) => {
     if (!question || !immediate || current.submitted) return;
+    if (roundShuffle === undefined) setRoundShuffle(effectiveShuffleOptions);
     if (lockedFeedback === null) setLockedFeedback(feedback);
     const secs = getQuestionTimer()?.freeze(question.id, at) ?? 0;
     const correct = isAnswerCorrect(question.answer, picked);
@@ -1367,6 +1405,7 @@ function ChapterQuizRunnerInner({
   /** 立即顯示模式：按「不會，看答案」——直接看詳解，這題記為答錯且無選項，可選錯因（不含手滑） */
   const giveUpCurrent = () => {
     if (!question || !immediate || current.submitted) return;
+    if (roundShuffle === undefined) setRoundShuffle(effectiveShuffleOptions);
     if (lockedFeedback === null) setLockedFeedback(feedback);
     const at = canSave ? Date.now() : 0;
     const secs = getQuestionTimer()?.freeze(question.id, at) ?? 0;
@@ -1477,6 +1516,18 @@ function ChapterQuizRunnerInner({
 
   const retry = () => {
     resultMarkSenderRef.current?.flushAll();
+    if (priorMistakeIds) {
+      setRetryMistakes(mistakesForRetry(priorMistakeSet, questions.flatMap((q) => {
+        const choice = recordedChoice(answers[q.id], q.id);
+        if (choice === null) return [];
+        return [{
+          questionId: q.id,
+          isCorrect: choice !== DONT_KNOW_OPTION && isAnswerCorrect(q.answer, choice),
+          saveStatus: answerSaves[q.id]?.status,
+          slip: hasSlipMark(answers[q.id]?.marks ?? 0),
+        }];
+      })));
+    }
     submittedRef.current = false;
     roundRef.current += 1;
     roundIdRef.current = generateRoundId();
@@ -1498,6 +1549,7 @@ function ChapterQuizRunnerInner({
     setFinished(false);
     setFinishedAt(null);
     setLockedFeedback(null);
+    setRoundShuffle(undefined);
     setSeenIds(new Set());
     setFeedbackSwitchedToImmediate(false);
     setPendingFeedback(null);
@@ -1731,7 +1783,7 @@ function ChapterQuizRunnerInner({
     const spent = Math.max(0, (finishedAt ?? startedAt) - startedAt);
     const removedMistakeCount = canSave
       ? computeRemovedMistakeCount(
-          priorMistakeIds,
+          priorMistakeSet,
           results.map((r) => ({
             questionId: r.q.id,
             isCorrect: r.correct,
@@ -1743,8 +1795,8 @@ function ChapterQuizRunnerInner({
     return (
       <div>
         {/* 回到開始這輪測驗的頁面（21c）；手機由 MobileTopBar 提供單一返回鍵，電腦版顯示於左上角（Muse #12） */}
-        <div className="mb-2 hidden md:block">
-          <LinkButton href={reviewHref} variant="plain" icon={ArrowLeft} className="-ml-2">
+        <div className="mb-2 hidden lg:block">
+          <LinkButton href={reviewHref} onClick={returnFromResult} variant="plain" icon={ArrowLeft} className="-ml-2">
             返回
           </LinkButton>
         </div>
@@ -1828,7 +1880,11 @@ function ChapterQuizRunnerInner({
               <p role="status" className="text-ui font-medium text-correct-ink">
                 已移出錯題 {removedMistakeCount} 題
               </p>
-              <LinkButton href="/mistakes" variant="soft" size="md">
+              <LinkButton
+                href={mode === "mistakes" ? reviewHref : "/mistakes"}
+                onClick={mode === "mistakes" ? returnFromResult : undefined}
+                variant="soft" size="md"
+              >
                 查看錯題管理
               </LinkButton>
             </div>
@@ -1875,7 +1931,7 @@ function ChapterQuizRunnerInner({
           <button type="button" onClick={retry} className={grayBtn}>
             重測一次
           </button>
-          <Link href={reviewHref} className={primaryBtn}>
+          <Link href={reviewHref} onClick={returnFromResult} className={primaryBtn}>
             {reviewLabel}
           </Link>
         </div>
@@ -2008,7 +2064,7 @@ function ChapterQuizRunnerInner({
       {/* 工具列：離開｜範圍｜計時｜作答情形｜設定。手機隱藏網站頂欄後黏在最上方（批次 30） */}
       {/* 頂列（含上方的安全區域與進度條）整塊實底不透明、貼在視窗最上緣（top-0＋pt-(--chrome-top)），
           捲動的詳解不會從狀態列或霧化帶透出來；進度條放在裡面，不跟內容捲走（批次 sA-2 #3） */}
-      <div ref={toolbarRef} className="sticky top-0 z-20 -mx-4 mb-1 bg-page px-4 pt-(--chrome-top) pb-2">
+      <div ref={toolbarRef} className="sticky top-0 z-20 -mx-4 mb-1 bg-page pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] pt-(--chrome-top) pb-2">
         <div className="flex items-center gap-2 py-2">
           <button type="button" onClick={() => setDialog("leave")} className={grayBtn}>
             <ChevronLeft size={15} /> 離開
@@ -2120,7 +2176,7 @@ function ChapterQuizRunnerInner({
       {/* 作答列（Muse #11 實底不透明，避免深色模式文字透出疊影）。手機固定在螢幕底部(取代底部頁籤的位置，見 globals.css 的 .quiz-answer-bar)，
           三顆一樣大、至少 44px 高，詳解再長都按得到；md 以上接在題卡下方，
           題卡＋詳解比視窗長時黏在視窗底部(2026-12-04，原本要捲到最下面才按得到) */}
-      <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card px-4 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] md:sticky md:-mx-4 md:mt-1 md:z-20 md:border-line md:bg-page md:py-3">
+      <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] md:sticky md:-mx-4 md:mt-1 md:z-20 md:border-line md:bg-page md:pt-3 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <button
           type="button"
           onClick={() => goTo(index - 1)}
@@ -2183,6 +2239,7 @@ function ChapterQuizRunnerInner({
       {/* 2026-12-04 元件對照：面板與確認框改用全站的 Sheet／Dialog(原生 dialog：Esc、焦點鎖定、關閉後焦點回到按鈕) */}
       <Sheet
         open={dialog === "sheet"}
+        restoreTarget={restoreJumpTarget}
         title="瀏覽作答情形"
         onClose={() => setDialog(null)}
         footer={
@@ -2206,7 +2263,10 @@ function ChapterQuizRunnerInner({
             onSelect={(id) => {
               const targetIdx = questions.findIndex((q) => q.id === id);
               setDialog(null);
-              if (targetIdx >= 0) goTo(targetIdx);
+              if (targetIdx >= 0) {
+                sheetJump.current = targetIdx;
+                goTo(targetIdx);
+              }
             }}
           />
         </div>
@@ -2261,7 +2321,7 @@ function ChapterQuizRunnerInner({
           <div className="-mx-2 border-b border-card-border py-1">
             <Switch
               label="選項打亂"
-              hint="作答前打亂 A–D 的順序，避免記位置"
+              hint={roundShuffle === undefined ? "作答前打亂 A–D 的順序，避免記位置" : "本輪選項順序已固定，變更會在下一輪生效"}
               checked={prefs.shuffleOptions}
               onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
             />
@@ -2420,7 +2480,11 @@ function ChapterQuizRunnerInner({
             ? "目前這題還有尚未儲存的筆記草稿，交卷後草稿將會遺失。確定要捨棄草稿並交卷嗎？"
             : "目前這題還有尚未儲存的筆記草稿，切換題目後草稿將會遺失。確定要捨棄草稿並換題嗎？"
         }
-        onKeep={() => setPendingNoteAction(null)}
+        restoreTarget={restoreJumpTarget}
+        onKeep={() => {
+          sheetJump.current = null;
+          setPendingNoteAction(null);
+        }}
         onDiscard={() => {
           const action = pendingNoteAction;
           setPendingNoteAction(null);

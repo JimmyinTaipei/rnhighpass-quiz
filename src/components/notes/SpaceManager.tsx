@@ -90,7 +90,10 @@ export function SpaceManager({ owner, usage, disabled, download, onDeleted, visi
     setBusy(true);
     setError("");
     try {
-      if (backup && !await download()) return;
+      if (backup && !await download()) {
+        setError("匯出失敗，尚未進入清理。請確認登入與網路連線後重試");
+        return;
+      }
       const result = await getLargestNotes(type, index, owner);
       if (!result.ok || (owner && result.owner !== owner)) {
         if (!result.ok && result.reason === "account_changed") {
@@ -153,7 +156,7 @@ export function SpaceManager({ owner, usage, disabled, download, onDeleted, visi
               <div className="space-y-3 border-t border-line pt-4">
                 <p>建議先匯出全部筆記，確認檔案已下載，再勾選要刪除的筆記</p>
                 <Button block icon={Download} variant="primary" size="lg" loading={busy}
-                  disabled={!usage.count} onClick={() => load("", 0, true)}>先匯出全部 Markdown 再清理</Button>
+                  disabled={!usage.count} onClick={() => load("", 0, true)}>{error ? "重新匯出全部 Markdown 再清理" : "先匯出全部 Markdown 再清理"}</Button>
                 <Button block variant="plain" disabled={busy || !usage.count}
                   onClick={() => load("", 0)}>查看佔最多空間的筆記</Button>
               </div>

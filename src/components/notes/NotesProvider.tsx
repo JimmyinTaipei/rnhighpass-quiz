@@ -35,6 +35,7 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
   const bodies = new Map<string, Promise<Note[]>>();
   const counts = new Map<string, number>();
   for (const n of preview?.notes ?? []) counts.set(keyOf(n.target_type, n.target_id), 1);
+  let state: "loading" | "success" | "error" = preview || owner === "guest" ? "success" : "loading";
   let summary: Promise<Usage> | undefined;
   let version = 0;
   function notify() {
@@ -53,6 +54,14 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
     snapshot: () => version,
     has: (id: string) => counts.has(keyOf("question", id)),
     count: (type: NoteType, id: string) => counts.get(keyOf(type, id)) ?? 0,
+    summaryState: () => state,
+    retrySummary() {
+      if (state !== "error") return;
+      summary = undefined;
+      state = "loading";
+      void this.start().catch(() => {});
+      notify();
+    },
     start() {
       if (preview) return summary ?? Promise.resolve(preview.usage);
       return (summary ??= (async () => {
@@ -62,15 +71,18 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
         if (!result.ok || result.owner !== owner) {
           throw Error(result.ok ? "account_changed" : result.reason);
         }
+        counts.clear();
         if ("targets" in result) {
           for (const row of result.targets) counts.set(keyOf(row.target_type, row.target_id), row.cnt);
         } else {
           for (const id of result.ids) counts.set(keyOf("question", id), 1);
         }
+        state = "success";
         notify();
         return result.usage;
       })().catch((error) => {
-        summary = undefined;
+        state = "error";
+        notify();
         throw error;
       }));
     },
@@ -97,7 +109,10 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
     },
     reload(id: string, type: NoteType = "question") {
       bodies.delete(keyOf(type, id));
-      if (!preview) summary = undefined;
+      if (!preview) {
+        state = "loading";
+        summary = undefined;
+      }
       notify();
     },
     // 螢光共用額度。沿用已載入的頁面摘要，不為更新抽屜提示重讀文章。
@@ -112,6 +127,7 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
     invalidateBook() {
       counts.clear();
       bodies.clear();
+      state = "loading";
       summary = undefined;
       notify();
     },
@@ -124,6 +140,7 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
       bodies.set(key, Promise.resolve(notes));
       if (notes.length) counts.set(key, notes.length);
       else counts.delete(key);
+      state = "success";
       summary = Promise.resolve(usage);
       notify();
     },

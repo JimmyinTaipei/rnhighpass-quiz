@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, ChevronRight, FileDown, ListChecks, RotateCcw, Star } from "lucide-react";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { ErrorMarkBar } from "@/components/quiz/ErrorMarkBar";
@@ -77,6 +78,44 @@ interface NotebookListProps {
 /** 勾選匯出的上限，與 /print/questions 的限制一致 */
 const MAX_SELECTED = 100;
 
+async function persistMarks(uid: string, questionId: string, marks: number) {
+  const at = Date.now();
+  const pending = readOutbox(uid, undefined, at).some(e => e.questionId === questionId);
+  if (!pending && navigator.onLine !== false) {
+    try {
+      const result = await setAnswerMarks(questionId, marks, uid);
+      if (result.ok) {
+        markAnswersDirty();
+        return "saved";
+      }
+      if (!result.retryable) return "rejected";
+    } catch {
+      // 網路中斷時仍需確認本機確實寫入。
+    }
+  }
+  const { written, entries } = enqueueMarkOutbox(uid, [{ questionId, marks, at }]);
+  return written && entries.some(e => e.questionId === questionId && e.marks === marks && e.at === at)
+    ? "queued" : "full";
+}
+
+// 同一張今日複習卡也可從「不確定」進入。只帶清單條件，不複製私人搜尋文字。
+export function DueReviewLink({ subject, children, className }: {
+  subject?: string | null;
+  children: ReactNode;
+  className: string;
+}) {
+  const params = useSearchParams();
+  const query = new URLSearchParams({ source: "due", from: "mistakes" });
+  if (subject) query.set("subject", subject);
+  if (params.get("tab") === "unsure") query.set("tab", "unsure");
+  const reason = mistakeReasonParam(parseMistakeReasonFilter(params.get("reason")));
+  if (reason) query.set("reason", reason);
+  if (params.get("min") === "2") query.set("min", "2");
+  return <Link href={"/quiz/review?" + query} className={className}>{children}</Link>;
+}
+
+type MarkFailure = { marks: number; reason: "rejected" | "full" };
+
 /**
  * 題本清單：章節分組 → 每題一行摘要，點開才渲染完整 QuestionCard。
  * 收合狀態不掛 QuestionCard，幾百題的錯題本也不會一次渲染幾百張卡。
@@ -89,7 +128,7 @@ export function NotebookList({
   source,
   subjectName,
   groups,
-  reviewHref,
+  reviewHref: baseReviewHref,
   exportHref,
   userId,
   devMode,
@@ -126,7 +165,7 @@ export function NotebookList({
     const param = mistakeReasonParam(next);
     if (param) url.searchParams.set("reason", param);
     else url.searchParams.delete("reason");
-    window.history.replaceState(window.history.state, "", url);
+    window.history.replaceState(null, "", url);
   };
   const [minWrong, setMinWrongState] = useState(initialMinWrong);
   // 「錯 2 次以上」和原因篩選並用；網址 `?min=2`，同樣用 replaceState
@@ -137,13 +176,17 @@ export function NotebookList({
     const url = new URL(window.location.href);
     if (next > 0) url.searchParams.set("min", String(next));
     else url.searchParams.delete("min");
-    window.history.replaceState(window.history.state, "", url);
+    window.history.replaceState(null, "", url);
   };
   const [cancelledUnsureIds, setCancelledUnsureIds] = useState<Set<string>>(() => new Set());
   const [cancellingUnsureId, setCancellingUnsureId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
 
+  const confirmed = useRef(marksById);
+  const removed = useRef(new Set<string>());
+  const latestMarks = useRef(new Map<string, number>());
+  const [failed, setFailed] = useState<Record<string, MarkFailure | undefined>>({});
   const markSenderRef = useRef<DebouncedMarkSender | null>(null);
   const userIdRef = useRef(userId);
   const readOnlyRef = useRef(readOnlyMarks);
@@ -158,23 +201,17 @@ export function NotebookList({
     const sender = createDebouncedMarkSender((questionId, marks) => {
       const uid = userIdRef.current;
       if (readOnlyRef.current || !uid) return;
-      const nowTs = Date.now();
-      const pendingAnswer = readOutbox(uid, undefined, nowTs).some((e) => e.questionId === questionId);
-      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-        enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
-        return;
-      }
-      void setAnswerMarks(questionId, marks, uid)
-        .then((res) => {
-          if (res.ok) {
-            markAnswersDirty();
-          } else if (res.retryable || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-            enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
-          }
-        })
-        .catch(() => {
-          enqueueMarkOutbox(uid, [{ questionId, marks, at: nowTs }]);
-        });
+      void persistMarks(uid, questionId, marks).then(status => {
+        if (userIdRef.current !== uid) return;
+        if (status === "saved" || status === "queued") {
+          confirmed.current = { ...confirmed.current, [questionId]: marks };
+          return;
+        }
+        if (latestMarks.current.get(questionId) !== marks) return;
+        const previous = confirmed.current[questionId] ?? 0;
+        setMarksById(prev => ({ ...prev, [questionId]: previous }));
+        setFailed(prev => ({ ...prev, [questionId]: { marks, reason: status } }));
+      });
     });
     markSenderRef.current = sender;
     const flushNow = () => sender.flushAll();
@@ -192,6 +229,8 @@ export function NotebookList({
   }, [source]);
 
   const handleChangeMarks = (questionId: string, nextMarks: number) => {
+    latestMarks.current.set(questionId, nextMarks);
+    setFailed(prev => ({ ...prev, [questionId]: undefined }));
     setMarksById((prev) => ({ ...prev, [questionId]: nextMarks }));
     if (!readOnlyMarks && userId) {
       markSenderRef.current?.schedule(questionId, nextMarks);
@@ -232,31 +271,16 @@ export function NotebookList({
       return;
     }
     setCancellingUnsureId(questionId);
-    const nowTs = Date.now();
+    setFailed(prev => ({ ...prev, [questionId]: undefined }));
     try {
-      const pendingAnswer = readOutbox(userId, undefined, nowTs).some((e) => e.questionId === questionId);
-      if (pendingAnswer || (typeof navigator !== "undefined" && navigator.onLine === false)) {
-        enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
-        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-        toast("已取消不確定標記，連上網路後會自動同步");
+      const status = await persistMarks(userId, questionId, 0);
+      if (userIdRef.current !== userId) return;
+      if (status === "full" || status === "rejected") {
+        setFailed(prev => ({ ...prev, [questionId]: { marks: 0, reason: status } }));
         return;
       }
-      const res = await setAnswerMarks(questionId, 0, userId);
-      if (res.ok) {
-        markAnswersDirty();
-        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-        toast("已取消不確定標記");
-      } else if (res.retryable) {
-        enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
-        setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-        toast("已先取消，稍後會自動同步");
-      } else {
-        toast("取消失敗，請稍後再試", { tone: "error" });
-      }
-    } catch {
-      enqueueMarkOutbox(userId, [{ questionId, marks: 0, at: nowTs }]);
-      setCancelledUnsureIds((prev) => new Set(prev).add(questionId));
-      toast("已先取消，連上網路後會自動同步");
+      setCancelledUnsureIds(prev => new Set(prev).add(questionId));
+      toast(status === "saved" ? "已取消不確定標記" : "已先取消，稍後會自動同步");
     } finally {
       setCancellingUnsureId(null);
     }
@@ -356,6 +380,11 @@ export function NotebookList({
   const selectedIds = activeSelectedIds.slice(0, MAX_SELECTED);
   const encodedIds = encodeURIComponent(selectedIds.join(","));
   const exportSelectedHref = `/print/questions?source=ids&ids=${encodedIds}`;
+  const filters = new URLSearchParams();
+  const reason = mistakeReasonParam(reasonFilter);
+  if (source === "mistakes" && reason) filters.set("reason", reason);
+  if (source === "mistakes" && minWrong === 2) filters.set("min", "2");
+  const reviewHref = filters.size ? baseReviewHref + (baseReviewHref.includes("?") ? "&" : "?") + filters : baseReviewHref;
   const reviewSelectedHref = `${reviewHref}${reviewHref.includes("?") ? "&" : "?"}ids=${encodedIds}`;
 
   if (source === "favorites" && total === 0) {
@@ -617,6 +646,7 @@ export function NotebookList({
                   const isSelected = selected.has(question.id);
                   const itemMarks = marksById[question.id] ?? 0;
                   const isEditingMark = editingMarkIds.has(question.id);
+                  const failure = failed[question.id];
                   const isMarked = hasAnyReasonMark(itemMarks);
                   const isSlipped = hasSlipMark(itemMarks);
                   const reasonLabels = getReasonLabels(itemMarks);
@@ -709,6 +739,15 @@ export function NotebookList({
                         )}
                       </div>
 
+                      {failure && (
+                        <div role="alert" className="px-2 text-ui text-incorrect-ink">
+                          {failure.reason === "full" ? "無法暫存，請確認網路與裝置空間" : "伺服器未接受變更，請確認登入狀態"}，已保留原標記
+                          <Button variant="plain" onClick={() => {
+                            if (source === "unsure") void handleCancelUnsure(question.id);
+                            else handleChangeMarks(question.id, failure.marks);
+                          }}>重試</Button>
+                        </div>
+                      )}
                       {source === "mistakes" && isEditingMark && !isOpen && (
                         <div className="px-2 pt-1 pb-2">
                           <ErrorMarkBar
@@ -729,29 +768,22 @@ export function NotebookList({
                             userId={userId}
                             devMode={devMode}
                             unsureBadge={source === "unsure"}
-                            onAnswered={(_key, correct) => {
+                            onAnswered={() => {
                               markSenderRef.current?.cancelQuestion(question.id);
-                              // A07／B18：離線或送出中先給即時「答對了」回饋，待伺服器確認寫入且非 late 舊事件再宣告移出
-                              if (
-                                source === "mistakes" &&
-                                correct &&
-                                !hasSlipMark(itemMarks) &&
-                                typeof navigator !== "undefined" &&
-                                navigator.onLine === false
-                              ) {
-                                toast("答對了，待恢復連線後同步移出錯題");
-                              }
+                              latestMarks.current.delete(question.id);
+                              setFailed(prev => ({ ...prev, [question.id]: undefined }));
                             }}
                             onAnswerPersistResult={(outcome, correct) => {
-                              if (source !== "mistakes" || !correct || hasSlipMark(itemMarks)) return;
+                              if (source !== "mistakes") return;
+                              if (!correct && outcome === "saved") removed.current.delete(question.id);
+                              if (!correct || hasSlipMark(itemMarks) || removed.current.has(question.id)) return;
                               if (outcome === "saved") {
+                                removed.current.add(question.id);
                                 toast("答對了，這題已移出錯題");
                               } else if (outcome === "queued") {
-                                if (typeof navigator === "undefined" || navigator.onLine !== false) {
-                                  toast("答對了，待恢復連線後同步移出錯題");
-                                }
+                                toast("答對了，紀錄待同步");
                               } else if (outcome === "saved_late") {
-                                toast("答對了（其他裝置已有較新紀錄，這題依最新狀態為準）");
+                                toast("答對了（未更新這題的最新紀錄）");
                               } else {
                                 toast("答對了，但紀錄尚未寫入，這題仍留在錯題管理", { tone: "error" });
                               }

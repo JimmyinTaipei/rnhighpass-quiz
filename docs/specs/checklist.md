@@ -190,7 +190,13 @@
 > 第九節第二、三梯次與第十節 R7 已全部拆進下面五包；每包範圍以規格第二節為準。製作者在各列後面寫狀態行，不打勾
 
 - [ ] **P1 `astra-f1-ai-notes`**（線 1，Astra high）：**A13 AI 逾時**、R7-01、R7-03 前半、筆記載入中、A12、B19、B24～B27
+
+> （2026-12-15 B（Astra high）：待審，分支 astra-f1-ai-notes，commit 043f09c4，卡在 等 A 獨立審查）[製作回報](reports/report-astra-f1-ai-notes.md)
+
 - [ ] **P2 `astra-f1-quiz-flow`**（線 1，接 P1）：R7-10／R7-17／R3 P1（Supabase 紅線）、B07、B08、B10、B23、C06 作答列
+
+> （2026-12-15 B（Astra high）：待審，分支 astra-f1-quiz-flow，commit dd777c0f，卡在 等 A 獨立審查）[製作回報](reports/report-astra-f1-quiz-flow.md)
+
 - [ ] **P3 `astra-f2-login-plan`**（線 2，Astra medium）：B06、B11～B15、B21、R7-02 送分標示
 - [ ] **P4 `astra-f2-rwd-a11y`**（線 2，接 P3）：C03～C09、C11、C14、C15、B22、R6-05、R7-04／05、R7 視覺小項
 - [ ] **P5 `astra-db-a03-a05`**（線 3，Astra high，只出方案）：A03、A04、A05；審完由 A 決定 `0029` 是否發布前套用

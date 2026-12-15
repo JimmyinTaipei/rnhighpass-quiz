@@ -1,3 +1,4 @@
+import { AnswerReturnRefresh } from "@/components/plan/AnswersRefreshOnMount";
 import Link from "next/link";
 import { AlertCircle, ChevronRight } from "lucide-react";
 import { getCurrentUser, getAllChapters, getSubjects } from "@/lib/data";
@@ -41,6 +42,7 @@ export default async function QuizPage(props: PageProps<"/quiz">) {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <AnswerReturnRefresh path="/quiz" owner={user.id} />
       {/* 手機：分段切換已選「刷題」，大標題只留給螢幕閱讀器（批次 27a） */}
       <h1 className="text-display font-bold text-ink-strong max-md:sr-only">刷題</h1>
       <p className="mt-1 mb-5 text-ui text-ink-muted">

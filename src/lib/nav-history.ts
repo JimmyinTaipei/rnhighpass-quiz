@@ -28,6 +28,23 @@ function load(): string[] {
   }
 }
 
+// sessionStorage 可能由開啟者複製。只採用這份文件實際走過的來源，或瀏覽器目前項目之前的同源網址。
+let documentPath: string | undefined;
+let previousPath: string | undefined;
+
+export function hasQuizSource(): boolean {
+  const navigation = (window as Window & {
+    navigation?: { currentEntry?: { index: number }; entries(): { url: string | null }[] };
+  }).navigation;
+  const entry = navigation?.currentEntry;
+  if (entry && entry.index >= 0) {
+    const prior = navigation?.entries()[entry.index - 1]?.url;
+    return !!prior && new URL(prior).origin === location.origin && new URL(prior).pathname !== location.pathname;
+  }
+  const source = documentPath === location.pathname ? previousPath : documentPath;
+  return !!source && source !== location.pathname;
+}
+
 export function recordVisit(path: string): void {
   const stack = load();
   let replacing = false;
@@ -36,6 +53,10 @@ export function recordVisit(path: string): void {
     if (replacing) window.sessionStorage.removeItem(REPLACE_KEY);
   } catch {
     // 讀不到就當一般換頁
+  }
+  if (path !== documentPath) {
+    if (!replacing) previousPath = documentPath;
+    documentPath = path;
   }
   // 取代目前這頁（router.replace／<Link replace>）：瀏覽器紀錄沒有多一筆，這裡也只換掉最後一筆
   if (replacing && stack.length > 0) stack[stack.length - 1] = path;

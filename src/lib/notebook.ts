@@ -1,6 +1,8 @@
 // 「錯題管理」與「收藏本」及統計頁共用的純函式：把題目依 科目 → 章節 分組。
 // 不 import 任何 server-only 模組，方便之後單獨測試。
 
+import { SUBJECT_DISPLAY_NAMES } from "./subject-groups";
+import { mistakeReasonParam, parseMistakeReasonFilter } from "./answer-marks";
 import type { Chapter, Subject } from "./types";
 import { currentMistakeIds, dayToIso, unsureCorrectIds, type QuestionState } from "./answer-state";
 
@@ -11,6 +13,24 @@ export type NotebookSource = "mistakes" | "favorites";
 
 export function parseNotebookSource(raw: string | undefined): NotebookSource {
   return raw === "favorites" ? "favorites" : "mistakes";
+}
+
+/** 結果頁無歷史時只回固定站內路徑，忽略 ids、任意網址及重複參數。 */
+export function reviewReturnHref(params: Record<string, string | string[] | undefined>) {
+  if (params.source === "due" && params.from !== "mistakes") return "/";
+  const favorites = params.source === "favorites";
+  const query = new URLSearchParams();
+  if (favorites) query.set("tab", "questions");
+  else if (params.tab === "unsure") query.set("tab", "unsure");
+  if (typeof params.subject === "string" && (params.subject === UNCATEGORIZED || Object.hasOwn(SUBJECT_DISPLAY_NAMES, params.subject))) {
+    query.set("subject", params.subject);
+  }
+  if (!favorites && params.tab !== "unsure") {
+    const reason = mistakeReasonParam(parseMistakeReasonFilter(typeof params.reason === "string" ? params.reason : null));
+    if (reason) query.set("reason", reason);
+    if (params.min === "2") query.set("min", "2");
+  }
+  return (favorites ? "/favorites" : "/mistakes") + (query.size ? "?" + query : "");
 }
 
 interface HasChapter {

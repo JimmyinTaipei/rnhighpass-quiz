@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { exitQuizGuard } from "@/lib/quiz-history";
 import { useBackOverride } from "@/components/shell/BackOverride";
 import { backToPreviousPage, canGoBackInSite, markNextVisitReplace } from "@/lib/nav-history";
 import { parentOf } from "@/lib/nav-items";
@@ -25,6 +26,7 @@ export function useBackLink() {
 
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (exitQuizGuard()) return;
     // 點擊當下才讀網址，不用 useSearchParams，免得每個放返回鍵的頁面都要包 Suspense
     const returnTo = new URLSearchParams(window.location.search).get("returnTo");
     // 僅接受筆記分頁產生的站內路徑，其餘沿用搜尋頁的白名單。

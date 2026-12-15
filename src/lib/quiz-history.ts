@@ -6,9 +6,21 @@ export function handleQuizPop(event: PopStateEvent) {
   activeGuard?.(event);
 }
 
-export function registerQuizGuard(guard: QuizGuard) {
+let activeExit: (() => void) | null = null;
+
+export function exitQuizGuard() {
+  if (!activeExit || !history.state?.quizGuard) return false;
+  activeExit();
+  return true;
+}
+
+export function registerQuizGuard(guard: QuizGuard, exit: () => void) {
+  activeExit = exit;
   activeGuard = guard;
   return () => {
-    if (activeGuard === guard) activeGuard = null;
+    if (activeGuard === guard) {
+      activeGuard = null;
+      activeExit = null;
+    }
   };
 }

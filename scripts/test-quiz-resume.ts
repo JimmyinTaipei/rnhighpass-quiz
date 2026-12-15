@@ -153,6 +153,18 @@ function makeSession(overrides: Partial<ResumableQuizSession> = {}): ResumableQu
 async function main() {
   console.log("UT-0 / D2 同組續答測試");
 
+  await test("快照保留打亂與原序兩種開關，不受下一輪偏好影響", () => {
+    for (const shuffleOptions of [false, true]) {
+      const store = new MemoryStorage();
+      const session = makeSession({ shuffleOptions });
+      assert.ok(writeResumableQuiz(session, store).ok);
+      const restored = readResumableQuiz("user-a", store);
+      assert.ok(restored.ok);
+      assert.equal(restored.session.shuffleOptions, shuffleOptions);
+      assert.deepEqual(restored.session.optionOrders, session.optionOrders);
+    }
+  });
+
   await test("隨機 20 題答 3 題停第 4 題：完整保存與還原全部 ID、選項排列、已答狀態與位置", () => {
     const store = new MemoryStorage();
     const session = makeSession();

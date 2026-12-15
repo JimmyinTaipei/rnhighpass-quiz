@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AnswersRefreshOnMount } from "@/components/plan/AnswersRefreshOnMount";
+import { AnswerReturnRefresh } from "@/components/plan/AnswersRefreshOnMount";
 import { PlanHubView } from "@/components/plan/PlanHubView";
 import { PlanLoginRequired } from "@/components/plan/PlanLoginRequired";
 import { PageHeader } from "@/components/ui/page";
@@ -306,7 +306,7 @@ export default async function PlanPage(props: PageProps<"/plan">) {
 
   return (
     <>
-      <AnswersRefreshOnMount />
+      <AnswerReturnRefresh path="/plan" owner={user.id} />
       <PlanHubView
         initialTab={initialTab}
         nationalPlan={plansResult.national}

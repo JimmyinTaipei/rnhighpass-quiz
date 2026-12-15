@@ -26,21 +26,20 @@ export function SavedNote({
           {!!note.ai_generated && <Badge className="mb-1">AI 產生</Badge>}
           <NoteBody body={note.body} bg={note.bg_color} />
         </div>
-        {!disabled && (
-          <Menu
-            label="筆記選單"
-            items={[
-              ...(edit ? [{ label: "編輯", icon: Pencil, onSelect: edit }] : []),
-              ...(change ? [{
-                label: note.pinned ? "取消置頂" : "置頂", icon: note.pinned ? PinOff : Pin,
-                onSelect: () => change({ field: "pinned", value: !note.pinned }),
-              }, { label: "背景色", icon: Palette, onSelect: () => setChoosing(true) }] : []),
-              { label: "刪除", icon: Trash2, danger: true, onSelect: remove },
-            ]}
-          >
-            <Ellipsis size={20} />
-          </Menu>
-        )}
+        <Menu
+          disabled={disabled}
+          label="筆記選單"
+          items={[
+            ...(edit ? [{ label: "編輯", icon: Pencil, onSelect: edit }] : []),
+            ...(change ? [{
+              label: note.pinned ? "取消置頂" : "置頂", icon: note.pinned ? PinOff : Pin,
+              onSelect: () => change({ field: "pinned", value: !note.pinned }),
+            }, { label: "背景色", icon: Palette, onSelect: () => setChoosing(true) }] : []),
+            { label: "刪除", icon: Trash2, danger: true, onSelect: remove },
+          ]}
+        >
+          <Ellipsis size={20} />
+        </Menu>
       </div>
       {change && (
         <Dialog open={choosing} title="筆記背景色" onClose={() => setChoosing(false)}
