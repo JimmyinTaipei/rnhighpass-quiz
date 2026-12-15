@@ -21,7 +21,7 @@ summary: |
 references:
   - title: 長庚醫院急診流程指引：酒精戒斷症候群(AWS)
     url: https://cghdpt.cgmh.org.tw/encode/L1U3GAEgOxIvVT8eB1VYGwFVKwMAHlQBLiMnAS4KJwI5NFwFOQooWC8zPFwsMw4cOg0gXTkOXVs6HQ5ZLCMgHzkjCQA6DQ4dACA_BQ
-    note: 停酒或減量後 6–36 小時發生、維持 5–7 天；約 5% 於 48–96 小時出現震顫性譫妄、持續 1–5 天、未治療致死率高達 15–35%（妥善治療可降至 1–5%）、易合併低血鉀與低血鎂；CIWA-Ar > 16 分或震顫性譫妄需住院；BZD 為主
+    note: 停酒或減量後 6–36 小時發生、維持 5–7 天；約 5% 於 48–96 小時出現震顫性譫妄、持續 1–5 天、未治療致死率約 5%（其他文獻數字不一，內文並列）、易合併低血鉀與低血鎂；CIWA-Ar > 16 分或震顫性譫妄需住院；BZD 為主
   - title: NICE CG100. Alcohol-use disorders：diagnosis and management of physical complications(2010，2017 更新)
     url: https://www.nice.org.uk/guidance/cg100
     note: 只參考，用自己的話整理症狀觸發式 BZD、震顫性譫妄用 lorazepam、高風險者給予 thiamine
@@ -123,7 +123,11 @@ references:
 :::
 
 - 戒斷整體約持續 **5–7 天**
-- 震顫性譫妄**未治療致死率高達 15–35%**（經適當治療可降至 **1–5%**；來源：[NEJM 2014](https://doi.org/10.1056/NEJMra1407298)），常合併頭部外傷、心律不整、心肌梗塞、脫水、吸入性肺炎、**低血鉀與低血鎂**
+- 震顫性譫妄**可能致死**，及時診斷並妥善治療可明顯降低死亡率，各來源數字不一：
+   1. 早期（缺乏現代治療時）報告死亡率可高達 **15%**，現代以 BZD 加支持療法治療後約 **0–1%**（來源：Mayo-Smith. Management of Alcohol Withdrawal Delirium. Arch Intern Med 2004，[DOI](https://doi.org/10.1001/archinte.164.13.1405)）
+   2. 住院的震顫性譫妄病人約 **1–4%** 死亡（來源：[NEJM 2014](https://doi.org/10.1056/NEJMra1407298)）
+   3. 長庚急診流程指引寫未治療致死率約 **5%**
+- 震顫性譫妄常合併頭部外傷、心律不整、心肌梗塞、脫水、吸入性肺炎、**低血鉀與低血鎂**
 - 和鴉片類戒斷不同，酒精戒斷**可能致命**
 
 ### 評估：CIWA-Ar {#ciwa-ar}
