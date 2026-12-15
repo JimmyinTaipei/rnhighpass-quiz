@@ -27,7 +27,7 @@ references:
   - title: 台灣過敏氣喘暨臨床免疫醫學會(TAAACI)：台灣過敏性鼻炎診斷及免疫療法之建議流程
     url: https://www.taaaci.org.tw/
   - title: U.S. FDA：Montelukast Boxed Warning(2020)
-    url: https://www.fda.gov/
+    url: https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug
 ---
 **過敏性鼻炎**是**IgE 媒介**的鼻黏膜慢性發炎：吸入過敏原後，肥大細胞釋出組織胺與白三烯，造成**打噴嚏、水樣鼻漏、鼻塞、鼻癢**。它是最常見的第Ⅰ型過敏疾病之一，常和**氣喘、異位性皮膚炎、結膜炎**並存，所以護理指導會同時涵蓋這些疾病
 
@@ -71,7 +71,7 @@ references:
 ## 診斷 {#diagnosis}
 
 1. **病史**：症狀與接觸的關係、季節性、家族史（異位性）、家中環境（寢具、寵物、地毯）
-2. **皮膚點刺試驗**：確認過敏原的**首選**；檢查前要**停用抗組織胺**（第二代抗組織胺通常停用約 **3–7 天**，依藥物半衰期）
+2. **皮膚點刺試驗**：確認過敏原的**首選**；檢查前要**停用抗組織胺**（第二代抗組織胺通常停用約 **7 天**，依藥物半衰期而異；來源：Heinzerling. The skin prick test – European standards. Clin Transl Allergy 2013，[DOI](https://doi.org/10.1186/2045-7022-3-3)）
 3. **血清特異性 IgE**：無法停藥或皮膚病變廣時使用；總 IgE 與血中嗜酸性球**僅供參考**
 4. **鼻分泌物塗片**可見嗜酸性球
 5. 先排除**感染**（病毒感冒：症狀約一週內好轉、鼻分泌物變黃）與**非過敏性鼻炎**（自主神經性、藥物性、血管收縮性）
@@ -85,7 +85,7 @@ references:
 3. **第二代口服抗組織胺**（loratadine、cetirizine、fexofenadine 等）：緩解**打噴嚏、流鼻水、搔癢**，對鼻塞效果較差
 4. **鼻用抗組織胺**（azelastine、olopatadine）：起效快，可在預期接觸前使用
 5. **鼻用類固醇＋鼻用抗組織胺的複方**：單藥不夠時使用
-6. **白三烯受體拮抗劑**(montelukast)：效果有限，**合併氣喘**時可考慮（注意美國 **FDA 黑盒警語**警示神經精神副作用風險，不作為單純過敏性鼻炎第一線，建議保留於其他治療無效或不耐受者；來源：[U.S. FDA](https://www.fda.gov/)）
+6. **白三烯受體拮抗劑**(montelukast)：效果有限，**合併氣喘**時可考慮（注意美國 **FDA 黑盒警語**警示神經精神副作用風險，不作為單純過敏性鼻炎第一線，建議保留於其他治療無效或不耐受者；來源：[U.S. FDA 2020 安全通訊](https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug)）
 7. **短期**使用**去鼻充血劑**：口服（**高血壓、心臟病、青光眼、攝護腺肥大慎用**）與噴劑（連續使用不宜超過 **3–5 天**，否則易引起**反彈性鼻塞**，即**藥物性鼻炎**；來源：[UpToDate](https://www.uptodate.com/contents/pharmacotherapy-of-allergic-rhinitis)）
 8. **異丙托溴銨(ipratropium)鼻噴劑**：用於**水樣鼻漏**為主者
 9. **過敏原免疫治療**（皮下注射 SCIT 或舌下含服 SLIT）：用於**藥物控制不佳**或不願長期用藥者，療程以**年**計；**第一次與劑量調整階段要在有急救能力的場所觀察**
@@ -112,7 +112,7 @@ references:
 
 1. **寢具**
    1. 床墊、枕頭使用**防螨（防過敏原）寢具套**
-   2. **每週**用**熱水(≥ 55–60 ℃)**與清潔劑清洗床單、被套、枕套，並以**烘衣機熱風烘乾**
+   2. **每週**用**熱水(≥ 55–60 ℃)**與清潔劑清洗床單、被套、枕套，並以**烘衣機熱風烘乾**（AAAAI 建議水溫 130 °F，約 54 ℃；來源：[AAAAI 室內過敏原管理](https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/managing-indoor-allergen)）
    3. **避免羽絨被、羽毛枕**；可用**化纖**材質（例如尼龍枕頭）
 2. **居室**
    1. **移除地毯**、厚重窗簾，改用**可水洗的百葉窗**或窗簾；少用布面沙發
