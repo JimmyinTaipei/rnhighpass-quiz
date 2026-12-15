@@ -89,7 +89,6 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
           subtitle={`知識庫・${DOMAIN_KIND_LABELS.cross}`}
           title={domain.name}
           meta={`${primary.length} 篇`}
-          description={domain.description ?? undefined}
         />
         <LearnBrowseMenu />
         <SearchBox scope="knowledge" className="mb-5 w-full" />
@@ -137,7 +136,6 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
         subtitle={`知識庫・${DOMAIN_KIND_LABELS[domain.kind]}`}
         title={domain.name}
         meta={items.length > 0 ? `${primary.length} 篇` : undefined}
-        description={items.length > 0 ? (domain.description ?? undefined) : undefined}
         actions={
           !isNursing && items.length > 0 ? (
             <Segmented
