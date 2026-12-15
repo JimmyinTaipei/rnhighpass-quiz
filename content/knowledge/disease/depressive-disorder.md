@@ -171,7 +171,7 @@ references:
 | **PHQ-9** | 9 題自填，每題 0–3 分；常見陽性篩檢切點 ≥ 10 分、**≥ 20 分為重度**；第 9 題問自殺或自傷念頭（來源：Kroenke et al., *J Gen Intern Med* 2001） |
 | **心情溫度計**(BSRS-5) | 台灣社區篩檢與自殺防治常用，見 [[depressive-disorder#bsrs5]] |
 | **主觀心情評分** | 「0 到 10 分，0 分最低落，你現在幾分？」：**心情的主觀評估**，方便追蹤變化 |
-| 愛丁堡產後憂鬱量表(EPDS) | 產後篩檢，10 題（0–30 分）；台灣衛福部／國健署分級：**≤ 9 分正常、10–12 分需注意與追蹤、≥ 13 分建議尋求專業醫療協助**（第 10 題自傷念頭有分數即應立即評估）；不問睡眠食慾等身體症狀（來源：[衛福部國健署](https://www.hpa.gov.tw/)） |
+| 愛丁堡產後憂鬱量表(EPDS) | 產後篩檢，10 題（0–30 分）；衛福部心理健康司分級：**≤ 9 分**身心狀況不錯、**10–12 分**可能有情緒困擾需注意追蹤、**≥ 13 分**建議找專業醫師協助（來源：[衛福部〈孕產媽咪！讓心笑起來〉單張](https://www.mohw.gov.tw/dl-100683-c3d39a5d-fbc3-4b38-8a4e-38e513821568.html)）；第 10 題自傷想法只要 **≥ 1 分**就要進一步評估（來源：[SIGN 169](https://www.rightdecisions.scot.nhs.uk/mental-health-in-pregnancy-and-after-birth-sign-169/recommendations-for-health-and-social-care-professionals/screening-and-assessment/screening-for-depressive-disorders/)）；避開疲倦、食慾等產後本來就會變的身體症狀（第 7 題只問因不開心而失眠） |
 | 老人憂鬱量表(GDS) | 老人，題目以是非題為主、避免身體症狀 |
 | 漢氏憂鬱量表(HAM-D) | 臨床人員評估嚴重度與療效 |
 

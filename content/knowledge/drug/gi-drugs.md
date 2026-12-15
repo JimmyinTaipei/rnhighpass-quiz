@@ -135,7 +135,7 @@ references:
 
 :::
 
-- 鋁鎂合併使用可互相抵銷便秘與腹瀉；一般與其他藥物至少間隔 1–2 小時，但與 **levothyroxine**、部分抗生素(fluoroquinolone, tetracycline)須間隔 **2–4 小時**（**levothyroxine 建議間隔至少 4 小時**）
+- 鋁鎂合併使用可互相抵銷便秘與腹瀉；一般與其他藥物至少間隔 1–2 小時，但 **levothyroxine** 要與制酸劑間隔**至少 4 小時**，ciprofloxacin 要在制酸劑**前 2 小時或後 6 小時**服用（來源：[Synthroid 仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc)、[Cipro 仿單](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0)）
 - 腎衰竭病人補鐵不要和制酸劑一起吃（會降低鐵吸收）
 
 ::questions{ids="112-2_MS_059"}
@@ -208,7 +208,7 @@ references:
 |---|---|
 | **Loperamide** | 作用在腸道的**類鴉片（μ 受體）**：抑制大腸蠕動、減少 acetylcholine 釋出、增加**分節收縮**與肛門括約肌張力；一般劑量**不進入中樞**；**不用於細菌性、血便或中毒性腹瀉**（會讓病原留在腸道） |
 | Diphenoxylate＋atropine | 類鴉片（μ 受體），抑制腸蠕動，加 atropine 防止濫用 |
-| **Bismuth subsalicylate**（次水楊酸鉍） | 減少腸道水分分泌、抗菌；治療與預防**旅行者腹瀉**；糞便與舌苔變黑；含水楊酸，**12 歲以下兒童及感染水痘或類流感之青少年禁用（恐致雷氏症候群）**，aspirin 過敏者避免 |
+| **Bismuth subsalicylate**（次水楊酸鉍） | 減少腸道水分分泌、抗菌；治療與預防**旅行者腹瀉**；糞便與舌苔變黑；含水楊酸：**兒童與青少年正患或剛患水痘、類流感時不可用**（雷氏症候群風險），**12 歲以下要先問醫師**，對水楊酸（含 aspirin）過敏者不可用（來源：[Pepto-Bismol 藥品說明](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67006e82-870d-8d63-e053-2991aa0a02d1)） |
 | 吸附劑(kaolin-pectin) | 吸附毒素與水分；會吸附其他藥物，要間隔服用、**不與食物同服** |
 
 :::

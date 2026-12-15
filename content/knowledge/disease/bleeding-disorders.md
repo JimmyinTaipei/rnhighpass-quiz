@@ -107,7 +107,7 @@ references:
    6. 觀察：瘀點、黑便、血尿、牙齦出血、月經量、頭痛與意識改變
 - 依醫囑輸**血小板濃厚液**；化療造成的血小板減少見 [[cancer-treatment-toxicities#thrombocytopenia]]
 - **肝素誘發的血小板減少(Heparin-induced thrombocytopenia, HIT)**：用 heparin 5–10 天後血小板下降並反而**形成血栓**，要停所有 heparin、改用 argatroban 等（見 [[anticoagulants#adverse-effects]]）
-- 其他：**血栓性血小板減少性紫斑症(Thrombotic thrombocytopenic purpura, TTP)**與**溶血性尿毒症候群(Hemolytic uremic syndrome, HUS)**是微血管內形成血小板血栓，消耗血小板並溶血；TTP（首選治療為血漿置換術）、HUS 與 HIT 原則上**避免常規輸注血小板**，以免加重微血管血栓（危及生命出血除外）；骨髓**巨核細胞減少**的血小板減少是**再生不良性貧血**（見 [[anemias#aplastic]]）
+- 其他：**血栓性血小板減少性紫斑症(Thrombotic thrombocytopenic purpura, TTP)**與**溶血性尿毒症候群(Hemolytic uremic syndrome, HUS)**是微血管內形成血小板血栓，消耗血小板並溶血；TTP 與 HUS 屬血栓性微血管病變，輸血小板可能**加重微血管血栓**，原則上**避免常規輸注血小板**，TTP 首選治療為**血漿置換術**；HIT 的主要危險是**血栓而非出血**（來源：*The ICU Book* 5e 第 13 章）；骨髓**巨核細胞減少**的血小板減少是**再生不良性貧血**（見 [[anemias#aplastic]]）
 
 ::questions{ids="106-2_makeup_MS_041,108-1_MS_035,110-1_MS_039,112-1_MS_040,110-2_MS_037,113-3_FA_021"}
 
@@ -143,7 +143,7 @@ references:
 ## 血友病 {#hemophilia}
 
 - 遺傳與檢驗重點（見 [[single-gene-disorders#hemophilia]]）：**X 性聯隱性**、患者幾乎都是男性；**A 型缺第八因子**（約 80–85%）、**B 型缺第九因子**；**aPTT 與凝血時間延長**，出血時間、PT、血小板正常
-- 嚴重度依凝血因子活性：**< 1% 重度**（自發性關節與肌肉出血）、1–5% 中度、**> 5–40%** 輕度（手術或外傷後才出血）
+- 嚴重度依凝血因子活性：**< 1% 重度**（自發性關節與肌肉出血）、1–5% 中度、**5–< 40%** 輕度（手術或外傷後才出血；來源：[WFH 血友病指引第 3 版表 2-1](https://doi.org/10.1111/hae.14046)）
 - 表現
    1. 學步時開始容易**瘀青**；刷牙**牙齦出血**、換牙或拔牙出血不止
    2. **關節血腫**：最常在**膝關節**，其次肘、踝；肩、腕較少；關節腫、熱、痛、活動受限；反覆出血 → **血友病關節病變**（關節變形、攣縮）
