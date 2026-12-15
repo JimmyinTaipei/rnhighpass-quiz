@@ -76,8 +76,7 @@ export function SectionNoteButton({ id, title }: Section) {
     <IconButton
       aria-haspopup="dialog"
       label={title + "的段落筆記" + (count ? "，" + count + " 則" : "")}
-      className={"-m-1.5 " + (count ? "text-blue-deep" :
-        "text-ink-muted [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/heading:opacity-100 focus-visible:opacity-100")}
+      className={"-m-1.5 " + (count ? "text-blue-deep" : "text-ink-muted")}
       onClick={event => {
         event.currentTarget.focus({ preventScroll: true });
         ctx.open(target);
