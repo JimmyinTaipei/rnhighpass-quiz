@@ -30,8 +30,8 @@
 - [ ] 2. 隱私頁與實際收集資料一致：含 D1 筆記、AI 金鑰只存瀏覽器（可併入 1A 檢查）
 - [ ] 3. R2 每日備份有前一天的檔
 - [ ] 4. 手機實機 iOS Safari、Android Chrome 各走一次（使用者自己測）
-- [ ] 5. **4B 安全檢查發布前必修**（[報告](reports/report-audit-B-security.md)，12-15 A 審過）：B01 缺 D1 綁定不可回報已刪除、B02 金鑰清不掉要提示、B03 學校目標／國考目標／回報補原帳號核對、B07 刪除確認列出螢光、B08 修 kb-prompt 測試 → 交 Astra `astra-4b-fixes`（交辦提示詞第 10 節）
-  （12-15 C／Codex Astra：待審，分支 astra-4b-fixes，commit 79ba9914，[修正報告](reports/report-astra-4b-fixes.md)）
+- [x] 5. **4B 安全檢查發布前必修**（[報告](reports/report-audit-B-security.md)，12-15 A 審過）：B01 缺 D1 綁定不可回報已刪除、B02 金鑰清不掉要提示、B03 學校目標／國考目標／回報補原帳號核對、B07 刪除確認列出螢光、B08 修 kb-prompt 測試 → 交 Astra `astra-4b-fixes`（交辦提示詞第 10 節）
+  （12-15 A：已部署 `1acbab10`，合併 `a04bb14a`，A 獨立審查通過）
 - [ ] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設，A 給數字；12-15 A 初步建議：只看 POST，同一 IP 10 秒內超過 100 次就擋，門檻放寬是因為校園共用 IP）
 - [ ] 7. 發布後：B05 收藏本分頁先讀當頁再解壓、B06 公式整頁排版總量上限；A03、A04、A10 照 P5／4A 排程
 
@@ -74,8 +74,11 @@
 - [x] `K3-b3`：清除、復原、隱藏與 orphan 安全清單（12-14 A：已合併，commit `a9fdcada`）
 - [x] `K3-b4`：選字加入筆記（12-14 A：已合併，commit `947e758a`，已移除暫存 worktree）[整批回報](reports/report-batch-phase4.md)
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
+- [ ] **E3-0 發現：螢光 `bad_target` 誤拒**（prefix 開頭／suffix 結尾是空白時被 trim 誤判，失敗也沒提示）→ 交 Astra `astra-hl-target`（交辦提示詞第 11 節）；修好前不決定發布開 `highlight`
 
 ### 第五階段：知識庫與表格 AI（[notes-phase-5](notes-phase-5.md)，已全數部署 DEV `decd8b08`，待使用者 DEV 實測驗收）
+- [ ] **AI 用量與預算跟帳號走**（12-15 使用者回報 Safari 有、iPad 沒有；選定存 D1）：規格 [ai-usage-sync](ai-usage-sync.md)，D1 `0004` A 審後套，交 Astra high（交辦提示詞第 12 節）
+- [ ] **E3-0 發現（12-15 Neon）**：知識 AI 快速（Hydrogen）連兩題 60 秒逾時 → A 請 Neon 再測 1 次題目 AI（已公開）與 1 次知識 AI 仔細模式，區分是全站還是知識 AI 才有；有子段落的母標題筆記抽屜沒有「問 AI」入口（🟡 中）
 - [x] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）（2026-12-14 A：已部署 `decd8b08`，commit `2ba55b1e`）
 - [x] `U2-c1`：知識段落 AI（2026-12-15 A：已部署 `decd8b08`，commit `7e6b4fac`）
 - [x] `U2-c2`：整張表格 AI（2026-12-15 A：已部署 `decd8b08`，commit `d85fa9e3`）
