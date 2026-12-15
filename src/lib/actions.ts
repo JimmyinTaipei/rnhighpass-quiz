@@ -39,6 +39,8 @@ import {
   type SubmitAnswersResult,
 } from "./answer-grading";
 import {
+  ACCOUNT_CHANGED_FORM_COPY,
+  verifyExpectedFormUser,
   runGuardedDeleteMyData,
   runGuardedSubmitAnswers,
   type DeleteMyDataResult,
@@ -772,6 +774,7 @@ export async function setKnowledgeFavorite(
 // ===== 錯誤回報(migration 0011) =====
 
 export async function submitReport(input: {
+  expectedUserId: string;
   category: string;
   message: string;
   questionId?: string | null;
@@ -802,6 +805,10 @@ export async function submitReport(input: {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { ok: false, reason: "not_logged_in" };
+
+  if (!verifyExpectedFormUser(userData.user.id, input.expectedUserId).ok) {
+    return { ok: false, reason: ACCOUNT_CHANGED_FORM_COPY };
+  }
 
   const { error } = await supabase.from("error_reports").insert({
     user_id: userData.user.id,
@@ -911,12 +918,19 @@ export async function deleteMyData(
       return userData.user?.id ?? null;
     },
     async deleteForUser(userId) {
+      const { canClearMyNotes, clearMyNotes } = await import("./notes/db");
+      if (!canClearMyNotes()) {
+        return { ok: false, reason: "無法連線到筆記資料庫，尚未刪除任何資料，請稍後再試" };
+      }
       const client = supabase ?? (await createClient());
       const deleted = await deleteUserDataWithRpc(userId, () => client.rpc("delete_my_data"));
       if (!deleted.ok) return deleted;
       // 不受功能開關限制，同一批清除筆記、螢光、用量和額度覆寫。
-      const { clearMyNotes: clearNotesAndHighlights } = await import("./notes/db");
-      return clearNotesAndHighlights(userId);
+      const notes = await clearMyNotes(userId);
+      if (!notes.ok) {
+        return { ok: false, reason: "作答、收藏與目標已刪除，筆記與螢光尚未確認清除，請再按一次" };
+      }
+      return notes;
     },
   });
   if (!result.ok) return result;

@@ -6,7 +6,7 @@ import {
   formatDeleteError,
 } from "@/lib/account-guard";
 import { deleteMyData } from "@/lib/actions";
-import { reconcileKey } from "@/lib/ai/key-store";
+import { AI_CLEANUP_WARNING, reconcileKey } from "@/lib/ai/key-store";
 import { clearUsage } from "@/lib/ai/usage";
 import { clearOutbox } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
@@ -31,7 +31,7 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
   const [dialogUserId, setDialogUserId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
-  const [accountChangedNotice, setAccountChangedNotice] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   // 確認框開著時若 viewer 的 UID 變了（另一分頁登出或換帳號），自動關閉確認框並顯示提示
@@ -40,22 +40,22 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
     setDialogUserId(null);
     setText("");
     setMsg(null);
-    setAccountChangedNotice(ACCOUNT_CHANGED_DELETE_COPY);
+    setWarning(ACCOUNT_CHANGED_DELETE_COPY);
   }
 
   const deleted = msg === "已刪除";
 
   function handleOpen() {
     if (!viewer.loading && userId && viewer.userId !== userId) {
-      setAccountChangedNotice(ACCOUNT_CHANGED_DELETE_COPY);
+      setWarning(ACCOUNT_CHANGED_DELETE_COPY);
       return;
     }
     const targetUid = (!viewer.loading ? viewer.userId : null) ?? userId ?? null;
     if (!targetUid) {
-      setAccountChangedNotice(ACCOUNT_CHANGED_DELETE_COPY);
+      setWarning(ACCOUNT_CHANGED_DELETE_COPY);
       return;
     }
-    setAccountChangedNotice(null);
+    setWarning(null);
     setMsg(null);
     setText("");
     setDialogUserId(targetUid);
@@ -73,13 +73,13 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
         刪除我的所有紀錄
       </Button>
 
-      {accountChangedNotice && (
+      {warning && (
         <Notice tone="warning" className="mt-3">
-          {accountChangedNotice}
+          {warning}
         </Notice>
       )}
 
-      {deleted && (
+      {deleted && !warning && (
         <Notice tone="correct" className="mt-3">
           {msg}
         </Notice>
@@ -111,7 +111,10 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                     // 先比對撤銷該帳號已承接的訪客模擬考副本與 adopt intent（16c #8），再清該帳號存檔與進度快取（16c #9）
                     if (res.userId) {
                       revokeAdoptedGuestSessionsForUser(res.userId);
-                      reconcileKey(null, res.userId);
+                      const cleanup = reconcileKey(null, res.userId);
+                      if (!cleanup?.keyCleared || !cleanup.cachesCleared) {
+                        setWarning("雲端紀錄已刪除。" + AI_CLEANUP_WARNING);
+                      }
                       clearUsage(res.userId);
                       clearOutbox(res.userId);
                       clearUserMockExamStorage(res.userId);
@@ -141,7 +144,7 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
         <p className="text-ui text-ink">
           會永久刪除你的
           <strong className="font-semibold text-ink-strong">
-            作答紀錄、錯題本、收藏、考試目標，以及若有儲存的個人筆記、AI 筆記與本機 AI 金鑰、預算與用量
+            作答紀錄、錯題本、收藏、考試目標、若有儲存的知識頁螢光、個人筆記、AI 筆記與本機 AI 金鑰、預算與用量
           </strong>
           ，無法復原。確定的話請輸入「刪除」
         </p>

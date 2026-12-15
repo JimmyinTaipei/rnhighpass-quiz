@@ -272,7 +272,8 @@ test("askPrompt：通用呼叫沿用 x-goog-api-key、credentials: omit、redire
     assert.equal(options.credentials, "omit");
     assert.equal(options.redirect, "error");
     assert.equal(options.cache, "no-store");
-    assert.equal(options.signal, controller.signal);
+    assert(options.signal instanceof AbortSignal);
+    assert.equal(options.signal.aborted, false);
     assert.equal(new Headers(options.headers).get("x-goog-api-key"), secret);
     const body = JSON.parse(String(options.body));
     assert.deepEqual(body.systemInstruction, payload.systemInstruction);
@@ -296,12 +297,30 @@ test("askPrompt：通用呼叫沿用 x-goog-api-key、credentials: omit、redire
   assert.match(res.answer!, /PaCO₂/);
   assert(typeof res.micro === "number" && res.micro > 0);
 
-  mock.mock.mockImplementation(
-    async () => new Promise<Response>((_, reject) => controller.signal.addEventListener("abort", reject)),
-  );
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const signals: AbortSignal[] = [];
+  mock.mock.mockImplementation(async (_url: string, options: RequestInit) => {
+    const signal = options.signal!;
+    signals.push(signal);
+    return new Promise<Response>((_, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  });
   const aborted = askPrompt("u1", payload, "fast", controller.signal);
+  assert.equal(signals[0].aborted, false);
   controller.abort();
+  assert.equal(signals[0].aborted, true);
   assert.match((await aborted).error!, /已取消提問/);
+
+  const askAgain = () => askPrompt("u1", payload, "fast", new AbortController().signal);
+  const slow = askAgain();
+  t.mock.timers.tick(60_000);
+  assert.equal(signals[1].aborted, true);
+  assert.match((await slow).error!, /逾時/);
+  mock.mock.mockImplementation(async () => Response.json({
+    candidates: [{ finishReason: "STOP", content: { parts: [{ text: "重新提問成功" }] } }],
+  }));
+  assert.equal((await askAgain()).answer, "重新提問成功");
 });
 
 test("選字上下文以實際 UTF-16 位移取景，兼顧段首、段尾和重複句", () => {

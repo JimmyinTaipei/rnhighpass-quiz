@@ -10,6 +10,7 @@ import type { NationalPlan, PlanKind, SchoolPlan } from "@/lib/plans";
 import type { Chapter, Subject } from "@/lib/types";
 
 interface PlanNewViewProps {
+  userId: string;
   empty: boolean;
   initialKind: PlanKind;
   editSchoolPlanId: string | null;
@@ -28,6 +29,7 @@ interface PlanNewViewProps {
  * - 帶 ?kind=national|school 時直接切到對應模式（供 A-2 首次進站三選一與目標頁連結使用）
  */
 export function PlanNewView({
+  userId,
   empty,
   initialKind,
   editSchoolPlanId,
@@ -86,6 +88,7 @@ export function PlanNewView({
 
       {!isEditingSchool && <div hidden={kind !== "national"}>
         <NationalPlanForm
+          userId={userId}
           existingPlan={existingNationalPlan}
           todayIso={todayIso}
           tableUnavailable={tableUnavailable}
@@ -93,6 +96,7 @@ export function PlanNewView({
       </div>}
       <div hidden={kind !== "school"}>
         <SchoolPlanForm
+          userId={userId}
           empty={empty}
           subjects={subjects}
           chapters={chapters}

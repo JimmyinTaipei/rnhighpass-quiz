@@ -1,5 +1,6 @@
 "use server";
 
+import { ACCOUNT_CHANGED_FORM_COPY, verifyExpectedFormUser } from "./account-guard";
 import { revalidatePath } from "next/cache";
 import { todayTaipeiIso } from "@/data/exam-calendar";
 import { getChapters, getSubject } from "./data";
@@ -25,6 +26,7 @@ import {
 } from "./plans";
 
 export interface SaveNationalPlanInput {
+  expectedUserId: string;
   /** 有值＝修改該筆既有目標；省略或 null＝建立新的進行中國考目標 */
   planId?: string | null;
   examDate: string;
@@ -52,6 +54,10 @@ export async function saveNationalPlan(
     return { ok: false, code: "not_logged_in", reason: "請先登入再儲存國考目標" };
   }
   const userId = userData.user.id;
+  const targetId = typeof input.planId === "string" && input.planId.trim() ? input.planId.trim() : null;
+  if (!targetId && !verifyExpectedFormUser(userId, input.expectedUserId).ok) {
+    return { ok: false, code: "invalid", reason: ACCOUNT_CHANGED_FORM_COPY };
+  }
 
   const examDate = typeof input.examDate === "string" ? input.examDate.trim() : "";
   if (!isValidIsoDate(examDate)) {
@@ -87,8 +93,6 @@ export async function saveNationalPlan(
       reason: "無法讀取既有目標，請確認網路連線後再試一次",
     };
   }
-
-  const targetId = typeof input.planId === "string" && input.planId.trim() ? input.planId.trim() : null;
 
   if (targetId) {
     const { data, error } = await supabase
@@ -422,6 +426,7 @@ export async function updateNationalPlanDate(
 // ===== A-1：學校考試目標（kind = 'school'）=====
 
 export interface SaveSchoolPlanInput {
+  expectedUserId: string;
   /** 有值＝修改該筆既有學校考試；省略或 null＝新增 */
   planId?: string | null;
   title: string;
@@ -472,6 +477,9 @@ export async function saveSchoolPlan(
     return { ok: false, code: "not_logged_in", reason: "請先登入再儲存學校考試目標" };
   }
   const userId = userData.user.id;
+  if (!verifyExpectedFormUser(userId, input.expectedUserId).ok) {
+    return { ok: false, code: "invalid", reason: ACCOUNT_CHANGED_FORM_COPY };
+  }
 
   const title =
     typeof input.title === "string"

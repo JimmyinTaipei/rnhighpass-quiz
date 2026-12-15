@@ -26,7 +26,7 @@ export default async function ReportPage() {
           description="題目、答案或詳解有問題，建議直接按題目右上角的旗子圖示回報，會自動附上題號。這裡適合回報網站問題或提供建議。"
         />
         <ReportForm
-          loggedIn={!!user}
+          userId={user?.id ?? null}
           defaultCategory="site"
           // 已撤回的不計入 24 小時 20 筆限額（0024），所以也不放進推算最早可再回報時間的清單
           recentReportTimestamps={reports.filter((r) => r.status !== "withdrawn").map((r) => r.created_at)}

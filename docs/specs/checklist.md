@@ -31,6 +31,7 @@
 - [ ] 3. R2 每日備份有前一天的檔
 - [ ] 4. 手機實機 iOS Safari、Android Chrome 各走一次（使用者自己測）
 - [ ] 5. **4B 安全檢查發布前必修**（[報告](reports/report-audit-B-security.md)，12-15 A 審過）：B01 缺 D1 綁定不可回報已刪除、B02 金鑰清不掉要提示、B03 學校目標／國考目標／回報補原帳號核對、B07 刪除確認列出螢光、B08 修 kb-prompt 測試 → 交 Astra `astra-4b-fixes`（交辦提示詞第 10 節）
+  （12-15 C／Codex Astra：待審，分支 astra-4b-fixes，commit 79ba9914，[修正報告](reports/report-astra-4b-fixes.md)）
 - [ ] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設，A 給數字；12-15 A 初步建議：只看 POST，同一 IP 10 秒內超過 100 次就擋，門檻放寬是因為校園共用 IP）
 - [ ] 7. 發布後：B05 收藏本分頁先讀當頁再解壓、B06 公式整頁排版總量上限；A03、A04、A10 照 P5／4A 排程
 

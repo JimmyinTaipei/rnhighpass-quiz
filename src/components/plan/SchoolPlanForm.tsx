@@ -46,6 +46,7 @@ import type { Chapter, Subject } from "@/lib/types";
 type SittingMode = "follow_global" | "all";
 
 interface SchoolPlanFormProps {
+  userId: string;
   subjects: Subject[];
   chapters: Chapter[];
   /** 已登入修改模式時由 server 傳入既有學校考試 */
@@ -86,6 +87,7 @@ export function SchoolPlanForm(props: SchoolPlanFormProps) {
 }
 
 function SchoolPlanFormInner({
+  userId,
   subjects,
   chapters,
   existingPlan,
@@ -96,6 +98,7 @@ function SchoolPlanFormInner({
 }: SchoolPlanFormProps) {
   const router = useRouter();
   const viewer = useViewer();
+  const [expectedUserId] = useState(userId);
   const toast = useToast();
   const prefs = usePreferences();
   const [pending, startTransition] = useTransition();
@@ -273,6 +276,7 @@ function SchoolPlanFormInner({
 
     startTransition(async () => {
       const res = await saveSchoolPlan({
+        expectedUserId,
         planId: existingPlan?.id ?? null,
         title: cleanTitle,
         examDate,

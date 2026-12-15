@@ -28,25 +28,31 @@ interface ReportFormProps {
   categories?: ReportCategory[];
   /** 記錄的位置(預設目前網址)。知識頁段落傳 "/learn/slug#段落"，站長才知道是哪一段 */
   pagePath?: string;
-  /** null = 還不知道(載入中) */
-  loggedIn: boolean | null;
+  /** undefined 表示身分尚未載入 */
+  userId: string | null | undefined;
   /** 頁面已載入的使用者既有回報時間（ISO 字串），用於達 24 小時限額時在瀏覽器本地時間推算最早可再回報時刻 */
   recentReportTimestamps?: readonly string[];
   onDone?: () => void;
 }
 
 /** 錯誤回報表單。modal(題目卡、比較表)與 /report 頁共用。 */
-export function ReportForm({
+export function ReportForm(props: ReportFormProps) {
+  if (props.userId === undefined) return <p className="text-ui text-ink-muted">確認登入狀態中…</p>;
+  return <ReportFields key={props.userId ? "member" : "guest"} {...props} />;
+}
+
+function ReportFields({
   questionId,
   tableId,
   targetLabel,
   defaultCategory,
   categories,
   pagePath,
-  loggedIn,
+  userId,
   recentReportTimestamps,
   onDone,
 }: ReportFormProps) {
+  const [expectedUserId] = useState(userId);
   const [category, setCategory] = useState<ReportCategory>(
     defaultCategory ?? (questionId ? "question" : "site"),
   );
@@ -54,7 +60,7 @@ export function ReportForm({
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  if (loggedIn === false) {
+  if (!expectedUserId) {
     return (
       <EmptyState
         className="px-0 py-4"
@@ -97,6 +103,7 @@ export function ReportForm({
     startTransition(async () => {
       try {
         const res = await submitReport({
+          expectedUserId,
           category,
           message,
           questionId: questionId ?? null,
@@ -168,7 +175,7 @@ export function ReportForm({
           icon={Send}
           loading={isPending}
           onClick={submit}
-          disabled={loggedIn === null || length < REPORT_MESSAGE_MIN}
+          disabled={length < REPORT_MESSAGE_MIN}
         >
           {isPending ? "送出中…" : "送出回報"}
         </Button>

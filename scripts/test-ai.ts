@@ -28,6 +28,8 @@ import type { Question } from "../src/lib/types";
 
 const values = new Map<string, string>();
 const storage = {
+  get length() { return values.size; },
+  key: (index: number) => [...values.keys()][index] ?? null,
   getItem: (k: string) => values.get(k) ?? null,
   setItem: (k: string, v: string) => values.set(k, v),
   removeItem: (k: string) => values.delete(k),
@@ -54,7 +56,7 @@ beforeEach(() => {
 });
 test("登出清金鑰，保留用量", () => {
   updateUsage("a", { budget: 200 });
-  clearLocalActivityOnLogout();
+  assert.deepEqual(clearLocalActivityOnLogout(), { keyCleared: true, cachesCleared: true });
   assert(!values.has(KEY));
   assert.equal(summary(snapshot("a")).budget, 200);
 });
@@ -337,4 +339,28 @@ test("延遲模擬涵蓋快速與仔細的期限，取消、逾時與斷線後�
   assert.match((await ask("a", q, "", "fast", new AbortController().signal)).error!, /連線中斷/);
   assert.match((await ask("a", q, "", "fast", AbortSignal.abort())).error!, /已取消/);
   assert.equal(mock.mock.callCount(), 1);
+});
+
+test("登出分別回報金鑰與問答清除結果，單項失敗仍清另一項", () => {
+  const cache = "ai:reply-cache:v1:a";
+  for (const failed of [KEY, cache]) {
+    const removed = new Set<string>();
+    const localStorage = {
+      length: 1, key: () => cache,
+      removeItem(key: string) {
+        if (key === failed) throw Error();
+        removed.add(key);
+      },
+    };
+    assert.deepEqual(clearLocalActivityOnLogout({ localStorage }), {
+      keyCleared: failed !== KEY, cachesCleared: failed !== cache,
+    });
+    assert(removed.has(failed === KEY ? cache : KEY));
+  }
+  assert.deepEqual(clearLocalActivityOnLogout({ localStorage: null }), {
+    keyCleared: false, cachesCleared: false,
+  });
+  assert.deepEqual(clearLocalActivityOnLogout({ localStorage: { removeItem() {} } }), {
+    keyCleared: true, cachesCleared: false,
+  });
 });
