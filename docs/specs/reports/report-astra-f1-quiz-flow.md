@@ -87,3 +87,16 @@
 - 管理/後台改題.md　題卡焦點範圍
 - 複習/錯題管理.md　寫入回覆與重測
 - 複習/間隔複習.md　今日複習入口差異
+
+
+## 審查
+
+2026-12-15 A（Opus）：**通過，已合併 main `1f3a2701`，未部署**
+- 自跑：`next typegen` 後 `tsc` 通過；quiz-return 9／answer-outbox 29／audit-2-quiz-safety 13／quiz-resume 11／quiz-utils 18、test-ai、test-notes-book 全過；`supabase-usage-audit --strict` 0 新增
+- A13：逾時與取消共用一個 AbortController，`finally` 釋放 `pending`、清 timer、移除監聽，通過
+- 刷新紅線：`answer-return.ts` 只對「本文件看過、已離開」的清單在確實寫入（ok／clamped／late）後設 dirty，返回時刷新一次；duplicate／unknown／rejected_reset 不觸發，通過
+- 移出判定：改用 `appliedIds`（只含 ok／clamped），late 不再算已移出，通過
+- R7-01：capture 階段攔截站內連結、確認後重放點擊，頂欄返回的 `router.back` 照常；瀏覽器實體返回鍵不在範圍（沿用作答攔截／beforeunload）
+- 已知取捨：`/plan`、`/mistakes` 改用新元件後不再接跨分頁的刷新通知與刷新骨架（首頁、統計維持舊機制），可接受
+- A 合併後改一句文案：「答對了（未更新這題的最新紀錄）」→「答對了（這題已有較新的作答紀錄，錯題狀態以最新為準）」
+- 待部署後使用者實機：瀏海安全距（iPhone 橫向）

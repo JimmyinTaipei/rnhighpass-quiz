@@ -62,3 +62,16 @@
 ## 用量與交接
 
 3,000 人正常流程新增 Supabase／D1 讀寫均 0。多頁沿用既有重讀，查看這則沿用換頁。若每人各手動重試一次，分別等同 3,000 次該摘要讀取、匯出或原標記操作，沒有背景輪詢。未連正式帳號實測寫入、拒收與清理，這些項目採本機測試及程式核對。模式名稱沿用介面的「仔細」。無 migration、無需使用者決定，待 A 審查 AI 與筆記路徑
+
+
+## 審查
+
+2026-12-15 A（Opus）：**通過，已合併 main `1f3a2701`，未部署**
+- 自跑：`next typegen` 後 `tsc` 通過；quiz-return 9／answer-outbox 29／audit-2-quiz-safety 13／quiz-resume 11／quiz-utils 18、test-ai、test-notes-book 全過；`supabase-usage-audit --strict` 0 新增
+- A13：逾時與取消共用一個 AbortController，`finally` 釋放 `pending`、清 timer、移除監聽，通過
+- 刷新紅線：`answer-return.ts` 只對「本文件看過、已離開」的清單在確實寫入（ok／clamped／late）後設 dirty，返回時刷新一次；duplicate／unknown／rejected_reset 不觸發，通過
+- 移出判定：改用 `appliedIds`（只含 ok／clamped），late 不再算已移出，通過
+- R7-01：capture 階段攔截站內連結、確認後重放點擊，頂欄返回的 `router.back` 照常；瀏覽器實體返回鍵不在範圍（沿用作答攔截／beforeunload）
+- 已知取捨：`/plan`、`/mistakes` 改用新元件後不再接跨分頁的刷新通知與刷新骨架（首頁、統計維持舊機制），可接受
+- A 合併後改一句文案：「答對了（未更新這題的最新紀錄）」→「答對了（這題已有較新的作答紀錄，錯題狀態以最新為準）」
+- 待部署後使用者實機：瀏海安全距（iPhone 橫向）

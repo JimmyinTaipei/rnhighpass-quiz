@@ -913,7 +913,7 @@ function ChapterQuizRunnerInner({
                 toast("答對了，這題已移出錯題");
               }
             } else if (acceptedSet.has(target.questionId)) {
-              toast("答對了（未更新這題的最新紀錄）");
+              toast("答對了（這題已有較新的作答紀錄，錯題狀態以最新為準）");
             } else if (res.status !== "failed" && queued.has(target.questionId)) {
               toast("答對了，紀錄待同步");
             } else {

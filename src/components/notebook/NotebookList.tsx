@@ -783,7 +783,7 @@ export function NotebookList({
                               } else if (outcome === "queued") {
                                 toast("答對了，紀錄待同步");
                               } else if (outcome === "saved_late") {
-                                toast("答對了（未更新這題的最新紀錄）");
+                                toast("答對了（這題已有較新的作答紀錄，錯題狀態以最新為準）");
                               } else {
                                 toast("答對了，但紀錄尚未寫入，這題仍留在錯題管理", { tone: "error" });
                               }
