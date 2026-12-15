@@ -10,7 +10,7 @@
 | A03 清除後舊新增復活 | **發布前另包修**。已顯示刪除成功，私人內容仍可能重現，應先於筆記與螢光全面開放 | D1 加一張版本表，Worker 與前端一起改 | 2–3 人日，含跨分頁、AI、復原及螢光 |
 | A04 舊標記套到重做的題 | **發布後首個維護窗口**。須先成功作答、滯留標記，再被同題新答取代。會改複習狀態，但不會自行建回答案。須協調新舊 RPC、離線佇列與錯題本 | 可沿用現有表，增加版本化 RPC，前端一起改 | 3–4 人日，含混版與雙裝置測試 |
 
-**合併前先決定編號。** 主工作區另有 `database/migrations/0029_site_health.sql`。本分支依 P5 保留 `0029` 草稿，未碰對方檔案。建議 A 按實際套用順序保留先行者編號，另一包連測試、文件及引用一併改到下一個空號，重新跑驗證。兩個同號檔不可直接一起交付。
+**編號（A 12-15 定案）**：正式庫已套用 `0029_site_health`（另一個對話建立，site_health 表與 pg_cron、pg_net 已在），本包依「先套用者保留」改為 `0030_unsure_streak.sql`、`test_0030_unsure_streak.sql`。內文提到的 0029 指原草稿編號
 
 ## A05｜同日重做，只有原本可加的分數才能補回
 
@@ -86,14 +86,14 @@
 
 ## 檔案與驗收紀錄
 
-- `database/migrations/0029_unsure_streak.sql`　A05 兩個函式草稿，先檢查兩個既有簽名，缺少就中止。
-- `database/migrations/test_0029_unsure_streak.sql`　四組交易內回歸測試，結尾 ROLLBACK。
+- `database/migrations/0030_unsure_streak.sql`　A05 兩個函式草稿，先檢查兩個既有簽名，缺少就中止。
+- `database/migrations/test_0030_unsure_streak.sql`　四組交易內回歸測試，結尾 ROLLBACK。
 - `docs/specs/reports/report-db-a03-a05.md`　三項方案、用量、回復與驗收。
 - `docs/specs/checklist.md`　依工作流程第八節補 D 待審狀態，未勾選。
 
 | 驗收 | 結果 |
 | --- | --- |
-| 本機暫存 Node 測試程式，PGlite 0.3.14、pg_trgm | 記憶體庫模擬 auth 使用者、角色及 uid，依序載入 0001–0028 正向 SQL 與測試題。先跑新測試確認舊版失敗，再載入草稿兩次，兩函式權限清單未變。依序通過 test_0022、0023、0027、0028、0029。還原原定義及權限比對一致，再跑 test_0028 通過 |
+| 本機暫存 Node 測試程式，PGlite 0.3.14、pg_trgm | 記憶體庫模擬 auth 使用者、角色及 uid，依序載入 0001–0028 正向 SQL 與測試題。先跑新測試確認舊版失敗，再載入草稿兩次，兩函式權限清單未變。依序通過 test_0022、0023、0027、0028、0029（現為 test_0030）。還原原定義及權限比對一致，再跑 test_0028 通過 |
 | `pnpm lint`、`npx tsc --noEmit` | 起點副本以既有相依套件及 `next typegen` 驗證。ESLint 0 錯誤，僅 `scripts/table-merge.mjs:34` 舊 warning。型別檢查通過 |
 | `node scripts/check-ui.mjs` | 無新增，深色模式兩組宣告一致。無 UI 變動，依 P5 不開站、不截圖 |
 | `node scripts/supabase-usage-audit.mjs --strict` | 8 檔 64 處，內容 0、個人 42、管理 22，白名單外 0。靜態盤點不含 SQL 內部操作或 D1 |
