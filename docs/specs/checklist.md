@@ -32,7 +32,8 @@
 - [ ] 4. 手機實機 iOS Safari、Android Chrome 各走一次（使用者自己測）
 - [x] 5. **4B 安全檢查發布前必修**（[報告](reports/report-audit-B-security.md)，12-15 A 審過）：B01 缺 D1 綁定不可回報已刪除、B02 金鑰清不掉要提示、B03 學校目標／國考目標／回報補原帳號核對、B07 刪除確認列出螢光、B08 修 kb-prompt 測試 → 交 Astra `astra-4b-fixes`（交辦提示詞第 10 節）
   （12-15 A：已部署 `1acbab10`，合併 `a04bb14a`，A 獨立審查通過）
-- [ ] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設；12-15 A 定案數字：網域方案若是 Free 只能用路徑，規則為「URI Path 不含 `.`」（排除靜態檔）、同一 IP 10 秒超過 300 次 → Block 10 秒；Workers Paid 不會升級網域方案。要精準只算 POST 可改用 Workers 內建 Rate Limiting binding，要改程式，排發布後）
+- [x] 6. **B04 邊緣流量保護**：Cloudflare 後台替 `quiz.rnhighpass.com` 設一條保守的 Rate Limiting 規則（匿名高頻請求），並確認告警（使用者在後台設；12-15 A 定案數字：網域方案若是 Free 只能用路徑，規則為「URI Path 不含 `.`」（排除靜態檔）、同一 IP 10 秒超過 300 次 → Block 10 秒；Workers Paid 不會升級網域方案。要精準只算 POST 可改用 Workers 內建 Rate Limiting binding，要改程式，排發布後）
+  （12-15 A：使用者已在 Cloudflare 後台手動設好；A 抽查正式站 6 頁 200、連續 20 次 200，正常瀏覽未被擋）
 - [ ] 7. 發布後：B05 收藏本分頁先讀當頁再解壓、B06 公式整頁排版總量上限；A03、A04、A10 照 P5／4A 排程
 
 ## 四、E-3 分階段測試（合併 E-1、test-walkthrough 第二節劇本與第七節路徑表）
