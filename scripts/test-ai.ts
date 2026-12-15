@@ -23,7 +23,7 @@ import {
   replyCacheKey,
   writeReplyCache,
 } from "../src/lib/ai/draft-cache";
-import { snapshot, summary, updateUsage, month, clearUsage } from "../src/lib/ai/usage";
+import { legacyKey, legacyUsage, importKey, pendingPrefix, month, clearUsage } from "../src/lib/ai/usage";
 import type { Question } from "../src/lib/types";
 
 const values = new Map<string, string>();
@@ -34,6 +34,10 @@ const storage = {
   setItem: (k: string, v: string) => values.set(k, v),
   removeItem: (k: string) => values.delete(k),
 };
+function seedUsage(uid: string, budget: number) {
+  storage.setItem(legacyKey(uid), JSON.stringify({ month: month(), budget }));
+}
+const snapshot = (uid: string) => storage.getItem(legacyKey(uid)) ?? "";
 const secret = "local-fixture-1234";
 const q = {
   id: "113-2_MS_012",
@@ -55,10 +59,10 @@ beforeEach(() => {
   assert(storeKey("a", secret));
 });
 test("登出清金鑰，保留用量", () => {
-  updateUsage("a", { budget: 200 });
+  seedUsage("a", 200);
   assert.deepEqual(clearLocalActivityOnLogout(), { keyCleared: true, cachesCleared: true });
   assert(!values.has(KEY));
-  assert.equal(summary(snapshot("a")).budget, 200);
+  assert.equal(legacyUsage(snapshot("a"))?.budget, 200);
 });
 test("跨分頁登出或換帳號，延遲通知不清新帳號", () => {
   reconcileKey(null, "a");
@@ -235,32 +239,29 @@ test("本機暫存鍵區分題目／段落／選字／表格，並相容舊題�
   assert.equal(readReplyCache("a", selA), null);
   assert.equal(readReplyCache("a", tblKey), null);
 });
-test("台灣每月、分帳號、80% 和 100% 各一次、刪除", () => {
+// 累加、換月與 80%／100% 提醒改由 test-ai-usage-d1.mjs 實測伺服器動作。
+test("台灣月份、舊資料欄位與待送清除依帳號隔離", () => {
   assert.equal(month(Date.parse("2026-12-31T16:00:00Z")), "2027-01");
-  assert.equal(summary("").budget, 300);
-  updateUsage("a", { budget: 10 });
-  const add = (n: number) => updateUsage("a", { used: "fast", micro: n * 1e6 });
-  assert.match(add(8), /80%/);
-  assert(!add(1));
-  assert.match(add(1), /100%/);
-  assert(!add(1));
-  assert.equal(summary(snapshot("a")).fast, 4);
-  assert.equal(snapshot("b"), "");
-  const next = summary(snapshot("a"), "2099-05");
-  assert.equal(next.micro, 0);
-  assert.equal(next.budget, 10);
-  assert.equal(next.notified, 0);
+  assert.equal(legacyUsage("bad"), null);
+  assert.equal(legacyUsage(JSON.stringify({ month: month() }))?.budget, 300);
+  seedUsage("a", 10);
+  storage.setItem(importKey("a"), "done");
+  storage.setItem(pendingPrefix("a") + "1", "pending");
+  storage.setItem(pendingPrefix("b") + "1", "pending");
   clearUsage("a");
   assert(!snapshot("a"));
+  assert(!storage.getItem(importKey("a")));
+  assert(!storage.getItem(pendingPrefix("a") + "1"));
+  assert(storage.getItem(pendingPrefix("b") + "1"));
 });
 test("刪除本機帳號紀錄不碰其他帳號的金鑰與預算", () => {
-  updateUsage("a", { budget: 220 });
-  updateUsage("b", { budget: 180 });
+  seedUsage("a", 220);
+  seedUsage("b", 180);
   rememberNeon("a");
   reconcileKey(null, "b");
   clearUsage("b");
   assert.equal(readKey("a"), secret);
-  assert.equal(summary(snapshot("a")).budget, 220);
+  assert.equal(legacyUsage(snapshot("a"))?.budget, 220);
   assert(!snapshot("b"));
   reconcileKey(null, "a");
   clearUsage("a");

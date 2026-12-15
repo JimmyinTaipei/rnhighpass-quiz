@@ -30,9 +30,10 @@ export async function clearMyNotes(userId: string, getDb: () => D1Database | und
   if (!db) return { ok: false as const, reason: "無法取得筆記資料庫" };
   try {
     // 先移除用量，使逐列刪除時 trigger 不會反覆更新同一列
-    const results = await db.batch(["note_usage", "notes", "highlights", "note_quota_overrides"].map(table =>
+    const tables = ["note_usage", "notes", "highlights", "note_quota_overrides", "ai_usage", "ai_prefs"];
+    const results = await db.batch(tables.map(table =>
       db.prepare("DELETE FROM " + table + " WHERE user_id = ?").bind(userId)));
-    if (results.length === 4 && results.every(r => r.success)) return { ok: true as const };
+    if (results.length === tables.length && results.every(r => r.success)) return { ok: true as const };
   } catch {
     console.error("D1 筆記清除失敗");
   }

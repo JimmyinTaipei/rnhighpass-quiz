@@ -10,7 +10,7 @@ import { AI_MODELS, price, type AiScope, type Mode } from "@/lib/ai/config";
 import { readReplyCache, removeReplyCache, writeReplyCache } from "@/lib/ai/draft-cache";
 import { keyStatus, subscribeKey, skipNeonConfirm, rememberNeon } from "@/lib/ai/key-store";
 import { maxQuestion } from "@/lib/ai/prompt";
-import { snapshot, summary, updateUsage } from "@/lib/ai/usage";
+import { useAiUsage } from "@/lib/ai/usage-sync";
 import { AI_TIMEOUT_SECONDS, type Result } from "@/lib/ai/gemini";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { AnswerTransfer, type Destination } from "./AnswerTransfer";
@@ -47,7 +47,7 @@ export function AiAskPanel(props: AiAskPanelProps) {
   // 依來源獨立檢查 AI 權限，並核對帳號擁有者。
   if (!permissions(viewer).canUseAiScope(props.scope) || viewer.userId !== props.uid) return null;
   return status ? (
-    <Panel {...props} key={status + ":" + props.cacheKey} status={status} />
+    <Panel {...props} key={props.uid + ":" + status + ":" + props.cacheKey} status={status} />
   ) : (
     <div className="space-y-2 py-4 text-ui">
       <p className="text-ink-muted">先到設定頁貼上 Google AI Studio 金鑰</p>
@@ -62,9 +62,22 @@ export function AiAskPanel(props: AiAskPanelProps) {
 type ReplyState = Result & {
   question: string;
   mode: Mode;
-  warning: string;
+  seconds?: number;
   cached?: boolean;
 };
+
+function secondsSince(start: number) {
+  return Math.floor((performance.now() - start) / 1000);
+}
+
+function AnswerClock({ start, mode }: { start: number; mode: Mode }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setSeconds(secondsSince(start)), 1000);
+    return () => clearInterval(timer);
+  }, [start]);
+  return <span aria-live="off" className="tabular-nums">回答中 {seconds} 秒（最多 {AI_TIMEOUT_SECONDS[mode]} 秒）</span>;
+}
 
 function Panel({
   uid,
@@ -94,15 +107,17 @@ function Panel({
       mode: cached.mode,
       micro: cached.micro,
       simulated: cached.simulated,
-      warning: "",
       cached: true,
     };
   });
-  const [mode, setMode] = useState<Mode>(() => reply?.mode ?? summary(snapshot(uid)).mode);
+  const { data, notice, updateUsage } = useAiUsage(uid);
+  const [choice, setMode] = useState<Mode | undefined>(reply?.mode);
+  const mode = choice ?? data?.mode ?? "fast";
   const [text, setText] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [remember, setRemember] = useState(false);
-  const [pending, setPending] = useState(false);
+  const [started, setStarted] = useState<number | null>(null);
+  const pending = started !== null;
   const current = useRef<AbortController | null>(null);
   useEffect(() => () => current.current?.abort(), []);
 
@@ -117,17 +132,21 @@ function Panel({
     setConfirm(false);
     const controller = new AbortController();
     current.current = controller;
-    setPending(true);
+    setMode(mode);
     setReply(undefined);
     const asked = text.trim() || defaultQuestion;
-    const result = await request(asked, mode, controller.signal);
+    const start = performance.now();
+    setStarted(start);
+    let result: Result;
+    try {
+      result = await request(asked, mode, controller.signal);
+    } catch {
+      result = { error: controller.signal.aborted ? "已取消提問" : "提問失敗，請稍後再試" };
+    }
+    const seconds = secondsSince(start);
     current.current = null;
-    setPending(false);
+    setStarted(null);
     if (status !== keyStatus(uid)) return;
-    const warning =
-      result.simulated || result.micro === undefined
-        ? ""
-        : updateUsage(uid, { used: mode, micro: result.micro });
     if (result.answer) {
       writeReplyCache(uid, {
         questionId: cacheKey,
@@ -138,7 +157,10 @@ function Panel({
         simulated: result.simulated,
       });
     }
-    setReply({ ...result, question: asked, mode, warning, cached: Boolean(result.answer) });
+    setReply({ ...result, question: asked, mode, seconds, cached: Boolean(result.answer) });
+    if (!result.simulated && (result.answer || result.micro !== undefined)) {
+      void updateUsage(result.micro === undefined ? undefined : { kind: "add", mode, micro: result.micro });
+    }
   }
 
   function close() {
@@ -215,15 +237,18 @@ function Panel({
               disabled={busy || pending}
               onClick={() => void send()}
             >
-              {pending ? `回答中（最多 ${AI_TIMEOUT_SECONDS[mode]} 秒）` : "問 AI"}
+              {pending ? <AnswerClock start={started} mode={mode} /> : "問 AI"}
             </Button>
           </div>
         </>
       )}
+      <p role="status" className="sr-only">
+        {reply?.seconds !== undefined && `${reply.error ?? "回答完成"}，本次 ${reply.seconds} 秒`}
+      </p>
       {reply && (
-        <div className="space-y-3" aria-live="polite">
+        <div className="space-y-3">
           {reply.error && (
-            <p role="alert" className="text-incorrect-ink">
+            <p className="text-incorrect-ink">
               {reply.error}
             </p>
           )}
@@ -265,16 +290,15 @@ function Panel({
                 : "本次估價 NT$" + (reply.micro / 1e6).toFixed(2) + "，未扣免費額度或抵用金"}
             </p>
           )}
-          {reply.warning && (
-            <p role="alert" className="text-warning-ink">
-              {reply.warning}
-            </p>
+          {reply.seconds !== undefined && (
+            <p className="text-meta text-ink-muted tabular-nums">本次 {reply.seconds} 秒</p>
           )}
           {reply.answer && (full || quotaError) && (
             <QuotaExceededAlert getDraft={() => reply.answer!} draftLabel="回答" />
           )}
         </div>
       )}
+      {notice && <p role="alert" className="text-warning-ink">{notice}</p>}
       <Dialog
         open={confirm}
         title="使用仔細模式？"

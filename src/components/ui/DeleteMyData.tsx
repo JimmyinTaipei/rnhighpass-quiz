@@ -144,7 +144,7 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
         <p className="text-ui text-ink">
           會永久刪除你的
           <strong className="font-semibold text-ink-strong">
-            作答紀錄、錯題本、收藏、考試目標、若有儲存的知識頁螢光、個人筆記、AI 筆記與本機 AI 金鑰、預算與用量
+            作答紀錄、錯題本、收藏、考試目標、若有儲存的知識頁螢光、個人筆記、AI 筆記、帳號的 AI 設定與用量，以及本機 AI 金鑰
           </strong>
           ，無法復原。確定的話請輸入「刪除」
         </p>
