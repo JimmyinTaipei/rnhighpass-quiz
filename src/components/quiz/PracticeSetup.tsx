@@ -151,14 +151,16 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   const prefs = usePreferences();
   const [index, setIndex] = useState<QuizIndex | null>(null);
   const [indexError, setIndexError] = useState(false);
-  // 第一次進來：沿用上次的條件(網址指定的科目優先)；梯次範圍則依「網址 > 全域範圍 > 全部」
+  // 第一次進來：沿用上次的條件(網址指定的科目優先)；梯次範圍則依「網址 > 上次自選 > 全域範圍 > 全部」
   const [saved] = useState(readSaved);
   const [subject, setSubject] = useState(
     initialSubject ?? (saved.subject && subjects.some((x) => x.id === saved.subject) ? saved.subject : (subjects[0]?.id ?? "")),
   );
   const [picked, setPicked] = useState<Record<string, number[]>>(saved.chapters ?? {});
-  // null = 跟隨預設優先順序（網址 from/to > 全域範圍 > 全部）；使用者在頁面上改動時才覆蓋
-  const [localRange, setLocalRange] = useState<{ from: string; to: string } | null>(null);
+  // 帶範圍的連結只覆蓋本次顯示，保留上次自選，直到手動改動或重設。
+  const [localRange, setLocalRange] = useState<{ from: string; to: string } | null | undefined>(() =>
+    initialFilter && isFiltering(initialFilter) ? undefined : saved.from && saved.to ? { from: saved.from, to: saved.to } : null,
+  );
   const [count, setCount] = useState<Count>(saved.count ?? DEFAULTS.count);
   const [customCount, setCustomCount] = useState<number>(saved.customCount ?? DEFAULTS_CUSTOM_COUNT);
   const [customCountHint, setCustomCountHint] = useState<string | null>(null);
@@ -183,10 +185,11 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     setPoolState(p);
   };
 
-  // 條件一改就記下來（梯次範圍走全域範圍，不寫死在 practice:last:v1 以免蓋過新設定的全域範圍）
+  // 只保存手動選擇的範圍，不把全域預設寫死
   useEffect(() => {
-    writeSaved({ subject, chapters: picked, count, customCount, order, pool });
-  }, [subject, picked, count, customCount, order, pool]);
+    const range = localRange === undefined ? { from: saved.from, to: saved.to } : localRange;
+    writeSaved({ subject, chapters: picked, count, customCount, order, pool, ...range });
+  }, [subject, picked, count, customCount, order, pool, localRange, saved]);
 
   // 網址跟著科目走(重新整理、分享連結都停在同一科)，保留網址上的 from/to，不重新載入頁面
   useEffect(() => {
@@ -290,7 +293,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   };
 
   // 全部還原：章節（所有科目）、考試範圍（回到網址／全域範圍）、題數（含自訂題數）、題目順序、
-  // 做題狀態，以及存在偏好設定的「選項打亂」「答案顯示」；還原後收合次要折疊區並保持捲動位置（Muse #14）
+  // 做題狀態，以及存在偏好設定的「答案顯示」；還原後收合次要折疊區並保持捲動位置（Muse #14）
   const reset = () => {
     const scrollY = window.scrollY;
     setPicked({});
@@ -301,7 +304,6 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     setOrder(DEFAULTS.order);
     setPool(DEFAULTS.pool);
     setResetSeq((n) => n + 1);
-    setPreference("shuffleOptions", DEFAULT_PREFERENCES.shuffleOptions);
     setPreference("feedback", DEFAULT_PREFERENCES.feedback);
     requestAnimationFrame(() => {
       window.scrollTo({ top: scrollY, behavior: "instant" });
@@ -391,7 +393,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
         />
       </div>
       <div>
-        <div className="mb-1.5 text-ui font-medium text-ink-strong">選項打亂</div>
+        <div className="mb-1.5 text-ui font-medium text-ink-strong">選項打亂 <span className="text-meta text-ink-muted">變更在下一輪生效</span></div>
         <Segmented
           label="選項打亂"
           className="w-full"
@@ -511,7 +513,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
               </Disclosure>
               <Disclosure key={`pool-${resetSeq}`} title="做題狀態" meta={poolSummary} defaultOpen={resetSeq === 0 && pool !== "all"}>
                 <Segmented label="做題狀態" value={pool} onChange={setPool} options={POOL_OPTIONS} />
-                <p className="mt-1.5 text-meta text-ink-muted">依你的作答紀錄篩選，篩完才套用題數</p>
+                <p className="mt-1.5 text-meta text-ink-muted">「曾答錯」含之後已答對的題目，篩完才套用題數</p>
                 {pool !== "all" && status && !status.loggedIn && (
                   <Notice
                     tone="blue"

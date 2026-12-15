@@ -8,7 +8,12 @@ type Visit = {
 };
 const visits = new Map<AnswerListPath, Visit>();
 
-export function watchAnswerReturn(path: AnswerListPath, owner: string, refresh: () => void) {
+export function watchAnswerReturn(
+  path: AnswerListPath,
+  owner: string,
+  refresh: (claim: () => boolean) => void,
+  setWaiting?: (waiting: boolean) => void,
+) {
   let visit = visits.get(path);
   if (!visit || visit.owner !== owner) {
     visit = { owner, dirty: false, pending: 0 };
@@ -16,14 +21,21 @@ export function watchAnswerReturn(path: AnswerListPath, owner: string, refresh: 
   }
   const current = visit;
   const check = () => {
+    setWaiting?.(current.pending > 0 || current.dirty);
     if (!current.dirty || current.pending) return;
-    refresh();
-    current.dirty = false;
+    // 返回的路由穩定後才領取。若在送出前就卸載，由下一次掛載接手。
+    refresh(() => {
+      if (current.refresh !== check || !current.dirty || current.pending) return false;
+      current.dirty = false;
+      setWaiting?.(false);
+      return true;
+    });
   };
   current.refresh = check;
   check();
   return () => {
-    if (current.refresh === check) current.refresh = undefined;
+    if (current.refresh !== check) return;
+    current.refresh = undefined;
   };
 }
 

@@ -4,7 +4,7 @@ import test from "node:test";
 import { watchAnswerReturn } from "../src/lib/answer-return";
 import { answerEventKey, type AnswerEventResult } from "../src/lib/answer-grading";
 import { enqueueOutbox, flushOutbox, submitAnswersChunked } from "../src/lib/answer-outbox";
-import { reviewReturnHref } from "../src/lib/notebook";
+import { reviewFilter, reviewReturnHref } from "../src/lib/notebook";
 import { mistakesForRetry } from "../src/lib/quiz-utils";
 import { hasQuizSource } from "../src/lib/nav-history";
 
@@ -21,7 +21,7 @@ function submit(status: AnswerEventResult["status"], userId = uid) {
 for (const path of ["/plan", "/mistakes", "/quiz"] as const) {
   test(path + " 只消耗離開後本帳號的新寫入，排除重複、未知、拒收與原地作答", async () => {
     let count = 0;
-    const enter = () => watchAnswerReturn(path, uid, () => count++);
+    const enter = () => watchAnswerReturn(path, uid, claim => { if (claim()) count++; });
     const leave = enter();
     await submit("ok");
     leave();
@@ -47,7 +47,7 @@ for (const path of ["/plan", "/mistakes", "/quiz"] as const) {
 
 test("其他事件的成功回覆與舊格式重複回覆不觸發刷新", async () => {
   let count = 0;
-  const enter = () => watchAnswerReturn("/quiz", uid, () => count++);
+  const enter = () => watchAnswerReturn("/quiz", uid, claim => { if (claim()) count++; });
   enter()();
   for (const result of [
     { ok: true, eventResults: [{ k: answerEventKey("other", row), status: "ok" as const }] },
@@ -64,7 +64,7 @@ test("其他事件的成功回覆與舊格式重複回覆不觸發刷新", async
 
 test("先回清單，再收到同輪兩個回覆，只刷新一次", async () => {
   let count = 0;
-  const enter = () => watchAnswerReturn("/plan", "late-reply", () => count++);
+  const enter = () => watchAnswerReturn("/plan", "late-reply", claim => { if (claim()) count++; });
   enter()();
   const a = submit("ok", "late-reply");
   const b = submit("clamped", "late-reply");
@@ -85,7 +85,7 @@ test("離線排隊不刷新，補送成功才刷新", async () => {
     removeItem: (k: string) => { storage.delete(k); },
   };
   let count = 0;
-  const enter = () => watchAnswerReturn("/quiz", uid, () => count++);
+  const enter = () => watchAnswerReturn("/quiz", uid, claim => { if (claim()) count++; });
   enter()();
   assert.ok(enqueueOutbox(uid, [row], store).written);
   await flushOutbox(uid, async () => { throw Error("offline"); }, { storage: store });
@@ -128,4 +128,37 @@ test("新分頁有可前進的面板紀錄不代表可以後退", () => {
   assert.equal(hasQuizSource(), false);
   navigation.currentEntry.index = 1;
   assert.equal(hasQuizSource(), true);
+});
+
+test("整卷離開先回目標，等待寫入；掛載中切走只允許新頁領一次刷新", async () => {
+  const owner = "paper-return";
+  let waiting = false;
+  const requests: Array<() => boolean> = [];
+  const enter = () => watchAnswerReturn("/plan", owner, claim => requests.push(claim), value => { waiting = value; });
+  enter()();
+  const write = submit("ok", owner);
+  const leave = enter();
+  assert.equal(waiting, true);
+  await write;
+  assert.equal(waiting, true);
+  assert.equal(requests.length, 1);
+  leave();
+  const leaveAgain = enter();
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0](), false);
+  assert.equal(requests[1](), true);
+  assert.equal(waiting, false);
+  assert.equal(requests[1](), false);
+  leaveAgain();
+  enter()();
+  assert.equal(requests.length, 2);
+});
+
+test("重做沿用錯因、多選位元與最低錯次", () => {
+  const matches = reviewFilter({ reason: "8", min: "2" });
+  assert.equal(matches(8 | 16, 2), true);
+  assert.equal(matches(8, 1), false);
+  assert.equal(matches(16, 2), false);
+  assert.equal(reviewFilter({ reason: "unmarked" })(0, 1), true);
+  assert.equal(reviewFilter({ reason: "unmarked" })(8, 1), false);
 });

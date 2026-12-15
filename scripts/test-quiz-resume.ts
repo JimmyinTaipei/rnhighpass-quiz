@@ -71,6 +71,7 @@ const {
   validateResumableQuizForRoute,
   withResumeParam,
   writeResumableQuiz,
+  ownsResumeSnapshot,
 } = (await import("../src/lib/quiz-resume")) as typeof ResumeMod;
 type ResumableQuizSession = ResumeMod.ResumableQuizSession;
 
@@ -152,6 +153,15 @@ function makeSession(overrides: Partial<ResumableQuizSession> = {}): ResumableQu
 
 async function main() {
   console.log("UT-0 / D2 同組續答測試");
+
+  await test("舊頁停在 1／20，不能覆寫新頁的 3／20；新頁仍可主動回看第 1 題", () => {
+    const old = makeSession({ currentIndex: 0 });
+    const next = makeSession({ currentIndex: 2, updatedAt: old.updatedAt + 1 });
+    assert.equal(ownsResumeSnapshot(next, old.roundId, old.updatedAt), false);
+    assert.equal(ownsResumeSnapshot(next, next.roundId, next.updatedAt), true);
+    assert.equal(ownsResumeSnapshot(null, old.roundId, old.updatedAt), false);
+    assert.equal(ownsResumeSnapshot(next, "new", undefined), true);
+  });
 
   await test("快照保留打亂與原序兩種開關，不受下一輪偏好影響", () => {
     for (const shuffleOptions of [false, true]) {

@@ -86,24 +86,18 @@ export function BackButton({
 
   if (!parent) return null;
 
-  const button = (
-    <Link href={parent.href} onClick={onClick} title="回到上一頁" className={cn(BTN, FOCUS)}>
-      <ArrowLeft size={18} aria-hidden />
-      返回
-    </Link>
-  );
-
+  const floating = float && out && floatLeft !== null;
   return (
-    <div ref={slot} data-title-back className={cn("-ml-2 shrink-0 print:hidden", show, className)}>
-      {button}
-      {float && out && floatLeft !== null && (
-        <div
-          className="ui-pop fixed z-40 rounded-full border border-line bg-card px-1 py-0.5 shadow-pop"
-          style={{ top: "calc(var(--chrome-top) + 8px)", left: floatLeft }}
-        >
-          {button}
-        </div>
-      )}
+    <div ref={slot} data-title-back className={cn("-ml-2 shrink-0 print:hidden", floating && "h-9", show, className)}>
+      <div
+        className={floating ? "ui-pop fixed z-40 rounded-full border border-line bg-card px-1 py-0.5 shadow-pop" : undefined}
+        style={floating ? { top: "calc(var(--chrome-top) + 8px)", left: floatLeft } : undefined}
+      >
+        <Link href={parent.href} onClick={onClick} title="回到上一頁" className={cn(BTN, FOCUS)}>
+          <ArrowLeft size={18} aria-hidden />
+          返回
+        </Link>
+      </div>
     </div>
   );
 }

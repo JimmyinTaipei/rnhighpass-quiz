@@ -94,7 +94,8 @@ export function HomeTodayCard({
   const viewer = useViewer();
   const activeUserId = isLoggedIn ? (userIdProp ?? viewer.userId) : null;
   const detected = useContinueCandidate(plan, answerEntries, activeUserId);
-  const resume = demoContinue === undefined ? detected : demoContinue;
+  const resume = demoContinue === undefined ? detected.resume : demoContinue;
+  const firstPaper = demoContinue === undefined ? detected.firstPaper : null;
 
   type Row = {
     key: string;
@@ -107,6 +108,7 @@ export function HomeTodayCard({
     cta: string;
   };
   const rows: Row[] = [];
+  const needsFirstPaper = Boolean(plan) && answerEntries.length === 0;
   if (isLoggedIn && dueCount > 0) {
     rows.push({
       key: "review",
@@ -117,23 +119,24 @@ export function HomeTodayCard({
       cta: "開始複習",
     });
   }
-  if (resume) {
+  for (const candidate of [firstPaper, resume]) {
+    if (!candidate) continue;
     const resumePrefix =
-      resume.kind === "quiz"
-        ? resume.complete
+      candidate.kind === "quiz"
+        ? candidate.complete
           ? "再練一次｜"
           : "繼續刷題｜"
-        : resume.kind === "reading"
+        : candidate.kind === "reading"
           ? "繼續讀｜"
-          : "繼續上次：";
+          : candidate.kind === "firstPaper" ? "開始第一份：" : "繼續上次：";
     rows.push({
-      key: "resume",
+      key: candidate === firstPaper && resume ? "firstPaper" : "resume",
       icon: BookOpen,
-      title: `${resumePrefix}${resume.label}`,
-      titleSuffix: resume.progressLabel ? `・${resume.progressLabel}` : undefined,
-      mobileMeta: resume.progressLabel,
-      href: resume.href,
-      cta: resume.cta ?? (resume.kind === "reading" ? "繼續讀" : "繼續"),
+      title: `${resumePrefix}${candidate.label}`,
+      titleSuffix: candidate.progressLabel ? `・${candidate.progressLabel}` : undefined,
+      mobileMeta: candidate.progressLabel,
+      href: candidate.href,
+      cta: candidate.cta ?? (candidate.kind === "reading" ? "繼續讀" : "繼續"),
     });
   }
   if (isLoggedIn && weak) {
@@ -148,7 +151,7 @@ export function HomeTodayCard({
   }
 
   // 只有「繼續上次」一列時（批次 30）：縮成「上次讀到＋科目名｜繼續讀 ›」，不再把整張卡撐高留空白
-  const compactResume = rows.length === 1 && rows[0].key === "resume" && resume ? resume : null;
+  const compactResume = rows.length === 1 && rows[0].key === "resume" ? firstPaper ?? resume : null;
 
   // 已登入：第一列是主要動作；未登入：登入／開始讀書在底部，列裡的按鈕都是次要
   const primaryIndex = isLoggedIn ? 0 : -1;
@@ -165,10 +168,10 @@ export function HomeTodayCard({
 
       {isLoggedIn && rows.length === 0 ? (
         <div className="flex flex-1 flex-col justify-center gap-3">
-          <p className="text-ui text-ink">今天沒有待辦，挑一個科目開始吧</p>
+          <p className="text-ui text-ink">{needsFirstPaper ? "從國考目標選一份考卷開始吧" : "今天沒有待辦，挑一個科目開始吧"}</p>
           <div className="flex justify-end">
-            <LinkButton href="/subjects" variant="primary" size="lg" className="h-12 min-w-[160px]">
-              開始讀書
+            <LinkButton href={needsFirstPaper ? "/plan" : "/subjects"} variant="primary" size="lg" className="h-12 min-w-[160px]">
+              {needsFirstPaper ? "查看目標" : "開始讀書"}
             </LinkButton>
           </div>
         </div>
@@ -182,7 +185,7 @@ export function HomeTodayCard({
                     ? compactResume.complete
                       ? "上次刷題已完成"
                       : "繼續刷題"
-                    : "上次讀到"}
+                    : compactResume.kind === "firstPaper" ? "開始第一份" : "上次讀到"}
                 </p>
                 <p className="flex min-w-0 flex-wrap items-baseline text-title font-bold text-ink-strong">
                   <span className="min-w-0 break-words">{compactResume.label}</span>

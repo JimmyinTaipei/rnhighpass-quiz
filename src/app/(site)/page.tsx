@@ -46,8 +46,9 @@ export default async function Home(props: PageProps<"/">) {
       ? searchParams["demo-plan"]
       : null;
   const todayIso = todayTaipeiIso();
+  const demoFirst = demoPlanParam === "first";
   const demoPlan: UserPlan | null =
-    demoPlanParam === "active" || demoPlanParam === "mixed"
+    demoFirst || demoPlanParam === "active" || demoPlanParam === "mixed"
       ? {
           id: "demo-national-plan",
           kind: "national",
@@ -224,12 +225,12 @@ export default async function Home(props: PageProps<"/">) {
               <HomeTodayCard
                 isLoggedIn
                 userId="dev-demo"
-                dueCount={12}
-                weak={{ id: 1, label: "藥理 Ch03 自主神經藥物", wrong: 8 }}
+                dueCount={demoFirst ? 0 : 12}
+                weak={demoFirst ? null : { id: 1, label: "藥理 Ch03 自主神經藥物", wrong: 8 }}
                 plan={demoPlan}
                 answerEntries={demoAnswerEntries}
                 demoContinue={
-                  searchParams["demo-resume"] === "local"
+                  demoFirst || searchParams["demo-resume"] === "local"
                     ? undefined
                     : {
                         kind: "quiz",
@@ -243,7 +244,7 @@ export default async function Home(props: PageProps<"/">) {
                 dateLabel={homeDateLabel(todayIso)}
               />
             }
-            stats={{
+            stats={demoFirst ? null : {
               answered: 128,
               accuracy: 72,
               prev: { answered: 94, accuracy: 78 },
@@ -257,7 +258,7 @@ export default async function Home(props: PageProps<"/">) {
                 ["12/9", 27],
               ].map(([label, total]) => ({ label: String(label), total: Number(total) })),
             }}
-            weak={[
+            weak={demoFirst ? [] : [
               { id: 1, subjectName: "藥理", group: "BM", label: "Ch03 自主神經藥物", wrong: 8 },
               { id: 2, subjectName: "內外", group: "MS", label: "Ch05 呼吸系統", wrong: 6 },
               { id: 3, subjectName: "基護", group: "FA", label: "Ch02 生命徵象", wrong: 4 },

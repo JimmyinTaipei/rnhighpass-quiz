@@ -73,14 +73,20 @@ def parse_question_block(lines: list[str]) -> dict:
     """lines: all raw lines belonging to one question block, starting with 'ID: '."""
     fields: dict[str, list[str]] = {}
     current = None
+    in_image = False
     for line in lines:
         prefix = _new_field_prefix(line)
         if prefix is not None:
+            in_image = False
             current = prefix
             fields.setdefault(current, [])
             fields[current].append(line[len(prefix):])
         elif line.startswith(IMAGE_LINE_PREFIXES):
-            current = None  # 圖片說明區塊，之後的延續行也不併入欄位
+            in_image = True
+        elif in_image:
+            # 圖說與延續行不進欄位，僅保留題幹圖片後的選項。
+            if current == "ques: " and OPTION_PATTERN.match(line):
+                fields[current].append(line)
         elif current is not None:
             fields[current].append(line)
 

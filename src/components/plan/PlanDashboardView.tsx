@@ -414,7 +414,7 @@ export function PlanDashboardView({
         onClose={() => {
           if (!archiving) setArchiveOpen(false);
         }}
-        title="封存國考目標"
+        title={`封存國考目標（${plan.examDate ?? "未設日期"}）`}
         actions={
           <>
             <Button
@@ -466,7 +466,7 @@ export function PlanDashboardView({
         onClose={() => {
           if (!deleting) setDeleteOpen(false);
         }}
-        title="刪除國考目標"
+        title={`刪除國考目標（${plan.examDate ?? "未設日期"}）`}
         actions={
           <>
             <Button

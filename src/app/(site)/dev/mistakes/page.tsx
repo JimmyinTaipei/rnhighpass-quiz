@@ -1,3 +1,6 @@
+import { UnsureCounts, UnsureLabel, UnsureSubjects } from "@/components/notebook/UnsureCounts";
+import { ChapterQuizRunner } from "@/components/quiz/ChapterQuizRunner";
+import { reviewFilter } from "@/lib/notebook";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,7 +29,7 @@ export const metadata: Metadata = { title: "錯題管理" };
  * 供淺色／深色模式檢查與截圖用，不查個人資料表。
  */
 export default async function DevMistakesPreviewPage(props: {
-  searchParams: Promise<{ tab?: string; reason?: string; min?: string }>;
+  searchParams: Promise<{ tab?: string; reason?: string; min?: string; redo?: string }>;
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
 
@@ -60,8 +63,27 @@ export default async function DevMistakesPreviewPage(props: {
     }
   }
 
+  if (activeTab === "mistakes" && sp.redo === "1") {
+    const matches = reviewFilter(sp);
+    const questions = groups.flatMap(group => group.items)
+      .filter(item => matches(item.marks ?? 0, item.wrongCount))
+      .map(item => item.question);
+    return (
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+        <ChapterQuizRunner
+          scopeLabel={`重做錯題 / ${subject.name}・${questions.length} 題`}
+          questions={questions}
+          isLoggedIn={false}
+          mode="mistakes"
+          reviewHref="/dev/mistakes"
+        />
+      </main>
+    );
+  }
+
+  const sampleCount = groups.reduce((sum, group) => sum + group.items.length, 0);
   const countsBySubject = new Map<string, number>(
-    subjects.map((s, i) => [s.id, s.id === subject.id ? 6 : Math.max(0, 5 - i)]),
+    subjects.map((s) => [s.id, s.id === subject.id ? sampleCount : 0]),
   );
 
   const demoWeakArticles = [
@@ -91,43 +113,49 @@ export default async function DevMistakesPreviewPage(props: {
           <span className="shrink-0 font-semibold">開始 →</span>
         </Link>
 
-        <Tabs
-          label="錯題管理分類"
-          idPrefix="dev-mistakes-tab"
-          value={activeTab}
-          className="mb-5"
-          tabs={[
-            { value: "mistakes", href: "/dev/mistakes", label: "錯題（6）" },
-            { value: "unsure", href: "/dev/mistakes?tab=unsure", label: "不確定但答對（6）" },
-          ]}
-        />
+        <UnsureCounts key={activeTab}>
+          <Tabs
+            label="錯題管理分類"
+            idPrefix="dev-mistakes-tab"
+            value={activeTab}
+            className="mb-5"
+            tabs={[
+              { value: "mistakes", href: "/dev/mistakes", label: `錯題（${sampleCount}）` },
+              { value: "unsure", href: "/dev/mistakes?tab=unsure", label: <UnsureLabel total={sampleCount} /> },
+            ]}
+          />
 
-        <div role="tabpanel" aria-labelledby={`dev-mistakes-tab-${activeTab}`}>
-          {activeTab === "mistakes" && <WeakArticles articles={demoWeakArticles} />}
-          <div className="mb-6">
-            <SubjectPicker
-              subjects={subjects}
-              counts={countsBySubject}
-              selected={subject.id}
-              hrefFor={() => (activeTab === "unsure" ? "/dev/mistakes?tab=unsure" : "/dev/mistakes")}
-              responsive
-            />
+          <div role="tabpanel" aria-labelledby={`dev-mistakes-tab-${activeTab}`}>
+            {activeTab === "mistakes" && <WeakArticles articles={demoWeakArticles} />}
+            <div className="mb-6">
+              {activeTab === "unsure" ? (
+                <UnsureSubjects subjects={subjects} counts={countsBySubject} selected={subject.id} preview />
+              ) : (
+                <SubjectPicker
+                  subjects={subjects}
+                  counts={countsBySubject}
+                  selected={subject.id}
+                  hrefFor={() => "/dev/mistakes"}
+                  responsive
+                />
+              )}
+            </div>
+            <div data-group={subjectGroup(subject)}>
+              <NotebookList
+                key={`dev-${activeTab}`}
+                source={activeTab}
+                subjectName={subject.name}
+                groups={groups}
+                reviewHref="/dev/mistakes?redo=1"
+                exportHref="/print/questions?source=chapter&chapter=412"
+                devMode={false}
+                readOnlyMarks
+                initialReason={activeTab === "mistakes" ? parseMistakeReasonFilter(sp.reason) : "all"}
+                initialMinWrong={activeTab === "mistakes" && sp.min === "2" ? 2 : 0}
+              />
+            </div>
           </div>
-          <div data-group={subjectGroup(subject)}>
-            <NotebookList
-              key={`dev-${activeTab}`}
-              source={activeTab}
-              subjectName={subject.name}
-              groups={groups}
-              reviewHref="/dev/quiz?chapter=412"
-              exportHref="/print/questions?source=chapter&chapter=412"
-              devMode={false}
-              readOnlyMarks
-              initialReason={activeTab === "mistakes" ? parseMistakeReasonFilter(sp.reason) : "all"}
-              initialMinWrong={activeTab === "mistakes" && sp.min === "2" ? 2 : 0}
-            />
-          </div>
-        </div>
+        </UnsureCounts>
       </Card>
     </main>
   );

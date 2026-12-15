@@ -65,6 +65,7 @@ import {
   stripResumeParam,
   withResumeParam,
   writeResumableQuiz,
+  ownsResumeSnapshot,
   type QuizResumeScopeConfig,
   type ResumableQuizSession,
   type SavedAnswerSaveStatus,
@@ -399,6 +400,7 @@ function ChapterQuizRunnerInner({
       : Object.fromEntries(questions.map((q) => [q.id, shuffledOptionOrder(q)])),
   );
   const roundIdRef = useRef<string>(initialResume?.roundId ?? generateRoundId());
+  const lastWriteRef = useRef(initialResume?.updatedAt);
   const roundPersistedRef = useRef<boolean>(Boolean(initialResume));
   const abandonedRef = useRef<boolean>(false);
   const leavingRef = useRef(false);
@@ -590,6 +592,12 @@ function ChapterQuizRunnerInner({
 
       // 舊頁面重返同一輪時，不能用缺題或新的時間戳覆蓋已送出的事件。
       const saved = roundPersistedRef.current ? readResumableQuizSnapshot(uid) : null;
+      if (!ownsResumeSnapshot(saved, roundIdRef.current, lastWriteRef.current)) {
+        if (mountedRef.current) setResumeStorageFailed(true);
+        return false;
+      }
+      // 同一毫秒內也可能先存答案再切題，每次成功寫入都要有不同版本。
+      const updatedAt = Math.max(nowTs, (lastWriteRef.current ?? 0) + 1);
       if (saved?.roundId === roundIdRef.current && saved.scopeKey === resumeSession.scopeKey) {
         for (const [id, prior] of Object.entries(saved.answers)) {
           const answer = serializedAnswers[id];
@@ -621,7 +629,7 @@ function ChapterQuizRunnerInner({
         elapsedMs,
         ...(qMs && Object.keys(qMs).length > 0 ? { questionMs: qMs } : {}),
         complete: isComplete,
-        updatedAt: nowTs,
+        updatedAt,
       });
 
       if (!res.ok) {
@@ -629,6 +637,7 @@ function ChapterQuizRunnerInner({
         return false;
       }
 
+      lastWriteRef.current = updatedAt;
       roundPersistedRef.current = true;
       if (mountedRef.current) {
         setHasPersistedResume(true);
@@ -1531,6 +1540,7 @@ function ChapterQuizRunnerInner({
     submittedRef.current = false;
     roundRef.current += 1;
     roundIdRef.current = generateRoundId();
+    lastWriteRef.current = undefined;
     roundPersistedRef.current = false;
     abandonedRef.current = false;
     latest.current.abandoned = false;
@@ -1861,7 +1871,7 @@ function ChapterQuizRunnerInner({
                 {isPreviewMode
                   ? PREVIEW_MODE_NO_RECORD_COPY
                   : saveStatus !== "idle"
-                    ? (saveMessage ?? ANSWER_SAVE_STATUS_COPY[saveStatus])
+                    ? (saveMessage ?? (saveStatus === "saved" && !wrong.length ? "作答已記錄。" : ANSWER_SAVE_STATUS_COPY[saveStatus]))
                     : "本次沒有作答，未寫入紀錄。"}
               </span>
               {!isPreviewMode && isLoggedIn && saveStatus === "failed" && (
@@ -1881,8 +1891,7 @@ function ChapterQuizRunnerInner({
                 已移出錯題 {removedMistakeCount} 題
               </p>
               <LinkButton
-                href={mode === "mistakes" ? reviewHref : "/mistakes"}
-                onClick={mode === "mistakes" ? returnFromResult : undefined}
+                href="/mistakes"
                 variant="soft" size="md"
               >
                 查看錯題管理
@@ -2104,7 +2113,7 @@ function ChapterQuizRunnerInner({
       )}
       {resumableActive && resumeStorageFailed && (
         <Notice tone="warning" className="mb-3">
-          瀏覽器空間不足或停用了本機儲存，離開後這輪題組無法從首頁續答；已送出的作答紀錄不受影響
+          本機儲存失敗或其他頁面已更新進度，首頁可能無法續接目前位置；已送出的作答紀錄不受影響
         </Notice>
       )}
       {guestMarkDialog}
@@ -2321,7 +2330,7 @@ function ChapterQuizRunnerInner({
           <div className="-mx-2 border-b border-card-border py-1">
             <Switch
               label="選項打亂"
-              hint={roundShuffle === undefined ? "作答前打亂 A–D 的順序，避免記位置" : "本輪選項順序已固定，變更會在下一輪生效"}
+              hint={roundShuffle === undefined ? "作答前打亂 A–D，歷年考題整卷作答維持原卷順序" : "變更在下一輪生效，歷年考題整卷作答維持原卷順序"}
               checked={prefs.shuffleOptions}
               onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
             />

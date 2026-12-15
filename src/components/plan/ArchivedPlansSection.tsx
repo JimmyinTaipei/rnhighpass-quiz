@@ -210,7 +210,7 @@ export function ArchivedPlansSection({
         onClose={() => {
           if (!deleting) setDeleteTarget(null);
         }}
-        title={deleteTarget?.kind === "national" ? "刪除國考目標" : "刪除學校考試目標"}
+        title={deleteTarget?.kind === "national" ? `刪除國考目標（${deleteTarget.examDate ?? "未設日期"}）` : "刪除學校考試目標"}
         actions={
           <>
             <Button variant="plain" disabled={deleting} onClick={() => setDeleteTarget(null)}>

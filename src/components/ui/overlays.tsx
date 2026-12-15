@@ -123,6 +123,21 @@ function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () 
     onKeyDown(e: React.KeyboardEvent) {
       // 知識面板在 window 上也聽 Esc；這裡只關自己
       if (e.key === "Escape") e.stopPropagation();
+      // 原生 dialog 的 Tab 到邊界會先離開文件、移到瀏覽器工具列。
+      if (e.key !== "Tab" || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+      const dialog = ref.current;
+      if (!dialog || (e.target as Element).closest("dialog") !== dialog) return;
+      const stops = Array.from(dialog.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable="true"]',
+      )).filter(el =>
+        el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") &&
+        el.getClientRects().length > 0 && getComputedStyle(el).visibility === "visible",
+      );
+      const first = stops[0];
+      const last = stops.at(-1);
+      if (!first || !last || document.activeElement !== (e.shiftKey ? first : last)) return;
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
     },
     onMouseDown(e: React.MouseEvent<HTMLDialogElement>) {
       // 點在 dialog 方框外 = 點背景

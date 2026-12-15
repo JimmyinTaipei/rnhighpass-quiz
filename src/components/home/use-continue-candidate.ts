@@ -18,7 +18,7 @@ import { sittingLabel } from "@/lib/sitting-filter";
 import { EXAM_GROUP_LABELS } from "@/lib/subject-groups";
 
 export interface ContinueCandidate {
-  kind?: "reading" | "paper" | "quiz";
+  kind?: "reading" | "firstPaper" | "paper" | "quiz";
   label: string;
   /** 續答目前位置，例：「第 4／20 題」 */
   progressLabel?: string;
@@ -31,14 +31,14 @@ export interface ContinueCandidate {
 
 /**
  * 首頁「繼續上次」要去哪（H-5，D2 / UT-0 更新）：
- * 依最近一次活動時間挑選：知識頁閱讀、做到一半的考卷（國考目標繼續算法）、同帳號最近一輪章節／自選刷題；三者皆無回 null。
+ * 依最近一次活動時間挑選：知識頁閱讀、做到一半的考卷（國考目標繼續算法）、同帳號最近一輪章節／自選刷題；三者皆無則 resume 為 null。另列零作答的國考入口，避免蓋掉本機續答。
  * 資料都在瀏覽器（localStorage）或首頁已經讀到的作答紀錄，不新增 Supabase 查詢。
  */
 export function useContinueCandidate(
   plan: NationalPlan | null,
   answerEntries: CompactAnswerEntry[],
   userId?: string | null,
-): ContinueCandidate | null {
+) {
   const readingStore = useReadingStore();
   const resumableQuiz = useResumableQuiz(userId ?? null);
   const recentPaperQuiz = useRecentPaperQuiz();
@@ -46,7 +46,7 @@ export function useContinueCandidate(
   const [index, setIndex] = useState<QuizIndex | null>(null);
 
   useEffect(() => {
-    if (!plan || answerEntries.length === 0) return;
+    if (!plan) return;
     let alive = true;
     loadIndex().then(
       (data) => {
@@ -59,26 +59,28 @@ export function useContinueCandidate(
     return () => {
       alive = false;
     };
-  }, [plan, answerEntries.length]);
+  }, [plan]);
 
   const records = useMemo(() => fromCompactAnswerEntries(answerEntries), [answerEntries]);
 
   const paperCandidate = useMemo<ContinueCandidate | null>(() => {
-    if (!plan || !index || records.length === 0) return null;
+    if (!plan || !index) return null;
     const analytics = computeNationalPlanAnalytics(index, plan.scope, records);
     const target = pickContinuePaper(analytics, { excludePapers: abandonedPapers });
-    if (!target || target.reason !== "recent_incomplete") return null;
+    if (!target) return null;
+    const first = records.length === 0;
+    if (!first && target.reason !== "recent_incomplete") return null;
 
     const stats = analytics.papers[target.paper];
     const serverDayMs = stats && stats.lastDay > 0 ? stats.lastDay * 86_400_000 : 0;
     const localMs =
       recentPaperQuiz && recentPaperQuiz.paper === target.paper ? recentPaperQuiz.updatedAt : 0;
     return {
-      kind: "paper",
+      kind: first ? "firstPaper" : "paper",
       label: `${sittingLabel(target.sitting)} ${EXAM_GROUP_LABELS[target.group]}`,
       href: planContinueHref(target),
       updatedAt: Math.max(serverDayMs, localMs),
-      cta: "繼續",
+      cta: first ? "開始" : "繼續",
     };
   }, [plan, index, records, recentPaperQuiz, abandonedPapers]);
 
@@ -114,9 +116,10 @@ export function useContinueCandidate(
         }
     : null;
 
-  const candidates = [readingCandidate, paperCandidate, chapterQuizCandidate].filter(
+  const firstPaper = paperCandidate?.kind === "firstPaper" ? paperCandidate : null;
+  const candidates = [readingCandidate, firstPaper ? null : paperCandidate, chapterQuizCandidate].filter(
     (c): c is ContinueCandidate => c !== null,
   );
   candidates.sort((a, b) => b.updatedAt - a.updatedAt);
-  return candidates[0] ?? null;
+  return { resume: candidates[0] ?? null, firstPaper };
 }

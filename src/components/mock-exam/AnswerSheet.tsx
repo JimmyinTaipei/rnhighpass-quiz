@@ -65,7 +65,7 @@ export function AnswerSheet({
               activeId === cell.id ? "ring-2 ring-inset ring-accent" : ""
             }`}
           >
-            <span className="flex items-center justify-center gap-0.5 bg-card py-1 text-xs font-medium text-accent">
+            <span className="flex items-center justify-center gap-0.5 bg-card py-1 text-xs font-medium text-ink-strong">
               [{cell.number}]
               {mark && (
                 <span className={`${mark.className} text-[0.625rem]`} aria-hidden="true">
