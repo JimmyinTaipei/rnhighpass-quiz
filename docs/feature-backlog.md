@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 10 | **第四階段：知識庫螢光筆**（`K3-b0`～`K3-b4`，[規格](specs/notes-phase-4.md)；`K3-b5` 發布後評估） | Codex Astra high | 已部署 DEV（D1 `0003` 已套）；等 E3-0 重測決定公開 |
 | 11 | **第五階段：知識庫與表格 AI**（`U2-c0`～`U2-c4`，[規格](specs/notes-phase-5.md)） | Neon high＋Codex Astra high | 已部署 DEV（`kb`／`table` 維持 `false`）；等 E3-0 重測決定公開 |
-| 12 | **公開留言**（U3）：題目底下、單層＋站長回覆、後台批次審 | 12-16 提前：1/1 前上 DEV | 🔄 規格 [comments-u3](specs/comments-u3.md)，交辦第 20 節 |
+| 12 | **公開留言**（U3）：題目底下、單層＋站長回覆、後台批次審 | 12-16 提前：1/1 前上 DEV | ✅ DEV `28741f54`（12-16），待使用者試用後公開；規格 [comments-u3](specs/comments-u3.md) |
 
 - 4～12 只給登入者；每人預設 1 MiB 空間（所有筆記與螢光共用，不提高容量），容量退路見 [personal-notes-plan](specs/personal-notes-plan.md) 第十一節與 [notes-roadmap-v2](specs/notes-roadmap-v2.md)
 
