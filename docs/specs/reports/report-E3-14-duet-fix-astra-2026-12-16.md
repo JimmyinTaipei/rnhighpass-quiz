@@ -36,3 +36,14 @@
 - 使用本機示範首頁、/dev/stats、示範目標。暫時用測試資料顯示題號圖例、取消考科與回報成功狀態，截圖後已還原。沒有新增資料庫查詢或寫入，3,000 人新增 Supabase 讀寫皆為 0。usage-audit --strict 通過。
 - 更新網站說明的搜尋、歷年考題瀏覽、深色模式、國考目標、跟帳號走的資料與問題回報處理。docs-sync-check 結束碼 0，83 頁中有 3 份既有知識庫文件缺「對應程式」欄（c3-30-gemini、c3-community-gemini、c3-gemini-技能），未更動。
 - pnpm lint 為 0 錯誤，僅 scripts/table-merge.mjs 的 normalizeCell 既有警告。npx tsc --noEmit 與 pnpm check:ui 通過。唯一的 3500 dev server 已關閉，pgrep 複查無 next dev，已清除本次 .next。
+
+## 審查
+
+12-16 Opus（A）：逐項 **通過**
+1. ProgressMeter 以 `useViewer().loggedIn` 擋登出時的骨架，/subjects/<科目> 行為不變 ✅
+2. 有版本雜湊的包改 `force-cache`、知識庫包仍 `no-cache`；`revalidate` 改必填，沒有漏設的 PackRef；載入面板延遲 300 毫秒、文字不再承諾 ✅
+3. 未作答格維持中性框，題組只保留粗體 ✅
+4. `--color-incorrect-count`：淺色沿用 incorrect-text，深色兩處（手動與跟隨系統）都改用 `--color-incorrect`，沒寫死色碼 ✅
+5. 範圍外格子不上 CELL_STYLE，保留數字與虛線 ✅
+6. 設定頁連結、回報成功訊息改 `<Link href="/report">`，`onNavigate` 關閉彈窗 ✅
+部署後由 Duet／Muse 走 e3 文件 E3-14 回歸 7 步
