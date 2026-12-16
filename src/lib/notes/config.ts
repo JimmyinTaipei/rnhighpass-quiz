@@ -4,6 +4,6 @@ export const NOTES_SCOPE_PUBLIC = {
   kb: true,
   table: true,
   free: true,
-  highlight: false,
+  highlight: true,
 } as const;
 export type NoteScope = keyof typeof NOTES_SCOPE_PUBLIC;
