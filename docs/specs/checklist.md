@@ -3,7 +3,7 @@
 > 唯一的「進行中」清單：只放還沒做完的事。做完打勾、寫 commit 或部署版本；**全部打勾的節，下次整理時搬到 `docs/archive/`**
 > 12-15 之前的完整紀錄（4A～4C、Muse 三輪、Duet 第 6／7 輪、凍結前五包、筆記第一～五階段、E3 修正）封存在 [checklist-2026-12-15](../archive/docs-2026-12/checklist-2026-12-15.md)；凍結前修正規格 `pre-freeze-fixes.md` 已全部完成並刪除（git 有）
 > 順序與時程看 [launch-plan](../launch-plan.md)；提示詞在 [交辦提示詞](交辦提示詞.md)；E3 測試進度在 [e3-分階段測試](e3-分階段測試.md) 第四節
-> **目前 A：Opus**｜正式站 `edfdc807`、考場站 `457f242f`｜Supabase 0030、D1 notes 0004
+> **目前 A：Opus**｜正式站 `ce7a9d56`、考場站 `457f242f`｜Supabase 0030、D1 notes 0004
 
 **給製作者**：狀態行寫在該列下面，不打勾
 
@@ -16,7 +16,7 @@
 - [ ] 4. **分享縮圖改名**：重做 `src/app/opengraph-image.png`，主標題「多保命 護理國考題庫」→「多保命 護理測驗網」（隱私頁舊稱 12-15 已改）
 - [ ] 5. **全站匯出定案**（目標 2027-01-01 前）：方向在 [export-plan](export-plan.md)（章節頁下載多保命 PDF＋5 年版，上傳 R2、本機不留；個人組合維持列印），使用者認可方向、先維持規劃
 - [ ] 6. **交辦第 16 節（Astra medium）：E3-14 Duet 回報修正**：科目頁登出空灰條、搜尋包整頁重載後重下載（中）＋4 項低優先；部署後 Duet／Muse 走 e3 文件 E3-14 的回歸 7 步
-  （12-16 Opus：已合併 `611a134d`，6 項審過，待部署；報告 report-E3-14-duet-fix-astra-2026-12-16.md）
+  （12-16 Opus：已部署 `ce7a9d56`，待 Duet／Muse 走 E3-14 回歸 7 步；報告 report-E3-14-duet-fix-astra-2026-12-16.md）
 
 ## 二、發布前檢查（launch-plan 第三節）
 
