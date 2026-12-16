@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { ExternalLink, Send } from "lucide-react";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
@@ -57,7 +58,7 @@ function ReportFields({
     defaultCategory ?? (questionId ? "question" : "site"),
   );
   const [message, setMessage] = useState("");
-  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [result, setResult] = useState<{ ok: true } | { ok: false; text: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
   if (!expectedUserId) {
@@ -88,7 +89,13 @@ function ReportFields({
   if (result?.ok) {
     return (
       <div className="space-y-3">
-        <Notice tone="correct">{result.text}</Notice>
+        <Notice tone="correct">
+          已收到回報，謝謝！處理進度可以在「
+          <Link href="/report" onNavigate={onDone} className={cn("text-blue-deep underline underline-offset-2", FOCUS)}>
+            問題回報
+          </Link>
+          」頁查看
+        </Notice>
         {onDone && (
           <Button variant="gray" onClick={onDone}>
             關閉
@@ -112,7 +119,7 @@ function ReportFields({
         });
         setResult(
           res.ok
-            ? { ok: true, text: "已收到回報，謝謝！處理進度可以在「問題回報」頁查看" }
+            ? { ok: true }
             : {
                 ok: false,
                 text:

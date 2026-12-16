@@ -139,7 +139,10 @@ export default function SettingsPage() {
         </p>
       </section>
 
-      <LinkButton href="/privacy#delete" variant="plain">刪除我的所有紀錄</LinkButton>
+      <div className="flex flex-wrap gap-2">
+        <LinkButton href="/guide#data-location" variant="plain">哪些資料會跟著帳號？</LinkButton>
+        <LinkButton href="/privacy#delete" variant="plain">刪除我的所有紀錄</LinkButton>
+      </div>
 
       {/* 手機（< md）保留底部「其他網站」區塊；md 以上已整合至頂部「協助與資源」 */}
       <section id="sites" className="mb-6 scroll-mt-6 md:hidden">
