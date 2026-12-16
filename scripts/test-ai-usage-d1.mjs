@@ -29,7 +29,7 @@ const { outputFiles } = await build({
 
 function setup() {
   const sql = new DatabaseSync(":memory:");
-  for (const file of globSync("database/d1-notes/migrations/000[1-4]*.sql").sort())
+  for (const file of globSync("database/d1-notes/migrations/*.sql").sort())
     sql.exec(readFileSync(file, "utf8"));
   const session = { user: { id: "a" }, offline: false, lost: false };
   const db = {
@@ -183,7 +183,7 @@ test("調低預算會提醒，並行調整模式不覆蓋預算，重送不再�
   assert.equal(again.data.budget, 10);
 });
 
-test("既有 test-notes-d1.ts 與 test-notes-collection.ts 在 0001～0004 記憶體庫", async () => {
+test("既有 test-notes-d1.ts 與 test-notes-collection.ts 在套用全部 migration 的記憶體庫", async () => {
   const env = setup();
   env.session.user = null;
   const previous = process.env.NODE_ENV;

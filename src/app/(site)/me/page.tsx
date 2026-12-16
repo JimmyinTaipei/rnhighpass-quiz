@@ -6,6 +6,7 @@ import {
   Flag,
   Heart,
   Inbox,
+  LayoutDashboard,
   LineChart,
   Palette,
   Settings,
@@ -88,6 +89,7 @@ export default async function MePage() {
     groups.push({
       title: "管理",
       rows: [
+        ...(devMode ? [{ href: "/admin", label: "管理首頁", icon: LayoutDashboard, tint: "bg-blue-deep" }] : []),
         { href: "/admin/reports", label: "回報管理", icon: Inbox, tint: "bg-blue-deep" },
         { href: "/admin/analytics", label: "使用統計", icon: LineChart, tint: "bg-blue-deep" },
         // 12-11：UI 對照庫（本機 /dev/ui 的內容）只在 DEV 模式開著時出現，關著時頁面是 404
