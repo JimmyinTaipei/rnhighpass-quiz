@@ -28,3 +28,10 @@
 - 原因：A 分頁先讀到 sessionStorage 的舊收藏，當下的可見分組沒有新系統，useFavoriteSystem 的 effect 就刪除 sys。FavoritesSnapshotSync 補上資料時已失去網址條件。
 - 改法：移除自動刪除參數的 effect。知識頁與表格都用網址對照可見分組，暫時無匹配時顯示全部，分組更新後恢復篩選。只有使用者操作下拉選單才改網址。
 - 驗證：7.8 在 A 無心臟血管收藏時，B 於 /learn/heart-failure 首次收藏，A 第一次開 /favorites?tab=knowledge&sys=cardiovascular 即保留 sys，顯示「系統：心臟血管」與心衰竭（0 → 1）。腳本等待收藏鈕可用再點，並檢查文章。截圖 run-RWfeJ8/78before.jpg、78after.jpg。
+
+## 5．離開練習的按鈕
+
+- 原因：預設 Dialog 在平板仍限 max-w-sm，三顆大按鈕會折行。
+- 改法：只有離開這次練習的對話框使用既有 lg 尺寸，768px 起橫排靠右，小螢幕直排。
+- 驗證：CDP 量到 768、1024 三顆按鈕的 offsetTop 都是 135px，390 為 135、187、239px，按鈕高均為 44px。完整截圖 run-tCROL5/leave768.jpg、leave1024.jpg、leave390.jpg。
+- 補驗第 2 項：疾病直接 Esc 後仍第 21 題，按瀏覽器返回會出現離開確認，章節另走完整頁再返回仍第 2 題且已選 C。截圖 run-XutTWz/72direct.jpg、72leave.jpg、72fullchapter.jpg。

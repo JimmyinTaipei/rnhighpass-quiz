@@ -2446,9 +2446,10 @@ function ChapterQuizRunnerInner({
       <Dialog
         open={dialog === "leave"}
         title="要離開這次練習嗎？"
+        size="lg"
         onClose={() => setDialog(null)}
         actions={
-          <>
+          <div className="flex w-full flex-col gap-2 md:flex-row md:justify-end">
             <Button variant="plain" size="lg" onClick={() => setDialog(null)}>
               繼續作答
             </Button>
@@ -2475,7 +2476,7 @@ function ChapterQuizRunnerInner({
                 離開
               </Button>
             )}
-          </>
+          </div>
         }
       >
         {guestQuiz ? (
