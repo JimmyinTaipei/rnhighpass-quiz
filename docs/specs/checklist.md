@@ -3,7 +3,7 @@
 > 唯一的「進行中」清單：只放還沒做完的事。做完打勾、寫 commit 或部署版本；**全部打勾的節，下次整理時搬到 `docs/archive/`**
 > 12-15 之前的完整紀錄（4A～4C、Muse 三輪、Duet 第 6／7 輪、凍結前五包、筆記第一～五階段、E3 修正）封存在 [checklist-2026-12-15](../archive/docs-2026-12/checklist-2026-12-15.md)；凍結前修正規格 `pre-freeze-fixes.md` 已全部完成並刪除（git 有）
 > 順序與時程看 [launch-plan](../launch-plan.md)；提示詞在 [交辦提示詞](交辦提示詞.md)；E3 測試進度在 [e3-分階段測試](e3-分階段測試.md) 第四節
-> **目前 A：Opus**｜正式站 `1ffdc434`、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0004
+> **目前 A：Opus**｜正式站 `0ee3ded1`、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0004
 
 **給製作者**：狀態行寫在該列下面，不打勾
 
@@ -26,7 +26,7 @@
 - [ ] 2. R2 每日備份有前一天的檔
 - [ ] 3. 手機實機 iOS Safari、Android Chrome 各走一次（使用者，E3-10）
 - [ ] 4. **Google 登入對所有人開放**：Google Cloud Console → OAuth 同意畫面（Google Auth Platform → 目標對象）是「正式版／In production」，不是「測試中」（使用者看）
-- [ ] 5. 發布當天拿掉 noindex、changelog 只留「正式上線」（見 launch-plan）
+- [ ] 5. **12-31 晚上**拿掉 noindex、changelog 只留「正式上線」、多保命網站加連結（見 launch-plan；1-01 公開宣布）
 
 ## 三、內容（C-2、C-3）
 
