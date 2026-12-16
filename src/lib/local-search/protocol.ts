@@ -15,7 +15,7 @@ export interface PackRef {
   url: string;
   subject?: string;
   /** 網址沒有版本雜湊，每次跟伺服器確認 */
-  revalidate?: boolean;
+  revalidate: boolean;
 }
 
 export interface SearchQuery {

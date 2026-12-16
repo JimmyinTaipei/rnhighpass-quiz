@@ -23,8 +23,8 @@ const loading = new Map<PackName, Promise<void>>();
 let latestSeq = 0;
 
 async function fetchJson<T>(ref: PackRef): Promise<T> {
-  // 有版本雜湊的包用一般快取；知識庫包沒有雜湊，每次跟伺服器確認(沒改過只回 304)
-  const res = await fetch(ref.url, { cache: ref.revalidate ? "no-cache" : "default" });
+  // 版本雜湊改變會換網址，可直接沿用 HTTP 快取；無雜湊時，每次跟伺服器確認(沒改過只回 304)
+  const res = await fetch(ref.url, { cache: ref.revalidate ? "no-cache" : "force-cache" });
   if (!res.ok) throw new Error(`搜尋資料下載失敗(${res.status})`);
   return res.json() as Promise<T>;
 }

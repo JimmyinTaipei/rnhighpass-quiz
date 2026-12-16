@@ -10,15 +10,18 @@ import type { KnowledgeSearchField, QuestionRow, QuestionSearchField, TableSearc
 import type { PackRef, SearchQuery, SearchResponse, SearchResults } from "./protocol";
 
 
-const packUrl = (file: string) => `/search-data/${file}?v=${SEARCH_INDEX_VERSIONS[file] ?? "0"}`;
+function packSource(file: string) {
+  const version = SEARCH_INDEX_VERSIONS[file];
+  return { url: `/search-data/${file}?v=${version ?? "0"}`, revalidate: !version };
+}
 
 /** 選了科目：只要該科題目與比較表；全部科目：再加各科題目與知識庫 */
 export function packsFor(subject: string): PackRef[] {
   const shared: PackRef[] = [
-    { name: "tables", kind: "tables", url: packUrl("tables.json") },
+    { name: "tables", kind: "tables", ...packSource("tables.json") },
   ];
   const subjects = searchMeta.subjects.filter(([id]) => !subject || id === subject);
-  const questions = subjects.map(([id, , file]): PackRef => ({ name: `q:${id}`, kind: "questions", subject: id, url: packUrl(file) }));
+  const questions = subjects.map(([id, , file]): PackRef => ({ name: `q:${id}`, kind: "questions", subject: id, ...packSource(file) }));
   if (subject) return [...questions, ...shared];
   // 知識庫包最大(約 1.6 MB 壓縮後)，放最後，題目先出來
   return [...shared, ...questions, { name: "knowledge", kind: "knowledge", url: "/knowledge-data/search.json", revalidate: true }];
