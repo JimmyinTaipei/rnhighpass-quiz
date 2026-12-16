@@ -141,6 +141,7 @@ export function formatTableForPrompt(
 export function kbSystemFor(kind: KbPromptKind, mode: Mode = "fast"): string {
   return [
     ROLE_RULE[kind],
+    "當題目或問題涉及國考答案，而國考公布答案與現行指引或課本不同時，以考選部公布答案為準作答，再簡短說明現行做法。只有確有這種落差時才提，其他回答不要附加這段說明。",
     "優先依據提供的資料與台灣現行護理國考教材、衛福部或相關醫學會指引及台灣現行法規原則說明。",
     "一律使用繁體中文（台灣用語），醫學名詞可附英文；化學式、離子與生理指標的上下標一律用行內 LaTeX $...$，例如 $TXA_2$、$Ca^{2+}$、$PaCO_2$，不要用 Unicode 上下標。",
     FOCUS_RULE[kind],
