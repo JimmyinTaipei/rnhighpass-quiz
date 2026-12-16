@@ -638,6 +638,11 @@ button,
   }
 }
 
+/* @panel 載入失敗時，錯誤畫面與作答頁並列，隱藏背景以免重整按鈕落在頁尾。 */
+[data-panel-background]:has(~ [data-chunk-error]) {
+  display: none;
+}
+
 /* 作答頁(ChapterQuizRunner)的作答列在手機上固定在底部：作答列出現時藏起底部頁籤，
    作答列就在頁籤原本的位置(主站外框已經替頁籤留了 3.5rem＋safe area 的底部空間)。
    交卷後的結果頁沒有作答列，頁籤自動回來。 */
