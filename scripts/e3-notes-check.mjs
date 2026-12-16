@@ -4,6 +4,7 @@
 // 手動登入後重連：state | shot returned
 // 載入檢查：/favorites?tab=knowledge | loading | click ^筆記$ | wait 4000 | trace
 // 經同意才在收藏本筆記頁執行 seed 21，會建立 21 則自由筆記。
+// 12d：進第 2 頁並展開目標組後執行 returnNote，預期卡片仍在視窗內。
 // 編輯器支援 type、enter、paste（以 \n 表示換行）。buttons 印出目前按鈕索引。
 // 一般模式限未設定金鑰的測試帳號，登入前 Ctrl-D。CDP 沿用 e3-member-check。
 // 需事先同意費用及由本人完成金鑰設定。node scripts/e3-notes-check.mjs 19366 ai
@@ -247,6 +248,27 @@ async function run(line) {
     if (k.startsWith("/") && new URL(k, base).origin === base)
       await c.goto(base + k, 1400);
     else if (k === "wait") await wait(+v);
+    else if (k === "returnNote") {
+      const target = await js(`(() => {
+        const links = all("details[open] a").filter(e => l(e) === "看原文");
+        if (location.pathname !== "/favorites" || links.length !== 1) throw Error();
+        const link = links[0];
+        link.scrollIntoView({ block: "end", behavior: "instant" });
+        return { id: link.closest("details").querySelector("[id^=book-note-]").id,
+          url: location.href, path: new URL(link.href).pathname, y: scrollY };
+      })()`);
+      await run("shot return-leave | click ^看原文$ | wait 3000");
+      if (await js("location.pathname") !== target.path) throw Error("未進入原文");
+      await run("click ^返回$ | wait 4200 | shot return-back");
+      const [y, visible] = await js(`(() => {
+        const note = document.getElementById(${JSON.stringify(target.id)});
+        const box = note?.getBoundingClientRect();
+        return [scrollY, location.href === ${JSON.stringify(target.url)} &&
+          !!note?.closest("details[open]") && box.top < innerHeight && box.bottom > 0];
+      })()`);
+      console.log("12d", target.y, y, visible);
+      if (!visible) throw Error("返回後目標筆記未展開或不在畫面內");
+    }
     else if (k === "size")
       await send("Emulation.setDeviceMetricsOverride", {
         width: +v,
