@@ -1,29 +1,38 @@
 # 個人筆記、AI 問答與螢光筆總規劃（v2）
 
-> 建立：2026-12-13（A 審查與進度負責人）
+> 建立：2026-12-13（A 審查與進度負責人）；**2026-12-16 深夜 Opus 更新**：第一～五階段全部公開、發布時程、額度與估算說明（第一節之二）、撞檔風險節移除
 > 地位：取代舊版 [personal-notes-plan](personal-notes-plan.md) 的方向與排程；本檔與各階段製作規格為現行唯一依據
-> 發布目標：**2027-01-01**；保留既有 **12/20 功能凍結**規定（12/20 後使用者或測試者提出的新功能與改善，由 A 另行確認安排，不自行刪改凍結規定）
+> 發布時程（使用者 12-16 定）：**12-25 私下分享**（朋友私訊才給網址）→ **12-31 晚上切換**（noindex、changelog）→ **2027-01-01 公開宣布**；12/20 凍結保留，但 U3 題目留言例外（1/1 前上 DEV）
 > 各階段製作單：[第一階段](notes-phase-1.md)｜[第二階段](notes-phase-2.md)｜[第三階段](notes-phase-3.md)｜[第四階段](notes-phase-4.md)｜[第五階段](notes-phase-5.md)｜[公開權限與準備 L-1](launch-open-notes-ai.md)
 
 ---
 
-## 一、現況核對（2026-12-14 深夜更新，線上版本 `2a501cdb`）
+## 一、現況核對（2026-12-16 深夜，線上版本 `0ee3ded1`）
 
-舊文件（`personal-notes-plan.md`、`personal-notes-u1.md`、`notes-u2.md`）與實際程式及線上狀態有落差，接手者一律以下表為準：
+舊文件（`personal-notes-plan.md`、`personal-notes-u1.md`、`notes-u2.md`）與實際程式有落差，以下表為準：
 
-| 項目 | 實作狀態 | main 合併 | 線上部署 | 對外公開 | 說明 |
-| --- | --- | --- | --- | --- | --- |
-| 第一～三階段個人筆記（題目／知識庫／表格／自由筆記、置頂、四色背景、AI 轉存、空間管理、`0002_notes_meta.sql`、Markdown 表格渲染、4 層縮排、Undo 復原） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`2a501cdb`） | ✅ **已正式公開** | `7dcd4065` 起 `NOTES_PUBLIC = true` 且 `question`、`kb`、`table`、`free` 四種來源全開 |
-| 第一階段題目 AI 問答（U2a＋U2a-2＋L-1＋`ai-ux-polish`＋Markdown 表格輸出＋本機最近 10 題自動暫存） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`decd8b08`） | ✅ **已正式公開** | `decd8b08` 起 `AI_PUBLIC = true`、`AI_SCOPE_PUBLIC.question = true`、`CSP_ENFORCE = true`（預覽與正式站 0 違規）；後續補 LaTeX（`$...$`）與 `/guide/ai-key` 教學圖片 |
-| 第四階段：知識庫螢光筆（`K3-b0`～`K3-b4`，`0003_highlights.sql` 已套遠端 D1） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`f21c1e8f`） | ❌ DEV 驗收中 | `NOTES_SCOPE_PUBLIC.highlight = false`，管理員 DEV 可實測四色螢光、換色／5 秒復原、暫時隱藏、orphan 清單與選字加入筆記；`K3-b5` 發布後評估 |
-| 第五階段：知識庫與表格 AI（`U2-c0`～`U2-c4`） | ✅ 已實作 | ✅ 已合併 | ✅ 已部署（`decd8b08`） | ❌ DEV 驗收中 | `AI_SCOPE_PUBLIC.kb = false`、`table = false`，管理員 DEV 可實測知識段落／整張表格／選取原文 AI 與轉存自由筆記 |
+| 項目 | 對外公開 | 開關 | 說明 |
+| --- | --- | --- | --- |
+| 第一～三階段個人筆記（題目／知識庫／表格／自由筆記、置頂、四色背景、AI 轉存、空間管理） | ✅ `7dcd4065` | `NOTES_PUBLIC`、`NOTES_SCOPE_PUBLIC.question／kb／table／free = true` | `0002_notes_meta.sql` 已套 |
+| 題目 AI 問答 | ✅ `decd8b08` | `AI_PUBLIC`、`AI_SCOPE_PUBLIC.question = true`、`CSP_ENFORCE = true` | AI 用量跟帳號走（D1 `0004_ai_usage.sql`，`dc06933b`） |
+| 第四階段：知識庫螢光筆（`K3-b0`～`b4`） | ✅ `e5fb4a1e`（12-16） | `NOTES_SCOPE_PUBLIC.highlight = true` | E3-0 重測 26/26 定位正確；`K3-b5` 螢光集中管理發布後評估 |
+| 第五階段：知識庫與表格 AI（`U2-c0`～`c4`） | ✅ `1ffdc434`（12-16） | `AI_SCOPE_PUBLIC.kb／table = true` | E3-0 重測 11 次 0 逾時；第 18 節修好公式反引號、母標題問 AI、考選部答案提示後由使用者決定開放 |
+| U3 題目留言 | ⬜ 製作中（DEV） | 新 `COMMENTS_PUBLIC = false` | 規格 [comments-u3](comments-u3.md)、D1 `0005_comments.sql`；**留言不計入筆記 1 MiB 額度** |
 
----
+### 一之二、每人額度與「還能寫幾則」估算（12-16 核對正式 D1）
+
+- **額度沒有變**：`note_settings.quota_bytes = 1048576`（1 MiB，gzip 壓縮後）、單則上限 `note_max_bytes = 8192`；`note_quota_overrides` 0 筆（沒有人被個別調整）。筆記與螢光共用，trigger 累加到 `note_usage.bytes`
+- **估算方式**（`src/lib/notes/quota.ts` 的 `estimate`）：剩餘空間 ÷ 每則平均大小
+   1. 筆記少於 10 則：用固定樣本 434 bytes／則（512 字短筆記壓縮後）→ 空帳號約顯示 2,400 則
+   2. 10 則以上：改用**自己的平均**（已用 bytes ÷ 則數）
+- **為什麼現在估的量多很多**：測試帳號有 113 則多半是很短的測試筆記（E3-13 建的「Astra13-0xx」等），壓縮後平均約 46 bytes／則，所以估出來變成約 2 萬則。額度本身沒變，是平均變小。實際寫長筆記（含 AI 回答，常 1～4 KB）時，估算會跟著往下修
+- 如果覺得數字誤導，可改成「平均至少取 434 bytes」（只改 `estimate` 一行，待使用者決定）
+- 目前正式 D1：2 位使用者有筆記、每人約 5 KB，離 1 MiB 很遠
 
 ## 二、使用者最新核心決定（優先於過去規格）
 
 ### 1. 發布策略與優先順序
-- **正式發布目標**：2027-01-01；保留 12/20 功能凍結規則。
+- **發布**：12-25 私下分享 → 12-31 晚切換 → 2027-01-01 公開；第一～五階段都已公開（第一節）
 - **個人筆記**：盡量在正式發布前完成並開放（依階段驗收，達標即開，不等整套全部做完）。
 - **題目 AI**：維持發布時開放規劃，須先完成既有驗收條件（使用者真實金鑰實測、CSP 驗證、未成年與條款確認、隱私頁與教學頁）。
 - **知識庫與表格 AI**：可延後對學生公開，但**提前製作並在 DEV 模式由使用者實測驗收**。
@@ -53,7 +62,7 @@
 
 詳見 [launch-open-notes-ai](launch-open-notes-ai.md)，核心規則如下：
 
-1. **雙總開關＋按來源獨立開關**（全數預設 `false`）：
+1. **雙總開關＋按來源獨立開關**（建立時全數預設 `false`；12-16 起全部 `true`，見第一節）：
    - `src/lib/notes/config.ts`：保留 `NOTES_PUBLIC = false`，新增 `NOTES_SCOPE_PUBLIC = { question: false, kb: false, table: false, free: false, highlight: false }`。
    - `src/lib/ai/config.ts`：新增 `AI_PUBLIC = false` 與 `AI_SCOPE_PUBLIC = { question: false, kb: false, table: false }`（無 `free`）。
 2. **生效規則（伺服器端與前端一致，伺服器端強制驗證）**：
@@ -147,15 +156,7 @@ flowchart LR
 
 ## 八、跨線撞檔風險評估
 
-核對目前待審與進行中的分支（`neon-c2`、`neon-tm`、`neon-trends`、`duet-ut-2026-12-13`、發布前檢測）：
-
-| 外部工作線 | 主要變動檔案 | 與筆記／AI 各階段的撞檔點 | 協調原則 |
-| --- | --- | --- | --- |
-| `neon-c2`（待 12/15 審併） | `content/knowledge/**/*.md`、靜態 JSON | **不撞第一階段**；影響第二、四階段的知識庫段落 ID 與原文內容 | 第二階段 `U1-b1`/`b2` 與第四階段 `K3-b0` 務必在 `neon-c2` 合併後再做實頁驗證 |
-| `neon-tm`（待 12/15 審併＋22 張收尾） | 知識庫 `.md`、`src/data/table-pairs.json`、章節 JSON | **不撞第一階段**；直接影響第二階段 `U1-b3`/`b4` 的 `tablePairKey` 對應表 | `U1-b3`/`b4` 應在 `neon-tm` 合併後開分支，確保 294+26 對合併表鍵值一致 |
-| `neon-trends`（待 12/15 審併） | `src/app/(site)/exams/trends/*`、`src/app/globals.css`、`src/lib/nav-items.ts` | **`src/app/globals.css`** 與第三階段 `K3-a`、第四階段 `K3-b1`（新增 4 色螢光／背景 token）撞檔 | 12/15 合併 `neon-trends` 後再開第三、四階段；第一、二階段不需動 `globals.css` |
-| Duet UT-0～2（規格中） | `DeleteMyData.tsx`／清除入口（UT-0）、`QuestionCard.tsx`（UT-2） | **`DeleteMyData.tsx`** 與 `L-1` 撞檔；**`QuestionCard.tsx`** 與 `N-2a`/`N-2c` 僅在 `QuestionNotes` 內改動，原則不碰 `QuestionCard.tsx` | `L-1` 先改 `DeleteMyData.tsx` 與權限；UT-0 避開或等 `L-1` 合併；`N-2a`～`N-2d` 盡量不動 `QuestionCard.tsx` |
-| 發布前程式檢測（Astra）與 E-3 走查（Neon） | 只讀不改程式 | 需在第一階段（及發布前預計開放的階段）合併並部署後執行 | 排在第一階段 `L-2` 之後、12/20 凍結前最後一次部署時執行 |
+12-13 列的 `neon-c2`、`neon-tm`、`neon-trends`、Duet UT-0～2 都已合併部署，風險已結案（原文見 git 歷史）。之後新工作線（例如 U3 留言動 `QuestionCard.tsx`）的熱點檔寫在各自規格
 
 ---
 
@@ -169,5 +170,5 @@ flowchart LR
 - ✅ **AI 回答部分儲存（`N-2b`）**：採「拖曳選取文字 → 儲存選取」＋「編輯後儲存（進編輯器刪改再存）」雙路徑。
 - ✅ **18 歲門檻與條款合規做法**：AI 定位為選用進階工具，設定頁與教學頁明確標示「未滿 18 歲（含五專低年級）請勿申請或啟用」，必勾確認，保留 `AI_PUBLIC` 獨立退路；不當作首頁主打功能。
 
-### 公開前必走實測（L-2，無未決設計項）
-- 使用者於正式網域以真實 Gemini 金鑰實測（快速＋仔細）＋DevTools Console 確認 0 筆 CSP 違規 → A 切換 `CSP_ENFORCE = true`。
+### 公開前必走實測（L-2）
+- ✅ 已完成：真實金鑰實測、CSP 0 違規，`CSP_ENFORCE = true`（`decd8b08`）
