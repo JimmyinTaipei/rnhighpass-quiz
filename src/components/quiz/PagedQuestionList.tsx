@@ -322,7 +322,8 @@ export function PagedQuestionList({
                         "flex h-8 items-center justify-center rounded-chip border text-meta tabular-nums transition-colors hover:brightness-95",
                         FOCUS,
                         STATUS_STYLES[status],
-                        inGroup ? "border-subj-accent font-semibold" : "border-line",
+                        inGroup && "font-semibold",
+                        inGroup && status !== "none" ? "border-subj-accent" : "border-line",
                       )}
                     >
                       {i + 1}

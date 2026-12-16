@@ -30,7 +30,7 @@ export function HomeWeakCard({ rows }: { rows: WeakRow[] }) {
             >
               <Badge tone="subject">{w.subjectName}</Badge>
               <span className="min-w-0 flex-1 truncate text-ui text-ink-strong">{w.label}</span>
-              <span className="shrink-0 text-meta text-incorrect-ink tabular-nums">錯 {w.wrong} 題</span>
+              <span className="shrink-0 text-meta text-incorrect-count tabular-nums">錯 {w.wrong} 題</span>
               <ChevronRight size={15} aria-hidden className="shrink-0 text-ink-muted" />
             </Link>
           </li>

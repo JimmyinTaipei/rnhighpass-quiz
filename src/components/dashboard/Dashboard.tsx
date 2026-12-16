@@ -252,7 +252,7 @@ export function Dashboard({
                     <Badge tone="subject" className="mr-2">{c.subjectName}</Badge>
                     <span className="text-ink-strong">{c.label}</span>
                   </span>
-                  <span className="shrink-0 whitespace-nowrap text-meta text-incorrect-ink tabular-nums">錯 {c.wrongQuestions} 題</span>
+                  <span className="shrink-0 whitespace-nowrap text-meta text-incorrect-count tabular-nums">錯 {c.wrongQuestions} 題</span>
                   <span className="w-10 shrink-0 text-right text-meta text-ink-muted tabular-nums">{c.accuracy}%</span>
                 </Link>
               </li>

@@ -637,13 +637,20 @@ export function SearchApp({
 }
 
 function SearchLoadingPanel({ done, total }: { done: number; total: number }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(true), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+  if (!visible) return null;
+
   return (
     <div className="space-y-6">
       <div role="status" aria-live="polite" className="rounded-card border border-line bg-card p-3">
         <p className="mb-2 text-meta text-ink tabular-nums">
-          正在準備搜尋資料（{done} / {total} 包），第一次比較久，之後會直接出結果
+          正在準備搜尋資料（{done} / {total} 包）
         </p>
-        <ProgressBar value={done} max={total} label="搜尋資料下載進度" />
+        <ProgressBar value={done} max={total} label="搜尋資料準備進度" />
       </div>
       <div aria-hidden className="space-y-3">
         {[0, 1, 2].map((i) => (
