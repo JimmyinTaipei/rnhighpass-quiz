@@ -25,7 +25,7 @@
 - [ ] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
 - [ ] 2. R2 每日備份有前一天的檔
 - [ ] 3. 手機實機 iOS Safari、Android Chrome 各走一次（使用者，E3-10）
-- [ ] 4. **Google 登入對所有人開放**：Google Cloud Console → OAuth 同意畫面（Google Auth Platform → 目標對象）是「正式版／In production」，不是「測試中」（使用者看）
+- [x] 4. **Google 登入對所有人開放**：Google Cloud Console → OAuth 同意畫面（Google Auth Platform → 目標對象）是「正式版／In production」，不是「測試中」（使用者看）（12-16 使用者確認：發布狀態「實際運作中」、使用者類型「外部」）
 - [ ] 5. **12-31 晚上**拿掉 noindex、changelog 只留「正式上線」、多保命網站加連結（見 launch-plan；1-01 公開宣布）
 
 ## 三、內容（C-2、C-3）
