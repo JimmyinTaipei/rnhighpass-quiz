@@ -20,10 +20,13 @@
 - [x] 6. **交辦第 16 節（Astra medium）：E3-14 Duet 回報修正**：科目頁登出空灰條、搜尋包整頁重載後重下載（中）＋4 項低優先；部署後 Duet／Muse 走 e3 文件 E3-14 的回歸 7 步
   （12-16 Opus：已部署 `ce7a9d56`，Duet 回歸 7 步全 ✅；報告已刪，git 有）
 
+- [ ] 9. **交辦第 20 節 U3 題目留言（Astra high）**：1/1 前上 DEV（使用者 12-16 決定，不受凍結限制），規格 [comments-u3](comments-u3.md)；有 D1 migration 0005
+- [ ] 10. **交辦第 21 節 後醫題庫功能檢查＋AI 建議（Astra medium，只看）**
+
 ## 二、發布前檢查（launch-plan 第三節）
 
-- [ ] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
-- [ ] 2. R2 每日備份有前一天的檔
+- [x] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
+- [x] 2. R2 每日備份有前一天的檔（12-16 A 查：12-15、12-16 都在，meta 筆數與資料庫一致；Redirect URL 也已含正式網址、workers.dev、預覽 `*-rnhighpass-quiz`）
 - [ ] 3. 手機實機 iOS Safari、Android Chrome 各走一次（使用者，E3-10）
 - [x] 4. **Google 登入對所有人開放**：Google Cloud Console → OAuth 同意畫面（Google Auth Platform → 目標對象）是「正式版／In production」，不是「測試中」（使用者看）（12-16 使用者確認：發布狀態「實際運作中」、使用者類型「外部」）
 - [ ] 5. **12-31 晚上**拿掉 noindex、changelog 只留「正式上線」、多保命網站加連結（見 launch-plan；1-01 公開宣布）
