@@ -46,7 +46,7 @@ After all items are listed, add a coverage table `| 檔案路徑 | 找到幾條 
 - **Severity sorting and cap**: Report at most 40 items per bundle, sorted by severity from highest to lowest (errors that would cause students to miss a nursing exam question come first).
 - **Pagination for long outputs**: If more than 20 items are found, output the top 20 most severe items first, and end with: `尚有 N 條未列出，請輸入「繼續」。` Output the remaining items only after the user replies.
 - **Final summary line**: On the very last line after all items and the coverage table, output: `第 NN 包：本包 X 頁、審了 X 頁、找到 Z 條。`
-- **Escape pipe characters**: If any quoted text in the table (especially 原文) contains a pipe symbol `|`, escape it as `\|` (or replace it with a space) so it does not break the Markdown table columns.
+- **No pipe characters in cells**: Never put a `|` inside any cell. When the original text comes from a table on the page, quote only ONE cell (the cell with the wrong value) as 原文, not the whole row; mention the row label in 建議改成什麼 if needed. Before sending, check that every row of your table has exactly 6 columns.
 
 ## Gotchas
 
