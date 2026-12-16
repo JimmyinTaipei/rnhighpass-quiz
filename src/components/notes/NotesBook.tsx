@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Download, Pin, Plus } from "lucide-react";
@@ -253,15 +253,36 @@ export function NotesBook({
     };
   }, [filter, demo, archivedEmpty, owner, toast, change]);
 
-  useEffect(() => {
-    if (!current || !result || !focusId.current) return;
+  // 只綁定離開的這筆瀏覽紀錄，不在網址留下筆記 ID 或搜尋詞。
+  function rememberOrigin(id: string) {
+    const note = document.getElementById("book-note-" + id);
+    if (!note || filter.text) return;
+    history.replaceState({
+      ...history.state,
+      notesReturn: { id, top: note.getBoundingClientRect().top, url: location.href },
+    }, "");
+  }
+
+  useLayoutEffect(() => {
+    if (!current || !result) return;
+    const saved = history.state?.notesReturn;
+    if (saved) {
+      history.replaceState({ ...history.state, notesReturn: null }, "");
+      if (saved.url === location.href) focusId.current ??= saved.id;
+    }
+    if (!focusId.current) return;
     const note = document.getElementById("book-note-" + focusId.current);
     focusId.current = null;
     if (!note) return;
     const details = note.closest("details");
     if (details) details.open = true;
     note.focus({ preventScroll: true });
-    note.scrollIntoView({ block: "center" });
+    // 資料就緒的同一幀展開並還原相對位置，避免載入中的短頁面限制捲動。
+    if (saved && note.id === "book-note-" + saved.id && saved.top >= 0 && saved.top < innerHeight - 120) {
+      window.scrollBy({ top: note.getBoundingClientRect().top - saved.top, behavior: "instant" });
+    } else {
+      note.scrollIntoView({ block: "center", behavior: "instant" });
+    }
   }, [current, result]);
 
   async function mutate(note: Note, body?: string, meta?: FreeMeta, changeOnly?: MetaChange) {
@@ -724,8 +745,11 @@ export function NotesBook({
                               }
                               if (draftDirty) {
                                 e.preventDefault();
-                                requestLeave(() => router.push(href), "離開目前頁面後，剛才編輯的內容將會遺失");
-                              }
+                                requestLeave(() => {
+                                  rememberOrigin(row.items[0].id);
+                                  router.push(href);
+                                }, "離開目前頁面後，剛才編輯的內容將會遺失");
+                              } else rememberOrigin(row.items[0].id);
                             }}
                           >
                             {row.type === "kb" ? "看原文" : row.type === "table" ? "看表格" : "看題目"}

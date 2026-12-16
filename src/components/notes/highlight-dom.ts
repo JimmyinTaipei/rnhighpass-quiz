@@ -72,7 +72,18 @@ export function locateRange(slug: string, sections: Index, anchor: Anchor) {
 export function sectionPromptInput(article: HTMLElement, id: string, sectionTitle: string) {
   const root = article.querySelector<HTMLElement>(prose + '[data-hl-section="' + CSS.escape(id) + '"]');
   if (!root || root.closest("article") !== article) return;
-  const sectionText = indexSection(root).text;
+  // 收合只會隱藏 DOM。從所屬 section 取出導言和所有層級的子段，排除相鄰章節及嵌入文章。
+  const scope = root.closest("section");
+  const parts = [indexSection(root).text];
+  for (const child of scope?.querySelectorAll<HTMLElement>(prose) ?? []) {
+    if (child === root || child.closest("article") !== article || child.closest(excluded)) continue;
+    const heading = child.closest("section")?.querySelector("[data-kb-heading]");
+    const title = heading && heading.id === child.dataset.hlSection
+      ? heading.querySelector("button[aria-expanded]")?.textContent : undefined;
+    if (title) parts.push(title);
+    parts.push(indexSection(child).text);
+  }
+  const sectionText = parts.filter(Boolean).join("\n");
   if (!sectionText) return;
   const articleTitle = article.querySelector("header h1")?.textContent ?? "";
   return { kind: "kb_section" as const, articleTitle, sectionTitle, sectionText };

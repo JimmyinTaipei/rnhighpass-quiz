@@ -10,7 +10,7 @@ const cases = [
   ["$TXA_2$", "inline"], ["$PGI_2$", "inline"], ["$Ca^{2+}$", "inline"],
   ["$HCO_3^-$", "inline"], ["$PaCO_2$", "inline"], ["$\\frac{1}{2}$", "inline"],
   ["$$K^+ > 5.5$$", "display"], ["NT$300", "text"], ["$300", "text"],
-  ["價格 $5 和 $10", "text"], ["`$x$`", "text"], ["\\$", "escape"],
+  ["價格 $5 和 $10", "text"], ["\\$", "escape"],
   ["$\\frac{1$", "error"], ["$", "text"], ["$ x$", "text"], ["$x $", "text"],
 ] as const;
 
@@ -41,3 +41,10 @@ assert.equal(parseNoteBlocks("**$a*b$**")[0].kind, "line");
 assert.equal(parseNote("**$a*b$**")[0].runs[0].bold, true);
 assert.equal(escapeOutsideMath("$<img>$", t => t.replaceAll("<", "&lt;")), "$&lt;img>$");
 console.log(cases.length, "samples passed");
+
+const wrapped = "`$H^+$`、$CO_2$、`code`";
+assert.equal(serializeNote(parseNote(wrapped)), wrapped);
+assert.equal(notePreview(wrapped), "H^+、CO_2、`code`");
+for (const literal of ["`price $x$`", "`$x$ $y$`", "`$$x$$`", "```\n`$x$`\n```"]) {
+  assert.equal(notePreview(literal), literal);
+}

@@ -73,7 +73,10 @@ export function escapeOutsideMath(text: string, escape: (part: string) => string
 
 // 一次只處理一行。只有成對的星號才套格式；未閉合的符號留在原位。
 // 先取出不支援的行內語法，避免解析連結標籤或程式碼裡的星號。
-function parseRuns(source: string, color?: Color): Run[] {
+// 只在閱讀模式修正 AI 多包的一層反引號，編輯與匯出保留原始 Markdown。
+const codeFormula = new RegExp("^`(" + formula.source + ")`$");
+
+function parseRuns(source: string, color?: Color, reading = false): Run[] {
   const markup =
     /\\([\\*{}-]|#{1,3}(?= )|>(?= )|\d(?=\d{0,8}\. ))|`[^`]*`|!?\[[^\]]*\]\([^)]*\)|<\/?[a-zA-Z][^<>]*>|\{([紅藍綠]|#[\da-fA-F]{6})\|((?:\\.|[^{}\\])+)\}|(\*+)/g;
   const tokens = source.includes("$") ? new RegExp(markup.source + "|(" + formula.source + ")", "g") : markup;
@@ -85,7 +88,10 @@ function parseRuns(source: string, color?: Color): Run[] {
   let pos = 0;
   for (const m of source.matchAll(tokens)) {
     add(source.slice(pos, m.index));
-    if (m[5]) {
+    const wrapped = reading && m[0].startsWith("`$") && !m[0].startsWith("`$$")
+      ? codeFormula.exec(m[0])?.[1] : undefined;
+    if (wrapped) runs.push({ text: wrapped, color, math: "inline" });
+    else if (m[5]) {
       if (m[5] === "\\$") add(m[5]);
       else {
         // 色彩標記的內容會額外跳脫反斜線與大括號。
@@ -93,7 +99,7 @@ function parseRuns(source: string, color?: Color): Run[] {
         runs.push({ text, color, math: text.startsWith("$$") ? "display" : "inline" });
       }
     } else if (m[1]) add(m[1]);
-    else if (m[2] && !color) runs.push(...parseRuns(m[3], m[2] as Color));
+    else if (m[2] && !color) runs.push(...parseRuns(m[3], m[2] as Color, reading));
     else if (m[4] && m[4].length <= 6) {
       let count = m[4].length;
       while (count) {
@@ -193,7 +199,7 @@ function parseTableSeparator(line: string, expectedCols: number): TableAlign[] |
 }
 
 function parseTableCell(cell: string): Run[] {
-  return parseRuns(cell.replace(/<br\s*\/?>/gi, "\n"));
+  return parseRuns(cell.replace(/<br\s*\/?>/gi, "\n"), undefined, true);
 }
 
 /** 閱讀端解析：保留逐行結構，並將標準 Markdown 表格（表頭＋分隔列＋資料列）轉成結構化表格區塊 */
@@ -243,7 +249,7 @@ export function parseNoteBlocks(body: string): NoteBlock[] {
     }
 
     const prefix = raw.match(blockPattern)?.[0] ?? "";
-    blocks.push({ kind: "line", line: { prefix, runs: parseRuns(raw.slice(prefix.length)) } });
+    blocks.push({ kind: "line", line: { prefix, runs: parseRuns(raw.slice(prefix.length), undefined, true) } });
   }
 
   return blocks;

@@ -2,7 +2,7 @@
 
 import { replyCacheKey } from "@/lib/ai/draft-cache";
 import { ask, askPrompt } from "@/lib/ai/gemini";
-import { defaultKbQuestionFor, kbPrompt, kbShortcuts, type KbPromptInput } from "@/lib/ai/kb-prompt";
+import { defaultKbQuestionFor, kbPrompt, kbShortcuts, MAX_SECTION_CHARS, truncateCodePoints, type KbPromptInput } from "@/lib/ai/kb-prompt";
 import { defaultQuestionFor, shortcuts } from "@/lib/ai/prompt";
 import { serializeNote } from "@/lib/notes/format";
 import type { Question } from "@/lib/types";
@@ -26,6 +26,7 @@ export function AskAI({ question, input, ...panel }: Props) {
     );
   }
 
+  const truncated = input.kind === "kb_section" && truncateCodePoints(input.sectionText, MAX_SECTION_CHARS).truncated;
   const table = input.kind === "table";
   const selection = input.kind === "kb_selection" ? input.selection : undefined;
   const detail = input.kind === "kb_selection" ? input.context + "\n" + input.selection : undefined;
@@ -46,7 +47,8 @@ export function AskAI({ question, input, ...panel }: Props) {
         <p className="text-meta text-ink-muted">
           {table
             ? "提供表格標題、來源篇名、整表內容（最多 3,500 字）和你的問題"
-            : "只提供文章與段落標題、這段原文（最多 3,000 字）和你的問題"}
+            : "提供篇名、段落標題、這段原文（含子段落，最多 3,000 字）和你的問題"}
+          {truncated && <strong className="block">段落已截斷，只送出前 3,000 字</strong>}
         </p>
       )}
       unitLabel="次"
