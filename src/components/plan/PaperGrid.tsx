@@ -359,8 +359,9 @@ function PaperCell({
     className: cn(
       "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-btn border px-2 py-1.5 text-meta font-semibold tabular-nums no-underline transition-colors duration-(--dur-fast)",
       FOCUS,
-      isLoggedIn ? CELL_STYLE[state] : "border-line bg-inset text-ink-strong hover:bg-hover",
-      outOfScope && "border-dashed border-ink-muted",
+      outOfScope
+        ? "border-dashed border-ink-muted bg-transparent text-ink-muted hover:bg-hover"
+        : isLoggedIn ? CELL_STYLE[state] : "border-line bg-inset text-ink-strong hover:bg-hover",
       highlighted && "ring-2 ring-blue-deep ring-offset-1",
     ),
   };
