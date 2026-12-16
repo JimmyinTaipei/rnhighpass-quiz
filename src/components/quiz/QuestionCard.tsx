@@ -1,5 +1,6 @@
 "use client";
 
+import { QuestionComments } from "@/components/comments/QuestionComments";
 import { Explanation, ExplanationAskAIButton } from "@/components/notes/NotesProvider";
 import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
@@ -687,6 +688,11 @@ export function QuestionCard({
           )}
           </>}
         </Explanation>
+      )}
+
+      {revealed && viewerReady && !pathname.startsWith("/mock-exam") && (
+        <QuestionComments key={`${question.id}:${viewer.userId}:${guestQuiz}`} target={question.id}
+          user={guestQuiz ? null : viewer.userId} devMode={devMode} />
       )}
 
       {!controlled && !showAll && revealed && (

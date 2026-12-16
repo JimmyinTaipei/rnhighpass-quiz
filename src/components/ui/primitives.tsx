@@ -241,9 +241,9 @@ export function ListCard({ children, label, className }: { children: ReactNode; 
 // ---------- 收合區 ----------
 
 /** 原生 details＋summary。server 元件可用，不需要 JS 就能開合 */
-export function Disclosure({ title, meta, defaultOpen, children, className, id }: { title: ReactNode; meta?: ReactNode; defaultOpen?: boolean; children: ReactNode; className?: string; id?: string }) {
+export function Disclosure({ title, meta, defaultOpen, children, className, id, onToggle }: { onToggle?: ComponentProps<"details">["onToggle"]; title: ReactNode; meta?: ReactNode; defaultOpen?: boolean; children: ReactNode; className?: string; id?: string }) {
   return (
-    <details id={id} open={defaultOpen} className={cn("group", className)}>
+    <details id={id} onToggle={onToggle} open={defaultOpen} className={cn("group", className)}>
       <summary className={cn("flex min-h-(--tap) cursor-pointer list-none items-center gap-2 rounded-btn px-1 [&::-webkit-details-marker]:hidden", FOCUS)}>
         <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted transition-transform duration-(--dur-fast) group-open:rotate-90" />
         <span className="min-w-0 flex-1 text-ui font-semibold text-ink-strong">{title}</span>
