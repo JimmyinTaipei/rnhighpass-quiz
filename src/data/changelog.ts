@@ -42,6 +42,14 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-16-4",
+    date: "2026-12-16",
+    items: [
+      { text: "知識頁與比較表開放「問 AI」：登入並設定自己的 AI 金鑰後，可以針對段落或表格直接提問，回答可存成筆記", href: "/settings#ai" },
+      { text: "網站更新後若舊分頁讀不到新內容，會提示「網站已更新」，按「重新整理」就能繼續" },
+    ],
+  },
+  {
     id: "2026-12-16-3",
     date: "2026-12-16",
     items: [

@@ -48,7 +48,7 @@ export function price(mode: Mode) {
 export const AI_PUBLIC = true;
 export const AI_SCOPE_PUBLIC = {
   question: true,
-  kb: false,
-  table: false,
+  kb: true,
+  table: true,
 } as const;
 export type AiScope = keyof typeof AI_SCOPE_PUBLIC;

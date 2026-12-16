@@ -13,7 +13,7 @@
 ### 出現在哪
 
 - 管理者可用的 DEV 切換
-- 知識頁螢光與選字加入筆記已公開（`NOTES_SCOPE_PUBLIC.highlight = true`，使用者 12-16 決定）；選字與段落「問 AI」仍只供管理員 DEV 驗收（`AI_SCOPE_PUBLIC.kb`／`table` 維持 `false`）
+- 知識頁螢光與選字加入筆記已公開（`NOTES_SCOPE_PUBLIC.highlight = true`，使用者 12-16 決定）；知識頁與表格「問 AI」12-16 使用者決定公開（`AI_SCOPE_PUBLIC.kb`／`table = true`）
 - 主站管理員開啟 DEV 後可在收藏本試用自由筆記及空間管理，也能從題目 AI 回答轉存。不提供自由筆記直接提問
 - 本機預覽頁與元件展示
 - `/dev/stats` 用跨科弱章和五考科錯題樣本預覽科目配色
