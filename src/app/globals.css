@@ -167,6 +167,7 @@
 
   --color-correct-ink: var(--color-correct-text);
   --color-incorrect-ink: var(--color-incorrect-text);
+  --color-incorrect-count: var(--incorrect-count, var(--color-incorrect-text));
   --color-incorrect-strong: var(--color-incorrect-bg-strong);
 }
 
@@ -995,6 +996,7 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   --color-incorrect-bg: #31181C;
   --color-incorrect-bg-strong: #4A2026;
   --color-incorrect-text: #FFD6D8;
+  --incorrect-count: var(--color-incorrect);
   --color-note-red: #FF989E;
   --color-note-blue: #8BC1FF;
   --color-note-green: #78DFA9;
@@ -1146,6 +1148,7 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --color-incorrect-bg: #31181C;
     --color-incorrect-bg-strong: #4A2026;
     --color-incorrect-text: #FFD6D8;
+    --incorrect-count: var(--color-incorrect);
     --color-note-red: #FF989E;
     --color-note-blue: #8BC1FF;
     --color-note-green: #78DFA9;
