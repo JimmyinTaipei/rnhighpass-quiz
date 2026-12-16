@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Node 22+. 只用獨立測試設定檔，使用者手動登入後才連接，不存登入資訊。
- * node scripts/e3-member-check.mjs <本機 CDP port> <步驟>
+ * node scripts/e3-member-check.mjs <本機 CDP port> <步驟> [站點 origin]（或設 E3_BASE_URL）
  * 9.1–9.8、7.1–7.10、guest、3.9 每次選一項。9.2 可能登出，建議最後跑。
  * 測驗、收藏、取消標記會透過 UI 寫入測試帳號。9.1 準備 9.3/4 的資料。
  * 不給步驟可逐行操作，例如 /stats | state 或 off | note | on。Ctrl-D 結束。
@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { createInterface } from "node:readline";
-const base = "https://quiz.rnhighpass.com",
+const base = new URL(process.argv[4] || process.env.E3_BASE_URL || "https://quiz.rnhighpass.com").origin,
   port = Number(process.argv[2]);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw Error("需要獨立 Chrome 的 CDP port");
@@ -124,7 +124,7 @@ function createCdp(wsUrl) {
 }
 const tabs = [];
 async function attach(t) {
-  if (!t) throw Error("未找到正式站");
+  if (!t) throw Error("未找到指定測試站");
   const c = createCdp(t.webSocketDebuggerUrl);
   tabs.push(c);
   await c.ready;

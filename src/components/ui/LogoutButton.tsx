@@ -7,6 +7,7 @@ import { ACCOUNT_CHANGED_REASON } from "@/lib/account-guard";
 import { setAnswerMarks, submitAnswers } from "@/lib/actions";
 import { flushOutbox, readMarkOutbox, readOutbox } from "@/lib/answer-outbox";
 import { AI_CLEANUP_WARNING } from "@/lib/ai/key-store";
+import { logoutAccount } from "@/lib/logout-action";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { broadcastAuthUidChanged } from "@/lib/auth-sync";
 import {
@@ -46,16 +47,8 @@ export function LogoutButton({ userId }: { userId?: string | null }) {
     setSyncError(null);
     const uid = effectiveUid;
     // 先登出，成功了才清本機與廣播；登出失敗（沒網路等）時什麼都不動，維持對話框讓使用者再試
-    let signOutFailed = false;
-    try {
-      const { createClient } = await import("@/lib/supabase");
-      const supabase = createClient();
-      const { error } = await supabase.auth.signOut();
-      signOutFailed = Boolean(error);
-    } catch {
-      signOutFailed = true;
-    }
-    if (signOutFailed) {
+    const signedOut = navigator.onLine && await logoutAccount().catch(() => false);
+    if (!signedOut) {
       setSyncError("登出失敗，請檢查網路後再試");
       setStatus("idle");
       return;
