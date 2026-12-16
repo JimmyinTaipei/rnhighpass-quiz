@@ -42,6 +42,16 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-16",
+    date: "2026-12-16",
+    items: [
+      { text: "作答中打開知識面板再關掉，會回到原本那一題，已選的答案都還在；按一次 Esc 就能收起面板" },
+      { text: "沒有網路時按登出，會提示登出失敗並保持登入，連上網路後再按一次即可" },
+      { text: "收藏本在離線時切換分頁會留在原頁，連上網路後按「重新讀取」；網址指定的系統篩選不會再被清掉", href: "/favorites" },
+      { text: "送出問題回報後，下方「我的回報」會馬上出現剛送出的那一則", href: "/report" },
+    ],
+  },
+  {
     id: "2026-12-15",
     date: "2026-12-15",
     items: [
