@@ -35,3 +35,9 @@
 - 改法：只有離開這次練習的對話框使用既有 lg 尺寸，768px 起橫排靠右，小螢幕直排。
 - 驗證：CDP 量到 768、1024 三顆按鈕的 offsetTop 都是 135px，390 為 135、187、239px，按鈕高均為 44px。完整截圖 run-tCROL5/leave768.jpg、leave1024.jpg、leave390.jpg。
 - 補驗第 2 項：疾病直接 Esc 後仍第 21 題，按瀏覽器返回會出現離開確認，章節另走完整頁再返回仍第 2 題且已選 C。截圖 run-XutTWz/72direct.jpg、72leave.jpg、72fullchapter.jpg。
+
+## 6．模擬考承接說明
+
+- 原因：只指定 zh-TW 語系時，開始與交卷時間仍讀取瀏覽器時區。
+- 改法：兩處共用 formatAdoptionTime，指定 Asia/Taipei。時間戳、承接期限與帳號存檔優先規則不變。
+- 驗證：在隔離設定檔建立 115-3/BM 兩份測試存檔與相符承接代碼，CDP Emulation.setTimezoneOverride 設 UTC 並讀回 UTC。帳號 12/16 01:10 UTC、訪客 12/15 23:15 UTC 正確顯示 12/16 上午 9:10 開始、上午 7:15 交卷。截圖 run-DgmcDV/taipeiUTC.jpg。TZ=UTC 執行 test-mock-exam-guest.ts 15 項通過，含新增的兩個時間檢查。

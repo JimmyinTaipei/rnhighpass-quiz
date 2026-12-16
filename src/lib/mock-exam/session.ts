@@ -523,6 +523,10 @@ export interface ResolvedMockExamSession {
   staleAdoptIntent: boolean;
 }
 
+function formatAdoptionTime(timestamp: number) {
+  return new Date(timestamp).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
+}
+
 /**
  * 決定主站模擬考某份考卷的初始存檔（純讀取、不修改 storage，確保 React StrictMode 安全）：
  * - 未登入（userId 為空或 "guest"）：直接讀 guest scope
@@ -568,13 +572,13 @@ export function resolveSessionForUser(
 
   const requested = adoptNonce && intent?.nonce === adoptNonce && intent.paperSlug === paperSlug &&
     intent.groupId === groupId && guestSession?.startedAt === intent.startedAt && guestSession.finishedAt === intent.finishedAt;
-  const guestTime = requested ? new Date(intent.finishedAt).toLocaleString("zh-TW") : "";
+  const guestTime = requested ? formatAdoptionTime(intent.finishedAt) : "";
   if (userSession) {
     const sameAsGuest = isSameSessionSnapshot(userSession, guestSession);
     return {
       session: userSession,
       ...(adoptNonce && !sameAsGuest ? { adoptionNotice:
-        `帳號已有同卷存檔（${new Date(userSession.startedAt).toLocaleString("zh-TW")} 開始），剛考的那場${guestTime ? "（" + guestTime + " 交卷）" : ""}沒有承接。目前顯示的是帳號存檔，可在這台裝置登出後開啟同卷查看訪客成績` } : {}),
+        `帳號已有同卷存檔（${formatAdoptionTime(userSession.startedAt)} 開始），剛考的那場${guestTime ? "（" + guestTime + " 交卷）" : ""}沒有承接。目前顯示的是帳號存檔，可在這台裝置登出後開啟同卷查看訪客成績` } : {}),
       adoptedFromGuest: sameAsGuest,
       pendingGuestAdoption: null,
       staleAdoptIntent: rawIntentPresent,
