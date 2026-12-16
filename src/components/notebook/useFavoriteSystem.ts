@@ -1,7 +1,6 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 
 // 只更新目前頁籤的網址，不重新載入收藏資料。
 function replaceSystem(key: string) {
@@ -13,9 +12,7 @@ function replaceSystem(key: string) {
 
 export function useFavoriteSystem(sections: readonly { key: string }[]) {
   const requested = useSearchParams().get("sys") ?? "";
+  // 跨分頁新增的分類可能還不在本分頁快取。僅回退顯示，不清除網址，等清單同步後重新比對。
   const value = sections.some((s) => s.key === requested) ? requested : "";
-  useEffect(() => {
-    if (requested && !value) replaceSystem("");
-  }, [requested, value]);
   return [value, replaceSystem] as const;
 }

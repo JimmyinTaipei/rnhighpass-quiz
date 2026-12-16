@@ -490,6 +490,18 @@ async function main() {
     saveSession("115-3", "BM", userInProgress, "user-a", store);
     saveSession("115-3", "BM", guestFinished, GUEST_STORAGE_SCOPE, store);
 
+    const nonce = createAdoptNonce();
+    saveAdoptIntent({
+      paperSlug: "115-3", groupId: "BM", nonce, createdAt: NOW,
+      startedAt: guestFinished.startedAt, finishedAt: guestFinished.finishedAt!,
+    }, store);
+    const { adoptionNotice } = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", {
+      storage: store, now: NOW, adoptNonce: nonce,
+    });
+    const taipei = (time: number) => new Date(time).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" });
+    assert.ok(adoptionNotice?.includes(taipei(userInProgress.startedAt) + " 開始"));
+    assert.ok(adoptionNotice?.includes(taipei(guestFinished.finishedAt!) + " 交卷"));
+
     const res = resolveSessionForUser("115-3", "BM", bmQuestions, "user-a", { storage: store, now: NOW });
     assert.equal(res.adoptedFromGuest, false);
     assert.equal(res.pendingGuestAdoption, null);

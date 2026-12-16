@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 import { BackButton } from "@/components/shell/TitleBack";
 
 interface ReadingFrameProps {
@@ -15,11 +15,13 @@ interface ReadingFrameProps {
  *
  * 之所以是 client component：chapters/layout.tsx 同時罩住閱讀頁與
  * /chapters/<id>/quiz，而測驗頁是全版的單欄介面，不要側邊欄、也不要外框的
- * 內距(它自己的 <main> 已經有了)。layout 讀不到 pathname，所以判斷放這裡。
+ * 內距(它自己的 <main> 已經有了)。疾病頁同理。
  */
 export function ReadingFrame({ sidebar, children, bare = false }: ReadingFrameProps) {
-  const pathname = usePathname();
-  if (pathname.endsWith("/quiz")) return <>{children}</>;
+  // 只看 children 的 [chapterId]/quiz 或 [tag]/quiz。平行的 @panel 開啟時
+  // pathname 會改成 /k/...，切換外框會重掛作答元件，還會在面板上再推一次 quizGuard。
+  const segments = useSelectedLayoutSegments();
+  if (segments[1] === "quiz") return <>{children}</>;
 
   // 2026-12-04 跟知識頁(ArticleShell)同一套欄位：目錄＋內容兩欄；夠寬時內容欄固定寬度放在正中央，
   // 目錄靠在內容左邊(第三欄留白與第一欄對稱)。

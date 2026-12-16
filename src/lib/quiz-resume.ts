@@ -544,7 +544,7 @@ export function readResumableQuizSnapshot(userId: string | null): ResumableQuizS
 
 /** 還原選項排列陣列對照表（供 ChapterQuizRunner 同步初始化） */
 export function buildOptionOrdersMap(
-  session: ResumableQuizSession,
+  session: Pick<ResumableQuizSession, "questionIds" | "optionOrders">,
 ): Record<string, OptionKey[]> {
   const out: Record<string, OptionKey[]> = {};
   for (let i = 0; i < session.questionIds.length; i++) {

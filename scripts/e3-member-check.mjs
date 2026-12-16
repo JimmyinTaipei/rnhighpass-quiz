@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Node 22+. 只用獨立測試設定檔，使用者手動登入後才連接，不存登入資訊。
- * node scripts/e3-member-check.mjs <本機 CDP port> <步驟>
+ * node scripts/e3-member-check.mjs <本機 CDP port> <步驟> [站點 origin]（或設 E3_BASE_URL）
  * 9.1–9.8、7.1–7.10、guest、3.9 每次選一項。9.2 可能登出，建議最後跑。
  * 測驗、收藏、取消標記會透過 UI 寫入測試帳號。9.1 準備 9.3/4 的資料。
  * 不給步驟可逐行操作，例如 /stats | state 或 off | note | on。Ctrl-D 結束。
@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { createInterface } from "node:readline";
-const base = "https://quiz.rnhighpass.com",
+const base = new URL(process.argv[4] || process.env.E3_BASE_URL || "https://quiz.rnhighpass.com").origin,
   port = Number(process.argv[2]);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw Error("需要獨立 Chrome 的 CDP port");
@@ -124,7 +124,7 @@ function createCdp(wsUrl) {
 }
 const tabs = [];
 async function attach(t) {
-  if (!t) throw Error("未找到正式站");
+  if (!t) throw Error("未找到指定測試站");
   const c = createCdp(t.webSocketDebuggerUrl);
   tabs.push(c);
   await c.ready;
@@ -579,12 +579,15 @@ async function suite(id) {
   }
   if (id === "9.8") {
     await runCase("/favorites | off | link /favorites?tab=notes | wait 2300");
-    if (await c.evalJs("location.protocol==='chrome-error:'"))
+    if (await c.evalJs("location.protocol==='chrome-error:'")) {
       await runCase("screen 98error");
-    else await runCase("note | shot 98off");
-    await runCase(
-      "on | /favorites?tab=notes | wait 1800 | click ^空間管理$ | off | note | shot 98space",
-    );
+      throw Error("退回 Chrome 斷線頁");
+    }
+    await runCase("note | shot 98off | click ^重新讀取$");
+    await check("離線仍停在原頁", `location.pathname==='/favorites' && !location.search && main.innerText.includes('目前離線')`);
+    await runCase("on | click ^重新讀取$ | wait 2600 | shot 98notes");
+    await check("重試進入筆記", `location.search==='?tab=notes' && !main.innerText.includes('目前離線')`);
+    await runCase("click ^空間管理$ | off | note | shot 98space");
     if (await js(`btn.some(e=>lab(e).startsWith('先匯出全部')&&!e.disabled)`))
       await runCase(
         "click ^先匯出全部 | wait 1300 | msg 匯出失敗|重新匯出 | shot 98export",
@@ -604,18 +607,42 @@ async function suite(id) {
     );
   }
   if (id === "7.2") {
-    await runCase(quiz + String.raw` | jump 2 | click ^C\s*選項`);
-    await detail();
-    await runCase(
-      "msg 尚有 | shot 72jumpBefore | link /k/delirium | wait 2800 | state | esc | wait 1800 | state | shot 72jump1",
-    );
-    if (await js("location.pathname==='/k/delirium'"))
-      await runCase("esc | wait 1800");
-    await runCase("msg 尚有 | shot 72jump2");
-    return check(
-      "第 2 題及進度",
-      `main.innerText.includes('第 2/11 題 · 尚有 10 題未答')`,
-    );
+    // 疾病題序隨機，先找有相關知識頁的指定題，再作答一次。
+    for (const [path, source, href, name] of [
+      [quiz, "105-1-內外-9", "/k/delirium", "72chapter"],
+      ["/diseases/肥胖/quiz", "112-3-精社-44", "/k/child-growth-development", "72disease"],
+    ]) {
+      await runCase(path);
+      if (path === quiz) await runCase("jump 2");
+      else {
+        const count = await js("main.querySelector('select[aria-label^=跳到]').length");
+        for (let i = 1; i < count; i++) {
+          if (await js(`main.innerText.includes('${source}')`)) break;
+          await runCase("jump " + (i + 1));
+        }
+      }
+      await check(source, `main.innerText.includes('${source}')`);
+      await runCase(String.raw`click ^C\s*選項`);
+      await detail();
+      const snapshot = `JSON.stringify([location.href,main.querySelector('select[aria-label^=跳到]')?.ariaLabel,
+        all('main [role=radio]').map(e=>[lab(e),e.ariaChecked])])`;
+      const before = await js(snapshot);
+      await check("已選 C", "all('main [role=radio]')[2]?.ariaChecked==='true'");
+      await runCase("msg 尚有 | shot " + name + "Before | link " + href + " | wait 3200");
+      const panel = `location.pathname==='${href}' && all('[role=dialog]').length===1 && !history.state?.quizGuard`;
+      await check("打開面板", panel);
+      await shot(name + "Panel");
+      if (path !== quiz) {
+        await runCase("click 完整頁面 | wait 3200");
+        await check("完整頁面", "location.pathname.startsWith('/learn/')");
+        await runCase("back | wait 900");
+        await check("回到面板", panel);
+      }
+      await runCase("esc | wait 1500 | msg 尚有 | shot " + name + "After");
+      await check("一次 Esc 回到原題、進度與選項不變",
+        `!all('[role=dialog]').length && history.state?.quizGuard && main.innerText.includes('${source}') && ${snapshot}===${JSON.stringify(before)}`);
+    }
+    return;
   }
   if (id === "7.3") {
     await runCase(
@@ -663,12 +690,17 @@ async function suite(id) {
   if (id === "7.8") {
     await runCase("/favorites?tab=knowledge | wait 1200 | shot 78before");
     await check("需尚未收藏心臟血管", `!main.innerText.includes('心臟血管')`);
+    await runCase("new /learn/heart-failure");
+    for (let i = 0; i < 40; i++) {
+      if (await js("btn.some(e=>lab(e)==='收藏這一頁'&&!e.disabled)")) break;
+      await wait(250);
+    }
     await runCase(
-      "new /learn/heart-failure | wait 1800 | click ^收藏這一頁$ | wait 1500 | tab 0 | /favorites?tab=knowledge&sys=cardiovascular | wait 1600 | shot 78after",
+      "click ^收藏這一頁$ | wait 1500 | tab 0 | /favorites?tab=knowledge&sys=cardiovascular | wait 1600 | shot 78after",
     );
     return check(
       "篩選保留",
-      `location.search.includes('sys=cardiovascular')&&main.innerText.includes('系統：心臟血管')`,
+      `location.search.includes('sys=cardiovascular')&&main.innerText.includes('系統：心臟血管')&&main.innerText.includes('心衰竭')`,
     );
   }
   if (id === "7.9")
