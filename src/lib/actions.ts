@@ -824,6 +824,8 @@ export async function submitReport(input: {
     }
     return { ok: false, reason: "送出失敗，請稍後再試" };
   }
+  // 只有問題回報頁下方有「我的回報」。沿用本次 action 更新清單，題目等彈窗不重抓。
+  if (path?.split("?")[0] === "/report") refresh();
   return { ok: true };
 }
 
