@@ -224,7 +224,7 @@ function buildHtml(iconDataUrl) {
           <span class="eyebrow-dot"></span>
           <span>護理師國考線上刷題與整理</span>
         </div>
-        <h1 class="headline">多保命 護理國考題庫</h1>
+        <h1 class="headline">多保命 護理測驗網</h1>
         <p class="subtitle">分章歷屆考題・知識庫重點整理・比較表與線上測驗</p>
         <div class="pills">
           <span class="pill pill-bm">基礎醫學</span>
