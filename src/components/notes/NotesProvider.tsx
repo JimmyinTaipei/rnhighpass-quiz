@@ -28,6 +28,11 @@ import type { Usage } from "@/lib/notes/quota";
 
 const QuestionNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
 
+const QuestionComments = dynamic(() => import("@/components/comments/QuestionComments").then(m => m.QuestionComments),
+  { loading: () => <p>讀取留言中…</p> });
+const noSubscription = () => () => {};
+const emptySnapshot = () => 0;
+
 type Preview = { state: string; notes: Note[]; usage: Usage };
 type Page = { type: "kb" | "table"; id: string };
 
@@ -217,19 +222,25 @@ export function Explanation({
   revealed = true,
   questionId,
   question,
+  revealFromBook,
+  commentUser,
   onDirtyChange,
   children,
 }: {
   revealed?: boolean;
   questionId: string;
   question?: Question;
+  revealFromBook?: (value: boolean) => void;
+  commentUser?: string | null;
   onDirtyChange?: (dirty: boolean) => void;
   children: ReactNode;
 }) {
-  const store = useContext(Context);
-  if (!store) return revealed ? children : null;
+  const notes = useContext(Context);
+  // 開放訪客閱讀時只有詳解與留言。未開放時保留原有的筆記登入提示。
+  const store = commentUser === null && notes?.owner === "guest" ? null : notes;
+  if (!store && commentUser === undefined) return revealed ? children : null;
   return (
-    <Panels revealed={revealed} key={store.owner + questionId} store={store} id={questionId} question={question} onDirtyChange={onDirtyChange}>
+    <Panels revealed={revealed} key={(store?.owner ?? "guest") + questionId} revealFromBook={revealFromBook} commentUser={commentUser} store={store} id={questionId} question={question} onDirtyChange={onDirtyChange}>
       {children}
     </Panels>
   );
@@ -240,18 +251,23 @@ function Panels({
   store,
   id,
   question,
+  revealFromBook,
+  commentUser,
   onDirtyChange,
   children,
 }: {
   revealed: boolean;
-  store: Store;
+  store: Store | null;
   question?: Question;
   id: string;
+  revealFromBook?: (value: boolean) => void;
+  commentUser?: string | null;
   onDirtyChange?: (dirty: boolean) => void;
   children: ReactNode;
 }) {
   const prefix = useId();
-  const [tab, setTab] = useState(store.preview?.state && store.preview.state !== "quiz" ? "notes" : "answer");
+  const [tab, setTab] = useState(store?.preview?.state && store.preview.state !== "quiz" ? "notes" : "answer");
+  const [commentsOpened, setCommentsOpened] = useState(false);
   const [opened, setOpened] = useState(tab === "notes");
   const [aiOpenSeq, setAiOpenSeq] = useState(0);
   const openAskAI = useCallback(() => {
@@ -259,35 +275,41 @@ function Panels({
     setOpened(true);
     setAiOpenSeq((n) => n + 1);
   }, []);
-  const canOpenAi = Boolean(question && !store.preview && store.owner !== "guest");
-  useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot);
+  const canOpenAi = Boolean(question && store && !store.preview && store.owner !== "guest");
+  useSyncExternalStore(store?.subscribe ?? noSubscription, store?.snapshot ?? emptySnapshot, emptySnapshot);
   useEffect(() => {
-    if (revealed && store.owner !== "guest") void store.start().catch(() => {});
+    if (revealed && store && store.owner !== "guest") void store.start().catch(() => {});
   }, [store, revealed]);
   useEffect(() => {
-    if (store.preview || store.owner === "guest") return;
+    if (!store || store.preview || store.owner === "guest") return;
     const frame = requestAnimationFrame(() => {
-      if (!takeNoteReturn("question", value => value === id)) return;
+      const from = new URLSearchParams(location.search).get("returnTo");
+      const fromBook = location.hash === "#q-" + id && from?.startsWith("/favorites?") &&
+        new URL(from, location.origin).searchParams.get("tab") === "notes";
+      if (!takeNoteReturn("question", value => value === id) && !fromBook) return;
+      if (fromBook) revealFromBook?.(true);
       setTab("notes");
       setOpened(true);
       document.getElementById("q-" + id)?.scrollIntoView();
     });
     return () => cancelAnimationFrame(frame);
-  }, [store, id]);
+  }, [store, id, revealFromBook]);
+  const active = tab === "comments" && commentUser === undefined ? "answer" : tab;
   if (!revealed && !opened) return null;
   return (
     <>
       {revealed && <Tabs
         label="題目內容"
         idPrefix={prefix}
-        value={tab}
+        value={active}
         onChange={(value) => {
           setTab(value);
+          if (value === "comments") setCommentsOpened(true);
           if (value === "notes") setOpened(true);
         }}
         tabs={[
           { value: "answer", label: "詳解" },
-          {
+          ...(store ? [{
             value: "notes",
             label: (
               <>
@@ -300,15 +322,16 @@ function Panels({
                 )}
               </>
             ),
-          },
+          }] : []),
+          ...(commentUser !== undefined ? [{ value: "comments", label: "留言" }] : []),
         ]}
       />}
-      <div role="tabpanel" aria-labelledby={prefix + "-answer"} hidden={tab !== "answer"}>
+      <div role="tabpanel" aria-labelledby={prefix + "-answer"} hidden={active !== "answer"}>
         <AskAIActionContext.Provider value={canOpenAi ? openAskAI : null}>
           {children}
         </AskAIActionContext.Provider>
       </div>
-      {opened && (
+      {opened && store && (
         <div role={revealed ? "tabpanel" : "region"} aria-label={revealed ? undefined : "題目筆記"} aria-labelledby={revealed ? prefix + "-notes" : undefined} hidden={tab !== "notes"}>
           <QuestionNotes
             store={store}
@@ -317,6 +340,11 @@ function Panels({
             openAiSignal={aiOpenSeq}
             onDirtyChange={onDirtyChange}
           />
+        </div>
+      )}
+      {revealed && commentsOpened && commentUser !== undefined && (
+        <div role="tabpanel" aria-labelledby={prefix + "-comments"} hidden={active !== "comments"}>
+          <QuestionComments key={commentUser ?? "guest"} target={id} user={commentUser} active={active === "comments"} />
         </div>
       )}
     </>

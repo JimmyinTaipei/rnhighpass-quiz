@@ -3,8 +3,9 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
-import { LayoutDashboard, Inbox, LineChart, Palette, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
-import { IconButton, Spinner } from "@/components/ui/primitives";
+import { MessageSquare, Inbox, LineChart, Palette, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
+import { useReviewCounts } from "@/components/admin/review-counts";
+import { Badge, IconButton, Spinner } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { markSearchDirectEntry } from "@/lib/nav-history";
 import {
@@ -18,8 +19,8 @@ import {
 const DEV_ITEMS: Pick<NavItem, "href" | "label" | "icon">[] = [
   { href: "/admin/analytics", label: "使用統計", icon: LineChart },
   { href: "/admin/reports", label: "回報管理", icon: Inbox },
+  { href: "/admin/comments", label: "留言管理", icon: MessageSquare },
   { href: "/admin/ui", label: "UI 對照庫", icon: Palette },
-  { href: "/admin", label: "管理首頁", icon: LayoutDashboard },
 ];
 
 /** 閱讀類頁面：側邊欄預設收成圖示列，把寬度讓給內容(iPad Notes 的做法) */
@@ -73,7 +74,8 @@ interface AppSidebarProps {
 /** lg 以上可切換圖示列和展開側欄，閱讀與一般頁分開記憶。 */
 export function AppSidebar({ account }: AppSidebarProps) {
   const pathname = usePagePathname();
-  const { devMode } = useViewer();
+  const { admin, devMode, userId } = useViewer();
+  const counts = useReviewCounts(admin && devMode ? userId : null, pathname);
   const reading = isReadingPath(pathname);
   const kind = reading ? "reading" : "normal";
   const [prefs, setPrefs] = useState<Record<string, boolean | null>>({ reading: null, normal: null });
@@ -133,6 +135,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
           pathname={effectivePath}
           pendingHref={pendingHref}
           onSelectHref={handleSelectHref}
+          counts={counts}
           devMode={devMode}
           account={account}
           onToggle={toggle}
@@ -172,6 +175,7 @@ function SidebarBody({
   pendingHref,
   onSelectHref,
   devMode,
+  counts,
   account,
   onToggle,
 }: {
@@ -182,6 +186,7 @@ function SidebarBody({
   pendingHref: string | null;
   onSelectHref: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;
   devMode: boolean;
+  counts: Record<string, number | null> | null;
   account: React.ReactNode;
   onToggle: () => void;
 }) {
@@ -205,7 +210,7 @@ function SidebarBody({
         </Link>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-0 min-[1180px]:gap-0.5 overflow-y-auto no-scrollbar pb-1">
+      <div className="flex min-h-0 flex-1 flex-col gap-0 min-[1180px]:gap-0.5 overflow-y-auto pb-3">
         {NAV_SECTIONS.map((s) =>
           s.items.length === 0 ? (
             <SidebarLink
@@ -229,7 +234,7 @@ function SidebarBody({
         )}
 
         {devMode && (
-          <div className="mt-3">
+          <div className="mt-2 shrink-0">
             <div className={`${showWhen(expanded, "block")} mb-1 px-3`}>
               <p
                 title="編輯後要把修改拉回題庫並部署才會生效"
@@ -247,6 +252,7 @@ function SidebarBody({
               {DEV_ITEMS.map((item) => (
                 <SidebarLink
                   key={item.href}
+                  count={counts?.[item.href]}
                   item={item}
                   active={activeDevHref === item.href}
                   loading={pendingHref === item.href}
@@ -316,12 +322,14 @@ function SidebarGroup({
 function SidebarLink({
   item,
   active,
+  count,
   loading = false,
   onSelect,
   expanded,
 }: {
   item: Pick<NavItem, "href" | "label" | "icon">;
   active: boolean;
+  count?: number | null;
   loading?: boolean;
   onSelect: (href: string, e: MouseEvent<HTMLAnchorElement>) => void;
   expanded: Expanded;
@@ -336,10 +344,10 @@ function SidebarLink({
         if (item.href === "/search") markSearchDirectEntry();
         onSelect(item.href, e);
       }}
-      title={item.label}
+      title={count ? `${item.label}（${count}）` : item.label}
       aria-current={active ? "page" : undefined}
       aria-busy={showLoading || undefined}
-      className={`flex items-center gap-3 rounded-btn px-3 py-1 min-[1180px]:py-1.5 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
+      className={`relative flex items-center gap-3 rounded-btn px-3 py-1 min-[1180px]:py-1.5 text-ui transition-colors active:scale-[0.98] motion-reduce:transition-none ${row} ${
         active ? "bg-blue-light font-semibold text-blue-ink" : "text-ink hover:bg-hover hover:text-blue-deep"
       }`}
     >
@@ -353,6 +361,9 @@ function SidebarLink({
       <span className={`${showWhen(expanded)} truncate`}>
         {showLoading ? `${item.label}（載入中…）` : item.label}
       </span>
+      {!!count && <span className={expanded === "lg" ? "ml-auto" : "absolute top-0 right-0"}>
+        <Badge tone="blue">{count}</Badge>
+      </span>}
     </Link>
   );
 }
