@@ -42,6 +42,15 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-16-3",
+    date: "2026-12-16",
+    items: [
+      { text: "知識頁開放螢光筆：登入後選取正文可以畫四種顏色的螢光，或把選取的句子加進筆記，換裝置也看得到", href: "/learn" },
+      { text: "收藏本筆記按「看原文」再返回，會回到原本那一則，並保持展開", href: "/favorites?tab=notes" },
+      { text: "AI 回答與筆記裡的化學式（例如 CO₂、HCO₃⁻）顯示更穩定" },
+    ],
+  },
+  {
     id: "2026-12-16-2",
     date: "2026-12-16",
     items: [
