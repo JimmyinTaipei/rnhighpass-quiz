@@ -1,6 +1,7 @@
 "use client";
 
 import { ProgressBar } from "@/components/ui/primitives";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAnswerProgress } from "@/lib/quiz-index";
 import { useShowOverallProgress } from "@/lib/use-overall-progress";
@@ -29,7 +30,8 @@ export function ProgressMeter({
   reserveSpace?: boolean;
   className?: string;
 }) {
-  const showOverallProgress = useShowOverallProgress();
+  const { loggedIn } = useViewer();
+  const showOverallProgress = useShowOverallProgress() && loggedIn;
   const progress = useAnswerProgress(showOverallProgress);
   if (total === 0) return null;
   if (!showOverallProgress || !progress) {
