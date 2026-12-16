@@ -11,6 +11,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `export * from "./src/lib/comments/actions";
       export * from "./src/app/(site)/api/admin/comments/route";
+      export {reviewCount} from "./src/lib/comments/repo";
       export {clearMyNotes} from "./src/lib/notes/db";`,
     resolveDir: process.cwd(),
   },
@@ -38,6 +39,7 @@ function setup(open = true) {
     prepare(text) {
       const query = (...args) => ({
         bind: query,
+        first: async () => sql.prepare(text).get(...args),
         all: async () => ({ success: true, results: sql.prepare(text).all(...args) }),
       });
       return query();
@@ -57,7 +59,7 @@ function setup(open = true) {
     method: "POST", headers: { origin: source, "Content-Type": "application/json" },
     body: JSON.stringify({ action, ids, body }),
   }));
-  return { session, get, post, ...api };
+  return { session, get, post, sql, db, ...api };
 }
 
 test("DEV 開關與管理 API 的讀寫授權", async () => {
@@ -124,4 +126,140 @@ test("字數、刪除後仍限流、台灣跨日和一分鐘邊界", async t => 
   assert.equal((await env.addComment(q, "內容", "author")).ok, false);
   now++;
   assert((await env.addComment(q, "內容", "author")).ok);
+});
+
+async function published(env, owner, target = q, kind = "question") {
+  env.session.user = { id: owner };
+  assert((await env.addComment(target, "內容", owner, kind)).ok);
+  const { id } = (await env.getComments(target, owner)).items.find(row => row.mine);
+  env.session.dev = true;
+  assert.equal((await (await env.post("approved", [id])).json()).changed, 1);
+  env.session.dev = false;
+  return id;
+}
+
+test("類型、排序、按讚與取消、精選及未回覆篩選", async t => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => ++now);
+  const env = setup();
+  assert.equal((await env.addComment(q, "內容", "author", "toString")).ok, false);
+  const a = await published(env, "first", q, "erratum");
+  const b = await published(env, "second", q, "supplement");
+  const c = await published(env, "third");
+  const list = async () => (await env.getComments(q, null)).items.map(item => item.id);
+  assert.deepEqual(await list(), [c, b, a]);
+  assert.equal((await env.voteComment(c, true, "third")).ok, false);
+  assert.equal((await env.voteComment(a, true, "first")).ok, false);
+  assert((await env.voteComment(a, true, "third")).ok);
+  await env.voteComment(a, true, "third");
+  const [voted] = (await env.getComments(q, "third")).items;
+  assert.equal(voted.votes, 1);
+  assert.equal(voted.voted, true);
+  assert.deepEqual(await list(), [a, c, b]);
+  env.session.dev = true;
+  assert.equal((await env.get("?kind=bad")).status, 400);
+  await env.post("pin", [b]);
+  assert.deepEqual(await list(), [b, a, c]);
+  await env.post("unpin", [b]);
+  assert.deepEqual(await list(), [a, c, b]);
+  assert((await env.voteComment(a, false, "third")).ok);
+  assert.deepEqual(await list(), [c, b, a]);
+  assert.equal((await (await env.get("?status=approved&kind=erratum")).json()).items[0].id, a);
+  await env.post("reply", [a], "站長回覆");
+  assert.equal((await (await env.get("?status=approved&unanswered=1")).json()).total, 2);
+});
+
+test("檢舉去重、原因彙整、維持公開、下架與待處理計數", async () => {
+  const env = setup();
+  const a = await published(env, "first");
+  assert.equal((await env.flagComment(a, "other", "first")).ok, false);
+  for (const id of ["second", "third", "fourth"]) {
+    env.session.user = { id };
+    assert.equal((await env.flagComment(a, "invalid", id)).ok, false);
+    assert((await env.flagComment(a, id === "second" ? "incorrect" : "other", id)).ok);
+    assert.equal((await env.flagComment(a, "other", id)).ok, false);
+  }
+  assert((await env.addComment(q, "待審", "fourth")).ok);
+  assert.equal(await env.reviewCount(env.db), 2);
+  const result = await env.getComments(q, null);
+  assert.equal(result.items.length, 1);
+  assert.doesNotMatch(JSON.stringify(result), /first|second|third|fourth|email|user_id|incorrect|other/);
+  env.session.dev = true;
+  const flags = async () => (await env.get("?status=flagged")).json();
+  assert.deepEqual((await flags()).items[0].flags, { incorrect: 1, other: 2 });
+  assert.equal((await (await env.post("keep", [a])).json()).changed, 1);
+  assert.equal((await flags()).total, 0);
+  assert.equal((await env.getComments(q, null)).items.length, 1);
+  assert.equal((await env.flagComment(a, "other", "fourth")).ok, false);
+  env.session.user = { id: "fifth" };
+  assert((await env.flagComment(a, "inappropriate", "fifth")).ok);
+  assert((await env.voteComment(a, true, "fifth")).ok);
+  await env.post("deleted", [a]);
+  assert.equal(await env.reviewCount(env.db), 1);
+  assert.deepEqual((await env.getComments(q, null)).items, []);
+  for (const table of ["comment_votes", "comment_flags"]) assert.equal(env.sql.prepare("SELECT * FROM " + table).all().length, 0);
+  assert.equal((await env.flagComment(a, "other", "fifth")).ok, false);
+  assert.equal((await env.voteComment(a, true, "fifth")).ok, false);
+});
+
+test("每日上限含已處理與已刪除，台灣午夜重設", async t => {
+  let now = Date.parse("2026-12-16T15:59:59Z");
+  t.mock.method(Date, "now", () => now);
+  const env = setup();
+  for (let i = 1; i <= 21; i++) {
+    const id = await published(env, "author" + i, "105-1_BM_" + String(i).padStart(3, "0"));
+    env.session.user = { id: "reader" };
+    assert.equal((await env.flagComment(id, "incorrect", "reader")).ok, i <= 20);
+    if (i === 21) {
+      now += 1000;
+      assert((await env.flagComment(id, "incorrect", "reader")).ok);
+    }
+    env.session.dev = true;
+    await env.post(i % 2 ? "deleted" : "keep", [id]);
+  }
+});
+
+test("本人通知、點列表、編輯重現、舊版本隔離及開分頁已讀", async () => {
+  const env = setup();
+  const id = await published(env, "author");
+  env.session.dev = true;
+  const notices = async () => (await env.getReplyNotices("author")).items;
+  await env.post("reply", [id], "初版");
+  const [notice] = await notices();
+  assert.equal(notice.summary, "初版");
+  env.session.user = { id: "other" };
+  assert.equal((await env.getReplyNotices("author")).ok, false);
+  assert.deepEqual((await env.getReplyNotices("other")).items, []);
+  await env.readReply(id, notice.reply_at, "other");
+  await env.getComments(q, "other");
+  env.session.user = { id: "author" };
+  assert.equal((await notices()).length, 1);
+  await env.readReply(id, notice.reply_at, "author");
+  assert.deepEqual(await notices(), []);
+  await env.post("reply", [id], "改過");
+  await env.readReply(id, notice.reply_at, "author");
+  assert.equal((await notices())[0].summary, "改過");
+  await env.getComments(q, "author");
+  assert.deepEqual(await notices(), []);
+});
+
+test("自刪與清除所有紀錄：雙向清除，第三人互動保留", async () => {
+  const env = setup();
+  const a = await published(env, "a");
+  const b = await published(env, "b");
+  const c = await published(env, "c");
+  for (const [user, id] of [["a", b], ["b", a], ["c", b], ["b", c]]) {
+    env.session.user = { id: user };
+    assert((await env.voteComment(id, true, user)).ok);
+    assert((await env.flagComment(id, "other", user)).ok);
+  }
+  env.session.user = { id: "c" };
+  assert((await env.deleteComment(c, "c")).ok);
+  assert((await env.clearMyNotes("a")).ok);
+  for (const table of ["comment_votes", "comment_flags"]) {
+    assert.deepEqual(env.sql.prepare("SELECT * FROM " + table).all().map(row => [row.user_id, row.comment_id]), [["c", b]]);
+  }
+  for (const table of ["comments", "comment_flag_usage"]) {
+    assert.equal(env.sql.prepare("SELECT * FROM " + table + " WHERE user_id = 'a'").all().length, 0);
+  }
 });
