@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { refreshReviewCounts } from "@/components/admin/review-counts";
 import { PageHeader } from "@/components/ui/page";
-import { Badge, Button, Card, Checkbox, Chip, EmptyState, LinkButton, SearchField, Spinner, Textarea } from "@/components/ui/primitives";
+import { Badge, Button, Card, Checkbox, Chip, EmptyState, LinkButton, SearchField, Select, Spinner, Textarea } from "@/components/ui/primitives";
 import { Dialog } from "@/components/ui/overlays";
 import { chainPaperHref } from "@/lib/chain-store";
-import { PAGE_SIZE, statuses, type ReviewPage, type Status } from "@/lib/comments/config";
+import { PAGE_SIZE, kinds, reasons, statuses, type Reason, type ReviewPage, type Status } from "@/lib/comments/config";
 
 const endpoint = "/api/admin/comments";
-type Action = "approved" | "rejected" | "deleted" | "reply";
+type Action = "approved" | "rejected" | "deleted" | "reply" | "keep" | "pin" | "unpin";
 
 export function CommentReview() {
   const [status, setStatus] = useState<Status>("pending");
+  const [kind, setKind] = useState("");
+  const [unanswered, setUnanswered] = useState(false);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [data, setData] = useState<ReviewPage | null>(null);
@@ -38,7 +41,8 @@ export function CommentReview() {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const params = new URLSearchParams({ status, q: query.trim(), page: String(page) });
+        const params = new URLSearchParams({ status, kind, q: query.trim(), page: String(page) });
+        if (status === "approved" && unanswered) params.set("unanswered", "1");
         const response = await fetch(`${endpoint}?${params}`, { signal: controller.signal, cache: "no-store" });
         if (!response.ok) throw Error();
         const result: ReviewPage = await response.json();
@@ -50,7 +54,7 @@ export function CommentReview() {
       }
     }, query ? 250 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [status, query, page, revision]);
+  }, [status, kind, unanswered, query, page, revision]);
 
   async function act(action: Action, ids: string[]) {
     setBusy(true);
@@ -64,6 +68,7 @@ export function CommentReview() {
       });
       if (!res.ok) throw Error();
       const { changed } = await res.json();
+      refreshReviewCounts();
       reset(page);
       setMessage(changed === ids.length ? (action === "reply" ? "已儲存回覆" : `已更新 ${changed} 則留言`)
         : `已更新 ${changed} 則，其他留言狀態已變更，請重新確認`);
@@ -84,6 +89,7 @@ export function CommentReview() {
     );
   }
 
+  const filtered = query || kind || unanswered;
   return (
     <>
       <PageHeader title="留言管理" actions={data && <Badge tone="blue">待審 {data.pending} 則</Badge>} />
@@ -91,9 +97,16 @@ export function CommentReview() {
         <div className="flex flex-wrap gap-2">
           {(Object.keys(statuses) as Status[]).map(key => (
             <Chip key={key} selected={key === status} onToggle={() => {
-              if (!busy && key !== status) { setStatus(key); reset(); }
+              if (!busy && key !== status) { setStatus(key); setUnanswered(false); reset(); }
             }}>{statuses[key]}</Chip>
           ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Select label="留言類型" hideLabel value={kind} disabled={busy}
+            onChange={e => { setKind(e.target.value); reset(); }}
+            options={[{ value: "", label: "全部類型" }, ...Object.entries(kinds).map(([value, label]) => ({ value, label }))]} />
+          {status === "approved" && <Checkbox label="只看尚未回覆" disabled={busy} checked={unanswered}
+            onChange={e => { setUnanswered(e.target.checked); reset(); }} />}
         </div>
         <SearchField label="篩選題號" placeholder="篩選題號，例如 115-2_MS_050" value={query}
           maxLength={80} disabled={busy} countText={data && `共 ${data.total} 則`}
@@ -106,8 +119,8 @@ export function CommentReview() {
       </p>}
       {!data && !error && <Spinner label="讀取留言中" />}
       {data && (data.items.length === 0 ? (
-        <EmptyState title={query ? "沒有符合的留言" : `目前沒有${statuses[status]}的留言`}
-          action={<Button variant="gray" onClick={() => { setQuery(""); reset(); }}>{query ? "清除篩選" : "重新整理"}</Button>} />
+        <EmptyState title={filtered ? "沒有符合的留言" : `目前沒有${statuses[status]}的留言`}
+          action={<Button variant="gray" onClick={() => { setQuery(""); setKind(""); setUnanswered(false); reset(); }}>{filtered ? "清除篩選" : "重新整理"}</Button>} />
       ) : (
         <>
           {status === "pending" && (
@@ -129,6 +142,8 @@ export function CommentReview() {
                         checked={selected.includes(item.id)} disabled={busy} onChange={e => setSelected(e.target.checked
                           ? [...selected, item.id] : selected.filter(id => id !== item.id))} />}
                       {href ? <LinkButton variant="plain" href={href} prefetch={false}>{item.target_id}</LinkButton> : item.target_id}
+                      <Badge tone={item.kind === "erratum" ? "warning" : "neutral"}>{kinds[item.kind]}</Badge>
+                      {!!item.pinned && <Badge tone="blue">站長精選</Badge>}
                       <span>{item.email_mask}</span>
                       <time className="ml-auto" dateTime={new Date(item.created_at).toISOString()}>
                         {new Date(item.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false })}
@@ -136,6 +151,16 @@ export function CommentReview() {
                     </div>
                     <p className="text-body whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{item.body}</p>
                     {status === "pending" && <div className="flex">{decisions([item.id])}</div>}
+                    {status === "flagged" && item.flags && <>
+                      <p className="text-ui font-medium text-warning-ink">
+                        {Object.entries(item.flags).map(([key, count]) => reasons[key as Reason] + " " + count + " 次").join("、")}
+                      </p>
+                      {item.reply_body && <p className="border-l-2 border-blue-mid pl-3 text-ui [overflow-wrap:anywhere]">{item.reply_body}</p>}
+                      <div className="flex justify-end gap-2">
+                        <Button variant="gray" disabled={busy} onClick={() => act("keep", [item.id])}>維持公開</Button>
+                        <Button variant="danger" disabled={busy} onClick={() => setRemoving(item.id)}>下架</Button>
+                      </div>
+                    </>}
                     {status === "approved" && (editing === item.id ? (
                       <>
                         <Textarea label="站長回覆" value={body} maxLength={2000} disabled={busy} onChange={e => setBody(e.target.value)} />
@@ -147,8 +172,10 @@ export function CommentReview() {
                     ) : (
                       <>
                         {item.reply_body && <p className="border-l-2 border-blue-mid pl-3 text-ui whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{item.reply_body}</p>}
-                        <div className="flex justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <Button variant="danger" disabled={busy} onClick={() => setRemoving(item.id)}>下架</Button>
+                          <Button className="ml-auto" variant="gray" disabled={busy}
+                            onClick={() => act(item.pinned ? "unpin" : "pin", [item.id])}>{item.pinned ? "取消置頂" : "置頂"}</Button>
                           <Button variant="soft" disabled={busy} onClick={() => { setEditing(item.id); setBody(item.reply_body ?? ""); }}>
                             {item.reply_body ? "改回覆" : "寫回覆"}
                           </Button>

@@ -1,6 +1,7 @@
 "use client";
 
-import { QuestionComments } from "@/components/comments/QuestionComments";
+import { COMMENTS_PUBLIC } from "@/lib/comments/config";
+import { isMockOnly } from "@/lib/site-mode";
 import { Explanation, ExplanationAskAIButton } from "@/components/notes/NotesProvider";
 import { useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
@@ -558,7 +559,10 @@ export function QuestionCard({
       )}
 
       {(revealed || !controlled) && (
-        <Explanation revealed={revealed} questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}>
+        <Explanation revealed={revealed} questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}
+          revealFromBook={mode === "exam" && !controlled ? setPeek : undefined}
+          commentUser={viewerReady && (COMMENTS_PUBLIC || devMode) && !isMockOnly() && !pathname.startsWith("/mock-exam")
+            ? (guestQuiz ? null : viewer.userId) : undefined}>
           {revealed && <>
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button
@@ -688,11 +692,6 @@ export function QuestionCard({
           )}
           </>}
         </Explanation>
-      )}
-
-      {revealed && viewerReady && !pathname.startsWith("/mock-exam") && (
-        <QuestionComments key={`${question.id}:${viewer.userId}:${guestQuiz}`} target={question.id}
-          user={guestQuiz ? null : viewer.userId} devMode={devMode} />
       )}
 
       {!controlled && !showAll && revealed && (

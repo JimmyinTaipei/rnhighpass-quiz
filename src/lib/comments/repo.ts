@@ -16,7 +16,7 @@ export async function questionComments(db: D1Database, target: string, user: str
       AND (status = 'approved' OR user_id = ?)
     ORDER BY pinned DESC, votes DESC, created_at DESC, id DESC`).bind(user, user, user, user, target, user)
     .all<QuestionComment & { unread: number | null }>();
-  const seen: D1PreparedStatement[] = [];
+  const seen: D1Statement[] = [];
   const items = results.map(({ unread, mine, voted, flagged, ...item }) => {
     if (user && unread) seen.push(seenQuery(db, user, item.id, unread));
     return { ...item, mine: !!mine, voted: !!voted, flagged: !!flagged };

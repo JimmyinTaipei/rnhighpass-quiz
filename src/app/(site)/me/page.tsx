@@ -6,7 +6,7 @@ import {
   Flag,
   Heart,
   Inbox,
-  LayoutDashboard,
+  MessageSquare,
   LineChart,
   Palette,
   Settings,
@@ -17,6 +17,8 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
+import { ReplyNotices } from "@/components/comments/ReplyNotices";
+import { COMMENTS_PUBLIC } from "@/lib/comments/config";
 import { DevToggle } from "@/components/admin/DevToggle";
 import { MeScopeRedirect } from "@/components/settings/MeScopeRedirect";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
@@ -89,9 +91,9 @@ export default async function MePage() {
     groups.push({
       title: "管理",
       rows: [
-        ...(devMode ? [{ href: "/admin", label: "管理首頁", icon: LayoutDashboard, tint: "bg-blue-deep" }] : []),
-        { href: "/admin/reports", label: "回報管理", icon: Inbox, tint: "bg-blue-deep" },
         { href: "/admin/analytics", label: "使用統計", icon: LineChart, tint: "bg-blue-deep" },
+        { href: "/admin/reports", label: "回報管理", icon: Inbox, tint: "bg-blue-deep" },
+        ...(devMode ? [{ href: "/admin/comments", label: "留言管理", icon: MessageSquare, tint: "bg-blue-deep" }] : []),
         // 12-11：UI 對照庫（本機 /dev/ui 的內容）只在 DEV 模式開著時出現，關著時頁面是 404
         ...(devMode ? [{ href: "/admin/ui", label: "UI 對照庫", icon: Palette, tint: "bg-blue-deep" }] : []),
       ],
@@ -155,6 +157,8 @@ export default async function MePage() {
       <MeScopeRedirect />
       {/* 手機：頂欄已經寫了「我的」，大標題只留給螢幕閱讀器（批次 27a） */}
       <PageHeader title="我的" className="mb-0 md:mb-5 [&_h1]:max-md:sr-only" />
+
+      {user && (COMMENTS_PUBLIC || devMode) && <ReplyNotices key={user.id} owner={user.id} />}
 
       {/* 手機（< md）：登入卡（未登入才在最上面）→ 學習紀錄 → 協助 → 管理 → 帳號卡。設定在頂欄右上角的「設定」文字按鈕（批次 30） */}
       <div className="md:hidden">

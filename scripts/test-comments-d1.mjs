@@ -11,6 +11,7 @@ const { outputFiles } = await build({
   stdin: {
     contents: `export * from "./src/lib/comments/actions";
       export * from "./src/app/(site)/api/admin/comments/route";
+      export {getReviewCounts} from "./src/lib/comments/counts";
       export {reviewCount} from "./src/lib/comments/repo";
       export {clearMyNotes} from "./src/lib/notes/db";`,
     resolveDir: process.cwd(),
@@ -21,6 +22,14 @@ const { outputFiles } = await build({
     setup(builder) {
       builder.onLoad({ filter: /src\/lib\/(dev-mode|data)\.ts$/ }, () => ({
         contents: "export const getDevMode=async()=>session.dev, getCurrentUser=async()=>session.user;",
+      }));
+      builder.onLoad({ filter: /supabase-server\.ts$/ }, () => ({
+        contents: `export const createClient = async () => ({
+          from: table => ({ select: (fields, options) => ({ eq(column, value) {
+            session.reportReads.push({ table, fields, options, column, value });
+            return { count: 7 };
+          } }) })
+        });`,
       }));
       builder.onLoad({ filter: /comments\/config\.ts$/ }, ({ path }) => ({
         contents: readFileSync(path, "utf8").replace(/COMMENTS_PUBLIC = (true|false)/, "COMMENTS_PUBLIC = session.open"),
@@ -46,7 +55,7 @@ function setup(open = true) {
     },
     batch: list => Promise.all(list.map(stmt => stmt.all())),
   };
-  const session = { open, dev: false, user: { id: "author", email: "student@example.test" } };
+  const session = { open, reportReads: [], dev: false, user: { id: "author", email: "student@example.test" } };
   const mod = { exports: {} };
   function localRequire(name) {
     if (name === "@opennextjs/cloudflare") return { getCloudflareContext: () => ({ env: { NOTES_DB: db } }) };
@@ -262,4 +271,16 @@ test("自刪與清除所有紀錄：雙向清除，第三人互動保留", async
   for (const table of ["comments", "comment_flag_usage"]) {
     assert.equal(env.sql.prepare("SELECT * FROM " + table + " WHERE user_id = 'a'").all().length, 0);
   }
+});
+
+test("管理員 DEV 一次取兩數，非管理員即使呼叫也不查回報", async () => {
+  const env = setup(false);
+  assert.equal(await env.getReviewCounts(), null);
+  assert.deepEqual(env.session.reportReads, []);
+  env.session.dev = true;
+  assert((await env.addComment(q, "我的疑問", "author")).ok);
+  assert.deepEqual(await env.getReviewCounts(), { "/admin/reports": 7, "/admin/comments": 1 });
+  assert.deepEqual(env.session.reportReads, [{
+    table: "error_reports", fields: "id", options: { count: "exact", head: true }, column: "status", value: "new",
+  }]);
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { refreshReviewCounts } from "./review-counts";
 import { NativeSelect } from "@/components/ui/NativeSelect";
 import { useState, useTransition } from "react";
 import Link from "next/link";
@@ -32,6 +33,7 @@ export function ReportAdminRow({
   const save = () =>
     startTransition(async () => {
       const res = await updateReportStatus(report.id, status, note);
+      if (res.ok || res.code === "withdrawn") refreshReviewCounts();
       if (res.code === "withdrawn") setLiveStatus("withdrawn");
       setMsg(res.ok ? "已更新" : res.code === "withdrawn" ? res.reason ?? null : `失敗：${res.reason}`);
     });

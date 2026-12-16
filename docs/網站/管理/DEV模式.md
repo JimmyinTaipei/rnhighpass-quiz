@@ -2,7 +2,7 @@
 
 > 對應程式：`src/lib/dev-mode.ts`、`src/proxy.ts`、`src/components/admin/DevToggle.tsx`、`src/app/(site)/dev/`、`src/app/(site)/admin/ui/page.tsx`、`src/lib/actions.ts`
 > 改了要連帶更新：[後台改題](後台改題.md)、[元件](../UI/元件.md)
-> 最後核對：2026-12-16（題目留言）
+> 最後核對：2026-12-16（U3b 題目留言）
 
 ## 精簡版
 
@@ -13,7 +13,7 @@
 ### 出現在哪
 
 - 管理者可用的 DEV 切換
-- 開啟後可由側欄或「我的」進管理首頁查看待審數與[題目留言](../收藏/題目留言.md)。留言區尚未公開，後台可獨立審核
+- 開啟後可由側欄或「我的」直接進[留言管理](../收藏/題目留言.md)。側欄依序列出使用統計、回報管理、留言管理與 UI 對照庫。舊入口 `/admin` 回 404
 - 知識頁螢光與選字加入筆記已公開（`NOTES_SCOPE_PUBLIC.highlight = true`，使用者 12-16 決定）；知識頁與表格「問 AI」12-16 使用者決定公開（`AI_SCOPE_PUBLIC.kb`／`table = true`）
 - 主站管理員開啟 DEV 後可在收藏本試用自由筆記及空間管理，也能從題目 AI 回答轉存。不提供自由筆記直接提問
 - 本機預覽頁與元件展示
@@ -27,7 +27,7 @@
 ### 資料存哪
 
 - 啟用狀態依 DEV 設定與 cookie；管理身分由帳號核對
-- 3,000 人時的讀寫量：未估
+- 一般使用者不讀待處理數。每位 DEV 管理員掛載側欄時讀一次，後續換頁最多每 60 秒一次，審核完成立即刷新。每次合併回傳 Supabase 待處理回報數與 D1 待審加被檢舉留言數，零筆隱藏
 
 ## 詳細說明
 
@@ -45,7 +45,7 @@
 1. 開啟時 action 查管理身分，通過才設定 cookie；關閉時直接刪該 cookie
 2. 每次判斷 DEV 的請求先看 cookie，再驗管理身分；實際修改仍各自檢查 action 權限和資料庫規則
 3. 正式環境攔截 `/dev` 與 `/dev/*` 並回 HTTP 404，管理端另走頁內驗證
-4. 管理頁 /admin、/admin/comments、/admin/ui、/admin/analytics、/admin/reports 都讀 getDevMode
+4. 管理頁 /admin/comments、/admin/ui、/admin/analytics、/admin/reports 都讀 getDevMode
 5. getDevMode 只在 cookie 值等於 1 時繼續查 isAdmin
 6. 關閉時直接刪 cookie，不需另讀管理名單
 7. 切換完成可用 onChanged 更新 viewer，讓靜態頁的帳號工具也能反映
