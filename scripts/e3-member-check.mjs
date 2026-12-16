@@ -690,12 +690,17 @@ async function suite(id) {
   if (id === "7.8") {
     await runCase("/favorites?tab=knowledge | wait 1200 | shot 78before");
     await check("需尚未收藏心臟血管", `!main.innerText.includes('心臟血管')`);
+    await runCase("new /learn/heart-failure");
+    for (let i = 0; i < 40; i++) {
+      if (await js("btn.some(e=>lab(e)==='收藏這一頁'&&!e.disabled)")) break;
+      await wait(250);
+    }
     await runCase(
-      "new /learn/heart-failure | wait 1800 | click ^收藏這一頁$ | wait 1500 | tab 0 | /favorites?tab=knowledge&sys=cardiovascular | wait 1600 | shot 78after",
+      "click ^收藏這一頁$ | wait 1500 | tab 0 | /favorites?tab=knowledge&sys=cardiovascular | wait 1600 | shot 78after",
     );
     return check(
       "篩選保留",
-      `location.search.includes('sys=cardiovascular')&&main.innerText.includes('系統：心臟血管')`,
+      `location.search.includes('sys=cardiovascular')&&main.innerText.includes('系統：心臟血管')&&main.innerText.includes('心衰竭')`,
     );
   }
   if (id === "7.9")

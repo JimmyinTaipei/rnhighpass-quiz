@@ -22,3 +22,9 @@
 - 原因：收藏本的連結交給 Next 取 RSC，斷網後框架退回整頁導航，Chrome 斷線頁取代了站內介面。
 - 實作前方案：限 FavoritesTabShell 的一般分頁切換，在送出導航前檢查瀏覽器離線狀態，攔下連結、保留原畫面和目標網址。站內顯示「重新讀取」，重試重新檢查連線、儲存中與未存草稿，復網後才前往目標。其他導航維持原狀，不攔全站 fetch，不新增探測請求。
 - 驗證：9.8 於 /favorites 斷網點筆記，原網址與內容都保留，再按一次仍留站內。復網直接按「重新讀取」到 /favorites?tab=notes，空間管理可打開。截圖 run-UNW6Zo/98off.jpg、98notes.jpg、98space.jpg。測試用本機 D1 空白，沒有測匯出。只涵蓋瀏覽器已判定離線的一般分頁操作，連線中途斷線、另開分頁和站外入口不在攔截範圍。
+
+## 4．E3-7.8 跨分頁首次收藏
+
+- 原因：A 分頁先讀到 sessionStorage 的舊收藏，當下的可見分組沒有新系統，useFavoriteSystem 的 effect 就刪除 sys。FavoritesSnapshotSync 補上資料時已失去網址條件。
+- 改法：移除自動刪除參數的 effect。知識頁與表格都用網址對照可見分組，暫時無匹配時顯示全部，分組更新後恢復篩選。只有使用者操作下拉選單才改網址。
+- 驗證：7.8 在 A 無心臟血管收藏時，B 於 /learn/heart-failure 首次收藏，A 第一次開 /favorites?tab=knowledge&sys=cardiovascular 即保留 sys，顯示「系統：心臟血管」與心衰竭（0 → 1）。腳本等待收藏鈕可用再點，並檢查文章。截圖 run-RWfeJ8/78before.jpg、78after.jpg。
