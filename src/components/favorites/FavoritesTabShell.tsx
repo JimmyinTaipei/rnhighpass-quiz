@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Notice } from "@/components/ui/primitives";
 import { Tabs, type Choice } from "@/components/ui/controls";
 import { DiscardDraftDialog } from "@/components/notes/DraftGuards";
 
@@ -38,6 +39,7 @@ export function FavoritesTabShell<T extends string>({
 }) {
   const router = useRouter();
   const draftRef = useRef<DraftState>({ dirty: false, busy: false });
+  const [offlineHref, setOfflineHref] = useState<string | null>(null);
   const [pending, setPending] = useState<{ description: string; proceed: () => void } | null>(null);
 
   const setDraftState = useCallback((next: DraftState) => {
@@ -54,6 +56,24 @@ export function FavoritesTabShell<T extends string>({
     setPending({ description, proceed });
   }, []);
 
+  // 在 Link 交給 App Router 前攔住，避免離線 RSC 失敗後退回整頁導航。
+  const switchTab = (href: string) => {
+    if (!navigator.onLine) {
+      setOfflineHref(href);
+      return;
+    }
+    if (draftRef.current.busy) return;
+    setOfflineHref(null);
+    requestLeave(() => {
+      // 確認捨棄草稿期間也可能斷線。
+      if (!navigator.onLine) {
+        setOfflineHref(href);
+        return;
+      }
+      router.push(href, { scroll: false });
+    }, "切換分頁後，剛才編輯的內容將會遺失");
+  };
+
   const contextValue = useMemo(
     () => ({ setDraftState, requestLeave }),
     [setDraftState, requestLeave],
@@ -68,21 +88,24 @@ export function FavoritesTabShell<T extends string>({
         className="mb-4"
         tabs={tabs}
         onBeforeNavigate={(nextValue, href, event) => {
-          if (nextValue === activeTab) return;
           const { dirty, busy } = draftRef.current;
-          if (busy) {
-            event.preventDefault();
+          if (navigator.onLine && (nextValue === activeTab || (!dirty && !busy))) {
+            setOfflineHref(null);
             return;
           }
-          if (dirty) {
-            event.preventDefault();
-            setPending({
-              description: "切換分頁後，剛才編輯的內容將會遺失",
-              proceed: () => router.push(href, { scroll: false }),
-            });
-          }
+          event.preventDefault();
+          switchTab(href);
         }}
       />
+      {offlineHref && (
+        <Notice
+          tone="incorrect"
+          className="mb-4"
+          action={<Button variant="gray" onClick={() => switchTab(offlineHref)}>重新讀取</Button>}
+        >
+          目前離線，無法切換分頁。請連上網路後再試
+        </Notice>
+      )}
       <div role="tabpanel" aria-labelledby={`${idPrefix}-${activeTab}`}>
         {children}
       </div>
@@ -93,7 +116,7 @@ export function FavoritesTabShell<T extends string>({
         onDiscard={() => {
           const action = pending;
           setPending(null);
-          draftRef.current = { dirty: false, busy: false };
+          // 由 NotesBook 卸載時清除草稿狀態，離線留在原頁時仍須保護草稿。
           action?.proceed();
         }}
       />

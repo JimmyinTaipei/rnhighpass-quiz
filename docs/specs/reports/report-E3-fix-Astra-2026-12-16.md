@@ -16,3 +16,9 @@
 - 改法：外框依 children 的路由段判斷。面板上不推 guard，關閉才接回原項目。看完整頁時重用續答序列化，在分頁記憶體保留最近一次面板的作答，依歷史輪次識別、帳號、題目與順序核對後還原，含選項順序與已送出標記。沒有把疾病或訪客答案寫成長期續答紀錄。
 - 驗證：7.2 改為只發一次 Esc，比對前後網址、題源、進度、每個選項文字與 aria-checked、面板數及 guard。章節 411 的 105-1-內外-9 選 C，/k/delirium 關閉後仍第 2/11 題、10 未答。疾病「肥胖」找到 112-3-精社-44 選 C，/k/child-growth-development → 完整頁面 → 返回 → Esc 仍第 21/24 題、23 未答。兩題各一次 record_answer_events，返回未重送。章節段 CDP 另有一條未標網址的資源 404，dev 紀錄未見上述路由失敗。
 - 截圖：run-wnnbxX/72chapterBefore.jpg、72chapterPanel.jpg、72chapterAfter.jpg、72diseaseBefore.jpg、72diseasePanel.jpg、72diseaseAfter.jpg。
+
+## 3．E3-9.8 收藏分頁離線重試
+
+- 原因：收藏本的連結交給 Next 取 RSC，斷網後框架退回整頁導航，Chrome 斷線頁取代了站內介面。
+- 實作前方案：限 FavoritesTabShell 的一般分頁切換，在送出導航前檢查瀏覽器離線狀態，攔下連結、保留原畫面和目標網址。站內顯示「重新讀取」，重試重新檢查連線、儲存中與未存草稿，復網後才前往目標。其他導航維持原狀，不攔全站 fetch，不新增探測請求。
+- 驗證：9.8 於 /favorites 斷網點筆記，原網址與內容都保留，再按一次仍留站內。復網直接按「重新讀取」到 /favorites?tab=notes，空間管理可打開。截圖 run-UNW6Zo/98off.jpg、98notes.jpg、98space.jpg。測試用本機 D1 空白，沒有測匯出。只涵蓋瀏覽器已判定離線的一般分頁操作，連線中途斷線、另開分頁和站外入口不在攔截範圍。

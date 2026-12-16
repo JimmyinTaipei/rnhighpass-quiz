@@ -579,12 +579,15 @@ async function suite(id) {
   }
   if (id === "9.8") {
     await runCase("/favorites | off | link /favorites?tab=notes | wait 2300");
-    if (await c.evalJs("location.protocol==='chrome-error:'"))
+    if (await c.evalJs("location.protocol==='chrome-error:'")) {
       await runCase("screen 98error");
-    else await runCase("note | shot 98off");
-    await runCase(
-      "on | /favorites?tab=notes | wait 1800 | click ^空間管理$ | off | note | shot 98space",
-    );
+      throw Error("退回 Chrome 斷線頁");
+    }
+    await runCase("note | shot 98off | click ^重新讀取$");
+    await check("離線仍停在原頁", `location.pathname==='/favorites' && !location.search && main.innerText.includes('目前離線')`);
+    await runCase("on | click ^重新讀取$ | wait 2600 | shot 98notes");
+    await check("重試進入筆記", `location.search==='?tab=notes' && !main.innerText.includes('目前離線')`);
+    await runCase("click ^空間管理$ | off | note | shot 98space");
     if (await js(`btn.some(e=>lab(e).startsWith('先匯出全部')&&!e.disabled)`))
       await runCase(
         "click ^先匯出全部 | wait 1300 | msg 匯出失敗|重新匯出 | shot 98export",
