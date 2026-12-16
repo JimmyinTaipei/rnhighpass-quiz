@@ -1,0 +1,39 @@
+# E3-6 筆記與 AI｜Astra｜2026-12-16
+
+正式站 https://quiz.rnhighpass.com ，以下相對網址均以此為準。獨立 Chrome，1440 × 900，手機 390 × 844。使用者手動登入一般學生測試帳號，授權 UI 測試與最多 10 次 AI。主步驟 10 ✅、1 ❌、1 🟡。第 12 步有一項中度問題。
+
+| 步驟 | 網址 | 操作 | 預期 | 實際 | 嚴重度 | 截圖 |
+|---|---|---|---|---|---|---|
+| ✅ E3-6.1 | /chapters/411/quiz | 揭曉 112-2 內外 35，輸入 ##、短橫加空白、粗體、列點、紅藍綠，貼上 Markdown，切 MD，儲存、重整、編輯、刪除和復原 | 格式保留，編刪可還原 | 原文和排版對應，重整仍有內容，復原後保留編輯字樣 | 無 | [rich](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/rich.jpg) [mdcheck](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/mdcheck.jpg) [persisted](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/persisted.jpg) [undo](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/undo.jpg) [restored](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/restored.jpg) |
+| ✅ E3-6.2 | /chapters/411/quiz → /favorites?tab=notes | 貼入分隔線及三欄表格並看預覽 | 能閱讀末欄，預覽不露標記 | 分隔線可見，「最後一欄完整」單行顯示，預覽無井字、星號或直線 | 無 | [render](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/render.jpg) [preview](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/preview.jpg) |
+| ✅ E3-6.3 | /favorites?tab=notes | 草稿分別按側欄首頁、手機底欄首頁、返回、題目分頁、看題目、知識筆記看原文，再繼續編輯 | 每次攔截且草稿仍在 | 均提示尚未儲存，可繼續編輯，題目草稿成功存入，段落保留「草稿Astra段落」 | 無 | [side](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/side.jpg) [mobile](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/mobile.jpg) [back](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/back.jpg) [tab](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/tab.jpg) [source](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/source.jpg) [guardKB](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/guardKB.jpg) |
+| ✅ E3-6.4 | /learn/abg → /tables/tbl_endo_dka_vs_hhs_vs_hypoglycemia | 整篇、參考值段落各寫一則，內嵌糖尿病表寫入，放大和獨立頁依次編輯 | 藍點可見，同表共用一則 | 參考值旁藍點，放大讀到原文，獨立頁讀到放大修改，清單僅一則「獨立放大Astra表格」 | 無 | [dot](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/dot.jpg) [inline](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/inline.jpg) [zoom2](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/zoom2.jpg) [table2](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/table2.jpg) [preview](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/preview.jpg) |
+| ✅ E3-6.5 | /favorites?tab=notes → /learn/abg#reference-range | 知識庫、內外、搜尋 Astra段落，就地編輯題目、刪除 E36-01、匯出、看原文並返回 | 篩選及編刪正確，定位、返回、下載提示正常 | 剩 1 組，提示「已下載 Markdown 筆記」，定位參考值，返回筆記頁。深捲位置另計 12d | 無 | [search](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/search.jpg) [exported](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/exported.jpg) [single](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/single.jpg) [original](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/original.jpg) |
+| ✅ E3-6.6 | /favorites?tab=notes&noteSource=free | 新增有標題的內外和不分類筆記，第二頁置頂 E36-03，按查看這則，切換四種背景和系統深淺色 | 無問 AI，置頂在最前，通知可定位，文字可讀 | 已移至第 1 頁，點擊後置頂排首，四色兩種模式可讀 | 無 | [free](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/free.jpg) [classified](../../../../e3-截圖-astra-2026-12-16/run-LtKAvR/classified.jpg) [move](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/move.jpg) [pinned](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/pinned.jpg) [cream](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/cream.jpg) [creamD](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/creamD.jpg) [mint](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/mint.jpg) [mintD](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/mintD.jpg) [blue](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/blue.jpg) [blueD](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/blueD.jpg) [pink](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/pink.jpg) [pinkD](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/pinkD.jpg) |
+| ✅ E3-6.7 | /favorites?tab=notes&noteSource=free | 把卡片選單捲至底部開啟，刪除後取消 | 往上展開，焦點回原按鈕 | 選單上開，兩次取消焦點索引分別回到原 45、51 | 無 | [upwards](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/upwards.jpg) [focus](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/focus.jpg) |
+| ✅ E3-6.8 | /favorites?tab=notes | 空間管理先匯出全部 Markdown 再清理，批刪 E36-08 和 19 | 有分類占比，匯出後能清理 | 題目 7.3%、知識庫 2.5%、表格 1.9%、自由 88.3%，60 → 58，再單刪至 57 | 無 | [space](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/space.jpg) [cleanup](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/cleanup.jpg) [marked](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/marked.jpg) [cleaned](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/cleaned.jpg) [single](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/single.jpg) |
+| ✅ E3-6.9 | /favorites?tab=notes | 切來源並逐幀取樣總組數 | 載入不閃 0 組 | 1 ms 共 34 組、176 ms 無總數、407 ms 共 2 組。首次開分頁的取樣只捕捉等待，另以切來源確認 | 無 | [kbList](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/kbList.jpg) |
+| 🟡 E3-6.10 | /settings → /chapters/411/quiz | 使用者手動設定，快速、仔細各兩次，存成新筆記、追加、另一次取消，兩個獨立 Chrome 比對，再登出重登入 | 正計時、標明 AI 產生、可存及追加、取消有計費提示、用量與預算同步、登出清除金鑰 | 即時回答區有「問 AI」和模型名稱，未見「AI 產生」標籤，存成筆記、追加後都有。預期可能過時，其餘結果見下 | 低 | [answer1](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/answer1.jpg) [label](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/label.jpg) [appendProof](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/appendProof.jpg) |
+| ✅ E3-6.11 | /learn/abg#reference-range | 訪客開參考值段落筆記，使用者手動登入 | 回同段並重開抽屜 | 保留錨點，捲到 Y=557，抽屜顯示參考值和新增筆記 | 無 | [11guest](../../../../e3-截圖-astra-2026-12-16/run-bV8usm/11guest.jpg) [returned](../../../../e3-截圖-astra-2026-12-16/run-Rkn80G/returned.jpg) |
+| ❌ E3-6.12 | /favorites?tab=notes | 透過 UI 建立兩頁以上筆記，重跑下列四項 | 四項均通過 | 三項通過，B09 返回位置有偏移 | 中 | [b09before](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/b09before.jpg) [b09after](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/b09after.jpg) |
+
+## E3-6.10 計時與帳號比對
+
+- 快速顯示「回答中 N 秒（最多 60 秒）」，完成顯示「本次 9 秒」、「本次 8 秒」。仔細上限 180 秒，分別 10、13 秒。均從 0 正計時。[pending1](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/pending1.jpg) [answer2](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/answer2.jpg) [pending3](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/pending3.jpg) [answer3](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/answer3.jpg) [answer4](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/answer4.jpg)
+- 送出共 5 次，4 次完成。第 5 次快速在 1 秒時取消，出現「已取消提問，Google 仍可能計費」。重問保留上次問題，腳本又填了一次，後兩次輸入有重複句子。已更新重跑腳本覆蓋既有問題，以上秒數僅用來驗證顯示。[answer5](../../../../e3-截圖-astra-2026-12-16/run-s5nTWk/answer5.jpg)
+- 同一台電腦的兩份獨立 Chrome 設定檔模擬跨裝置，未用第二台實機。起始快速、仔細均 0 次，估價 NT$0.00。第二個設定頁一直開著時仍為快速 1 次、仔細 0 次、NT$0.41，重整後兩邊一致，快速 2 次、仔細 2 次、NT$2.26，每月提醒預算皆 NT$300。此為網站估價，未查實際帳單。沒有測試改動預算。
+- 第一個設定檔登出後由使用者再登入，兩次確認金鑰欄位回到未設定提示，用量仍相同。未查看金鑰，設定頁不截圖，AI 模式未啟用網路或 Console 監聽。
+
+## E3-6.12 線上回歸
+
+- ✅ 12a（9.2，無）/stats 離線按登出，預期保留登入。出現「登出失敗，請檢查網路後再試」，連線後仍登入。[92retry](../../../../e3-截圖-astra-2026-12-16/run-NI2fQs/92retry.jpg) [92stats](../../../../e3-截圖-astra-2026-12-16/run-NI2fQs/92stats.jpg)
+- ✅ 12b（7.2，無）/chapters/411/quiz 和 /diseases/肥胖/quiz 選 C，開知識面板再關閉。預期原題、選項、進度不變。105-1 內外 9 仍為 2/11，112-3 精社 44 仍為 14/24，兩者 C 均保留。[72chapterAfter](../../../../e3-截圖-astra-2026-12-16/run-PMftfu/72chapterAfter.jpg) [72diseaseAfter](../../../../e3-截圖-astra-2026-12-16/run-PMftfu/72diseaseAfter.jpg)
+- ✅ 12c（7.8，無）原帳號已有心衰竭收藏，先從 /learn/heart-failure 取消再按原腳本跨分頁重新收藏。/favorites?tab=knowledge&sys=cardiovascular 如預期保留心臟血管及心衰竭。[78before](../../../../e3-截圖-astra-2026-12-16/run-fKyl8p/78before.jpg) [78after](../../../../e3-截圖-astra-2026-12-16/run-fKyl8p/78after.jpg)
+- ❌ 12d（B09，中）/favorites?tab=notes&subject=07_內外&g=2，31 組中第 2 頁捲到底，展開參考值按看原文，從 /learn/abg 按返回。預期回到同一筆記所在位置。等 4.2 秒後科目與頁次正確，Y 從 842 變 566，卡片收合且滑到視窗下緣。未篩選 34 組時也從 1103 變 558，目標完全移出畫面。[b09before](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/b09before.jpg) [b09source](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/b09source.jpg) [b09after](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/b09after.jpg) [deep](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/deep.jpg) [returned](../../../../e3-截圖-astra-2026-12-16/run-5IPCIm/returned.jpg)
+
+## Console 與重跑
+
+7.2 章節、疾病、7.8 初次檢查與 B09 往返曾收到 `Failed to load resource: the server responded with a status of 404 ()`。腳本未保留資源網址，無法歸因。手動試探錯誤表格網址 /tables/kb-diabetes-dka-vs-hhs-40747663 亦有相同訊息，已改用正式連結，未列產品缺陷。
+
+使用 Node 22 和 scripts/e3-notes-check.mjs，操作方式見檔頭。回歸依次用 `node scripts/e3-member-check.mjs 19366 7.2`、同指令改 7.8、9.2。所有筆記均經 UI 建立。截圖連結相對於本機 repo 外目錄。
+

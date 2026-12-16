@@ -42,6 +42,16 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-16-2",
+    date: "2026-12-16",
+    items: [
+      { text: "搜尋第二次之後會直接用已下載的資料，重新整理頁面也比較快出結果", href: "/search" },
+      { text: "設定頁新增「哪些資料會跟著帳號？」，說明哪些紀錄存在帳號、哪些只在這台裝置", href: "/settings" },
+      { text: "深色模式下「最需要加強的章節」錯題數更清楚；未登入時科目頁不再顯示空白的進度條" },
+      { text: "題目瀏覽方格的未作答題改成中性框線（綠色只代表答對）；學習計畫範圍外的考卷格不再顯示進度底色" },
+    ],
+  },
+  {
     id: "2026-12-16",
     date: "2026-12-16",
     items: [
