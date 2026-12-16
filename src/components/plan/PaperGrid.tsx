@@ -416,7 +416,9 @@ function PaperCell({
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}
-        aria-label={`${title}，共 ${totalText}，${progressText}（${STATE_LABEL[state]}）`}
+        aria-label={outOfScope
+          ? `${title}，共 ${totalText}（範圍外）`
+          : `${title}，共 ${totalText}，${progressText}（${STATE_LABEL[state]}）`}
         onClick={() => setOpenMenuId(isOpen ? null : menuId)}
         {...cellProps}
       >
