@@ -9,3 +9,10 @@
 - 原因：鎖定的 @supabase/auth-js 2.116.0 在 GoTrueClient._signOut 收到一般網路錯誤時，先執行 removeCurrentSession → _removeSession，再回傳 error。瀏覽器 cookie 已刪，SIGNED_OUT 讓 ViewerProvider 重查身分，登出按鈕和對話框跟著卸載。動態 import 失敗本身只會進原 catch，沒有清除 session。
 - 改法：離線時直接顯示錯誤。其餘由 Server Action 使用請求專屬的 SSR client，暫存 SDK 要寫的 cookie，signOut 成功才套用。請求拋錯或回報失敗都保留對話框、資料和重試按鈕。原本成功後才做的清理及跨頁廣播不變。
 - 驗證：原版 9.2 失敗（run-6T7lQ1/92stats.jpg）。修後同腳本顯示「登出失敗，請檢查網路後再試」，復網重開 /stats 仍登入（run-qrp7fv/92retry.jpg、92stats.jpg）。另在同一對話框復網後模擬 Auth 503，navigator.onLine 為 true，session cookie 仍在，按鈕可用；改回 204 再按即清掉 cookie，統計頁要求登入（run-lj2rXE/92server.jpg、92success.jpg）。
+
+## 2．E3-7.2 關知識面板回作答
+
+- 原因：CDP 追蹤到開面板時原 select 已不在 DOM，歷史連續兩筆 /k/delirium，第二筆帶 quizGuard。章節與疾病共用的 ReadingFrame 用 pathname 判斷是否顯示兩欄。平行面板改變 pathname，切換外框卸載作答元件，重掛後從第 1 題開始又推了一筆 guard。另從面板看完整頁會真正離開測驗路由。
+- 改法：外框依 children 的路由段判斷。面板上不推 guard，關閉才接回原項目。看完整頁時重用續答序列化，在分頁記憶體保留最近一次面板的作答，依歷史輪次識別、帳號、題目與順序核對後還原，含選項順序與已送出標記。沒有把疾病或訪客答案寫成長期續答紀錄。
+- 驗證：7.2 改為只發一次 Esc，比對前後網址、題源、進度、每個選項文字與 aria-checked、面板數及 guard。章節 411 的 105-1-內外-9 選 C，/k/delirium 關閉後仍第 2/11 題、10 未答。疾病「肥胖」找到 112-3-精社-44 選 C，/k/child-growth-development → 完整頁面 → 返回 → Esc 仍第 21/24 題、23 未答。兩題各一次 record_answer_events，返回未重送。章節段 CDP 另有一條未標網址的資源 404，dev 紀錄未見上述路由失敗。
+- 截圖：run-wnnbxX/72chapterBefore.jpg、72chapterPanel.jpg、72chapterAfter.jpg、72diseaseBefore.jpg、72diseasePanel.jpg、72diseaseAfter.jpg。

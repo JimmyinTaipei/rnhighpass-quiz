@@ -604,18 +604,42 @@ async function suite(id) {
     );
   }
   if (id === "7.2") {
-    await runCase(quiz + String.raw` | jump 2 | click ^C\s*選項`);
-    await detail();
-    await runCase(
-      "msg 尚有 | shot 72jumpBefore | link /k/delirium | wait 2800 | state | esc | wait 1800 | state | shot 72jump1",
-    );
-    if (await js("location.pathname==='/k/delirium'"))
-      await runCase("esc | wait 1800");
-    await runCase("msg 尚有 | shot 72jump2");
-    return check(
-      "第 2 題及進度",
-      `main.innerText.includes('第 2/11 題 · 尚有 10 題未答')`,
-    );
+    // 疾病題序隨機，先找有相關知識頁的指定題，再作答一次。
+    for (const [path, source, href, name] of [
+      [quiz, "105-1-內外-9", "/k/delirium", "72chapter"],
+      ["/diseases/肥胖/quiz", "112-3-精社-44", "/k/child-growth-development", "72disease"],
+    ]) {
+      await runCase(path);
+      if (path === quiz) await runCase("jump 2");
+      else {
+        const count = await js("main.querySelector('select[aria-label^=跳到]').length");
+        for (let i = 1; i < count; i++) {
+          if (await js(`main.innerText.includes('${source}')`)) break;
+          await runCase("jump " + (i + 1));
+        }
+      }
+      await check(source, `main.innerText.includes('${source}')`);
+      await runCase(String.raw`click ^C\s*選項`);
+      await detail();
+      const snapshot = `JSON.stringify([location.href,main.querySelector('select[aria-label^=跳到]')?.ariaLabel,
+        all('main [role=radio]').map(e=>[lab(e),e.ariaChecked])])`;
+      const before = await js(snapshot);
+      await check("已選 C", "all('main [role=radio]')[2]?.ariaChecked==='true'");
+      await runCase("msg 尚有 | shot " + name + "Before | link " + href + " | wait 3200");
+      const panel = `location.pathname==='${href}' && all('[role=dialog]').length===1 && !history.state?.quizGuard`;
+      await check("打開面板", panel);
+      await shot(name + "Panel");
+      if (path !== quiz) {
+        await runCase("click 完整頁面 | wait 3200");
+        await check("完整頁面", "location.pathname.startsWith('/learn/')");
+        await runCase("back | wait 900");
+        await check("回到面板", panel);
+      }
+      await runCase("esc | wait 1500 | msg 尚有 | shot " + name + "After");
+      await check("一次 Esc 回到原題、進度與選項不變",
+        `!all('[role=dialog]').length && history.state?.quizGuard && main.innerText.includes('${source}') && ${snapshot}===${JSON.stringify(before)}`);
+    }
+    return;
   }
   if (id === "7.3") {
     await runCase(

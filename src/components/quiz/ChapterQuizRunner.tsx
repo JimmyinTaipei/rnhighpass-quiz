@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { flashCard, handleChainPop, registerChainAdapter, registerChainQuestions, toChainQuestion } from "@/lib/chain-store";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ChevronDown,
@@ -235,8 +235,16 @@ export function ChapterQuizRunner(props: ChapterQuizRunnerProps) {
   return <ChapterQuizRunnerInner key={questionsKey} {...props} />;
 }
 
+// 進入完整知識頁會卸載面板底下的測驗。只在本分頁記憶體保留最近一次面板的
+// 作答狀態，history 只帶輪次識別，不把訪客或疾病測驗寫成可跨頁續答的存檔。
+type PanelRound = Omit<ResumableQuizSession, keyof QuizResumeScopeConfig | "v" | "complete" | "updatedAt" | "userId"> & {
+  userId: string | null;
+  updatedAt?: number;
+};
+let panelRound: PanelRound | undefined;
+
 function buildRestoredBootstrap(
-  initialResume: ResumableQuizSession | undefined,
+  initialResume: PanelRound | undefined,
   uid: string | null,
 ): {
   answers: Record<string, AnswerState>;
@@ -322,7 +330,7 @@ function ChapterQuizRunnerInner({
   knowledgeByQuestion,
   recentActivity,
   resumeSession,
-  initialResume,
+  initialResume: savedResume,
   previewMode = false,
   priorWrongCounts,
   priorMistakeIds,
@@ -334,6 +342,15 @@ function ChapterQuizRunnerInner({
   const priorMistakeSet = useMemo(() => retryMistakes ?? new Set(priorMistakeIds), [priorMistakeIds, retryMistakes]);
   const viewer = useViewer();
   const effectiveUserId = isLoggedIn ? userIdProp ?? viewer.userId : null;
+  const inPanel = usePathname().startsWith("/k/");
+  const [initialResume] = useState(() => {
+    const saved = panelRound;
+    if (inPanel && saved && saved.userId === effectiveUserId &&
+        history.state?.quizPanelRound === saved.roundId &&
+        saved.questionIds.length === questions.length &&
+        questions.every((q, i) => q.id === saved.questionIds[i])) return saved;
+    return savedResume;
+  });
   const isPreviewMode = previewMode || questions.some((q) => Boolean(q.preview_edit));
   const canSave = isLoggedIn && !isPreviewMode;
   const guestQuiz = !isLoggedIn && !isPreviewMode;
@@ -372,7 +389,7 @@ function ChapterQuizRunnerInner({
   }, []);
   const [tipDismissed, setTipDismissed] = useState(false);
   const [resumeStorageFailed, setResumeStorageFailed] = useState(false);
-  const [hasPersistedResume, setHasPersistedResume] = useState(Boolean(initialResume));
+  const [hasPersistedResume, setHasPersistedResume] = useState(Boolean(initialResume?.updatedAt));
   const [answerSaves, setAnswerSaves] = useState<
     Record<string, { at: number; status: SavedAnswerSaveStatus }>
   >(() => bootstrap.answerSaves);
@@ -401,7 +418,7 @@ function ChapterQuizRunnerInner({
   );
   const roundIdRef = useRef<string>(initialResume?.roundId ?? generateRoundId());
   const lastWriteRef = useRef(initialResume?.updatedAt);
-  const roundPersistedRef = useRef<boolean>(Boolean(initialResume));
+  const roundPersistedRef = useRef<boolean>(Boolean(initialResume?.updatedAt));
   const abandonedRef = useRef<boolean>(false);
   const leavingRef = useRef(false);
   const guardHref = useRef("");
@@ -550,6 +567,47 @@ function ChapterQuizRunnerInner({
     };
   });
 
+  const captureRound = useCallback((nowTs: number, elapsedMs: number): PanelRound => {
+    const serializedAnswers: Record<string, SavedQuizAnswer> = {};
+    for (const q of questions) {
+      const a = latest.current.answers[q.id];
+      if (!a) continue;
+      const hasAny =
+        a.selected !== null || a.submitted || a.first !== null || a.marks !== 0 || a.unsureShown;
+      if (!hasAny) continue;
+      const saveInfo = latest.current.answerSaves[q.id];
+      serializedAnswers[q.id] = {
+        s: a.selected,
+        sub: a.submitted,
+        f: a.first,
+        at: a.at,
+        m: a.marks,
+        sec: a.seconds,
+        ...(a.unsureShown ? { us: true } : {}),
+        ...(recordedRef.current.has(q.id) ? { rec: true } : {}),
+        ...(saveInfo ? { st: saveInfo.status } : {}),
+      };
+    }
+
+    const qMs = questionTimerRef.current?.snapshot(nowTs);
+    return {
+      userId: latest.current.userId,
+      roundId: roundIdRef.current,
+      updatedAt: lastWriteRef.current,
+      questionIds: questions.map((q) => q.id),
+      currentIndex: latest.current.index,
+      shuffleOptions: latest.current.effectiveShuffleOptions,
+      optionOrders: questions.map((q) => encodeOptionOrder(latest.current.orders[q.id])),
+      feedback: latest.current.feedback,
+      lockedFeedback: latest.current.lockedFeedback,
+      seenIds: [...latest.current.seenIds],
+      feedbackSwitchedToImmediate: latest.current.feedbackSwitchedToImmediate,
+      answers: serializedAnswers,
+      elapsedMs,
+      ...(qMs && Object.keys(qMs).length > 0 ? { questionMs: qMs } : {}),
+    };
+  }, [questions]);
+
   /** 將目前這輪寫入本機同組續答暫存（依帳號與輪次區分；不存題目全文、筆記或金鑰） */
   const persistResumeSnapshot = useCallback(
     (overrides?: { forceFinished?: boolean; finishedAtMs?: number }) => {
@@ -569,27 +627,8 @@ function ChapterQuizRunnerInner({
         isFinished ||
         (latest.current.feedback === "immediate" && latest.current.answeredCount === questions.length);
 
-      const serializedAnswers: Record<string, SavedQuizAnswer> = {};
-      for (const q of questions) {
-        const a = latest.current.answers[q.id];
-        if (!a) continue;
-        const hasAny =
-          a.selected !== null || a.submitted || a.first !== null || a.marks !== 0 || a.unsureShown;
-        if (!hasAny) continue;
-        const saveInfo = latest.current.answerSaves[q.id];
-        serializedAnswers[q.id] = {
-          s: a.selected,
-          sub: a.submitted,
-          f: a.first,
-          at: a.at,
-          m: a.marks,
-          sec: a.seconds,
-          ...(a.unsureShown ? { us: true } : {}),
-          ...(recordedRef.current.has(q.id) ? { rec: true } : {}),
-          ...(saveInfo ? { st: saveInfo.status } : {}),
-        };
-      }
-
+      const snapshot = captureRound(nowTs, elapsedMs);
+      const serializedAnswers = snapshot.answers;
       // 舊頁面重返同一輪時，不能用缺題或新的時間戳覆蓋已送出的事件。
       const saved = roundPersistedRef.current ? readResumableQuizSnapshot(uid) : null;
       if (!ownsResumeSnapshot(saved, roundIdRef.current, lastWriteRef.current)) {
@@ -608,26 +647,11 @@ function ChapterQuizRunnerInner({
         }
       }
 
-      const qMs = questionTimerRef.current?.snapshot(nowTs);
       const res = writeResumableQuiz({
+        ...snapshot,
+        ...resumeSession,
         v: 2,
         userId: uid,
-        roundId: roundIdRef.current,
-        kind: resumeSession.kind,
-        label: resumeSession.label,
-        baseHref: resumeSession.baseHref,
-        scopeKey: resumeSession.scopeKey,
-        questionIds: questions.map((q) => q.id),
-        currentIndex: latest.current.index,
-        shuffleOptions: latest.current.effectiveShuffleOptions,
-        optionOrders: questions.map((q) => encodeOptionOrder(latest.current.orders[q.id])),
-        feedback: latest.current.feedback,
-        lockedFeedback: latest.current.lockedFeedback,
-        seenIds: [...latest.current.seenIds],
-        feedbackSwitchedToImmediate: latest.current.feedbackSwitchedToImmediate,
-        answers: serializedAnswers,
-        elapsedMs,
-        ...(qMs && Object.keys(qMs).length > 0 ? { questionMs: qMs } : {}),
         complete: isComplete,
         updatedAt,
       });
@@ -661,7 +685,7 @@ function ChapterQuizRunnerInner({
       }
       return true;
     },
-    [questions, resumableActive, resumeSession],
+    [captureRound, questions, resumableActive, resumeSession],
   );
 
   const persistResumeRef = useRef(persistResumeSnapshot);
@@ -1205,8 +1229,17 @@ function ChapterQuizRunnerInner({
 
   // ---- 返回鍵攔截：多推一筆 history，按返回時先跳出確認 ----
   // 保留 Next router 自己的 history.state(只多一個標記)，否則它在返回時會整頁重新載入。
-  // 已經在 guard 上就不再推(開發模式 Strict Mode 會讓 effect 跑兩次)。
+  // 從完整頁退回面板時，等關閉面板回到真正的作答網址才啟用 guard。
   useEffect(() => {
+    if (inPanel) {
+      history.replaceState({ ...history.state, quizPanelRound: roundIdRef.current }, "");
+      return () => {
+        if (latest.current.finished || latest.current.abandoned) return;
+        const now = Date.now();
+        panelRound = captureRound(now, Math.max(0, now - latest.current.startedAt));
+      };
+    }
+    panelRound = undefined;
     if (!history.state?.quizGuard) {
       history.pushState({ ...history.state, quizGuard: true, quizHasSource: hasQuizSource() }, "");
     }
@@ -1245,7 +1278,7 @@ function ChapterQuizRunnerInner({
       setDialog("leave");
     };
     return registerQuizGuard(onPop, navigateOut);
-  }, [hasPending, navigateOut, replaceWithSource]);
+  }, [inPanel, captureRound, hasPending, navigateOut, replaceWithSource]);
 
   const leave = (record: boolean) => {
     latest.current.recordOnLeave = record;
