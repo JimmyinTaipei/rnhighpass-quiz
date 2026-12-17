@@ -9,7 +9,7 @@ const thanks = /^(?:謝謝|感謝|感恩|謝啦|推|\+1|有幫助|讚|受教了|
 
 export function contactError(value: string) {
   const text = value.normalize("NFKC").replace(/\p{Cf}/gu, "");
-  if (/[^\s@]\s*@\s*[^\s@]+[.。][^\s@]+/.test(text) || phone.test(text.replace(/[\s-]/g, ""))) return contact;
+  if (/[^\s@]\s*@\s*[^\s@]/.test(text) || phone.test(text.replace(/[\s-]/g, ""))) return contact;
   if (/https?:\/\/|www\./i.test(text) || domain.test(text)) return link;
   return "";
 }

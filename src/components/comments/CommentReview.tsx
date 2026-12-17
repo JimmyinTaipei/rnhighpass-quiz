@@ -1,35 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { refreshReviewCounts } from "@/components/admin/review-counts";
 import { PageHeader } from "@/components/ui/page";
-import { Badge, Button, Card, Checkbox, Chip, EmptyState, LinkButton, SearchField, Select, Spinner, Textarea } from "@/components/ui/primitives";
+import { Tabs } from "@/components/ui/controls";
+import { Badge, Button, Card, Checkbox, EmptyState, LinkButton, SearchField, Select, Spinner, Textarea, TextField } from "@/components/ui/primitives";
 import { Dialog } from "@/components/ui/overlays";
 import { chainPaperHref } from "@/lib/chain-store";
-import { PAGE_SIZE, kinds, reasons, statuses, type Reason, type ReviewPage, type Status } from "@/lib/comments/config";
+import { PAGE_SIZE, kinds, kindLabel, reasons, statuses, subkinds, type Reason, type ReviewPage, type Status } from "@/lib/comments/config";
+import { contactError } from "@/lib/comments/validation";
 
 const endpoint = "/api/admin/comments";
-type Action = "approved" | "rejected" | "deleted" | "reply" | "keep" | "pin" | "unpin";
+type Action = "restore" | "deleted" | "reply" | "pin" | "unpin" | "ban" | "unban";
+const date = (ms: number) => new Date(ms).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+const options = (items: Record<string, string>) => Object.entries(items).map(([value, label]) => ({ value, label }));
 
 export function CommentReview() {
-  const [status, setStatus] = useState<Status>("pending");
+  const [status, setStatus] = useState<Status>("hidden");
   const [kind, setKind] = useState("");
+  const [subkind, setSubkind] = useState("");
   const [unanswered, setUnanswered] = useState(false);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [data, setData] = useState<ReviewPage | null>(null);
+  const [all, setAll] = useState<number>();
+  const needsTotal = useEffectEvent(() => all === undefined);
   const [revision, setRevision] = useState(0);
-  const [selected, setSelected] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [editing, setEditing] = useState("");
   const [body, setBody] = useState("");
   const [removing, setRemoving] = useState("");
+  const [ban, setBan] = useState<{ id: string; account: string } | null>(null);
+  const [note, setNote] = useState("");
+  const [purge, setPurge] = useState(false);
+  const accounts = status === "banned";
 
   function reset(nextPage = 0) {
     setPage(nextPage);
-    setSelected([]);
     setEditing("");
     setError("");
     setMessage("");
@@ -41,22 +50,24 @@ export function CommentReview() {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const params = new URLSearchParams({ status, kind, q: query.trim(), page: String(page) });
+        const params = new URLSearchParams({ status, kind, subkind, q: query.trim(), page: String(page) });
+        if (!needsTotal()) params.set("total", "0");
         if (status === "approved" && unanswered) params.set("unanswered", "1");
         const response = await fetch(`${endpoint}?${params}`, { signal: controller.signal, cache: "no-store" });
         if (!response.ok) throw Error();
         const result: ReviewPage = await response.json();
         if (controller.signal.aborted) return;
-        if (!result.items.length && page > 0) setPage(Math.max(0, Math.ceil(result.total / PAGE_SIZE) - 1));
+        if (result.all !== undefined) setAll(result.all);
+        if (!result.items.length && !result.bans.length && page > 0) setPage(Math.max(0, Math.ceil(result.total / PAGE_SIZE) - 1));
         else setData(result);
       } catch {
         if (!controller.signal.aborted) setError("讀不到留言，請確認 DEV 模式與網路連線後再試");
       }
     }, query ? 250 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [status, kind, unanswered, query, page, revision]);
+  }, [status, kind, subkind, unanswered, query, page, revision]);
 
-  async function act(action: Action, ids: string[]) {
+  async function act(action: Action, id: string) {
     setBusy(true);
     setError("");
     setMessage("");
@@ -64,14 +75,17 @@ export function CommentReview() {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, ids, body: action === "reply" ? body : undefined }),
+        body: JSON.stringify({ action, id, body: action === "reply" ? body : action === "ban" ? note : undefined,
+          purge: action === "ban" && purge }),
       });
       if (!res.ok) throw Error();
       const { changed } = await res.json();
       refreshReviewCounts();
       reset(page);
-      setMessage(changed === ids.length ? (action === "reply" ? "已儲存回覆" : `已更新 ${changed} 則留言`)
-        : `已更新 ${changed} 則，其他留言狀態已變更，請重新確認`);
+      setMessage(changed ? ({
+        reply: "已儲存回覆", restore: "已恢復公開", deleted: "已刪除留言", pin: "已置頂", unpin: "已取消置頂",
+        ban: purge ? "已停用並刪除該帳號全部留言" : "已停用此帳號留言", unban: "已恢復留言權",
+      })[action] : "狀態已變更，請重新確認");
     } catch {
       setError("無法確認更新結果，請重新讀取後再試");
     } finally {
@@ -79,125 +93,114 @@ export function CommentReview() {
     }
   }
 
-  function decisions(ids: string[], batch = false) {
-    return (
-      <div className="ml-auto flex gap-2">
-        <Button variant="gray" disabled={busy || !ids.length} onClick={() => act("rejected", ids)}>{batch ? "退回所選" : "退回"}</Button>
-        <Button variant={batch ? "primary" : "soft"} disabled={busy || !ids.length}
-          onClick={() => act("approved", ids)}>{batch ? "公開所選" : "公開"}</Button>
-      </div>
-    );
-  }
-
-  const filtered = query || kind || unanswered;
+  const filtered = !accounts && (query || kind || subkind || unanswered);
   return (
     <>
-      <PageHeader title="留言管理" actions={data && <Badge tone="blue">待審 {data.pending} 則</Badge>} />
-      <div className="mb-5 space-y-4">
-        <div className="flex flex-wrap gap-2">
-          {(Object.keys(statuses) as Status[]).map(key => (
-            <Chip key={key} selected={key === status} onToggle={() => {
-              if (!busy && key !== status) { setStatus(key); setUnanswered(false); reset(); }
-            }}>{statuses[key]}</Chip>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Select label="留言類型" hideLabel value={kind} disabled={busy}
-            onChange={e => { setKind(e.target.value); reset(); }}
-            options={[{ value: "", label: "全部類型" }, ...Object.entries(kinds).map(([value, label]) => ({ value, label }))]} />
-          {status === "approved" && <Checkbox label="只看尚未回覆" disabled={busy} checked={unanswered}
-            onChange={e => { setUnanswered(e.target.checked); reset(); }} />}
-        </div>
-        <SearchField label="篩選題號" placeholder="篩選題號，例如 115-2_MS_050" value={query}
-          maxLength={80} disabled={busy} countText={data && `共 ${data.total} 則`}
-          onChange={e => { setQuery(e.target.value); reset(); }}
-          onClear={() => { if (!busy) { setQuery(""); reset(); } }} />
-      </div>
-      {message && <p role="status" className="mb-3 text-ui text-blue-ink">{message}</p>}
-      {error && <p role="alert" className="mb-3 flex flex-wrap items-center gap-2 text-ui text-warning-ink">
-        {error}<Button variant="gray" onClick={() => reset(page)}>重新讀取</Button>
-      </p>}
-      {!data && !error && <Spinner label="讀取留言中" />}
-      {data && (data.items.length === 0 ? (
-        <EmptyState title={filtered ? "沒有符合的留言" : `目前沒有${statuses[status]}的留言`}
-          action={<Button variant="gray" onClick={() => { setQuery(""); setKind(""); setUnanswered(false); reset(); }}>{filtered ? "清除篩選" : "重新整理"}</Button>} />
-      ) : (
-        <>
-          {status === "pending" && (
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <Checkbox label={`全選本頁（已選 ${selected.length} 則）`} disabled={busy}
-                checked={selected.length === data.items.length}
-                onChange={e => setSelected(e.target.checked ? data.items.map(item => item.id) : [])} />
-              {decisions(selected, true)}
-            </div>
-          )}
-          <ul className="space-y-3">
-            {data.items.map(item => {
-              const href = chainPaperHref(item.target_id);
-              return (
-                <li key={item.id}>
-                  <Card padding="sm" className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
-                      {status === "pending" && <Checkbox label={<span className="sr-only">選取 {item.target_id} 留言</span>}
-                        checked={selected.includes(item.id)} disabled={busy} onChange={e => setSelected(e.target.checked
-                          ? [...selected, item.id] : selected.filter(id => id !== item.id))} />}
-                      {href ? <LinkButton variant="plain" href={href} prefetch={false}>{item.target_id}</LinkButton> : item.target_id}
-                      <Badge tone={item.kind === "erratum" ? "warning" : "neutral"}>{kinds[item.kind]}</Badge>
-                      {!!item.pinned && <Badge tone="blue">站長精選</Badge>}
-                      <span>{item.email_mask}</span>
-                      <time className="ml-auto" dateTime={new Date(item.created_at).toISOString()}>
-                        {new Date(item.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false })}
-                      </time>
-                    </div>
-                    <p className="text-body whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{item.body}</p>
-                    {status === "pending" && <div className="flex">{decisions([item.id])}</div>}
-                    {status === "flagged" && item.flags && <>
-                      <p className="text-ui font-medium text-warning-ink">
-                        {Object.entries(item.flags).map(([key, count]) => reasons[key as Reason] + " " + count + " 次").join("、")}
-                      </p>
-                      {item.reply_body && <p className="border-l-2 border-blue-mid pl-3 text-ui [overflow-wrap:anywhere]">{item.reply_body}</p>}
-                      <div className="flex justify-end gap-2">
-                        <Button variant="gray" disabled={busy} onClick={() => act("keep", [item.id])}>維持公開</Button>
-                        <Button variant="danger" disabled={busy} onClick={() => setRemoving(item.id)}>下架</Button>
-                      </div>
+      <PageHeader title="留言管理" actions={all !== undefined && <Badge tone="blue">留言總數 {all.toLocaleString()} 則</Badge>} />
+      {all !== undefined && all > 200000 && <p role="alert" className="mb-4 text-ui text-warning-ink">留言量已達 20 萬則，請檢查資料庫用量</p>}
+      <Tabs label="留言狀態" idPrefix="review" className="mb-4" tabs={options(statuses)} value={status}
+        onChange={next => {
+          if (!busy && next !== status) { setStatus(next as Status); setUnanswered(false); reset(); }
+        }} />
+      <div role="tabpanel" aria-labelledby={"review-" + status}>
+        {!accounts && <div className="mb-5 space-y-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Select label="留言類型" hideLabel value={kind} disabled={busy}
+              onChange={e => { setKind(e.target.value); setSubkind(""); reset(); }}
+              options={[{ value: "", label: "全部類型" }, ...options(kinds)]} />
+            {kind !== "question" && <Select label="補充分類" hideLabel value={subkind} disabled={busy}
+              onChange={e => { setSubkind(e.target.value); reset(); }}
+              options={[{ value: "", label: "全部子分類" }, ...options(subkinds)]} />}
+            {status === "approved" && <Checkbox label="只看尚未回覆" disabled={busy} checked={unanswered}
+              onChange={e => { setUnanswered(e.target.checked); reset(); }} />}
+          </div>
+          <SearchField label="篩選題號" placeholder="篩選題號，例如 115-2_MS_050" value={query}
+            maxLength={80} disabled={busy} countText={data && `共 ${data.total} 則`}
+            onChange={e => { setQuery(e.target.value); reset(); }}
+            onClear={() => { if (!busy) { setQuery(""); reset(); } }} />
+        </div>}
+        {message && <p role="status" className="mb-3 text-ui text-blue-ink">{message}</p>}
+        {error && <p role="alert" className="mb-3 flex flex-wrap items-center gap-2 text-ui text-warning-ink">
+          {error}<Button variant="gray" onClick={() => reset(page)}>重新讀取</Button>
+        </p>}
+        {!data && !error && <Spinner label="讀取留言中" />}
+        {data && !data.total && <EmptyState title={filtered ? "沒有符合的留言" : accounts ? "目前沒有已停用帳號" : `目前沒有${statuses[status]}的留言`}
+          action={<Button variant="gray" onClick={() => { setQuery(""); setKind(""); setSubkind(""); setUnanswered(false); reset(); }}>
+            {filtered ? "清除篩選" : "重新整理"}</Button>} />}
+        {data && <ul className="space-y-3">
+          {data.bans.map(item => <li key={item.id}>
+            <Card padding="sm" className="flex flex-wrap items-center gap-3 text-ui">
+              <span className="font-semibold">帳號 {item.account}</span>
+              <span className="text-ink-muted">停用於 {date(item.created_at)}</span>
+              <Button className="ml-auto" variant="soft" disabled={busy} onClick={() => act("unban", item.id)}>恢復留言權</Button>
+              {item.note && <p className="w-full [overflow-wrap:anywhere]">{item.note}</p>}
+            </Card>
+          </li>)}
+          {data.items.map(item => {
+            const href = chainPaperHref(item.target_id);
+            const flags = Object.entries(item.flags).map(([key, count]) => reasons[key as Reason] + " " + count + " 次");
+            return <li key={item.id}>
+              <Card padding="sm" className="space-y-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-muted">
+                  {href ? <LinkButton variant="plain" href={href} prefetch={false}>{item.target_id}</LinkButton> : item.target_id}
+                  <Badge tone="neutral">{kindLabel(item)}</Badge>
+                  {!!item.pinned && <Badge tone="blue">站長精選</Badge>}
+                  <span className="[overflow-wrap:anywhere]">帳號 {item.account} · 全站 {item.posts} 則{item.display_name && " · " + item.display_name}</span>
+                  <time className="ml-auto" dateTime={new Date(item.created_at).toISOString()}>{date(item.created_at)}</time>
+                </div>
+                <p className="text-body whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{item.body}</p>
+                {(item.hidden_reason || !!flags.length) && <p className="text-ui font-medium text-warning-ink">
+                  {item.hidden_reason === "words" ? "敏感詞" : "檢舉"}{flags.length ? " · " + flags.join("、") : ""}
+                </p>}
+                {editing === item.id ? <>
+                  <Textarea label="站長回覆" value={body} maxLength={2000} disabled={busy} error={contactError(body) || undefined}
+                    onChange={e => setBody(e.target.value)} />
+                  <div className="flex justify-end gap-2">
+                    <Button variant="plain" disabled={busy} onClick={() => setEditing("")}>取消</Button>
+                    <Button variant="primary" disabled={busy || !body.trim() || !!contactError(body)} onClick={() => act("reply", item.id)}>儲存回覆</Button>
+                  </div>
+                </> : <>
+                  {item.reply_body && <p className="border-l-2 border-blue-mid pl-3 text-ui whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{item.reply_body}</p>}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button variant="plain" className="text-incorrect-ink" disabled={busy || !!item.banned} onClick={() => {
+                      setBan(item); setNote(""); setPurge(false);
+                    }}>{item.banned ? "已停用留言" : "停用此帳號留言"}</Button>
+                    <Button variant="danger" disabled={busy} onClick={() => setRemoving(item.id)}>刪除</Button>
+                    {status === "hidden" ? <Button className="ml-auto" variant="soft" disabled={busy}
+                      onClick={() => act("restore", item.id)}>恢復公開</Button> : <>
+                      <Button className="ml-auto" variant="gray" disabled={busy}
+                        onClick={() => act(item.pinned ? "unpin" : "pin", item.id)}>{item.pinned ? "取消置頂" : "置頂"}</Button>
+                      <Button variant="soft" disabled={busy} onClick={() => { setEditing(item.id); setBody(item.reply_body ?? ""); }}>
+                        {item.reply_body ? "改回覆" : "寫回覆"}
+                      </Button>
                     </>}
-                    {status === "approved" && (editing === item.id ? (
-                      <>
-                        <Textarea label="站長回覆" value={body} maxLength={2000} disabled={busy} onChange={e => setBody(e.target.value)} />
-                        <div className="flex justify-end gap-2">
-                          <Button variant="plain" disabled={busy} onClick={() => setEditing("")}>取消</Button>
-                          <Button variant="primary" disabled={busy || !body.trim()} onClick={() => act("reply", [item.id])}>儲存回覆</Button>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        {item.reply_body && <p className="border-l-2 border-blue-mid pl-3 text-ui whitespace-pre-wrap text-ink [overflow-wrap:anywhere]">{item.reply_body}</p>}
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Button variant="danger" disabled={busy} onClick={() => setRemoving(item.id)}>下架</Button>
-                          <Button className="ml-auto" variant="gray" disabled={busy}
-                            onClick={() => act(item.pinned ? "unpin" : "pin", [item.id])}>{item.pinned ? "取消置頂" : "置頂"}</Button>
-                          <Button variant="soft" disabled={busy} onClick={() => { setEditing(item.id); setBody(item.reply_body ?? ""); }}>
-                            {item.reply_body ? "改回覆" : "寫回覆"}
-                          </Button>
-                        </div>
-                      </>
-                    ))}
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-          {data.total > PAGE_SIZE && <div className="mt-4 flex items-center justify-between gap-2 text-ui">
-            <Button variant="gray" disabled={busy || !page} onClick={() => reset(page - 1)}>上一頁</Button>
-            第 {page + 1} 頁，共 {Math.ceil(data.total / PAGE_SIZE)} 頁
-            <Button variant="gray" disabled={busy || (page + 1) * PAGE_SIZE >= data.total} onClick={() => reset(page + 1)}>下一頁</Button>
-          </div>}
-        </>
-      ))}
-      <Dialog open={!!removing} onClose={() => setRemoving("")} title="下架這則留言？" actions={<>
+                  </div>
+                </>}
+              </Card>
+            </li>;
+          })}
+        </ul>}
+        {data && data.total > PAGE_SIZE && <div className="mt-4 flex items-center justify-between gap-2 text-ui">
+          <Button variant="gray" disabled={busy || !page} onClick={() => reset(page - 1)}>上一頁</Button>
+          第 {page + 1} 頁，共 {Math.ceil(data.total / PAGE_SIZE)} 頁
+          <Button variant="gray" disabled={busy || (page + 1) * PAGE_SIZE >= data.total} onClick={() => reset(page + 1)}>下一頁</Button>
+        </div>}
+      </div>
+      <Dialog open={!!removing} onClose={() => setRemoving("")} title="刪除這則留言？" actions={<>
         <Button variant="plain" onClick={() => setRemoving("")}>取消</Button>
-        <Button variant="danger" onClick={() => { setRemoving(""); void act("deleted", [removing]); }}>下架留言</Button>
-      </>}>留言和站長回覆會從題目下方移除，無法在後台復原</Dialog>
+        <Button variant="danger" onClick={() => { setRemoving(""); void act("deleted", removing); }}>刪除留言</Button>
+      </>}>留言與站長回覆會一併刪除，無法復原</Dialog>
+      <Dialog open={!!ban} onClose={() => setBan(null)} title={`停用帳號 ${ban?.account ?? ""} 的留言權？`} actions={<>
+        <Button variant="plain" onClick={() => setBan(null)}>取消</Button>
+        <Button variant="danger" disabled={!!contactError(note)} onClick={() => {
+          if (ban) void act("ban", ban.id);
+          setBan(null);
+        }}>{purge ? "停用並刪除全部留言" : "停用留言"}</Button>
+      </>}>
+        <TextField label="站長備註（選填）" maxLength={200} value={note} error={contactError(note) || undefined}
+          onChange={e => setNote(e.target.value)} />
+        <Checkbox label="同時刪除此帳號全部留言" hint="刪除後無法復原" checked={purge} onChange={e => setPurge(e.target.checked)} />
+      </Dialog>
     </>
   );
 }

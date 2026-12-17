@@ -137,15 +137,16 @@ export async function reviewCount(db: D1Database) {
 }
 
 export async function reviewPage(db: D1Database, status: Status, search: string, page: number,
-  kind: string, subkind: string, unanswered: boolean) {
-  const all = db.prepare("SELECT COUNT(*) AS n FROM comments");
+  kind: string, subkind: string, unanswered: boolean, includeTotal: boolean) {
+  const all = includeTotal ? [db.prepare("SELECT COUNT(*) AS n FROM comments")] : [];
   if (status === "banned") {
-    const [count, total, bans] = await db.batch<Ban & { n: number }>([
-      all, db.prepare("SELECT COUNT(*) AS n FROM comment_bans"),
+    const [total, bans, count] = await db.batch<Ban & { n: number }>([
+      db.prepare("SELECT COUNT(*) AS n FROM comment_bans"),
       db.prepare(`SELECT ban_id AS id, substr(user_id,1,8) AS account, created_at, note FROM comment_bans
         ORDER BY created_at DESC, ban_id LIMIT ? OFFSET ?`).bind(PAGE_SIZE, page * PAGE_SIZE),
+      ...all,
     ]);
-    return { all: count.results[0].n, total: total.results[0].n, bans: bans.results, items: [] };
+    return { all: count?.results[0].n, total: total.results[0].n, bans: bans.results, items: [] };
   }
   let where = "WHERE status = ?";
   const args: string[] = [status];
@@ -154,8 +155,7 @@ export async function reviewPage(db: D1Database, status: Status, search: string,
   if (subkind) { where += " AND subkind = ?"; args.push(subkind); }
   if (status === "approved" && unanswered) where += " AND reply_body IS NULL";
   const order = status === "hidden" ? "hidden_at ASC, id ASC" : "created_at DESC, id DESC";
-  const [count, total, rows] = await db.batch<ReviewComment & { n: number; counts: string }>([
-    all,
+  const [total, rows, count] = await db.batch<ReviewComment & { n: number; counts: string }>([
     db.prepare("SELECT COUNT(*) AS n FROM comments " + where).bind(...args),
     db.prepare(`SELECT id, target_id, body, kind, subkind, pinned, status, created_at, reply_body,
       hidden_reason, substr(user_id,1,8) AS account, display_name,
@@ -166,9 +166,10 @@ export async function reviewPage(db: D1Database, status: Status, search: string,
         GROUP BY reason)) AS counts
       FROM comments c ${where} ORDER BY ${order} LIMIT ? OFFSET ?`)
       .bind(...args, PAGE_SIZE, page * PAGE_SIZE),
+    ...all,
   ]);
   return {
-    all: count.results[0].n, total: total.results[0].n, bans: [],
+    all: count?.results[0].n, total: total.results[0].n, bans: [],
     items: rows.results.map(({ counts, ...item }) => ({ ...item, flags: JSON.parse(counts) })),
   };
 }

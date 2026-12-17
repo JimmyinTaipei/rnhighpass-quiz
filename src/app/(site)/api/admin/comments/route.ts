@@ -20,7 +20,8 @@ export async function GET(request: Request) {
   const page = Number(params.get("page") ?? 0);
   if (!Object.hasOwn(statuses, status) || search.length > 80 ||
       !Number.isSafeInteger(page) || page < 0 || page > 100000) return json({ ok: false }, 400);
-  return json(await reviewPage(notesDb(), status as Status, search, page, kind, subkind, params.get("unanswered") === "1"));
+  return json(await reviewPage(notesDb(), status as Status, search, page, kind, subkind,
+    params.get("unanswered") === "1", params.get("total") !== "0"));
 }
 
 export async function POST(request: Request) {

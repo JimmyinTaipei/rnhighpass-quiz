@@ -31,5 +31,5 @@ export type ReviewComment = Comment & {
   hidden_reason: "words" | "flags" | null; flags: Partial<Record<Reason, number>>;
 };
 export type Ban = { id: string; account: string; created_at: number; note: string | null };
-export type ReviewPage = { items: ReviewComment[]; bans: Ban[]; all: number; total: number };
+export type ReviewPage = { items: ReviewComment[]; bans: Ban[]; all?: number; total: number };
 export type ReplyNotice = { id: string; target_id: string; summary: string; reply_at: number };

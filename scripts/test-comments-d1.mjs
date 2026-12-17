@@ -76,9 +76,9 @@ test("DEV 開關與管理 API 的讀寫授權", async () => {
   assert.equal((await env.getComments(q, "author")).ok, false);
   assert.equal((await env.addComment(q, "留言", "author")).ok, false);
   assert.equal((await env.get()).status, 403);
-  assert.equal((await env.post("approved", [])).status, 403);
+  assert.equal((await env.post("restore", crypto.randomUUID())).status, 403);
   env.session.dev = true;
-  assert.equal((await env.post("approved", [], "", "https://other.invalid")).status, 403);
+  assert.equal((await env.post("restore", crypto.randomUUID(), "", "https://other.invalid")).status, 403);
   assert((await env.getComments(q, "author")).ok);
 });
 
@@ -157,7 +157,6 @@ async function published(env, owner, target = q, kind = "question") {
   env.session.user = { id: owner };
   assert((await env.addComment(target, "內容", owner, kind)).ok);
   const { id } = (await env.getComments(target, owner)).items.find(row => row.mine);
-
   env.session.dev = false;
   return id;
 }
@@ -308,7 +307,7 @@ test("網址、聯絡、道謝、類型與護理內容", async () => {
   assert.equal((await env.addComment(q, "內容", "author", "question", "related")).ok, false);
   for (const [i, body] of ["0.9% NaCl", "Na+/K+ 幫浦", "e.g. 測量體溫", "i.e. 即", "收縮壓 vs. 舒張壓",
     "血壓單位 mmHg.", "藥名縮寫 ASA.", "陰道出血", "肛門周圍皮膚", "乳房檢查", "性病防治", "死亡與哀傷",
-    "自殺評估與憂鬱症", "謝謝！這個口訣很好記：先看呼吸"].entries()) {
+    "間隔三小時", "低能量飲食", "代謝廢物", "自殺評估與憂鬱症", "謝謝！這個口訣很好記：先看呼吸"].entries()) {
     const id = "nurse" + i;
     env.session.user = { id };
     assert((await env.addComment(q, body, id)).ok, body);
@@ -359,4 +358,52 @@ test("停權、恢復、全刪、帳號清除保留停權與最大號", async ()
   await env.clearMyNotes("reader");
   await published(env, "new");
   assert.equal((await env.getComments(q, null)).items[0].author, "匿名同學 C");
+});
+
+test("0007 保留互動與額度，移除舊遮罩，依作者首次留言編號", () => {
+  const db = new DatabaseSync(":memory:");
+  for (const path of globSync("database/d1-notes/migrations/000[1-6]*.sql").sort()) db.exec(readFileSync(path, "utf8"));
+  db.exec(`
+    INSERT INTO comments(id,target_type,target_id,user_id,email_mask,body,status,kind,created_at) VALUES
+      ('a','question','q','u2','old***','文字','pending','question',1),
+      ('b','question','q','u1','old***','文字','rejected','supplement',2),
+      ('c','question','q','u1','old***','文字','approved','erratum',3),
+      ('d','question','q','u2','old***','文字','deleted','question',4);
+    INSERT INTO comment_votes VALUES ('c','u2',50);
+    INSERT INTO comment_flags VALUES ('c','u2','other',60);
+  `);
+  db.exec(readFileSync("database/d1-notes/migrations/0007_comments_v3.sql", "utf8"));
+  assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
+  assert(!db.prepare("PRAGMA table_info(comments)").all().some(col => col.name === "email_mask"));
+  assert.deepEqual(db.prepare("SELECT * FROM comments ORDER BY id").all().map(r =>
+    [r.status, r.kind, r.anon_no, r.display_name, r.body]), [
+    ["deleted", "question", 1, null, ""], ["deleted", "supplement", 2, null, ""],
+    ["approved", "question", 2, null, "文字"], ["deleted", "question", 1, null, ""],
+  ]);
+  assert.equal(db.prepare("SELECT used FROM comment_flag_usage").get().used, 1);
+  for (const table of ["comment_flags", "comment_votes"]) assert.equal(db.prepare("SELECT comment_id FROM " + table).get().comment_id, "c");
+  db.exec("UPDATE comments SET status='deleted' WHERE id='c'");
+  for (const table of ["comment_flags", "comment_votes"]) assert.equal(db.prepare("SELECT * FROM " + table).all().length, 0);
+  db.close();
+});
+
+test("名稱上限、管理頁總數、臨床標籤、停權及復原識別碼不使用帳號前綴", async () => {
+  const env = setup();
+  const author = "12345678-a";
+  env.session.user = { id: author, user_metadata: { full_name: " ", name: "🌱".repeat(55) } };
+  assert((await env.addComment(q, "看題目關鍵字", author, "supplement", "clinical", false)).ok);
+  const [item] = (await env.getComments(q, null)).items;
+  assert.equal(item.author, "🌱".repeat(50));
+  assert.equal(item.subkind, "clinical");
+  const id = await published(env, "12345678-b");
+  env.session.dev = true;
+  assert.equal((await (await env.get()).json()).all, 2);
+  assert.equal((await (await env.get("?status=approved&total=0")).json()).all, undefined);
+  assert.equal((await env.post("reply", id, "a@b.test")).status, 400);
+  await env.post("ban", item.id, "", origin, true);
+  assert.deepEqual((await env.getComments(q, null)).items.map(c => c.id), [id]);
+  assert.equal((await env.getComments(q, "12345678-b")).banned, false);
+  const saved = env.sql.prepare("SELECT * FROM comments WHERE id=?").get(item.id);
+  assert.equal(saved.display_name, null);
+  assert.equal(saved.body, "");
 });
