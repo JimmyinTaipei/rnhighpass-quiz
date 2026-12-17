@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserStatus } from "@/lib/data";
+import { googleName } from "@/lib/comments/validation";
 import { isAdmin } from "@/lib/auth";
 import { getDevMode } from "@/lib/dev-mode";
 import { getUserPlans } from "@/lib/plan-data";
@@ -51,12 +52,11 @@ export async function GET() {
     getUserPlans(),
   ]);
   // 顯示 Google 名稱而不是 email：截圖分享時不會把 email 露出去
-  const meta = user.user_metadata as { full_name?: string; name?: string } | undefined;
   const body: Viewer = {
     authStatus: "authenticated",
     loggedIn: true,
     userId: user.id,
-    displayName: meta?.full_name ?? meta?.name ?? "已登入",
+    displayName: googleName(user.user_metadata),
     admin,
     devMode,
     activePlan: plansResult.national

@@ -1,6 +1,7 @@
 import { canModerate } from "@/lib/comments/access";
-import { PAGE_SIZE, kinds, statuses, type Status } from "@/lib/comments/config";
-import { managePublished, moderate, reply, reviewPage } from "@/lib/comments/repo";
+import { subkinds, kinds, statuses, type Status } from "@/lib/comments/config";
+import { banAuthor, moderate, reply, reviewPage } from "@/lib/comments/repo";
+import { contactError } from "@/lib/comments/validation";
 import { notesDb } from "@/lib/notes/db";
 
 function json(data: unknown, status = 200) {
@@ -10,14 +11,16 @@ function json(data: unknown, status = 200) {
 export async function GET(request: Request) {
   if (!(await canModerate())) return json({ ok: false }, 403);
   const params = new URL(request.url).searchParams;
-  const status = params.get("status") ?? "pending";
+  const status = params.get("status") ?? "hidden";
   const kind = params.get("kind") ?? "";
+  const subkind = params.get("subkind") ?? "";
+  if (subkind && (kind === "question" || !Object.hasOwn(subkinds, subkind))) return json({ ok: false }, 400);
   if (kind && !Object.hasOwn(kinds, kind)) return json({ ok: false }, 400);
   const search = params.get("q")?.trim() ?? "";
   const page = Number(params.get("page") ?? 0);
   if (!Object.hasOwn(statuses, status) || search.length > 80 ||
       !Number.isSafeInteger(page) || page < 0 || page > 100000) return json({ ok: false }, 400);
-  return json(await reviewPage(notesDb(), status as Status, search, page, kind, params.get("unanswered") === "1"));
+  return json(await reviewPage(notesDb(), status as Status, search, page, kind, subkind, params.get("unanswered") === "1"));
 }
 
 export async function POST(request: Request) {
@@ -27,17 +30,17 @@ export async function POST(request: Request) {
   const host = request.headers.get("host") ?? url.host;
   if (request.headers.get("origin") !== `${url.protocol}//${host}` ||
       request.headers.get("content-type")?.split(";")[0] !== "application/json") return json({ ok: false }, 403);
-  const { action, ids, body } = await request.json().catch(() => null) ?? {};
-  if (!Array.isArray(ids) || !ids.length || ids.length > PAGE_SIZE || new Set(ids).size !== ids.length ||
-      ids.some(id => typeof id !== "string" || id.length !== 36)) return json({ ok: false }, 400);
-  if (ids.length === 1 && (action === "keep" || action === "pin" || action === "unpin")) {
-    return json({ changed: await managePublished(notesDb(), action, ids[0]) });
+  const { action, id, body, purge } = await request.json().catch(() => null) ?? {};
+  if (typeof id !== "string" || (id.length !== 36 && !(action === "unban" && id.length === 32))) return json({ ok: false }, 400);
+  if (action === "restore" || action === "pin" || action === "unpin" || action === "deleted" || action === "unban") {
+    return json({ changed: await moderate(notesDb(), action, id) });
   }
-  if (action === "reply" && ids.length === 1 && typeof body === "string" && body.trim() && body.length <= 2000) {
-    return json({ changed: await reply(notesDb(), ids[0], body.trim()) });
+  if (typeof body !== "string" || body.length > 2000 || contactError(body)) return json({ ok: false }, 400);
+  if (action === "reply" && body.trim()) {
+    return json({ changed: await reply(notesDb(), id, body.trim()) });
   }
-  if (action === "approved" || action === "rejected" || (action === "deleted" && ids.length === 1)) {
-    return json({ changed: await moderate(notesDb(), action, ids) });
+  if (action === "ban" && typeof purge === "boolean" && body.length <= 200 && !/[\r\n]/.test(body)) {
+    return json({ changed: await banAuthor(notesDb(), id, body.trim(), purge) });
   }
   return json({ ok: false }, 400);
 }

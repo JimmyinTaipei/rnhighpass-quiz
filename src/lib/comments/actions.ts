@@ -1,10 +1,11 @@
 "use server";
 
+import { commentError, googleName } from "./validation";
 import { notesDb } from "../notes/db";
 import { resolveTarget } from "../notes/targets";
 import { commentsEnabled, withCommentUser } from "./access";
-import { COMMENT_LIMIT, kinds, reasons, type Kind, type Reason } from "./config";
-import { deleteOwnComment, flag, questionComments, seenQuery, setVote, submitComment, unreadReplies } from "./repo";
+import { subkinds, type Subkind, kinds, reasons, type Kind, type Reason } from "./config";
+import { commentCounts, changeOwnComment, flag, questionComments, seenQuery, setVote, submitComment, unreadReplies } from "./repo";
 
 const invalid = { ok: false, reason: "找不到這道題目，請重新整理後再試" } as const;
 
@@ -12,28 +13,47 @@ export async function getComments(target: string, expected: string | null) {
   if (typeof target !== "string" || !/^[\w-]{1,80}$/.test(target)) return invalid;
   if (expected === null) {
     if (!(await commentsEnabled())) return { ok: false, reason: "目前未開放留言" } as const;
-    return { ok: true, items: await questionComments(notesDb(), target, null) } as const;
+    return { ok: true, ...await questionComments(notesDb(), target, null) } as const;
   }
   return withCommentUser(expected, async (db, user) =>
-    ({ ok: true, items: await questionComments(db, target, user.id) }) as const);
+    ({ ok: true, ...await questionComments(db, target, user.id) }) as const);
 }
 
-export async function addComment(target: string, body: string, expected: string, kind: Kind = "question") {
+export async function getCommentCounts(targets: string[]) {
+  if (!Array.isArray(targets) || !targets.length || targets.length > 100 ||
+      targets.some(t => typeof t !== "string" || !/^[\w-]{1,80}$/.test(t)) || !(await commentsEnabled())) return null;
+  return commentCounts(notesDb(), [...new Set(targets)]);
+}
+
+export async function addComment(target: string, body: string, expected: string, kind: Kind = "supplement",
+  subkind: Subkind | null = null, anonymous = true) {
   return withCommentUser(expected, async (db, user) => {
-    if (typeof body !== "string" || !body.trim() || Array.from(body).length > COMMENT_LIMIT) {
-      return { ok: false, reason: "請輸入 1 至 500 字的留言" } as const;
+    const error = commentError(body);
+    if (error) return { ok: false, reason: error } as const;
+    if (typeof kind !== "string" || !Object.hasOwn(kinds, kind) || typeof anonymous !== "boolean" ||
+        (subkind !== null && (kind !== "supplement" || typeof subkind !== "string" || !Object.hasOwn(subkinds, subkind)))) {
+      return { ok: false, reason: "請重新選擇留言類型與匿名設定" } as const;
     }
-    if (typeof kind !== "string" || !Object.hasOwn(kinds, kind)) return invalid;
+    const name = anonymous ? null : googleName(user.user_metadata);
+    if (!anonymous && !name) return { ok: false, reason: "你的帳號沒有名稱，只能匿名" } as const;
     if (!(await resolveTarget("question", target))) return invalid;
-    const added = await submitComment(db, target, user.id, user.email, body.trim(), kind);
-    if (!added) return { ok: false, reason: "同一題請間隔 1 分鐘，每天最多 20 則。請稍後再試" } as const;
+    const reason = await submitComment(db, target, user.id, body.trim(), kind, subkind, name);
+    if (reason) return { ok: false, reason } as const;
     return { ok: true } as const;
   });
 }
 
+export async function anonymizeComment(id: string, expected: string) {
+  return editOwn(id, expected, false);
+}
+
 export async function deleteComment(id: string, expected: string) {
+  return editOwn(id, expected, true);
+}
+
+function editOwn(id: string, expected: string, remove: boolean) {
   return withCommentUser(expected, async (db, user) => {
-    if (typeof id !== "string" || id.length !== 36 || !(await deleteOwnComment(db, user.id, id))) {
+    if (typeof id !== "string" || id.length !== 36 || !(await changeOwnComment(db, user.id, id, remove))) {
       return { ok: false, reason: "找不到這則留言，請重新整理後再試" } as const;
     }
     return { ok: true } as const;

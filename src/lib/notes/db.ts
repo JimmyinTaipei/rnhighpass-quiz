@@ -30,6 +30,7 @@ export async function clearMyNotes(userId: string, getDb: () => D1Database | und
   if (!db) return { ok: false as const, reason: "無法取得筆記資料庫" };
   try {
     // 先移除用量，使逐列刪除時 trigger 不會反覆更新同一列
+    // comments 的外鍵會清除別人的互動。保留 comment_bans 與不含帳號的每題最大代號。
     const tables = ["note_usage", "notes", "highlights", "note_quota_overrides", "ai_usage", "ai_prefs",
       "comment_votes", "comment_flags", "comment_flag_usage", "comments"];
     const results = await db.batch(tables.map(table =>
