@@ -307,7 +307,7 @@ test("網址、聯絡、道謝、類型與護理內容", async () => {
   assert.equal((await env.addComment(q, "內容", "author", "question", "related")).ok, false);
   for (const [i, body] of ["0.9% NaCl", "Na+/K+ 幫浦", "e.g. 測量體溫", "i.e. 即", "收縮壓 vs. 舒張壓",
     "血壓單位 mmHg.", "藥名縮寫 ASA.", "陰道出血", "肛門周圍皮膚", "乳房檢查", "性病防治", "死亡與哀傷",
-    "間隔三小時", "低能量飲食", "代謝廢物", "自殺評估與憂鬱症", "謝謝！這個口訣很好記：先看呼吸"].entries()) {
+    "間隔三小時", "低能量飲食", "代謝廢物", "含氮廢物蓄積", "病人說一直有叫我去死的聲音", "先天性甲狀腺低能症", "精神疾病或智障者", "自殺評估與憂鬱症", "謝謝！這個口訣很好記：先看呼吸"].entries()) {
     const id = "nurse" + i;
     env.session.user = { id };
     assert((await env.addComment(q, body, id)).ok, body);
