@@ -39,6 +39,7 @@ export function ChapterGrid({
       <PageHeader
         title={<span className="text-subj-deep">{subject.name}</span>}
         // 2026-12-04 使用者：總覽不寫「N 章・主章 N 題」；兩顆鈕放標題同一行右側，「前往刷題」用考科深色底
+        splitMobileActions
         actions={
           <>
             {chapters[0] && (

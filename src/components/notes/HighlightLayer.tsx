@@ -212,10 +212,10 @@ function Layer({ slug, owner, highlight, selectionAction }: {
   const part = anchor && sections?.find(s => s.id === anchor.section_id && s.hash === anchor.content_hash);
   const action = anchor && !editing && part && !busy ? selectionAction?.(anchor, part.text, close) : null;
   return (
-    <div ref={host}>
+    <div ref={host} className="min-w-0 empty:hidden">
       {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
       {paintable && (
-        <Switch className="ml-auto w-fit" label="暫時隱藏螢光" checked={hidden}
+        <Switch className="w-fit" label="隱藏螢光" checked={hidden}
           onChange={event => { close(); setHidden(event.target.checked); }} />
       )}
       {orphans.length > 0 && (

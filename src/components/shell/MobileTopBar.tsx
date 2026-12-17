@@ -29,7 +29,7 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
   if (useMobileBarHidden()) return null;
 
   return (
-    <header className="sticky top-0 z-30 overflow-x-clip border-b border-line bg-card pt-(--chrome-top) lg:hidden">
+    <header data-mobile-top-bar="" className="sticky top-0 z-30 overflow-x-clip border-b border-line bg-card pt-(--chrome-top) lg:hidden">
       <div className="flex h-12 items-center gap-1 px-2">
         {parent ? (
           <Link

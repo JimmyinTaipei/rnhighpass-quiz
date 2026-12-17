@@ -64,7 +64,7 @@ export function useHighlightNotes() {
 export function ArticleNoteButton() {
   const ctx = useContext(ArticleContext);
   if (!ctx) return null;
-  return <NoteButton label="文章筆記" count={ctx.total} open={() => ctx.open(ctx.slug)} />;
+  return <NoteIcon label="文章筆記" count={ctx.total} open={() => ctx.open(ctx.slug)} />;
 }
 
 export function SectionNoteButton({ id, title }: Section) {
@@ -73,13 +73,24 @@ export function SectionNoteButton({ id, title }: Section) {
   const target = ctx.slug + "#" + id;
   const count = ctx.store.count("kb", target);
   return (
+    <NoteIcon
+      label={title + "的段落筆記" + (count ? "，" + count + " 則" : "")}
+      count={count}
+      open={() => ctx.open(target)}
+      className="-m-1.5"
+    />
+  );
+}
+
+function NoteIcon({ label, count, open, className }: { label: string; count: number; open: () => void; className?: string }) {
+  return (
     <IconButton
       aria-haspopup="dialog"
-      label={title + "的段落筆記" + (count ? "，" + count + " 則" : "")}
-      className={"-m-1.5 " + (count ? "text-blue-deep" : "text-ink-muted")}
+      label={label}
+      className={`${className ?? ""} ${count ? "text-blue-deep" : "text-ink-muted"}`}
       onClick={event => {
         event.currentTarget.focus({ preventScroll: true });
-        ctx.open(target);
+        open();
       }}
     >
       <NotebookPen size={17} aria-hidden />

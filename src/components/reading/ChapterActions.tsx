@@ -9,8 +9,7 @@ import { buttonClass } from "@/components/ui/primitives";
  * 章節頁的「開始測驗」「匯出本章 PDF」(規格 A 第六節第 3 點)：
  * 預設只含主章題，勾「含跨章收錄」後兩個連結都加 xchap=1。
  *
- * 2026-12-04 使用者：刷題、測驗一律在標題同一行的右上角(同科目總覽的「前往刷題」)，
- * 所以「開始測驗＋含跨章收錄」放標題列，「匯出本章 PDF」留在下方工具列；兩處共用勾選狀態。
+ * 刷本章和匯出共用工具列的跨章選項。
  */
 interface Ctx {
   chapterId: number;
@@ -64,22 +63,26 @@ export function StartChapterQuiz() {
   if (ctx.to) qs.set("to", ctx.to);
   const quizHref = `/chapters/${ctx.chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
   return (
-    <div className="flex shrink-0 flex-wrap items-center gap-3">
-      {ctx.crossCount > 0 && ctx.hasMain && (
-        <label className="-ml-1 flex min-h-(--tap) cursor-pointer items-center gap-2 rounded-btn px-1.5 text-meta text-ink hover:bg-hover">
-          <input
-            type="checkbox"
-            checked={ctx.withCross}
-            onChange={(e) => ctx.setWithCross(e.target.checked)}
-            className="size-4 accent-(--color-blue-deep)"
-          />
-          含跨章收錄
-        </label>
-      )}
-      <Link href={quizHref} className={buttonClass({ variant: "subject", size: "lg" })}>
-        <ListChecks size={18} /> 刷本章
-      </Link>
-    </div>
+    <Link href={quizHref} className={buttonClass({ variant: "subject", size: "lg" })}>
+      <ListChecks size={18} /> 刷本章
+    </Link>
+  );
+}
+
+export function CrossChapterToggle() {
+  const ctx = useContext(ChapterActionsContext);
+  if (!ctx?.hasMain || !ctx.crossCount) return null;
+  return (
+    <label title="含跨章收錄" className="flex min-h-(--tap) cursor-pointer items-center gap-1 whitespace-nowrap rounded-btn text-meta text-ink hover:bg-hover md:-ml-1 md:gap-2 md:px-1.5">
+      <input
+        type="checkbox"
+        aria-label="含跨章收錄"
+        checked={ctx.withCross}
+        onChange={(e) => ctx.setWithCross(e.target.checked)}
+        className="size-4 accent-(--color-blue-deep)"
+      />
+      <span>含跨章<span className="max-md:hidden">收錄</span></span>
+    </label>
   );
 }
 

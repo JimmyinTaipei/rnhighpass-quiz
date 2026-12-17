@@ -26,6 +26,7 @@ export function ViewControls({
   reveal,
   defaultView = "quiz",
   modes = VIEW_MODES,
+  mobileAction,
   children,
   trailing,
 }: {
@@ -35,6 +36,7 @@ export function ViewControls({
   modes?: readonly ViewMode[];
   /** 這一章沒帶 ?view= 時的模式；切回它時把參數拿掉，網址保持乾淨 */
   defaultView?: ViewMode;
+  mobileAction?: React.ReactNode;
   /** 右側小按鈕組的前段（章節頁放「展開、收合」） */
   children?: React.ReactNode;
   /** 右側小按鈕組的後段（章節頁放「匯出」） */
@@ -55,23 +57,27 @@ export function ViewControls({
 
   return (
     <div className="@container/controls flex w-full flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
-      {modes.length > 1 && (
-        <Segmented<ViewMode>
-          label="章節檢視"
-          value={view}
-          onChange={mode => update({ view: mode === defaultView ? null : mode })}
-          options={modes.map(mode => {
-            const { label, shortLabel, Icon } = VIEW_LABELS[mode];
-            return { value: mode, label: <span className="flex items-center gap-1">
-              <Icon size={14} aria-hidden />
-              <span aria-hidden className="@lg/controls:hidden">{shortLabel}</span>
-              <span className="sr-only @lg/controls:not-sr-only">{label}</span>
-            </span> };
-          })}
-        />
-      )}
-
-      <div className="flex max-w-full flex-wrap items-center gap-2">
+      <div className={mobileAction ? "flex flex-wrap items-center justify-between gap-2 max-md:w-full" : "contents"}>
+        {modes.length > 1 && (
+          <Segmented<ViewMode>
+            label="章節檢視"
+            value={view}
+            onChange={mode => update({ view: mode === defaultView ? null : mode })}
+            options={modes.map(mode => {
+              const { label, shortLabel, Icon } = VIEW_LABELS[mode];
+              return { value: mode, label: <span className="flex items-center gap-1">
+                <Icon size={14} aria-hidden />
+                <span aria-hidden className="@lg/controls:hidden">{shortLabel}</span>
+                <span className="sr-only @lg/controls:not-sr-only">{label}</span>
+              </span> };
+            })}
+          />
+        )}
+        {mobileAction && <div className="md:hidden">{mobileAction}</div>}
+      </div>
+      <div className={mobileAction
+        ? "flex max-w-full flex-wrap items-center gap-2 max-md:gap-1 max-md:[&>:is(button,a)]:gap-1 max-md:[&>:is(button,a)]:px-2"
+        : "flex max-w-full flex-wrap items-center gap-2"}>
         {children}
 
         {/* 考點總覽不直接顯示題目，這個開關沒有作用 */}

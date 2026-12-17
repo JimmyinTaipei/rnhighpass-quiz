@@ -32,7 +32,7 @@ import { isFiltering, matchesSitting, sittingsOf } from "@/lib/sitting-filter";
 import { isScopeNarrowerThan, resolveSittingFilter } from "@/lib/global-scope";
 import { getGlobalScope } from "@/lib/global-scope-server";
 import { SittingFilterBar } from "@/components/reading/SittingFilterBar";
-import { ChapterActionsProvider, ExportChapterPdf, StartChapterQuiz } from "@/components/reading/ChapterActions";
+import { ChapterActionsProvider, CrossChapterToggle, ExportChapterPdf, StartChapterQuiz } from "@/components/reading/ChapterActions";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import { chapterCountText, scopeChapterCountText } from "@/lib/question-sets";
@@ -165,9 +165,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         from={sittingFilter.from}
         to={sittingFilter.to}
       >
-        {/* 測驗在標題同一行右側(2026-12-04：刷題、測驗一律在右上角) */}
-        {/* 返回鍵在左欄目錄上方（19b），路徑列是標題下一行的科目名 */}
-        {/* 手機（批次 B 35-3）：章標題 → 科目・病理 → 「開始測驗」靠右；sm 以上「開始測驗」在標題右側 */}
+        {/* 桌機在標題右側，手機分到檢視切換與閱讀工具兩列。 */}
         <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2">
           {/* 學校考試標記（◎期中考）在章標題右側（批次 27d）：目錄欄的章名下拉鈕不再放 */}
           <div className="col-span-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:col-span-1">
@@ -187,14 +185,15 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               </Link>
             </p>
           )}
-          <div className="col-span-2 justify-self-end sm:col-span-1 sm:col-start-2 sm:row-span-2 sm:row-start-1">
+          <div className="col-start-2 row-span-2 row-start-1 hidden flex-wrap items-center gap-3 justify-self-end md:flex">
+            <CrossChapterToggle />
             <StartChapterQuiz />
           </div>
         </div>
 
         <div className="mb-6">
-          {/* 手機兩排：「考點｜題目」、「展開、收合、答案、匯出」（35-2，12-11 加回圖示後分行） */}
-          <ViewControls view={view} reveal={reveal} defaultView={defaultView} trailing={<ExportChapterPdf />}>
+          <ViewControls view={view} reveal={reveal} defaultView={defaultView} mobileAction={<StartChapterQuiz />} trailing={<ExportChapterPdf />}>
+            <div className="contents md:hidden"><CrossChapterToggle /></div>
             <TopicHashOpener />
           </ViewControls>
         </div>
@@ -242,8 +241,8 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               size={16}
               className="shrink-0 text-muted transition-transform group-open:rotate-90"
             />
-            <span className="text-title font-bold text-subj-deep">本章相關比較表</span>
-            <span className="text-meta text-ink-muted">{chapterTables.length} 張</span>
+            <span className="min-w-0 flex-1 text-title font-bold text-subj-deep">本章相關比較表</span>
+            <span className="shrink-0 whitespace-nowrap text-meta text-ink-muted">{chapterTables.length} 張</span>
           </summary>
           <div className="mt-2 ml-2 grid gap-2 border-l border-card-border pl-4 transition-colors md:grid-cols-2 hover:border-subj-mid">
             {chapterTables.map((t) => (

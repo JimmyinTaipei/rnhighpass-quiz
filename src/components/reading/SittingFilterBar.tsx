@@ -77,7 +77,7 @@ export function SittingFilterBar({
   return (
     <div className={`mb-6 space-y-2.5 transition-opacity ${pending ? "opacity-60" : ""}`}>
       {/* 批次 B 35-4：「改範圍」「看全部」放在「範圍 … 到 …」同一行右側，題數文字換到下一行 */}
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 max-md:[&_select]:h-8 max-md:[&_select]:min-h-8 max-md:[&_select]:py-0">
         <SittingRangeSelect
           sittings={sittings}
           from={currentFrom}

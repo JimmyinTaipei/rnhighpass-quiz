@@ -7,7 +7,7 @@ import { BookOpen, Check, ChevronDown, ChevronUp, FileText, Play } from "lucide-
 import { PaperAttemptDialog } from "@/components/plan/PaperAttemptDialog";
 import { HorizontalScrollHint } from "@/components/ui/HorizontalScrollHint";
 import { portalRoot } from "@/components/ui/overlays";
-import { Badge, Button, FOCUS } from "@/components/ui/primitives";
+import { Badge, Button, Chip, FOCUS } from "@/components/ui/primitives";
 import { examPaperBrowseHref, paperKeyFromSittingGroup, paperUnansweredQuizHref } from "@/lib/plans";
 import { questionCountText } from "@/lib/question-sets";
 import { sittingLabel } from "@/lib/sitting-filter";
@@ -94,6 +94,25 @@ export function PaperGrid({
       : { primaryRows: sittings, collapsibleRows: [] };
   }, [sittings, inScopeSittingSet]);
 
+  const grid = useRef<HTMLDivElement>(null);
+  const years = [...new Set(sittings.map(sitting => sitting.split("-")[0]))];
+
+  function jumpToYear(year: string) {
+    const matches = (sitting: string) => sitting.startsWith(year + "-");
+    const inRange = primaryRows.find(matches);
+    const target = inRange ?? collapsibleRows.find(matches);
+    if (!target) return;
+    if (!inRange) setShowOutOfScope(true);
+    requestAnimationFrame(() => {
+      const rows = grid.current?.querySelectorAll<HTMLElement>("[data-sitting]");
+      const row = Array.from(rows ?? []).find(el => el.dataset.sitting === target && el.getClientRects().length);
+      if (!row) return;
+      // 手機頂欄含分區導覽與安全區，依實際高度避開遮擋。
+      const top = document.querySelector("[data-mobile-top-bar]")?.getBoundingClientRect().bottom ?? 0;
+      window.scrollBy({ top: row.getBoundingClientRect().top - top });
+    });
+  }
+
   const renderCell = (sitting: string, group: ExamGroupId, outOfScope: boolean, showGroupName = false) => {
     const paperKey = paperKeyFromSittingGroup(sitting, group);
     return (
@@ -116,6 +135,7 @@ export function PaperGrid({
   const renderCard = (sitting: string, outOfScope: boolean) => (
     <section
       key={sitting}
+      data-sitting={sitting}
       aria-label={`${sittingLabel(sitting)} 各考科`}
       className="rounded-card border border-line bg-card p-3"
     >
@@ -131,7 +151,7 @@ export function PaperGrid({
   );
 
   const renderRow = (sitting: string, outOfScope: boolean) => (
-    <tr key={sitting}>
+    <tr key={sitting} data-sitting={sitting}>
       <th
         scope="row"
         className={cn("px-2 py-1 text-left text-ui font-medium whitespace-nowrap tabular-nums", outOfScope ? "text-ink-muted" : "text-ink-strong")}
@@ -149,7 +169,14 @@ export function PaperGrid({
   );
 
   return (
-    <div className="space-y-4">
+    <div ref={grid} className="space-y-4">
+      {mobileLayout === "cards" && (
+        <nav aria-label="跳到考試年份" className="flex gap-2 overflow-x-auto py-1.5 md:hidden">
+          {years.map(year => (
+            <Chip key={year} selected={false} onToggle={() => jumpToYear(year)}>{year} 年</Chip>
+          ))}
+        </nav>
+      )}
       <div className="flex flex-wrap items-center gap-3 text-meta text-ink-muted" aria-label="方格狀態圖例">
         {isLoggedIn ? (
           <>

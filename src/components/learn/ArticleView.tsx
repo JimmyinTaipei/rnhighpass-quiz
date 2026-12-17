@@ -209,21 +209,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
     >
       <header className="mb-6 flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          {/* 回報、筆記、收藏 */}
-          <div className="flex items-start justify-between gap-3">
-            <h1 className={`${isPanel ? "text-display" : "text-hero"} min-w-0 font-bold text-deep`}>{article.title}</h1>
-            <div className={`flex shrink-0 items-center gap-3 ${isPanel ? "pt-1" : "pt-2"}`}>
-              <ReportButton
-                title="建議改進"
-                targetLabel={`知識頁「${article.title}」`}
-                defaultCategory="suggestion"
-                categories={KNOWLEDGE_REPORT_CATEGORIES}
-                pagePath={`/learn/${slug}`}
-              />
-              <ArticleNoteButton />
-              <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
-            </div>
-          </div>
+          <h1 className={`${isPanel ? "text-display" : "text-hero"} min-w-0 font-bold text-deep`}>{article.title}</h1>
           {/* 位置（原本的路徑列，2026-12-05 改成標題下一行的小字） */}
           <p className="mt-0.5 flex flex-wrap items-center gap-x-1 text-ui text-muted">
             <Link href="/learn" className="hover:text-deep">
@@ -256,7 +242,20 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             )}
           </p>
           {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
-          {!isPanel && !isMockOnly() && <HighlightLayer slug={slug} />}
+          <div className="mt-2 flex flex-wrap items-center gap-x-3">
+            {!isPanel && !isMockOnly() && <HighlightLayer slug={slug} />}
+            <div className="flex items-center gap-1 [&_button]:m-0 [&_button>svg]:size-(--kb-content-favorite-icon-size)">
+              <ReportButton
+                title="建議改進"
+                targetLabel={`知識頁「${article.title}」`}
+                defaultCategory="suggestion"
+                categories={KNOWLEDGE_REPORT_CATEGORIES}
+                pagePath={`/learn/${slug}`}
+              />
+              <ArticleNoteButton />
+              <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
+            </div>
+          </div>
           {ctx.editSlug && (
             <div className="mt-2">
               <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />

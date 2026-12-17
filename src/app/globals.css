@@ -498,6 +498,9 @@ body {
   min-height: var(--kb-content-favorite-size); min-width: var(--kb-content-favorite-size); padding: 0.25rem;
   background: var(--color-page); border: 1px solid var(--color-card-border);
 }
+@media (width < 48rem) {
+  .kb-table-toolbar .kb-table-favorite { background: transparent; border: none; }
+}
 .kb-table-favorite { min-height: 2.75rem; min-width: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
 .kb-table-favorite::after { display: none; }
 .kb-table-toolbar .kb-table-favorite::after { display: block; inset: calc(-1 * var(--kb-content-favorite-hit-block)) calc(-1 * var(--kb-content-favorite-hit-inline)); }

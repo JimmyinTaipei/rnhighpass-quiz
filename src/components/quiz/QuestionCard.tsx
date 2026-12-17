@@ -241,7 +241,7 @@ export function QuestionCard({
   const [localCorrectExplanationOpen, setCorrectExplanationOpen] = useState<boolean | null>(null);
   const correctExplanationOpen = localCorrectExplanationOpen ?? restored?.correctExplanationOpen ?? false;
   const isBrowsePage = mode === "chapter" || mode === "exam";
-  const canPeek = isBrowsePage && !browseMode && !controlled && !isAnswered;
+  const canPeek = (isBrowsePage || mode === "learn") && !browseMode && !controlled && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
   const resolvedImages = images ?? question.images ?? [];
   const hasNoOptions = OPTION_KEYS.every((k) => !options[k]?.trim());
