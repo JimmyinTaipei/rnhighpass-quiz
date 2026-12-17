@@ -42,6 +42,15 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-17-2",
+    date: "2026-12-17",
+    items: [
+      { text: "知識頁的回報、筆記、收藏移到標題下方，跟「隱藏螢光」排在同一列" },
+      { text: "知識頁小測驗每題可以單獨「看這一題的答案與詳解」，跟科目頁一樣" },
+      { text: "手機版：章節頁「刷本章」跟考點／題目放同一行、科目頁「繼續讀」和「前往刷題」並排、歷年考題上方可以點年份直接跳過去", href: "/exams" },
+    ],
+  },
+  {
     id: "2026-12-17-1",
     date: "2026-12-17",
     items: [
