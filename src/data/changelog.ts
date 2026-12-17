@@ -42,6 +42,13 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-17-1",
+    date: "2026-12-17",
+    items: [
+      { text: "題目開放留言：揭曉答案後切到「留言」分頁，可以補充口訣、相關考點或提出疑問；預設匿名，登入後才能留言，按「有幫助」讓好留言排前面" },
+    ],
+  },
+  {
     id: "2026-12-16-4",
     date: "2026-12-16",
     items: [

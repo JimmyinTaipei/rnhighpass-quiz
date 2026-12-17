@@ -1,4 +1,4 @@
-export const COMMENTS_PUBLIC = false;
+export const COMMENTS_PUBLIC = true;
 export const COMMENT_LIMIT = 300;
 export const PAGE_SIZE = 30;
 export const statuses = { hidden: "待處理", approved: "已公開", deleted: "已刪除", history: "處理紀錄", banned: "已停用帳號" };
