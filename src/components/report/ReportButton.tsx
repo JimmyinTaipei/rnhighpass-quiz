@@ -21,6 +21,7 @@ interface ReportButtonProps {
   tableId?: string;
   targetLabel: string;
   /** icon = 題目卡右上角的小圖示；text = 比較表頁的文字按鈕 */
+  trigger?: string;
   variant?: "icon" | "text";
   /** 按鈕與對話框標題，預設「回報錯誤」；知識頁用「建議改進」 */
   title?: string;
@@ -34,6 +35,7 @@ export function ReportButton({
   questionId,
   tableId,
   targetLabel,
+  trigger,
   variant = "icon",
   title = "回報錯誤",
   defaultCategory,
@@ -50,7 +52,9 @@ export function ReportButton({
 
   return (
     <>
-      {variant === "icon" ? (
+      {trigger ? (
+        <Button variant="plain" className="px-0 text-meta text-blue-ink" onClick={openSheet}>{trigger}</Button>
+      ) : variant === "icon" ? (
         <IconButton
           label={title}
           onClick={openSheet}

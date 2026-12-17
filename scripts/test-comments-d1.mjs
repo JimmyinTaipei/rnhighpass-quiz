@@ -12,7 +12,7 @@ const { outputFiles } = await build({
     contents: `export * from "./src/lib/comments/actions";
       export * from "./src/app/(site)/api/admin/comments/route";
       export {getReviewCounts} from "./src/lib/comments/counts";
-      export {reviewCount} from "./src/lib/comments/repo";
+      export {reviewCount,alias} from "./src/lib/comments/repo";
       export {clearMyNotes} from "./src/lib/notes/db";`,
     resolveDir: process.cwd(),
   },
@@ -64,9 +64,9 @@ function setup(open = true) {
   new Function("module", "require", "session", outputFiles[0].text)(mod, localRequire, session);
   const api = mod.exports;
   const get = (query = "") => api.GET(new Request(origin + "/api/admin/comments" + query));
-  const post = (action, ids, body, source = origin) => api.POST(new Request(origin + "/api/admin/comments", {
+  const post = (action, id, body, source = origin, purge = false) => api.POST(new Request(origin + "/api/admin/comments", {
     method: "POST", headers: { origin: source, "Content-Type": "application/json" },
-    body: JSON.stringify({ action, ids, body }),
+    body: JSON.stringify({ action, id, body, purge }),
   }));
   return { session, get, post, sql, db, ...api };
 }
@@ -76,73 +76,87 @@ test("DEV 開關與管理 API 的讀寫授權", async () => {
   assert.equal((await env.getComments(q, "author")).ok, false);
   assert.equal((await env.addComment(q, "留言", "author")).ok, false);
   assert.equal((await env.get()).status, 403);
-  assert.equal((await env.post("approved", [])).status, 403);
+  assert.equal((await env.post("restore", crypto.randomUUID())).status, 403);
   env.session.dev = true;
-  assert.equal((await env.post("approved", [], "", "https://other.invalid")).status, 403);
+  assert.equal((await env.post("restore", crypto.randomUUID(), "", "https://other.invalid")).status, 403);
   assert((await env.getComments(q, "author")).ok);
 });
 
-test("先審後公開、本人隔離、遮罩、批次決定、回覆與移除", async () => {
+test("立即公開、名稱快照、改匿名、跨題和刪除後的代號", async t => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
   const env = setup();
   const second = "105-1_BM_002";
-  for (const target of [q, second]) assert((await env.addComment(target, "純文字 <b>內容</b>", "author")).ok);
+  const owner = env.session.user;
+  const named = () => env.addComment(q, "說明", "author", "supplement", "mnemonic", false, "冒名");
+  assert.equal((await named()).ok, false);
+  owner.user_metadata = { full_name: "student@example.test" };
+  assert.equal((await named()).ok, false);
+  owner.user_metadata = { full_name: "王小明", name: "小明" };
+  assert((await env.addComment(q, "純文字 <b>內容</b>", "author")).ok);
   const [own] = (await env.getComments(q, "author")).items;
-  assert.equal(own.status, "pending");
-  env.session.user = { id: "other" };
+  assert.equal(own.kind, "supplement");
+  assert.equal(own.status, "approved");
+  assert.equal(own.author, "匿名同學 A");
+  assert(own.mine);
+  const b = await published(env, "other");
   assert.equal((await env.getComments(q, "author")).ok, false);
   assert.equal((await env.deleteComment(own.id, "other")).ok, false);
-  for (const viewer of ["other", null]) assert.deepEqual((await env.getComments(q, viewer)).items, []);
+  const list = async () => (await env.getComments(q, null)).items;
+  assert.doesNotMatch(JSON.stringify(await list()), /email|stu|user_id|display_name|王小明|example|anon_no/);
+  assert.equal((await list()).find(i => i.id === b).author, "匿名同學 B");
+  assert((await env.addComment(second, "另一題", "other")).ok);
+  assert.equal((await env.getComments(second, null)).items[0].author, "匿名同學 A");
+  now += 60000;
+  env.session.user = owner;
+  assert((await named()).ok);
+  owner.user_metadata.full_name = "改名";
+  const [real] = await list();
+  assert.equal(real.author, "王小明");
+  assert.equal(real.subkind, "mnemonic");
+  assert.doesNotMatch(JSON.stringify(real), /冒名|anon_no|匿名同學|student/);
   env.session.dev = true;
-  const page = await (await env.get("?q=bm_00")).json();
-  assert.equal(page.pending, 2);
-  assert.equal(page.items[0].email_mask, "stu***");
-  const ids = page.items.map(item => item.id);
-  assert.equal((await (await env.post("approved", ids)).json()).changed, 2);
-  assert.equal((await (await env.post("rejected", ids)).json()).changed, 0);
-  for (const text of ["回覆", "改過的回覆"]) {
-    assert.equal((await (await env.post("reply", [own.id], text)).json()).changed, 1);
-    const result = await env.getComments(q, null);
-    assert.equal(result.items[0].reply_body, text);
-    assert.doesNotMatch(JSON.stringify(result), /email|stu|author|user_id/);
-  }
-  assert.equal((await (await env.post("deleted", [own.id])).json()).changed, 1);
-  assert.deepEqual((await env.getComments(q, null)).items, []);
-  assert((await env.addComment(q, "退回範例", "other")).ok);
-  const id = (await env.getComments(q, "other")).items[0].id;
-  assert.equal((await (await env.post("rejected", [id])).json()).changed, 1);
-  assert.equal((await env.getComments(q, "other")).items[0].status, "rejected");
-  assert.deepEqual((await env.getComments(q, null)).items, []);
-  assert((await env.deleteComment(id, "other")).ok);
-  assert((await env.clearMyNotes("author")).ok);
-  assert.deepEqual((await env.getComments(second, null)).items, []);
+  assert.equal((await (await env.get("?status=approved&subkind=mnemonic")).json()).total, 1);
+  env.session.user = { id: "other" };
+  assert.equal((await env.anonymizeComment(real.id, "other")).ok, false);
+  env.session.user = owner;
+  assert((await env.anonymizeComment(real.id, "author")).ok);
+  assert.equal((await list())[0].author, "匿名同學 A");
+  for (const id of [own.id, real.id]) assert((await env.deleteComment(id, "author")).ok);
+  now += 60000;
+  await published(env, "author");
+  assert.equal((await list())[0].author, "匿名同學 A");
+  assert.equal(env.alias(27), "匿名同學 AA");
+  assert.equal(env.alias(28), "匿名同學 AB");
+  assert.deepEqual(await env.getCommentCounts([q, second]), { [q]: 2, [second]: 1 });
+  assert.equal(await env.getCommentCounts(Array(101).fill(q)), null);
+  assert.equal(await setup(false).getCommentCounts([q]), null);
 });
 
-test("字數、刪除後仍限流、台灣跨日和一分鐘邊界", async t => {
+test("字數、跨台灣午夜滾動一小時、含刪除和同題一分鐘邊界", async t => {
   const env = setup();
   let now = Date.parse("2026-12-16T15:59:59Z");
   t.mock.method(Date, "now", () => now);
-  for (const body of [" ", "文".repeat(501)]) assert.equal((await env.addComment(q, body, "author")).ok, false);
-  assert((await env.addComment(q, "🌱".repeat(500), "author")).ok);
+  for (const body of [" ", "文".repeat(301)]) assert.equal((await env.addComment(q, body, "author")).ok, false);
+  assert((await env.addComment(q, "🌱".repeat(300), "author")).ok);
   const id = (await env.getComments(q, "author")).items[0].id;
   assert((await env.deleteComment(id, "author")).ok);
-  for (let i = 2; i <= 21; i++) {
-    const added = await env.addComment("105-1_BM_" + String(i).padStart(3, "0"), "內容", "author");
-    assert.equal(added.ok, i <= 20);
-  }
-  now += 1000;
-  assert((await env.addComment("105-1_BM_021", "內容", "author")).ok);
-  now += 58_999;
+  now += 59999;
   assert.equal((await env.addComment(q, "內容", "author")).ok, false);
   now++;
   assert((await env.addComment(q, "內容", "author")).ok);
+  for (let i = 2; i <= 20; i++) {
+    const added = await env.addComment("105-1_BM_" + String(i).padStart(3, "0"), "內容", "author");
+    assert.equal(added.ok, i <= 19);
+  }
+  now += 3540000;
+  assert((await env.addComment("105-1_BM_020", "內容", "author")).ok);
 });
 
 async function published(env, owner, target = q, kind = "question") {
   env.session.user = { id: owner };
   assert((await env.addComment(target, "內容", owner, kind)).ok);
   const { id } = (await env.getComments(target, owner)).items.find(row => row.mine);
-  env.session.dev = true;
-  assert.equal((await (await env.post("approved", [id])).json()).changed, 1);
   env.session.dev = false;
   return id;
 }
@@ -152,7 +166,7 @@ test("類型、排序、按讚與取消、精選及未回覆篩選", async t => 
   t.mock.method(Date, "now", () => ++now);
   const env = setup();
   assert.equal((await env.addComment(q, "內容", "author", "toString")).ok, false);
-  const a = await published(env, "first", q, "erratum");
+  const a = await published(env, "first", q, "question");
   const b = await published(env, "second", q, "supplement");
   const c = await published(env, "third");
   const list = async () => (await env.getComments(q, null)).items.map(item => item.id);
@@ -167,48 +181,47 @@ test("類型、排序、按讚與取消、精選及未回覆篩選", async t => 
   assert.deepEqual(await list(), [a, c, b]);
   env.session.dev = true;
   assert.equal((await env.get("?kind=bad")).status, 400);
-  await env.post("pin", [b]);
+  await env.post("pin", b);
   assert.deepEqual(await list(), [b, a, c]);
-  await env.post("unpin", [b]);
+  await env.post("unpin", b);
   assert.deepEqual(await list(), [a, c, b]);
   assert((await env.voteComment(a, false, "third")).ok);
   assert.deepEqual(await list(), [c, b, a]);
-  assert.equal((await (await env.get("?status=approved&kind=erratum")).json()).items[0].id, a);
-  await env.post("reply", [a], "站長回覆");
+  assert.equal((await (await env.get("?status=approved&kind=supplement")).json()).items[0].id, b);
+  await env.post("reply", a, "站長回覆");
   assert.equal((await (await env.get("?status=approved&unanswered=1")).json()).total, 2);
 });
 
-test("檢舉去重、原因彙整、維持公開、下架與待處理計數", async () => {
+test("檢舉去重、原因彙整、恢復後三名新檢舉者、刪除與側欄", async () => {
   const env = setup();
   const a = await published(env, "first");
   assert.equal((await env.flagComment(a, "other", "first")).ok, false);
-  for (const id of ["second", "third", "fourth"]) {
-    env.session.user = { id };
-    assert.equal((await env.flagComment(a, "invalid", id)).ok, false);
-    assert((await env.flagComment(a, id === "second" ? "incorrect" : "other", id)).ok);
-    assert.equal((await env.flagComment(a, "other", id)).ok, false);
-  }
-  assert((await env.addComment(q, "待審", "fourth")).ok);
-  assert.equal(await env.reviewCount(env.db), 2);
-  const result = await env.getComments(q, null);
-  assert.equal(result.items.length, 1);
-  assert.doesNotMatch(JSON.stringify(result), /first|second|third|fourth|email|user_id|incorrect|other/);
   env.session.dev = true;
-  const flags = async () => (await env.get("?status=flagged")).json();
-  assert.deepEqual((await flags()).items[0].flags, { incorrect: 1, other: 2 });
-  assert.equal((await (await env.post("keep", [a])).json()).changed, 1);
-  assert.equal((await flags()).total, 0);
-  assert.equal((await env.getComments(q, null)).items.length, 1);
-  assert.equal((await env.flagComment(a, "other", "fourth")).ok, false);
-  env.session.user = { id: "fifth" };
-  assert((await env.flagComment(a, "inappropriate", "fifth")).ok);
-  assert((await env.voteComment(a, true, "fifth")).ok);
-  await env.post("deleted", [a]);
-  assert.equal(await env.reviewCount(env.db), 1);
-  assert.deepEqual((await env.getComments(q, null)).items, []);
+  for (let round = 0; round < 2; round++) {
+    for (let i = 1; i <= 3; i++) {
+      const id = "student" + round + i;
+      env.session.user = { id };
+      assert.equal((await env.flagComment(a, "invalid", id)).ok, false);
+      assert((await env.flagComment(a, i === 1 ? "incorrect" : "other", id)).ok);
+      assert.equal((await env.flagComment(a, "other", id)).ok, false);
+      assert.equal(await env.reviewCount(env.db), i === 3 ? 1 : 0);
+      assert.equal((await env.getCommentCounts([q]))[q] ?? 0, i === 3 ? 0 : 1);
+      if (i < 3) assert.equal((await (await env.get("?status=approved")).json()).items[0].flags.incorrect, 1);
+    }
+    assert.deepEqual((await env.getComments(q, null)).items, []);
+    const item = (await (await env.get()).json()).items[0];
+    assert.equal(item.hidden_reason, "flags");
+    assert.deepEqual(item.flags, { incorrect: 1, other: 2 });
+    if (!round) {
+      assert.equal((await (await env.post("restore", a)).json()).changed, 1);
+      assert.equal((await env.flagComment(a, "other", "student03")).ok, false);
+      assert((await env.voteComment(a, true, "student03")).ok);
+    }
+  }
+  await env.post("deleted", a);
+  assert.equal(await env.reviewCount(env.db), 0);
   for (const table of ["comment_votes", "comment_flags"]) assert.equal(env.sql.prepare("SELECT * FROM " + table).all().length, 0);
-  assert.equal((await env.flagComment(a, "other", "fifth")).ok, false);
-  assert.equal((await env.voteComment(a, true, "fifth")).ok, false);
+  assert.equal((await env.voteComment(a, true, "student13")).ok, false);
 });
 
 test("每日上限含已處理與已刪除，台灣午夜重設", async t => {
@@ -224,7 +237,7 @@ test("每日上限含已處理與已刪除，台灣午夜重設", async t => {
       assert((await env.flagComment(id, "incorrect", "reader")).ok);
     }
     env.session.dev = true;
-    await env.post(i % 2 ? "deleted" : "keep", [id]);
+    if (i % 2) await env.post("deleted", id);
   }
 });
 
@@ -233,7 +246,7 @@ test("本人通知、點列表、編輯重現、舊版本隔離及開分頁已�
   const id = await published(env, "author");
   env.session.dev = true;
   const notices = async () => (await env.getReplyNotices("author")).items;
-  await env.post("reply", [id], "初版");
+  await env.post("reply", id, "初版");
   const [notice] = await notices();
   assert.equal(notice.summary, "初版");
   env.session.user = { id: "other" };
@@ -245,7 +258,7 @@ test("本人通知、點列表、編輯重現、舊版本隔離及開分頁已�
   assert.equal((await notices()).length, 1);
   await env.readReply(id, notice.reply_at, "author");
   assert.deepEqual(await notices(), []);
-  await env.post("reply", [id], "改過");
+  await env.post("reply", id, "改過");
   await env.readReply(id, notice.reply_at, "author");
   assert.equal((await notices())[0].summary, "改過");
   await env.getComments(q, "author");
@@ -278,9 +291,119 @@ test("管理員 DEV 一次取兩數，非管理員即使呼叫也不查回報", 
   assert.equal(await env.getReviewCounts(), null);
   assert.deepEqual(env.session.reportReads, []);
   env.session.dev = true;
-  assert((await env.addComment(q, "我的疑問", "author")).ok);
+  assert((await env.addComment(q, "私訊我", "author")).ok);
   assert.deepEqual(await env.getReviewCounts(), { "/admin/reports": 7, "/admin/comments": 1 });
   assert.deepEqual(env.session.reportReads, [{
     table: "error_reports", fields: "id", options: { count: "exact", head: true }, column: "status", value: "new",
   }]);
+});
+
+test("網址、聯絡、道謝、類型與護理內容", async () => {
+  const env = setup();
+  for (const body of ["https://test", "www.test", "abc.tw", "點com", "dot com", "a@b.test",
+    "0912-345 678", "(02) 2345-6789", "謝謝！🙏🏽", "推+1", "學到了，感恩", "原來如此！"]) {
+    assert.equal((await env.addComment(q, body, "author")).ok, false, body);
+  }
+  assert.equal((await env.addComment(q, "內容", "author", "question", "related")).ok, false);
+  for (const [i, body] of ["0.9% NaCl", "Na+/K+ 幫浦", "e.g. 測量體溫", "i.e. 即", "收縮壓 vs. 舒張壓",
+    "血壓單位 mmHg.", "藥名縮寫 ASA.", "陰道出血", "肛門周圍皮膚", "乳房檢查", "性病防治", "死亡與哀傷",
+    "間隔三小時", "低能量飲食", "代謝廢物", "含氮廢物蓄積", "病人說一直有叫我去死的聲音", "先天性甲狀腺低能症", "精神疾病或智障者", "自殺評估與憂鬱症", "謝謝！這個口訣很好記：先看呼吸"].entries()) {
+    const id = "nurse" + i;
+    env.session.user = { id };
+    assert((await env.addComment(q, body, id)).ok, body);
+    assert.equal((await env.getComments(q, null)).items.length, i + 1);
+  }
+});
+
+test("敏感詞拆字、實名、匿名不採名稱、後台遮蔽", async () => {
+  const env = setup();
+  env.session.user.user_metadata = { name: "加 Ｌ Ｉ Ｎ Ｅ" };
+  for (const [i, body] of ["加 L I N E", "私．訊 我", "正常內容", "匿名內容"].entries()) {
+    const target = "105-1_BM_00" + (i + 1);
+    assert((await env.addComment(target, body, "author", "supplement", null, i !== 2)).ok);
+    assert.equal((await env.getComments(target, "author")).items[0].status, i < 3 ? "hidden" : "approved");
+    assert.equal((await env.getComments(target, null)).items.length, i < 3 ? 0 : 1);
+  }
+  env.session.dev = true;
+  const result = await (await env.get()).json();
+  assert.equal(result.total, 3);
+  assert(result.items.every(item => item.hidden_reason === "words"));
+  assert.doesNotMatch(JSON.stringify(result), /user_id|email|stu|example/);
+});
+
+test("停權、恢復、全刪、帳號清除保留停權與最大號", async () => {
+  const env = setup();
+  const a = await published(env, "abcdefgh-private");
+  const b = await published(env, "reader");
+  env.session.dev = true;
+  assert.equal((await env.post("ban", a, "student@example.test")).status, 400);
+  await env.post("ban", a, "重複廣告");
+  const banned = async () => (await env.get("?status=banned")).json();
+  assert.doesNotMatch(JSON.stringify(await banned()), /private|user_id/);
+  const [ban] = (await banned()).bans;
+  assert.equal(ban.account, "abcdefgh");
+  const id = "abcdefgh-private";
+  env.session.user = { id };
+  assert((await env.getComments("empty", id)).banned);
+  assert.equal((await env.addComment("105-1_BM_002", "內容", id)).reason, "目前無法留言");
+  assert((await env.voteComment(b, true, id)).ok);
+  assert((await env.flagComment(b, "other", id)).ok);
+  assert.equal((await env.getComments(q, null)).items.length, 2);
+  await env.post("unban", ban.id);
+  assert((await env.addComment("105-1_BM_002", "內容", id)).ok);
+  await env.post("ban", a, "", origin, true);
+  assert.deepEqual(await env.getCommentCounts([q, "105-1_BM_002"]), { [q]: 1 });
+  assert((await env.clearMyNotes(id)).ok);
+  assert.equal((await banned()).total, 1);
+  await env.clearMyNotes("reader");
+  await published(env, "new");
+  assert.equal((await env.getComments(q, null)).items[0].author, "匿名同學 C");
+});
+
+test("0007 保留互動與額度，移除舊遮罩，依作者首次留言編號", () => {
+  const db = new DatabaseSync(":memory:");
+  for (const path of globSync("database/d1-notes/migrations/000[1-6]*.sql").sort()) db.exec(readFileSync(path, "utf8"));
+  db.exec(`
+    INSERT INTO comments(id,target_type,target_id,user_id,email_mask,body,status,kind,created_at) VALUES
+      ('a','question','q','u2','old***','文字','pending','question',1),
+      ('b','question','q','u1','old***','文字','rejected','supplement',2),
+      ('c','question','q','u1','old***','文字','approved','erratum',3),
+      ('d','question','q','u2','old***','文字','deleted','question',4);
+    INSERT INTO comment_votes VALUES ('c','u2',50);
+    INSERT INTO comment_flags VALUES ('c','u2','other',60);
+  `);
+  db.exec(readFileSync("database/d1-notes/migrations/0007_comments_v3.sql", "utf8"));
+  assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
+  assert(!db.prepare("PRAGMA table_info(comments)").all().some(col => col.name === "email_mask"));
+  assert.deepEqual(db.prepare("SELECT * FROM comments ORDER BY id").all().map(r =>
+    [r.status, r.kind, r.anon_no, r.display_name, r.body]), [
+    ["deleted", "question", 1, null, ""], ["deleted", "supplement", 2, null, ""],
+    ["approved", "question", 2, null, "文字"], ["deleted", "question", 1, null, ""],
+  ]);
+  assert.equal(db.prepare("SELECT used FROM comment_flag_usage").get().used, 1);
+  for (const table of ["comment_flags", "comment_votes"]) assert.equal(db.prepare("SELECT comment_id FROM " + table).get().comment_id, "c");
+  db.exec("UPDATE comments SET status='deleted' WHERE id='c'");
+  for (const table of ["comment_flags", "comment_votes"]) assert.equal(db.prepare("SELECT * FROM " + table).all().length, 0);
+  db.close();
+});
+
+test("名稱上限、管理頁總數、臨床標籤、停權及復原識別碼不使用帳號前綴", async () => {
+  const env = setup();
+  const author = "12345678-a";
+  env.session.user = { id: author, user_metadata: { full_name: " ", name: "🌱".repeat(55) } };
+  assert((await env.addComment(q, "看題目關鍵字", author, "supplement", "clinical", false)).ok);
+  const [item] = (await env.getComments(q, null)).items;
+  assert.equal(item.author, "🌱".repeat(50));
+  assert.equal(item.subkind, "clinical");
+  const id = await published(env, "12345678-b");
+  env.session.dev = true;
+  assert.equal((await (await env.get()).json()).all, 2);
+  assert.equal((await (await env.get("?status=approved&total=0")).json()).all, undefined);
+  assert.equal((await env.post("reply", id, "a@b.test")).status, 400);
+  await env.post("ban", item.id, "", origin, true);
+  assert.deepEqual((await env.getComments(q, null)).items.map(c => c.id), [id]);
+  assert.equal((await env.getComments(q, "12345678-b")).banned, false);
+  const saved = env.sql.prepare("SELECT * FROM comments WHERE id=?").get(item.id);
+  assert.equal(saved.display_name, null);
+  assert.equal(saved.body, "");
 });

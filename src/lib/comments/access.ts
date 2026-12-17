@@ -15,7 +15,7 @@ export async function commentsEnabled() {
 
 export async function withCommentUser<T>(
   expected: string,
-  run: (db: D1Database, user: { id: string; email?: string }) => Promise<T>,
+  run: (db: D1Database, user: { id: string; user_metadata?: Record<string, unknown> }) => Promise<T>,
 ) {
   if (!(await commentsEnabled())) return { ok: false, reason: "目前未開放留言" } as const;
   const user = await getCurrentUser();

@@ -1,5 +1,6 @@
 "use client";
 
+import { CommentCounts, useCommentCount } from "@/components/comments/CommentCounts";
 import { takeNoteReturn } from "./login-return";
 import { permissions } from "@/lib/notes/permissions";
 import {
@@ -215,7 +216,9 @@ export function NotesProvider({ children, demo }: { children: ReactNode; demo?: 
   // 切帳號或換頁時丟掉快取，不重掛底下的作答元件
   const key = owner && owner + ":" + path;
   const store = useMemo(() => (owner && key ? makeStore(owner, demo) : null), [owner, key, demo]);
-  return <Context.Provider value={store}>{children}</Context.Provider>;
+  return <CommentCounts scope={path + ":" + viewer.userId + ":" + viewer.devMode}>
+    <Context.Provider value={store}>{children}</Context.Provider>
+  </CommentCounts>;
 }
 
 export function Explanation({
@@ -267,6 +270,7 @@ function Panels({
 }) {
   const prefix = useId();
   const [tab, setTab] = useState(store?.preview?.state && store.preview.state !== "quiz" ? "notes" : "answer");
+  const count = useCommentCount(id, commentUser !== undefined);
   const [commentsOpened, setCommentsOpened] = useState(false);
   const [opened, setOpened] = useState(tab === "notes");
   const [aiOpenSeq, setAiOpenSeq] = useState(0);
@@ -323,7 +327,7 @@ function Panels({
               </>
             ),
           }] : []),
-          ...(commentUser !== undefined ? [{ value: "comments", label: "留言" }] : []),
+          ...(commentUser !== undefined ? [{ value: "comments", label: count ? `留言 ${count}` : "留言" }] : []),
         ]}
       />}
       <div role="tabpanel" aria-labelledby={prefix + "-answer"} hidden={active !== "answer"}>
@@ -344,7 +348,7 @@ function Panels({
       )}
       {revealed && commentsOpened && commentUser !== undefined && (
         <div role="tabpanel" aria-labelledby={prefix + "-comments"} hidden={active !== "comments"}>
-          <QuestionComments key={commentUser ?? "guest"} target={id} user={commentUser} active={active === "comments"} />
+          <QuestionComments key={commentUser ?? "guest"} target={id} source={question?.source_text ?? id} user={commentUser} active={active === "comments"} />
         </div>
       )}
     </>

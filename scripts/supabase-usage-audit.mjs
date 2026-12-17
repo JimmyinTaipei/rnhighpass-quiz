@@ -332,6 +332,7 @@ function main() {
 
   const hits = walk(SRC).flatMap(scanFile);
   console.log(formatReport(hits));
+  console.log("題目留言開放後，D1 公開則數每頁每 100 題一批。3,000 人每日各開 30 頁（每頁不超過 100 題），約 9 萬次／日、270 萬次／30 日。切入留言再查清單，Supabase 資料表無新增查詢。");
 
   if (!strict) return;
 
