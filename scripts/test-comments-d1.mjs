@@ -327,6 +327,8 @@ test("敏感詞拆字、實名、匿名不採名稱、後台遮蔽", async () =>
   env.session.dev = true;
   const result = await (await env.get()).json();
   assert.equal(result.total, 3);
+  assert.equal(result.items.filter(item => item.nameFlagged).length, 1);
+  assert.doesNotMatch(JSON.stringify(result), /review_name|display_name|加 Ｌ Ｉ Ｎ Ｅ/);
   assert(result.items.every(item => item.hidden_reason === "words"));
   assert.doesNotMatch(JSON.stringify(result), /user_id|email|stu|example/);
 });
@@ -406,4 +408,78 @@ test("名稱上限、管理頁總數、臨床標籤、停權及復原識別碼�
   const saved = env.sql.prepare("SELECT * FROM comments WHERE id=?").get(item.id);
   assert.equal(saved.display_name, null);
   assert.equal(saved.body, "");
+});
+
+test("管理頁分開現有與刪除，歷程不保留原文與完整帳號", async () => {
+  const env = setup();
+  const owner = "abcdefgh-private";
+  env.session.user = { id: owner, user_metadata: { name: "測試姓名" } };
+  for (const status of ["history", "deleted"]) assert.equal((await env.get("?status=" + status)).status, 403);
+  const add = await env.addComment(q, "想找讀書夥伴，可以私訊我", owner, "supplement", null, false);
+  assert.equal(add.pending, true);
+  env.session.dev = true;
+  const page = async status => (await env.get("?status=" + status)).json();
+  const hidden = await page("hidden");
+  assert.doesNotMatch(JSON.stringify(hidden), /測試姓名|display_name|private/);
+  const id = hidden.items[0].id;
+  await env.post("restore", id);
+  await env.post("pin", id);
+  await env.post("reply", id, "管理回覆");
+  await env.post("deleted", id);
+  await env.post("deleted", id);
+  const deleted = await page("deleted");
+  assert.deepEqual([deleted.all, deleted.deleted, deleted.total, deleted.items[0].posts], [1, 1, 1, 0]);
+  assert.equal(deleted.items[0].delete_source, "admin");
+  assert(deleted.items[0].deleted_at > 0);
+  const history = await page("history&q=105-1_bm_001");
+  assert.deepEqual(history.events.map(e => e.action), ["admin", "reply", "pin", "restore", "hide"]);
+  assert.equal(history.events[3].reason, "words");
+  assert.equal((await page("history&q=002")).total, 0);
+  assert.doesNotMatch(JSON.stringify([history, deleted]), /私訊我|測試姓名|管理回覆|private|user_id/);
+  assert.equal((await env.getComments(q, null)).items.length, 0);
+  assert((await env.clearMyNotes(owner)).ok);
+  assert.equal((await page("history")).total, 0);
+  assert.equal((await page("deleted")).total, 0);
+});
+
+test("區分自刪及停用連帶刪除，恢復權限保留事件", async () => {
+  const env = setup();
+  const a = await published(env, "one");
+  assert((await env.deleteComment(a, "one")).ok);
+  const b = await published(env, "two");
+  env.session.dev = true;
+  await env.post("ban", b, "內部備註", origin, true);
+  const ban = (await (await env.get("?status=banned")).json()).bans[0];
+  await env.post("unban", ban.id);
+  const events = (await (await env.get("?status=history")).json()).events;
+  assert.deepEqual(events.map(e => e.action), ["unban", "purge", "ban", "author"]);
+  assert.doesNotMatch(JSON.stringify(events), /內部備註/);
+  assert.deepEqual(env.sql.prepare("PRAGMA foreign_key_check").all(), []);
+});
+
+test("升級前的已刪除留言不推測來源或刪除時間", async () => {
+  const sql = new DatabaseSync(":memory:");
+  for (const path of globSync("database/d1-notes/migrations/000[1-7]*.sql").sort()) sql.exec(readFileSync(path, "utf8"));
+  sql.exec(`INSERT INTO comments(id,target_type,target_id,user_id,body,status,created_at,anon_no)
+    VALUES ('legacy','question','q','a','','deleted',1,1)`);
+  sql.exec(readFileSync("database/d1-notes/migrations/0008_comment_history.sql", "utf8"));
+  assert.equal(sql.prepare("SELECT delete_source FROM comments").get().delete_source, null);
+  assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM comment_events").get().n, 0);
+  assert.deepEqual(sql.prepare("PRAGMA foreign_key_check").all(), []);
+  sql.close();
+});
+
+test("歷程以台灣午夜分日，動作及題號可合併篩選", async () => {
+  const env = setup();
+  const a = await published(env, "one");
+  env.session.dev = true;
+  await env.post("pin", a);
+  await env.post("unpin", a);
+  env.sql.exec(`UPDATE comment_events SET happened_at=CASE action WHEN 'pin' THEN 0 ELSE 57600000 END`);
+  const list = async params => (await env.get("?status=history&q=BM&" + params)).json();
+  assert.equal((await list("day=1970-01-01&action=pin")).total, 1);
+  assert.equal((await list("day=1970-01-01&action=unpin")).total, 0);
+  assert.equal((await list("day=1970-01-02")).total, 1);
+  assert.equal((await env.get("?status=history&day=2026-02-30")).status, 400);
+  assert.equal((await env.get("?status=history&action=not-valid")).status, 400);
 });

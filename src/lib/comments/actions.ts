@@ -37,9 +37,7 @@ export async function addComment(target: string, body: string, expected: string,
     const name = anonymous ? null : googleName(user.user_metadata);
     if (!anonymous && !name) return { ok: false, reason: "你的帳號沒有名稱，只能匿名" } as const;
     if (!(await resolveTarget("question", target))) return invalid;
-    const reason = await submitComment(db, target, user.id, body.trim(), kind, subkind, name);
-    if (reason) return { ok: false, reason } as const;
-    return { ok: true } as const;
+    return submitComment(db, target, user.id, body.trim(), kind, subkind, name);
   });
 }
 

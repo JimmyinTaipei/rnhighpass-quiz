@@ -5,6 +5,7 @@ import { Badge, Button, Checkbox, Chip, Disclosure, Select, Spinner, Textarea } 
 import { Segmented } from "@/components/ui/controls";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { ReportButton } from "@/components/report/ReportButton";
+import { refreshReviewCounts } from "@/components/admin/review-counts";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { commentError, tooFrequent } from "@/lib/comments/validation";
 import { useUpdateCount } from "./CommentCounts";
@@ -86,11 +87,12 @@ export function QuestionComments({ target, source, user, active }: {
           setDraftAnonymous(null);
           setKind("supplement");
           setSubkind(null);
-          setMessage("已發布");
+          setMessage("pending" in result && result.pending ? "已送出，待站長確認" : "已發布");
         }
         if (action === "anonymous") setMessage("已改為匿名");
         if (action === "delete") setMessage("已刪除留言");
         if (action === "flag") setMessage("已送出檢舉，站長會查看這則留言");
+        if (action === "add" || action === "delete" || action === "flag") refreshReviewCounts();
         writing = false;
       }
       const result = await getComments(target, user);

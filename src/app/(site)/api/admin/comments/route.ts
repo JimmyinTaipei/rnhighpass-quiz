@@ -1,5 +1,5 @@
 import { canModerate } from "@/lib/comments/access";
-import { subkinds, kinds, statuses, type Status } from "@/lib/comments/config";
+import { actions, subkinds, kinds, statuses, type Status } from "@/lib/comments/config";
 import { banAuthor, moderate, reply, reviewPage } from "@/lib/comments/repo";
 import { contactError } from "@/lib/comments/validation";
 import { notesDb } from "@/lib/notes/db";
@@ -16,12 +16,18 @@ export async function GET(request: Request) {
   const subkind = params.get("subkind") ?? "";
   if (subkind && (kind === "question" || !Object.hasOwn(subkinds, subkind))) return json({ ok: false }, 400);
   if (kind && !Object.hasOwn(kinds, kind)) return json({ ok: false }, 400);
+  const action = params.get("action") ?? "";
+  const day = params.get("day") ?? "";
+  const start = day ? Date.parse(day + "T00:00:00+08:00") : undefined;
+  if ((action && !Object.hasOwn(actions, action)) ||
+      (day && (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(start) ||
+        new Date(day).toISOString().slice(0, 10) !== day))) return json({ ok: false }, 400);
   const search = params.get("q")?.trim() ?? "";
   const page = Number(params.get("page") ?? 0);
   if (!Object.hasOwn(statuses, status) || search.length > 80 ||
       !Number.isSafeInteger(page) || page < 0 || page > 100000) return json({ ok: false }, 400);
   return json(await reviewPage(notesDb(), status as Status, search, page, kind, subkind,
-    params.get("unanswered") === "1", params.get("total") !== "0"));
+    params.get("unanswered") === "1", params.get("total") !== "0", action, start));
 }
 
 export async function POST(request: Request) {

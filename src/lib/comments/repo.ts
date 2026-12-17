@@ -1,4 +1,4 @@
-import { PAGE_SIZE, type Ban, type Kind, type Subkind, type QuestionComment, type Reason, type ReplyNotice, type ReviewComment, type Status } from "./config";
+import { PAGE_SIZE, type Ban, type Kind, type Subkind, type QuestionComment, type Reason, type ReplyNotice, type ReviewComment, type ReviewEvent, type Status } from "./config";
 import { needsReview } from "./blocklist";
 import { tooFrequent } from "./validation";
 
@@ -83,11 +83,13 @@ export async function submitComment(
         target, user, target, user, user, now - 3600000, user, now - 60000, target),
     db.prepare("SELECT 1 FROM comment_bans WHERE user_id=?").bind(user),
   ]);
-  return added.results.length ? "" : ban.results.length ? "目前無法留言" : tooFrequent;
+  return added.results.length
+    ? { ok: true, pending: !!hidden } as const
+    : { ok: false, reason: ban.results.length ? "目前無法留言" : tooFrequent } as const;
 }
 
 export async function changeOwnComment(db: D1Database, user: string, id: string, remove: boolean) {
-  const change = remove ? "status='deleted'" : "display_name=NULL";
+  const change = remove ? "status='deleted', delete_source='author'" : "display_name=NULL";
   const result = await db.prepare(`UPDATE comments SET ${change}
     WHERE id=? AND user_id=? AND status<>'deleted' RETURNING id`).bind(id, user).all();
   return result.results.length === 1;
@@ -137,16 +139,39 @@ export async function reviewCount(db: D1Database) {
 }
 
 export async function reviewPage(db: D1Database, status: Status, search: string, page: number,
-  kind: string, subkind: string, unanswered: boolean, includeTotal: boolean) {
-  const all = includeTotal ? [db.prepare("SELECT COUNT(*) AS n FROM comments")] : [];
+  kind: string, subkind: string, unanswered: boolean, includeTotal: boolean, action = "", start?: number) {
+  const all = includeTotal ? [db.prepare(`SELECT (SELECT COUNT(*) FROM comments) AS n,
+    (SELECT COUNT(*) FROM comments WHERE status='deleted') AS deleted`)] : [];
+  type Counts = { n: number; deleted: number };
+  if (status === "history") {
+    const from = "FROM comment_events e LEFT JOIN comments c ON c.id=e.comment_id";
+    const conditions: string[] = [];
+    const args: (string | number)[] = [];
+    if (search) { conditions.push("instr(lower(c.target_id), lower(?)) > 0"); args.push(search); }
+    if (action) { conditions.push("e.action=?"); args.push(action); }
+    if (start !== undefined) {
+      conditions.push("e.happened_at>=? AND e.happened_at<?");
+      args.push(start, start + 86400000);
+    }
+    const where = conditions.length ? " WHERE " + conditions.join(" AND ") : "";
+    const [total, events, count] = await db.batch<ReviewEvent & Counts>([
+      where ? db.prepare("SELECT COUNT(*) AS n " + from + where).bind(...args)
+        : db.prepare("SELECT COUNT(*) AS n FROM comment_events"),
+      db.prepare(`SELECT e.id, e.action, e.reason, e.happened_at, c.target_id, substr(c.user_id,1,8) AS account
+        ${from}${where} ORDER BY e.happened_at DESC, e.id DESC LIMIT ? OFFSET ?`).bind(...args, PAGE_SIZE, page * PAGE_SIZE),
+      ...all,
+    ]);
+    return { all: count?.results[0].n, deleted: count?.results[0].deleted, total: total.results[0].n,
+      events: events.results, bans: [], items: [] };
+  }
   if (status === "banned") {
-    const [total, bans, count] = await db.batch<Ban & { n: number }>([
+    const [total, bans, count] = await db.batch<Ban & Counts>([
       db.prepare("SELECT COUNT(*) AS n FROM comment_bans"),
       db.prepare(`SELECT ban_id AS id, substr(user_id,1,8) AS account, created_at, note FROM comment_bans
         ORDER BY created_at DESC, ban_id LIMIT ? OFFSET ?`).bind(PAGE_SIZE, page * PAGE_SIZE),
       ...all,
     ]);
-    return { all: count?.results[0].n, total: total.results[0].n, bans: bans.results, items: [] };
+    return { all: count?.results[0].n, deleted: count?.results[0].deleted, total: total.results[0].n, bans: bans.results, items: [] };
   }
   let where = "WHERE status = ?";
   const args: string[] = [status];
@@ -155,11 +180,14 @@ export async function reviewPage(db: D1Database, status: Status, search: string,
   if (subkind) { where += " AND subkind = ?"; args.push(subkind); }
   if (status === "approved" && unanswered) where += " AND reply_body IS NULL";
   const order = status === "hidden" ? "hidden_at ASC, id ASC" : "created_at DESC, id DESC";
-  const [total, rows, count] = await db.batch<ReviewComment & { n: number; counts: string }>([
+  const [total, rows, count] = await db.batch<ReviewComment & Counts & { counts: string; review_name: string | null }>([
     db.prepare("SELECT COUNT(*) AS n FROM comments " + where).bind(...args),
     db.prepare(`SELECT id, target_id, body, kind, subkind, pinned, status, created_at, reply_body,
-      hidden_reason, substr(user_id,1,8) AS account, display_name,
-      (SELECT COUNT(*) FROM comments WHERE user_id=c.user_id) AS posts,
+      hidden_reason, substr(user_id,1,8) AS account, delete_source,
+      CASE WHEN status='hidden' THEN display_name END AS review_name,
+      CASE WHEN status='deleted' THEN (SELECT happened_at FROM comment_events WHERE comment_id=c.id
+        AND action IN ('admin','author','purge','unknown') ORDER BY id DESC LIMIT 1) END AS deleted_at,
+      (SELECT COUNT(*) FROM comments WHERE user_id=c.user_id AND status<>'deleted') AS posts,
       EXISTS(SELECT 1 FROM comment_bans WHERE user_id=c.user_id) AS banned,
       (SELECT json_group_object(reason, n) FROM (
         SELECT reason, COUNT(*) AS n FROM comment_flags WHERE comment_id=c.id AND reason IS NOT NULL
@@ -169,15 +197,17 @@ export async function reviewPage(db: D1Database, status: Status, search: string,
     ...all,
   ]);
   return {
-    all: count?.results[0].n, total: total.results[0].n, bans: [],
-    items: rows.results.map(({ counts, ...item }) => ({ ...item, flags: JSON.parse(counts) })),
+    all: count?.results[0].n, deleted: count?.results[0].deleted, total: total.results[0].n, bans: [],
+    items: rows.results.map(({ counts, review_name, ...item }) => ({
+      ...item, nameFlagged: !!review_name && needsReview(review_name), flags: JSON.parse(counts),
+    })),
   };
 }
 
 export async function moderate(db: D1Database, action: "restore" | "deleted" | "pin" | "unpin" | "unban", id: string) {
   const query = {
     restore: "UPDATE comments SET status='approved', hidden_at=NULL, hidden_reason=NULL, reviewed_at=? WHERE id=? AND status='hidden'",
-    deleted: "UPDATE comments SET status='deleted', reviewed_at=? WHERE id=? AND status<>'deleted'",
+    deleted: "UPDATE comments SET status='deleted', delete_source='admin', reviewed_at=? WHERE id=? AND status<>'deleted'",
     pin: "UPDATE comments SET pinned=1 WHERE id=? AND status='approved'",
     unpin: "UPDATE comments SET pinned=0 WHERE id=? AND status='approved'",
     unban: "DELETE FROM comment_bans WHERE ban_id=?",
@@ -189,11 +219,11 @@ export async function moderate(db: D1Database, action: "restore" | "deleted" | "
 export async function banAuthor(db: D1Database, id: string, note: string, purge: boolean) {
   const token = crypto.randomUUID();
   const statements = [db.prepare(`
-    INSERT INTO comment_bans (user_id, created_at, note, ban_id)
-    SELECT user_id, ?, ?, ? FROM comments WHERE id=? AND status<>'deleted'
+    INSERT INTO comment_bans (user_id, created_at, note, ban_id, source_id)
+    SELECT user_id, ?, ?, ?, id FROM comments WHERE id=? AND status<>'deleted'
     ON CONFLICT DO NOTHING RETURNING 1`).bind(Date.now(), note || null, token, id)];
   if (purge) statements.push(db.prepare(`
-    UPDATE comments SET status='deleted', reviewed_at=? WHERE status<>'deleted'
+    UPDATE comments SET status='deleted', delete_source='purge', reviewed_at=? WHERE status<>'deleted'
       AND user_id=(SELECT user_id FROM comment_bans WHERE ban_id=?)`).bind(Date.now(), token));
   return (await db.batch(statements))[0].results.length;
 }
