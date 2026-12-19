@@ -267,7 +267,7 @@ test("askPrompt：通用呼叫沿用 x-goog-api-key、credentials: omit、redire
   const mock = t.mock.method(globalThis, "fetch", async (url: string, options: RequestInit) => {
     assert.equal(
       url,
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent",
     );
     assert.equal(options.credentials, "omit");
     assert.equal(options.redirect, "error");

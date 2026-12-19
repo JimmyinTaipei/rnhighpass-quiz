@@ -3,11 +3,11 @@
 // https://ai.google.dev/gemini-api/docs/pricing
 // https://ai.google.dev/api/generate-content
 // https://ai.google.dev/gemini-api/docs/thinking?generate-content=true
-// Gemini 4 改用 thinkingLevel。思考也計入輸出上限，估價用的思考量不是 API 參數。
+// 12-19 快速改用 gemini-helium（與 Hydrogen 同價，思考維持 MEDIUM）。Gemini 4 起改用 thinkingLevel。思考也計入輸出上限，估價用的思考量不是 API 參數。
 export const AI_MODELS = {
   fast: {
-    id: "gemini-4-hydrogen",
-    name: "Hydrogen",
+    id: "gemini-helium",
+    name: "Helium",
     label: "快速",
     inputUsdPerMTok: 1.5,
     outputUsdPerMTok: 7.5,
