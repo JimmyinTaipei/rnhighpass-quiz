@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "subject": "06_行政",
+  "chapterId": 405,
+  "version": 1,
+  "revision": "rev-405-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6069",
+      "parent": null,
+      "order": 1,
+      "natural_key": "組織理論與結構",
+      "title": "組織理論與結構",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6069-1",
+          "source": "organization-structure#formal-informal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6069-2",
+          "source": "organization-structure#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6069-3",
+          "source": "organization-structure#span",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6069-4",
+          "source": "organization-structure#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6069-5",
+          "source": "organization-structure#culture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7462",
+      "parent": "t-6069",
+      "order": 1,
+      "natural_key": "組織理論與結構>正式組織與非正式組織的類型",
+      "title": "正式組織與非正式組織的類型",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7462-1",
+          "source": "organization-structure#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6069-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7463",
+      "parent": "t-6069",
+      "order": 2,
+      "natural_key": "組織理論與結構>科層式結構與分權式組織",
+      "title": "科層式結構與分權式組織",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7463-1",
+          "source": "organization-structure#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6069-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7464",
+      "parent": "t-6069",
+      "order": 3,
+      "natural_key": "組織理論與結構>組織理念與組織原則",
+      "title": "組織理念與組織原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7464-1",
+          "source": "organization-structure#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6069-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7465",
+      "parent": "t-6069",
+      "order": 4,
+      "natural_key": "組織理論與結構>組織結構圖、層級與管理幅度",
+      "title": "組織結構圖、層級與管理幅度",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7465-1",
+          "source": "organization-structure#span",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6069-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6070",
+      "parent": null,
+      "order": 2,
+      "natural_key": "授權、賦權與分權",
+      "title": "授權、賦權與分權",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6070-1",
+          "source": "delegation-empowerment#delegation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6070-2",
+          "source": "delegation-empowerment#compare",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6070-3",
+          "source": "delegation-empowerment#empowerment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6070-4",
+          "source": "organization-structure#centralization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7466",
+      "parent": "t-6070",
+      "order": 1,
+      "natural_key": "授權、賦權與分權>授權的意義與原則",
+      "title": "授權的意義與原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7466-1",
+          "source": "delegation-empowerment#delegation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6070-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7467",
+      "parent": "t-6070",
+      "order": 2,
+      "natural_key": "授權、賦權與分權>集權、分權與授權賦權的比較",
+      "title": "集權、分權與授權賦權的比較",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7467-1",
+          "source": "delegation-empowerment#compare",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6070-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7468",
+      "parent": "t-6070",
+      "order": 3,
+      "natural_key": "授權、賦權與分權>賦權與心理賦權",
+      "title": "賦權與心理賦權",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7468-1",
+          "source": "delegation-empowerment#empowerment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6070-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6071",
+      "parent": null,
+      "order": 3,
+      "natural_key": "護理照護模式",
+      "title": "護理照護模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6071-1",
+          "source": "nursing-care-models#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6071-2",
+          "source": "nursing-care-models#choose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6071-3",
+          "source": "nursing-care-models#case-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7469",
+      "parent": "t-6071",
+      "order": 1,
+      "natural_key": "護理照護模式>個案護理與功能性護理",
+      "title": "個案護理與功能性護理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7469-1",
+          "source": "nursing-care-models#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6071-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7470",
+      "parent": "t-6071",
+      "order": 2,
+      "natural_key": "護理照護模式>成組護理與全責護理",
+      "title": "成組護理與全責護理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7470-1",
+          "source": "nursing-care-models#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6071-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7471",
+      "parent": "t-6071",
+      "order": 3,
+      "natural_key": "護理照護模式>綜合護理與技術混合照護模式",
+      "title": "綜合護理與技術混合照護模式",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7471-1",
+          "source": "nursing-care-models#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6071-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7472",
+      "parent": "t-6071",
+      "order": 4,
+      "natural_key": "護理照護模式>個案管理",
+      "title": "個案管理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7472-1",
+          "source": "nursing-care-models#case-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6071-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "subject": "06_行政",
+  "chapterId": 404,
+  "version": 1,
+  "revision": "rev-404-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6065",
+      "parent": null,
+      "order": 1,
+      "natural_key": "願景、價值觀與規劃概論",
+      "title": "願景、價值觀與規劃概論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7451",
+      "parent": "t-6065",
+      "order": 1,
+      "natural_key": "願景、價值觀與規劃概論>願景、價值觀、理念與使命",
+      "title": "願景、價值觀、理念與使命",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "vision",
+          "source": "planning-strategy#vision",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_FA_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7450",
+      "parent": "t-6065",
+      "order": 2,
+      "natural_key": "願景、價值觀與規劃概論>規劃的意義、內容與目的",
+      "title": "規劃的意義、內容與目的",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "concept",
+          "source": "planning-strategy#concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_FA_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7453",
+      "parent": "t-6065",
+      "order": 3,
+      "natural_key": "願景、價值觀與規劃概論>規劃的分類、特性與權變因素",
+      "title": "規劃的分類、特性與權變因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "types",
+          "source": "planning-strategy#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_FA_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7452",
+      "parent": "t-6065",
+      "order": 4,
+      "natural_key": "願景、價值觀與規劃概論>規劃的過程與SWOT分析",
+      "title": "規劃的過程與SWOT分析",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "swot",
+          "source": "planning-strategy#swot",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_FA_064"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6066",
+      "parent": null,
+      "order": 2,
+      "natural_key": "目標管理",
+      "title": "目標管理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7454",
+      "parent": "t-6066",
+      "order": 1,
+      "natural_key": "目標管理>目標管理的定義、目的與理論基礎",
+      "title": "目標管理的定義、目的與理論基礎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "mbo",
+          "source": "objectives-time-management#mbo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_FA_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7455",
+      "parent": "t-6066",
+      "order": 2,
+      "natural_key": "目標管理>目標管理的四要素與程序",
+      "title": "目標管理的四要素與程序",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "mbo-2",
+          "source": "objectives-time-management#mbo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "mbo",
+          "row": "目標特定性"
+        },
+        {
+          "readingItemId": "smart",
+          "source": "objectives-time-management#smart",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_FA_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7456",
+      "parent": "t-6066",
+      "order": 3,
+      "natural_key": "目標管理>目標管理的成效、優點與成功要件",
+      "title": "目標管理的成效、優點與成功要件",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "mbo-3",
+          "source": "objectives-time-management#mbo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "mbo",
+          "row": "達成好的規劃功能"
+        }
+      ],
+      "practiceIds": [
+        "114-3_FA_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6067",
+      "parent": null,
+      "order": 3,
+      "natural_key": "生涯規劃與時間管理",
+      "title": "生涯規劃與時間管理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7458",
+      "parent": "t-6067",
+      "order": 1,
+      "natural_key": "生涯規劃與時間管理>生涯規劃",
+      "title": "生涯規劃",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "career",
+          "source": "clinical-ladder-training#career",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7457",
+      "parent": "t-6067",
+      "order": 2,
+      "natural_key": "生涯規劃與時間管理>時間管理與會議原則",
+      "title": "時間管理與會議原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "time",
+          "source": "objectives-time-management#time",
+          "includeChildren": true,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_FA_059",
+        "111-1_FA_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6068",
+      "parent": null,
+      "order": 4,
+      "natural_key": "決策",
+      "title": "決策",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7459",
+      "parent": "t-6068",
+      "order": 1,
+      "natural_key": "決策>決策的定義、程序與模式",
+      "title": "決策的定義、程序與模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "process",
+          "source": "decision-making#process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "vroom-yetton",
+          "source": "decision-making#vroom-yetton",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_FA_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7460",
+      "parent": "t-6068",
+      "order": 2,
+      "natural_key": "決策>決策過程的應用模式與策略",
+      "title": "決策過程的應用模式與策略",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "models",
+          "source": "decision-making#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "intuition",
+          "source": "decision-making#intuition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_FA_039",
+        "112-2_FA_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7461",
+      "parent": "t-6068",
+      "order": 3,
+      "natural_key": "決策>輔助決策的工具與決策陷阱",
+      "title": "輔助決策的工具與決策陷阱",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "tools",
+          "source": "decision-making#tools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "traps",
+          "source": "decision-making#traps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_FA_060",
+        "112-1_FA_061"
+      ],
+      "extensions": []
+    }
+  ],
+  "intro": "404/intro.md",
+  "sourceDigest": "0c0844111d99205be442421d69a1498351b8f67fef60f3de8f5657e83a40d347"
+}

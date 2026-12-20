@@ -42,6 +42,7 @@
   （12-20 Helium：待審，分支 helium-kb-header-right，自審通過，無阻礙；未合併、未部署）
 
 - [ ] 16. **章節閱讀正式頁（交辦第 33～35 節，Astra high）**：使用者 12-20 要正式章節頁上可互動的頁面，不要示範品。R1＋C1 → R2（DEV 先在 `/chapters/390`、`403` 看、嵌入題可作答不存檔）→ R3（存檔、題數）→ R4 科目頁章節卡（左讀本章、右看考題、空白處＝讀本章，第 38 節）→ 使用者定稿 → approved.json 按章開放（12/25 後走預覽流程）
+  - 12-20 Astra 第 53 節待 A 審，行政 404 待審、405～410 骨架、4 節待補，整科尚未開放（[製作流程](chapter-production.md)／[試跑報告](reports/report-astra-chapter-pipeline.md)）
   （12-20 Opus：R1＋C1、R2 審過合併 main；待上預覽站給使用者看 /chapters/390、403（DEV），一般帳號舊章節頁要實測背景同步正常）
   （12-20 Astra：待審，分支 astra-cr-r2，commit bd2c9e4e，[R2 回報](reports/report-astra-cr-r2.md)、[整批回報](reports/report-batch-cr-1.md)。請 A 複核唯讀驗權、站長試看兩章並確認行政現況與趨勢是否補強，未合併、未部署）
   （12-20 Astra：待審，分支 astra-cr-r3，commit 36c85ad4，[R3 回報](reports/report-astra-cr-r3.md)，待非製作者複核作答及補送，未開放）

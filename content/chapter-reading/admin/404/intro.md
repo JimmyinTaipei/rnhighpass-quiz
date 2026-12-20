@@ -1,0 +1,5 @@
+- {{planning-strategy#summary|願景}}
+- {{planning-strategy#summary|SWOT}}
+- {{objectives-time-management#summary|MBO}}
+- {{objectives-time-management#summary|時間管理}}
+- {{decision-making#summary|決策過程}}

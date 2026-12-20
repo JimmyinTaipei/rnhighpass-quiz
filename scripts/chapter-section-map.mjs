@@ -36,7 +36,7 @@ function readJson(p) {
 }
 
 /** 建置題號 → Set<"slug#anchor">（排除頁尾綜合考題 #questions 與其子段） */
-function buildQuestionToSections(slots, qmap, index) {
+export function buildQuestionToSections(slots, qmap, index) {
   const qToSections = new Map();
   for (const slot of slots) {
     const hashIdx = slot.qkey.indexOf("#");
@@ -317,4 +317,4 @@ function main() {
   );
 }
 
-main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

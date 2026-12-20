@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "subject": "06_行政",
+  "chapterId": 410,
+  "version": 1,
+  "revision": "rev-410-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6091",
+      "parent": null,
+      "order": 1,
+      "natural_key": "護理行政管理之倫理考量",
+      "title": "護理行政管理之倫理考量",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6091-1",
+          "source": "nursing-ethics-principles#four-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6091-2",
+          "source": "nursing-ethics-principles#ethics-views",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6091-3",
+          "source": "nursing-ethics-principles#code",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6091-4",
+          "source": "end-of-life-care#law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7527",
+      "parent": "t-6091",
+      "order": 1,
+      "natural_key": "護理行政管理之倫理考量>護理倫理原則與應用（含安寧緩和醫療、臨終照護）",
+      "title": "護理倫理原則與應用（含安寧緩和醫療、臨終照護）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7527-1",
+          "source": "nursing-ethics-principles#four-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6091-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7528",
+      "parent": "t-6091",
+      "order": 2,
+      "natural_key": "護理行政管理之倫理考量>倫理觀（功利論、形式論、利己主義）",
+      "title": "倫理觀（功利論、形式論、利己主義）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7528-1",
+          "source": "nursing-ethics-principles#ethics-views",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6091-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6092",
+      "parent": null,
+      "order": 2,
+      "natural_key": "護理行政管理之法律考量",
+      "title": "護理行政管理之法律考量",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6092-1",
+          "source": "nursing-personnel-act#practice-rules",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6092-2",
+          "source": "nursing-personnel-act#duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6092-3",
+          "source": "legal-liability-disputes#three-liabilities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6092-4",
+          "source": "medical-records-consent#informed-consent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7529",
+      "parent": "t-6092",
+      "order": 1,
+      "natural_key": "護理行政管理之法律考量>護理人員法及其施行細則",
+      "title": "護理人員法及其施行細則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7529-1",
+          "source": "nursing-personnel-act#duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6092-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7530",
+      "parent": "t-6092",
+      "order": 2,
+      "natural_key": "護理行政管理之法律考量>護理行政人員應負的法律責任",
+      "title": "護理行政人員應負的法律責任",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7530-1",
+          "source": "legal-liability-disputes#three-liabilities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6092-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7531",
+      "parent": "t-6092",
+      "order": 3,
+      "natural_key": "護理行政管理之法律考量>病歷管理與知情同意",
+      "title": "病歷管理與知情同意",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7531-1",
+          "source": "medical-records-consent#informed-consent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6092-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6093",
+      "parent": null,
+      "order": 3,
+      "natural_key": "醫療糾紛的預防及處理",
+      "title": "醫療糾紛的預防及處理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6093-1",
+          "source": "legal-liability-disputes#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6093-2",
+          "source": "legal-liability-disputes#handling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6093-3",
+          "source": "legal-liability-disputes#dispute-act",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7532",
+      "parent": "t-6093",
+      "order": 1,
+      "natural_key": "醫療糾紛的預防及處理>醫療糾紛的預防與處理",
+      "title": "醫療糾紛的預防與處理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7532-1",
+          "source": "legal-liability-disputes#handling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6093-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7533",
+      "parent": "t-6093",
+      "order": 2,
+      "natural_key": "醫療糾紛的預防及處理>台灣醫療糾紛案件類別",
+      "title": "台灣醫療糾紛案件類別",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6094",
+      "parent": null,
+      "order": 4,
+      "natural_key": "醫院環境安全管理與職業災害預防",
+      "title": "醫院環境安全管理與職業災害預防",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6094-1",
+          "source": "hospital-safety-environment#environment-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6094-2",
+          "source": "hospital-safety-environment#disaster-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6094-3",
+          "source": "hospital-safety-environment#hazard-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6094-4",
+          "source": "infection-control#mdro-occupational",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7534",
+      "parent": "t-6094",
+      "order": 1,
+      "natural_key": "醫院環境安全管理與職業災害預防>醫院環境安全管理（含火災應變）",
+      "title": "醫院環境安全管理（含火災應變）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7534-1",
+          "source": "hospital-safety-environment#disaster-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6094-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7535",
+      "parent": "t-6094",
+      "order": 2,
+      "natural_key": "醫院環境安全管理與職業災害預防>職業災害之預防（含針扎傷、下背痛、職場暴力）",
+      "title": "職業災害之預防（含針扎傷、下背痛、職場暴力）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7535-1",
+          "source": "hospital-safety-environment#hazard-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6094-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6095",
+      "parent": null,
+      "order": 5,
+      "natural_key": "病人安全管理與傳染病防治",
+      "title": "病人安全管理與傳染病防治",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6095-1",
+          "source": "patient-safety-reporting#reporting-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6095-2",
+          "source": "patient-safety-reporting#event-classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6095-3",
+          "source": "patient-safety-reporting#national-goals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6095-4",
+          "source": "infection-control-administration#hospital-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6095-5",
+          "source": "infection-control-administration#reporting-duty",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6095-6",
+          "source": "infection-control#transmission-based-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7536",
+      "parent": "t-6095",
+      "order": 1,
+      "natural_key": "病人安全管理與傳染病防治>建立病人安全環境的策略與通報系統",
+      "title": "建立病人安全環境的策略與通報系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7536-1",
+          "source": "patient-safety-reporting#event-classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6095-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7537",
+      "parent": "t-6095",
+      "order": 2,
+      "natural_key": "病人安全管理與傳染病防治>隔離措施與院內感染管制",
+      "title": "隔離措施與院內感染管制",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7537-1",
+          "source": "hospital-safety-environment#medical-waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7538",
+      "parent": "t-6095",
+      "order": 3,
+      "natural_key": "病人安全管理與傳染病防治>傳染病分類與感染三要素",
+      "title": "傳染病分類與感染三要素",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7538-1",
+          "source": "infection-control-administration#reporting-duty",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6095-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

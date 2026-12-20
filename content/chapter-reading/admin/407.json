@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "subject": "06_行政",
+  "chapterId": 407,
+  "version": 1,
+  "revision": "rev-407-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6078",
+      "parent": null,
+      "order": 1,
+      "natural_key": "領導理論",
+      "title": "領導理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6078-1",
+          "source": "leadership-theories#concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6078-2",
+          "source": "leadership-theories#trait",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6078-3",
+          "source": "leadership-theories#behavior",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6078-4",
+          "source": "leadership-theories#situational",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6078-5",
+          "source": "leadership-theories#modern",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7490",
+      "parent": "t-6078",
+      "order": 1,
+      "natural_key": "領導理論>情勢理論（權變理論、情境領導理論、路徑—目標理論）",
+      "title": "情勢理論（權變理論、情境領導理論、路徑—目標理論）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7490-1",
+          "source": "leadership-theories#hersey",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7491",
+      "parent": "t-6078",
+      "order": 2,
+      "natural_key": "領導理論>行為觀點（管理方格理論、兩構面理論）",
+      "title": "行為觀點（管理方格理論、兩構面理論）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7491-1",
+          "source": "leadership-theories#behavior",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6078-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7492",
+      "parent": "t-6078",
+      "order": 3,
+      "natural_key": "領導理論>現代領導理論（含轉換型領導）",
+      "title": "現代領導理論（含轉換型領導）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7492-1",
+          "source": "leadership-theories#modern",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6078-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7493",
+      "parent": "t-6078",
+      "order": 4,
+      "natural_key": "領導理論>領導特質理論",
+      "title": "領導特質理論",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7493-1",
+          "source": "leadership-theories#trait",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6078-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6079",
+      "parent": null,
+      "order": 2,
+      "natural_key": "領導型態與護理管理者角色",
+      "title": "領導型態與護理管理者角色",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6079-1",
+          "source": "leadership-power-styles#authority",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6079-2",
+          "source": "leadership-power-styles#power-bases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6079-3",
+          "source": "leadership-power-styles#styles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6079-4",
+          "source": "leadership-power-styles#manager-leader",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6079-5",
+          "source": "leadership-power-styles#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7494",
+      "parent": "t-6079",
+      "order": 1,
+      "natural_key": "領導型態與護理管理者角色>領導型態與職權、影響力",
+      "title": "領導型態與職權、影響力",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7494-1",
+          "source": "leadership-power-styles#power-bases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6079-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7495",
+      "parent": "t-6079",
+      "order": 2,
+      "natural_key": "領導型態與護理管理者角色>護理管理者的資格與特質",
+      "title": "護理管理者的資格與特質",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7496",
+      "parent": "t-6079",
+      "order": 3,
+      "natural_key": "領導型態與護理管理者角色>護理長的角色（史蒂芬、明茲伯格、競爭價值模型）",
+      "title": "護理長的角色（史蒂芬、明茲伯格、競爭價值模型）",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6080",
+      "parent": null,
+      "order": 3,
+      "natural_key": "溝通",
+      "title": "溝通",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6080-1",
+          "source": "organizational-communication#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6080-2",
+          "source": "organizational-communication#channels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6080-3",
+          "source": "organizational-communication#skills",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6080-4",
+          "source": "organizational-communication#barriers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7497",
+      "parent": "t-6080",
+      "order": 1,
+      "natural_key": "溝通>溝通的模式、管道與媒介",
+      "title": "溝通的模式、管道與媒介",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7497-1",
+          "source": "organizational-communication#channels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6080-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7498",
+      "parent": "t-6080",
+      "order": 2,
+      "natural_key": "溝通>溝通的技巧與障礙",
+      "title": "溝通的技巧與障礙",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7498-1",
+          "source": "organizational-communication#skills",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6080-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7499",
+      "parent": "t-6080",
+      "order": 3,
+      "natural_key": "溝通>交流分析與周哈里窗",
+      "title": "交流分析與周哈里窗",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7499-1",
+          "source": "organizational-communication#skills",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6080-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6081",
+      "parent": null,
+      "order": 4,
+      "natural_key": "激勵理論",
+      "title": "激勵理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6081-1",
+          "source": "motivation-theories#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6081-2",
+          "source": "motivation-theories#maslow",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6081-3",
+          "source": "motivation-theories#herzberg",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6081-4",
+          "source": "motivation-theories#others",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6081-5",
+          "source": "motivation-theories#techniques",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7500",
+      "parent": "t-6081",
+      "order": 1,
+      "natural_key": "激勵理論>激勵技巧與懲戒",
+      "title": "激勵技巧與懲戒",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7500-1",
+          "source": "motivation-theories#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6081-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7501",
+      "parent": "t-6081",
+      "order": 2,
+      "natural_key": "激勵理論>馬斯洛需求層級理論",
+      "title": "馬斯洛需求層級理論",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7501-1",
+          "source": "motivation-theories#maslow",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6081-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7502",
+      "parent": "t-6081",
+      "order": 3,
+      "natural_key": "激勵理論>赫茲伯格二元因素理論與麥克葛羅格X、Y理論",
+      "title": "赫茲伯格二元因素理論與麥克葛羅格X、Y理論",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7502-1",
+          "source": "motivation-theories#herzberg",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6081-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6082",
+      "parent": null,
+      "order": 5,
+      "natural_key": "衝突處理與變革管理",
+      "title": "衝突處理與變革管理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6082-1",
+          "source": "conflict-change-management#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6082-2",
+          "source": "conflict-change-management#thomas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6082-3",
+          "source": "conflict-change-management#change",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6082-4",
+          "source": "conflict-change-management#crisis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7503",
+      "parent": "t-6082",
+      "order": 1,
+      "natural_key": "衝突處理與變革管理>危機處理",
+      "title": "危機處理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7503-1",
+          "source": "conflict-change-management#crisis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6082-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7504",
+      "parent": "t-6082",
+      "order": 2,
+      "natural_key": "衝突處理與變革管理>問題解決與衝突處理",
+      "title": "問題解決與衝突處理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7504-1",
+          "source": "conflict-change-management#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6082-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7505",
+      "parent": "t-6082",
+      "order": 3,
+      "natural_key": "衝突處理與變革管理>組織變革與改變管理",
+      "title": "組織變革與改變管理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7505-1",
+          "source": "conflict-change-management#change",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6082-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}
