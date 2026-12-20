@@ -1,4 +1,8 @@
 import { TopicTree } from "@/components/reading/TopicTree";
+import {
+  getChapterReadingAccess,
+  resolveChapterReadingRoute,
+} from "@/lib/chapter-reading/access";
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import {
   getChapter,
@@ -30,11 +34,21 @@ export default async function ChapterTreeSlot(
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) return null;
 
-  const [chapter, globalScope] = await Promise.all([
+  const [chapter, globalScope, readingAccess] = await Promise.all([
     getChapter(chapterIdNum),
     getGlobalScope(),
+    getChapterReadingAccess(chapterIdNum),
   ]);
   if (!chapter) return null;
+
+  const routeDecision = resolveChapterReadingRoute(readingAccess, searchParams);
+  if (routeDecision.isPreviewActive) {
+    return (
+      <p data-chapter-reading-preview-tree="empty" className="px-2 py-1.5 text-meta text-ink-muted">
+        DEV 預覽模式・尚無預覽稿
+      </p>
+    );
+  }
 
   const topics = await getTopics(chapterIdNum);
   const refs = await getQuestionRefsByTopicIds(topics.map((t) => t.id));

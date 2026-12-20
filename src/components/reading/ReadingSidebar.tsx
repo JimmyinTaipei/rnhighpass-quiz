@@ -59,6 +59,8 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 
   useEffect(() => {
     if (!chapter || !subject) return;
+    // DATA-2：DEV 預看章節稿時不寫入本機續讀位置
+    if (new URLSearchParams(window.location.search).get("previewReading") === "1") return;
     writePosition({
       subjectId: subject.id,
       chapterId: chapter.id,
