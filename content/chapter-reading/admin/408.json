@@ -4,7 +4,9 @@
   "chapterId": 408,
   "version": 1,
   "revision": "rev-408-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "e83422352e8863b864100afc97c47723e98cddaa6687d06f6fe710c666fea7b9",
+  "intro": "408/intro.md",
   "sections": [
     {
       "key": "t-6083",
@@ -13,15 +15,7 @@
       "natural_key": "控制的基本概念",
       "title": "控制的基本概念",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6083-1",
-          "source": "quality-management-concepts#control",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +25,19 @@
       "order": 1,
       "natural_key": "控制的基本概念>控制的意義與程序",
       "title": "控制的意義與程序",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7506-1",
+          "readingItemId": "control-types",
           "source": "quality-management-concepts#control",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6083-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-1_FA_073"
+      ],
       "extensions": []
     },
     {
@@ -50,8 +46,16 @@
       "order": 2,
       "natural_key": "控制的基本概念>控制的技巧",
       "title": "控制的技巧",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "control-techniques",
+          "source": "quality-management-concepts#control-techniques",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -62,56 +66,44 @@
       "natural_key": "財務與預算管理制度",
       "title": "財務與預算管理制度",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7510",
+      "parent": "t-6084",
+      "order": 1,
+      "natural_key": "財務與預算管理制度>財務管理與財務預算管理",
+      "title": "財務管理與財務預算管理",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6084-1",
+          "readingItemId": "budget-purpose",
           "source": "nursing-budgeting-drg#purpose",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
-          "readingItemId": "t-6084-2",
+          "readingItemId": "budget-content",
           "source": "nursing-budgeting-drg#content",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
-          "readingItemId": "t-6084-3",
-          "source": "nursing-budgeting-drg#types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6084-4",
-          "source": "nursing-budgeting-drg#drg",
+          "readingItemId": "budget-terms",
+          "source": "nursing-budgeting-drg#terms",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7508",
-      "parent": "t-6084",
-      "order": 1,
-      "natural_key": "財務與預算管理制度>診斷關聯群（DRG）",
-      "title": "診斷關聯群（DRG）",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7508-1",
-          "source": "nursing-budgeting-drg#drg",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6084-4"
-        }
+      "practiceIds": [
+        "106-2_makeup_FA_077",
+        "109-1_FA_062"
       ],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -120,36 +112,42 @@
       "order": 2,
       "natural_key": "財務與預算管理制度>預算制度與零基預算",
       "title": "預算制度與零基預算",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7509-1",
+          "readingItemId": "budget-types",
           "source": "nursing-budgeting-drg#types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6084-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-1_FA_078",
+        "108-1_FA_063",
+        "112-3_FA_037"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7510",
+      "key": "t-7508",
       "parent": "t-6084",
       "order": 3,
-      "natural_key": "財務與預算管理制度>財務管理與財務預算管理",
-      "title": "財務管理與財務預算管理",
-      "coverage": "shared",
+      "natural_key": "財務與預算管理制度>診斷關聯群（DRG）",
+      "title": "診斷關聯群（DRG）",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7510-1",
-          "source": "nursing-budgeting-drg#content",
+          "readingItemId": "drg",
+          "source": "nursing-budgeting-drg#drg",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6084-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_074"
+      ],
       "extensions": []
     },
     {
@@ -159,43 +157,7 @@
       "natural_key": "成本分析與控制",
       "title": "成本分析與控制",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6085-1",
-          "source": "nursing-cost-analysis#concept",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6085-2",
-          "source": "nursing-cost-analysis#classification",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6085-3",
-          "source": "nursing-cost-analysis#cost-control",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6085-4",
-          "source": "nursing-cost-analysis#labor-cost",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6085-5",
-          "source": "nursing-cost-analysis#bep",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -205,17 +167,35 @@
       "order": 1,
       "natural_key": "成本分析與控制>成本分析與成本控制",
       "title": "成本分析與成本控制",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7511-1",
+          "readingItemId": "cost-concept",
+          "source": "nursing-cost-analysis#concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "cost-classification",
           "source": "nursing-cost-analysis#classification",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6085-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "cost-control",
+          "source": "nursing-cost-analysis#cost-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_FA_037",
+        "111-2_FA_075",
+        "113-1_FA_050"
+      ],
       "extensions": []
     },
     {
@@ -224,18 +204,24 @@
       "order": 2,
       "natural_key": "成本分析與控制>人力成本管理與護理生產力",
       "title": "人力成本管理與護理生產力",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7512-1",
+          "readingItemId": "labor-cost",
           "source": "nursing-cost-analysis#labor-cost",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6085-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "115-1_FA_037",
+        "106-2_makeup_FA_071",
+        "109-2_FA_078"
+      ],
+      "extensions": [
+        "nursing-workload-productivity#productivity"
+      ]
     },
     {
       "key": "t-7513",
@@ -243,17 +229,21 @@
       "order": 3,
       "natural_key": "成本分析與控制>損益平衡分析",
       "title": "損益平衡分析",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7513-1",
+          "readingItemId": "bep",
           "source": "nursing-cost-analysis#bep",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6085-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_063",
+        "113-1_FA_037",
+        "115-3_FA_046"
+      ],
       "extensions": []
     }
   ]
