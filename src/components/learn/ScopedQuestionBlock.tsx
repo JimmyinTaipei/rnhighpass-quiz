@@ -32,6 +32,7 @@ interface QuestionBlockFrameProps {
   onToggle?: (nextOpen: boolean) => void;
   tone?: "blue" | "subject";
   summaryDataPractice?: string;
+  className?: string;
   children: ReactNode;
 }
 
@@ -43,6 +44,7 @@ export function QuestionBlockFrame({
   onToggle,
   tone = "blue",
   summaryDataPractice,
+  className = "my-4",
   children,
 }: QuestionBlockFrameProps) {
   const controlled = open !== undefined;
@@ -60,7 +62,7 @@ export function QuestionBlockFrame({
               onToggle?.(e.currentTarget.open);
             }
       }
-      className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card"
+      className={`kb-questions surface-white group scroll-mt-4 rounded-card ${className}`}
     >
       <summary
         data-practice={summaryDataPractice}

@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Flag } from "lucide-react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Sheet } from "@/components/ui/overlays";
-import { Button, IconButton, Spinner } from "@/components/ui/primitives";
+import { Button, IconButton, Notice, Spinner } from "@/components/ui/primitives";
 import type { ReportCategory } from "@/lib/report-fields";
+
+const ReportPreviewContext = createContext(false);
+
+/** DEV 預覽專用：保留同一顆 ReportButton 外觀，但開啟面板僅顯示不寫入提示、不送出 Supabase 回報 */
+export function ReportPreviewProvider({ children }: { children: ReactNode }) {
+  return <ReportPreviewContext.Provider value={true}>{children}</ReportPreviewContext.Provider>;
+}
 
 const ReportForm = dynamic(() => import("./ReportForm").then((m) => m.ReportForm), {
   loading: () => (
@@ -44,6 +51,7 @@ export function ReportButton({
 }: ReportButtonProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const preview = useContext(ReportPreviewContext);
   const viewer = useViewer();
   const openSheet = () => {
     setMounted(true);
@@ -71,16 +79,22 @@ export function ReportButton({
       {mounted && (
         <Sheet open={open} onClose={() => setOpen(false)} title={title}>
           <div className="p-4">
-            <ReportForm
-              questionId={questionId}
-              tableId={tableId}
-              targetLabel={targetLabel}
-              defaultCategory={defaultCategory}
-              categories={categories}
-              pagePath={pagePath}
-              userId={viewer.loading ? undefined : viewer.userId}
-              onDone={() => setOpen(false)}
-            />
+            {preview ? (
+              <Notice tone="warning">
+                DEV 預覽：預覽模式不送出回報，請於正式開放頁面或知識庫原頁回報
+              </Notice>
+            ) : (
+              <ReportForm
+                questionId={questionId}
+                tableId={tableId}
+                targetLabel={targetLabel}
+                defaultCategory={defaultCategory}
+                categories={categories}
+                pagePath={pagePath}
+                userId={viewer.loading ? undefined : viewer.userId}
+                onDone={() => setOpen(false)}
+              />
+            )}
           </div>
         </Sheet>
       )}

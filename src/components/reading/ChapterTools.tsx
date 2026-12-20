@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ArrowUpRight, NotebookPen, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -11,12 +11,15 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+import { PreviewFavoritesProvider } from "@/components/favorites/FavoritesProvider";
+import { KnowledgeHeaderToolbar, KnowledgeSectionActions } from "@/components/learn/KnowledgeToolbars";
 import { DiscardDraftDialog } from "@/components/notes/DraftGuards";
 import { takeNoteReturn } from "@/components/notes/login-return";
-import { useChapterKbNotes, type Store } from "@/components/notes/NotesProvider";
-import { Sheet, useToast } from "@/components/ui/overlays";
-import { FOCUS, IconButton, Notice } from "@/components/ui/primitives";
+import { NotesProvider, useChapterKbNotes, type Store } from "@/components/notes/NotesProvider";
+import { NoteIcon, TableNotesProvider } from "@/components/notes/TargetNotesDrawer";
+import { ReportPreviewProvider } from "@/components/report/ReportButton";
+import { Sheet } from "@/components/ui/overlays";
+import { Button, ListCard, ListRow, Notice } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import type { KbPromptInput } from "@/lib/ai/kb-prompt";
 import { chapterFavoriteTarget } from "@/lib/knowledge-favorites";
@@ -28,6 +31,12 @@ const TargetNotes = dynamic(() => import("@/components/notes/QuestionNotes"), {
 
 const EXCLUDED_AI_SELECTOR =
   "table,figure,.kb-table-block,.kb-questions,.kb-embed,[data-hl-exclude],dialog,button,summary,textarea,input,[contenteditable]";
+
+const PREVIEW_NOTES_DEMO = {
+  state: "quiz",
+  notes: [],
+  usage: { quota: 1_048_576, max: 8_192, bytes: 0, count: 0 },
+};
 
 const zero = () => 0;
 const noopSubscribe = () => () => {};
@@ -51,50 +60,60 @@ function extractPassageText(source: string): string {
   return parts.join("\n");
 }
 
-interface ActiveNote {
+export interface ChapterPassageRef {
   source: string;
   title: string;
   articleTitle?: string;
+}
+
+interface ActiveNote extends ChapterPassageRef {
   aiInput?: KbPromptInput;
 }
 
-type PendingAction = { kind: "close" } | ({ kind: "switch" } & ActiveNote);
+type DrawerState =
+  | { kind: "overview" }
+  | { kind: "target"; target: ActiveNote };
+
+type PendingAction =
+  | { kind: "close" }
+  | { kind: "overview" }
+  | ({ kind: "switch" } & ActiveNote);
 
 interface ChapterToolsContextValue {
   preview: boolean;
   store: Store | null;
+  passages: ChapterPassageRef[];
   openNote: (source: string, title: string, articleTitle?: string) => void;
-  isPreviewFavorite: (target: string) => boolean;
-  togglePreviewFavorite: (target: string, label: string) => void;
+  openOverview: () => void;
 }
 
 const ChapterToolsContext = createContext<ChapterToolsContextValue | null>(null);
 
 export function ChapterToolsProvider({
   preview,
+  passages,
   children,
 }: {
   preview: boolean;
+  passages: ChapterPassageRef[];
   children: ReactNode;
 }) {
   const viewer = useViewer();
-  const toast = useToast();
   const canAsk = !preview && permissions(viewer).canUseAiScope("kb");
-  const { store, kb } = useChapterKbNotes(preview);
-  const [previewFavs, setPreviewFavs] = useState<Set<string>>(() => new Set());
-  const [active, setActive] = useState<{ store: Store; target: ActiveNote } | null>(null);
+  const { store, kb, table } = useChapterKbNotes(preview);
+  const [active, setActive] = useState<{ store: Store; state: DrawerState } | null>(null);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
 
   useSyncExternalStore(store?.subscribe ?? noopSubscribe, store?.snapshot ?? zero, zero);
 
-  const current = store && kb && active?.store === store ? active.target : null;
+  const current = store && kb && active?.store === store ? active.state : null;
 
   const openNote = useCallback(
     (source: string, title: string, articleTitle?: string) => {
       if (!store || !kb || busy) return;
-      if (current?.source === source) return;
+      if (current?.kind === "target" && current.target.source === source) return;
       let aiInput: KbPromptInput | undefined;
       if (canAsk && source.includes("#")) {
         const sectionText = extractPassageText(source);
@@ -112,10 +131,20 @@ export function ChapterToolsProvider({
         setPendingAction({ kind: "switch", ...next });
         return;
       }
-      setActive({ store, target: next });
+      setActive({ store, state: { kind: "target", target: next } });
     },
     [store, kb, busy, current, canAsk, dirty],
   );
+
+  const openOverview = useCallback(() => {
+    if (!store || !kb || busy) return;
+    if (current?.kind === "overview") return;
+    if (current && dirty) {
+      setPendingAction({ kind: "overview" });
+      return;
+    }
+    setActive({ store, state: { kind: "overview" } });
+  }, [store, kb, busy, current, dirty]);
 
   // 訪客在章節頁點筆記並登入返回後，自動重新打開同一個知識庫原段落筆記抽屜
   useEffect(() => {
@@ -141,216 +170,225 @@ export function ChapterToolsProvider({
     setActive(null);
   }, [busy, dirty]);
 
-  const isPreviewFavorite = useCallback(
-    (target: string) => previewFavs.has(target),
-    [previewFavs],
-  );
+  const ready = store?.summaryState() === "success";
+  const marked = store && kb && ready ? passages.filter((p) => store.count("kb", p.source) > 0) : [];
+  const unmarked = store && kb && ready ? passages.filter((p) => !store.count("kb", p.source)) : [];
 
-  const togglePreviewFavorite = useCallback(
-    (target: string, label: string) => {
-      let added = false;
-      setPreviewFavs((prev) => {
-        const next = new Set(prev);
-        if (next.has(target)) {
-          next.delete(target);
-          added = false;
-        } else {
-          next.add(target);
-          added = true;
-        }
-        return next;
-      });
-      toast(added ? `已試標${label}（DEV 預覽不寫入帳號）` : `已取消試標${label}`);
-    },
-    [toast],
-  );
-
-  return (
-    <ChapterToolsContext.Provider
-      value={{
-        preview,
-        store: kb ? store : null,
-        openNote,
-        isPreviewFavorite,
-        togglePreviewFavorite,
-      }}
-    >
-      {children}
-      {store && kb && (
-        <>
-          <Sheet open={current !== null} title="知識庫筆記" onClose={requestClose}>
-            {current && (
-              <div className="space-y-3 p-4">
-                {preview && (
-                  <Notice tone="warning">
-                    DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式開放後與知識庫原段落共用同一筆
-                  </Notice>
-                )}
-                <div className="space-y-1">
-                  <h3 className="text-body font-semibold text-ink-strong">{current.title}</h3>
-                  <a
-                    href={sourceLearnHref(current.source)}
-                    className="inline-flex items-center gap-1 text-meta text-blue-deep hover:underline"
-                  >
-                    原段落{current.articleTitle ? ` · 〈${current.articleTitle}〉` : ""}
-                    <ArrowUpRight size={14} aria-hidden />
-                  </a>
-                </div>
-                <TargetNotes
-                  key={store.owner + ":" + current.source}
-                  type="kb"
-                  store={store}
-                  id={current.source}
-                  aiInput={current.aiInput}
-                  onDirtyChange={setDirty}
-                  onBusyChange={setBusy}
-                />
-              </div>
-            )}
-          </Sheet>
-          <DiscardDraftDialog
-            open={pendingAction !== null}
-            description={
-              pendingAction?.kind === "close"
-                ? "關閉後，剛才編輯的內容將會遺失"
-                : "切換後，剛才編輯的內容將會遺失"
-            }
-            onKeep={() => setPendingAction(null)}
-            onDiscard={() => {
-              const action = pendingAction;
-              setPendingAction(null);
-              setDirty(false);
-              if (action?.kind === "close") setActive(null);
-              else if (action?.kind === "switch") {
-                setActive({
-                  store,
-                  target: {
-                    source: action.source,
-                    title: action.title,
-                    articleTitle: action.articleTitle,
-                    aiInput: action.aiInput,
-                  },
-                });
-              }
-            }}
-          />
-        </>
-      )}
-    </ChapterToolsContext.Provider>
-  );
-}
-
-function PreviewFavoriteButton({
-  target,
-  label,
-  size = 18,
-  className = "",
-}: {
-  target: string;
-  label: string;
-  size?: number;
-  className?: string;
-}) {
-  const ctx = useContext(ChapterToolsContext);
-  if (!ctx) return null;
-  const active = ctx.isPreviewFavorite(target);
-  const actionLabel = active ? `取消收藏${label}` : `收藏${label}`;
-  return (
-    <span className="relative inline-flex">
-      <button
-        type="button"
-        onClick={() => ctx.togglePreviewFavorite(target, label)}
-        aria-pressed={active}
-        aria-label={actionLabel}
-        title={actionLabel}
-        data-favorite-target={target}
-        data-active={active || undefined}
-        className={`favorite-button relative -m-2 inline-flex min-h-(--tap) min-w-(--tap) items-center justify-center rounded-btn transition-[color,opacity] duration-(--dur-fast) ${FOCUS} ${
-          active ? "text-favorite" : "text-ink-muted hover:text-favorite"
-        } ${className}`}
+  const inner = (
+    <TableNotesProvider store={table ? store : null}>
+      <ChapterToolsContext.Provider
+        value={{
+          preview,
+          store: kb ? store : null,
+          passages,
+          openNote,
+          openOverview,
+        }}
       >
-        <Star size={size} fill={active ? "currentColor" : "none"} />
-      </button>
-    </span>
+        {children}
+        {store && kb && (
+          <>
+            <Sheet open={current !== null} title="知識庫筆記" onClose={requestClose}>
+              {current?.kind === "target" ? (
+                <div className="space-y-3 p-4">
+                  {preview && (
+                    <Notice tone="warning">
+                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式開放後與知識庫原段落共用同一筆
+                    </Notice>
+                  )}
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0 space-y-1">
+                      <h3 className="text-body font-semibold text-ink-strong">{current.target.title}</h3>
+                      <a
+                        href={sourceLearnHref(current.target.source)}
+                        className="inline-flex items-center gap-1 text-meta text-blue-deep hover:underline"
+                      >
+                        原段落{current.target.articleTitle ? ` · 〈${current.target.articleTitle}〉` : ""}
+                        <ArrowUpRight size={14} aria-hidden />
+                      </a>
+                    </div>
+                    <Button variant="plain" disabled={busy} onClick={openOverview}>
+                      回段落總覽
+                    </Button>
+                  </div>
+                  <TargetNotes
+                    key={store.owner + ":" + current.target.source}
+                    type="kb"
+                    store={store}
+                    id={current.target.source}
+                    aiInput={current.target.aiInput}
+                    onDirtyChange={setDirty}
+                    onBusyChange={setBusy}
+                  />
+                </div>
+              ) : current?.kind === "overview" ? (
+                <div className="space-y-3 p-4">
+                  {preview && (
+                    <Notice tone="warning">
+                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式開放後與知識庫原段落共用同一筆
+                    </Notice>
+                  )}
+                  {!ready ? (
+                    store.summaryState() === "error" ? (
+                      <div role="alert" className="space-y-2 text-ui text-ink">
+                        <p>無法讀取段落筆記摘要，請確認網路連線</p>
+                        <Button onClick={() => store.retrySummary()}>重新讀取</Button>
+                      </div>
+                    ) : (
+                      <p role="status" className="text-ui text-ink-muted">讀取段落筆記中…</p>
+                    )
+                  ) : (
+                    <div className="space-y-3">
+                      <p className="text-ui text-ink-muted">
+                        點任一段落查看或新增該段筆記（與知識頁原段落共用同一筆）
+                      </p>
+                      {marked.length > 0 && (
+                        <ListCard label="有筆記的段落">
+                          {marked.map((p) => (
+                            <ListRow
+                              key={p.source}
+                              title={p.title}
+                              meta={`${store.count("kb", p.source)} 則`}
+                              onClick={() => openNote(p.source, p.title, p.articleTitle)}
+                            />
+                          ))}
+                        </ListCard>
+                      )}
+                      {unmarked.length > 0 && (
+                        <ListCard label={marked.length ? "其他段落" : "所有段落"}>
+                          {unmarked.map((p) => (
+                            <ListRow
+                              key={p.source}
+                              title={p.title}
+                              meta="新增筆記"
+                              onClick={() => openNote(p.source, p.title, p.articleTitle)}
+                            />
+                          ))}
+                        </ListCard>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : null}
+            </Sheet>
+            <DiscardDraftDialog
+              open={pendingAction !== null}
+              description={
+                pendingAction?.kind === "close"
+                  ? "關閉後，剛才編輯的內容將會遺失"
+                  : "切換後，剛才編輯的內容將會遺失"
+              }
+              onKeep={() => setPendingAction(null)}
+              onDiscard={() => {
+                const action = pendingAction;
+                setPendingAction(null);
+                setDirty(false);
+                if (action?.kind === "close") setActive(null);
+                else if (action?.kind === "overview") setActive({ store, state: { kind: "overview" } });
+                else if (action?.kind === "switch") {
+                  setActive({
+                    store,
+                    state: {
+                      kind: "target",
+                      target: {
+                        source: action.source,
+                        title: action.title,
+                        articleTitle: action.articleTitle,
+                        aiInput: action.aiInput,
+                      },
+                    },
+                  });
+                }
+              }}
+            />
+          </>
+        )}
+      </ChapterToolsContext.Provider>
+    </TableNotesProvider>
+  );
+
+  if (!preview) return inner;
+
+  // DEV 預覽隔離層：沿用正式元件（FavoriteButton、ReportButton、QuestionCard、Explanation、ScrollableTable），
+  // 但全部鎖在記憶體內，不打 Supabase／D1／留言 API，也不寫入瀏覽器儲存區（DATA-2）。
+  return (
+    <ReportPreviewProvider>
+      <PreviewFavoritesProvider>
+        <NotesProvider demo={PREVIEW_NOTES_DEMO}>{inner}</NotesProvider>
+      </PreviewFavoritesProvider>
+    </ReportPreviewProvider>
   );
 }
 
-/** 章首整章收藏星號：沿用 user_knowledge_favorites.target = chapter-<id> */
-export function ChapterFavoriteButton({
+/** 章首整行工具列：與知識頁頁首共用 KnowledgeHeaderToolbar（建議改進＋段落筆記總覽＋整章星星） */
+export function ChapterHeaderToolbar({
   chapterId,
-  preview,
+  title,
 }: {
   chapterId: number;
-  preview: boolean;
+  title: string;
 }) {
-  const target = chapterFavoriteTarget(chapterId);
-  if (preview) {
-    return <PreviewFavoriteButton target={target} label="這一章" size={20} className="m-0" />;
-  }
+  const ctx = useContext(ChapterToolsContext);
+  useSyncExternalStore(ctx?.store?.subscribe ?? noopSubscribe, ctx?.store?.snapshot ?? zero, zero);
+  const totalNotes =
+    ctx?.store
+      ? ctx.passages.reduce((sum, p) => sum + ctx.store!.count("kb", p.source), 0)
+      : 0;
+
   return (
-    <FavoriteButton
-      questionId={target}
-      kind="knowledge"
-      label="這一章"
-      size={20}
-      className="m-0"
+    <KnowledgeHeaderToolbar
+      reportTargetLabel={`章節頁「${title}」`}
+      reportPagePath={`/chapters/${chapterId}`}
+      noteButton={
+        ctx?.store ? (
+          <NoteIcon
+            label="本章段落筆記"
+            count={totalNotes}
+            tone="subject"
+            open={ctx.openOverview}
+          />
+        ) : null
+      }
+      favoriteTarget={chapterFavoriteTarget(chapterId)}
+      favoriteLabel="這一章"
+      className="mt-1 mb-3"
     />
   );
 }
 
-/** 章節頁引用段落的工具列（筆記＋星星），與知識頁段落（CollapsibleSection）同順序、同掛在 kb＋slug#anchor */
+/** 章節頁引用段落的工具列：與知識頁段落共用 KnowledgeSectionActions（建議改進＋段落筆記＋星星，皆掛在 slug#anchor） */
 export function ChapterPassageActions({
   source,
   title,
   articleTitle,
-  preview,
 }: {
   source: string;
   title: string;
   articleTitle?: string;
-  preview: boolean;
 }) {
   const ctx = useContext(ChapterToolsContext);
   useSyncExternalStore(ctx?.store?.subscribe ?? noopSubscribe, ctx?.store?.snapshot ?? zero, zero);
   const count = ctx?.store?.count("kb", source) ?? 0;
 
   return (
-    <div className="kb-section-actions flex shrink-0 items-center gap-3 sm:gap-4">
-      {ctx?.store && (
-        <IconButton
-          aria-haspopup="dialog"
-          label={title + "的段落筆記" + (count ? "，" + count + " 則" : "")}
-          data-note-target={source}
-          className={`-m-1.5 ${count ? "text-subj-deep" : "text-ink-muted hover:text-subj-deep"}`}
-          onClick={(event) => {
-            event.currentTarget.focus({ preventScroll: true });
-            ctx.openNote(source, title, articleTitle);
-          }}
-        >
-          <NotebookPen size={17} aria-hidden />
-          {count > 0 && (
-            <span
-              className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-subj-deep ring-2 ring-card"
-              aria-hidden
-            />
-          )}
-        </IconButton>
-      )}
-      {preview ? (
-        <PreviewFavoriteButton
-          target={source}
-          label="這一段"
-          size={18}
-          className="kb-content-favorite"
-        />
-      ) : (
-        <FavoriteButton
-          questionId={source}
-          kind="knowledge"
-          label="這一段"
-          className="kb-content-favorite"
-        />
-      )}
-    </div>
+    <KnowledgeSectionActions
+      canFavorite
+      reportTargetLabel={`段落「${title}」`}
+      reportPagePath={sourceLearnHref(source)}
+      noteButton={
+        ctx?.store ? (
+          <NoteIcon
+            label={title + "的段落筆記" + (count ? "，" + count + " 則" : "")}
+            count={count}
+            tone="subject"
+            dataNoteTarget={source}
+            className="-m-1.5"
+            open={() => ctx.openNote(source, title, articleTitle)}
+          />
+        ) : null
+      }
+      favoriteTarget={source}
+      favoriteLabel="這一段"
+    />
   );
 }

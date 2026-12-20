@@ -3,10 +3,8 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { SectionNoteButton } from "@/components/notes/TargetNotesDrawer";
-import { FavoriteButton } from "@/components/favorites/FavoriteButton";
-import { ReportButton } from "@/components/report/ReportButton";
-import { KNOWLEDGE_REPORT_CATEGORIES } from "@/lib/report-fields";
 import { isFiltering, matchesSittingId } from "@/lib/sitting-filter";
+import { KnowledgeSectionActions } from "./KnowledgeToolbars";
 import { useArticle } from "./ArticleShell";
 
 interface CollapsibleSectionProps {
@@ -114,28 +112,14 @@ export function CollapsibleSection({
           )}
         </Heading>
         {/* 動作順序：疑慮（建議改進）→ 筆記 → 星星，避免電腦版疑慮隱藏時筆記與星星跳位 */}
-        <div className="kb-section-actions flex shrink-0 items-center gap-3 sm:gap-4">
-          {canFavorite && (
-            <span className="inline-flex [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/heading:opacity-100 [@media(hover:hover)]:focus-within:opacity-100">
-              <ReportButton
-                title="建議改進"
-                targetLabel={`段落「${number.trim()}${title}」`}
-                defaultCategory="suggestion"
-                categories={KNOWLEDGE_REPORT_CATEGORIES}
-                pagePath={`/learn/${ctx.slug}#${id}`}
-              />
-            </span>
-          )}
-          <SectionNoteButton id={id} title={title} />
-          {canFavorite && (
-            <FavoriteButton
-              questionId={`${ctx.slug}#${id}`}
-              kind="knowledge"
-              label="這一段"
-              className="kb-content-favorite"
-            />
-          )}
-        </div>
+        <KnowledgeSectionActions
+          canFavorite={Boolean(canFavorite)}
+          reportTargetLabel={canFavorite ? `段落「${number.trim()}${title}」` : undefined}
+          reportPagePath={canFavorite ? `/learn/${ctx.slug}#${id}` : undefined}
+          noteButton={<SectionNoteButton id={id} title={title} />}
+          favoriteTarget={canFavorite ? `${ctx.slug}#${id}` : undefined}
+          favoriteLabel="這一段"
+        />
         {titleEditor}
       </div>
       {/* hidden → 顯示時 CSS 動畫會重新播一次，所以每次展開都會淡入；收起維持瞬間 */}

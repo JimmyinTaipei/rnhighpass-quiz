@@ -236,8 +236,10 @@ export function QuestionCard({
   // 所以 hydration 完成(isClient)前不使用它，先把選項藏起來，避免先看到原順序再跳動。
   const needsShuffle = shuffleOptions && !browseMode && revealAnswer === undefined;
   const isClient = useIsClient();
-  // 種子讓「承上題跳去別頁再返回」時選項位置不重洗（見 chain-store 的 orderSeedForVisit）
-  const [shuffledOrder] = useState(() => shuffledOptionOrder(question, orderSeedForVisit()));
+  // 種子讓「承上題跳去別頁再返回」時選項位置不重洗（見 chain-store 的 orderSeedForVisit）；不亂序或預覽時不觸碰 sessionStorage
+  const [shuffledOrder] = useState(() =>
+    needsShuffle && !isPreviewMode ? shuffledOptionOrder(question, orderSeedForVisit()) : OPTION_KEYS,
+  );
 
   const options: Record<OptionKey, string> = {
     A: question.option_a,
@@ -246,13 +248,15 @@ export function QuestionCard({
     D: question.option_d,
   };
 
-  // 承上題預覽要看得到這題的內容與作答狀態（登記在共用的 chain-store，不查資料庫）
+  // 承上題預覽要看得到這題的內容與作答狀態（登記在共用的 chain-store，不查資料庫；DEV 預覽不登記）
   useEffect(() => {
+    if (isPreviewMode) return;
     registerChainQuestions([toChainQuestion(question, images)]);
-  }, [question, images]);
+  }, [question, images, isPreviewMode]);
   useEffect(() => {
+    if (isPreviewMode) return;
     noteChainBrowse(question.id, browseMode);
-  }, [question.id, browseMode]);
+  }, [question.id, browseMode, isPreviewMode]);
 
   const isAnswered = selected !== null;
   // 章節頁與歷年考題頁瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
@@ -582,8 +586,8 @@ export function QuestionCard({
       {(revealed || !controlled || chapterControl) && (
         <Explanation revealed={revealed} questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}
           revealFromBook={mode === "exam" && !controlled ? setPeek : undefined}
-          commentUser={viewerReady && (COMMENTS_PUBLIC || devMode) && !isMockOnly() && !pathname.startsWith("/mock-exam")
-            ? (guestQuiz ? null : viewer.userId) : undefined}>
+          commentUser={(isPreviewMode || (viewerReady && (COMMENTS_PUBLIC || devMode))) && !isMockOnly() && !pathname.startsWith("/mock-exam")
+            ? (guestQuiz || isPreviewMode ? null : viewer.userId) : undefined}>
           {revealed && <>
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button

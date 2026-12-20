@@ -140,10 +140,11 @@ function TreeBranch({
                 {numbers?.[node.id] ?? topicNumber(depth, i)}
               </span>
               <span className="min-w-0 flex-1">{node.label}</span>
-              <span className="shrink-0 whitespace-nowrap text-meta font-normal tabular-nums"
-                aria-label={chapterCountText(node.questionCount, node.crossCount)}>
-                {node.crossCount ? node.questionCount + "＋" + node.crossCount : questionCountText("S9", node.questionCount)}
-              </span>
+              {node.questionCount > 0 && (
+                <span className="shrink-0 whitespace-nowrap text-meta font-normal tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
+                  {node.questionCount} 題
+                </span>
+              )}
             </a>
             <TreeLevel nodes={node.children} numbers={numbers} depth={depth + 1} activeId={activeId} onNavigate={onNavigate} />
           </li>

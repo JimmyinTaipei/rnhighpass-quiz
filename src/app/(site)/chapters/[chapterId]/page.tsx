@@ -112,7 +112,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       const reader = <ChapterReader key={manifest.sourceDigest + query + preview} manifest={manifest} first={first}
           preview={preview} subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
           title={chapter.chapter_no + " " + chapter.title} query={query}>
-          {chapterTrend && <ChapterTrendBar trend={chapterTrend} collapsible />}
+          {chapterTrend && <ChapterTrendBar trend={chapterTrend} />}
           <SittingFilterBar sittings={sittings} shown={main + cross}
             label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
             effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}

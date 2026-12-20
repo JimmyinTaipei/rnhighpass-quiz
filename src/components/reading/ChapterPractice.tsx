@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { BookOpenCheck, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { QuestionModeToggle } from "@/components/learn/QuestionList";
 import { QuestionBlockFrame } from "@/components/learn/ScopedQuestionBlock";
-import type { QuestionCardProps } from "@/components/quiz/QuestionCard";
-import { Badge, OptionRow, Spinner, buttonClass } from "@/components/ui/primitives";
+import { QuestionCard, type QuestionCardProps } from "@/components/quiz/QuestionCard";
+import { Spinner } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import type { ReadingSection, ReadingStamp } from "@/lib/chapter-reading/types";
+import type { ChapterAnswer } from "@/lib/chapter-reading/answers";
+import type { ReadingStamp } from "@/lib/chapter-reading/types";
 import { questionCountText } from "@/lib/question-sets";
-import { OPTION_KEYS, isAnswerCorrect, isBonusAnswer, parseAcceptedAnswers, type OptionKey } from "@/lib/quiz-utils";
+import type { OptionKey } from "@/lib/quiz-utils";
 import type { Question } from "@/lib/types";
 import { ChapterCard, useChapterAnswers } from "./ChapterAnswerProvider";
 
@@ -17,145 +17,81 @@ export function sectionUrl(stamp: ReadingStamp, key: string, preview = true) {
   return `/api/chapter-reading/${stamp.chapterId}/${key}?digest=${stamp.sourceDigest}${preview ? "" : "&published=1"}`;
 }
 
-function TrialExplanation({ q }: { q: Question }) {
-  const bonus = isBonusAnswer(q.answer);
-  const accepted = parseAcceptedAnswers(q.answer);
-  const sections = [
-    { label: "考點", text: q.key_point },
-    { label: "正解原因", text: q.correct_reason },
-    { label: "其他選項為何錯", text: q.wrong_options_reason },
-    { label: "延伸提醒", text: q.extra_notes },
-  ].filter((s): s is { label: string; text: string } => !!s.text);
-
-  return (
-    <div className="mt-4">
-      <div className="mb-2 flex flex-wrap items-center gap-2 font-bold text-deep">
-        <BookOpenCheck size={18} aria-hidden />
-        <span>詳解</span>
-        {bonus && <Badge tone="warning">送分題</Badge>}
-        {!bonus && accepted.length > 1 && <Badge tone="warning">爭議題・正解 {q.answer}</Badge>}
-        {!bonus && accepted.length <= 1 && (
-          <span className="rounded-chip bg-correct-bg px-1.5 py-0.5 text-meta font-semibold text-correct-ink">
-            正解 {q.answer}
-          </span>
-        )}
-      </div>
-      {sections.length > 0 ? (
-        <div className="space-y-2">
-          {sections.map((section) => (
-            <section key={section.label} className="px-3.5 py-1.5">
-              <h4 className="mb-1 text-ui font-bold text-subj-deep">【{section.label}】</h4>
-              <p className="whitespace-pre-wrap text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
-                {section.text}
-              </p>
-            </section>
-          ))}
-        </div>
-      ) : q.explanation_text?.trim() ? (
-        <p className="whitespace-pre-wrap px-3.5 py-1.5 text-body leading-[1.7] text-strong [overflow-wrap:anywhere]">
-          {q.explanation_text}
-        </p>
-      ) : (
-        <p className="px-3.5 py-1.5 text-ui text-ink-muted">本題目前暫無詳解</p>
-      )}
-    </div>
-  );
-}
-
-// DEV 專用。只共用選項外觀與判分，支援「小測驗」與「直接看考題」兩種模式，不初始化個人工具、選項種子或提交佇列。
-function Trial({ q, browse }: { q: Question; browse: boolean }) {
-  const [selected, select] = useState<OptionKey | null>(null);
-  const [peek, setPeek] = useState(false);
-  const options = [q.option_a, q.option_b, q.option_c, q.option_d];
-  const showAll = browse || (!selected && peek);
-  const revealed = showAll || selected !== null;
-  const correct = selected !== null && isAnswerCorrect(q.answer, selected);
-
-  return (
-    <article id={"question-" + q.id} className="space-y-3 border-t border-line py-4 first:border-t-0 first:pt-1">
-      <p className="text-meta text-ink-muted">{q.source_text}</p>
-      <p className="whitespace-pre-line text-body leading-relaxed font-medium text-strong">{q.stem}</p>
-      <div role="radiogroup" aria-label={q.source_text} className="space-y-2">
-        {OPTION_KEYS.map((k, index) => {
-          const right = isAnswerCorrect(q.answer, k);
-          const state = !revealed
-            ? "idle"
-            : showAll
-              ? right
-                ? "missed"
-                : "dimmed"
-              : right
-                ? selected === k
-                  ? "correct"
-                  : "missed"
-                : selected === k
-                  ? "incorrect"
-                  : "dimmed";
-          return (
-            <OptionRow
-              key={k}
-              letter={k}
-              locked={revealed}
-              onSelect={() => select(k)}
-              state={state}
-            >
-              {options[index]}
-            </OptionRow>
-          );
-        })}
-      </div>
-
-      {!browse && selected === null && (
-        <button
-          type="button"
-          aria-expanded={peek}
-          onClick={() => setPeek((v) => !v)}
-          className={buttonClass({ variant: "plain", className: "-ml-2" })}
-        >
-          {peek ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
-          {peek ? "收起答案與詳解" : "看這一題的答案與詳解"}
-        </button>
-      )}
-
-      {!browse && selected !== null && (
-        <div className="flex items-center justify-between gap-3 text-ui">
-          <strong role="status" className={correct ? "text-correct-ink" : "text-incorrect-ink"}>
-            {correct ? "答對了，" : "答錯了，"}正解 {q.answer}
-          </strong>
-          <button
-            type="button"
-            className="inline-flex items-center gap-1 py-1 text-ink-muted hover:underline"
-            onClick={() => {
-              select(null);
-              setPeek(false);
-            }}
-          >
-            <RotateCcw size={14} aria-hidden />
-            再練一次
-          </button>
-        </div>
-      )}
-
-      {showAll ? (
-        <TrialExplanation q={q} />
-      ) : selected !== null ? (
-        <details open={!correct} className="rounded-btn bg-inset px-3 py-2">
-          <summary className="cursor-pointer text-ui font-semibold text-subj-deep">看詳解</summary>
-          <TrialExplanation q={q} />
-        </details>
-      ) : null}
-    </article>
-  );
-}
-
 type Related = Record<string, Pick<QuestionCardProps, "tables" | "knowledge" | "otherChapters" | "diseaseTags">>;
+
+const INITIAL_PREVIEW_STATE: ChapterAnswer = {
+  selected: null,
+  status: "idle",
+  at: 0,
+  peek: false,
+  explanation: false,
+};
+
+/**
+ * DEV 預覽專用的記憶體作答包裝：直接使用與正式考題頁完全相同的 QuestionCard（含詳解／筆記／留言選單），
+ * 僅以本地 state 保存試答，不呼叫 submitAnswers、不寫入 outbox 或 sessionStorage（DATA-2）。
+ */
+function PreviewChapterCard({
+  question,
+  browse,
+  related,
+}: {
+  question: Question;
+  browse: boolean;
+  related?: Related[string];
+}) {
+  const [state, setState] = useState<ChapterAnswer>(INITIAL_PREVIEW_STATE);
+  const control = useMemo(
+    () => ({
+      state,
+      waiting: false,
+      blocked: false,
+      peek: (peek: boolean) => setState((prev) => ({ ...prev, peek })),
+      explain: (explanation: boolean) => setState((prev) => ({ ...prev, explanation })),
+      retry: () => {},
+      restart: () => setState(INITIAL_PREVIEW_STATE),
+    }),
+    [state],
+  );
+
+  return (
+    <QuestionCard
+      question={question}
+      mode="chapter"
+      isLoggedIn={false}
+      previewMode
+      browseMode={browse}
+      selected={state.selected}
+      onSelect={(key: OptionKey) => {
+        if (browse || state.selected !== null) return;
+        setState((prev) => ({ ...prev, selected: key, peek: false }));
+      }}
+      chapterControl={control}
+      {...related}
+    />
+  );
+}
 
 const noop = () => () => {};
 
-export function ChapterPractice({ stamp, section, preview }: { stamp: ReadingStamp; section: ReadingSection; preview: boolean }) {
+export function ChapterPractice({
+  stamp,
+  groupKey,
+  groupId,
+  practiceIds,
+  preview,
+  className,
+}: {
+  stamp: ReadingStamp;
+  groupKey: string;
+  groupId: string;
+  practiceIds: string[];
+  preview: boolean;
+  className?: string;
+}) {
   const viewer = useViewer();
   const store = useChapterAnswers();
-  const key = stamp.sourceDigest + ":" + section.key;
+  const key = stamp.sourceDigest + ":" + groupKey;
   const [trialOpen, setTrialOpen] = useState(false);
   const expanded = useSyncExternalStore(store?.subscribe ?? noop, () => !!store?.expanded.has(key), () => false);
   const open = preview ? trialOpen : expanded;
@@ -166,35 +102,45 @@ export function ChapterPractice({ stamp, section, preview }: { stamp: ReadingSta
   const [attempt, retry] = useState(0);
 
   useEffect(() => {
-    if (!open || questions) return;
+    if (!open || questions || !practiceIds.length) return;
     const controller = new AbortController();
     async function load() {
       setStatus("loading");
       try {
-        const res = await fetch(sectionUrl(stamp, section.key, preview) + "&practice=1", { cache: "no-store", signal: controller.signal });
-        if (preview && res.status === 404) { location.reload(); return; }
+        const res = await fetch(sectionUrl(stamp, groupKey, preview) + "&practice=1", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (preview && res.status === 404) {
+          location.reload();
+          return;
+        }
         if (!res.ok) throw new Error();
         const result: { questions: Question[]; sourceDigest: string; related?: Related } = await res.json();
         if (result.sourceDigest !== stamp.sourceDigest) throw new Error();
-        const ordered = section.practiceIds.map(id => result.questions.find(q => q.id === id));
-        if (ordered.some(q => !q)) throw new Error();
+        const ordered = practiceIds.map((id) => result.questions.find((q) => q.id === id));
+        if (ordered.some((q) => !q)) throw new Error();
         if (controller.signal.aborted) return;
         setRelated(result.related ?? {});
         setQuestions(ordered as Question[]);
         setStatus("idle");
-      } catch { if (!controller.signal.aborted) setStatus("failed"); }
+      } catch {
+        if (!controller.signal.aborted) setStatus("failed");
+      }
     }
     void load();
     return () => controller.abort();
-  }, [open, questions, attempt, stamp, section, preview]);
+  }, [open, questions, attempt, stamp, groupKey, practiceIds, preview]);
 
   // 返回題組入口時，等還原的精選卡有實際高度再對齊一次。
   useEffect(() => {
-    const target = section.id + "-questions";
+    const target = groupId + "-questions";
     if (preview || !questions || location.hash !== "#" + target) return;
     const node = document.getElementById(target);
     if (node && document.activeElement === node) node.scrollIntoView({ block: "center" });
-  }, [questions, preview, section.id]);
+  }, [questions, preview, groupId]);
+
+  if (!practiceIds.length) return null;
 
   const quizHint = preview
     ? "DEV 預覽試答，不會寫入帳號與本機紀錄"
@@ -204,10 +150,11 @@ export function ChapterPractice({ stamp, section, preview }: { stamp: ReadingSta
 
   return (
     <QuestionBlockFrame
-      label={`本節精選・${questionCountText("S9", section.practiceIds.length)}`}
+      label={`精選練習・${questionCountText("S9", practiceIds.length)}`}
       tone="subject"
       open={open}
-      summaryDataPractice={section.key}
+      summaryDataPractice={groupKey}
+      className={className}
       onToggle={(nextOpen) => {
         if (preview) setTrialOpen(nextOpen);
         else if (nextOpen !== expanded) store?.toggle(key);
@@ -237,14 +184,13 @@ export function ChapterPractice({ stamp, section, preview }: { stamp: ReadingSta
           />
           {questions.map((q) =>
             preview ? (
-              <Trial q={q} browse={browse} key={q.id} />
+              <PreviewChapterCard key={`${q.id}-${browse}`} question={q} browse={browse} related={related[q.id]} />
             ) : (
               <ChapterCard
                 key={`${q.id}-${browse}`}
                 question={q}
                 isLoggedIn={false}
                 browseMode={browse}
-                hideExplanationWhenCorrect
                 {...related[q.id]}
               />
             ),

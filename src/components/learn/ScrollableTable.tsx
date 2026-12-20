@@ -71,7 +71,7 @@ export function ScrollableTable({
         role="region"
         aria-label={`${title ?? "表格"}，可左右捲動`}
       >
-        {table}
+        {!open ? table : null}
       </div>
       {overflowing && (
         <span

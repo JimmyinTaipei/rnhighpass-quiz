@@ -95,13 +95,26 @@ export async function pageSummary(db: D1Database, user: string, slug: string | n
   };
 }
 
-// 章節頁引用多篇知識庫段落時，單次以 notes_user_target 查本人全部 kb 目標計數與額度，
+// 章節頁引用多篇知識庫段落與表格時，單次以 notes_user_target 查本人 kb／table 目標計數與額度，
 // 避免隨引用篇數逐篇查詢或觸及 D1 參數上限，也不改任何表結構。
-export async function kbNotesSummary(db: D1Database, user: string) {
+export async function kbNotesSummary(
+  db: D1Database,
+  user: string,
+  options: { kb?: boolean; table?: boolean } = { kb: true, table: true },
+) {
+  const types: ("kb" | "table")[] = [];
+  if (options.kb) types.push("kb");
+  if (options.table) types.push("table");
+  const filter =
+    types.length === 2
+      ? "target_type IN ('kb','table')"
+      : types.length === 1
+        ? `target_type='${types[0]}'`
+        : "0";
   const result = await db.prepare(`
     WITH targets AS (
       SELECT target_type,target_id,count(*) AS cnt FROM notes
-      WHERE user_id=? AND target_type='kb' GROUP BY target_id
+      WHERE user_id=? AND ${filter} GROUP BY target_type,target_id
     ), budget AS (
       SELECT COALESCE((SELECT quota_bytes FROM note_quota_overrides WHERE user_id=?),
         CAST((SELECT value FROM note_settings WHERE key='quota_bytes') AS INTEGER)) AS quota,

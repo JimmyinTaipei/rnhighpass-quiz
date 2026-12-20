@@ -13,7 +13,7 @@ import { tablePairKey } from "@/lib/table-pairs";
 import type { TocNode } from "@/components/learn/toc";
 import { Sheet } from "@/components/ui/overlays";
 import { Segmented } from "@/components/ui/controls";
-import { Button, IconButton, ListCard, ListRow } from "@/components/ui/primitives";
+import { Button, IconButton, ListCard, ListRow, Notice } from "@/components/ui/primitives";
 import { DiscardDraftDialog } from "./DraftGuards";
 import { usePageNotes, type Store } from "./NotesProvider";
 
@@ -82,19 +82,36 @@ export function SectionNoteButton({ id, title }: Section) {
   );
 }
 
-function NoteIcon({ label, count, open, className }: { label: string; count: number; open: () => void; className?: string }) {
+export function NoteIcon({
+  label,
+  count,
+  open,
+  className,
+  tone = "blue",
+  dataNoteTarget,
+}: {
+  label: string;
+  count: number;
+  open: () => void;
+  className?: string;
+  tone?: "blue" | "subject";
+  dataNoteTarget?: string;
+}) {
+  const activeText = tone === "subject" ? "text-subj-deep" : "text-blue-deep";
+  const dotBg = tone === "subject" ? "bg-subj-deep" : "bg-blue-deep";
   return (
     <IconButton
       aria-haspopup="dialog"
       label={label}
-      className={`${className ?? ""} ${count ? "text-blue-deep" : "text-ink-muted"}`}
+      data-note-target={dataNoteTarget}
+      className={`${className ?? ""} ${count ? activeText : "text-ink-muted"}`}
       onClick={event => {
         event.currentTarget.focus({ preventScroll: true });
         open();
       }}
     >
       <NotebookPen size={17} aria-hidden />
-      {count > 0 && <span className="absolute top-1.5 right-1.5 size-2.5 rounded-full bg-blue-deep ring-2 ring-card" aria-hidden />}
+      {count > 0 && <span className={`absolute top-1.5 right-1.5 size-2.5 rounded-full ${dotBg} ring-2 ring-card`} aria-hidden />}
     </IconButton>
   );
 }
@@ -264,6 +281,10 @@ const noopSubscribe = () => () => {};
 
 const TableContext = createContext<Store | null>(null);
 
+export function TableNotesProvider({ store, children }: { store: Store | null; children: ReactNode }) {
+  return <TableContext.Provider value={store}>{children}</TableContext.Provider>;
+}
+
 export function useTableNotesEnabled() {
   return !!useContext(TableContext);
 }
@@ -342,12 +363,17 @@ function TableDrawer({ store, id, title, iconOnly = false }: Section & { store: 
         container={container}
         onClose={requestClose}
       >
-        <div className="p-4">
+        <div className="space-y-3 p-4">
+          {store.preview && (
+            <Notice tone="warning">
+              DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式開放後與知識庫原表共用同一筆
+            </Notice>
+          )}
           <h3 className="text-body font-semibold">{title}</h3>
           <TargetNotes
             key={id}
             type="table"
-            aiInput={aiInput}
+            aiInput={store.preview ? undefined : aiInput}
             store={store}
             id={id}
             onDirtyChange={setDirty}
