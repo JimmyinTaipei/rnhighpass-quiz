@@ -72,3 +72,22 @@
 ## 耗時
 
 - 2026-12-20 23:27:17 CST 開工 → 2026-12-20 23:31:15 CST 完成全部編譯與驗收（含逐題閱讀 407 的 100 題與 408 的 43 題解析），約 4 分鐘
+
+## 12-20 補：403、407 送審
+
+分支 `helium-admin-403-407`（從 `main` 開），依使用者 12-20 同意定案送審，只改 `content/chapter-reading/admin/403.json`、`407.json`、本報告與 `docs/specs/checklist.md`，未動其他 6 章。
+
+- **407 `t-7496` 轉 `primary`**：將 `leadership-power-styles#roles`（`readingItemId: "manager-roles"`）從父節 `t-6079`（清空為 `items: []`，與同章 `t-6080`、`t-6081`、`t-6082` 及 `408` 各父節編排一致）移至子節 `t-7496`（`護理長的角色（史蒂芬、明茲伯格、競爭價值模型）`，0＋0 題），`coverage` 由 `pending` 改為 `primary`、`includeChildren: false`、`sharedAt: null`；整章維持 `#roles` 僅展開一次、零重複。頁上已標「待核對」的僅餘史蒂芬中文分類細目，依決定不再等
+- **403、407 凍結為 `review`**：
+  - `403`：`version: 1`、`revision: rev-403-1`、`status: review`、`sourceDigest`: `0d296a4e4e66c9fb7ba9d913fb68601e75c31ede3bca5f73c04ae5b091b483a6`（導讀 5 行未動，16 題精選、0 pending）
+  - `407`：`version: 1`、`revision: rev-407-1`、`status: review`、`sourceDigest`: `1c1a9c54d6725b9c716a541f9c1e0b138ab985e21a16e5e5a7d9320dd08a7db6`（導讀 5 行未動，36 題精選、0 pending）
+  - 兩章均未填 `reviewedBy`、`reviewedAt`
+- **行政 8 章盤點**：`403`～`410` 全部 `status: review`、合計 **0 pending**
+- **驗收結果（製作流程第八節「每章」）**：
+  - `node scripts/build-knowledge.mjs`：通過（434 篇、6,278 個知識點、4,630 條連結、62 個嵌入、3,206 個考題欄位；章節對照 401 篇、660/660 H2、162/162 章；9,210 題一致）
+  - `node scripts/build-chapter-reading.mjs`：通過（公開 0、預覽 2，二次編譯來源異動 `[]`）
+  - `node --test scripts/chapter-skeleton.test.mjs`：7／7 通過
+  - `node scripts/check-chapter-reading.mjs --baseline`：通過（12-20 核帳 26 章 1,860＋543，聯集 2,182 題，316 引用及 CBC 三錨七表通過；放行 0 章，未列入清單警告 0 筆）
+  - `sourceDigest` 核對：行政 8 章 `403`～`410` 全部 0 警告且與編譯產物一致
+  - `pnpm lint`（NVM Node 22.19.0）：通過（0 錯誤，5 個既有警告：`e3-zero-check.mjs` 4、`table-merge.mjs` 1）
+  - `npx tsc --noEmit`（NVM Node 22.19.0）：通過（0 錯誤）
