@@ -9,6 +9,8 @@ summary: |
 method: imaging
 system: respiratory
 alsoIn: [cardiovascular, critical-care]
+chapters:
+  - 內外-Ch09呼吸系統疾病 > 呼吸系統評估與診療處置
 reviewed: false
 updated: 2026-12-20
 references:

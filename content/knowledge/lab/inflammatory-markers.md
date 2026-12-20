@@ -8,6 +8,12 @@ method: blood
 bloodGroup: marker
 group: infection-labs
 alsoIn: [hematology-immunology, musculoskeletal]
+chapters:
+  - 內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病
+  - 內外-Ch02免疫系統疾病 > 過敏反應疾病 > 第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）
+  - 內外-Ch05傳染病 > 傳染病基本概念
+  - 內外-Ch06急重症與疼痛護理 > 急症護理 > 常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）
+  - 內外-Ch16肌肉骨骼系統疾病 > 特定肌肉骨骼疾病
 reviewed: false
 updated: 2026-09-28
 references:

@@ -272,6 +272,7 @@
   ],
   "內外-Ch06急重症與疼痛護理 > 急症護理": [
    "emergency-nursing",
+   "artificial-airway",
    "cpr"
   ],
   "藥理-Ch13毒理學、成癮藥物與生物製劑 > 毒理學總論": [
@@ -437,7 +438,8 @@
   ],
   "內外-Ch05傳染病 > 傳染病基本概念": [
    "infection-control",
-   "notifiable-diseases"
+   "notifiable-diseases",
+   "inflammatory-markers"
   ],
   "產科-Ch02生殖系統及受孕 > 不孕症與人工生殖": [
    "infertility"
@@ -516,7 +518,9 @@
    "national-health-insurance"
   ],
   "內外-Ch15神經系統疾病 > 神經系統基本概念與評估": [
-   "neuro-assessment"
+   "neuro-assessment",
+   "eeg",
+   "lumbar-puncture-csf"
   ],
   "內外-Ch15神經系統疾病 > 神經系統常見問題": [
    "neuro-assessment",
@@ -524,7 +528,8 @@
    "increased-icp"
   ],
   "兒科-Ch13兒童神經系統疾病 > 兒童神經系統之解剖生理與評估": [
-   "neuro-assessment"
+   "neuro-assessment",
+   "lumbar-puncture-csf"
   ],
   "產科-Ch09新生兒的評估與護理 > 評估與監測": [
    "newborn-assessment"
@@ -675,7 +680,8 @@
   "兒科-Ch18兒童癌症 > 癌症兒童及其家庭之護理": [
    "pain-management",
    "leukemia",
-   "antineoplastics"
+   "antineoplastics",
+   "anc"
   ],
   "基護-Ch02醫療環境 > 醫療環境的控制": [
    "patient-safety-environment"
@@ -739,7 +745,12 @@
   ],
   "內外-Ch09呼吸系統疾病 > 呼吸系統評估與診療處置": [
    "respiratory-assessment",
-   "abg"
+   "artificial-airway",
+   "abg",
+   "bronchoscopy",
+   "chest-xray",
+   "pulmonary-function-test",
+   "thoracentesis"
   ],
   "基護-Ch10生命徵象 > 呼吸": [
    "respiratory-assessment"
@@ -782,6 +793,7 @@
   ],
   "兒科-Ch10兒童血液疾病 > 兒童血液系統之解剖生理與評估": [
    "transfusion-reactions",
+   "bone-marrow-exam",
    "blood-hemostasis"
   ],
   "社區-Ch03生命統計 > 生命統計基本概念": [
@@ -805,6 +817,7 @@
   ],
   "內外-Ch06急重症與疼痛護理 > 重症護理": [
    "arterial-line",
+   "artificial-airway",
    "central-venous-catheter",
    "iabp-ecmo",
    "shock"
@@ -908,7 +921,8 @@
    "hypersensitivity-reactions"
   ],
   "內外-Ch14血液系統疾病 > 紅血球疾病": [
-   "anemias"
+   "anemias",
+   "hemoglobin-rbc"
   ],
   "兒科-Ch10兒童血液疾病 > 貧血": [
    "anemias",
@@ -916,7 +930,8 @@
   ],
   "病理-Ch10血液、造血與淋巴系統疾病 > 貧血": [
    "anemias",
-   "single-gene-disorders"
+   "single-gene-disorders",
+   "hemoglobin-rbc"
   ],
   "病理-Ch10血液、造血與淋巴系統疾病 > 白血球與骨髓增生性疾病": [
    "anemias"
@@ -960,7 +975,8 @@
   ],
   "內外-Ch09呼吸系統疾病 > 下呼吸道通道病變": [
    "asthma",
-   "copd"
+   "copd",
+   "pulmonary-function-test"
   ],
   "兒科-Ch08兒童呼吸系統疾病 > 其他常見呼吸系統疾病": [
    "asthma"
@@ -1009,8 +1025,12 @@
   "內外-Ch07消化系統疾病 > 肝膽胰疾病": [
    "biliary-pancreatic",
    "liver-cirrhosis",
+   "bilirubin",
+   "coagulation-tests",
    "gi-diagnostic-procedures",
-   "liver-function"
+   "liver-biopsy",
+   "liver-function",
+   "pancreatic-enzymes"
   ],
   "病理-Ch13肝、膽、胰疾病 > 膽道系統疾病": [
    "biliary-pancreatic",
@@ -1041,10 +1061,16 @@
    "lithium-level"
   ],
   "內外-Ch14血液系統疾病 > 血小板與凝血疾病": [
-   "bleeding-disorders"
+   "bleeding-disorders",
+   "coagulation-tests",
+   "platelet",
+   "pt-inr-aptt"
   ],
   "兒科-Ch10兒童血液疾病 > 凝血功能障礙": [
-   "bleeding-disorders"
+   "bleeding-disorders",
+   "coagulation-tests",
+   "platelet",
+   "pt-inr-aptt"
   ],
   "病理-Ch10血液、造血與淋巴系統疾病 > 出血與凝血疾病": [
    "bleeding-disorders"
@@ -1112,7 +1138,8 @@
    "chromosomal-disorders"
   ],
   "病理-Ch18感官與神經系統疾病 > 中樞神經系統感染與代謝性疾病": [
-   "cns-infections"
+   "cns-infections",
+   "lumbar-puncture-csf"
   ],
   "兒科-Ch13兒童神經系統疾病 > 常見神經系統疾病及其護理": [
    "cns-infections",
@@ -1120,10 +1147,13 @@
   ],
   "病理-Ch12消化道疾病 > 大腸疾病": [
    "colorectal-cancer",
-   "lower-gi-disorders"
+   "lower-gi-disorders",
+   "colonoscopy"
   ],
   "內外-Ch07消化系統疾病 > 腸道疾病 > 腸胃道息肉與大腸癌": [
-   "colorectal-cancer"
+   "colorectal-cancer",
+   "colonoscopy",
+   "stool-analysis"
   ],
   "兒科-Ch09兒童循環系統疾病 > 先天性心臟病": [
    "congenital-heart-disease"
@@ -1158,7 +1188,8 @@
   "內外-Ch15神經系統疾病 > 其他腦神經疾病與特殊問題": [
    "cranial-nerve-spine-disorders",
    "epilepsy",
-   "antiepileptics"
+   "antiepileptics",
+   "eeg"
   ],
   "內外-Ch15神經系統疾病 > 神經系統創傷": [
    "cranial-nerve-spine-disorders",
@@ -1222,7 +1253,8 @@
   "內外-Ch08內分泌系統疾病 > 腦下垂體與下視丘疾病": [
    "diabetes-insipidus-siadh",
    "pituitary-disorders",
-   "pituitary-hormones"
+   "pituitary-hormones",
+   "sodium"
   ],
   "病理-Ch16內分泌系統疾病 > 腦下垂體疾病": [
    "diabetes-insipidus-siadh",
@@ -1322,6 +1354,7 @@
   ],
   "內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病": [
    "glomerular-diseases",
+   "inflammatory-markers",
    "uacr"
   ],
   "微免-Ch11病毒學總論與DNA病毒 > 乳突病毒與多瘤病毒": [
@@ -1552,7 +1585,8 @@
   ],
   "病理-Ch10血液、造血與淋巴系統疾病 > 血液系統之惡性腫瘤": [
    "leukemia",
-   "lymphoma-myeloma"
+   "lymphoma-myeloma",
+   "bone-marrow-exam"
   ],
   "內外-Ch14血液系統疾病 > 白血球與淋巴系統疾病": [
    "leukemia",
@@ -1593,7 +1627,8 @@
    "endocrine-overview"
   ],
   "兒科-Ch04高危險新生兒之護理 > 常見之高危險性新生兒疾病": [
-   "neonatal-disorders"
+   "neonatal-disorders",
+   "bilirubin"
   ],
   "病理-Ch17骨骼、關節、軟組織與皮膚系統疾病 > 肌肉與神經肌肉疾病": [
    "neuromuscular-demyelinating"
@@ -1604,7 +1639,8 @@
   "內外-Ch16肌肉骨骼系統疾病 > 特定肌肉骨骼疾病": [
    "osteoarthritis",
    "osteoporosis",
-   "rheumatoid-arthritis"
+   "rheumatoid-arthritis",
+   "inflammatory-markers"
   ],
   "內外-Ch16肌肉骨骼系統疾病 > 肌肉骨骼系統基本概念": [
    "osteoarthritis",
@@ -1664,7 +1700,9 @@
    "perinatal-infections"
   ],
   "內外-Ch13心血管系統疾病 > 周圍血管疾病": [
-   "peripheral-vascular-disease"
+   "peripheral-vascular-disease",
+   "coagulation-tests",
+   "pt-inr-aptt"
   ],
   "精神-Ch11人格障礙病人的護理 > A群人格障礙症": [
    "personality-disorders"
@@ -1789,7 +1827,9 @@
    "schizophrenia"
   ],
   "內外-Ch06急重症與疼痛護理 > 急症護理 > 常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）": [
-   "sepsis"
+   "sepsis",
+   "blood-culture",
+   "inflammatory-markers"
   ],
   "病理-Ch08感染性疾病 > 細菌性感染": [
    "sexually-transmitted-infections",
@@ -1864,6 +1904,7 @@
   ],
   "內外-Ch07消化系統疾病 > 胃與十二指腸疾病": [
    "upper-gi-disorders",
+   "egd",
    "gi-diagnostic-procedures",
    "helicobacter-pylori"
   ],
@@ -1893,11 +1934,13 @@
   ],
   "基護-Ch18出入院護理與檢體收集 > 入院之常規檢體收集 > 尿液檢體收集法（含培養、24小時尿液檢體收集）": [
    "urinary-tract-infection",
-   "urinalysis"
+   "urinalysis",
+   "urine-culture"
   ],
   "內外-Ch10腎臟與泌尿系統疾病 > 泌尿道疾病": [
    "urinary-tract-infection",
    "urologic-disorders",
+   "urine-culture",
    "gram-negative-bacteria"
   ],
   "病理-Ch14泌尿系統疾病 > 泌尿道疾病": [
@@ -2053,32 +2096,80 @@
   "基護-Ch14體液供給 > 酸鹼平衡與其調節機轉": [
    "abg"
   ],
+  "生解-Ch07血液、心血管與淋巴系統 > 血液": [
+   "anc",
+   "complete-blood-count",
+   "hemoglobin-rbc",
+   "platelet",
+   "wbc",
+   "blood-hemostasis",
+   "immunoglobulins-hla"
+  ],
+  "內外-Ch03癌症護理 > 癌症常見問題照護 > 骨髓抑制與感染": [
+   "anc",
+   "wbc"
+  ],
+  "產科-Ch09新生兒的評估與護理 > 生理的調適": [
+   "bilirubin",
+   "newborn-adaptation"
+  ],
+  "基護-Ch18出入院護理與檢體收集 > 入院之常規檢體收集": [
+   "blood-culture",
+   "culture-and-sensitivity",
+   "stool-analysis",
+   "admission-discharge-specimens"
+  ],
+  "內外-Ch14血液系統疾病 > 血液系統基本概念": [
+   "bone-marrow-exam",
+   "blood-hemostasis"
+  ],
   "基護-Ch14體液供給 > 體液不平衡之常見問題": [
    "calcium-phosphate",
+   "electrolytes-overview",
    "potassium",
+   "sodium",
    "iv-therapy"
   ],
   "兒科-Ch09兒童循環系統疾病 > 先天性心臟病 > 先天性心臟病兒童之護理與手術護理": [
    "cardiac-catheterization"
   ],
-  "生解-Ch07血液、心血管與淋巴系統 > 血液": [
-   "complete-blood-count",
-   "blood-hemostasis",
-   "immunoglobulins-hla"
+  "內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病 > 腎臟與泌尿系統評估及檢查": [
+   "creatinine-egfr",
+   "renal-biopsy",
+   "renal-function-tests",
+   "urinalysis",
+   "urologic-diagnostic-procedures"
   ],
-  "基護-Ch18出入院護理與檢體收集 > 入院之常規檢體收集": [
-   "culture-and-sensitivity",
-   "admission-discharge-specimens"
+  "生解-Ch10泌尿系統 > 腎臟生理學": [
+   "creatinine-egfr",
+   "renal-function-tests",
+   "kidney-urinary-physiology"
+  ],
+  "生解-Ch11體液、電解質與酸鹼平衡 > 電解質": [
+   "electrolytes-overview",
+   "potassium",
+   "sodium",
+   "fluid-electrolytes"
+  ],
+  "內外-Ch04體液、電解質與酸鹼不平衡之護理 > 體液與電解質不平衡 > 電解質不平衡（鈉、鉀、鈣、鎂、磷）": [
+   "electrolytes-overview",
+   "sodium"
   ],
   "內外-Ch02免疫系統疾病 > 免疫系統基本概念": [
    "immunology-labs"
   ],
+  "內外-Ch02免疫系統疾病 > 過敏反應疾病 > 第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）": [
+   "inflammatory-markers"
+  ],
   "產科-Ch07待產及分娩期之護理評估及護理 > 分娩期護理評估 > 胎兒的評估（胎心率評估、胎心率基準線與變異性、子宮收縮與胎心率變化）": [
    "intrapartum-fetal-monitoring"
   ],
-  "生解-Ch11體液、電解質與酸鹼平衡 > 電解質": [
-   "potassium",
-   "fluid-electrolytes"
+  "兒科-Ch13兒童神經系統疾病 > 常見神經系統疾病及其護理 > 熱性痙攣、腦膜炎、雷氏症候群": [
+   "lumbar-puncture-csf"
+  ],
+  "生解-Ch09消化系統 > 胰臟": [
+   "pancreatic-enzymes",
+   "liver-biliary-pancreas"
   ],
   "產科-Ch03妊娠期的診斷與評估 > 妊娠診斷與孕期評估": [
    "prenatal-assessment"
@@ -2092,14 +2183,20 @@
   "產科-Ch03妊娠期的診斷與評估 > 綜合題型": [
    "prenatal-assessment"
   ],
-  "內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病 > 腎臟與泌尿系統評估及檢查": [
-   "renal-function-tests",
-   "urinalysis",
-   "urologic-diagnostic-procedures"
+  "藥理-Ch09血液系統藥物 > 抗血栓症藥物 > 抗凝血劑": [
+   "pt-inr-aptt"
   ],
-  "生解-Ch10泌尿系統 > 腎臟生理學": [
-   "renal-function-tests",
-   "kidney-urinary-physiology"
+  "生解-Ch08呼吸系統 > 呼吸作用": [
+   "pulmonary-function-test",
+   "gas-exchange-transport",
+   "ventilation-mechanics"
+  ],
+  "基護-Ch15排泄需要 > 腸道排泄需要": [
+   "stool-analysis",
+   "bowel-elimination"
+  ],
+  "內外-Ch09呼吸系統疾病 > 胸廓與肋膜病變 > 肋膜炎、肋膜積水、膿胸、氣胸與血胸": [
+   "thoracentesis"
   ],
   "生解-Ch12內分泌系統 > 甲狀腺與副甲狀腺": [
    "thyroid-function-tests",
@@ -2197,9 +2294,6 @@
    "b-lymphocytes",
    "immune-system-basics",
    "t-lymphocytes"
-  ],
-  "內外-Ch14血液系統疾病 > 血液系統基本概念": [
-   "blood-hemostasis"
   ],
   "生解-Ch07血液、心血管與淋巴系統 > 血管與循環路線 > 循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）": [
    "blood-pressure-regulation"
@@ -2304,10 +2398,6 @@
   "內外-Ch04體液、電解質與酸鹼不平衡之護理 > 體液與電解質不平衡": [
    "fluid-electrolytes"
   ],
-  "生解-Ch08呼吸系統 > 呼吸作用": [
-   "gas-exchange-transport",
-   "ventilation-mechanics"
-  ],
   "生解-Ch08呼吸系統 > 呼吸控制": [
    "gas-exchange-transport"
   ],
@@ -2374,9 +2464,6 @@
   "產科-Ch06分娩過程與娩出階段 > 分娩與娩出階段": [
    "labor-process"
   ],
-  "生解-Ch09消化系統 > 胰臟": [
-   "liver-biliary-pancreas"
-  ],
   "生解-Ch09消化系統 > 肝臟與膽囊": [
    "liver-biliary-pancreas"
   ],
@@ -2439,9 +2526,6 @@
   ],
   "生解-Ch05神經系統 > 神經生理學基礎": [
    "neuron-synapse"
-  ],
-  "產科-Ch09新生兒的評估與護理 > 生理的調適": [
-   "newborn-adaptation"
   ],
   "病理-Ch07環境傷害與營養疾病 > 營養疾病": [
    "nutritional-disorders"
@@ -2528,9 +2612,6 @@
   ],
   "基護-Ch10生命徵象 > 體溫": [
    "body-temperature"
-  ],
-  "基護-Ch15排泄需要 > 腸道排泄需要": [
-   "bowel-elimination"
   ],
   "兒科-Ch16兒童事故傷害及其護理 > 嬰幼兒急救與護理重點": [
    "cpr"

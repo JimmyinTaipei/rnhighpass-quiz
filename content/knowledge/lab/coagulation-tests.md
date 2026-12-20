@@ -8,6 +8,11 @@ method: blood
 bloodGroup: hematology
 group: coagulation-labs
 alsoIn: [cardiovascular]
+chapters:
+  - 內外-Ch14血液系統疾病 > 血小板與凝血疾病
+  - 兒科-Ch10兒童血液疾病 > 凝血功能障礙
+  - 內外-Ch07消化系統疾病 > 肝膽胰疾病
+  - 內外-Ch13心血管系統疾病 > 周圍血管疾病
 reviewed: false
 updated: 2026-12-20
 summary: |

@@ -6,7 +6,10 @@ dzTags: []
 system: critical-care
 group: icu-devices
 alsoIn: [respiratory]
-chapters: []
+chapters:
+  - 內外-Ch09呼吸系統疾病 > 呼吸系統評估與診療處置
+  - 內外-Ch06急重症與疼痛護理 > 急症護理
+  - 內外-Ch06急重症與疼痛護理 > 重症護理
 reviewed: false
 updated: 2026-10-15
 summary: |
