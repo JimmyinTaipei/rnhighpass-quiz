@@ -83,6 +83,7 @@
   （12-20 Helium high：第 2 輪落地待審，分支 `helium-lab-r2`，[回報](reports/report-helium-lab-r2.md)；新增 `anc`、`platelet`、`hemoglobin-rbc`、`creatinine-egfr`，同步精簡 `complete-blood-count`（保留全部 `{#id}` 與 7 個 `kb-` 表 ID）、`renal-function-tests`、`wbc` 與改嵌 `cancer-treatment-toxicities`（`![[anc#grading]]`），並落實三項 12-20 拍板；build／baseline（CBC 三錨七表）／source-scan／7 張 1440px 截圖通過；12-20 Opus 審過合併 main 0210a7c6（表格 ID 全保留，只改標題成摘要），未部署）
   （12-20 晚 Opus：第 3 輪 helium-lab-r3 合併 main 3698b890（影像 4 頁＋diagnostic-imaging 群組），未部署；Muse 第 4～8 輪跑中）
   （12-20 Helium high：第 3 輪落地待審，分支 `helium-lab-r3`，[回報](reports/report-helium-lab-r3.md)；`taxonomy.yml` 新增群組 `diagnostic-imaging`，新增 `ct-scan`、`mri`、`ultrasound`、`xray-common-sites`（Mettler 2008 改引完畢但 RSNA 原文頁遭 Cloudflare 阻擋暫留待核對），互連並精簡 `imaging-overview`、`neuro-assessment`、`urologic-diagnostic-procedures`（原 `{#id}`／`::questions`／表 ID 0 遺失）；build／baseline／source-scan／標點／6 張 1440px 截圖通過，未合併、未部署）
+  （12-20 Helium high：第 4＋5 輪落地待審，分支 `helium-lab-r4r5`，[回報](reports/report-helium-lab-r4r5.md)；新增 R4 `blood-culture`、`lumbar-puncture-csf`、`stool-analysis`、`urine-culture`（修表格跳脫直線 `\|`）與 R5 `eeg`、`nuclear-medicine`（加 `group: diagnostic-imaging`）、`pulmonary-function-test`，互連並精簡 13 篇既有頁（原 `{#id}`／`::questions`／表 ID 0 遺失）；build／baseline／source-scan／標點／20 張 1440px 截圖通過，剩 205 處待核對依 A 12-20 拍板保留，未合併、未部署）
 
 ## 四、發布後
 

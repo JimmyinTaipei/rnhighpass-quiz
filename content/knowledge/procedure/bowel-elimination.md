@@ -10,7 +10,7 @@ chapters:
   - 藥理-Ch06消化系統藥物 > 排便相關藥物
   - 兒科-Ch11兒童消化系統疾病 > 常見消化系統問題及其護理
 reviewed: false
-updated: 2026-10-22
+updated: 2026-12-20
 summary: |
   胃結腸反射早餐後最強；排便由 S2–S4 控制
   便秘：液體 2,000–2,500 mL、高纖、定時排便、由右往左按摩；不定期灌腸
@@ -23,7 +23,7 @@ references:
   - title: 衛生福利部屏東醫院。腸造口照護(衛教單張，2023 審閱)
     url: https://netreg.pntn.mohw.gov.tw/he/149%E8%85%B8%E9%80%A0%E5%8F%A3%E7%85%A7%E8%AD%B7.pdf
 ---
-腸道排泄的護理是基本護理的大章，國考集中在**糞便性狀代表什麼**、**便秘與糞便嵌塞的處理**、**腹瀉與失禁的護理**，以及**灌腸**的種類、溶液量、溫度、高度、肛管大小與插入深度。本頁依這個順序整理。腸造口的觀察、換袋與灌洗見 [[colorectal-cancer#ostomy]]，傳染性腹瀉的病原與處置見 [[infectious-diarrhea]]，肛門栓劑的步驟見 [[non-parenteral-medication]]，糞便檢體留取留到出入院與檢體頁
+腸道排泄的護理是基本護理的大章，國考集中在**糞便性狀代表什麼**、**便秘與糞便嵌塞的處理**、**腹瀉與失禁的護理**，以及**灌腸**的種類、溶液量、溫度、高度、肛管大小與插入深度。本頁依這個順序整理。糞便常規與潛血採檢見 [[stool-analysis]]，腸造口的觀察、換袋與灌洗見 [[colorectal-cancer#ostomy]]，傳染性腹瀉的病原與處置見 [[infectious-diarrhea]]，肛門栓劑的步驟見 [[non-parenteral-medication]]，糞便檢體留取留到出入院與檢體頁
 
 ## 重點摘要 {#summary}
 
@@ -151,7 +151,7 @@ references:
    1. 檢查前約 **3 天低渣飲食**、前一天午夜後禁食，依醫囑**服清腸藥**；當天還沒解乾淨可再**清潔灌腸**
    2. 檢查時**膝胸臥或左側臥**；會灌空氣撐開腸道，可能有便意
    3. 檢查後觀察**發燒、出血、腹脹、腹痛**
-3. 糞便潛血與篩檢見 [[colorectal-cancer#screening]]
+3. 糞便常規性狀、潛血檢查(gFOBT／FIT)與各類採檢保存見 [[stool-analysis]]（公費篩檢與陽性追蹤見 [[colorectal-cancer#screening]]）
 
 ::questions{ids="111-1_FA_032"}
 

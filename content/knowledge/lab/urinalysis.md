@@ -12,7 +12,7 @@ chapters:
   - 內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病 > 腎臟與泌尿系統評估及檢查
   - 生解-Ch10泌尿系統 > 尿液與下泌尿道
 reviewed: false
-updated: 2026-10-21
+updated: 2026-12-20
 summary: |
   常規尿液檢查是泌尿系統最簡便的例行檢查，以清晨第一次的清潔中段尿最好，30 分鐘內送檢
   正常成人每天尿量約 1,200–1,500 mL、pH 4.5–8.0、比重 1.010–1.030，不應有糖、酮體、圓柱體
@@ -25,7 +25,7 @@ references:
   - title: 華杏《內外科護理學》下冊，第 19 章泌尿系統疾病之護理，尿液檢查與表 19-7、19-8
     note: 僅作為撰寫參考
 ---
-尿液是血液經過腎臟過濾與調整後的產物，看尿量、顏色、比重與成分，就能初步判斷腎臟、泌尿道與全身代謝的狀況。本頁整理常規尿液檢查的正常值與異常意義、各種採檢法（中段尿、導尿管、兒童集尿袋、24 小時尿液）；尿液培養的判讀見 [[urinary-tract-infection]]、腎功能抽血見 [[renal-function-tests]]、尿液白蛋白見 [[uacr]]、尿酮見 [[ketones]]
+尿液是血液經過腎臟過濾與調整後的產物，看尿量、顏色、比重與成分，就能初步判斷腎臟、泌尿道與全身代謝的狀況。本頁整理常規尿液檢查的正常值與異常意義、各種採檢法（中段尿、導尿管、兒童集尿袋、24 小時尿液）；尿液培養的採檢與判讀見 [[urine-culture]]（泌尿道感染處置見 [[urinary-tract-infection]]）、腎功能抽血見 [[renal-function-tests]]、尿液白蛋白見 [[uacr]]、尿酮見 [[ketones]]
 
 ## 重點摘要 {#summary}
 
@@ -124,9 +124,8 @@ references:
 
 ### 尿液培養 {#culture}
 
-- 先用水和中性肥皂清潔會陰與尿道口（男性清潔龜頭與包皮附近），排掉前段後以**無菌容器**接中段尿約 15 mL；手不可碰容器內面；病人無法配合才用單次導尿，因為導尿會增加感染風險
-- 培養每毫升菌落 ≥ 10⁵ 表示泌尿道感染；判讀與治療見 [[urinary-tract-infection]]、培養與敏感試驗見 [[culture-and-sensitivity]]
-- 細菌培養是確認病菌與用藥，**不是**初步常規檢查
+- 尿液培養用來確認致病菌與用藥（**不是**初步常規檢查）；清潔中段尿與導尿管採檢步驟、保存條件及各族群菌落數切點，詳見 [[urine-culture]]
+- 泌尿道感染處置見 [[urinary-tract-infection]]，藥敏判讀見 [[culture-and-sensitivity]]
 
 ### 留置導尿管的病人 {#catheter-specimen}
 
@@ -142,7 +141,7 @@ references:
 :::
 
 - **不可從蓄尿袋**倒尿送檢：袋內尿液放置已久、細菌增生
-- 不能為了收集檢體而拔管或另外拆開引流系統
+- 不能為了收集檢體而拔管或另外拆開引流系統；尿液培養的無菌採檢、換管時機與保存條件詳見 [[urine-culture#catheter-collection]]
 
 ### 兒童集尿袋 {#urine-bag}
 
@@ -178,5 +177,5 @@ references:
 - [[renal-function-tests]]：BUN(blood urea nitrogen)、肌酸酐、清除率、eGFR(estimated glomerular filtration rate)
 - [[uacr]]：尿液白蛋白、糖尿病腎病變篩檢
 - [[ketones]]：尿酮
-- [[culture-and-sensitivity]]、[[urinary-tract-infection]]：尿液培養
+- [[culture-and-sensitivity]]、[[urine-culture]]、[[urinary-tract-infection]]：尿液培養
 - [[kidney-urinary-physiology]]：尿液如何形成與濃縮

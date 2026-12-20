@@ -1,6 +1,6 @@
 # 來源掃描報告(1a)
 
-> 由 `scripts/source-scan.py` 產生。415 篇頁面對 0 篇 UpToDate 匯出檔，英文 6 字連續詞串比對。**本次沒有匯出檔可比對，只檢查了形似字元。**
+> 由 `scripts/source-scan.py` 產生。422 篇頁面對 0 篇 UpToDate 匯出檔，英文 6 字連續詞串比對。**本次沒有匯出檔可比對，只檢查了形似字元。**
 > 「疑似貼上」＝內文含形似字元(UpToDate 匯出檔的防複製記號)；「逐字重疊」＝共有 6 串以上；「數字序列重疊」＝連續 5 個有辨識度的數字(含單位)與匯出檔順序相同，可能是照原文順序整理，需人工比對；「檢視」＝零星重疊，多半是專有名詞或藥名。
 > **限制**：①中文翻譯式的近似照抄抓不到(只能抓英文詞串與數字序列)，要人工抽查；②國考書 PDF 是掃描圖檔、沒有文字層，無法比對(需要 OCR)；③圖片與表格的重製要人工看。
 
@@ -136,7 +136,7 @@
 | 無重疊 | disease/childhood-infectious-diseases.md | 2 | 0 | 0 | 0 | — |  |
 | 無重疊 | disease/chromosomal-disorders.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | disease/chronic-kidney-disease.md | 0 | 0 | 0 | 0 | — |  |
-| 無重疊 | disease/cns-infections.md | 5 | 0 | 0 | 0 | — |  |
+| 無重疊 | disease/cns-infections.md | 4 | 0 | 0 | 0 | — |  |
 | 無重疊 | disease/colorectal-cancer.md | 2 | 0 | 0 | 0 | — |  |
 | 無重疊 | disease/congenital-heart-disease.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | disease/copd.md | 0 | 0 | 0 | 0 | — |  |
@@ -299,6 +299,7 @@
 | 無重疊 | drug/tzd.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/abg.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/anc.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/blood-culture.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/blood-glucose.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/bnp.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/calcium-phosphate.md | 0 | 0 | 0 | 0 | — |  |
@@ -309,9 +310,10 @@
 | 無重疊 | lab/complete-blood-count.md | 2 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/creatinine-egfr.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/ct-scan.md | 0 | 0 | 0 | 0 | — |  |
-| 無重疊 | lab/culture-and-sensitivity.md | 7 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/culture-and-sensitivity.md | 4 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/ecg.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/echocardiography.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/eeg.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/gi-diagnostic-procedures.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/hba1c.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/hemoglobin-rbc.md | 0 | 0 | 0 | 0 | — |  |
@@ -323,17 +325,22 @@
 | 無重疊 | lab/lipid-profile.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/lithium-level.md | 13 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/liver-function.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/lumbar-puncture-csf.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/mri.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/nuclear-medicine.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/ogtt.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/platelet.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/potassium.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/prenatal-assessment.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/pulmonary-function-test.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/renal-function-tests.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/stool-analysis.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/thyroid-function-tests.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/tumor-markers.md | 2 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/uacr.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/ultrasound.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/urinalysis.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/urine-culture.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/urologic-diagnostic-procedures.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/wbc.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/xray-common-sites.md | 0 | 0 | 0 | 0 | — |  |

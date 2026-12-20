@@ -9,7 +9,7 @@ chapters:
   - 內外-Ch09呼吸系統疾病 > 呼吸系統評估與診療處置
   - 基護-Ch10生命徵象 > 呼吸
 reviewed: false
-updated: 2026-10-15
+updated: 2026-12-20
 summary: |
   測呼吸不要讓病人察覺；看速率、深度、節律與費力；不規則、不穩定或嬰兒數滿 1 分鐘。
   庫斯毛耳氏＝深快規則(DKA)；陳施氏＝漸深漸淺再暫停（臨終）；顱內壓升高呼吸變慢；大出血、焦慮、發燒呼吸變快。
@@ -309,10 +309,10 @@ references:
    1. 用於評估肺炎浸潤、肋膜積液、氣胸、心臟輪廓與管路位置，標準採直立後前位(PA)並深吸氣閉氣
    2. 完整準備、姿勢比較、輻射與懷孕安全及常見報告用語見 [[chest-xray]]
 2. 電腦斷層：腫瘤、肺栓塞（電腦斷層肺血管攝影）；用顯影劑要評估過敏與腎功能
-3. **肺通氣灌流掃描**：懷疑肺栓塞但不能打顯影劑時使用
-4. **肺功能檢查**：FEV1(Forced expiratory volume in 1 second)、FVC(Forced vital capacity) 的意義見 [[ventilation-mechanics#spirometry]]；依醫囑在檢查前停用支氣管擴張劑（時間依藥物種類）；教病人用力、持續吐氣
+3. **肺通氣灌流掃描**：懷疑肺栓塞但不能打顯影劑時使用，詳見 [[nuclear-medicine#vq-scan]]
+4. **肺功能檢查**：生理與容積曲線見 [[ventilation-mechanics#spirometry]]；操作步驟、停藥時間、DLCO 與禁忌症詳見 [[pulmonary-function-test]]
 5. **動脈血氣**：見 [[abg]]
-6. **尖峰呼氣流量**：氣喘居家監測，見 [[asthma]]
+6. **尖峰呼氣流量**：氣喘居家監測見 [[asthma#pef]] 與 [[pulmonary-function-test#pefr]]
 
 ## 支氣管鏡檢查 {#bronchoscopy}
 
