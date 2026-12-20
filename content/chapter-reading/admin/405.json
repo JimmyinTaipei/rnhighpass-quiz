@@ -4,7 +4,9 @@
   "chapterId": 405,
   "version": 1,
   "revision": "rev-405-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "f2bc4d4eb4f9b2162622a38992b8bfee16fa6618685ad1534a0424ce69c7b3e3",
+  "intro": "405/intro.md",
   "sections": [
     {
       "key": "t-6069",
@@ -13,43 +15,7 @@
       "natural_key": "組織理論與結構",
       "title": "組織理論與結構",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6069-1",
-          "source": "organization-structure#formal-informal",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6069-2",
-          "source": "organization-structure#types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6069-3",
-          "source": "organization-structure#span",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6069-4",
-          "source": "organization-structure#principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6069-5",
-          "source": "organization-structure#culture",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -59,36 +25,51 @@
       "order": 1,
       "natural_key": "組織理論與結構>正式組織與非正式組織的類型",
       "title": "正式組織與非正式組織的類型",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7462-1",
+          "readingItemId": "formal-informal",
+          "source": "organization-structure#formal-informal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "types",
           "source": "organization-structure#types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6069-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_FA_066",
+        "112-1_FA_067",
+        "107-2_FA_070"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7463",
+      "key": "t-7465",
       "parent": "t-6069",
       "order": 2,
-      "natural_key": "組織理論與結構>科層式結構與分權式組織",
-      "title": "科層式結構與分權式組織",
-      "coverage": "shared",
+      "natural_key": "組織理論與結構>組織結構圖、層級與管理幅度",
+      "title": "組織結構圖、層級與管理幅度",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7463-1",
-          "source": "organization-structure#types",
+          "readingItemId": "span",
+          "source": "organization-structure#span",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6069-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_068",
+        "111-2_FA_067",
+        "106-2_FA_069"
+      ],
       "extensions": []
     },
     {
@@ -97,36 +78,60 @@
       "order": 3,
       "natural_key": "組織理論與結構>組織理念與組織原則",
       "title": "組織理念與組織原則",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7464-1",
+          "readingItemId": "principles",
           "source": "organization-structure#principles",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6069-4"
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7465",
-      "parent": "t-6069",
-      "order": 4,
-      "natural_key": "組織理論與結構>組織結構圖、層級與管理幅度",
-      "title": "組織結構圖、層級與管理幅度",
-      "coverage": "shared",
-      "items": [
+          "sharedAt": null
+        },
         {
-          "readingItemId": "t-7465-1",
-          "source": "organization-structure#span",
+          "readingItemId": "culture",
+          "source": "organization-structure#culture",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6069-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_FA_040",
+        "112-2_FA_069",
+        "106-2_FA_065"
+      ],
+      "extensions": [
+        "nursing-administration-overview#process"
+      ]
+    },
+    {
+      "key": "t-7463",
+      "parent": "t-6069",
+      "order": 4,
+      "natural_key": "組織理論與結構>科層式結構與分權式組織",
+      "title": "科層式結構與分權式組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "types-bureaucracy",
+          "source": "organization-structure#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "types",
+          "row": "科層式"
+        },
+        {
+          "readingItemId": "centralization",
+          "source": "organization-structure#centralization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_FA_070",
+        "105-1_FA_064"
+      ],
       "extensions": []
     },
     {
@@ -136,36 +141,7 @@
       "natural_key": "授權、賦權與分權",
       "title": "授權、賦權與分權",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6070-1",
-          "source": "delegation-empowerment#delegation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6070-2",
-          "source": "delegation-empowerment#compare",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6070-3",
-          "source": "delegation-empowerment#empowerment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6070-4",
-          "source": "organization-structure#centralization",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -175,17 +151,21 @@
       "order": 1,
       "natural_key": "授權、賦權與分權>授權的意義與原則",
       "title": "授權的意義與原則",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7466-1",
+          "readingItemId": "delegation",
           "source": "delegation-empowerment#delegation",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6070-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_072",
+        "111-2_FA_068",
+        "115-2_FA_039"
+      ],
       "extensions": []
     },
     {
@@ -194,17 +174,28 @@
       "order": 2,
       "natural_key": "授權、賦權與分權>集權、分權與授權賦權的比較",
       "title": "集權、分權與授權賦權的比較",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7467-1",
+          "readingItemId": "compare",
           "source": "delegation-empowerment#compare",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6070-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "centralization-back",
+          "source": "organization-structure#centralization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "centralization"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_FA_065",
+        "111-1_FA_068",
+        "113-3_FA_045"
+      ],
       "extensions": []
     },
     {
@@ -213,17 +204,19 @@
       "order": 3,
       "natural_key": "授權、賦權與分權>賦權與心理賦權",
       "title": "賦權與心理賦權",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7468-1",
+          "readingItemId": "empowerment",
           "source": "delegation-empowerment#empowerment",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6070-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-2_FA_073"
+      ],
       "extensions": []
     },
     {
@@ -233,29 +226,7 @@
       "natural_key": "護理照護模式",
       "title": "護理照護模式",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6071-1",
-          "source": "nursing-care-models#models",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6071-2",
-          "source": "nursing-care-models#choose",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6071-3",
-          "source": "nursing-care-models#case-management",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -265,17 +236,21 @@
       "order": 1,
       "natural_key": "護理照護模式>個案護理與功能性護理",
       "title": "個案護理與功能性護理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7469-1",
+          "readingItemId": "models",
           "source": "nursing-care-models#models",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6071-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_FA_066",
+        "113-1_FA_001",
+        "114-2_FA_038"
+      ],
       "extensions": []
     },
     {
@@ -284,17 +259,29 @@
       "order": 2,
       "natural_key": "護理照護模式>成組護理與全責護理",
       "title": "成組護理與全責護理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7470-1",
+          "readingItemId": "models-team",
           "source": "nursing-care-models#models",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6071-1"
+          "sharedAt": "models",
+          "row": "成組護理"
+        },
+        {
+          "readingItemId": "choose",
+          "source": "nursing-care-models#choose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_066",
+        "112-2_FA_071",
+        "114-3_FA_038"
+      ],
       "extensions": []
     },
     {
@@ -306,14 +293,17 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7471-1",
+          "readingItemId": "models-mix",
           "source": "nursing-care-models#models",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6071-1"
+          "sharedAt": "models",
+          "row": "技術混合"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_FA_073"
+      ],
       "extensions": []
     },
     {
@@ -322,17 +312,20 @@
       "order": 4,
       "natural_key": "護理照護模式>個案管理",
       "title": "個案管理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7472-1",
+          "readingItemId": "case-management",
           "source": "nursing-care-models#case-management",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6071-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_067",
+        "107-1_PC_078"
+      ],
       "extensions": []
     }
   ]

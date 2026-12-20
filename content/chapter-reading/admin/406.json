@@ -4,7 +4,9 @@
   "chapterId": 406,
   "version": 1,
   "revision": "rev-406-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "d935a73a158d053aa61d5abe698a5bf1fbf03528cb576b4c9677fcd52eea48c5",
+  "intro": "406/intro.md",
   "sections": [
     {
       "key": "t-6072",
@@ -13,29 +15,7 @@
       "natural_key": "人力資源規劃與甄選",
       "title": "人力資源規劃與甄選",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6072-1",
-          "source": "hr-management-recruitment#concepts",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6072-2",
-          "source": "hr-management-recruitment#recruitment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6072-3",
-          "source": "hr-management-recruitment#job-analysis",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -45,17 +25,21 @@
       "order": 1,
       "natural_key": "人力資源規劃與甄選>人力資源管理概念與行為規範",
       "title": "人力資源管理概念與行為規範",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7473-1",
+          "readingItemId": "hr-concepts",
           "source": "hr-management-recruitment#concepts",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6072-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_068",
+        "110-1_FA_065",
+        "115-2_FA_042"
+      ],
       "extensions": []
     },
     {
@@ -64,17 +48,21 @@
       "order": 2,
       "natural_key": "人力資源規劃與甄選>招募與甄選",
       "title": "招募與甄選",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7474-1",
+          "readingItemId": "hr-recruitment",
           "source": "hr-management-recruitment#recruitment",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6072-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-2_FA_042",
+        "115-2_FA_044",
+        "115-2_FA_043"
+      ],
       "extensions": []
     },
     {
@@ -83,17 +71,35 @@
       "order": 3,
       "natural_key": "人力資源規劃與甄選>工作分析、工作說明書與工作評價",
       "title": "工作分析、工作說明書與工作評價",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7475-1",
+          "readingItemId": "job-analysis",
           "source": "hr-management-recruitment#job-analysis",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6072-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "job-design",
+          "source": "hr-management-recruitment#job-design",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "nurse-practitioner",
+          "source": "hr-management-recruitment#nurse-practitioner",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_061",
+        "112-1_FA_057",
+        "111-2_FA_070"
+      ],
       "extensions": []
     },
     {
@@ -105,14 +111,39 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7476-1",
+          "readingItemId": "two-ratios",
+          "source": "nurse-staffing-policy#two-ratios",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "staffing-law",
+          "source": "nurse-staffing-policy#law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "staffing-timeline",
+          "source": "nurse-staffing-policy#timeline",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "shortage",
           "source": "nurse-staffing-policy#shortage",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_FA_036",
+        "114-3_FA_041",
+        "115-1_FA_046"
+      ],
       "extensions": []
     },
     {
@@ -122,87 +153,89 @@
       "natural_key": "病人分類系統與護理生產力",
       "title": "病人分類系統與護理生產力",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6074-1",
-          "source": "nursing-workload-productivity#pcs",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6074-2",
-          "source": "nursing-workload-productivity#formulas",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6074-3",
-          "source": "nursing-workload-productivity#productivity",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7481",
-      "parent": "t-6074",
-      "order": 1,
-      "natural_key": "病人分類系統與護理生產力>護理工作衡量與護理生產力計算",
-      "title": "護理工作衡量與護理生產力計算",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7481-1",
-          "source": "nursing-workload-productivity#formulas",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6074-2"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7482",
       "parent": "t-6074",
-      "order": 2,
+      "order": 1,
       "natural_key": "病人分類系統與護理生產力>病人分類系統的優點",
       "title": "病人分類系統的優點",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7482-1",
+          "readingItemId": "pcs",
           "source": "nursing-workload-productivity#pcs",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6074-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_063",
+        "114-1_FA_041"
+      ],
       "extensions": []
     },
     {
       "key": "t-7483",
       "parent": "t-6074",
-      "order": 3,
+      "order": 2,
       "natural_key": "病人分類系統與護理生產力>原型分類法與因素型分類法",
       "title": "原型分類法與因素型分類法",
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7483-1",
+          "readingItemId": "pcs-types",
           "source": "nursing-workload-productivity#pcs",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6074-1"
+          "sharedAt": "pcs"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_067",
+        "109-2_FA_067"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7481",
+      "parent": "t-6074",
+      "order": 3,
+      "natural_key": "病人分類系統與護理生產力>護理工作衡量與護理生產力計算",
+      "title": "護理工作衡量與護理生產力計算",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "workload-formulas",
+          "source": "nursing-workload-productivity#formulas",
+          "includeChildren": true,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "work-measurement",
+          "source": "nursing-workload-productivity#work-measurement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "productivity",
+          "source": "nursing-workload-productivity#productivity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_FA_043",
+        "105-2_FA_070",
+        "109-1_FA_078"
+      ],
       "extensions": []
     },
     {
@@ -212,120 +245,133 @@
       "natural_key": "排班制度與人力配置",
       "title": "排班制度與人力配置",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6073-1",
-          "source": "nurse-scheduling#principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6073-2",
-          "source": "nurse-scheduling#types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6073-3",
-          "source": "nurse-scheduling#shift-length",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6073-4",
-          "source": "nurse-scheduling#labor-law",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6073-5",
-          "source": "nurse-staffing-policy#shift-ratio",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7477",
-      "parent": "t-6073",
-      "order": 1,
-      "natural_key": "排班制度與人力配置>護理人力配置模式",
-      "title": "護理人力配置模式",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7477-1",
-          "source": "nurse-staffing-policy#shift-ratio",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6073-5"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7478",
       "parent": "t-6073",
-      "order": 2,
+      "order": 1,
       "natural_key": "排班制度與人力配置>排班的目標、原則與類型",
       "title": "排班的目標、原則與類型",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7478-1",
+          "readingItemId": "sched-principles",
+          "source": "nurse-scheduling#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "sched-types",
           "source": "nurse-scheduling#types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6073-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_FA_063",
+        "114-2_FA_050",
+        "109-1_FA_069"
+      ],
       "extensions": []
     },
     {
       "key": "t-7479",
       "parent": "t-6073",
-      "order": 3,
+      "order": 2,
       "natural_key": "排班制度與人力配置>上班時數種類與影響排班的因素",
       "title": "上班時數種類與影響排班的因素",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7479-1",
+          "readingItemId": "shift-length",
+          "source": "nurse-scheduling#shift-length",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "sched-factors",
+          "source": "nurse-scheduling#factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "sched-labor-law",
           "source": "nurse-scheduling#labor-law",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6073-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_FA_059",
+        "115-1_FA_043",
+        "105-2_FA_058"
+      ],
       "extensions": []
     },
     {
       "key": "t-7480",
       "parent": "t-6073",
-      "order": 4,
+      "order": 3,
       "natural_key": "排班制度與人力配置>排班的方法與交叉訓練",
       "title": "排班的方法與交叉訓練",
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7480-1",
+          "readingItemId": "cross-training",
           "source": "nurse-scheduling#types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6073-2"
+          "sharedAt": "sched-types"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_FA_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7477",
+      "parent": "t-6073",
+      "order": 4,
+      "natural_key": "排班制度與人力配置>護理人力配置模式",
+      "title": "護理人力配置模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "shift-ratio",
+          "source": "nurse-staffing-policy#shift-ratio",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "two-ratios-back",
+          "source": "nurse-staffing-policy#two-ratios",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "two-ratios"
+        },
+        {
+          "readingItemId": "formulas-back",
+          "source": "nursing-workload-productivity#formulas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "workload-formulas"
+        }
+      ],
+      "practiceIds": [
+        "112-1_FA_063",
+        "110-2_FA_065",
+        "110-2_FA_072"
+      ],
       "extensions": []
     },
     {
@@ -335,29 +381,7 @@
       "natural_key": "績效考核制度",
       "title": "績效考核制度",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6075-1",
-          "source": "performance-appraisal#principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6075-2",
-          "source": "performance-appraisal#methods",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6075-3",
-          "source": "performance-appraisal#biases",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -367,18 +391,45 @@
       "order": 1,
       "natural_key": "績效考核制度>績效考核的目的、標準與方法",
       "title": "績效考核的目的、標準與方法",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7484-1",
+          "readingItemId": "appraisal-purpose",
+          "source": "performance-appraisal#purpose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "appraisal-principles",
+          "source": "performance-appraisal#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "appraisal-standards",
+          "source": "performance-appraisal#standards",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "appraisal-methods",
           "source": "performance-appraisal#methods",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6075-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "106-2_makeup_FA_080",
+        "108-2_FA_078",
+        "106-1_FA_079"
+      ],
+      "extensions": [
+        "motivation-theories#techniques"
+      ]
     },
     {
       "key": "t-7485",
@@ -386,17 +437,21 @@
       "order": 2,
       "natural_key": "績效考核制度>績效考核的偏誤（月暈效應、觸角效應等）",
       "title": "績效考核的偏誤（月暈效應、觸角效應等）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7485-1",
+          "readingItemId": "appraisal-biases",
           "source": "performance-appraisal#biases",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6075-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_080",
+        "114-1_FA_040",
+        "107-2_FA_077"
+      ],
       "extensions": []
     },
     {
@@ -406,83 +461,73 @@
       "natural_key": "護理人員教育、進階與流動管理",
       "title": "護理人員教育、進階與流動管理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6076-1",
-          "source": "clinical-ladder-training#clinical-ladder",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6076-2",
-          "source": "clinical-ladder-training#benner",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6076-3",
-          "source": "clinical-ladder-training#inservice-education",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6076-4",
-          "source": "turnover-absenteeism#formulas",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6076-5",
-          "source": "turnover-absenteeism#burnout-management",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7486",
-      "parent": "t-6076",
-      "order": 1,
-      "natural_key": "護理人員教育、進階與流動管理>護理教育與在職訓練（含Benner模式、繼續教育）",
-      "title": "護理教育與在職訓練（含Benner模式、繼續教育）",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7486-1",
-          "source": "clinical-ladder-training#inservice-education",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6076-3"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7487",
       "parent": "t-6076",
-      "order": 2,
+      "order": 1,
       "natural_key": "護理人員教育、進階與流動管理>基層護理人員專業能力進階制度",
       "title": "基層護理人員專業能力進階制度",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7487-1",
+          "readingItemId": "clinical-ladder",
           "source": "clinical-ladder-training#clinical-ladder",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6076-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "112-2_FA_067",
+        "113-1_FA_042",
+        "112-3_FA_044"
+      ],
+      "extensions": [
+        "motivation-theories#herzberg"
+      ]
+    },
+    {
+      "key": "t-7486",
+      "parent": "t-6076",
+      "order": 2,
+      "natural_key": "護理人員教育、進階與流動管理>護理教育與在職訓練（含Benner模式、繼續教育）",
+      "title": "護理教育與在職訓練（含Benner模式、繼續教育）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "benner",
+          "source": "clinical-ladder-training#benner",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "inservice-education",
+          "source": "clinical-ladder-training#inservice-education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "career",
+          "source": "clinical-ladder-training#career",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_FA_071",
+        "110-2_FA_067",
+        "109-1_FA_070"
+      ],
+      "extensions": [
+        "nursing-administration-overview#image"
+      ]
     },
     {
       "key": "t-7488",
@@ -490,17 +535,49 @@
       "order": 3,
       "natural_key": "護理人員教育、進階與流動管理>人員的倦勤與流動（缺勤率、離職率、職業倦怠）",
       "title": "人員的倦勤與流動（缺勤率、離職率、職業倦怠）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7488-1",
+          "readingItemId": "absenteeism-concept",
+          "source": "turnover-absenteeism#absenteeism-concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "turnover-formulas",
           "source": "turnover-absenteeism#formulas",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6076-4"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "ideal-turnover",
+          "source": "turnover-absenteeism#ideal-turnover",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "burnout-management",
+          "source": "turnover-absenteeism#burnout-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "turnover-labor-law",
+          "source": "turnover-absenteeism#labor-law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_063",
+        "114-1_FA_042",
+        "112-2_FA_056"
+      ],
       "extensions": []
     },
     {
