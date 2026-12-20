@@ -22,6 +22,7 @@
 //   node scripts/verify-static-content.mjs --baseline <dir>          比對指定基準目錄（如 P1 存檔）
 //   node scripts/verify-static-content.mjs --out <file>              將輸出寫入檔案
 
+import { placements } from "./lib/chapter-placement.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -303,6 +304,11 @@ function verifyIntegrity(contentDir, log) {
       const chData = JSON.parse(fs.readFileSync(chPath, "utf8"));
       const uniqueIds = new Set((chData.questions ?? []).map((q) => q.id));
       const chCross = cross[ch.full_title] ?? {};
+      try {
+        placements(ch, meta.topics.filter(t => t.chapter_id === ch.id), chData, chCross);
+      } catch (error) {
+        failures.push(error.message);
+      }
       for (const ids of Object.values(chCross)) {
         for (const id of ids) uniqueIds.add(id);
       }

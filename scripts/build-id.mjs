@@ -26,6 +26,8 @@ import path from "node:path";
 const CODE_PATHS = [
   "src",
   "scripts/build-knowledge.mjs",
+  "scripts/build-chapter-reading.mjs",
+  "scripts/lib/chapter-sources.mjs",
   "package.json",
   "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
@@ -59,7 +61,8 @@ export function computeBuildId(root = process.cwd()) {
   };
   let files;
   try {
-    files = listFiles(CODE_PATHS);
+    // 私稿的摘要索引被 gitignore，內容單改也要失效，不能把私稿資訊寫進公開索引。
+    files = [...listFiles(CODE_PATHS), "src/lib/chapter-reading/generated/index.json"];
     const srcImportsPublic = files.some((f) => /\.(?:[cm]?[jt]sx?)$/.test(f) && f.startsWith("src/") && readIfExists(root, f)?.toString("utf8").match(IMPORTS_PUBLIC));
     if (srcImportsPublic) {
       console.warn("[build-id] src/ 有 import public/ 的檔案，public/ 也算進 build ID");

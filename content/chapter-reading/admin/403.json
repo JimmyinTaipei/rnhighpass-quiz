@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "subject": "06_行政",
+  "chapterId": 403,
+  "version": 1,
+  "revision": "rev-403-1",
+  "status": "draft",
+  "intro": "403/intro.md",
+  "sections": [
+    {
+      "key": "overview",
+      "parent": null,
+      "order": 1,
+      "natural_key": "護理行政緒論",
+      "title": "護理行政緒論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "concept",
+      "parent": "overview",
+      "order": 1,
+      "natural_key": "護理行政緒論>行政與護理行政概念",
+      "title": "行政與護理行政概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "concept-main",
+          "source": "nursing-administration-overview#concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "process-main",
+          "source": "nursing-administration-overview#process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_FA_038",
+        "111-2_FA_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "roles",
+      "parent": "overview",
+      "order": 2,
+      "natural_key": "護理行政緒論>護理行政與護理管理、病室管理",
+      "title": "護理行政與護理管理、病室管理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "roles-main",
+          "source": "nursing-administration-overview#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_FA_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "image",
+      "parent": "overview",
+      "order": 3,
+      "natural_key": "護理行政緒論>護理專業形象",
+      "title": "護理專業形象",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "image-main",
+          "source": "nursing-administration-overview#image",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_FA_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "trends",
+      "parent": "overview",
+      "order": 4,
+      "natural_key": "護理行政緒論>護理行政管理現況與未來趨勢",
+      "title": "護理行政管理現況與未來趨勢",
+      "coverage": "pending",
+      "items": [
+        {
+          "readingItemId": "back-trends",
+          "source": "nursing-administration-overview#image",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "image-main"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "system",
+      "parent": null,
+      "order": 2,
+      "natural_key": "醫療組織系統",
+      "title": "醫療組織系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "health-admin",
+      "parent": "system",
+      "order": 1,
+      "natural_key": "醫療組織系統>我國的衛生行政組織",
+      "title": "我國的衛生行政組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "health-admin-main",
+          "source": "nursing-administration-overview#health-admin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_FA_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "structure",
+      "parent": "system",
+      "order": 2,
+      "natural_key": "醫療組織系統>醫院組織及結構",
+      "title": "醫院組織及結構",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "types-main",
+          "source": "organization-structure#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "theories",
+      "parent": null,
+      "order": 3,
+      "natural_key": "管理理論總論與比較",
+      "title": "管理理論總論與比較",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "periods",
+      "parent": "theories",
+      "order": 1,
+      "natural_key": "管理理論總論與比較>管理理論時期演進與學派綜合比較",
+      "title": "管理理論時期演進與學派綜合比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "periods-main",
+          "source": "management-theories#periods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_FA_039",
+        "114-1_FA_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "classical",
+      "parent": null,
+      "order": 4,
+      "natural_key": "傳統理論時期",
+      "title": "傳統理論時期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "classical-main",
+          "source": "management-theories#classical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "taylor",
+      "parent": "classical",
+      "order": 1,
+      "natural_key": "傳統理論時期>科學管理理論（泰勒）",
+      "title": "科學管理理論（泰勒）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-taylor",
+          "source": "management-theories#classical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "classical-main",
+          "row": "科學管理"
+        }
+      ],
+      "practiceIds": [
+        "115-1_FA_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "weber",
+      "parent": "classical",
+      "order": 2,
+      "natural_key": "傳統理論時期>層級結構模式／官僚模式（韋伯）",
+      "title": "層級結構模式／官僚模式（韋伯）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-weber",
+          "source": "management-theories#classical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "classical-main",
+          "row": "層級結構"
+        }
+      ],
+      "practiceIds": [
+        "107-1_FA_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "fayol",
+      "parent": "classical",
+      "order": 3,
+      "natural_key": "傳統理論時期>管理程序學派（費堯）",
+      "title": "管理程序學派（費堯）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-fayol",
+          "source": "management-theories#classical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "classical-main",
+          "row": "管理程序"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "revision",
+      "parent": null,
+      "order": 5,
+      "natural_key": "修正理論時期",
+      "title": "修正理論時期",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "neoclassical",
+      "parent": "revision",
+      "order": 1,
+      "natural_key": "修正理論時期>修正理論總論與代表人物比較",
+      "title": "修正理論總論與代表人物比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "neoclassical-main",
+          "source": "management-theories#neoclassical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_FA_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "hawthorne",
+      "parent": "revision",
+      "order": 2,
+      "natural_key": "修正理論時期>霍桑實驗（梅歐）",
+      "title": "霍桑實驗（梅歐）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-hawthorne",
+          "source": "management-theories#neoclassical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "neoclassical-main",
+          "row": "霍桑實驗"
+        }
+      ],
+      "practiceIds": [
+        "111-2_FA_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "maslow",
+      "parent": "revision",
+      "order": 3,
+      "natural_key": "修正理論時期>行為科學學派（馬斯洛）",
+      "title": "行為科學學派（馬斯洛）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-maslow",
+          "source": "management-theories#neoclassical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "neoclassical-main",
+          "row": "馬斯洛"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "xy",
+      "parent": "revision",
+      "order": 4,
+      "natural_key": "修正理論時期>X、Y理論（麥克葛羅格）",
+      "title": "X、Y理論（麥克葛羅格）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-xy",
+          "source": "management-theories#neoclassical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "neoclassical-main",
+          "row": "X、Y 理論"
+        }
+      ],
+      "practiceIds": [
+        "115-3_FA_045",
+        "110-2_FA_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "modern",
+      "parent": null,
+      "order": 6,
+      "natural_key": "新進發展理論",
+      "title": "新進發展理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "modern-main",
+          "source": "management-theories#modern",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "z-theory",
+      "parent": "modern",
+      "order": 1,
+      "natural_key": "新進發展理論>Z理論（大內）與L理論（亞當．史密斯）",
+      "title": "Z理論（大內）與L理論（亞當．史密斯）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-z-theory",
+          "source": "management-theories#modern",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "modern-main",
+          "row": "Z 理論"
+        }
+      ],
+      "practiceIds": [
+        "111-1_FA_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "systems",
+      "parent": "modern",
+      "order": 2,
+      "natural_key": "新進發展理論>系統觀念學派",
+      "title": "系統觀念學派",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "back-systems",
+          "source": "management-theories#modern",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "modern-main",
+          "row": "系統理論"
+        }
+      ],
+      "practiceIds": [
+        "110-2_FA_076"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "contingency",
+      "parent": "modern",
+      "order": 3,
+      "natural_key": "新進發展理論>權變理論（費德勒）",
+      "title": "權變理論（費德勒）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "fiedler-main",
+          "source": "leadership-theories#fiedler",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_FA_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "mixed",
+      "parent": null,
+      "order": 7,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "mixed-quiz",
+      "parent": "mixed",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}
