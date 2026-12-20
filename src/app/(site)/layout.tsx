@@ -1,3 +1,4 @@
+import { ChapterBoundary, PersonalBackground } from "@/components/reading/ChapterBoundary";
 import { notFound } from "next/navigation";
 import { isMockOnly } from "@/lib/site-mode";
 import { NotesProvider } from "@/components/notes/NotesProvider";
@@ -33,6 +34,7 @@ export default function SiteLayout({
   if (isMockOnly()) notFound();
 
   return (
+    <ChapterBoundary>
     <ViewerProvider>
       <FavoritesProvider>
       <NotesProvider>
@@ -51,9 +53,9 @@ export default function SiteLayout({
                 <div aria-hidden className="safe-top-strip sticky top-0 z-30 h-(--chrome-top) shrink-0 bg-page" />
                 {/* 電腦版的返回在各頁標題左邊(TitleBack)，手機用上面 MobileTopBar 的返回鍵 */}
                 {/* 版本更新通知橫條：有未讀 changelog 更新時顯示，點進 /changelog 或點關閉記進 localStorage */}
-                <ChangelogBanner />
+                <PersonalBackground><ChangelogBanner /></PersonalBackground>
                 {/* 國考目標生命週期：清除舊版本機目標、考試日過後首次進站問一次「考完了嗎？」 */}
-                <PlanLifecycle />
+                <PersonalBackground><PlanLifecycle /></PersonalBackground>
                 {/* 手機與直式平板(<1024px)底部頁籤 3.5rem + 安全底距 1rem + Home 指示條，內容不能被蓋住（Muse #11 / R6-06） */}
                 <div className="flex flex-1 flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
                   {children}
@@ -62,12 +64,12 @@ export default function SiteLayout({
             </div>
             <div data-panel-background="" className="contents"><MobileTabBar /></div>
             <div data-panel-background="" id="site-floats" className="pointer-events-none fixed right-3 bottom-[calc(var(--chrome-bottom)+1rem)] z-30 flex [&>:not(.opacity-0)]:pointer-events-auto max-w-[calc(100vw-2rem)] flex-col items-end gap-2 lg:right-(--desktop-float-right,1.5rem) lg:bottom-[max(1.5rem,env(safe-area-inset-bottom))] lg:items-start">
-              <AnswerOutboxSync />
-              <ChainReturnPill />
+              <PersonalBackground><AnswerOutboxSync /></PersonalBackground>
+              <PersonalBackground><ChainReturnPill /></PersonalBackground>
               <ScrollTopButton />
             </div>
-            <NavHistoryTracker />
-            <ScopeCookieSync />
+            <PersonalBackground><NavHistoryTracker /></PersonalBackground>
+            <PersonalBackground><ScopeCookieSync /></PersonalBackground>
             {panel}
             </BackOverrideProvider>
           </ToastProvider>
@@ -75,5 +77,6 @@ export default function SiteLayout({
       </NotesProvider>
       </FavoritesProvider>
     </ViewerProvider>
+    </ChapterBoundary>
   );
 }

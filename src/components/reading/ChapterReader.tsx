@@ -1,0 +1,188 @@
+"use client";
+
+import { useContext, useEffect, useRef, useState } from "react";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { subscribeAuthSync } from "@/lib/auth-sync";
+import { sameEdition, type Manuscript, type ReadingChunk, type ReadingSection } from "@/lib/chapter-reading/types";
+import { chapterCountText, questionCountText } from "@/lib/question-sets";
+import { topicNumber } from "@/lib/topic-number";
+import { ChapterPassage } from "./ChapterPassage";
+import { ChapterPractice, sectionUrl } from "./ChapterPractice";
+import { TopicNavContext } from "./TopicTree";
+
+export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
+  const nav = useContext(TopicNavContext);
+  const groups = sections.filter(s => !s.parent);
+  return <ol className="space-y-1 text-ui">
+    <li><a href="#cr-intro" onClick={nav.onNavigate} className="block px-2 py-2 font-semibold text-subj-deep">本章重點</a></li>
+    {sections.map(s => <li key={s.key}>
+      <a href={"#" + s.id} onClick={nav.onNavigate} aria-current={nav.activeId === s.topicId ? "location" : undefined}
+        className={`flex items-baseline justify-between gap-1 rounded-btn py-1.5 pr-2 hover:bg-hover ${nav.activeId === s.topicId ? "bg-subj-light text-subj-ink" : s.parent ? "text-ink-muted" : "text-strong"} ${s.parent ? "pl-5 text-meta" : "mt-2 pl-2 font-semibold"}`}>
+        <span>{!s.parent && topicNumber(0, groups.indexOf(s))}{s.title}</span>
+        <span className="shrink-0 text-meta tabular-nums">{s.main.length}{s.cross.length > 0 && "＋" + s.cross.length}</span>
+      </a>
+    </li>)}
+  </ol>;
+}
+
+function QuizLinks({ section: s, m, query }: { section: ReadingSection; m: Manuscript; query: string }) {
+  if (!s.main.length && !s.cross.length) return null;
+  const cross = s.parent ? "#topic-" + s.topicId + "-cross" : "#topic-" + s.topicId;
+  const base = `/chapters/${m.chapterId}?view=quiz&readFrom=${s.topicId}${query ? "&" + query : ""}`;
+  const id = s.id + "-questions";
+  // 只保留公開的定位錨點，不把作答、範圍外內容或捲動紀錄存到裝置。
+  function markReturn() {
+    history.replaceState(history.state, "", "#" + id);
+  }
+  return <div id={id} tabIndex={-1} className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-end gap-x-4 text-ui text-subj-deep">
+    {s.main.length > 0 && <a className="inline-flex items-center gap-1 py-2 font-semibold hover:underline" onClick={markReturn}
+      href={base + "#topic-" + s.topicId}>本節 {questionCountText("S9", s.main.length)}<ArrowRight size={15} aria-hidden /></a>}
+    {s.cross.length > 0 && <a className="inline-flex items-center gap-1 py-2 hover:underline" onClick={markReturn}
+      href={base + "&xchap=1" + cross}>{s.main.length ? "另有跨章" : "看跨章"} {questionCountText("S9", s.cross.length)}<ArrowRight size={15} aria-hidden /></a>}
+  </div>;
+}
+
+function Group({ chunk, m, query, order }: { chunk: ReadingChunk; m: Manuscript; query: string; order: number }) {
+  const sections = m.sections.filter(s => s.group === chunk.key);
+  const top = sections[0];
+  // 子節涵蓋大節的所有題時，頁尾只留一組入口。
+  const separateTotal = !sections.slice(1).some(s => s.main.length === top.main.length && s.cross.length === top.cross.length);
+  return <section id={top.id} data-reading-topic={top.topicId} tabIndex={-1} className="mt-10 scroll-mt-24">
+    <h2 className="mb-4 flex items-baseline justify-between gap-2 border-b border-line pb-3 text-title font-bold text-subj-deep">
+      {topicNumber(0, order)}{top.title}
+      <span className="hidden shrink-0 text-meta font-normal text-ink-muted sm:inline">{chapterCountText(top.main.length, top.cross.length)}</span>
+    </h2>
+    {chunk.rows.map((row, i) => {
+      const s = sections[i];
+      const single = sections.length === 2 && top.title === s.title;
+      return <div key={row.key} id={i ? s.id : undefined} data-reading-topic={i ? s.topicId : undefined}
+        tabIndex={i ? -1 : undefined} className={i ? "mt-6 scroll-mt-24" : ""}>
+        {!!i && !single && <h3 className="mb-2 text-body font-bold text-strong">{s.title}</h3>}
+        {row.transition.map((line, j) => <p key={j}>{line.text}</p>)}
+        {row.blocks.map(b => <ChapterPassage key={b.wrapper ?? b.id ?? b.source} block={b} anchors={m.anchors}
+          inline={s.title === b.title || (row.blocks.length === 1 && s.title.includes(b.title))} />)}
+        {row.extensions.map(e => <a key={e.source} className="block text-ui text-subj-deep hover:underline" href={"/learn/" + e.source}>延伸閱讀 · {e.title}</a>)}
+        {!!s.practiceIds.length && <ChapterPractice section={s} stamp={m} />}
+        {!!i && <QuizLinks section={s} m={m} query={query} />}
+      </div>;
+    })}
+    {separateTotal && <QuizLinks section={top} m={m} query={query} />}
+  </section>;
+}
+
+function focusHash(m: Manuscript) {
+  let hash: string;
+  try { hash = decodeURIComponent(location.hash.slice(1)); } catch { return true; }
+  if (!hash) return true;
+  const map = /^map-(\d+)$/.exec(hash);
+  if (map) hash = m.sections.find(s => String(s.topicId) === map[1])?.id ?? "";
+  if (hash !== "cr-intro" && !hash.startsWith("cr-" + m.chapterId + "-")) return true;
+  const node = document.getElementById(hash);
+  if (!node) return false;
+  for (let el: HTMLElement | null = node; el; el = el.parentElement) {
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  }
+  if (!node.hasAttribute("tabindex")) node.tabIndex = -1;
+  node.focus({ preventScroll: true });
+  node.scrollIntoView({ block: hash.endsWith("-questions") ? "center" : "start" });
+  return true;
+}
+
+export function ChapterReader({ manifest: m, first, title, query, children }: {
+  manifest: Manuscript; first: ReadingChunk; title: string; query: string; children: React.ReactNode;
+}) {
+  const [chunks, setChunks] = useState([first]);
+  const [failed, setFailed] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const next = m.sections.filter(s => !s.parent)[chunks.length]?.key;
+  const targeting = useRef(true);
+  useEffect(() => {
+    function rememberSource(event: MouseEvent) {
+      if (!(event.target instanceof Element) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLAnchorElement>("[data-source-slug] a");
+      if (!link || link.getAttribute("href")?.startsWith("#")) return;
+      const block = link.closest<HTMLElement>("[data-source-slug]")?.querySelector<HTMLElement>("[id]");
+      if (block?.id) history.replaceState(history.state, "", "#" + block.id);
+    }
+    document.addEventListener("click", rememberSource);
+    const hide = () => { document.querySelector<HTMLElement>("[data-chapter-reading-preview]")?.setAttribute("hidden", ""); };
+    const reload = () => { hide(); location.reload(); };
+    const show = (e: PageTransitionEvent) => { if (e.persisted) reload(); };
+    const unsubscribe = subscribeAuthSync(reload);
+    const revalidate = async () => {
+      if (document.visibilityState !== "visible") return;
+      const response = await fetch(sectionUrl(m, first.key) + "&check=1", { cache: "no-store" }).catch(() => null);
+      if (response?.status === 404) reload();
+    };
+    document.addEventListener("visibilitychange", revalidate);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", show);
+    return () => {
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", show);
+      document.removeEventListener("visibilitychange", revalidate);
+      document.removeEventListener("click", rememberSource);
+      unsubscribe();
+    };
+  }, [m, first.key]);
+  useEffect(() => {
+    const controller = new AbortController();
+    let loading = false;
+    async function load() {
+      if (!next || failed || loading) return;
+      loading = true;
+      try {
+        const response = await fetch(sectionUrl(m, next), { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error();
+        const chunk: ReadingChunk = await response.json();
+        if (!sameEdition(m, chunk) || chunk.key !== next) throw new Error();
+        if (!controller.signal.aborted) setChunks(prev => [...prev, chunk]);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    function navigate() {
+      targeting.current = !focusHash(m);
+      if (targeting.current) void load();
+    }
+    const frame = requestAnimationFrame(() => { if (targeting.current) navigate(); });
+    window.addEventListener("hashchange", navigate);
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) void load();
+    }, { rootMargin: "600px" });
+    if (sentinel.current) observer.observe(sentinel.current);
+    return () => {
+      controller.abort();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", navigate);
+    };
+  }, [m, next, failed]);
+
+  return <div data-chapter-reading-preview="ready" className="min-w-0">
+    <header>
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <h1 className="mr-auto flex items-center gap-2 text-hero font-bold text-subj-deep"><BookOpen aria-hidden className="shrink-0" />{title}</h1>
+        <a href={"?view=map&legacy=1" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">舊考點</a>
+        <a href={"?view=quiz" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">看考題</a>
+      </div>
+      <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
+        <span>DEV 預覽 · {{ draft: "草稿", review: "待審", approved: "已審" }[m.status]} v{m.version}</span><strong>這裡作答不會記錄</strong><span>預覽不寫入帳號與本機紀錄</span>
+      </p>
+      {children}
+    </header>
+    <section id="cr-intro" tabIndex={-1} className="scroll-mt-24 rounded-card bg-subj-light/60 px-4 py-4 sm:px-5">
+      <h2 className="mb-2 font-bold text-subj-ink">本章重點</h2>
+      <ul className="list-disc space-y-2 pl-5 text-ui leading-relaxed marker:text-subj-deep">
+        {m.intro.map((line, i) => <li key={i}>{line.text}</li>)}
+      </ul>
+    </section>
+    {chunks.map((chunk, i) => <Group key={chunk.key} chunk={chunk} order={i} m={m} query={query} />)}
+    {next && <div ref={sentinel} className="my-6 text-ui text-ink-muted">
+      {failed ? <p role="alert">下一節載入失敗。
+        <button type="button" className="p-2 text-subj-deep underline" onClick={() => { targeting.current = true; setFailed(false); }}>重試</button>
+        <a href="?view=map&legacy=1" className="underline">回舊考點</a> · <a href="?view=quiz" className="underline">看考題</a>
+      </p> : "正在載入下一節…"}
+    </div>}
+  </div>;
+}

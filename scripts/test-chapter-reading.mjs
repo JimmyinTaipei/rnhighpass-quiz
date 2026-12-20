@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { computeBuildId } from "./build-id.mjs";
 import { build } from "./build-chapter-reading.mjs";
 import { compile, catalogue } from "./lib/chapter-sources.mjs";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -142,5 +144,31 @@ test("撤章清除靜態分段，私稿單改更新摘要，撤預覽清除私�
     write("content/chapter-reading/preview.json", empty);
     build(root);
     assert(!existsSync(file));
+  });
+});
+
+test("只改選段，私有索引使 build id 更新", () => {
+  run(empty, draft, null, ({ root, write, article, signed }) => {
+    const previous = { ...process.env };
+    try {
+      process.env.NODE_ENV = "production";
+      process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY = "local-fixture";
+      execFileSync("git", ["init", "-q"], { cwd: root });
+      write(".gitignore", "/src/lib/chapter-reading/generated/\n");
+      write("content/chapter-reading/preview.json", list);
+      write("content/chapter-reading/test/1.json", { ...signed, status: "draft" });
+      build(root);
+      const first = computeBuildId(root);
+      assert(first);
+      article.sections[0].content.children.push({ type: "text", value: "update" });
+      write("public/knowledge-data/articles/sample.json", article);
+      build(root);
+      assert.notEqual(computeBuildId(root), first);
+    } finally {
+      for (const key of ["NODE_ENV", "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"]) {
+        if (previous[key] === undefined) delete process.env[key];
+        else process.env[key] = previous[key];
+      }
+    }
   });
 });

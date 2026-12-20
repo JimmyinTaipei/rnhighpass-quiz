@@ -1,0 +1,125 @@
+// 僅限本機正式建置。用獨立端口的 Auth / admins 替身，應用端無特殊驗權邏輯。
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import { readFileSync, readdirSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const host = "127.0.0.1";
+const base = "http://" + host + ":3500";
+const mock = "http://" + host + ":3581";
+const uid = "00000000-0000-4000-8000-000000000001";
+const user = { id: uid, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {} };
+const requests = [];
+const server = createServer((req, res) => {
+  const path = new URL(req.url, mock).pathname;
+  requests.push(req.method + " " + path);
+  const token = req.headers.authorization;
+  res.setHeader("content-type", "application/json");
+  if (req.method !== "GET") { res.writeHead(403); res.end("{}"); return; }
+  if (path === "/auth/v1/user") {
+    if (!["Bearer admin-test", "Bearer member-test"].includes(token)) res.writeHead(401);
+    res.end(JSON.stringify(user));
+  } else if (path === "/rest/v1/admins") {
+    res.end(JSON.stringify(token === "Bearer admin-test" ? [{ user_id: uid }] : []));
+  } else res.end("[]");
+});
+function cookie(role, dev = true) {
+  const data = { user, access_token: role + "-test", refresh_token: "local", token_type: "bearer",
+    expires_in: 3600, expires_at: Math.floor(Date.now()/1000) + 3600 };
+  return (dev ? "devmode=1; " : "") + "sb-127-auth-token=base64-" + Buffer.from(JSON.stringify(data)).toString("base64url");
+}
+
+async function request(path, cookies, rsc = false, status = 200, privateResponse = true) {
+  const res = await fetch(base + path, { headers: { cookie: cookies, ...(rsc ? { RSC: "1" } : {}) } });
+  const body = await res.text();
+  assert.equal(res.status, status, path + " " + res.status);
+  if (privateResponse) {
+    assert.match(res.headers.get("cache-control"), /private.*no-store/, path);
+    assert.equal(res.headers.has("set-cookie"), false, path);
+  }
+  return body;
+}
+async function verify() {
+  const files = ["public/knowledge-data/search.json", "public/quiz-index.json",
+    ...readdirSync(".next/static", { recursive: true }).filter(f => f.endsWith(".js")).map(f => ".next/static/" + f)];
+  for (const id of [390,403]) {
+    const m = JSON.parse(readFileSync("src/lib/chapter-reading/generated/" + id + "/manifest.json"));
+    const path = "/chapters/" + id;
+    for (const file of files) {
+      const bytes = readFileSync(file);
+      for (const marker of [m.sourceDigest, m.revision, m.sections[0].id]) assert(!bytes.includes(marker), "私稿外流 " + file);
+    }
+    await request("/chapter-reading/" + id + "/" + m.revision + "/manifest.json", "", false, 404, false);
+    const api = "/api/chapter-reading/" + id + "/";
+    const query = "?digest=" + m.sourceDigest;
+    const first = m.sections[0].key;
+    const s = m.sections.find(s => s.practiceIds.length);
+    const practice = api + s.key + query + "&practice=1";
+    for (const rsc of [false,true]) {
+      const body = await request(path, cookie("admin"), rsc);
+      assert(body.includes(m.sourceDigest), "缺私稿 " + body.slice(-240));
+      assert(!body.includes("explanation_text"), "首屏不應夾帶題卡");
+      for (const auth of ["", "devmode=1", cookie("member"), cookie("admin",false)]) {
+        const legacy = await request(path + "?view=map&previewReading=1", auth, rsc);
+        assert(!legacy.includes(m.sourceDigest));
+        assert(legacy.includes("data-legacy-chapter"));
+        await request(api + first + query, auth, rsc, 404);
+        await request(practice, auth, rsc, 404);
+      }
+    }
+    await request(api + first + query + "&check=1", cookie("admin"), false, 204);
+    await request(api + first + query + "&check=1", cookie("member"), false, 404);
+    const normal = await request(path + "?view=map&legacy=1", cookie("admin"), false, 200, false);
+    assert(normal.includes("data-legacy-chapter") && !normal.includes(m.sourceDigest));
+    for (const group of m.sections.filter(s => !s.parent)) {
+      const chunk = JSON.parse(await request(api + group.key + query, cookie("admin")));
+      assert.equal(chunk.sourceDigest, m.sourceDigest);
+    }
+    for (const section of m.sections.filter(s => s.practiceIds.length)) {
+      const data = JSON.parse(await request(api + section.key + query + "&practice=1", cookie("admin")));
+      assert.deepEqual(data.questions.map(q => q.id).sort(), [...section.practiceIds].sort());
+      assert(data.questions.every(q => q.explanation_text || q.correct_reason));
+    }
+    await request(api + first + "?digest=old", cookie("admin"), false, 404);
+    await request(api + "constructor" + query, cookie("admin"), false, 404);
+    const filtered = await request(path + "?from=115-3&to=115-3", cookie("admin"));
+    assert(!filtered.includes(s.practiceIds[0]));
+    const direct = await request(path, "", false, 200, false);
+    assert(!direct.includes(m.sourceDigest) && direct.includes("data-legacy-chapter"));
+    const quiz = await request(path + "?view=quiz", "", false, 200, false);
+    assert(!quiz.includes(m.sourceDigest));
+    for (const section of m.sections) {
+      if (section.main.length) assert(quiz.includes('id="topic-' + section.topicId + '"'));
+      if (section.cross.length && section.parent) assert(quiz.includes('id="topic-' + section.topicId + '-cross"'));
+    }
+    console.log("通過", id, "HTML、RSC、分段、精選題、題組定位及拒絕");
+  }
+  for (const rsc of [true,false]) {
+    const empty = await request("/chapters/391?view=map&previewReading=1", cookie("admin"), rsc);
+    assert(empty.includes("尚無預覽稿"));
+  }
+  assert(!requests.some(r => !r.startsWith("GET ")), "替身收到非讀取請求");
+  console.log("唯讀替身", [...new Set(requests)]);
+}
+server.listen(3581, host);
+await once(server, "listening");
+const next = spawn(process.execPath, ["--import", "./scripts/lib/chapter-reading-d1-fixture.mjs", "node_modules/next/dist/bin/next", "start", "-H", host, "-p", "3500"], {
+  env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: mock, NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-test" }, stdio: "inherit",
+});
+try {
+  for (let i = 0; i < 100; i++) {
+    if (next.exitCode != null) throw new Error("Next 啟動失敗");
+    if (await fetch(base + "/robots.txt").catch(() => null)) break;
+    await sleep(150);
+  }
+  await verify();
+  if (process.argv.includes("--shots")) {
+    const { screenshots } = await import("./lib/chapter-reading-shots.mjs");
+    await screenshots(base, cookie("admin"));
+  }
+} finally {
+  next.kill("SIGTERM");
+  server.close();
+}

@@ -1,11 +1,14 @@
 import { cache } from "react";
-import approvedListJson from "../../../content/chapter-reading/approved.json";
+import "server-only";
+import approvedListJson from "../../data/chapter-reading/index.json";
+import { privateChapters } from "./generated";
 import { staticSource } from "../content/static-source";
 import { getDevMode } from "../dev-mode";
 import { readPublicData } from "../public-data";
 import { isMockOnly } from "../site-mode";
 import {
   CHAPTER_READING_DEV,
+  CHAPTER_READING_DEV_RENDERER_READY,
   CHAPTER_READING_PUBLIC,
   CHAPTER_READING_RENDERER_READY,
 } from "./config";
@@ -45,12 +48,13 @@ const DEFAULT_CONFIG: ChapterReadingConfig = {
   publicEnabled: CHAPTER_READING_PUBLIC,
   devEnabled: CHAPTER_READING_DEV,
   rendererReady: CHAPTER_READING_RENDERER_READY,
+  devRendererReady: CHAPTER_READING_DEV_RENDERER_READY,
 };
 
 /** 每個請求只檢查一次 DEV 管理員身分；沒有 devmode=1 cookie 時 getDevMode() 不會查詢 admins 表 */
 const getChapterReadingDevAccess = cache(async (): Promise<boolean> => {
   if (isMockOnly() || !DEFAULT_CONFIG.devEnabled) return false;
-  return getDevMode();
+  return getDevMode("read-only").catch(() => false);
 });
 
 const readPublicChapterManifest = cache(
@@ -124,6 +128,7 @@ export const getChapterReadingAccess = cache(
       config: DEFAULT_CONFIG,
       approvedList: approvedListJson,
       readPublicManifest: readPublicChapterManifest,
+      hasDraft: id => Object.hasOwn(privateChapters, id),
       resolveDevAdmin: getChapterReadingDevAccess,
     });
   },

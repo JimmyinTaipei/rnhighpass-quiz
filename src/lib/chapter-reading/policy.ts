@@ -1,3 +1,4 @@
+export const PREVIEW_CACHE = "private, no-store";
 // 章節閱讀存取判定的純邏輯層（無 Next.js／React 依賴，便於可重跑測試腳本直接驗證）。
 // 規格依據：docs/specs/chapter-reading-foundation.md 第三節、第五節、第六節 F2。
 
@@ -5,6 +6,7 @@ export interface ChapterReadingConfig {
   publicEnabled: boolean;
   devEnabled: boolean;
   rendererReady: boolean;
+  devRendererReady?: boolean;
 }
 
 export interface ApprovedChapterEntry {
@@ -43,7 +45,7 @@ export interface ChapterReadingAccess extends ChapterReadingPublicEvaluation {
   chapterId: number;
   /** 管理者在 DEV 模式是否可看到「預看本章」入口（模擬考站與不存在的章一律為 false） */
   canShowPreviewEntry: boolean;
-  /** 是否已有打包好的私有預覽稿可渲染（F2 尚無預覽稿與 renderer，恆為 false） */
+  /** 是否已有打包好的私有預覽稿可渲染 */
   hasPreviewArtifact: boolean;
   previewReason: ChapterReadingPreviewReason;
 }
@@ -84,6 +86,7 @@ export interface EvaluatePublicChapterReadingOptions {
 export interface EvaluateChapterReadingOptions extends EvaluatePublicChapterReadingOptions {
   /** 僅在非模擬考站、章存在且 devEnabled 為真時才會呼叫（對應 getDevMode） */
   resolveDevAdmin: () => Promise<boolean>;
+  hasDraft?: (id: number) => boolean;
 }
 
 const REVISION_RE = /^[\w.-]+$/;
@@ -252,7 +255,7 @@ export async function evaluatePublicChapterReading(
  * 狀態表依 docs/specs/chapter-reading-foundation.md 第三節：
  * 1. 模擬考站與不存在的章一律擋下，DEV 不越過，亦不查 admins 表。
  * 2. 公開須總開關、清單、產物、版本、revision（及摘要）與 renderer 全符。
- * 3. DEV 預看須 DEV 開關允許且通過 getDevMode（devmode=1＋isAdmin）；F2 不讀草稿，一律無預覽稿。
+ * 3. DEV 預看須 DEV 開關允許且通過 getDevMode（devmode=1＋isAdmin）。
  */
 export async function evaluateChapterReadingAccess(
   options: EvaluateChapterReadingOptions,
@@ -310,19 +313,19 @@ export async function evaluateChapterReadingAccess(
     };
   }
 
-  // F2 不讀取任何草稿或私有預覽檔；管理者明確進入預看時顯示「尚無預覽稿」
+  const ready = !!options.config.devRendererReady && !!options.hasDraft?.(options.chapterId);
   return {
     chapterId: options.chapterId,
     ...publicEval,
     canShowPreviewEntry: true,
-    hasPreviewArtifact: false,
-    previewReason: "no_preview_artifact",
+    hasPreviewArtifact: ready,
+    previewReason: ready ? "preview_ready" : "no_preview_artifact",
   };
 }
 
 /**
  * 結合存取判定與查詢參數決定渲染模式（規格第三節＋第五節路由優先序）。
- * - 必須同時滿足 canShowPreviewEntry 且明確帶 ?view=map&previewReading=1 才進入預覽。
+ * - DEV 管理員進入有稿章節時直接預覽，明確指定舊考點或考題優先。
  * - 一般人偽造 ?view=map&previewReading=1 一律忽略，退回正常公開／舊版判定。
  * - 預覽模式強制 disablePersonalWrites=true 與 Cache-Control: private, no-store（DATA-2）。
  */
@@ -334,7 +337,10 @@ export function resolveChapterReadingRoute(
   const legacy = firstParam(params.legacy);
   const reveal = firstParam(params.reveal);
   const previewReading = firstParam(params.previewReading);
-  const previewRequested = view === "map" && previewReading === "1";
+  const previewRequested = legacy !== "1" && (
+    (view === "map" && previewReading === "1") ||
+    (access.hasPreviewArtifact && (view === "map" || (!view && reveal !== "1")))
+  );
 
   if (access.mockOnly || !access.chapterExists) {
     return {
@@ -352,7 +358,7 @@ export function resolveChapterReadingRoute(
       previewRequested: true,
       isPreviewActive: true,
       disablePersonalWrites: true,
-      cacheControl: "private, no-store",
+      cacheControl: PREVIEW_CACHE,
     };
   }
 

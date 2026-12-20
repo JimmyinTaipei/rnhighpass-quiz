@@ -52,7 +52,8 @@ export function ViewControls({
       else params.set(k, v);
     }
     const query = params.toString();
-    router.replace(query ? `?${query}` : "?", { scroll: false });
+    const hash = "reveal" in patch ? window.location.hash : "";
+    router.replace((query ? `?${query}` : "?") + hash, { scroll: false });
   };
 
   return (

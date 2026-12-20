@@ -6,6 +6,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   CHAPTER_READING_DEV,
+  CHAPTER_READING_DEV_RENDERER_READY,
   CHAPTER_READING_PUBLIC,
   CHAPTER_READING_RENDERER_READY,
 } from "../src/lib/chapter-reading/config.ts";
@@ -443,5 +444,25 @@ test("靜態安全護欄：access.ts 採單請求快取、不直接查庫；Read
   assert.doesNotMatch(accessSrc, /content\/chapter-reading\/preview\.json/);
 
   const sidebarSrc = readFileSync(join(ROOT, "src/components/reading/ReadingSidebar.tsx"), "utf8");
-  assert.match(sidebarSrc, /previewReading/);
+  assert.doesNotMatch(sidebarSrc, /writePosition/);
+});
+
+test("管理員開 DEV 才有稿，直達、舊版、關閉與撤權各自判定", async () => {
+  for (const dev of [true, false]) for (const ready of [true, false]) {
+    let reads = 0;
+    const access = await evaluateChapterReadingAccess({
+      chapterId: 390, chapterExists: true, mockOnly: false,
+      config: { devEnabled: true, publicEnabled: false, rendererReady: false,
+        devRendererReady: CHAPTER_READING_DEV_RENDERER_READY },
+      approvedList: REAL_APPROVED, readPublicManifest: async () => assert.fail(),
+      resolveDevAdmin: async () => dev, hasDraft: () => { reads++; return ready; },
+    });
+    assert.equal(reads, Number(dev));
+    const route = resolveChapterReadingRoute(access, {});
+    assert.equal(route.mode, dev && ready ? "dev_preview_ready" : "legacy");
+    assert.equal(route.disablePersonalWrites, dev && ready);
+    assert.equal(route.cacheControl, dev && ready ? "private, no-store" : null);
+    for (const params of [{ view: "quiz" }, { legacy: "1", view: "map" }, { reveal: "1" }])
+      assert.equal(resolveChapterReadingRoute(access, params).mode, "legacy");
+  }
 });

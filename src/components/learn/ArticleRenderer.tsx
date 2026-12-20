@@ -1,6 +1,6 @@
-import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { renderContent } from "./HastRenderer";
 import Link from "next/link";
-import { toJsxRuntime, type Components } from "hast-util-to-jsx-runtime";
+import type { Components } from "hast-util-to-jsx-runtime";
 import type { Root } from "hast";
 import { visit } from "unist-util-visit";
 import { AlertTriangle, BookMarked, Info, Lightbulb } from "lucide-react";
@@ -271,7 +271,7 @@ export function renderHast(root: Root, ctx: RenderContext) {
     th: (props: React.ComponentProps<"th">) => <th scope="col" {...props} />,
   } as unknown as Components;
 
-  return toJsxRuntime(root, { Fragment, jsx, jsxs, components });
+  return renderContent(root, components);
 }
 
 export function SectionView({ section, ctx }: { section: KnowledgeSection; ctx: RenderContext }) {
