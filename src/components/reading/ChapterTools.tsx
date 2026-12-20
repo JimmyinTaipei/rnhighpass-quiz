@@ -324,9 +324,11 @@ export function ChapterToolsProvider({
 export function ChapterHeaderToolbar({
   chapterId,
   title,
+  className = "mt-1 mb-3",
 }: {
   chapterId: number;
   title: string;
+  className?: string;
 }) {
   const ctx = useContext(ChapterToolsContext);
   useSyncExternalStore(ctx?.store?.subscribe ?? noopSubscribe, ctx?.store?.snapshot ?? zero, zero);
@@ -351,7 +353,7 @@ export function ChapterHeaderToolbar({
       }
       favoriteTarget={chapterFavoriteTarget(chapterId)}
       favoriteLabel="這一章"
-      className="mt-1 mb-3"
+      className={className}
     />
   );
 }

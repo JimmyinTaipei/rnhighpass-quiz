@@ -169,7 +169,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               <>
                 {mapData && (
                   <LinkButton href={`/chapters/${chapter.id}?view=map&legacy=1`} variant="gray">
-                    舊考點
+                    考點總覽
                   </LinkButton>
                 )}
                 <LinkButton href={`/chapters/${chapter.id}?view=quiz`} variant="soft">
@@ -178,7 +178,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               </>
             }
           >
-            本章尚未打包可預看的章節頁內容，請返回舊考點或看考題
+            本章尚未打包可預看的章節頁內容，請返回考點總覽或看考題
           </EmptyState>
         </Card>
       </div>

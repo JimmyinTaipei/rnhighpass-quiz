@@ -64,7 +64,7 @@ test("第 8 項：移除右上「看考題」按鈕，改在「本章重點」�
   assert.ok(examBoxIdx > 0, "缺少本章考題框");
   assert.ok(introIdx > examBoxIdx, "本章考題框必須位於本章重點上方");
   assert.match(readerSrc, /本章考題/);
-  // 右上角 header 操作列只留「舊考點」，不再出現第二顆「看考題」
+  // 右上角 header 操作列只留「考點總覽」，不再出現第二顆「看考題」
   const headerTopEnd = readerSrc.indexOf("<ChapterHeaderToolbar");
   const headerTop = readerSrc.slice(0, headerTopEnd);
   assert.doesNotMatch(headerTop, /\?view=quiz/);

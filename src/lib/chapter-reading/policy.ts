@@ -325,7 +325,7 @@ export async function evaluateChapterReadingAccess(
 
 /**
  * 結合存取判定與查詢參數決定渲染模式（規格第三節＋第五節路由優先序）。
- * - DEV 管理員進入有稿章節時直接預覽，明確指定舊考點或考題優先。
+ * - DEV 管理員進入有稿章節時直接預覽，明確指定考點總覽或考題優先。
  * - 一般人偽造 ?view=map&previewReading=1 一律忽略，退回正常公開／舊版判定。
  * - 預覽模式強制 disablePersonalWrites=true 與 Cache-Control: private, no-store（DATA-2）。
  */

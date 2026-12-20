@@ -7,8 +7,8 @@ import { Segmented } from "@/components/ui/controls";
 import { buttonClass } from "@/components/ui/primitives";
 
 const VIEW_LABELS: Record<ViewMode, { label: string; shortLabel: string; Icon: typeof List }> = {
-  // 2026-12-20 統一用語：章節頁模式為「讀本章／看考題」，舊版考點檢視稱「舊考點」
-  map: { label: "舊考點", shortLabel: "舊考點", Icon: LayoutGrid },
+  // 2026-12-20 統一用語：章節頁模式為「讀本章／看考題」，原考點檢視稱「考點總覽」
+  map: { label: "考點總覽", shortLabel: "考點", Icon: LayoutGrid },
   quiz: { label: "看考題", shortLabel: "看考題", Icon: List },
 };
 
@@ -62,6 +62,7 @@ export function ViewControls({
         {modes.length > 1 && (
           <Segmented<ViewMode>
             label="章節檢視"
+            tone="subject"
             value={view}
             onChange={mode => update({ view: mode === defaultView && !location.pathname.startsWith("/chapters/") ? null : mode, previewReading: null, focus: null, legacy: mode === "map" ? "1" : null, reveal: null })}
             options={modes.map(mode => {

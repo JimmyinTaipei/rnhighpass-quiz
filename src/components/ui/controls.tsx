@@ -36,7 +36,7 @@ function useArrowKeys<T extends string>(items: Choice<T>[], value: T, onChange?:
  * iOS 分段控制：2–5 個互斥選項(檢視切換、題本分頁)。
  * 外觀在 globals.css 的 [data-ui="apple"] .segmented。
  */
-export function Segmented<T extends string>({ label, options, value, onChange, className }: { label: string; options: Choice<T>[]; value: T; onChange?: (v: T) => void; className?: string }) {
+export function Segmented<T extends string>({ label, options, value, onChange, className, tone }: { label: string; options: Choice<T>[]; value: T; onChange?: (v: T) => void; className?: string; tone?: "subject" }) {
   const { group, onKeyDown } = useArrowKeys(options, value, onChange);
   const thumb = useRef<HTMLSpanElement>(null);
   const selected = options.findIndex((o) => o.value === value);
@@ -72,7 +72,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
   }, [group, selected, options.length]);
 
   return (
-    <div ref={group} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} data-thumb="" className={cn("segmented max-w-full", className)}>
+    <div ref={group} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} data-thumb="" data-tone={tone} className={cn("segmented max-w-full", className)}>
       {options.map((o) => {
         const on = o.value === value;
         const cls = cn("whitespace-nowrap no-underline", FOCUS);

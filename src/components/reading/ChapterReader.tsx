@@ -536,22 +536,23 @@ export function ChapterReader({
           </>
         )}
         <header>
-          <div className="mb-1 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          {/* 12-20 使用者：章名與旗子、筆記、星星同一行（與知識頁不同），「考點總覽」放星星下方；章節頁內容公開後拿掉考點總覽連結 */}
+          <div className="mb-4 flex items-start justify-between gap-3">
             <h1 className="flex min-w-0 flex-1 items-center gap-2 text-hero font-bold text-subj-deep">
               <BookOpen aria-hidden className="shrink-0 text-subj-accent" />
               <span className="min-w-0">{title}</span>
             </h1>
-            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 self-end sm:self-auto">
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <ChapterHeaderToolbar chapterId={m.chapterId} title={title} className="" />
               <Anchor
                 {...(preview ? {} : { prefetch: false })}
                 href={"?view=map&legacy=1" + (query && "&" + query)}
-                className={buttonClass({ variant: "plain", size: "md" })}
+                className={buttonClass({ variant: "plain", size: "md", className: "mr-4 text-subj-deep" })}
               >
-                舊考點
+                考點總覽
               </Anchor>
             </div>
           </div>
-          <ChapterHeaderToolbar chapterId={m.chapterId} title={title} />
           {preview && (
             <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
               <span>
@@ -625,7 +626,7 @@ export function ChapterReader({
                   重試
                 </button>
                 <a href="?view=map&legacy=1" className="underline">
-                  回舊考點
+                  回考點總覽
                 </a>{" "}
                 ·{" "}
                 <a href="?view=quiz" className="underline">

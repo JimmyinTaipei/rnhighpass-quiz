@@ -12,7 +12,7 @@ interface ChapterTrendBarProps {
  * 國考出題趨勢摘要（A-4）：
  * - 資料來自靜態 meta.json（export_all_static.sh 匯出時預先算好，不查資料庫）
  * - 呈現「近 5 年 N 題，前 5 年 M 題」＋兩條對照小長條＋近 10 年逐年小長條
- * - 章節頁與舊考點頁一律直接展開，不包收合框
+ * - 章節頁與考點總覽頁一律直接展開，不包收合框
  */
 export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
   if (trend.total <= 0) return null;
