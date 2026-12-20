@@ -14,10 +14,10 @@ chapters:
 reviewed: false
 updated: 2026-12-20
 summary: |
-  TSH 第一線搭配 FT4 區分原發中樞異常負回饋
-  原發亢進 TSH 降 FT4 升原發低下 TSH 升 FT4 降次臨床 TSH 異常 FT4 正常
-  生物素干擾停至少 48 小時懷孕 TBG 升總 T4 偏高看 FT4 孕期參考
-  levothyroxine 調整 4–8 週複驗新生兒滿 48 小時篩檢
+  甲狀腺功能檢驗以促甲狀腺素為第一線，搭配游離甲狀腺素依負回饋區分原發性與中樞性異常
+  原發亢進促甲狀腺素降、游離甲狀腺素升，原發低下則相反，次臨床則是促甲狀腺素異常但游離甲狀腺素正常
+  高劑量生物素干擾檢測須停用至少 48 小時，懷孕時結合球蛋白上升應改看游離甲狀腺素
+  調整 levothyroxine 後須於 4–8 週複驗，新生兒滿 48 小時接受先天性低下篩檢
 references:
   - title: Ross DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism. Thyroid 2016;26(10):1343–1421
   - title: Jonklaas J, et al. Guidelines for the Treatment of Hypothyroidism (ATA). Thyroid 2014;24(12):1670–1751

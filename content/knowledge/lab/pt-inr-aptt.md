@@ -7,10 +7,10 @@ method: blood
 bloodGroup: hematology
 group: coagulation-labs
 summary: |
-  PT INR 外源共同途徑監測 warfarin 肝合成維生素 K 缺乏
-  aPTT 內源共同途徑監測未分餾肝素篩檢血友病
-  因子 VII 半衰期最短早期肝病維生素 K 缺乏先 PT 延長
-  藍頭管枸櫞酸鈉血液抗凝劑 9:1 充填不足假性延長
+  凝血酶原時間與國際標準化比值反映外源與共同凝血途徑，用於監測 warfarin、肝臟合成功能與維生素 K 缺乏
+  活化部分凝血活酶時間反映內源與共同途徑，用於監測未分餾肝素及篩檢血友病
+  因子 VII 半衰期最短，因此早期肝病與維生素 K 缺乏通常會先出現凝血酶原時間延長
+  採檢須使用藍頭枸櫞酸鈉管並維持血液與抗凝劑 9:1 比例，充填不足會導致假性延長
 reviewed: false
 updated: 2026-12-20
 references:
@@ -24,7 +24,7 @@ references:
     url: https://www1.wfh.org/publications/files/pdf-2537.pdf
 ---
 
-凝血酶原時間 (prothrombin time, PT)、國際標準化比值 (international normalized ratio, INR)、活化部分凝血活酶時間 (activated partial thromboplastin time, aPTT) 評估次級止血監測抗凝劑，途徑因子藥物維生素 K 藍頭管肝病 DIC 血友病判讀
+凝血酶原時間 (prothrombin time, PT)、國際標準化比值 (international normalized ratio, INR) 與活化部分凝血活酶時間 (activated partial thromboplastin time, aPTT) 用於評估次級止血與監測抗凝劑，本頁涵蓋途徑因子、藥物、維生素 K、藍頭管採檢，以及肝病、DIC 與血友病判讀
 
 ## 重點摘要 {#summary}
 

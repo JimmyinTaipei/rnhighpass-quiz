@@ -4,7 +4,8 @@ subtitle: White blood cell count and differential (WBC / DC)
 aliases: [WBC, 白血球, 白血球計數, White Blood Cell, Leukocyte]
 summary: |
   白血球是血液中負責免疫防禦的細胞群，檢驗包含總數與五大類分類比例，用於評估感染、發炎、骨髓功能與藥物毒性
-  國考最常考絕對嗜中性白血球數(ANC)計算與分級、左移意義，以及化學治療後嗜中性白血球低下之感染預防
+  判斷細菌感染風險須以絕對嗜中性白血球數為主，由總白血球數乘以分節核與帶狀核嗜中性白血球百分比總和得出
+  本頁涵蓋檢體與成人參考值、各類白血球功能、帶狀核上升之左移意義，以及嗜中性白血球低下之感染預防原則
 method: blood
 bloodGroup: hematology
 system: hematology-immunology

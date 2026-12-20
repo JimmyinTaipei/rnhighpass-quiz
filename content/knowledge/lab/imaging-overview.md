@@ -3,9 +3,9 @@ title: 影像檢查總覽
 subtitle: Diagnostic Imaging Overview (X-ray / CT / MRI / US / NM)
 aliases: [影像檢查, 影像學檢查總覽, 醫學影像, Diagnostic Imaging Overview, Radiology Overview, X-ray, CT, MRI, US, NM]
 summary: |
-  涵蓋 X 光、電腦斷層掃描、磁振造影、超音波與核子醫學五大影像檢查的選擇邏輯、準備重點與安全原則
-  國考最常考有無游離輻射分類、顯影劑過敏與腎功能處置、磁振造影金屬禁忌、超音波禁食或漲尿準備及體位判讀
-  供考生不開啟各詳頁即可完成總覽複習，單一檢查細節請連結至對應詳頁
+  本頁涵蓋 X 光、電腦斷層掃描、磁振造影、超音波與核子醫學五大影像檢查的選擇邏輯、準備重點與安全原則
+  分類重點包含有無游離輻射、顯影劑過敏與腎功能處置、磁振造影金屬禁忌、超音波禁食或漲尿準備及體位判讀
+  本頁採總覽分工，供讀者快速比較五大檢查而不重複各詳頁步驟，單一檢查細節請連結至對應詳頁
 method: imaging
 system: fundamentals
 group: diagnostic-imaging
