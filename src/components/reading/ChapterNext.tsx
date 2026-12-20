@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
-import { schoolSequence, schoolSequenceKey } from "@/lib/reading-position";
+import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
+import { schoolSequence, schoolSequenceKey, subscribeSchoolSequence } from "@/lib/reading-position";
 
 function subscribe(fn: () => void) {
+  const unsubscribe = subscribeSchoolSequence(fn);
   window.addEventListener("pageshow", fn);
-  return () => window.removeEventListener("pageshow", fn);
+  window.addEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, fn);
+  return () => {
+    unsubscribe();
+    window.removeEventListener("pageshow", fn);
+    window.removeEventListener(LOCAL_ACTIVITY_CLEARED_EVENT, fn);
+  };
 }
 function current() {
   try { return sessionStorage.getItem(schoolSequenceKey); } catch { return null; }

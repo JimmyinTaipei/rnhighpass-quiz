@@ -84,3 +84,13 @@ export function unionCountText(count: number): string {
 export function relatedSectionCountText(count: number): string {
   return `相關考題 ${count.toLocaleString("zh-TW")} 題`;
 }
+
+/** 科目頁章節卡主章題數：「本章 62 題」（R4） */
+export function chapterCardCountText(count: number): string {
+  return `本章 ${questionCountText("S9", count)}`;
+}
+
+/** 科目頁章節卡已答題數：「已答 8 題」（R4） */
+export function answeredCountText(count: number): string {
+  return `已答 ${questionCountText("S9", count)}`;
+}

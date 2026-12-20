@@ -3,6 +3,7 @@
 import { ProgressBar } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { answeredCountText } from "@/lib/question-sets";
 import { useAnswerProgress } from "@/lib/quiz-index";
 import { useShowOverallProgress } from "@/lib/use-overall-progress";
 import { cn } from "@/lib/utils";
@@ -100,6 +101,39 @@ export function ProgressMeter({
       <span className="shrink-0 text-meta tabular-nums text-ink-muted" title={`已做 ${done}／主章 ${total} 題`}>
         已做 {pctText}
       </span>
+    </span>
+  );
+}
+
+/**
+ * 科目頁章節卡第二行右側「已答 N 題」（R4）：
+ * 沿用 useAnswerProgress（不新增 Supabase 查詢），未登入、關閉進度、載入中或尚無作答（0 題）時不顯示。
+ */
+export function ChapterAnsweredCount({
+  chapterId,
+  total,
+}: {
+  chapterId: number;
+  total: number;
+}) {
+  const { loggedIn } = useViewer();
+  const showOverallProgress = useShowOverallProgress() && loggedIn;
+  const progress = useAnswerProgress(showOverallProgress);
+  if (total === 0 || !showOverallProgress || !progress) return null;
+
+  const done = Math.min(total, progress.byChapter.get(chapterId) ?? 0);
+  if (done <= 0) return null;
+
+  const correct = Math.min(done, progress.correctByChapter.get(chapterId) ?? 0);
+  const accuracy = Math.round((correct / done) * 100);
+  const title = `已答 ${done.toLocaleString("zh-TW")}／${total.toLocaleString("zh-TW")} 題，正確率 ${accuracy}%`;
+
+  return (
+    <span
+      className="shrink-0 whitespace-nowrap text-meta font-medium text-subj-ink tabular-nums"
+      title={title}
+    >
+      {answeredCountText(done)}
     </span>
   );
 }

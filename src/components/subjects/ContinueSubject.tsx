@@ -13,13 +13,22 @@ import { startSchoolSequence, chapterHref, positionFor, useReadingStore } from "
  */
 export function ContinueSubject({ subjectId, firstChapter }: { subjectId: string; firstChapter: { id: number; chapterNo: string } }) {
   const viewer = useViewer();
-  useEffect(() => startSchoolSequence(null, null), []);
+  useEffect(() => {
+    const reset = () => startSchoolSequence(null, null);
+    reset();
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
   const pos = positionFor(useReadingStore(viewer.loading ? null : viewer.userId ?? "guest"), subjectId);
   const href = pos ? chapterHref(pos) : `/chapters/${firstChapter.id}`;
   // label 是「內外 Ch09 呼吸系統疾病」：總覽頁已經在這一科，去掉科名
   const label = pos ? `繼續讀 ${pos.label.replace(/^\S+\s+/, "")}` : `從 ${firstChapter.chapterNo} 開始讀`;
   return (
-    <a href={href} className={buttonClass({ variant: "soft", size: "lg", className: "max-w-full" })}>
+    <a
+      href={href}
+      onClick={() => startSchoolSequence(null, null)}
+      className={buttonClass({ variant: "soft", size: "lg", className: "max-w-full" })}
+    >
       <BookOpen size={18} className="shrink-0" />
       <span className="truncate">{label}</span>
     </a>
