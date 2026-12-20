@@ -62,3 +62,7 @@ batch/knowledge-review/responses/
 # 章節編譯產物。pnpm dev / build 在 Next 之前重建。
 /public/chapter-reading/
 /src/lib/chapter-reading/generated/
+
+# Muse 自動回傳檔案暫存區（不進 repo、不影響 build、切分支不刪）
+/muse-inbox/*
+!/muse-inbox/README.md
