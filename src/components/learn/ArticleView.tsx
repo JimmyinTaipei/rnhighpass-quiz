@@ -4,10 +4,8 @@ import type { Root } from "hast";
 import { HighlightLayer } from "@/components/notes/HighlightLayer";
 import { isMockOnly } from "@/lib/site-mode";
 import { ArticleNoteButton } from "@/components/notes/TargetNotesDrawer";
-import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { ExamPresence } from "@/components/learn/ExamPresence";
-import { ReportButton } from "@/components/report/ReportButton";
-import { KNOWLEDGE_REPORT_CATEGORIES } from "@/lib/report-fields";
+import { KnowledgeHeaderToolbar } from "@/components/learn/KnowledgeToolbars";
 import { renderHast, SectionView, type RenderContext } from "@/components/learn/ArticleRenderer";
 import { ArticleMetaEditor } from "@/components/learn/KnowledgeEditors";
 import { RelatedCards } from "@/components/learn/RelatedCards";
@@ -241,20 +239,14 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             )}
           </p>
           {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
-          <div className="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
-            {!isPanel && !isMockOnly() && <HighlightLayer slug={slug} />}
-            <div className="mr-4 flex shrink-0 items-center gap-1 [&>button]:m-0 [&>button>svg]:size-5 [&>span>button]:m-0 [&>span>button>svg]:size-5">
-              <ReportButton
-                title="建議改進"
-                targetLabel={`知識頁「${article.title}」`}
-                defaultCategory="suggestion"
-                categories={KNOWLEDGE_REPORT_CATEGORIES}
-                pagePath={`/learn/${slug}`}
-              />
-              <ArticleNoteButton />
-              <FavoriteButton questionId={slug} kind="knowledge" label="這一頁" />
-            </div>
-          </div>
+          <KnowledgeHeaderToolbar
+            leading={!isPanel && !isMockOnly() ? <HighlightLayer slug={slug} /> : null}
+            reportTargetLabel={`知識頁「${article.title}」`}
+            reportPagePath={`/learn/${slug}`}
+            noteButton={<ArticleNoteButton />}
+            favoriteTarget={slug}
+            favoriteLabel="這一頁"
+          />
           {ctx.editSlug && (
             <div className="mt-2">
               <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />

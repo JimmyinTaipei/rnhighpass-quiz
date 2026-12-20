@@ -55,9 +55,14 @@ function pageCounts() {
 }
 
 const Context = createContext<ReturnType<typeof pageCounts> | null>(null);
-export function CommentCounts({ scope, children }: { scope: string; children: ReactNode }) {
+const disabledCounts = {
+  update: () => {},
+  read: () => 0,
+  subscribe: () => () => {},
+};
+export function CommentCounts({ scope, disabled = false, children }: { scope: string; disabled?: boolean; children: ReactNode }) {
   // 同一路徑重用登記結果，換頁或切換身分時重建，不能重掛作答元件。
-  const store = useMemo(() => ({ ...pageCounts(), scope }), [scope]);
+  const store = useMemo(() => (disabled ? disabledCounts : { ...pageCounts(), scope }), [scope, disabled]);
   return <Context.Provider value={store}>{children}</Context.Provider>;
 }
 

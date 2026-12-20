@@ -46,14 +46,14 @@ export async function getPageNoteTargets(type: "kb" | "table", id: string, expec
   }, expectedUserId);
 }
 
-/** 章節頁引用多個知識庫段落時，一次取得本人全部知識庫段落筆記計數與額度 */
+/** 章節頁引用多個知識庫段落與表格時，一次取得本人知識庫段落與表格筆記計數與額度 */
 export async function getChapterKbNoteTargets(expectedUserId?: string | null) {
-  return withNotes(
-    "kb",
-    async (db, user) => ({ ok: true, owner: user, ...(await kbNotesSummary(db, user)) }) as const,
-    false,
-    expectedUserId,
-  );
+  return withNotesAccount(async (db, user, rights) => {
+    const kb = rights.canUseNotesScope("kb");
+    const table = rights.canUseNotesScope("table");
+    if (!kb && !table) return denied;
+    return { ok: true, owner: user, ...(await kbNotesSummary(db, user, { kb, table })) } as const;
+  }, expectedUserId);
 }
 
 export async function getTargetNotes(type: NoteType, id: string, expectedUserId?: string | null) {

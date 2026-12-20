@@ -6,16 +6,12 @@ import {
   type ChapterReadingAccess,
 } from "@/lib/chapter-reading/policy";
 import { subjectGroup } from "@/lib/subject-groups";
-import {
-  MAIN_COUNT_NOTE,
-  chapterCardCountText,
-  questionCountText,
-} from "@/lib/question-sets";
+import { MAIN_COUNT_NOTE } from "@/lib/question-sets";
 import { buttonClass } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 import { ContinueSubject } from "./ContinueSubject";
-import { ChapterAnsweredCount, ProgressMeter } from "./ProgressMeter";
+import { ChapterProgressRing, ProgressMeter } from "./ProgressMeter";
 
 interface ChapterGridProps {
   subject: Subject;
@@ -27,10 +23,10 @@ interface ChapterGridProps {
 }
 
 /**
- * 科目總覽 /subjects/[subjectId]（R4 版型）：
- * - 第一行：章號＋章名（左）、學校考試標記（右，有目標時）
- * - 第二行：本章題數（左）、已答題數（右，有資料時）
- * - 第三行：左「讀本章」（未放行顯示「看考點」）、右「看考題」，手機與電腦維持相同左右順序
+ * 科目總覽 /subjects/[subjectId]（12-20 定案）：
+ * - 左欄：第一行章號＋章名；第二行學校考試標記（無考試時留空並維持固定高度）
+ * - 右側：48px 進度圈垂直跨第一、二行（已登入顯示「已答 /總題」，未登入或關閉進度顯示「總題 題」）
+ * - 底部：左「讀本章」（未放行顯示「看考點」）、右「看考題」，手機與電腦維持相同左右順序
  * - 整張卡以左鈕作為延伸連結（stretched link，點空白處與章名皆＝讀本章／看考點），右鈕以 relative z-10 獨立可點，
  *   不巢狀 <a>，鍵盤 Tab 順序為「讀本章（或看考點）→ 看考題」，讀屏只念一次章名。
  *
@@ -97,31 +93,28 @@ export function ChapterGrid({
               aria-labelledby={headingId}
               data-chapter-card={c.id}
               data-reading-ready={hasReading ? "true" : "false"}
-              className="relative isolate flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors duration-(--dur-fast) hover:bg-hover"
+              className="relative isolate flex flex-col gap-3 rounded-card border border-line bg-card p-4 transition-colors duration-(--dur-fast) hover:bg-hover"
             >
-              {/* 第一行：章號＋章名（左）、考試標記（右，有學校目標時） */}
-              <div className="flex items-start justify-between gap-2">
-                <h2 id={headingId} className="flex min-w-0 flex-1 items-baseline gap-2">
-                  <span className="shrink-0 text-meta font-semibold text-subj-accent tabular-nums">
-                    {c.chapter_no}
-                  </span>
-                  <span className="min-w-0 text-ui font-semibold text-ink-strong">
-                    {c.title}
-                  </span>
-                </h2>
-                <SchoolPlanChapterBadge chapterId={c.id} />
+              {/* 上半部：左欄（第一行章號＋章名、第二行學校考試標記）＋右側 48px 進度圈跨兩行 */}
+              <div className="flex min-h-14 items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <h2 id={headingId} className="flex min-w-0 items-baseline gap-2">
+                    <span className="shrink-0 text-meta font-semibold text-subj-accent tabular-nums">
+                      {c.chapter_no}
+                    </span>
+                    <span className="min-w-0 text-ui font-semibold text-ink-strong">
+                      {c.title}
+                    </span>
+                  </h2>
+                  <div className="min-h-6">
+                    <SchoolPlanChapterBadge chapterId={c.id} />
+                  </div>
+                </div>
+                <ChapterProgressRing chapterId={c.id} total={count} />
               </div>
 
-              {/* 第二行：本章題數（左）、已答題數（右，有資料時） */}
-              <div className="flex items-baseline justify-between gap-2 text-meta text-ink-muted tabular-nums">
-                <span title={questionCountText("S2", count)}>
-                  {chapterCardCountText(count)}
-                </span>
-                <ChapterAnsweredCount chapterId={c.id} total={count} />
-              </div>
-
-              {/* 第三行：左「讀本章」（未放行改「看考點」）、右「看考題」，手機與電腦固定左右順序 */}
-              <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+              {/* 下半部：左「讀本章」（未放行改「看考點」）、右「看考題」，手機與電腦固定左右順序 */}
+              <div className="mt-auto flex items-center justify-between gap-2 pt-1">
                 {isDevPreviewReading ? (
                   <a
                     href={readHref}

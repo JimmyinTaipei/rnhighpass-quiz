@@ -19,7 +19,7 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
-import { Button } from "@/components/ui/primitives";
+import { Button, Notice } from "@/components/ui/primitives";
 import { keyStatus, subscribeKey } from "@/lib/ai/key-store";
 import { getChapterKbNoteTargets, getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
@@ -206,25 +206,26 @@ export function usePageNotes(type: Page["type"], id: string) {
 
 const PREVIEW_USAGE: Usage = { quota: 1_048_576, max: 8_192, bytes: 0, count: 0 };
 
-// 章節頁引用多篇知識庫段落，改以單次 D1 查詢取本人 kb 目標計數；DEV 預覽維持記憶體快取不打 D1。
+// 章節頁引用多篇知識庫段落與表格，改以單次 D1 查詢取本人 kb／table 目標計數；DEV 預覽維持記憶體快取不打 D1。
 export function useChapterKbNotes(preview: boolean) {
   const viewer = useViewer();
   const rights = permissions(viewer);
   const kb = !preview && (rights.canUseNotesScope("kb") || rights.showLogin("kb"));
+  const table = !preview && (rights.canUseNotesScope("table") || rights.showLogin("table"));
   const owner = preview ? "preview" : viewer.loading ? null : viewer.userId ?? "guest";
   const store = useMemo(
     () =>
       preview
         ? makeStore("preview", { state: "normal", notes: [], usage: PREVIEW_USAGE })
-        : owner && kb
+        : owner && (kb || table)
           ? makeStore(owner, undefined, { type: "chapter-kb" })
           : null,
-    [preview, owner, kb],
+    [preview, owner, kb, table],
   );
   useEffect(() => {
     if (!preview && store && store.owner !== "guest") void store.start().catch(() => {});
   }, [preview, store]);
-  return { store, kb: preview || kb };
+  return { store, kb: preview || kb, table: preview || table };
 }
 
 export function NotesProvider({ children, demo }: { children: ReactNode; demo?: Preview }) {
@@ -241,7 +242,7 @@ export function NotesProvider({ children, demo }: { children: ReactNode; demo?: 
   // 切帳號或換頁時丟掉快取，不重掛底下的作答元件
   const key = owner && owner + ":" + path;
   const store = useMemo(() => (owner && key ? makeStore(owner, demo) : null), [owner, key, demo]);
-  return <CommentCounts scope={path + ":" + viewer.userId + ":" + viewer.devMode}>
+  return <CommentCounts disabled={Boolean(demo)} scope={path + ":" + viewer.userId + ":" + viewer.devMode}>
     <Context.Provider value={store}>{children}</Context.Provider>
   </CommentCounts>;
 }
@@ -373,7 +374,15 @@ function Panels({
       )}
       {revealed && commentsOpened && commentUser !== undefined && (
         <div role="tabpanel" aria-labelledby={prefix + "-comments"} hidden={active !== "comments"}>
-          <QuestionComments key={commentUser ?? "guest"} target={id} source={question?.source_text ?? id} user={commentUser} active={active === "comments"} />
+          {store?.preview ? (
+            <div className="mt-3">
+              <Notice tone="warning">
+                DEV 預覽：正式開放後顯示本題留言，預覽模式不讀取也不寫入留言
+              </Notice>
+            </div>
+          ) : (
+            <QuestionComments key={commentUser ?? "guest"} target={id} source={question?.source_text ?? id} user={commentUser} active={active === "comments"} />
+          )}
         </div>
       )}
     </>

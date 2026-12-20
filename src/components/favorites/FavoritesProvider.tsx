@@ -345,3 +345,45 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
 export function useFavorites(): FavoritesContextValue | null {
   return useContext(FavoritesContext);
 }
+
+/** DEV 預覽專用：記憶體內收藏狀態，與正式站共用同一顆 FavoriteButton，不寫 Supabase 或 sessionStorage */
+export function PreviewFavoritesProvider({ children }: { children: React.ReactNode }) {
+  const [ids, setIds] = useState<Set<string>>(() => new Set());
+  const isFavorite = useCallback(
+    (id: string, kind: FavoriteKind = "question") => ids.has(favoriteKeyOf(id, kind)),
+    [ids],
+  );
+  const toggle = useCallback(
+    async (id: string, kind: FavoriteKind = "question", to?: boolean) => {
+      const key = favoriteKeyOf(id, kind);
+      setIds((prev) => {
+        const copy = new Set(prev);
+        const next = to ?? !copy.has(key);
+        if (next) copy.add(key);
+        else copy.delete(key);
+        return copy;
+      });
+      return null;
+    },
+    [],
+  );
+  const noopRefresh = useCallback(async () => {}, []);
+  const noopHydrate = useCallback(() => {}, []);
+
+  return (
+    <FavoritesContext.Provider
+      value={{
+        loggedIn: true,
+        isFavorite,
+        isPending: () => false,
+        count: (kind) => [...ids].filter((key) => key.startsWith(`${kind}:`)).length,
+        failedKinds: NO_FAVORITE_ERRORS,
+        toggle,
+        refresh: noopRefresh,
+        hydrate: noopHydrate,
+      }}
+    >
+      {children}
+    </FavoritesContext.Provider>
+  );
+}
