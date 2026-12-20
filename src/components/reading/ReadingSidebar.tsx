@@ -49,7 +49,6 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   const currentChapterId = pathChapterId ?? lastChapterId;
   const chapter = chapters.find((c) => c.id === currentChapterId);
   const subject = subjects.find((s) => s.id === chapter?.subject_id);
-  const currentChapterLabel = chapter ? `${chapter.chapter_no} ${chapter.title}` : "";
   const { activeId, activeSectionKey, activeItemId } = useTopicScrollSpy(pathname);
 
   // 返回鍵：有站內上一頁就回上一頁（例：從詳解的「也出現在其他章節」點進來，回那一題）；沒有才去該科的科目頁（12-10 使用者選定）。換章用取代，不累積紀錄
@@ -76,22 +75,42 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   if (!chapter || !subject) return null;
 
   // 放大鏡＋章名選單：放在捲動區外面（電腦版在 nav 上面、手機在抽屜標題下面），
-  // 選單展開時只有它自己一條捲軸，不會撐大目錄的捲動範圍（批次 33a-1）
-  const picker = paused ? <p className="px-2 py-2 font-semibold text-subj-ink">{currentChapterLabel}</p> : (
+  // 選單展開時只有它自己一條捲軸，不會撐大目錄的捲動範圍（批次 33a-1）。
+  // R7 第 10 項：讀本章（含 DEV 預覽）比照考題頁提供搜尋與切章下拉；預覽時不預取、不寫入本機提示或歷史狀態（DATA-2）。
+  const searchHref = `/search?subject=${encodeURIComponent(subject.id)}`;
+  const searchBtnClass = cn(
+    "flex size-9 shrink-0 items-center justify-center rounded-btn border border-line bg-card text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
+    FOCUS,
+  );
+  const picker = (
     <div className="flex items-start gap-1.5">
       {/* 21b #9：放大鏡在章名下拉鈕左邊；展開／收合兩顆鈕移回內容區 */}
-      <Link
-        href={`/search?subject=${encodeURIComponent(subject.id)}`}
-        title={`搜尋${subject.name}`}
-        aria-label={`搜尋${subject.name}`}
-        className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-btn border border-line bg-card text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
-          FOCUS,
-        )}
-      >
-        <Search size={16} aria-hidden />
-      </Link>
-      <ChapterPicker subjectId={subject.id} subjectName={subject.name} chapters={subjectChapters} currentId={chapter.id} />
+      {paused ? (
+        <a
+          href={searchHref}
+          title={`搜尋${subject.name}`}
+          aria-label={`搜尋${subject.name}`}
+          className={searchBtnClass}
+        >
+          <Search size={16} aria-hidden />
+        </a>
+      ) : (
+        <Link
+          href={searchHref}
+          title={`搜尋${subject.name}`}
+          aria-label={`搜尋${subject.name}`}
+          className={searchBtnClass}
+        >
+          <Search size={16} aria-hidden />
+        </Link>
+      )}
+      <ChapterPicker
+        subjectId={subject.id}
+        subjectName={subject.name}
+        chapters={subjectChapters}
+        currentId={chapter.id}
+        preview={paused}
+      />
     </div>
   );
 

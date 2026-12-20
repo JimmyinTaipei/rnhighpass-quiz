@@ -30,8 +30,8 @@ export function SittingRangeSelect({
   ));
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-ui">
-        <span className="w-10 shrink-0 font-medium text-ink-muted">範圍</span>
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-meta">
+        <span className="shrink-0 font-medium text-ink-muted">範圍</span>
         <NativeSelect
           aria-label="從哪一次"
           value={from}

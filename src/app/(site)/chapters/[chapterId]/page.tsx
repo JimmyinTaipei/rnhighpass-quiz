@@ -109,21 +109,20 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       const main = new Set(groups.flatMap(s => s.main)).size;
       const cross = new Set(groups.flatMap(s => s.cross)).size;
       const query = scopeQuery(filter, withCross);
-      const reader = <ChapterReader key={manifest.sourceDigest + query + preview} manifest={manifest} first={first}
+      const reader = <ChapterActionsProvider chapterId={chapter.id} hasMain={main > 0} crossCount={cross} from={filter.from} to={filter.to}>
+        <ChapterReader key={manifest.sourceDigest + query + preview} manifest={manifest} first={first}
           preview={preview} subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
-          title={chapter.chapter_no + " " + chapter.title} query={query}>
+          title={chapter.chapter_no + " " + chapter.title} query={query}
+          mainCount={main} crossCount={cross}
+          examActions={!preview ? <><ExportChapterPdf /><StartChapterQuiz variant="subject" /></> : undefined}>
           {chapterTrend && <ChapterTrendBar trend={chapterTrend} />}
           <SittingFilterBar sittings={sittings} shown={main + cross}
             label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
             effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
-            isNarrowed={isScopeNarrowerThan(filter, sittings)} />
-          <ChapterActionsProvider chapterId={chapter.id} hasMain={main > 0} crossCount={cross} from={filter.from} to={filter.to}>
-            <div className="-mt-3 mb-4 flex flex-wrap items-center justify-end gap-3">
-              <CrossChapterToggle />
-              {!preview && <><ExportChapterPdf /><StartChapterQuiz variant="soft" /></>}
-            </div>
-          </ChapterActionsProvider>
-        </ChapterReader>;
+            isNarrowed={isScopeNarrowerThan(filter, sittings)}
+            inlineTrailing={<CrossChapterToggle />} />
+        </ChapterReader>
+      </ChapterActionsProvider>;
       return preview ? <div data-group={group}>{reader}</div> :
         <RestoreOnBack data-group={group} path={"/chapters/" + chapter.id} data-legacy-chapter={chapter.id}>
           {reader}

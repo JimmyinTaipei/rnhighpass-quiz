@@ -145,8 +145,9 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
     return NextResponse.rewrite(new URL('/__not-found', request.url))
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const runtimeServerEnv = (key: string, buildFallback: string | undefined) => process.env[key] || buildFallback
+  const supabaseUrl = runtimeServerEnv('NEXT_PUBLIC_SUPABASE_URL', process.env.NEXT_PUBLIC_SUPABASE_URL)
+  const supabaseAnonKey = runtimeServerEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
 
   // Supabase 專案尚未設定(.env.local 空白)時：開發模式放行避免卡住本機開發，
   // 正式環境直接記錄錯誤並回 500，不靜默放行受保護頁面

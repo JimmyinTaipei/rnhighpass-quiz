@@ -287,9 +287,9 @@ function Group({
           >
             {!!i && !single && (
               <div className="group/heading mb-2 flex items-start justify-between gap-2">
-                <h3 className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1 text-body font-bold text-strong">
+                <h3 className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1 text-body font-bold text-subj-deep">
                   <span>
-                    <span className="mr-1 tabular-nums text-subj-deep">{topicNumber(1, i - 1)}</span>
+                    <span className="mr-1 tabular-nums">{topicNumber(1, i - 1)}</span>
                     {s.title}
                   </span>
                   <SectionCountPill
@@ -391,6 +391,9 @@ export function ChapterReader({
   first,
   title,
   query,
+  mainCount,
+  crossCount,
+  examActions,
   children,
   preview,
   subjectId,
@@ -403,6 +406,9 @@ export function ChapterReader({
   first: ReadingChunk;
   title: string;
   query: string;
+  mainCount: number;
+  crossCount: number;
+  examActions?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const viewer = useViewer();
@@ -507,7 +513,11 @@ export function ChapterReader({
 
   return (
     <ChapterToolsProvider preview={preview} passages={passages}>
-      <div data-chapter-reading-preview={preview ? "ready" : undefined} className="min-w-0">
+      <div
+        data-chapter-reading=""
+        data-chapter-reading-preview={preview ? "ready" : undefined}
+        className="min-w-0"
+      >
         {!preview && (
           <>
             <ChapterHash view="reading" />
@@ -539,14 +549,6 @@ export function ChapterReader({
               >
                 舊考點
               </Anchor>
-              <Anchor
-                {...(preview ? {} : { prefetch: false })}
-                href={"?view=quiz" + (query && "&" + query)}
-                className={buttonClass({ variant: "subject", size: "md" })}
-              >
-                <ListChecks size={15} aria-hidden />
-                看考題
-              </Anchor>
             </div>
           </div>
           <ChapterHeaderToolbar chapterId={m.chapterId} title={title} />
@@ -559,6 +561,37 @@ export function ChapterReader({
             </p>
           )}
           {children}
+          <section
+            aria-label="本章考題"
+            data-chapter-exam-box=""
+            className="mb-4 rounded-card border border-line bg-card p-4 md:border-0 md:bg-page"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <p className="flex items-baseline gap-1.5">
+                <span className="text-ui text-ink">本章考題</span>
+                <span className="text-display font-bold tabular-nums text-subj-deep">
+                  {mainCount.toLocaleString("zh-TW")}
+                </span>
+                <span className="text-ui text-ink">題</span>
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {examActions}
+                <Anchor
+                  {...(preview ? {} : { prefetch: false })}
+                  href={"?view=quiz" + (query && "&" + query)}
+                  className={buttonClass({ variant: "soft", size: "md" })}
+                >
+                  <ListChecks size={15} aria-hidden />
+                  看考題
+                </Anchor>
+              </div>
+            </div>
+            {crossCount > 0 && (
+              <p className="mt-1 text-meta text-ink-muted">
+                另有 {crossCount.toLocaleString("zh-TW")} 題跨章收錄
+              </p>
+            )}
+          </section>
         </header>
         <section
           id="cr-intro"

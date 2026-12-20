@@ -8,15 +8,21 @@ export interface CreateServerClientOptions {
   readOnly?: boolean
 }
 
+function runtimeServerEnv(key: string, buildFallback: string | undefined): string {
+  return process.env[key] || buildFallback!
+}
+
 // Server 端(Server Component / Route Handler)使用的 Supabase client。
 // setAll 包 try/catch:在 Server Component 裡呼叫會因為無法寫入 response 而丟錯,
 // 可以忽略——真正的 session 刷新交給 src/proxy.ts 處理。
 export async function createClient(options?: CreateServerClientOptions) {
   const cookieStore = await cookies()
+  const supabaseUrl = runtimeServerEnv('NEXT_PUBLIC_SUPABASE_URL', process.env.NEXT_PUBLIC_SUPABASE_URL)
+  const supabaseAnonKey = runtimeServerEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
 
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    supabaseUrl,
+    supabaseAnonKey,
     {
       global: options?.readOnly ? {
         fetch: (input, init) => {
