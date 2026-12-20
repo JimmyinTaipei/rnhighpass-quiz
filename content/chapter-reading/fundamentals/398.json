@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 398,
+  "version": 1,
+  "revision": "rev-398-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6041",
+      "parent": null,
+      "order": 1,
+      "natural_key": "體液的概述",
+      "title": "體液的概述",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6041-1",
+          "source": "fluid-electrolytes#compartments",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6041-2",
+          "source": "fluid-electrolytes#transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6041-3",
+          "source": "fluid-electrolytes#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7391",
+      "parent": "t-6041",
+      "order": 1,
+      "natural_key": "體液的概述>體液的種類與組成",
+      "title": "體液的種類與組成",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7391-1",
+          "source": "fluid-electrolytes#compartments",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6041-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7392",
+      "parent": "t-6041",
+      "order": 2,
+      "natural_key": "體液的概述>體液的平衡（水分與電解質的調節）",
+      "title": "體液的平衡（水分與電解質的調節）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7392-1",
+          "source": "fluid-electrolytes#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6041-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7393",
+      "parent": "t-6041",
+      "order": 3,
+      "natural_key": "體液的概述>體液輸送的方式（滲透、過濾、擴散、主動運輸）",
+      "title": "體液輸送的方式（滲透、過濾、擴散、主動運輸）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7393-1",
+          "source": "cell-structure-function#membrane-transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6042",
+      "parent": null,
+      "order": 2,
+      "natural_key": "體液不平衡之常見問題",
+      "title": "體液不平衡之常見問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6042-1",
+          "source": "fluid-electrolytes#volume-deficit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6042-2",
+          "source": "fluid-electrolytes#volume-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6042-3",
+          "source": "fluid-electrolytes#electrolytes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7394",
+      "parent": "t-6042",
+      "order": 1,
+      "natural_key": "體液不平衡之常見問題>體液不平衡之常見問題",
+      "title": "體液不平衡之常見問題",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7394-1",
+          "source": "fluid-electrolytes#electrolytes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6042-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6039",
+      "parent": null,
+      "order": 3,
+      "natural_key": "酸鹼平衡與其調節機轉",
+      "title": "酸鹼平衡與其調節機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6039-1",
+          "source": "abg#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6039-2",
+          "source": "abg#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7386",
+      "parent": "t-6039",
+      "order": 1,
+      "natural_key": "酸鹼平衡與其調節機轉>化學調節、生物調節、生理代謝（肺臟與腎臟排泄）",
+      "title": "化學調節、生物調節、生理代謝（肺臟與腎臟排泄）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7386-1",
+          "source": "abg#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6039-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6040",
+      "parent": null,
+      "order": 4,
+      "natural_key": "體液供給的護理過程",
+      "title": "體液供給的護理過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6040-1",
+          "source": "iv-therapy#fluid-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-2",
+          "source": "iv-therapy#solutions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-3",
+          "source": "iv-therapy#sites-equipment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-4",
+          "source": "iv-therapy#drip-rate",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-5",
+          "source": "iv-therapy#care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-6",
+          "source": "iv-therapy#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-7",
+          "source": "transfusion-reactions#before",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-8",
+          "source": "transfusion-reactions#during",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6040-9",
+          "source": "transfusion-reactions#reaction-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7387",
+      "parent": "t-6040",
+      "order": 1,
+      "natural_key": "體液供給的護理過程>護理評估",
+      "title": "護理評估",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7387-1",
+          "source": "iv-therapy#fluid-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6040-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7388",
+      "parent": "t-6040",
+      "order": 2,
+      "natural_key": "體液供給的護理過程>護理措施（一般護理原則、靜脈輸液處置設施、輸血的處置措施）",
+      "title": "護理措施（一般護理原則、靜脈輸液處置設施、輸血的處置措施）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7388-1",
+          "source": "iv-therapy#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6040-6"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7389",
+      "parent": "t-6040",
+      "order": 3,
+      "natural_key": "體液供給的護理過程>護理診斷與健康問題",
+      "title": "護理診斷與健康問題",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7390",
+      "parent": "t-6040",
+      "order": 4,
+      "natural_key": "體液供給的護理過程>護理評值",
+      "title": "護理評值",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

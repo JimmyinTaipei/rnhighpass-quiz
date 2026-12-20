@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 399,
+  "version": 1,
+  "revision": "rev-399-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6043",
+      "parent": null,
+      "order": 1,
+      "natural_key": "腸道排泄需要",
+      "title": "腸道排泄需要",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6043-1",
+          "source": "bowel-elimination#physiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6043-2",
+          "source": "bowel-elimination#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6043-3",
+          "source": "bowel-elimination#constipation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6043-4",
+          "source": "bowel-elimination#diarrhea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6043-5",
+          "source": "bowel-elimination#bowel-incontinence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6043-6",
+          "source": "bowel-elimination#enema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6043-7",
+          "source": "bowel-elimination#colonic-irrigation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7395",
+      "parent": "t-6043",
+      "order": 1,
+      "natural_key": "腸道排泄需要>腸道的解剖生理",
+      "title": "腸道的解剖生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7395-1",
+          "source": "bowel-elimination#motility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7396",
+      "parent": "t-6043",
+      "order": 2,
+      "natural_key": "腸道排泄需要>腸道排泄需要的護理過程（護理評估、護理診斷、護理措施）",
+      "title": "腸道排泄需要的護理過程（護理評估、護理診斷、護理措施）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7396-1",
+          "source": "bowel-elimination#constipation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6043-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7397",
+      "parent": "t-6043",
+      "order": 3,
+      "natural_key": "腸道排泄需要>特殊護理（便祕、腹瀉、排便失禁、栓劑使用、灌腸、結腸灌洗）",
+      "title": "特殊護理（便祕、腹瀉、排便失禁、栓劑使用、灌腸、結腸灌洗）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7397-1",
+          "source": "bowel-elimination#constipation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6043-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6044",
+      "parent": null,
+      "order": 2,
+      "natural_key": "泌尿道排泄需要",
+      "title": "泌尿道排泄需要",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6044-1",
+          "source": "urinary-elimination#physiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-2",
+          "source": "urinary-elimination#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-3",
+          "source": "urinary-elimination#retention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-4",
+          "source": "urinary-elimination#incontinence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-5",
+          "source": "urinary-elimination#bladder-training",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-6",
+          "source": "urinary-elimination#catheterization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-7",
+          "source": "urinary-elimination#bladder-irrigation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6044-8",
+          "source": "urinary-elimination#bladder-instillation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7398",
+      "parent": "t-6044",
+      "order": 1,
+      "natural_key": "泌尿道排泄需要>泌尿道的解剖生理與正常排尿作用",
+      "title": "泌尿道的解剖生理與正常排尿作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7398-1",
+          "source": "kidney-urinary-physiology#micturition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7399",
+      "parent": "t-6044",
+      "order": 2,
+      "natural_key": "泌尿道排泄需要>泌尿道排泄需要的護理過程（護理評估、護理診斷、護理措施）",
+      "title": "泌尿道排泄需要的護理過程（護理評估、護理診斷、護理措施）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7399-1",
+          "source": "urinary-elimination#incontinence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6044-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7400",
+      "parent": "t-6044",
+      "order": 3,
+      "natural_key": "泌尿道排泄需要>特殊護理（膀胱訓練、導尿法、膀胱灌洗法、膀胱滴藥）",
+      "title": "特殊護理（膀胱訓練、導尿法、膀胱灌洗法、膀胱滴藥）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7400-1",
+          "source": "urinary-elimination#bladder-irrigation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6044-7"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6045",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7401",
+      "parent": "t-6045",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

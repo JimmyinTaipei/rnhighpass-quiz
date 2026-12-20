@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 400,
+  "version": 1,
+  "revision": "rev-400-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6047",
+      "parent": null,
+      "order": 1,
+      "natural_key": "繃帶的運用",
+      "title": "繃帶的運用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6047-1",
+          "source": "bandaging#materials",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6047-2",
+          "source": "bandaging#techniques",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6047-3",
+          "source": "bandaging#arm-sling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7405",
+      "parent": "t-6047",
+      "order": 1,
+      "natural_key": "繃帶的運用>繃帶的定義及目的",
+      "title": "繃帶的定義及目的",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7405-1",
+          "source": "bandaging#materials",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6047-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7406",
+      "parent": "t-6047",
+      "order": 2,
+      "natural_key": "繃帶的運用>繃帶的種類（捲軸繃帶、套入式繃帶、三角巾）",
+      "title": "繃帶的種類（捲軸繃帶、套入式繃帶、三角巾）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7406-1",
+          "source": "bandaging#techniques",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6047-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6048",
+      "parent": null,
+      "order": 2,
+      "natural_key": "束帶的應用",
+      "title": "束帶的應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6048-1",
+          "source": "bandaging#triangle-binders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7407",
+      "parent": "t-6048",
+      "order": 1,
+      "natural_key": "束帶的應用>束帶的定義與目的",
+      "title": "束帶的定義與目的",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7407-1",
+          "source": "bandaging#triangle-binders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6048-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7408",
+      "parent": "t-6048",
+      "order": 2,
+      "natural_key": "束帶的應用>束帶的種類",
+      "title": "束帶的種類",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7408-1",
+          "source": "bandaging#triangle-binders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6048-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6046",
+      "parent": null,
+      "order": 3,
+      "natural_key": "繃帶、束帶包紮的護理過程應用",
+      "title": "繃帶、束帶包紮的護理過程應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6046-1",
+          "source": "bandaging#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7402",
+      "parent": "t-6046",
+      "order": 1,
+      "natural_key": "繃帶、束帶包紮的護理過程應用>護理診斷、護理目標與護理措施",
+      "title": "護理診斷、護理目標與護理措施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7402-1",
+          "source": "bandaging#before-during-after",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7403",
+      "parent": "t-6046",
+      "order": 2,
+      "natural_key": "繃帶、束帶包紮的護理過程應用>護理評估（循環狀況、皮膚狀況）",
+      "title": "護理評估（循環狀況、皮膚狀況）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7403-1",
+          "source": "bandaging#before-during-after",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7402-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7404",
+      "parent": "t-6046",
+      "order": 3,
+      "natural_key": "繃帶、束帶包紮的護理過程應用>護理評值",
+      "title": "護理評值",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7404-1",
+          "source": "bandaging#before-during-after",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7402-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6049",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7409",
+      "parent": "t-6049",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 387,
+  "version": 1,
+  "revision": "rev-387-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-5993",
+      "parent": null,
+      "order": 1,
+      "natural_key": "觀察",
+      "title": "觀察",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5993-1",
+          "source": "observation-communication#observation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7259",
+      "parent": "t-5993",
+      "order": 1,
+      "natural_key": "觀察>觀察的基本概念",
+      "title": "觀察的基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7259-1",
+          "source": "observation-communication#symptoms-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7260",
+      "parent": "t-5993",
+      "order": 2,
+      "natural_key": "觀察>護理師於觀察之角色要點",
+      "title": "護理師於觀察之角色要點",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5994",
+      "parent": null,
+      "order": 2,
+      "natural_key": "溝通",
+      "title": "溝通",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5994-1",
+          "source": "observation-communication#communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7261",
+      "parent": "t-5994",
+      "order": 1,
+      "natural_key": "溝通>溝通的基本概念與治療性溝通",
+      "title": "溝通的基本概念與治療性溝通",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7261-1",
+          "source": "observation-communication#non-therapeutic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7262",
+      "parent": "t-5994",
+      "order": 2,
+      "natural_key": "溝通>會談的目的、方式、原則與技巧",
+      "title": "會談的目的、方式、原則與技巧",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7262-1",
+          "source": "observation-communication#interview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7263",
+      "parent": "t-5994",
+      "order": 3,
+      "natural_key": "溝通>溝通模式（舒拉姆、伯農、伯恩溝通模式）",
+      "title": "溝通模式（舒拉姆、伯農、伯恩溝通模式）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7263-1",
+          "source": "observation-communication#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7264",
+      "parent": "t-5994",
+      "order": 4,
+      "natural_key": "溝通>溝通的途徑（語言溝通與非語言溝通）",
+      "title": "溝通的途徑（語言溝通與非語言溝通）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7264-1",
+          "source": "observation-communication#channels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7265",
+      "parent": "t-5994",
+      "order": 5,
+      "natural_key": "溝通>影響溝通的因素",
+      "title": "影響溝通的因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7265-1",
+          "source": "observation-communication#barriers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5995",
+      "parent": null,
+      "order": 3,
+      "natural_key": "專業性人際關係",
+      "title": "專業性人際關係",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5995-1",
+          "source": "observation-communication#professional-relationship",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7266",
+      "parent": "t-5995",
+      "order": 1,
+      "natural_key": "專業性人際關係>建立的過程及護理要點",
+      "title": "建立的過程及護理要點",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7266-1",
+          "source": "observation-communication#phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7267",
+      "parent": "t-5995",
+      "order": 2,
+      "natural_key": "專業性人際關係>專業性人際關係的特性",
+      "title": "專業性人際關係的特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7267-1",
+          "source": "observation-communication#vs-social",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7268",
+      "parent": "t-5995",
+      "order": 3,
+      "natural_key": "專業性人際關係>建立的要素",
+      "title": "建立的要素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7268-1",
+          "source": "observation-communication#elements",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5996",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7269",
+      "parent": "t-5996",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 388,
+  "version": 1,
+  "revision": "rev-388-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-5997",
+      "parent": null,
+      "order": 1,
+      "natural_key": "記錄的基本概念",
+      "title": "記錄的基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5997-1",
+          "source": "documentation-orders#purposes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5997-2",
+          "source": "documentation-orders#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7270",
+      "parent": "t-5997",
+      "order": 1,
+      "natural_key": "記錄的基本概念>記錄的原則與注意事項",
+      "title": "記錄的原則與注意事項",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7270-1",
+          "source": "documentation-orders#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5997-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7271",
+      "parent": "t-5997",
+      "order": 2,
+      "natural_key": "記錄的基本概念>記錄的意義與目的",
+      "title": "記錄的意義與目的",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7271-1",
+          "source": "documentation-orders#purposes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5997-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5998",
+      "parent": null,
+      "order": 2,
+      "natural_key": "護理記錄的方法",
+      "title": "護理記錄的方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5998-1",
+          "source": "documentation-orders#methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7272",
+      "parent": "t-5998",
+      "order": 1,
+      "natural_key": "護理記錄的方法>以問題為導向的記錄法",
+      "title": "以問題為導向的記錄法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7272-1",
+          "source": "documentation-orders#soapier",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7273",
+      "parent": "t-5998",
+      "order": 2,
+      "natural_key": "護理記錄的方法>護理焦點記錄法",
+      "title": "護理焦點記錄法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7273-1",
+          "source": "documentation-orders#dart",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7274",
+      "parent": "t-5998",
+      "order": 3,
+      "natural_key": "護理記錄的方法>傳統式的記錄",
+      "title": "傳統式的記錄",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7274-1",
+          "source": "documentation-orders#methods-compare",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5999",
+      "parent": null,
+      "order": 3,
+      "natural_key": "病歷的內容及保存",
+      "title": "病歷的內容及保存",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5999-1",
+          "source": "documentation-orders#record-contents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5999-2",
+          "source": "medical-records-consent#retention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5999-3",
+          "source": "nursing-information-systems#emr",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7275",
+      "parent": "t-5999",
+      "order": 1,
+      "natural_key": "病歷的內容及保存>病歷的內容（生命徵象記錄表、醫囑記錄、會診記錄、給藥記錄、護理評估、護理記錄、檢驗報告等）",
+      "title": "病歷的內容（生命徵象記錄表、醫囑記錄、會診記錄、給藥記錄、護理評估、護理記錄、檢驗報告等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7275-1",
+          "source": "documentation-orders#tpr-sheet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7276",
+      "parent": "t-5999",
+      "order": 2,
+      "natural_key": "病歷的內容及保存>病歷的保存",
+      "title": "病歷的保存",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7276-1",
+          "source": "medical-records-consent#retention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5999-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7277",
+      "parent": "t-5999",
+      "order": 3,
+      "natural_key": "病歷的內容及保存>電子病歷",
+      "title": "電子病歷",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7277-1",
+          "source": "nursing-information-systems#emr",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5999-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6000",
+      "parent": null,
+      "order": 4,
+      "natural_key": "醫囑",
+      "title": "醫囑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6000-1",
+          "source": "documentation-orders#orders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7278",
+      "parent": "t-6000",
+      "order": 1,
+      "natural_key": "醫囑>醫囑的分類及處理（長期醫囑、臨時醫囑、口頭或電話醫囑）",
+      "title": "醫囑的分類及處理（長期醫囑、臨時醫囑、口頭或電話醫囑）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7278-1",
+          "source": "documentation-orders#order-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7279",
+      "parent": "t-6000",
+      "order": 2,
+      "natural_key": "醫囑>醫學常用縮寫字",
+      "title": "醫學常用縮寫字",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7279-1",
+          "source": "documentation-orders#record-abbreviations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6001",
+      "parent": null,
+      "order": 5,
+      "natural_key": "護理交班報告",
+      "title": "護理交班報告",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6001-1",
+          "source": "documentation-orders#handoff",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7280",
+      "parent": "t-6001",
+      "order": 1,
+      "natural_key": "護理交班報告>護理交班報告",
+      "title": "護理交班報告",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7280-1",
+          "source": "documentation-orders#handoff",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6001-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

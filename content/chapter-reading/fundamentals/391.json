@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 391,
+  "version": 1,
+  "revision": "rev-391-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6009",
+      "parent": null,
+      "order": 1,
+      "natural_key": "舒適的重要性",
+      "title": "舒適的重要性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6009-1",
+          "source": "pain-management#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7303",
+      "parent": "t-6009",
+      "order": 1,
+      "natural_key": "舒適的重要性>影響舒適的因素",
+      "title": "影響舒適的因素",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7303-1",
+          "source": "pain-management#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6009-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7304",
+      "parent": "t-6009",
+      "order": 2,
+      "natural_key": "舒適的重要性>舒適的概念",
+      "title": "舒適的概念",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6010",
+      "parent": null,
+      "order": 2,
+      "natural_key": "身體清潔的重要性與清潔方法",
+      "title": "身體清潔的重要性與清潔方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6010-1",
+          "source": "hygiene-comfort-care#purpose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6010-2",
+          "source": "hygiene-comfort-care#oral-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6010-3",
+          "source": "hygiene-comfort-care#bathing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6010-4",
+          "source": "hygiene-comfort-care#back-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6010-5",
+          "source": "hygiene-comfort-care#nail-foot-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6010-6",
+          "source": "hygiene-comfort-care#perineal-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7305",
+      "parent": "t-6010",
+      "order": 1,
+      "natural_key": "身體清潔的重要性與清潔方法>口腔護理及方法",
+      "title": "口腔護理及方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7305-1",
+          "source": "hygiene-comfort-care#oral-solutions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7306",
+      "parent": "t-6010",
+      "order": 2,
+      "natural_key": "身體清潔的重要性與清潔方法>身體清潔的重要性",
+      "title": "身體清潔的重要性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7306-1",
+          "source": "hygiene-comfort-care#dressing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7307",
+      "parent": "t-6010",
+      "order": 3,
+      "natural_key": "身體清潔的重要性與清潔方法>皮膚護理",
+      "title": "皮膚護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7307-1",
+          "source": "hygiene-comfort-care#bed-bath",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7308",
+      "parent": "t-6010",
+      "order": 4,
+      "natural_key": "身體清潔的重要性與清潔方法>背部護理",
+      "title": "背部護理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7308-1",
+          "source": "hygiene-comfort-care#back-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6010-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7309",
+      "parent": "t-6010",
+      "order": 5,
+      "natural_key": "身體清潔的重要性與清潔方法>指甲護理及足部護理",
+      "title": "指甲護理及足部護理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7309-1",
+          "source": "hygiene-comfort-care#nail-foot-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6010-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7310",
+      "parent": "t-6010",
+      "order": 6,
+      "natural_key": "身體清潔的重要性與清潔方法>會陰護理",
+      "title": "會陰護理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7310-1",
+          "source": "hygiene-comfort-care#perineal-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6010-6"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7311",
+      "parent": "t-6010",
+      "order": 7,
+      "natural_key": "身體清潔的重要性與清潔方法>頭髮護理",
+      "title": "頭髮護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7311-1",
+          "source": "hygiene-comfort-care#hair-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6011",
+      "parent": null,
+      "order": 3,
+      "natural_key": "舒適姿勢與常見臥位",
+      "title": "舒適姿勢與常見臥位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6011-1",
+          "source": "positioning-body-mechanics#general-positions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6011-2",
+          "source": "positioning-body-mechanics#turning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6011-3",
+          "source": "positioning-body-mechanics#support-devices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7312",
+      "parent": "t-6011",
+      "order": 1,
+      "natural_key": "舒適姿勢與常見臥位>常見檢查臥位（辛氏臥姿、膝胸臥姿、屈膝仰臥姿、垂頭仰臥姿、膀胱截石術臥姿、截刀式臥姿）",
+      "title": "常見檢查臥位（辛氏臥姿、膝胸臥姿、屈膝仰臥姿、垂頭仰臥姿、膀胱截石術臥姿、截刀式臥姿）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7312-1",
+          "source": "positioning-body-mechanics#general-positions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6011-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7313",
+      "parent": "t-6011",
+      "order": 2,
+      "natural_key": "舒適姿勢與常見臥位>擺位及翻身",
+      "title": "擺位及翻身",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7313-1",
+          "source": "positioning-body-mechanics#turning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6011-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7314",
+      "parent": "t-6011",
+      "order": 3,
+      "natural_key": "舒適姿勢與常見臥位>一般臥位（站姿、仰臥姿、俯臥姿、側臥姿、坐臥姿）",
+      "title": "一般臥位（站姿、仰臥姿、俯臥姿、側臥姿、坐臥姿）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7314-1",
+          "source": "positioning-body-mechanics#general-positions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6011-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7315",
+      "parent": "t-6011",
+      "order": 4,
+      "natural_key": "舒適姿勢與常見臥位>支托物的使用",
+      "title": "支托物的使用",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7315-1",
+          "source": "positioning-body-mechanics#support-devices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6011-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6012",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7316",
+      "parent": "t-6012",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

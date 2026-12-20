@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 394,
+  "version": 1,
+  "revision": "rev-394-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6019",
+      "parent": null,
+      "order": 1,
+      "natural_key": "體溫",
+      "title": "體溫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6019-1",
+          "source": "body-temperature#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6019-2",
+          "source": "body-temperature#factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6019-3",
+          "source": "body-temperature#measurement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6019-4",
+          "source": "body-temperature#fever",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6019-5",
+          "source": "body-temperature#hypothermia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7334",
+      "parent": "t-6019",
+      "order": 1,
+      "natural_key": "體溫>正常與異常體溫",
+      "title": "正常與異常體溫",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7334-1",
+          "source": "body-temperature#hypothermia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6019-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7335",
+      "parent": "t-6019",
+      "order": 2,
+      "natural_key": "體溫>影響體溫的因素",
+      "title": "影響體溫的因素",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7335-1",
+          "source": "body-temperature#factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6019-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7336",
+      "parent": "t-6019",
+      "order": 3,
+      "natural_key": "體溫>體溫的調節",
+      "title": "體溫的調節",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7336-1",
+          "source": "body-temperature#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6019-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7337",
+      "parent": "t-6019",
+      "order": 4,
+      "natural_key": "體溫>測量體溫的方法及儀器",
+      "title": "測量體溫的方法及儀器",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7337-1",
+          "source": "body-temperature#measurement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6019-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6020",
+      "parent": null,
+      "order": 2,
+      "natural_key": "脈搏",
+      "title": "脈搏",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6020-1",
+          "source": "pulse-blood-pressure#pulse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7338",
+      "parent": "t-6020",
+      "order": 1,
+      "natural_key": "脈搏>脈搏的定義與特性（脈率、脈律、脈壓、脈量）",
+      "title": "脈搏的定義與特性（脈率、脈律、脈壓、脈量）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7338-1",
+          "source": "pulse-blood-pressure#abnormal-pulse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7339",
+      "parent": "t-6020",
+      "order": 2,
+      "natural_key": "脈搏>測量脈搏的部位及注意事項",
+      "title": "測量脈搏的部位及注意事項",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7339-1",
+          "source": "pulse-blood-pressure#pulse-technique",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6021",
+      "parent": null,
+      "order": 3,
+      "natural_key": "呼吸",
+      "title": "呼吸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6021-1",
+          "source": "respiratory-assessment#measurement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6021-2",
+          "source": "respiratory-assessment#factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6021-3",
+          "source": "respiratory-assessment#patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7340",
+      "parent": "t-6021",
+      "order": 1,
+      "natural_key": "呼吸>呼吸作用與特性",
+      "title": "呼吸作用與特性",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7340-1",
+          "source": "respiratory-assessment#patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6021-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7341",
+      "parent": "t-6021",
+      "order": 2,
+      "natural_key": "呼吸>呼吸的測量",
+      "title": "呼吸的測量",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7341-1",
+          "source": "respiratory-assessment#measurement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6021-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6023",
+      "parent": null,
+      "order": 4,
+      "natural_key": "血壓",
+      "title": "血壓",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6023-1",
+          "source": "pulse-blood-pressure#blood-pressure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7345",
+      "parent": "t-6023",
+      "order": 1,
+      "natural_key": "血壓>血壓的定義與特性",
+      "title": "血壓的定義與特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7345-1",
+          "source": "hypertension#influencing-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7346",
+      "parent": "t-6023",
+      "order": 2,
+      "natural_key": "血壓>血壓的測量設備與方式",
+      "title": "血壓的測量設備與方式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7346-1",
+          "source": "pulse-blood-pressure#bp-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7347",
+      "parent": "t-6023",
+      "order": 3,
+      "natural_key": "血壓>血壓測量的常見錯誤",
+      "title": "血壓測量的常見錯誤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7347-1",
+          "source": "pulse-blood-pressure#bp-errors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6022",
+      "parent": null,
+      "order": 5,
+      "natural_key": "氧氣治療與呼吸道清潔技術",
+      "title": "氧氣治療與呼吸道清潔技術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6022-1",
+          "source": "oxygen-therapy#devices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6022-2",
+          "source": "oxygen-therapy#steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6022-3",
+          "source": "oxygen-therapy#precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6022-4",
+          "source": "airway-clearance#aerosol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6022-5",
+          "source": "airway-clearance#chest-physiotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6022-6",
+          "source": "airway-clearance#suctioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7342",
+      "parent": "t-6022",
+      "order": 1,
+      "natural_key": "氧氣治療與呼吸道清潔技術>給氧裝置種類與濃度設定",
+      "title": "給氧裝置種類與濃度設定",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7342-1",
+          "source": "oxygen-therapy#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7343",
+      "parent": "t-6022",
+      "order": 2,
+      "natural_key": "氧氣治療與呼吸道清潔技術>抽痰技術與姿位引流",
+      "title": "抽痰技術與姿位引流",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7343-1",
+          "source": "airway-clearance#suction-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7344",
+      "parent": "t-6022",
+      "order": 3,
+      "natural_key": "氧氣治療與呼吸道清潔技術>噴霧治療",
+      "title": "噴霧治療",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7344-1",
+          "source": "airway-clearance#aerosol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6022-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6024",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7348",
+      "parent": "t-6024",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

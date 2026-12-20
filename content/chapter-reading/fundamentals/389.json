@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 389,
+  "version": 1,
+  "revision": "rev-389-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6002",
+      "parent": null,
+      "order": 1,
+      "natural_key": "感染的基本概念",
+      "title": "感染的基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6002-1",
+          "source": "infection-control#chain-of-infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7281",
+      "parent": "t-6002",
+      "order": 1,
+      "natural_key": "感染的基本概念>疾病傳染的模式（感染鏈）",
+      "title": "疾病傳染的模式（感染鏈）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7281-1",
+          "source": "infection-control#chain-of-infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6002-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7282",
+      "parent": "t-6002",
+      "order": 2,
+      "natural_key": "感染的基本概念>感染控制相關之名詞解釋",
+      "title": "感染控制相關之名詞解釋",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7282-1",
+          "source": "infection-control#chain-of-infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6002-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6003",
+      "parent": null,
+      "order": 2,
+      "natural_key": "醫療照護相關感染（院內感染）",
+      "title": "醫療照護相關感染（院內感染）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6003-1",
+          "source": "infection-control#hai",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6003-2",
+          "source": "infection-control#bundles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7283",
+      "parent": "t-6003",
+      "order": 1,
+      "natural_key": "醫療照護相關感染（院內感染）>醫療照護相關感染的基本概念",
+      "title": "醫療照護相關感染的基本概念",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7283-1",
+          "source": "infection-control#hai",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6003-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7284",
+      "parent": "t-6003",
+      "order": 2,
+      "natural_key": "醫療照護相關感染（院內感染）>醫療照護相關感染的種類",
+      "title": "醫療照護相關感染的種類",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7284-1",
+          "source": "infection-control#hai",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6003-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7285",
+      "parent": "t-6003",
+      "order": 3,
+      "natural_key": "醫療照護相關感染（院內感染）>醫療照護相關感染的預防",
+      "title": "醫療照護相關感染的預防",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7285-1",
+          "source": "infection-control#bundles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6003-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6004",
+      "parent": null,
+      "order": 3,
+      "natural_key": "控制醫療照護相關感染的方法",
+      "title": "控制醫療照護相關感染的方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6004-1",
+          "source": "infection-control#hand-hygiene",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-2",
+          "source": "infection-control#standard-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-3",
+          "source": "infection-control#transmission-based-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-4",
+          "source": "infection-control#ppe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-5",
+          "source": "asepsis-sterilization#sterile-field",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-6",
+          "source": "asepsis-sterilization#spaulding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-7",
+          "source": "asepsis-sterilization#physical-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6004-8",
+          "source": "asepsis-sterilization#chemical-disinfectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7286",
+      "parent": "t-6004",
+      "order": 1,
+      "natural_key": "控制醫療照護相關感染的方法>切斷傳染途徑（內科無菌技術、外科無菌技術）",
+      "title": "切斷傳染途徑（內科無菌技術、外科無菌技術）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7286-1",
+          "source": "asepsis-sterilization#sterile-field",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6004-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7287",
+      "parent": "t-6004",
+      "order": 2,
+      "natural_key": "控制醫療照護相關感染的方法>管制感染原（清潔法、消毒法、滅菌法）",
+      "title": "管制感染原（清潔法、消毒法、滅菌法）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7287-1",
+          "source": "asepsis-sterilization#chemical-disinfectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6004-8"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7288",
+      "parent": "t-6004",
+      "order": 3,
+      "natural_key": "控制醫療照護相關感染的方法>控制進入易感性宿主的門戶",
+      "title": "控制進入易感性宿主的門戶",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7288-1",
+          "source": "infection-control#protective-isolation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7289",
+      "parent": "t-6004",
+      "order": 4,
+      "natural_key": "控制醫療照護相關感染的方法>組合式照護",
+      "title": "組合式照護",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7289-1",
+          "source": "infection-control#bundles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6003-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7290",
+      "parent": "t-6004",
+      "order": 5,
+      "natural_key": "控制醫療照護相關感染的方法>清除或控制傳染窩",
+      "title": "清除或控制傳染窩",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7291",
+      "parent": "t-6004",
+      "order": 6,
+      "natural_key": "控制醫療照護相關感染的方法>增加個體的抵抗力",
+      "title": "增加個體的抵抗力",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7292",
+      "parent": "t-6004",
+      "order": 7,
+      "natural_key": "控制醫療照護相關感染的方法>控制離開傳染窩的門戶",
+      "title": "控制離開傳染窩的門戶",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7292-1",
+          "source": "infection-control#chain-of-infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6002-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6005",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7293",
+      "parent": "t-6005",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

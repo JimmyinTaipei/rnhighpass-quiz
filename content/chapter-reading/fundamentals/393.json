@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 393,
+  "version": 1,
+  "revision": "rev-393-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6016",
+      "parent": null,
+      "order": 1,
+      "natural_key": "休息與睡眠的基本概念",
+      "title": "休息與睡眠的基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6016-1",
+          "source": "sleep-rest#concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6016-2",
+          "source": "sleep-rest#sleep-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6016-3",
+          "source": "sleep-rest#factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7325",
+      "parent": "t-6016",
+      "order": 1,
+      "natural_key": "休息與睡眠的基本概念>睡眠之神經生理學與影響因素",
+      "title": "睡眠之神經生理學與影響因素",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7325-1",
+          "source": "sleep-rest#sleep-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6016-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7326",
+      "parent": "t-6016",
+      "order": 2,
+      "natural_key": "休息與睡眠的基本概念>休息",
+      "title": "休息",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7326-1",
+          "source": "sleep-rest#concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6016-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6018",
+      "parent": null,
+      "order": 2,
+      "natural_key": "睡眠紊亂／障礙常見的型態",
+      "title": "睡眠紊亂／障礙常見的型態",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6018-1",
+          "source": "sleep-rest#sleep-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7331",
+      "parent": "t-6018",
+      "order": 1,
+      "natural_key": "睡眠紊亂／障礙常見的型態>失眠",
+      "title": "失眠",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7331-1",
+          "source": "sleep-rest#insomnia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7332",
+      "parent": "t-6018",
+      "order": 2,
+      "natural_key": "睡眠紊亂／障礙常見的型態>睡眠呼吸中止症",
+      "title": "睡眠呼吸中止症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7332-1",
+          "source": "sleep-rest#hypersomnia-deprivation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7333",
+      "parent": "t-6018",
+      "order": 3,
+      "natural_key": "睡眠紊亂／障礙常見的型態>嗜睡",
+      "title": "嗜睡",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7333-1",
+          "source": "sleep-rest#hypersomnia-deprivation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7332-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6017",
+      "parent": null,
+      "order": 3,
+      "natural_key": "滿足睡眠需要的護理過程",
+      "title": "滿足睡眠需要的護理過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6017-1",
+          "source": "sleep-rest#interventions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7327",
+      "parent": "t-6017",
+      "order": 1,
+      "natural_key": "滿足睡眠需要的護理過程>護理措施（保持良好睡眠習慣、控制環境原則、藥物治療、提供身體舒適）",
+      "title": "護理措施（保持良好睡眠習慣、控制環境原則、藥物治療、提供身體舒適）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7327-1",
+          "source": "sleep-rest#measures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7328",
+      "parent": "t-6017",
+      "order": 2,
+      "natural_key": "滿足睡眠需要的護理過程>護理評估（資料收集、睡眠障礙症狀評估、睡眠剝削行為反應評估）",
+      "title": "護理評估（資料收集、睡眠障礙症狀評估、睡眠剝削行為反應評估）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7328-1",
+          "source": "sleep-rest#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7329",
+      "parent": "t-6017",
+      "order": 3,
+      "natural_key": "滿足睡眠需要的護理過程>護理診斷與健康問題",
+      "title": "護理診斷與健康問題",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7330",
+      "parent": "t-6017",
+      "order": 4,
+      "natural_key": "滿足睡眠需要的護理過程>護理評值",
+      "title": "護理評值",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

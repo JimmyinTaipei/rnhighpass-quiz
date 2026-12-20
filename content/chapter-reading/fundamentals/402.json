@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 402,
+  "version": 1,
+  "revision": "rev-402-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6055",
+      "parent": null,
+      "order": 1,
+      "natural_key": "入院病人護理",
+      "title": "入院病人護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6055-1",
+          "source": "admission-discharge-specimens#admission",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7419",
+      "parent": "t-6055",
+      "order": 1,
+      "natural_key": "入院病人護理>病房護理人員的職責",
+      "title": "病房護理人員的職責",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7419-1",
+          "source": "admission-discharge-specimens#admission-duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7420",
+      "parent": "t-6055",
+      "order": 2,
+      "natural_key": "入院病人護理>入院方式與入院程序",
+      "title": "入院方式與入院程序",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7420-1",
+          "source": "admission-discharge-specimens#admission-duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7419-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7421",
+      "parent": "t-6055",
+      "order": 3,
+      "natural_key": "入院病人護理>病人入院時的心理狀況",
+      "title": "病人入院時的心理狀況",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7421-1",
+          "source": "admission-discharge-specimens#admission-psychology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6056",
+      "parent": null,
+      "order": 2,
+      "natural_key": "轉出與出院病人護理",
+      "title": "轉出與出院病人護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6056-1",
+          "source": "admission-discharge-specimens#discharge",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7422",
+      "parent": "t-6056",
+      "order": 1,
+      "natural_key": "轉出與出院病人護理>出院計畫與病房護理人員的職責",
+      "title": "出院計畫與病房護理人員的職責",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7422-1",
+          "source": "admission-discharge-specimens#discharge-planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7423",
+      "parent": "t-6056",
+      "order": 2,
+      "natural_key": "轉出與出院病人護理>出院方式",
+      "title": "出院方式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7423-1",
+          "source": "admission-discharge-specimens#discharge-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7424",
+      "parent": "t-6056",
+      "order": 3,
+      "natural_key": "轉出與出院病人護理>轉出",
+      "title": "轉出",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7424-1",
+          "source": "admission-discharge-specimens#discharge-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7423-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7425",
+      "parent": "t-6056",
+      "order": 4,
+      "natural_key": "轉出與出院病人護理>病人出院時的情緒反應",
+      "title": "病人出院時的情緒反應",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6057",
+      "parent": null,
+      "order": 3,
+      "natural_key": "入院之常規檢體收集",
+      "title": "入院之常規檢體收集",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6057-1",
+          "source": "admission-discharge-specimens#specimens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6057-2",
+          "source": "admission-discharge-specimens#venipuncture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6057-3",
+          "source": "urinalysis#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6057-4",
+          "source": "culture-and-sensitivity#urine-culture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6057-5",
+          "source": "culture-and-sensitivity#sputum-culture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6057-6",
+          "source": "culture-and-sensitivity#stool",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6057-7",
+          "source": "abg#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7426",
+      "parent": "t-6057",
+      "order": 1,
+      "natural_key": "入院之常規檢體收集>特殊檢體收集與穿刺檢查護理",
+      "title": "特殊檢體收集與穿刺檢查護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7426-1",
+          "source": "admission-discharge-specimens#specimen-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7427",
+      "parent": "t-6057",
+      "order": 2,
+      "natural_key": "入院之常規檢體收集>靜脈血液檢體收集法",
+      "title": "靜脈血液檢體收集法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7427-1",
+          "source": "admission-discharge-specimens#venipuncture-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7428",
+      "parent": "t-6057",
+      "order": 3,
+      "natural_key": "入院之常規檢體收集>尿液檢體收集法（含培養、24小時尿液檢體收集）",
+      "title": "尿液檢體收集法（含培養、24小時尿液檢體收集）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7428-1",
+          "source": "culture-and-sensitivity#urine-culture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6057-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7429",
+      "parent": "t-6057",
+      "order": 4,
+      "natural_key": "入院之常規檢體收集>痰液檢體收集法",
+      "title": "痰液檢體收集法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7429-1",
+          "source": "culture-and-sensitivity#sputum-culture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6057-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7430",
+      "parent": "t-6057",
+      "order": 5,
+      "natural_key": "入院之常規檢體收集>糞便檢體收集法",
+      "title": "糞便檢體收集法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7430-1",
+          "source": "culture-and-sensitivity#stool",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6057-6"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7431",
+      "parent": "t-6057",
+      "order": 6,
+      "natural_key": "入院之常規檢體收集>動脈血液檢體收集法",
+      "title": "動脈血液檢體收集法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7431-1",
+          "source": "abg#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6057-7"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

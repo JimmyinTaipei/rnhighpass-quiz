@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 386,
+  "version": 1,
+  "revision": "rev-386-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-5989",
+      "parent": null,
+      "order": 1,
+      "natural_key": "醫療環境的控制",
+      "title": "醫療環境的控制",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5989-1",
+          "source": "patient-safety-environment#comfort",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5989-2",
+          "source": "patient-safety-environment#injury-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5989-3",
+          "source": "patient-safety-environment#falls",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5989-4",
+          "source": "patient-safety-environment#fire",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5989-5",
+          "source": "patient-safety-environment#medical-waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7250",
+      "parent": "t-5989",
+      "order": 1,
+      "natural_key": "醫療環境的控制>安全環境的維護（跌倒、火災、燙傷、觸電、給錯藥物、放射線傷害、地震、病人安全通報）",
+      "title": "安全環境的維護（跌倒、火災、燙傷、觸電、給錯藥物、放射線傷害、地震、病人安全通報）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7250-1",
+          "source": "patient-safety-environment#injury-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5989-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7251",
+      "parent": "t-5989",
+      "order": 2,
+      "natural_key": "醫療環境的控制>舒適環境的維護（溫度、溼度、光線、通風、音量、布置）",
+      "title": "舒適環境的維護（溫度、溼度、光線、通風、音量、布置）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7251-1",
+          "source": "patient-safety-environment#comfort",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5989-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7252",
+      "parent": "t-5989",
+      "order": 3,
+      "natural_key": "醫療環境的控制>醫療廢棄物處理",
+      "title": "醫療廢棄物處理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7252-1",
+          "source": "patient-safety-environment#medical-waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5989-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5990",
+      "parent": null,
+      "order": 2,
+      "natural_key": "護理技術之概念",
+      "title": "護理技術之概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5990-1",
+          "source": "nursing-process#implementation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5990-2",
+          "source": "asepsis-sterilization#medical-surgical-asepsis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7253",
+      "parent": "t-5990",
+      "order": 1,
+      "natural_key": "護理技術之概念>執行護理技術需具備的知識與技能",
+      "title": "執行護理技術需具備的知識與技能",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7253-1",
+          "source": "asepsis-sterilization#medical-surgical-asepsis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5990-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7254",
+      "parent": "t-5990",
+      "order": 2,
+      "natural_key": "護理技術之概念>執行護理技術的目標",
+      "title": "執行護理技術的目標",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7255",
+      "parent": "t-5990",
+      "order": 3,
+      "natural_key": "護理技術之概念>執行護理技術的學理考量",
+      "title": "執行護理技術的學理考量",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5991",
+      "parent": null,
+      "order": 3,
+      "natural_key": "病人的環境－病人單位",
+      "title": "病人的環境－病人單位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5991-1",
+          "source": "patient-safety-environment#patient-unit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7256",
+      "parent": "t-5991",
+      "order": 1,
+      "natural_key": "病人的環境－病人單位>病人單位的基本設備",
+      "title": "病人單位的基本設備",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7256-1",
+          "source": "patient-safety-environment#patient-unit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5991-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7257",
+      "parent": "t-5991",
+      "order": 2,
+      "natural_key": "病人的環境－病人單位>鋪床原則與方法",
+      "title": "鋪床原則與方法",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5992",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7258",
+      "parent": "t-5992",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

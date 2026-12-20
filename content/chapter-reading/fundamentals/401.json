@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 401,
+  "version": 1,
+  "revision": "rev-401-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6050",
+      "parent": null,
+      "order": 1,
+      "natural_key": "瀕死與死亡的定義",
+      "title": "瀕死與死亡的定義",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6050-1",
+          "source": "end-of-life-care#palliative-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6050-2",
+          "source": "end-of-life-care#brain-death",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7410",
+      "parent": "t-6050",
+      "order": 1,
+      "natural_key": "瀕死與死亡的定義>瀕死與死亡的定義",
+      "title": "瀕死與死亡的定義",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7410-1",
+          "source": "end-of-life-care#brain-death",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6050-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6051",
+      "parent": null,
+      "order": 2,
+      "natural_key": "臨終病人之生、心理變化與護理",
+      "title": "臨終病人之生、心理變化與護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6051-1",
+          "source": "end-of-life-care#physical-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6051-2",
+          "source": "end-of-life-care#psychological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6051-3",
+          "source": "end-of-life-care#grief",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7411",
+      "parent": "t-6051",
+      "order": 1,
+      "natural_key": "臨終病人之生、心理變化與護理>生理變化與護理措施（中樞神經、呼吸、循環、感官、肌肉皮膚、腸胃泌尿系統）",
+      "title": "生理變化與護理措施（中樞神經、呼吸、循環、感官、肌肉皮膚、腸胃泌尿系統）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7411-1",
+          "source": "end-of-life-care#physical-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6051-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7412",
+      "parent": "t-6051",
+      "order": 2,
+      "natural_key": "臨終病人之生、心理變化與護理>心理變化與護理措施",
+      "title": "心理變化與護理措施",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7412-1",
+          "source": "end-of-life-care#grief",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6051-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6052",
+      "parent": null,
+      "order": 3,
+      "natural_key": "臨終病人之護理",
+      "title": "臨終病人之護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6052-1",
+          "source": "end-of-life-care#law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6052-2",
+          "source": "end-of-life-care#last-days",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7413",
+      "parent": "t-6052",
+      "order": 1,
+      "natural_key": "臨終病人之護理>安寧與緩和療護（定義、安寧緩和醫療條例、病人自主權利法）",
+      "title": "安寧與緩和療護（定義、安寧緩和醫療條例、病人自主權利法）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7413-1",
+          "source": "end-of-life-care#last-days",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6052-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7414",
+      "parent": "t-6052",
+      "order": 2,
+      "natural_key": "臨終病人之護理>臨終病人的護理過程",
+      "title": "臨終病人的護理過程",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7414-1",
+          "source": "end-of-life-care#last-days",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6052-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6053",
+      "parent": null,
+      "order": 4,
+      "natural_key": "護理人員本身對死亡的反應",
+      "title": "護理人員本身對死亡的反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6053-1",
+          "source": "end-of-life-care#nurse-self-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7415",
+      "parent": "t-6053",
+      "order": 1,
+      "natural_key": "護理人員本身對死亡的反應>護理人員的因應策略",
+      "title": "護理人員的因應策略",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7415-1",
+          "source": "end-of-life-care#nurse-self-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6053-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7416",
+      "parent": "t-6053",
+      "order": 2,
+      "natural_key": "護理人員本身對死亡的反應>護理人員的壓力源",
+      "title": "護理人員的壓力源",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6054",
+      "parent": null,
+      "order": 5,
+      "natural_key": "遺體護理",
+      "title": "遺體護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6054-1",
+          "source": "end-of-life-care#postmortem-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6054-2",
+          "source": "end-of-life-care#postmortem-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7417",
+      "parent": "t-6054",
+      "order": 1,
+      "natural_key": "遺體護理>遺體護理的方法與注意事項",
+      "title": "遺體護理的方法與注意事項",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7417-1",
+          "source": "end-of-life-care#postmortem-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6054-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7418",
+      "parent": "t-6054",
+      "order": 2,
+      "natural_key": "遺體護理>死亡後遺體的變化",
+      "title": "死亡後遺體的變化",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7418-1",
+          "source": "end-of-life-care#postmortem-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6054-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

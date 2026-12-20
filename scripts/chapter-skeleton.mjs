@@ -1,3 +1,5 @@
+import { visit } from "unist-util-visit";
+import { toString } from "hast-util-to-string";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,7 +34,8 @@ export function notes(chapter, sheet, analysis) {
     if (child) hits.set(parent + ">" + child[1], refs(line));
   }
   const strengthen = page?.match(/^補強候選　(.+)$/m)?.[1] ?? "";
-  for (const title of strengthen.split(/、(?![^（）]*）)/).filter(Boolean)) {
+  for (const entry of strengthen.split(/、(?![^（）]*）)(?![^「」]*」)/).filter(Boolean)) {
+    const title = entry.replace(/^「(.+)」$/, "$1");
     advice.set(title, { ...advice.get(title), action: "補" });
   }
   return { plan, hits, advice };
@@ -110,6 +113,77 @@ export function skeleton(chapter, bank, index, mapping, { plan, hits, advice }, 
   return { data, gaps };
 }
 
+function independent(q) {
+  const text = [q.stem, q.option_a, q.option_b, q.option_c, q.option_d].join("|").replace(/\s/g, "");
+  const figure = /如圖|下圖|附圖|圖示|圖中|上圖|圖所示|圖[一二三四五1-9]|見圖|圖表如下|!\[/;
+  const previous = /承上|承前|續上|續前|前一?題|上一?題|\(#\d+-\d+_/;
+  const context = /(?:^|[|])(?:根據|依據|依|同)?(?:上述|前述|以上|上列|前一)(?:個案|情境|案例|病人|資料|病例)/;
+  return !q.images?.length && !figure.test(text) && !previous.test(text) && !context.test(text);
+}
+
+// 只列實際表列的行首，方便編輯回到原段驗明。命中詞不等於答案依據。
+function tableRows(section) {
+  const rows = [];
+  visit(section.content, "element", node => {
+    if (node.tagName !== "tr" || !node.children.some(n => n.tagName === "td")) return;
+    const cell = node.children.find(n => ["td", "th"].includes(n.tagName));
+    rows.push(toString(cell).trim());
+  });
+  return rows;
+}
+
+export function inspectReading(sections, bank, resolve, practice = false) {
+  const items = sections.flatMap(s => s.items.filter(i => !i.sharedAt));
+  const direct = new Map(items.map(i => [i.source, i]));
+  const warnings = [], candidates = [];
+  const expanded = new Map();
+  function walk(source, section, owner) {
+    if (owner.includeChildren || source === owner.source) expanded.get(owner.source).push([source, section]);
+    if (source !== owner.source && direct.has(source)) {
+      warnings.push(owner.readingItemId + " " + owner.source + " includeChildren=" + owner.includeChildren +
+        (owner.includeChildren ? " 子樹重疊 " : " 開啟後子樹將重疊 ") + direct.get(source).readingItemId + " " + source);
+    }
+    for (const child of section.children) {
+      if (!["questions", "exam-points"].includes(child.id))
+        walk(source.split("#")[0] + "#" + child.id, child, owner);
+    }
+  }
+  for (const item of items) {
+    expanded.set(item.source, []);
+    walk(item.source, resolve(item.source).section, item);
+  }
+  if (!practice) return { warnings, candidates };
+
+  const tables = new Map([...expanded].map(([key, parts]) => [key,
+    parts.flatMap(([source, section]) => tableRows(section).map(label => ({ source, label })))
+  ]));
+  const questions = new Map(bank.questions.map(q => [q.id, q]));
+  const selected = new Set(sections.flatMap(s => s.practiceIds));
+  const byKey = new Map(bank.topics.map(t => [t.natural_key, t]));
+  // 子節先取，避免父節包含子節題號而重列。
+  for (const s of [...sections].sort((a,b) => Number(!a.parent) - Number(!b.parent))) {
+    const counts = bank.counts.get(byKey.get(s.natural_key).id);
+    if (s.coverage === "practice-only") continue;
+    const refs = unique([...s.items, ...(sections.find(p => p.key === s.parent)?.items ?? [])].map(i => i.source));
+    for (const id of [...counts.main, ...counts.cross]) {
+      const q = questions.get(id);
+      if (selected.has(id) || !independent(q)) continue;
+      selected.add(id);
+      const keywords = q.key_point || q.explanation_text?.split("\n")[0] || q.correct_reason || "";
+      const reason = keywords + (q.correct_reason ?? "");
+      const rows = [];
+      for (const ref of refs) {
+        for (const { source, label } of tables.get(ref) ?? []) {
+          const terms = label.split(/[、（）()/／，：\s]+/).filter(t => t.length >= 2);
+          if (terms.some(t => reason.includes(t))) rows.push(source + " › " + label);
+        }
+      }
+      candidates.push({ nk: s.natural_key, id, keywords, rows: unique(rows) });
+    }
+  }
+  return { warnings, candidates };
+}
+
 export function saveDraft(dir, data) {
   mkdirSync(dir, { recursive: true });
   const path = join(dir, data.chapterId + ".json");
@@ -124,7 +198,7 @@ export function saveDraft(dir, data) {
   console.log(data.chapterId, "新增骨架");
 }
 
-export function run(subject, sheetPath, dry = false) {
+export function run(subject, sheetPath, dry = false, { report = false, practice = false } = {}) {
   const { meta, catalog, warnings } = collect(project);
   const chapters = meta.chapters.filter(c => c.subject_id === subject).sort(byOrder);
   assert(chapters.length, "請指定 meta.json 的 subject_id，例如 06_行政");
@@ -135,7 +209,7 @@ export function run(subject, sheetPath, dry = false) {
     JSON.parse(read(join(project, "src/data/knowledge/question-slots.json"))),
     JSON.parse(read(join(project, "src/data/knowledge/question-map.json"))), index);
   const analysis = read(join(project, "docs/specs/章節閱讀-分析-astra-2026-12-19.md"));
-  const defaultSheet = join(project, "../工作文件/基護與行政-26章定案審閱單-2026-12-20.md");
+  const defaultSheet = join(project, "../工作文件", subject === "10_精神" ? "精神-13章審閱單-2026-12-20.md" : "基護與行政-26章定案審閱單-2026-12-20.md");
   const sheet = sheetPath ? read(sheetPath) : existsSync(defaultSheet) ? read(defaultSheet) : "";
   const dir = join(project, "content/chapter-reading", folder(subject));
   const rows = [], drafts = [];
@@ -157,6 +231,9 @@ export function run(subject, sheetPath, dry = false) {
       };
     });
     compile(data, chapter, dir, catalog);
+    const review = inspectReading(current, bank, catalog.resolve, practice);
+    for (const message of review.warnings) console.warn(chapter.id, message);
+    for (const c of review.candidates) console.log(chapter.id, c.nk, c.id, c.keywords || "無考點", c.rows.join("、") || "表列待核");
     drafts.push(data);
     total += open.length;
     rows.push("", "## " + chapter.chapter_no + " " + chapter.title + "（" + chapter.id + "）",
@@ -171,8 +248,10 @@ export function run(subject, sheetPath, dry = false) {
   }
   const summary = subject + " 共 " + chapters.length + " 章，候選缺口 " + total + " 節";
   console.log(summary);
-  if (dry) return;
-  for (const data of drafts) saveDraft(dir, data);
+  if (dry && !report) return;
+  if (!dry && !report) {
+    for (const data of drafts) saveDraft(dir, data);
+  }
   const reports = join(project, "docs/specs/reports");
   mkdirSync(reports, { recursive: true });
   writeFileSync(join(reports, "chapter-gaps-" + folder(subject) + ".md"), [
@@ -181,7 +260,11 @@ export function run(subject, sheetPath, dry = false) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2).filter(a => a !== "--dry-run");
-  assert(args.length <= 2, "用法：node scripts/chapter-skeleton.mjs 科目id [審閱單路徑] [--dry-run]");
-  run(args[0], args[1], process.argv.includes("--dry-run"));
+  const flags = new Set(["--dry-run", "--report", "--practice"]);
+  const args = process.argv.slice(2).filter(a => !flags.has(a));
+  assert(args.length <= 2 && !args.some(a => a.startsWith("--")),
+    "用法：node scripts/chapter-skeleton.mjs 科目id [審閱單路徑] [--dry-run] [--report] [--practice]");
+  run(args[0], args[1], process.argv.includes("--dry-run"), {
+    report: process.argv.includes("--report"), practice: process.argv.includes("--practice")
+  });
 }
