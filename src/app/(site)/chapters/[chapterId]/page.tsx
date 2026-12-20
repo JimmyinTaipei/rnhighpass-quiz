@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight } from "lucide-react";
+import { Badge, Card, EmptyState, LinkButton, Notice } from "@/components/ui/primitives";
+import {
+  chapterPreviewHref,
+  getChapterReadingAccess,
+  resolveChapterReadingRoute,
+} from "@/lib/chapter-reading/access";
 import { ChapterMap } from "@/components/reading/ChapterMap";
 import { TopicHashOpener } from "@/components/reading/ReadingControls";
 import { numberTopics } from "@/lib/topic-number";
@@ -72,8 +78,70 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   // 側邊欄(科目切換 + Ch 列表 + 節點樹)在 chapters/layout.tsx 與 @tree slot，
   // 這一頁只負責右欄內容，所以不再查 subjects / siblingChapters / 章節計數。
-  const [subject, topics, chapterTrend, user, devMode, globalScope] = await Promise.all([
+  // 存取判定集中在 getChapterReadingAccess（同請求與 @tree 共用快取；無 devmode cookie 不查 admins 表）。
+  const [subject, readingAccess] = await Promise.all([
     getSubject(chapter.subject_id),
+    getChapterReadingAccess(chapterIdNum),
+  ]);
+  const routeDecision = resolveChapterReadingRoute(readingAccess, searchParams);
+  const mapData = chapterMapFor(chapter.full_title);
+  const group = subject ? subjectGroup(subject) : undefined;
+
+  if (routeDecision.isPreviewActive) {
+    return (
+      <div
+        data-group={group}
+        data-chapter-reading-preview="empty"
+        className="min-w-0 space-y-6"
+      >
+        <div className="space-y-1.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
+              <BookOpen className="shrink-0 text-subj-accent" />
+              {chapter.chapter_no} {chapter.title}
+            </h1>
+            <Badge tone="warning">DEV 預覽・不記錄</Badge>
+          </div>
+          {subject && (
+            <p className="text-ui text-ink-muted">
+              科目・
+              <Link href={`/subjects/${encodeURIComponent(chapter.subject_id)}`} className="hover:text-subj-deep">
+                <span className="hidden @4xl:inline">{SUBJECT_DISPLAY_NAMES[subject.id] ?? subject.name}</span>
+                <span className="@4xl:hidden">{subject.name}</span>
+              </Link>
+            </p>
+          )}
+        </div>
+
+        <Notice tone="warning">
+          管理者 DEV 預看模式（狀態：未打包・不記錄）。此畫面不讀取草稿，也不寫入續讀、作答、收藏、筆記、留言或 AI
+        </Notice>
+
+        <Card padding="none">
+          <EmptyState
+            icon={BookOpen}
+            title="尚無預覽稿"
+            action={
+              <>
+                {mapData && (
+                  <LinkButton href={`/chapters/${chapter.id}?view=map`} variant="gray">
+                    看考點總覽
+                  </LinkButton>
+                )}
+                <LinkButton href={`/chapters/${chapter.id}?view=quiz`} variant="soft">
+                  看考題
+                </LinkButton>
+              </>
+            }
+          >
+            本章尚未打包可預看的章節閱讀稿，請返回既有考點或題目檢視
+          </EmptyState>
+        </Card>
+      </div>
+    );
+  }
+
+  const [topics, chapterTrend, user, devMode, globalScope] = await Promise.all([
     getTopics(chapterIdNum),
     getChapterTrend(chapterIdNum),
     getCurrentUser(),
@@ -141,7 +209,6 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     : chapterCountText(questions.length, crossQuestions.length);
   const visibleTopics = content.tree.filter(hasContent);
 
-  const mapData = chapterMapFor(chapter.full_title);
   const topicKnowledge = topicKnowledgeFor(chapter.full_title);
   const defaultView = mapData?.fullyCovered ? "map" : "quiz";
   const view = parseViewMode(
@@ -149,7 +216,6 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     defaultView,
   );
   const reveal = searchParams.reveal === "1";
-  const group = subject ? subjectGroup(subject) : undefined;
 
   return (
     <RestoreOnBack
@@ -192,7 +258,27 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         </div>
 
         <div className="mb-6">
-          <ViewControls view={view} reveal={reveal} defaultView={defaultView} mobileAction={<StartChapterQuiz />} trailing={<ExportChapterPdf />}>
+          <ViewControls
+            view={view}
+            reveal={reveal}
+            defaultView={defaultView}
+            mobileAction={<StartChapterQuiz />}
+            trailing={
+              <>
+                <ExportChapterPdf />
+                {readingAccess.canShowPreviewEntry && (
+                  <LinkButton
+                    href={chapterPreviewHref(chapter.id)}
+                    variant="soft"
+                    icon={BookOpen}
+                    title="管理者 DEV 預看本章閱讀稿（不記錄任何操作）"
+                  >
+                    預看本章
+                  </LinkButton>
+                )}
+              </>
+            }
+          >
             <div className="contents md:hidden"><CrossChapterToggle /></div>
             <TopicHashOpener />
           </ViewControls>

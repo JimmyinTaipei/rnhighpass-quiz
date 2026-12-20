@@ -31,7 +31,7 @@
 - [ ] 14. **章節閱讀開關骨架（12/23 必上）**：規格 [chapter-reading-foundation](chapter-reading-foundation.md)、Neon 審查 [review](reports/review-chapter-reading-foundation-neon.md)；資料庫零 migration
   - [x] F0 兩庫核對（12-20 Opus，[report-F0](reports/report-F0.md)：Supabase 0028／0030、D1 0001～0008 都已套）
   - [x] F1 最小契約與空清單（交辦第 27 節，Astra medium）：測試 27/27、空清單通過；12-20 Opus 審過合併 main，未部署
-  - [ ] F2 入口與伺服器開關骨架（交辦第 28 節，Neon high）
+  - [ ] F2 入口與伺服器開關骨架（交辦第 28 節，Neon high）（12-20 Neon：待審，分支 neon-f2-chapter-access，commit 80a44a3e，[report-F2](reports/report-F2.md)）
   - [ ] 規格修訂補 Neon 5 項高嚴重度（交辦第 29 節，Astra high；R2 以後的包動工前）
 
 ## 二、發布前檢查（launch-plan 第三節）

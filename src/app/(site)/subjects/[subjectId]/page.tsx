@@ -7,6 +7,7 @@ import {
   getSubject,
 } from "@/lib/data";
 import { ChapterGrid } from "@/components/subjects/ChapterGrid";
+import { getChapterReadingAccessMap } from "@/lib/chapter-reading/access";
 import { safeDecodeURIComponent } from "@/lib/routes";
 
 export async function generateMetadata(props: PageProps<"/subjects/[subjectId]">): Promise<Metadata> {
@@ -40,9 +41,10 @@ export default async function SubjectPage(props: PageProps<"/subjects/[subjectId
   const chapters = await getChapters(subjectId);
   if (chapters.length === 0) notFound();
   const chapterIds = chapters.map((c) => c.id);
-  const [counts, chapterTrends] = await Promise.all([
+  const [counts, chapterTrends, readingAccess] = await Promise.all([
     getQuestionCountsByChapter(chapterIds),
     getChapterTrendsByIds(chapterIds),
+    getChapterReadingAccessMap(chapterIds),
   ]);
 
   return (
@@ -51,6 +53,7 @@ export default async function SubjectPage(props: PageProps<"/subjects/[subjectId
       chapters={chapters}
       questionCounts={counts}
       chapterTrends={chapterTrends}
+      readingAccess={readingAccess}
     />
   );
 }

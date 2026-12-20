@@ -1,10 +1,15 @@
 import Link from "next/link";
-import { ListChecks } from "lucide-react";
+import { BookOpen, ListChecks } from "lucide-react";
 import type { ChapterTrend } from "@/lib/content";
 import type { Chapter, Subject } from "@/lib/types";
+import {
+  chapterPreviewHref,
+  type ChapterReadingAccess,
+} from "@/lib/chapter-reading/policy";
 import { subjectGroup } from "@/lib/subject-groups";
 import { MAIN_COUNT_NOTE, questionCountText } from "@/lib/question-sets";
-import { buttonClass } from "@/components/ui/primitives";
+import { FOCUS, buttonClass } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/ui/page";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 import { ContinueSubject } from "./ContinueSubject";
@@ -17,6 +22,8 @@ interface ChapterGridProps {
   questionCounts: Map<number, number>;
   /** 章節 id → 國考趨勢（A-4：歷年／近 5 年主章題數，來自靜態 meta.json） */
   chapterTrends?: Map<number, ChapterTrend>;
+  /** 章節 id → 伺服器端章節閱讀存取判定（F2：僅管理者 DEV 顯示「預看本章」入口） */
+  readingAccess?: Map<number, ChapterReadingAccess>;
 }
 
 /**
@@ -30,6 +37,7 @@ export function ChapterGrid({
   chapters,
   questionCounts,
   chapterTrends,
+  readingAccess,
 }: ChapterGridProps) {
   const group = subjectGroup(subject);
   const total = chapters.reduce((sum, c) => sum + (questionCounts.get(c.id) ?? 0), 0);
@@ -69,12 +77,9 @@ export function ChapterGrid({
           const recentRangeTitle = trend
             ? `${trend.recentYears[0]}–${trend.recentYears[1]} 年本章題目`
             : undefined;
-          return (
-            <Link
-              key={c.id}
-              href={`/chapters/${c.id}`}
-              className="flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70"
-            >
+          const canPreview = readingAccess?.get(c.id)?.canShowPreviewEntry ?? false;
+          const cardBody = (
+            <>
               {/* 左：章號＋學校考試標記＋章名；右上：歷年／近 5 年題數（上下兩行，靠右） */}
               <span className="flex items-start justify-between gap-3">
                 <span className="min-w-0">
@@ -107,6 +112,44 @@ export function ChapterGrid({
                 label={`${c.chapter_no} ${c.title}`}
                 showStats
               />
+            </>
+          );
+
+          if (canPreview) {
+            return (
+              <div
+                key={c.id}
+                className="relative flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover"
+              >
+                <Link
+                  href={`/chapters/${c.id}`}
+                  className={cn(
+                    "flex flex-col gap-2.5 rounded-card no-underline after:absolute after:inset-0 after:rounded-card after:content-['']",
+                    FOCUS,
+                  )}
+                >
+                  {cardBody}
+                </Link>
+                <div className="relative z-10 flex items-center justify-end border-t border-line pt-2">
+                  <Link
+                    href={chapterPreviewHref(c.id)}
+                    className={buttonClass({ variant: "soft", size: "md" })}
+                    title="管理者 DEV 預看本章閱讀稿（不記錄任何操作）"
+                  >
+                    <BookOpen size={14} aria-hidden /> 預看本章
+                  </Link>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <Link
+              key={c.id}
+              href={`/chapters/${c.id}`}
+              className="flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70"
+            >
+              {cardBody}
             </Link>
           );
         })}
