@@ -31,8 +31,10 @@ effort：**low** 只改文字或設定；**medium** 照規格做、有範例可�
 | `../rnhighpass-quiz-h` | Helium | 3400 |
 | `../rnhighpass-quiz-c` | 備用 | 3500 |
 | `../rnhighpass-quiz-deploy` | Opus 部署用（detached） | — |
+| `../rnhighpass-quiz-a` | A（Opus）改文件、合併 main 用（固定在 main） | — |
+| `../rnhighpass-quiz-x` | Codex Astra | 3500 |
 
-3000 留給使用者。12-11 起不常駐 worktree：要用時再開，做完合併就 `git worktree remove`（省 1 GB 以上）
+3000 留給使用者。**主資料夾不給製作者切分支**（12-20 Astra 在主資料夾切分支，A 的合併因此落到 Astra 分支）：製作者一律用自己的 worktree，A 在 `../rnhighpass-quiz-a` commit。12-11 起不常駐 worktree：要用時再開，做完合併就 `git worktree remove`（省 1 GB 以上）
 
 新開 worktree：`git worktree add ../rnhighpass-quiz-d -b <分支> main`，`ln -s` 主資料夾的 `.env.local`、`database/.env`，再 `pnpm install --frozen-lockfile --prefer-offline`（**node_modules 不能用 symlink 指向主資料夾**，Turbopack 會找不到 next、dev server 回 500）
 
