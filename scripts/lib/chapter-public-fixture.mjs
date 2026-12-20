@@ -12,6 +12,8 @@ export function createFixture() {
     cpSync(path, join(dir,path), { recursive:true, filter: p=>!p.startsWith("src/lib/chapter-reading/generated") });
   }
   write("next.config.mjs", "export default {devIndicators:false,turbopack:{root:"+JSON.stringify(resolve("."))+"}};");
+  mkdirSync(join(dir, "src/lib/chapter-reading/generated"), { recursive: true });
+  write("src/lib/chapter-reading/generated/section-links.json", {});
   write("src/lib/chapter-reading/generated.ts", "export const privateChapters:Record<string,never> = {};");
   write("src/lib/chapter-reading/config.ts",readFileSync("src/lib/chapter-reading/config.ts","utf8")
     .replace("PUBLIC = false","PUBLIC = true").replace("RENDERER_READY = false","RENDERER_READY = true"));

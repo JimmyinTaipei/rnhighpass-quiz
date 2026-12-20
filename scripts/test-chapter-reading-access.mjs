@@ -12,6 +12,7 @@ import {
 } from "../src/lib/chapter-reading/config.ts";
 import {
   chapterPreviewHref,
+  quizReadingLinks,
   evaluateChapterReadingAccess,
   evaluatePublicChapterReading,
   isValidPublicManifest,
@@ -81,11 +82,11 @@ const PUBLIC_READY_CONFIG = {
   rendererReady: true,
 };
 
-test("正式預設值：總開關關、DEV 開、renderer 未就緒、approved.json 為空", () => {
-  assert.equal(CHAPTER_READING_PUBLIC, false);
+test("公開與 renderer 同步切換，DEV 開，清單格式有效", () => {
+  assert.equal(CHAPTER_READING_PUBLIC, CHAPTER_READING_RENDERER_READY);
   assert.equal(CHAPTER_READING_DEV, true);
-  assert.equal(CHAPTER_READING_RENDERER_READY, false);
-  assert.deepEqual(REAL_APPROVED, { schemaVersion: 1, chapters: {} });
+  assert.equal(REAL_APPROVED.schemaVersion, 1);
+  for (const id of Object.keys(REAL_APPROVED.chapters)) assert(parseApprovedEntry(REAL_APPROVED, Number(id)));
   assert.equal(chapterPreviewHref(390), "/chapters/390?view=map&previewReading=1");
 });
 
@@ -98,13 +99,13 @@ test("一般使用者無 devmode cookie：不查 admins 表、不讀 manifest、
     chapterExists: true,
     mockOnly: false,
     config: PROD_CONFIG,
-    approvedList: REAL_APPROVED,
+    approvedList: { schemaVersion: 1, chapters: {} },
     readPublicManifest: manifest.readPublicManifest,
     resolveDevAdmin: dev.resolveDevAdmin,
   });
 
   assert.equal(access.publicAvailable, false);
-  assert.equal(access.publicReason, "public_disabled");
+  assert.equal(access.publicReason, CHAPTER_READING_PUBLIC ? "not_approved" : "public_disabled");
   assert.equal(access.canShowPreviewEntry, false);
   assert.equal(access.previewReason, "not_dev_admin");
   assert.equal(dev.getAdminCalls(), 0);
@@ -125,7 +126,7 @@ test("管理員開關：開 DEV 可見預看入口且進無預覽稿；關 DEV �
     chapterExists: true,
     mockOnly: false,
     config: PROD_CONFIG,
-    approvedList: REAL_APPROVED,
+    approvedList: { schemaVersion: 1, chapters: {} },
     readPublicManifest: manifestOn.readPublicManifest,
     resolveDevAdmin: devOn.resolveDevAdmin,
   });
@@ -170,7 +171,7 @@ test("管理員開關：開 DEV 可見預看入口且進無預覽稿；關 DEV �
       chapterExists: true,
       mockOnly: false,
       config: PROD_CONFIG,
-      approvedList: REAL_APPROVED,
+      approvedList: { schemaVersion: 1, chapters: {} },
       readPublicManifest: makeManifestReader().readPublicManifest,
       resolveDevAdmin: devOff.resolveDevAdmin,
     });
@@ -189,7 +190,7 @@ test("管理員開關：開 DEV 可見預看入口且進無預覽稿；關 DEV �
     chapterExists: true,
     mockOnly: false,
     config: { publicEnabled: false, devEnabled: false, rendererReady: false },
-    approvedList: REAL_APPROVED,
+    approvedList: { schemaVersion: 1, chapters: {} },
     readPublicManifest: makeManifestReader().readPublicManifest,
     resolveDevAdmin: devFlagOff.resolveDevAdmin,
   });
@@ -198,7 +199,7 @@ test("管理員開關：開 DEV 可見預看入口且進無預覽稿；關 DEV �
   assert.equal(devFlagOff.getAdminCalls(), 0);
 });
 
-test("非管理者與偽造 cookie／查詢參數：全部回舊版，拿不到預看模式", async () => {
+test("非管理者偽造 cookie／查詢參數仍按公開狀態判斷，拿不到預看模式", async () => {
   // 訪客／非管理者偽造 devmode=1 cookie，isAdmin 回傳 false
   const devForged = makeDevResolver("1", false);
   const access = await evaluateChapterReadingAccess({
@@ -215,12 +216,12 @@ test("非管理者與偽造 cookie／查詢參數：全部回舊版，拿不到�
   assert.equal(access.canShowPreviewEntry, false);
   assert.equal(access.previewReason, "not_dev_admin");
 
-  // 即使同時偽造 ?view=map&previewReading=1 也只拿到舊版
+  // 即使同時偽造 ?view=map&previewReading=1 也只能取得一般公開畫面
   const route = resolveChapterReadingRoute(access, {
     view: "map",
     previewReading: "1",
   });
-  assert.equal(route.mode, "legacy");
+  assert.equal(route.mode, CHAPTER_READING_PUBLIC ? "public_reading" : "legacy");
   assert.equal(route.isPreviewActive, false);
   assert.equal(route.disablePersonalWrites, false);
   assert.equal(route.cacheControl, null);
@@ -454,7 +455,7 @@ test("管理員開 DEV 才有稿，直達、舊版、關閉與撤權各自判定
       chapterId: 390, chapterExists: true, mockOnly: false,
       config: { devEnabled: true, publicEnabled: false, rendererReady: false,
         devRendererReady: CHAPTER_READING_DEV_RENDERER_READY },
-      approvedList: REAL_APPROVED, readPublicManifest: async () => assert.fail(),
+      approvedList: { schemaVersion: 1, chapters: {} }, readPublicManifest: async () => assert.fail(),
       resolveDevAdmin: async () => dev, hasDraft: () => { reads++; return ready; },
     });
     assert.equal(reads, Number(dev));
@@ -465,4 +466,42 @@ test("管理員開 DEV 才有稿，直達、舊版、關閉與撤權各自判定
     for (const params of [{ view: "quiz" }, { legacy: "1", view: "map" }, { reveal: "1" }])
       assert.equal(resolveChapterReadingRoute(access, params).mode, "legacy");
   }
+});
+
+test("空清單、單章核准、其他章與 DEV 的本節重點及頁首", async () => {
+  const { showChapterOverview } = await import("../src/lib/chapter-reading/types.ts");
+  const { collect } = await import("./check-chapter-reading.mjs");
+  const { artifacts, warnings } = collect(ROOT);
+  assert.deepEqual(warnings, []);
+  const index = Object.fromEntries([...artifacts].map(([id, a]) => [id, a.links]));
+  const empty = { schemaVersion: 1, chapters: {} };
+  const one = { schemaVersion: 1, chapters: { 403: FIXTURE_LIST.chapters[403] } };
+  const access = (chapterId, approvedList, preview = false) => evaluateChapterReadingAccess({
+    chapterId, chapterExists: true, mockOnly: false, approvedList,
+    config: { ...PUBLIC_READY_CONFIG, devRendererReady: true },
+    resolveDevAdmin: async () => preview, hasDraft: () => true,
+    readPublicManifest: makeManifestReader().readPublicManifest,
+  });
+  for (const id of artifacts.keys()) {
+    const closed = await access(Number(id), empty);
+    assert.equal(quizReadingLinks(closed, index), undefined);
+    assert.equal(resolveChapterReadingRoute(closed, {}).mode, "legacy");
+  }
+  assert.equal(quizReadingLinks(await access(390, one), index), undefined);
+  const links = quizReadingLinks(await access(403, one), index);
+  const dev = quizReadingLinks(await access(403, empty, true), index);
+  const manuscript = JSON.parse(readFileSync(join(ROOT, "content/chapter-reading/admin/403.json")));
+  const coverage = new Set();
+  for (const s of manuscript.sections) {
+    coverage.add(s.coverage);
+    if (["primary", "shared"].includes(s.coverage)) {
+      const hash = "#cr-403-section-" + s.key;
+      assert.deepEqual(links.get(s.natural_key), { title: s.title, href: "/chapters/403" + hash });
+      assert.equal(dev.get(s.natural_key).href, chapterPreviewHref(403) + hash);
+    } else assert(!links.has(s.natural_key));
+  }
+  assert(coverage.has("primary") && coverage.has("practice-only"));
+  assert.equal(showChapterOverview("approved", false), false);
+  assert.equal(showChapterOverview("approved", true), true);
+  assert.equal(showChapterOverview("review", false), true);
 });

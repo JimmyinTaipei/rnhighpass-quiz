@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { computeBuildId } from "./build-id.mjs";
 import { build } from "./build-chapter-reading.mjs";
 import { compile, catalogue } from "./lib/chapter-sources.mjs";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -169,6 +169,42 @@ test("只改選段，私有索引使 build id 更新", () => {
         if (previous[key] === undefined) delete process.env[key];
         else process.env[key] = previous[key];
       }
+    }
+  });
+});
+
+test("整科放行：試跑不寫，通過後登記版次與角色日期，重跑拒絕", async () => {
+  const { approveChapters } = await import("./approve-chapters.mjs");
+  run(empty, { ...draft, status: "review" }, null, ({ root, signed }) => {
+    const read = file => JSON.parse(readFileSync(join(root, "content/chapter-reading", file)));
+    assert.deepEqual(approveChapters("test", { root, dryRun: true }), ["1"]);
+    assert.deepEqual(read("test/1.json"), signed);
+    assert.deepEqual(read("approved.json"), empty);
+    approveChapters("test", { root });
+    const data = read("test/1.json");
+    assert.equal(data.status, "approved");
+    assert.equal(data.reviewedBy, "章節審核者");
+    assert.match(data.reviewedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.deepEqual(read("approved.json"), list);
+    assert.deepEqual(build(root).warnings, []);
+    assert.throws(() => approveChapters("test", { root }), /review/);
+  });
+});
+
+test("末章缺稿、非 review、摘要錯誤或 pending 時，首章與清單不變", async () => {
+  const { approveChapters } = await import("./approve-chapters.mjs");
+  run(empty, { ...draft, status: "review" }, null, ({ root, write, signed }) => {
+    const read = file => JSON.parse(readFileSync(join(root, file)));
+    const meta = read("public/content-data/meta.json");
+    meta.chapters.push({ ...meta.chapters[0], id: 2 });
+    write("public/content-data/meta.json", meta);
+    const second = { ...signed, chapterId: 2, revision: "test-2" };
+    for (const [data, error] of [[null, /ENOENT/], [{ ...second, status: "draft" }, /review/],
+      [second, /摘要/], [{ ...second, sections: [{ ...signed.sections[0], coverage: "pending" }] }, /pending/]]) {
+      write("content/chapter-reading/test/2.json", data);
+      assert.throws(() => approveChapters("test", { root }), error);
+      assert.deepEqual(read("content/chapter-reading/test/1.json"), signed);
+      assert.deepEqual(read("content/chapter-reading/approved.json"), empty);
     }
   });
 });

@@ -418,3 +418,15 @@ export async function resolveDevAdminWithCookie(
   if (devModeCookie !== "1") return false;
   return checkIsAdmin();
 }
+
+/** 只將本次可讀章的連結交給考題頁。預覽沿用讀本章的路由優先序。 */
+export function quizReadingLinks(
+  access: ChapterReadingAccess,
+  index: Record<string, { natural_key: string; key: string; id: string; title: string }[]>,
+) {
+  const { mode } = resolveChapterReadingRoute(access, {});
+  if (mode !== "public_reading" && mode !== "dev_preview_ready") return;
+  const path = mode === "dev_preview_ready" ? chapterPreviewHref(access.chapterId) : "/chapters/" + access.chapterId;
+  return new Map(index[access.chapterId]?.map(({ natural_key, id, title }) =>
+    [natural_key, { href: path + "#" + id, title }]));
+}

@@ -20,6 +20,7 @@ export function build(root = project) {
   const reverse = Object.create(null);
   const index = { schemaVersion: 1, chapters: {} };
   const loaders = [];
+  const sectionLinks = {};
   for (const [id, { manifest, hashes }] of artifacts) {
     const { version, revision, sourceDigest } = manifest;
     const old = before[id];
@@ -30,6 +31,7 @@ export function build(root = project) {
       delete preview[id];
       continue;
     }
+    if (approved[id] || preview[id]) sectionLinks[id] = artifacts.get(id).links;
     sources[id] = { version, revision, sourceDigest, hashes };
     for (const key of Object.keys(hashes)) (reverse[key] ??= []).push({ chapterId: Number(id), version, revision });
     if (approved[id]) index.chapters[id] = { version, revision, sourceDigest };
@@ -61,6 +63,7 @@ export function build(root = project) {
     }
   }
   write(join(privateDir, "index.ts"), 'import "server-only";\nexport const privateChapters: Record<string, Record<string, () => Promise<unknown>>> = {\n' + loaders.join(",\n") + '\n};\n');
+  write(join(privateDir, "section-links.json"), sectionLinks);
   write(join(privateDir, "index.json"), Object.fromEntries(Object.keys(preview).map(id => [id, sources[id].sourceDigest])));
   write(join(root, "src/data/chapter-reading/index.json"), index);
   write(previous, sources);
