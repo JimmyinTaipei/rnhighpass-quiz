@@ -4,7 +4,8 @@
   "chapterId": 407,
   "version": 1,
   "revision": "rev-407-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "1c1a9c54d6725b9c716a541f9c1e0b138ab985e21a16e5e5a7d9320dd08a7db6",
   "intro": "407/intro.md",
   "sections": [
     {
@@ -144,15 +145,7 @@
       "natural_key": "領導型態與護理管理者角色",
       "title": "領導型態與護理管理者角色",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "manager-roles",
-          "source": "leadership-power-styles#roles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -225,8 +218,16 @@
       "order": 3,
       "natural_key": "領導型態與護理管理者角色>護理長的角色（史蒂芬、明茲伯格、競爭價值模型）",
       "title": "護理長的角色（史蒂芬、明茲伯格、競爭價值模型）",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "manager-roles",
+          "source": "leadership-power-styles#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },

@@ -4,7 +4,8 @@
   "chapterId": 403,
   "version": 1,
   "revision": "rev-403-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "0d296a4e4e66c9fb7ba9d913fb68601e75c31ede3bca5f73c04ae5b091b483a6",
   "intro": "403/intro.md",
   "sections": [
     {
