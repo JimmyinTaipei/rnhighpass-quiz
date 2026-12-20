@@ -75,6 +75,7 @@
   （12-20 Neon medium：第 1 輪四份成品已存 `工作文件/檢驗擴充/`、第一關審查 `review-r1.md` 完成；已備妥第 40 節 Neon high 第 1 輪醫學核對提示詞，並將第 36 節原地更新為第 2 輪 4 篇新詳頁 Muse 提示詞；告一段落待 A 確認後派工）
   （12-20 Helium：第 1 輪落地待審，分支 `helium-lab-r1`，[回報](reports/report-helium-lab-r1.md)；新頁 `wbc`、`imaging-overview`、`chest-xray`，已精簡 `complete-blood-count`（保留全部 `{#id}` 與 7 個 `kb-` 表 ID、套用 `medical-review-r1` 第 4／5 項）及 `respiratory-assessment#imaging`；build／source-scan／5 張 1440px 截圖通過，未合併、未部署）
   （12-20 晚 Opus：第 1 輪（wbc、imaging-overview、chest-xray＋CBC、呼吸評估精簡）審過合併 main，未部署；第 2 輪 Muse 製作中）
+  （12-20 Neon medium：第 2 輪四份新詳頁 `r2-anc`／`r2-platelet`／`r2-hemoglobin-rbc`／`r2-creatinine-egfr` 已完成第一關審查 `工作文件/檢驗擴充/review-r2.md`，全數通過格式與單一來源檢核、免退 Muse；待補齊 8 項醫學與檢驗目錄來源後放行給 Helium 整合）
 
 ## 四、發布後
 
