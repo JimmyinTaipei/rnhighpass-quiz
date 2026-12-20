@@ -98,7 +98,7 @@ references:
 
 :::
 
-- 五類抗體血清比例與半衰期來源：[UpToDate：Structure of immunoglobulins](https://www.uptodate.com/contents/structure-of-immunoglobulins)；[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)
+- 五類抗體血清比例與半衰期來源：[UpToDate：Structure of immunoglobulins](https://www.uptodate.com/contents/structure-of-immunoglobulins)
 1. **IgG 有 4 個次類別**：IgG1、IgG3 最會活化補體與結合 Fc 受體，IgG4 與過敏耐受、自體免疫有關
 2. **IgA 為什麼是二聚體**：J 鏈連接兩個單體，**poly-Ig 受體**在黏膜上皮細胞基底側結合並運送到管腔，剪下的部分成為 **secretory component**，保護它不被消化酶破壞
 3. **胎兒自己能製造 IgM**，**IgG 來自母親（妊娠後期大量經胎盤）**，**IgA 由母乳提供**（[[immune-system-basics#newborn]]）
@@ -206,7 +206,7 @@ HLA 負責把胜肽放到細胞表面，**不同的 HLA 等位基因結合胜肽
 :::
 
 1. **抗體效價(titer)**：血清**稀釋到仍有反應的最高倍數**，用來評估感染或疫苗反應
-2. **急性期與恢復期**血清：兩次抗體效價**上升 4 倍以上**（例如 1:16 → 1:64）代表**近期感染**（來源：OpenStax Microbiology Ch. 20）
+2. **急性期與恢復期**血清：兩次抗體效價**上升 4 倍以上**（例如 1:16 → 1:64）代表**近期感染**
 3. **IgM 陽性**：近期感染；**IgG 陽性**：過去感染或接種；**僅 IgG 陽性的新生兒**：可能是**母體抗體**
 4. **篩檢與確認**：篩檢用**敏感度高**的方法(ELISA)，陽性再用**特異性高**的方法確認
 

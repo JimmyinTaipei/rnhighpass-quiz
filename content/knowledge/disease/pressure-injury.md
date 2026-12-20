@@ -123,9 +123,9 @@ references:
 
 :::
 
-:::table{#kb-pressure-injury-braden-3e646c5d title="壓力性損傷（壓瘡）｜風險評估：Braden 量表：總分／風險（課本表 8-8）"}
+:::table{#kb-pressure-injury-braden-3e646c5d title="壓力性損傷（壓瘡）｜風險評估：Braden 量表：總分／風險"}
 
-| 總分 | 風險（課本表 8-8） |
+| 總分 | 風險 |
 |---|---|
 | 19–23 | 沒有危險 |
 | **15–18** | 輕度危險 |

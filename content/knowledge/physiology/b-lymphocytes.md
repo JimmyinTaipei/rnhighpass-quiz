@@ -148,9 +148,9 @@ references:
 :::
 
 1. 這是**追加劑(booster)**的原理：第二、三劑使抗體濃度更高、更持久
-2. **IgM** 有半衰期短（約 5 天）的特性，所以血中**只有 IgM 升高**常表示**近期感染**；**IgG 升高而 IgM 不高**代表過去感染或接種（來源：[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)；UpToDate）
+2. **IgM** 有半衰期短（約 5 天）的特性，所以血中**只有 IgM 升高**常表示**近期感染**；**IgG 升高而 IgM 不高**代表過去感染或接種（來源：UpToDate）
 3. 新生兒臍帶血 **IgM 升高** = 子宮內感染（[[immune-system-basics#newborn]]）
-4. 以上時間為教科書常見的大約值，不同抗原與個體有差異（屬「標示為教科書常見值」，非單一指引數字；來源：[OpenStax Microbiology Ch. 18](https://openstax.org/books/microbiology/pages/18-introduction)；UpToDate）
+4. 以上時間為教科書常見的大約值，不同抗原與個體有差異（屬「標示為教科書常見值」，非單一指引數字；UpToDate）
 
 ## 體液性與細胞性免疫的比較 {#humoral-vs-cellular}
 

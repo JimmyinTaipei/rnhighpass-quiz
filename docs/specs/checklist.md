@@ -36,6 +36,7 @@
 
 - [ ] 15. **章節閱讀 DEV 樣章**　基護 Ch06、行政 Ch01，詳見[樣章報告](reports/report-chapter-sample-preview.md)
   （12-20 Astra：待審，分支 astra-chapter-sample-preview，commit 10fe0471，無阻礙。請 A 複核唯讀驗權與讀序，未合併、未部署）
+  （12-20 Opus：審過合併 main，解 3 處與 C-2 修正的衝突；A 另刪 LibreTexts 連結、4 處「留產兒輪／17b」編輯備忘、OpenStax 改「有的教材」；未部署）
 
 ## 二、發布前檢查（launch-plan 第三節）
 
@@ -58,8 +59,12 @@
   - 0 條的 13 包未逐頁驗證，抽 2～3 包人工抽查再決定要不要重跑
 - [x] 3. **C-3 修正做完後拿掉知識頁「草稿」標記**（使用者 12-17 定）：站長看到的「草稿・待審閱」／「・草稿」（`ArticleView.tsx`、`ArticleCard.tsx`、`ArticleRowLabel.tsx`，依文章 `reviewed` 判斷）全部拿掉，可以把全部文章標成已審或直接移除顯示；之後抽查還有零星待檢查也不影響，待檢查改記在需確認清單
   （12-20 Opus：拿掉三處顯示，`showDraft` 參數留著之後再清；合併 main 未部署）
+- [x] 4. **知識頁拿掉課本來源（同書、表號）**：規格 [knowledge-remove-textbook-sources](knowledge-remove-textbook-sources.md)；回報 [report-helium-textbook-sources](reports/report-helium-textbook-sources.md)
+  （12-20 Helium：待審，分支 helium-textbook-sources，已改 116 檔 +427/-679 行、附 121 筆疑似照課本表格編排清單與 5 張截圖，未合併、未部署）
 
 ## 四、發布後
+
+- [ ] **疑似照課本表格編排 121 筆**（Helium 12-20 清單在 `docs/specs/reports/report-helium-textbook-sources.md` 第 8 節）：交 Neon high 改成自己的分類與順序，不急、發布後做
 
 - [ ] A03 刪除後筆記復活（D1 版本表＋Worker＋前端，2–3 人日）；A04 舊標記套到重做的題（3–4 人日）；方案在 `docs/specs/reports/report-db-a03-a05.md`
 - [ ] B05 收藏本分頁先讀當頁再解壓、B06 公式整頁排版總量上限；B17〔待實測〕有重現再排（B09 已重現，移到第一節第 7 項）

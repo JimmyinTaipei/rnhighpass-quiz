@@ -60,7 +60,7 @@ references:
 
 :::
 
-新生兒血糖本來就偏低；出生後數小時內一般以 **< 40–45 mg/dL** 作為需要處理的界線（各院標準不同；來源：AAP 新生兒低血糖臨床報告；Pediatric Endocrine Society 轉折期目標常較高 > 50 mg/dL；華杏《兒科護理學》）
+新生兒血糖本來就偏低；出生後數小時內一般以 **< 40–45 mg/dL** 作為需要處理的界線（各院標準不同；來源：AAP 新生兒低血糖臨床報告；Pediatric Endocrine Society 轉折期目標常較高 > 50 mg/dL）
 
 **糖尿病病人的控制目標**：餐前 80–130 mg/dL、餐後 1–2 小時（從開始進食算）< 180 mg/dL（來源：[ADA Standards of Care 2026 第 6 章](https://doi.org/10.2337/dc26-S006) Table 6.3；詳見 [[diabetes#labs]]）
 

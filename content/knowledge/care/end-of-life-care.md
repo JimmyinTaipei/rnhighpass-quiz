@@ -301,7 +301,6 @@ references:
 
 :::
 
-- 來源：蘇麗智《實用基本護理學》下冊第 17 章
 - 屍僵的機轉（ATP 耗盡）見 [[cell-injury-adaptation#postmortem]]
 
 ### 遺體護理的步驟 {#postmortem-steps}
@@ -335,7 +334,7 @@ references:
 
 :::
 
-- 來源：華杏《實用兒科護理》第 6 章；Nagy 1948 兒童死亡概念分期
+- 來源：Nagy 1948 兒童死亡概念分期
 
 ### 與瀕死病童溝通 {#talking-with-children}
 
