@@ -30,7 +30,7 @@
 - [x] 13. **交辦第 24 節 12-17 走站回饋（Astra medium）**：知識頁頁首（隱藏螢光、旗子、筆記、星星同列，筆記只留灰色圖示）、手機表格星星去框、目錄回到回頂端下方（`bf0089e4` 調上去的）、小測驗單題看答案、範圍選單變矮、比較表張數靠右、章節頁刷本章同列＋含跨章併展開列、繼續讀／前往刷題並排、歷年考題年份 Chip。規格 [ui-mobile-2026-12-17](ui-mobile-2026-12-17.md)；13/13，合併 `099b0ed0`、部署 `7e69937f`
 - [ ] 14. **章節閱讀開關骨架（12/23 必上）**：規格 [chapter-reading-foundation](chapter-reading-foundation.md)、Neon 審查 [review](reports/review-chapter-reading-foundation-neon.md)；資料庫零 migration
   - [x] F0 兩庫核對（12-20 Opus，[report-F0](reports/report-F0.md)：Supabase 0028／0030、D1 0001～0008 都已套）
-  - [ ] F1 最小契約與空清單（交辦第 27 節，Astra medium）
+  - [ ] F1 最小契約與空清單（交辦第 27 節，Astra medium）（12-20 Astra：待審，分支 astra-f1-chapter-contract，commit 236fd2d9，[report-F1](reports/report-F1.md)）
   - [ ] F2 入口與伺服器開關骨架（交辦第 28 節，Neon high）
   - [ ] 規格修訂補 Neon 5 項高嚴重度（交辦第 29 節，Astra high；R2 以後的包動工前）
 
