@@ -75,7 +75,7 @@ export function ChapterPassage({ block, anchors, inline = false }: { block: Pass
       回原篇 · {block.title}<ArrowUpRight size={14} aria-hidden />
     </a>
   </>;
-  return <div id={block.wrapper} data-source-slug={slug} data-source-anchor={anchor}>
+  return <div id={block.wrapper} data-cr-item={block.wrapper} data-source-slug={slug} data-source-anchor={anchor}>
     {inline ? <div id={block.id} tabIndex={-1} className="scroll-mt-24">{body}</div> :
       <details open id={block.id} className="my-2 scroll-mt-24 [&[open]>summary>svg]:rotate-90">
         <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 font-semibold text-strong hover:text-subj-deep">

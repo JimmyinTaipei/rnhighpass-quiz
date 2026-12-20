@@ -1,5 +1,5 @@
 import type { QuestionRef } from "./data";
-import type { TopicNode } from "./topic-tree";
+import { buildChapterContent, type TopicNode } from "./topic-tree";
 import type { Chapter, Topic } from "./types";
 
 /**
@@ -51,7 +51,7 @@ export interface TreeNode {
 }
 
 /** TopicNode[] -> TreeNode[]，並丟掉沒有任何內容的分支(與內容區的 hasContent 一致) */
-export function toTreeNodes(nodes: TopicNode[]): TreeNode[] {
+export function toTreeNodes(nodes: TopicNode<unknown>[]): TreeNode[] {
   return nodes
     .filter((n) => n.totalQuestions > 0 || n.totalCross > 0)
     .map((n) => ({
@@ -106,54 +106,9 @@ export function buildSidebarChapters(
 export function buildTreeNodesFromRefs(
   topics: Topic[],
   refs: QuestionRef[],
-  /** topic id → 跨章收錄題數(cross-placement.ts) */
-  crossCount: Map<number, number> = new Map(),
+  cross: Map<number, string[]> = new Map(),
 ): TreeNode[] {
-  const questionCount = new Map<number, number>();
-  for (const r of refs) {
-    if (r.topic_id == null) continue;
-    questionCount.set(r.topic_id, (questionCount.get(r.topic_id) ?? 0) + 1);
-  }
-
-  interface Draft {
-    topic: Topic;
-    children: Draft[];
-  }
-  const draftById = new Map<number, Draft>();
-  for (const topic of topics) draftById.set(topic.id, { topic, children: [] });
-
-  const roots: Draft[] = [];
-  for (const topic of topics) {
-    const draft = draftById.get(topic.id)!;
-    const parent =
-      topic.parent_topic_id != null ? draftById.get(topic.parent_topic_id) : undefined;
-    // parent_topic_id 指到別章(理論上不會發生)時當成根節點，與 buildChapterContent 一致
-    if (parent) parent.children.push(draft);
-    else roots.push(draft);
-  }
-
-  const byOrder = (a: Draft, b: Draft) => a.topic.order_index - b.topic.order_index;
-
-  const toNode = (draft: Draft): TreeNode => {
-    draft.children.sort(byOrder);
-    const children = draft.children.map(toNode);
-    const own = questionCount.get(draft.topic.id) ?? 0;
-    return {
-      id: draft.topic.id,
-      label: draft.topic.heading_text,
-      questionCount: children.reduce((sum, c) => sum + c.questionCount, own),
-      crossCount: children.reduce((sum, c) => sum + c.crossCount, crossCount.get(draft.topic.id) ?? 0),
-      children,
-    };
-  };
-
-  roots.sort(byOrder);
-  return prune(roots.map(toNode));
-}
-
-/** 丟掉整支都沒有內容的分支，規則與 toTreeNodes / hasContent 相同 */
-function prune(nodes: TreeNode[]): TreeNode[] {
-  return nodes
-    .filter((n) => n.questionCount > 0 || n.crossCount > 0)
-    .map((n) => ({ ...n, children: prune(n.children) }));
+  const byTopic = new Map([...cross].map(([topic_id, ids]) =>
+    [topic_id, ids.map(id => ({ id, topic_id }))] as const));
+  return toTreeNodes(buildChapterContent(topics, refs, byTopic).tree);
 }

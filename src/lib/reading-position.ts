@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 /**
  * 「上次讀到哪裡」。
@@ -28,6 +28,10 @@ export interface ReadingPosition {
   chapterId: number;
   /** 章節內的節點。階段 1 先不寫入，等 scrollspy 接上。 */
   topicId?: number;
+  sectionKey?: string;
+  readingItemId?: string;
+  version?: number;
+  query?: string;
   /** 顯示用，例如「內外 Ch09 呼吸系統疾病」，避免「繼續上次」還要再查一次 DB */
   label: string;
   /** 最後閱讀時間（epoch ms）；舊版無此欄時比較排序視為最早 */
@@ -86,8 +90,43 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-export function useReadingStore(): ReadingStore {
-  return useSyncExternalStore(subscribe, snapshot, () => EMPTY);
+const CHAPTER_KEY = "reading:chapter:v1:";
+function chapterRaw(owner: string | null) {
+  try { return owner ? localStorage.getItem(CHAPTER_KEY + owner) : null; }
+  catch { return null; }
+}
+
+function locations(raw: string | null): ReadingPosition[] {
+  try {
+    const rows = JSON.parse(raw ?? "[]");
+    return Array.isArray(rows) ? rows.filter(p => Number.isSafeInteger(p?.chapterId) && typeof p.label === "string"
+      && typeof p.subjectId === "string" && typeof p.sectionKey === "string" && typeof p.query === "string") : [];
+  } catch { return []; }
+}
+
+export function savedSectionForItem(owner: string, chapterId: number, itemId: string) {
+  return locations(chapterRaw(owner)).find(p => p.chapterId === chapterId && p.readingItemId === itemId)?.sectionKey;
+}
+
+export function writeChapterPosition(owner: string, pos: ReadingPosition) {
+  const rows = locations(chapterRaw(owner)).filter(p => p.subjectId !== pos.subjectId || p.query !== pos.query);
+  rows.unshift({ ...pos, updatedAt: Date.now() });
+  try { localStorage.setItem(CHAPTER_KEY + owner, JSON.stringify(rows.slice(0, 20))); }
+  catch { return; }
+  for (const fn of listeners) fn();
+}
+
+export function useReadingStore(owner: string | null = null): ReadingStore {
+  const legacy = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
+  const raw = useSyncExternalStore(subscribe, () => chapterRaw(owner), () => null);
+  return useMemo(() => {
+    const rows = locations(raw);
+    if (!rows.length) return legacy;
+    const bySubject = { ...legacy.bySubject };
+    for (const pos of rows.reverse()) bySubject[pos.subjectId] = pos;
+    const last = Object.values(bySubject).sort((a,b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))[0];
+    return { bySubject, last };
+  }, [raw, legacy]);
 }
 
 export function writePosition(pos: ReadingPosition): void {
@@ -111,6 +150,7 @@ export function clearReadingPositions(): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.removeItem(KEY);
+    for (const key of Object.keys(localStorage)) if (key.startsWith(CHAPTER_KEY)) localStorage.removeItem(key);
   } catch {
     // ignore
   }
@@ -135,6 +175,13 @@ export function lastPosition(store: ReadingStore): ReadingPosition | null {
 }
 
 export function chapterHref(pos: ReadingPosition): string {
+  if (pos.sectionKey) {
+    const params = new URLSearchParams(pos.query);
+    const next = new URLSearchParams({ view: "map" });
+    for (const k of ["from", "to", "xchap"]) if (params.has(k)) next.set(k, params.get(k)!);
+    const anchor = pos.readingItemId || "cr-" + pos.chapterId + "-section-" + pos.sectionKey;
+    return "/chapters/" + pos.chapterId + "?" + next + "#" + encodeURIComponent(anchor);
+  }
   return pos.topicId
     ? `/chapters/${pos.chapterId}?view=quiz#topic-${pos.topicId}`
     : `/chapters/${pos.chapterId}`;
@@ -147,4 +194,29 @@ export function chapterHref(pos: ReadingPosition): string {
 export function entryHref(store: ReadingStore, subjectId: string): string {
   const pos = positionFor(store, subjectId);
   return pos ? chapterHref(pos) : `/subjects/${encodeURIComponent(subjectId)}`;
+}
+
+export const schoolSequenceKey = "reading:school:v1";
+export function startSchoolSequence(uid: string | null, planId: string | null) {
+  try {
+    if (!uid || !planId) sessionStorage.removeItem(schoolSequenceKey);
+    else sessionStorage.setItem(schoolSequenceKey, JSON.stringify({ uid, planId }));
+  } catch { /* 無法儲存時採一般科目順序 */ }
+}
+
+type Plan = { id: string; subjectId: string; chapterIds: number[] };
+export function schoolSequence(raw: string | null, uid: string | null, plans: Plan[], subject: string, ids: number[], id: number) {
+  let plan: Plan | undefined;
+  let invalid = false;
+  try {
+    const entry = JSON.parse(raw ?? "null");
+    if (uid && entry?.uid === uid) {
+      plan = plans.find(p => p.id === entry.planId);
+      invalid = !plan;
+      if (plan?.subjectId !== subject || !plan?.chapterIds.includes(id)) plan = undefined;
+    }
+  } catch { /* 損壞的分頁資料不影響一般閱讀 */ }
+  const selected = plan?.chapterIds;
+  const order = selected ? ids.filter(i => selected.includes(i)) : ids;
+  return { plan, invalid, next: order[order.indexOf(id) + 1] };
 }

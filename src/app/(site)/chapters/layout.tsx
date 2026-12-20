@@ -1,3 +1,4 @@
+import { ChapterAnswerProvider } from "@/components/reading/ChapterAnswerProvider";
 import { staticSource } from "@/lib/content/static-source";
 import { ReadingFrame } from "@/components/reading/ReadingFrame";
 import { ReadingSidebar } from "@/components/reading/ReadingSidebar";
@@ -33,7 +34,7 @@ export default async function ChaptersLayout(props: LayoutProps<"/chapters">) {
         </ReadingSidebar>
       }
     >
-      {props.children}
+      <ChapterAnswerProvider>{props.children}</ChapterAnswerProvider>
     </ReadingFrame>
   );
 }

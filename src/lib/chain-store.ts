@@ -437,6 +437,22 @@ export function takeCrossReturn(pathname: string): string | null {
   return e.originId;
 }
 
+export function resetChainUserState() {
+  selections.clear();
+  knownStatus.clear();
+  browseIds.clear();
+  restore = null;
+  visit = null;
+  crossStack.length = 0;
+  resetChainStack();
+  try { sessionStorage.removeItem(SEED_KEY); } catch { /* 裝置拒存 */ }
+}
+
+export function forgetChainSelection(id: string) {
+  selections.delete(id);
+  restore?.map.delete(id);
+}
+
 export function resetChainStack() {
   stack = [];
   forward = [];

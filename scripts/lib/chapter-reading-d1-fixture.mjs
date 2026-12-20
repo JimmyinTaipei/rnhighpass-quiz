@@ -5,10 +5,11 @@ const db = {
   prepare(sql) {
     if (!/^\s*(SELECT|WITH)\b/i.test(sql) || /\b(UPDATE|DELETE|INSERT|REPLACE)\b/i.test(sql))
       throw new Error("唯讀替身不允許寫入");
+    const limits = /note_settings/i.test(sql) ? { quota: 1048576, max: 8192 } : null;
     return {
       bind() { return this; },
-      async all() { return { success: true, results: [] }; },
-      async first() { return null; },
+      async all() { return { success: true, results: limits ? [limits] : [] }; },
+      async first() { return limits; },
       async raw() { return []; },
     };
   },

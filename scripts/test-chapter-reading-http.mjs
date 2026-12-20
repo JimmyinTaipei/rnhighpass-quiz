@@ -1,5 +1,6 @@
 // 僅限本機正式建置。用獨立端口的 Auth / admins 替身，應用端無特殊驗權邏輯。
 import assert from "node:assert/strict";
+import { resolve } from "node:path";
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { once } from "node:events";
@@ -12,11 +13,22 @@ const mock = "http://" + host + ":3581";
 const uid = "00000000-0000-4000-8000-000000000001";
 const user = { id: uid, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {} };
 const requests = [];
+const events = [];
 const server = createServer((req, res) => {
   const path = new URL(req.url, mock).pathname;
   requests.push(req.method + " " + path);
   const token = req.headers.authorization;
   res.setHeader("content-type", "application/json");
+  if (req.method === "POST" && path === "/rest/v1/rpc/record_answer_events" && token === "Bearer member-test") {
+    let body = "";
+    req.on("data", data => { body += data; });
+    req.on("end", () => {
+      const { rows } = JSON.parse(body);
+      events.push(...rows);
+      res.end(JSON.stringify(rows.map(({ k }) => ({ k, status: "ok" }))));
+    });
+    return;
+  }
   if (req.method !== "GET") { res.writeHead(403); res.end("{}"); return; }
   if (path === "/auth/v1/user") {
     if (!["Bearer admin-test", "Bearer member-test"].includes(token)) res.writeHead(401);
@@ -101,12 +113,32 @@ async function verify() {
     assert(empty.includes("尚無預覽稿"));
   }
   assert(!requests.some(r => !r.startsWith("GET ")), "替身收到非讀取請求");
+  const quiz = "/chapters/390?view=quiz";
+  const target = "105-2_FA_012";
+  for (const rsc of [false,true]) {
+    const narrow = await request(quiz + "&from=106-1", "", rsc, 200, false);
+    const withOne = await request(quiz + "&from=106-1&focus=" + target, "", rsc, 200, false);
+    assert(!narrow.includes('"question-' + target + '"'));
+    assert(withOne.includes("question-" + target));
+    assert(withOne.includes("暫時顯示"));
+    const normal = await request(quiz + "&focus=" + target, "", rsc, 200, false);
+    assert(!normal.includes("暫時顯示"));
+    const disabled = await request(quiz + "&focus=105-1_FA_011", "", rsc, 200, false);
+    assert(disabled.includes("未勾選的跨章題"));
+    const other = await request(quiz + "&focus=113-1_FA_038", "", rsc, 200, false);
+    assert(other.includes("看原卷") && !other.includes("question-113-1_FA_038"));
+    const duplicate = await request(quiz + "&from=106-1&focus=" + target + "&focus=" + target, "", rsc, 200, false);
+    assert(!duplicate.includes("暫時顯示"));
+  }
   console.log("唯讀替身", [...new Set(requests)]);
 }
+const fixture = process.argv.includes("--fixture")
+  ? (await import("./lib/chapter-public-fixture.mjs")).createFixture() : null;
 server.listen(3581, host);
 await once(server, "listening");
-const next = spawn(process.execPath, ["--import", "./scripts/lib/chapter-reading-d1-fixture.mjs", "node_modules/next/dist/bin/next", "start", "-H", host, "-p", "3500"], {
-  env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: mock, NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-test" }, stdio: "inherit",
+const next = spawn(process.execPath, [resolve("node_modules/next/dist/bin/next"), fixture ? "dev" : "start", "-H", host, "-p", "3500"], {
+  cwd: fixture?.dir,
+  env: { ...process.env, NODE_OPTIONS: "--import=" + new URL("./lib/chapter-reading-d1-fixture.mjs", import.meta.url).href, NEXT_PUBLIC_SUPABASE_URL: mock, NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-test" }, stdio: "inherit",
 });
 try {
   for (let i = 0; i < 100; i++) {
@@ -114,7 +146,31 @@ try {
     if (await fetch(base + "/robots.txt").catch(() => null)) break;
     await sleep(150);
   }
-  await verify();
+  if (!fixture) await verify();
+  else {
+    for (const id of [390,397,400]) {
+      const route = "/chapters/" + id;
+      for (const rsc of [false,true]) {
+        for (const mode of ["?view=map&legacy=1","?view=quiz",""]) {
+          const start = Date.now();
+          const body = await request(route+mode,"",rsc,200,false);
+          if (!mode) {
+            assert(body.includes("test-"+id));
+            assert(!body.includes("explanation_text"));
+          }
+          console.log("fixture",id,mode,rsc ? "RSC" : "HTML",Buffer.byteLength(body),Date.now()-start);
+        }
+      }
+    }
+  }
+  if (process.argv.includes("--r3")) {
+    const { answerShots } = await import("./lib/chapter-answer-shots.mjs");
+    await answerShots(base, cookie("member", false), process.argv.includes("--fixture"));
+    assert.equal(events.length, 1, JSON.stringify(events));
+    assert.equal(events[0].c, false);
+    assert.equal(events[0].q, "105-2_FA_012");
+    console.log("單次錯答事件通過", events.length);
+  }
   if (process.argv.includes("--shots")) {
     const { screenshots } = await import("./lib/chapter-reading-shots.mjs");
     await screenshots(base, cookie("admin"));
@@ -122,4 +178,8 @@ try {
 } finally {
   next.kill("SIGTERM");
   server.close();
+  if (fixture) {
+    if (next.exitCode === null && !next.signalCode) await once(next,"exit");
+    fixture.cleanup();
+  }
 }

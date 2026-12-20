@@ -1,6 +1,6 @@
 import { staticSource } from "@/lib/content/static-source";
 import { ReadingContents } from "@/components/reading/ChapterReader";
-import { previewScope } from "@/lib/chapter-reading/preview";
+import { readingScope } from "@/lib/chapter-reading/preview";
 import { TopicTree } from "@/components/reading/TopicTree";
 import {
   getChapterReadingAccess,
@@ -44,8 +44,8 @@ export default async function ChapterTreeSlot(
   if (!chapter) return null;
 
   const routeDecision = resolveChapterReadingRoute(readingAccess, searchParams);
-  if (routeDecision.mode === "dev_preview_ready" && routeDecision.disablePersonalWrites) {
-    const scope = await previewScope(chapterIdNum, searchParams);
+  if (routeDecision.mode === "dev_preview_ready" || routeDecision.mode === "public_reading") {
+    const scope = await readingScope(chapterIdNum, searchParams, routeDecision.disablePersonalWrites);
     if (scope) return <ReadingContents sections={scope.manifest.sections} />;
   }
   if (routeDecision.isPreviewActive) {
@@ -62,7 +62,7 @@ export default async function ChapterTreeSlot(
   const crossIdMap = crossIdsByTopic(chapter.full_title, topics);
 
   const fullCross = new Map(
-    [...crossIdMap].map(([id, ids]) => [id, ids.filter((qid) => !mainIds.has(qid)).length]),
+    [...crossIdMap].map(([id, ids]) => [id, ids.filter((qid) => !mainIds.has(qid))]),
   );
   const fullNodes = buildTreeNodesFromRefs(topics, refs, fullCross);
 
@@ -76,7 +76,7 @@ export default async function ChapterTreeSlot(
   const filteredCross = new Map(
     [...crossIdMap].map(([id, ids]) => [
       id,
-      ids.filter((qid) => !mainIds.has(qid) && matchesSittingId(qid, sittingFilter)).length,
+      ids.filter((qid) => !mainIds.has(qid) && matchesSittingId(qid, sittingFilter)),
     ]),
   );
   const filteredNodes = buildTreeNodesFromRefs(

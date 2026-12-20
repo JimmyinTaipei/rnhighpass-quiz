@@ -118,6 +118,7 @@ function TreeBranch({
                 }
                 // 同一頁的錨點：自己展開目標與祖先再捲過去(重複點同一節也要有反應)
                 history.pushState(null, "", hash);
+                window.dispatchEvent(new Event("hashchange"));
                 openTopic(`topic-${node.id}`, true);
                 onNavigate?.();
               }}
@@ -130,11 +131,10 @@ function TreeBranch({
                 {numbers?.[node.id] ?? topicNumber(depth, i)}
               </span>
               <span className="min-w-0 flex-1">{node.label}</span>
-              {node.questionCount > 0 && (
-                <span className="shrink-0 whitespace-nowrap text-meta font-normal tabular-nums" aria-label={questionCountText("S2", node.questionCount)}>
-                  {node.questionCount} 題
-                </span>
-              )}
+              <span className="shrink-0 whitespace-nowrap text-meta font-normal tabular-nums"
+                aria-label={chapterCountText(node.questionCount, node.crossCount)}>
+                {node.crossCount ? node.questionCount + "＋" + node.crossCount : questionCountText("S9", node.questionCount)}
+              </span>
             </a>
             <TreeLevel nodes={node.children} numbers={numbers} depth={depth + 1} activeId={activeId} onNavigate={onNavigate} />
           </li>

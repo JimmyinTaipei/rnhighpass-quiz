@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
-import { QuestionCard } from "@/components/quiz/QuestionCard";
+import Link from "next/link";
+import { ChapterCard } from "./ChapterAnswerProvider";
 import { TopicSectionLinks } from "@/components/reading/SectionLinks";
 import { hasContent, topicAnchorId, type TopicNode } from "@/lib/topic-tree";
 import type { ViewMode } from "@/lib/view-mode";
@@ -12,6 +13,7 @@ import { chapterCountText, questionCountText } from "@/lib/question-sets";
 
 interface TopicSectionProps {
   node: TopicNode;
+  crossHref: string | null;
   depth: number;
   /** topic id → 編號(一、(一)…)，與左側目錄同一套(topic-number.ts) */
   numbers?: Map<number, string>;
@@ -45,6 +47,7 @@ interface TopicSectionProps {
  */
 export function TopicSection({
   node,
+  crossHref,
   depth,
   numbers,
   view,
@@ -105,7 +108,7 @@ export function TopicSection({
         )}
         {questions.length > 0 && view === "quiz" &&
           questions.map((q) => (
-            <QuestionCard
+            <ChapterCard
               key={q.id}
               question={q}
               mode="chapter"
@@ -120,7 +123,13 @@ export function TopicSection({
             />
           ))}
 
-        {crossQuestions.length > 0 && view === "quiz" && (
+        {node.references.map(id => <a className="block py-2 text-ui text-subj-deep underline" key={id}
+          href={"#question-" + id}>回看 {id}</a>)}
+        {crossQuestions.length > 0 && view === "quiz" && (crossHref ?
+          <Link id={topicId + "-cross"} className="block py-2 text-ui text-subj-deep hover:underline"
+            prefetch={false} href={crossHref + "#" + topicId + "-cross"}>
+            看跨章 {questionCountText("S9", crossQuestions.length)}
+          </Link> :
           <CrossBlock
             detailsId={`${topicId}-cross`}
             questions={crossQuestions}
@@ -139,6 +148,7 @@ export function TopicSection({
           <TopicSection
             key={child.topic.id}
             node={child}
+            crossHref={crossHref}
             depth={depth + 1}
             numbers={numbers}
             view={view}
@@ -207,7 +217,7 @@ function CrossBlock({
           <div key={g.label} className="mb-3">
             <p className="mb-1.5 text-meta font-medium text-muted">主章：{g.label}</p>
             {g.items.map((q) => (
-              <QuestionCard
+              <ChapterCard
                 key={q.id}
                 question={q}
                 mode="chapter"

@@ -34,6 +34,10 @@ let backUrl = typeof window !== "undefined" &&
   ? currentUrl()
   : null;
 
+export function isBackToCurrentPage() {
+  return typeof window !== "undefined" && backUrl === currentUrl();
+}
+
 function isSiteLinkClick(event: MouseEvent) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return false;
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
@@ -104,6 +108,7 @@ export function useRestoreOnBack(path: string, root: RefObject<HTMLDivElement | 
       backUrl = null;
       const view = readViews().find(([key]) => key === url)?.[1];
       if (!view) return;
+      if (window.location.hash && path.startsWith("/chapters/")) return;
       const openDetails = new Set(view.openDetails);
       for (const entry of element.querySelectorAll<HTMLDetailsElement>("details[id]")) {
         entry.open = openDetails.has(entry.id);

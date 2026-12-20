@@ -1,3 +1,4 @@
+import { isMissingRpcFunctionError } from "./db-errors";
 import { DONT_KNOW_OPTION, normalizeAnswerSeconds } from "./answer-marks";
 import { isAnswerCorrect } from "./quiz-utils";
 
@@ -98,7 +99,6 @@ export interface RecordAnswersRpcError {
 
 export interface RecordAnswersRpcResponse {
   data: unknown;
-  legacy?: boolean;
   error: RecordAnswersRpcError | null;
 }
 
@@ -390,6 +390,10 @@ export async function executeGradedSubmit(
     }
 
     if (rpcRes.error) {
+      if (options?.eventUserId && isMissingRpcFunctionError(rpcRes.error, "record_answer_events")) {
+        return { ok: false, retryable: false, reason: "events_unavailable",
+          ...confirmed(), expectedCount: graded.length, writtenCount: totalWritten };
+      }
       const permanent = isPermanentRecordAnswersRpcError(rpcRes.error);
       const isNotLoggedIn =
         rpcRes.error.code === "42501" || rpcRes.error.message === "not_logged_in";
@@ -404,7 +408,7 @@ export async function executeGradedSubmit(
       };
     }
 
-    if (options?.eventUserId && !rpcRes.legacy) {
+    if (options?.eventUserId) {
       const expected = new Map(chunk.map((row) => [row.k, row.q]));
       const replies = new Map<string, AnswerEventResult>();
       const data = Array.isArray(rpcRes.data) ? rpcRes.data : [];
