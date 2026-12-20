@@ -43,6 +43,8 @@ references:
     url: https://www.cdc.gov.tw/Disease/SubIndex/ipoIA74yjikLAewcRSjXjw
   - title: "UpToDate：Measles; Enterovirus and parechovirus infections; Overview of TORCH infections(2026)"
     url: https://www.uptodate.com/contents/measles-clinical-manifestations-diagnosis-treatment-and-prevention
+  - title: International Committee on Taxonomy of Viruses(ICTV) Online Report：Matonaviridae(2019 分類更新)
+    url: https://ictv.global/report/matonaviridae
   - title: OpenStax. Maternal-Newborn Nursing; Microbiology(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -114,7 +116,7 @@ references:
 ## 德國麻疹病毒 Rubella virus {#rubella-virus}
 
 - 病原與傳染
-  1. 披衣病毒科，有套膜的 RNA 病毒；人是傳染窩
+  1. 披衣病毒科（舊分類；現行依國際病毒分類委員會〔International Committee on Taxonomy of Viruses, ICTV〕2019 年分類改歸**馬托納病毒科**〔Matonaviridae〕，來源：[ICTV Online Report](https://ictv.global/report/matonaviridae)），有套膜的 RNA 病毒；人是傳染窩
   2. 經**飛沫**或接觸鼻咽分泌物傳染
   3. 潛伏期 **14–21 天**（平均 14–17 天）
   4. **出疹前後 7 天**具傳染力
