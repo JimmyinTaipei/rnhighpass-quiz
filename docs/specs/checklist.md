@@ -50,6 +50,7 @@
 ## 二、發布前檢查（launch-plan 第三節）
   （12-20 深夜 Opus：預覽 `983b5f50` 使用者看過、已切正式；R3 審過合併 main 未部署；42 章節頁調整、38 科目頁章節卡改派 Neon）
 
+  （12-20 晚 Opus：42 neon-cr-r5 審過合併 main 未部署（收藏 chapter-<id> 沿用現有表、筆記掛 kb 原段落，零 migration）；整章星星只在章節頁開放的章顯示，舊考點頁不加；38 可送）
 - [x] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
 - [x] 2. R2 每日備份有前一天的檔（12-16 A 查：12-15、12-16 都在，meta 筆數與資料庫一致；Redirect URL 也已含正式網址、workers.dev、預覽 `*-rnhighpass-quiz`）
 - [ ] 3. 手機實機 iOS Safari、Android Chrome 各走一次（使用者，E3-10）
