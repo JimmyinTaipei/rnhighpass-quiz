@@ -95,14 +95,14 @@
       "order": 4,
       "natural_key": "護理行政緒論>護理行政管理現況與未來趨勢",
       "title": "護理行政管理現況與未來趨勢",
-      "coverage": "pending",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "back-trends",
-          "source": "nursing-administration-overview#image",
+          "readingItemId": "trends-main",
+          "source": "nursing-administration-overview#trends",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "image-main"
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
