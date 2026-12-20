@@ -9,7 +9,7 @@ alsoIn: []
 chapters:
   - 生解-Ch08呼吸系統 > 呼吸作用
 reviewed: false
-updated: 2026-10-15
+updated: 2026-12-20
 summary: |
   吸氣是主動的：橫膈與外肋間肌收縮 → 胸腔變大 → 胸膜內壓更負、肺泡壓低於大氣壓 → 空氣流入；平靜呼氣是被動回彈。
   表面張力素降低小肺泡的表面張力、增加順應性；肺氣腫順應性上升、肺纖維化下降。
@@ -161,7 +161,7 @@ references:
 - **FVC**（用力肺活量）：深吸到底後用最快速度吐完的總量
 - **FEV1**（第一秒用力呼氣容積）：用力吐氣第一秒吐出的量
 - **FEV1/FVC**：正常成人約 0.7–0.8 以上
-- 檢查時機與護理（檢查前停用支氣管擴張劑的時間、配合吹氣）見 [[respiratory-assessment#imaging]]
+- 檢查準備（停用支氣管擴張劑時間）、吹氣配合、DLCO、PEFR 與禁忌症詳見 [[pulmonary-function-test]]
 
 :::table{#kb-ventilation-mechanics-spirometry-46cfaa03 title="肺通氣：呼吸肌、壓力變化、肺容積與肺功能｜肺功能檢查：阻塞性與限制性：阻塞性／限制性（侷限性）"}
 

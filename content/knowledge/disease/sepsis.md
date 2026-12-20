@@ -9,7 +9,7 @@ chapters:
   - 內外-Ch06急重症與疼痛護理 > 急症護理 > 常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）
 alsoIn: [cardiovascular, hematology-immunology]
 reviewed: false
-updated: 2026-09-28
+updated: 2026-12-20
 references:
   - title: "Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016"
     url: https://doi.org/10.1001/jama.2016.0287
@@ -121,7 +121,7 @@ references:
 
 | 檢查 | 目的 | 詳見 |
 |---|---|---|
-| **血液培養 2 套**（需氧＋厭氧） | 找出菌種與感受性；**給抗生素前**抽，兩套**不同部位**（或同部位不同時間） | [[culture-and-sensitivity#blood-culture]] |
+| **血液培養 2 套**（需氧＋厭氧） | 找出菌種與感受性；**給抗生素前**抽，兩套**不同部位**（或同部位不同時間） | [[blood-culture]] |
 | 感染部位檢體 | 尿液、痰液、傷口、導管尖端等 | [[culture-and-sensitivity]] |
 | 白血球與分類、CRP、PCT | 發炎與細菌感染的指標 | [[inflammatory-markers]] |
 | **乳酸** | 組織灌流不足的指標；> 2 mmol/L 要追蹤，≥ 4 mmol/L 表示灌流嚴重不足 | [[inflammatory-markers#lactate-high]] |
@@ -162,7 +162,7 @@ Surviving Sepsis Campaign 的 **1 小時組合照護**(Hour-1 bundle)要求辨�
 ## 護理措施 {#nursing}
 
 1. **早期辨識**：監測生命徵象、意識與尿量；感染病人出現**呼吸快、意識改變、血壓下降**時立即通報
-2. **血液培養**：給抗生素前，**兩套分別在不同部位抽**；瓶口用**酒精**消毒（不用碘酒）；用空針抽血時**先注入厭氧瓶**（[[culture-and-sensitivity#blood-culture]]）
+2. **血液培養**：給抗生素前，**兩套分別在不同部位抽**；瓶口用**酒精**消毒（不用碘酒）；用空針抽血時**先注入厭氧瓶**（[[blood-culture]]）
 3. **準時給抗生素**，給完第一劑後監測過敏反應
 4. **建立大管徑靜脈管路**，依醫囑快速輸液；聽診肺部，注意肺水腫
 5. **升壓劑**：最好經**中心靜脈**給，監測外滲
@@ -173,7 +173,7 @@ Surviving Sepsis Campaign 的 **1 小時組合照護**(Hour-1 bundle)要求辨�
 10. **兒童病人**：加護病房的學齡兒童常在意父母是否準時探視，這是**分離焦慮**；安排固定探視並讓家長參與照顧
 
 :::note[舊答案：用碘酒消毒培養瓶口]
-111-2 基護 051 問血液培養時哪些做法錯誤，答案是 ①③④：先打抗生素再抽、兩套同時同部位抽、先注入需氧瓶。「注入前用**碘酒**消毒瓶口」沒有被列為錯誤。現行做法是瓶口用 **70% 酒精**消毒並待乾，碘劑會殘留在橡皮塞上（[[culture-and-sensitivity#blood-culture]]）。遇到這題可依公布答案作答，實務上用酒精
+111-2 基護 051 問血液培養時哪些做法錯誤，答案是 ①③④：先打抗生素再抽、兩套同時同部位抽、先注入需氧瓶。「注入前用**碘酒**消毒瓶口」沒有被列為錯誤。現行做法是瓶口用 **70% 酒精**消毒並待乾，碘劑會殘留在橡皮塞上（[[blood-culture#disinfection]]）。遇到這題可依公布答案作答，實務上用酒精
 :::
 
 ::questions{ids="111-2_FA_051,109-1_OP_045"}
