@@ -83,7 +83,10 @@ export function CrossChapterToggle() {
   const ctx = useContext(ChapterActionsContext);
   if (!ctx?.hasMain || !ctx.crossCount) return null;
   return (
-    <label title="含跨章收錄" className="flex min-h-(--tap) cursor-pointer items-center gap-1 whitespace-nowrap rounded-btn text-meta text-ink hover:bg-hover md:-ml-1 md:gap-2 md:px-1.5">
+    <label
+      title="含跨章收錄"
+      className="relative flex min-h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-btn py-1 text-meta text-ink after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-hover md:gap-1.5 md:px-1.5"
+    >
       <input
         type="checkbox"
         aria-label="含跨章收錄"

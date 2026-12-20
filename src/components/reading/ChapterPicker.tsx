@@ -34,11 +34,14 @@ export function ChapterPicker({
   subjectName,
   chapters,
   currentId,
+  preview = false,
 }: {
   subjectId: string;
   subjectName: string;
   chapters: SidebarChapter[];
   currentId: number;
+  /** DEV 預覽停寫模式：不讀寫提示與歷史標記，改用原頁導航（DATA-2） */
+  preview?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -49,11 +52,12 @@ export function ChapterPicker({
   const current = chapters.find((c) => c.id === currentId);
 
   useEffect(() => {
+    if (preview) return;
     const frame = requestAnimationFrame(() => {
       if (!readHintDismissed()) setShowHint(true);
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [preview]);
 
   const dismissHint = () => {
     setShowHint(false);
@@ -129,13 +133,46 @@ export function ChapterPicker({
           id={menuId}
           className="ui-pop absolute right-0 z-20 mt-1 max-h-[min(60vh,calc(100dvh-var(--desk-bar)-8rem))] w-[calc(100%+2.625rem)] origin-top overflow-y-auto overscroll-contain rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
         >
-          <Link href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
-            <LayoutGrid size={14} className="shrink-0 self-center text-muted" />
-            <span className="min-w-0 flex-1">{subjectName} 總覽</span>
-          </Link>
+          {preview ? (
+            <a href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
+              <LayoutGrid size={14} className="shrink-0 self-center text-muted" />
+              <span className="min-w-0 flex-1">{subjectName} 總覽</span>
+            </a>
+          ) : (
+            <Link href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
+              <LayoutGrid size={14} className="shrink-0 self-center text-muted" />
+              <span className="min-w-0 flex-1">{subjectName} 總覽</span>
+            </Link>
+          )}
           <div className="my-1 border-t border-card-border" />
           {chapters.map((c) => {
             const isCurrent = c.id === currentId;
+            const rowClass = `${itemClass} ${isCurrent ? "bg-subj-light font-medium text-subj-ink" : "text-ink"}`;
+            const rowContent = (
+              <>
+                <span className="w-10 shrink-0 tabular-nums">{c.chapterNo}</span>
+                <span className="min-w-0 flex-1">{c.title}</span>
+                <SchoolPlanChapterBadge chapterId={c.id} iconOnly />
+                {isCurrent ? (
+                  <Check size={14} className="shrink-0 self-center text-subj-accent" />
+                ) : (
+                  c.questionCount > 0 && <span className="shrink-0 whitespace-nowrap text-meta text-muted tabular-nums">{c.questionCount} 題</span>
+                )}
+              </>
+            );
+            if (preview) {
+              return (
+                <a
+                  key={c.id}
+                  href={`/chapters/${c.id}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={rowClass}
+                >
+                  {rowContent}
+                </a>
+              );
+            }
             return (
               <Link
                 key={c.id}
@@ -147,16 +184,9 @@ export function ChapterPicker({
                   setOpen(false);
                 }}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`${itemClass} ${isCurrent ? "bg-subj-light font-medium text-subj-ink" : "text-ink"}`}
+                className={rowClass}
               >
-                <span className="w-10 shrink-0 tabular-nums">{c.chapterNo}</span>
-                <span className="min-w-0 flex-1">{c.title}</span>
-                <SchoolPlanChapterBadge chapterId={c.id} iconOnly />
-                {isCurrent ? (
-                  <Check size={14} className="shrink-0 self-center text-subj-accent" />
-                ) : (
-                  c.questionCount > 0 && <span className="shrink-0 whitespace-nowrap text-meta text-muted tabular-nums">{c.questionCount} 題</span>
-                )}
+                {rowContent}
               </Link>
             );
           })}

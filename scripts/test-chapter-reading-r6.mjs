@@ -103,17 +103,17 @@ test("第 7 項：看考題左側目錄維持正式版「N 題」，不顯示「
   assert.doesNotMatch(treeSrc, /\+ "＋" \+/);
 });
 
-test("第 9 項：科目頁章節卡改用 48px 進度圈、移除「本章 N 題／已答 N 題」、保留延伸連結", () => {
+test("第 9 項：科目頁章節卡改用進度圈、移除「本章 N 題／已答 N 題」、保留延伸連結", () => {
   const gridSrc = read("src/components/subjects/ChapterGrid.tsx");
   const meterSrc = read("src/components/subjects/ProgressMeter.tsx");
   assert.match(gridSrc, /ChapterProgressRing/);
   assert.doesNotMatch(gridSrc, /chapterCardCountText|ChapterAnsweredCount/);
   assert.match(gridSrc, /after:inset-0/);
   assert.match(gridSrc, /z-10/);
-  assert.match(meterSrc, /RING_SIZE = 48/);
+  assert.match(meterSrc, /RING_SIZE = 64/);
   assert.match(meterSrc, /stroke-subj-accent/);
   assert.match(meterSrc, /stroke-line/);
-  assert.match(meterSrc, /text-caption/);
+  assert.match(meterSrc, /text-ui font-bold/);
   assert.match(meterSrc, /已答 \$\{doneFmt\} 題，共 \$\{totalFmt\} 題/);
   assert.match(meterSrc, /本章 \$\{totalFmt\} 題/);
   assert.doesNotMatch(meterSrc, /\.from\(|\.rpc\(/);

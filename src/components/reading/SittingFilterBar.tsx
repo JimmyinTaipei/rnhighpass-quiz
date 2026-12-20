@@ -13,6 +13,7 @@ export function SittingFilterBar({
   sittings,
   shown,
   children,
+  inlineTrailing,
   resetGroup = false,
   emptyState,
   label,
@@ -25,6 +26,8 @@ export function SittingFilterBar({
   shown: number;
   resetGroup?: boolean;
   children?: React.ReactNode;
+  /** 緊接在「範圍 … 到 …」右側同一行的控制項（例如讀本章的「含跨章收錄」） */
+  inlineTrailing?: React.ReactNode;
   emptyState?: React.ReactNode;
   /** 題數文字由頁面用 question-sets 組好傳進來(規格 A／規格 D) */
   label: string;
@@ -75,15 +78,21 @@ export function SittingFilterBar({
   };
 
   return (
-    <div className={`mb-6 space-y-2.5 transition-opacity ${pending ? "opacity-60" : ""}`}>
-      {/* 批次 B 35-4：「改範圍」「看全部」放在「範圍 … 到 …」同一行右側，題數文字換到下一行 */}
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 max-md:[&_select]:h-8 max-md:[&_select]:min-h-8 max-md:[&_select]:py-0">
-        <SittingRangeSelect
-          sittings={sittings}
-          from={currentFrom}
-          to={currentTo}
-          onChange={applyRange}
-        />
+    <div
+      data-sitting-filter-bar=""
+      className={`mb-4 space-y-1.5 transition-opacity ${pending ? "opacity-60" : ""}`}
+    >
+      {/* 批次 B 35-4／R7 第 9 項：讀本章與看考題的範圍選單統一壓低至 32px（h-8），「含跨章收錄」緊接在範圍右側同一行 */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 [&_select]:h-8 [&_select]:min-h-8 [&_select]:py-0 [&_select]:text-meta">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <SittingRangeSelect
+            sittings={sittings}
+            from={currentFrom}
+            to={currentTo}
+            onChange={applyRange}
+          />
+          {inlineTrailing}
+        </div>
         <div className="flex shrink-0 items-center gap-x-0.5 empty:hidden">
           {(isNarrowed || hasGlobalScope) && (
             <LinkButton href="/settings#scope" variant="plain" className="max-sm:px-2">

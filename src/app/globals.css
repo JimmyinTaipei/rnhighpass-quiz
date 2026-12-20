@@ -446,6 +446,7 @@ body {
 .kb-prose blockquote { border-left: 3px solid var(--color-line-strong); padding-left: 0.9rem; color: var(--color-ink); }
 .kb-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.925rem; line-height: 1.6; }
 .kb-table-wrap th { background: var(--color-sidebar); color: var(--color-deep); font-weight: 600; text-align: left; white-space: nowrap; }
+[data-chapter-reading] .kb-table-wrap th { color: var(--subj-deep); }
 .kb-table-wrap th, .kb-table-wrap td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-card-border); vertical-align: top; }
 .kb-table-wrap tr:last-child td { border-bottom: 0; }
 .kb-table-wrap td { background: var(--color-card); }

@@ -104,13 +104,14 @@ export function ProgressMeter({
   );
 }
 
-const RING_SIZE = 48;
-const RING_STROKE = 4;
-const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2 - 2; // 20px → 40px 內徑，放得下三位數 /129
+const RING_SIZE = 64;
+const RING_STROKE = 5;
+const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2 - 1; // 28.5px → 52px 內徑，三位數 /159 放大後仍寬裕
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 /**
- * 科目頁章節卡右側 48px 進度圈（12-20 定案）：
+ * 科目頁章節卡右側 64px 進度圈（12-20 R7）：
+ * - 垂直跨整張卡的內容高度（章名＋按鈕列），圈內數字放大至 text-ui／text-meta
  * - 已登入有作答：科目色進度弧＋圈內「8 /62」，title 顯示正確率
  * - 已登入未作答：灰色空圈＋圈內「0 /62」
  * - 未登入或關閉整體進度：灰色空圈＋圈內「62 題」（唯一顯示總題數的位置）
@@ -158,11 +159,11 @@ export function ChapterProgressRing({
       aria-label={ariaLabel}
       title={title}
       data-chapter-progress-ring={state}
-      className="relative z-10 inline-flex size-12 shrink-0 items-center justify-center self-center"
+      className="relative z-10 inline-flex size-16 shrink-0 items-center justify-center self-center"
     >
       <svg
         viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
-        className="size-12 -rotate-90"
+        className="size-16 -rotate-90"
         aria-hidden="true"
       >
         <circle
@@ -195,22 +196,22 @@ export function ChapterProgressRing({
           <>
             <span
               className={cn(
-                "text-meta font-bold leading-none",
+                "text-ui font-bold leading-none",
                 done > 0 ? "text-subj-deep" : "text-ink-muted",
               )}
             >
               {done}
             </span>
-            <span className="mt-0.5 text-caption leading-none text-ink-muted">
+            <span className="mt-0.5 text-meta leading-none text-ink-muted">
               /{total}
             </span>
           </>
         ) : (
           <>
-            <span className="text-meta font-bold leading-none text-ink-strong">
+            <span className="text-ui font-bold leading-none text-ink-strong">
               {total}
             </span>
-            <span className="mt-0.5 text-caption leading-none text-ink-muted">
+            <span className="mt-0.5 text-meta leading-none text-ink-muted">
               題
             </span>
           </>

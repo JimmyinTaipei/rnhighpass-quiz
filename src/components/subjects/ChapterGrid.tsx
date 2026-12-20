@@ -23,10 +23,11 @@ interface ChapterGridProps {
 }
 
 /**
- * 科目總覽 /subjects/[subjectId]（12-20 定案）：
- * - 左欄：第一行章號＋章名；第二行學校考試標記（無考試時留空並維持固定高度）
- * - 右側：48px 進度圈垂直跨第一、二行（已登入顯示「已答 /總題」，未登入或關閉進度顯示「總題 題」）
- * - 底部：左「讀本章」（未放行顯示「看考點」）、右「看考題」，手機與電腦維持相同左右順序
+ * 科目總覽 /subjects/[subjectId]（12-20 R7 定案）：
+ * - 左欄：第一行章號＋章名（太長自然換行）；第二行兩顆靠左淺色按鈕＋學校考試標記（390 寬放不下時標記換到按鈕下方，不跑到圈底下）
+ *   - 讀本章／看考點＝科目色淺底＋科目色字（soft）
+ *   - 看考題＝白底（card）＋科目色細框＋科目色字（深色實心留給「前往刷題／刷本章」）
+ * - 右側：64px 大進度圈垂直跨整張卡的內容高度（已登入顯示「已答 /總題」，未登入或關閉進度顯示「總題 題」）
  * - 整張卡以左鈕作為延伸連結（stretched link，點空白處與章名皆＝讀本章／看考點），右鈕以 relative z-10 獨立可點，
  *   不巢狀 <a>，鍵盤 Tab 順序為「讀本章（或看考點）→ 看考題」，讀屏只念一次章名。
  *
@@ -82,9 +83,15 @@ export function ChapterGrid({
           const headingId = `chapter-card-title-${c.id}`;
           const ReadIcon = hasReading ? BookOpen : LayoutGrid;
           const primaryLinkClass = buttonClass({
-            variant: hasReading ? "soft" : "gray",
+            variant: "soft",
             size: "md",
-            className: "static after:inset-0 after:rounded-card",
+            className: "static px-2.5 after:inset-0 after:rounded-card",
+          });
+          const secondaryLinkClass = buttonClass({
+            variant: "plain",
+            size: "md",
+            className:
+              "z-10 border border-subj-accent bg-card px-2.5 text-subj-deep hover:bg-subj-light",
           });
 
           return (
@@ -93,61 +100,56 @@ export function ChapterGrid({
               aria-labelledby={headingId}
               data-chapter-card={c.id}
               data-reading-ready={hasReading ? "true" : "false"}
-              className="relative isolate flex flex-col gap-3 rounded-card border border-line bg-card p-4 transition-colors duration-(--dur-fast) hover:bg-hover"
+              className="relative isolate flex items-center justify-between gap-3 rounded-card border border-line bg-card p-4 transition-colors duration-(--dur-fast) hover:bg-hover"
             >
-              {/* 上半部：左欄（第一行章號＋章名、第二行學校考試標記）＋右側 48px 進度圈跨兩行 */}
-              <div className="flex min-h-14 items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <h2 id={headingId} className="flex min-w-0 items-baseline gap-2">
-                    <span className="shrink-0 text-meta font-semibold text-subj-accent tabular-nums">
-                      {c.chapter_no}
-                    </span>
-                    <span className="min-w-0 text-ui font-semibold text-ink-strong">
-                      {c.title}
-                    </span>
-                  </h2>
-                  <div className="min-h-6">
-                    <SchoolPlanChapterBadge chapterId={c.id} />
+              {/* 左欄：章名一行（太長自然換行）＋按鈕列（兩顆淺色按鈕靠左＋期中／期末標記，390 放不下時標記換到按鈕下方） */}
+              <div className="flex min-w-0 flex-1 flex-col gap-3">
+                <h2 id={headingId} className="flex min-w-0 items-baseline gap-2">
+                  <span className="shrink-0 text-meta font-semibold text-subj-accent tabular-nums">
+                    {c.chapter_no}
+                  </span>
+                  <span className="min-w-0 text-ui font-semibold text-ink-strong">
+                    {c.title}
+                  </span>
+                </h2>
+
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {isDevPreviewReading ? (
+                      <a
+                        href={readHref}
+                        aria-describedby={headingId}
+                        className={primaryLinkClass}
+                      >
+                        <ReadIcon size={14} aria-hidden />
+                        {readLabel}
+                      </a>
+                    ) : (
+                      <Link
+                        href={readHref}
+                        aria-describedby={headingId}
+                        className={primaryLinkClass}
+                      >
+                        <ReadIcon size={14} aria-hidden />
+                        {readLabel}
+                      </Link>
+                    )}
+
+                    <Link
+                      href={quizHref}
+                      aria-describedby={headingId}
+                      className={secondaryLinkClass}
+                    >
+                      <ListChecks size={14} aria-hidden />
+                      看考題
+                    </Link>
                   </div>
+                  <SchoolPlanChapterBadge chapterId={c.id} compact />
                 </div>
-                <ChapterProgressRing chapterId={c.id} total={count} />
               </div>
 
-              {/* 下半部：左「讀本章」（未放行改「看考點」）、右「看考題」，手機與電腦固定左右順序 */}
-              <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                {isDevPreviewReading ? (
-                  <a
-                    href={readHref}
-                    aria-describedby={headingId}
-                    className={primaryLinkClass}
-                  >
-                    <ReadIcon size={14} aria-hidden />
-                    {readLabel}
-                  </a>
-                ) : (
-                  <Link
-                    href={readHref}
-                    aria-describedby={headingId}
-                    className={primaryLinkClass}
-                  >
-                    <ReadIcon size={14} aria-hidden />
-                    {readLabel}
-                  </Link>
-                )}
-
-                <Link
-                  href={quizHref}
-                  aria-describedby={headingId}
-                  className={buttonClass({
-                    variant: "gray",
-                    size: "md",
-                    className: "z-10",
-                  })}
-                >
-                  <ListChecks size={14} aria-hidden />
-                  看考題
-                </Link>
-              </div>
+              {/* 右側：64px 大進度圈，垂直跨整張卡的內容高度 */}
+              <ChapterProgressRing chapterId={c.id} total={count} />
             </article>
           );
         })}

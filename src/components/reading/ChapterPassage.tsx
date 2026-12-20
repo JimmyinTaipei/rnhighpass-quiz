@@ -173,7 +173,7 @@ export function ChapterPassage({
               <ChevronRight
                 size={16}
                 className={cn(
-                  "mt-[0.2em] shrink-0 text-subj-deep transition-transform duration-(--dur-fast) motion-reduce:transition-none",
+                  "mt-[0.2em] shrink-0 text-muted transition-transform duration-(--dur-fast) motion-reduce:transition-none",
                   !collapsed && "rotate-90",
                 )}
                 aria-hidden
