@@ -329,7 +329,7 @@ references:
 :::
 
 - 國考也把「**限制水分**」「小麥汁、韭菜」列為退奶措施（106 年題），現在證據不足，限水對退奶沒有明確效果
-- 退奶藥：cabergoline、bromocriptine（多巴胺促效劑，抑制泌乳素，見 [[pituitary-hormones#dopamine-agonists]]）
+- 退奶藥：cabergoline、bromocriptine（多巴胺促效劑，抑制泌乳素，見 [[pituitary-hormones#dopamine-agonists]]）；**現行不建議常規使用 bromocriptine 抑制泌乳**（可能引發嚴重高血壓、腦中風、心肌梗塞或抽搐），**未控制高血壓、子癇前症、嚴重心血管病史禁用**（來源：美國食品藥物管理局〔Food and Drug Administration, FDA〕與歐洲藥品管理局〔European Medicines Agency, EMA〕藥品安全規範）
 
 ::questions{ids="106-2_makeup_OP_021,106-1_OP_023"}
 

@@ -1,7 +1,7 @@
 ---
 title: β-內醯胺類抗生素
 subtitle: Beta-lactam antibiotics
-aliases: [β-lactam, Beta-lactam, 乙內醯胺, β-內醯胺, 青黴素, 盤尼西林, Penicillin, Penicillin G, Benzathine penicillin, Penicillin V, Oxacillin, Cloxacillin, Methicillin, Ampicillin, Amoxicillin, Augmentin, Amoxicillin-clavulanate, Ampicillin-sulbactam, Unasyn, Piperacillin, Tazobactam, Tazocin, 頭孢菌素, 頭孢子菌素, Cephalosporins, Cefazolin, Cefuroxime, Ceftriaxone, Rocephin, Cefotaxime, Ceftazidime, Cefepime, Ceftaroline, Carbapenems, Imipenem, Cilastatin, Meropenem, Ertapenem, Aztreonam, Monobactam]
+aliases: [β-lactam, Beta-lactam, 乙內醯胺, β-內醯胺, 青黴素, 盤尼西林, Penicillin, Penicillin G, Benzathine penicillin, Penicillin V, Oxacillin, Cloxacillin, Methicillin, Ampicillin, Amoxicillin, Augmentin, Amoxicillin-clavulanate, Ampicillin-sulbactam, Unasyn, Piperacillin, Tazobactam, Tazocin, 頭孢菌素, 頭孢子菌素, Cephalosporins, Cefazolin, Cefuroxime, Ceftriaxone, Rocephin, Cefotaxime, Ceftazidime, Cefepime, Ceftaroline, Ceftobiprole, Carbapenems, Imipenem, Cilastatin, Meropenem, Ertapenem, Aztreonam, Monobactam]
 dzTags: [細菌感染]
 system: infection
 group: antibiotics
@@ -105,7 +105,7 @@ references:
 | 第二代 | cefuroxime、cefoxitin | 呼吸道感染；cefoxitin 可涵蓋部分厭氧菌 |
 | **第三代** | **ceftriaxone**、cefotaxime、**ceftazidime** | **腦膜炎**（能進入腦脊髓液）、社區型肺炎、**淋病**(ceftriaxone)；ceftazidime 可治**綠膿桿菌** |
 | 第四代 | **cefepime** | 綠膿桿菌、院內感染；腎功能不好未調整劑量會**神經毒性**（意識改變、癲癇） |
-| 第五代 | ceftaroline | 目前唯一能治 **MRSA** 的頭孢菌素 |
+| 第五代 | ceftaroline、ceftobiprole | 少數能治 **MRSA** 的頭孢菌素（同為第五代的還有 **ceftobiprole**；來源：[UpToDate：Cephalosporins](https://www.uptodate.com/contents/cephalosporins)） |
 
 :::
 

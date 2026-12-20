@@ -91,7 +91,7 @@ references:
 
 | 類型 | 決定療效的因素 | 代表 | 給藥方式 |
 |---|---|---|---|
-| **時間依賴型** | 血中濃度**高於 MIC 的時間**越長越好 | **β-lactam**、vancomycin、macrolides（部分） | 分次、**等間隔**給藥（如 q6h、q8h），重症可延長輸注 |
+| **時間依賴型** | 血中濃度**高於最小抑菌濃度(minimum inhibitory concentration, MIC)的時間**越長越好 | **β-lactam**、macrolides（部分）；傳統教材亦常將 **vancomycin** 列於此類，但現行臨床以 **AUC/MIC** 監測療效與毒性 | 分次、**等間隔**給藥（如 q6h、q8h），重症可延長輸注 |
 | **濃度依賴型** | **峰濃度**越高殺菌越多，且有**抗生素後效應** | **胺基配醣體**、奎諾酮類 | 一天一次高劑量 |
 
 :::
@@ -103,7 +103,7 @@ references:
 **治療藥物監測**：治療範圍窄、有腎毒性或耳毒性的藥物要測血中濃度
 - **谷濃度**(trough)：下一劑給藥**前**抽血
 - **峰濃度**(peak)：靜脈輸注結束後約 30 分鐘抽血（胺基配醣體）
-- 代表藥：**gentamicin 等胺基配醣體**、**vancomycin**
+- 代表藥：**gentamicin 等胺基配醣體**、**vancomycin**（現行重症 MRSA 感染建議以**曲線下面積與最小抑菌濃度比值〔area under the curve to minimum inhibitory concentration ratio, AUC/MIC〕400–600** 監測調整，與 [[glycopeptides#monitoring]] 一致；來源：2020 美國共識與 UpToDate）
 
 ::questions{ids="106-2_makeup_BM_064"}
 
