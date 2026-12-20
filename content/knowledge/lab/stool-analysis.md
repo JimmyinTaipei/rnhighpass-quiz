@@ -6,10 +6,10 @@ alsoIn: [oncology, fundamentals]
 group: gi-labs
 method: specimen
 summary: |
-  涵蓋糞便顏色性狀判讀、常規顯微化學項目與出血篩檢重點
-  對照化學法 (gFOBT) 飲食藥物限制與免疫法 (FIT) 免限飲食差異
-  整理國健署民國 114 年擴大公費大腸癌篩檢資格與舊制比較
-  釐清勿混尿經血、寄生蟲保溫立即送與困難梭狀桿菌僅檢水便規則
+  本頁涵蓋糞便顏色與性狀判讀、常規顯微與化學項目及胃腸道出血篩檢重點
+  內容對照化學法潛血檢查的飲食與藥物限制，以及免疫法潛血檢查免限飲食之差異
+  本頁並整理國健署民國 114 年擴大公費大腸癌篩檢資格與舊制比較
+  採檢時須避免混入尿液或經血，阿米巴滋養體須保溫立即送檢，困難梭狀桿菌則僅檢驗未成形水便與稀便
 reviewed: false
 updated: 2026-12-20
 references:
@@ -26,7 +26,7 @@ references:
 ## 重點摘要 {#summary}
 
 - 柏油黑便上消化道出血、鮮紅血便下消化道出血、灰白便膽道阻塞、非出血黑便排查鐵劑鉍劑
-- 化學法 (guaiac-based fecal occult blood test, gFOBT) 前 3 天禁紅肉內臟高過氧化酶生蔬維生素 C，留意非類固醇抗發炎藥 (nonsteroidal anti-inflammatory drugs, NSAIDs)（待核對）
+- 化學法 (guaiac-based fecal occult blood test, gFOBT) 採檢前 3 天須禁食紅肉、內臟、高過氧化酶生蔬與維生素 C，並留意非類固醇抗發炎藥 (nonsteroidal anti-inflammatory drugs, NSAIDs) 的影響（待核對）
 - 免疫法 (fecal immunochemical test, FIT) 專一偵測人類血紅素球蛋白，免限飲食，主要篩檢下消化道出血
 - 國健署民國 114 年擴大免費 FIT 45–74 歲及 40–44 歲家族史者每 2 年 1 次（來源：[衛生福利部](https://www.mohw.gov.tw/cp-7176-83045-1.html)）
 - 避免混尿液經血馬桶水清潔劑

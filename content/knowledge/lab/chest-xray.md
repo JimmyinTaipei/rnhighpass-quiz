@@ -4,7 +4,8 @@ subtitle: Chest X-ray (CXR)
 aliases: [CXR, 胸部X光, 胸腔X光, Chest X-ray, Chest Radiograph]
 summary: |
   胸部 X 光以游離輻射快速呈現肺野、心臟輪廓、肋膜、縱膈與管路位置，是呼吸與急症評估常用檢查
-  國考最常考後前位(PA)與前後位(AP)差異、深吸氣閉氣配合、懷孕輻射評估與常見報告用語判讀
+  標準評估宜採直立後前位，床邊多為前後位而易使心臟陰影放大，檢查時須移除金屬物品並深吸氣後閉氣保持不動
+  一般胸部 X 光不使用顯影劑且不需禁食，育齡女性檢查前仍須詢問懷孕可能並依情況評估屏蔽或替代檢查
 method: imaging
 system: respiratory
 alsoIn: [cardiovascular, critical-care]
