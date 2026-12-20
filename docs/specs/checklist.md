@@ -78,7 +78,7 @@
   （12-20 Neon medium：第 1 輪四份成品已存 `工作文件/檢驗擴充/`、第一關審查 `review-r1.md` 完成；已備妥第 40 節 Neon high 第 1 輪醫學核對提示詞，並將第 36 節原地更新為第 2 輪 4 篇新詳頁 Muse 提示詞；告一段落待 A 確認後派工）
   （12-20 Helium：第 1 輪落地待審，分支 `helium-lab-r1`，[回報](reports/report-helium-lab-r1.md)；新頁 `wbc`、`imaging-overview`、`chest-xray`，已精簡 `complete-blood-count`（保留全部 `{#id}` 與 7 個 `kb-` 表 ID、套用 `medical-review-r1` 第 4／5 項）及 `respiratory-assessment#imaging`；build／source-scan／5 張 1440px 截圖通過，未合併、未部署）
   （12-20 晚 Opus：第 1 輪（wbc、imaging-overview、chest-xray＋CBC、呼吸評估精簡）審過合併 main，未部署；第 2 輪 Muse 製作中）
-  （12-20 Neon medium：第 2 輪四份新詳頁 `r2-anc`／`r2-platelet`／`r2-hemoglobin-rbc`／`r2-creatinine-egfr` 已完成醫學查核與機械覆核，全數放行於 `muse-inbox/lab/`（附 `medical-review-r2.md`，剩 3 項小拍板不阻擋整合），可交 A 轉 Helium high 落地；已建立隔離暫存區 `muse-inbox/`，第 3 輪 4 篇影像詳頁與第 4～8 輪跨夜一條龍工作包 `muse-inbox/overnight-r4-r8-prompt.md`（第 44 節，21 篇含醫學查核與斷點續跑）均已備妥；第 3 輪完成後將請 A 評估新增跨系統影像群組）
+  （12-20 Neon medium：第 2 輪四份放行於 `muse-inbox/lab/`（`medical-review-r2.md`）待交 A 轉 Helium 落地；第 3 輪 4 篇影像詳頁 `r3-ct-scan`／`r3-mri`／`r3-ultrasound`／`r3-xray-common-sites` 零錯誤通過第一關審查 `muse-inbox/lab/review-r3.md`，可直接交 Muse 做第 3 輪醫學查核補源（含建議 A 評估於 `taxonomy.yml` 新增跨系統影像群組）並接著跑第 44 節 R4～R8 跨夜一條龍）
   （12-20 Helium high：第 2 輪落地待審，分支 `helium-lab-r2`，[回報](reports/report-helium-lab-r2.md)；新增 `anc`、`platelet`、`hemoglobin-rbc`、`creatinine-egfr`，同步精簡 `complete-blood-count`（保留全部 `{#id}` 與 7 個 `kb-` 表 ID）、`renal-function-tests`、`wbc` 與改嵌 `cancer-treatment-toxicities`（`![[anc#grading]]`），並落實三項 12-20 拍板；build／baseline（CBC 三錨七表）／source-scan／7 張 1440px 截圖通過；12-20 Opus 審過合併 main 0210a7c6（表格 ID 全保留，只改標題成摘要），未部署）
 
 ## 四、發布後

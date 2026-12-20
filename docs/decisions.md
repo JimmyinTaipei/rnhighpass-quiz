@@ -53,4 +53,5 @@
 | 12-20 | **一個內容一個來源**：同一件事只在一頁寫完整，其他頁（知識頁、章節閱讀、比較表）用連結或 `::embed` 指過去，不複製改寫第二份。**正文有必要時可以改寫**（含章節閱讀需要的段落），但改的是那唯一的一份，改完其他頁連結過去，不能出現內容相近的另一份（[chapter-reading-foundation](specs/chapter-reading-foundation.md) L1 照此解讀）。**章節閱讀的題目**：每節嵌入 0～3 題精選、預設收合（題號引用、同章不重複），下方保留「本節 N 題／另有跨章 N 題」連結去刷完整題組。分工改依 AA Index v5.1：Helium high 取代 hydrogen、Helium xhigh 當第二審查／A 備援、醫學內容仍交 Neon high（[agent-workflow](agent-workflow.md) 第一節） |
 | 12-20 | **科目頁章節卡**：左「讀本章」、右「看考題」，點卡片空白處＝讀本章；未放行章左鈕改「看考點」、空白處＝看考點。交 Astra R4（交辦第 38 節） |
 | 12-20 | **「章節頁」定名**：新的閱讀頁叫「章節頁」，模式叫「讀本章」「看考題」，舊的叫「舊考點」。**主檔一律在知識庫，章節頁只排順序、挑題、串連結**（跨章少的科目一章對 1～3 篇知識頁，順序不順就改那篇；跨章多的科目以疾病頁為主檔，基礎醫學用嵌入或連結，兒科／成人差異寫在疾病頁小兒段或比較表）。章節頁操作往知識頁靠攏（星星、筆記掛在知識庫原段落、目錄不顯示題數、小測驗／看考題、膠囊鈕）。**舊考點分兩步**：先把國考趨勢併進章節頁、舊考點留退路；全部章開放後才刪 |
+| 12-20 | **影像頁新增群組**：`taxonomy.yml` 的 `fundamentals` 下新增 `{ id: diagnostic-imaging, name: 影像與放射檢查, type: lab }`；imaging-overview、chest-xray、第 3 輪 ct-scan／mri／ultrasound／xray-common-sites 與第 5 輪 nuclear-medicine 補 `group: diagnostic-imaging`，由 Helium 在第 3 輪落地時一併做（取代 lab-expansion-plan 五-1「不填 group」） |
 | 未回覆（照建議） | Q3 知識頁題數只做標示；Q5 國考模式不顯示每日題數；Q6 疾病索引先留在導覽 |
