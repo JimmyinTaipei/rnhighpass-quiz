@@ -81,6 +81,7 @@
   （12-20 晚 Opus：第 1 輪（wbc、imaging-overview、chest-xray＋CBC、呼吸評估精簡）審過合併 main，未部署；第 2 輪 Muse 製作中）
   （12-20 Neon medium：第 3 輪 4 篇影像詳頁 `r3-ct-scan`／`r3-mri`／`r3-ultrasound`／`r3-xray-common-sites` 已完成醫學查核與零瑕疵機械覆核，全數放行於 `muse-inbox/lab/`（附 `medical-review-r3.md`，含請 A 評估新增 `taxonomy.yml` 跨系統影像群組 `diagnostic-imaging` 與 2 項小拍板），可交 A 轉 Helium high 落地；Muse 已自動銜接啟動 R4～R8 跨夜一條龍，明日統一覆核）
   （12-20 Helium high：第 2 輪落地待審，分支 `helium-lab-r2`，[回報](reports/report-helium-lab-r2.md)；新增 `anc`、`platelet`、`hemoglobin-rbc`、`creatinine-egfr`，同步精簡 `complete-blood-count`（保留全部 `{#id}` 與 7 個 `kb-` 表 ID）、`renal-function-tests`、`wbc` 與改嵌 `cancer-treatment-toxicities`（`![[anc#grading]]`），並落實三項 12-20 拍板；build／baseline（CBC 三錨七表）／source-scan／7 張 1440px 截圖通過；12-20 Opus 審過合併 main 0210a7c6（表格 ID 全保留，只改標題成摘要），未部署）
+  （12-20 晚 Opus：第 3 輪 helium-lab-r3 合併 main 3698b890（影像 4 頁＋diagnostic-imaging 群組），未部署；Muse 第 4～8 輪跑中）
   （12-20 Helium high：第 3 輪落地待審，分支 `helium-lab-r3`，[回報](reports/report-helium-lab-r3.md)；`taxonomy.yml` 新增群組 `diagnostic-imaging`，新增 `ct-scan`、`mri`、`ultrasound`、`xray-common-sites`（Mettler 2008 改引完畢但 RSNA 原文頁遭 Cloudflare 阻擋暫留待核對），互連並精簡 `imaging-overview`、`neuro-assessment`、`urologic-diagnostic-procedures`（原 `{#id}`／`::questions`／表 ID 0 遺失）；build／baseline／source-scan／標點／6 張 1440px 截圖通過，未合併、未部署）
 
 ## 四、發布後

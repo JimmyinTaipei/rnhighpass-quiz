@@ -203,3 +203,5 @@
 1. 同意：跨系統影像頁 `system: fundamentals`＋`alsoIn` 掛主要系統、不填 `group`；`taxonomy.yml` 暫不新增群組，等第 3 輪影像頁變多再評估
 2. 同意第 1 輪 `#anc` 不動。第 2 輪拆 `anc` 詳頁時：完整分級與計算放 `anc` 頁（唯一來源），`cancer-treatment-toxicities` 改嵌 `anc` 頁的對應段；`complete-blood-count#anc` 錨點保留，只留一行摘要＋連結（不留第二份分級表）
 3. 同意：第 1 輪 Helium 落地 `chest-xray` 時，同步把 `respiratory-assessment#imaging` 的胸部 X 光條目縮成摘要＋`[[chest-xray]]`，`#imaging` 錨點保留
+
+- （12-20 晚 A）**落地規則補充**：清單連續 2 行以上同一個前綴（檢查前／中／後等）時，父項只寫階段名、子項退一層寫「1.」（見 decisions 12-20）；第 4～8 輪由 Helium 落地時一併處理，Muse 稿不用重寫
