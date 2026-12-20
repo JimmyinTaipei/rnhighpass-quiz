@@ -70,8 +70,6 @@ references:
 
 ### 口腔清潔溶液 {#oral-solutions}
 
-依課本表 7-1 整理（上冊 309）
-
 :::table{#kb-hygiene-comfort-care-oral-solutions-a399e096 title="身體清潔與舒適護理：口腔、更衣、沐浴、背部、指甲與會陰｜口腔清潔溶液：溶液／用途與特點"}
 
 | 溶液 | 用途與特點 |

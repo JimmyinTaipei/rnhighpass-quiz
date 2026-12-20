@@ -108,7 +108,7 @@ references:
 ### 衛生所 {#health-station}
 
 - 最基層的醫療衛生服務單位，1945 年首創
-- 各階段任務（課本整理）：
+- 各階段任務：
 
 :::table{#kb-health-administration-system-health-station-51420dac title="衛生行政組織與健康照護體系｜衛生所：時期／重點"}
 

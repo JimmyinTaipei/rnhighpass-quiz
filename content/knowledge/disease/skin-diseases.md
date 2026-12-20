@@ -66,7 +66,7 @@ references:
 
 :::
 
-- 直徑切點因教科書而異：台灣護理國考用書（華杏《成人內外科護理學》下冊表 21-3）、*Bolognia's Dermatology* 與 *MSD Manual* 以 **1 cm** 區分斑疹／斑片、丘疹／斑塊、水泡／大水泡（結節 > 1 cm，通常 1–2 cm，> 2 cm 稱腫瘤）；*Fitzpatrick's Color Atlas* 等部分皮膚科教科書則以 **0.5 cm** 為丘疹與水泡切點，本表依台灣國考常用之 **1 cm** 切點整理
+- 直徑切點因教科書而異：台灣護理國考用書、*Bolognia's Dermatology* 與 *MSD Manual* 以 **1 cm** 區分斑疹／斑片、丘疹／斑塊、水泡／大水泡（結節 > 1 cm，通常 1–2 cm，> 2 cm 稱腫瘤）；*Fitzpatrick's Color Atlas* 等部分皮膚科教科書則以 **0.5 cm** 為丘疹與水泡切點，本表依台灣國考常用之 **1 cm** 切點整理
 
 ### 續發性病灶 {#secondary-lesions}
 

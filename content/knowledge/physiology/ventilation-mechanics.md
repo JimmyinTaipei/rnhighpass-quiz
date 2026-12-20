@@ -87,7 +87,7 @@ references:
 
 :::
 
-胸膜內壓約 −4 mmHg、隨呼吸小幅起伏但始終低於肺泡壓與大氣壓（來源：OpenStax Anatomy and Physiology 2e，22.3）
+胸膜內壓約 −4 mmHg、隨呼吸小幅起伏但始終低於肺泡壓與大氣壓
 
 - 吸氣的順序
    1. 橫膈與外肋間肌收縮 → 胸腔變大
@@ -147,7 +147,7 @@ references:
 
 :::
 
-數值為健康年輕男性的約略值（來源：Guyton and Hall Textbook of Medical Physiology；OpenStax Anatomy and Physiology 2e，22.3）；女性約少 20–25%，也隨年齡、身高、姿勢改變
+數值為健康年輕男性的約略值；女性約少 20–25%，也隨年齡、身高、姿勢改變
 
 - 「容積」是不能再分的單一量；「容量」是兩個以上容積相加
 - **肺量計量不到餘氣容積**，所以也量不到 FRC 與 TLC；要用氦氣稀釋、氮氣沖洗或體箱

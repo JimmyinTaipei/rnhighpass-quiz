@@ -92,7 +92,7 @@ references:
 
 :::
 
-嬰兒到成人的範圍引自 OpenStax Fundamentals of Nursing，7.2；新生兒為國考常用值
+新生兒為國考常用值
 
 - 新生兒的**週期性呼吸**：短暫停頓是正常的；停止呼吸 **20 秒以上**，或較短但合併**心跳變慢、發紺或血氧下降**，才是**呼吸暫停**（來源：[AAP. Apnea of Prematurity, Pediatrics 2016](https://doi.org/10.1542/peds.2015-3757)），早產兒照護留第 16 輪
 

@@ -58,6 +58,8 @@
   - 0 條的 13 包未逐頁驗證，抽 2～3 包人工抽查再決定要不要重跑
 - [x] 3. **C-3 修正做完後拿掉知識頁「草稿」標記**（使用者 12-17 定）：站長看到的「草稿・待審閱」／「・草稿」（`ArticleView.tsx`、`ArticleCard.tsx`、`ArticleRowLabel.tsx`，依文章 `reviewed` 判斷）全部拿掉，可以把全部文章標成已審或直接移除顯示；之後抽查還有零星待檢查也不影響，待檢查改記在需確認清單
   （12-20 Opus：拿掉三處顯示，`showDraft` 參數留著之後再清；合併 main 未部署）
+- [ ] 4. **知識頁拿掉課本來源（同書、表號）**：規格 [knowledge-remove-textbook-sources](knowledge-remove-textbook-sources.md)；回報 [report-helium-textbook-sources](reports/report-helium-textbook-sources.md)
+  （12-20 Helium：待審，分支 helium-textbook-sources，已改 116 檔 +427/-679 行、附 121 筆疑似照課本表格編排清單與 5 張截圖，未合併、未部署）
 
 ## 四、發布後
 

@@ -232,9 +232,9 @@ references:
 
 :::
 
-### 家系圖符號（課本圖 19-2） {#genogram}
+### 家系圖符號 {#genogram}
 
-:::table{#kb-family-nursing-genogram-c58ab8a6 title="家庭評估與護理｜家系圖符號（課本圖 19-2）：符號／意思"}
+:::table{#kb-family-nursing-genogram-c58ab8a6 title="家庭評估與護理｜家系圖符號：符號／意思"}
 
 | 符號 | 意思 |
 |---|---|
