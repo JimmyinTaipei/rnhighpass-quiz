@@ -1,0 +1,5 @@
+- {{quality-management-concepts#summary|控制類型}}
+- {{nursing-budgeting-drg#summary|預算目的}}
+- {{nursing-budgeting-drg#summary|編列方式}}
+- {{nursing-budgeting-drg#summary|DRGs}}
+- {{nursing-cost-analysis#summary|人力成本}}

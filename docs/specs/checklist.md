@@ -52,6 +52,7 @@
   （12-20 Neon high：待審，分支 neon-cr-r7，[R7 回報](reports/report-neon-cr-r7.md)，修正本機正式建置 `test-chapter-reading-http.mjs` 失敗（第 0 項）＋科目頁雙淺色按鈕靠左／64px 大進度圈／期中期末標記併按鈕列＋章節頁子節與表頭科目色／灰箭頭／本章考題框／範圍列降高併跨章／目錄支援搜尋與切章＋附目錄差異清單，零 migration、0 新增查詢、76／76 測試＋正式建置 HTTP 測試＋21 張截圖全通過，未合併、未部署）
   （12-20 Helium high：待審，分支 helium-admin-405-406，[報告](reports/report-helium-admin-405-406.md)，行政 405／406 review v1（精選 27＋44 題、0 pending、5 行導讀），build／skeleton 7/7／baseline 0 警告／lint／tsc 通過，未合併、未部署；續做第 56 節 409＋410）
   （12-20 Helium high：待審，分支 helium-admin-409-410，[報告](reports/report-helium-admin-409-410.md)，行政 409 review v1／410 draft v1（精選 30＋30 題、5 行導讀；410 `t-7533` 依第 56 節維持 pending，待第 57 節接 `dispute-categories`），build／skeleton 7/7／baseline 0 警告／lint／tsc 通過，未合併、未部署）
+  （12-20 Helium high：待審，分支 helium-admin-407-408，[報告](reports/report-helium-admin-407-408.md)，行政 408／410 review v1、407 draft v1（精選 36＋16 題、5 行導讀；`t-7495`→`manager-qualifications-traits`、`t-7507`→`control-techniques`、`t-7533`→`dispute-categories`；`t-7496` 保留 pending）及 403 導讀縮至 5 行，build／skeleton 7/7／baseline 0 警告／lint／tsc 通過，未合併、未部署）
 
 ## 二、發布前檢查（launch-plan 第三節）
   （12-20 深夜 Opus：預覽 `983b5f50` 使用者看過、已切正式；R3 審過合併 main 未部署；42 章節頁調整、38 科目頁章節卡改派 Neon）

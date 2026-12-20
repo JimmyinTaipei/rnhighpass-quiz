@@ -4,7 +4,8 @@
   "chapterId": 410,
   "version": 1,
   "revision": "rev-410-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "f51654da81d7806e1f4ee00e5b36751a47c868582e0dba8902ed283905c26419",
   "intro": "410/intro.md",
   "sections": [
     {
@@ -296,8 +297,16 @@
       "order": 2,
       "natural_key": "醫療糾紛的預防及處理>台灣醫療糾紛案件類別",
       "title": "台灣醫療糾紛案件類別",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "dispute-categories",
+          "source": "legal-liability-disputes#dispute-categories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },

@@ -1,0 +1,5 @@
+- {{leadership-theories#summary|領導理論發展順序}}
+- {{leadership-power-styles#summary|七種權力}}
+- {{organizational-communication#summary|溝通方向}}
+- {{motivation-theories#summary|激勵理論分}}
+- {{conflict-change-management#summary|Thomas 五種處理行為}}
