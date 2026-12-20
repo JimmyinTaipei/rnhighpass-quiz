@@ -4,7 +4,9 @@
   "chapterId": 409,
   "version": 1,
   "revision": "rev-409-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "0f39a8a57499ca4f1327b2eddb0a0e784e6b6c5f79a48fd54eb405e27b7d1af4",
+  "intro": "409/intro.md",
   "sections": [
     {
       "key": "t-6086",
@@ -13,29 +15,7 @@
       "natural_key": "護理品質管理基本概念",
       "title": "護理品質管理基本概念",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6086-1",
-          "source": "quality-management-concepts#qa",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6086-2",
-          "source": "quality-management-concepts#evolution",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6086-3",
-          "source": "quality-management-concepts#donabedian",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -45,17 +25,42 @@
       "order": 1,
       "natural_key": "護理品質管理基本概念>護理品質的定義與保證模式",
       "title": "護理品質的定義與保證模式",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7514-1",
+          "readingItemId": "qa",
+          "source": "quality-management-concepts#qa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "evolution",
+          "source": "quality-management-concepts#evolution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "donabedian",
           "source": "quality-management-concepts#donabedian",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6086-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "control",
+          "source": "quality-management-concepts#control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_FA_073",
+        "111-1_FA_076",
+        "112-1_FA_073"
+      ],
       "extensions": []
     },
     {
@@ -64,17 +69,28 @@
       "order": 2,
       "natural_key": "護理品質管理基本概念>護理品質保證的範圍與測量工具",
       "title": "護理品質保證的範圍與測量工具",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7515-1",
+          "readingItemId": "donabedian-back",
           "source": "quality-management-concepts#donabedian",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6086-3"
+          "sharedAt": "donabedian"
+        },
+        {
+          "readingItemId": "efficiency",
+          "source": "quality-management-concepts#efficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_071",
+        "110-1_FA_076",
+        "112-2_FA_061"
+      ],
       "extensions": []
     },
     {
@@ -86,14 +102,39 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7516-1",
+          "readingItemId": "cqi",
+          "source": "quality-management-concepts#cqi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "topic-selection",
+          "source": "quality-management-concepts#topic-selection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pdca",
+          "source": "quality-improvement-tools#pdca",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "lean",
           "source": "quality-improvement-tools#lean",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_062",
+        "114-1_FA_048",
+        "110-2_FA_080"
+      ],
       "extensions": []
     },
     {
@@ -105,11 +146,11 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7517-1",
+          "readingItemId": "qa-standards",
           "source": "quality-management-concepts#qa",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6086-1"
+          "sharedAt": "qa"
         }
       ],
       "practiceIds": [],
@@ -122,43 +163,7 @@
       "natural_key": "品質改善工具與模式",
       "title": "品質改善工具與模式",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6087-1",
-          "source": "quality-improvement-tools#pdca",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6087-2",
-          "source": "quality-improvement-tools#qcc",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6087-3",
-          "source": "quality-improvement-tools#seven-tools",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6087-4",
-          "source": "quality-improvement-tools#rca-fmea",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6087-5",
-          "source": "quality-improvement-tools#bsc",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -168,17 +173,49 @@
       "order": 1,
       "natural_key": "品質改善工具與模式>羅斯麥迪可斯模式（RMM）與品質管制圈",
       "title": "羅斯麥迪可斯模式（RMM）與品質管制圈",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7518-1",
+          "readingItemId": "qa-rmm",
+          "source": "quality-management-concepts#qa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "qa"
+        },
+        {
+          "readingItemId": "pdca-back",
+          "source": "quality-improvement-tools#pdca",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "pdca"
+        },
+        {
+          "readingItemId": "qcc",
+          "source": "quality-improvement-tools#qcc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "seven-tools",
           "source": "quality-improvement-tools#seven-tools",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6087-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "new-seven",
+          "source": "quality-improvement-tools#new-seven",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_077",
+        "106-2_FA_077",
+        "115-3_FA_048"
+      ],
       "extensions": []
     },
     {
@@ -187,17 +224,20 @@
       "order": 2,
       "natural_key": "品質改善工具與模式>根本原因分析與失效模式與效應分析（FMEA）",
       "title": "根本原因分析與失效模式與效應分析（FMEA）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7519-1",
+          "readingItemId": "rca-fmea",
           "source": "quality-improvement-tools#rca-fmea",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6087-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-2_FA_077",
+        "114-2_FA_049"
+      ],
       "extensions": []
     },
     {
@@ -206,17 +246,21 @@
       "order": 3,
       "natural_key": "品質改善工具與模式>平衡計分卡",
       "title": "平衡計分卡",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7520-1",
+          "readingItemId": "bsc",
           "source": "quality-improvement-tools#bsc",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6087-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_080",
+        "110-1_FA_080",
+        "115-3_FA_036"
+      ],
       "extensions": []
     },
     {
@@ -226,36 +270,7 @@
       "natural_key": "護理評鑑制度",
       "title": "護理評鑑制度",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6088-1",
-          "source": "accreditation-evaluation#types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6088-2",
-          "source": "accreditation-evaluation#pfm",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6088-3",
-          "source": "accreditation-evaluation#criteria",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6088-4",
-          "source": "accreditation-evaluation#nursing-audit",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -265,17 +280,35 @@
       "order": 1,
       "natural_key": "護理評鑑制度>醫院評鑑類級與評鑑改革",
       "title": "醫院評鑑類級與評鑑改革",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7521-1",
+          "readingItemId": "accred-types",
+          "source": "accreditation-evaluation#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pfm",
           "source": "accreditation-evaluation#pfm",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6088-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "criteria",
+          "source": "accreditation-evaluation#criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_080",
+        "109-2_FA_080",
+        "111-2_FA_074"
+      ],
       "extensions": []
     },
     {
@@ -284,17 +317,27 @@
       "order": 2,
       "natural_key": "護理評鑑制度>護理評鑑的重要性",
       "title": "護理評鑑的重要性",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7522-1",
+          "readingItemId": "pfm-back",
+          "source": "accreditation-evaluation#pfm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "pfm"
+        },
+        {
+          "readingItemId": "nursing-audit",
           "source": "accreditation-evaluation#nursing-audit",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6088-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_065",
+        "108-1_FA_072"
+      ],
       "extensions": []
     },
     {
@@ -304,82 +347,68 @@
       "natural_key": "護理資訊系統與病人安全",
       "title": "護理資訊系統與病人安全",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6089-1",
-          "source": "nursing-information-systems#concept",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6089-2",
-          "source": "nursing-information-systems#safety",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6089-3",
-          "source": "nursing-information-systems#emr",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6089-4",
-          "source": "nursing-information-systems#security",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6089-5",
-          "source": "nursing-information-systems#incidents",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7523",
-      "parent": "t-6089",
-      "order": 1,
-      "natural_key": "護理資訊系統與病人安全>電子病歷與資訊安全",
-      "title": "電子病歷與資訊安全",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7523-1",
-          "source": "nursing-information-systems#security",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6089-4"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7524",
       "parent": "t-6089",
-      "order": 2,
+      "order": 1,
       "natural_key": "護理資訊系統與病人安全>護理資訊系統（NIS）的功能、目標與應用",
       "title": "護理資訊系統（NIS）的功能、目標與應用",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7524-1",
+          "readingItemId": "nis-concept",
           "source": "nursing-information-systems#concept",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6089-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "nis-safety",
+          "source": "nursing-information-systems#safety",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_071",
+        "110-1_FA_066",
+        "115-1_FA_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7523",
+      "parent": "t-6089",
+      "order": 2,
+      "natural_key": "護理資訊系統與病人安全>電子病歷與資訊安全",
+      "title": "電子病歷與資訊安全",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "emr",
+          "source": "nursing-information-systems#emr",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "security",
+          "source": "nursing-information-systems#security",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_FA_008",
+        "115-2_FA_049",
+        "115-3_FA_047"
+      ],
       "extensions": []
     },
     {
@@ -388,18 +417,24 @@
       "order": 3,
       "natural_key": "護理資訊系統與病人安全>病人安全事件（跌倒、給藥錯誤、醫療糾紛）",
       "title": "病人安全事件（跌倒、給藥錯誤、醫療糾紛）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7525-1",
+          "readingItemId": "incidents",
           "source": "nursing-information-systems#incidents",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6089-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "109-2_FA_071",
+        "110-2_FA_079"
+      ],
+      "extensions": [
+        "patient-safety-reporting#reporting-principles",
+        "legal-liability-disputes#prevention"
+      ]
     },
     {
       "key": "t-6090",

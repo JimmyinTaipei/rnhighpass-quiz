@@ -5,6 +5,7 @@
   "version": 1,
   "revision": "rev-410-1",
   "status": "draft",
+  "intro": "410/intro.md",
   "sections": [
     {
       "key": "t-6091",
@@ -13,36 +14,7 @@
       "natural_key": "護理行政管理之倫理考量",
       "title": "護理行政管理之倫理考量",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6091-1",
-          "source": "nursing-ethics-principles#four-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6091-2",
-          "source": "nursing-ethics-principles#ethics-views",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6091-3",
-          "source": "nursing-ethics-principles#code",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6091-4",
-          "source": "end-of-life-care#law",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -52,18 +24,52 @@
       "order": 1,
       "natural_key": "護理行政管理之倫理考量>護理倫理原則與應用（含安寧緩和醫療、臨終照護）",
       "title": "護理倫理原則與應用（含安寧緩和醫療、臨終照護）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7527-1",
+          "readingItemId": "four-principles",
           "source": "nursing-ethics-principles#four-principles",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6091-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "confidentiality",
+          "source": "nursing-ethics-principles#confidentiality",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "ethics-code",
+          "source": "nursing-ethics-principles#code",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "eol-law",
+          "source": "end-of-life-care#law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "brain-death",
+          "source": "end-of-life-care#brain-death",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "111-1_FA_059",
+        "105-1_FA_002",
+        "113-2_FA_033"
+      ],
+      "extensions": [
+        "organizational-communication#social-media"
+      ]
     },
     {
       "key": "t-7528",
@@ -71,14 +77,14 @@
       "order": 2,
       "natural_key": "護理行政管理之倫理考量>倫理觀（功利論、形式論、利己主義）",
       "title": "倫理觀（功利論、形式論、利己主義）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7528-1",
+          "readingItemId": "ethics-views",
           "source": "nursing-ethics-principles#ethics-views",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6091-2"
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
@@ -91,36 +97,7 @@
       "natural_key": "護理行政管理之法律考量",
       "title": "護理行政管理之法律考量",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6092-1",
-          "source": "nursing-personnel-act#practice-rules",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6092-2",
-          "source": "nursing-personnel-act#duties",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6092-3",
-          "source": "legal-liability-disputes#three-liabilities",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6092-4",
-          "source": "medical-records-consent#informed-consent",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -130,17 +107,56 @@
       "order": 1,
       "natural_key": "護理行政管理之法律考量>護理人員法及其施行細則",
       "title": "護理人員法及其施行細則",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7529-1",
+          "readingItemId": "license-vs-cert",
+          "source": "nursing-personnel-act#license-vs-certificate",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "practice-rules",
+          "source": "nursing-personnel-act#practice-rules",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "continuing-ed",
+          "source": "nursing-personnel-act#continuing-education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "duties",
           "source": "nursing-personnel-act#duties",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6092-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "np-act",
+          "source": "nursing-personnel-act#nurse-practitioner",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "penalties",
+          "source": "nursing-personnel-act#penalties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_059",
+        "115-2_FA_002",
+        "112-1_FA_047"
+      ],
       "extensions": []
     },
     {
@@ -149,18 +165,31 @@
       "order": 2,
       "natural_key": "護理行政管理之法律考量>護理行政人員應負的法律責任",
       "title": "護理行政人員應負的法律責任",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7530-1",
+          "readingItemId": "three-liabilities",
           "source": "legal-liability-disputes#three-liabilities",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6092-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "child-protection",
+          "source": "legal-liability-disputes#child-protection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "111-1_FA_002",
+        "111-1_OP_041",
+        "106-2_makeup_FA_059"
+      ],
+      "extensions": [
+        "nurse-scheduling#labor-law"
+      ]
     },
     {
       "key": "t-7531",
@@ -168,17 +197,49 @@
       "order": 3,
       "natural_key": "護理行政管理之法律考量>病歷管理與知情同意",
       "title": "病歷管理與知情同意",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7531-1",
+          "readingItemId": "record-keeping",
+          "source": "medical-records-consent#record-keeping",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "retention",
+          "source": "medical-records-consent#retention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "custody-privacy",
+          "source": "medical-records-consent#custody-privacy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "informed-consent",
           "source": "medical-records-consent#informed-consent",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6092-4"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "patient-rights",
+          "source": "medical-records-consent#patient-rights",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-1_FA_009",
+        "106-2_FA_054",
+        "108-2_FA_051"
+      ],
       "extensions": []
     },
     {
@@ -188,29 +249,7 @@
       "natural_key": "醫療糾紛的預防及處理",
       "title": "醫療糾紛的預防及處理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6093-1",
-          "source": "legal-liability-disputes#prevention",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6093-2",
-          "source": "legal-liability-disputes#handling",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6093-3",
-          "source": "legal-liability-disputes#dispute-act",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -220,17 +259,35 @@
       "order": 1,
       "natural_key": "醫療糾紛的預防及處理>醫療糾紛的預防與處理",
       "title": "醫療糾紛的預防與處理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7532-1",
+          "readingItemId": "dispute-prevention",
+          "source": "legal-liability-disputes#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dispute-handling",
           "source": "legal-liability-disputes#handling",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6093-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dispute-act",
+          "source": "legal-liability-disputes#dispute-act",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_FA_048",
+        "113-3_FA_048",
+        "114-1_FA_050"
+      ],
       "extensions": []
     },
     {
@@ -251,36 +308,7 @@
       "natural_key": "醫院環境安全管理與職業災害預防",
       "title": "醫院環境安全管理與職業災害預防",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6094-1",
-          "source": "hospital-safety-environment#environment-system",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6094-2",
-          "source": "hospital-safety-environment#disaster-response",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6094-3",
-          "source": "hospital-safety-environment#hazard-types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6094-4",
-          "source": "infection-control#mdro-occupational",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -290,17 +318,35 @@
       "order": 1,
       "natural_key": "醫院環境安全管理與職業災害預防>醫院環境安全管理（含火災應變）",
       "title": "醫院環境安全管理（含火災應變）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7534-1",
+          "readingItemId": "environment-system",
+          "source": "hospital-safety-environment#environment-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "disaster-response",
           "source": "hospital-safety-environment#disaster-response",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6094-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "medical-waste",
+          "source": "hospital-safety-environment#medical-waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_FA_045",
+        "111-2_FA_007",
+        "109-1_FA_072"
+      ],
       "extensions": []
     },
     {
@@ -309,17 +355,35 @@
       "order": 2,
       "natural_key": "醫院環境安全管理與職業災害預防>職業災害之預防（含針扎傷、下背痛、職場暴力）",
       "title": "職業災害之預防（含針扎傷、下背痛、職場暴力）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7535-1",
+          "readingItemId": "hazard-types",
           "source": "hospital-safety-environment#hazard-types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6094-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "health-exam",
+          "source": "hospital-safety-environment#health-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "mdro-occupational",
+          "source": "infection-control#mdro-occupational",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_FA_064",
+        "114-1_FA_045",
+        "112-2_FA_065"
+      ],
       "extensions": []
     },
     {
@@ -329,50 +393,7 @@
       "natural_key": "病人安全管理與傳染病防治",
       "title": "病人安全管理與傳染病防治",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6095-1",
-          "source": "patient-safety-reporting#reporting-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6095-2",
-          "source": "patient-safety-reporting#event-classification",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6095-3",
-          "source": "patient-safety-reporting#national-goals",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6095-4",
-          "source": "infection-control-administration#hospital-system",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6095-5",
-          "source": "infection-control-administration#reporting-duty",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6095-6",
-          "source": "infection-control#transmission-based-precautions",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -382,17 +403,49 @@
       "order": 1,
       "natural_key": "病人安全管理與傳染病防治>建立病人安全環境的策略與通報系統",
       "title": "建立病人安全環境的策略與通報系統",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7536-1",
+          "readingItemId": "reporting-principles",
+          "source": "patient-safety-reporting#reporting-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "event-classification",
           "source": "patient-safety-reporting#event-classification",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6095-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "reporting-levels",
+          "source": "patient-safety-reporting#reporting-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "tpr-categories",
+          "source": "patient-safety-reporting#tpr-categories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "national-goals",
+          "source": "patient-safety-reporting#national-goals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-1_FA_042",
+        "111-2_FA_063",
+        "115-1_FA_041"
+      ],
       "extensions": []
     },
     {
@@ -404,14 +457,53 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7537-1",
-          "source": "hospital-safety-environment#medical-waste",
+          "readingItemId": "hospital-system",
+          "source": "infection-control-administration#hospital-system",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "cleaning",
+          "source": "infection-control-administration#cleaning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "hand-hygiene",
+          "source": "infection-control#hand-hygiene",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "ppe",
+          "source": "infection-control#ppe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "transmission-precautions",
+          "source": "infection-control#transmission-based-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "waste-back",
+          "source": "hospital-safety-environment#medical-waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "medical-waste"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-2_FA_039",
+        "114-2_FA_046",
+        "109-2_FA_012"
+      ],
       "extensions": []
     },
     {
@@ -420,18 +512,32 @@
       "order": 3,
       "natural_key": "病人安全管理與傳染病防治>傳染病分類與感染三要素",
       "title": "傳染病分類與感染三要素",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7538-1",
+          "readingItemId": "reporting-duty",
           "source": "infection-control-administration#reporting-duty",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6095-5"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "hiv",
+          "source": "infection-control-administration#hiv",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "115-2_FA_047",
+        "113-1_FA_046",
+        "108-2_MS_005"
+      ],
+      "extensions": [
+        "notifiable-diseases#categories",
+        "infection-control#chain-of-infection"
+      ]
     }
   ]
 }
