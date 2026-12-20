@@ -45,6 +45,7 @@
   （12-20 Opus：R1＋C1、R2 審過合併 main；待上預覽站給使用者看 /chapters/390、403（DEV），一般帳號舊章節頁要實測背景同步正常）
   （12-20 Astra：待審，分支 astra-cr-r2，commit bd2c9e4e，[R2 回報](reports/report-astra-cr-r2.md)、[整批回報](reports/report-batch-cr-1.md)。請 A 複核唯讀驗權、站長試看兩章並確認行政現況與趨勢是否補強，未合併、未部署）
   （12-20 Astra：待審，分支 astra-cr-r3，commit 36c85ad4，[R3 回報](reports/report-astra-cr-r3.md)，待非製作者複核作答及補送，未開放）
+  （12-20 Neon extra high：待審，分支 neon-cr-r5，commit 9d49b276，[R5 回報](reports/report-neon-cr-r5.md)，零 migration，18 張截圖＋正式模式跨頁同步通過，待 A 複核整章／段落收藏與筆記讀寫，未合併、未部署）
 
 ## 二、發布前檢查（launch-plan 第三節）
   （12-20 深夜 Opus：預覽 `983b5f50` 使用者看過、已切正式；R3 審過合併 main 未部署；42 章節頁調整、38 科目頁章節卡改派 Neon）
