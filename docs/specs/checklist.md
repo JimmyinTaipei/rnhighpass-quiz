@@ -74,6 +74,7 @@
 - [ ] 4. **檢驗頁擴充**：第 37 節 Neon medium 統籌（plan、Muse 提示詞、第一關檢查）→ 第 36 節 Muse＋網頁 Gemini 寫稿 → Neon high 核醫學內容 → Helium 放進 content/knowledge/lab/
   （12-20 Neon medium：第 1 輪四份成品已存 `工作文件/檢驗擴充/`、第一關審查 `review-r1.md` 完成；已備妥第 40 節 Neon high 第 1 輪醫學核對提示詞，並將第 36 節原地更新為第 2 輪 4 篇新詳頁 Muse 提示詞；告一段落待 A 確認後派工）
   （12-20 Helium：第 1 輪落地待審，分支 `helium-lab-r1`，[回報](reports/report-helium-lab-r1.md)；新頁 `wbc`、`imaging-overview`、`chest-xray`，已精簡 `complete-blood-count`（保留全部 `{#id}` 與 7 個 `kb-` 表 ID、套用 `medical-review-r1` 第 4／5 項）及 `respiratory-assessment#imaging`；build／source-scan／5 張 1440px 截圖通過，未合併、未部署）
+  （12-20 晚 Opus：第 1 輪（wbc、imaging-overview、chest-xray＋CBC、呼吸評估精簡）審過合併 main，未部署；第 2 輪 Muse 製作中）
 
 ## 四、發布後
 
