@@ -289,6 +289,8 @@ domains:
       - { id: child-health, name: 兒童生長發展與照護, type: care }
       # 2026-10-27 第 17 輪 17b：藥理 Ch01
       - { id: pharmacology-principles, name: 藥理學總論, type: drug, drugTags: [藥理學總論] }
+      # 2026-12-20 檢驗擴充第 3 輪：跨系統影像與放射檢查
+      - { id: diagnostic-imaging, name: 影像與放射檢查, type: lab }
 
   - id: administration
     name: 護理行政
