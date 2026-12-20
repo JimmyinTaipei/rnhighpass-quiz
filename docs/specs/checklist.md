@@ -67,6 +67,7 @@
   （12-20 Helium：待審，分支 helium-textbook-sources，已改 116 檔 +427/-679 行、附 121 筆疑似照課本表格編排清單與 5 張截圖，未合併、未部署）
 
 - [ ] 4. **檢驗頁擴充**：第 37 節 Neon medium 統籌（plan、Muse 提示詞、第一關檢查）→ 第 36 節 Muse＋網頁 Gemini 寫稿 → Neon high 核醫學內容 → Helium 放進 content/knowledge/lab/
+  （12-20 Neon medium：已完成現況盤點、8 輪 38 頁次計畫 [lab-expansion-plan](lab-expansion-plan.md) 與第 36 節第 1 輪 Muse 提示詞定稿，可直接派給 Muse；待收第 1 輪成品至 `工作文件/檢驗擴充/` 後做第一關審查）
 
 ## 四、發布後
 
