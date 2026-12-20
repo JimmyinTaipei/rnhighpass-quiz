@@ -9,7 +9,7 @@ bloodGroup: hematology
 group: coagulation-labs
 alsoIn: [cardiovascular]
 reviewed: false
-updated: 2026-10-22
+updated: 2026-12-20
 summary: |
   PT／INR 反映外在與共同路徑（VII、X、V、II、I），監測 warfarin、評估肝臟合成與維生素 K；aPTT 反映內在路徑，監測 heparin、血友病時延長
   出血時間看血小板與血管（血小板少、aspirin、類血友病延長）；凝血時間看凝血因子（血友病延長、出血時間正常）
@@ -48,9 +48,9 @@ references:
 
 | 檢驗 | 反映 | 常見參考範圍 | 延長或異常的原因 |
 |---|---|---|---|
-| **PT** | 外在＋共同路徑（**VII**、X、V、II、I） | 約 11–13 秒（依醫院） | **warfarin**、**維生素 K 缺乏**、**肝病**、阻塞性黃疸、DIC |
-| **INR** | 把 PT 標準化，不同醫院可比較 | 約 0.8–1.2；**warfarin 目標多為 2–3**（機械二尖瓣較高） | 同 PT |
-| **aPTT** | 內在＋共同路徑（XII、XI、**IX**、**VIII**、X、V、II、I） | 約 25–35 秒（依醫院） | **heparin**、**血友病 A、B**、嚴重 vWD、DIC、肝病 |
+| **PT** | 外在＋共同路徑（**VII**、X、V、II、I） | 詳見 [[pt-inr-aptt]] | **warfarin**、維生素 K 缺乏、肝病、阻塞性黃疸、DIC |
+| **INR** | 將 PT 標準化跨院比較 | 詳見 [[pt-inr-aptt]] | 同 PT（AF／VTE 目標多為 2.0–3.0，機械瓣膜見 [[pt-inr-aptt#warfarin-monitoring]]） |
+| **aPTT** | 內在＋共同路徑（XII、XI、**IX**、**VIII**、X、V、II、I） | 詳見 [[pt-inr-aptt]] | **heparin**、**血友病 A、B**、嚴重 vWD、DIC、肝病 |
 | 活化凝血時間（Activated clotting time，ACT） | 全血凝固，床邊快速 | 依儀器 | 心導管、體外循環時監測大劑量 heparin |
 | **出血時間** | **血小板數量與功能**、血管 | 依方法約數分鐘 | **血小板減少**、**aspirin**、**類血友病**、尿毒症 |
 | 凝血時間 | 凝血因子（整體） | 依方法 | **血友病**、抗凝血劑、低血鈣（國考答案） |
@@ -60,6 +60,7 @@ references:
 
 :::
 
+- PT／INR 與 aPTT 之完整參考範圍、warfarin 與 heparin 監測目標、維生素 K 機轉與藍頭管 9:1／Hct 調整詳見 [[pt-inr-aptt]]
 - 數值以各醫院檢驗室為準；aPTT 因試劑不同差異大
 - **D-dimer 敏感度高、特異度低**：**陰性**可協助排除深部靜脈血栓或肺栓塞（臨床機率低時），**陽性**還要做超音波或電腦斷層確認（見 [[pulmonary-embolism-hypertension]]）
 

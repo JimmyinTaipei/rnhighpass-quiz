@@ -12,7 +12,7 @@ chapters:
   - 兒科-Ch18兒童癌症 > 兒童常見的癌症及其護理
   - 兒科-Ch18兒童癌症 > 癌症兒童及其家庭之護理
 reviewed: false
-updated: 2026-09-27
+updated: 2026-12-20
 references:
   - title: National Cancer Institute. Childhood Acute Lymphoblastic Leukemia Treatment (PDQ)；Adult Acute Myeloid Leukemia Treatment (PDQ)；Chronic Myeloid Leukemia Treatment (PDQ)(美國政府著作，公領域)
     url: https://www.cancer.gov/types/leukemia/patient/child-all-treatment-pdq
@@ -90,15 +90,15 @@ references:
 
 ### 骨髓抽吸術的護理 {#bone-marrow-aspiration}
 
-:::table{#kb-leukemia-bone-marrow-aspiration-8078beec title="白血病｜骨髓抽吸術的護理：項目／重點"}
+- 白血病確診靠骨髓抽吸與切片（芽細胞比例、細胞型態與基因檢查）；局部麻醉（兒童常加鎮靜），術後加壓並觀察出血感染
+- 完整穿刺部位、乾抽印記抹片、檢體管別、舊砂袋與現行照護詳見 [[bone-marrow-exam]]
+
+:::table{#kb-leukemia-bone-marrow-aspiration-8078beec title="白血病｜骨髓抽吸術的護理摘要"}
 
 | 項目 | 重點 |
 |---|---|
-| 目的 | 了解骨髓與**造血組織**是否正常，**診斷白血病**等血液疾病、評估治療效果 |
-| 部位 | 成人：**後腸骨嵴**（最常用）、前腸骨嵴；胸骨（只能抽吸）；**2 歲以下嬰幼兒：脛骨**。**不用肋骨、脊椎** |
-| 麻醉 | **局部麻醉**（兒童常加鎮靜），通常不需全身麻醉；抽吸時會有短暫的**拉扯痛** |
-| 姿勢 | 後腸骨嵴：俯臥或側臥 |
-| 術後 | 穿刺處**加壓至少 5 分鐘**（血小板低時更久），可用**砂袋加壓**或平躺壓住；觀察**出血與感染**；24 小時內保持乾燥 |
+| 部位與麻醉 | 成人首選**後腸骨嵴**（胸骨僅抽吸），2 歲以下可考慮脛骨；**不用肋骨、脊椎**；局部麻醉 |
+| 術後重點 | 加壓至少 5 分鐘（血小板低時更久），觀察出血與感染；詳見 [[bone-marrow-exam]] |
 
 :::
 
