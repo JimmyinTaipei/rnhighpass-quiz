@@ -22,6 +22,13 @@
 
 effort：**low** 只改文字或設定；**medium** 照規格做、有範例可抄；**high** 要自己找元件與資料、需要取捨；**extra high** 跨很多頁、含個人資料與邊界情況（未登入、過期、刪除）
 
+## 交辦提示詞怎麼維護（A 必做，12-20 使用者再次強調）
+
+- 提示詞一律寫在 [specs/交辦提示詞.md](specs/交辦提示詞.md)，不放對話
+- **每次交辦、審完、合併、使用者改決定，當下就改這份**（總表與各節一起改）
+- **提示詞一送出或做完就刪除**（總表那一列和整節都刪），只留還沒送的；第 0 節給下一個 A 的永遠保留、原地更新
+- 製作者在提示詞裡被要求「接著做下一節」時，兩節都算送出
+
 ## 二、工作環境
 
 | worktree | 用途 | port |
@@ -31,10 +38,9 @@ effort：**low** 只改文字或設定；**medium** 照規格做、有範例可�
 | `../rnhighpass-quiz-h` | Helium | 3400 |
 | `../rnhighpass-quiz-c` | 備用 | 3500 |
 | `../rnhighpass-quiz-deploy` | Opus 部署用（detached） | — |
-| `../rnhighpass-quiz-a` | A（Opus）改文件、合併 main 用（固定在 main） | — |
 | `../rnhighpass-quiz-x` | Codex Astra | 3500 |
 
-3000 留給使用者。**主資料夾不給製作者切分支**（12-20 Astra 在主資料夾切分支，A 的合併因此落到 Astra 分支）：製作者一律用自己的 worktree，A 在 `../rnhighpass-quiz-a` commit。12-11 起不常駐 worktree：要用時再開，做完合併就 `git worktree remove`（省 1 GB 以上）
+3000 留給使用者。**主資料夾不給製作者切分支**（12-20 Astra 在主資料夾切分支，A 的合併因此落到 Astra 分支）：製作者一律用自己的 worktree；**主資料夾固定在 main，給 A 與使用者**（使用者直接打開主資料夾的檔案看，A 在別處 commit 使用者會看到舊版）。12-11 起不常駐 worktree：要用時再開，做完合併就 `git worktree remove`（省 1 GB 以上）
 
 新開 worktree：`git worktree add ../rnhighpass-quiz-d -b <分支> main`，`ln -s` 主資料夾的 `.env.local`、`database/.env`，再 `pnpm install --frozen-lockfile --prefer-offline`（**node_modules 不能用 symlink 指向主資料夾**，Turbopack 會找不到 next、dev server 回 500）
 
