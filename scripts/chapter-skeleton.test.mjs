@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { notes, saveDraft, skeleton } from "./chapter-skeleton.mjs";
+import { inspectReading, notes, saveDraft, skeleton } from "./chapter-skeleton.mjs";
 import { collect, project } from "./check-chapter-reading.mjs";
 
 const chapter = { id: 123, subject_id: "06_行政", full_title: "行政-Ch02測試", chapter_no: "Ch02" };
@@ -65,4 +65,48 @@ test("行政全科實編譯，404 內容、共讀與題數核帳", () => {
   assert(m.anchors["objectives-time-management#meeting"]);
   const blocks = Object.values(chunks).flatMap(c => c.rows.flatMap(r => r.blocks));
   assert.equal(blocks.filter(b => b.back?.includes("--row-")).length, 2);
+});
+
+test("補強候選保留引號內的頓號", () => {
+  const info = notes(chapter, sheet.replace("待查", "「甲、乙」、丙"), "");
+  assert.deepEqual([...info.advice.keys()], ["甲、乙", "丙"]);
+});
+
+const element = (tagName, ...children) => ({ type: "element", tagName, children });
+const child = { id: "two", children: [], content: element("table",
+  element("tr", element("td", { type: "text", value: "機會（Opportunity）" }))) };
+const resolve = key => ({ section: key === "a#one" ?
+  { children: [child], content: element("p") } : child });
+const reading = includeChildren => [
+  { key: "top", natural_key: "甲", items: [{ source: "a#one", readingItemId: "A", includeChildren }], practiceIds: [] },
+  { key: "sub", parent: "top", natural_key: "甲>無題", items: [], practiceIds: [] }
+];
+
+test("精選排除附圖、選項圖示和承前題，子節優先、主跨去重，顯示題解與子樹表列", () => {
+  const questions = ["獨立題", "如圖", "[承上題](#1)", "依據前一題", "附檔", "選項", "另一題"]
+    .map((stem, i) => ({ id: String(i), stem, key_point: i ? "其他" : "機會分析" }));
+  questions[4].images = [{}];
+  questions[5].option_b = "如下圖";
+  const counts = { main: ["0", "1", "2", "3"], cross: ["4", "5", "6"] };
+  const input = { topics, questions, counts: new Map([[1, counts], [2, counts]]) };
+  const sections = reading(true);
+  assert.deepEqual(inspectReading(sections, input, resolve, true).candidates, [
+    { nk: "甲>無題", id: "0", keywords: "機會分析", rows: ["a#two › 機會（Opportunity）"] },
+    { nk: "甲>無題", id: "6", keywords: "其他", rows: [] }
+  ]);
+  assert.deepEqual(sections[1].practiceIds, []);
+  sections[0].practiceIds.push("0");
+  assert.deepEqual(inspectReading(sections, input, resolve, true).candidates.map(c => c.id), ["6"]);
+});
+
+test("重疊提示區分已展開與將展開，忽略純共讀", () => {
+  const sections = reading(false);
+  const item = { source: "a#two", readingItemId: "B", includeChildren: false };
+  sections[1].items.push(item);
+  const check = () => inspectReading(sections, bank, resolve).warnings;
+  assert.match(check()[0], /A .*includeChildren=false 開啟後子樹將重疊 B a#two/);
+  sections[0].items[0].includeChildren = true;
+  assert.match(check()[0], /includeChildren=true 子樹重疊/);
+  item.sharedAt = "A";
+  assert.deepEqual(check(), []);
 });

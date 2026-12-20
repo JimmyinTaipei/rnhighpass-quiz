@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 396,
+  "version": 1,
+  "revision": "rev-396-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6029",
+      "parent": null,
+      "order": 1,
+      "natural_key": "營養的基本概念",
+      "title": "營養的基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6029-1",
+          "source": "nutrition-assessment-diets#nutrients",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6029-2",
+          "source": "nutrition-assessment-diets#balanced-diet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7359",
+      "parent": "t-6029",
+      "order": 1,
+      "natural_key": "營養的基本概念>營養素的種類、功能、食物來源",
+      "title": "營養素的種類、功能、食物來源",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7359-1",
+          "source": "nutrition-assessment-diets#special-populations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7360",
+      "parent": "t-6029",
+      "order": 2,
+      "natural_key": "營養的基本概念>均衡飲食的原則",
+      "title": "均衡飲食的原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7360-1",
+          "source": "nutrition-assessment-diets#special-populations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7359-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6030",
+      "parent": null,
+      "order": 2,
+      "natural_key": "營養需要的護理過程",
+      "title": "營養需要的護理過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6030-1",
+          "source": "nutrition-assessment-diets#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6030-2",
+          "source": "nutrition-assessment-diets#oral-feeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6030-3",
+          "source": "enteral-parenteral-nutrition#routes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6030-4",
+          "source": "enteral-parenteral-nutrition#ng-insertion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6030-5",
+          "source": "enteral-parenteral-nutrition#tube-feeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6030-6",
+          "source": "enteral-parenteral-nutrition#ng-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6030-7",
+          "source": "enteral-parenteral-nutrition#parenteral-nutrition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7361",
+      "parent": "t-6030",
+      "order": 1,
+      "natural_key": "營養需要的護理過程>護理評估（營養不良篩檢工具、營養評估）",
+      "title": "護理評估（營養不良篩檢工具、營養評估）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7361-1",
+          "source": "nutrition-assessment-diets#labs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7362",
+      "parent": "t-6030",
+      "order": 2,
+      "natural_key": "營養需要的護理過程>護理措施（由口進食法、管灌餵食法、腸胃道外營養法）",
+      "title": "護理措施（由口進食法、管灌餵食法、腸胃道外營養法）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7362-1",
+          "source": "enteral-parenteral-nutrition#ng-insertion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6030-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7363",
+      "parent": "t-6030",
+      "order": 3,
+      "natural_key": "營養需要的護理過程>護理診斷與健康問題",
+      "title": "護理診斷與健康問題",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7364",
+      "parent": "t-6030",
+      "order": 4,
+      "natural_key": "營養需要的護理過程>護理評值",
+      "title": "護理評值",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6031",
+      "parent": null,
+      "order": 3,
+      "natural_key": "飲食治療",
+      "title": "飲食治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6031-1",
+          "source": "nutrition-assessment-diets#therapeutic-diets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7365",
+      "parent": "t-6031",
+      "order": 1,
+      "natural_key": "飲食治療>依「食物成分」區分",
+      "title": "依「食物成分」區分",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7365-1",
+          "source": "nutrition-assessment-diets#composition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7366",
+      "parent": "t-6031",
+      "order": 2,
+      "natural_key": "飲食治療>依「食物質地」區分",
+      "title": "依「食物質地」區分",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7366-1",
+          "source": "nutrition-assessment-diets#composition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7365-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6032",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7367",
+      "parent": "t-6032",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

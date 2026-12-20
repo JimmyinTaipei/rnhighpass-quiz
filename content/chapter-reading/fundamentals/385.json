@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 385,
+  "version": 1,
+  "revision": "rev-385-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-5984",
+      "parent": null,
+      "order": 1,
+      "natural_key": "護理理念之變遷",
+      "title": "護理理念之變遷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5984-1",
+          "source": "nursing-concepts-health#philosophy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7239",
+      "parent": "t-5984",
+      "order": 1,
+      "natural_key": "護理理念之變遷>護理理念之變遷",
+      "title": "護理理念之變遷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7239-1",
+          "source": "nursing-concepts-health#theorists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5985",
+      "parent": null,
+      "order": 2,
+      "natural_key": "護理倫理與法律應有的基本認識",
+      "title": "護理倫理與法律應有的基本認識",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5985-1",
+          "source": "nursing-concepts-health#ethics-law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5985-2",
+          "source": "nursing-ethics-principles#four-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5985-3",
+          "source": "nursing-personnel-act#practice-rules",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7240",
+      "parent": "t-5985",
+      "order": 1,
+      "natural_key": "護理倫理與法律應有的基本認識>護理師執業之相關法規",
+      "title": "護理師執業之相關法規",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7240-1",
+          "source": "nursing-personnel-act#practice-rules",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5985-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7241",
+      "parent": "t-5985",
+      "order": 2,
+      "natural_key": "護理倫理與法律應有的基本認識>護理倫理之基本原則",
+      "title": "護理倫理之基本原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7241-1",
+          "source": "nursing-ethics-principles#four-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5985-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7242",
+      "parent": "t-5985",
+      "order": 3,
+      "natural_key": "護理倫理與法律應有的基本認識>護理倫理規範",
+      "title": "護理倫理規範",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7242-1",
+          "source": "nursing-concepts-health#ethics-law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5985-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5986",
+      "parent": null,
+      "order": 3,
+      "natural_key": "健康與疾病",
+      "title": "健康與疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5986-1",
+          "source": "nursing-concepts-health#health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5986-2",
+          "source": "nursing-concepts-health#illness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5986-3",
+          "source": "nursing-concepts-health#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7243",
+      "parent": "t-5986",
+      "order": 1,
+      "natural_key": "健康與疾病>健康之基本概念",
+      "title": "健康之基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7243-1",
+          "source": "nursing-concepts-health#maslow",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7244",
+      "parent": "t-5986",
+      "order": 2,
+      "natural_key": "健康與疾病>疾病之基本概念",
+      "title": "疾病之基本概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7244-1",
+          "source": "nursing-concepts-health#illness-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7245",
+      "parent": "t-5986",
+      "order": 3,
+      "natural_key": "健康與疾病>壓力與調適",
+      "title": "壓力與調適",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7245-1",
+          "source": "nursing-concepts-health#stress",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7246",
+      "parent": "t-5986",
+      "order": 4,
+      "natural_key": "健康與疾病>健康與疾病的關係",
+      "title": "健康與疾病的關係",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7246-1",
+          "source": "nursing-concepts-health#continuum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5987",
+      "parent": null,
+      "order": 4,
+      "natural_key": "護理的範圍及工作模式",
+      "title": "護理的範圍及工作模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5987-1",
+          "source": "nursing-concepts-health#nursing-scope",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-5987-2",
+          "source": "nursing-care-models#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7247",
+      "parent": "t-5987",
+      "order": 1,
+      "natural_key": "護理的範圍及工作模式>護理的範圍",
+      "title": "護理的範圍",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7247-1",
+          "source": "nursing-concepts-health#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7248",
+      "parent": "t-5987",
+      "order": 2,
+      "natural_key": "護理的範圍及工作模式>護理工作模式",
+      "title": "護理工作模式",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7248-1",
+          "source": "nursing-care-models#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5987-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5988",
+      "parent": null,
+      "order": 5,
+      "natural_key": "護理專業核心素養",
+      "title": "護理專業核心素養",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-5988-1",
+          "source": "nursing-concepts-health#profession",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7249",
+      "parent": "t-5988",
+      "order": 1,
+      "natural_key": "護理專業核心素養>護理專業核心素養",
+      "title": "護理專業核心素養",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7249-1",
+          "source": "nursing-concepts-health#profession",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-5988-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

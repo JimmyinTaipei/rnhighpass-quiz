@@ -11,6 +11,7 @@
 | 開放單位 | **整科**：一科所有章都通過，才一次加進 `approved.json`；使用者特別指定時才單章開放 |
 | 科目順序 | 行政（8 章）→ 基護（18）→ 精神（13）→ 社區（15）→ 產科（13）→ 兒科（18）→ 內外（17）→ 生解、病理、藥理、微免 |
 | 目標 | 行政 12/23 前上預覽；基護 12/31 前，1/1 公開時兩科完整；其餘 1 月起逐科 |
+| 各科缺口數 | [全科總表與逐科清單](reports/chapter-gaps-summary.md)（分 0 題與有題小節） |
 | 主製作 | **Helium high**（選段、章節檔、精選題、導讀、跑檢查） |
 | 補缺口 | **Neon high**（知識庫沒寫到的小節，補進知識頁；缺口大的科可先由 Muse＋Gemini 寫草稿，Neon high 審） |
 | 工具與試跑 | **Astra medium**（腳本、行政試跑與格式維護） |
@@ -58,14 +59,18 @@
 
 ```sh
 node scripts/build-knowledge.mjs
+node scripts/chapter-skeleton.mjs 05_基護 --dry-run --practice
+node scripts/chapter-skeleton.mjs 10_精神 --dry-run --report
 node scripts/chapter-skeleton.mjs 06_行政 --dry-run
 node scripts/chapter-skeleton.mjs 06_行政
 node --test scripts/chapter-skeleton.test.mjs
 node scripts/check-chapter-reading.mjs --baseline
 ```
 
-- 第一參數用 `public/content-data/meta.json` 的 `subject_id`。第二參數可指定審閱單 Markdown，預設找 `../工作文件/基護與行政-26章定案審閱單-2026-12-20.md`。標題沿用「### 行政 Ch02 規劃與營運決策　73＋0 題」，各列第一欄為原序、全形空格及大節名，末欄用含 `/learn/slug#anchor` 的連結。無對照時清單會標明，基護與行政量產前先核對是否讀到審閱單。
-- `--dry-run` 編譯整科候選、列總數，不寫檔。正式跑只新增缺的 `content/chapter-reading/<folder>/<id>.json`，行政用 admin、基護用 fundamentals，其餘用 subject_id。現稿只列與骨架不同的節名。編譯器會掃同層所有 JSON，勿把備份放進去。
+- 第一參數用 `public/content-data/meta.json` 的 `subject_id`。第二參數可指定審閱單 Markdown，預設找 `../工作文件/基護與行政-26章定案審閱單-2026-12-20.md`。精神預設改讀同目錄的 `精神-13章審閱單-2026-12-20.md`。「補強候選」後空一個全形空格，各標題用頓號分隔，名稱本身有頓號時用「」包住。標題沿用「### 行政 Ch02 規劃與營運決策　73＋0 題」，各列第一欄為原序、全形空格及大節名，末欄用含 `/learn/slug#anchor` 的連結。無對照時清單會標明，基護與行政量產前先核對是否讀到審閱單。
+- `--dry-run` 編譯整科候選、列總數，不寫檔。搭配 `--report` 只更新該科 Markdown，不寫章節 JSON。正式跑只新增缺的 `content/chapter-reading/<folder>/<id>.json`，行政用 admin、基護用 fundamentals，其餘用 subject_id。現稿只列與骨架不同的節名。編譯器會掃同層所有 JSON，勿把備份放進去。
+- `--practice` 在終端列出精選候選的章節、題號、題解考點與命中的原段表列。先收子節再收父節，排除同章已選、綜合題型、附圖及題幹或選項帶圖示、承前語句或題號連結的題目。原題數不變，不代填 `practiceIds`。考點缺漏時取題解首行或正解理由。以考點和正解理由比對本節、父節選段及已展開子段的表列行首詞，未命中標「表列待核」。人工再核上下文、選項、正解與行首唯一性。
+- 工具會在標準錯誤列出同頁祖先與另列子段的兩個 readingItemId、來源和 `includeChildren`。true 表示已重疊，false 提醒開啟後會重疊。純共讀不另算一次展開。先核子樹，再決定保留逐段選讀或整組展開。
 - 產生 `docs/specs/reports/chapter-gaps-<folder>.md`，每章列題量、審閱單使用狀態、缺口數，每筆列 natural_key、主＋跨、建議位置、核對重點。重跑會重建清單，人工結案證據另記包報告。現稿採 pending，已安排的舊候選另註複核。未建章依骨架估計。
 - 用 `catalogue.bank` 核對題庫與跨章位置。H2 題數已含 H3，核帳只加 H2。保留零題、綜合父子與原 natural_key。審閱單決定大節閱讀順序，其餘依題庫 order_index。不得改題庫位置。
 - 優先採審閱單主讀段與逐節分析「連」。其餘從逐節交集、chapter-section-map、題號欄位找候選，先比對審閱單錨點，再比對建置索引中 frontmatter `chapters` 指向頁的同名段或相關頁題號交集。排除摘要、考題區。重複來源指回首次展開。無合適段或標「補」保留 pending，建議位置可能只是鄰段，無頁時提議新頁。跨科先查原頁。

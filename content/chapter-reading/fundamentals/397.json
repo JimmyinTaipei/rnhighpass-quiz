@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "subject": "05_基護",
+  "chapterId": 397,
+  "version": 1,
+  "revision": "rev-397-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6034",
+      "parent": null,
+      "order": 1,
+      "natural_key": "藥物治療基本概述",
+      "title": "藥物治療基本概述",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6034-1",
+          "source": "medication-administration-principles#drug-basics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6034-2",
+          "source": "pharmacokinetics-pharmacodynamics#pharmacokinetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7369",
+      "parent": "t-6034",
+      "order": 1,
+      "natural_key": "藥物治療基本概述>藥物劑型",
+      "title": "藥物劑型",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7369-1",
+          "source": "medication-administration-principles#dosage-forms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7370",
+      "parent": "t-6034",
+      "order": 2,
+      "natural_key": "藥物治療基本概述>藥物的作用與特性（副作用、毒性、交互作用、依賴性、過敏反應）",
+      "title": "藥物的作用與特性（副作用、毒性、交互作用、依賴性、過敏反應）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7370-1",
+          "source": "medication-administration-principles#drug-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7371",
+      "parent": "t-6034",
+      "order": 3,
+      "natural_key": "藥物治療基本概述>影響藥物作用的相關因素",
+      "title": "影響藥物作用的相關因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7371-1",
+          "source": "medication-administration-principles#dose-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7372",
+      "parent": "t-6034",
+      "order": 4,
+      "natural_key": "藥物治療基本概述>給藥之目的",
+      "title": "給藥之目的",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7373",
+      "parent": "t-6034",
+      "order": 5,
+      "natural_key": "藥物治療基本概述>藥物動力學（吸收、分布、代謝、排除）",
+      "title": "藥物動力學（吸收、分布、代謝、排除）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7373-1",
+          "source": "pharmacokinetics-pharmacodynamics#pharmacokinetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6034-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6033",
+      "parent": null,
+      "order": 2,
+      "natural_key": "給藥的護理過程",
+      "title": "給藥的護理過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6033-1",
+          "source": "medication-administration-principles#nursing-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7368",
+      "parent": "t-6033",
+      "order": 1,
+      "natural_key": "給藥的護理過程>給藥的護理過程",
+      "title": "給藥的護理過程",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7368-1",
+          "source": "medication-administration-principles#nursing-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6033-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6037",
+      "parent": null,
+      "order": 3,
+      "natural_key": "給藥醫囑介紹及給藥原則",
+      "title": "給藥醫囑介紹及給藥原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6037-1",
+          "source": "medication-administration-principles#orders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6037-2",
+          "source": "medication-administration-principles#three-reads-five-rights",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6037-3",
+          "source": "medication-administration-principles#dose-calculation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6037-4",
+          "source": "medication-administration-principles#safety-role",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7382",
+      "parent": "t-6037",
+      "order": 1,
+      "natural_key": "給藥醫囑介紹及給藥原則>給藥醫囑的核對與原則（三讀五對）",
+      "title": "給藥醫囑的核對與原則（三讀五對）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7382-1",
+          "source": "medication-administration-principles#dose-calculation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6037-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7383",
+      "parent": "t-6037",
+      "order": 2,
+      "natural_key": "給藥醫囑介紹及給藥原則>藥物名稱與常見給藥醫囑縮寫或符號",
+      "title": "藥物名稱與常見給藥醫囑縮寫或符號",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7383-1",
+          "source": "medication-administration-principles#dose-calculation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6037-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7384",
+      "parent": "t-6037",
+      "order": 3,
+      "natural_key": "給藥醫囑介紹及給藥原則>給藥安全與護理人員角色職責",
+      "title": "給藥安全與護理人員角色職責",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7384-1",
+          "source": "medication-administration-principles#safety-role",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6037-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6036",
+      "parent": null,
+      "order": 4,
+      "natural_key": "給藥系統與藥物管理",
+      "title": "給藥系統與藥物管理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6036-1",
+          "source": "medication-administration-principles#systems-storage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7378",
+      "parent": "t-6036",
+      "order": 1,
+      "natural_key": "給藥系統與藥物管理>給藥系統",
+      "title": "給藥系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7378-1",
+          "source": "medication-administration-principles#dispensing-systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7379",
+      "parent": "t-6036",
+      "order": 2,
+      "natural_key": "給藥系統與藥物管理>藥物保存與管理",
+      "title": "藥物保存與管理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7379-1",
+          "source": "medication-administration-principles#storage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7380",
+      "parent": "t-6036",
+      "order": 3,
+      "natural_key": "給藥系統與藥物管理>高警訊與管制藥物的管理",
+      "title": "高警訊與管制藥物的管理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7380-1",
+          "source": "medication-administration-principles#high-alert-controlled",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7381",
+      "parent": "t-6036",
+      "order": 4,
+      "natural_key": "給藥系統與藥物管理>藥櫃與藥車的管理",
+      "title": "藥櫃與藥車的管理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7381-1",
+          "source": "medication-administration-principles#dispensing-systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7378-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6035",
+      "parent": null,
+      "order": 5,
+      "natural_key": "給藥途徑",
+      "title": "給藥途徑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6035-1",
+          "source": "non-parenteral-medication#oral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-2",
+          "source": "non-parenteral-medication#suppository",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-3",
+          "source": "non-parenteral-medication#inhalation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-4",
+          "source": "non-parenteral-medication#instillation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-5",
+          "source": "non-parenteral-medication#transdermal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-6",
+          "source": "injections#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-7",
+          "source": "injections#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-8",
+          "source": "injections#intramuscular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-9",
+          "source": "injections#subcutaneous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-10",
+          "source": "injections#intradermal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6035-11",
+          "source": "injections#intravenous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7374",
+      "parent": "t-6035",
+      "order": 1,
+      "natural_key": "給藥途徑>吸入法、滴入給藥與經皮給藥系統",
+      "title": "吸入法、滴入給藥與經皮給藥系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7374-1",
+          "source": "non-parenteral-medication#suppository",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6035-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7375",
+      "parent": "t-6035",
+      "order": 2,
+      "natural_key": "給藥途徑>注射給藥（肌肉、皮下、皮內、靜脈注射）",
+      "title": "注射給藥（肌肉、皮下、皮內、靜脈注射）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7375-1",
+          "source": "injections#subcutaneous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6035-9"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7376",
+      "parent": "t-6035",
+      "order": 3,
+      "natural_key": "給藥途徑>栓塞給藥（肛門、陰道給藥）",
+      "title": "栓塞給藥（肛門、陰道給藥）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7376-1",
+          "source": "non-parenteral-medication#rectal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7377",
+      "parent": "t-6035",
+      "order": 4,
+      "natural_key": "給藥途徑>口服給藥",
+      "title": "口服給藥",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7377-1",
+          "source": "non-parenteral-medication#oral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6035-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6038",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7385",
+      "parent": "t-6038",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}
