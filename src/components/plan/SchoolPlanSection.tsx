@@ -28,10 +28,12 @@ import {
   fromCompactAnswerEntries,
   isSchoolScopeFollowGlobal,
   schoolChapterQuizHref,
+  schoolChapterReadingHref,
   type CompactAnswerEntry,
   type PlanAnswerRecord,
   type SchoolPlan,
 } from "@/lib/plans";
+import { startSchoolSequence } from "@/lib/reading-position";
 import { usePreferences } from "@/lib/preferences";
 import type { QuizIndex } from "@/lib/quiz-index";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -243,6 +245,7 @@ export function SchoolPlanCard({
   archived,
   onRequestDelete,
 }: SchoolPlanCardProps) {
+  const viewer = useViewer();
   const group = subject ? subjectGroup(subject) : undefined;
   const fallbackSubjectMap = useMemo(
     () => subjectById ?? new Map(subject ? [[subject.id, subject]] : []),
@@ -425,7 +428,11 @@ export function SchoolPlanCard({
 
                 <div className="flex shrink-0 flex-wrap items-center gap-2">
                   <LinkButton
-                    href={`/chapters/${ch.id}?view=map`}
+                    href={schoolChapterReadingHref(ch.id, plan.scope)}
+                    onClick={event => {
+                      if (!event.metaKey && !event.ctrlKey && !event.shiftKey)
+                        startSchoolSequence(viewer.userId, archived ? null : plan.id);
+                    }}
                     variant="gray"
                     icon={BookOpen}
                   >

@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { FileDown, ListChecks } from "lucide-react";
 import { buttonClass } from "@/components/ui/primitives";
@@ -38,7 +39,16 @@ export function ChapterActionsProvider({
   to?: string | null;
   children: React.ReactNode;
 }) {
-  const [withCross, setWithCross] = useState(false);
+  const params = useSearchParams();
+  const router = useRouter();
+  const withCross = params.get("xchap") === "1";
+  function setWithCross(enabled: boolean) {
+    const next = new URLSearchParams(params);
+    if (enabled) next.set("xchap", "1");
+    else next.delete("xchap");
+    const hash = enabled ? location.hash : location.hash.replace(/^(#topic-\d+)-cross$/, "$1");
+    router.push(location.pathname + (next.size ? "?" + next : "") + hash, { scroll: false });
+  }
   return (
     <ChapterActionsContext.Provider
       value={{ chapterId, hasMain, crossCount, from, to, withCross, setWithCross }}

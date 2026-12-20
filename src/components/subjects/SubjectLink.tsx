@@ -1,6 +1,8 @@
 "use client";
 
-import { entryHref, useReadingStore } from "@/lib/reading-position";
+import { useViewer } from "@/components/viewer/ViewerProvider";
+
+import { entryHref, startSchoolSequence, useReadingStore } from "@/lib/reading-position";
 
 interface SubjectLinkProps {
   subjectId: string;
@@ -27,11 +29,12 @@ export function SubjectLink({
   children,
   ...rest
 }: SubjectLinkProps) {
-  const store = useReadingStore();
+  const viewer = useViewer();
+  const store = useReadingStore(viewer.loading ? null : viewer.userId ?? "guest");
   const href = store.bySubject[subjectId] ? entryHref(store, subjectId) : fallbackHref;
 
   return (
-    <a href={href} {...rest}>
+    <a href={href} onClick={() => startSchoolSequence(null, null)} {...rest}>
       {children}
     </a>
   );

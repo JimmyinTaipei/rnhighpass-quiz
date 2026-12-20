@@ -1,5 +1,7 @@
 "use client";
 
+import { useViewer } from "@/components/viewer/ViewerProvider";
+
 import { ArrowRight, BookOpen } from "lucide-react";
 import { chapterHref, lastPosition, useReadingStore } from "@/lib/reading-position";
 
@@ -11,7 +13,8 @@ import { chapterHref, lastPosition, useReadingStore } from "@/lib/reading-positi
  * mismatch。沒有紀錄時整列不出現。
  */
 export function ContinueReading() {
-  const pos = lastPosition(useReadingStore());
+  const viewer = useViewer();
+  const pos = lastPosition(useReadingStore(viewer.loading ? null : viewer.userId ?? "guest"));
   if (!pos) return null;
 
   return (

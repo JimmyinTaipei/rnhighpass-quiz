@@ -248,6 +248,8 @@ export function computeOutboxBackoffMs(consecutiveFailures: number): number {
 export function formatOutboxErrorReason(reason?: string): string {
   if (!reason) return "伺服器拒絕儲存，請再試一次";
   switch (reason) {
+    case "events_unavailable":
+      return "作答服務暫時無法使用，請稍後以原紀錄重試";
     case ACCOUNT_CHANGED_REASON:
       return ACCOUNT_CHANGED_ANSWER_COPY;
     case "not_logged_in":
@@ -1268,7 +1270,7 @@ function bumpFailedBatchTries(
 
   const moved = new Map<string, FailedOutboxEntry>();
   const remaining = changeAnswerEvents(uid, store, failedBatch, now, (entry) => {
-    if (entry.tries < ANSWER_OUTBOX_MAX_TRIES) {
+    if (reason !== "events_unavailable" && entry.tries < ANSWER_OUTBOX_MAX_TRIES) {
       return { ...entry, inFlightUntil: undefined, tries: entry.tries + 1 };
     }
     moved.set(eventIdentity(entry), { ...entry, reason, failedAt: now });
@@ -1960,7 +1962,12 @@ export interface SubmitAnswersChunkedResult {
 export async function submitAnswersChunked(
   options: SubmitAnswersChunkedOptions,
 ): Promise<SubmitAnswersChunkedResult> {
-  return trackSubmission(options.userId, options.submitFn, submitFn => runSubmission({ ...options, submitFn }));
+  // 缺事件 RPC 時停止新提交。補送由原鍵經 flushOutbox 明確重試。
+  const blocked = readFailedOutbox(options.userId, options.storage, options.now).some(e => e.reason === "events_unavailable");
+  const send: SubmitAnswersFn = blocked
+    ? async () => ({ ok: false, retryable: false, reason: "events_unavailable", acceptedIds: [] })
+    : options.submitFn;
+  return trackSubmission(options.userId, send, submitFn => runSubmission({ ...options, submitFn }));
 }
 
 async function runSubmission(options: SubmitAnswersChunkedOptions): Promise<SubmitAnswersChunkedResult> {

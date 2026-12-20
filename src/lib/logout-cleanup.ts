@@ -2,6 +2,7 @@ import { clearKeyAndCaches } from "./ai/key-store";
 import { clearOutbox, type StorageLike } from "./answer-outbox";
 import { clearUserMockExamStorage, type KeyedStorageLike } from "./mock-exam/session";
 import { clearResumableQuiz } from "./quiz-resume";
+import { resetChainUserState } from "./chain-store";
 import { clearReadingPositions } from "./reading-position";
 import { clearRecentQuizzes } from "./recent-quiz";
 
@@ -35,6 +36,9 @@ export const LOGOUT_CLEAR_SESSION_KEYS = [
   "search:return:v2",
   "search:return:v1",
   "reading:back-views:v1",
+  "chain:order-seeds",
+  "reading:school:v1",
+  "reading:chapter-back:v1",
 ] as const;
 
 export interface RemovableStorageLike {
@@ -67,6 +71,7 @@ export function clearLocalActivityOnLogout(options?: {
   if (typeof window === "undefined") return result;
 
   // 先走各 store 自己的 clear，立即通知 useSyncExternalStore 訂閱元件（首頁繼續、繼續閱讀等）
+  resetChainUserState();
   clearRecentQuizzes();
   clearReadingPositions();
 
@@ -114,6 +119,7 @@ export function clearTabActivityOnAccountChange(options?: {
 
   if (typeof window === "undefined") return;
 
+  resetChainUserState();
   clearRecentQuizzes();
   clearReadingPositions();
 

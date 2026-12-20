@@ -68,6 +68,15 @@ export type AnswerPersistOutcome =
   | "discarded";
 
 export interface QuestionCardProps {
+  chapterControl?: {
+    state: import("@/lib/chapter-reading/answers").ChapterAnswer;
+    waiting: boolean;
+    blocked: boolean;
+    peek: (value: boolean) => void;
+    explain: (value: boolean) => void;
+    retry: () => void;
+    restart: () => void;
+  };
   question: Question;
   listNumber?: number;
   mode?: string;
@@ -153,6 +162,7 @@ export function QuestionCard({
   images,
   devMode: devModeProp = false,
   shuffleOptions = false,
+  chapterControl,
   selected: selectedProp,
   onSelect,
   reveal,
@@ -180,8 +190,18 @@ export function QuestionCard({
     (revealAnswer as OptionKey | "" | undefined) ?? (controlled || browseMode ? null : chainRestoreFor(question.id)),
   );
   const selected = controlled ? (selectedProp ?? null) : innerSelected ?? restored?.selected ?? null;
-  const [saveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed" | "discarded">("idle");
-  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [innerSaveStatus, setSaveStatus] = useState<"idle" | "queued" | "failed" | "account_changed" | "discarded">("idle");
+  const [innerSaveMessage, setSaveMessage] = useState<string | null>(null);
+  const saveStatus = chapterControl?.state.status ?? innerSaveStatus;
+  const saveMessage = chapterControl?.state.message ?? innerSaveMessage;
+  const savedAt = chapterControl?.state.status === "saved" ? chapterControl.state.at : 0;
+  const [restartReadyAt, setRestartReadyAt] = useState(0);
+  useEffect(() => {
+    if (!savedAt) return;
+    const delay = (Math.floor(savedAt / 1000) + 1) * 1000 - Date.now();
+    const timer = window.setTimeout(() => setRestartReadyAt(savedAt), Math.max(0, delay));
+    return () => window.clearTimeout(timer);
+  }, [savedAt]);
   const [localWrongLoginHint, setLocalWrongLoginHint] = useState(false);
   const [slowAuthWait, setSlowAuthWait] = useState(false);
   const [optionImageState, setOptionImageState] = useState<{
@@ -210,7 +230,8 @@ export function QuestionCard({
       return { questionId: question.id, ...next };
     });
   };
-  const [isPending, startTransition] = useTransition();
+  const [pending, startTransition] = useTransition();
+  const isPending = pending || saveStatus === "saving";
   // 打亂後的順序(位置 -> 原始字母)。亂數在 server 與 client 算出來會不同，
   // 所以 hydration 完成(isClient)前不使用它，先把選項藏起來，避免先看到原順序再跳動。
   const needsShuffle = shuffleOptions && !browseMode && revealAnswer === undefined;
@@ -236,12 +257,12 @@ export function QuestionCard({
   const isAnswered = selected !== null;
   // 章節頁與歷年考題頁瀏覽：「看這一題的答案與詳解」(2026-12-04 仿後醫)。只看這一題、不作答、不記錄，再按一次收起
   const [localPeek, setPeek] = useState<boolean | null>(null);
-  const peek = localPeek ?? restored?.peek ?? false;
+  const peek = chapterControl ? !!chapterControl.state.peek : localPeek ?? restored?.peek ?? false;
   // 批次 32b #3：答對後詳解預設收合，按「看詳解」才展開
   const [localCorrectExplanationOpen, setCorrectExplanationOpen] = useState<boolean | null>(null);
-  const correctExplanationOpen = localCorrectExplanationOpen ?? restored?.correctExplanationOpen ?? false;
+  const correctExplanationOpen = chapterControl ? !!chapterControl.state.explanation : localCorrectExplanationOpen ?? restored?.correctExplanationOpen ?? false;
   const isBrowsePage = mode === "chapter" || mode === "exam";
-  const canPeek = (isBrowsePage || mode === "learn") && !browseMode && !controlled && !isAnswered;
+  const canPeek = (isBrowsePage || mode === "learn") && !browseMode && (!controlled || !!chapterControl) && !isAnswered;
   const showAll = browseMode || (canPeek && peek);
   const resolvedImages = images ?? question.images ?? [];
   const hasNoOptions = OPTION_KEYS.every((k) => !options[k]?.trim());
@@ -249,9 +270,9 @@ export function QuestionCard({
   // 是否顯示對錯與詳解。非受控時「選了就揭曉」(原本的行為)
   const revealed = showAll || (controlled ? (reveal ?? isAnswered) && isAnswered : isAnswered);
   // 是否不能再改答：揭曉之後就鎖住(受控的交卷後對答模式在交卷前可以一直改)
-  const locked = showAll || (isAnswered && revealed);
+  const locked = chapterControl?.blocked || showAll || (isAnswered && revealed);
   // 會直接送出作答的非受控題卡，若伺服器未傳入 userId 且 /api/me 仍在等待，先鎖住選項待身分確認（18b #8）
-  const waitingAuth =
+  const waitingAuth = chapterControl ? chapterControl.waiting && !showAll :
     !controlled &&
     !showAll &&
     !isPreviewMode &&
@@ -304,7 +325,7 @@ export function QuestionCard({
   }, [onAnswerPersistResult]);
 
   useEffect(() => {
-    if (saveStatus !== "queued") return;
+    if (innerSaveStatus !== "queued") return;
     const onFlushed = (event: Event) => {
       const targetAt = answerAtRef.current;
       const matches = (entry: { questionId: string; at: number }) =>
@@ -349,7 +370,7 @@ export function QuestionCard({
     };
     window.addEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
     return () => window.removeEventListener(ANSWER_OUTBOX_FLUSHED_EVENT, onFlushed);
-  }, [saveStatus, effectiveUserId, question.id]);
+  }, [innerSaveStatus, effectiveUserId, question.id]);
 
   function persistAnswer(key: OptionKey, correct: boolean, submittedAt = answerAtRef.current) {
     answerAtRef.current = submittedAt;
@@ -549,7 +570,7 @@ export function QuestionCard({
       {canPeek && (
         <button
           type="button"
-          onClick={() => setPeek(!peek)}
+          onClick={() => (chapterControl?.peek ?? setPeek)(!peek)}
           aria-expanded={peek}
           className={buttonClass({ variant: "plain", className: "-ml-2" })}
         >
@@ -558,7 +579,7 @@ export function QuestionCard({
         </button>
       )}
 
-      {(revealed || !controlled) && (
+      {(revealed || !controlled || chapterControl) && (
         <Explanation revealed={revealed} questionId={question.id} question={question} onDirtyChange={onNotesDirtyChange}
           revealFromBook={mode === "exam" && !controlled ? setPeek : undefined}
           commentUser={viewerReady && (COMMENTS_PUBLIC || devMode) && !isMockOnly() && !pathname.startsWith("/mock-exam")
@@ -567,7 +588,7 @@ export function QuestionCard({
           {!showAll && hideExplanationWhenCorrect && isCorrect && (
             <button
               type="button"
-              onClick={() => setCorrectExplanationOpen(!correctExplanationOpen)}
+              onClick={() => (chapterControl?.explain ?? setCorrectExplanationOpen)(!correctExplanationOpen)}
               aria-expanded={correctExplanationOpen}
               className={buttonClass({ variant: "plain", className: "-ml-2" })}
             >
@@ -683,7 +704,7 @@ export function QuestionCard({
                 </div>
               )}
 
-              {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && localWrongLoginHint && (
+              {viewerReady && !isLoggedIn && !showAll && revealAnswer === undefined && revealed && !isCorrect && (chapterControl?.state.wrongHint ?? localWrongLoginHint) && (
                 <p className="mt-3 border-t border-card-border pt-2.5 text-meta text-ink-muted">
                   {LOGIN_HINT_COPY.wrong}
                 </p>
@@ -694,7 +715,16 @@ export function QuestionCard({
         </Explanation>
       )}
 
-      {!controlled && !showAll && revealed && (
+      {chapterControl?.blocked && !isAnswered && !showAll && (
+        <p role="status" className="text-meta text-warning-ink">作答服務暫時無法使用，請先重試未儲存的作答。</p>
+      )}
+      {chapterControl && !showAll && revealed && ["idle", "saved", "discarded"].includes(saveStatus) && (
+        <button type="button" className={buttonClass({ variant: "plain" })}
+          disabled={waitingAuth || chapterControl.blocked || (!!savedAt && savedAt !== restartReadyAt)} onClick={chapterControl.restart}>
+          <RotateCcw size={14} />再練一次
+        </button>
+      )}
+      {(!controlled || chapterControl) && !showAll && revealed && (
         <>
           {isPreviewMode && (
             <p role="status" className="mt-2 text-meta text-warning-ink">
@@ -725,7 +755,7 @@ export function QuestionCard({
               {selected && (
                 <button
                   type="button"
-                  onClick={() => persistAnswer(selected, isCorrect)}
+                  onClick={chapterControl?.retry ?? (() => persistAnswer(selected, isCorrect))}
                   className="relative font-medium underline hover:opacity-80 after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-['']"
                 >
                   再試一次

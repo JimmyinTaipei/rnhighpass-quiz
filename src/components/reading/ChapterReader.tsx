@@ -1,7 +1,12 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ChapterHash } from "./ReadingControls";
+import { ReadingPositionTracker } from "./RestoreOnBack";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { savedSectionForItem } from "@/lib/reading-position";
+import { useViewer } from "@/components/viewer/ViewerProvider";
 import { subscribeAuthSync } from "@/lib/auth-sync";
 import { sameEdition, type Manuscript, type ReadingChunk, type ReadingSection } from "@/lib/chapter-reading/types";
 import { chapterCountText, questionCountText } from "@/lib/question-sets";
@@ -25,29 +30,31 @@ export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
   </ol>;
 }
 
-function QuizLinks({ section: s, m, query }: { section: ReadingSection; m: Manuscript; query: string }) {
+function QuizLinks({ section: s, m, query, preview }: { preview: boolean; section: ReadingSection; m: Manuscript; query: string }) {
   if (!s.main.length && !s.cross.length) return null;
   const cross = s.parent ? "#topic-" + s.topicId + "-cross" : "#topic-" + s.topicId;
   const base = `/chapters/${m.chapterId}?view=quiz&readFrom=${s.topicId}${query ? "&" + query : ""}`;
   const id = s.id + "-questions";
+  const Anchor = preview ? "a" : Link;
+  const crossBase = new URLSearchParams(query).has("xchap") ? base : base + "&xchap=1";
   // 只保留公開的定位錨點，不把作答、範圍外內容或捲動紀錄存到裝置。
   function markReturn() {
     history.replaceState(history.state, "", "#" + id);
   }
   return <div id={id} tabIndex={-1} className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-end gap-x-4 text-ui text-subj-deep">
-    {s.main.length > 0 && <a className="inline-flex items-center gap-1 py-2 font-semibold hover:underline" onClick={markReturn}
-      href={base + "#topic-" + s.topicId}>本節 {questionCountText("S9", s.main.length)}<ArrowRight size={15} aria-hidden /></a>}
-    {s.cross.length > 0 && <a className="inline-flex items-center gap-1 py-2 hover:underline" onClick={markReturn}
-      href={base + "&xchap=1" + cross}>{s.main.length ? "另有跨章" : "看跨章"} {questionCountText("S9", s.cross.length)}<ArrowRight size={15} aria-hidden /></a>}
+    {s.main.length > 0 && <Anchor {...(preview ? {} : { prefetch: false })} className="inline-flex items-center gap-1 py-2 font-semibold hover:underline" onClick={markReturn}
+      href={base + "#topic-" + s.topicId}>本節 {questionCountText("S9", s.main.length)}<ArrowRight size={15} aria-hidden /></Anchor>}
+    {s.cross.length > 0 && <Anchor {...(preview ? {} : { prefetch: false })} className="inline-flex items-center gap-1 py-2 hover:underline" onClick={markReturn}
+      href={crossBase + cross}>{s.main.length ? "另有跨章" : "看跨章"} {questionCountText("S9", s.cross.length)}<ArrowRight size={15} aria-hidden /></Anchor>}
   </div>;
 }
 
-function Group({ chunk, m, query, order }: { chunk: ReadingChunk; m: Manuscript; query: string; order: number }) {
+function Group({ chunk, m, query, order, preview }: { preview: boolean; chunk: ReadingChunk; m: Manuscript; query: string; order: number }) {
   const sections = m.sections.filter(s => s.group === chunk.key);
   const top = sections[0];
   // 子節涵蓋大節的所有題時，頁尾只留一組入口。
   const separateTotal = !sections.slice(1).some(s => s.main.length === top.main.length && s.cross.length === top.cross.length);
-  return <section id={top.id} data-reading-topic={top.topicId} tabIndex={-1} className="mt-10 scroll-mt-24">
+  return <section id={top.id} data-cr-section={top.key} data-reading-topic={top.topicId} tabIndex={-1} className="mt-10 scroll-mt-24">
     <h2 className="mb-4 flex items-baseline justify-between gap-2 border-b border-line pb-3 text-title font-bold text-subj-deep">
       {topicNumber(0, order)}{top.title}
       <span className="hidden shrink-0 text-meta font-normal text-ink-muted sm:inline">{chapterCountText(top.main.length, top.cross.length)}</span>
@@ -55,18 +62,18 @@ function Group({ chunk, m, query, order }: { chunk: ReadingChunk; m: Manuscript;
     {chunk.rows.map((row, i) => {
       const s = sections[i];
       const single = sections.length === 2 && top.title === s.title;
-      return <div key={row.key} id={i ? s.id : undefined} data-reading-topic={i ? s.topicId : undefined}
+      return <div key={row.key} id={i ? s.id : undefined} data-cr-section={i ? s.key : undefined} data-reading-topic={i ? s.topicId : undefined}
         tabIndex={i ? -1 : undefined} className={i ? "mt-6 scroll-mt-24" : ""}>
         {!!i && !single && <h3 className="mb-2 text-body font-bold text-strong">{s.title}</h3>}
         {row.transition.map((line, j) => <p key={j}>{line.text}</p>)}
         {row.blocks.map(b => <ChapterPassage key={b.wrapper ?? b.id ?? b.source} block={b} anchors={m.anchors}
           inline={s.title === b.title || (row.blocks.length === 1 && s.title.includes(b.title))} />)}
         {row.extensions.map(e => <a key={e.source} className="block text-ui text-subj-deep hover:underline" href={"/learn/" + e.source}>延伸閱讀 · {e.title}</a>)}
-        {!!s.practiceIds.length && <ChapterPractice section={s} stamp={m} />}
-        {!!i && <QuizLinks section={s} m={m} query={query} />}
+        {!!s.practiceIds.length && <ChapterPractice preview={preview} section={s} stamp={m} />}
+        {!!i && <QuizLinks preview={preview} section={s} m={m} query={query} />}
       </div>;
     })}
-    {separateTotal && <QuizLinks section={top} m={m} query={query} />}
+    {separateTotal && <QuizLinks preview={preview} section={top} m={m} query={query} />}
   </section>;
 }
 
@@ -88,9 +95,12 @@ function focusHash(m: Manuscript) {
   return true;
 }
 
-export function ChapterReader({ manifest: m, first, title, query, children }: {
+export function ChapterReader({ manifest: m, first, title, query, children, preview, subjectId, subjectName }: {
+  preview: boolean; subjectId: string; subjectName: string;
   manifest: Manuscript; first: ReadingChunk; title: string; query: string; children: React.ReactNode;
 }) {
+  const viewer = useViewer();
+  const [notice, setNotice] = useState("");
   const [chunks, setChunks] = useState([first]);
   const [failed, setFailed] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -105,6 +115,7 @@ export function ChapterReader({ manifest: m, first, title, query, children }: {
       if (block?.id) history.replaceState(history.state, "", "#" + block.id);
     }
     document.addEventListener("click", rememberSource);
+    if (!preview) return () => document.removeEventListener("click", rememberSource);
     const hide = () => { document.querySelector<HTMLElement>("[data-chapter-reading-preview]")?.setAttribute("hidden", ""); };
     const reload = () => { hide(); location.reload(); };
     const show = (e: PageTransitionEvent) => { if (e.persisted) reload(); };
@@ -124,7 +135,7 @@ export function ChapterReader({ manifest: m, first, title, query, children }: {
       document.removeEventListener("click", rememberSource);
       unsubscribe();
     };
-  }, [m, first.key]);
+  }, [m, first.key, preview]);
   useEffect(() => {
     const controller = new AbortController();
     let loading = false;
@@ -132,7 +143,7 @@ export function ChapterReader({ manifest: m, first, title, query, children }: {
       if (!next || failed || loading) return;
       loading = true;
       try {
-        const response = await fetch(sectionUrl(m, next), { cache: "no-store", signal: controller.signal });
+        const response = await fetch(sectionUrl(m, next, preview), { cache: "no-store", signal: controller.signal });
         if (!response.ok) throw new Error();
         const chunk: ReadingChunk = await response.json();
         if (!sameEdition(m, chunk) || chunk.key !== next) throw new Error();
@@ -143,7 +154,16 @@ export function ChapterReader({ manifest: m, first, title, query, children }: {
     }
     function navigate() {
       targeting.current = !focusHash(m);
-      if (targeting.current) void load();
+      if (!targeting.current) return;
+      if (next) { void load(); return; }
+      if (preview || viewer.loading) return;
+      const key = savedSectionForItem(viewer.userId ?? "guest", m.chapterId, decodeURIComponent(location.hash.slice(1)));
+      const section = m.sections.find(s => s.key === key);
+      const id = section?.id ?? "cr-intro";
+      history.replaceState(history.state, "", "#" + id);
+      targeting.current = false;
+      setNotice(section ? "原段落已調整，已回到該節開頭。" : "找不到原閱讀位置，已回到章首。");
+      focusHash(m);
     }
     const frame = requestAnimationFrame(() => { if (targeting.current) navigate(); });
     window.addEventListener("hashchange", navigate);
@@ -157,18 +177,24 @@ export function ChapterReader({ manifest: m, first, title, query, children }: {
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", navigate);
     };
-  }, [m, next, failed]);
+  }, [m, next, failed, preview, viewer.loading, viewer.userId]);
 
-  return <div data-chapter-reading-preview="ready" className="min-w-0">
+  const Anchor = preview ? "a" : Link;
+  return <div data-chapter-reading-preview={preview ? "ready" : undefined} className="min-w-0">
+    {!preview && <>
+      <ChapterHash view="reading" />
+      {notice && <p role="status" className="text-ui text-ink-muted">{notice}</p>}
+      <ReadingPositionTracker manifest={m} subjectId={subjectId} label={subjectName + " " + title} query={query} targeting={targeting} />
+    </>}
     <header>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <h1 className="mr-auto flex items-center gap-2 text-hero font-bold text-subj-deep"><BookOpen aria-hidden className="shrink-0" />{title}</h1>
-        <a href={"?view=map&legacy=1" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">舊考點</a>
-        <a href={"?view=quiz" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">看考題</a>
+        <Anchor {...(preview ? {} : { prefetch: false })} href={"?view=map&legacy=1" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">舊考點</Anchor>
+        <Anchor {...(preview ? {} : { prefetch: false })} href={"?view=quiz" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">看考題</Anchor>
       </div>
-      <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
-        <span>DEV 預覽 · {{ draft: "草稿", review: "待審", approved: "已審" }[m.status]} v{m.version}</span><strong>這裡作答不會記錄</strong><span>預覽不寫入帳號與本機紀錄</span>
-      </p>
+      {preview && <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
+        <span>DEV 預覽 · {{ draft: "草稿", review: "待審", approved: "已審" }[m.status]} v{m.version}</span><span>預覽不寫入帳號與本機紀錄</span>
+      </p>}
       {children}
     </header>
     <section id="cr-intro" tabIndex={-1} className="scroll-mt-24 rounded-card bg-subj-light/60 px-4 py-4 sm:px-5">
@@ -177,7 +203,7 @@ export function ChapterReader({ manifest: m, first, title, query, children }: {
         {m.intro.map((line, i) => <li key={i}>{line.text}</li>)}
       </ul>
     </section>
-    {chunks.map((chunk, i) => <Group key={chunk.key} chunk={chunk} order={i} m={m} query={query} />)}
+    {chunks.map((chunk, i) => <Group preview={preview} key={chunk.key} chunk={chunk} order={i} m={m} query={query} />)}
     {next && <div ref={sentinel} className="my-6 text-ui text-ink-muted">
       {failed ? <p role="alert">下一節載入失敗。
         <button type="button" className="p-2 text-subj-deep underline" onClick={() => { targeting.current = true; setFailed(false); }}>重試</button>

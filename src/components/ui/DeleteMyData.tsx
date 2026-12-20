@@ -8,6 +8,7 @@ import {
 import { deleteMyData } from "@/lib/actions";
 import { AI_CLEANUP_WARNING, reconcileKey } from "@/lib/ai/key-store";
 import { clearUsage } from "@/lib/ai/usage";
+import { clearTabActivityOnAccountChange } from "@/lib/logout-cleanup";
 import { clearOutbox } from "@/lib/answer-outbox";
 import { markAnswersDirty } from "@/lib/answer-refresh";
 import { clearEndedPromptHistory } from "@/lib/plan-ended-prompt";
@@ -117,6 +118,7 @@ export function DeleteMyData({ userId }: { userId?: string | null }) {
                       }
                       clearUsage(res.userId);
                       clearOutbox(res.userId);
+                      clearTabActivityOnAccountChange();
                       clearUserMockExamStorage(res.userId);
                       clearAnswerProgressCache(res.userId);
                       clearResumableQuiz(res.userId);

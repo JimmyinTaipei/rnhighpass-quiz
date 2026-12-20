@@ -57,7 +57,7 @@ const getChapterReadingDevAccess = cache(async (): Promise<boolean> => {
   return getDevMode("read-only").catch(() => false);
 });
 
-const readPublicChapterManifest = cache(
+export const readPublicChapterManifest = cache(
   async (chapterId: number, revision: string): Promise<unknown> =>
     readPublicData(CHAPTER_READING_BASE, `${chapterId}/${revision}/manifest.json`),
 );

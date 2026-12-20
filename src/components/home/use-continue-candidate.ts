@@ -39,7 +39,7 @@ export function useContinueCandidate(
   answerEntries: CompactAnswerEntry[],
   userId?: string | null,
 ) {
-  const readingStore = useReadingStore();
+  const readingStore = useReadingStore(userId ?? "guest");
   const resumableQuiz = useResumableQuiz(userId ?? null);
   const recentPaperQuiz = useRecentPaperQuiz();
   const abandonedPapers = useAbandonedPapers();

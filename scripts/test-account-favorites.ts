@@ -39,12 +39,14 @@ interface ModuleWithRegisterHooks {
   resolve(specifier, context, nextResolve) {
     if (specifier.startsWith("@/")) {
       const resolved = tryResolveTs(path.join(ROOT, "src", specifier.slice(2)));
-      if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true };
+      if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true,
+        ...(resolved.endsWith(".json") ? { importAttributes: { type: "json" } } : {}) };
     }
     if ((specifier.startsWith("./") || specifier.startsWith("../")) && context.parentURL?.startsWith("file:")) {
       const parentDir = path.dirname(fileURLToPath(context.parentURL));
       const resolved = tryResolveTs(path.resolve(parentDir, specifier));
-      if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true };
+      if (resolved) return { url: pathToFileURL(resolved).href, shortCircuit: true,
+        ...(resolved.endsWith(".json") ? { importAttributes: { type: "json" } } : {}) };
     }
     return nextResolve(specifier, context);
   },

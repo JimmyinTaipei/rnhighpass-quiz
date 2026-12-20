@@ -228,7 +228,7 @@ export async function getChapterTreeNodes(
 
   const topics = await getTopics(chapterId);
   const refs = await getQuestionRefsByTopicIds(topics.map((t) => t.id));
-  const cross = new Map([...crossIdsByTopic(chapter.full_title, topics)].map(([id, ids]) => [id, ids.length]));
+  const cross = crossIdsByTopic(chapter.full_title, topics);
   return buildTreeNodesFromRefs(topics, refs, cross);
 }
 

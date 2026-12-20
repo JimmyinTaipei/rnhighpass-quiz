@@ -54,7 +54,7 @@ export function SittingFilterBar({
     }
     if (resetGroup) params.delete("g");
     const qs = params.toString();
-    startTransition(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
+    startTransition(() => router.replace((qs ? `${pathname}?${qs}` : pathname) + location.hash, { scroll: false }));
   };
 
   // 有全域範圍時，網址要明寫起訖梯次才能覆蓋全域預設（網址 > 全域 > 全部）
@@ -95,9 +95,9 @@ export function SittingFilterBar({
               看全部
             </Button>
           )}
-          {!isNarrowed && hasGlobalScope && hasUrlParams && (
+          {hasGlobalScope && hasUrlParams && (
             <Button variant="plain" onClick={() => replace({ from: null, to: null })} className="max-sm:px-2">
-              套用我的範圍
+              跟隨全域
             </Button>
           )}
         </div>

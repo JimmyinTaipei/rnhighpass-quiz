@@ -10,12 +10,15 @@ import {
   resolveChapterReadingRoute,
 } from "@/lib/chapter-reading/access";
 import { ChapterMap } from "@/components/reading/ChapterMap";
+import { ChapterCard } from "@/components/reading/ChapterAnswerProvider";
+import { parseQuestionIdMeta, examPaperBrowseHref, allSittingsRange } from "@/lib/plans";
 import { TopicHashOpener } from "@/components/reading/ReadingControls";
 import { numberTopics } from "@/lib/topic-number";
 import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
+import { ChapterNext } from "@/components/reading/ChapterNext";
 import { ChapterReader } from "@/components/reading/ChapterReader";
-import { previewScope, readChunk, readDraft, scopeQuery } from "@/lib/chapter-reading/preview";
+import { readingScope, readApproved, readChunk, readDraft, scopeQuery } from "@/lib/chapter-reading/preview";
 import { ChapterPosition, RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import {
   getChapterTrend,
@@ -84,27 +87,41 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     getChapterReadingAccess(chapterIdNum),
   ]);
   const routeDecision = resolveChapterReadingRoute(readingAccess, searchParams);
+  const withCross = searchParams.xchap === "1";
+  const preview = routeDecision.disablePersonalWrites;
+  const chapterNext = async (query: string) => <ChapterNext id={chapter.id} subject={chapter.subject_id}
+    ids={(await staticSource.getChapters(chapter.subject_id)).map(c => c.id)} query={query} />;
   const mapData = chapterMapFor(chapter.full_title);
   const group = subject ? subjectGroup(subject) : undefined;
 
-  if (routeDecision.mode === "dev_preview_ready" && routeDecision.disablePersonalWrites) {
-    const scope = await previewScope(chapterIdNum, searchParams);
-    const first = scope && await readChunk(scope.manifest, scope.manifest.sections[0].group);
+  if (routeDecision.mode === "dev_preview_ready" || routeDecision.mode === "public_reading") {
+    const scope = await readingScope(chapterIdNum, searchParams, routeDecision.disablePersonalWrites);
+    const first = scope && await readChunk(scope.manifest, scope.manifest.sections[0].group, preview);
     if (scope && first) {
       const { manifest, filter, sittings, globalScope, source } = scope;
       const groups = manifest.sections.filter(s => !s.parent);
-      const main = groups.flatMap(s => s.main).length;
-      const cross = groups.flatMap(s => s.cross).length;
-      const query = scopeQuery(filter);
-      return <div data-group={group}>
-        <ChapterReader key={manifest.sourceDigest + query} manifest={manifest} first={first}
+      const main = new Set(groups.flatMap(s => s.main)).size;
+      const cross = new Set(groups.flatMap(s => s.cross)).size;
+      const query = scopeQuery(filter, withCross);
+      const reader = <ChapterReader key={manifest.sourceDigest + query + preview} manifest={manifest} first={first}
+          preview={preview} subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
           title={chapter.chapter_no + " " + chapter.title} query={query}>
           <SittingFilterBar sittings={sittings} shown={main + cross}
             label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
             effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
             isNarrowed={isScopeNarrowerThan(filter, sittings)} />
-        </ChapterReader>
-      </div>;
+          <ChapterActionsProvider chapterId={chapter.id} hasMain={main > 0} crossCount={cross} from={filter.from} to={filter.to}>
+            <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
+              <CrossChapterToggle />
+              {!preview && <><ExportChapterPdf /><StartChapterQuiz /></>}
+            </div>
+          </ChapterActionsProvider>
+        </ChapterReader>;
+      return preview ? <div data-group={group}>{reader}</div> :
+        <RestoreOnBack data-group={group} path={"/chapters/" + chapter.id} data-legacy-chapter={chapter.id}>
+          {reader}
+          {await chapterNext(query)}
+        </RestoreOnBack>;
     }
   }
 
@@ -172,10 +189,11 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   // 跨章收錄題(規格 A 的 S3)：收在本章哪一節由建置期資料決定，題目本身另外查
   const crossIdMap = crossIdsByTopic(chapter.full_title, topics);
-  const [questions, crossPool] = await Promise.all([
+  const [mainPool, crossPool] = await Promise.all([
     getQuestionsByTopicIds(topics.map((t) => t.id)),
     getQuestionsByIds([...crossIdMap.values()].flat()),
   ]);
+  const questions = [...new Map(mainPool.map(q => [q.id, q])).values()];
   const crossById = new Map(crossPool.map((q) => [q.id, q]));
   const mainIds = new Set(questions.map((q) => q.id));
   const crossQuestions: Question[] = [...new Map(
@@ -237,25 +255,44 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     defaultView,
   );
   const reveal = searchParams.reveal === "1";
-  const origin = view === "quiz" && readingAccess.hasPreviewArtifact && typeof searchParams.readFrom === "string"
-    ? (await readDraft(chapter.id))?.sections.find(s => String(s.topicId) === searchParams.readFrom)
+  const focus = typeof searchParams.focus === "string" && view === "quiz" ? searchParams.focus : "";
+  const meta = focus && parseQuestionIdMeta(focus);
+  const target = meta ? [...questions, ...crossQuestions].find(q => q.id === focus) : undefined;
+  const excludedCross = !!target && !mainIds.has(target.id) && !withCross;
+  const excludedRange = !!target && !inRange(target);
+  const focusQuestion = excludedRange || excludedCross ? target : undefined;
+  const params = new URLSearchParams();
+  for (const name of ["from", "to", "readFrom", "reveal", "xchap"]) {
+    const value = searchParams[name];
+    if (typeof value === "string") params.set(name, value);
+  }
+  params.set("view", "quiz");
+  const original = "?" + params;
+  params.set("xchap", "1");
+  const crossHref = "?" + params;
+  const all = allSittingsRange();
+  const showAll = new URLSearchParams(original);
+  if (all.from && all.to) { showAll.set("from", all.from); showAll.set("to", all.to); }
+  const targetHash = "#question-" + focus;
+  const origin = view === "quiz" && typeof searchParams.readFrom === "string"
+    ? (await (readingAccess.hasPreviewArtifact ? readDraft(chapter.id) : readApproved(chapter.id)))?.sections.find(s => String(s.topicId) === searchParams.readFrom)
     : undefined;
 
   return (
     <RestoreOnBack
-      key={`${chapterId}|${view}|${reveal}|${sittingFilter.from}|${sittingFilter.to}`}
+      key={`${chapterId}|${view}|${reveal}|${sittingFilter.from}|${sittingFilter.to}|${withCross}|${focus}`}
       path={`/chapters/${chapterId}`}
       data-group={group}
       data-legacy-chapter={chapterId}
       className="min-w-0"
     >
       {subject && <ChapterPosition subjectId={subject.id} chapterId={chapter.id} label={`${subject.name} ${chapter.chapter_no} ${chapter.title}`} />}
-      {origin && <a className="mb-4 inline-flex text-ui font-semibold text-subj-deep hover:underline"
-        href={`/chapters/${chapter.id}?view=map&${scopeQuery(sittingFilter)}#${origin.id}-questions`}>← 回到{origin.title}</a>}
+      {(origin || readingAccess.publicAvailable) && <Link prefetch={false} className="mb-4 inline-flex text-ui font-semibold text-subj-deep hover:underline"
+        href={`/chapters/${chapter.id}?view=map&${scopeQuery(sittingFilter, withCross)}${origin ? "#" + origin.id + "-questions" : ""}`}>← 回到{origin?.title ?? "本章正文"}</Link>}
       <ChapterActionsProvider
         chapterId={chapter.id}
-        hasMain={questions.length > 0}
-        crossCount={crossQuestions.length}
+        hasMain={shownQuestions.length > 0}
+        crossCount={shownCross.length}
         from={sittingFilter.from}
         to={sittingFilter.to}
       >
@@ -308,7 +345,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
             }
           >
             <div className="contents md:hidden"><CrossChapterToggle /></div>
-            <TopicHashOpener />
+            <TopicHashOpener view={view} focus={focus} />
           </ViewControls>
         </div>
       </ChapterActionsProvider>
@@ -326,13 +363,29 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       )}
 
       {view === "map" && mapData && (
-        <ChapterMap chapterId={chapter.id} data={mapData} topics={topics} trend={chapterTrend} />
+        <ChapterMap chapterId={chapter.id} data={mapData} topics={topics} trend={chapterTrend} query={scopeQuery(sittingFilter, withCross)} />
       )}
 
+      {focusQuestion && <section className="mb-6 rounded-card border border-line p-4">
+        <p className="text-ui text-ink">這題{excludedRange && "在指定梯次外"}{excludedRange && excludedCross && "，且"}{excludedCross && "屬於未勾選的跨章題"}，暫時顯示，不計入範圍。</p>
+        <div className="flex flex-wrap gap-4 py-2 text-ui text-subj-deep">
+          <Link href={original} prefetch={false}>回原範圍</Link>
+          {excludedRange && <Link href={"?" + showAll + "&focus=" + focus + targetHash} prefetch={false}>看全部梯次</Link>}
+          {excludedCross && <Link href={crossHref + "&focus=" + focus + targetHash} prefetch={false}>開啟跨章</Link>}
+        </div>
+        <ChapterCard question={focusQuestion} isLoggedIn={!!user} browseMode={reveal}
+          tables={tablesByQuestion.get(focus)} knowledge={knowledgeByQuestion[focus]}
+          diseaseTags={diseaseTagsByQuestion.get(focus)} otherChapters={otherChaptersByQuestion.get(focus)} />
+      </section>}
+      {view === "quiz" && searchParams.focus !== undefined && !target &&
+        <p role="status" className="mb-4 text-ui">本章找不到指定題目。{meta &&
+          <Link className="underline" href={examPaperBrowseHref(meta.sitting, meta.group) + "#q-" + focus}>看原卷</Link>}
+          {" "}<Link className="underline" href="/search">搜尋題目</Link> · <Link className="underline" href={original}>回原範圍</Link></p>}
       {view !== "map" && visibleTopics.map((node) => (
         <TopicSection
           key={node.topic.id}
           node={node}
+          crossHref={withCross ? null : crossHref}
           depth={0}
           numbers={topicNumbers}
           view={view}
@@ -371,6 +424,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         questions.length + crossQuestions.length === 0 && (
         <p className="text-ui text-ink-muted">這個章節還沒有題目。</p>
       )}
+      {await chapterNext(scopeQuery(sittingFilter, withCross))}
     </RestoreOnBack>
   );
 }

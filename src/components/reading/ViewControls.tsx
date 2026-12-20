@@ -63,7 +63,7 @@ export function ViewControls({
           <Segmented<ViewMode>
             label="章節檢視"
             value={view}
-            onChange={mode => update({ view: mode === defaultView ? null : mode, previewReading: null })}
+            onChange={mode => update({ view: mode === defaultView && !location.pathname.startsWith("/chapters/") ? null : mode, previewReading: null, focus: null, legacy: mode === "map" ? "1" : null, reveal: null })}
             options={modes.map(mode => {
               const { label, shortLabel, Icon } = VIEW_LABELS[mode];
               return { value: mode, label: <span className="flex items-center gap-1">

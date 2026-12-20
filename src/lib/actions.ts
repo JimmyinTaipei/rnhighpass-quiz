@@ -152,13 +152,6 @@ export async function submitAnswers(
         lookupStaticAnswers,
         async (chunk) => {
           const result = await client.rpc("record_answer_events", { rows: chunk });
-          // 0028 套用後可移除這個相容區塊。
-          if (isMissingRpcFunctionError(result.error, "record_answer_events") &&
-              (result.error?.code !== "42883" || result.error.message.includes("record_answer_events"))) {
-            const rows = chunk.map((row) => ({ q: row.q, o: row.o, c: row.c, s: row.s, u: row.u }));
-            const { data, error } = await client.rpc("record_answers", { rows });
-            return { data, error, legacy: true };
-          }
           return { data: result.data, error: result.error };
         },
         { knownPapers: getKnownPapers, eventUserId: userId },

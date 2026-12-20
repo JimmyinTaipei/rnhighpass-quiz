@@ -16,7 +16,7 @@ const get=s=>document.querySelector(s);
 const need=async s=>{for(let i=0;i<100;i++){if(get(s))return get(s);await wait(100)}throw Error(s)};
 const visible=n=>n.getBoundingClientRect().top<innerHeight && n.getBoundingClientRect().bottom>0;
 const preview=await need('[data-chapter-reading-preview="ready"]');
-if(!preview.innerText.includes('這裡作答不會記錄'))throw Error('missing label');
+if(!preview.innerText.includes('預覽不寫入帳號與本機紀錄'))throw Error('missing label');
 `;
 const results = `const ids=[...document.querySelectorAll('[id]')].map(n=>n.id).filter(Boolean);
 return {writes:window.writes,calls:window.calls,duplicate:ids.filter((id,i)=>ids.indexOf(id)!==i),
@@ -43,7 +43,7 @@ export async function screenshots(base, cookie) {
     const last = id === 390 ? "forms" : "mixed-quiz";
     const back = "#cr-" + id + "-section-" + section + "-questions";
     function shot(name, actions, opts = {}) {
-      jobs.push({ name: "cr-r2-" + id + "-" + theme + "-" + name, url: "/chapters/" + id, theme,
+      jobs.push({ name: "cr-r3-dev-" + id + "-" + theme + "-" + name, url: "/chapters/" + id, theme,
         evalBefore, evalOnLoad: monitor, evalAfter: "(async()=>{" + common + actions + results + "})()", ...opts });
     }
     shot("full", `get('a[href="#cr-${id}-section-${last}"]').click();
@@ -66,7 +66,7 @@ scrollTo(0,0);await wait(200);`, { full: true });
     shot("mobile", "", { width: 390 });
     shot("mobile-answer", answer, { width: 390 });
   }
-  jobs.push({ name: "cr-r2-empty", url: "/chapters/391?view=map&previewReading=1", evalBefore,
+  jobs.push({ name: "cr-r3-dev-empty", url: "/chapters/391?view=map&previewReading=1", evalBefore,
     evalOnLoad: monitor, evalAfter: `(() => {
       if (!document.querySelector('[data-chapter-reading-preview=empty]')) throw Error('empty');
       ${results}

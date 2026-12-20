@@ -1020,6 +1020,13 @@ export function computeSchoolPlanAnalytics(
   };
 }
 
+export function schoolChapterReadingHref(chapterId: number, scope: Pick<SchoolPlanScope, "from" | "to">) {
+  const qs = new URLSearchParams({ view: "map" });
+  if (scope.from) qs.set("from", scope.from);
+  if (scope.to) qs.set("to", scope.to);
+  return `/chapters/${chapterId}?${qs}`;
+}
+
 /** 學校考試單章「做題」連結（固定範圍時帶 from/to 覆蓋全域範圍；跟隨全域時省略讓測驗頁讀全域範圍） */
 export function schoolChapterQuizHref(
   chapterId: number,

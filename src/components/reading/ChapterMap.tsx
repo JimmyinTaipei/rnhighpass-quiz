@@ -11,6 +11,7 @@ import { chapterFrequencyText, questionCountText } from "@/lib/question-sets";
 interface ChapterMapProps {
   chapterId: number;
   data: ChapterMapData;
+  query?: string;
   topics: Topic[];
   trend?: ChapterTrend | null;
 }
@@ -20,7 +21,7 @@ interface ChapterMapProps {
  * 每塊列考頻、對應知識頁段落（「讀這幾段」，無段落時退回整篇膠囊）與「練這節」。
  * 點段落連結直接開知識面板（/k/<slug>?s=<anchor>）並捲到該段。
  */
-export function ChapterMap({ chapterId, data, topics, trend }: ChapterMapProps) {
+export function ChapterMap({ chapterId, data, topics, trend, query = "" }: ChapterMapProps) {
   const topicId = new Map(topics.map((t) => [t.natural_key, t.id]));
   const withKnowledge = data.blocks.filter(
     (b) =>
@@ -34,21 +35,23 @@ export function ChapterMap({ chapterId, data, topics, trend }: ChapterMapProps) 
     <div data-chapter-map>
       {trend && <ChapterTrendBar trend={trend} />}
       <p className="mb-4 text-meta text-ink-muted">
-        {chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withKnowledge}/{data.blocks.length} 節有知識重點
+        全部歷年（含跨章）・{chapterFrequencyText(data.count)}・{blockCount} 個考點區塊・{withKnowledge}/{data.blocks.length} 節有知識重點
       </p>
       {data.blocks.map((b) => (
-        <Block key={b.key} block={b} chapterId={chapterId} topicId={topicId} level={2} />
+        <Block query={query} key={b.key} block={b} chapterId={chapterId} topicId={topicId} level={2} />
       ))}
     </div>
   );
 }
 
 function Block({
+  query,
   block,
   chapterId,
   topicId,
   level,
 }: {
+  query: string;
   block: MapBlock;
   chapterId: number;
   topicId: Map<string, number>;
@@ -80,7 +83,7 @@ function Block({
           <Frequency count={block.count} short={level === 3} />
           {tid && (
             <Link
-              href={`/chapters/${chapterId}/quiz?topic=${tid}`}
+              href={`/chapters/${chapterId}/quiz?topic=${tid}&${query}`}
               className={buttonClass({ variant: "soft" })}
             >
               <ListChecks size={13} /> 刷本節
@@ -95,7 +98,7 @@ function Block({
           <p className="text-meta font-medium text-ink-muted">常考小節</p>
           <div className="divide-y divide-line">
             {block.children.map((c) => (
-              <Block key={c.key} block={c} chapterId={chapterId} topicId={topicId} level={3} />
+              <Block query={query} key={c.key} block={c} chapterId={chapterId} topicId={topicId} level={3} />
             ))}
           </div>
         </div>
