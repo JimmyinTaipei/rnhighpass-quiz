@@ -1,7 +1,7 @@
 ---
 title: 權力與影響力、領導型態與管理者角色
 subtitle: Power, leadership styles and manager roles
-aliases: [權力, 影響力, 權力來源, French, Raven, 法統權, 合法權, 法定權, 強制權, 脅迫權, 獎賞權, 獎勵權, 獎酬權, 專家權, 專技權, 參考權, 參照權, 榜樣影響力, 資訊權, 連結權, 關係影響力, 職位權力, 個人權力, 職權, 直線職權, 幕僚職權, 功能職權, 領導型態, Douglass, 獨裁式, 專制式, 集權式領導, 民主式領導, 放任式領導, 參與式領導, 管理者與領導者, 非正式領導人物, Mintzberg, 明茲伯格, 管理者角色, 人際角色, 資訊角色, 決策角色, 資源分配者, 傳播者, 發言人, 聯絡者, Quinn, 競合價值架構, 指導者, 促進者, 生產者, 創新者]
+aliases: [權力, 影響力, 權力來源, French, Raven, 法統權, 合法權, 法定權, 強制權, 脅迫權, 獎賞權, 獎勵權, 獎酬權, 專家權, 專技權, 參考權, 參照權, 榜樣影響力, 資訊權, 連結權, 關係影響力, 職位權力, 個人權力, 職權, 直線職權, 幕僚職權, 功能職權, 領導型態, Douglass, 獨裁式, 專制式, 集權式領導, 民主式領導, 放任式領導, 參與式領導, 管理者與領導者, 非正式領導人物, 護理管理者資格, 護理管理者特質, Katz管理技能, AONL, 史蒂芬, Stevens, Mintzberg, 明茲伯格, 管理者角色, 人際角色, 資訊角色, 決策角色, 資源分配者, 傳播者, 發言人, 聯絡者, Quinn, 競爭價值模型, 競合價值架構, 指導者, 促進者, 生產者, 創新者, 協調者, 監督者, 導師, 中介者]
 admTags: [權力來源, 領導風格(民主專制放任), 管理與領導比較, Mintzberg管理者角色, 競合價值架構(Quinn), 授權]
 system: administration
 group: leadership-communication
@@ -9,8 +9,24 @@ chapters:
   - 行政-Ch05領導統御與溝通激勵 > 領導型態與護理管理者角色
   - 行政-Ch03組織結構與照護模式 > 授權、賦權與分權
 reviewed: false
-updated: 2026-10-01
+updated: 2026-12-20
 references:
+  - title: 全國法規資料庫：護理人員法(第 7、8、19 條)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020166
+  - title: 全國法規資料庫：護理人員法施行細則(第 9 條：護理機構負責資深護理人員資格)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020167
+  - title: 全國法規資料庫：護理機構分類設置標準(第 7 條)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020035
+  - title: 全國法規資料庫：衛生福利部所屬醫療機構醫事人員兼任院長副院長及各級醫事主管之任期及遴用辦法(第 9–11、15、18 條)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020168
+  - title: American Organization for Nursing Leadership (AONL). Nurse Leader Core Competencies
+    url: https://www.aonl.org/resources/nurse-leader-competencies
+  - title: Pezdir T, et al. Leadership Competences in Slovenian Health Care (PMC4820144; Katz three-skill model and Mintzberg managerial roles)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4820144/
+  - title: Quinn Competing Values Framework in healthcare and nurse manager competencies (PMC2690312, PMC12206683)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12206683/
+  - title: "Stevens BJ. The Head Nurse as Manager. JONA: The Journal of Nursing Administration. 1974;4(1):36–40"
+    url: https://doi.org/10.1097/00005110-197401000-00019
   - title: 王淑卿、林笑。新護理師捷徑：護理行政(華杏)
     note: 手邊複習書，僅用於核對權力分類、型態與角色名稱，本頁敘述、表格與情境判斷為自行整理撰寫
 ---
@@ -106,21 +122,65 @@ Douglass(1984)把領導者運用影響力帶領人員的方式分四型：
 
 ::questions{ids="111-2_FA_076,106-2_makeup_FA_079"}
 
+### 護理管理者的資格與特質 {#manager-qualifications-traits}
+
+護理管理者的**資格**看執照、年資與任用門檻，**特質與管理能力**看可培養的專業勝任表現，與[[leadership-theories#trait|領導特質理論]]強調「天賦人格決定領導者」不同
+
+1. **護理管理者的資格**
+   1. **基本執業資格**：須領有護理師證書並依法完成執業登記與繼續教育（來源：《[護理人員法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020166)》第 7、8 條）
+   2. **護理機構負責資深護理人員之法定年資**：護理機構應置負責資深護理人員一人督導業務，須具備「從事臨床護理工作年資 **7 年以上**」，或「以護理師資格登記執業從事臨床護理工作年資 **4 年以上**」（來源：《[護理人員法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020166)》第 19 條、《[護理人員法施行細則](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020167)》第 9 條、《[護理機構分類設置標準](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020035)》第 7 條）
+   3. **公立部立醫院各級護理主管遴用門檻（法定範例）**：依《[衛生福利部所屬醫療機構醫事人員兼任院長副院長及各級醫事主管之任期及遴用辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020168)》第 9–11、15、18 條，皆須具護理師證書與師（三）級以上任用資格，任期 **3 年**且每年須受適任性評核
+      1. **護理長**：公立醫院護理師職務 **2 年以上**，或私立教學醫院護理師職務 **3 年以上**
+      2. **護理督導長**：公立醫院或私立教學醫院護理長職務合計 **5 年以上**
+      3. **護理科主任**：公立醫院或私立教學醫院護理長以上職務合計 **7 年以上**
+   4. **一般醫療機構與專業進階**：私立醫院之學歷、年資與管理訓練門檻依各院組織規程及醫院評鑑主管適任性要求自訂；臨床進階制度中 N3–N4 階段已納入教學、品管、行政與護理專案能力培育，見 [[clinical-ladder-training#clinical-ladder]]
+2. **護理管理者的特質與核心能力**
+   1. **與特質理論的區別**：[[leadership-theories#trait|特質理論]]假設有效領導來自與生俱來的個人特質；現代護理管理強調透過教育、臨床歷練與管理訓練發展勝任能力
+   2. **Katz 三大管理技能**（不同管理層級所需比重不同，來源：[PMC4820144](https://pmc.ncbi.nlm.nih.gov/articles/PMC4820144/)）
+      1. **技術性技能**(Technical skills)：臨床護理專業、品質與資訊作業知能；**基層主管（護理長）最需具備**
+      2. **人際性技能**(Human skills)：溝通協調、同理支持、團隊激勵與衝突處理；**各層級主管皆關鍵**
+      3. **概念性技能**(Conceptual skills)：系統思考、跨部門整合與策略規劃；**高階主管（護理部主任）比重最高**
+   3. **美國護理領導組織(AONL)護理管理者核心勝任能力**三大面向（來源：[AONL Nurse Leader Core Competencies](https://www.aonl.org/resources/nurse-leader-competencies)、[PMC12206683](https://pmc.ncbi.nlm.nih.gov/articles/PMC12206683/)）
+      1. **內在領導力**(The Leader Within)：自我覺察、情緒智商、反思實務、倫理誠信與專業當責
+      2. **領導人的藝術**(The Art of Leading the People)：關係建立、有效溝通、團隊凝聚、培育人才與帶領變革
+      3. **管理事務的科學**(The Science of Managing the Business)：財務預算、人力配置、品質安全改善與法規遵循
+
 ## 管理者角色 {#roles}
 
-**Mintzberg 十種角色**
+**Mintzberg（明茲伯格）十種角色**（1973 年依實務觀察歸納為人際、資訊、決策三大類，來源：[PMC4820144](https://pmc.ncbi.nlm.nih.gov/articles/PMC4820144/)）
 
 :::table{#kb-leadership-power-styles-roles-00cc547a title="權力與影響力、領導型態與管理者角色｜管理者角色：類別／角色／例子"}
 
 | 類別 | 角色 | 例子 |
 |---|---|---|
-| **人際** | 頭臉人物（精神領袖，象徵與儀式性職責）、領導者、**聯絡者**（建立並維繫內外人際網絡） | |
+| **人際** | 頭臉人物（精神領袖，象徵與儀式性職責）、領導者（指導、激勵與考核部屬）、**聯絡者**（建立並維繫內外人際網絡） | 護理長代表單位出席院慶或表揚活動＝頭臉人物；指導新進人員、鼓舞士氣＝領導者；跨科室協調藥局與檢驗科＝聯絡者 |
 | **資訊** | **監督者**（觀察、蒐集資訊）、**傳播者**（把資訊傳給同仁）、**發言人**（代表單位向外報告） | 護理長**觀察**同仁身心與工作表現＝監督者；護理長**傳達**院方活動訊息＝傳播者；護理部主任參加院務會議**代表護理部報告**＝發言人 |
-| **決策** | 企業家、危機處理者、**資源分配者**、協商者 | 護理長調配單位**人力、物力、時間與經費**＝資源分配者 |
+| **決策** | 企業家（發起變革與改善專案）、危機處理者（處理突發衝突或事故）、**資源分配者**、協商者（代表單位談判協調） | 護理長調配單位**人力、物力、時間與經費**＝資源分配者；處理病室糾紛或人力突發短缺＝危機處理者 |
 
 :::
 
-**Quinn 競合價值架構**（護理長的角色功能，題庫出現四種）：**指導者**（釐清目標與願景、**規劃、指派並授權**）、**促進者**（凝聚團隊、促進溝通、調解衝突）、**生產者**（以任務與績效為導向）、**創新者**（適應外部環境、推動變革）。模型另有協調者、監督者、導師、中介者
+**Quinn 競爭價值模型（又譯競合價值架構，CVF）**
+
+Quinn 以「**內部 vs 外部**」與「**彈性 vs 控制**」兩組張力構成四個象限與**八種角色**，提醒護理長須依情境在支持員工、維持規範、追求績效與推動創新之間動態平衡（來源：[PMC2690312](https://pmc.ncbi.nlm.nih.gov/articles/PMC2690312/)、[PMC12206683](https://pmc.ncbi.nlm.nih.gov/articles/PMC12206683/)）
+
+- 題庫高頻四種角色：**指導者**（釐清目標與願景、**規劃、指派並授權**）、**促進者**（凝聚團隊、促進溝通、調解衝突）、**生產者**（以任務與績效為導向）、**創新者**（適應外部環境、推動變革）
+
+:::table{#kb-leadership-power-styles-roles-quinn-cvf title="權力與影響力、領導型態與管理者角色｜Quinn 競爭價值模型四象限與八種角色"}
+
+| 象限與價值焦點 | 對應角色 | 護理長實務重點 |
+|---|---|---|
+| **人際關係**（內部 × 彈性） | **導師**(Mentor)、**促進者**(Facilitator) | 傾聽關懷、支持同仁專業成長；凝聚團隊、促進參與式溝通與調解衝突 |
+| **開放系統**（外部 × 彈性） | **創新者**(Innovator)、**中介者**(Broker) | 察覺環境變化並推動流程革新；對外爭取人力、設備與跨單位資源 |
+| **理性目標**（外部 × 控制） | **指導者**(Director)、**生產者**(Producer) | 釐清願景與目標、**規劃並指派授權**；聚焦任務達成、提升照護績效與產出 |
+| **內部流程**（內部 × 控制） | **監督者**(Monitor)、**協調者**(Coordinator) | 監測品質指標、查核紀錄與常規落實；排班調度與維持單位日常運作穩定 |
+
+:::
+
+**史蒂芬（Barbara J. Stevens，後冠夫姓 Barbara Stevens Barnum）護理長的第一線管理者角色**
+
+1. **核心定位**：Stevens 於 1974 年《*The Head Nurse as Manager*》中指出，護理長是連結高階行政與第一線臨床照護的**第一線管理者**(first-line manager)，關鍵任務在於將醫院宏觀的宗旨、政策與標準**轉譯為病房可執行的日常照護與作業**，而非只當資深臨床護理師或被動傳聲筒（來源：[Stevens, 1974, JONA](https://doi.org/10.1097/00005110-197401000-00019)）
+2. **實務範疇與張力**：統籌單位層級的**病人照護品質監督、人員指導與評核、單位資源與作業管理**，並須面對高階行政控管要求與基層臨床支持期待之間的角色衝突
+3. **待核對**：中文題綱「史蒂芬」對應之特定中文分類條目數與譯名對照，尚待核對原始全文與國內對應教學清單後再補充細目
 
 ::questions{ids="111-1_FA_060,105-2_FA_059"}
 
