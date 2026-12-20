@@ -12,8 +12,8 @@ export const DEV_MODE_COOKIE = "devmode";
  * 瀏覽器裡手動塞 devmode=1，所以每次都重新驗證 admin；非 admin 帶著 cookie
  * 也只會拿到 false。真正的寫入授權仍在各個 action 與 RLS 裡。
  */
-export const getDevMode = cache(async (): Promise<boolean> => {
+export const getDevMode = cache(async (mode?: "read-only"): Promise<boolean> => {
   const store = await cookies();
   if (store.get(DEV_MODE_COOKIE)?.value !== "1") return false;
-  return isAdmin();
+  return mode ? isAdmin(mode) : isAdmin();
 });

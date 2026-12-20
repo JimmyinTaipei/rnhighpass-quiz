@@ -31,8 +31,8 @@ export async function requireUser(nextPath: string) {
  * 用 React cache() 包起來：同一次 request 裡 NavBar、頁面、dev mode 判斷都會問，
  * 只需要查一次資料庫。cache 的範圍只有單一 request，不會跨使用者共用。
  */
-export const isAdmin = cache(async (): Promise<boolean> => {
-  const supabase = await createClient();
+export const isAdmin = cache(async (mode?: "read-only"): Promise<boolean> => {
+  const supabase = await createClient({ readOnly: mode === "read-only" });
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return false;
 

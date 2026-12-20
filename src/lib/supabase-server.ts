@@ -4,6 +4,8 @@ import { cookies } from 'next/headers'
 export interface CreateServerClientOptions {
   /** Route Handler 若需把 Supabase setAll 提供的快取控制標頭套到實際回應，傳入此 Headers 收集 */
   responseHeaders?: Headers
+  /** 唯讀預覽禁止更新 session，過期時視為未登入 */
+  readOnly?: boolean
 }
 
 // Server 端(Server Component / Route Handler)使用的 Supabase client。
@@ -16,12 +18,22 @@ export async function createClient(options?: CreateServerClientOptions) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      global: options?.readOnly ? {
+        fetch: (input, init) => {
+          const method = init?.method ?? (input instanceof Request ? input.method : 'GET')
+          if (method !== 'GET' && method !== 'HEAD') {
+            return Promise.resolve(Response.json({ message: 'Read only' }, { status: 403 }))
+          }
+          return fetch(input, { ...init, cache: 'no-store' })
+        },
+      } : undefined,
       cookieOptions: { secure: process.env.NODE_ENV === 'production' },
       cookies: {
         getAll() {
           return cookieStore.getAll()
         },
         setAll(cookiesToSet, headers) {
+          if (options?.readOnly) return
           try {
             cookiesToSet.forEach(({ name, value, options: cookieOpts }) =>
               cookieStore.set(name, value, cookieOpts)

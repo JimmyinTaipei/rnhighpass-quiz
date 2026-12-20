@@ -76,6 +76,18 @@ export async function proxy(request: NextRequest) {
 async function handleProxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl
 
+  // 樣章不刷新 session。RSC 的 notFound() 可能以 HTTP 200 傳回，先攔未授權請求，頁面仍獨立驗權。
+  if (pathname === '/dev/chapter-sample' || pathname.startsWith('/dev/chapter-sample/')) {
+    const sample = !isMockOnly() && /^\/dev\/chapter-sample\/(390|403)$/.test(pathname)
+      && (request.method === 'GET' || request.method === 'HEAD')
+    const allowed = sample && await import('@/lib/dev-mode')
+      .then(({ getDevMode }) => getDevMode('read-only'))
+      .catch(() => false)
+    const response = allowed ? NextResponse.next() : new NextResponse('Not Found', { status: 404 })
+    response.headers.set('Cache-Control', 'private, no-store')
+    return response
+  }
+
   // 模擬考站：只有 /mock-exam 存在，其餘路徑一律導回模擬考。
   // 這個模式沒有登入功能，也就不需要刷新 Supabase session。
   if (isMockOnly()) {
@@ -88,7 +100,7 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
     return redirectFromProxy('/mock-exam', request)
   }
 
-  // 正式環境直接對 /dev/* 回傳 HTTP 404，不渲染頁面也不刷新 Supabase session
+  // 正式環境直接對其餘 /dev/* 回傳 HTTP 404，不渲染頁面也不刷新 Supabase session
   // （避免 (site)/loading.tsx 串流成 200 soft-404 並露出 <title>）；開發環境照舊，/admin/* 不動。
   if (process.env.NODE_ENV === 'production') {
     if (pathname === '/dev' || pathname.startsWith('/dev/')) {
