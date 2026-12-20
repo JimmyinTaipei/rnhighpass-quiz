@@ -9,7 +9,10 @@ import {
   getChapterReadingAccess,
   resolveChapterReadingRoute,
 } from "@/lib/chapter-reading/access";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+import { chapterFavoriteTarget } from "@/lib/knowledge-favorites";
 import { ChapterMap } from "@/components/reading/ChapterMap";
+import { ChapterTrendBar } from "@/components/reading/ChapterTrendBar";
 import { ChapterCard } from "@/components/reading/ChapterAnswerProvider";
 import { parseQuestionIdMeta, examPaperBrowseHref, allSittingsRange } from "@/lib/plans";
 import { TopicHashOpener } from "@/components/reading/ReadingControls";
@@ -63,7 +66,7 @@ export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">
   const count = counts.get(chapter.id) ?? 0;
   return {
     title: label,
-    description: `${label}：歷年 ${count} 題、考點總覽與相關知識頁`,
+    description: `${label}：歷年 ${count} 題、讀本章與看考題`,
     alternates: { canonical: `/chapters/${chapter.id}` },
   };
 }
@@ -95,7 +98,10 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const group = subject ? subjectGroup(subject) : undefined;
 
   if (routeDecision.mode === "dev_preview_ready" || routeDecision.mode === "public_reading") {
-    const scope = await readingScope(chapterIdNum, searchParams, routeDecision.disablePersonalWrites);
+    const [scope, chapterTrend] = await Promise.all([
+      readingScope(chapterIdNum, searchParams, routeDecision.disablePersonalWrites),
+      getChapterTrend(chapterIdNum),
+    ]);
     const first = scope && await readChunk(scope.manifest, scope.manifest.sections[0].group, preview);
     if (scope && first) {
       const { manifest, filter, sittings, globalScope, source } = scope;
@@ -106,14 +112,15 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       const reader = <ChapterReader key={manifest.sourceDigest + query + preview} manifest={manifest} first={first}
           preview={preview} subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
           title={chapter.chapter_no + " " + chapter.title} query={query}>
+          {chapterTrend && <ChapterTrendBar trend={chapterTrend} collapsible />}
           <SittingFilterBar sittings={sittings} shown={main + cross}
             label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
             effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
             isNarrowed={isScopeNarrowerThan(filter, sittings)} />
           <ChapterActionsProvider chapterId={chapter.id} hasMain={main > 0} crossCount={cross} from={filter.from} to={filter.to}>
-            <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
+            <div className="-mt-3 mb-4 flex flex-wrap items-center justify-end gap-3">
               <CrossChapterToggle />
-              {!preview && <><ExportChapterPdf /><StartChapterQuiz /></>}
+              {!preview && <><ExportChapterPdf /><StartChapterQuiz variant="soft" /></>}
             </div>
           </ChapterActionsProvider>
         </ChapterReader>;
@@ -163,7 +170,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               <>
                 {mapData && (
                   <LinkButton href={`/chapters/${chapter.id}?view=map&legacy=1`} variant="gray">
-                    看考點總覽
+                    舊考點
                   </LinkButton>
                 )}
                 <LinkButton href={`/chapters/${chapter.id}?view=quiz`} variant="soft">
@@ -172,7 +179,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               </>
             }
           >
-            本章尚未打包可預看的章節閱讀稿，請返回既有考點或題目檢視
+            本章尚未打包可預看的章節頁內容，請返回舊考點或看考題
           </EmptyState>
         </Card>
       </div>
@@ -287,8 +294,8 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       className="min-w-0"
     >
       {subject && <ChapterPosition subjectId={subject.id} chapterId={chapter.id} label={`${subject.name} ${chapter.chapter_no} ${chapter.title}`} />}
-      {(origin || readingAccess.publicAvailable) && <Link prefetch={false} className="mb-4 inline-flex text-ui font-semibold text-subj-deep hover:underline"
-        href={`/chapters/${chapter.id}?view=map&${scopeQuery(sittingFilter, withCross)}${origin ? "#" + origin.id + "-questions" : ""}`}>← 回到{origin?.title ?? "本章正文"}</Link>}
+      {(origin || readingAccess.publicAvailable || readingAccess.hasPreviewArtifact) && <Link prefetch={false} className="mb-4 inline-flex text-ui font-semibold text-subj-deep hover:underline"
+        href={`/chapters/${chapter.id}?view=map${scopeQuery(sittingFilter, withCross) ? "&" + scopeQuery(sittingFilter, withCross) : ""}${origin ? "#" + origin.id + "-questions" : ""}`}>← {origin ? `回到${origin.title}` : "讀本章"}</Link>}
       <ChapterActionsProvider
         chapterId={chapter.id}
         hasMain={shownQuestions.length > 0}
@@ -304,6 +311,13 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               <BookOpen className="shrink-0 text-subj-accent" />
               {chapter.chapter_no} {chapter.title}
             </h1>
+            <FavoriteButton
+              questionId={chapterFavoriteTarget(chapter.id)}
+              kind="knowledge"
+              label="這一章"
+              size={20}
+              className="m-0"
+            />
             <SchoolPlanChapterBadge chapterId={chapter.id} />
           </div>
           {subject && (
@@ -331,12 +345,12 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
             trailing={
               <>
                 <ExportChapterPdf />
-                {readingAccess.canShowPreviewEntry && (
+                {readingAccess.canShowPreviewEntry && !readingAccess.hasPreviewArtifact && (
                   <LinkButton
                     href={chapterPreviewHref(chapter.id)}
                     variant="soft"
                     icon={BookOpen}
-                    title="管理者 DEV 預看本章閱讀稿（不記錄任何操作）"
+                    title="管理者 DEV 預看本章（不記錄任何操作）"
                   >
                     預看本章
                   </LinkButton>

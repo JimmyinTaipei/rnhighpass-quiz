@@ -12,7 +12,11 @@ import { FavoriteLoadError, PartialFavoritesWarning } from "@/components/favorit
 import { FavoritesSnapshotSync } from "@/components/favorites/FavoritesSnapshotSync";
 import type { FavoriteKind } from "@/lib/favorites-state";
 import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
-import { groupKnowledgeFavoritesWithLookup } from "@/lib/knowledge-favorites";
+import {
+  chapterFavoriteTarget,
+  groupKnowledgeFavoritesWithLookup,
+  type KnowledgeFavoriteLookup,
+} from "@/lib/knowledge-favorites";
 import { LoginRequired } from "@/components/auth/LoginRequired";
 import { getDevMode } from "@/lib/dev-mode";
 import { busiestSubject, groupByChapter, subjectIdOf, UNCATEGORIZED } from "@/lib/notebook";
@@ -25,9 +29,13 @@ import { FavoritesQuestionSection } from "@/components/notebook/FavoritesQuestio
 import type { NotebookItem } from "@/components/notebook/NotebookList";
 import { KnowledgeFavoriteList } from "@/components/notebook/KnowledgeFavoriteList";
 
-function groupKnowledgeFavorites(rows: { target: string }[]) {
+function groupKnowledgeFavorites(
+  rows: { target: string }[],
+  chapters?: KnowledgeFavoriteLookup["chapters"],
+) {
   return groupKnowledgeFavoritesWithLookup(rows, {
     articles: knowledgeIndex.articles,
+    chapters,
     sectionOrder: Object.keys(knowledgeIndex.sections),
     hrefFor,
     previewFor,
@@ -93,10 +101,23 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
   const knowledgeRows = knowledgeRes.items;
   const tableRows = tableRes.items;
   const pdfTitleById = new Map((allTables ?? []).map((t) => [t.id, t.title]));
-  const groupedKnowledge = activeTab === "knowledge" && knowledgeOk
-    ? groupKnowledgeFavorites(knowledgeRows)
-    : { groups: [], missing: [] };
   const { subjects, countsBySubject, totals } = index;
+  const chapterFavLookup: NonNullable<KnowledgeFavoriteLookup["chapters"]> = {};
+  if (activeTab === "knowledge" && knowledgeOk) {
+    const subjectNameById = new Map(subjects.map((s) => [s.id, s.name]));
+    for (const [id, ch] of index.chapterById) {
+      chapterFavLookup[chapterFavoriteTarget(id)] = {
+        chapterId: id,
+        title: `${ch.chapter_no} ${ch.title}`,
+        subjectId: ch.subject_id,
+        subjectName: subjectNameById.get(ch.subject_id) ?? "",
+        href: `/chapters/${id}`,
+      };
+    }
+  }
+  const groupedKnowledge = activeTab === "knowledge" && knowledgeOk
+    ? groupKnowledgeFavorites(knowledgeRows, chapterFavLookup)
+    : { chapters: [], groups: [], missing: [] };
 
   // 供用戶端依 useFavorites() 即時更新各科小計（不新增任何資料庫查詢）
   const questionIdsBySubject: Record<string, string[]> = {};
@@ -213,6 +234,7 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
               <FavoriteLoadError kind="knowledge" />
             ) : (
               <KnowledgeFavoriteList
+                chapters={groupedKnowledge.chapters}
                 groups={groupedKnowledge.groups}
                 missing={groupedKnowledge.missing}
                 systemOrder={SYSTEM_ORDER}

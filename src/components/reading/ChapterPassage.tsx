@@ -1,11 +1,14 @@
 "use client";
 
-import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Components } from "hast-util-to-jsx-runtime";
 import { ArrowUpRight, ChevronRight, Maximize2, X } from "lucide-react";
 import { renderContent } from "@/components/learn/HastRenderer";
+import { FOCUS } from "@/components/ui/primitives";
 import type { Manuscript, Passage } from "@/lib/chapter-reading/types";
 import { canonicalTableHref } from "@/lib/table-pairs";
+import { cn } from "@/lib/utils";
+import { ChapterPassageActions } from "./ChapterTools";
 
 type Anchors = Manuscript["anchors"];
 type TableProps = ComponentProps<"table"> & { "data-table-id": string; "data-table-title": string };
@@ -46,7 +49,30 @@ function sourceUrl(target: string) {
   return "/learn/" + slug + (id ? "#" + encodeURIComponent(id) : "");
 }
 
-export function ChapterPassage({ block, anchors, inline = false }: { block: Passage; anchors: Anchors; inline?: boolean }) {
+export function ChapterPassage({
+  block,
+  anchors,
+  preview,
+  inline = false,
+  embedded = false,
+}: {
+  block: Passage;
+  anchors: Anchors;
+  preview: boolean;
+  inline?: boolean;
+  embedded?: boolean;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const expand = () => setCollapsed(false);
+    el.addEventListener("cr:expand", expand);
+    return () => el.removeEventListener("cr:expand", expand);
+  }, []);
+
   if (block.back) return <a id={block.wrapper} href={"#" + block.back}
     className="inline-flex items-center gap-1 py-1 text-ui font-medium text-subj-deep hover:underline">
     <ArrowUpRight size={16} aria-hidden />回看{block.title}
@@ -61,7 +87,11 @@ export function ChapterPassage({ block, anchors, inline = false }: { block: Pass
       const [article, section] = target.split("#");
       return <a href={local ? "#" + local.id : "/k/" + article + (section ? "?s=" + encodeURIComponent(section) : "")}>{children}</a>;
     },
-    "k-embed": ({ index }: { index: number }) => <ChapterPassage block={block.embeds![index]} anchors={anchors} />,
+    "k-embed": ({ index }: { index: number }) => (
+      <div data-hl-exclude="">
+        <ChapterPassage block={block.embeds![index]} anchors={anchors} preview={preview} embedded />
+      </div>
+    ),
     "k-callout": ({ title, children }: { title: string; children: ReactNode }) =>
       <aside className="rounded-btn bg-subj-light p-3"><strong>{title}</strong>{children}</aside>,
     "k-figure": ({ src, alt }: { src: string; alt: string }) => <a href={src}>{alt || "查看原圖"}</a>,
@@ -70,18 +100,60 @@ export function ChapterPassage({ block, anchors, inline = false }: { block: Pass
   } as unknown as Components;
   const body = <>
     <div className="kb-prose min-w-0">{renderContent(block.content, components)}</div>
-    {block.parts?.map(part => <ChapterPassage key={part.source} block={part} anchors={anchors} />)}
+    {block.parts?.map(part => <ChapterPassage key={part.source} block={part} anchors={anchors} preview={preview} embedded={embedded} />)}
     <a href={sourceUrl(block.source)} className="my-1 inline-flex items-center gap-1 text-meta text-ink-muted hover:text-subj-deep hover:underline">
       回原篇 · {block.title}<ArrowUpRight size={14} aria-hidden />
     </a>
   </>;
-  return <div id={block.wrapper} data-cr-item={block.wrapper} data-source-slug={slug} data-source-anchor={anchor}>
-    {inline ? <div id={block.id} tabIndex={-1} className="scroll-mt-24">{body}</div> :
-      <details open id={block.id} className="my-2 scroll-mt-24 [&[open]>summary>svg]:rotate-90">
-        <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 font-semibold text-strong hover:text-subj-deep">
-          <ChevronRight size={16} className="shrink-0 text-subj-deep" aria-hidden />{block.title}
-        </summary>
-        <div className="min-w-0 sm:pl-5">{body}</div>
-      </details>}
+  return <div
+    id={block.wrapper}
+    data-cr-item={block.wrapper}
+    data-source-slug={slug}
+    data-source-anchor={anchor}
+    data-source-target={block.source}
+    data-source-title={block.title}
+    data-source-article={block.articleTitle}
+  >
+    {inline ? (
+      <div id={block.id} tabIndex={-1} className="scroll-mt-24">{body}</div>
+    ) : (
+      <section
+        ref={sectionRef}
+        id={block.id}
+        data-cr-collapsed={collapsed ? "1" : undefined}
+        className="my-2 scroll-mt-24"
+      >
+        <div className="group/heading flex items-start gap-1">
+          <button
+            type="button"
+            onClick={() => setCollapsed((v) => !v)}
+            aria-expanded={!collapsed}
+            className={cn(
+              "-ml-1 flex min-w-0 flex-1 items-start gap-1.5 rounded-chip px-1 py-1.5 text-left text-ui font-semibold text-strong hover:bg-hover hover:text-subj-deep",
+              FOCUS,
+            )}
+          >
+            <ChevronRight
+              size={16}
+              className={cn(
+                "mt-[0.2em] shrink-0 text-subj-deep transition-transform duration-(--dur-fast) motion-reduce:transition-none",
+                !collapsed && "rotate-90",
+              )}
+              aria-hidden
+            />
+            <span className="min-w-0">{block.title}</span>
+          </button>
+          {!embedded && (
+            <ChapterPassageActions
+              source={block.source}
+              title={block.title}
+              articleTitle={block.articleTitle}
+              preview={preview}
+            />
+          )}
+        </div>
+        <div hidden={collapsed} className="min-w-0 sm:pl-5">{body}</div>
+      </section>
+    )}
   </div>;
 }

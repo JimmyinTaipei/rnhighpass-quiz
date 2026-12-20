@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { ListChecks } from "lucide-react";
-import { Button, LinkButton, Spinner } from "@/components/ui/primitives";
+import { Button, FOCUS, LinkButton, Spinner } from "@/components/ui/primitives";
 import { useArticle } from "@/components/learn/ArticleShell";
 import { isScopeNarrowerThan } from "@/lib/global-scope";
 
@@ -23,6 +23,71 @@ import { isFiltering, matchesSittingId, sittingsOf, type SittingFilter } from "@
 import type { ComparisonTable, Question } from "@/lib/types";
 
 const EMPTY_FILTER: SittingFilter = { from: null, to: null };
+
+interface QuestionBlockFrameProps {
+  label: string;
+  anchor?: string;
+  /** 傳入布林值時由外部受控展開狀態（供章節頁返回還原）；省略時走原生 details */
+  open?: boolean;
+  onToggle?: (nextOpen: boolean) => void;
+  tone?: "blue" | "subject";
+  summaryDataPractice?: string;
+  children: ReactNode;
+}
+
+/** 知識頁與章節頁共用的嵌入考題折疊外框 */
+export function QuestionBlockFrame({
+  label,
+  anchor,
+  open,
+  onToggle,
+  tone = "blue",
+  summaryDataPractice,
+  children,
+}: QuestionBlockFrameProps) {
+  const controlled = open !== undefined;
+  const headingClass = tone === "subject" ? "text-subj-deep" : "text-blue-deep";
+  const iconClass = tone === "subject" ? "text-subj-accent" : "text-blue-accent";
+
+  return (
+    <details
+      id={anchor}
+      open={controlled ? open : undefined}
+      onToggle={
+        controlled
+          ? undefined
+          : (e) => {
+              onToggle?.(e.currentTarget.open);
+            }
+      }
+      className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card"
+    >
+      <summary
+        data-practice={summaryDataPractice}
+        aria-expanded={controlled ? open : undefined}
+        onClick={
+          controlled
+            ? (e) => {
+                e.preventDefault();
+                onToggle?.(!open);
+              }
+            : undefined
+        }
+        className={`flex cursor-pointer list-none items-center gap-2 py-2.5 text-ui font-semibold select-none hover:bg-hover md:px-4 [&::-webkit-details-marker]:hidden ${headingClass} ${FOCUS}`}
+      >
+        <ListChecks size={16} aria-hidden className={`shrink-0 ${iconClass}`} />
+        <span className="min-w-0 tabular-nums">{label}</span>
+        <span className="ml-auto shrink-0 text-meta font-normal text-ink-muted group-open:hidden">
+          展開練習
+        </span>
+        <span className="ml-auto hidden shrink-0 text-meta font-normal text-ink-muted group-open:inline">
+          收起
+        </span>
+      </summary>
+      <div className="border-t border-line pt-3 md:p-4">{children}</div>
+    </details>
+  );
+}
 
 interface ScopedQuestionBlockProps {
   questions: Question[];
@@ -69,53 +134,41 @@ export function ScopedQuestionBlock({
     : `${titlePrefix}・${questions.length} 題`;
 
   return (
-    <details
-      id={anchor}
-      onToggle={(e) => {
-        if (e.currentTarget.open && !opened) setOpened(true);
+    <QuestionBlockFrame
+      label={label}
+      anchor={anchor}
+      onToggle={(nextOpen) => {
+        if (nextOpen && !opened) setOpened(true);
       }}
-      className="kb-questions surface-white group my-4 scroll-mt-4 rounded-card"
     >
-      <summary className="flex cursor-pointer list-none items-center gap-2 py-2.5 text-ui font-semibold text-blue-deep select-none hover:bg-hover md:px-4 [&::-webkit-details-marker]:hidden">
-        <ListChecks size={16} aria-hidden className="shrink-0 text-blue-accent" />
-        <span className="min-w-0 tabular-nums">{label}</span>
-        <span className="ml-auto shrink-0 text-meta font-normal text-ink-muted group-open:hidden">
-          展開練習
-        </span>
-        <span className="ml-auto hidden shrink-0 text-meta font-normal text-ink-muted group-open:inline">
-          收起
-        </span>
-      </summary>
-      <div className="border-t border-line pt-3 md:p-4">
-        {isNarrowed && (
-          <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-meta text-ink-muted tabular-nums">
-              {scopeCountText(shown.length, questions.length)}
-            </span>
-            <LinkButton href="/settings#scope" variant="plain">
-              改範圍
-            </LinkButton>
-            <Button variant="plain" onClick={article?.showAllExams}>
-              看全部
-            </Button>
-          </div>
-        )}
-        {shown.length === 0 ? (
-          <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
-            目前範圍內沒有這一段的題目
-          </p>
-        ) : opened ? (
-          <QuestionList
-            questions={shown}
-            isLoggedIn={isLoggedIn}
-            userId={userId}
-            devMode={devMode}
-            tables={tables}
-            otherChapters={otherChapters}
-            diseaseTags={diseaseTags}
-          />
-        ) : null}
-      </div>
-    </details>
+      {isNarrowed && (
+        <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="text-meta text-ink-muted tabular-nums">
+            {scopeCountText(shown.length, questions.length)}
+          </span>
+          <LinkButton href="/settings#scope" variant="plain">
+            改範圍
+          </LinkButton>
+          <Button variant="plain" onClick={article?.showAllExams}>
+            看全部
+          </Button>
+        </div>
+      )}
+      {shown.length === 0 ? (
+        <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
+          目前範圍內沒有這一段的題目
+        </p>
+      ) : opened ? (
+        <QuestionList
+          questions={shown}
+          isLoggedIn={isLoggedIn}
+          userId={userId}
+          devMode={devMode}
+          tables={tables}
+          otherChapters={otherChapters}
+          diseaseTags={diseaseTags}
+        />
+      ) : null}
+    </QuestionBlockFrame>
   );
 }

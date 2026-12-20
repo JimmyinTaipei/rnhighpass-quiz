@@ -27,7 +27,7 @@ const answer = `if(get('article[id^=question-]'))throw Error('mounted before ope
 get('[data-practice]').click();
 const option=await need('article [role=radio]');
 option.click();await wait(100);
-const summary=await need('article details summary');summary.click();await wait(150);
+const det=await need('article details');if(!det.open){det.querySelector('summary').click();await wait(150);}
 get('[data-practice]').click();await wait(80);get('[data-practice]').click();await wait(80);
 if(get('[data-practice]').getAttribute('aria-expanded')!=='true')throw Error('not reopened');
 if(!get('article [role=status]')||!get('article details[open]'))throw Error('trial');

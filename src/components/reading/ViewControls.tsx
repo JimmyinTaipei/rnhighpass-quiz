@@ -7,9 +7,9 @@ import { Segmented } from "@/components/ui/controls";
 import { buttonClass } from "@/components/ui/primitives";
 
 const VIEW_LABELS: Record<ViewMode, { label: string; shortLabel: string; Icon: typeof List }> = {
-  // 2026-12-04 改名：它是各節考頻＋對到的知識頁＋練這節，不是「地圖」
-  map: { label: "考點總覽", shortLabel: "考點", Icon: LayoutGrid },
-  quiz: { label: "題目瀏覽", shortLabel: "題目", Icon: List },
+  // 2026-12-20 統一用語：章節頁模式為「讀本章／看考題」，舊版考點檢視稱「舊考點」
+  map: { label: "舊考點", shortLabel: "舊考點", Icon: LayoutGrid },
+  quiz: { label: "看考題", shortLabel: "看考題", Icon: List },
 };
 
 /**

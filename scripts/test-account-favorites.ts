@@ -88,7 +88,12 @@ async function main() {
 
   const { clearUserMockExamStorage } = sessionMod;
   const { clearLocalActivityOnLogout } = logoutMod;
-  const { countGroupedKnowledgeFavorites, groupKnowledgeFavoritesWithLookup } = knowledgeFavMod;
+  const {
+    chapterFavoriteTarget,
+    countGroupedKnowledgeFavorites,
+    groupKnowledgeFavoritesWithLookup,
+    parseChapterFavoriteTarget,
+  } = knowledgeFavMod;
 
   console.log("=== 1. B-1：刪除紀錄清除該帳號模擬考本機存檔 ===");
 
@@ -262,6 +267,53 @@ async function main() {
       rows.length,
       "清單可取消收藏筆數必須與頁籤數字完全一致",
     );
+  });
+
+  await test("groupKnowledgeFavoritesWithLookup 支援整章收藏 chapter-<id> 且未知章號歸入 missing", () => {
+    assert.equal(chapterFavoriteTarget(390), "chapter-390");
+    assert.equal(parseChapterFavoriteTarget("chapter-390"), 390);
+    assert.equal(parseChapterFavoriteTarget("chapter-0"), null);
+    assert.equal(parseChapterFavoriteTarget("chapter-abc"), null);
+    assert.equal(parseChapterFavoriteTarget("nursing-process#assessment"), null);
+
+    const rows = [
+      { target: "chapter-390" },
+      { target: "chapter-999999" },
+      { target: "nursing-process#assessment" },
+    ];
+    const grouped = groupKnowledgeFavoritesWithLookup(rows, {
+      articles: { "nursing-process": { title: "護理過程" } },
+      chapters: {
+        "chapter-390": {
+          chapterId: 390,
+          title: "Ch06 護理過程",
+          subjectId: "05_基護",
+          subjectName: "基護",
+          href: "/chapters/390",
+        },
+      },
+      sectionOrder: ["nursing-process#assessment"],
+      hrefFor: (slug) => `/learn/${slug}`,
+      previewFor: (target) =>
+        target === "nursing-process#assessment"
+          ? {
+              key: target,
+              articleTitle: "護理過程",
+              title: "護理評估",
+              number: "二、",
+              path: [],
+              summary: "",
+              href: "/learn/nursing-process#assessment",
+            }
+          : null,
+    });
+
+    assert.equal(grouped.chapters.length, 1);
+    assert.equal(grouped.chapters[0].target, "chapter-390");
+    assert.equal(grouped.chapters[0].href, "/chapters/390");
+    assert.equal(grouped.groups.length, 1);
+    assert.deepEqual(grouped.missing, [{ target: "chapter-999999" }]);
+    assert.equal(countGroupedKnowledgeFavorites(grouped), rows.length);
   });
 
   console.log(`\n全部通過：${passed} 項測試`);

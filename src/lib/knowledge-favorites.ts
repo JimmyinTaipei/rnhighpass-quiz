@@ -1,5 +1,27 @@
 import type { KnowledgePreview } from "./knowledge/types";
 
+/** 整章收藏存入現有 user_knowledge_favorites.target，採 chapter-<id> 避開知識頁 slug（無 slug 以 chapter- 開頭） */
+export const CHAPTER_FAVORITE_PREFIX = "chapter-";
+const CHAPTER_FAVORITE_RE = /^chapter-([1-9]\d*)$/;
+
+export function chapterFavoriteTarget(chapterId: number): string {
+  return `${CHAPTER_FAVORITE_PREFIX}${chapterId}`;
+}
+
+export function parseChapterFavoriteTarget(target: string): number | null {
+  const match = CHAPTER_FAVORITE_RE.exec(target);
+  return match ? Number(match[1]) : null;
+}
+
+export interface ChapterFavoriteItem {
+  target: string;
+  chapterId: number;
+  title: string;
+  subjectId: string;
+  subjectName: string;
+  href: string;
+}
+
 export interface KnowledgeFavoriteMissingSection {
   /** 原始收藏鍵（"slug#段落id"） */
   key: string;
@@ -21,17 +43,22 @@ export interface KnowledgeFavoriteGroup {
 }
 
 export interface KnowledgeFavoriteMissingItem {
-  /** 整篇已移除或改名的原始收藏鍵（"slug" 或 "slug#段落id"） */
+  /** 整篇已移除或改名的原始收藏鍵（"slug"、"slug#段落id" 或 "chapter-<id>"） */
   target: string;
 }
 
 export interface GroupedKnowledgeFavorites {
+  chapters: ChapterFavoriteItem[];
   groups: KnowledgeFavoriteGroup[];
   missing: KnowledgeFavoriteMissingItem[];
 }
 
 export interface KnowledgeFavoriteLookup {
   articles: Record<string, { title: string; system?: string } | undefined>;
+  chapters?: Record<
+    string,
+    { chapterId: number; title: string; subjectId: string; subjectName: string; href: string } | undefined
+  >;
   sectionOrder: readonly string[];
   hrefFor: (target: string) => string;
   previewFor: (target: string) => KnowledgePreview | null;
@@ -39,14 +66,15 @@ export interface KnowledgeFavoriteLookup {
 }
 
 /**
- * 收藏的知識頁依頁分組（最近收藏的頁在前），段落依頁內順序；
- * 若整頁或段落已移除／改名，不靜默丟棄，保留為已移除項目讓學生仍能取消收藏，
+ * 收藏的章節頁與知識頁分組（最近收藏的頁在前），段落依頁內順序；
+ * 若章節、整頁或段落已移除／改名，不靜默丟棄，保留為已移除項目讓學生仍能取消收藏，
  * 確保頁籤總數與清單筆數一致（C-5）。
  */
 export function groupKnowledgeFavoritesWithLookup(
   rows: readonly { target: string }[],
   lookup: KnowledgeFavoriteLookup,
 ): GroupedKnowledgeFavorites {
+  const chapters: ChapterFavoriteItem[] = [];
   const groups = new Map<string, KnowledgeFavoriteGroup>();
   const missing: KnowledgeFavoriteMissingItem[] = [];
   const seen = new Set<string>();
@@ -55,6 +83,16 @@ export function groupKnowledgeFavoritesWithLookup(
   for (const { target } of rows) {
     if (!target || seen.has(target)) continue;
     seen.add(target);
+
+    if (parseChapterFavoriteTarget(target) !== null) {
+      const chapter = lookup.chapters?.[target];
+      if (chapter) {
+        chapters.push({ target, ...chapter });
+      } else {
+        missing.push({ target });
+      }
+      continue;
+    }
 
     const hashIdx = target.indexOf("#");
     const slug = hashIdx >= 0 ? target.slice(0, hashIdx) : target;
@@ -98,12 +136,12 @@ export function groupKnowledgeFavoritesWithLookup(
     g.sections.sort((a, b) => pos(a) - pos(b));
   }
 
-  return { groups: [...groups.values()], missing };
+  return { chapters, groups: [...groups.values()], missing };
 }
 
 /** 計算分組後實際渲染的收藏項目總筆數（應與頁籤數字完全一致） */
 export function countGroupedKnowledgeFavorites(grouped: GroupedKnowledgeFavorites): number {
-  let total = grouped.missing.length;
+  let total = grouped.chapters.length + grouped.missing.length;
   for (const g of grouped.groups) {
     if (g.pageSaved) total += 1;
     total += g.sections.length;

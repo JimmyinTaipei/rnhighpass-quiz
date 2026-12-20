@@ -6,6 +6,34 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import type { ChapterRef } from "@/lib/data";
 import type { ComparisonTable, Question } from "@/lib/types";
 
+interface QuestionModeToggleProps {
+  browse: boolean;
+  onChange: (browse: boolean) => void;
+  quizHint: string;
+  browseLabel?: string;
+  tone?: "subject";
+}
+
+/** 嵌入考題區塊的模式切換：「小測驗」立即對答；「看答案／直接看考題」直接顯示正解與詳解且不記錄 */
+export function QuestionModeToggle({
+  browse,
+  onChange,
+  quizHint,
+  browseLabel = "看答案",
+  tone,
+}: QuestionModeToggleProps) {
+  return (
+    <div className="segmented mb-3" data-tone={tone} role="group" aria-label="考題顯示方式">
+      <Hint content={quizHint} aria-pressed={!browse} onClick={() => onChange(false)}>
+        小測驗
+      </Hint>
+      <Hint content="直接顯示答案與詳解，不新增作答紀錄" aria-pressed={browse} onClick={() => onChange(true)}>
+        {browseLabel}
+      </Hint>
+    </div>
+  );
+}
+
 interface QuestionListProps {
   questions: Question[];
   isLoggedIn: boolean;
@@ -24,14 +52,11 @@ export function QuestionList({ questions, isLoggedIn, userId, devMode, tables, o
   const [browse, setBrowse] = useState(false);
   return (
     <>
-      <div className="segmented mb-3" role="group" aria-label="考題顯示方式">
-        <Hint content={isLoggedIn ? "選答後立即對答並記錄，答錯會納入錯題本" : "可練習，作答不會儲存"} aria-pressed={!browse} onClick={() => setBrowse(false)}>
-          小測驗
-        </Hint>
-        <Hint content="直接顯示答案與詳解，不新增作答紀錄" aria-pressed={browse} onClick={() => setBrowse(true)}>
-          看答案
-        </Hint>
-      </div>
+      <QuestionModeToggle
+        browse={browse}
+        onChange={setBrowse}
+        quizHint={isLoggedIn ? "選答後立即對答並記錄，答錯會納入錯題本" : "可練習，作答不會儲存"}
+      />
       {questions.map((q) => (
         <QuestionCard
           // 切換時重新掛載，小測驗模式回到未作答

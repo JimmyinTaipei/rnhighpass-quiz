@@ -9,22 +9,26 @@ import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { SystemDropdown } from "@/components/tables/SystemDropdown";
 import { EmptyState, FOCUS, LinkButton, SectionTitle } from "@/components/ui/primitives";
 import type {
+  ChapterFavoriteItem,
   KnowledgeFavoriteGroup,
   KnowledgeFavoriteMissingItem,
 } from "@/lib/knowledge-favorites";
 import { cn } from "@/lib/utils";
 
-export type { KnowledgeFavoriteGroup, KnowledgeFavoriteMissingItem };
+export type { ChapterFavoriteItem, KnowledgeFavoriteGroup, KnowledgeFavoriteMissingItem };
 
+const CHAPTERS_KEY = "__chapters__";
 const OTHER_KEY = "__other__";
 
-/** 「收藏本 › 知識頁」：依主分類系統分組（21b #10），每篇只出現在一組；上方提供「系統：全部 ▾」篩選下拉 */
+/** 「收藏本 › 知識頁」：章節頁單獨置頂、知識頁依主分類系統分組（21b #10）；上方提供分類篩選下拉 */
 export function KnowledgeFavoriteList({
+  chapters = [],
   groups,
   missing = [],
   systemOrder = [],
   syncWithFavorites = true,
 }: {
+  chapters?: ChapterFavoriteItem[];
   groups: KnowledgeFavoriteGroup[];
   missing?: KnowledgeFavoriteMissingItem[];
   /** 系統排序順序（來自 taxonomy.domains）；無主分類者歸「其他」放最後 */
@@ -40,6 +44,7 @@ export function KnowledgeFavoriteList({
     favorites.isFavorite(target, "knowledge") ||
     favorites.isPending(target, "knowledge");
 
+  const visibleChapters = chapters.filter((c) => isVisible(c.target));
   const visibleGroups = groups
     .map((g) => {
       const pageSaved = g.pageSaved && isVisible(g.slug);
@@ -55,16 +60,25 @@ export function KnowledgeFavoriteList({
     const orderMap = new Map(systemOrder.map((id, i) => [id, i]));
     const buckets = new Map<
       string,
-      { key: string; name: string; articles: typeof visibleGroups; missing: typeof visibleMissing }
+      {
+        key: string;
+        name: string;
+        chapters: typeof visibleChapters;
+        articles: typeof visibleGroups;
+        missing: typeof visibleMissing;
+      }
     >();
     const ensure = (key: string, name: string) => {
       let b = buckets.get(key);
       if (!b) {
-        b = { key, name, articles: [], missing: [] };
+        b = { key, name, chapters: [], articles: [], missing: [] };
         buckets.set(key, b);
       }
       return b;
     };
+    for (const c of visibleChapters) {
+      ensure(CHAPTERS_KEY, "章節頁").chapters.push(c);
+    }
     for (const g of visibleGroups) {
       const key = g.systemId && g.systemName ? g.systemId : OTHER_KEY;
       const name = g.systemId && g.systemName ? g.systemName : "其他";
@@ -74,6 +88,8 @@ export function KnowledgeFavoriteList({
       ensure(OTHER_KEY, "其他").missing.push(m);
     }
     return [...buckets.values()].sort((a, b) => {
+      if (a.key === CHAPTERS_KEY) return -1;
+      if (b.key === CHAPTERS_KEY) return 1;
       if (a.key === OTHER_KEY) return 1;
       if (b.key === OTHER_KEY) return -1;
       const oa = orderMap.get(a.key) ?? Number.MAX_SAFE_INTEGER;
@@ -81,10 +97,10 @@ export function KnowledgeFavoriteList({
       if (oa !== ob) return oa - ob;
       return a.name.localeCompare(b.name, "zh-Hant");
     });
-  }, [visibleGroups, visibleMissing, systemOrder]);
+  }, [visibleChapters, visibleGroups, visibleMissing, systemOrder]);
   const [effectiveSystem, setSelectedSystem] = useFavoriteSystem(systemSections);
 
-  if (visibleGroups.length === 0 && visibleMissing.length === 0) {
+  if (visibleChapters.length === 0 && visibleGroups.length === 0 && visibleMissing.length === 0) {
     return (
       <EmptyState
         icon={BookOpen}
@@ -95,20 +111,21 @@ export function KnowledgeFavoriteList({
           </LinkButton>
         }
       >
-        在知識頁標題旁按星號，就能收進這裡方便複習
+        在知識頁或章節頁標題旁按星號，就能收進這裡方便複習
       </EmptyState>
     );
   }
 
-  const totalCount = visibleGroups.length + visibleMissing.length;
+  const totalCount = visibleChapters.length + visibleGroups.length + visibleMissing.length;
   const dropdownOptions = systemSections.map((s) => ({
     key: s.key,
     name: s.name,
-    count: s.articles.length + s.missing.length,
+    count: s.chapters.length + s.articles.length + s.missing.length,
   }));
   const shownSections = effectiveSystem
     ? systemSections.filter((s) => s.key === effectiveSystem)
     : systemSections;
+  const hasChapters = visibleChapters.length > 0;
 
   return (
     <div className="space-y-5">
@@ -118,21 +135,43 @@ export function KnowledgeFavoriteList({
           onChange={setSelectedSystem}
           totalCount={totalCount}
           options={dropdownOptions}
-          unit="篇"
+          unit={hasChapters ? "項" : "篇"}
         />
       </div>
 
       {shownSections.map((sec) => {
-        const count = sec.articles.length + sec.missing.length;
+        const count = sec.chapters.length + sec.articles.length + sec.missing.length;
+        const unit = sec.key === CHAPTERS_KEY ? "章" : "篇";
         return (
           <section key={sec.key} className="space-y-2">
             <SectionTitle className="mb-1">
               <span>{sec.name}</span>
               <span className="ml-1.5 text-meta font-normal text-ink-muted tabular-nums">
-                {count} 篇
+                {count} {unit}
               </span>
             </SectionTitle>
             <ul className="space-y-2">
+              {sec.chapters.map((c) => (
+                <li key={c.target} className="rounded-card border border-line bg-inset p-3">
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={c.href}
+                      className={cn(
+                        "min-w-0 flex-1 rounded-chip text-ui font-semibold text-blue-deep hover:underline",
+                        FOCUS,
+                      )}
+                    >
+                      {c.subjectName && (
+                        <span className="mr-1.5 text-meta font-normal text-ink-muted">
+                          {c.subjectName}
+                        </span>
+                      )}
+                      {c.title}
+                    </Link>
+                    <FavoriteButton questionId={c.target} kind="knowledge" label="這一章" size={16} />
+                  </div>
+                </li>
+              ))}
               {sec.articles.map((g) => (
                 <li key={g.slug} className="rounded-card border border-line bg-inset p-3">
                   <div className="flex items-center gap-2">
