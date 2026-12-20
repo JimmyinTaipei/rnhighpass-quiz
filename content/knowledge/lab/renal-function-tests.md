@@ -12,7 +12,7 @@ chapters:
   - 內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病 > 腎臟與泌尿系統評估及檢查
   - 生解-Ch10泌尿系統 > 腎臟生理學
 reviewed: false
-updated: 2026-10-21
+updated: 2026-12-20
 summary: |
   評估腎功能最好的抽血指標是血清肌酸酐（與由它算出的 eGFR）；肌酸酐來自肌肉，不太受飲食影響，升高時腎功能多已喪失一半以上
   BUN 受蛋白質攝取、脫水、腸胃道出血與肝功能影響，單獨升高不一定是腎臟壞
@@ -66,15 +66,7 @@ references:
 
 ## 肌酸酐 {#creatinine}
 
-- 來源：肌肉中的肌酸代謝成肌酸酐，每天產量相當固定
-- 腎臟處理：自由**過濾**、少量由腎小管**分泌**、不再吸收 → 很適合估 GFR
-- 限制
-   1. 受**肌肉量**影響：老人、臥床、營養不良、截肢者肌肉少，肌酸酐看起來「正常」但 GFR 其實已降
-   2. 受血漿容積影響：大量輸液稀釋
-   3. 腎小管會分泌一部分 → 腎功能差時高估 GFR
-   4. 急性腎損傷時肌酸酐上升**落後**於真正的 GFR 下降
-- GFR 和肌酸酐呈**反比曲線**：早期 GFR 掉一半肌酸酐才從 1 升到 2；後期 GFR 小幅下降肌酸酐就大幅上升
-- 升高：腎功能下降（急性或慢性）、尿路阻塞、橫紋肌溶解、大量肉類（輕微）、某些藥物干擾分泌（如 trimethoprim）
+肌酸酐來自骨骼肌代謝，較不受日常飲食影響但高度受肌肉量影響；與 GFR 呈非線性反比關係（GFR 喪失約 50% 以上才明顯上升，待核對）；完整機轉、干擾因素與判讀限制詳見 [[creatinine-egfr#cr-kinetics]]
 
 ::questions{ids="108-2_MS_059,114-1_MS_040,110-2_BM_028"}
 
@@ -118,38 +110,21 @@ references:
 
 ## 肌酸酐清除率(CCr) {#ccr}
 
-- 公式：**CCr ＝(Ucr × V)÷ Pcr**
-   1. Ucr：尿液肌酸酐濃度(mg/dL)
-   2. V：每分鐘尿量(mL/min)＝24 小時尿量 ÷ 1,440
-   3. Pcr：血清肌酸酐(mg/dL)
-- 需收 **24 小時尿液**（做法見 [[urinalysis#24-hour-urine]]），收集當天抽血測血清肌酸酐
-- 因為肌酸酐有少量被分泌，CCr 會**略高於**真正的 GFR
-- 例題（105-1-內外-65）：尿量 1,500 mL/24 h → 約 1.04 mL/min；40 × 1.04 ÷ 0.8 ≈ **52 mL/min**
-- 不收尿的估算：**Cockcroft-Gault** 公式（用年齡、體重、性別、血清肌酸酐估 CCr），藥物劑量調整常用
+公式 **CCr ＝(Ucr × V)÷ Pcr**（需收集 24 小時尿液，通則見 [[urinalysis#24-hour-urine]]）；完整單位換算、Cockcroft-Gault 公式、三題計算練習與誤差驗算詳見 [[creatinine-egfr#ccr-formula]]
 
 ::questions{ids="109-2_MS_065,106-2_MS_058,105-1_MS_065"}
 
 ## eGFR 與慢性腎臟病分期 {#egfr}
 
-- **eGFR** 用血清肌酸酐加上年齡、性別計算，以每 1.73 m² 體表面積表示；KDIGO(Kidney Disease: Improving Global Outcomes) 2024 建議使用 **CKD-EPI** 方程式，必要時合併 **cystatin C**（胱抑素 C，不受肌肉量影響）
-- 台灣健檢報告常用 MDRD(Modification of Diet in Renal Disease) 或 CKD-EPI 公式
+eGFR 由血清肌酸酐搭配年齡與性別計算（CKD-EPI 2021 無種族變數），持續 `< 60 mL/min/1.73 m²` 達 3 個月以上符合 CKD 定義；完整公式演進、KDIGO G1–G5 分期與限制詳見 [[creatinine-egfr#ckd-staging]]（A1–A3 白蛋白尿分級見 [[uacr]]）
 
-:::table{#kb-renal-function-tests-egfr-4089f172 title="腎功能檢驗：BUN、肌酸酐、清除率與 eGFR｜eGFR 與慢性腎臟病分期：GFR 分期／eGFR(mL/min/1.73 m²)／描述"}
+:::table{#kb-renal-function-tests-egfr-4089f172 title="腎功能檢驗：BUN、肌酸酐、清除率與 eGFR｜eGFR 與 CKD 分期摘要"}
 
-| GFR 分期 | eGFR(mL/min/1.73 m²) | 描述 |
-|---|---|---|
-| G1 | ≥ 90 | 正常或偏高（需有腎損傷證據才算 CKD） |
-| G2 | 60–89 | 輕度下降 |
-| G3a | 45–59 | 輕到中度下降 |
-| G3b | 30–44 | 中到重度下降 |
-| G4 | 15–29 | 重度下降 |
-| G5 | < 15 | 腎衰竭 |
+| 項目 | 摘要重點 |
+|---|---|
+| 常用分期切點 | G1 ≥ 90、G2 60–89、G3a 45–59、G3b 30–44、G4 15–29、G5 < 15；完整分期條件與公式演進詳見 [[creatinine-egfr#ckd-staging]] |
 
 :::
-
-- 分期數字依 KDIGO（2012 版提出、2024 版沿用）；白蛋白尿分級 A1–A3 見 [[uacr]]
-- 年齡增加 GFR 自然下降，但 eGFR < 60 持續 3 個月以上仍算 CKD 第 3 期，要評估水腫、倦怠與飲食
-- 112-1-精社-77：GFR 53 約是正常成人 GFR（約 100–125）的**一半**，說「約 70%」是錯的
 
 ::questions{ids="107-1_MS_066,112-1_PC_077"}
 
@@ -175,6 +150,7 @@ references:
 
 ## 相關檢驗 {#related}
 
+- [[creatinine-egfr]]：肌酸酐、24 小時清除率、eGFR、胱抑素 C 與顯影劑／腎毒性評估
 - [[urinalysis]]：尿液常規、24 小時尿液
 - [[uacr]]：白蛋白尿與 CKD 的 A 分級
 - [[potassium]]、[[calcium-phosphate]]、[[abg]]：腎功能差時的鉀、鈣磷與酸鹼

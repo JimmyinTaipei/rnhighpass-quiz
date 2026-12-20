@@ -100,8 +100,8 @@ references:
 ## 絕對嗜中性白血球數 {#anc}
 - 白血球總數可能被淋巴球撐高，判斷細菌感染風險要看 ANC（segment 與 band 的絕對值），不是只看白血球總數
 - ANC < 500/μL 為重度低下、感染風險最高；國考答案採保護性隔離，現行臨床以感染預防、發燒儘速就醫與經驗性抗生素為主，HEPA 保護環境主要用於異體移植等高風險族群
-- ANC 公式、5 級分級表與計算例的唯一來源在全血球計數頁，本頁不重複
-- 詳見 [[complete-blood-count#anc]]
+- ANC 公式、分級表與計算例的唯一來源在絕對嗜中性白血球數頁，本頁不重複
+- 詳見 [[anc]]
 
 ## 偏高與偏低 {#high-low}
 
@@ -138,7 +138,7 @@ references:
 - 檢查中：避免長時間綁止血帶與用力拍打血管
 - 檢查中：採血後輕輕混勻檢體並正確標示
 - 檢查後：加壓止血並觀察穿刺處出血、血腫與疼痛
-- 檢查後：血小板低下或凝血異常者延長加壓至無滲血並觀察（血小板減少者抽血後加壓 5–10 分鐘，見 [[complete-blood-count#platelets]]）
+- 檢查後：血小板低下或凝血異常者延長加壓至無滲血並觀察（血小板減少者抽血後加壓 5–10 分鐘，見 [[platelet]]）
 - 檢查後：追蹤報告，異常值即時通報並記錄趨勢
 - 檢查後：ANC 低下時執行感染預防、體溫監測；發燒合併嗜中性低下須迅速給予廣效經驗性抗生素（[IDSA：Neutropenic Patients with Cancer](https://www.idsociety.org/practice-guideline/neutropenic-patients-with-cancer/)）
 - 檢查後：衛教病人出現發燒、寒顫、咳嗽、排尿疼痛或傷口紅腫時立即告知醫護人員
@@ -156,6 +156,6 @@ references:
 ## 相關檢驗 {#related}
 - [[complete-blood-count]]
 - [[complete-blood-count#differential]]
-- [[complete-blood-count#anc]]
+- [[anc]]
 - [[inflammatory-markers]]
 - [[culture-and-sensitivity#blood-culture]]

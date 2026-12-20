@@ -75,7 +75,7 @@ references:
 
 ### 嗜中性白血球低下與感染 {#neutropenia}
 
-![[complete-blood-count#anc]]
+![[anc#grading]]
 
 #### 為什麼感染很危險 {#infection-risk}
 
@@ -117,7 +117,7 @@ references:
 
 ### 血小板減少與出血 {#thrombocytopenia}
 
-- 分級與輸注門檻見 [[complete-blood-count#platelets]]。血小板 **< 10,000/μL** 要注意**顱內出血**：評估**意識狀態**、頭痛、瞳孔
+- 分級與輸注門檻見 [[platelet#risk-grading]]。血小板 **< 10,000/μL** 要注意**顱內出血**：評估**意識狀態**、頭痛、瞳孔
 - **出血徵象**：瘀點、瘀斑、牙齦出血、流鼻血、黑便、血尿、月經過多、頭痛與意識改變
 - **預防措施**：
   - 用**軟毛牙刷**；血小板很低時改用**海綿潔牙棒**；不用牙線、牙籤、牙縫刷
