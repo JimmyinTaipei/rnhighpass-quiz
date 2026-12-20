@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { visit } from "unist-util-visit";
 import type { Root } from "hast";
-import { FilePenLine } from "lucide-react";
 import { HighlightLayer } from "@/components/notes/HighlightLayer";
 import { isMockOnly } from "@/lib/site-mode";
 import { ArticleNoteButton } from "@/components/notes/TargetNotesDrawer";
@@ -269,17 +268,6 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
                 延伸學習 ↓
               </a>
             </p>
-          )}
-          {/* 草稿標記只給管理者看,學生端不出現這個字樣 */}
-          {admin && !article.reviewed && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-meta">
-              <span
-                className="inline-flex items-center gap-1 rounded-full bg-warning-bg px-2.5 py-1 font-medium text-warning-ink"
-                title="內容由 AI 協助整理，尚待人工審閱"
-              >
-                <FilePenLine size={13} /> 草稿・待審閱
-              </span>
-            </div>
           )}
           {examStats && <ExamPresence slug={slug} stats={examStats} links={topicLinks} />}
           {basicsUsers.length > 0 && (
