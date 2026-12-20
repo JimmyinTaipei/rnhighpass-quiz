@@ -26,6 +26,8 @@ references:
     url: https://doi.org/10.1161/CIR.0000000000001309
   - title: American Society of Hematology 2018 Guidelines for Management of VTE — Heparin-Induced Thrombocytopenia
     url: https://ashpublications.org/bloodadvances/article/2/22/3360/16134
+  - title: Tomaselli GF, et al. 2020 ACC Expert Consensus Decision Pathway on Management of Bleeding in Patients on Oral Anticoagulants. J Am Coll Cardiol 2020;76(5):594–622
+    url: https://doi.org/10.1016/j.jacc.2020.04.053
   - title: OpenStax. Pharmacology for Nurses, Anticoagulant, Antiplatelet and Thrombolytic Drugs(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考
 ---
@@ -125,7 +127,7 @@ Enoxaparin(Clexane)、dalteparin、nadroparin(Fraxiparine)
 | **Dabigatran**(Pradaxa) | 直接**凝血酶(IIa)**抑制 | 每日兩次；**膠囊不可打開或咬碎**（吸收暴增）；**放原包裝**防潮；約 80% 經腎排除；常見消化不良 | **Idarucizumab**(Praxbind) |
 | **Rivaroxaban**(Xarelto) | **Xa** 抑制 | 每日一次；15、20 mg 需**與食物（晚餐）併服** | **Andexanet alfa**；或 4F-PCC |
 | **Apixaban**(Eliquis) | **Xa** 抑制 | 每日兩次；腎功能影響較小 | 同上 |
-| **Edoxaban**(Lixiana) | **Xa** 抑制 | 每日一次 | 同上（或 PCC） |
+| **Edoxaban**(Lixiana) | **Xa** 抑制 | 每日一次 | **4F-PCC**；**andexanet alfa** 核准適應症只有 rivaroxaban、apixaban，用於 edoxaban 屬適應症外（來源：[2020 ACC 口服抗凝劑出血處置專家共識](https://doi.org/10.1016/j.jacc.2020.04.053)） |
 
 :::
 
@@ -266,7 +268,7 @@ Enoxaparin(Clexane)、dalteparin、nadroparin(Fraxiparine)
 
   | 藥物 | 中低出血風險手術 | 高出血風險手術 |
   |---|---|---|
-  | Warfarin | INR ≤ 2：術前 3–4 天；INR 2–3：術前 5 天；INR ≥ 3：至少 5 天；術前 24 小時驗 INR,**< 1.5** 才手術 | 同左 |
+  | Warfarin | 需停藥者：INR ≤ 2 術前 3–4 天、INR 2–3 術前 5 天、INR ≥ 3 至少 5 天；術前 24 小時驗 INR，**< 1.5** 才手術（極低出血風險處置見表下） | 同左 |
   | Dabigatran | CrCl ≥ 80:24 小時；50–79:36 小時；30–49:48 小時 | CrCl ≥ 80:48 小時；50–79:72 小時；30–49:96 小時 |
   | Rivaroxaban（> 10 mg/天）、Apixaban、Edoxaban | CrCl ≥ 30:24 小時；15–29:36 小時 | 48 小時 |
   | Heparin（靜脈） | 4–6 小時 | 4–6 小時 |
@@ -275,7 +277,7 @@ Enoxaparin(Clexane)、dalteparin、nadroparin(Fraxiparine)
 
   :::
 
-  術後止血良好後恢復：warfarin 中低出血風險手術可持續服用、高出血風險 ≤ 24 小時；DOAC 中低風險 24 小時、高風險 48–72 小時（來源：[臺中榮民總醫院埔里分院藥劑科：抗凝血藥與抗血小板藥手術前後停用時間建議表（2026.06.19 修訂）](https://www.pulivh.gov.tw/UploadFiles/WebFiles/WebPagesFiles/Files/0fb9c2db-631c-4590-9c69-929ac822d1e7/抗凝血藥與抗血小板藥手術前後停用時間建議表%2020260619.pdf)）
+  不停藥與術後恢復：**極低出血風險處置**（如白內障、小型皮膚科或小型牙科處置）且 INR 在治療範圍內，**warfarin 可不停藥**（DOAC 亦可評估不停藥）；**術前有停藥的手術**於術後止血良好後恢復：warfarin 於術後 **12–24 小時**（≤ 24 小時）恢復，DOAC 中低出血風險 **24 小時**、高出血風險 **48–72 小時**恢復（來源：[臺中榮民總醫院埔里分院藥劑科建議表 2026.06.19 修訂版](https://www.pulivh.gov.tw/UploadFiles/WebFiles/WebPagesFiles/Files/0fb9c2db-631c-4590-9c69-929ac822d1e7/抗凝血藥與抗血小板藥手術前後停用時間建議表%2020260619.pdf)註 2 與表列；CHEST 2022 圍手術期抗血栓治療指引）
 - 隨身攜帶**抗凝血藥物識別卡**；不可自行停藥
 - 抗凝劑是「**預防血栓形成或擴大**」，**不會溶解**已形成的血栓；已形成的血栓靠身體自己的纖維蛋白溶解系統慢慢溶掉
 

@@ -1,7 +1,7 @@
 ---
 title: 鏈球菌
 subtitle: Streptococci
-aliases: [鏈球菌, Streptococcus, 溶血性鏈球菌, A 族鏈球菌, A 群 β 型溶血性鏈球菌, GAS, 化膿性鏈球菌, Streptococcus pyogenes, 猩紅熱, 風濕熱, 風濕性心臟病, 急性腎絲球腎炎, 壞死性筋膜炎, 嗜肉菌, ASO, ASLO, 瓊斯氏標準, Jones criteria, B 族鏈球菌, 乙型鏈球菌, GBS, Streptococcus agalactiae, 肺炎鏈球菌, 肺炎雙球菌, Streptococcus pneumoniae, Pneumococcus, 結合型肺炎鏈球菌疫苗, PCV, PPV23, 草綠色鏈球菌, Viridans streptococci, 轉形斯鏈球菌, S. mutans, 豬鏈球菌]
+aliases: [鏈球菌, Streptococcus, 溶血性鏈球菌, A 族鏈球菌, A 群 β 型溶血性鏈球菌, GAS, 化膿性鏈球菌, Streptococcus pyogenes, 猩紅熱, 風濕熱, 風濕性心臟病, 急性腎絲球腎炎, 壞死性筋膜炎, 嗜肉菌, ASO, ASLO, 瓊斯氏標準, Jones criteria, B 族鏈球菌, 乙型鏈球菌, GBS, Streptococcus agalactiae, 肺炎鏈球菌, 肺炎雙球菌, Streptococcus pneumoniae, Pneumococcus, 結合型肺炎鏈球菌疫苗, PCV, PPV23, 草綠色鏈球菌, Viridans streptococci, 變形鏈球菌, 轉形斯鏈球菌, S. mutans, 豬鏈球菌]
 dzTags: [猩紅熱, 風濕熱, 風濕性心臟病, 急性腎絲球腎炎, 扁桃腺炎, 肺炎, 細菌性肺炎]
 system: infection
 group: bacteria
@@ -24,7 +24,7 @@ pathogens:
     names: [Streptococcus pneumoniae, S. pneumoniae, 肺炎雙球菌, Pneumococcus]
   - id: viridans-streptococci
     name: 草綠色鏈球菌
-    names: [Viridans streptococci, Streptococcus mutans, 轉形斯鏈球菌, 口腔鏈球菌]
+    names: [Viridans streptococci, Streptococcus mutans, 變形鏈球菌, 轉形斯鏈球菌, 口腔鏈球菌]
   - id: streptococcus-suis
     name: 豬鏈球菌
     names: [Streptococcus suis, 第二型豬鏈球菌]
@@ -86,7 +86,7 @@ references:
 | **A 族**（化膿性鏈球菌） | β | 咽喉（部分人帶菌）、皮膚 | 咽喉炎、**扁桃腺炎**、**猩紅熱**、膿痂疹、丹毒、蜂窩性組織炎、**壞死性筋膜炎**、鏈球菌毒性休克；後遺症**風濕熱**、**急性腎絲球腎炎** | **青黴素首選**；過敏用 macrolide |
 | **B 族**（無乳鏈球菌） | β | **女性生殖道**、直腸 | **新生兒**敗血症、肺炎、**腦膜炎**；產婦產褥感染 | 孕期 **35–37 週篩檢**、產時青黴素 |
 | **肺炎鏈球菌** | α | 鼻咽 | **社區型肺炎（最常見）**、**中耳炎**、鼻竇炎、**腦膜炎**、菌血症 | 疫苗（PCV、PPV23）；青黴素、第三代頭孢菌素 |
-| 草綠色鏈球菌 | α | **口腔** | **齲齒**（轉形斯鏈球菌）、**亞急性心內膜炎**（牙科處置後） | 心內膜炎預防性抗生素 |
+| 草綠色鏈球菌 | α | **口腔** | **齲齒**（變形鏈球菌）、**亞急性心內膜炎**（牙科處置後） | 心內膜炎預防性抗生素 |
 | 豬鏈球菌 | α | 豬 | 腦膜炎（**聽力喪失**）、敗血症 | 處理生豬肉戴手套、豬肉煮熟 |
 
 :::
@@ -170,7 +170,7 @@ references:
 
 ## 草綠色鏈球菌與其他 Viridans streptococci {#viridans-streptococci}
 
-- **口腔正常菌叢**；**轉形斯鏈球菌**(*S. mutans*)分解糖產酸、形成牙菌斑 → **齲齒**
+- **口腔正常菌叢**；**變形鏈球菌**(*S. mutans*)分解糖產酸、形成牙菌斑 → **齲齒**
 - 拔牙等牙科處置後進入血液，附著在**原本受損的瓣膜**（如風濕性心臟病） → **亞急性細菌性心內膜炎**；高風險心臟病人牙科處置前要給預防性抗生素
 
 ### 豬鏈球菌 Streptococcus suis {#streptococcus-suis}

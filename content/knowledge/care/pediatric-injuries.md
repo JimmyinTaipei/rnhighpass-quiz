@@ -21,9 +21,12 @@ updated: 2026-10-27
 references:
   - title: 華杏《實用兒科護理》第 16 章兒童事故傷害及其護理
     note: 僅作為撰寫參考，本頁文字為重新整理撰寫
-  - title: 道路交通安全規則第 39 條之 1(全國法規資料庫)
-    url: https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040013&flno=39-1
-    note: 幼童安全座椅的年齡、體重與後座規定
+  - title: 小型車附載幼童安全乘坐實施及宣導辦法(全國法規資料庫)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040038
+    note: 第 4 條幼童安全座椅的年齡、體重、後向與後座規定
+  - title: 道路交通管理處罰條例第 31 條(全國法規資料庫)
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040012
+    note: 第 31 條第 3 項小型車附載幼童安全椅授權依據與罰則
   - title: American Academy of Pediatrics Committee on Injury, Violence, and Poison Prevention. Poison treatment in the home. Pediatrics 2003;112(5):1182–1185
     url: https://doi.org/10.1542/peds.112.5.1182
     note: 吐根糖漿不再建議在家常規使用
@@ -106,7 +109,7 @@ references:
 
 :::
 
-道路交通安全規則第 39 條之 1；華杏表 16-2
+來源：[小型車附載幼童安全乘坐實施及宣導辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040038)第 4 條、[道路交通管理處罰條例](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040012)第 31 條；華杏表 16-2
 
 1. 不論遠近都使用；選經濟部標準檢驗局檢驗合格的座椅；3 個月以下在頸部兩側放支撐物
 2. 坐前座會被**安全氣囊**擊傷

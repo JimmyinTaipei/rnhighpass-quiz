@@ -1,7 +1,7 @@
 ---
 title: 抗組織胺與自泌素藥物
 subtitle: Antihistamines and autacoid drugs
-aliases: [抗組織胺, 抗組織胺藥物, 抗組織胺用藥, 抗過敏用藥, 過敏用藥, 組織胺, Histamine, 組織胺受體, H1 受體, H2 受體, H1 拮抗劑, H1 blocker, Antihistamine, 第一代抗組織胺, 第二代抗組織胺, 鎮靜性抗組織胺, 非鎮靜性抗組織胺, Diphenhydramine, Benadryl, Chlorpheniramine, Hydroxyzine, Promethazine, Dimenhydrinate, Cyproheptadine, Brompheniramine, Loratadine, Desloratadine, Cetirizine, Levocetirizine, Fexofenadine, Terfenadine, Astemizole, 自泌素, 自體活性物質, Autacoid, 前列腺素, Prostaglandin, PGE1, PGE2, PGF2α, PGI2, Alprostadil, Misoprostol, Dinoprostone, Carboprost, Epoprostenol, Latanoprost, 凝血脂素, Thromboxane A2, TXA2, 白三烯, Leukotriene, 花生四烯酸, Arachidonic acid, 血清胺, Serotonin, 5-HT, Triptan, Sumatriptan, Ergotamine, 麥角生物鹼, Ergot alkaloid, Lorcaserin, 緩激肽, Bradykinin, 肥大細胞穩定劑, Cromolyn, 動暈症, 暈車藥]
+aliases: [抗組織胺, 抗組織胺藥物, 抗組織胺用藥, 抗過敏用藥, 過敏用藥, 組織胺, Histamine, 組織胺受體, H1 受體, H2 受體, H1 拮抗劑, H1 blocker, Antihistamine, 第一代抗組織胺, 第二代抗組織胺, 鎮靜性抗組織胺, 非鎮靜性抗組織胺, Diphenhydramine, Benadryl, Chlorpheniramine, Hydroxyzine, Promethazine, Dimenhydrinate, Cyproheptadine, Brompheniramine, Loratadine, Desloratadine, Cetirizine, Levocetirizine, Fexofenadine, Terfenadine, Astemizole, 自泌素, 自體活性物質, Autacoid, 前列腺素, Prostaglandin, PGE1, PGE2, PGF2α, PGI2, Alprostadil, Misoprostol, Dinoprostone, Carboprost, Epoprostenol, Latanoprost, 凝血脂素, Thromboxane A2, TXA2, 白三烯, Leukotriene, 花生四烯酸, Arachidonic acid, 血清胺, Serotonin, 5-HT, Triptan, Sumatriptan, Ergotamine, Ergonovine, Methylergonovine, 麥角生物鹼, Ergot alkaloid, Lorcaserin, 緩激肽, Bradykinin, 肥大細胞穩定劑, Cromolyn, 動暈症, 暈車藥]
 dzTags: []
 drugTags: [抗過敏用藥, 抗組織胺用藥, 前列腺素用藥, 自泌素類藥物, 自泌素製劑]
 system: hematology-immunology
@@ -42,7 +42,7 @@ references:
 - **Celecoxib** 抑制 **COX-2**，減少**前列腺素**合成，胃腸出血較少
 - **PGE1(alprostadil)**：維持**動脈導管**開放，用於**導管依賴型先天性心臟病**（例如大血管轉位），**副作用呼吸暫停**要監測；**PGE2(dinoprostone)陰道栓劑**用於**子宮頸成熟與引產**，要監測**子宮收縮**
 - **Alprostadil** 也用於男性**勃起功能障礙**；**Epoprostenol(PGI2)** 用於**肺動脈高壓**
-- **麥角生物鹼(ergotamine)**：血管收縮、**引起子宮收縮**，偏頭痛治療；**sumatriptan** 是 **5-HT1B／1D 激動劑**
+- **麥角生物鹼**：**ergotamine** 用於偏頭痛（血管收縮，亦引起子宮收縮、孕婦禁用）；**ergonovine／methylergonovine** 用於產後出血（子宮收縮）；**sumatriptan** 是 **5-HT1B／1D 激動劑**
 - **Lorcaserin** 刺激 **5-HT2C** 受體抑制食慾（已因安全疑慮退出美國市場）
 
 ## 組織胺 {#histamine}
@@ -194,7 +194,7 @@ references:
 | 藥物 | 受體與作用 | 重點 |
 |---|---|---|
 | **Sumatriptan**(triptan) | **5-HT1B／1D 激動劑**，使腦血管收縮、抑制神經發炎 | **偏頭痛急性發作**；**冠心病、高血壓未控制者禁用**（血管收縮） |
-| **麥角生物鹼**(ergotamine) | 5-HT、α 與多巴胺受體的部分激動 | **血管收縮**（偏頭痛、**不可與 CYP3A4 抑制劑併用**）、**子宮收縮**（產後出血）；**過量造成肢體缺血（麥角中毒）**，**孕婦禁用** |
+| **麥角生物鹼**（ergotamine、ergonovine／methylergonovine） | 5-HT、α 與多巴胺受體的部分激動 | **ergotamine** 強效**血管收縮**（用於**偏頭痛**，**不可與 CYP3A4 抑制劑併用**）；**ergonovine／methylergonovine** 促進**子宮收縮**（用於**產後出血**）；**過量造成肢體缺血（麥角中毒）**，**孕婦禁用**（見 [[pituitary-hormones]]） |
 | **Ondansetron** | **5-HT3 拮抗劑** | 化療與術後**噁心嘔吐**；**QT 延長**，見消化與腫瘤護理 |
 | **Lorcaserin** | **5-HT2C 激動劑** | 抑制食慾減重（已退出美國市場） |
 | **SSRI** | 抑制**血清胺再回收** | 憂鬱與焦慮，見 [[antidepressants]]；**血清胺症候群**要警覺 |

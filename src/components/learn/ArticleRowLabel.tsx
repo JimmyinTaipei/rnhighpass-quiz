@@ -2,15 +2,16 @@ import { FIELD_LABELS, type ArticleSummary } from "@/lib/knowledge/types";
 
 export type ArticleRowMetadata = Pick<ArticleSummary, "title" | "subtitle" | "field" | "peds" | "pedsSections" | "reviewed">;
 
-/** 一般文章列與延伸學習引用列共用中英文、標籤及草稿呈現 */
-export function ArticleRowLabel({ article, typeLabel, note, showDraft = false }: {
+/** 一般文章列與延伸學習引用列共用中英文、標籤呈現 */
+export function ArticleRowLabel({ article, typeLabel, note }: {
   article: ArticleRowMetadata;
   typeLabel?: string;
   note?: string;
+  /** C-3 後不再顯示草稿（12-17），參數保留給呼叫端，之後一併移除 */
   showDraft?: boolean;
 }) {
   const tags = [typeLabel, article.field ? FIELD_LABELS[article.field] : null].filter(Boolean);
-  const meta = [note, showDraft && !article.reviewed ? "草稿" : null].filter(Boolean);
+  const meta = [note].filter(Boolean);
   return (
     <span className="min-w-0 flex-1">
       {/* 桌面中英文可同行；手機英文另起一行 */}

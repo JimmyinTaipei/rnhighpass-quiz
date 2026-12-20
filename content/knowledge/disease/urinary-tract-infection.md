@@ -18,6 +18,8 @@ updated: 2026-09-28
 references:
   - title: Taiwan Guidelines for Antimicrobial Treatment of Urinary Tract Infections(2015)
     note: 使用者提供之 PDF(44.pdf)
+  - title: Gupta K, et al. International Clinical Practice Guidelines for the Treatment of Acute Uncomplicated Cystitis and Pyelonephritis in Women(IDSA/ESCMID 2011). Clin Infect Dis 2011;52(5):e103–e120
+    url: https://doi.org/10.1093/cid/ciq257
   - title: UpToDate：Acute simple cystitis in female adults; Acute simple cystitis in male adults(2026)
     url: https://www.uptodate.com/contents/acute-simple-cystitis-in-female-adults
   - title: "Williams G, et al. Cranberries for preventing urinary tract infections. Cochrane Database Syst Rev 2023"
@@ -105,13 +107,13 @@ references:
 
 ## 治療 {#treatment}
 
-依《台灣泌尿道感染抗生素治療指引》(2015)：
+依《台灣泌尿道感染抗生素治療指引》(2015)與美國感染症醫學會／歐洲臨床微生物與感染症學會(Infectious Diseases Society of America / European Society for Microbiology and Infectious Diseases, IDSA/ESCMID)2011 年指引([Gupta et al. 2011](https://doi.org/10.1093/cid/ciq257))：
 
 :::table{#kb-urinary-tract-infection-treatment-6f028b70 title="泌尿道感染｜治療：類型／首選／療程"}
 
 | 類型 | 首選 | 療程 |
 |---|---|---|
-| **急性單純性膀胱炎** | TMP-SMX（當地感受性 > 80% 時）、fluoroquinolone；可用 **nitrofurantoin**、fosfomycin；β-lactam 次選。**ampicillin、amoxicillin 抗藥性高，不再建議** | TMP-SMX、FQ **3 天**；β-lactam 3–7 天 |
+| **急性單純性膀胱炎** | **IDSA／ESCMID 2011 首選**：**nitrofurantoin**、**fosfomycin**、**TMP-SMX**（當地抗藥性 < 20% 時）；**fluoroquinolone** 因抗藥性與副作用考量現行列為二線（台灣 2015 指引原將 TMP-SMX〔當地感受性 > 80%〕與 fluoroquinolone 列為第一線，nitrofurantoin、fosfomycin 亦可用）；β-lactam 次選。**ampicillin、amoxicillin 抗藥性高，不再建議** | nitrofurantoin 5 天、fosfomycin 單劑、TMP-SMX 3 天；FQ 3 天；β-lactam 3–7 天 |
 | **急性腎盂腎炎** | 靜脈 cefazolin、cefuroxime、**ceftriaxone**、**gentamicin**；可口服 levofloxacin、ciprofloxacin | **7–14 天** |
 | 急性細菌性前列腺炎 | fluoroquinolone、第三代頭孢菌素 | 2–4 週 |
 

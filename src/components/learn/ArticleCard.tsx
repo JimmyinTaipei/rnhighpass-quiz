@@ -13,13 +13,12 @@ export function ArticleCard({
   article,
   note,
   groupLabel,
-  showDraft = false,
 }: {
   article: ArticleSummary;
   note?: string;
   /** 群組名稱(例:抗高血壓藥),顯示成小標籤 */
   groupLabel?: string;
-  /** 只有管理者看得到「草稿」 */
+  /** C-3 後不再顯示草稿（12-17），參數保留給呼叫端，之後一併移除 */
   showDraft?: boolean;
 }) {
   return (
@@ -39,7 +38,6 @@ export function ArticleCard({
       {article.summary && <ExpandableSummary text={article.summary} />}
       <p className="mt-2 text-meta text-ink-muted">
         {article.sectionCount} 個知識點
-        {showDraft && !article.reviewed && "・草稿"}
         {groupLabel && `・${groupLabel}`}
         {note && `・${note}`}
       </p>
