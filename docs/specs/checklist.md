@@ -3,7 +3,7 @@
 > 唯一的「進行中」清單：只放還沒做完的事。做完打勾、寫 commit 或部署版本；**全部打勾的節，下次整理時搬到 `docs/archive/`**
 > 12-15 之前的完整紀錄（4A～4C、Muse 三輪、Duet 第 6／7 輪、凍結前五包、筆記第一～五階段、E3 修正）封存在 [checklist-2026-12-15](../archive/docs-2026-12/checklist-2026-12-15.md)；凍結前修正規格 `pre-freeze-fixes.md` 已全部完成並刪除（git 有）
 > 順序與時程看 [launch-plan](../launch-plan.md)；提示詞在 [交辦提示詞](交辦提示詞.md)；E3 測試進度在 [e3-分階段測試](e3-分階段測試.md) 第四節
-> **目前 A：Opus**｜正式站 `27fb8839`（12-20 C-3＋F1／F2）、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0008
+> **目前 A：Opus**｜正式站 `983b5f50`（12-20 深夜 R1＋R2、課本出處、C-2／C-3、工具列）、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0008
 
 **給製作者**：狀態行寫在該列下面，不打勾
 
@@ -47,6 +47,7 @@
   （12-20 Astra：待審，分支 astra-cr-r3，commit 36c85ad4，[R3 回報](reports/report-astra-cr-r3.md)，待非製作者複核作答及補送，未開放）
 
 ## 二、發布前檢查（launch-plan 第三節）
+  （12-20 深夜 Opus：預覽 `983b5f50` 使用者看過、已切正式；R3 審過合併 main 未部署；42 章節頁調整、38 科目頁章節卡改派 Neon）
 
 - [x] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
 - [x] 2. R2 每日備份有前一天的檔（12-16 A 查：12-15、12-16 都在，meta 筆數與資料庫一致；Redirect URL 也已含正式網址、workers.dev、預覽 `*-rnhighpass-quiz`）
