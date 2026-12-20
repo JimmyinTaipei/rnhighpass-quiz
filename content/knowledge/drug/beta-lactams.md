@@ -105,7 +105,7 @@ references:
 | 第二代 | cefuroxime、cefoxitin | 呼吸道感染；cefoxitin 可涵蓋部分厭氧菌 |
 | **第三代** | **ceftriaxone**、cefotaxime、**ceftazidime** | **腦膜炎**（能進入腦脊髓液）、社區型肺炎、**淋病**(ceftriaxone)；ceftazidime 可治**綠膿桿菌** |
 | 第四代 | **cefepime** | 綠膿桿菌、院內感染；腎功能不好未調整劑量會**神經毒性**（意識改變、癲癇） |
-| 第五代 | ceftaroline、ceftobiprole | 少數能治 **MRSA** 的頭孢菌素（同為第五代的還有 **ceftobiprole**；來源：[UpToDate：Cephalosporins](https://www.uptodate.com/contents/cephalosporins)） |
+| 第五代 | ceftaroline、ceftobiprole | 少數能治 **MRSA** 的頭孢菌素（來源：[UpToDate：Cephalosporins](https://www.uptodate.com/contents/cephalosporins)） |
 
 :::
 
