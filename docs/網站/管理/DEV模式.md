@@ -1,8 +1,8 @@
 # DEV模式
 
-> 對應程式：`src/lib/dev-mode.ts`、`src/proxy.ts`、`src/components/admin/DevToggle.tsx`、`src/app/(site)/dev/`、`src/app/(site)/admin/ui/page.tsx`、`src/lib/actions.ts`
+> 對應程式：`src/lib/dev-mode.ts`、`src/proxy.ts`、`src/components/admin/DevToggle.tsx`、`src/app/(site)/dev/`、`src/app/dev/chapter-sample/`、`src/app/(site)/admin/ui/page.tsx`、`src/lib/actions.ts`
 > 改了要連帶更新：[後台改題](後台改題.md)、[元件](../UI/元件.md)
-> 最後核對：2026-12-17（U3c 題目留言）
+> 最後核對：2026-12-20（章節閱讀樣章）
 
 ## 精簡版
 
@@ -18,6 +18,15 @@
 - 主站管理員開啟 DEV 後可在收藏本試用自由筆記及空間管理，也能從題目 AI 回答轉存。不提供自由筆記直接提問
 - 本機預覽頁與元件展示
 - `/dev/stats` 用跨科弱章和五考科錯題樣本預覽科目配色
+
+### 支援的頁面
+
+| 頁面 | 入口 | DEV 開啟後 |
+| --- | --- | --- |
+| 主站管理頁 | 側欄或「我的」 | 依各頁權限提供管理工具 |
+| 基護 Ch06 與行政 Ch01 樣章 | 直接開 `/dev/chapter-sample/390` 或 `/dev/chapter-sample/403` | 僅限管理者閱讀、收合段落，按題數離開預覽前往章節題目 |
+| 其他章的樣章、考場站樣章 | 無 | 404 |
+| 其他 `/dev/*` 展示頁 | 本機開發網址 | 正式建置仍回 404 |
 
 ### 規則
 
@@ -44,7 +53,7 @@
 
 1. 開啟時 action 查管理身分，通過才設定 cookie；關閉時直接刪該 cookie
 2. 每次判斷 DEV 的請求先看 cookie，再驗管理身分；實際修改仍各自檢查 action 權限和資料庫規則
-3. 正式環境攔截 `/dev` 與 `/dev/*` 並回 HTTP 404，管理端另走頁內驗證
+3. 正式建置只讓上表兩個樣章通過 `/dev` 限制。proxy 及頁面分別用唯讀模式驗證 DEV 與管理者身分，失敗回 404。預覽回應設 `private, no-store`，不刷新登入、不載入個人工具
 4. 管理頁 /admin/comments、/admin/ui、/admin/analytics、/admin/reports 都讀 getDevMode
 5. getDevMode 只在 cookie 值等於 1 時繼續查 isAdmin
 6. 關閉時直接刪 cookie，不需另讀管理名單

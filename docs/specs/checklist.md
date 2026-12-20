@@ -34,6 +34,9 @@
   - [x] F2 入口與伺服器開關骨架（交辦第 28 節，Neon high）：存取測試 11/11、build 通過；12-20 Opus 審過合併 main，未部署。`cacheControl`／`disablePersonalWrites` 尚未接到頁面，R2 放預覽稿時要接（已列交辦第 29 節）
   - [x] 規格修訂補 Neon 5 項高嚴重度（交辦第 29 節，Astra high）：18 項全收，[report-spec-rev](reports/report-spec-rev.md)；修訂後規格誤併在 `626656e5`（部署紀錄 commit）
 
+- [ ] 15. **章節閱讀 DEV 樣章**　基護 Ch06、行政 Ch01，詳見[樣章報告](reports/report-chapter-sample-preview.md)
+  （12-20 Astra：待審，分支 astra-chapter-sample-preview，commit 10fe0471，無阻礙。請 A 複核唯讀驗權與讀序，未合併、未部署）
+
 ## 二、發布前檢查（launch-plan 第三節）
 
 - [x] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
