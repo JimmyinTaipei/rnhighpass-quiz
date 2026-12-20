@@ -97,7 +97,7 @@ references:
 
 ## 相關檢驗 {#related}
 
-- [[complete-blood-count|全血球]]、[[hemoglobin-rbc|血紅素]]、[[platelet|血小板]]、[[anc|絕對嗜中性]]、[[coagulation-tests|凝血]]、[[anemias|貧血]]、[[bleeding-disorders|出血疾病]]、[[blood-culture|血培養]]
+- [[complete-blood-count|全血球]]、[[hemoglobin-rbc|血紅素]]、[[platelet|血小板]]、[[anc|絕對嗜中性]]、[[pt-inr-aptt|凝血]]、[[anemias|貧血]]、[[bleeding-disorders|出血疾病]]、[[blood-culture|血培養]]
 
 ## 綜合考題 {#questions}
 
