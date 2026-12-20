@@ -11,6 +11,9 @@ bloodGroup: hematology
 system: hematology-immunology
 alsoIn: [infection, oncology]
 group: coagulation-labs
+chapters:
+  - 生解-Ch07血液、心血管與淋巴系統 > 血液
+  - 內外-Ch03癌症護理 > 癌症常見問題照護 > 骨髓抑制與感染
 reviewed: false
 updated: 2026-12-20
 references:

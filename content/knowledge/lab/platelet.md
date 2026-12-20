@@ -21,6 +21,10 @@ alsoIn: [oncology, cardiovascular]
 group: coagulation-labs
 method: blood
 bloodGroup: hematology
+chapters:
+  - 生解-Ch07血液、心血管與淋巴系統 > 血液
+  - 內外-Ch14血液系統疾病 > 血小板與凝血疾病
+  - 兒科-Ch10兒童血液疾病 > 凝血功能障礙
 reviewed: false
 updated: 2026-12-20
 references:

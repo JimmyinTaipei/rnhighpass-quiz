@@ -25,6 +25,9 @@ alsoIn: [cardiovascular, endocrine]
 group: renal-labs
 method: blood
 bloodGroup: chemistry
+chapters:
+  - 內外-Ch10腎臟與泌尿系統疾病 > 腎臟疾病 > 腎臟與泌尿系統評估及檢查
+  - 生解-Ch10泌尿系統 > 腎臟生理學
 reviewed: false
 updated: 2026-12-20
 references:

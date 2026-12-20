@@ -37,6 +37,10 @@ alsoIn: [obstetrics, renal]
 group: coagulation-labs
 method: blood
 bloodGroup: hematology
+chapters:
+  - 生解-Ch07血液、心血管與淋巴系統 > 血液
+  - 內外-Ch14血液系統疾病 > 紅血球疾病
+  - 病理-Ch10血液、造血與淋巴系統疾病 > 貧血
 reviewed: false
 updated: 2026-12-20
 references:
