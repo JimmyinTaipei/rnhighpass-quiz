@@ -38,6 +38,8 @@
   （12-20 Astra：待審，分支 astra-chapter-sample-preview，commit 10fe0471，無阻礙。請 A 複核唯讀驗權與讀序，未合併、未部署）
   （12-20 Opus：審過合併 main，解 3 處與 C-2 修正的衝突；A 另刪 LibreTexts 連結、4 處「留產兒輪／17b」編輯備忘、OpenStax 改「有的教材」；未部署）
 
+- [ ] 16. **章節閱讀正式頁（交辦第 33～35 節，Astra high）**：使用者 12-20 要正式章節頁上可互動的頁面，不要示範品。R1＋C1 → R2（DEV 先在 `/chapters/390`、`403` 看、嵌入題可作答不存檔）→ R3（存檔、題數）→ 使用者定稿 → approved.json 按章開放（12/25 後走預覽流程）
+
 ## 二、發布前檢查（launch-plan 第三節）
 
 - [x] 1. Supabase Auth Redirect URL 含 `https://quiz.rnhighpass.com/**`、workers.dev、預覽網址（A 或使用者到後台看）
@@ -61,6 +63,8 @@
   （12-20 Opus：拿掉三處顯示，`showDraft` 參數留著之後再清；合併 main 未部署）
 - [x] 4. **知識頁拿掉課本來源（同書、表號）**：規格 [knowledge-remove-textbook-sources](knowledge-remove-textbook-sources.md)；回報 [report-helium-textbook-sources](reports/report-helium-textbook-sources.md)
   （12-20 Helium：待審，分支 helium-textbook-sources，已改 116 檔 +427/-679 行、附 121 筆疑似照課本表格編排清單與 5 張截圖，未合併、未部署）
+
+- [ ] 4. **檢驗頁擴充**：第 37 節 Neon medium 統籌（plan、Muse 提示詞、第一關檢查）→ 第 36 節 Muse＋網頁 Gemini 寫稿 → Neon high 核醫學內容 → Helium 放進 content/knowledge/lab/
 
 ## 四、發布後
 
