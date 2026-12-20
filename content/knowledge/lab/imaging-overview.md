@@ -8,6 +8,7 @@ summary: |
   供考生不開啟各詳頁即可完成總覽複習，單一檢查細節請連結至對應詳頁
 method: imaging
 system: fundamentals
+group: diagnostic-imaging
 alsoIn: [respiratory, neuro, cardiovascular, digestive, renal, musculoskeletal]
 reviewed: false
 updated: 2026-12-20
@@ -91,66 +92,34 @@ references:
 - 〔建議圖：常見影像檢查游離輻射概念階梯圖（無輻射 → 一般 X 光 → 常規 CT 與 NM，確切 mSv 數值待查核官方資料後填入）〕
 
 ### 顯影劑過敏、腎功能與用藥 {#contrast-safety}
-- 含碘顯影劑（CT 與血管攝影常用）
-  - 詢問既往是否曾對含碘顯影劑發生過敏反應；同類顯影劑既往過敏樣反應是最強預測因子，再次反應風險約 5 倍([ACR Manual on Contrast Media](https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual))
-  - 高風險過敏史者由醫師評估是否改採無顯影劑檢查、替代影像、換用同類不同分子顯影劑或預防性用藥；前置用藥不能完全預防，突破反應率約 2.1%(ACR Manual on Contrast Media)
-  - 詢問氣喘史與嚴重藥物過敏史；甲狀腺機能亢進病史本身不限制含碘顯影劑，但急性甲狀腺風暴應避免使用，計畫放射碘治療或造影者須間隔（甲亢理想 3–4 週）(ACR Manual on Contrast Media)
-  - 腎功能篩檢採針對性而非全員：有腎臟病史或急性腎損傷風險因子者測預估腎絲球過濾率(estimated glomerular filtration rate, eGFR)，無風險因子者不需事前測；eGFR < 30 為相對風險因子而非絕對禁忌(ACR Manual on Contrast Media)
-  - 確認病人是否服用 metformin：無急性腎損傷且 eGFR ≥ 30 不需停藥；急性腎損傷、eGFR < 30 或動脈導管檢查可能栓塞至腎動脈時停藥 48 小時，複驗腎功能正常後恢復（ACR Manual on Contrast Media；國考舊答案見易混淆處）
-  - 建立通暢且尺寸合適的 IV 留置針（塑膠留置針、確實回抽與試注沖洗、妥善固定），注射時觀察有無外滲；外滲時抬高患肢、冷敷或熱敷皆可，出現嚴重疼痛、進行性腫脹、感覺改變或皮膚水泡時請外科會診(ACR Manual on Contrast Media)
-  - 檢查前說明注射瞬間可能出現短暫全身發熱感、口中金屬味或微想排尿感，多數於數分鐘內消退（待核對：發生率來源）
-  - 若出現蕁麻疹、皮膚搔癢、聲音沙啞、呼吸困難、喘鳴、胸悶或血壓下降，立即停止注射並啟動過敏處置流程
-  - 顯影劑相關腎損傷預防以靜脈生理食鹽水容積擴張為主，僅建議於 eGFR < 30 非透析、透析仍有殘餘腎功能或既有急性腎損傷者；乙醯半胱胺酸(N-acetylcysteine, NAC)、碳酸氫鈉與 statin 未證實有效，不常規使用([ACR Manual on Contrast Media](https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual))
-- 釓類顯影劑(GBCA)（MRI 常用）
-  - 與含碘顯影劑屬不同成分，既往對含碘顯影劑過敏者不代表對 GBCA 亦過敏，但仍須記錄過敏史
-  - 重度腎功能不全（eGFR < 30、透析或急性腎損傷）須評估腎因性全身纖維化(nephrogenic systemic fibrosis, NSF)風險：強烈優先 ACR Group II 釓類顯影劑，Group I 於慢性透析與 CKD 4/5 期禁用、急性腎損傷避免；Group III 目前無藥物(ACR Manual on Contrast Media)
-  - 顯影劑使用後無液體限制者，鼓勵增加水分攝取以利排出（待核對：建議飲水量）
+- **含碘顯影劑（CT 與血管攝影常用）**：最強風險因子為既往同類含碘顯影劑過敏反應（非海鮮或優碘過敏）；腎功能採風險分層篩檢（無急性腎損傷且預估腎絲球過濾率(estimated glomerular filtration rate, eGFR) ≥ 30 不須停用 metformin），預防以高風險者靜脈生理食鹽水容積擴張為主，並留意注射後溫熱感、外滲與遲發性過敏；完整條文與國考舊題對照見 [[ct-scan#contrast-and-safety]]
+- **釓類顯影劑(GBCA)（MRI 常用）**：成分與含碘顯影劑不同；重度腎功能不全須評估腎因性全身纖維化(nephrogenic systemic fibrosis, NSF)風險，強烈優先 ACR Group II（Group I 於透析／慢性腎臟病第 4–5 期禁用、Group III 目前無藥）；完整分級與哺乳／metformin 原則見 [[mri#gbca-and-nsf]]
 
 ### 磁振造影金屬與植入物安全 {#mri-safety}
-- 多數臨床超導型 MRI 檢查室維持永久性強靜磁場，即使機器未執行掃描時仍具吸引力
-- 鐵磁性物品進入檢查室可能產生飛彈投射效應，造成嚴重傷亡或設備損毀
-- 常見需確認或移除的外部物品
-  - 手錶、飾品、髮夾、眼鏡、活動假牙、助聽器、磁卡、鑰匙、手機與金屬鈕扣
-  - 含金屬箔背襯的經皮吸收藥物貼片（可能引發皮膚灼傷，須先評估移除與否）
-  - 含金屬顆粒之刺青、紋眉或眼線（可能出現局部發熱，須先告知放射師）
-  - 一般輪椅、鐵製氧氣鋼瓶、非專用點滴架與生理監視器不可直接進入強磁區
-- 常見需預先查核安全證明的體內植入物
-  - 心律調節器、植入式心臟去顫器(implantable cardioverter-defibrillator, ICD)
-  - 腦動脈瘤夾、人工電子耳、神經刺激器與體內藥物幫浦
-  - 眼內或體內疑似金屬碎片（尤其曾從事金屬加工或外傷史者）
-  - 人工關節或骨科植入物（不鏽鋼、鈷鉻、純鈦、鈦合金多為弱／非鐵磁性、屬條件安全，牢固固定時一般無移位危險，仍須確認種類與是否鬆動，主要問題是金屬假影）
-- 心律調節器／ICD 不是一律絕對禁忌：條件安全指整個系統（產生器＋相容導線）在指定磁場與設定下可掃描，須事先核對型號與導線，由心臟科與放射科評估並監測；國考舊答案列絕對禁忌時保留並加註現行寫法（[ACR：MR Safety Resources](https://www.acr.org/clinical-resources/clinical-tools-and-reference/radiology-safety/mr-safety)）
-- 掃描時避免皮膚直接貼合形成導電迴路，心電圖(electrocardiogram, ECG)導線須為 MRI 專用版本，以防熱灼傷
-- 提供耳塞或耳罩降低高分貝敲擊噪音，並告知緊急呼叫球使用方式
+- 臨床超導型 MRI 具全年常開強靜磁場，須落實四區門禁(Zone I–IV)以防鐵磁性物品飛彈投射效應
+- 外部金屬、含金屬箔藥物貼片、金屬顏料刺青與非專用監測導線須預先評估移除或防灼傷隔離；心律調節器與植入式心臟去顫器(implantable cardioverter-defibrillator, ICD)非一律絕對禁忌，須核對 MR Conditional 系統條件
+- 完整金屬清單、安全分區與植入物評估規範見 [[mri#contrast-and-safety]]
 
 ### 各檢查專屬準備與受檢後護理 {#prep-and-post-care}
-- 檢查前各項目專屬準備
-  - X 光：更換檢查服，移除檢查部位金屬物品與內衣鋼圈
-  - X 光：確認受檢者能否配合閉氣與擺位
-  - 含顯影劑 CT：單純靜脈含碘顯影劑現行指引不要求常規禁食（禁食無預防噁心、嘔吐或吸入證據），需鎮靜／麻醉或口服顯影劑者另依規定；國考舊答案與院內傳統常規可能要求禁食，依檢查單指示
-  - 含顯影劑 CT：需評估腸胃道者可能另須服用口服顯影劑
-  - MRI：完成完整安全篩檢表並確認無未授權金屬
-  - MRI：幽閉恐懼症患者提前評估安撫或鎮靜需求
-  - 腹部 US（肝、膽、胰、脾）：檢查前須禁食以維持膽囊充盈並減少腸氣，常見 6–8 小時（各院約 4–12 小時不等，依檢查單指示）（[國泰綜合醫院腹部超音波檢查](https://www.cgh.org.tw/ec99/rwd1320/allphoto/5000/295.pdf)、[臺北榮總腹部超音波檢查](https://ihealth.vghtpe.gov.tw/media/1160)）
-  - 經腹部骨盆腔／早期產科／膀胱 US：檢查前 1 小時喝水約 500 mL 漲尿，避免排尿以利形成音窗（[成大醫院婦產部超音波預約](https://web.hosp.ncku.edu.tw/PatientEMR/RegECHO.aspx)）
-  - 經陰道 US：檢查前須先排空膀胱，提升探頭視野與舒適度
-  - 表淺部位（甲狀腺、乳房、表淺血管）與經胸壁心臟 US：一般無須禁食
-  - 表淺部位與經胸壁心臟 US：衣著以方便暴露受檢部位為原則
-  - NM：確認核種專屬準備（18F-FDG PET 禁食 4–6 小時、可喝白開水，空腹血糖建議 < 200 mg/dL，糖尿病藥物依指示調整）（[臺北榮總 PET 衛教](https://ihealth.vghtpe.gov.tw/media/520)）
-  - NM：甲狀腺掃描前避開干擾性含碘飲食或藥物（高雄榮總說明書：甲狀腺荷爾蒙停 4 週、抗甲狀腺藥停 3 天、含碘食品停 1–2 週、含碘顯影劑至少間隔 1 個月，依核醫部指示）
+- X 光：移除檢查部位金屬與確認懷孕可能，KUB 同日合併顯影／鋇劑檢查須先照；詳見 [[xray-common-sites#nursing-care]] 與 [[chest-xray]]
+- 電腦斷層掃描(CT)：單純靜脈含碘顯影劑現行指引不要求常規禁食，須評估過敏史、eGFR 與 metformin；詳見 [[ct-scan#nursing-care]]
+- 磁振造影(MRI)：完成金屬與植入物篩檢、評估幽閉恐懼與聽力防護，MRCP 禁食依檢查單；詳見 [[mri#nursing-care]]
+- 超音波檢查(US)：腹部常規禁食、經腹部骨盆腔漲尿、經陰道排空膀胱，表淺與心臟 US 一般無須禁食；各部位對照見 [[ultrasound#site-prep]]
+- 核子醫學檢查(NM)專屬準備
+  - 確認核種專屬準備（18F-FDG PET 禁食 4–6 小時、可喝白開水，空腹血糖建議 < 200 mg/dL，糖尿病藥物依指示調整）（[臺北榮總 PET 衛教](https://ihealth.vghtpe.gov.tw/media/520)）
+  - 甲狀腺掃描前避開干擾性含碘飲食或藥物（高雄榮總說明書：甲狀腺荷爾蒙停 4 週、抗甲狀腺藥停 3 天、含碘食品停 1–2 週、含碘顯影劑至少間隔 1 個月，依核醫部指示）
 - 檢查後共同護理原則
-  - 確認受檢者意識與生命徵象穩定，尤其曾使用鎮靜劑或顯影劑者
-  - 使用 IV 顯影劑者觀察有無遲發性皮疹、呼吸不適、注射處紅腫外滲與排尿量變化；遲發反應多在 1 小時至 1 週內，常見皮膚反應（[中華民國放射線醫學會對比劑手冊](https://www.rsroc.org.tw/DB/Info/file/123-1.pdf)）
+  - 確認意識與生命徵象穩定；含碘顯影劑與 GBCA 檢查後觀察重點分別見 [[ct-scan#post-procedure]] 與 [[mri#care-after]]
   - 使用鎮靜劑者依規定監測呼吸與意識至恢復，返家勿自行駕駛（待核對：院內觀察時數）
   - 使用放射性藥物之 NM 受檢者，依核種與劑量衛教多喝水與勤排尿加速排出（無液體限制時）
   - 使用放射性藥物之 NM 受檢者，衛教暫時避免與孕婦、孩童長時間近距離接觸；哺乳暫停依核種與藥物（多數 Tc-99m 化合物中斷 12 小時、FDG PET 暫停約 1 天、治療性 I-131 停止哺乳目前這個孩子），依核醫部指示（[IAEA：診斷核醫不必要暴露預防](https://www.iaea.org/resources/rpop/health-professionals/nuclear-medicine/diagnostic-nuclear-medicine/unnecessary-exposure)）
   - 進行 US 後協助拭淨皮膚上之耦合劑，保持乾爽防滑
 
 ## 各項檢查一行重點與詳頁連結 {#modalities}
-- X 光檢查(X-ray)：以較低劑量游離輻射快速呈現骨骼、肺野與管路位置，常作為首線篩檢，須留意 PA 與 AP 體位差異（詳頁連結：X 光檢查總論、[[chest-xray]]、腹部 X 光(kidneys, ureters, and bladder, KUB)）
-- 電腦斷層掃描(CT)：透過 X 射線切面重組迅速鑑別急性出血、結石、腫瘤與血管病灶，輻射通常高於一般 X 光，重點在含碘顯影劑安全與腎功能篩檢（詳頁連結：電腦斷層掃描、電腦斷層血管攝影(CTA)）
-- 磁振造影(MRI)：以強磁場呈現高對比軟組織、神經與關節影像且無游離輻射，核心風險為鐵磁性金屬投射、植入物相容性與 GBCA 安全性（詳頁連結：磁振造影、磁振血管攝影(Magnetic Resonance Angiography, MRA)）
-- 超音波檢查(US)：以聲波提供無輻射、可床邊與即時動態評估，受空氣與骨骼阻擋，準備重點在於區分腹部禁食、經腹部骨盆腔漲尿與經陰道排空膀胱（詳頁連結：腹部超音波、骨盆腔與婦產超音波、[[echocardiography]]）
+- X 光檢查(X-ray)：以較低劑量游離輻射快速呈現骨骼、肺野與管路位置，常作為首線篩檢，須留意 PA 與 AP 體位差異（詳頁連結：[[xray-common-sites]]、[[chest-xray]]）
+- 電腦斷層掃描(CT)：透過 X 射線切面重組迅速鑑別急性出血、結石、腫瘤與血管病灶，輻射通常高於一般 X 光，重點在含碘顯影劑安全與腎功能篩檢（詳頁連結：[[ct-scan]]）
+- 磁振造影(MRI)：以強磁場呈現高對比軟組織、神經與關節影像且無游離輻射，核心風險為鐵磁性金屬投射、植入物相容性與 GBCA 安全性（詳頁連結：[[mri]]）
+- 超音波檢查(US)：以聲波提供無輻射、可床邊與即時動態評估，受空氣與骨骼阻擋，準備重點在於區分腹部禁食、經腹部骨盆腔漲尿與經陰道排空膀胱（詳頁連結：[[ultrasound]]、[[echocardiography]]）
 - 核子醫學檢查(NM)：以體內放射性藥物反映器官功能、代謝與灌流變化，檢查後具短暫輻射暴露，護理重點為核種專屬準備、促排泄與哺乳隔離衛教（詳頁連結：核子醫學掃描、骨骼掃描、正子斷層造影(PET)、甲狀腺掃描）
 
 ## 易混淆處與現行指引差異 {#pitfalls}
@@ -166,12 +135,12 @@ references:
 | X 光 PA 位 vs AP 位 | 看到床邊 X 光心臟偏大便誤判一定為心臟肥大 | 床邊多為 AP 位，心臟遠離偵測板會產生放大效應；標準評估宜採直立 PA 位，攝影距離約 180 cm(6 ft) |
 | MRI T1 加權 vs T2 加權 | 容易把兩種權重中「水／腦脊髓液(cerebrospinal fluid, CSF)」亮暗記反 | 多數常規序列簡易記憶：T1 加權(longitudinal relaxation time)中水偏暗、脂肪偏亮（利於看解剖構造）；T2 加權(transverse relaxation time)中水與水腫發炎偏亮（利於找病灶） |
 | 經腹部 vs 經陰道骨盆腔 US | 一律請病人漲尿或一律排空膀胱 | 經腹部須漲尿推開腸氣；經陰道須排空膀胱，相反準備會直接影響影像品質 |
-| 含顯影劑 CT 是否一律禁食 | 傳統習慣或舊考題常要求所有注射含碘顯影劑 CT 一律禁食 | 現行指引傾向依檢查部位、鎮靜需求與口服顯影劑與否區分，現行 ACR／ESUR 不要求常規禁食，依院內流程與檢查單指示(ACR Manual on Contrast Media) |
-| 海鮮／優碘過敏 vs 含碘顯影劑 | 國考舊觀念／舊題常將蝦蟹貝類海鮮過敏或優碘過敏列為含碘顯影劑高危禁忌 | 現行放射學指引指出海鮮過敏源於特定蛋白而非碘元素本身，單純海鮮或優碘過敏不作為禁用依據；真正明確高風險因子為既往含碘顯影劑過敏史；海鮮／優碘過敏非風險因子，不需因此停做或前置用藥（ACR Manual on Contrast Media、中華民國放射線醫學會對比劑手冊） |
-| metformin 與含碘顯影劑 | 國考舊答案常要求所有服用 metformin 者一律停藥 48 小時並複驗腎功能 | 現行國際與醫學中心指引改採依 eGFR 腎功能與急性腎損傷風險分層處置，無急性腎損傷且 eGFR ≥ 30 不需停藥；急性腎損傷或 eGFR < 30 停藥 48 小時、複驗正常後恢復(ACR Manual on Contrast Media) |
-| 顯影劑腎病變預防 | 國考舊題偶提顯影劑誘發急性腎損傷(contrast-induced acute kidney injury, CI-AKI)常規投予 NAC 或碳酸氫鈉預防 | 現行指引區分 CI-AKI 與顯影劑相關急性腎損傷(contrast-associated acute kidney injury, CA-AKI)，預防重點為靜脈生理食鹽水容積擴張（限高風險族群），NAC、碳酸氫鈉、statin 不常規建議(ACR Manual on Contrast Media) |
-| GBCA 與 NSF | 舊觀念視所有含釓顯影劑對重度腎衰竭皆具相同高風險而一概禁用 | 現行指引依 GBCA 化學結構風險分級（線性與環狀結構差異），ACR Group II 於 eGFR < 30 強烈優先、Group I 慢性透析與 CKD 4/5 期禁用、Group III 目前無藥物(ACR Manual on Contrast Media) |
-| 心律調節器與 MRI | 國考舊答案常將心律調節器列為 MRI 絕對禁忌 | 現行臨床存在具認證之條件安全(MRI conditional)植入物，須核對型號、導線、磁場強度與專科調整模式後評估是否可行；非條件安全舊系統多數可在機構 protocol 下評估掃描，須核對型號、導線與磁場條件並監測(ACR MR Safety Resources) |
+| 含顯影劑 CT 是否一律禁食 | 傳統習慣或舊考題常要求一律禁食 | 現行不要求常規禁食；對照詳見 [[ct-scan#legacy-vs-current]] |
+| 海鮮／優碘過敏 vs 含碘顯影劑 | 舊觀念列為高危禁忌 | 非風險因子；對照詳見 [[ct-scan#legacy-vs-current]] |
+| metformin 與含碘顯影劑 | 舊答案一律停藥 48 小時 | 改依 eGFR 與 AKI 分層處置；對照詳見 [[ct-scan#legacy-vs-current]] |
+| 顯影劑腎病變預防 | 舊題偶提常規投予 NAC 或碳酸氫鈉 | 以高風險者靜脈生理食鹽水為主；詳見 [[ct-scan#renal-safety]] |
+| GBCA 與 NSF | 舊觀念一概禁用 | 依 ACR Group I–III 分級處置；詳見 [[mri#gbca-and-nsf]] |
+| 心律調節器與 MRI | 舊答案常列絕對禁忌 | 多數新型具條件安全認證，須專科評估；詳見 [[mri#implants-and-foreign-bodies]] |
 | 孕婦急症影像評估 | 誤以為懷疑懷孕便絕對不可接受任何含輻射檢查 | 急症危及母體生命時不應延誤必要影像，須權衡母胎風險、屏蔽防護與是否有替代檢查；胎兒 < 50 mGy 未見異常增加 |
 | 骨密度檢查(DXA)誤認 | 把雙能量 X 光吸收儀(dual-energy X-ray absorptiometry, DXA)當成核醫骨骼掃描 | DXA 屬於低劑量 X 光骨密度測定（約 0.001 mSv），非注射放射性藥物的核醫骨骼掃描(RadiologyInfo) |
 
@@ -179,12 +148,12 @@ references:
 
 ## 相關檢驗 {#related}
 - [[chest-xray]]
-- 腹部 X 光(KUB)
-- 電腦斷層掃描（頭部／胸部／腹部 CT 與 CTA）
-- 磁振造影（腦部／脊椎／關節 MRI 與 MRA）
-- 超音波檢查（腹部／骨盆腔／心臟／甲狀腺超音波）
+- [[xray-common-sites]]
+- [[ct-scan]]
+- [[mri]]
+- [[ultrasound]]
 - 核子醫學檢查（骨骼掃描／甲狀腺掃描／PET／V/Q scan）
-- 腎功能檢驗（肌酸酐與預估腎絲球過濾率）
+- [[renal-function-tests]]、[[creatinine-egfr]]
 - 甲狀腺功能檢驗
 - 凝血功能檢驗（侵入性切片或血管攝影前評估）
 - 動脈血液氣體分析與血氧評估
