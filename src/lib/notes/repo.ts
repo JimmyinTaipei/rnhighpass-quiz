@@ -95,6 +95,30 @@ export async function pageSummary(db: D1Database, user: string, slug: string | n
   };
 }
 
+// 章節頁引用多篇知識庫段落時，單次以 notes_user_target 查本人全部 kb 目標計數與額度，
+// 避免隨引用篇數逐篇查詢或觸及 D1 參數上限，也不改任何表結構。
+export async function kbNotesSummary(db: D1Database, user: string) {
+  const result = await db.prepare(`
+    WITH targets AS (
+      SELECT target_type,target_id,count(*) AS cnt FROM notes
+      WHERE user_id=? AND target_type='kb' GROUP BY target_id
+    ), budget AS (
+      SELECT COALESCE((SELECT quota_bytes FROM note_quota_overrides WHERE user_id=?),
+        CAST((SELECT value FROM note_settings WHERE key='quota_bytes') AS INTEGER)) AS quota,
+        CAST((SELECT value FROM note_settings WHERE key='note_max_bytes') AS INTEGER) AS max
+    )
+    SELECT targets.*,budget.*,u.bytes,u.count FROM budget
+      LEFT JOIN note_usage u ON u.user_id=? LEFT JOIN targets ON 1
+  `).bind(user, user, user).all<TargetCount & Usage>();
+  const row = result.results[0];
+  if (!Number.isSafeInteger(row?.quota) || !Number.isSafeInteger(row?.max)) throw Error("note_settings");
+  return {
+    targets: result.results.flatMap(({ target_type, target_id, cnt }) =>
+      target_type ? [{ target_type, target_id, cnt }] : []),
+    usage: usage({ quota: row.quota, max: row.max }, row),
+  };
+}
+
 export async function readNotes(db: D1Database, user: string, target?: string, type: NoteType | "all" = "question") {
   const query = db.prepare(`SELECT bg_color,pinned,title,id,target_type,target_id,subject,ai_generated,body_gz,created_at,updated_at FROM notes
     WHERE user_id = ? AND ${type === "all" ? "target_type IN ('question','kb','table','free')" : "target_type=?"}

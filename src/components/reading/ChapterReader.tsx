@@ -2,29 +2,30 @@
 
 import { useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChapterHash } from "./ReadingControls";
-import { ReadingPositionTracker } from "./RestoreOnBack";
-import { ArrowRight, BookOpen } from "lucide-react";
-import { savedSectionForItem } from "@/lib/reading-position";
+import { ArrowRight, BookOpen, ListChecks } from "lucide-react";
+import { buttonClass } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { subscribeAuthSync } from "@/lib/auth-sync";
-import { sameEdition, type Manuscript, type ReadingChunk, type ReadingSection } from "@/lib/chapter-reading/types";
-import { chapterCountText, questionCountText } from "@/lib/question-sets";
+import { sameEdition, type Manuscript, type Passage, type ReadingChunk, type ReadingSection } from "@/lib/chapter-reading/types";
+import { questionCountText } from "@/lib/question-sets";
+import { savedSectionForItem } from "@/lib/reading-position";
 import { topicNumber } from "@/lib/topic-number";
 import { ChapterPassage } from "./ChapterPassage";
 import { ChapterPractice, sectionUrl } from "./ChapterPractice";
+import { ChapterFavoriteButton, ChapterPassageActions, ChapterToolsProvider } from "./ChapterTools";
+import { ChapterHash } from "./ReadingControls";
+import { ReadingPositionTracker } from "./RestoreOnBack";
 import { TopicNavContext } from "./TopicTree";
 
 export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
   const nav = useContext(TopicNavContext);
   const groups = sections.filter(s => !s.parent);
   return <ol className="space-y-1 text-ui">
-    <li><a href="#cr-intro" onClick={nav.onNavigate} className="block px-2 py-2 font-semibold text-subj-deep">本章重點</a></li>
+    <li><a href="#cr-intro" onClick={nav.onNavigate} className="block rounded-btn px-2 py-2 font-semibold text-subj-deep hover:bg-hover">本章重點</a></li>
     {sections.map(s => <li key={s.key}>
       <a href={"#" + s.id} onClick={nav.onNavigate} aria-current={nav.activeId === s.topicId ? "location" : undefined}
-        className={`flex items-baseline justify-between gap-1 rounded-btn py-1.5 pr-2 hover:bg-hover ${nav.activeId === s.topicId ? "bg-subj-light text-subj-ink" : s.parent ? "text-ink-muted" : "text-strong"} ${s.parent ? "pl-5 text-meta" : "mt-2 pl-2 font-semibold"}`}>
-        <span>{!s.parent && topicNumber(0, groups.indexOf(s))}{s.title}</span>
-        <span className="shrink-0 text-meta tabular-nums">{s.main.length}{s.cross.length > 0 && "＋" + s.cross.length}</span>
+        className={`block rounded-btn py-1.5 pr-2 hover:bg-hover ${nav.activeId === s.topicId ? "bg-subj-light text-subj-ink" : s.parent ? "text-ink-muted" : "text-strong"} ${s.parent ? "pl-5 text-meta" : "mt-2 pl-2 font-semibold"}`}>
+        {!s.parent && topicNumber(0, groups.indexOf(s))}{s.title}
       </a>
     </li>)}
   </ol>;
@@ -49,25 +50,55 @@ function QuizLinks({ section: s, m, query, preview }: { preview: boolean; sectio
   </div>;
 }
 
+function inlineBlockOf(s: ReadingSection, blocks: Passage[]): Passage | null {
+  if (blocks.length !== 1) return null;
+  const b = blocks[0];
+  if (b.back || !b.content || (!b.content.children.length && !b.parts?.length)) return null;
+  return s.title === b.title || s.title.includes(b.title) ? b : null;
+}
+
 function Group({ chunk, m, query, order, preview }: { preview: boolean; chunk: ReadingChunk; m: Manuscript; query: string; order: number }) {
   const sections = m.sections.filter(s => s.group === chunk.key);
   const top = sections[0];
+  const topInline = chunk.rows[0] ? inlineBlockOf(top, chunk.rows[0].blocks) : null;
   // 子節涵蓋大節的所有題時，頁尾只留一組入口。
   const separateTotal = !sections.slice(1).some(s => s.main.length === top.main.length && s.cross.length === top.cross.length);
   return <section id={top.id} data-cr-section={top.key} data-reading-topic={top.topicId} tabIndex={-1} className="mt-10 scroll-mt-24">
-    <h2 className="mb-4 flex items-baseline justify-between gap-2 border-b border-line pb-3 text-title font-bold text-subj-deep">
-      {topicNumber(0, order)}{top.title}
-      <span className="hidden shrink-0 text-meta font-normal text-ink-muted sm:inline">{chapterCountText(top.main.length, top.cross.length)}</span>
-    </h2>
+    <div className="mb-4 flex items-center justify-between gap-2 border-b border-line pb-3">
+      <h2 className="min-w-0 flex-1 text-title font-bold text-subj-deep">
+        {topicNumber(0, order)}{top.title}
+      </h2>
+      {topInline && (
+        <ChapterPassageActions
+          source={topInline.source}
+          title={topInline.title}
+          articleTitle={topInline.articleTitle}
+          preview={preview}
+        />
+      )}
+    </div>
     {chunk.rows.map((row, i) => {
       const s = sections[i];
       const single = sections.length === 2 && top.title === s.title;
+      const inlineBlock = i === 0 ? topInline : !single ? inlineBlockOf(s, row.blocks) : null;
       return <div key={row.key} id={i ? s.id : undefined} data-cr-section={i ? s.key : undefined} data-reading-topic={i ? s.topicId : undefined}
         tabIndex={i ? -1 : undefined} className={i ? "mt-6 scroll-mt-24" : ""}>
-        {!!i && !single && <h3 className="mb-2 text-body font-bold text-strong">{s.title}</h3>}
+        {!!i && !single && (
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h3 className="min-w-0 flex-1 text-body font-bold text-strong">{s.title}</h3>
+            {inlineBlock && (
+              <ChapterPassageActions
+                source={inlineBlock.source}
+                title={inlineBlock.title}
+                articleTitle={inlineBlock.articleTitle}
+                preview={preview}
+              />
+            )}
+          </div>
+        )}
         {row.transition.map((line, j) => <p key={j}>{line.text}</p>)}
         {row.blocks.map(b => <ChapterPassage key={b.wrapper ?? b.id ?? b.source} block={b} anchors={m.anchors}
-          inline={s.title === b.title || (row.blocks.length === 1 && s.title.includes(b.title))} />)}
+          preview={preview} inline={inlineBlock === b} />)}
         {row.extensions.map(e => <a key={e.source} className="block text-ui text-subj-deep hover:underline" href={"/learn/" + e.source}>延伸閱讀 · {e.title}</a>)}
         {!!s.practiceIds.length && <ChapterPractice preview={preview} section={s} stamp={m} />}
         {!!i && <QuizLinks preview={preview} section={s} m={m} query={query} />}
@@ -88,6 +119,7 @@ function focusHash(m: Manuscript) {
   if (!node) return false;
   for (let el: HTMLElement | null = node; el; el = el.parentElement) {
     if (el instanceof HTMLDetailsElement) el.open = true;
+    if (el.hasAttribute("data-cr-collapsed")) el.dispatchEvent(new Event("cr:expand"));
   }
   if (!node.hasAttribute("tabindex")) node.tabIndex = -1;
   node.focus({ preventScroll: true });
@@ -180,35 +212,56 @@ export function ChapterReader({ manifest: m, first, title, query, children, prev
   }, [m, next, failed, preview, viewer.loading, viewer.userId]);
 
   const Anchor = preview ? "a" : Link;
-  return <div data-chapter-reading-preview={preview ? "ready" : undefined} className="min-w-0">
-    {!preview && <>
-      <ChapterHash view="reading" />
-      {notice && <p role="status" className="text-ui text-ink-muted">{notice}</p>}
-      <ReadingPositionTracker manifest={m} subjectId={subjectId} label={subjectName + " " + title} query={query} targeting={targeting} />
-    </>}
-    <header>
-      <div className="mb-3 flex flex-wrap items-center gap-3">
-        <h1 className="mr-auto flex items-center gap-2 text-hero font-bold text-subj-deep"><BookOpen aria-hidden className="shrink-0" />{title}</h1>
-        <Anchor {...(preview ? {} : { prefetch: false })} href={"?view=map&legacy=1" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">舊考點</Anchor>
-        <Anchor {...(preview ? {} : { prefetch: false })} href={"?view=quiz" + (query && "&" + query)} className="text-ui text-subj-deep hover:underline">看考題</Anchor>
-      </div>
-      {preview && <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
-        <span>DEV 預覽 · {{ draft: "草稿", review: "待審", approved: "已審" }[m.status]} v{m.version}</span><span>預覽不寫入帳號與本機紀錄</span>
-      </p>}
-      {children}
-    </header>
-    <section id="cr-intro" tabIndex={-1} className="scroll-mt-24 rounded-card bg-subj-light/60 px-4 py-4 sm:px-5">
-      <h2 className="mb-2 font-bold text-subj-ink">本章重點</h2>
-      <ul className="list-disc space-y-2 pl-5 text-ui leading-relaxed marker:text-subj-deep">
-        {m.intro.map((line, i) => <li key={i}>{line.text}</li>)}
-      </ul>
-    </section>
-    {chunks.map((chunk, i) => <Group preview={preview} key={chunk.key} chunk={chunk} order={i} m={m} query={query} />)}
-    {next && <div ref={sentinel} className="my-6 text-ui text-ink-muted">
-      {failed ? <p role="alert">下一節載入失敗。
-        <button type="button" className="p-2 text-subj-deep underline" onClick={() => { targeting.current = true; setFailed(false); }}>重試</button>
-        <a href="?view=map&legacy=1" className="underline">回舊考點</a> · <a href="?view=quiz" className="underline">看考題</a>
-      </p> : "正在載入下一節…"}
-    </div>}
-  </div>;
+  return <ChapterToolsProvider preview={preview}>
+    <div data-chapter-reading-preview={preview ? "ready" : undefined} className="min-w-0">
+      {!preview && <>
+        <ChapterHash view="reading" />
+        {notice && <p role="status" className="text-ui text-ink-muted">{notice}</p>}
+        <ReadingPositionTracker manifest={m} subjectId={subjectId} label={subjectName + " " + title} query={query} targeting={targeting} />
+      </>}
+      <header>
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <h1 className="flex min-w-0 flex-1 items-center gap-2 text-hero font-bold text-subj-deep">
+            <BookOpen aria-hidden className="shrink-0 text-subj-accent" />
+            <span className="min-w-0">{title}</span>
+          </h1>
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 self-end sm:self-auto">
+            <ChapterFavoriteButton chapterId={m.chapterId} preview={preview} />
+            <Anchor
+              {...(preview ? {} : { prefetch: false })}
+              href={"?view=map&legacy=1" + (query && "&" + query)}
+              className={buttonClass({ variant: "plain", size: "md" })}
+            >
+              舊考點
+            </Anchor>
+            <Anchor
+              {...(preview ? {} : { prefetch: false })}
+              href={"?view=quiz" + (query && "&" + query)}
+              className={buttonClass({ variant: "subject", size: "md" })}
+            >
+              <ListChecks size={15} aria-hidden />
+              看考題
+            </Anchor>
+          </div>
+        </div>
+        {preview && <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
+          <span>DEV 預覽 · {{ draft: "草稿", review: "待審", approved: "已審" }[m.status]} v{m.version}</span><span>預覽不寫入帳號與本機紀錄</span>
+        </p>}
+        {children}
+      </header>
+      <section id="cr-intro" tabIndex={-1} className="scroll-mt-24 rounded-card bg-subj-light/60 px-4 py-4 sm:px-5">
+        <h2 className="mb-2 font-bold text-subj-ink">本章重點</h2>
+        <ul className="list-disc space-y-2 pl-5 text-ui leading-relaxed marker:text-subj-deep">
+          {m.intro.map((line, i) => <li key={i}>{line.text}</li>)}
+        </ul>
+      </section>
+      {chunks.map((chunk, i) => <Group preview={preview} key={chunk.key} chunk={chunk} order={i} m={m} query={query} />)}
+      {next && <div ref={sentinel} className="my-6 text-ui text-ink-muted">
+        {failed ? <p role="alert">下一節載入失敗。
+          <button type="button" className="p-2 text-subj-deep underline" onClick={() => { targeting.current = true; setFailed(false); }}>重試</button>
+          <a href="?view=map&legacy=1" className="underline">回舊考點</a> · <a href="?view=quiz" className="underline">看考題</a>
+        </p> : "正在載入下一節…"}
+      </div>}
+    </div>
+  </ChapterToolsProvider>;
 }

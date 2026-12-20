@@ -63,7 +63,7 @@ function includeCross(ctx: Ctx) {
   return !ctx.hasMain || ctx.withCross;
 }
 
-export function StartChapterQuiz() {
+export function StartChapterQuiz({ variant = "subject" }: { variant?: "subject" | "soft" } = {}) {
   const ctx = useContext(ChapterActionsContext);
   if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
   const x = includeCross(ctx);
@@ -73,8 +73,8 @@ export function StartChapterQuiz() {
   if (ctx.to) qs.set("to", ctx.to);
   const quizHref = `/chapters/${ctx.chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
   return (
-    <Link href={quizHref} className={buttonClass({ variant: "subject", size: "lg" })}>
-      <ListChecks size={18} /> 刷本章
+    <Link href={quizHref} className={buttonClass({ variant, size: variant === "soft" ? "md" : "lg" })}>
+      <ListChecks size={variant === "soft" ? 15 : 18} /> 刷本章
     </Link>
   );
 }

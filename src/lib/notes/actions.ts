@@ -6,7 +6,7 @@ import { withNotesAccount, withNotes } from "./access";
 import { articleTables, kbTarget, resolveTarget } from "./targets";
 import { isNoteType, noteTypes, type NoteType } from "./sources";
 import {
-  appendAI, categories, changeMeta, freeChoices, largestNotes, notedIds, pageSummary,
+  appendAI, categories, changeMeta, freeChoices, kbNotesSummary, largestNotes, notedIds, pageSummary,
   readNotes, readUsage, remove, removeSelected, restore, save,
   type FreeMeta, type MetaChange, type RestoreInput, type Selection,
 } from "./repo";
@@ -44,6 +44,16 @@ export async function getPageNoteTargets(type: "kb" | "table", id: string, expec
     const tables = table ? await articleTables(id) : [];
     return { ok: true, owner: user, ...await pageSummary(db, user, kb ? id : null, tables) } as const;
   }, expectedUserId);
+}
+
+/** 章節頁引用多個知識庫段落時，一次取得本人全部知識庫段落筆記計數與額度 */
+export async function getChapterKbNoteTargets(expectedUserId?: string | null) {
+  return withNotes(
+    "kb",
+    async (db, user) => ({ ok: true, owner: user, ...(await kbNotesSummary(db, user)) }) as const,
+    false,
+    expectedUserId,
+  );
 }
 
 export async function getTargetNotes(type: NoteType, id: string, expectedUserId?: string | null) {

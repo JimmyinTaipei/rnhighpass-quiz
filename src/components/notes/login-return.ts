@@ -9,7 +9,11 @@ export function noteLoginPath(type: NoteType, id: string) {
   if (type !== "kb" && type !== "question") return safeNextPath(pathname + search + hash);
   const path = type === "kb" && pathname.startsWith("/k/")
     ? "/learn/" + pathname.slice(3) : pathname;
-  const anchor = type === "question" ? "q-" + id : id.split("#")[1];
+  const anchor = type === "question"
+    ? "q-" + id
+    : pathname.startsWith("/chapters/")
+      ? hash.slice(1)
+      : id.split("#")[1];
   const target = new URL(path + (path === pathname ? search : ""), location.origin);
   target.hash = anchor ? encodeURIComponent(anchor) : hash;
   const next = safeNextPath(target.pathname + target.search + target.hash);

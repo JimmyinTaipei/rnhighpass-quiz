@@ -11,6 +11,7 @@ import { isValidMarks } from "./answer-marks";
 import { DEV_MODE_COOKIE } from "./dev-mode";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
+import { CHAPTER_FAVORITE_PREFIX, parseChapterFavoriteTarget } from "./knowledge-favorites";
 import {
   countUnicodeChars,
   formatReportRateLimitMessage,
@@ -734,18 +735,24 @@ export async function setTableFavorite(
   return { ok: true };
 }
 
-// ===== 知識頁收藏(migration 0014) =====
+// ===== 知識頁與章節頁收藏(migration 0014，沿用 user_knowledge_favorites.target) =====
 
-/** "slug" 或 "slug#段落id" */
+/** "slug"、"slug#段落id" 或 "chapter-<id>" */
 const KNOWLEDGE_TARGET_RE = /^[a-z0-9-]{1,100}(#[\w~-]{1,90})?$/;
 
-/** 設定某知識頁或段落的收藏狀態(同 setFavorite，設成 on/off 而不是 toggle) */
+/** 設定某知識頁、段落或章節頁的收藏狀態(同 setFavorite，設成 on/off 而不是 toggle) */
 export async function setKnowledgeFavorite(
   target: string,
   on: boolean,
 ): Promise<{ ok: boolean; reason?: string }> {
-  if (typeof target !== "string" || !KNOWLEDGE_TARGET_RE.test(target)) {
+  if (typeof target !== "string" || !KNOWLEDGE_TARGET_RE.test(target) || typeof on !== "boolean") {
     return { ok: false, reason: "格式錯誤" };
+  }
+  if (on && target.startsWith(CHAPTER_FAVORITE_PREFIX)) {
+    const chapterId = parseChapterFavoriteTarget(target);
+    if (chapterId === null || !(await staticSource.getChapter(chapterId))) {
+      return { ok: false, reason: "章節不存在" };
+    }
   }
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();

@@ -21,7 +21,7 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
 import { Button } from "@/components/ui/primitives";
 import { keyStatus, subscribeKey } from "@/lib/ai/key-store";
-import { getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
+import { getChapterKbNoteTargets, getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
 import { noteSourceKey as keyOf, type NoteType } from "@/lib/notes/sources";
 import type { Note } from "@/lib/notes/repo";
@@ -35,7 +35,7 @@ const noSubscription = () => () => {};
 const emptySnapshot = () => 0;
 
 type Preview = { state: string; notes: Note[]; usage: Usage };
-type Page = { type: "kb" | "table"; id: string };
+type Page = { type: "kb" | "table"; id: string } | { type: "chapter-kb" };
 
 function makeStore(owner: string, preview?: Preview, page?: Page) {
   const listeners = new Set<() => void>();
@@ -73,7 +73,9 @@ function makeStore(owner: string, preview?: Preview, page?: Page) {
       if (preview) return summary ?? Promise.resolve(preview.usage);
       return (summary ??= (async () => {
         const result = page
-          ? await getPageNoteTargets(page.type, page.id, owner)
+          ? page.type === "chapter-kb"
+            ? await getChapterKbNoteTargets(owner)
+            : await getPageNoteTargets(page.type, page.id, owner)
           : await getMyNotedQuestionIds(owner);
         if (!result.ok || result.owner !== owner) {
           throw Error(result.ok ? "account_changed" : result.reason);
@@ -200,6 +202,29 @@ export function usePageNotes(type: Page["type"], id: string) {
     if (store && store.owner !== "guest") void store.start().catch(() => {});
   }, [store]);
   return { store, kb, table };
+}
+
+const PREVIEW_USAGE: Usage = { quota: 1_048_576, max: 8_192, bytes: 0, count: 0 };
+
+// 章節頁引用多篇知識庫段落，改以單次 D1 查詢取本人 kb 目標計數；DEV 預覽維持記憶體快取不打 D1。
+export function useChapterKbNotes(preview: boolean) {
+  const viewer = useViewer();
+  const rights = permissions(viewer);
+  const kb = !preview && (rights.canUseNotesScope("kb") || rights.showLogin("kb"));
+  const owner = preview ? "preview" : viewer.loading ? null : viewer.userId ?? "guest";
+  const store = useMemo(
+    () =>
+      preview
+        ? makeStore("preview", { state: "normal", notes: [], usage: PREVIEW_USAGE })
+        : owner && kb
+          ? makeStore(owner, undefined, { type: "chapter-kb" })
+          : null,
+    [preview, owner, kb],
+  );
+  useEffect(() => {
+    if (!preview && store && store.owner !== "guest") void store.start().catch(() => {});
+  }, [preview, store]);
+  return { store, kb: preview || kb };
 }
 
 export function NotesProvider({ children, demo }: { children: ReactNode; demo?: Preview }) {
