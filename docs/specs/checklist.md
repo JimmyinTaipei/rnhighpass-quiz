@@ -28,11 +28,11 @@
   （12-16 深夜 Opus：審過合併 `deb62284`、D1 0006 已套、部署 `2d9b680a`（DEV）；Astra 驗收 9/9；12-17 已公開，見第 12 項）
 - [x] 12. **U3c 留言先公開＋E3-15 正式站實測（Astra）**：預設匿名可選 Google 名稱、則數、自動防線（D1 0007，`d3f56500`）→ 甲 12/12＋3 項修正（後台「已刪除」「處理紀錄」分頁、總數分現有／累計、待審提示、側欄即時；D1 0008，`8d241700`）→ 甲重測 17/17 → **12-17 `COMMENTS_PUBLIC = true` 部署 `9927627d`** → 乙 10/10。規格 [comments-u3c](comments-u3c.md)
 - [x] 13. **交辦第 24 節 12-17 走站回饋（Astra medium）**：知識頁頁首（隱藏螢光、旗子、筆記、星星同列，筆記只留灰色圖示）、手機表格星星去框、目錄回到回頂端下方（`bf0089e4` 調上去的）、小測驗單題看答案、範圍選單變矮、比較表張數靠右、章節頁刷本章同列＋含跨章併展開列、繼續讀／前往刷題並排、歷年考題年份 Chip。規格 [ui-mobile-2026-12-17](ui-mobile-2026-12-17.md)；13/13，合併 `099b0ed0`、部署 `7e69937f`
-- [ ] 14. **章節閱讀開關骨架（12/23 必上）**：規格 [chapter-reading-foundation](chapter-reading-foundation.md)、Neon 審查 [review](reports/review-chapter-reading-foundation-neon.md)；資料庫零 migration
+- [x] 14. **章節閱讀開關骨架（12/23 必上）**（12-20 部署 `27fb8839`）：規格 [chapter-reading-foundation](chapter-reading-foundation.md)、Neon 審查 [review](reports/review-chapter-reading-foundation-neon.md)；資料庫零 migration
   - [x] F0 兩庫核對（12-20 Opus，[report-F0](reports/report-F0.md)：Supabase 0028／0030、D1 0001～0008 都已套）
   - [x] F1 最小契約與空清單（交辦第 27 節，Astra medium）：測試 27/27、空清單通過；12-20 Opus 審過合併 main，未部署
   - [x] F2 入口與伺服器開關骨架（交辦第 28 節，Neon high）：存取測試 11/11、build 通過；12-20 Opus 審過合併 main，未部署。`cacheControl`／`disablePersonalWrites` 尚未接到頁面，R2 放預覽稿時要接（已列交辦第 29 節）
-  - [ ] 規格修訂補 Neon 5 項高嚴重度（交辦第 29 節，Astra high；R2 以後的包動工前）
+  - [x] 規格修訂補 Neon 5 項高嚴重度（交辦第 29 節，Astra high）：18 項全收，[report-spec-rev](reports/report-spec-rev.md)；修訂後規格誤併在 `626656e5`（部署紀錄 commit）
 
 ## 二、發布前檢查（launch-plan 第三節）
 
