@@ -241,9 +241,9 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
             )}
           </p>
           {article.subtitle && <p className="mt-1 text-body text-ink">{article.subtitle}</p>}
-          <div className="mt-2 flex flex-wrap items-center gap-x-3">
+          <div className="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
             {!isPanel && !isMockOnly() && <HighlightLayer slug={slug} />}
-            <div className="flex items-center gap-1 [&_button]:m-0 [&_button>svg]:size-(--kb-content-favorite-icon-size)">
+            <div className="mr-4 flex shrink-0 items-center gap-1 [&>button]:m-0 [&>button>svg]:size-5 [&>span>button]:m-0 [&>span>button>svg]:size-5">
               <ReportButton
                 title="建議改進"
                 targetLabel={`知識頁「${article.title}」`}

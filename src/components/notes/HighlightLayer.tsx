@@ -212,14 +212,14 @@ function Layer({ slug, owner, highlight, selectionAction }: {
   const part = anchor && sections?.find(s => s.id === anchor.section_id && s.hash === anchor.content_hash);
   const action = anchor && !editing && part && !busy ? selectionAction?.(anchor, part.text, close) : null;
   return (
-    <div ref={host} className="min-w-0 empty:hidden">
-      {error && <p role="alert" className="text-ui text-incorrect-ink">{error}</p>}
+    <div ref={host} className="contents">
       {paintable && (
-        <Switch className="w-fit" label="隱藏螢光" checked={hidden}
+        <Switch className="min-h-(--tap) w-fit shrink-0" label="隱藏螢光" checked={hidden}
           onChange={event => { close(); setHidden(event.target.checked); }} />
       )}
+      {error && <p role="alert" className="order-last basis-full min-w-0 w-full text-ui text-incorrect-ink">{error}</p>}
       {orphans.length > 0 && (
-        <details className="rounded-btn bg-inset px-3 text-ui text-ink">
+        <details className="order-last basis-full min-w-0 w-full rounded-btn bg-inset px-3 text-ui text-ink">
           <summary className="min-h-(--tap) cursor-pointer py-3">{orphans.length} 筆標記因文章更新無法定位</summary>
           <ul className="divide-y divide-line">
             {orphans.map(mark => (
