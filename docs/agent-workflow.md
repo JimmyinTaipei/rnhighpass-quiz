@@ -3,17 +3,22 @@
 > 建立：2026-12-06（從 round-2026-12-06-plan 拆出長期有效的部分；該檔已刪，全文見 git 歷史 da8ce04 之前）
 > 用途：寫交辦 prompt、開工作環境、寫回報、審核合併部署時照這份。**要做什麼**看 [launch-plan](launch-plan.md) 第二節與 [feature-backlog](feature-backlog.md)
 
-## 一、分工
+## 一、分工（12-20 依 AA Index v5.1 重排，Helium 上線後）
 
-| 誰 | 做什麼 |
-|---|---|
-| Opus | 規劃、寫規格與 prompt、審核、合併 main、部署；**不自己改程式**。額度不夠時可把「A 審查與進度」交給一個 Neon 對話（第八節） |
-| Sonnet | 規格寫死、範圍清楚的批次（12-10 起 A～E 批） |
-| Codex | 外包檢測、文件盤點、規格明確的小包 |
-| Antigravity Neon | 新路由、新的資料讀寫、牽涉登入與個人資料、多頁共用元件、要判斷醫學內容 |
-| Antigravity hydrogen | 規格已寫死做法、改 5 個檔以內、文案樣式與單一元件、驗收靠截圖與 lint |
+| 誰（建議檔） | 做什麼 | 為什麼 |
+|---|---|---|
+| Opus（A） | 規劃、寫規格與提示詞、審核、合併 main、部署；可小改文案／文件／單行設定，**不寫程式主力** | 全局與交接；Opus max 很貴，A 用平常檔即可 |
+| Codex Astra **medium**（54） | 程式主力：規格寫死、有範例可抄的包；測試腳本、E3 回歸 | 全表最便宜的中高分檔 |
+| Codex Astra **high**（58） | 新路由、資料讀寫、登入與個人資料、多頁共用元件、要自己取捨的包 | 每 session 只排 1～2 個任務 |
+| Antigravity Neon **high**（57） | **醫學內容正確度**：知識頁改寫、指引核對、C-2／C-3 類審查 | 知識可靠性比 Helium 好；看圖慢，只派可以等額度重置的 |
+| Antigravity Neon **medium**（51） | 中等的內容判斷（分類、對照、表格合併判斷） | 與 Helium high 同池同價，內容判斷較穩 |
+| Antigravity Helium **high**（50，預設） | 機械性大量修改（出處、標點、格式、改名）、文件整理、截圖巡檢 E-2、連結檢查 E-3、規格寫死的小元件 | 速度約 Neon 2 倍；**取代 hydrogen** |
+| Antigravity Helium **xhigh**（55） | Opus 額度吃緊時的第二審查者（程式 diff、規格一致性），或當 A 的備援（第八節） | 分數約等於 Opus max，消耗約 1/3；醫學內容仍交 Neon |
+| Codex（外包檢測） | 外部檢測、文件盤點 | — |
+| Duet／Muse | 看不到 repo 的走站測試，輪流（共用一個測試帳號） | — |
+| 網頁版 Gemini | 只審 GitHub 上的程式 | — |
 
-> 12-15 使用者：Neon 看圖太慢，之後只派**可以等額度重置**的任務；Astra 一個 5 小時 session 只夠 1～2 個任務，排最要緊的；Duet、Muse 共用一個測試帳號，一次一個；網頁版 Gemini 只審 GitHub 程式
+不再派：hydrogen（被 Helium 取代）、Sonnet（high 38 不划算，xhigh 才有競爭力但消耗接近 Opus；後醫既有工作除外）；**Helium low／medium 只做分類、路由這種粗活**
 
 effort：**low** 只改文字或設定；**medium** 照規格做、有範例可抄；**high** 要自己找元件與資料、需要取捨；**extra high** 跨很多頁、含個人資料與邊界情況（未登入、過期、刪除）
 
@@ -23,7 +28,7 @@ effort：**low** 只改文字或設定；**medium** 照規格做、有範例可�
 |---|---|---|
 | `../rnhighpass-quiz-d` | Neon 主要線 | 3200 |
 | `../rnhighpass-quiz-s1` | Neon 第二線 | 3300 |
-| `../rnhighpass-quiz-h` | hydrogen | 3400 |
+| `../rnhighpass-quiz-h` | Helium | 3400 |
 | `../rnhighpass-quiz-c` | 備用 | 3500 |
 | `../rnhighpass-quiz-deploy` | Opus 部署用（detached） | — |
 
@@ -86,8 +91,8 @@ pnpm dev -p 3200
 | 代號 | 內容 | 誰 | 什麼時候 |
 |---|---|---|---|
 | E-1 | 網頁操作檢測：照 [external-review](external-review.md) 第三節 B、C 走站（C 用另一個 Google 帳號當全新使用者），只記錄不改程式 | Antigravity 電腦版 | 使用者說了才跑 |
-| E-2 | 全站截圖巡檢：主要路由 × 淺深色 × 1440／390，用 shot.mjs，列出跑版、看不清楚、空白頁 | hydrogen | 每批功能上線後一次 |
-| E-3 | 連結與效能：`scripts/check-links.mjs`、Lighthouse（首頁、知識頁、章節頁、做題頁） | hydrogen | 發布前一次 |
+| E-2 | 全站截圖巡檢：主要路由 × 淺深色 × 1440／390，用 shot.mjs，列出跑版、看不清楚、空白頁 | Helium high | 每批功能上線後一次 |
+| E-3 | 連結與效能：`scripts/check-links.mjs`、Lighthouse（首頁、知識頁、章節頁、做題頁） | Helium high | 發布前一次 |
 
 回報寫 `docs/specs/reports/report-E-<n>-<日期>.md`；Opus 把問題分類成工作包。和使用者自己的封測（test-walkthrough）分開，可重疊
 
@@ -114,8 +119,8 @@ Opus 額度吃緊時，審查與進度管理可以交給 Neon 的一個對話。
 
 | 角色 | 誰可以當 | 負責 |
 | --- | --- | --- |
-| **A 審查與進度** | Opus，或使用者指定的一個 Neon 對話 | 寫或確認規格、分派、審查、在 checklist 打勾、合併 main、部署、更新 launch-plan 版本 |
-| **B／C／D 製作** | Neon、Sonnet、Codex、hydrogen 的各個對話（Opus 例外自己做時也算） | 照規格做、commit、寫 report、在 checklist 寫一行狀態 |
+| **A 審查與進度** | Opus，或使用者指定的一個 Neon high／Helium xhigh 對話 | 寫或確認規格、分派、審查、在 checklist 打勾、合併 main、部署、更新 launch-plan 版本 |
+| **B／C／D 製作** | Astra、Neon、Helium、Codex 的各個對話（Opus 例外自己做時也算） | 照規格做、commit、寫 report、在 checklist 寫一行狀態 |
 
 - **同一時間只有一個 A**。checklist 頁首寫「目前 A：Opus」或「目前 A：Neon-A（對話名稱）」，換人時改這行
 - 只有 A 能合併 main、部署、套 migration、在 checklist 打勾 ✅；製作者只寫狀態，不打勾

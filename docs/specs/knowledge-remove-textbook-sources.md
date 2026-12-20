@@ -29,7 +29,8 @@
 2. 規則抓不準的（括號裡混了內容說明和出處、刪掉後句子不通、整個列點只剩「來源：」）逐處人工判斷；刪完不能留下空列點、空括號、多餘的「；」「、」
 3. 刪除後一個列點若變成空的，整行刪；若某段因此沒有任何來源，**不用補**（使用者決定課本出處不必顯示）
 4. 只改出處，不改醫學內容、不改句子意思
-5. 改完跑 `python3 scripts/normalize-punctuation.py`（dry-run 看就好，不要 `--write`：會改壞網址括號）、`python3 scripts/source-scan.py`、`node scripts/build-knowledge.mjs`
+5. **另列清單**：出處寫著「表 X-X 整理」「依同書表…」或某段內容（尤其整張表、整串步驟）看起來是照課本某張表的項目與順序排的，刪出處照做，但把「檔案、行號、原本寫的表號」列在 report 的「疑似照課本表格編排」一節，之後交 Neon 改成自己的分類與順序（版權看的是表達方式，拿掉出處不會讓照抄變成不照抄）
+6. 改完跑 `python3 scripts/normalize-punctuation.py`（dry-run 看就好，不要 `--write`：會改壞網址括號）、`python3 scripts/source-scan.py`、`node scripts/build-knowledge.mjs`
 
 範圍：`content/knowledge/**/*.md`（A 盤點：「同書」127 處／13 檔；含課本或表號的約 90 檔）。`docs/`、題庫詳解不在範圍
 

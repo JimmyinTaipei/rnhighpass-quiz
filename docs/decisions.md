@@ -50,4 +50,5 @@
 | 12-20 | 12/25 後資料庫：**不改現有的表**（欄位、函式、約束）；**新增獨立的表可以**（舊版程式不會讀它），一樣走預覽流程（cf:upload → AI＋使用者看 → cf:publish）。跨裝置續讀（P5）因此不必 12/23 前建表 |
 | 12-20 | 章節閱讀**以簡潔複習為主**：不用情境故事開頭（例如「這個病房的交班經常超時…」「把自己放進同一場交班」），段落之間不寫情境轉場；章首只放條列的本章重點。編排定案前先做**網頁預覽**（DEV 暫時頁，上預覽站）給使用者看，不靠 Markdown 審閱單 |
 | 12-20 | **知識頁不顯示課本出處**：拿掉「來源：同書」、課本書名與章節、表號／技術號／頁碼（取代 12-06「留書名章節」）；指引、政府、衛教單張、國考題號照留；frontmatter `sources` 可保留當內部紀錄。交 Helium（[規格](specs/knowledge-remove-textbook-sources.md)） |
+| 12-20 | **一個內容一個來源**：同一件事只在一頁寫完整，其他頁（知識頁、章節閱讀、比較表）用連結或 `::embed` 指過去，不複製改寫第二份；章節閱讀只編排、不另寫一份正文（同 [chapter-reading-foundation](specs/chapter-reading-foundation.md) L1）。分工改依 AA Index v5.1：Helium high 取代 hydrogen、Helium xhigh 當第二審查／A 備援、醫學內容仍交 Neon high（[agent-workflow](agent-workflow.md) 第一節） |
 | 未回覆（照建議） | Q3 知識頁題數只做標示；Q5 國考模式不顯示每日題數；Q6 疾病索引先留在導覽 |
