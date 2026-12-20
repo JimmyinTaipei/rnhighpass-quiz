@@ -1,6 +1,6 @@
 # 來源掃描報告(1a)
 
-> 由 `scripts/source-scan.py` 產生。404 篇頁面對 0 篇 UpToDate 匯出檔，英文 6 字連續詞串比對。**本次沒有匯出檔可比對，只檢查了形似字元。**
+> 由 `scripts/source-scan.py` 產生。407 篇頁面對 0 篇 UpToDate 匯出檔，英文 6 字連續詞串比對。**本次沒有匯出檔可比對，只檢查了形似字元。**
 > 「疑似貼上」＝內文含形似字元(UpToDate 匯出檔的防複製記號)；「逐字重疊」＝共有 6 串以上；「數字序列重疊」＝連續 5 個有辨識度的數字(含單位)與匯出檔順序相同，可能是照原文順序整理，需人工比對；「檢視」＝零星重疊，多半是專有名詞或藥名。
 > **限制**：①中文翻譯式的近似照抄抓不到(只能抓英文詞串與數字序列)，要人工抽查；②國考書 PDF 是掃描圖檔、沒有文字層，無法比對(需要 OCR)；③圖片與表格的重製要人工看。
 
@@ -238,7 +238,7 @@
 | 無重疊 | drug/anesthetics.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/anti-dementia-drugs.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antiarrhythmics.md | 0 | 0 | 0 | 0 | — |  |
-| 無重疊 | drug/antibiotics-overview.md | 14 | 0 | 0 | 0 | — |  |
+| 無重疊 | drug/antibiotics-overview.md | 15 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/anticoagulants.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antidepressants.md | 16 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/antidotes.md | 0 | 0 | 0 | 0 | — |  |
@@ -257,7 +257,7 @@
 | 無重疊 | drug/arni.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/asthma-drugs.md | 4 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/beta-blockers.md | 0 | 0 | 0 | 0 | — |  |
-| 無重疊 | drug/beta-lactams.md | 10 | 0 | 0 | 0 | — |  |
+| 無重疊 | drug/beta-lactams.md | 12 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/bone-calcium-drugs.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/calcium-channel-blockers.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | drug/central-alpha2-agonists.md | 0 | 0 | 0 | 0 | — |  |
@@ -303,6 +303,7 @@
 | 無重疊 | lab/calcium-phosphate.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/cardiac-biomarkers.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/cardiac-catheterization.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/chest-xray.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/coagulation-tests.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/complete-blood-count.md | 4 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/culture-and-sensitivity.md | 7 | 0 | 0 | 0 | — |  |
@@ -310,6 +311,7 @@
 | 無重疊 | lab/echocardiography.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/gi-diagnostic-procedures.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/hba1c.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/imaging-overview.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/immunology-labs.md | 12 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/inflammatory-markers.md | 10 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/intrapartum-fetal-monitoring.md | 0 | 0 | 0 | 0 | — |  |
@@ -326,6 +328,7 @@
 | 無重疊 | lab/uacr.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/urinalysis.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | lab/urologic-diagnostic-procedures.md | 0 | 0 | 0 | 0 | — |  |
+| 無重疊 | lab/wbc.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | pathogen/anaerobes.md | 2 | 0 | 0 | 0 | — |  |
 | 無重疊 | pathogen/atypical-bacteria.md | 0 | 0 | 0 | 0 | — |  |
 | 無重疊 | pathogen/candida.md | 4 | 0 | 0 | 0 | — |  |
