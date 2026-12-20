@@ -1,0 +1,5 @@
+- {{organization-structure#summary|結構類型}}
+- {{organization-structure#summary|管理幅度}}
+- {{delegation-empowerment#summary|授權不授責}}
+- {{delegation-empowerment#summary|賦權 =}}
+- {{nursing-care-models#summary|依人力選模式}}
