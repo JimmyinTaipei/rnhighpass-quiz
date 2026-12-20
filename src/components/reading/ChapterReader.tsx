@@ -22,12 +22,15 @@ export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
   const groups = sections.filter(s => !s.parent);
   return <ol className="space-y-1 text-ui">
     <li><a href="#cr-intro" onClick={nav.onNavigate} className="block rounded-btn px-2 py-2 font-semibold text-subj-deep hover:bg-hover">本章重點</a></li>
-    {sections.map(s => <li key={s.key}>
-      <a href={"#" + s.id} onClick={nav.onNavigate} aria-current={nav.activeId === s.topicId ? "location" : undefined}
-        className={`block rounded-btn py-1.5 pr-2 hover:bg-hover ${nav.activeId === s.topicId ? "bg-subj-light text-subj-ink" : s.parent ? "text-ink-muted" : "text-strong"} ${s.parent ? "pl-5 text-meta" : "mt-2 pl-2 font-semibold"}`}>
-        {!s.parent && topicNumber(0, groups.indexOf(s))}{s.title}
-      </a>
-    </li>)}
+    {sections.map(s => {
+      const active = nav.activeSectionKey !== null ? nav.activeSectionKey === s.key : nav.activeId === s.topicId;
+      return <li key={s.key}>
+        <a href={"#" + s.id} onClick={nav.onNavigate} aria-current={active ? "location" : undefined}
+          className={`block rounded-btn py-1.5 pr-2 hover:bg-hover ${active ? "bg-subj-light text-subj-ink" : s.parent ? "text-ink-muted" : "text-strong"} ${s.parent ? "pl-5 text-meta" : "mt-2 pl-2 font-semibold"}`}>
+          {!s.parent && topicNumber(0, groups.indexOf(s))}{s.title}
+        </a>
+      </li>;
+    })}
   </ol>;
 }
 

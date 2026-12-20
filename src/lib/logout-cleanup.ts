@@ -43,6 +43,30 @@ export const LOGOUT_CLEAR_SESSION_KEYS = [
 
 export interface RemovableStorageLike {
   removeItem(key: string): void;
+  readonly length?: number;
+  key?(index: number): string | null;
+}
+
+const READING_CHAPTER_PREFIX = "reading:chapter:v1:";
+
+function clearReadingChapterPrefix(storage: RemovableStorageLike | null | undefined) {
+  if (!storage) return;
+  try {
+    const keys: string[] = [];
+    if (typeof storage.length === "number" && typeof storage.key === "function") {
+      for (let i = 0; i < storage.length; i++) {
+        const k = storage.key(i);
+        if (k && k.startsWith(READING_CHAPTER_PREFIX)) keys.push(k);
+      }
+    } else {
+      for (const k of Object.keys(storage)) {
+        if (k.startsWith(READING_CHAPTER_PREFIX)) keys.push(k);
+      }
+    }
+    for (const k of keys) storage.removeItem(k);
+  } catch {
+    // ignore
+  }
 }
 
 export function clearLocalActivityOnLogout(options?: {
@@ -58,6 +82,7 @@ export function clearLocalActivityOnLogout(options?: {
         // ignore
       }
     }
+    clearReadingChapterPrefix(options.localStorage);
     for (const key of LOGOUT_CLEAR_SESSION_KEYS) {
       try {
         options.sessionStorage?.removeItem(key);

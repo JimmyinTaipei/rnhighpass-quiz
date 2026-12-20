@@ -3,7 +3,7 @@
 import { useViewer } from "@/components/viewer/ViewerProvider";
 
 import { ArrowRight, BookOpen } from "lucide-react";
-import { chapterHref, lastPosition, useReadingStore } from "@/lib/reading-position";
+import { chapterHref, lastPosition, startSchoolSequence, useReadingStore } from "@/lib/reading-position";
 
 /**
  * 科目頁最上方的「繼續上次」。
@@ -20,6 +20,7 @@ export function ContinueReading() {
   return (
     <a
       href={chapterHref(pos)}
+      onClick={() => startSchoolSequence(null, null)}
       className="mb-4 flex items-center gap-3 rounded-card bg-sidebar px-4 py-2 transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
     >
       <BookOpen size={18} className="shrink-0 text-muted" />

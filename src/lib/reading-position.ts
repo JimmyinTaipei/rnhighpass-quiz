@@ -116,17 +116,29 @@ export function writeChapterPosition(owner: string, pos: ReadingPosition) {
   for (const fn of listeners) fn();
 }
 
+export function mergeReadingStores(
+  legacy: ReadingStore,
+  chapterRows: readonly ReadingPosition[],
+): ReadingStore {
+  if (!chapterRows.length) return legacy;
+  const bySubject: Record<string, ReadingPosition> = { ...legacy.bySubject };
+  for (const pos of [...chapterRows].reverse()) {
+    const prev = bySubject[pos.subjectId];
+    if (!prev || (pos.updatedAt ?? 0) >= (prev.updatedAt ?? 0)) {
+      bySubject[pos.subjectId] = pos;
+    }
+  }
+  const last = Object.values(bySubject).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))[0];
+  return { bySubject, last };
+}
+
 export function useReadingStore(owner: string | null = null): ReadingStore {
   const legacy = useSyncExternalStore(subscribe, snapshot, () => EMPTY);
   const raw = useSyncExternalStore(subscribe, () => chapterRaw(owner), () => null);
   return useMemo(() => {
-    const rows = locations(raw);
-    if (!rows.length) return legacy;
-    const bySubject = { ...legacy.bySubject };
-    for (const pos of rows.reverse()) bySubject[pos.subjectId] = pos;
-    const last = Object.values(bySubject).sort((a,b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))[0];
-    return { bySubject, last };
-  }, [raw, legacy]);
+    if (owner === null) return EMPTY;
+    return mergeReadingStores(legacy, locations(raw));
+  }, [owner, raw, legacy]);
 }
 
 export function writePosition(pos: ReadingPosition): void {
@@ -154,9 +166,15 @@ export function clearReadingPositions(): void {
   } catch {
     // ignore
   }
+  try {
+    window.sessionStorage.removeItem(schoolSequenceKey);
+  } catch {
+    // ignore
+  }
   cachedRaw = null;
   cachedStore = EMPTY;
   for (const listener of listeners) listener();
+  for (const listener of schoolSequenceListeners) listener();
 }
 
 export function positionFor(
@@ -197,11 +215,21 @@ export function entryHref(store: ReadingStore, subjectId: string): string {
 }
 
 export const schoolSequenceKey = "reading:school:v1";
+const schoolSequenceListeners = new Set<() => void>();
+
+export function subscribeSchoolSequence(listener: () => void): () => void {
+  schoolSequenceListeners.add(listener);
+  return () => {
+    schoolSequenceListeners.delete(listener);
+  };
+}
+
 export function startSchoolSequence(uid: string | null, planId: string | null) {
   try {
     if (!uid || !planId) sessionStorage.removeItem(schoolSequenceKey);
     else sessionStorage.setItem(schoolSequenceKey, JSON.stringify({ uid, planId }));
   } catch { /* 無法儲存時採一般科目順序 */ }
+  for (const listener of schoolSequenceListeners) listener();
 }
 
 type Plan = { id: string; subjectId: string; chapterIds: number[] };
@@ -218,5 +246,6 @@ export function schoolSequence(raw: string | null, uid: string | null, plans: Pl
   } catch { /* 損壞的分頁資料不影響一般閱讀 */ }
   const selected = plan?.chapterIds;
   const order = selected ? ids.filter(i => selected.includes(i)) : ids;
-  return { plan, invalid, next: order[order.indexOf(id) + 1] };
+  const idx = order.indexOf(id);
+  return { plan, invalid, next: idx >= 0 ? order[idx + 1] : undefined };
 }

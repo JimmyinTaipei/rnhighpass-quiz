@@ -1,42 +1,45 @@
 import Link from "next/link";
-import { BookOpen, ListChecks } from "lucide-react";
-import type { ChapterTrend } from "@/lib/content";
+import { BookOpen, LayoutGrid, ListChecks } from "lucide-react";
 import type { Chapter, Subject } from "@/lib/types";
 import {
   chapterPreviewHref,
   type ChapterReadingAccess,
 } from "@/lib/chapter-reading/policy";
 import { subjectGroup } from "@/lib/subject-groups";
-import { MAIN_COUNT_NOTE, questionCountText } from "@/lib/question-sets";
-import { FOCUS, buttonClass } from "@/components/ui/primitives";
-import { cn } from "@/lib/utils";
+import {
+  MAIN_COUNT_NOTE,
+  chapterCardCountText,
+  questionCountText,
+} from "@/lib/question-sets";
+import { buttonClass } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
 import { ContinueSubject } from "./ContinueSubject";
-import { ProgressMeter } from "./ProgressMeter";
+import { ChapterAnsweredCount, ProgressMeter } from "./ProgressMeter";
 
 interface ChapterGridProps {
   subject: Subject;
   chapters: Chapter[];
-  /** 章節 id → 主章題數(規格 A 的 S2) */
+  /** 章節 id → 主章題數（規格 A 的 S2） */
   questionCounts: Map<number, number>;
-  /** 章節 id → 國考趨勢（A-4：歷年／近 5 年主章題數，來自靜態 meta.json） */
-  chapterTrends?: Map<number, ChapterTrend>;
-  /** 章節 id → 伺服器端章節閱讀存取判定（F2：僅管理者 DEV 顯示「預看本章」入口） */
+  /** 章節 id → 伺服器端章節閱讀存取判定（已放行或管理者 DEV 有預覽稿時啟用「讀本章」） */
   readingAccess?: Map<number, ChapterReadingAccess>;
 }
 
 /**
- * 科目總覽 /subjects/[subjectId](2026-12-04 方案 A；A-4 加上各章歷年題數、近 5 年題數、我的作答數與正確率)：
- * 標題右側「繼續讀」(淺色)、「前往刷題」，下面整科進度與章節格。
+ * 科目總覽 /subjects/[subjectId]（R4 版型）：
+ * - 第一行：章號＋章名（左）、學校考試標記（右，有目標時）
+ * - 第二行：本章題數（左）、已答題數（右，有資料時）
+ * - 第三行：左「讀本章」（未放行顯示「看考點」）、右「看考題」，手機與電腦維持相同左右順序
+ * - 整張卡以左鈕作為延伸連結（stretched link，點空白處與章名皆＝讀本章／看考點），右鈕以 relative z-10 獨立可點，
+ *   不巢狀 <a>，鍵盤 Tab 順序為「讀本章（或看考點）→ 看考題」，讀屏只念一次章名。
  *
- * 整頁掛 data-group，所以底下的 subj-* class 會統一解析成該科顏色。
+ * 整頁掛 data-group，底下的 subj-* class 會統一解析成該科顏色。
  */
 export function ChapterGrid({
   subject,
   chapters,
   questionCounts,
-  chapterTrends,
   readingAccess,
 }: ChapterGridProps) {
   const group = subjectGroup(subject);
@@ -72,85 +75,87 @@ export function ChapterGrid({
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {chapters.map((c) => {
           const count = questionCounts.get(c.id) ?? 0;
-          const trend = chapterTrends?.get(c.id);
-          const recent5 = trend?.recent5 ?? null;
-          const recentRangeTitle = trend
-            ? `${trend.recentYears[0]}–${trend.recentYears[1]} 年本章題目`
-            : undefined;
-          const canPreview = readingAccess?.get(c.id)?.canShowPreviewEntry ?? false;
-          const cardBody = (
-            <>
-              {/* 左：章號＋學校考試標記＋章名；右上：歷年／近 5 年題數（上下兩行，靠右） */}
-              <span className="flex items-start justify-between gap-3">
-                <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-meta font-medium text-subj-accent tabular-nums">
-                      {c.chapter_no}
-                    </span>
-                    <SchoolPlanChapterBadge chapterId={c.id} />
-                  </span>
-                  <span className="mt-0.5 block text-ui font-medium text-subj-deep">{c.title}</span>
-                </span>
-                <span className="flex shrink-0 flex-col items-end gap-1 text-meta tabular-nums">
-                  <span
-                    className="rounded-full bg-subj-light px-2 py-0.5 font-medium whitespace-nowrap text-subj-ink"
-                    title={questionCountText("S2", count)}
-                  >
-                    歷年 {count.toLocaleString("zh-TW")} 題
-                  </span>
-                  {recent5 !== null && (
-                    <span className="whitespace-nowrap text-ink-muted" title={recentRangeTitle}>
-                      近 5 年 {recent5.toLocaleString("zh-TW")} 題
-                    </span>
-                  )}
-                </span>
-              </span>
+          const access = readingAccess?.get(c.id);
+          const isPublicReading = access?.publicAvailable ?? false;
+          const isDevPreviewReading = !isPublicReading && (access?.hasPreviewArtifact ?? false);
+          const hasReading = isPublicReading || isDevPreviewReading;
 
-              <ProgressMeter
-                chapterId={c.id}
-                total={count}
-                label={`${c.chapter_no} ${c.title}`}
-                showStats
-              />
-            </>
-          );
-
-          if (canPreview) {
-            return (
-              <div
-                key={c.id}
-                className="relative flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover"
-              >
-                <Link
-                  href={`/chapters/${c.id}`}
-                  className={cn(
-                    "flex flex-col gap-2.5 rounded-card no-underline after:absolute after:inset-0 after:rounded-card after:content-['']",
-                    FOCUS,
-                  )}
-                >
-                  {cardBody}
-                </Link>
-                <div className="relative z-10 flex items-center justify-end border-t border-line pt-2">
-                  <Link
-                    href={chapterPreviewHref(c.id)}
-                    className={buttonClass({ variant: "soft", size: "md" })}
-                    title="管理者 DEV 預看本章閱讀稿（不記錄任何操作）"
-                  >
-                    <BookOpen size={14} aria-hidden /> 預看本章
-                  </Link>
-                </div>
-              </div>
-            );
-          }
+          const readLabel = hasReading ? "讀本章" : "看考點";
+          const readHref = isDevPreviewReading ? chapterPreviewHref(c.id) : `/chapters/${c.id}`;
+          const quizHref = `/chapters/${c.id}?view=quiz`;
+          const headingId = `chapter-card-title-${c.id}`;
+          const ReadIcon = hasReading ? BookOpen : LayoutGrid;
+          const primaryLinkClass = buttonClass({
+            variant: hasReading ? "soft" : "gray",
+            size: "md",
+            className: "static after:inset-0 after:rounded-card",
+          });
 
           return (
-            <Link
+            <article
               key={c.id}
-              href={`/chapters/${c.id}`}
-              className="flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors hover:bg-hover active:opacity-70"
+              aria-labelledby={headingId}
+              data-chapter-card={c.id}
+              data-reading-ready={hasReading ? "true" : "false"}
+              className="relative isolate flex flex-col gap-2.5 rounded-card border border-line bg-card p-4 transition-colors duration-(--dur-fast) hover:bg-hover"
             >
-              {cardBody}
-            </Link>
+              {/* 第一行：章號＋章名（左）、考試標記（右，有學校目標時） */}
+              <div className="flex items-start justify-between gap-2">
+                <h2 id={headingId} className="flex min-w-0 flex-1 items-baseline gap-2">
+                  <span className="shrink-0 text-meta font-semibold text-subj-accent tabular-nums">
+                    {c.chapter_no}
+                  </span>
+                  <span className="min-w-0 text-ui font-semibold text-ink-strong">
+                    {c.title}
+                  </span>
+                </h2>
+                <SchoolPlanChapterBadge chapterId={c.id} />
+              </div>
+
+              {/* 第二行：本章題數（左）、已答題數（右，有資料時） */}
+              <div className="flex items-baseline justify-between gap-2 text-meta text-ink-muted tabular-nums">
+                <span title={questionCountText("S2", count)}>
+                  {chapterCardCountText(count)}
+                </span>
+                <ChapterAnsweredCount chapterId={c.id} total={count} />
+              </div>
+
+              {/* 第三行：左「讀本章」（未放行改「看考點」）、右「看考題」，手機與電腦固定左右順序 */}
+              <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+                {isDevPreviewReading ? (
+                  <a
+                    href={readHref}
+                    aria-describedby={headingId}
+                    className={primaryLinkClass}
+                  >
+                    <ReadIcon size={14} aria-hidden />
+                    {readLabel}
+                  </a>
+                ) : (
+                  <Link
+                    href={readHref}
+                    aria-describedby={headingId}
+                    className={primaryLinkClass}
+                  >
+                    <ReadIcon size={14} aria-hidden />
+                    {readLabel}
+                  </Link>
+                )}
+
+                <Link
+                  href={quizHref}
+                  aria-describedby={headingId}
+                  className={buttonClass({
+                    variant: "gray",
+                    size: "md",
+                    className: "z-10",
+                  })}
+                >
+                  <ListChecks size={14} aria-hidden />
+                  看考題
+                </Link>
+              </div>
+            </article>
           );
         })}
       </div>

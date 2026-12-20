@@ -17,8 +17,17 @@ interface TopicTreeProps {
   onNavigate?: () => void;
 }
 
-/** ReadingSidebar 提供：@tree 是平行路由 slot，拿不到 props，讀到哪一節與關抽屜走 context */
-export const TopicNavContext = createContext<{ activeId: number | null; onNavigate?: () => void }>({ activeId: null });
+/** ReadingSidebar 提供：@tree 是平行路由 slot，拿不到 props，讀到哪一節與關抽屜走 context（LOC-6 分模式：舊版數字 topicId，正文 data-cr-section／data-cr-item 字串鍵） */
+export const TopicNavContext = createContext<{
+  activeId: number | null;
+  activeSectionKey: string | null;
+  activeItemId: string | null;
+  onNavigate?: () => void;
+}>({
+  activeId: null,
+  activeSectionKey: null,
+  activeItemId: null,
+});
 
 /**
  * 章節頁左側目錄的節點樹(2026-12-04 改成跟知識頁目錄同一個樣子)：

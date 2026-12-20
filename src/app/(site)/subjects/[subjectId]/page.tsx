@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getChapters,
-  getChapterTrendsByIds,
   getQuestionCountsByChapter,
   getSubject,
 } from "@/lib/data";
@@ -41,9 +40,8 @@ export default async function SubjectPage(props: PageProps<"/subjects/[subjectId
   const chapters = await getChapters(subjectId);
   if (chapters.length === 0) notFound();
   const chapterIds = chapters.map((c) => c.id);
-  const [counts, chapterTrends, readingAccess] = await Promise.all([
+  const [counts, readingAccess] = await Promise.all([
     getQuestionCountsByChapter(chapterIds),
-    getChapterTrendsByIds(chapterIds),
     getChapterReadingAccessMap(chapterIds),
   ]);
 
@@ -52,7 +50,6 @@ export default async function SubjectPage(props: PageProps<"/subjects/[subjectId
       subject={subject}
       chapters={chapters}
       questionCounts={counts}
-      chapterTrends={chapterTrends}
       readingAccess={readingAccess}
     />
   );

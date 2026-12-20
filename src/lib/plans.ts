@@ -1020,10 +1020,21 @@ export function computeSchoolPlanAnalytics(
   };
 }
 
-export function schoolChapterReadingHref(chapterId: number, scope: Pick<SchoolPlanScope, "from" | "to">) {
+/** 學校考試單章「讀重點」連結（LOC-5：指定端點照帶，明選全部帶頭尾，兩端皆 null 跟隨全域才省略） */
+export function schoolChapterReadingHref(
+  chapterId: number,
+  scope: Pick<SchoolPlanScope, "from" | "to">,
+  opts?: { explicitAll?: boolean; sittings?: readonly string[] },
+): string {
   const qs = new URLSearchParams({ view: "map" });
-  if (scope.from) qs.set("from", scope.from);
-  if (scope.to) qs.set("to", scope.to);
+  if (opts?.explicitAll) {
+    const full = allSittingsRange(opts.sittings ?? ALL_SITTINGS);
+    if (full.from) qs.set("from", full.from);
+    if (full.to) qs.set("to", full.to);
+  } else if (!isSchoolScopeFollowGlobal(scope)) {
+    if (scope.from) qs.set("from", scope.from);
+    if (scope.to) qs.set("to", scope.to);
+  }
   return `/chapters/${chapterId}?${qs}`;
 }
 

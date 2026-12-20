@@ -50,7 +50,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   const chapter = chapters.find((c) => c.id === currentChapterId);
   const subject = subjects.find((s) => s.id === chapter?.subject_id);
   const currentChapterLabel = chapter ? `${chapter.chapter_no} ${chapter.title}` : "";
-  const activeId = useTopicScrollSpy(pathname);
+  const { activeId, activeSectionKey, activeItemId } = useTopicScrollSpy(pathname);
 
   // 返回鍵：有站內上一頁就回上一頁（例：從詳解的「也出現在其他章節」點進來，回那一題）；沒有才去該科的科目頁（12-10 使用者選定）。換章用取代，不累積紀錄
   useRegisterBackOverride(
@@ -68,7 +68,10 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   }, [chapters, questionCounts, subject]);
 
   const closeDrawer = useCallback(() => setDrawer(false), []);
-  const navValue = useMemo(() => ({ activeId, onNavigate: closeDrawer }), [activeId, closeDrawer]);
+  const navValue = useMemo(
+    () => ({ activeId, activeSectionKey, activeItemId, onNavigate: closeDrawer }),
+    [activeId, activeSectionKey, activeItemId, closeDrawer],
+  );
 
   if (!chapter || !subject) return null;
 
@@ -126,30 +129,70 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 }
 
 /**
- * 讀到哪一節：最後一個捲過視窗上緣(140px)、而且看得到的小節(同知識頁的規則)。
- * 小節是 <details data-topic id="topic-N">，收合的父節底下的子節 offsetParent 是 null，不算。
+ * 讀到哪一節（LOC-6 分模式）：
+ * - 章節閱讀正文：以 [data-cr-section] 與 [data-cr-item] 追蹤字串鍵（支援零題節與無獨立 topicId 節）
+ * - 舊版考點／題目：保留數字 topicId，收合父節底下的子節 offsetParent 是 null，不算
  */
-function useTopicScrollSpy(pathname: string): number | null {
-  const [activeId, setActiveId] = useState<number | null>(null);
+function useTopicScrollSpy(pathname: string): {
+  activeId: number | null;
+  activeSectionKey: string | null;
+  activeItemId: string | null;
+} {
+  const [state, setState] = useState<{
+    activeId: number | null;
+    activeSectionKey: string | null;
+    activeItemId: string | null;
+  }>({ activeId: null, activeSectionKey: null, activeItemId: null });
+
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const reading = document.querySelectorAll<HTMLElement>("[data-reading-topic]");
+      const crSections = document.querySelectorAll<HTMLElement>("[data-cr-section]");
+      if (crSections.length > 0) {
+        let currentSection: HTMLElement | null = null;
+        for (const el of crSections) {
+          if (el.getBoundingClientRect().top > 140) break;
+          if (el.offsetParent !== null) currentSection = el;
+        }
+        let currentItem: HTMLElement | null = null;
+        for (const el of document.querySelectorAll<HTMLElement>("[data-cr-item]")) {
+          if (el.getBoundingClientRect().top > 140) break;
+          if (el.offsetParent !== null) currentItem = el;
+        }
+        const activeSectionKey = currentSection?.dataset.crSection ?? null;
+        const activeItemId = currentItem?.dataset.crItem ?? null;
+        const rawTopic = currentSection?.dataset.readingTopic;
+        const activeId = rawTopic && /^\d+$/.test(rawTopic) ? Number(rawTopic) : null;
+        setState((prev) =>
+          prev.activeId === activeId &&
+          prev.activeSectionKey === activeSectionKey &&
+          prev.activeItemId === activeItemId
+            ? prev
+            : { activeId, activeSectionKey, activeItemId },
+        );
+        return;
+      }
+
       const topicNodes = document.querySelectorAll<HTMLElement>("details[data-topic][id^='topic-']");
       const mapNodes = topicNodes.length
         ? null
         : document.querySelectorAll<HTMLElement>("section[data-map-topic][id^='map-']");
-      const nodes = reading.length ? reading : mapNodes ?? topicNodes;
+      const nodes = mapNodes ?? topicNodes;
       const prefix = mapNodes ? "map-" : "topic-";
       let current: string | null = null;
       for (const el of nodes) {
         if (el.getBoundingClientRect().top > 140) break;
-        if (el.offsetParent !== null) current = el.dataset.readingTopic ? prefix + el.dataset.readingTopic : el.id;
+        if (el.offsetParent !== null) current = el.id;
       }
       // 還沒捲過任何一節時反白第一節(同知識頁)
-      current ??= reading.length ? null : nodes[0]?.id ?? null;
-      setActiveId(current ? Number(current.slice(prefix.length)) : null);
+      current ??= nodes[0]?.id ?? null;
+      const activeId = current ? Number(current.slice(prefix.length)) : null;
+      setState((prev) =>
+        prev.activeId === activeId && prev.activeSectionKey === null && prev.activeItemId === null
+          ? prev
+          : { activeId, activeSectionKey: null, activeItemId: null },
+      );
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -168,7 +211,7 @@ function useTopicScrollSpy(pathname: string): number | null {
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
-  return activeId;
+  return state;
 }
 
 /** /chapters/123 或 /chapters/123/quiz -> 123 */
