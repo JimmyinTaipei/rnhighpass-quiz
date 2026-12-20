@@ -129,6 +129,7 @@ function buildJobs(opts) {
       clearLs: item.clearLs ?? opts.clearLs,
       ls: item.ls ?? opts.ls,
       click: item.click ?? null,
+      roundTrip: item.roundTrip ?? null,
       evalBefore: item.evalBefore ?? null,
       evalOnLoad: item.evalOnLoad ?? null,
       evalAfter: item.evalAfter ?? null,
@@ -345,6 +346,21 @@ async function main() {
         await new Promise((r) => setTimeout(r, 400));
       }
 
+      if (job.roundTrip) {
+        // 真正跨文件後再按上一頁，等頁面載入和錨點展開完成。
+        const until = async (expression) => {
+          for (let i = 0; i < 100; i++) {
+            await new Promise(r => setTimeout(r, 100));
+            if (await cdp.evalJs(expression).catch(() => false)) return;
+          }
+          throw new Error("往返等待逾時 " + expression);
+        };
+        await cdp.evalJs(`document.querySelector(${JSON.stringify(job.roundTrip.click)}).click()`);
+        await until(job.roundTrip.arrived);
+        await cdp.evalJs("history.back()");
+        await until(job.roundTrip.returned);
+        await new Promise(r => setTimeout(r, job.wait));
+      }
       if (onLoad) await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: onLoad.identifier });
 
       let evalOutput = null;

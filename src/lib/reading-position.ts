@@ -136,7 +136,7 @@ export function lastPosition(store: ReadingStore): ReadingPosition | null {
 
 export function chapterHref(pos: ReadingPosition): string {
   return pos.topicId
-    ? `/chapters/${pos.chapterId}#topic-${pos.topicId}`
+    ? `/chapters/${pos.chapterId}?view=quiz#topic-${pos.topicId}`
     : `/chapters/${pos.chapterId}`;
 }
 

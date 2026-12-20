@@ -1,5 +1,6 @@
 "use client";
 
+import { useChapterPaused } from "@/components/reading/ChapterBoundary";
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePagePathname } from "@/lib/use-page-pathname";
@@ -74,6 +75,7 @@ interface AppSidebarProps {
 /** lg 以上可切換圖示列和展開側欄，閱讀與一般頁分開記憶。 */
 export function AppSidebar({ account }: AppSidebarProps) {
   const pathname = usePagePathname();
+  const paused = useChapterPaused();
   const { admin, devMode, userId } = useViewer();
   const counts = useReviewCounts(admin && devMode ? userId : null, pathname);
   const reading = isReadingPath(pathname);
@@ -81,11 +83,12 @@ export function AppSidebar({ account }: AppSidebarProps) {
   const [prefs, setPrefs] = useState<Record<string, boolean | null>>({ reading: null, normal: null });
   // localStorage 在 SSR 讀不到，hydration 後再套用使用者的選擇
   useEffect(() => {
+    if (paused) return;
     const frame = requestAnimationFrame(() =>
       setPrefs({ reading: readPref("reading"), normal: readPref("normal") }),
     );
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [paused]);
 
   // 換頁就清除樂觀高亮
   const [lastPath, setLastPath] = useState(pathname);
@@ -117,7 +120,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
 
   const toggle = () => {
     const next = !(userPref ?? !reading);
-    writePref(kind, next);
+    if (!paused) writePref(kind, next);
     setPrefs(p => ({ ...p, [kind]: next }));
   };
 

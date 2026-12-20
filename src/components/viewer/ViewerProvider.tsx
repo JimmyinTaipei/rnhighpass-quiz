@@ -1,5 +1,6 @@
 "use client";
 
+import { useChapterPaused } from "@/components/reading/ChapterBoundary";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import {
   broadcastActiveUid,
@@ -112,6 +113,7 @@ const VISIBILITY_REFRESH_COOLDOWN_MS = 60_000;
  * - 私人頁監聽 pageshow（event.persisted），從 bfcache 回到頁面時核對 /api/me，UID 不符即重載
  */
 export function ViewerProvider({ children }: { children: React.ReactNode }) {
+  const paused = useChapterPaused();
   const [viewer, setViewer] = useState<Viewer>(anonymous);
   const [loading, setLoading] = useState(true);
   const lastFetchAtRef = useRef(0);
@@ -201,6 +203,7 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
+    if (paused) return;
     let active = true;
     lastFetchAtRef.current = Date.now();
     void fetchViewer().then((next) => {
@@ -214,10 +217,11 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
     };
-  }, [applyFetchedViewer, applyUnavailableViewer]);
+  }, [paused, applyFetchedViewer, applyUnavailableViewer]);
 
   // 監聽其他分頁的登出／換帳號通知（BroadcastChannel，不支援時退回 storage event）
   useEffect(() => {
+    if (paused) return;
     return subscribeAuthSync((msg) => {
       const prevUid = currentUidRef.current;
       const pathname = window.location.pathname;
@@ -256,10 +260,11 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
         clearTabActivityOnAccountChange();
       }
     });
-  }, [handleUidTransition, refresh]);
+  }, [paused, handleUidTransition, refresh]);
 
   // 私人頁從瀏覽器上一頁快取（bfcache）回復時核對 /api/me，UID 不一致立即重載
   useEffect(() => {
+    if (paused) return;
     const onPageShow = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
       if (!isPrivatePagePath(window.location.pathname)) return;
@@ -280,10 +285,11 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("pageshow", onPageShow);
     return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+  }, [paused]);
 
   // 只有已登入時才載入 Supabase 客戶端監聽 auth 狀態變化，避免未登入首屏多載 250KB JS
   useEffect(() => {
+    if (paused) return;
     if (!viewer.loggedIn) return;
     let active = true;
     let unsubscribe: (() => void) | undefined;
@@ -298,10 +304,11 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
       active = false;
       unsubscribe?.();
     };
-  }, [viewer.loggedIn, refresh]);
+  }, [paused, viewer.loggedIn, refresh]);
 
   // 只在未登入時監聽切回分頁（接住在別的分頁登入的狀態），並節流 60 秒；已登入者由 onAuthStateChange 負責
   useEffect(() => {
+    if (paused) return;
     if (loading || viewer.loggedIn) return;
     const onVisible = () => {
       if (document.visibilityState !== "visible") return;
@@ -312,9 +319,9 @@ export function ViewerProvider({ children }: { children: React.ReactNode }) {
     return () => {
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [loading, viewer.loggedIn, refresh]);
+  }, [paused, loading, viewer.loggedIn, refresh]);
 
-  return <ViewerContext.Provider value={{ ...viewer, loading, refresh }}>{children}</ViewerContext.Provider>;
+  return <ViewerContext.Provider value={paused ? { ...anonymous, loading: true, refresh: async () => {} } : { ...viewer, loading, refresh }}>{children}</ViewerContext.Provider>;
 }
 
 export function useViewer() {

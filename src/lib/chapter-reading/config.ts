@@ -2,5 +2,6 @@
 // 公開清單隨 Worker 版本發布，撤章要重新發布。DEV 預看另需驗證管理員身分
 export const CHAPTER_READING_PUBLIC = false;
 export const CHAPTER_READING_DEV = true;
-// R2 正文 renderer 尚未實作前維持 false，確保任何章都回到現有舊版畫面
+// 預覽與公開分開放行，私稿只有通過管理者驗證後才能載入。
+export const CHAPTER_READING_DEV_RENDERER_READY = true;
 export const CHAPTER_READING_RENDERER_READY = false;

@@ -8,7 +8,7 @@ import { ChapterPicker } from "./ChapterPicker";
 import { TopicNavContext } from "./TopicTree";
 import { FOCUS } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
-import { writePosition } from "@/lib/reading-position";
+import { useChapterPaused } from "./ChapterBoundary";
 import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
 import type { Chapter, Subject } from "@/lib/types";
@@ -57,16 +57,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
     subject ? { href: `/subjects/${encodeURIComponent(subject.id)}`, label: `${subject.name}全部章節` } : null,
   );
 
-  useEffect(() => {
-    if (!chapter || !subject) return;
-    // DATA-2：DEV 預看章節稿時不寫入本機續讀位置
-    if (new URLSearchParams(window.location.search).get("previewReading") === "1") return;
-    writePosition({
-      subjectId: subject.id,
-      chapterId: chapter.id,
-      label: `${subject.name} ${currentChapterLabel}`,
-    });
-  }, [subject, chapter, currentChapterLabel]);
+  const paused = useChapterPaused();
 
   const subjectChapters = useMemo(() => {
     if (!subject) return [];
@@ -83,7 +74,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
 
   // 放大鏡＋章名選單：放在捲動區外面（電腦版在 nav 上面、手機在抽屜標題下面），
   // 選單展開時只有它自己一條捲軸，不會撐大目錄的捲動範圍（批次 33a-1）
-  const picker = (
+  const picker = paused ? <p className="px-2 py-2 font-semibold text-subj-ink">{currentChapterLabel}</p> : (
     <div className="flex items-start gap-1.5">
       {/* 21b #9：放大鏡在章名下拉鈕左邊；展開／收合兩顆鈕移回內容區 */}
       <Link
@@ -144,19 +135,20 @@ function useTopicScrollSpy(pathname: string): number | null {
     let frame = 0;
     const update = () => {
       frame = 0;
+      const reading = document.querySelectorAll<HTMLElement>("[data-reading-topic]");
       const topicNodes = document.querySelectorAll<HTMLElement>("details[data-topic][id^='topic-']");
       const mapNodes = topicNodes.length
         ? null
         : document.querySelectorAll<HTMLElement>("section[data-map-topic][id^='map-']");
-      const nodes = mapNodes ?? topicNodes;
+      const nodes = reading.length ? reading : mapNodes ?? topicNodes;
       const prefix = mapNodes ? "map-" : "topic-";
       let current: string | null = null;
       for (const el of nodes) {
         if (el.getBoundingClientRect().top > 140) break;
-        if (el.offsetParent !== null) current = el.id;
+        if (el.offsetParent !== null) current = el.dataset.readingTopic ? prefix + el.dataset.readingTopic : el.id;
       }
       // 還沒捲過任何一節時反白第一節(同知識頁)
-      current ??= nodes[0]?.id ?? null;
+      current ??= reading.length ? null : nodes[0]?.id ?? null;
       setActiveId(current ? Number(current.slice(prefix.length)) : null);
     };
     const onScroll = () => {

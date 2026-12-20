@@ -35,7 +35,7 @@ export function ExamPresence({ slug, stats, links }: ExamPresenceProps) {
         path,
         count: p.count,
         total: p.total,
-        href: link ? `/chapters/${link.chapterId}${link.topicId ? `#topic-${link.topicId}` : ""}` : null,
+        href: link ? `/chapters/${link.chapterId}${link.topicId ? `?view=quiz#topic-${link.topicId}` : ""}` : null,
       };
     });
 

@@ -1,3 +1,4 @@
+import { staticSource } from "@/lib/content/static-source";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,17 +14,16 @@ import { TopicHashOpener } from "@/components/reading/ReadingControls";
 import { numberTopics } from "@/lib/topic-number";
 import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
-import { RestoreOnBack } from "@/components/reading/RestoreOnBack";
+import { ChapterReader } from "@/components/reading/ChapterReader";
+import { previewScope, readChunk, readDraft, scopeQuery } from "@/lib/chapter-reading/preview";
+import { ChapterPosition, RestoreOnBack } from "@/components/reading/RestoreOnBack";
 import {
-  getAllChapterQuestionCounts,
-  getChapter,
   getChapterTrend,
   getCurrentUser,
   getDiseaseTagsForQuestions,
   getOtherChaptersForQuestions,
   getQuestionsByIds,
   getQuestionsByTopicIds,
-  getSubject,
   getTableChapterCounts,
   getTablesForQuestions,
   getTopics,
@@ -50,11 +50,11 @@ export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">
   const { chapterId } = await props.params;
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) notFound();
-  const chapter = await getChapter(chapterIdNum);
+  const chapter = await staticSource.getChapter(chapterIdNum);
   if (!chapter) notFound();
   const [subject, counts] = await Promise.all([
-    getSubject(chapter.subject_id),
-    getAllChapterQuestionCounts(),
+    staticSource.getSubject(chapter.subject_id),
+    staticSource.getAllChapterQuestionCounts(),
   ]);
   const label = `${subject ? `${subject.name} ` : ""}${chapter.chapter_no} ${chapter.title}`;
   const count = counts.get(chapter.id) ?? 0;
@@ -73,19 +73,40 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const chapterIdNum = Number(chapterId);
   if (!Number.isInteger(chapterIdNum)) notFound();
 
-  const chapter = await getChapter(chapterIdNum);
+  const chapter = await staticSource.getChapter(chapterIdNum);
   if (!chapter) notFound();
 
   // 側邊欄(科目切換 + Ch 列表 + 節點樹)在 chapters/layout.tsx 與 @tree slot，
   // 這一頁只負責右欄內容，所以不再查 subjects / siblingChapters / 章節計數。
   // 存取判定集中在 getChapterReadingAccess（同請求與 @tree 共用快取；無 devmode cookie 不查 admins 表）。
   const [subject, readingAccess] = await Promise.all([
-    getSubject(chapter.subject_id),
+    staticSource.getSubject(chapter.subject_id),
     getChapterReadingAccess(chapterIdNum),
   ]);
   const routeDecision = resolveChapterReadingRoute(readingAccess, searchParams);
   const mapData = chapterMapFor(chapter.full_title);
   const group = subject ? subjectGroup(subject) : undefined;
+
+  if (routeDecision.mode === "dev_preview_ready" && routeDecision.disablePersonalWrites) {
+    const scope = await previewScope(chapterIdNum, searchParams);
+    const first = scope && await readChunk(scope.manifest, scope.manifest.sections[0].group);
+    if (scope && first) {
+      const { manifest, filter, sittings, globalScope, source } = scope;
+      const groups = manifest.sections.filter(s => !s.parent);
+      const main = groups.flatMap(s => s.main).length;
+      const cross = groups.flatMap(s => s.cross).length;
+      const query = scopeQuery(filter);
+      return <div data-group={group}>
+        <ChapterReader key={manifest.sourceDigest + query} manifest={manifest} first={first}
+          title={chapter.chapter_no + " " + chapter.title} query={query}>
+          <SittingFilterBar sittings={sittings} shown={main + cross}
+            label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
+            effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
+            isNarrowed={isScopeNarrowerThan(filter, sittings)} />
+        </ChapterReader>
+      </div>;
+    }
+  }
 
   if (routeDecision.isPreviewActive) {
     return (
@@ -124,7 +145,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
             action={
               <>
                 {mapData && (
-                  <LinkButton href={`/chapters/${chapter.id}?view=map`} variant="gray">
+                  <LinkButton href={`/chapters/${chapter.id}?view=map&legacy=1`} variant="gray">
                     看考點總覽
                   </LinkButton>
                 )}
@@ -211,19 +232,26 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
 
   const topicKnowledge = topicKnowledgeFor(chapter.full_title);
   const defaultView = mapData?.fullyCovered ? "map" : "quiz";
-  const view = parseViewMode(
+  const view = searchParams.reveal === "1" && !searchParams.view ? "quiz" : parseViewMode(
     typeof searchParams.view === "string" ? searchParams.view : undefined,
     defaultView,
   );
   const reveal = searchParams.reveal === "1";
+  const origin = view === "quiz" && readingAccess.hasPreviewArtifact && typeof searchParams.readFrom === "string"
+    ? (await readDraft(chapter.id))?.sections.find(s => String(s.topicId) === searchParams.readFrom)
+    : undefined;
 
   return (
     <RestoreOnBack
       key={`${chapterId}|${view}|${reveal}|${sittingFilter.from}|${sittingFilter.to}`}
       path={`/chapters/${chapterId}`}
       data-group={group}
+      data-legacy-chapter={chapterId}
       className="min-w-0"
     >
+      {subject && <ChapterPosition subjectId={subject.id} chapterId={chapter.id} label={`${subject.name} ${chapter.chapter_no} ${chapter.title}`} />}
+      {origin && <a className="mb-4 inline-flex text-ui font-semibold text-subj-deep hover:underline"
+        href={`/chapters/${chapter.id}?view=map&${scopeQuery(sittingFilter)}#${origin.id}-questions`}>← 回到{origin.title}</a>}
       <ChapterActionsProvider
         chapterId={chapter.id}
         hasMain={questions.length > 0}

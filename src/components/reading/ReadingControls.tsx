@@ -33,8 +33,17 @@ export function openTopic(id: string, smooth = false) {
 export function TopicHashOpener() {
   useEffect(() => {
     const openTarget = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      if (id) openTopic(id);
+      let id: string;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      if (!id) return;
+      const params = new URLSearchParams(location.search);
+      if (params.get("xchap") === "1" && /^topic-\d+$/.test(id)) {
+        document.getElementById(id)?.querySelectorAll<HTMLDetailsElement>('details[id$="-cross"]').forEach(cross => {
+          for (let el: HTMLElement | null = cross; el; el = el.parentElement)
+            if (el instanceof HTMLDetailsElement) el.open = true;
+        });
+      }
+      openTopic(id);
     };
     openTarget();
     const raf = requestAnimationFrame(openTarget);

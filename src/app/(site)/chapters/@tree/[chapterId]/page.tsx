@@ -1,3 +1,6 @@
+import { staticSource } from "@/lib/content/static-source";
+import { ReadingContents } from "@/components/reading/ChapterReader";
+import { previewScope } from "@/lib/chapter-reading/preview";
 import { TopicTree } from "@/components/reading/TopicTree";
 import {
   getChapterReadingAccess,
@@ -5,7 +8,6 @@ import {
 } from "@/lib/chapter-reading/access";
 import { crossIdsByTopic } from "@/lib/cross-placement";
 import {
-  getChapter,
   getQuestionRefsByTopicIds,
   getTopics,
 } from "@/lib/data";
@@ -35,13 +37,17 @@ export default async function ChapterTreeSlot(
   if (!Number.isInteger(chapterIdNum)) return null;
 
   const [chapter, globalScope, readingAccess] = await Promise.all([
-    getChapter(chapterIdNum),
+    staticSource.getChapter(chapterIdNum),
     getGlobalScope(),
     getChapterReadingAccess(chapterIdNum),
   ]);
   if (!chapter) return null;
 
   const routeDecision = resolveChapterReadingRoute(readingAccess, searchParams);
+  if (routeDecision.mode === "dev_preview_ready" && routeDecision.disablePersonalWrites) {
+    const scope = await previewScope(chapterIdNum, searchParams);
+    if (scope) return <ReadingContents sections={scope.manifest.sections} />;
+  }
   if (routeDecision.isPreviewActive) {
     return (
       <p data-chapter-reading-preview-tree="empty" className="px-2 py-1.5 text-meta text-ink-muted">

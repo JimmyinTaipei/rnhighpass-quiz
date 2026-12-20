@@ -4,6 +4,7 @@ import { isInvalidDynamicRoute } from '@/lib/route-validation'
 import { legacyMistakesRedirect } from '@/lib/routes'
 import { isMockOnly } from '@/lib/site-mode'
 import { redirectFromProxy } from '@/lib/site-redirect'
+import { PREVIEW_CACHE } from '@/lib/chapter-reading/policy'
 import { mergedKnowledgeTableRedirect } from '@/lib/table-pairs'
 
 const PROXY_AUTH_TIMEOUT_MS = 3500
@@ -118,6 +119,18 @@ async function handleProxy(request: NextRequest): Promise<NextResponse> {
       return NextResponse.rewrite(new URL('/__not-found', request.url))
     }
     return NextResponse.next({ request })
+  }
+
+  // 只收緊快取，頁面、slot、分段各自驗權。預覽請求不刷新 session。
+  const api = pathname.startsWith('/api/chapter-reading/')
+  const candidate = /^\/chapters\/\d+\/?$/.test(pathname) &&
+    (request.cookies.get('devmode')?.value === '1' || request.nextUrl.searchParams.has('previewReading')) &&
+    request.nextUrl.searchParams.get('view') !== 'quiz' && request.nextUrl.searchParams.get('legacy') !== '1'
+  if (api || candidate) {
+    const response = !api && await isInvalidDynamicRoute(pathname)
+      ? NextResponse.rewrite(new URL('/__not-found', request.url)) : NextResponse.next()
+    response.headers.set('Cache-Control', PREVIEW_CACHE)
+    return response
   }
 
   // 已合併的知識頁表格網址 `/tables/knowledge/<kb-…>` 307 轉到比較表正式頁 `/tables/<tbl_…>`（公開頁，免先打一次 Supabase）

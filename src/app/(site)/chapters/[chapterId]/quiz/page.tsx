@@ -117,7 +117,11 @@ export default async function ChapterQuizPage(
     ? allOrderedQuestions.filter((q) => matchesSitting(q, sittingFilter))
     : allOrderedQuestions;
 
-  const chapterHref = `/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`;
+  const reviewParams = new URLSearchParams({ view: "quiz" });
+  if (sittingFilter.from) reviewParams.set("from", sittingFilter.from);
+  if (sittingFilter.to) reviewParams.set("to", sittingFilter.to);
+  if (withCross) reviewParams.set("xchap", "1");
+  const chapterHref = `/chapters/${chapter.id}${scopeTopic ? `?${reviewParams}#topic-${scopeTopic.id}` : ""}`;
   const reviewHref =
     returnParam === "plan-national"
       ? "/plan?tab=national"

@@ -1,5 +1,6 @@
 'use client'
 
+import { useChapterPaused } from "@/components/reading/ChapterBoundary"
 import { useViewer } from '@/components/viewer/ViewerProvider'
 import { DevToggle } from '@/components/admin/DevToggle'
 import { Skeleton } from '@/components/ui/Skeleton'
@@ -13,6 +14,7 @@ import { GoogleLoginButton } from './GoogleLoginButton'
 export function UserStatus({ variant = 'sidebar' }: { variant?: 'sidebar' | 'mobile' }) {
   const viewer = useViewer()
 
+  if (useChapterPaused()) return null
   if (viewer.loading) {
     return variant === 'mobile' ? null : <Skeleton className="h-9 w-full rounded-btn" />
   }

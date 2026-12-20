@@ -94,7 +94,7 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
           scopeLabel={`${subject?.name ?? ""} / ${chapter.chapter_no} ${chapter.title}${
             scopeTopic ? ` / ${scopeTopic.heading_text}` : ""
           }`}
-          reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
+          reviewHref={`/chapters/${chapter.id}${scopeTopic ? `?view=quiz#topic-${scopeTopic.id}` : ""}`}
           reviewLabel="回到本章"
         />
       ) : (
@@ -107,7 +107,7 @@ export default async function DevQuizPreviewPage(props: PageProps<"/dev/quiz">) 
           isLoggedIn={demoLogin}
           userId={demoLogin ? "dev-demo" : undefined}
           previewMode={previewParam}
-          reviewHref={`/chapters/${chapter.id}${scopeTopic ? `#topic-${scopeTopic.id}` : ""}`}
+          reviewHref={`/chapters/${chapter.id}${scopeTopic ? `?view=quiz#topic-${scopeTopic.id}` : ""}`}
           reviewLabel="回到本章"
           initialIndex={initialIndex}
           resumeSession={devResumeSession}

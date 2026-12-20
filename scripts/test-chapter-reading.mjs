@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { computeBuildId } from "./build-id.mjs";
+import { build } from "./build-chapter-reading.mjs";
+import { compile, catalogue } from "./lib/chapter-sources.mjs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -20,7 +24,7 @@ const draft = {
   }],
 };
 
-function run(approved = list, file = draft, artifact = manifest) {
+function run(approved = list, file = draft, artifact = manifest, scenario) {
   const root = mkdtempSync(join(tmpdir(), "chapter-reading-"));
   function write(path, data) {
     if (data === null) return;
@@ -29,12 +33,32 @@ function run(approved = list, file = draft, artifact = manifest) {
     writeFileSync(target, typeof data === "string" ? data : JSON.stringify(data));
   }
   try {
-    write("public/content-data/meta.json", {
-      chapters: [{ id: 1, subject_id: "test" }], topics: [{ chapter_id: 1, natural_key: "sample" }],
-    });
+    const chapter = { id: 1, subject_id: "test", full_title: "sample" };
+    const topics = [{ id: 12, chapter_id: 1, parent_topic_id: null, natural_key: "sample" }];
+    const meta = { chapters: [chapter], topics };
+    const bank = { chapter_id: 1, topics, questions: [{ id: "115-1_FA_001", topic_id: 12, stem: "test" }], cross_questions: [] };
+    const article = { slug: "sample", title: "sample", sections: [
+      { id: "one", title: "one", children: [], content: { type: "root", children: [] } },
+    ] };
+    write("public/content-data/meta.json", meta);
+    write("public/content-data/chapters/1.json", bank);
+    write("src/data/knowledge/chapter-outline.json", { chapters: [
+      { fullTitle: "sample", subjectId: "test", count: 1, topics: [{ title: "sample", children: [] }] },
+    ] });
+    write("src/data/cross-placement.json", {});
+    write("public/knowledge-data/table-index.json", {});
+    write("public/knowledge-data/articles/sample.json", article);
+    write("public/content-data/tables.json", { tables: [] });
+    write("src/data/table-pairs.json", {});
     write("content/chapter-reading/approved.json", approved);
-    write("content/chapter-reading/test/1.json", file);
-    write("public/chapter-reading/1/test-1/manifest.json", artifact);
+    write("content/chapter-reading/preview.json", empty);
+    const folder = join(root, "content/chapter-reading/test");
+    const out = compile({ ...draft, status: "draft" }, chapter, folder, catalogue(root, meta));
+    const signed = { ...file, sourceDigest: file?.sourceDigest === "fixture" ? out.manifest.sourceDigest : file?.sourceDigest };
+    write("content/chapter-reading/test/1.json", file && signed);
+    write("public/chapter-reading/1/test-1/manifest.json", artifact && { ...out.manifest, ...artifact });
+    if (artifact) write("public/chapter-reading/1/test-1/one.json", out.chunks.one);
+    if (scenario) return scenario({ root, write, bank, article, signed });
     return checkChapterReading(root);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -79,3 +103,72 @@ for (const [name, pattern, ...args] of [
 ]) {
   test(name, () => assert.throws(() => run(...args), pattern));
 }
+
+for (const [name, edit, error] of [
+  ["遺失零題節", ({ write }) => write("src/data/knowledge/chapter-outline.json", { chapters: [
+    { fullTitle: "sample", subjectId: "test", count: 1, topics: [{ title: "other", children: [] }] },
+  ] }), /缺節/],
+  ["舊錨點失效", ({ article }) => { article.sections[0].id = "gone"; }, /舊錨點/],
+  ["表格鍵失效", ({ article }) => article.sections[0].content.children.push({
+    type: "element", tagName: "table", properties: { "data-table-id": "gone" }, children: [],
+  }), /表格 id/],
+  ["同題重複", ({ signed }) => { signed.sections[0].practiceIds = Array(2).fill("115-1_FA_001"); }, /重複/],
+  ["主跨重疊", ({ write }) => write("src/data/cross-placement.json", { sample: { sample: ["115-1_FA_001"] } }), /重複題/],
+  ["題解異動", ({ bank }) => { bank.questions[0].correct_reason = "changed"; }, /重審/],
+  ["注入 HTML", ({ article }) => article.sections[0].content.children.push({ type: "element", tagName: "script" }), /HTML/],
+]) {
+  test(name, () => run(list, structuredClone(draft), manifest, args => {
+    edit(args);
+    const { root, write, article, bank, signed } = args;
+    write("content/chapter-reading/test/1.json", signed);
+    write("public/content-data/chapters/1.json", bank);
+    write("public/knowledge-data/articles/sample.json", article);
+    assert.throws(() => build(root), error);
+  }));
+}
+
+test("撤章清除靜態分段，私稿單改更新摘要，撤預覽清除私稿", () => {
+  run(list, draft, manifest, ({ root, write, signed, article }) => {
+    build(root);
+    assert.equal(checkChapterReading(root).count, 1);
+    write("content/chapter-reading/approved.json", empty);
+    write("content/chapter-reading/preview.json", list);
+    write("content/chapter-reading/test/1.json", { ...signed, status: "draft" });
+    build(root);
+    assert(!existsSync(join(root, "public/chapter-reading/1")));
+    const file = join(root, "src/lib/chapter-reading/generated/1/one.json");
+    assert(existsSync(file));
+    article.sections[0].title = "new";
+    write("public/knowledge-data/articles/sample.json", article);
+    assert.deepEqual(build(root).changed[1].keys, ["sample#one"]);
+    write("content/chapter-reading/preview.json", empty);
+    build(root);
+    assert(!existsSync(file));
+  });
+});
+
+test("只改選段，私有索引使 build id 更新", () => {
+  run(empty, draft, null, ({ root, write, article, signed }) => {
+    const previous = { ...process.env };
+    try {
+      process.env.NODE_ENV = "production";
+      process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY = "local-fixture";
+      execFileSync("git", ["init", "-q"], { cwd: root });
+      write(".gitignore", "/src/lib/chapter-reading/generated/\n");
+      write("content/chapter-reading/preview.json", list);
+      write("content/chapter-reading/test/1.json", { ...signed, status: "draft" });
+      build(root);
+      const first = computeBuildId(root);
+      assert(first);
+      article.sections[0].content.children.push({ type: "text", value: "update" });
+      write("public/knowledge-data/articles/sample.json", article);
+      build(root);
+      assert.notEqual(computeBuildId(root), first);
+    } finally {
+      for (const key of ["NODE_ENV", "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY"]) {
+        if (previous[key] === undefined) delete process.env[key];
+        else process.env[key] = previous[key];
+      }
+    }
+  });
+});

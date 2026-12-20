@@ -1,10 +1,6 @@
+import { staticSource } from "@/lib/content/static-source";
 import { ReadingFrame } from "@/components/reading/ReadingFrame";
 import { ReadingSidebar } from "@/components/reading/ReadingSidebar";
-import {
-  getAllChapterQuestionCounts,
-  getAllChapters,
-  getSubjects,
-} from "@/lib/data";
 
 /**
  * 閱讀頁的兩欄外框。
@@ -20,9 +16,9 @@ import {
  */
 export default async function ChaptersLayout(props: LayoutProps<"/chapters">) {
   const [subjects, chapters, questionCounts] = await Promise.all([
-    getSubjects(),
-    getAllChapters(),
-    getAllChapterQuestionCounts(),
+    staticSource.getSubjects(),
+    staticSource.getAllChapters(),
+    staticSource.getAllChapterQuestionCounts(),
   ]);
 
   return (

@@ -37,10 +37,12 @@
 - [ ] 15. **章節閱讀 DEV 樣章**　基護 Ch06、行政 Ch01，詳見[樣章報告](reports/report-chapter-sample-preview.md)
   （12-20 Astra：待審，分支 astra-chapter-sample-preview，commit 10fe0471，無阻礙。請 A 複核唯讀驗權與讀序，未合併、未部署）
   （12-20 Opus：審過合併 main，解 3 處與 C-2 修正的衝突；A 另刪 LibreTexts 連結、4 處「留產兒輪／17b」編輯備忘、OpenStax 改「有的教材」；未部署）
+  （12-20 Astra：待審，分支 astra-cr-r1，commit 0b2ada3e，兩章私稿，行政現況與趨勢待確認，[回報](reports/report-astra-cr-r1.md)）
 - [x] 17. **知識頁頁首工具列靠右對齊**　詳見[報告](reports/report-helium-kb-header-right.md)
   （12-20 Helium：待審，分支 helium-kb-header-right，自審通過，無阻礙；未合併、未部署）
 
 - [ ] 16. **章節閱讀正式頁（交辦第 33～35 節，Astra high）**：使用者 12-20 要正式章節頁上可互動的頁面，不要示範品。R1＋C1 → R2（DEV 先在 `/chapters/390`、`403` 看、嵌入題可作答不存檔）→ R3（存檔、題數）→ R4 科目頁章節卡（左讀本章、右看考題、空白處＝讀本章，第 38 節）→ 使用者定稿 → approved.json 按章開放（12/25 後走預覽流程）
+  （12-20 Astra：待審，分支 astra-cr-r2，commit bd2c9e4e，[R2 回報](reports/report-astra-cr-r2.md)、[整批回報](reports/report-batch-cr-1.md)。請 A 複核唯讀驗權、站長試看兩章並確認行政現況與趨勢是否補強，未合併、未部署）
 
 ## 二、發布前檢查（launch-plan 第三節）
 
