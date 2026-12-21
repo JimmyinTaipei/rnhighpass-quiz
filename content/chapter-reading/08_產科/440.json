@@ -4,7 +4,7 @@
   "chapterId": 440,
   "version": 3,
   "revision": "rev-440-3",
-  "status": "review",
+  "status": "approved",
   "intro": "440/intro.md",
   "sections": [
     {
@@ -987,5 +987,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "d27c3e3792a9f03d3826cb64836b245a612e33e83d6422796cec065ec24b1391"
+  "sourceDigest": "d27c3e3792a9f03d3826cb64836b245a612e33e83d6422796cec065ec24b1391",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

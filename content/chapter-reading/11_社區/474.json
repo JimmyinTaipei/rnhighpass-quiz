@@ -4,7 +4,7 @@
   "chapterId": 474,
   "version": 2,
   "revision": "rev-474-2",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "4a6761a0e830c93285c15e3cb1377e75937c4d197b586a1c0ad266a8000ec9c6",
   "intro": "474/intro.md",
   "sections": [
@@ -341,5 +341,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

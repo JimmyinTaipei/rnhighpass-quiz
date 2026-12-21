@@ -4,7 +4,7 @@
   "chapterId": 431,
   "version": 3,
   "revision": "rev-431-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "801bb1cd03df5b5fe6c76332ec5f8304f1b347cabc735fb23de3dea1bbcf0f1b",
   "intro": "431/intro.md",
   "sections": [
@@ -351,5 +351,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

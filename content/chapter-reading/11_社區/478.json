@@ -4,7 +4,7 @@
   "chapterId": 478,
   "version": 3,
   "revision": "rev-478-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "6906a644250e579af6d875ec55ada401e0057fc33a65b0f6795fd829a7a83bcc",
   "intro": "478/intro.md",
   "sections": [
@@ -465,5 +465,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

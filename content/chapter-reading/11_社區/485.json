@@ -4,7 +4,7 @@
   "chapterId": 485,
   "version": 3,
   "revision": "rev-485-3",
-  "status": "review",
+  "status": "approved",
   "intro": "485/intro.md",
   "sections": [
     {
@@ -362,5 +362,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c527ad1d406de179b4dd1b09688049d67e374680e47ebe08585204b9afd9b599"
+  "sourceDigest": "c527ad1d406de179b4dd1b09688049d67e374680e47ebe08585204b9afd9b599",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

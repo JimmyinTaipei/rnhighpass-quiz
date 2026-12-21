@@ -4,7 +4,7 @@
   "chapterId": 435,
   "version": 2,
   "revision": "rev-435-2",
-  "status": "review",
+  "status": "approved",
   "intro": "435/intro.md",
   "sections": [
     {
@@ -655,5 +655,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "38a91a9e3e3df2b86809df140d2e53888d99c3f1de02e20cc6562a7b4f52a43c"
+  "sourceDigest": "38a91a9e3e3df2b86809df140d2e53888d99c3f1de02e20cc6562a7b4f52a43c",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

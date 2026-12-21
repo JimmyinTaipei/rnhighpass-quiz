@@ -4,7 +4,7 @@
   "chapterId": 472,
   "version": 3,
   "revision": "rev-472-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "e085483aa1522ba664d5e48d5fafefcb5f19ea3312bb1833723a819f6f5a5760",
   "intro": "472/intro.md",
   "sections": [
@@ -755,5 +755,7 @@
       ],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }
