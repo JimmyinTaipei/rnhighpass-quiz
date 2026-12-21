@@ -28,6 +28,7 @@ export function ViewControls({
   defaultView = "quiz",
   modes = VIEW_MODES,
   mobileAction,
+  chapterQuiz,
   children,
   trailing,
 }: {
@@ -38,6 +39,7 @@ export function ViewControls({
   entry?: { href: string; readable: boolean };
   /** 這一章沒帶 ?view= 時的模式；切回它時把參數拿掉，網址保持乾淨 */
   defaultView?: ViewMode;
+  chapterQuiz?: boolean;
   mobileAction?: React.ReactNode;
   /** 模式相關控制 */
   children?: React.ReactNode;
@@ -84,7 +86,9 @@ export function ViewControls({
         )}
         {mobileAction && <div className="md:hidden">{mobileAction}</div>}
       </div>
-      <div className={mobileAction
+      <div className={chapterQuiz
+        ? "flex w-full flex-wrap items-center gap-2 max-sm:[&>:is(button,a)]:gap-1 max-sm:[&>:is(button,a)]:px-2"
+        : mobileAction
         ? "flex max-w-full flex-wrap items-center gap-2 max-md:gap-1 max-md:[&>:is(button,a)]:gap-1 max-md:[&>:is(button,a)]:px-2"
         : "flex max-w-full flex-wrap items-center gap-2"}>
         {children}
@@ -100,8 +104,10 @@ export function ViewControls({
             title="開啟後直接顯示答案與詳解，且不會記錄作答、不收錄錯題本"
           >
             <Eye size={14} aria-hidden />
-            <span className="@lg/controls:hidden">答案</span>
-            <span className="hidden @lg/controls:inline">直接顯示答案</span>
+            {chapterQuiz ? "答案" : <>
+              <span className="@lg/controls:hidden">答案</span>
+              <span className="hidden @lg/controls:inline">直接顯示答案</span>
+            </>}
           </button>
         )}
 

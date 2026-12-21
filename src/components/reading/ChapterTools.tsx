@@ -23,7 +23,7 @@ import { Sheet } from "@/components/ui/overlays";
 import { Button, ListCard, ListRow, Notice } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import type { KbPromptInput } from "@/lib/ai/kb-prompt";
-import { chapterFavoriteTarget } from "@/lib/knowledge-favorites";
+import { chapterFavoriteTarget, parseChapterSectionTarget } from "@/lib/knowledge-favorites";
 import { permissions } from "@/lib/notes/permissions";
 
 const TargetNotes = dynamic(() => import("@/components/notes/QuestionNotes"), {
@@ -121,7 +121,7 @@ export function ChapterToolsProvider({
       if (!store || !kb || busy) return;
       if (current?.kind === "target" && current.target.source === source) return;
       let aiInput: KbPromptInput | undefined;
-      if (canAsk && source.includes("#")) {
+      if (canAsk && source.includes("#") && !parseChapterSectionTarget(source)) {
         const sectionText = extractPassageText(source);
         if (sectionText) {
           aiInput = {
@@ -156,9 +156,13 @@ export function ChapterToolsProvider({
   useEffect(() => {
     if (preview || !kb || !store || store.owner === "guest") return;
     const frame = requestAnimationFrame(() => {
-      const id = takeNoteReturn("kb", (value) => value === chapterTarget || value.includes("#"));
+      const id = takeNoteReturn("kb", (value) =>
+        value === chapterTarget || (parseChapterSectionTarget(value)
+          ? passages.some(p => p.source === value) : value.includes("#")));
       if (!id) return;
       if (id === chapterTarget) return openNote(id, title);
+      const section = passages.find(p => p.source === id);
+      if (section && parseChapterSectionTarget(id)) return openNote(id, section.title);
       const host = document.querySelector<HTMLElement>(`[data-source-target="${CSS.escape(id)}"]`);
       const passageTitle = host?.dataset.sourceTitle ?? id.split("#")[1] ?? id;
       const articleTitle = host?.dataset.sourceArticle;
@@ -166,7 +170,7 @@ export function ChapterToolsProvider({
       openNote(id, passageTitle, articleTitle);
     });
     return () => cancelAnimationFrame(frame);
-  }, [preview, kb, store, openNote, chapterTarget, title]);
+  }, [preview, kb, store, openNote, chapterTarget, title, passages]);
 
   const requestClose = useCallback(() => {
     if (busy) return;
@@ -199,13 +203,13 @@ export function ChapterToolsProvider({
                 <div className="space-y-3 p-4">
                   {preview && (
                     <Notice tone="warning">
-                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式版的段落筆記與原篇共用
+                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式版的引用段落筆記與原篇共用
                     </Notice>
                   )}
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 space-y-1">
                       <h3 className="text-body font-semibold text-ink-strong">{current.target.title}</h3>
-                      {current.target.source !== chapterTarget && <a
+                      {current.target.source !== chapterTarget && !parseChapterSectionTarget(current.target.source) && <a
                         href={sourceLearnHref(current.target.source)}
                         className="inline-flex items-center gap-1 text-meta text-blue-deep hover:underline"
                       >
@@ -233,7 +237,7 @@ export function ChapterToolsProvider({
                 <div className="space-y-3 p-4">
                   {preview && (
                     <Notice tone="warning">
-                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式版的段落筆記與原篇共用
+                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式版的引用段落筆記與原篇共用
                     </Notice>
                   )}
                   {!ready ? (
@@ -249,14 +253,14 @@ export function ChapterToolsProvider({
                     <div className="space-y-3">
                       <Button variant="plain" onClick={() => openNote(chapterTarget, title)}>回本章筆記</Button>
                       <p className="text-ui text-ink-muted">
-                        點任一段落查看或新增該段筆記（與知識頁原段落共用同一筆）
+                        點標題查看或新增本節筆記，引用段落的筆記與知識頁原文共用
                       </p>
                       {marked.length > 0 && (
                         <ListCard label="有筆記的段落">
                           {marked.map((p) => (
                             <ListRow
                               key={p.source}
-                              title={p.title}
+                              title={parseChapterSectionTarget(p.source) ? "本節 · " + p.title : p.title}
                               meta={`${store.count("kb", p.source)} 則`}
                               onClick={() => openNote(p.source, p.title, p.articleTitle)}
                             />
@@ -268,7 +272,7 @@ export function ChapterToolsProvider({
                           {unmarked.map((p) => (
                             <ListRow
                               key={p.source}
-                              title={p.title}
+                              title={parseChapterSectionTarget(p.source) ? "本節 · " + p.title : p.title}
                               meta="新增筆記"
                               onClick={() => openNote(p.source, p.title, p.articleTitle)}
                             />
@@ -366,25 +370,28 @@ export function ChapterHeaderToolbar({
   );
 }
 
-/** 章節頁引用段落的工具列：與知識頁段落共用 KnowledgeSectionActions（建議改進＋段落筆記＋星星，皆掛在 slug#anchor） */
+/** 標題用本章節點，引用段落沿用知識頁原鍵。 */
 export function ChapterPassageActions({
+  sectionId,
   source,
   title,
   articleTitle,
 }: {
+  sectionId?: string;
   source: string;
   title: string;
   articleTitle?: string;
 }) {
   const ctx = useContext(ChapterToolsContext);
   useSyncExternalStore(ctx?.store?.subscribe ?? noopSubscribe, ctx?.store?.snapshot ?? zero, zero);
+  const section = parseChapterSectionTarget(source);
   const count = ctx?.store?.count("kb", source) ?? 0;
 
   return (
     <KnowledgeSectionActions
       canFavorite
       reportTargetLabel={`段落「${title}」`}
-      reportPagePath={sourceLearnHref(source)}
+      reportPagePath={section && sectionId ? `/chapters/${section.chapterId}#${sectionId}` : sourceLearnHref(source)}
       noteButton={
         ctx?.store ? (
           <NoteIcon
@@ -398,17 +405,18 @@ export function ChapterPassageActions({
         ) : null
       }
       favoriteTarget={source}
-      favoriteLabel="這一段"
+      favoriteLabel={section ? "這一節" : "這一段"}
     />
   );
 }
 
-export function ChapterHeading({ chapterId, title, subjectId, subjectName, badge, children }: {
+export function ChapterHeading({ chapterId, title, subjectId, subjectName, badge, readerHref, children }: {
   chapterId: number;
   title: string;
   subjectId: string;
   subjectName: string;
   badge?: ReactNode;
+  readerHref?: string;
   children?: ReactNode;
 }) {
   const Anchor = useContext(ChapterToolsContext)?.preview ? "a" : Link;
@@ -423,6 +431,9 @@ export function ChapterHeading({ chapterId, title, subjectId, subjectName, badge
           <Anchor href={`/subjects/${encodeURIComponent(subjectId)}`} className="hover:text-subj-deep">
             科目・{subjectName}
           </Anchor>
+          {readerHref && <Link href={readerHref} className="inline-flex items-center gap-1 font-medium text-subj-deep hover:underline">
+            <BookOpen size={15} aria-hidden />讀本章
+          </Link>}
           {badge}
         </div>
       </div>

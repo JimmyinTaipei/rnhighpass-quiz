@@ -11,6 +11,7 @@ import { isValidMarks } from "./answer-marks";
 import { DEV_MODE_COOKIE } from "./dev-mode";
 import { validateTablePatch } from "./table-fields";
 import { KNOWLEDGE_TABLE_ID_RE, loadKnowledgeTableIndex } from "./knowledge/tables";
+import { resolveChapterSection } from "./chapter-reading/section-target";
 import { CHAPTER_FAVORITE_PREFIX, parseChapterFavoriteTarget } from "./knowledge-favorites";
 import {
   countUnicodeChars,
@@ -750,7 +751,7 @@ export async function setKnowledgeFavorite(
   }
   if (on && target.startsWith(CHAPTER_FAVORITE_PREFIX)) {
     const chapterId = parseChapterFavoriteTarget(target);
-    if (chapterId === null || !(await staticSource.getChapter(chapterId))) {
+    if (!(chapterId === null ? await resolveChapterSection(target) : await staticSource.getChapter(chapterId))) {
       return { ok: false, reason: "章節不存在" };
     }
   }

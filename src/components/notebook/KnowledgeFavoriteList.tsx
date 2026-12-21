@@ -168,7 +168,7 @@ export function KnowledgeFavoriteList({
                       )}
                       {c.title}
                     </Link>
-                    <FavoriteButton questionId={c.target} kind="knowledge" label="這一章" size={16} />
+                    <FavoriteButton questionId={c.target} kind="knowledge" label={c.target.includes("#") ? "這一節" : "這一章"} size={16} />
                   </div>
                 </li>
               ))}

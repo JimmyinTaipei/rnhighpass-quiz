@@ -7,6 +7,7 @@ import { ArticleNoteButton } from "@/components/notes/TargetNotesDrawer";
 import { ExamPresence } from "@/components/learn/ExamPresence";
 import { KnowledgeHeaderToolbar } from "@/components/learn/KnowledgeToolbars";
 import { renderHast, SectionView, type RenderContext } from "@/components/learn/ArticleRenderer";
+import { displaySections } from "./toc";
 import { ArticleMetaEditor } from "@/components/learn/KnowledgeEditors";
 import { RelatedCards } from "@/components/learn/RelatedCards";
 import { SeeAlso, type CitingArticle, type CitingGroup } from "@/components/learn/SeeAlso";
@@ -280,7 +281,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
       <div className="kb-prose" data-hl-section="_intro">{renderHast(article.intro, ctx)}</div>
 
       <div className="mt-6">
-        {article.sections.map((s) => (
+        {displaySections(article.sections).map((s) => (
           <SectionView key={s.id} section={s} ctx={ctx} />
         ))}
       </div>

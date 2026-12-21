@@ -290,6 +290,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     ? (await (readingAccess.hasPreviewArtifact ? readDraft(chapter.id) : readApproved(chapter.id)))?.sections.find(s => String(s.topicId) === searchParams.readFrom)
     : undefined;
 
+  const publicQuiz = view === "quiz" && readingAccess.publicAvailable;
   const entryHref = chapterEntryHref(entry, scopeQuery(sittingFilter, withCross), origin && origin.id + "-questions");
   const chapterTitle = chapter.chapter_no + " " + chapter.title;
   return (
@@ -312,6 +313,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         <ChapterToolsProvider chapterId={chapter.id} title={chapterTitle} preview={false} passages={[]}>
           <ChapterHeading chapterId={chapter.id} title={chapterTitle}
             subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
+            readerHref={publicQuiz ? entryHref : undefined}
             badge={<SchoolPlanChapterBadge chapterId={chapter.id} />} />
         </ChapterToolsProvider>
 
@@ -320,10 +322,13 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
             view={view}
             reveal={reveal}
             defaultView={defaultView}
+            modes={publicQuiz ? ["quiz"] : undefined}
+            chapterQuiz={view === "quiz"}
             entry={{ href: entryHref, readable: entry.readable }}
             trailing={
               <>
-                <StartChapterQuiz />
+                {view === "quiz" && <ExportChapterPdf compact />}
+                <StartChapterQuiz alignEnd={view === "quiz"} />
                 {view === "map" && <><CrossChapterToggle /><ExportChapterPdf /></>}
                 {readingAccess.canShowPreviewEntry && !readingAccess.hasPreviewArtifact && (
                   <LinkButton
@@ -345,7 +350,6 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         {view !== "map" && questions.length + crossQuestions.length > 0 && (
           <SittingFilterBar
             inlineTrailing={<CrossChapterToggle />}
-            exportAction={<ExportChapterPdf />}
             sittings={allChapterSittings}
             shown={shownQuestions.length + shownCross.length}
             label={countLabel}

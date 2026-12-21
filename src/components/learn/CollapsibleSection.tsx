@@ -95,7 +95,7 @@ export function CollapsibleSection({
                 collapsed ? "" : "rotate-90"
               }`}
             />
-            <span className="shrink-0 tabular-nums">{number}</span>
+            {number && <span className="shrink-0 tabular-nums">{number}</span>}
             <span className="min-w-0">{title}</span>
           </button>
           {questionCount > 0 && questionsAnchor && (

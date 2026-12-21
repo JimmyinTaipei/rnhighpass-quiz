@@ -54,7 +54,7 @@ export function ScrollableTable({
   return (
     <div data-note-table="" className={`kb-table-block relative min-w-0 max-w-full${standalone ? "" : " my-4"}`}>
       {canExpand && (
-        <div className={notesEnabled ? "kb-table-toolbar static! justify-end py-1 pr-2" : "kb-table-toolbar"} aria-label="表格操作">
+        <div className={notesEnabled ? "kb-table-toolbar static! justify-end py-1" : "kb-table-toolbar"} aria-label="表格操作">
           <button type="button" className="kb-table-expand" onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpen(true); }} aria-haspopup="dialog" aria-label={`放大閱讀：${title}`}>
             <Maximize2 size={14} aria-hidden /> 放大閱讀
           </button>

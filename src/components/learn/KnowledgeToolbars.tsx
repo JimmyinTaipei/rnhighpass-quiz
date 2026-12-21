@@ -30,17 +30,14 @@ export function KnowledgeHeaderToolbar({
   return (
     <div className={`${className} flex flex-wrap items-center justify-end gap-x-3 gap-y-2`}>
       {leading}
-      <div className="mr-4 flex shrink-0 items-center gap-1 [&>button]:m-0 [&>button>svg]:size-5 [&>span>button]:m-0 [&>span>button>svg]:size-5">
-        <ReportButton
-          title="建議改進"
-          targetLabel={reportTargetLabel}
-          defaultCategory="suggestion"
-          categories={KNOWLEDGE_REPORT_CATEGORIES}
-          pagePath={reportPagePath}
-        />
-        {noteButton}
-        <FavoriteButton questionId={favoriteTarget} kind="knowledge" label={favoriteLabel} />
-      </div>
+      <KnowledgeSectionActions
+        alwaysShowReport
+        reportTargetLabel={reportTargetLabel}
+        reportPagePath={reportPagePath}
+        noteButton={noteButton}
+        favoriteTarget={favoriteTarget}
+        favoriteLabel={favoriteLabel}
+      />
     </div>
   );
 }
@@ -59,7 +56,7 @@ interface KnowledgeSectionActionsProps {
 
 /**
  * 知識頁段落（CollapsibleSection）與章節頁引用段落共用的右側工具列：
- * 動作順序固定為「建議改進（旗子）→ 筆記 → 星星」，皆掛在知識庫原段落（slug#anchor）。
+ * 動作順序固定為「建議改進（旗子）→ 筆記 → 星星」，缺少的動作留空。
  */
 export function KnowledgeSectionActions({
   canFavorite = true,
@@ -71,7 +68,7 @@ export function KnowledgeSectionActions({
   alwaysShowReport = false,
 }: KnowledgeSectionActionsProps) {
   return (
-    <div className="kb-section-actions flex shrink-0 items-center gap-3 sm:gap-4">
+    <div className="kb-section-actions shrink-0">
       {canFavorite && reportTargetLabel && reportPagePath && (
         <span
           className={
@@ -89,7 +86,7 @@ export function KnowledgeSectionActions({
           />
         </span>
       )}
-      {noteButton}
+      <span className="kb-note-slot">{noteButton}</span>
       {canFavorite && favoriteTarget && (
         <FavoriteButton
           questionId={favoriteTarget}

@@ -63,7 +63,7 @@ function includeCross(ctx: Ctx) {
   return !ctx.hasMain || ctx.withCross;
 }
 
-export function StartChapterQuiz({ variant = "subject" }: { variant?: "subject" | "soft" } = {}) {
+export function StartChapterQuiz({ variant = "subject", alignEnd }: { variant?: "subject" | "soft"; alignEnd?: boolean } = {}) {
   const ctx = useContext(ChapterActionsContext);
   if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
   const x = includeCross(ctx);
@@ -73,7 +73,7 @@ export function StartChapterQuiz({ variant = "subject" }: { variant?: "subject" 
   if (ctx.to) qs.set("to", ctx.to);
   const quizHref = `/chapters/${ctx.chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
   return (
-    <Link href={quizHref} className={buttonClass({ variant, size: "md", className: "px-2.5 after:-inset-y-2" })}>
+    <Link href={quizHref} className={buttonClass({ variant, size: "md", className: alignEnd ? "ml-auto px-2.5 after:-inset-y-2" : "px-2.5 after:-inset-y-2" })}>
       <ListChecks size={15} /> 刷本章
     </Link>
   );
@@ -99,7 +99,7 @@ export function CrossChapterToggle() {
   );
 }
 
-export function ExportChapterPdf() {
+export function ExportChapterPdf({ compact = false }: { compact?: boolean } = {}) {
   const ctx = useContext(ChapterActionsContext);
   if (!ctx || (!ctx.hasMain && ctx.crossCount === 0)) return null;
   const x = includeCross(ctx);
@@ -117,7 +117,7 @@ export function ExportChapterPdf() {
       className={buttonClass({ variant: "gray" })}
     >
       <FileDown size={14} aria-hidden />
-      匯出 PDF
+      {compact ? <span>匯出<span className="max-sm:hidden"> PDF</span></span> : "匯出 PDF"}
     </Link>
   );
 }

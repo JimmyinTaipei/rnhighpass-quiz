@@ -21,6 +21,8 @@ const { outputFiles } = await build({
     {
       name: "local-session-and-config",
       setup(builder) {
+        builder.onResolve({ filter: /^server-only$/ }, () => ({ path: "server-only", namespace: "marker" }));
+        builder.onLoad({ filter: /.*/, namespace: "marker" }, () => ({ contents: "" }));
         builder.onLoad({ filter: /src\/lib\/(dev-mode|data|notes\/db)\.ts$/ }, () => ({
           contents: "export const getDevMode=async()=>session.dev, getCurrentUser=async()=>session.user, notesDb=()=>session.db;",
         }));
@@ -847,5 +849,34 @@ test("94b 整章筆記沿用 kb 與章收藏鍵，驗章號、科目和帳號隔
   env.session.user = { id: "b" };
   assert.equal((await getTargetNotes("kb", target, "b")).notes.length, 0);
   assert.deepEqual(await getTargetNotes("kb", target, "a"), accountChanged);
+  env.sql.close();
+});
+
+test("105a 公開大節、單引用、多引用、整章與原篇分開保存，收藏本匯出定位到原節", async () => {
+  const env = createEnv({ dev: false });
+  const { saveNote, getTargetNotes, downloadNotes, getChapterKbNoteTargets } = env.actions;
+  const targets = ["chapter-385", "chapter-385#t-5987", "chapter-385#t-7245", "chapter-385#t-7247",
+    "nursing-concepts-health#scope", "nursing-concepts-health#stress"];
+  for (const target of targets) {
+    const result = await saveNote("kb", target, "測試 " + target, undefined, false, { expectedUserId: "a" });
+    assert.equal(result.ok, true, target);
+    assert.equal(result.note.target_id, target);
+  }
+  const { targets: counts } = await getChapterKbNoteTargets("a");
+  for (const target of targets) {
+    assert.equal(counts.find(t => t.target_id === target)?.cnt, 1);
+    const { notes } = await getTargetNotes("kb", target, "a");
+    assert.deepEqual(notes.map(n => n.body), ["測試 " + target]);
+  }
+  const { markdown } = await downloadNotes("a");
+  assert.match(markdown, /護理的範圍及工作模式.*chapters\/385#cr-385-section-t-5987/);
+  assert.match(markdown, /護理的範圍.*chapters\/385#cr-385-section-t-7247/);
+  assert.match(markdown, /learn\/nursing-concepts-health#scope/);
+  for (const bad of ["chapter-390#t-5987", "chapter-441#t-5987", "chapter-385#t-7247#x", "chapter-385#missing"]) {
+    assert.equal((await saveNote("kb", bad, "錯誤", undefined, false, { expectedUserId: "a" })).ok, false);
+  }
+  assert.equal((await saveNote("kb", targets[1], "AI", undefined, true, { expectedUserId: "a" })).ok, false);
+  env.session.user = { id: "b" };
+  assert.equal((await getTargetNotes("kb", targets[1], "b")).notes.length, 0);
   env.sql.close();
 });

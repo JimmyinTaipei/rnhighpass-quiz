@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { runShots } from "./shot.mjs";
 
+const prefix = "astra-105a-header-";
 const jobs = [];
 const mock = `const original=window.fetch;
 window.fetch=(url,init)=>{
@@ -10,7 +11,7 @@ window.fetch=(url,init)=>{
   return original(url,init)
 }`;
 function add(name,url,width=390,theme="light",login=false){
-  jobs.push({name:"astra-94b-"+name,url,width,theme,height:width===390?844:900,mobile:width===390,
+  jobs.push({name:prefix+name,url,width,theme,height:width===390?844:900,mobile:width===390,
     clearLs:true,wait:750,evalOnLoad:login?mock:null});
 }
 add("reader","/chapters/390");
@@ -32,9 +33,9 @@ for(const [id,subj] of [[472,"11_社區"],[428,"08_產科"],[441,"09_兒科"],[3
 for(const state of ["open","closed","narrow"])add(state,"/chapters/390?view=quiz",1024);
 add("login","/chapters/428",390,"light",true);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const subset=jobs.filter(j=>new RegExp(process.env.READER_CASES??".").test(j.name.slice(10)));
+const subset=jobs.filter(j=>new RegExp(process.env.READER_CASES??".").test(j.name.slice(prefix.length)));
 await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
- const name=job.name.slice(10);
+ const name=job.name.slice(prefix.length);
  const until=async expr=>{
    for(let i=0;i<140;i++){if(await js("Boolean("+expr+")"))return;await sleep(120)}
    throw Error(name+' timeout '+expr+' '+await js("location.href+document.body.innerText.slice(0,190)"));
@@ -58,8 +59,8 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
   return {url:location.pathname+location.search+location.hash,title:sel('h1')?.innerText,header:top?.innerText,
     tools:all('[data-chapter-heading] button').map(b=>b.ariaLabel||b.title),bar:sel('[data-mobile-top-bar]')?.innerText,
     mode:sel('[data-chapter-reading]')?'reader':sel('[data-chapter-map]')?'map':sel('[data-legacy-chapter]')?'quiz':'subject',
-    link:sel('[aria-label=章節檢視] a')?.getAttribute('href'),label:sel('[aria-label=章節檢視] a')?.textContent,
-    actions:all('main a').filter(a=>['刷本章','看考題','匯出 PDF'].includes(a.innerText.trim())).slice(0,4).map(a=>[a.innerText,a.getAttribute("href"),a.offsetHeight]),
+    link:sel('[data-chapter-heading] a[href^="/chapters/"],[aria-label=章節檢視] a')?.getAttribute('href'),label:sel('[data-chapter-heading] a[href^="/chapters/"],[aria-label=章節檢視] a')?.textContent,
+    actions:all('main a').filter(a=>['刷本章','看考題','匯出 PDF','匯出'].includes(a.innerText.trim())).slice(0,4).map(a=>[a.innerText,a.getAttribute("href"),a.offsetHeight]),
     range:filter&&[filter.querySelector('[aria-label="到哪一次"]'),filter.querySelector('input'),filter.querySelector('a[target]')].map(n=>n&&[n.offsetLeft,n.offsetTop,n.getBoundingClientRect().top]),
     box:box?.innerText,old:all('main a,main [role=radio]').filter(a=>/^(看考點|考點總覽|考點)$/.test(a.innerText.trim())).length,
     overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}
@@ -97,6 +98,10 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
    assert.equal(result.before.tools[1],"本章筆記");
    if (result.before.mode==="quiz" && name!=="quiz-441") {
      assert.equal(result.before.label,"讀本章");
+     assert.equal(await js("!!document.querySelector('[aria-label=章節檢視]')"), false);
+     const controls = await js(`[...document.querySelectorAll('main [aria-label="直接顯示答案"],main [aria-label="匯出本章 PDF"],main a[href^="/chapters/"][href*="/quiz"]')].slice(0,3).map(n=>[n.innerText.trim(),n.getBoundingClientRect().top])`);
+     assert.deepEqual(controls.map(([text])=>text),["答案",job.mobile?"匯出":"匯出 PDF","刷本章"]);
+     assert.equal(new Set(controls.map(([,y])=>y)).size,1);
      assert.doesNotMatch(result.before.link,/legacy|reveal|focus/);
    }
    if(name==="flag"){
@@ -144,7 +149,7 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
    }
    if(name.startsWith("quiz-")||name==="range"){
      const ready=name!=="quiz-441";
-     await tap(q('[aria-label=章節檢視] a'));
+     await tap(q('[data-chapter-heading] a[href^="/chapters/"],[aria-label=章節檢視] a'));
      await until(q(ready?"[data-chapter-reading]":"[data-chapter-map]"));
      await sleep(650);
      result.switch=await state();
@@ -157,7 +162,7 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
        }
      }else{
        await js("history.back()");
-       await until(q('[aria-label=章節檢視] a'));
+       await until(q('[data-chapter-heading] a[href^="/chapters/"],[aria-label=章節檢視] a'));
        await sleep(600);
      }
    }

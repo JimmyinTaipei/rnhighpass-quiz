@@ -65,6 +65,9 @@
   （12-21 Helium high：待審，分支 helium-psy-466-471，[報告](reports/report-helium-psy-466-471.md)，精神 Ch08～Ch13（466～471）全部 review v1、0 pending、精選 176 題、5 行導讀、補 2 篇知識頁 4 新段（`admin/403～410`、`fundamentals/385～402` 與 `10_精神/459～465` 來源異動 0）、1 行核源單交 Neon（2026-09-23 醫療法修正），build／skeleton 7/7／baseline 0 警告／source-scan／標點新增行 0 變動／lint／tsc 全通過，未合併、未部署）
   （12-21 Opus：58 第二審、63 開放前條件審過合併；58 退件 5 項與捷徑／OpenStax 由 A 修，行政 8 章 v2 放行（41105f63），待上預覽給使用者看後 cf:publish）
 
+- [ ] 105a 閱讀介面與焦點
+  （12-21 Astra：待審，分支 astra-reader-105a，commit 見分支 HEAD，依賴 259f740b，請 Neon／A 複核節點寫入及讀回。[報告](reports/report-astra-105a.md)）
+
 ## 二、發布前檢查（launch-plan 第三節）
   （12-20 深夜 Opus：預覽 `983b5f50` 使用者看過、已切正式；R3 審過合併 main 未部署；42 章節頁調整、38 科目頁章節卡改派 Neon）
 

@@ -294,7 +294,9 @@ export function ArticleShell({
   const controls = (
     <TocHeader href="/search?scope=knowledge" label="搜尋知識庫"
       onExpand={toc.length ? (open) => open ? value.expandAll() : value.collapseAll() : undefined}>
-      <p className="flex min-h-(--tap) items-center text-ui font-semibold text-blue-deep">{tocTitle}</p>
+      <p title={tocTitle} className="flex min-h-(--tap) items-center text-ui font-semibold text-blue-deep">
+        <span className="reader-toc-name">{tocTitle}</span>
+      </p>
     </TocHeader>
   );
   const content = <ArticleNotes slug={slug} toc={toc}>{children}</ArticleNotes>;
@@ -309,7 +311,7 @@ export function ArticleShell({
       </Suspense>
       {/* lg：目錄＋內文兩欄。xl 以上內文欄固定寬度、放在畫面正中央，目錄靠在內文左邊(第三欄留白與第一欄對稱)；<lg 用 MobileTopBar 的返回鍵 */}
       <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 bg-card px-4 py-6 md:bg-transparent lg:grid-cols-[240px_minmax(0,1fr)] xl:max-w-none xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
-        <aside className="hidden lg:block xl:w-[240px] xl:justify-self-end">
+        <aside className="reader-toc hidden lg:block xl:w-[240px] xl:justify-self-end">
           {/* 返回鍵在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵不會捲走 */}
           <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
             <BackButton show="block" className="mb-2" />

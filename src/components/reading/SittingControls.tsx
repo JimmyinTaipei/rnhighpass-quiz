@@ -1,5 +1,6 @@
 "use client";
 
+import { selectFocus } from "@/components/ui/select-focus";
 import { useState } from "react";
 import { NativeSelect } from "@/components/ui/NativeSelect";
 import { sittingLabel } from "@/lib/sitting-filter";
@@ -33,6 +34,8 @@ export function SittingRangeSelect({
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-meta">
         <span className="shrink-0 font-medium text-ink-muted">範圍</span>
         <NativeSelect
+          {...selectFocus}
+          className="data-pointer-select:focus-visible:outline-none"
           aria-label="從哪一次"
           value={from}
           onChange={(e) => {
@@ -51,6 +54,8 @@ export function SittingRangeSelect({
         </NativeSelect>
         <span className="text-ink-muted">到</span>
         <NativeSelect
+          {...selectFocus}
+          className="data-pointer-select:focus-visible:outline-none"
           aria-label="到哪一次"
           value={to}
           onChange={(e) => {
