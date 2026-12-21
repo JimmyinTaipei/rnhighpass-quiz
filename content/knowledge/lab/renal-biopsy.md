@@ -1,6 +1,8 @@
 ---
 title: 腎臟切片
 subtitle: Renal biopsy
+dzTags: [慢性腎臟病, 腎絲球腎炎, 腎病症候群]
+aliases: [腎臟切片, 腎切片, 腎穿刺, 腎臟活組織切片, 腎活檢, Renal biopsy, Kidney biopsy, 經皮腎臟切片, 經皮腎切片]
 system: renal
 alsoIn: []
 method: invasive

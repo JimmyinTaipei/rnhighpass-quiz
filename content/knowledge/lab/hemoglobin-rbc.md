@@ -1,33 +1,8 @@
 ---
 title: 血紅素、紅血球、血比容與 MCV
 subtitle: Hemoglobin, RBC, hematocrit and MCV
-aliases:
-  - 血紅素
-  - 紅血球計數
-  - 血比容
-  - 紅血球容積
-  - 平均紅血球體積
-  - 平均紅血球血紅素量
-  - 平均紅血球血紅素濃度
-  - 紅血球分布寬度
-  - 網狀紅血球
-  - Hemoglobin
-  - Hb
-  - Hgb
-  - Red blood cell count
-  - RBC
-  - Hematocrit
-  - Hct
-  - PCV
-  - Mean corpuscular volume
-  - MCV
-  - Mean corpuscular hemoglobin
-  - MCH
-  - Mean corpuscular hemoglobin concentration
-  - MCHC
-  - Red cell distribution width
-  - RDW
-  - Reticulocyte
+dzTags: [貧血, 缺鐵性貧血, 海洋性貧血, 溶血性貧血, 惡性貧血]
+aliases: [血紅素, 紅血球計數, 血比容, 紅血球容積, 平均紅血球體積, 平均紅血球血紅素量, 平均紅血球血紅素濃度, 紅血球分布寬度, 網狀紅血球, Hemoglobin, Hgb, Red blood cell count, RBC, Hematocrit, Hct, PCV, Mean corpuscular volume, MCV, Mean corpuscular hemoglobin, MCH, MCHC, RDW, Reticulocyte, 紅血球, 小球性, 大球性, 正球性, 低色素]
 summary: |
   本頁彙整血紅素、紅血球、血比容、紅血球指數與網狀紅血球之參考值與臨床判讀
   內容涵蓋依平均紅血球體積分類貧血、體液狀態對血比容之影響及採檢前中後護理重點

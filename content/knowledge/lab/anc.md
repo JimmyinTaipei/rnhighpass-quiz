@@ -1,13 +1,8 @@
 ---
 title: 絕對嗜中性白血球數
 subtitle: Absolute neutrophil count (ANC)
-aliases:
-  - 絕對嗜中性白血球數
-  - 絕對嗜中性白血球計數
-  - 絕對嗜中性球數
-  - 中性球絕對數
-  - ANC
-  - Absolute neutrophil count
+dzTags: [嗜中性白血球低下, 骨髓抑制]
+aliases: [絕對嗜中性白血球數, 絕對嗜中性白血球計數, 絕對嗜中性球數, 絕對嗜中性, 中性球絕對數, ANC, Absolute neutrophil count, Neutropenia, 嗜中性白血球, 多形核白血球, 帶狀白血球]
 summary: |
   絕對嗜中性白血球數用於評估人體防禦細菌感染的能力與化學治療後骨髓抑制程度，由總白血球數乘以分節核與帶狀核嗜中性白血球百分比總和得出
   本頁為全站計算公式與感染風險分級之唯一來源，整理檢體資訊、成人參考值與單位、六題國考常見計算練習、化療暫緩參考及保護性隔離新舊指引對照

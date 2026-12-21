@@ -1,6 +1,8 @@
 ---
 title: 血液培養
 subtitle: Blood culture
+dzTags: [敗血症, 菌血症, 敗血性休克, 感染症, 細菌感染]
+aliases: [血液培養, 血培養, 血培, Blood culture, 血瓶, 培養瓶]
 system: infection
 alsoIn: [critical-care, fundamentals]
 group: infection-labs

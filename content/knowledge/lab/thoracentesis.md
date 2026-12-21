@@ -1,6 +1,8 @@
 ---
 title: 胸腔穿刺
 subtitle: Thoracentesis
+dzTags: [肋膜積水, 氣胸, 肺炎]
+aliases: [胸腔穿刺, 胸膜腔穿刺, 肋膜穿刺, Thoracentesis, 胸水抽吸, 肋膜液, 滲出液, 漏出液, Light's criteria, 胸水檢查, 抽胸水]
 system: respiratory
 alsoIn: [critical-care]
 method: invasive

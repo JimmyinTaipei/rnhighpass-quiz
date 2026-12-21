@@ -1,6 +1,8 @@
 ---
 title: 糞便常規與潛血檢查
 subtitle: Stool analysis and fecal occult blood test (FOBT / FIT)
+dzTags: [大腸癌, 上消化道出血, 黑便]
+aliases: [糞便檢查, 糞便常規, 糞便檢體, 糞便潛血, 潛血反應, 潛血檢查, 免疫法糞便潛血, 化學法糞便潛血, 癒創木脂, Stool analysis, FOBT, FIT, Occult blood, 阿米巴, 寄生蟲, 蟲卵, 脂肪便, 灰白便, 糞便培養]
 system: digestive
 alsoIn: [oncology, fundamentals]
 group: gi-labs

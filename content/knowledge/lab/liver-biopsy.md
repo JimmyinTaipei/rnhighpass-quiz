@@ -1,6 +1,8 @@
 ---
 title: 肝臟切片
 subtitle: Liver biopsy
+dzTags: [肝硬化, 肝炎, 肝癌]
+aliases: [肝臟切片, 肝切片, 肝穿刺, 肝臟活組織切片, 肝活檢, Liver biopsy, 經皮肝臟切片, 經皮肝切片, 肝臟穿刺]
 system: digestive
 alsoIn: []
 method: invasive

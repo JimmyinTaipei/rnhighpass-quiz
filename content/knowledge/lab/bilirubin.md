@@ -1,6 +1,8 @@
 ---
 title: 膽紅素
 subtitle: Bilirubin
+dzTags: [黃疸, 新生兒黃疸, 阻塞性黃疸, 溶血性黃疸]
+aliases: [膽紅素, 總膽紅素, 直接膽紅素, 間接膽紅素, 結合型膽紅素, 非結合型膽紅素, Bilirubin, 高膽紅素血症, 核黃疸, 光療, 照光, 生理性黃疸, 病理性黃疸]
 system: digestive
 alsoIn: [obstetrics, hematology-immunology]
 method: blood

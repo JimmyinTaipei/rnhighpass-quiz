@@ -1,6 +1,8 @@
 ---
 title: 肺功能檢查
 subtitle: Pulmonary function test (PFT) and spirometry
+dzTags: [氣喘, 慢性阻塞性肺病, 呼吸困難, 呼吸衰竭]
+aliases: [肺功能檢查, 肺功能變化, 肺功能測驗, 肺活量, 肺量計, Spirometry, Pulmonary function test, PFT, FEV1, FVC, PEFR, 用力呼氣, 潮氣容積, 功能性肺餘量, 肺餘容積, TLC, 尖峰呼氣流速, 肺容量, 最大吸氣量, 肺換氣, 支氣管擴張試驗, 一氧化碳瀰散量, DLCO]
 system: respiratory
 alsoIn: []
 method: function

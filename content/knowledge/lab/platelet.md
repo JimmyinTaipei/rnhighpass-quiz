@@ -1,17 +1,8 @@
 ---
 title: 血小板
 subtitle: Platelet count (PLT)
-aliases:
-  - PLT
-  - Platelet
-  - Platelets
-  - Platelet count
-  - Thrombocyte
-  - Thrombocytes
-  - 血小板計數
-  - 血小板數
-  - 血小板檢查
-  - 血栓細胞
+dzTags: [血小板減少症, 特發性血小板減少性紫斑症, 止血與凝血, 凝血功能異常]
+aliases: [PLT, Platelet, Platelets, Platelet count, Thrombocyte, Thrombocytes, Thrombocytopenia, 血小板, 血小板計數, 血小板數, 血小板檢查, 血栓細胞, 血小板低下, 血小板減少]
 summary: |
   本頁為全站血小板計數分級與出血預防之唯一基準頁，涵蓋成人參考值（約 150,000–400,000/μL）與低下風險分級
   內容整理預防性輸注原則（國考切點為主、2025 新版現行指引加註）與例外、高值血栓風險，並說明紫頭管採檢護理與假性低下干擾

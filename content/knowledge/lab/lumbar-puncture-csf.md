@@ -1,6 +1,8 @@
 ---
 title: 腰椎穿刺與腦脊髓液分析
 subtitle: Lumbar puncture (LP) and cerebrospinal fluid (CSF) analysis
+dzTags: [腦膜炎, 細菌性腦膜炎, 病毒性腦膜炎, 顱內壓升高, 蜘蛛膜下腔出血]
+aliases: [腰椎穿刺, 腰穿, 脊髓穿刺, 腦脊髓液, Lumbar puncture, CSF, Cerebrospinal fluid, Queckenstedt, 奎肯斯泰特, 第三與第四腰椎, 第四與第五腰椎, L3-L4, L4-L5, 蝦米狀]
 system: neuro
 alsoIn: [infection]
 method: invasive
