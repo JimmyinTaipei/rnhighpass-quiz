@@ -1,0 +1,5 @@
+- {{viral-hepatitis#summary|A、E 型經糞口傳染}}
+- {{viral-hepatitis#summary|唯一的 DNA 肝炎病毒是 B 型}}
+- {{hiv-aids#summary|HIV 是反轉錄病毒}}
+- {{prions#summary|普利昂是不含核酸}}
+- {{prions#summary|不引起免疫反應與發燒}}

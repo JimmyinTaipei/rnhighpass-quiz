@@ -1,0 +1,5 @@
+- {{gram-negative-bacteria#summary|腸道感染：}}
+- {{gram-negative-bacteria#summary|呼吸道：}}
+- {{gram-negative-bacteria#summary|院內感染：}}
+- {{helicobacter-pylori#summary|幽門螺旋桿菌能在胃酸中長期存活}}
+- {{helicobacter-pylori#summary|定殖的關鍵是}}

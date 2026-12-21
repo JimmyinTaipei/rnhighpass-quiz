@@ -1,0 +1,4 @@
+- {{gram-negative-bacteria#summary|革蘭氏陰性菌有}}
+- {{gram-negative-bacteria#summary|外膜擋住許多抗生素}}
+- {{gram-negative-bacteria#summary|腸道感染：}}
+- {{sexually-transmitted-infections#summary|淋病與披衣菌}}

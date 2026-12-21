@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 371,
+  "version": 1,
+  "revision": "rev-371-1",
+  "status": "review",
+  "intro": "371/intro.md",
+  "sections": [
+    {
+      "key": "t-5922",
+      "parent": null,
+      "order": 1,
+      "natural_key": "新生兒與特殊生理狀態下之免疫",
+      "title": "新生兒與特殊生理狀態下之免疫",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7108",
+      "parent": "t-5922",
+      "order": 1,
+      "natural_key": "新生兒與特殊生理狀態下之免疫>新生兒免疫功能發展與先天性感染",
+      "title": "新生兒免疫功能發展與先天性感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7108-1",
+          "source": "immune-system-basics#newborn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_063",
+        "112-2_OP_028",
+        "110-1_OP_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7109",
+      "parent": "t-5922",
+      "order": 2,
+      "natural_key": "新生兒與特殊生理狀態下之免疫>母乳哺育與被動免疫",
+      "title": "母乳哺育與被動免疫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7109-1",
+          "source": "immune-system-basics#newborn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7108-1"
+        },
+        {
+          "readingItemId": "t-7109-2",
+          "source": "breastfeeding#milk-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_052",
+        "112-3_OP_019",
+        "107-1_OP_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5923",
+      "parent": null,
+      "order": 2,
+      "natural_key": "先天性免疫系統（非特異性防禦）",
+      "title": "先天性免疫系統（非特異性防禦）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7110",
+      "parent": "t-5923",
+      "order": 1,
+      "natural_key": "先天性免疫系統（非特異性防禦）>生理性障壁與非特異性防禦機轉",
+      "title": "生理性障壁與非特異性防禦機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7110-1",
+          "source": "immune-system-basics#barriers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7110-2",
+          "source": "immune-system-basics#microbiota",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7110-3",
+          "source": "immune-system-basics#pattern-recognition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_065",
+        "108-1_BM_073",
+        "107-2_MS_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7111",
+      "parent": "t-5923",
+      "order": 2,
+      "natural_key": "先天性免疫系統（非特異性防禦）>發炎反應、吞噬作用與補體系統",
+      "title": "發炎反應、吞噬作用與補體系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7111-1",
+          "source": "immune-system-basics#innate-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-2",
+          "source": "immune-system-basics#tissue-macrophages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-3",
+          "source": "immune-system-basics#phagocytosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-4",
+          "source": "complement-system#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-5",
+          "source": "complement-system#pathway-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-6",
+          "source": "complement-system#classical-pathway",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-7",
+          "source": "complement-system#alternative-pathway",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-8",
+          "source": "complement-system#terminal-pathway",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7111-9",
+          "source": "complement-system#heat-inactivation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_067",
+        "111-2_BM_044",
+        "112-1_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5924",
+      "parent": null,
+      "order": 3,
+      "natural_key": "後天性免疫系統（特異性免疫）",
+      "title": "後天性免疫系統（特異性免疫）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7112",
+      "parent": "t-5924",
+      "order": 1,
+      "natural_key": "後天性免疫系統（特異性免疫）>抗原與抗體之構造及特性",
+      "title": "抗原與抗體之構造及特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7112-1",
+          "source": "immunoglobulins-hla#antigen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7112-2",
+          "source": "immunoglobulins-hla#basic-structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7112-3",
+          "source": "immunoglobulins-hla#isotypes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7112-4",
+          "source": "immunoglobulins-hla#antibody-functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7112-5",
+          "source": "immunoglobulins-hla#diversity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_066",
+        "107-1_BM_067",
+        "113-1_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7113",
+      "parent": "t-5924",
+      "order": 2,
+      "natural_key": "後天性免疫系統（特異性免疫）>免疫細胞、免疫組織與細胞間作用",
+      "title": "免疫細胞、免疫組織與細胞間作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7113-1",
+          "source": "immune-system-basics#primary-secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7113-2",
+          "source": "t-lymphocytes#thymic-development",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7113-3",
+          "source": "t-lymphocytes#mhc-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7113-4",
+          "source": "t-lymphocytes#processing-pathways",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7113-5",
+          "source": "t-lymphocytes#apc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7113-6",
+          "source": "t-lymphocytes#th-subsets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7113-7",
+          "source": "t-lymphocytes#cytokine-table",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_042",
+        "114-1_BM_043",
+        "115-3_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7114",
+      "parent": "t-5924",
+      "order": 3,
+      "natural_key": "後天性免疫系統（特異性免疫）>體液性免疫與細胞性免疫反應",
+      "title": "體液性免疫與細胞性免疫反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7114-1",
+          "source": "b-lymphocytes#t-independent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7114-2",
+          "source": "b-lymphocytes#primary-secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7114-3",
+          "source": "b-lymphocytes#humoral-vs-cellular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7114-4",
+          "source": "t-lymphocytes#ctl",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_074",
+        "114-2_BM_043",
+        "115-2_BM_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5925",
+      "parent": null,
+      "order": 4,
+      "natural_key": "血清學與血型系統",
+      "title": "血清學與血型系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7115",
+      "parent": "t-5925",
+      "order": 1,
+      "natural_key": "血清學與血型系統>血清學反應原理",
+      "title": "血清學反應原理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7115-1",
+          "source": "immunoglobulins-hla#serology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7115-2",
+          "source": "immunoglobulins-hla#transplant-matching",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_MS_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7116",
+      "parent": "t-5925",
+      "order": 2,
+      "natural_key": "血清學與血型系統>ABO、Rh等血型系統",
+      "title": "ABO、Rh等血型系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7116-1",
+          "source": "immunoglobulins-hla#abo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7116-2",
+          "source": "immunoglobulins-hla#rh",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_069",
+        "106-2_BM_068",
+        "112-1_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5926",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7117",
+      "parent": "t-5926",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "5148cac93d38ed6f7b3f6480fe5d287332033cba30e41d92dd698e145e095739"
+}

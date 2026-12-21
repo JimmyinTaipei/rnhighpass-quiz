@@ -1,0 +1,5 @@
+- {{dna-viruses#summary|DNA 病毒大多在細胞核複製}}
+- {{dna-viruses#summary|腺病毒：無套膜}}
+- {{dna-viruses#summary|痘病毒：天花已被消滅}}
+- {{herpesviruses#summary|疱疹病毒是有套膜的雙股 DNA 病毒}}
+- {{human-papillomavirus#summary|HPV 感染皮膚與黏膜的鱗狀上皮}}

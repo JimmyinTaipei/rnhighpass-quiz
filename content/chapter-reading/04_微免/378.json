@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 378,
+  "version": 1,
+  "revision": "rev-378-1",
+  "status": "review",
+  "intro": "378/intro.md",
+  "sections": [
+    {
+      "key": "t-5954",
+      "parent": null,
+      "order": 1,
+      "natural_key": "厭氧性梭狀芽孢桿菌屬",
+      "title": "厭氧性梭狀芽孢桿菌屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7171",
+      "parent": "t-5954",
+      "order": 1,
+      "natural_key": "厭氧性梭狀芽孢桿菌屬>肉毒桿菌與肉毒桿菌中毒",
+      "title": "肉毒桿菌與肉毒桿菌中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7171-1",
+          "source": "clostridium-botulinum-tetani#clostridium-botulinum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_074",
+        "111-1_BM_072",
+        "109-1_MS_075"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7172",
+      "parent": "t-5954",
+      "order": 2,
+      "natural_key": "厭氧性梭狀芽孢桿菌屬>困難梭狀桿菌與偽膜性腸炎",
+      "title": "困難梭狀桿菌與偽膜性腸炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7172-1",
+          "source": "anaerobes#clostridioides-difficile",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_073",
+        "105-2_BM_033",
+        "114-2_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7173",
+      "parent": "t-5954",
+      "order": 3,
+      "natural_key": "厭氧性梭狀芽孢桿菌屬>破傷風梭狀桿菌與破傷風",
+      "title": "破傷風梭狀桿菌與破傷風",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7173-1",
+          "source": "clostridium-botulinum-tetani#clostridium-tetani",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_077",
+        "111-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7174",
+      "parent": "t-5954",
+      "order": 4,
+      "natural_key": "厭氧性梭狀芽孢桿菌屬>產氣莢膜桿菌與氣性壞疽",
+      "title": "產氣莢膜桿菌與氣性壞疽",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7174-1",
+          "source": "anaerobes#clostridium-perfringens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5955",
+      "parent": null,
+      "order": 2,
+      "natural_key": "其他厭氧菌",
+      "title": "其他厭氧菌",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7175",
+      "parent": "t-5955",
+      "order": 1,
+      "natural_key": "其他厭氧菌>類桿菌屬與腸道厭氧菌感染",
+      "title": "類桿菌屬與腸道厭氧菌感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7175-1",
+          "source": "anaerobes#bacteroides-fragilis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7176",
+      "parent": "t-5955",
+      "order": 2,
+      "natural_key": "其他厭氧菌>痤瘡丙酸桿菌與痤瘡、慢性鼻竇炎",
+      "title": "痤瘡丙酸桿菌與痤瘡、慢性鼻竇炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7176-1",
+          "source": "anaerobes#cutibacterium-acnes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7176-2",
+          "source": "pediatric-respiratory-infections#sinusitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_MS_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5956",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7177",
+      "parent": "t-5956",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "4ed71a4ad268abc1a0b6ba4207fc96f7d399702b5e25b18b7af667573c8caf04"
+}

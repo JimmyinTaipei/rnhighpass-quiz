@@ -1,0 +1,5 @@
+- {{fungi#summary|真菌是真核生物；}}
+- {{fungi#summary|淺層感染：}}
+- {{fungi#summary|深部感染：}}
+- {{candida#summary|念珠菌是口腔、腸道、陰道的正常菌叢}}
+- {{fungi#summary|肺囊蟲：}}

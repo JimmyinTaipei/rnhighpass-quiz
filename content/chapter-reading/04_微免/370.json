@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 370,
+  "version": 1,
+  "revision": "rev-370-1",
+  "status": "review",
+  "intro": "370/intro.md",
+  "sections": [
+    {
+      "key": "t-5917",
+      "parent": null,
+      "order": 1,
+      "natural_key": "微生物學基本概念",
+      "title": "微生物學基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7096",
+      "parent": "t-5917",
+      "order": 1,
+      "natural_key": "微生物學基本概念>微生物之定義與分類",
+      "title": "微生物之定義與分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7096-1",
+          "source": "microbial-pathogenesis#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7097",
+      "parent": "t-5917",
+      "order": 2,
+      "natural_key": "微生物學基本概念>微生物在生物界之地位與發展史",
+      "title": "微生物在生物界之地位與發展史",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7097-1",
+          "source": "microbial-pathogenesis#koch-postulates",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5918",
+      "parent": null,
+      "order": 2,
+      "natural_key": "細菌之構造與生理",
+      "title": "細菌之構造與生理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7098",
+      "parent": "t-5918",
+      "order": 1,
+      "natural_key": "細菌之構造與生理>細菌之形態、構造與染色法",
+      "title": "細菌之形態、構造與染色法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7098-1",
+          "source": "microbial-pathogenesis#bacteria-vs-fungi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7098-2",
+          "source": "microbial-pathogenesis#gram-stain",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7098-3",
+          "source": "microbial-pathogenesis#surface-structures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7099",
+      "parent": "t-5918",
+      "order": 2,
+      "natural_key": "細菌之構造與生理>細菌之營養、代謝與生長曲線",
+      "title": "細菌之營養、代謝與生長曲線",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7099-1",
+          "source": "microbial-pathogenesis#growth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7100",
+      "parent": "t-5918",
+      "order": 3,
+      "natural_key": "細菌之構造與生理>細菌之遺傳與遺傳工程",
+      "title": "細菌之遺傳與遺傳工程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7100-1",
+          "source": "microbial-pathogenesis#gene-transfer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5919",
+      "parent": null,
+      "order": 3,
+      "natural_key": "滅菌、消毒與化學治療",
+      "title": "滅菌、消毒與化學治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7101",
+      "parent": "t-5919",
+      "order": 1,
+      "natural_key": "滅菌、消毒與化學治療>物理滅菌法與化學消毒法",
+      "title": "物理滅菌法與化學消毒法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7101-1",
+          "source": "asepsis-sterilization#physical-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7101-2",
+          "source": "asepsis-sterilization#chemical-disinfectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7101-3",
+          "source": "asepsis-sterilization#spaulding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7101-4",
+          "source": "microbial-pathogenesis#virus-structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_070",
+        "111-1_BM_067",
+        "115-3_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7102",
+      "parent": "t-5919",
+      "order": 2,
+      "natural_key": "滅菌、消毒與化學治療>化學治療劑之作用原理與抗藥性",
+      "title": "化學治療劑之作用原理與抗藥性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7102-1",
+          "source": "antibiotics-overview#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7102-2",
+          "source": "antibiotics-overview#resistance-mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7102-3",
+          "source": "antibiotics-overview#prevent-resistance",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_065",
+        "113-3_BM_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5920",
+      "parent": null,
+      "order": 4,
+      "natural_key": "醫療照護相關感染與感染管制",
+      "title": "醫療照護相關感染與感染管制",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7103",
+      "parent": "t-5920",
+      "order": 1,
+      "natural_key": "醫療照護相關感染與感染管制>感染管制原則與泌尿道、傷口感染防治",
+      "title": "感染管制原則與泌尿道、傷口感染防治",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7103-1",
+          "source": "infection-control#bundles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7103-2",
+          "source": "antibiotics-overview#culture-first",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7104",
+      "parent": "t-5920",
+      "order": 2,
+      "natural_key": "醫療照護相關感染與感染管制>院內感染與醫療照護相關感染",
+      "title": "院內感染與醫療照護相關感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7104-1",
+          "source": "infection-control#hai",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7104-2",
+          "source": "infection-control#hand-hygiene",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_065",
+        "115-3_BM_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5921",
+      "parent": null,
+      "order": 5,
+      "natural_key": "寄生物與宿主之關係",
+      "title": "寄生物與宿主之關係",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7105",
+      "parent": "t-5921",
+      "order": 1,
+      "natural_key": "寄生物與宿主之關係>微生物致病機制與宿主非特異性防禦",
+      "title": "微生物致病機制與宿主非特異性防禦",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7105-1",
+          "source": "microbial-pathogenesis#host-defense",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7105-2",
+          "source": "antibiotics-overview#normal-flora",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7106",
+      "parent": "t-5921",
+      "order": 2,
+      "natural_key": "寄生物與宿主之關係>特殊感染性病原（普利昂蛋白疾病）",
+      "title": "特殊感染性病原（普利昂蛋白疾病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7106-1",
+          "source": "prions#prion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7106-2",
+          "source": "prions#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7107",
+      "parent": "t-5921",
+      "order": 3,
+      "natural_key": "寄生物與宿主之關係>傳染病之發生與傳播",
+      "title": "傳染病之發生與傳播",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7107-1",
+          "source": "infection-control#chain-of-infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7107-2",
+          "source": "microbial-pathogenesis#infection-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "15913217dbae1d7ad12b6109737b2d73f3af2ef0d8a9934c0295acb9039c524f"
+}

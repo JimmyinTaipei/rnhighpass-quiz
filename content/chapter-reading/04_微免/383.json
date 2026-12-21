@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 383,
+  "version": 1,
+  "revision": "rev-383-1",
+  "status": "review",
+  "intro": "383/intro.md",
+  "sections": [
+    {
+      "key": "t-5977",
+      "parent": null,
+      "order": 1,
+      "natural_key": "真菌學總論",
+      "title": "真菌學總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7222",
+      "parent": "t-5977",
+      "order": 1,
+      "natural_key": "真菌學總論>真菌之定義、形態與分類",
+      "title": "真菌之定義、形態與分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7222-1",
+          "source": "fungi#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_076",
+        "110-2_BM_065",
+        "114-3_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7223",
+      "parent": "t-5977",
+      "order": 2,
+      "natural_key": "真菌學總論>真菌之致病力與實驗診斷",
+      "title": "真菌之致病力與實驗診斷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7223-1",
+          "source": "antifungals#mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7223-2",
+          "source": "fungi#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7222-1"
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_076",
+        "109-1_BM_071",
+        "114-2_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5978",
+      "parent": null,
+      "order": 2,
+      "natural_key": "表淺性黴菌病",
+      "title": "表淺性黴菌病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7224",
+      "parent": "t-5978",
+      "order": 1,
+      "natural_key": "表淺性黴菌病>花斑癬與其他表淺感染",
+      "title": "花斑癬與其他表淺感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7224-1",
+          "source": "fungi#malassezia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7224-2",
+          "source": "fungi#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7222-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_076",
+        "114-1_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7225",
+      "parent": "t-5978",
+      "order": 2,
+      "natural_key": "表淺性黴菌病>皮癬菌病與癬",
+      "title": "皮癬菌病與癬",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7225-1",
+          "source": "fungi#dermatophytes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_078",
+        "113-1_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5979",
+      "parent": null,
+      "order": 3,
+      "natural_key": "深部性黴菌病（伺機性/全身性感染）",
+      "title": "深部性黴菌病（伺機性/全身性感染）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7226",
+      "parent": "t-5979",
+      "order": 1,
+      "natural_key": "深部性黴菌病（伺機性/全身性感染）>念珠菌病",
+      "title": "念珠菌病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7226-1",
+          "source": "candida#candida-albicans",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7226-2",
+          "source": "candida#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7226-3",
+          "source": "candida#non-albicans-candida",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7226-4",
+          "source": "candida#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_078",
+        "108-2_BM_079",
+        "109-2_BM_077"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7227",
+      "parent": "t-5979",
+      "order": 2,
+      "natural_key": "深部性黴菌病（伺機性/全身性感染）>隱球菌病與隱球菌性腦膜炎",
+      "title": "隱球菌病與隱球菌性腦膜炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7227-1",
+          "source": "fungi#cryptococcus-neoformans",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_067",
+        "110-2_BM_076",
+        "112-3_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7228",
+      "parent": "t-5979",
+      "order": 3,
+      "natural_key": "深部性黴菌病（伺機性/全身性感染）>麴菌病與肺麴黴菌病",
+      "title": "麴菌病與肺麴黴菌病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7228-1",
+          "source": "fungi#aspergillus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_076",
+        "110-1_BM_079",
+        "111-2_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7229",
+      "parent": "t-5979",
+      "order": 4,
+      "natural_key": "深部性黴菌病（伺機性/全身性感染）>肺囊蟲肺炎",
+      "title": "肺囊蟲肺炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7229-1",
+          "source": "fungi#pneumocystis-jirovecii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_037",
+        "107-2_OP_038",
+        "106-2_makeup_MS_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7230",
+      "parent": "t-5979",
+      "order": 5,
+      "natural_key": "深部性黴菌病（伺機性/全身性感染）>接合菌病與毛黴菌病",
+      "title": "接合菌病與毛黴菌病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7230-1",
+          "source": "fungi#mucorales",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7230-2",
+          "source": "fungi#dimorphic-fungi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_077"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "5b92fdbe7dd02d2d5e2143a4f021385fa84c78bc0d0d2e2a16d65d2c4facdbd0"
+}

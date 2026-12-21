@@ -1,0 +1,5 @@
+- {{staphylococcus-aureus#summary|金黃色葡萄球菌是皮膚與鼻腔的移生菌}}
+- {{staphylococcus-aureus#summary|MRSA：青黴素結合蛋白改變}}
+- {{streptococci#summary|A 族鏈球菌首選青黴素}}
+- {{streptococci#summary|B 族鏈球菌：孕婦 35–37 週篩檢}}
+- {{streptococci#summary|肺炎鏈球菌：鐵鏽色痰}}

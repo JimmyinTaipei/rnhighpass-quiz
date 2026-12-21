@@ -1,0 +1,5 @@
+- {{anaerobes#summary|厭氧菌是口腔、腸道、陰道的}}
+- {{clostridium-botulinum-tetani#summary|兩者都是}}
+- {{clostridium-botulinum-tetani#summary|肉毒桿菌：}}
+- {{anaerobes#summary|困難梭狀桿菌：}}
+- {{anaerobes#summary|產氣莢膜梭菌：}}

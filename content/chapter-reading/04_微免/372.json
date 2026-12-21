@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 372,
+  "version": 1,
+  "revision": "rev-372-1",
+  "status": "review",
+  "intro": "372/intro.md",
+  "sections": [
+    {
+      "key": "t-5927",
+      "parent": null,
+      "order": 1,
+      "natural_key": "過敏反應",
+      "title": "過敏反應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7118",
+      "parent": "t-5927",
+      "order": 1,
+      "natural_key": "過敏反應>過敏反應之分類（即發型與遲發型）",
+      "title": "過敏反應之分類（即發型與遲發型）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7118-1",
+          "source": "hypersensitivity-reactions#gell-coombs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7118-2",
+          "source": "hypersensitivity-reactions#sensitization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7118-3",
+          "source": "hypersensitivity-reactions#mediators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7118-4",
+          "source": "hypersensitivity-reactions#type-2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7118-5",
+          "source": "hypersensitivity-reactions#type-3",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7118-6",
+          "source": "hypersensitivity-reactions#type-4",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_066",
+        "111-2_BM_045",
+        "114-3_BM_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7119",
+      "parent": "t-5927",
+      "order": 2,
+      "natural_key": "過敏反應>常見過敏性疾病（氣喘、異位性皮膚炎、過敏性休克）",
+      "title": "常見過敏性疾病（氣喘、異位性皮膚炎、過敏性休克）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7119-1",
+          "source": "hypersensitivity-reactions#type-1-diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7119-2",
+          "source": "hypersensitivity-reactions#atopy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7119-3",
+          "source": "anaphylaxis#epinephrine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7119-4",
+          "source": "anaphylaxis#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_044",
+        "115-2_MS_030",
+        "109-1_MS_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5928",
+      "parent": null,
+      "order": 2,
+      "natural_key": "自體免疫疾病",
+      "title": "自體免疫疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7120",
+      "parent": "t-5928",
+      "order": 1,
+      "natural_key": "自體免疫疾病>全身性自體免疫疾病（全身性紅斑性狼瘡、類風濕性關節炎）",
+      "title": "全身性自體免疫疾病（全身性紅斑性狼瘡、類風濕性關節炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7120-1",
+          "source": "autoimmune-diseases#disease-table",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_071",
+        "113-3_MS_031",
+        "109-2_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7121",
+      "parent": "t-5928",
+      "order": 2,
+      "natural_key": "自體免疫疾病>器官特異性自體免疫疾病（葛瑞夫茲氏病、第一型糖尿病、惡性貧血）",
+      "title": "器官特異性自體免疫疾病（葛瑞夫茲氏病、第一型糖尿病、惡性貧血）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7121-1",
+          "source": "autoimmune-diseases#disease-table",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7120-1"
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_066",
+        "110-1_BM_066",
+        "112-2_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5929",
+      "parent": null,
+      "order": 3,
+      "natural_key": "免疫缺陷疾病",
+      "title": "免疫缺陷疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7122",
+      "parent": "t-5929",
+      "order": 1,
+      "natural_key": "免疫缺陷疾病>原發性免疫缺乏症",
+      "title": "原發性免疫缺乏症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7122-1",
+          "source": "primary-immunodeficiency#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_070",
+        "113-3_BM_043",
+        "109-2_BM_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7123",
+      "parent": "t-5929",
+      "order": 2,
+      "natural_key": "免疫缺陷疾病>後天免疫缺乏症候群（愛滋病）",
+      "title": "後天免疫缺乏症候群（愛滋病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7123-1",
+          "source": "hiv-aids#human-immunodeficiency-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_036",
+        "111-1_MS_048",
+        "109-2_OP_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5930",
+      "parent": null,
+      "order": 4,
+      "natural_key": "移植免疫與腫瘤免疫",
+      "title": "移植免疫與腫瘤免疫",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7124",
+      "parent": "t-5930",
+      "order": 1,
+      "natural_key": "移植免疫與腫瘤免疫>腫瘤免疫監督機轉",
+      "title": "腫瘤免疫監督機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7124-1",
+          "source": "neoplasia#tumor-immunity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7125",
+      "parent": "t-5930",
+      "order": 2,
+      "natural_key": "移植免疫與腫瘤免疫>移植抗原、組織分型與排斥反應",
+      "title": "移植抗原、組織分型與排斥反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7125-1",
+          "source": "immunosuppressants#tissue-typing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7125-2",
+          "source": "immunosuppressants#rejection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_044",
+        "114-3_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7126",
+      "parent": "t-5930",
+      "order": 3,
+      "natural_key": "移植免疫與腫瘤免疫>移植體對抗宿主疾病與免疫抑制劑",
+      "title": "移植體對抗宿主疾病與免疫抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7126-1",
+          "source": "stem-cell-transplant#gvhd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7126-2",
+          "source": "immunosuppressants#classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_073",
+        "107-1_BM_064"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5931",
+      "parent": null,
+      "order": 5,
+      "natural_key": "疫苗與預防接種應用",
+      "title": "疫苗與預防接種應用",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7127",
+      "parent": "t-5931",
+      "order": 1,
+      "natural_key": "疫苗與預防接種應用>疫苗之種類與作用原理",
+      "title": "疫苗之種類與作用原理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7127-1",
+          "source": "immunization#vaccine-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_072",
+        "105-2_BM_068",
+        "114-1_BM_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7128",
+      "parent": "t-5931",
+      "order": 2,
+      "natural_key": "疫苗與預防接種應用>兒童及特殊族群（懷孕婦女等）預防接種",
+      "title": "兒童及特殊族群（懷孕婦女等）預防接種",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7128-1",
+          "source": "immunization#childhood-schedule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7128-2",
+          "source": "immunization#contraindications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7128-3",
+          "source": "immunization#vaccine-specific-contraindications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_OP_042",
+        "106-2_OP_059",
+        "110-2_PC_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5932",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7129",
+      "parent": "t-5932",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "6ebd5fd84f681c555b4fc8beab8de221cabc51784f5bf4754ea5ebfe70061f44"
+}

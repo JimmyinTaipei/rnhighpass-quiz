@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 384,
+  "version": 1,
+  "revision": "rev-384-1",
+  "status": "review",
+  "intro": "384/intro.md",
+  "sections": [
+    {
+      "key": "t-5980",
+      "parent": null,
+      "order": 1,
+      "natural_key": "原蟲",
+      "title": "原蟲",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7231",
+      "parent": "t-5980",
+      "order": 1,
+      "natural_key": "原蟲>腸道原蟲（痢疾阿米巴、梨形鞭毛蟲、陰道滴蟲）",
+      "title": "腸道原蟲（痢疾阿米巴、梨形鞭毛蟲、陰道滴蟲）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7231-1",
+          "source": "protozoa#entamoeba-histolytica",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7231-2",
+          "source": "protozoa#giardia-lamblia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7231-3",
+          "source": "protozoa#trichomonas-vaginalis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_080",
+        "113-1_BM_050",
+        "109-2_OP_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7232",
+      "parent": "t-5980",
+      "order": 2,
+      "natural_key": "原蟲>血液與組織原蟲（弓漿蟲、瘧原蟲、錐蟲、利什曼原蟲）",
+      "title": "血液與組織原蟲（弓漿蟲、瘧原蟲、錐蟲、利什曼原蟲）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7232-1",
+          "source": "protozoa#toxoplasma-gondii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7232-2",
+          "source": "protozoa#plasmodium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7232-3",
+          "source": "protozoa#trypanosoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7232-4",
+          "source": "protozoa#leishmania",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_080",
+        "109-2_BM_069",
+        "114-1_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5981",
+      "parent": null,
+      "order": 2,
+      "natural_key": "蠕蟲",
+      "title": "蠕蟲",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7233",
+      "parent": "t-5981",
+      "order": 1,
+      "natural_key": "蠕蟲>線蟲（蟯蟲、鉤蟲等腸道線蟲）",
+      "title": "線蟲（蟯蟲、鉤蟲等腸道線蟲）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7233-1",
+          "source": "helminths-ectoparasites#enterobius-vermicularis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-2",
+          "source": "helminths-ectoparasites#ascaris-lumbricoides",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-3",
+          "source": "helminths-ectoparasites#hookworm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-4",
+          "source": "helminths-ectoparasites#trichuris-trichiura",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-5",
+          "source": "helminths-ectoparasites#strongyloides-stercoralis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-6",
+          "source": "helminths-ectoparasites#toxocara-canis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-7",
+          "source": "helminths-ectoparasites#angiostrongylus-cantonensis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-8",
+          "source": "helminths-ectoparasites#trichinella-spiralis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7233-9",
+          "source": "helminths-ectoparasites#filariae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_080",
+        "111-1_BM_068",
+        "115-1_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7234",
+      "parent": "t-5981",
+      "order": 2,
+      "natural_key": "蠕蟲>吸蟲（肝吸蟲、血吸蟲、肺吸蟲）",
+      "title": "吸蟲（肝吸蟲、血吸蟲、肺吸蟲）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7234-1",
+          "source": "helminths-ectoparasites#clonorchis-sinensis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7234-2",
+          "source": "helminths-ectoparasites#paragonimus-westermani",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7234-3",
+          "source": "helminths-ectoparasites#schistosoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_080",
+        "106-2_makeup_BM_080",
+        "108-2_BM_080"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7235",
+      "parent": "t-5981",
+      "order": 3,
+      "natural_key": "蠕蟲>絛蟲（腸絛蟲與囊尾蚴病）",
+      "title": "絛蟲（腸絛蟲與囊尾蚴病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7235-1",
+          "source": "helminths-ectoparasites#taenia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7235-2",
+          "source": "helminths-ectoparasites#other-cestodes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_080"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5982",
+      "parent": null,
+      "order": 3,
+      "natural_key": "醫用昆蟲學",
+      "title": "醫用昆蟲學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7236",
+      "parent": "t-5982",
+      "order": 1,
+      "natural_key": "醫用昆蟲學>疥蟲與疥瘡",
+      "title": "疥蟲與疥瘡",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7236-1",
+          "source": "helminths-ectoparasites#sarcoptes-scabiei",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_MS_028",
+        "107-2_MS_046",
+        "106-2_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7237",
+      "parent": "t-5982",
+      "order": 2,
+      "natural_key": "醫用昆蟲學>病媒節肢動物（蚊、蜱、蝨、蚤）",
+      "title": "病媒節肢動物（蚊、蜱、蝨、蚤）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7237-1",
+          "source": "helminths-ectoparasites#arthropod-vectors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7237-2",
+          "source": "helminths-ectoparasites#pediculus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7237-3",
+          "source": "atypical-bacteria#orientia-tsutsugamushi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_047",
+        "113-2_PC_030",
+        "112-3_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5983",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7238",
+      "parent": "t-5983",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "9dbaca6f1b41bad7033cc624cb4bd7260383d2be3bcb2bb78aa6127474f731ac"
+}

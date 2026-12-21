@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 375,
+  "version": 1,
+  "revision": "rev-375-1",
+  "status": "review",
+  "intro": "375/intro.md",
+  "sections": [
+    {
+      "key": "t-5939",
+      "parent": null,
+      "order": 1,
+      "natural_key": "白喉棒狀桿菌",
+      "title": "白喉棒狀桿菌",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7144",
+      "parent": "t-5939",
+      "order": 1,
+      "natural_key": "白喉棒狀桿菌>白喉桿菌與白喉",
+      "title": "白喉桿菌與白喉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7144-1",
+          "source": "gram-positive-bacteria#corynebacterium-diphtheriae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_067",
+        "108-1_BM_076",
+        "114-3_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5940",
+      "parent": null,
+      "order": 2,
+      "natural_key": "分枝桿菌屬",
+      "title": "分枝桿菌屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7145",
+      "parent": "t-5940",
+      "order": 1,
+      "natural_key": "分枝桿菌屬>結核分枝桿菌與結核病（肺結核、結核性心包炎）",
+      "title": "結核分枝桿菌與結核病（肺結核、結核性心包炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7145-1",
+          "source": "tuberculosis#mycobacterium-tuberculosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7145-2",
+          "source": "tuberculosis#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7145-3",
+          "source": "tuberculosis#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7145-4",
+          "source": "tuberculosis#infection-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7145-5",
+          "source": "tuberculosis#children-bcg",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_075",
+        "105-2_BM_076",
+        "108-2_BM_077"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7146",
+      "parent": "t-5940",
+      "order": 2,
+      "natural_key": "分枝桿菌屬>痲瘋桿菌與漢生病（痲瘋）",
+      "title": "痲瘋桿菌與漢生病（痲瘋）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7146-1",
+          "source": "gram-positive-bacteria#mycobacterium-leprae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_076",
+        "113-1_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5941",
+      "parent": null,
+      "order": 3,
+      "natural_key": "需氧革蘭氏陽性帶芽孢桿菌屬",
+      "title": "需氧革蘭氏陽性帶芽孢桿菌屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7147",
+      "parent": "t-5941",
+      "order": 1,
+      "natural_key": "需氧革蘭氏陽性帶芽孢桿菌屬>炭疽桿菌與炭疽病",
+      "title": "炭疽桿菌與炭疽病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7147-1",
+          "source": "gram-positive-bacteria#bacillus-anthracis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7148",
+      "parent": "t-5941",
+      "order": 2,
+      "natural_key": "需氧革蘭氏陽性帶芽孢桿菌屬>蠟樣桿菌與食物中毒",
+      "title": "蠟樣桿菌與食物中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7148-1",
+          "source": "gram-positive-bacteria#bacillus-cereus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5942",
+      "parent": null,
+      "order": 4,
+      "natural_key": "其他革蘭氏陽性桿菌",
+      "title": "其他革蘭氏陽性桿菌",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7149",
+      "parent": "t-5942",
+      "order": 1,
+      "natural_key": "其他革蘭氏陽性桿菌>單核球增多性李斯特菌與感染性腦膜炎、腸炎",
+      "title": "單核球增多性李斯特菌與感染性腦膜炎、腸炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7149-1",
+          "source": "gram-positive-bacteria#listeria-monocytogenes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_070",
+        "111-1_BM_075"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5943",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7150",
+      "parent": "t-5943",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "ab599fdd3fe7231f0162829c181cc2e62c08cc4d9b3312f01654ec98dcccc26c"
+}
