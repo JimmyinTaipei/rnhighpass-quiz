@@ -245,7 +245,7 @@ references:
    1. 傷口敷料滲濕或受污染時**立即更換**
    2. 維持各項引流管通暢與密閉引流，避免分泌物滯留
    3. 長期使用氧氣時，潮濕瓶使用無菌蒸餾水並依院內規範定期清潔更換（見 [[oxygen-therapy#precautions]]）
-   4. **無菌溶液開封管理**：開封時註記日期與時間；國考(113-3_FA_003)採 **24 小時內**用完或丟棄（不可放置長達 7 天）；現行美國 CDC 注射安全指引則建議不含防腐劑的單次劑量瓶(single-dose vial)開封穿刺後應**立即丟棄、不可留存**，臨床依各院感染管制規範執行（來源：[CDC Injection Safety](https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html)）
+   4. **無菌溶液開封管理**：依用途區分；**外用／沖洗用瓶裝無菌溶液**（如生理食鹽水、蒸餾水）開封時註記日期與時間，國考(113-3_FA_003)採 **24 小時內**用完或丟棄（不可放置長達 7 天，已倒出不可倒回原瓶；臨床依各院感染管制規範，待核對：疾管署現行公開指引直連網址）；**注射用單次劑量瓶**（single-dose vial，不含防腐劑）依美國 CDC 注射安全指引僅供單一病人單次使用，穿刺後剩餘藥液應**立即丟棄、不可留存**（來源：[CDC Clinical Safety: Injection Safety](https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html)）
 3. **環境清潔與醫療廢棄物處理**：沾血或分泌物之紗布、棉枝、紙尿褲屬**感染性可燃**廢棄物；手術縫合針、注射針頭等廢尖銳器具須投入防刺穿容器，經**滅菌後粉碎**或高溫焚化處理；詳細分類、貯存容器顏色與貯存規定見 [[patient-safety-environment#medical-waste]] 與 [[hospital-safety-environment#medical-waste]]
 
 ## 增加個體的抵抗力 {#host-resistance}

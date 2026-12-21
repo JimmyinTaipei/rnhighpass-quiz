@@ -336,9 +336,9 @@ references:
 | **光照治療** | 高亮度光線**經由眼睛（視網膜）**傳至視交叉上核，調節**松果體褪黑激素**分泌與晝夜節律 | **季節性憂鬱症**（多於秋冬發作）；常見於早晨進行 |
 | **重複經顱磁刺激(rTMS)** | 非侵入性、不需麻醉；線圈產生磁場脈衝刺激大腦皮質情緒調控迴路（多為前額葉） | 藥物效果不佳之重鬱症（來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
 | **迷走神經刺激術(VNS)** | 手術將脈衝產生器植入胸部皮下，導線纏繞**左側迷走神經**規律送出微弱電刺激 | 難治型憂鬱症（來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
-| **睡眠剝削治療法** | 短期全夜或後半夜限制睡眠以短暫改變節律與情緒狀態 | 輔助或短期改善重鬱情緒，恢復正常睡眠後症狀易復發，需搭配後續治療（待核對：權威臨床指引網址） |
-| **快速安神法（快速鎮靜）** | 針對急性激躁或嚴重暴力風險者，依醫囑給予短效抗精神病藥或苯二氮平類針劑快速降溫 | 須密切監測生命徵象、血壓、呼吸道與錐體外徑副作用（待核對：權威臨床指引網址） |
-| **精神外科手術（含深腦刺激 DBS）** | 深腦刺激(DBS)以植入電極調控深部異常腦迴路；傳統前額葉白質切開術因不可逆副作用已淘汰 | 僅用於極嚴重且多重標準治療無效之頑固型病人（來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
+| **睡眠剝削治療法** | 短期全夜或後半夜限制睡眠以短暫改變節律與情緒狀態 | CANMAT 2023 指引列為**第三線輔助**選項；可短暫改善重鬱情緒但恢復睡眠後易復發，且具**誘發雙相轉躁**風險，需於醫療監督下搭配後續治療（來源：[CANMAT 2023 MDD Guidelines](https://pubmed.ncbi.nlm.nih.gov/38711351/)） |
+| **快速安神法（快速鎮靜）** | 針對無法口服且具急性激躁或嚴重暴力風險者，依醫囑給予短效抗精神病藥或苯二氮平類針劑（如 IM lorazepam、haloperidol）快速降溫 | 須密切監測生命徵象（脈搏、血壓、呼吸、體溫）、意識程度、呼吸道與錐體外徑副作用；NICE NG10 建議至少每小時監測，高風險或鎮靜狀態每 15 分鐘一次（來源：[NICE NG10: Rapid tranquillisation](https://www.nice.org.uk/guidance/ng10/chapter/Recommendations#rapid-tranquillisation-2)） |
+| **精神外科手術（含深腦刺激 DBS）** | 深腦刺激(DBS)以植入電極調控深部異常腦迴路；傳統前額葉白質切開術因不可逆副作用已淘汰 | DBS 於精神疾病仍屬試驗性，僅用於極嚴重且多重標準治療無效之頑固型病人（如重度強迫症、憂鬱症，來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
 
 :::
 

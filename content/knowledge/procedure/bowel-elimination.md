@@ -370,7 +370,7 @@ references:
 4. 數字：**41–43 ℃**、液面到肛門 **45–60 cm**、每分鐘 **100–150 mL**、每次約 500 mL，回流完再灌下一次，清潔目的灌到**回流液和灌入液一樣清**
 5. 姿勢同灌腸，**左側臥**
 6. 禁忌：肛門括約肌鬆弛且有痔瘡疼痛、腸道或肛門附近惡性腫瘤或發炎傷口、腸道發炎或腸結核、腸息肉、一般情況差或昏迷
-7. **乙狀結腸造口灌洗**：一種寫法為清水約 41 ℃、高度 45–60 cm、約 10 分鐘內灌完；[[colorectal-cancer#irrigation]] 整理的是溫開水約 37–38 ℃、灌洗袋約與肩同高，兩處數字不同，作答看題目情境
+7. **乙狀結腸造口灌洗**：現行臨床造口衛教建議使用**微溫水**（近體溫約 **37–38 ℃**，不可過冷或過熱）、灌洗袋底**與肩同高**（約離造口 45 cm，與 [[colorectal-cancer#irrigation]] 一致，來源：[MSKCC Colostomy Irrigation](https://www.mskcc.org/cancer-care/patient-education/colostomy-irrigation-instructions-sigmoid-descending-colostomy)、[中國醫大附醫衛教](https://www.cmuh.cmu.edu.tw/HealthEdus/Detail_EN?no=6847)）；部分傳統基護考題寫清水約 41 ℃、高度 45–60 cm、約 10 分鐘內灌完，作答看題目情境
 
 ::questions{ids="113-1_FA_020,105-2_FA_036"}
 
