@@ -1,0 +1,1116 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 419,
+  "version": 1,
+  "revision": "rev-419-1",
+  "status": "review",
+  "intro": "419/intro.md",
+  "sections": [
+    {
+      "key": "t-6130",
+      "parent": null,
+      "order": 1,
+      "natural_key": "呼吸系統評估與診療處置",
+      "title": "呼吸系統評估與診療處置",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7628",
+      "parent": "t-6130",
+      "order": 1,
+      "natural_key": "呼吸系統評估與診療處置>呼吸系統身體評估與診斷處置護理",
+      "title": "呼吸系統身體評估與診斷處置護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7628-1",
+          "source": "respiratory-assessment#patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-2",
+          "source": "respiratory-assessment#inspection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-3",
+          "source": "respiratory-assessment#palpation-percussion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-4",
+          "source": "respiratory-assessment#breath-sounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-5",
+          "source": "respiratory-assessment#adventitious",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-6",
+          "source": "respiratory-assessment#voice-sounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-7",
+          "source": "respiratory-assessment#dyspnea-hypoxia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-8",
+          "source": "respiratory-assessment#pulse-oximetry",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-9",
+          "source": "respiratory-assessment#sputum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-10",
+          "source": "artificial-airway#intubation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-11",
+          "source": "artificial-airway#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-12",
+          "source": "artificial-airway#tracheostomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-13",
+          "source": "bronchoscopy#post-procedure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-14",
+          "source": "oxygen-therapy#devices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-15",
+          "source": "pulmonary-function-test#core-indices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_046",
+        "115-1_MS_032",
+        "114-1_MS_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7629",
+      "parent": "t-6130",
+      "order": 2,
+      "natural_key": "呼吸系統評估與診療處置>動脈血液氣體分析判讀與應用",
+      "title": "動脈血液氣體分析判讀與應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7629-1",
+          "source": "abg#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-2",
+          "source": "abg#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-3",
+          "source": "abg#respiratory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-4",
+          "source": "abg#respiratory-acidosis-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-5",
+          "source": "abg#respiratory-alkalosis-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-6",
+          "source": "abg#metabolic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-7",
+          "source": "abg#oxygenation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7629-8",
+          "source": "abg#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_MS_034",
+        "113-3_MS_033",
+        "113-2_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6131",
+      "parent": null,
+      "order": 2,
+      "natural_key": "下呼吸道通道病變",
+      "title": "下呼吸道通道病變",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7630",
+      "parent": "t-6131",
+      "order": 1,
+      "natural_key": "下呼吸道通道病變>慢性阻塞性肺病（慢性支氣管炎、肺氣腫）",
+      "title": "慢性阻塞性肺病（慢性支氣管炎、肺氣腫）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7630-1",
+          "source": "copd#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-2",
+          "source": "copd#bronchitis-vs-emphysema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-3",
+          "source": "copd#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-4",
+          "source": "copd#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-5",
+          "source": "copd#drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-6",
+          "source": "copd#exacerbation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-7",
+          "source": "copd#oxygen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-8",
+          "source": "copd#breathing-exercises",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-9",
+          "source": "copd#nutrition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-10",
+          "source": "copd#nursing-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7630-11",
+          "source": "copd#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_047",
+        "113-3_MS_036",
+        "113-1_MS_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7631",
+      "parent": "t-6131",
+      "order": 2,
+      "natural_key": "下呼吸道通道病變>氣喘與異物阻塞、急性支氣管炎",
+      "title": "氣喘與異物阻塞、急性支氣管炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7631-1",
+          "source": "asthma#inflammation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-2",
+          "source": "asthma#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-3",
+          "source": "asthma#triggers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-4",
+          "source": "asthma#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-5",
+          "source": "asthma#spirometry",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-6",
+          "source": "asthma#pef",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-7",
+          "source": "asthma#symptom-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-8",
+          "source": "asthma#step-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-9",
+          "source": "asthma#exacerbation-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-10",
+          "source": "asthma#exacerbation-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-11",
+          "source": "asthma#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_035",
+        "114-3_MS_031",
+        "113-1_MS_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7632",
+      "parent": "t-6131",
+      "order": 3,
+      "natural_key": "下呼吸道通道病變>支氣管擴張症與囊性纖維化",
+      "title": "支氣管擴張症與囊性纖維化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7632-1",
+          "source": "copd#bronchiectasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7632-2",
+          "source": "copd#cystic-fibrosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_079",
+        "108-2_MS_056",
+        "107-1_MS_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6132",
+      "parent": null,
+      "order": 3,
+      "natural_key": "肺實質病變",
+      "title": "肺實質病變",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7633",
+      "parent": "t-6132",
+      "order": 1,
+      "natural_key": "肺實質病變>急性呼吸窘迫症候群與急性呼吸衰竭",
+      "title": "急性呼吸窘迫症候群與急性呼吸衰竭",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7633-1",
+          "source": "ards-respiratory-failure#respiratory-failure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-2",
+          "source": "ards-respiratory-failure#ards-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-3",
+          "source": "ards-respiratory-failure#ards-pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-4",
+          "source": "ards-respiratory-failure#ards-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-5",
+          "source": "ards-respiratory-failure#ards-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-6",
+          "source": "ards-respiratory-failure#ards-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-7",
+          "source": "mechanical-ventilation#modes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-8",
+          "source": "mechanical-ventilation#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-9",
+          "source": "mechanical-ventilation#alarms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7633-10",
+          "source": "mechanical-ventilation#weaning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_036",
+        "114-3_MS_033",
+        "113-2_MS_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7634",
+      "parent": "t-6132",
+      "order": 2,
+      "natural_key": "肺實質病變>肺炎、肺膿瘍與肺結核",
+      "title": "肺炎、肺膿瘍與肺結核",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7634-1",
+          "source": "pneumonia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-2",
+          "source": "pneumonia#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-3",
+          "source": "pneumonia#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-4",
+          "source": "pneumonia#severity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-5",
+          "source": "pneumonia#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-6",
+          "source": "pneumonia#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-7",
+          "source": "pneumonia#aspiration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-8",
+          "source": "pneumonia#vap-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-9",
+          "source": "pneumonia#chest-physiotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-10",
+          "source": "tuberculosis#clinical-features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-11",
+          "source": "tuberculosis#infection-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-12",
+          "source": "tuberculosis#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-13",
+          "source": "tuberculosis#isolation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-14",
+          "source": "tuberculosis#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_024",
+        "115-1_MS_035",
+        "114-3_MS_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7635",
+      "parent": "t-6132",
+      "order": 3,
+      "natural_key": "肺實質病變>肺塵埃沉著症、肺擴張不全與肺纖維化",
+      "title": "肺塵埃沉著症、肺擴張不全與肺纖維化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7635-1",
+          "source": "restrictive-lung-diseases#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7635-2",
+          "source": "restrictive-lung-diseases#interstitial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7635-3",
+          "source": "restrictive-lung-diseases#pneumoconiosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7635-4",
+          "source": "restrictive-lung-diseases#asbestos",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7635-5",
+          "source": "restrictive-lung-diseases#atelectasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_MS_059",
+        "111-1_MS_055",
+        "108-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7636",
+      "parent": "t-6132",
+      "order": 4,
+      "natural_key": "肺實質病變>肺癌",
+      "title": "肺癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7636-1",
+          "source": "lung-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-2",
+          "source": "lung-cancer#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-3",
+          "source": "lung-cancer#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-4",
+          "source": "lung-cancer#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-5",
+          "source": "lung-cancer#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-6",
+          "source": "lung-cancer#preop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-7",
+          "source": "lung-cancer#chest-tubes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-8",
+          "source": "lung-cancer#positioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7636-9",
+          "source": "lung-cancer#respiratory-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_MS_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6133",
+      "parent": null,
+      "order": 4,
+      "natural_key": "血管性病變",
+      "title": "血管性病變",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7637",
+      "parent": "t-6133",
+      "order": 1,
+      "natural_key": "血管性病變>肺栓塞與肺水腫",
+      "title": "肺栓塞與肺水腫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7637-1",
+          "source": "pulmonary-embolism-hypertension#pe-risk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-2",
+          "source": "pulmonary-embolism-hypertension#pe-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-3",
+          "source": "pulmonary-embolism-hypertension#pe-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-4",
+          "source": "pulmonary-embolism-hypertension#pe-classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-5",
+          "source": "pulmonary-embolism-hypertension#pe-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-6",
+          "source": "pulmonary-embolism-hypertension#pe-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-7",
+          "source": "pulmonary-embolism-hypertension#pulmonary-edema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-8",
+          "source": "anticoagulants#warfarin-teaching",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-9",
+          "source": "thrombolytics#pe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_035",
+        "115-1_MS_036",
+        "114-3_MS_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7638",
+      "parent": "t-6133",
+      "order": 2,
+      "natural_key": "血管性病變>肺高壓症與肺心症",
+      "title": "肺高壓症與肺心症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7638-1",
+          "source": "pulmonary-embolism-hypertension#pulmonary-hypertension",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_037",
+        "114-3_MS_035",
+        "107-1_MS_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6134",
+      "parent": null,
+      "order": 5,
+      "natural_key": "胸廓與肋膜病變",
+      "title": "胸廓與肋膜病變",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7639",
+      "parent": "t-6134",
+      "order": 1,
+      "natural_key": "胸廓與肋膜病變>肋膜炎、肋膜積水、膿胸、氣胸與血胸",
+      "title": "肋膜炎、肋膜積水、膿胸、氣胸與血胸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7639-1",
+          "source": "pleural-chest-trauma#pleurisy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-2",
+          "source": "pleural-chest-trauma#effusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-3",
+          "source": "pleural-chest-trauma#empyema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-4",
+          "source": "pleural-chest-trauma#pneumothorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-5",
+          "source": "pleural-chest-trauma#open-pneumothorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-6",
+          "source": "pleural-chest-trauma#tension-pneumothorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-7",
+          "source": "pleural-chest-trauma#hemothorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-8",
+          "source": "thoracentesis#pre-procedure-positioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-9",
+          "source": "thoracentesis#specimen-interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-10",
+          "source": "thoracentesis#complications-red-flags",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_034",
+        "113-1_MS_034",
+        "110-2_MS_056"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7640",
+      "parent": "t-6134",
+      "order": 2,
+      "natural_key": "胸廓與肋膜病變>胸腔手術與胸腔水下引流",
+      "title": "胸腔手術與胸腔水下引流",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7640-1",
+          "source": "chest-tube#principle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-2",
+          "source": "chest-tube#indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-3",
+          "source": "chest-tube#reading",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-4",
+          "source": "chest-tube#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-5",
+          "source": "chest-tube#removal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-6",
+          "source": "chest-tube#thoracic-surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-7",
+          "source": "chest-tube#alarms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_033",
+        "113-2_MS_031",
+        "112-1_MS_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7641",
+      "parent": "t-6134",
+      "order": 3,
+      "natural_key": "胸廓與肋膜病變>肋骨骨折與連枷胸",
+      "title": "肋骨骨折與連枷胸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7641-1",
+          "source": "pleural-chest-trauma#rib-fracture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7641-2",
+          "source": "pleural-chest-trauma#flail-chest",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7641-3",
+          "source": "pleural-chest-trauma#pulmonary-contusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_MS_053",
+        "109-2_MS_059",
+        "106-1_MS_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6135",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7642",
+      "parent": "t-6135",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "eca43f163228b9a6422655eac61f21af97fd4fa50d60586d1c92b7359c6bdced"
+}

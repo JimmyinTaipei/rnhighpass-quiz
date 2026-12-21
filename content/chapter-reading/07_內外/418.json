@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 418,
+  "version": 1,
+  "revision": "rev-418-1",
+  "status": "review",
+  "intro": "418/intro.md",
+  "sections": [
+    {
+      "key": "t-6124",
+      "parent": null,
+      "order": 1,
+      "natural_key": "內分泌腺體與激素總論",
+      "title": "內分泌腺體與激素總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7614",
+      "parent": "t-6124",
+      "order": 1,
+      "natural_key": "內分泌腺體與激素總論>內分泌系統構造功能與激素調節總論",
+      "title": "內分泌系統構造功能與激素調節總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7614-1",
+          "source": "endocrine-overview#hormone-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7614-2",
+          "source": "endocrine-overview#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7614-3",
+          "source": "endocrine-overview#feedback",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7614-4",
+          "source": "endocrine-overview#pineal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_044",
+        "114-2_MS_042",
+        "112-3_MS_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6125",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腦下垂體與下視丘疾病",
+      "title": "腦下垂體與下視丘疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7615",
+      "parent": "t-6125",
+      "order": 1,
+      "natural_key": "腦下垂體與下視丘疾病>腦下垂體後葉疾病（尿崩症、抗利尿激素分泌不當症候群）",
+      "title": "腦下垂體後葉疾病（尿崩症、抗利尿激素分泌不當症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7615-1",
+          "source": "diabetes-insipidus-siadh#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-2",
+          "source": "diabetes-insipidus-siadh#di-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-3",
+          "source": "diabetes-insipidus-siadh#di-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-4",
+          "source": "diabetes-insipidus-siadh#water-deprivation-test",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-5",
+          "source": "diabetes-insipidus-siadh#di-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-6",
+          "source": "diabetes-insipidus-siadh#di-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-7",
+          "source": "diabetes-insipidus-siadh#siadh-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-8",
+          "source": "diabetes-insipidus-siadh#siadh-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-9",
+          "source": "diabetes-insipidus-siadh#siadh-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-10",
+          "source": "diabetes-insipidus-siadh#siadh-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-11",
+          "source": "pituitary-hormones#adh-analogues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7615-12",
+          "source": "sodium#siadh-di",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_043",
+        "114-1_MS_045",
+        "113-3_MS_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7616",
+      "parent": "t-6125",
+      "order": 2,
+      "natural_key": "腦下垂體與下視丘疾病>腦下垂體前葉疾病（機能亢進、機能低下）",
+      "title": "腦下垂體前葉疾病（機能亢進、機能低下）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7616-1",
+          "source": "pituitary-disorders#adenoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7616-2",
+          "source": "pituitary-disorders#gh-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7616-3",
+          "source": "pituitary-disorders#hypopituitarism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7616-4",
+          "source": "pituitary-disorders#apoplexy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7616-5",
+          "source": "pituitary-disorders#transsphenoidal-surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_029",
+        "115-1_MS_044",
+        "114-1_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6126",
+      "parent": null,
+      "order": 3,
+      "natural_key": "甲狀腺與副甲狀腺疾病",
+      "title": "甲狀腺與副甲狀腺疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7617",
+      "parent": "t-6126",
+      "order": 1,
+      "natural_key": "甲狀腺與副甲狀腺疾病>副甲狀腺功能亢進與低下",
+      "title": "副甲狀腺功能亢進與低下",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7617-1",
+          "source": "parathyroid-disorders#hyperparathyroidism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-2",
+          "source": "parathyroid-disorders#hyper-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-3",
+          "source": "parathyroid-disorders#hyper-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-4",
+          "source": "parathyroid-disorders#hypoparathyroidism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-5",
+          "source": "parathyroid-disorders#hypo-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-6",
+          "source": "parathyroid-disorders#acute-hypocalcemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-7",
+          "source": "parathyroid-disorders#hypo-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7617-8",
+          "source": "calcium-phosphate#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_045",
+        "114-3_MS_042",
+        "113-3_MS_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7618",
+      "parent": "t-6126",
+      "order": 2,
+      "natural_key": "甲狀腺與副甲狀腺疾病>甲狀腺功能亢進與甲狀腺風暴",
+      "title": "甲狀腺功能亢進與甲狀腺風暴",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7618-1",
+          "source": "hyperthyroidism#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-2",
+          "source": "hyperthyroidism#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-3",
+          "source": "hyperthyroidism#antithyroid-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-4",
+          "source": "hyperthyroidism#iodine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-5",
+          "source": "hyperthyroidism#radioactive-iodine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-6",
+          "source": "hyperthyroidism#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-7",
+          "source": "hyperthyroidism#thyroid-storm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-8",
+          "source": "hyperthyroidism#thyroidectomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-9",
+          "source": "thyroid-drugs#thionamides",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7618-10",
+          "source": "thyroid-function-tests#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_039",
+        "115-1_MS_046",
+        "113-1_MS_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7619",
+      "parent": "t-6126",
+      "order": 3,
+      "natural_key": "甲狀腺與副甲狀腺疾病>甲狀腺功能低下、甲狀腺炎與腫瘤",
+      "title": "甲狀腺功能低下、甲狀腺炎與腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7619-1",
+          "source": "hypothyroidism#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-2",
+          "source": "hypothyroidism#thyroiditis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-3",
+          "source": "hypothyroidism#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-4",
+          "source": "hypothyroidism#levothyroxine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-5",
+          "source": "hypothyroidism#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-6",
+          "source": "hypothyroidism#myxedema-coma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-7",
+          "source": "thyroid-nodules-cancer#nodules",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-8",
+          "source": "thyroid-nodules-cancer#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7619-9",
+          "source": "thyroid-nodules-cancer#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_031",
+        "112-2_MS_074",
+        "110-2_MS_069"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6127",
+      "parent": null,
+      "order": 4,
+      "natural_key": "腎上腺疾病",
+      "title": "腎上腺疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7620",
+      "parent": "t-6127",
+      "order": 1,
+      "natural_key": "腎上腺疾病>腎上腺皮質功能亢進（庫欣氏症候群、多醛固酮症）",
+      "title": "腎上腺皮質功能亢進（庫欣氏症候群、多醛固酮症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7620-1",
+          "source": "cushing-syndrome#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-2",
+          "source": "cushing-syndrome#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-3",
+          "source": "cushing-syndrome#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-4",
+          "source": "cushing-syndrome#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-5",
+          "source": "cushing-syndrome#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-6",
+          "source": "cushing-syndrome#adrenalectomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-7",
+          "source": "pheochromocytoma-aldosteronism#pa-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-8",
+          "source": "pheochromocytoma-aldosteronism#pa-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7620-9",
+          "source": "corticosteroids#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_043",
+        "113-3_MS_045",
+        "111-2_MS_069"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7621",
+      "parent": "t-6127",
+      "order": 2,
+      "natural_key": "腎上腺疾病>腎上腺皮質功能低下（愛迪生氏病）",
+      "title": "腎上腺皮質功能低下（愛迪生氏病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7621-1",
+          "source": "adrenal-insufficiency#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7621-2",
+          "source": "adrenal-insufficiency#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7621-3",
+          "source": "adrenal-insufficiency#adrenal-crisis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7621-4",
+          "source": "adrenal-insufficiency#long-term",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7621-5",
+          "source": "adrenal-insufficiency#steroid-withdrawal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7621-6",
+          "source": "corticosteroids#stress-dose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_MS_042",
+        "113-2_MS_042",
+        "112-2_MS_069"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7622",
+      "parent": "t-6127",
+      "order": 3,
+      "natural_key": "腎上腺疾病>腎上腺髓質病變（嗜鉻細胞瘤）",
+      "title": "腎上腺髓質病變（嗜鉻細胞瘤）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7622-1",
+          "source": "pheochromocytoma-aldosteronism#pheo-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7622-2",
+          "source": "pheochromocytoma-aldosteronism#pheo-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7622-3",
+          "source": "pheochromocytoma-aldosteronism#pheo-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_028",
+        "115-1_MS_043",
+        "112-2_MS_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6128",
+      "parent": null,
+      "order": 5,
+      "natural_key": "胰臟疾病與糖尿病",
+      "title": "胰臟疾病與糖尿病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7623",
+      "parent": "t-6128",
+      "order": 1,
+      "natural_key": "胰臟疾病與糖尿病>糖尿病診斷、醫療與護理處置",
+      "title": "糖尿病診斷、醫療與護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7623-1",
+          "source": "diabetes#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-2",
+          "source": "diabetes#drug-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-3",
+          "source": "insulin#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-4",
+          "source": "insulin#mixing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-5",
+          "source": "insulin#injection-sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-6",
+          "source": "diabetes#insulin-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-7",
+          "source": "diabetes#nursing-insulin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-8",
+          "source": "diabetes#smbg",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-9",
+          "source": "diabetes#foot-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-10",
+          "source": "diabetes#sick-day",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-11",
+          "source": "diabetes#diet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-12",
+          "source": "diabetes#exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-13",
+          "source": "hba1c#targets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-14",
+          "source": "metformin#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-15",
+          "source": "sulfonylureas#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-16",
+          "source": "alpha-glucosidase-inhibitors#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-17",
+          "source": "glp1-receptor-agonists#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-18",
+          "source": "blood-glucose#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7623-19",
+          "source": "ogtt#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_030",
+        "115-2_MS_047",
+        "114-1_MS_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7624",
+      "parent": "t-6128",
+      "order": 2,
+      "natural_key": "胰臟疾病與糖尿病>糖尿病分類與病理機轉",
+      "title": "糖尿病分類與病理機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7624-1",
+          "source": "diabetes#insulin-glut4",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-2",
+          "source": "diabetes#counter-regulatory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-3",
+          "source": "diabetes#patho-type1",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-4",
+          "source": "diabetes#patho-type2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-5",
+          "source": "diabetes#hyperglycemia-damage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-6",
+          "source": "diabetes#type1",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-7",
+          "source": "diabetes#type2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-8",
+          "source": "diabetes#gdm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7624-9",
+          "source": "diabetes#other-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_046",
+        "112-2_MS_073",
+        "109-1_MS_069"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7625",
+      "parent": "t-6128",
+      "order": 3,
+      "natural_key": "胰臟疾病與糖尿病>糖尿病合併症",
+      "title": "糖尿病合併症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7625-1",
+          "source": "diabetes#hypoglycemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-2",
+          "source": "diabetes#dka",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-3",
+          "source": "diabetes#hhs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-4",
+          "source": "diabetes#dka-vs-hhs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-5",
+          "source": "diabetes#somogyi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-6",
+          "source": "diabetes#retinopathy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-7",
+          "source": "diabetes#nephropathy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-8",
+          "source": "diabetes#neuropathy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-9",
+          "source": "diabetes#diabetic-foot",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-10",
+          "source": "diabetes#macrovascular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7625-11",
+          "source": "ketones#increased",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_044",
+        "114-1_MS_042",
+        "113-2_MS_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7626",
+      "parent": "t-6128",
+      "order": 4,
+      "natural_key": "胰臟疾病與糖尿病>代謝症候群",
+      "title": "代謝症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7626-1",
+          "source": "older-adult-chronic-disease#lifestyle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7626-2",
+          "source": "diabetes#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_049",
+        "112-1_PC_038",
+        "111-1_PC_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6129",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7627",
+      "parent": "t-6129",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "8527abe7f8208002f4bd840225548598a4dadc5d32502ea3ab862d931734d974"
+}

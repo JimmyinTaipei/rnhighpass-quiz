@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 416,
+  "version": 1,
+  "revision": "rev-416-1",
+  "status": "review",
+  "intro": "416/intro.md",
+  "sections": [
+    {
+      "key": "t-6115",
+      "parent": null,
+      "order": 1,
+      "natural_key": "急症護理",
+      "title": "急症護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7591",
+      "parent": "t-6115",
+      "order": 1,
+      "natural_key": "急症護理>檢傷分類與急症病人評估",
+      "title": "檢傷分類與急症病人評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7591-1",
+          "source": "emergency-nursing#ttas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7591-2",
+          "source": "emergency-nursing#primary-survey",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7591-3",
+          "source": "emergency-nursing#secondary-survey",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7591-4",
+          "source": "emergency-nursing#start-triage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_075",
+        "109-2_MS_076",
+        "110-1_MS_077"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7592",
+      "parent": "t-6115",
+      "order": 2,
+      "natural_key": "急症護理>常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）",
+      "title": "常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7592-1",
+          "source": "shock#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7592-2",
+          "source": "shock#hypovolemic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7592-3",
+          "source": "shock#cardiogenic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7592-4",
+          "source": "shock#distributive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7592-5",
+          "source": "sepsis#hour-1-bundle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7592-6",
+          "source": "emergency-nursing#poisoning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7592-7",
+          "source": "emergency-nursing#first-aid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_076",
+        "112-2_MS_077",
+        "114-3_MS_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7593",
+      "parent": "t-6115",
+      "order": 3,
+      "natural_key": "急症護理>心肺腦復甦術",
+      "title": "心肺腦復甦術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7593-1",
+          "source": "cpr#chain-of-survival",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7593-2",
+          "source": "cpr#adult",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7593-3",
+          "source": "cpr#aed",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7593-4",
+          "source": "cpr#acls",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_075",
+        "108-2_MS_078",
+        "114-2_MS_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6116",
+      "parent": null,
+      "order": 2,
+      "natural_key": "重症護理",
+      "title": "重症護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7594",
+      "parent": "t-6116",
+      "order": 1,
+      "natural_key": "重症護理>重症單位評估與護理措施",
+      "title": "重症單位評估與護理措施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7594-1",
+          "source": "artificial-airway#intubation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7594-2",
+          "source": "central-venous-catheter#cvp-interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7594-3",
+          "source": "central-venous-catheter#clabsi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7594-4",
+          "source": "shock#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_049",
+        "108-2_MS_023",
+        "105-1_MS_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7595",
+      "parent": "t-6116",
+      "order": 2,
+      "natural_key": "重症護理>重症病人與家屬之壓力源",
+      "title": "重症病人與家屬之壓力源",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7595-1",
+          "source": "emergency-nursing#icu-stressors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7596",
+      "parent": "t-6116",
+      "order": 3,
+      "natural_key": "重症護理>加護病房法律與倫理議題",
+      "title": "加護病房法律與倫理議題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7596-1",
+          "source": "nursing-ethics-principles#four-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7596-2",
+          "source": "end-of-life-care#hospice-act",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7596-3",
+          "source": "end-of-life-care#patient-autonomy-act",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7596-4",
+          "source": "end-of-life-care#brain-death",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6117",
+      "parent": null,
+      "order": 3,
+      "natural_key": "疼痛護理",
+      "title": "疼痛護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7597",
+      "parent": "t-6117",
+      "order": 1,
+      "natural_key": "疼痛護理>疼痛機轉與疼痛理論",
+      "title": "疼痛機轉與疼痛理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7597-1",
+          "source": "pain-management#nociception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7597-2",
+          "source": "pain-management#gate-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7597-3",
+          "source": "pain-management#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7598",
+      "parent": "t-6117",
+      "order": 2,
+      "natural_key": "疼痛護理>疼痛評估",
+      "title": "疼痛評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7598-1",
+          "source": "pain-management#assessment-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7598-2",
+          "source": "pain-management#pqrst",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7598-3",
+          "source": "pain-management#scales",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_OP_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7599",
+      "parent": "t-6117",
+      "order": 3,
+      "natural_key": "疼痛護理>疼痛之藥物與非藥物處置",
+      "title": "疼痛之藥物與非藥物處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7599-1",
+          "source": "pain-management#pca",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7599-2",
+          "source": "pain-management#non-pharmacologic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7599-3",
+          "source": "opioids#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7599-4",
+          "source": "opioids#fentanyl-patch",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_MS_042",
+        "105-1_FA_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6118",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7600",
+      "parent": "t-6118",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "111-2_OP_040"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "84a6188ff367c4f10cb8b099300ae01ff3cc359a8358dca0aff8338f1a4c603c"
+}

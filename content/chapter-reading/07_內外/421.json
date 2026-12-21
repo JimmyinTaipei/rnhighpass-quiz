@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 421,
+  "version": 1,
+  "revision": "rev-421-1",
+  "status": "review",
+  "intro": "421/intro.md",
+  "sections": [
+    {
+      "key": "t-6139",
+      "parent": null,
+      "order": 1,
+      "natural_key": "女性生殖系統疾病",
+      "title": "女性生殖系統疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7655",
+      "parent": "t-6139",
+      "order": 1,
+      "natural_key": "女性生殖系統疾病>女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等）",
+      "title": "女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7655-1",
+          "source": "gynecologic-cancers#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-2",
+          "source": "gynecologic-cancers#cervical-risk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-3",
+          "source": "gynecologic-cancers#cervical-course",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-4",
+          "source": "gynecologic-cancers#cervical-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-5",
+          "source": "gynecologic-cancers#cervical-screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-6",
+          "source": "gynecologic-cancers#hpv-vaccine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-7",
+          "source": "gynecologic-cancers#cervical-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-8",
+          "source": "gynecologic-cancers#endometrial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-9",
+          "source": "gynecologic-cancers#ovarian",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-10",
+          "source": "gynecologic-cancers#vulvar",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-11",
+          "source": "gynecologic-cancers#vaginal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7655-12",
+          "source": "gynecologic-cancers#gtd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7656",
+      "parent": "t-6139",
+      "order": 2,
+      "natural_key": "女性生殖系統疾病>骨盆腔發炎性疾病與陰道炎",
+      "title": "骨盆腔發炎性疾病與陰道炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7656-1",
+          "source": "sexually-transmitted-infections#pelvic-inflammatory-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7656-2",
+          "source": "sexually-transmitted-infections#vaginitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7656-3",
+          "source": "protozoa#trichomonas-vaginalis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7656-4",
+          "source": "candida#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7657",
+      "parent": "t-6139",
+      "order": 3,
+      "natural_key": "女性生殖系統疾病>月經失調、停經及更年期",
+      "title": "月經失調、停經及更年期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7657-1",
+          "source": "menstrual-disorders#normal-menstruation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-2",
+          "source": "menstrual-disorders#aub",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-3",
+          "source": "menstrual-disorders#amenorrhea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-4",
+          "source": "menstrual-disorders#pcos",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-5",
+          "source": "menstrual-disorders#dysmenorrhea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-6",
+          "source": "menstrual-disorders#pms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-7",
+          "source": "menstrual-disorders#tss",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7657-8",
+          "source": "menstrual-disorders#menopause",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7658",
+      "parent": "t-6139",
+      "order": 4,
+      "natural_key": "女性生殖系統疾病>子宮內膜異位症、子宮肌瘤與子宮移位",
+      "title": "子宮內膜異位症、子宮肌瘤與子宮移位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7658-1",
+          "source": "benign-gynecologic-disorders#fibroids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7658-2",
+          "source": "benign-gynecologic-disorders#endometriosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7658-3",
+          "source": "benign-gynecologic-disorders#prolapse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7658-4",
+          "source": "benign-gynecologic-disorders#hysterectomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6140",
+      "parent": null,
+      "order": 2,
+      "natural_key": "男性生殖系統疾病",
+      "title": "男性生殖系統疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7659",
+      "parent": "t-6140",
+      "order": 1,
+      "natural_key": "男性生殖系統疾病>男性生殖系統惡性腫瘤（前列腺癌、睪丸癌、陰莖癌）",
+      "title": "男性生殖系統惡性腫瘤（前列腺癌、睪丸癌、陰莖癌）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7659-1",
+          "source": "urologic-disorders#prostate-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7659-2",
+          "source": "male-reproductive-disorders#testicular-tumors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7659-3",
+          "source": "male-reproductive-disorders#penis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_MS_043",
+        "106-2_MS_061",
+        "105-1_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7660",
+      "parent": "t-6140",
+      "order": 2,
+      "natural_key": "男性生殖系統疾病>感染性疾病（睪丸炎、副睪丸炎、攝護腺炎）",
+      "title": "感染性疾病（睪丸炎、副睪丸炎、攝護腺炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7660-1",
+          "source": "male-reproductive-disorders#epididymitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7660-2",
+          "source": "male-reproductive-disorders#prostatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7661",
+      "parent": "t-6140",
+      "order": 3,
+      "natural_key": "男性生殖系統疾病>良性前列腺肥大與其他男性生殖器疾病（包莖、精索扭轉、精索靜脈曲張）",
+      "title": "良性前列腺肥大與其他男性生殖器疾病（包莖、精索扭轉、精索靜脈曲張）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7661-1",
+          "source": "urologic-disorders#bph",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7661-2",
+          "source": "urologic-disorders#bph-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7661-3",
+          "source": "urologic-disorders#turp-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7661-4",
+          "source": "male-reproductive-disorders#torsion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7661-5",
+          "source": "male-reproductive-disorders#varicocele",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6141",
+      "parent": null,
+      "order": 3,
+      "natural_key": "性學、性健康與性傳染疾病",
+      "title": "性學、性健康與性傳染疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7662",
+      "parent": "t-6141",
+      "order": 1,
+      "natural_key": "性學、性健康與性傳染疾病>常見性傳染疾病（梅毒、淋病、生殖器疱疹、尖型濕疣等）",
+      "title": "常見性傳染疾病（梅毒、淋病、生殖器疱疹、尖型濕疣等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7662-1",
+          "source": "sexually-transmitted-infections#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-2",
+          "source": "sexually-transmitted-infections#syphilis-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-3",
+          "source": "sexually-transmitted-infections#syphilis-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-4",
+          "source": "sexually-transmitted-infections#syphilis-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-5",
+          "source": "sexually-transmitted-infections#neisseria-gonorrhoeae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-6",
+          "source": "sexually-transmitted-infections#chlamydia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-7",
+          "source": "sexually-transmitted-infections#herpes-warts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7662-8",
+          "source": "sexually-transmitted-infections#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7663",
+      "parent": "t-6141",
+      "order": 2,
+      "natural_key": "性學、性健康與性傳染疾病>性功能障礙與性健康",
+      "title": "性功能障礙與性健康",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7663-1",
+          "source": "male-reproductive-disorders#ejaculation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7663-2",
+          "source": "urologic-disorders#erectile-dysfunction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7663-3",
+          "source": "benign-gynecologic-disorders#dyspareunia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6142",
+      "parent": null,
+      "order": 4,
+      "natural_key": "乳房疾病",
+      "title": "乳房疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7664",
+      "parent": "t-6142",
+      "order": 1,
+      "natural_key": "乳房疾病>乳癌",
+      "title": "乳癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7664-1",
+          "source": "breast-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-2",
+          "source": "breast-cancer#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-3",
+          "source": "breast-cancer#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-4",
+          "source": "breast-cancer#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-5",
+          "source": "breast-cancer#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-6",
+          "source": "breast-cancer#surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-7",
+          "source": "breast-cancer#adjuvant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-8",
+          "source": "breast-cancer#postop-early",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-9",
+          "source": "breast-cancer#arm-exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-10",
+          "source": "breast-cancer#lymphedema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7664-11",
+          "source": "breast-cancer#psychosocial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_042",
+        "115-2_MS_026",
+        "113-2_MS_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7665",
+      "parent": "t-6142",
+      "order": 2,
+      "natural_key": "乳房疾病>乳房纖維囊性疾病與纖維腺瘤",
+      "title": "乳房纖維囊性疾病與纖維腺瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7665-1",
+          "source": "benign-gynecologic-disorders#breast",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6143",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7666",
+      "parent": "t-6143",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "67e77c7214141a82b2bda2d7206056f609c1e626708cfb83ddd2731cb1c9a762"
+}

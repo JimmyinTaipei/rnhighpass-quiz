@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 425,
+  "version": 1,
+  "revision": "rev-425-1",
+  "status": "review",
+  "intro": "425/intro.md",
+  "sections": [
+    {
+      "key": "t-6161",
+      "parent": null,
+      "order": 1,
+      "natural_key": "神經系統基本概念與評估",
+      "title": "神經系統基本概念與評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7703",
+      "parent": "t-6161",
+      "order": 1,
+      "natural_key": "神經系統基本概念與評估>中樞與周邊神經系統解剖生理",
+      "title": "中樞與周邊神經系統解剖生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7703-1",
+          "source": "brain-anatomy#lobes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7703-2",
+          "source": "brain-anatomy#brainstem-parts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7703-3",
+          "source": "brain-anatomy#brainstem-lesions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7703-4",
+          "source": "cranial-nerves#each-nerve",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7703-5",
+          "source": "spinal-cord-spinal-nerves#cross-section",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_MS_005",
+        "114-3_MS_002",
+        "115-1_MS_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7704",
+      "parent": "t-6161",
+      "order": 2,
+      "natural_key": "神經系統基本概念與評估>神經功能評估與診斷檢查",
+      "title": "神經功能評估與診斷檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7704-1",
+          "source": "neuro-assessment#pupils",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-2",
+          "source": "neuro-assessment#muscle-strength",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-3",
+          "source": "neuro-assessment#cerebellum-meninges",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-4",
+          "source": "neuro-assessment#diagnostics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-5",
+          "source": "lumbar-puncture-csf#anatomy-and-site",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-6",
+          "source": "lumbar-puncture-csf#post-procedure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-7",
+          "source": "lumbar-puncture-csf#normal-values",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_004",
+        "106-1_MS_008",
+        "106-2_makeup_MS_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6162",
+      "parent": null,
+      "order": 2,
+      "natural_key": "神經系統常見問題",
+      "title": "神經系統常見問題",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7705",
+      "parent": "t-6162",
+      "order": 1,
+      "natural_key": "神經系統常見問題>顱內壓升高",
+      "title": "顱內壓升高",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7705-1",
+          "source": "increased-icp#pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7705-2",
+          "source": "increased-icp#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7705-3",
+          "source": "increased-icp#herniation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7705-4",
+          "source": "increased-icp#drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7705-5",
+          "source": "increased-icp#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_004",
+        "107-2_MS_002",
+        "107-2_MS_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7706",
+      "parent": "t-6162",
+      "order": 2,
+      "natural_key": "神經系統常見問題>意識狀態改變",
+      "title": "意識狀態改變",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7706-1",
+          "source": "neuro-assessment#levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7706-2",
+          "source": "neuro-assessment#gcs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_002",
+        "112-1_MS_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6163",
+      "parent": null,
+      "order": 3,
+      "natural_key": "神經系統創傷",
+      "title": "神經系統創傷",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7707",
+      "parent": "t-6163",
+      "order": 1,
+      "natural_key": "神經系統創傷>脊髓損傷與椎間盤突出",
+      "title": "脊髓損傷與椎間盤突出",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7707-1",
+          "source": "spinal-cord-injury#levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7707-2",
+          "source": "spinal-cord-injury#spinal-neurogenic-shock",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7707-3",
+          "source": "spinal-cord-injury#autonomic-dysreflexia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7707-4",
+          "source": "spinal-cord-injury#bladder-bowel",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7707-5",
+          "source": "cranial-nerve-spine-disorders#herniated-disc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7707-6",
+          "source": "cranial-nerve-spine-disorders#disc-surgery-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_004",
+        "106-1_MS_004",
+        "106-2_makeup_MS_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7708",
+      "parent": "t-6163",
+      "order": 2,
+      "natural_key": "神經系統創傷>頭部創傷",
+      "title": "頭部創傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7708-1",
+          "source": "head-injury#skull-fracture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7708-2",
+          "source": "head-injury#concussion-contusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7708-3",
+          "source": "head-injury#hematoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7708-4",
+          "source": "head-injury#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_006",
+        "106-1_MS_007",
+        "109-2_MS_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6164",
+      "parent": null,
+      "order": 4,
+      "natural_key": "腦血管疾病",
+      "title": "腦血管疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7709",
+      "parent": "t-6164",
+      "order": 1,
+      "natural_key": "腦血管疾病>中風",
+      "title": "中風",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7709-1",
+          "source": "stroke#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7709-2",
+          "source": "stroke#hemisphere",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7709-3",
+          "source": "stroke#acute-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7709-4",
+          "source": "stroke#hemorrhagic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7709-5",
+          "source": "stroke#positioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7709-6",
+          "source": "stroke#safety",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_004",
+        "108-1_MS_006",
+        "109-1_MS_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7710",
+      "parent": "t-6164",
+      "order": 2,
+      "natural_key": "腦血管疾病>血管瘤與動靜脈畸形",
+      "title": "血管瘤與動靜脈畸形",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7710-1",
+          "source": "stroke#hemorrhagic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7709-4"
+        }
+      ],
+      "practiceIds": [
+        "110-2_MS_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6165",
+      "parent": null,
+      "order": 5,
+      "natural_key": "神經系統腫瘤與感染疾病",
+      "title": "神經系統腫瘤與感染疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7711",
+      "parent": "t-6165",
+      "order": 1,
+      "natural_key": "神經系統腫瘤與感染疾病>腦瘤與脊髓腫瘤",
+      "title": "腦瘤與脊髓腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7711-1",
+          "source": "brain-tumors#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7711-2",
+          "source": "brain-tumors#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7711-3",
+          "source": "brain-tumors#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7711-4",
+          "source": "brain-tumors#craniotomy-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7711-5",
+          "source": "pituitary-disorders#transsphenoidal-surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_004",
+        "111-2_MS_004",
+        "112-1_MS_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7712",
+      "parent": "t-6165",
+      "order": 2,
+      "natural_key": "神經系統腫瘤與感染疾病>腦膜炎、腦炎與腦膿瘍",
+      "title": "腦膜炎、腦炎與腦膿瘍",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7712-1",
+          "source": "cns-infections#csf",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7712-2",
+          "source": "cns-infections#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7712-3",
+          "source": "cns-infections#bacterial-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7712-4",
+          "source": "cns-infections#viral-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7712-5",
+          "source": "cns-infections#encephalitis-abscess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7712-6",
+          "source": "cns-infections#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_002",
+        "108-2_MS_001",
+        "107-2_MS_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7713",
+      "parent": "t-6165",
+      "order": 3,
+      "natural_key": "神經系統腫瘤與感染疾病>格林-巴利症候群",
+      "title": "格林-巴利症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7713-1",
+          "source": "neuromuscular-demyelinating#guillain-barre",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6166",
+      "parent": null,
+      "order": 6,
+      "natural_key": "神經系統退化性疾病",
+      "title": "神經系統退化性疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7714",
+      "parent": "t-6166",
+      "order": 1,
+      "natural_key": "神經系統退化性疾病>巴金森氏症與阿茲海默氏病",
+      "title": "巴金森氏症與阿茲海默氏病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7714-1",
+          "source": "parkinson-disease#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7714-2",
+          "source": "parkinson-disease#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7714-3",
+          "source": "parkinson-disease#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7714-4",
+          "source": "dementia#stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7714-5",
+          "source": "dementia#bpsd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_008",
+        "106-2_MS_005",
+        "111-1_MS_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7715",
+      "parent": "t-6166",
+      "order": 2,
+      "natural_key": "神經系統退化性疾病>多發性硬化症與重症肌無力",
+      "title": "多發性硬化症與重症肌無力",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7715-1",
+          "source": "neuromuscular-demyelinating#multiple-sclerosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7715-2",
+          "source": "neuromuscular-demyelinating#myasthenia-gravis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_001",
+        "106-2_MS_008",
+        "107-1_MS_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7716",
+      "parent": "t-6166",
+      "order": 3,
+      "natural_key": "神經系統退化性疾病>肌萎縮性側索硬化症",
+      "title": "肌萎縮性側索硬化症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7716-1",
+          "source": "neuromuscular-demyelinating#als",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6167",
+      "parent": null,
+      "order": 7,
+      "natural_key": "其他腦神經疾病與特殊問題",
+      "title": "其他腦神經疾病與特殊問題",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7717",
+      "parent": "t-6167",
+      "order": 1,
+      "natural_key": "其他腦神經疾病與特殊問題>頭痛與癲癇",
+      "title": "頭痛與癲癇",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7717-1",
+          "source": "cranial-nerve-spine-disorders#headache",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7717-2",
+          "source": "epilepsy#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7717-3",
+          "source": "epilepsy#first-aid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7717-4",
+          "source": "epilepsy#status-epilepticus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7717-5",
+          "source": "antiepileptics#phenytoin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_006",
+        "106-2_makeup_MS_006",
+        "106-2_MS_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7718",
+      "parent": "t-6167",
+      "order": 2,
+      "natural_key": "其他腦神經疾病與特殊問題>三叉神經痛與貝爾氏麻痺",
+      "title": "三叉神經痛與貝爾氏麻痺",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7718-1",
+          "source": "cranial-nerve-spine-disorders#trigeminal-neuralgia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7718-2",
+          "source": "cranial-nerve-spine-disorders#bells-palsy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6168",
+      "parent": null,
+      "order": 8,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7719",
+      "parent": "t-6168",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "115-2_MS_050"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "b8847b3501fdaf154fba8055817cf6dd4ca053333f30f8779a2086d7f44cfb8d"
+}

@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 420,
+  "version": 1,
+  "revision": "rev-420-1",
+  "status": "review",
+  "intro": "420/intro.md",
+  "sections": [
+    {
+      "key": "t-6136",
+      "parent": null,
+      "order": 1,
+      "natural_key": "腎臟疾病",
+      "title": "腎臟疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7643",
+      "parent": "t-6136",
+      "order": 1,
+      "natural_key": "腎臟疾病>腎臟與泌尿系統評估及檢查",
+      "title": "腎臟與泌尿系統評估及檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7643-1",
+          "source": "urologic-diagnostic-procedures#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-2",
+          "source": "urologic-diagnostic-procedures#contrast",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-3",
+          "source": "urologic-diagnostic-procedures#cystoscopy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-4",
+          "source": "urologic-diagnostic-procedures#uroflowmetry",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-5",
+          "source": "renal-biopsy#post-procedure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-6",
+          "source": "renal-function-tests#bun-cr-ratio",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-7",
+          "source": "creatinine-egfr#ckd-staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-8",
+          "source": "urinalysis#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-9",
+          "source": "urinalysis#hematuria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-10",
+          "source": "uacr#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-11",
+          "source": "urine-culture#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_040",
+        "114-2_MS_037",
+        "114-1_MS_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7644",
+      "parent": "t-6136",
+      "order": 2,
+      "natural_key": "腎臟疾病>急性腎損傷與慢性腎臟病",
+      "title": "急性腎損傷與慢性腎臟病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7644-1",
+          "source": "acute-kidney-injury#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-2",
+          "source": "acute-kidney-injury#kdigo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-3",
+          "source": "acute-kidney-injury#phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-4",
+          "source": "acute-kidney-injury#oliguric-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-5",
+          "source": "acute-kidney-injury#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-6",
+          "source": "acute-kidney-injury#dialysis-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-7",
+          "source": "acute-kidney-injury#nursing-clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-8",
+          "source": "chronic-kidney-disease#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-9",
+          "source": "chronic-kidney-disease#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-10",
+          "source": "chronic-kidney-disease#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-11",
+          "source": "chronic-kidney-disease#slow-progression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-12",
+          "source": "chronic-kidney-disease#anemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-13",
+          "source": "chronic-kidney-disease#mineral-bone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-14",
+          "source": "chronic-kidney-disease#diet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7644-15",
+          "source": "chronic-kidney-disease#nursing-clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_027",
+        "115-1_MS_040",
+        "114-1_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7645",
+      "parent": "t-6136",
+      "order": 3,
+      "natural_key": "腎臟疾病>透析治療與腎臟移植",
+      "title": "透析治療與腎臟移植",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7645-1",
+          "source": "dialysis-crrt#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-2",
+          "source": "dialysis-crrt#vascular-access",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-3",
+          "source": "dialysis-crrt#fistula-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-4",
+          "source": "dialysis-crrt#hd-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-5",
+          "source": "dialysis-crrt#dry-weight",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-6",
+          "source": "dialysis-crrt#hd-complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-7",
+          "source": "dialysis-crrt#capd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-8",
+          "source": "dialysis-crrt#pd-diet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-9",
+          "source": "dialysis-crrt#pd-complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-10",
+          "source": "dialysis-crrt#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-11",
+          "source": "dialysis-crrt#crrt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7645-12",
+          "source": "dialysis-crrt#transplant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_039",
+        "113-3_MS_038",
+        "113-1_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7646",
+      "parent": "t-6136",
+      "order": 4,
+      "natural_key": "腎臟疾病>腎臟免疫性疾病（腎絲球腎炎、腎病症候群）",
+      "title": "腎臟免疫性疾病（腎絲球腎炎、腎病症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7646-1",
+          "source": "glomerular-diseases#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-2",
+          "source": "glomerular-diseases#agn-pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-3",
+          "source": "glomerular-diseases#agn-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-4",
+          "source": "glomerular-diseases#agn-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-5",
+          "source": "glomerular-diseases#cgn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-6",
+          "source": "glomerular-diseases#nephrotic-pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-7",
+          "source": "glomerular-diseases#nephrotic-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-8",
+          "source": "glomerular-diseases#nephrotic-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-9",
+          "source": "glomerular-diseases#nephrotic-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7646-10",
+          "source": "glomerular-diseases#other-gn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_048",
+        "115-2_MS_041",
+        "113-2_MS_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7647",
+      "parent": "t-6136",
+      "order": 5,
+      "natural_key": "腎臟疾病>腎臟感染性疾病（腎盂腎炎、腎結核）",
+      "title": "腎臟感染性疾病（腎盂腎炎、腎結核）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7647-1",
+          "source": "urinary-tract-infection#pyelonephritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7647-2",
+          "source": "inflammatory-markers#esr-high",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7647-3",
+          "source": "inflammatory-markers#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_042",
+        "114-3_MS_039",
+        "105-1_MS_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7648",
+      "parent": "t-6136",
+      "order": 6,
+      "natural_key": "腎臟疾病>腎臟先天性與退化性疾病（多囊性腎病、腎硬化症、糖尿病腎病變）",
+      "title": "腎臟先天性與退化性疾病（多囊性腎病、腎硬化症、糖尿病腎病變）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7648-1",
+          "source": "glomerular-diseases#polycystic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7648-2",
+          "source": "diabetes#nephropathy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_MS_066",
+        "111-1_MS_063",
+        "106-2_makeup_MS_064"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6137",
+      "parent": null,
+      "order": 2,
+      "natural_key": "泌尿道疾病",
+      "title": "泌尿道疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7649",
+      "parent": "t-6137",
+      "order": 1,
+      "natural_key": "泌尿道疾病>泌尿道阻塞（尿石症、腎盂積水）",
+      "title": "泌尿道阻塞（尿石症、腎盂積水）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7649-1",
+          "source": "urologic-disorders#stone-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-2",
+          "source": "urologic-disorders#stone-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-3",
+          "source": "urologic-disorders#stone-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-4",
+          "source": "urologic-disorders#stone-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-5",
+          "source": "urologic-disorders#hydronephrosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-6",
+          "source": "urologic-disorders#bph",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-7",
+          "source": "urologic-disorders#bph-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-8",
+          "source": "urologic-disorders#bph-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7649-9",
+          "source": "urologic-disorders#turp-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_049",
+        "115-2_MS_038",
+        "114-2_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7650",
+      "parent": "t-6137",
+      "order": 2,
+      "natural_key": "泌尿道疾病>泌尿道感染（尿道炎、膀胱炎）",
+      "title": "泌尿道感染（尿道炎、膀胱炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7650-1",
+          "source": "urinary-tract-infection#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-2",
+          "source": "urinary-tract-infection#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-3",
+          "source": "urinary-tract-infection#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-4",
+          "source": "urinary-tract-infection#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-5",
+          "source": "urinary-tract-infection#cauti",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-6",
+          "source": "urinary-tract-infection#catheter-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-7",
+          "source": "urinary-tract-infection#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7650-8",
+          "source": "urinary-tract-infection#urine-acidification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_MS_038",
+        "114-3_MS_049",
+        "114-1_MS_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7651",
+      "parent": "t-6137",
+      "order": 3,
+      "natural_key": "泌尿道疾病>泌尿系統腫瘤（腎細胞癌、膀胱癌）",
+      "title": "泌尿系統腫瘤（腎細胞癌、膀胱癌）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7651-1",
+          "source": "urologic-disorders#bladder-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7651-2",
+          "source": "urologic-disorders#bladder-cancer-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7651-3",
+          "source": "urologic-disorders#urinary-diversion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7651-4",
+          "source": "urologic-disorders#renal-cell-carcinoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_025",
+        "113-3_MS_041",
+        "110-2_MS_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7652",
+      "parent": "t-6137",
+      "order": 4,
+      "natural_key": "泌尿道疾病>尿失禁",
+      "title": "尿失禁",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7652-1",
+          "source": "urologic-disorders#incontinence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7652-2",
+          "source": "urologic-disorders#incontinence-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7652-3",
+          "source": "urologic-disorders#incontinence-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7652-4",
+          "source": "urologic-disorders#incontinence-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_MS_039",
+        "112-2_MS_063",
+        "112-1_MS_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7653",
+      "parent": "t-6137",
+      "order": 5,
+      "natural_key": "泌尿道疾病>排尿障礙與神經性膀胱",
+      "title": "排尿障礙與神經性膀胱",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7653-1",
+          "source": "urologic-disorders#incontinence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7652-1"
+        },
+        {
+          "readingItemId": "t-7653-2",
+          "source": "urologic-disorders#bph",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7649-6"
+        }
+      ],
+      "practiceIds": [
+        "115-2_FA_021",
+        "111-2_FA_030",
+        "108-2_MS_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6138",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7654",
+      "parent": "t-6138",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "f1adc0ddf802a6bf5e877a9bc6b04493be148f449b676be2d804f412cbb5f33b"
+}

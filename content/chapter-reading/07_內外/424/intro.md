@@ -1,0 +1,5 @@
+- {{blood-hemostasis#summary|血液約占體重 8%}}
+- {{anemias#summary|分類：小球性}}
+- {{leukemia#summary|ALL 是兒童最常見的癌症}}
+- {{bleeding-disorders#summary|血小板型出血}}
+- {{transfusion-reactions#summary|反應處置原則：立即停止輸血}}

@@ -1,0 +1,5 @@
+- {{fractures#summary|腔室症候群：筋膜包住的腔室壓力升高}}
+- {{osteoarthritis#summary|退化性關節炎：關節軟骨退化磨損}}
+- {{osteoporosis#summary|診斷：DXA 測腰椎與髖部}}
+- {{activity-immobility#summary|拐杖：使用前加強上肢肌力}}
+- {{heat-cold-therapy#summary|扭傷：24–48 小時內冷敷}}

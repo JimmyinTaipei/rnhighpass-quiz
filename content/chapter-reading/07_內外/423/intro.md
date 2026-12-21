@@ -1,0 +1,5 @@
+- {{cardiac-output#summary|心輸出量 = 心跳速率 × 心搏量}}
+- {{coronary-artery-disease#summary|心肌梗塞「時間就是心肌」}}
+- {{arrhythmias#summary|心房顫動：沒有 P 波}}
+- {{valvular-heart-disease#summary|僧帽瓣狹窄：血卡在左心房}}
+- {{peripheral-vascular-disease#summary|動脈 vs 靜脈：}}
