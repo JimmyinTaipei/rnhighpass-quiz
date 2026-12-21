@@ -181,9 +181,9 @@ references:
 
 ### 校園環境 {#school-environment}
 
-:::table{#kb-environmental-food-hygiene-school-environment-e9d8b137 title="環境與食品衛生｜校園環境：項目／課本（教育部）／國考"}
+:::table{#kb-environmental-food-hygiene-school-environment-e9d8b137 title="環境與食品衛生｜校園環境：項目／教育部基準（教材常見）／國考"}
 
-| 項目 | 課本（教育部） | 國考 |
+| 項目 | 教育部基準（教材常見） | 國考 |
 |---|---|---|
 | 桌面照度 | **≥ 500 Lux** | 110-2 題「高於 350 米燭光」與「噪音不超過 70 分貝」**都給分**（C 或 D） |
 | 黑板照度 | ≥ 750 Lux | 108-1 題「黑板至少 350 米燭光」判錯 |

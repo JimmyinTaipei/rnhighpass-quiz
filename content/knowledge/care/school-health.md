@@ -174,12 +174,13 @@ references:
 
 ### 21 世紀學校護理實務框架與實作標準 {#framework-21c}
 
-- 美國學校護理師協會(NASN)提出之「21 世紀學校護理實務框架」（Framework for 21st Century School Nursing Practice；2024 年更新稱 School Nursing Practice Framework，核心為「以學生為中心，並置於家庭與學校社區脈絡中」；來源：[NASN 2024 官方發布](https://www.nasn.org/blogs/nasn-inc/2024/04/26/nasn-releases-updated-framework)），包含五大重疊原則
-   1. **照護協調**(Care Coordination)：個案管理、慢性病管理、直接照護、跨團隊合作、健康計畫與轉銜規劃、賦權學生自我照顧
+- 美國學校護理師協會(NASN)原於 2016 年提出「21 世紀學校護理實務框架」（Framework for 21st Century School Nursing Practice，將五大原則並列為重疊架構）；**2024 年 4 月更新更名為「學校護理實務框架」(School Nursing Practice Framework)**，核心標語為「支持學生健康、安全並做好學習準備」，以**學生、家庭與學校社區**為中心（來源：[NASN 2024 官方發布](https://www.nasn.org/blogs/nasn-inc/2024/04/26/nasn-releases-updated-framework)）
+- 2024 年新版架構由 **4 大非層級、相互重疊的核心原則**構成，並以 **Standards of Practice（實務標準）**作為包覆與支撐全架構的基底原則
+   1. **照護協調**(Care Coordination)：個案管理、慢性病管理、直接照護、個別化健康照護計畫(IHP)與緊急照護計畫、跨團隊合作、轉銜規劃與賦權學生自我照顧
    2. **領導**(Leadership)：倡議、政策制定與落實、系統層級領導、終身學習、科技整合與專業成長
    3. **品質改善**(Quality Improvement)：持續品質改善、資料蒐集與紀錄管理、績效評估與學生／群體健康結果評值
    4. **社區／公共衛生**(Community/Public Health)：流行病學監測、健康篩檢、預防接種管理、健康識能促進、環境健康與社區夥伴合作
-   5. **實務標準**(Standards of Practice)：作為底層基礎，涵蓋臨床能力、實證照護、臨床指引、倫理守則、護理執業法規與批判性思考
+   5. **基底——實務標準**(Standards of Practice)：涵蓋護理過程與臨床判斷、臨床能力、實證照護與臨床指引、倫理守則、執業法規（如隱私保護與委派規範）及批判性思考
 
 ::questions{ids="108-2_PC_054,113-3_PC_036,107-2_PC_073"}
 
