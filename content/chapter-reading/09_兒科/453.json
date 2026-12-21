@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 453,
-  "version": 1,
-  "revision": "rev-453-1",
+  "version": 2,
+  "revision": "rev-453-2",
   "status": "review",
   "sections": [
     {
@@ -71,12 +71,19 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8102-2",
+          "source": "neuro-assessment#cerebellum-meninges",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "105-1_OP_076",
         "107-1_OP_055",
-        "114-1_OP_050"
+        "112-1_OP_077"
       ],
       "extensions": []
     },
@@ -260,8 +267,7 @@
         }
       ],
       "practiceIds": [
-        "105-2_OP_079",
-        "107-2_OP_079"
+        "105-2_OP_079"
       ],
       "extensions": []
     },
@@ -309,5 +315,5 @@
     }
   ],
   "intro": "453/intro.md",
-  "sourceDigest": "d3f4a0b5efdb78bec26489a2ae024b58405731e915651eca62a2ebd240608890"
+  "sourceDigest": "e5a44e4376f02c6cea6cec4f11369d742cc4bc69ac62bbd262368d38f0bb0a85"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 452,
-  "version": 1,
-  "revision": "rev-452-1",
+  "version": 2,
+  "revision": "rev-452-2",
   "status": "review",
   "sections": [
     {
@@ -35,6 +35,13 @@
         {
           "readingItemId": "t-8095-2",
           "source": "urinalysis#urine-bag",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8095-3",
+          "source": "urologic-diagnostic-procedures#comparison",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -251,5 +258,5 @@
     }
   ],
   "intro": "452/intro.md",
-  "sourceDigest": "fc9735227495a27f7454ff1c04729dc76af74f4cc6e8fae2350c407dbfa23cb5"
+  "sourceDigest": "a51f157b8056983f63ae0987a7fcf294f3e84226eb913977f8ae3dcb3d5c6512"
 }

@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 444,
-  "version": 1,
-  "revision": "rev-444-1",
+  "version": 2,
+  "revision": "rev-444-2",
   "status": "review",
-  "sourceDigest": "83331735bd9a68d2bcf3e5f84fa5001b07ddb0f01661d7852bf959decf77a07a",
   "intro": "444/intro.md",
   "sections": [
     {
@@ -392,5 +391,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "1708dcd88bb4372493b1f54f6cd8544ba63e92858de819e71387a4d24597ed69"
 }

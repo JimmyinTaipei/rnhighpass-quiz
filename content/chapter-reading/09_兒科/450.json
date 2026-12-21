@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 450,
-  "version": 1,
-  "revision": "rev-450-1",
+  "version": 2,
+  "revision": "rev-450-2",
   "status": "review",
   "sections": [
     {
@@ -42,6 +42,20 @@
         {
           "readingItemId": "t-8072-3",
           "source": "lumbar-puncture-csf#positioning-and-opening-pressure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8072-4",
+          "source": "anc#reference-and-formula",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8072-5",
+          "source": "anc#grading",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -84,7 +98,6 @@
         }
       ],
       "practiceIds": [
-        "105-1_OP_068",
         "112-2_OP_067"
       ],
       "extensions": []
@@ -194,7 +207,6 @@
         }
       ],
       "practiceIds": [
-        "111-1_OP_067",
         "112-3_OP_041",
         "115-1_OP_041"
       ],
@@ -321,7 +333,6 @@
       ],
       "practiceIds": [
         "112-3_BM_028",
-        "109-2_OP_068",
         "115-3_OP_042"
       ],
       "extensions": []
@@ -383,5 +394,5 @@
     }
   ],
   "intro": "450/intro.md",
-  "sourceDigest": "2928f759b2d56cd795d8d5d82ad13602031668fd3d17982bd3023a6ea9dc6c82"
+  "sourceDigest": "b3cf2f85df24b5b9499a6c163c1d271c8b1f9b596cd43336e79f01f1c925a2d1"
 }

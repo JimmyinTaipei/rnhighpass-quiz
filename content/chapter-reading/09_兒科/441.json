@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 441,
-  "version": 1,
-  "revision": "rev-441-1",
+  "version": 2,
+  "revision": "rev-441-2",
   "status": "review",
-  "sourceDigest": "9b789dba01858824ca1f9adbcc9503b48c89abe28eaa9a79c969ed9035e4131f",
   "intro": "441/intro.md",
   "sections": [
     {
@@ -69,7 +68,7 @@
         }
       ],
       "practiceIds": [
-        "105-1_OP_046",
+        "112-3_OP_028",
         "106-1_OP_043",
         "111-1_OP_046"
       ],
@@ -164,8 +163,7 @@
       ],
       "practiceIds": [
         "107-1_OP_041",
-        "107-1_OP_056",
-        "108-2_OP_054"
+        "107-1_OP_056"
       ],
       "extensions": []
     },
@@ -191,5 +189,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "d9f3eaa9ea749f6bdd6cdfa1394c1f9013a0f669b5bb52b289f907bfeaca8b20"
 }

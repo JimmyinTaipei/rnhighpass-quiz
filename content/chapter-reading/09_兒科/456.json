@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 456,
-  "version": 1,
-  "revision": "rev-456-1",
+  "version": 2,
+  "revision": "rev-456-2",
   "status": "review",
   "sections": [
     {
@@ -70,9 +70,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "106-2_OP_042"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -119,7 +117,7 @@
       "practiceIds": [
         "109-2_OP_045",
         "113-1_OP_026",
-        "115-2_OP_027"
+        "105-2_OP_043"
       ],
       "extensions": []
     },
@@ -141,6 +139,20 @@
         {
           "readingItemId": "t-8133-2",
           "source": "burns#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8133-3",
+          "source": "burns#tbsa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8133-4",
+          "source": "burns#resuscitation",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -212,8 +224,7 @@
         }
       ],
       "practiceIds": [
-        "105-2_OP_042",
-        "106-1_OP_044",
+        "110-2_OP_042",
         "111-2_OP_046"
       ],
       "extensions": []
@@ -319,8 +330,8 @@
       ],
       "practiceIds": [
         "107-1_OP_059",
-        "110-2_OP_041",
-        "115-3_OP_027"
+        "105-1_OP_041",
+        "108-1_OP_055"
       ],
       "extensions": []
     },
@@ -393,8 +404,23 @@
       "order": 1,
       "natural_key": "綜合題型>綜合題型",
       "title": "綜合題型",
-      "coverage": "practice-only",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8140-1",
+          "source": "family-violence#child-abuse-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8140-2",
+          "source": "family-violence#mandatory-reporting",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [
         "107-2_OP_054",
         "110-1_OP_041",
@@ -404,5 +430,5 @@
     }
   ],
   "intro": "456/intro.md",
-  "sourceDigest": "12551976d0c432915b19b82c633351786af655978e1a769df3a59f1261b00649"
+  "sourceDigest": "727d9185897267fe5197633eae96ad29d5093630706a314e27a0886254189ee3"
 }

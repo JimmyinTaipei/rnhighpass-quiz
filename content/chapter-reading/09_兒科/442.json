@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 442,
-  "version": 1,
-  "revision": "rev-442-1",
+  "version": 2,
+  "revision": "rev-442-2",
   "status": "review",
-  "sourceDigest": "80f980f6b5f921499fd20b940fa52601b8337eee6243f6785420ac48108fae1d",
   "intro": "442/intro.md",
   "sections": [
     {
@@ -126,8 +125,7 @@
       ],
       "practiceIds": [
         "108-2_OP_042",
-        "110-1_OP_050",
-        "106-2_OP_073"
+        "110-1_OP_050"
       ],
       "extensions": []
     },
@@ -380,6 +378,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7998-3",
+          "source": "intellectual-disability#early-intervention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -461,6 +466,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7999-2",
+          "source": "child-growth-development#obesity-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -492,5 +504,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "6bce31bf32125332a237d89465590668df55a0d9772103004d0894b30d65a4e1"
 }
