@@ -2,9 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 481,
-  "version": 1,
-  "revision": "rev-481-1",
+  "version": 2,
+  "revision": "rev-481-2",
   "status": "review",
+  "intro": "481/intro.md",
   "sections": [
     {
       "key": "t-6429",
@@ -284,6 +285,13 @@
           "sharedAt": null
         },
         {
+          "readingItemId": "t-8483-7",
+          "source": "long-term-care-services#copayment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
           "readingItemId": "t-8483-4",
           "source": "long-term-care-services#small-multifunction",
           "includeChildren": false,
@@ -552,5 +560,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "9074f6d46f9ae187b4e5df99ed5ceb7b5934acf067f9a57cbdcd428389619bf2"
+  "sourceDigest": "3ee4b0ba22f4d6e1e4a9195ba86e65373a18b259cff9dfce930a2ea48d3ac126"
 }

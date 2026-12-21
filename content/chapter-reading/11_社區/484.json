@@ -2,9 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 484,
-  "version": 1,
-  "revision": "rev-484-1",
+  "version": 2,
+  "revision": "rev-484-2",
   "status": "review",
+  "intro": "484/intro.md",
   "sections": [
     {
       "key": "t-6447",
@@ -319,5 +320,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "cfab5ee11b1231059f66f57dbb345fbf1b1ad7e3f9420b3954f965d289b66796"
+  "sourceDigest": "7b834589bf8ac83309ddd9841c42f9900d7c42c2ebdc5f6823c3513e0878c9e8"
 }
