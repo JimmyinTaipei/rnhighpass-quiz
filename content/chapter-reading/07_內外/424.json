@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 424,
-  "version": 1,
-  "revision": "rev-424-1",
+  "version": 2,
+  "revision": "rev-424-2",
   "status": "review",
   "intro": "424/intro.md",
   "sections": [
@@ -553,5 +553,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "46c226c69fb3fe8fa79ea1a13382bee1734358a751511a1a7a570b267ec44c4a"
+  "sourceDigest": "8c1e0a8c7119015a9fbb57f0e644655832f134341313dd0f9521fac4e6a717e1"
 }

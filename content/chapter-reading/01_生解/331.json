@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 331,
-  "version": 1,
-  "revision": "rev-331-1",
+  "version": 2,
+  "revision": "rev-331-2",
   "status": "review",
   "intro": "331/intro.md",
   "sections": [
@@ -780,5 +780,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "414a620f4e507cddcf4dd9df5f4fa3e6ba0120d347487f0a1c5cf9b55b8520c2"
+  "sourceDigest": "304e79889548a8ce2befd97404acaee7f02da9b037a0311fc426a5456161a5fe"
 }

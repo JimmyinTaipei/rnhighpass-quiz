@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 419,
-  "version": 1,
-  "revision": "rev-419-1",
+  "version": 2,
+  "revision": "rev-419-2",
   "status": "review",
   "intro": "419/intro.md",
   "sections": [
@@ -1112,5 +1112,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "eca43f163228b9a6422655eac61f21af97fd4fa50d60586d1c92b7359c6bdced"
+  "sourceDigest": "0f8f6355d15ce2024fe671acd0a673070bef25f588938342bbfd1ba6c3bc77d4"
 }
