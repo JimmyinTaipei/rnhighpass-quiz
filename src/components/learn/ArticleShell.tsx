@@ -15,6 +15,8 @@ import { TocDrawer } from "@/components/shell/TocDrawer";
 import { usePreferences } from "@/lib/preferences";
 import { isFiltering, parseSittingFilter, type SittingFilter } from "@/lib/sitting-filter";
 import { ArticleNotes } from "@/components/notes/TargetNotesDrawer";
+import { locateReaderAnchor, selectedAnchor } from "@/lib/reader-anchor";
+import { TocHeader } from "@/components/shell/TocHeader";
 import type { TocNode } from "./toc";
 
 const EMPTY_FILTER: SittingFilter = { from: null, to: null };
@@ -56,6 +58,7 @@ interface ArticleShellProps {
   slug: string;
   toc: TocNode[];
   /** page 模式的左側目錄；panel 模式不顯示 */
+  tocTitle?: string;
   tocPanel?: React.ReactNode;
   children: React.ReactNode;
   /**
@@ -89,6 +92,7 @@ export function ArticleShell({
   slug,
   toc,
   tocPanel,
+  tocTitle,
   children,
   variant = "page",
   initialId,
@@ -196,10 +200,7 @@ export function ArticleShell({
           }
           const el = document.getElementById(targetId);
           if (!el) return;
-          el.scrollIntoView({ behavior, block: "start" });
-          el.removeAttribute("data-flash");
-          void el.offsetWidth; // 重新觸發動畫
-          el.setAttribute("data-flash", "");
+          locateReaderAnchor(el);
         });
       });
     },
@@ -251,14 +252,16 @@ export function ArticleShell({
         if (h.getBoundingClientRect().top > 140) break;
         if (h.offsetParent !== null) current = h.id;
       }
-      setActiveId(current ?? headings[0]?.id ?? null);
+      setActiveId(selectedAnchor()?.id ?? current ?? headings[0]?.id ?? null);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
+    window.addEventListener("reader:located", onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      window.removeEventListener("reader:located", onScroll);
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
@@ -288,6 +291,12 @@ export function ArticleShell({
     [slug, activeId, collapsed, reveal, toc, examFilter, hasGlobalScope, showAllExams, restoreExamScope],
   );
 
+  const controls = (
+    <TocHeader href="/search?scope=knowledge" label="搜尋知識庫"
+      onExpand={toc.length ? (open) => open ? value.expandAll() : value.collapseAll() : undefined}>
+      <p className="flex min-h-(--tap) items-center text-ui font-semibold text-blue-deep">{tocTitle}</p>
+    </TocHeader>
+  );
   const content = <ArticleNotes slug={slug} toc={toc}>{children}</ArticleNotes>;
   if (isPanel) {
     return <ArticleContext.Provider value={value}>{content}</ArticleContext.Provider>;
@@ -304,6 +313,7 @@ export function ArticleShell({
           {/* 返回鍵在目錄最上面、跟目錄一起 sticky；目錄很長時只有下面那塊捲動，返回鍵不會捲走 */}
           <div className="sticky top-[calc(var(--desk-bar)+1rem)] flex max-h-[calc(100dvh-2rem-var(--desk-bar))] flex-col">
             <BackButton show="block" className="mb-2" />
+            {controls}
             <div className="min-h-0 flex-1 overflow-y-auto pb-10 pr-1">{tocPanel}</div>
           </div>
         </aside>
@@ -312,9 +322,9 @@ export function ArticleShell({
       </div>
 
       {/* 窄螢幕:目錄改成底部抽屜(章節頁共用 TocDrawer) */}
-      <TocDrawer open={drawer} onOpen={() => setDrawer(true)} onClose={() => setDrawer(false)}>
+      {tocPanel && <TocDrawer reader header={<div className="px-4 pt-2">{controls}</div>} open={drawer} onOpen={() => setDrawer(true)} onClose={() => setDrawer(false)}>
         {tocPanel}
-      </TocDrawer>
+      </TocDrawer>}
     </ArticleContext.Provider>
   );
 }

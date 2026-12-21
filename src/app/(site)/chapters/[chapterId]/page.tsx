@@ -17,7 +17,7 @@ import { ChapterMap } from "@/components/reading/ChapterMap";
 import { ChapterTrendBar } from "@/components/reading/ChapterTrendBar";
 import { ChapterCard } from "@/components/reading/ChapterAnswerProvider";
 import { parseQuestionIdMeta, examPaperBrowseHref, allSittingsRange } from "@/lib/plans";
-import { TopicHashOpener } from "@/components/reading/ReadingControls";
+import { ChapterHash } from "@/components/reading/ReadingControls";
 import { numberTopics } from "@/lib/topic-number";
 import { TopicSection } from "@/components/reading/TopicSection";
 import { ViewControls } from "@/components/reading/ViewControls";
@@ -361,7 +361,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
             }
           >
             <div className="contents md:hidden"><CrossChapterToggle /></div>
-            <TopicHashOpener view={view} focus={focus} />
+            <ChapterHash view={view} focus={focus} />
           </ViewControls>
         </div>
       </ChapterActionsProvider>

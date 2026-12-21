@@ -5,7 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { TreeNode } from "@/lib/reading-nav";
 import { topicNumber } from "@/lib/topic-number";
 import { questionCountText, chapterCountText } from "@/lib/question-sets";
-import { openTopic } from "./ReadingControls";
+import { useTocNavigation } from "@/components/shell/TocDrawer";
+import { locateReaderAnchor } from "@/lib/reader-anchor";
 
 interface TopicTreeProps {
   nodes: TreeNode[];
@@ -67,7 +68,7 @@ function TreeLevel({
   activeId: number | null;
   onNavigate?: () => void;
 }) {
-  if (nodes.length === 0) return null;
+  if (depth > 1 || nodes.length === 0) return null;
   return (
     <TreeBranch
       nodes={nodes}
@@ -92,6 +93,7 @@ function TreeBranch({
   activeId: number | null;
   onNavigate?: () => void;
 }) {
+  const navigate = useTocNavigation();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -99,40 +101,42 @@ function TreeBranch({
   return (
     <ul className={depth > 0 ? "ml-3 border-l border-card-border pl-2" : ""}>
       {nodes.map((node, i) => {
-        const active = activeId === node.id;
+        const active = activeId === node.id || (depth === 1 && contains(node, activeId));
         const onPath = !active && contains(node, activeId);
         const hash = `#topic-${node.id}`;
         return (
           <li key={node.id}>
             <a
               href={hash}
+              aria-current={active ? "location" : undefined}
               onClick={(e) => {
                 e.preventDefault();
-                const inMap = Boolean(document.querySelector("[data-chapter-map]"));
-                if (inMap) {
-                  // 考點總覽：點大標題（H2）直接捲到右側考點區塊；點小節（H3）或未收錄大標題自動切換到題目瀏覽並定位
-                  const mapTarget = depth === 0 ? document.getElementById(`map-${node.id}`) : null;
-                  if (mapTarget) {
-                    history.replaceState(null, "", `#map-${node.id}`);
-                    mapTarget.scrollIntoView({ block: "start", behavior: "smooth" });
+                navigate(() => {
+                  const inMap = Boolean(document.querySelector("[data-chapter-map]"));
+                  if (inMap) {
+                    // 考點總覽：點大標題（H2）直接捲到右側考點區塊；點小節（H3）或未收錄大標題自動切換到題目瀏覽並定位
+                    const mapTarget = depth === 0 ? document.getElementById(`map-${node.id}`) : null;
+                    if (mapTarget) {
+                      history.replaceState(null, "", `#map-${node.id}`);
+                      locateReaderAnchor(mapTarget);
+                      onNavigate?.();
+                      return;
+                    }
+                    const params = new URLSearchParams(searchParams.toString());
+                    params.set("view", "quiz");
+                    const query = params.toString();
+                    router.replace(`${pathname}${query ? `?${query}` : ""}#topic-${node.id}`, { scroll: false });
                     onNavigate?.();
                     return;
                   }
-                  const params = new URLSearchParams(searchParams.toString());
-                  params.set("view", "quiz");
-                  const query = params.toString();
-                  router.replace(`${pathname}${query ? `?${query}` : ""}#topic-${node.id}`, { scroll: false });
+                  // 同一頁的錨點：自己展開目標與祖先再捲過去(重複點同一節也要有反應)
+                  history.pushState(null, "", hash);
+                  window.dispatchEvent(new Event("hashchange"));
                   onNavigate?.();
-                  return;
-                }
-                // 同一頁的錨點：自己展開目標與祖先再捲過去(重複點同一節也要有反應)
-                history.pushState(null, "", hash);
-                window.dispatchEvent(new Event("hashchange"));
-                openTopic(`topic-${node.id}`, true);
-                onNavigate?.();
+                });
               }}
               title={node.questionCount + node.crossCount > 0 ? chapterCountText(node.questionCount, node.crossCount) : undefined}
-              className={`flex items-baseline gap-2 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent ${
+              className={`flex min-h-(--tap) items-center gap-2 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent ${
                 active ? "bg-subj-light font-semibold text-subj-ink" : onPath ? "font-medium text-subj-deep" : "text-ink"
               }`}
             >

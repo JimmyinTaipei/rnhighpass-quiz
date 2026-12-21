@@ -560,9 +560,9 @@ body {
   0%, 50% { background: var(--color-light); }
   100%    { background: transparent; }
 }
-.kb-heading[data-flash] { animation: kb-flash 1.8s ease-out; border-radius: 6px; }
+:is(.kb-heading, [data-reader-heading])[data-flash] { animation: kb-flash 1.8s ease-out; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
-  .kb-heading[data-flash] { animation: none; }
+  :is(.kb-heading, [data-reader-heading])[data-flash] { animation: none; }
 }
 
 .no-scrollbar {

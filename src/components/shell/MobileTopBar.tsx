@@ -23,7 +23,7 @@ interface MobileTopBarProps {
  */
 export function MobileTopBar({ trailing }: MobileTopBarProps) {
   const { pathname, parent, onClick: goBack } = useBackLink();
-  const { devMode } = useViewer();
+  const { devMode, loading } = useViewer();
   const segments = segmentsFor(pathname);
   // 作答中（章節練習、刷題、今日複習、錯題重做）：作答列自己有「‹ 離開」，這條不顯示
   if (useMobileBarHidden()) return null;
@@ -69,6 +69,8 @@ export function MobileTopBar({ trailing }: MobileTopBarProps) {
               設定
             </Link>
           )}
+          <div id="reader-toc-slot" className="peer empty:hidden" />
+          {loading && <span aria-hidden className="w-16 peer-empty:hidden" />}
           {pathname !== "/me" && pathname !== "/" && trailing}
         </div>
       </div>

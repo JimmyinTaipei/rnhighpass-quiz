@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { ChevronsDownUp, ChevronsUpDown, Search } from "lucide-react";
+import { useTocNavigation } from "@/components/shell/TocDrawer";
 import { FOCUS } from "@/components/ui/primitives";
 import { useArticle } from "./ArticleShell";
 import type { TocNode } from "./toc";
@@ -54,7 +53,7 @@ export function TocTreeList({
               href={n.href ?? `#${n.id}`}
               aria-current={active ? "location" : undefined}
               onClick={onSelect ? (e) => onSelect(n, e) : undefined}
-              className={`flex gap-1 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none ${FOCUS} ${
+              className={`flex min-h-(--tap) items-center gap-1 rounded-chip px-2 py-1 text-ui leading-snug transition-colors duration-150 hover:bg-surface-hover motion-reduce:transition-none ${FOCUS} ${
                 active ? activeClass : onPath ? pathClass : "text-ink"
               }`}
             >
@@ -82,50 +81,18 @@ export function TocTreeList({
   );
 }
 
-export function ArticleToc({ toc, title }: { toc: TocNode[]; title: string }) {
+export function ArticleToc({ toc }: { toc: TocNode[] }) {
+  const navigate = useTocNavigation();
   const ctx = useArticle();
   return (
     <nav aria-label="目錄">
-      <div className="mb-2 flex items-center justify-between gap-1.5 px-2">
-        <Link
-          href="/search?scope=knowledge"
-          title="搜尋知識庫"
-          aria-label="搜尋知識庫"
-          className="shrink-0 rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-deep"
-        >
-          <Search size={16} />
-        </Link>
-        <p className="min-w-0 flex-1 truncate text-ui font-semibold text-deep">{title}</p>
-        {ctx && (
-          <div className="flex shrink-0 gap-1">
-            <button
-              type="button"
-              onClick={ctx.expandAll}
-              title="全部展開"
-              aria-label="全部展開"
-              className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-deep"
-            >
-              <ChevronsUpDown size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={ctx.collapseAll}
-              title="全部收合"
-              aria-label="全部收合"
-              className="rounded-chip p-1 text-muted hover:bg-surface-hover hover:text-deep"
-            >
-              <ChevronsDownUp size={16} />
-            </button>
-          </div>
-        )}
-      </div>
       {ctx && (
         <TocTreeList
           nodes={toc}
           activeId={ctx.activeId}
           onSelect={(n, e) => {
             e.preventDefault();
-            ctx.reveal(n.id, { push: true });
+            navigate(() => ctx.reveal(n.id, { push: true }));
           }}
         />
       )}

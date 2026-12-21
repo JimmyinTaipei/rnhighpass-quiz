@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { Components } from "hast-util-to-jsx-runtime";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { renderContent } from "@/components/learn/HastRenderer";
@@ -10,6 +10,8 @@ import type { Manuscript, Passage } from "@/lib/chapter-reading/types";
 import { canonicalTableHref } from "@/lib/table-pairs";
 import { cn } from "@/lib/utils";
 import { ChapterPassageActions } from "./ChapterTools";
+
+export const PassageExpansion = createContext({ open: true });
 
 type Anchors = Manuscript["anchors"];
 
@@ -31,7 +33,14 @@ export function ChapterPassage({
   inline?: boolean;
   embedded?: boolean;
 }) {
-  const [collapsed, setCollapsed] = useState(false);
+  // 每次批次指令都有新物件，後續懶載引用段同樣採用最近一次指令。
+  const expansion = useContext(PassageExpansion);
+  const [last, setLast] = useState(expansion);
+  const [collapsed, setCollapsed] = useState(!expansion.open);
+  if (last !== expansion) {
+    setLast(expansion);
+    setCollapsed(!expansion.open);
+  }
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -157,6 +166,7 @@ export function ChapterPassage({
         <section
           ref={sectionRef}
           id={block.id}
+          data-cr-toggle=""
           data-cr-collapsed={collapsed ? "1" : undefined}
           className="my-2 scroll-mt-24"
         >

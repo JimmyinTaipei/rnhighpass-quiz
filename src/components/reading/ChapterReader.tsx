@@ -18,7 +18,9 @@ import {
 } from "@/lib/chapter-reading/types";
 import { savedSectionForItem } from "@/lib/reading-position";
 import { topicNumber } from "@/lib/topic-number";
-import { ChapterPassage } from "./ChapterPassage";
+import { useTocNavigation } from "@/components/shell/TocDrawer";
+import { locateReaderAnchor } from "@/lib/reader-anchor";
+import { ChapterPassage, PassageExpansion } from "./ChapterPassage";
 import { ChapterPractice, sectionUrl } from "./ChapterPractice";
 import {
   ChapterHeaderToolbar,
@@ -31,6 +33,7 @@ import { ReadingPositionTracker } from "./RestoreOnBack";
 import { TopicNavContext } from "./TopicTree";
 
 export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
+  const navigate = useTocNavigation();
   const nav = useContext(TopicNavContext);
   const items = useMemo<TocTreeItem[]>(() => {
     const groups = sections.filter((s) => !s.parent);
@@ -77,15 +80,11 @@ export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
       tone="subject"
       onSelect={(node, event) => {
         event.preventDefault();
-        const href = node.href ?? `#${node.id}`;
-        history.pushState(null, "", href);
-        window.dispatchEvent(new Event("hashchange"));
-        const target = document.getElementById(node.id);
-        if (target) {
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        }
-        nav.onNavigate?.();
+        navigate(() => {
+          history.pushState(null, "", node.href ?? `#${node.id}`);
+          window.dispatchEvent(new Event("hashchange"));
+          nav.onNavigate?.();
+        });
       }}
     />
   );
@@ -281,6 +280,7 @@ function Group({
           <div
             key={row.key}
             id={i ? s.id : undefined}
+            data-shared-heading={i && single ? "" : undefined}
             data-cr-section={i ? s.key : undefined}
             data-reading-topic={i ? s.topicId : undefined}
             tabIndex={i ? -1 : undefined}
@@ -381,9 +381,13 @@ function focusHash(m: Manuscript) {
     if (el instanceof HTMLDetailsElement) el.open = true;
     if (el.hasAttribute("data-cr-collapsed")) el.dispatchEvent(new Event("cr:expand"));
   }
-  if (!node.hasAttribute("tabindex")) node.tabIndex = -1;
-  node.focus({ preventScroll: true });
-  node.scrollIntoView({ block: hash.endsWith("-questions") ? "center" : "start" });
+  requestAnimationFrame(() => {
+    if (!node.isConnected) return;
+    if (hash.endsWith("-questions")) {
+      node.focus({ preventScroll: true });
+      node.scrollIntoView({ block: "center" });
+    } else locateReaderAnchor(node);
+  });
   return true;
 }
 
@@ -413,6 +417,14 @@ export function ChapterReader({
   children: React.ReactNode;
 }) {
   const viewer = useViewer();
+  const root = useRef<HTMLDivElement>(null);
+  const [expansion, setExpansion] = useState({ open: true });
+  useEffect(() => {
+    const el = root.current;
+    const toggle = (event: Event) => setExpansion({ open: (event as CustomEvent<boolean>).detail });
+    el?.addEventListener("cr:toggle-all", toggle);
+    return () => el?.removeEventListener("cr:toggle-all", toggle);
+  }, []);
   const [notice, setNotice] = useState("");
   const [chunks, setChunks] = useState([first]);
   const [failed, setFailed] = useState(false);
@@ -515,6 +527,7 @@ export function ChapterReader({
   return (
     <ChapterToolsProvider preview={preview} passages={passages}>
       <div
+        ref={root}
         data-chapter-reading=""
         data-chapter-reading-preview={preview ? "ready" : undefined}
         className="min-w-0"
@@ -609,9 +622,11 @@ export function ChapterReader({
             ))}
           </ul>
         </section>
-        {chunks.map((chunk, i) => (
-          <Group preview={preview} key={chunk.key} chunk={chunk} order={i} m={m} query={query} />
-        ))}
+        <PassageExpansion.Provider value={expansion}>
+          {chunks.map((chunk, i) => (
+            <Group preview={preview} key={chunk.key} chunk={chunk} order={i} m={m} query={query} />
+          ))}
+        </PassageExpansion.Provider>
         {next && (
           <div ref={sentinel} className="my-6 text-ui text-ink-muted">
             {failed ? (

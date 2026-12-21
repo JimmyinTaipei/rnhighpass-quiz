@@ -36,7 +36,7 @@ const EXIT_MS = 200;
  * open 變 false 時先播出場動畫再卸載。回傳的 close 給元件內部(Esc、點背景、關閉鈕)用，
  * 實際關閉交給呼叫端的 onClose(呼叫端把 open 設成 false)。
  */
-function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () => HTMLElement | null) {
+function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () => HTMLElement | null, onUnlocked?: () => boolean) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
@@ -95,6 +95,7 @@ function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () 
     return () => {
       dialog.close();
       unlock();
+      if (onUnlocked?.()) return;
       // 跳題已改變頁面內容，舊座標和開啟者只適用於取消。
       const target = restoreTarget?.();
       if (target?.isConnected) {
@@ -112,7 +113,7 @@ function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () 
       restoreScroll();
       requestAnimationFrame(restoreScroll);
     };
-  }, [mounted, restoreTarget]);
+  }, [mounted, restoreTarget, onUnlocked]);
 
   const handlers = {
     onCancel(e: React.SyntheticEvent) {
@@ -193,6 +194,8 @@ export function Dialog({ open, onClose, restoreTarget, title, children, actions,
 // ---------- 面板 ----------
 
 interface SheetProps {
+  /** 選取目錄後才接管定位。取消時回傳 false，保留原有捲動及焦點。 */
+  onUnlocked?: () => boolean;
   restoreTarget?: () => HTMLElement | null;
   /** 在原生對話框內開第二層時，保留父層的樣式與 DOM 範圍 */
   container?: HTMLElement | null;
@@ -206,8 +209,8 @@ interface SheetProps {
 }
 
 /** 手機從底部升起、md(768px)以上從右側滑入。內容自己捲動，不帶動背後的頁面 */
-export function Sheet({ open, onClose, restoreTarget, title, children, footer, subheader, container }: SheetProps) {
-  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose, restoreTarget);
+export function Sheet({ onUnlocked, open, onClose, restoreTarget, title, children, footer, subheader, container }: SheetProps) {
+  const { ref, mounted, closing, handlers } = useNativeDialog(open, onClose, restoreTarget, onUnlocked);
   const id = useId();
 
   // iPad／手機虛擬鍵盤彈出時，以 visualViewport 縮放面板高度，避免抽屜底部的儲存／取消鈕被鍵盤遮住

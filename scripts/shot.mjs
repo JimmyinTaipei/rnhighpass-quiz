@@ -18,6 +18,7 @@
  *   --port <cdpPort>     Chrome DevTools 連線埠（預設自動分配）
  */
 
+import { pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import net from "node:net";
@@ -275,9 +276,9 @@ async function applyThemeAndStorage(cdp, job) {
   })()`);
 }
 
-async function main() {
-  const opts = parseArgs(process.argv.slice(2));
-  const jobs = buildJobs(opts);
+export async function runShots(argv, cases, interact) {
+  const opts = parseArgs(argv);
+  const jobs = cases ?? buildJobs(opts);
   fs.mkdirSync(opts.out, { recursive: true });
 
   const cdpPort = opts.port ?? (await getFreePort());
@@ -318,6 +319,7 @@ async function main() {
         mobile: Boolean(job.mobile),
       });
 
+      if (interact) await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: Boolean(job.mobile) });
       if (job.evalBefore) {
         await cdp.evalJs(job.evalBefore);
       }
@@ -363,7 +365,7 @@ async function main() {
       }
       if (onLoad) await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: onLoad.identifier });
 
-      let evalOutput = null;
+      let evalOutput = interact ? await interact(cdp, job) : null;
       if (job.evalAfter) {
         evalOutput = await cdp.evalJs(job.evalAfter);
       }
@@ -436,7 +438,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) runShots(process.argv.slice(2)).catch((err) => {
   console.error(err);
   process.exit(1);
 });
