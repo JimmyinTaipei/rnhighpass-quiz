@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 459,
-  "version": 2,
-  "revision": "rev-459-2",
+  "version": 3,
+  "revision": "rev-459-3",
   "status": "review",
   "intro": "459/intro.md",
   "sections": [
@@ -642,5 +642,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "8bbf57d2da676ca798e029bca9534e6f3e675c054ba0227d00c26ec2c73f20f7"
+  "sourceDigest": "46942eafd48d311eec14ba6d3fea4081ded05a41e4932fedc51639ffd965ced9"
 }

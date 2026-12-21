@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "06_行政",
   "chapterId": 406,
-  "version": 2,
-  "revision": "rev-406-2",
+  "version": 3,
+  "revision": "rev-406-3",
   "status": "approved",
-  "sourceDigest": "e2ceca7362430a8ba17f6ed59f912954d10e3befbd6c56ee83dbee39d823f749",
+  "sourceDigest": "e6c240a33b054539f22c2adeb68db9973534439865b6625e4cd21afcf613ecae",
   "intro": "406/intro.md",
   "sections": [
     {

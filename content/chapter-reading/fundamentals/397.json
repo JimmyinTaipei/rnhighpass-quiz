@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 397,
-  "version": 2,
-  "revision": "rev-397-2",
+  "version": 3,
+  "revision": "rev-397-3",
   "status": "review",
-  "sourceDigest": "97f9aea4eb92de8a08dab721aba5f037d95cd95bddeccbb53878f0a5a2e93520",
+  "sourceDigest": "03f831a300fe62aa6e2cd7ff3bcf0fdcf86ffb1ab6947cd9ff011dc8912ad333",
   "intro": "397/intro.md",
   "sections": [
     {
