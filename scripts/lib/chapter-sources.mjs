@@ -266,5 +266,12 @@ export function compile(data, chapter, folder, catalog) {
   const stamp = { chapterId, version, revision, sourceDigest };
   const manifest = { ...stamp, subject, status, intro, sections, anchors, tables: Object.fromEntries(firstTable) };
   const chunks = Object.fromEntries(Object.entries(groups).map(([key, rows]) => [key, { ...stamp, key, rows }]));
-  return { manifest, chunks, hashes };
+  // 獨立於 manifest 與摘要，沿用編譯器已驗證的章內唯一錨點。
+  const byKey = new Map(sections.map(s => [s.key, s]));
+  const links = data.sections.filter(s => s.coverage === "primary" || s.coverage === "shared")
+    .map(({ natural_key, key }) => {
+      const { id, title } = byKey.get(key);
+      return { natural_key, key, id, title };
+    });
+  return { manifest, chunks, hashes, links };
 }

@@ -93,3 +93,7 @@ export function groupPracticeIds(sections: ReadingSection[], groupKey: string, l
   }
   return out;
 }
+
+export function showChapterOverview(status: Manuscript["status"], preview: boolean) {
+  return preview || status !== "approved";
+}

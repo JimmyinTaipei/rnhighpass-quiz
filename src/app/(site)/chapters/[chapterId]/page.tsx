@@ -9,6 +9,8 @@ import {
   getChapterReadingAccess,
   resolveChapterReadingRoute,
 } from "@/lib/chapter-reading/access";
+import sectionLinks from "@/lib/chapter-reading/generated/section-links.json";
+import { quizReadingLinks } from "@/lib/chapter-reading/policy";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { chapterFavoriteTarget } from "@/lib/knowledge-favorites";
 import { ChapterMap } from "@/components/reading/ChapterMap";
@@ -254,6 +256,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
     : chapterCountText(questions.length, crossQuestions.length);
   const visibleTopics = content.tree.filter(hasContent);
 
+  const readingLinks = quizReadingLinks(readingAccess, sectionLinks);
   const topicKnowledge = topicKnowledgeFor(chapter.full_title);
   const defaultView = mapData?.fullyCovered ? "map" : "quiz";
   const view = searchParams.reveal === "1" && !searchParams.view ? "quiz" : parseViewMode(
@@ -409,6 +412,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           otherChaptersByQuestion={otherChaptersByQuestion}
           diseaseTagsByQuestion={diseaseTagsByQuestion}
           knowledgeByQuestion={knowledgeByQuestion}
+          readingLinks={readingLinks}
           topicKnowledge={topicKnowledge}
           devMode={devMode}
         />

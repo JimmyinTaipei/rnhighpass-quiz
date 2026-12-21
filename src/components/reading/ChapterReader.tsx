@@ -8,6 +8,7 @@ import { buttonClass } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { subscribeAuthSync } from "@/lib/auth-sync";
 import {
+  showChapterOverview,
   groupPracticeIds,
   sameEdition,
   type Manuscript,
@@ -544,13 +545,14 @@ export function ChapterReader({
             </h1>
             <div className="flex shrink-0 flex-col items-end gap-1">
               <ChapterHeaderToolbar chapterId={m.chapterId} title={title} className="" />
-              <Anchor
-                {...(preview ? {} : { prefetch: false })}
-                href={"?view=map&legacy=1" + (query && "&" + query)}
-                className={buttonClass({ variant: "plain", size: "md", className: "mr-4 text-subj-deep" })}
-              >
-                考點總覽
-              </Anchor>
+              {showChapterOverview(m.status, preview) && (
+                <a
+                  href={"?view=map&legacy=1" + (query && "&" + query)}
+                  className={buttonClass({ variant: "plain", size: "md", className: "mr-4 text-subj-deep" })}
+                >
+                  考點總覽
+                </a>
+              )}
             </div>
           </div>
           {preview && (

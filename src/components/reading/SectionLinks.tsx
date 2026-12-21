@@ -128,15 +128,17 @@ export function ChapterSectionList({
  * 段落連不到時退回整篇膠囊。
  */
 export function TopicSectionLinks({
+  reading,
   detailsId,
   sections,
   articles,
 }: {
+  reading?: { href: string; title: string };
   detailsId: string;
   sections: MapSection[];
   articles: MapArticle[];
 }) {
-  if (sections.length === 0) {
+  if (!reading && sections.length === 0) {
     if (articles.length === 0) return null;
     return (
       <div className="mb-3 rounded-card border border-line bg-inset px-3.5 py-2.5">
@@ -146,7 +148,7 @@ export function TopicSectionLinks({
   }
 
   const head = sections.slice(0, MAX_VISIBLE_SECTIONS);
-  const rest = sections.slice(MAX_VISIBLE_SECTIONS);
+  const rest = reading ? sections : sections.slice(MAX_VISIBLE_SECTIONS);
 
   const pill = (s: MapSection) => (
     <Link
@@ -174,9 +176,15 @@ export function TopicSectionLinks({
     <div className="mb-3 rounded-card border border-line bg-inset px-3.5 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-meta font-medium text-ink-muted">本節重點：</span>
-        {head.map(pill)}
+        {reading ? (
+          <Link href={reading.href} prefetch={false} scroll={false}
+            className="inline-flex min-h-(--tap) max-w-full items-center gap-1.5 rounded-full bg-subj-light px-3 py-1.5 text-meta font-medium text-subj-deep hover:underline focus-visible:outline-2 focus-visible:outline-blue-accent">
+            <BookOpenText size={14} aria-hidden className="shrink-0" />
+            <span>讀本章：{reading.title}</span>
+          </Link>
+        ) : head.map(pill)}
       </div>
-      {rest.length > 0 && (
+      {(rest.length > 0 || (reading && articles.length > 0)) && (
         <details id={detailsId} className="group/more mt-1.5">
           <summary className="inline-flex min-h-(--tap) cursor-pointer list-none items-center gap-1.5 rounded-btn px-2 text-meta font-medium text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-ink-strong [&::-webkit-details-marker]:hidden">
             <ChevronRight
@@ -184,10 +192,10 @@ export function TopicSectionLinks({
               aria-hidden
               className="shrink-0 transition-transform duration-(--dur-fast) group-open/more:rotate-90"
             />
-            <span>還有 {rest.length} 段</span>
+            <span>{reading ? "原文出處" : "還有"} {rest.length || articles.length} 段</span>
           </summary>
           <div className="mt-1.5 flex flex-wrap gap-2">
-            {rest.map(pill)}
+            {rest.length ? rest.map(pill) : <ArticleFallbackPills articles={articles} label="原文" />}
           </div>
         </details>
       )}

@@ -91,7 +91,7 @@ function manuscript(data, chapter, topics) {
   }
 }
 
-const folders = { "05_基護": "fundamentals", "06_行政": "admin" };
+export const folders = { "05_基護": "fundamentals", "06_行政": "admin" };
 export const project = fileURLToPath(new URL("../", import.meta.url));
 
 export function collect(root, verify = false) {

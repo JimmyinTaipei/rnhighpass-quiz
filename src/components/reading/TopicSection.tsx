@@ -31,6 +31,7 @@ interface TopicSectionProps {
   knowledgeByQuestion?: Record<string, KnowledgeRef[]>;
   /** 小節 natural_key -> 本節重點知識頁段落（無段落時退回整篇） */
   topicKnowledge?: Map<string, TopicKnowledgeLinks>;
+  readingLinks?: Map<string, { href: string; title: string }>;
   devMode: boolean;
 }
 
@@ -59,10 +60,12 @@ export function TopicSection({
   diseaseTagsByQuestion,
   knowledgeByQuestion,
   topicKnowledge,
+  readingLinks,
   devMode,
 }: TopicSectionProps) {
   const { topic, questions, crossQuestions, children, totalQuestions, totalCross } = node;
   const topicId = topicAnchorId(topic.id);
+  const reading = readingLinks?.get(topic.natural_key);
   const sectionKnowledge = topicKnowledge?.get(topic.natural_key);
 
   return (
@@ -99,11 +102,12 @@ export function TopicSection({
       </summary>
 
       <div className="mt-3 ml-1 border-l border-card-border pl-3 transition-colors hover:border-subj-mid sm:ml-2 sm:pl-4">
-        {sectionKnowledge && (
+        {(reading || sectionKnowledge) && (
           <TopicSectionLinks
             detailsId={`${topicId}-knowledge`}
-            sections={sectionKnowledge.sections}
-            articles={sectionKnowledge.articles}
+            reading={reading}
+            sections={sectionKnowledge?.sections ?? []}
+            articles={sectionKnowledge?.articles ?? []}
           />
         )}
         {questions.length > 0 && view === "quiz" &&
@@ -159,6 +163,7 @@ export function TopicSection({
             otherChaptersByQuestion={otherChaptersByQuestion}
             diseaseTagsByQuestion={diseaseTagsByQuestion}
             knowledgeByQuestion={knowledgeByQuestion}
+            readingLinks={readingLinks}
             topicKnowledge={topicKnowledge}
             devMode={devMode}
           />

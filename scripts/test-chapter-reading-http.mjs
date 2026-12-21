@@ -53,17 +53,54 @@ async function request(path, cookies, rsc = false, status = 200, privateResponse
   }
   return body;
 }
+const approved = JSON.parse(readFileSync("content/chapter-reading/approved.json")).chapters;
+async function verifyPublicRoutes() {
+  const { chapters } = JSON.parse(readFileSync("public/content-data/meta.json"));
+  const subjects = new Set(chapters.map(c => c.subject_id));
+  if (process.argv.includes("--admin-only")) {
+    assert.deepEqual(Object.keys(approved), chapters.filter(c => c.subject_id === "06_行政").map(c => String(c.id)).sort());
+  }
+  for (const auth of ["", cookie("member", false)]) {
+    for (const subject of subjects) {
+      const page = await request("/subjects/" + encodeURIComponent(subject), auth, false, 200, false);
+      assert.equal(page.match(/data-reading-ready="true"/g)?.length ?? 0,
+        chapters.filter(c => c.subject_id === subject && approved[c.id]).length, subject);
+    }
+    async function checkChapter({ id }) {
+      const route = "/chapters/" + id;
+      const html = await request(route, auth, false, 200, false);
+      const quiz = await request(route + "?view=quiz", auth, false, 200, false);
+      assert.equal(quiz.includes(uid), !!auth, route);
+      assert.equal(html.includes('data-chapter-reading=""'), !!approved[id], route);
+      assert(!quiz.includes('data-chapter-reading=""'));
+      if (approved[id]) {
+        const m = JSON.parse(readFileSync("public/chapter-reading/" + id + "/" + approved[id].revision + "/manifest.json"));
+        assert(html.includes(m.sourceDigest));
+        const header = html.split('data-chapter-reading=""')[1].split("</header>")[0];
+        assert(header.includes("<h1") && !header.includes("考點總覽"), route);
+        assert(quiz.includes('href="' + route + '#cr-' + id + '-section-'), route);
+        const last = m.sections.at(-1);
+        await request("/api/chapter-reading/" + id + "/" + last.group + "?published=1&digest=" + m.sourceDigest, auth);
+      } else {
+        assert(html.includes("data-legacy-chapter") && !quiz.includes("讀本章：") && !quiz.includes("原文出處"), route);
+      }
+    }
+    for (let i = 0; i < chapters.length; i += 4) await Promise.all(chapters.slice(i, i + 4).map(checkChapter));
+    console.log(auth ? "一般會員" : "未登入", subjects.size, "科", chapters.length, "章，公開", Object.keys(approved).length);
+  }
+}
+
 async function verify() {
   const files = ["public/knowledge-data/search.json", "public/quiz-index.json",
     ...readdirSync(".next/static", { recursive: true }).filter(f => f.endsWith(".js")).map(f => ".next/static/" + f)];
   for (const id of [390,403]) {
     const m = JSON.parse(readFileSync("src/lib/chapter-reading/generated/" + id + "/manifest.json"));
     const path = "/chapters/" + id;
-    for (const file of files) {
+    for (const file of approved[id] ? [] : files) {
       const bytes = readFileSync(file);
       for (const marker of [m.sourceDigest, m.revision, m.sections[0].id]) assert(!bytes.includes(marker), "私稿外流 " + file);
     }
-    await request("/chapter-reading/" + id + "/" + m.revision + "/manifest.json", "", false, 404, false);
+    await request("/chapter-reading/" + id + "/" + m.revision + "/manifest.json", "", false, approved[id] ? 200 : 404, false);
     const api = "/api/chapter-reading/" + id + "/";
     const query = "?digest=" + m.sourceDigest;
     const first = m.sections[0].key;
@@ -72,10 +109,12 @@ async function verify() {
     for (const rsc of [false,true]) {
       const body = await request(path, cookie("admin"), rsc);
       assert(body.includes(m.sourceDigest), "缺私稿 " + body.slice(-240));
+      if (!rsc) assert(body.split('data-chapter-reading=""')[1].split("</header>")[0].includes("考點總覽"));
       assert(!body.includes("explanation_text"), "首屏不應夾帶題卡");
       for (const auth of ["", "devmode=1", cookie("member"), cookie("admin",false)]) {
         const legacy = await request(path + "?view=map&previewReading=1", auth, rsc);
-        assert(!legacy.includes(m.sourceDigest));
+        assert.equal(legacy.includes(m.sourceDigest), !!approved[id]);
+        assert(!legacy.includes("預覽不寫入帳號與本機紀錄"));
         assert(legacy.includes("data-legacy-chapter"));
         await request(api + first + query, auth, rsc, 404);
         await request(practice, auth, rsc, 404);
@@ -99,9 +138,11 @@ async function verify() {
     const filtered = await request(path + "?from=115-3&to=115-3", cookie("admin"));
     assert(!filtered.includes(s.practiceIds[0]));
     const direct = await request(path, "", false, 200, false);
-    assert(!direct.includes(m.sourceDigest) && direct.includes("data-legacy-chapter"));
+    assert.equal(direct.includes(m.sourceDigest), !!approved[id]);
     const quiz = await request(path + "?view=quiz", "", false, 200, false);
     assert(!quiz.includes(m.sourceDigest));
+    const devQuiz = await request(path + "?view=quiz", cookie("admin"), false, 200, false);
+    assert(devQuiz.includes("讀本章：") && devQuiz.includes("原文出處"));
     for (const section of m.sections) {
       if (section.main.length) assert(quiz.includes('id="topic-' + section.topicId + '"'));
       if (section.cross.length && section.parent) assert(quiz.includes('id="topic-' + section.topicId + '-cross"'));
@@ -112,7 +153,7 @@ async function verify() {
     const empty = await request("/chapters/391?view=map&previewReading=1", cookie("admin"), rsc);
     assert(empty.includes("尚無預覽稿"));
   }
-  assert(!requests.some(r => !r.startsWith("GET ")), "替身收到非讀取請求");
+  assert.deepEqual([...new Set(requests.filter(r => !r.startsWith("GET ")))], [], "替身收到非讀取請求");
   const quiz = "/chapters/390?view=quiz";
   const target = "105-2_FA_012";
   for (const rsc of [false,true]) {
@@ -146,7 +187,19 @@ try {
     if (await fetch(base + "/robots.txt").catch(() => null)) break;
     await sleep(150);
   }
-  if (!fixture) await verify();
+  if (!fixture) {
+    const save = process.argv.indexOf("--save-html");
+    const compare = process.argv.indexOf("--compare-html");
+    if (save >= 0 || compare >= 0) {
+      assert.deepEqual(approved, {});
+      await snapshot(process.argv[Math.max(save, compare) + 1], compare >= 0);
+    } else if (!process.argv.includes("--links-shots")) await verifyPublicRoutes();
+    if (save < 0 && !process.argv.includes("--links-shots")) await verify();
+    if (process.argv.includes("--links-shots")) {
+      const { linkShots } = await import("./lib/chapter-link-shots.mjs");
+      await linkShots(base, cookie("admin"));
+    }
+  }
   else {
     for (const id of [390,397,400]) {
       const route = "/chapters/" + id;
@@ -156,7 +209,8 @@ try {
           const body = await request(route+mode,"",rsc,200,false);
           if (!mode) {
             assert(body.includes("test-"+id));
-            assert(!body.includes("explanation_text"));
+            if (!rsc) assert(body.split('data-chapter-reading=""')[1].split("</header>")[0].includes("考點總覽"));
+      assert(!body.includes("explanation_text"));
           }
           console.log("fixture",id,mode,rsc ? "RSC" : "HTML",Buffer.byteLength(body),Date.now()-start);
         }
@@ -182,4 +236,31 @@ try {
     if (next.exitCode === null && !next.signalCode) await once(next,"exit");
     fixture.cleanup();
   }
+}
+
+// 比對兩次正式建置的頁面 HTML，排除 Next 串流腳本、資源雜湊與計時標記。
+async function snapshot(file, compare) {
+  const { createHash } = await import("node:crypto");
+  const { writeFileSync } = await import("node:fs");
+  const { chapters } = JSON.parse(readFileSync("public/content-data/meta.json"));
+  const paths = [...new Set(chapters.map(c => "/subjects/" + encodeURIComponent(c.subject_id))),
+    ...chapters.flatMap(c => ["", "?view=quiz", "?view=map&legacy=1"].map(q => "/chapters/" + c.id + q))];
+  const hashes = {};
+  const previous = compare && JSON.parse(readFileSync(file));
+  for (const role of ["guest", "member"]) {
+    async function check(path) {
+      const html = await request(path, role === "guest" ? "" : cookie(role, false), false, 200, false);
+      if (path.endsWith("?view=quiz")) assert.equal(html.includes(uid), role === "member", role + path);
+      const body = html.slice(html.indexOf("<body")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+        .replace(/<link\b[^>]*>/g, "").replace(/<!--[^]*?-->/g, "");
+      assert(body.length > 100 && !body.includes("讀本章：") && !body.includes("data-chapter-reading-preview"));
+      const key = role + path;
+      hashes[key] = createHash("sha256").update(body).digest("hex");
+      if (compare) assert.equal(hashes[key], previous[key], key);
+    }
+    for (let i = 0; i < paths.length; i += 4) await Promise.all(paths.slice(i, i + 4).map(check));
+    console.log("空清單 HTML", role, paths.length);
+  }
+  if (!compare) writeFileSync(file, JSON.stringify(hashes));
+  else assert.deepEqual(hashes, previous);
 }
