@@ -47,7 +47,7 @@ references:
 
 ## 孕期感染篩檢 {#prenatal-screening}
 
-依國民健康署孕產兒關懷網（現行**14 次**產檢）：
+依[國民健康署孕產兒關懷網](https://mammy.hpa.gov.tw/Articles/18/502)（現行 **14 次**產檢）：
 
 :::table{#kb-perinatal-infections-prenatal-screening-ddbe0dda title="周產期感染｜孕期感染篩檢：項目／時間／陽性的處置"}
 
@@ -57,7 +57,7 @@ references:
 | **德國麻疹 IgG** | 第一孕期 | 陰性：孕期避免接觸病人，**產後**儘速接種公費 MMR，接種後 4 週內避孕（[[childhood-infectious-diseases#congenital-rubella]]） |
 | **愛滋病毒** | 第一孕期（第 1 次產檢 8 週後或第 2 次產檢）；有風險者第三孕期再驗 | 抗病毒藥、預防性措施，新生兒口服預防藥，**不哺餵母乳**（[[hiv-aids#vertical-transmission]]） |
 | **梅毒** | 第一孕期與**第三孕期（約 32 週）** | 青黴素治療，生產前 30 天完成（[[sexually-transmitted-infections#congenital-syphilis]]） |
-| **乙型（B 族）鏈球菌** | **35–37 週**，陰道與肛門拭子培養 | **待產時**預防性靜脈抗生素 |
+| **乙型（B 族）鏈球菌** | **35–37 週**（台灣國健署公費；[ACOG No. 797](https://pubmed.ncbi.nlm.nih.gov/31977795/) 為 36⁰⁄₇–37⁶⁄₇ 週），陰道與肛門拭子培養 | **待產時**預防性靜脈抗生素（理想待產前 ≥ 4 小時 IV 青黴素） |
 
 :::
 
