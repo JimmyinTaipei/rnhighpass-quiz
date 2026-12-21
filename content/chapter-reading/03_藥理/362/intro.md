@@ -1,0 +1,5 @@
+- {{gi-drugs#summary|PPI：}}
+- {{gi-drugs#summary|H2 阻斷劑：}}
+- {{gi-drugs#summary|制酸劑：}}
+- {{gi-drugs#summary|止吐：}}
+- {{gi-drugs#summary|止瀉：}}

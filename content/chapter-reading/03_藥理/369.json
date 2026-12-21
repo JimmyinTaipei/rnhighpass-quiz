@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 369,
+  "version": 1,
+  "revision": "rev-369-1",
+  "status": "review",
+  "intro": "369/intro.md",
+  "sections": [
+    {
+      "key": "t-5913",
+      "parent": null,
+      "order": 1,
+      "natural_key": "毒理學總論",
+      "title": "毒理學總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7085",
+      "parent": "t-5913",
+      "order": 1,
+      "natural_key": "毒理學總論>中毒機轉與一般處置原則",
+      "title": "中毒機轉與一般處置原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7085-1",
+          "source": "antidotes#general-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7085-2",
+          "source": "antidotes#toxidromes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7085-3",
+          "source": "antidotes#decontamination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_016",
+        "115-2_MS_048",
+        "115-2_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5914",
+      "parent": null,
+      "order": 2,
+      "natural_key": "重金屬中毒及其螯合劑",
+      "title": "重金屬中毒及其螯合劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7086",
+      "parent": "t-5914",
+      "order": 1,
+      "natural_key": "重金屬中毒及其螯合劑>重金屬中毒之解毒劑（螯合劑）",
+      "title": "重金屬中毒之解毒劑（螯合劑）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7086-1",
+          "source": "antidotes#antidote-table",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_OP_026",
+        "106-2_makeup_OP_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7087",
+      "parent": "t-5914",
+      "order": 2,
+      "natural_key": "重金屬中毒及其螯合劑>鉛中毒",
+      "title": "鉛中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7087-1",
+          "source": "antidotes#heavy-metals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_045",
+        "111-2_PC_044",
+        "109-2_OP_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7088",
+      "parent": "t-5914",
+      "order": 3,
+      "natural_key": "重金屬中毒及其螯合劑>鎘、砷、銅中毒",
+      "title": "鎘、砷、銅中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7088-1",
+          "source": "antidotes#cadmium-arsenic-copper",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7089",
+      "parent": "t-5914",
+      "order": 4,
+      "natural_key": "重金屬中毒及其螯合劑>汞中毒",
+      "title": "汞中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7089-1",
+          "source": "antidotes#mercury",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5915",
+      "parent": null,
+      "order": 3,
+      "natural_key": "農藥與環境毒物",
+      "title": "農藥與環境毒物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7090",
+      "parent": "t-5915",
+      "order": 1,
+      "natural_key": "農藥與環境毒物>殺蟲劑",
+      "title": "殺蟲劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7090-1",
+          "source": "cholinergic-drugs#organophosphate-poisoning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_033",
+        "106-2_BM_049",
+        "115-1_MS_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7091",
+      "parent": "t-5915",
+      "order": 2,
+      "natural_key": "農藥與環境毒物>殺鼠劑、燻劑與除草劑",
+      "title": "殺鼠劑、燻劑與除草劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7091-1",
+          "source": "antidotes#environmental",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_073",
+        "106-1_MS_076"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5916",
+      "parent": null,
+      "order": 4,
+      "natural_key": "成癮藥物",
+      "title": "成癮藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7092",
+      "parent": "t-5916",
+      "order": 1,
+      "natural_key": "成癮藥物>物質使用障礙症總論",
+      "title": "物質使用障礙症總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7092-1",
+          "source": "substance-use-disorders#terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7092-2",
+          "source": "substance-use-disorders#treatment-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_056",
+        "112-1_PC_027",
+        "112-1_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7093",
+      "parent": "t-5916",
+      "order": 2,
+      "natural_key": "成癮藥物>酒精與其他成癮物質",
+      "title": "酒精與其他成癮物質",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7093-1",
+          "source": "alcohol-use-disorder#withdrawal-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7093-2",
+          "source": "alcohol-use-disorder#long-term-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7093-3",
+          "source": "substance-use-disorders#sedatives",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7093-4",
+          "source": "substance-use-disorders#dissociatives",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7093-5",
+          "source": "substance-use-disorders#hallucinogens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7093-6",
+          "source": "substance-use-disorders#nps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_032",
+        "112-1_BM_040",
+        "109-2_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7094",
+      "parent": "t-5916",
+      "order": 3,
+      "natural_key": "成癮藥物>鴉片類成癮藥物",
+      "title": "鴉片類成癮藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7094-1",
+          "source": "substance-use-disorders#opioids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7094-2",
+          "source": "opioids#toxicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7094-3",
+          "source": "opioids#withdrawal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_034",
+        "113-2_PC_014",
+        "113-1_PC_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7095",
+      "parent": "t-5916",
+      "order": 4,
+      "natural_key": "成癮藥物>中樞神經興奮性成癮藥物",
+      "title": "中樞神經興奮性成癮藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7095-1",
+          "source": "substance-use-disorders#stimulants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_033",
+        "111-2_PC_005"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "af56a106e899a2d6c334923f2f6430995cb39f2dd5387e51163ccf532819e67d"
+}

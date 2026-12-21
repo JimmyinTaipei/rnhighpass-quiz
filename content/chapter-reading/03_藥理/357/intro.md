@@ -1,0 +1,5 @@
+- {{pharmacokinetics-pharmacodynamics#summary|藥動學 vs 藥效學：}}
+- {{pharmacokinetics-pharmacodynamics#summary|代謝：}}
+- {{pharmacokinetics-pharmacodynamics#summary|半衰期：}}
+- {{pharmacokinetics-pharmacodynamics#summary|劑量反應：}}
+- {{pharmacokinetics-pharmacodynamics#summary|拮抗：}}

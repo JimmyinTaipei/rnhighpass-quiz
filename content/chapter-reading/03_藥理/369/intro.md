@@ -1,0 +1,5 @@
+- {{antidotes#summary|處理順序：}}
+- {{antidotes#summary|去除毒物}}
+- 重金屬與農藥毒物：鉛用 EDTA／DMSA／BAL，汞與砷禁用不當螯合（有機汞與鎘禁用 BAL），有機磷用 atropine 加 PAM
+- {{substance-use-disorders#summary|鴉片類（海洛因、嗎啡）：}}
+- {{substance-use-disorders#summary|興奮劑（安非他命、古柯鹼、搖頭丸）：}}

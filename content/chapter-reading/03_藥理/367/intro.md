@@ -1,0 +1,5 @@
+- {{antibiotics-overview#summary|原則：}}
+- {{beta-lactams#summary|機轉：}}
+- {{antituberculars#summary|第一線四藥：}}
+- {{antifungals#summary|唑類（fluconazole 等）：}}
+- {{antivirals#summary|acyclovir：}}

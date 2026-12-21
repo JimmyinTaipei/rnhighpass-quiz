@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 364,
+  "version": 1,
+  "revision": "rev-364-1",
+  "status": "review",
+  "intro": "364/intro.md",
+  "sections": [
+    {
+      "key": "t-5885",
+      "parent": null,
+      "order": 1,
+      "natural_key": "治療鬱血性心衰竭藥物",
+      "title": "治療鬱血性心衰竭藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7003",
+      "parent": "t-5885",
+      "order": 1,
+      "natural_key": "治療鬱血性心衰竭藥物>強心配醣體",
+      "title": "強心配醣體",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7003-1",
+          "source": "digoxin#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7003-2",
+          "source": "digoxin#toxicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7003-3",
+          "source": "digoxin#toxicity-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7003-4",
+          "source": "digoxin#pre-administration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_035",
+        "105-1_BM_058",
+        "110-1_FA_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7004",
+      "parent": "t-5885",
+      "order": 2,
+      "natural_key": "治療鬱血性心衰竭藥物>其他正性肌力藥物",
+      "title": "其他正性肌力藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7004-1",
+          "source": "inotropes#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7004-2",
+          "source": "inotropes#dopamine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7004-3",
+          "source": "inotropes#milrinone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_037",
+        "109-1_MS_026",
+        "106-1_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5886",
+      "parent": null,
+      "order": 2,
+      "natural_key": "抗心律不整藥物",
+      "title": "抗心律不整藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7005",
+      "parent": "t-5886",
+      "order": 1,
+      "natural_key": "抗心律不整藥物>第I類：鈉離子通道阻斷劑",
+      "title": "第I類：鈉離子通道阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7005-1",
+          "source": "antiarrhythmics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7005-2",
+          "source": "antiarrhythmics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_056",
+        "107-2_BM_056",
+        "115-2_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7006",
+      "parent": "t-5886",
+      "order": 2,
+      "natural_key": "抗心律不整藥物>其他抗心律不整藥物",
+      "title": "其他抗心律不整藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7006-1",
+          "source": "antiarrhythmics#adenosine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_059",
+        "105-2_BM_055",
+        "112-3_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7007",
+      "parent": "t-5886",
+      "order": 3,
+      "natural_key": "抗心律不整藥物>第III類：鉀離子通道阻斷劑",
+      "title": "第III類：鉀離子通道阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7007-1",
+          "source": "antiarrhythmics#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7007-2",
+          "source": "antiarrhythmics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7005-2"
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_057",
+        "109-2_BM_058",
+        "115-3_BM_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7008",
+      "parent": "t-5886",
+      "order": 4,
+      "natural_key": "抗心律不整藥物>第II類：β-腎上腺素性阻斷劑",
+      "title": "第II類：β-腎上腺素性阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7008-1",
+          "source": "beta-blockers#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7008-2",
+          "source": "antiarrhythmics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7005-1"
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7009",
+      "parent": "t-5886",
+      "order": 5,
+      "natural_key": "抗心律不整藥物>第IV類：鈣離子通道阻斷劑",
+      "title": "第IV類：鈣離子通道阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7009-1",
+          "source": "calcium-channel-blockers#non-dhp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7009-2",
+          "source": "antiarrhythmics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7005-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5887",
+      "parent": null,
+      "order": 3,
+      "natural_key": "抗心絞痛藥物",
+      "title": "抗心絞痛藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7010",
+      "parent": "t-5887",
+      "order": 1,
+      "natural_key": "抗心絞痛藥物>硝酸鹽與亞硝酸鹽類",
+      "title": "硝酸鹽與亞硝酸鹽類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7010-1",
+          "source": "nitrates#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7010-2",
+          "source": "nitrates#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7010-3",
+          "source": "nitrates#route",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7010-4",
+          "source": "nitrates#sublingual",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7010-5",
+          "source": "nitrates#contraindications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_038",
+        "110-1_BM_059",
+        "112-1_BM_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7011",
+      "parent": "t-5887",
+      "order": 2,
+      "natural_key": "抗心絞痛藥物>β-腎上腺素性阻斷劑",
+      "title": "β-腎上腺素性阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7011-1",
+          "source": "beta-blockers#indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_056"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7012",
+      "parent": "t-5887",
+      "order": 3,
+      "natural_key": "抗心絞痛藥物>降低心肌耗氧量藥物比較",
+      "title": "降低心肌耗氧量藥物比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7012-1",
+          "source": "coronary-circulation#antianginal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_029",
+        "108-2_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7013",
+      "parent": "t-5887",
+      "order": 4,
+      "natural_key": "抗心絞痛藥物>鈣離子通道阻斷劑",
+      "title": "鈣離子通道阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7013-1",
+          "source": "calcium-channel-blockers#indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7013-2",
+          "source": "calcium-channel-blockers#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7014",
+      "parent": "t-5887",
+      "order": 5,
+      "natural_key": "抗心絞痛藥物>冠狀動脈擴張劑與鉀離子通道活化劑",
+      "title": "冠狀動脈擴張劑與鉀離子通道活化劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7014-1",
+          "source": "nitrates#coronary-vasodilators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5888",
+      "parent": null,
+      "order": 4,
+      "natural_key": "治療高血壓藥物",
+      "title": "治療高血壓藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7015",
+      "parent": "t-5888",
+      "order": 1,
+      "natural_key": "治療高血壓藥物>影響血管收縮素系統藥物（ACEI/ARB）",
+      "title": "影響血管收縮素系統藥物（ACEI/ARB）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7015-1",
+          "source": "ace-inhibitors#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7015-2",
+          "source": "ace-inhibitors#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7015-3",
+          "source": "arb#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_035",
+        "112-3_BM_036",
+        "110-2_BM_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7016",
+      "parent": "t-5888",
+      "order": 2,
+      "natural_key": "治療高血壓藥物>腎上腺素性阻斷劑與神經元阻斷劑",
+      "title": "腎上腺素性阻斷劑與神經元阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7016-1",
+          "source": "beta-blockers#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7016-2",
+          "source": "beta-blockers#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7016-3",
+          "source": "alpha-blockers#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7016-4",
+          "source": "alpha-blockers#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_056",
+        "106-2_makeup_BM_058",
+        "111-2_BM_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7017",
+      "parent": "t-5888",
+      "order": 3,
+      "natural_key": "治療高血壓藥物>利尿劑與併用療法",
+      "title": "利尿劑與併用療法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7017-1",
+          "source": "hypertension#diuretics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7017-2",
+          "source": "hypertension#drug-selection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_036",
+        "114-3_BM_036",
+        "107-2_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7018",
+      "parent": "t-5888",
+      "order": 4,
+      "natural_key": "治療高血壓藥物>作用於中樞的降血壓藥物",
+      "title": "作用於中樞的降血壓藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7018-1",
+          "source": "central-alpha2-agonists#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7018-2",
+          "source": "central-alpha2-agonists#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_057",
+        "114-3_BM_037",
+        "113-3_BM_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7019",
+      "parent": "t-5888",
+      "order": 5,
+      "natural_key": "治療高血壓藥物>血管擴張劑與鈣離子通道阻斷劑",
+      "title": "血管擴張劑與鈣離子通道阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7019-1",
+          "source": "direct-vasodilators#iv-agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7019-2",
+          "source": "direct-vasodilators#nitroprusside-ae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7019-3",
+          "source": "calcium-channel-blockers#dhp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_058",
+        "111-1_MS_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5889",
+      "parent": null,
+      "order": 5,
+      "natural_key": "心臟前後負荷與心衰竭/休克用藥綜合應用",
+      "title": "心臟前後負荷與心衰竭/休克用藥綜合應用",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7020",
+      "parent": "t-5889",
+      "order": 1,
+      "natural_key": "心臟前後負荷與心衰竭/休克用藥綜合應用>心臟前後負荷調控與強心急救用藥綜合應用",
+      "title": "心臟前後負荷調控與強心急救用藥綜合應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7020-1",
+          "source": "cardiac-output#preload",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7020-2",
+          "source": "cardiac-output#afterload",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_MS_020",
+        "112-3_MS_019",
+        "107-2_MS_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5890",
+      "parent": null,
+      "order": 6,
+      "natural_key": "小兒先天性心臟病用藥",
+      "title": "小兒先天性心臟病用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7021",
+      "parent": "t-5890",
+      "order": 1,
+      "natural_key": "小兒先天性心臟病用藥>小兒先天性心臟病常用藥物與臨床應用",
+      "title": "小兒先天性心臟病常用藥物與臨床應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7021-1",
+          "source": "congenital-heart-disease#drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7021-2",
+          "source": "digoxin#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_OP_040",
+        "112-1_OP_065",
+        "111-2_OP_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5891",
+      "parent": null,
+      "order": 7,
+      "natural_key": "降血脂藥物",
+      "title": "降血脂藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7022",
+      "parent": "t-5891",
+      "order": 1,
+      "natural_key": "降血脂藥物>降血脂藥物分類與作用機轉比較",
+      "title": "降血脂藥物分類與作用機轉比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7022-1",
+          "source": "statins#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7022-2",
+          "source": "statins#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7022-3",
+          "source": "statins#other-lipid-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_037",
+        "112-2_BM_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5892",
+      "parent": null,
+      "order": 8,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7023",
+      "parent": "t-5892",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "0224694a29c2e5804e7ed82df68ab19052be54e3893b5477da65bbc5f54b0cf7"
+}

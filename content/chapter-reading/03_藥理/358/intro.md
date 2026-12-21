@@ -1,0 +1,5 @@
+- {{cholinergic-drugs#summary|擬膽鹼藥（直接活化 M 受體）：}}
+- {{cholinergic-drugs#summary|有機磷中毒解毒：}}
+- {{adrenergic-agonists#summary|Epinephrine(α＋β)：}}
+- {{beta-blockers#summary|氣喘禁用非選擇性}}
+- {{alpha-blockers#summary|最重要副作用：}}

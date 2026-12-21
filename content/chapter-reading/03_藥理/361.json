@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 361,
+  "version": 1,
+  "revision": "rev-361-1",
+  "status": "review",
+  "intro": "361/intro.md",
+  "sections": [
+    {
+      "key": "t-5873",
+      "parent": null,
+      "order": 1,
+      "natural_key": "自泌素",
+      "title": "自泌素",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6967",
+      "parent": "t-5873",
+      "order": 1,
+      "natural_key": "自泌素>組織胺與抗組織胺藥物",
+      "title": "組織胺與抗組織胺藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6967-1",
+          "source": "antihistamines-autacoids#histamine-receptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6967-2",
+          "source": "antihistamines-autacoids#h1-blockers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6967-3",
+          "source": "antihistamines-autacoids#generations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6967-4",
+          "source": "antihistamines-autacoids#h1-uses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6967-5",
+          "source": "antihistamines-autacoids#h1-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_037",
+        "113-1_BM_035",
+        "112-2_BM_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6968",
+      "parent": "t-5873",
+      "order": 2,
+      "natural_key": "自泌素>前列腺素及白三烯素",
+      "title": "前列腺素及白三烯素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6968-1",
+          "source": "antihistamines-autacoids#eicosanoid-synthesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6968-2",
+          "source": "antihistamines-autacoids#prostaglandin-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_055",
+        "105-2_BM_053",
+        "113-2_OP_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6969",
+      "parent": "t-5873",
+      "order": 3,
+      "natural_key": "自泌素>血清胺（5-HT）相關藥物",
+      "title": "血清胺（5-HT）相關藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6969-1",
+          "source": "antihistamines-autacoids#serotonin-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_056",
+        "113-2_BM_031",
+        "106-2_makeup_BM_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6970",
+      "parent": "t-5873",
+      "order": 4,
+      "natural_key": "自泌素>慢動素與血管收縮素",
+      "title": "慢動素與血管收縮素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6970-1",
+          "source": "antihistamines-autacoids#bradykinin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6970-2",
+          "source": "blood-pressure-regulation#raas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5874",
+      "parent": null,
+      "order": 2,
+      "natural_key": "抗氣喘與呼吸道發炎用藥",
+      "title": "抗氣喘與呼吸道發炎用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6971",
+      "parent": "t-5874",
+      "order": 1,
+      "natural_key": "抗氣喘與呼吸道發炎用藥>肥大細胞穩定劑與擬交感神經藥物",
+      "title": "肥大細胞穩定劑與擬交感神經藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6971-1",
+          "source": "asthma-drugs#cromolyn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6971-2",
+          "source": "asthma-drugs#beta2-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6971-3",
+          "source": "asthma-drugs#beta2-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6971-4",
+          "source": "asthma-drugs#beta2-side-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_037",
+        "112-2_BM_037",
+        "106-2_makeup_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6972",
+      "parent": "t-5874",
+      "order": 2,
+      "natural_key": "抗氣喘與呼吸道發炎用藥>黃嘌呤類製劑",
+      "title": "黃嘌呤類製劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6972-1",
+          "source": "asthma-drugs#xanthines",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_035",
+        "111-2_MS_057",
+        "107-1_MS_056"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6973",
+      "parent": "t-5874",
+      "order": 3,
+      "natural_key": "抗氣喘與呼吸道發炎用藥>副交感神經拮抗劑與白三烯素調節劑",
+      "title": "副交感神經拮抗劑與白三烯素調節劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6973-1",
+          "source": "asthma-drugs#anticholinergics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6973-2",
+          "source": "asthma-drugs#ltra",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_054",
+        "105-1_BM_056",
+        "111-1_BM_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6974",
+      "parent": "t-5874",
+      "order": 4,
+      "natural_key": "抗氣喘與呼吸道發炎用藥>吸入型皮質類固醇",
+      "title": "吸入型皮質類固醇",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6974-1",
+          "source": "asthma-drugs#ics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_061",
+        "112-3_BM_032",
+        "114-3_FA_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6975",
+      "parent": "t-5874",
+      "order": 5,
+      "natural_key": "抗氣喘與呼吸道發炎用藥>免疫球蛋白E抗體",
+      "title": "免疫球蛋白E抗體",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6975-1",
+          "source": "asthma-drugs#biologics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_063",
+        "109-1_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6976",
+      "parent": "t-5874",
+      "order": 6,
+      "natural_key": "抗氣喘與呼吸道發炎用藥>吸入劑型與使用衛教",
+      "title": "吸入劑型與使用衛教",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6976-1",
+          "source": "asthma-drugs#inhalers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6976-2",
+          "source": "asthma-drugs#mdi-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_061",
+        "105-1_OP_061",
+        "115-2_OP_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5875",
+      "parent": null,
+      "order": 3,
+      "natural_key": "其他呼吸系統用藥",
+      "title": "其他呼吸系統用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6977",
+      "parent": "t-5875",
+      "order": 1,
+      "natural_key": "其他呼吸系統用藥>去鼻充血藥物",
+      "title": "去鼻充血藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6977-1",
+          "source": "asthma-drugs#decongestants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_061",
+        "107-1_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6978",
+      "parent": "t-5875",
+      "order": 2,
+      "natural_key": "其他呼吸系統用藥>鎮咳藥物",
+      "title": "鎮咳藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6978-1",
+          "source": "asthma-drugs#cough-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_059",
+        "111-2_BM_037",
+        "105-1_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6979",
+      "parent": "t-5875",
+      "order": 3,
+      "natural_key": "其他呼吸系統用藥>祛痰藥物",
+      "title": "祛痰藥物",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6979-1",
+          "source": "asthma-drugs#cough-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6978-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5876",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6980",
+      "parent": "t-5876",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "fe28fa43b44d807815d2ca652ab90a98a9f29c5536869e33f8e3656488c6d9d0"
+}

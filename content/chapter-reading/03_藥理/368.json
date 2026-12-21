@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 368,
+  "version": 1,
+  "revision": "rev-368-1",
+  "status": "review",
+  "intro": "368/intro.md",
+  "sections": [
+    {
+      "key": "t-5910",
+      "parent": null,
+      "order": 1,
+      "natural_key": "治療腫瘤藥物",
+      "title": "治療腫瘤藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7071",
+      "parent": "t-5910",
+      "order": 1,
+      "natural_key": "治療腫瘤藥物>抗腫瘤藥物總論",
+      "title": "抗腫瘤藥物總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7071-1",
+          "source": "antineoplastics#cell-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7071-2",
+          "source": "antineoplastics#normal-tissue",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7071-3",
+          "source": "antineoplastics#intent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7071-4",
+          "source": "antineoplastics#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7071-5",
+          "source": "antineoplastics#antiemetic-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_040",
+        "109-2_BM_052",
+        "108-1_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7072",
+      "parent": "t-5910",
+      "order": 2,
+      "natural_key": "治療腫瘤藥物>標靶治療藥物",
+      "title": "標靶治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7072-1",
+          "source": "antineoplastics#targeted",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_040",
+        "111-2_BM_040",
+        "109-1_BM_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7073",
+      "parent": "t-5910",
+      "order": 3,
+      "natural_key": "治療腫瘤藥物>放射性同位素與其他抗癌藥物",
+      "title": "放射性同位素與其他抗癌藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7073-1",
+          "source": "antineoplastics#other-agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7073-2",
+          "source": "antineoplastics#protectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_040",
+        "115-1_MS_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7074",
+      "parent": "t-5910",
+      "order": 4,
+      "natural_key": "治療腫瘤藥物>化學治療給藥安全與外滲處理",
+      "title": "化學治療給藥安全與外滲處理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7074-1",
+          "source": "antineoplastics#routes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-2",
+          "source": "antineoplastics#preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-3",
+          "source": "antineoplastics#ppe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-4",
+          "source": "antineoplastics#administration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-5",
+          "source": "antineoplastics#waste-spill",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-6",
+          "source": "antineoplastics#vesicants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-7",
+          "source": "antineoplastics#extravasation-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-8",
+          "source": "antineoplastics#extravasation-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7074-9",
+          "source": "antineoplastics#extravasation-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_015",
+        "114-1_MS_023",
+        "113-3_MS_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7075",
+      "parent": "t-5910",
+      "order": 5,
+      "natural_key": "治療腫瘤藥物>抗生素類抗癌藥物",
+      "title": "抗生素類抗癌藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7075-1",
+          "source": "antineoplastics#antitumor-antibiotics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_039",
+        "114-2_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7076",
+      "parent": "t-5910",
+      "order": 6,
+      "natural_key": "治療腫瘤藥物>激素類抗癌藥物",
+      "title": "激素類抗癌藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7076-1",
+          "source": "antineoplastics#hormonal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_026",
+        "113-2_MS_033",
+        "108-1_OP_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7077",
+      "parent": "t-5910",
+      "order": 7,
+      "natural_key": "治療腫瘤藥物>烷基化物",
+      "title": "烷基化物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7077-1",
+          "source": "antineoplastics#alkylating",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_039",
+        "113-3_BM_039",
+        "112-3_BM_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7078",
+      "parent": "t-5910",
+      "order": 8,
+      "natural_key": "治療腫瘤藥物>微管抑制劑",
+      "title": "微管抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7078-1",
+          "source": "antineoplastics#microtubule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_063",
+        "107-1_BM_056",
+        "106-2_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7079",
+      "parent": "t-5910",
+      "order": 9,
+      "natural_key": "治療腫瘤藥物>拓樸異構酶抑制劑",
+      "title": "拓樸異構酶抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7079-1",
+          "source": "antineoplastics#topoisomerase",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7080",
+      "parent": "t-5910",
+      "order": 10,
+      "natural_key": "治療腫瘤藥物>抗代謝藥物",
+      "title": "抗代謝藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7080-1",
+          "source": "antineoplastics#antimetabolites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_039",
+        "108-2_BM_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7081",
+      "parent": "t-5910",
+      "order": 11,
+      "natural_key": "治療腫瘤藥物>免疫檢查點抑制劑",
+      "title": "免疫檢查點抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7081-1",
+          "source": "antineoplastics#immunotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5911",
+      "parent": null,
+      "order": 2,
+      "natural_key": "免疫製劑",
+      "title": "免疫製劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7082",
+      "parent": "t-5911",
+      "order": 1,
+      "natural_key": "免疫製劑>免疫抑制劑",
+      "title": "免疫抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7082-1",
+          "source": "immunosuppressants#classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7082-2",
+          "source": "immunosuppressants#cni",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7082-3",
+          "source": "immunosuppressants#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_040",
+        "113-2_BM_040",
+        "112-3_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7083",
+      "parent": "t-5911",
+      "order": 2,
+      "natural_key": "免疫製劑>免疫調節劑",
+      "title": "免疫調節劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7083-1",
+          "source": "immunosuppressants#biologics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7083-2",
+          "source": "monoclonal-antibodies#targets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_063",
+        "107-2_BM_064",
+        "113-2_MS_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5912",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7084",
+      "parent": "t-5912",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "071dbeb8f2cac7ed4a27ee275d705bf066b61f457060462ed84b487af8c43d81"
+}

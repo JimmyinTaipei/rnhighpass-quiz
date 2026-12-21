@@ -1,0 +1,5 @@
+- {{hematinics#summary|口服鐵劑：}}
+- {{anticoagulants#summary|Heparin：}}
+- {{anticoagulants#summary|Warfarin：}}
+- {{antiplatelets#summary|Aspirin：}}
+- {{thrombolytics#summary|機轉：}}

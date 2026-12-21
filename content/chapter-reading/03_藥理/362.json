@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 362,
+  "version": 1,
+  "revision": "rev-362-1",
+  "status": "review",
+  "intro": "362/intro.md",
+  "sections": [
+    {
+      "key": "t-5877",
+      "parent": null,
+      "order": 1,
+      "natural_key": "消化性潰瘍治療藥物",
+      "title": "消化性潰瘍治療藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6981",
+      "parent": "t-5877",
+      "order": 1,
+      "natural_key": "消化性潰瘍治療藥物>抑制胃酸釋放藥物",
+      "title": "抑制胃酸釋放藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6981-1",
+          "source": "gi-drugs#acid-secretion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6981-2",
+          "source": "gi-drugs#ppi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6981-3",
+          "source": "gi-drugs#h2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_038",
+        "115-2_BM_035",
+        "106-1_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6982",
+      "parent": "t-5877",
+      "order": 2,
+      "natural_key": "消化性潰瘍治療藥物>胃黏膜保護劑",
+      "title": "胃黏膜保護劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6982-1",
+          "source": "gi-drugs#mucosal-protectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_060",
+        "113-2_BM_034",
+        "110-2_BM_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6983",
+      "parent": "t-5877",
+      "order": 3,
+      "natural_key": "消化性潰瘍治療藥物>中和胃酸藥物（制酸劑）",
+      "title": "中和胃酸藥物（制酸劑）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6983-1",
+          "source": "gi-drugs#antacids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_059",
+        "112-3_BM_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6984",
+      "parent": "t-5877",
+      "order": 4,
+      "natural_key": "消化性潰瘍治療藥物>幽門螺旋桿菌感染治療藥物",
+      "title": "幽門螺旋桿菌感染治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6984-1",
+          "source": "helicobacter-pylori#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_062",
+        "109-2_BM_073"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5878",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腸胃蠕動與嘔吐相關藥物",
+      "title": "腸胃蠕動與嘔吐相關藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6985",
+      "parent": "t-5878",
+      "order": 1,
+      "natural_key": "腸胃蠕動與嘔吐相關藥物>鎮吐藥",
+      "title": "鎮吐藥",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6985-1",
+          "source": "gi-drugs#antiemetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_037",
+        "110-1_BM_060",
+        "111-1_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6986",
+      "parent": "t-5878",
+      "order": 2,
+      "natural_key": "腸胃蠕動與嘔吐相關藥物>促進胃腸蠕動藥物",
+      "title": "促進胃腸蠕動藥物",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6986-1",
+          "source": "gi-drugs#antiemetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6985-1"
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6987",
+      "parent": "t-5878",
+      "order": 3,
+      "natural_key": "腸胃蠕動與嘔吐相關藥物>催吐藥",
+      "title": "催吐藥",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6987-1",
+          "source": "gi-drugs#emetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5879",
+      "parent": null,
+      "order": 3,
+      "natural_key": "排便相關藥物",
+      "title": "排便相關藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6988",
+      "parent": "t-5879",
+      "order": 1,
+      "natural_key": "排便相關藥物>瀉劑",
+      "title": "瀉劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6988-1",
+          "source": "gi-drugs#laxatives",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_062",
+        "109-2_BM_061",
+        "105-1_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6989",
+      "parent": "t-5879",
+      "order": 2,
+      "natural_key": "排便相關藥物>止瀉劑",
+      "title": "止瀉劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6989-1",
+          "source": "gi-drugs#antidiarrheals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_058",
+        "115-1_BM_031",
+        "113-2_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5880",
+      "parent": null,
+      "order": 4,
+      "natural_key": "其他消化系統用藥",
+      "title": "其他消化系統用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6990",
+      "parent": "t-5880",
+      "order": 1,
+      "natural_key": "其他消化系統用藥>肝膽胰疾病用藥",
+      "title": "肝膽胰疾病用藥",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6990-1",
+          "source": "gi-drugs#liver-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_MS_010",
+        "109-1_MS_038",
+        "110-1_MS_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6991",
+      "parent": "t-5880",
+      "order": 2,
+      "natural_key": "其他消化系統用藥>發炎性腸道疾病治療藥物",
+      "title": "發炎性腸道疾病治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6991-1",
+          "source": "gi-drugs#ibd-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_061",
+        "115-2_BM_038",
+        "113-2_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6992",
+      "parent": "t-5880",
+      "order": 3,
+      "natural_key": "其他消化系統用藥>消化劑",
+      "title": "消化劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6992-1",
+          "source": "gi-drugs#digestants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6993",
+      "parent": "t-5880",
+      "order": 4,
+      "natural_key": "其他消化系統用藥>減重藥物",
+      "title": "減重藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6993-1",
+          "source": "gi-drugs#weight-loss-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5881",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6994",
+      "parent": "t-5881",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "2ceb34124325d681bc0c5934fa49c6e711505dda592a559d2de7c7bb948437d5"
+}

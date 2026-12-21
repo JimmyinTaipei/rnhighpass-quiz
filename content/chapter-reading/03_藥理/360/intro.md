@@ -1,0 +1,5 @@
+- {{opioids#summary|過量三特徵：}}
+- {{opioids#summary|在台灣都屬於管制藥品：}}
+- {{nsaids-acetaminophen#summary|NSAIDs 抑制環氧化酶}}
+- {{gout-drugs#summary|急性發作：}}
+- {{anesthetics#summary|MAC（最低肺泡濃度）}}
