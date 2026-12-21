@@ -168,7 +168,7 @@ function GroupQuestionBox({
       tabIndex={-1}
       aria-label={`${top.title}考題`}
       data-group-questions={top.key}
-      className="mt-6 scroll-mt-24 rounded-card border border-line bg-card p-4 md:border-0 md:bg-page"
+      className="mt-6 scroll-mt-24 rounded-card bg-page p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <p className="flex items-baseline gap-1.5">
@@ -530,7 +530,7 @@ export function ChapterReader({
         ref={root}
         data-chapter-reading=""
         data-chapter-reading-preview={preview ? "ready" : undefined}
-        className="min-w-0"
+        className="on-white min-w-0"
       >
         {!preview && (
           <>
@@ -572,7 +572,7 @@ export function ChapterReader({
           <section
             aria-label="本章考題"
             data-chapter-exam-box=""
-            className="mb-4 rounded-card border border-line bg-card p-4 md:border-0 md:bg-page"
+            className="mb-4 rounded-card bg-page p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <p className="flex items-baseline gap-1.5">

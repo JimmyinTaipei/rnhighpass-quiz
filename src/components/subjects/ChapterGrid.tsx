@@ -6,7 +6,6 @@ import {
   type ChapterReadingAccess,
 } from "@/lib/chapter-reading/policy";
 import { subjectGroup } from "@/lib/subject-groups";
-import { MAIN_COUNT_NOTE } from "@/lib/question-sets";
 import { buttonClass } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/page";
 import { SchoolPlanChapterBadge } from "@/components/plan/SchoolPlanMarkers";
@@ -59,7 +58,6 @@ export function ChapterGrid({
             </Link>
           </>
         }
-        meta={MAIN_COUNT_NOTE}
         className="mb-4"
       />
       <ProgressMeter

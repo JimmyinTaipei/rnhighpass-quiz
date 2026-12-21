@@ -6,7 +6,7 @@ import { Button, LinkButton } from "@/components/ui/primitives";
 import { useArticle } from "@/components/learn/ArticleShell";
 import { isScopeNarrowerThan } from "@/lib/global-scope";
 import { usePreferences } from "@/lib/preferences";
-import { ARTICLE_SLOT_NOTE, scopeCountText } from "@/lib/question-sets";
+import { scopeCountText } from "@/lib/question-sets";
 import { isFiltering, matchesSittingKey, type SittingFilter } from "@/lib/sitting-filter";
 
 const EMPTY_FILTER: SittingFilter = { from: null, to: null };
@@ -103,7 +103,6 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
         </div>
       )}
 
-      {total > 0 && <p className="mt-1 text-meta text-ink-muted">{ARTICLE_SLOT_NOTE}</p>}
       {total === 0 && (
         <p className="mt-1 text-meta text-ink-muted">分章題本裡還沒有直接考這個主題的題目</p>
       )}

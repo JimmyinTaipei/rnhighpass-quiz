@@ -36,12 +36,6 @@ export function chapterCountText(main: number, cross: number): string {
   return cross > 0 ? `${questionCountText("S2", main)}・${questionCountText("S3", cross)}` : questionCountText("S2", main);
 }
 
-/** 只放得下一個數字的地方(章節格、側欄)顯示本章題目數，科目頁標題列放這句說明(口徑規則 2) */
-export const MAIN_COUNT_NOTE = "題數為本章題目；跨章收錄的題目在章節內另列";
-
-/** 知識頁頁首下方的說明(規格第五節第 1 段) */
-export const ARTICLE_SLOT_NOTE = "段落練習是從相關考題挑出與該段最接近的題目，兩邊題目不完全相同";
-
 /** 受梯次範圍影響的數字：「範圍內 12 題／主章 47 題」(口徑規則 5)；範圍等於全部時只寫後半 */
 export function rangeCountText(set: QuestionSetCode, shown: number, total: number): string {
   const full = questionCountText(set, total);
