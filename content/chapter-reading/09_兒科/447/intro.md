@@ -1,0 +1,5 @@
+- {{childhood-infectious-diseases#summary|兒童傳染病多有疫苗可預防}}
+- {{immunization#summary|預防接種是傳染病預防最有效的方法}}
+- {{infection-control#summary|感染管制核心是切斷感染鏈}}
+- {{childhood-infectious-diseases#summary|腸病毒：糞口、飛沫、接觸傳染}}
+- {{vector-borne-zoonotic#summary|登革熱：病媒是埃及斑蚊}}

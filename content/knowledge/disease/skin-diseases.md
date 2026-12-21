@@ -153,6 +153,18 @@ references:
 
 ::questions{ids="112-1_MS_045,111-2_MS_046"}
 
+## 脂漏性皮膚炎與乳痂 {#seborrheic-dermatitis}
+
+- 常見於嬰兒（約出生後數週內）與成人的慢性發炎性皮膚病，與皮脂腺活躍及皮表馬拉色氏菌(*Malassezia*)增生有關（見 [[fungi#malassezia]]）；**不具傳染性**
+- 嬰兒表現：頭皮黃色油膩厚鱗屑痂皮（俗稱**乳痂**，cradle cap），也可見於眉毛、耳後與皺摺處；多數於 **6–12 個月**前自行改善（待核對）
+- 護理：洗頭前以嬰兒油或礦物油軟化痂皮，再以溫水與溫和洗髮精及軟毛刷輕柔去除，**切勿強行摳剝**以免破皮感染；若範圍大或合併發炎，依醫囑使用低效價外用類固醇或抗黴菌製劑（見 [[antifungals]]）
+
+## 兒童藥物疹與嚴重皮膚不良反應 {#drug-reactions}
+
+- 藥物過敏引起的皮膚反應範圍廣，從輕微的麻疹樣斑丘疹與蕁麻疹（見 [[urticaria-angioedema]]），到可能致命的**史蒂芬強生症候群**(Stevens-Johnson syndrome, SJS)與毒性表皮溶解症(toxic epidermal necrolysis, TEN)
+- 常見高風險藥物包括部分抗癲癇藥（如 carbamazepine、phenytoin、lamotrigine，見 [[antiepileptics]]）、allopurinol 與磺胺類；台灣使用 carbamazepine 前常規檢測 **HLA-B\*1502**（健保給付，見 [[immunoglobulins-hla]]）
+- 警訊與處置：出現**發燒、黏膜潰爛（口、眼、生殖器）、皮膚劇痛或水疱剝離**時須**立即停用可疑藥物並就醫**；避免抓破、維持皮膚與黏膜完整，並於病歷與過敏卡完整註記致敏藥名以避免再次暴露
+
 ## 綜合考題 {#questions}
 
 ::questions{tag="乾癬|皮膚癌|皮膚腫瘤|脂漏性角化症|皮膚病灶" limit="12"}

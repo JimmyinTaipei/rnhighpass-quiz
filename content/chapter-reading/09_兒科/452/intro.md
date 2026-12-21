@@ -1,0 +1,5 @@
+- {{pediatric-genitourinary#summary|兒童腎功能：出生時 GFR}}
+- {{pediatric-genitourinary#summary|膀胱輸尿管逆流}}
+- {{pediatric-genitourinary#summary|隱睪症：睪丸停在腹腔到陰囊之間}}
+- {{pediatric-genitourinary#summary|尿道下裂：尿道開口在陰莖}}
+- {{glomerular-diseases#summary|AGN 照護：急性期臥床}}

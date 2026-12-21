@@ -1,0 +1,5 @@
+- {{pediatric-endocrine#summary|先天性甲狀腺功能低下：}}
+- {{pediatric-endocrine#summary|先天性腎上腺增生症(CAH)：}}
+- {{pediatric-endocrine#summary|性早熟：女孩 8 歲}}
+- {{diabetes-insipidus-siadh#summary|尿崩症：ADH 不足或無效}}
+- {{chronically-ill-children#summary|衛教分次、重點式給}}

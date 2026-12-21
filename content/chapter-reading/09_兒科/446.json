@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 446,
+  "version": 1,
+  "revision": "rev-446-1",
+  "status": "review",
+  "sourceDigest": "d5459e329cd3aa48c42256683ab4a376d262f42dac99156bc77b8213f14439f9",
+  "intro": "446/intro.md",
+  "sections": [
+    {
+      "key": "t-6271",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童對死亡的概念",
+      "title": "兒童對死亡的概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8033",
+      "parent": "t-6271",
+      "order": 1,
+      "natural_key": "兒童對死亡的概念>兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論)",
+      "title": "兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8033-1",
+          "source": "end-of-life-care#death-concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_051",
+        "106-1_OP_055",
+        "111-1_OP_056"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8035",
+      "parent": "t-6271",
+      "order": 2,
+      "natural_key": "兒童對死亡的概念>影響兒童時期對死亡概念的因素",
+      "title": "影響兒童時期對死亡概念的因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8035-1",
+          "source": "end-of-life-care#death-concept-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8034",
+      "parent": "t-6271",
+      "order": 3,
+      "natural_key": "兒童對死亡的概念>如何與兒童談死亡",
+      "title": "如何與兒童談死亡",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8034-1",
+          "source": "end-of-life-care#talking-with-children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_055",
+        "110-1_OP_057",
+        "113-3_OP_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6272",
+      "parent": null,
+      "order": 2,
+      "natural_key": "兒童及家庭對瀕死的反應",
+      "title": "兒童及家庭對瀕死的反應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8036",
+      "parent": "t-6272",
+      "order": 1,
+      "natural_key": "兒童及家庭對瀕死的反應>兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應)",
+      "title": "兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8036-1",
+          "source": "end-of-life-care#child-family-dying-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8036-2",
+          "source": "end-of-life-care#kubler-ross",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8036-3",
+          "source": "end-of-life-care#physical-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_051",
+        "107-2_OP_042",
+        "112-1_OP_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8037",
+      "parent": "t-6272",
+      "order": 2,
+      "natural_key": "兒童及家庭對瀕死的反應>家庭對瀕死兒童的反應",
+      "title": "家庭對瀕死兒童的反應",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8037-1",
+          "source": "end-of-life-care#child-family-dying-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8036-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6273",
+      "parent": null,
+      "order": 3,
+      "natural_key": "對瀕死兒童及其家庭之護理",
+      "title": "對瀕死兒童及其家庭之護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8038",
+      "parent": "t-6273",
+      "order": 1,
+      "natural_key": "對瀕死兒童及其家庭之護理>對瀕死兒童生理上與心理上的護理",
+      "title": "對瀕死兒童生理上與心理上的護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8038-1",
+          "source": "end-of-life-care#dying-child-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_053",
+        "108-1_OP_066",
+        "115-1_OP_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8040",
+      "parent": "t-6273",
+      "order": 2,
+      "natural_key": "對瀕死兒童及其家庭之護理>對瀕死兒童家庭的護理",
+      "title": "對瀕死兒童家庭的護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8040-1",
+          "source": "end-of-life-care#family-of-child",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_062",
+        "110-1_OP_058",
+        "112-1_OP_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8039",
+      "parent": "t-6273",
+      "order": 3,
+      "natural_key": "對瀕死兒童及其家庭之護理>最後的階段——兒童死亡與家庭哀傷追悼",
+      "title": "最後的階段——兒童死亡與家庭哀傷追悼",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8039-1",
+          "source": "end-of-life-care#family-of-child",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8040-1"
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_052",
+        "106-2_OP_055",
+        "114-2_OP_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8041",
+      "parent": "t-6273",
+      "order": 4,
+      "natural_key": "對瀕死兒童及其家庭之護理>照顧瀕死兒童護理人員之角色",
+      "title": "照顧瀕死兒童護理人員之角色",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8041-1",
+          "source": "end-of-life-care#nurse-role-peds-eol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

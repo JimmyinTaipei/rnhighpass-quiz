@@ -1,0 +1,4 @@
+- {{end-of-life-care#summary|安寧緩和療護照顧}}
+- {{end-of-life-care#summary|瀕死變化：}}
+- {{end-of-life-care#summary|Kübler-Ross 五階段：}}
+- {{end-of-life-care#summary|遺體護理：}}

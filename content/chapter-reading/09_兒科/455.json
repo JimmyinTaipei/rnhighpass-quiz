@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 455,
+  "version": 1,
+  "revision": "rev-455-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6305",
+      "parent": null,
+      "order": 1,
+      "natural_key": "常見內分泌系統疾病",
+      "title": "常見內分泌系統疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8122",
+      "parent": "t-6305",
+      "order": 1,
+      "natural_key": "常見內分泌系統疾病>腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
+      "title": "腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8122-1",
+          "source": "pediatric-endocrine#cah",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8122-2",
+          "source": "pediatric-endocrine#precocious-puberty",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8122-3",
+          "source": "pediatric-endocrine#pediatric-diabetes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_071",
+        "107-2_OP_075",
+        "114-3_OP_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8123",
+      "parent": "t-6305",
+      "order": 2,
+      "natural_key": "常見內分泌系統疾病>甲狀腺與副甲狀腺分泌異常",
+      "title": "甲狀腺與副甲狀腺分泌異常",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8123-1",
+          "source": "pediatric-endocrine#congenital-hypothyroidism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8123-2",
+          "source": "pediatric-endocrine#pediatric-thyroid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_069",
+        "108-1_OP_076",
+        "113-1_OP_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8124",
+      "parent": "t-6305",
+      "order": 3,
+      "natural_key": "常見內分泌系統疾病>先天性代謝異常疾病",
+      "title": "先天性代謝異常疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8124-1",
+          "source": "pediatric-endocrine#inborn-errors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_056",
+        "111-2_OP_055",
+        "114-1_OP_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8125",
+      "parent": "t-6305",
+      "order": 4,
+      "natural_key": "常見內分泌系統疾病>腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
+      "title": "腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8125-1",
+          "source": "pituitary-disorders#gh-deficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-2",
+          "source": "pituitary-disorders#gh-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-3",
+          "source": "diabetes-insipidus-siadh#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-4",
+          "source": "diabetes-insipidus-siadh#di-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-5",
+          "source": "diabetes-insipidus-siadh#water-deprivation-test",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-6",
+          "source": "diabetes-insipidus-siadh#di-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-7",
+          "source": "diabetes-insipidus-siadh#siadh-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8125-8",
+          "source": "diabetes-insipidus-siadh#siadh-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_OP_069",
+        "112-1_OP_070"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8126",
+      "parent": "t-6305",
+      "order": 5,
+      "natural_key": "常見內分泌系統疾病>兒童肥胖症",
+      "title": "兒童肥胖症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8126-1",
+          "source": "pediatric-endocrine#childhood-obesity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6306",
+      "parent": null,
+      "order": 2,
+      "natural_key": "慢性疾病兒童及其家庭之護理",
+      "title": "慢性疾病兒童及其家庭之護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8127",
+      "parent": "t-6306",
+      "order": 1,
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
+      "title": "慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8127-1",
+          "source": "chronically-ill-children#trends",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_056",
+        "112-2_OP_053",
+        "115-2_OP_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8128",
+      "parent": "t-6306",
+      "order": 2,
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病兒童學校生活的適應",
+      "title": "慢性疾病兒童學校生活的適應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8128-1",
+          "source": "chronically-ill-children#school",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8129",
+      "parent": "t-6306",
+      "order": 3,
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病對兒童及家庭之衝擊與因應",
+      "title": "慢性疾病對兒童及家庭之衝擊與因應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8129-1",
+          "source": "chronically-ill-children#developmental-impact",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8129-2",
+          "source": "chronically-ill-children#family-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_054",
+        "111-2_OP_056"
+      ],
+      "extensions": []
+    }
+  ],
+  "intro": "455/intro.md",
+  "sourceDigest": "feefcbb093a19a39ccdc1a270dd0b7356cb5f6e55c3edf2820b02b5848a1a635"
+}

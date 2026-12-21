@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 453,
+  "version": 1,
+  "revision": "rev-453-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6298",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童神經系統之解剖生理與評估",
+      "title": "兒童神經系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8101",
+      "parent": "t-6298",
+      "order": 1,
+      "natural_key": "兒童神經系統之解剖生理與評估>解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
+      "title": "解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8101-1",
+          "source": "brain-anatomy#meninges-csf",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8101-2",
+          "source": "brain-anatomy#blood-supply",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8101-3",
+          "source": "brain-anatomy#cerebellum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8101-4",
+          "source": "cranial-nerves#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8102",
+      "parent": "t-6298",
+      "order": 2,
+      "natural_key": "兒童神經系統之解剖生理與評估>評估與檢查(意識程度、生命徵象、特殊測試)",
+      "title": "評估與檢查(意識程度、生命徵象、特殊測試)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8102-1",
+          "source": "neuro-assessment#pediatric-gcs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_076",
+        "107-1_OP_055",
+        "114-1_OP_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6299",
+      "parent": null,
+      "order": 2,
+      "natural_key": "顱內壓增高",
+      "title": "顱內壓增高",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8103",
+      "parent": "t-6299",
+      "order": 1,
+      "natural_key": "顱內壓增高>顱內壓增高",
+      "title": "顱內壓增高",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8103-1",
+          "source": "increased-icp#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_053",
+        "112-3_OP_049",
+        "115-3_OP_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6300",
+      "parent": null,
+      "order": 3,
+      "natural_key": "常見神經系統疾病及其護理",
+      "title": "常見神經系統疾病及其護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8104",
+      "parent": "t-6300",
+      "order": 1,
+      "natural_key": "常見神經系統疾病及其護理>熱性痙攣、腦膜炎、雷氏症候群",
+      "title": "熱性痙攣、腦膜炎、雷氏症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8104-1",
+          "source": "pediatric-respiratory-infections#febrile-seizure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8104-2",
+          "source": "cns-infections#csf",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8104-3",
+          "source": "cns-infections#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8104-4",
+          "source": "pediatric-neuro#reye-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_079",
+        "105-1_OP_080",
+        "106-2_OP_080"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8105",
+      "parent": "t-6300",
+      "order": 2,
+      "natural_key": "常見神經系統疾病及其護理>妥瑞氏症候群、腦性麻痺、癲癇",
+      "title": "妥瑞氏症候群、腦性麻痺、癲癇",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8105-1",
+          "source": "child-adolescent-mental-health#tic-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8105-2",
+          "source": "pediatric-neuro#cerebral-palsy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8105-3",
+          "source": "epilepsy#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8105-4",
+          "source": "epilepsy#first-aid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_080",
+        "110-1_OP_080",
+        "113-3_OP_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8106",
+      "parent": "t-6300",
+      "order": 3,
+      "natural_key": "常見神經系統疾病及其護理>水腦、脊柱裂",
+      "title": "水腦、脊柱裂",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8106-1",
+          "source": "pediatric-neuro#hydrocephalus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8106-2",
+          "source": "pediatric-neuro#neural-tube-defects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_077",
+        "109-1_OP_052",
+        "115-3_OP_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8107",
+      "parent": "t-6300",
+      "order": 4,
+      "natural_key": "常見神經系統疾病及其護理>重症肌無力",
+      "title": "重症肌無力",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8107-1",
+          "source": "neuromuscular-demyelinating#myasthenia-gravis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_079",
+        "107-2_OP_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8108",
+      "parent": "t-6300",
+      "order": 5,
+      "natural_key": "常見神經系統疾病及其護理>頭部外傷、脊髓損傷",
+      "title": "頭部外傷、脊髓損傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8108-1",
+          "source": "head-injury#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8108-2",
+          "source": "head-injury#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8108-3",
+          "source": "spinal-cord-injury#immobilization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8108-4",
+          "source": "spinal-cord-injury#spinal-neurogenic-shock",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_078"
+      ],
+      "extensions": []
+    }
+  ],
+  "intro": "453/intro.md",
+  "sourceDigest": "d3f4a0b5efdb78bec26489a2ae024b58405731e915651eca62a2ebd240608890"
+}

@@ -1,0 +1,5 @@
+- {{pediatric-injuries#summary|流行病學：事故傷害是 1–14 歲}}
+- {{pediatric-injuries#summary|汽車安全座椅：一律後座}}
+- {{pediatric-injuries#summary|不可催吐：小於 6 個月}}
+- {{emergency-nursing#summary|溺水：先暢通呼吸道}}
+- {{cpr#summary|兒童與嬰兒：深度胸廓前後徑 1/3}}

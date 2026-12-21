@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 443,
+  "version": 1,
+  "revision": "rev-443-1",
+  "status": "review",
+  "sourceDigest": "1531b0db0744c6d42c2c7ae05b388356172fcf630924bc399d942de608a8ad6f",
+  "intro": "443/intro.md",
+  "sections": [
+    {
+      "key": "t-6259",
+      "parent": null,
+      "order": 1,
+      "natural_key": "新生兒特徵與評估",
+      "title": "新生兒特徵與評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8003",
+      "parent": "t-6259",
+      "order": 1,
+      "natural_key": "新生兒特徵與評估>新生兒評估(初期、過渡期、身體各系統、妊娠週數、行為評估)",
+      "title": "新生兒評估(初期、過渡期、身體各系統、妊娠週數、行為評估)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8003-1",
+          "source": "newborn-assessment#apgar",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-2",
+          "source": "newborn-assessment#vital-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-3",
+          "source": "newborn-assessment#head",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-4",
+          "source": "newborn-assessment#face",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-5",
+          "source": "newborn-assessment#chest-abdomen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-6",
+          "source": "newborn-assessment#genitalia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-7",
+          "source": "newborn-assessment#extremities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-8",
+          "source": "newborn-assessment#neuromuscular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8003-9",
+          "source": "newborn-adaptation#transition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_046",
+        "108-2_OP_056",
+        "113-2_OP_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8004",
+      "parent": "t-6259",
+      "order": 2,
+      "natural_key": "新生兒特徵與評估>新生兒外觀特徵、行為狀態與認知發展",
+      "title": "新生兒外觀特徵、行為狀態與認知發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8004-1",
+          "source": "newborn-assessment#skin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8004-2",
+          "source": "newborn-adaptation#behavioral-states",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_029",
+        "110-1_OP_028",
+        "108-1_OP_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8005",
+      "parent": "t-6259",
+      "order": 3,
+      "natural_key": "新生兒特徵與評估>新生兒呼吸道抽吸與立即護理技術",
+      "title": "新生兒呼吸道抽吸與立即護理技術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8005-1",
+          "source": "newborn-care#immediate-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8005-2",
+          "source": "airway-clearance#suction-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8005-3",
+          "source": "newborn-adaptation#thermoregulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_029",
+        "106-2_OP_011",
+        "113-2_OP_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6260",
+      "parent": null,
+      "order": 2,
+      "natural_key": "新生兒餵食",
+      "title": "新生兒餵食",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8006",
+      "parent": "t-6260",
+      "order": 1,
+      "natural_key": "新生兒餵食>母乳哺育",
+      "title": "母乳哺育",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8006-1",
+          "source": "breastfeeding#milk-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8006-2",
+          "source": "breastfeeding#foremilk-hindmilk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8006-3",
+          "source": "breastfeeding#nutrients",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8006-4",
+          "source": "breastfeeding#feeding-cues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8006-5",
+          "source": "breastfeeding#adequate-intake",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8006-6",
+          "source": "newborn-adaptation#immunity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_052",
+        "112-1_OP_020",
+        "113-2_OP_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8007",
+      "parent": "t-6260",
+      "order": 2,
+      "natural_key": "新生兒餵食>嬰兒配方奶與特殊案例",
+      "title": "嬰兒配方奶與特殊案例",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8007-1",
+          "source": "newborn-care#weight-feeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8007-2",
+          "source": "breastfeeding#contraindications-formula",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_027",
+        "115-3_OP_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6261",
+      "parent": null,
+      "order": 3,
+      "natural_key": "新生兒常見健康問題及其護理",
+      "title": "新生兒常見健康問題及其護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8008",
+      "parent": "t-6261",
+      "order": 1,
+      "natural_key": "新生兒常見健康問題及其護理>生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)",
+      "title": "生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8008-1",
+          "source": "neonatal-disorders#birth-injuries",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8008-2",
+          "source": "newborn-assessment#head",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8003-3"
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_052",
+        "107-1_OP_047",
+        "109-2_OP_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8009",
+      "parent": "t-6261",
+      "order": 2,
+      "natural_key": "新生兒常見健康問題及其護理>新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)",
+      "title": "新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8009-1",
+          "source": "perinatal-infections#neonatal-infections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8009-2",
+          "source": "perinatal-infections#torch",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8009-3",
+          "source": "sexually-transmitted-infections#congenital-syphilis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8009-4",
+          "source": "newborn-care#cord-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8009-5",
+          "source": "newborn-care#diaper-rash",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_063",
+        "105-2_OP_001",
+        "115-3_OP_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8010",
+      "parent": "t-6261",
+      "order": 3,
+      "natural_key": "新生兒常見健康問題及其護理>嬰兒猝死症候群之預防與睡眠安全",
+      "title": "嬰兒猝死症候群之預防與睡眠安全",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8010-1",
+          "source": "newborn-care#safe-sleep",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_OP_058",
+        "113-1_OP_036",
+        "115-3_OP_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8011",
+      "parent": "t-6261",
+      "order": 4,
+      "natural_key": "新生兒常見健康問題及其護理>新生兒黃疸",
+      "title": "新生兒黃疸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8011-1",
+          "source": "newborn-adaptation#liver-jaundice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8011-2",
+          "source": "breastfeeding#breastfeeding-jaundice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8011-3",
+          "source": "neonatal-disorders#phototherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_030",
+        "108-2_OP_026",
+        "109-1_OP_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6262",
+      "parent": null,
+      "order": 4,
+      "natural_key": "先天性代謝異常之篩檢及護理",
+      "title": "先天性代謝異常之篩檢及護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8012",
+      "parent": "t-6262",
+      "order": 1,
+      "natural_key": "先天性代謝異常之篩檢及護理>致病機轉與新生兒篩檢目的、方法",
+      "title": "致病機轉與新生兒篩檢目的、方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8012-1",
+          "source": "pediatric-endocrine#newborn-screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8013",
+      "parent": "t-6262",
+      "order": 2,
+      "natural_key": "先天性代謝異常之篩檢及護理>篩檢之疾病種類(苯酮尿症、半乳糖血症、高胱胺酸尿症等)",
+      "title": "篩檢之疾病種類(苯酮尿症、半乳糖血症、高胱胺酸尿症等)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8013-1",
+          "source": "pediatric-endocrine#inborn-errors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6263",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8014",
+      "parent": "t-6263",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

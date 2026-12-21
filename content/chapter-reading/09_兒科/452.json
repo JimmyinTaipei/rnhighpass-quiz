@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 452,
+  "version": 1,
+  "revision": "rev-452-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6296",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估",
+      "title": "兒童泌尿生殖系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8095",
+      "parent": "t-6296",
+      "order": 3,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估>評估與檢查",
+      "title": "評估與檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8095-1",
+          "source": "pediatric-genitourinary#procedures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8095-2",
+          "source": "urinalysis#urine-bag",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_076",
+        "111-2_OP_073",
+        "113-3_OP_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8096",
+      "parent": "t-6296",
+      "order": 1,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估>胚胎發展",
+      "title": "胚胎發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8096-1",
+          "source": "pediatric-genitourinary#embryology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8097",
+      "parent": "t-6296",
+      "order": 2,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估>泌尿系統與生殖系統之特性",
+      "title": "泌尿系統與生殖系統之特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8097-1",
+          "source": "pediatric-genitourinary#physiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6297",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見泌尿生殖系統疾病及其護理",
+      "title": "常見泌尿生殖系統疾病及其護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8098",
+      "parent": "t-6297",
+      "order": 1,
+      "natural_key": "常見泌尿生殖系統疾病及其護理>泌尿道感染、急性腎絲球腎炎、腎病症候群",
+      "title": "泌尿道感染、急性腎絲球腎炎、腎病症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8098-1",
+          "source": "urinary-tract-infection#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-2",
+          "source": "urinary-tract-infection#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-3",
+          "source": "pediatric-genitourinary#vur",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-4",
+          "source": "pediatric-genitourinary#vur-grades",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-5",
+          "source": "pediatric-genitourinary#vur-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-6",
+          "source": "glomerular-diseases#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-7",
+          "source": "glomerular-diseases#agn-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8098-8",
+          "source": "glomerular-diseases#nephrotic-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_076",
+        "110-1_OP_071",
+        "112-1_OP_074"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8099",
+      "parent": "t-6297",
+      "order": 2,
+      "natural_key": "常見泌尿生殖系統疾病及其護理>先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
+      "title": "先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8099-1",
+          "source": "pediatric-genitourinary#cryptorchidism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8099-2",
+          "source": "pediatric-genitourinary#hypospadias",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8099-3",
+          "source": "pediatric-genitourinary#hypospadias-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8099-4",
+          "source": "pediatric-genitourinary#epispadias-phimosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_073",
+        "108-1_OP_077",
+        "115-1_OP_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8100",
+      "parent": "t-6297",
+      "order": 3,
+      "natural_key": "常見泌尿生殖系統疾病及其護理>腎衰竭(急性腎損傷、慢性腎衰竭)",
+      "title": "腎衰竭(急性腎損傷、慢性腎衰竭)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8100-1",
+          "source": "acute-kidney-injury#oliguric-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8100-2",
+          "source": "acute-kidney-injury#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8100-3",
+          "source": "chronic-kidney-disease#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_077",
+        "112-1_OP_075",
+        "112-3_OP_047"
+      ],
+      "extensions": []
+    }
+  ],
+  "intro": "452/intro.md",
+  "sourceDigest": "fc9735227495a27f7454ff1c04729dc76af74f4cc6e8fae2350c407dbfa23cb5"
+}

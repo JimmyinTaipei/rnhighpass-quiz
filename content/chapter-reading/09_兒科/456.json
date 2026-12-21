@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 456,
+  "version": 1,
+  "revision": "rev-456-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6307",
+      "parent": null,
+      "order": 1,
+      "natural_key": "事故傷害的預防",
+      "title": "事故傷害的預防",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8130",
+      "parent": "t-6307",
+      "order": 1,
+      "natural_key": "事故傷害的預防>事故傷害事件的預防",
+      "title": "事故傷害事件的預防",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8130-1",
+          "source": "pediatric-injuries#by-age",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8130-2",
+          "source": "pediatric-injuries#car-seat",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8130-3",
+          "source": "pediatric-injuries#home-safety",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_044",
+        "112-2_OP_041",
+        "114-3_OP_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8131",
+      "parent": "t-6307",
+      "order": 2,
+      "natural_key": "事故傷害的預防>事故傷害事件的分析",
+      "title": "事故傷害事件的分析",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8131-1",
+          "source": "pediatric-injuries#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6308",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見傷害種類及其護理",
+      "title": "常見傷害種類及其護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8132",
+      "parent": "t-6308",
+      "order": 1,
+      "natural_key": "常見傷害種類及其護理>中毒(水楊酸、乙醯胺基酚、鐵劑、腐蝕性物質、碳氫化合物、鉛中毒)",
+      "title": "中毒(水楊酸、乙醯胺基酚、鐵劑、腐蝕性物質、碳氫化合物、鉛中毒)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8132-1",
+          "source": "pediatric-injuries#decontamination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8132-2",
+          "source": "pediatric-injuries#antidotes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8132-3",
+          "source": "pediatric-injuries#common-poisons",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_045",
+        "113-1_OP_026",
+        "115-2_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8133",
+      "parent": "t-6308",
+      "order": 2,
+      "natural_key": "常見傷害種類及其護理>燒燙傷",
+      "title": "燒燙傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8133-1",
+          "source": "burns#five-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8133-2",
+          "source": "burns#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_058",
+        "107-2_OP_055",
+        "113-2_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8134",
+      "parent": "t-6308",
+      "order": 3,
+      "natural_key": "常見傷害種類及其護理>溺水、咬傷、出血性傷害",
+      "title": "溺水、咬傷、出血性傷害",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8134-1",
+          "source": "emergency-nursing#drowning-first-aid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8134-2",
+          "source": "emergency-nursing#drowning-ed",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8134-3",
+          "source": "emergency-nursing#hypothermia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8134-4",
+          "source": "emergency-nursing#snake-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8134-5",
+          "source": "emergency-nursing#first-aid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8134-6",
+          "source": "emergency-nursing#ed-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8134-7",
+          "source": "pediatric-injuries#animal-bites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_042",
+        "106-1_OP_044",
+        "111-2_OP_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8135",
+      "parent": "t-6308",
+      "order": 4,
+      "natural_key": "常見傷害種類及其護理>牙齒損傷、流鼻血、多發性創傷",
+      "title": "牙齒損傷、流鼻血、多發性創傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8135-1",
+          "source": "pediatric-injuries#dental-injury",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8135-2",
+          "source": "pediatric-injuries#epistaxis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8135-3",
+          "source": "pediatric-injuries#multiple-trauma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_045",
+        "106-2_makeup_OP_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8136",
+      "parent": "t-6308",
+      "order": 5,
+      "natural_key": "常見傷害種類及其護理>嬰兒搖晃症候群",
+      "title": "嬰兒搖晃症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8136-1",
+          "source": "pediatric-injuries#shaken-baby",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_OP_044",
+        "112-2_OP_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6309",
+      "parent": null,
+      "order": 3,
+      "natural_key": "嬰幼兒急救與護理重點",
+      "title": "嬰幼兒急救與護理重點",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8137",
+      "parent": "t-6309",
+      "order": 1,
+      "natural_key": "嬰幼兒急救與護理重點>窒息(異物吸入)與兒童心肺復甦術",
+      "title": "窒息(異物吸入)與兒童心肺復甦術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8137-1",
+          "source": "cpr#fbao-recognition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8137-2",
+          "source": "cpr#fbao-relief",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8137-3",
+          "source": "cpr#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_059",
+        "110-2_OP_041",
+        "115-3_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8138",
+      "parent": "t-6309",
+      "order": 2,
+      "natural_key": "嬰幼兒急救與護理重點>身體各系統的變化與護理重點",
+      "title": "身體各系統的變化與護理重點",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8138-1",
+          "source": "cpr#activation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8138-2",
+          "source": "emergency-nursing#primary-survey",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8139",
+      "parent": "t-6309",
+      "order": 3,
+      "natural_key": "嬰幼兒急救與護理重點>急救藥物",
+      "title": "急救藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8139-1",
+          "source": "adrenergic-agonists#epinephrine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8139-2",
+          "source": "cpr#acls",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6310",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8140",
+      "parent": "t-6310",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "107-2_OP_054",
+        "110-1_OP_041",
+        "114-1_OP_027"
+      ],
+      "extensions": []
+    }
+  ],
+  "intro": "456/intro.md",
+  "sourceDigest": "12551976d0c432915b19b82c633351786af655978e1a769df3a59f1261b00649"
+}

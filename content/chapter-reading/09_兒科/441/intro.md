@@ -1,0 +1,5 @@
+- {{pediatric-nursing-foundations#summary|對象：}}
+- {{pediatric-nursing-foundations#summary|範圍：}}
+- {{pediatric-nursing-foundations#summary|兩大原則}}
+- {{pediatric-nursing-foundations#summary|以家庭為中心的兩個核心概念}}
+- {{pediatric-nursing-foundations#summary|夥伴關係：}}
