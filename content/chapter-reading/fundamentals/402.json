@@ -4,7 +4,9 @@
   "chapterId": 402,
   "version": 1,
   "revision": "rev-402-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "054a3d57bbc2e58ff2a07002f7c86a8cf66e6aa2a2d92b4c599702105375ef87",
+  "intro": "402/intro.md",
   "sections": [
     {
       "key": "t-6055",
@@ -13,15 +15,7 @@
       "natural_key": "入院病人護理",
       "title": "入院病人護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6055-1",
-          "source": "admission-discharge-specimens#admission",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -34,14 +28,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7419-1",
+          "readingItemId": "admission-duties",
           "source": "admission-discharge-specimens#admission-duties",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_055",
+        "111-1_FA_053",
+        "112-1_FA_053"
+      ],
       "extensions": []
     },
     {
@@ -53,14 +51,16 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7420-1",
+          "readingItemId": "admission-duties-ref",
           "source": "admission-discharge-specimens#admission-duties",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7419-1"
+          "sharedAt": "admission-duties"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_051"
+      ],
       "extensions": []
     },
     {
@@ -72,14 +72,16 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7421-1",
+          "readingItemId": "admission-psychology",
           "source": "admission-discharge-specimens#admission-psychology",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_050"
+      ],
       "extensions": []
     },
     {
@@ -89,15 +91,7 @@
       "natural_key": "轉出與出院病人護理",
       "title": "轉出與出院病人護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6056-1",
-          "source": "admission-discharge-specimens#discharge",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -110,14 +104,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7422-1",
+          "readingItemId": "discharge-planning",
           "source": "admission-discharge-specimens#discharge-planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "terminal-disinfection",
+          "source": "admission-discharge-specimens#terminal-disinfection",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_052",
+        "107-2_FA_054",
+        "114-2_FA_032"
+      ],
       "extensions": []
     },
     {
@@ -129,14 +134,16 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7423-1",
+          "readingItemId": "discharge-types",
           "source": "admission-discharge-specimens#discharge-types",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-2_FA_052"
+      ],
       "extensions": []
     },
     {
@@ -148,11 +155,11 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7424-1",
+          "readingItemId": "discharge-types-ref",
           "source": "admission-discharge-specimens#discharge-types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7423-1"
+          "sharedAt": "discharge-types"
         }
       ],
       "practiceIds": [],
@@ -164,8 +171,16 @@
       "order": 4,
       "natural_key": "轉出與出院病人護理>病人出院時的情緒反應",
       "title": "病人出院時的情緒反應",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "discharge-emotions",
+          "source": "admission-discharge-specimens#discharge-emotions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -176,57 +191,7 @@
       "natural_key": "入院之常規檢體收集",
       "title": "入院之常規檢體收集",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6057-1",
-          "source": "admission-discharge-specimens#specimens",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6057-2",
-          "source": "admission-discharge-specimens#venipuncture",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6057-3",
-          "source": "urinalysis#nursing",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6057-4",
-          "source": "culture-and-sensitivity#urine-culture",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6057-5",
-          "source": "culture-and-sensitivity#sputum-culture",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6057-6",
-          "source": "culture-and-sensitivity#stool",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6057-7",
-          "source": "abg#nursing",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -239,14 +204,16 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7426-1",
+          "readingItemId": "specimen-principles",
           "source": "admission-discharge-specimens#specimen-principles",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_OP_039"
+      ],
       "extensions": []
     },
     {
@@ -258,14 +225,32 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7427-1",
+          "readingItemId": "cbc-values",
+          "source": "admission-discharge-specimens#cbc-values",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "venipuncture-steps",
           "source": "admission-discharge-specimens#venipuncture-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "hemolysis",
+          "source": "admission-discharge-specimens#hemolysis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_FA_052",
+        "108-1_FA_053",
+        "112-2_FA_051"
+      ],
       "extensions": []
     },
     {
@@ -274,17 +259,56 @@
       "order": 3,
       "natural_key": "入院之常規檢體收集>尿液檢體收集法（含培養、24小時尿液檢體收集）",
       "title": "尿液檢體收集法（含培養、24小時尿液檢體收集）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7428-1",
+          "readingItemId": "urine-routine",
+          "source": "urinalysis#routine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "urine-culture-guide",
+          "source": "urinalysis#culture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "urine-catheter",
+          "source": "urinalysis#catheter-specimen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "urine-bag",
+          "source": "urinalysis#urine-bag",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "urine-24h",
+          "source": "urinalysis#24-hour-urine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "cs-urine-culture",
           "source": "culture-and-sensitivity#urine-culture",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6057-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_056",
+        "111-1_FA_030",
+        "115-3_FA_034"
+      ],
       "extensions": []
     },
     {
@@ -293,17 +317,21 @@
       "order": 4,
       "natural_key": "入院之常規檢體收集>痰液檢體收集法",
       "title": "痰液檢體收集法",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7429-1",
+          "readingItemId": "sputum-culture",
           "source": "culture-and-sensitivity#sputum-culture",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6057-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_056",
+        "110-1_FA_056",
+        "114-3_FA_034"
+      ],
       "extensions": []
     },
     {
@@ -312,17 +340,21 @@
       "order": 5,
       "natural_key": "入院之常規檢體收集>糞便檢體收集法",
       "title": "糞便檢體收集法",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7430-1",
+          "readingItemId": "stool-specimen",
           "source": "culture-and-sensitivity#stool",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6057-6"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_FA_055",
+        "113-2_FA_034",
+        "115-3_FA_035"
+      ],
       "extensions": []
     },
     {
@@ -331,17 +363,19 @@
       "order": 6,
       "natural_key": "入院之常規檢體收集>動脈血液檢體收集法",
       "title": "動脈血液檢體收集法",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7431-1",
+          "readingItemId": "abg-nursing",
           "source": "abg#nursing",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6057-7"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_054"
+      ],
       "extensions": []
     }
   ]

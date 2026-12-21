@@ -1,0 +1,5 @@
+- {{bowel-elimination#summary|排便反射}}
+- {{bowel-elimination#summary|糞便嵌塞}}
+- {{bowel-elimination#summary|灌腸}}
+- {{urinary-elimination#summary|正常}}
+- {{urinary-elimination#summary|導尿管}}

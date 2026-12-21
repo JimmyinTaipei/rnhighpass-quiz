@@ -1,0 +1,5 @@
+- {{end-of-life-care#summary|安寧緩和療護}}
+- {{end-of-life-care#summary|瀕死變化}}
+- {{end-of-life-care#summary|Kübler-Ross}}
+- {{end-of-life-care#summary|法規}}
+- {{end-of-life-care#summary|遺體護理}}

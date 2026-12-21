@@ -4,7 +4,9 @@
   "chapterId": 400,
   "version": 1,
   "revision": "rev-400-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "de76b24dba3c2c2c45ae3df01a36986d2bea828666c43aa3c586a22cf63c6fa3",
+  "intro": "400/intro.md",
   "sections": [
     {
       "key": "t-6047",
@@ -13,29 +15,7 @@
       "natural_key": "繃帶的運用",
       "title": "繃帶的運用",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6047-1",
-          "source": "bandaging#materials",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6047-2",
-          "source": "bandaging#techniques",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6047-3",
-          "source": "bandaging#arm-sling",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -45,17 +25,21 @@
       "order": 1,
       "natural_key": "繃帶的運用>繃帶的定義及目的",
       "title": "繃帶的定義及目的",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7405-1",
+          "readingItemId": "bandage-materials",
           "source": "bandaging#materials",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6047-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_FA_010",
+        "112-2_FA_050",
+        "114-3_FA_031"
+      ],
       "extensions": []
     },
     {
@@ -64,17 +48,28 @@
       "order": 2,
       "natural_key": "繃帶的運用>繃帶的種類（捲軸繃帶、套入式繃帶、三角巾）",
       "title": "繃帶的種類（捲軸繃帶、套入式繃帶、三角巾）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7406-1",
+          "readingItemId": "bandage-techniques",
           "source": "bandaging#techniques",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6047-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "arm-sling",
+          "source": "bandaging#arm-sling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_046",
+        "111-1_FA_050",
+        "112-1_FA_050"
+      ],
       "extensions": []
     },
     {
@@ -84,15 +79,7 @@
       "natural_key": "束帶的應用",
       "title": "束帶的應用",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6048-1",
-          "source": "bandaging#triangle-binders",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -102,17 +89,21 @@
       "order": 1,
       "natural_key": "束帶的應用>束帶的定義與目的",
       "title": "束帶的定義與目的",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7407-1",
+          "readingItemId": "triangle-binders",
           "source": "bandaging#triangle-binders",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6048-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-2_FA_049",
+        "113-3_FA_027",
+        "115-3_FA_027"
+      ],
       "extensions": []
     },
     {
@@ -124,11 +115,11 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7408-1",
+          "readingItemId": "triangle-binders-ref",
           "source": "bandaging#triangle-binders",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6048-1"
+          "sharedAt": "triangle-binders"
         }
       ],
       "practiceIds": [],
@@ -141,54 +132,52 @@
       "natural_key": "繃帶、束帶包紮的護理過程應用",
       "title": "繃帶、束帶包紮的護理過程應用",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6046-1",
-          "source": "bandaging#principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7402",
-      "parent": "t-6046",
-      "order": 1,
-      "natural_key": "繃帶、束帶包紮的護理過程應用>護理診斷、護理目標與護理措施",
-      "title": "護理診斷、護理目標與護理措施",
-      "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-7402-1",
-          "source": "bandaging#before-during-after",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7403",
       "parent": "t-6046",
-      "order": 2,
+      "order": 1,
       "natural_key": "繃帶、束帶包紮的護理過程應用>護理評估（循環狀況、皮膚狀況）",
       "title": "護理評估（循環狀況、皮膚狀況）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7403-1",
+          "readingItemId": "bandage-assessment",
+          "source": "bandaging#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_FA_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7402",
+      "parent": "t-6046",
+      "order": 2,
+      "natural_key": "繃帶、束帶包紮的護理過程應用>護理診斷、護理目標與護理措施",
+      "title": "護理診斷、護理目標與護理措施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "bandage-bda",
           "source": "bandaging#before-during-after",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7402-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_049",
+        "111-2_FA_049",
+        "114-1_FA_028"
+      ],
       "extensions": []
     },
     {
@@ -200,11 +189,11 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7404-1",
+          "readingItemId": "bandage-bda-ref",
           "source": "bandaging#before-during-after",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7402-1"
+          "sharedAt": "bandage-bda"
         }
       ],
       "practiceIds": [],

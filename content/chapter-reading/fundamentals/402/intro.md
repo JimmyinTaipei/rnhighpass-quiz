@@ -1,0 +1,5 @@
+- {{admission-discharge-specimens#summary|入院：}}
+- {{admission-discharge-specimens#summary|辨識病人}}
+- {{admission-discharge-specimens#summary|出院計畫}}
+- {{admission-discharge-specimens#summary|出院方式}}
+- {{admission-discharge-specimens#summary|靜脈採血}}
