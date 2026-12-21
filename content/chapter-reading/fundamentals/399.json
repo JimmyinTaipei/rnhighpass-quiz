@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 399,
-  "version": 1,
-  "revision": "rev-399-1",
+  "version": 2,
+  "revision": "rev-399-2",
   "status": "review",
-  "sourceDigest": "6ebd2179c496594c6f512962a66a9c105bb2c184e77e0fd89981126c7e4bd8d3",
+  "sourceDigest": "7b3a8426d7518bbaea2c5419b62f12f890fce315139ad9d2171156b2cc8d2576",
   "intro": "399/intro.md",
   "sections": [
     {
@@ -103,7 +103,7 @@
       "practiceIds": [
         "106-2_FA_033",
         "107-2_FA_029",
-        "108-1_FA_033"
+        "110-2_FA_042"
       ],
       "extensions": []
     },

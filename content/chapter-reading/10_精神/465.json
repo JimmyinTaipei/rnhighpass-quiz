@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 465,
-  "version": 1,
-  "revision": "rev-465-1",
+  "version": 2,
+  "revision": "rev-465-2",
   "status": "review",
-  "sourceDigest": "be2bf03c3cc97b35d43874d5aa4098a4312df3c6e9ba191e7e66b1e2f6cc6b08",
+  "sourceDigest": "b6ca68847d5b7a0b6616262b102024a96462bc82e2941527997943544b051179",
   "intro": "465/intro.md",
   "sections": [
     {
@@ -90,7 +90,7 @@
         {
           "readingItemId": "t-8268-1",
           "source": "schizophrenia#etiology",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         }
@@ -342,6 +342,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-8275-1"
+        },
+        {
+          "readingItemId": "t-8276-2",
+          "source": "schizophrenia#nursing-delusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8274-3"
         }
       ],
       "practiceIds": [

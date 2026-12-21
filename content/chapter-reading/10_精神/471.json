@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 471,
-  "version": 1,
-  "revision": "rev-471-1",
+  "version": 2,
+  "revision": "rev-471-2",
   "status": "review",
   "intro": "471/intro.md",
   "sections": [
@@ -278,7 +278,9 @@
         "106-2_PC_033",
         "106-2_makeup_PC_038"
       ],
-      "extensions": []
+      "extensions": [
+        "neurotransmitters-psychiatry#serotonin-clinical"
+      ]
     },
     {
       "key": "t-6381",
@@ -432,6 +434,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8363-4",
+          "source": "family-violence#domestic-violence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -473,7 +482,7 @@
         {
           "readingItemId": "t-8364-4",
           "source": "family-violence#reporting",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         }
@@ -534,5 +543,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "3f628d199b1e81df4c559a3ce52f46039cf73b0a5e4ee132a08a1cd3428b7b2f"
+  "sourceDigest": "e3f665bfe91b6a3494ffec9dac6a6b1654fce6bade1440e7e783c0be615db532"
 }

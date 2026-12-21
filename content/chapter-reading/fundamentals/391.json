@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 391,
-  "version": 1,
-  "revision": "rev-391-1",
+  "version": 2,
+  "revision": "rev-391-2",
   "status": "review",
-  "sourceDigest": "ef308a03fd2c398472cd7eeb7f46ad6e1e3cd511e90b0d8f06d662bdcb3beee1",
+  "sourceDigest": "ca8bbd58c6cde706d3c95e907df8618d8dbf9e2c33aa56725427658fbf839b80",
   "intro": "391/intro.md",
   "sections": [
     {
@@ -191,7 +191,7 @@
         }
       ],
       "practiceIds": [
-        "109-1_FA_033",
+        "107-1_FA_030",
         "109-2_FA_036",
         "114-1_FA_023"
       ],
@@ -285,7 +285,9 @@
         "105-1_FA_008",
         "110-2_FA_039"
       ],
-      "extensions": []
+      "extensions": [
+        "patient-safety-environment#patient-unit"
+      ]
     },
     {
       "key": "t-6011",

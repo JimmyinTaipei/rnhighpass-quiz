@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 460,
-  "version": 1,
-  "revision": "rev-460-1",
+  "version": 2,
+  "revision": "rev-460-2",
   "status": "review",
-  "sourceDigest": "dd2817df2a2a46d4b75d691346f732938d47a5beae6a69614dfc2c49a66b71d4",
+  "sourceDigest": "5c9a0339283b07ca02033942537b0d24e77edd1c1b569a7154721c91efc13bb7",
   "intro": "460/intro.md",
   "sections": [
     {
@@ -318,13 +318,22 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8191-3",
+          "source": "schizophrenia#patient-rights",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8185-1"
         }
       ],
       "practiceIds": [
         "108-2_PC_039",
         "107-1_PC_001"
       ],
-      "extensions": []
+      "extensions": [
+        "family-violence#nursing-principles"
+      ]
     }
   ]
 }

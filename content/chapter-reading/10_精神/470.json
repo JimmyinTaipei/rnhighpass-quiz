@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 470,
-  "version": 1,
-  "revision": "rev-470-1",
+  "version": 2,
+  "revision": "rev-470-2",
   "status": "review",
   "intro": "470/intro.md",
   "sections": [
@@ -43,7 +43,7 @@
         {
           "readingItemId": "t-8332-3",
           "source": "dementia#manifestations",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         },
@@ -372,7 +372,42 @@
         },
         {
           "readingItemId": "t-8336-5",
-          "source": "substance-use-disorders#substances",
+          "source": "substance-use-disorders#opioids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8336-5b",
+          "source": "substance-use-disorders#sedatives",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8336-5c",
+          "source": "substance-use-disorders#stimulants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8336-5d",
+          "source": "substance-use-disorders#dissociatives",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8336-5e",
+          "source": "substance-use-disorders#hallucinogens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8336-5f",
+          "source": "substance-use-disorders#nps",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -718,5 +753,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "0beb4da90354c916a631373c14f2ee620c1918496295abd3eb044d8b5f61e505"
+  "sourceDigest": "d0d2a0504adae6e5bf7d4afeb0ebf1029d59e9ce1cef8dbfa4681689899018cf"
 }
