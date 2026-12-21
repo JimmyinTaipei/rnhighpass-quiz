@@ -1,0 +1,5 @@
+- {{environmental-food-hygiene#summary|自來水處理：}}
+- {{environmental-food-hygiene#summary|垃圾處理：}}
+- {{environmental-food-hygiene#summary|室內空氣：}}
+- {{environmental-food-hygiene#summary|AQI}}
+- {{environmental-food-hygiene#summary|水汙染越嚴重：}}

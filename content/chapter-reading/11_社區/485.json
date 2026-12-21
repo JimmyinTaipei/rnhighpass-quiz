@@ -4,7 +4,7 @@
   "chapterId": 485,
   "version": 1,
   "revision": "rev-485-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6453",
@@ -13,15 +13,7 @@
       "natural_key": "傳染病防治相關概念",
       "title": "傳染病防治相關概念",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6453-1",
-          "source": "childhood-infectious-diseases#enteroviruses",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,9 +23,26 @@
       "order": 1,
       "natural_key": "傳染病防治相關概念>傳染病及其專有名詞之定義",
       "title": "傳染病及其專有名詞之定義",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8522-1",
+          "source": "notifiable-diseases#epidemiology-terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8522-2",
+          "source": "immunization#immunity-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_060"
+      ],
       "extensions": []
     },
     {
@@ -42,17 +51,28 @@
       "order": 2,
       "natural_key": "傳染病防治相關概念>傳染病之發生與傳播（潛伏期、傳染期、帶原者）",
       "title": "傳染病之發生與傳播（潛伏期、傳染期、帶原者）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8523-1",
+          "source": "notifiable-diseases#epidemiology-terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8522-1"
+        },
+        {
+          "readingItemId": "t-8523-2",
           "source": "childhood-infectious-diseases#enteroviruses",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6453-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_PC_058",
+        "112-1_PC_062",
+        "114-3_PC_028"
+      ],
       "extensions": []
     },
     {
@@ -71,7 +91,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_PC_047",
+        "110-1_PC_048",
+        "111-2_PC_042"
+      ],
       "extensions": []
     },
     {
@@ -81,15 +105,7 @@
       "natural_key": "傳染病管制工作現況",
       "title": "傳染病管制工作現況",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6454-1",
-          "source": "notifiable-diseases#categories",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -99,17 +115,42 @@
       "order": 1,
       "natural_key": "傳染病管制工作現況>法定傳染病之通報與疫苗注射",
       "title": "法定傳染病之通報與疫苗注射",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8525-1",
           "source": "notifiable-diseases#categories",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6454-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8525-2",
+          "source": "notifiable-diseases#outbreak-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8525-3",
+          "source": "immunization#childhood-schedule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8525-4",
+          "source": "immunization#adult-vaccination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_PC_046",
+        "113-1_PC_030",
+        "114-2_PC_028"
+      ],
       "extensions": []
     },
     {
@@ -118,16 +159,8 @@
       "order": 3,
       "natural_key": "重要傳染病流行病學及管制概況",
       "title": "重要傳染病流行病學及管制概況",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-6455-1",
-          "source": "notifiable-diseases#control-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-8524-1"
-        }
-      ],
+      "coverage": "primary",
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -145,9 +178,41 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8526-2",
+          "source": "viral-hepatitis#hepatitis-b-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8526-3",
+          "source": "sexually-transmitted-infections#treponema-pallidum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8526-4",
+          "source": "hiv-aids#public-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8526-5",
+          "source": "childhood-infectious-diseases#measles-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_PC_048",
+        "115-2_PC_029",
+        "115-3_PC_029"
+      ],
       "extensions": []
     },
     {
@@ -164,9 +229,27 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8527-2",
+          "source": "vector-borne-zoonotic#japanese-encephalitis-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8527-3",
+          "source": "vector-borne-zoonotic#zika-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-1_PC_044",
+        "113-2_PC_030",
+        "115-3_PC_030"
+      ],
       "extensions": []
     },
     {
@@ -175,17 +258,35 @@
       "order": 3,
       "natural_key": "重要傳染病流行病學及管制概況>呼吸道及新興傳染病（流感、新型A型流感、SARS、MERS、COVID-19）",
       "title": "呼吸道及新興傳染病（流感、新型A型流感、SARS、MERS、COVID-19）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8528-1",
-          "source": "notifiable-diseases#control-principles",
+          "source": "immunization#influenza-vaccine",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-8524-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8528-2",
+          "source": "respiratory-viral-infections#novel-influenza-a",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8528-3",
+          "source": "respiratory-viral-infections#sars-cov-2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_PC_059",
+        "108-2_PC_063",
+        "114-2_PC_029"
+      ],
       "extensions": []
     },
     {
@@ -210,5 +311,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "1e385973dc21fd9742c788eeda00d46d576a309d298eea346c65d056e8daff61"
 }

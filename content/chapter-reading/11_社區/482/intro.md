@@ -1,0 +1,5 @@
+- {{community-mental-health#summary|特性：}}
+- {{community-mental-health#summary|去機構化}}
+- {{community-mental-health#summary|三級預防：}}
+- {{community-mental-health#summary|資源選擇：}}
+- {{community-mental-health#summary|復元：}}

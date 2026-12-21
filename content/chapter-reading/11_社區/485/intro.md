@@ -1,0 +1,5 @@
+- {{notifiable-diseases#summary|第一類}}
+- {{notifiable-diseases#summary|24 小時內通報}}
+- {{immunization#summary|預防接種是}}
+- {{tuberculosis#summary|結核病由}}
+- {{vector-borne-zoonotic#summary|登革熱}}

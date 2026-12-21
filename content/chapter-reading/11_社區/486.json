@@ -4,7 +4,7 @@
   "chapterId": 486,
   "version": 1,
   "revision": "rev-486-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6457",
@@ -13,15 +13,7 @@
       "natural_key": "環境衛生涵蓋的內容",
       "title": "環境衛生涵蓋的內容",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6457-1",
-          "source": "environmental-food-hygiene#waste",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +23,42 @@
       "order": 1,
       "natural_key": "環境衛生涵蓋的內容>飲水衛生與廢污處理",
       "title": "飲水衛生與廢污處理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8530-1",
+          "source": "environmental-food-hygiene#water-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8530-2",
+          "source": "environmental-food-hygiene#water-pollution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8530-3",
+          "source": "environmental-food-hygiene#sewage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8530-4",
           "source": "environmental-food-hygiene#waste",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6457-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_PC_059",
+        "112-1_PC_060",
+        "113-1_PC_038"
+      ],
       "extensions": []
     },
     {
@@ -60,7 +77,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_PC_048",
+        "109-1_PC_065",
+        "114-2_PC_038"
+      ],
       "extensions": []
     },
     {
@@ -69,14 +90,21 @@
       "order": 3,
       "natural_key": "環境衛生涵蓋的內容>病媒管制與房屋衛生",
       "title": "病媒管制與房屋衛生",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8532-1",
-          "source": "environmental-food-hygiene#indoor-air",
+          "source": "environmental-food-hygiene#vector-control",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-8531-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8532-2",
+          "source": "environmental-food-hygiene#housing-conditions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
@@ -89,15 +117,7 @@
       "natural_key": "食品衛生",
       "title": "食品衛生",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6458-1",
-          "source": "clostridium-botulinum-tetani#clostridium-botulinum",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -107,17 +127,35 @@
       "order": 1,
       "natural_key": "食品衛生>食物中毒、食品添加物、基因改造食品與反式脂肪",
       "title": "食物中毒、食品添加物、基因改造食品與反式脂肪",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8533-1",
+          "source": "environmental-food-hygiene#food",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8533-2",
           "source": "clostridium-botulinum-tetani#clostridium-botulinum",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6458-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8533-3",
+          "source": "infectious-diarrhea#food-poisoning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_PC_066",
+        "113-3_PC_038",
+        "115-1_PC_039"
+      ],
       "extensions": []
     },
     {
@@ -126,9 +164,19 @@
       "order": 2,
       "natural_key": "食品衛生>食品安全衛生之管理與食安五環",
       "title": "食品安全衛生之管理與食安五環",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8534-1",
+          "source": "environmental-food-hygiene#food",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8533-1"
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_057"
+      ],
       "extensions": []
     },
     {
@@ -138,15 +186,7 @@
       "natural_key": "公害防治",
       "title": "公害防治",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6459-1",
-          "source": "environmental-food-hygiene#pollution",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -160,13 +200,31 @@
       "items": [
         {
           "readingItemId": "t-8535-1",
-          "source": "environmental-food-hygiene#global-issues",
+          "source": "environmental-food-hygiene#pollution-types",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8535-2",
+          "source": "environmental-food-hygiene#air-quality-index",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8535-3",
+          "source": "environmental-food-hygiene#water-pollution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8530-2"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_PC_049",
+        "113-1_PC_039",
+        "115-2_PC_039"
+      ],
       "extensions": []
     },
     {
@@ -179,13 +237,15 @@
       "items": [
         {
           "readingItemId": "t-8536-1",
-          "source": "environmental-food-hygiene#global-issues",
+          "source": "environmental-food-hygiene#pollution-types",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-8535-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_PC_061"
+      ],
       "extensions": []
     },
     {
@@ -194,16 +254,8 @@
       "order": 4,
       "natural_key": "氣候變遷與健康調適",
       "title": "氣候變遷與健康調適",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-6460-1",
-          "source": "environmental-food-hygiene#global-issues",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-8535-1"
-        }
-      ],
+      "coverage": "primary",
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -213,17 +265,20 @@
       "order": 1,
       "natural_key": "氣候變遷與健康調適>氣候變遷的定義、緣起與現象",
       "title": "氣候變遷的定義、緣起與現象",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8537-1",
           "source": "environmental-food-hygiene#global-issues",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-8535-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_PC_061",
+        "114-3_PC_039"
+      ],
       "extensions": []
     },
     {
@@ -239,10 +294,14 @@
           "source": "environmental-food-hygiene#global-issues",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-8535-1"
+          "sharedAt": "t-8537-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_PC_062",
+        "113-3_PC_037",
+        "115-1_PC_035"
+      ],
       "extensions": []
     },
     {
@@ -251,8 +310,16 @@
       "order": 3,
       "natural_key": "氣候變遷與健康調適>氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
       "title": "氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8539-1",
+          "source": "environmental-food-hygiene#climate-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -262,8 +329,16 @@
       "order": 4,
       "natural_key": "氣候變遷與健康調適>醫療照護產業的減緩與調適",
       "title": "醫療照護產業的減緩與調適",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8540-1",
+          "source": "environmental-food-hygiene#healthcare-mitigation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -284,10 +359,19 @@
       "order": 1,
       "natural_key": "社區衛生護理人員在環境衛生工作中之職責>社區衛生護理人員在環境衛生工作中之職責",
       "title": "社區衛生護理人員在環境衛生工作中之職責",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8541-1",
+          "source": "environmental-food-hygiene#nurse-roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "3ac75014222fc4522be4832514762a4e86b9092f90dafd58d32f81df56bf76c0"
 }

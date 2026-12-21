@@ -4,7 +4,7 @@
   "chapterId": 483,
   "version": 1,
   "revision": "rev-483-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6442",
@@ -13,22 +13,36 @@
       "natural_key": "學校衛生行政組織",
       "title": "學校衛生行政組織",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8503",
+      "parent": "t-6442",
+      "order": 1,
+      "natural_key": "學校衛生行政組織>中央與地方主管機關",
+      "title": "中央與地方主管機關",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6442-1",
+          "readingItemId": "t-8503-1",
           "source": "school-health#administration",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_PC_072",
+        "108-2_PC_075"
+      ],
       "extensions": []
     },
     {
       "key": "t-8502",
       "parent": "t-6442",
-      "order": 1,
+      "order": 2,
       "natural_key": "學校衛生行政組織>學校衛生委員會與各級學校職責",
       "title": "學校衛生委員會與各級學校職責",
       "coverage": "shared",
@@ -38,29 +52,13 @@
           "source": "school-health#administration",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6442-1"
+          "sharedAt": "t-8503-1"
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-8503",
-      "parent": "t-6442",
-      "order": 2,
-      "natural_key": "學校衛生行政組織>中央與地方主管機關",
-      "title": "中央與地方主管機關",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-8503-1",
-          "source": "school-health#administration",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6442-1"
-        }
+      "practiceIds": [
+        "110-2_PC_070",
+        "113-2_PC_034"
       ],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -70,15 +68,7 @@
       "natural_key": "學校衛生工作模式",
       "title": "學校衛生工作模式",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6443-1",
-          "source": "school-health#models",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -88,17 +78,19 @@
       "order": 1,
       "natural_key": "學校衛生工作模式>傳統學校衛生計畫",
       "title": "傳統學校衛生計畫",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8504-1",
           "source": "school-health#models",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6443-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-1_PC_044"
+      ],
       "extensions": []
     },
     {
@@ -114,10 +106,13 @@
           "source": "school-health#models",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6443-1"
+          "sharedAt": "t-8504-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_PC_073",
+        "107-1_PC_075"
+      ],
       "extensions": []
     },
     {
@@ -127,15 +122,7 @@
       "natural_key": "學校衛生工作項目及內容",
       "title": "學校衛生工作項目及內容",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6444-1",
-          "source": "school-health#vision",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -145,17 +132,49 @@
       "order": 1,
       "natural_key": "學校衛生工作項目及內容>健康教學、健康服務與健康環境",
       "title": "健康教學、健康服務與健康環境",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8506-1",
+          "source": "school-health#health-center",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8506-2",
+          "source": "school-health#health-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8506-3",
+          "source": "school-health#physical-defects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8506-4",
           "source": "school-health#vision",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6444-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8506-5",
+          "source": "school-health#fitness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_PC_071",
+        "111-1_PC_070",
+        "114-2_PC_045"
+      ],
       "extensions": []
     },
     {
@@ -164,8 +183,16 @@
       "order": 2,
       "natural_key": "學校衛生工作項目及內容>學校、家庭、社區的連結",
       "title": "學校、家庭、社區的連結",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8507-1",
+          "source": "school-health#school-family-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -176,10 +203,21 @@
       "natural_key": "學校護理實務框架、實作標準及角色功能",
       "title": "學校護理實務框架、實作標準及角色功能",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8509",
+      "parent": "t-6445",
+      "order": 1,
+      "natural_key": "學校護理實務框架、實作標準及角色功能>21世紀學校護理實務框架與實作標準",
+      "title": "21世紀學校護理實務框架與實作標準",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6445-1",
-          "source": "school-health#roles",
+          "readingItemId": "t-8509-1",
+          "source": "school-health#framework-21c",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -191,31 +229,23 @@
     {
       "key": "t-8508",
       "parent": "t-6445",
-      "order": 1,
+      "order": 2,
       "natural_key": "學校護理實務框架、實作標準及角色功能>學校衛生護理人員角色功能與展望",
       "title": "學校衛生護理人員角色功能與展望",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8508-1",
           "source": "school-health#roles",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6445-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-8509",
-      "parent": "t-6445",
-      "order": 2,
-      "natural_key": "學校護理實務框架、實作標準及角色功能>21世紀學校護理實務框架與實作標準",
-      "title": "21世紀學校護理實務框架與實作標準",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-2_PC_071",
+        "113-3_PC_036"
+      ],
       "extensions": []
     },
     {
@@ -240,5 +270,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "70020e3279e01e085e928141d37f01b14a3e8f403cf3f7f3e2721d8a8d092782"
 }
