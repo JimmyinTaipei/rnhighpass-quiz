@@ -1,0 +1,5 @@
+- {{observation-communication#summary|觀察種類}}
+- {{observation-communication#summary|症狀}}
+- {{observation-communication#summary|治療性溝通}}
+- {{observation-communication#summary|同理心}}
+- {{observation-communication#summary|護病關係四期}}

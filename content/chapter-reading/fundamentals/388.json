@@ -4,7 +4,9 @@
   "chapterId": 388,
   "version": 1,
   "revision": "rev-388-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "3a70171b5aa7029e9193fdadcc5f8e00407cbc64a740a8b033508f0743d0c6f7",
+  "intro": "388/intro.md",
   "sections": [
     {
       "key": "t-5997",
@@ -13,22 +15,7 @@
       "natural_key": "記錄的基本概念",
       "title": "記錄的基本概念",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5997-1",
-          "source": "documentation-orders#purposes",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5997-2",
-          "source": "documentation-orders#principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -38,17 +25,35 @@
       "order": 1,
       "natural_key": "記錄的基本概念>記錄的原則與注意事項",
       "title": "記錄的原則與注意事項",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7270-1",
+          "readingItemId": "principles",
           "source": "documentation-orders#principles",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5997-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "corrections",
+          "source": "documentation-orders#corrections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "report",
+          "source": "documentation-orders#report",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_FA_009",
+        "109-1_FA_006",
+        "110-2_FA_002"
+      ],
       "extensions": []
     },
     {
@@ -57,17 +62,19 @@
       "order": 2,
       "natural_key": "記錄的基本概念>記錄的意義與目的",
       "title": "記錄的意義與目的",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7271-1",
+          "readingItemId": "purposes",
           "source": "documentation-orders#purposes",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5997-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_011"
+      ],
       "extensions": []
     },
     {
@@ -77,15 +84,7 @@
       "natural_key": "護理記錄的方法",
       "title": "護理記錄的方法",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5998-1",
-          "source": "documentation-orders#methods",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -98,14 +97,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7272-1",
+          "readingItemId": "soapier",
           "source": "documentation-orders#soapier",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_FA_013",
+        "106-2_makeup_FA_015",
+        "107-2_FA_014"
+      ],
       "extensions": []
     },
     {
@@ -117,14 +120,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7273-1",
+          "readingItemId": "dart",
           "source": "documentation-orders#dart",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_014",
+        "109-2_FA_007",
+        "111-2_FA_013"
+      ],
       "extensions": []
     },
     {
@@ -136,14 +143,16 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7274-1",
+          "readingItemId": "methods-compare",
           "source": "documentation-orders#methods-compare",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_015"
+      ],
       "extensions": []
     },
     {
@@ -153,29 +162,7 @@
       "natural_key": "病歷的內容及保存",
       "title": "病歷的內容及保存",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5999-1",
-          "source": "documentation-orders#record-contents",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5999-2",
-          "source": "medical-records-consent#retention",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5999-3",
-          "source": "nursing-information-systems#emr",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -188,14 +175,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7275-1",
+          "readingItemId": "tpr-sheet",
           "source": "documentation-orders#tpr-sheet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "other-records",
+          "source": "documentation-orders#other-records",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_FA_004",
+        "109-2_FA_006",
+        "111-2_FA_011"
+      ],
       "extensions": []
     },
     {
@@ -204,17 +202,28 @@
       "order": 2,
       "natural_key": "病歷的內容及保存>病歷的保存",
       "title": "病歷的保存",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7276-1",
+          "readingItemId": "retention",
           "source": "medical-records-consent#retention",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5999-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "custody-privacy",
+          "source": "medical-records-consent#custody-privacy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-1_FA_009",
+        "109-2_FA_014",
+        "113-2_FA_007"
+      ],
       "extensions": []
     },
     {
@@ -223,17 +232,27 @@
       "order": 3,
       "natural_key": "病歷的內容及保存>電子病歷",
       "title": "電子病歷",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7277-1",
+          "readingItemId": "emr",
           "source": "nursing-information-systems#emr",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5999-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "security",
+          "source": "nursing-information-systems#security",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-3_FA_047",
+        "105-1_FA_079"
+      ],
       "extensions": []
     },
     {
@@ -245,7 +264,7 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6000-1",
+          "readingItemId": "orders-intro",
           "source": "documentation-orders#orders",
           "includeChildren": false,
           "prerequisites": [],
@@ -264,14 +283,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7278-1",
+          "readingItemId": "order-types",
           "source": "documentation-orders#order-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "verbal-orders",
+          "source": "documentation-orders#verbal-orders",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_027",
+        "110-1_FA_013",
+        "110-2_FA_021"
+      ],
       "extensions": []
     },
     {
@@ -283,15 +313,21 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7279-1",
+          "readingItemId": "record-abbreviations",
           "source": "documentation-orders#record-abbreviations",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "106-1_FA_014",
+        "106-2_makeup_FA_012",
+        "110-1_FA_014"
+      ],
+      "extensions": [
+        "medication-administration-principles#abbreviations"
+      ]
     },
     {
       "key": "t-6001",
@@ -300,15 +336,7 @@
       "natural_key": "護理交班報告",
       "title": "護理交班報告",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6001-1",
-          "source": "documentation-orders#handoff",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -318,14 +346,14 @@
       "order": 1,
       "natural_key": "護理交班報告>護理交班報告",
       "title": "護理交班報告",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7280-1",
+          "readingItemId": "handoff",
           "source": "documentation-orders#handoff",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6001-1"
+          "sharedAt": null
         }
       ],
       "practiceIds": [],

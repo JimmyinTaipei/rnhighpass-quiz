@@ -1,0 +1,5 @@
+- {{patient-safety-environment#summary|一般舒適室溫}}
+- {{patient-safety-environment#summary|傷害分類}}
+- {{patient-safety-environment#summary|跌倒好發}}
+- {{patient-safety-environment#summary|約束}}
+- {{patient-safety-environment#summary|火災}}

@@ -1,5 +1,5 @@
 - {{nursing-process#summary|五步驟}}
-- {{nursing-process#summary|初級}}
+- {{nursing-process#summary|主觀資料}}
 - {{nursing-process#summary|護理診斷 PES}}
 - {{nursing-process#summary|成果目標}}
 - {{nursing-process#summary|評值}}

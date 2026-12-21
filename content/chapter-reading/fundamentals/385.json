@@ -4,7 +4,9 @@
   "chapterId": 385,
   "version": 1,
   "revision": "rev-385-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "6eb3343040f365297477e5790e729685b2e8dc156a4f2af8499007aa01da0102",
+  "intro": "385/intro.md",
   "sections": [
     {
       "key": "t-5984",
@@ -13,15 +15,7 @@
       "natural_key": "護理理念之變遷",
       "title": "護理理念之變遷",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5984-1",
-          "source": "nursing-concepts-health#philosophy",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -34,14 +28,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7239-1",
+          "readingItemId": "philosophy-stages",
+          "source": "nursing-concepts-health#philosophy-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "theorists",
           "source": "nursing-concepts-health#theorists",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-1_FA_003",
+        "114-2_FA_003",
+        "112-1_FA_001"
+      ],
       "extensions": []
     },
     {
@@ -51,29 +56,7 @@
       "natural_key": "護理倫理與法律應有的基本認識",
       "title": "護理倫理與法律應有的基本認識",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5985-1",
-          "source": "nursing-concepts-health#ethics-law",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5985-2",
-          "source": "nursing-ethics-principles#four-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5985-3",
-          "source": "nursing-personnel-act#practice-rules",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -83,17 +66,42 @@
       "order": 1,
       "natural_key": "護理倫理與法律應有的基本認識>護理師執業之相關法規",
       "title": "護理師執業之相關法規",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7240-1",
+          "readingItemId": "license-vs-certificate",
+          "source": "nursing-personnel-act#license-vs-certificate",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "practice-rules",
           "source": "nursing-personnel-act#practice-rules",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5985-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "duties",
+          "source": "nursing-personnel-act#duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "penalties",
+          "source": "nursing-personnel-act#penalties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_FA_002",
+        "113-1_FA_004",
+        "114-3_FA_024"
+      ],
       "extensions": []
     },
     {
@@ -102,17 +110,42 @@
       "order": 2,
       "natural_key": "護理倫理與法律應有的基本認識>護理倫理之基本原則",
       "title": "護理倫理之基本原則",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7241-1",
+          "readingItemId": "four-principles",
           "source": "nursing-ethics-principles#four-principles",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5985-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "confidentiality",
+          "source": "nursing-ethics-principles#confidentiality",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "informed-consent",
+          "source": "medical-records-consent#informed-consent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "patient-rights",
+          "source": "medical-records-consent#patient-rights",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-3_FA_004",
+        "112-2_FA_002",
+        "110-1_FA_055"
+      ],
       "extensions": []
     },
     {
@@ -121,17 +154,27 @@
       "order": 3,
       "natural_key": "護理倫理與法律應有的基本認識>護理倫理規範",
       "title": "護理倫理規範",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7242-1",
+          "readingItemId": "ethics-law",
           "source": "nursing-concepts-health#ethics-law",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5985-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "ethics-code",
+          "source": "nursing-ethics-principles#code",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_020",
+        "112-3_FA_004"
+      ],
       "extensions": []
     },
     {
@@ -141,29 +184,7 @@
       "natural_key": "健康與疾病",
       "title": "健康與疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5986-1",
-          "source": "nursing-concepts-health#health",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5986-2",
-          "source": "nursing-concepts-health#illness",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5986-3",
-          "source": "nursing-concepts-health#prevention",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -176,14 +197,39 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7243-1",
+          "readingItemId": "health-definitions",
+          "source": "nursing-concepts-health#health-definitions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "determinants",
+          "source": "nursing-concepts-health#determinants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "maslow",
           "source": "nursing-concepts-health#maslow",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "five-levels",
+          "source": "nursing-concepts-health#five-levels",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_FA_004",
+        "112-1_FA_004",
+        "105-1_FA_006"
+      ],
       "extensions": []
     },
     {
@@ -195,14 +241,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7244-1",
+          "readingItemId": "illness-stages",
           "source": "nursing-concepts-health#illness-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "illness-behavior",
+          "source": "nursing-concepts-health#illness-behavior",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_FA_016",
+        "112-3_FA_003",
+        "115-2_FA_003"
+      ],
       "extensions": []
     },
     {
@@ -214,14 +271,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7245-1",
+          "readingItemId": "stress",
           "source": "nursing-concepts-health#stress",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_FA_001",
+        "109-1_FA_002",
+        "109-2_FA_001"
+      ],
       "extensions": []
     },
     {
@@ -233,14 +294,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7246-1",
+          "readingItemId": "continuum",
           "source": "nursing-concepts-health#continuum",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "five-levels-ref",
+          "source": "nursing-concepts-health#five-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "five-levels"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_006",
+        "111-2_FA_001",
+        "114-1_FA_001"
+      ],
       "extensions": []
     },
     {
@@ -250,22 +322,7 @@
       "natural_key": "護理的範圍及工作模式",
       "title": "護理的範圍及工作模式",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5987-1",
-          "source": "nursing-concepts-health#nursing-scope",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5987-2",
-          "source": "nursing-care-models#models",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -278,14 +335,32 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7247-1",
+          "readingItemId": "scope",
+          "source": "nursing-concepts-health#scope",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "functions",
           "source": "nursing-concepts-health#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "nursing-roles",
+          "source": "nursing-concepts-health#roles",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_FA_002",
+        "114-2_FA_002",
+        "106-2_OP_002"
+      ],
       "extensions": []
     },
     {
@@ -294,17 +369,26 @@
       "order": 2,
       "natural_key": "護理的範圍及工作模式>護理工作模式",
       "title": "護理工作模式",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7248-1",
+          "readingItemId": "care-models",
           "source": "nursing-care-models#models",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5987-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "case-management",
+          "source": "nursing-care-models#case-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_PC_036"
+      ],
       "extensions": []
     },
     {
@@ -314,15 +398,7 @@
       "natural_key": "護理專業核心素養",
       "title": "護理專業核心素養",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5988-1",
-          "source": "nursing-concepts-health#profession",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -332,17 +408,21 @@
       "order": 1,
       "natural_key": "護理專業核心素養>護理專業核心素養",
       "title": "護理專業核心素養",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7249-1",
+          "readingItemId": "profession",
           "source": "nursing-concepts-health#profession",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5988-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_005",
+        "112-2_FA_001",
+        "113-2_FA_001"
+      ],
       "extensions": []
     }
   ]
