@@ -11,7 +11,7 @@ export function TocHeader({ href, label, preview, onExpand, children }: {
 }) {
   const Anchor = preview ? "a" : Link;
   return (
-    <div className="flex flex-wrap items-start gap-1">
+    <div className="reader-toc-header flex flex-wrap items-start gap-1">
       <Anchor href={href} title={label} aria-label={label}
         className={`flex size-(--tap) shrink-0 items-center justify-center rounded-btn text-ink hover:bg-hover ${FOCUS}`}>
         <Search size={18} aria-hidden />

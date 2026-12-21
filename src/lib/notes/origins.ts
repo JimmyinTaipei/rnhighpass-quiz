@@ -1,3 +1,4 @@
+import { resolveChapterSection } from "../chapter-reading/section-target";
 import { parseChapterFavoriteTarget } from "../knowledge-favorites";
 import { chainPaperHref } from "../chain-store";
 import { staticSource } from "../content/static-source";
@@ -24,10 +25,14 @@ export async function noteOrigins(rows: { key: string; type: NoteType; id: strin
       const q = byId.get(id);
       origins.set(key, { title: noteQuestionTitle(id, q?.source_text), href: chainPaperHref(id), stem: q?.stem });
     } else if (type === "kb") {
-      const chapterId = parseChapterFavoriteTarget(id);
+      const sectionOrigin = await resolveChapterSection(id);
+      const chapterId = sectionOrigin?.chapterId ?? parseChapterFavoriteTarget(id);
       if (chapterId !== null) {
         const chapter = await staticSource.getChapter(chapterId);
-        if (chapter) origins.set(key, { title: chapter.full_title, href: "/chapters/" + chapter.id });
+        if (chapter) origins.set(key, {
+          title: chapter.full_title + (sectionOrigin ? "・" + sectionOrigin.title : ""),
+          href: sectionOrigin?.href ?? "/chapters/" + chapter.id,
+        });
         continue;
       }
       const target = kbTarget(id);

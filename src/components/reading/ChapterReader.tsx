@@ -17,6 +17,7 @@ import {
   type ReadingSection,
 } from "@/lib/chapter-reading/types";
 import { savedSectionForItem } from "@/lib/reading-position";
+import { chapterSectionTarget } from "@/lib/knowledge-favorites";
 import { topicNumber } from "@/lib/topic-number";
 import { useTocNavigation } from "@/components/shell/TocDrawer";
 import { locateReaderAnchor } from "@/lib/reader-anchor";
@@ -168,7 +169,7 @@ function GroupQuestionBox({
       tabIndex={-1}
       aria-label={`${top.title}考題`}
       data-group-questions={top.key}
-      className="mt-6 scroll-mt-24 rounded-card border border-line bg-card p-4 md:border-0 md:bg-page"
+      className="mt-6 scroll-mt-24 rounded-card bg-page p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <p className="flex items-baseline gap-1.5">
@@ -263,13 +264,7 @@ function Group({
             targetId={questionsId}
           />
         </h2>
-        {topInline && (
-          <ChapterPassageActions
-            source={topInline.source}
-            title={topInline.title}
-            articleTitle={topInline.articleTitle}
-          />
-        )}
+        <ChapterPassageActions source={chapterSectionTarget(m.chapterId, top.key)} sectionId={top.id} title={top.title} />
       </div>
 
       {chunk.rows.map((row, i) => {
@@ -299,13 +294,7 @@ function Group({
                     targetId={questionsId}
                   />
                 </h3>
-                {inlineBlock && (
-                  <ChapterPassageActions
-                    source={inlineBlock.source}
-                    title={inlineBlock.title}
-                    articleTitle={inlineBlock.articleTitle}
-                  />
-                )}
+                <ChapterPassageActions source={chapterSectionTarget(m.chapterId, s.key)} sectionId={s.id} title={s.title} />
               </div>
             )}
             {row.transition.map((line, j) => (
@@ -344,7 +333,7 @@ function Group({
   );
 }
 
-function collectPassages(chunks: ReadingChunk[]): ChapterPassageRef[] {
+function collectPassages(chunks: ReadingChunk[], m: Manuscript): ChapterPassageRef[] {
   const seen = new Set<string>();
   const out: ChapterPassageRef[] = [];
   const walk = (block: Passage) => {
@@ -356,6 +345,17 @@ function collectPassages(chunks: ReadingChunk[]): ChapterPassageRef[] {
     }
     block.parts?.forEach(walk);
   };
+  const groups = new Map<string, ReadingSection[]>();
+  for (const section of m.sections) {
+    const group = groups.get(section.group) ?? [];
+    group.push(section);
+    groups.set(section.group, group);
+  }
+  for (const section of m.sections) {
+    const group = groups.get(section.group);
+    if (section.parent && group?.length === 2 && group[0].title === section.title) continue;
+    out.push({ source: chapterSectionTarget(m.chapterId, section.key), title: section.title });
+  }
   for (const chunk of chunks) {
     for (const row of chunk.rows) {
       row.blocks.forEach(walk);
@@ -431,7 +431,7 @@ export function ChapterReader({
   const sentinel = useRef<HTMLDivElement>(null);
   const next = m.sections.filter((s) => !s.parent)[chunks.length]?.key;
   const targeting = useRef(true);
-  const passages = useMemo(() => collectPassages(chunks), [chunks]);
+  const passages = useMemo(() => collectPassages(chunks, m), [chunks, m]);
 
   useEffect(() => {
     function rememberSource(event: MouseEvent) {
@@ -530,7 +530,7 @@ export function ChapterReader({
         ref={root}
         data-chapter-reading=""
         data-chapter-reading-preview={preview ? "ready" : undefined}
-        className="min-w-0"
+        className="on-white min-w-0"
       >
         {!preview && (
           <>
@@ -572,7 +572,7 @@ export function ChapterReader({
           <section
             aria-label="本章考題"
             data-chapter-exam-box=""
-            className="mb-4 rounded-card border border-line bg-card p-4 md:border-0 md:bg-page"
+            className="mb-4 rounded-card bg-page p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <p className="flex items-baseline gap-1.5">

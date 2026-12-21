@@ -109,6 +109,7 @@ export function ChapterPicker({
     >
       <button
         ref={trigger}
+        title={current && `${current.chapterNo} ${current.title}`}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -116,7 +117,7 @@ export function ChapterPicker({
         aria-label={`換章節，目前是 ${current?.chapterNo ?? ""} ${current?.title ?? ""}`}
         className="flex min-h-(--tap) w-full items-center gap-1.5 rounded-btn border border-line-strong bg-card px-2.5 py-1.5 text-left text-ui font-semibold text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
-        <span className="min-w-0 flex-1">
+        <span className="reader-toc-name min-w-0 flex-1">
           {/* 學校考試標記不放在這裡（批次 27d）：改放右邊內容區章標題右側；下拉選單的選項仍保留 ◎ 圖示 */}
           {current?.chapterNo} {current?.title}
         </span>
@@ -130,7 +131,7 @@ export function ChapterPicker({
       {showHint && !open && (
         <div
           role="status"
-          className="mt-1.5 flex items-center justify-between gap-1.5 rounded-btn border border-subj-accent/40 bg-subj-light px-2.5 py-1 text-meta text-subj-ink"
+          className="reader-toc-hint mt-1.5 flex items-center justify-between gap-1.5 rounded-btn border border-subj-accent/40 bg-subj-light px-2.5 py-1 text-meta text-subj-ink"
         >
           <span>點章名可以切換章節</span>
           <button
@@ -147,7 +148,7 @@ export function ChapterPicker({
       {open && (
         <div
           id={menuId}
-          className="ui-pop absolute right-0 z-20 mt-1 max-h-[min(60vh,calc(100dvh-var(--desk-bar)-8rem))] w-[calc(100%+var(--tap)+0.25rem)] origin-top overflow-y-auto overscroll-contain rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
+          className="reader-toc-menu ui-pop absolute right-0 z-20 mt-1 max-h-[min(60vh,calc(100dvh-var(--desk-bar)-8rem))] w-[calc(100%+var(--tap)+0.25rem)] origin-top overflow-y-auto overscroll-contain rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
         >
           {preview ? (
             <a href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>

@@ -1,5 +1,6 @@
 "use server";
 
+import { parseChapterSectionTarget } from "../knowledge-favorites";
 import type { AiScope } from "../ai/config";
 import { canonicalTableHref } from "../table-pairs";
 import { withNotesAccount, withNotes } from "./access";
@@ -66,7 +67,7 @@ export async function getTargetNotes(type: NoteType, id: string, expectedUserId?
 }
 
 function validAiTarget(type: AiScope, target: string) {
-  return type !== "kb" || (typeof target === "string" && target.includes("#"));
+  return type !== "kb" || (typeof target === "string" && target.includes("#") && !parseChapterSectionTarget(target));
 }
 
 export async function saveNote(

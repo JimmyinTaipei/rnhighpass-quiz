@@ -13,6 +13,17 @@ export function parseChapterFavoriteTarget(target: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+// 章節鍵沿用章稿的穩定 key，與整章、原篇 slug#anchor 各自獨立。
+export function chapterSectionTarget(chapterId: number, key: string) {
+  return chapterFavoriteTarget(chapterId) + "#" + key;
+}
+
+export function parseChapterSectionTarget(target: string) {
+  const match = /^chapter-([1-9]\d*)#([\w~-]{1,90})$/.exec(target);
+  return match && Number.isSafeInteger(Number(match[1]))
+    ? { chapterId: Number(match[1]), key: match[2] } : null;
+}
+
 export interface ChapterFavoriteItem {
   target: string;
   chapterId: number;
@@ -84,7 +95,7 @@ export function groupKnowledgeFavoritesWithLookup(
     if (!target || seen.has(target)) continue;
     seen.add(target);
 
-    if (parseChapterFavoriteTarget(target) !== null) {
+    if (parseChapterFavoriteTarget(target) !== null || parseChapterSectionTarget(target)) {
       const chapter = lookup.chapters?.[target];
       if (chapter) {
         chapters.push({ target, ...chapter });

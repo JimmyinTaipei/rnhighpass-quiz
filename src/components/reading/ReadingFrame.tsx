@@ -30,7 +30,7 @@ export function ReadingFrame({ sidebar, children, bare = false }: ReadingFramePr
   // lg（≥1024px）且內容區 ≥@3xl（48rem）起兩欄；<1024px（含 768px 直式 iPad）跟手機統一收合常駐目錄、用頂欄「目錄」抽屜；
   // lg:@6xl（72rem = 240 目錄＋54rem 內容＋間距）起三欄對稱置中
   return (
-    <div className="@container flex w-full flex-1 flex-col">
+    <div className="@container flex w-full flex-1 flex-col max-md:has-[[data-chapter-reading]]:bg-card">
       <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-4 px-4 py-4 md:gap-6 md:py-8 lg:@3xl:grid-cols-[240px_minmax(0,1fr)] lg:@6xl:max-w-none lg:@6xl:grid-cols-[minmax(240px,1fr)_minmax(0,54rem)_minmax(0,1fr)]">
         {/* 電腦版（≥lg）但內容區變窄（<@3xl，目錄欄收進抽屜）時：返回鍵放在內容外面的左上角；
             手機與直式平板（<lg）統一用 MobileTopBar 的返回鍵，避免重複返回 */}

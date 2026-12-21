@@ -1,5 +1,6 @@
 "use client";
 
+import { selectFocus } from "@/components/ui/select-focus";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 
@@ -18,7 +19,7 @@ export function FilterSheet({ label, options }: { label: string; options: Filter
   const router = useRouter();
   const current = options.find((o) => o.active) ?? options[0];
   return (
-    <label className="relative inline-flex min-h-8 items-center gap-1 rounded-full border border-line bg-card px-3 text-meta text-ink transition-colors duration-(--dur-fast) hover:bg-hover focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-blue-deep after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] md:hidden">
+    <label {...selectFocus} className="relative inline-flex min-h-8 items-center gap-1 rounded-full border border-line bg-card px-3 text-meta text-ink transition-colors duration-(--dur-fast) hover:bg-hover not-data-pointer-select:has-[:focus-visible]:outline-2 not-data-pointer-select:has-[:focus-visible]:outline-offset-2 not-data-pointer-select:has-[:focus-visible]:outline-blue-deep after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] md:hidden">
       {label}：<span className="font-medium text-blue-deep">{current?.label}</span>
       <ChevronDown size={15} aria-hidden className="text-ink-muted" />
       {/* 透明的原生 select 蓋在整顆按鈕上，點哪裡都會打開系統選單；字級 16px 避免 iOS 放大頁面 */}

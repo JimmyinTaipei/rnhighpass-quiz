@@ -12,6 +12,7 @@ import { FavoriteLoadError, PartialFavoritesWarning } from "@/components/favorit
 import { FavoritesSnapshotSync } from "@/components/favorites/FavoritesSnapshotSync";
 import type { FavoriteKind } from "@/lib/favorites-state";
 import { getDomain, hrefFor, knowledgeIndex, previewFor, taxonomy } from "@/lib/knowledge";
+import { resolveChapterSection } from "@/lib/chapter-reading/section-target";
 import {
   chapterFavoriteTarget,
   groupKnowledgeFavoritesWithLookup,
@@ -112,6 +113,14 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
         subjectId: ch.subject_id,
         subjectName: subjectNameById.get(ch.subject_id) ?? "",
         href: `/chapters/${id}`,
+      };
+    }
+    for (const { target } of knowledgeRows) {
+      const section = await resolveChapterSection(target);
+      if (!section) continue;
+      const chapter = chapterFavLookup[chapterFavoriteTarget(section.chapterId)];
+      if (chapter) chapterFavLookup[target] = {
+        ...chapter, title: chapter.title + "・" + section.title, href: section.href,
       };
     }
   }

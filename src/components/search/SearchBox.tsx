@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 export type { SearchScope } from "@/lib/search";
 
-/** 送出型搜尋框（21b）：放大鏡＋框＋「搜尋」按鈕＋框上方「搜尋範圍：XX」。送出後到 /search 帶著目前範圍 */
+/** 送出型搜尋框（21b）：放大鏡＋框＋「搜尋」按鈕＋範圍標示（知識庫放框內）。送出後到 /search 帶著目前範圍 */
 export function SearchBox({
   scope = "all",
   className = "",
@@ -58,7 +58,7 @@ export function SearchBox({
   return (
     <Form action="/search" role="search" className={className}>
       {Array.from(filters, ([name, val]) => <input key={name} type="hidden" name={name} value={val} />)}
-      <label htmlFor={inputId} className="mb-1.5 block text-meta font-medium text-ink-muted">
+      <label htmlFor={inputId} className={scope === "knowledge" ? "sr-only" : "mb-1.5 block text-meta font-medium text-ink-muted"}>
         {label ?? defaultLabel}
       </label>
       <div className="flex gap-2">
@@ -78,7 +78,7 @@ export function SearchBox({
             onCompositionEnd={(e) => { composing.current = false; handleChange(e.currentTarget.value); }}
             placeholder={
               subject ? "搜尋本科題目、解答與表格…" : scope === "tables" ? "搜尋表格名稱、表頭與內容…" : scope === "knowledge"
-                ? "搜尋疾病、藥物、檢驗…"
+                ? "知識庫・疾病、藥物、檢驗…"
                 : `搜尋知識庫、考古題，或輸入題號（例：${SOURCE_EXAMPLE}）`
             }
             className={searchInputClass}

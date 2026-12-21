@@ -195,7 +195,7 @@ runTest("D5 question-sets labels align with 本章題目, 相關考題, 歷年�
   assert.equal(questionSets.questionCountText("S5", 42), "相關考題 42 題");
   assert.equal(questionSets.questionCountText("S6", 140), "相關考題 140 題");
   assert.equal(questionSets.relatedSectionCountText(12), "相關考題 12 題");
-  assert.match(questionSets.MAIN_COUNT_NOTE, /本章題目/);
+  assert.equal(questionSets.chapterCountText(47, 3), "本章題目 47 題・跨章收錄 3 題");
 });
 
 console.log("ALL UT-2 TESTS PASSED");
