@@ -219,7 +219,7 @@ references:
 | 乳房攝影 | 45–69 歲（40–44 歲有家族史）每 2 年 | 2025 年起 **40–74 歲**每 2 年（來源：[國健署 114 年擴大癌篩](https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4809&pid=18712)） |
 | 糞便潛血 | 50–74 歲每 2 年 | 2025 年起 **45–74 歲**每 2 年；40–44 歲一等親有大腸癌也可（來源：[國健署 114 年擴大癌篩](https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4809&pid=18712)） |
 | 肺癌低劑量電腦斷層(LDCT) | 無 | 2025 年起：一等親有肺癌的 45–74 歲男性、40–74 歲女性；50–74 歲重度吸菸（≥ 20 包年）；每 2 年（來源：[國健署 114 年擴大癌篩](https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4809&pid=18712)） |
-| 胃癌篩檢（胃幽門螺旋桿菌糞便抗原） | 無 | **2026 年（115 年）起**：**45–74 歲終身 1 次**（來源：[國健署胃癌防治專區](https://www.hpa.gov.tw/Pages/List.aspx?nodeid=5006)） |
+| 胃癌篩檢（胃幽門螺旋桿菌糞便抗原） | 無 | **2026 年（115 年）起**：**45–74 歲終身 1 次**（來源：[衛福部新聞稿](https://www.mohw.gov.tw/cp-16-85266-1.html)、[國健署胃癌防治專區](https://www.hpa.gov.tw/Pages/List.aspx?nodeid=5006)；完整癌篩表見 [[cancer#screening]]） |
 | 口腔黏膜 | 30 歲以上吸菸或嚼檳榔（含已戒）；18 歲以上嚼檳榔原住民 | 相同 |
 | 兒童預防保健 | 7 歲以下共 **7 次**；未滿 1 歲 6 個月 **4 次** | |
 | 孕婦產檢 | 舊題寫 10 次 | **14 次**（使用者確認）；新住民產檢補助見 [[maternal-child-health#prenatal]]，產檢細節見 [[prenatal-assessment]] |
