@@ -1,21 +1,8 @@
 ---
 title: 肌酸酐、清除率與 eGFR
 subtitle: Creatinine, creatinine clearance and eGFR
-aliases:
-  - 肌酸酐
-  - 血清肌酸酐
-  - 肌酸酐清除率
-  - 24 小時肌酸酐清除率
-  - 估算腎絲球過濾率
-  - 胱抑素 C
-  - Creatinine
-  - Serum creatinine
-  - Creatinine clearance
-  - CCr
-  - eGFR
-  - CKD-EPI
-  - MDRD
-  - Cystatin C
+dzTags: [慢性腎臟病, 急性腎衰竭, 腎功能不全, 腎衰竭]
+aliases: [肌酸酐, 血清肌酸酐, 肌酸酐清除率, 24 小時肌酸酐清除率, 估算腎絲球過濾率, 腎絲球過濾率, 胱抑素 C, Creatinine, Serum creatinine, Creatinine clearance, CCr, eGFR, GFR, CKD-EPI, BUN, 尿素氮]
 summary: |
   本頁整理血清肌酸酐、24 小時肌酸酐清除率、估算腎絲球過濾率與胱抑素 C 之檢驗原理與臨床判讀
   內容涵蓋肌肉量干擾、肌酸酐與過濾率非線性關係、清除率公式與驗算、慢性腎臟病分期及 24 小時尿液收集護理

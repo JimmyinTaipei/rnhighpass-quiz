@@ -1,6 +1,8 @@
 ---
 title: 胰臟酵素
 subtitle: Pancreatic enzymes
+dzTags: [急性胰臟炎, 慢性胰臟炎, 胰臟炎]
+aliases: [胰臟酵素, 澱粉酶, 脂肪酶, 解脂酶, Amylase, Lipase, Pancreatic enzyme, Pancreatic enzymes, 胰蛋白酶]
 system: digestive
 alsoIn: []
 method: blood

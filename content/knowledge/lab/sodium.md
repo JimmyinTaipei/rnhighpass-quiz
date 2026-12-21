@@ -1,6 +1,8 @@
 ---
 title: 鈉
 subtitle: Sodium
+dzTags: [電解質不平衡, 低血鈉, 高血鈉, 抗利尿激素分泌不當症候群, 尿崩症]
+aliases: [低血鈉, 高血鈉, 血鈉, 血清鈉, 鈉離子, 鈉濃度, Sodium, Hyponatremia, Hypernatremia, Na+, Na⁺, 低鈉血症, 高鈉血症, 水中毒, 高張食鹽水, 3% NaCl]
 system: renal
 alsoIn: [endocrine, neuro]
 method: blood

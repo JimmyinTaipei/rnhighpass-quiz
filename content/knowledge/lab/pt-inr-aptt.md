@@ -1,6 +1,8 @@
 ---
 title: 凝血功能檢驗：PT / INR / aPTT
 subtitle: Prothrombin time, INR and activated partial thromboplastin time
+dzTags: [凝血功能異常, 止血與凝血, 瀰漫性血管內凝血, 血友病, 肺栓塞]
+aliases: [PT/INR, PT / INR, 凝血酶原時間, Prothrombin time, 國際標準化比值, International normalized ratio, INR, 活化部分凝血活酶時間, 部分凝血活酶時間, 活化部分凝血酶原時間, Activated partial thromboplastin time, aPTT, APTT, PTT, 藍頭管, 檸檬酸鈉, PT（, PT(, PT , PT、, PT及, PT與]
 system: hematology-immunology
 alsoIn: [cardiovascular]
 method: blood

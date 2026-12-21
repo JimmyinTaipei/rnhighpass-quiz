@@ -1,6 +1,8 @@
 ---
 title: 骨髓檢查
 subtitle: Bone marrow aspiration and biopsy
+dzTags: [白血病, 急性骨髓性白血病, 慢性骨髓性白血病, 多發性骨髓瘤, 再生不良性貧血]
+aliases: [骨髓檢查, 骨髓穿刺, 骨髓切片, 骨髓抽吸, 骨髓活檢, Bone marrow aspiration, Bone marrow biopsy, Bone marrow exam, 髂後上棘, 後腸骨嵴, 腸骨嵴, 胸骨穿刺]
 system: hematology-immunology
 alsoIn: [oncology]
 method: invasive

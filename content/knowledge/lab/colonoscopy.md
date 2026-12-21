@@ -1,6 +1,8 @@
 ---
 title: 大腸鏡檢查
 subtitle: Colonoscopy
+dzTags: [大腸癌, 大腸息肉]
+aliases: [大腸鏡, 大腸鏡檢查, 結腸鏡, 全大腸鏡, Colonoscopy, 下消化道內視鏡, 清腸, 腸道準備, 息肉切除]
 system: digestive
 alsoIn: [oncology]
 method: invasive

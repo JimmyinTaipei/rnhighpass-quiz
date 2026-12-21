@@ -1,6 +1,8 @@
 ---
 title: 上消化道內視鏡（胃鏡）
 subtitle: Esophagogastroduodenoscopy (EGD)
+dzTags: [消化性潰瘍, 胃潰瘍, 十二指腸潰瘍, 胃炎, 上消化道出血]
+aliases: [上消化道內視鏡, 胃鏡, 食道胃十二指腸鏡, Esophagogastroduodenoscopy, EGD, Upper endoscopy, 上消化道鏡, 咽喉麻醉, 吞嚥反射, 嘔吐反射]
 system: digestive
 alsoIn: []
 method: invasive

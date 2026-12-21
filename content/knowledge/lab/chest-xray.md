@@ -1,7 +1,8 @@
 ---
 title: 胸部 X 光
 subtitle: Chest X-ray (CXR)
-aliases: [CXR, 胸部X光, 胸腔X光, Chest X-ray, Chest Radiograph]
+dzTags: [肺炎, 肋膜積水, 氣胸, 肺結核, 肺癌]
+aliases: [CXR, 胸部X光, 胸部 X 光, 胸腔X光, 胸腔 X 光, Chest X-ray, Chest Radiograph, 後前位, 側位, AP view, PA view]
 summary: |
   胸部 X 光以游離輻射快速呈現肺野、心臟輪廓、肋膜、縱膈與管路位置，是呼吸與急症評估常用檢查
   標準評估宜採直立後前位，床邊多為前後位而易使心臟陰影放大，檢查時須移除金屬物品並深吸氣後閉氣保持不動

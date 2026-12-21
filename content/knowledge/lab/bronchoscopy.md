@@ -1,6 +1,8 @@
 ---
 title: 支氣管鏡檢查
 subtitle: Bronchoscopy
+dzTags: [肺炎, 肺癌, 肺結核, 肋膜積水]
+aliases: [支氣管鏡, 支氣管鏡檢查, 纖維支氣管鏡, Bronchoscopy, 支氣管肺泡灌洗, BAL, 作嘔反射, 嘔吐反射, 咽喉麻醉]
 system: respiratory
 alsoIn: []
 method: invasive

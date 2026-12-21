@@ -1,6 +1,8 @@
 ---
 title: 腦波檢查
 subtitle: Electroencephalogram (EEG)
+dzTags: [癲癇, 癲癇重積狀態]
+aliases: [腦波, 腦波檢查, 腦電圖, Electroencephalogram, EEG, 棘波, 尖波, 慢波, α波, β波, θ波, δ波]
 system: neuro
 alsoIn: []
 method: function

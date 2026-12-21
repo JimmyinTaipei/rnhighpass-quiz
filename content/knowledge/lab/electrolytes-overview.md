@@ -1,6 +1,8 @@
 ---
 title: 電解質總覽
 subtitle: Electrolytes overview
+dzTags: [電解質不平衡, 低血鈉, 高血鈉, 低血鉀, 高血鉀, 低血鈣, 高血鈣]
+aliases: [電解質, Electrolyte, Electrolytes, 低血鈉, 高血鈉, 低血鉀, 高血鉀, 低血鈣, 高血鈣, 低血鎂, 高血鎂, 低血磷, 高血磷, 血清鉀, 血清鈉, 血清鈣, 滲透壓, 滲透度]
 system: renal
 alsoIn: [cardiovascular, critical-care]
 method: blood

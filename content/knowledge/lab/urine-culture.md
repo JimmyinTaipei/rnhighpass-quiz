@@ -1,6 +1,8 @@
 ---
 title: 尿液培養與採檢
 subtitle: Urine culture and specimen collection
+dzTags: [泌尿道感染, 尿液異常, 細菌感染]
+aliases: [尿液培養, 尿培養, Urine culture, 細菌培養, 菌落數, CFU, 菌尿, 無菌尿液, 導尿培養]
 system: infection
 alsoIn: [renal, fundamentals]
 group: infection-labs
