@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { useRecentScroll } from "@/lib/use-hide-on-scroll";
@@ -27,7 +27,30 @@ export function ScrollTopButton() {
   const pathname = usePathname();
   const [pastFirstScreen, setPastFirstScreen] = useState(false);
   const scrolling = useRecentScroll(SCROLL_TOP_LINGER_MS);
+  const button = useRef<HTMLButtonElement>(null);
   const show = pastFirstScreen && scrolling;
+
+  // 捲動時若右下角恰好有題卡操作，暫時讓出位置。保留排版以免反覆觸發量測。
+  useEffect(() => {
+    const el = button.current;
+    if (!el || !show || !/^\/(learn|chapters)\//.test(pathname)) return;
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      const card = document.elementsFromPoint(r.left, r.top + r.height / 2)
+        .find(n => n.matches("[data-chain-id]"));
+      const overlaps = card && Array.from(card.querySelectorAll("button,a,[role=radio],summary")).some(n => {
+        const b = n.getBoundingClientRect();
+        return b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom;
+      });
+      el.style.visibility = overlaps && document.activeElement !== el ? "hidden" : "";
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", check);
+      el.style.visibility = "";
+    };
+  }, [show, pathname]);
 
   useEffect(() => {
     const onScroll = () => setPastFirstScreen(window.scrollY > window.innerHeight);
@@ -106,6 +129,7 @@ export function ScrollTopButton() {
   return (
     <button
       type="button"
+      ref={button}
       onClick={toTop}
       aria-label="回到頂端"
       title="回到頂端"

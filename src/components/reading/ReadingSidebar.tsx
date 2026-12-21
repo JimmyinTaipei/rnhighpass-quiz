@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { Search } from "lucide-react";
+import { TocHeader } from "@/components/shell/TocHeader";
+import { selectedAnchor } from "@/lib/reader-anchor";
+import { setAllTopics } from "./ReadingControls";
 import { ChapterPicker } from "./ChapterPicker";
 import { TopicNavContext } from "./TopicTree";
-import { FOCUS } from "@/components/ui/primitives";
-import { cn } from "@/lib/utils";
 import { useChapterPaused } from "./ChapterBoundary";
 import { buildChapterGroups, buildSidebarChapters } from "@/lib/reading-nav";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -29,7 +28,7 @@ interface ReadingSidebarProps {
 /**
  * 章節頁左側目錄(2026-12-04 改成跟知識頁目錄一致)：
  * 返回 ▸ 章名下拉(換章)＋🔍(搜尋本科)＋⌃⌄(全部展開／收合) ▸ 本章全部展開的節點樹(讀到哪一節就反白)。
- * 沒有白卡底；窄螢幕改成右下角「目錄」鈕＋底部抽屜(TocDrawer，與知識頁共用)。
+ * 沒有白卡底；窄螢幕改成頂欄「目錄」鈕＋底部抽屜(TocDrawer，與知識頁共用)。
  *
  * 掛在 chapters/layout.tsx。那一層不含動態參數，換章時 Next 不會重繪它，只有 @tree slot
  * 換掉；layout 拿不到 chapterId，所以「現在在哪一章」由 usePathname 推。
@@ -49,7 +48,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   const currentChapterId = pathChapterId ?? lastChapterId;
   const chapter = chapters.find((c) => c.id === currentChapterId);
   const subject = subjects.find((s) => s.id === chapter?.subject_id);
-  const { activeId, activeSectionKey, activeItemId } = useTopicScrollSpy(pathname);
+  const { activeId, activeSectionKey, activeItemId, canExpand } = useTopicScrollSpy(pathname);
 
   // 返回鍵：有站內上一頁就回上一頁（例：從詳解的「也出現在其他章節」點進來，回那一題）；沒有才去該科的科目頁（12-10 使用者選定）。換章用取代，不累積紀錄
   useRegisterBackOverride(
@@ -78,32 +77,9 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
   // 選單展開時只有它自己一條捲軸，不會撐大目錄的捲動範圍（批次 33a-1）。
   // R7 第 10 項：讀本章（含 DEV 預覽）比照考題頁提供搜尋與切章下拉；預覽時不預取、不寫入本機提示或歷史狀態（DATA-2）。
   const searchHref = `/search?subject=${encodeURIComponent(subject.id)}`;
-  const searchBtnClass = cn(
-    "flex size-9 shrink-0 items-center justify-center rounded-btn border border-line bg-card text-ink-muted transition-colors duration-(--dur-fast) hover:bg-hover hover:text-subj-deep",
-    FOCUS,
-  );
   const picker = (
-    <div className="flex items-start gap-1.5">
-      {/* 21b #9：放大鏡在章名下拉鈕左邊；展開／收合兩顆鈕移回內容區 */}
-      {paused ? (
-        <a
-          href={searchHref}
-          title={`搜尋${subject.name}`}
-          aria-label={`搜尋${subject.name}`}
-          className={searchBtnClass}
-        >
-          <Search size={16} aria-hidden />
-        </a>
-      ) : (
-        <Link
-          href={searchHref}
-          title={`搜尋${subject.name}`}
-          aria-label={`搜尋${subject.name}`}
-          className={searchBtnClass}
-        >
-          <Search size={16} aria-hidden />
-        </Link>
-      )}
+    <TocHeader href={searchHref} label={`搜尋${subject.name}`} preview={paused}
+      onExpand={canExpand ? setAllTopics : undefined}>
       <ChapterPicker
         subjectId={subject.id}
         subjectName={subject.name}
@@ -111,7 +87,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
         currentId={chapter.id}
         preview={paused}
       />
-    </div>
+    </TocHeader>
   );
 
   const body = <TopicNavContext.Provider value={navValue}>{children}</TopicNavContext.Provider>;
@@ -134,7 +110,7 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
         onOpen={() => setDrawer(true)}
         onClose={() => setDrawer(false)}
         hideAt="container"
-        title="章節目錄"
+        reader
         header={
           <div data-group={subjectGroup(subject)} className="px-4 pt-3 pb-1">
             {picker}
@@ -153,10 +129,12 @@ export function ReadingSidebar({ subjects, chapters, questionCounts, children }:
  * - 舊版考點／題目：保留數字 topicId，收合父節底下的子節 offsetParent 是 null，不算
  */
 function useTopicScrollSpy(pathname: string): {
+  canExpand: boolean;
   activeId: number | null;
   activeSectionKey: string | null;
   activeItemId: string | null;
 } {
+  const [canExpand, setCanExpand] = useState(false);
   const [state, setState] = useState<{
     activeId: number | null;
     activeSectionKey: string | null;
@@ -167,6 +145,8 @@ function useTopicScrollSpy(pathname: string): {
     let frame = 0;
     const update = () => {
       frame = 0;
+      setCanExpand(Boolean(document.querySelector("[data-cr-toggle], details[data-topic][id^=topic-]")));
+      const pinned = selectedAnchor();
       const crSections = document.querySelectorAll<HTMLElement>("[data-cr-section]");
       if (crSections.length > 0) {
         let currentSection: HTMLElement | null = null;
@@ -179,7 +159,7 @@ function useTopicScrollSpy(pathname: string): {
           if (el.getBoundingClientRect().top > 140) break;
           if (el.offsetParent !== null) currentItem = el;
         }
-        const activeSectionKey = currentSection?.dataset.crSection ?? null;
+        const activeSectionKey = pinned?.dataset.crSection ?? currentSection?.dataset.crSection ?? null;
         const activeItemId = currentItem?.dataset.crItem ?? null;
         const rawTopic = currentSection?.dataset.readingTopic;
         const activeId = rawTopic && /^\d+$/.test(rawTopic) ? Number(rawTopic) : null;
@@ -205,6 +185,7 @@ function useTopicScrollSpy(pathname: string): {
         if (el.offsetParent !== null) current = el.id;
       }
       // 還沒捲過任何一節時反白第一節(同知識頁)
+      if (pinned?.id.startsWith(prefix)) current = pinned.id;
       current ??= nodes[0]?.id ?? null;
       const activeId = current ? Number(current.slice(prefix.length)) : null;
       setState((prev) =>
@@ -217,6 +198,7 @@ function useTopicScrollSpy(pathname: string): {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
+    window.addEventListener("reader:located", onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     // 側欄在 layout，比右側內容(stream 進來)先掛好：內容出現或換章後再算一次
     const observer = new MutationObserver(onScroll);
@@ -224,13 +206,14 @@ function useTopicScrollSpy(pathname: string): {
     // 展開／收合會改變版面，toggle 事件不會冒泡，用 capture 接
     document.addEventListener("toggle", onScroll, true);
     return () => {
+      window.removeEventListener("reader:located", onScroll);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("toggle", onScroll, true);
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
-  return state;
+  return { ...state, canExpand };
 }
 
 /** /chapters/123 或 /chapters/123/quiz -> 123 */

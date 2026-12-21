@@ -73,8 +73,8 @@ export function StartChapterQuiz({ variant = "subject" }: { variant?: "subject" 
   if (ctx.to) qs.set("to", ctx.to);
   const quizHref = `/chapters/${ctx.chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
   return (
-    <Link href={quizHref} className={buttonClass({ variant, size: variant === "soft" ? "md" : "lg" })}>
-      <ListChecks size={variant === "soft" ? 15 : 18} /> 刷本章
+    <Link href={quizHref} className={buttonClass({ variant, size: "md", className: "px-2.5 after:-inset-y-2" })}>
+      <ListChecks size={15} /> 刷本章
     </Link>
   );
 }
@@ -117,8 +117,7 @@ export function ExportChapterPdf() {
       className={buttonClass({ variant: "gray" })}
     >
       <FileDown size={14} aria-hidden />
-      <span className="@lg/controls:hidden">匯出</span>
-      <span className="hidden @lg/controls:inline">匯出本章 PDF</span>
+      匯出 PDF
     </Link>
   );
 }

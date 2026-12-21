@@ -10,16 +10,14 @@ interface QuestionModeToggleProps {
   browse: boolean;
   onChange: (browse: boolean) => void;
   quizHint: string;
-  browseLabel?: string;
   tone?: "subject";
 }
 
-/** 嵌入考題區塊的模式切換：「小測驗」立即對答；「看答案／直接看考題」直接顯示正解與詳解且不記錄 */
+/** 嵌入考題區塊的模式切換：「小測驗」立即對答；「看答案」直接顯示正解與詳解且不記錄 */
 export function QuestionModeToggle({
   browse,
   onChange,
   quizHint,
-  browseLabel = "看答案",
   tone,
 }: QuestionModeToggleProps) {
   return (
@@ -28,7 +26,7 @@ export function QuestionModeToggle({
         小測驗
       </Hint>
       <Hint content="直接顯示答案與詳解，不新增作答紀錄" aria-pressed={browse} onClick={() => onChange(true)}>
-        {browseLabel}
+        看答案
       </Hint>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { markNextVisitReplace } from "@/lib/nav-history";
 import { Check, ChevronDown, LayoutGrid, X } from "lucide-react";
@@ -49,6 +50,21 @@ export function ChapterPicker({
   const rootRef = useRef<HTMLDivElement>(null);
   // 寬螢幕側邊欄與窄螢幕抽屜會同時掛載兩份，id 必須各自唯一
   const menuId = useId();
+  const params = useSearchParams();
+  function chapterHref(id: number) {
+    const query = new URLSearchParams();
+    for (const key of ["from", "to", "xchap"]) {
+      const value = params.get(key);
+      if (value) query.set(key, value);
+    }
+    // 讀本與考點共用 map，目的章由伺服器逐章判定，不沿用 legacy 或私稿參數。
+    if (params.get("view") === "map") query.set("view", "map");
+    if (params.get("view") === "quiz" || (!params.has("view") && params.get("reveal") === "1")) {
+      query.set("view", "quiz");
+      if (params.get("reveal") === "1") query.set("reveal", "1");
+    }
+    return `/chapters/${id}${query.size ? "?" + query : ""}`;
+  }
   const current = chapters.find((c) => c.id === currentId);
 
   useEffect(() => {
@@ -74,7 +90,7 @@ export function ChapterPicker({
   }, [open]);
 
   const itemClass =
-    "flex items-baseline gap-2 rounded-chip px-2 py-1.5 text-ui transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none";
+    "flex min-h-(--tap) items-center gap-2 rounded-chip px-2 py-1.5 text-ui transition-colors duration-150 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none";
 
   return (
     <div
@@ -98,7 +114,7 @@ export function ChapterPicker({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`換章節，目前是 ${current?.chapterNo ?? ""} ${current?.title ?? ""}`}
-        className="flex min-h-9 w-full items-start gap-1.5 rounded-btn border border-line-strong bg-card px-2.5 py-1.5 text-left text-ui font-semibold text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
+        className="flex min-h-(--tap) w-full items-center gap-1.5 rounded-btn border border-line-strong bg-card px-2.5 py-1.5 text-left text-ui font-semibold text-subj-deep transition-colors duration-(--dur-fast) hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-subj-accent motion-reduce:transition-none"
       >
         <span className="min-w-0 flex-1">
           {/* 學校考試標記不放在這裡（批次 27d）：改放右邊內容區章標題右側；下拉選單的選項仍保留 ◎ 圖示 */}
@@ -131,7 +147,7 @@ export function ChapterPicker({
       {open && (
         <div
           id={menuId}
-          className="ui-pop absolute right-0 z-20 mt-1 max-h-[min(60vh,calc(100dvh-var(--desk-bar)-8rem))] w-[calc(100%+2.625rem)] origin-top overflow-y-auto overscroll-contain rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
+          className="ui-pop absolute right-0 z-20 mt-1 max-h-[min(60vh,calc(100dvh-var(--desk-bar)-8rem))] w-[calc(100%+var(--tap)+0.25rem)] origin-top overflow-y-auto overscroll-contain rounded-card bg-card p-1.5 shadow-pop ring-1 ring-card-border"
         >
           {preview ? (
             <a href={`/subjects/${encodeURIComponent(subjectId)}`} onClick={() => setOpen(false)} className={`${itemClass} text-ink`}>
@@ -164,7 +180,7 @@ export function ChapterPicker({
               return (
                 <a
                   key={c.id}
-                  href={`/chapters/${c.id}`}
+                  href={chapterHref(c.id)}
                   onClick={() => setOpen(false)}
                   aria-current={isCurrent ? "page" : undefined}
                   className={rowClass}
@@ -176,7 +192,7 @@ export function ChapterPicker({
             return (
               <Link
                 key={c.id}
-                href={`/chapters/${c.id}`}
+                href={chapterHref(c.id)}
                 // 換章用取代：換幾章都不會累積瀏覽紀錄，返回直接回到進章節之前那一頁（12-10）
                 replace
                 onClick={() => {

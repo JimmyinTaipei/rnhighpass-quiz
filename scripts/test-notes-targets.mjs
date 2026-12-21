@@ -24,6 +24,11 @@ const { outputFiles } = await build({
         builder.onLoad({ filter: /src\/lib\/(dev-mode|data|notes\/db)\.ts$/ }, () => ({
           contents: "export const getDevMode=async()=>session.dev, getCurrentUser=async()=>session.user, notesDb=()=>session.db;",
         }));
+        // U2-c1 測試「AI 尚未公開」的權限邊界，不依賴正式站開關。
+        builder.onLoad({ filter: /src\/lib\/ai\/config\.ts$/ }, ({ path }) => ({
+          contents: readFileSync(path, "utf8").replace("export const AI_PUBLIC = true;", "export const AI_PUBLIC = testConfig.ai ?? true;"),
+          loader: "ts",
+        }));
         builder.onLoad({ filter: /src\/lib\/notes\/config\.ts$/ }, () => ({
           contents: "export const NOTES_PUBLIC=testConfig.notes; export const NOTES_SCOPE_PUBLIC=testConfig.noteScopes;",
         }));
@@ -782,7 +787,7 @@ for (const [type, target, canonical, href, label] of [
   ["table", pure, pure, "/tables/knowledge/" + pure, "來源表格"],
 ]) {
   test("U2-c1 來源權限、跨帳號、追加和自由筆記 " + target, async () => {
-    const env = createEnv({ dev: false });
+    const env = createEnv({ dev: false, config: { ...CONFIG_ALL_OPEN, ai: false } });
     const actions = env.actions;
     const save = (uid = "a") => actions.saveNote(type, target, "回答", undefined, true, { expectedUserId: uid });
     const append = (id, uid = "a") => actions.appendAnswerToNote(type, target, id, "補充", uid);
@@ -825,4 +830,22 @@ test("U2-c1 不允許整篇追加、轉存或偽造來源", async () => {
   for (const type of ["kb", "free", "highlight", "toString", false]) {
     assert.deepEqual(await actions.transferAnswerToFree(type, slug, "回答", { title: "x" }, "a"), denied);
   }
+});
+
+test("94b 整章筆記沿用 kb 與章收藏鍵，驗章號、科目和帳號隔離", async () => {
+  const env = createEnv({ dev: false });
+  const { saveNote, getTargetNotes } = env.actions;
+  const target = "chapter-390";
+  const saved = await saveNote("kb", target, "整章", undefined, false, { expectedUserId: "a" });
+  assert.equal(saved.ok, true);
+  assert.equal(saved.note.target_id, target);
+  assert.equal(saved.note.subject, "05_基護");
+  assert.equal((await getTargetNotes("kb", target, "a")).notes.length, 1);
+  for (const bad of ["chapter-0", "chapter-999999", "chapter-390#abc"]) {
+    assert.equal((await saveNote("kb", bad, "無效", undefined, false, { expectedUserId: "a" })).ok, false);
+  }
+  env.session.user = { id: "b" };
+  assert.equal((await getTargetNotes("kb", target, "b")).notes.length, 0);
+  assert.deepEqual(await getTargetNotes("kb", target, "a"), accountChanged);
+  env.sql.close();
 });

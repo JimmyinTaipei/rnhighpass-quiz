@@ -39,7 +39,7 @@ export default async function LearnArticlePage(props: PageProps<"/learn/[slug]">
   const toc = buildToc(article.sections);
 
   return (
-    <ArticleShell key={slug} slug={slug} toc={toc} tocPanel={<ArticleToc toc={toc} title={article.title} />}>
+    <ArticleShell key={slug} slug={slug} toc={toc} tocTitle={article.title} tocPanel={<ArticleToc toc={toc} />}>
       <TrackVisit slug={slug} />
       <ArticleView slug={slug} article={article} />
     </ArticleShell>

@@ -207,7 +207,7 @@ export function usePageNotes(type: Page["type"], id: string) {
 const PREVIEW_USAGE: Usage = { quota: 1_048_576, max: 8_192, bytes: 0, count: 0 };
 
 // 章節頁引用多篇知識庫段落與表格，改以單次 D1 查詢取本人 kb／table 目標計數；DEV 預覽維持記憶體快取不打 D1。
-export function useChapterKbNotes(preview: boolean) {
+export function useChapterKbNotes(preview: boolean, eager = true) {
   const viewer = useViewer();
   const rights = permissions(viewer);
   const kb = !preview && (rights.canUseNotesScope("kb") || rights.showLogin("kb"));
@@ -223,8 +223,8 @@ export function useChapterKbNotes(preview: boolean) {
     [preview, owner, kb, table],
   );
   useEffect(() => {
-    if (!preview && store && store.owner !== "guest") void store.start().catch(() => {});
-  }, [preview, store]);
+    if (eager && !preview && store && store.owner !== "guest") void store.start().catch(() => {});
+  }, [preview, store, eager]);
   return { store, kb: preview || kb, table: preview || table };
 }
 

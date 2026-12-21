@@ -14,6 +14,7 @@ export function SittingFilterBar({
   shown,
   children,
   inlineTrailing,
+  exportAction,
   resetGroup = false,
   emptyState,
   label,
@@ -28,6 +29,7 @@ export function SittingFilterBar({
   children?: React.ReactNode;
   /** 緊接在「範圍 … 到 …」右側同一行的控制項（例如讀本章的「含跨章收錄」） */
   inlineTrailing?: React.ReactNode;
+  exportAction?: React.ReactNode;
   emptyState?: React.ReactNode;
   /** 題數文字由頁面用 question-sets 組好傳進來(規格 A／規格 D) */
   label: string;
@@ -84,7 +86,7 @@ export function SittingFilterBar({
     >
       {/* 批次 B 35-4／R7 第 9 項：讀本章與看考題的範圍選單統一壓低至 32px（h-8），「含跨章收錄」緊接在範圍右側同一行 */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 [&_select]:h-8 [&_select]:min-h-8 [&_select]:py-0 [&_select]:text-meta">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
           <SittingRangeSelect
             sittings={sittings}
             from={currentFrom}
@@ -111,6 +113,9 @@ export function SittingFilterBar({
           )}
         </div>
         {children}
+        {exportAction && (
+          <div className="ml-auto flex justify-end max-md:w-full max-md:pt-1.5">{exportAction}</div>
+        )}
       </div>
       <p className="text-meta text-ink-muted tabular-nums">{label}</p>
       {shown === 0 && (emptyState ?? (

@@ -27,7 +27,7 @@ export function ReadingFrame({ sidebar, children, bare = false }: ReadingFramePr
   // 目錄靠在內容左邊(第三欄留白與第一欄對稱)。
   // 欄數看「內容區」的寬度(容器查詢)而不是視窗寬度：右側知識面板打開、左側導覽展開時內容區會變窄，
   // 用視窗寬度判斷會在窄的內容區硬排三欄(2026-12-04 使用者回報擠成一條)。
-  // lg（≥1024px）且內容區 ≥@3xl（48rem）起兩欄；<1024px（含 768px 直式 iPad）跟手機統一收合常駐目錄、用右下角浮動「目錄」抽屜；
+  // lg（≥1024px）且內容區 ≥@3xl（48rem）起兩欄；<1024px（含 768px 直式 iPad）跟手機統一收合常駐目錄、用頂欄「目錄」抽屜；
   // lg:@6xl（72rem = 240 目錄＋54rem 內容＋間距）起三欄對稱置中
   return (
     <div className="@container flex w-full flex-1 flex-col">

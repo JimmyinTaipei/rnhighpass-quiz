@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpen, LayoutGrid, ListChecks } from "lucide-react";
 import type { Chapter, Subject } from "@/lib/types";
 import {
-  chapterPreviewHref,
+  chapterEntry,
   type ChapterReadingAccess,
 } from "@/lib/chapter-reading/policy";
 import { subjectGroup } from "@/lib/subject-groups";
@@ -40,6 +40,7 @@ export function ChapterGrid({
   readingAccess,
 }: ChapterGridProps) {
   const group = subjectGroup(subject);
+  const entries = new Map(chapters.map(c => [c.id, chapterEntry(c.id, readingAccess?.get(c.id))]));
   const total = chapters.reduce((sum, c) => sum + (questionCounts.get(c.id) ?? 0), 0);
 
   return (
@@ -51,7 +52,7 @@ export function ChapterGrid({
         actions={
           <>
             {chapters[0] && (
-              <ContinueSubject subjectId={subject.id} firstChapter={{ id: chapters[0].id, chapterNo: chapters[0].chapter_no }} />
+              <ContinueSubject entries={entries} subjectId={subject.id} firstChapter={{ id: chapters[0].id, chapterNo: chapters[0].chapter_no }} />
             )}
             <Link href={`/quiz?subject=${encodeURIComponent(subject.id)}`} className={buttonClass({ variant: "subject", size: "lg" })}>
               <ListChecks size={18} /> 前往刷題
@@ -72,13 +73,7 @@ export function ChapterGrid({
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {chapters.map((c) => {
           const count = questionCounts.get(c.id) ?? 0;
-          const access = readingAccess?.get(c.id);
-          const isPublicReading = access?.publicAvailable ?? false;
-          const isDevPreviewReading = !isPublicReading && (access?.hasPreviewArtifact ?? false);
-          const hasReading = isPublicReading || isDevPreviewReading;
-
-          const readLabel = hasReading ? "讀本章" : "看考點";
-          const readHref = isDevPreviewReading ? chapterPreviewHref(c.id) : `/chapters/${c.id}`;
+          const { readable: hasReading, preview: isDevPreviewReading, label: readLabel, href: readHref } = entries.get(c.id)!;
           const quizHref = `/chapters/${c.id}?view=quiz`;
           const headingId = `chapter-card-title-${c.id}`;
           const ReadIcon = hasReading ? BookOpen : LayoutGrid;

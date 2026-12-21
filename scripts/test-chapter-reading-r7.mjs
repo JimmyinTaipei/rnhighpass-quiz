@@ -57,15 +57,16 @@ test("第 5、6、7 項：大節與子節標題皆用科目色、收合箭頭改
   assert.match(cssSrc, /\[data-chapter-reading\] \.kb-table-wrap th\s*\{\s*color:\s*var\(--subj-deep\);\s*\}/);
 });
 
-test("第 8 項：移除右上「看考題」按鈕，改在「本章重點」上方放「本章考題 N 題」框＋看考題鈕", () => {
+test("第 8 項：移除右上「看考題」按鈕，改在「重點摘要」上方放「本章考題 N 題」框＋看考題鈕", () => {
   const readerSrc = read("src/components/reading/ChapterReader.tsx");
   const examBoxIdx = readerSrc.indexOf('data-chapter-exam-box=""');
   const introIdx = readerSrc.indexOf('id="cr-intro"');
   assert.ok(examBoxIdx > 0, "缺少本章考題框");
-  assert.ok(introIdx > examBoxIdx, "本章考題框必須位於本章重點上方");
+  assert.ok(introIdx > examBoxIdx, "本章考題框必須位於重點摘要上方");
   assert.match(readerSrc, /本章考題/);
   // 右上角 header 操作列只留「考點總覽」，不再出現第二顆「看考題」
-  const headerTopEnd = readerSrc.indexOf("<ChapterHeaderToolbar");
+  const headerTopEnd = readerSrc.indexOf("</ChapterHeading>");
+  assert.ok(headerTopEnd > 0);
   const headerTop = readerSrc.slice(0, headerTopEnd);
   assert.doesNotMatch(headerTop, /\?view=quiz/);
 });

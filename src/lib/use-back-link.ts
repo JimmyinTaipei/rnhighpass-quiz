@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { exitQuizGuard } from "@/lib/quiz-history";
-import { useBackOverride } from "@/components/shell/BackOverride";
+import { useBackOverride, useChapterSource } from "@/components/shell/BackOverride";
 import { backToPreviousPage, canGoBackInSite, markNextVisitReplace } from "@/lib/nav-history";
 import { parentOf } from "@/lib/nav-items";
 import { searchReturnHref } from "@/lib/search";
@@ -22,7 +22,8 @@ export function useBackLink() {
   const pathname = usePagePathname();
   const router = useRouter();
   const override = useBackOverride();
-  const parent = override ?? parentOf(pathname);
+  const source = useChapterSource();
+  const parent = source ?? override ?? parentOf(pathname);
 
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -37,7 +38,10 @@ export function useBackLink() {
       markNextVisitReplace();
       router.replace(fallback);
     };
-    if (canGoBackInSite()) backToPreviousPage(goUp);
+    if (source) {
+      markNextVisitReplace();
+      router.replace(source.href, { scroll: false });
+    } else if (canGoBackInSite()) backToPreviousPage(goUp);
     else goUp();
   };
 

@@ -430,3 +430,27 @@ export function quizReadingLinks(
   return new Map(index[access.chapterId]?.map(({ natural_key, id, title }) =>
     [natural_key, { href: path + "#" + id, title }]));
 }
+
+// 科目卡、續讀和考題切換逐章共用公開判定。預覽只屬於伺服器已驗證的管理者。
+export function chapterEntry(
+  id: number,
+  access?: Pick<ChapterReadingAccess, "publicAvailable" | "hasPreviewArtifact" | "canShowPreviewEntry">,
+) {
+  const preview = !access?.publicAvailable && !!access?.canShowPreviewEntry && access.hasPreviewArtifact;
+  const readable = !!access?.publicAvailable || preview;
+  const href = preview ? chapterPreviewHref(id) :
+    readable ? `/chapters/${id}` : `/chapters/${id}?view=map&legacy=1`;
+  return { href, readable, preview, label: readable ? "讀本章" : "看考點" };
+}
+
+export function chapterEntryHref(entry: ReturnType<typeof chapterEntry>, scope: string, anchor?: string) {
+  const [path, initial] = entry.href.split("?");
+  const params = new URLSearchParams(initial);
+  const source = new URLSearchParams(scope);
+  for (const key of ["from", "to", "xchap"]) {
+    const value = source.get(key);
+    if (value) params.set(key, value);
+  }
+  return path + (params.size ? "?" + params : "") +
+    (entry.readable && anchor ? "#" + encodeURIComponent(anchor) : "");
+}

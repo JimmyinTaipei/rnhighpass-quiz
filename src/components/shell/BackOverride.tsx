@@ -10,6 +10,8 @@ import type { ParentLink } from "@/lib/nav-items";
 // 手機頂欄與電腦版返回鍵都讀這裡。登記的元件卸載時自動清掉。
 
 interface BackOverrideValue {
+  source: ParentLink | null;
+  setSource: (link: ParentLink | null) => void;
   override: ParentLink | null;
   setOverride: (link: ParentLink | null) => void;
   /** 作答中隱藏手機頂欄（批次 30）：作答列已有「‹ 離開」，兩個返回意思一樣 */
@@ -18,6 +20,8 @@ interface BackOverrideValue {
 }
 
 const BackOverrideContext = createContext<BackOverrideValue>({
+  source: null,
+  setSource: () => {},
   override: null,
   setOverride: () => {},
   hideMobileBar: false,
@@ -25,9 +29,10 @@ const BackOverrideContext = createContext<BackOverrideValue>({
 });
 
 export function BackOverrideProvider({ children }: { children: React.ReactNode }) {
+  const [source, setSource] = useState<ParentLink | null>(null);
   const [override, setOverride] = useState<ParentLink | null>(null);
   const [hideMobileBar, setHideMobileBar] = useState(false);
-  const value = useMemo(() => ({ override, setOverride, hideMobileBar, setHideMobileBar }), [override, hideMobileBar]);
+  const value = useMemo(() => ({ override, setOverride, hideMobileBar, setHideMobileBar, source, setSource }), [override, hideMobileBar, source]);
   return <BackOverrideContext.Provider value={value}>{children}</BackOverrideContext.Provider>;
 }
 
@@ -60,4 +65,19 @@ export function useRegisterBackOverride(link: ParentLink | null) {
     setOverride(href && label ? { href, label } : null);
     return () => setOverride(null);
   }, [href, label, setOverride]);
+}
+
+
+// 看考題從已驗證的小節進入時，共用返回鍵直接回原章位置。
+export function ChapterSource({ href }: { href: string }) {
+  const { setSource } = useContext(BackOverrideContext);
+  useEffect(() => {
+    setSource({ href, label: "回到本節考題" });
+    return () => setSource(null);
+  }, [href, setSource]);
+  return null;
+}
+
+export function useChapterSource() {
+  return useContext(BackOverrideContext).source;
 }
