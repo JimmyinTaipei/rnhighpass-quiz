@@ -1,0 +1,5 @@
+- {{body-temperature#summary|各部位}}
+- {{body-temperature#summary|發燒護理：}}
+- {{pulse-blood-pressure#summary|脈搏短絀}}
+- {{respiratory-assessment#summary|庫斯毛耳氏}}
+- {{oxygen-therapy#summary|低流量}}

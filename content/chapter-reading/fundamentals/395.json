@@ -4,7 +4,9 @@
   "chapterId": 395,
   "version": 1,
   "revision": "rev-395-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "77a01feaa4f36e568a94c8c19b33af95b3efedda633886d6d8c5834876f0709a",
+  "intro": "395/intro.md",
   "sections": [
     {
       "key": "t-6025",
@@ -13,22 +15,7 @@
       "natural_key": "用冷用熱的生理變化",
       "title": "用冷用熱的生理變化",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6025-1",
-          "source": "heat-cold-therapy#mechanisms",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6025-2",
-          "source": "heat-cold-therapy#factors",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -41,14 +28,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7349-1",
+          "readingItemId": "local-effects",
           "source": "heat-cold-therapy#local-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "secondary-effects",
+          "source": "heat-cold-therapy#secondary-effects",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_022",
+        "109-2_FA_026",
+        "111-2_FA_025"
+      ],
       "extensions": []
     },
     {
@@ -60,14 +58,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7350-1",
+          "readingItemId": "energy-transfer",
           "source": "heat-cold-therapy#energy-transfer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "receptors",
+          "source": "heat-cold-therapy#receptors",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_FA_030",
+        "112-2_FA_026",
+        "114-2_FA_015"
+      ],
       "extensions": []
     },
     {
@@ -77,17 +86,21 @@
       "natural_key": "冷熱療法的護理過程",
       "title": "冷熱療法的護理過程",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7352",
+      "parent": "t-6026",
+      "order": 1,
+      "natural_key": "冷熱療法的護理過程>護理評估與護理診斷",
+      "title": "護理評估與護理診斷",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6026-1",
-          "source": "heat-cold-therapy#precautions",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6026-2",
-          "source": "heat-cold-therapy#complications",
+          "readingItemId": "hc-assessment-diagnosis",
+          "source": "heat-cold-therapy#assessment-diagnosis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -99,31 +112,31 @@
     {
       "key": "t-7351",
       "parent": "t-6026",
-      "order": 1,
+      "order": 2,
       "natural_key": "冷熱療法的護理過程>護理措施（用冷方式：乾冷、溼冷；用熱方式：乾熱、溼熱）",
       "title": "護理措施（用冷方式：乾冷、溼冷；用熱方式：乾熱、溼熱）",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7351-1",
+          "readingItemId": "cold-methods",
+          "source": "heat-cold-therapy#cold-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "heat-methods",
           "source": "heat-cold-therapy#heat-methods",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7352",
-      "parent": "t-6026",
-      "order": 2,
-      "natural_key": "冷熱療法的護理過程>護理評估與護理診斷",
-      "title": "護理評估與護理診斷",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_002",
+        "111-2_FA_028",
+        "115-3_FA_016"
+      ],
       "extensions": []
     },
     {
@@ -132,8 +145,16 @@
       "order": 3,
       "natural_key": "冷熱療法的護理過程>護理評值",
       "title": "護理評值",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "hc-evaluation",
+          "source": "heat-cold-therapy#evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -144,29 +165,7 @@
       "natural_key": "冷熱應用",
       "title": "冷熱應用",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6027-1",
-          "source": "heat-cold-therapy#indications",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6027-2",
-          "source": "heat-cold-therapy#cold-methods",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6027-3",
-          "source": "heat-cold-therapy#heat-methods",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-7351-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -176,17 +175,21 @@
       "order": 1,
       "natural_key": "冷熱應用>冷熱應用之注意事項",
       "title": "冷熱應用之注意事項",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7354-1",
-          "source": "heat-cold-therapy#cold-methods",
+          "readingItemId": "hc-precautions",
+          "source": "heat-cold-therapy#precautions",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6027-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_024",
+        "112-2_FA_027",
+        "115-3_FA_018"
+      ],
       "extensions": []
     },
     {
@@ -198,14 +201,32 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7355-1",
+          "readingItemId": "cold-indications",
+          "source": "heat-cold-therapy#cold-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "heat-indications",
+          "source": "heat-cold-therapy#heat-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "sprain",
           "source": "heat-cold-therapy#sprain",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_027",
+        "107-2_FA_024",
+        "115-2_FA_015"
+      ],
       "extensions": []
     },
     {
@@ -214,17 +235,21 @@
       "order": 3,
       "natural_key": "冷熱應用>影響冷熱效用的因素",
       "title": "影響冷熱效用的因素",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7356-1",
+          "readingItemId": "hc-factors",
           "source": "heat-cold-therapy#factors",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6025-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_027",
+        "107-2_FA_023",
+        "114-3_FA_014"
+      ],
       "extensions": []
     },
     {
@@ -233,17 +258,21 @@
       "order": 4,
       "natural_key": "冷熱應用>冷熱應用之禁忌症與合併症",
       "title": "冷熱應用之禁忌症與合併症",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7357-1",
+          "readingItemId": "hc-complications",
           "source": "heat-cold-therapy#complications",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6026-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_024",
+        "107-1_FA_025",
+        "112-1_FA_021"
+      ],
       "extensions": []
     },
     {

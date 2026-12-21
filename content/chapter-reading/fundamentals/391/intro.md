@@ -1,0 +1,5 @@
+- {{pain-management#summary|疼痛是}}
+- {{hygiene-comfort-care#summary|口腔清潔溶液}}
+- {{hygiene-comfort-care#summary|更衣}}
+- {{hygiene-comfort-care#summary|背部按摩}}
+- {{positioning-body-mechanics#summary|擺位原則}}

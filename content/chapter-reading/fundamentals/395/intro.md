@@ -1,0 +1,5 @@
+- {{heat-cold-therapy#summary|用冷：}}
+- {{heat-cold-therapy#summary|用熱：}}
+- {{heat-cold-therapy#summary|反彈現象}}
+- {{heat-cold-therapy#summary|濕比乾}}
+- {{heat-cold-therapy#summary|扭傷}}

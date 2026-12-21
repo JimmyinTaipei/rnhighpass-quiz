@@ -4,7 +4,9 @@
   "chapterId": 391,
   "version": 1,
   "revision": "rev-391-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "ef308a03fd2c398472cd7eeb7f46ad6e1e3cd511e90b0d8f06d662bdcb3beee1",
+  "intro": "391/intro.md",
   "sections": [
     {
       "key": "t-6009",
@@ -13,15 +15,7 @@
       "natural_key": "舒適的重要性",
       "title": "舒適的重要性",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6009-1",
-          "source": "pain-management#assessment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +25,42 @@
       "order": 1,
       "natural_key": "舒適的重要性>影響舒適的因素",
       "title": "影響舒適的因素",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7303-1",
+          "readingItemId": "pain-assessment",
           "source": "pain-management#assessment",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6009-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pain-pqrst",
+          "source": "pain-management#pqrst",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pain-scales",
+          "source": "pain-management#scales",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "restraint",
+          "source": "patient-safety-environment#restraint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_033",
+        "113-3_FA_009",
+        "106-2_FA_046"
+      ],
       "extensions": []
     },
     {
@@ -50,8 +69,16 @@
       "order": 2,
       "natural_key": "舒適的重要性>舒適的概念",
       "title": "舒適的概念",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "comfort-concept",
+          "source": "hygiene-comfort-care#comfort-concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -62,50 +89,7 @@
       "natural_key": "身體清潔的重要性與清潔方法",
       "title": "身體清潔的重要性與清潔方法",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6010-1",
-          "source": "hygiene-comfort-care#purpose",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6010-2",
-          "source": "hygiene-comfort-care#oral-care",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6010-3",
-          "source": "hygiene-comfort-care#bathing",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6010-4",
-          "source": "hygiene-comfort-care#back-care",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6010-5",
-          "source": "hygiene-comfort-care#nail-foot-care",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6010-6",
-          "source": "hygiene-comfort-care#perineal-care",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -118,14 +102,39 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7305-1",
+          "readingItemId": "oral-assessment",
+          "source": "hygiene-comfort-care#oral-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "oral-solutions",
           "source": "hygiene-comfort-care#oral-solutions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "special-oral-care",
+          "source": "hygiene-comfort-care#special-oral-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dentures",
+          "source": "hygiene-comfort-care#dentures",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_033",
+        "112-1_FA_034",
+        "115-1_FA_020"
+      ],
       "extensions": []
     },
     {
@@ -137,14 +146,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7306-1",
+          "readingItemId": "hygiene-purpose",
+          "source": "hygiene-comfort-care#purpose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dressing",
           "source": "hygiene-comfort-care#dressing",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_FA_035",
+        "110-1_FA_027",
+        "115-3_FA_023"
+      ],
       "extensions": []
     },
     {
@@ -156,14 +176,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7307-1",
+          "readingItemId": "bed-bath",
           "source": "hygiene-comfort-care#bed-bath",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "adhesive",
+          "source": "hygiene-comfort-care#adhesive",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_FA_033",
+        "109-2_FA_036",
+        "114-1_FA_023"
+      ],
       "extensions": []
     },
     {
@@ -172,17 +203,21 @@
       "order": 4,
       "natural_key": "身體清潔的重要性與清潔方法>背部護理",
       "title": "背部護理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7308-1",
+          "readingItemId": "back-care",
           "source": "hygiene-comfort-care#back-care",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6010-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_031",
+        "109-1_FA_012",
+        "111-2_FA_033"
+      ],
       "extensions": []
     },
     {
@@ -191,17 +226,20 @@
       "order": 5,
       "natural_key": "身體清潔的重要性與清潔方法>指甲護理及足部護理",
       "title": "指甲護理及足部護理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7309-1",
+          "readingItemId": "nail-foot-care",
           "source": "hygiene-comfort-care#nail-foot-care",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6010-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_FA_040",
+        "115-2_FA_022"
+      ],
       "extensions": []
     },
     {
@@ -210,17 +248,21 @@
       "order": 6,
       "natural_key": "身體清潔的重要性與清潔方法>會陰護理",
       "title": "會陰護理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7310-1",
+          "readingItemId": "perineal-care",
           "source": "hygiene-comfort-care#perineal-care",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6010-6"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_034",
+        "107-2_FA_030",
+        "111-2_FA_035"
+      ],
       "extensions": []
     },
     {
@@ -232,14 +274,17 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7311-1",
+          "readingItemId": "hair-care",
           "source": "hygiene-comfort-care#hair-care",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_008",
+        "110-2_FA_039"
+      ],
       "extensions": []
     },
     {
@@ -249,29 +294,7 @@
       "natural_key": "舒適姿勢與常見臥位",
       "title": "舒適姿勢與常見臥位",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6011-1",
-          "source": "positioning-body-mechanics#general-positions",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6011-2",
-          "source": "positioning-body-mechanics#turning",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6011-3",
-          "source": "positioning-body-mechanics#support-devices",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -281,17 +304,21 @@
       "order": 1,
       "natural_key": "舒適姿勢與常見臥位>常見檢查臥位（辛氏臥姿、膝胸臥姿、屈膝仰臥姿、垂頭仰臥姿、膀胱截石術臥姿、截刀式臥姿）",
       "title": "常見檢查臥位（辛氏臥姿、膝胸臥姿、屈膝仰臥姿、垂頭仰臥姿、膀胱截石術臥姿、截刀式臥姿）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7312-1",
+          "readingItemId": "general-positions",
           "source": "positioning-body-mechanics#general-positions",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6011-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_FA_035",
+        "112-2_FA_034",
+        "115-3_FA_020"
+      ],
       "extensions": []
     },
     {
@@ -300,17 +327,28 @@
       "order": 2,
       "natural_key": "舒適姿勢與常見臥位>擺位及翻身",
       "title": "擺位及翻身",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7313-1",
+          "readingItemId": "turning",
           "source": "positioning-body-mechanics#turning",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6011-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "body-mechanics",
+          "source": "positioning-body-mechanics#body-mechanics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_046",
+        "111-1_FA_033",
+        "112-3_FA_020"
+      ],
       "extensions": []
     },
     {
@@ -322,14 +360,18 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7314-1",
+          "readingItemId": "general-positions-ref",
           "source": "positioning-body-mechanics#general-positions",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6011-1"
+          "sharedAt": "general-positions"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_035",
+        "111-2_FA_046",
+        "115-1_FA_023"
+      ],
       "extensions": []
     },
     {
@@ -338,17 +380,21 @@
       "order": 4,
       "natural_key": "舒適姿勢與常見臥位>支托物的使用",
       "title": "支托物的使用",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7315-1",
+          "readingItemId": "support-devices",
           "source": "positioning-body-mechanics#support-devices",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6011-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_029",
+        "111-2_FA_036",
+        "112-2_FA_036"
+      ],
       "extensions": []
     },
     {
