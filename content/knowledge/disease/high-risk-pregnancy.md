@@ -86,7 +86,7 @@ references:
 
 - **Goodwin 產前危險計分**：把母親年齡、產次、產科病史、內科疾病、本次懷孕問題加權計分，分數越高越危險
 - 有危險因素**不一定**會有不良結果；良好產前照護、胎兒評估可降低危險
-- **胎兒生長遲滯**(FGR／IUGR)：超音波預估胎兒體重低於同妊娠週數**第 10 百分位**（待核對）；常見原因包含胎盤功能不良（如妊娠高血壓、抽菸）、母體營養不良、多胞胎、先天感染或染色體異常。對稱型多與早期因素（感染、染色體異常）相關，不對稱型多與晚期胎盤功能不良相關；須以連續超音波評估生長曲線、羊水量與臍動脈都卜勒血流，並密切監測胎動與胎心音（見 [[prenatal-assessment#ultrasound]]、[[newborn-assessment#classification]]）
+- **胎兒生長遲滯**(FGR／IUGR)：超音波預估胎兒體重(EFW)或腹圍(AC)低於同妊娠週數**第 10 百分位**（來源：[ACOG Practice Bulletin No. 227](https://pubmed.ncbi.nlm.nih.gov/33481528/)）；常見原因包含胎盤功能不良（如妊娠高血壓、抽菸）、母體營養不良、多胞胎、先天感染或染色體異常。對稱型多與早期因素（感染、染色體異常）相關，不對稱型多與晚期胎盤功能不良相關；須以連續超音波評估生長曲線、羊水量與臍動脈都卜勒血流，並密切監測胎動與胎心音（見 [[prenatal-assessment#ultrasound]]、[[newborn-assessment#classification]]）
 
 ::questions{ids="108-1_OP_034"}
 
@@ -145,13 +145,13 @@ references:
 
 ## 妊娠劇吐與貧血 {#hyperemesis}
 
-- **妊娠劇吐**：持續嚴重嘔吐，**體重下降 > 5%**、脫水、酮尿、電解質失衡（低血鉀）
+- **妊娠劇吐**：持續嚴重嘔吐，**體重下降 > 5%**、脫水、酮尿、電解質失衡（低血鉀）（來源：[ACOG Practice Bulletin No. 189](https://pubmed.ncbi.nlm.nih.gov/29266076/)）
    1. 與 hCG 很高有關（多胞胎、葡萄胎較常見）
    2. 處置：暫時禁食、**靜脈輸液**補水與電解質、止吐劑、**維生素 B1**（預防 Wernicke 腦病變）；症狀改善後少量多餐、從乾的食物開始
    3. 記錄輸入輸出、體重、尿酮；心理支持
 - **貧血**
-   1. 懷孕血紅素 **< 11 g/dL**（第二孕期 < 10.5）才算貧血（生理性稀釋見 [[maternal-adaptation#cardiovascular]]）
-   2. 最常見是**缺鐵性貧血**：補鐵、飲食（見 [[prenatal-care#nutrient-needs]]、[[anemias#iron-deficiency]]）
+   1. 懷孕血紅素 **< 11 g/dL**（第二孕期 < 10.5 g/dL）才算貧血（來源：[WHO 2024 血紅素切點指引](https://www.who.int/publications/i/item/9789240088542)、[ACOG Practice Bulletin No. 233](https://pubmed.ncbi.nlm.nih.gov/34293770/)；生理性稀釋見 [[maternal-adaptation#cardiovascular]]）
+   2. 最常見是**缺鐵性貧血**：國考鐵蛋白切點 < 12 μg/L(105-2_OP_029)，WHO 2020 第一孕期為 < 15 μg/L、臨床指引常用 < 30 μg/L；補鐵與飲食詳見 [[prenatal-care#nutrient-needs]]、[[anemias#iron-deficiency]]
    3. 巨母紅血球性貧血：葉酸或 B12 不足
    4. **海洋性貧血**：夫妻都帶因時做產前診斷（見 [[anemias#thalassemia-care]]）
 
