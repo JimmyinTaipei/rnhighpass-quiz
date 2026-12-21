@@ -232,12 +232,20 @@ if (reportPaths.length) {
     const lines = md.split("\n");
     let capture = false;
     for (const line of lines) {
-      if (/^##\s+.*(補寫|修改之知識頁|逐行核源單)/.test(line)) capture = true;
+      if (/^##\s+.*(補寫|修改之知識頁|逐行核源單|知識頁)/.test(line)) capture = true;
       else if (/^##\s+/.test(line)) capture = false;
       if (capture) {
         srcParts.push(line);
-        for (const m of line.matchAll(/`([a-z0-9-]+)(?:\.md)?#([a-z0-9-]+)`/g)) {
+        for (const m of line.matchAll(/`?([a-z0-9-]+)(?:\.md)?#([a-z0-9-]+)`?/g)) {
           anchorMatches.add(`${m[1]}#${m[2]}`);
+        }
+        // 支援同行先寫 file.md 再寫多個 `#anchor`（例：`| foo.md | #a、#b |` 或 `foo.md：#a、#b`）
+        const fileMatch = line.match(/([a-z0-9-]+)\.md/);
+        if (fileMatch) {
+          const slug = fileMatch[1];
+          for (const am of line.matchAll(/#([a-z0-9-]+)/g)) {
+            anchorMatches.add(`${slug}#${am[1]}`);
+          }
         }
       }
     }
