@@ -1,0 +1,5 @@
+- {{older-adult-chronic-disease#summary|慢性病：}}
+- {{older-adult-chronic-disease#summary|衛教數字：}}
+- {{diabetes#summary|診斷（任一項，}}
+- {{hypertension#summary|新指引}}
+- {{chronic-kidney-disease#summary|分期：}}

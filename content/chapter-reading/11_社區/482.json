@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 482,
+  "version": 1,
+  "revision": "rev-482-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6436",
+      "parent": null,
+      "order": 1,
+      "natural_key": "社區心理衛生與健康的意義與特性",
+      "title": "社區心理衛生與健康的意義與特性",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8492",
+      "parent": "t-6436",
+      "order": 1,
+      "natural_key": "社區心理衛生與健康的意義與特性>心理衛生與健康的意義",
+      "title": "心理衛生與健康的意義",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8492-1",
+          "source": "community-mental-health#concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8491",
+      "parent": "t-6436",
+      "order": 2,
+      "natural_key": "社區心理衛生與健康的意義與特性>社區心理衛生工作的特性",
+      "title": "社區心理衛生工作的特性",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8491-1",
+          "source": "community-mental-health#concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8492-1"
+        }
+      ],
+      "practiceIds": [
+        "110-1_PC_034",
+        "111-2_PC_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6437",
+      "parent": null,
+      "order": 2,
+      "natural_key": "社區心理衛生及護理的發展",
+      "title": "社區心理衛生及護理的發展",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8494",
+      "parent": "t-6437",
+      "order": 1,
+      "natural_key": "社區心理衛生及護理的發展>西方社區心理衛生的發展",
+      "title": "西方社區心理衛生的發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8494-1",
+          "source": "community-mental-health#history-west",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8494-2",
+          "source": "community-mental-health#deinstitutionalization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8493",
+      "parent": "t-6437",
+      "order": 2,
+      "natural_key": "社區心理衛生及護理的發展>臺灣社區心理衛生及護理的發展",
+      "title": "臺灣社區心理衛生及護理的發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8493-1",
+          "source": "community-mental-health#history-taiwan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_PC_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6438",
+      "parent": null,
+      "order": 3,
+      "natural_key": "心理健康促進",
+      "title": "心理健康促進",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8495",
+      "parent": "t-6438",
+      "order": 1,
+      "natural_key": "心理健康促進>心理健康促進目的與方法",
+      "title": "心理健康促進目的與方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8495-1",
+          "source": "community-mental-health#prevention-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_PC_004",
+        "108-2_PC_002",
+        "111-1_PC_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8496",
+      "parent": "t-6438",
+      "order": 2,
+      "natural_key": "心理健康促進>社區心理健康促進措施與臺灣實務現況",
+      "title": "社區心理健康促進措施與臺灣實務現況",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8496-1",
+          "source": "community-mental-health#community-mh-center",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8496-2",
+          "source": "depressive-disorder#suicide-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8496-3",
+          "source": "community-mental-health#other-topics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_042",
+        "107-1_PC_071",
+        "110-2_PC_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6439",
+      "parent": null,
+      "order": 4,
+      "natural_key": "精神疾病防治",
+      "title": "精神疾病防治",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8498",
+      "parent": "t-6439",
+      "order": 1,
+      "natural_key": "精神疾病防治>精神疾病防治之目的與策略",
+      "title": "精神疾病防治之目的與策略",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8498-1",
+          "source": "community-mental-health#prevention-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8495-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_030",
+        "106-2_makeup_PC_002",
+        "113-1_PC_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8497",
+      "parent": "t-6439",
+      "order": 2,
+      "natural_key": "精神疾病防治>臺灣精神疾病防治實務現況",
+      "title": "臺灣精神疾病防治實務現況",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8497-1",
+          "source": "community-mental-health#resource-selection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8497-2",
+          "source": "community-mental-health#facilities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8497-3",
+          "source": "community-mental-health#barriers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_031",
+        "109-1_PC_002",
+        "109-1_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6440",
+      "parent": null,
+      "order": 5,
+      "natural_key": "社區心理衛生實證服務模式",
+      "title": "社區心理衛生實證服務模式",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8499",
+      "parent": "t-6440",
+      "order": 1,
+      "natural_key": "社區心理衛生實證服務模式>護理人員於社區心理衛生服務的角色與能力",
+      "title": "護理人員於社區心理衛生服務的角色與能力",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8499-1",
+          "source": "community-mental-health#nursing-roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_032",
+        "109-2_PC_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8500",
+      "parent": "t-6440",
+      "order": 2,
+      "natural_key": "社區心理衛生實證服務模式>實證個案管理服務模式之運用與服務過程",
+      "title": "實證個案管理服務模式之運用與服務過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8500-1",
+          "source": "community-mental-health#case-management-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8500-2",
+          "source": "community-mental-health#recovery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_PC_036",
+        "109-2_PC_035",
+        "109-2_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6441",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8501",
+      "parent": "t-6441",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "6fda60af7100ae65ce67572810b18c6933c3b0aeb14d5cf0691431ecccb8c376"
+}

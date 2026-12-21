@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 484,
+  "version": 1,
+  "revision": "rev-484-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6447",
+      "parent": null,
+      "order": 1,
+      "natural_key": "職業健康護理之目的及意義",
+      "title": "職業健康護理之目的及意義",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8511",
+      "parent": "t-6447",
+      "order": 1,
+      "natural_key": "職業健康護理之目的及意義>職業衛生的定義與目的",
+      "title": "職業衛生的定義與目的",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8511-1",
+          "source": "occupational-health-nursing#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8512",
+      "parent": "t-6447",
+      "order": 2,
+      "natural_key": "職業健康護理之目的及意義>職業衛生與職業健康護理的演進",
+      "title": "職業衛生與職業健康護理的演進",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8512-1",
+          "source": "occupational-health-nursing#health-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_PC_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6448",
+      "parent": null,
+      "order": 2,
+      "natural_key": "職業安全衛生之行政組織、相關法令與諮詢資源",
+      "title": "職業安全衛生之行政組織、相關法令與諮詢資源",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8513",
+      "parent": "t-6448",
+      "order": 1,
+      "natural_key": "職業安全衛生之行政組織、相關法令與諮詢資源>職業安全衛生之行政組織、相關法令與諮詢資源",
+      "title": "職業安全衛生之行政組織、相關法令與諮詢資源",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8513-1",
+          "source": "occupational-health-nursing#administration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8513-2",
+          "source": "occupational-health-nursing#staffing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_068",
+        "107-2_PC_048",
+        "112-2_PC_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6449",
+      "parent": null,
+      "order": 3,
+      "natural_key": "職業或工作相關傷病",
+      "title": "職業或工作相關傷病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8514",
+      "parent": "t-6449",
+      "order": 1,
+      "natural_key": "職業或工作相關傷病>職業病（定義、種類與預防）",
+      "title": "職業病（定義、種類與預防）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8514-1",
+          "source": "occupational-health-nursing#disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_PC_075",
+        "109-2_PC_071",
+        "114-3_PC_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8515",
+      "parent": "t-6449",
+      "order": 2,
+      "natural_key": "職業或工作相關傷病>職業傷害",
+      "title": "職業傷害",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8515-1",
+          "source": "occupational-health-nursing#injury",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_054",
+        "106-1_PC_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6450",
+      "parent": null,
+      "order": 4,
+      "natural_key": "職業健康護理工作內容",
+      "title": "職業健康護理工作內容",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8516",
+      "parent": "t-6450",
+      "order": 1,
+      "natural_key": "職業健康護理工作內容>健康監測與健康檢查",
+      "title": "健康監測與健康檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8516-1",
+          "source": "occupational-health-nursing#health-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_072",
+        "109-2_PC_067",
+        "111-1_PC_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8517",
+      "parent": "t-6450",
+      "order": 2,
+      "natural_key": "職業健康護理工作內容>健康照護與工作現場訪視（物理性、化學性、生物性、人因、心理危害因子）",
+      "title": "健康照護與工作現場訪視（物理性、化學性、生物性、人因、心理危害因子）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8517-1",
+          "source": "occupational-health-nursing#hazards",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_PC_070",
+        "110-2_PC_071",
+        "113-2_PC_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8518",
+      "parent": "t-6450",
+      "order": 3,
+      "natural_key": "職業健康護理工作內容>健康管理活動（職業傷病追蹤、慢性病防治、特殊族群管理）",
+      "title": "健康管理活動（職業傷病追蹤、慢性病防治、特殊族群管理）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8518-1",
+          "source": "occupational-health-nursing#health-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8512-1"
+        },
+        {
+          "readingItemId": "t-8518-2",
+          "source": "occupational-health-nursing#maternal-protection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_073",
+        "115-1_PC_044",
+        "115-2_PC_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8519",
+      "parent": "t-6450",
+      "order": 4,
+      "natural_key": "職業健康護理工作內容>行政管理與工作準則",
+      "title": "行政管理與工作準則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8519-1",
+          "source": "occupational-health-nursing#admin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6451",
+      "parent": null,
+      "order": 5,
+      "natural_key": "職業健康護理人員之角色、功能與展望",
+      "title": "職業健康護理人員之角色、功能與展望",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8520",
+      "parent": "t-6451",
+      "order": 1,
+      "natural_key": "職業健康護理人員之角色、功能與展望>職業健康護理人員之角色、功能與展望",
+      "title": "職業健康護理人員之角色、功能與展望",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8520-1",
+          "source": "occupational-health-nursing#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_073",
+        "112-2_PC_069",
+        "115-3_PC_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6452",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8521",
+      "parent": "t-6452",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "cfab5ee11b1231059f66f57dbb345fbf1b1ad7e3f9420b3954f965d289b66796"
+}

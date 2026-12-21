@@ -4430,7 +4430,7 @@
     "limit": null
   },
   {
-    "qkey": "environmental-food-hygiene#global-issues",
+    "qkey": "environmental-food-hygiene#healthcare-mitigation",
     "tag": null,
     "adm": null,
     "drug": null,
@@ -10362,7 +10362,7 @@
     "limit": null
   },
   {
-    "qkey": "school-health#models",
+    "qkey": "school-health#school-family-community",
     "tag": null,
     "adm": null,
     "drug": null,
@@ -10407,7 +10407,7 @@
     "limit": null
   },
   {
-    "qkey": "school-health#roles",
+    "qkey": "school-health#framework-21c",
     "tag": null,
     "adm": null,
     "drug": null,

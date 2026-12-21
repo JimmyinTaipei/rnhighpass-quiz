@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 480,
+  "version": 1,
+  "revision": "rev-480-1",
+  "status": "review",
+  "sections": [
+    {
+      "key": "t-6425",
+      "parent": null,
+      "order": 1,
+      "natural_key": "慢性病概論",
+      "title": "慢性病概論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8464",
+      "parent": "t-6425",
+      "order": 1,
+      "natural_key": "慢性病概論>慢性病的定義與特性",
+      "title": "慢性病的定義與特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8464-1",
+          "source": "older-adult-chronic-disease#chronic-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_060",
+        "108-1_PC_079",
+        "109-2_PC_077"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8465",
+      "parent": "t-6425",
+      "order": 2,
+      "natural_key": "慢性病概論>慢性病的危險因子",
+      "title": "慢性病的危險因子",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8465-1",
+          "source": "health-promotion#applications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8465-2",
+          "source": "health-promotion#tobacco-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_056",
+        "111-1_PC_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6426",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見慢性病之社區照護",
+      "title": "常見慢性病之社區照護",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8466",
+      "parent": "t-6426",
+      "order": 1,
+      "natural_key": "常見慢性病之社區照護>三高防治衛教總論",
+      "title": "三高防治衛教總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8466-1",
+          "source": "older-adult-chronic-disease#lifestyle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_PC_080",
+        "110-1_PC_054",
+        "112-2_PC_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8467",
+      "parent": "t-6426",
+      "order": 2,
+      "natural_key": "常見慢性病之社區照護>糖尿病與代謝症候群",
+      "title": "糖尿病與代謝症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8467-1",
+          "source": "diabetes#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8467-2",
+          "source": "diabetes#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8467-3",
+          "source": "diabetes#foot-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8467-4",
+          "source": "lipid-profile#metabolic-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_049",
+        "115-1_PC_049",
+        "112-1_PC_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8468",
+      "parent": "t-6426",
+      "order": 3,
+      "natural_key": "常見慢性病之社區照護>慢性腎臟病與高血脂症",
+      "title": "慢性腎臟病與高血脂症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8468-1",
+          "source": "chronic-kidney-disease#nursing-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8468-2",
+          "source": "chronic-kidney-disease#diet",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8468-3",
+          "source": "lipid-profile#targets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_080",
+        "111-2_PC_079",
+        "114-1_PC_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8469",
+      "parent": "t-6426",
+      "order": 4,
+      "natural_key": "常見慢性病之社區照護>高血壓、心血管疾病與腦血管障礙",
+      "title": "高血壓、心血管疾病與腦血管障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8469-1",
+          "source": "hypertension#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8469-2",
+          "source": "hypertension#home-bp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8469-3",
+          "source": "stroke#acute-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8469-4",
+          "source": "coronary-artery-disease#primary-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_PC_077",
+        "113-2_PC_050",
+        "115-2_PC_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8470",
+      "parent": "t-6426",
+      "order": 5,
+      "natural_key": "常見慢性病之社區照護>惡性腫瘤（癌症防治）與肥胖",
+      "title": "惡性腫瘤（癌症防治）與肥胖",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8470-1",
+          "source": "cancer#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8470-2",
+          "source": "hypertension#weight-alcohol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_055",
+        "112-2_PC_078",
+        "115-1_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8471",
+      "parent": "t-6426",
+      "order": 6,
+      "natural_key": "常見慢性病之社區照護>慢性呼吸道疾病（氣喘與COPD）",
+      "title": "慢性呼吸道疾病（氣喘與COPD）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8471-1",
+          "source": "asthma#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8471-2",
+          "source": "copd#nursing-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_PC_077",
+        "114-1_PC_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8472",
+      "parent": "t-6426",
+      "order": 7,
+      "natural_key": "常見慢性病之社區照護>痛風與高尿酸血症",
+      "title": "痛風與高尿酸血症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8472-1",
+          "source": "gout-drugs#uric-acid-stones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8472-2",
+          "source": "older-adult-chronic-disease#lifestyle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8466-1"
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_076"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6427",
+      "parent": null,
+      "order": 3,
+      "natural_key": "慢性病防治政策與社區衛生護理角色",
+      "title": "慢性病防治政策與社區衛生護理角色",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8473",
+      "parent": "t-6427",
+      "order": 1,
+      "natural_key": "慢性病防治政策與社區衛生護理角色>慢性病的防治流程與重點",
+      "title": "慢性病的防治流程與重點",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8473-1",
+          "source": "older-adult-chronic-disease#chronic-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8464-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_077",
+        "106-2_PC_075",
+        "111-1_PC_080"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8474",
+      "parent": "t-6427",
+      "order": 2,
+      "natural_key": "慢性病防治政策與社區衛生護理角色>社區衛生護理人員對慢性病患的護理重點",
+      "title": "社區衛生護理人員對慢性病患的護理重點",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8474-1",
+          "source": "older-adult-chronic-disease#chronic-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8464-1"
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_080",
+        "114-3_PC_050"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "02b9297b84ded24ccf0fb73f06e23e4ee2f1b7abbb56c2577e813c0c5daac9b2"
+}

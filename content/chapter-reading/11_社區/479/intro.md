@@ -1,0 +1,5 @@
+- {{older-adult-chronic-disease#summary|正常老化：}}
+- {{older-adult-chronic-disease#summary|衰弱}}
+- {{older-adult-chronic-disease#summary|Fried}}
+- {{older-adult-chronic-disease#summary|SOF}}
+- {{older-adult-chronic-disease#summary|ICOPE}}

@@ -258,6 +258,26 @@ references:
 
 ::questions{ids="108-1_PC_042"}
 
+### 成本效益分析與成本效果分析 {#economic-evaluation}
+
+健康照護資源有限，制定衛生政策與介入方案前須進行經濟評估，比較**投入成本**與**產出效益**（詳見 [[nursing-cost-analysis#cost-control]]）：
+
+:::table{#kb-national-health-insurance-economic-evaluation-1a2b3c4d title="全民健康保險與健康照護經濟｜經濟評估方法比較：方法／效果衡量單位／適用情境"}
+
+| 方法 | 效果衡量單位 | 適用情境 |
+|---|---|---|
+| **成本效益分析**（CBA，cost-benefit analysis） | **貨幣單位**（如新臺幣金額） | 比較目標不同的方案（例如興建公園 vs. 癌症篩檢），判斷淨效益是否大於零 |
+| **成本效果分析**（CEA，cost-effectiveness analysis） | **自然健康單位**（如挽救人命數、避免住院天數、血壓下降 mmHg） | 比較目標相同的方案（例如兩種不同篩檢工具），評估單位健康成效需花費多少成本 |
+| **成本效用分析**（CUA，cost-utility analysis） | **品質調整生命年**（QALY，quality-adjusted life year）等 | 同時考量存活時間與生活品質，常用於慢性病或新藥納入給付評估 |
+
+:::
+
+1. 判斷關鍵字
+   1. 效果**換算成金錢**比較 → **成本效益分析(CBA)**
+   2. 效果用**健康結果**（人命、病例數、生理指標）比較 → **成本效果分析(CEA)**
+   3. 效果同時納入**生活品質與存活年數(QALY)** → **成本效用分析(CUA)**
+2. 成本最小化分析（CMA，cost-minimization analysis）：當兩種方案**效果完全相同**時，直接比較何者成本最低
+
 ### 健保的挑戰 {#challenges}
 
 - 人口老化、重大傷病與新科技使費用上升 → 由健保會依「量出為入、收支連動」定期微調費率

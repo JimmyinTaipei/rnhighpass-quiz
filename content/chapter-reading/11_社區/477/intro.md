@@ -1,0 +1,5 @@
+- {{family-nursing#summary|家庭類型：}}
+- {{family-nursing#summary|Duvall}}
+- {{family-nursing#summary|APGAR：}}
+- {{family-nursing#summary|工具：}}
+- {{family-nursing#summary|家庭護理：}}

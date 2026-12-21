@@ -1,0 +1,5 @@
+- {{long-term-care#summary|定義：}}
+- {{long-term-care#summary|服務方式（長照服務法第 9 條）：}}
+- {{long-term-care-services#summary|四包錢（給付辦法第 7 條）：}}
+- {{long-term-care-services#summary|ABC：}}
+- {{home-care-discharge-planning#summary|出院準備：}}

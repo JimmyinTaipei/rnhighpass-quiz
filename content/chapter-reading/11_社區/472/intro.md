@@ -1,0 +1,5 @@
+- {{community-health-nursing-intro#summary|特性：}}
+- {{community-health-nursing-intro#summary|角色判斷關鍵字：}}
+- {{health-administration-system#summary|職掌口訣：}}
+- {{national-health-insurance#summary|性質：}}
+- {{health-equity#summary|SDGs 第 3 項}}

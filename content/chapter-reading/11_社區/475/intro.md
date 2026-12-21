@@ -1,0 +1,5 @@
+- {{health-promotion#summary|健康促進 vs 疾病預防：}}
+- {{health-promotion#summary|渥太華憲章(1986)五大行動綱領：}}
+- {{health-promotion#summary|健康信念模式：}}
+- {{health-promotion#summary|跨理論模式：}}
+- {{health-education#summary|依目的選方法：}}
