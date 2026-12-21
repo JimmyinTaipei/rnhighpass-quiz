@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "06_行政",
   "chapterId": 407,
-  "version": 2,
-  "revision": "rev-407-2",
+  "version": 3,
+  "revision": "rev-407-3",
   "status": "approved",
-  "sourceDigest": "41074049e4c14564525f5c6c4ae554b5ff803cd518ef18ee4100efe11d0da51f",
+  "sourceDigest": "f222a002aa4cd72b14b675124dc135ce5faa10ca5c89b9f8ae01ec8981d2b8e4",
   "intro": "407/intro.md",
   "sections": [
     {
@@ -77,13 +77,6 @@
       "title": "情勢理論（權變理論、情境領導理論、路徑—目標理論）",
       "coverage": "primary",
       "items": [
-        {
-          "readingItemId": "leadership-situational",
-          "source": "leadership-theories#situational",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
         {
           "readingItemId": "leadership-hersey",
           "source": "leadership-theories#hersey",

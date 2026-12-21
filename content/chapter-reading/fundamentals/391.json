@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 391,
-  "version": 2,
-  "revision": "rev-391-2",
+  "version": 3,
+  "revision": "rev-391-3",
   "status": "review",
-  "sourceDigest": "ca8bbd58c6cde706d3c95e907df8618d8dbf9e2c33aa56725427658fbf839b80",
+  "sourceDigest": "29faa9c7ec0a687c5f879d76bd9ea529dc78d75ba03ba9e3b6655b96512eb449",
   "intro": "391/intro.md",
   "sections": [
     {
@@ -29,7 +29,7 @@
       "items": [
         {
           "readingItemId": "pain-assessment",
-          "source": "pain-management#assessment",
+          "source": "pain-management#assessment-principles",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
