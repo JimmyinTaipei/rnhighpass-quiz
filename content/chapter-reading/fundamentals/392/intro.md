@@ -1,0 +1,5 @@
+- {{activity-immobility#summary|依肌力選運動}}
+- {{activity-immobility#summary|等長運動}}
+- {{activity-immobility#summary|拐杖}}
+- {{activity-immobility#summary|長期臥床的影響}}
+- {{pressure-injury#summary|Braden 量表}}

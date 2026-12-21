@@ -4,7 +4,9 @@
   "chapterId": 394,
   "version": 1,
   "revision": "rev-394-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "d9ebe7b5416b65669efc125f2e2a31fd57e228515ebc9ff1e77ca439e6f87b84",
+  "intro": "394/intro.md",
   "sections": [
     {
       "key": "t-6019",
@@ -13,43 +15,7 @@
       "natural_key": "體溫",
       "title": "體溫",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6019-1",
-          "source": "body-temperature#regulation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6019-2",
-          "source": "body-temperature#factors",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6019-3",
-          "source": "body-temperature#measurement",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6019-4",
-          "source": "body-temperature#fever",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6019-5",
-          "source": "body-temperature#hypothermia",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -59,17 +25,56 @@
       "order": 1,
       "natural_key": "體溫>正常與異常體溫",
       "title": "正常與異常體溫",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7334-1",
+          "readingItemId": "fever",
+          "source": "body-temperature#fever",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "fever-stages",
+          "source": "body-temperature#fever-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "fever-patterns",
+          "source": "body-temperature#fever-patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "fever-care",
+          "source": "body-temperature#fever-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "heat-illness",
+          "source": "body-temperature#heat-illness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "hypothermia",
           "source": "body-temperature#hypothermia",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6019-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_036",
+        "107-2_FA_038",
+        "114-2_FA_023"
+      ],
       "extensions": []
     },
     {
@@ -78,17 +83,21 @@
       "order": 2,
       "natural_key": "體溫>影響體溫的因素",
       "title": "影響體溫的因素",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7335-1",
+          "readingItemId": "temp-factors",
           "source": "body-temperature#factors",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6019-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-2_FA_037",
+        "114-2_FA_025",
+        "115-3_FA_025"
+      ],
       "extensions": []
     },
     {
@@ -97,17 +106,28 @@
       "order": 3,
       "natural_key": "體溫>體溫的調節",
       "title": "體溫的調節",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7336-1",
+          "readingItemId": "temp-regulation",
           "source": "body-temperature#regulation",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6019-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "heat-loss",
+          "source": "body-temperature#heat-loss",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_004",
+        "108-2_FA_033",
+        "110-1_FA_039"
+      ],
       "extensions": []
     },
     {
@@ -116,17 +136,21 @@
       "order": 4,
       "natural_key": "體溫>測量體溫的方法及儀器",
       "title": "測量體溫的方法及儀器",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7337-1",
+          "readingItemId": "temp-measurement",
           "source": "body-temperature#measurement",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6019-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_042",
+        "109-1_FA_037",
+        "115-3_FA_026"
+      ],
       "extensions": []
     },
     {
@@ -136,15 +160,7 @@
       "natural_key": "脈搏",
       "title": "脈搏",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6020-1",
-          "source": "pulse-blood-pressure#pulse",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -157,14 +173,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7338-1",
+          "readingItemId": "pulse-characteristics",
+          "source": "pulse-blood-pressure#pulse-characteristics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "abnormal-pulse",
           "source": "pulse-blood-pressure#abnormal-pulse",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_039",
+        "107-1_FA_041",
+        "111-2_FA_040"
+      ],
       "extensions": []
     },
     {
@@ -176,14 +203,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7339-1",
+          "readingItemId": "pulse-sites",
+          "source": "pulse-blood-pressure#pulse-sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pulse-technique",
           "source": "pulse-blood-pressure#pulse-technique",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_041",
+        "112-2_FA_041",
+        "115-1_FA_024"
+      ],
       "extensions": []
     },
     {
@@ -193,29 +231,7 @@
       "natural_key": "呼吸",
       "title": "呼吸",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6021-1",
-          "source": "respiratory-assessment#measurement",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6021-2",
-          "source": "respiratory-assessment#factors",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6021-3",
-          "source": "respiratory-assessment#patterns",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -225,17 +241,28 @@
       "order": 1,
       "natural_key": "呼吸>呼吸作用與特性",
       "title": "呼吸作用與特性",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7340-1",
+          "readingItemId": "resp-factors",
+          "source": "respiratory-assessment#factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "resp-patterns",
           "source": "respiratory-assessment#patterns",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6021-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_037",
+        "112-2_FA_039",
+        "113-1_FA_026"
+      ],
       "extensions": []
     },
     {
@@ -244,17 +271,20 @@
       "order": 2,
       "natural_key": "呼吸>呼吸的測量",
       "title": "呼吸的測量",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7341-1",
+          "readingItemId": "resp-measurement",
           "source": "respiratory-assessment#measurement",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6021-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-3_FA_023",
+        "114-3_FA_026"
+      ],
       "extensions": []
     },
     {
@@ -264,15 +294,7 @@
       "natural_key": "血壓",
       "title": "血壓",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6023-1",
-          "source": "pulse-blood-pressure#blood-pressure",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -285,15 +307,28 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7345-1",
-          "source": "hypertension#influencing-factors",
+          "readingItemId": "bp-basics",
+          "source": "pulse-blood-pressure#bp-basics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "bp-factors",
+          "source": "pulse-blood-pressure#bp-factors",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "106-1_FA_042",
+        "106-2_FA_040",
+        "113-3_FA_024"
+      ],
+      "extensions": [
+        "hypertension#influencing-factors"
+      ]
     },
     {
       "key": "t-7346",
@@ -304,14 +339,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7346-1",
+          "readingItemId": "bp-equipment",
+          "source": "pulse-blood-pressure#bp-equipment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "bp-steps",
           "source": "pulse-blood-pressure#bp-steps",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_045",
+        "109-2_FA_040",
+        "111-2_FA_042"
+      ],
       "extensions": []
     },
     {
@@ -323,14 +369,16 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7347-1",
+          "readingItemId": "bp-errors",
           "source": "pulse-blood-pressure#bp-errors",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_039"
+      ],
       "extensions": []
     },
     {
@@ -340,50 +388,7 @@
       "natural_key": "氧氣治療與呼吸道清潔技術",
       "title": "氧氣治療與呼吸道清潔技術",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6022-1",
-          "source": "oxygen-therapy#devices",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6022-2",
-          "source": "oxygen-therapy#steps",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6022-3",
-          "source": "oxygen-therapy#precautions",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6022-4",
-          "source": "airway-clearance#aerosol",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6022-5",
-          "source": "airway-clearance#chest-physiotherapy",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6022-6",
-          "source": "airway-clearance#suctioning",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -396,14 +401,46 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7342-1",
+          "readingItemId": "o2-indications",
+          "source": "oxygen-therapy#indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "o2-devices",
+          "source": "oxygen-therapy#devices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "o2-steps",
+          "source": "oxygen-therapy#steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "o2-precautions",
+          "source": "oxygen-therapy#precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "o2-complications",
           "source": "oxygen-therapy#complications",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-1_MS_035",
+        "110-1_MS_054",
+        "105-1_MS_056"
+      ],
       "extensions": []
     },
     {
@@ -415,14 +452,60 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7343-1",
+          "readingItemId": "chest-pt",
+          "source": "airway-clearance#chest-physiotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "postural-drainage",
+          "source": "airway-clearance#postural-drainage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "percussion-vibration",
+          "source": "airway-clearance#percussion-vibration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "suction-indications",
+          "source": "airway-clearance#suction-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "suction-equipment",
+          "source": "airway-clearance#suction-equipment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "suction-steps",
           "source": "airway-clearance#suction-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "suction-complications",
+          "source": "airway-clearance#suction-complications",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-3_MS_036",
+        "113-2_OP_038",
+        "108-2_OP_069"
+      ],
       "extensions": []
     },
     {
@@ -431,17 +514,19 @@
       "order": 3,
       "natural_key": "氧氣治療與呼吸道清潔技術>噴霧治療",
       "title": "噴霧治療",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7344-1",
+          "readingItemId": "aerosol",
           "source": "airway-clearance#aerosol",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6022-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_059"
+      ],
       "extensions": []
     },
     {

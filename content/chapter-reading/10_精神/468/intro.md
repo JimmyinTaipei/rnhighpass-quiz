@@ -1,0 +1,5 @@
+- {{somatic-dissociative-disorders#summary|身體症狀障礙症：}}
+- {{somatic-dissociative-disorders#summary|轉化症（功能性神經症狀障礙症）：}}
+- {{somatic-dissociative-disorders#summary|原始收穫：}}
+- {{somatic-dissociative-disorders#summary|護理：}}
+- {{somatic-dissociative-disorders#summary|解離症：}}

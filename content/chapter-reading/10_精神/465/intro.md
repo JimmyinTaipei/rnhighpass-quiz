@@ -1,0 +1,5 @@
+- {{schizophrenia#summary|思覺失調症以}}
+- {{schizophrenia#summary|與多巴胺}}
+- {{schizophrenia#summary|正性：}}
+- {{schizophrenia#summary|治療以}}
+- {{schizophrenia#summary|暴力處理：}}

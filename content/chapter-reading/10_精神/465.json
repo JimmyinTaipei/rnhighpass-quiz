@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 465,
+  "version": 1,
+  "revision": "rev-465-1",
+  "status": "review",
+  "sourceDigest": "be2bf03c3cc97b35d43874d5aa4098a4312df3c6e9ba191e7e66b1e2f6cc6b08",
+  "intro": "465/intro.md",
+  "sections": [
+    {
+      "key": "t-6350",
+      "parent": null,
+      "order": 1,
+      "natural_key": "思覺失調症",
+      "title": "思覺失調症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8266",
+      "parent": "t-6350",
+      "order": 1,
+      "natural_key": "思覺失調症>病程分期、診斷與疾病分類",
+      "title": "病程分期、診斷與疾病分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8266-1",
+          "source": "schizophrenia#course",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8266-2",
+          "source": "schizophrenia#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8266-3",
+          "source": "schizophrenia#spectrum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_009",
+        "113-3_PC_009",
+        "112-1_PC_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8267",
+      "parent": "t-6350",
+      "order": 2,
+      "natural_key": "思覺失調症>陽性症狀與陰性症狀",
+      "title": "陽性症狀與陰性症狀",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8267-1",
+          "source": "schizophrenia#symptom-domains",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_010",
+        "114-2_PC_013",
+        "113-3_PC_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8268",
+      "parent": "t-6350",
+      "order": 3,
+      "natural_key": "思覺失調症>病因：遺傳、生化與心理社會因素",
+      "title": "病因：遺傳、生化與心理社會因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8268-1",
+          "source": "schizophrenia#etiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_012",
+        "115-1_PC_009",
+        "114-2_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8269",
+      "parent": "t-6350",
+      "order": 4,
+      "natural_key": "思覺失調症>治療原則及預後",
+      "title": "治療原則及預後",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8269-1",
+          "source": "schizophrenia#prognosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8269-2",
+          "source": "schizophrenia#drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_013",
+        "112-2_PC_021",
+        "106-1_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6351",
+      "parent": null,
+      "order": 2,
+      "natural_key": "情感思覺失調症",
+      "title": "情感思覺失調症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8270",
+      "parent": "t-6351",
+      "order": 1,
+      "natural_key": "情感思覺失調症>臨床特徵與診斷",
+      "title": "臨床特徵與診斷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8270-1",
+          "source": "schizophrenia#spectrum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8266-3"
+        },
+        {
+          "readingItemId": "t-8270-2",
+          "source": "bipolar-disorder#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8271",
+      "parent": "t-6351",
+      "order": 2,
+      "natural_key": "情感思覺失調症>病因與治療原則",
+      "title": "病因與治療原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8271-1",
+          "source": "schizophrenia#schizoaffective-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6352",
+      "parent": null,
+      "order": 3,
+      "natural_key": "妄想症",
+      "title": "妄想症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8272",
+      "parent": "t-6352",
+      "order": 1,
+      "natural_key": "妄想症>妄想類型與臨床表徵",
+      "title": "妄想類型與臨床表徵",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8272-1",
+          "source": "schizophrenia#delusional-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8272-2",
+          "source": "schizophrenia#delusions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_002",
+        "114-3_PC_022",
+        "114-2_PC_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8273",
+      "parent": "t-6352",
+      "order": 2,
+      "natural_key": "妄想症>病因與治療原則",
+      "title": "病因與治療原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8273-1",
+          "source": "schizophrenia#delusional-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8272-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6353",
+      "parent": null,
+      "order": 4,
+      "natural_key": "護理處置",
+      "title": "護理處置",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8274",
+      "parent": "t-6353",
+      "order": 1,
+      "natural_key": "護理處置>情緒層面：建立信任關係、幻聽處理、妄想處理",
+      "title": "情緒層面：建立信任關係、幻聽處理、妄想處理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8274-1",
+          "source": "schizophrenia#nursing-priorities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8274-2",
+          "source": "schizophrenia#nursing-hallucination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8274-3",
+          "source": "schizophrenia#nursing-delusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_011",
+        "115-2_PC_008",
+        "115-1_PC_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8275",
+      "parent": "t-6353",
+      "order": 2,
+      "natural_key": "護理處置>社會層面：協助克服退化行為與出院計畫",
+      "title": "社會層面：協助克服退化行為與出院計畫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8275-1",
+          "source": "schizophrenia#nursing-negative",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8275-2",
+          "source": "schizophrenia#nursing-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_009",
+        "115-2_PC_001",
+        "115-1_PC_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8276",
+      "parent": "t-6353",
+      "order": 3,
+      "natural_key": "護理處置>身體層面照護",
+      "title": "身體層面照護",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8276-1",
+          "source": "schizophrenia#nursing-negative",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8275-1"
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_009",
+        "110-2_PC_014",
+        "109-2_PC_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8277",
+      "parent": "t-6353",
+      "order": 4,
+      "natural_key": "護理處置>智能層面：增進或重建病人自尊與自我價值感",
+      "title": "智能層面：增進或重建病人自尊與自我價值感",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8277-1",
+          "source": "schizophrenia#nursing-self-esteem",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_PC_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6354",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8278",
+      "parent": "t-6354",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "114-1_PC_003"
+      ],
+      "extensions": []
+    }
+  ]
+}

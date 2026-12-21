@@ -4,7 +4,9 @@
   "chapterId": 397,
   "version": 1,
   "revision": "rev-397-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "700c85fe09e400ed76caf8b9b2d838c96d28375c0a07b3ee10a18126fc6b004d",
+  "intro": "397/intro.md",
   "sections": [
     {
       "key": "t-6034",
@@ -13,22 +15,7 @@
       "natural_key": "藥物治療基本概述",
       "title": "藥物治療基本概述",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6034-1",
-          "source": "medication-administration-principles#drug-basics",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6034-2",
-          "source": "pharmacokinetics-pharmacodynamics#pharmacokinetics",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -41,14 +28,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7369-1",
+          "readingItemId": "drug-names",
+          "source": "medication-administration-principles#drug-names",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dosage-forms",
           "source": "medication-administration-principles#dosage-forms",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_FA_021",
+        "114-1_FA_012",
+        "115-1_FA_012"
+      ],
       "extensions": []
     },
     {
@@ -60,14 +58,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7370-1",
+          "readingItemId": "drug-effects",
           "source": "medication-administration-principles#drug-effects",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_FA_019",
+        "106-2_makeup_FA_017",
+        "111-2_FA_020"
+      ],
       "extensions": []
     },
     {
@@ -79,8 +81,31 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7371-1",
+          "readingItemId": "dose-factors",
           "source": "medication-administration-principles#dose-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_FA_015",
+        "108-1_FA_027",
+        "112-2_FA_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7372",
+      "parent": "t-6034",
+      "order": 4,
+      "natural_key": "藥物治療基本概述>給藥之目的",
+      "title": "給藥之目的",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "medication-purposes",
+          "source": "medication-administration-principles#purposes",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -90,30 +115,40 @@
       "extensions": []
     },
     {
-      "key": "t-7372",
-      "parent": "t-6034",
-      "order": 4,
-      "natural_key": "藥物治療基本概述>給藥之目的",
-      "title": "給藥之目的",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
       "key": "t-7373",
       "parent": "t-6034",
       "order": 5,
       "natural_key": "藥物治療基本概述>藥物動力學（吸收、分布、代謝、排除）",
       "title": "藥物動力學（吸收、分布、代謝、排除）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7373-1",
-          "source": "pharmacokinetics-pharmacodynamics#pharmacokinetics",
+          "readingItemId": "pk-absorption",
+          "source": "pharmacokinetics-pharmacodynamics#absorption",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6034-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pk-distribution",
+          "source": "pharmacokinetics-pharmacodynamics#distribution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pk-metabolism",
+          "source": "pharmacokinetics-pharmacodynamics#metabolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pk-elimination",
+          "source": "pharmacokinetics-pharmacodynamics#elimination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
@@ -126,15 +161,7 @@
       "natural_key": "給藥的護理過程",
       "title": "給藥的護理過程",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6033-1",
-          "source": "medication-administration-principles#nursing-process",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -144,17 +171,21 @@
       "order": 1,
       "natural_key": "給藥的護理過程>給藥的護理過程",
       "title": "給藥的護理過程",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7368-1",
+          "readingItemId": "med-nursing-process",
           "source": "medication-administration-principles#nursing-process",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6033-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_021",
+        "107-2_FA_020",
+        "112-3_FA_008"
+      ],
       "extensions": []
     },
     {
@@ -164,36 +195,7 @@
       "natural_key": "給藥醫囑介紹及給藥原則",
       "title": "給藥醫囑介紹及給藥原則",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6037-1",
-          "source": "medication-administration-principles#orders",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6037-2",
-          "source": "medication-administration-principles#three-reads-five-rights",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6037-3",
-          "source": "medication-administration-principles#dose-calculation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6037-4",
-          "source": "medication-administration-principles#safety-role",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -203,17 +205,35 @@
       "order": 1,
       "natural_key": "給藥醫囑介紹及給藥原則>給藥醫囑的核對與原則（三讀五對）",
       "title": "給藥醫囑的核對與原則（三讀五對）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7382-1",
+          "readingItemId": "med-three-reads",
+          "source": "medication-administration-principles#three-reads",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "med-five-rights",
+          "source": "medication-administration-principles#five-rights",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dose-calculation",
           "source": "medication-administration-principles#dose-calculation",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6037-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_FA_017",
+        "111-1_FA_021",
+        "112-1_FA_015"
+      ],
       "extensions": []
     },
     {
@@ -222,17 +242,35 @@
       "order": 2,
       "natural_key": "給藥醫囑介紹及給藥原則>藥物名稱與常見給藥醫囑縮寫或符號",
       "title": "藥物名稱與常見給藥醫囑縮寫或符號",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7383-1",
-          "source": "medication-administration-principles#dose-calculation",
+          "readingItemId": "order-types",
+          "source": "medication-administration-principles#order-types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6037-3"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "med-abbreviations",
+          "source": "medication-administration-principles#abbreviations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "med-schedule",
+          "source": "medication-administration-principles#schedule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_011",
+        "112-1_FA_019",
+        "115-1_FA_010"
+      ],
       "extensions": []
     },
     {
@@ -241,17 +279,21 @@
       "order": 3,
       "natural_key": "給藥醫囑介紹及給藥原則>給藥安全與護理人員角色職責",
       "title": "給藥安全與護理人員角色職責",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7384-1",
+          "readingItemId": "safety-role",
           "source": "medication-administration-principles#safety-role",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6037-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_018",
+        "107-1_FA_016",
+        "110-1_FA_021"
+      ],
       "extensions": []
     },
     {
@@ -261,15 +303,7 @@
       "natural_key": "給藥系統與藥物管理",
       "title": "給藥系統與藥物管理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6036-1",
-          "source": "medication-administration-principles#systems-storage",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -282,14 +316,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7378-1",
+          "readingItemId": "med-bcma",
+          "source": "medication-administration-principles#bcma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "dispensing-systems",
           "source": "medication-administration-principles#dispensing-systems",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_FA_015",
+        "112-1_FA_016",
+        "113-3_FA_011"
+      ],
       "extensions": []
     },
     {
@@ -301,14 +346,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7379-1",
+          "readingItemId": "med-storage",
           "source": "medication-administration-principles#storage",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_FA_020",
+        "109-2_FA_020",
+        "111-2_FA_017"
+      ],
       "extensions": []
     },
     {
@@ -320,14 +369,17 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7380-1",
+          "readingItemId": "high-alert-controlled",
           "source": "medication-administration-principles#high-alert-controlled",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_MS_021",
+        "106-1_MS_034"
+      ],
       "extensions": []
     },
     {
@@ -339,11 +391,11 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7381-1",
+          "readingItemId": "dispensing-systems-ref",
           "source": "medication-administration-principles#dispensing-systems",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7378-1"
+          "sharedAt": "dispensing-systems"
         }
       ],
       "practiceIds": [],
@@ -356,85 +408,7 @@
       "natural_key": "給藥途徑",
       "title": "給藥途徑",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6035-1",
-          "source": "non-parenteral-medication#oral",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-2",
-          "source": "non-parenteral-medication#suppository",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-3",
-          "source": "non-parenteral-medication#inhalation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-4",
-          "source": "non-parenteral-medication#instillation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-5",
-          "source": "non-parenteral-medication#transdermal",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-6",
-          "source": "injections#principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-7",
-          "source": "injections#comparison",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-8",
-          "source": "injections#intramuscular",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-9",
-          "source": "injections#subcutaneous",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-10",
-          "source": "injections#intradermal",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6035-11",
-          "source": "injections#intravenous",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -444,17 +418,56 @@
       "order": 1,
       "natural_key": "給藥途徑>吸入法、滴入給藥與經皮給藥系統",
       "title": "吸入法、滴入給藥與經皮給藥系統",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7374-1",
-          "source": "non-parenteral-medication#suppository",
+          "readingItemId": "inhalation",
+          "source": "non-parenteral-medication#inhalation",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6035-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "instillation",
+          "source": "non-parenteral-medication#instillation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "eye-drops",
+          "source": "non-parenteral-medication#eye",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "ear-drops",
+          "source": "non-parenteral-medication#ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "nose-drops",
+          "source": "non-parenteral-medication#nose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "transdermal",
+          "source": "non-parenteral-medication#transdermal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_FA_022",
+        "111-1_FA_017",
+        "114-3_FA_012"
+      ],
       "extensions": []
     },
     {
@@ -463,17 +476,70 @@
       "order": 2,
       "natural_key": "給藥途徑>注射給藥（肌肉、皮下、皮內、靜脈注射）",
       "title": "注射給藥（肌肉、皮下、皮內、靜脈注射）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7375-1",
+          "readingItemId": "inj-principles",
+          "source": "injections#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "inj-comparison",
+          "source": "injections#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "im-sites",
+          "source": "injections#im-sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "im-steps",
+          "source": "injections#im-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "im-ztrack",
+          "source": "injections#z-track",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "sc-injection",
           "source": "injections#subcutaneous",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6035-9"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "id-injection",
+          "source": "injections#intradermal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-push",
+          "source": "injections#intravenous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_FA_021",
+        "110-2_FA_003",
+        "115-3_FA_011"
+      ],
       "extensions": []
     },
     {
@@ -485,14 +551,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7376-1",
+          "readingItemId": "rectal-supp",
           "source": "non-parenteral-medication#rectal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "vaginal-supp",
+          "source": "non-parenteral-medication#vaginal",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_FA_022",
+        "110-1_FA_017",
+        "112-3_FA_010"
+      ],
       "extensions": []
     },
     {
@@ -501,17 +578,35 @@
       "order": 4,
       "natural_key": "給藥途徑>口服給藥",
       "title": "口服給藥",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7377-1",
+          "readingItemId": "oral-med",
           "source": "non-parenteral-medication#oral",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6035-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pediatric-oral",
+          "source": "non-parenteral-medication#pediatric-oral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "ng-tube-med",
+          "source": "non-parenteral-medication#ng-tube-medication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_017",
+        "106-1_FA_019",
+        "113-3_FA_012"
+      ],
       "extensions": []
     },
     {

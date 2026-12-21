@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 461,
+  "version": 1,
+  "revision": "rev-461-1",
+  "status": "review",
+  "intro": "461/intro.md",
+  "sections": [
+    {
+      "key": "t-6327",
+      "parent": null,
+      "order": 1,
+      "natural_key": "精神狀態評估",
+      "title": "精神狀態評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8192",
+      "parent": "t-6327",
+      "order": 1,
+      "natural_key": "精神狀態評估>評估項目：動作行為、意識認知與智能狀態",
+      "title": "評估項目：動作行為、意識認知與智能狀態",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8192-1",
+          "source": "schizophrenia#mental-status",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_MS_001",
+        "110-2_PC_005",
+        "106-1_PC_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8193",
+      "parent": "t-6327",
+      "order": 2,
+      "natural_key": "精神狀態評估>會談與病史收集",
+      "title": "會談與病史收集",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8193-1",
+          "source": "observation-communication#interview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8194",
+      "parent": "t-6327",
+      "order": 3,
+      "natural_key": "精神狀態評估>心理測驗",
+      "title": "心理測驗",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8194-1",
+          "source": "schizophrenia#psychological-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_PC_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8195",
+      "parent": "t-6327",
+      "order": 4,
+      "natural_key": "精神狀態評估>評估項目：外觀、言語、情感狀態",
+      "title": "評估項目：外觀、言語、情感狀態",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8195-1",
+          "source": "schizophrenia#mental-status",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8192-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8196",
+      "parent": "t-6327",
+      "order": 5,
+      "natural_key": "精神狀態評估>評估項目：思考過程與內容、知覺",
+      "title": "評估項目：思考過程與內容、知覺",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8196-1",
+          "source": "schizophrenia#mental-status",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8192-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6331",
+      "parent": null,
+      "order": 2,
+      "natural_key": "精神疾病的臨床症狀",
+      "title": "精神疾病的臨床症狀",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8207",
+      "parent": "t-6331",
+      "order": 1,
+      "natural_key": "精神疾病的臨床症狀>思考障礙與知覺障礙",
+      "title": "思考障礙與知覺障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8207-1",
+          "source": "schizophrenia#perception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8207-2",
+          "source": "schizophrenia#delusions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8207-3",
+          "source": "schizophrenia#thought-form",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_005",
+        "113-3_PC_005",
+        "112-2_PC_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8208",
+      "parent": "t-6331",
+      "order": 2,
+      "natural_key": "精神疾病的臨床症狀>記憶障礙與智能障礙",
+      "title": "記憶障礙與智能障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8208-1",
+          "source": "schizophrenia#memory-cognition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_PC_010",
+        "105-2_PC_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8209",
+      "parent": "t-6331",
+      "order": 3,
+      "natural_key": "精神疾病的臨床症狀>病識感",
+      "title": "病識感",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8209-1",
+          "source": "schizophrenia#insight",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8210",
+      "parent": "t-6331",
+      "order": 4,
+      "natural_key": "精神疾病的臨床症狀>情緒障礙與行為障礙",
+      "title": "情緒障礙與行為障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8210-1",
+          "source": "schizophrenia#affect-behavior",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_008",
+        "105-1_PC_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6328",
+      "parent": null,
+      "order": 3,
+      "natural_key": "精神科護理評估",
+      "title": "精神科護理評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8197",
+      "parent": "t-6328",
+      "order": 1,
+      "natural_key": "精神科護理評估>智能層面與社會層面",
+      "title": "智能層面與社會層面",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8197-1",
+          "source": "schizophrenia#holistic-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_PC_006",
+        "105-1_PC_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8198",
+      "parent": "t-6328",
+      "order": 2,
+      "natural_key": "精神科護理評估>生理層面與心理層面",
+      "title": "生理層面與心理層面",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8198-1",
+          "source": "schizophrenia#holistic-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8197-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8199",
+      "parent": "t-6328",
+      "order": 3,
+      "natural_key": "精神科護理評估>靈性層面",
+      "title": "靈性層面",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8199-1",
+          "source": "schizophrenia#holistic-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8197-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6329",
+      "parent": null,
+      "order": 4,
+      "natural_key": "精神疾病的診斷與分類",
+      "title": "精神疾病的診斷與分類",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8200",
+      "parent": "t-6329",
+      "order": 1,
+      "natural_key": "精神疾病的診斷與分類>精神疾病的醫學診斷與分類",
+      "title": "精神疾病的醫學診斷與分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8200-1",
+          "source": "schizophrenia#dsm5-classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8200-2",
+          "source": "schizophrenia#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8200-3",
+          "source": "schizophrenia#spectrum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_005",
+        "115-2_PC_009",
+        "114-1_PC_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8201",
+      "parent": "t-6329",
+      "order": 2,
+      "natural_key": "精神疾病的診斷與分類>精神科護理診斷",
+      "title": "精神科護理診斷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8201-1",
+          "source": "schizophrenia#psychiatric-nursing-diagnoses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8201-2",
+          "source": "nursing-process#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6330",
+      "parent": null,
+      "order": 5,
+      "natural_key": "精神疾病的相關因素與致病理論",
+      "title": "精神疾病的相關因素與致病理論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8202",
+      "parent": "t-6330",
+      "order": 1,
+      "natural_key": "精神疾病的相關因素與致病理論>精神動力取向與人際關係取向",
+      "title": "精神動力取向與人際關係取向",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8202-1",
+          "source": "psychodynamic-theories#freud",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8202-2",
+          "source": "psychodynamic-theories#defense-mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8202-3",
+          "source": "psychodynamic-theories#sullivan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_007",
+        "114-3_PC_008",
+        "114-1_PC_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8203",
+      "parent": "t-6330",
+      "order": 2,
+      "natural_key": "精神疾病的相關因素與致病理論>生物因素、心理因素與社會文化因素",
+      "title": "生物因素、心理因素與社會文化因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8203-1",
+          "source": "neurotransmitters-psychiatry#dopamine-pathways",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8203-2",
+          "source": "neurotransmitters-psychiatry#serotonin-clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_012",
+        "113-2_PC_024",
+        "112-1_PC_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8204",
+      "parent": "t-6330",
+      "order": 3,
+      "natural_key": "精神疾病的相關因素與致病理論>生物-心理-社會模式",
+      "title": "生物-心理-社會模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8204-1",
+          "source": "psychodynamic-theories#biopsychosocial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8204-2",
+          "source": "psychodynamic-theories#three-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_004",
+        "114-2_PC_006",
+        "112-2_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8205",
+      "parent": "t-6330",
+      "order": 4,
+      "natural_key": "精神疾病的相關因素與致病理論>行為主義取向與發展取向",
+      "title": "行為主義取向與發展取向",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8205-1",
+          "source": "individual-cognitive-behavioral-therapy#behavior-theory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8205-2",
+          "source": "psychodynamic-theories#erikson",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8205-3",
+          "source": "psychodynamic-theories#piaget",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8206",
+      "parent": "t-6330",
+      "order": 5,
+      "natural_key": "精神疾病的相關因素與致病理論>家庭系統取向",
+      "title": "家庭系統取向",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8206-1",
+          "source": "group-family-therapy#family-concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8206-2",
+          "source": "group-family-therapy#family-patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "6829e13de23e936657c1d9792bbfdd96cfc87da907c446022fdd52a96fd88086"
+}

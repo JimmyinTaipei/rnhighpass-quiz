@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 471,
+  "version": 1,
+  "revision": "rev-471-1",
+  "status": "review",
+  "intro": "471/intro.md",
+  "sections": [
+    {
+      "key": "t-6379",
+      "parent": null,
+      "order": 1,
+      "natural_key": "危機處理",
+      "title": "危機處理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8351",
+      "parent": "t-6379",
+      "order": 1,
+      "natural_key": "危機處理>危機的定義與分類",
+      "title": "危機的定義與分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8351-1",
+          "source": "depressive-disorder#crisis-concept",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_PC_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8352",
+      "parent": "t-6379",
+      "order": 2,
+      "natural_key": "危機處理>危機處置原則與常用技巧",
+      "title": "危機處置原則與常用技巧",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8352-1",
+          "source": "depressive-disorder#crisis-intervention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8352-2",
+          "source": "depressive-disorder#disaster",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_022",
+        "114-3_PC_015",
+        "114-2_PC_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8353",
+      "parent": "t-6379",
+      "order": 3,
+      "natural_key": "危機處理>危機發展過程與影響危機形成之平衡因素",
+      "title": "危機發展過程與影響危機形成之平衡因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8353-1",
+          "source": "depressive-disorder#caplan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8353-2",
+          "source": "depressive-disorder#aguilera",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_025",
+        "115-1_PC_023",
+        "114-2_PC_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8354",
+      "parent": "t-6379",
+      "order": 4,
+      "natural_key": "危機處理>危機處置的理論架構",
+      "title": "危機處置的理論架構",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8354-1",
+          "source": "depressive-disorder#caplan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8353-1"
+        },
+        {
+          "readingItemId": "t-8354-2",
+          "source": "depressive-disorder#disaster",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8352-2"
+        }
+      ],
+      "practiceIds": [
+        "114-2_PC_009",
+        "112-2_PC_009",
+        "112-1_PC_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6380",
+      "parent": null,
+      "order": 2,
+      "natural_key": "自殺事件的護理",
+      "title": "自殺事件的護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8355",
+      "parent": "t-6380",
+      "order": 1,
+      "natural_key": "自殺事件的護理>自殺的定義與流行病學",
+      "title": "自殺的定義與流行病學",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8355-1",
+          "source": "depressive-disorder#suicide-terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8355-2",
+          "source": "depressive-disorder#suicide-myths",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_017",
+        "106-1_PC_038",
+        "105-1_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8356",
+      "parent": "t-6380",
+      "order": 2,
+      "natural_key": "自殺事件的護理>自殺評估與危險因子",
+      "title": "自殺評估與危險因子",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8356-1",
+          "source": "depressive-disorder#suicide-risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8356-2",
+          "source": "depressive-disorder#warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8356-3",
+          "source": "depressive-disorder#suicide-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8356-4",
+          "source": "depressive-disorder#bsrs5",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_018",
+        "114-1_PC_023",
+        "113-1_PC_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8357",
+      "parent": "t-6380",
+      "order": 3,
+      "natural_key": "自殺事件的護理>自殺行為的防範措施與處置",
+      "title": "自殺行為的防範措施與處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8357-1",
+          "source": "depressive-disorder#suicide-inpatient",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8357-2",
+          "source": "depressive-disorder#safety-plan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8357-3",
+          "source": "depressive-disorder#suicide-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8357-4",
+          "source": "depressive-disorder#suicide-death",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_023",
+        "115-2_PC_023",
+        "112-2_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8358",
+      "parent": "t-6380",
+      "order": 4,
+      "natural_key": "自殺事件的護理>自殺的心理學因素與社會文化因素",
+      "title": "自殺的心理學因素與社會文化因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8358-1",
+          "source": "depressive-disorder#durkheim",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_033",
+        "106-2_makeup_PC_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6381",
+      "parent": null,
+      "order": 3,
+      "natural_key": "暴力事件的護理",
+      "title": "暴力事件的護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8359",
+      "parent": "t-6381",
+      "order": 1,
+      "natural_key": "暴力事件的護理>暴力的定義、流行病學與相關因素",
+      "title": "暴力的定義、流行病學與相關因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8359-1",
+          "source": "schizophrenia#violence-risk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_PC_024",
+        "112-2_PC_037",
+        "109-2_PC_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8360",
+      "parent": "t-6381",
+      "order": 2,
+      "natural_key": "暴力事件的護理>暴力發生前、中、後之護理處置",
+      "title": "暴力發生前、中、後之護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8360-1",
+          "source": "schizophrenia#violence-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8360-2",
+          "source": "schizophrenia#restraint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_024",
+        "115-1_PC_021",
+        "114-2_PC_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8361",
+      "parent": "t-6381",
+      "order": 3,
+      "natural_key": "暴力事件的護理>護理人員對暴力與自殺行為的心理反應及態度",
+      "title": "護理人員對暴力與自殺行為的心理反應及態度",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8361-1",
+          "source": "schizophrenia#staff-reactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_PC_040",
+        "110-2_PC_037",
+        "107-1_PC_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8362",
+      "parent": "t-6381",
+      "order": 4,
+      "natural_key": "暴力事件的護理>醫療暴力",
+      "title": "醫療暴力",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8362-1",
+          "source": "schizophrenia#medical-violence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8362-2",
+          "source": "hospital-safety-environment#hazard-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6382",
+      "parent": null,
+      "order": 4,
+      "natural_key": "精神科病房常見意外事件與家庭暴力",
+      "title": "精神科病房常見意外事件與家庭暴力",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8363",
+      "parent": "t-6382",
+      "order": 1,
+      "natural_key": "精神科病房常見意外事件與家庭暴力>家庭暴力行為與迷思",
+      "title": "家庭暴力行為與迷思",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8363-1",
+          "source": "family-violence#cycle-of-violence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8363-2",
+          "source": "family-violence#myths",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8363-3",
+          "source": "family-violence#nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_021",
+        "113-2_PC_001",
+        "111-1_PC_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8364",
+      "parent": "t-6382",
+      "order": 2,
+      "natural_key": "精神科病房常見意外事件與家庭暴力>家庭暴力對兒童的影響與預防措施",
+      "title": "家庭暴力對兒童的影響與預防措施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8364-1",
+          "source": "family-violence#child-abuse-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8364-2",
+          "source": "family-violence#child-abuse-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8364-3",
+          "source": "family-violence#child-dv-impact",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8364-4",
+          "source": "family-violence#reporting",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8365",
+      "parent": "t-6382",
+      "order": 3,
+      "natural_key": "精神科病房常見意外事件與家庭暴力>精神科病房中常見意外事件之評估與防範",
+      "title": "精神科病房中常見意外事件之評估與防範",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8365-1",
+          "source": "schizophrenia#psychiatric-accidents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8365-2",
+          "source": "patient-safety-environment#injury-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6383",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8366",
+      "parent": "t-6383",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "115-3_PC_024",
+        "115-3_PC_021",
+        "115-2_PC_022"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "3f628d199b1e81df4c559a3ce52f46039cf73b0a5e4ee132a08a1cd3428b7b2f"
+}

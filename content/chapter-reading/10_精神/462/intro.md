@@ -1,0 +1,5 @@
+- {{observation-communication#summary|治療性溝通：}}
+- {{observation-communication#summary|好的回應：}}
+- {{observation-communication#summary|重述＝}}
+- {{observation-communication#summary|同理心：}}
+- {{observation-communication#summary|護病關係四期：}}

@@ -4,7 +4,9 @@
   "chapterId": 398,
   "version": 1,
   "revision": "rev-398-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "3cf394143675ffb563bd5e6964c0df19a1bc3c24c2ce6e7c00efe2b6fc979dc5",
+  "intro": "398/intro.md",
   "sections": [
     {
       "key": "t-6041",
@@ -13,29 +15,7 @@
       "natural_key": "體液的概述",
       "title": "體液的概述",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6041-1",
-          "source": "fluid-electrolytes#compartments",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6041-2",
-          "source": "fluid-electrolytes#transport",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6041-3",
-          "source": "fluid-electrolytes#regulation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -45,17 +25,19 @@
       "order": 1,
       "natural_key": "體液的概述>體液的種類與組成",
       "title": "體液的種類與組成",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7391-1",
+          "readingItemId": "fluid-compartments",
           "source": "fluid-electrolytes#compartments",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6041-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_FA_017"
+      ],
       "extensions": []
     },
     {
@@ -64,17 +46,21 @@
       "order": 2,
       "natural_key": "體液的概述>體液的平衡（水分與電解質的調節）",
       "title": "體液的平衡（水分與電解質的調節）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7392-1",
+          "readingItemId": "fluid-regulation",
           "source": "fluid-electrolytes#regulation",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6041-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_022",
+        "110-2_FA_037",
+        "112-3_FA_013"
+      ],
       "extensions": []
     },
     {
@@ -86,7 +72,14 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7393-1",
+          "readingItemId": "fluid-transport",
+          "source": "fluid-electrolytes#transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "membrane-transport",
           "source": "cell-structure-function#membrane-transport",
           "includeChildren": false,
           "prerequisites": [],
@@ -103,29 +96,7 @@
       "natural_key": "體液不平衡之常見問題",
       "title": "體液不平衡之常見問題",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6042-1",
-          "source": "fluid-electrolytes#volume-deficit",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6042-2",
-          "source": "fluid-electrolytes#volume-excess",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6042-3",
-          "source": "fluid-electrolytes#electrolytes",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -135,17 +106,35 @@
       "order": 1,
       "natural_key": "體液不平衡之常見問題>體液不平衡之常見問題",
       "title": "體液不平衡之常見問題",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7394-1",
+          "readingItemId": "volume-deficit",
+          "source": "fluid-electrolytes#volume-deficit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "volume-excess",
+          "source": "fluid-electrolytes#volume-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "electrolytes",
           "source": "fluid-electrolytes#electrolytes",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6042-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_028",
+        "109-1_FA_029",
+        "110-2_FA_034"
+      ],
       "extensions": []
     },
     {
@@ -155,22 +144,7 @@
       "natural_key": "酸鹼平衡與其調節機轉",
       "title": "酸鹼平衡與其調節機轉",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6039-1",
-          "source": "abg#regulation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6039-2",
-          "source": "abg#interpretation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -180,17 +154,28 @@
       "order": 1,
       "natural_key": "酸鹼平衡與其調節機轉>化學調節、生物調節、生理代謝（肺臟與腎臟排泄）",
       "title": "化學調節、生物調節、生理代謝（肺臟與腎臟排泄）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7386-1",
+          "readingItemId": "abg-regulation",
           "source": "abg#regulation",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6039-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "abg-interpretation",
+          "source": "abg#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_FA_027",
+        "110-1_FA_031",
+        "111-2_FA_021"
+      ],
       "extensions": []
     },
     {
@@ -200,71 +185,7 @@
       "natural_key": "體液供給的護理過程",
       "title": "體液供給的護理過程",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6040-1",
-          "source": "iv-therapy#fluid-assessment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-2",
-          "source": "iv-therapy#solutions",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-3",
-          "source": "iv-therapy#sites-equipment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-4",
-          "source": "iv-therapy#drip-rate",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-5",
-          "source": "iv-therapy#care",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-6",
-          "source": "iv-therapy#complications",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-7",
-          "source": "transfusion-reactions#before",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-8",
-          "source": "transfusion-reactions#during",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6040-9",
-          "source": "transfusion-reactions#reaction-response",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -274,14 +195,37 @@
       "order": 1,
       "natural_key": "體液供給的護理過程>護理評估",
       "title": "護理評估",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7387-1",
+          "readingItemId": "fluid-assessment",
           "source": "iv-therapy#fluid-assessment",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6040-1"
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_FA_026",
+        "112-2_FA_021",
+        "112-3_FA_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7389",
+      "parent": "t-6040",
+      "order": 2,
+      "natural_key": "體液供給的護理過程>護理診斷與健康問題",
+      "title": "護理診斷與健康問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "iv-diagnoses",
+          "source": "iv-therapy#nursing-diagnoses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
@@ -290,31 +234,87 @@
     {
       "key": "t-7388",
       "parent": "t-6040",
-      "order": 2,
+      "order": 3,
       "natural_key": "體液供給的護理過程>護理措施（一般護理原則、靜脈輸液處置設施、輸血的處置措施）",
       "title": "護理措施（一般護理原則、靜脈輸液處置設施、輸血的處置措施）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7388-1",
+          "readingItemId": "iv-tonicity",
+          "source": "iv-therapy#tonicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-solution-notes",
+          "source": "iv-therapy#solution-notes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-vein-selection",
+          "source": "iv-therapy#vein-selection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-equipment",
+          "source": "iv-therapy#equipment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-drip-rate",
+          "source": "iv-therapy#drip-rate",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-care",
+          "source": "iv-therapy#care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "iv-complications",
           "source": "iv-therapy#complications",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6040-6"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "tx-before",
+          "source": "transfusion-reactions#before",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "tx-during",
+          "source": "transfusion-reactions#during",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "tx-response",
+          "source": "transfusion-reactions#reaction-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7389",
-      "parent": "t-6040",
-      "order": 3,
-      "natural_key": "體液供給的護理過程>護理診斷與健康問題",
-      "title": "護理診斷與健康問題",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_FA_025",
+        "106-1_FA_028",
+        "108-2_FA_035"
+      ],
       "extensions": []
     },
     {
@@ -323,8 +323,16 @@
       "order": 4,
       "natural_key": "體液供給的護理過程>護理評值",
       "title": "護理評值",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "iv-evaluation",
+          "source": "iv-therapy#evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     }

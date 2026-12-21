@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 459,
+  "version": 1,
+  "revision": "rev-459-1",
+  "status": "review",
+  "intro": "459/intro.md",
+  "sections": [
+    {
+      "key": "t-6317",
+      "parent": null,
+      "order": 1,
+      "natural_key": "精神醫學發展史",
+      "title": "精神醫學發展史",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8159",
+      "parent": "t-6317",
+      "order": 1,
+      "natural_key": "精神醫學發展史>西方精神醫學簡史",
+      "title": "西方精神醫學簡史",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8159-1",
+          "source": "psychiatric-nursing-foundations#ancient",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8159-2",
+          "source": "psychiatric-nursing-foundations#revolutions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_002",
+        "106-2_PC_002",
+        "105-1_PC_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8160",
+      "parent": "t-6317",
+      "order": 2,
+      "natural_key": "精神醫學發展史>世界精神醫學觀",
+      "title": "世界精神醫學觀",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8160-1",
+          "source": "community-mental-health#history-west",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8161",
+      "parent": "t-6317",
+      "order": 3,
+      "natural_key": "精神醫學發展史>中國精神醫學簡史",
+      "title": "中國精神醫學簡史",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8161-1",
+          "source": "psychiatric-nursing-foundations#chinese-history",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6318",
+      "parent": null,
+      "order": 2,
+      "natural_key": "精神衛生護理發展史與演進",
+      "title": "精神衛生護理發展史與演進",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8162",
+      "parent": "t-6318",
+      "order": 1,
+      "natural_key": "精神衛生護理發展史與演進>精神衛生護理基本概念的建立",
+      "title": "精神衛生護理基本概念的建立",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8162-1",
+          "source": "psychiatric-nursing-foundations#basic-concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8163",
+      "parent": "t-6318",
+      "order": 2,
+      "natural_key": "精神衛生護理發展史與演進>早期精神科護理角色演進",
+      "title": "早期精神科護理角色演進",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8163-1",
+          "source": "psychiatric-nursing-foundations#nursing-history",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6319",
+      "parent": null,
+      "order": 3,
+      "natural_key": "臺灣精神醫療與精神衛生護理現況",
+      "title": "臺灣精神醫療與精神衛生護理現況",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8164",
+      "parent": "t-6319",
+      "order": 1,
+      "natural_key": "臺灣精神醫療與精神衛生護理現況>精神醫療體系與醫療人力",
+      "title": "精神醫療體系與醫療人力",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8164-1",
+          "source": "psychiatric-nursing-foundations#taiwan-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8165",
+      "parent": "t-6319",
+      "order": 2,
+      "natural_key": "臺灣精神醫療與精神衛生護理現況>臺灣精神醫療發展簡史",
+      "title": "臺灣精神醫療發展簡史",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8165-1",
+          "source": "psychiatric-nursing-foundations#taiwan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8165-2",
+          "source": "community-mental-health#history-taiwan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8166",
+      "parent": "t-6319",
+      "order": 3,
+      "natural_key": "臺灣精神醫療與精神衛生護理現況>精神衛生法之頒布與實施",
+      "title": "精神衛生法之頒布與實施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8166-1",
+          "source": "schizophrenia#law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8167",
+      "parent": "t-6319",
+      "order": 4,
+      "natural_key": "臺灣精神醫療與精神衛生護理現況>臺灣當前心理衛生政策",
+      "title": "臺灣當前心理衛生政策",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8167-1",
+          "source": "psychiatric-nursing-foundations#taiwan-policy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8168",
+      "parent": "t-6319",
+      "order": 5,
+      "natural_key": "臺灣精神醫療與精神衛生護理現況>精神心理健康行動推展的挑戰與展望",
+      "title": "精神心理健康行動推展的挑戰與展望",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8168-1",
+          "source": "community-mental-health#barriers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6320",
+      "parent": null,
+      "order": 4,
+      "natural_key": "精神衛生護理的理論模式",
+      "title": "精神衛生護理的理論模式",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8169",
+      "parent": "t-6320",
+      "order": 1,
+      "natural_key": "精神衛生護理的理論模式>精神分析模式與人際關係模式",
+      "title": "精神分析模式與人際關係模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8169-1",
+          "source": "psychodynamic-theories#freud",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8169-2",
+          "source": "psychodynamic-theories#sullivan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_001",
+        "113-1_PC_013",
+        "109-1_PC_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8170",
+      "parent": "t-6320",
+      "order": 2,
+      "natural_key": "精神衛生護理的理論模式>整合性個案管理模式與復元模式",
+      "title": "整合性個案管理模式與復元模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8170-1",
+          "source": "community-mental-health#recovery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8170-2",
+          "source": "community-mental-health#case-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8171",
+      "parent": "t-6320",
+      "order": 3,
+      "natural_key": "精神衛生護理的理論模式>社會模式與存在主義模式",
+      "title": "社會模式與存在主義模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8171-1",
+          "source": "psychiatric-nursing-foundations#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8171-2",
+          "source": "psychodynamic-theories#nursing-models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8172",
+      "parent": "t-6320",
+      "order": 4,
+      "natural_key": "精神衛生護理的理論模式>溝通模式與行為模式",
+      "title": "溝通模式與行為模式",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8172-1",
+          "source": "psychiatric-nursing-foundations#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8171-1"
+        },
+        {
+          "readingItemId": "t-8172-2",
+          "source": "psychodynamic-theories#nursing-models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8171-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8173",
+      "parent": "t-6320",
+      "order": 5,
+      "natural_key": "精神衛生護理的理論模式>醫療模式與護理模式",
+      "title": "醫療模式與護理模式",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8173-1",
+          "source": "psychiatric-nursing-foundations#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8171-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6321",
+      "parent": null,
+      "order": 5,
+      "natural_key": "精神衛生工作範圍與護理人員角色功能",
+      "title": "精神衛生工作範圍與護理人員角色功能",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8174",
+      "parent": "t-6321",
+      "order": 1,
+      "natural_key": "精神衛生工作範圍與護理人員角色功能>精神衛生護理人員之條件、角色與功能",
+      "title": "精神衛生護理人員之條件、角色與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8174-1",
+          "source": "psychiatric-nursing-foundations#nurse-roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8174-2",
+          "source": "psychiatric-nursing-foundations#nurse-qualities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_020",
+        "114-1_PC_024",
+        "113-2_PC_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8175",
+      "parent": "t-6321",
+      "order": 2,
+      "natural_key": "精神衛生工作範圍與護理人員角色功能>精神衛生三級預防概念",
+      "title": "精神衛生三級預防概念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8175-1",
+          "source": "community-mental-health#prevention-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8175-2",
+          "source": "psychiatric-nursing-foundations#scope",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_PC_004",
+        "112-3_PC_004",
+        "105-2_PC_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8176",
+      "parent": "t-6321",
+      "order": 3,
+      "natural_key": "精神衛生工作範圍與護理人員角色功能>精神醫療團隊工作",
+      "title": "精神醫療團隊工作",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8176-1",
+          "source": "psychiatric-nursing-foundations#team",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8177",
+      "parent": "t-6321",
+      "order": 4,
+      "natural_key": "精神衛生工作範圍與護理人員角色功能>精神衛生護理工作範圍與護理方式",
+      "title": "精神衛生護理工作範圍與護理方式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8177-1",
+          "source": "psychiatric-nursing-foundations#care-delivery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8177-2",
+          "source": "psychiatric-nursing-foundations#scope",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8175-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6322",
+      "parent": null,
+      "order": 6,
+      "natural_key": "社區與慢性精神病人護理",
+      "title": "社區與慢性精神病人護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8178",
+      "parent": "t-6322",
+      "order": 1,
+      "natural_key": "社區與慢性精神病人護理>社區精神醫學與社區心理衛生",
+      "title": "社區精神醫學與社區心理衛生",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8178-1",
+          "source": "community-mental-health#deinstitutionalization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8178-2",
+          "source": "community-mental-health#resources",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_PC_024",
+        "112-3_PC_006",
+        "107-1_PC_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8179",
+      "parent": "t-6322",
+      "order": 2,
+      "natural_key": "社區與慢性精神病人護理>慢性精神科病人護理及精神科復健護理",
+      "title": "慢性精神科病人護理及精神科復健護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8179-1",
+          "source": "community-mental-health#visit-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8179-2",
+          "source": "milieu-therapy#rehabilitation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_PC_039",
+        "109-1_PC_035",
+        "107-2_PC_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8180",
+      "parent": "t-6322",
+      "order": 3,
+      "natural_key": "社區與慢性精神病人護理>精神科急診與居家護理",
+      "title": "精神科急診與居家護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8180-1",
+          "source": "community-mental-health#psychiatric-emergency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8180-2",
+          "source": "community-mental-health#facilities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_034"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "569007cd8303301f8ca083f0562b16c14e7e9f4562343762466b2774b7352af9"
+}

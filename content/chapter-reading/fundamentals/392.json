@@ -4,7 +4,9 @@
   "chapterId": 392,
   "version": 1,
   "revision": "rev-392-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "e0909b6430df257bf00a61a0fc0d4f2f7546bbd6c8ab7212f643edf0fd91af74",
+  "intro": "392/intro.md",
   "sections": [
     {
       "key": "t-6014",
@@ -13,36 +15,7 @@
       "natural_key": "活動及運動",
       "title": "活動及運動",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6014-1",
-          "source": "activity-immobility#exercise-types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6014-2",
-          "source": "activity-immobility#rom",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6014-3",
-          "source": "activity-immobility#assistive-devices",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6014-4",
-          "source": "positioning-body-mechanics#body-mechanics",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -55,14 +28,46 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7321-1",
+          "readingItemId": "joint-exercise",
+          "source": "activity-immobility#joint-exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "isometric-isotonic",
           "source": "activity-immobility#isometric-isotonic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "rom-terms",
+          "source": "activity-immobility#rom-terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "rom-joints",
+          "source": "activity-immobility#rom-joints",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "rom-practice",
+          "source": "activity-immobility#rom-practice",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-2_FA_029",
+        "113-2_FA_030",
+        "114-2_FA_031"
+      ],
       "extensions": []
     },
     {
@@ -71,17 +76,42 @@
       "order": 2,
       "natural_key": "活動及運動>促進及維持適宜的活動（輔具使用、協助移動及轉換姿勢方法）",
       "title": "促進及維持適宜的活動（輔具使用、協助移動及轉換姿勢方法）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7322-1",
+          "readingItemId": "crutches",
+          "source": "activity-immobility#crutches",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "cane-walker",
+          "source": "activity-immobility#cane-walker",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "cast-care",
+          "source": "activity-immobility#cast-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "body-mechanics",
           "source": "positioning-body-mechanics#body-mechanics",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6014-4"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-1_FA_029",
+        "106-2_makeup_FA_004",
+        "105-2_FA_044"
+      ],
       "extensions": []
     },
     {
@@ -93,14 +123,25 @@
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7323-1",
+          "readingItemId": "rom-practice-ref",
+          "source": "activity-immobility#rom-practice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "rom-practice"
+        },
+        {
+          "readingItemId": "isometric-isotonic-ref",
           "source": "activity-immobility#isometric-isotonic",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7321-1"
+          "sharedAt": "isometric-isotonic"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_FA_028",
+        "113-1_FA_031",
+        "108-2_FA_046"
+      ],
       "extensions": []
     },
     {
@@ -110,15 +151,7 @@
       "natural_key": "身體對制動的反應",
       "title": "身體對制動的反應",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6015-1",
-          "source": "activity-immobility#immobility-effects",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -128,17 +161,35 @@
       "order": 1,
       "natural_key": "身體對制動的反應>制動對人體各系統的影響（皮膚、骨骼肌肉、心臟血管、呼吸、新陳代謝、腸胃、泌尿、心理社會）",
       "title": "制動對人體各系統的影響（皮膚、骨骼肌肉、心臟血管、呼吸、新陳代謝、腸胃、泌尿、心理社會）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7324-1",
+          "readingItemId": "immobility-effects",
           "source": "activity-immobility#immobility-effects",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6015-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pi-causes",
+          "source": "pressure-injury#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pi-sites",
+          "source": "pressure-injury#sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_042",
+        "111-1_FA_046",
+        "115-3_FA_030"
+      ],
       "extensions": []
     },
     {
@@ -148,29 +199,7 @@
       "natural_key": "滿足活動及運動需要的護理過程",
       "title": "滿足活動及運動需要的護理過程",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6013-1",
-          "source": "activity-immobility#muscle-strength",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6013-2",
-          "source": "activity-immobility#interventions",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6013-3",
-          "source": "pressure-injury#prevention",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -183,8 +212,70 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7317-1",
+          "readingItemId": "muscle-strength",
+          "source": "activity-immobility#muscle-strength",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "braden",
           "source": "pressure-injury#braden",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_FA_046",
+        "112-2_FA_048",
+        "109-2_FA_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7318",
+      "parent": "t-6013",
+      "order": 2,
+      "natural_key": "滿足活動及運動需要的護理過程>護理措施（依皮膚、骨骼肌肉、循環、呼吸、新陳代謝、腸胃、泌尿系統及約束）",
+      "title": "護理措施（依皮膚、骨骼肌肉、循環、呼吸、新陳代謝、腸胃、泌尿系統及約束）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "immobility-interventions",
+          "source": "activity-immobility#interventions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pi-prevention",
+          "source": "pressure-injury#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_FA_017",
+        "111-1_FA_047",
+        "114-3_FA_027"
+      ],
+      "extensions": [
+        "patient-safety-environment#restraint"
+      ]
+    },
+    {
+      "key": "t-7319",
+      "parent": "t-6013",
+      "order": 3,
+      "natural_key": "滿足活動及運動需要的護理過程>護理診斷與健康問題",
+      "title": "護理診斷與健康問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "activity-diagnoses",
+          "source": "activity-immobility#nursing-diagnoses",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -194,43 +285,21 @@
       "extensions": []
     },
     {
-      "key": "t-7318",
-      "parent": "t-6013",
-      "order": 2,
-      "natural_key": "滿足活動及運動需要的護理過程>護理措施（依皮膚、骨骼肌肉、循環、呼吸、新陳代謝、腸胃、泌尿系統及約束）",
-      "title": "護理措施（依皮膚、骨骼肌肉、循環、呼吸、新陳代謝、腸胃、泌尿系統及約束）",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7318-1",
-          "source": "pressure-injury#prevention",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6013-3"
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7319",
-      "parent": "t-6013",
-      "order": 3,
-      "natural_key": "滿足活動及運動需要的護理過程>護理診斷與健康問題",
-      "title": "護理診斷與健康問題",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
       "key": "t-7320",
       "parent": "t-6013",
       "order": 4,
       "natural_key": "滿足活動及運動需要的護理過程>護理評值",
       "title": "護理評值",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "activity-evaluation",
+          "source": "activity-immobility#evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     }

@@ -1,0 +1,5 @@
+- {{individual-cognitive-behavioral-therapy#summary|個別心理治療：}}
+- {{individual-cognitive-behavioral-therapy#summary|行為治療針對}}
+- {{individual-cognitive-behavioral-therapy#summary|認知治療：}}
+- {{group-family-therapy#summary|團體治療的療效}}
+- {{milieu-therapy#summary|環境治療＝}}

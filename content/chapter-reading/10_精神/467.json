@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 467,
+  "version": 1,
+  "revision": "rev-467-1",
+  "status": "review",
+  "intro": "467/intro.md",
+  "sections": [
+    {
+      "key": "t-6359",
+      "parent": null,
+      "order": 1,
+      "natural_key": "焦慮症",
+      "title": "焦慮症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8290",
+      "parent": "t-6359",
+      "order": 1,
+      "natural_key": "焦慮症>焦慮的定義與焦慮程度",
+      "title": "焦慮的定義與焦慮程度",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8290-1",
+          "source": "anxiety-disorders#peplau-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8290-2",
+          "source": "anxiety-disorders#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_013",
+        "111-2_PC_025",
+        "106-2_PC_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8291",
+      "parent": "t-6359",
+      "order": 2,
+      "natural_key": "焦慮症>恐慌症與畏懼症",
+      "title": "恐慌症與畏懼症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8291-1",
+          "source": "anxiety-disorders#panic-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8291-2",
+          "source": "anxiety-disorders#phobias",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_015",
+        "114-3_PC_005",
+        "113-2_PC_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8292",
+      "parent": "t-6359",
+      "order": 3,
+      "natural_key": "焦慮症>廣泛性焦慮症與分離焦慮症",
+      "title": "廣泛性焦慮症與分離焦慮症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8292-1",
+          "source": "anxiety-disorders#gad",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8292-2",
+          "source": "anxiety-disorders#separation-anxiety",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_PC_026",
+        "108-2_PC_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6360",
+      "parent": null,
+      "order": 2,
+      "natural_key": "強迫症及相關障礙症",
+      "title": "強迫症及相關障礙症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8293",
+      "parent": "t-6360",
+      "order": 1,
+      "natural_key": "強迫症及相關障礙症>強迫症的臨床表徵",
+      "title": "強迫症的臨床表徵",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8293-1",
+          "source": "obsessive-compulsive-disorder#obsessions-compulsions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8293-2",
+          "source": "obsessive-compulsive-disorder#insight",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8293-3",
+          "source": "obsessive-compulsive-disorder#related-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_016",
+        "114-1_PC_003",
+        "111-2_PC_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8294",
+      "parent": "t-6360",
+      "order": 2,
+      "natural_key": "強迫症及相關障礙症>原始收穫與附帶收穫",
+      "title": "原始收穫與附帶收穫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8294-1",
+          "source": "somatic-dissociative-disorders#somatic-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_PC_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6361",
+      "parent": null,
+      "order": 3,
+      "natural_key": "創傷及壓力相關障礙症",
+      "title": "創傷及壓力相關障礙症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8295",
+      "parent": "t-6361",
+      "order": 1,
+      "natural_key": "創傷及壓力相關障礙症>創傷後壓力症",
+      "title": "創傷後壓力症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8295-1",
+          "source": "trauma-stress-disorders#trauma-exposure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8295-2",
+          "source": "trauma-stress-disorders#symptom-clusters",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_025",
+        "115-1_PC_017",
+        "114-3_PC_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8296",
+      "parent": "t-6361",
+      "order": 2,
+      "natural_key": "創傷及壓力相關障礙症>急性壓力症",
+      "title": "急性壓力症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8296-1",
+          "source": "trauma-stress-disorders#asd-adjustment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_024",
+        "110-2_PC_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6362",
+      "parent": null,
+      "order": 4,
+      "natural_key": "病因、治療原則與預後",
+      "title": "病因、治療原則與預後",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8297",
+      "parent": "t-6362",
+      "order": 1,
+      "natural_key": "病因、治療原則與預後>發病率與病因學",
+      "title": "發病率與病因學",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8297-1",
+          "source": "anxiety-disorders#etiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8297-2",
+          "source": "anxiety-disorders#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8297-3",
+          "source": "obsessive-compulsive-disorder#etiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8297-4",
+          "source": "obsessive-compulsive-disorder#defenses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8297-5",
+          "source": "obsessive-compulsive-disorder#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8297-6",
+          "source": "trauma-stress-disorders#etiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8297-7",
+          "source": "trauma-stress-disorders#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_014",
+        "110-2_PC_023",
+        "108-1_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6363",
+      "parent": null,
+      "order": 5,
+      "natural_key": "護理處置",
+      "title": "護理處置",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8298",
+      "parent": "t-6363",
+      "order": 1,
+      "natural_key": "護理處置>強迫症之護理處置",
+      "title": "強迫症之護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8298-1",
+          "source": "obsessive-compulsive-disorder#nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8298-2",
+          "source": "obsessive-compulsive-disorder#education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_015",
+        "113-1_PC_016",
+        "113-1_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8299",
+      "parent": "t-6363",
+      "order": 2,
+      "natural_key": "護理處置>創傷後壓力症之護理處置",
+      "title": "創傷後壓力症之護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8299-1",
+          "source": "trauma-stress-disorders#trauma-informed-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8299-2",
+          "source": "trauma-stress-disorders#nursing-interventions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_PC_015",
+        "113-3_PC_014",
+        "110-1_PC_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8300",
+      "parent": "t-6363",
+      "order": 3,
+      "natural_key": "護理處置>焦慮之護理處置",
+      "title": "焦慮之護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8300-1",
+          "source": "anxiety-disorders#nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8300-2",
+          "source": "anxiety-disorders#panic-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8300-3",
+          "source": "anxiety-disorders#education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_PC_018",
+        "112-1_PC_024",
+        "112-1_PC_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6364",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8301",
+      "parent": "t-6364",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "6a9aa888a1282c1a47b1b6b650c5ff969a5a8a9552388560fb9a2a1779a9a7f0"
+}

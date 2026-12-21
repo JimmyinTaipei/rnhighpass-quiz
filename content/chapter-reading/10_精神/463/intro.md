@@ -1,0 +1,5 @@
+- {{antipsychotics#summary|第一代}}
+- {{antipsychotics#summary|危急副作用：}}
+- {{mood-stabilizers#summary|鋰鹽：}}
+- {{antidepressants#summary|第一線：}}
+- {{anxiolytics-hypnotics#summary|風險：}}

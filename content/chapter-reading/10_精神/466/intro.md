@@ -1,0 +1,5 @@
+- {{bipolar-disorder#summary|躁症至少}}
+- {{bipolar-disorder#summary|躁症表現：}}
+- {{bipolar-disorder#summary|急性躁期護理最優先：}}
+- {{depressive-disorder#summary|憂鬱症以}}
+- {{depressive-disorder#summary|護理最優先永遠是}}

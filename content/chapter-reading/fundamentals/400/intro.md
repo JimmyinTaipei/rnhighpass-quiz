@@ -1,0 +1,5 @@
+- {{bandaging#summary|目的}}
+- {{bandaging#summary|彈性繃帶}}
+- {{bandaging#summary|包紮時}}
+- {{bandaging#summary|不可結帶}}
+- {{bandaging#summary|三角巾懸臂帶}}

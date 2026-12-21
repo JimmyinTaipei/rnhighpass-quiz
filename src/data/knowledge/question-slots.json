@@ -22577,7 +22577,19 @@
     "limit": null
   },
   {
-    "qkey": "schizophrenia#insight",
+    "qkey": "schizophrenia#memory-cognition",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "105-2_PC_008",
+      "112-3_PC_010"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "schizophrenia#memory-cognition~2",
     "tag": null,
     "adm": null,
     "drug": null,
@@ -22632,7 +22644,21 @@
     "limit": null
   },
   {
-    "qkey": "schizophrenia#delusional-disorder",
+    "qkey": "schizophrenia#dsm5-classification",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "106-2_makeup_PC_010",
+      "115-3_PC_005",
+      "112-2_PC_013",
+      "114-1_PC_003"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "schizophrenia#psychiatric-nursing-diagnoses",
     "tag": null,
     "adm": null,
     "drug": null,
@@ -22799,7 +22825,7 @@
     "limit": null
   },
   {
-    "qkey": "schizophrenia#nursing-negative",
+    "qkey": "schizophrenia#nursing-self-esteem",
     "tag": null,
     "adm": null,
     "drug": null,
@@ -22895,7 +22921,19 @@
     "limit": null
   },
   {
-    "qkey": "schizophrenia#patient-rights",
+    "qkey": "schizophrenia#ethical-dilemmas",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "106-1_PC_031",
+      "107-1_PC_038"
+    ],
+    "limit": null
+  },
+  {
+    "qkey": "schizophrenia#ethical-dilemmas~2",
     "tag": null,
     "adm": null,
     "drug": null,
