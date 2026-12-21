@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 355,
+  "version": 1,
+  "revision": "rev-355-1",
+  "status": "review",
+  "intro": "355/intro.md",
+  "sections": [
+    {
+      "key": "t-5842",
+      "parent": null,
+      "order": 1,
+      "natural_key": "骨骼疾病",
+      "title": "骨骼疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6884",
+      "parent": "t-5842",
+      "order": 1,
+      "natural_key": "骨骼疾病>骨骼與軟組織腫瘤",
+      "title": "骨骼與軟組織腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6884-1",
+          "source": "pediatric-cancers#bone-tumors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6884-2",
+          "source": "neoplasia#nomenclature",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6884-3",
+          "source": "neoplasia#bone-metastasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_048",
+        "113-2_BM_028",
+        "115-2_BM_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6885",
+      "parent": "t-5842",
+      "order": 2,
+      "natural_key": "骨骼疾病>先天性與代謝性骨骼疾病",
+      "title": "先天性與代謝性骨骼疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6885-1",
+          "source": "osteoporosis#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6885-2",
+          "source": "osteoporosis#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6885-3",
+          "source": "single-gene-disorders#achondroplasia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_048",
+        "110-1_BM_040",
+        "113-1_BM_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6886",
+      "parent": "t-5842",
+      "order": 3,
+      "natural_key": "骨骼疾病>骨折與修復",
+      "title": "骨折與修復",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6886-1",
+          "source": "fractures#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6886-2",
+          "source": "fractures#healing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6887",
+      "parent": "t-5842",
+      "order": 4,
+      "natural_key": "骨骼疾病>感染性骨骼疾病",
+      "title": "感染性骨骼疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6887-1",
+          "source": "skin-bone-infections#osteomyelitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6887-2",
+          "source": "tuberculosis#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5843",
+      "parent": null,
+      "order": 2,
+      "natural_key": "關節疾病",
+      "title": "關節疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6888",
+      "parent": "t-5843",
+      "order": 1,
+      "natural_key": "關節疾病>發炎性關節疾病",
+      "title": "發炎性關節疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6888-1",
+          "source": "rheumatoid-arthritis#ra-vs-oa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6888-2",
+          "source": "rheumatoid-arthritis#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6888-3",
+          "source": "rheumatoid-arthritis#ankylosing-spondylitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_048",
+        "108-2_BM_048",
+        "112-3_BM_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6889",
+      "parent": "t-5843",
+      "order": 2,
+      "natural_key": "關節疾病>退化性與代謝性關節疾病",
+      "title": "退化性與代謝性關節疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6889-1",
+          "source": "osteoarthritis#pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6889-2",
+          "source": "osteoarthritis#gout",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6889-3",
+          "source": "rheumatoid-arthritis#ra-vs-oa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6888-1"
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_024",
+        "114-2_BM_030",
+        "109-2_MS_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5844",
+      "parent": null,
+      "order": 3,
+      "natural_key": "皮膚疾病",
+      "title": "皮膚疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6890",
+      "parent": "t-5844",
+      "order": 1,
+      "natural_key": "皮膚疾病>皮膚炎症與水皰性疾病",
+      "title": "皮膚炎症與水皰性疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6890-1",
+          "source": "skin-diseases#psoriasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6891",
+      "parent": "t-5844",
+      "order": 2,
+      "natural_key": "皮膚疾病>角質化障礙與常見皮膚病灶",
+      "title": "角質化障礙與常見皮膚病灶",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6891-1",
+          "source": "skin-diseases#lesions",
+          "includeChildren": true,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6892",
+      "parent": "t-5844",
+      "order": 3,
+      "natural_key": "皮膚疾病>皮膚腫瘤（表皮層與真皮層）",
+      "title": "皮膚腫瘤（表皮層與真皮層）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6892-1",
+          "source": "skin-diseases#skin-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5845",
+      "parent": null,
+      "order": 4,
+      "natural_key": "肌肉與神經肌肉疾病",
+      "title": "肌肉與神經肌肉疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6893",
+      "parent": "t-5845",
+      "order": 1,
+      "natural_key": "肌肉與神經肌肉疾病>神經肌肉接合處疾病（重症肌無力）",
+      "title": "神經肌肉接合處疾病（重症肌無力）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6893-1",
+          "source": "neuromuscular-demyelinating#myasthenia-gravis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6893-2",
+          "source": "neuron-synapse#nmj-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_047",
+        "111-2_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6894",
+      "parent": "t-5845",
+      "order": 2,
+      "natural_key": "肌肉與神經肌肉疾病>原發性肌肉疾病（肌肉失養症）",
+      "title": "原發性肌肉疾病（肌肉失養症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6894-1",
+          "source": "single-gene-disorders#duchenne",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_OP_077"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "656fd15f4e44395f7b3bc36b3166d463500ee768f8d35071356d2eafc4bf8ff2"
+}

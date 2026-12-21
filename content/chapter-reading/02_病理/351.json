@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 351,
+  "version": 1,
+  "revision": "rev-351-1",
+  "status": "review",
+  "intro": "351/intro.md",
+  "sections": [
+    {
+      "key": "t-5826",
+      "parent": null,
+      "order": 1,
+      "natural_key": "肝臟疾病",
+      "title": "肝臟疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6848",
+      "parent": "t-5826",
+      "order": 1,
+      "natural_key": "肝臟疾病>先天性畸形與肝硬化",
+      "title": "先天性畸形與肝硬化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6848-1",
+          "source": "liver-cirrhosis#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6848-2",
+          "source": "liver-cirrhosis#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6848-3",
+          "source": "liver-cirrhosis#portal-hypertension",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6848-4",
+          "source": "liver-cirrhosis#ascites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6848-5",
+          "source": "single-gene-disorders#wilson",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_042",
+        "107-1_BM_044",
+        "110-1_BM_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6849",
+      "parent": "t-5826",
+      "order": 2,
+      "natural_key": "肝臟疾病>病毒性肝炎與感染症",
+      "title": "病毒性肝炎與感染症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6849-1",
+          "source": "viral-hepatitis#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6849-2",
+          "source": "viral-hepatitis#hepatitis-a-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6849-3",
+          "source": "viral-hepatitis#hepatitis-d-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_037",
+        "111-1_BM_038",
+        "111-2_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6850",
+      "parent": "t-5826",
+      "order": 3,
+      "natural_key": "肝臟疾病>肝腫瘤（良性與惡性）",
+      "title": "肝腫瘤（良性與惡性）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6850-1",
+          "source": "liver-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5827",
+      "parent": null,
+      "order": 2,
+      "natural_key": "膽道系統疾病",
+      "title": "膽道系統疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6851",
+      "parent": "t-5827",
+      "order": 1,
+      "natural_key": "膽道系統疾病>膽道疾病（含阻塞性黃疸）",
+      "title": "膽道疾病（含阻塞性黃疸）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6851-1",
+          "source": "biliary-pancreatic#obstructive-jaundice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6851-2",
+          "source": "pediatric-gi#biliary-atresia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_023",
+        "109-1_MS_012",
+        "114-3_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6852",
+      "parent": "t-5827",
+      "order": 2,
+      "natural_key": "膽道系統疾病>膽囊疾病",
+      "title": "膽囊疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6852-1",
+          "source": "biliary-pancreatic#cholelithiasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6852-2",
+          "source": "biliary-pancreatic#gallbladder-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5828",
+      "parent": null,
+      "order": 3,
+      "natural_key": "胰臟疾病",
+      "title": "胰臟疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6853",
+      "parent": "t-5828",
+      "order": 1,
+      "natural_key": "胰臟疾病>胰臟炎",
+      "title": "胰臟炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6853-1",
+          "source": "biliary-pancreatic#chronic-pancreatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6854",
+      "parent": "t-5828",
+      "order": 2,
+      "natural_key": "胰臟疾病>胰臟腫瘤",
+      "title": "胰臟腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6854-1",
+          "source": "biliary-pancreatic#pancreatic-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6854-2",
+          "source": "glucose-homeostasis#islets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5829",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6855",
+      "parent": "t-5829",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "5e11a27538c791acac8067247272f8bca814204b1228e8ad4837187710fee65b"
+}

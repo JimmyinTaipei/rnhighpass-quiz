@@ -1,0 +1,4 @@
+- {{heart-failure#summary|口訣「左肺右身」：}}
+- {{infective-endocarditis#summary|風濕熱：}}
+- {{congenital-heart-disease#summary|VSD 最常見}}
+- {{hypertension#summary|新指引 ≥ 130/80 即為高血壓}}

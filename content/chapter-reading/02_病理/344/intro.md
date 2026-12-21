@@ -1,0 +1,5 @@
+- {{chromosomal-disorders#summary|唐氏症（三體 21）：}}
+- {{chromosomal-disorders#summary|巴氏體＝}}
+- {{genetic-inheritance#summary|體染色體顯性(AD)：}}
+- {{genetic-inheritance#summary|體染色體隱性(AR)：}}
+- {{genetic-inheritance#summary|粒線體：}}

@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 344,
+  "version": 1,
+  "revision": "rev-344-1",
+  "status": "review",
+  "intro": "344/intro.md",
+  "sections": [
+    {
+      "key": "t-5796",
+      "parent": null,
+      "order": 1,
+      "natural_key": "染色體異常疾病",
+      "title": "染色體異常疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6777",
+      "parent": "t-5796",
+      "order": 1,
+      "natural_key": "染色體異常疾病>體染色體異常（如唐氏症）",
+      "title": "體染色體異常（如唐氏症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6777-1",
+          "source": "chromosomal-disorders#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6777-2",
+          "source": "chromosomal-disorders#down-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6777-3",
+          "source": "chromosomal-disorders#edwards-patau",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_025",
+        "112-3_BM_024",
+        "115-1_BM_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6778",
+      "parent": "t-5796",
+      "order": 2,
+      "natural_key": "染色體異常疾病>性染色體異常（如透納氏症、科林菲特氏症）",
+      "title": "性染色體異常（如透納氏症、科林菲特氏症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6778-1",
+          "source": "chromosomal-disorders#turner",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6778-2",
+          "source": "chromosomal-disorders#klinefelter",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6778-3",
+          "source": "chromosomal-disorders#barr-body",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_OP_006",
+        "113-1_BM_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5797",
+      "parent": null,
+      "order": 2,
+      "natural_key": "單一基因與非典型遺傳疾病",
+      "title": "單一基因與非典型遺傳疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6779",
+      "parent": "t-5797",
+      "order": 1,
+      "natural_key": "單一基因與非典型遺傳疾病>自體染色體隱性遺傳",
+      "title": "自體染色體隱性遺傳",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6779-1",
+          "source": "genetic-inheritance#autosomal-recessive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6779-2",
+          "source": "single-gene-disorders#thalassemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6779-3",
+          "source": "genetic-inheritance#table-ar",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_023",
+        "114-2_OP_049",
+        "105-1_OP_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6780",
+      "parent": "t-5797",
+      "order": 2,
+      "natural_key": "單一基因與非典型遺傳疾病>性聯遺傳（X染色體顯性與隱性）",
+      "title": "性聯遺傳（X染色體顯性與隱性）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6780-1",
+          "source": "genetic-inheritance#x-linked-recessive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6780-2",
+          "source": "genetic-inheritance#x-linked-dominant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6780-3",
+          "source": "single-gene-disorders#hemophilia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6780-4",
+          "source": "single-gene-disorders#g6pd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_034",
+        "115-2_BM_026",
+        "115-3_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6781",
+      "parent": "t-5797",
+      "order": 3,
+      "natural_key": "單一基因與非典型遺傳疾病>自體染色體顯性遺傳",
+      "title": "自體染色體顯性遺傳",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6781-1",
+          "source": "genetic-inheritance#autosomal-dominant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6781-2",
+          "source": "single-gene-disorders#achondroplasia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6781-3",
+          "source": "genetic-inheritance#table-ad",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_023",
+        "113-1_BM_030",
+        "109-2_BM_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6782",
+      "parent": "t-5797",
+      "order": 4,
+      "natural_key": "單一基因與非典型遺傳疾病>粒線體基因遺傳疾病",
+      "title": "粒線體基因遺傳疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6782-1",
+          "source": "genetic-inheritance#mitochondrial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5798",
+      "parent": null,
+      "order": 3,
+      "natural_key": "多因素遺傳疾病與腫瘤遺傳",
+      "title": "多因素遺傳疾病與腫瘤遺傳",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6783",
+      "parent": "t-5798",
+      "order": 1,
+      "natural_key": "多因素遺傳疾病與腫瘤遺傳>遺傳性腫瘤症候群",
+      "title": "遺傳性腫瘤症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6783-1",
+          "source": "genetic-inheritance#hereditary-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_026",
+        "113-2_BM_024",
+        "114-1_BM_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6784",
+      "parent": "t-5798",
+      "order": 2,
+      "natural_key": "多因素遺傳疾病與腫瘤遺傳>多因素遺傳疾病（如糖尿病）",
+      "title": "多因素遺傳疾病（如糖尿病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6784-1",
+          "source": "genetic-inheritance#multifactorial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5799",
+      "parent": null,
+      "order": 4,
+      "natural_key": "基因組多形性與遺傳諮詢",
+      "title": "基因組多形性與遺傳諮詢",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6785",
+      "parent": "t-5799",
+      "order": 1,
+      "natural_key": "基因組多形性與遺傳諮詢>遺傳諮詢與優生保健",
+      "title": "遺傳諮詢與優生保健",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6785-1",
+          "source": "genetic-inheritance#genetic-counseling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_002",
+        "106-2_makeup_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6786",
+      "parent": "t-5799",
+      "order": 2,
+      "natural_key": "基因組多形性與遺傳諮詢>基因組多形性",
+      "title": "基因組多形性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6786-1",
+          "source": "genetic-inheritance#genomic-polymorphism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5800",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6787",
+      "parent": "t-5800",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "226c59b24ad648f496c5f5cf242bb178a429e570b0f2c0c951aacf9c275b951b"
+}

@@ -1,0 +1,5 @@
+- {{microbial-pathogenesis#summary|細菌靠侵襲力與毒素致病；}}
+- {{microbial-pathogenesis#summary|革蘭氏陽性菌：}}
+- {{sexually-transmitted-infections#summary|梅毒：}}
+- {{respiratory-viral-infections#summary|流感病毒：}}
+- {{herpesviruses#summary|疱疹病毒是有套膜的雙股 DNA 病毒}}

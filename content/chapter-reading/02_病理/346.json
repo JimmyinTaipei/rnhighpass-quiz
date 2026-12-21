@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 346,
+  "version": 1,
+  "revision": "rev-346-1",
+  "status": "review",
+  "intro": "346/intro.md",
+  "sections": [
+    {
+      "key": "t-5804",
+      "parent": null,
+      "order": 1,
+      "natural_key": "病原體總論與比較",
+      "title": "病原體總論與比較",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6795",
+      "parent": "t-5804",
+      "order": 1,
+      "natural_key": "病原體總論與比較>病原體型態與大小比較",
+      "title": "病原體型態與大小比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6795-1",
+          "source": "microbial-pathogenesis#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6795-2",
+          "source": "prions#prion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5805",
+      "parent": null,
+      "order": 2,
+      "natural_key": "細菌性感染",
+      "title": "細菌性感染",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6796",
+      "parent": "t-5805",
+      "order": 1,
+      "natural_key": "細菌性感染>細菌致病機轉總論（內毒素與外毒素）",
+      "title": "細菌致病機轉總論（內毒素與外毒素）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6796-1",
+          "source": "microbial-pathogenesis#toxins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_043",
+        "110-2_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6797",
+      "parent": "t-5805",
+      "order": 2,
+      "natural_key": "細菌性感染>分枝桿菌與螺旋體感染（結核病、梅毒）",
+      "title": "分枝桿菌與螺旋體感染（結核病、梅毒）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6797-1",
+          "source": "tuberculosis#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6797-2",
+          "source": "sexually-transmitted-infections#syphilis-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_026",
+        "106-2_BM_048",
+        "110-1_BM_077"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6798",
+      "parent": "t-5805",
+      "order": 3,
+      "natural_key": "細菌性感染>腸內桿菌與厭氧菌感染",
+      "title": "腸內桿菌與厭氧菌感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6798-1",
+          "source": "gram-negative-bacteria#enterobacteriaceae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6798-2",
+          "source": "anaerobes#features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6798-3",
+          "source": "gram-negative-bacteria#pseudomonas-aeruginosa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6799",
+      "parent": "t-5805",
+      "order": 4,
+      "natural_key": "細菌性感染>革蘭氏陽性與陰性球菌感染",
+      "title": "革蘭氏陽性與陰性球菌感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6799-1",
+          "source": "gram-positive-bacteria#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6799-2",
+          "source": "staphylococcus-aureus#staphylococcus-aureus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6799-3",
+          "source": "streptococci#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6799-4",
+          "source": "gram-negative-bacteria#neisseria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5806",
+      "parent": null,
+      "order": 3,
+      "natural_key": "黴菌、立克次體與非典型病原體感染",
+      "title": "黴菌、立克次體與非典型病原體感染",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6800",
+      "parent": "t-5806",
+      "order": 1,
+      "natural_key": "黴菌、立克次體與非典型病原體感染>黴菌感染",
+      "title": "黴菌感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6800-1",
+          "source": "fungi#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6800-2",
+          "source": "fungi#pneumocystis-jirovecii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6801",
+      "parent": "t-5806",
+      "order": 2,
+      "natural_key": "黴菌、立克次體與非典型病原體感染>立克次體、黴漿體及披衣菌感染",
+      "title": "立克次體、黴漿體及披衣菌感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6801-1",
+          "source": "atypical-bacteria#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5807",
+      "parent": null,
+      "order": 4,
+      "natural_key": "病毒感染",
+      "title": "病毒感染",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6802",
+      "parent": "t-5807",
+      "order": 1,
+      "natural_key": "病毒感染>病毒致病機轉與組織趨向性總論",
+      "title": "病毒致病機轉與組織趨向性總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6802-1",
+          "source": "microbial-pathogenesis#tropism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6802-2",
+          "source": "microbial-pathogenesis#infection-patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6803",
+      "parent": "t-5807",
+      "order": 2,
+      "natural_key": "病毒感染>中樞神經系統與呼吸系統病毒感染",
+      "title": "中樞神經系統與呼吸系統病毒感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6803-1",
+          "source": "respiratory-viral-infections#influenza-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6803-2",
+          "source": "cns-infections#pathogens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6804",
+      "parent": "t-5807",
+      "order": 3,
+      "natural_key": "病毒感染>表皮與其他病毒感染",
+      "title": "表皮與其他病毒感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6804-1",
+          "source": "herpesviruses#varicella-zoster-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6804-2",
+          "source": "microbial-pathogenesis#infection-patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6802-2"
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_037",
+        "111-1_BM_035",
+        "115-3_BM_026"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "80fe72cda434595020a4c006f3d67f92346282e7ec12ac8f8fa7abe793272214"
+}

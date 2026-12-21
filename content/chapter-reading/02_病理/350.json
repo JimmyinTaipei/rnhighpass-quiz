@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 350,
+  "version": 1,
+  "revision": "rev-350-1",
+  "status": "review",
+  "intro": "350/intro.md",
+  "sections": [
+    {
+      "key": "t-5821",
+      "parent": null,
+      "order": 1,
+      "natural_key": "口腔與唾液腺疾病",
+      "title": "口腔與唾液腺疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6838",
+      "parent": "t-5821",
+      "order": 1,
+      "natural_key": "口腔與唾液腺疾病>口腔疾病（先天性畸形、感染、口腔癌）",
+      "title": "口腔疾病（先天性畸形、感染、口腔癌）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6838-1",
+          "source": "head-neck-cancers#oral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_044",
+        "109-2_MS_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6839",
+      "parent": "t-5821",
+      "order": 2,
+      "natural_key": "口腔與唾液腺疾病>唾液腺疾病",
+      "title": "唾液腺疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6839-1",
+          "source": "childhood-infectious-diseases#mumps-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6839-2",
+          "source": "autoimmune-diseases#sjogren",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6839-3",
+          "source": "head-neck-cancers#salivary-gland-diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5822",
+      "parent": null,
+      "order": 2,
+      "natural_key": "食道疾病",
+      "title": "食道疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6840",
+      "parent": "t-5822",
+      "order": 1,
+      "natural_key": "食道疾病>食道炎症與癌症",
+      "title": "食道炎症與癌症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6840-1",
+          "source": "upper-gi-disorders#barrett",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6840-2",
+          "source": "upper-gi-disorders#esophageal-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_033",
+        "111-1_BM_044",
+        "113-2_BM_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6841",
+      "parent": "t-5822",
+      "order": 2,
+      "natural_key": "食道疾病>先天性畸形與功能失調",
+      "title": "先天性畸形與功能失調",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6841-1",
+          "source": "pediatric-gi#tef",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6841-2",
+          "source": "upper-gi-disorders#esophageal-motility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5823",
+      "parent": null,
+      "order": 3,
+      "natural_key": "胃疾病",
+      "title": "胃疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6842",
+      "parent": "t-5823",
+      "order": 1,
+      "natural_key": "胃疾病>胃腫瘤",
+      "title": "胃腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6842-1",
+          "source": "upper-gi-disorders#gastric-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_045",
+        "114-1_BM_023",
+        "109-2_MS_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6843",
+      "parent": "t-5823",
+      "order": 2,
+      "natural_key": "胃疾病>胃炎與消化性潰瘍",
+      "title": "胃炎與消化性潰瘍",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6843-1",
+          "source": "upper-gi-disorders#gastritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6843-2",
+          "source": "upper-gi-disorders#peptic-ulcer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6843-3",
+          "source": "upper-gi-disorders#stress-ulcer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_043",
+        "109-2_BM_045",
+        "110-1_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5824",
+      "parent": null,
+      "order": 4,
+      "natural_key": "小腸疾病",
+      "title": "小腸疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6844",
+      "parent": "t-5824",
+      "order": 1,
+      "natural_key": "小腸疾病>發炎性腸道疾病與吸收不良症候群",
+      "title": "發炎性腸道疾病與吸收不良症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6844-1",
+          "source": "lower-gi-disorders#ibd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6844-2",
+          "source": "lower-gi-disorders#malabsorption",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_043",
+        "107-2_BM_043",
+        "105-2_MS_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6845",
+      "parent": "t-5824",
+      "order": 2,
+      "natural_key": "小腸疾病>機械性障礙與腫瘤",
+      "title": "機械性障礙與腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6845-1",
+          "source": "lower-gi-disorders#obstruction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6845-2",
+          "source": "lower-gi-disorders#diverticular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5825",
+      "parent": null,
+      "order": 5,
+      "natural_key": "大腸疾病",
+      "title": "大腸疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6846",
+      "parent": "t-5825",
+      "order": 1,
+      "natural_key": "大腸疾病>發炎性與息肉性疾病",
+      "title": "發炎性與息肉性疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6846-1",
+          "source": "lower-gi-disorders#ibd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6844-1"
+        },
+        {
+          "readingItemId": "t-6846-2",
+          "source": "lower-gi-disorders#polyps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6846-3",
+          "source": "colorectal-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_044",
+        "110-1_BM_037",
+        "114-3_BM_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6847",
+      "parent": "t-5825",
+      "order": 2,
+      "natural_key": "大腸疾病>大腸腫瘤與肛門疾病（痔瘡）",
+      "title": "大腸腫瘤與肛門疾病（痔瘡）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6847-1",
+          "source": "colorectal-cancer#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6847-2",
+          "source": "lower-gi-disorders#hemorrhoids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6847-3",
+          "source": "colorectal-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6846-3"
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_040",
+        "114-2_BM_025",
+        "114-1_MS_007"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "f63d5368fd73eba7b37a9599bbb0c19219b18523a317a7fb39e280a2a40f31e2"
+}

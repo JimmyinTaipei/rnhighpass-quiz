@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 349,
+  "version": 1,
+  "revision": "rev-349-1",
+  "status": "review",
+  "intro": "349/intro.md",
+  "sections": [
+    {
+      "key": "t-5817",
+      "parent": null,
+      "order": 1,
+      "natural_key": "上呼吸道疾病",
+      "title": "上呼吸道疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6828",
+      "parent": "t-5817",
+      "order": 1,
+      "natural_key": "上呼吸道疾病>鼻咽疾病",
+      "title": "鼻咽疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6828-1",
+          "source": "head-neck-cancers#npc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_025",
+        "109-1_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6829",
+      "parent": "t-5817",
+      "order": 2,
+      "natural_key": "上呼吸道疾病>喉疾病",
+      "title": "喉疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6829-1",
+          "source": "head-neck-cancers#laryngeal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6829-2",
+          "source": "pediatric-respiratory-infections#croup-epiglottitis-bronchiolitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5818",
+      "parent": null,
+      "order": 2,
+      "natural_key": "下呼吸道與肺實質疾病",
+      "title": "下呼吸道與肺實質疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6830",
+      "parent": "t-5818",
+      "order": 1,
+      "natural_key": "下呼吸道與肺實質疾病>慢性阻塞性肺病與其他慢性肺病",
+      "title": "慢性阻塞性肺病與其他慢性肺病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6830-1",
+          "source": "copd#bronchitis-vs-emphysema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6830-2",
+          "source": "asthma#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_039",
+        "107-1_BM_039",
+        "110-1_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6831",
+      "parent": "t-5818",
+      "order": 2,
+      "natural_key": "下呼吸道與肺實質疾病>新生兒與急性呼吸窘迫症候群",
+      "title": "新生兒與急性呼吸窘迫症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6831-1",
+          "source": "ards-respiratory-failure#neonatal-rds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6831-2",
+          "source": "ards-respiratory-failure#ards-pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_045",
+        "112-1_BM_013",
+        "114-1_MS_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6832",
+      "parent": "t-5818",
+      "order": 3,
+      "natural_key": "下呼吸道與肺實質疾病>感染性肺疾病（肺炎、肺膿瘍）",
+      "title": "感染性肺疾病（肺炎、肺膿瘍）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6832-1",
+          "source": "pneumonia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6832-2",
+          "source": "pneumonia#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6832-3",
+          "source": "pneumonia#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6832-4",
+          "source": "atypical-bacteria#mycoplasma-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6832-5",
+          "source": "fungi#pneumocystis-jirovecii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_040",
+        "108-2_BM_037",
+        "113-1_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6833",
+      "parent": "t-5818",
+      "order": 4,
+      "natural_key": "下呼吸道與肺實質疾病>職業性肺病與塵肺症",
+      "title": "職業性肺病與塵肺症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6833-1",
+          "source": "restrictive-lung-diseases#pneumoconiosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6833-2",
+          "source": "restrictive-lung-diseases#asbestos",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_039",
+        "108-2_BM_046",
+        "113-2_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6834",
+      "parent": "t-5818",
+      "order": 5,
+      "natural_key": "下呼吸道與肺實質疾病>呼吸衰竭",
+      "title": "呼吸衰竭",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6834-1",
+          "source": "ards-respiratory-failure#respiratory-failure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5819",
+      "parent": null,
+      "order": 3,
+      "natural_key": "肋膜與胸腔疾病",
+      "title": "肋膜與胸腔疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6835",
+      "parent": "t-5819",
+      "order": 1,
+      "natural_key": "肋膜與胸腔疾病>肋膜炎、氣胸與水胸",
+      "title": "肋膜炎、氣胸與水胸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6835-1",
+          "source": "pleural-chest-trauma#effusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6835-2",
+          "source": "pleural-chest-trauma#pneumothorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6835-3",
+          "source": "pleural-chest-trauma#empyema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_035",
+        "107-2_MS_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5820",
+      "parent": null,
+      "order": 4,
+      "natural_key": "肺部腫瘤與肉芽腫性疾病",
+      "title": "肺部腫瘤與肉芽腫性疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6836",
+      "parent": "t-5820",
+      "order": 1,
+      "natural_key": "肺部腫瘤與肉芽腫性疾病>肺部腫瘤",
+      "title": "肺部腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6836-1",
+          "source": "lung-cancer#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_041",
+        "110-2_BM_045",
+        "115-3_BM_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6837",
+      "parent": "t-5820",
+      "order": 2,
+      "natural_key": "肺部腫瘤與肉芽腫性疾病>肉樣瘤病",
+      "title": "肉樣瘤病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6837-1",
+          "source": "restrictive-lung-diseases#interstitial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6837-2",
+          "source": "inflammation-repair#granulomatous-inflammation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "0c92cb65a8b487305c65c8f2f340ce1358a6a1d35b7ddc4223d825b3eacf2b50"
+}

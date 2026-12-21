@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 352,
+  "version": 1,
+  "revision": "rev-352-1",
+  "status": "review",
+  "intro": "352/intro.md",
+  "sections": [
+    {
+      "key": "t-5830",
+      "parent": null,
+      "order": 1,
+      "natural_key": "腎臟疾病",
+      "title": "腎臟疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6856",
+      "parent": "t-5830",
+      "order": 1,
+      "natural_key": "腎臟疾病>腎絲球疾病",
+      "title": "腎絲球疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6856-1",
+          "source": "glomerular-diseases#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6856-2",
+          "source": "glomerular-diseases#nephrotic-pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6856-3",
+          "source": "glomerular-diseases#nephrotic-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6856-4",
+          "source": "glomerular-diseases#other-gn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_045",
+        "114-1_BM_028",
+        "114-2_BM_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6857",
+      "parent": "t-5830",
+      "order": 2,
+      "natural_key": "腎臟疾病>腎臟腫瘤",
+      "title": "腎臟腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6857-1",
+          "source": "pediatric-cancers#wilms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6857-2",
+          "source": "urologic-disorders#renal-cell-carcinoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_045",
+        "109-2_BM_038",
+        "113-3_MS_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6858",
+      "parent": "t-5830",
+      "order": 3,
+      "natural_key": "腎臟疾病>腎血管疾病與腎結石",
+      "title": "腎血管疾病與腎結石",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6858-1",
+          "source": "urologic-disorders#stone-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_044",
+        "108-1_BM_046",
+        "106-2_MS_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6859",
+      "parent": "t-5830",
+      "order": 4,
+      "natural_key": "腎臟疾病>腎小管與間質疾病",
+      "title": "腎小管與間質疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6859-1",
+          "source": "acute-kidney-injury#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6859-2",
+          "source": "urinary-tract-infection#pyelonephritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_045",
+        "108-1_BM_037",
+        "108-2_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6860",
+      "parent": "t-5830",
+      "order": 5,
+      "natural_key": "腎臟疾病>先天性畸形",
+      "title": "先天性畸形",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6860-1",
+          "source": "single-gene-disorders#pkd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_034",
+        "110-2_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6861",
+      "parent": "t-5830",
+      "order": 6,
+      "natural_key": "腎臟疾病>腎衰竭",
+      "title": "腎衰竭",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6861-1",
+          "source": "acute-kidney-injury#oliguric-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6861-2",
+          "source": "chronic-kidney-disease#anemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_064",
+        "105-2_MS_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5831",
+      "parent": null,
+      "order": 2,
+      "natural_key": "泌尿道疾病",
+      "title": "泌尿道疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6862",
+      "parent": "t-5831",
+      "order": 1,
+      "natural_key": "泌尿道疾病>先天性異常與感染（泌尿道感染）",
+      "title": "先天性異常與感染（泌尿道感染）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6862-1",
+          "source": "urinary-tract-infection#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6862-2",
+          "source": "pediatric-genitourinary#vur",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6862-3",
+          "source": "urinary-tract-infection#pyelonephritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6859-2"
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_064",
+        "108-2_BM_068",
+        "115-3_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6863",
+      "parent": "t-5831",
+      "order": 2,
+      "natural_key": "泌尿道疾病>阻塞與水腎病",
+      "title": "阻塞與水腎病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6863-1",
+          "source": "urologic-disorders#hydronephrosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6864",
+      "parent": "t-5831",
+      "order": 3,
+      "natural_key": "泌尿道疾病>泌尿道腫瘤",
+      "title": "泌尿道腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6864-1",
+          "source": "urologic-disorders#bladder-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5832",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6865",
+      "parent": "t-5832",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "5c9fb8c50bd28814a30acb15cc6f60d097461bfda9fcb205fa157a209834f2d6"
+}

@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 342,
+  "version": 1,
+  "revision": "rev-342-1",
+  "status": "review",
+  "intro": "342/intro.md",
+  "sections": [
+    {
+      "key": "t-5786",
+      "parent": null,
+      "order": 1,
+      "natural_key": "腫瘤之診斷與治療",
+      "title": "腫瘤之診斷與治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6757",
+      "parent": "t-5786",
+      "order": 1,
+      "natural_key": "腫瘤之診斷與治療>腫瘤標記與病理診斷",
+      "title": "腫瘤標記與病理診斷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6757-1",
+          "source": "tumor-markers#uses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6757-2",
+          "source": "tumor-markers#common-markers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6757-3",
+          "source": "neoplasia#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_016",
+        "105-1_MS_044",
+        "112-2_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6758",
+      "parent": "t-5786",
+      "order": 2,
+      "natural_key": "腫瘤之診斷與治療>治療通則（手術、化學治療、放射治療）",
+      "title": "治療通則（手術、化學治療、放射治療）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6758-1",
+          "source": "cancer#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6758-2",
+          "source": "cancer#surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6758-3",
+          "source": "cancer#radiotherapy-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5787",
+      "parent": null,
+      "order": 2,
+      "natural_key": "異常發育與腫瘤命名",
+      "title": "異常發育與腫瘤命名",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6759",
+      "parent": "t-5787",
+      "order": 1,
+      "natural_key": "異常發育與腫瘤命名>腫瘤之命名與分類",
+      "title": "腫瘤之命名與分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6759-1",
+          "source": "neoplasia#nomenclature",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_043",
+        "109-2_BM_048",
+        "111-1_MS_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6760",
+      "parent": "t-5787",
+      "order": 2,
+      "natural_key": "異常發育與腫瘤命名>常見異常發育現象",
+      "title": "常見異常發育現象",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6760-1",
+          "source": "neoplasia#abnormal-growth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_037",
+        "107-2_BM_037",
+        "115-3_BM_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5788",
+      "parent": null,
+      "order": 3,
+      "natural_key": "腫瘤特性",
+      "title": "腫瘤特性",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6761",
+      "parent": "t-5788",
+      "order": 1,
+      "natural_key": "腫瘤特性>良性與惡性腫瘤之區別",
+      "title": "良性與惡性腫瘤之區別",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6761-1",
+          "source": "neoplasia#benign-vs-malignant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_036",
+        "110-2_BM_044",
+        "111-1_BM_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6762",
+      "parent": "t-5788",
+      "order": 2,
+      "natural_key": "腫瘤特性>腫瘤之侵犯與轉移",
+      "title": "腫瘤之侵犯與轉移",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6762-1",
+          "source": "neoplasia#metastasis-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6762-2",
+          "source": "neoplasia#metastasis-routes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6762-3",
+          "source": "neoplasia#bone-metastasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_036",
+        "113-1_MS_022",
+        "113-2_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6763",
+      "parent": "t-5788",
+      "order": 3,
+      "natural_key": "腫瘤特性>腫瘤分級與分期",
+      "title": "腫瘤分級與分期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6763-1",
+          "source": "neoplasia#grading-staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6763-2",
+          "source": "neoplasia#tnm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_042",
+        "112-2_BM_027",
+        "112-1_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5789",
+      "parent": null,
+      "order": 4,
+      "natural_key": "腫瘤之病因學",
+      "title": "腫瘤之病因學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6764",
+      "parent": "t-5789",
+      "order": 1,
+      "natural_key": "腫瘤之病因學>癌症遺傳與基因機轉",
+      "title": "癌症遺傳與基因機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6764-1",
+          "source": "neoplasia#molecular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6764-2",
+          "source": "neoplasia#gene-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6764-3",
+          "source": "neoplasia#key-genes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_038",
+        "106-1_BM_036",
+        "113-2_BM_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6765",
+      "parent": "t-5789",
+      "order": 2,
+      "natural_key": "腫瘤之病因學>致癌因子（化學、物理、病毒）",
+      "title": "致癌因子（化學、物理、病毒）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6765-1",
+          "source": "neoplasia#chemical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6765-2",
+          "source": "neoplasia#physical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6765-3",
+          "source": "neoplasia#biological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6765-4",
+          "source": "neoplasia#other-risks",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_036",
+        "113-3_BM_023",
+        "110-2_MS_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5790",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6766",
+      "parent": "t-5790",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "3aec40e5b619ad39353ba8b19e412274f177db3758cbcfc2272968bb62c8af7c"
+}

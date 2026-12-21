@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 348,
+  "version": 1,
+  "revision": "rev-348-1",
+  "status": "review",
+  "intro": "348/intro.md",
+  "sections": [
+    {
+      "key": "t-5811",
+      "parent": null,
+      "order": 1,
+      "natural_key": "貧血",
+      "title": "貧血",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6815",
+      "parent": "t-5811",
+      "order": 1,
+      "natural_key": "貧血>溶血性貧血（含海洋性貧血、鐮狀細胞貧血）",
+      "title": "溶血性貧血（含海洋性貧血、鐮狀細胞貧血）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6815-1",
+          "source": "anemias#hemolytic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6815-2",
+          "source": "single-gene-disorders#thalassemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6815-3",
+          "source": "single-gene-disorders#g6pd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_037",
+        "115-1_BM_026",
+        "115-3_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6816",
+      "parent": "t-5811",
+      "order": 2,
+      "natural_key": "貧血>缺鐵性與巨母紅血球性貧血",
+      "title": "缺鐵性與巨母紅血球性貧血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6816-1",
+          "source": "anemias#iron-deficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6816-2",
+          "source": "anemias#pernicious",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_041",
+        "107-1_BM_041",
+        "107-2_BM_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6817",
+      "parent": "t-5811",
+      "order": 3,
+      "natural_key": "貧血>再生不良性貧血",
+      "title": "再生不良性貧血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6817-1",
+          "source": "anemias#aplastic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6818",
+      "parent": "t-5811",
+      "order": 4,
+      "natural_key": "貧血>貧血病因與分類比較",
+      "title": "貧血病因與分類比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6818-1",
+          "source": "anemias#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_MS_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5812",
+      "parent": null,
+      "order": 2,
+      "natural_key": "白血球與骨髓增生性疾病",
+      "title": "白血球與骨髓增生性疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6819",
+      "parent": "t-5812",
+      "order": 1,
+      "natural_key": "白血球與骨髓增生性疾病>非贅瘤性血球異常疾病",
+      "title": "非贅瘤性血球異常疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6819-1",
+          "source": "herpesviruses#epstein-barr-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6819-2",
+          "source": "anemias#polycythemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_040",
+        "110-1_MS_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5813",
+      "parent": null,
+      "order": 3,
+      "natural_key": "血液系統之惡性腫瘤",
+      "title": "血液系統之惡性腫瘤",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6820",
+      "parent": "t-5813",
+      "order": 1,
+      "natural_key": "血液系統之惡性腫瘤>惡性淋巴瘤",
+      "title": "惡性淋巴瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6820-1",
+          "source": "lymphoma-myeloma#hodgkin-vs-nhl",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6820-2",
+          "source": "lymphoma-myeloma#nhl-subtypes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6820-3",
+          "source": "lymphoma-myeloma#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_041",
+        "108-2_BM_039",
+        "114-3_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6821",
+      "parent": "t-5813",
+      "order": 2,
+      "natural_key": "血液系統之惡性腫瘤>白血病",
+      "title": "白血病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6821-1",
+          "source": "leukemia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_042",
+        "112-3_BM_028",
+        "110-1_MS_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6822",
+      "parent": "t-5813",
+      "order": 3,
+      "natural_key": "血液系統之惡性腫瘤>漿細胞腫瘤（多發性骨髓瘤）",
+      "title": "漿細胞腫瘤（多發性骨髓瘤）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6822-1",
+          "source": "lymphoma-myeloma#myeloma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5814",
+      "parent": null,
+      "order": 4,
+      "natural_key": "出血與凝血疾病",
+      "title": "出血與凝血疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6823",
+      "parent": "t-5814",
+      "order": 1,
+      "natural_key": "出血與凝血疾病>血友病與相關凝血因子疾病",
+      "title": "血友病與相關凝血因子疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6823-1",
+          "source": "bleeding-disorders#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6823-2",
+          "source": "bleeding-disorders#hemophilia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6823-3",
+          "source": "bleeding-disorders#itp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_044",
+        "115-2_BM_026",
+        "111-1_MS_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6824",
+      "parent": "t-5814",
+      "order": 2,
+      "natural_key": "出血與凝血疾病>瀰漫性血管內凝血",
+      "title": "瀰漫性血管內凝血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6824-1",
+          "source": "bleeding-disorders#dic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5815",
+      "parent": null,
+      "order": 5,
+      "natural_key": "血型、輸血與脾臟疾病",
+      "title": "血型、輸血與脾臟疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6825",
+      "parent": "t-5815",
+      "order": 1,
+      "natural_key": "血型、輸血與脾臟疾病>血型與輸血反應",
+      "title": "血型與輸血反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6825-1",
+          "source": "transfusion-reactions#reactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6825-2",
+          "source": "transfusion-reactions#rhig",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6826",
+      "parent": "t-5815",
+      "order": 2,
+      "natural_key": "血型、輸血與脾臟疾病>脾臟疾病",
+      "title": "脾臟疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6826-1",
+          "source": "anemias#spleen-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5816",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6827",
+      "parent": "t-5816",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "9f594116c59306b942568a44cfd6b4f1d1121c5d5c29876b915292df81130591"
+}

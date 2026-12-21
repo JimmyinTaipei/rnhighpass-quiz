@@ -1,0 +1,5 @@
+- {{benign-gynecologic-disorders#summary|子宮內膜異位症：}}
+- {{gynecologic-cancers#summary|子宮頸癌}}
+- {{gynecologic-cancers#summary|卵巢癌}}
+- {{male-reproductive-disorders#summary|睪丸腫瘤：}}
+- {{breast-cancer#summary|台灣女性發生率第一}}

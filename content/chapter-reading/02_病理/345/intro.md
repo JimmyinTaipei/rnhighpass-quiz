@@ -1,0 +1,5 @@
+- {{environmental-injury#summary|游離輻射：}}
+- {{environmental-injury#summary|熱中暑：}}
+- {{environmental-injury#summary|一氧化碳：}}
+- {{nutritional-disorders#summary|消瘦症(marasmus)：}}
+- {{nutritional-disorders#summary|缺乏症口訣：}}
