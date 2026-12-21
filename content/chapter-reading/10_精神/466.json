@@ -4,7 +4,8 @@
   "chapterId": 466,
   "version": 1,
   "revision": "rev-466-1",
-  "status": "draft",
+  "status": "review",
+  "intro": "466/intro.md",
   "sections": [
     {
       "key": "t-6355",
@@ -13,43 +14,7 @@
       "natural_key": "雙相情緒障礙症",
       "title": "雙相情緒障礙症",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6355-1",
-          "source": "bipolar-disorder#mania",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6355-2",
-          "source": "bipolar-disorder#hypomania-depression",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6355-3",
-          "source": "bipolar-disorder#types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6355-4",
-          "source": "bipolar-disorder#etiology",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6355-5",
-          "source": "bipolar-disorder#acute-mania",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -59,17 +24,26 @@
       "order": 1,
       "natural_key": "雙相情緒障礙症>診斷分類與診斷準則",
       "title": "診斷分類與診斷準則",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8279-1",
+          "source": "bipolar-disorder#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8279-2",
           "source": "bipolar-disorder#types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6355-3"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-3_PC_008"
+      ],
       "extensions": []
     },
     {
@@ -82,13 +56,45 @@
       "items": [
         {
           "readingItemId": "t-8280-1",
+          "source": "bipolar-disorder#etiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8280-2",
           "source": "bipolar-disorder#defense-mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8280-3",
+          "source": "bipolar-disorder#acute-mania",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8280-4",
+          "source": "bipolar-disorder#bipolar-depression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8280-5",
+          "source": "bipolar-disorder#maintenance",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_PC_012",
+        "113-1_PC_008",
+        "112-3_PC_016"
+      ],
       "extensions": []
     },
     {
@@ -97,17 +103,28 @@
       "order": 3,
       "natural_key": "雙相情緒障礙症>躁症發作與輕躁症發作",
       "title": "躁症發作與輕躁症發作",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8281-1",
+          "source": "bipolar-disorder#mania",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8281-2",
           "source": "bipolar-disorder#hypomania-depression",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6355-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-2_PC_008",
+        "110-2_PC_021",
+        "110-1_PC_012"
+      ],
       "extensions": []
     },
     {
@@ -117,36 +134,7 @@
       "natural_key": "鬱症與憂鬱症類障礙",
       "title": "鬱症與憂鬱症類障礙",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6356-1",
-          "source": "depressive-disorder#manifestations",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6356-2",
-          "source": "depressive-disorder#diagnostic-criteria",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6356-3",
-          "source": "depressive-disorder#other-depressive",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6356-4",
-          "source": "depressive-disorder#treatment-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -160,13 +148,38 @@
       "items": [
         {
           "readingItemId": "t-8282-1",
+          "source": "depressive-disorder#biological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8282-2",
+          "source": "depressive-disorder#psychological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8282-3",
           "source": "depressive-disorder#social",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8282-4",
+          "source": "depressive-disorder#treatment-principles",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-3_PC_007",
+        "115-2_PC_010",
+        "114-3_PC_014"
+      ],
       "extensions": []
     },
     {
@@ -175,17 +188,35 @@
       "order": 2,
       "natural_key": "鬱症與憂鬱症類障礙>鬱症與持續性憂鬱症（輕鬱症）",
       "title": "鬱症與持續性憂鬱症（輕鬱症）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8283-1",
           "source": "depressive-disorder#manifestations",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6356-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8283-2",
+          "source": "depressive-disorder#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8283-3",
+          "source": "depressive-disorder#other-depressive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-2_PC_012",
+        "113-1_PC_009",
+        "110-1_PC_017"
+      ],
       "extensions": []
     },
     {
@@ -194,17 +225,19 @@
       "order": 3,
       "natural_key": "鬱症與憂鬱症類障礙>侵擾性情緒失調症與經期前情緒低落症",
       "title": "侵擾性情緒失調症與經期前情緒低落症",
-      "coverage": "primary",
+      "coverage": "shared",
       "items": [
         {
           "readingItemId": "t-8284-1",
-          "source": "depressive-disorder#assessment-tools",
+          "source": "depressive-disorder#other-depressive",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-8283-3"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_PC_015"
+      ],
       "extensions": []
     },
     {
@@ -214,57 +247,7 @@
       "natural_key": "護理處置",
       "title": "護理處置",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6357-1",
-          "source": "bipolar-disorder#nursing-environment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6357-2",
-          "source": "bipolar-disorder#nursing-physical",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6357-3",
-          "source": "bipolar-disorder#nursing-activity",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6357-4",
-          "source": "bipolar-disorder#nursing-communication",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6357-5",
-          "source": "depressive-disorder#nursing-priorities",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6357-6",
-          "source": "depressive-disorder#nursing-communication",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6357-7",
-          "source": "depressive-disorder#nursing-family",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -274,17 +257,42 @@
       "order": 1,
       "natural_key": "護理處置>躁症病人護理措施：環境安全、生理需求、活動安排",
       "title": "躁症病人護理措施：環境安全、生理需求、活動安排",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8285-1",
-          "source": "bipolar-disorder#nursing-communication",
+          "source": "bipolar-disorder#nursing-priorities",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6357-4"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8285-2",
+          "source": "bipolar-disorder#nursing-environment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8285-3",
+          "source": "bipolar-disorder#nursing-physical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8285-4",
+          "source": "bipolar-disorder#nursing-activity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-3_PC_019",
+        "114-3_PC_011",
+        "113-3_PC_008"
+      ],
       "extensions": []
     },
     {
@@ -297,13 +305,31 @@
       "items": [
         {
           "readingItemId": "t-8286-1",
-          "source": "depressive-disorder#nursing-discharge",
+          "source": "depressive-disorder#nursing-priorities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8286-2",
+          "source": "depressive-disorder#nursing-physical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8286-3",
+          "source": "depressive-disorder#nursing-activity",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-2_PC_011",
+        "114-1_PC_011",
+        "112-1_PC_016"
+      ],
       "extensions": []
     },
     {
@@ -312,17 +338,28 @@
       "order": 3,
       "natural_key": "護理處置>躁症病人護理措施：溝通方式與不合宜行為處理",
       "title": "躁症病人護理措施：溝通方式與不合宜行為處理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8287-1",
           "source": "bipolar-disorder#nursing-communication",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6357-4"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8287-2",
+          "source": "bipolar-disorder#nursing-discharge",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-1_PC_011",
+        "114-3_PC_020",
+        "114-2_PC_012"
+      ],
       "extensions": []
     },
     {
@@ -331,17 +368,35 @@
       "order": 4,
       "natural_key": "護理處置>鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
       "title": "鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8288-1",
+          "source": "depressive-disorder#nursing-communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8288-2",
+          "source": "depressive-disorder#nursing-family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8288-3",
           "source": "depressive-disorder#nursing-discharge",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-8286-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_PC_012",
+        "112-2_PC_018",
+        "112-1_PC_020"
+      ],
       "extensions": []
     },
     {
@@ -363,8 +418,13 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-1_PC_010",
+        "114-1_PC_003",
+        "110-1_PC_009"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "c5e23eb7c313e64fefc747bc7f7fb9e8e59b2a31dea479ce5836424ba3fcf593"
 }

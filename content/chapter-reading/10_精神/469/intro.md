@@ -1,0 +1,5 @@
+- {{personality-disorders#summary|一般特徵：}}
+- {{personality-disorders#summary|A 群（古怪）：}}
+- {{personality-disorders#summary|B 群（戲劇化、情緒化）：}}
+- {{personality-disorders#summary|C 群（焦慮害怕）：}}
+- {{personality-disorders#summary|護理：}}

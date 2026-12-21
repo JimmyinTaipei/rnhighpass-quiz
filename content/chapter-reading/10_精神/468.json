@@ -4,7 +4,8 @@
   "chapterId": 468,
   "version": 1,
   "revision": "rev-468-1",
-  "status": "draft",
+  "status": "review",
+  "intro": "468/intro.md",
   "sections": [
     {
       "key": "t-6365",
@@ -13,29 +14,7 @@
       "natural_key": "身體症狀及相關障礙症",
       "title": "身體症狀及相關障礙症",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6365-1",
-          "source": "somatic-dissociative-disorders#somatic-comparison",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6365-2",
-          "source": "somatic-dissociative-disorders#somatic-mechanism",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6365-3",
-          "source": "somatic-dissociative-disorders#somatic-treatment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -45,17 +24,20 @@
       "order": 1,
       "natural_key": "身體症狀及相關障礙症>身體症狀障礙症",
       "title": "身體症狀障礙症",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8302-1",
-          "source": "somatic-dissociative-disorders#somatic-mechanism",
+          "source": "somatic-dissociative-disorders#somatic-comparison",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6365-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_PC_016",
+        "113-3_PC_016"
+      ],
       "extensions": []
     },
     {
@@ -71,10 +53,14 @@
           "source": "somatic-dissociative-disorders#somatic-comparison",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6365-1"
+          "sharedAt": "t-8302-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-2_PC_016",
+        "110-2_PC_027",
+        "107-2_PC_002"
+      ],
       "extensions": []
     },
     {
@@ -83,17 +69,20 @@
       "order": 3,
       "natural_key": "身體症狀及相關障礙症>病因學與臨床表徵",
       "title": "病因學與臨床表徵",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8304-1",
           "source": "somatic-dissociative-disorders#somatic-mechanism",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6365-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-2_PC_024",
+        "109-1_PC_025"
+      ],
       "extensions": []
     },
     {
@@ -102,8 +91,16 @@
       "order": 4,
       "natural_key": "身體症狀及相關障礙症>罹病焦慮症",
       "title": "罹病焦慮症",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8305-1",
+          "source": "somatic-dissociative-disorders#somatic-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8302-1"
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -114,22 +111,7 @@
       "natural_key": "解離症",
       "title": "解離症",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6366-1",
-          "source": "somatic-dissociative-disorders#dissociative",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6366-2",
-          "source": "somatic-dissociative-disorders#dissociative-comparison",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -139,17 +121,19 @@
       "order": 1,
       "natural_key": "解離症>病因學與臨床表徵",
       "title": "病因學與臨床表徵",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8306-1",
-          "source": "somatic-dissociative-disorders#dissociative",
+          "source": "somatic-dissociative-disorders#dissociative-comparison",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6366-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_PC_024"
+      ],
       "extensions": []
     },
     {
@@ -158,8 +142,16 @@
       "order": 2,
       "natural_key": "解離症>解離性身分障礙症",
       "title": "解離性身分障礙症",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8307-1",
+          "source": "somatic-dissociative-disorders#dissociative-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8306-1"
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -169,8 +161,16 @@
       "order": 3,
       "natural_key": "解離症>解離性失憶症",
       "title": "解離性失憶症",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8308-1",
+          "source": "somatic-dissociative-disorders#dissociative-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8306-1"
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -180,8 +180,16 @@
       "order": 4,
       "natural_key": "解離症>失自我感障礙症／失現實感障礙症",
       "title": "失自我感障礙症／失現實感障礙症",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8309-1",
+          "source": "somatic-dissociative-disorders#dissociative-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8306-1"
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -192,29 +200,7 @@
       "natural_key": "護理處置",
       "title": "護理處置",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6367-1",
-          "source": "somatic-dissociative-disorders#somatic-nursing-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6367-2",
-          "source": "somatic-dissociative-disorders#somatic-goals",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-6367-3",
-          "source": "somatic-dissociative-disorders#dissociative-nursing",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -224,17 +210,28 @@
       "order": 1,
       "natural_key": "護理處置>身體症狀障礙症之護理處置",
       "title": "身體症狀障礙症之護理處置",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8310-1",
+          "source": "somatic-dissociative-disorders#somatic-nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8310-2",
           "source": "somatic-dissociative-disorders#somatic-goals",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6367-2"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-2_PC_016",
+        "110-1_PC_023",
+        "109-1_PC_027"
+      ],
       "extensions": []
     },
     {
@@ -243,17 +240,20 @@
       "order": 2,
       "natural_key": "護理處置>解離症之護理處置",
       "title": "解離症之護理處置",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8311-1",
-          "source": "somatic-dissociative-disorders#dissociative",
+          "source": "somatic-dissociative-disorders#dissociative-nursing",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6366-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-3_PC_015",
+        "114-3_PC_010"
+      ],
       "extensions": []
     },
     {
@@ -262,8 +262,23 @@
       "order": 3,
       "natural_key": "護理處置>治療及護理過程",
       "title": "治療及護理過程",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8312-1",
+          "source": "somatic-dissociative-disorders#somatic-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8312-2",
+          "source": "somatic-dissociative-disorders#somatic-nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8310-1"
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -286,8 +301,11 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_PC_008"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "936c38313f721b151dc973b031ee67f4c59229cf7cb9c45a1cf89e5a9df799bc"
 }
