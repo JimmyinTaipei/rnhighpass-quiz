@@ -24,7 +24,7 @@ const draft = {
   }],
 };
 
-function run(approved = list, file = draft, artifact = manifest, scenario) {
+function run(approved = list, file = draft, artifact = manifest, scenario, fixture = draft) {
   const root = mkdtempSync(join(tmpdir(), "chapter-reading-"));
   function write(path, data) {
     if (data === null) return;
@@ -38,7 +38,9 @@ function run(approved = list, file = draft, artifact = manifest, scenario) {
     const meta = { chapters: [chapter], topics };
     const bank = { chapter_id: 1, topics, questions: [{ id: "115-1_FA_001", topic_id: 12, stem: "test" }], cross_questions: [] };
     const article = { slug: "sample", title: "sample", sections: [
-      { id: "one", title: "one", children: [], content: { type: "root", children: [] } },
+      { id: "one", title: "one", content: { type: "root", children: [] }, children: [
+        { id: "child", title: "child", children: [], content: { type: "root", children: [{ type: "text", value: "正文" }] } },
+      ] },
     ] };
     write("public/content-data/meta.json", meta);
     write("public/content-data/chapters/1.json", bank);
@@ -53,7 +55,7 @@ function run(approved = list, file = draft, artifact = manifest, scenario) {
     write("content/chapter-reading/approved.json", approved);
     write("content/chapter-reading/preview.json", empty);
     const folder = join(root, "content/chapter-reading/test");
-    const out = compile({ ...draft, status: "draft" }, chapter, folder, catalogue(root, meta));
+    const out = compile({ ...fixture, status: "draft" }, chapter, folder, catalogue(root, meta));
     const signed = { ...file, sourceDigest: file?.sourceDigest === "fixture" ? out.manifest.sourceDigest : file?.sourceDigest };
     write("content/chapter-reading/test/1.json", file && signed);
     write("public/chapter-reading/1/test-1/manifest.json", artifact && { ...out.manifest, ...artifact });
@@ -71,6 +73,34 @@ test("未列入清單的錯稿只警告", () => {
   const result = run(empty, { ...draft, status: "bad" }, null);
   assert.equal(result.count, 0);
   assert.match(result.warnings[0], /status/);
+});
+
+function runItems(status, items) {
+  const file = { ...draft, status, sections: [{ ...draft.sections[0], items }] };
+  const approved = status === "approved";
+  return run(approved ? list : empty, file, approved ? manifest : null, undefined, file);
+}
+
+const parent = { ...draft.sections[0].items[0], includeChildren: false };
+const child = { ...parent, source: "sample#child", readingItemId: "child" };
+const emptyBlock = /第 1 章 節 one 來源 sample#one 空區塊，改 includeChildren: true 或逐一列子節/;
+test("空區塊在 draft 只警告", () => {
+  const { warnings } = runItems("draft", [parent]);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], emptyBlock);
+});
+for (const status of ["review", "approved"]) {
+  test(`${status} 即使同節另有正文也擋空區塊`, () => {
+    assert.throws(() => runItems(status, [parent, child]), emptyBlock);
+  });
+}
+test("逐一列子節或 includeChildren 展開子節皆可通過", () => {
+  assert.deepEqual(runItems("review", [child]).warnings, []);
+  assert.deepEqual(runItems("review", [{ ...parent, includeChildren: true }]).warnings, []);
+});
+test("sharedAt 回連不算空區塊", () => {
+  const shared = { ...child, readingItemId: "shared", sharedAt: child.readingItemId };
+  assert.deepEqual(runItems("approved", [child, shared]), { count: 1, warnings: [] });
 });
 
 const withEntry = changes => ({ ...list, chapters: { 1: { ...entry, ...changes } } });

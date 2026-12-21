@@ -172,6 +172,22 @@ export function collect(root, verify = false) {
 
 export function checkChapterReading(root = project) {
   const { approved, warnings, artifacts } = collect(root, true);
+  const errors = [];
+  for (const { manifest, chunks } of artifacts.values()) {
+    const issues = manifest.status === "draft" ? warnings : errors;
+    for (const { key, blocks } of Object.values(chunks).flatMap(chunk => chunk.rows)) {
+      for (const block of blocks) {
+        // 前置閱讀沒有 wrapper，共讀與已展開的來源只留下 back 回連。
+        if (!block.wrapper || block.back) continue;
+        if (block.content.children.length === 0 && block.parts.length === 0) {
+          issues.push(`第 ${manifest.chapterId} 章 節 ${key} 來源 ${block.source} 空區塊，改 includeChildren: true 或逐一列子節`);
+        }
+      }
+    }
+  }
+  if (errors.length) {
+    throw new Error([...errors, ...warnings.map(w => "警告：" + w)].join("\n"));
+  }
   const path = join(root, "public/chapter-reading");
   if (existsSync(path)) {
     for (const id of readdirSync(path)) {
