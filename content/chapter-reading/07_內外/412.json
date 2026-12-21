@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 412,
+  "version": 1,
+  "revision": "rev-412-1",
+  "status": "review",
+  "intro": "412/intro.md",
+  "sections": [
+    {
+      "key": "t-6100",
+      "parent": null,
+      "order": 1,
+      "natural_key": "免疫系統基本概念",
+      "title": "免疫系統基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7549",
+      "parent": "t-6100",
+      "order": 1,
+      "natural_key": "免疫系統基本概念>免疫系統組成與免疫反應機轉",
+      "title": "免疫系統組成與免疫反應機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7549-1",
+          "source": "immune-system-basics#innate-vs-adaptive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7549-2",
+          "source": "immune-system-basics#active-passive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7549-3",
+          "source": "b-lymphocytes#humoral-vs-cellular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7549-4",
+          "source": "b-lymphocytes#primary-secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7549-5",
+          "source": "immunoglobulins-hla#isotypes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_050",
+        "110-2_MS_049",
+        "112-2_MS_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7550",
+      "parent": "t-6100",
+      "order": 2,
+      "natural_key": "免疫系統基本概念>免疫功能評估",
+      "title": "免疫功能評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7550-1",
+          "source": "immunology-labs#allergy-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7550-2",
+          "source": "immunology-labs#ana",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_048",
+        "108-2_MS_047",
+        "115-1_MS_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6101",
+      "parent": null,
+      "order": 2,
+      "natural_key": "過敏反應疾病",
+      "title": "過敏反應疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7551",
+      "parent": "t-6101",
+      "order": 1,
+      "natural_key": "過敏反應疾病>第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）",
+      "title": "第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7551-1",
+          "source": "hypersensitivity-reactions#type-3",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7551-2",
+          "source": "sle#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7551-3",
+          "source": "sle#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7551-4",
+          "source": "rheumatoid-arthritis#joint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7551-5",
+          "source": "rheumatoid-arthritis#dmards",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7551-6",
+          "source": "rheumatoid-arthritis#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_045",
+        "110-1_MS_050",
+        "115-3_MS_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7552",
+      "parent": "t-6101",
+      "order": 2,
+      "natural_key": "過敏反應疾病>第一型過敏反應（過敏性休克、異位性過敏）",
+      "title": "第一型過敏反應（過敏性休克、異位性過敏）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7552-1",
+          "source": "hypersensitivity-reactions#sensitization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7552-2",
+          "source": "hypersensitivity-reactions#mediators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7552-3",
+          "source": "hypersensitivity-reactions#type-1-diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7552-4",
+          "source": "allergic-rhinitis#environment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_047",
+        "109-1_MS_044",
+        "111-2_MS_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7553",
+      "parent": "t-6101",
+      "order": 3,
+      "natural_key": "過敏反應疾病>第二型過敏反應（溶血性輸血反應、自體免疫疾病）",
+      "title": "第二型過敏反應（溶血性輸血反應、自體免疫疾病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7553-1",
+          "source": "hypersensitivity-reactions#type-2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_048",
+        "112-1_MS_047",
+        "115-1_MS_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7554",
+      "parent": "t-6101",
+      "order": 4,
+      "natural_key": "過敏反應疾病>第四型過敏反應（接觸性皮膚炎、肉芽腫）",
+      "title": "第四型過敏反應（接觸性皮膚炎、肉芽腫）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7554-1",
+          "source": "hypersensitivity-reactions#type-4",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7554-2",
+          "source": "allergic-contact-dermatitis-latex#acd-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7554-3",
+          "source": "allergic-contact-dermatitis-latex#acd-clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7554-4",
+          "source": "allergic-contact-dermatitis-latex#acd-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_047",
+        "111-2_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6102",
+      "parent": null,
+      "order": 3,
+      "natural_key": "免疫缺陷症",
+      "title": "免疫缺陷症",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7555",
+      "parent": "t-6102",
+      "order": 1,
+      "natural_key": "免疫缺陷症>繼發性免疫缺陷症（人類免疫缺乏病毒感染）",
+      "title": "繼發性免疫缺陷症（人類免疫缺乏病毒感染）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7555-1",
+          "source": "hiv-aids#stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7555-2",
+          "source": "hiv-aids#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7555-3",
+          "source": "hiv-aids#opportunistic-infections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7555-4",
+          "source": "hiv-aids#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_049",
+        "109-1_MS_047",
+        "115-3_MS_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7556",
+      "parent": "t-6102",
+      "order": 2,
+      "natural_key": "免疫缺陷症>原發性免疫缺陷症",
+      "title": "原發性免疫缺陷症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7556-1",
+          "source": "primary-immunodeficiency#warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7556-2",
+          "source": "primary-immunodeficiency#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7556-3",
+          "source": "primary-immunodeficiency#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6103",
+      "parent": null,
+      "order": 4,
+      "natural_key": "器官移植與護理",
+      "title": "器官移植與護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7557",
+      "parent": "t-6103",
+      "order": 1,
+      "natural_key": "器官移植與護理>器官接受者之護理措施",
+      "title": "器官接受者之護理措施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7557-1",
+          "source": "immunosuppressants#rejection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7557-2",
+          "source": "stem-cell-transplant#gvhd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7557-3",
+          "source": "immunosuppressants#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_MS_033",
+        "112-3_MS_032",
+        "114-3_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7558",
+      "parent": "t-6103",
+      "order": 2,
+      "natural_key": "器官移植與護理>器官捐贈與移植概論",
+      "title": "器官捐贈與移植概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7558-1",
+          "source": "immunosuppressants#tissue-typing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_MS_048",
+        "114-1_MS_031",
+        "112-1_MS_036"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "8e651318c6c4837de11b001385fd3bba2908ef1feb4650859eeff25b99348802"
+}

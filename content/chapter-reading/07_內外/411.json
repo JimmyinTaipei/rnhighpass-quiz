@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 411,
+  "version": 1,
+  "revision": "rev-411-1",
+  "status": "review",
+  "intro": "411/intro.md",
+  "sections": [
+    {
+      "key": "t-6096",
+      "parent": null,
+      "order": 1,
+      "natural_key": "成人健康護理基本概念",
+      "title": "成人健康護理基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7539",
+      "parent": "t-6096",
+      "order": 1,
+      "natural_key": "成人健康護理基本概念>健康與疾病的模式",
+      "title": "健康與疾病的模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7539-1",
+          "source": "nursing-concepts-health#continuum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7539-2",
+          "source": "nursing-concepts-health#five-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7539-3",
+          "source": "nursing-concepts-health#illness-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7539-4",
+          "source": "health-promotion#hbm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_MS_035",
+        "106-2_makeup_FA_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7540",
+      "parent": "t-6096",
+      "order": 2,
+      "natural_key": "成人健康護理基本概念>壓力源與壓力因應",
+      "title": "壓力源與壓力因應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7540-1",
+          "source": "nursing-concepts-health#stress",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7540-2",
+          "source": "trauma-stress-disorders#coping",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7540-3",
+          "source": "dementia#geriatric-mental-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_PC_072"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7541",
+      "parent": "t-6096",
+      "order": 3,
+      "natural_key": "成人健康護理基本概念>成長與發展理論",
+      "title": "成長與發展理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7541-1",
+          "source": "psychodynamic-theories#erikson",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7541-2",
+          "source": "older-adult-chronic-disease#aging-theories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6097",
+      "parent": null,
+      "order": 2,
+      "natural_key": "老年人護理",
+      "title": "老年人護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7542",
+      "parent": "t-6097",
+      "order": 1,
+      "natural_key": "老年人護理>老化之生理與心理變化",
+      "title": "老化之生理與心理變化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7542-1",
+          "source": "older-adult-chronic-disease#aging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7542-2",
+          "source": "dementia#geriatric-mental-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7540-3"
+        }
+      ],
+      "practiceIds": [
+        "114-2_PC_043",
+        "107-2_PC_077",
+        "107-1_PC_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7543",
+      "parent": "t-6097",
+      "order": 2,
+      "natural_key": "老年人護理>老年人常見健康問題與護理（譫妄、用藥安全）",
+      "title": "老年人常見健康問題與護理（譫妄、用藥安全）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7543-1",
+          "source": "delirium#nursing-priorities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7543-2",
+          "source": "delirium#environment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7543-3",
+          "source": "delirium#orientation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7543-4",
+          "source": "delirium#restraint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7543-5",
+          "source": "dementia#assessment-tools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_009",
+        "110-2_PC_033",
+        "115-3_MS_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6098",
+      "parent": null,
+      "order": 3,
+      "natural_key": "失落、哀傷與瀕死照護",
+      "title": "失落、哀傷與瀕死照護",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7544",
+      "parent": "t-6098",
+      "order": 1,
+      "natural_key": "失落、哀傷與瀕死照護>瀕死病人之照護與安寧緩和療護",
+      "title": "瀕死病人之照護與安寧緩和療護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7544-1",
+          "source": "end-of-life-care#palliative-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7544-2",
+          "source": "end-of-life-care#physical-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7544-3",
+          "source": "end-of-life-care#death-rattle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7544-4",
+          "source": "end-of-life-care#last-days",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_041",
+        "108-2_MS_033",
+        "110-2_MS_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7545",
+      "parent": "t-6098",
+      "order": 2,
+      "natural_key": "失落、哀傷與瀕死照護>失落與哀傷反應",
+      "title": "失落與哀傷反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7545-1",
+          "source": "end-of-life-care#kubler-ross",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7545-2",
+          "source": "end-of-life-care#grief",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_040",
+        "106-2_MS_035",
+        "109-1_MS_076"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7546",
+      "parent": "t-6098",
+      "order": 3,
+      "natural_key": "失落、哀傷與瀕死照護>焦慮反應與護理",
+      "title": "焦慮反應與護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7546-1",
+          "source": "anxiety-disorders#peplau-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7546-2",
+          "source": "anxiety-disorders#nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7547",
+      "parent": "t-6098",
+      "order": 4,
+      "natural_key": "失落、哀傷與瀕死照護>屍體護理",
+      "title": "屍體護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7547-1",
+          "source": "end-of-life-care#postmortem-changes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7547-2",
+          "source": "end-of-life-care#postmortem-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6099",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7548",
+      "parent": "t-6099",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "893c1fe07d031028ce14b99afd6206f2eef3db4a07fe4bf8bebaa12076cce362"
+}

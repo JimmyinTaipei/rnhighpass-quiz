@@ -1,0 +1,5 @@
+- {{diabetes-insipidus-siadh#summary|尿崩症：}}
+- {{diabetes-insipidus-siadh#summary|SIADH：}}
+- {{parathyroid-disorders#summary|機能亢進：}}
+- {{hyperthyroidism#summary|甲狀腺風暴：}}
+- {{adrenal-insufficiency#summary|腎上腺危象}}

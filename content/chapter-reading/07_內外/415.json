@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 415,
+  "version": 1,
+  "revision": "rev-415-1",
+  "status": "review",
+  "intro": "415/intro.md",
+  "sections": [
+    {
+      "key": "t-6112",
+      "parent": null,
+      "order": 1,
+      "natural_key": "傳染病基本概念",
+      "title": "傳染病基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7583",
+      "parent": "t-6112",
+      "order": 1,
+      "natural_key": "傳染病基本概念>傳染病之護理評估",
+      "title": "傳染病之護理評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7583-1",
+          "source": "infection-control#chain-of-infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7583-2",
+          "source": "notifiable-diseases#categories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_MS_080",
+        "115-2_MS_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7584",
+      "parent": "t-6112",
+      "order": 2,
+      "natural_key": "傳染病基本概念>感染鏈與傳染控制",
+      "title": "感染鏈與傳染控制",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7584-1",
+          "source": "notifiable-diseases#control-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7584-2",
+          "source": "infection-control#standard-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7584-3",
+          "source": "infection-control#transmission-based-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7584-4",
+          "source": "infection-control#protective-isolation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_079",
+        "106-2_makeup_MS_050",
+        "107-1_MS_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6113",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見傳染病與護理",
+      "title": "常見傳染病與護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7585",
+      "parent": "t-6113",
+      "order": 1,
+      "natural_key": "常見傳染病與護理>病媒傳染疾病（登革熱等）",
+      "title": "病媒傳染疾病（登革熱等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7585-1",
+          "source": "vector-borne-zoonotic#dengue-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7585-2",
+          "source": "vector-borne-zoonotic#japanese-encephalitis-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_080",
+        "107-1_MS_080",
+        "112-1_MS_080"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7586",
+      "parent": "t-6113",
+      "order": 2,
+      "natural_key": "常見傳染病與護理>呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）",
+      "title": "呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7586-1",
+          "source": "respiratory-viral-infections#sars-cov",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7586-2",
+          "source": "respiratory-viral-infections#influenza-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7586-3",
+          "source": "respiratory-viral-infections#novel-influenza-a",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7586-4",
+          "source": "respiratory-viral-infections#sars-cov-2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7586-5",
+          "source": "antivirals#anti-influenza",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7586-6",
+          "source": "antivirals#anti-covid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7586-7",
+          "source": "tuberculosis#isolation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_079",
+        "112-2_MS_079",
+        "105-1_FA_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7587",
+      "parent": "t-6113",
+      "order": 3,
+      "natural_key": "常見傳染病與護理>人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）",
+      "title": "人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7587-1",
+          "source": "gram-positive-bacteria#mycobacterium-leprae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7587-2",
+          "source": "rna-viruses#rabies-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7587-3",
+          "source": "rna-viruses#rabies-pep",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7587-4",
+          "source": "clostridium-botulinum-tetani#clostridium-botulinum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7587-5",
+          "source": "prions#prion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7587-6",
+          "source": "prions#infection-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_MS_080",
+        "113-1_MS_050",
+        "109-1_MS_075"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7588",
+      "parent": "t-6113",
+      "order": 4,
+      "natural_key": "常見傳染病與護理>腸道傳染病（痢疾、霍亂、傷寒）",
+      "title": "腸道傳染病（痢疾、霍亂、傷寒）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7588-1",
+          "source": "gram-negative-bacteria#shigella",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7588-2",
+          "source": "protozoa#entamoeba-histolytica",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7588-3",
+          "source": "gram-negative-bacteria#vibrio-cholerae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7588-4",
+          "source": "gram-negative-bacteria#salmonella",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7588-5",
+          "source": "childhood-infectious-diseases#enteroviruses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7588-6",
+          "source": "childhood-infectious-diseases#enterovirus-warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7588-7",
+          "source": "rna-viruses#norovirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_079",
+        "112-1_MS_079",
+        "115-3_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6114",
+      "parent": null,
+      "order": 3,
+      "natural_key": "醫療照護相關感染",
+      "title": "醫療照護相關感染",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7589",
+      "parent": "t-6114",
+      "order": 1,
+      "natural_key": "醫療照護相關感染>感染的來源與傳播",
+      "title": "感染的來源與傳播",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7589-1",
+          "source": "infection-control#hai",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7589-2",
+          "source": "antibiotics-overview#c-difficile",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7589-3",
+          "source": "anaerobes#clostridioides-difficile",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7590",
+      "parent": "t-6114",
+      "order": 2,
+      "natural_key": "醫療照護相關感染>感染管制與職業暴露防護",
+      "title": "感染管制與職業暴露防護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7590-1",
+          "source": "infection-control#hand-hygiene",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7590-2",
+          "source": "infection-control#mdro-occupational",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7590-3",
+          "source": "hiv-aids#occupational-exposure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_080"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "0526a2f5746972aecd914e6fc7fe200006d72d933fbd3631fb80255162cafec6"
+}

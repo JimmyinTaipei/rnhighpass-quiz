@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 424,
+  "version": 1,
+  "revision": "rev-424-1",
+  "status": "review",
+  "intro": "424/intro.md",
+  "sections": [
+    {
+      "key": "t-6155",
+      "parent": null,
+      "order": 1,
+      "natural_key": "血液系統基本概念",
+      "title": "血液系統基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7691",
+      "parent": "t-6155",
+      "order": 1,
+      "natural_key": "血液系統基本概念>血液系統評估與檢查",
+      "title": "血液系統評估與檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7691-1",
+          "source": "blood-hemostasis#bone-marrow-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7691-2",
+          "source": "bone-marrow-exam#sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7691-3",
+          "source": "bone-marrow-exam#post-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_037",
+        "113-3_MS_024",
+        "105-2_MS_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7692",
+      "parent": "t-6155",
+      "order": 2,
+      "natural_key": "血液系統基本概念>血液組成與造血功能",
+      "title": "血液組成與造血功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7692-1",
+          "source": "blood-hemostasis#composition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7692-2",
+          "source": "blood-hemostasis#hematopoiesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7692-3",
+          "source": "blood-hemostasis#rbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7692-4",
+          "source": "blood-hemostasis#wbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7692-5",
+          "source": "blood-hemostasis#platelets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6156",
+      "parent": null,
+      "order": 2,
+      "natural_key": "紅血球疾病",
+      "title": "紅血球疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7693",
+      "parent": "t-6156",
+      "order": 1,
+      "natural_key": "紅血球疾病>貧血（缺鐵性、惡性、鐮刀型、海洋性、再生不良性）",
+      "title": "貧血（缺鐵性、惡性、鐮刀型、海洋性、再生不良性）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7693-1",
+          "source": "anemias#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7693-2",
+          "source": "anemias#iron-deficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7693-3",
+          "source": "anemias#pernicious",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7693-4",
+          "source": "anemias#aplastic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7693-5",
+          "source": "anemias#thalassemia-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7693-6",
+          "source": "anemias#sickle-cell-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_038",
+        "106-2_MS_037",
+        "107-2_MS_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7694",
+      "parent": "t-6156",
+      "order": 2,
+      "natural_key": "紅血球疾病>紅血球過多症",
+      "title": "紅血球過多症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7694-1",
+          "source": "anemias#polycythemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_042",
+        "113-1_MS_026",
+        "114-3_MS_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6157",
+      "parent": null,
+      "order": 3,
+      "natural_key": "白血球與淋巴系統疾病",
+      "title": "白血球與淋巴系統疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7695",
+      "parent": "t-6157",
+      "order": 1,
+      "natural_key": "白血球與淋巴系統疾病>多發性骨髓瘤",
+      "title": "多發性骨髓瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7695-1",
+          "source": "lymphoma-myeloma#myeloma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7695-2",
+          "source": "lymphoma-myeloma#crab",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7695-3",
+          "source": "lymphoma-myeloma#myeloma-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7695-4",
+          "source": "lymphoma-myeloma#myeloma-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_034",
+        "111-2_MS_035",
+        "115-1_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7696",
+      "parent": "t-6157",
+      "order": 2,
+      "natural_key": "白血球與淋巴系統疾病>惡性淋巴瘤（何杰金氏病、非何杰金氏淋巴瘤）",
+      "title": "惡性淋巴瘤（何杰金氏病、非何杰金氏淋巴瘤）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7696-1",
+          "source": "lymphoma-myeloma#hodgkin-vs-nhl",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7696-2",
+          "source": "lymphoma-myeloma#lymphoma-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7696-3",
+          "source": "lymphoma-myeloma#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7696-4",
+          "source": "lymphoma-myeloma#ipi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7696-5",
+          "source": "lymphoma-myeloma#lymphoma-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_074",
+        "112-3_MS_025",
+        "113-1_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7697",
+      "parent": "t-6157",
+      "order": 3,
+      "natural_key": "白血球與淋巴系統疾病>白血病",
+      "title": "白血病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7697-1",
+          "source": "leukemia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7697-2",
+          "source": "leukemia#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7697-3",
+          "source": "leukemia#all-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7697-4",
+          "source": "leukemia#nursing-chemo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7697-5",
+          "source": "leukemia#prognosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_038",
+        "110-1_MS_037",
+        "107-2_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6158",
+      "parent": null,
+      "order": 4,
+      "natural_key": "血小板與凝血疾病",
+      "title": "血小板與凝血疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7698",
+      "parent": "t-6158",
+      "order": 1,
+      "natural_key": "血小板與凝血疾病>遺傳性與後天性凝血疾病（血友病、瀰漫性血管內凝血）",
+      "title": "遺傳性與後天性凝血疾病（血友病、瀰漫性血管內凝血）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7698-1",
+          "source": "bleeding-disorders#hemophilia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7698-2",
+          "source": "bleeding-disorders#dic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_042",
+        "112-1_MS_035",
+        "114-2_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7699",
+      "parent": "t-6158",
+      "order": 2,
+      "natural_key": "血小板與凝血疾病>血小板減少所致疾病",
+      "title": "血小板減少所致疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7699-1",
+          "source": "bleeding-disorders#thrombocytopenia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7699-2",
+          "source": "bleeding-disorders#itp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_039",
+        "110-1_MS_039",
+        "111-1_MS_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6159",
+      "parent": null,
+      "order": 5,
+      "natural_key": "輸血與造血幹細胞移植",
+      "title": "輸血與造血幹細胞移植",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7700",
+      "parent": "t-6159",
+      "order": 1,
+      "natural_key": "輸血與造血幹細胞移植>輸血種類、程序與輸血反應",
+      "title": "輸血種類、程序與輸血反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7700-1",
+          "source": "transfusion-reactions#products",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7700-2",
+          "source": "transfusion-reactions#before",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7700-3",
+          "source": "transfusion-reactions#reaction-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7700-4",
+          "source": "transfusion-reactions#reactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_041",
+        "107-1_MS_042",
+        "107-1_MS_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7701",
+      "parent": "t-6159",
+      "order": 2,
+      "natural_key": "輸血與造血幹細胞移植>骨髓移植與周邊血液幹細胞移植",
+      "title": "骨髓移植與周邊血液幹細胞移植",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7701-1",
+          "source": "stem-cell-transplant#donor-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7701-2",
+          "source": "stem-cell-transplant#cell-sources",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7701-3",
+          "source": "stem-cell-transplant#vod",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7701-4",
+          "source": "stem-cell-transplant#gvhd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7701-5",
+          "source": "stem-cell-transplant#infection-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_038",
+        "110-1_MS_041",
+        "111-1_MS_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6160",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7702",
+      "parent": "t-6160",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "107-2_MS_068"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "46c226c69fb3fe8fa79ea1a13382bee1734358a751511a1a7a570b267ec44c4a"
+}

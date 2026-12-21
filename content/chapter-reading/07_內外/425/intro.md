@@ -1,0 +1,5 @@
+- {{neuro-assessment#summary|GCS：睜眼(E)1–4}}
+- {{increased-icp#summary|成人顱內壓正常約 5–15 mmHg}}
+- {{spinal-cord-injury#summary|自主神經反射異常：T6 以上}}
+- {{stroke#summary|靜脈溶栓：4.5 小時內}}
+- {{cns-infections#summary|兩者靠腦脊髓液區分}}

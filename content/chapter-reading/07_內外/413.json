@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 413,
+  "version": 1,
+  "revision": "rev-413-1",
+  "status": "review",
+  "intro": "413/intro.md",
+  "sections": [
+    {
+      "key": "t-6104",
+      "parent": null,
+      "order": 1,
+      "natural_key": "癌症基本概念",
+      "title": "癌症基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7559",
+      "parent": "t-6104",
+      "order": 1,
+      "natural_key": "癌症基本概念>正常細胞與癌細胞之差異",
+      "title": "正常細胞與癌細胞之差異",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7559-1",
+          "source": "neoplasia#benign-vs-malignant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_032",
+        "115-1_MS_021",
+        "107-1_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7560",
+      "parent": "t-6104",
+      "order": 2,
+      "natural_key": "癌症基本概念>癌症生物學與致癌因子",
+      "title": "癌症生物學與致癌因子",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7560-1",
+          "source": "neoplasia#metastasis-routes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7560-2",
+          "source": "neoplasia#chemical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7560-3",
+          "source": "neoplasia#physical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7560-4",
+          "source": "neoplasia#biological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_MS_022",
+        "109-2_MS_041",
+        "114-1_MS_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6105",
+      "parent": null,
+      "order": 2,
+      "natural_key": "癌症預防、診斷與分期",
+      "title": "癌症預防、診斷與分期",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7561",
+      "parent": "t-6105",
+      "order": 1,
+      "natural_key": "癌症預防、診斷與分期>癌症診斷檢查",
+      "title": "癌症診斷檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7561-1",
+          "source": "tumor-markers#common-markers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_032",
+        "108-1_MS_039",
+        "113-2_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7562",
+      "parent": "t-6105",
+      "order": 2,
+      "natural_key": "癌症預防、診斷與分期>癌症分級與分期",
+      "title": "癌症分級與分期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7562-1",
+          "source": "neoplasia#grading-staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7562-2",
+          "source": "neoplasia#tnm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7562-3",
+          "source": "breast-cancer#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_MS_039",
+        "114-3_MS_022",
+        "111-1_MS_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7563",
+      "parent": "t-6105",
+      "order": 3,
+      "natural_key": "癌症預防、診斷與分期>一級與二級預防（早期發現與篩檢）",
+      "title": "一級與二級預防（早期發現與篩檢）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7563-1",
+          "source": "cancer#prevention-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7563-2",
+          "source": "cancer#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_037",
+        "112-2_PC_044",
+        "112-1_MS_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6106",
+      "parent": null,
+      "order": 3,
+      "natural_key": "癌症治療",
+      "title": "癌症治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7564",
+      "parent": "t-6106",
+      "order": 1,
+      "natural_key": "癌症治療>化學治療",
+      "title": "化學治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7564-1",
+          "source": "antineoplastics#classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7564-2",
+          "source": "antineoplastics#extravasation-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7564-3",
+          "source": "antineoplastics#ppe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_043",
+        "108-2_MS_038",
+        "113-1_MS_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7565",
+      "parent": "t-6106",
+      "order": 2,
+      "natural_key": "癌症治療>手術治療與放射線治療",
+      "title": "手術治療與放射線治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7565-1",
+          "source": "cancer#surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7565-2",
+          "source": "cancer#brachytherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7565-3",
+          "source": "cancer#radiation-protection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7565-4",
+          "source": "cancer-treatment-toxicities#radiation-skin-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_039",
+        "114-1_MS_021",
+        "115-2_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7566",
+      "parent": "t-6106",
+      "order": 3,
+      "natural_key": "癌症治療>標靶治療、免疫療法與荷爾蒙治療",
+      "title": "標靶治療、免疫療法與荷爾蒙治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7566-1",
+          "source": "antineoplastics#targeted",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7566-2",
+          "source": "antineoplastics#immunotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7566-3",
+          "source": "antineoplastics#hormonal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_031",
+        "113-1_MS_021",
+        "114-2_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7567",
+      "parent": "t-6106",
+      "order": 4,
+      "natural_key": "癌症治療>骨髓／幹細胞移植",
+      "title": "骨髓／幹細胞移植",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7567-1",
+          "source": "stem-cell-transplant#donor-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7567-2",
+          "source": "stem-cell-transplant#cell-sources",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7567-3",
+          "source": "stem-cell-transplant#process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7567-4",
+          "source": "stem-cell-transplant#gvhd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_OP_072"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7568",
+      "parent": "t-6106",
+      "order": 5,
+      "natural_key": "癌症治療>癌症治療原則與目標",
+      "title": "癌症治療原則與目標",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7568-1",
+          "source": "cancer#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7568-2",
+          "source": "antineoplastics#intent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6107",
+      "parent": null,
+      "order": 4,
+      "natural_key": "癌症常見問題照護",
+      "title": "癌症常見問題照護",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7569",
+      "parent": "t-6107",
+      "order": 1,
+      "natural_key": "癌症常見問題照護>骨髓抑制與感染",
+      "title": "骨髓抑制與感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7569-1",
+          "source": "cancer-treatment-toxicities#febrile-neutropenia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7569-2",
+          "source": "cancer-treatment-toxicities#infection-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7569-3",
+          "source": "cancer-treatment-toxicities#thrombocytopenia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7569-4",
+          "source": "cancer-treatment-toxicities#anemia-fatigue",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_037",
+        "110-2_MS_037",
+        "114-1_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7570",
+      "parent": "t-6107",
+      "order": 2,
+      "natural_key": "癌症常見問題照護>常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）",
+      "title": "常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7570-1",
+          "source": "cancer-treatment-toxicities#oncologic-emergencies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7570-2",
+          "source": "cancer-treatment-toxicities#tumor-lysis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7570-3",
+          "source": "cancer-treatment-toxicities#svc-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7570-4",
+          "source": "cancer-treatment-toxicities#spinal-cord-compression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7570-5",
+          "source": "cancer-treatment-toxicities#hypercalcemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_039",
+        "114-1_MS_024",
+        "114-2_MS_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7571",
+      "parent": "t-6107",
+      "order": 3,
+      "natural_key": "癌症常見問題照護>疼痛、呼吸困難與營養問題",
+      "title": "疼痛、呼吸困難與營養問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7571-1",
+          "source": "pain-management#who-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7571-2",
+          "source": "pain-management#ladder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7571-3",
+          "source": "respiratory-assessment#dyspnea-hypoxia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7571-4",
+          "source": "cancer-treatment-toxicities#mucositis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7571-5",
+          "source": "cancer-treatment-toxicities#nutrition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_036",
+        "111-2_MS_037",
+        "115-2_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7572",
+      "parent": "t-6107",
+      "order": 4,
+      "natural_key": "癌症常見問題照護>情緒困擾與靈性問題",
+      "title": "情緒困擾與靈性問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7572-1",
+          "source": "cancer#psychosocial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7572-2",
+          "source": "end-of-life-care#spiritual",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6108",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7573",
+      "parent": "t-6108",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "110-1_FA_035",
+        "111-2_MS_065"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "f4c0e07556d92cc78747a56fe8a924471d34380f297308c60df5284847f64a75"
+}

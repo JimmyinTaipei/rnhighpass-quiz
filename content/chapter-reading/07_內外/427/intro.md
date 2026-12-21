@@ -1,0 +1,5 @@
+- {{eye-disorders#summary|白內障：水晶體混濁}}
+- {{eye-disorders#summary|青光眼：眼壓升高並造成視神經受損}}
+- {{eye-disorders#summary|視網膜剝離：感覺層與色素上皮層分開}}
+- {{ear-disorders#summary|梅尼爾氏症：內淋巴水腫}}
+- {{head-neck-cancers#summary|喉癌：聲音沙啞是早期症狀}}

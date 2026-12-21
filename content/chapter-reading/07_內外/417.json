@@ -1,0 +1,788 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 417,
+  "version": 1,
+  "revision": "rev-417-1",
+  "status": "review",
+  "intro": "417/intro.md",
+  "sections": [
+    {
+      "key": "t-6119",
+      "parent": null,
+      "order": 1,
+      "natural_key": "口腔與食道疾病",
+      "title": "口腔與食道疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7601",
+      "parent": "t-6119",
+      "order": 1,
+      "natural_key": "口腔與食道疾病>食道癌與食道其他疾病（憩室、弛緩不能、裂孔疝氣）",
+      "title": "食道癌與食道其他疾病（憩室、弛緩不能、裂孔疝氣）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7601-1",
+          "source": "upper-gi-disorders#esophageal-motility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7601-2",
+          "source": "upper-gi-disorders#esophageal-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7601-3",
+          "source": "upper-gi-disorders#corrosive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7601-4",
+          "source": "egd#preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7601-5",
+          "source": "egd#post-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_MS_007",
+        "114-1_MS_010",
+        "111-1_MS_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7602",
+      "parent": "t-6119",
+      "order": 2,
+      "natural_key": "口腔與食道疾病>口腔疾病與口腔癌",
+      "title": "口腔疾病與口腔癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7602-1",
+          "source": "head-neck-cancers#oral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7602-2",
+          "source": "head-neck-cancers#oral-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7602-3",
+          "source": "head-neck-cancers#oral-benign-diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7602-4",
+          "source": "gi-anatomy-physiology#saliva",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_MS_008",
+        "114-3_MS_008",
+        "111-1_MS_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7603",
+      "parent": "t-6119",
+      "order": 3,
+      "natural_key": "口腔與食道疾病>胃食道逆流",
+      "title": "胃食道逆流",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7603-1",
+          "source": "upper-gi-disorders#gerd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7603-2",
+          "source": "upper-gi-disorders#barrett",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_007",
+        "111-2_MS_013",
+        "111-1_MS_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6120",
+      "parent": null,
+      "order": 2,
+      "natural_key": "胃與十二指腸疾病",
+      "title": "胃與十二指腸疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7604",
+      "parent": "t-6120",
+      "order": 1,
+      "natural_key": "胃與十二指腸疾病>消化性潰瘍與消化道出血",
+      "title": "消化性潰瘍與消化道出血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7604-1",
+          "source": "upper-gi-disorders#peptic-ulcer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7604-2",
+          "source": "upper-gi-disorders#stress-ulcer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7604-3",
+          "source": "upper-gi-disorders#upper-gi-bleeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7604-4",
+          "source": "gi-drugs#ppi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7604-5",
+          "source": "gi-drugs#h2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7604-6",
+          "source": "gi-drugs#antacids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7604-7",
+          "source": "gi-drugs#mucosal-protectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_005",
+        "114-2_MS_008",
+        "112-2_MS_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7605",
+      "parent": "t-6120",
+      "order": 2,
+      "natural_key": "胃與十二指腸疾病>胃癌",
+      "title": "胃癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7605-1",
+          "source": "upper-gi-disorders#gastric-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7605-2",
+          "source": "upper-gi-disorders#dumping",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_MS_010",
+        "113-2_MS_007",
+        "113-1_MS_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7606",
+      "parent": "t-6120",
+      "order": 3,
+      "natural_key": "胃與十二指腸疾病>急性與慢性胃炎",
+      "title": "急性與慢性胃炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7606-1",
+          "source": "upper-gi-disorders#gastritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7606-2",
+          "source": "helicobacter-pylori#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7606-3",
+          "source": "helicobacter-pylori#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7606-4",
+          "source": "helicobacter-pylori#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_MS_015",
+        "112-1_MS_014",
+        "107-2_MS_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6121",
+      "parent": null,
+      "order": 3,
+      "natural_key": "腸道疾病",
+      "title": "腸道疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7607",
+      "parent": "t-6121",
+      "order": 1,
+      "natural_key": "腸道疾病>血管障礙性與機械障礙性腸道疾病（缺血性疾病、腸阻塞、腸套疊、痔瘡）",
+      "title": "血管障礙性與機械障礙性腸道疾病（缺血性疾病、腸阻塞、腸套疊、痔瘡）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7607-1",
+          "source": "lower-gi-disorders#obstruction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7607-2",
+          "source": "lower-gi-disorders#hernia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7607-3",
+          "source": "lower-gi-disorders#hemorrhoids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7607-4",
+          "source": "lower-gi-disorders#anal-fissure-fistula",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_006",
+        "114-2_MS_010",
+        "113-3_MS_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7608",
+      "parent": "t-6121",
+      "order": 2,
+      "natural_key": "腸道疾病>腸胃道息肉與大腸癌",
+      "title": "腸胃道息肉與大腸癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7608-1",
+          "source": "lower-gi-disorders#polyps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-2",
+          "source": "lower-gi-disorders#diverticular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-3",
+          "source": "colorectal-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-4",
+          "source": "colorectal-cancer#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-5",
+          "source": "colorectal-cancer#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-6",
+          "source": "colorectal-cancer#postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-7",
+          "source": "colorectal-cancer#ostomy-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-8",
+          "source": "colorectal-cancer#stoma-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-9",
+          "source": "colorectal-cancer#pouching",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-10",
+          "source": "colorectal-cancer#irrigation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-11",
+          "source": "colorectal-cancer#ostomy-lifestyle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-12",
+          "source": "stool-analysis#fobt-fit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-13",
+          "source": "stool-analysis#crc-screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7608-14",
+          "source": "colonoscopy#bowel-preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_MS_007",
+        "113-1_MS_008",
+        "112-2_MS_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7609",
+      "parent": "t-6121",
+      "order": 3,
+      "natural_key": "腸道疾病>腸道感染與發炎性腸道疾病（含闌尾炎、腹膜炎）",
+      "title": "腸道感染與發炎性腸道疾病（含闌尾炎、腹膜炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7609-1",
+          "source": "lower-gi-disorders#appendicitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7609-2",
+          "source": "lower-gi-disorders#peritonitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7609-3",
+          "source": "lower-gi-disorders#ibd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7609-4",
+          "source": "lower-gi-disorders#malabsorption",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7609-5",
+          "source": "gi-drugs#ibd-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_MS_010",
+        "112-2_MS_012",
+        "110-1_MS_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6122",
+      "parent": null,
+      "order": 4,
+      "natural_key": "肝膽胰疾病",
+      "title": "肝膽胰疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7610",
+      "parent": "t-6122",
+      "order": 1,
+      "natural_key": "肝膽胰疾病>肝炎、肝硬化與肝癌",
+      "title": "肝炎、肝硬化與肝癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7610-1",
+          "source": "viral-hepatitis#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-2",
+          "source": "viral-hepatitis#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-3",
+          "source": "viral-hepatitis#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-4",
+          "source": "liver-cirrhosis#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-5",
+          "source": "liver-cirrhosis#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-6",
+          "source": "liver-cirrhosis#portal-hypertension",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-7",
+          "source": "liver-cirrhosis#ascites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-8",
+          "source": "liver-cirrhosis#varices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-9",
+          "source": "liver-cirrhosis#hepatic-encephalopathy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-10",
+          "source": "liver-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-11",
+          "source": "liver-cancer#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-12",
+          "source": "liver-cancer#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-13",
+          "source": "liver-cancer#tace",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-14",
+          "source": "liver-biopsy#post-procedure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-15",
+          "source": "liver-function#patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7610-16",
+          "source": "gi-drugs#liver-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_006",
+        "114-2_MS_003",
+        "113-3_MS_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7611",
+      "parent": "t-6122",
+      "order": 2,
+      "natural_key": "肝膽胰疾病>膽結石、膽道感染與膽囊癌",
+      "title": "膽結石、膽道感染與膽囊癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7611-1",
+          "source": "biliary-pancreatic#cholelithiasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7611-2",
+          "source": "biliary-pancreatic#obstructive-jaundice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7611-3",
+          "source": "biliary-pancreatic#cholecystectomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7611-4",
+          "source": "biliary-pancreatic#gallbladder-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7611-5",
+          "source": "gi-diagnostic-procedures#ercp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7611-6",
+          "source": "bilirubin#jaundice-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_007",
+        "115-3_MS_004",
+        "114-3_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7612",
+      "parent": "t-6122",
+      "order": 3,
+      "natural_key": "肝膽胰疾病>胰臟炎與胰臟癌",
+      "title": "胰臟炎與胰臟癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7612-1",
+          "source": "biliary-pancreatic#acute-pancreatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7612-2",
+          "source": "biliary-pancreatic#chronic-pancreatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7612-3",
+          "source": "biliary-pancreatic#pancreatic-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7612-4",
+          "source": "pancreatic-enzymes#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7612-5",
+          "source": "pancreatic-enzymes#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_008",
+        "112-3_MS_011",
+        "111-2_MS_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6123",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7613",
+      "parent": "t-6123",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "1baf919271de3c3b574bf74dc262173012bee8840a7259d2ade81eb369200d31"
+}

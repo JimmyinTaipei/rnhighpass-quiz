@@ -1,0 +1,5 @@
+- {{immune-system-basics#summary|先天免疫：}}
+- {{hypersensitivity-reactions#summary|Ⅰ型（即發型）：}}
+- {{sle#summary|屬第Ⅲ型（免疫複合物型）過敏}}
+- {{hiv-aids#summary|HIV 是反轉錄病毒}}
+- {{stem-cell-transplant#summary|主要併發症：}}

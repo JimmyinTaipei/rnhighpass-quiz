@@ -1,77 +1,78 @@
-# 07_內外 共 17 章，候選缺口 46 節
+# 07_內外 共 17 章，候選缺口 0 節
 
 自動重建，統計現稿 pending，未建章按骨架初篩。題數按本節收題，父節含子節，勿重加。零缺口仍須逐段審讀。
 
 ## Ch01 緒論、老年人與瀕死護理（411）
 
-28 題，無審閱單對照，候選缺口 6 節
+28 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 成人健康護理基本概念>健康與疾病的模式 | 1＋1 | `health-promotion#applications` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 成人健康護理基本概念>壓力源與壓力因應 | 0＋1 | `long-term-care#institutional` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 成人健康護理基本概念>成長與發展理論 | 0＋0 | `nursing-concepts-health#health` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 失落、哀傷與瀕死照護>失落與哀傷反應 | 3＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 失落、哀傷與瀕死照護>焦慮反應與護理 | 0＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 失落、哀傷與瀕死照護>屍體護理 | 0＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「健康與疾病的模式」現稿已排入 `nursing-concepts-health#continuum`、`nursing-concepts-health#five-levels`、`nursing-concepts-health#illness-stages`、`health-promotion#hbm`，二審複核
+
+原補強候選「壓力源與壓力因應」現稿已排入 `nursing-concepts-health#stress`、`trauma-stress-disorders#coping`、`dementia#geriatric-mental-health`，二審複核
+
+原補強候選「成長與發展理論」現稿已排入 `psychodynamic-theories#erikson`、`older-adult-chronic-disease#aging-theories`，二審複核
+
+原補強候選「失落與哀傷反應」現稿已排入 `end-of-life-care#kubler-ross`、`end-of-life-care#grief`，二審複核
+
+原補強候選「焦慮反應與護理」現稿已排入 `anxiety-disorders#peplau-levels`、`anxiety-disorders#nursing-principles`，二審複核
+
+原補強候選「屍體護理」現稿已排入 `end-of-life-care#postmortem-changes`、`end-of-life-care#postmortem-steps`，二審複核
 
 ## Ch02 免疫系統疾病（412）
 
-104 題，無審閱單對照，候選缺口 2 節
+104 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 免疫系統基本概念>免疫系統組成與免疫反應機轉 | 9＋0 | `immunoglobulins-hla#isotypes` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 免疫缺陷症>原發性免疫缺陷症 | 0＋0 | `hiv-aids#human-immunodeficiency-virus` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「免疫系統組成與免疫反應機轉」現稿已排入 `immune-system-basics#innate-vs-adaptive`、`immune-system-basics#active-passive`、`b-lymphocytes#humoral-vs-cellular`、`b-lymphocytes#primary-secondary`、`immunoglobulins-hla#isotypes`，二審複核
+
+原補強候選「原發性免疫缺陷症」現稿已排入 `primary-immunodeficiency#warning-signs`、`primary-immunodeficiency#comparison`、`primary-immunodeficiency#nursing`，二審複核
 
 ## Ch03 癌症護理（413）
 
-160 題，無審閱單對照，候選缺口 3 節
+160 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 癌症治療>骨髓／幹細胞移植 | 0＋1 | `cancer#epidemiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 癌症常見問題照護>疼痛、呼吸困難與營養問題 | 7＋7 | `cancer-treatment-toxicities#mucositis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 癌症常見問題照護>情緒困擾與靈性問題 | 0＋0 | `antineoplastics#mechanism` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「骨髓／幹細胞移植」現稿已排入 `stem-cell-transplant#donor-types`、`stem-cell-transplant#cell-sources`、`stem-cell-transplant#process`、`stem-cell-transplant#gvhd`，二審複核
+
+原補強候選「疼痛、呼吸困難與營養問題」現稿已排入 `pain-management#who-principles`、`pain-management#ladder`、`respiratory-assessment#dyspnea-hypoxia`、`cancer-treatment-toxicities#mucositis`、`cancer-treatment-toxicities#nutrition`，二審複核
+
+原補強候選「情緒困擾與靈性問題」現稿已排入 `cancer#psychosocial`、`end-of-life-care#spiritual`，二審複核
 
 ## Ch04 體液、電解質與酸鹼不平衡之護理（414）
 
-125 題，無審閱單對照，候選缺口 2 節
+125 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 體液與電解質不平衡>腫瘤溶解症候群之電解質失衡 | 0＋4 | `leukemia#all-phases` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 體液與電解質不平衡>急性腎衰竭之體液電解質變化 | 0＋4 | `acute-kidney-injury#oliguric-manifestations` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「腫瘤溶解症候群之電解質失衡」現稿已排入 `cancer-treatment-toxicities#tumor-lysis`，二審複核
+
+原補強候選「急性腎衰竭之體液電解質變化」現稿已排入 `acute-kidney-injury#phases`、`acute-kidney-injury#oliguric-manifestations`、`acute-kidney-injury#dialysis-indications`、`potassium#hyperkalemia-treatment`，二審複核
 
 ## Ch05 傳染病（415）
 
-53 題，無審閱單對照，候選缺口 5 節
+53 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 常見傳染病與護理>呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19） | 7＋5 | `antivirals#anti-influenza` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 常見傳染病與護理>人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等） | 3＋7 | `gram-positive-bacteria#mycobacterium-leprae` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 常見傳染病與護理>腸道傳染病（痢疾、霍亂、傷寒） | 7＋0 | `childhood-infectious-diseases#enteroviruses` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 醫療照護相關感染>感染的來源與傳播 | 1＋0 | `antibiotics-overview#c-difficile` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 醫療照護相關感染>感染管制與職業暴露防護 | 1＋1 | `hiv-aids#occupational-exposure` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）」現稿已排入 `respiratory-viral-infections#sars-cov`、`respiratory-viral-infections#influenza-virus`、`respiratory-viral-infections#novel-influenza-a`、`respiratory-viral-infections#sars-cov-2`、`antivirals#anti-influenza`、`antivirals#anti-covid`、`tuberculosis#isolation`，二審複核
+
+原補強候選「人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）」現稿已排入 `gram-positive-bacteria#mycobacterium-leprae`、`rna-viruses#rabies-virus`、`rna-viruses#rabies-pep`、`clostridium-botulinum-tetani#clostridium-botulinum`、`prions#prion`、`prions#infection-control`，二審複核
+
+原補強候選「腸道傳染病（痢疾、霍亂、傷寒）」現稿已排入 `gram-negative-bacteria#shigella`、`protozoa#entamoeba-histolytica`、`gram-negative-bacteria#vibrio-cholerae`、`gram-negative-bacteria#salmonella`、`childhood-infectious-diseases#enteroviruses`、`childhood-infectious-diseases#enterovirus-warning-signs`、`rna-viruses#norovirus`，二審複核
+
+原補強候選「感染的來源與傳播」現稿已排入 `infection-control#hai`、`antibiotics-overview#c-difficile`、`anaerobes#clostridioides-difficile`，二審複核
+
+原補強候選「感染管制與職業暴露防護」現稿已排入 `infection-control#hand-hygiene`、`infection-control#mdro-occupational`、`hiv-aids#occupational-exposure`，二審複核
 
 ## Ch06 急重症與疼痛護理（416）
 
-132 題，無審閱單對照，候選缺口 3 節
+132 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 急症護理>檢傷分類與急症病人評估 | 5＋2 | `hypertension#influencing-factors` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 重症護理>重症病人與家屬之壓力源 | 0＋0 | `arterial-line#principle` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 重症護理>加護病房法律與倫理議題 | 0＋0 | `arterial-line#principle` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「檢傷分類與急症病人評估」現稿已排入 `emergency-nursing#ttas`、`emergency-nursing#primary-survey`、`emergency-nursing#secondary-survey`、`emergency-nursing#start-triage`，二審複核
+
+原補強候選「重症病人與家屬之壓力源」現稿已排入 `emergency-nursing#icu-stressors`，二審複核
+
+原補強候選「加護病房法律與倫理議題」現稿已排入 `nursing-ethics-principles#four-principles`、`end-of-life-care#hospice-act`、`end-of-life-care#patient-autonomy-act`、`end-of-life-care#brain-death`，二審複核
 
 ## Ch07 消化系統疾病（417）
 
-223 題，無審閱單對照，候選缺口 1 節
+223 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 口腔與食道疾病>口腔疾病與口腔癌 | 9＋0 | `head-neck-cancers#oral` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「口腔疾病與口腔癌」現稿已排入 `head-neck-cancers#oral`、`head-neck-cancers#oral-postop`、`head-neck-cancers#oral-benign-diseases`、`gi-anatomy-physiology#saliva`，二審複核
 
 ## Ch08 內分泌系統疾病（418）
 
@@ -79,87 +80,82 @@
 
 ## Ch09 呼吸系統疾病（419）
 
-206 題，無審閱單對照，候選缺口 1 節
+206 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 肺實質病變>肺癌 | 1＋1 | `lung-cancer#types` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「肺癌」現稿已排入 `lung-cancer#risk-factors`、`lung-cancer#types`、`lung-cancer#manifestations`、`lung-cancer#diagnosis`、`lung-cancer#treatment`、`lung-cancer#preop`、`lung-cancer#chest-tubes`、`lung-cancer#positioning`、`lung-cancer#respiratory-care`，二審複核
 
 ## Ch10 腎臟與泌尿系統疾病（420）
 
-196 題，無審閱單對照，候選缺口 1 節
-
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 腎臟疾病>腎臟感染性疾病（腎盂腎炎、腎結核） | 6＋0 | `urinary-tract-infection#pyelonephritis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+196 題，無審閱單對照，候選缺口 0 節
 
 ## Ch11 生殖系統疾病（421）
 
-26 題，無審閱單對照，候選缺口 7 節
+26 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 女性生殖系統疾病>女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等） | 1＋1 | `gynecologic-cancers#comparison` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 女性生殖系統疾病>骨盆腔發炎性疾病與陰道炎 | 1＋0 | `protozoa#trichomonas-vaginalis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 女性生殖系統疾病>月經失調、停經及更年期 | 0＋0 | `gynecologic-cancers#comparison` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 女性生殖系統疾病>子宮內膜異位症、子宮肌瘤與子宮移位 | 0＋0 | `gynecologic-cancers#comparison` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 男性生殖系統疾病>感染性疾病（睪丸炎、副睪丸炎、攝護腺炎） | 0＋0 | `urologic-disorders#urolithiasis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 性學、性健康與性傳染疾病>性功能障礙與性健康 | 0＋0 | `sexually-transmitted-infections#overview` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 乳房疾病>乳房纖維囊性疾病與纖維腺瘤 | 0＋0 | `breast-cancer#risk-factors` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等）」現稿已排入 `gynecologic-cancers#comparison`、`gynecologic-cancers#cervical-risk`、`gynecologic-cancers#cervical-course`、`gynecologic-cancers#cervical-signs`、`gynecologic-cancers#cervical-screening`、`gynecologic-cancers#hpv-vaccine`、`gynecologic-cancers#cervical-treatment`、`gynecologic-cancers#endometrial`、`gynecologic-cancers#ovarian`、`gynecologic-cancers#vulvar`、`gynecologic-cancers#vaginal`、`gynecologic-cancers#gtd`，二審複核
+
+原補強候選「骨盆腔發炎性疾病與陰道炎」現稿已排入 `sexually-transmitted-infections#pelvic-inflammatory-disease`、`sexually-transmitted-infections#vaginitis`、`protozoa#trichomonas-vaginalis`、`candida#diseases`，二審複核
+
+原補強候選「月經失調、停經及更年期」現稿已排入 `menstrual-disorders#normal-menstruation`、`menstrual-disorders#aub`、`menstrual-disorders#amenorrhea`、`menstrual-disorders#pcos`、`menstrual-disorders#dysmenorrhea`、`menstrual-disorders#pms`、`menstrual-disorders#tss`、`menstrual-disorders#menopause`，二審複核
+
+原補強候選「子宮內膜異位症、子宮肌瘤與子宮移位」現稿已排入 `benign-gynecologic-disorders#fibroids`、`benign-gynecologic-disorders#endometriosis`、`benign-gynecologic-disorders#prolapse`、`benign-gynecologic-disorders#hysterectomy`，二審複核
+
+原補強候選「感染性疾病（睪丸炎、副睪丸炎、攝護腺炎）」現稿已排入 `male-reproductive-disorders#epididymitis`、`male-reproductive-disorders#prostatitis`，二審複核
+
+原補強候選「性功能障礙與性健康」現稿已排入 `male-reproductive-disorders#ejaculation`、`urologic-disorders#erectile-dysfunction`、`benign-gynecologic-disorders#dyspareunia`，二審複核
+
+原補強候選「乳房纖維囊性疾病與纖維腺瘤」現稿已排入 `benign-gynecologic-disorders#breast`，二審複核
 
 ## Ch12 皮膚疾病（422）
 
-99 題，無審閱單對照，候選缺口 1 節
+99 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 皮膚系統基本概念>傷口概念、評估與敷料選擇 | 3＋0 | `skin-bone-infections#bacterial-skin` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「傷口概念、評估與敷料選擇」現稿已排入 `bandaging#wound-classification`、`bandaging#wound-healing`、`inflammation-repair#healing-phases`、`inflammation-repair#intention`、`wound-dressings#debridement`、`wound-dressings#dressing-types`、`wound-dressings#dressing-change`、`hygiene-comfort-care#adhesive`，二審複核
 
 ## Ch13 心血管系統疾病（423）
 
-235 題，無審閱單對照，候選缺口 3 節
+235 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 心臟基本概念與評估>心臟解剖生理 | 5＋0 | `cardiac-output#cardiac-cycle` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 發炎性與瓣膜性心臟病>心臟瓣膜疾病 | 10＋0 | `anticoagulants#indications` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 周圍血管疾病>周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病） | 6＋0 | `peripheral-vascular-disease#arterial-vs-venous` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「心臟解剖生理」現稿已排入 `cardiac-output#structure`、`cardiac-output#valves`、`cardiac-output#cardiac-cycle`、`cardiac-output#determinants`、`cardiac-output#conduction`，二審複核
+
+原補強候選「心臟瓣膜疾病」現稿已排入 `valvular-heart-disease#comparison`、`valvular-heart-disease#medical`、`valvular-heart-disease#surgery`、`valvular-heart-disease#valve-types`、`valvular-heart-disease#nursing`，二審複核
+
+原補強候選「周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病）」現稿已排入 `peripheral-vascular-disease#arterial-vs-venous`、`peripheral-vascular-disease#assessment`、`peripheral-vascular-disease#pad`、`peripheral-vascular-disease#acute-occlusion`、`peripheral-vascular-disease#buerger-raynaud`、`peripheral-vascular-disease#aaa`、`peripheral-vascular-disease#dissection`，二審複核
 
 ## Ch14 血液系統疾病（424）
 
-102 題，無審閱單對照，候選缺口 1 節
+102 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 血液系統基本概念>血液組成與造血功能 | 0＋0 | `blood-hemostasis#composition` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「血液組成與造血功能」現稿已排入 `blood-hemostasis#composition`、`blood-hemostasis#hematopoiesis`、`blood-hemostasis#rbc`、`blood-hemostasis#wbc`、`blood-hemostasis#platelets`，二審複核
 
 ## Ch15 神經系統疾病（425）
 
-228 題，無審閱單對照，候選缺口 4 節
+228 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 神經系統基本概念與評估>中樞與周邊神經系統解剖生理 | 3＋0 | `cranial-nerves#brainstem-reflexes` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 神經系統腫瘤與感染疾病>腦膜炎、腦炎與腦膿瘍 | 4＋1 | `cns-infections#manifestations` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 神經系統退化性疾病>肌萎縮性側索硬化症 | 0＋0 | `dementia#cognitive-domains` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他腦神經疾病與特殊問題>三叉神經痛與貝爾氏麻痺 | 0＋0 | `cranial-nerve-spine-disorders#headache` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「中樞與周邊神經系統解剖生理」現稿已排入 `brain-anatomy#lobes`、`brain-anatomy#brainstem-parts`、`brain-anatomy#brainstem-lesions`、`cranial-nerves#each-nerve`、`spinal-cord-spinal-nerves#cross-section`，二審複核
+
+原補強候選「腦膜炎、腦炎與腦膿瘍」現稿已排入 `cns-infections#csf`、`cns-infections#manifestations`、`cns-infections#bacterial-treatment`、`cns-infections#viral-treatment`、`cns-infections#encephalitis-abscess`、`cns-infections#nursing`，二審複核
+
+原補強候選「肌萎縮性側索硬化症」現稿已排入 `neuromuscular-demyelinating#als`，二審複核
+
+原補強候選「三叉神經痛與貝爾氏麻痺」現稿已排入 `cranial-nerve-spine-disorders#trigeminal-neuralgia`、`cranial-nerve-spine-disorders#bells-palsy`，二審複核
 
 ## Ch16 肌肉骨骼系統疾病（426）
 
-140 題，無審閱單對照，候選缺口 4 節
+140 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 肌肉骨骼系統基本概念>骨骼、關節與肌肉解剖生理 | 0＋0 | `osteoarthritis#osteoarthritis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 肌肉骨骼創傷與處理>過度使用症候群、挫傷、拉傷與扭傷 | 2＋2 | `heat-cold-therapy#sprain` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 特定肌肉骨骼疾病>骨腫瘤 | 1＋1 | `pediatric-cancers#bone-tumors` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 肌肉骨骼系統功能不良病人之處理>限制活動與物理療法 | 4＋3 | `activity-immobility#cane-walker` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「骨骼、關節與肌肉解剖生理」現稿已排入 `skeletal-system#functions`、`skeletal-system#bone-cells`、`skeletal-system#joint-types`、`skeletal-system#synovial`、`muscular-system#muscle-types`，二審複核
+
+原補強候選「過度使用症候群、挫傷、拉傷與扭傷」現稿已排入 `heat-cold-therapy#sprain`、`fractures#soft-tissue-injuries`，二審複核
+
+原補強候選「骨腫瘤」現稿已排入 `pediatric-cancers#bone-tumors`，二審複核
+
+原補強候選「限制活動與物理療法」現稿已排入 `activity-immobility#joint-exercise`、`activity-immobility#isometric-isotonic`、`activity-immobility#crutches`、`activity-immobility#cane-walker`，二審複核
 
 ## Ch17 感覺機能與眼耳鼻喉科疾病（427）
 
-96 題，無審閱單對照，候選缺口 2 節
+96 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 眼睛疾病與護理>屈光異常與角膜疾病 | 0＋0 | `eye-disorders#cataract` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 眼睛疾病與護理>眼睛創傷、發炎感染性疾病與失明 | 0＋0 | `eye-disorders#cataract` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「屈光異常與角膜疾病」現稿已排入 `special-senses#refraction`、`eye-disorders#corneal-disorders`，二審複核
+
+原補強候選「眼睛創傷、發炎感染性疾病與失明」現稿已排入 `eye-disorders#conjunctivitis`、`eye-disorders#eye-trauma-blindness`，二審複核

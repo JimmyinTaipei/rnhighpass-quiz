@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 427,
+  "version": 1,
+  "revision": "rev-427-1",
+  "status": "review",
+  "intro": "427/intro.md",
+  "sections": [
+    {
+      "key": "t-6173",
+      "parent": null,
+      "order": 1,
+      "natural_key": "眼睛疾病與護理",
+      "title": "眼睛疾病與護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7732",
+      "parent": "t-6173",
+      "order": 1,
+      "natural_key": "眼睛疾病與護理>白內障與青光眼",
+      "title": "白內障與青光眼",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7732-1",
+          "source": "eye-disorders#cataract",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7732-2",
+          "source": "eye-disorders#glaucoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_021",
+        "107-1_MS_041",
+        "107-2_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7733",
+      "parent": "t-6173",
+      "order": 2,
+      "natural_key": "眼睛疾病與護理>視網膜病變（視網膜剝離、糖尿病視網膜病變、黃斑部病變）",
+      "title": "視網膜病變（視網膜剝離、糖尿病視網膜病變、黃斑部病變）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7733-1",
+          "source": "eye-disorders#retinal-detachment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7733-2",
+          "source": "eye-disorders#retinopathy-amd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_024",
+        "106-2_makeup_MS_021",
+        "108-1_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7734",
+      "parent": "t-6173",
+      "order": 3,
+      "natural_key": "眼睛疾病與護理>屈光異常與角膜疾病",
+      "title": "屈光異常與角膜疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7734-1",
+          "source": "special-senses#refraction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7734-2",
+          "source": "eye-disorders#corneal-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7735",
+      "parent": "t-6173",
+      "order": 4,
+      "natural_key": "眼睛疾病與護理>眼睛創傷、發炎感染性疾病與失明",
+      "title": "眼睛創傷、發炎感染性疾病與失明",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7735-1",
+          "source": "eye-disorders#conjunctivitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7735-2",
+          "source": "eye-disorders#eye-trauma-blindness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6174",
+      "parent": null,
+      "order": 2,
+      "natural_key": "耳朵疾病與護理",
+      "title": "耳朵疾病與護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7736",
+      "parent": "t-6174",
+      "order": 1,
+      "natural_key": "耳朵疾病與護理>外耳與中耳疾病（外耳炎、中耳炎、耳硬化症）",
+      "title": "外耳與中耳疾病（外耳炎、中耳炎、耳硬化症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7736-1",
+          "source": "ear-disorders#external-middle-ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7736-2",
+          "source": "pediatric-respiratory-infections#otitis-media",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7736-3",
+          "source": "pediatric-respiratory-infections#ear-surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_020",
+        "106-1_MS_022",
+        "107-2_MS_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7737",
+      "parent": "t-6174",
+      "order": 2,
+      "natural_key": "耳朵疾病與護理>內耳疾病（動暈症、美尼爾氏症、聽神經瘤）",
+      "title": "內耳疾病（動暈症、美尼爾氏症、聽神經瘤）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7737-1",
+          "source": "ear-disorders#menieres-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7737-2",
+          "source": "ear-disorders#other-vertigo",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_023",
+        "106-2_MS_022",
+        "109-2_MS_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7738",
+      "parent": "t-6174",
+      "order": 3,
+      "natural_key": "耳朵疾病與護理>聽覺喪失與聽力障礙",
+      "title": "聽覺喪失與聽力障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7738-1",
+          "source": "ear-disorders#hearing-loss",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7738-2",
+          "source": "ear-disorders#communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_026",
+        "106-2_makeup_MS_022",
+        "109-2_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6175",
+      "parent": null,
+      "order": 3,
+      "natural_key": "鼻科疾病與護理",
+      "title": "鼻科疾病與護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7739",
+      "parent": "t-6175",
+      "order": 1,
+      "natural_key": "鼻科疾病與護理>鼻部外傷與構造異常（鼻出血、鼻骨折、鼻中隔彎曲、鼻息肉）",
+      "title": "鼻部外傷與構造異常（鼻出血、鼻骨折、鼻中隔彎曲、鼻息肉）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7739-1",
+          "source": "pediatric-respiratory-infections#sinusitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_023",
+        "112-1_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7740",
+      "parent": "t-6175",
+      "order": 2,
+      "natural_key": "鼻科疾病與護理>鼻部感染性疾病（鼻炎、鼻竇炎）與鼻咽癌",
+      "title": "鼻部感染性疾病（鼻炎、鼻竇炎）與鼻咽癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7740-1",
+          "source": "pediatric-respiratory-infections#sinusitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7739-1"
+        },
+        {
+          "readingItemId": "t-7740-2",
+          "source": "head-neck-cancers#npc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7740-3",
+          "source": "head-neck-cancers#npc-radiotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_021",
+        "106-2_makeup_MS_023",
+        "106-2_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6176",
+      "parent": null,
+      "order": 4,
+      "natural_key": "喉部疾病與護理",
+      "title": "喉部疾病與護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7741",
+      "parent": "t-6176",
+      "order": 1,
+      "natural_key": "喉部疾病與護理>咽炎與扁桃腺炎",
+      "title": "咽炎與扁桃腺炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7741-1",
+          "source": "pediatric-respiratory-infections#tonsillitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_023",
+        "107-1_MS_024",
+        "109-1_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7742",
+      "parent": "t-6176",
+      "order": 2,
+      "natural_key": "喉部疾病與護理>喉炎、喉癌與聲帶結節",
+      "title": "喉炎、喉癌與聲帶結節",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7742-1",
+          "source": "head-neck-cancers#laryngeal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7742-2",
+          "source": "head-neck-cancers#laryngectomy-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7742-3",
+          "source": "head-neck-cancers#laryngectomy-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_024",
+        "106-2_MS_024",
+        "108-2_MS_021"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "dfdf93173b2dbda92b956c28dd415947e8e733277094099720c30300e6f473d8"
+}

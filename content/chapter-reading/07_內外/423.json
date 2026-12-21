@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 423,
+  "version": 1,
+  "revision": "rev-423-1",
+  "status": "review",
+  "intro": "423/intro.md",
+  "sections": [
+    {
+      "key": "t-6148",
+      "parent": null,
+      "order": 1,
+      "natural_key": "心臟基本概念與評估",
+      "title": "心臟基本概念與評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7676",
+      "parent": "t-6148",
+      "order": 1,
+      "natural_key": "心臟基本概念與評估>心臟解剖生理",
+      "title": "心臟解剖生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7676-1",
+          "source": "cardiac-output#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7676-2",
+          "source": "cardiac-output#valves",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7676-3",
+          "source": "cardiac-output#cardiac-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7676-4",
+          "source": "cardiac-output#determinants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7676-5",
+          "source": "cardiac-output#conduction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_031",
+        "110-1_MS_033",
+        "110-1_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7677",
+      "parent": "t-6148",
+      "order": 2,
+      "natural_key": "心臟基本概念與評估>心臟評估與檢查",
+      "title": "心臟評估與檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7677-1",
+          "source": "cardiac-output#heart-sounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7677-2",
+          "source": "central-venous-catheter#cvp-interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7677-3",
+          "source": "central-venous-catheter#pulmonary-artery-catheter",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7677-4",
+          "source": "cardiac-catheterization#post-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7677-5",
+          "source": "echocardiography#ef",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_029",
+        "105-2_MS_028",
+        "108-2_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6149",
+      "parent": null,
+      "order": 2,
+      "natural_key": "冠狀動脈疾病",
+      "title": "冠狀動脈疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7678",
+      "parent": "t-6149",
+      "order": 1,
+      "natural_key": "冠狀動脈疾病>心肌梗塞",
+      "title": "心肌梗塞",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7678-1",
+          "source": "coronary-artery-disease#acs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7678-2",
+          "source": "coronary-artery-disease#angina-vs-mi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7678-3",
+          "source": "ecg#territory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7678-4",
+          "source": "cardiac-biomarkers#timeline",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7678-5",
+          "source": "coronary-artery-disease#in-hospital",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7678-6",
+          "source": "coronary-artery-disease#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_025",
+        "106-1_MS_031",
+        "105-2_MS_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7679",
+      "parent": "t-6149",
+      "order": 2,
+      "natural_key": "冠狀動脈疾病>心絞痛",
+      "title": "心絞痛",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7679-1",
+          "source": "coronary-artery-disease#stable-angina",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7679-2",
+          "source": "coronary-artery-disease#variant-angina",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7679-3",
+          "source": "coronary-artery-disease#drug-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_027",
+        "107-2_MS_030",
+        "108-1_MS_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6150",
+      "parent": null,
+      "order": 3,
+      "natural_key": "心律不整疾病",
+      "title": "心律不整疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7680",
+      "parent": "t-6150",
+      "order": 1,
+      "natural_key": "心律不整疾病>心室性心律不整與傳導阻滯",
+      "title": "心室性心律不整與傳導阻滯",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7680-1",
+          "source": "arrhythmias#vt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7680-2",
+          "source": "arrhythmias#vf",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7680-3",
+          "source": "arrhythmias#blocks",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7680-4",
+          "source": "arrhythmias#electrical-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7680-5",
+          "source": "arrhythmias#pacemaker-teaching",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_042",
+        "109-2_MS_033",
+        "111-1_MS_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7681",
+      "parent": "t-6150",
+      "order": 2,
+      "natural_key": "心律不整疾病>竇性與心房性心律不整",
+      "title": "竇性與心房性心律不整",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7681-1",
+          "source": "arrhythmias#sinus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7681-2",
+          "source": "arrhythmias#flutter",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7681-3",
+          "source": "arrhythmias#af",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7681-4",
+          "source": "arrhythmias#psvt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_MS_028",
+        "107-2_MS_027",
+        "112-1_MS_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6151",
+      "parent": null,
+      "order": 4,
+      "natural_key": "發炎性與瓣膜性心臟病",
+      "title": "發炎性與瓣膜性心臟病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7682",
+      "parent": "t-6151",
+      "order": 1,
+      "natural_key": "發炎性與瓣膜性心臟病>感染性心內膜炎、心肌炎與心包膜炎",
+      "title": "感染性心內膜炎、心肌炎與心包膜炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7682-1",
+          "source": "infective-endocarditis#ie-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7682-2",
+          "source": "infective-endocarditis#ie-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7682-3",
+          "source": "infective-endocarditis#prophylaxis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7682-4",
+          "source": "infective-endocarditis#myocarditis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7682-5",
+          "source": "infective-endocarditis#pericarditis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7682-6",
+          "source": "infective-endocarditis#cardiac-tamponade",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_024",
+        "109-2_MS_027",
+        "106-1_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7683",
+      "parent": "t-6151",
+      "order": 2,
+      "natural_key": "發炎性與瓣膜性心臟病>心臟瓣膜疾病",
+      "title": "心臟瓣膜疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7683-1",
+          "source": "valvular-heart-disease#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7683-2",
+          "source": "valvular-heart-disease#medical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7683-3",
+          "source": "valvular-heart-disease#surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7683-4",
+          "source": "valvular-heart-disease#valve-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7683-5",
+          "source": "valvular-heart-disease#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_030",
+        "110-2_MS_032",
+        "109-1_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7684",
+      "parent": "t-6151",
+      "order": 3,
+      "natural_key": "發炎性與瓣膜性心臟病>風濕熱及風濕性心臟病",
+      "title": "風濕熱及風濕性心臟病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7684-1",
+          "source": "infective-endocarditis#rheumatic-heart-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6152",
+      "parent": null,
+      "order": 5,
+      "natural_key": "心衰竭與心肌病變",
+      "title": "心衰竭與心肌病變",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7685",
+      "parent": "t-6152",
+      "order": 1,
+      "natural_key": "心衰竭與心肌病變>心衰竭",
+      "title": "心衰竭",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7685-1",
+          "source": "heart-failure#left-vs-right",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-2",
+          "source": "heart-failure#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-3",
+          "source": "heart-failure#acute-management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-4",
+          "source": "heart-failure#gdmt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-5",
+          "source": "heart-failure#reduce-workload",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-6",
+          "source": "heart-failure#monitoring",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-7",
+          "source": "heart-failure#drug-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7685-8",
+          "source": "heart-failure#activity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_033",
+        "105-1_MS_034",
+        "106-1_MS_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7686",
+      "parent": "t-6152",
+      "order": 2,
+      "natural_key": "心衰竭與心肌病變>心肌病變與心臟移植",
+      "title": "心肌病變與心臟移植",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7686-1",
+          "source": "heart-failure#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_MS_026",
+        "112-2_MS_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6153",
+      "parent": null,
+      "order": 6,
+      "natural_key": "周圍血管疾病",
+      "title": "周圍血管疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7687",
+      "parent": "t-6153",
+      "order": 1,
+      "natural_key": "周圍血管疾病>靜脈及淋巴疾病（靜脈栓塞、靜脈曲張、淋巴水腫）",
+      "title": "靜脈及淋巴疾病（靜脈栓塞、靜脈曲張、淋巴水腫）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7687-1",
+          "source": "peripheral-vascular-disease#varicose-veins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7687-2",
+          "source": "peripheral-vascular-disease#varicose-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7687-3",
+          "source": "peripheral-vascular-disease#venous-insufficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7687-4",
+          "source": "peripheral-vascular-disease#venous-thrombosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7687-5",
+          "source": "anticoagulants#vte-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_MS_031",
+        "106-1_MS_033",
+        "107-2_MS_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7688",
+      "parent": "t-6153",
+      "order": 2,
+      "natural_key": "周圍血管疾病>高血壓",
+      "title": "高血壓",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7688-1",
+          "source": "hypertension#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7688-2",
+          "source": "hypertension#hypertensive-crisis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7688-3",
+          "source": "hypertension#drug-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7688-4",
+          "source": "hypertension#lifestyle-summary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7688-5",
+          "source": "hypertension#sodium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7688-6",
+          "source": "hypertension#dash",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7688-7",
+          "source": "hypertension#weight-alcohol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_028",
+        "107-2_MS_034",
+        "108-1_MS_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7689",
+      "parent": "t-6153",
+      "order": 3,
+      "natural_key": "周圍血管疾病>周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病）",
+      "title": "周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7689-1",
+          "source": "peripheral-vascular-disease#arterial-vs-venous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7689-2",
+          "source": "peripheral-vascular-disease#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7689-3",
+          "source": "peripheral-vascular-disease#pad",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7689-4",
+          "source": "peripheral-vascular-disease#acute-occlusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7689-5",
+          "source": "peripheral-vascular-disease#buerger-raynaud",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7689-6",
+          "source": "peripheral-vascular-disease#aaa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7689-7",
+          "source": "peripheral-vascular-disease#dissection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_030",
+        "111-1_MS_027",
+        "111-2_MS_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6154",
+      "parent": null,
+      "order": 7,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7690",
+      "parent": "t-6154",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "105-2_MS_027",
+        "111-2_FA_058",
+        "112-1_MS_057"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "fa826ec0da28ec2f9632719ba24cb8545b2b1851e58675105e974cd6961d6a86"
+}

@@ -1,0 +1,5 @@
+- {{upper-gi-disorders#summary|胃食道逆流：}}
+- {{upper-gi-disorders#summary|消化性潰瘍：}}
+- {{upper-gi-disorders#summary|傾倒症候群：}}
+- {{lower-gi-disorders#summary|發炎性腸道疾病}}
+- {{liver-cirrhosis#summary|肝性腦病變：}}

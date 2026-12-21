@@ -1,0 +1,5 @@
+- {{infection-control#summary|感染管制核心是切斷感染鏈：}}
+- {{infection-control#summary|手部衛生是預防醫療照護相關感染}}
+- {{notifiable-diseases#summary|第一類：SARS、狂犬病}}
+- {{vector-borne-zoonotic#summary|登革熱：病媒是埃及斑蚊}}
+- {{respiratory-viral-infections#summary|新型 A 型流感（禽流感）}}

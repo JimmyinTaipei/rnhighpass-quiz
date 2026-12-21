@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 422,
+  "version": 1,
+  "revision": "rev-422-1",
+  "status": "review",
+  "intro": "422/intro.md",
+  "sections": [
+    {
+      "key": "t-6144",
+      "parent": null,
+      "order": 1,
+      "natural_key": "皮膚系統基本概念",
+      "title": "皮膚系統基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7667",
+      "parent": "t-6144",
+      "order": 1,
+      "natural_key": "皮膚系統基本概念>皮膚構造與功能",
+      "title": "皮膚構造與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7667-1",
+          "source": "skin#epidermal-layers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-2",
+          "source": "skin#epidermal-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-3",
+          "source": "skin#dermis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-4",
+          "source": "skin#hair-nails",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-5",
+          "source": "skin#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-6",
+          "source": "skin#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-7",
+          "source": "skin-diseases#primary-lesions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7667-8",
+          "source": "skin-diseases#secondary-lesions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_027",
+        "115-2_BM_002",
+        "112-2_MS_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7668",
+      "parent": "t-6144",
+      "order": 2,
+      "natural_key": "皮膚系統基本概念>傷口概念、評估與敷料選擇",
+      "title": "傷口概念、評估與敷料選擇",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7668-1",
+          "source": "bandaging#wound-classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-2",
+          "source": "bandaging#wound-healing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-3",
+          "source": "inflammation-repair#healing-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-4",
+          "source": "inflammation-repair#intention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-5",
+          "source": "wound-dressings#debridement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-6",
+          "source": "wound-dressings#dressing-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-7",
+          "source": "wound-dressings#dressing-change",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-8",
+          "source": "hygiene-comfort-care#adhesive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_028",
+        "112-1_MS_046",
+        "110-2_MS_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6145",
+      "parent": null,
+      "order": 2,
+      "natural_key": "皮膚感染與發炎性疾病",
+      "title": "皮膚感染與發炎性疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7669",
+      "parent": "t-6145",
+      "order": 1,
+      "natural_key": "皮膚感染與發炎性疾病>感染性皮膚疾病（細菌、病毒、黴菌、寄生蟲感染）",
+      "title": "感染性皮膚疾病（細菌、病毒、黴菌、寄生蟲感染）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7669-1",
+          "source": "skin-bone-infections#bacterial-skin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7669-2",
+          "source": "skin-bone-infections#cellulitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7669-3",
+          "source": "skin-bone-infections#other-skin-infections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7669-4",
+          "source": "herpesviruses#varicella-zoster-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7669-5",
+          "source": "fungi#dermatophytes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7669-6",
+          "source": "helminths-ectoparasites#sarcoptes-scabiei",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_044",
+        "114-2_MS_029",
+        "113-2_MS_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7670",
+      "parent": "t-6145",
+      "order": 2,
+      "natural_key": "皮膚感染與發炎性疾病>皮膚炎（分泌性、過敏性、非感染發炎性皮膚疾病）",
+      "title": "皮膚炎（分泌性、過敏性、非感染發炎性皮膚疾病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7670-1",
+          "source": "skin-diseases#psoriasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-2",
+          "source": "skin-diseases#seborrheic-dermatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-3",
+          "source": "skin-diseases#drug-reactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-4",
+          "source": "allergic-contact-dermatitis-latex#acd-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-5",
+          "source": "allergic-contact-dermatitis-latex#acd-clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-6",
+          "source": "allergic-contact-dermatitis-latex#acd-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_019",
+        "112-2_MS_044",
+        "111-2_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6146",
+      "parent": null,
+      "order": 3,
+      "natural_key": "皮膚特殊損傷與腫瘤",
+      "title": "皮膚特殊損傷與腫瘤",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7671",
+      "parent": "t-6146",
+      "order": 1,
+      "natural_key": "皮膚特殊損傷與腫瘤>壓力性損傷與潮濕相關皮膚損傷",
+      "title": "壓力性損傷與潮濕相關皮膚損傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7671-1",
+          "source": "pressure-injury#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-2",
+          "source": "pressure-injury#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-3",
+          "source": "pressure-injury#sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-4",
+          "source": "pressure-injury#braden",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-5",
+          "source": "pressure-injury#staging",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-6",
+          "source": "pressure-injury#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-7",
+          "source": "pressure-injury#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7671-8",
+          "source": "pressure-injury#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_MS_045",
+        "111-1_FA_047",
+        "109-2_MS_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7672",
+      "parent": "t-6146",
+      "order": 2,
+      "natural_key": "皮膚特殊損傷與腫瘤>皮膚腫瘤",
+      "title": "皮膚腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7672-1",
+          "source": "skin-diseases#benign-tumors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7672-2",
+          "source": "skin-diseases#skin-cancer",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7672-3",
+          "source": "skin-diseases#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_MS_028",
+        "112-1_MS_045",
+        "111-2_MS_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6147",
+      "parent": null,
+      "order": 4,
+      "natural_key": "燒傷與整形重建護理",
+      "title": "燒傷與整形重建護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7673",
+      "parent": "t-6147",
+      "order": 1,
+      "natural_key": "燒傷與整形重建護理>燒傷病理機轉與嚴重度分類",
+      "title": "燒傷病理機轉與嚴重度分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7673-1",
+          "source": "burns#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7673-2",
+          "source": "burns#depth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7673-3",
+          "source": "burns#tbsa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7673-4",
+          "source": "burns#severity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7673-5",
+          "source": "burns#systemic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_MS_029",
+        "112-2_MS_045",
+        "112-1_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7674",
+      "parent": "t-6147",
+      "order": 2,
+      "natural_key": "燒傷與整形重建護理>燒傷醫療與護理處置",
+      "title": "燒傷醫療與護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7674-1",
+          "source": "burns#five-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-2",
+          "source": "burns#chemical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-3",
+          "source": "burns#electrical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-4",
+          "source": "burns#inhalation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-5",
+          "source": "burns#resuscitation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-6",
+          "source": "burns#wound-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-7",
+          "source": "burns#hydrotherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-8",
+          "source": "burns#escharotomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-9",
+          "source": "burns#positioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7674-10",
+          "source": "burns#scar-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_MS_020",
+        "113-2_MS_028",
+        "112-1_MS_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7675",
+      "parent": "t-6147",
+      "order": 3,
+      "natural_key": "燒傷與整形重建護理>整形及重建手術與護理",
+      "title": "整形及重建手術與護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7675-1",
+          "source": "burns#graft-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7675-2",
+          "source": "burns#graft-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_MS_029",
+        "108-1_MS_046",
+        "107-1_MS_045"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "9c252c9bfcfe8dc942d6a837159cc588433da7ac833f714c639ade29a6d1e981"
+}

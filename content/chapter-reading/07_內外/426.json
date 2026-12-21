@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 426,
+  "version": 1,
+  "revision": "rev-426-1",
+  "status": "review",
+  "intro": "426/intro.md",
+  "sections": [
+    {
+      "key": "t-6169",
+      "parent": null,
+      "order": 1,
+      "natural_key": "肌肉骨骼系統基本概念",
+      "title": "肌肉骨骼系統基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7720",
+      "parent": "t-6169",
+      "order": 1,
+      "natural_key": "肌肉骨骼系統基本概念>骨骼、關節與肌肉解剖生理",
+      "title": "骨骼、關節與肌肉解剖生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7720-1",
+          "source": "skeletal-system#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7720-2",
+          "source": "skeletal-system#bone-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7720-3",
+          "source": "skeletal-system#joint-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7720-4",
+          "source": "skeletal-system#synovial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7720-5",
+          "source": "muscular-system#muscle-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7721",
+      "parent": "t-6169",
+      "order": 2,
+      "natural_key": "肌肉骨骼系統基本概念>評估與診斷檢查",
+      "title": "評估與診斷檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7721-1",
+          "source": "osteoarthritis#physical-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7721-2",
+          "source": "activity-immobility#muscle-strength",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_019",
+        "106-2_makeup_MS_018",
+        "108-1_MS_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6170",
+      "parent": null,
+      "order": 2,
+      "natural_key": "肌肉骨骼創傷與處理",
+      "title": "肌肉骨骼創傷與處理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7722",
+      "parent": "t-6170",
+      "order": 1,
+      "natural_key": "肌肉骨骼創傷與處理>脫位與骨折",
+      "title": "脫位與骨折",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7722-1",
+          "source": "fractures#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7722-2",
+          "source": "fractures#first-aid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7722-3",
+          "source": "fractures#healing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7722-4",
+          "source": "fractures#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7722-5",
+          "source": "fractures#compartment-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7722-6",
+          "source": "fractures#hip-fracture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7722-7",
+          "source": "fractures#dislocation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_020",
+        "106-2_MS_017",
+        "108-1_MS_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7723",
+      "parent": "t-6170",
+      "order": 2,
+      "natural_key": "肌肉骨骼創傷與處理>過度使用症候群、挫傷、拉傷與扭傷",
+      "title": "過度使用症候群、挫傷、拉傷與扭傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7723-1",
+          "source": "heat-cold-therapy#sprain",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7723-2",
+          "source": "fractures#soft-tissue-injuries",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_018",
+        "115-3_MS_009",
+        "114-2_FA_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7724",
+      "parent": "t-6170",
+      "order": 3,
+      "natural_key": "肌肉骨骼創傷與處理>截肢與斷肢接合",
+      "title": "截肢與斷肢接合",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7724-1",
+          "source": "fractures#amputation-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_018",
+        "112-3_MS_013",
+        "105-1_FA_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6171",
+      "parent": null,
+      "order": 3,
+      "natural_key": "特定肌肉骨骼疾病",
+      "title": "特定肌肉骨骼疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7725",
+      "parent": "t-6171",
+      "order": 1,
+      "natural_key": "特定肌肉骨骼疾病>感染及發炎性疾病（骨髓炎、關節炎、類風濕性關節炎、痛風）",
+      "title": "感染及發炎性疾病（骨髓炎、關節炎、類風濕性關節炎、痛風）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7725-1",
+          "source": "skin-bone-infections#osteomyelitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7725-2",
+          "source": "skin-bone-infections#septic-arthritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7725-3",
+          "source": "osteoarthritis#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7725-4",
+          "source": "osteoarthritis#oa-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7725-5",
+          "source": "rheumatoid-arthritis#ra-vs-oa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7725-6",
+          "source": "rheumatoid-arthritis#dmards",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7725-7",
+          "source": "osteoarthritis#gout",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_018",
+        "106-2_makeup_MS_019",
+        "106-2_MS_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7726",
+      "parent": "t-6171",
+      "order": 2,
+      "natural_key": "特定肌肉骨骼疾病>器質性病變（骨質疏鬆症、佩吉特氏病）",
+      "title": "器質性病變（骨質疏鬆症、佩吉特氏病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7726-1",
+          "source": "osteoporosis#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7726-2",
+          "source": "osteoporosis#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7726-3",
+          "source": "osteoporosis#dxa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7726-4",
+          "source": "osteoporosis#calcium-vitamin-d",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7726-5",
+          "source": "osteoporosis#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_021",
+        "108-1_MS_020",
+        "112-1_MS_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7727",
+      "parent": "t-6171",
+      "order": 3,
+      "natural_key": "特定肌肉骨骼疾病>骨腫瘤",
+      "title": "骨腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7727-1",
+          "source": "pediatric-cancers#bone-tumors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_016",
+        "114-2_OP_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7728",
+      "parent": "t-6171",
+      "order": 4,
+      "natural_key": "特定肌肉骨骼疾病>下背痛、脊髓性肌肉萎縮症與肌肉萎縮症",
+      "title": "下背痛、脊髓性肌肉萎縮症與肌肉萎縮症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7728-1",
+          "source": "osteoarthritis#back-brace",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7728-2",
+          "source": "cranial-nerve-spine-disorders#disc-surgery-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_MS_001",
+        "109-1_MS_080",
+        "108-2_FA_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6172",
+      "parent": null,
+      "order": 4,
+      "natural_key": "肌肉骨骼系統功能不良病人之處理",
+      "title": "肌肉骨骼系統功能不良病人之處理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7729",
+      "parent": "t-6172",
+      "order": 1,
+      "natural_key": "肌肉骨骼系統功能不良病人之處理>石膏、牽引與骨科手術（關節成形術）",
+      "title": "石膏、牽引與骨科手術（關節成形術）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7729-1",
+          "source": "fractures#cast-application",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7729-2",
+          "source": "fractures#cast-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7729-3",
+          "source": "fractures#traction-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7729-4",
+          "source": "osteoarthritis#tha",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7729-5",
+          "source": "osteoarthritis#tka",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_MS_019",
+        "105-1_MS_021",
+        "107-1_MS_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7730",
+      "parent": "t-6172",
+      "order": 2,
+      "natural_key": "肌肉骨骼系統功能不良病人之處理>限制活動與物理療法",
+      "title": "限制活動與物理療法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7730-1",
+          "source": "activity-immobility#joint-exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7730-2",
+          "source": "activity-immobility#isometric-isotonic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7730-3",
+          "source": "activity-immobility#crutches",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7730-4",
+          "source": "activity-immobility#cane-walker",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_MS_020",
+        "108-2_MS_015",
+        "109-2_MS_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7731",
+      "parent": "t-6172",
+      "order": 3,
+      "natural_key": "肌肉骨骼系統功能不良病人之處理>上肢與足部常見問題",
+      "title": "上肢與足部常見問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7731-1",
+          "source": "osteoarthritis#carpal-tunnel",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_MS_021",
+        "111-1_MS_018"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "4271ec2db0a50a443684d0e5e9468653f41d059b6d2f1bee0174937cfae5575d"
+}

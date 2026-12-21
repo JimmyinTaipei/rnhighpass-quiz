@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "subject": "07_內外",
+  "chapterId": 414,
+  "version": 1,
+  "revision": "rev-414-1",
+  "status": "review",
+  "intro": "414/intro.md",
+  "sections": [
+    {
+      "key": "t-6109",
+      "parent": null,
+      "order": 1,
+      "natural_key": "體液與電解質不平衡",
+      "title": "體液與電解質不平衡",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7574",
+      "parent": "t-6109",
+      "order": 1,
+      "natural_key": "體液與電解質不平衡>電解質不平衡（鈉、鉀、鈣、鎂、磷）",
+      "title": "電解質不平衡（鈉、鉀、鈣、鎂、磷）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7574-1",
+          "source": "fluid-electrolytes#electrolytes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-2",
+          "source": "sodium#correction-ods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-3",
+          "source": "potassium#hyperkalemia-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-4",
+          "source": "potassium#iv-replacement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-5",
+          "source": "calcium-phosphate#low-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-6",
+          "source": "calcium-phosphate#high-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-7",
+          "source": "fluid-electrolytes#magnesium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-8",
+          "source": "calcium-phosphate#hyperphosphatemia-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_062",
+        "109-1_MS_071",
+        "114-2_MS_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7575",
+      "parent": "t-6109",
+      "order": 2,
+      "natural_key": "體液與電解質不平衡>體液容積不平衡（容積缺失、容積過量）",
+      "title": "體液容積不平衡（容積缺失、容積過量）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7575-1",
+          "source": "fluid-electrolytes#volume-deficit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7575-2",
+          "source": "fluid-electrolytes#volume-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7575-3",
+          "source": "fluid-electrolytes#burn-fluid-shift",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7575-4",
+          "source": "iv-therapy#tonicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_063",
+        "109-2_MS_078",
+        "113-3_MS_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7576",
+      "parent": "t-6109",
+      "order": 3,
+      "natural_key": "體液與電解質不平衡>腫瘤溶解症候群之電解質失衡",
+      "title": "腫瘤溶解症候群之電解質失衡",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7576-1",
+          "source": "cancer-treatment-toxicities#tumor-lysis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_MS_040",
+        "107-1_MS_038",
+        "112-2_OP_070"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7577",
+      "parent": "t-6109",
+      "order": 4,
+      "natural_key": "體液與電解質不平衡>急性腎衰竭之體液電解質變化",
+      "title": "急性腎衰竭之體液電解質變化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7577-1",
+          "source": "acute-kidney-injury#phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7577-2",
+          "source": "acute-kidney-injury#oliguric-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7577-3",
+          "source": "acute-kidney-injury#dialysis-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7577-4",
+          "source": "potassium#hyperkalemia-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7574-3"
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_064",
+        "110-2_MS_060",
+        "112-1_MS_066"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6110",
+      "parent": null,
+      "order": 2,
+      "natural_key": "酸鹼平衡改變",
+      "title": "酸鹼平衡改變",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7578",
+      "parent": "t-6110",
+      "order": 1,
+      "natural_key": "酸鹼平衡改變>酸鹼平衡調節機轉與不平衡病因比較",
+      "title": "酸鹼平衡調節機轉與不平衡病因比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7578-1",
+          "source": "abg#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7579",
+      "parent": "t-6110",
+      "order": 2,
+      "natural_key": "酸鹼平衡改變>代謝性酸中毒與代謝性鹼中毒",
+      "title": "代謝性酸中毒與代謝性鹼中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7579-1",
+          "source": "abg#metabolic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_MS_070",
+        "108-2_MS_072",
+        "110-2_MS_066"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7580",
+      "parent": "t-6110",
+      "order": 3,
+      "natural_key": "酸鹼平衡改變>呼吸性酸中毒與呼吸性鹼中毒",
+      "title": "呼吸性酸中毒與呼吸性鹼中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7580-1",
+          "source": "abg#respiratory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7580-2",
+          "source": "abg#respiratory-acidosis-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7580-3",
+          "source": "abg#respiratory-alkalosis-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_065",
+        "108-1_MS_063",
+        "113-1_MS_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7581",
+      "parent": "t-6110",
+      "order": 4,
+      "natural_key": "酸鹼平衡改變>動脈血液氣體分析",
+      "title": "動脈血液氣體分析",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7581-1",
+          "source": "abg#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7581-2",
+          "source": "abg#metabolic-examples",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7581-3",
+          "source": "abg#interference",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7581-4",
+          "source": "abg#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_MS_058",
+        "112-1_MS_064",
+        "113-1_MS_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6111",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7582",
+      "parent": "t-6111",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "3a5fd15038f09a20cf4897ddc5d143934887a21b3661852bb1201396a4086f16"
+}

@@ -1,0 +1,5 @@
+- {{wound-dressings#summary|敷料依滲液量}}
+- {{skin-bone-infections#summary|蜂窩性組織炎：}}
+- {{pressure-injury#summary|NPIAP 分期：}}
+- {{burns#summary|深度：}}
+- {{burns#summary|輸液：}}

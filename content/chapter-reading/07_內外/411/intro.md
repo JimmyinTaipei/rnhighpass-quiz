@@ -1,0 +1,5 @@
+- {{nursing-concepts-health#summary|三段五級：}}
+- {{older-adult-chronic-disease#summary|正常老化：}}
+- {{delirium#summary|核心：注意力與意識清晰度下降}}
+- {{end-of-life-care#summary|瀕死變化：}}
+- {{end-of-life-care#summary|遺體護理：}}

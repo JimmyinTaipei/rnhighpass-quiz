@@ -1,0 +1,5 @@
+- {{abg#summary|判讀：}}
+- {{copd#summary|給氧：}}
+- {{asthma#summary|急性發作：}}
+- {{pleural-chest-trauma#summary|張力性氣胸：}}
+- {{chest-tube#summary|引流瓶直立、}}
