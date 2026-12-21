@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 326,
+  "version": 1,
+  "revision": "rev-326-1",
+  "status": "review",
+  "intro": "326/intro.md",
+  "sections": [
+    {
+      "key": "t-5701",
+      "parent": null,
+      "order": 1,
+      "natural_key": "皮膚之構造",
+      "title": "皮膚之構造",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6479",
+      "parent": "t-5701",
+      "order": 1,
+      "natural_key": "皮膚之構造>皮膚構造概論",
+      "title": "皮膚構造概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6479-1",
+          "source": "skin#epidermal-layers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6479-2",
+          "source": "skin#dermis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_001",
+        "115-2_MS_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6480",
+      "parent": "t-5701",
+      "order": 2,
+      "natural_key": "皮膚之構造>表皮",
+      "title": "表皮",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6480-1",
+          "source": "skin#epidermal-layers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6479-1"
+        },
+        {
+          "readingItemId": "t-6480-2",
+          "source": "skin#epidermal-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_009",
+        "107-1_BM_001",
+        "108-2_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6481",
+      "parent": "t-5701",
+      "order": 3,
+      "natural_key": "皮膚之構造>真皮",
+      "title": "真皮",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6481-1",
+          "source": "skin#dermis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6479-2"
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6482",
+      "parent": "t-5701",
+      "order": 4,
+      "natural_key": "皮膚之構造>皮下組織",
+      "title": "皮下組織",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6482-1",
+          "source": "skin#dermis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6479-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5702",
+      "parent": null,
+      "order": 2,
+      "natural_key": "皮膚之功能",
+      "title": "皮膚之功能",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6483",
+      "parent": "t-5702",
+      "order": 1,
+      "natural_key": "皮膚之功能>體溫調節作用",
+      "title": "體溫調節作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6483-1",
+          "source": "body-temperature#heat-loss",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6483-2",
+          "source": "body-temperature#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_FA_025",
+        "108-2_FA_033",
+        "106-2_FA_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6484",
+      "parent": "t-5702",
+      "order": 2,
+      "natural_key": "皮膚之功能>感覺與代謝作用",
+      "title": "感覺與代謝作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6484-1",
+          "source": "skin#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6484-2",
+          "source": "skin#epidermal-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6480-2"
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_001",
+        "110-2_FA_030",
+        "106-1_FA_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6485",
+      "parent": "t-5702",
+      "order": 3,
+      "natural_key": "皮膚之功能>保護與免疫作用",
+      "title": "保護與免疫作用",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6485-1",
+          "source": "skin#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6484-1"
+        },
+        {
+          "readingItemId": "t-6485-2",
+          "source": "skin#epidermal-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6480-2"
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5703",
+      "parent": null,
+      "order": 3,
+      "natural_key": "表皮之衍生物",
+      "title": "表皮之衍生物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6486",
+      "parent": "t-5703",
+      "order": 1,
+      "natural_key": "表皮之衍生物>腺體",
+      "title": "腺體",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6486-1",
+          "source": "skin#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_002",
+        "109-1_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6487",
+      "parent": "t-5703",
+      "order": 2,
+      "natural_key": "表皮之衍生物>衍生物概論",
+      "title": "衍生物概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6487-1",
+          "source": "skin#hair-nails",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6487-2",
+          "source": "skin#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6486-1"
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6488",
+      "parent": "t-5703",
+      "order": 3,
+      "natural_key": "表皮之衍生物>毛髮",
+      "title": "毛髮",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6488-1",
+          "source": "skin#hair-nails",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6487-1"
+        },
+        {
+          "readingItemId": "t-6488-2",
+          "source": "autonomic-nervous-system#effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_001"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "32169da6c27e23a1c27a97461d1016f634889c5b80bbba361414fafe585fef31"
+}

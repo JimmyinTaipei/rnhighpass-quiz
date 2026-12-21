@@ -1,0 +1,5 @@
+- {{blood-hemostasis#summary|血液約占體重 8%}}
+- {{cardiac-output#summary|心輸出量 = 心跳速率 × 心搏量}}
+- {{coronary-circulation#summary|冠狀動脈主要在舒張期灌流}}
+- {{blood-pressure-regulation#summary|血壓 = 心輸出量 × 周邊血管阻力}}
+- {{immune-system-basics#summary|胸腺淘汰自體反應性 T 細胞}}

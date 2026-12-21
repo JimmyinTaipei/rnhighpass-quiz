@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 330,
+  "version": 1,
+  "revision": "rev-330-1",
+  "status": "review",
+  "intro": "330/intro.md",
+  "sections": [
+    {
+      "key": "t-5726",
+      "parent": null,
+      "order": 1,
+      "natural_key": "感覺總論與體感覺",
+      "title": "感覺總論與體感覺",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6562",
+      "parent": "t-5726",
+      "order": 1,
+      "natural_key": "感覺總論與體感覺>感覺途徑",
+      "title": "感覺途徑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6562-1",
+          "source": "special-senses#general-senses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6562-2",
+          "source": "spinal-cord-spinal-nerves#referred-pain",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_020",
+        "115-3_BM_004",
+        "114-2_FA_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6563",
+      "parent": "t-5726",
+      "order": 2,
+      "natural_key": "感覺總論與體感覺>皮膚的感覺",
+      "title": "皮膚的感覺",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6563-1",
+          "source": "special-senses#general-senses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6562-1"
+        }
+      ],
+      "practiceIds": [
+        "110-2_FA_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6564",
+      "parent": "t-5726",
+      "order": 3,
+      "natural_key": "感覺總論與體感覺>感覺之定義與接受體",
+      "title": "感覺之定義與接受體",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6564-1",
+          "source": "special-senses#sensory-receptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6565",
+      "parent": "t-5726",
+      "order": 4,
+      "natural_key": "感覺總論與體感覺>本體感覺（作用、接受體種類、傳導）",
+      "title": "本體感覺（作用、接受體種類、傳導）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6565-1",
+          "source": "special-senses#proprioception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5727",
+      "parent": null,
+      "order": 2,
+      "natural_key": "嗅覺與味覺",
+      "title": "嗅覺與味覺",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6566",
+      "parent": "t-5727",
+      "order": 1,
+      "natural_key": "嗅覺與味覺>味覺接受器與味覺傳導",
+      "title": "味覺接受器與味覺傳導",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6566-1",
+          "source": "special-senses#taste-smell",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_019",
+        "111-2_BM_010",
+        "115-1_BM_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6567",
+      "parent": "t-5727",
+      "order": 2,
+      "natural_key": "嗅覺與味覺>嗅覺上皮與嗅覺傳導",
+      "title": "嗅覺上皮與嗅覺傳導",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6567-1",
+          "source": "special-senses#olfaction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5728",
+      "parent": null,
+      "order": 3,
+      "natural_key": "視覺",
+      "title": "視覺",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6568",
+      "parent": "t-5728",
+      "order": 1,
+      "natural_key": "視覺>眼球構造",
+      "title": "眼球構造",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6568-1",
+          "source": "special-senses#eye",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6568-2",
+          "source": "special-senses#aqueous-humor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_016",
+        "114-1_MS_014",
+        "114-2_MS_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6569",
+      "parent": "t-5728",
+      "order": 2,
+      "natural_key": "視覺>眼睛附屬構造",
+      "title": "眼睛附屬構造",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6569-1",
+          "source": "special-senses#accessory-structures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6569-2",
+          "source": "cranial-nerves#extraocular-muscles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6570",
+      "parent": "t-5728",
+      "order": 3,
+      "natural_key": "視覺>視覺生理",
+      "title": "視覺生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6570-1",
+          "source": "special-senses#retina",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6570-2",
+          "source": "special-senses#refraction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6570-3",
+          "source": "special-senses#visual-pathway",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_019",
+        "110-1_BM_024",
+        "111-1_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5729",
+      "parent": null,
+      "order": 4,
+      "natural_key": "聽覺與平衡",
+      "title": "聽覺與平衡",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6571",
+      "parent": "t-5729",
+      "order": 1,
+      "natural_key": "聽覺與平衡>前庭器與平衡機轉",
+      "title": "前庭器與平衡機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6571-1",
+          "source": "special-senses#balance",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_016",
+        "113-2_BM_013",
+        "114-1_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6572",
+      "parent": "t-5729",
+      "order": 2,
+      "natural_key": "聽覺與平衡>聽覺生理",
+      "title": "聽覺生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6572-1",
+          "source": "special-senses#ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6572-2",
+          "source": "special-senses#hearing-loss",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_MS_015",
+        "110-2_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6573",
+      "parent": "t-5729",
+      "order": 3,
+      "natural_key": "聽覺與平衡>中耳",
+      "title": "中耳",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6573-1",
+          "source": "special-senses#ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6572-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_009",
+        "112-1_BM_009",
+        "107-1_OP_069"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6574",
+      "parent": "t-5729",
+      "order": 4,
+      "natural_key": "聽覺與平衡>外耳",
+      "title": "外耳",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6574-1",
+          "source": "special-senses#external-ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6575",
+      "parent": "t-5729",
+      "order": 5,
+      "natural_key": "聽覺與平衡>內耳",
+      "title": "內耳",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6575-1",
+          "source": "special-senses#inner-ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5730",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6576",
+      "parent": "t-5730",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "114-2_PC_043"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "57f394fc01a308bd349499952a4ef93ea01213ad7ad387fafa0a11489919fa0e"
+}

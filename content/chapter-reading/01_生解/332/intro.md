@@ -1,0 +1,5 @@
+- {{respiratory-anatomy#summary|傳導區：鼻}}
+- {{respiratory-anatomy#summary|第一型肺泡細胞負責氣體交換}}
+- {{ventilation-mechanics#summary|平靜吸氣：橫膈收縮下降}}
+- {{ventilation-mechanics#summary|肺泡通氣量＝}}
+- {{gas-exchange-transport#summary|呼吸中樞在延腦}}

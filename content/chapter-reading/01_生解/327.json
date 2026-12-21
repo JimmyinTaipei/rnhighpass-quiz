@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 327,
+  "version": 1,
+  "revision": "rev-327-1",
+  "status": "review",
+  "intro": "327/intro.md",
+  "sections": [
+    {
+      "key": "t-5704",
+      "parent": null,
+      "order": 1,
+      "natural_key": "骨骼組織總論",
+      "title": "骨骼組織總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6491",
+      "parent": "t-5704",
+      "order": 1,
+      "natural_key": "骨骼組織總論>骨骼之功能",
+      "title": "骨骼之功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6491-1",
+          "source": "skeletal-system#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6489",
+      "parent": "t-5704",
+      "order": 2,
+      "natural_key": "骨骼組織總論>軟骨與硬骨",
+      "title": "軟骨與硬骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6489-1",
+          "source": "skeletal-system#compact-spongy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6489-2",
+          "source": "skeletal-system#bone-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6489-3",
+          "source": "skeletal-system#long-bone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_004",
+        "114-1_FA_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6490",
+      "parent": "t-5704",
+      "order": 3,
+      "natural_key": "骨骼組織總論>骨骼之骨化與生長",
+      "title": "骨骼之骨化與生長",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6490-1",
+          "source": "skeletal-system#ossification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_001",
+        "112-3_BM_016",
+        "105-1_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5712",
+      "parent": null,
+      "order": 2,
+      "natural_key": "骨骼之分類",
+      "title": "骨骼之分類",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6516",
+      "parent": "t-5712",
+      "order": 1,
+      "natural_key": "骨骼之分類>中軸骨與附肢骨",
+      "title": "中軸骨與附肢骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6516-1",
+          "source": "skeletal-system#axial-appendicular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5705",
+      "parent": null,
+      "order": 3,
+      "natural_key": "顱骨",
+      "title": "顱骨",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6493",
+      "parent": "t-5705",
+      "order": 1,
+      "natural_key": "顱骨>顱骨之分類",
+      "title": "顱骨之分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6493-1",
+          "source": "skeletal-system#skull-bones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6493-2",
+          "source": "skeletal-system#foramina",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_005",
+        "108-1_BM_003",
+        "106-1_BM_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6492",
+      "parent": "t-5705",
+      "order": 2,
+      "natural_key": "顱骨>顱縫與囟門",
+      "title": "顱縫與囟門",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6492-1",
+          "source": "labor-process#fetal-skull",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_OP_009",
+        "108-2_OP_025",
+        "106-1_OP_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5706",
+      "parent": null,
+      "order": 4,
+      "natural_key": "脊柱",
+      "title": "脊柱",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6494",
+      "parent": "t-5706",
+      "order": 1,
+      "natural_key": "脊柱>典型之脊椎骨",
+      "title": "典型之脊椎骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6494-1",
+          "source": "skeletal-system#vertebral-column",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6494-2",
+          "source": "spinal-cord-spinal-nerves#vertebrae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_013",
+        "110-1_BM_002",
+        "109-2_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6495",
+      "parent": "t-5706",
+      "order": 2,
+      "natural_key": "脊柱>脊柱彎曲",
+      "title": "脊柱彎曲",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6495-1",
+          "source": "skeletal-system#curves",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6496",
+      "parent": "t-5706",
+      "order": 3,
+      "natural_key": "脊柱>頸部區域特殊脊椎骨",
+      "title": "頸部區域特殊脊椎骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6496-1",
+          "source": "skeletal-system#vertebral-column",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6494-1"
+        },
+        {
+          "readingItemId": "t-6496-2",
+          "source": "spinal-cord-spinal-nerves#vertebrae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6494-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6497",
+      "parent": "t-5706",
+      "order": 4,
+      "natural_key": "脊柱>薦骨與尾骨",
+      "title": "薦骨與尾骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6497-1",
+          "source": "skeletal-system#sacrum-coccyx",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5707",
+      "parent": null,
+      "order": 5,
+      "natural_key": "胸廓",
+      "title": "胸廓",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6498",
+      "parent": "t-5707",
+      "order": 1,
+      "natural_key": "胸廓>肋骨",
+      "title": "肋骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6498-1",
+          "source": "skeletal-system#thorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6499",
+      "parent": "t-5707",
+      "order": 2,
+      "natural_key": "胸廓>胸骨",
+      "title": "胸骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6499-1",
+          "source": "skeletal-system#thorax",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6498-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5708",
+      "parent": null,
+      "order": 6,
+      "natural_key": "上肢骨骼",
+      "title": "上肢骨骼",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6502",
+      "parent": "t-5708",
+      "order": 1,
+      "natural_key": "上肢骨骼>肩帶（鎖骨、肩胛骨）",
+      "title": "肩帶（鎖骨、肩胛骨）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6502-1",
+          "source": "skeletal-system#upper-limb",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6500",
+      "parent": "t-5708",
+      "order": 2,
+      "natural_key": "上肢骨骼>肱骨",
+      "title": "肱骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6500-1",
+          "source": "skeletal-system#upper-limb",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6502-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6501",
+      "parent": "t-5708",
+      "order": 3,
+      "natural_key": "上肢骨骼>尺骨及橈骨",
+      "title": "尺骨及橈骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6501-1",
+          "source": "skeletal-system#upper-limb",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6502-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6503",
+      "parent": "t-5708",
+      "order": 4,
+      "natural_key": "上肢骨骼>腕骨、掌骨及指骨",
+      "title": "腕骨、掌骨及指骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6503-1",
+          "source": "skeletal-system#hand-foot-arches",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5709",
+      "parent": null,
+      "order": 7,
+      "natural_key": "下肢骨骼",
+      "title": "下肢骨骼",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6504",
+      "parent": "t-5709",
+      "order": 1,
+      "natural_key": "下肢骨骼>骨盆帶及骨盆",
+      "title": "骨盆帶及骨盆",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6504-1",
+          "source": "skeletal-system#pelvis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_003",
+        "106-2_BM_005",
+        "105-2_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6506",
+      "parent": "t-5709",
+      "order": 2,
+      "natural_key": "下肢骨骼>股骨",
+      "title": "股骨",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6506-1",
+          "source": "skeletal-system#leg-bones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6505",
+      "parent": "t-5709",
+      "order": 3,
+      "natural_key": "下肢骨骼>髕骨",
+      "title": "髕骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6505-1",
+          "source": "skeletal-system#leg-bones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6506-1"
+        },
+        {
+          "readingItemId": "t-6505-2",
+          "source": "skeletal-system#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6491-1"
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6507",
+      "parent": "t-5709",
+      "order": 4,
+      "natural_key": "下肢骨骼>脛骨及腓骨",
+      "title": "脛骨及腓骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6507-1",
+          "source": "skeletal-system#leg-bones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6506-1"
+        },
+        {
+          "readingItemId": "t-6507-2",
+          "source": "skeletal-system#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6491-1"
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6508",
+      "parent": "t-5709",
+      "order": 5,
+      "natural_key": "下肢骨骼>跗骨、蹠骨及趾骨",
+      "title": "跗骨、蹠骨及趾骨",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6508-1",
+          "source": "skeletal-system#hand-foot-arches",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6503-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6509",
+      "parent": "t-5709",
+      "order": 6,
+      "natural_key": "下肢骨骼>足弓",
+      "title": "足弓",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6509-1",
+          "source": "skeletal-system#hand-foot-arches",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6503-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5710",
+      "parent": null,
+      "order": 8,
+      "natural_key": "關節系統",
+      "title": "關節系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6512",
+      "parent": "t-5710",
+      "order": 1,
+      "natural_key": "關節系統>關節之功能性與結構性分類",
+      "title": "關節之功能性與結構性分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6512-1",
+          "source": "skeletal-system#joint-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6512-2",
+          "source": "skeletal-system#fibrous-cartilaginous-joints",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6513",
+      "parent": "t-5710",
+      "order": 2,
+      "natural_key": "關節系統>纖維性關節",
+      "title": "纖維性關節",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6513-1",
+          "source": "skeletal-system#fibrous-cartilaginous-joints",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6512-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6514",
+      "parent": "t-5710",
+      "order": 3,
+      "natural_key": "關節系統>軟骨性關節",
+      "title": "軟骨性關節",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6514-1",
+          "source": "skeletal-system#fibrous-cartilaginous-joints",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6512-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6510",
+      "parent": "t-5710",
+      "order": 4,
+      "natural_key": "關節系統>滑液性關節（結構、移動、類型）",
+      "title": "滑液性關節（結構、移動、類型）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6510-1",
+          "source": "skeletal-system#synovial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6510-2",
+          "source": "skeletal-system#synovial-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_004",
+        "114-2_FA_029",
+        "113-2_FA_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6511",
+      "parent": "t-5710",
+      "order": 5,
+      "natural_key": "關節系統>常見的關節",
+      "title": "常見的關節",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6511-1",
+          "source": "skeletal-system#major-joints",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_005",
+        "113-1_BM_012",
+        "106-1_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5711",
+      "parent": null,
+      "order": 9,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6515",
+      "parent": "t-5711",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "112-3_FA_026",
+        "112-3_FA_028"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "e28bbb84a22d1b71ab78ba588af44bf458d58dba8b9fc84da07da771dc57e5ec"
+}

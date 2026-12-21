@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 328,
+  "version": 1,
+  "revision": "rev-328-1",
+  "status": "review",
+  "intro": "328/intro.md",
+  "sections": [
+    {
+      "key": "t-5713",
+      "parent": null,
+      "order": 1,
+      "natural_key": "肌肉組織總論",
+      "title": "肌肉組織總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6517",
+      "parent": "t-5713",
+      "order": 1,
+      "natural_key": "肌肉組織總論>肌肉組織之類型",
+      "title": "肌肉組織之類型",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6517-1",
+          "source": "muscular-system#muscle-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_001",
+        "106-2_BM_018",
+        "106-2_BM_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6518",
+      "parent": "t-5713",
+      "order": 2,
+      "natural_key": "肌肉組織總論>肌肉組織之功能",
+      "title": "肌肉組織之功能",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6518-1",
+          "source": "muscular-system#muscle-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6517-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6519",
+      "parent": "t-5713",
+      "order": 3,
+      "natural_key": "肌肉組織總論>肌肉組織之特性",
+      "title": "肌肉組織之特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6519-1",
+          "source": "muscular-system#muscle-properties-fascia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5714",
+      "parent": null,
+      "order": 2,
+      "natural_key": "骨骼肌組織構造",
+      "title": "骨骼肌組織構造",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6520",
+      "parent": "t-5714",
+      "order": 1,
+      "natural_key": "骨骼肌組織構造>骨骼肌之組織學構造",
+      "title": "骨骼肌之組織學構造",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6520-1",
+          "source": "muscular-system#hierarchy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6520-2",
+          "source": "muscular-system#sarcomere",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_002",
+        "108-2_BM_020",
+        "109-1_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6521",
+      "parent": "t-5714",
+      "order": 2,
+      "natural_key": "骨骼肌組織構造>骨骼肌之神經及血液分布",
+      "title": "骨骼肌之神經及血液分布",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6521-1",
+          "source": "neuron-synapse#neuromuscular-junction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6521-2",
+          "source": "neuron-synapse#nmj-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_001",
+        "112-2_BM_012",
+        "108-1_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6522",
+      "parent": "t-5714",
+      "order": 3,
+      "natural_key": "骨骼肌組織構造>筋膜與結締組織成分",
+      "title": "筋膜與結締組織成分",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6522-1",
+          "source": "muscular-system#muscle-properties-fascia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6519-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5715",
+      "parent": null,
+      "order": 3,
+      "natural_key": "肌肉之收縮生理",
+      "title": "肌肉之收縮生理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6523",
+      "parent": "t-5715",
+      "order": 1,
+      "natural_key": "肌肉之收縮生理>骨骼肌之運動生理學",
+      "title": "骨骼肌之運動生理學",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6523-1",
+          "source": "muscular-system#energy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_012",
+        "111-1_BM_018",
+        "108-1_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6524",
+      "parent": "t-5715",
+      "order": 2,
+      "natural_key": "肌肉之收縮生理>滑動－肌絲學說",
+      "title": "滑動－肌絲學說",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6524-1",
+          "source": "muscular-system#excitation-contraction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_029",
+        "110-1_BM_023",
+        "107-1_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6525",
+      "parent": "t-5715",
+      "order": 3,
+      "natural_key": "肌肉之收縮生理>肌肉收縮之種類、強度與耗時",
+      "title": "肌肉收縮之種類、強度與耗時",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6525-1",
+          "source": "muscular-system#contraction-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_002",
+        "114-2_FA_031",
+        "108-2_FA_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6526",
+      "parent": "t-5715",
+      "order": 4,
+      "natural_key": "肌肉之收縮生理>快肌與慢肌",
+      "title": "快肌與慢肌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6526-1",
+          "source": "muscular-system#fiber-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_011",
+        "105-2_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6527",
+      "parent": "t-5715",
+      "order": 5,
+      "natural_key": "肌肉之收縮生理>運動單位",
+      "title": "運動單位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6527-1",
+          "source": "muscular-system#motor-unit-all-or-none",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6528",
+      "parent": "t-5715",
+      "order": 6,
+      "natural_key": "肌肉之收縮生理>全或無定律",
+      "title": "全或無定律",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6528-1",
+          "source": "muscular-system#motor-unit-all-or-none",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6527-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5716",
+      "parent": null,
+      "order": 4,
+      "natural_key": "心肌與平滑肌組織",
+      "title": "心肌與平滑肌組織",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6529",
+      "parent": "t-5716",
+      "order": 1,
+      "natural_key": "心肌與平滑肌組織>平滑肌組織之特性",
+      "title": "平滑肌組織之特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6529-1",
+          "source": "muscular-system#smooth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_BM_012",
+        "114-3_BM_020",
+        "105-1_BM_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6530",
+      "parent": "t-5716",
+      "order": 2,
+      "natural_key": "心肌與平滑肌組織>心肌組織之特性",
+      "title": "心肌組織之特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6530-1",
+          "source": "muscular-system#cardiac",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_001",
+        "110-1_BM_009",
+        "109-2_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5717",
+      "parent": null,
+      "order": 5,
+      "natural_key": "主要的骨骼肌",
+      "title": "主要的骨骼肌",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6531",
+      "parent": "t-5717",
+      "order": 1,
+      "natural_key": "主要的骨骼肌>下肢肌肉",
+      "title": "下肢肌肉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6531-1",
+          "source": "muscular-system#lower-limb",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_BM_003",
+        "113-3_BM_002",
+        "110-2_BM_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6532",
+      "parent": "t-5717",
+      "order": 2,
+      "natural_key": "主要的骨骼肌>上肢肌肉",
+      "title": "上肢肌肉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6532-1",
+          "source": "muscular-system#upper-limb",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_013",
+        "112-3_BM_001",
+        "109-1_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6533",
+      "parent": "t-5717",
+      "order": 3,
+      "natural_key": "主要的骨骼肌>頭頸部肌肉",
+      "title": "頭頸部肌肉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6533-1",
+          "source": "muscular-system#head-neck",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_004",
+        "112-1_BM_003",
+        "105-2_BM_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6534",
+      "parent": "t-5717",
+      "order": 4,
+      "natural_key": "主要的骨骼肌>軀幹部肌肉",
+      "title": "軀幹部肌肉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6534-1",
+          "source": "muscular-system#trunk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_011",
+        "109-2_BM_003",
+        "106-1_BM_005"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "b8add34a32df2e5240a5e2732c6fd23212459f24399a33c243b8320105a62922"
+}

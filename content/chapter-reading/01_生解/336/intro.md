@@ -1,0 +1,5 @@
+- {{endocrine-overview#summary|類固醇激素由膽固醇衍生：}}
+- {{endocrine-overview#summary|多數激素靠負回饋；}}
+- {{hypothalamus-pituitary#summary|前葉（腺垂體）：}}
+- {{thyroid-parathyroid#summary|甲狀腺主要分泌 T4}}
+- {{glucose-homeostasis#summary|胰島細胞：}}

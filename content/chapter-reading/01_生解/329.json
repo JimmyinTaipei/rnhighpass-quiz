@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 329,
+  "version": 1,
+  "revision": "rev-329-1",
+  "status": "review",
+  "intro": "329/intro.md",
+  "sections": [
+    {
+      "key": "t-5718",
+      "parent": null,
+      "order": 1,
+      "natural_key": "神經系統總論",
+      "title": "神經系統總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6535",
+      "parent": "t-5718",
+      "order": 1,
+      "natural_key": "神經系統總論>神經系統之分類（中樞與周邊）",
+      "title": "神經系統之分類（中樞與周邊）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6535-1",
+          "source": "neuron-synapse#divisions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6536",
+      "parent": "t-5718",
+      "order": 2,
+      "natural_key": "神經系統總論>神經系統之功能",
+      "title": "神經系統之功能",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6536-1",
+          "source": "neuron-synapse#divisions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6535-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5719",
+      "parent": null,
+      "order": 2,
+      "natural_key": "神經組織學",
+      "title": "神經組織學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6537",
+      "parent": "t-5719",
+      "order": 1,
+      "natural_key": "神經組織學>神經膠細胞",
+      "title": "神經膠細胞",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6537-1",
+          "source": "neuron-synapse#glia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_003",
+        "107-2_BM_015",
+        "106-2_makeup_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6538",
+      "parent": "t-5719",
+      "order": 2,
+      "natural_key": "神經組織學>神經元",
+      "title": "神經元",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6538-1",
+          "source": "neuron-synapse#neuron-structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6538-2",
+          "source": "neuron-synapse#neuron-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6538-3",
+          "source": "neuron-synapse#myelin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5720",
+      "parent": null,
+      "order": 3,
+      "natural_key": "神經生理學基礎",
+      "title": "神經生理學基礎",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6539",
+      "parent": "t-5720",
+      "order": 1,
+      "natural_key": "神經生理學基礎>神經傳遞物質",
+      "title": "神經傳遞物質",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6539-1",
+          "source": "neuron-synapse#neurotransmitters",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_004",
+        "112-3_BM_014",
+        "112-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6540",
+      "parent": "t-5720",
+      "order": 2,
+      "natural_key": "神經生理學基礎>突觸的傳導",
+      "title": "突觸的傳導",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6540-1",
+          "source": "neuron-synapse#synapse-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6540-2",
+          "source": "neuron-synapse#synaptic-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6540-3",
+          "source": "neuron-synapse#neuromuscular-junction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6540-4",
+          "source": "neuron-synapse#nmj-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_003",
+        "111-2_BM_017",
+        "106-2_makeup_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6541",
+      "parent": "t-5720",
+      "order": 3,
+      "natural_key": "神經生理學基礎>動作電位",
+      "title": "動作電位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6541-1",
+          "source": "neuron-synapse#ap-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6541-2",
+          "source": "neuron-synapse#ap-properties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6541-3",
+          "source": "neuron-synapse#na-channel-blockers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_013",
+        "111-2_BM_016",
+        "106-1_BM_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6542",
+      "parent": "t-5720",
+      "order": 4,
+      "natural_key": "神經生理學基礎>靜止膜電位",
+      "title": "靜止膜電位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6542-1",
+          "source": "neuron-synapse#resting-potential",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_006",
+        "110-1_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6543",
+      "parent": "t-5720",
+      "order": 5,
+      "natural_key": "神經生理學基礎>神經再生",
+      "title": "神經再生",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6543-1",
+          "source": "neuron-synapse#regeneration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5721",
+      "parent": null,
+      "order": 4,
+      "natural_key": "脊髓與脊神經",
+      "title": "脊髓與脊神經",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6544",
+      "parent": "t-5721",
+      "order": 1,
+      "natural_key": "脊髓與脊神經>脊髓之一般特徵與切面構造",
+      "title": "脊髓之一般特徵與切面構造",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6544-1",
+          "source": "spinal-cord-spinal-nerves#cord-extent",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6544-2",
+          "source": "spinal-cord-spinal-nerves#lumbar-puncture-site",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6544-3",
+          "source": "spinal-cord-spinal-nerves#cross-section",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_010",
+        "109-2_BM_015",
+        "106-2_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6545",
+      "parent": "t-5721",
+      "order": 2,
+      "natural_key": "脊髓與脊神經>脊神經之組成與分布",
+      "title": "脊神經之組成與分布",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6545-1",
+          "source": "spinal-cord-spinal-nerves#plexuses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6545-2",
+          "source": "spinal-cord-spinal-nerves#dermatomes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_012",
+        "113-2_BM_009",
+        "110-2_BM_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6546",
+      "parent": "t-5721",
+      "order": 3,
+      "natural_key": "脊髓與脊神經>脊髓之功能與脊髓反射",
+      "title": "脊髓之功能與脊髓反射",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6546-1",
+          "source": "spinal-cord-spinal-nerves#tracts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6546-2",
+          "source": "spinal-cord-spinal-nerves#reflex-arc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6546-3",
+          "source": "spinal-cord-spinal-nerves#reflex-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6546-4",
+          "source": "spinal-cord-spinal-nerves#dtr",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6546-5",
+          "source": "spinal-cord-spinal-nerves#spinal-shock",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_003",
+        "111-1_BM_020",
+        "109-1_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5722",
+      "parent": null,
+      "order": 5,
+      "natural_key": "腦與腦神經",
+      "title": "腦與腦神經",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6547",
+      "parent": "t-5722",
+      "order": 1,
+      "natural_key": "腦與腦神經>腦神經之分類與個論",
+      "title": "腦神經之分類與個論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6547-1",
+          "source": "cranial-nerves#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6547-2",
+          "source": "cranial-nerves#each-nerve",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6547-3",
+          "source": "cranial-nerves#extraocular-muscles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6547-4",
+          "source": "cranial-nerves#parasympathetic-glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6547-5",
+          "source": "cranial-nerves#tongue",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6547-6",
+          "source": "cranial-nerves#swallowing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6547-7",
+          "source": "cranial-nerves#brainstem-reflexes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_008",
+        "108-2_BM_016",
+        "106-2_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6548",
+      "parent": "t-5722",
+      "order": 2,
+      "natural_key": "腦與腦神經>大腦",
+      "title": "大腦",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6548-1",
+          "source": "brain-anatomy#lobes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6548-2",
+          "source": "brain-anatomy#aphasia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6548-3",
+          "source": "brain-anatomy#white-matter",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6548-4",
+          "source": "brain-anatomy#brain-metabolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_020",
+        "106-2_makeup_BM_015",
+        "105-2_BM_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6549",
+      "parent": "t-5722",
+      "order": 3,
+      "natural_key": "腦與腦神經>腦幹",
+      "title": "腦幹",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6549-1",
+          "source": "brain-anatomy#brainstem-parts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6549-2",
+          "source": "brain-anatomy#brainstem-lesions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_015",
+        "110-1_BM_007",
+        "108-1_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6550",
+      "parent": "t-5722",
+      "order": 4,
+      "natural_key": "腦與腦神經>腦之保護作用與保護膜",
+      "title": "腦之保護作用與保護膜",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6550-1",
+          "source": "brain-anatomy#meninges",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6550-2",
+          "source": "brain-anatomy#csf-flow",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6550-3",
+          "source": "brain-anatomy#csf-values",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6550-4",
+          "source": "brain-anatomy#csf-procedures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6550-5",
+          "source": "brain-anatomy#icp-compensation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_009",
+        "108-2_BM_018",
+        "106-1_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6551",
+      "parent": "t-5722",
+      "order": 5,
+      "natural_key": "腦與腦神經>間腦",
+      "title": "間腦",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6551-1",
+          "source": "brain-anatomy#thalamus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6551-2",
+          "source": "brain-anatomy#hypothalamus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6551-3",
+          "source": "brain-anatomy#epithalamus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_020",
+        "114-2_BM_015",
+        "109-1_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6552",
+      "parent": "t-5722",
+      "order": 6,
+      "natural_key": "腦與腦神經>小腦",
+      "title": "小腦",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6552-1",
+          "source": "brain-anatomy#cerebellum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_022",
+        "107-1_OP_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6553",
+      "parent": "t-5722",
+      "order": 7,
+      "natural_key": "腦與腦神經>腦之血液供應",
+      "title": "腦之血液供應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6553-1",
+          "source": "brain-anatomy#blood-supply",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5723",
+      "parent": null,
+      "order": 6,
+      "natural_key": "自主神經系統",
+      "title": "自主神經系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6554",
+      "parent": "t-5723",
+      "order": 1,
+      "natural_key": "自主神經系統>自主神經之神經傳遞物質與活動",
+      "title": "自主神經之神經傳遞物質與活動",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6554-1",
+          "source": "autonomic-nervous-system#fibers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6554-2",
+          "source": "autonomic-nervous-system#receptor-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6554-3",
+          "source": "autonomic-nervous-system#effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_015",
+        "112-1_BM_016",
+        "111-2_BM_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6555",
+      "parent": "t-5723",
+      "order": 2,
+      "natural_key": "自主神經系統>節前與節後神經元、自主神經節",
+      "title": "節前與節後神經元、自主神經節",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6555-1",
+          "source": "autonomic-nervous-system#origins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6555-2",
+          "source": "autonomic-nervous-system#sympathetic-route",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6555-3",
+          "source": "autonomic-nervous-system#parasympathetic-route",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_015",
+        "107-2_BM_016",
+        "105-1_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6556",
+      "parent": "t-5723",
+      "order": 3,
+      "natural_key": "自主神經系統>內臟的自主反射",
+      "title": "內臟的自主反射",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6556-1",
+          "source": "autonomic-nervous-system#micturition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6556-2",
+          "source": "autonomic-nervous-system#defecation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6556-3",
+          "source": "autonomic-nervous-system#neurogenic-bladder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6556-4",
+          "source": "autonomic-nervous-system#autonomic-dysreflexia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_012",
+        "108-2_FA_038",
+        "106-2_MS_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6557",
+      "parent": "t-5723",
+      "order": 4,
+      "natural_key": "自主神經系統>自主神經系統之特色",
+      "title": "自主神經系統之特色",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6557-1",
+          "source": "autonomic-nervous-system#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6557-2",
+          "source": "autonomic-nervous-system#stress",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5724",
+      "parent": null,
+      "order": 7,
+      "natural_key": "運動途徑與整合功能",
+      "title": "運動途徑與整合功能",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6558",
+      "parent": "t-5724",
+      "order": 1,
+      "natural_key": "運動途徑與整合功能>運動途徑",
+      "title": "運動途徑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6558-1",
+          "source": "brain-anatomy#motor-pathways",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6558-2",
+          "source": "brain-anatomy#basal-nuclei",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6558-3",
+          "source": "spinal-cord-spinal-nerves#umn-lmn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_BM_013",
+        "110-2_BM_018",
+        "107-2_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6559",
+      "parent": "t-5724",
+      "order": 2,
+      "natural_key": "運動途徑與整合功能>清醒及睡眠",
+      "title": "清醒及睡眠",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6559-1",
+          "source": "brain-anatomy#consciousness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6559-2",
+          "source": "brain-anatomy#eeg",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6559-3",
+          "source": "brain-anatomy#sleep-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_014",
+        "112-3_BM_013",
+        "112-1_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6560",
+      "parent": "t-5724",
+      "order": 3,
+      "natural_key": "運動途徑與整合功能>記憶",
+      "title": "記憶",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6560-1",
+          "source": "brain-anatomy#limbic-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5725",
+      "parent": null,
+      "order": 8,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6561",
+      "parent": "t-5725",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "108-1_FA_054",
+        "109-2_FA_046"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "db7c8c32d50c48f0ec40fb03093aa8e1e93d50c50328eec2ef3774d5b5ab1ff1"
+}

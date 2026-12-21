@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 338,
+  "version": 1,
+  "revision": "rev-338-1",
+  "status": "review",
+  "intro": "338/intro.md",
+  "sections": [
+    {
+      "key": "t-5773",
+      "parent": null,
+      "order": 1,
+      "natural_key": "受精與著床",
+      "title": "受精與著床",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6726",
+      "parent": "t-5773",
+      "order": 1,
+      "natural_key": "受精與著床>受精作用",
+      "title": "受精作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6726-1",
+          "source": "fertilization-embryology#fertilization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_007",
+        "110-1_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6727",
+      "parent": "t-5773",
+      "order": 2,
+      "natural_key": "受精與著床>卵裂與囊胚形成",
+      "title": "卵裂與囊胚形成",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6727-1",
+          "source": "fertilization-embryology#implantation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6727-2",
+          "source": "infertility#art",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6725",
+      "parent": "t-5773",
+      "order": 3,
+      "natural_key": "受精與著床>著床機轉",
+      "title": "著床機轉",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6725-1",
+          "source": "fertilization-embryology#implantation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6727-1"
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_024",
+        "105-2_OP_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5774",
+      "parent": null,
+      "order": 2,
+      "natural_key": "胚層分化與器官形成期",
+      "title": "胚層分化與器官形成期",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6730",
+      "parent": "t-5774",
+      "order": 1,
+      "natural_key": "胚層分化與器官形成期>三胚層之形成",
+      "title": "三胚層之形成",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6730-1",
+          "source": "fertilization-embryology#gastrulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6728",
+      "parent": "t-5774",
+      "order": 2,
+      "natural_key": "胚層分化與器官形成期>各胚層之衍生組織",
+      "title": "各胚層之衍生組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6728-1",
+          "source": "fertilization-embryology#germ-layers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6729",
+      "parent": "t-5774",
+      "order": 3,
+      "natural_key": "胚層分化與器官形成期>器官形成期（Organogenesis）與妊娠分期",
+      "title": "器官形成期（Organogenesis）與妊娠分期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6729-1",
+          "source": "fertilization-embryology#development-periods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5770",
+      "parent": null,
+      "order": 3,
+      "natural_key": "胎兒附屬構造",
+      "title": "胎兒附屬構造",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6717",
+      "parent": "t-5770",
+      "order": 1,
+      "natural_key": "胎兒附屬構造>卵黃囊",
+      "title": "卵黃囊",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6717-1",
+          "source": "fertilization-embryology#membranes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6717-2",
+          "source": "blood-hemostasis#hematopoiesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6717-3",
+          "source": "immune-system-basics#tissue-macrophages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_007",
+        "110-2_BM_070"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6718",
+      "parent": "t-5770",
+      "order": 2,
+      "natural_key": "胎兒附屬構造>胎膜（羊膜、絨毛膜）",
+      "title": "胎膜（羊膜、絨毛膜）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6718-1",
+          "source": "fertilization-embryology#membranes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6717-1"
+        },
+        {
+          "readingItemId": "t-6718-2",
+          "source": "fertilization-embryology#amniotic-fluid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6719",
+      "parent": "t-5770",
+      "order": 3,
+      "natural_key": "胎兒附屬構造>胎盤與臍帶",
+      "title": "胎盤與臍帶",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6719-1",
+          "source": "fertilization-embryology#placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6719-2",
+          "source": "fertilization-embryology#umbilical-cord",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_003",
+        "115-3_OP_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5771",
+      "parent": null,
+      "order": 4,
+      "natural_key": "各系統的胚胎發育起源",
+      "title": "各系統的胚胎發育起源",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6722",
+      "parent": "t-5771",
+      "order": 1,
+      "natural_key": "各系統的胚胎發育起源>心血管系統之胚胎發育",
+      "title": "心血管系統之胚胎發育",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6722-1",
+          "source": "fertilization-embryology#germ-layers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6728-1"
+        }
+      ],
+      "practiceIds": [
+        "114-2_OP_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6721",
+      "parent": "t-5771",
+      "order": 2,
+      "natural_key": "各系統的胚胎發育起源>內分泌系統之胚胎起源",
+      "title": "內分泌系統之胚胎起源",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6721-1",
+          "source": "endocrine-overview#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_001",
+        "115-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6720",
+      "parent": "t-5771",
+      "order": 3,
+      "natural_key": "各系統的胚胎發育起源>泌尿生殖系統之胚胎發育與同源器官",
+      "title": "泌尿生殖系統之胚胎發育與同源器官",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6720-1",
+          "source": "male-reproductive-system#sexual-differentiation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_005",
+        "115-2_BM_006",
+        "109-1_OP_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5772",
+      "parent": null,
+      "order": 5,
+      "natural_key": "胎兒生長與生理發育",
+      "title": "胎兒生長與生理發育",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6723",
+      "parent": "t-5772",
+      "order": 1,
+      "natural_key": "胎兒生長與生理發育>胎兒循環之建立",
+      "title": "胎兒循環之建立",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6723-1",
+          "source": "blood-vessels#fetal-circulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6723-2",
+          "source": "blood-vessels#transition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_014",
+        "115-3_BM_009",
+        "112-3_OP_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6724",
+      "parent": "t-5772",
+      "order": 2,
+      "natural_key": "胎兒生長與生理發育>胎兒各孕期之生長里程碑",
+      "title": "胎兒各孕期之生長里程碑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6724-1",
+          "source": "fertilization-embryology#fetal-development",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6724-2",
+          "source": "fertilization-embryology#lung-maturity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_OP_005",
+        "109-2_OP_010",
+        "106-1_OP_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5775",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6731",
+      "parent": "t-5775",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "108-2_OP_060"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "25c8363b9712b62ada7aee6bfd3a699b5a726910e8e2f85a4ff5f31fa4997563"
+}

@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 331,
+  "version": 1,
+  "revision": "rev-331-1",
+  "status": "review",
+  "intro": "331/intro.md",
+  "sections": [
+    {
+      "key": "t-5731",
+      "parent": null,
+      "order": 1,
+      "natural_key": "血液",
+      "title": "血液",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6577",
+      "parent": "t-5731",
+      "order": 1,
+      "natural_key": "血液>止血機轉",
+      "title": "止血機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6577-1",
+          "source": "blood-hemostasis#hemostasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6577-2",
+          "source": "blood-hemostasis#coagulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6577-3",
+          "source": "blood-hemostasis#anticoagulation-fibrinolysis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_016",
+        "115-2_BM_026",
+        "115-1_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6578",
+      "parent": "t-5731",
+      "order": 2,
+      "natural_key": "血液>血液之成分（成形成分、血漿、血球之形成）",
+      "title": "血液之成分（成形成分、血漿、血球之形成）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6578-1",
+          "source": "blood-hemostasis#composition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6578-2",
+          "source": "blood-hemostasis#hematopoiesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6578-3",
+          "source": "blood-hemostasis#rbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6578-4",
+          "source": "blood-hemostasis#wbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6578-5",
+          "source": "blood-hemostasis#platelets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_006",
+        "107-2_BM_008",
+        "108-2_BM_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6579",
+      "parent": "t-5731",
+      "order": 3,
+      "natural_key": "血液>血型",
+      "title": "血型",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6579-1",
+          "source": "blood-hemostasis#blood-groups",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_068",
+        "105-2_OP_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6580",
+      "parent": "t-5731",
+      "order": 4,
+      "natural_key": "血液>血液之物理特性",
+      "title": "血液之物理特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6580-1",
+          "source": "blood-hemostasis#physical-properties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6581",
+      "parent": "t-5731",
+      "order": 5,
+      "natural_key": "血液>血液之功能",
+      "title": "血液之功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6581-1",
+          "source": "blood-hemostasis#blood-functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5732",
+      "parent": null,
+      "order": 2,
+      "natural_key": "心臟",
+      "title": "心臟",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6582",
+      "parent": "t-5732",
+      "order": 1,
+      "natural_key": "心臟>心臟之構造（心臟壁、心腔、心臟對外之交通、心臟骨架、瓣膜）",
+      "title": "心臟之構造（心臟壁、心腔、心臟對外之交通、心臟骨架、瓣膜）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6582-1",
+          "source": "cardiac-output#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6582-2",
+          "source": "cardiac-output#valves",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_010",
+        "110-2_BM_010",
+        "111-1_BM_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6583",
+      "parent": "t-5732",
+      "order": 2,
+      "natural_key": "心臟>心輸出量與心跳速率調控",
+      "title": "心輸出量與心跳速率調控",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6583-1",
+          "source": "cardiac-output#determinants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6583-2",
+          "source": "cardiac-output#preload",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6583-3",
+          "source": "cardiac-output#afterload",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6583-4",
+          "source": "cardiac-output#contractility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6583-5",
+          "source": "cardiac-output#autonomic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_027",
+        "105-1_BM_028",
+        "115-2_BM_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6584",
+      "parent": "t-5732",
+      "order": 3,
+      "natural_key": "心臟>心動週期（收縮期與舒張期、心音、法蘭克－史達林定律）",
+      "title": "心動週期（收縮期與舒張期、心音、法蘭克－史達林定律）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6584-1",
+          "source": "cardiac-output#cardiac-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6584-2",
+          "source": "cardiac-output#heart-sounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6584-3",
+          "source": "cardiac-output#frank-starling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6584-4",
+          "source": "cardiac-output#myocyte",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_017",
+        "114-3_BM_008",
+        "115-1_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6585",
+      "parent": "t-5732",
+      "order": 4,
+      "natural_key": "心臟>心臟傳導系統與心電圖",
+      "title": "心臟傳導系統與心電圖",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6585-1",
+          "source": "cardiac-output#conduction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6585-2",
+          "source": "cardiac-output#myocyte",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6584-4"
+        },
+        {
+          "readingItemId": "t-6585-3",
+          "source": "ecg#components",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_027",
+        "109-2_BM_010",
+        "112-1_BM_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6586",
+      "parent": "t-5732",
+      "order": 5,
+      "natural_key": "心臟>心臟之血液供應",
+      "title": "心臟之血液供應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6586-1",
+          "source": "coronary-circulation#anatomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6586-2",
+          "source": "coronary-circulation#diastolic-filling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6586-3",
+          "source": "coronary-circulation#collateral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_008",
+        "106-1_BM_007",
+        "114-2_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6587",
+      "parent": "t-5732",
+      "order": 6,
+      "natural_key": "心臟>心包膜",
+      "title": "心包膜",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6587-1",
+          "source": "cardiac-output#pericardium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_007",
+        "114-3_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5733",
+      "parent": null,
+      "order": 3,
+      "natural_key": "血管與循環路線",
+      "title": "血管與循環路線",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6588",
+      "parent": "t-5733",
+      "order": 1,
+      "natural_key": "血管與循環路線>血管之構造與分類（動脈、小動脈、微血管、小靜脈、靜脈）",
+      "title": "血管之構造與分類（動脈、小動脈、微血管、小靜脈、靜脈）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6588-1",
+          "source": "blood-vessels#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_006",
+        "114-1_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6589",
+      "parent": "t-5733",
+      "order": 2,
+      "natural_key": "血管與循環路線>循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）",
+      "title": "循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6589-1",
+          "source": "blood-pressure-regulation#determinants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6589-2",
+          "source": "blood-pressure-regulation#map",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6589-3",
+          "source": "blood-pressure-regulation#baroreceptor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6589-4",
+          "source": "blood-pressure-regulation#chemoreceptor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6589-5",
+          "source": "blood-pressure-regulation#raas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6589-6",
+          "source": "edema-shock#starling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_006",
+        "108-2_BM_019",
+        "111-1_BM_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6590",
+      "parent": "t-5733",
+      "order": 3,
+      "natural_key": "血管與循環路線>循環檢查（脈搏、血壓）",
+      "title": "循環檢查（脈搏、血壓）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6590-1",
+          "source": "hypertension#influencing-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6590-2",
+          "source": "pulse-blood-pressure#pulse-characteristics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6590-3",
+          "source": "pulse-blood-pressure#pulse-sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6590-4",
+          "source": "pulse-blood-pressure#bp-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6590-5",
+          "source": "blood-pressure-regulation#map",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6589-2"
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_026",
+        "112-1_BM_007",
+        "112-3_FA_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6591",
+      "parent": "t-5733",
+      "order": 4,
+      "natural_key": "血管與循環路線>主要動脈及其分枝",
+      "title": "主要動脈及其分枝",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6591-1",
+          "source": "blood-vessels#arteries",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_007",
+        "108-1_BM_004",
+        "108-1_BM_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6592",
+      "parent": "t-5733",
+      "order": 5,
+      "natural_key": "血管與循環路線>循環路線（體循環、肝門脈循環、肺循環、冠狀循環、胎兒循環）",
+      "title": "循環路線（體循環、肝門脈循環、肺循環、冠狀循環、胎兒循環）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6592-1",
+          "source": "blood-vessels#portal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6592-2",
+          "source": "blood-vessels#fetal-circulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6592-3",
+          "source": "blood-vessels#transition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6592-4",
+          "source": "coronary-circulation#anatomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6586-1"
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_026",
+        "107-1_BM_013",
+        "108-1_BM_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6593",
+      "parent": "t-5733",
+      "order": 6,
+      "natural_key": "血管與循環路線>主要靜脈及其分枝",
+      "title": "主要靜脈及其分枝",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6593-1",
+          "source": "blood-vessels#veins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6593-2",
+          "source": "blood-vessels#cvp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_006",
+        "112-1_BM_006",
+        "112-3_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5734",
+      "parent": null,
+      "order": 4,
+      "natural_key": "淋巴系統",
+      "title": "淋巴系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6594",
+      "parent": "t-5734",
+      "order": 1,
+      "natural_key": "淋巴系統>淋巴結（構造、位置、功能）",
+      "title": "淋巴結（構造、位置、功能）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6594-1",
+          "source": "immune-system-basics#primary-secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_007",
+        "111-1_BM_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6595",
+      "parent": "t-5734",
+      "order": 2,
+      "natural_key": "淋巴系統>淋巴器官（扁桃腺、脾臟、胸腺）",
+      "title": "淋巴器官（扁桃腺、脾臟、胸腺）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6595-1",
+          "source": "immune-system-basics#primary-secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6594-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_027",
+        "111-1_BM_007",
+        "114-3_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6596",
+      "parent": "t-5734",
+      "order": 3,
+      "natural_key": "淋巴系統>淋巴管與淋巴循環",
+      "title": "淋巴管與淋巴循環",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6596-1",
+          "source": "immune-system-basics#lymphatic-circulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_029",
+        "113-3_BM_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6597",
+      "parent": "t-5734",
+      "order": 4,
+      "natural_key": "淋巴系統>淋巴與組織間液",
+      "title": "淋巴與組織間液",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6597-1",
+          "source": "immune-system-basics#lymph-interstitial-fluid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6598",
+      "parent": "t-5734",
+      "order": 5,
+      "natural_key": "淋巴系統>乳房的淋巴引流",
+      "title": "乳房的淋巴引流",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6598-1",
+          "source": "immune-system-basics#breast-lymphatic-drainage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5735",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6599",
+      "parent": "t-5735",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "113-1_BM_020",
+        "110-2_BM_005",
+        "109-2_BM_027"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "414a620f4e507cddcf4dd9df5f4fa3e6ba0120d347487f0a1c5cf9b55b8520c2"
+}

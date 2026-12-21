@@ -1,0 +1,5 @@
+- {{skin#summary|三層：}}
+- {{skin#summary|表皮五層}}
+- {{skin#summary|表皮的四種細胞：}}
+- {{skin#summary|真皮：}}
+- {{skin#summary|腺體：}}

@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 335,
+  "version": 1,
+  "revision": "rev-335-1",
+  "status": "review",
+  "intro": "335/intro.md",
+  "sections": [
+    {
+      "key": "t-5755",
+      "parent": null,
+      "order": 1,
+      "natural_key": "體液區間與體液平衡",
+      "title": "體液區間與體液平衡",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6666",
+      "parent": "t-5755",
+      "order": 1,
+      "natural_key": "體液區間與體液平衡>體液區間之分布",
+      "title": "體液區間之分布",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6666-1",
+          "source": "fluid-electrolytes#compartments",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_029",
+        "115-2_FA_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6667",
+      "parent": "t-5755",
+      "order": 2,
+      "natural_key": "體液區間與體液平衡>水進出身體的主要途徑",
+      "title": "水進出身體的主要途徑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6667-1",
+          "source": "fluid-electrolytes#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_FA_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6664",
+      "parent": "t-5755",
+      "order": 3,
+      "natural_key": "體液區間與體液平衡>維持體液分布恆定的機轉",
+      "title": "維持體液分布恆定的機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6664-1",
+          "source": "fluid-electrolytes#transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6664-2",
+          "source": "fluid-electrolytes#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6667-1"
+        }
+      ],
+      "practiceIds": [
+        "112-3_FA_013",
+        "106-1_FA_022",
+        "115-3_FA_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6665",
+      "parent": "t-5755",
+      "order": 4,
+      "natural_key": "體液區間與體液平衡>體液調控異常",
+      "title": "體液調控異常",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6665-1",
+          "source": "fluid-electrolytes#volume-deficit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6665-2",
+          "source": "fluid-electrolytes#volume-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6665-3",
+          "source": "edema-shock#starling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_023",
+        "107-2_FA_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5756",
+      "parent": null,
+      "order": 2,
+      "natural_key": "電解質",
+      "title": "電解質",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6668",
+      "parent": "t-5756",
+      "order": 1,
+      "natural_key": "電解質>電解質之定義與功能",
+      "title": "電解質之定義與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6668-1",
+          "source": "electrolytes-overview#overview-table",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6669",
+      "parent": "t-5756",
+      "order": 2,
+      "natural_key": "電解質>重要的電解質",
+      "title": "重要的電解質",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6669-1",
+          "source": "fluid-electrolytes#electrolytes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6669-2",
+          "source": "fluid-electrolytes#sodium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6669-3",
+          "source": "potassium#distribution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6669-4",
+          "source": "fluid-electrolytes#magnesium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_FA_031",
+        "112-3_FA_012",
+        "111-1_MS_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5757",
+      "parent": null,
+      "order": 3,
+      "natural_key": "體內酸鹼平衡",
+      "title": "體內酸鹼平衡",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6671",
+      "parent": "t-5757",
+      "order": 1,
+      "natural_key": "體內酸鹼平衡>緩衝系統",
+      "title": "緩衝系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6671-1",
+          "source": "abg#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_031",
+        "106-2_BM_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6672",
+      "parent": "t-5757",
+      "order": 2,
+      "natural_key": "體內酸鹼平衡>呼吸作用之酸鹼調節",
+      "title": "呼吸作用之酸鹼調節",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6672-1",
+          "source": "abg#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6671-1"
+        },
+        {
+          "readingItemId": "t-6672-2",
+          "source": "abg#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6670",
+      "parent": "t-5757",
+      "order": 3,
+      "natural_key": "體內酸鹼平衡>腎臟的排泄作用",
+      "title": "腎臟的排泄作用",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6670-1",
+          "source": "abg#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6671-1"
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_018",
+        "113-2_FA_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5758",
+      "parent": null,
+      "order": 4,
+      "natural_key": "酸鹼不平衡",
+      "title": "酸鹼不平衡",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6673",
+      "parent": "t-5758",
+      "order": 1,
+      "natural_key": "酸鹼不平衡>酸中毒",
+      "title": "酸中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6673-1",
+          "source": "abg#respiratory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6673-2",
+          "source": "abg#metabolic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6673-3",
+          "source": "abg#metabolic-examples",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_028",
+        "111-2_FA_021",
+        "113-2_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6674",
+      "parent": "t-5758",
+      "order": 2,
+      "natural_key": "酸鹼不平衡>鹼中毒",
+      "title": "鹼中毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6674-1",
+          "source": "abg#respiratory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6673-1"
+        },
+        {
+          "readingItemId": "t-6674-2",
+          "source": "abg#metabolic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6673-2"
+        },
+        {
+          "readingItemId": "t-6674-3",
+          "source": "abg#respiratory-alkalosis-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_030",
+        "107-2_BM_032",
+        "110-1_FA_031"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "bb0a355bac7a29f630cedf53c4a69ac9067ab6490d65ef5c0bc72e5e312103f4"
+}

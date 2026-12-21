@@ -1,0 +1,5 @@
+- {{kidney-urinary-physiology#summary|腎元＝腎小體}}
+- {{kidney-urinary-physiology#summary|GFR(glomerular filtration rate) 約 125}}
+- {{kidney-urinary-physiology#summary|各段分工}}
+- {{kidney-urinary-physiology#summary|排尿：副交感}}
+- {{urinalysis#summary|正常成人：每天約 1,200–1,500 mL}}

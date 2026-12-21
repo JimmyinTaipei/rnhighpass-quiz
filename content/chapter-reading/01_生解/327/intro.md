@@ -1,0 +1,5 @@
+- {{skeletal-system#summary|骨骼功能：}}
+- {{skeletal-system#summary|骨組織兩型：}}
+- {{skeletal-system#summary|長骨縱向生長}}
+- {{skeletal-system#summary|顱骨＝}}
+- {{skeletal-system#summary|關節：}}
