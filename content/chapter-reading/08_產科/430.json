@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 430,
-  "version": 2,
-  "revision": "rev-430-2",
+  "version": 3,
+  "revision": "rev-430-3",
   "status": "review",
-  "sourceDigest": "3ec85705e60b5c7eefe0af3f337e641b7eb8e3a50ff2ffe045c6e32a54b9e66a",
+  "sourceDigest": "c09277fa3fa38512ec28541e7b5948c5881c68ce3fd0b4c1cad497b7239078dd",
   "intro": "430/intro.md",
   "sections": [
     {

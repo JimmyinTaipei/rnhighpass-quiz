@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 439,
-  "version": 3,
-  "revision": "rev-439-3",
+  "version": 4,
+  "revision": "rev-439-4",
   "status": "review",
   "intro": "439/intro.md",
   "sections": [
@@ -506,5 +506,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "a96772a83d4ff2a3af0e232105cde5aa09725024e4ebeef500ae3cb4a065fdc9"
+  "sourceDigest": "11cf5503dfdecc3fd838b7867459d64fe5fa57aa81ef89c6495913eaec8bd178"
 }
