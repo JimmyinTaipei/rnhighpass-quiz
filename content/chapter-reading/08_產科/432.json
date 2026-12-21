@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 432,
+  "version": 1,
+  "revision": "rev-432-1",
+  "status": "review",
+  "sourceDigest": "bf83e703611b19a4cbb4cc5c3a559027cedc6cf12390049c6bc0d931cd6dcb43",
+  "intro": "432/intro.md",
+  "sections": [
+    {
+      "key": "t-6194",
+      "parent": null,
+      "order": 1,
+      "natural_key": "懷孕時常見不適之處理",
+      "title": "懷孕時常見不適之處理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7800",
+      "parent": "t-6194",
+      "order": 1,
+      "natural_key": "懷孕時常見不適之處理>第一妊娠期不適（噁心嘔吐、鼻塞流鼻血、頻尿尿急、乳房壓痛、陰道分泌物增加）",
+      "title": "第一妊娠期不適（噁心嘔吐、鼻塞流鼻血、頻尿尿急、乳房壓痛、陰道分泌物增加）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7800-1",
+          "source": "prenatal-care#first-trimester",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_009",
+        "115-1_OP_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7799",
+      "parent": "t-6194",
+      "order": 2,
+      "natural_key": "懷孕時常見不適之處理>第二及第三妊娠期不適（心灼熱感、下肢水腫、靜脈曲張、痔瘡、便秘、背痛、小腿抽痛、眩暈與昏厥、呼吸短促、腹股溝疼痛、腕隧道症候群）",
+      "title": "第二及第三妊娠期不適（心灼熱感、下肢水腫、靜脈曲張、痔瘡、便秘、背痛、小腿抽痛、眩暈與昏厥、呼吸短促、腹股溝疼痛、腕隧道症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7799-1",
+          "source": "prenatal-care#later-trimesters",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7799-2",
+          "source": "prenatal-care#warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7799-3",
+          "source": "prenatal-care#posture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_005",
+        "113-3_OP_006",
+        "115-1_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6195",
+      "parent": null,
+      "order": 2,
+      "natural_key": "妊娠期間常見問題及處理",
+      "title": "妊娠期間常見問題及處理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7803",
+      "parent": "t-6195",
+      "order": 1,
+      "natural_key": "妊娠期間常見問題及處理>運動",
+      "title": "運動",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7803-1",
+          "source": "prenatal-care#exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_002",
+        "110-2_OP_010",
+        "112-1_OP_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7802",
+      "parent": "t-6195",
+      "order": 2,
+      "natural_key": "妊娠期間常見問題及處理>會陰按摩",
+      "title": "會陰按摩",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7802-1",
+          "source": "prenatal-care#perineal-massage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_006",
+        "114-1_OP_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7804",
+      "parent": "t-6195",
+      "order": 3,
+      "natural_key": "妊娠期間常見問題及處理>性生活",
+      "title": "性生活",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7804-1",
+          "source": "prenatal-care#daily-living",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_005",
+        "115-3_OP_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7805",
+      "parent": "t-6195",
+      "order": 4,
+      "natural_key": "妊娠期間常見問題及處理>乳房照護",
+      "title": "乳房照護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7805-1",
+          "source": "prenatal-care#breast-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7801",
+      "parent": "t-6195",
+      "order": 5,
+      "natural_key": "妊娠期間常見問題及處理>免疫接種",
+      "title": "免疫接種",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7801-1",
+          "source": "perinatal-infections#pregnancy-vaccines",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_059",
+        "110-2_PC_047",
+        "114-2_PC_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6196",
+      "parent": null,
+      "order": 3,
+      "natural_key": "妊娠期的營養",
+      "title": "妊娠期的營養",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7806",
+      "parent": "t-6196",
+      "order": 1,
+      "natural_key": "妊娠期的營養>熱量與營養素需求（蛋白質、脂肪、碳水化合物、礦物質、維生素）",
+      "title": "熱量與營養素需求（蛋白質、脂肪、碳水化合物、礦物質、維生素）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7806-1",
+          "source": "prenatal-care#nutrient-needs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_009",
+        "106-2_OP_005",
+        "111-1_OP_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7808",
+      "parent": "t-6196",
+      "order": 2,
+      "natural_key": "妊娠期的營養>孕期飲食原則與文化考量",
+      "title": "孕期飲食原則與文化考量",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7808-1",
+          "source": "prenatal-care#diet-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_006",
+        "111-2_OP_002",
+        "115-3_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7807",
+      "parent": "t-6196",
+      "order": 3,
+      "natural_key": "妊娠期的營養>體重的增加",
+      "title": "體重的增加",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7807-1",
+          "source": "prenatal-care#weight-gain",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_005",
+        "108-1_OP_005",
+        "112-1_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6197",
+      "parent": null,
+      "order": 4,
+      "natural_key": "生產準備",
+      "title": "生產準備",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7810",
+      "parent": "t-6197",
+      "order": 1,
+      "natural_key": "生產準備>生產教育課程",
+      "title": "生產教育課程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7810-1",
+          "source": "prenatal-care#childbirth-preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7809",
+      "parent": "t-6197",
+      "order": 2,
+      "natural_key": "生產準備>拉梅茲生產法",
+      "title": "拉梅茲生產法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7809-1",
+          "source": "prenatal-care#childbirth-preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7810-1"
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_007",
+        "108-2_OP_005",
+        "115-1_OP_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7812",
+      "parent": "t-6197",
+      "order": 3,
+      "natural_key": "生產準備>生產疼痛理論",
+      "title": "生產疼痛理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7812-1",
+          "source": "labor-pain-relief#theories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7811",
+      "parent": "t-6197",
+      "order": 4,
+      "natural_key": "生產準備>非藥物性減痛方法",
+      "title": "非藥物性減痛方法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7811-1",
+          "source": "prenatal-care#childbirth-preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7810-1"
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6198",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7813",
+      "parent": "t-6198",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

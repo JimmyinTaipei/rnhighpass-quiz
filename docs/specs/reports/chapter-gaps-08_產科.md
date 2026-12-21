@@ -1,78 +1,76 @@
-# 08_產科 共 13 章，候選缺口 69 節
+# 08_產科 共 13 章，候選缺口 46 節
 
 自動重建，統計現稿 pending，未建章按骨架初篩。題數按本節收題，父節含子節，勿重加。零缺口仍須逐段審讀。
 
 ## Ch01 緒論（428）
 
-36 題，無審閱單對照，候選缺口 2 節
+36 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 產科史的發展>定義 | 0＋0 | `obstetric-nursing-foundations#history` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 母親及嬰兒生命統計>嬰兒死亡主因 | 0＋0 | `maternal-child-health#overview` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「定義」現稿已排入 `obstetric-nursing-foundations#history`，二審複核
+
+原補強候選「嬰兒死亡主因」現稿已排入 `vital-statistics#infant-causes`，二審複核
 
 ## Ch02 生殖系統及受孕（429）
 
-30 題，無審閱單對照，候選缺口 6 節
+30 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 生殖內分泌機轉>女性月經週期 | 0＋1 | `body-temperature#factors` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 生殖內分泌機轉>荷爾蒙的作用 | 2＋0 | `fertilization-embryology#placenta` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 受精與胚胎分化>雙胞胎與多胞胎的形成 | 0＋0 | `fertilization-embryology#fertilization` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 女性生殖系統>外生殖器官 | 0＋0 | `female-reproductive-system#vulva` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 避孕與家庭計畫>阻隔法 | 0＋0 | `family-planning#comparison` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 避孕與家庭計畫>事後避孕 | 0＋2 | `sex-hormones#emergency-contraception` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「女性月經週期」現稿已排入 `female-reproductive-system#menstrual-cycle`、`female-reproductive-system#ovulation-signs`，二審複核
+
+原補強候選「荷爾蒙的作用」現稿已排入 `endocrine-overview#ovary`、`endocrine-overview#placenta`，二審複核
+
+原補強候選「雙胞胎與多胞胎的形成」現稿已排入 `fertilization-embryology#twins`，二審複核
+
+原補強候選「外生殖器官」現稿已排入 `female-reproductive-system#vulva`，二審複核
+
+原補強候選「阻隔法」現稿已排入 `family-planning#barrier`，二審複核
+
+原補強候選「事後避孕」現稿已排入 `sex-hormones#emergency-contraception`，二審複核
 
 ## Ch03 妊娠期的診斷與評估（430）
 
-80 題，無審閱單對照，候選缺口 4 節
+80 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 產前檢查>產前實驗室檢查（血液、尿液） | 10＋0 | `single-gene-disorders#thalassemia` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 產前檢查>產前檢查時間表 | 2＋1 | `maternal-child-health#prenatal` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 產前胎兒監測與診斷技術>子宮收縮壓力試驗 | 0＋0 | `prenatal-assessment#signs` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 產前胎兒監測與診斷技術>雌三醇測定 | 0＋0 | `prenatal-assessment#signs` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「產前實驗室檢查（血液、尿液）」現稿已排入 `perinatal-infections#prenatal-screening`、`hemoglobin-rbc#pregnancy-thalassemia`、`single-gene-disorders#thalassemia`、`hiv-aids#diagnosis`，二審複核
+
+原補強候選「產前檢查時間表」現稿已排入 `maternal-child-health#prenatal`，二審複核
+
+原補強候選「子宮收縮壓力試驗」現稿已排入 `prenatal-assessment#cst`，二審複核
 
 ## Ch04 妊娠期婦女的生理及心理變化（431）
 
-49 題，無審閱單對照，候選缺口 3 節
+49 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 懷孕時生理變化>泌尿系統 | 3＋0 | `kidney-urinary-physiology#special-populations` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 懷孕時生理變化>乳房 | 0＋0 | `maternal-adaptation#reproductive` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 懷孕時生理變化>呼吸系統 | 0＋0 | `maternal-adaptation#reproductive` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「泌尿系統」現稿已排入 `maternal-adaptation#other-systems`，二審複核
+
+原補強候選「乳房」現稿已排入 `maternal-adaptation#reproductive`，二審複核
+
+原補強候選「呼吸系統」現稿已排入 `maternal-adaptation#other-systems`，二審複核
 
 ## Ch05 妊娠期之護理（432）
 
-57 題，無審閱單對照，候選缺口 3 節
+57 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 妊娠期間常見問題及處理>免疫接種 | 0＋3 | `immunization#contraindications` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 妊娠期間常見問題及處理>乳房照護 | 0＋0 | `prenatal-care#discomforts` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 生產準備>生產疼痛理論 | 0＋0 | `prenatal-care#discomforts` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「免疫接種」現稿已排入 `perinatal-infections#pregnancy-vaccines`，二審複核
+
+原補強候選「乳房照護」現稿已排入 `prenatal-care#breast-care`，二審複核
+
+原補強候選「生產疼痛理論」現稿已排入 `labor-pain-relief#theories`，二審複核
 
 ## Ch06 分娩過程與娩出階段（433）
 
-43 題，無審閱單對照，候選缺口 4 節
+43 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 影響分娩的因素>精神層面 | 0＋0 | `intrapartum-care#when-to-go` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 母體與胎兒對分娩的反應>母體各系統對分娩的反應 | 1＋0 | `cardiac-output#determinants` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 母體與胎兒對分娩的反應>胎兒對分娩的反應 | 0＋0 | `labor-process#premonitory-signs` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 分娩開始與產兆>促使分娩開始的學說 | 0＋1 | `female-reproductive-system#uterus` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「精神層面」現稿已排入 `labor-process#position-psyche`，二審複核
+
+原補強候選「母體各系統對分娩的反應」現稿已排入 `labor-process#responses`，二審複核
+
+原補強候選「胎兒對分娩的反應」現稿已排入 `labor-process#responses`，二審複核
 
 ## Ch07 待產及分娩期之護理評估及護理（434）
 
-148 題，無審閱單對照，候選缺口 1 節
+148 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 分娩期護理活動>產婦何時需住院 | 0＋0 | `intrapartum-care#when-to-go` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「產婦何時需住院」現稿已排入 `intrapartum-care#when-to-go`，二審複核
 
 ## Ch08 產後期之護理（435）
 

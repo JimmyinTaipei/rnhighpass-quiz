@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 428,
+  "version": 1,
+  "revision": "rev-428-1",
+  "status": "review",
+  "sourceDigest": "103d686e526588bd042aa6d4edb6a7b62daf52d817bf68c6c13aa6af916cb21b",
+  "intro": "428/intro.md",
+  "sections": [
+    {
+      "key": "t-6178",
+      "parent": null,
+      "order": 1,
+      "natural_key": "產科史的發展",
+      "title": "產科史的發展",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7745",
+      "parent": "t-6178",
+      "order": 1,
+      "natural_key": "產科史的發展>定義",
+      "title": "定義",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7745-1",
+          "source": "obstetric-nursing-foundations#history",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7744",
+      "parent": "t-6178",
+      "order": 2,
+      "natural_key": "產科史的發展>發展",
+      "title": "發展",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7744-1",
+          "source": "obstetric-nursing-foundations#history",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7745-1"
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_002",
+        "107-1_OP_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6179",
+      "parent": null,
+      "order": 2,
+      "natural_key": "以家庭為中心的周產期照護",
+      "title": "以家庭為中心的周產期照護",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7746",
+      "parent": "t-6179",
+      "order": 1,
+      "natural_key": "以家庭為中心的周產期照護>以家庭為中心的周產期照護",
+      "title": "以家庭為中心的周產期照護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7746-1",
+          "source": "obstetric-nursing-foundations#family-centered",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7746-2",
+          "source": "obstetric-nursing-foundations#gentle-birth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7746-3",
+          "source": "obstetric-nursing-foundations#childbirth-education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7746-4",
+          "source": "maternal-child-health#breastfeeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_009",
+        "108-1_OP_001",
+        "108-1_OP_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6180",
+      "parent": null,
+      "order": 3,
+      "natural_key": "母親及嬰兒生命統計",
+      "title": "母親及嬰兒生命統計",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7747",
+      "parent": "t-6180",
+      "order": 1,
+      "natural_key": "母親及嬰兒生命統計>出生率",
+      "title": "出生率",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7747-1",
+          "source": "vital-statistics#fertility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_002",
+        "114-1_OP_001",
+        "114-2_OP_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7748",
+      "parent": "t-6180",
+      "order": 2,
+      "natural_key": "母親及嬰兒生命統計>死亡率",
+      "title": "死亡率",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7748-1",
+          "source": "vital-statistics#maternal-infant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_001",
+        "112-2_OP_001",
+        "113-1_OP_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7750",
+      "parent": "t-6180",
+      "order": 3,
+      "natural_key": "母親及嬰兒生命統計>嬰兒死亡主因",
+      "title": "嬰兒死亡主因",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7750-1",
+          "source": "vital-statistics#infant-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7749",
+      "parent": "t-6180",
+      "order": 4,
+      "natural_key": "母親及嬰兒生命統計>少子化政策與因應措施",
+      "title": "少子化政策與因應措施",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7749-1",
+          "source": "maternal-child-health#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_OP_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6181",
+      "parent": null,
+      "order": 4,
+      "natural_key": "產科護理人員的角色",
+      "title": "產科護理人員的角色",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7751",
+      "parent": "t-6181",
+      "order": 1,
+      "natural_key": "產科護理人員的角色>產科護理人員的角色",
+      "title": "產科護理人員的角色",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7751-1",
+          "source": "obstetric-nursing-foundations#nurse-roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7751-2",
+          "source": "obstetric-nursing-foundations#cultural-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_001",
+        "106-2_makeup_OP_003",
+        "109-2_OP_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6177",
+      "parent": null,
+      "order": 5,
+      "natural_key": "產科護理的倫理和法律觀",
+      "title": "產科護理的倫理和法律觀",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7743",
+      "parent": "t-6177",
+      "order": 1,
+      "natural_key": "產科護理的倫理和法律觀>產科護理的倫理和法律觀",
+      "title": "產科護理的倫理和法律觀",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7743-1",
+          "source": "obstetric-nursing-foundations#ethics-law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_OP_001"
+      ],
+      "extensions": []
+    }
+  ]
+}

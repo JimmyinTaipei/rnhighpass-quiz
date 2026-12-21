@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 429,
+  "version": 1,
+  "revision": "rev-429-1",
+  "status": "review",
+  "sourceDigest": "948d46b8f229e56cbc3630a7e5ab0d975ef8d1d0cd95e44f173f8dfa0f137ad3",
+  "intro": "429/intro.md",
+  "sections": [
+    {
+      "key": "t-6184",
+      "parent": null,
+      "order": 1,
+      "natural_key": "女性生殖系統",
+      "title": "女性生殖系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7759",
+      "parent": "t-6184",
+      "order": 1,
+      "natural_key": "女性生殖系統>外生殖器官",
+      "title": "外生殖器官",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7759-1",
+          "source": "female-reproductive-system#vulva",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7758",
+      "parent": "t-6184",
+      "order": 2,
+      "natural_key": "女性生殖系統>內生殖器官",
+      "title": "內生殖器官",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7758-1",
+          "source": "female-reproductive-system#vagina",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7758-2",
+          "source": "female-reproductive-system#uterus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7758-3",
+          "source": "female-reproductive-system#fallopian-tube",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7758-4",
+          "source": "female-reproductive-system#oogenesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7758-5",
+          "source": "female-reproductive-system#follicles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7760",
+      "parent": "t-6184",
+      "order": 3,
+      "natural_key": "女性生殖系統>乳房",
+      "title": "乳房",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7760-1",
+          "source": "female-reproductive-system#breast",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6182",
+      "parent": null,
+      "order": 2,
+      "natural_key": "生殖內分泌機轉",
+      "title": "生殖內分泌機轉",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7752",
+      "parent": "t-6182",
+      "order": 1,
+      "natural_key": "生殖內分泌機轉>女性月經週期",
+      "title": "女性月經週期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7752-1",
+          "source": "female-reproductive-system#menstrual-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7752-2",
+          "source": "female-reproductive-system#ovulation-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_FA_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7753",
+      "parent": "t-6182",
+      "order": 2,
+      "natural_key": "生殖內分泌機轉>荷爾蒙的作用",
+      "title": "荷爾蒙的作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7753-1",
+          "source": "endocrine-overview#ovary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7753-2",
+          "source": "endocrine-overview#placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_011",
+        "108-1_OP_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6183",
+      "parent": null,
+      "order": 3,
+      "natural_key": "受精與胚胎分化",
+      "title": "受精與胚胎分化",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7756",
+      "parent": "t-6183",
+      "order": 1,
+      "natural_key": "受精與胚胎分化>受精",
+      "title": "受精",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7756-1",
+          "source": "fertilization-embryology#fertilization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_006",
+        "110-1_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7755",
+      "parent": "t-6183",
+      "order": 2,
+      "natural_key": "受精與胚胎分化>細胞增殖與著床",
+      "title": "細胞增殖與著床",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7755-1",
+          "source": "fertilization-embryology#implantation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7754",
+      "parent": "t-6183",
+      "order": 3,
+      "natural_key": "受精與胚胎分化>胚胎發育與細胞分化",
+      "title": "胚胎發育與細胞分化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7754-1",
+          "source": "fertilization-embryology#membranes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-2",
+          "source": "fertilization-embryology#amniotic-fluid",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-3",
+          "source": "fertilization-embryology#placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-4",
+          "source": "fertilization-embryology#umbilical-cord",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-5",
+          "source": "fertilization-embryology#germ-layers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-6",
+          "source": "fertilization-embryology#development-periods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-7",
+          "source": "fertilization-embryology#fetal-development",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7754-8",
+          "source": "fertilization-embryology#lung-maturity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_008",
+        "106-2_OP_006",
+        "107-2_OP_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7757",
+      "parent": "t-6183",
+      "order": 4,
+      "natural_key": "受精與胚胎分化>雙胞胎與多胞胎的形成",
+      "title": "雙胞胎與多胞胎的形成",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7757-1",
+          "source": "fertilization-embryology#twins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6185",
+      "parent": null,
+      "order": 4,
+      "natural_key": "避孕與家庭計畫",
+      "title": "避孕與家庭計畫",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7762",
+      "parent": "t-6185",
+      "order": 1,
+      "natural_key": "避孕與家庭計畫>自然調節生育法",
+      "title": "自然調節生育法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7762-1",
+          "source": "family-planning#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7762-2",
+          "source": "family-planning#calendar",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7762-3",
+          "source": "family-planning#bbt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7762-4",
+          "source": "family-planning#mucus-lam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_017",
+        "111-2_OP_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7764",
+      "parent": "t-6185",
+      "order": 2,
+      "natural_key": "避孕與家庭計畫>阻隔法",
+      "title": "阻隔法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7764-1",
+          "source": "family-planning#barrier",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7761",
+      "parent": "t-6185",
+      "order": 3,
+      "natural_key": "避孕與家庭計畫>藥物避孕法",
+      "title": "藥物避孕法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7761-1",
+          "source": "sex-hormones#contraceptive-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7761-2",
+          "source": "sex-hormones#contraceptive-contraindications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7761-3",
+          "source": "family-planning#iud",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7761-4",
+          "source": "family-planning#postpartum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_036",
+        "113-3_OP_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7765",
+      "parent": "t-6185",
+      "order": 4,
+      "natural_key": "避孕與家庭計畫>事後避孕",
+      "title": "事後避孕",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7765-1",
+          "source": "sex-hormones#emergency-contraception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_024",
+        "110-2_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7763",
+      "parent": "t-6185",
+      "order": 5,
+      "natural_key": "避孕與家庭計畫>絕育法",
+      "title": "絕育法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7763-1",
+          "source": "family-planning#sterilization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6186",
+      "parent": null,
+      "order": 5,
+      "natural_key": "不孕症與人工生殖",
+      "title": "不孕症與人工生殖",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7767",
+      "parent": "t-6186",
+      "order": 1,
+      "natural_key": "不孕症與人工生殖>女性不孕症",
+      "title": "女性不孕症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7767-1",
+          "source": "infertility#female-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7767-2",
+          "source": "infertility#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7767-3",
+          "source": "infertility#timing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7766",
+      "parent": "t-6186",
+      "order": 2,
+      "natural_key": "不孕症與人工生殖>人工受孕方法",
+      "title": "人工受孕方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7766-1",
+          "source": "infertility#iui",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7766-2",
+          "source": "infertility#art",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7766-3",
+          "source": "infertility#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7766-4",
+          "source": "infertility#law",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_039"
+      ],
+      "extensions": []
+    }
+  ]
+}
