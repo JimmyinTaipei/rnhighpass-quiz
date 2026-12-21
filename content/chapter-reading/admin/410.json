@@ -4,7 +4,7 @@
   "chapterId": 410,
   "version": 2,
   "revision": "rev-410-2",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "1b510a80020f5d84a2aa9237a97ed642227c73f083987aae8f8062bbc4372afe",
   "intro": "410/intro.md",
   "sections": [
@@ -548,5 +548,7 @@
         "infection-control#chain-of-infection"
       ]
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

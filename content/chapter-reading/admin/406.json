@@ -4,7 +4,7 @@
   "chapterId": 406,
   "version": 2,
   "revision": "rev-406-2",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "e2ceca7362430a8ba17f6ed59f912954d10e3befbd6c56ee83dbee39d823f749",
   "intro": "406/intro.md",
   "sections": [
@@ -602,5 +602,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

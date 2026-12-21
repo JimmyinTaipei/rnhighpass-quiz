@@ -4,7 +4,7 @@
   "chapterId": 409,
   "version": 2,
   "revision": "rev-409-2",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "cbaa6252329588709bb768a869c1c5966a50c74772d4928cc099c01b25630aa8",
   "intro": "409/intro.md",
   "sections": [
@@ -458,5 +458,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

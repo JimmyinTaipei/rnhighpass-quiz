@@ -4,7 +4,7 @@
   "chapterId": 404,
   "version": 2,
   "revision": "rev-404-2",
-  "status": "review",
+  "status": "approved",
   "sections": [
     {
       "key": "t-6065",
@@ -335,5 +335,7 @@
     }
   ],
   "intro": "404/intro.md",
-  "sourceDigest": "5ebd0061021e4ebcf4859eb40906ea2cbd669b3cd14a00c98fdff8c19b2781fe"
+  "sourceDigest": "5ebd0061021e4ebcf4859eb40906ea2cbd669b3cd14a00c98fdff8c19b2781fe",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }
