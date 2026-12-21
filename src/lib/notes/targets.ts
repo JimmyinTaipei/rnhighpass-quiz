@@ -1,3 +1,4 @@
+import { parseChapterFavoriteTarget } from "../knowledge-favorites";
 import { visit } from "unist-util-visit";
 import { staticSource } from "../content/static-source";
 import { knowledgeIndex, loadArticle } from "../knowledge";
@@ -30,6 +31,12 @@ export function kbTarget(id: string) {
 export async function resolveTarget(type: NoteType, raw: string) {
   if (typeof raw !== "string" || !raw || raw.length > 256) return null;
   if (type === "kb") {
+    const chapterId = parseChapterFavoriteTarget(raw);
+    if (chapterId !== null) {
+      if (!Number.isSafeInteger(chapterId)) return null;
+      const chapter = await staticSource.getChapter(chapterId);
+      return chapter && { type, id: raw, subject: chapter.subject_id };
+    }
     const target = kbTarget(raw);
     return target && { type, id: target.id, subject: await articleSubject(target.article.slug) };
   }

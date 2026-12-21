@@ -5,13 +5,14 @@ import { useViewer } from "@/components/viewer/ViewerProvider";
 
 import { BookOpen } from "lucide-react";
 import { buttonClass } from "@/components/ui/primitives";
-import { startSchoolSequence, chapterHref, positionFor, useReadingStore } from "@/lib/reading-position";
+import { chapterEntryHref, type chapterEntry } from "@/lib/chapter-reading/policy";
+import { startSchoolSequence, positionFor, useReadingStore } from "@/lib/reading-position";
 
 /**
  * 科目總覽的「繼續讀」：有這一科的閱讀紀錄就到上次的章，沒有就從第一章開始。
  * 紀錄在 localStorage，SSR 與首次 render 都是「從 Ch01 開始讀」，hydration 後才換。
  */
-export function ContinueSubject({ subjectId, firstChapter }: { subjectId: string; firstChapter: { id: number; chapterNo: string } }) {
+export function ContinueSubject({ subjectId, firstChapter, entries }: { entries: Map<number, ReturnType<typeof chapterEntry>>; subjectId: string; firstChapter: { id: number; chapterNo: string } }) {
   const viewer = useViewer();
   useEffect(() => {
     const reset = () => startSchoolSequence(null, null);
@@ -19,10 +20,17 @@ export function ContinueSubject({ subjectId, firstChapter }: { subjectId: string
     window.addEventListener("pageshow", reset);
     return () => window.removeEventListener("pageshow", reset);
   }, []);
-  const pos = positionFor(useReadingStore(viewer.loading ? null : viewer.userId ?? "guest"), subjectId);
-  const href = pos ? chapterHref(pos) : `/chapters/${firstChapter.id}`;
-  // label 是「內外 Ch09 呼吸系統疾病」：總覽頁已經在這一科，去掉科名
-  const label = pos ? `繼續讀 ${pos.label.replace(/^\S+\s+/, "")}` : `從 ${firstChapter.chapterNo} 開始讀`;
+  const saved = positionFor(useReadingStore(viewer.loading ? null : viewer.userId ?? "guest"), subjectId);
+  const pos = saved && entries.has(saved.chapterId) ? saved : null;
+  const entry = entries.get(pos?.chapterId ?? firstChapter.id)!;
+  const anchor = pos?.sectionKey
+    ? pos.readingItemId || (pos.sectionKey === "intro" ? "cr-intro" : `cr-${pos.chapterId}-section-${pos.sectionKey}`)
+    : undefined;
+  const href = chapterEntryHref(entry, pos?.query ?? "", anchor);
+  const chapter = pos ? pos.label.replace(/^\S+\s+/, "") : firstChapter.chapterNo;
+  const label = entry.readable
+    ? pos ? `繼續讀 ${chapter}` : `從 ${chapter} 開始讀`
+    : pos ? `續看考點 ${chapter}` : `看 ${chapter} 考點`;
   return (
     <a
       href={href}

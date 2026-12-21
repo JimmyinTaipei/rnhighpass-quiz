@@ -10,9 +10,9 @@ import {
   resolveChapterReadingRoute,
 } from "@/lib/chapter-reading/access";
 import sectionLinks from "@/lib/chapter-reading/generated/section-links.json";
-import { quizReadingLinks } from "@/lib/chapter-reading/policy";
-import { FavoriteButton } from "@/components/favorites/FavoriteButton";
-import { chapterFavoriteTarget } from "@/lib/knowledge-favorites";
+import { chapterEntry, chapterEntryHref, quizReadingLinks } from "@/lib/chapter-reading/policy";
+import { ChapterHeading, ChapterToolsProvider } from "@/components/reading/ChapterTools";
+import { ChapterSource } from "@/components/shell/BackOverride";
 import { ChapterMap } from "@/components/reading/ChapterMap";
 import { ChapterTrendBar } from "@/components/reading/ChapterTrendBar";
 import { ChapterCard } from "@/components/reading/ChapterAnswerProvider";
@@ -116,13 +116,15 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           preview={preview} subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
           title={chapter.chapter_no + " " + chapter.title} query={query}
           mainCount={main} crossCount={cross}
-          examActions={!preview ? <><ExportChapterPdf /><StartChapterQuiz variant="subject" /></> : undefined}>
-          {chapterTrend && <ChapterTrendBar trend={chapterTrend} />}
-          <SittingFilterBar sittings={sittings} shown={main + cross}
-            label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
-            effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
-            isNarrowed={isScopeNarrowerThan(filter, sittings)}
-            inlineTrailing={<CrossChapterToggle />} />
+          examActions={!preview ? <StartChapterQuiz key="start" variant="subject" /> : undefined}>
+          <div key="scope" className="contents">
+            {chapterTrend && <ChapterTrendBar trend={chapterTrend} />}
+            <SittingFilterBar sittings={sittings} shown={main + cross}
+              label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
+              effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
+              isNarrowed={isScopeNarrowerThan(filter, sittings)}
+              inlineTrailing={<CrossChapterToggle />} exportAction={!preview && <ExportChapterPdf />} />
+          </div>
         </ChapterReader>
       </ChapterActionsProvider>;
       return preview ? <div data-group={group}>{reader}</div> :
@@ -283,10 +285,13 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const showAll = new URLSearchParams(original);
   if (all.from && all.to) { showAll.set("from", all.from); showAll.set("to", all.to); }
   const targetHash = "#question-" + focus;
-  const origin = view === "quiz" && typeof searchParams.readFrom === "string"
+  const entry = chapterEntry(chapter.id, readingAccess);
+  const origin = entry.readable && view === "quiz" && typeof searchParams.readFrom === "string"
     ? (await (readingAccess.hasPreviewArtifact ? readDraft(chapter.id) : readApproved(chapter.id)))?.sections.find(s => String(s.topicId) === searchParams.readFrom)
     : undefined;
 
+  const entryHref = chapterEntryHref(entry, scopeQuery(sittingFilter, withCross), origin && origin.id + "-questions");
+  const chapterTitle = chapter.chapter_no + " " + chapter.title;
   return (
     <RestoreOnBack
       key={`${chapterId}|${view}|${reveal}|${sittingFilter.from}|${sittingFilter.to}|${withCross}|${focus}`}
@@ -296,8 +301,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       className="min-w-0"
     >
       {subject && <ChapterPosition subjectId={subject.id} chapterId={chapter.id} label={`${subject.name} ${chapter.chapter_no} ${chapter.title}`} />}
-      {(origin || readingAccess.publicAvailable || readingAccess.hasPreviewArtifact) && <Link prefetch={false} className="mb-4 inline-flex text-ui font-semibold text-subj-deep hover:underline"
-        href={`/chapters/${chapter.id}?view=map${scopeQuery(sittingFilter, withCross) ? "&" + scopeQuery(sittingFilter, withCross) : ""}${origin ? "#" + origin.id + "-questions" : ""}`}>← {origin ? `回到${origin.title}` : "讀本章"}</Link>}
+      {origin && <ChapterSource href={entryHref} />}
       <ChapterActionsProvider
         chapterId={chapter.id}
         hasMain={shownQuestions.length > 0}
@@ -305,48 +309,22 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         from={sittingFilter.from}
         to={sittingFilter.to}
       >
-        {/* 桌機在標題右側，手機分到檢視切換與閱讀工具兩列。 */}
-        <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2">
-          {/* 學校考試標記（◎期中考）在章標題右側（批次 27d）：目錄欄的章名下拉鈕不再放 */}
-          <div className="col-span-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:col-span-1">
-            <h1 className="flex min-w-0 items-center gap-2 text-hero font-bold text-subj-deep">
-              <BookOpen className="shrink-0 text-subj-accent" />
-              {chapter.chapter_no} {chapter.title}
-            </h1>
-            <FavoriteButton
-              questionId={chapterFavoriteTarget(chapter.id)}
-              kind="knowledge"
-              label="這一章"
-              size={20}
-              className="m-0"
-            />
-            <SchoolPlanChapterBadge chapterId={chapter.id} />
-          </div>
-          {subject && (
-            <p className="col-span-2 -mt-1.5 text-ui text-ink-muted sm:col-span-1 sm:row-start-2">
-              科目・
-              <Link href={`/subjects/${encodeURIComponent(chapter.subject_id)}`} className="hover:text-subj-deep">
-                {/* 全名從科目資料取（SUBJECT_DISPLAY_NAMES）；目錄展開或窄螢幕、內容區被壓縮時才用縮寫 */}
-                <span className="hidden @4xl:inline">{SUBJECT_DISPLAY_NAMES[subject.id] ?? subject.name}</span>
-                <span className="@4xl:hidden">{subject.name}</span>
-              </Link>
-            </p>
-          )}
-          <div className="col-start-2 row-span-2 row-start-1 hidden flex-wrap items-center gap-3 justify-self-end md:flex">
-            <CrossChapterToggle />
-            <StartChapterQuiz />
-          </div>
-        </div>
+        <ChapterToolsProvider chapterId={chapter.id} title={chapterTitle} preview={false} passages={[]}>
+          <ChapterHeading chapterId={chapter.id} title={chapterTitle}
+            subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
+            badge={<SchoolPlanChapterBadge chapterId={chapter.id} />} />
+        </ChapterToolsProvider>
 
         <div className="mb-6">
           <ViewControls
             view={view}
             reveal={reveal}
             defaultView={defaultView}
-            mobileAction={<StartChapterQuiz />}
+            entry={{ href: entryHref, readable: entry.readable }}
             trailing={
               <>
-                <ExportChapterPdf />
+                <StartChapterQuiz />
+                {view === "map" && <><CrossChapterToggle /><ExportChapterPdf /></>}
                 {readingAccess.canShowPreviewEntry && !readingAccess.hasPreviewArtifact && (
                   <LinkButton
                     href={chapterPreviewHref(chapter.id)}
@@ -360,23 +338,24 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
               </>
             }
           >
-            <div className="contents md:hidden"><CrossChapterToggle /></div>
             <ChapterHash view={view} focus={focus} />
           </ViewControls>
         </div>
-      </ChapterActionsProvider>
 
-      {view !== "map" && questions.length + crossQuestions.length > 0 && (
-        <SittingFilterBar
-          sittings={allChapterSittings}
-          shown={shownQuestions.length + shownCross.length}
-          label={countLabel}
-          effectiveFrom={sittingFilter.from}
-          effectiveTo={sittingFilter.to}
-          hasGlobalScope={globalScope !== null}
-          isNarrowed={isNarrowed}
-        />
-      )}
+        {view !== "map" && questions.length + crossQuestions.length > 0 && (
+          <SittingFilterBar
+            inlineTrailing={<CrossChapterToggle />}
+            exportAction={<ExportChapterPdf />}
+            sittings={allChapterSittings}
+            shown={shownQuestions.length + shownCross.length}
+            label={countLabel}
+            effectiveFrom={sittingFilter.from}
+            effectiveTo={sittingFilter.to}
+            hasGlobalScope={globalScope !== null}
+            isNarrowed={isNarrowed}
+          />
+        )}
+      </ChapterActionsProvider>
 
       {view === "map" && mapData && (
         <ChapterMap chapterId={chapter.id} data={mapData} topics={topics} trend={chapterTrend} query={scopeQuery(sittingFilter, withCross)} />

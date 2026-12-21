@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -84,7 +85,6 @@ interface ChapterToolsContextValue {
   store: Store | null;
   passages: ChapterPassageRef[];
   openNote: (source: string, title: string, articleTitle?: string) => void;
-  openOverview: () => void;
 }
 
 const ChapterToolsContext = createContext<ChapterToolsContextValue | null>(null);
@@ -92,15 +92,21 @@ const ChapterToolsContext = createContext<ChapterToolsContextValue | null>(null)
 export function ChapterToolsProvider({
   preview,
   passages,
+  chapterId,
+  title,
   children,
 }: {
   preview: boolean;
   passages: ChapterPassageRef[];
+  chapterId: number;
+  title: string;
   children: ReactNode;
 }) {
   const viewer = useViewer();
   const canAsk = !preview && permissions(viewer).canUseAiScope("kb");
-  const { store, kb, table } = useChapterKbNotes(preview);
+  const chapterTarget = chapterFavoriteTarget(chapterId);
+  // 看考題不預取段落摘要，第一次開啟筆記才使用原本的筆記服務。
+  const { store, kb, table } = useChapterKbNotes(preview, passages.length > 0);
   const [active, setActive] = useState<{ store: Store; state: DrawerState } | null>(null);
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -150,16 +156,17 @@ export function ChapterToolsProvider({
   useEffect(() => {
     if (preview || !kb || !store || store.owner === "guest") return;
     const frame = requestAnimationFrame(() => {
-      const id = takeNoteReturn("kb", (value) => value.includes("#"));
+      const id = takeNoteReturn("kb", (value) => value === chapterTarget || value.includes("#"));
       if (!id) return;
+      if (id === chapterTarget) return openNote(id, title);
       const host = document.querySelector<HTMLElement>(`[data-source-target="${CSS.escape(id)}"]`);
-      const title = host?.dataset.sourceTitle ?? id.split("#")[1] ?? id;
+      const passageTitle = host?.dataset.sourceTitle ?? id.split("#")[1] ?? id;
       const articleTitle = host?.dataset.sourceArticle;
       if (host) host.scrollIntoView({ block: "start" });
-      openNote(id, title, articleTitle);
+      openNote(id, passageTitle, articleTitle);
     });
     return () => cancelAnimationFrame(frame);
-  }, [preview, kb, store, openNote]);
+  }, [preview, kb, store, openNote, chapterTarget, title]);
 
   const requestClose = useCallback(() => {
     if (busy) return;
@@ -182,34 +189,35 @@ export function ChapterToolsProvider({
           store: kb ? store : null,
           passages,
           openNote,
-          openOverview,
         }}
       >
         {children}
         {store && kb && (
           <>
-            <Sheet open={current !== null} title="知識庫筆記" onClose={requestClose}>
+            <Sheet open={current !== null} title={current?.kind === "target" && current.target.source === chapterTarget ? "本章筆記" : "本章段落筆記"} onClose={requestClose}>
               {current?.kind === "target" ? (
                 <div className="space-y-3 p-4">
                   {preview && (
                     <Notice tone="warning">
-                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式開放後與知識庫原段落共用同一筆
+                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式版的段落筆記與原篇共用
                     </Notice>
                   )}
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 space-y-1">
                       <h3 className="text-body font-semibold text-ink-strong">{current.target.title}</h3>
-                      <a
+                      {current.target.source !== chapterTarget && <a
                         href={sourceLearnHref(current.target.source)}
                         className="inline-flex items-center gap-1 text-meta text-blue-deep hover:underline"
                       >
                         原段落{current.target.articleTitle ? ` · 〈${current.target.articleTitle}〉` : ""}
                         <ArrowUpRight size={14} aria-hidden />
-                      </a>
+                      </a>}
                     </div>
-                    <Button variant="plain" disabled={busy} onClick={openOverview}>
-                      回段落總覽
-                    </Button>
+                    {passages.length > 0 && (
+                      <Button variant="plain" disabled={busy} onClick={openOverview}>
+                        段落筆記總覽
+                      </Button>
+                    )}
                   </div>
                   <TargetNotes
                     key={store.owner + ":" + current.target.source}
@@ -225,7 +233,7 @@ export function ChapterToolsProvider({
                 <div className="space-y-3 p-4">
                   {preview && (
                     <Notice tone="warning">
-                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式開放後與知識庫原段落共用同一筆
+                      DEV 預覽：筆記僅留於本頁，不會寫入帳號；正式版的段落筆記與原篇共用
                     </Notice>
                   )}
                   {!ready ? (
@@ -239,6 +247,7 @@ export function ChapterToolsProvider({
                     )
                   ) : (
                     <div className="space-y-3">
+                      <Button variant="plain" onClick={() => openNote(chapterTarget, title)}>回本章筆記</Button>
                       <p className="text-ui text-ink-muted">
                         點任一段落查看或新增該段筆記（與知識頁原段落共用同一筆）
                       </p>
@@ -320,7 +329,7 @@ export function ChapterToolsProvider({
   );
 }
 
-/** 章首整行工具列：與知識頁頁首共用 KnowledgeHeaderToolbar（建議改進＋段落筆記總覽＋整章星星） */
+/** 章首整行工具列：與知識頁頁首共用 KnowledgeHeaderToolbar（建議改進＋本章筆記＋整章星星） */
 export function ChapterHeaderToolbar({
   chapterId,
   title,
@@ -332,10 +341,8 @@ export function ChapterHeaderToolbar({
 }) {
   const ctx = useContext(ChapterToolsContext);
   useSyncExternalStore(ctx?.store?.subscribe ?? noopSubscribe, ctx?.store?.snapshot ?? zero, zero);
-  const totalNotes =
-    ctx?.store
-      ? ctx.passages.reduce((sum, p) => sum + ctx.store!.count("kb", p.source), 0)
-      : 0;
+  const target = chapterFavoriteTarget(chapterId);
+  const totalNotes = ctx?.store?.count("kb", target) ?? 0;
 
   return (
     <KnowledgeHeaderToolbar
@@ -344,14 +351,15 @@ export function ChapterHeaderToolbar({
       noteButton={
         ctx?.store ? (
           <NoteIcon
-            label="本章段落筆記"
+            dataNoteTarget={target}
+            label="本章筆記"
             count={totalNotes}
             tone="subject"
-            open={ctx.openOverview}
+            open={() => ctx.openNote(target, title)}
           />
         ) : null
       }
-      favoriteTarget={chapterFavoriteTarget(chapterId)}
+      favoriteTarget={target}
       favoriteLabel="這一章"
       className={className}
     />
@@ -392,5 +400,36 @@ export function ChapterPassageActions({
       favoriteTarget={source}
       favoriteLabel="這一段"
     />
+  );
+}
+
+export function ChapterHeading({ chapterId, title, subjectId, subjectName, badge, children }: {
+  chapterId: number;
+  title: string;
+  subjectId: string;
+  subjectName: string;
+  badge?: ReactNode;
+  children?: ReactNode;
+}) {
+  const Anchor = useContext(ChapterToolsContext)?.preview ? "a" : Link;
+  return (
+    <div data-chapter-heading="" className="mb-4 flex flex-col gap-x-3 gap-y-1 md:flex-row md:items-start">
+      <div className="min-w-0 flex-1">
+        <h1 className="flex items-start gap-2 text-hero font-bold text-subj-deep">
+          <BookOpen aria-hidden className="mt-1.5 shrink-0 text-subj-accent" />
+          <span className="min-w-0">{title}</span>
+        </h1>
+        <div className="mt-1 flex flex-wrap items-center gap-2 text-ui text-ink-muted">
+          <Anchor href={`/subjects/${encodeURIComponent(subjectId)}`} className="hover:text-subj-deep">
+            科目・{subjectName}
+          </Anchor>
+          {badge}
+        </div>
+      </div>
+      <div className="shrink-0 self-end md:self-start">
+        <ChapterHeaderToolbar chapterId={chapterId} title={title} className="" />
+        {children}
+      </div>
+    </div>
   );
 }

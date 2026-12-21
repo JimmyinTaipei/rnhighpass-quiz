@@ -1,3 +1,4 @@
+import { parseChapterFavoriteTarget } from "../knowledge-favorites";
 import { chainPaperHref } from "../chain-store";
 import { staticSource } from "../content/static-source";
 import { loadKnowledgeTableIndex } from "../knowledge/tables";
@@ -23,6 +24,12 @@ export async function noteOrigins(rows: { key: string; type: NoteType; id: strin
       const q = byId.get(id);
       origins.set(key, { title: noteQuestionTitle(id, q?.source_text), href: chainPaperHref(id), stem: q?.stem });
     } else if (type === "kb") {
+      const chapterId = parseChapterFavoriteTarget(id);
+      if (chapterId !== null) {
+        const chapter = await staticSource.getChapter(chapterId);
+        if (chapter) origins.set(key, { title: chapter.full_title, href: "/chapters/" + chapter.id });
+        continue;
+      }
       const target = kbTarget(id);
       if (!target) continue;
       const { article, section } = target;

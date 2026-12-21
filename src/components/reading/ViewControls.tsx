@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, LayoutGrid, List } from "lucide-react";
+import { BookOpen, Eye, LayoutGrid, List } from "lucide-react";
 import { VIEW_MODES, type ViewMode } from "@/lib/view-mode";
 import { Segmented } from "@/components/ui/controls";
 import { buttonClass } from "@/components/ui/primitives";
@@ -24,6 +24,7 @@ const VIEW_LABELS: Record<ViewMode, { label: string; shortLabel: string; Icon: t
 export function ViewControls({
   view,
   reveal,
+  entry,
   defaultView = "quiz",
   modes = VIEW_MODES,
   mobileAction,
@@ -34,10 +35,11 @@ export function ViewControls({
   reveal: boolean;
   /** 可切換的模式。疾病頁只有題目，只剩一種時不顯示切換 */
   modes?: readonly ViewMode[];
+  entry?: { href: string; readable: boolean };
   /** 這一章沒帶 ?view= 時的模式；切回它時把參數拿掉，網址保持乾淨 */
   defaultView?: ViewMode;
   mobileAction?: React.ReactNode;
-  /** 右側小按鈕組的前段（章節頁放「展開、收合」） */
+  /** 模式相關控制 */
   children?: React.ReactNode;
   /** 右側小按鈕組的後段（章節頁放「匯出」） */
   trailing?: React.ReactNode;
@@ -66,11 +68,16 @@ export function ViewControls({
             value={view}
             onChange={mode => update({ view: mode === defaultView && !location.pathname.startsWith("/chapters/") ? null : mode, previewReading: null, focus: null, legacy: mode === "map" ? "1" : null, reveal: null })}
             options={modes.map(mode => {
-              const { label, shortLabel, Icon } = VIEW_LABELS[mode];
-              return { value: mode, label: <span className="flex items-center gap-1">
+              const target = mode === "map" ? entry : undefined;
+              const { label, shortLabel, Icon } = target?.readable
+                ? { label: "讀本章", shortLabel: "讀本章", Icon: BookOpen }
+                : VIEW_LABELS[mode];
+              return { value: mode, href: target?.href, label: <span className="flex items-center gap-1">
                 <Icon size={14} aria-hidden />
-                <span aria-hidden className="@lg/controls:hidden">{shortLabel}</span>
-                <span className="sr-only @lg/controls:not-sr-only">{label}</span>
+                {shortLabel === label ? label : <>
+                  <span aria-hidden className="@lg/controls:hidden">{shortLabel}</span>
+                  <span className="sr-only @lg/controls:not-sr-only">{label}</span>
+                </>}
               </span> };
             })}
           />

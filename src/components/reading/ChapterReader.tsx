@@ -2,7 +2,7 @@
 
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BookOpen, ListChecks } from "lucide-react";
+import { ListChecks } from "lucide-react";
 import { TocTreeList, type TocTreeItem } from "@/components/learn/ArticleToc";
 import { buttonClass } from "@/components/ui/primitives";
 import { useViewer } from "@/components/viewer/ViewerProvider";
@@ -23,7 +23,7 @@ import { locateReaderAnchor } from "@/lib/reader-anchor";
 import { ChapterPassage, PassageExpansion } from "./ChapterPassage";
 import { ChapterPractice, sectionUrl } from "./ChapterPractice";
 import {
-  ChapterHeaderToolbar,
+  ChapterHeading,
   ChapterPassageActions,
   ChapterToolsProvider,
   type ChapterPassageRef,
@@ -45,7 +45,7 @@ export function ReadingContents({ sections }: { sections: ReadingSection[] }) {
       childrenByParent.set(s.parent, list);
     }
     return [
-      { id: "cr-intro", href: "#cr-intro", title: "本章重點", children: [] },
+      { id: "cr-intro", href: "#cr-intro", title: "重點摘要", children: [] },
       ...groups.map((g, gi) => ({
         id: g.id,
         href: "#" + g.id,
@@ -525,7 +525,7 @@ export function ChapterReader({
   const Anchor = preview ? "a" : Link;
 
   return (
-    <ChapterToolsProvider preview={preview} passages={passages}>
+    <ChapterToolsProvider chapterId={m.chapterId} title={title} preview={preview} passages={passages}>
       <div
         ref={root}
         data-chapter-reading=""
@@ -550,24 +550,16 @@ export function ChapterReader({
           </>
         )}
         <header>
-          {/* 12-20 使用者：章名與旗子、筆記、星星同一行（與知識頁不同），「考點總覽」放星星下方；章節頁內容公開後拿掉考點總覽連結 */}
-          <div className="mb-4 flex items-start justify-between gap-3">
-            <h1 className="flex min-w-0 flex-1 items-center gap-2 text-hero font-bold text-subj-deep">
-              <BookOpen aria-hidden className="shrink-0 text-subj-accent" />
-              <span className="min-w-0">{title}</span>
-            </h1>
-            <div className="flex shrink-0 flex-col items-end gap-1">
-              <ChapterHeaderToolbar chapterId={m.chapterId} title={title} className="" />
-              {showChapterOverview(m.status, preview) && (
-                <a
-                  href={"?view=map&legacy=1" + (query && "&" + query)}
-                  className={buttonClass({ variant: "plain", size: "md", className: "mr-4 text-subj-deep" })}
-                >
-                  考點總覽
-                </a>
-              )}
-            </div>
-          </div>
+          <ChapterHeading chapterId={m.chapterId} title={title} subjectId={subjectId} subjectName={subjectName}>
+            {showChapterOverview(m.status, preview) && (
+              <a
+                href={"?view=map&legacy=1" + (query && "&" + query)}
+                className={buttonClass({ variant: "plain", size: "md", className: "mr-4 text-subj-deep" })}
+              >
+                考點總覽
+              </a>
+            )}
+          </ChapterHeading>
           {preview && (
             <p className="mb-4 flex flex-wrap items-baseline gap-x-3 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">
               <span>
@@ -590,16 +582,16 @@ export function ChapterReader({
                 </span>
                 <span className="text-ui text-ink">題</span>
               </p>
-              <div className="flex flex-wrap items-center gap-2">
-                {examActions}
+              <div className="ml-auto flex items-center gap-2">
                 <Anchor
                   {...(preview ? {} : { prefetch: false })}
                   href={"?view=quiz" + (query && "&" + query)}
-                  className={buttonClass({ variant: "soft", size: "md" })}
+                  className={buttonClass({ variant: "soft", size: "md", className: "px-2.5 after:-inset-y-2" })}
                 >
                   <ListChecks size={15} aria-hidden />
                   看考題
                 </Anchor>
+                {examActions}
               </div>
             </div>
             {crossCount > 0 && (
@@ -615,7 +607,7 @@ export function ChapterReader({
           tabIndex={-1}
           className="scroll-mt-24 rounded-card bg-subj-light/60 px-4 py-4 sm:px-5"
         >
-          <h2 className="mb-2 font-bold text-subj-ink">本章重點</h2>
+          <h2 className="mb-2 font-bold text-subj-ink">重點摘要</h2>
           <ul className="list-disc space-y-2 pl-5 text-ui leading-relaxed marker:text-subj-deep">
             {m.intro.map((line, i) => (
               <li key={i}>{line.text}</li>
@@ -642,11 +634,8 @@ export function ChapterReader({
                 >
                   重試
                 </button>
-                <a href="?view=map&legacy=1" className="underline">
-                  回考點總覽
-                </a>{" "}
-                ·{" "}
-                <a href="?view=quiz" className="underline">
+                {preview && <a href="?view=map&legacy=1" className="underline">回考點總覽</a>}{" "}
+                <a href={"?view=quiz" + (query && "&" + query)} className="underline">
                   看考題
                 </a>
               </p>

@@ -150,7 +150,7 @@ export function ChapterPractice({
 
   return (
     <QuestionBlockFrame
-      label={`精選練習・${questionCountText("S9", practiceIds.length)}`}
+      label={`本節練習・${questionCountText("S9", practiceIds.length)}`}
       tone="subject"
       open={open}
       summaryDataPractice={groupKey}
@@ -179,7 +179,6 @@ export function ChapterPractice({
             browse={browse}
             onChange={setBrowse}
             quizHint={quizHint}
-            browseLabel="直接看考題"
             tone="subject"
           />
           {questions.map((q) =>

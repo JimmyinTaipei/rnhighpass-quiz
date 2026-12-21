@@ -57,7 +57,9 @@ export function ChapterPicker({
       const value = params.get(key);
       if (value) query.set(key, value);
     }
-    if (params.get("view") === "quiz") {
+    // 讀本與考點共用 map，目的章由伺服器逐章判定，不沿用 legacy 或私稿參數。
+    if (params.get("view") === "map") query.set("view", "map");
+    if (params.get("view") === "quiz" || (!params.has("view") && params.get("reveal") === "1")) {
       query.set("view", "quiz");
       if (params.get("reveal") === "1") query.set("reveal", "1");
     }
