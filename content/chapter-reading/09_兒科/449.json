@@ -4,7 +4,7 @@
   "chapterId": 449,
   "version": 2,
   "revision": "rev-449-2",
-  "status": "review",
+  "status": "approved",
   "sections": [
     {
       "key": "t-6283",
@@ -312,5 +312,7 @@
     }
   ],
   "intro": "449/intro.md",
-  "sourceDigest": "b602fc800c276a57f849107a6ce0b7119522df85a8948f0afa8fae7a5c752bd8"
+  "sourceDigest": "b602fc800c276a57f849107a6ce0b7119522df85a8948f0afa8fae7a5c752bd8",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

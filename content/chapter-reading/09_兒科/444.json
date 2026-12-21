@@ -4,7 +4,7 @@
   "chapterId": 444,
   "version": 2,
   "revision": "rev-444-2",
-  "status": "review",
+  "status": "approved",
   "intro": "444/intro.md",
   "sections": [
     {
@@ -392,5 +392,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "1708dcd88bb4372493b1f54f6cd8544ba63e92858de819e71387a4d24597ed69"
+  "sourceDigest": "1708dcd88bb4372493b1f54f6cd8544ba63e92858de819e71387a4d24597ed69",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

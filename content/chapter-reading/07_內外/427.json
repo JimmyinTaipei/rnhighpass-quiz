@@ -4,7 +4,7 @@
   "chapterId": 427,
   "version": 2,
   "revision": "rev-427-2",
-  "status": "review",
+  "status": "approved",
   "intro": "427/intro.md",
   "sections": [
     {
@@ -377,5 +377,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "7c2ee13094ce108e4af3d80bfcfe46a56273051f3993880b1e72d1aba9a301d7"
+  "sourceDigest": "7c2ee13094ce108e4af3d80bfcfe46a56273051f3993880b1e72d1aba9a301d7",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

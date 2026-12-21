@@ -4,7 +4,7 @@
   "chapterId": 445,
   "version": 2,
   "revision": "rev-445-2",
-  "status": "review",
+  "status": "approved",
   "intro": "445/intro.md",
   "sections": [
     {
@@ -318,5 +318,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "067a653706240c429ee9fb4818354a8718b3ae1bd6de37212e4819167a200e8c"
+  "sourceDigest": "067a653706240c429ee9fb4818354a8718b3ae1bd6de37212e4819167a200e8c",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

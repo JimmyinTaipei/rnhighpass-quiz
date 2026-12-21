@@ -4,7 +4,7 @@
   "chapterId": 442,
   "version": 2,
   "revision": "rev-442-2",
-  "status": "review",
+  "status": "approved",
   "intro": "442/intro.md",
   "sections": [
     {
@@ -505,5 +505,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6bce31bf32125332a237d89465590668df55a0d9772103004d0894b30d65a4e1"
+  "sourceDigest": "6bce31bf32125332a237d89465590668df55a0d9772103004d0894b30d65a4e1",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

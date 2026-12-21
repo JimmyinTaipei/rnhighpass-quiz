@@ -4,7 +4,7 @@
   "chapterId": 456,
   "version": 2,
   "revision": "rev-456-2",
-  "status": "review",
+  "status": "approved",
   "sections": [
     {
       "key": "t-6307",
@@ -430,5 +430,7 @@
     }
   ],
   "intro": "456/intro.md",
-  "sourceDigest": "727d9185897267fe5197633eae96ad29d5093630706a314e27a0886254189ee3"
+  "sourceDigest": "727d9185897267fe5197633eae96ad29d5093630706a314e27a0886254189ee3",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

@@ -4,7 +4,7 @@
   "chapterId": 448,
   "version": 2,
   "revision": "rev-448-2",
-  "status": "review",
+  "status": "approved",
   "sections": [
     {
       "key": "t-6278",
@@ -491,5 +491,7 @@
     }
   ],
   "intro": "448/intro.md",
-  "sourceDigest": "40f49399eda0c4a30a0687571f681afe3aaea043b7e851458761fd032aa2ad03"
+  "sourceDigest": "40f49399eda0c4a30a0687571f681afe3aaea043b7e851458761fd032aa2ad03",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

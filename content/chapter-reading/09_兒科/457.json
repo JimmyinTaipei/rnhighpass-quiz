@@ -4,7 +4,7 @@
   "chapterId": 457,
   "version": 2,
   "revision": "rev-457-2",
-  "status": "review",
+  "status": "approved",
   "sections": [
     {
       "key": "t-6311",
@@ -403,5 +403,7 @@
     }
   ],
   "intro": "457/intro.md",
-  "sourceDigest": "babb29c8abfd0d485e09c5abf89ea675e5e54bf453f901ce521d720e83b420b2"
+  "sourceDigest": "babb29c8abfd0d485e09c5abf89ea675e5e54bf453f901ce521d720e83b420b2",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

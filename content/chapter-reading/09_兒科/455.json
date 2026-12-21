@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 455,
-  "version": 2,
-  "revision": "rev-455-2",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-455-3",
+  "status": "approved",
   "sections": [
     {
       "key": "t-6305",
@@ -284,5 +284,7 @@
     }
   ],
   "intro": "455/intro.md",
-  "sourceDigest": "e143b262c44fe18141586894f3e4ae35985890517e93051800379b3a698092a8"
+  "sourceDigest": "941667c3a90525ef9fb1749e23a1c3a5e493ca74204ce909b308eb0e8accffee",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

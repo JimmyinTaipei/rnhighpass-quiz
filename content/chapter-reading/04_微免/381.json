@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 381,
-  "version": 1,
-  "revision": "rev-381-1",
+  "version": 2,
+  "revision": "rev-381-2",
   "status": "review",
   "intro": "381/intro.md",
   "sections": [
@@ -461,5 +461,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "73abc235cbf4663dfe6e9f517a07980a9644eedb9a3b5cbce6f3bc76f648c4ce"
+  "sourceDigest": "bc8453baebd9223e0a509a8ac239e65f7a1a14b9e70f5c740652e52e5142f67d"
 }

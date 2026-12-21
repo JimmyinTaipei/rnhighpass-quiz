@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 346,
-  "version": 1,
-  "revision": "rev-346-1",
+  "version": 2,
+  "revision": "rev-346-2",
   "status": "review",
   "intro": "346/intro.md",
   "sections": [
@@ -338,5 +338,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "80fe72cda434595020a4c006f3d67f92346282e7ec12ac8f8fa7abe793272214"
+  "sourceDigest": "f654868c8ca12804db6d0caef4318034f0a524e87ef47802f56e7e96ef95cb46"
 }
