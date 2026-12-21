@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 476,
+  "version": 1,
+  "revision": "rev-476-1",
+  "status": "review",
+  "sourceDigest": "3b55a951e1e5c7eaee39604c2b4be86efa0df7beb2357a1e00101b40284e2c01",
+  "intro": "476/intro.md",
+  "sections": [
+    {
+      "key": "t-6409",
+      "parent": null,
+      "order": 1,
+      "natural_key": "社區概說",
+      "title": "社區概說",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8427",
+      "parent": "t-6409",
+      "order": 1,
+      "natural_key": "社區概說>社區的定義與特性",
+      "title": "社區的定義與特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8427-1",
+          "source": "community-assessment#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8427-2",
+          "source": "community-assessment#community-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8427-3",
+          "source": "community-assessment#taiwan-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_052",
+        "106-2_PC_067",
+        "111-1_PC_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8428",
+      "parent": "t-6409",
+      "order": 2,
+      "natural_key": "社區概說>社區的功能與健康的社區",
+      "title": "社區的功能與健康的社區",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8428-1",
+          "source": "community-assessment#functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8428-2",
+          "source": "community-assessment#healthy-community",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_061",
+        "109-1_PC_049",
+        "113-2_PC_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6407",
+      "parent": null,
+      "order": 2,
+      "natural_key": "社區健康評估",
+      "title": "社區健康評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8421",
+      "parent": "t-6407",
+      "order": 1,
+      "natural_key": "社區健康評估>社區健康評估的內容與步驟",
+      "title": "社區健康評估的內容與步驟",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8421-1",
+          "source": "community-assessment#purpose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8421-2",
+          "source": "community-assessment#content",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8421-3",
+          "source": "community-assessment#community-as-partner",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8421-4",
+          "source": "community-assessment#steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8421-5",
+          "source": "community-assessment#tangible-intangible",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8421-6",
+          "source": "community-assessment#resource-attributes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8421-7",
+          "source": "community-assessment#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_077",
+        "112-2_PC_052",
+        "115-3_PC_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8422",
+      "parent": "t-6407",
+      "order": 2,
+      "natural_key": "社區健康評估>整體性社區健康評估方法（擋風玻璃式調查、重要人物訪談、參與式觀察等）",
+      "title": "整體性社區健康評估方法（擋風玻璃式調查、重要人物訪談、參與式觀察等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8422-1",
+          "source": "community-assessment#holistic-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_051",
+        "111-2_PC_051",
+        "113-2_PC_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8423",
+      "parent": "t-6407",
+      "order": 3,
+      "natural_key": "社區健康評估>特定社區健康議題評估方法（焦點團體訪談、德爾菲法、影像發聲法）",
+      "title": "特定社區健康議題評估方法（焦點團體訪談、德爾菲法、影像發聲法）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8423-1",
+          "source": "community-assessment#specific-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_062",
+        "113-1_PC_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6408",
+      "parent": null,
+      "order": 3,
+      "natural_key": "以社區為對象之護理過程",
+      "title": "以社區為對象之護理過程",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8425",
+      "parent": "t-6408",
+      "order": 1,
+      "natural_key": "以社區為對象之護理過程>社區衛生護理的概念架構",
+      "title": "社區衛生護理的概念架構",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8425-1",
+          "source": "community-nursing-process#models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8424",
+      "parent": "t-6408",
+      "order": 2,
+      "natural_key": "以社區為對象之護理過程>護理過程步驟（評估、問題確立、計畫、執行、評值）",
+      "title": "護理過程步驟（評估、問題確立、計畫、執行、評值）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8424-1",
+          "source": "community-nursing-process#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8424-2",
+          "source": "community-nursing-process#priority",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8424-3",
+          "source": "community-nursing-process#planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8424-4",
+          "source": "community-nursing-process#implementation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8424-5",
+          "source": "community-nursing-process#evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_052",
+        "106-1_PC_050",
+        "115-2_PC_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8426",
+      "parent": "t-6408",
+      "order": 3,
+      "natural_key": "以社區為對象之護理過程>護理過程與社區衛生護理業務標準",
+      "title": "護理過程與社區衛生護理業務標準",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8426-1",
+          "source": "community-nursing-process#standards",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6410",
+      "parent": null,
+      "order": 4,
+      "natural_key": "社區健康營造",
+      "title": "社區健康營造",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8429",
+      "parent": "t-6410",
+      "order": 1,
+      "natural_key": "社區健康營造>社區健康營造之歷史緣起與組織類型",
+      "title": "社區健康營造之歷史緣起與組織類型",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8429-1",
+          "source": "community-nursing-process#history",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8430",
+      "parent": "t-6410",
+      "order": 2,
+      "natural_key": "社區健康營造>社區健康營造的策略與方法",
+      "title": "社區健康營造的策略與方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8430-1",
+          "source": "community-nursing-process#partnership-empowerment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8430-2",
+          "source": "community-nursing-process#spirit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8430-3",
+          "source": "community-nursing-process#steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8430-4",
+          "source": "community-nursing-process#strategies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_056",
+        "111-1_PC_069",
+        "115-1_PC_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8431",
+      "parent": "t-6410",
+      "order": 3,
+      "natural_key": "社區健康營造>社區健康營造實例與未來發展挑戰",
+      "title": "社區健康營造實例與未來發展挑戰",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8431-1",
+          "source": "community-nursing-process#related-movements",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6411",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8432",
+      "parent": "t-6411",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

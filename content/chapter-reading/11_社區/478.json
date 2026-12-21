@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 478,
+  "version": 1,
+  "revision": "rev-478-1",
+  "status": "review",
+  "sourceDigest": "c14bed002b9719a27796a5e32c19680dde998683f011f9618b11a903b46c72b2",
+  "intro": "478/intro.md",
+  "sections": [
+    {
+      "key": "t-6416",
+      "parent": null,
+      "order": 1,
+      "natural_key": "婦幼衛生概論",
+      "title": "婦幼衛生概論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8443",
+      "parent": "t-6416",
+      "order": 1,
+      "natural_key": "婦幼衛生概論>婦幼衛生的意義、工作對象與範圍",
+      "title": "婦幼衛生的意義、工作對象與範圍",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8443-1",
+          "source": "maternal-child-health#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8442",
+      "parent": "t-6416",
+      "order": 2,
+      "natural_key": "婦幼衛生概論>現況及未來策略",
+      "title": "現況及未來策略",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8442-1",
+          "source": "maternal-child-health#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8443-1"
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_066",
+        "106-2_makeup_PC_072",
+        "108-1_PC_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6417",
+      "parent": null,
+      "order": 2,
+      "natural_key": "婦女健康保健",
+      "title": "婦女健康保健",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8444",
+      "parent": "t-6417",
+      "order": 1,
+      "natural_key": "婦女健康保健>乳癌、子宮頸癌與骨質疏鬆",
+      "title": "乳癌、子宮頸癌與骨質疏鬆",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8444-1",
+          "source": "breast-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8444-2",
+          "source": "breast-cancer#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8444-3",
+          "source": "gynecologic-cancers#cervical-risk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8444-4",
+          "source": "gynecologic-cancers#cervical-screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8444-5",
+          "source": "gynecologic-cancers#hpv-vaccine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8444-6",
+          "source": "older-adult-chronic-disease#osteoporosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_068",
+        "112-2_PC_068",
+        "114-1_PC_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8445",
+      "parent": "t-6417",
+      "order": 2,
+      "natural_key": "婦女健康保健>更年期保健",
+      "title": "更年期保健",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8445-1",
+          "source": "maternal-child-health#women",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8446",
+      "parent": "t-6417",
+      "order": 3,
+      "natural_key": "婦女健康保健>家庭暴力與職場健康維護",
+      "title": "家庭暴力與職場健康維護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8446-1",
+          "source": "family-violence#domestic-violence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8446-2",
+          "source": "occupational-health-nursing#maternal-protection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6418",
+      "parent": null,
+      "order": 3,
+      "natural_key": "生育保健",
+      "title": "生育保健",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8449",
+      "parent": "t-6418",
+      "order": 1,
+      "natural_key": "生育保健>孕產婦與嬰幼兒健康管理",
+      "title": "孕產婦與嬰幼兒健康管理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8449-1",
+          "source": "maternal-child-health#prenatal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_055",
+        "109-1_PC_070",
+        "114-2_PC_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8450",
+      "parent": "t-6418",
+      "order": 2,
+      "natural_key": "生育保健>優生保健與先天性缺陷疾病",
+      "title": "優生保健與先天性缺陷疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8450-1",
+          "source": "maternal-child-health#eugenics-art",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_069",
+        "112-1_PC_067"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8447",
+      "parent": "t-6418",
+      "order": 3,
+      "natural_key": "生育保健>產前遺傳診斷、新生兒篩檢與罕見疾病防治",
+      "title": "產前遺傳診斷、新生兒篩檢與罕見疾病防治",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8447-1",
+          "source": "maternal-child-health#rare-disease-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8447-2",
+          "source": "prenatal-assessment#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8447-3",
+          "source": "prenatal-assessment#diagnostic-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8447-4",
+          "source": "pediatric-endocrine#newborn-screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8447-5",
+          "source": "single-gene-disorders#g6pd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_065",
+        "115-1_PC_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8448",
+      "parent": "t-6418",
+      "order": 4,
+      "natural_key": "生育保健>生育調節、母乳哺育與人工生殖",
+      "title": "生育調節、母乳哺育與人工生殖",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8448-1",
+          "source": "maternal-child-health#family-planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8448-2",
+          "source": "maternal-child-health#breastfeeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_066",
+        "107-1_PC_051",
+        "112-3_PC_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6419",
+      "parent": null,
+      "order": 4,
+      "natural_key": "兒童及青少年健康照護",
+      "title": "兒童及青少年健康照護",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8452",
+      "parent": "t-6419",
+      "order": 1,
+      "natural_key": "兒童及青少年健康照護>兒童預防保健與各項篩檢、預防接種",
+      "title": "兒童預防保健與各項篩檢、預防接種",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8452-1",
+          "source": "pediatric-nursing-foundations#policy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8452-2",
+          "source": "immunization#childhood-schedule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8452-3",
+          "source": "intellectual-disability#early-intervention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_070",
+        "107-1_PC_046",
+        "115-3_PC_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8451",
+      "parent": "t-6419",
+      "order": 2,
+      "natural_key": "兒童及青少年健康照護>常見健康問題（肥胖、視力、聽力、口腔保健）",
+      "title": "常見健康問題（肥胖、視力、聽力、口腔保健）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8451-1",
+          "source": "maternal-child-health#oral-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8451-2",
+          "source": "maternal-child-health#obesity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_PC_042",
+        "112-2_PC_065",
+        "113-3_PC_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8453",
+      "parent": "t-6419",
+      "order": 3,
+      "natural_key": "兒童及青少年健康照護>事故傷害、受虐問題與性教育",
+      "title": "事故傷害、受虐問題與性教育",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8453-1",
+          "source": "maternal-child-health#injury",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_PC_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8454",
+      "parent": "t-6419",
+      "order": 4,
+      "natural_key": "兒童及青少年健康照護>物質濫用、吸菸與憂鬱自殺問題防制",
+      "title": "物質濫用、吸菸與憂鬱自殺問題防制",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8454-1",
+          "source": "health-promotion#tobacco-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8454-2",
+          "source": "substance-use-disorders#harm-reduction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8454-3",
+          "source": "depressive-disorder#youth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6420",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8455",
+      "parent": "t-6420",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

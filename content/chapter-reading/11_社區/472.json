@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 472,
+  "version": 1,
+  "revision": "rev-472-1",
+  "status": "review",
+  "sourceDigest": "6c53d361ff07f7aa7f37d0b87dde8c961e0ceedaf5a82c89632670fcf823296a",
+  "intro": "472/intro.md",
+  "sections": [
+    {
+      "key": "t-6384",
+      "parent": null,
+      "order": 1,
+      "natural_key": "社區衛生護理緒論",
+      "title": "社區衛生護理緒論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8370",
+      "parent": "t-6384",
+      "order": 1,
+      "natural_key": "社區衛生護理緒論>定義與學門名稱演進",
+      "title": "定義與學門名稱演進",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8370-1",
+          "source": "community-health-nursing-intro#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8369",
+      "parent": "t-6384",
+      "order": 2,
+      "natural_key": "社區衛生護理緒論>公共衛生與社區衛生護理發展史",
+      "title": "公共衛生與社區衛生護理發展史",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8369-1",
+          "source": "community-health-nursing-intro#three-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8369-2",
+          "source": "community-health-nursing-intro#taiwan-history",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8369-3",
+          "source": "community-health-nursing-intro#primary-health-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_041",
+        "108-1_PC_057",
+        "113-1_PC_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8368",
+      "parent": "t-6384",
+      "order": 3,
+      "natural_key": "社區衛生護理緒論>社區衛生護理特性與分科",
+      "title": "社區衛生護理特性與分科",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8368-1",
+          "source": "community-health-nursing-intro#characteristics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8368-2",
+          "source": "community-health-nursing-intro#generalized-specialized",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8368-3",
+          "source": "community-health-nursing-intro#specialties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8368-4",
+          "source": "community-health-nursing-intro#three-e",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_042",
+        "107-2_PC_051",
+        "107-2_PC_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8367",
+      "parent": "t-6384",
+      "order": 4,
+      "natural_key": "社區衛生護理緒論>社區衛生護理人員角色與應具備條件",
+      "title": "社區衛生護理人員角色與應具備條件",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8367-1",
+          "source": "community-health-nursing-intro#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8367-2",
+          "source": "community-health-nursing-intro#competencies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_043",
+        "110-1_PC_041",
+        "114-2_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6385",
+      "parent": null,
+      "order": 2,
+      "natural_key": "臺灣衛生行政組織",
+      "title": "臺灣衛生行政組織",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8371",
+      "parent": "t-6385",
+      "order": 1,
+      "natural_key": "臺灣衛生行政組織>中央與地方衛生行政組織",
+      "title": "中央與地方衛生行政組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8371-1",
+          "source": "health-administration-system#mohw",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8371-2",
+          "source": "health-administration-system#departments",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8371-3",
+          "source": "health-administration-system#reorganization-2026",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8371-4",
+          "source": "health-administration-system#local",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_PC_042",
+        "114-3_PC_027",
+        "115-2_PC_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8372",
+      "parent": "t-6385",
+      "order": 2,
+      "natural_key": "臺灣衛生行政組織>基層衛生保健單位（衛生所）",
+      "title": "基層衛生保健單位（衛生所）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8372-1",
+          "source": "health-administration-system#health-station",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8372-2",
+          "source": "health-administration-system#group-practice-center",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8372-3",
+          "source": "health-administration-system#community-medical-group",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_042",
+        "109-1_PC_041",
+        "109-1_PC_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6386",
+      "parent": null,
+      "order": 3,
+      "natural_key": "臺灣健康照護體系",
+      "title": "臺灣健康照護體系",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8373",
+      "parent": "t-6386",
+      "order": 1,
+      "natural_key": "臺灣健康照護體系>偏鄉與離島醫療照護",
+      "title": "偏鄉與離島醫療照護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8373-1",
+          "source": "health-administration-system#rural-island",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_069",
+        "109-2_PC_041",
+        "115-2_PC_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8374",
+      "parent": "t-6386",
+      "order": 2,
+      "natural_key": "臺灣健康照護體系>特殊照護體系（安寧緩和、成癮防治、口腔健康照護）",
+      "title": "特殊照護體系（安寧緩和、成癮防治、口腔健康照護）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8374-1",
+          "source": "health-administration-system#three-tiers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8374-2",
+          "source": "health-administration-system#subsystems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_041",
+        "115-1_PC_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8375",
+      "parent": "t-6386",
+      "order": 3,
+      "natural_key": "臺灣健康照護體系>健康促進體系與傳染病管制體系",
+      "title": "健康促進體系與傳染病管制體系",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8375-1",
+          "source": "health-administration-system#subsystems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8374-2"
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_064"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8376",
+      "parent": "t-6386",
+      "order": 4,
+      "natural_key": "臺灣健康照護體系>長期照顧與精神疾病照護體系",
+      "title": "長期照顧與精神疾病照護體系",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8376-1",
+          "source": "health-administration-system#subsystems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8374-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6387",
+      "parent": null,
+      "order": 4,
+      "natural_key": "全民健康保險制度",
+      "title": "全民健康保險制度",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8377",
+      "parent": "t-6387",
+      "order": 1,
+      "natural_key": "全民健康保險制度>投保與保險費計算",
+      "title": "投保與保險費計算",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8377-1",
+          "source": "national-health-insurance#nature",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8377-2",
+          "source": "national-health-insurance#six-categories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8377-3",
+          "source": "national-health-insurance#premium-calc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8377-4",
+          "source": "national-health-insurance#arrears",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_052",
+        "112-1_PC_041",
+        "112-3_PC_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8378",
+      "parent": "t-6387",
+      "order": 2,
+      "natural_key": "全民健康保險制度>醫療給付與部分負擔",
+      "title": "醫療給付與部分負擔",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8378-1",
+          "source": "national-health-insurance#benefits",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8378-2",
+          "source": "national-health-insurance#reimbursement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8378-3",
+          "source": "national-health-insurance#copayment-purpose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8378-4",
+          "source": "national-health-insurance#copayment-rates",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8378-5",
+          "source": "national-health-insurance#copayment-exemptions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8378-6",
+          "source": "national-health-insurance#preventive-services",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_PC_044",
+        "113-2_PC_042",
+        "113-3_PC_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8379",
+      "parent": "t-6387",
+      "order": 3,
+      "natural_key": "全民健康保險制度>健保給付制度與藥品支付",
+      "title": "健保給付制度與藥品支付",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8379-1",
+          "source": "national-health-insurance#payment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8380",
+      "parent": "t-6387",
+      "order": 4,
+      "natural_key": "全民健康保險制度>全民健保未來挑戰",
+      "title": "全民健保未來挑戰",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8380-1",
+          "source": "national-health-insurance#challenges",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8380-2",
+          "source": "national-health-insurance#premium-calc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8377-3"
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6388",
+      "parent": null,
+      "order": 5,
+      "natural_key": "健康照護經濟",
+      "title": "健康照護經濟",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8381",
+      "parent": "t-6388",
+      "order": 1,
+      "natural_key": "健康照護經濟>健康照護的特性與需求",
+      "title": "健康照護的特性與需求",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8381-1",
+          "source": "national-health-insurance#characteristics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8381-2",
+          "source": "national-health-insurance#insurance-problems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_042",
+        "110-2_PC_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8382",
+      "parent": "t-6388",
+      "order": 2,
+      "natural_key": "健康照護經濟>成本效益分析與成本效果分析",
+      "title": "成本效益分析與成本效果分析",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8382-1",
+          "source": "national-health-insurance#economic-evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6389",
+      "parent": null,
+      "order": 6,
+      "natural_key": "健康政策與社區衛生護理人員的參與",
+      "title": "健康政策與社區衛生護理人員的參與",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8383",
+      "parent": "t-6389",
+      "order": 1,
+      "natural_key": "健康政策與社區衛生護理人員的參與>健康政策的定義與制定過程",
+      "title": "健康政策的定義與制定過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8383-1",
+          "source": "community-health-nursing-intro#policy-definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8383-2",
+          "source": "community-health-nursing-intro#policy-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_044",
+        "111-1_PC_041",
+        "112-2_PC_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8384",
+      "parent": "t-6389",
+      "order": 2,
+      "natural_key": "健康政策與社區衛生護理人員的參與>護理人員參與健康政策的角色與未來挑戰",
+      "title": "護理人員參與健康政策的角色與未來挑戰",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8384-1",
+          "source": "community-health-nursing-intro#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8367-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_043",
+        "106-1_PC_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6390",
+      "parent": null,
+      "order": 7,
+      "natural_key": "公共衛生護理與健康不平等",
+      "title": "公共衛生護理與健康不平等",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8385",
+      "parent": "t-6390",
+      "order": 1,
+      "natural_key": "公共衛生護理與健康不平等>臺灣縮短健康不平等相關政策",
+      "title": "臺灣縮短健康不平等相關政策",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8385-1",
+          "source": "health-equity#health-inequity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8385-2",
+          "source": "health-equity#indigenous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_041",
+        "114-3_PC_041",
+        "115-1_PC_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8386",
+      "parent": "t-6390",
+      "order": 2,
+      "natural_key": "公共衛生護理與健康不平等>全球公共衛生重要議題",
+      "title": "全球公共衛生重要議題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8386-1",
+          "source": "health-equity#who",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8386-2",
+          "source": "health-equity#sdgs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8386-3",
+          "source": "health-equity#digital-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_055",
+        "112-2_PC_041",
+        "113-1_PC_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8387",
+      "parent": "t-6390",
+      "order": 3,
+      "natural_key": "公共衛生護理與健康不平等>弱勢族群健康照護與政府職責",
+      "title": "弱勢族群健康照護與政府職責",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8387-1",
+          "source": "health-equity#vulnerable-populations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8387-2",
+          "source": "health-equity#access",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8387-3",
+          "source": "health-equity#immigrants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8387-4",
+          "source": "health-equity#disability",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8387-5",
+          "source": "health-equity#homeless-poverty",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_PC_043",
+        "108-1_PC_052",
+        "108-1_PC_053"
+      ],
+      "extensions": []
+    }
+  ]
+}

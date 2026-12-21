@@ -1,0 +1,5 @@
+- {{community-assessment#summary|Warren 五項功能：}}
+- {{community-assessment#summary|Anderson 與 McFarlane}}
+- {{community-assessment#summary|評估方法：}}
+- {{community-nursing-process#summary|社區健康問題的優先順序：}}
+- {{community-nursing-process#summary|社區健康營造步驟}}

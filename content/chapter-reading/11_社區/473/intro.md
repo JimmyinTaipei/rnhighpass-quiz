@@ -1,0 +1,5 @@
+- {{epidemiology#summary|疾病自然史：}}
+- {{epidemiology#summary|三段五級：}}
+- {{epidemiology#summary|致病模式：}}
+- {{epidemiology#summary|研究設計：}}
+- {{epidemiology#summary|因果判定}}

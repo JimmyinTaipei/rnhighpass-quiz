@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 486,
+  "version": 1,
+  "revision": "rev-486-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6457",
+      "parent": null,
+      "order": 1,
+      "natural_key": "環境衛生涵蓋的內容",
+      "title": "環境衛生涵蓋的內容",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6457-1",
+          "source": "environmental-food-hygiene#waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8530",
+      "parent": "t-6457",
+      "order": 1,
+      "natural_key": "環境衛生涵蓋的內容>飲水衛生與廢污處理",
+      "title": "飲水衛生與廢污處理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8530-1",
+          "source": "environmental-food-hygiene#waste",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6457-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8531",
+      "parent": "t-6457",
+      "order": 2,
+      "natural_key": "環境衛生涵蓋的內容>室內空氣品質",
+      "title": "室內空氣品質",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8531-1",
+          "source": "environmental-food-hygiene#indoor-air",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8532",
+      "parent": "t-6457",
+      "order": 3,
+      "natural_key": "環境衛生涵蓋的內容>病媒管制與房屋衛生",
+      "title": "病媒管制與房屋衛生",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8532-1",
+          "source": "environmental-food-hygiene#indoor-air",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8531-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6458",
+      "parent": null,
+      "order": 2,
+      "natural_key": "食品衛生",
+      "title": "食品衛生",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6458-1",
+          "source": "clostridium-botulinum-tetani#clostridium-botulinum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8533",
+      "parent": "t-6458",
+      "order": 1,
+      "natural_key": "食品衛生>食物中毒、食品添加物、基因改造食品與反式脂肪",
+      "title": "食物中毒、食品添加物、基因改造食品與反式脂肪",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8533-1",
+          "source": "clostridium-botulinum-tetani#clostridium-botulinum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6458-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8534",
+      "parent": "t-6458",
+      "order": 2,
+      "natural_key": "食品衛生>食品安全衛生之管理與食安五環",
+      "title": "食品安全衛生之管理與食安五環",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6459",
+      "parent": null,
+      "order": 3,
+      "natural_key": "公害防治",
+      "title": "公害防治",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6459-1",
+          "source": "environmental-food-hygiene#pollution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8535",
+      "parent": "t-6459",
+      "order": 1,
+      "natural_key": "公害防治>空氣污染、水污染與土壤污染",
+      "title": "空氣污染、水污染與土壤污染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8535-1",
+          "source": "environmental-food-hygiene#global-issues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8536",
+      "parent": "t-6459",
+      "order": 2,
+      "natural_key": "公害防治>影響公害程度的因素",
+      "title": "影響公害程度的因素",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8536-1",
+          "source": "environmental-food-hygiene#global-issues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8535-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6460",
+      "parent": null,
+      "order": 4,
+      "natural_key": "氣候變遷與健康調適",
+      "title": "氣候變遷與健康調適",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6460-1",
+          "source": "environmental-food-hygiene#global-issues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8535-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8537",
+      "parent": "t-6460",
+      "order": 1,
+      "natural_key": "氣候變遷與健康調適>氣候變遷的定義、緣起與現象",
+      "title": "氣候變遷的定義、緣起與現象",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8537-1",
+          "source": "environmental-food-hygiene#global-issues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8535-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8538",
+      "parent": "t-6460",
+      "order": 2,
+      "natural_key": "氣候變遷與健康調適>氣候變遷對健康可能的影響（熱危害、傳染性疾病、空氣污染）",
+      "title": "氣候變遷對健康可能的影響（熱危害、傳染性疾病、空氣污染）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8538-1",
+          "source": "environmental-food-hygiene#global-issues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8535-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8539",
+      "parent": "t-6460",
+      "order": 3,
+      "natural_key": "氣候變遷與健康調適>氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
+      "title": "氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8540",
+      "parent": "t-6460",
+      "order": 4,
+      "natural_key": "氣候變遷與健康調適>醫療照護產業的減緩與調適",
+      "title": "醫療照護產業的減緩與調適",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6461",
+      "parent": null,
+      "order": 5,
+      "natural_key": "社區衛生護理人員在環境衛生工作中之職責",
+      "title": "社區衛生護理人員在環境衛生工作中之職責",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8541",
+      "parent": "t-6461",
+      "order": 1,
+      "natural_key": "社區衛生護理人員在環境衛生工作中之職責>社區衛生護理人員在環境衛生工作中之職責",
+      "title": "社區衛生護理人員在環境衛生工作中之職責",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

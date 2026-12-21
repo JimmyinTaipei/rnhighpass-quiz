@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 475,
+  "version": 1,
+  "revision": "rev-475-1",
+  "status": "review",
+  "sourceDigest": "545c7ddac0bcf2f4084c4003750286fa20a9ba5f21de8ce61d47c30c36926af5",
+  "intro": "475/intro.md",
+  "sections": [
+    {
+      "key": "t-6400",
+      "parent": null,
+      "order": 1,
+      "natural_key": "健康促進與衛生教育的定義與目的",
+      "title": "健康促進與衛生教育的定義與目的",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8407",
+      "parent": "t-6400",
+      "order": 1,
+      "natural_key": "健康促進與衛生教育的定義與目的>健康與安適狀態",
+      "title": "健康與安適狀態",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8407-1",
+          "source": "health-promotion#fitness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8407-2",
+          "source": "health-promotion#health-literacy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_PC_047",
+        "108-1_PC_070",
+        "114-2_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8408",
+      "parent": "t-6400",
+      "order": 2,
+      "natural_key": "健康促進與衛生教育的定義與目的>健康促進與衛生教育的關係",
+      "title": "健康促進與衛生教育的關係",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8408-1",
+          "source": "health-promotion#vs-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8408-2",
+          "source": "health-promotion#intervention-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_054",
+        "110-2_PC_056",
+        "113-1_PC_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6401",
+      "parent": null,
+      "order": 2,
+      "natural_key": "國內外重要的政策和會議",
+      "title": "國內外重要的政策和會議",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8409",
+      "parent": "t-6401",
+      "order": 1,
+      "natural_key": "國內外重要的政策和會議>國內外重要的政策和會議",
+      "title": "國內外重要的政策和會議",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8409-1",
+          "source": "health-promotion#determinants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8409-2",
+          "source": "health-promotion#ottawa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8409-3",
+          "source": "health-promotion#conferences",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8409-4",
+          "source": "health-promotion#healthy-cities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_055",
+        "109-2_PC_053",
+        "115-3_PC_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6402",
+      "parent": null,
+      "order": 3,
+      "natural_key": "健康促進與衛生教育理論模式",
+      "title": "健康促進與衛生教育理論模式",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8410",
+      "parent": "t-6402",
+      "order": 1,
+      "natural_key": "健康促進與衛生教育理論模式>健康信念模式",
+      "title": "健康信念模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8410-1",
+          "source": "health-promotion#hbm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_079",
+        "112-3_PC_034",
+        "114-2_PC_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8411",
+      "parent": "t-6402",
+      "order": 2,
+      "natural_key": "健康促進與衛生教育理論模式>Pender健康促進模式",
+      "title": "Pender健康促進模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8411-1",
+          "source": "health-promotion#pender",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_068",
+        "114-1_PC_045",
+        "115-2_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8412",
+      "parent": "t-6402",
+      "order": 3,
+      "natural_key": "健康促進與衛生教育理論模式>其他健康促進與行為改變理論模式",
+      "title": "其他健康促進與行為改變理論模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8412-1",
+          "source": "health-promotion#other-models",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_080",
+        "113-1_PC_036",
+        "114-1_PC_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8413",
+      "parent": "t-6402",
+      "order": 4,
+      "natural_key": "健康促進與衛生教育理論模式>PRECEDE-PROCEED模式",
+      "title": "PRECEDE-PROCEED模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8413-1",
+          "source": "health-promotion#precede-proceed",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_PC_064",
+        "107-2_PC_063",
+        "108-2_PC_067"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8414",
+      "parent": "t-6402",
+      "order": 5,
+      "natural_key": "健康促進與衛生教育理論模式>理性行為論與跨理論模式",
+      "title": "理性行為論與跨理論模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8414-1",
+          "source": "health-promotion#reasoned-action",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8414-2",
+          "source": "health-promotion#ttm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_058",
+        "108-1_PC_066",
+        "109-1_PC_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6403",
+      "parent": null,
+      "order": 4,
+      "natural_key": "衛生教育的學習範圍、原則與方法",
+      "title": "衛生教育的學習範圍、原則與方法",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8417",
+      "parent": "t-6403",
+      "order": 1,
+      "natural_key": "衛生教育的學習範圍、原則與方法>學習範圍（認知、情意、技能的學習）",
+      "title": "學習範圍（認知、情意、技能的學習）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8417-1",
+          "source": "health-education#concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8417-2",
+          "source": "health-education#domains",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8417-3",
+          "source": "health-education#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_PC_063",
+        "109-1_PC_057",
+        "111-2_PC_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8416",
+      "parent": "t-6403",
+      "order": 2,
+      "natural_key": "衛生教育的學習範圍、原則與方法>教學方法的應用與學習者能力發展",
+      "title": "教學方法的應用與學習者能力發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8416-1",
+          "source": "health-education#method-by-purpose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8416-2",
+          "source": "health-education#method-details",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_078",
+        "107-2_PC_061",
+        "111-2_PC_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8415",
+      "parent": "t-6403",
+      "order": 3,
+      "natural_key": "衛生教育的學習範圍、原則與方法>衛生教育計畫的設計與評價",
+      "title": "衛生教育計畫的設計與評價",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8415-1",
+          "source": "health-education#steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8415-2",
+          "source": "health-education#objectives",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8415-3",
+          "source": "health-education#learning-evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8415-4",
+          "source": "health-education#program-evaluation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_060",
+        "112-2_PC_059",
+        "115-2_PC_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6404",
+      "parent": null,
+      "order": 5,
+      "natural_key": "社區衛生護理人員的專業功能與展望",
+      "title": "社區衛生護理人員的專業功能與展望",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8418",
+      "parent": "t-6404",
+      "order": 1,
+      "natural_key": "社區衛生護理人員的專業功能與展望>社區衛生護理人員的專業功能與展望",
+      "title": "社區衛生護理人員的專業功能與展望",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8418-1",
+          "source": "community-health-nursing-intro#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6405",
+      "parent": null,
+      "order": 6,
+      "natural_key": "衛生教育應用實例",
+      "title": "衛生教育應用實例",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8419",
+      "parent": "t-6405",
+      "order": 1,
+      "natural_key": "衛生教育應用實例>各類健康議題之衛生教育應用",
+      "title": "各類健康議題之衛生教育應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8419-1",
+          "source": "health-promotion#tobacco-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8419-2",
+          "source": "health-promotion#applications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_035",
+        "115-2_PC_040",
+        "115-3_PC_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6406",
+      "parent": null,
+      "order": 7,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8420",
+      "parent": "t-6406",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "112-2_PC_056"
+      ],
+      "extensions": []
+    }
+  ]
+}

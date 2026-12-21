@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 481,
+  "version": 1,
+  "revision": "rev-481-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6428",
+      "parent": null,
+      "order": 1,
+      "natural_key": "長期照護需求評估",
+      "title": "長期照護需求評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6428-1",
+          "source": "long-term-care#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8475",
+      "parent": "t-6428",
+      "order": 1,
+      "natural_key": "長期照護需求評估>身體功能評估（ADLs、IADLs、修正版柯氏量表）",
+      "title": "身體功能評估（ADLs、IADLs、修正版柯氏量表）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8475-1",
+          "source": "long-term-care#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6428-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8476",
+      "parent": "t-6428",
+      "order": 2,
+      "natural_key": "長期照護需求評估>其他長期照護相關評估工具（多元評估量表、衰弱評估量表）",
+      "title": "其他長期照護相關評估工具（多元評估量表、衰弱評估量表）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8476-1",
+          "source": "long-term-care#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6428-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8477",
+      "parent": "t-6428",
+      "order": 3,
+      "natural_key": "長期照護需求評估>認知功能評估",
+      "title": "認知功能評估",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6429",
+      "parent": null,
+      "order": 2,
+      "natural_key": "長期照護概論",
+      "title": "長期照護概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6429-1",
+          "source": "long-term-care#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8478",
+      "parent": "t-6429",
+      "order": 1,
+      "natural_key": "長期照護概論>長期照護的定義、服務對象及特性",
+      "title": "長期照護的定義、服務對象及特性",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8478-1",
+          "source": "long-term-care#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6429-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8479",
+      "parent": "t-6429",
+      "order": 2,
+      "natural_key": "長期照護概論>長期照護的現況與發展（先進國家與臺灣）",
+      "title": "長期照護的現況與發展（先進國家與臺灣）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8479-1",
+          "source": "long-term-care#concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6430",
+      "parent": null,
+      "order": 3,
+      "natural_key": "長期照護服務的模式及類型",
+      "title": "長期照護服務的模式及類型",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6430-1",
+          "source": "long-term-care#service-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8480",
+      "parent": "t-6430",
+      "order": 1,
+      "natural_key": "長期照護服務的模式及類型>機構住宿式照顧類型（護理之家等）",
+      "title": "機構住宿式照顧類型（護理之家等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8480-1",
+          "source": "long-term-care#institutional",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8481",
+      "parent": "t-6430",
+      "order": 2,
+      "natural_key": "長期照護服務的模式及類型>社區式照顧類型（日間照護等）",
+      "title": "社區式照顧類型（日間照護等）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8481-1",
+          "source": "long-term-care#service-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6430-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8482",
+      "parent": "t-6430",
+      "order": 3,
+      "natural_key": "長期照護服務的模式及類型>居家式照護類型",
+      "title": "居家式照護類型",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8482-1",
+          "source": "long-term-care#service-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6430-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6431",
+      "parent": null,
+      "order": 4,
+      "natural_key": "現行長期照護服務",
+      "title": "現行長期照護服務",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6431-1",
+          "source": "dementia#taiwan-resources",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8483",
+      "parent": "t-6431",
+      "order": 1,
+      "natural_key": "現行長期照護服務>長照2.0擴充服務內涵與創新多元服務",
+      "title": "長照2.0擴充服務內涵與創新多元服務",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8483-1",
+          "source": "dementia#taiwan-resources",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6431-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8484",
+      "parent": "t-6431",
+      "order": 2,
+      "natural_key": "現行長期照護服務>建立社區整體照顧服務體系",
+      "title": "建立社區整體照顧服務體系",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8484-1",
+          "source": "long-term-care-services#abc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6432",
+      "parent": null,
+      "order": 5,
+      "natural_key": "居家照護",
+      "title": "居家照護",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6432-1",
+          "source": "home-care-discharge-planning#home-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8485",
+      "parent": "t-6432",
+      "order": 1,
+      "natural_key": "居家照護>居家照護機構的型態、服務範圍與工作特性",
+      "title": "居家照護機構的型態、服務範圍與工作特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8485-1",
+          "source": "home-care-discharge-planning#home-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8486",
+      "parent": "t-6432",
+      "order": 2,
+      "natural_key": "居家照護>居家照護之財務與品質未來發展",
+      "title": "居家照護之財務與品質未來發展",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8486-1",
+          "source": "home-care-discharge-planning#home-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8485-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8487",
+      "parent": "t-6432",
+      "order": 3,
+      "natural_key": "居家照護>居家照護的起源與發展",
+      "title": "居家照護的起源與發展",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6433",
+      "parent": null,
+      "order": 6,
+      "natural_key": "護理人員在長期照護的角色與功能",
+      "title": "護理人員在長期照護的角色與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6433-1",
+          "source": "home-care-discharge-planning#care-manager",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8488",
+      "parent": "t-6433",
+      "order": 1,
+      "natural_key": "護理人員在長期照護的角色與功能>護理人員在長期照護的角色與功能",
+      "title": "護理人員在長期照護的角色與功能",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8488-1",
+          "source": "home-care-discharge-planning#care-manager",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6433-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6434",
+      "parent": null,
+      "order": 7,
+      "natural_key": "出院準備服務",
+      "title": "出院準備服務",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6434-1",
+          "source": "home-care-discharge-planning#discharge-planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8489",
+      "parent": "t-6434",
+      "order": 1,
+      "natural_key": "出院準備服務>出院準備服務之概念、運作流程與照護銜接",
+      "title": "出院準備服務之概念、運作流程與照護銜接",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8489-1",
+          "source": "home-care-discharge-planning#discharge-planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6434-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6435",
+      "parent": null,
+      "order": 8,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8490",
+      "parent": "t-6435",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

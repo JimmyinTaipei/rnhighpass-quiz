@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "subject": "11_社區",
+  "chapterId": 477,
+  "version": 1,
+  "revision": "rev-477-1",
+  "status": "review",
+  "sourceDigest": "6a4821a61976d692821d3829e956cbc474d869c4a8d9704f084af18335569ff4",
+  "intro": "477/intro.md",
+  "sections": [
+    {
+      "key": "t-6414",
+      "parent": null,
+      "order": 1,
+      "natural_key": "家庭與家庭護理概論",
+      "title": "家庭與家庭護理概論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8439",
+      "parent": "t-6414",
+      "order": 1,
+      "natural_key": "家庭與家庭護理概論>家庭的定義與類型",
+      "title": "家庭的定義與類型",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8439-1",
+          "source": "family-nursing#family-definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8439-2",
+          "source": "family-nursing#family-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_PC_070",
+        "108-1_PC_069",
+        "110-1_PC_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8440",
+      "parent": "t-6414",
+      "order": 2,
+      "natural_key": "家庭與家庭護理概論>家庭護理的意義與目的",
+      "title": "家庭護理的意義與目的",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8440-1",
+          "source": "family-nursing#family-definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8439-1"
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6412",
+      "parent": null,
+      "order": 2,
+      "natural_key": "家庭評估",
+      "title": "家庭評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8433",
+      "parent": "t-6412",
+      "order": 1,
+      "natural_key": "家庭評估>家庭評估需收集的資料（結構、發展、功能、壓力與資源）",
+      "title": "家庭評估需收集的資料（結構、發展、功能、壓力與資源）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8433-1",
+          "source": "family-nursing#development",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-2",
+          "source": "family-nursing#roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-3",
+          "source": "family-nursing#power",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-4",
+          "source": "family-nursing#communication-values",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-5",
+          "source": "family-nursing#crisis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-6",
+          "source": "family-nursing#resources",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-7",
+          "source": "family-nursing#tools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8433-8",
+          "source": "family-nursing#genogram",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_PC_062",
+        "112-1_PC_055",
+        "115-3_PC_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8434",
+      "parent": "t-6412",
+      "order": 2,
+      "natural_key": "家庭評估>家庭功能評估工具（PRACTICE、APGAR、FAMLIS、SCREEEM）",
+      "title": "家庭功能評估工具（PRACTICE、APGAR、FAMLIS、SCREEEM）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8434-1",
+          "source": "family-nursing#function",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_PC_070",
+        "111-2_PC_063",
+        "113-2_PC_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8435",
+      "parent": "t-6412",
+      "order": 3,
+      "natural_key": "家庭評估>卡加利家庭評估模式",
+      "title": "卡加利家庭評估模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8435-1",
+          "source": "family-nursing#calgary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6413",
+      "parent": null,
+      "order": 3,
+      "natural_key": "家庭護理過程",
+      "title": "家庭護理過程",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8436",
+      "parent": "t-6413",
+      "order": 1,
+      "natural_key": "家庭護理過程>家庭護理診斷與計畫",
+      "title": "家庭護理診斷與計畫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8436-1",
+          "source": "family-nursing#nursing-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_PC_065",
+        "107-1_PC_073",
+        "114-1_PC_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8437",
+      "parent": "t-6413",
+      "order": 2,
+      "natural_key": "家庭護理過程>家庭護理處置與評值",
+      "title": "家庭護理處置與評值",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8437-1",
+          "source": "family-nursing#nursing-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8436-1"
+        }
+      ],
+      "practiceIds": [
+        "106-2_PC_053",
+        "110-2_PC_068",
+        "111-1_PC_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8438",
+      "parent": "t-6413",
+      "order": 3,
+      "natural_key": "家庭護理過程>家庭訪視（目的、流程與家庭賦權）",
+      "title": "家庭訪視（目的、流程與家庭賦權）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8438-1",
+          "source": "family-nursing#home-visit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8438-2",
+          "source": "family-nursing#empowerment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_PC_055",
+        "108-1_PC_067",
+        "110-1_PC_064"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6415",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8441",
+      "parent": "t-6415",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "106-2_PC_054"
+      ],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+- {{vital-statistics#summary|發生率看新病例}}
+- {{vital-statistics#summary|死亡率}}
+- {{vital-statistics#summary|婦嬰指標的分母}}
+- {{vital-statistics#summary|粗率受}}
+- {{vital-statistics#summary|扶養比}}
