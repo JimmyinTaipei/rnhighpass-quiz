@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 380,
+  "version": 1,
+  "revision": "rev-380-1",
+  "status": "review",
+  "intro": "380/intro.md",
+  "sections": [
+    {
+      "key": "t-5962",
+      "parent": null,
+      "order": 1,
+      "natural_key": "病毒學總論",
+      "title": "病毒學總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7189",
+      "parent": "t-5962",
+      "order": 1,
+      "natural_key": "病毒學總論>病毒之複製、培養與致病機轉",
+      "title": "病毒之複製、培養與致病機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7189-1",
+          "source": "microbial-pathogenesis#replication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7189-2",
+          "source": "microbial-pathogenesis#tropism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7189-3",
+          "source": "microbial-pathogenesis#infection-patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7189-4",
+          "source": "microbial-pathogenesis#virus-transmission",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_080",
+        "112-3_BM_048",
+        "113-2_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7190",
+      "parent": "t-5962",
+      "order": 2,
+      "natural_key": "病毒學總論>病毒之分類與一般特性",
+      "title": "病毒之分類與一般特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7190-1",
+          "source": "microbial-pathogenesis#virus-structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7190-2",
+          "source": "microbial-pathogenesis#replication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7189-1"
+        },
+        {
+          "readingItemId": "t-7190-3",
+          "source": "dna-viruses#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_072",
+        "109-1_BM_073",
+        "111-2_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5963",
+      "parent": null,
+      "order": 2,
+      "natural_key": "痘病毒",
+      "title": "痘病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7191",
+      "parent": "t-5963",
+      "order": 1,
+      "natural_key": "痘病毒>傳染性軟疣與猴痘",
+      "title": "傳染性軟疣與猴痘",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7191-1",
+          "source": "dna-viruses#molluscum-contagiosum-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7191-2",
+          "source": "dna-viruses#mpox-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7192",
+      "parent": "t-5963",
+      "order": 2,
+      "natural_key": "痘病毒>天花病毒與相關痘病毒",
+      "title": "天花病毒與相關痘病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7192-1",
+          "source": "dna-viruses#poxviruses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7192-2",
+          "source": "dna-viruses#variola-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_070",
+        "111-1_BM_074"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5964",
+      "parent": null,
+      "order": 3,
+      "natural_key": "疱疹病毒",
+      "title": "疱疹病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7193",
+      "parent": "t-5964",
+      "order": 1,
+      "natural_key": "疱疹病毒>EB病毒與感染性單核球症、鼻咽癌",
+      "title": "EB病毒與感染性單核球症、鼻咽癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7193-1",
+          "source": "herpesviruses#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7193-2",
+          "source": "herpesviruses#epstein-barr-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7193-3",
+          "source": "head-neck-cancers#npc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_047",
+        "106-2_BM_040",
+        "109-1_MS_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7194",
+      "parent": "t-5964",
+      "order": 2,
+      "natural_key": "疱疹病毒>單純疱疹病毒與生殖器疱疹",
+      "title": "單純疱疹病毒與生殖器疱疹",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7194-1",
+          "source": "herpesviruses#herpes-simplex-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_078",
+        "114-2_MS_029",
+        "108-1_OP_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7195",
+      "parent": "t-5964",
+      "order": 3,
+      "natural_key": "疱疹病毒>水痘帶狀疱疹病毒",
+      "title": "水痘帶狀疱疹病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7195-1",
+          "source": "herpesviruses#varicella-zoster-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_078",
+        "111-1_BM_035",
+        "114-3_MS_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7196",
+      "parent": "t-5964",
+      "order": 4,
+      "natural_key": "疱疹病毒>巨細胞病毒與先天性感染（TORCH症候群）",
+      "title": "巨細胞病毒與先天性感染（TORCH症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7196-1",
+          "source": "herpesviruses#cytomegalovirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7196-2",
+          "source": "perinatal-infections#torch",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_075",
+        "109-2_OP_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7197",
+      "parent": "t-5964",
+      "order": 5,
+      "natural_key": "疱疹病毒>人類疱疹病毒第6型（嬰兒玫瑰疹）",
+      "title": "人類疱疹病毒第6型（嬰兒玫瑰疹）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7197-1",
+          "source": "herpesviruses#human-herpesvirus-6",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5965",
+      "parent": null,
+      "order": 4,
+      "natural_key": "腺病毒",
+      "title": "腺病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7198",
+      "parent": "t-5965",
+      "order": 1,
+      "natural_key": "腺病毒>腺病毒感染與致病特徵",
+      "title": "腺病毒感染與致病特徵",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7198-1",
+          "source": "dna-viruses#adenovirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5966",
+      "parent": null,
+      "order": 5,
+      "natural_key": "乳突病毒與多瘤病毒",
+      "title": "乳突病毒與多瘤病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7199",
+      "parent": "t-5966",
+      "order": 1,
+      "natural_key": "乳突病毒與多瘤病毒>人類乳突病毒與子宮頸癌、菜花",
+      "title": "人類乳突病毒與子宮頸癌、菜花",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7199-1",
+          "source": "human-papillomavirus#human-papillomavirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7199-2",
+          "source": "human-papillomavirus#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7199-3",
+          "source": "human-papillomavirus#condyloma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7199-4",
+          "source": "human-papillomavirus#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7199-5",
+          "source": "dna-viruses#jc-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_047",
+        "113-1_BM_049",
+        "113-1_BM_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5967",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7200",
+      "parent": "t-5967",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "aa66855e20bc4da970e4c3e04131f11c4fad294149423e762b3a238d6d7e27b2"
+}

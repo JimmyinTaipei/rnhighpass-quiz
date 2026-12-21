@@ -1,0 +1,4 @@
+- {{microbial-pathogenesis#summary|革蘭氏陽性菌：紫色}}
+- {{microbial-pathogenesis#summary|外毒素例：白喉毒素}}
+- {{microbial-pathogenesis#summary|莢膜抵抗吞噬}}
+- {{antibiotics-overview#summary|機轉：作用在細菌有}}

@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 376,
+  "version": 1,
+  "revision": "rev-376-1",
+  "status": "review",
+  "intro": "376/intro.md",
+  "sections": [
+    {
+      "key": "t-5944",
+      "parent": null,
+      "order": 1,
+      "natural_key": "奈瑟氏球菌屬（革蘭氏陰性雙球菌）",
+      "title": "奈瑟氏球菌屬（革蘭氏陰性雙球菌）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7151",
+      "parent": "t-5944",
+      "order": 1,
+      "natural_key": "奈瑟氏球菌屬（革蘭氏陰性雙球菌）>淋病雙球菌與淋病、骨盆腔發炎性疾病",
+      "title": "淋病雙球菌與淋病、骨盆腔發炎性疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7151-1",
+          "source": "sexually-transmitted-infections#neisseria-gonorrhoeae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7151-2",
+          "source": "sexually-transmitted-infections#pelvic-inflammatory-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_072",
+        "114-1_OP_025",
+        "108-1_OP_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7152",
+      "parent": "t-5944",
+      "order": 2,
+      "natural_key": "奈瑟氏球菌屬（革蘭氏陰性雙球菌）>腦膜炎雙球菌與細菌性腦膜炎",
+      "title": "腦膜炎雙球菌與細菌性腦膜炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7152-1",
+          "source": "gram-negative-bacteria#neisseria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7152-2",
+          "source": "gram-negative-bacteria#neisseria-meningitidis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7152-3",
+          "source": "cns-infections#pathogens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_077",
+        "114-2_BM_046",
+        "106-1_BM_072"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5945",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腸內桿菌科",
+      "title": "腸內桿菌科",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7153",
+      "parent": "t-5945",
+      "order": 1,
+      "natural_key": "腸內桿菌科>大腸桿菌與泌尿道、腸胃道感染",
+      "title": "大腸桿菌與泌尿道、腸胃道感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7153-1",
+          "source": "gram-negative-bacteria#escherichia-coli",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_068",
+        "110-1_BM_076",
+        "112-1_PC_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7154",
+      "parent": "t-5945",
+      "order": 2,
+      "natural_key": "腸內桿菌科>志賀氏桿菌與桿菌性痢疾",
+      "title": "志賀氏桿菌與桿菌性痢疾",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7154-1",
+          "source": "gram-negative-bacteria#shigella",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_072",
+        "114-3_BM_046",
+        "107-1_MS_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7155",
+      "parent": "t-5945",
+      "order": 3,
+      "natural_key": "腸內桿菌科>沙門氏桿菌與沙門氏菌感染、副傷寒",
+      "title": "沙門氏桿菌與沙門氏菌感染、副傷寒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7155-1",
+          "source": "gram-negative-bacteria#salmonella",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_080",
+        "112-3_PC_038",
+        "106-1_OP_075"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7156",
+      "parent": "t-5945",
+      "order": 4,
+      "natural_key": "腸內桿菌科>克雷白氏桿菌屬、變形桿菌屬與其他腸內桿菌屬",
+      "title": "克雷白氏桿菌屬、變形桿菌屬與其他腸內桿菌屬",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7156-1",
+          "source": "gram-negative-bacteria#enterobacteriaceae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7156-2",
+          "source": "gram-negative-bacteria#klebsiella-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7156-3",
+          "source": "gram-negative-bacteria#proteus-mirabilis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_071",
+        "106-2_makeup_BM_071",
+        "108-2_BM_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5946",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7157",
+      "parent": "t-5946",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "f63a9dbe2b982d1c6a4067dea2063233e82677cfb080f1b9dc0c5d2d9183902c"
+}

@@ -1,0 +1,5 @@
+- {{gram-positive-bacteria#summary|白喉桿菌：}}
+- {{tuberculosis#summary|結核病由結核分枝桿菌引起}}
+- {{tuberculosis#summary|診斷：}}
+- {{gram-positive-bacteria#summary|李斯特菌：}}
+- {{gram-positive-bacteria#summary|其他：}}

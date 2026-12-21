@@ -1,0 +1,5 @@
+- {{hypersensitivity-reactions#summary|Ⅲ型（免疫複合物型）}}
+- {{autoimmune-diseases#summary|全身性（非器官特異性）}}
+- {{primary-immunodeficiency#summary|B 細胞（抗體）缺陷}}
+- {{immunosuppressants#summary|主力是鈣調磷酸酶抑制劑}}
+- {{immunization#summary|活性減毒：MMR、沙賓、水痘}}

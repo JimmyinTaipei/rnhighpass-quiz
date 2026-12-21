@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 382,
+  "version": 1,
+  "revision": "rev-382-1",
+  "status": "review",
+  "intro": "382/intro.md",
+  "sections": [
+    {
+      "key": "t-5974",
+      "parent": null,
+      "order": 1,
+      "natural_key": "肝炎病毒",
+      "title": "肝炎病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7214",
+      "parent": "t-5974",
+      "order": 1,
+      "natural_key": "肝炎病毒>病毒性肝炎總論與綜合比較",
+      "title": "病毒性肝炎總論與綜合比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7214-1",
+          "source": "viral-hepatitis#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_077",
+        "110-2_BM_077",
+        "115-2_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7215",
+      "parent": "t-5974",
+      "order": 2,
+      "natural_key": "肝炎病毒>A型與E型肝炎病毒（糞口傳染）",
+      "title": "A型與E型肝炎病毒（糞口傳染）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7215-1",
+          "source": "viral-hepatitis#hepatitis-a-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7215-2",
+          "source": "viral-hepatitis#hepatitis-e-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_079",
+        "107-2_BM_077",
+        "111-2_MS_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7216",
+      "parent": "t-5974",
+      "order": 3,
+      "natural_key": "肝炎病毒>B型與D型肝炎病毒",
+      "title": "B型與D型肝炎病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7216-1",
+          "source": "viral-hepatitis#hepatitis-b-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7216-2",
+          "source": "viral-hepatitis#hbv-serology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7216-3",
+          "source": "viral-hepatitis#vertical-transmission",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7216-4",
+          "source": "viral-hepatitis#hepatitis-d-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_072",
+        "106-2_BM_075",
+        "112-1_MS_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7217",
+      "parent": "t-5974",
+      "order": 4,
+      "natural_key": "肝炎病毒>C型肝炎病毒",
+      "title": "C型肝炎病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7217-1",
+          "source": "viral-hepatitis#hepatitis-c-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7217-2",
+          "source": "antivirals#anti-hcv",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_077",
+        "114-1_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5975",
+      "parent": null,
+      "order": 2,
+      "natural_key": "反轉錄病毒",
+      "title": "反轉錄病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7218",
+      "parent": "t-5975",
+      "order": 1,
+      "natural_key": "反轉錄病毒>反轉錄病毒總論與複製機轉",
+      "title": "反轉錄病毒總論與複製機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7218-1",
+          "source": "hiv-aids#human-immunodeficiency-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7218-2",
+          "source": "rna-viruses#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_079",
+        "108-2_BM_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7219",
+      "parent": "t-5975",
+      "order": 2,
+      "natural_key": "反轉錄病毒>腫瘤病毒與反轉錄病毒致癌機轉",
+      "title": "腫瘤病毒與反轉錄病毒致癌機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7219-1",
+          "source": "neoplasia#biological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7219-2",
+          "source": "rna-viruses#human-t-lymphotropic-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_076",
+        "115-2_BM_050",
+        "113-3_BM_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7220",
+      "parent": "t-5975",
+      "order": 3,
+      "natural_key": "反轉錄病毒>人類免疫缺乏病毒與愛滋病",
+      "title": "人類免疫缺乏病毒與愛滋病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7220-1",
+          "source": "hiv-aids#human-immunodeficiency-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7218-1"
+        },
+        {
+          "readingItemId": "t-7220-2",
+          "source": "hiv-aids#stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7220-3",
+          "source": "hiv-aids#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7220-4",
+          "source": "hiv-aids#opportunistic-infections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7220-5",
+          "source": "hiv-aids#art",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_078",
+        "106-2_makeup_BM_070",
+        "110-2_BM_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5976",
+      "parent": null,
+      "order": 3,
+      "natural_key": "變性蛋白質（普利昂蛋白）",
+      "title": "變性蛋白質（普利昂蛋白）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7221",
+      "parent": "t-5976",
+      "order": 1,
+      "natural_key": "變性蛋白質（普利昂蛋白）>庫賈氏病與普利昂蛋白疾病",
+      "title": "庫賈氏病與普利昂蛋白疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7221-1",
+          "source": "prions#prion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7221-2",
+          "source": "prions#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7221-3",
+          "source": "prions#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7221-4",
+          "source": "prions#infection-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_065",
+        "110-2_BM_079",
+        "112-1_BM_049"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "7c97d7d38816323f699f43c13ff256287f2417aafc2274ae2063d9405cf64703"
+}

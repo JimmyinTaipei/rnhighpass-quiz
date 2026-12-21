@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 379,
+  "version": 1,
+  "revision": "rev-379-1",
+  "status": "review",
+  "intro": "379/intro.md",
+  "sections": [
+    {
+      "key": "t-5957",
+      "parent": null,
+      "order": 1,
+      "natural_key": "螺旋體",
+      "title": "螺旋體",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7178",
+      "parent": "t-5957",
+      "order": 1,
+      "natural_key": "螺旋體>密螺旋體屬與梅毒",
+      "title": "密螺旋體屬與梅毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7178-1",
+          "source": "sexually-transmitted-infections#treponema-pallidum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7178-2",
+          "source": "sexually-transmitted-infections#syphilis-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7178-3",
+          "source": "sexually-transmitted-infections#congenital-syphilis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_077",
+        "112-1_BM_046",
+        "113-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7179",
+      "parent": "t-5957",
+      "order": 2,
+      "natural_key": "螺旋體>疏螺旋體屬（回歸熱、萊姆病）",
+      "title": "疏螺旋體屬（回歸熱、萊姆病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7179-1",
+          "source": "atypical-bacteria#borrelia-burgdorferi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7179-2",
+          "source": "atypical-bacteria#borrelia-recurrentis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_074",
+        "110-2_BM_075",
+        "114-3_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7180",
+      "parent": "t-5957",
+      "order": 3,
+      "natural_key": "螺旋體>鉤端螺旋體屬",
+      "title": "鉤端螺旋體屬",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7180-1",
+          "source": "atypical-bacteria#leptospira",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5958",
+      "parent": null,
+      "order": 2,
+      "natural_key": "黴漿菌與L型細菌",
+      "title": "黴漿菌與L型細菌",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7181",
+      "parent": "t-5958",
+      "order": 1,
+      "natural_key": "黴漿菌與L型細菌>肺炎黴漿菌與非典型肺炎",
+      "title": "肺炎黴漿菌與非典型肺炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7181-1",
+          "source": "atypical-bacteria#mycoplasma-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_074",
+        "109-1_BM_080",
+        "113-3_OP_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7182",
+      "parent": "t-5958",
+      "order": 2,
+      "natural_key": "黴漿菌與L型細菌>其他黴漿菌與L型細菌",
+      "title": "其他黴漿菌與L型細菌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7182-1",
+          "source": "atypical-bacteria#other-mycoplasma-l-form",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7182-2",
+          "source": "glycopeptides#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7182-3",
+          "source": "atypical-bacteria#mycoplasma-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7181-1"
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_076",
+        "111-2_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5959",
+      "parent": null,
+      "order": 3,
+      "natural_key": "立克次體屬",
+      "title": "立克次體屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7183",
+      "parent": "t-5959",
+      "order": 1,
+      "natural_key": "立克次體屬>斑點熱群、恙蟲病與Q熱",
+      "title": "斑點熱群、恙蟲病與Q熱",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7183-1",
+          "source": "atypical-bacteria#orientia-tsutsugamushi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7183-2",
+          "source": "atypical-bacteria#rickettsia-rickettsii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7183-3",
+          "source": "atypical-bacteria#coxiella-burnetii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_050",
+        "113-2_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7184",
+      "parent": "t-5959",
+      "order": 2,
+      "natural_key": "立克次體屬>立克次體生物特性與概論",
+      "title": "立克次體生物特性與概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7184-1",
+          "source": "atypical-bacteria#rickettsiae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7185",
+      "parent": "t-5959",
+      "order": 3,
+      "natural_key": "立克次體屬>斑疹傷寒群（流行性、地方性斑疹傷寒）",
+      "title": "斑疹傷寒群（流行性、地方性斑疹傷寒）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7185-1",
+          "source": "atypical-bacteria#rickettsia-typhi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7185-2",
+          "source": "atypical-bacteria#rickettsia-prowazekii",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5960",
+      "parent": null,
+      "order": 4,
+      "natural_key": "披衣菌屬",
+      "title": "披衣菌屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7186",
+      "parent": "t-5960",
+      "order": 1,
+      "natural_key": "披衣菌屬>砂眼披衣菌與砂眼、生殖道感染、性傳染病",
+      "title": "砂眼披衣菌與砂眼、生殖道感染、性傳染病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7186-1",
+          "source": "atypical-bacteria#chlamydiae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7186-2",
+          "source": "atypical-bacteria#chlamydia-trachomatis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7186-3",
+          "source": "sexually-transmitted-infections#chlamydia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7186-4",
+          "source": "sexually-transmitted-infections#pelvic-inflammatory-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_069",
+        "115-2_BM_047",
+        "107-1_OP_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7187",
+      "parent": "t-5960",
+      "order": 2,
+      "natural_key": "披衣菌屬>肺炎披衣菌與鸚鵡熱披衣菌",
+      "title": "肺炎披衣菌與鸚鵡熱披衣菌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7187-1",
+          "source": "atypical-bacteria#chlamydophila-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7187-2",
+          "source": "atypical-bacteria#chlamydophila-psittaci",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5961",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7188",
+      "parent": "t-5961",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "d66481d1c715eeec9a5372a335521ee46ef6947d00cb0588b402bee88a1d9fc5"
+}

@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 381,
+  "version": 1,
+  "revision": "rev-381-1",
+  "status": "review",
+  "intro": "381/intro.md",
+  "sections": [
+    {
+      "key": "t-5968",
+      "parent": null,
+      "order": 1,
+      "natural_key": "正黏液病毒與副黏液病毒",
+      "title": "正黏液病毒與副黏液病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7201",
+      "parent": "t-5968",
+      "order": 1,
+      "natural_key": "正黏液病毒與副黏液病毒>流行性感冒病毒",
+      "title": "流行性感冒病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7201-1",
+          "source": "respiratory-viral-infections#influenza-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7201-2",
+          "source": "respiratory-viral-infections#novel-influenza-a",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_050",
+        "113-3_BM_047",
+        "114-2_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7202",
+      "parent": "t-5968",
+      "order": 2,
+      "natural_key": "正黏液病毒與副黏液病毒>副流行性感冒病毒、腮腺炎病毒與麻疹病毒",
+      "title": "副流行性感冒病毒、腮腺炎病毒與麻疹病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7202-1",
+          "source": "rna-viruses#parainfluenza-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7202-2",
+          "source": "childhood-infectious-diseases#mumps-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7202-3",
+          "source": "childhood-infectious-diseases#measles-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_078",
+        "109-1_BM_077",
+        "115-2_PC_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7203",
+      "parent": "t-5968",
+      "order": 3,
+      "natural_key": "正黏液病毒與副黏液病毒>呼吸道融合病毒",
+      "title": "呼吸道融合病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7203-1",
+          "source": "rna-viruses#respiratory-syncytial-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7203-2",
+          "source": "antivirals#anti-rsv",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_OP_061",
+        "109-2_OP_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5969",
+      "parent": null,
+      "order": 2,
+      "natural_key": "德國麻疹病毒與冠狀病毒",
+      "title": "德國麻疹病毒與冠狀病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7204",
+      "parent": "t-5969",
+      "order": 1,
+      "natural_key": "德國麻疹病毒與冠狀病毒>德國麻疹病毒與先天性德國麻疹症候群",
+      "title": "德國麻疹病毒與先天性德國麻疹症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7204-1",
+          "source": "childhood-infectious-diseases#rubella-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7204-2",
+          "source": "childhood-infectious-diseases#congenital-rubella",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_078",
+        "106-1_BM_077",
+        "106-1_OP_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7205",
+      "parent": "t-5969",
+      "order": 2,
+      "natural_key": "德國麻疹病毒與冠狀病毒>冠狀病毒（含SARS）",
+      "title": "冠狀病毒（含SARS）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7205-1",
+          "source": "respiratory-viral-infections#sars-cov",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7205-2",
+          "source": "respiratory-viral-infections#mers-cov",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7205-3",
+          "source": "respiratory-viral-infections#sars-cov-2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5970",
+      "parent": null,
+      "order": 3,
+      "natural_key": "小RNA病毒",
+      "title": "小RNA病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7206",
+      "parent": "t-5970",
+      "order": 1,
+      "natural_key": "小RNA病毒>克沙奇病毒、ECHO病毒與腸病毒（手足口病）",
+      "title": "克沙奇病毒、ECHO病毒與腸病毒（手足口病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7206-1",
+          "source": "childhood-infectious-diseases#enteroviruses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7206-2",
+          "source": "childhood-infectious-diseases#enterovirus-warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7206-3",
+          "source": "childhood-infectious-diseases#enterovirus-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_049",
+        "106-1_OP_056",
+        "107-1_PC_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7207",
+      "parent": "t-5970",
+      "order": 2,
+      "natural_key": "小RNA病毒>小兒麻痺病毒",
+      "title": "小兒麻痺病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7207-1",
+          "source": "rna-viruses#poliovirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_048"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7208",
+      "parent": "t-5970",
+      "order": 3,
+      "natural_key": "小RNA病毒>鼻病毒",
+      "title": "鼻病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7208-1",
+          "source": "respiratory-viral-infections#common-cold",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7208-2",
+          "source": "rna-viruses#rhinovirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5971",
+      "parent": null,
+      "order": 4,
+      "natural_key": "狂犬病病毒、呼吸道腸道病毒與輪狀病毒",
+      "title": "狂犬病病毒、呼吸道腸道病毒與輪狀病毒",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7209",
+      "parent": "t-5971",
+      "order": 1,
+      "natural_key": "狂犬病病毒、呼吸道腸道病毒與輪狀病毒>輪狀病毒與諾羅病毒腸胃炎",
+      "title": "輪狀病毒與諾羅病毒腸胃炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7209-1",
+          "source": "rna-viruses#rotavirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7209-2",
+          "source": "rna-viruses#norovirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_049",
+        "115-2_OP_048",
+        "115-3_MS_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7210",
+      "parent": "t-5971",
+      "order": 2,
+      "natural_key": "狂犬病病毒、呼吸道腸道病毒與輪狀病毒>狂犬病病毒",
+      "title": "狂犬病病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7210-1",
+          "source": "rna-viruses#rabies-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7210-2",
+          "source": "rna-viruses#rabies-pep",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_077",
+        "112-3_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5972",
+      "parent": null,
+      "order": 5,
+      "natural_key": "節肢動物媒介病毒與病毒性出血熱",
+      "title": "節肢動物媒介病毒與病毒性出血熱",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7211",
+      "parent": "t-5972",
+      "order": 1,
+      "natural_key": "節肢動物媒介病毒與病毒性出血熱>日本腦炎病毒與登革熱病毒",
+      "title": "日本腦炎病毒與登革熱病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7211-1",
+          "source": "vector-borne-zoonotic#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7211-2",
+          "source": "vector-borne-zoonotic#dengue-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7211-3",
+          "source": "vector-borne-zoonotic#japanese-encephalitis-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7211-4",
+          "source": "vector-borne-zoonotic#zika-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_076",
+        "111-1_BM_079",
+        "112-3_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7212",
+      "parent": "t-5972",
+      "order": 2,
+      "natural_key": "節肢動物媒介病毒與病毒性出血熱>漢他病毒與其他出血熱病毒",
+      "title": "漢他病毒與其他出血熱病毒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7212-1",
+          "source": "rna-viruses#hantavirus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7212-2",
+          "source": "rna-viruses#ebola-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_077",
+        "107-2_BM_078",
+        "110-1_BM_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5973",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7213",
+      "parent": "t-5973",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "73abc235cbf4663dfe6e9f517a07980a9644eedb9a3b5cbce6f3bc76f648c4ce"
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "subject": "04_微免",
+  "chapterId": 374,
+  "version": 1,
+  "revision": "rev-374-1",
+  "status": "review",
+  "intro": "374/intro.md",
+  "sections": [
+    {
+      "key": "t-5936",
+      "parent": null,
+      "order": 1,
+      "natural_key": "葡萄球菌屬",
+      "title": "葡萄球菌屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7138",
+      "parent": "t-5936",
+      "order": 1,
+      "natural_key": "葡萄球菌屬>金黃色葡萄球菌與相關疾病（食物中毒、毒性休克症候群、骨髓炎、蜂窩性組織炎）",
+      "title": "金黃色葡萄球菌與相關疾病（食物中毒、毒性休克症候群、骨髓炎、蜂窩性組織炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7138-1",
+          "source": "staphylococcus-aureus#staphylococcus-aureus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7138-2",
+          "source": "staphylococcus-aureus#virulence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7138-3",
+          "source": "staphylococcus-aureus#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7138-4",
+          "source": "staphylococcus-aureus#food-poisoning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7138-5",
+          "source": "staphylococcus-aureus#toxic-shock-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7138-6",
+          "source": "staphylococcus-aureus#scalded-skin-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7138-7",
+          "source": "staphylococcus-aureus#mrsa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_069",
+        "107-1_BM_071",
+        "112-3_BM_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7139",
+      "parent": "t-5936",
+      "order": 2,
+      "natural_key": "葡萄球菌屬>表皮葡萄球菌與凝固酶陰性葡萄球菌",
+      "title": "表皮葡萄球菌與凝固酶陰性葡萄球菌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7139-1",
+          "source": "gram-positive-bacteria#coagulase-negative-staphylococci",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5937",
+      "parent": null,
+      "order": 2,
+      "natural_key": "鏈球菌屬",
+      "title": "鏈球菌屬",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7140",
+      "parent": "t-5937",
+      "order": 1,
+      "natural_key": "鏈球菌屬>A族鏈球菌與相關疾病（猩紅熱、風濕熱、急性腎絲球腎炎、扁桃腺炎）",
+      "title": "A族鏈球菌與相關疾病（猩紅熱、風濕熱、急性腎絲球腎炎、扁桃腺炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7140-1",
+          "source": "streptococci#streptococcus-pyogenes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_071",
+        "115-3_BM_047",
+        "112-1_OP_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7141",
+      "parent": "t-5937",
+      "order": 2,
+      "natural_key": "鏈球菌屬>B族鏈球菌與新生兒感染",
+      "title": "B族鏈球菌與新生兒感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7141-1",
+          "source": "streptococci#streptococcus-agalactiae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_071",
+        "111-1_OP_033",
+        "115-2_OP_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7142",
+      "parent": "t-5937",
+      "order": 3,
+      "natural_key": "鏈球菌屬>鏈球菌分類與通性（Lancefield分類、溶血性）",
+      "title": "鏈球菌分類與通性（Lancefield分類、溶血性）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7142-1",
+          "source": "streptococci#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7142-2",
+          "source": "streptococci#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_072",
+        "110-1_BM_067"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5938",
+      "parent": null,
+      "order": 3,
+      "natural_key": "肺炎鏈球菌",
+      "title": "肺炎鏈球菌",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7143",
+      "parent": "t-5938",
+      "order": 1,
+      "natural_key": "肺炎鏈球菌>肺炎鏈球菌與相關疾病（肺炎、細菌性腦膜炎、感染性心內膜炎）",
+      "title": "肺炎鏈球菌與相關疾病（肺炎、細菌性腦膜炎、感染性心內膜炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7143-1",
+          "source": "streptococci#streptococcus-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_069",
+        "113-1_BM_025",
+        "106-1_BM_072"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "f098a206efa261381d9d567c58188dc54d43a3245c7dbf961d285ebf1c8d2fe4"
+}

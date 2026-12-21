@@ -1,0 +1,5 @@
+- {{atypical-bacteria#summary|這群細菌一般革蘭氏染色}}
+- {{atypical-bacteria#summary|因為 β-lactam 常常無效}}
+- {{atypical-bacteria#summary|黴漿菌肺炎：}}
+- {{atypical-bacteria#summary|蜱、蝨、恙蟎等節肢動物傳播：}}
+- {{atypical-bacteria#summary|披衣菌：}}
