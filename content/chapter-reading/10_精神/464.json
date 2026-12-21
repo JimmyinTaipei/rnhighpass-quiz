@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 464,
+  "version": 1,
+  "revision": "rev-464-1",
+  "status": "review",
+  "sourceDigest": "a1ae5bb0e0f6804c7596072fda91133d7a24424f0b9a633a0dcfc74583e4bd93",
+  "intro": "464/intro.md",
+  "sections": [
+    {
+      "key": "t-6343",
+      "parent": null,
+      "order": 1,
+      "natural_key": "個別心理治療",
+      "title": "個別心理治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8242",
+      "parent": "t-6343",
+      "order": 1,
+      "natural_key": "個別心理治療>護理人員角色與護理過程運用",
+      "title": "護理人員角色與護理過程運用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8242-1",
+          "source": "individual-cognitive-behavioral-therapy#nursing-role",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8242-2",
+          "source": "individual-cognitive-behavioral-therapy#ipt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_PC_014",
+        "112-2_PC_014",
+        "110-2_PC_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8243",
+      "parent": "t-6343",
+      "order": 2,
+      "natural_key": "個別心理治療>心理分析治療法",
+      "title": "心理分析治療法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8243-1",
+          "source": "individual-cognitive-behavioral-therapy#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_012",
+        "110-1_PC_036",
+        "105-2_PC_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8244",
+      "parent": "t-6343",
+      "order": 3,
+      "natural_key": "個別心理治療>人文心理治療法",
+      "title": "人文心理治療法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8244-1",
+          "source": "individual-cognitive-behavioral-therapy#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8243-1"
+        },
+        {
+          "readingItemId": "t-8244-2",
+          "source": "individual-cognitive-behavioral-therapy#motivational-interviewing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_007",
+        "112-2_PC_011",
+        "111-1_PC_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8245",
+      "parent": "t-6343",
+      "order": 4,
+      "natural_key": "個別心理治療>跨文化心理治療",
+      "title": "跨文化心理治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8245-1",
+          "source": "individual-cognitive-behavioral-therapy#cross-cultural-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6344",
+      "parent": null,
+      "order": 2,
+      "natural_key": "行為治療與認知治療",
+      "title": "行為治療與認知治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8246",
+      "parent": "t-6344",
+      "order": 1,
+      "natural_key": "行為治療與認知治療>認知治療的模式與技巧：理情治療、現實治療",
+      "title": "認知治療的模式與技巧：理情治療、現實治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8246-1",
+          "source": "individual-cognitive-behavioral-therapy#beck",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8246-2",
+          "source": "individual-cognitive-behavioral-therapy#rebt",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8246-3",
+          "source": "individual-cognitive-behavioral-therapy#reality-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_003",
+        "114-2_PC_007",
+        "113-1_PC_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8247",
+      "parent": "t-6344",
+      "order": 2,
+      "natural_key": "行為治療與認知治療>常見技巧：系統減敏感法、代幣制度、肯定訓練、社交技巧訓練",
+      "title": "常見技巧：系統減敏感法、代幣制度、肯定訓練、社交技巧訓練",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8247-1",
+          "source": "individual-cognitive-behavioral-therapy#token-economy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8247-2",
+          "source": "individual-cognitive-behavioral-therapy#sst",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8247-3",
+          "source": "individual-cognitive-behavioral-therapy#exposure-techniques",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_015",
+        "114-1_PC_008",
+        "113-1_PC_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8248",
+      "parent": "t-6344",
+      "order": 3,
+      "natural_key": "行為治療與認知治療>行為治療原則：增強行為與減少行為",
+      "title": "行為治療原則：增強行為與減少行為",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8248-1",
+          "source": "individual-cognitive-behavioral-therapy#reinforcement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8248-2",
+          "source": "individual-cognitive-behavioral-therapy#shaping",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_PC_019",
+        "112-1_PC_014",
+        "112-1_PC_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8249",
+      "parent": "t-6344",
+      "order": 4,
+      "natural_key": "行為治療與認知治療>理論架構：古典制約論、操作性制約論",
+      "title": "理論架構：古典制約論、操作性制約論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8249-1",
+          "source": "individual-cognitive-behavioral-therapy#behavior-theory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8250",
+      "parent": "t-6344",
+      "order": 5,
+      "natural_key": "行為治療與認知治療>理論架構：社會學習理論、認知理論",
+      "title": "理論架構：社會學習理論、認知理論",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8250-1",
+          "source": "individual-cognitive-behavioral-therapy#behavior-theory",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8249-1"
+        },
+        {
+          "readingItemId": "t-8250-2",
+          "source": "individual-cognitive-behavioral-therapy#beck",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8246-1"
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_006",
+        "113-3_PC_006",
+        "110-2_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6345",
+      "parent": null,
+      "order": 3,
+      "natural_key": "家庭治療",
+      "title": "家庭治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8251",
+      "parent": "t-6345",
+      "order": 1,
+      "natural_key": "家庭治療>家庭系統治療與結構性家庭治療",
+      "title": "家庭系統治療與結構性家庭治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8251-1",
+          "source": "group-family-therapy#family-concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8251-2",
+          "source": "group-family-therapy#schools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_008",
+        "113-2_PC_007",
+        "106-1_PC_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8252",
+      "parent": "t-6345",
+      "order": 2,
+      "natural_key": "家庭治療>家庭治療的原則與策略",
+      "title": "家庭治療的原則與策略",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8252-1",
+          "source": "group-family-therapy#family-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_PC_016",
+        "111-2_PC_020",
+        "109-2_PC_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8253",
+      "parent": "t-6345",
+      "order": 3,
+      "natural_key": "家庭治療>策略性家庭治療與家庭依附關係治療模式",
+      "title": "策略性家庭治療與家庭依附關係治療模式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8253-1",
+          "source": "group-family-therapy#schools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8251-2"
+        },
+        {
+          "readingItemId": "t-8253-2",
+          "source": "group-family-therapy#family-patterns",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_PC_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8254",
+      "parent": "t-6345",
+      "order": 4,
+      "natural_key": "家庭治療>婚姻衝突的本質與解決方法",
+      "title": "婚姻衝突的本質與解決方法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8254-1",
+          "source": "group-family-therapy#marital-conflict",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6346",
+      "parent": null,
+      "order": 4,
+      "natural_key": "團體治療",
+      "title": "團體治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8255",
+      "parent": "t-6346",
+      "order": 1,
+      "natural_key": "團體治療>治療性因素與團體成員角色",
+      "title": "治療性因素與團體成員角色",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8255-1",
+          "source": "group-family-therapy#curative-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_007",
+        "114-2_PC_008",
+        "113-3_PC_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8256",
+      "parent": "t-6346",
+      "order": 2,
+      "natural_key": "團體治療>治療型態：心理演劇、娛樂團體、職能治療團體、懷舊團體",
+      "title": "治療型態：心理演劇、娛樂團體、職能治療團體、懷舊團體",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8256-1",
+          "source": "group-family-therapy#group-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_007",
+        "108-2_PC_022",
+        "106-1_PC_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8257",
+      "parent": "t-6346",
+      "order": 3,
+      "natural_key": "團體治療>團體治療的理論架構與原則",
+      "title": "團體治療的理論架構與原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8257-1",
+          "source": "group-family-therapy#group-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_PC_012",
+        "109-1_PC_004",
+        "107-2_PC_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8258",
+      "parent": "t-6346",
+      "order": 4,
+      "natural_key": "團體治療>團體特質、發展階段與評值",
+      "title": "團體特質、發展階段與評值",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8258-1",
+          "source": "group-family-therapy#stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_006",
+        "107-1_PC_009",
+        "106-2_makeup_PC_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6347",
+      "parent": null,
+      "order": 5,
+      "natural_key": "環境治療",
+      "title": "環境治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8259",
+      "parent": "t-6347",
+      "order": 1,
+      "natural_key": "環境治療>社區中的環境治療與住院病人之應用",
+      "title": "社區中的環境治療與住院病人之應用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8259-1",
+          "source": "milieu-therapy#settings",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8259-2",
+          "source": "milieu-therapy#rehabilitation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_025",
+        "114-3_PC_024",
+        "113-3_PC_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8260",
+      "parent": "t-6347",
+      "order": 2,
+      "natural_key": "環境治療>硬體環境設計與治療性活動設計",
+      "title": "硬體環境設計與治療性活動設計",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8260-1",
+          "source": "milieu-therapy#hardware",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_003",
+        "113-3_PC_024",
+        "112-2_PC_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8261",
+      "parent": "t-6347",
+      "order": 3,
+      "natural_key": "環境治療>治療性氣氛與態度治療",
+      "title": "治療性氣氛與態度治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8261-1",
+          "source": "milieu-therapy#attitude-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_008",
+        "111-2_PC_013",
+        "108-2_PC_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8262",
+      "parent": "t-6347",
+      "order": 4,
+      "natural_key": "環境治療>環境治療的沿革、理論架構與功能",
+      "title": "環境治療的沿革、理論架構與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8262-1",
+          "source": "milieu-therapy#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_027",
+        "108-1_PC_008",
+        "105-2_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6348",
+      "parent": null,
+      "order": 6,
+      "natural_key": "活動治療",
+      "title": "活動治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8263",
+      "parent": "t-6348",
+      "order": 1,
+      "natural_key": "活動治療>職能治療法與娛樂治療法",
+      "title": "職能治療法與娛樂治療法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8263-1",
+          "source": "milieu-therapy#activity-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_PC_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8264",
+      "parent": "t-6348",
+      "order": 2,
+      "natural_key": "活動治療>遊戲治療",
+      "title": "遊戲治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8264-1",
+          "source": "hospitalized-child#therapeutic-play",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6349",
+      "parent": null,
+      "order": 7,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8265",
+      "parent": "t-6349",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "114-2_PC_021",
+        "110-2_PC_036",
+        "110-1_PC_033"
+      ],
+      "extensions": []
+    }
+  ]
+}

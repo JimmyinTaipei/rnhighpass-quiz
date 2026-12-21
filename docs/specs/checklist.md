@@ -59,6 +59,7 @@
   （12-21 Helium high：待審，分支 helium-fa-385-390，[報告](reports/report-helium-fa-385-390.md)，基護 Ch01～Ch06（385～390，含 390 重做）全部 review v1、0 pending、精選 132 題、5 行導讀、補 4 篇知識頁（`admin/403～410` 來源異動 0）、1 行核源單交 Neon，build／skeleton 7/7／baseline 0 警告／source-scan／標點 0 變動／lint／tsc 全通過，未合併、未部署）
   （12-21 Helium high：待審，分支 helium-fa-391-396，[報告](reports/report-helium-fa-391-396.md)，基護 Ch07～Ch12（391～396）全部 review v1、0 pending、精選 135 題、5 行導讀、補 5 篇知識頁純概念類段落（0 新增核源行，`來源異動 []`），build／skeleton 7/7／baseline 0 警告／source-scan／標點 0 變動／lint／tsc 全通過，未合併、未部署）
   （12-21 Helium high：待審，分支 helium-fa-397-402，[報告](reports/report-helium-fa-397-402.md)，基護 Ch13～Ch18（397～402）全部 review v1、0 pending、精選 132 題、5 行導讀、補 4 篇知識頁純概念類段落（`388`／`410` 來源異動 0）、401 `#law` 設 `includeChildren: true`、6 行高風險既有條文列逐行核源單，build／skeleton 7/7／baseline 0 警告／source-scan／標點 0 變動／lint／tsc 全通過，未合併、未部署）
+  （12-21 Helium high：待審，分支 helium-psy-459-465，[報告](reports/report-helium-psy-459-465.md)，精神 Ch01～Ch07（459～465）全部 review v1、0 pending、精選 208 題、4～5 行導讀、建 `10_精神` 全科骨架與缺口清單、補 6 篇知識頁（`admin/403～410` 與基護 `385～402` 來源異動 0）、8 行核源單交 Neon，build／skeleton 7/7／baseline 0 警告／source-scan／標點新增行 0 變動／lint／tsc 全通過，未合併、未部署）
   （12-21 Opus：58 第二審、63 開放前條件審過合併；58 退件 5 項與捷徑／OpenStax 由 A 修，行政 8 章 v2 放行（41105f63），待上預覽給使用者看後 cf:publish）
 
 ## 二、發布前檢查（launch-plan 第三節）

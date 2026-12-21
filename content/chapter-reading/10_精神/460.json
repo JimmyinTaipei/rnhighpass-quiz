@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 460,
+  "version": 1,
+  "revision": "rev-460-1",
+  "status": "review",
+  "sourceDigest": "dd2817df2a2a46d4b75d691346f732938d47a5beae6a69614dfc2c49a66b71d4",
+  "intro": "460/intro.md",
+  "sections": [
+    {
+      "key": "t-6323",
+      "parent": null,
+      "order": 1,
+      "natural_key": "護理倫理與倫理原則",
+      "title": "護理倫理與倫理原則",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8181",
+      "parent": "t-6323",
+      "order": 1,
+      "natural_key": "護理倫理與倫理原則>倫理原則",
+      "title": "倫理原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8181-1",
+          "source": "nursing-ethics-principles#four-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8181-2",
+          "source": "nursing-ethics-principles#confidentiality",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_002",
+        "113-3_PC_002",
+        "112-2_PC_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8182",
+      "parent": "t-6323",
+      "order": 2,
+      "natural_key": "護理倫理與倫理原則>精神衛生護理倫理的衝突與困境",
+      "title": "精神衛生護理倫理的衝突與困境",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8182-1",
+          "source": "schizophrenia#ethical-dilemmas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_PC_038",
+        "106-1_PC_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8183",
+      "parent": "t-6323",
+      "order": 3,
+      "natural_key": "護理倫理與倫理原則>倫理與護理倫理的標準",
+      "title": "倫理與護理倫理的標準",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8183-1",
+          "source": "nursing-ethics-principles#code",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6324",
+      "parent": null,
+      "order": 2,
+      "natural_key": "精神科病人權利與精神衛生法",
+      "title": "精神科病人權利與精神衛生法",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8184",
+      "parent": "t-6324",
+      "order": 1,
+      "natural_key": "精神科病人權利與精神衛生法>精神衛生法之相關規範",
+      "title": "精神衛生法之相關規範",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8184-1",
+          "source": "schizophrenia#law-definitions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8184-2",
+          "source": "schizophrenia#compulsory-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_003",
+        "115-1_PC_010",
+        "114-2_PC_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8185",
+      "parent": "t-6324",
+      "order": 2,
+      "natural_key": "精神科病人權利與精神衛生法>精神科病人的權利",
+      "title": "精神科病人的權利",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8185-1",
+          "source": "schizophrenia#patient-rights",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_PC_002",
+        "108-2_PC_003",
+        "107-1_PC_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6325",
+      "parent": null,
+      "order": 3,
+      "natural_key": "精神科病人醫療型態與法律責任",
+      "title": "精神科病人醫療型態與法律責任",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8186",
+      "parent": "t-6325",
+      "order": 1,
+      "natural_key": "精神科病人醫療型態與法律責任>社區精神復健與治療",
+      "title": "社區精神復健與治療",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8186-1",
+          "source": "community-mental-health#facilities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8186-2",
+          "source": "schizophrenia#compulsory-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8184-2"
+        }
+      ],
+      "practiceIds": [
+        "112-2_PC_034",
+        "111-2_PC_002",
+        "109-1_PC_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8187",
+      "parent": "t-6325",
+      "order": 2,
+      "natural_key": "精神科病人醫療型態與法律責任>非自願住院",
+      "title": "非自願住院",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8187-1",
+          "source": "schizophrenia#voluntary-vs-involuntary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8187-2",
+          "source": "schizophrenia#compulsory-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8184-2"
+        }
+      ],
+      "practiceIds": [
+        "112-1_PC_003",
+        "109-1_PC_001",
+        "106-2_makeup_PC_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8188",
+      "parent": "t-6325",
+      "order": 3,
+      "natural_key": "精神科病人醫療型態與法律責任>自願住院",
+      "title": "自願住院",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8188-1",
+          "source": "schizophrenia#voluntary-vs-involuntary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8187-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8189",
+      "parent": "t-6325",
+      "order": 4,
+      "natural_key": "精神科病人醫療型態與法律責任>精神科病人法律責任問題",
+      "title": "精神科病人法律責任問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8189-1",
+          "source": "schizophrenia#legal-responsibility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6326",
+      "parent": null,
+      "order": 4,
+      "natural_key": "護理人員的法律權利與責任",
+      "title": "護理人員的法律權利與責任",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8190",
+      "parent": "t-6326",
+      "order": 1,
+      "natural_key": "護理人員的法律權利與責任>精神科常見的法律問題",
+      "title": "精神科常見的法律問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8190-1",
+          "source": "schizophrenia#restraint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_PC_025",
+        "113-1_PC_025",
+        "112-1_PC_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8191",
+      "parent": "t-6326",
+      "order": 2,
+      "natural_key": "護理人員的法律權利與責任>護理人員本身的法律權利與責任",
+      "title": "護理人員本身的法律權利與責任",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8191-1",
+          "source": "nursing-personnel-act#duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8191-2",
+          "source": "nursing-personnel-act#penalties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_PC_039",
+        "107-1_PC_001"
+      ],
+      "extensions": []
+    }
+  ]
+}

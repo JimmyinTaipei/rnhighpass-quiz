@@ -327,6 +327,21 @@ references:
 
 ::questions{ids="115-2_PC_006,112-3_PC_009,112-1_PC_006,112-1_PC_007,108-1_PC_007,106-2_PC_011,108-1_PC_011,106-1_PC_023"}
 
+### 其他肌體治療 {#other-somatic-therapies}
+
+:::table{#kb-depressive-disorder-other-somatic-therapies-01 title="憂鬱症｜其他肌體治療：療法／機轉或方式／臨床用途與重點"}
+
+| 療法 | 機轉或方式 | 臨床用途與重點 |
+|---|---|---|
+| **光照治療** | 高亮度光線**經由眼睛（視網膜）**傳至視交叉上核，調節**松果體褪黑激素**分泌與晝夜節律 | **季節性憂鬱症**（多於秋冬發作）；常見於早晨進行 |
+| **重複經顱磁刺激(rTMS)** | 非侵入性、不需麻醉；線圈產生磁場脈衝刺激大腦皮質情緒調控迴路（多為前額葉） | 藥物效果不佳之重鬱症（來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
+| **迷走神經刺激術(VNS)** | 手術將脈衝產生器植入胸部皮下，導線纏繞**左側迷走神經**規律送出微弱電刺激 | 難治型憂鬱症（來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
+| **睡眠剝削治療法** | 短期全夜或後半夜限制睡眠以短暫改變節律與情緒狀態 | 輔助或短期改善重鬱情緒，恢復正常睡眠後症狀易復發，需搭配後續治療（待核對：權威臨床指引網址） |
+| **快速安神法（快速鎮靜）** | 針對急性激躁或嚴重暴力風險者，依醫囑給予短效抗精神病藥或苯二氮平類針劑快速降溫 | 須密切監測生命徵象、血壓、呼吸道與錐體外徑副作用（待核對：權威臨床指引網址） |
+| **精神外科手術（含深腦刺激 DBS）** | 深腦刺激(DBS)以植入電極調控深部異常腦迴路；傳統前額葉白質切開術因不可逆副作用已淘汰 | 僅用於極嚴重且多重標準治療無效之頑固型病人（來源：[NIMH Brain Stimulation Therapies](https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies)） |
+
+:::
+
 ## 護理 {#nursing}
 
 ### 護理優先順序 {#nursing-priorities}

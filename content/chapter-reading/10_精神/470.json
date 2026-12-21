@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 470,
+  "version": 1,
+  "revision": "rev-470-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6375",
+      "parent": null,
+      "order": 1,
+      "natural_key": "認知類障礙症",
+      "title": "認知類障礙症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6375-1",
+          "source": "delirium#core-features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6375-2",
+          "source": "delirium#cam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6375-3",
+          "source": "dementia#domains",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6375-4",
+          "source": "dementia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6375-5",
+          "source": "dementia#differential",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8332",
+      "parent": "t-6375",
+      "order": 1,
+      "natural_key": "認知類障礙症>失智症：臨床特徵、診斷及分類",
+      "title": "失智症：臨床特徵、診斷及分類",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8332-1",
+          "source": "dementia#domains",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6375-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8333",
+      "parent": "t-6375",
+      "order": 2,
+      "natural_key": "認知類障礙症>病因、治療及預後與臨床評估",
+      "title": "病因、治療及預後與臨床評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8333-1",
+          "source": "dementia#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8334",
+      "parent": "t-6375",
+      "order": 3,
+      "natural_key": "認知類障礙症>譫妄：臨床特徵與病因",
+      "title": "譫妄：臨床特徵與病因",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8334-1",
+          "source": "delirium#core-features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6375-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6378",
+      "parent": null,
+      "order": 2,
+      "natural_key": "老年精神衛生問題",
+      "title": "老年精神衛生問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6378-1",
+          "source": "dementia#geriatric-mental-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6378-2",
+          "source": "depressive-disorder#late-life",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6378-3",
+          "source": "depressive-disorder#suicide-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8348",
+      "parent": "t-6378",
+      "order": 1,
+      "natural_key": "老年精神衛生問題>老年人憂鬱症與自殺問題",
+      "title": "老年人憂鬱症與自殺問題",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8348-1",
+          "source": "depressive-disorder#late-life",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6378-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8349",
+      "parent": "t-6378",
+      "order": 2,
+      "natural_key": "老年精神衛生問題>老年人精神健康之調適",
+      "title": "老年人精神健康之調適",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8349-1",
+          "source": "dementia#geriatric-mental-health",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6378-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8350",
+      "parent": "t-6378",
+      "order": 3,
+      "natural_key": "老年精神衛生問題>老年人的認知與知覺障礙、物質相關障礙症",
+      "title": "老年人的認知與知覺障礙、物質相關障礙症",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6376",
+      "parent": null,
+      "order": 3,
+      "natural_key": "物質相關及成癮障礙症",
+      "title": "物質相關及成癮障礙症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6376-1",
+          "source": "substance-use-disorders#terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6376-2",
+          "source": "substance-use-disorders#substances",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6376-3",
+          "source": "substance-use-disorders#behavioral-addictions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6376-4",
+          "source": "alcohol-use-disorder#withdrawal-timeline",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6376-5",
+          "source": "alcohol-use-disorder#nursing-withdrawal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6376-6",
+          "source": "substance-use-disorders#nursing-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8335",
+      "parent": "t-6376",
+      "order": 1,
+      "natural_key": "物質相關及成癮障礙症>戒斷期與後續復健期護理過程",
+      "title": "戒斷期與後續復健期護理過程",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8335-1",
+          "source": "substance-use-disorders#substances",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6376-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8336",
+      "parent": "t-6376",
+      "order": 2,
+      "natural_key": "物質相關及成癮障礙症>藥物使用障礙症",
+      "title": "藥物使用障礙症",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8336-1",
+          "source": "substance-use-disorders#substances",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6376-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8337",
+      "parent": "t-6376",
+      "order": 3,
+      "natural_key": "物質相關及成癮障礙症>酒精使用障礙症",
+      "title": "酒精使用障礙症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8337-1",
+          "source": "alcohol-use-disorder#withdrawal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8338",
+      "parent": "t-6376",
+      "order": 4,
+      "natural_key": "物質相關及成癮障礙症>嗜賭症",
+      "title": "嗜賭症",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6377",
+      "parent": null,
+      "order": 4,
+      "natural_key": "兒童及青少年精神疾病",
+      "title": "兒童及青少年精神疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6377-1",
+          "source": "child-adolescent-mental-health#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-2",
+          "source": "child-adolescent-mental-health#learning-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-3",
+          "source": "child-adolescent-mental-health#tic-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-4",
+          "source": "child-adolescent-mental-health#elimination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-5",
+          "source": "child-adolescent-mental-health#conduct-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-6",
+          "source": "child-adolescent-mental-health#youth-depression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-7",
+          "source": "autism-spectrum-disorder#core-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-8",
+          "source": "adhd#core-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-9",
+          "source": "intellectual-disability#criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6377-10",
+          "source": "eating-disorders#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8339",
+      "parent": "t-6377",
+      "order": 1,
+      "natural_key": "兒童及青少年精神疾病>自閉症類群障礙症",
+      "title": "自閉症類群障礙症",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8339-1",
+          "source": "autism-spectrum-disorder#core-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6377-7"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8340",
+      "parent": "t-6377",
+      "order": 2,
+      "natural_key": "兒童及青少年精神疾病>飲食障礙：厭食症與暴食症",
+      "title": "飲食障礙：厭食症與暴食症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8340-1",
+          "source": "eating-disorders#acute-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8341",
+      "parent": "t-6377",
+      "order": 3,
+      "natural_key": "兒童及青少年精神疾病>注意力不足／過動症",
+      "title": "注意力不足／過動症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8341-1",
+          "source": "adhd#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8342",
+      "parent": "t-6377",
+      "order": 4,
+      "natural_key": "兒童及青少年精神疾病>智能不足（智能發展障礙症）",
+      "title": "智能不足（智能發展障礙症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8342-1",
+          "source": "intellectual-disability#management",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8343",
+      "parent": "t-6377",
+      "order": 5,
+      "natural_key": "兒童及青少年精神疾病>學習障礙、閱讀障礙與排泄障礙",
+      "title": "學習障礙、閱讀障礙與排泄障礙",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8343-1",
+          "source": "child-adolescent-mental-health#learning-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6377-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8344",
+      "parent": "t-6377",
+      "order": 6,
+      "natural_key": "兒童及青少年精神疾病>抽搐症（妥瑞氏症）",
+      "title": "抽搐症（妥瑞氏症）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8344-1",
+          "source": "child-adolescent-mental-health#tic-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6377-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8345",
+      "parent": "t-6377",
+      "order": 7,
+      "natural_key": "兒童及青少年精神疾病>兒童及青少年精神疾病概論與護理原則",
+      "title": "兒童及青少年精神疾病概論與護理原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8345-1",
+          "source": "child-adolescent-mental-health#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6377-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8346",
+      "parent": "t-6377",
+      "order": 8,
+      "natural_key": "兒童及青少年精神疾病>行為規範障礙症與護理原則",
+      "title": "行為規範障礙症與護理原則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8346-1",
+          "source": "child-adolescent-mental-health#conduct-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6377-5"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8347",
+      "parent": "t-6377",
+      "order": 9,
+      "natural_key": "兒童及青少年精神疾病>兒童及青少年情緒障礙症",
+      "title": "兒童及青少年情緒障礙症",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 463,
+  "version": 1,
+  "revision": "rev-463-1",
+  "status": "review",
+  "sourceDigest": "71acf1ae19a1396e00b8138306b6b7a3b7290fb12ff66194ccc508201be2acd6",
+  "intro": "463/intro.md",
+  "sections": [
+    {
+      "key": "t-6338",
+      "parent": null,
+      "order": 1,
+      "natural_key": "精神科藥物治療",
+      "title": "精神科藥物治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8228",
+      "parent": "t-6338",
+      "order": 1,
+      "natural_key": "精神科藥物治療>老人用藥評估與規則服藥的重要性",
+      "title": "老人用藥評估與規則服藥的重要性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8228-1",
+          "source": "antidepressants#nursing-education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8228-2",
+          "source": "antipsychotics#nursing-adherence",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_PC_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8229",
+      "parent": "t-6338",
+      "order": 2,
+      "natural_key": "精神科藥物治療>抗精神病藥物",
+      "title": "抗精神病藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8229-1",
+          "source": "antipsychotics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8229-2",
+          "source": "antipsychotics#eps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8229-3",
+          "source": "antipsychotics#clozapine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_006",
+        "114-1_PC_004",
+        "112-3_PC_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8230",
+      "parent": "t-6338",
+      "order": 3,
+      "natural_key": "精神科藥物治療>情緒穩定劑：鋰鹽與抗痙攣藥物",
+      "title": "情緒穩定劑：鋰鹽與抗痙攣藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8230-1",
+          "source": "mood-stabilizers#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-2",
+          "source": "mood-stabilizers#lithium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-3",
+          "source": "mood-stabilizers#lithium-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_PC_004",
+        "113-3_PC_004",
+        "112-3_PC_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8231",
+      "parent": "t-6338",
+      "order": 4,
+      "natural_key": "精神科藥物治療>抗憂鬱藥物",
+      "title": "抗憂鬱藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8231-1",
+          "source": "antidepressants#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8231-2",
+          "source": "antidepressants#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_PC_004",
+        "115-2_PC_004",
+        "114-3_PC_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8232",
+      "parent": "t-6338",
+      "order": 5,
+      "natural_key": "精神科藥物治療>抗焦慮藥物及鎮靜安眠藥物：BZD類與非BZD類",
+      "title": "抗焦慮藥物及鎮靜安眠藥物：BZD類與非BZD類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8232-1",
+          "source": "anxiolytics-hypnotics#bzd-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8232-2",
+          "source": "anxiolytics-hypnotics#non-bzd-hypnotics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_PC_006",
+        "112-2_PC_010",
+        "111-2_PC_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6339",
+      "parent": null,
+      "order": 2,
+      "natural_key": "電氣痙攣療法",
+      "title": "電氣痙攣療法",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8233",
+      "parent": "t-6339",
+      "order": 1,
+      "natural_key": "電氣痙攣療法>作用機轉與適應症",
+      "title": "作用機轉與適應症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8233-1",
+          "source": "depressive-disorder#ect",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8233-2",
+          "source": "schizophrenia#ect",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8234",
+      "parent": "t-6339",
+      "order": 2,
+      "natural_key": "電氣痙攣療法>禁忌與治療過程",
+      "title": "禁忌與治療過程",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8234-1",
+          "source": "depressive-disorder#ect",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8233-1"
+        }
+      ],
+      "practiceIds": [
+        "112-3_PC_009",
+        "112-1_PC_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8235",
+      "parent": "t-6339",
+      "order": 3,
+      "natural_key": "電氣痙攣療法>副作用及併發症",
+      "title": "副作用及併發症",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8235-1",
+          "source": "depressive-disorder#ect",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8233-1"
+        }
+      ],
+      "practiceIds": [
+        "112-1_PC_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6340",
+      "parent": null,
+      "order": 3,
+      "natural_key": "其他肌體治療",
+      "title": "其他肌體治療",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8236",
+      "parent": "t-6340",
+      "order": 1,
+      "natural_key": "其他肌體治療>光照治療法與透顱磁刺激術",
+      "title": "光照治療法與透顱磁刺激術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8236-1",
+          "source": "depressive-disorder#other-somatic-therapies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_PC_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8237",
+      "parent": "t-6340",
+      "order": 2,
+      "natural_key": "其他肌體治療>迷走神經刺激術與睡眠剝削治療法",
+      "title": "迷走神經刺激術與睡眠剝削治療法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8237-1",
+          "source": "depressive-disorder#other-somatic-therapies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8236-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8238",
+      "parent": "t-6340",
+      "order": 3,
+      "natural_key": "其他肌體治療>快速安神法與精神外科手術治療法",
+      "title": "快速安神法與精神外科手術治療法",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8238-1",
+          "source": "depressive-disorder#other-somatic-therapies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8236-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6341",
+      "parent": null,
+      "order": 4,
+      "natural_key": "護理人員的角色與功能",
+      "title": "護理人員的角色與功能",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8239",
+      "parent": "t-6341",
+      "order": 1,
+      "natural_key": "護理人員的角色與功能>藥物治療之護理過程運用",
+      "title": "藥物治療之護理過程運用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8239-1",
+          "source": "antipsychotics#nursing-monitoring",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8239-2",
+          "source": "antipsychotics#lai-technique",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_PC_016",
+        "111-2_PC_009",
+        "108-2_PC_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8240",
+      "parent": "t-6341",
+      "order": 2,
+      "natural_key": "護理人員的角色與功能>電氣痙攣療法之護理過程運用",
+      "title": "電氣痙攣療法之護理過程運用",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8240-1",
+          "source": "depressive-disorder#ect",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8233-1"
+        }
+      ],
+      "practiceIds": [
+        "111-2_PC_018",
+        "108-1_PC_007",
+        "106-2_PC_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6342",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8241",
+      "parent": "t-6342",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "115-2_PC_012",
+        "106-1_PC_004"
+      ],
+      "extensions": []
+    }
+  ]
+}

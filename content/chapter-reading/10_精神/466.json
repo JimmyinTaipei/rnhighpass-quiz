@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "subject": "10_精神",
+  "chapterId": 466,
+  "version": 1,
+  "revision": "rev-466-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6355",
+      "parent": null,
+      "order": 1,
+      "natural_key": "雙相情緒障礙症",
+      "title": "雙相情緒障礙症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6355-1",
+          "source": "bipolar-disorder#mania",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6355-2",
+          "source": "bipolar-disorder#hypomania-depression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6355-3",
+          "source": "bipolar-disorder#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6355-4",
+          "source": "bipolar-disorder#etiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6355-5",
+          "source": "bipolar-disorder#acute-mania",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8279",
+      "parent": "t-6355",
+      "order": 1,
+      "natural_key": "雙相情緒障礙症>診斷分類與診斷準則",
+      "title": "診斷分類與診斷準則",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8279-1",
+          "source": "bipolar-disorder#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6355-3"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8280",
+      "parent": "t-6355",
+      "order": 2,
+      "natural_key": "雙相情緒障礙症>病因、治療及預後",
+      "title": "病因、治療及預後",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8280-1",
+          "source": "bipolar-disorder#defense-mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8281",
+      "parent": "t-6355",
+      "order": 3,
+      "natural_key": "雙相情緒障礙症>躁症發作與輕躁症發作",
+      "title": "躁症發作與輕躁症發作",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8281-1",
+          "source": "bipolar-disorder#hypomania-depression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6355-2"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6356",
+      "parent": null,
+      "order": 2,
+      "natural_key": "鬱症與憂鬱症類障礙",
+      "title": "鬱症與憂鬱症類障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6356-1",
+          "source": "depressive-disorder#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6356-2",
+          "source": "depressive-disorder#diagnostic-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6356-3",
+          "source": "depressive-disorder#other-depressive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6356-4",
+          "source": "depressive-disorder#treatment-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8282",
+      "parent": "t-6356",
+      "order": 1,
+      "natural_key": "鬱症與憂鬱症類障礙>病因、治療及預後",
+      "title": "病因、治療及預後",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8282-1",
+          "source": "depressive-disorder#social",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8283",
+      "parent": "t-6356",
+      "order": 2,
+      "natural_key": "鬱症與憂鬱症類障礙>鬱症與持續性憂鬱症（輕鬱症）",
+      "title": "鬱症與持續性憂鬱症（輕鬱症）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8283-1",
+          "source": "depressive-disorder#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6356-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8284",
+      "parent": "t-6356",
+      "order": 3,
+      "natural_key": "鬱症與憂鬱症類障礙>侵擾性情緒失調症與經期前情緒低落症",
+      "title": "侵擾性情緒失調症與經期前情緒低落症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8284-1",
+          "source": "depressive-disorder#assessment-tools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6357",
+      "parent": null,
+      "order": 3,
+      "natural_key": "護理處置",
+      "title": "護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6357-1",
+          "source": "bipolar-disorder#nursing-environment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6357-2",
+          "source": "bipolar-disorder#nursing-physical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6357-3",
+          "source": "bipolar-disorder#nursing-activity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6357-4",
+          "source": "bipolar-disorder#nursing-communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6357-5",
+          "source": "depressive-disorder#nursing-priorities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6357-6",
+          "source": "depressive-disorder#nursing-communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6357-7",
+          "source": "depressive-disorder#nursing-family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8285",
+      "parent": "t-6357",
+      "order": 1,
+      "natural_key": "護理處置>躁症病人護理措施：環境安全、生理需求、活動安排",
+      "title": "躁症病人護理措施：環境安全、生理需求、活動安排",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8285-1",
+          "source": "bipolar-disorder#nursing-communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6357-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8286",
+      "parent": "t-6357",
+      "order": 2,
+      "natural_key": "護理處置>鬱症病人護理措施：預防自傷、心理與生理需求",
+      "title": "鬱症病人護理措施：預防自傷、心理與生理需求",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8286-1",
+          "source": "depressive-disorder#nursing-discharge",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8287",
+      "parent": "t-6357",
+      "order": 3,
+      "natural_key": "護理處置>躁症病人護理措施：溝通方式與不合宜行為處理",
+      "title": "躁症病人護理措施：溝通方式與不合宜行為處理",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8287-1",
+          "source": "bipolar-disorder#nursing-communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6357-4"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8288",
+      "parent": "t-6357",
+      "order": 4,
+      "natural_key": "護理處置>鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
+      "title": "鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8288-1",
+          "source": "depressive-disorder#nursing-discharge",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8286-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6358",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8289",
+      "parent": "t-6358",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}
