@@ -4,7 +4,9 @@
   "chapterId": 386,
   "version": 1,
   "revision": "rev-386-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "c131904d013847a9a1ec995a495bffa6e4574f18a2502051fb2c4a11178c8874",
+  "intro": "386/intro.md",
   "sections": [
     {
       "key": "t-5989",
@@ -13,43 +15,7 @@
       "natural_key": "醫療環境的控制",
       "title": "醫療環境的控制",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5989-1",
-          "source": "patient-safety-environment#comfort",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5989-2",
-          "source": "patient-safety-environment#injury-types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5989-3",
-          "source": "patient-safety-environment#falls",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5989-4",
-          "source": "patient-safety-environment#fire",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5989-5",
-          "source": "patient-safety-environment#medical-waste",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -59,18 +25,73 @@
       "order": 1,
       "natural_key": "醫療環境的控制>安全環境的維護（跌倒、火災、燙傷、觸電、給錯藥物、放射線傷害、地震、病人安全通報）",
       "title": "安全環境的維護（跌倒、火災、燙傷、觸電、給錯藥物、放射線傷害、地震、病人安全通報）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7250-1",
+          "readingItemId": "injury-types",
           "source": "patient-safety-environment#injury-types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5989-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "fall-risk",
+          "source": "patient-safety-environment#fall-risk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "fall-prevention",
+          "source": "patient-safety-environment#fall-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "restraint",
+          "source": "patient-safety-environment#restraint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "fire",
+          "source": "patient-safety-environment#fire",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "race",
+          "source": "patient-safety-environment#race",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "radiation",
+          "source": "patient-safety-environment#radiation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "earthquake",
+          "source": "patient-safety-environment#earthquake",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "110-1_FA_006",
+        "115-2_FA_001",
+        "110-2_FA_014"
+      ],
+      "extensions": [
+        "patient-safety-reporting#reporting-principles"
+      ]
     },
     {
       "key": "t-7251",
@@ -78,17 +99,21 @@
       "order": 2,
       "natural_key": "醫療環境的控制>舒適環境的維護（溫度、溼度、光線、通風、音量、布置）",
       "title": "舒適環境的維護（溫度、溼度、光線、通風、音量、布置）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7251-1",
+          "readingItemId": "comfort",
           "source": "patient-safety-environment#comfort",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5989-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_016",
+        "110-2_FA_017",
+        "112-1_FA_006"
+      ],
       "extensions": []
     },
     {
@@ -97,18 +122,24 @@
       "order": 3,
       "natural_key": "醫療環境的控制>醫療廢棄物處理",
       "title": "醫療廢棄物處理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7252-1",
+          "readingItemId": "medical-waste",
           "source": "patient-safety-environment#medical-waste",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5989-5"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "105-1_FA_003",
+        "105-2_FA_006",
+        "105-2_FA_007"
+      ],
+      "extensions": [
+        "hospital-safety-environment#medical-waste"
+      ]
     },
     {
       "key": "t-5990",
@@ -117,22 +148,7 @@
       "natural_key": "護理技術之概念",
       "title": "護理技術之概念",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5990-1",
-          "source": "nursing-process#implementation",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        },
-        {
-          "readingItemId": "t-5990-2",
-          "source": "asepsis-sterilization#medical-surgical-asepsis",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -142,17 +158,35 @@
       "order": 1,
       "natural_key": "護理技術之概念>執行護理技術需具備的知識與技能",
       "title": "執行護理技術需具備的知識與技能",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7253-1",
+          "readingItemId": "medical-surgical-asepsis",
           "source": "asepsis-sterilization#medical-surgical-asepsis",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5990-2"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "sterile-field",
+          "source": "asepsis-sterilization#sterile-field",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "hand-hygiene",
+          "source": "infection-control#hand-hygiene",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_004",
+        "107-2_FA_001",
+        "115-3_FA_040"
+      ],
       "extensions": []
     },
     {
@@ -161,8 +195,16 @@
       "order": 2,
       "natural_key": "護理技術之概念>執行護理技術的目標",
       "title": "執行護理技術的目標",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "procedure-goals",
+          "source": "nursing-process#procedure-goals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -172,8 +214,16 @@
       "order": 3,
       "natural_key": "護理技術之概念>執行護理技術的學理考量",
       "title": "執行護理技術的學理考量",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "procedure-rationale",
+          "source": "nursing-process#procedure-rationale",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -184,15 +234,7 @@
       "natural_key": "病人的環境－病人單位",
       "title": "病人的環境－病人單位",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5991-1",
-          "source": "patient-safety-environment#patient-unit",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -202,18 +244,24 @@
       "order": 1,
       "natural_key": "病人的環境－病人單位>病人單位的基本設備",
       "title": "病人單位的基本設備",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7256-1",
+          "readingItemId": "patient-unit",
           "source": "patient-safety-environment#patient-unit",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-5991-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
+      "practiceIds": [
+        "110-1_FA_002",
+        "110-2_FA_052",
+        "114-2_FA_033"
+      ],
+      "extensions": [
+        "asepsis-sterilization#terminal-disinfection"
+      ]
     },
     {
       "key": "t-7257",
@@ -221,8 +269,16 @@
       "order": 2,
       "natural_key": "病人的環境－病人單位>鋪床原則與方法",
       "title": "鋪床原則與方法",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "bedmaking",
+          "source": "patient-safety-environment#bedmaking",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },

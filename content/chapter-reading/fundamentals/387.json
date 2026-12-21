@@ -4,7 +4,9 @@
   "chapterId": 387,
   "version": 1,
   "revision": "rev-387-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "dded3992a350c8266925cc6859e0e2098b7c250c0479a41f391d62db5898f509",
+  "intro": "387/intro.md",
   "sections": [
     {
       "key": "t-5993",
@@ -15,7 +17,7 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-5993-1",
+          "readingItemId": "observation-intro",
           "source": "observation-communication#observation",
           "includeChildren": false,
           "prerequisites": [],
@@ -34,14 +36,39 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7259-1",
+          "readingItemId": "observation-types",
+          "source": "observation-communication#observation-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "observation-methods",
+          "source": "observation-communication#observation-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "symptoms-signs",
           "source": "observation-communication#symptoms-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "process-recording",
+          "source": "observation-communication#process-recording",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-2_FA_010",
+        "108-2_FA_027",
+        "108-2_FA_026"
+      ],
       "extensions": []
     },
     {
@@ -50,9 +77,19 @@
       "order": 2,
       "natural_key": "觀察>護理師於觀察之角色要點",
       "title": "護理師於觀察之角色要點",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "timing-report",
+          "source": "observation-communication#timing-report",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_FA_054"
+      ],
       "extensions": []
     },
     {
@@ -62,15 +99,7 @@
       "natural_key": "溝通",
       "title": "溝通",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5994-1",
-          "source": "observation-communication#communication",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -83,14 +112,32 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7261-1",
+          "readingItemId": "therapeutic-communication",
+          "source": "observation-communication#therapeutic-communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "therapeutic-techniques",
+          "source": "observation-communication#therapeutic-techniques",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "non-therapeutic",
           "source": "observation-communication#non-therapeutic",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_007",
+        "112-3_FA_005",
+        "114-1_FA_009"
+      ],
       "extensions": []
     },
     {
@@ -102,14 +149,25 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7262-1",
+          "readingItemId": "interview",
           "source": "observation-communication#interview",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "process-recording-ref",
+          "source": "observation-communication#process-recording",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "process-recording"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_FA_010",
+        "115-3_FA_009",
+        "106-2_FA_010"
+      ],
       "extensions": []
     },
     {
@@ -121,14 +179,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7263-1",
+          "readingItemId": "models",
           "source": "observation-communication#models",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-3_FA_009",
+        "112-2_FA_006",
+        "111-1_FA_008"
+      ],
       "extensions": []
     },
     {
@@ -140,7 +202,7 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7264-1",
+          "readingItemId": "channels",
           "source": "observation-communication#channels",
           "includeChildren": false,
           "prerequisites": [],
@@ -159,14 +221,16 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7265-1",
+          "readingItemId": "barriers",
           "source": "observation-communication#barriers",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-2_FA_007"
+      ],
       "extensions": []
     },
     {
@@ -176,15 +240,7 @@
       "natural_key": "專業性人際關係",
       "title": "專業性人際關係",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-5995-1",
-          "source": "observation-communication#professional-relationship",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -197,14 +253,18 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7266-1",
+          "readingItemId": "phases",
           "source": "observation-communication#phases",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_FA_028",
+        "105-1_FA_009",
+        "106-1_FA_010"
+      ],
       "extensions": []
     },
     {
@@ -216,14 +276,17 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7267-1",
+          "readingItemId": "vs-social",
           "source": "observation-communication#vs-social",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-1_FA_007",
+        "109-1_FA_005"
+      ],
       "extensions": []
     },
     {
@@ -235,14 +298,17 @@
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7268-1",
+          "readingItemId": "elements",
           "source": "observation-communication#elements",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_FA_009",
+        "107-2_FA_009"
+      ],
       "extensions": []
     },
     {

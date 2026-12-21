@@ -4,38 +4,31 @@
   "chapterId": 390,
   "version": 1,
   "revision": "rev-390-1",
-  "status": "draft",
+  "status": "review",
+  "sourceDigest": "4c3eff70d89a2366fb847e51c20679725b80284dc900570c74ea5c751b94a262",
   "intro": "390/intro.md",
   "sections": [
     {
-      "key": "concepts",
+      "key": "t-6006",
       "parent": null,
       "order": 1,
       "natural_key": "護理過程的基本概念",
       "title": "護理過程的基本概念",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "concepts-main",
-          "source": "nursing-process#concepts",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
-      "key": "history",
-      "parent": "concepts",
+      "key": "t-7295",
+      "parent": "t-6006",
       "order": 1,
       "natural_key": "護理過程的基本概念>護理過程發展史",
       "title": "護理過程發展史",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "history-main",
+          "readingItemId": "history",
           "source": "nursing-process#history",
           "includeChildren": false,
           "prerequisites": [],
@@ -46,15 +39,15 @@
       "extensions": []
     },
     {
-      "key": "comparison",
-      "parent": "concepts",
+      "key": "t-7296",
+      "parent": "t-6006",
       "order": 2,
       "natural_key": "護理過程的基本概念>護理過程與醫療過程的區別",
       "title": "護理過程與醫療過程的區別",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "vs-medical-main",
+          "readingItemId": "vs-medical",
           "source": "nursing-process#vs-medical",
           "includeChildren": false,
           "prerequisites": [],
@@ -65,22 +58,22 @@
       "extensions": []
     },
     {
-      "key": "features",
-      "parent": "concepts",
+      "key": "t-7294",
+      "parent": "t-6006",
       "order": 3,
       "natural_key": "護理過程的基本概念>護理過程的特點與功能",
       "title": "護理過程的特點與功能",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "problem-solving-main",
+          "readingItemId": "problem-solving",
           "source": "nursing-process#problem-solving",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
-          "readingItemId": "characteristics-main",
+          "readingItemId": "characteristics",
           "source": "nursing-process#characteristics",
           "includeChildren": false,
           "prerequisites": [],
@@ -94,7 +87,7 @@
       "extensions": []
     },
     {
-      "key": "steps",
+      "key": "t-6007",
       "parent": null,
       "order": 2,
       "natural_key": "護理過程的步驟",
@@ -105,104 +98,191 @@
       "extensions": []
     },
     {
-      "key": "assessment",
-      "parent": "steps",
+      "key": "t-7297",
+      "parent": "t-6007",
       "order": 1,
       "natural_key": "護理過程的步驟>護理評估",
       "title": "護理評估",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "assessment-main",
+          "readingItemId": "assessment",
           "source": "nursing-process#assessment",
-          "includeChildren": true,
+          "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
-        }
-      ],
-      "practiceIds": [
-        "114-3_FA_006",
-        "114-3_FA_005"
-      ],
-      "extensions": []
-    },
-    {
-      "key": "diagnosis",
-      "parent": "steps",
-      "order": 2,
-      "natural_key": "護理過程的步驟>護理診斷",
-      "title": "護理診斷",
-      "coverage": "primary",
-      "items": [
+        },
         {
-          "readingItemId": "diagnosis-main",
-          "source": "nursing-process#diagnosis",
-          "includeChildren": true,
+          "readingItemId": "data-types",
+          "source": "nursing-process#data-types",
+          "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
-        }
-      ],
-      "practiceIds": [
-        "112-3_FA_007",
-        "112-1_FA_014"
-      ],
-      "extensions": []
-    },
-    {
-      "key": "planning",
-      "parent": "steps",
-      "order": 3,
-      "natural_key": "護理過程的步驟>護理計畫",
-      "title": "護理計畫",
-      "coverage": "primary",
-      "items": [
+        },
         {
-          "readingItemId": "planning-main",
-          "source": "nursing-process#planning",
-          "includeChildren": true,
+          "readingItemId": "data-sources",
+          "source": "nursing-process#data-sources",
+          "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
-        }
-      ],
-      "practiceIds": [
-        "115-1_FA_009",
-        "115-3_FA_008",
-        "114-3_FA_008"
-      ],
-      "extensions": []
-    },
-    {
-      "key": "implementation",
-      "parent": "steps",
-      "order": 4,
-      "natural_key": "護理過程的步驟>護理執行",
-      "title": "護理執行",
-      "coverage": "primary",
-      "items": [
+        },
         {
-          "readingItemId": "implementation-main",
-          "source": "nursing-process#implementation",
+          "readingItemId": "data-collection",
+          "source": "nursing-process#data-collection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "frameworks",
+          "source": "nursing-process#frameworks",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
       "practiceIds": [
-        "114-1_FA_007",
-        "112-3_FA_006"
+        "114-3_FA_006",
+        "113-1_FA_006",
+        "109-2_FA_019"
       ],
       "extensions": []
     },
     {
-      "key": "evaluation",
-      "parent": "steps",
+      "key": "t-7298",
+      "parent": "t-6007",
+      "order": 2,
+      "natural_key": "護理過程的步驟>護理診斷",
+      "title": "護理診斷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "diagnosis",
+          "source": "nursing-process#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "pes",
+          "source": "nursing-process#pes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "diagnosis-types",
+          "source": "nursing-process#diagnosis-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "writing",
+          "source": "nursing-process#writing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_FA_007",
+        "109-2_FA_018",
+        "112-1_FA_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7299",
+      "parent": "t-6007",
+      "order": 3,
+      "natural_key": "護理過程的步驟>護理計畫",
+      "title": "護理計畫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "planning",
+          "source": "nursing-process#planning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "priority",
+          "source": "nursing-process#priority",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "goal-types",
+          "source": "nursing-process#goal-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "outcome-criteria",
+          "source": "nursing-process#outcome-criteria",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "interventions",
+          "source": "nursing-process#interventions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_FA_010",
+        "113-2_FA_008",
+        "113-1_FA_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7301",
+      "parent": "t-6007",
+      "order": 4,
+      "natural_key": "護理過程的步驟>護理執行",
+      "title": "護理執行",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "implementation",
+          "source": "nursing-process#implementation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "interventions-ref",
+          "source": "nursing-process#interventions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "interventions"
+        }
+      ],
+      "practiceIds": [
+        "112-3_FA_006",
+        "112-2_FA_014",
+        "108-2_FA_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7300",
+      "parent": "t-6007",
       "order": 5,
       "natural_key": "護理過程的步驟>護理評值",
       "title": "護理評值",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "evaluation-main",
+          "readingItemId": "evaluation",
           "source": "nursing-process#evaluation",
           "includeChildren": false,
           "prerequisites": [],
@@ -210,13 +290,14 @@
         }
       ],
       "practiceIds": [
-        "113-1_FA_007",
+        "106-1_FA_009",
+        "108-1_FA_015",
         "111-2_FA_014"
       ],
       "extensions": []
     },
     {
-      "key": "records",
+      "key": "t-6008",
       "parent": null,
       "order": 3,
       "natural_key": "護理計畫表單與記錄範例",
@@ -227,22 +308,22 @@
       "extensions": []
     },
     {
-      "key": "forms",
-      "parent": "records",
+      "key": "t-7302",
+      "parent": "t-6008",
       "order": 1,
       "natural_key": "護理計畫表單與記錄範例>護理計畫表單與記錄範例",
       "title": "護理計畫表單與記錄範例",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "care-plan-form-main",
+          "readingItemId": "care-plan-form",
           "source": "nursing-process#care-plan-form",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
-          "readingItemId": "soapier-main",
+          "readingItemId": "soapier",
           "source": "documentation-orders#soapier",
           "includeChildren": false,
           "prerequisites": [],
