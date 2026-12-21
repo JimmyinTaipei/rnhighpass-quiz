@@ -1,0 +1,5 @@
+- 腦下垂體與性腺激素：尿崩症首選 desmopressin、肢端肥大症用 octreotide，含雌激素避孕藥禁用於 35 歲以上吸菸女性
+- {{corticosteroids#summary|長期副作用：}}
+- 甲狀腺用藥：甲亢用 methimazole 或 PTU（孕期前三月選 PTU），levothyroxine 須早上空腹與鈣鐵間隔服用
+- {{insulin#summary|護理重點：}}
+- 骨鈣代謝與低血糖處置：雙磷酸鹽早上空腹直立 30 分鐘、teriparatide 每日皮下注射，意識不清低血糖用靜脈葡萄糖或升糖素

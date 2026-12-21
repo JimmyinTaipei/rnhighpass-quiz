@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 359,
+  "version": 1,
+  "revision": "rev-359-1",
+  "status": "review",
+  "intro": "359/intro.md",
+  "sections": [
+    {
+      "key": "t-5860",
+      "parent": null,
+      "order": 1,
+      "natural_key": "中樞神經興奮劑",
+      "title": "中樞神經興奮劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6933",
+      "parent": "t-5860",
+      "order": 1,
+      "natural_key": "中樞神經興奮劑>大腦興奮劑",
+      "title": "大腦興奮劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6933-1",
+          "source": "cns-stimulants#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6933-2",
+          "source": "cns-stimulants#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6933-3",
+          "source": "cns-stimulants#indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_050",
+        "110-2_BM_062",
+        "113-2_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6934",
+      "parent": "t-5860",
+      "order": 2,
+      "natural_key": "中樞神經興奮劑>脊髓興奮劑",
+      "title": "脊髓興奮劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6934-1",
+          "source": "cns-stimulants#spinal-stimulants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6935",
+      "parent": "t-5860",
+      "order": 3,
+      "natural_key": "中樞神經興奮劑>延腦興奮劑",
+      "title": "延腦興奮劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6935-1",
+          "source": "cns-stimulants#medullary-stimulants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5861",
+      "parent": null,
+      "order": 2,
+      "natural_key": "鎮靜安眠藥",
+      "title": "鎮靜安眠藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6936",
+      "parent": "t-5861",
+      "order": 1,
+      "natural_key": "鎮靜安眠藥>Benzodiazepine類藥物",
+      "title": "Benzodiazepine類藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6936-1",
+          "source": "anxiolytics-hypnotics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6936-2",
+          "source": "anxiolytics-hypnotics#bzd-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_054",
+        "107-1_BM_051",
+        "108-1_BM_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6937",
+      "parent": "t-5861",
+      "order": 2,
+      "natural_key": "鎮靜安眠藥>其他鎮靜安眠藥",
+      "title": "其他鎮靜安眠藥",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6937-1",
+          "source": "anxiolytics-hypnotics#non-bzd-hypnotics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_057",
+        "113-3_BM_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6938",
+      "parent": "t-5861",
+      "order": 3,
+      "natural_key": "鎮靜安眠藥>巴比妥酸鹽類藥物",
+      "title": "巴比妥酸鹽類藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6938-1",
+          "source": "anxiolytics-hypnotics#barbiturates",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_032",
+        "107-1_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5862",
+      "parent": null,
+      "order": 3,
+      "natural_key": "抗癲癇藥物",
+      "title": "抗癲癇藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6939",
+      "parent": "t-5862",
+      "order": 1,
+      "natural_key": "抗癲癇藥物>抗癲癇藥物",
+      "title": "抗癲癇藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6939-1",
+          "source": "antiepileptics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6939-2",
+          "source": "antiepileptics#phenytoin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6939-3",
+          "source": "antiepileptics#other-agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6939-4",
+          "source": "antiepileptics#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_052",
+        "110-1_BM_056",
+        "111-2_BM_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5863",
+      "parent": null,
+      "order": 4,
+      "natural_key": "神經退化性疾病治療藥物",
+      "title": "神經退化性疾病治療藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6940",
+      "parent": "t-5863",
+      "order": 1,
+      "natural_key": "神經退化性疾病治療藥物>帕金森氏症治療藥物",
+      "title": "帕金森氏症治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6940-1",
+          "source": "antiparkinson-drugs#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6940-2",
+          "source": "antiparkinson-drugs#levodopa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6940-3",
+          "source": "antiparkinson-drugs#other-agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_053",
+        "111-1_BM_056",
+        "115-3_BM_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6941",
+      "parent": "t-5863",
+      "order": 2,
+      "natural_key": "神經退化性疾病治療藥物>阿茲海默症治療藥物",
+      "title": "阿茲海默症治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6941-1",
+          "source": "anti-dementia-drugs#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6941-2",
+          "source": "anti-dementia-drugs#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_052",
+        "106-2_makeup_BM_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6942",
+      "parent": "t-5863",
+      "order": 3,
+      "natural_key": "神經退化性疾病治療藥物>肌萎縮性脊髓側索硬化症治療藥物",
+      "title": "肌萎縮性脊髓側索硬化症治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6942-1",
+          "source": "antiparkinson-drugs#other-neurodegenerative",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_061"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5864",
+      "parent": null,
+      "order": 5,
+      "natural_key": "精神科治療藥物",
+      "title": "精神科治療藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6943",
+      "parent": "t-5864",
+      "order": 1,
+      "natural_key": "精神科治療藥物>精神科用藥總論與特殊族群比較",
+      "title": "精神科用藥總論與特殊族群比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6943-1",
+          "source": "neurotransmitters-psychiatry#dopamine-pathways",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6943-2",
+          "source": "neurotransmitters-psychiatry#receptor-side-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_PC_005",
+        "111-2_PC_009",
+        "113-3_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6944",
+      "parent": "t-5864",
+      "order": 2,
+      "natural_key": "精神科治療藥物>抗憂鬱劑",
+      "title": "抗憂鬱劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6944-1",
+          "source": "antidepressants#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6944-2",
+          "source": "antidepressants#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6944-3",
+          "source": "antidepressants#nursing-education",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_053",
+        "115-2_BM_034",
+        "110-2_BM_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6945",
+      "parent": "t-5864",
+      "order": 3,
+      "natural_key": "精神科治療藥物>抗精神病藥物",
+      "title": "抗精神病藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6945-1",
+          "source": "antipsychotics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6945-2",
+          "source": "antipsychotics#fga",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6945-3",
+          "source": "antipsychotics#sga",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6945-4",
+          "source": "antipsychotics#eps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_052",
+        "107-2_BM_050",
+        "115-2_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6946",
+      "parent": "t-5864",
+      "order": 4,
+      "natural_key": "精神科治療藥物>情緒安定劑（抗躁鬱症藥物）",
+      "title": "情緒安定劑（抗躁鬱症藥物）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6946-1",
+          "source": "mood-stabilizers#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6946-2",
+          "source": "mood-stabilizers#lithium-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_033",
+        "114-2_PC_004",
+        "113-3_PC_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6947",
+      "parent": "t-5864",
+      "order": 5,
+      "natural_key": "精神科治療藥物>抗焦慮藥物",
+      "title": "抗焦慮藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6947-1",
+          "source": "anxiolytics-hypnotics#other-anxiolytics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_052",
+        "107-1_BM_053",
+        "111-1_BM_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5865",
+      "parent": null,
+      "order": 6,
+      "natural_key": "其他中樞神經作用藥物",
+      "title": "其他中樞神經作用藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6948",
+      "parent": "t-5865",
+      "order": 1,
+      "natural_key": "其他中樞神經作用藥物>酒精類藥物",
+      "title": "酒精類藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6948-1",
+          "source": "alcohol-use-disorder#pharmacology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6948-2",
+          "source": "alcohol-use-disorder#withdrawal-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_PC_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6949",
+      "parent": "t-5865",
+      "order": 2,
+      "natural_key": "其他中樞神經作用藥物>中樞神經迷幻劑",
+      "title": "中樞神經迷幻劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6949-1",
+          "source": "substance-use-disorders#hallucinogens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_051",
+        "106-2_makeup_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5866",
+      "parent": null,
+      "order": 7,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6950",
+      "parent": "t-5866",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "1e183338d9813bd0b0b2b092167fafad580c175f5c4afa50e5db218d96eb5d36"
+}

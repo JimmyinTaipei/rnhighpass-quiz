@@ -1,83 +1,64 @@
-# 03_藥理 共 13 章，候選缺口 32 節
+# 03_藥理 共 13 章，候選缺口 0 節
 
 自動重建，統計現稿 pending，未建章按骨架初篩。題數按本節收題，父節含子節，勿重加。零缺口仍須逐段審讀。
 
 ## Ch01 藥理學總論與藥物動力/藥效學（357）
 
-37 題，無審閱單對照，候選缺口 1 節
+37 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 藥物法規與重要名詞解說>藥物法規與重要名詞解說 | 0＋1 | `medication-administration-principles#drug-effects` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「藥物法規與重要名詞解說」現稿已排入 `medication-administration-principles#drug-effects`、`medication-administration-principles#high-alert-controlled`，二審複核
 
 ## Ch02 自主神經系統藥物（358）
 
-88 題，無審閱單對照，候選缺口 3 節
-
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 腎上腺素性神經藥物>腎上腺素性神經元阻斷劑 | 0＋0 | `hypertension#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 神經肌阻斷劑>直接作用性骨骼肌鬆弛劑 | 0＋0 | `cholinergic-drugs#overview` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 神經肌阻斷劑>中樞作用性肌肉鬆弛劑 | 0＋0 | `cholinergic-drugs#overview` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+88 題，無審閱單對照，候選缺口 0 節
 
 ## Ch03 中樞神經與精神科藥物（359）
 
-152 題，無審閱單對照，候選缺口 2 節
-
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 中樞神經興奮劑>脊髓興奮劑 | 0＋0 | `adhd#manifestations` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 中樞神經興奮劑>延腦興奮劑 | 0＋0 | `adhd#manifestations` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+152 題，無審閱單對照，候選缺口 0 節
 
 ## Ch04 止痛藥與麻醉藥物（360）
 
-107 題，無審閱單對照，候選缺口 2 節
+107 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 成癮性鎮痛劑（麻醉性鎮痛劑）>麻醉性鎮痛劑拮抗劑 | 0＋2 | `pain-management#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 頭痛用藥>偏頭痛急性治療藥物 | 1＋0 | `cranial-nerve-spine-disorders#headache` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「麻醉性鎮痛劑拮抗劑」現稿已排入 `addiction-treatment-drugs#antagonists`，二審複核
+
+原補強候選「偏頭痛急性治療藥物」現稿已排入 `antihistamines-autacoids#serotonin-drugs`，二審複核
 
 ## Ch05 自泌素、抗過敏與呼吸系統藥物（361）
 
-71 題，無審閱單對照，候選缺口 3 節
+71 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 自泌素>血清胺（5-HT）相關藥物 | 3＋1 | `antihistamines-autacoids#histamine` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 自泌素>慢動素與血管收縮素 | 0＋0 | `antihistamines-autacoids#histamine` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他呼吸系統用藥>祛痰藥物 | 0＋0 | `asthma-drugs#overview` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「血清胺（5-HT）相關藥物」現稿已排入 `antihistamines-autacoids#serotonin-drugs`，二審複核
+
+原補強候選「慢動素與血管收縮素」現稿已排入 `antihistamines-autacoids#bradykinin`、`blood-pressure-regulation#raas`，二審複核
+
+原補強候選「祛痰藥物」現稿已排入 `asthma-drugs#cough-drugs`，二審複核
 
 ## Ch06 消化系統藥物（362）
 
-54 題，無審閱單對照，候選缺口 3 節
-
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 腸胃蠕動與嘔吐相關藥物>催吐藥 | 0＋0 | `gi-drugs#acid-secretion` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他消化系統用藥>消化劑 | 0＋0 | `gi-drugs#acid-secretion` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他消化系統用藥>減重藥物 | 0＋0 | `gi-drugs#acid-secretion` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+54 題，無審閱單對照，候選缺口 0 節
 
 ## Ch07 泌尿系統與利尿劑（363）
 
-42 題，無審閱單對照，候選缺口 4 節
+42 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 利尿劑>Thiazide類利尿劑 | 1＋1 | `hypertension#drug-classes` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 利尿劑>碳酸酐酶抑制劑 | 0＋1 | `eye-disorders#glaucoma` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 男性泌尿生殖系統用藥>勃起障礙治療藥物 | 0＋1 | `urologic-disorders#erectile-dysfunction` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 男性泌尿生殖系統用藥>良性前列腺肥大治療藥物 | 0＋0 | `male-reproductive-system#testis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「Thiazide類利尿劑」現稿已排入 `thiazide-diuretics#mechanism`、`thiazide-diuretics#agents`、`thiazide-diuretics#adverse-effects`，二審複核
+
+原補強候選「碳酸酐酶抑制劑」現稿已排入 `cholinergic-drugs#glaucoma-drugs`，二審複核
+
+原補強候選「勃起障礙治療藥物」現稿已排入 `urologic-disorders#erectile-dysfunction`、`antihistamines-autacoids#prostaglandin-drugs`，二審複核
+
+原補強候選「良性前列腺肥大治療藥物」現稿已排入 `urologic-disorders#bph-treatment`、`alpha-blockers#agents`、`sex-hormones#androgens`，二審複核
 
 ## Ch08 心血管藥物（364）
 
-121 題，無審閱單對照，候選缺口 3 節
+121 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 抗心律不整藥物>第IV類：鈣離子通道阻斷劑 | 0＋0 | `arrhythmias#reading` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 抗心絞痛藥物>鈣離子通道阻斷劑 | 0＋0 | `coronary-artery-disease#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 抗心絞痛藥物>冠狀動脈擴張劑與鉀離子通道活化劑 | 0＋0 | `coronary-artery-disease#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「第IV類：鈣離子通道阻斷劑」現稿已排入 `calcium-channel-blockers#non-dhp`、`antiarrhythmics#mechanism`，二審複核
+
+原補強候選「鈣離子通道阻斷劑」現稿已排入 `calcium-channel-blockers#indications`、`calcium-channel-blockers#mechanism`，二審複核
+
+原補強候選「冠狀動脈擴張劑與鉀離子通道活化劑」現稿已排入 `nitrates#coronary-vasodilators`，二審複核
 
 ## Ch09 血液系統藥物（365）
 
@@ -85,39 +66,36 @@
 
 ## Ch10 內分泌與新陳代謝藥物（366）
 
-141 題，無審閱單對照，候選缺口 2 節
+141 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 糖尿病用藥>低血糖處置藥物 | 1＋0 | `diabetes#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 骨鈣代謝相關藥物>副甲狀腺素 | 0＋1 | `parathyroid-disorders#hypo-nursing` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「低血糖處置藥物」現稿已排入 `diabetes#hypoglycemia`、`insulin#nursing`，二審複核
+
+原補強候選「副甲狀腺素」現稿已排入 `bone-calcium-drugs#anabolic`、`parathyroid-disorders#hypo-nursing`，二審複核
 
 ## Ch11 抗細菌藥物與抗感染藥（367）
 
-129 題，無審閱單對照，候選缺口 3 節
+129 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 抗生素類藥物>頭孢菌素類（Cephalosporins） | 0＋0 | `aminoglycosides#mechanism` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 抗結核病與抗痲瘋病藥物>抗痲瘋病（漢生病）藥物 | 0＋1 | `gram-positive-bacteria#mycobacterium-leprae` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 消毒劑和防腐劑>消毒劑和防腐劑 | 0＋1 | `asepsis-sterilization#medical-surgical-asepsis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「頭孢菌素類（Cephalosporins）」現稿已排入 `beta-lactams#cephalosporins`，二審複核
+
+原補強候選「抗痲瘋病（漢生病）藥物」現稿已排入 `antituberculars#leprosy-drugs`、`gram-positive-bacteria#mycobacterium-leprae`，二審複核
+
+原補強候選「消毒劑和防腐劑」現稿已排入 `asepsis-sterilization#chemical-disinfectants`，二審複核
 
 ## Ch12 癌症藥物與免疫製劑（368）
 
-95 題，無審閱單對照，候選缺口 4 節
+95 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 治療腫瘤藥物>放射性同位素與其他抗癌藥物 | 1＋1 | `bone-calcium-drugs#bisphosphonates` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 治療腫瘤藥物>化學治療給藥安全與外滲處理 | 0＋9 | `pediatric-cancers#nursing` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 治療腫瘤藥物>抗生素類抗癌藥物 | 2＋0 | `cancer#epidemiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 治療腫瘤藥物>免疫檢查點抑制劑 | 0＋0 | `cancer#epidemiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「放射性同位素與其他抗癌藥物」現稿已排入 `antineoplastics#other-agents`、`antineoplastics#protectants`，二審複核
+
+原補強候選「化學治療給藥安全與外滲處理」現稿已排入 `antineoplastics#routes`、`antineoplastics#preparation`、`antineoplastics#ppe`、`antineoplastics#administration`、`antineoplastics#waste-spill`、`antineoplastics#vesicants`、`antineoplastics#extravasation-prevention`、`antineoplastics#extravasation-signs`、`antineoplastics#extravasation-management`，二審複核
+
+原補強候選「抗生素類抗癌藥物」現稿已排入 `antineoplastics#antitumor-antibiotics`，二審複核
+
+原補強候選「免疫檢查點抑制劑」現稿已排入 `antineoplastics#immunotherapy`，二審複核
 
 ## Ch13 毒理學、成癮藥物與生物製劑（369）
 
-65 題，無審閱單對照，候選缺口 2 節
+65 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 重金屬中毒及其螯合劑>鎘、砷、銅中毒 | 0＋0 | `antidotes#general-management` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 重金屬中毒及其螯合劑>汞中毒 | 0＋0 | `antidotes#general-management` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「鎘、砷、銅中毒」現稿已排入 `antidotes#cadmium-arsenic-copper`，二審複核

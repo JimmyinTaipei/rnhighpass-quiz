@@ -1,0 +1,5 @@
+- {{potassium-sparing-diuretics#summary|作用在集尿管：}}
+- {{loop-diuretics#summary|抑制亨利氏環上升支粗段}}
+- {{thiazide-diuretics#summary|抑制遠曲小管}}
+- {{thiazide-diuretics#summary|電解質「三低一高」：}}
+- {{potassium-sparing-diuretics#summary|最重要副作用：}}

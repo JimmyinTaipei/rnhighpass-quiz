@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 363,
+  "version": 1,
+  "revision": "rev-363-1",
+  "status": "review",
+  "intro": "363/intro.md",
+  "sections": [
+    {
+      "key": "t-5882",
+      "parent": null,
+      "order": 1,
+      "natural_key": "利尿劑",
+      "title": "利尿劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6995",
+      "parent": "t-5882",
+      "order": 1,
+      "natural_key": "利尿劑>保鉀型利尿劑",
+      "title": "保鉀型利尿劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6995-1",
+          "source": "potassium-sparing-diuretics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6995-2",
+          "source": "potassium-sparing-diuretics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6995-3",
+          "source": "potassium-sparing-diuretics#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_058",
+        "107-2_BM_060",
+        "114-3_BM_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6996",
+      "parent": "t-5882",
+      "order": 2,
+      "natural_key": "利尿劑>高效能利尿劑（亨利氏環利尿劑）",
+      "title": "高效能利尿劑（亨利氏環利尿劑）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6996-1",
+          "source": "loop-diuretics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6996-2",
+          "source": "loop-diuretics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6996-3",
+          "source": "loop-diuretics#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_059",
+        "113-2_BM_035",
+        "114-2_BM_037"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6997",
+      "parent": "t-5882",
+      "order": 3,
+      "natural_key": "利尿劑>滲透性利尿劑",
+      "title": "滲透性利尿劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6997-1",
+          "source": "increased-icp#drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_059",
+        "107-1_MS_004",
+        "112-1_MS_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6998",
+      "parent": "t-5882",
+      "order": 4,
+      "natural_key": "利尿劑>Thiazide類利尿劑",
+      "title": "Thiazide類利尿劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6998-1",
+          "source": "thiazide-diuretics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6998-2",
+          "source": "thiazide-diuretics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6998-3",
+          "source": "thiazide-diuretics#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_056",
+        "115-2_BM_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6999",
+      "parent": "t-5882",
+      "order": 5,
+      "natural_key": "利尿劑>碳酸酐酶抑制劑",
+      "title": "碳酸酐酶抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6999-1",
+          "source": "cholinergic-drugs#glaucoma-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_MS_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5883",
+      "parent": null,
+      "order": 2,
+      "natural_key": "男性泌尿生殖系統用藥",
+      "title": "男性泌尿生殖系統用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7000",
+      "parent": "t-5883",
+      "order": 1,
+      "natural_key": "男性泌尿生殖系統用藥>勃起障礙治療藥物",
+      "title": "勃起障礙治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7000-1",
+          "source": "urologic-disorders#erectile-dysfunction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7000-2",
+          "source": "antihistamines-autacoids#prostaglandin-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7001",
+      "parent": "t-5883",
+      "order": 2,
+      "natural_key": "男性泌尿生殖系統用藥>良性前列腺肥大治療藥物",
+      "title": "良性前列腺肥大治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7001-1",
+          "source": "urologic-disorders#bph-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7001-2",
+          "source": "alpha-blockers#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7001-3",
+          "source": "sex-hormones#androgens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5884",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7002",
+      "parent": "t-5884",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "7a2999a5ebfc0606934bb4ed5a35e24d7a5fd4e296e72e2c6be6b121f6aab18b"
+}

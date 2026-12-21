@@ -240,6 +240,41 @@ references:
 
 ::questions{ids="115-3_BM_001,112-1_BM_031,107-1_BM_050,107-2_BM_070"}
 
+## 直接作用性骨骼肌鬆弛劑 {#direct-skeletal-muscle-relaxants}
+
+與阻斷神經肌肉接合處受體的周邊阻斷劑不同，**直接作用性骨骼肌鬆弛劑**直接作用於骨骼肌細胞內部，抑制興奮—收縮偶聯
+
+- **代表藥物**：**Dantrolene**
+- **作用機轉**：阻斷肌漿網的 ryanodine 受體(RyR1)，抑制鈣離子釋放至肌漿，進而減弱骨骼肌收縮
+- **臨床用途**
+  1. **惡性高熱**(malignant hyperthermia)之緊急治療與高風險病人術前預防（見 [[anesthetics#inhaled]] 與 [[cholinergic-drugs#neuromuscular-blockers]]）
+  2. 抗精神病藥物惡性症候群(NMS)之輔助處置（見 [[antipsychotics#nms]]）
+  3. 上運動神經元病變（如中風、脊髓損傷、多發性硬化症、腦性麻痺）引起之嚴重慢性痙攣
+- **黑框警語與不良反應**
+  1. **嚴重肝毒性**：可能發生致命性或非致命性肝炎，須避免非核准適應症使用，長期口服需追蹤肝功能
+  2. 肌肉無力、嗜睡、頭暈、腹瀉、噁心
+- **靜脈給藥注意**：急性惡性高熱須搭配停用誘發麻醉藥、100% 給氧、積極降溫與矯正酸中毒及高血鉀
+
+## 中樞作用性肌肉鬆弛劑 {#central-muscle-relaxants}
+
+**中樞作用性肌肉鬆弛劑**作用於腦幹或脊髓，抑制異常運動神經元反射以緩解肌肉痙攣，臨床依適應症分為**抗痙縮藥**（慢性上運動神經元病變）與**解痙藥**（急性肌肉骨骼疼痛短期輔助）
+
+:::table{#kb-cholinergic-drugs-central-muscle-relaxants title="膽鹼性與抗膽鹼藥物｜中樞作用性肌肉鬆弛劑：藥物／分類與機轉／臨床用途與重點風險"}
+
+| 藥物 | 分類與機轉 | 臨床用途與重點風險 |
+|---|---|---|
+| **Baclofen** | 抗痙縮藥；GABA-B 受體致效劑，抑制脊髓單／多突觸反射 | 多發性硬化症、脊髓損傷痙攣（見 [[spinal-cord-injury]]、[[neuromuscular-demyelinating]]）；主要經腎排除，腎功能不良須調量；**突然停藥可引發危及生命的戒斷症候群**（高燒、意識改變、反彈性痙攣、抽搐） |
+| **Tizanidine** | 抗痙縮藥；中樞 α2 腎上腺素受體致效劑，增強突觸前抑制 | 中風、多發性硬化症、脊髓損傷痙攣；注意嗜睡、低血壓、心搏過緩及**肝毒性**（須追蹤肝功能）；避免與強效 CYP1A2 抑制劑（如 fluvoxamine、ciprofloxacin）併用 |
+| **Diazepam** | 抗痙縮藥；增強 GABA-A 氯離子通道（見 [[anxiolytics-hypnotics]]） | 脊髓損傷痙攣、破傷風及急性肌肉痙攣；注意鎮靜、依賴與呼吸抑制 |
+| **Cyclobenzaprine** | 解痙藥；結構類似三環抗憂鬱藥(TCA)，主要作用於腦幹減弱運動活性 | 急性疼痛性肌肉骨骼痙攣之短期輔助（一般 2–3 週）；具**抗膽鹼副作用**（口乾、嗜睡、視力模糊、尿滯留），不可與單胺氧化酶抑制劑(MAOI)併用（見 [[antidepressants]]） |
+
+:::
+
+- **共同安全與護理重點**
+  1. 幾乎皆會造成**中樞神經抑制**（嗜睡、頭暈），應避免開車、操作機械與併用酒精或鴉片類（見 [[opioids]]）
+  2. **高齡者**跌倒、譫妄與姿勢性低血壓風險較高，應謹慎評估使用
+  3. 長期使用 **baclofen**（含鞘內輸注幫浦）者**不可突然停藥**，須依醫囑逐步減量
+
 ## 綜合考題 {#questions}
 
 ::questions{keyword="(atropine|scopolamine|pilocarpine|bethanechol|neostigmine|pyridostigmine|Mestinon|physostigmine|有機磷|巴拉松|PAM|pralidoxime|抗膽鹼|膽鹼性危象|膽鹼激性危象|succinylcholine|神經肌肉阻斷)" limit="8"}

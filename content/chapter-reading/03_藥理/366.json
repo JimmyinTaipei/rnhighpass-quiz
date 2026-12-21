@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 366,
+  "version": 1,
+  "revision": "rev-366-1",
+  "status": "review",
+  "intro": "366/intro.md",
+  "sections": [
+    {
+      "key": "t-5896",
+      "parent": null,
+      "order": 1,
+      "natural_key": "腦下垂體激素相關藥物",
+      "title": "腦下垂體激素相關藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7031",
+      "parent": "t-5896",
+      "order": 1,
+      "natural_key": "腦下垂體激素相關藥物>腦下垂體激素相關藥物",
+      "title": "腦下垂體激素相關藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7031-1",
+          "source": "pituitary-hormones#growth-hormone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7031-2",
+          "source": "pituitary-hormones#dopamine-agonists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7031-3",
+          "source": "pituitary-hormones#adh-analogues",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7031-4",
+          "source": "pituitary-hormones#oxytocin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7031-5",
+          "source": "pituitary-hormones#other-uterotonics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7031-6",
+          "source": "pituitary-hormones#gonadotropins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_039",
+        "112-1_BM_039",
+        "111-1_BM_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5897",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腎上腺皮質類固醇及其抑制劑",
+      "title": "腎上腺皮質類固醇及其抑制劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7032",
+      "parent": "t-5897",
+      "order": 1,
+      "natural_key": "腎上腺皮質類固醇及其抑制劑>腎上腺皮質類固醇",
+      "title": "腎上腺皮質類固醇",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7032-1",
+          "source": "corticosteroids#actions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7032-2",
+          "source": "corticosteroids#potency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7032-3",
+          "source": "corticosteroids#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7032-4",
+          "source": "corticosteroids#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_039",
+        "114-2_BM_039",
+        "113-2_BM_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7033",
+      "parent": "t-5897",
+      "order": 2,
+      "natural_key": "腎上腺皮質類固醇及其抑制劑>腎上腺皮質類固醇抑制劑",
+      "title": "腎上腺皮質類固醇抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7033-1",
+          "source": "corticosteroids#inhibitors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_039",
+        "107-2_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5898",
+      "parent": null,
+      "order": 3,
+      "natural_key": "甲狀腺相關藥物",
+      "title": "甲狀腺相關藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7034",
+      "parent": "t-5898",
+      "order": 1,
+      "natural_key": "甲狀腺相關藥物>甲狀腺機能亢進治療劑",
+      "title": "甲狀腺機能亢進治療劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7034-1",
+          "source": "thyroid-drugs#thionamides",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7034-2",
+          "source": "thyroid-drugs#iodides",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7034-3",
+          "source": "thyroid-drugs#radioactive-iodine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7034-4",
+          "source": "thyroid-drugs#beta-blockers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_038",
+        "106-2_BM_061",
+        "106-2_makeup_BM_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7035",
+      "parent": "t-5898",
+      "order": 2,
+      "natural_key": "甲狀腺相關藥物>甲狀腺激素",
+      "title": "甲狀腺激素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7035-1",
+          "source": "thyroid-drugs#levothyroxine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_038",
+        "115-2_OP_046",
+        "111-1_MS_073"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5899",
+      "parent": null,
+      "order": 4,
+      "natural_key": "性激素及相關藥物",
+      "title": "性激素及相關藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7036",
+      "parent": "t-5899",
+      "order": 1,
+      "natural_key": "性激素及相關藥物>性激素及相關藥物",
+      "title": "性激素及相關藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7036-1",
+          "source": "sex-hormones#estrogen-progestin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-2",
+          "source": "sex-hormones#contraceptive-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-3",
+          "source": "sex-hormones#contraceptive-contraindications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-4",
+          "source": "sex-hormones#emergency-contraception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-5",
+          "source": "sex-hormones#hormone-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-6",
+          "source": "sex-hormones#serm",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-7",
+          "source": "sex-hormones#androgens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7036-8",
+          "source": "sex-hormones#infertility",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_038",
+        "112-2_BM_038",
+        "110-2_BM_052"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5900",
+      "parent": null,
+      "order": 5,
+      "natural_key": "糖尿病用藥",
+      "title": "糖尿病用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7037",
+      "parent": "t-5900",
+      "order": 1,
+      "natural_key": "糖尿病用藥>口服降血糖藥物總論與比較",
+      "title": "口服降血糖藥物總論與比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7037-1",
+          "source": "diabetes#drug-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_BM_038",
+        "106-1_BM_062",
+        "109-1_MS_067"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7038",
+      "parent": "t-5900",
+      "order": 2,
+      "natural_key": "糖尿病用藥>胰島素製劑",
+      "title": "胰島素製劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7038-1",
+          "source": "insulin#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7038-2",
+          "source": "insulin#mixing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7038-3",
+          "source": "insulin#injection-sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7038-4",
+          "source": "insulin#storage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7038-5",
+          "source": "insulin#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_OP_044",
+        "115-3_MS_030",
+        "114-1_MS_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7039",
+      "parent": "t-5900",
+      "order": 3,
+      "natural_key": "糖尿病用藥>刺激胰島素分泌藥物",
+      "title": "刺激胰島素分泌藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7039-1",
+          "source": "sulfonylureas#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7039-2",
+          "source": "sulfonylureas#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7039-3",
+          "source": "meglitinides#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_051",
+        "112-1_MS_067",
+        "106-2_makeup_MS_068"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7040",
+      "parent": "t-5900",
+      "order": 4,
+      "natural_key": "糖尿病用藥>胰島素增敏劑",
+      "title": "胰島素增敏劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7040-1",
+          "source": "metformin#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7040-2",
+          "source": "metformin#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7040-3",
+          "source": "tzd#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7040-4",
+          "source": "tzd#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_033",
+        "109-2_BM_051",
+        "113-1_MS_044"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7041",
+      "parent": "t-5900",
+      "order": 5,
+      "natural_key": "糖尿病用藥>第二型鈉葡萄糖轉運蛋白抑制劑（SGLT2抑制劑）",
+      "title": "第二型鈉葡萄糖轉運蛋白抑制劑（SGLT2抑制劑）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7041-1",
+          "source": "sglt2-inhibitors#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7041-2",
+          "source": "sglt2-inhibitors#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_038"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7042",
+      "parent": "t-5900",
+      "order": 6,
+      "natural_key": "糖尿病用藥>α-葡萄糖苷酶抑制劑",
+      "title": "α-葡萄糖苷酶抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7042-1",
+          "source": "alpha-glucosidase-inhibitors#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7042-2",
+          "source": "alpha-glucosidase-inhibitors#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7043",
+      "parent": "t-5900",
+      "order": 7,
+      "natural_key": "糖尿病用藥>DPP-4相關藥物",
+      "title": "DPP-4相關藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7043-1",
+          "source": "dpp4-inhibitors#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7043-2",
+          "source": "glp1-receptor-agonists#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7044",
+      "parent": "t-5900",
+      "order": 8,
+      "natural_key": "糖尿病用藥>低血糖處置藥物",
+      "title": "低血糖處置藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7044-1",
+          "source": "diabetes#hypoglycemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7044-2",
+          "source": "insulin#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_062"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5901",
+      "parent": null,
+      "order": 6,
+      "natural_key": "骨鈣代謝相關藥物",
+      "title": "骨鈣代謝相關藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7045",
+      "parent": "t-5901",
+      "order": 1,
+      "natural_key": "骨鈣代謝相關藥物>骨質疏鬆症治療藥物",
+      "title": "骨質疏鬆症治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7045-1",
+          "source": "bone-calcium-drugs#bisphosphonates",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7045-2",
+          "source": "bone-calcium-drugs#other-antiresorptive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7045-3",
+          "source": "bone-calcium-drugs#calcium-vitamin-d",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7045-4",
+          "source": "bone-calcium-drugs#other",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_039",
+        "114-1_BM_038",
+        "108-1_BM_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7046",
+      "parent": "t-5901",
+      "order": 2,
+      "natural_key": "骨鈣代謝相關藥物>副甲狀腺素",
+      "title": "副甲狀腺素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7046-1",
+          "source": "bone-calcium-drugs#anabolic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7046-2",
+          "source": "parathyroid-disorders#hypo-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_MS_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5902",
+      "parent": null,
+      "order": 7,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7047",
+      "parent": "t-5902",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "efb8d80f786cd45baa29fdc053e7ea1964beeeda5c6b139980e2da929c2a0253"
+}

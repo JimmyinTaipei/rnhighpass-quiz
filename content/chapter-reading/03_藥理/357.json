@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 357,
+  "version": 1,
+  "revision": "rev-357-1",
+  "status": "review",
+  "intro": "357/intro.md",
+  "sections": [
+    {
+      "key": "t-5852",
+      "parent": null,
+      "order": 1,
+      "natural_key": "藥理學總論",
+      "title": "藥理學總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6907",
+      "parent": "t-5852",
+      "order": 1,
+      "natural_key": "藥理學總論>藥理學的定義與範圍",
+      "title": "藥理學的定義與範圍",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6907-1",
+          "source": "pharmacokinetics-pharmacodynamics#receptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6908",
+      "parent": "t-5852",
+      "order": 2,
+      "natural_key": "藥理學總論>藥物受體與作用機轉",
+      "title": "藥物受體與作用機轉",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6908-1",
+          "source": "pharmacokinetics-pharmacodynamics#receptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6907-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_049",
+        "112-2_BM_031",
+        "108-2_BM_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6909",
+      "parent": "t-5852",
+      "order": 3,
+      "natural_key": "藥理學總論>藥物交互作用",
+      "title": "藥物交互作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6909-1",
+          "source": "pharmacokinetics-pharmacodynamics#interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_FA_011",
+        "111-2_FA_020",
+        "108-2_FA_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6910",
+      "parent": "t-5852",
+      "order": 4,
+      "natural_key": "藥理學總論>影響藥物作用的因素",
+      "title": "影響藥物作用的因素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6910-1",
+          "source": "medication-administration-principles#dose-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_FA_027",
+        "106-2_makeup_FA_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5853",
+      "parent": null,
+      "order": 2,
+      "natural_key": "藥物法規與重要名詞解說",
+      "title": "藥物法規與重要名詞解說",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6911",
+      "parent": "t-5853",
+      "order": 1,
+      "natural_key": "藥物法規與重要名詞解說>藥物法規與重要名詞解說",
+      "title": "藥物法規與重要名詞解說",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6911-1",
+          "source": "medication-administration-principles#drug-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6911-2",
+          "source": "medication-administration-principles#high-alert-controlled",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_FA_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5854",
+      "parent": null,
+      "order": 3,
+      "natural_key": "藥效學",
+      "title": "藥效學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6912",
+      "parent": "t-5854",
+      "order": 1,
+      "natural_key": "藥效學>劑量反應關係與治療指數",
+      "title": "劑量反應關係與治療指數",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6912-1",
+          "source": "pharmacokinetics-pharmacodynamics#dose-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_049",
+        "106-2_BM_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6913",
+      "parent": "t-5854",
+      "order": 2,
+      "natural_key": "藥效學>致效劑與拮抗劑",
+      "title": "致效劑與拮抗劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6913-1",
+          "source": "pharmacokinetics-pharmacodynamics#agonists-antagonists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5855",
+      "parent": null,
+      "order": 4,
+      "natural_key": "藥物動力學",
+      "title": "藥物動力學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6914",
+      "parent": "t-5855",
+      "order": 1,
+      "natural_key": "藥物動力學>藥物動力學參數評估（半衰期、清除率等）",
+      "title": "藥物動力學參數評估（半衰期、清除率等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6914-1",
+          "source": "pharmacokinetics-pharmacodynamics#elimination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_049",
+        "110-2_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6915",
+      "parent": "t-5855",
+      "order": 2,
+      "natural_key": "藥物動力學>藥物代謝",
+      "title": "藥物代謝",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6915-1",
+          "source": "pharmacokinetics-pharmacodynamics#metabolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_031",
+        "114-3_BM_031",
+        "107-1_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6916",
+      "parent": "t-5855",
+      "order": 3,
+      "natural_key": "藥物動力學>藥物吸收",
+      "title": "藥物吸收",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6916-1",
+          "source": "pharmacokinetics-pharmacodynamics#absorption",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6916-2",
+          "source": "medication-administration-principles#dosage-forms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_049",
+        "109-2_BM_053",
+        "110-1_BM_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6917",
+      "parent": "t-5855",
+      "order": 4,
+      "natural_key": "藥物動力學>藥物分布",
+      "title": "藥物分布",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6917-1",
+          "source": "pharmacokinetics-pharmacodynamics#distribution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_035",
+        "105-1_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6918",
+      "parent": "t-5855",
+      "order": 5,
+      "natural_key": "藥物動力學>藥物排泄",
+      "title": "藥物排泄",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6918-1",
+          "source": "pharmacokinetics-pharmacodynamics#elimination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6914-1"
+        }
+      ],
+      "practiceIds": [
+        "106-2_MS_074"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6919",
+      "parent": "t-5855",
+      "order": 6,
+      "natural_key": "藥物動力學>懷孕期之特殊藥物動力學",
+      "title": "懷孕期之特殊藥物動力學",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6919-1",
+          "source": "pharmacokinetics-pharmacodynamics#pregnancy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_004"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "3c31fc52eec6383df62aff22c9939bce28dae7474b24c6c1c28eb80e093d3745"
+}

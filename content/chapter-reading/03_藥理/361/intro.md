@@ -1,0 +1,5 @@
+- {{antihistamines-autacoids#summary|H1 拮抗劑用於}}
+- {{antihistamines-autacoids#summary|前列腺素與凝血脂素}}
+- {{antihistamines-autacoids#summary|triptan 激動}}
+- {{asthma-drugs#summary|SABA（salbutamol 等）：}}
+- {{asthma-drugs#summary|吸入型類固醇(ICS)：}}

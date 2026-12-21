@@ -1,0 +1,5 @@
+- {{digoxin#summary|抑制心肌 Na⁺-K⁺-ATPase}}
+- {{antiarrhythmics#summary|I 類鈉離子通道阻斷劑：}}
+- {{nitrates#summary|機轉：釋出 NO}}
+- {{ace-inhibitors#summary|抑制血管收縮素轉換酶}}
+- {{statins#summary|機轉：抑制肝臟合成膽固醇}}

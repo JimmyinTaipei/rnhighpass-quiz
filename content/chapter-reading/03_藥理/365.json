@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 365,
+  "version": 1,
+  "revision": "rev-365-1",
+  "status": "review",
+  "intro": "365/intro.md",
+  "sections": [
+    {
+      "key": "t-5893",
+      "parent": null,
+      "order": 1,
+      "natural_key": "抗貧血藥物",
+      "title": "抗貧血藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7024",
+      "parent": "t-5893",
+      "order": 1,
+      "natural_key": "抗貧血藥物>鐵劑",
+      "title": "鐵劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7024-1",
+          "source": "hematinics#iron",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7024-2",
+          "source": "hematinics#chelators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_OP_042",
+        "115-1_OP_041",
+        "114-1_OP_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7025",
+      "parent": "t-5893",
+      "order": 2,
+      "natural_key": "抗貧血藥物>葉酸及維生素B12",
+      "title": "葉酸及維生素B12",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7025-1",
+          "source": "hematinics#b12-folate",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_MS_021",
+        "111-1_MS_064",
+        "107-2_MS_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7026",
+      "parent": "t-5893",
+      "order": 3,
+      "natural_key": "抗貧血藥物>紅血球生成素",
+      "title": "紅血球生成素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7026-1",
+          "source": "hematinics#esa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_057",
+        "106-2_MS_078",
+        "105-2_MS_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5894",
+      "parent": null,
+      "order": 2,
+      "natural_key": "抗血栓症藥物",
+      "title": "抗血栓症藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7027",
+      "parent": "t-5894",
+      "order": 1,
+      "natural_key": "抗血栓症藥物>抗凝血劑",
+      "title": "抗凝血劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7027-1",
+          "source": "anticoagulants#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-2",
+          "source": "anticoagulants#heparin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-3",
+          "source": "anticoagulants#lmwh",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-4",
+          "source": "anticoagulants#warfarin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-5",
+          "source": "anticoagulants#doac",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-6",
+          "source": "anticoagulants#parenteral-others",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-7",
+          "source": "anticoagulants#warfarin-food",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-8",
+          "source": "anticoagulants#warfarin-teaching",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-9",
+          "source": "anticoagulants#sc-injection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7027-10",
+          "source": "anticoagulants#iv-heparin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_036",
+        "106-1_BM_057",
+        "113-2_BM_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7028",
+      "parent": "t-5894",
+      "order": 2,
+      "natural_key": "抗血栓症藥物>抗血小板藥物",
+      "title": "抗血小板藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7028-1",
+          "source": "antiplatelets#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7028-2",
+          "source": "antiplatelets#aspirin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7028-3",
+          "source": "antiplatelets#p2y12",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7028-4",
+          "source": "antiplatelets#others",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7028-5",
+          "source": "antiplatelets#interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_BM_036",
+        "107-2_BM_057",
+        "106-2_makeup_BM_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7029",
+      "parent": "t-5894",
+      "order": 3,
+      "natural_key": "抗血栓症藥物>血栓溶解藥物",
+      "title": "血栓溶解藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7029-1",
+          "source": "thrombolytics#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7029-2",
+          "source": "thrombolytics#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7029-3",
+          "source": "thrombolytics#stroke",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7029-4",
+          "source": "thrombolytics#pe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7029-5",
+          "source": "thrombolytics#contraindications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_058",
+        "114-3_MS_034",
+        "113-3_MS_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5895",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7030",
+      "parent": "t-5895",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "8e9ec43ade9b8cbd32c94c0836815ba0b459349ef8baeb67978232f443b06f48"
+}

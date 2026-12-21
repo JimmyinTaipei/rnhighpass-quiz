@@ -1,0 +1,866 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 367,
+  "version": 1,
+  "revision": "rev-367-1",
+  "status": "review",
+  "intro": "367/intro.md",
+  "sections": [
+    {
+      "key": "t-5903",
+      "parent": null,
+      "order": 1,
+      "natural_key": "抗生素類藥物",
+      "title": "抗生素類藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7048",
+      "parent": "t-5903",
+      "order": 1,
+      "natural_key": "抗生素類藥物>四環黴素類、氯黴素與紅黴素（大環內酯類）",
+      "title": "四環黴素類、氯黴素與紅黴素（大環內酯類）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7048-1",
+          "source": "protein-synthesis-inhibitors#tetracycline-uses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7048-2",
+          "source": "protein-synthesis-inhibitors#tetracycline-administration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7048-3",
+          "source": "protein-synthesis-inhibitors#tetracycline-adverse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7048-4",
+          "source": "protein-synthesis-inhibitors#macrolide-uses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7048-5",
+          "source": "protein-synthesis-inhibitors#macrolide-adverse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7048-6",
+          "source": "protein-synthesis-inhibitors#chloramphenicol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_038",
+        "114-2_BM_031",
+        "112-1_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7049",
+      "parent": "t-5903",
+      "order": 2,
+      "natural_key": "抗生素類藥物>青黴素類（Penicillins）",
+      "title": "青黴素類（Penicillins）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7049-1",
+          "source": "beta-lactams#penicillins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7049-2",
+          "source": "beta-lactams#resistance",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7049-3",
+          "source": "beta-lactams#skin-test",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_040",
+        "109-1_BM_059",
+        "106-1_BM_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7050",
+      "parent": "t-5903",
+      "order": 3,
+      "natural_key": "抗生素類藥物>Carbapenems類與醣胜肽類",
+      "title": "Carbapenems類與醣胜肽類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7050-1",
+          "source": "beta-lactams#carbapenems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7050-2",
+          "source": "glycopeptides#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7050-3",
+          "source": "glycopeptides#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7050-4",
+          "source": "glycopeptides#monitoring",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_053",
+        "110-1_BM_054",
+        "113-1_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7051",
+      "parent": "t-5903",
+      "order": 4,
+      "natural_key": "抗生素類藥物>磺胺類藥物",
+      "title": "磺胺類藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7051-1",
+          "source": "fluoroquinolones-sulfonamides#sulfa-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7051-2",
+          "source": "fluoroquinolones-sulfonamides#sulfa-uses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7051-3",
+          "source": "fluoroquinolones-sulfonamides#sulfa-adverse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7051-4",
+          "source": "fluoroquinolones-sulfonamides#burn-topicals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_043",
+        "110-2_MS_047",
+        "106-1_MS_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7052",
+      "parent": "t-5903",
+      "order": 5,
+      "natural_key": "抗生素類藥物>胺基配醣體類",
+      "title": "胺基配醣體類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7052-1",
+          "source": "aminoglycosides#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7052-2",
+          "source": "aminoglycosides#monitoring",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7052-3",
+          "source": "aminoglycosides#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_064",
+        "105-1_BM_059",
+        "105-2_FA_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7053",
+      "parent": "t-5903",
+      "order": 6,
+      "natural_key": "抗生素類藥物>Quinolone（Fluoroquinolone）類",
+      "title": "Quinolone（Fluoroquinolone）類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7053-1",
+          "source": "fluoroquinolones-sulfonamides#fq-agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7053-2",
+          "source": "fluoroquinolones-sulfonamides#fq-adverse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7053-3",
+          "source": "fluoroquinolones-sulfonamides#fq-interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7054",
+      "parent": "t-5903",
+      "order": 7,
+      "natural_key": "抗生素類藥物>頭孢菌素類（Cephalosporins）",
+      "title": "頭孢菌素類（Cephalosporins）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7054-1",
+          "source": "beta-lactams#cephalosporins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7055",
+      "parent": "t-5903",
+      "order": 8,
+      "natural_key": "抗生素類藥物>多胜肽類",
+      "title": "多胜肽類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7055-1",
+          "source": "fluoroquinolones-sulfonamides#polymyxins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5904",
+      "parent": null,
+      "order": 2,
+      "natural_key": "抗結核病與抗痲瘋病藥物",
+      "title": "抗結核病與抗痲瘋病藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7056",
+      "parent": "t-5904",
+      "order": 1,
+      "natural_key": "抗結核病與抗痲瘋病藥物>抗結核病藥物",
+      "title": "抗結核病藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7056-1",
+          "source": "antituberculars#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7056-2",
+          "source": "antituberculars#first-line",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7056-3",
+          "source": "antituberculars#rifampin-interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7056-4",
+          "source": "antituberculars#drug-resistant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_040",
+        "113-1_BM_039",
+        "108-2_BM_056"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7057",
+      "parent": "t-5904",
+      "order": 2,
+      "natural_key": "抗結核病與抗痲瘋病藥物>抗痲瘋病（漢生病）藥物",
+      "title": "抗痲瘋病（漢生病）藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7057-1",
+          "source": "antituberculars#leprosy-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7057-2",
+          "source": "gram-positive-bacteria#mycobacterium-leprae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_076"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5905",
+      "parent": null,
+      "order": 3,
+      "natural_key": "抗黴菌藥物",
+      "title": "抗黴菌藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7058",
+      "parent": "t-5905",
+      "order": 1,
+      "natural_key": "抗黴菌藥物>抗黴菌藥物",
+      "title": "抗黴菌藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7058-1",
+          "source": "antifungals#mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7058-2",
+          "source": "antifungals#amphotericin-b",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7058-3",
+          "source": "antifungals#nystatin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7058-4",
+          "source": "antifungals#azoles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7058-5",
+          "source": "antifungals#echinocandins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_063",
+        "114-3_BM_048",
+        "109-1_BM_071"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5906",
+      "parent": null,
+      "order": 4,
+      "natural_key": "抗病毒藥物",
+      "title": "抗病毒藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7059",
+      "parent": "t-5906",
+      "order": 1,
+      "natural_key": "抗病毒藥物>抗人類免疫缺乏病毒（HIV）感染藥物",
+      "title": "抗人類免疫缺乏病毒（HIV）感染藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7059-1",
+          "source": "hiv-aids#art",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_064",
+        "110-2_BM_078",
+        "106-2_BM_078"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7060",
+      "parent": "t-5906",
+      "order": 2,
+      "natural_key": "抗病毒藥物>抗呼吸道病毒感染藥物",
+      "title": "抗呼吸道病毒感染藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7060-1",
+          "source": "antivirals#anti-influenza",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7060-2",
+          "source": "antivirals#anti-rsv",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_BM_049",
+        "109-2_BM_079",
+        "115-1_MS_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7061",
+      "parent": "t-5906",
+      "order": 3,
+      "natural_key": "抗病毒藥物>抗疱疹與巨細胞病毒感染藥物",
+      "title": "抗疱疹與巨細胞病毒感染藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7061-1",
+          "source": "antivirals#anti-herpes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_063",
+        "115-1_MS_029",
+        "105-2_OP_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7062",
+      "parent": "t-5906",
+      "order": 4,
+      "natural_key": "抗病毒藥物>抗肝炎病毒藥物",
+      "title": "抗肝炎病毒藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7062-1",
+          "source": "antivirals#anti-hbv",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7062-2",
+          "source": "antivirals#anti-hcv",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_MS_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7063",
+      "parent": "t-5906",
+      "order": 5,
+      "natural_key": "抗病毒藥物>抗病毒藥物概論",
+      "title": "抗病毒藥物概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7063-1",
+          "source": "antivirals#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_079"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5907",
+      "parent": null,
+      "order": 5,
+      "natural_key": "抗寄生蟲疾病藥物",
+      "title": "抗寄生蟲疾病藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7064",
+      "parent": "t-5907",
+      "order": 1,
+      "natural_key": "抗寄生蟲疾病藥物>抗寄生蟲疾病藥物",
+      "title": "抗寄生蟲疾病藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7064-1",
+          "source": "antiparasitics#antimalarials",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7064-2",
+          "source": "antiparasitics#antiprotozoals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7064-3",
+          "source": "antiparasitics#anthelmintics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7064-4",
+          "source": "antiparasitics#scabicides",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_064",
+        "110-1_BM_064",
+        "106-2_makeup_BM_059"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5908",
+      "parent": null,
+      "order": 6,
+      "natural_key": "消毒劑和防腐劑",
+      "title": "消毒劑和防腐劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7065",
+      "parent": "t-5908",
+      "order": 1,
+      "natural_key": "消毒劑和防腐劑>消毒劑和防腐劑",
+      "title": "消毒劑和防腐劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7065-1",
+          "source": "asepsis-sterilization#chemical-disinfectants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_FA_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5909",
+      "parent": null,
+      "order": 7,
+      "natural_key": "抗生素臨床應用與注意事項",
+      "title": "抗生素臨床應用與注意事項",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7066",
+      "parent": "t-5909",
+      "order": 1,
+      "natural_key": "抗生素臨床應用與注意事項>抗生素使用原則與注意事項",
+      "title": "抗生素使用原則與注意事項",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7066-1",
+          "source": "antibiotics-overview#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7066-2",
+          "source": "antibiotics-overview#empiric-definitive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7066-3",
+          "source": "antibiotics-overview#duration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7066-4",
+          "source": "antibiotics-overview#special-populations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_040",
+        "115-1_MS_013",
+        "114-3_MS_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7067",
+      "parent": "t-5909",
+      "order": 2,
+      "natural_key": "抗生素臨床應用與注意事項>特定病原體感染之抗生素選擇",
+      "title": "特定病原體感染之抗生素選擇",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7067-1",
+          "source": "antibiotics-overview#mdro",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7067-2",
+          "source": "beta-lactams#indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_039",
+        "115-1_BM_046",
+        "110-2_BM_073"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7068",
+      "parent": "t-5909",
+      "order": 3,
+      "natural_key": "抗生素臨床應用與注意事項>細菌培養與抗生素選擇依據",
+      "title": "細菌培養與抗生素選擇依據",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7068-1",
+          "source": "antibiotics-overview#culture-first",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_041",
+        "109-2_FA_051",
+        "109-1_FA_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7069",
+      "parent": "t-5909",
+      "order": 4,
+      "natural_key": "抗生素臨床應用與注意事項>抗藥性防治與正常菌叢影響",
+      "title": "抗藥性防治與正常菌叢影響",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7069-1",
+          "source": "antibiotics-overview#prevent-resistance",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7069-2",
+          "source": "antibiotics-overview#normal-flora",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7069-3",
+          "source": "antibiotics-overview#c-difficile",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_041",
+        "108-2_BM_076",
+        "106-2_makeup_BM_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7070",
+      "parent": "t-5909",
+      "order": 5,
+      "natural_key": "抗生素臨床應用與注意事項>抗生素交互作用與併用",
+      "title": "抗生素交互作用與併用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7070-1",
+          "source": "antibiotics-overview#combinations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7070-2",
+          "source": "beta-lactams#interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7070-3",
+          "source": "aminoglycosides#interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_032",
+        "107-2_BM_062",
+        "105-2_BM_061"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "1a368d5295eee51115978c914794cbfdd8b929dbd07aa3b0accf5bc3da62ba36"
+}

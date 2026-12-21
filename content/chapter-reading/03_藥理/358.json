@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 358,
+  "version": 1,
+  "revision": "rev-358-1",
+  "status": "review",
+  "intro": "358/intro.md",
+  "sections": [
+    {
+      "key": "t-5856",
+      "parent": null,
+      "order": 1,
+      "natural_key": "膽鹼性神經藥物",
+      "title": "膽鹼性神經藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6920",
+      "parent": "t-5856",
+      "order": 1,
+      "natural_key": "膽鹼性神經藥物>抗蕈毒鹼藥（膽鹼性拮抗劑）",
+      "title": "抗蕈毒鹼藥（膽鹼性拮抗劑）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6920-1",
+          "source": "cholinergic-drugs#antimuscarinics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6920-2",
+          "source": "cholinergic-drugs#glaucoma-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_034",
+        "114-2_BM_032",
+        "109-1_BM_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6921",
+      "parent": "t-5856",
+      "order": 2,
+      "natural_key": "膽鹼性神經藥物>抗膽鹼酯酶類藥物",
+      "title": "抗膽鹼酯酶類藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6921-1",
+          "source": "cholinergic-drugs#anticholinesterases",
+          "includeChildren": true,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_031",
+        "111-2_BM_033",
+        "105-1_BM_051"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6922",
+      "parent": "t-5856",
+      "order": 3,
+      "natural_key": "膽鹼性神經藥物>擬副交感神經劑（膽鹼酯類藥物）",
+      "title": "擬副交感神經劑（膽鹼酯類藥物）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6922-1",
+          "source": "cholinergic-drugs#direct-agonists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_051",
+        "110-2_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6923",
+      "parent": "t-5856",
+      "order": 4,
+      "natural_key": "膽鹼性神經藥物>膽鹼性神經傳導與受體",
+      "title": "膽鹼性神經傳導與受體",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6923-1",
+          "source": "cholinergic-drugs#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6923-2",
+          "source": "autonomic-nervous-system#receptor-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_013",
+        "113-2_BM_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5857",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腎上腺素性神經藥物",
+      "title": "腎上腺素性神經藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6924",
+      "parent": "t-5857",
+      "order": 1,
+      "natural_key": "腎上腺素性神經藥物>擬交感神經劑",
+      "title": "擬交感神經劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6924-1",
+          "source": "adrenergic-agonists#classification",
+          "includeChildren": true,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6924-2",
+          "source": "adrenergic-agonists#epinephrine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6924-3",
+          "source": "adrenergic-agonists#pressors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6924-4",
+          "source": "adrenergic-agonists#alpha1-agonists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6924-5",
+          "source": "adrenergic-agonists#beta2-agonists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6924-6",
+          "source": "central-alpha2-agonists#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_BM_031",
+        "113-1_BM_032",
+        "111-1_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6925",
+      "parent": "t-5857",
+      "order": 2,
+      "natural_key": "腎上腺素性神經藥物>β-腎上腺素性阻斷劑",
+      "title": "β-腎上腺素性阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6925-1",
+          "source": "beta-blockers#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6925-2",
+          "source": "beta-blockers#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6925-3",
+          "source": "beta-blockers#individual-agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6925-4",
+          "source": "beta-blockers#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_032",
+        "112-3_BM_034",
+        "110-2_BM_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6926",
+      "parent": "t-5857",
+      "order": 3,
+      "natural_key": "腎上腺素性神經藥物>α-腎上腺素性阻斷劑",
+      "title": "α-腎上腺素性阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6926-1",
+          "source": "alpha-blockers#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6926-2",
+          "source": "alpha-blockers#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6926-3",
+          "source": "alpha-blockers#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_058",
+        "108-2_BM_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6927",
+      "parent": "t-5857",
+      "order": 4,
+      "natural_key": "腎上腺素性神經藥物>α,β-腎上腺素性拮抗劑",
+      "title": "α,β-腎上腺素性拮抗劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6927-1",
+          "source": "beta-blockers#labetalol-pregnancy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_050",
+        "106-2_makeup_BM_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6928",
+      "parent": "t-5857",
+      "order": 5,
+      "natural_key": "腎上腺素性神經藥物>腎上腺素性神經元阻斷劑",
+      "title": "腎上腺素性神經元阻斷劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6928-1",
+          "source": "central-alpha2-agonists#adrenergic-neuron-blockers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5858",
+      "parent": null,
+      "order": 3,
+      "natural_key": "神經肌阻斷劑",
+      "title": "神經肌阻斷劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6929",
+      "parent": "t-5858",
+      "order": 1,
+      "natural_key": "神經肌阻斷劑>周邊作用性肌肉鬆弛劑",
+      "title": "周邊作用性肌肉鬆弛劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6929-1",
+          "source": "cholinergic-drugs#neuromuscular-blockers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_031",
+        "107-1_BM_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6930",
+      "parent": "t-5858",
+      "order": 2,
+      "natural_key": "神經肌阻斷劑>直接作用性骨骼肌鬆弛劑",
+      "title": "直接作用性骨骼肌鬆弛劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6930-1",
+          "source": "cholinergic-drugs#direct-skeletal-muscle-relaxants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6931",
+      "parent": "t-5858",
+      "order": 3,
+      "natural_key": "神經肌阻斷劑>中樞作用性肌肉鬆弛劑",
+      "title": "中樞作用性肌肉鬆弛劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6931-1",
+          "source": "cholinergic-drugs#central-muscle-relaxants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5859",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6932",
+      "parent": "t-5859",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "55458a0ce6ac32ff8c9fbb7782854bf239cfd176e63982d6a2585074afc8d380"
+}

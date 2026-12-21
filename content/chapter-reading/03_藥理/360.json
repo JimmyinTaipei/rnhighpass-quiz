@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "subject": "03_藥理",
+  "chapterId": 360,
+  "version": 1,
+  "revision": "rev-360-1",
+  "status": "review",
+  "intro": "360/intro.md",
+  "sections": [
+    {
+      "key": "t-5867",
+      "parent": null,
+      "order": 1,
+      "natural_key": "成癮性鎮痛劑（麻醉性鎮痛劑）",
+      "title": "成癮性鎮痛劑（麻醉性鎮痛劑）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6951",
+      "parent": "t-5867",
+      "order": 1,
+      "natural_key": "成癮性鎮痛劑（麻醉性鎮痛劑）>強效麻醉性鎮痛劑",
+      "title": "強效麻醉性鎮痛劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6951-1",
+          "source": "opioids#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6951-2",
+          "source": "opioids#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6951-3",
+          "source": "opioids#toxicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-3_BM_033",
+        "113-1_BM_034",
+        "106-2_makeup_BM_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6952",
+      "parent": "t-5867",
+      "order": 2,
+      "natural_key": "成癮性鎮痛劑（麻醉性鎮痛劑）>疼痛控制與止痛階梯原則",
+      "title": "疼痛控制與止痛階梯原則",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6952-1",
+          "source": "pain-management#who-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6952-2",
+          "source": "pain-management#ladder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_MS_036",
+        "107-1_MS_036",
+        "106-2_OP_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6953",
+      "parent": "t-5867",
+      "order": 3,
+      "natural_key": "成癮性鎮痛劑（麻醉性鎮痛劑）>弱效麻醉性鎮痛劑",
+      "title": "弱效麻醉性鎮痛劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6953-1",
+          "source": "opioids#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_060",
+        "110-1_BM_053"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6954",
+      "parent": "t-5867",
+      "order": 4,
+      "natural_key": "成癮性鎮痛劑（麻醉性鎮痛劑）>麻醉性鎮痛劑拮抗劑",
+      "title": "麻醉性鎮痛劑拮抗劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6954-1",
+          "source": "addiction-treatment-drugs#antagonists",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_OP_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6955",
+      "parent": "t-5867",
+      "order": 5,
+      "natural_key": "成癮性鎮痛劑（麻醉性鎮痛劑）>其他嗎啡衍生物",
+      "title": "其他嗎啡衍生物",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6955-1",
+          "source": "opioids#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6953-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5868",
+      "parent": null,
+      "order": 2,
+      "natural_key": "非成癮性鎮痛劑",
+      "title": "非成癮性鎮痛劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6956",
+      "parent": "t-5868",
+      "order": 1,
+      "natural_key": "非成癮性鎮痛劑>非選擇性NSAIDs",
+      "title": "非選擇性NSAIDs",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6956-1",
+          "source": "nsaids-acetaminophen#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6956-2",
+          "source": "nsaids-acetaminophen#aspirin-dose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_035",
+        "111-1_BM_057",
+        "107-2_BM_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6957",
+      "parent": "t-5868",
+      "order": 2,
+      "natural_key": "非成癮性鎮痛劑>選擇性COX-2抑制劑",
+      "title": "選擇性COX-2抑制劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6957-1",
+          "source": "nsaids-acetaminophen#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_059",
+        "109-1_BM_058"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6958",
+      "parent": "t-5868",
+      "order": 3,
+      "natural_key": "非成癮性鎮痛劑>解熱鎮痛劑（Acetaminophen）",
+      "title": "解熱鎮痛劑（Acetaminophen）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6958-1",
+          "source": "nsaids-acetaminophen#acetaminophen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_FA_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5869",
+      "parent": null,
+      "order": 3,
+      "natural_key": "痛風治療藥物",
+      "title": "痛風治療藥物",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6959",
+      "parent": "t-5869",
+      "order": 1,
+      "natural_key": "痛風治療藥物>抗發炎藥物",
+      "title": "抗發炎藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6959-1",
+          "source": "gout-drugs#flare",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_060",
+        "114-3_BM_035",
+        "111-1_BM_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6960",
+      "parent": "t-5869",
+      "order": 2,
+      "natural_key": "痛風治療藥物>促尿酸排泄藥物",
+      "title": "促尿酸排泄藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6960-1",
+          "source": "gout-drugs#uric-acid-stones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_MS_020",
+        "110-1_MS_063"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6961",
+      "parent": "t-5869",
+      "order": 3,
+      "natural_key": "痛風治療藥物>抑制尿酸生成藥物",
+      "title": "抑制尿酸生成藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6961-1",
+          "source": "gout-drugs#urate-lowering",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_OP_070"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5870",
+      "parent": null,
+      "order": 4,
+      "natural_key": "頭痛用藥",
+      "title": "頭痛用藥",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6962",
+      "parent": "t-5870",
+      "order": 1,
+      "natural_key": "頭痛用藥>偏頭痛預防性藥物",
+      "title": "偏頭痛預防性藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6962-1",
+          "source": "cranial-nerve-spine-disorders#headache",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6963",
+      "parent": "t-5870",
+      "order": 2,
+      "natural_key": "頭痛用藥>偏頭痛急性治療藥物",
+      "title": "偏頭痛急性治療藥物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6963-1",
+          "source": "antihistamines-autacoids#serotonin-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_055"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5871",
+      "parent": null,
+      "order": 5,
+      "natural_key": "麻醉劑",
+      "title": "麻醉劑",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6964",
+      "parent": "t-5871",
+      "order": 1,
+      "natural_key": "麻醉劑>局部麻醉劑",
+      "title": "局部麻醉劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6964-1",
+          "source": "anesthetics#local-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6964-2",
+          "source": "anesthetics#last",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_051",
+        "106-1_BM_052",
+        "114-1_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6965",
+      "parent": "t-5871",
+      "order": 2,
+      "natural_key": "麻醉劑>全身麻醉劑",
+      "title": "全身麻醉劑",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6965-1",
+          "source": "anesthetics#inhaled",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6965-2",
+          "source": "anesthetics#intravenous",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_050",
+        "111-1_BM_050",
+        "113-2_BM_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5872",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6966",
+      "parent": "t-5872",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "ae2c30d3e02e9a876823f31dc60dc1cd4a71376ee2a336115abadaa9bc1e344d"
+}
