@@ -14,8 +14,9 @@ references:
     url: https://www.uptodate.com/contents/screening-for-lung-cancer
   - title: 衛生福利部國民健康署：公布 112 年國人癌症登記資料分析結果(2026)
     url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4878&pid=19734
-  - title: 衛生福利部國民健康署：健康臺灣－114 年起擴大癌症篩檢(2024-12-24 發布)
-    url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4809&pid=18712
+  - title: 衛生福利部國民健康署：健康臺灣－114 年起擴大癌症篩檢(肺癌 LDCT 公告)
+    url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4878&pid=18751
+    note: 家族史男 45–74、女 40–74 歲；重度吸菸史 50–74 歲 ≥ 20 包－年，每 2 年 1 次
   - title: National Cancer Institute. Non-Small Cell Lung Cancer Treatment (PDQ)；Small Cell Lung Cancer Treatment (PDQ)(美國政府著作，公領域)
     url: https://www.cancer.gov/types/lung/patient/non-small-cell-lung-treatment-pdq
   - title: IARC Monographs. List of Classifications(Group 1 致癌物)

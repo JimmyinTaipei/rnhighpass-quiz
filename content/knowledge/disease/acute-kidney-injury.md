@@ -21,8 +21,11 @@ references:
   - title: 華杏《內外科護理學》下冊，第 19 章，腎衰竭：急性腎損傷
     note: 病程分期、原因表與處置依此書；本頁文字與表格為重新整理撰寫
   - title: KDIGO Clinical Practice Guideline for Acute Kidney Injury(Kidney Int Suppl 2012;2:1–138)
-    url: https://kdigo.org/guidelines/acute-kidney-injury/
-    note: 診斷與分期；2026 AKI／AKD 新版仍為草案(2026-10-21 查)
+    url: https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf
+    note: 診斷與分期
+  - title: KDIGO 2026 AKI/AKD Guideline Public Review Draft(March 2026)
+    url: https://kdigo.org/wp-content/uploads/2026/03/KDIGO-2026-AKI-AKD-Guideline-Public-Review-Draft-March-2026.pdf
+    note: 納入腎損傷生物標記並定義 AKD（草案）
   - title: 華杏《兒科護理學》，腎衰竭：急性腎損傷
     note: 兒童少尿定義與補液依此書
   - title: The ICU Book 5th ed.(Marino 2025)，Ch34 Acute Kidney Injury
@@ -102,7 +105,7 @@ references:
 
 :::
 
-- 新舊說法：課本與國考仍以「少尿 < 400 mL/天、無尿 < 100 mL/天」描述；KDIGO 以肌酸酐變化與每公斤每小時尿量分期。2026 AKI／AKD(acute kidney disease) 指引草案加入腎損傷生物標記並定義 3 個月內的急性腎臟疾病(AKD)，**尚未正式出版**（2026-10-21 查 KDIGO 網站）
+- 新舊說法：傳統臨床定義與國考仍以「少尿 < 400 mL/天、無尿 < 100 mL/天」描述；KDIGO 以肌酸酐變化與每公斤每小時尿量分期。2026 AKI／AKD(acute kidney disease) 指引草案加入腎損傷生物標記並定義 3 個月內的急性腎臟疾病(AKD)，**尚未正式出版**（來源：[KDIGO 2026 草案](https://kdigo.org/wp-content/uploads/2026/03/KDIGO-2026-AKI-AKD-Guideline-Public-Review-Draft-March-2026.pdf)）
 - **非少尿型** AKI：每天尿量 500 mL 以上甚至 2,000 mL，但廢物一樣排不掉（同上）
 
 ### 臨床病程 {#phases}
@@ -209,7 +212,7 @@ references:
 ## 兒童 {#pediatric}
 
 - 兒童常見原因：脫水（腸胃炎）、敗血症、心臟手術後、溶血性尿毒症候群、急性腎絲球腎炎
-- 兒童課本分三期（少尿、利尿、恢復）：**少尿 < 1.0 mL/kg/hr**、**無尿 < 1 mL/kg/天**；利尿期約在少尿期開始 2 週左右，要防鈉鉀流失
+- 兒童傳統教學分三期（少尿、利尿、恢復）：**少尿 < 1.0 mL/kg/hr**、**無尿 < 1 mL/kg/天**；利尿期約在少尿期開始 2 週左右，要防鈉鉀流失
 - 表現：水腫、嗜睡、呼吸快、心律不整、抽搐；BUN 與肌酸酐**上升**（腎前性 BUN 升得比肌酸酐快）、高血鉀、低血鈉（稀釋）、高磷低鈣
 - 補液要算無感性流失（兒童約 300 mL/m²/天）＋尿量；每天體重約減 0.5–1%、血鈉維持約 140 表示補液恰當（同上）
 - 腎前性兒童：尿鈉 < 20、尿比重 ≥ 1.020；腎性：尿鈉 > 40、尿比重約 1.012–1.015

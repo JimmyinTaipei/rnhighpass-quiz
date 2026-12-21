@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 422,
-  "version": 2,
-  "revision": "rev-422-2",
+  "version": 3,
+  "revision": "rev-422-3",
   "status": "review",
   "intro": "422/intro.md",
   "sections": [
@@ -153,12 +153,18 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7668-9",
+          "source": "wound-dressings#summary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "114-3_MS_028",
-        "112-1_MS_046",
-        "110-2_MS_045"
+        "112-1_MS_046"
       ],
       "extensions": []
     },
@@ -222,6 +228,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7669-7",
+          "source": "herpesviruses#herpes-simplex-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -277,6 +290,20 @@
         {
           "readingItemId": "t-7670-6",
           "source": "allergic-contact-dermatitis-latex#acd-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-7",
+          "source": "urticaria-angioedema#urticaria-features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7670-8",
+          "source": "urticaria-angioedema#urticaria-treatment",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -462,6 +489,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7673-6",
+          "source": "burns#electrical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -578,6 +612,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7675-3",
+          "source": "burns#positioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -588,5 +629,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "af6a4db0387d1635a8a7bbc91a9fc870543e217f57453ad6382320e573f9956f"
+  "sourceDigest": "15004b66edd8a00560e6b87ae2465e4fbcc26012a277a217a720075d69078c4c"
 }

@@ -22,8 +22,11 @@ references:
     url: https://doi.org/10.1161/CIR.0000000000000923
     note: 機械與生物瓣膜選擇的年齡建議、MS 合併心房顫動抗凝、TAVI
   - title: 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J 2025
-    url: https://doi.org/10.1093/eurheartj/ehaf194
-    note: 重度瓣膜狹窄切點、瓣膜選擇與抗凝治療
+    url: https://pubmed.ncbi.nlm.nih.gov/40878295/
+    note: DOI 10.1093/eurheartj/ehaf194；重度瓣膜狹窄切點、TAVI ≥ 70 歲、瓣膜選擇與抗凝治療
+  - title: INVICTUS Trial - Rivaroxaban in Rheumatic Heart Disease-Associated Atrial Fibrillation
+    url: https://pubmed.ncbi.nlm.nih.gov/37429508/
+    note: 風濕性 MS 合併 AF 使用 warfarin，禁用 DOAC
   - title: AHA 2021 Infective Endocarditis Prevention Scientific Statement. Circulation 2021;143:e963–e978
     url: https://doi.org/10.1161/CIR.0000000000000969
     note: 感染性心內膜炎預防性抗生素建議
@@ -127,7 +130,7 @@ references:
 
 :::
 
-年齡切點：書上寫生物瓣膜適合 70 歲以上，ACC/AHA 2020 主動脈瓣置換建議 < 50 歲傾向機械、> 65 歲傾向生物、50–65 歲共同決策（2025 ESC/EACTS 亦依瓣膜部位與年齡共同評估機械或生物瓣膜）
+年齡切點：傳統國考常寫生物瓣膜適合 70 歲以上，ACC/AHA 2020 主動脈瓣置換建議 < 50 歲傾向機械、> 65 歲傾向生物、50–65 歲共同決策（2025 ESC/EACTS 亦依瓣膜部位與年齡共同評估機械或生物瓣膜）
 
 - warfarin 會**致畸胎**，所以計畫懷孕的育齡婦女選生物瓣膜
 - 兒童瓣膜不會跟著長大，日後可能要再手術

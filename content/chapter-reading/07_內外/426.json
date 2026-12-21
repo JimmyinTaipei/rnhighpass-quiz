@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 426,
-  "version": 1,
-  "revision": "rev-426-1",
+  "version": 2,
+  "revision": "rev-426-2",
   "status": "review",
   "intro": "426/intro.md",
   "sections": [
@@ -346,8 +346,7 @@
       ],
       "practiceIds": [
         "106-1_MS_021",
-        "108-1_MS_020",
-        "112-1_MS_020"
+        "108-1_MS_020"
       ],
       "extensions": []
     },
@@ -456,6 +455,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7729-6",
+          "source": "osteoarthritis#hip-precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -523,6 +529,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7731-2",
+          "source": "osteoarthritis#physical-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -532,5 +545,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4271ec2db0a50a443684d0e5e9468653f41d059b6d2f1bee0174937cfae5575d"
+  "sourceDigest": "5380c932d02c97aac86ebe8e487ad04b1717a3a8ddf70eaeedb9b9717d92f076"
 }

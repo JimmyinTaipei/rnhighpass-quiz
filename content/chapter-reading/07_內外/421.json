@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 421,
-  "version": 1,
-  "revision": "rev-421-1",
+  "version": 2,
+  "revision": "rev-421-2",
   "status": "review",
   "intro": "421/intro.md",
   "sections": [
@@ -602,8 +602,7 @@
       ],
       "practiceIds": [
         "115-3_MS_042",
-        "115-2_MS_026",
-        "113-2_MS_033"
+        "115-2_MS_026"
       ],
       "extensions": []
     },
@@ -649,5 +648,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "67e77c7214141a82b2bda2d7206056f609c1e626708cfb83ddd2731cb1c9a762"
+  "sourceDigest": "8197b8fd3e4569b0249158815b89573e1288c25980169593cc9e57b5ccb011ea"
 }

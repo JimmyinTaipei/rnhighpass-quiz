@@ -20,6 +20,9 @@ references:
     url: https://www.uptodate.com/contents/bronchiolitis-in-infants-and-children-treatment-outcome-and-prevention
   - title: 高雄醫學大學附設醫院《感染症治療指引整理》(鼻竇炎；參考 IDSA 與台灣感染症醫學會)
     note: 使用者提供之 PDF(20250707.pdf)
+  - title: IDSA Clinical Practice Guideline for Acute Bacterial Rhinosinusitis (2012)
+    url: https://pubmed.ncbi.nlm.nih.gov/22438350/
+    note: 無併發症成人抗生素療程 5–7 天、兒童 10–14 天；台灣國考多採 ≥ 7 天
   - title: OpenStax. Maternal-Newborn Nursing; Medical-Surgical Nursing(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -152,7 +155,7 @@ references:
 - **慢性鼻竇炎**：症狀持續超過約 12 週（國考寫 2–3 個月以上），常因**急性鼻竇炎未完全治療**；與鼻息肉有關；致病菌常有**厭氧菌**。慢性鼻竇炎以鼻塞、膿涕、嗅覺減退、臉部悶脹為主，**高燒**不是慢性的表現
 - 未治療可能併發**眼眶蜂窩性組織炎、腦膜炎、腦膿瘍**（[[cns-infections#encephalitis-abscess]]）
 - **治療與衛教**：
-  1. 細菌性鼻竇炎的抗生素要用足療程（國考答案：**至少 7 天**）
+  1. 細菌性鼻竇炎的抗生素要用足療程（國考答案：**至少 7 天**；IDSA 指引建議無併發症成人 5–7 天、兒童 10–14 天，來源：[IDSA 2012](https://pubmed.ncbi.nlm.nih.gov/22438350/)）
   2. 解熱鎮痛劑止痛退燒
   3. **蒸氣吸入**、溫濕敷、生理食鹽水洗鼻，促進引流
   4. **鼻血管收縮噴劑只能短期使用（3–5 天）**，不可「隨時使用」或症狀沒改善就再噴，以免反彈性鼻塞（藥物性鼻炎）

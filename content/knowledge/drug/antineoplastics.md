@@ -124,9 +124,9 @@ references:
 
 | 類別 | 代表藥 | 機轉 | 招牌毒性與保護劑 |
 |---|---|---|---|
-| **烷基化劑** | **Cyclophosphamide**、ifosfamide、**carmustine**、busulfan、dacarbazine、temozolomide、thiotepa | 在 DNA 上加烷基，使雙股交叉鍵結 | **出血性膀胱炎**(→ **mesna**)、不孕、續發性白血病 |
+| **烷基化劑** | **Cyclophosphamide**(Endoxan)、ifosfamide、**carmustine**、busulfan、dacarbazine、temozolomide、thiotepa | 在 DNA 上加烷基，使雙股交叉鍵結 | **出血性膀胱炎**(→ **mesna**)、不孕、續發性白血病 |
 | **鉑金類** | **Cisplatin**、carboplatin、**oxaliplatin** | 與 DNA 交叉鍵結（作用類似烷基化劑） | cisplatin：**腎毒性、耳毒性、嚴重嘔吐、低血鎂**；oxaliplatin：**遇冷加重的周邊神經病變** |
-| **抗代謝藥物** | **Methotrexate**、**5-FU**、capecitabine、cytarabine、gemcitabine、6-MP | 假冒 DNA 原料或阻斷葉酸代謝，干擾 **S 期** | MTX：黏膜炎、肝腎毒性(→ **leucovorin**)；5-FU：黏膜炎、腹瀉、**手足症候群** |
+| **抗代謝藥物** | **Methotrexate**、**5-FU**、capecitabine、cytarabine(Ara-C)、gemcitabine、6-MP | 假冒 DNA 原料或阻斷葉酸代謝，干擾 **S 期** | MTX：黏膜炎、肝腎毒性(→ **leucovorin**)；5-FU：黏膜炎、腹瀉、**手足症候群** |
 | **抗腫瘤抗生素** | **Doxorubicin**（小紅莓）、epirubicin、**bleomycin**、mitomycin、dactinomycin | 嵌入 DNA、抑制**拓樸異構酶 II**、產生自由基 | doxorubicin：**心臟毒性**(→ dexrazoxane)、**紅色尿**、起疱劑；bleomycin：**肺纖維化** |
 | **微管抑制劑** | 長春花鹼：**vincristine**、vinblastine、vinorelbine；紫杉醇：**paclitaxel**、docetaxel | 干擾紡錘體，使細胞停在 **M 期** | vincristine：**神經毒性、便秘**、骨髓抑制輕；**只能靜脈注射**；paclitaxel：**過敏反應**、神經病變 |
 | **拓樸異構酶抑制劑** | 第 I 型：**irinotecan**、topotecan；第 II 型：**etoposide** | 使 DNA 斷裂無法接回 | irinotecan：**腹瀉**；etoposide：快速輸注造成低血壓 |
@@ -404,7 +404,7 @@ Sorafenib、capecitabine、5-FU、微脂體小紅莓常造成手掌腳掌紅、�
 
 ### 起疱劑與刺激劑 {#vesicants}
 
-- **起疱劑**(vesicant)：外滲會造成**水泡、組織壞死、潰瘍**。代表：**蒽環類**（doxorubicin、epirubicin、idarubicin、daunorubicin）、**長春花鹼**（**vincristine**、vinblastine、vinorelbine）、**mitomycin**、**dactinomycin**、mechlorethamine、trabectedin（來源：[UpToDate 外滲](https://www.uptodate.com/contents/extravasation-injury-from-cytotoxic-and-other-noncytotoxic-vesicants-in-adults)）
+- **起疱劑**(vesicant)：外滲會造成**水泡、組織壞死、潰瘍**。代表：**蒽環類**（doxorubicin、epirubicin、idarubicin、daunorubicin）、**長春花鹼**（**vincristine**〔Oncovin〕、vinblastine、vinorelbine）、**mitomycin**、**dactinomycin**、mechlorethamine、trabectedin（來源：[UpToDate 外滲](https://www.uptodate.com/contents/extravasation-injury-from-cytotoxic-and-other-noncytotoxic-vesicants-in-adults)）
 - **刺激劑**(irritant)：造成疼痛、發炎，大量或高濃度時也可能壞死。代表：**紫杉醇類**（台中榮總歸在起疱性）、鉑金類、etoposide、5-FU、cyclophosphamide 等
 
 ### 預防 {#extravasation-prevention}

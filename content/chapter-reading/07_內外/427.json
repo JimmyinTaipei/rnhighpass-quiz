@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 427,
-  "version": 1,
-  "revision": "rev-427-1",
+  "version": 2,
+  "revision": "rev-427-2",
   "status": "review",
   "intro": "427/intro.md",
   "sections": [
@@ -43,7 +43,6 @@
       ],
       "practiceIds": [
         "106-2_MS_021",
-        "107-1_MS_041",
         "107-2_MS_025"
       ],
       "extensions": []
@@ -72,7 +71,6 @@
         }
       ],
       "practiceIds": [
-        "105-1_MS_024",
         "106-2_makeup_MS_021",
         "108-1_MS_022"
       ],
@@ -172,7 +170,6 @@
         }
       ],
       "practiceIds": [
-        "105-2_MS_020",
         "106-1_MS_022",
         "107-2_MS_026"
       ],
@@ -380,5 +377,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "dfdf93173b2dbda92b956c28dd415947e8e733277094099720c30300e6f473d8"
+  "sourceDigest": "7c2ee13094ce108e4af3d80bfcfe46a56273051f3993880b1e72d1aba9a301d7"
 }

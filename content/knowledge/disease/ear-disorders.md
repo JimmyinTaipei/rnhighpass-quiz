@@ -16,6 +16,11 @@ summary: |
 references:
   - title: OpenStax. Medical-Surgical Nursing，Ear Disorders(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
+  - title: ASHA Type, Degree, and Configuration of Hearing Loss
+    url: https://www.asha.org/siteassets/ais/ais-type-degree-and-configuration-of-hearing-loss.pdf
+    note: 聽力分級參考（合併 ≤ 25 dB 為正常）
+  - title: 全國法規資料庫：勞工健康保護規則（噪音作業 8 小時 ≥ 85 dB）
+    url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022
 ---
 耳朵疾病主要造成**聽力喪失**、**耳鳴**與**眩暈**。耳朵構造、聲音傳導與平衡生理見 [[special-senses#ear]]；**中耳炎、滴耳藥與中耳手術後護理**見 [[pediatric-respiratory-infections#otitis-media]]；聽神經瘤見 [[brain-tumors#types]]
 

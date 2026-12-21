@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 423,
-  "version": 1,
-  "revision": "rev-423-1",
+  "version": 2,
+  "revision": "rev-423-2",
   "status": "review",
   "intro": "423/intro.md",
   "sections": [
@@ -111,6 +111,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7677-6",
+          "source": "heart-failure#physical-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -180,11 +187,17 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7678-7",
+          "source": "coronary-artery-disease#met",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "105-2_MS_025",
-        "106-1_MS_031",
         "105-2_MS_026"
       ],
       "extensions": []
@@ -217,12 +230,25 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7679-4",
+          "source": "nitrates#sublingual",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7679-5",
+          "source": "nitrates#storage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "106-2_makeup_MS_027",
-        "107-2_MS_030",
-        "108-1_MS_029"
+        "107-2_MS_030"
       ],
       "extensions": []
     },
@@ -469,7 +495,7 @@
         }
       ],
       "practiceIds": [
-        "107-1_MS_028"
+        "111-2_MS_029"
       ],
       "extensions": []
     },
@@ -699,7 +725,6 @@
         }
       ],
       "practiceIds": [
-        "106-2_makeup_MS_028",
         "107-2_MS_034",
         "108-1_MS_032"
       ],
@@ -797,5 +822,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "fa826ec0da28ec2f9632719ba24cb8545b2b1851e58675105e974cd6961d6a86"
+  "sourceDigest": "a6ca233ac2b4a61f6c1674be44c950e9a7c04f7b28263ac0a2aab7c0e936aaeb"
 }

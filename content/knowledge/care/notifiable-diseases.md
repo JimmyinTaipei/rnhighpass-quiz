@@ -15,6 +15,9 @@ updated: 2026-09-28
 references:
   - title: 衛生福利部疾病管制署：傳染病介紹(法定傳染病分類)
     url: https://www.cdc.gov.tw/Disease/Index
+  - title: 衛生福利部疾病管制署：法定傳染病分類及通報時限表
+    url: https://www.cdc.gov.tw/En/File/Get/Kr81vvRsJv6TALQHoI9Bpg
+    note: 漢生病第三類(1 週)、狂犬病第一類(24 小時)、肉毒桿菌中毒第四類(24 小時)、庫賈氏病第四類(1 個月)
   - title: 全國法規資料庫：傳染病防治法
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0050001
   - title: 衛生福利部疾病管制署：新型A型流感(疾病介紹)

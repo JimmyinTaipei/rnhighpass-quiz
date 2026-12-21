@@ -18,9 +18,11 @@ summary: |
   AED 開貼插按；電一次後立即 CPR 2 分鐘；心搏停止不電擊
   嚴重哽塞：成人兒童背擊加腹戳交替；嬰兒背擊加胸壓
 references:
-  - title: American Heart Association. 2025 American Heart Association Guidelines for CPR and ECC(Circulation 2025;152 suppl 2)；2025 摘要中文版(JN-1568)
-    url: https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines
-    note: 生存之鏈、成人／小兒 BLS 與 FBAO 變更依中文摘要與原始流程圖 PDF(本機 相關資源/相關指引/)
+  - title: American Heart Association. 2025 Guidelines Highlights (繁體中文版 JN1568)
+    url: https://cpr.heart.org/-/media/CPR-Files/2025-documents-for-cpr-heart-edits-posting/Resuscitation-Science/JN1568_ZHTW_Hghlghts_2025ECCGuidelinesFinal_251021.pdf?sc_lang=en
+    note: 2025 AHA 統一單一生存之鏈與嚴重哽塞 5 背擊＋5 腹戳交替
+  - title: American Heart Association. Adult FBAO Algorithm (2025)
+    url: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-BLS-Adult-FBAO-250630.pdf?sc_lang=en
   - title: American Heart Association. Adult BLS for Health Care Professionals、Adult FBAO、Adult Cardiac Arrest、Pediatric Cardiac Arrest Algorithms(2025)
     url: https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms
   - title: 華杏《內外科護理學》上冊，第 6 章急症與重症護理：心肺復甦術(心肺腦復甦術三期九步驟表、心肺復甦術流程圖、按壓提供% 心輸出量)

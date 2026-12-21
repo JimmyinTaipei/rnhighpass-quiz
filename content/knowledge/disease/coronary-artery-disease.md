@@ -16,7 +16,8 @@ references:
   - title: 李貽恒、石崇良等：2025 台灣血脂管理臨床路徑共識(九大醫學會與健保署，內科學誌 2024;35:426-430)
     url: https://doi.org/10.6314/JIMT.202412_35%286%29.04
   - title: 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes
-    url: https://doi.org/10.1161/CIR.0000000000001309
+    url: https://pubmed.ncbi.nlm.nih.gov/40014670/
+    note: DOI 10.1161/CIR.0000000000001309；Primary PCI 與再灌流時間目標
   - title: 2023 ESC Guidelines for the management of acute coronary syndromes
     url: https://www.escardio.org/Guidelines
   - title: 2023 AHA/ACC Guideline for the Management of Patients With Chronic Coronary Disease
@@ -400,7 +401,7 @@ references:
 | | [[calcium-channel-blockers\|鈣離子阻斷劑]] | Amlodipine、Diltiazem、Verapamil | 擴張冠狀動脈、**變異型心絞痛首選** |
 | 防止血栓 | [[antiplatelets\|抗血小板]] | Aspirin、Clopidogrel、Ticagrelor | 支架後**雙重抗血小板**，不可自行停藥 |
 | | [[anticoagulants\|抗凝血劑]] | Heparin、Enoxaparin | heparin 監測 **aPTT**、解毒劑 protamine |
-| 溶解血栓 | [[thrombolytics\|血栓溶解劑]] | Alteplase、Tenecteplase | 12 小時內且預估 PCI > 120 分鐘、door-to-needle ≤ 30 分鐘；出血 |
+| 溶解血栓 | [[thrombolytics\|血栓溶解劑]] | Alteplase、Tenecteplase | 12 小時內且預估 PCI > 120 分鐘、door-to-needle ≤ 30 分鐘（傳統／國考目標；2025 指引強調儘快給藥）；出血 |
 | 穩定斑塊、降 LDL | [[statins\|Statin]] | Atorvastatin、Rosuvastatin | 高強度；肌肉痛 |
 | 抑制重塑 | [[ace-inhibitors\|ACEI]]/[[arb\|ARB]] | Ramipril、Lisinopril、Valsartan | 高風險 ACS（前壁 STEMI、EF ≤ 40%、高血壓、糖尿病）必用，其他 ACS 也合理（來源：[2025 ACC/AHA 急性冠心症指引](https://doi.org/10.1161/CIR.0000000000001309)） |
 | | MRA | Eplerenone | MI 後 EF ≤ 40% 合併心衰竭症狀或糖尿病（同上來源） |

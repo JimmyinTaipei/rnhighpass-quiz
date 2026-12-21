@@ -25,7 +25,10 @@ references:
     url: https://npiap.com/
   - title: "EPUAP／NPIAP／PPPIA. Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline(The International Guideline，第 3 版 2019；第 4 版 2025)"
     url: https://internationalguideline.com/
-    note: 2025 版是否修改分期定義未查到，本頁分期依 NPIAP 2016
+    note: 2025 版是否修改分期定義未查到，本頁分期依 NPIAP 2016；半坐臥床頭 ≤ 30 度與營養建議依 NPIAP/EPUAP/PPPIA 2019
+  - title: "NPIAP/EPUAP/PPPIA 2019 Quick Reference - Nutrition & Prevention"
+    url: https://calliope-maracas-7l5d.squarespace.com/s/NPIAP-EPUAP-PPPIA-2019-04_E2D_Nutrition.pdf
+    note: 熱量 30–35 kcal/kg、蛋白質 1.25–1.5 g/kg
   - title: Bergstrom N, Braden BJ, et al. The Braden Scale for Predicting Pressure Sore Risk. Nurs Res. 1987;36(4):205-210
 ---
 壓力性損傷(pressure injury)是**骨突處或醫療器材下方**的皮膚與軟組織，因**長時間受壓或受壓合併剪力**而缺血壞死。2016 年美國國家壓力性損傷諮詢小組(NPIAP, National Pressure Injury Advisory Panel)把舊稱「壓瘡、褥瘡(pressure ulcer)」改為「壓力性損傷」，分期也改用阿拉伯數字；國考舊題仍會寫壓瘡、壓傷。長期臥床的其他影響見 [[activity-immobility]]，翻身擺位見 [[positioning-body-mechanics]]
@@ -177,10 +180,10 @@ references:
 | **不用氣圈** | 氣圈、橡膠圈使壓力集中在一圈、阻斷中央血流 | 反而缺血 |
 | **不按摩發紅處** | 已發紅的骨突處、壓傷部位**不按摩** | 會進一步傷害脆弱組織 |
 | **不用烤燈** | — | 增加代謝需求與燙傷 |
-| 減少剪力 | 搬移時**抬起**不拖拉；半坐臥**先搖床尾再搖床頭**；床頭盡量不超過 **30 度**（來源：[PMC9325194](https://pmc.ncbi.nlm.nih.gov/articles/PMC9325194/)；傳統說法為 45 度） | 防止身體下滑 |
+| 減少剪力 | 搬移時**抬起**不拖拉；半坐臥**先搖床尾再搖床頭**；床頭盡量不超過 **30 度**（來源：[NPIAP/EPUAP/PPPIA 國際壓力性損傷臨床指引](https://internationalguideline.com/)；傳統說法為 45 度） | 防止身體下滑 |
 | 皮膚 | 失禁後**溫和清潔**（弱酸性清潔劑或清水，**不用肥皂猛洗**）、擦乾、塗保護膜或保濕乳液 | 避免浸潤與乾裂 |
-| 輪椅 | 皮膚保護坐墊；定時撐起或換重心；**不久坐超過 1–2 小時**（傳統建議，現行指引依個別耐受度定時減壓，待核對）；脊髓損傷者可用仰躺式輪椅 | 坐骨結節受壓 |
-| 營養 | 熱量 **30–35 kcal/kg**、蛋白質 **1.25–1.5 g/kg**、維生素 A、C、E、鋅與水分 | 組織修補 |
+| 輪椅 | 皮膚保護坐墊；**避免久坐超過 1–2 小時並定時撐起減壓**（如每 15–30 分鐘減壓一次）；脊髓損傷者可用仰躺式輪椅 | 坐骨結節受壓 |
+| 營養 | 熱量 **30–35 kcal/kg**、蛋白質 **1.25–1.5 g/kg**（來源：[NPIAP/EPUAP/PPPIA 2019](https://calliope-maracas-7l5d.squarespace.com/s/NPIAP-EPUAP-PPPIA-2019-04_E2D_Nutrition.pdf)）、維生素 A、C、E、鋅與水分 | 組織修補 |
 | 活動 | **鼓勵主動運動**、早期下床 | 促進循環 |
 | 家屬 | 教家屬看皮膚、翻身、營養 | 居家延續 |
 

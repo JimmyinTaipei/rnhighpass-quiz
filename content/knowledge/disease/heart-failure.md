@@ -14,11 +14,16 @@ reviewed: false
 updated: 2026-09-26
 references:
   - title: 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure
-    url: https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063
+    url: https://pubmed.ncbi.nlm.nih.gov/35363499/
+    note: 四大支柱與 EF 三分類(HFrEF/HFmrEF/HFpEF)
   - title: 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure;2023 Focused Update
     url: https://www.escardio.org/Guidelines
   - title: 2026 ESC Guidelines for the management of heart failure
-    url: https://doi.org/10.1093/eurheartj/ehag100
+    url: https://pubmed.ncbi.nlm.nih.gov/42661420/
+    note: DOI 10.1093/eurheartj/ehag100；取消 HFmrEF 改採 HFrEF(< 50%)與 HFpEF(≥ 50%)二分法
+  - title: StatPearls - Pulmonary Capillary Wedge Pressure
+    url: https://www.ncbi.nlm.nih.gov/books/NBK557748/
+    note: 正常參考值 4–12 mmHg，臨床常用 6–12 mmHg，> 18 mmHg 提示肺鬱血
   - title: 2023 台灣心臟學會 慢性心衰竭藥物治療共識(2023 Consensus of TSOC on the Pharmacological Treatment of Chronic Heart Failure)
     url: https://doi.org/10.6515/ACS.202305_39%283%29.20230301A
   - title: 2024 台灣心臟學會 HFpEF 診斷與治療指引
@@ -43,8 +48,8 @@ references:
 ## 重點摘要 {#summary}
 
 - 心衰竭是心臟**結構或功能異常**，無法打出足夠的血，或必須靠升高的充填壓力維持，造成呼吸困難、疲倦、水腫的**臨床症候群**
-- 口訣「**左肺右身**」：**左心衰竭**血液淤積在肺（端坐呼吸、夜間陣發性呼吸困難、囉音、粉紅色泡沫痰）；**右心衰竭**淤積在體循環（頸靜脈怒張、肝腫大、腹水、下肢水腫）
-- 分類：依 **EF** 分 **HFrEF(≤ 40%)、HFmrEF(41–49%)、HFpEF(≥ 50%)**；ACC/AHA 分期 A–D 只進不退，**NYHA 功能分級**會隨治療改變
+- 口訣「**左肺右身**」：**左心衰竭**血液鬱積在肺（端坐呼吸、夜間陣發性呼吸困難、囉音、粉紅色泡沫痰）；**右心衰竭**鬱積在體循環（頸靜脈怒張、肝腫大、腹水、下肢水腫）
+- 分類：依 **2022 AHA/ACC/HFSA** 分 **HFrEF(≤ 40%)、HFmrEF(41–49%)、HFpEF(≥ 50%)**（**2026 ESC** 指引已廢除 HFmrEF，改採二分法：**HFrEF(< 50%)** 與 **HFpEF（≥ 50%，且未曾低於 50%）**）；ACC/AHA 分期 A–D 只進不退，**NYHA 功能分級**會隨治療改變
 - **HFrEF 四大支柱**（都能降低死亡與住院）：ARNI／ACEI／ARB、β 阻斷劑、MRA、SGLT2 抑制劑；利尿劑只緩解鬱血、不改變預後
 - **急性肺水腫**處置：先**高坐臥、雙腳下垂**，再給氧、靜脈 furosemide、必要時 nitroglycerin 與正壓呼吸；心因性與非心因性肺水腫比較見 [[pulmonary-embolism-hypertension#pulmonary-edema]]，正壓呼吸（CPAP、BiPAP）見 [[mechanical-ventilation#principle]]
 - 居家照護：每日同時間量體重、限鈉、遵從服藥、症狀惡化早期就醫
@@ -56,7 +61,7 @@ references:
 - **ACEI**：Ang II ↓ 降**後負荷**、醛固酮 ↓ 降**前負荷**、bradykinin 增加、抑制心室重塑；**carvedilol** 用於穩定期，急性失代償時不可新開始
 - **Dobutamine**(β₁)增加收縮力
 - **Milrinone** 是 PDE3 抑制劑，只可短期使用
-- 舊教科書稱 digoxin 為首選；現行只用於症狀控制或心房顫動控速
+- 傳統觀念／國考舊題稱 digoxin 為首選；現行只用於症狀控制或心房顫動控速
 - Digoxin + 排鉀利尿劑 → 低血鉀 → 增加毛地黃中毒
 - **PCWP** 正常 6–12 mmHg，> 18 表示肺鬱血；**運動心電圖不能**評估心輸出量
 - 輸液過量：先**調慢點滴**、半坐臥、給氧、通知醫師，不要直接拔管；心衰竭病人輸血選濃縮紅血球並放慢速度
@@ -167,7 +172,7 @@ references:
 
 ### 左心衰竭與右心衰竭 {#left-vs-right}
 
-口訣「**左肺右身**」：左心衰竭 → 血液淤積在**肺循環**；右心衰竭 → 淤積在**體循環**。臨床上左心衰竭最常見，而且**最常導致右心衰竭**（肺高壓增加右心後負荷）；單純右心衰竭常見於肺部疾病（**肺心症**）、肺栓塞、肺動脈高壓、右心室梗塞
+口訣「**左肺右身**」：左心衰竭 → 血液鬱積在**肺循環**；右心衰竭 → 鬱積在**體循環**。臨床上左心衰竭最常見，而且**最常導致右心衰竭**（肺高壓增加右心後負荷）；單純右心衰竭常見於肺部疾病（**肺心症**）、肺栓塞、肺動脈高壓、右心室梗塞
 
 :::table{#kb-heart-failure-left-vs-right-14b52cbb title="心衰竭｜左心衰竭與右心衰竭：左心衰竭（肺鬱血 + 心輸出量不足）／右心衰竭（體循環鬱血）"}
 
@@ -280,7 +285,7 @@ references:
   3. 考試仍以 ≤ 40 / 41–49 / ≥ 50 作答
 - HFimpEF 停藥後約 4 成在 6 個月內復發(TRED-HF)，所以指引建議**繼續原本的藥物**（來源：[2026 ESC 心衰竭指引](https://doi.org/10.1093/eurheartj/ehag100) p.36–37）
 
-舊教科書以「收縮性/舒張性心衰竭」區分，大致對應 HFrEF/HFpEF
+傳統分類以「收縮性/舒張性心衰竭」區分，大致對應 HFrEF/HFpEF
 
 ### 急性與慢性 {#acute-chronic}
 
@@ -387,7 +392,7 @@ references:
      1. **2–4 週內**四類全部用上：先求四類都用上低劑量、再逐步加量
      2. 可先 **SGLT2i + MRA**，再加 ARNI、最後 β 阻斷劑
      3. 收縮壓偏低時可先 β 阻斷劑；ARNI 需收縮壓 ≥ 100 mmHg
-  3. 傳統教科書「依序 ACEI → β 阻斷劑 → MRA」的做法需約 6 個月，已不建議
+  3. 傳統做法「依序 ACEI → β 阻斷劑 → MRA」需約 6 個月，已不建議
 - 住院中病情穩定後就應開始（台灣共識條件：收縮壓 ≥ 90 mmHg、靜脈利尿劑 6 小時內未加量、靜脈血管擴張劑停 ≥ 6 小時、強心劑停 > 24 小時）（同上來源 p.17–19）
 
 
@@ -456,7 +461,7 @@ references:
 - **Carvedilol**（α₁ + β 阻斷）用於**穩定期**慢性心衰竭，急性失代償時不可新開始
 - **Dobutamine**(β₁)增加心收縮力與 CO;**milrinone** 是 **PDE3 抑制劑**（強心 + 擴血管），只可短期使用
 - **Dopamine** 劑量效應：低劑量(1–3 µg/kg/min)D₁ 擴張腎血管；中劑量(3–10)β₁ 增加收縮力；高劑量(> 10)α₁ 收縮血管。「低劑量 dopamine 保護腎臟」現已證實無效
-- 舊教科書稱 **digoxin 為心衰竭首選**；現行首選是四大支柱，digoxin 只用於症狀控制或心房顫動控速
+- 傳統觀念／國考舊題稱 **digoxin 為心衰竭首選**；現行首選是四大支柱，digoxin 只用於症狀控制或心房顫動控速
 - Digoxin + **排鉀利尿劑** → 低血鉀 → **增加**毛地黃中毒
 :::
 
@@ -550,7 +555,7 @@ references:
   1. **1 天增加 > 1 公斤**，或 **2–3 天內增加 > 1.5–2 公斤**，或**一週增加 > 2 公斤**
   2. 或水腫、呼吸困難加重 → **儘快回診或聯絡醫療團隊**（可能需要調整利尿劑）
   3. ESC 將「體重增加 > 2 公斤/週」列為心衰竭徵象（來源：[2026 ESC 心衰竭指引](https://doi.org/10.1093/eurheartj/ehag100) p.22）
-  4. 各教科書的天數與公斤數略有不同，核心是「**短期內體重突然增加就要通報**」
+  4. 各參考資料的天數與公斤數略有不同，核心是「**短期內體重突然增加就要通報**」
 - 記錄血壓、脈搏、症狀；注意是否需要多墊枕頭才能睡、夜間喘醒、咳嗽增加、腳腫、尿量減少、食慾變差
 - 出現**休息時呼吸困難、胸痛、暈厥、粉紅色泡沫痰** → 立即就醫（撥 119）
 

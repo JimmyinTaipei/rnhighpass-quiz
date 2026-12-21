@@ -17,6 +17,9 @@ updated: 2026-10-24
 references:
   - title: 華杏《內外科護理學》下冊，第 21 章皮膚系統疾病之護理，傷口評估、影響癒合因素、傷口照護原則、傷口床準備與現代敷料
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫；濕潤環境上皮化約為乾燥 2 倍、微量元素、TIMEING 原則與依滲液選擇敷料依此書；商品名不列
+  - title: Modern Wound Dressings and Exudate Management (PMC7951626)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7951626/
+    note: 核對各類現代敷料之滲液吸收能力分類（藻膠用於中到大量滲液）
 ---
 本頁整理傷口照護原則、清創與各種敷料的選擇，以及換藥步驟。傷口的分類、顏色評估與癒合三期見 [[bandaging#wounds]]，細胞層次的修復見 [[inflammation-repair#healing-phases]]，壓力性損傷各期的敷料見 [[pressure-injury#treatment]]，燒傷傷口見 [[burns#wound-care]]，膠帶造成的皮膚損傷見 [[hygiene-comfort-care#adhesive]]
 
@@ -71,7 +74,7 @@ references:
 
 :::
 
-- 依滲液選擇：**乾燥 → 親水凝膠或親水性膠體**；**少量 → 透明薄膜、親水凝膠、藻膠**（課本這樣列；一般藻膠用於中到大量滲液，國考答案也是滲液多）；**中量 → 親水性纖維、泡棉、親水性膠體**；**大量 → 高吸收敷料或傷口引流袋**
+- 依滲液選擇：**乾燥 → 親水凝膠或親水性膠體**；**少量 → 透明薄膜、親水凝膠、薄型親水性膠體**；**中到大量 → 藻膠（海藻酸鈣）、親水性纖維、泡棉**；**大量 → 高吸收敷料或傷口引流袋**（來源：[PMC7951626](https://pmc.ncbi.nlm.nih.gov/articles/PMC7951626/)）
 
 ## 換藥步驟 {#dressing-change}
 

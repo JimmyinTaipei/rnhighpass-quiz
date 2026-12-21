@@ -30,6 +30,9 @@ references:
   - title: LITFL Compartment Syndrome；WikEM Compartment syndrome
     url: https://litfl.com/compartment-syndrome-ccc/
     note: 輔助參考（臨床教學摘要）；正式診斷切點與處置以上述 AAOS 2019 臨床指引為準
+  - title: Dubois B, Esculier JF. Soft-tissue injuries simply need PEACE and LOVE. Br J Sports Med 2020;54(2):72–73
+    url: https://pubmed.ncbi.nlm.nih.gov/31377722/
+    note: PEACE & LOVE 軟組織損傷急性期與次急性期處置原則
 ---
 骨折是骨的連續性中斷，常合併肌肉、血管、神經損傷。本頁整理骨折分類與表徵、急救、癒合過程、併發症與腔室症候群、石膏、牽引、外固定器、髖骨骨折、脫臼、截肢，以及兒童與新生兒骨折；骨的構造見 [[skeletal-system]]，石膏肢體的基本照護與拐杖見 [[activity-immobility#cast-care]]，扭傷冷熱敷見 [[heat-cold-therapy#sprain]]，脂肪栓塞的機轉見 [[thrombosis-embolism-infarction#fat-embolism]]，骨質疏鬆骨折見 [[osteoporosis]]
 
@@ -168,7 +171,7 @@ references:
 
 :::
 
-- 基護與部分課本只講 **5P**（少了冰冷）；**腫脹、瘀斑、皮膚出血斑點都不是 6P**
+- 基護與部分傳統教材只講 **5P**（少了冰冷）；**腫脹、瘀斑、皮膚出血斑點都不是 6P**
 - 處置
    1. **立即**通知醫師，**鬆開或剖開石膏、移除敷料與彈繃**
    2. 肢體放在**與心臟同高**：抬高會降低動脈灌注壓，加重缺血；**不冰敷、不熱敷**
@@ -305,7 +308,7 @@ references:
 
 ### 術後照護 {#amputation-care}
 
-1. **控制水腫、塑形**：術後**立即用彈性繃帶**由遠端往近端、以**回反摺形**包紮殘肢（見 [[bandaging#techniques]]）；或用硬敷料
+1. **控制水腫、塑形**：每次以彈性繃帶包紮殘肢前，**須先評估、清潔傷口並更換無菌敷料**；術後**立即用彈性繃帶**由遠端往近端、以**回反摺形**包紮殘肢（見 [[bandaging#techniques]]）；或用硬敷料
 2. **抬高殘肢**減輕腫脹，但**不超過 24–48 小時**，之後不再墊枕頭（避免**屈曲攣縮**）
 3. **預防攣縮**
    1. **膝上截肢**：怕**髖關節屈曲、外展攣縮** → 每天**俯臥**數次、殘肢**維持內收**，**兩腿間不放枕頭**
@@ -354,7 +357,7 @@ references:
    4. **過度使用症候群(overuse syndrome)**：反覆微小創傷超過組織修復速度，常見如肌腱炎、滑囊炎、壓力性骨折與腕隧道症候群；核心處置是停止或減少誘發動作、休息與調整姿勢
 - **急性期處理原則**
    1. **國考常用 PRICE**：保護(protection)、休息(rest)、冰敷(ice)、加壓(compression)、抬高(elevation)；急性期（24–48 小時內）冷敷並使用彈性繃帶適度固定、抬高患肢高於心臟，**不可立即熱敷或按摩**（冷熱敷細節見 [[heat-cold-therapy#sprain]]）
-   2. **現行運動傷害指引趨勢(PEACE & LOVE)**：急性期避免過度依賴抗發炎藥與長時間冰敷，急性腫脹稍緩後在無痛範圍內及早適度負重與循序漸進活動(optimal loading)，有助組織排列與功能恢復（待核對 BJSM 2020 原文來源）
+   2. **現行運動傷害指引趨勢(PEACE & LOVE)**：急性期避免過度依賴抗發炎藥與長時間冰敷，急性腫脹稍緩後在無痛範圍內及早適度負重與循序漸進活動(optimal loading)，有助組織排列與功能恢復（來源：[Dubois & Esculier, *Br J Sports Med* 2020](https://pubmed.ncbi.nlm.nih.gov/31377722/)）
    3. **警示徵象**：劇痛無法負重、明顯畸形、皮膚發冷發麻或遠端脈搏減弱，應懷疑骨折或神經血管受損並儘速就醫
 
 ## 綜合考題 {#questions}

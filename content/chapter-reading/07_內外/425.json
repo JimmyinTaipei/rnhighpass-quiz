@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 425,
-  "version": 1,
-  "revision": "rev-425-1",
+  "version": 2,
+  "revision": "rev-425-2",
   "status": "review",
   "intro": "425/intro.md",
   "sections": [
@@ -125,6 +125,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7704-8",
+          "source": "neuro-assessment#mental-status",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -220,7 +227,6 @@
         }
       ],
       "practiceIds": [
-        "106-2_makeup_MS_002",
         "112-1_MS_007"
       ],
       "extensions": []
@@ -289,7 +295,6 @@
       ],
       "practiceIds": [
         "105-2_MS_004",
-        "106-1_MS_004",
         "106-2_makeup_MS_004"
       ],
       "extensions": []
@@ -332,7 +337,6 @@
         }
       ],
       "practiceIds": [
-        "106-1_MS_006",
         "106-1_MS_007",
         "109-2_MS_008"
       ],
@@ -421,6 +425,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-7709-4"
+        },
+        {
+          "readingItemId": "t-7710-2",
+          "source": "stroke#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7709-1"
         }
       ],
       "practiceIds": [
@@ -481,11 +492,17 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7711-6",
+          "source": "cranial-nerves#each-nerve",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "109-2_MS_004",
-        "111-2_MS_004",
         "112-1_MS_004"
       ],
       "extensions": []
@@ -619,6 +636,20 @@
         {
           "readingItemId": "t-7714-5",
           "source": "dementia#bpsd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7714-6",
+          "source": "antiparkinson-drugs#levodopa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7714-7",
+          "source": "antiparkinson-drugs#nursing",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -787,11 +818,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "115-2_MS_050"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "b8847b3501fdaf154fba8055817cf6dd4ca053333f30f8779a2086d7f44cfb8d"
+  "sourceDigest": "0e35ff0913dc524cd3e1e38e4c98241506de2a9c07e22ac6ae4b36631ee606d3"
 }

@@ -17,6 +17,9 @@ references:
     url: https://www.uptodate.com/contents/clinical-features-and-diagnosis-of-acute-bacterial-meningitis-in-adults
   - title: UpToDate：Pathogenesis and pathophysiology of bacterial meningitis(2026)
     url: https://www.uptodate.com/contents/pathogenesis-and-pathophysiology-of-bacterial-meningitis
+  - title: Normal CSF reference values in adults (PMC11845238)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11845238/
+    note: 成人側臥 CSF 壓力 70–180 mmH₂O、蛋白 15–45 mg/dL、葡萄糖約血糖 60–80%(50–80 mg/dL)
   - title: OpenStax. Medical-Surgical Nursing; Microbiology(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---

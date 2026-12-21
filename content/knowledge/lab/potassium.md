@@ -20,6 +20,9 @@ references:
     url: https://doi.org/10.1093/eurheartj/ehag100
   - title: 童綜合醫院 藥品查詢系統：氯化鉀注射液 15%
     url: https://zh-tw.sltung.com.tw/tung/OPD/DGDF/ST/IKCL/index.html
+  - title: StatPearls - Potassium Chloride
+    url: https://www.ncbi.nlm.nih.gov/books/NBK539791/
+    note: 靜脈補鉀濃度與滴速安全基準（嚴禁 IV push，周邊通常 ≤ 40 mEq/L、< 10 mEq/h）
   - title: 2025 American Heart Association Guidelines for CPR and Emergency Cardiovascular Care(Adult Advanced Life Support;Special Circumstances of Resuscitation)
     url: https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines
   - title: UK Kidney Association. Clinical Practice Guideline:Treatment of Acute Hyperkalaemia in Adults(2023)

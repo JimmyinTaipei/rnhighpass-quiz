@@ -16,7 +16,10 @@ summary: |
   護理：吞嚥篩檢後才由口進食、良肢位擺位、患側不量血壓、物品放健側、單側忽略要提醒注意患側、預防便秘與跌倒。
 references:
   - title: 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke(AHA／ASA). Stroke 2026;57:e316–e436
-    url: https://doi.org/10.1161/STR.0000000000000513
+    url: https://pubmed.ncbi.nlm.nih.gov/41582814/
+    note: DOI 10.1161/STR.0000000000000513；發作 4.5 小時內 tenecteplase 0.25 mg/kg 或 alteplase 0.9 mg/kg
+  - title: 衛生福利部健保署：放寬靜脈血栓溶解劑給付至發作 4.5 小時內(112-10-01)
+    url: https://www.mohw.gov.tw/cp-16-76091-1.html
   - title: 2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage(AHA／ASA). Stroke 2023;54:e314–e370
     url: https://doi.org/10.1161/STR.0000000000000436
   - title: 台灣腦中風學會。2023 急性缺血中風動脈內血栓移除治療指引更新
@@ -130,7 +133,7 @@ references:
 - **平穩控制血壓**（自發性腦內出血收縮壓 **150–220 mmHg** 者，平穩降至目標 **140 mmHg、維持 130–150 mmHg**，避免驟降 **< 130 mmHg**；來源：[2022 AHA／ASA ICH 指引](https://doi.org/10.1161/STR.0000000000000407)）、矯正抗凝血作用（例如 vitamin K、凝血因子製劑）
 - **預防顱內壓升高**：外傷或 SAH 後 IICP 常在最初 **72 小時內**發生，非 1 週後(105-1_MS_005)；床頭抬高 **30 度**（不是平躺）、頭頸正中、**軟便劑(MgO)**避免用力解便、避免咳嗽與憋氣（見 [[increased-icp#nursing]]）
 - 大血腫或小腦出血可能手術清除
-- **蜘蛛膜下腔出血（動脈瘤破裂）**（來源：[2023 AHA／ASA 動脈瘤性蜘蛛膜下腔出血指引](https://doi.org/10.1161/STR.0000000000000436)）
+- **蜘蛛膜下腔出血（動脈瘤破裂）**（可見**腦膜刺激徵象：頸部僵硬、Kernig 陽性、Brudzinski 陽性**；來源：[2023 AHA／ASA 動脈瘤性蜘蛛膜下腔出血指引](https://doi.org/10.1161/STR.0000000000000436)）
   1. **再出血**：多在第一天，要盡早以**栓塞(coiling)或夾閉(clipping)**處理動脈瘤
   2. **動脈瘤預防措施**：絕對安靜、減少刺激與探訪、光線柔和、床頭抬高、軟便劑、止痛、避免用力
   3. **血管痙攣**：出血後約 **3–14 天**最容易發生，造成遲發性腦缺血 → 口服 **nimodipine** 預防；維持正常血量

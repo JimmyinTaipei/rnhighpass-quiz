@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 420,
-  "version": 1,
-  "revision": "rev-420-1",
+  "version": 2,
+  "revision": "rev-420-2",
   "status": "review",
   "intro": "420/intro.md",
   "sections": [
@@ -99,6 +99,20 @@
         {
           "readingItemId": "t-7643-11",
           "source": "urine-culture#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-12",
+          "source": "renal-function-tests#creatinine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7643-13",
+          "source": "creatinine-egfr#cr-kinetics",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -446,6 +460,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7647-4",
+          "source": "urinary-tract-infection#urine-acidification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -480,7 +501,6 @@
       ],
       "practiceIds": [
         "111-2_MS_066",
-        "111-1_MS_063",
         "106-2_makeup_MS_064"
       ],
       "extensions": []
@@ -741,7 +761,7 @@
       "order": 5,
       "natural_key": "泌尿道疾病>排尿障礙與神經性膀胱",
       "title": "排尿障礙與神經性膀胱",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7653-1",
@@ -756,6 +776,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-7649-6"
+        },
+        {
+          "readingItemId": "t-7653-3",
+          "source": "urinary-elimination#retention-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7653-4",
+          "source": "urinary-elimination#voiding-problems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -788,5 +822,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "f1adc0ddf802a6bf5e877a9bc6b04493be148f449b676be2d804f412cbb5f33b"
+  "sourceDigest": "36486caa832461be04a9c85b208402f272aedcc536f7485cbcc6c3d4c17ad408"
 }

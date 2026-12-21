@@ -27,8 +27,17 @@ references:
     url: https://www.who.int/publications/i/item/WHO-FWC-ALC-19.1
     note: 內在能力六項：認知、行動、營養、視力、聽力、憂鬱
   - title: 國民健康署 代謝症候群判定標準
-    url: https://www.hpa.gov.tw/Pages/List.aspx?nodeid=359
-    note: 5 項中 ≥ 3 項(2007 年公告；13-0c 來源包整理)
+    url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=867&pid=8219&sid=10981
+    note: 成人代謝症候群 5 項判定指標中 ≥ 3 項
+  - title: 國民健康署 減鹽衛教
+    url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1161&pid=6648
+    note: 成人每日食鹽建議 ≤ 6 g（鈉 2,400 mg）
+  - title: WHO Sodium reduction fact sheet
+    url: https://www.who.int/news-room/fact-sheets/detail/sodium-reduction
+    note: 成人每日鈉 < 2,000 mg（約食鹽 < 5 g）
+  - title: WHO Guidelines on physical activity and sedentary behaviour (2020)
+    url: https://www.who.int/publications/i/item/9789240015128
+    note: 成人每週 150–300 分鐘中度或 75–150 分鐘費力活動
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點；113-3-精社-39 考選部更正答案為 A
 ---
@@ -69,11 +78,11 @@ references:
 | 系統 | 變化 |
 |---|---|
 | 心血管 | 心肌彈性降低、**心輸出量下降**、血管阻力上升 |
-| 消化 | **唾液分泌減少** |
+| 消化 | **唾液分泌減少**、**腸道鈣質吸收減少** |
 | 內分泌 | **胰島素分泌減少**、胰島素阻抗增加 |
 | 神經 | **腦組織重量減少** |
 | 感官 | 聽力常先失去**高頻**；可放慢語速、使用較低音調。淚液分泌可減少，嗅覺與味覺可減退 |
-| 免疫與體溫調節 | 感染時可能**沒有典型發燒**，應合併其他症狀評估 |
+| 免疫與體溫調節 | **免疫力降低**；感染時可能**沒有典型發燒**，應合併其他症狀評估 |
 
 :::
 
@@ -197,7 +206,7 @@ references:
 - 高血壓危險因子：妊娠高血壓病史、久坐、壓力熬夜、肥胖；**BMI 24** 是過重邊緣，危險性最低（107-2 題）
 - 使血壓突然上升：**溫差大**、**用力排便**(Valsalva)（106-1 題）；高血壓衛教見 [[hypertension]]
 - 學生血脂異常：教看**營養標示**、增加運動、了解危害、均衡飲食、戒菸；不用降膽固醇飲料取代水、不要不吃早餐
-- **痛風**：避免**啤酒**、每日喝水 **≥ 2,000 mL**（來源：衛福部國健署痛風飲食衛教）、定期驗腎功能；**豆苗、蘑菇、蘆筍**等高普林蔬菜在頻繁發作時少吃（109-2 題）
+- **痛風**：避免**啤酒**、每日喝水 **≥ 2,000 mL**（來源：衛福部國健署痛風飲食衛教）、定期驗腎功能；**豆苗、蘑菇、蘆筍**等高普林蔬菜在頻繁發作時少吃（國考 109-2 考點；現行 ACR 指引已不限制高普林蔬菜）
 
 ::questions{ids="109-1_PC_080,105-2_PC_080,108-1_PC_080,106-1_PC_077,112-2_PC_078,108-2_PC_057,108-1_PC_051,107-2_PC_079,106-1_PC_078,107-2_PC_047,105-1_PC_071,109-2_PC_076"}
 

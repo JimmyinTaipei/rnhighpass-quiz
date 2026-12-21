@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 424,
-  "version": 2,
-  "revision": "rev-424-2",
+  "version": 3,
+  "revision": "rev-424-3",
   "status": "review",
   "intro": "424/intro.md",
   "sections": [
@@ -43,6 +43,20 @@
         {
           "readingItemId": "t-7691-3",
           "source": "bone-marrow-exam#post-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7691-4",
+          "source": "complete-blood-count#anc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7691-5",
+          "source": "anc#reference-and-formula",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -188,7 +202,6 @@
         }
       ],
       "practiceIds": [
-        "109-2_MS_042",
         "113-1_MS_026",
         "114-3_MS_021"
       ],
@@ -243,9 +256,7 @@
         }
       ],
       "practiceIds": [
-        "108-2_MS_034",
-        "111-2_MS_035",
-        "115-1_MS_022"
+        "111-2_MS_035"
       ],
       "extensions": []
     },
@@ -386,7 +397,6 @@
         }
       ],
       "practiceIds": [
-        "106-2_makeup_MS_042",
         "112-1_MS_035",
         "114-2_MS_023"
       ],
@@ -547,11 +557,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "107-2_MS_068"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "8c1e0a8c7119015a9fbb57f0e644655832f134341313dd0f9521fac4e6a717e1"
+  "sourceDigest": "14b5bc469543656cea467c63057e4ef8a2be2dbf2254a09457d15a119e885e9d"
 }
