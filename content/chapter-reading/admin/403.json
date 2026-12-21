@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "06_行政",
   "chapterId": 403,
-  "version": 1,
-  "revision": "rev-403-1",
+  "version": 2,
+  "revision": "rev-403-2",
   "status": "review",
-  "sourceDigest": "0d296a4e4e66c9fb7ba9d913fb68601e75c31ede3bca5f73c04ae5b091b483a6",
+  "sourceDigest": "d8f749f6abc1d2d625bc10d972a748cd9ccf17977c6c55a892fa2bbda2a6afd1",
   "intro": "403/intro.md",
   "sections": [
     {
@@ -446,6 +446,14 @@
       "title": "權變理論（費德勒）",
       "coverage": "primary",
       "items": [
+        {
+          "readingItemId": "back-contingency",
+          "source": "management-theories#modern",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "modern-main",
+          "row": "權變理論"
+        },
         {
           "readingItemId": "fiedler-main",
           "source": "leadership-theories#fiedler",

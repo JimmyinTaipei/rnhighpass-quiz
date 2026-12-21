@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "06_行政",
   "chapterId": 404,
-  "version": 1,
-  "revision": "rev-404-1",
+  "version": 2,
+  "revision": "rev-404-2",
   "status": "review",
   "sections": [
     {
@@ -335,5 +335,5 @@
     }
   ],
   "intro": "404/intro.md",
-  "sourceDigest": "0c0844111d99205be442421d69a1498351b8f67fef60f3de8f5657e83a40d347"
+  "sourceDigest": "5ebd0061021e4ebcf4859eb40906ea2cbd669b3cd14a00c98fdff8c19b2781fe"
 }

@@ -136,7 +136,7 @@ Donabedian(1966)把醫療品質分成三個面向。判斷口訣：**資源與�
 :::
 
 - **策略控制適用高階主管**；基層主管負責第一線**作業控制**
-- 控制的程序：訂定標準 → 衡量實際績效 → 比較實際與標準之差異 → 採取修正或糾正行動（來源：[OpenStax Principles of Management 17.8](https://openstax.org/books/principles-management/pages/17-8-the-control-and-involvement-oriented-approaches-to-planning-and-controlling)），成本控制應用見 [[nursing-cost-analysis#cost-control]]
+- 控制的程序：訂定標準 → 衡量實際績效 → 比較實際與標準之差異 → 採取修正或糾正行動，成本控制應用見 [[nursing-cost-analysis#cost-control]]
 - 控制的原則：成果要能**量化**；把**會產生重大影響的活動**當重點；訂定**可容忍範圍**；過程中發現重大差距要**即時修正**
 
 ::questions{ids="112-1_FA_073"}
@@ -153,9 +153,9 @@ Donabedian(1966)把醫療品質分成三個面向。判斷口訣：**資源與�
 | | **成本分析與損益平衡點(BEP)** | 追蹤直接／間接與固定／變動成本、計算損益平衡服務量並以 ABC 重點控管，詳見 [[nursing-cost-analysis]] | 事前＋事後 |
 | | **財務報表與財務稽核** | 透過損益表與帳務稽核檢視單位收支與經費執行偏差 | 事後 |
 | **作業與進度** | **親身觀察與走動管理**(MBWA) | 主管直接巡視病房與工作現場，觀察照護行為、環境安全與人員負荷；醫院評鑑結合以病人為焦點的追蹤方法學(PFM)，見 [[accreditation-evaluation#pfm]] | 同步 |
-| | **甘特圖**(Gantt chart) | 以橫條時間軸對照各項工作排程與實際進度，適合線性時程追蹤（來源：[OpenStax Introduction to Business 2e 10.5](https://openstax.org/books/introduction-business-2e/pages/10-5-production-and-operations-control)）；見 [[quality-improvement-tools#seven-tools]] | 事前＋同步 |
-| | **計畫評核術(PERT)與要徑法(CPM)** | 把複雜專案拆成次目標與活動網絡，估計各活動時間並找出決定總工期的**要徑**(critical path)，控管進度瓶頸（來源：[OpenStax Introduction to Business 2e 10.5](https://openstax.org/books/introduction-business-2e/pages/10-5-production-and-operations-control)） | 事前＋同步 |
-| | **目標管理**(MBO) | 主管與部屬共同訂定可衡量的目標，藉由自我控制與定期回饋檢核成果（來源：[OpenStax Principles of Management 17.7](https://openstax.org/books/principles-management/pages/17-7-management-by-objectives-a-planning-and-control-technique)）；見 [[objectives-time-management#mbo]] | 事前＋事後 |
+| | **甘特圖**(Gantt chart) | 以橫條時間軸對照各項工作排程與實際進度，適合線性時程追蹤；見 [[quality-improvement-tools#seven-tools]] | 事前＋同步 |
+| | **計畫評核術(PERT)與要徑法(CPM)** | 把複雜專案拆成次目標與活動網絡，估計各活動時間並找出決定總工期的**要徑**(critical path)，控管進度瓶頸 | 事前＋同步 |
+| | **目標管理**(MBO) | 主管與部屬共同訂定可衡量的目標，藉由自我控制與定期回饋檢核成果；見 [[objectives-time-management#mbo]] | 事前＋事後 |
 | **品質、稽核與資訊** | **護理稽核與醫院評鑑** | 透過同時性（住院中）或回顧性（出院後病歷）護理稽核及評鑑查證，比對實際照護與標準差距（來源：[PMC3799087](https://pmc.ncbi.nlm.nih.gov/articles/PMC3799087/)）；見 [[quality-management-concepts#qa]]、[[accreditation-evaluation]] | 同步＋事後 |
 | | **品質管理工具與平衡計分卡(BSC)** | 用查檢表蒐集資料、管制圖監測流程穩定度、PDCA 持續改善，並以 BSC 兼顧財務、顧客、內部流程、學習成長四構面，見 [[quality-improvement-tools]] | 同步＋事後 |
 | | **管理與護理資訊系統**(MIS／NIS) | 即時彙整護病比、品質指標、異常事件通報與電子病歷稽核軌跡，提早偵測偏差，見 [[nursing-information-systems]] | 同步＋事後 |
@@ -164,8 +164,8 @@ Donabedian(1966)把醫療品質分成三個面向。判斷口訣：**資源與�
 :::
 
 1. **甘特圖 vs PERT 的區別**
-   1. **甘特圖**：以條狀圖呈現各項工作的起訖時間與完成進度，直覺但較難呈現多項任務間的複雜相依關係（來源：[OpenStax Introduction to Business 2e 10.5](https://openstax.org/books/introduction-business-2e/pages/10-5-production-and-operations-control)）
-   2. **PERT**：以活動網絡圖呈現任務先後相依性，透過最樂觀、最可能、最悲觀三點時間估計掌握不確定性並標出**要徑**，任何要徑延誤都會影響總完工日（來源：[OpenStax Introduction to Business 2e 10.5](https://openstax.org/books/introduction-business-2e/pages/10-5-production-and-operations-control)）
+   1. **甘特圖**：以條狀圖呈現各項工作的起訖時間與完成進度，直覺但較難呈現多項任務間的複雜相依關係
+   2. **PERT**：以活動網絡圖呈現任務先後相依性，透過最樂觀、最可能、最悲觀三點時間估計掌握不確定性並標出**要徑**，任何要徑延誤都會影響總完工日
 2. **臨床實作原則**
    1. **聚焦重大影響活動**：優先控管會嚴重影響病人安全與品質的關鍵節點，例如給藥過程、病人辨識、檢體採集運送與感染管制（來源：[台灣病人安全資訊網](https://www.patientsafety.mohw.gov.tw/)）
    2. **兼顧定量與定性回饋**：除了預算與不良事件比率等量化指標，也透過親身觀察與病家回饋掌握照護品質，發現超標即啟動修正而非僅事後究責

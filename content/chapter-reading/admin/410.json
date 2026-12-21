@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "06_行政",
   "chapterId": 410,
-  "version": 1,
-  "revision": "rev-410-1",
+  "version": 2,
+  "revision": "rev-410-2",
   "status": "review",
-  "sourceDigest": "f51654da81d7806e1f4ee00e5b36751a47c868582e0dba8902ed283905c26419",
+  "sourceDigest": "1b510a80020f5d84a2aa9237a97ed642227c73f083987aae8f8062bbc4372afe",
   "intro": "410/intro.md",
   "sections": [
     {
@@ -51,7 +51,7 @@
         {
           "readingItemId": "eol-law",
           "source": "end-of-life-care#law",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         },
