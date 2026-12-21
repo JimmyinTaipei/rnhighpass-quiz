@@ -4,7 +4,7 @@
   "chapterId": 457,
   "version": 1,
   "revision": "rev-457-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6311",
@@ -13,15 +13,7 @@
       "natural_key": "常見的發展、心理健康問題及護理",
       "title": "常見的發展、心理健康問題及護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6311-1",
-          "source": "autism-spectrum-disorder#manifestations",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +23,42 @@
       "order": 1,
       "natural_key": "常見的發展、心理健康問題及護理>智能不足、自閉症",
       "title": "智能不足、自閉症",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8141-1",
-          "source": "autism-spectrum-disorder#manifestations",
+          "source": "intellectual-disability#criteria",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6311-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8141-2",
+          "source": "intellectual-disability#severity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8141-3",
+          "source": "autism-spectrum-disorder#core-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8141-4",
+          "source": "autism-spectrum-disorder#nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_OP_058",
+        "112-1_OP_041",
+        "113-2_OP_028"
+      ],
       "extensions": []
     },
     {
@@ -54,13 +71,38 @@
       "items": [
         {
           "readingItemId": "t-8142-1",
-          "source": "eating-disorders#manifestations",
+          "source": "child-adolescent-mental-health#youth-depression",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8142-2",
+          "source": "eating-disorders#behavior",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8142-3",
+          "source": "eating-disorders#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8142-4",
+          "source": "eating-disorders#acute-nursing",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_OP_053",
+        "113-1_OP_027",
+        "115-1_OP_027"
+      ],
       "extensions": []
     },
     {
@@ -77,9 +119,27 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8143-2",
+          "source": "child-adolescent-mental-health#conduct-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8143-3",
+          "source": "child-adolescent-mental-health#bullying",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_PC_030",
+        "112-2_PC_030",
+        "114-1_PC_044"
+      ],
       "extensions": []
     },
     {
@@ -92,13 +152,38 @@
       "items": [
         {
           "readingItemId": "t-8144-1",
-          "source": "adhd#manifestations",
+          "source": "adhd#core-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8144-2",
+          "source": "adhd#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8144-3",
+          "source": "adhd#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8144-4",
+          "source": "adhd#nursing-principles",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_OP_044",
+        "110-2_PC_034",
+        "114-3_OP_026"
+      ],
       "extensions": []
     },
     {
@@ -117,7 +202,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-2_OP_054",
+        "111-2_OP_077",
+        "113-3_PC_020"
+      ],
       "extensions": []
     },
     {
@@ -126,8 +215,51 @@
       "order": 6,
       "natural_key": "常見的發展、心理健康問題及護理>物質濫用、認知障礙症",
       "title": "物質濫用、認知障礙症",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8146-1",
+          "source": "substance-use-disorders#opioids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8146-2",
+          "source": "substance-use-disorders#stimulants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8146-3",
+          "source": "substance-use-disorders#nursing-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8146-4",
+          "source": "delirium#core-features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8146-5",
+          "source": "dementia#cognitive-symptoms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8146-6",
+          "source": "dementia#stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -138,15 +270,7 @@
       "natural_key": "兒童虐待",
       "title": "兒童虐待",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6312-1",
-          "source": "family-violence#child-abuse",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -156,17 +280,26 @@
       "order": 1,
       "natural_key": "兒童虐待>定義、類型與身體表徵",
       "title": "定義、類型與身體表徵",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8147-1",
-          "source": "family-violence#child-abuse",
+          "source": "family-violence#child-abuse-types",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6312-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8147-2",
+          "source": "family-violence#child-abuse-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_PC_034"
+      ],
       "extensions": []
     },
     {
@@ -175,8 +308,23 @@
       "order": 2,
       "natural_key": "兒童虐待>對兒童身心的影響與診斷性檢查護理",
       "title": "對兒童身心的影響與診斷性檢查護理",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8148-1",
+          "source": "family-violence#child-dv-impact",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8148-2",
+          "source": "family-violence#child-abuse-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -186,8 +334,16 @@
       "order": 3,
       "natural_key": "兒童虐待>預防受虐事件發生之策略",
       "title": "預防受虐事件發生之策略",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8149-1",
+          "source": "family-violence#mandatory-reporting",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -210,8 +366,14 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_PC_031",
+        "114-1_OP_031",
+        "115-3_OP_033"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "457/intro.md",
+  "sourceDigest": "353dddf6b0b7f6a7e57cdce8b7ae12e2a11e6933993c390b5728e77aafb486bc"
 }

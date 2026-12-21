@@ -9451,6 +9451,17 @@
     "limit": null
   },
   {
+    "qkey": "pediatric-injuries#animal-bites",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "111-2_OP_046"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "pediatric-injuries#questions",
     "tag": null,
     "adm": null,
@@ -20260,6 +20271,17 @@
     "limit": null
   },
   {
+    "qkey": "pediatric-cancers#epidemiology",
+    "tag": null,
+    "adm": null,
+    "drug": null,
+    "keyword": null,
+    "ids": [
+      "110-1_OP_070"
+    ],
+    "limit": null
+  },
+  {
     "qkey": "pediatric-cancers#questions",
     "tag": null,
     "adm": null,
@@ -20267,7 +20289,6 @@
     "keyword": null,
     "ids": [
       "110-2_BM_043",
-      "110-1_OP_070",
       "111-2_MS_007",
       "108-2_OP_075",
       "106-2_makeup_OP_068",

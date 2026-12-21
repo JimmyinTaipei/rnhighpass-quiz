@@ -4,7 +4,7 @@
   "chapterId": 454,
   "version": 1,
   "revision": "rev-454-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6301",
@@ -13,15 +13,7 @@
       "natural_key": "兒童免疫系統疾病",
       "title": "兒童免疫系統疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6301-1",
-          "source": "sle#treatment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,9 +23,40 @@
       "order": 1,
       "natural_key": "兒童免疫系統疾病>自體免疫疾病(全身性紅斑性狼瘡)",
       "title": "自體免疫疾病(全身性紅斑性狼瘡)",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8109-1",
+          "source": "sle#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8109-2",
+          "source": "sle#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8109-3",
+          "source": "sle#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8109-4",
+          "source": "child-adolescent-mental-health#chronic-illness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_OP_031"
+      ],
       "extensions": []
     },
     {
@@ -42,8 +65,37 @@
       "order": 2,
       "natural_key": "兒童免疫系統疾病>解剖生理特徵(淋巴系統概論、免疫反應的種類)與評估",
       "title": "解剖生理特徵(淋巴系統概論、免疫反應的種類)與評估",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8110-1",
+          "source": "immune-system-basics#three-lines",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8110-2",
+          "source": "immune-system-basics#innate-vs-adaptive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8110-3",
+          "source": "immune-system-basics#lymphoid-organs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8110-4",
+          "source": "immune-system-basics#newborn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -53,8 +105,30 @@
       "order": 3,
       "natural_key": "兒童免疫系統疾病>過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
       "title": "過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8111-1",
+          "source": "hypersensitivity-reactions#type-1-diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8111-2",
+          "source": "allergic-rhinitis#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8111-3",
+          "source": "autoimmune-diseases#iga-vasculitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -64,8 +138,23 @@
       "order": 4,
       "natural_key": "兒童免疫系統疾病>免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
       "title": "免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8112-1",
+          "source": "primary-immunodeficiency#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8112-2",
+          "source": "primary-immunodeficiency#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -76,15 +165,7 @@
       "natural_key": "兒童肌肉骨骼系統疾病",
       "title": "兒童肌肉骨骼系統疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6302-1",
-          "source": "pediatric-musculoskeletal#ddh-assessment",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -102,9 +183,34 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8113-2",
+          "source": "fractures#cast-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8113-3",
+          "source": "skin-bone-infections#osteomyelitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8113-4",
+          "source": "skin-bone-infections#septic-arthritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_OP_064",
+        "114-2_OP_032",
+        "115-1_OP_049"
+      ],
       "extensions": []
     },
     {
@@ -113,17 +219,42 @@
       "order": 2,
       "natural_key": "兒童肌肉骨骼系統疾病>先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
       "title": "先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8114-1",
           "source": "pediatric-musculoskeletal#ddh-assessment",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6302-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8114-2",
+          "source": "pediatric-musculoskeletal#ddh-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8114-3",
+          "source": "pediatric-musculoskeletal#clubfoot",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8114-4",
+          "source": "single-gene-disorders#osteogenesis-imperfecta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_OP_077",
+        "111-1_OP_079",
+        "112-3_OP_048"
+      ],
       "extensions": []
     },
     {
@@ -136,13 +267,24 @@
       "items": [
         {
           "readingItemId": "t-8115-1",
+          "source": "single-gene-disorders#duchenne",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8115-2",
           "source": "pediatric-musculoskeletal#dermatomyositis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_OP_078",
+        "114-1_OP_049",
+        "114-2_OP_050"
+      ],
       "extensions": []
     },
     {
@@ -161,7 +303,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_078",
+        "111-1_OP_078",
+        "113-2_OP_048"
+      ],
       "extensions": []
     },
     {
@@ -174,13 +320,31 @@
       "items": [
         {
           "readingItemId": "t-8117-1",
+          "source": "pediatric-musculoskeletal#flat-foot",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8117-2",
           "source": "pediatric-musculoskeletal#jia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8117-3",
+          "source": "pediatric-musculoskeletal#growing-pains",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_052",
+        "109-2_OP_080",
+        "111-2_OP_076"
+      ],
       "extensions": []
     },
     {
@@ -189,8 +353,44 @@
       "order": 6,
       "natural_key": "兒童肌肉骨骼系統疾病>解剖生理特徵(骨骼系統、肌肉系統)與評估",
       "title": "解剖生理特徵(骨骼系統、肌肉系統)與評估",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8118-1",
+          "source": "skeletal-system#long-bone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8118-2",
+          "source": "skeletal-system#bone-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8118-3",
+          "source": "skeletal-system#ossification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8118-4",
+          "source": "skeletal-system#joint-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8118-5",
+          "source": "skeletal-system#synovial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -213,7 +413,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_064"
+      ],
       "extensions": []
     },
     {
@@ -233,8 +435,30 @@
       "order": 1,
       "natural_key": "過敏及發炎性皮膚疾病>接觸性皮膚炎、脂漏性皮膚炎",
       "title": "接觸性皮膚炎、脂漏性皮膚炎",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8120-1",
+          "source": "allergic-contact-dermatitis-latex#acd-clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8120-2",
+          "source": "allergic-contact-dermatitis-latex#acd-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8120-3",
+          "source": "skin-diseases#seborrheic-dermatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -244,10 +468,27 @@
       "order": 2,
       "natural_key": "過敏及發炎性皮膚疾病>異位性皮膚炎、藥物反應",
       "title": "異位性皮膚炎、藥物反應",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8121-1",
+          "source": "hypersensitivity-reactions#atopy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8121-2",
+          "source": "skin-diseases#drug-reactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "454/intro.md",
+  "sourceDigest": "fd4104199adafecf6ccc2b84ff7bb6559cb940ed8a53f1748d2fbf6c44361b4c"
 }

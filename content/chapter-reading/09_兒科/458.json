@@ -4,7 +4,7 @@
   "chapterId": 458,
   "version": 1,
   "revision": "rev-458-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6314",
@@ -13,15 +13,7 @@
       "natural_key": "兒童癌症概論",
       "title": "兒童癌症概論",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6314-1",
-          "source": "pediatric-cancers#vaccination",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -35,13 +27,17 @@
       "items": [
         {
           "readingItemId": "t-8151-1",
-          "source": "pediatric-cancers#nursing",
+          "source": "pediatric-cancers#procedures",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-2_OP_071",
+        "114-2_OP_044",
+        "115-1_OP_043"
+      ],
       "extensions": []
     },
     {
@@ -50,17 +46,35 @@
       "order": 2,
       "natural_key": "兒童癌症概論>醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
       "title": "醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8152-1",
           "source": "pediatric-cancers#vaccination",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6314-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8152-2",
+          "source": "pediatric-cancers#vascular-access",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8152-3",
+          "source": "pediatric-cancers#family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_OP_071",
+        "109-2_OP_071",
+        "112-2_OP_070"
+      ],
       "extensions": []
     },
     {
@@ -73,13 +87,22 @@
       "items": [
         {
           "readingItemId": "t-8153-1",
+          "source": "pediatric-cancers#warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8153-2",
           "source": "pediatric-cancers#retinoblastoma",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-2_OP_042"
+      ],
       "extensions": []
     },
     {
@@ -88,9 +111,26 @@
       "order": 4,
       "natural_key": "兒童癌症概論>流行病學與病因病理",
       "title": "流行病學與病因病理",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8154-1",
+          "source": "pediatric-cancers#epidemiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8154-2",
+          "source": "cancer#epidemiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_070"
+      ],
       "extensions": []
     },
     {
@@ -100,15 +140,7 @@
       "natural_key": "兒童常見的癌症及其護理",
       "title": "兒童常見的癌症及其護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6315-1",
-          "source": "pediatric-cancers#wilms",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -126,9 +158,34 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8155-2",
+          "source": "pediatric-cancers#brain-tumors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8155-3",
+          "source": "pediatric-cancers#icp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8155-4",
+          "source": "pediatric-cancers#brain-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_056",
+        "107-2_OP_080",
+        "109-1_OP_050"
+      ],
       "extensions": []
     },
     {
@@ -137,17 +194,35 @@
       "order": 2,
       "natural_key": "兒童常見的癌症及其護理>骨腫瘤、威爾姆氏腫瘤",
       "title": "骨腫瘤、威爾姆氏腫瘤",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8156-1",
+          "source": "pediatric-cancers#bone-tumors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8156-2",
+          "source": "pediatric-cancers#amputation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8156-3",
           "source": "pediatric-cancers#wilms",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6315-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_OP_075",
+        "114-2_OP_045",
+        "115-3_OP_044"
+      ],
       "extensions": []
     },
     {
@@ -160,13 +235,23 @@
       "items": [
         {
           "readingItemId": "t-8157-1",
+          "source": "lymphoma-myeloma#hodgkin-vs-nhl",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8157-2",
           "source": "pediatric-cancers#neuroblastoma",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-2_OP_070",
+        "113-3_OP_043"
+      ],
       "extensions": []
     },
     {
@@ -176,15 +261,7 @@
       "natural_key": "癌症兒童及其家庭之護理",
       "title": "癌症兒童及其家庭之護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6316-1",
-          "source": "pain-management#analgesic-principles",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -194,18 +271,45 @@
       "order": 1,
       "natural_key": "癌症兒童及其家庭之護理>症狀處置(疼痛、感染、出血)",
       "title": "症狀處置(疼痛、感染、出血)",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8158-1",
-          "source": "pain-management#analgesic-principles",
+          "source": "pain-management#who-principles",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6316-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8158-2",
+          "source": "pain-management#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8158-3",
+          "source": "cancer-treatment-toxicities#infection-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8158-4",
+          "source": "cancer-treatment-toxicities#oncologic-emergencies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_067",
+        "109-2_OP_068",
+        "108-1_OP_073"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "458/intro.md",
+  "sourceDigest": "c17bb766409bdbc8d002a0c64fcd01cbab7a9960d1d0a4fe7f4af2ee74c8ebc7"
 }
