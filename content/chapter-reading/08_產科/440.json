@@ -4,7 +4,8 @@
   "chapterId": 440,
   "version": 1,
   "revision": "rev-440-1",
-  "status": "draft",
+  "status": "review",
+  "intro": "440/intro.md",
   "sections": [
     {
       "key": "t-6239",
@@ -13,15 +14,7 @@
       "natural_key": "常見的婦科手術、檢查及其護理",
       "title": "常見的婦科手術、檢查及其護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6239-1",
-          "source": "benign-gynecologic-disorders#hysterectomy",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -39,25 +32,36 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7948-2",
+          "source": "benign-gynecologic-disorders#laparoscopy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_OP_037",
+        "107-1_OP_039",
+        "111-1_OP_037"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7949",
+      "key": "t-7951",
       "parent": "t-6239",
       "order": 2,
-      "natural_key": "常見的婦科手術、檢查及其護理>子宮切除術",
-      "title": "子宮切除術",
+      "natural_key": "常見的婦科手術、檢查及其護理>擴張及刮除術",
+      "title": "擴張及刮除術",
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7949-1",
-          "source": "benign-gynecologic-disorders#hysterectomy",
+          "readingItemId": "t-7951-1",
+          "source": "benign-gynecologic-disorders#exams",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6239-1"
+          "sharedAt": "t-7948-1"
         }
       ],
       "practiceIds": [],
@@ -69,20 +73,39 @@
       "order": 3,
       "natural_key": "常見的婦科手術、檢查及其護理>冷凍手術",
       "title": "冷凍手術",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7950-1",
+          "source": "benign-gynecologic-disorders#cervical-ectropion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
     {
-      "key": "t-7951",
+      "key": "t-7949",
       "parent": "t-6239",
       "order": 4,
-      "natural_key": "常見的婦科手術、檢查及其護理>擴張及刮除術",
-      "title": "擴張及刮除術",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "natural_key": "常見的婦科手術、檢查及其護理>子宮切除術",
+      "title": "子宮切除術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7949-1",
+          "source": "benign-gynecologic-disorders#hysterectomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_016",
+        "107-1_OP_038"
+      ],
       "extensions": []
     },
     {
@@ -91,8 +114,16 @@
       "order": 5,
       "natural_key": "常見的婦科手術、檢查及其護理>婦科手術後的合併症",
       "title": "婦科手術後的合併症",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7952-1",
+          "source": "benign-gynecologic-disorders#hysterectomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7949-1"
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -103,10 +134,21 @@
       "natural_key": "女陰的疾病",
       "title": "女陰的疾病",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7954",
+      "parent": "t-6240",
+      "order": 1,
+      "natural_key": "女陰的疾病>女陰炎",
+      "title": "女陰炎",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6240-1",
-          "source": "gynecologic-cancers#vulvar",
+          "readingItemId": "t-7954-1",
+          "source": "benign-gynecologic-disorders#vulvar-benign",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -116,44 +158,44 @@
       "extensions": []
     },
     {
-      "key": "t-7953",
+      "key": "t-7955",
       "parent": "t-6240",
-      "order": 1,
-      "natural_key": "女陰的疾病>女陰癌",
-      "title": "女陰癌",
+      "order": 2,
+      "natural_key": "女陰的疾病>其他女陰疾病（老年性女陰變化、藥物過敏性女陰炎、巴氏腺炎）",
+      "title": "其他女陰疾病（老年性女陰變化、藥物過敏性女陰炎、巴氏腺炎）",
       "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7953-1",
-          "source": "gynecologic-cancers#vulvar",
+          "readingItemId": "t-7955-1",
+          "source": "benign-gynecologic-disorders#vulvar-benign",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6240-1"
+          "sharedAt": "t-7954-1"
         }
       ],
       "practiceIds": [],
       "extensions": []
     },
     {
-      "key": "t-7954",
-      "parent": "t-6240",
-      "order": 2,
-      "natural_key": "女陰的疾病>女陰炎",
-      "title": "女陰炎",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7955",
+      "key": "t-7953",
       "parent": "t-6240",
       "order": 3,
-      "natural_key": "女陰的疾病>其他女陰疾病（老年性女陰變化、藥物過敏性女陰炎、巴氏腺炎）",
-      "title": "其他女陰疾病（老年性女陰變化、藥物過敏性女陰炎、巴氏腺炎）",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "natural_key": "女陰的疾病>女陰癌",
+      "title": "女陰癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7953-1",
+          "source": "gynecologic-cancers#vulvar",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_036",
+        "110-1_OP_030"
+      ],
       "extensions": []
     },
     {
@@ -163,15 +205,7 @@
       "natural_key": "陰道方面的問題",
       "title": "陰道方面的問題",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6241-1",
-          "source": "sexually-transmitted-infections#vaginitis",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -181,17 +215,28 @@
       "order": 1,
       "natural_key": "陰道方面的問題>陰道分泌物和搔癢（陰道感染）",
       "title": "陰道分泌物和搔癢（陰道感染）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7956-1",
           "source": "sexually-transmitted-infections#vaginitis",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6241-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7956-2",
+          "source": "benign-gynecologic-disorders#discharge",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_038",
+        "106-2_OP_040",
+        "109-1_OP_035"
+      ],
       "extensions": []
     },
     {
@@ -210,7 +255,9 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-2_OP_036"
+      ],
       "extensions": []
     },
     {
@@ -219,8 +266,16 @@
       "order": 3,
       "natural_key": "陰道方面的問題>陰道癌",
       "title": "陰道癌",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7958-1",
+          "source": "gynecologic-cancers#vaginal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -231,15 +286,7 @@
       "natural_key": "性接觸傳染疾病",
       "title": "性接觸傳染疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6242-1",
-          "source": "sexually-transmitted-infections#herpes-warts",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -249,23 +296,63 @@
       "order": 1,
       "natural_key": "性接觸傳染疾病>淋病、梅毒、生殖器疱疹",
       "title": "淋病、梅毒、生殖器疱疹",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7959-1",
+          "source": "sexually-transmitted-infections#treponema-pallidum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7959-2",
+          "source": "sexually-transmitted-infections#neisseria-gonorrhoeae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7959-3",
           "source": "sexually-transmitted-infections#herpes-warts",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6242-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_037",
+        "108-1_OP_037",
+        "114-1_OP_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7961",
+      "parent": "t-6242",
+      "order": 2,
+      "natural_key": "性接觸傳染疾病>尖形濕疣（人類乳突病毒感染）",
+      "title": "尖形濕疣（人類乳突病毒感染）",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7961-1",
+          "source": "sexually-transmitted-infections#herpes-warts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7959-3"
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_039",
+        "113-2_OP_024"
+      ],
       "extensions": []
     },
     {
       "key": "t-7960",
       "parent": "t-6242",
-      "order": 2,
+      "order": 3,
       "natural_key": "性接觸傳染疾病>愛滋病",
       "title": "愛滋病",
       "coverage": "primary",
@@ -276,28 +363,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7961",
-      "parent": "t-6242",
-      "order": 3,
-      "natural_key": "性接觸傳染疾病>尖形濕疣（人類乳突病毒感染）",
-      "title": "尖形濕疣（人類乳突病毒感染）",
-      "coverage": "shared",
-      "items": [
+        },
         {
-          "readingItemId": "t-7961-1",
-          "source": "sexually-transmitted-infections#herpes-warts",
+          "readingItemId": "t-7960-2",
+          "source": "hiv-aids#stages",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6242-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_039",
+        "107-2_OP_038",
+        "114-1_OP_024"
+      ],
       "extensions": []
     },
     {
@@ -307,54 +386,73 @@
       "natural_key": "子宮頸疾病",
       "title": "子宮頸疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6243-1",
-          "source": "gynecologic-cancers#cervical",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7962",
-      "parent": "t-6243",
-      "order": 1,
-      "natural_key": "子宮頸疾病>子宮頸癌",
-      "title": "子宮頸癌",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7962-1",
-          "source": "gynecologic-cancers#cervical",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6243-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7963",
       "parent": "t-6243",
-      "order": 2,
+      "order": 1,
       "natural_key": "子宮頸疾病>良性子宮頸疾病（子宮頸炎、子宮頸糜爛及子宮頸外翻）",
       "title": "良性子宮頸疾病（子宮頸炎、子宮頸糜爛及子宮頸外翻）",
-      "coverage": "primary",
+      "coverage": "shared",
       "items": [
         {
           "readingItemId": "t-7963-1",
           "source": "benign-gynecologic-disorders#cervical-ectropion",
           "includeChildren": false,
           "prerequisites": [],
+          "sharedAt": "t-7950-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7962",
+      "parent": "t-6243",
+      "order": 2,
+      "natural_key": "子宮頸疾病>子宮頸癌",
+      "title": "子宮頸癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7962-1",
+          "source": "gynecologic-cancers#cervical-risk",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7962-2",
+          "source": "gynecologic-cancers#cervical-screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7962-3",
+          "source": "gynecologic-cancers#hpv-vaccine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7962-4",
+          "source": "gynecologic-cancers#cervical-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_038",
+        "106-2_OP_039",
+        "109-1_OP_039"
+      ],
       "extensions": []
     },
     {
@@ -364,35 +462,31 @@
       "natural_key": "子宮疾病",
       "title": "子宮疾病",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7967",
+      "parent": "t-6244",
+      "order": 1,
+      "natural_key": "子宮疾病>良性子宮腫瘤（子宮肌瘤）",
+      "title": "良性子宮腫瘤（子宮肌瘤）",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6244-1",
-          "source": "benign-gynecologic-disorders#prolapse",
+          "readingItemId": "t-7967-1",
+          "source": "benign-gynecologic-disorders#fibroids",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7964",
-      "parent": "t-6244",
-      "order": 1,
-      "natural_key": "子宮疾病>其他子宮方面的問題（子宮脫垂、子宮移位）",
-      "title": "其他子宮方面的問題（子宮脫垂、子宮移位）",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7964-1",
-          "source": "benign-gynecologic-disorders#prolapse",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6244-1"
-        }
+      "practiceIds": [
+        "107-1_OP_036",
+        "107-1_OP_037",
+        "108-1_OP_036"
       ],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -411,7 +505,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_035",
+        "113-3_OP_011",
+        "114-3_OP_025"
+      ],
       "extensions": []
     },
     {
@@ -420,28 +518,44 @@
       "order": 3,
       "natural_key": "子宮疾病>子宮內膜癌",
       "title": "子宮內膜癌",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7967",
-      "parent": "t-6244",
-      "order": 4,
-      "natural_key": "子宮疾病>良性子宮腫瘤（子宮肌瘤）",
-      "title": "良性子宮腫瘤（子宮肌瘤）",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7967-1",
-          "source": "benign-gynecologic-disorders#fibroids",
+          "readingItemId": "t-7966-1",
+          "source": "gynecologic-cancers#endometrial",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_OP_038",
+        "111-1_OP_034",
+        "112-1_OP_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7964",
+      "parent": "t-6244",
+      "order": 4,
+      "natural_key": "子宮疾病>其他子宮方面的問題（子宮脫垂、子宮移位）",
+      "title": "其他子宮方面的問題（子宮脫垂、子宮移位）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7964-1",
+          "source": "benign-gynecologic-disorders#prolapse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_036",
+        "108-2_OP_038",
+        "115-2_OP_025"
+      ],
       "extensions": []
     },
     {
@@ -451,15 +565,7 @@
       "natural_key": "卵巢癌",
       "title": "卵巢癌",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6245-1",
-          "source": "gynecologic-cancers#ovarian",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -469,17 +575,21 @@
       "order": 1,
       "natural_key": "卵巢癌>卵巢癌",
       "title": "卵巢癌",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7968-1",
           "source": "gynecologic-cancers#ovarian",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6245-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_035",
+        "111-1_OP_035",
+        "115-1_OP_025"
+      ],
       "extensions": []
     },
     {
@@ -489,15 +599,7 @@
       "natural_key": "骨盆腔炎症",
       "title": "骨盆腔炎症",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6246-1",
-          "source": "sexually-transmitted-infections#pelvic-inflammatory-disease",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -507,17 +609,21 @@
       "order": 1,
       "natural_key": "骨盆腔炎症>骨盆腔炎症",
       "title": "骨盆腔炎症",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7969-1",
           "source": "sexually-transmitted-infections#pelvic-inflammatory-disease",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6246-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_OP_035",
+        "107-1_OP_040",
+        "115-3_OP_024"
+      ],
       "extensions": []
     },
     {
@@ -527,15 +633,7 @@
       "natural_key": "壓力性尿失禁",
       "title": "壓力性尿失禁",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6247-1",
-          "source": "urologic-disorders#incontinence",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -545,17 +643,21 @@
       "order": 1,
       "natural_key": "壓力性尿失禁>壓力性尿失禁",
       "title": "壓力性尿失禁",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7970-1",
           "source": "urologic-disorders#incontinence",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6247-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_039",
+        "112-1_OP_038",
+        "112-1_MS_061"
+      ],
       "extensions": []
     },
     {
@@ -565,79 +667,74 @@
       "natural_key": "月經問題",
       "title": "月經問題",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6248-1",
-          "source": "menstrual-disorders#menopause",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7971",
-      "parent": "t-6248",
-      "order": 1,
-      "natural_key": "月經問題>更年期症候群",
-      "title": "更年期症候群",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7971-1",
-          "source": "menstrual-disorders#menopause",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6248-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7972",
       "parent": "t-6248",
-      "order": 2,
+      "order": 1,
       "natural_key": "月經問題>月經過稀、無月經",
       "title": "月經過稀、無月經",
       "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7972-1",
+          "source": "menstrual-disorders#amenorrhea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7972-2",
           "source": "menstrual-disorders#pcos",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_OP_035",
+        "111-1_OP_006",
+        "115-1_OP_024"
+      ],
       "extensions": []
     },
     {
       "key": "t-7973",
       "parent": "t-6248",
-      "order": 3,
+      "order": 2,
       "natural_key": "月經問題>月經過多、痛經",
       "title": "月經過多、痛經",
       "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7973-1",
+          "source": "menstrual-disorders#aub",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7973-2",
           "source": "menstrual-disorders#dysmenorrhea",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_037",
+        "105-2_OP_035",
+        "111-2_OP_037"
+      ],
       "extensions": []
     },
     {
       "key": "t-7974",
       "parent": "t-6248",
-      "order": 4,
+      "order": 3,
       "natural_key": "月經問題>經前症候群",
       "title": "經前症候群",
       "coverage": "primary",
@@ -650,18 +747,55 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_039",
+        "110-1_OP_037",
+        "111-1_PC_015"
+      ],
       "extensions": []
     },
     {
       "key": "t-7975",
       "parent": "t-6248",
-      "order": 5,
+      "order": 4,
       "natural_key": "月經問題>中毒性休克症候群",
       "title": "中毒性休克症候群",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7975-1",
+          "source": "menstrual-disorders#tss",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7971",
+      "parent": "t-6248",
+      "order": 5,
+      "natural_key": "月經問題>更年期症候群",
+      "title": "更年期症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7971-1",
+          "source": "menstrual-disorders#menopause",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_037",
+        "108-2_OP_040",
+        "109-1_OP_040"
+      ],
       "extensions": []
     },
     {
@@ -671,41 +805,14 @@
       "natural_key": "乳房疾病",
       "title": "乳房疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6249-1",
-          "source": "breast-cancer#risk-factors",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7976",
-      "parent": "t-6249",
-      "order": 1,
-      "natural_key": "乳房疾病>乳癌",
-      "title": "乳癌",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7976-1",
-          "source": "breast-cancer#risk-factors",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6249-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7977",
       "parent": "t-6249",
-      "order": 2,
+      "order": 1,
       "natural_key": "乳房疾病>乳房纖維腺瘤",
       "title": "乳房纖維腺瘤",
       "coverage": "primary",
@@ -718,7 +825,67 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_OP_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7976",
+      "parent": "t-6249",
+      "order": 2,
+      "natural_key": "乳房疾病>乳癌",
+      "title": "乳癌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7976-1",
+          "source": "breast-cancer#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-2",
+          "source": "breast-cancer#screening",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-3",
+          "source": "breast-cancer#postop-early",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-4",
+          "source": "breast-cancer#arm-exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-5",
+          "source": "breast-cancer#lymphedema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-6",
+          "source": "breast-cancer#psychosocial",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_035",
+        "108-1_OP_035",
+        "111-2_OP_040"
+      ],
       "extensions": []
     },
     {
@@ -743,5 +910,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "dfde27b200edc101a31f76d0acb6f410725e90debc1be0cdcb2f928c28c7d5e1"
 }

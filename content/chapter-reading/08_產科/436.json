@@ -4,24 +4,81 @@
   "chapterId": 436,
   "version": 1,
   "revision": "rev-436-1",
-  "status": "draft",
+  "status": "review",
+  "intro": "436/intro.md",
   "sections": [
     {
-      "key": "t-6211",
+      "key": "t-6214",
       "parent": null,
       "order": 1,
-      "natural_key": "成熟度評估",
-      "title": "成熟度評估",
+      "natural_key": "新生兒立即護理",
+      "title": "新生兒立即護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7871",
+      "parent": "t-6214",
+      "order": 1,
+      "natural_key": "新生兒立即護理>新生兒立即護理的先後順序",
+      "title": "新生兒立即護理的先後順序",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6211-1",
-          "source": "newborn-assessment#neuromuscular",
+          "readingItemId": "t-7871-1",
+          "source": "newborn-care#immediate-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7871-2",
+          "source": "newborn-assessment#resuscitation",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
+      "practiceIds": [
+        "108-2_OP_024",
+        "111-1_OP_029",
+        "106-2_OP_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7872",
+      "parent": "t-6214",
+      "order": 2,
+      "natural_key": "新生兒立即護理>阿帕嘉計分系統",
+      "title": "阿帕嘉計分系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7872-1",
+          "source": "newborn-assessment#apgar",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_027",
+        "109-1_OP_026",
+        "111-1_OP_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6211",
+      "parent": null,
+      "order": 2,
+      "natural_key": "成熟度評估",
+      "title": "成熟度評估",
+      "coverage": "primary",
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +88,21 @@
       "order": 1,
       "natural_key": "成熟度評估>神經肌肉成熟度評估",
       "title": "神經肌肉成熟度評估",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7858-1",
           "source": "newborn-assessment#neuromuscular",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6211-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_OP_027",
+        "107-2_OP_030",
+        "113-3_OP_017"
+      ],
       "extensions": []
     },
     {
@@ -57,54 +118,31 @@
           "source": "newborn-assessment#neuromuscular",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6211-1"
+          "sharedAt": "t-7858-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_028",
+        "106-2_OP_029",
+        "112-2_OP_029"
+      ],
       "extensions": []
     },
     {
       "key": "t-6212",
       "parent": null,
-      "order": 2,
+      "order": 3,
       "natural_key": "生理的調適",
       "title": "生理的調適",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6212-1",
-          "source": "newborn-adaptation#liver-jaundice",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7860",
-      "parent": "t-6212",
-      "order": 1,
-      "natural_key": "生理的調適>消化系統",
-      "title": "消化系統",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7860-1",
-          "source": "newborn-adaptation#liver-jaundice",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6212-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7861",
       "parent": "t-6212",
-      "order": 2,
+      "order": 1,
       "natural_key": "生理的調適>呼吸系統",
       "title": "呼吸系統",
       "coverage": "primary",
@@ -117,7 +155,33 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_OP_028",
+        "107-1_OP_025",
+        "115-1_OP_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7866",
+      "parent": "t-6212",
+      "order": 2,
+      "natural_key": "生理的調適>心臟血管系統",
+      "title": "心臟血管系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7866-1",
+          "source": "newborn-adaptation#circulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_OP_017",
+        "112-2_OP_064"
+      ],
       "extensions": []
     },
     {
@@ -136,13 +200,99 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_029",
+        "112-1_OP_030",
+        "114-1_OP_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7860",
+      "parent": "t-6212",
+      "order": 4,
+      "natural_key": "生理的調適>消化系統",
+      "title": "消化系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7860-1",
+          "source": "newborn-adaptation#gastrointestinal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7860-2",
+          "source": "newborn-adaptation#liver-jaundice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_030",
+        "106-2_makeup_OP_030",
+        "109-1_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7865",
+      "parent": "t-6212",
+      "order": 5,
+      "natural_key": "生理的調適>腎臟系統",
+      "title": "腎臟系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7865-1",
+          "source": "newborn-adaptation#renal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_025",
+        "113-2_OP_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7864",
+      "parent": "t-6212",
+      "order": 6,
+      "natural_key": "生理的調適>免疫系統",
+      "title": "免疫系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7864-1",
+          "source": "newborn-adaptation#immunity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7864-2",
+          "source": "immune-system-basics#newborn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_029",
+        "111-2_OP_033",
+        "112-2_OP_028"
+      ],
       "extensions": []
     },
     {
       "key": "t-7863",
       "parent": "t-6212",
-      "order": 4,
+      "order": 7,
       "natural_key": "生理的調適>過渡期行為",
       "title": "過渡期行為",
       "coverage": "primary",
@@ -155,78 +305,51 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7864",
-      "parent": "t-6212",
-      "order": 5,
-      "natural_key": "生理的調適>免疫系統",
-      "title": "免疫系統",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7865",
-      "parent": "t-6212",
-      "order": 6,
-      "natural_key": "生理的調適>腎臟系統",
-      "title": "腎臟系統",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7866",
-      "parent": "t-6212",
-      "order": 7,
-      "natural_key": "生理的調適>心臟血管系統",
-      "title": "心臟血管系統",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_028",
+        "113-2_OP_018"
+      ],
       "extensions": []
     },
     {
       "key": "t-6213",
       "parent": null,
-      "order": 3,
+      "order": 4,
       "natural_key": "評估與監測",
       "title": "評估與監測",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7869",
+      "parent": "t-6213",
+      "order": 1,
+      "natural_key": "評估與監測>全身外形、姿勢、體重、身高評估",
+      "title": "全身外形、姿勢、體重、身高評估",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6213-1",
-          "source": "newborn-assessment#skin",
+          "readingItemId": "t-7869-1",
+          "source": "newborn-assessment#vital-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7869-2",
+          "source": "newborn-assessment#classification",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7867",
-      "parent": "t-6213",
-      "order": 1,
-      "natural_key": "評估與監測>腹部、生殖器、肛門、四肢、背部、皮膚評估",
-      "title": "腹部、生殖器、肛門、四肢、背部、皮膚評估",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7867-1",
-          "source": "newborn-assessment#skin",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6213-1"
-        }
+      "practiceIds": [
+        "112-3_OP_018",
+        "114-1_OP_019",
+        "107-2_OP_043"
       ],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -243,28 +366,64 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7868-2",
+          "source": "newborn-assessment#face",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7868-3",
+          "source": "newborn-assessment#chest-abdomen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_027",
+        "108-2_OP_025",
+        "110-2_OP_028"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7869",
+      "key": "t-7867",
       "parent": "t-6213",
       "order": 3,
-      "natural_key": "評估與監測>全身外形、姿勢、體重、身高評估",
-      "title": "全身外形、姿勢、體重、身高評估",
-      "coverage": "shared",
+      "natural_key": "評估與監測>腹部、生殖器、肛門、四肢、背部、皮膚評估",
+      "title": "腹部、生殖器、肛門、四肢、背部、皮膚評估",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7869-1",
+          "readingItemId": "t-7867-1",
           "source": "newborn-assessment#skin",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6213-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7867-2",
+          "source": "newborn-assessment#genitalia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7867-3",
+          "source": "newborn-assessment#extremities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_OP_029",
+        "109-1_OP_029",
+        "110-2_OP_027"
+      ],
       "extensions": []
     },
     {
@@ -273,58 +432,21 @@
       "order": 4,
       "natural_key": "評估與監測>神經狀態評估",
       "title": "神經狀態評估",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-6214",
-      "parent": null,
-      "order": 4,
-      "natural_key": "新生兒立即護理",
-      "title": "新生兒立即護理",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6214-1",
-          "source": "newborn-care#immediate-care",
+          "readingItemId": "t-7870-1",
+          "source": "pediatric-neuro#newborn-reflexes",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7871",
-      "parent": "t-6214",
-      "order": 1,
-      "natural_key": "新生兒立即護理>新生兒立即護理的先後順序",
-      "title": "新生兒立即護理的先後順序",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7871-1",
-          "source": "newborn-care#immediate-care",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6214-1"
-        }
+      "practiceIds": [
+        "105-2_OP_002",
+        "109-2_OP_029",
+        "113-1_OP_017"
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7872",
-      "parent": "t-6214",
-      "order": 2,
-      "natural_key": "新生兒立即護理>阿帕嘉計分系統",
-      "title": "阿帕嘉計分系統",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -334,15 +456,7 @@
       "natural_key": "新生兒篩檢與日常照護",
       "title": "新生兒篩檢與日常照護",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6215-1",
-          "source": "newborn-care#diaper-rash",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -362,7 +476,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_OP_026",
+        "111-2_OP_029",
+        "115-3_OP_015"
+      ],
       "extensions": []
     },
     {
@@ -371,17 +489,56 @@
       "order": 2,
       "natural_key": "新生兒篩檢與日常照護>父母的衛教（沐浴、皮膚護理、衣物、姿勢、抱持法）",
       "title": "父母的衛教（沐浴、皮膚護理、衣物、姿勢、抱持法）",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7874-1",
+          "source": "newborn-care#cord-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7874-2",
+          "source": "newborn-care#bathing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7874-3",
           "source": "newborn-care#diaper-rash",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6215-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7874-4",
+          "source": "newborn-care#holding-clothing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7874-5",
+          "source": "newborn-care#safe-sleep",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7874-6",
+          "source": "newborn-care#discharge-teaching",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_028",
+        "110-2_OP_038",
+        "106-2_makeup_OP_029"
+      ],
       "extensions": []
     },
     {
@@ -400,29 +557,54 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7876",
-      "parent": "t-6215",
-      "order": 4,
-      "natural_key": "新生兒篩檢與日常照護>新生兒的日常行為",
-      "title": "新生兒的日常行為",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-2_OP_030",
+        "113-3_OP_018",
+        "115-3_OP_019"
+      ],
       "extensions": []
     },
     {
       "key": "t-7877",
       "parent": "t-6215",
-      "order": 5,
+      "order": 4,
       "natural_key": "新生兒篩檢與日常照護>新生兒睡眠與活動的狀態",
       "title": "新生兒睡眠與活動的狀態",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7877-1",
+          "source": "newborn-adaptation#behavioral-states",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_030",
+        "111-2_OP_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7876",
+      "parent": "t-6215",
+      "order": 5,
+      "natural_key": "新生兒篩檢與日常照護>新生兒的日常行為",
+      "title": "新生兒的日常行為",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7876-1",
+          "source": "newborn-adaptation#behavioral-states",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7877-1"
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_027"
+      ],
       "extensions": []
     },
     {
@@ -447,5 +629,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "262f860fde29026361ce677fb1a97c0220defd2b3289320b6fd645132f3439b5"
 }

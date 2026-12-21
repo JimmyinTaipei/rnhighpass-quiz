@@ -4,7 +4,8 @@
   "chapterId": 439,
   "version": 1,
   "revision": "rev-439-1",
-  "status": "draft",
+  "status": "review",
+  "intro": "439/intro.md",
   "sections": [
     {
       "key": "t-6233",
@@ -13,22 +14,51 @@
       "natural_key": "產後出血",
       "title": "產後出血",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7929",
+      "parent": "t-6233",
+      "order": 1,
+      "natural_key": "產後出血>產後出血概論",
+      "title": "產後出血概論",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6233-1",
-          "source": "postpartum-complications#pph",
+          "readingItemId": "t-7929-1",
+          "source": "postpartum-complications#pph-definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7929-2",
+          "source": "postpartum-complications#four-ts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7929-3",
+          "source": "postpartum-complications#pph-prevention",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_OP_019",
+        "109-2_OP_035",
+        "113-1_OP_009"
+      ],
       "extensions": []
     },
     {
       "key": "t-7928",
       "parent": "t-6233",
-      "order": 1,
+      "order": 2,
       "natural_key": "產後出血>子宮收縮無力",
       "title": "子宮收縮無力",
       "coverage": "primary",
@@ -41,26 +71,11 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7929",
-      "parent": "t-6233",
-      "order": 2,
-      "natural_key": "產後出血>產後出血概論",
-      "title": "產後出血概論",
-      "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-7929-1",
-          "source": "postpartum-complications#pph-definition",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
+      "practiceIds": [
+        "107-1_OP_031",
+        "110-1_OP_033",
+        "114-2_OP_023"
       ],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -79,37 +94,49 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-2_OP_012"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7931",
+      "key": "t-7935",
       "parent": "t-6233",
       "order": 4,
-      "natural_key": "產後出血>瀰漫性血管內凝血",
-      "title": "瀰漫性血管內凝血",
-      "coverage": "primary",
+      "natural_key": "產後出血>陰道血腫",
+      "title": "陰道血腫",
+      "coverage": "shared",
       "items": [
         {
-          "readingItemId": "t-7931-1",
-          "source": "postpartum-complications#four-ts",
+          "readingItemId": "t-7935-1",
+          "source": "postpartum-complications#lacerations-hematoma",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-7930-1"
         }
       ],
       "practiceIds": [],
       "extensions": []
     },
     {
-      "key": "t-7932",
+      "key": "t-7934",
       "parent": "t-6233",
       "order": 5,
-      "natural_key": "產後出血>席漢氏症候群（Sheehan's syndrome）",
-      "title": "席漢氏症候群（Sheehan's syndrome）",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "natural_key": "產後出血>胎盤碎片殘留",
+      "title": "胎盤碎片殘留",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7934-1",
+          "source": "postpartum-complications#retained-placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_032"
+      ],
       "extensions": []
     },
     {
@@ -128,37 +155,51 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_OP_020"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7934",
+      "key": "t-7931",
       "parent": "t-6233",
       "order": 7,
-      "natural_key": "產後出血>胎盤碎片殘留",
-      "title": "胎盤碎片殘留",
+      "natural_key": "產後出血>瀰漫性血管內凝血",
+      "title": "瀰漫性血管內凝血",
       "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7934-1",
-          "source": "postpartum-complications#retained-placenta",
+          "readingItemId": "t-7931-1",
+          "source": "postpartum-complications#coagulopathy",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-3_OP_023"
+      ],
       "extensions": []
     },
     {
-      "key": "t-7935",
+      "key": "t-7932",
       "parent": "t-6233",
       "order": 8,
-      "natural_key": "產後出血>陰道血腫",
-      "title": "陰道血腫",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "natural_key": "產後出血>席漢氏症候群（Sheehan's syndrome）",
+      "title": "席漢氏症候群（Sheehan's syndrome）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7932-1",
+          "source": "postpartum-complications#sheehan",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_MS_044"
+      ],
       "extensions": []
     },
     {
@@ -168,15 +209,7 @@
       "natural_key": "子宮復舊不全",
       "title": "子宮復舊不全",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6234-1",
-          "source": "postpartum-complications#subinvolution",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -186,17 +219,19 @@
       "order": 1,
       "natural_key": "子宮復舊不全>子宮復舊不全",
       "title": "子宮復舊不全",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7936-1",
           "source": "postpartum-complications#subinvolution",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6234-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_OP_033"
+      ],
       "extensions": []
     },
     {
@@ -206,22 +241,36 @@
       "natural_key": "產褥感染",
       "title": "產褥感染",
       "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7939",
+      "parent": "t-6235",
+      "order": 1,
+      "natural_key": "產褥感染>概述",
+      "title": "概述",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-6235-1",
+          "readingItemId": "t-7939-1",
           "source": "perinatal-infections#puerperal-infection",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-1_OP_034",
+        "115-3_OP_013"
+      ],
       "extensions": []
     },
     {
       "key": "t-7937",
       "parent": "t-6235",
-      "order": 1,
+      "order": 2,
       "natural_key": "產褥感染>子宮內膜炎",
       "title": "子宮內膜炎",
       "coverage": "shared",
@@ -231,7 +280,67 @@
           "source": "perinatal-infections#puerperal-infection",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6235-1"
+          "sharedAt": "t-7939-1"
+        }
+      ],
+      "practiceIds": [
+        "113-1_OP_020",
+        "114-1_OP_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7940",
+      "parent": "t-6235",
+      "order": 3,
+      "natural_key": "產褥感染>會陰感染",
+      "title": "會陰感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7940-1",
+          "source": "perinatal-infections#perineal-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7941",
+      "parent": "t-6235",
+      "order": 4,
+      "natural_key": "產褥感染>腹膜炎",
+      "title": "腹膜炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7941-1",
+          "source": "postpartum-complications#infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7942",
+      "parent": "t-6235",
+      "order": 5,
+      "natural_key": "產褥感染>泌尿道感染",
+      "title": "泌尿道感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7942-1",
+          "source": "urinary-tract-infection#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
@@ -240,7 +349,7 @@
     {
       "key": "t-7938",
       "parent": "t-6235",
-      "order": 2,
+      "order": 6,
       "natural_key": "產褥感染>乳腺炎",
       "title": "乳腺炎",
       "coverage": "primary",
@@ -253,59 +362,10 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7939",
-      "parent": "t-6235",
-      "order": 3,
-      "natural_key": "產褥感染>概述",
-      "title": "概述",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7939-1",
-          "source": "perinatal-infections#puerperal-infection",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6235-1"
-        }
+      "practiceIds": [
+        "112-1_OP_028",
+        "113-3_OP_015"
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7940",
-      "parent": "t-6235",
-      "order": 4,
-      "natural_key": "產褥感染>會陰感染",
-      "title": "會陰感染",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7941",
-      "parent": "t-6235",
-      "order": 5,
-      "natural_key": "產褥感染>腹膜炎",
-      "title": "腹膜炎",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7942",
-      "parent": "t-6235",
-      "order": 6,
-      "natural_key": "產褥感染>泌尿道感染",
-      "title": "泌尿道感染",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -315,15 +375,7 @@
       "natural_key": "血栓栓塞性疾病",
       "title": "血栓栓塞性疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6236-1",
-          "source": "postpartum-complications#postpartum-vte",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -333,17 +385,21 @@
       "order": 1,
       "natural_key": "血栓栓塞性疾病>血栓靜脈炎",
       "title": "血栓靜脈炎",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7943-1",
           "source": "postpartum-complications#postpartum-vte",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6236-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_OP_025",
+        "112-2_OP_031",
+        "115-1_OP_022"
+      ],
       "extensions": []
     },
     {
@@ -352,8 +408,16 @@
       "order": 2,
       "natural_key": "血栓栓塞性疾病>肺栓塞",
       "title": "肺栓塞",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7944-1",
+          "source": "pulmonary-embolism-hypertension#pe-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -374,8 +438,16 @@
       "order": 1,
       "natural_key": "產後高血壓>產後高血壓",
       "title": "產後高血壓",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7945-1",
+          "source": "postpartum-complications#postpartum-hypertension",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -386,15 +458,7 @@
       "natural_key": "產後心理異常",
       "title": "產後心理異常",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6238-1",
-          "source": "postpartum-complications#postpartum-mood",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -404,17 +468,21 @@
       "order": 1,
       "natural_key": "產後心理異常>產後憂鬱症",
       "title": "產後憂鬱症",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7946-1",
           "source": "postpartum-complications#postpartum-mood",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6238-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_OP_024",
+        "113-2_OP_013",
+        "114-3_OP_016"
+      ],
       "extensions": []
     },
     {
@@ -430,11 +498,14 @@
           "source": "postpartum-complications#postpartum-mood",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6238-1"
+          "sharedAt": "t-7946-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "112-3_OP_015"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "7ef679038afdbf52029540271ed8a345d00718acd6ae7a957cccb15d18e09491"
 }

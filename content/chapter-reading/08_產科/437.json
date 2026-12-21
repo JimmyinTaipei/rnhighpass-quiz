@@ -4,7 +4,8 @@
   "chapterId": 437,
   "version": 1,
   "revision": "rev-437-1",
-  "status": "draft",
+  "status": "review",
+  "intro": "437/intro.md",
   "sections": [
     {
       "key": "t-6217",
@@ -13,15 +14,7 @@
       "natural_key": "高危險妊娠定義與因素",
       "title": "高危險妊娠定義與因素",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6217-1",
-          "source": "high-risk-pregnancy#risk-factors",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +24,20 @@
       "order": 1,
       "natural_key": "高危險妊娠定義與因素>高危險妊娠定義與因素",
       "title": "高危險妊娠定義與因素",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7879-1",
           "source": "high-risk-pregnancy#risk-factors",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6217-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_OP_034",
+        "107-1_PC_077"
+      ],
       "extensions": []
     },
     {
@@ -50,9 +46,28 @@
       "order": 2,
       "natural_key": "高危險妊娠定義與因素>多胞胎妊娠",
       "title": "多胞胎妊娠",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7880-1",
+          "source": "labor-complications#multiple-pregnancy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7880-2",
+          "source": "prenatal-assessment#diagnostic-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_004",
+        "113-3_OP_025",
+        "114-3_OP_021"
+      ],
       "extensions": []
     },
     {
@@ -61,9 +76,20 @@
       "order": 3,
       "natural_key": "高危險妊娠定義與因素>胎兒生長遲滯",
       "title": "胎兒生長遲滯",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7881-1",
+          "source": "prenatal-assessment#ultrasound",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_008",
+        "106-1_OP_007"
+      ],
       "extensions": []
     },
     {
@@ -73,15 +99,7 @@
       "natural_key": "妊娠前的內科疾病",
       "title": "妊娠前的內科疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6218-1",
-          "source": "high-risk-pregnancy#cardiac",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -95,13 +113,24 @@
       "items": [
         {
           "readingItemId": "t-7882-1",
+          "source": "high-risk-pregnancy#diabetes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7882-2",
           "source": "diabetes#gdm",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_030",
+        "105-2_OP_032",
+        "106-2_OP_033"
+      ],
       "extensions": []
     },
     {
@@ -110,72 +139,154 @@
       "order": 2,
       "natural_key": "妊娠前的內科疾病>心臟疾病",
       "title": "心臟疾病",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7883-1",
           "source": "high-risk-pregnancy#cardiac",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6218-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7884",
-      "parent": "t-6218",
-      "order": 3,
-      "natural_key": "妊娠前的內科疾病>陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
-      "title": "陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7885",
-      "parent": "t-6218",
-      "order": 4,
-      "natural_key": "妊娠前的內科疾病>免疫方面疾病",
-      "title": "免疫方面疾病",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_033",
+        "111-1_OP_032",
+        "114-3_OP_020"
+      ],
       "extensions": []
     },
     {
       "key": "t-7886",
       "parent": "t-6218",
-      "order": 5,
+      "order": 3,
       "natural_key": "妊娠前的內科疾病>海洋性貧血",
       "title": "海洋性貧血",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7887",
-      "parent": "t-6218",
-      "order": 6,
-      "natural_key": "妊娠前的內科疾病>性病（梅毒、淋病、後天免疫缺乏症候群）",
-      "title": "性病（梅毒、淋病、後天免疫缺乏症候群）",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7886-1",
+          "source": "single-gene-disorders#thalassemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7886-2",
+          "source": "anemias#thalassemia-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_029",
+        "106-2_OP_009",
+        "112-3_OP_022"
+      ],
       "extensions": []
     },
     {
       "key": "t-7888",
       "parent": "t-6218",
-      "order": 7,
+      "order": 4,
       "natural_key": "妊娠前的內科疾病>甲狀腺機能異常（低下、亢進）",
       "title": "甲狀腺機能異常（低下、亢進）",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7888-1",
+          "source": "hyperthyroidism#antithyroid-drugs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7885",
+      "parent": "t-6218",
+      "order": 5,
+      "natural_key": "妊娠前的內科疾病>免疫方面疾病",
+      "title": "免疫方面疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7885-1",
+          "source": "sle#pregnancy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_MS_030",
+        "106-1_MS_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7884",
+      "parent": "t-6218",
+      "order": 6,
+      "natural_key": "妊娠前的內科疾病>陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
+      "title": "陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7884-1",
+          "source": "perinatal-infections#torch",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7884-2",
+          "source": "perinatal-infections#group-b-streptococcus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_001",
+        "106-1_OP_031",
+        "110-2_OP_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7887",
+      "parent": "t-6218",
+      "order": 7,
+      "natural_key": "妊娠前的內科疾病>性病（梅毒、淋病、後天免疫缺乏症候群）",
+      "title": "性病（梅毒、淋病、後天免疫缺乏症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7887-1",
+          "source": "hiv-aids#vertical-transmission",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7887-2",
+          "source": "sexually-transmitted-infections#congenital-syphilis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_OP_035",
+        "114-1_OP_024",
+        "108-2_OP_072"
+      ],
       "extensions": []
     },
     {
@@ -185,32 +296,24 @@
       "natural_key": "伴隨懷孕發生的內科疾病",
       "title": "伴隨懷孕發生的內科疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6219-1",
-          "source": "high-risk-pregnancy#late-bleeding",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
-      "key": "t-7889",
+      "key": "t-7892",
       "parent": "t-6219",
       "order": 1,
-      "natural_key": "伴隨懷孕發生的內科疾病>第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
-      "title": "第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
-      "coverage": "shared",
+      "natural_key": "伴隨懷孕發生的內科疾病>妊娠劇吐症",
+      "title": "妊娠劇吐症",
+      "coverage": "primary",
       "items": [
         {
-          "readingItemId": "t-7889-1",
-          "source": "high-risk-pregnancy#late-bleeding",
+          "readingItemId": "t-7892-1",
+          "source": "high-risk-pregnancy#hyperemesis",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6219-1"
+          "sharedAt": null
         }
       ],
       "practiceIds": [],
@@ -230,31 +333,85 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7890-2",
+          "source": "high-risk-pregnancy#cervical-insufficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7890-3",
+          "source": "high-risk-pregnancy#ectopic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7890-4",
+          "source": "high-risk-pregnancy#molar-pregnancy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_OP_032",
+        "107-2_OP_031",
+        "112-3_OP_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7889",
+      "parent": "t-6219",
+      "order": 3,
+      "natural_key": "伴隨懷孕發生的內科疾病>第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
+      "title": "第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7889-1",
+          "source": "high-risk-pregnancy#late-bleeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_033",
+        "108-2_OP_033",
+        "110-1_OP_034"
+      ],
       "extensions": []
     },
     {
       "key": "t-7891",
       "parent": "t-6219",
-      "order": 3,
+      "order": 4,
       "natural_key": "伴隨懷孕發生的內科疾病>休克",
       "title": "休克",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7892",
-      "parent": "t-6219",
-      "order": 4,
-      "natural_key": "伴隨懷孕發生的內科疾病>妊娠劇吐症",
-      "title": "妊娠劇吐症",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7891-1",
+          "source": "bleeding-disorders#dic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7891-2",
+          "source": "shock#hypovolemic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_033"
+      ],
       "extensions": []
     },
     {
@@ -264,60 +421,81 @@
       "natural_key": "高血壓性疾病",
       "title": "高血壓性疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6220-1",
-          "source": "hypertension#pregnancy",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7893",
-      "parent": "t-6220",
-      "order": 1,
-      "natural_key": "高血壓性疾病>子癲前症",
-      "title": "子癲前症",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7893-1",
-          "source": "hypertension#pregnancy",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6220-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7894",
       "parent": "t-6220",
-      "order": 2,
+      "order": 1,
       "natural_key": "高血壓性疾病>妊娠高血壓",
       "title": "妊娠高血壓",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7894-1",
           "source": "hypertension#pregnancy",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6220-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-1_OP_021",
+        "115-3_OP_022",
+        "108-2_BM_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7893",
+      "parent": "t-6220",
+      "order": 2,
+      "natural_key": "高血壓性疾病>子癲前症",
+      "title": "子癲前症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7893-1",
+          "source": "high-risk-pregnancy#hypertensive-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_032",
+        "111-1_OP_030",
+        "112-3_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7896",
+      "parent": "t-6220",
+      "order": 3,
+      "natural_key": "高血壓性疾病>子癲症",
+      "title": "子癲症",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7896-1",
+          "source": "high-risk-pregnancy#hypertensive-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7893-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_034"
+      ],
       "extensions": []
     },
     {
       "key": "t-7895",
       "parent": "t-6220",
-      "order": 3,
+      "order": 4,
       "natural_key": "高血壓性疾病>慢性高血壓與高血壓性疾病之產後護理",
       "title": "慢性高血壓與高血壓性疾病之產後護理",
       "coverage": "shared",
@@ -327,29 +505,12 @@
           "source": "hypertension#pregnancy",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6220-1"
+          "sharedAt": "t-7894-1"
         }
       ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7896",
-      "parent": "t-6220",
-      "order": 4,
-      "natural_key": "高血壓性疾病>子癲症",
-      "title": "子癲症",
-      "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-7896-1",
-          "source": "high-risk-pregnancy#hypertensive-disorders",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
+      "practiceIds": [
+        "114-2_OP_023"
       ],
-      "practiceIds": [],
       "extensions": []
     },
     {
@@ -359,15 +520,7 @@
       "natural_key": "Rh因子與ABO血型不合",
       "title": "Rh因子與ABO血型不合",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6221-1",
-          "source": "high-risk-pregnancy#rh",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -377,17 +530,21 @@
       "order": 1,
       "natural_key": "Rh因子與ABO血型不合>Rh因子與ABO血型不合",
       "title": "Rh因子與ABO血型不合",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7897-1",
           "source": "high-risk-pregnancy#rh",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6221-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_OP_031",
+        "115-3_OP_020",
+        "105-2_OP_050"
+      ],
       "extensions": []
     },
     {
@@ -397,41 +554,14 @@
       "natural_key": "早產與安胎照護",
       "title": "早產與安胎照護",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6222-1",
-          "source": "labor-complications#preterm-labor",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
-      "practiceIds": [],
-      "extensions": []
-    },
-    {
-      "key": "t-7898",
-      "parent": "t-6222",
-      "order": 1,
-      "natural_key": "早產與安胎照護>安胎藥物與注意事項",
-      "title": "安胎藥物與注意事項",
-      "coverage": "shared",
-      "items": [
-        {
-          "readingItemId": "t-7898-1",
-          "source": "labor-complications#preterm-labor",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": "t-6222-1"
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-7899",
       "parent": "t-6222",
-      "order": 2,
+      "order": 1,
       "natural_key": "早產與安胎照護>早產高危險孕婦之護理指導",
       "title": "早產高危險孕婦之護理指導",
       "coverage": "primary",
@@ -444,7 +574,34 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_034",
+        "109-1_OP_032",
+        "113-3_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7898",
+      "parent": "t-6222",
+      "order": 2,
+      "natural_key": "早產與安胎照護>安胎藥物與注意事項",
+      "title": "安胎藥物與注意事項",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7898-1",
+          "source": "labor-complications#preterm-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_032",
+        "110-1_OP_032",
+        "113-2_OP_010"
+      ],
       "extensions": []
     },
     {
@@ -469,5 +626,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "cbb8b6b212f69bbbff08c812b1af6b455ff488e84a2dd899058c770b8c7c6565"
 }

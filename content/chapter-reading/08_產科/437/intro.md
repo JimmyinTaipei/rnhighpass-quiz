@@ -1,0 +1,5 @@
+- {{high-risk-pregnancy#summary|心臟病：28–32 週}}
+- {{high-risk-pregnancy#summary|流產：先兆性}}
+- {{high-risk-pregnancy#summary|前置胎盤：}}
+- {{high-risk-pregnancy#summary|胎盤早期剝離：}}
+- {{high-risk-pregnancy#summary|Rh 陰性母親}}
