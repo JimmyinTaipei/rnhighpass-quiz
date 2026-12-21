@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 432,
-  "version": 2,
-  "revision": "rev-432-2",
+  "version": 3,
+  "revision": "rev-432-3",
   "status": "review",
-  "sourceDigest": "83877cb2c5f0be22c6e4cbf4a76e298a1e3449d73eadd15c21e79b34f842bfb5",
+  "sourceDigest": "b780a8a74b14515574843018d5883a0631fc09cf4221a49d3e14ddba14a64ece",
   "intro": "432/intro.md",
   "sections": [
     {
@@ -327,9 +327,8 @@
         }
       ],
       "practiceIds": [
-        "107-1_OP_007",
         "108-2_OP_005",
-        "115-1_OP_004"
+        "110-2_OP_012"
       ],
       "extensions": []
     },
@@ -358,10 +357,17 @@
       "order": 4,
       "natural_key": "生產準備>非藥物性減痛方法",
       "title": "非藥物性減痛方法",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7811-1",
+          "source": "labor-pain-relief#non-pharmacologic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7811-2",
           "source": "prenatal-care#childbirth-preparation",
           "includeChildren": false,
           "prerequisites": [],

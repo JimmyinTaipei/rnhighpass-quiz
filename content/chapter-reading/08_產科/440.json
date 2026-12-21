@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 440,
-  "version": 1,
-  "revision": "rev-440-1",
+  "version": 2,
+  "revision": "rev-440-2",
   "status": "review",
   "intro": "440/intro.md",
   "sections": [
@@ -42,7 +42,6 @@
         }
       ],
       "practiceIds": [
-        "106-1_OP_037",
         "107-1_OP_039",
         "111-1_OP_037"
       ],
@@ -307,13 +306,34 @@
         },
         {
           "readingItemId": "t-7959-2",
-          "source": "sexually-transmitted-infections#neisseria-gonorrhoeae",
+          "source": "sexually-transmitted-infections#syphilis-stages",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7959-3",
+          "source": "sexually-transmitted-infections#syphilis-diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7959-4",
+          "source": "sexually-transmitted-infections#syphilis-treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7959-5",
+          "source": "sexually-transmitted-infections#neisseria-gonorrhoeae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7959-6",
           "source": "sexually-transmitted-infections#herpes-warts",
           "includeChildren": false,
           "prerequisites": [],
@@ -340,7 +360,7 @@
           "source": "sexually-transmitted-infections#herpes-warts",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-7959-3"
+          "sharedAt": "t-7959-6"
         }
       ],
       "practiceIds": [
@@ -359,14 +379,35 @@
       "items": [
         {
           "readingItemId": "t-7960-1",
-          "source": "hiv-aids#opportunistic-infections",
+          "source": "hiv-aids#stages",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7960-2",
-          "source": "hiv-aids#stages",
+          "source": "hiv-aids#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7960-3",
+          "source": "hiv-aids#opportunistic-infections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7960-4",
+          "source": "hiv-aids#art",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7960-5",
+          "source": "hiv-aids#vertical-transmission",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -480,6 +521,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7967-2",
+          "source": "benign-gynecologic-disorders#laparoscopy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7948-2"
         }
       ],
       "practiceIds": [
@@ -789,6 +837,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7971-2",
+          "source": "sex-hormones#hormone-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -854,27 +909,48 @@
         },
         {
           "readingItemId": "t-7976-3",
-          "source": "breast-cancer#postop-early",
+          "source": "breast-cancer#staging",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7976-4",
-          "source": "breast-cancer#arm-exercise",
+          "source": "breast-cancer#surgery",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7976-5",
-          "source": "breast-cancer#lymphedema",
+          "source": "breast-cancer#adjuvant",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7976-6",
+          "source": "breast-cancer#postop-early",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-7",
+          "source": "breast-cancer#arm-exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-8",
+          "source": "breast-cancer#lymphedema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7976-9",
           "source": "breast-cancer#psychosocial",
           "includeChildren": false,
           "prerequisites": [],
@@ -911,5 +987,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "dfde27b200edc101a31f76d0acb6f410725e90debc1be0cdcb2f928c28c7d5e1"
+  "sourceDigest": "9681d18dc104e8c0553694342b6b38ed1a5599ccaf118bbc75a9afb92945ccd5"
 }

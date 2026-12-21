@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 438,
-  "version": 2,
-  "revision": "rev-438-2",
+  "version": 3,
+  "revision": "rev-438-3",
   "status": "review",
   "intro": "438/intro.md",
   "sections": [
@@ -29,6 +29,13 @@
         {
           "readingItemId": "t-7902-1",
           "source": "labor-complications#dysfunctional-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7902-2",
+          "source": "intrapartum-care#contractions",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -384,6 +391,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7916-2",
+          "source": "labor-complications#uterine-rupture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7904-1"
         }
       ],
       "practiceIds": [
@@ -686,5 +700,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "bb1af5d7150189acfae2b2992a1606f233cdd91b3bd70c52f472ef975d6fe540"
+  "sourceDigest": "836bc67083a773ebde29f42456b8175a20877706908a9311e0d14dd407568fb6"
 }

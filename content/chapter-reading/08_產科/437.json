@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 437,
-  "version": 2,
-  "revision": "rev-437-2",
+  "version": 3,
+  "revision": "rev-437-3",
   "status": "review",
   "intro": "437/intro.md",
   "sections": [
@@ -84,6 +84,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7881-2",
+          "source": "high-risk-pregnancy#risk-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7879-1"
         }
       ],
       "practiceIds": [
@@ -202,9 +209,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "107-2_OP_011"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -250,6 +255,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7884-3",
+          "source": "perinatal-infections#pregnancy-vaccines",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -277,6 +289,13 @@
         {
           "readingItemId": "t-7887-2",
           "source": "sexually-transmitted-infections#congenital-syphilis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7887-3",
+          "source": "sexually-transmitted-infections#neisseria-gonorrhoeae",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -498,7 +517,7 @@
       "order": 4,
       "natural_key": "高血壓性疾病>慢性高血壓與高血壓性疾病之產後護理",
       "title": "慢性高血壓與高血壓性疾病之產後護理",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-7895-1",
@@ -506,6 +525,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-7894-1"
+        },
+        {
+          "readingItemId": "t-7895-2",
+          "source": "postpartum-complications#postpartum-hypertension",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -575,9 +601,7 @@
         }
       ],
       "practiceIds": [
-        "106-2_makeup_OP_034",
-        "109-1_OP_032",
-        "113-3_OP_010"
+        "106-2_makeup_OP_034"
       ],
       "extensions": []
     },
@@ -627,5 +651,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "12fc2a08615c10e7fa7466d30e79a17427afc87508e8a654a1c822a3f4e26b14"
+  "sourceDigest": "7b991f5be1ea49e7249ba4f490cf18474cfba7bd28af02091a70643661c44496"
 }

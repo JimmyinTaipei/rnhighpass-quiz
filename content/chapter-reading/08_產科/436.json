@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 436,
-  "version": 2,
-  "revision": "rev-436-2",
+  "version": 3,
+  "revision": "rev-436-3",
   "status": "review",
   "intro": "436/intro.md",
   "sections": [
@@ -228,6 +228,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7860-3",
+          "source": "newborn-adaptation#glucose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -254,7 +261,6 @@
         }
       ],
       "practiceIds": [
-        "105-2_OP_025",
         "113-2_OP_017"
       ],
       "extensions": []
@@ -343,6 +349,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7869-3",
+          "source": "newborn-adaptation#gastrointestinal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7860-1"
         }
       ],
       "practiceIds": [
@@ -385,7 +398,7 @@
       "practiceIds": [
         "105-1_OP_027",
         "108-2_OP_025",
-        "110-2_OP_028"
+        "113-1_OP_018"
       ],
       "extensions": []
     },
@@ -630,5 +643,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "5e5cac0c23dd95e373aba5a4bf481ee9facae8e0dfea544c04f84e0d75f7fc50"
+  "sourceDigest": "42c64aae3024751a17fac5145de21dec7fe726eca0f1e3c9f9fd2629b659249f"
 }

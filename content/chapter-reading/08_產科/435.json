@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 435,
-  "version": 1,
-  "revision": "rev-435-1",
+  "version": 2,
+  "revision": "rev-435-2",
   "status": "review",
   "intro": "435/intro.md",
   "sections": [
@@ -79,8 +79,7 @@
         }
       ],
       "practiceIds": [
-        "108-2_OP_035",
-        "114-3_OP_017"
+        "108-2_OP_035"
       ],
       "extensions": []
     },
@@ -398,41 +397,90 @@
         },
         {
           "readingItemId": "t-7846-2",
-          "source": "breastfeeding#nutrients",
+          "source": "breastfeeding#foremilk-hindmilk",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7846-3",
-          "source": "breastfeeding#position-latch",
+          "source": "breastfeeding#nutrients",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7846-4",
-          "source": "breastfeeding#adequate-intake",
+          "source": "breastfeeding#ten-steps",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7846-5",
-          "source": "breastfeeding#engorgement",
+          "source": "breastfeeding#feeding-cues",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7846-6",
-          "source": "breastfeeding#nipple-problems",
+          "source": "breastfeeding#position-latch",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         },
         {
           "readingItemId": "t-7846-7",
+          "source": "breastfeeding#adequate-intake",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-8",
+          "source": "breastfeeding#engorgement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-9",
+          "source": "breastfeeding#plugged-duct",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-10",
+          "source": "breastfeeding#nipple-problems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-11",
+          "source": "breastfeeding#low-supply",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-12",
+          "source": "breastfeeding#breastfeeding-jaundice",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-13",
+          "source": "breastfeeding#weaning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-14",
           "source": "breastfeeding#contraindications-formula",
           "includeChildren": false,
           "prerequisites": [],
@@ -607,5 +655,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "ab364678b6fa04b54f6a6c7d3b6856daaa60124bc82a9a9c86a4274b4a3d600b"
+  "sourceDigest": "38a91a9e3e3df2b86809df140d2e53888d99c3f1de02e20cc6562a7b4f52a43c"
 }

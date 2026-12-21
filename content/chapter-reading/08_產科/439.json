@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 439,
-  "version": 2,
-  "revision": "rev-439-2",
+  "version": 3,
+  "revision": "rev-439-3",
   "status": "review",
   "intro": "439/intro.md",
   "sections": [
@@ -262,8 +262,7 @@
         }
       ],
       "practiceIds": [
-        "109-1_OP_034",
-        "115-3_OP_013"
+        "109-1_OP_034"
       ],
       "extensions": []
     },
@@ -507,5 +506,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "a8fd3c771b5ba577cf77cf1cc8d297601ff7b996621d0ce334b8e0ed6289719e"
+  "sourceDigest": "a96772a83d4ff2a3af0e232105cde5aa09725024e4ebeef500ae3cb4a065fdc9"
 }

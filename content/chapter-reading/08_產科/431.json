@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 431,
-  "version": 2,
-  "revision": "rev-431-2",
+  "version": 3,
+  "revision": "rev-431-3",
   "status": "review",
-  "sourceDigest": "4daa8a864f1b85e2d5f12dde81ab61b1f27d88673b098130c7a5d1ef854f1be9",
+  "sourceDigest": "801bb1cd03df5b5fe6c76332ec5f8304f1b347cabc735fb23de3dea1bbcf0f1b",
   "intro": "431/intro.md",
   "sections": [
     {
@@ -37,8 +37,8 @@
       ],
       "practiceIds": [
         "107-2_OP_005",
-        "109-1_OP_007",
-        "111-2_OP_013"
+        "111-2_OP_013",
+        "112-2_OP_007"
       ],
       "extensions": []
     },
@@ -314,6 +314,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-7795-1"
+        },
+        {
+          "readingItemId": "t-7797-2",
+          "source": "maternal-adaptation#family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7796-2"
         }
       ],
       "practiceIds": [
