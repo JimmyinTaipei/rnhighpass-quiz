@@ -4,7 +4,7 @@
   "chapterId": 466,
   "version": 1,
   "revision": "rev-466-1",
-  "status": "review",
+  "status": "approved",
   "intro": "466/intro.md",
   "sections": [
     {
@@ -426,5 +426,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c5e23eb7c313e64fefc747bc7f7fb9e8e59b2a31dea479ce5836424ba3fcf593"
+  "sourceDigest": "c5e23eb7c313e64fefc747bc7f7fb9e8e59b2a31dea479ce5836424ba3fcf593",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

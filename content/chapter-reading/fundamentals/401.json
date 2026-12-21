@@ -4,7 +4,7 @@
   "chapterId": 401,
   "version": 2,
   "revision": "rev-401-2",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "5158574826372fb717fb92a125c8c146e70ccd245d5278ad2f4add1f4dee7d10",
   "intro": "401/intro.md",
   "sections": [
@@ -306,5 +306,7 @@
       ],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

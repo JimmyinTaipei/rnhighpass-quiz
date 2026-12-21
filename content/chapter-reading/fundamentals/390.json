@@ -4,7 +4,7 @@
   "chapterId": 390,
   "version": 1,
   "revision": "rev-390-1",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "4c3eff70d89a2366fb847e51c20679725b80284dc900570c74ea5c751b94a262",
   "intro": "390/intro.md",
   "sections": [
@@ -335,5 +335,7 @@
       ],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

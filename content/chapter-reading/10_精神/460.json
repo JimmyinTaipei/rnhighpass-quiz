@@ -4,7 +4,7 @@
   "chapterId": 460,
   "version": 3,
   "revision": "rev-460-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "570a013b74b60ceb2036fa1a921f75f5aa3a5bebc53580d992f6136a044f142f",
   "intro": "460/intro.md",
   "sections": [
@@ -335,5 +335,7 @@
         "family-violence#nursing-principles"
       ]
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

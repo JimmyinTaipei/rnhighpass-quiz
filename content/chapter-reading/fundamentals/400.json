@@ -4,7 +4,7 @@
   "chapterId": 400,
   "version": 3,
   "revision": "rev-400-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "45135747a7dd2563c464962660ea99286f0b093762b9db9d07ed24b540730a05",
   "intro": "400/intro.md",
   "sections": [
@@ -221,5 +221,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

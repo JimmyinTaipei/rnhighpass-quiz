@@ -4,7 +4,7 @@
   "chapterId": 393,
   "version": 3,
   "revision": "rev-393-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "1ccbbd83073e1963dd2f2e6fd31c181460e57c1a9f63d6bb6ce1a0ce8834743b",
   "intro": "393/intro.md",
   "sections": [
@@ -238,5 +238,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

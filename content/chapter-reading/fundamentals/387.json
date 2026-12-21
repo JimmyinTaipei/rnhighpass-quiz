@@ -4,7 +4,7 @@
   "chapterId": 387,
   "version": 3,
   "revision": "rev-387-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "72e4fb175276b61bf235f8b3dfec3d91e56651c511ce08df526abf16b0c7ccd7",
   "intro": "387/intro.md",
   "sections": [
@@ -333,5 +333,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

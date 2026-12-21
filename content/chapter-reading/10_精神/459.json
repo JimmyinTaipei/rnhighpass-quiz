@@ -4,7 +4,7 @@
   "chapterId": 459,
   "version": 3,
   "revision": "rev-459-3",
-  "status": "review",
+  "status": "approved",
   "intro": "459/intro.md",
   "sections": [
     {
@@ -642,5 +642,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "46942eafd48d311eec14ba6d3fea4081ded05a41e4932fedc51639ffd965ced9"
+  "sourceDigest": "46942eafd48d311eec14ba6d3fea4081ded05a41e4932fedc51639ffd965ced9",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

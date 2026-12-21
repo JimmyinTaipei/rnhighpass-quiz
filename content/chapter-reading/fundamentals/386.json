@@ -4,7 +4,7 @@
   "chapterId": 386,
   "version": 5,
   "revision": "rev-386-5",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "1c522292c89e4c449aa2d2be43cb532a654cd854d8d50076a2b021b580905272",
   "intro": "386/intro.md",
   "sections": [
@@ -304,5 +304,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

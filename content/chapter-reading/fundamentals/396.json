@@ -4,7 +4,7 @@
   "chapterId": 396,
   "version": 3,
   "revision": "rev-396-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "e72d1d5d66ec91ec3522c1886fad82d41f415c266a8c50c39feac3d78a26e856",
   "intro": "396/intro.md",
   "sections": [
@@ -329,5 +329,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

@@ -4,7 +4,7 @@
   "chapterId": 385,
   "version": 3,
   "revision": "rev-385-3",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "aec7f1ab7cbc42ec245ca5c5a1a457b47ab59692e4140f6c1b30c16577307295",
   "intro": "385/intro.md",
   "sections": [
@@ -425,5 +425,7 @@
       ],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

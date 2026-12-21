@@ -4,7 +4,7 @@
   "chapterId": 389,
   "version": 4,
   "revision": "rev-389-4",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "d83ddfe0e061aa51c94a97455250363012cb653f3e62ca355c0e127e91b43e18",
   "intro": "389/intro.md",
   "sections": [
@@ -388,5 +388,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }

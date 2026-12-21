@@ -4,7 +4,7 @@
   "chapterId": 465,
   "version": 2,
   "revision": "rev-465-2",
-  "status": "review",
+  "status": "approved",
   "sourceDigest": "b6ca68847d5b7a0b6616262b102024a96462bc82e2941527997943544b051179",
   "intro": "465/intro.md",
   "sections": [
@@ -403,5 +403,7 @@
       ],
       "extensions": []
     }
-  ]
+  ],
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-21"
 }
