@@ -1,0 +1,5 @@
+- {{pediatric-respiratory-infections#summary|兒童呼吸道感染多為病毒}}
+- {{pediatric-respiratory-infections#summary|哮吼：副流感病毒}}
+- {{pediatric-respiratory-infections#summary|中耳炎：嬰幼兒耳咽管短}}
+- {{asthma#summary|典型：呼氣性喘鳴}}
+- {{allergic-rhinitis#summary|治療：迴避過敏原}}

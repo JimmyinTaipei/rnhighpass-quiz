@@ -4,7 +4,7 @@
   "chapterId": 451,
   "version": 1,
   "revision": "rev-451-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6291",
@@ -13,15 +13,7 @@
       "natural_key": "兒童消化系統之解剖生理與評估",
       "title": "兒童消化系統之解剖生理與評估",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6291-1",
-          "source": "pediatric-gi#infant-physiology",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +23,19 @@
       "order": 1,
       "natural_key": "兒童消化系統之解剖生理與評估>解剖生理特徵",
       "title": "解剖生理特徵",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8082-1",
           "source": "pediatric-gi#infant-physiology",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6291-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_OP_073"
+      ],
       "extensions": []
     },
     {
@@ -54,13 +48,31 @@
       "items": [
         {
           "readingItemId": "t-8083-1",
-          "source": "pediatric-gi#biliary-atresia",
+          "source": "enteral-parenteral-nutrition#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8083-2",
+          "source": "bowel-elimination#pediatric-enema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8083-3",
+          "source": "colorectal-cancer#stoma-assessment",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_OP_072",
+        "113-2_OP_045",
+        "114-1_OP_047"
+      ],
       "extensions": []
     },
     {
@@ -70,15 +82,7 @@
       "natural_key": "常見消化系統問題及其護理",
       "title": "常見消化系統問題及其護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6292-1",
-          "source": "pediatric-gi#dehydration",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -92,13 +96,31 @@
       "items": [
         {
           "readingItemId": "t-8084-1",
+          "source": "pediatric-gi#dehydration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8084-2",
           "source": "bowel-elimination#diarrhea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8084-3",
+          "source": "infectious-diarrhea#dehydration",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_049",
+        "112-2_OP_073",
+        "113-1_OP_047"
+      ],
       "extensions": []
     },
     {
@@ -117,7 +139,9 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_OP_045"
+      ],
       "extensions": []
     },
     {
@@ -126,8 +150,23 @@
       "order": 3,
       "natural_key": "常見消化系統問題及其護理>便祕",
       "title": "便祕",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8086-1",
+          "source": "pediatric-gi#constipation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8086-2",
+          "source": "bowel-elimination#constipation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -137,8 +176,23 @@
       "order": 4,
       "natural_key": "常見消化系統問題及其護理>嘔吐",
       "title": "嘔吐",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8087-1",
+          "source": "pediatric-gi#vomiting",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8087-2",
+          "source": "gi-drugs#antiemetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -149,41 +203,44 @@
       "natural_key": "先天性消化道疾病",
       "title": "先天性消化道疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6293-1",
-          "source": "pediatric-gi#pyloric-stenosis",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-8088",
       "parent": "t-6293",
-      "order": 1,
+      "order": 2,
       "natural_key": "先天性消化道疾病>食道閉鎖和氣管食道瘻管、幽門狹窄",
       "title": "食道閉鎖和氣管食道瘻管、幽門狹窄",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8088-1",
+          "source": "pediatric-gi#tef",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8088-2",
           "source": "pediatric-gi#pyloric-stenosis",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6293-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_OP_075",
+        "107-1_OP_079",
+        "111-2_OP_075"
+      ],
       "extensions": []
     },
     {
       "key": "t-8089",
       "parent": "t-6293",
-      "order": 2,
+      "order": 1,
       "natural_key": "先天性消化道疾病>唇裂與腭裂、胃食道逆流",
       "title": "唇裂與腭裂、胃食道逆流",
       "coverage": "primary",
@@ -194,9 +251,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8089-2",
+          "source": "pediatric-gi#gerd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_OP_026",
+        "114-1_OP_046",
+        "108-2_OP_049"
+      ],
       "extensions": []
     },
     {
@@ -213,9 +281,27 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8090-2",
+          "source": "pediatric-gi#imperforate-anus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8090-3",
+          "source": "pediatric-gi#hernia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-1_OP_046",
+        "113-2_OP_046",
+        "115-3_OP_034"
+      ],
       "extensions": []
     },
     {
@@ -225,15 +311,7 @@
       "natural_key": "其他消化道疾病與肝膽胰疾病",
       "title": "其他消化道疾病與肝膽胰疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6294-1",
-          "source": "pediatric-gi#intussusception",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -243,17 +321,42 @@
       "order": 1,
       "natural_key": "其他消化道疾病與肝膽胰疾病>腸套疊、粥樣瀉、闌尾炎、急性腸胃炎",
       "title": "腸套疊、粥樣瀉、闌尾炎、急性腸胃炎",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8091-1",
           "source": "pediatric-gi#intussusception",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6294-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8091-2",
+          "source": "lower-gi-disorders#malabsorption",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8091-3",
+          "source": "lower-gi-disorders#appendicitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8091-4",
+          "source": "pediatric-gi#gastroenteritis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "110-1_OP_075",
+        "115-2_OP_047",
+        "113-3_OP_045"
+      ],
       "extensions": []
     },
     {
@@ -262,17 +365,35 @@
       "order": 2,
       "natural_key": "其他消化道疾病與肝膽胰疾病>肝炎、膽道閉鎖、胰臟炎",
       "title": "肝炎、膽道閉鎖、胰臟炎",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8092-1",
+          "source": "viral-hepatitis#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8092-2",
           "source": "pediatric-gi#biliary-atresia",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-8083-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8092-3",
+          "source": "biliary-pancreatic#acute-pancreatitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "109-2_OP_075",
+        "113-1_OP_045",
+        "115-1_OP_047"
+      ],
       "extensions": []
     },
     {
@@ -281,8 +402,23 @@
       "order": 3,
       "natural_key": "其他消化道疾病與肝膽胰疾病>寄生蟲感染",
       "title": "寄生蟲感染",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8093-1",
+          "source": "helminths-ectoparasites#enterobius-vermicularis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8093-2",
+          "source": "helminths-ectoparasites#ascaris-lumbricoides",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -308,5 +444,7 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "451/intro.md",
+  "sourceDigest": "82f619061c957c3f79e1b7bf03a15c6c313f4dc1d48fa3f6bf2dba2a48b732d7"
 }

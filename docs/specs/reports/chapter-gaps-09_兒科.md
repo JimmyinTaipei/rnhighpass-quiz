@@ -1,4 +1,4 @@
-# 09_兒科 共 18 章，候選缺口 32 節
+# 09_兒科 共 18 章，候選缺口 18 節
 
 自動重建，統計現稿 pending，未建章按骨架初篩。題數按本節收題，父節含子節，勿重加。零缺口仍須逐段審讀。
 
@@ -84,59 +84,55 @@
 
 ## Ch07 兒童傳染病（447）
 
-88 題，無審閱單對照，候選缺口 3 節
+88 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 傳染病兒童之健康評估>影響疾病傳播的因素與宿主感染原互動 | 0＋0 | `immunization#immunity-types` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 細菌性感染>猩紅熱、白喉、百日咳、破傷風 | 1＋0 | `streptococci#streptococcus-pyogenes` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 細菌性感染>侵襲性b型嗜血桿菌感染症 | 0＋0 | `childhood-infectious-diseases#exanthem-comparison` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「影響疾病傳播的因素與宿主感染原互動」現稿已排入 `infection-control#chain-of-infection`、`epidemiology#causation-models`、`infection-control#host-resistance`，二審複核
+
+原補強候選「猩紅熱、白喉、百日咳、破傷風」現稿已排入 `streptococci#streptococcus-pyogenes`、`gram-positive-bacteria#corynebacterium-diphtheriae`、`gram-negative-bacteria#bordetella-pertussis`、`clostridium-botulinum-tetani#clostridium-tetani`，二審複核
+
+原補強候選「侵襲性b型嗜血桿菌感染症」現稿已排入 `gram-negative-bacteria#haemophilus-influenzae`，二審複核
 
 ## Ch08 兒童呼吸系統疾病（448）
 
-84 題，無審閱單對照，候選缺口 3 節
+84 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 兒童呼吸系統之解剖生理與評估>評估與檢查 | 5＋0 | `respiratory-assessment#voice-sounds` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他常見呼吸系統疾病>囊性纖維變性 | 1＋0 | `single-gene-disorders#cystic-fibrosis` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他常見呼吸系統疾病>過敏性鼻炎 | 1＋0 | `asthma#pathophysiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「評估與檢查」現稿已排入 `respiratory-assessment#measurement`、`respiratory-assessment#adventitious`、`respiratory-assessment#pulse-oximetry`、`abg#reference-range`，二審複核
+
+原補強候選「囊性纖維變性」現稿已排入 `single-gene-disorders#cystic-fibrosis`，二審複核
+
+原補強候選「過敏性鼻炎」現稿已排入 `allergic-rhinitis#clinical`、`allergic-rhinitis#step-therapy`、`allergic-rhinitis#environment`，二審複核
 
 ## Ch09 兒童循環系統疾病（449）
 
-72 題，無審閱單對照，候選缺口 1 節
+72 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 後天性心臟血管疾病>鬱血性心臟衰竭 | 4＋0 | `heart-failure#pediatric` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「鬱血性心臟衰竭」現稿已排入 `heart-failure#pediatric`、`digoxin#pre-administration`、`digoxin#pediatric`，二審複核
 
 ## Ch10 兒童血液疾病（450）
 
-47 題，無審閱單對照，候選缺口 2 節
+47 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 兒童血液系統之解剖生理與評估>造血器官與血球細胞 | 0＋0 | `transfusion-reactions#products` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 血液系統腫瘤疾病>血液系統癌症 | 0＋4 | `cancer-treatment-toxicities#infection-prevention` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「造血器官與血球細胞」現稿已排入 `blood-hemostasis#hematopoiesis`、`blood-hemostasis#rbc`、`blood-hemostasis#wbc`、`blood-hemostasis#platelets`，二審複核
+
+原補強候選「血液系統癌症」現稿已排入 `leukemia#types`、`cancer-treatment-toxicities#infection-prevention`、`stem-cell-transplant#donor-types`，二審複核
 
 ## Ch11 兒童消化系統疾病（451）
 
-61 題，無審閱單對照，候選缺口 3 節
+61 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 常見消化系統問題及其護理>便祕 | 0＋0 | `infectious-diarrhea#types` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 常見消化系統問題及其護理>嘔吐 | 0＋0 | `infectious-diarrhea#types` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 其他消化道疾病與肝膽胰疾病>寄生蟲感染 | 0＋0 | `pediatric-gi#infant-physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「便祕」現稿已排入 `pediatric-gi#constipation`、`bowel-elimination#constipation`，二審複核
+
+原補強候選「嘔吐」現稿已排入 `pediatric-gi#vomiting`、`gi-drugs#antiemetics`，二審複核
+
+原補強候選「寄生蟲感染」現稿已排入 `helminths-ectoparasites#enterobius-vermicularis`、`helminths-ectoparasites#ascaris-lumbricoides`，二審複核
 
 ## Ch12 兒童泌尿生殖系統疾病（452）
 
-43 題，無審閱單對照，候選缺口 2 節
+43 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 兒童泌尿生殖系統之解剖生理與評估>胚胎發展 | 0＋0 | `pediatric-genitourinary#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童泌尿生殖系統之解剖生理與評估>泌尿系統與生殖系統之特性 | 0＋0 | `pediatric-genitourinary#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「胚胎發展」現稿已排入 `pediatric-genitourinary#embryology`，二審複核
+
+原補強候選「泌尿系統與生殖系統之特性」現稿已排入 `pediatric-genitourinary#physiology`，二審複核
 
 ## Ch13 兒童神經系統疾病（453）
 

@@ -4,7 +4,7 @@
   "chapterId": 448,
   "version": 1,
   "revision": "rev-448-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6278",
@@ -13,15 +13,7 @@
       "natural_key": "兒童呼吸系統之解剖生理與評估",
       "title": "兒童呼吸系統之解剖生理與評估",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6278-1",
-          "source": "respiratory-anatomy#infant",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +23,27 @@
       "order": 1,
       "natural_key": "兒童呼吸系統之解剖生理與評估>解剖生理特徵",
       "title": "解剖生理特徵",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8052-1",
           "source": "respiratory-anatomy#infant",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6278-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8052-2",
+          "source": "pediatric-respiratory-infections#anatomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_070",
+        "113-1_OP_039"
+      ],
       "extensions": []
     },
     {
@@ -50,9 +52,42 @@
       "order": 2,
       "natural_key": "兒童呼吸系統之解剖生理與評估>評估與檢查",
       "title": "評估與檢查",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8053-1",
+          "source": "respiratory-assessment#measurement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8053-2",
+          "source": "respiratory-assessment#adventitious",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8053-3",
+          "source": "respiratory-assessment#pulse-oximetry",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8053-4",
+          "source": "abg#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_059",
+        "106-2_makeup_OP_060",
+        "108-1_OP_067"
+      ],
       "extensions": []
     },
     {
@@ -62,15 +97,7 @@
       "natural_key": "呼吸系統常見治療及護理",
       "title": "呼吸系統常見治療及護理",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6279-1",
-          "source": "oxygen-therapy#complications",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -84,13 +111,38 @@
       "items": [
         {
           "readingItemId": "t-8054-1",
+          "source": "airway-clearance#postural-drainage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8054-2",
           "source": "airway-clearance#percussion-vibration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8054-3",
+          "source": "airway-clearance#suction-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8054-4",
+          "source": "airway-clearance#aerosol",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-2_OP_044",
+        "109-1_OP_070",
+        "113-2_OP_038"
+      ],
       "extensions": []
     },
     {
@@ -99,17 +151,35 @@
       "order": 2,
       "natural_key": "呼吸系統常見治療及護理>氧氣治療",
       "title": "氧氣治療",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8055-1",
+          "source": "oxygen-therapy#devices",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8055-2",
+          "source": "oxygen-therapy#precautions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8055-3",
           "source": "oxygen-therapy#complications",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6279-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-1_OP_068",
+        "113-3_OP_038",
+        "114-1_OP_038"
+      ],
       "extensions": []
     },
     {
@@ -119,41 +189,51 @@
       "natural_key": "上呼吸道感染疾病",
       "title": "上呼吸道感染疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6280-1",
-          "source": "pediatric-respiratory-infections#tonsillitis",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-8056",
       "parent": "t-6280",
-      "order": 1,
+      "order": 2,
       "natural_key": "上呼吸道感染疾病>扁桃腺炎、中耳炎",
       "title": "扁桃腺炎、中耳炎",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8056-1",
           "source": "pediatric-respiratory-infections#tonsillitis",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6280-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8056-2",
+          "source": "pediatric-respiratory-infections#otitis-media",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8056-3",
+          "source": "pediatric-respiratory-infections#ear-drops",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_OP_062",
+        "113-2_OP_042",
+        "114-3_OP_039"
+      ],
       "extensions": []
     },
     {
       "key": "t-8057",
       "parent": "t-6280",
-      "order": 2,
+      "order": 3,
       "natural_key": "上呼吸道感染疾病>哮吼、會厭炎",
       "title": "哮吼、會厭炎",
       "coverage": "primary",
@@ -166,13 +246,17 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "107-1_OP_068",
+        "108-2_OP_067",
+        "111-1_OP_063"
+      ],
       "extensions": []
     },
     {
       "key": "t-8058",
       "parent": "t-6280",
-      "order": 3,
+      "order": 1,
       "natural_key": "上呼吸道感染疾病>急性咽炎、急性鼻咽炎、流行性感冒",
       "title": "急性咽炎、急性鼻咽炎、流行性感冒",
       "coverage": "primary",
@@ -183,9 +267,19 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8058-2",
+          "source": "respiratory-viral-infections#influenza-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_OP_060",
+        "115-2_OP_039"
+      ],
       "extensions": []
     },
     {
@@ -195,54 +289,74 @@
       "natural_key": "下呼吸道感染疾病",
       "title": "下呼吸道感染疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6281-1",
-          "source": "atypical-bacteria#mycoplasma-pneumoniae",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-8059",
       "parent": "t-6281",
-      "order": 1,
+      "order": 2,
       "natural_key": "下呼吸道感染疾病>肺炎與肺結核",
       "title": "肺炎與肺結核",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8059-1",
+          "source": "pneumonia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8059-2",
           "source": "atypical-bacteria#mycoplasma-pneumoniae",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6281-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8059-3",
+          "source": "tuberculosis#children-bcg",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_060",
+        "111-2_OP_063",
+        "113-3_OP_039"
+      ],
       "extensions": []
     },
     {
       "key": "t-8060",
       "parent": "t-6281",
-      "order": 2,
+      "order": 1,
       "natural_key": "下呼吸道感染疾病>支氣管炎與細支氣管炎",
       "title": "支氣管炎與細支氣管炎",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8060-1",
+          "source": "rna-viruses#respiratory-syncytial-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8060-2",
           "source": "pediatric-respiratory-infections#croup-epiglottitis-bronchiolitis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-8057-1"
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_062",
+        "107-2_OP_069"
+      ],
       "extensions": []
     },
     {
@@ -271,15 +385,7 @@
       "natural_key": "其他常見呼吸系統疾病",
       "title": "其他常見呼吸系統疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6282-1",
-          "source": "asthma#pediatric",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -289,17 +395,35 @@
       "order": 1,
       "natural_key": "其他常見呼吸系統疾病>氣喘",
       "title": "氣喘",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8062-1",
           "source": "asthma#pediatric",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6282-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8062-2",
+          "source": "asthma#pef",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8062-3",
+          "source": "asthma#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_061",
+        "110-2_OP_061",
+        "115-3_OP_038"
+      ],
       "extensions": []
     },
     {
@@ -308,9 +432,19 @@
       "order": 2,
       "natural_key": "其他常見呼吸系統疾病>囊性纖維變性",
       "title": "囊性纖維變性",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8063-1",
+          "source": "single-gene-disorders#cystic-fibrosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_065"
+      ],
       "extensions": []
     },
     {
@@ -319,10 +453,36 @@
       "order": 3,
       "natural_key": "其他常見呼吸系統疾病>過敏性鼻炎",
       "title": "過敏性鼻炎",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8064-1",
+          "source": "allergic-rhinitis#clinical",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8064-2",
+          "source": "allergic-rhinitis#step-therapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8064-3",
+          "source": "allergic-rhinitis#environment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_OP_063"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "448/intro.md",
+  "sourceDigest": "306ba0a4ddc9ac27f0b9937574b95f0a309b2fd60bf9ad8b9f4c48ebf5f6aa60"
 }

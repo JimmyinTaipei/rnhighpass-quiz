@@ -4,7 +4,7 @@
   "chapterId": 449,
   "version": 1,
   "revision": "rev-449-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6283",
@@ -13,15 +13,7 @@
       "natural_key": "兒童循環系統之解剖生理與評估",
       "title": "兒童循環系統之解剖生理與評估",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6283-1",
-          "source": "blood-vessels#transition",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -31,17 +23,35 @@
       "order": 1,
       "natural_key": "兒童循環系統之解剖生理與評估>心臟構造與傳導系統、出生後心臟血管系統的改變",
       "title": "心臟構造與傳導系統、出生後心臟血管系統的改變",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8065-1",
+          "source": "cardiac-output#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8065-2",
+          "source": "cardiac-output#conduction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8065-3",
           "source": "blood-vessels#transition",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6283-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_048",
+        "110-1_OP_066",
+        "112-2_OP_064"
+      ],
       "extensions": []
     },
     {
@@ -58,9 +68,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8066-2",
+          "source": "cardiac-catheterization#post-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "108-2_OP_047",
+        "111-1_OP_066",
+        "112-2_OP_065"
+      ],
       "extensions": []
     },
     {
@@ -70,22 +91,14 @@
       "natural_key": "先天性心臟病",
       "title": "先天性心臟病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6284-1",
-          "source": "congenital-heart-disease#tof-surgery",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-8067",
       "parent": "t-6284",
-      "order": 1,
+      "order": 3,
       "natural_key": "先天性心臟病>先天性心臟病兒童之護理與手術護理",
       "title": "先天性心臟病兒童之護理與手術護理",
       "coverage": "primary",
@@ -96,9 +109,34 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8067-2",
+          "source": "congenital-heart-disease#reduce-workload",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8067-3",
+          "source": "congenital-heart-disease#feeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8067-4",
+          "source": "congenital-heart-disease#surgery",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_OP_065",
+        "107-1_OP_072",
+        "114-2_OP_041"
+      ],
       "extensions": []
     },
     {
@@ -107,23 +145,48 @@
       "order": 2,
       "natural_key": "先天性心臟病>發紺型心臟缺損(法洛氏四重畸形、三尖瓣閉鎖、大血管轉位、動脈幹)",
       "title": "發紺型心臟缺損(法洛氏四重畸形、三尖瓣閉鎖、大血管轉位、動脈幹)",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8068-1",
+          "source": "congenital-heart-disease#tof",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8068-2",
+          "source": "congenital-heart-disease#hypercyanotic-spell",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8068-3",
           "source": "congenital-heart-disease#tof-surgery",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6284-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8068-4",
+          "source": "congenital-heart-disease#other-cyanotic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_064",
+        "108-1_OP_070",
+        "113-2_OP_040"
+      ],
       "extensions": []
     },
     {
       "key": "t-8069",
       "parent": "t-6284",
-      "order": 3,
+      "order": 1,
       "natural_key": "先天性心臟病>非發紺型心臟缺損(心房中隔缺損、心室中隔缺損、開放性動脈導管、瓣膜狹窄)",
       "title": "非發紺型心臟缺損(心房中隔缺損、心室中隔缺損、開放性動脈導管、瓣膜狹窄)",
       "coverage": "primary",
@@ -134,9 +197,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8069-2",
+          "source": "congenital-heart-disease#obstructive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-2_OP_062",
+        "110-2_OP_066",
+        "112-1_OP_066"
+      ],
       "extensions": []
     },
     {
@@ -146,15 +220,7 @@
       "natural_key": "後天性心臟血管疾病",
       "title": "後天性心臟血管疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6285-1",
-          "source": "kawasaki-disease#criteria",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -164,17 +230,42 @@
       "order": 1,
       "natural_key": "後天性心臟血管疾病>急性風濕熱與川崎氏病",
       "title": "急性風濕熱與川崎氏病",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8070-1",
+          "source": "infective-endocarditis#rheumatic-heart-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8070-2",
           "source": "kawasaki-disease#criteria",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6285-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8070-3",
+          "source": "kawasaki-disease#ivig-aspirin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8070-4",
+          "source": "kawasaki-disease#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-1_OP_064",
+        "110-1_OP_059",
+        "113-1_OP_040"
+      ],
       "extensions": []
     },
     {
@@ -183,10 +274,38 @@
       "order": 2,
       "natural_key": "後天性心臟血管疾病>鬱血性心臟衰竭",
       "title": "鬱血性心臟衰竭",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8071-1",
+          "source": "heart-failure#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8071-2",
+          "source": "digoxin#pre-administration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8071-3",
+          "source": "digoxin#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_065",
+        "110-2_OP_064",
+        "114-1_OP_040"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "449/intro.md",
+  "sourceDigest": "fd6f89097287d06ccc9b7afe8f779cefc4995ca3bcb289aa0d6a4bc0540e0abb"
 }

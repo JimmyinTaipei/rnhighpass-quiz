@@ -4,7 +4,7 @@
   "chapterId": 450,
   "version": 1,
   "revision": "rev-450-1",
-  "status": "draft",
+  "status": "review",
   "sections": [
     {
       "key": "t-6286",
@@ -13,22 +13,14 @@
       "natural_key": "兒童血液系統之解剖生理與評估",
       "title": "兒童血液系統之解剖生理與評估",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6286-1",
-          "source": "blood-hemostasis#wbc",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-8072",
       "parent": "t-6286",
-      "order": 1,
+      "order": 2,
       "natural_key": "兒童血液系統之解剖生理與評估>評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
       "title": "評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
       "coverage": "primary",
@@ -39,38 +31,101 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8072-2",
+          "source": "bone-marrow-exam#sites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8072-3",
+          "source": "lumbar-puncture-csf#positioning-and-opening-pressure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "113-3_OP_041",
+        "114-2_OP_044"
+      ],
       "extensions": []
     },
     {
       "key": "t-8073",
       "parent": "t-6286",
-      "order": 2,
+      "order": 3,
       "natural_key": "兒童血液系統之解剖生理與評估>輸血療法與護理",
       "title": "輸血療法與護理",
       "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8073-1",
+          "source": "transfusion-reactions#before",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8073-2",
           "source": "transfusion-reactions#during",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8073-3",
+          "source": "transfusion-reactions#reaction-response",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_068",
+        "112-2_OP_067"
+      ],
       "extensions": []
     },
     {
       "key": "t-8074",
       "parent": "t-6286",
-      "order": 3,
+      "order": 1,
       "natural_key": "兒童血液系統之解剖生理與評估>造血器官與血球細胞",
       "title": "造血器官與血球細胞",
-      "coverage": "pending",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8074-1",
+          "source": "blood-hemostasis#hematopoiesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8074-2",
+          "source": "blood-hemostasis#rbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8074-3",
+          "source": "blood-hemostasis#wbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8074-4",
+          "source": "blood-hemostasis#platelets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [],
       "extensions": []
     },
@@ -81,22 +136,14 @@
       "natural_key": "貧血",
       "title": "貧血",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6287-1",
-          "source": "anemias#iron-deficiency",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
     {
       "key": "t-8075",
       "parent": "t-6287",
-      "order": 1,
+      "order": 2,
       "natural_key": "貧血>海洋性貧血、鐮狀細胞貧血",
       "title": "海洋性貧血、鐮狀細胞貧血",
       "coverage": "primary",
@@ -107,28 +154,50 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8075-2",
+          "source": "anemias#sickle-cell-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "114-1_OP_041",
+        "115-2_OP_042",
+        "110-2_OP_068"
+      ],
       "extensions": []
     },
     {
       "key": "t-8076",
       "parent": "t-6287",
-      "order": 2,
+      "order": 1,
       "natural_key": "貧血>缺鐵性貧血、再生不良性貧血",
       "title": "缺鐵性貧血、再生不良性貧血",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8076-1",
           "source": "anemias#iron-deficiency",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6287-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8076-2",
+          "source": "anemias#aplastic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "111-1_OP_067",
+        "112-3_OP_041",
+        "115-1_OP_041"
+      ],
       "extensions": []
     },
     {
@@ -147,7 +216,10 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "115-1_PC_043",
+        "106-2_makeup_OP_069"
+      ],
       "extensions": []
     },
     {
@@ -157,15 +229,7 @@
       "natural_key": "凝血功能障礙",
       "title": "凝血功能障礙",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6288-1",
-          "source": "bleeding-disorders#hemophilia",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -175,17 +239,21 @@
       "order": 1,
       "natural_key": "凝血功能障礙>血友病",
       "title": "血友病",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8078-1",
           "source": "bleeding-disorders#hemophilia",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6288-1"
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_065",
+        "112-1_OP_067",
+        "115-2_OP_043"
+      ],
       "extensions": []
     },
     {
@@ -204,7 +272,10 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "105-1_OP_066",
+        "112-1_OP_068"
+      ],
       "extensions": []
     },
     {
@@ -214,15 +285,7 @@
       "natural_key": "血液系統腫瘤疾病",
       "title": "血液系統腫瘤疾病",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6289-1",
-          "source": "leukemia#types",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -232,9 +295,35 @@
       "order": 1,
       "natural_key": "血液系統腫瘤疾病>血液系統癌症",
       "title": "血液系統癌症",
-      "coverage": "pending",
-      "items": [],
-      "practiceIds": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8080-1",
+          "source": "leukemia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8080-2",
+          "source": "cancer-treatment-toxicities#infection-prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8080-3",
+          "source": "stem-cell-transplant#donor-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_028",
+        "109-2_OP_068",
+        "115-3_OP_042"
+      ],
       "extensions": []
     },
     {
@@ -244,15 +333,7 @@
       "natural_key": "血液疾病遺傳模式比較",
       "title": "血液疾病遺傳模式比較",
       "coverage": "primary",
-      "items": [
-        {
-          "readingItemId": "t-6290-1",
-          "source": "single-gene-disorders#thalassemia",
-          "includeChildren": false,
-          "prerequisites": [],
-          "sharedAt": null
-        }
-      ],
+      "items": [],
       "practiceIds": [],
       "extensions": []
     },
@@ -262,18 +343,45 @@
       "order": 1,
       "natural_key": "血液疾病遺傳模式比較>兒童常見血液疾病遺傳模式比較",
       "title": "兒童常見血液疾病遺傳模式比較",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-8081-1",
           "source": "single-gene-disorders#thalassemia",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6290-1"
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8081-2",
+          "source": "single-gene-disorders#sickle-cell",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8081-3",
+          "source": "single-gene-disorders#hemophilia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8081-4",
+          "source": "single-gene-disorders#g6pd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
-      "practiceIds": [],
+      "practiceIds": [
+        "106-2_makeup_OP_067",
+        "109-1_OP_074",
+        "109-2_OP_066"
+      ],
       "extensions": []
     }
-  ]
+  ],
+  "intro": "450/intro.md",
+  "sourceDigest": "2928f759b2d56cd795d8d5d82ad13602031668fd3d17982bd3023a6ea9dc6c82"
 }
