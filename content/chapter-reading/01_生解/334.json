@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 334,
+  "version": 1,
+  "revision": "rev-334-1",
+  "status": "review",
+  "intro": "334/intro.md",
+  "sections": [
+    {
+      "key": "t-5749",
+      "parent": null,
+      "order": 1,
+      "natural_key": "泌尿系統總論",
+      "title": "泌尿系統總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6646",
+      "parent": "t-5749",
+      "order": 1,
+      "natural_key": "泌尿系統總論>泌尿系統之簡介",
+      "title": "泌尿系統之簡介",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6646-1",
+          "source": "kidney-urinary-physiology#anatomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5750",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腎臟解剖學",
+      "title": "腎臟解剖學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6647",
+      "parent": "t-5750",
+      "order": 1,
+      "natural_key": "腎臟解剖學>大體解剖學",
+      "title": "大體解剖學",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6647-1",
+          "source": "kidney-urinary-physiology#anatomy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6646-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_011",
+        "113-1_BM_016",
+        "114-2_BM_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6648",
+      "parent": "t-5750",
+      "order": 2,
+      "natural_key": "腎臟解剖學>顯微解剖學",
+      "title": "顯微解剖學",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6648-1",
+          "source": "kidney-urinary-physiology#nephron",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_010",
+        "105-2_BM_011",
+        "109-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6649",
+      "parent": "t-5750",
+      "order": 3,
+      "natural_key": "腎臟解剖學>血液供應與神經分布",
+      "title": "血液供應與神經分布",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6649-1",
+          "source": "kidney-urinary-physiology#blood-supply-innervation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6650",
+      "parent": "t-5750",
+      "order": 4,
+      "natural_key": "腎臟解剖學>腎的再生",
+      "title": "腎的再生",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6650-1",
+          "source": "kidney-urinary-physiology#renal-regeneration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5751",
+      "parent": null,
+      "order": 3,
+      "natural_key": "腎臟生理學",
+      "title": "腎臟生理學",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6651",
+      "parent": "t-5751",
+      "order": 1,
+      "natural_key": "腎臟生理學>尿液濃縮機轉",
+      "title": "尿液濃縮機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6651-1",
+          "source": "kidney-urinary-physiology#concentration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_028",
+        "112-2_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6652",
+      "parent": "t-5751",
+      "order": 2,
+      "natural_key": "腎臟生理學>尿液形成步驟",
+      "title": "尿液形成步驟",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6652-1",
+          "source": "kidney-urinary-physiology#urine-formation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6652-2",
+          "source": "kidney-urinary-physiology#filtration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_029",
+        "108-1_BM_021",
+        "111-1_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6653",
+      "parent": "t-5751",
+      "order": 3,
+      "natural_key": "腎臟生理學>腎功能測定",
+      "title": "腎功能測定",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6653-1",
+          "source": "kidney-urinary-physiology#clearance",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_028",
+        "106-2_makeup_BM_029",
+        "111-2_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6654",
+      "parent": "t-5751",
+      "order": 4,
+      "natural_key": "腎臟生理學>腎元各部分於尿液形成中之功能",
+      "title": "腎元各部分於尿液形成中之功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6654-1",
+          "source": "kidney-urinary-physiology#tubular-function",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_027",
+        "109-2_BM_029",
+        "110-1_BM_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6655",
+      "parent": "t-5751",
+      "order": 5,
+      "natural_key": "腎臟生理學>控制尿量排泄機制",
+      "title": "控制尿量排泄機制",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6655-1",
+          "source": "kidney-urinary-physiology#hormonal-control",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_029",
+        "111-2_BM_020",
+        "113-2_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6656",
+      "parent": "t-5751",
+      "order": 6,
+      "natural_key": "腎臟生理學>腎元的功能",
+      "title": "腎元的功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6656-1",
+          "source": "kidney-urinary-physiology#endocrine-homeostasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_MS_066"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5752",
+      "parent": null,
+      "order": 4,
+      "natural_key": "腎臟之恆定調節功能",
+      "title": "腎臟之恆定調節功能",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6657",
+      "parent": "t-5752",
+      "order": 1,
+      "natural_key": "腎臟之恆定調節功能>恆定現象",
+      "title": "恆定現象",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6657-1",
+          "source": "kidney-urinary-physiology#endocrine-homeostasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6656-1"
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_026",
+        "114-3_BM_017",
+        "114-3_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6658",
+      "parent": "t-5752",
+      "order": 2,
+      "natural_key": "腎臟之恆定調節功能>腎臟參與鈣的調控",
+      "title": "腎臟參與鈣的調控",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6658-1",
+          "source": "kidney-urinary-physiology#endocrine-homeostasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6656-1"
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_026",
+        "115-1_BM_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5753",
+      "parent": null,
+      "order": 5,
+      "natural_key": "尿液與下泌尿道",
+      "title": "尿液與下泌尿道",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6659",
+      "parent": "t-5753",
+      "order": 1,
+      "natural_key": "尿液與下泌尿道>膀胱",
+      "title": "膀胱",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6659-1",
+          "source": "kidney-urinary-physiology#lower-tract",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6659-2",
+          "source": "kidney-urinary-physiology#micturition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_012",
+        "112-2_BM_002",
+        "114-3_FA_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6660",
+      "parent": "t-5753",
+      "order": 2,
+      "natural_key": "尿液與下泌尿道>尿液之特性",
+      "title": "尿液之特性",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6660-1",
+          "source": "urinalysis#reference-range",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6660-2",
+          "source": "urinalysis#color",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_FA_021",
+        "112-3_FA_018",
+        "108-1_OP_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6661",
+      "parent": "t-5753",
+      "order": 3,
+      "natural_key": "尿液與下泌尿道>輸尿管",
+      "title": "輸尿管",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6661-1",
+          "source": "kidney-urinary-physiology#lower-tract",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6659-1"
+        }
+      ],
+      "practiceIds": [
+        "114-1_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6662",
+      "parent": "t-5753",
+      "order": 4,
+      "natural_key": "尿液與下泌尿道>尿道",
+      "title": "尿道",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6662-1",
+          "source": "kidney-urinary-physiology#lower-tract",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6659-1"
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_010",
+        "113-2_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5754",
+      "parent": null,
+      "order": 6,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6663",
+      "parent": "t-5754",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "112-1_BM_019",
+        "106-1_OP_006",
+        "109-2_MS_073"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "a8ad9e1c6f6a9d91bde7228d5c15011c90d4d914234501c25860f8b30f55ca16"
+}

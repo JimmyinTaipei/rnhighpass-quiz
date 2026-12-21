@@ -1,0 +1,5 @@
+- {{muscular-system#summary|三種肌肉：}}
+- {{muscular-system#summary|滑動肌絲學說：}}
+- {{muscular-system#summary|骨骼肌興奮收縮耦合：}}
+- {{muscular-system#summary|能量：}}
+- {{muscular-system#summary|慢肌（紅肌）：}}

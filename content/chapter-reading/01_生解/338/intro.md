@@ -1,0 +1,4 @@
+- {{fertilization-embryology#summary|受精最常在輸卵管壺腹部；}}
+- {{fertilization-embryology#summary|受精卵邊分裂邊往子宮走：}}
+- {{fertilization-embryology#summary|胚胎期（受精後第 3–8 週）}}
+- {{blood-vessels#summary|胎兒循環：}}

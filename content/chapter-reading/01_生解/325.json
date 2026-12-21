@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 325,
+  "version": 1,
+  "revision": "rev-325-1",
+  "status": "review",
+  "intro": "325/intro.md",
+  "sections": [
+    {
+      "key": "t-5695",
+      "parent": null,
+      "order": 1,
+      "natural_key": "人體組織構造總論",
+      "title": "人體組織構造總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6465",
+      "parent": "t-5695",
+      "order": 1,
+      "natural_key": "人體組織構造總論>解剖學與生理學之定義",
+      "title": "解剖學與生理學之定義",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6465-1",
+          "source": "cell-structure-function#anatomy-physiology-basics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6462",
+      "parent": "t-5695",
+      "order": 2,
+      "natural_key": "人體組織構造總論>構造之機化作用組成階層",
+      "title": "構造之機化作用組成階層",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6462-1",
+          "source": "cell-structure-function#body-organization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_003",
+        "108-2_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6463",
+      "parent": "t-5695",
+      "order": 3,
+      "natural_key": "人體組織構造總論>解剖學姿勢及解剖術語",
+      "title": "解剖學姿勢及解剖術語",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6463-1",
+          "source": "cell-structure-function#body-organization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6462-1"
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6464",
+      "parent": "t-5695",
+      "order": 4,
+      "natural_key": "人體組織構造總論>體腔",
+      "title": "體腔",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6464-1",
+          "source": "cell-structure-function#body-organization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6462-1"
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_007",
+        "114-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5696",
+      "parent": null,
+      "order": 2,
+      "natural_key": "細胞的構造與功能",
+      "title": "細胞的構造與功能",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6466",
+      "parent": "t-5696",
+      "order": 1,
+      "natural_key": "細胞的構造與功能>細胞質與胞器",
+      "title": "細胞質與胞器",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6466-1",
+          "source": "cell-structure-function#organelles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_001",
+        "112-3_BM_002",
+        "109-1_BM_002"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6467",
+      "parent": "t-5696",
+      "order": 2,
+      "natural_key": "細胞的構造與功能>細胞核與遺傳物質",
+      "title": "細胞核與遺傳物質",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6467-1",
+          "source": "cell-structure-function#nucleus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_017",
+        "109-1_BM_019",
+        "113-3_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6468",
+      "parent": "t-5696",
+      "order": 3,
+      "natural_key": "細胞的構造與功能>細胞膜",
+      "title": "細胞膜",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6468-1",
+          "source": "cell-structure-function#cell-membrane",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_001",
+        "110-2_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5697",
+      "parent": null,
+      "order": 3,
+      "natural_key": "細胞生理現象",
+      "title": "細胞生理現象",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6469",
+      "parent": "t-5697",
+      "order": 1,
+      "natural_key": "細胞生理現象>細胞膜運輸機轉",
+      "title": "細胞膜運輸機轉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6469-1",
+          "source": "cell-structure-function#membrane-transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_001",
+        "114-2_BM_011",
+        "106-2_BM_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6470",
+      "parent": "t-5697",
+      "order": 2,
+      "natural_key": "細胞生理現象>細胞週期與細胞分裂",
+      "title": "細胞週期與細胞分裂",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6470-1",
+          "source": "cell-structure-function#cell-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_017",
+        "107-1_MS_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6471",
+      "parent": "t-5697",
+      "order": 3,
+      "natural_key": "細胞生理現象>細胞代謝與能量利用",
+      "title": "細胞代謝與能量利用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6471-1",
+          "source": "cell-structure-function#organic-compounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_018",
+        "112-1_OP_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5698",
+      "parent": null,
+      "order": 4,
+      "natural_key": "化合物與生命過程",
+      "title": "化合物與生命過程",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6472",
+      "parent": "t-5698",
+      "order": 1,
+      "natural_key": "化合物與生命過程>有機化合物",
+      "title": "有機化合物",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6472-1",
+          "source": "cell-structure-function#organic-compounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6471-1"
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_017",
+        "107-1_BM_017",
+        "109-2_BM_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6473",
+      "parent": "t-5698",
+      "order": 2,
+      "natural_key": "化合物與生命過程>無機化合物",
+      "title": "無機化合物",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6473-1",
+          "source": "cell-structure-function#inorganic-compounds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5699",
+      "parent": null,
+      "order": 5,
+      "natural_key": "人體四大基本組織",
+      "title": "人體四大基本組織",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6474",
+      "parent": "t-5699",
+      "order": 1,
+      "natural_key": "人體四大基本組織>上皮組織",
+      "title": "上皮組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6474-1",
+          "source": "cell-structure-function#epithelium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_012",
+        "105-1_BM_013",
+        "106-2_makeup_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6475",
+      "parent": "t-5699",
+      "order": 2,
+      "natural_key": "人體四大基本組織>結締組織",
+      "title": "結締組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6475-1",
+          "source": "cell-structure-function#connective-tissue",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6476",
+      "parent": "t-5699",
+      "order": 3,
+      "natural_key": "人體四大基本組織>肌肉組織",
+      "title": "肌肉組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6476-1",
+          "source": "muscular-system#muscle-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6477",
+      "parent": "t-5699",
+      "order": 4,
+      "natural_key": "人體四大基本組織>神經組織",
+      "title": "神經組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6477-1",
+          "source": "neuron-synapse#neuron-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6477-2",
+          "source": "neuron-synapse#glia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5700",
+      "parent": null,
+      "order": 6,
+      "natural_key": "膜的分類",
+      "title": "膜的分類",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6478",
+      "parent": "t-5700",
+      "order": 1,
+      "natural_key": "膜的分類>膜的分類",
+      "title": "膜的分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6478-1",
+          "source": "cell-structure-function#body-membranes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "b514be6d9eb064fcbca7b51cdb6f371f01cabede450c30d8b7d3f8c3c0b312db"
+}

@@ -1,0 +1,5 @@
+- {{gi-anatomy-physiology#summary|管壁四層（由內到外）}}
+- {{gi-anatomy-physiology#summary|胃腺：壁細胞}}
+- {{gi-anatomy-physiology#summary|小腸吸收面積：}}
+- {{liver-biliary-pancreas#summary|雙重血液：門靜脈帶腸道吸收的養分}}
+- {{liver-biliary-pancreas#summary|膽道：總肝管}}

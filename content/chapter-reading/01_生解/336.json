@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 336,
+  "version": 1,
+  "revision": "rev-336-1",
+  "status": "review",
+  "intro": "336/intro.md",
+  "sections": [
+    {
+      "key": "t-5759",
+      "parent": null,
+      "order": 1,
+      "natural_key": "內分泌系統總論",
+      "title": "內分泌系統總論",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6676",
+      "parent": "t-5759",
+      "order": 1,
+      "natural_key": "內分泌系統總論>內分泌腺概述",
+      "title": "內分泌腺概述",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6676-1",
+          "source": "endocrine-overview#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_016",
+        "110-1_BM_008",
+        "115-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6677",
+      "parent": "t-5759",
+      "order": 2,
+      "natural_key": "內分泌系統總論>激素分類",
+      "title": "激素分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6677-1",
+          "source": "endocrine-overview#hormone-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_022",
+        "109-1_BM_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6675",
+      "parent": "t-5759",
+      "order": 3,
+      "natural_key": "內分泌系統總論>激素作用機轉",
+      "title": "激素作用機轉",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6675-1",
+          "source": "endocrine-overview#hormone-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6677-1"
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_012",
+        "113-2_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6678",
+      "parent": "t-5759",
+      "order": 4,
+      "natural_key": "內分泌系統總論>激素分泌的回饋控制",
+      "title": "激素分泌的回饋控制",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6678-1",
+          "source": "endocrine-overview#feedback",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5760",
+      "parent": null,
+      "order": 2,
+      "natural_key": "腦下垂體與下視丘",
+      "title": "腦下垂體與下視丘",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6680",
+      "parent": "t-5760",
+      "order": 1,
+      "natural_key": "腦下垂體與下視丘>下視丘之主要生理功能",
+      "title": "下視丘之主要生理功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6680-1",
+          "source": "hypothalamus-pituitary#nuclei",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6680-2",
+          "source": "hypothalamus-pituitary#body-temperature",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_BM_018",
+        "109-1_BM_018",
+        "115-3_BM_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6682",
+      "parent": "t-5760",
+      "order": 2,
+      "natural_key": "腦下垂體與下視丘>下視丘之釋放激素及抑制激素",
+      "title": "下視丘之釋放激素及抑制激素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6682-1",
+          "source": "hypothalamus-pituitary#hypothalamic-hormones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_023",
+        "110-1_BM_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6679",
+      "parent": "t-5760",
+      "order": 3,
+      "natural_key": "腦下垂體與下視丘>腦下垂體之位置、構造與組織結構",
+      "title": "腦下垂體之位置、構造與組織結構",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6679-1",
+          "source": "hypothalamus-pituitary#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6679-2",
+          "source": "hypothalamus-pituitary#portal-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6679-3",
+          "source": "hypothalamus-pituitary#cell-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_BM_008",
+        "114-1_BM_012",
+        "115-2_BM_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6681",
+      "parent": "t-5760",
+      "order": 4,
+      "natural_key": "腦下垂體與下視丘>腦下垂體之功能",
+      "title": "腦下垂體之功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6681-1",
+          "source": "hypothalamus-pituitary#anterior-lobe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6681-2",
+          "source": "hypothalamus-pituitary#growth-hormone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6681-3",
+          "source": "hypothalamus-pituitary#lactation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6681-4",
+          "source": "hypothalamus-pituitary#posterior-lobe",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_024",
+        "107-1_BM_023",
+        "113-1_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5761",
+      "parent": null,
+      "order": 3,
+      "natural_key": "松果腺",
+      "title": "松果腺",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6683",
+      "parent": "t-5761",
+      "order": 1,
+      "natural_key": "松果腺>松果腺",
+      "title": "松果腺",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6683-1",
+          "source": "endocrine-overview#pineal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_002",
+        "110-2_BM_023",
+        "114-1_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5762",
+      "parent": null,
+      "order": 4,
+      "natural_key": "甲狀腺與副甲狀腺",
+      "title": "甲狀腺與副甲狀腺",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6686",
+      "parent": "t-5762",
+      "order": 1,
+      "natural_key": "甲狀腺與副甲狀腺>甲狀腺位置、組織結構與功能",
+      "title": "甲狀腺位置、組織結構與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6686-1",
+          "source": "thyroid-parathyroid#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6686-2",
+          "source": "thyroid-parathyroid#synthesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_002",
+        "110-2_BM_025",
+        "113-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6684",
+      "parent": "t-5762",
+      "order": 2,
+      "natural_key": "甲狀腺與副甲狀腺>甲狀腺素功能與功能異常",
+      "title": "甲狀腺素功能與功能異常",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6684-1",
+          "source": "thyroid-parathyroid#actions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6684-2",
+          "source": "thyroid-parathyroid#regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_008",
+        "109-1_BM_032",
+        "114-3_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6687",
+      "parent": "t-5762",
+      "order": 3,
+      "natural_key": "甲狀腺與副甲狀腺>副甲狀腺位置、組織結構與功能",
+      "title": "副甲狀腺位置、組織結構與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6687-1",
+          "source": "thyroid-parathyroid#calcium-regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6687-2",
+          "source": "thyroid-parathyroid#bone-density",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_023",
+        "111-1_BM_002",
+        "111-1_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6685",
+      "parent": "t-5762",
+      "order": 4,
+      "natural_key": "甲狀腺與副甲狀腺>副甲狀腺功能異常",
+      "title": "副甲狀腺功能異常",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6685-1",
+          "source": "thyroid-parathyroid#parathyroid-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_024",
+        "115-2_MS_045",
+        "114-2_MS_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5763",
+      "parent": null,
+      "order": 5,
+      "natural_key": "腎上腺",
+      "title": "腎上腺",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6688",
+      "parent": "t-5763",
+      "order": 1,
+      "natural_key": "腎上腺>腎上腺位置、構造",
+      "title": "腎上腺位置、構造",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6688-1",
+          "source": "adrenal-glands#structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_002",
+        "109-2_BM_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6689",
+      "parent": "t-5763",
+      "order": 2,
+      "natural_key": "腎上腺>皮質激素生理功能與功能異常",
+      "title": "皮質激素生理功能與功能異常",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6689-1",
+          "source": "adrenal-glands#aldosterone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6689-2",
+          "source": "adrenal-glands#cortisol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6689-3",
+          "source": "adrenal-glands#cortical-insufficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_023",
+        "115-3_BM_005",
+        "112-1_MS_069"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6691",
+      "parent": "t-5763",
+      "order": 3,
+      "natural_key": "腎上腺>髓質激素生理功能",
+      "title": "髓質激素生理功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6691-1",
+          "source": "adrenal-glands#medulla",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6690",
+      "parent": "t-5763",
+      "order": 4,
+      "natural_key": "腎上腺>壓力生理反應",
+      "title": "壓力生理反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6690-1",
+          "source": "adrenal-glands#stress-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_MS_069",
+        "107-2_MS_080"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5764",
+      "parent": null,
+      "order": 6,
+      "natural_key": "胰臟之蘭氏小島",
+      "title": "胰臟之蘭氏小島",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6693",
+      "parent": "t-5764",
+      "order": 1,
+      "natural_key": "胰臟之蘭氏小島>位置與分泌激素",
+      "title": "位置與分泌激素",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6693-1",
+          "source": "glucose-homeostasis#islets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_027",
+        "109-2_BM_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6692",
+      "parent": "t-5764",
+      "order": 2,
+      "natural_key": "胰臟之蘭氏小島>蘭氏小島之功能",
+      "title": "蘭氏小島之功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6692-1",
+          "source": "glucose-homeostasis#secretion-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6692-2",
+          "source": "glucose-homeostasis#insulin-organs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6692-3",
+          "source": "glucose-homeostasis#counter-hormones",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_027",
+        "112-1_BM_012",
+        "115-2_BM_015"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6694",
+      "parent": "t-5764",
+      "order": 3,
+      "natural_key": "胰臟之蘭氏小島>糖尿病",
+      "title": "糖尿病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6694-1",
+          "source": "glucose-homeostasis#insulin-deficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6694-2",
+          "source": "diabetes#patho-type1",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6694-3",
+          "source": "diabetes#hyperglycemia-damage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-2_BM_018"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5765",
+      "parent": null,
+      "order": 7,
+      "natural_key": "性腺與其他內分泌組織",
+      "title": "性腺與其他內分泌組織",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6696",
+      "parent": "t-5765",
+      "order": 1,
+      "natural_key": "性腺與其他內分泌組織>睪丸",
+      "title": "睪丸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6696-1",
+          "source": "endocrine-overview#testis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_023",
+        "110-2_BM_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6697",
+      "parent": "t-5765",
+      "order": 2,
+      "natural_key": "性腺與其他內分泌組織>卵巢",
+      "title": "卵巢",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6697-1",
+          "source": "endocrine-overview#ovary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_028",
+        "111-2_OP_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6695",
+      "parent": "t-5765",
+      "order": 3,
+      "natural_key": "性腺與其他內分泌組織>其他內分泌組織",
+      "title": "其他內分泌組織",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6695-1",
+          "source": "endocrine-overview#placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_017",
+        "115-1_BM_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5766",
+      "parent": null,
+      "order": 8,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6698",
+      "parent": "t-5766",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "113-2_BM_014",
+        "112-3_BM_016"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "88fe42531437810273d4fc60c022550cd510ede55f1c1dd182c23c7fcd980c1d"
+}

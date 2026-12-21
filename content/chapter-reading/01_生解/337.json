@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 337,
+  "version": 1,
+  "revision": "rev-337-1",
+  "status": "review",
+  "intro": "337/intro.md",
+  "sections": [
+    {
+      "key": "t-5767",
+      "parent": null,
+      "order": 1,
+      "natural_key": "男性生殖系統",
+      "title": "男性生殖系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6699",
+      "parent": "t-5767",
+      "order": 1,
+      "natural_key": "男性生殖系統>男性生殖系統構造總論",
+      "title": "男性生殖系統構造總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6699-1",
+          "source": "male-reproductive-system#testis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6699-2",
+          "source": "male-reproductive-system#ducts-glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_008",
+        "114-1_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6706",
+      "parent": "t-5767",
+      "order": 2,
+      "natural_key": "男性生殖系統>陰囊",
+      "title": "陰囊",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6706-1",
+          "source": "male-reproductive-system#testis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6699-1"
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6701",
+      "parent": "t-5767",
+      "order": 3,
+      "natural_key": "男性生殖系統>睪丸",
+      "title": "睪丸",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6701-1",
+          "source": "male-reproductive-system#testis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6699-1"
+        },
+        {
+          "readingItemId": "t-6701-2",
+          "source": "male-reproductive-system#spermatogenesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_025",
+        "106-2_makeup_BM_027",
+        "107-1_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6703",
+      "parent": "t-5767",
+      "order": 4,
+      "natural_key": "男性生殖系統>副睪",
+      "title": "副睪",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6703-1",
+          "source": "male-reproductive-system#ducts-glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6699-2"
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_020",
+        "110-1_BM_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6705",
+      "parent": "t-5767",
+      "order": 5,
+      "natural_key": "男性生殖系統>導管系統",
+      "title": "導管系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6705-1",
+          "source": "male-reproductive-system#ducts-glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6699-2"
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6704",
+      "parent": "t-5767",
+      "order": 6,
+      "natural_key": "男性生殖系統>附屬腺體",
+      "title": "附屬腺體",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6704-1",
+          "source": "male-reproductive-system#ducts-glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6699-2"
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_009",
+        "111-1_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6700",
+      "parent": "t-5767",
+      "order": 7,
+      "natural_key": "男性生殖系統>支持構造",
+      "title": "支持構造",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6700-1",
+          "source": "male-reproductive-system#penis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_025",
+        "111-2_BM_008",
+        "114-2_BM_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6702",
+      "parent": "t-5767",
+      "order": 8,
+      "natural_key": "男性生殖系統>精液",
+      "title": "精液",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6702-1",
+          "source": "male-reproductive-system#semen-values",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6702-2",
+          "source": "male-reproductive-system#semen-collection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_017",
+        "112-1_OP_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5768",
+      "parent": null,
+      "order": 2,
+      "natural_key": "女性生殖系統",
+      "title": "女性生殖系統",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6707",
+      "parent": "t-5768",
+      "order": 1,
+      "natural_key": "女性生殖系統>女性生殖系統器官總論",
+      "title": "女性生殖系統器官總論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6707-1",
+          "source": "female-reproductive-system#organ-overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6711",
+      "parent": "t-5768",
+      "order": 2,
+      "natural_key": "女性生殖系統>外陰與會陰",
+      "title": "外陰與會陰",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6711-1",
+          "source": "female-reproductive-system#vulva",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_016",
+        "111-2_BM_009",
+        "113-2_BM_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6712",
+      "parent": "t-5768",
+      "order": 3,
+      "natural_key": "女性生殖系統>陰道",
+      "title": "陰道",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6712-1",
+          "source": "female-reproductive-system#vagina",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_004",
+        "109-1_OP_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6709",
+      "parent": "t-5768",
+      "order": 4,
+      "natural_key": "女性生殖系統>子宮",
+      "title": "子宮",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6709-1",
+          "source": "female-reproductive-system#uterus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_007",
+        "112-3_BM_006",
+        "114-3_BM_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6713",
+      "parent": "t-5768",
+      "order": 5,
+      "natural_key": "女性生殖系統>輸卵管",
+      "title": "輸卵管",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6713-1",
+          "source": "female-reproductive-system#fallopian-tube",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6710",
+      "parent": "t-5768",
+      "order": 6,
+      "natural_key": "女性生殖系統>卵巢",
+      "title": "卵巢",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6710-1",
+          "source": "female-reproductive-system#oogenesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6710-2",
+          "source": "female-reproductive-system#follicles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_008",
+        "108-1_BM_011",
+        "111-1_BM_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6708",
+      "parent": "t-5768",
+      "order": 7,
+      "natural_key": "女性生殖系統>月經週期",
+      "title": "月經週期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6708-1",
+          "source": "female-reproductive-system#menstrual-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6708-2",
+          "source": "female-reproductive-system#ovulation-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_024",
+        "109-1_BM_024",
+        "115-3_BM_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6714",
+      "parent": "t-5768",
+      "order": 8,
+      "natural_key": "女性生殖系統>乳房",
+      "title": "乳房",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6714-1",
+          "source": "female-reproductive-system#breast",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_BM_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6715",
+      "parent": "t-5768",
+      "order": 9,
+      "natural_key": "女性生殖系統>胎盤",
+      "title": "胎盤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6715-1",
+          "source": "fertilization-embryology#placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6715-2",
+          "source": "endocrine-overview#placenta",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_030",
+        "106-2_makeup_OP_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5769",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6716",
+      "parent": "t-5769",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "109-2_BM_026",
+        "112-3_BM_017",
+        "108-1_BM_001"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "14769c9f8d411a54e2c705f9967aa730652a964b946f88efacd54a86477cfc97"
+}

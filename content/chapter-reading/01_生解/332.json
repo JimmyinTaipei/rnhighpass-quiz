@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "subject": "01_生解",
+  "chapterId": 332,
+  "version": 1,
+  "revision": "rev-332-1",
+  "status": "review",
+  "intro": "332/intro.md",
+  "sections": [
+    {
+      "key": "t-5736",
+      "parent": null,
+      "order": 1,
+      "natural_key": "呼吸器官",
+      "title": "呼吸器官",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6600",
+      "parent": "t-5736",
+      "order": 1,
+      "natural_key": "呼吸器官>嬰幼兒呼吸解剖生理特徵",
+      "title": "嬰幼兒呼吸解剖生理特徵",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6600-1",
+          "source": "respiratory-anatomy#infant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6600-2",
+          "source": "respiratory-anatomy#fetal-lung",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_030",
+        "112-2_OP_060",
+        "113-1_OP_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6601",
+      "parent": "t-5736",
+      "order": 2,
+      "natural_key": "呼吸器官>肺",
+      "title": "肺",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6601-1",
+          "source": "respiratory-anatomy#lungs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6601-2",
+          "source": "respiratory-anatomy#alveoli",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6601-3",
+          "source": "respiratory-anatomy#pleura",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_013",
+        "108-2_BM_006",
+        "110-2_BM_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6602",
+      "parent": "t-5736",
+      "order": 3,
+      "natural_key": "呼吸器官>氣管與支氣管",
+      "title": "氣管與支氣管",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6602-1",
+          "source": "respiratory-anatomy#bronchial-tree",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_011",
+        "106-1_BM_010",
+        "110-1_BM_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6603",
+      "parent": "t-5736",
+      "order": 4,
+      "natural_key": "呼吸器官>喉",
+      "title": "喉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6603-1",
+          "source": "respiratory-anatomy#larynx",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_009",
+        "112-3_BM_004",
+        "113-3_BM_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6604",
+      "parent": "t-5736",
+      "order": 5,
+      "natural_key": "呼吸器官>鼻",
+      "title": "鼻",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6604-1",
+          "source": "respiratory-anatomy#nose",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6605",
+      "parent": "t-5736",
+      "order": 6,
+      "natural_key": "呼吸器官>咽",
+      "title": "咽",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6605-1",
+          "source": "respiratory-anatomy#pharynx",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5737",
+      "parent": null,
+      "order": 2,
+      "natural_key": "呼吸作用",
+      "title": "呼吸作用",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6606",
+      "parent": "t-5737",
+      "order": 1,
+      "natural_key": "呼吸作用>肺換氣作用",
+      "title": "肺換氣作用",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6606-1",
+          "source": "ventilation-mechanics#muscles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6606-2",
+          "source": "ventilation-mechanics#pressures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6606-3",
+          "source": "ventilation-mechanics#compliance",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6606-4",
+          "source": "ventilation-mechanics#dead-space",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_030",
+        "106-2_BM_009",
+        "109-2_BM_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6607",
+      "parent": "t-5737",
+      "order": 2,
+      "natural_key": "呼吸作用>氣體的交換",
+      "title": "氣體的交換",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6607-1",
+          "source": "gas-exchange-transport#diffusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6607-2",
+          "source": "gas-exchange-transport#vq",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_029",
+        "106-1_BM_030",
+        "111-1_BM_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6608",
+      "parent": "t-5737",
+      "order": 3,
+      "natural_key": "呼吸作用>肺氣體容積與容量",
+      "title": "肺氣體容積與容量",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6608-1",
+          "source": "ventilation-mechanics#volumes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6608-2",
+          "source": "ventilation-mechanics#spirometry",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_029",
+        "107-2_BM_030",
+        "114-3_BM_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6609",
+      "parent": "t-5737",
+      "order": 4,
+      "natural_key": "呼吸作用>氣體的輸送",
+      "title": "氣體的輸送",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6609-1",
+          "source": "gas-exchange-transport#oxygen-transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6609-2",
+          "source": "gas-exchange-transport#co2-transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_031",
+        "107-1_BM_031",
+        "109-1_BM_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5738",
+      "parent": null,
+      "order": 3,
+      "natural_key": "呼吸控制",
+      "title": "呼吸控制",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6610",
+      "parent": "t-5738",
+      "order": 1,
+      "natural_key": "呼吸控制>呼吸中樞活動調節",
+      "title": "呼吸中樞活動調節",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6610-1",
+          "source": "gas-exchange-transport#centers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6610-2",
+          "source": "gas-exchange-transport#chemoreceptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6610-3",
+          "source": "gas-exchange-transport#other-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6610-4",
+          "source": "gas-exchange-transport#altitude",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_031",
+        "113-1_FA_026",
+        "114-1_FA_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6611",
+      "parent": "t-5738",
+      "order": 2,
+      "natural_key": "呼吸控制>神經控制",
+      "title": "神經控制",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6611-1",
+          "source": "gas-exchange-transport#chemoreceptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6610-2"
+        },
+        {
+          "readingItemId": "t-6611-2",
+          "source": "gas-exchange-transport#other-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6610-3"
+        },
+        {
+          "readingItemId": "t-6611-3",
+          "source": "respiratory-anatomy#lungs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6601-1"
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_009",
+        "113-2_BM_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5739",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6612",
+      "parent": "t-5739",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [
+        "107-2_FA_031",
+        "112-1_MS_054"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "635d2c515954be8c629073dc4e4d2577628344ab83d13655ff96f9a4d5bbac7a"
+}
