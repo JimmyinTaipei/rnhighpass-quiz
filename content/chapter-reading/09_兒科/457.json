@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 457,
+  "version": 1,
+  "revision": "rev-457-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6311",
+      "parent": null,
+      "order": 1,
+      "natural_key": "常見的發展、心理健康問題及護理",
+      "title": "常見的發展、心理健康問題及護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6311-1",
+          "source": "autism-spectrum-disorder#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8141",
+      "parent": "t-6311",
+      "order": 1,
+      "natural_key": "常見的發展、心理健康問題及護理>智能不足、自閉症",
+      "title": "智能不足、自閉症",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8141-1",
+          "source": "autism-spectrum-disorder#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6311-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8142",
+      "parent": "t-6311",
+      "order": 2,
+      "natural_key": "常見的發展、心理健康問題及護理>憂鬱症、飲食障礙",
+      "title": "憂鬱症、飲食障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8142-1",
+          "source": "eating-disorders#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8143",
+      "parent": "t-6311",
+      "order": 3,
+      "natural_key": "常見的發展、心理健康問題及護理>學習障礙、行為規範障礙與校園霸凌",
+      "title": "學習障礙、行為規範障礙與校園霸凌",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8143-1",
+          "source": "child-adolescent-mental-health#learning-disorder",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8144",
+      "parent": "t-6311",
+      "order": 4,
+      "natural_key": "常見的發展、心理健康問題及護理>注意力不足過動症（ADHD）",
+      "title": "注意力不足過動症（ADHD）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8144-1",
+          "source": "adhd#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8145",
+      "parent": "t-6311",
+      "order": 5,
+      "natural_key": "常見的發展、心理健康問題及護理>妥瑞氏症",
+      "title": "妥瑞氏症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8145-1",
+          "source": "child-adolescent-mental-health#tic-disorders",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8146",
+      "parent": "t-6311",
+      "order": 6,
+      "natural_key": "常見的發展、心理健康問題及護理>物質濫用、認知障礙症",
+      "title": "物質濫用、認知障礙症",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6312",
+      "parent": null,
+      "order": 2,
+      "natural_key": "兒童虐待",
+      "title": "兒童虐待",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6312-1",
+          "source": "family-violence#child-abuse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8147",
+      "parent": "t-6312",
+      "order": 1,
+      "natural_key": "兒童虐待>定義、類型與身體表徵",
+      "title": "定義、類型與身體表徵",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8147-1",
+          "source": "family-violence#child-abuse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6312-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8148",
+      "parent": "t-6312",
+      "order": 2,
+      "natural_key": "兒童虐待>對兒童身心的影響與診斷性檢查護理",
+      "title": "對兒童身心的影響與診斷性檢查護理",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8149",
+      "parent": "t-6312",
+      "order": 3,
+      "natural_key": "兒童虐待>預防受虐事件發生之策略",
+      "title": "預防受虐事件發生之策略",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6313",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8150",
+      "parent": "t-6313",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 456,
+  "version": 1,
+  "revision": "rev-456-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6307",
+      "parent": null,
+      "order": 1,
+      "natural_key": "事故傷害的預防",
+      "title": "事故傷害的預防",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6307-1",
+          "source": "pediatric-injuries#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8130",
+      "parent": "t-6307",
+      "order": 1,
+      "natural_key": "事故傷害的預防>事故傷害事件的預防",
+      "title": "事故傷害事件的預防",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8130-1",
+          "source": "pediatric-injuries#car-seat",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8131",
+      "parent": "t-6307",
+      "order": 2,
+      "natural_key": "事故傷害的預防>事故傷害事件的分析",
+      "title": "事故傷害事件的分析",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8131-1",
+          "source": "pediatric-injuries#car-seat",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8130-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6308",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見傷害種類及其護理",
+      "title": "常見傷害種類及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6308-1",
+          "source": "pediatric-injuries#common-poisons",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8132",
+      "parent": "t-6308",
+      "order": 1,
+      "natural_key": "常見傷害種類及其護理>中毒(水楊酸、乙醯胺基酚、鐵劑、腐蝕性物質、碳氫化合物、鉛中毒)",
+      "title": "中毒(水楊酸、乙醯胺基酚、鐵劑、腐蝕性物質、碳氫化合物、鉛中毒)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8132-1",
+          "source": "pediatric-injuries#common-poisons",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6308-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8133",
+      "parent": "t-6308",
+      "order": 2,
+      "natural_key": "常見傷害種類及其護理>燒燙傷",
+      "title": "燒燙傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8133-1",
+          "source": "burns#five-steps",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8134",
+      "parent": "t-6308",
+      "order": 3,
+      "natural_key": "常見傷害種類及其護理>溺水、咬傷、出血性傷害",
+      "title": "溺水、咬傷、出血性傷害",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8135",
+      "parent": "t-6308",
+      "order": 4,
+      "natural_key": "常見傷害種類及其護理>牙齒損傷、流鼻血、多發性創傷",
+      "title": "牙齒損傷、流鼻血、多發性創傷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8135-1",
+          "source": "pediatric-injuries#multiple-trauma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8136",
+      "parent": "t-6308",
+      "order": 5,
+      "natural_key": "常見傷害種類及其護理>嬰兒搖晃症候群",
+      "title": "嬰兒搖晃症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8136-1",
+          "source": "family-violence#shaken-baby",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6309",
+      "parent": null,
+      "order": 3,
+      "natural_key": "嬰幼兒急救與護理重點",
+      "title": "嬰幼兒急救與護理重點",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6309-1",
+          "source": "cpr#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8137",
+      "parent": "t-6309",
+      "order": 1,
+      "natural_key": "嬰幼兒急救與護理重點>窒息(異物吸入)與兒童心肺復甦術",
+      "title": "窒息(異物吸入)與兒童心肺復甦術",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8137-1",
+          "source": "cpr#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6309-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8138",
+      "parent": "t-6309",
+      "order": 2,
+      "natural_key": "嬰幼兒急救與護理重點>身體各系統的變化與護理重點",
+      "title": "身體各系統的變化與護理重點",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8139",
+      "parent": "t-6309",
+      "order": 3,
+      "natural_key": "嬰幼兒急救與護理重點>急救藥物",
+      "title": "急救藥物",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6310",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8140",
+      "parent": "t-6310",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

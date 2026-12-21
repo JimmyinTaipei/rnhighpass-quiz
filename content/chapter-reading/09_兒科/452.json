@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 452,
+  "version": 1,
+  "revision": "rev-452-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6296",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估",
+      "title": "兒童泌尿生殖系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6296-1",
+          "source": "urinary-tract-infection#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8095",
+      "parent": "t-6296",
+      "order": 1,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估>評估與檢查",
+      "title": "評估與檢查",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8095-1",
+          "source": "urinary-tract-infection#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6296-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8096",
+      "parent": "t-6296",
+      "order": 2,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估>胚胎發展",
+      "title": "胚胎發展",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8097",
+      "parent": "t-6296",
+      "order": 3,
+      "natural_key": "兒童泌尿生殖系統之解剖生理與評估>泌尿系統與生殖系統之特性",
+      "title": "泌尿系統與生殖系統之特性",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6297",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見泌尿生殖系統疾病及其護理",
+      "title": "常見泌尿生殖系統疾病及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6297-1",
+          "source": "pediatric-genitourinary#hypospadias-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8098",
+      "parent": "t-6297",
+      "order": 1,
+      "natural_key": "常見泌尿生殖系統疾病及其護理>泌尿道感染、急性腎絲球腎炎、腎病症候群",
+      "title": "泌尿道感染、急性腎絲球腎炎、腎病症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8098-1",
+          "source": "urinary-tract-infection#prevention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8099",
+      "parent": "t-6297",
+      "order": 2,
+      "natural_key": "常見泌尿生殖系統疾病及其護理>先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
+      "title": "先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8099-1",
+          "source": "pediatric-genitourinary#hypospadias-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6297-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8100",
+      "parent": "t-6297",
+      "order": 3,
+      "natural_key": "常見泌尿生殖系統疾病及其護理>腎衰竭(急性腎損傷、慢性腎衰竭)",
+      "title": "腎衰竭(急性腎損傷、慢性腎衰竭)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8100-1",
+          "source": "acute-kidney-injury#oliguric-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

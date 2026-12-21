@@ -1,77 +1,86 @@
-# 09_兒科 共 18 章，候選缺口 61 節
+# 09_兒科 共 18 章，候選缺口 32 節
 
 自動重建，統計現稿 pending，未建章按骨架初篩。題數按本節收題，父節含子節，勿重加。零缺口仍須逐段審讀。
 
 ## Ch01 緒論（441）
 
-17 題，無審閱單對照，候選缺口 3 節
+17 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 兒科護理的基本概念>兒科護理的定義 | 0＋0 | `pediatric-nursing-foundations#nurse-roles` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒科護理的起源與發展>兒童健康問題及其變遷 | 0＋0 | `pediatric-nursing-foundations#nurse-roles` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒科護理的起源與發展>兒童醫療保健體系的發展與趨勢 | 0＋0 | `pediatric-nursing-foundations#nurse-roles` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「兒科護理的定義」現稿已排入 `pediatric-nursing-foundations#definition`、`pediatric-nursing-foundations#atraumatic-care`、`pediatric-nursing-foundations#nursing-process`，二審複核
+
+原補強候選「兒童健康問題及其變遷」現稿已排入 `pediatric-nursing-foundations#health-trends`，二審複核
 
 ## Ch02 兒童的生長與發展（442）
 
-110 題，無審閱單對照，候選缺口 6 節
+110 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 生理發展>睡眠週期 | 0＋0 | `child-growth-development#physical-growth` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 心理社會與認知發展>性心理發展階段 | 0＋2 | `psychodynamic-theories#psychosexual` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 心理社會與認知發展>自我概念及道德的發展 | 0＋2 | `hospitalized-child#stressors` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童的營養需求>兒童期營養需求相關健康問題 | 0＋3 | `maternal-child-health#obesity` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童的營養需求>嬰兒期營養需求 | 2＋1 | `newborn-care#weight-feeding` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童的營養需求>幼兒期及學齡期營養需求 | 0＋0 | `child-growth-development#physical-growth` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「睡眠週期」現稿已排入 `child-growth-development#sleep-cycle`，二審複核
+
+原補強候選「性心理發展階段」現稿已排入 `psychodynamic-theories#psychosexual`，二審複核
+
+原補強候選「自我概念及道德的發展」現稿已排入 `child-growth-development#self-concept-moral`，二審複核
+
+原補強候選「兒童期營養需求相關健康問題」現稿已排入 `maternal-child-health#obesity`，二審複核
+
+原補強候選「嬰兒期營養需求」現稿已排入 `child-growth-development#infant-nutrition`、`newborn-care#weight-feeding`，二審複核
+
+原補強候選「幼兒期及學齡期營養需求」現稿已排入 `child-growth-development#toddler-school-nutrition`，二審複核
 
 ## Ch03 新生兒及其護理（443）
 
-106 題，無審閱單對照，候選缺口 5 節
+106 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 新生兒特徵與評估>新生兒呼吸道抽吸與立即護理技術 | 0＋3 | `airway-clearance#suction-steps` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 新生兒餵食>母乳哺育 | 1＋14 | `breastfeeding#nutrients` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 新生兒常見健康問題及其護理>生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷) | 4＋2 | `neonatal-disorders#birth-injuries` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 新生兒常見健康問題及其護理>新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎) | 1＋8 | `perinatal-infections#prenatal-screening` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 新生兒常見健康問題及其護理>新生兒黃疸 | 0＋5 | `newborn-adaptation#liver-jaundice` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「新生兒呼吸道抽吸與立即護理技術」現稿已排入 `newborn-care#immediate-care`、`airway-clearance#suction-steps`、`newborn-adaptation#thermoregulation`，二審複核
+
+原補強候選「母乳哺育」現稿已排入 `breastfeeding#milk-stages`、`breastfeeding#foremilk-hindmilk`、`breastfeeding#nutrients`、`breastfeeding#feeding-cues`、`breastfeeding#adequate-intake`、`newborn-adaptation#immunity`，二審複核
+
+原補強候選「生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)」現稿已排入 `neonatal-disorders#birth-injuries`、`newborn-assessment#head`，二審複核
+
+原補強候選「新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)」現稿已排入 `perinatal-infections#neonatal-infections`、`perinatal-infections#torch`、`sexually-transmitted-infections#congenital-syphilis`、`newborn-care#cord-care`、`newborn-care#diaper-rash`，二審複核
+
+原補強候選「新生兒黃疸」現稿已排入 `newborn-adaptation#liver-jaundice`、`breastfeeding#breastfeeding-jaundice`、`neonatal-disorders#phototherapy`，二審複核
 
 ## Ch04 高危險新生兒之護理（444）
 
-74 題，無審閱單對照，候選缺口 4 節
+74 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 高危險性新生兒之定義與評估>高危險性新生兒之定義 | 1＋0 | `newborn-assessment#classification` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 高危險性新生兒之定義與評估>周產期的評估與新生兒轉送 | 0＋0 | `diabetes#physiology` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 常見之高危險性新生兒疾病>新生兒敗血症 | 0＋1 | `perinatal-infections#prenatal-screening` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 常見之高危險性新生兒疾病>嬰兒猝死症候群 | 0＋0 | `neonatal-disorders#hyperbilirubinemia` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「高危險性新生兒之定義」現稿已排入 `newborn-assessment#classification`，二審複核
+
+原補強候選「周產期的評估與新生兒轉送」現稿已排入 `neonatal-disorders#transport`，二審複核
+
+原補強候選「新生兒敗血症」現稿已排入 `neonatal-disorders#infection`、`perinatal-infections#neonatal-infections`、`perinatal-infections#group-b-streptococcus`，二審複核
+
+原補強候選「嬰兒猝死症候群」現稿已排入 `newborn-care#safe-sleep`，二審複核
 
 ## Ch05 住院兒童之反應及其護理（445）
 
-85 題，無審閱單對照，候選缺口 2 節
+85 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 疼痛的評估及護理>疼痛的處置及護理 | 4＋0 | `opioids#agents` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 住院過程中的護理>入院護理(評估、身體評估、環境介紹) | 7＋0 | `pulse-blood-pressure#pediatric-vital-signs` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「疼痛的處置及護理」現稿已排入 `pain-management#children`、`pain-management#non-pharmacologic`、`opioids#fentanyl-patch`，二審複核
+
+原補強候選「入院護理(評估、身體評估、環境介紹)」現稿已排入 `pulse-blood-pressure#pediatric-vital-signs`、`admission-discharge-specimens#admission-duties`，二審複核
 
 ## Ch06 瀕死兒童之護理（446）
 
-38 題，無審閱單對照，候選缺口 9 節
+38 題，無審閱單對照，候選缺口 0 節
 
-| 題庫位置 | 主＋跨 | 建議查補位置 | 核對重點 |
-|---|---:|---|---|
-| 兒童對死亡的概念>兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論) | 4＋0 | `child-growth-development#physical-growth` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童對死亡的概念>如何與兒童談死亡 | 5＋0 | `child-growth-development#physical-growth` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童對死亡的概念>影響兒童時期對死亡概念的因素 | 0＋0 | `child-growth-development#physical-growth` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童及家庭對瀕死的反應>兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應) | 6＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 兒童及家庭對瀕死的反應>家庭對瀕死兒童的反應 | 0＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 對瀕死兒童及其家庭之護理>對瀕死兒童生理上與心理上的護理 | 12＋0 | `pain-management#analgesic-principles` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 對瀕死兒童及其家庭之護理>最後的階段——兒童死亡與家庭哀傷追悼 | 5＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 對瀕死兒童及其家庭之護理>對瀕死兒童家庭的護理 | 6＋0 | `pediatric-cancers#family` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
-| 對瀕死兒童及其家庭之護理>照顧瀕死兒童護理人員之角色 | 0＋0 | `end-of-life-care#palliative-care` | 未配對，先查同義詞與跨科原段，再決定是否補寫 |
+原補強候選「兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論)」現稿已排入 `end-of-life-care#death-concept`，二審複核
+
+原補強候選「如何與兒童談死亡」現稿已排入 `end-of-life-care#talking-with-children`，二審複核
+
+原補強候選「影響兒童時期對死亡概念的因素」現稿已排入 `end-of-life-care#death-concept-factors`，二審複核
+
+原補強候選「兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應)」現稿已排入 `end-of-life-care#child-family-dying-response`、`end-of-life-care#kubler-ross`、`end-of-life-care#physical-changes`，二審複核
+
+原補強候選「家庭對瀕死兒童的反應」現稿已排入 `end-of-life-care#child-family-dying-response`，二審複核
+
+原補強候選「對瀕死兒童生理上與心理上的護理」現稿已排入 `end-of-life-care#dying-child-care`，二審複核
+
+原補強候選「最後的階段——兒童死亡與家庭哀傷追悼」現稿已排入 `end-of-life-care#family-of-child`，二審複核
+
+原補強候選「對瀕死兒童家庭的護理」現稿已排入 `end-of-life-care#family-of-child`，二審複核
+
+原補強候選「照顧瀕死兒童護理人員之角色」現稿已排入 `end-of-life-care#nurse-role-peds-eol`，二審複核
 
 ## Ch07 兒童傳染病（447）
 

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 447,
+  "version": 1,
+  "revision": "rev-447-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6274",
+      "parent": null,
+      "order": 1,
+      "natural_key": "傳染病兒童之健康評估",
+      "title": "傳染病兒童之健康評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6274-1",
+          "source": "immunization#childhood-schedule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8042",
+      "parent": "t-6274",
+      "order": 1,
+      "natural_key": "傳染病兒童之健康評估>感染控制:預防接種",
+      "title": "感染控制:預防接種",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8042-1",
+          "source": "immunization#childhood-schedule",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6274-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8043",
+      "parent": "t-6274",
+      "order": 2,
+      "natural_key": "傳染病兒童之健康評估>隔離措施與護理傳染病兒童的目標",
+      "title": "隔離措施與護理傳染病兒童的目標",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8043-1",
+          "source": "childhood-infectious-diseases#enterovirus-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8044",
+      "parent": "t-6274",
+      "order": 3,
+      "natural_key": "傳染病兒童之健康評估>影響疾病傳播的因素與宿主感染原互動",
+      "title": "影響疾病傳播的因素與宿主感染原互動",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6275",
+      "parent": null,
+      "order": 2,
+      "natural_key": "病毒性感染",
+      "title": "病毒性感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6275-1",
+          "source": "childhood-infectious-diseases#enteroviruses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8045",
+      "parent": "t-6275",
+      "order": 1,
+      "natural_key": "病毒性感染>出疹性病毒感染(麻疹、德國麻疹、嬰兒玫瑰疹、水痘、傳染性紅斑)",
+      "title": "出疹性病毒感染(麻疹、德國麻疹、嬰兒玫瑰疹、水痘、傳染性紅斑)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8045-1",
+          "source": "childhood-infectious-diseases#exanthem-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8046",
+      "parent": "t-6275",
+      "order": 2,
+      "natural_key": "病毒性感染>腸病毒群感染、登革熱、茲卡病毒感染症",
+      "title": "腸病毒群感染、登革熱、茲卡病毒感染症",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8046-1",
+          "source": "childhood-infectious-diseases#enteroviruses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6275-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8047",
+      "parent": "t-6275",
+      "order": 3,
+      "natural_key": "病毒性感染>後天免疫缺乏症候群與疱疹病毒感染",
+      "title": "後天免疫缺乏症候群與疱疹病毒感染",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8047-1",
+          "source": "hiv-aids#vaccination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8048",
+      "parent": "t-6275",
+      "order": 4,
+      "natural_key": "病毒性感染>其他病毒感染(腮腺炎、脊髓灰白質炎、日本腦炎、巨細胞病毒感染)",
+      "title": "其他病毒感染(腮腺炎、脊髓灰白質炎、日本腦炎、巨細胞病毒感染)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8048-1",
+          "source": "childhood-infectious-diseases#mumps-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6276",
+      "parent": null,
+      "order": 3,
+      "natural_key": "細菌性感染",
+      "title": "細菌性感染",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8049",
+      "parent": "t-6276",
+      "order": 1,
+      "natural_key": "細菌性感染>猩紅熱、白喉、百日咳、破傷風",
+      "title": "猩紅熱、白喉、百日咳、破傷風",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8050",
+      "parent": "t-6276",
+      "order": 2,
+      "natural_key": "細菌性感染>侵襲性b型嗜血桿菌感染症",
+      "title": "侵襲性b型嗜血桿菌感染症",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6277",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8051",
+      "parent": "t-6277",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

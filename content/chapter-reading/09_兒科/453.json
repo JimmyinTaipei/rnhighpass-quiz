@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 453,
+  "version": 1,
+  "revision": "rev-453-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6298",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童神經系統之解剖生理與評估",
+      "title": "兒童神經系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6298-1",
+          "source": "neuro-assessment#pediatric-gcs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8101",
+      "parent": "t-6298",
+      "order": 1,
+      "natural_key": "兒童神經系統之解剖生理與評估>解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
+      "title": "解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8102",
+      "parent": "t-6298",
+      "order": 2,
+      "natural_key": "兒童神經系統之解剖生理與評估>評估與檢查(意識程度、生命徵象、特殊測試)",
+      "title": "評估與檢查(意識程度、生命徵象、特殊測試)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8102-1",
+          "source": "neuro-assessment#pediatric-gcs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6298-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6299",
+      "parent": null,
+      "order": 2,
+      "natural_key": "顱內壓增高",
+      "title": "顱內壓增高",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6299-1",
+          "source": "increased-icp#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8103",
+      "parent": "t-6299",
+      "order": 1,
+      "natural_key": "顱內壓增高>顱內壓增高",
+      "title": "顱內壓增高",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8103-1",
+          "source": "increased-icp#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6299-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6300",
+      "parent": null,
+      "order": 3,
+      "natural_key": "常見神經系統疾病及其護理",
+      "title": "常見神經系統疾病及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6300-1",
+          "source": "pediatric-neuro#cerebral-palsy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8104",
+      "parent": "t-6300",
+      "order": 1,
+      "natural_key": "常見神經系統疾病及其護理>熱性痙攣、腦膜炎、雷氏症候群",
+      "title": "熱性痙攣、腦膜炎、雷氏症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8104-1",
+          "source": "pediatric-neuro#reye-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8105",
+      "parent": "t-6300",
+      "order": 2,
+      "natural_key": "常見神經系統疾病及其護理>妥瑞氏症候群、腦性麻痺、癲癇",
+      "title": "妥瑞氏症候群、腦性麻痺、癲癇",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8105-1",
+          "source": "pediatric-neuro#cerebral-palsy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6300-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8106",
+      "parent": "t-6300",
+      "order": 3,
+      "natural_key": "常見神經系統疾病及其護理>水腦、脊柱裂",
+      "title": "水腦、脊柱裂",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8106-1",
+          "source": "pediatric-neuro#hydrocephalus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8107",
+      "parent": "t-6300",
+      "order": 4,
+      "natural_key": "常見神經系統疾病及其護理>重症肌無力",
+      "title": "重症肌無力",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8108",
+      "parent": "t-6300",
+      "order": 5,
+      "natural_key": "常見神經系統疾病及其護理>頭部外傷、脊髓損傷",
+      "title": "頭部外傷、脊髓損傷",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

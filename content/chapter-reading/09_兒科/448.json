@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 448,
+  "version": 1,
+  "revision": "rev-448-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6278",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童呼吸系統之解剖生理與評估",
+      "title": "兒童呼吸系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6278-1",
+          "source": "respiratory-anatomy#infant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8052",
+      "parent": "t-6278",
+      "order": 1,
+      "natural_key": "兒童呼吸系統之解剖生理與評估>解剖生理特徵",
+      "title": "解剖生理特徵",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8052-1",
+          "source": "respiratory-anatomy#infant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6278-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8053",
+      "parent": "t-6278",
+      "order": 2,
+      "natural_key": "兒童呼吸系統之解剖生理與評估>評估與檢查",
+      "title": "評估與檢查",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6279",
+      "parent": null,
+      "order": 2,
+      "natural_key": "呼吸系統常見治療及護理",
+      "title": "呼吸系統常見治療及護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6279-1",
+          "source": "oxygen-therapy#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8054",
+      "parent": "t-6279",
+      "order": 1,
+      "natural_key": "呼吸系統常見治療及護理>胸腔物理治療、咳嗽訓練與抽痰",
+      "title": "胸腔物理治療、咳嗽訓練與抽痰",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8054-1",
+          "source": "airway-clearance#percussion-vibration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8055",
+      "parent": "t-6279",
+      "order": 2,
+      "natural_key": "呼吸系統常見治療及護理>氧氣治療",
+      "title": "氧氣治療",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8055-1",
+          "source": "oxygen-therapy#complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6279-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6280",
+      "parent": null,
+      "order": 3,
+      "natural_key": "上呼吸道感染疾病",
+      "title": "上呼吸道感染疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6280-1",
+          "source": "pediatric-respiratory-infections#tonsillitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8056",
+      "parent": "t-6280",
+      "order": 1,
+      "natural_key": "上呼吸道感染疾病>扁桃腺炎、中耳炎",
+      "title": "扁桃腺炎、中耳炎",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8056-1",
+          "source": "pediatric-respiratory-infections#tonsillitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6280-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8057",
+      "parent": "t-6280",
+      "order": 2,
+      "natural_key": "上呼吸道感染疾病>哮吼、會厭炎",
+      "title": "哮吼、會厭炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8057-1",
+          "source": "pediatric-respiratory-infections#croup-epiglottitis-bronchiolitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8058",
+      "parent": "t-6280",
+      "order": 3,
+      "natural_key": "上呼吸道感染疾病>急性咽炎、急性鼻咽炎、流行性感冒",
+      "title": "急性咽炎、急性鼻咽炎、流行性感冒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8058-1",
+          "source": "pediatric-respiratory-infections#nasopharyngitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6281",
+      "parent": null,
+      "order": 4,
+      "natural_key": "下呼吸道感染疾病",
+      "title": "下呼吸道感染疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6281-1",
+          "source": "atypical-bacteria#mycoplasma-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8059",
+      "parent": "t-6281",
+      "order": 1,
+      "natural_key": "下呼吸道感染疾病>肺炎與肺結核",
+      "title": "肺炎與肺結核",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8059-1",
+          "source": "atypical-bacteria#mycoplasma-pneumoniae",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6281-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8060",
+      "parent": "t-6281",
+      "order": 2,
+      "natural_key": "下呼吸道感染疾病>支氣管炎與細支氣管炎",
+      "title": "支氣管炎與細支氣管炎",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8060-1",
+          "source": "pediatric-respiratory-infections#croup-epiglottitis-bronchiolitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8057-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8061",
+      "parent": "t-6281",
+      "order": 3,
+      "natural_key": "下呼吸道感染疾病>吸入性肺炎",
+      "title": "吸入性肺炎",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8061-1",
+          "source": "pneumonia#aspiration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6282",
+      "parent": null,
+      "order": 5,
+      "natural_key": "其他常見呼吸系統疾病",
+      "title": "其他常見呼吸系統疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6282-1",
+          "source": "asthma#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8062",
+      "parent": "t-6282",
+      "order": 1,
+      "natural_key": "其他常見呼吸系統疾病>氣喘",
+      "title": "氣喘",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8062-1",
+          "source": "asthma#pediatric",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6282-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8063",
+      "parent": "t-6282",
+      "order": 2,
+      "natural_key": "其他常見呼吸系統疾病>囊性纖維變性",
+      "title": "囊性纖維變性",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8064",
+      "parent": "t-6282",
+      "order": 3,
+      "natural_key": "其他常見呼吸系統疾病>過敏性鼻炎",
+      "title": "過敏性鼻炎",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

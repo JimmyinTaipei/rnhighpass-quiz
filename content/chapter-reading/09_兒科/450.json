@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 450,
+  "version": 1,
+  "revision": "rev-450-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6286",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童血液系統之解剖生理與評估",
+      "title": "兒童血液系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6286-1",
+          "source": "blood-hemostasis#wbc",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8072",
+      "parent": "t-6286",
+      "order": 1,
+      "natural_key": "兒童血液系統之解剖生理與評估>評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
+      "title": "評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8072-1",
+          "source": "blood-hemostasis#bone-marrow-exam",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8073",
+      "parent": "t-6286",
+      "order": 2,
+      "natural_key": "兒童血液系統之解剖生理與評估>輸血療法與護理",
+      "title": "輸血療法與護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8073-1",
+          "source": "transfusion-reactions#during",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8074",
+      "parent": "t-6286",
+      "order": 3,
+      "natural_key": "兒童血液系統之解剖生理與評估>造血器官與血球細胞",
+      "title": "造血器官與血球細胞",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6287",
+      "parent": null,
+      "order": 2,
+      "natural_key": "貧血",
+      "title": "貧血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6287-1",
+          "source": "anemias#iron-deficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8075",
+      "parent": "t-6287",
+      "order": 1,
+      "natural_key": "貧血>海洋性貧血、鐮狀細胞貧血",
+      "title": "海洋性貧血、鐮狀細胞貧血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8075-1",
+          "source": "anemias#thalassemia-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8076",
+      "parent": "t-6287",
+      "order": 2,
+      "natural_key": "貧血>缺鐵性貧血、再生不良性貧血",
+      "title": "缺鐵性貧血、再生不良性貧血",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8076-1",
+          "source": "anemias#iron-deficiency",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6287-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8077",
+      "parent": "t-6287",
+      "order": 3,
+      "natural_key": "貧血>葡萄糖-6-磷酸鹽去氫酶缺乏症",
+      "title": "葡萄糖-6-磷酸鹽去氫酶缺乏症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8077-1",
+          "source": "anemias#g6pd-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6288",
+      "parent": null,
+      "order": 3,
+      "natural_key": "凝血功能障礙",
+      "title": "凝血功能障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6288-1",
+          "source": "bleeding-disorders#hemophilia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8078",
+      "parent": "t-6288",
+      "order": 1,
+      "natural_key": "凝血功能障礙>血友病",
+      "title": "血友病",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8078-1",
+          "source": "bleeding-disorders#hemophilia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6288-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8079",
+      "parent": "t-6288",
+      "order": 2,
+      "natural_key": "凝血功能障礙>特發性血小板減少紫斑症",
+      "title": "特發性血小板減少紫斑症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8079-1",
+          "source": "bleeding-disorders#itp",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6289",
+      "parent": null,
+      "order": 4,
+      "natural_key": "血液系統腫瘤疾病",
+      "title": "血液系統腫瘤疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6289-1",
+          "source": "leukemia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8080",
+      "parent": "t-6289",
+      "order": 1,
+      "natural_key": "血液系統腫瘤疾病>血液系統癌症",
+      "title": "血液系統癌症",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6290",
+      "parent": null,
+      "order": 5,
+      "natural_key": "血液疾病遺傳模式比較",
+      "title": "血液疾病遺傳模式比較",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6290-1",
+          "source": "single-gene-disorders#thalassemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8081",
+      "parent": "t-6290",
+      "order": 1,
+      "natural_key": "血液疾病遺傳模式比較>兒童常見血液疾病遺傳模式比較",
+      "title": "兒童常見血液疾病遺傳模式比較",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8081-1",
+          "source": "single-gene-disorders#thalassemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6290-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

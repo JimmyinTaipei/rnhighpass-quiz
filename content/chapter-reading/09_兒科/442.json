@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 442,
+  "version": 1,
+  "revision": "rev-442-1",
+  "status": "review",
+  "sourceDigest": "80f980f6b5f921499fd20b940fa52601b8337eee6243f6785420ac48108fae1d",
+  "intro": "442/intro.md",
+  "sections": [
+    {
+      "key": "t-6254",
+      "parent": null,
+      "order": 1,
+      "natural_key": "生理發展",
+      "title": "生理發展",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7987",
+      "parent": "t-6254",
+      "order": 1,
+      "natural_key": "生理發展>身高、體重、頭圍、胸圍及身體比例的成長",
+      "title": "身高、體重、頭圍、胸圍及身體比例的成長",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7987-1",
+          "source": "child-growth-development#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7987-2",
+          "source": "child-growth-development#weight-height",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7987-3",
+          "source": "child-growth-development#head-proportions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_058",
+        "112-2_OP_047",
+        "112-3_OP_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7986",
+      "parent": "t-6254",
+      "order": 2,
+      "natural_key": "生理發展>牙齒發展與生命徵象",
+      "title": "牙齒發展與生命徵象",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7986-1",
+          "source": "child-growth-development#teeth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7986-2",
+          "source": "pulse-blood-pressure#pediatric-vital-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_048",
+        "106-2_makeup_OP_046",
+        "108-2_OP_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7988",
+      "parent": "t-6254",
+      "order": 3,
+      "natural_key": "生理發展>姿位、骨骼肌肉、心臟呼吸系統的改變",
+      "title": "姿位、骨骼肌肉、心臟呼吸系統的改變",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7988-1",
+          "source": "child-growth-development#systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_046",
+        "106-2_makeup_OP_050"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7989",
+      "parent": "t-6254",
+      "order": 4,
+      "natural_key": "生理發展>神經、淋巴、消化、泌尿系統的發展",
+      "title": "神經、淋巴、消化、泌尿系統的發展",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7989-1",
+          "source": "child-growth-development#systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7988-1"
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_042",
+        "110-1_OP_050",
+        "106-2_OP_073"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7990",
+      "parent": "t-6254",
+      "order": 5,
+      "natural_key": "生理發展>睡眠週期",
+      "title": "睡眠週期",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7990-1",
+          "source": "child-growth-development#sleep-cycle",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6255",
+      "parent": null,
+      "order": 2,
+      "natural_key": "心理社會與認知發展",
+      "title": "心理社會與認知發展",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7991",
+      "parent": "t-6255",
+      "order": 1,
+      "natural_key": "心理社會與認知發展>動作、語言與智力發展",
+      "title": "動作、語言與智力發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7991-1",
+          "source": "child-growth-development#motor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7991-2",
+          "source": "child-growth-development#language-iq",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7991-3",
+          "source": "child-growth-development#drawing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_043",
+        "113-1_OP_028",
+        "115-2_OP_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7992",
+      "parent": "t-6255",
+      "order": 2,
+      "natural_key": "心理社會與認知發展>認知發展理論",
+      "title": "認知發展理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7992-1",
+          "source": "child-growth-development#piaget",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7992-2",
+          "source": "child-growth-development#illness-concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_056",
+        "110-2_OP_049",
+        "112-2_OP_049"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7993",
+      "parent": "t-6255",
+      "order": 3,
+      "natural_key": "心理社會與認知發展>心理社會發展理論",
+      "title": "心理社會發展理論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7993-1",
+          "source": "child-growth-development#theories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7993-2",
+          "source": "child-growth-development#play",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_048",
+        "108-2_OP_044",
+        "113-3_OP_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7994",
+      "parent": "t-6255",
+      "order": 4,
+      "natural_key": "心理社會與認知發展>性心理發展階段",
+      "title": "性心理發展階段",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7994-1",
+          "source": "psychodynamic-theories#psychosexual",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_PC_013",
+        "109-1_PC_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7995",
+      "parent": "t-6255",
+      "order": 5,
+      "natural_key": "心理社會與認知發展>自我概念及道德的發展",
+      "title": "自我概念及道德的發展",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7995-1",
+          "source": "child-growth-development#self-concept-moral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_054",
+        "114-1_OP_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6256",
+      "parent": null,
+      "order": 3,
+      "natural_key": "氣質、發展篩檢與特殊問題",
+      "title": "氣質、發展篩檢與特殊問題",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7996",
+      "parent": "t-6256",
+      "order": 1,
+      "natural_key": "氣質、發展篩檢與特殊問題>嬰幼兒的氣質特徵",
+      "title": "嬰幼兒的氣質特徵",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7996-1",
+          "source": "child-growth-development#temperament",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_047",
+        "106-2_OP_049",
+        "114-2_OP_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7997",
+      "parent": "t-6256",
+      "order": 2,
+      "natural_key": "氣質、發展篩檢與特殊問題>嬰幼兒發展測驗",
+      "title": "嬰幼兒發展測驗",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7997-1",
+          "source": "child-growth-development#ddst",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_045",
+        "106-1_OP_042",
+        "106-2_OP_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7998",
+      "parent": "t-6256",
+      "order": 3,
+      "natural_key": "氣質、發展篩檢與特殊問題>兒童發展之特殊問題(如唐氏症)",
+      "title": "兒童發展之特殊問題(如唐氏症)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7998-1",
+          "source": "child-growth-development#language-iq",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7991-2"
+        },
+        {
+          "readingItemId": "t-7998-2",
+          "source": "chromosomal-disorders#down-syndrome",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_042",
+        "109-2_OP_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6257",
+      "parent": null,
+      "order": 4,
+      "natural_key": "兒童的營養需求",
+      "title": "兒童的營養需求",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8000",
+      "parent": "t-6257",
+      "order": 1,
+      "natural_key": "兒童的營養需求>嬰兒期營養需求",
+      "title": "嬰兒期營養需求",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8000-1",
+          "source": "child-growth-development#infant-nutrition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8000-2",
+          "source": "newborn-care#weight-feeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-3_OP_045",
+        "106-2_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8001",
+      "parent": "t-6257",
+      "order": 2,
+      "natural_key": "兒童的營養需求>幼兒期及學齡期營養需求",
+      "title": "幼兒期及學齡期營養需求",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8001-1",
+          "source": "child-growth-development#toddler-school-nutrition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7999",
+      "parent": "t-6257",
+      "order": 3,
+      "natural_key": "兒童的營養需求>兒童期營養需求相關健康問題",
+      "title": "兒童期營養需求相關健康問題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7999-1",
+          "source": "maternal-child-health#obesity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_PC_042",
+        "112-3_PC_044",
+        "112-2_PC_065"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6258",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8002",
+      "parent": "t-6258",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

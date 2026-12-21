@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 455,
+  "version": 1,
+  "revision": "rev-455-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6305",
+      "parent": null,
+      "order": 1,
+      "natural_key": "常見內分泌系統疾病",
+      "title": "常見內分泌系統疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6305-1",
+          "source": "pediatric-endocrine#congenital-hypothyroidism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8122",
+      "parent": "t-6305",
+      "order": 1,
+      "natural_key": "常見內分泌系統疾病>腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
+      "title": "腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8122-1",
+          "source": "pediatric-endocrine#pediatric-diabetes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8123",
+      "parent": "t-6305",
+      "order": 2,
+      "natural_key": "常見內分泌系統疾病>甲狀腺與副甲狀腺分泌異常",
+      "title": "甲狀腺與副甲狀腺分泌異常",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8123-1",
+          "source": "pediatric-endocrine#congenital-hypothyroidism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6305-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8124",
+      "parent": "t-6305",
+      "order": 3,
+      "natural_key": "常見內分泌系統疾病>先天性代謝異常疾病",
+      "title": "先天性代謝異常疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8124-1",
+          "source": "pediatric-endocrine#inborn-errors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8125",
+      "parent": "t-6305",
+      "order": 4,
+      "natural_key": "常見內分泌系統疾病>腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
+      "title": "腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8126",
+      "parent": "t-6305",
+      "order": 5,
+      "natural_key": "常見內分泌系統疾病>兒童肥胖症",
+      "title": "兒童肥胖症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8126-1",
+          "source": "pediatric-endocrine#childhood-obesity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6306",
+      "parent": null,
+      "order": 2,
+      "natural_key": "慢性疾病兒童及其家庭之護理",
+      "title": "慢性疾病兒童及其家庭之護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6306-1",
+          "source": "chronically-ill-children#trends",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8127",
+      "parent": "t-6306",
+      "order": 1,
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
+      "title": "慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8127-1",
+          "source": "chronically-ill-children#trends",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6306-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8128",
+      "parent": "t-6306",
+      "order": 2,
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病兒童學校生活的適應",
+      "title": "慢性疾病兒童學校生活的適應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8128-1",
+          "source": "chronically-ill-children#school",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8129",
+      "parent": "t-6306",
+      "order": 3,
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病對兒童及家庭之衝擊與因應",
+      "title": "慢性疾病對兒童及家庭之衝擊與因應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8129-1",
+          "source": "chronically-ill-children#family-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

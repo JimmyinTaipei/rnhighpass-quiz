@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 458,
+  "version": 1,
+  "revision": "rev-458-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6314",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童癌症概論",
+      "title": "兒童癌症概論",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6314-1",
+          "source": "pediatric-cancers#vaccination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8151",
+      "parent": "t-6314",
+      "order": 1,
+      "natural_key": "兒童癌症概論>兒童癌症常見的評估與檢查",
+      "title": "兒童癌症常見的評估與檢查",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8151-1",
+          "source": "pediatric-cancers#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8152",
+      "parent": "t-6314",
+      "order": 2,
+      "natural_key": "兒童癌症概論>醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
+      "title": "醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8152-1",
+          "source": "pediatric-cancers#vaccination",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6314-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8153",
+      "parent": "t-6314",
+      "order": 3,
+      "natural_key": "兒童癌症概論>兒童疑似癌症的警訊",
+      "title": "兒童疑似癌症的警訊",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8153-1",
+          "source": "pediatric-cancers#retinoblastoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8154",
+      "parent": "t-6314",
+      "order": 4,
+      "natural_key": "兒童癌症概論>流行病學與病因病理",
+      "title": "流行病學與病因病理",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6315",
+      "parent": null,
+      "order": 2,
+      "natural_key": "兒童常見的癌症及其護理",
+      "title": "兒童常見的癌症及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6315-1",
+          "source": "pediatric-cancers#wilms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8155",
+      "parent": "t-6315",
+      "order": 1,
+      "natural_key": "兒童常見的癌症及其護理>白血病、腦瘤",
+      "title": "白血病、腦瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8155-1",
+          "source": "leukemia#all-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8156",
+      "parent": "t-6315",
+      "order": 2,
+      "natural_key": "兒童常見的癌症及其護理>骨腫瘤、威爾姆氏腫瘤",
+      "title": "骨腫瘤、威爾姆氏腫瘤",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8156-1",
+          "source": "pediatric-cancers#wilms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6315-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8157",
+      "parent": "t-6315",
+      "order": 3,
+      "natural_key": "兒童常見的癌症及其護理>淋巴瘤、神經母細胞瘤",
+      "title": "淋巴瘤、神經母細胞瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8157-1",
+          "source": "pediatric-cancers#neuroblastoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6316",
+      "parent": null,
+      "order": 3,
+      "natural_key": "癌症兒童及其家庭之護理",
+      "title": "癌症兒童及其家庭之護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6316-1",
+          "source": "pain-management#analgesic-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8158",
+      "parent": "t-6316",
+      "order": 1,
+      "natural_key": "癌症兒童及其家庭之護理>症狀處置(疼痛、感染、出血)",
+      "title": "症狀處置(疼痛、感染、出血)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8158-1",
+          "source": "pain-management#analgesic-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6316-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

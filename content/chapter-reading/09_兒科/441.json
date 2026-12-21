@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 441,
+  "version": 1,
+  "revision": "rev-441-1",
+  "status": "review",
+  "sourceDigest": "9b789dba01858824ca1f9adbcc9503b48c89abe28eaa9a79c969ed9035e4131f",
+  "intro": "441/intro.md",
+  "sections": [
+    {
+      "key": "t-6251",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒科護理的基本概念",
+      "title": "兒科護理的基本概念",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7981",
+      "parent": "t-6251",
+      "order": 1,
+      "natural_key": "兒科護理的基本概念>兒科護理的定義",
+      "title": "兒科護理的定義",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7981-1",
+          "source": "pediatric-nursing-foundations#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7981-2",
+          "source": "pediatric-nursing-foundations#atraumatic-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7981-3",
+          "source": "pediatric-nursing-foundations#nursing-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7979",
+      "parent": "t-6251",
+      "order": 2,
+      "natural_key": "兒科護理的基本概念>以家庭為中心的護理觀念",
+      "title": "以家庭為中心的護理觀念",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7979-1",
+          "source": "pediatric-nursing-foundations#family-centered",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_046",
+        "106-1_OP_043",
+        "111-1_OP_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7980",
+      "parent": "t-6251",
+      "order": 3,
+      "natural_key": "兒科護理的基本概念>兒科護理人員的角色與功能",
+      "title": "兒科護理人員的角色與功能",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7980-1",
+          "source": "pediatric-nursing-foundations#nurse-roles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_041",
+        "114-2_OP_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6252",
+      "parent": null,
+      "order": 2,
+      "natural_key": "兒科護理的起源與發展",
+      "title": "兒科護理的起源與發展",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7983",
+      "parent": "t-6252",
+      "order": 1,
+      "natural_key": "兒科護理的起源與發展>兒童健康問題及其變遷",
+      "title": "兒童健康問題及其變遷",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7983-1",
+          "source": "pediatric-nursing-foundations#health-trends",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7984",
+      "parent": "t-6252",
+      "order": 2,
+      "natural_key": "兒科護理的起源與發展>兒童醫療保健體系的發展與趨勢",
+      "title": "兒童醫療保健體系的發展與趨勢",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7984-1",
+          "source": "pediatric-nursing-foundations#healthcare-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7982",
+      "parent": "t-6252",
+      "order": 3,
+      "natural_key": "兒科護理的起源與發展>兒童醫療與健康政策",
+      "title": "兒童醫療與健康政策",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7982-1",
+          "source": "pediatric-nursing-foundations#policy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_041",
+        "107-1_OP_056",
+        "108-2_OP_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6253",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7985",
+      "parent": "t-6253",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

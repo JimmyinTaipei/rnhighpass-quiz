@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 445,
+  "version": 1,
+  "revision": "rev-445-1",
+  "status": "review",
+  "sourceDigest": "5bc5b16df591ce6284525f6b848b067546fa700b45e7d746d3d1d90904bdce72",
+  "intro": "445/intro.md",
+  "sections": [
+    {
+      "key": "t-6267",
+      "parent": null,
+      "order": 1,
+      "natural_key": "疼痛的評估及護理",
+      "title": "疼痛的評估及護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8025",
+      "parent": "t-6267",
+      "order": 1,
+      "natural_key": "疼痛的評估及護理>疼痛的評估",
+      "title": "疼痛的評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8025-1",
+          "source": "hospitalized-child#pain-concepts",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8025-2",
+          "source": "pain-management#scales",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_066",
+        "112-1_OP_052",
+        "114-1_OP_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8026",
+      "parent": "t-6267",
+      "order": 2,
+      "natural_key": "疼痛的評估及護理>疼痛的處置及護理",
+      "title": "疼痛的處置及護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8026-1",
+          "source": "pain-management#children",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8026-2",
+          "source": "pain-management#non-pharmacologic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8026-3",
+          "source": "opioids#fentanyl-patch",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_OP_049",
+        "111-1_OP_050",
+        "112-3_OP_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6268",
+      "parent": null,
+      "order": 2,
+      "natural_key": "住院兒童的壓力反應",
+      "title": "住院兒童的壓力反應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8027",
+      "parent": "t-6268",
+      "order": 1,
+      "natural_key": "住院兒童的壓力反應>住院兒童常見的壓力源(分離焦慮、失去控制力、疼痛、未知或陌生的事件、害怕)",
+      "title": "住院兒童常見的壓力源(分離焦慮、失去控制力、疼痛、未知或陌生的事件、害怕)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8027-1",
+          "source": "hospitalized-child#stressors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8027-2",
+          "source": "hospitalized-child#separation-anxiety",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_046",
+        "112-1_OP_049",
+        "115-2_OP_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8028",
+      "parent": "t-6268",
+      "order": 2,
+      "natural_key": "住院兒童的壓力反應>兒童對住院壓力的反應及其護理",
+      "title": "兒童對住院壓力的反應及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8028-1",
+          "source": "hospitalized-child#age-responses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_041",
+        "111-2_OP_047",
+        "115-1_OP_032"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6269",
+      "parent": null,
+      "order": 3,
+      "natural_key": "協助兒童及家庭因應住院壓力",
+      "title": "協助兒童及家庭因應住院壓力",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8029",
+      "parent": "t-6269",
+      "order": 1,
+      "natural_key": "協助兒童及家庭因應住院壓力>促進兒童因應住院壓力的方法(建立信任關係、溝通技巧、治療性遊戲)",
+      "title": "促進兒童因應住院壓力的方法(建立信任關係、溝通技巧、治療性遊戲)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8029-1",
+          "source": "hospitalized-child#communication",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8029-2",
+          "source": "hospitalized-child#therapeutic-play",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8029-3",
+          "source": "hospitalized-child#procedure-preparation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_044",
+        "111-1_OP_060",
+        "113-2_OP_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8030",
+      "parent": "t-6269",
+      "order": 2,
+      "natural_key": "協助兒童及家庭因應住院壓力>兒童住院對家庭的影響及其護理",
+      "title": "兒童住院對家庭的影響及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8030-1",
+          "source": "hospitalized-child#family-siblings",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_052",
+        "107-1_OP_064",
+        "111-2_OP_057"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6270",
+      "parent": null,
+      "order": 4,
+      "natural_key": "住院過程中的護理",
+      "title": "住院過程中的護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8031",
+      "parent": "t-6270",
+      "order": 1,
+      "natural_key": "住院過程中的護理>入院護理(評估、身體評估、環境介紹)",
+      "title": "入院護理(評估、身體評估、環境介紹)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8031-1",
+          "source": "pulse-blood-pressure#pediatric-vital-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8031-2",
+          "source": "admission-discharge-specimens#admission-duties",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_OP_060",
+        "108-1_OP_058",
+        "112-2_OP_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8032",
+      "parent": "t-6270",
+      "order": 2,
+      "natural_key": "住院過程中的護理>入院護理常規與常用基本技術、約束法",
+      "title": "入院護理常規與常用基本技術、約束法",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8032-1",
+          "source": "non-parenteral-medication#pediatric-oral",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8032-2",
+          "source": "non-parenteral-medication#eye",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8032-3",
+          "source": "non-parenteral-medication#ear",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8032-4",
+          "source": "patient-safety-environment#restraint",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8032-5",
+          "source": "bowel-elimination#pediatric-enema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8032-6",
+          "source": "urinalysis#urine-bag",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_049",
+        "109-2_OP_050",
+        "112-1_OP_050"
+      ],
+      "extensions": []
+    }
+  ]
+}

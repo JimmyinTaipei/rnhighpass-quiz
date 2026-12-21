@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 444,
+  "version": 1,
+  "revision": "rev-444-1",
+  "status": "review",
+  "sourceDigest": "83331735bd9a68d2bcf3e5f84fa5001b07ddb0f01661d7852bf959decf77a07a",
+  "intro": "444/intro.md",
+  "sections": [
+    {
+      "key": "t-6264",
+      "parent": null,
+      "order": 1,
+      "natural_key": "高危險性新生兒之定義與評估",
+      "title": "高危險性新生兒之定義與評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8015",
+      "parent": "t-6264",
+      "order": 1,
+      "natural_key": "高危險性新生兒之定義與評估>高危險性新生兒之定義",
+      "title": "高危險性新生兒之定義",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8015-1",
+          "source": "newborn-assessment#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_043"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8016",
+      "parent": "t-6264",
+      "order": 2,
+      "natural_key": "高危險性新生兒之定義與評估>體溫、體液與電解質、營養、呼吸的評估與護理",
+      "title": "體溫、體液與電解質、營養、呼吸的評估與護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8016-1",
+          "source": "neonatal-disorders#hypoglycemia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8016-2",
+          "source": "newborn-adaptation#thermoregulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_052",
+        "109-1_OP_027",
+        "114-2_OP_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8017",
+      "parent": "t-6264",
+      "order": 3,
+      "natural_key": "高危險性新生兒之定義與評估>周產期的評估與新生兒轉送",
+      "title": "周產期的評估與新生兒轉送",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8017-1",
+          "source": "neonatal-disorders#transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6265",
+      "parent": null,
+      "order": 2,
+      "natural_key": "早產兒之護理",
+      "title": "早產兒之護理",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8020",
+      "parent": "t-6265",
+      "order": 1,
+      "natural_key": "早產兒之護理>病因病理與臨床表徵",
+      "title": "病因病理與臨床表徵",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8020-1",
+          "source": "preterm-infant#definition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8020-2",
+          "source": "preterm-infant#features",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8020-3",
+          "source": "preterm-infant#systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_053",
+        "107-1_OP_048",
+        "112-3_OP_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8018",
+      "parent": "t-6265",
+      "order": 2,
+      "natural_key": "早產兒之護理>早產兒常見問題與處置(呼吸窘迫症候群、呼吸暫停、開放性動脈導管、腦室內出血、壞死性腸炎、視網膜病變)",
+      "title": "早產兒常見問題與處置(呼吸窘迫症候群、呼吸暫停、開放性動脈導管、腦室內出血、壞死性腸炎、視網膜病變)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8018-1",
+          "source": "preterm-infant#rds",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8018-2",
+          "source": "preterm-infant#apnea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8018-3",
+          "source": "preterm-infant#pda",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8018-4",
+          "source": "preterm-infant#ivh",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8018-5",
+          "source": "preterm-infant#nec",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8018-6",
+          "source": "preterm-infant#rop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8018-7",
+          "source": "preterm-infant#bpd-others",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_053",
+        "108-2_OP_063",
+        "114-2_OP_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8019",
+      "parent": "t-6265",
+      "order": 3,
+      "natural_key": "早產兒之護理>護理處置",
+      "title": "護理處置",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8019-1",
+          "source": "preterm-infant#thermoregulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8019-2",
+          "source": "preterm-infant#feeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8019-3",
+          "source": "preterm-infant#developmental-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8019-4",
+          "source": "preterm-infant#family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_054",
+        "110-1_OP_047",
+        "113-1_OP_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6266",
+      "parent": null,
+      "order": 3,
+      "natural_key": "常見之高危險性新生兒疾病",
+      "title": "常見之高危險性新生兒疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8021",
+      "parent": "t-6266",
+      "order": 1,
+      "natural_key": "常見之高危險性新生兒疾病>高膽紅素血症",
+      "title": "高膽紅素血症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8021-1",
+          "source": "neonatal-disorders#jaundice-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8021-2",
+          "source": "neonatal-disorders#hemolytic-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8021-3",
+          "source": "neonatal-disorders#kernicterus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8021-4",
+          "source": "neonatal-disorders#phototherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8021-5",
+          "source": "neonatal-disorders#exchange-transfusion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_051",
+        "112-1_OP_055",
+        "115-2_OP_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8022",
+      "parent": "t-6266",
+      "order": 2,
+      "natural_key": "常見之高危險性新生兒疾病>過渡性新生兒呼吸過速與胎便吸入症候群",
+      "title": "過渡性新生兒呼吸過速與胎便吸入症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8022-1",
+          "source": "neonatal-disorders#ttn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8022-2",
+          "source": "neonatal-disorders#meconium-aspiration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_053",
+        "111-1_OP_055",
+        "114-3_OP_035"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8023",
+      "parent": "t-6266",
+      "order": 3,
+      "natural_key": "常見之高危險性新生兒疾病>新生兒敗血症",
+      "title": "新生兒敗血症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8023-1",
+          "source": "neonatal-disorders#infection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8023-2",
+          "source": "perinatal-infections#neonatal-infections",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8023-3",
+          "source": "perinatal-infections#group-b-streptococcus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_OP_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-8024",
+      "parent": "t-6266",
+      "order": 4,
+      "natural_key": "常見之高危險性新生兒疾病>嬰兒猝死症候群",
+      "title": "嬰兒猝死症候群",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8024-1",
+          "source": "newborn-care#safe-sleep",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

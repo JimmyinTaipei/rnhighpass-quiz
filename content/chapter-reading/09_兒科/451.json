@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 451,
+  "version": 1,
+  "revision": "rev-451-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6291",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童消化系統之解剖生理與評估",
+      "title": "兒童消化系統之解剖生理與評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6291-1",
+          "source": "pediatric-gi#infant-physiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8082",
+      "parent": "t-6291",
+      "order": 1,
+      "natural_key": "兒童消化系統之解剖生理與評估>解剖生理特徵",
+      "title": "解剖生理特徵",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8082-1",
+          "source": "pediatric-gi#infant-physiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6291-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8083",
+      "parent": "t-6291",
+      "order": 2,
+      "natural_key": "兒童消化系統之解剖生理與評估>評估與檢查、常見技術(鼻胃管插入、灌腸、人工肛門造瘻護理)",
+      "title": "評估與檢查、常見技術(鼻胃管插入、灌腸、人工肛門造瘻護理)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8083-1",
+          "source": "pediatric-gi#biliary-atresia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6292",
+      "parent": null,
+      "order": 2,
+      "natural_key": "常見消化系統問題及其護理",
+      "title": "常見消化系統問題及其護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6292-1",
+          "source": "pediatric-gi#dehydration",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8084",
+      "parent": "t-6292",
+      "order": 1,
+      "natural_key": "常見消化系統問題及其護理>腹瀉",
+      "title": "腹瀉",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8084-1",
+          "source": "bowel-elimination#diarrhea",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8085",
+      "parent": "t-6292",
+      "order": 2,
+      "natural_key": "常見消化系統問題及其護理>兒童復發性腹痛",
+      "title": "兒童復發性腹痛",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8085-1",
+          "source": "pediatric-gi#recurrent-abdominal-pain",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8086",
+      "parent": "t-6292",
+      "order": 3,
+      "natural_key": "常見消化系統問題及其護理>便祕",
+      "title": "便祕",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8087",
+      "parent": "t-6292",
+      "order": 4,
+      "natural_key": "常見消化系統問題及其護理>嘔吐",
+      "title": "嘔吐",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6293",
+      "parent": null,
+      "order": 3,
+      "natural_key": "先天性消化道疾病",
+      "title": "先天性消化道疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6293-1",
+          "source": "pediatric-gi#pyloric-stenosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8088",
+      "parent": "t-6293",
+      "order": 1,
+      "natural_key": "先天性消化道疾病>食道閉鎖和氣管食道瘻管、幽門狹窄",
+      "title": "食道閉鎖和氣管食道瘻管、幽門狹窄",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8088-1",
+          "source": "pediatric-gi#pyloric-stenosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6293-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8089",
+      "parent": "t-6293",
+      "order": 2,
+      "natural_key": "先天性消化道疾病>唇裂與腭裂、胃食道逆流",
+      "title": "唇裂與腭裂、胃食道逆流",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8089-1",
+          "source": "pediatric-gi#cleft",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8090",
+      "parent": "t-6293",
+      "order": 3,
+      "natural_key": "先天性消化道疾病>先天性無神經節巨結腸症、肛門閉鎖、疝氣",
+      "title": "先天性無神經節巨結腸症、肛門閉鎖、疝氣",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8090-1",
+          "source": "pediatric-gi#hirschsprung",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6294",
+      "parent": null,
+      "order": 4,
+      "natural_key": "其他消化道疾病與肝膽胰疾病",
+      "title": "其他消化道疾病與肝膽胰疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6294-1",
+          "source": "pediatric-gi#intussusception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8091",
+      "parent": "t-6294",
+      "order": 1,
+      "natural_key": "其他消化道疾病與肝膽胰疾病>腸套疊、粥樣瀉、闌尾炎、急性腸胃炎",
+      "title": "腸套疊、粥樣瀉、闌尾炎、急性腸胃炎",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8091-1",
+          "source": "pediatric-gi#intussusception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6294-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8092",
+      "parent": "t-6294",
+      "order": 2,
+      "natural_key": "其他消化道疾病與肝膽胰疾病>肝炎、膽道閉鎖、胰臟炎",
+      "title": "肝炎、膽道閉鎖、胰臟炎",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8092-1",
+          "source": "pediatric-gi#biliary-atresia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8083-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8093",
+      "parent": "t-6294",
+      "order": 3,
+      "natural_key": "其他消化道疾病與肝膽胰疾病>寄生蟲感染",
+      "title": "寄生蟲感染",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6295",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8094",
+      "parent": "t-6295",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

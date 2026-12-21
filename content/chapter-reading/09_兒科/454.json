@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "subject": "09_兒科",
+  "chapterId": 454,
+  "version": 1,
+  "revision": "rev-454-1",
+  "status": "draft",
+  "sections": [
+    {
+      "key": "t-6301",
+      "parent": null,
+      "order": 1,
+      "natural_key": "兒童免疫系統疾病",
+      "title": "兒童免疫系統疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6301-1",
+          "source": "sle#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8109",
+      "parent": "t-6301",
+      "order": 1,
+      "natural_key": "兒童免疫系統疾病>自體免疫疾病(全身性紅斑性狼瘡)",
+      "title": "自體免疫疾病(全身性紅斑性狼瘡)",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8110",
+      "parent": "t-6301",
+      "order": 2,
+      "natural_key": "兒童免疫系統疾病>解剖生理特徵(淋巴系統概論、免疫反應的種類)與評估",
+      "title": "解剖生理特徵(淋巴系統概論、免疫反應的種類)與評估",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8111",
+      "parent": "t-6301",
+      "order": 3,
+      "natural_key": "兒童免疫系統疾病>過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
+      "title": "過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8112",
+      "parent": "t-6301",
+      "order": 4,
+      "natural_key": "兒童免疫系統疾病>免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
+      "title": "免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6302",
+      "parent": null,
+      "order": 2,
+      "natural_key": "兒童肌肉骨骼系統疾病",
+      "title": "兒童肌肉骨骼系統疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6302-1",
+          "source": "pediatric-musculoskeletal#ddh-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8113",
+      "parent": "t-6302",
+      "order": 1,
+      "natural_key": "兒童肌肉骨骼系統疾病>骨折、脫位與骨骼炎症(骨髓炎、化膿性關節炎)",
+      "title": "骨折、脫位與骨骼炎症(骨髓炎、化膿性關節炎)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8113-1",
+          "source": "fractures#clavicle-newborn",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8114",
+      "parent": "t-6302",
+      "order": 2,
+      "natural_key": "兒童肌肉骨骼系統疾病>先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
+      "title": "先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-8114-1",
+          "source": "pediatric-musculoskeletal#ddh-assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6302-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8115",
+      "parent": "t-6302",
+      "order": 3,
+      "natural_key": "兒童肌肉骨骼系統疾病>神經肌肉疾病(重症肌無力、肌肉失養症、肌肉炎症/皮肌炎)",
+      "title": "神經肌肉疾病(重症肌無力、肌肉失養症、肌肉炎症/皮肌炎)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8115-1",
+          "source": "pediatric-musculoskeletal#dermatomyositis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8116",
+      "parent": "t-6302",
+      "order": 4,
+      "natural_key": "兒童肌肉骨骼系統疾病>脊柱異常彎曲(脊柱側彎、前彎及後彎)",
+      "title": "脊柱異常彎曲(脊柱側彎、前彎及後彎)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8116-1",
+          "source": "pediatric-musculoskeletal#scoliosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8117",
+      "parent": "t-6302",
+      "order": 5,
+      "natural_key": "兒童肌肉骨骼系統疾病>其他常見問題(扁平足、兒童特發性關節炎、生長痛)",
+      "title": "其他常見問題(扁平足、兒童特發性關節炎、生長痛)",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8117-1",
+          "source": "pediatric-musculoskeletal#jia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8118",
+      "parent": "t-6302",
+      "order": 6,
+      "natural_key": "兒童肌肉骨骼系統疾病>解剖生理特徵(骨骼系統、肌肉系統)與評估",
+      "title": "解剖生理特徵(骨骼系統、肌肉系統)與評估",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6303",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8119",
+      "parent": "t-6303",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6304",
+      "parent": null,
+      "order": 4,
+      "natural_key": "過敏及發炎性皮膚疾病",
+      "title": "過敏及發炎性皮膚疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8120",
+      "parent": "t-6304",
+      "order": 1,
+      "natural_key": "過敏及發炎性皮膚疾病>接觸性皮膚炎、脂漏性皮膚炎",
+      "title": "接觸性皮膚炎、脂漏性皮膚炎",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-8121",
+      "parent": "t-6304",
+      "order": 2,
+      "natural_key": "過敏及發炎性皮膚疾病>異位性皮膚炎、藥物反應",
+      "title": "異位性皮膚炎、藥物反應",
+      "coverage": "pending",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}
