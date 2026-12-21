@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 414,
-  "version": 1,
-  "revision": "rev-414-1",
+  "version": 2,
+  "revision": "rev-414-2",
   "status": "review",
   "intro": "414/intro.md",
   "sections": [
@@ -81,6 +81,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7574-9",
+          "source": "sodium#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -151,9 +158,7 @@
         }
       ],
       "practiceIds": [
-        "105-2_MS_040",
-        "107-1_MS_038",
-        "112-2_OP_070"
+        "105-2_MS_040"
       ],
       "extensions": []
     },
@@ -192,6 +197,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-7574-3"
+        },
+        {
+          "readingItemId": "t-7577-5",
+          "source": "acute-kidney-injury#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -285,8 +297,6 @@
         }
       ],
       "practiceIds": [
-        "106-2_makeup_MS_065",
-        "108-1_MS_063",
         "113-1_MS_032"
       ],
       "extensions": []
@@ -330,8 +340,7 @@
       ],
       "practiceIds": [
         "107-2_MS_058",
-        "112-1_MS_064",
-        "113-1_MS_040"
+        "112-1_MS_064"
       ],
       "extensions": []
     },
@@ -358,5 +367,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "3a5fd15038f09a20cf4897ddc5d143934887a21b3661852bb1201396a4086f16"
+  "sourceDigest": "f245f1b37a198107d1229fd14a970ce4a4e99ace6b30f5169cdc7319e490dc74"
 }

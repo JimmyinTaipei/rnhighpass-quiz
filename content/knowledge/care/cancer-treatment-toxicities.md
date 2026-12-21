@@ -18,6 +18,9 @@ references:
     url: https://www.uptodate.com/contents/radiation-dermatitis
   - title: UpToDate：Tumor lysis syndrome. Prevention and treatment(2026)
     url: https://www.uptodate.com/contents/tumor-lysis-syndrome-prevention-and-treatment
+  - title: Tumor lysis syndrome review and Cairo-Bishop criteria (PMC4083673)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4083673/
+    note: 實驗室診斷切點與不常規鹼化尿液原則
   - title: UpToDate：Malignancy-related superior vena cava syndrome(2026)
     url: https://www.uptodate.com/contents/malignancy-related-superior-vena-cava-syndrome
   - title: UpToDate：Clinical features and diagnosis of neoplastic epidural spinal cord compression(2026)
@@ -85,7 +88,7 @@ references:
 
 #### 嗜中性白血球低下發燒（醫療急症） {#febrile-neutropenia}
 
-- 定義：**口溫單次 ≥ 38.3°C**，或 **≥ 38.0°C 持續 1 小時**；加上 **ANC < 500/μL**（或預期 48 小時內降到 < 500）
+- 定義：**口溫單次 ≥ 38.3°C**，或 **≥ 38.0°C 持續 1 小時**；加上 **ANC < 500/μL**（或預期 48 小時內降到 < 500）；計算公式：**ANC = WBC × (Band% + Seg%)**
 - 處置：立即通知醫師，**先抽血液培養**（周邊與導管各一套），**1 小時內**給**廣效抗生素**；**未確立致病菌前就先用廣效抗生素**（來源：[UpToDate](https://www.uptodate.com/contents/overview-of-neutropenic-fever-syndromes)；[ASCO／IDSA 2018](https://doi.org/10.1200/JCO.2017.77.6211)）
 - 監測生命徵象（敗血性休克）、尿量、意識
 - 病人衛教：**發燒不要自己吃退燒藥**，要**立即回院**；每天量體溫
@@ -170,7 +173,7 @@ references:
 
 :::
 
-- 意識不清、口腔有**擦不掉的白斑合併潰瘍與疼痛** → 與醫師討論 **xylocaine 加 nystatin** 處方
+- 意識不清、口腔有**擦不掉的白斑合併潰瘍與疼痛** → 與醫師討論 **xylocaine 加 nystatin** 處方；口乾可使用無糖口香糖刺激唾液維持濕潤，化療常引起味覺改變（對苦味較敏感）
 
 ::questions{ids="111-1_FA_034,109-2_FA_048,109-1_FA_055,106-2_FA_034,113-3_MS_006,111-2_MS_037,109-2_MS_043,112-3_MS_028"}
 
@@ -288,7 +291,7 @@ references:
 - **治療**：高血鉀依醫囑處理（**Kayexalate 用來降血鉀**，不是降血鈉），必要時**血液透析**。不需要預防性類固醇或抗組織胺
 
 :::note[鹼化尿液]
-舊教材的預防措施包括在輸液中加**碳酸氫鈉鹼化尿液**，國考也曾把它當成正確處置。UpToDate 現在**不建議常規鹼化尿液**：沒有證據改善預後，且可能促進磷酸鈣沉積（來源：[UpToDate：TLS](https://www.uptodate.com/contents/tumor-lysis-syndrome-prevention-and-treatment)）
+舊教材的預防措施包括在輸液中加**碳酸氫鈉鹼化尿液**，國考也曾把它當成正確處置。UpToDate 與現行實證現在**不建議常規鹼化尿液**：沒有證據改善預後，且可能促進磷酸鈣沉積（來源：[UpToDate：TLS](https://www.uptodate.com/contents/tumor-lysis-syndrome-prevention-and-treatment)、[PMC4083673](https://pmc.ncbi.nlm.nih.gov/articles/PMC4083673/)）
 :::
 
 ### 上腔靜脈症候群 {#svc-syndrome}

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 412,
-  "version": 1,
-  "revision": "rev-412-1",
+  "version": 2,
+  "revision": "rev-412-2",
   "status": "review",
   "intro": "412/intro.md",
   "sections": [
@@ -90,6 +90,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7550-3",
+          "source": "immunology-labs#complement-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -163,7 +170,6 @@
       ],
       "practiceIds": [
         "109-1_MS_045",
-        "110-1_MS_050",
         "115-3_MS_021"
       ],
       "extensions": []
@@ -203,6 +209,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7552-5",
+          "source": "immunology-labs#allergy-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -230,8 +243,7 @@
       ],
       "practiceIds": [
         "106-2_makeup_MS_048",
-        "112-1_MS_047",
-        "115-1_MS_002"
+        "112-1_MS_047"
       ],
       "extensions": []
     },
@@ -321,6 +333,13 @@
         {
           "readingItemId": "t-7555-4",
           "source": "hiv-aids#nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7555-5",
+          "source": "hiv-aids#occupational-exposure",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -432,11 +451,10 @@
       ],
       "practiceIds": [
         "112-1_MS_048",
-        "114-1_MS_031",
-        "112-1_MS_036"
+        "114-1_MS_031"
       ],
       "extensions": []
     }
   ],
-  "sourceDigest": "8e651318c6c4837de11b001385fd3bba2908ef1feb4650859eeff25b99348802"
+  "sourceDigest": "ea363e4042dc1c3edab052bfe92c118b77f07a3d7c404f7151ab3ef586992e6e"
 }

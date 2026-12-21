@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 416,
-  "version": 1,
-  "revision": "rev-416-1",
+  "version": 2,
+  "revision": "rev-416-2",
   "status": "review",
   "intro": "416/intro.md",
   "sections": [
@@ -122,7 +122,6 @@
       ],
       "practiceIds": [
         "105-1_MS_076",
-        "112-2_MS_077",
         "114-3_MS_046"
       ],
       "extensions": []
@@ -399,6 +398,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7599-5",
+          "source": "pain-management#who-principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7599-6",
+          "source": "pain-management#breakthrough",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -426,11 +439,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "111-2_OP_040"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "84a6188ff367c4f10cb8b099300ae01ff3cc359a8358dca0aff8338f1a4c603c"
+  "sourceDigest": "6322c643882a48371c2812c28da40c1b9f231cf31de1d7a911d423c1039a5f90"
 }

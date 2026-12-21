@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 419,
-  "version": 2,
-  "revision": "rev-419-2",
+  "version": 3,
+  "revision": "rev-419-3",
   "status": "review",
   "intro": "419/intro.md",
   "sections": [
@@ -128,6 +128,13 @@
           "readingItemId": "t-7628-15",
           "source": "pulmonary-function-test#core-indices",
           "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7628-16",
+          "source": "airway-clearance#suctioning",
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         }
@@ -399,11 +406,38 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-12",
+          "source": "asthma-drugs#overview",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-13",
+          "source": "asthma-drugs#beta2",
+          "includeChildren": true,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-14",
+          "source": "asthma-drugs#ics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7631-15",
+          "source": "asthma-drugs#ltra",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "115-1_PC_035",
-        "114-3_MS_031",
         "113-1_MS_033"
       ],
       "extensions": []
@@ -640,6 +674,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7634-15",
+          "source": "antituberculars#first-line",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -858,6 +899,27 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-10",
+          "source": "anticoagulants#vte-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-11",
+          "source": "anticoagulants#warfarin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7637-12",
+          "source": "anticoagulants#warfarin-food",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -978,6 +1040,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7639-11",
+          "source": "thoracentesis#procedure-nursing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -1043,11 +1112,17 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7640-8",
+          "source": "lung-cancer#positioning",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "115-2_MS_033",
-        "113-2_MS_031",
         "112-1_MS_051"
       ],
       "extensions": []
@@ -1112,5 +1187,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "0f8f6355d15ce2024fe671acd0a673070bef25f588938342bbfd1ba6c3bc77d4"
+  "sourceDigest": "362aa753d982e59142274413a3861a840ac7a2067ca5ec36a8d9efc5e537b987"
 }

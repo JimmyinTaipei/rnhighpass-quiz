@@ -18,7 +18,8 @@ reviewed: false
 updated: 2026-09-28
 references:
   - title: 衛生福利部疾病管制署：庫賈氏病(疾病介紹)
-    url: https://www.cdc.gov.tw/Disease/SubIndex/nF4Iyqv-feP6RE5rWPMtGw
+    url: https://www.cdc.gov.tw/Category/Page/O6gfySM2lQoDGMu_DrNYBg
+    note: 遺體應予以火化處理，火化溫度須達 1,000 ℃ 並持續 30 分鐘以上
   - title: OpenStax. Microbiology(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---

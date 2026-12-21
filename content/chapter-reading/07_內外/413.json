@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 413,
-  "version": 2,
-  "revision": "rev-413-2",
+  "version": 3,
+  "revision": "rev-413-3",
   "status": "review",
   "intro": "413/intro.md",
   "sections": [
@@ -29,6 +29,13 @@
         {
           "readingItemId": "t-7559-1",
           "source": "neoplasia#benign-vs-malignant",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7559-2",
+          "source": "antineoplastics#normal-tissue",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -113,7 +120,6 @@
         }
       ],
       "practiceIds": [
-        "106-2_MS_032",
         "108-1_MS_039",
         "113-2_MS_023"
       ],
@@ -151,8 +157,7 @@
       ],
       "practiceIds": [
         "112-1_MS_039",
-        "114-3_MS_022",
-        "111-1_MS_042"
+        "114-3_MS_022"
       ],
       "extensions": []
     },
@@ -181,7 +186,6 @@
       ],
       "practiceIds": [
         "108-2_MS_037",
-        "112-2_PC_044",
         "112-1_MS_037"
       ],
       "extensions": []
@@ -225,12 +229,18 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7564-4",
+          "source": "antineoplastics#vesicants",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "105-1_MS_043",
-        "108-2_MS_038",
-        "113-1_MS_024"
+        "108-2_MS_038"
       ],
       "extensions": []
     },
@@ -272,7 +282,6 @@
         }
       ],
       "practiceIds": [
-        "109-2_MS_039",
         "114-1_MS_021",
         "115-2_MS_022"
       ],
@@ -431,6 +440,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7569-5",
+          "source": "anc#reference-and-formula",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -533,6 +549,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7571-6",
+          "source": "cancer-treatment-toxicities#xerostomia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -587,12 +610,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "110-1_FA_035",
-        "111-2_MS_065"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "7f5affdcce2960d39f9d5ac5c4a06dcc91fb58d17deae935a75e90c7550323c5"
+  "sourceDigest": "202d9e88b4d467fee4fc7ea3676f77df4d07a6dabf7dd4a7bfe1f5deb524b143"
 }

@@ -22,8 +22,8 @@ references:
   - title: 華杏《實用兒科護理》兒童燒燙傷
     note: 僅作為撰寫參考；嬰兒九分法與 Lund-Browder 圖表
   - title: Cartotto R, et al. American Burn Association Clinical Practice Guidelines on Burn Shock Resuscitation. J Burn Care Res 2023
-    url: https://doi.org/10.1093/jbcr/irad125
-    note: 起始液量 2 mL/kg/%TBSA 與依尿量調整；只摘要建議方向，用自己的話寫
+    url: https://achpccg.com/wp-content/uploads/2024/02/Cartotto-et-al_2023_American-Burn-Association-CLinical-Practice-Guidelines-on-Burn-Shock-Resuscitation.pdf
+    note: 主要針對成人熱燒傷(≥ 20% TBSA)起始液量 2 mL/kg/%TBSA 與依尿量調整；兒童 3 mL＋維持液、電燒傷 4 mL 承襲 ABA/ABLS 傳統共識
   - title: American Red Cross Scientific Advisory Council. Burn Cooling Advisory (2019)
     url: https://www.redcross.org/content/dam/redcross/docs/Burn%20Cooling%E2%80%94ADVISORY.pdf
     note: 冷水(流動自來水)降溫至少 20 分鐘、不用冰、注意低體溫
@@ -164,7 +164,7 @@ references:
    3. 電解質：細胞破壞 → **高血鉀**；鈉隨水腫液流失 → 低血鈉
    4. 腎臟：灌流不足、肌球蛋白或血紅素阻塞腎小管 → 尿少、急性腎損傷（見 [[acute-kidney-injury]]）
    5. 腸胃：壓力性潰瘍（Curling 潰瘍）、腸蠕動減少
-   6. 代謝：之後進入**高代謝**，需要高熱量高蛋白（營養見 [[iv-therapy#burn-fluids]]）
+   6. 代謝與酸鹼：急性期**壓力荷爾蒙升高致壓力性高血糖**、**組織低灌流致代謝性酸中毒**；之後進入**高代謝**，需要高熱量高蛋白（營養見 [[iv-therapy#burn-fluids]]）
    7. 皮膚屏障喪失：**體溫過低**、**感染**（燒傷主要死因之一）
 - 回流期要注意體液過多與肺水腫
 
@@ -241,7 +241,7 @@ references:
 
 ### 傷口照護 {#wound-care}
 
-1. **清潔與擴創**：清除破裂水泡皮、壞死組織與焦痂；可用床上擦拭、淋浴或浸泡水療；嚴格無菌技術
+1. **清潔與擴創**：換藥前先**說明換藥方式與流程**以緩解預期性焦慮，並於**換藥前 20–30 分鐘依醫囑預先給予止痛藥**；清除破裂水泡皮、壞死組織與焦痂；可用床上擦拭、淋浴或浸泡水療；嚴格無菌技術
 2. **局部抗菌藥**：常用**磺胺嘧啶銀**（Silver sulfadiazine，注意白血球減少）、Mafenide（可穿透焦痂，但會造成代謝性酸中毒）、**0.5% 硝酸銀**（Silver nitrate，低張溶液會把傷口的鹽分吸出，易致**低血鈉**、低血鉀等電解質流失，不是高血鈉，要監測電解質；來源：[GPnotebook 硝酸銀副作用](https://gpnotebook.com/en-GB/pages/trauma-medicine/silver-nitrate-05percent-solution/side-effects)）；用藥見 [[fluoroquinolones-sulfonamides]]
 3. **開放法與包紮法**：開放法便於觀察但易失溫；包紮法保護傷口，敷料種類見 [[wound-dressings]]
 4. **生物性敷料**：異體皮、**豬皮**（異種）、羊膜，可暫時覆蓋清潔傷口、減痛、減少體液流失；只是**暫時**的，三度燒傷**最後仍要植皮**

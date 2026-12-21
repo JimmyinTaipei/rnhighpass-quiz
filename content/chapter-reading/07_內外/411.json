@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 411,
-  "version": 1,
-  "revision": "rev-411-1",
+  "version": 2,
+  "revision": "rev-411-2",
   "status": "review",
   "intro": "411/intro.md",
   "sections": [
@@ -55,10 +55,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "112-2_MS_035",
-        "106-2_makeup_FA_006"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -91,9 +88,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "112-1_PC_072"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -202,6 +197,13 @@
         {
           "readingItemId": "t-7543-5",
           "source": "dementia#assessment-tools",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7543-6",
+          "source": "dementia#adl-care",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -374,5 +376,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "893c1fe07d031028ce14b99afd6206f2eef3db4a07fe4bf8bebaa12076cce362"
+  "sourceDigest": "8262ea66b45a54c0ec421f30765bd0af23f4d10903e4b1820e5cc4155a0c5319"
 }

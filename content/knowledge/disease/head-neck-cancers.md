@@ -16,8 +16,9 @@ updated: 2026-09-27
 references:
   - title: 衛生福利部國民健康署：公布 112 年國人癌症登記資料分析結果(2026)
     url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4878&pid=19734
-  - title: 衛生福利部國民健康署：健康臺灣－114 年起擴大癌症篩檢(2024-12-24 發布)
-    url: https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4809&pid=18712
+  - title: 衛生福利部國民健康署：口腔癌篩檢（公費口腔黏膜檢查）
+    url: https://www.hpa.gov.tw/Pages/List.aspx?nodeid=191
+    note: 30 歲以上嚼檳榔（含已戒）或吸菸者、18–29 歲嚼檳榔原住民，每 2 年 1 次
   - title: IARC Monographs Volume 85. Betel-quid and Areca-nut Chewing(檳榔子為第一類致癌物)
     url: https://publications.iarc.who.int/103
   - title: National Cancer Institute. Nasopharyngeal Cancer Treatment (PDQ)；Laryngeal Cancer Treatment (PDQ)；Lip and Oral Cavity Cancer Treatment (PDQ)(美國政府著作，公領域)
@@ -82,7 +83,7 @@ references:
 
 ## 口腔癌 {#oral}
 
-- 台灣**男性**常見的癌症之一（112 年全體第 6 名），**30–60 歲青壯年**男性多，與**嚼檳榔**高度相關；**檳榔子本身就是第一類致癌物**，即使不加荖花、石灰也會致癌（來源：[IARC](https://publications.iarc.who.int/103)）
+- 台灣**男性**常見的癌症之一（112 年全體第 6 名），病理約 **90% 以上為鱗狀上皮細胞癌**，**30–60 歲青壯年**男性多，與**嚼檳榔**高度相關；**檳榔子本身就是第一類致癌物**，即使不加荖花、石灰也會致癌（來源：[IARC](https://publications.iarc.who.int/103)）
 - **癌前病變**：
   - **白斑**(leukoplakia)：擦不掉的白色斑塊，最常見的癌前病變
   - **紅斑**(erythroplakia)：紅色絨毛狀斑塊，**癌化機率最高**（大部分已有重度異生或癌）
@@ -156,7 +157,7 @@ references:
 
 ## 常見良性口腔疾病與齲齒預防 {#oral-benign-diseases}
 
-- **口腔炎(stomatitis)常見分類與表現**
+- **口腔炎(stomatitis)共通表現**：**疼痛、吞嚥困難、口腔黏膜紅腫或潰瘍（嚴重時出血）**；常見分類與表現如下：
    1. 單純疱疹性口炎：多由 HSV-1 引起，好發唇周與口腔黏膜，先有刺痛或灼熱感，再出現成群小水泡與淺潰瘍；照護以維持清潔、局部止痛、避免刺激性食物為主
    2. 念珠菌性口炎（鵝口瘡）：常見於免疫力低下、長期使用抗生素或吸入型類固醇後未漱口者，黏膜出現乳白色斑塊，刮除後易見出血點，可依醫囑使用 nystatin 含漱或塗抹
    3. 復發性口瘡（阿弗他潰瘍）：界線清楚的淺潰瘍，中央呈灰白色、周圍紅暈，疼痛明顯且不具傳染性，多與壓力、局部外傷或營養缺乏有關

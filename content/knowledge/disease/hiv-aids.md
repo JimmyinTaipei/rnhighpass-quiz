@@ -34,7 +34,11 @@ references:
   - title: UpToDate：Initial evaluation of adults with HIV(2026)
     url: https://www.uptodate.com/contents/initial-evaluation-of-adults-with-hiv
   - title: 衛生福利部疾病管制署《愛滋病防治工作手冊》參、個案通報及後續處理
-    url: https://www.cdc.gov.tw/uploads/files/79863cda-2e2b-4637-a6f8-95c8e685c03c.pdf
+    url: https://www.cdc.gov.tw/uploads/files/c1bd7351-97b5-47f9-8c31-4a799140b32a.pdf
+    note: 職業暴露舊版追蹤期程曾列 6 週、3 個月、6 個月
+  - title: 2025 US PHS Occupational HIV PEP Guidelines (PMC12616222)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12616222/
+    note: 72 小時內儘速啟動 PEP、服滿 28 天；第四代 Ag/Ab 追蹤基礎值、4–6 週、12 週
   - title: OpenStax. Microbiology; Medical-Surgical Nursing(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---

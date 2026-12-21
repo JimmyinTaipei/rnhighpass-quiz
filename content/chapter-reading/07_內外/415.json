@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 415,
-  "version": 1,
-  "revision": "rev-415-1",
+  "version": 2,
+  "revision": "rev-415-2",
   "status": "review",
   "intro": "415/intro.md",
   "sections": [
@@ -42,8 +42,7 @@
         }
       ],
       "practiceIds": [
-        "110-1_MS_080",
-        "115-2_MS_028"
+        "110-1_MS_080"
       ],
       "extensions": []
     },
@@ -79,6 +78,13 @@
         {
           "readingItemId": "t-7584-4",
           "source": "infection-control#protective-isolation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7584-5",
+          "source": "infection-control#chain-of-infection",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -246,6 +252,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7587-7",
+          "source": "prions#diseases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -402,5 +415,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "0526a2f5746972aecd914e6fc7fe200006d72d933fbd3631fb80255162cafec6"
+  "sourceDigest": "90f97da3463c12abc16201e1a24f2d1c4ec547fdb5bed03a3d988536feac37c2"
 }

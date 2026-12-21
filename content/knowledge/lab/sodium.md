@@ -29,6 +29,9 @@ references:
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11975258/table/t1/
   - title: Hyponatremia correction limits (PubMed 42824684)
     url: https://pubmed.ncbi.nlm.nih.gov/42824684/
+  - title: Hyponatremia and osmotic demyelination syndrome (PMC5407738)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5407738/
+    note: 歐美指引矯正上限（前 24 小時一般 ≤ 10 mmol/L，高風險 ≤ 8 mmol/L）
 ---
 
 鈉 (sodium) 是細胞外液最多的陽離子，負責決定滲透壓、體液容積與神經肌肉傳導；血鈉異常多反映水與鈉的比例失衡，判讀時須同步評估容積狀態與血漿、尿液滲透壓
@@ -102,7 +105,7 @@ references:
 
 - 慢性大於 48 小時腦已排出有機滲透適應，過快升鈉致腦細胞脫水萎縮、滲透性脫髓鞘（構音吞嚥障礙、四肢癱瘓、假性延髓、閉鎖症候群，常數天後出現）
 - 高風險族群：慢性嚴重（血鈉小於等於 105–120 mEq/L）、酒精、營養不良、低鉀、肝病
-- **分層矯正上限**（來源：[PubMed 42824684](https://pubmed.ncbi.nlm.nih.gov/42824684/)）：**一般上限 24 小時 10、48 小時 18 mEq/L（目標 4–8）；高風險上限 24 小時 8 mEq/L（目標 4–6）**
+- **分層矯正上限**（來源：[PubMed 42824684](https://pubmed.ncbi.nlm.nih.gov/42824684/)、[PMC5407738](https://pmc.ncbi.nlm.nih.gov/articles/PMC5407738/)）：**一般上限前 24 小時 ≤ 10 mmol/L（美國 10–12 mmol/L）、48 小時 ≤ 18 mmol/L（目標 4–8）；高風險上限 24 小時 ≤ 8 mmol/L（目標 4–6）**
 - 國考常見答案：24 小時內不超過 8～12 mEq/L（現行較保守，高風險不超過 8）
 - 高鈉慢性矯正：24 小時降幅不超過 8–10 mEq/L（待核對）以防腦水腫抽搐
 

@@ -29,9 +29,17 @@ references:
   - title: 衛生福利部疾病管制署：流感併發重症；新型A型流感(疾病介紹)
     url: https://www.cdc.gov.tw/Disease/SubIndex/x7jzGIMMuIeuLM5izvwg_g
   - title: 衛生福利部疾病管制署：新冠併發重症(疾病介紹)
-    url: https://www.cdc.gov.tw/Disease/SubIndex/N6XvFa1YP9CXYdB0kNSA9A
-  - title: 衛生福利部疾病管制署：嚴重急性呼吸道症候群；中東呼吸症候群冠狀病毒感染症(疾病介紹)
-    url: https://www.cdc.gov.tw/Disease/SubIndex/j5QtbRPVkmFMg9BwiGezZA
+    url: https://www.cdc.gov.tw/Category/Page/vleOMKqwuEbIMgqaTeXG8A
+    note: 2023-05-01 改列第四類、2024-09-01 更名為新冠併發重症
+  - title: 衛生福利部疾病管制署：新冠病毒治療指引
+    url: https://www.cdc.gov.tw/Category/Page/xCSwc5oznwcqunujPc-qmQ
+    note: nirmatrelvir/ritonavir 發病 5 天內給重症高風險者
+  - title: 衛生福利部疾病管制署：SARS 問答集
+    url: https://www.cdc.gov.tw/Category/QAPage/wrvE0ZD1Mdpv6yu1DdyeYQ
+    note: 第一類、24 小時通報、潛伏期 2–7 天（最長 10 天以上）
+  - title: 衛生福利部疾病管制署：新型 A 型流感核心教材／防治說明
+    url: https://www.cdc.gov.tw/Category/Page/x5SmlX6xXFAZ_GaK5Xdxdg
+    note: 第五類、24 小時通報、潛伏期上限與自主健康管理 10 天
   - title: "UpToDate：Seasonal influenza in nonpregnant adults: Treatment(2026)"
     url: https://www.uptodate.com/contents/seasonal-influenza-in-nonpregnant-adults-treatment
   - title: OpenStax. Microbiology(CC BY-NC-SA 4.0)
@@ -109,7 +117,7 @@ references:
 - 有套膜的正股 RNA 冠狀病毒，以棘蛋白結合細胞的 ACE2 受體
 - 經**飛沫**、**接觸**，在密閉空間也可經**微粒氣膠（空氣）**傳播；潛伏期 **1–14 天**（多數 5–6 天），**發病前 2 天**就可能具傳染力（疾管署）
 - 症狀：發燒、乾咳、倦怠、喉嚨痛、肌肉痛、**嗅覺或味覺喪失**；少數進展為肺炎、**急性呼吸窘迫症候群**、多重器官衰竭
-- 現行分類：COVID-19 **併發重症**為**第四類法定傳染病**（2023 年起）
+- 現行分類：COVID-19 併發重症於 2023 年 5 月 1 日改列**第四類法定傳染病**，**2024 年 9 月 1 日**起正式更名為「**新冠併發重症**」（疾管署）
 - 重症照護重點：
   - 避免使用**噴霧(nebulizer)**等產生氣膠的治療，改用定量噴霧劑加吸藥輔助器；產生氣膠的處置在負壓病室執行、人員戴 N95
   - 急性呼吸窘迫症候群：**俯臥姿勢**、**保守輸液**（體液負平衡）有助改善氧合；沒有休克不給大量輸液；必要時鎮靜與肌肉鬆弛劑配合呼吸器

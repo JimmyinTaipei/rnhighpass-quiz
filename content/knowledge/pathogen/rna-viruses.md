@@ -40,7 +40,8 @@ reviewed: false
 updated: 2026-09-28
 references:
   - title: 衛生福利部疾病管制署《疑似狂犬病或麗沙病毒感染動物抓咬傷臨床處置指引》(2019-01)
-    note: 使用者提供之 PDF
+    url: https://www.cdc.gov.tw/uploads/files/201809/a4ed70e4-d52c-4d00-9979-888cf560e935.pdf
+    note: 肥皂與大量流動清水沖洗至少 15 分鐘、家犬貓觀察 10 天、WHO I/II/III 級處置
   - title: 衛生福利部疾病管制署：病毒性腸胃炎(疾病介紹)
     url: https://www.cdc.gov.tw/Disease/SubIndex/j1rqZjBCeR9vtCRUHefN3g
   - title: 衛生福利部疾病管制署：狂犬病(疾病介紹)

@@ -18,6 +18,9 @@ summary: |
 references:
   - title: Teasdale G, Jennett B. Assessment of coma and impaired consciousness. A practical scale. Lancet 1974;2:81–84
     url: https://doi.org/10.1016/S0140-6736(74)91639-0
+  - title: GCS ≤ 8 airway protection in severe TBI (PubMed 39150325)
+    url: https://pubmed.ncbi.nlm.nih.gov/39150325/
+    note: 確認 GCS ≤ 8 作為重度腦傷與氣道保護插管警戒門檻
   - title: OpenStax. Medical-Surgical Nursing，Neurologic Assessment(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -31,7 +34,7 @@ references:
 - 瞳孔：大小、形狀、**對光反射**、兩側是否相等；**單側瞳孔放大、對光變慢**是天幕疝脫的警訊
 - 肌力 0–5 分：**1 分只有肌肉收縮、2 分去除重力可動、3 分可抗重力**
 - 病理反射：**Babinski**（腳趾背屈、扇開）與 **Hoffmann**（彈中指、拇指屈曲）代表**上運動神經元**病變
-- 腦膜刺激徵象：**頸部僵硬、Kernig、Brudzinski**；小腦：**Romberg**、走直線、指鼻試驗
+- 腦膜刺激徵象：**頸部僵硬、Kernig、Brudzinski**；小腦：走直線、指鼻試驗（註：**Romberg 陽性**反映**本體感覺／脊髓後柱**或前庭病變，小腦病變則睜眼與閉眼皆站不穩；傳統國考常併列於小腦評估）
 - 檢查：**EEG** 看電氣活動（癲癇）、**PET** 看代謝、**誘發電位**看感覺傳導路徑與腦幹；腦血管攝影後**患肢伸直臥床**、觀察足背脈搏
 
 ### 國考常考點 {#exam-points}
@@ -47,7 +50,7 @@ references:
 - **頭眼反射**：快速轉頭，眼球往**反方向**移動是正常；眼球**跟著頭同方向**轉代表腦幹受損；懷疑**頸椎損傷不可做**
 - 腦幹功能評估：瞳孔對光、角膜、作嘔、頭眼反射；**肱二頭肌反射、腹部反射、肛門反射不是**
 - **Hoffmann 反射**：彈病人中指遠端 → 拇指屈曲
-- 小腦病變：Romberg 陽性、無法腳跟對腳尖走直線、無法單腳站；**Brudzinski 是腦膜刺激徵象**，與小腦無關
+- 小腦與平衡評估：無法腳跟對腳尖走直線、無法單腳站（嚴格神經學中 **Romberg 陽性**〔睜眼穩、閉眼傾倒〕反映**本體感覺／脊髓後柱**或前庭病變，小腦病變則是睜眼與閉眼皆不穩；傳統國考常將 Romberg 列為小腦評估）；**Brudzinski 是腦膜刺激徵象**，與小腦無關
 - 肌力 **1 分 = trace**（微弱，有收縮但關節不動）；**poor（2 分）適合協助性主動運動**
 - **EEG 不能診斷腦腫瘤**；檢查前洗頭，檢查後黏膠可用丙酮清除
 - **PET** 測**腦部代謝活動**（血流灌流是 SPECT）；不是侵入性檢查，也不是頭部外傷最常用的檢查（那是 CT）

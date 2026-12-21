@@ -17,7 +17,8 @@ summary: |
   護理：床頭抬高 30 度、頭頸正中、避免用力與憋氣、活動分散進行、避免低張溶液；mannitol 快速滴注、慢慢減量。
 references:
   - title: Carney N, et al. Guidelines for the Management of Severe Traumatic Brain Injury, Fourth Edition(Brain Trauma Foundation). Neurosurgery 2017;80:6–15
-    url: https://doi.org/10.1227/NEU.0000000000001432
+    url: https://pubmed.ncbi.nlm.nih.gov/27654000/
+    note: DOI 10.1227/NEU.0000000000001432；ICP > 22 mmHg 開始治療、目標 CPP 60–70 mmHg
   - title: OpenStax. Medical-Surgical Nursing，Increased Intracranial Pressure(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -48,7 +49,7 @@ references:
 - 優先護理問題：**顱內調適能力降低**
 - 護理：**床頭抬高 30 度**、頭頸正中；**不要**把抽痰、翻身拍背、擦澡**集中一次做**；不可 Valsalva 排便；不鼓勵大量喝水；不可垂頭仰臥
 - 頭部手術後維持灌流：限制液體約 1,500–2,000 mL、頭抬高 30 度、避免用力咳嗽（考題答案）
-- 腦脊髓液**鼻漏**：**不可擤鼻涕**；Dilantin 可預防外傷後抽搐；嚴重者可用巴比妥酸鹽
+- 腦脊髓液**鼻漏**：**不可擤鼻涕**；Dilantin（學名 phenytoin）可預防外傷後抽搐（BTF 第 4 版僅建議預防早期 7 天內外傷後抽搐）；嚴重者可用巴比妥酸鹽
 - **不適合低張溶液**：0.45% NaCl 會加重腦水腫；0.45% NaCl 適用於脫水、0.33% 適用於尿崩症，**都不適用顱內壓過高**；考題中 D5 1/2S 是「輕微高張」可以用
 - **Mannitol**：高張利尿劑，**快速滴注**（不是緩慢推注，也不是兒童全速輸注）；使用前注意**血壓不宜太低**；改善後**慢慢減量**，突然停藥會**回躍**；要注意體液電解質（不是血糖）
 - 類固醇可治療**腦瘤**引起的**血管性腦水腫**，要監測**血糖**、不可驟停；巴比妥酸鹽降低腦代謝（類固醇副作用見 [[corticosteroids#adverse-effects]]）；**不是每個顱內壓升高病人都要用抗痙攣藥**

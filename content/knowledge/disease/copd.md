@@ -23,7 +23,11 @@ references:
   - title: Global Initiative for Chronic Obstructive Lung Disease(GOLD). Global Strategy for the Diagnosis, Management, and Prevention of COPD, 2026 Report(v1.3, 2025-12-08)
     url: https://goldcopd.org/2026-gold-report-and-pocket-guide/
   - title: BTS Guideline for oxygen use in adults in healthcare and emergency settings(Thorax 2017)
-    url: https://www.brit-thoracic.org.uk/clinical-resources/guidelines/emergency-oxygen/
+    url: https://pubmed.ncbi.nlm.nih.gov/28507176/
+    note: CO₂ 滯留風險者目標 SpO₂ 88–92%
+  - title: Long-Term Oxygen Therapy for 24 or 15 Hours per Day (REDOX, NEJM 2024)
+    url: https://pubmed.ncbi.nlm.nih.gov/39254466/
+    note: 證實每日 24 小時氧療不優於 15 小時
   - title: Marino PL. The ICU Book, 5th ed(Wolters Kluwer 2025)，Asthma and COPD in the ICU 一章
     note: 只參考
   - title: OpenStax. Medical-Surgical Nursing，11.3 Bronchiectasis、11.5 COPD、11.9 Cystic Fibrosis(CC BY-NC-SA 4.0)
