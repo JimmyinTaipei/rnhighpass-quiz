@@ -2,10 +2,9 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 443,
-  "version": 1,
-  "revision": "rev-443-1",
+  "version": 2,
+  "revision": "rev-443-2",
   "status": "review",
-  "sourceDigest": "1531b0db0744c6d42c2c7ae05b388356172fcf630924bc399d942de608a8ad6f",
   "intro": "443/intro.md",
   "sections": [
     {
@@ -160,8 +159,7 @@
       ],
       "practiceIds": [
         "105-1_OP_029",
-        "106-2_OP_011",
-        "113-2_OP_038"
+        "106-2_OP_011"
       ],
       "extensions": []
     },
@@ -346,6 +344,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8009-6",
+          "source": "perinatal-infections#group-b-streptococcus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -403,6 +408,13 @@
         {
           "readingItemId": "t-8011-3",
           "source": "neonatal-disorders#phototherapy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8011-4",
+          "source": "neonatal-disorders#jaundice-types",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -486,5 +498,6 @@
       "practiceIds": [],
       "extensions": []
     }
-  ]
+  ],
+  "sourceDigest": "eb02c3d698b98b1eb06a608c91c092408f504ac79271e68a0cdcba4bfd9c2d30"
 }

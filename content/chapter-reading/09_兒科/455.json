@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 455,
-  "version": 1,
-  "revision": "rev-455-1",
+  "version": 2,
+  "revision": "rev-455-2",
   "status": "review",
   "sections": [
     {
@@ -173,8 +173,7 @@
         }
       ],
       "practiceIds": [
-        "111-1_OP_069",
-        "112-1_OP_070"
+        "111-1_OP_069"
       ],
       "extensions": []
     },
@@ -285,5 +284,5 @@
     }
   ],
   "intro": "455/intro.md",
-  "sourceDigest": "feefcbb093a19a39ccdc1a270dd0b7356cb5f6e55c3edf2820b02b5848a1a635"
+  "sourceDigest": "e143b262c44fe18141586894f3e4ae35985890517e93051800379b3a698092a8"
 }

@@ -208,10 +208,10 @@ references:
 - **腎臟發育三階段**
    1. **前腎**(pronephros)：約胚胎第 4 週出現，無排泄功能且迅速退化
    2. **中腎**(mesonephros)：短暫具排泄功能；男性中腎管(Wolffian duct)日後分化為附睪、輸精管與儲精囊，女性則退化
-   3. **後腎**(metanephros)：約第 5 週形成，成為**永久性腎臟**；腎臟自骨盆腔逐漸**向上遷移**並旋轉至腰部位置，約第 9–12 週開始製造尿液排入羊水
+   3. **後腎**(metanephros)：約第 5 週形成，成為**永久性腎臟**；腎臟自骨盆腔逐漸**向上遷移**並旋轉至腰部位置，約第 9–12 週開始製造尿液排入羊水（來源：[NCBI Bookshelf: Embryology, Kidney](https://www.ncbi.nlm.nih.gov/books/NBK559309/)）
 - **內外生殖器官分化**
    1. 男性 Y 染色體的 **SRY 基因**促使睪丸分泌睪固酮與抗穆勒氏管荷爾蒙(AMH)，保留中腎管並使副中腎管(Müllerian duct)退化
    2. 女性無 SRY 基因與 AMH，**副中腎管**自然發育為輸卵管、子宮與陰道上段
-   3. 外生殖器：男性需二氫睪固酮(DHT)促使尿道皺摺於中線融合（未融合則成 [[#hypospadias|尿道下裂]]）；睪丸於胎兒 **7–8 個月**開始經腹股溝管下降、**8–9 個月**進入陰囊（未下降即 [[#cryptorchidism|隱睪症]]）
+   3. 外生殖器：男性需二氫睪固酮(DHT)促使尿道皺摺於中線融合（未融合則成 [[#hypospadias|尿道下裂]]）；睪丸於胎兒 **7–8 個月**開始經腹股溝管下降、**8–9 個月**進入陰囊（約妊娠第 26 週起進入腹股溝陰囊下降期，多於足月出生前降至陰囊；未下降即 [[#cryptorchidism|隱睪症]]；來源：[NCBI Bookshelf: Embryology, Testicular Descent](https://www.ncbi.nlm.nih.gov/books/NBK557763/)）
 
 ## 綜合考題 {#questions}

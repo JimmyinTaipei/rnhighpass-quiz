@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 458,
-  "version": 1,
-  "revision": "rev-458-1",
+  "version": 2,
+  "revision": "rev-458-2",
   "status": "review",
   "sections": [
     {
@@ -31,10 +31,23 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8151-2",
+          "source": "anc#reference-and-formula",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8151-3",
+          "source": "anc#grading",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
-        "111-2_OP_071",
         "114-2_OP_044",
         "115-1_OP_043"
       ],
@@ -72,8 +85,7 @@
       ],
       "practiceIds": [
         "106-1_OP_071",
-        "109-2_OP_071",
-        "112-2_OP_070"
+        "109-2_OP_071"
       ],
       "extensions": []
     },
@@ -176,6 +188,27 @@
         {
           "readingItemId": "t-8155-4",
           "source": "pediatric-cancers#brain-postop",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8155-5",
+          "source": "leukemia#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8155-6",
+          "source": "leukemia#diagnosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8155-7",
+          "source": "leukemia#prognosis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -304,12 +337,12 @@
       ],
       "practiceIds": [
         "105-2_OP_067",
-        "109-2_OP_068",
+        "105-2_OP_068",
         "108-1_OP_073"
       ],
       "extensions": []
     }
   ],
   "intro": "458/intro.md",
-  "sourceDigest": "c17bb766409bdbc8d002a0c64fcd01cbab7a9960d1d0a4fe7f4af2ee74c8ebc7"
+  "sourceDigest": "ffe9632b587a40b06bb2f418bf66e4aa5bbce8b1fbe8ea048a5afbbc08684abf"
 }

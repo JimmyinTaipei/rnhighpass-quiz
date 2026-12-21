@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 454,
-  "version": 1,
-  "revision": "rev-454-1",
+  "version": 2,
+  "revision": "rev-454-2",
   "status": "review",
   "sections": [
     {
@@ -413,9 +413,7 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "107-2_OP_064"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -490,5 +488,5 @@
     }
   ],
   "intro": "454/intro.md",
-  "sourceDigest": "fd4104199adafecf6ccc2b84ff7bb6559cb940ed8a53f1748d2fbf6c44361b4c"
+  "sourceDigest": "2a8b3a51eda9e77554a170a7b91a5c86e495f246215a9501b1d5270ade8eed35"
 }

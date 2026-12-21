@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 457,
-  "version": 1,
-  "revision": "rev-457-1",
+  "version": 2,
+  "revision": "rev-457-2",
   "status": "review",
   "sections": [
     {
@@ -96,6 +96,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8142-5",
+          "source": "depressive-disorder#youth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -137,7 +144,6 @@
       ],
       "practiceIds": [
         "108-2_PC_030",
-        "112-2_PC_030",
         "114-1_PC_044"
       ],
       "extensions": []
@@ -364,8 +370,30 @@
       "order": 1,
       "natural_key": "綜合題型>綜合題型",
       "title": "綜合題型",
-      "coverage": "practice-only",
-      "items": [],
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-8150-1",
+          "source": "child-adolescent-mental-health#principles",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8150-2",
+          "source": "child-adolescent-mental-health#chronic-illness",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8150-3",
+          "source": "chronically-ill-children#developmental-impact",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
       "practiceIds": [
         "106-1_PC_031",
         "114-1_OP_031",
@@ -375,5 +403,5 @@
     }
   ],
   "intro": "457/intro.md",
-  "sourceDigest": "353dddf6b0b7f6a7e57cdce8b7ae12e2a11e6933993c390b5728e77aafb486bc"
+  "sourceDigest": "babb29c8abfd0d485e09c5abf89ea675e5e54bf453f901ce521d720e83b420b2"
 }
