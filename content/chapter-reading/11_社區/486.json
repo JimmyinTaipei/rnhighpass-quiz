@@ -2,9 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 486,
-  "version": 1,
-  "revision": "rev-486-1",
+  "version": 2,
+  "revision": "rev-486-2",
   "status": "review",
+  "intro": "486/intro.md",
   "sections": [
     {
       "key": "t-6457",
@@ -102,6 +103,13 @@
         {
           "readingItemId": "t-8532-2",
           "source": "environmental-food-hygiene#housing-conditions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8532-3",
+          "source": "environmental-food-hygiene#school-environment",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -373,5 +381,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "3ac75014222fc4522be4832514762a4e86b9092f90dafd58d32f81df56bf76c0"
+  "sourceDigest": "d627f6567e7585027373edb605cfbd9c3cd4e5f285fff12aefb51c648b9646b8"
 }

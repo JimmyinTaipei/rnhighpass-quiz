@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 474,
-  "version": 1,
-  "revision": "rev-474-1",
+  "version": 2,
+  "revision": "rev-474-2",
   "status": "review",
-  "sourceDigest": "837c0b5ac88f7288118150d7bc86e76285c5d88da963fd2cf1bab4b3eadf6a09",
+  "sourceDigest": "4a6761a0e830c93285c15e3cb1377e75937c4d197b586a1c0ad266a8000ec9c6",
   "intro": "474/intro.md",
   "sections": [
     {
@@ -338,9 +338,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "107-1_PC_055"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ]
