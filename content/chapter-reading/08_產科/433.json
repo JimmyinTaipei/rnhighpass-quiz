@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 433,
+  "version": 1,
+  "revision": "rev-433-1",
+  "status": "review",
+  "sourceDigest": "32915912c1080ceddd2f10932b564fb12f19b2882e1da5bdf3369dea156bd161",
+  "intro": "433/intro.md",
+  "sections": [
+    {
+      "key": "t-6200",
+      "parent": null,
+      "order": 1,
+      "natural_key": "影響分娩的因素",
+      "title": "影響分娩的因素",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7815",
+      "parent": "t-6200",
+      "order": 1,
+      "natural_key": "影響分娩的因素>產道（骨性骨盆構造、假骨盆與真骨盆、利於分娩的骨盆類型）",
+      "title": "產道（骨性骨盆構造、假骨盆與真骨盆、利於分娩的骨盆類型）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7815-1",
+          "source": "labor-process#passage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-2_OP_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7816",
+      "parent": "t-6200",
+      "order": 2,
+      "natural_key": "影響分娩的因素>娩出物（胎頭、胎勢、胎兒軸位、先露部位、胎產式、胎位）",
+      "title": "娩出物（胎頭、胎勢、胎兒軸位、先露部位、胎產式、胎位）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7816-1",
+          "source": "labor-process#fetal-skull",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7816-2",
+          "source": "labor-process#fetal-position-terms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_014",
+        "109-2_OP_015",
+        "110-2_OP_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7818",
+      "parent": "t-6200",
+      "order": 3,
+      "natural_key": "影響分娩的因素>分娩力量（子宮收縮力、子宮收縮與陣痛的名稱、腹壓）",
+      "title": "分娩力量（子宮收縮力、子宮收縮與陣痛的名稱、腹壓）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7818-1",
+          "source": "labor-process#powers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_012",
+        "109-2_OP_011",
+        "110-1_OP_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7817",
+      "parent": "t-6200",
+      "order": 4,
+      "natural_key": "影響分娩的因素>產婦姿勢",
+      "title": "產婦姿勢",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7817-1",
+          "source": "labor-process#position-psyche",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7819",
+      "parent": "t-6200",
+      "order": 5,
+      "natural_key": "影響分娩的因素>精神層面",
+      "title": "精神層面",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7819-1",
+          "source": "labor-process#position-psyche",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7817-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6202",
+      "parent": null,
+      "order": 2,
+      "natural_key": "分娩開始與產兆",
+      "title": "分娩開始與產兆",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7823",
+      "parent": "t-6202",
+      "order": 1,
+      "natural_key": "分娩開始與產兆>促使分娩開始的學說",
+      "title": "促使分娩開始的學說",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7823-1",
+          "source": "labor-process#labor-onset-theories",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7822",
+      "parent": "t-6202",
+      "order": 2,
+      "natural_key": "分娩開始與產兆>產兆（假陣痛、腹輕感、現血、子宮頸變化、胎膜破裂、體重減輕）",
+      "title": "產兆（假陣痛、腹輕感、現血、子宮頸變化、胎膜破裂、體重減輕）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7822-1",
+          "source": "labor-process#premonitory-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7822-2",
+          "source": "labor-process#true-false-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7822-3",
+          "source": "labor-process#rupture-tests",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_013",
+        "112-3_OP_008",
+        "113-2_OP_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6199",
+      "parent": null,
+      "order": 3,
+      "natural_key": "分娩機轉（胎兒位置改變）",
+      "title": "分娩機轉（胎兒位置改變）",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7814",
+      "parent": "t-6199",
+      "order": 1,
+      "natural_key": "分娩機轉（胎兒位置改變）>分娩機轉（胎兒位置改變）",
+      "title": "分娩機轉（胎兒位置改變）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7814-1",
+          "source": "labor-process#cardinal-movements",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_016",
+        "111-2_OP_014",
+        "115-3_OP_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6203",
+      "parent": null,
+      "order": 4,
+      "natural_key": "分娩與娩出階段",
+      "title": "分娩與娩出階段",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7825",
+      "parent": "t-6203",
+      "order": 1,
+      "natural_key": "分娩與娩出階段>第一產程",
+      "title": "第一產程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7825-1",
+          "source": "labor-process#stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7825-2",
+          "source": "labor-process#first-stage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_015",
+        "114-2_OP_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7824",
+      "parent": "t-6203",
+      "order": 2,
+      "natural_key": "分娩與娩出階段>第二產程",
+      "title": "第二產程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7824-1",
+          "source": "labor-process#second-stage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_OP_008",
+        "114-2_OP_022",
+        "115-1_OP_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7826",
+      "parent": "t-6203",
+      "order": 3,
+      "natural_key": "分娩與娩出階段>第三產程",
+      "title": "第三產程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7826-1",
+          "source": "labor-process#third-stage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7826-2",
+          "source": "labor-process#fourth-stage",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_OP_012"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6201",
+      "parent": null,
+      "order": 5,
+      "natural_key": "母體與胎兒對分娩的反應",
+      "title": "母體與胎兒對分娩的反應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7820",
+      "parent": "t-6201",
+      "order": 1,
+      "natural_key": "母體與胎兒對分娩的反應>母體各系統對分娩的反應",
+      "title": "母體各系統對分娩的反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7820-1",
+          "source": "labor-process#responses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7821",
+      "parent": "t-6201",
+      "order": 2,
+      "natural_key": "母體與胎兒對分娩的反應>胎兒對分娩的反應",
+      "title": "胎兒對分娩的反應",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7821-1",
+          "source": "labor-process#responses",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7820-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

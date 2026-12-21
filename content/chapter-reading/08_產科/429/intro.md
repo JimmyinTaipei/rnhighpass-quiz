@@ -1,0 +1,5 @@
+- {{female-reproductive-system#summary|外生殖器由前往後：}}
+- {{female-reproductive-system#summary|月經週期：}}
+- {{fertilization-embryology#summary|受精最常在}}
+- {{fertilization-embryology#summary|胚胎期（受精後第 3–8 週）}}
+- {{family-planning#summary|選擇避孕法要考慮：}}

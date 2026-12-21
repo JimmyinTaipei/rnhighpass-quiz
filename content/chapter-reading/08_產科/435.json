@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 435,
+  "version": 1,
+  "revision": "rev-435-1",
+  "status": "review",
+  "intro": "435/intro.md",
+  "sections": [
+    {
+      "key": "t-6207",
+      "parent": null,
+      "order": 1,
+      "natural_key": "產後的生理調適",
+      "title": "產後的生理調適",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7840",
+      "parent": "t-6207",
+      "order": 1,
+      "natural_key": "產後的生理調適>子宮的復舊與惡露",
+      "title": "子宮的復舊與惡露",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7840-1",
+          "source": "postpartum-adaptation#fundus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7840-2",
+          "source": "postpartum-adaptation#endometrium",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7840-3",
+          "source": "postpartum-adaptation#afterpains",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7840-4",
+          "source": "postpartum-adaptation#lochia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_010",
+        "108-1_OP_023",
+        "107-1_OP_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7842",
+      "parent": "t-6207",
+      "order": 2,
+      "natural_key": "產後的生理調適>子宮頸、陰道、會陰的變化",
+      "title": "子宮頸、陰道、會陰的變化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7842-1",
+          "source": "postpartum-adaptation#cervix-vagina-perineum",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_035",
+        "114-3_OP_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7843",
+      "parent": "t-6207",
+      "order": 3,
+      "natural_key": "產後的生理調適>排卵和月經的再現",
+      "title": "排卵和月經的再現",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7843-1",
+          "source": "postpartum-adaptation#ovulation-menstruation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_026",
+        "110-2_OP_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7839",
+      "parent": "t-6207",
+      "order": 4,
+      "natural_key": "產後的生理調適>生命徵象與循環的變化",
+      "title": "生命徵象與循環的變化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7839-1",
+          "source": "postpartum-adaptation#cardiovascular-blood",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_023",
+        "110-2_OP_018",
+        "111-2_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7841",
+      "parent": "t-6207",
+      "order": 5,
+      "natural_key": "產後的生理調適>消化系統與泌尿系統的變化",
+      "title": "消化系統與泌尿系統的變化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7841-1",
+          "source": "postpartum-adaptation#urinary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7841-2",
+          "source": "postpartum-adaptation#gi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_021",
+        "109-1_OP_023",
+        "112-1_OP_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7844",
+      "parent": "t-6207",
+      "order": 6,
+      "natural_key": "產後的生理調適>體重減輕、產後出汗與產後寒顫",
+      "title": "體重減輕、產後出汗與產後寒顫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7844-1",
+          "source": "postpartum-adaptation#skin-muscle-weight",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7838",
+      "parent": "t-6207",
+      "order": 7,
+      "natural_key": "產後的生理調適>泌乳生理",
+      "title": "泌乳生理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7838-1",
+          "source": "postpartum-adaptation#lactation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_024",
+        "111-2_OP_022",
+        "105-1_BM_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6208",
+      "parent": null,
+      "order": 2,
+      "natural_key": "產後評估",
+      "title": "產後評估",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7845",
+      "parent": "t-6208",
+      "order": 1,
+      "natural_key": "產後評估>產後評估",
+      "title": "產後評估",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7845-1",
+          "source": "postpartum-care#assessment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7845-2",
+          "source": "postpartum-care#vital-signs-ambulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_021",
+        "107-1_OP_022",
+        "111-1_OP_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6209",
+      "parent": null,
+      "order": 3,
+      "natural_key": "產後護理措施",
+      "title": "產後護理措施",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7852",
+      "parent": "t-6209",
+      "order": 1,
+      "natural_key": "產後護理措施>子宮護理",
+      "title": "子宮護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7852-1",
+          "source": "postpartum-care#uterine-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7852-2",
+          "source": "postpartum-care#afterpain-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_020",
+        "109-2_OP_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7851",
+      "parent": "t-6209",
+      "order": 2,
+      "natural_key": "產後護理措施>會陰護理",
+      "title": "會陰護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7851-1",
+          "source": "postpartum-care#perineal-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_021",
+        "107-2_OP_025",
+        "110-1_OP_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7848",
+      "parent": "t-6209",
+      "order": 3,
+      "natural_key": "產後護理措施>排泄",
+      "title": "排泄",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7848-1",
+          "source": "postpartum-care#voiding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7848-2",
+          "source": "postpartum-care#bowel",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_024",
+        "106-1_OP_021",
+        "106-2_makeup_OP_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7849",
+      "parent": "t-6209",
+      "order": 4,
+      "natural_key": "產後護理措施>營養與休息",
+      "title": "營養與休息",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7849-1",
+          "source": "postpartum-care#nutrition-rest",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_019",
+        "107-2_OP_023",
+        "112-2_OP_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7850",
+      "parent": "t-6209",
+      "order": 5,
+      "natural_key": "產後護理措施>產後運動",
+      "title": "產後運動",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7850-1",
+          "source": "postpartum-care#exercise",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_024",
+        "108-2_OP_030",
+        "114-2_OP_014"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7846",
+      "parent": "t-6209",
+      "order": 6,
+      "natural_key": "產後護理措施>餵奶（不同階段的母乳、母乳哺餵、母乳哺餵常見問題及處理、母乳哺餵禁忌、配方奶）",
+      "title": "餵奶（不同階段的母乳、母乳哺餵、母乳哺餵常見問題及處理、母乳哺餵禁忌、配方奶）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7846-1",
+          "source": "breastfeeding#milk-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-2",
+          "source": "breastfeeding#nutrients",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-3",
+          "source": "breastfeeding#position-latch",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-4",
+          "source": "breastfeeding#adequate-intake",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-5",
+          "source": "breastfeeding#engorgement",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-6",
+          "source": "breastfeeding#nipple-problems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7846-7",
+          "source": "breastfeeding#contraindications-formula",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_018",
+        "105-2_OP_024",
+        "106-1_OP_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7853",
+      "parent": "t-6209",
+      "order": 7,
+      "natural_key": "產後護理措施>坐月子",
+      "title": "坐月子",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7853-1",
+          "source": "postpartum-care#doing-the-month",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_020",
+        "106-1_OP_001"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7854",
+      "parent": "t-6209",
+      "order": 8,
+      "natural_key": "產後護理措施>剖腹產護理",
+      "title": "剖腹產護理",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7854-1",
+          "source": "postpartum-care#cesarean-care",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_OP_020",
+        "107-1_OP_021",
+        "108-1_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7847",
+      "parent": "t-6209",
+      "order": 9,
+      "natural_key": "產後護理措施>產後性生活與避孕",
+      "title": "產後性生活與避孕",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7847-1",
+          "source": "postpartum-care#sexuality-contraception",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_020",
+        "106-2_OP_022",
+        "105-1_OP_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6210",
+      "parent": null,
+      "order": 4,
+      "natural_key": "產後心理調適",
+      "title": "產後心理調適",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7856",
+      "parent": "t-6210",
+      "order": 1,
+      "natural_key": "產後心理調適>產後心理轉變過程（接受期、掌握期、放手期）",
+      "title": "產後心理轉變過程（接受期、掌握期、放手期）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7856-1",
+          "source": "postpartum-psychosocial-adaptation#rubin-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_026",
+        "106-1_OP_024",
+        "112-1_OP_027"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7855",
+      "parent": "t-6210",
+      "order": 2,
+      "natural_key": "產後心理調適>母性角色獲得與親子依附",
+      "title": "母性角色獲得與親子依附",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7855-1",
+          "source": "postpartum-psychosocial-adaptation#maternal-role",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7855-2",
+          "source": "postpartum-psychosocial-adaptation#attachment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7855-3",
+          "source": "postpartum-psychosocial-adaptation#rooming-in",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_025",
+        "106-1_OP_029",
+        "106-2_OP_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7857",
+      "parent": "t-6210",
+      "order": 3,
+      "natural_key": "產後心理調適>手足競爭與適應",
+      "title": "手足競爭與適應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7857-1",
+          "source": "postpartum-psychosocial-adaptation#siblings-family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_OP_025"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "ab364678b6fa04b54f6a6c7d3b6856daaa60124bc82a9a9c86a4274b4a3d600b"
+}

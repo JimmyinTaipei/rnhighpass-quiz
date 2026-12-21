@@ -1,0 +1,5 @@
+- {{labor-complications#summary|低張性宮縮}}
+- {{labor-complications#summary|高張性宮縮}}
+- {{labor-complications#summary|肩難產：}}
+- {{labor-complications#summary|臍帶脫垂：}}
+- {{labor-complications#summary|Bishop 分數：}}

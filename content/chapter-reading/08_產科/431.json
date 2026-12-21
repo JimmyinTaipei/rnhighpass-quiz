@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 431,
+  "version": 1,
+  "revision": "rev-431-1",
+  "status": "review",
+  "sourceDigest": "415fb0ebf83e6f09a9a322bae2d46d6d7ab02f68d45c84a6d8813e4eb512929e",
+  "intro": "431/intro.md",
+  "sections": [
+    {
+      "key": "t-6191",
+      "parent": null,
+      "order": 1,
+      "natural_key": "懷孕時生理變化",
+      "title": "懷孕時生理變化",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7786",
+      "parent": "t-6191",
+      "order": 1,
+      "natural_key": "懷孕時生理變化>生殖系統",
+      "title": "生殖系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7786-1",
+          "source": "maternal-adaptation#reproductive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_005",
+        "109-1_OP_007",
+        "111-2_OP_013"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7793",
+      "parent": "t-6191",
+      "order": 2,
+      "natural_key": "懷孕時生理變化>乳房",
+      "title": "乳房",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7793-1",
+          "source": "maternal-adaptation#reproductive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7786-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7785",
+      "parent": "t-6191",
+      "order": 3,
+      "natural_key": "懷孕時生理變化>心血管系統",
+      "title": "心血管系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7785-1",
+          "source": "maternal-adaptation#cardiovascular",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_010",
+        "111-2_OP_008",
+        "113-1_OP_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7794",
+      "parent": "t-6191",
+      "order": 4,
+      "natural_key": "懷孕時生理變化>呼吸系統",
+      "title": "呼吸系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7794-1",
+          "source": "maternal-adaptation#other-systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7789",
+      "parent": "t-6191",
+      "order": 5,
+      "natural_key": "懷孕時生理變化>泌尿系統",
+      "title": "泌尿系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7789-1",
+          "source": "maternal-adaptation#other-systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7794-1"
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_006",
+        "108-1_OP_004",
+        "111-1_OP_008"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7788",
+      "parent": "t-6191",
+      "order": 6,
+      "natural_key": "懷孕時生理變化>消化系統",
+      "title": "消化系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7788-1",
+          "source": "maternal-adaptation#other-systems",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7794-1"
+        }
+      ],
+      "practiceIds": [
+        "106-1_OP_005",
+        "106-1_OP_034",
+        "110-1_OP_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7790",
+      "parent": "t-6191",
+      "order": 7,
+      "natural_key": "懷孕時生理變化>皮膚",
+      "title": "皮膚",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7790-1",
+          "source": "maternal-adaptation#skin-msk-endocrine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-2_OP_003",
+        "110-1_OP_007"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7791",
+      "parent": "t-6191",
+      "order": 8,
+      "natural_key": "懷孕時生理變化>牙齒與骨骼系統",
+      "title": "牙齒與骨骼系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7791-1",
+          "source": "maternal-adaptation#skin-msk-endocrine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7790-1"
+        }
+      ],
+      "practiceIds": [
+        "112-2_OP_006"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7787",
+      "parent": "t-6191",
+      "order": 9,
+      "natural_key": "懷孕時生理變化>內分泌系統",
+      "title": "內分泌系統",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7787-1",
+          "source": "maternal-adaptation#skin-msk-endocrine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7790-1"
+        }
+      ],
+      "practiceIds": [
+        "107-2_OP_011",
+        "111-2_OP_001",
+        "113-2_OP_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7792",
+      "parent": "t-6191",
+      "order": 10,
+      "natural_key": "懷孕時生理變化>藥物代謝的改變",
+      "title": "藥物代謝的改變",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7792-1",
+          "source": "maternal-adaptation#pharmacokinetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-2_OP_004"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6192",
+      "parent": null,
+      "order": 2,
+      "natural_key": "懷孕時心理變化",
+      "title": "懷孕時心理變化",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7796",
+      "parent": "t-6192",
+      "order": 1,
+      "natural_key": "懷孕時心理變化>接受懷孕的心理過程",
+      "title": "接受懷孕的心理過程",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7796-1",
+          "source": "maternal-adaptation#psychological",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7796-2",
+          "source": "maternal-adaptation#family",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_002",
+        "107-2_OP_003",
+        "113-1_OP_003"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7795",
+      "parent": "t-6192",
+      "order": 2,
+      "natural_key": "懷孕時心理變化>妊娠心理任務",
+      "title": "妊娠心理任務",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7795-1",
+          "source": "maternal-adaptation#rubin-tasks",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_009",
+        "112-2_OP_009",
+        "113-2_OP_005"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7797",
+      "parent": "t-6192",
+      "order": 3,
+      "natural_key": "懷孕時心理變化>母性認同與角色轉換",
+      "title": "母性認同與角色轉換",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7797-1",
+          "source": "maternal-adaptation#rubin-tasks",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7795-1"
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_007",
+        "111-1_OP_009"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6193",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7798",
+      "parent": "t-6193",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ]
+}

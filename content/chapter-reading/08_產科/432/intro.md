@@ -1,0 +1,5 @@
+- {{prenatal-care#summary|第一孕期不適：}}
+- {{prenatal-care#summary|下肢水腫：}}
+- {{prenatal-care#summary|下背痛：}}
+- {{prenatal-care#summary|會陰按摩：}}
+- {{prenatal-care#summary|增重依孕前 BMI}}

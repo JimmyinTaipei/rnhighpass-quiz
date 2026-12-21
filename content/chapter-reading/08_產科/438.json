@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "subject": "08_產科",
+  "chapterId": 438,
+  "version": 1,
+  "revision": "rev-438-1",
+  "status": "review",
+  "intro": "438/intro.md",
+  "sections": [
+    {
+      "key": "t-6224",
+      "parent": null,
+      "order": 1,
+      "natural_key": "功能不良性分娩",
+      "title": "功能不良性分娩",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7902",
+      "parent": "t-6224",
+      "order": 1,
+      "natural_key": "功能不良性分娩>分娩力量異常分類",
+      "title": "分娩力量異常分類",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7902-1",
+          "source": "labor-complications#dysfunctional-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_OP_031",
+        "107-2_OP_017"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7901",
+      "parent": "t-6224",
+      "order": 2,
+      "natural_key": "功能不良性分娩>產程延長",
+      "title": "產程延長",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7901-1",
+          "source": "labor-complications#dysfunctional-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7902-1"
+        }
+      ],
+      "practiceIds": [
+        "112-3_OP_010",
+        "113-1_OP_011"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7903",
+      "parent": "t-6224",
+      "order": 3,
+      "natural_key": "功能不良性分娩>急產",
+      "title": "急產",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7903-1",
+          "source": "labor-complications#precipitate-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_OP_038",
+        "112-2_OP_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6225",
+      "parent": null,
+      "order": 2,
+      "natural_key": "子宮方面的問題",
+      "title": "子宮方面的問題",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7904",
+      "parent": "t-6225",
+      "order": 1,
+      "natural_key": "子宮方面的問題>子宮破裂",
+      "title": "子宮破裂",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7904-1",
+          "source": "labor-complications#uterine-rupture",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-1_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7905",
+      "parent": "t-6225",
+      "order": 2,
+      "natural_key": "子宮方面的問題>子宮內翻",
+      "title": "子宮內翻",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7905-1",
+          "source": "labor-complications#uterine-inversion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7906",
+      "parent": "t-6225",
+      "order": 3,
+      "natural_key": "子宮方面的問題>子宮肌瘤",
+      "title": "子宮肌瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7906-1",
+          "source": "benign-gynecologic-disorders#fibroids",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6226",
+      "parent": null,
+      "order": 3,
+      "natural_key": "異常胎產式",
+      "title": "異常胎產式",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7908",
+      "parent": "t-6226",
+      "order": 1,
+      "natural_key": "異常胎產式>枕後位",
+      "title": "枕後位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7908-1",
+          "source": "labor-complications#occiput-posterior",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_OP_017",
+        "111-1_OP_016"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7907",
+      "parent": "t-6226",
+      "order": 2,
+      "natural_key": "異常胎產式>臀產式",
+      "title": "臀產式",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7907-1",
+          "source": "labor-complications#breech",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_OP_010"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7909",
+      "parent": "t-6226",
+      "order": 3,
+      "natural_key": "異常胎產式>橫位",
+      "title": "橫位",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7909-1",
+          "source": "labor-complications#other-malpresentation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7911",
+      "parent": "t-6226",
+      "order": 4,
+      "natural_key": "異常胎產式>面產式",
+      "title": "面產式",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7911-1",
+          "source": "labor-complications#other-malpresentation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7909-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7910",
+      "parent": "t-6226",
+      "order": 5,
+      "natural_key": "異常胎產式>額產式",
+      "title": "額產式",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7910-1",
+          "source": "labor-complications#other-malpresentation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7909-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7912",
+      "parent": "t-6226",
+      "order": 6,
+      "natural_key": "異常胎產式>胎頭與骨盆不對稱",
+      "title": "胎頭與骨盆不對稱",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7912-1",
+          "source": "labor-complications#cpd",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6227",
+      "parent": null,
+      "order": 4,
+      "natural_key": "胎兒異常與多胞胎",
+      "title": "胎兒異常與多胞胎",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7913",
+      "parent": "t-6227",
+      "order": 1,
+      "natural_key": "胎兒異常與多胞胎>巨嬰",
+      "title": "巨嬰",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7913-1",
+          "source": "labor-complications#shoulder-dystocia",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7914",
+      "parent": "t-6227",
+      "order": 2,
+      "natural_key": "胎兒異常與多胞胎>水腦兒與無腦兒",
+      "title": "水腦兒與無腦兒",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7914-1",
+          "source": "pediatric-neuro#hydrocephalus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7914-2",
+          "source": "pediatric-neuro#neural-tube-defects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7915",
+      "parent": "t-6227",
+      "order": 3,
+      "natural_key": "胎兒異常與多胞胎>多胞胎發育異常",
+      "title": "多胞胎發育異常",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7915-1",
+          "source": "labor-complications#multiple-pregnancy",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6228",
+      "parent": null,
+      "order": 5,
+      "natural_key": "羊水方面的問題",
+      "title": "羊水方面的問題",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7916",
+      "parent": "t-6228",
+      "order": 1,
+      "natural_key": "羊水方面的問題>羊水栓塞",
+      "title": "羊水栓塞",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7916-1",
+          "source": "labor-complications#amniotic-fluid-embolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-2_OP_020"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7917",
+      "parent": "t-6228",
+      "order": 2,
+      "natural_key": "羊水方面的問題>羊水過多症",
+      "title": "羊水過多症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7917-1",
+          "source": "labor-complications#amniotic-fluid-volume",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7918",
+      "parent": "t-6228",
+      "order": 3,
+      "natural_key": "羊水方面的問題>羊水過少",
+      "title": "羊水過少",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7918-1",
+          "source": "labor-complications#amniotic-fluid-volume",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7917-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6229",
+      "parent": null,
+      "order": 6,
+      "natural_key": "胎盤和臍帶異常與胎兒窘迫",
+      "title": "胎盤和臍帶異常與胎兒窘迫",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7919",
+      "parent": "t-6229",
+      "order": 1,
+      "natural_key": "胎盤和臍帶異常與胎兒窘迫>臍帶脫垂",
+      "title": "臍帶脫垂",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7919-1",
+          "source": "labor-complications#cord-prolapse",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-3_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7920",
+      "parent": "t-6229",
+      "order": 2,
+      "natural_key": "胎盤和臍帶異常與胎兒窘迫>胎盤病變",
+      "title": "胎盤病變",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7920-1",
+          "source": "labor-complications#placental-anomalies",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7921",
+      "parent": "t-6229",
+      "order": 3,
+      "natural_key": "胎盤和臍帶異常與胎兒窘迫>胎盤早期剝離",
+      "title": "胎盤早期剝離",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7921-1",
+          "source": "high-risk-pregnancy#late-bleeding",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6231",
+      "parent": null,
+      "order": 7,
+      "natural_key": "產前破水",
+      "title": "產前破水",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7926",
+      "parent": "t-6231",
+      "order": 1,
+      "natural_key": "產前破水>產前破水",
+      "title": "產前破水",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7926-1",
+          "source": "perinatal-infections#prom-chorioamnionitis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6232",
+      "parent": null,
+      "order": 8,
+      "natural_key": "早產與過期妊娠",
+      "title": "早產與過期妊娠",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7927",
+      "parent": "t-6232",
+      "order": 1,
+      "natural_key": "早產與過期妊娠>早產與過期妊娠",
+      "title": "早產與過期妊娠",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7927-1",
+          "source": "labor-complications#preterm-labor",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7927-2",
+          "source": "labor-complications#post-term",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6230",
+      "parent": null,
+      "order": 9,
+      "natural_key": "引產與產科手術處置",
+      "title": "引產與產科手術處置",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7922",
+      "parent": "t-6230",
+      "order": 1,
+      "natural_key": "引產與產科手術處置>引產適應症與方法（羊膜切開術、催產素引產、前列腺素引產）",
+      "title": "引產適應症與方法（羊膜切開術、催產素引產、前列腺素引產）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7922-1",
+          "source": "labor-complications#bishop-score",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7922-2",
+          "source": "labor-complications#induction-methods",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7922-3",
+          "source": "pituitary-hormones#oxytocin",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_OP_018",
+        "106-1_OP_018",
+        "107-2_OP_019"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7925",
+      "parent": "t-6230",
+      "order": 2,
+      "natural_key": "引產與產科手術處置>轉向術",
+      "title": "轉向術",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-7925-1",
+          "source": "labor-complications#breech",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7907-1"
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-7923",
+      "parent": "t-6230",
+      "order": 3,
+      "natural_key": "引產與產科手術處置>產鉗分娩與真空吸出術",
+      "title": "產鉗分娩與真空吸出術",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7923-1",
+          "source": "labor-complications#operative-vaginal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_OP_034",
+        "115-2_OP_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-7924",
+      "parent": "t-6230",
+      "order": 4,
+      "natural_key": "引產與產科手術處置>剖腹產",
+      "title": "剖腹產",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-7924-1",
+          "source": "labor-complications#cesarean",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7924-2",
+          "source": "labor-complications#vbac",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_OP_016",
+        "111-2_OP_027",
+        "112-3_OP_012"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "24e0f129919810c7560b0fe43521a1c0423781469afeedce696a446879aa1551"
+}
