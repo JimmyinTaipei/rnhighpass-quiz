@@ -1,0 +1,5 @@
+- {{immunoglobulins-hla#summary|五類：}}
+- {{primary-immunodeficiency#summary|B 細胞（抗體）缺陷：}}
+- {{hypersensitivity-reactions#summary|Ⅰ型（即發型）：}}
+- {{autoimmune-diseases#summary|傷害機轉由第Ⅱ、Ⅲ、Ⅳ型}}
+- {{immunosuppressants#summary|免疫抑制劑用於器官移植抗排斥}}

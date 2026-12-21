@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 341,
+  "version": 1,
+  "revision": "rev-341-1",
+  "status": "review",
+  "intro": "341/intro.md",
+  "sections": [
+    {
+      "key": "t-5783",
+      "parent": null,
+      "order": 1,
+      "natural_key": "體液障礙",
+      "title": "體液障礙",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6747",
+      "parent": "t-5783",
+      "order": 1,
+      "natural_key": "體液障礙>水腫",
+      "title": "水腫",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6747-1",
+          "source": "edema-shock#starling",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6747-2",
+          "source": "edema-shock#edema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6747-3",
+          "source": "edema-shock#nephrotic-edema",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6747-4",
+          "source": "edema-shock#cirrhosis-ascites",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_034",
+        "107-1_BM_034",
+        "109-2_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6748",
+      "parent": "t-5783",
+      "order": 2,
+      "natural_key": "體液障礙>脫水",
+      "title": "脫水",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6748-1",
+          "source": "fluid-electrolytes#volume-deficit",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5784",
+      "parent": null,
+      "order": 2,
+      "natural_key": "循環障礙",
+      "title": "循環障礙",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6749",
+      "parent": "t-5784",
+      "order": 1,
+      "natural_key": "循環障礙>休克",
+      "title": "休克",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6749-1",
+          "source": "edema-shock#shock",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6749-2",
+          "source": "edema-shock#shock-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6749-3",
+          "source": "edema-shock#compensation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6749-4",
+          "source": "edema-shock#shock-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "113-1_BM_022",
+        "105-1_MS_076",
+        "111-1_MS_076"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6750",
+      "parent": "t-5784",
+      "order": 2,
+      "natural_key": "循環障礙>血栓形成與瀰漫性血管內凝血",
+      "title": "血栓形成與瀰漫性血管內凝血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6750-1",
+          "source": "thrombosis-embolism-infarction#thrombosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6750-2",
+          "source": "thrombosis-embolism-infarction#venous-thrombosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6750-3",
+          "source": "thrombosis-embolism-infarction#dic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_047",
+        "111-2_BM_023",
+        "115-3_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6751",
+      "parent": "t-5784",
+      "order": 3,
+      "natural_key": "循環障礙>栓塞與梗塞",
+      "title": "栓塞與梗塞",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6751-1",
+          "source": "thrombosis-embolism-infarction#embolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6751-2",
+          "source": "thrombosis-embolism-infarction#fat-embolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6751-3",
+          "source": "thrombosis-embolism-infarction#gas-amniotic-embolism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6751-4",
+          "source": "thrombosis-embolism-infarction#infarction",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_034",
+        "108-1_BM_042",
+        "108-2_BM_034"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6752",
+      "parent": "t-5784",
+      "order": 4,
+      "natural_key": "循環障礙>出血",
+      "title": "出血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6752-1",
+          "source": "thrombosis-embolism-infarction#hemostasis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_034",
+        "115-1_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6753",
+      "parent": "t-5784",
+      "order": 5,
+      "natural_key": "循環障礙>充血與鬱血",
+      "title": "充血與鬱血",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6753-1",
+          "source": "edema-shock#hyperemia-congestion",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_041",
+        "111-1_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6754",
+      "parent": "t-5784",
+      "order": 6,
+      "natural_key": "循環障礙>壞疽",
+      "title": "壞疽",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6754-1",
+          "source": "cell-injury-adaptation#necrosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6754-2",
+          "source": "anaerobes#clostridium-perfringens",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5785",
+      "parent": null,
+      "order": 3,
+      "natural_key": "代謝障礙",
+      "title": "代謝障礙",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6755",
+      "parent": "t-5785",
+      "order": 1,
+      "natural_key": "代謝障礙>肝醣與色素代謝障礙",
+      "title": "肝醣與色素代謝障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6755-1",
+          "source": "cell-injury-adaptation#accumulations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6755-2",
+          "source": "cell-injury-adaptation#glycogen-pigments",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6756",
+      "parent": "t-5785",
+      "order": 2,
+      "natural_key": "代謝障礙>嘌呤代謝障礙",
+      "title": "嘌呤代謝障礙",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6756-1",
+          "source": "osteoarthritis#gout",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6756-2",
+          "source": "gout-drugs#urate-lowering",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "9aff5f7eb9f5aa10a5d181ecab45ec95eb7ef5901bce89bc7aff66bb334861cb"
+}

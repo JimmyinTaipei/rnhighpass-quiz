@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 340,
+  "version": 1,
+  "revision": "rev-340-1",
+  "status": "review",
+  "intro": "340/intro.md",
+  "sections": [
+    {
+      "key": "t-5780",
+      "parent": null,
+      "order": 1,
+      "natural_key": "發炎現象",
+      "title": "發炎現象",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6740",
+      "parent": "t-5780",
+      "order": 1,
+      "natural_key": "發炎現象>急性發炎（定義、徵候與機轉）",
+      "title": "急性發炎（定義、徵候與機轉）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6740-1",
+          "source": "inflammation-repair#acute-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6740-2",
+          "source": "inflammation-repair#cardinal-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6740-3",
+          "source": "inflammation-repair#exudate-transudate",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6740-4",
+          "source": "inflammation-repair#permeability",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6740-5",
+          "source": "inflammation-repair#leukocyte-extravasation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_042",
+        "114-1_BM_021",
+        "105-2_MS_054"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6741",
+      "parent": "t-5780",
+      "order": 2,
+      "natural_key": "發炎現象>發炎細胞與化學介質",
+      "title": "發炎細胞與化學介質",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6741-1",
+          "source": "inflammation-repair#inflammatory-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6741-2",
+          "source": "inflammation-repair#mediators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6741-3",
+          "source": "inflammation-repair#systemic-response",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_033",
+        "110-2_BM_033",
+        "114-3_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6742",
+      "parent": "t-5780",
+      "order": 3,
+      "natural_key": "發炎現象>發炎之種類（漿液性、化膿性、肉芽腫性等）",
+      "title": "發炎之種類（漿液性、化膿性、肉芽腫性等）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6742-1",
+          "source": "inflammation-repair#morphology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6742-2",
+          "source": "inflammation-repair#acute-vs-chronic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6742-3",
+          "source": "inflammation-repair#granulomatous-inflammation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_033",
+        "108-2_BM_033",
+        "112-2_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5781",
+      "parent": null,
+      "order": 2,
+      "natural_key": "再生與修復作用",
+      "title": "再生與修復作用",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6743",
+      "parent": "t-5781",
+      "order": 1,
+      "natural_key": "再生與修復作用>傷口修復（一期與二期癒合）",
+      "title": "傷口修復（一期與二期癒合）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6743-1",
+          "source": "inflammation-repair#healing-phases",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6743-2",
+          "source": "inflammation-repair#intention",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6744",
+      "parent": "t-5781",
+      "order": 2,
+      "natural_key": "再生與修復作用>修復併發症（瘢痕形成、癒合不良）",
+      "title": "修復併發症（瘢痕形成、癒合不良）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6744-1",
+          "source": "inflammation-repair#healing-factors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6744-2",
+          "source": "inflammation-repair#repair-complications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_040",
+        "113-1_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6745",
+      "parent": "t-5781",
+      "order": 3,
+      "natural_key": "再生與修復作用>組織再生",
+      "title": "組織再生",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6745-1",
+          "source": "inflammation-repair#regeneration-vs-repair",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5782",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6746",
+      "parent": "t-5782",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "0150f94900746e22430592d53226791fc35d0378468b83a390359c54f4f94fc9"
+}

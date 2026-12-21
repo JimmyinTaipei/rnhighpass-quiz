@@ -1,0 +1,5 @@
+- {{cell-injury-adaptation#summary|細胞適應（可逆）：}}
+- {{cell-injury-adaptation#summary|異生不是適應：}}
+- {{cell-injury-adaptation#summary|可逆性傷害：}}
+- {{cell-injury-adaptation#summary|不可逆的指標：}}
+- {{cell-injury-adaptation#summary|壞死：}}

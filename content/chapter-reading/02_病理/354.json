@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 354,
+  "version": 1,
+  "revision": "rev-354-1",
+  "status": "review",
+  "intro": "354/intro.md",
+  "sections": [
+    {
+      "key": "t-5837",
+      "parent": null,
+      "order": 1,
+      "natural_key": "腦下垂體疾病",
+      "title": "腦下垂體疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6876",
+      "parent": "t-5837",
+      "order": 1,
+      "natural_key": "腦下垂體疾病>前葉功能低下與亢進",
+      "title": "前葉功能低下與亢進",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6876-1",
+          "source": "pituitary-disorders#adenoma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6876-2",
+          "source": "pituitary-disorders#gh-excess",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_048",
+        "112-1_BM_030",
+        "105-2_MS_072"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6877",
+      "parent": "t-5837",
+      "order": 2,
+      "natural_key": "腦下垂體疾病>後葉功能低下",
+      "title": "後葉功能低下",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6877-1",
+          "source": "diabetes-insipidus-siadh#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5838",
+      "parent": null,
+      "order": 2,
+      "natural_key": "甲狀腺疾病",
+      "title": "甲狀腺疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6878",
+      "parent": "t-5838",
+      "order": 1,
+      "natural_key": "甲狀腺疾病>甲狀腺腫瘤",
+      "title": "甲狀腺腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6878-1",
+          "source": "thyroid-nodules-cancer#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_048",
+        "109-2_BM_047",
+        "113-3_BM_030"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6879",
+      "parent": "t-5838",
+      "order": 2,
+      "natural_key": "甲狀腺疾病>甲狀腺功能亢進與低下",
+      "title": "甲狀腺功能亢進與低下",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6879-1",
+          "source": "thyroid-function-tests#interpretation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6879-2",
+          "source": "hypothyroidism#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6879-3",
+          "source": "hypothyroidism#myxedema-coma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_047"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5839",
+      "parent": null,
+      "order": 3,
+      "natural_key": "副甲狀腺疾病",
+      "title": "副甲狀腺疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6880",
+      "parent": "t-5839",
+      "order": 1,
+      "natural_key": "副甲狀腺疾病>功能亢進與低下",
+      "title": "功能亢進與低下",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6880-1",
+          "source": "parathyroid-disorders#hyper-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6880-2",
+          "source": "parathyroid-disorders#hypo-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5840",
+      "parent": null,
+      "order": 4,
+      "natural_key": "胰島與腎上腺疾病",
+      "title": "胰島與腎上腺疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6881",
+      "parent": "t-5840",
+      "order": 1,
+      "natural_key": "胰島與腎上腺疾病>糖尿病與胰島細胞腫瘤",
+      "title": "糖尿病與胰島細胞腫瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6881-1",
+          "source": "diabetes#patho-type1",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6881-2",
+          "source": "diabetes#patho-type2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_048",
+        "107-2_BM_035",
+        "115-1_BM_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6882",
+      "parent": "t-5840",
+      "order": 2,
+      "natural_key": "胰島與腎上腺疾病>腎上腺皮質與髓質疾病",
+      "title": "腎上腺皮質與髓質疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6882-1",
+          "source": "cushing-syndrome#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6882-2",
+          "source": "cushing-syndrome#manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6882-3",
+          "source": "pheochromocytoma-aldosteronism#pa-manifestations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_047",
+        "113-2_BM_029",
+        "114-3_BM_029"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5841",
+      "parent": null,
+      "order": 5,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6883",
+      "parent": "t-5841",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "a100eb886068443034bf2a64e7d667ea85b4f9e87409c332c6517afcfc698226"
+}

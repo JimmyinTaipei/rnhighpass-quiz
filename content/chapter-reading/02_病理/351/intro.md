@@ -1,0 +1,5 @@
+- {{liver-cirrhosis#summary|類型：}}
+- {{liver-cirrhosis#summary|門脈高壓：}}
+- {{viral-hepatitis#summary|A、E 型}}
+- {{liver-cancer#summary|台灣肝癌主要原因是}}
+- {{biliary-pancreatic#summary|阻塞性黃疸：}}

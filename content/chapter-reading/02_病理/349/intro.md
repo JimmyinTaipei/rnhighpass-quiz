@@ -1,0 +1,4 @@
+- {{copd#summary|慢性支氣管炎：}}
+- {{pneumonia#summary|肺炎是病原體感染肺實質的發炎}}
+- {{restrictive-lung-diseases#summary|塵肺症：}}
+- {{lung-cancer#summary|分兩大類：}}

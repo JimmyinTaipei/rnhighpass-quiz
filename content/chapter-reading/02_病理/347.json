@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 347,
+  "version": 1,
+  "revision": "rev-347-1",
+  "status": "review",
+  "intro": "347/intro.md",
+  "sections": [
+    {
+      "key": "t-5808",
+      "parent": null,
+      "order": 1,
+      "natural_key": "心臟疾病",
+      "title": "心臟疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6805",
+      "parent": "t-5808",
+      "order": 1,
+      "natural_key": "心臟疾病>心肌、心包與心瓣膜疾病",
+      "title": "心肌、心包與心瓣膜疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6805-1",
+          "source": "heart-failure#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6805-2",
+          "source": "heart-failure#neurohormonal",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6805-3",
+          "source": "infective-endocarditis#myocarditis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6805-4",
+          "source": "infective-endocarditis#pericarditis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6805-5",
+          "source": "valvular-heart-disease#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-1_BM_019",
+        "112-2_BM_024",
+        "112-3_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6806",
+      "parent": "t-5808",
+      "order": 2,
+      "natural_key": "心臟疾病>缺血性與高血壓性心臟病",
+      "title": "缺血性與高血壓性心臟病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6806-1",
+          "source": "coronary-artery-disease#atherosclerosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6806-2",
+          "source": "coronary-artery-disease#pathology-timeline",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "115-1_BM_025",
+        "114-3_BM_024",
+        "106-2_BM_039"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6807",
+      "parent": "t-5808",
+      "order": 3,
+      "natural_key": "心臟疾病>風濕性與感染性心臟病（細菌性心內膜炎、梅毒性心臟病）",
+      "title": "風濕性與感染性心臟病（細菌性心內膜炎、梅毒性心臟病）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6807-1",
+          "source": "infective-endocarditis#rheumatic-heart-disease",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6807-2",
+          "source": "infective-endocarditis#ie-mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6807-3",
+          "source": "sexually-transmitted-infections#syphilis-stages",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_BM_040",
+        "111-2_BM_021",
+        "115-1_BM_045"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6808",
+      "parent": "t-5808",
+      "order": 4,
+      "natural_key": "心臟疾病>先天性心臟病",
+      "title": "先天性心臟病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6808-1",
+          "source": "congenital-heart-disease#left-to-right",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6808-2",
+          "source": "congenital-heart-disease#tof",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6809",
+      "parent": "t-5808",
+      "order": 5,
+      "natural_key": "心臟疾病>心臟腫瘤",
+      "title": "心臟腫瘤",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6809-1",
+          "source": "valvular-heart-disease#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6805-5"
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5809",
+      "parent": null,
+      "order": 2,
+      "natural_key": "血管疾病",
+      "title": "血管疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6810",
+      "parent": "t-5809",
+      "order": 1,
+      "natural_key": "血管疾病>血管炎與動靜脈畸形",
+      "title": "血管炎與動靜脈畸形",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6810-1",
+          "source": "peripheral-vascular-disease#buerger-raynaud",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6810-2",
+          "source": "peripheral-vascular-disease#takayasu",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6810-3",
+          "source": "kawasaki-disease#epidemiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6810-4",
+          "source": "inflammation-repair#granulomatous-inflammation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6810-5",
+          "source": "stroke#hemorrhagic",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "110-1_BM_035",
+        "110-2_BM_038",
+        "114-1_BM_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6811",
+      "parent": "t-5809",
+      "order": 2,
+      "natural_key": "血管疾病>動脈硬化與動脈瘤",
+      "title": "動脈硬化與動脈瘤",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6811-1",
+          "source": "coronary-artery-disease#atherosclerosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6806-1"
+        },
+        {
+          "readingItemId": "t-6811-2",
+          "source": "peripheral-vascular-disease#aaa",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-1_BM_040",
+        "112-2_BM_023",
+        "112-3_BM_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6812",
+      "parent": "t-5809",
+      "order": 3,
+      "natural_key": "血管疾病>高血壓",
+      "title": "高血壓",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6812-1",
+          "source": "hypertension#types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6812-2",
+          "source": "hypertension#secondary-causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6812-3",
+          "source": "hypertension#targets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_makeup_MS_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6813",
+      "parent": "t-5809",
+      "order": 4,
+      "natural_key": "血管疾病>靜脈疾病（靜脈曲張、血栓靜脈炎）",
+      "title": "靜脈疾病（靜脈曲張、血栓靜脈炎）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6813-1",
+          "source": "peripheral-vascular-disease#varicose-veins",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6813-2",
+          "source": "peripheral-vascular-disease#venous-thrombosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5810",
+      "parent": null,
+      "order": 3,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6814",
+      "parent": "t-5810",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "e3b01b950525a9ec9dc8d2f0542e3e3bc239f826aa61493f15af6bda4c642d24"
+}

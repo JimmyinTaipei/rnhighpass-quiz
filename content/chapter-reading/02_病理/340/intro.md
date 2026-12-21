@@ -1,0 +1,5 @@
+- {{inflammation-repair#summary|急性發炎五徵：}}
+- {{inflammation-repair#summary|白血球外滲順序：}}
+- {{inflammation-repair#summary|嗜中性球最先到}}
+- {{inflammation-repair#summary|主要介質：}}
+- {{inflammation-repair#summary|一期癒合：}}

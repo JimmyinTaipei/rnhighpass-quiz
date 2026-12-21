@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 343,
+  "version": 1,
+  "revision": "rev-343-1",
+  "status": "review",
+  "intro": "343/intro.md",
+  "sections": [
+    {
+      "key": "t-5791",
+      "parent": null,
+      "order": 1,
+      "natural_key": "免疫系統基礎與免疫反應",
+      "title": "免疫系統基礎與免疫反應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6767",
+      "parent": "t-5791",
+      "order": 1,
+      "natural_key": "免疫系統基礎與免疫反應>淋巴系統與吞噬細胞系統",
+      "title": "淋巴系統與吞噬細胞系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6767-1",
+          "source": "immune-system-basics#innate-vs-adaptive",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6767-2",
+          "source": "immune-system-basics#primary-secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6767-3",
+          "source": "immune-system-basics#innate-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6767-4",
+          "source": "t-lymphocytes#mhc-comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_036",
+        "115-3_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6768",
+      "parent": "t-5791",
+      "order": 2,
+      "natural_key": "免疫系統基礎與免疫反應>抗原抗體反應與免疫球蛋白系統",
+      "title": "抗原抗體反應與免疫球蛋白系統",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6768-1",
+          "source": "immunoglobulins-hla#antigen",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6768-2",
+          "source": "immunoglobulins-hla#basic-structure",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6768-3",
+          "source": "immunoglobulins-hla#isotypes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6768-4",
+          "source": "immunoglobulins-hla#antibody-functions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6768-5",
+          "source": "immunoglobulins-hla#serology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5792",
+      "parent": null,
+      "order": 2,
+      "natural_key": "免疫不全疾病",
+      "title": "免疫不全疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6769",
+      "parent": "t-5792",
+      "order": 1,
+      "natural_key": "免疫不全疾病>原發性免疫不全症",
+      "title": "原發性免疫不全症",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6769-1",
+          "source": "primary-immunodeficiency#warning-signs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6769-2",
+          "source": "primary-immunodeficiency#comparison",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_035",
+        "111-1_BM_043",
+        "115-1_BM_022"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6770",
+      "parent": "t-5792",
+      "order": 2,
+      "natural_key": "免疫不全疾病>續發性免疫不全症（含後天免疫缺乏症候群）",
+      "title": "續發性免疫不全症（含後天免疫缺乏症候群）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6770-1",
+          "source": "primary-immunodeficiency#secondary",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6770-2",
+          "source": "hiv-aids#human-immunodeficiency-virus",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_035",
+        "106-2_makeup_BM_036"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5793",
+      "parent": null,
+      "order": 3,
+      "natural_key": "過敏反應",
+      "title": "過敏反應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6771",
+      "parent": "t-5793",
+      "order": 1,
+      "natural_key": "過敏反應>第一型至第四型過敏反應",
+      "title": "第一型至第四型過敏反應",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6771-1",
+          "source": "hypersensitivity-reactions#gell-coombs",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6771-2",
+          "source": "hypersensitivity-reactions#mediators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6771-3",
+          "source": "hypersensitivity-reactions#type-2",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6771-4",
+          "source": "hypersensitivity-reactions#type-3",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6771-5",
+          "source": "hypersensitivity-reactions#type-4",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_035",
+        "107-1_BM_035",
+        "115-3_BM_023"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5794",
+      "parent": null,
+      "order": 4,
+      "natural_key": "自體免疫疾病",
+      "title": "自體免疫疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6772",
+      "parent": "t-5794",
+      "order": 1,
+      "natural_key": "自體免疫疾病>致病機轉與成因綜合題",
+      "title": "致病機轉與成因綜合題",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6772-1",
+          "source": "autoimmune-diseases#tolerance-mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6772-2",
+          "source": "autoimmune-diseases#causes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6772-3",
+          "source": "autoimmune-diseases#molecular-mimicry",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6772-4",
+          "source": "autoimmune-diseases#mechanisms",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6772-5",
+          "source": "autoimmune-diseases#disease-table",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "111-1_BM_071",
+        "105-1_BM_071",
+        "108-1_BM_066"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6773",
+      "parent": "t-5794",
+      "order": 2,
+      "natural_key": "自體免疫疾病>全身性紅斑性狼瘡",
+      "title": "全身性紅斑性狼瘡",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6773-1",
+          "source": "sle#pathophysiology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6773-2",
+          "source": "immunology-labs#ana",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "114-2_BM_023",
+        "114-3_BM_022",
+        "113-3_MS_031"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6774",
+      "parent": "t-5794",
+      "order": 3,
+      "natural_key": "自體免疫疾病>類風濕性關節炎與硬皮病等",
+      "title": "類風濕性關節炎與硬皮病等",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6774-1",
+          "source": "rheumatoid-arthritis#pathology",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6774-2",
+          "source": "autoimmune-diseases#scleroderma",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6774-3",
+          "source": "autoimmune-diseases#sjogren",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_034",
+        "109-2_BM_041",
+        "110-1_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5795",
+      "parent": null,
+      "order": 5,
+      "natural_key": "器官移植與其他免疫疾病",
+      "title": "器官移植與其他免疫疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6775",
+      "parent": "t-5795",
+      "order": 1,
+      "natural_key": "器官移植與其他免疫疾病>移植排斥反應與移植物對抗宿主病",
+      "title": "移植排斥反應與移植物對抗宿主病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6775-1",
+          "source": "immunosuppressants#tissue-typing",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6775-2",
+          "source": "immunosuppressants#rejection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-2_BM_044",
+        "114-3_MS_025"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6776",
+      "parent": "t-5795",
+      "order": 2,
+      "natural_key": "器官移植與其他免疫疾病>類澱粉沉積症等其他免疫疾病",
+      "title": "類澱粉沉積症等其他免疫疾病",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6776-1",
+          "source": "autoimmune-diseases#amyloidosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_035",
+        "112-2_BM_022"
+      ],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "f3db3ff19cd3aa32bb1c930fe9f67901a82301f5b19b927ab115e1dca4e54892"
+}

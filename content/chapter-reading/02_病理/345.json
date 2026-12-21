@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 345,
+  "version": 1,
+  "revision": "rev-345-1",
+  "status": "review",
+  "intro": "345/intro.md",
+  "sections": [
+    {
+      "key": "t-5801",
+      "parent": null,
+      "order": 1,
+      "natural_key": "物理性傷害",
+      "title": "物理性傷害",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6788",
+      "parent": "t-5801",
+      "order": 1,
+      "natural_key": "物理性傷害>輻射傷害",
+      "title": "輻射傷害",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6788-1",
+          "source": "environmental-injury#ionizing-radiation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-1_BM_038",
+        "106-1_BM_038",
+        "112-1_BM_026"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6789",
+      "parent": "t-5801",
+      "order": 2,
+      "natural_key": "物理性傷害>溫度性傷害（燒傷、體溫過高、凍瘡）",
+      "title": "溫度性傷害（燒傷、體溫過高、凍瘡）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6789-1",
+          "source": "environmental-injury#heat-injury",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6789-2",
+          "source": "environmental-injury#burn-depth",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_FA_042"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6790",
+      "parent": "t-5801",
+      "order": 3,
+      "natural_key": "物理性傷害>機械性傷害",
+      "title": "機械性傷害",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6790-1",
+          "source": "bandaging#wound-classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-5802",
+      "parent": null,
+      "order": 2,
+      "natural_key": "化學性傷害",
+      "title": "化學性傷害",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6791",
+      "parent": "t-5802",
+      "order": 1,
+      "natural_key": "化學性傷害>中毒（酒精、一氧化碳、鉛等重金屬）",
+      "title": "中毒（酒精、一氧化碳、鉛等重金屬）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6791-1",
+          "source": "environmental-injury#alcohol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6791-2",
+          "source": "environmental-injury#carbon-monoxide",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6791-3",
+          "source": "environmental-injury#lead",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6791-4",
+          "source": "environmental-injury#heavy-metals",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-1_BM_037",
+        "114-1_BM_024",
+        "112-2_PC_060"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6792",
+      "parent": "t-5802",
+      "order": 2,
+      "natural_key": "化學性傷害>空氣污染與職業性傷害",
+      "title": "空氣污染與職業性傷害",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6792-1",
+          "source": "environmental-injury#tobacco",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6792-2",
+          "source": "environmental-injury#air-pollution",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "105-2_BM_039",
+        "109-2_BM_042",
+        "108-2_BM_046"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5803",
+      "parent": null,
+      "order": 3,
+      "natural_key": "營養疾病",
+      "title": "營養疾病",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6793",
+      "parent": "t-5803",
+      "order": 1,
+      "natural_key": "營養疾病>營養不足（含維生素缺乏症）",
+      "title": "營養不足（含維生素缺乏症）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6793-1",
+          "source": "nutritional-disorders#protein-energy-malnutrition",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6793-2",
+          "source": "nutritional-disorders#fat-soluble",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6793-3",
+          "source": "nutritional-disorders#water-soluble",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "108-1_BM_043",
+        "113-1_BM_024",
+        "115-2_FA_028"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6794",
+      "parent": "t-5803",
+      "order": 2,
+      "natural_key": "營養疾病>營養過度",
+      "title": "營養過度",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6794-1",
+          "source": "nutritional-disorders#obesity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "5e8888f1e87a3469a5d5fb87987f8a8a30dbaca42b42968d9beb482e33ddb560"
+}

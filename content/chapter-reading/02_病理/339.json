@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "subject": "02_病理",
+  "chapterId": 339,
+  "version": 1,
+  "revision": "rev-339-1",
+  "status": "review",
+  "intro": "339/intro.md",
+  "sections": [
+    {
+      "key": "t-5776",
+      "parent": null,
+      "order": 1,
+      "natural_key": "細胞適應",
+      "title": "細胞適應",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6732",
+      "parent": "t-5776",
+      "order": 1,
+      "natural_key": "細胞適應>增生與化生",
+      "title": "增生與化生",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6732-1",
+          "source": "cell-injury-adaptation#adaptation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "107-2_BM_037",
+        "112-1_BM_025",
+        "115-3_BM_024"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6733",
+      "parent": "t-5776",
+      "order": 2,
+      "natural_key": "細胞適應>萎縮與肥大",
+      "title": "萎縮與肥大",
+      "coverage": "shared",
+      "items": [
+        {
+          "readingItemId": "t-6733-1",
+          "source": "cell-injury-adaptation#adaptation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6732-1"
+        }
+      ],
+      "practiceIds": [
+        "115-2_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5777",
+      "parent": null,
+      "order": 2,
+      "natural_key": "細胞傷害與病理性堆積",
+      "title": "細胞傷害與病理性堆積",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6734",
+      "parent": "t-5777",
+      "order": 1,
+      "natural_key": "細胞傷害與病理性堆積>可逆性細胞傷害（變性現象）",
+      "title": "可逆性細胞傷害（變性現象）",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6734-1",
+          "source": "cell-injury-adaptation#cell-injury",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "106-2_BM_033",
+        "106-2_BM_034",
+        "110-1_BM_041"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6735",
+      "parent": "t-5777",
+      "order": 2,
+      "natural_key": "細胞傷害與病理性堆積>病理性鈣化與細胞內堆積",
+      "title": "病理性鈣化與細胞內堆積",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6735-1",
+          "source": "cell-injury-adaptation#accumulations",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "112-3_BM_021",
+        "113-2_BM_021"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5778",
+      "parent": null,
+      "order": 3,
+      "natural_key": "細胞死亡",
+      "title": "細胞死亡",
+      "coverage": "primary",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6736",
+      "parent": "t-5778",
+      "order": 1,
+      "natural_key": "細胞死亡>細胞凋亡",
+      "title": "細胞凋亡",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6736-1",
+          "source": "cell-injury-adaptation#apoptosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-2_BM_040"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-6737",
+      "parent": "t-5778",
+      "order": 2,
+      "natural_key": "細胞死亡>死後變化",
+      "title": "死後變化",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6737-1",
+          "source": "cell-injury-adaptation#postmortem",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6738",
+      "parent": "t-5778",
+      "order": 3,
+      "natural_key": "細胞死亡>壞死",
+      "title": "壞死",
+      "coverage": "primary",
+      "items": [
+        {
+          "readingItemId": "t-6738-1",
+          "source": "cell-injury-adaptation#necrosis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        }
+      ],
+      "practiceIds": [
+        "109-1_BM_040",
+        "111-1_BM_033"
+      ],
+      "extensions": []
+    },
+    {
+      "key": "t-5779",
+      "parent": null,
+      "order": 4,
+      "natural_key": "綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    },
+    {
+      "key": "t-6739",
+      "parent": "t-5779",
+      "order": 1,
+      "natural_key": "綜合題型>綜合題型",
+      "title": "綜合題型",
+      "coverage": "practice-only",
+      "items": [],
+      "practiceIds": [],
+      "extensions": []
+    }
+  ],
+  "sourceDigest": "1d0322d09b02b0b3504c35602bf134d8e1011a3bdf649fb885fbffa7690afd3f"
+}
