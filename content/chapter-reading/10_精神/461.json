@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 461,
-  "version": 1,
-  "revision": "rev-461-1",
+  "version": 2,
+  "revision": "rev-461-2",
   "status": "review",
   "intro": "461/intro.md",
   "sections": [
@@ -401,7 +401,7 @@
         {
           "readingItemId": "t-8202-1",
           "source": "psychodynamic-theories#freud",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         },
@@ -455,7 +455,10 @@
         "113-2_PC_024",
         "112-1_PC_005"
       ],
-      "extensions": []
+      "extensions": [
+        "psychodynamic-theories#biopsychosocial",
+        "family-violence#causes"
+      ]
     },
     {
       "key": "t-8204",
@@ -547,5 +550,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6829e13de23e936657c1d9792bbfdd96cfc87da907c446022fdd52a96fd88086"
+  "sourceDigest": "8b1cf1ccb93641c6c0b2a755c23ef1850854a3f79836bba0fe4c698d093cc236"
 }

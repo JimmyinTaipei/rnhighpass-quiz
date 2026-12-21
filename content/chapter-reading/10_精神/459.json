@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 459,
-  "version": 1,
-  "revision": "rev-459-1",
+  "version": 2,
+  "revision": "rev-459-2",
   "status": "review",
   "intro": "459/intro.md",
   "sections": [
@@ -274,7 +274,7 @@
         {
           "readingItemId": "t-8169-1",
           "source": "psychodynamic-theories#freud",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         },
@@ -287,7 +287,6 @@
         }
       ],
       "practiceIds": [
-        "115-3_PC_001",
         "113-1_PC_013",
         "109-1_PC_004"
       ],
@@ -310,7 +309,14 @@
         },
         {
           "readingItemId": "t-8170-2",
-          "source": "community-mental-health#case-management",
+          "source": "community-mental-health#case-management-process",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8170-3",
+          "source": "community-mental-health#visit-levels",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -536,7 +542,35 @@
         },
         {
           "readingItemId": "t-8178-2",
-          "source": "community-mental-health#resources",
+          "source": "community-mental-health#resource-selection",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8178-3",
+          "source": "community-mental-health#community-mh-center",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8178-4",
+          "source": "community-mental-health#facilities",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8178-5",
+          "source": "community-mental-health#barriers",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-8168-1"
+        },
+        {
+          "readingItemId": "t-8178-6",
+          "source": "community-mental-health#psychiatric-emergency",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -562,7 +596,7 @@
           "source": "community-mental-health#visit-levels",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-8170-3"
         },
         {
           "readingItemId": "t-8179-2",
@@ -592,14 +626,14 @@
           "source": "community-mental-health#psychiatric-emergency",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-8178-6"
         },
         {
           "readingItemId": "t-8180-2",
           "source": "community-mental-health#facilities",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-8178-4"
         }
       ],
       "practiceIds": [
@@ -608,5 +642,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "569007cd8303301f8ca083f0562b16c14e7e9f4562343762466b2774b7352af9"
+  "sourceDigest": "8bbf57d2da676ca798e029bca9534e6f3e675c054ba0227d00c26ec2c73f20f7"
 }

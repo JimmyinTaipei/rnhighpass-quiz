@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 463,
-  "version": 1,
-  "revision": "rev-463-1",
+  "version": 2,
+  "revision": "rev-463-2",
   "status": "review",
-  "sourceDigest": "71acf1ae19a1396e00b8138306b6b7a3b7290fb12ff66194ccc508201be2acd6",
+  "sourceDigest": "9ff548c492ccb4d8b3a05de6035bba676622b210fbe18a25140eb95eb4449389",
   "intro": "463/intro.md",
   "sections": [
     {
@@ -58,7 +58,7 @@
         {
           "readingItemId": "t-8229-1",
           "source": "antipsychotics#agents",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         },
@@ -101,7 +101,42 @@
         },
         {
           "readingItemId": "t-8230-2",
-          "source": "mood-stabilizers#lithium",
+          "source": "mood-stabilizers#lithium-pharmacokinetics",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-2b",
+          "source": "mood-stabilizers#lithium-levels",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-2c",
+          "source": "mood-stabilizers#lithium-adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-2d",
+          "source": "mood-stabilizers#lithium-toxicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-2e",
+          "source": "mood-stabilizers#lithium-interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-8230-2f",
+          "source": "mood-stabilizers#lithium-monitoring",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -139,7 +174,7 @@
         {
           "readingItemId": "t-8231-2",
           "source": "antidepressants#adverse-effects",
-          "includeChildren": false,
+          "includeChildren": true,
           "prerequisites": [],
           "sharedAt": null
         }

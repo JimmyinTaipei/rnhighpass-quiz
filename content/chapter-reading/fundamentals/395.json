@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 395,
-  "version": 1,
-  "revision": "rev-395-1",
+  "version": 2,
+  "revision": "rev-395-2",
   "status": "review",
-  "sourceDigest": "77a01feaa4f36e568a94c8c19b33af95b3efedda633886d6d8c5834876f0709a",
+  "sourceDigest": "22fd03de665ab3a8ade572ed8e9c91c49a7534b570d293fab3e3d4fe63d837b9",
   "intro": "395/intro.md",
   "sections": [
     {
@@ -266,6 +266,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "cold-indications-ref",
+          "source": "heat-cold-therapy#cold-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "cold-indications"
+        },
+        {
+          "readingItemId": "heat-indications-ref",
+          "source": "heat-cold-therapy#heat-indications",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "heat-indications"
         }
       ],
       "practiceIds": [

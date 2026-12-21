@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 462,
-  "version": 1,
-  "revision": "rev-462-1",
+  "version": 2,
+  "revision": "rev-462-2",
   "status": "review",
-  "sourceDigest": "5680eb117ba231c97219f11d244163b5da4c718c87def0ff5ed4b47aa29667a6",
+  "sourceDigest": "896bbf773b0ac576edf7a3019a6ed51443b7411761bb1453735861ead3c8dfe3",
   "intro": "462/intro.md",
   "sections": [
     {
@@ -122,7 +122,9 @@
         "112-1_PC_002",
         "108-1_PC_027"
       ],
-      "extensions": []
+      "extensions": [
+        "psychodynamic-theories#sullivan"
+      ]
     },
     {
       "key": "t-8215",
@@ -175,7 +177,9 @@
         "115-1_PC_003",
         "114-3_PC_002"
       ],
-      "extensions": []
+      "extensions": [
+        "psychodynamic-theories#transference"
+      ]
     },
     {
       "key": "t-8217",

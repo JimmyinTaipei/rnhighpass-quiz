@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 397,
-  "version": 1,
-  "revision": "rev-397-1",
+  "version": 2,
+  "revision": "rev-397-2",
   "status": "review",
-  "sourceDigest": "700c85fe09e400ed76caf8b9b2d838c96d28375c0a07b3ee10a18126fc6b004d",
+  "sourceDigest": "97f9aea4eb92de8a08dab721aba5f037d95cd95bddeccbb53878f0a5a2e93520",
   "intro": "397/intro.md",
   "sections": [
     {
@@ -93,7 +93,9 @@
         "108-1_FA_027",
         "112-2_FA_018"
       ],
-      "extensions": []
+      "extensions": [
+        "non-parenteral-medication#oral"
+      ]
     },
     {
       "key": "t-7372",
@@ -186,7 +188,10 @@
         "107-2_FA_020",
         "112-3_FA_008"
       ],
-      "extensions": []
+      "extensions": [
+        "opioids#dependence-terms",
+        "loop-diuretics#education"
+      ]
     },
     {
       "key": "t-6037",
@@ -294,7 +299,9 @@
         "107-1_FA_016",
         "110-1_FA_021"
       ],
-      "extensions": []
+      "extensions": [
+        "medication-administration-principles#nursing-process"
+      ]
     },
     {
       "key": "t-6036",
@@ -377,10 +384,12 @@
         }
       ],
       "practiceIds": [
-        "113-3_MS_021",
-        "106-1_MS_034"
+        "113-3_MS_021"
       ],
-      "extensions": []
+      "extensions": [
+        "patient-safety-environment#medical-waste",
+        "hospital-safety-environment#medical-waste"
+      ]
     },
     {
       "key": "t-7381",

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "05_基護",
   "chapterId": 394,
-  "version": 1,
-  "revision": "rev-394-1",
+  "version": 2,
+  "revision": "rev-394-2",
   "status": "review",
-  "sourceDigest": "d9ebe7b5416b65669efc125f2e2a31fd57e228515ebc9ff1e77ca439e6f87b84",
+  "sourceDigest": "ae94af3db3332fc92f82ab2a3e4460102115d4d357d4441f7aac30c1242ac23a",
   "intro": "394/intro.md",
   "sections": [
     {
@@ -263,7 +263,9 @@
         "112-2_FA_039",
         "113-1_FA_026"
       ],
-      "extensions": []
+      "extensions": [
+        "gas-exchange-transport#chemoreceptors"
+      ]
     },
     {
       "key": "t-7341",
