@@ -4,6 +4,8 @@
 
 | 檔案 | 還要用在哪 |
 |---|---|
+| [sol-fix-list-109c](sol-fix-list-109c.md) | 第 117 節詳解修正 |
+| [small-text-decisions-116](small-text-decisions-116.md) | 第 116 節小字修改 |
 | [report-astra-short-titles-115](report-astra-short-titles-115.md) | 之後改章節標題的做法 |
 | [report-opus-110](report-opus-110.md) | 已審過合併；部署後可封存 |
 | [sol-fix-list-109a](sol-fix-list-109a.md)、[109b](sol-fix-list-109b.md) | 已修完（112）；下一批 109c 的格式範本 |
