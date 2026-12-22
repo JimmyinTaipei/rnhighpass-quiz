@@ -3,18 +3,18 @@
 > 唯一的「進行中」清單：只放還沒做完的事。做完打勾、寫 commit 或部署版本；**全部打勾的節，下次整理時搬到 `docs/archive/`**
 > 12-22 以前的完整紀錄（章節閱讀 R1～R7、162 章製作、檢驗擴充 8 輪、C-2／C-3、94／105）封存在 [checklist-2026-12-22](../archive/docs-2026-12/checklist-2026-12-22.md)，做完的報告在 [reports-2026-12](../archive/reports-2026-12/)
 > 順序與時程看 [launch-plan](../launch-plan.md)；提示詞在 [交辦提示詞](交辦提示詞.md)；功能規劃在 [feature-backlog](../feature-backlog.md)
-> **目前 A：Opus**｜正式站 `d125a56c`（12-22 下午，main `a430769a`）、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0008
+> **目前 A：Opus**｜正式站 `6daebec0`（12-22 晚，main `0dab5df9`）、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0008
 
 **給製作者**：狀態行寫在該列下面，不打勾
 
 ## 一、發布前要做完
 
 - [x] 1. **題庫詳解第一批修正**（504 題）：12-22 部署 d125a56c
-- [x] 2. **章節頁小字精簡＋知識庫列表標籤右置、全站小字修改**（[110](reports/report-opus-110.md)、[116](reports/report-opus-116.md)）：12-22 部署 d125a56c；考場站還沒更新，等硬碟 ≥9 GB
-- [ ] 3. **其餘詳解審查**（交辦第 109 節，Muse＋Gemini）：37／67 份；1～33 份都已修完（117 共 392 題，12-22 審過合併，等部署），可以先產 5 年版 PDF，67 份修完再產 11 年版
+- [x] 2. **章節頁小字精簡＋知識庫列表標籤右置、全站小字修改**（[110](reports/report-opus-110.md)、[116](reports/report-opus-116.md)）：12-22 部署 d125a56c；考場站還沒更新，使用者 12-22 定 12/25 後再做
+- [ ] 3. **其餘詳解審查**（交辦第 109 節，Muse＋Gemini）：37／67 份；1～33 份都已修完（117 共 392 題，12-22 部署 6daebec0），可以先產 5 年版 PDF，67 份修完再產 11 年版
 - [x] 4. **精簡過長子節標題** 213 筆（[回報](reports/report-astra-short-titles-115.md)）：12-22 部署 d125a56c
 - [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），109 第 1～33 份 12-22 已審完、修完，下一步寫交辦給 Astra medium
-- [ ] 6. **使用說明「怎麼開始」**：114，12-22 審過合併，**等部署**（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
+- [x] 6. **使用說明「怎麼開始」**：114，12-22 部署 6daebec0（[getting-started-guide](getting-started-guide.md)）
 
 ## 二、發布前檢查（launch-plan 第三節）
 
@@ -23,6 +23,8 @@
 - [ ] 3. **12-31 晚上**拿掉 noindex、changelog 只留「正式上線」、多保命網站加連結（見 launch-plan；1-01 公開宣布）
 
 ## 三、發布後
+
+- [ ] **部署加速**（交辦第 118 節，12/25 後送）：只改內容時不重傳全站；考場站更新也排 12/25 後；「累積一批、一天部署一次」正式上線後再談
 
 - [ ] **疑似照課本表格編排 121 筆**（Helium 12-20 清單在 `docs/specs/reports/report-helium-textbook-sources.md` 第 8 節）：交 Neon high 改成自己的分類與順序，不急、發布後做
 
