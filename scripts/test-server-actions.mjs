@@ -115,9 +115,9 @@ test("資料庫錯誤原文只進伺服器 log，不回給前端", async () => {
   env.session.error = { code: "XX000", message: SECRET };
   const row = { questionId: "114-3_FA_001", selectedOption: "A", isCorrect: true, at: Date.now() };
   for (const run of [
-    () => env.setFavorite("114-3_FA_001", true),
-    () => env.setKnowledgeFavorite("nursing-process", true),
-    () => env.setTableFavorite("kb-nursing-process-1", false),
+    () => env.setFavorite("114-3_FA_001", true, UID),
+    () => env.setKnowledgeFavorite("nursing-process", true, UID),
+    () => env.setTableFavorite("kb-nursing-process-1", false, UID),
     () => env.setAnswerMarks("114-3_FA_001", 1, UID),
     () => env.submitAnswers([row], "practice", UID),
   ]) {
@@ -154,4 +154,25 @@ test("國考與學校考試：換帳號後修改要說明原因，識別碼不�
   }
   assert.equal((await env.updateNationalPlanDate("x", "2027-02-01")).code, "invalid");
   assert.equal(env.session.calls.length, 0);
+});
+
+test("收藏：帳號不符或沒帶帳號不寫入，相符才寫", async () => {
+  const env = setup();
+  const saves = [
+    (uid) => env.setFavorite("114-3_FA_001", true, uid),
+    (uid) => env.setFavorite("114-3_FA_001", false, uid),
+    (uid) => env.setKnowledgeFavorite("nursing-process", true, uid),
+    (uid) => env.setTableFavorite("kb-nursing-process-1", false, uid),
+  ];
+  for (const save of saves) {
+    for (const uid of ["22222222-2222-4222-8222-222222222222", "", null, undefined]) {
+      assert.deepEqual(await save(uid), { ok: false, reason: "account_changed" });
+    }
+  }
+  assert.equal(env.session.calls.length, 0);
+  for (const save of saves) assert.deepEqual(await save(UID), { ok: true });
+  assert.equal(env.session.calls.length, saves.length);
+  env.session.user = null;
+  for (const save of saves) assert.deepEqual(await save(UID), { ok: false, reason: "not_logged_in" });
+  assert.equal(env.session.calls.length, saves.length);
 });

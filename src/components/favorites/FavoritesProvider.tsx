@@ -38,7 +38,7 @@ interface FavoritesContextValue {
     kind?: FavoriteKind,
     /** 指定要變成的狀態（復原用）；不給就是反轉目前狀態 */
     to?: boolean,
-  ) => Promise<"not_logged_in" | "favorites_limit" | "failed" | null>;
+  ) => Promise<"not_logged_in" | "favorites_limit" | "account_changed" | "failed" | null>;
   /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」與讀取失敗重試等情境立即同步） */
   refresh: () => Promise<void>;
   /**
@@ -297,8 +297,8 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       apply(next); // optimistic
       try {
         const res = kind === "table"
-          ? await setTableFavorite(id, next)
-          : kind === "knowledge" ? await setKnowledgeFavorite(id, next) : await setFavorite(id, next);
+          ? await setTableFavorite(id, next, capturedViewerKey)
+          : kind === "knowledge" ? await setKnowledgeFavorite(id, next, capturedViewerKey) : await setFavorite(id, next, capturedViewerKey);
         if (activeKeyRef.current !== capturedViewerKey) return null;
         if (!res.ok) {
           apply(!next);
@@ -308,6 +308,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           }
           if (res.reason === "favorites_limit") {
             return "favorites_limit" as const;
+          }
+          if (res.reason === "account_changed") {
+            return "account_changed" as const;
           }
           return "failed" as const;
         }

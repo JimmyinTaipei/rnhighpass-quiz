@@ -604,6 +604,16 @@ export async function updateTable(
 
 const FAVORITE_FAILED = "收藏沒有儲存，請稍後再試";
 
+/** 收藏寫入前核對帳號：另一個分頁換了帳號、這頁還沒重載時不寫入，實際寫入的身分一律取自 getUser() */
+async function requireFavoriteUser(
+  expectedUserId: string | null | undefined,
+): Promise<{ ok: true; supabase: SupabaseServer; userId: string } | { ok: false; reason: string }> {
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  const guard = verifyExpectedFormUser(userData.user?.id, expectedUserId);
+  return guard.ok ? { ok: true, supabase, userId: guard.userId } : guard;
+}
+
 /** 題目 id 的形狀(如 '114-3_FA_032')。擋掉奇怪的輸入，實際存在與否交給 FK。 */
 const QUESTION_ID_RE = /^[\w-]{1,64}$/;
 
@@ -614,14 +624,14 @@ const QUESTION_ID_RE = /^[\w-]{1,64}$/;
 export async function setFavorite(
   questionId: string,
   on: boolean,
+  expectedUserId?: string | null,
 ): Promise<{ ok: boolean; reason?: string }> {
   if (typeof questionId !== "string" || !QUESTION_ID_RE.test(questionId)) {
     return { ok: false, reason: "格式錯誤" };
   }
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, reason: "not_logged_in" };
-  const userId = userData.user.id;
+  const auth = await requireFavoriteUser(expectedUserId);
+  if (!auth.ok) return auth;
+  const { supabase, userId } = auth;
 
   const { error } = on
     ? await supabase
@@ -729,16 +739,16 @@ export async function listFavoriteIds(): Promise<ListFavoriteIdsResult> {
 export async function setTableFavorite(
   tableId: string,
   on: boolean,
+  expectedUserId?: string | null,
 ): Promise<{ ok: boolean; reason?: string }> {
   if (typeof tableId !== "string" || !KNOWLEDGE_TABLE_ID_RE.test(tableId) || typeof on !== "boolean") {
     return { ok: false, reason: "格式錯誤" };
   }
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, reason: "not_logged_in" };
+  const auth = await requireFavoriteUser(expectedUserId);
+  if (!auth.ok) return auth;
+  const { supabase, userId } = auth;
   // Deletion is allowed even if the original table has since been removed.
   if (on && !(await loadKnowledgeTableIndex())?.[tableId]) return { ok: false, reason: "表格不存在" };
-  const userId = userData.user.id;
   const { error } = on
     ? await supabase.from("user_table_favorites").upsert({ user_id: userId, table_id: tableId }, { onConflict: "user_id,table_id", ignoreDuplicates: true })
     : await supabase.from("user_table_favorites").delete().eq("user_id", userId).eq("table_id", tableId);
@@ -760,6 +770,7 @@ const KNOWLEDGE_TARGET_RE = /^[a-z0-9-]{1,100}(#[\w~-]{1,90})?$/;
 export async function setKnowledgeFavorite(
   target: string,
   on: boolean,
+  expectedUserId?: string | null,
 ): Promise<{ ok: boolean; reason?: string }> {
   if (typeof target !== "string" || !KNOWLEDGE_TARGET_RE.test(target) || typeof on !== "boolean") {
     return { ok: false, reason: "格式錯誤" };
@@ -770,10 +781,9 @@ export async function setKnowledgeFavorite(
       return { ok: false, reason: "章節不存在" };
     }
   }
-  const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, reason: "not_logged_in" };
-  const userId = userData.user.id;
+  const auth = await requireFavoriteUser(expectedUserId);
+  if (!auth.ok) return auth;
+  const { supabase, userId } = auth;
 
   const { error } = on
     ? await supabase
