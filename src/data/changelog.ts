@@ -42,6 +42,16 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-22-1",
+    date: "2026-12-22",
+    items: [
+      { text: "11 科的章節頁都可以「讀本章」了：先看重點整理，再接著做這一章的考題", href: "/subjects" },
+      { text: "修正 130 題詳解的錯誤與過時內容，答案不變" },
+      { text: "從任何一頁登入後會回到原本的位置；搜尋後點進結果再返回，關鍵字與篩選會留著" },
+      { text: "手機點目錄或段落連結時，標題不再被上方的列遮住" },
+    ],
+  },
+  {
     id: "2026-12-17-2",
     date: "2026-12-17",
     items: [
