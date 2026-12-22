@@ -14,7 +14,7 @@ export default async function AdminReportsPage(props: PageProps<"/admin/reports"
 
   const searchParams = await props.searchParams;
   const raw = typeof searchParams.status === "string" ? searchParams.status : "new";
-  const status = raw in REPORT_STATUS_LABELS ? (raw as ReportStatus) : undefined;
+  const status = Object.hasOwn(REPORT_STATUS_LABELS, raw) ? (raw as ReportStatus) : undefined;
 
   const reports = await getAllReports(status);
   const questionIds = reports.flatMap((r) => (r.question_id ? [r.question_id] : []));

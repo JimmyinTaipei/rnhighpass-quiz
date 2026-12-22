@@ -20,7 +20,6 @@ import {
   REPORT_CATEGORIES,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
-  REPORT_STATUS_LABELS,
   ADMIN_SETTABLE_REPORT_STATUSES,
   type ReportCategory,
   type ReportStatus,
@@ -791,7 +790,7 @@ export async function submitReport(input: {
 }): Promise<{ ok: boolean; reason?: string; code?: "rate_limited" }> {
   if (!input || typeof input !== "object") return { ok: false, reason: "格式錯誤" };
   const { category, questionId, tableId, pagePath } = input;
-  if (typeof category !== "string" || !(category in REPORT_CATEGORIES)) {
+  if (typeof category !== "string" || !Object.hasOwn(REPORT_CATEGORIES, category)) {
     return { ok: false, reason: "請選擇回報類型" };
   }
   const message = typeof input.message === "string" ? input.message.trim() : "";
@@ -847,7 +846,6 @@ export async function updateReportStatus(
   if (!auth.ok) return { ok: false, reason: auth.reason };
   if (
     !Number.isInteger(reportId) ||
-    !(status in REPORT_STATUS_LABELS) ||
     !ADMIN_SETTABLE_REPORT_STATUSES.includes(status as ReportStatus)
   ) {
     return { ok: false, reason: "格式錯誤" };

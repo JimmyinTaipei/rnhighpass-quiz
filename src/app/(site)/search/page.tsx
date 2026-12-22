@@ -23,7 +23,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
   const value = (key: string) => (typeof sp[key] === "string" ? (sp[key] as string) : "");
   const subject = searchMeta.subjects.some(([id]) => id === value("subject")) ? value("subject") : "";
   const chapter = subject && searchMeta.chapters[value("chapter")]?.[0] === subject ? value("chapter") : "";
-  const type = !subject && value("type") in CATEGORY_LABELS ? value("type") : "";
+  const type = !subject && Object.hasOwn(CATEGORY_LABELS, value("type")) ? value("type") : "";
   const sitting = parseSittingFilter(sp);
   let scope = SEARCH_SCOPES.find((s) => s.key === value("scope"))?.key ?? "all";
   if (subject && scope === "knowledge") scope = "all";

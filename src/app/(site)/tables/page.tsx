@@ -59,7 +59,7 @@ export default async function TablesPage(props: PageProps<"/tables">) {
   const kbInitial = {
     q: clampSearchQuery(rawQ.trim()).value,
     sys: typeof searchParams.sys === "string" && systemFilters.some((f) => f.key === searchParams.sys) ? searchParams.sys : "",
-    cat: typeof searchParams.cat === "string" && searchParams.cat in CATEGORY_LABELS ? (searchParams.cat as KnowledgeCategory) : "",
+    cat: typeof searchParams.cat === "string" && Object.hasOwn(CATEGORY_LABELS, searchParams.cat) ? (searchParams.cat as KnowledgeCategory) : "",
   };
   // 比較表卡片上的「出自〈知識頁〉」
   const origins: Record<string, string> = {};
