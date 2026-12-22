@@ -1,21 +1,17 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
 import { ListChecks } from "lucide-react";
 import { Button, FOCUS, LinkButton, Spinner } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { useArticle } from "@/components/learn/ArticleShell";
 import { isScopeNarrowerThan } from "@/lib/global-scope";
 
-const QuestionList = dynamic(
+const QuestionList = lazyPart(
   () => import("@/components/learn/QuestionList").then((m) => m.QuestionList),
-  {
-    loading: () => (
-      <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
-        <Spinner label="載入考題中" /> 載入考題中…
-      </div>
-    ),
-  },
+  <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
+    <Spinner label="載入考題中" /> 載入考題中…
+  </div>,
 );
 import type { ChapterRef } from "@/lib/data";
 import { scopeCountText } from "@/lib/question-sets";

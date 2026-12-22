@@ -1,9 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { permissions } from "@/lib/notes/permissions";
 import { Button, Checkbox, LinkButton, Textarea } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { Segmented } from "@/components/ui/controls";
 import { Dialog, useToast } from "@/components/ui/overlays";
 import { AI_MODELS, price, type AiScope, type Mode } from "@/lib/ai/config";
@@ -329,7 +329,7 @@ function Panel({
   );
 }
 
-const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
+const Editor = lazyPart(() => import("./Editor").then((m) => m.default), <p>載入編輯器中…</p>);
 
 function Answer({
   destination,

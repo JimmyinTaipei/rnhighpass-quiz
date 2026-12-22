@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import {
@@ -21,14 +20,16 @@ import { NoteIcon, TableNotesProvider } from "@/components/notes/TargetNotesDraw
 import { ReportPreviewProvider } from "@/components/report/ReportButton";
 import { Sheet } from "@/components/ui/overlays";
 import { Button, ListCard, ListRow, Notice } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import type { KbPromptInput } from "@/lib/ai/kb-prompt";
 import { chapterFavoriteTarget, parseChapterSectionTarget } from "@/lib/knowledge-favorites";
 import { permissions } from "@/lib/notes/permissions";
 
-const TargetNotes = dynamic(() => import("@/components/notes/QuestionNotes"), {
-  loading: () => <p className="py-4 text-ui text-ink-muted">讀取筆記中…</p>,
-});
+const TargetNotes = lazyPart(
+  () => import("@/components/notes/QuestionNotes").then((m) => m.default),
+  <p className="py-4 text-ui text-ink-muted">讀取筆記中…</p>,
+);
 
 const EXCLUDED_AI_SELECTOR =
   "table,figure,.kb-table-block,.kb-questions,.kb-embed,[data-hl-exclude],dialog,button,summary,textarea,input,[contenteditable]";

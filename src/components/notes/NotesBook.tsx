@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Download, Pin, Plus } from "lucide-react";
 import { Badge, Button, Chip, Disclosure, LinkButton, SearchField, Select, TextField } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { useToast } from "@/components/ui/overlays";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
 import { useNotesDraftGuard } from "@/components/favorites/FavoritesTabShell";
@@ -25,7 +25,7 @@ import { updatedAt } from "./NoteBody";
 import { SpaceManager } from "./SpaceManager";
 import { Quota } from "./Quota";
 
-const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
+const Editor = lazyPart(() => import("./Editor").then((m) => m.default), <p>載入編輯器中…</p>);
 
 type Demo = {
   notes: Note[];

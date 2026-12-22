@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
 import { Flag } from "lucide-react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Sheet } from "@/components/ui/overlays";
 import { Button, IconButton, Notice, Spinner } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import type { ReportCategory } from "@/lib/report-fields";
 
 const ReportPreviewContext = createContext(false);
@@ -15,13 +15,12 @@ export function ReportPreviewProvider({ children }: { children: ReactNode }) {
   return <ReportPreviewContext.Provider value={true}>{children}</ReportPreviewContext.Provider>;
 }
 
-const ReportForm = dynamic(() => import("./ReportForm").then((m) => m.ReportForm), {
-  loading: () => (
-    <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
-      <Spinner label="載入回報表單中" /> 載入中…
-    </div>
-  ),
-});
+const ReportForm = lazyPart(
+  () => import("./ReportForm").then((m) => m.ReportForm),
+  <div className="flex items-center gap-2 py-4 text-ui text-ink-muted">
+    <Spinner label="載入回報表單中" /> 載入中…
+  </div>,
+);
 
 interface ReportButtonProps {
   questionId?: string;
