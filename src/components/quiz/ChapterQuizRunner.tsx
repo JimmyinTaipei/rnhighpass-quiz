@@ -118,9 +118,9 @@ interface ChapterQuizRunnerProps {
    * 跨章節測驗(沒有單一章節可言)也能沿用同一個 runner。
    */
   scopeLabel: string;
-  /** 整卷一般作答隱藏計時介面；每題作答紀錄沿用既有欄位 */
+  /** 整卷練習隱藏計時介面；每題作答紀錄沿用既有欄位 */
   hideTimer?: boolean;
-  /** D1：歷年考題整卷一般作答強制維持原卷選項順序，不更動也不回寫全站偏好 */
+  /** D1：歷年考題整卷練習強制維持原卷選項順序，不更動也不回寫全站偏好 */
   forceOriginalOptionOrder?: boolean;
   questions: Question[];
   isLoggedIn: boolean;
@@ -2297,7 +2297,7 @@ function ChapterQuizRunnerInner({
       >
         <div className="p-4">
           <p className="mb-3 text-meta text-ink-muted">
-            已作答 {answeredCount} 題・未作答 {questions.length - answeredCount} 題（粉紅色格子）。點題號可以跳到該題。
+            已作答 {answeredCount} 題・未作答 {questions.length - answeredCount} 題（粉紅色格子）
           </p>
           <AnswerSheet
             cells={sheetCells}
@@ -2323,7 +2323,7 @@ function ChapterQuizRunnerInner({
               ? "這一輪已改成立即顯示，不能再改回交卷後顯示"
               : lockedFeedback
                 ? "已開始作答，切換前會先確認"
-                : "立即顯示：選了馬上看答案與詳解；交卷後顯示：像模擬考，交卷前可以改答"
+                : undefined
           }
         >
           <div className="segmented">
@@ -2345,8 +2345,7 @@ function ChapterQuizRunnerInner({
         {!hideTimer && (
           <div className="-mx-2 border-b border-card-border py-1 last:border-0">
             <Switch
-              label="計時"
-              hint="在上方顯示已用時間，結果頁會列出每題平均"
+              label="計時（看已用時間）"
               checked={prefs.timer}
               onChange={(e) => setPreference("timer", e.currentTarget.checked)}
             />
@@ -2355,7 +2354,7 @@ function ChapterQuizRunnerInner({
         {forceOriginalOptionOrder ? (
           <SettingRow
             label="選項順序"
-            hint="歷年整卷一般作答固定維持原卷順序，不會更動你的全站刷題偏好"
+            hint="歷年整卷練習固定維持原卷順序，不會更動你的全站刷題偏好"
           >
             <span className="text-meta font-medium text-ink-muted">原卷順序</span>
           </SettingRow>
@@ -2363,18 +2362,17 @@ function ChapterQuizRunnerInner({
           <div className="-mx-2 border-b border-card-border py-1">
             <Switch
               label="選項打亂"
-              hint={roundShuffle === undefined ? "作答前打亂 A–D，歷年考題整卷作答維持原卷順序" : "變更在下一輪生效，歷年考題整卷作答維持原卷順序"}
               checked={prefs.shuffleOptions}
               onChange={(e) => setPreference("shuffleOptions", e.currentTarget.checked)}
             />
           </div>
         )}
-        <SettingRow label="操作說明" hint="快捷鍵與跳題方式">
+        <SettingRow label="操作說明">
           <Button size="md" onClick={() => setDialog("shortcuts")}>
             查看
           </Button>
         </SettingRow>
-        <p className="mt-3 text-meta text-ink-muted">設定會記在這台裝置上，下次練習沿用。</p>
+        <p className="mt-3 text-meta text-ink-muted">設定會記在這台裝置上，下次練習沿用</p>
         </div>
       </Sheet>
 
@@ -2546,12 +2544,12 @@ function ChapterQuizRunnerInner({
 }
 
 
-function SettingRow({ label, hint, children }: { label: string; hint: string; children: React.ReactNode }) {
+function SettingRow({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-card-border py-3 last:border-0">
       <div className="min-w-0">
         <p className="text-ui font-medium text-ink-strong">{label}</p>
-        <p className="text-meta text-ink-muted">{hint}</p>
+        {hint && <p className="text-meta text-ink-muted">{hint}</p>}
       </div>
       <div className="shrink-0">{children}</div>
     </div>

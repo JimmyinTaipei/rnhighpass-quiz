@@ -135,11 +135,13 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         }
       />
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <ViewControls view="quiz" reveal={reveal} modes={["quiz"]} />
-        <span className="text-meta text-ink-muted">
-          不計時、不交卷；看答案不記入作答紀錄
-        </span>
+      <div className="mb-6">
+        <ViewControls
+          view="quiz"
+          reveal={reveal}
+          modes={["quiz"]}
+          trailing={<span className="text-meta text-ink-muted">不計入作答紀錄</span>}
+        />
       </div>
 
       {/* 題目依裝置偏好分組，網址 ?g= 記住目前組別 */}
