@@ -13,7 +13,7 @@
 - [x] 2. **章節頁小字精簡＋知識庫列表標籤右置、全站小字修改**（[110](reports/report-opus-110.md)、[116](reports/report-opus-116.md)）：12-22 部署 d125a56c；考場站還沒更新，使用者 12-22 定 12/25 後再做
 - [ ] 3. **其餘詳解審查**（交辦第 109 節，Muse＋Gemini）：37／67 份；1～33 份都已修完（117 共 392 題，12-22 部署 6daebec0），可以先產 5 年版 PDF，67 份修完再產 11 年版
 - [x] 4. **精簡過長子節標題** 213 筆（[回報](reports/report-astra-short-titles-115.md)）：12-22 部署 d125a56c
-- [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），109 第 1～33 份 12-22 已審完、修完，下一步寫交辦給 Astra medium
+- [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），109 第 1～33 份 12-22 已審完、修完；交辦已寫好（第 119 節程式與樣本、第 120 節全套與兩站下載），等使用者送 119
 - [x] 6. **使用說明「怎麼開始」**：114，12-22 部署 6daebec0（[getting-started-guide](getting-started-guide.md)）
 
 ## 二、發布前檢查（launch-plan 第三節）
