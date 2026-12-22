@@ -26,6 +26,7 @@ import { examPaperBrowseHref, isExamGroupId } from "@/lib/plans";
 import { AnswerSheet } from "./AnswerSheet";
 import { QuestionStem, optionText } from "./QuestionView";
 import { RichText } from "./RichText";
+import { ResultGuard } from "@/components/ui/ResultGuard";
 
 export function correctAnswerLabel(answer: string) {
   if (isBonusAnswer(answer)) return "送分";
@@ -170,7 +171,7 @@ export function ResultView({
   const browseHref = simplified ? mockExamPaperBrowseHref(paperSlug, groupId) : null;
 
   return (
-    <div className="space-y-6">
+    <ResultGuard className="space-y-6">
       {sessionSaveFailed && !loginNextPath && saveStatus !== "saved" && (
         <div
           role="alert"
@@ -588,6 +589,6 @@ export function ResultView({
           )}
         </div>
       </div>
-    </div>
+    </ResultGuard>
   );
 }

@@ -86,6 +86,7 @@ import {
 } from "@/lib/quiz-utils";
 import { EASE_OUT } from "@/lib/motion";
 import { Button, Card, EmptyState, FOCUS, IconButton, LinkButton, Notice, Stat, Switch, buttonClass } from "@/components/ui/primitives";
+import { ResultGuard } from "@/components/ui/ResultGuard";
 import { Dialog, Sheet, useToast } from "@/components/ui/overlays";
 import { useHideMobileTopBar, useRegisterBackOverride } from "@/components/shell/BackOverride";
 import type { KnowledgeRef } from "@/lib/knowledge/exam";
@@ -1836,7 +1837,7 @@ function ChapterQuizRunnerInner({
       : 0;
 
     return (
-      <div>
+      <ResultGuard>
         {/* 回到開始這輪測驗的頁面（21c）；手機由 MobileTopBar 提供單一返回鍵，電腦版顯示於左上角（Muse #12） */}
         <div className="mb-2 hidden lg:block">
           <LinkButton href={reviewHref} onClick={returnFromResult} variant="plain" icon={ArrowLeft} className="-ml-2">
@@ -1977,7 +1978,7 @@ function ChapterQuizRunnerInner({
             {reviewLabel}
           </Link>
         </div>
-      </div>
+      </ResultGuard>
     );
   }
 
