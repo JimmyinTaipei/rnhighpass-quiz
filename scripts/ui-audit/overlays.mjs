@@ -225,12 +225,12 @@ export const cases = [
       await page.ready();
       const after = await cards();
       check(after < before && after >= 0, `選 114 年起，題數 ${before} → ${after}`);
-      await page.back();
       await page.goto("/settings#scope");
       await page.click("button::=最近 3 年");
       await page.settle();
-      await page.goto("/quiz");
-      check(await page.js("/最近 3 年|11[345]/.test(document.querySelector('main').innerText)"), "設定的範圍沒有帶到刷題頁");
+      await page.goto(CH + "?view=quiz");
+      const scoped = await cards();
+      check(scoped < before && scoped > 0, `設定最近 3 年後，章節題數 ${before} → ${scoped}`);
     },
   },
   {

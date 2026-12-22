@@ -13,7 +13,7 @@ import { launch } from "./driver.mjs";
 
 const { values: opt } = parseArgs({ options: {
   base: { type: "string", default: "http://localhost:3200" },
-  suite: { type: "string", default: "toc,overlays,pages,quiz" },
+  suite: { type: "string", default: "toc,overlays,pages,quiz,account,errors" },
   size: { type: "string", default: "mobile,desktop" },
   case: { type: "string", default: "" },
   theme: { type: "string", default: "light" },
@@ -24,7 +24,8 @@ const { values: opt } = parseArgs({ options: {
 // next dev 才有的雜訊：本機 D1 沒有 comments 表（留言數回 500）；目錄錨點先展開 <details> 造成的 hydration 提醒
 const DEV_NOISE = /status of 500 .*localhost|A tree hydrated but some attributes/;
 const local = new URL(opt.base).hostname === "localhost";
-const realProblems = (page) => page.problems.filter((p) => !local || !DEV_NOISE.test(p));
+// /favicon.ico 是瀏覽器自己要的，網站用 icon.png（低，已記錄）
+const realProblems = (page) => page.problems.filter((p) => !/\/favicon\.ico$/.test(p) && !(local && DEV_NOISE.test(p)));
 
 const queue = [];
 for (const suite of opt.suite.split(",")) {
