@@ -86,7 +86,6 @@ export function ExamsGridView({
       <PageHeader
         className="mb-0 [&_h1]:max-md:sr-only"
         title="歷年考題"
-        description="依梯次與考科瀏覽完整歷年考卷與詳解，不計時、不交卷"
         actions={
           <LinkButton href="/exams/trends" variant="soft" icon={TrendingUp}>
             國考章節趨勢
