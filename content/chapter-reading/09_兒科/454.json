@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 454,
-  "version": 5,
-  "revision": "rev-454-5",
+  "version": 6,
+  "revision": "rev-454-6",
   "status": "approved",
   "sections": [
     {
@@ -488,7 +488,7 @@
     }
   ],
   "intro": "454/intro.md",
-  "sourceDigest": "16580d34c48afad3a9939f4d2978fc52065e61a32226a54c38074de4f8ad01e6",
+  "sourceDigest": "71f79e4a2c49576fd431ec145686f2bb8c682ada7f21b6a16cdd61446484837d",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

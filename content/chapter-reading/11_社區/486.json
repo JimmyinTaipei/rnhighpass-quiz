@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 486,
-  "version": 6,
-  "revision": "rev-486-6",
+  "version": 7,
+  "revision": "rev-486-7",
   "status": "approved",
   "intro": "486/intro.md",
   "sections": [
@@ -381,7 +381,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "ba4bfaf69aed799d505015edac60d6bb934370ffd78f35cac96279fe033b06b1",
+  "sourceDigest": "211f6cba95924fe3cd25bc747fc76e199170589a456b6fed18eba2063dfe7853",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

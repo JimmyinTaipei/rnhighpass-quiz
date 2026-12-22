@@ -46,6 +46,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
     date: "2026-12-22",
     items: [
       { text: "新增「怎麼開始」：準備國考、期中期末考，或只想查一個東西，各從哪裡開始", href: "/guide/start" },
+      { text: "再修正 392 題詳解：更正錯誤與過時的內容、錯字，答案不變" },
     ],
   },
   {
