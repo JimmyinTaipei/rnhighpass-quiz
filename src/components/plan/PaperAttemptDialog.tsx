@@ -49,10 +49,9 @@ export function PaperAttemptDialog({
         <FileText size={20} aria-hidden className="shrink-0 text-subj-deep" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-ui font-semibold text-ink-strong">一般作答</span>
+            <span className="text-ui font-semibold text-ink-strong">整卷練習</span>
             {!isLoggedIn && <span className="text-meta font-medium text-subj-deep">登入後可用</span>}
           </div>
-          <p className="mt-1 text-meta text-ink-muted">可選立即對答或交卷後對答，能標不確定與錯因，不計時</p>
           {answered > 0 && (
             <p className="mt-1 text-meta text-ink-muted">會從第 1 題整卷重寫，作答照常記錄</p>
           )}

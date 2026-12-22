@@ -32,7 +32,7 @@ export async function generateMetadata(
   }
   const label = `${sittingLabel(paper)} ${EXAM_GROUP_LABELS[group]}`;
   if (searchParams.all === "1") {
-    return { title: `${label} 整卷一般作答` };
+    return { title: `${label} 整卷練習` };
   }
   return {
     title: `${label} 未作答題`,
@@ -41,7 +41,7 @@ export async function generateMetadata(
 }
 
 /**
- * 單卷練習：整卷一般作答（all=1）或只做還沒做的題（預設）。
+ * 單卷練習：整卷練習（all=1）或只做還沒做的題（預設）。
  * 從 quiz-index 取原卷題號，再沿用 ChapterQuizRunner 的記錄流程。
  */
 export default async function PaperQuizPage(
@@ -113,7 +113,7 @@ export default async function PaperQuizPage(
     <main data-group={group} className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <ChapterQuizRunner
         key={fullPaper ? "full" : "unanswered"}
-        scopeLabel={`${paperTitle}・${fullPaper ? "整卷" : "還沒做的"} ${questionCountText("S9", orderedQuestions.length)}`}
+        scopeLabel={`${paperTitle}・${fullPaper ? "整卷練習" : "還沒做的"} ${questionCountText("S9", orderedQuestions.length)}`}
         questions={orderedQuestions}
         knowledgeByQuestion={knowledgeForQuestions(orderedQuestions.map((q) => q.id))}
         isLoggedIn={!!user}
