@@ -18,6 +18,7 @@ export const cases = [
     async run(page, { check }) {
       await page.goto(url);
       if (name === "留言") { await page.clickJs("__ui.all('main [data-chain-id] button').find(n=>/^A 選項/.test(__ui.text(n)))", "選項 A"); await page.waitFor(spec); }
+      else await page.waitFor(spec); // 登入狀態確認後按鈕才出現
       await page.js(`(()=>{const n=${page.q(spec)};if(__ui.point(n).covered)n.scrollIntoView({block:"center",behavior:"instant"})})()`);
       await page.settle();
       const y = await page.js("scrollY");

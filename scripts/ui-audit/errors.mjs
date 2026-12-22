@@ -5,6 +5,7 @@ export const cases = [
   ...["/chapters/99999", "/learn/not-a-page", "/tables/not-a-table", "/exams/999-1/MS", "/exams/114-2/XX", "/diseases/不存在的疾病", "/subjects/99_x", "/k/not-a-page", "/nope", "/chapters/390/quiz?topic=1", "/learn/%E0%A4%A"].map((url) => ({
     name: "找不到 " + url, allowErrors: true,
     async run(page, { check, note }) {
+      if (url.includes("%E0%A4%A") && page.base.includes("localhost")) return note("next dev 自己回 400，請在預覽站測");
       await page.cdp("Page.navigate", { url: page.base.replace(/\/$/, "") + url });
       await page.sleep(300);
       await page.until("document.readyState==='complete'&&document.body.innerText.length>10", "頁面", 20000);

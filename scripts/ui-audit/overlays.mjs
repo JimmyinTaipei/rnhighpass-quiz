@@ -81,6 +81,7 @@ export const cases = [
       const r = await page.js(`(()=>{const r=${inside}.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:r.bottom}})()`);
       const gap = r.t > 12 ? { x: page.view.width / 2, y: r.t / 2 } : r.l > 12 ? { x: r.l / 2, y: page.view.height / 2 } : null;
       if (gap) {
+        await page.sleep(450); // 剛開的 0.4 秒內點背景不算關閉（防連點）
         await page.clickAt(gap);
         await afterClose(page, check, "點背景", y);
       } else { note("佔滿畫面，沒有背景可點"); await page.key("Escape"); }
@@ -126,6 +127,7 @@ export const cases = [
       await afterClose(page, check, "關閉鈕", y);
       y = await openPanel();
       const top = await page.js(`${isPanel}.getBoundingClientRect().top`);
+      await page.sleep(450);
       await page.clickAt({ x: page.view.width / 2, y: Math.max(4, top / 2) });
       await afterClose(page, check, "點背景", y);
       y = await openPanel();
@@ -279,7 +281,9 @@ export const cases = [
       await page.back();
       await page.until("__ui.all('main a[href^=\"/learn/\"]').length>0", "返回後結果還在", 10000);
       check((await page.js("location.href")) === url, "返回後網址變了");
-      check(Math.abs((await page.js("scrollY")) - y) < 400, `返回後位置 ${y} → ${await page.js("scrollY")}`);
+      await page.sleep(1500);
+      const now = await page.js("scrollY");
+      check(Math.abs(now - y) < 80, `返回後位置 ${y} → ${now}`);
       await page.js("scrollTo(0,0)");
       await page.click("button::清除關鍵字");
       await page.settle();

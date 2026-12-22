@@ -71,7 +71,12 @@ const learnPages = [["知識頁", "/learn/infection-control"], ["知識頁長文
 
 export const cases = [
   ...chapterPages.map(([name, url]) => ({ name: "每個節點 " + name, async run(page, t) { await page.goto(url); await everyNode(page, t, "chapter"); } })),
-  ...learnPages.map(([name, url]) => ({ name: "每個節點 " + name, async run(page, t) { await page.goto(url); await everyNode(page, t, "learn", 40); } })),
+  ...learnPages.map(([name, url]) => ({ name: "每個節點 " + name, async run(page, t) {
+    await page.goto(url);
+    // 直接開 /k 會轉到完整頁
+    if (url.startsWith("/k/")) { await page.until("location.pathname.startsWith('/learn/')&&document.querySelector('main h1')", "轉到完整頁", 20000); await page.ready(); }
+    await everyNode(page, t, "learn", 40);
+  } })),
 
   ...[...chapterPages.slice(0, 2).map((p) => [...p, "chapter"]), [...learnPages[0], "learn"]].map(([name, url, kind]) => ({
     name: "返回、下一頁、重新整理、帶錨點直接開 " + name,
