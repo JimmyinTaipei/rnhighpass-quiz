@@ -11,7 +11,8 @@ export function TrackVisit({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (!loggedIn) return;
-    void recordLastVisit(slug);
+    // 只是記錄，失敗不影響閱讀
+    recordLastVisit(slug).catch(() => {});
   }, [loggedIn, slug]);
 
   return null;

@@ -53,7 +53,11 @@ export function GoogleLoginButton({ next, compact = false, tone = 'primary', onB
       if (!result.data.url) throw new Error('未取得 Google 登入網址，請再試一次')
       window.location.assign(result.data.url)
     } catch (cause) {
-      const reason = cause instanceof Error ? cause.message : '請重新整理頁面後再試一次'
+      // 只顯示自己寫的中文說明；登入服務、網路或載入失敗的英文原文留在 console
+      console.error('[login]', cause)
+      const reason = cause instanceof Error && /[\u4e00-\u9fff]/.test(cause.message)
+        ? cause.message
+        : '請確認網路，或重新整理頁面後再試一次'
       setError(`無法開啟登入：${reason}`)
     } finally {
       if (timer !== undefined) clearTimeout(timer)
