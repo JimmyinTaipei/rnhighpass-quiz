@@ -16,7 +16,7 @@
 - [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），109 第 1～33 份 12-22 已審完、修完；交辦已寫好（第 119 節程式與樣本、第 120 節全套與兩站下載），等使用者送 119
 - [x] 6. **使用說明「怎麼開始」**：114，12-22 部署 6daebec0（[getting-started-guide](getting-started-guide.md)）
 
-- [ ] 7. **首頁背景調整**（使用者 12-22 提，細節晚點再說，先不動）：手機（iPhone）背景還有 PDF 封面照片，要拿掉（電腦版沒有）；電腦版太陽、月亮會被切到；海浪最上緣平平的不好看。程式在 `src/components/home/HomeBackdrop.tsx`、圖在 `public/home-covers/`
+- [ ] 7. **首頁背景調整**（交辦第 121 節，排在 120 之後）：拿掉手機的 PDF 封面照片、太陽月亮不裁切、海浪上緣改圓弧；等使用者選海浪 A 或 B
 
 ## 二、發布前檢查（launch-plan 第三節）
 
