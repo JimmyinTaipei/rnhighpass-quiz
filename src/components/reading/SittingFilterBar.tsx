@@ -31,8 +31,8 @@ export function SittingFilterBar({
   inlineTrailing?: React.ReactNode;
   exportAction?: React.ReactNode;
   emptyState?: React.ReactNode;
-  /** 題數文字由頁面用 question-sets 組好傳進來(規格 A／規格 D) */
-  label: string;
+  /** 題數文字由頁面用 question-sets 組好傳進來(規格 A／規格 D)；沒傳就不顯示這一行 */
+  label?: string;
   /** 實際生效的起訖梯次（網址優先，其次全域範圍，最後全部） */
   effectiveFrom?: string | null;
   effectiveTo?: string | null;
@@ -117,7 +117,7 @@ export function SittingFilterBar({
           <div className="ml-auto flex justify-end max-md:w-full max-md:pt-1.5">{exportAction}</div>
         )}
       </div>
-      <p className="text-meta text-ink-muted tabular-nums">{label}</p>
+      {label && <p className="text-meta text-ink-muted tabular-nums">{label}</p>}
       {shown === 0 && (emptyState ?? (
         <p className="rounded-card bg-inset px-4 py-3 text-ui text-ink">
           這個範圍沒有題目，換一個範圍試試

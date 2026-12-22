@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExamPill } from "@/components/learn/ExamPill";
-import type { ArticleSummary } from "@/lib/knowledge/types";
-import { ArticleRowLabel } from "@/components/learn/ArticleRowLabel";
+import { FIELD_LABELS, type ArticleSummary } from "@/lib/knowledge/types";
+import { ArticleRowLabel, ArticleTag } from "@/components/learn/ArticleRowLabel";
 import { hasPediatricContent, PediatricBadge } from "@/components/learn/PediatricBadge";
 import { FOCUS, ListCard } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
@@ -10,7 +10,9 @@ export interface ArticleRowProps {
   article: ArticleSummary;
   /** 類型小標籤(「依考題數」混合清單用) */
   typeLabel?: string;
-  /** 低調小字,例如「主分類:心臟血管」 */
+  /** 主分類名稱：右側灰色標籤只寫名稱，讀螢幕軟體唸「主分類：」 */
+  systemLabel?: string;
+  /** 低調小字,例如「主要:心臟血管」 */
   note?: string;
   /** 疾病列右側:明確 related 的藥物、檢驗數 */
   related?: { drug: number; lab: number } | null;
@@ -22,11 +24,16 @@ export interface ArticleRowProps {
   variant?: "default" | "reference";
 }
 
-/** 緊湊列:標題、一行英文名、右上題數膠囊;不顯示摘要。放在 <ArticleRowList> 裡 */
-export function ArticleRow({ article, typeLabel, note, related, showDraft = false, showExamCount = true, variant = "default" }: ArticleRowProps) {
+/**
+ * 緊湊列:標題、一行英文名、右側「分類標籤 → 小兒 → 題數」;不顯示摘要。放在 <ArticleRowList> 裡
+ * 手機標題優先:右側放不下就整組換到下一行靠右。
+ */
+export function ArticleRow({ article, typeLabel, systemLabel, note, related, showDraft = false, showExamCount = true, variant = "default" }: ArticleRowProps) {
   const relatedText = related
     ? [related.drug > 0 && `${related.drug} 藥`, related.lab > 0 && `${related.lab} 檢驗`].filter(Boolean).join("・")
     : "";
+  const reference = variant === "reference";
+  const fieldLabel = !reference && article.field ? FIELD_LABELS[article.field] : undefined;
   return (
     <li>
       <Link
@@ -35,13 +42,22 @@ export function ArticleRow({ article, typeLabel, note, related, showDraft = fals
           "flex items-start gap-3 transition-colors duration-(--dur-fast) hover:bg-hover motion-reduce:transition-none",
           FOCUS,
           "focus-visible:-outline-offset-2",
-          variant === "reference" ? "px-3 py-2" : "px-4 py-2.5",
+          reference ? "px-3 py-2" : "flex-wrap gap-y-1 px-4 py-2.5 md:flex-nowrap",
         )}
       >
-        <ArticleRowLabel article={article} typeLabel={typeLabel} note={note} showDraft={showDraft} />
-        {(showExamCount || relatedText || hasPediatricContent(article)) && (
-          <span className="flex shrink-0 flex-col items-end gap-1 pt-0.5">
+        <ArticleRowLabel
+          article={article}
+          note={note}
+          showDraft={showDraft}
+          showField={reference}
+          className={reference ? undefined : "flex-auto md:flex-1"}
+        />
+        {(typeLabel || systemLabel || fieldLabel || showExamCount || relatedText || hasPediatricContent(article)) && (
+          <span className="ml-auto flex shrink-0 flex-col items-end gap-1 pt-0.5">
             <span className="flex items-center gap-2">
+              {typeLabel && <ArticleTag>{typeLabel}</ArticleTag>}
+              {systemLabel && <ArticleTag srPrefix="主分類：">{systemLabel}</ArticleTag>}
+              {fieldLabel && <ArticleTag>{fieldLabel}</ArticleTag>}
               <PediatricBadge article={article} />
               {showExamCount && <ExamPill count={article.examCount} />}
             </span>

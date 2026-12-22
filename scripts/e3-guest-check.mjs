@@ -627,8 +627,8 @@ try {
     await click(/題目瀏覽|^題目$/, true);
     await until("!!pick(/直接顯示答案/)");
     await click(/^(全部)?展開$/);
-    const counts = (await main()).match(/(主章|本章題目).*跨章收錄.*題/)?.[0];
-    await record("1.3", "切題目並展開", "主章與跨章數字好懂", counts || "未找到", counts ? manual : false);
+    const counts = (await main()).match(/[\d,]+ 題/)?.[0];
+    await record("1.3", "切題目並展開", "各節題數好懂", counts || "未找到", counts ? manual : false);
     const option = await click(/^A\s*選項/);
     await sleep();
     const id = await qid();

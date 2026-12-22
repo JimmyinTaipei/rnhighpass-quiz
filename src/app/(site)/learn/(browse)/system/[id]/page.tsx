@@ -27,8 +27,8 @@ export async function generateMetadata(props: PageProps<"/learn/system/[id]">): 
 
 interface Item {
   article: ArticleSummary;
-  /** alsoIn 頁:低調標示主分類 */
-  note?: string;
+  /** alsoIn 頁:右側灰色標籤標示主分類 */
+  systemLabel?: string;
 }
 
 function Rows({
@@ -45,11 +45,11 @@ function Rows({
   collapsible?: boolean;
   defaultExpanded?: boolean;
 }) {
-  const rows = items.map(({ article, note }) => (
+  const rows = items.map(({ article, systemLabel }) => (
     <ArticleRow
       key={article.slug}
       article={article}
-      note={note}
+      systemLabel={systemLabel}
       showDraft={showDraft}
       related={article.category === "disease" ? relatedCountsFor(article.slug) : null}
       typeLabel={withType ? SYSTEM_TYPE_CHIPS.find((c) => c.categories.includes(article.category))?.label : undefined}
@@ -80,8 +80,8 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
   // 跨系統(腫瘤、感染):不顯示 chips 與切換,依器官系統分組,病原體也列出
   if (domain.kind === "cross") {
     const all = [...primary, ...also];
-    const mainNote = (a: ArticleSummary) =>
-      a.system === id ? undefined : `主分類:${getDomain(a.system)?.name ?? a.system}`;
+    const mainLabel = (a: ArticleSummary) =>
+      a.system === id ? undefined : (getDomain(a.system)?.name ?? a.system);
     return (
       <div>
         <PageHeader
@@ -95,7 +95,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
         {all.length === 0 ? (
           <ComingSoon description={domain.description} />
         ) : (
-          <OrganGroups groups={groupByOrgan(all, byExamCount, mainNote)} showDraft={showDraft} />
+          <OrganGroups groups={groupByOrgan(all, byExamCount, undefined, mainLabel)} showDraft={showDraft} />
         )}
       </div>
     );
@@ -103,7 +103,7 @@ export default async function LearnSystemPage(props: PageProps<"/learn/system/[i
 
   const items: Item[] = [
     ...primary.map((article) => ({ article })),
-    ...also.map((article) => ({ article, note: `主分類:${getDomain(article.system)?.name ?? article.system}` })),
+    ...also.map((article) => ({ article, systemLabel: getDomain(article.system)?.name ?? article.system })),
   ]
     .filter(({ article }) => article.category !== "pathogen")
     .sort((a, b) => byExamCount(a.article, b.article));
