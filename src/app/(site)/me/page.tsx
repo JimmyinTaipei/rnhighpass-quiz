@@ -145,7 +145,7 @@ export default async function MePage() {
         <div className="min-w-0 flex-1">
           <p className="text-title font-semibold text-ink-strong">尚未登入</p>
           <p className="mb-2 text-meta text-ink-muted">登入後可以記錄作答、自動收錄錯題</p>
-          <GoogleLoginButton />
+          <GoogleLoginButton next="/me" />
         </div>
       )}
       {user && <LogoutButton userId={user.id} />}
