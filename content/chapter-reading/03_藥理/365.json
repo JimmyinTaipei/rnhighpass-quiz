@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 365,
-  "version": 2,
-  "revision": "rev-365-2",
+  "version": 3,
+  "revision": "rev-365-3",
   "status": "review",
   "intro": "365/intro.md",
   "sections": [
@@ -65,9 +65,7 @@
         }
       ],
       "practiceIds": [
-        "113-2_MS_021",
-        "111-1_MS_064",
-        "107-2_MS_043"
+        "111-1_MS_064"
       ],
       "extensions": []
     },
@@ -89,8 +87,7 @@
       ],
       "practiceIds": [
         "105-1_BM_057",
-        "106-2_MS_078",
-        "105-2_MS_063"
+        "106-2_MS_078"
       ],
       "extensions": []
     },
@@ -187,7 +184,7 @@
       "practiceIds": [
         "113-3_BM_036",
         "106-1_BM_057",
-        "113-2_BM_016"
+        "113-1_BM_036"
       ],
       "extensions": []
     },
@@ -284,6 +281,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7029-6",
+          "source": "thrombolytics#stemi",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -316,5 +320,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "55c7e810207cf1c879aec3643e06c0765dc193daecb31a32e85917469d0fcd09"
+  "sourceDigest": "b8f40026f807db8b123f2a3298323c00f2071a68fc9f8a084ebefec3c5946eec"
 }

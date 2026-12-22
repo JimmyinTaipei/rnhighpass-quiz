@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 368,
-  "version": 2,
-  "revision": "rev-368-2",
+  "version": 3,
+  "revision": "rev-368-3",
   "status": "review",
   "intro": "368/intro.md",
   "sections": [
@@ -64,8 +64,7 @@
       ],
       "practiceIds": [
         "115-3_BM_040",
-        "109-2_BM_052",
-        "108-1_BM_054"
+        "109-2_BM_052"
       ],
       "extensions": []
     },
@@ -116,8 +115,7 @@
         }
       ],
       "practiceIds": [
-        "114-1_BM_040",
-        "115-1_MS_024"
+        "114-1_BM_040"
       ],
       "extensions": []
     },
@@ -239,8 +237,6 @@
         }
       ],
       "practiceIds": [
-        "115-2_MS_026",
-        "113-2_MS_033",
         "108-1_OP_035"
       ],
       "extensions": []
@@ -396,7 +392,7 @@
       ],
       "practiceIds": [
         "114-3_BM_040",
-        "113-2_BM_040",
+        "106-2_BM_064",
         "112-3_BM_040"
       ],
       "extensions": []
@@ -454,5 +450,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "352493fd73d3d1b17c0b76eda3c76dbefa5a6f41453c746a3e4a994e9907822a"
+  "sourceDigest": "2842e95054f3796b05be369241aa8a97afe51e9f872f33752f0f0a5283b5adbd"
 }

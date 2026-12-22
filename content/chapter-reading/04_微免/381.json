@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 381,
-  "version": 2,
-  "revision": "rev-381-2",
+  "version": 3,
+  "revision": "rev-381-3",
   "status": "review",
   "intro": "381/intro.md",
   "sections": [
@@ -404,7 +404,7 @@
       "practiceIds": [
         "106-2_BM_076",
         "111-1_BM_079",
-        "112-3_BM_050"
+        "109-1_BM_075"
       ],
       "extensions": []
     },
@@ -461,5 +461,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "bc8453baebd9223e0a509a8ac239e65f7a1a14b9e70f5c740652e52e5142f67d"
+  "sourceDigest": "d5c4f0b89c0f306d0a47a8f47697d9ecf7795d5e2d0e9c8fd9717fc08f67b3cc"
 }

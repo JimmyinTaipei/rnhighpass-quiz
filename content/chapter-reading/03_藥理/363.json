@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 363,
-  "version": 1,
-  "revision": "rev-363-1",
+  "version": 2,
+  "revision": "rev-363-2",
   "status": "review",
   "intro": "363/intro.md",
   "sections": [
@@ -267,5 +267,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "7a2999a5ebfc0606934bb4ed5a35e24d7a5fd4e296e72e2c6be6b121f6aab18b"
+  "sourceDigest": "6a2d9e3177a55acefa22f0f2ffb26b0c92a678bf51f34e5168f22f8a9036594a"
 }

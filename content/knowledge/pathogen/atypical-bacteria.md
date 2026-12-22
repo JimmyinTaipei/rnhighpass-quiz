@@ -255,22 +255,22 @@ references:
 
 ## 其他黴漿菌與 L 型細菌 Other Mycoplasmas and L-form bacteria {#other-mycoplasma-l-form}
 
-- 黴漿菌屬(*Mycoplasma*)與尿漿菌屬(*Ureaplasma*)同屬柔膜菌綱，天生**完全沒有細胞壁**，細胞膜含固醇，無法以一般革蘭氏染色辨識，對作用於細胞壁的 **β-lactam 類與 vancomycin 均具天然抗藥性**（[[beta-lactams#mechanism]]、[[glycopeptides#mechanism]]）
+- 黴漿菌屬(*Mycoplasma*)與尿漿菌屬(*Ureaplasma*)同屬柔膜菌綱，天生**完全沒有細胞壁**，細胞膜含固醇，無法以一般革蘭氏染色辨識，對作用於細胞壁的 **β-lactam 類與 vancomycin 均具天然抗藥性**（β-lactam 機轉見 [[beta-lactams#mechanism]]；醣胜肽類機轉見 [[glycopeptides#mechanism]]）
 - 除肺炎黴漿菌外，常見與臨床相關之生殖泌尿道無細胞壁細菌如下
 
 :::table{#kb-atypical-bacteria-other-mycoplasma-l-form title="特殊病原菌｜其他黴漿菌與 L 型細菌：類別／代表菌或特徵／主要相關疾病／治療原則"}
 
 | 類別 | 代表菌或特徵 | 主要相關疾病 | 治療原則 |
 |---|---|---|---|
-| **生殖道黴漿菌**(*Mycoplasma genitalium*) | 生長極慢，多需以核酸擴增檢驗(NAAT)診斷 | 男性持續或復發性**非淋菌性尿道炎**、女性子宮頸炎與骨盆腔炎 | 依抗藥性評估選用 doxycycline、azithromycin 或 moxifloxacin；β-lactam 無效 |
-| **人型黴漿菌**(*Mycoplasma hominis*) | 可作為下生殖泌尿道伺機菌叢 | 骨盆腔炎、產後發燒、新生兒伺機性感染 | 需排除其他常見病原並視菌量與症狀治療；對巨環類多具抗藥性（待核對個別藥物感受性） |
-| **解尿尿漿菌**(*Ureaplasma urealyticum*) | 具**尿素酶**可分解尿素，常無症狀定殖於生殖道 | 非淋菌性尿道炎、絨毛膜羊膜炎等伺機感染 | 視臨床症狀決定是否治療；**無細胞壁故對 vancomycin 與 β-lactam 天生抗藥** |
-| **L 型細菌**(L-form bacteria) | 原本**具有細胞壁**的細菌（如葡萄球菌、大腸桿菌），經抗生素（如青黴素）或溶菌酶誘導後失去或缺乏完整細胞壁 | 部分慢性或反覆發作感染中被討論之存活型態（臨床重要性仍有限） | 細胞壁合成抑制劑對其無效；條件許可時可回復成有細胞壁型態 |
+| **生殖道黴漿菌**(*Mycoplasma genitalium*) | 生長極慢，多需以核酸擴增檢驗(NAAT)診斷 | 男性持續或復發性**非淋菌性尿道炎**、女性子宮頸炎與骨盆腔炎 | 依巨環類抗藥性採兩階段序列療法：先以 doxycycline 降低菌量，再接續 azithromycin（具感受性）或 moxifloxacin（抗藥或無檢測時；[CDC STI 指引](https://www.cdc.gov/std/treatment-guidelines/mycoplasmagenitalium.htm)）；β-lactam 無效 |
+| **人型黴漿菌**(*Mycoplasma hominis*) | 可作為下生殖泌尿道伺機菌叢 | 骨盆腔炎、產後發燒、新生兒伺機性感染 | 需排除其他常見病原並視菌量與症狀治療；對 **14／15 員巨環類**（如 erythromycin、azithromycin）具**天然抗藥性**（23S rRNA 鹼基差異；[PMC128781](https://pmc.ncbi.nlm.nih.gov/articles/PMC128781/)），臨床多選用 doxycycline、clindamycin 或 fluoroquinolone |
+| **解尿尿漿菌**(*Ureaplasma urealyticum*) | 具**尿素酶**可分解尿素，常無症狀移生（定殖）於生殖道 | 非淋菌性尿道炎、絨毛膜羊膜炎等伺機感染 | 視臨床症狀決定是否治療；**無細胞壁故對 vancomycin 與 β-lactam 天生抗藥** |
+| **L 型細菌**(L-form bacteria) | 原本**具有細胞壁**的細菌（如葡萄球菌、大腸桿菌），經抗生素（如青黴素）或溶菌酶誘導後失去或缺乏完整細胞壁 | 部分慢性或反覆發作感染中被討論之存活型態（臨床重要性仍有限） | 細胞壁合成抑制劑對其無效；條件許可時可回復成有細胞壁型態([PMC13280103](https://pmc.ncbi.nlm.nih.gov/articles/PMC13280103/)) |
 
 :::
 
-- **L 型細菌與黴漿菌的區別**：黴漿菌與尿漿菌是**天生**缺乏細胞壁的原核生物，不能合成胜肽聚糖；L 型細菌則是原本**有**細胞壁的一般細菌，在環境壓力或藥物誘導下暫時或突變失去細胞壁，兩者起源不同
-- **採檢與治療原則**：生殖泌尿道黴漿菌與尿漿菌常為無症狀定殖，單純檢出不代表一定需要治療，應合併臨床症狀與其他性傳染病排除評估；用藥以抑制蛋白質合成（tetracycline、macrolide）或 DNA 複製(fluoroquinolone)為主，且需留意 *M. genitalium* 巨環類抗藥性上升趨勢（[[protein-synthesis-inhibitors]]）
+- **L 型細菌與黴漿菌的區別**：黴漿菌與尿漿菌是**天生**缺乏細胞壁的原核生物，不能合成胜肽聚醣；L 型細菌則是原本**有**細胞壁的一般細菌，在環境壓力或藥物誘導下暫時或突變失去細胞壁，兩者起源不同
+- **採檢與治療原則**：生殖泌尿道黴漿菌與尿漿菌常為無症狀移生（定殖），單純檢出不代表一定需要治療，應合併臨床症狀與其他性傳染病排除評估；用藥以抑制蛋白質合成（tetracycline、macrolide）或 DNA 複製(fluoroquinolone)為主，且需留意 *M. genitalium* 巨環類抗藥性上升趨勢（[[protein-synthesis-inhibitors]]）
 
 ## 綜合考題 {#questions}
 

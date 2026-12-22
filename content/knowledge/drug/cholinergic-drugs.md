@@ -59,7 +59,7 @@ references:
 - Trihexyphenidyl(Artane)要**監測眼壓**，預防青光眼
 - 膀胱過動的急迫性尿失禁用 **oxybutynin**
 - **Scopolamine** 預防暈車暈船；臨終嘎音可用 **scopolamine**，**不要一直抽痰**、可側臥
-- 抗膽鹼藥會造成**便秘**與**尿瀦留**（鐵劑、嗎啡也會便秘）
+- 抗膽鹼藥會造成**便秘**與**尿滯留**（鐵劑、嗎啡也會便秘）
 - 內視鏡檢查前可注射 atropine 減少唾液分泌，但**一定要禁食**
 - 去極化型神經肌肉阻斷劑：**succinylcholine**；副作用是**呼吸暫停**（不是低體溫、低血鉀）
 - **肉毒桿菌毒素**除皺的機轉：**阻止乙醯膽鹼釋放**
@@ -247,7 +247,7 @@ references:
 - **代表藥物**：**Dantrolene**
 - **作用機轉**：阻斷肌漿網的 ryanodine 受體(RyR1)，抑制鈣離子釋放至肌漿，進而減弱骨骼肌收縮
 - **臨床用途**
-  1. **惡性高熱**(malignant hyperthermia)之緊急治療與高風險病人術前預防（見 [[anesthetics#inhaled]] 與 [[cholinergic-drugs#neuromuscular-blockers]]）
+  1. **惡性高熱**(malignant hyperthermia)之緊急治療與高風險病人術前預防（見 [[anesthetics#inhaled]] 與 [[cholinergic-drugs#neuromuscular-blockers]]；術前預防雖屬核准適應症，但現行麻醉共識以改用非誘發性麻醉藥並備妥靜脈 dantrolene 為主，已不建議常規術前預防性給藥）
   2. 抗精神病藥物惡性症候群(NMS)之輔助處置（見 [[antipsychotics#nms]]）
   3. 上運動神經元病變（如中風、脊髓損傷、多發性硬化症、腦性麻痺）引起之嚴重慢性痙攣
 - **黑框警語與不良反應**
@@ -263,10 +263,10 @@ references:
 
 | 藥物 | 分類與機轉 | 臨床用途與重點風險 |
 |---|---|---|
-| **Baclofen** | 抗痙縮藥；GABA-B 受體致效劑，抑制脊髓單／多突觸反射 | 多發性硬化症、脊髓損傷痙攣（見 [[spinal-cord-injury]]、[[neuromuscular-demyelinating]]）；主要經腎排除，腎功能不良須調量；**突然停藥可引發危及生命的戒斷症候群**（高燒、意識改變、反彈性痙攣、抽搐） |
-| **Tizanidine** | 抗痙縮藥；中樞 α2 腎上腺素受體致效劑，增強突觸前抑制 | 中風、多發性硬化症、脊髓損傷痙攣；注意嗜睡、低血壓、心搏過緩及**肝毒性**（須追蹤肝功能）；避免與強效 CYP1A2 抑制劑（如 fluvoxamine、ciprofloxacin）併用 |
+| **Baclofen** | 抗痙縮藥；GABA-B 受體致效劑，抑制脊髓單／多突觸反射 | 多發性硬化症、脊髓損傷痙攣（見 [[spinal-cord-injury]]、[[neuromuscular-demyelinating]]）；主要經腎排除，腎功能不良須調量；**突然停藥可引發危及生命的戒斷症候群**（尤以鞘內輸注突然中斷風險最高；高燒、意識改變、反彈性痙攣、抽搐） |
+| **Tizanidine** | 抗痙縮藥；中樞 α2 腎上腺素受體致效劑，增強突觸前抑制 | 中風、多發性硬化症、脊髓損傷痙攣；注意嗜睡、低血壓、心搏過緩及**肝毒性**（須追蹤肝功能）；**禁用**於併用強效 CYP1A2 抑制劑（如 fluvoxamine、ciprofloxacin） |
 | **Diazepam** | 抗痙縮藥；增強 GABA-A 氯離子通道（見 [[anxiolytics-hypnotics]]） | 脊髓損傷痙攣、破傷風及急性肌肉痙攣；注意鎮靜、依賴與呼吸抑制 |
-| **Cyclobenzaprine** | 解痙藥；結構類似三環抗憂鬱藥(TCA)，主要作用於腦幹減弱運動活性 | 急性疼痛性肌肉骨骼痙攣之短期輔助（一般 2–3 週）；具**抗膽鹼副作用**（口乾、嗜睡、視力模糊、尿滯留），不可與單胺氧化酶抑制劑(MAOI)併用（見 [[antidepressants]]） |
+| **Cyclobenzaprine** | 解痙藥；結構類似三環抗憂鬱藥(TCA)，主要作用於腦幹減弱運動活性 | 急性疼痛性肌肉骨骼痙攣之短期輔助（一般 2–3 週）；具**抗膽鹼副作用**（口乾、嗜睡、視力模糊、尿滯留），不可與單胺氧化酶抑制劑(MAOI)併用（含停用 MAOI 後 14 天內；見 [[antidepressants]]） |
 
 :::
 

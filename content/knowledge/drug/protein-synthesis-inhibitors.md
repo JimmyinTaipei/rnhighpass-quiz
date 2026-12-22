@@ -138,7 +138,7 @@ references:
 |---|---|
 | **腸胃不適** | **最常見**：腹痛、噁心、腹瀉（erythromycin 最明顯） |
 | **QT 延長** | 可能引起 torsades de pointes 心律不整；避免與其他延長 QT 的藥物併用 |
-| **膽汁鬱積性肝炎** | **黃疸**（erythromycin estolate 最典型） |
+| **膽汁鬱積性肝炎** | **黃疸**（erythromycin estolate 最典型）；erythromycin 主要經**肝臟代謝與膽汁排出**，肝功能不良者易蓄積 |
 | **耳毒性** | 大劑量時可逆性聽力下降 |
 | 新生兒 | 出生 2 週內使用 erythromycin 與**肥厚性幽門狹窄**相關 |
 | 重症肌無力 | 可能惡化 |

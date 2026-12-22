@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 377,
-  "version": 1,
-  "revision": "rev-377-1",
+  "version": 2,
+  "revision": "rev-377-2",
   "status": "review",
   "intro": "377/intro.md",
   "sections": [
@@ -371,8 +371,7 @@
         }
       ],
       "practiceIds": [
-        "106-2_makeup_BM_073",
-        "111-1_BM_075"
+        "106-2_makeup_BM_073"
       ],
       "extensions": []
     },
@@ -420,5 +419,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "f71608bcc28a0302c84f108358486d04af53ae28e07801249eda48c1e73e84bb"
+  "sourceDigest": "4a32d12d7df7002b0c630615b901a43954f0aed3d559a2cfda1048b7b2dad829"
 }

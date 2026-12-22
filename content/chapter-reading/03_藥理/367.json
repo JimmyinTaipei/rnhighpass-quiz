@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 367,
-  "version": 1,
-  "revision": "rev-367-1",
+  "version": 2,
+  "revision": "rev-367-2",
   "status": "review",
   "intro": "367/intro.md",
   "sections": [
@@ -64,6 +64,13 @@
         {
           "readingItemId": "t-7048-6",
           "source": "protein-synthesis-inhibitors#chloramphenicol",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7048-7",
+          "source": "protein-synthesis-inhibitors#mechanism",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -196,8 +203,7 @@
       ],
       "practiceIds": [
         "115-1_PC_043",
-        "110-2_MS_047",
-        "106-1_MS_045"
+        "110-2_MS_047"
       ],
       "extensions": []
     },
@@ -229,12 +235,18 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7052-4",
+          "source": "aminoglycosides#interactions",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
         "106-2_makeup_BM_064",
-        "105-1_BM_059",
-        "105-2_FA_028"
+        "105-1_BM_059"
       ],
       "extensions": []
     },
@@ -451,7 +463,6 @@
       ],
       "practiceIds": [
         "109-2_BM_063",
-        "114-3_BM_048",
         "109-1_BM_071"
       ],
       "extensions": []
@@ -513,11 +524,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "114-2_BM_049",
-        "109-2_BM_079",
-        "115-1_MS_050"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -537,9 +544,7 @@
         }
       ],
       "practiceIds": [
-        "110-2_BM_063",
-        "115-1_MS_029",
-        "105-2_OP_058"
+        "110-2_BM_063"
       ],
       "extensions": []
     },
@@ -674,9 +679,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "112-1_FA_028"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -728,9 +731,7 @@
         }
       ],
       "practiceIds": [
-        "113-1_BM_040",
-        "115-1_MS_013",
-        "114-3_MS_031"
+        "113-1_BM_040"
       ],
       "extensions": []
     },
@@ -758,9 +759,7 @@
         }
       ],
       "practiceIds": [
-        "111-2_BM_039",
-        "115-1_BM_046",
-        "110-2_BM_073"
+        "111-2_BM_039"
       ],
       "extensions": []
     },
@@ -851,7 +850,7 @@
           "source": "aminoglycosides#interactions",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-7052-4"
         }
       ],
       "practiceIds": [
@@ -862,5 +861,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "1a368d5295eee51115978c914794cbfdd8b929dbd07aa3b0accf5bc3da62ba36"
+  "sourceDigest": "5331a6b7cc5d01df450c58d0fd5f1d05fb73528406c34619cfa0ab2aefbc05d7"
 }

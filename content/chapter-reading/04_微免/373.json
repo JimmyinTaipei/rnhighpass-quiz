@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 373,
-  "version": 1,
-  "revision": "rev-373-1",
+  "version": 2,
+  "revision": "rev-373-2",
   "status": "review",
   "intro": "373/intro.md",
   "sections": [
@@ -120,6 +120,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7133-2",
+          "source": "microbial-pathogenesis#surface-structures",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7131-3"
         }
       ],
       "practiceIds": [
@@ -247,5 +254,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "19a22fc470bafbe1c9598e237fed1e23fc05036b0d2f874e4cc890477113876c"
+  "sourceDigest": "200b4b8057f6c76b1981bf1a1c9fbda2678532edf1b69759e0352822f7a89d57"
 }

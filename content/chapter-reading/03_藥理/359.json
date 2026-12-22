@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 359,
-  "version": 1,
-  "revision": "rev-359-1",
+  "version": 2,
+  "revision": "rev-359-2",
   "status": "review",
   "intro": "359/intro.md",
   "sections": [
@@ -363,12 +363,17 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6943-3",
+          "source": "neurotransmitters-psychiatry#monoamine-hypothesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
-        "112-1_PC_005",
-        "111-2_PC_009",
-        "113-3_OP_027"
+        "112-1_PC_005"
       ],
       "extensions": []
     },
@@ -497,6 +502,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6947-2",
+          "source": "anxiolytics-hypnotics#bzd-classes",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6936-2"
         }
       ],
       "practiceIds": [
@@ -590,5 +602,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "1e183338d9813bd0b0b2b092167fafad580c175f5c4afa50e5db218d96eb5d36"
+  "sourceDigest": "6afa871f77d3fdd36d55749c460bc8d44e27170a604324f2af26dfe17e8e8416"
 }

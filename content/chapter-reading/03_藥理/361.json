@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 361,
-  "version": 1,
-  "revision": "rev-361-1",
+  "version": 2,
+  "revision": "rev-361-2",
   "status": "review",
   "intro": "361/intro.md",
   "sections": [
@@ -326,8 +326,7 @@
       ],
       "practiceIds": [
         "110-2_OP_061",
-        "105-1_OP_061",
-        "115-2_OP_038"
+        "105-1_OP_061"
       ],
       "extensions": []
     },
@@ -429,5 +428,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "fe28fa43b44d807815d2ca652ab90a98a9f29c5536869e33f8e3656488c6d9d0"
+  "sourceDigest": "3cefa1d0ee32a03f2a1b4b8c756d9f1e256a4986205f17617ab16d29a14e41aa"
 }

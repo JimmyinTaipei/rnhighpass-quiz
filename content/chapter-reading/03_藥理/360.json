@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 360,
-  "version": 2,
-  "revision": "rev-360-2",
+  "version": 3,
+  "revision": "rev-360-3",
   "status": "review",
   "intro": "360/intro.md",
   "sections": [
@@ -43,6 +43,13 @@
         {
           "readingItemId": "t-6951-3",
           "source": "opioids#toxicity",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6951-4",
+          "source": "opioids#withdrawal",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -144,9 +151,7 @@
           "sharedAt": "t-6953-1"
         }
       ],
-      "practiceIds": [
-        "105-1_BM_054"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -204,6 +209,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6957-2",
+          "source": "nsaids-acetaminophen#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6956-1"
         }
       ],
       "practiceIds": [
@@ -305,9 +317,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "112-2_OP_070"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -455,5 +465,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6bd4f0329aaddd5374761e8071f20e4005324660803c520b184ba5c821f79039"
+  "sourceDigest": "4c5f6ef47651957015a785512a1091fa3118b93a74f29020c4453ba7b988687f"
 }

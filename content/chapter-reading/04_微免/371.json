@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 371,
-  "version": 1,
-  "revision": "rev-371-1",
+  "version": 2,
+  "revision": "rev-371-2",
   "status": "review",
   "intro": "371/intro.md",
   "sections": [
@@ -66,8 +66,7 @@
       ],
       "practiceIds": [
         "110-2_OP_052",
-        "112-3_OP_019",
-        "107-1_OP_018"
+        "112-3_OP_019"
       ],
       "extensions": []
     },
@@ -360,6 +359,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7114-5",
+          "source": "t-lymphocytes#th-subsets",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7113-6"
         }
       ],
       "practiceIds": [
@@ -403,9 +409,7 @@
           "sharedAt": null
         }
       ],
-      "practiceIds": [
-        "114-1_MS_031"
-      ],
+      "practiceIds": [],
       "extensions": []
     },
     {
@@ -432,7 +436,6 @@
         }
       ],
       "practiceIds": [
-        "106-1_BM_069",
         "106-2_BM_068",
         "112-1_BM_050"
       ],
@@ -461,5 +464,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "5148cac93d38ed6f7b3f6480fe5d287332033cba30e41d92dd698e145e095739"
+  "sourceDigest": "c177d2978c1a122c26fded63038d8c1e9ecb54083ebe1a681ebcb0fe84cc67d6"
 }

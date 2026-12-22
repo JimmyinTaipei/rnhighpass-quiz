@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 357,
-  "version": 1,
-  "revision": "rev-357-1",
+  "version": 2,
+  "revision": "rev-357-2",
   "status": "review",
   "intro": "357/intro.md",
   "sections": [
@@ -29,6 +29,13 @@
         {
           "readingItemId": "t-6907-1",
           "source": "pharmacokinetics-pharmacodynamics#receptors",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6907-2",
+          "source": "pharmacokinetics-pharmacodynamics#summary",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -351,5 +358,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "3c31fc52eec6383df62aff22c9939bce28dae7474b24c6c1c28eb80e093d3745"
+  "sourceDigest": "4112110802bc0aa1ba5bd4c0f28124fcf6e0b5891cb8ed8e6e566d333da99a14"
 }

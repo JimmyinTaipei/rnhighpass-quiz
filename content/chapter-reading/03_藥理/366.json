@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 366,
-  "version": 2,
-  "revision": "rev-366-2",
+  "version": 3,
+  "revision": "rev-366-3",
   "status": "review",
   "intro": "366/intro.md",
   "sections": [
@@ -226,7 +226,6 @@
       ],
       "practiceIds": [
         "112-3_BM_038",
-        "115-2_OP_046",
         "111-1_MS_073"
       ],
       "extensions": []
@@ -343,8 +342,7 @@
       ],
       "practiceIds": [
         "114-2_BM_038",
-        "106-1_BM_062",
-        "109-1_MS_067"
+        "106-1_BM_062"
       ],
       "extensions": []
     },
@@ -394,8 +392,7 @@
       ],
       "practiceIds": [
         "115-1_OP_044",
-        "115-3_MS_030",
-        "114-1_MS_042"
+        "115-3_MS_030"
       ],
       "extensions": []
     },
@@ -468,6 +465,13 @@
         {
           "readingItemId": "t-7040-4",
           "source": "tzd#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7040-5",
+          "source": "metformin#indications",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -696,5 +700,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "3625a508eb469cfbe2103542ef7c9a81b9cc9f1833cba32ae8a4f1f904e10ede"
+  "sourceDigest": "28a3f83a37937e30d172367efdb7cf32abb19097c9c000752b083359e6bd90aa"
 }

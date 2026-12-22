@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 378,
-  "version": 2,
-  "revision": "rev-378-2",
+  "version": 3,
+  "revision": "rev-378-3",
   "status": "review",
   "intro": "378/intro.md",
   "sections": [
@@ -75,6 +75,13 @@
         {
           "readingItemId": "t-7173-1",
           "source": "clostridium-botulinum-tetani#clostridium-tetani",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7173-2",
+          "source": "microbial-pathogenesis#invasiveness",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -190,5 +197,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "349e26c1ae7ad37fa0c680377525578530fdcd8f8a5956234e153fd3ed16054d"
+  "sourceDigest": "5c23c24254773e86be61d664ddf5ac9bd5ce0118785ef09a628800479bd5b4dd"
 }
