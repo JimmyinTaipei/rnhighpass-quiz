@@ -16,6 +16,7 @@ import { usePreferences } from "@/lib/preferences";
 import { isFiltering, parseSittingFilter, type SittingFilter } from "@/lib/sitting-filter";
 import { ArticleNotes } from "@/components/notes/TargetNotesDrawer";
 import { locateReaderAnchor, selectedAnchor } from "@/lib/reader-anchor";
+import { isSiteLinkClick } from "@/lib/use-restore-on-back";
 import { TocHeader } from "@/components/shell/TocHeader";
 import type { TocNode } from "./toc";
 
@@ -234,9 +235,21 @@ export function ArticleShell({
       const id = decodeURIComponent(location.hash.slice(1));
       if (id) reveal(id);
     };
+    // 網址留著先前點目錄的 # 時，瀏覽器返回會跳到那個標題，不是離開時讀到的地方。
+    // 離開前拿掉，返回就由瀏覽器還原捲動位置
+    const dropHash = (event: MouseEvent) => {
+      if (!location.hash || !isSiteLinkClick(event)) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+      if (link?.pathname !== location.pathname)
+        history.replaceState(history.state, "", location.pathname + location.search);
+    };
     fromHash();
     window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    document.addEventListener("click", dropHash, true);
+    return () => {
+      window.removeEventListener("hashchange", fromHash);
+      document.removeEventListener("click", dropHash, true);
+    };
   }, [reveal, isPanel, initialId]);
 
   // scroll-spy:最後一個捲過視窗上緣的標題就是「目前段落」
