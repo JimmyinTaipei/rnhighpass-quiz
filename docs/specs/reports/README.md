@@ -1,0 +1,12 @@
+# 使用中的報告
+
+只放還會用到的；做完的在 [archive/reports-2026-12](../../archive/reports-2026-12/)
+
+| 檔案 | 還要用在哪 |
+|---|---|
+| [sol-fix-list-109a](sol-fix-list-109a.md)、[109b](sol-fix-list-109b.md) | 第 112 節詳解修正 |
+| [sol-fix-list-107](sol-fix-list-107.md) | 已修完；`scripts/export-sol-review-pack.mjs` 用來排除題目 |
+| [long-section-titles-audit](long-section-titles-audit.md) | 過長子節標題精簡 |
+| [report-opus-audit-1222](report-opus-audit-1222.md) | 健檢低優先項目 |
+| [report-db-a03-a05](report-db-a03-a05.md) | 發布後：A03、A04 |
+| [report-helium-textbook-sources](report-helium-textbook-sources.md) | 發布後：疑似照課本編排 121 筆 |

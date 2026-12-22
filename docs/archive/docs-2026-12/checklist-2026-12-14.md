@@ -13,7 +13,7 @@
 | 國考趨勢分析頁 | Neon | high | [exam-trends-plan](../specs-2026-12/exam-trends-plan.md) | -d／neon-trends（已移除） | ✅ 12-13 A 審通過並合併 `main`（`2a94ea77`） |
 | 表格合併收尾 TM-1～3 | Neon | high | [table-merge-wrapup](../specs-2026-12/table-merge-wrapup.md) | -c／neon-tm（已移除） | ✅ 12-13 A 審通過並合併 `main`（`c7933e97`）；22 張延後表可排補做 |
 | C-2 知識頁高風險檢查 | Neon | high | [c2-knowledge-check](../specs-2026-12/c2-knowledge-check.md) | -s1／neon-c2（已移除） | ✅ 12-13 A 審＋4 條 2026 法規查證通過並合併 `main`（`2185538c`）；週二 Opus 仍可抽查 64 條清單 |
-| 筆記第一階段（`L-1`, `N-2a`～`N-2d`） | Codex Astra | high | [launch-open-notes-ai](../../specs/launch-open-notes-ai.md)／[notes-phase-1](../../specs/notes-phase-1.md) | -h／codex-n2d（已移除） | ✅ 12-13 A 審通過並合併 `main`（待部署） |
+| 筆記第一階段（`L-1`, `N-2a`～`N-2d`） | Codex Astra | high | [launch-open-notes-ai](../specs-2026-12/launch-open-notes-ai.md)／[notes-phase-1](../specs-2026-12/notes-phase-1.md) | -h／codex-n2d（已移除） | ✅ 12-13 A 審通過並合併 `main`（待部署） |
 | 發布前程式檢測（只記錄） | Codex Astra | high | 交辦提示詞第 3 節 | 不需要 | ⬜ 等「功能做完了」 |
 | E-3 操作走查 | Neon | medium | external-review 第三節＋本檔第四節 | 不需要 | ⬜ 等程式檢測修完 |
 
@@ -49,7 +49,7 @@
 
 > 2026-12-13 使用者重新定案：正式發布目標 2027/1/1，保留 12/20 功能凍結規定（凍結後新需求由 A 另行確認安排）。個人筆記盡量於發布前完成並開放，題目 AI 維持發布時開放規劃，知識庫／表格 AI 與螢光筆提前於 DEV 製作驗收。每階段可獨立驗收。
 
-### 第一階段：現有題目筆記完善與公開準備（[notes-phase-1](../../specs/notes-phase-1.md)，✅ 五包已合併 `main`，待部署與 `L-2` 驗收）
+### 第一階段：現有題目筆記完善與公開準備（[notes-phase-1](../specs-2026-12/notes-phase-1.md)，✅ 五包已合併 `main`，待部署與 `L-2` 驗收）
 - [x] `L-1`：雙總開關＋按來源獨立公開控制、伺服器驗證、U2b 金鑰教學頁、隱私頁（12-13 A 審通過，已合併 `main`，原分支 `codex-l1` `145d11c5`＋補件 `3287dbb8`）
 - [x] `N-2a`：題目 AI 預設收合、與新增筆記並列（12-13 A 審通過，已合併 `main`，`d86fedd4`）
 - [x] `N-2b`：AI 回答複製全文、選取部分儲存、編輯後儲存（12-13 A 審通過，已合併 `main`，`4daf3186`）
@@ -57,7 +57,7 @@
 - [x] `N-2d`：收藏本直接編輯與刪除筆記（12-13 A 審通過，已合併 `main`，`d1788297`＋`86f32b5b`）
 - [ ] `L-2`：登入、權限、使用者真實金鑰實測、CSP 驗證（`CSP_ENFORCE`）、條款與公開前總驗收（A＋使用者簽核）
 
-### 第二階段：知識庫與表格筆記（[notes-phase-2](../../specs/notes-phase-2.md)，✅ 六包已由 A 獨立審查通過、合併並部署 `efd0efff` DEV）
+### 第二階段：知識庫與表格筆記（[notes-phase-2](../specs-2026-12/notes-phase-2.md)，✅ 六包已由 A 獨立審查通過、合併並部署 `efd0efff` DEV）
 - [x] `U1-b0`：多來源共用資料層（沿用 `0001` schema）（12-13 A 獨立審查通過，已合併並部署 `efd0efff`，原 commit `7e14d853`）
 - [x] `U1-b1`：知識庫整篇文章筆記（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `652a9de0`）
 - [x] `U1-b2`：知識庫個別段落筆記（低干擾單一入口）（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `c12af39c`）
@@ -65,7 +65,7 @@
 - [x] `U1-b4`：獨立比較表筆記（與內嵌表格共用鍵值）（12-13 A 審通過，已合併並部署 `efd0efff`，原 commit `55a03a92`）
 - [x] `U1-b5`：收藏本多來源搜尋、篩選、返回與匯出（12-13 A 獨立審查通過，已合併並部署 `efd0efff`，原 commit `7bb0bbd0`）
 
-### 第三階段：自由筆記與整理（[notes-phase-3](../../specs/notes-phase-3.md)，✅ 六包已由 A 獨立審查通過、已套遠端 `0002_notes_meta.sql` 並部署 `0e2aa62d` DEV）
+### 第三階段：自由筆記與整理（[notes-phase-3](../specs-2026-12/notes-phase-3.md)，✅ 六包已由 A 獨立審查通過、已套遠端 `0002_notes_meta.sql` 並部署 `0e2aa62d` DEV）
 - [x] `U1-d1`：自由筆記（標題、科目／不分類、搜尋、匯出；不直接問 AI）（12-14 A 獨立審查通過，已合併 `main`，原 commit `ba811927`）
 - [x] `U1-d2`：置頂、分類與整理（12-14 A 審通過，已合併 `main`，原 commit `f36fd972`）
 - [x] `K3-a`：個人筆記四種低飽和背景色（淺／深色對比驗證 5.33:1～10.44:1）（12-14 A 審通過，已合併 `main`，原 commit `d2f19424`）
@@ -81,7 +81,7 @@
 - [ ] `K3-b4`：選字加入筆記
 - [ ] `K3-b5`：螢光集中管理（發布後評估）
 
-### 第五階段：知識庫與表格 AI（[notes-phase-5](../../specs/notes-phase-5.md)，提前 DEV 製作驗收、可延後公開）
+### 第五階段：知識庫與表格 AI（[notes-phase-5](../specs-2026-12/notes-phase-5.md)，提前 DEV 製作驗收、可延後公開）
 - [ ] `U2-c0`：專用提示詞與醫學面審查（必 Neon high 審查＋A 審）
 - [ ] `U2-c1`：知識段落 AI
 - [ ] `U2-c2`：整張表格 AI

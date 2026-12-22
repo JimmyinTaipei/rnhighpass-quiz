@@ -3,7 +3,7 @@
 > 建立：2026-12-13（A 審查與進度負責人）；**2026-12-17 Opus**：U3 題目留言 12-17 公開（第一節）；**2026-12-16 深夜 Opus 更新**：第一～五階段全部公開、發布時程、額度與估算說明（第一節之二）、撞檔風險節移除
 > 地位：取代舊版 [personal-notes-plan](personal-notes-plan.md) 的方向與排程；本檔與各階段製作規格為現行唯一依據
 > 發布時程（使用者 12-16 定）：**12-25 私下分享**（朋友私訊才給網址）→ **12-31 晚上切換**（noindex、changelog）→ **2027-01-01 公開宣布**；12/20 凍結保留；U3 題目留言 12-17 已公開
-> 各階段製作單：[第一階段](notes-phase-1.md)｜[第二階段](notes-phase-2.md)｜[第三階段](notes-phase-3.md)｜[第四階段](notes-phase-4.md)｜[第五階段](notes-phase-5.md)｜[公開權限與準備 L-1](launch-open-notes-ai.md)
+> 各階段製作單：[第一階段](../archive/specs-2026-12/notes-phase-1.md)｜[第二階段](../archive/specs-2026-12/notes-phase-2.md)｜[第三階段](../archive/specs-2026-12/notes-phase-3.md)｜[第四階段](notes-phase-4.md)｜[第五階段](../archive/specs-2026-12/notes-phase-5.md)｜[公開權限與準備 L-1](../archive/specs-2026-12/launch-open-notes-ai.md)
 
 ---
 
@@ -17,7 +17,7 @@
 | 題目 AI 問答 | ✅ `decd8b08` | `AI_PUBLIC`、`AI_SCOPE_PUBLIC.question = true`、`CSP_ENFORCE = true` | AI 用量跟帳號走（D1 `0004_ai_usage.sql`，`dc06933b`） |
 | 第四階段：知識庫螢光筆（`K3-b0`～`b4`） | ✅ `e5fb4a1e`（12-16） | `NOTES_SCOPE_PUBLIC.highlight = true` | E3-0 重測 26/26 定位正確；`K3-b5` 螢光集中管理發布後評估 |
 | 第五階段：知識庫與表格 AI（`U2-c0`～`c4`） | ✅ `1ffdc434`（12-16） | `AI_SCOPE_PUBLIC.kb／table = true` | E3-0 重測 11 次 0 逾時；第 18 節修好公式反引號、母標題問 AI、考選部答案提示後由使用者決定開放 |
-| U3 題目留言（U3～U3c） | ✅ `9927627d`（12-17） | `COMMENTS_PUBLIC = true` | 規格 [comments-u3](comments-u3.md)、[u3b](comments-u3b.md)、[u3c](comments-u3c.md)；D1 `0005`～`0008`；E3-15 甲重測 17/17、乙 10/10；**留言不計入筆記 1 MiB 額度** |
+| U3 題目留言（U3～U3c） | ✅ `9927627d`（12-17） | `COMMENTS_PUBLIC = true` | 規格 [comments-u3](../archive/specs-2026-12/comments-u3.md)、[u3b](../archive/specs-2026-12/comments-u3b.md)、[u3c](../archive/specs-2026-12/comments-u3c.md)；D1 `0005`～`0008`；E3-15 甲重測 17/17、乙 10/10；**留言不計入筆記 1 MiB 額度** |
 
 ### 一之二、每人額度與「還能寫幾則」估算（12-16 核對正式 D1）
 
@@ -60,7 +60,7 @@
 
 ## 三、權限與公開控制架構
 
-詳見 [launch-open-notes-ai](launch-open-notes-ai.md)，核心規則如下：
+詳見 [launch-open-notes-ai](../archive/specs-2026-12/launch-open-notes-ai.md)，核心規則如下：
 
 1. **雙總開關＋按來源獨立開關**（建立時全數預設 `false`；12-16 起全部 `true`，見第一節）：
    - `src/lib/notes/config.ts`：保留 `NOTES_PUBLIC = false`，新增 `NOTES_SCOPE_PUBLIC = { question: false, kb: false, table: false, free: false, highlight: false }`。
@@ -92,7 +92,7 @@
 | --- | --- | --- |
 | 第一階段（題目筆記優化與公開準備） | **否（沿用 `0001`）** | 完全沿用現有四張表與 trigger |
 | 第二階段（知識庫與表格筆記） | **否（沿用 `0001`）** | `target_type` 已預留 `'kb'`、`'table'`。`kb` 的 `target_id` 用 `<slug>`（整篇）或 `<slug>#<sectionId>`（段落）；`table` 用 `tablePairKey(id)` 正規化（已合併對統一用 `kb-...`，純 PDF 表用 `tbl_...`） |
-| 第三階段（自由筆記、置頂、四色背景） | **新增 `0002_notes_meta.sql`（12-13 已核准）** | `ALTER TABLE notes ADD COLUMN title TEXT; ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0; ADD COLUMN bg_color TEXT;`（詳見 [notes-phase-3](notes-phase-3.md)）。舊資料自動相容（`NULL`/`0`），每列多約 10–30 bytes，3,000 人 × 300 則僅增約 15–25 MB。回復方式：程式忽略新欄位即可，無須刪表 |
+| 第三階段（自由筆記、置頂、四色背景） | **新增 `0002_notes_meta.sql`（12-13 已核准）** | `ALTER TABLE notes ADD COLUMN title TEXT; ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0; ADD COLUMN bg_color TEXT;`（詳見 [notes-phase-3](../archive/specs-2026-12/notes-phase-3.md)）。舊資料自動相容（`NULL`/`0`），每列多約 10–30 bytes，3,000 人 × 300 則僅增約 15–25 MB。回復方式：程式忽略新欄位即可，無須刪表 |
 | 第四階段（知識庫螢光筆） | **新增 `0003_highlights.sql`（12-13 已核准）** | 新增 `highlights` 表存定位結構（`slug`, `section_id`, `quote`, `prefix`, `suffix`, `start_offset`, `end_offset`, `content_hash`, `color`, `body_bytes`, `created_at`, `updated_at`），並以 trigger 累加至同一張 `note_usage.bytes` 以共用 1 MiB 額度（詳見 [notes-phase-4](notes-phase-4.md)）。回復方式：關閉 `highlight` 開關，不刪表不丟資料 |
 | 第五階段（知識庫與表格 AI） | **否（沿用既有表）** | AI 瀏覽器直連不經伺服器；儲存沿用 `notes` 的 `kb`、`table`、`free` 與 `ai_generated = 1` |
 
@@ -120,11 +120,11 @@ flowchart LR
 
 | 階段 | 規格文件 | 工作包 | 目標時機 | 公開策略 | 獨立審查 |
 | --- | --- | --- | --- | --- | --- |
-| 第一階段 | [notes-phase-1](notes-phase-1.md) | `L-1`, `N-2a`, `N-2b`, `N-2c`, `N-2d`, `L-2` | 優先製作（12/20 前） | 發布日開放題目筆記與題目 AI（需過 L-2） | L-1、N-2c、N-2d、L-2 **必非製作者審** |
-| 第二階段 | [notes-phase-2](notes-phase-2.md) | `U1-b0`～`U1-b5` | 盡量發布前完成 | 驗收通過即開放 `kb`、`table` 筆記 | U1-b0、U1-b5 **必非製作者審** |
-| 第三階段 | [notes-phase-3](notes-phase-3.md) | `U1-d1`, `U1-d2`, `K3-a`, `U2-d1`, `U2-d2`, `U1-e` | 視 12/20 進度，盡量發布前或 1/1 前 | 驗收通過即開放 `free` 筆記 | `0002` migration、U1-d1、U1-e **必非製作者審** |
+| 第一階段 | [notes-phase-1](../archive/specs-2026-12/notes-phase-1.md) | `L-1`, `N-2a`, `N-2b`, `N-2c`, `N-2d`, `L-2` | 優先製作（12/20 前） | 發布日開放題目筆記與題目 AI（需過 L-2） | L-1、N-2c、N-2d、L-2 **必非製作者審** |
+| 第二階段 | [notes-phase-2](../archive/specs-2026-12/notes-phase-2.md) | `U1-b0`～`U1-b5` | 盡量發布前完成 | 驗收通過即開放 `kb`、`table` 筆記 | U1-b0、U1-b5 **必非製作者審** |
+| 第三階段 | [notes-phase-3](../archive/specs-2026-12/notes-phase-3.md) | `U1-d1`, `U1-d2`, `K3-a`, `U2-d1`, `U2-d2`, `U1-e` | 視 12/20 進度，盡量發布前或 1/1 前 | 驗收通過即開放 `free` 筆記 | `0002` migration、U1-d1、U1-e **必非製作者審** |
 | 第四階段 | [notes-phase-4](notes-phase-4.md) | `K3-b0`～`K3-b5` | 提前完成技術設計與原型（不急公開） | 先在 DEV 實測，穩定後再開放 `highlight`（✅ 12-16 公開）；K3-b5 發布後評估 | `0003` migration、K3-b2 **必非製作者審** |
-| 第五階段 | [notes-phase-5](notes-phase-5.md) | `U2-c0`～`U2-c4` | 提前製作、DEV 驗收 | 預設延後公開，DEV 實測完成後再決定開放（✅ 12-16 公開） | U2-c0 **必 Neon 醫學面審查**；U2-c4 **必非製作者審** |
+| 第五階段 | [notes-phase-5](../archive/specs-2026-12/notes-phase-5.md) | `U2-c0`～`U2-c4` | 提前製作、DEV 驗收 | 預設延後公開，DEV 實測完成後再決定開放（✅ 12-16 公開） | U2-c0 **必 Neon 醫學面審查**；U2-c4 **必非製作者審** |
 | 第六階段 | 見本檔第六節 | 發布後延伸 | 2027/1/1 後 | 依實際使用回饋排程 | 屆時另立規格 |
 
 ---

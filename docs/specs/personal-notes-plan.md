@@ -1,7 +1,7 @@
 # 個人筆記、AI 自備金鑰、螢光筆、留言（歷史規劃與長期原則）
 
 > 建立：2026-12-06；**2026-12-13 A 整理精簡**
-> **現行總規劃與分階段規格已全面升級至 [notes-roadmap-v2.md](notes-roadmap-v2.md)**（含 [第一階段](notes-phase-1.md)～[第五階段](notes-phase-5.md) 與 [公開權限 L-1](launch-open-notes-ai.md)）。
+> **現行總規劃與分階段規格已全面升級至 [notes-roadmap-v2.md](notes-roadmap-v2.md)**（含 [第一階段](../archive/specs-2026-12/notes-phase-1.md)～[第五階段](../archive/specs-2026-12/notes-phase-5.md) 與 [公開權限 L-1](../archive/specs-2026-12/launch-open-notes-ai.md)）。
 > 本檔僅保留長期有效的核心原則（特別是被其他文件引用的**第十一節**）供查閱；舊版排程與早期估算（原第一～十節）已由 `notes-roadmap-v2.md` 取代，全文紀錄見 git 歷史。
 
 ---

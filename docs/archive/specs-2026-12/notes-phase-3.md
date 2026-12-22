@@ -1,7 +1,7 @@
 # 第三階段規格：自由筆記、整理、筆記背景色與 AI 轉存
 
 > 建立：2026-12-13（A 審查與進度負責人）
-> 上層規劃：[notes-roadmap-v2](notes-roadmap-v2.md)
+> 上層規劃：[notes-roadmap-v2](../../specs/notes-roadmap-v2.md)
 > 前置條件：第一階段（`L-1`, `N-2b`, `N-2d`）與第二階段 `U1-b0` 已合併；`0002_notes_meta.sql` 已於 2026-12-13 獲使用者核准（由 A 於部署前套用，製作者僅跑本機 `--local`）
 > 獨立驗收：完成後可在 DEV 模式單獨驗收，通過後可獨立開啟 `NOTES_SCOPE_PUBLIC.free`
 

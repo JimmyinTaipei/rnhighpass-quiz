@@ -1,7 +1,7 @@
 # U1 個人筆記（第一版）規格
 
 > 建立：2026-12-12 Opus；使用者同日決定四件事（見第一節）
-> 上層規劃：[personal-notes-plan](personal-notes-plan.md)（第三、四、十、十一節）；這份是 U1 第一版的製作單，和規劃衝突時以這份為準
+> 上層規劃：[personal-notes-plan](../../specs/personal-notes-plan.md)（第三、四、十、十一節）；這份是 U1 第一版的製作單，和規劃衝突時以這份為準
 > 製作：Astra 6.3 high；審查：Opus（有資料讀寫、刪除、登入，**一定要非製作者審**，agent-workflow 第八節第 4 點）
 > 公開：**只在 dev mode**（admin＋開關）看得到；使用者測夠了說可以，才改一個常數開給學生（第三節）
 
@@ -41,7 +41,7 @@
    - `SITE_MODE === "mock"` 一律 false
 3. **每一個 notes server action 開頭都要檢查 `canUseNotes()`**，不能只藏 UI。不符合回 `{ ok: false, reason: "not_allowed" }`，不碰 D1
 4. 前端：`canUseNotes` 為 false 時，題目區完全不出現分頁列（維持現在的樣子）、收藏本不出現「筆記」分頁、設定頁不出現額度列
-5. 為了之後開放時不用再改 UI：`NOTES_PUBLIC` 為 true 且未登入時，「筆記」分頁內顯示「登入後可以寫筆記」＋登入按鈕（沿用既有登入提示元件與文案風格，見 [登入提示](../網站/提示/登入提示.md)）。這段要做，但第一版不會被看到；驗收用 `/dev/notes` 預覽
+5. 為了之後開放時不用再改 UI：`NOTES_PUBLIC` 為 true 且未登入時，「筆記」分頁內顯示「登入後可以寫筆記」＋登入按鈕（沿用既有登入提示元件與文案風格，見 [登入提示](../../網站/提示/登入提示.md)）。這段要做，但第一版不會被看到；驗收用 `/dev/notes` 預覽
 
 ## 四、資料（D1）
 
@@ -113,7 +113,7 @@ CREATE TABLE note_quota_overrides (user_id TEXT PRIMARY KEY, quota_bytes INTEGER
 - `user_id` 用 `runGuardedDeleteMyData` 已驗過的實際 id
 - **不受 dev mode 開關影響**（任何人刪資料都要刪乾淨）；binding 不存在（例如本機沒設）時略過並 `console.warn`，不能讓刪除失敗
 - D1 刪除失敗：回報錯誤訊息「筆記沒有刪除成功，請再按一次」（兩邊都可重複執行），不要吞掉
-- 更新 [刪除我的資料](../網站/基本運作/刪除我的資料.md)、隱私頁（`src/app/(site)/privacy/page.tsx`）加一句筆記也會刪；隱私頁的「筆記存哪、額度可能調整」聲明（規劃第十一節的聲明文字）**等開放給學生時才加**，這包先在 report 列出草稿
+- 更新 [刪除我的資料](../../網站/基本運作/刪除我的資料.md)、隱私頁（`src/app/(site)/privacy/page.tsx`）加一句筆記也會刪；隱私頁的「筆記存哪、額度可能調整」聲明（規劃第十一節的聲明文字）**等開放給學生時才加**，這包先在 report 列出草稿
 
 ## 五、筆記格式與編輯器
 
@@ -135,7 +135,7 @@ CREATE TABLE note_quota_overrides (user_id TEXT PRIMARY KEY, quota_bytes INTEGER
 ### 3. 4 色字
 
 - 在 `src/app/globals.css` 新增語意 token：`--color-note-red`、`--color-note-blue`、`--color-note-green`（淺色與深色模式各一組），白底與深色底對比都要 ≥ 4.5:1；可以參考現有 `incorrect-text`、`deep`、`correct-text` 的色相
-- 寫進 [設計規範](../網站/UI/設計規範.md) 顏色節，標明只給筆記用
+- 寫進 [設計規範](../../網站/UI/設計規範.md) 顏色節，標明只給筆記用
 - 匯出時轉成 `<span style="color:#…">文字</span>`（Markdown 允許行內 HTML，Obsidian、Notion、VS Code 預覽都看得到顏色），用淺色模式的色值
 
 ## 六、U1-a 題目「筆記」分頁
@@ -172,7 +172,7 @@ CREATE TABLE note_quota_overrides (user_id TEXT PRIMARY KEY, quota_bytes INTEGER
 - `src/app/(site)/favorites/page.tsx` 的 `FavoriteTab` 加 `"notes"`（網址 `?tab=notes`），排在最後；`canUseNotes` 為 false 時這個值當成 `questions`
 - 頂端：額度區塊（第 2 點）、「匯出 Markdown」按鈕
 - 篩選：科目下拉（沿用收藏題目分頁的科目篩選樣式）；排序：更新時間新→舊；搜尋框（設計規範第十四節）
-- 每列：題號與梯次（例「113-2 內外 第 12 題」）、科目、內文前兩行（純文字，去掉格式）、更新時間；點了展開看完整筆記，並有「看題目」連結到該題（用現有的題目連結規則，返回要回得來，見 [返回規則](../網站/導覽/返回規則.md)）
+- 每列：題號與梯次（例「113-2 內外 第 12 題」）、科目、內文前兩行（純文字，去掉格式）、更新時間；點了展開看完整筆記，並有「看題目」連結到該題（用現有的題目連結規則，返回要回得來，見 [返回規則](../../網站/導覽/返回規則.md)）
 - 一題多則時合成一列（顯示「3 則」），展開後依時間列出
 - 分頁：每頁 20 題，沿用長清單規範（設計規範第十五節）／39 疾病索引用的分頁元件
 - 搜尋：在伺服器端做（內文是壓縮的，不能用 SQL LIKE）——讀這個人的全部筆記、解壓縮、比對純文字，只回符合的那頁。每人最多 1 MB 壓縮資料，解壓在 Worker 裡很快；report 寫實測 300 則時的回應時間
@@ -265,8 +265,8 @@ CREATE TABLE note_quota_overrides (user_id TEXT PRIMARY KEY, quota_bytes INTEGER
 
 ### 文件
 
-- 新增說明頁 `docs/網站/收藏/個人筆記.md`（照 docs/網站/README.md 的格式，含「支援的頁面」表與 3,000 人用量）；更新 [收藏本](../網站/收藏/收藏本.md)、[刪除我的資料](../網站/基本運作/刪除我的資料.md)、[額度與容量](../網站/基本運作/額度與容量.md)、[架構](../網站/基本運作/架構.md)（多了 D1 notes）、[跟帳號走的資料](../網站/同步/跟帳號走的資料.md)、設計規範顏色節
-- checklist（[checklist](checklist.md)）寫狀態行，不打勾
+- 新增說明頁 `docs/網站/收藏/個人筆記.md`（照 docs/網站/README.md 的格式，含「支援的頁面」表與 3,000 人用量）；更新 [收藏本](../../網站/收藏/收藏本.md)、[刪除我的資料](../../網站/基本運作/刪除我的資料.md)、[額度與容量](../../網站/基本運作/額度與容量.md)、[架構](../../網站/基本運作/架構.md)（多了 D1 notes）、[跟帳號走的資料](../../網站/同步/跟帳號走的資料.md)、設計規範顏色節
+- checklist（[checklist](../../specs/checklist.md)）寫狀態行，不打勾
 
 ## 十二、要停下來回報的情況
 

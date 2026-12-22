@@ -1,7 +1,7 @@
 # U3c 留言改成「先公開、事後處理」＋匿名／實名可選＋則數＋自動防線
 
 > 建立：2026-12-17 Opus（A）；使用者 12-17 決定（站長沒時間逐則審核）。仍在 DEV（`COMMENTS_PUBLIC = false`）。**使用者 12-17：Astra 測試通過就考慮 12-20 前開放**，所以這包要做到「一改開關就能上線」，但這包本身不要改開關（A 審過、合併部署後另一個 commit 切換）
-> 前一版規格：[comments-u3b](comments-u3b.md)、[comments-u3](comments-u3.md)；說明頁：[題目留言](../網站/收藏/題目留言.md)
+> 前一版規格：[comments-u3b](comments-u3b.md)、[comments-u3](comments-u3.md)；說明頁：[題目留言](../../網站/收藏/題目留言.md)
 
 ## 零、原則（優先於下面所有細節）
 
@@ -123,7 +123,7 @@
 - 新表 `comment_bans (user_id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, note TEXT)`
 - 索引：`(target_type, target_id, status, created_at)`、`(status, created_at)`、`(user_id, created_at)`、`(target_id, user_id)`（查代號用）
 - 重建時注意 `comment_votes`、`comment_flags` 的外鍵與 `comment_removed` trigger 要一起重建；D1 用 `PRAGMA defer_foreign_keys = true`。本機 D1 跑過「有舊資料→migration→資料正確」的測試
-- **刪除我的資料**：清掉本人的留言、按讚、檢舉、額度，以及別人對本人留言的按讚與檢舉（照 U3b）。`comment_bans` **不刪**（停權紀錄只有帳號編號，刪資料不能拿來解除停權），在[刪除我的資料](../網站/基本運作/刪除我的資料.md)與隱私頁註明
+- **刪除我的資料**：清掉本人的留言、按讚、檢舉、額度，以及別人對本人留言的按讚與檢舉（照 U3b）。`comment_bans` **不刪**（停權紀錄只有帳號編號，刪資料不能拿來解除停權），在[刪除我的資料](../../網站/基本運作/刪除我的資料.md)與隱私頁註明
 - 公開讀取仍不回傳 `user_id`，匿名留言不回傳 `display_name`；`anon_no` 回傳後由前端轉字母，或伺服器轉好再回傳都可以
 
 ## 三、不做
@@ -149,7 +149,7 @@
 11. lint、tsc、check-ui、usage-audit、docs-sync-check；`scripts/test-comments-d1.mjs` 擴充並全過；1440 寬截圖（前台三種身分＋後台三個分頁）
 12. **開放預演**：本機暫時把 `COMMENTS_PUBLIC` 設成 true（不 commit），用一般帳號（非 DEV）與訪客走一次：看得到留言分頁、能留言、能按讚檢舉、看不到後台與側欄數字、DEV 才有的東西都沒出現；截圖附在 report，做完改回 false
 13. 則數：一頁 20 題只發 1 個請求（network 截圖）；0 不顯示；送出、刪除、被隱藏後數字正確；開關關閉且非 DEV 時沒有請求
-14. 說明頁[題目留言](../網站/收藏/題目留言.md)與它列的連帶頁面更新（未登入能做什麼、刪除我的資料、DEV 模式、跟帳號走的資料），隱私頁若提到信箱遮罩要改
+14. 說明頁[題目留言](../../網站/收藏/題目留言.md)與它列的連帶頁面更新（未登入能做什麼、刪除我的資料、DEV 模式、跟帳號走的資料），隱私頁若提到信箱遮罩要改
 
 ## 五、3,000 人用量
 

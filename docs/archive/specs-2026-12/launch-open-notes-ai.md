@@ -1,6 +1,6 @@
 # L-1 筆記與 AI 問答開放準備（交 Codex Astra high）
 
-> 建立：2026-12-13 Opus；**2026-12-13 依新版總規劃 [notes-roadmap-v2](notes-roadmap-v2.md) 更新**
+> 建立：2026-12-13 Opus；**2026-12-13 依新版總規劃 [notes-roadmap-v2](../../specs/notes-roadmap-v2.md) 更新**
 > 定位：第一階段第 1 包（詳見 [notes-phase-1](notes-phase-1.md)）。這包只把「開放與分來源權限控制」準備好，**所有公開開關 commit 時一律維持 `false`**；正式開放時由 A 改開關再部署
 > 前情：[personal-notes-u1](personal-notes-u1.md)、[notes-u2](notes-u2.md)、[report-u2a](reports/report-u2a.md)、[U2a 決策筆記](U2a-AI問答決策筆記.md)
 

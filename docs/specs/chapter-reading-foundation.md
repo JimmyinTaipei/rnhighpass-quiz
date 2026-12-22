@@ -8,7 +8,7 @@
 
 **12/23 前鎖定現有資料格式，新增 migration 0 支。** 章節只負責編排，正文、表格、題目保持原身分。章內新寫的導讀與轉場先不掛個人工具。12/23 前必上 F0、F1、F2，正式站先關閉新版入口，內容可逐章追上。1/1 即使零章通過，原站仍能讀考點、看題、刷題。
 
-依據為 [決策原則與 12-19、12-20 決定](../decisions.md)、[交辦流程](../agent-workflow.md)、[容量分級](capacity-tiers.md)、[章節分析](章節閱讀-分析-astra-2026-12-19.md) 的 B 案，以及專案上層 `工作文件/` 的「章節閱讀與檢驗擴充-製作計畫-2026-12-19.md」與「基護與行政-26章定案審閱單-2026-12-20.md」。審閱單尚待確認。本次依本機 HEAD `eb737fee` 核對。F0 已完成、F2 骨架已合併，R、L、H 各包為後續要求。
+依據為 [決策原則與 12-19、12-20 決定](../decisions.md)、[交辦流程](../agent-workflow.md)、[容量分級](capacity-tiers.md)、[章節分析](章節閱讀-分析-astra-2026-12-19.md) 的 B 案，以及專案上層 `封存-2026-12/` 的「章節閱讀與檢驗擴充-製作計畫-2026-12-19.md」與「基護與行政-26章定案審閱單-2026-12-20.md」。審閱單尚待確認。本次依本機 HEAD `eb737fee` 核對。F0 已完成、F2 骨架已合併，R、L、H 各包為後續要求。
 
 ## 一、資料庫盤點與凍結
 
@@ -60,7 +60,7 @@
 - **DB-4（P2）** AI 依 `validAiTarget` 用 `slug#intro` 或 `slug#transition`，填好 `chapters[0]` 供 `articleSubject` 分科。核對 `noteOrigins`、`transferAnswerToFree`、`answerSource` 與匯出都能回到有效的 `/learn` 來源，明訂列表、搜尋及 sitemap 收錄範圍，避免私稿外流或重複索引。
 - **DB-5（P3、P4）** 分兩階段發布。先讓正式讀取端辨識或過濾新型別與鍵，P3 的 `reviewPage`、未讀回覆、計數、通知與刪除須分流，P4 的 `FavoritesProvider`、收藏本計數及失效清單不得誤列知識頁或提供誤刪入口。正式及可回復版本均相容後，下一版才開寫入。第一階段預覽也不得先寫共用庫。
 
-依據包括 [U1](personal-notes-u1.md)、[螢光筆](notes-phase-4.md)、[U3c](comments-u3c.md)。舊規格中的初始開關與舊表以現行程式及後續 migration 為準。核對點為 `src/lib/notes/{sources,targets,repo,access,permissions,highlights-actions,highlights-repo}.ts`、`src/lib/ai/{config,key-store,kb-prompt,usage-actions}.ts`、`src/lib/comments/{config,actions,repo}.ts`、`src/lib/{actions,answer-state,knowledge-favorites,last-visit-actions,plans,reading-position}.ts`。
+依據包括 [U1](../archive/specs-2026-12/personal-notes-u1.md)、[螢光筆](notes-phase-4.md)、[U3c](../archive/specs-2026-12/comments-u3c.md)。舊規格中的初始開關與舊表以現行程式及後續 migration 為準。核對點為 `src/lib/notes/{sources,targets,repo,access,permissions,highlights-actions,highlights-repo}.ts`、`src/lib/ai/{config,key-store,kb-prompt,usage-actions}.ts`、`src/lib/comments/{config,actions,repo}.ts`、`src/lib/{actions,answer-state,knowledge-favorites,last-visit-actions,plans,reading-position}.ts`。
 
 ## 二、錨點、個人工具與舊連結
 

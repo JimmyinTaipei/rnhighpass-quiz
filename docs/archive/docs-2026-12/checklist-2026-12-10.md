@@ -40,7 +40,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 | Codex 3 | F-3a 比較表／統計科目選法、搜尋梯次選反 | Codex Astra | **medium** | 照 F-2 抄、只改介面 | f3a（見 git 歷史） |
 | Codex 4 | G-1a 訪客一致性小修＋回報帶題號 | Codex Astra | **medium** | 文案、提示樣式、預填網址 | guest-g1（見 git 歷史） |
 | Codex 5 | G-1b 訪客臨時測驗 | Codex Astra | **high** | 動到作答流程，要擋住所有寫入路徑 | 同上 |
-| Codex 6 | U2a AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | [notes-u2](../../specs/notes-u2.md)（12-12 Opus 寫完，含使用者 12-12 決定） |
+| Codex 6 | U2a AI 回答存進筆記（學生自己的 Google 金鑰） | Codex Astra | **high** | 金鑰安全、CSP、登出清除 | [notes-u2](../specs-2026-12/notes-u2.md)（12-12 Opus 寫完，含使用者 12-12 決定） |
 | Codex 7 | F-3b 弱點章節、各科錯題科目色＋39-B2 疾病頁同梯次先分科 | Codex Astra | **medium** | 照 token 與既有排序函式改 | f3b（見 git 歷史） |
 | Neon 1 | C-2 知識頁高風險檢查（每批 10 篇） | Neon | **high** | 內容正確度，查核員要低幻覺；不可交 Astra | [c2-knowledge-check](../../specs/c2-knowledge-check.md) |
 | Neon 2 | E-3 操作走查（含全新帳號） | Neon | **medium** | 照劇本走站記錄問題、不改程式 | external-review 第三節＋本檔最後一節 |
@@ -48,7 +48,7 @@ Sonnet 各批照 agent-workflow 第三節：同一個 worktree 分支接分支�
 
 U2a-2（12-13 Codex B：已合併（12-13 A 抽查通過），分支 codex-u2a2，commit 38c29c82，卡在 A 抽查，見 [自審報告](../../specs/reports/report-u2a2.md)）
 
-U2a（12-13 Opus：已部署 577fa546，分支 codex-u2a，commit 5e2c98db；審查通過附條件，見 [驗收報告](../../specs/reports/report-u2a.md) 最後「審查」節與 [C 方案決策](../../specs/U2a-AI問答決策筆記.md)；卡在 Neon high 審提示詞、使用者 DEV 實測金鑰，之後才把 CSP 改強制）
+U2a（12-13 Opus：已部署 577fa546，分支 codex-u2a，commit 5e2c98db；審查通過附條件，見 [驗收報告](../../specs/reports/report-u2a.md) 最後「審查」節與 [C 方案決策](../specs-2026-12/U2a-AI問答決策筆記.md)；卡在 Neon high 審提示詞、使用者 DEV 實測金鑰，之後才把 CSP 改強制）
 F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62266、e9ab3a78；自審＋A 抽查通過，報告見 git 歷史）
 
 **12-12 使用者決定（Opus 接手後問的三件事）**：U1 額度文案維持「還能存幾則」（之後螢光筆、資料庫的筆記也共用額度）；F-3 只做 C1 的弱點章節、各科目前錯題改科目色，知識頁出處不做，P2、E1 先緩；39-B 同梯次先分科。U2 問法：預設按鈕＋可自己打一句＋快捷膠囊（為什麼不是（A）？）；CSP 先只記錄，測過沒問題就強制；U2b 教學頁等使用者試過 U2a 再做
@@ -64,7 +64,7 @@ F-3b、39-B2（12-13 Opus：已部署 577fa546，分支 codex-f3b，commit 92c62
 | 項目 | 誰 | effort | 規格 | worktree／分支 |
 |---|---|---|---|---|
 | 國考趨勢分析頁 | Neon | high | [exam-trends-plan](../../specs/exam-trends-plan.md) | -d／neon-trends |
-| L-1 筆記與 AI 開放準備（開關、U2b 教學頁、隱私頁） | Codex Astra | high | [launch-open-notes-ai](../../specs/launch-open-notes-ai.md) | -h／codex-l1 |
+| L-1 筆記與 AI 開放準備（開關、U2b 教學頁、隱私頁） | Codex Astra | high | [launch-open-notes-ai](../specs-2026-12/launch-open-notes-ai.md) | -h／codex-l1 |
 | 表格合併收尾 TM-1～3 | Neon | high | [table-merge-wrapup](../../specs/table-merge-wrapup.md) | -c／neon-tm |
 | C-2 知識頁高風險檢查 | Neon | high | [c2-knowledge-check](../../specs/c2-knowledge-check.md) | -s1／neon-c2（第 4 批） |
 | 發布前程式檢測（只記錄） | Codex Astra | high | 交辦提示詞第 6 節 | 不需要 |
@@ -93,7 +93,7 @@ U2a-2（12-13 Opus：已合併 main，未部署）
 | 順序 | 項目 | 備註 |
 | --- | --- | --- |
 | 7 | C-2 知識頁高風險檢查（每批 10 篇，Neon 列建議、使用者逐條決定） | 內容線，**12-12 使用者：和筆記線（N-1 → U2）並行**；查核選 Neon high（幻覺率低，見 Drive 00_AI-Hub 模型選用速查表），Neon 回來後開始，規格 [c2-knowledge-check](../../specs/c2-knowledge-check.md) |
-| 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](../../specs/personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見整批回報（見 git 歷史）） |
+| 8 | U1 個人筆記（dev mode） | **12-12 使用者決定四項、規格 [personal-notes-u1](../specs-2026-12/personal-notes-u1.md)，交 Astra 6.3 high**，分支 astra-u1-0 → u1-a → u1-c（12-12 Opus：已合併（審過），分支 astra-u1-c，commit 7308ab80，卡在 部署前要建 D1＋硬碟 ≥10 GB；使用者實測待做）；之後 U2 AI 存筆記 → K3 螢光筆（Sonnet）→ U3 公開留言<br>（2026-12-12 Astra：待審，分支 astra-u1-c，commit 7308ab80，卡在 等 Opus 審核，額度文案先按則，按題版見整批回報（見 git 歷史）） |
 | 8a | N-1 筆記調整（Markdown 輸入、自訂 hex 顏色、收藏本標題好讀）＋贊助頁綠界連結 | **12-12 使用者實測後提出，規格 notes-n1（見 git 歷史），交 Codex（Astra high）**，分支 codex-n1a → codex-n1b；之後接 U2 AI 回答存進筆記（規格待寫）<br>（2026-12-12 Codex B：待審，分支 codex-n1b，commit 30b26f42，卡在 等 Opus 審核，含 codex-n1a 的 2ac9cf4d，見整批回報（見 git 歷史））<br>（12-12 Opus：已合併（審過），分支 codex-n1b，commit 30b26f42，未部署） |
 | 8b | F-3a 元件統一先做兩項（D1＋P1 比較表／統計科目選法、R1 搜尋梯次選反自動校正） | **12-12 規格 f3a（見 git 歷史），交 Codex（Astra medium）**，分支 codex-f3a；其餘 P2、E1、C1 等使用者看過再決定<br>（12-12 Codex B：待審，分支 codex-f3a，commit a5757f1f，卡在 無，見 回報（見 git 歷史））<br>（12-12 Opus：已合併（審過），F-3a a5757f1f、G-1a a7f43d1a） |
 | 9 | 表格合併 ① 一對二 25 張 ② 不合併 62 張；`table-merge check` 100 筆不一致 | 發布後 |

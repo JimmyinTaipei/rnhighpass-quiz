@@ -1,7 +1,7 @@
 # 第五階段規格：知識庫與表格 AI 問答
 
 > 建立：2026-12-13（A 審查與進度負責人）
-> 上層規劃：[notes-roadmap-v2](notes-roadmap-v2.md)
+> 上層規劃：[notes-roadmap-v2](../../specs/notes-roadmap-v2.md)
 > 前置條件：第一階段（`L-1`, `N-2b`）、第二階段（`U1-b0`～`U1-b4`）、第三階段（`U2-d1`, `U2-d2`）已完成；`U2-c3` 另需第四階段 `K3-b1` 選字工具列骨架
 > 公開策略：**可延後對學生公開，但提前製作並在 DEV 模式由使用者實測驗收**（由 `AI_SCOPE_PUBLIC.kb`、`AI_SCOPE_PUBLIC.table` 獨立控制）
 

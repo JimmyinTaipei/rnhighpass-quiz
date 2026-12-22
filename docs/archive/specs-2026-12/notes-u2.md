@@ -1,6 +1,6 @@
 # U2a AI 回答存進筆記（學生自己的 Google 金鑰）
 
-> 建立：2026-12-12 Opus；上層規劃 [personal-notes-plan](personal-notes-plan.md) 第五、十、十一節，衝突時以這份為準
+> 建立：2026-12-12 Opus；上層規劃 [personal-notes-plan](../../specs/personal-notes-plan.md) 第五、十、十一節，衝突時以這份為準
 > 製作：Codex **Astra high**（金鑰安全、CSP、登出清除）；分支 `codex-u2a`（從 main 開）
 > 審查：**一定要非製作者審**（金鑰、登出、全站標頭）。A 審程式；提示詞是否「以考選部答案為準」併給 Neon high 看（12-12 分工表最後一列）
 > 公開：和 U1 一樣**只在 dev mode** 看得到（沿用 `canUseNotes`，`src/lib/notes/access.ts`）

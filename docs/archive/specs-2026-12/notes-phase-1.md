@@ -1,7 +1,7 @@
 # 第一階段規格：現有題目筆記完善與公開準備
 
 > 建立：2026-12-13（A 審查與進度負責人）
-> 上層規劃：[notes-roadmap-v2](notes-roadmap-v2.md)｜公開開關細項：[launch-open-notes-ai](launch-open-notes-ai.md)
+> 上層規劃：[notes-roadmap-v2](../../specs/notes-roadmap-v2.md)｜公開開關細項：[launch-open-notes-ai](launch-open-notes-ai.md)
 > 製作對象：Codex **Astra high**（`L-1`～`N-2d`）；`L-2` 由 A＋使用者＋外部檢測共同完成
 > 獨立驗收：本階段完成後可單獨驗收並準備發布日開放題目筆記與題目 AI，不必等第二至五階段
 
