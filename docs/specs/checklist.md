@@ -3,18 +3,18 @@
 > 唯一的「進行中」清單：只放還沒做完的事。做完打勾、寫 commit 或部署版本；**全部打勾的節，下次整理時搬到 `docs/archive/`**
 > 12-22 以前的完整紀錄（章節閱讀 R1～R7、162 章製作、檢驗擴充 8 輪、C-2／C-3、94／105）封存在 [checklist-2026-12-22](../archive/docs-2026-12/checklist-2026-12-22.md)，做完的報告在 [reports-2026-12](../archive/reports-2026-12/)
 > 順序與時程看 [launch-plan](../launch-plan.md)；提示詞在 [交辦提示詞](交辦提示詞.md)；功能規劃在 [feature-backlog](../feature-backlog.md)
-> **目前 A：Opus**｜正式站 `173a66eb`（12-22 中午，main `d4ba099b`）、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0008
+> **目前 A：Opus**｜正式站 `d125a56c`（12-22 下午，main `a430769a`）、考場站 `7ff1ffef`｜Supabase 0030、D1 notes 0008
 
 **給製作者**：狀態行寫在該列下面，不打勾
 
 ## 一、發布前要做完
 
-- [ ] 1. **題庫詳解第一批修正**（504 題）：12-22 審過，題庫 `4797d96`，已匯出、重算章節；**等部署**，目標 12/23 晚和 110 一起
-- [ ] 2. **章節頁小字精簡＋知識庫列表標籤右置**（[回報](reports/report-opus-110.md)）：12-22 審過合併，**等部署**，和第 1 項一起；全站小字修改（[116 回報](reports/report-opus-116.md)）也已審過合併，一起部署
+- [x] 1. **題庫詳解第一批修正**（504 題）：12-22 部署 d125a56c
+- [x] 2. **章節頁小字精簡＋知識庫列表標籤右置、全站小字修改**（[110](reports/report-opus-110.md)、[116](reports/report-opus-116.md)）：12-22 部署 d125a56c；考場站還沒更新，等硬碟 ≥9 GB
 - [ ] 3. **其餘詳解審查**（交辦第 109 節，Muse＋Gemini）：37／67 份，15～33 份的修正交辦第 117 節可送；1～33 份修完先產 5 年版 PDF，67 份修完再產 11 年版
-- [ ] 4. **精簡過長子節標題** 213 筆（[回報](reports/report-astra-short-titles-115.md)）：12-22 審過合併，節編號不變；**等部署**
+- [x] 4. **精簡過長子節標題** 213 筆（[回報](reports/report-astra-short-titles-115.md)）：12-22 部署 d125a56c
 - [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），等 109 第 1～33 份都審完、修完，再交辦程式
-- [ ] 6. **使用說明「怎麼開始」**：交辦第 114 節，等部署完再送（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
+- [ ] 6. **使用說明「怎麼開始」**：交辦第 114 節，現在可送（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
 
 ## 二、發布前檢查（launch-plan 第三節）
 

@@ -274,7 +274,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
     <div className="space-y-8">
       <div className="space-y-3">
         <PageHeader
-          className="mb-0"
+          className="mb-3"
           title="國考章節趨勢"
           meta={<span className="tabular-nums">{rangeInfo.compareLabel}</span>}
         />
