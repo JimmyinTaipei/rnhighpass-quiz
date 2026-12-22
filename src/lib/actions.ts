@@ -3,6 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
+import { readAllRows } from "./db-pages";
 import { getAnswerData, getCurrentUser, getCurrentUserStatus } from "./data";
 import type { FavoriteIdsCategoryResult } from "./favorites-state";
 import type { AuthStatus } from "./viewer-auth";
@@ -690,23 +691,29 @@ export async function listFavoriteIds(): Promise<ListFavoriteIdsResult> {
   }
   const supabase = await createClient();
   const [questions, knowledge, tables] = await Promise.all([
-    supabase.from("user_favorites").select("question_id").eq("user_id", auth.user.id).limit(5000),
-    supabase.from("user_knowledge_favorites").select("target").eq("user_id", auth.user.id).limit(5000),
-    supabase.from("user_table_favorites").select("table_id").eq("user_id", auth.user.id).limit(5000),
+    readAllRows<{ question_id: string }>(
+      (from, to) => supabase.from("user_favorites").select("question_id")
+        .eq("user_id", auth.user.id).order("question_id").range(from, to),
+      (row) => row.question_id,
+    ),
+    readAllRows<{ target: string }>(
+      (from, to) => supabase.from("user_knowledge_favorites").select("target")
+        .eq("user_id", auth.user.id).order("target").range(from, to),
+      (row) => row.target,
+    ),
+    readAllRows<{ table_id: string }>(
+      (from, to) => supabase.from("user_table_favorites").select("table_id")
+        .eq("user_id", auth.user.id).order("table_id").range(from, to),
+      (row) => row.table_id,
+    ),
   ]);
   return {
     status: "authenticated",
     loggedIn: true,
     userId: auth.user.id,
-    questions: questions.error
-      ? { ok: false, ids: [] }
-      : { ok: true, ids: (questions.data ?? []).map((r) => r.question_id) },
-    knowledge: knowledge.error
-      ? { ok: false, ids: [] }
-      : { ok: true, ids: (knowledge.data ?? []).map((r) => r.target) },
-    tables: tables.error
-      ? { ok: false, ids: [] }
-      : { ok: true, ids: (tables.data ?? []).map((r) => r.table_id) },
+    questions: { ok: questions.ok, ids: questions.items.map((r) => r.question_id) },
+    knowledge: { ok: knowledge.ok, ids: knowledge.items.map((r) => r.target) },
+    tables: { ok: tables.ok, ids: tables.items.map((r) => r.table_id) },
   };
 }
 
