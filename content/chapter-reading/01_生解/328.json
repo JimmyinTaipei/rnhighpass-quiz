@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 328,
-  "version": 2,
-  "revision": "rev-328-2",
+  "version": 3,
+  "revision": "rev-328-3",
   "status": "review",
   "intro": "328/intro.md",
   "sections": [
@@ -219,6 +219,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6524-2",
+          "source": "muscular-system#sarcomere",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6520-2"
         }
       ],
       "practiceIds": [
@@ -336,6 +343,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6529-2",
+          "source": "muscular-system#muscle-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6517-1"
         }
       ],
       "practiceIds": [
@@ -472,5 +486,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4e789c4b3553a047c63e2c50024ea877219f860b0477a22a094fca18162759a9"
+  "sourceDigest": "d831e6963f2ee36142bf19941f5548c34443eee07b196f5b5fb150edd7e283fa"
 }

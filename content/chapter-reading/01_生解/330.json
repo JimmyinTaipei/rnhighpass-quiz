@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 330,
-  "version": 1,
-  "revision": "rev-330-1",
+  "version": 2,
+  "revision": "rev-330-2",
   "status": "review",
   "intro": "330/intro.md",
   "sections": [
@@ -43,8 +43,7 @@
       ],
       "practiceIds": [
         "113-1_BM_020",
-        "115-3_BM_004",
-        "114-2_FA_015"
+        "115-3_BM_004"
       ],
       "extensions": []
     },
@@ -415,5 +414,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "57f394fc01a308bd349499952a4ef93ea01213ad7ad387fafa0a11489919fa0e"
+  "sourceDigest": "22a2c21db5a0411797b7af64ae1ea421a7f9235b7d548b5aa1a31ce26d887df5"
 }

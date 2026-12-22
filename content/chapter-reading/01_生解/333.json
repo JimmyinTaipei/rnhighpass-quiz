@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 333,
-  "version": 1,
-  "revision": "rev-333-1",
+  "version": 2,
+  "revision": "rev-333-2",
   "status": "review",
   "intro": "333/intro.md",
   "sections": [
@@ -343,7 +343,6 @@
         }
       ],
       "practiceIds": [
-        "107-2_BM_032",
         "107-1_BM_041"
       ],
       "extensions": []
@@ -910,11 +909,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "109-2_OP_056"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "a7fc663d6de5a39a39d94ab6996765df9bdcec29310118ab9de69165fe2863da"
+  "sourceDigest": "52fb69d83ee2579e2abae1d31eac2420a73692beab76ac5c99455775e2a318f6"
 }

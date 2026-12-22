@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 325,
-  "version": 1,
-  "revision": "rev-325-1",
+  "version": 2,
+  "revision": "rev-325-2",
   "status": "review",
   "intro": "325/intro.md",
   "sections": [
@@ -254,8 +254,7 @@
         }
       ],
       "practiceIds": [
-        "111-1_BM_018",
-        "112-1_OP_029"
+        "111-1_BM_018"
       ],
       "extensions": []
     },
@@ -284,6 +283,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-6471-1"
+        },
+        {
+          "readingItemId": "t-6472-2",
+          "source": "cell-structure-function#membrane-transport",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6469-1"
         }
       ],
       "practiceIds": [
@@ -441,5 +447,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "b514be6d9eb064fcbca7b51cdb6f371f01cabede450c30d8b7d3f8c3c0b312db"
+  "sourceDigest": "1b8f1fd2f6159d820e95e99e49e692057445ff0c726d895e26d3f44de4679c09"
 }

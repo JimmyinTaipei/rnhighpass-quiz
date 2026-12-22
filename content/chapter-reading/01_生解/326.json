@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 326,
-  "version": 2,
-  "revision": "rev-326-2",
+  "version": 3,
+  "revision": "rev-326-3",
   "status": "review",
   "intro": "326/intro.md",
   "sections": [
@@ -39,6 +39,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6479-3",
+          "source": "skin#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6479-4",
+          "source": "skin#epidermal-cells",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -67,7 +81,7 @@
           "source": "skin#epidermal-cells",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-6479-4"
         }
       ],
       "practiceIds": [
@@ -178,13 +192,11 @@
           "source": "skin#epidermal-cells",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6480-2"
+          "sharedAt": "t-6479-4"
         }
       ],
       "practiceIds": [
-        "113-2_BM_001",
-        "110-2_FA_030",
-        "106-1_FA_027"
+        "113-2_BM_001"
       ],
       "extensions": []
     },
@@ -208,7 +220,7 @@
           "source": "skin#epidermal-cells",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6480-2"
+          "sharedAt": "t-6479-4"
         }
       ],
       "practiceIds": [
@@ -240,7 +252,7 @@
           "source": "skin#glands",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-6479-3"
         }
       ],
       "practiceIds": [
@@ -269,7 +281,7 @@
           "source": "skin#glands",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": "t-6486-1"
+          "sharedAt": "t-6479-3"
         }
       ],
       "practiceIds": [
@@ -306,5 +318,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c85ac5ca24911be6e682438c1e92087289aab2237ff2859aad328d22a4a279fd"
+  "sourceDigest": "9490a4a76ca1b42f2f3fd7a146fb25bf68fd4a1f6366817885fdc7595ed26965"
 }

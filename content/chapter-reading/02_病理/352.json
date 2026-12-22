@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 352,
-  "version": 2,
-  "revision": "rev-352-2",
+  "version": 3,
+  "revision": "rev-352-3",
   "status": "review",
   "intro": "352/intro.md",
   "sections": [
@@ -307,5 +307,5 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c815a8c86f5008d5feedb286240744ef7af0d34d22fbd648ab6bf338304781fe"
+  "sourceDigest": "f62f24f2ba74be1f2d31f2af03bbaa9a009b50103c11a3b953b341aabd4eeb87"
 }

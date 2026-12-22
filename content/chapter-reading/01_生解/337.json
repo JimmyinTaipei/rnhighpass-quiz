@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 337,
-  "version": 1,
-  "revision": "rev-337-1",
+  "version": 2,
+  "revision": "rev-337-2",
   "status": "review",
   "intro": "337/intro.md",
   "sections": [
@@ -42,8 +42,7 @@
         }
       ],
       "practiceIds": [
-        "106-2_BM_008",
-        "114-1_BM_005"
+        "106-2_BM_008"
       ],
       "extensions": []
     },
@@ -177,6 +176,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6700-2",
+          "source": "male-reproductive-system#ducts-glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6699-2"
         }
       ],
       "practiceIds": [
@@ -463,13 +469,9 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "109-2_BM_026",
-        "112-3_BM_017",
-        "108-1_BM_001"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "14769c9f8d411a54e2c705f9967aa730652a964b946f88efacd54a86477cfc97"
+  "sourceDigest": "494249252559542dd8699b01469cfd48907de6ac8125abbdf5fcb92bc3828863"
 }
