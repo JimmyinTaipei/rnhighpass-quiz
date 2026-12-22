@@ -316,10 +316,14 @@ async function main() {
       "/settings",
       "/admin/reports",
       "/mock-exam/115-3/BM",
+      "/exams",
+      "/exams/114-2/MS",
+      "/diseases/乳癌",
+      "/diseases/乳癌/quiz",
     ]) {
       assert.equal(authSync.isPrivatePagePath(p), true, `${p} 應為私人頁（換帳號／登出時重載）`);
     }
-    for (const p of ["/privacy", "/search", "/subjects", "/chapters/12", "/learn/heart-failure", "/tables"]) {
+    for (const p of ["/privacy", "/search", "/subjects", "/chapters/12", "/learn/heart-failure", "/tables", "/diseases", "/exams/trends"]) {
       assert.equal(authSync.isPrivatePagePath(p), false, `${p} 不應強制整頁重載`);
     }
 

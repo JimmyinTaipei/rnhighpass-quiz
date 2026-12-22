@@ -84,6 +84,9 @@ export function isPrivatePagePath(pathname: string): boolean {
   }
   if (pathname.startsWith("/chapters/") && pathname.endsWith("/quiz")) return true;
   if (pathname.startsWith("/learn/") && pathname.endsWith("/quiz")) return true;
+  // 伺服器把本人的作答狀態畫進題號方格與題卡；疾病刷題也在這裡
+  if (pathname.startsWith("/diseases/")) return true;
+  if (pathname === "/exams" || (pathname.startsWith("/exams/") && pathname !== "/exams/trends")) return true;
   if (pathname === "/mock-exam" || pathname.startsWith("/mock-exam/")) return true;
   return false;
 }
