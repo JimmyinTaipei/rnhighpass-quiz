@@ -194,8 +194,13 @@ export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
         >
           先逛逛
         </Button>
-        {/* 只是去看說明，不算選過：返回首頁時小卡還在 */}
-        <LinkButton href="/guide/start" variant="plain" size="md" className="max-sm:-ml-3.5">
+        {/* 只是去看說明，不算選過：返回首頁時小卡還在。未登入手機不顯示：上方「第一次來？」已有同一個連結，折行會把「快速前往」擠出首屏 */}
+        <LinkButton
+          href="/guide/start"
+          variant="plain"
+          size="md"
+          className={viewer.loggedIn ? "max-sm:-ml-3.5" : "max-sm:hidden"}
+        >
           看怎麼開始
         </LinkButton>
       </div>

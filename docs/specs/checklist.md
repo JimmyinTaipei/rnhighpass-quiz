@@ -14,7 +14,7 @@
 - [ ] 3. **其餘詳解審查**（交辦第 109 節，Muse＋Gemini）：37／67 份，15～33 份的修正（117）12-22 已送、進行中；1～33 份修完先產 5 年版 PDF，67 份修完再產 11 年版
 - [x] 4. **精簡過長子節標題** 213 筆（[回報](reports/report-astra-short-titles-115.md)）：12-22 部署 d125a56c
 - [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），等 109 第 1～33 份都審完、修完，再交辦程式
-- [ ] 6. **使用說明「怎麼開始」**：114，12-22 已送、進行中（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
+- [ ] 6. **使用說明「怎麼開始」**：114，12-22 審過合併，**等部署**（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
 
 ## 二、發布前檢查（launch-plan 第三節）
 
