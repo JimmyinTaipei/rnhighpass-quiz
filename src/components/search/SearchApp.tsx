@@ -5,7 +5,7 @@
 // 分類標籤寫命中數(一頁多類)、結果列精簡且答案不露、再顯示更多、梯次收進「更多篩選」。
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ChevronRight, History, Search, SlidersHorizontal, X } from "lucide-react";
 import { backToPreviousPage, shouldShowSearchBack } from "@/lib/nav-history";
@@ -38,6 +38,7 @@ import {
   type SearchState,
   type TableFieldKey,
 } from "@/lib/search";
+import { parseSearchState } from "@/lib/search-state";
 import { VIEWER_UID_CHANGED_EVENT } from "@/lib/auth-sync";
 import { LOCAL_ACTIVITY_CLEARED_EVENT } from "@/lib/logout-cleanup";
 import { fetchQuestionRow, useLocalSearch } from "@/lib/local-search/client";
@@ -101,24 +102,21 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
 }
 
 export function SearchApp({
-  initial,
-  initialQueryTruncated = false,
   domains,
   categories,
 }: {
-  initial: SearchState;
-  initialQueryTruncated?: boolean;
   domains: Record<string, string>;
   categories: Record<string, string>;
 }) {
   const prefs = usePreferences();
   const globalScope = prefs.scope && isFiltering(prefs.scope) ? prefs.scope : null;
-  const initialClamped = clampSearchQuery(initial.q);
-  const [text, setText] = useState(initialClamped.value);
-  const [q, setQ] = useState(initialClamped.value);
-  const [queryTruncated, setQueryTruncated] = useState(
-    initialQueryTruncated || initialClamped.truncated,
-  );
+  // 關鍵字是輸入後才寫進網址的，返回時 Next 會重用第一次進來(還沒有關鍵字)的伺服器結果，
+  // 所以條件一律以目前網址為準，不從伺服器傳進來
+  const params = useSearchParams();
+  const [{ state: initial, truncated }] = useState(() => parseSearchState(params, categories));
+  const [text, setText] = useState(initial.q);
+  const [q, setQ] = useState(initial.q);
+  const [queryTruncated, setQueryTruncated] = useState(truncated);
   const composing = useRef(false);
   const [scope, setScope] = useState<SearchScope>(initial.scope);
   const [subject, setSubject] = useState(initial.subject ?? "");
