@@ -68,7 +68,6 @@ export default function SupportPage() {
 
       <section>
         <SectionTitle className="px-1">聯絡社群</SectionTitle>
-        <p className="mb-2 px-1 text-meta text-ink-muted">寄信至 Email，或私訊我們的 Threads、Instagram 都可以</p>
         <ListCard label="聯絡方式">
           <ListRow
             href={`mailto:${SUPPORT_CONTACT.email}`}

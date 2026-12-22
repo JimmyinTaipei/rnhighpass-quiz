@@ -347,14 +347,9 @@ function SchoolPlanFormInner({
         <Card className="space-y-6">
           {/* 1. 科目（11 個分章科目） */}
           <section className="space-y-3" aria-labelledby="school-subject-heading">
-            <div>
-              <h2 id="school-subject-heading" className="text-title font-semibold text-ink-strong">
-                科目
-              </h2>
-              <p className="mt-0.5 text-meta text-ink-muted">
-                從 11 個分章科目選一科；選好後會自動填入預設名稱並列出章節
-              </p>
-            </div>
+            <h2 id="school-subject-heading" className="text-title font-semibold text-ink-strong">
+              科目
+            </h2>
 
             {/* 批次 D 38-2：一次只能選一科、選項 11 個 → 下拉選單（原本是膠囊） */}
             <Select
@@ -411,7 +406,7 @@ function SchoolPlanFormInner({
                 setTitleError(undefined);
               }}
               error={titleError}
-              hint="預設為「科目名＋期中考」，可點下方快速選項或自己輸入；章節標記只顯示考試名稱（最多 6 字）"
+              hint="章節標記只顯示考試名稱（最多 6 字）"
             />
             <div role="group" aria-label="快速選項" className="flex flex-wrap gap-2">
               {SCHOOL_PLAN_QUICK_NAMES.map((name) => (
@@ -436,7 +431,7 @@ function SchoolPlanFormInner({
                   章節
                 </h2>
                 <p className="mt-0.5 text-meta text-ink-muted">
-                  勾選本次考試範圍，右側數字為目前梯次範圍內的主章題數
+                  數字是目前梯次範圍內的主章題數
                 </p>
               </div>
               {subjectId && (
@@ -448,7 +443,7 @@ function SchoolPlanFormInner({
 
             {!subjectId ? (
               <p className="rounded-btn bg-inset px-4 py-3 text-ui text-ink-muted">
-                先選擇上方的科目，就會列出該科各章節
+                先選科目
               </p>
             ) : !index && !indexError ? (
               <div className="space-y-2" aria-busy="true">
@@ -521,7 +516,7 @@ function SchoolPlanFormInner({
               hint={
                 isDatePast
                   ? "這個日期已經過去，儲存後會自動歸類到「已結束」"
-                  : "考試日過後會自動移到「已結束」，不打擾作答；作答紀錄都會保留"
+                  : "過期會移到「已結束」，紀錄會保留"
               }
             />
           </section>
@@ -535,7 +530,7 @@ function SchoolPlanFormInner({
                 梯次範圍
               </h2>
               <p className="mt-0.5 text-meta text-ink-muted">
-                決定這場考試計算進度與點「做題」時納入哪些梯次的考題
+                影響進度計算與「做題」的出題範圍
               </p>
             </div>
 

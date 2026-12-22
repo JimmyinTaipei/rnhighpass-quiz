@@ -216,7 +216,7 @@ export function Dashboard({
                 sub={`有記秒數 ${seconds.wrong.count} 題`}
               />
             </div>
-            <p className="mt-2 text-meta text-ink-muted">答對、答錯的秒數是每題最後一次作答的秒數（單題最多記 5 分鐘）</p>
+            <p className="mt-2 text-meta text-ink-muted">每題只算最後一次，最多 5 分鐘</p>
           </>
         ) : (
           <p className="text-ui text-ink">{NO_SECONDS_TEXT}</p>
@@ -291,7 +291,7 @@ export function Dashboard({
           </div>
         )}
         <p className="mt-3 text-meta text-ink-muted">
-          弱點章節與標籤以每題最近一次作答為準，同一題期間內做很多次只算一次
+          每題只算最近一次作答
         </p>
       </StatsCard>
 

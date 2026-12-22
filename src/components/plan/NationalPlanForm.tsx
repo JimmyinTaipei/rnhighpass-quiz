@@ -277,7 +277,7 @@ function NationalPlanFormInner({
               考科
             </h2>
             <p className="mt-0.5 text-meta text-ink-muted">
-              預設 5 科全選，可點選取消不需要納入進度的考科
+              取消勾選的考科不計入進度
             </p>
           </div>
 

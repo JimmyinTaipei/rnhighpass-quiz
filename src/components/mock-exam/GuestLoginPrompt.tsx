@@ -25,7 +25,7 @@ export function GuestLoginPrompt({ open, next, onContinueAsGuest, onClose }: Gue
       <Button variant="gray" onClick={onContinueAsGuest}>先不登入，直接開始</Button>
       <GoogleLoginButton next={next} tone="primary" />
     </>}>
-      登入後，成績與答錯的題目會自動存進你的帳號。不登入也可以照常作答，進度會暫存在這台裝置
+      不登入也能作答，進度只存在這台裝置
     </Dialog>
   );
 }

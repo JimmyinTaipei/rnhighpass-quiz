@@ -76,12 +76,7 @@ export function DemoNotes({ state, children, questionId }: { state: string; chil
     );
   }
   if (state === "quota-a" || state === "quota-b")
-    return (
-      <Quota
-        usage={{ ...usage, count: 120, bytes: 367002 }}
-        questions={state === "quota-a" ? 76 : undefined}
-      />
-    );
+    return <Quota usage={{ ...usage, count: 120, bytes: 367002 }} />;
   return (
     <NotesProvider demo={{ state, notes, usage }}>
       {children ?? (

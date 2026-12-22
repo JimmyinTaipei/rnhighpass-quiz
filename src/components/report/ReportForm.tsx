@@ -81,7 +81,7 @@ function ReportFields({
           </>
         }
       >
-        登入後可以追蹤處理進度。改用外部表單時，Google 可能會要求登入
+        登入後可以追蹤處理進度
       </EmptyState>
     );
   }

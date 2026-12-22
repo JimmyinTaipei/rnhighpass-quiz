@@ -18,7 +18,6 @@ export default function ChangelogPage() {
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <PageHeader
         title="更新紀錄"
-        description="網站近期的新功能與使用改善"
         className="mb-6"
       />
 

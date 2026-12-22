@@ -151,12 +151,7 @@ export default async function DevFavoritesPreviewPage(props: PageProps<"/dev/fav
           {activeTab === "notes" ? (
             <PreviewBook subjects={subjects} empty={searchParams.state === "empty"} />
           ) : activeTab === "tables" ? (
-            <>
-              <p className="mb-4 text-meta text-ink-muted">
-                收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
-              </p>
-              <TableFavoriteList items={demoTables} systemOrder={systemOrder} syncWithFavorites={false} />
-            </>
+            <TableFavoriteList items={demoTables} systemOrder={systemOrder} syncWithFavorites={false} />
           ) : activeTab === "knowledge" ? (
             <KnowledgeFavoriteList groups={knowledgeGroups} systemOrder={systemOrder} syncWithFavorites={false} />
           ) : (

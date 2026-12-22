@@ -64,7 +64,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
         title="錯題管理"
         icon={RotateCcw}
         heading="登入後使用錯題管理"
-        description="答錯與標記不確定的題目會自動依科目與章節整理，並安排間隔複習提醒，方便集中重做與追蹤訂正進度。未登入仍可以瀏覽題目、知識頁與試答，只是不會記錄"
+        description="答錯的題目會自動收進來，並提醒你複習。沒登入也能做題，只是不會記錄"
         next={nextPath}
       />
     );
@@ -169,7 +169,7 @@ export default async function MistakesPage(props: PageProps<"/mistakes">) {
                     </LinkButton>
                   }
                 >
-                  答對後按「不確定」（快捷鍵 U）的題目會列在這裡，並安排 1 天後再複習一次
+                  答對後按「不確定」，題目會列在這裡，隔天再複習
                 </EmptyState>
               ) : (
                 <EmptyState

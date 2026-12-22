@@ -513,7 +513,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
               </Disclosure>
               <Disclosure key={`pool-${resetSeq}`} title="做題狀態" meta={poolSummary} defaultOpen={resetSeq === 0 && pool !== "all"}>
                 <Segmented label="做題狀態" value={pool} onChange={setPool} options={POOL_OPTIONS} />
-                <p className="mt-1.5 text-meta text-ink-muted">「曾答錯」含之後已答對的題目，篩完才套用題數</p>
+                <p className="mt-1.5 text-meta text-ink-muted">「曾答錯」包含後來答對的題目</p>
                 {pool !== "all" && status && !status.loggedIn && (
                   <Notice
                     tone="blue"

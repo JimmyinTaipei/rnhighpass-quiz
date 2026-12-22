@@ -168,6 +168,9 @@ export function PaperGrid({
     <Badge tone="outline">範圍外梯次</Badge>
   );
 
+  const hasOutOfScope =
+    collapsibleRows.length > 0 || groups.some((group) => inScopeGroupSet && !inScopeGroupSet.has(group));
+
   return (
     <div ref={grid} className="space-y-4">
       {mobileLayout === "cards" && (
@@ -177,34 +180,34 @@ export function PaperGrid({
           ))}
         </nav>
       )}
-      <div className="flex flex-wrap items-center gap-3 text-meta text-ink-muted" aria-label="方格狀態圖例">
-        {isLoggedIn ? (
-          <>
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block size-3.5 rounded-chip border border-line bg-inset" />
-              未作答
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-block size-3.5 rounded-chip border border-blue-accent bg-blue-light" />
-              部分完成（依考科淺色顯示）
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden className="inline-flex size-3.5 items-center justify-center rounded-chip border border-blue-deep bg-blue-deep text-on-deep">
-                <Check size={10} strokeWidth={3} />
+      {(isLoggedIn || hasOutOfScope) && (
+        <div className="flex flex-wrap items-center gap-3 text-meta text-ink-muted" aria-label="方格狀態圖例">
+          {isLoggedIn && (
+            <>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="inline-block size-3.5 rounded-chip border border-line bg-inset" />
+                未作答
               </span>
-              已完成（考科深色＋勾號）
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="inline-block size-3.5 rounded-chip border border-blue-accent bg-blue-light" />
+                部分完成
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="inline-flex size-3.5 items-center justify-center rounded-chip border border-blue-deep bg-blue-deep text-on-deep">
+                  <Check size={10} strokeWidth={3} />
+                </span>
+                已完成
+              </span>
+            </>
+          )}
+          {hasOutOfScope && (
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted" />
+              範圍外
             </span>
-          </>
-        ) : (
-          <span>登入後會在格內顯示各卷完成比例</span>
-        )}
-        {(collapsibleRows.length > 0 || groups.some((group) => inScopeGroupSet && !inScopeGroupSet.has(group))) && (
-          <span className="inline-flex items-center gap-1.5">
-            <span aria-hidden className="inline-block size-3.5 rounded-chip border border-dashed border-ink-muted" />
-            範圍外
-          </span>
-        )}
-      </div>
+          )}
+        </div>
+      )}
 
       {mobileLayout === "cards" && (
         <div className="space-y-3 sm:hidden">

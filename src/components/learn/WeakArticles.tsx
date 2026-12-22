@@ -21,7 +21,6 @@ export function WeakArticles({ articles }: { articles: WeakArticle[] }) {
       <h2 className="mb-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-title font-bold text-blue-deep">
         <Library size={18} className="self-center text-blue-accent" aria-hidden />
         <span>先讀這幾篇</span>
-        <span className="text-meta font-normal text-ink-muted">（錯題相關章節）</span>
       </h2>
       <ol className="divide-y divide-line rounded-card bg-inset">
         {shown.map((a, i) => (

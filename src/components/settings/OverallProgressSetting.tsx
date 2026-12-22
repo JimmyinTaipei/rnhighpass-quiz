@@ -24,7 +24,7 @@ export function OverallProgressSetting() {
         <div className="min-w-0">
           <p className="text-ui font-medium text-ink-strong">整體作答進度顯示</p>
           <p className="text-meta text-ink-muted">
-            控制科目頁、科目總覽、章節與歷年考題的進度條
+            科目、章節與歷年考題的進度條
           </p>
         </div>
       </div>

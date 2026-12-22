@@ -1660,7 +1660,7 @@ function ChapterQuizRunnerInner({
     [question, effectiveShuffleOptions, orders],
   );
 
-  // 第一次進作答頁顯示可關閉的操作提示小卡（關掉記在 localStorage，只出現一次）
+  // 手機第一次進作答頁顯示可關閉的操作提示（關掉記在 localStorage，只出現一次）
   const showTip =
     isClient &&
     !tipDismissed &&
@@ -1861,7 +1861,7 @@ function ChapterQuizRunnerInner({
                   <div className="text-display font-bold leading-none text-ink-strong tabular-nums">
                     {answeredTotal} / {total}
                   </div>
-                  <div className="mt-1.5 text-meta text-ink-muted">作答進度（已答／總題數）</div>
+                  <div className="mt-1.5 text-meta text-ink-muted">作答進度</div>
                 </div>
               </div>
             ) : (
@@ -2139,7 +2139,7 @@ function ChapterQuizRunnerInner({
       {guestQuiz && lockedFeedback === null && (
         <div className="mb-3 flex items-center justify-between gap-3 rounded-card border border-line bg-card p-3">
           <p className="min-w-0 flex-1 text-ui text-ink">
-            沒登入：可以完整作答與看詳解，但<strong className="whitespace-nowrap">離開後不會保存</strong>。登入後才會記錄進度與錯題
+            沒登入，<strong className="whitespace-nowrap">離開後不會保存作答</strong>
           </p>
           <CurrentPageLogin compact />
         </div>
@@ -2151,23 +2151,13 @@ function ChapterQuizRunnerInner({
       )}
       {guestMarkDialog}
       {showTip && (
-        <>
-          {/* 手機：一行小字（批次 30，不佔整張卡）；電腦：快捷鍵說明小卡。× 之後記在這台裝置，不再出現 */}
-          <div className="mb-2 flex items-center justify-between gap-2 md:hidden">
-            <p className="min-w-0 text-meta text-ink-muted">點下方「1 / N」可跳題</p>
-            <IconButton label="關閉操作提示" onClick={dismissTip}>
-              <X size={16} aria-hidden />
-            </IconButton>
-          </div>
-          <Card padding="sm" className="mb-3 hidden items-center justify-between gap-2 md:flex">
-            <p className="min-w-0 text-meta text-ink-muted">
-              1–4／A–D 選選項・{canSave ? "答對後 U 標不確定・" : ""}Enter 下一題・← → 換題・點「第 N 題」可跳題
-            </p>
-            <IconButton label="關閉操作提示" onClick={dismissTip}>
-              <X size={16} aria-hidden />
-            </IconButton>
-          </Card>
-        </>
+        // 只在手機顯示一行小字（批次 30，不佔整張卡），× 之後記在這台裝置，不再出現；電腦的快捷鍵在操作說明視窗（按 ? 或作答設定裡打開）
+        <div className="mb-2 flex items-center justify-between gap-2 md:hidden">
+          <p className="min-w-0 text-meta text-ink-muted">點下方「1 / N」可跳題</p>
+          <IconButton label="關閉操作提示" onClick={dismissTip}>
+            <X size={16} aria-hidden />
+          </IconButton>
+        </div>
       )}
 
       <motion.div
@@ -2321,9 +2311,7 @@ function ChapterQuizRunnerInner({
           hint={
             feedbackSwitchedToImmediate
               ? "這一輪已改成立即顯示，不能再改回交卷後顯示"
-              : lockedFeedback
-                ? "已開始作答，切換前會先確認"
-                : undefined
+              : undefined
           }
         >
           <div className="segmented">
@@ -2354,7 +2342,7 @@ function ChapterQuizRunnerInner({
         {forceOriginalOptionOrder ? (
           <SettingRow
             label="選項順序"
-            hint="歷年整卷練習固定維持原卷順序，不會更動你的全站刷題偏好"
+            hint="整卷練習固定用原卷順序"
           >
             <span className="text-meta font-medium text-ink-muted">原卷順序</span>
           </SettingRow>

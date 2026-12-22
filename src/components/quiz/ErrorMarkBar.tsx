@@ -61,7 +61,7 @@ export function ErrorMarkBar({
       aria-label="錯題原因標記"
       className={cn("rounded-btn border border-line bg-inset px-3.5 py-3", className)}
     >
-      <p className="mb-2 text-meta text-ink">錯在哪？可複選，也可以不選</p>
+      <p className="mb-2 text-meta text-ink">錯在哪？（可複選）</p>
       <div className="flex flex-wrap items-center gap-2">
         {ERROR_REASON_OPTIONS.map((opt) => {
           const active = hasReasonBit(marks, opt.bit);

@@ -105,7 +105,7 @@ export interface TrendsRangeInfo {
   recentYears: [number, number];
   /** 比較基準：前期起訖年 */
   prevYears: [number, number];
-  /** 比較基準文字，例「近 5 年（111–115）vs 前 5 年（106–110）」 */
+  /** 比較基準文字，例「近 5 年（111–115）對前 5 年（106–110）」 */
   compareLabel: string;
 }
 
@@ -419,7 +419,7 @@ export function resolveTrendsRange(
     years.length > 0 ? `${shortLabel}（${rangeStart}–${rangeEnd}）` : shortLabel;
   const compareLabel =
     prevIndices.length > 0 && recentIndices.length > 0
-      ? `近 ${compareSpan} 年（${recentYears[0]}–${recentYears[1]}）vs 前 ${compareSpan} 年（${prevYears[0]}–${prevYears[1]}）`
+      ? `近 ${compareSpan} 年（${recentYears[0]}–${recentYears[1]}）對前 ${compareSpan} 年（${prevYears[0]}–${prevYears[1]}）`
       : `近 ${compareSpan} 年`;
 
   return {

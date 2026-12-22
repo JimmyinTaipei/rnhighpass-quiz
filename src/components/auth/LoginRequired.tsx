@@ -4,11 +4,11 @@ import { PageHeader } from "@/components/ui/page";
 import { Card, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { CurrentPageLogin } from "./CurrentPageLogin";
 
-const prompts = {
-  測驗: ["登入後開始測驗", "登入後會記錄作答進度與錯題。也可以先回到公開題卡試答、看詳解"],
-  刷題: ["登入後開始刷題", "登入後可以設定出題範圍、記錄作答進度與複習錯題"],
-  收藏本: ["登入後查看收藏本", "收藏的題目、知識頁與表格會存在你的帳號，換裝置也能接著看"],
-  做題統計: ["登入後查看做題統計", "統計會依你的作答紀錄顯示各章正確率與弱點"],
+const prompts: Record<"測驗" | "刷題" | "收藏本" | "做題統計", [heading: string, description?: string]> = {
+  測驗: ["登入後開始測驗", "不登入也可以先看題目與詳解"],
+  刷題: ["登入後開始刷題"],
+  收藏本: ["登入後查看收藏本", "換裝置也看得到你的收藏"],
+  做題統計: ["登入後查看做題統計"],
 };
 
 export function LoginRequired({ title = "測驗" }: { title?: keyof typeof prompts }) {
@@ -19,7 +19,7 @@ export function LoginRequired({ title = "測驗" }: { title?: keyof typeof promp
 export function LoginRequiredPage({ title, heading, description, icon, next }: {
   title: string;
   heading: string;
-  description: string;
+  description?: string;
   icon?: LucideIcon;
   next?: string;
 }) {

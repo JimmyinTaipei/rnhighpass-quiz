@@ -325,8 +325,8 @@ export function ResultView({
           </dl>
         </div>
         <p className="mt-4 text-xs text-muted">
-          分數依本站題庫答案計算（送分題一律給分），僅供練習參考。
-          {simplified && "未作答題目不會加入錯題管理；已作答題目會計入歷年完成進度。"}
+          送分題一律給分
+          {simplified && "；沒作答的題不進錯題管理，有作答的會計入歷年完成進度"}
         </p>
         {previewMode ? (
           <p
@@ -375,7 +375,7 @@ export function ResultView({
       <section ref={sheetSectionRef} className="scroll-mt-20">
         <h2 className="mb-2 text-base font-bold text-deep">作答結果</h2>
         <p className="mb-3 text-xs text-muted">
-          題號格的作答與正解依作答時的畫面字母顯示；點題號可依作答順序展開，並同時標示原卷字母。
+          字母是作答時畫面的順序，展開後會標原卷字母
         </p>
         <div role="group" aria-label="檢討題目篩選" className="mb-3 flex flex-wrap gap-2">
           {(
@@ -587,11 +587,6 @@ export function ResultView({
             </Link>
           )}
         </div>
-        {browseHref && (
-          <p className="text-xs text-muted">
-            「查看本卷詳解」會前往歷年考題頁（預設收合答案，可在上方開啟「直接顯示答案」或逐題展開），不會啟動新作答或重新計次。
-          </p>
-        )}
       </div>
     </div>
   );

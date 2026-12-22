@@ -161,7 +161,7 @@ export default async function Home(props: PageProps<"/">) {
         <Card as="div" padding="sm" className="w-full text-ui text-ink">
           <p className="font-semibold text-blue-deep">這個功能需要登入</p>
           <p className="mt-1 text-meta text-ink-muted">
-            測驗模式、錯題管理與收藏本需要登入，登入後會直接回到剛才要去的頁面。
+            登入後會回到剛才的頁面
           </p>
         </Card>
       )}

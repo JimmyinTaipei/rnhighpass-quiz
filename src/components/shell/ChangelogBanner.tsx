@@ -162,7 +162,7 @@ export function ChangelogBanner() {
 
   if (!showChangelog || !latest || !latestKey) return null;
 
-  const summary = latest.items[0]?.text ?? "查看最新功能與使用改善";
+  const summary = latest.items[0]?.text;
   const handleMarkRead = () => {
     sawOnHomeRef.current = false;
     markChangelogDismissed(latestKey);
@@ -184,7 +184,7 @@ export function ChangelogBanner() {
         >
           <Sparkles size={15} aria-hidden className="shrink-0" />
           <span className="truncate">
-            網站更新（{latest.date}）：{summary}
+            網站更新（{latest.date}）{summary && `：${summary}`}
           </span>
           <span className="shrink-0 underline underline-offset-2">查看更新</span>
         </Link>

@@ -29,9 +29,6 @@ export default async function DiseasesPage() {
           <Stethoscope className="shrink-0 text-subj-accent" />
           疾病索引
         </h1>
-        <p className="mt-1 text-ui text-ink-muted">
-          依國考常見疾病標籤瀏覽相關歷年考題，點選任一疾病即可看題或開始刷題
-        </p>
       </div>
 
       {/* 手機／直式平板／窄螢幕：直接顯示可篩選與可展開全部的疾病清單 */}
@@ -41,9 +38,6 @@ export default async function DiseasesPage() {
 
       {/* 桌機／寬螢幕：左側側欄已有完整搜尋與展開清單，右側以常見疾病格呈現 */}
       <section aria-label="常見疾病" className="hidden lg:@3xl:block">
-        <p className="mb-3 text-meta text-ink-muted">
-          常見疾病（左側可依名稱篩選或展開全部疾病標籤）
-        </p>
         <ul className="grid gap-2.5 sm:grid-cols-2">
           {tags.map((item) => (
             <li key={item.tag}>

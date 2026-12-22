@@ -38,7 +38,6 @@ interface Row {
   href: string;
   label: string;
   /** 第二行小字（只有手機版的清單用） */
-  meta?: string;
   icon: LucideIcon;
   /** 圖示方塊的底色(iOS 設定 app 的做法：每列一個色塊) */
   tint: string;
@@ -79,10 +78,10 @@ export default async function MePage() {
     {
       title: "學習紀錄",
       rows: [
-        { href: "/plan", label: "考試目標", meta: "國考或期中期末倒數", icon: Target, tint: "bg-blue-deep" },
-        { href: "/favorites", label: "收藏本", meta: "收藏的題目", icon: Star, tint: "bg-favorite" },
-        { href: "/mistakes", label: "錯題管理", meta: "重做、標原因", icon: AlertCircle, tint: "bg-incorrect" },
-        { href: "/stats", label: "做題統計", meta: "進度、趨勢與弱點", icon: BarChart3, tint: "bg-blue-accent" },
+        { href: "/plan", label: "考試目標", icon: Target, tint: "bg-blue-deep" },
+        { href: "/favorites", label: "收藏本", icon: Star, tint: "bg-favorite" },
+        { href: "/mistakes", label: "錯題管理", icon: AlertCircle, tint: "bg-incorrect" },
+        { href: "/stats", label: "做題統計", icon: BarChart3, tint: "bg-blue-accent" },
       ],
     },
     groups[1],
@@ -118,7 +117,6 @@ export default async function MePage() {
               key={r.href}
               href={r.href}
               title={r.label}
-              meta={r.meta}
               leading={
                 <span className={`flex size-7 shrink-0 items-center justify-center rounded-btn text-on-deep ${r.tint}`}>
                   <Icon size={16} aria-hidden />
@@ -137,10 +135,7 @@ export default async function MePage() {
         <UserRound size={28} aria-hidden />
       </span>
       {user ? (
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-title font-semibold text-ink-strong">{displayName}</p>
-          <p className="text-meta text-ink-muted">作答紀錄、錯題與收藏會同步到這個帳號</p>
-        </div>
+        <p className="min-w-0 flex-1 truncate text-title font-semibold text-ink-strong">{displayName}</p>
       ) : (
         <div className="min-w-0 flex-1">
           <p className="text-title font-semibold text-ink-strong">尚未登入</p>

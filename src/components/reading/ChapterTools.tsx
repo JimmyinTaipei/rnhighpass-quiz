@@ -254,7 +254,7 @@ export function ChapterToolsProvider({
                     <div className="space-y-3">
                       <Button variant="plain" onClick={() => openNote(chapterTarget, title)}>回本章筆記</Button>
                       <p className="text-ui text-ink-muted">
-                        點標題查看或新增本節筆記，引用段落的筆記與知識頁原文共用
+                        和知識頁原文共用同一份筆記
                       </p>
                       {marked.length > 0 && (
                         <ListCard label="有筆記的段落">

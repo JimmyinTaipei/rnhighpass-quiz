@@ -221,22 +221,17 @@ export default async function FavoritesPage(props: PageProps<"/favorites">) {
             !tableOk ? (
               <FavoriteLoadError kind="table" />
             ) : (
-              <>
-                <p className="mb-4 text-meta text-ink-muted">
-                  收藏常用的比較表與知識庫表格，方便隨時回來複習。手機可在比較表頁或知識頁「放大閱讀」中按星號收藏。
-                </p>
-                <TableFavoriteList
-                  systemOrder={SYSTEM_ORDER}
-                  items={tableRows.map(({ table_id }) => {
-                    const kbTable = tableIndex?.[table_id] ?? null;
-                    return {
-                      id: table_id,
-                      table: resolveTableFavorite(table_id, kbTable, pdfTitleById),
-                      ...systemForArticleSlug(kbTable?.articleSlug),
-                    };
-                  })}
-                />
-              </>
+              <TableFavoriteList
+                systemOrder={SYSTEM_ORDER}
+                items={tableRows.map(({ table_id }) => {
+                  const kbTable = tableIndex?.[table_id] ?? null;
+                  return {
+                    id: table_id,
+                    table: resolveTableFavorite(table_id, kbTable, pdfTitleById),
+                    ...systemForArticleSlug(kbTable?.articleSlug),
+                  };
+                })}
+              />
             )
           ) : activeTab === "knowledge" ? (
             !knowledgeOk ? (

@@ -162,12 +162,12 @@ export function QuestionComments({ target, source, user, active }: {
           ))}
         </ul>
       )}
-      {items?.length === 0 && <p className="py-2 text-ui text-ink-muted">還沒有留言，歡迎提出疑問或補充</p>}
+      {items?.length === 0 && <p className="py-2 text-ui text-ink-muted">還沒有留言</p>}
       {message && <p role="status" className="py-2 text-ui text-blue-ink">{message}</p>}
       {error && <p role="alert" className="flex flex-wrap items-center gap-2 py-2 text-ui text-warning-ink">
         {error}<Button variant="gray" disabled={busy} onClick={() => refresh()}>重新讀取</Button>
       </p>}
-      <ReportButton questionId={target} targetLabel={source} title="回報題目問題" trigger="發現題目或答案有錯？請用回報" />
+      <ReportButton questionId={target} targetLabel={source} title="回報題目問題" trigger="題目有錯？按這裡回報" />
       {user ? banned ? <p className="text-ui text-ink-muted">目前無法留言</p> : items && (
         <div className="mt-2 space-y-3">
           <Segmented label="留言類型" value={kind} onChange={value => { if (!busy) { setKind(value as Kind); setSubkind(null); } }}

@@ -185,11 +185,7 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
   const relatedGroups = relatedGroupsFor(slug);
   const relatedDiseases = usedByFor(slug);
   const hasExtendedLearning = relatedGroups.length > 0 || relatedDiseases.length > 0 || citing.length > 0 || (!!group && siblings.length > 0) || alsoIn.length > 0;
-  const summaryBits = [
-    citing.length > 0 && `被 ${citing.length} 頁引用`,
-    group && siblings.length > 0 && `其他${group.name} ${siblings.length} 頁`,
-    alsoIn.length > 0 && `也見於 ${alsoIn.map((d) => d.name).join("、")}`,
-  ].filter((x): x is string => !!x);
+  const showExtendedLink = citing.length > 0 || (!!group && siblings.length > 0) || alsoIn.length > 0;
 
   // 基礎頁:哪些頁面以 |basics 引用了這頁或它的段落
   const basicsUsers = (knowledgeIndex.basicsUsedBy[slug] ?? [])
@@ -253,9 +249,8 @@ export async function ArticleView({ slug, article, variant = "page" }: ArticleVi
               <ArticleMetaEditor key={`${article.title}|${article.subtitle ?? ""}`} slug={ctx.editSlug} />
             </div>
           )}
-          {summaryBits.length > 0 && (
+          {showExtendedLink && (
             <p className="mt-2 text-meta text-muted">
-              {summaryBits.join("・")}・
               <a href={`#extended-learning-${variant}-${slug}`} className="font-medium text-blue-deep hover:text-blue-ink hover:underline">
                 延伸學習 ↓
               </a>

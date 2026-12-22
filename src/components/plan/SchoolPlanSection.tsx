@@ -131,7 +131,7 @@ export function SchoolPlanSection({
             </LinkButton>
           }
         >
-          設定期中考、期末考或小考的科目與章節範圍，首頁會顯示倒數與已完成題數，也能逐章讀重點、練還沒做的題
+          設定考試日期與章節，追蹤進度
         </EmptyState>
       </Card>
     );

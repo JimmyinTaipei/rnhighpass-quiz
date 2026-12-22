@@ -953,13 +953,15 @@ try {
     await until("!!document.querySelector('main .kb-link')");
     const text = await main();
     const count = text.match(/本段練習・\s*\d+\s*題/)?.[0];
+    // 頁首題數（「（依章節對照）」小字已在第 116 節刪除，改認「相關考題 N 題」）
+    const related = text.match(/相關考題\s*\d+\s*題/)?.[0]?.replace(/\s+/g, " ");
     const good =
-      clicked && list[0] === "/learn/" + slug && text.includes(term) && text.includes("依章節對照") && !!count;
+      clicked && list[0] === "/learn/" + slug && text.includes(term) && !!related && !!count;
     await record(
       id,
       "搜尋 " + term + "，點文章",
-      "知識優先、正確文章、依章節對照與本段練習",
-      "前四連結 " + list + "，標題 " + clicked + "，章節對照 " + text.includes("依章節對照") + "，" + count,
+      "知識優先、正確文章、相關考題數與本段練習",
+      "前四連結 " + list + "，標題 " + clicked + "，" + related + "，" + count,
       !!good,
     );
     return !!clicked;
@@ -1221,14 +1223,14 @@ try {
       const toggle = await click(new RegExp("^" + type));
       for (const n of [3, 5, 10]) {
         const year = await click(new RegExp("^近 " + n + " 年"));
-        const header = (await main()).match(/目前區間：[^\n]+/)?.[0];
+        const header = (await main()).match(/章・近 \d+ 年[^\n]*/)?.[0];
         const dx = await overflow();
         await record(
           "4.10",
           "切 " + type + " " + n + " 年",
           "區間更新、無橫溢",
           toggle + " " + header + " 溢出 " + dx,
-          !!year && !!toggle && !!header?.includes("目前區間：近 " + n + " 年") && dx <= 0,
+          !!year && !!toggle && !!header?.includes("章・近 " + n + " 年") && dx <= 0,
         );
       }
     }

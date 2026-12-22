@@ -99,8 +99,8 @@ export default async function TablePage(props: PageProps<"/tables/[tableId]">) {
               articleTitle: kbRef.articleTitle,
               note:
                 devMode && pair?.primary === "kb"
-                  ? "，與知識頁的表格內容相同；這張表的內容在知識頁維護，這裡不能編輯"
-                  : "，與知識頁的表格內容相同",
+                  ? "；這張表的內容在知識頁維護，這裡不能編輯"
+                  : undefined,
             }
           : undefined
       }

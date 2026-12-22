@@ -383,7 +383,7 @@ export function PlanDashboardView({
       {/* 封存或刪除目標 */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
         <p className="text-meta text-ink-muted">
-          考完或暫時不需要追蹤這個目標時可以封存或刪除，所有作答紀錄、錯題與收藏都會保留
+          封存或刪除都會保留作答紀錄
         </p>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button

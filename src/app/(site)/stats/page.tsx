@@ -159,7 +159,7 @@ export default async function StatsPage(props: PageProps<"/stats">) {
           <Card id={STATS_SECTION_IDS.chapters} className={STATS_ANCHOR_CLASS}>
             <SectionTitle className="mb-1">各章正確率與涵蓋率</SectionTitle>
             <p className="mb-4 text-meta text-ink-muted">
-              正確率以每題最近一次作答為準；涵蓋率 = 已作答題數 / 該章總題數。
+              正確率看最近一次作答；涵蓋率＝已作答 ÷ 總題數
             </p>
             <div className="mb-6">
               <SubjectPicker

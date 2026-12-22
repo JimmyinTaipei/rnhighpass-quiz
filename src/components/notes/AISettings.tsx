@@ -89,7 +89,7 @@ function Settings({ uid }: { uid: string }) {
           )}
           <ul className="list-disc space-y-1 pl-5 text-meta text-ink-muted">
             <li>金鑰只存在這台裝置，換裝置要重貼，登出會自動清除</li>
-            <li>金鑰等於你的 Google AI 帳戶鑰匙，請勿貼到群組或截圖分享；懷疑外流請到 Google 刪掉重建</li>
+            <li>請勿把金鑰貼給別人；懷疑外流請到 Google 刪掉重建</li>
             <li>綁定信用卡並啟用付費後，快速模式也可能收費；免費額度與價格以 Google 公告為準</li>
           </ul>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -247,7 +247,7 @@ function UsageSettings({ data, notice, updateUsage }: {
           label={`本月估價 NT$${spent.toFixed(2)}，每月提醒預算 NT$${data.budget}`}
         />
         <p className="text-meta text-ink-muted">
-          此帳號的用量與預算會跨裝置同步，按台灣月份累計。依牌價估算，非實際帳單，未扣免費額度或抵用金。實付金額以 Google 帳單為準
+          估算值，未扣免費額度，每月重新累計；實付金額以 Google 帳單為準
         </p>
         <div className="flex items-end gap-2">
           <TextField

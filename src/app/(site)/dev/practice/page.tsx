@@ -17,11 +17,7 @@ export default async function DevPracticePreviewPage(props: PageProps<"/dev/prac
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <p className="mb-4 rounded-btn bg-warning-bg px-3 py-2 text-meta text-warning-ink">開發用預覽：不登入</p>
-      <h1 className="text-display font-bold text-ink-strong">刷題</h1>
-      <p className="mt-1 mb-5 text-ui text-ink-muted">
-        選好條件，<span className="lg:hidden">下方</span>
-        <span className="hidden lg:inline">右邊</span>會即時顯示符合的題數
-      </p>
+      <h1 className="mb-5 text-display font-bold text-ink-strong">刷題</h1>
       <PracticeSetup
         subjects={subjects}
         chapters={chapters}

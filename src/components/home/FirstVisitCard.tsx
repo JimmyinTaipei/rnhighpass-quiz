@@ -100,7 +100,7 @@ export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
             登入後就能設定{label}目標
           </h2>
           <p className="mt-0.5 text-meta text-ink-muted">
-            目標、倒數天數與進度會存在你的帳號，換裝置也能接著用
+            登入後換裝置也能接著用
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
@@ -129,9 +129,6 @@ export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
           <h2 id={headingId} className="text-ui font-semibold text-ink-strong">
             你正在準備哪種考試？
           </h2>
-          <p className="mt-0.5 text-meta text-ink-muted">
-            選一個幫你設好目標與進度，之後隨時可以改
-          </p>
         </div>
         <IconButton
           label="關閉首次進站提示"

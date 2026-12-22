@@ -17,7 +17,7 @@ export function PlanLoginRequired({ next, title = "考試目標" }: PlanLoginReq
       title={title}
       icon={Target}
       heading="登入後設定考試目標"
-      description="設定國考或學校考試的日期與範圍後，可以看到倒數天數、各科完成進度與章節弱點；目標與作答紀錄會存在你的帳號，換裝置也能接著用。未登入仍可以瀏覽題目、知識頁與試答，只是不會記錄"
+      description="看倒數天數、各科進度與弱點章節。沒登入也能做題，只是不會記錄"
       next={next}
     />
   );

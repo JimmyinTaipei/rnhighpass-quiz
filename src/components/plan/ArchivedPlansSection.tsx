@@ -157,10 +157,6 @@ export function ArchivedPlansSection({
         meta={`${combined.length} 筆`}
         defaultOpen={defaultOpen}
       >
-        <p className="mb-3 text-meta text-ink-muted">
-          封存的國考目標與已過期的學校考試會收在這裡，依考試日期由新到舊排列，作答紀錄、錯題與收藏都會保留
-        </p>
-
         {reactivateError && (
           <Notice tone="incorrect" className="mb-3">
             {reactivateError}

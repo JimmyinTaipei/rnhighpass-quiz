@@ -153,7 +153,7 @@ export function PlanHubView({
                   </LinkButton>
                 }
               >
-                設定下一次護理師國考日期與練習梯次範圍，追蹤五考科完成進度與各卷狀態
+                設定日期與範圍，追蹤完成進度
               </EmptyState>
             </Card>
           )}

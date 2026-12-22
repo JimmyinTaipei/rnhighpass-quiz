@@ -15,32 +15,28 @@ export const metadata: Metadata = {
   description: "調整外觀深淺色模式與全域題目梯次範圍等個人偏好設定",
 };
 
-const HELP_SHORTCUTS: { href: string; title: string; meta: string; icon: LucideIcon; tint: string }[] = [
+const HELP_SHORTCUTS: { href: string; title: string; icon: LucideIcon; tint: string }[] = [
   {
     href: "/guide",
     title: "使用說明",
-    meta: "加入主畫面與資料同步",
     icon: BookOpenText,
     tint: "bg-blue-deep",
   },
   {
     href: "/report",
     title: "問題回報",
-    meta: "題目錯誤、版面或建議",
     icon: Flag,
     tint: "bg-warning",
   },
   {
     href: "/privacy",
     title: "隱私與資料",
-    meta: "保存方式與帳號刪除",
     icon: ShieldCheck,
     tint: "bg-correct",
   },
   {
     href: "/support",
     title: "贊助我們",
-    meta: "免費使用、小額支持維運",
     icon: Heart,
     tint: "bg-favorite",
   },
@@ -82,18 +78,12 @@ export default function SettingsPage() {
                 <span className={`flex size-8 shrink-0 items-center justify-center rounded-btn text-on-deep ${item.tint}`}>
                   <Icon size={16} aria-hidden />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-ui font-medium text-ink-strong">{item.title}</span>
-                  <span className="block truncate text-meta text-ink-muted">{item.meta}</span>
-                </span>
+                <span className="min-w-0 flex-1 truncate text-ui font-medium text-ink-strong">{item.title}</span>
                 <ChevronRight size={16} aria-hidden className="shrink-0 text-ink-muted" />
               </Link>
             );
           })}
         </div>
-        <p className="mt-2 px-1 text-meta text-ink-muted">
-          其他網站：之後會放多保命的其他網站與學習資源
-        </p>
       </section>
 
       <section id="appearance" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
@@ -115,7 +105,7 @@ export default function SettingsPage() {
           不影響考點地圖考頻、搜尋、國考模擬與錯題本
         </p>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          即使開啟選項打亂，歷年考題整卷作答仍維持原卷順序
+          歷年整卷維持原卷順序
         </p>
       </section>
 
@@ -125,7 +115,7 @@ export default function SettingsPage() {
           <OverallProgressSetting />
         </Card>
         <p className="mt-1.5 px-1 text-meta text-ink-muted">
-          跟隨預設：建立過國考或期中期末目標（含已封存）時顯示，從未建立過目標時隱藏
+          跟隨預設：設過考試目標才顯示
         </p>
       </section>
 
@@ -143,14 +133,6 @@ export default function SettingsPage() {
         <LinkButton href="/guide#data-location" variant="plain">哪些資料會跟著帳號？</LinkButton>
         <LinkButton href="/privacy#delete" variant="plain">刪除我的所有紀錄</LinkButton>
       </div>
-
-      {/* 手機（< md）保留底部「其他網站」區塊；md 以上已整合至頂部「協助與資源」 */}
-      <section id="sites" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6 md:hidden">
-        <SectionTitle className="px-1">其他網站</SectionTitle>
-        <Card as="div" padding="sm">
-          <p className="text-ui text-ink-muted">之後會放多保命的其他網站與學習資源</p>
-        </Card>
-      </section>
     </main>
   );
 }

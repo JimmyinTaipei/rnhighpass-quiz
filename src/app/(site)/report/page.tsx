@@ -23,7 +23,7 @@ export default async function ReportPage() {
       <Card>
         <PageHeader
           title="問題回報"
-          description="題目、答案或詳解有問題，建議直接按題目右上角的旗子圖示回報，會自動附上題號。這裡適合回報網站問題或提供建議。"
+          description="題目有問題，請按題目右上角的旗子回報，會自動附題號"
         />
         <ReportForm
           userId={user?.id ?? null}

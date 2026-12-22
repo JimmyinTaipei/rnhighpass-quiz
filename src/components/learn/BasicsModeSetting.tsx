@@ -18,10 +18,7 @@ export function BasicsModeSetting() {
         <span className="flex size-7 shrink-0 items-center justify-center rounded-btn bg-correct text-on-deep">
           <Sprout size={16} />
         </span>
-        <span className="min-w-0">
-          <span className="block text-ui text-strong">基礎補充段落</span>
-          <span className="block text-meta text-muted">知識頁裡「想打好基礎」的顯示方式</span>
-        </span>
+        <span className="min-w-0 text-ui text-strong">基礎補充段落</span>
       </span>
       <div className="segmented" role="group" aria-label="想打好基礎的顯示方式">
         {BASICS_MODES.map((m) => (

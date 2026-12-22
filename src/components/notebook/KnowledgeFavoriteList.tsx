@@ -111,7 +111,7 @@ export function KnowledgeFavoriteList({
           </LinkButton>
         }
       >
-        在知識頁或章節頁標題旁按星號，就能收進這裡方便複習
+        在知識頁或章節頁標題旁按星號就能收藏
       </EmptyState>
     );
   }

@@ -287,7 +287,7 @@ function Panel({
               {AI_MODELS[reply.mode].name} ·{" "}
               {reply.micro === undefined
                 ? "未取得用量，無法估價"
-                : "本次估價 NT$" + (reply.micro / 1e6).toFixed(2) + "，未扣免費額度或抵用金"}
+                : "本次估價 NT$" + (reply.micro / 1e6).toFixed(2)}
             </p>
           )}
           {reply.seconds !== undefined && (

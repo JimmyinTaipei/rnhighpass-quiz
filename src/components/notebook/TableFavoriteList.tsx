@@ -77,7 +77,7 @@ export function TableFavoriteList({
           </LinkButton>
         }
       >
-        在比較表或知識頁表格旁按星號，就能收進這裡方便複習
+        在表格旁按星號就能收藏
       </EmptyState>
     );
   }

@@ -16,7 +16,7 @@ const GUIDES = [
   {
     href: "/guide/home-screen",
     title: "把網站加入主畫面",
-    meta: "iPhone、iPad 與 Android 步驟教學，全螢幕開啟且不易遺失本機資料",
+    meta: "iPhone、iPad、Android",
     icon: Smartphone,
   },
 ];
@@ -47,7 +47,6 @@ export default function GuideIndexPage() {
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
       <PageHeader
         title="使用說明"
-        description="常見操作、裝置設定與帳號資料同步說明"
         className="mb-4"
       />
 
@@ -99,7 +98,7 @@ export default function GuideIndexPage() {
           哪些資料會跟著帳號
         </SectionTitle>
         <p className="mb-3 px-1 text-meta text-ink-muted">
-          換手機或換電腦時，登入同一個 Google 帳號就能取回「跟著帳號」的資料；「只在這台裝置」的要重新設定
+          換裝置時，「只在這台裝置」的要重新設定
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           <Card as="div" padding="sm">

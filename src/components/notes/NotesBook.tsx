@@ -619,7 +619,7 @@ export function NotesBook({
             onClear={() => change({ text: "" })}
             countText={
               current && result
-                ? "共 " + result.total + " 組，置頂優先，再按最近更新排序"
+                ? "共 " + result.total + " 組"
                 : current
                   ? undefined
                   : "讀取筆記中…"

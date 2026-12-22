@@ -54,23 +54,20 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
 
   return (
     <>
-      {/* 批次 B 35-9：手機第一行「相關考題 N 題」，第二行左「（依章節對照）」、右「練相關考題」；sm 以上維持一行 */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
+      <div className="flex items-center justify-between gap-3">
         {/* 規格 A 第五節第 1 段：頁首是 S6(依章節對照)，跟段落的「本段練習」是兩套 */}
-        <p className="col-span-2 flex items-baseline gap-1.5 sm:col-span-1">
+        <p className="flex min-w-0 items-baseline gap-1.5">
           <span className="text-ui text-ink">相關考題</span>
           <span className="text-display font-bold tabular-nums text-blue-deep">{shown}</span>
           <span className="text-ui text-ink">題</span>
-          <span className="hidden text-meta text-ink-muted sm:inline">（依章節對照）</span>
         </p>
-        <span className="text-meta text-ink-muted sm:hidden">（依章節對照）</span>
         {total > 0 && (
           <LinkButton
             href={quizHref}
             variant="primary"
             icon={ListChecks}
             aria-label="刷本篇相關考題"
-            className="col-start-2 row-start-2 sm:row-start-1"
+            className="shrink-0"
           >
             <span className="sm:hidden">刷相關考題</span>
             <span className="max-sm:hidden">刷本篇相關考題</span>
@@ -104,7 +101,7 @@ export function ExamPresenceHeader({ slug, total, sittingCounts }: ExamPresenceH
       )}
 
       {total === 0 && (
-        <p className="mt-1 text-meta text-ink-muted">分章題本裡還沒有直接考這個主題的題目</p>
+        <p className="mt-1 text-meta text-ink-muted">目前沒有相關考題</p>
       )}
     </>
   );

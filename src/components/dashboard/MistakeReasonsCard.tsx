@@ -54,7 +54,7 @@ export function MistakeReasonsCard({
       >
         錯在哪
       </SectionTitle>
-      <p className="mb-2 text-meta text-ink-muted">以目前錯題本為準，不隨上面的期間改變；一題可以有多個原因。點進去會先看題數最多的那一科</p>
+      <p className="mb-2 text-meta text-ink-muted">依目前錯題本計算，不受上面的期間影響</p>
 
       <ul className="flex flex-col gap-0.5">
         {!noneMarked &&

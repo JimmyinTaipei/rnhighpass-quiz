@@ -99,19 +99,6 @@ export default async function TablesPage(props: PageProps<"/tables">) {
         <PageHeader
           title="比較表"
           className="mb-4"
-          description={
-            source === "kb" ? (
-              <>知識庫各頁裡的表格，可依系統與類型篩選；和考題比較表內容相同的，列在「考題比較表」並標示出處。</>
-            ) : (
-              <>
-                其他相關章節會以
-                <span className="mx-1 rounded-chip border border-dashed border-line px-1.5 text-meta text-ink-muted">
-                  連結卡
-                </span>
-                連回主要位置。
-              </>
-            )
-          }
         />
         {/* 匯出鈕位置（20c 兩案）：預設放在分頁列最右邊；開發時加 ?pdf-pos=below 預覽「科目膠囊下方、搜尋框上方右側」 */}
         <div className="mb-4 flex items-end justify-between gap-3 border-b border-line">

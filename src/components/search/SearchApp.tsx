@@ -48,7 +48,6 @@ import type { KnowledgeGroup, QuestionHit, SearchResults, TableHit } from "@/lib
 import type { Question } from "@/lib/types";
 
 const STEP = 40;
-const MANY = 200;
 const PREVIEW = { knowledge: 3, questions: 5, tables: 3 } as const;
 type Kind = Exclude<SearchScope, "all">;
 const KINDS: { key: Kind; label: string }[] = [
@@ -696,9 +695,8 @@ function EmptyHelp({ recent, onPick, onClear }: { recent: string[]; onPick: (k: 
         </section>
       )}
       <ul className="space-y-1.5 text-meta leading-relaxed text-ink-muted">
-        <li>一邊打字一邊出結果，同時搜知識庫、考古題與表格</li>
-        <li>多個關鍵字用空白分開，會找同時含有的結果（例：胰島素 低血糖）</li>
-        <li>輸入題號直接找題目（例：{SOURCE_EXAMPLE}）；只寫到科目（113-1-基醫）可查整卷</li>
+        <li>多個關鍵字用空白分開（例：胰島素 低血糖）</li>
+        <li>也可以輸入題號（例：{SOURCE_EXAMPLE}）</li>
       </ul>
     </div>
   );
@@ -710,7 +708,7 @@ function NoResults({ q, filtered, onClear, onClearAll }: { q: string; filtered: 
       <p className="font-medium text-ink-strong">找不到「{q}」</p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-meta text-ink-muted">
         <li>試試較短的關鍵字、英文或縮寫</li>
-        <li>多個關鍵字要全部出現才算符合，少打一個試試</li>
+        <li>少打一個關鍵字試試</li>
         <li>題號要有連字號，例如 {SOURCE_EXAMPLE}、113-1-基醫</li>
       </ul>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -759,7 +757,6 @@ function ResultsView({ results, scope, kinds, terms, href, domains, categories, 
               {results.isRef && key === "questions" ? "題號查詢" : label}
               <span className="text-meta font-normal text-ink-muted tabular-nums">{key === "knowledge" ? `${total} 篇 · ${results.knowledge.sections} 處符合` : `${total.toLocaleString()} 筆`}</span>
             </h2>
-            {scope !== "all" && total > MANY && <p className="mb-2 text-meta text-ink-muted">結果很多，加一個關鍵字（空白分開）可以縮小範圍</p>}
             <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-card">
               {key === "knowledge" && (items as KnowledgeGroup[]).map((g) => <KnowledgeRow key={g.slug} group={g} terms={terms} domains={domains} categories={categories} />)}
               {key === "questions" && (items as QuestionHit[]).map((h) => <QuestionRowItem key={h.id} hit={h} terms={terms} open={open.has(h.id) || (results.isRef && total === 1 && !open.has(`closed:${h.id}`))} onToggle={(on) => setOpen((s) => { const n = new Set(s); if (on) { n.add(h.id); n.delete(`closed:${h.id}`); } else { n.delete(h.id); n.add(`closed:${h.id}`); } return n; })} />)}

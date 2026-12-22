@@ -168,7 +168,7 @@ export function SpaceManager({ owner, usage, disabled, download, onDeleted, visi
                 <option value="">全部來源</option>
                 {visible.map(t => <option key={t} value={t}>{sourceLabels[t]}</option>)}
               </Select>
-              <p className="text-meta text-ink-muted">按壓縮後大小排列，每次最多勾選 20 則。切換頁面或來源前請先取消勾選</p>
+              <p className="text-meta text-ink-muted">每次最多勾選 20 則；換頁前要先取消勾選</p>
               <div className="divide-y divide-line">
                 {!list.items.length && <p>這類還沒有筆記，請切換來源</p>}
                 {list.items.map(n => (

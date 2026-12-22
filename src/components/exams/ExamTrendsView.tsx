@@ -65,25 +65,25 @@ const QUADRANT_META: {
   {
     key: "priority",
     title: "優先衝刺",
-    subtitle: "高佔比＋近期升溫，投資報酬率最高",
+    subtitle: "高佔比、升溫",
     tone: "blue",
   },
   {
     key: "core",
     title: "穩定基本盤",
-    subtitle: "高佔比＋持平或微降，仍是核心必讀大章",
+    subtitle: "高佔比、持平或下降",
     tone: "outline",
   },
   {
     key: "rising",
     title: "升溫黑馬",
-    subtitle: "中低佔比＋近期升溫，留意新興考點動向",
+    subtitle: "低佔比、升溫",
     tone: "blue",
   },
   {
     key: "low",
     title: "低頻放後面",
-    subtitle: "中低佔比＋降溫或多次 0 題，時間有限可最後看",
+    subtitle: "低佔比、降溫",
     tone: "neutral",
   },
 ];
@@ -151,10 +151,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
     prevYears,
     yearDetails,
     totalQuestions,
-    prev5Total,
-    recent5Total,
     subjects,
-    chapters,
   } = data;
 
   const subjectIds = useMemo(() => new Set(subjects.map((s) => s.id)), [subjects]);
@@ -279,13 +276,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
         <PageHeader
           className="mb-0"
           title="國考章節趨勢"
-          meta={
-            <span className="tabular-nums">
-              主章題統計（不含跨章收錄）・目前區間：{rangeInfo.label}｜升降比較：
-              {rangeInfo.compareLabel}
-            </span>
-          }
-          description="從歷年護理師國考主章題整理單科章節熱度圖、全科升溫與降溫排行，以及各科集中度與四象限策略分析"
+          meta={<span className="tabular-nums">{rangeInfo.compareLabel}</span>}
         />
 
         {/* 全域指標與年份區間工具列 */}
@@ -308,17 +299,9 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
             />
           </div>
           <p className="text-meta leading-relaxed text-ink-muted">
-            {metric === "share" ? (
-              <>
-                分母口徑：以「所屬科目總題數」為分母計算各章佔比（%），增減以百分點計算（例如
-                10.0%→12.4% 為 +2.4 個百分點），跨 80→50 題改制仍可穩定比較
-              </>
-            ) : (
-              <>
-                題數口徑：統計各章主章題絕對題數（不含跨章收錄）。因 111-2 基醫與 112-3
-                全科由每卷 80 題縮為 50 題，跨年度比較建議切回「佔比（%）」
-              </>
-            )}
+            {metric === "share"
+              ? "佔比＝該章題數 ÷ 該科總題數"
+              : "考卷由 80 題改為 50 題，跨年比較建議看佔比"}
           </p>
         </Card>
 
@@ -548,9 +531,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
             </table>
           </div>
           <p className="border-t border-line px-4 py-2.5 text-meta text-ink-muted">
-            點章名可前往該章考點地圖；變化欄比較 {rangeInfo.compareLabel}
-            {metric === "share" ? "的科內佔比（以百分點計）" : "的主章題數差"}
-            ；手機可左右滑動表格檢視各年數據
+            點章名看考點地圖
           </p>
         </Card>
       </section>
@@ -567,13 +548,6 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
         >
           升溫／降溫排行
         </SectionTitle>
-        <p className="mb-3 text-meta text-ink-muted">
-          全站 {subjects.length} 科共 {chapters.length} 章，比較 {rangeInfo.compareLabel}；
-          {metric === "share"
-            ? "以各章在所屬科目內的佔比增減（百分點）排序，跨 80→50 題改制仍可穩定比對"
-            : "以各章主章題數增減排序"}
-        </p>
-
         <div className="grid gap-4 lg:grid-cols-2">
           <RankingCard
             title={`升溫前 10 章（近 ${rangeInfo.compareSpan} 年 vs 前 ${rangeInfo.compareSpan} 年）`}
@@ -610,9 +584,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
         <h2 className="mb-2 text-ui font-semibold text-ink-strong">統計口徑與考制註記</h2>
         <ul className="list-disc space-y-1.5 pl-5 leading-relaxed">
           <li>
-            本頁一律計算各章主章題（不含跨章收錄），與各章考點地圖頁首的「國考章節趨勢」口徑一致。全題庫共{" "}
-            {totalQuestions.toLocaleString("zh-TW")} 題（{allRangeText}），提供近 3 年、近 5 年與近
-            10 年（{tenYearRangeText}）切換檢視
+            只算主章題，不含跨章收錄；共 {totalQuestions.toLocaleString("zh-TW")} 題（{allRangeText}）
           </li>
           <li>
             各年梯次數不同：
@@ -623,11 +595,7 @@ export function ExamTrendsView({ data }: ExamTrendsViewProps) {
           </li>
           {sittingSummary.hasVariablePerYearTotals && (
             <li>
-              111-2 起基礎醫學由每卷 80 題調整為 50 題，112-3 起五考科皆由每卷 80 題調整為 50
-              題。前 5 年（{prevYears[0]}–{prevYears[1]}）全題庫共{" "}
-              {prev5Total.toLocaleString("zh-TW")} 題、近 5 年（{recentYears[0]}–{recentYears[1]}
-              ）共 {recent5Total.toLocaleString("zh-TW")}{" "}
-              題，預設以「佔比（%）」呈現各科與各章比例，避免因改制縮題造成全科題數下降的誤判
+              111-2 起基醫、112-3 起五考科，每卷由 80 題改為 50 題，所以預設看佔比
             </li>
           )}
         </ul>
@@ -662,7 +630,6 @@ function RankingCard({
           />
           <h3 className="text-ui font-semibold text-ink-strong">{title}</h3>
         </div>
-        <span className="shrink-0 text-meta text-ink-muted">點章節看考點地圖</span>
       </div>
 
       {chapters.length === 0 ? (
@@ -780,17 +747,9 @@ function StrategyAnalysisCard({
         <div className="space-y-8 border-t border-line px-4 py-5 sm:px-6">
           {/* 分析 1：各科核心集中度（80/20） */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-ui font-semibold text-ink-strong">
-                一、各科核心集中度（80/20）
-              </h3>
-              <span className="text-meta text-ink-muted tabular-nums">
-                依 {rangeInfo.label} 前 3 章涵蓋率排序
-              </span>
-            </div>
+            <h3 className="text-ui font-semibold text-ink-strong">一、各科核心集中度（80/20）</h3>
             <p className="text-meta leading-relaxed text-ink-muted">
-              統計各科「前 3 章／前 5 章」涵蓋本科考題百分比，以及這 {rangeInfo.spanYears}{" "}
-              年每年皆至少出 1 題的「年年必考」章數，方便判斷哪科適合先集中攻大章、哪科出題較分散；點科名可同步切換下方四象限與上方熱度圖
+              前 3 章、前 5 章佔該科考題的比例，和每年都出題的章數
             </p>
 
             <div
@@ -920,13 +879,11 @@ function StrategyAnalysisCard({
                 <Badge tone="subject">{activeSubjectName}</Badge>
               </div>
               <span className="text-meta text-ink-muted tabular-nums">
-                本科平均佔比 {formatSharePct(quadrants.avgShare)}｜{rangeInfo.compareLabel}
+                本科平均佔比 {formatSharePct(quadrants.avgShare)}
               </span>
             </div>
             <p className="text-meta leading-relaxed text-ink-muted">
-              依熱度圖目前選中科目，將各章按「{rangeInfo.shortLabel}佔比高於／不高於本科平均{" "}
-              {formatSharePct(quadrants.avgShare)}」與「近期佔比升溫（&gt; 0）／持平或降溫（≤
-              0）」分為四組，點擊章節可前往該章考點地圖
+              依佔比高低與近期升降分成四組
             </p>
 
             <div className="grid gap-3 md:grid-cols-2">

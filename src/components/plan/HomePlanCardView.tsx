@@ -154,7 +154,7 @@ export function HomePlanCardView({
             ) : progress ? (
               <p className="text-meta text-ink-muted tabular-nums">
                 已練 {progress.answeredCount.toLocaleString("zh-TW")}／{progress.questionCount.toLocaleString("zh-TW")} 題
-                <span className="block">目標範圍內，同題只算一次</span>
+                <span className="block">同題只算一次</span>
               </p>
             ) : <Skeleton className="mt-1 h-8 w-36" />}
           </div>
@@ -229,10 +229,7 @@ export function GuestHomePlanCard() {
       </DashCardTitle>
       <div className="flex flex-1 items-center gap-3">
         <Target size={22} aria-hidden className="shrink-0 text-blue-accent" />
-        <div className="min-w-0 flex-1">
-          <p className="text-ui font-medium text-ink-strong">登入後設定考試目標</p>
-          <p className="mt-0.5 text-meta text-ink-muted">倒數天數、進度與弱點章節都會存在你的帳號</p>
-        </div>
+        <p className="min-w-0 flex-1 text-ui font-medium text-ink-strong">登入後設定考試目標</p>
       </div>
       <div className="relative flex justify-end">
         <GoogleLoginButton next="/plan/new" compact />

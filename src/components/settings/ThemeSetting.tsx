@@ -21,10 +21,7 @@ export function ThemeSetting() {
         <span className="flex size-7 shrink-0 items-center justify-center rounded-btn bg-blue-deep text-on-deep">
           <SunMoon size={16} aria-hidden />
         </span>
-        <div className="min-w-0">
-          <p className="text-ui font-medium text-ink-strong">深淺模式</p>
-          <p className="text-meta text-ink-muted">依裝置自動切換，或固定淺色與深色</p>
-        </div>
+        <p className="min-w-0 text-ui font-medium text-ink-strong">深淺模式</p>
       </div>
       <Segmented
         label="深淺模式"

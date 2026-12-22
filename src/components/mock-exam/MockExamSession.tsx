@@ -1359,7 +1359,7 @@ function ExamRunner({
               >
                 <Flag size={12} className="text-warning" />
                 提前交卷
-                <span className="text-warning">（國考無此選項・僅供練習用）</span>
+                <span className="text-warning">（僅供練習）</span>
               </button>
             </div>
           </div>
