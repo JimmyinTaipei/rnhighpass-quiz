@@ -194,6 +194,10 @@ export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
         >
           先逛逛
         </Button>
+        {/* 只是去看說明，不算選過：返回首頁時小卡還在 */}
+        <LinkButton href="/guide/start" variant="plain" size="md" className="max-sm:-ml-3.5">
+          看怎麼開始
+        </LinkButton>
       </div>
     </Card>
   );

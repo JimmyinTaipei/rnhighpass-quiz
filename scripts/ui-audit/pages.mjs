@@ -5,7 +5,7 @@ const PAGES = [
   "/diseases", "/diseases/乳癌", "/diseases/乳癌/quiz", "/exams", "/exams/trends", "/exams/114-2/MS",
   "/quiz", "/quiz/05_基護", "/quiz/paper/114-2/MS", "/quiz/review", "/mock-exam", "/mock-exam/select",
   "/mistakes", "/favorites", "/stats", "/plan", "/plan/new", "/me", "/settings", "/search", "/search?q=心臟衰竭",
-  "/tables", "/tables/tbl_GI_IBDComparison", "/report", "/guide", "/guide/ai-key", "/guide/home-screen", "/support", "/privacy", "/changelog",
+  "/tables", "/tables/tbl_GI_IBDComparison", "/report", "/guide", "/guide/start", "/guide/ai-key", "/guide/home-screen", "/support", "/privacy", "/changelog",
 ];
 
 /** 所有看得到的可操作元素：捲到畫面中間後，中心點或四周至少一點要點得到；大小至少 24px（含偽元素擴大的範圍） */

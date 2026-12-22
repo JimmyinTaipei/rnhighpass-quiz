@@ -42,6 +42,13 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-22-3",
+    date: "2026-12-22",
+    items: [
+      { text: "新增「怎麼開始」：準備國考、期中期末考，或只想查一個東西，各從哪裡開始", href: "/guide/start" },
+    ],
+  },
+  {
     id: "2026-12-22-2",
     date: "2026-12-22",
     items: [

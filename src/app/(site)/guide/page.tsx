@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Smartphone } from "lucide-react";
+import { Compass, Smartphone } from "lucide-react";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS, ListCard, ListRow, SectionTitle } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,12 @@ export const metadata: Metadata = {
 };
 
 const GUIDES = [
+  {
+    href: "/guide/start",
+    title: "怎麼開始",
+    meta: "準備國考、期中期末考，或只想查一個東西",
+    icon: Compass,
+  },
   {
     href: "/guide/home-screen",
     title: "把網站加入主畫面",
@@ -58,7 +64,7 @@ export default function GuideIndexPage() {
             FOCUS,
           )}
         >
-          裝置與環境
+          操作教學
         </a>
         <a
           href="#data-location"
@@ -72,7 +78,7 @@ export default function GuideIndexPage() {
       </nav>
 
       <section id="device" aria-labelledby="device-h" className="scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
-        <SectionTitle id="device-h" className="px-1">裝置與環境</SectionTitle>
+        <SectionTitle id="device-h" className="px-1">操作教學</SectionTitle>
         <ListCard label="使用說明列表">
           {GUIDES.map((g) => {
             const Icon = g.icon;

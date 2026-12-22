@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { BookOpen, CalendarCheck, ChevronRight, TrendingDown, type LucideIcon } from "lucide-react";
 import { useContinueCandidate, type ContinueCandidate } from "@/components/home/use-continue-candidate";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { DashCard, DashCardTitle } from "@/components/ui/dash-card";
-import { LinkButton } from "@/components/ui/primitives";
+import { FOCUS, LinkButton } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import type { CompactAnswerEntry, NationalPlan } from "@/lib/plans";
 
@@ -236,6 +237,18 @@ export function HomeTodayCard({
                   )}
                 </div>
               </div>
+              {/* 放在按鈕下方，手機首屏的「開始讀書」位置不變；有「繼續上次」的人不是第一次來，不顯示 */}
+              {!compactResume && (
+                <Link
+                  href="/guide/start"
+                  className={cn(
+                    "-my-2 inline-flex min-h-(--tap) items-center self-center rounded-btn px-2 text-ui text-blue-deep underline underline-offset-2 md:self-end",
+                    FOCUS,
+                  )}
+                >
+                  第一次來？看怎麼開始
+                </Link>
+              )}
             </div>
           )}
         </>
