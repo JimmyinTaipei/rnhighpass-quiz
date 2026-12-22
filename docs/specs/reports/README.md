@@ -4,7 +4,7 @@
 
 | 檔案 | 還要用在哪 |
 |---|---|
-| [sol-fix-list-109a](sol-fix-list-109a.md)、[109b](sol-fix-list-109b.md) | 第 112 節詳解修正 |
+| [sol-fix-list-109a](sol-fix-list-109a.md)、[109b](sol-fix-list-109b.md) | 已修完（112）；下一批 109c 的格式範本 |
 | [sol-fix-list-107](sol-fix-list-107.md) | 已修完；`scripts/export-sol-review-pack.mjs` 用來排除題目 |
 | [long-section-titles-audit](long-section-titles-audit.md) | 過長子節標題精簡 |
 | [report-opus-audit-1222](report-opus-audit-1222.md) | 健檢低優先項目 |

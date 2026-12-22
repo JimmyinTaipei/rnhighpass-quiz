@@ -7,6 +7,7 @@ const { catalogue, compile } = await import(join(root, "scripts/lib/chapter-sour
 const rd = f => JSON.parse(readFileSync(f, "utf8"));
 const meta = rd("public/content-data/meta.json"), cat = catalogue(root, meta), dir = join(root, "content/chapter-reading");
 const ap = rd(join(dir, "approved.json")), changed = { approved: [], review: [] }, fail = [];
+const pv = rd(join(dir, "preview.json"));
 const calc = async (d, ch, folder) => { try { return (await compile(d, ch, folder, cat)).manifest.sourceDigest; } catch (e) { const m = /需重審 ([0-9a-f]{64})/.exec(e.message); if (m) return m[1]; throw e; } };
 for (const s of readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()))
   for (const n of readdirSync(join(dir, s.name)).filter(n => n.endsWith(".json"))) {
@@ -18,7 +19,9 @@ for (const s of readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirect
       d.version++; d.revision = `rev-${id}-${d.version}`; d.sourceDigest = await calc({ ...d, sourceDigest: "x" }, ch, folder);
       writeFileSync(file, JSON.stringify(d, null, 2) + "\n");
       if (ap.chapters[id]) ap.chapters[id] = { version: d.version, revision: d.revision };
+      if (pv.chapters[id]) pv.chapters[id] = { version: d.version, revision: d.revision };
     } catch (e) { fail.push([id, e.message.slice(0, 200)]); }
   }
 if (write) writeFileSync(join(dir, "approved.json"), JSON.stringify(ap, null, 2) + "\n");
+if (write) writeFileSync(join(dir, "preview.json"), JSON.stringify(pv, null, 2) + "\n");
 console.log(write ? "已寫入" : "只檢查", "已放行", changed.approved.length, changed.approved.join(","), "待審", changed.review.length, changed.review.join(","), "失敗", fail);

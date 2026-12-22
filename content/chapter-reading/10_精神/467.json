@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 467,
-  "version": 1,
-  "revision": "rev-467-1",
+  "version": 2,
+  "revision": "rev-467-2",
   "status": "approved",
   "intro": "467/intro.md",
   "sections": [
@@ -446,7 +446,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6a9aa888a1282c1a47b1b6b650c5ff969a5a8a9552388560fb9a2a1779a9a7f0",
+  "sourceDigest": "29a3f6262ea1b17992ff51f72db3ce4d043e6d182edd44a190dac905491b8883",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

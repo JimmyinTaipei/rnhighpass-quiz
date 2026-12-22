@@ -42,6 +42,13 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-23-1",
+    date: "2026-12-23",
+    items: [
+      { text: "修正 504 題詳解：更正錯誤與過時的內容、錯字，並統一成台灣常用的說法，答案不變" },
+    ],
+  },
+  {
     id: "2026-12-22-1",
     date: "2026-12-22",
     items: [

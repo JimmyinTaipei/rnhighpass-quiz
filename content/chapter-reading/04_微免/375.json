@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 375,
-  "version": 2,
-  "revision": "rev-375-2",
+  "version": 3,
+  "revision": "rev-375-3",
   "status": "approved",
   "intro": "375/intro.md",
   "sections": [
@@ -234,7 +234,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "fd9683abce9253c1347f4b12a8b093982cc7284b3e277070d516830a6fade151",
+  "sourceDigest": "3036e47f57169dcd51c74804fa6b0d3b221fcfe975cea4520d922ff7be1de3b8",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }
