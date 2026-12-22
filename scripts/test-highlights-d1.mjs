@@ -178,12 +178,14 @@ test("螢光關閉時未登入、非 DEV、mock、缺少或錯誤身分全數拒
   assert.equal((await env.deleteHighlight(mark,"b")).ok, false);
   assert.equal(env.sql.prepare("SELECT color FROM highlights").get().color, "mint");
 });
-test("deleteMyData 本人七表同 batch，關閉功能仍清除，不動別人", async () => {
+test("deleteMyData 本人十表同 batch，關閉功能仍清除，不動別人", async () => {
   const env = setup();
   await env.addHighlight(input, "a");
   env.sql.prepare(note).run(10);
   env.sql.exec("INSERT INTO note_quota_overrides VALUES ('a',1000)");
-  env.sql.exec("INSERT INTO comments(id,target_type,target_id,user_id,email_mask,body,status,created_at) VALUES ('c1','question','q','a','aaa***','內容','approved',1),('c2','question','q','b','bbb***','內容','pending',1)");
+  env.sql.exec("INSERT INTO comments(id,target_type,target_id,user_id,body,anon_no,created_at) VALUES ('c1','question','q','a','內容',1,1),('c2','question','q','b','內容',2,1)");
+  env.sql.exec("INSERT INTO comment_votes(comment_id,user_id,created_at) VALUES ('c2','a',1),('c1','b',1)");
+  env.sql.exec("INSERT INTO comment_flags(comment_id,user_id,reason,created_at) VALUES ('c2','a','other',1)");
   env.sql.exec("INSERT INTO ai_prefs VALUES ('a','fast',300,0), ('b','careful',100,0)");
   env.sql.exec("INSERT INTO ai_usage(user_id,month,updated_at) VALUES ('a','2026-11',0), ('a','2026-12',0), ('b','2026-12',0)");
   env.session.user = { id: "b" };
@@ -193,9 +195,16 @@ test("deleteMyData 本人七表同 batch，關閉功能仍清除，不動別人"
   assert.deepEqual(env.batches, []);
   env.session.user = { id: "a" };
   assert((await env.deleteMyData("刪除", "a")).ok);
-  assert.deepEqual(env.batches, [7]);
-  for (const table of ["notes", "highlights", "note_usage", "note_quota_overrides", "ai_usage", "ai_prefs", "comments"])
-    assert.equal(env.sql.prepare("SELECT count(*) n FROM " + table + " WHERE user_id='a'").get().n, 0);
+  assert.deepEqual(env.batches, [10]);
+  // 直接問資料庫有哪些表記了 user_id，新增資料表卻忘了加進刪除清單時會在這裡失敗。
+  // comment_bans 刻意保留，避免被停權的帳號用刪除資料解除
+  const owned = env.sql.prepare("SELECT m.name FROM sqlite_master m JOIN pragma_table_info(m.name) c WHERE m.type='table' AND c.name='user_id'")
+    .all().map(row => row.name).filter(name => name !== "comment_bans");
+  assert.equal(owned.length, 10);
+  for (const table of owned)
+    assert.equal(env.sql.prepare("SELECT count(*) n FROM " + table + " WHERE user_id='a'").get().n, 0, table);
+  // 自己的留言刪除後，別人對它的讚也一併消失
+  assert.equal(env.sql.prepare("SELECT count(*) n FROM comment_votes").get().n, 0);
   for (const table of ["highlights", "ai_usage", "ai_prefs", "comments"])
     assert.equal(env.sql.prepare("SELECT user_id FROM " + table).get().user_id, "b");
 });
@@ -231,7 +240,7 @@ test("production 缺綁定或 context 異常不呼叫 RPC，第二階段失敗�
   env.session.binding = binding;
   env.session.rpc = async () => ({ data: "a", error: null });
   assert((await env.deleteMyData("刪除", "a")).ok);
-  assert.deepEqual(env.batches, [7]);
+  assert.deepEqual(env.batches, [10]);
   env.session.binding = () => ({ ...binding(), batch: async () => [{ success: true }] });
   assert.equal((await env.deleteMyData("刪除", "a")).ok, false);
   process.env.NODE_ENV = "development";

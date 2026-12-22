@@ -42,9 +42,11 @@ for (const mock of [false, true]) {
   }
 }
 
-test("正式設定僅題目 AI 公開，管理員 DEV 三種可用，考場全關", () => {
+test("正式設定題目、知識頁、表格 AI 都公開，訪客與考場全關", () => {
   const admin = { userId: "admin", admin: true, devMode: true };
-  assert.deepEqual(aiScopes.map(permissions({ userId: "user", admin: false, devMode: false }, false).canUseAiScope), [true, false, false]);
+  // 知識頁與表格 AI 12-16 起開放（e67e5d27）
+  assert.deepEqual(aiScopes.map(permissions({ userId: "user", admin: false, devMode: false }, false).canUseAiScope), [true, true, true]);
+  assert.deepEqual(aiScopes.map(permissions({ userId: null, admin: false, devMode: false }, false).canUseAiScope), [false, false, false]);
   assert.deepEqual(aiScopes.map(permissions(admin, false).canUseAiScope), [true, true, true]);
   assert.deepEqual(aiScopes.map(permissions(admin, true).canUseAiScope), [false, false, false]);
 });
