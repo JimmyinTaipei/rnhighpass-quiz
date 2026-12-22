@@ -1,17 +1,16 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- 純裝飾的小封面，不需要 next/image 的最佳化 */
-
 import { useSyncExternalStore } from "react";
 
 /**
- * 首頁背景：比照社群圖(多保命/social)的御守主題——天空漸層、遠山、祥雲、青海波，
- * 手機再加兩本從海裡探頭的封面。全部是裝飾(aria-hidden)，動畫只動 transform，
+ * 首頁背景：比照社群圖(多保命/social)的御守主題——天空漸層、日月、遠山、祥雲、青海波。
+ * 全部是裝飾(aria-hidden)，動畫只動 transform，
  * prefers-reduced-motion 時停止(樣式見 globals.css 的「首頁背景」)。
  *
  * 批次 24b：背景是 position: fixed（捲動時不動，海浪貼在畫面底）；父層要有 .home-stage
  * （isolate＋clip-path，把固定背景剪回內容欄）。天空依台灣時間分四段（data-sky），
- * 伺服器端先給 day，掛載後在瀏覽器端換，換的時候天空顏色 600ms 漸變。
+ * 伺服器端不給時段（天空用預設的白天色，日月先不顯示，夜晚才不會閃一下太陽），掛載後在瀏覽器端換，
+ * 換的時候天空顏色 600ms 漸變。
  */
 
 export type Sky = "morning" | "day" | "dusk" | "night";
@@ -48,8 +47,8 @@ function subscribeSky(onChange: () => void) {
   };
 }
 
-function useSky(): Sky {
-  return useSyncExternalStore(subscribeSky, currentSky, () => "day");
+function useSky(): Sky | undefined {
+  return useSyncExternalStore<Sky | undefined>(subscribeSky, currentSky, () => undefined);
 }
 
 // 夜晚的靜態星點（上半部天空；x、y 是百分比，位置固定不隨機，避免伺服器與瀏覽器不一致）
@@ -63,7 +62,6 @@ const MID = "var(--hb-mid)";
 const PAPER = "var(--hb-paper)";
 const SCALE_FILL = "var(--hb-scale-fill)";
 const CLOUD_FILL = "var(--hb-cloud-fill)";
-const SUN_FILL = "var(--hb-sun)";
 const MTN_FAR = "var(--hb-mtn-far)";
 const MTN_MAIN = "var(--hb-mtn-main)";
 const MTN_SNOW = "var(--hb-mtn-snow)";
@@ -75,18 +73,19 @@ const DX = 120;
 const DY = 30;
 const WAVE_WIDTH = 3000; // 夠寬的超寬螢幕也蓋得住(再加一個週期給動畫)
 const WAVE_ROWS = 8;
+const WAVE_TOP = R + 2; // 第一排圓心：圓弧頂端（含金邊）剛好在海浪區上緣，不會被切平
 
 function Seigaiha() {
   const uses: React.ReactNode[] = [];
   for (let row = 0; row < WAVE_ROWS; row++) {
-    const y = R * 0.6 + row * DY;
+    const y = WAVE_TOP + row * DY;
     const off = row % 2 ? DX / 2 : 0;
     for (let x = -DX + off; x < WAVE_WIDTH + DX; x += DX) {
       uses.push(<use key={`${row}-${x}`} href="#hb-scale" x={x} y={y} />);
     }
   }
   return (
-    <svg className="hb-waves-svg" width={WAVE_WIDTH + DX} height={R * 0.6 + WAVE_ROWS * DY + R}>
+    <svg className="hb-waves-svg" width={WAVE_WIDTH + DX} height={WAVE_TOP + WAVE_ROWS * DY + R}>
       <defs>
         <g id="hb-scale">
           {[R, R * 0.78, R * 0.56, R * 0.34].map((r, i) => (
@@ -131,11 +130,27 @@ function Cloud({ className }: { className: string }) {
   );
 }
 
-// 遠山：兩層山稜 + 一座富士山形的主峰(雪頂描金線)，再加一顆淡金色的日
+// 日月：獨立一層，不放在遠山的 SVG 裡（那張會裁掉上緣）。白天三段是太陽，夜晚與深色模式是彎月，由 CSS 切換
+function SunMoon() {
+  return (
+    <svg className="hb-orb" viewBox="0 0 100 100">
+      <circle className="hb-sun" cx="50" cy="50" r="44" fill="var(--hb-sun)" stroke={GOLD} strokeWidth="2" />
+      <path
+        className="hb-moon"
+        d="M62 8 A42 42 0 1 0 92 66 A34 34 0 1 1 62 8 Z"
+        fill="var(--hb-moon)"
+        stroke={GOLD}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// 遠山：兩層山稜 + 一座富士山形的主峰(雪頂描金線)
 function Mountains() {
   return (
     <svg className="hb-mountains" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
-      <circle cx="1210" cy="62" r="40" fill={SUN_FILL} opacity="0.75" />
       <path
         d="M0 190 C160 150 300 120 470 150 S760 196 900 170 S1240 120 1440 160 V260 H0 Z"
         fill={MTN_FAR}
@@ -159,25 +174,6 @@ function Mountains() {
   );
 }
 
-// 封面：手機版從海裡探出頭的兩本(從多保命主站 assets/images/covers 複製並縮到 239×340)。
-// 電腦、平板的漂浮封面會被卡片蓋住，批次 24b 拿掉。w/r：寬度、基本傾角；d/delay：漂浮週期與錯開。
-type Cover = {
-  src: string;
-  side: "left" | "right";
-  x: string;
-  y: string;
-  w: number;
-  r: number;
-  d: number;
-  delay: number;
-  peek?: "left" | "right";
-};
-
-const COVERS: Cover[] = [
-  { src: "/home-covers/07_explanation.jpg", side: "left", x: "5%", y: "60%", w: 108, r: -4, d: 7.5, delay: -5, peek: "left" },
-  { src: "/home-covers/past.jpg", side: "right", x: "5%", y: "62%", w: 108, r: 4, d: 7, delay: -1, peek: "right" },
-];
-
 export function HomeBackdrop() {
   const sky = useSky();
   return (
@@ -187,30 +183,11 @@ export function HomeBackdrop() {
           <i key={`${x}-${y}`} style={{ left: `${x}%`, top: `${y}%` }} />
         ))}
       </div>
+      <SunMoon />
       <Mountains />
       <Cloud className="hb-cloud--a" />
       <Cloud className="hb-cloud--b" />
       <Cloud className="hb-cloud--c" />
-
-      {COVERS.map((c) => (
-        <div
-          key={c.src}
-          className="hb-cover"
-          data-peek={c.peek}
-          style={
-            {
-              [c.side]: c.x,
-              top: c.y,
-              width: c.w,
-              "--r": `${c.r}deg`,
-              "--d": `${c.d}s`,
-              "--delay": `${c.delay}s`,
-            } as React.CSSProperties
-          }
-        >
-          <img src={c.src} alt="" width={239} height={340} loading="lazy" decoding="async" />
-        </div>
-      ))}
 
       <div className="hb-waves">
         <Seigaiha />

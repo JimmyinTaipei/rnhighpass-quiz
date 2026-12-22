@@ -262,7 +262,7 @@ body {
    批次 24b：背景改 position: fixed，捲動時不動，海浪一開始就貼在畫面底部（手機在底部頁籤上方）。
    固定背景會蓋到側邊欄，所以外層 .home-stage 用 clip-path 把它剪回內容欄的範圍。
    不用 background-attachment: fixed（iOS Safari 不支援）。
-   圖層順序照 DOM：星點 → 遠山 → 祥雲 → 封面 → 海浪(封面下半會沉在海裡)。
+   圖層順序照 DOM：星點 → 日月 → 遠山 → 祥雲 → 海浪。
    動畫一律只動 transform，減少動態偏好時全部停住。 */
 @property --hb-sky-top { syntax: "<color>"; inherits: true; initial-value: #D7E1F2; }
 @property --hb-sky-mid { syntax: "<color>"; inherits: true; initial-value: #EEF3FB; }
@@ -286,7 +286,6 @@ body {
 @media (min-width: 768px) { .home-stage { --hb-wave-h: 130px; } }
 @media (min-width: 768px) and (max-width: 63.99rem) {
   .home-stage { margin-bottom: -1rem; }
-  .home-stage .hb-cover { display: none; }
 }
 
 .home-backdrop {
@@ -307,8 +306,9 @@ body {
   --hb-mtn-far: #CCD9EE;
   --hb-mtn-main: #AFC4E6;
   --hb-mtn-snow: #FFFFFF;
-  --hb-cover-border: #FFFFFF;
-  --hb-cover-shadow: rgba(31, 68, 116, .22);
+  --hb-moon: #EAD9A4;
+  /* 顯示太陽或月亮：夜晚與深色模式對調 */
+  --hb-sun-o: 1; --hb-moon-o: 0;
   background: linear-gradient(180deg, var(--hb-sky-top) 0%, var(--hb-sky-mid) 55%, var(--hb-sky-bottom) 100%);
   animation: hb-fade 900ms ease-out;
   /* 換時段時天空顏色 600ms 漸變（上面 @property 讓顏色變數可以插值） */
@@ -325,7 +325,7 @@ body {
   --hb-sky-top: #C9D7F0; --hb-sky-mid: #F2D9CC; --hb-sky-bottom: #F7B99B; --hb-sun: #F6A15E; --hb-cloud-fill: #FFF0E4;
 }
 .home-backdrop[data-sky="night"] {
-  --hb-sky-top: #121E3A; --hb-sky-mid: #1E2F55; --hb-sky-bottom: #35497A; --hb-sun: #E7ECF8; --hb-cloud-fill: #6A7DA6;
+  --hb-sky-top: #121E3A; --hb-sky-mid: #1E2F55; --hb-sky-bottom: #35497A; --hb-sun-o: 0; --hb-moon-o: 1; --hb-cloud-fill: #6A7DA6;
 }
 /* 夜晚：標題列文字改淺色（壓在深藍天空上，對比 ≥ 4.5:1）；傍晚天空上緣仍是淡藍，維持深色字 */
 .home-stage:has(.home-backdrop[data-sky="night"]) {
@@ -338,10 +338,25 @@ body {
 .hb-stars i:nth-child(4n) { opacity: .55; }
 .home-backdrop[data-sky="night"] .hb-stars { opacity: 1; }
 
+/* 日月：手機會被卡片蓋住，不顯示；平板放在主峰左邊、電腦放在右邊。判斷出時段後才淡入 */
+.hb-orb {
+  position: absolute; display: none; overflow: visible;
+  width: 96px; height: 96px; right: 28%;
+  /* 山會隨螢幕寬度放大，超寬時日月跟著升高，才不會沉到遠山後面 */
+  bottom: calc(var(--hb-wave-h) + max(130px, 16vw - 150px));
+  opacity: 0; transition: opacity 600ms ease;
+}
+.home-backdrop[data-sky] .hb-orb { opacity: 1; }
+.hb-sun { opacity: var(--hb-sun-o); }
+.hb-moon { opacity: var(--hb-moon-o); filter: drop-shadow(0 0 10px rgba(240, 220, 160, .35)); }
+@media (min-width: 768px) { .hb-orb { display: block; } }
+@media (min-width: 1024px) { .hb-orb { right: 13%; } }
+
 .hb-mountains {
   position: absolute; left: 0; right: 0; width: 100%;
-  bottom: calc(var(--hb-wave-h) - 36px);
-  height: 130px;
+  /* 山腳伸進海浪後面，圓弧之間才不會露出空隙；overflow 讓超寬螢幕放大時山頂不被裁平 */
+  bottom: calc(var(--hb-wave-h) - 40px);
+  height: 130px; overflow: visible;
 }
 @media (min-width: 768px) { .hb-mountains { height: 220px; } }
 
@@ -355,29 +370,10 @@ body {
   .hb-cloud--c { display: block; top: 56%; right: 24%; width: 110px; }
 }
 
-.hb-cover {
-  position: absolute; display: none;
-  transform: rotate(var(--r));
-  animation: hb-float var(--d) ease-in-out var(--delay) infinite;
-  will-change: transform;
-}
-.hb-cover img {
-  display: block; width: 100%; height: auto;
-  border-radius: 8px; border: 3px solid var(--hb-cover-border);
-  box-shadow: 0 10px 24px var(--hb-cover-shadow);
-}
-/* 批次 24b：電腦、平板的漂浮封面會被卡片蓋住，拿掉；只留從海裡探頭的兩本（見下面 data-peek） */
-/* 手機：兩本從左右下角的海裡探出頭(蓋掉桌機的 inline 位置) */
 @media (max-width: 767px) {
   /* 標題列現在貼著背景頂端，雲不能再躲在標題後面：只留一朵、用固定像素放在標題列下方（卡片是半透明模糊底，雲會從卡片後面透出來） */
   .hb-cloud--a { top: 58px; right: -28px; width: 88px; opacity: 0.7; }
   .hb-cloud--b { display: none; }
-  .hb-cover[data-peek] {
-    display: block; width: 74px !important;
-    top: auto !important; bottom: calc(var(--hb-wave-h) - 48px);
-  }
-  .hb-cover[data-peek="left"] { left: 10px !important; --r: -10deg; }
-  .hb-cover[data-peek="right"] { right: 10px !important; --r: 9deg; }
 }
 /* 最窄的手機(320px)雲再縮一點 */
 @media (max-width: 359px) {
@@ -392,10 +388,6 @@ body {
 
 @keyframes hb-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hb-drift { from { transform: translateX(0); } to { transform: translateX(var(--dx, 48px)); } }
-@keyframes hb-float {
-  0%, 100% { transform: translateY(0) rotate(var(--r)); }
-  50%      { transform: translateY(-12px) rotate(calc(var(--r) + 2.5deg)); }
-}
 /* 一次平移一個青海波週期(120px)，無縫循環 */
 @keyframes hb-wave { from { transform: translateX(0); } to { transform: translateX(-120px); } }
 
@@ -1082,15 +1074,11 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
   --hb-paper: #131A29;
   --hb-scale-fill: #182336;
   --hb-cloud-fill: #1A2438;
-  --hb-sun: #3D3422;
+  --hb-sun-o: 0;
+  --hb-moon-o: 1;
   --hb-mtn-far: #182338;
   --hb-mtn-main: #20304B;
   --hb-mtn-snow: #2E4264;
-  --hb-cover-border: rgba(235, 240, 250, 0.16);
-  --hb-cover-shadow: rgba(0, 0, 0, 0.55);
-}
-[data-theme="dark"] [data-ui="apple"] .hb-cover img {
-  filter: brightness(0.88);
 }
 /* 深色模式不套四個時段（本來就是夜景）：星點不出現，標題列文字回到主題色 */
 [data-theme="dark"] [data-ui="apple"] .hb-stars { display: none; }
@@ -1234,15 +1222,11 @@ html[data-theme="dark"]:has([data-ui="apple"]) {
     --hb-paper: #131A29;
     --hb-scale-fill: #182336;
     --hb-cloud-fill: #1A2438;
-    --hb-sun: #3D3422;
+    --hb-sun-o: 0;
+    --hb-moon-o: 1;
     --hb-mtn-far: #182338;
     --hb-mtn-main: #20304B;
     --hb-mtn-snow: #2E4264;
-    --hb-cover-border: rgba(235, 240, 250, 0.16);
-    --hb-cover-shadow: rgba(0, 0, 0, 0.55);
-  }
-  :root:not([data-theme="light"]) [data-ui="apple"] .hb-cover img {
-    filter: brightness(0.88);
   }
   :root:not([data-theme="light"]) [data-ui="apple"] .hb-stars { display: none; }
   :root:not([data-theme="light"]) [data-ui="apple"] .home-stage {

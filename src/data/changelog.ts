@@ -42,6 +42,13 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-22-4",
+    date: "2026-12-22",
+    items: [
+      { text: "首頁背景更新：太陽和月亮不再被切到，海浪改成完整的圓弧，手機拿掉封面照片", href: "/" },
+    ],
+  },
+  {
     id: "2026-12-22-3",
     date: "2026-12-22",
     items: [
