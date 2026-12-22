@@ -1,4 +1,4 @@
-import { isMissingRpcFunctionError } from "./db-errors";
+import { hideDbError, isMissingRpcFunctionError } from "./db-errors";
 import { DONT_KNOW_OPTION, normalizeAnswerSeconds } from "./answer-marks";
 import { isAnswerCorrect } from "./quiz-utils";
 
@@ -381,7 +381,7 @@ export async function executeGradedSubmit(
       return {
         ok: false,
         retryable: true,
-        reason: err instanceof Error ? err.message : "rpc_network_error",
+        reason: hideDbError("record_answers", err, "rpc_network_error"),
         ...confirmed(),
         ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
         expectedCount: graded.length,
@@ -397,10 +397,13 @@ export async function executeGradedSubmit(
       const permanent = isPermanentRecordAnswersRpcError(rpcRes.error);
       const isNotLoggedIn =
         rpcRes.error.code === "42501" || rpcRes.error.message === "not_logged_in";
+      const isBadRow = rpcRes.error.message?.startsWith("bad_row") ?? false;
       return {
         ok: false,
         retryable: !permanent,
-        reason: isNotLoggedIn ? "not_logged_in" : rpcRes.error.message || "rpc_error",
+        reason: isNotLoggedIn
+          ? "not_logged_in"
+          : hideDbError("record_answers", rpcRes.error, isBadRow ? "bad_rows" : "rpc_error"),
         ...confirmed(),
         ...(preRejectedIds.length > 0 ? { rejectedIds: preRejectedIds } : {}),
         expectedCount: graded.length,

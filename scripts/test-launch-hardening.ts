@@ -101,7 +101,11 @@ async function main() {
       { code: "42501", message: "not_logged_in" },
     ]) {
       const res = await dbErrors.deleteUserDataWithRpc(USER_A, async () => ({ data: null, error }));
-      assert.deepEqual(res, { ok: false, reason: error.message });
+      // 原文只進伺服器 log；登入失效維持代碼，前端才會提示重新登入
+      assert.deepEqual(res, {
+        ok: false,
+        reason: error.message === "not_logged_in" ? "not_logged_in" : "delete_failed",
+      });
     }
     const mismatched = await dbErrors.deleteUserDataWithRpc(USER_A, async () => ({ data: USER_B, error: null }));
     assert.deepEqual(mismatched, { ok: false, reason: "delete_failed" });
