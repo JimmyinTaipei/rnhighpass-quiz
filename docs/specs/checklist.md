@@ -14,7 +14,7 @@
 - [ ] 3. **其餘詳解審查**（交辦第 109 節，Muse＋Gemini）：18／67 份；1～33 份修完先產 5 年版 PDF，67 份修完再產 11 年版
 - [ ] 4. **精簡過長子節標題**：A 區 206 筆＋C2～C8 已定案（[對照表](reports/long-section-titles-audit.md)）；和 112 改同一個題庫 repo，**等 112 合併後**再做
 - [ ] 5. **PDF 5 年版**：做法已定案（[export-plan](export-plan.md)），等 109 第 1～33 份都審完、修完，再交辦程式
-- [ ] 6. **使用說明「怎麼開始」**：文案草稿待使用者確認（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
+- [ ] 6. **使用說明「怎麼開始」**：交辦第 114 節，可送（[getting-started-guide](getting-started-guide.md)），目標 12/25 前上線
 
 ## 二、發布前檢查（launch-plan 第三節）
 
