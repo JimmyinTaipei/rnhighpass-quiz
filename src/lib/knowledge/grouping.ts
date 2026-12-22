@@ -41,7 +41,7 @@ export function organsOf(a: ArticleSummary): string[] {
 export interface OrganGroup {
   id: string;
   name: string;
-  items: { article: ArticleSummary; note?: string; systemLabel?: string }[];
+  items: { article: ArticleSummary; note?: string; systemLabel?: string; organLabel?: string }[];
 }
 
 /** 依器官系統分組(順序同側欄),接著護理專業,沒有對應者放最後的「一般」;組內依 sort 排序 */
@@ -66,8 +66,8 @@ export function groupByOrgan(
     }
     organs.forEach((id, k) => {
       // 列在多個器官時,非主要歸屬的那幾組標出主要歸屬
-      const main = k > 0 ? `主要:${getDomain(organs[0])?.name ?? organs[0]}` : undefined;
-      byId.get(id)?.items.push({ article: a, note: [noteFor?.(a), main].filter(Boolean).join("・") || undefined, systemLabel });
+      const organLabel = k > 0 ? (getDomain(organs[0])?.name ?? organs[0]) : undefined;
+      byId.get(id)?.items.push({ article: a, note: noteFor?.(a), systemLabel, organLabel });
     });
   }
   return groups.filter((g) => g.items.length > 0);

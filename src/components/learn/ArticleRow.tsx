@@ -12,7 +12,9 @@ export interface ArticleRowProps {
   typeLabel?: string;
   /** 主分類名稱：右側灰色標籤只寫名稱，讀螢幕軟體唸「主分類：」 */
   systemLabel?: string;
-  /** 低調小字,例如「主要:心臟血管」 */
+  /** 同一篇列在多個器官組時的主要歸屬：樣式同上，讀螢幕軟體唸「主要系統：」 */
+  organLabel?: string;
+  /** 低調小字,例如「小兒段落:兒童氣喘」 */
   note?: string;
   /** 疾病列右側:明確 related 的藥物、檢驗數 */
   related?: { drug: number; lab: number } | null;
@@ -28,7 +30,7 @@ export interface ArticleRowProps {
  * 緊湊列:標題、一行英文名、右側「分類標籤 → 小兒 → 題數」;不顯示摘要。放在 <ArticleRowList> 裡
  * 手機標題優先:右側放不下就整組換到下一行靠右。
  */
-export function ArticleRow({ article, typeLabel, systemLabel, note, related, showDraft = false, showExamCount = true, variant = "default" }: ArticleRowProps) {
+export function ArticleRow({ article, typeLabel, systemLabel, organLabel, note, related, showDraft = false, showExamCount = true, variant = "default" }: ArticleRowProps) {
   const relatedText = related
     ? [related.drug > 0 && `${related.drug} 藥`, related.lab > 0 && `${related.lab} 檢驗`].filter(Boolean).join("・")
     : "";
@@ -52,11 +54,12 @@ export function ArticleRow({ article, typeLabel, systemLabel, note, related, sho
           showField={reference}
           className={reference ? undefined : "flex-auto md:flex-1"}
         />
-        {(typeLabel || systemLabel || fieldLabel || showExamCount || relatedText || hasPediatricContent(article)) && (
+        {(typeLabel || systemLabel || organLabel || fieldLabel || showExamCount || relatedText || hasPediatricContent(article)) && (
           <span className="ml-auto flex shrink-0 flex-col items-end gap-1 pt-0.5">
             <span className="flex items-center gap-2">
               {typeLabel && <ArticleTag>{typeLabel}</ArticleTag>}
               {systemLabel && <ArticleTag srPrefix="主分類：">{systemLabel}</ArticleTag>}
+              {organLabel && <ArticleTag srPrefix="主要系統：">{organLabel}</ArticleTag>}
               {fieldLabel && <ArticleTag>{fieldLabel}</ArticleTag>}
               <PediatricBadge article={article} />
               {showExamCount && <ExamPill count={article.examCount} />}
