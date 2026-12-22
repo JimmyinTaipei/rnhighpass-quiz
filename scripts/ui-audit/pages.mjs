@@ -47,6 +47,7 @@ export const cases = [
     name: "檢查 " + url,
     async run(page, { check, note }) {
       await page.goto(url);
+      if (url.startsWith("/k/")) { await page.until("location.pathname.startsWith('/learn/')&&document.querySelector('main h1')", "轉到完整頁", 20000); await page.ready(); }
       const r = await page.js(AUDIT);
       check(r.wide <= 1, `整頁可橫向捲動 ${r.wide}px：${r.offenders.join("；")}`);
       check(!r.covered.length, `點不到（被蓋住）${r.covered.length} 個：${[...new Set(r.covered)].slice(0, 5).join("；")}`);

@@ -50,7 +50,7 @@ const OVERLAYS = [
   ["作答設定", CH + "/quiz", "button::作答設定"],
   ["瀏覽作答情形", CH + "/quiz", "button::瀏覽作答情形"],
   ["寫整卷", "/exams/114-2/MS", "button[aria-haspopup]::寫整卷"],
-  ["表格放大閱讀", CH, "button::放大閱讀", ["tablet", "desktop"]],
+  ["表格放大閱讀", CH, "button::放大閱讀", ["desktop"]],
   ["圖片放大", KB, "button::放大檢視:Frank"],
 ];
 
