@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 372,
-  "version": 4,
-  "revision": "rev-372-4",
+  "version": 5,
+  "revision": "rev-372-5",
   "status": "approved",
   "intro": "372/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-7118",
       "parent": "t-5927",
       "order": 1,
-      "natural_key": "過敏反應>過敏反應之分類（即發型與遲發型）",
-      "title": "過敏反應之分類（即發型與遲發型）",
+      "natural_key": "過敏反應>過敏反應之分類",
+      "title": "過敏反應之分類",
       "coverage": "primary",
       "items": [
         {
@@ -80,8 +80,8 @@
       "key": "t-7119",
       "parent": "t-5927",
       "order": 2,
-      "natural_key": "過敏反應>常見過敏性疾病（氣喘、異位性皮膚炎、過敏性休克）",
-      "title": "常見過敏性疾病（氣喘、異位性皮膚炎、過敏性休克）",
+      "natural_key": "過敏反應>常見過敏性疾病",
+      "title": "常見過敏性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -141,8 +141,8 @@
       "key": "t-7120",
       "parent": "t-5928",
       "order": 1,
-      "natural_key": "自體免疫疾病>全身性自體免疫疾病（全身性紅斑性狼瘡、類風濕性關節炎）",
-      "title": "全身性自體免疫疾病（全身性紅斑性狼瘡、類風濕性關節炎）",
+      "natural_key": "自體免疫疾病>全身性自體免疫疾病",
+      "title": "全身性自體免疫疾病",
       "coverage": "primary",
       "items": [
         {
@@ -164,8 +164,8 @@
       "key": "t-7121",
       "parent": "t-5928",
       "order": 2,
-      "natural_key": "自體免疫疾病>器官特異性自體免疫疾病（葛瑞夫茲氏病、第一型糖尿病、惡性貧血）",
-      "title": "器官特異性自體免疫疾病（葛瑞夫茲氏病、第一型糖尿病、惡性貧血）",
+      "natural_key": "自體免疫疾病>器官特異性自體免疫疾病",
+      "title": "器官特異性自體免疫疾病",
       "coverage": "shared",
       "items": [
         {
@@ -366,8 +366,8 @@
       "key": "t-7128",
       "parent": "t-5931",
       "order": 2,
-      "natural_key": "疫苗與預防接種應用>兒童及特殊族群（懷孕婦女等）預防接種",
-      "title": "兒童及特殊族群（懷孕婦女等）預防接種",
+      "natural_key": "疫苗與預防接種應用>兒童及特殊族群預防接種",
+      "title": "兒童及特殊族群預防接種",
       "coverage": "primary",
       "items": [
         {
@@ -422,7 +422,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "7cfb1451809382e3b0ee07c1f6579b6eb16e729d08dd60f844da0e6e0af595fd",
+  "sourceDigest": "59c70b69f3b9bdf8e70d447e46cd88358e8784810cca55a1ecb2c7a6ae6e3cb5",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

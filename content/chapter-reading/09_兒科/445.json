@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 445,
-  "version": 4,
-  "revision": "rev-445-4",
+  "version": 5,
+  "revision": "rev-445-5",
   "status": "approved",
   "intro": "445/intro.md",
   "sections": [
@@ -98,8 +98,8 @@
       "key": "t-8027",
       "parent": "t-6268",
       "order": 1,
-      "natural_key": "住院兒童的壓力反應>住院兒童常見的壓力源(分離焦慮、失去控制力、疼痛、未知或陌生的事件、害怕)",
-      "title": "住院兒童常見的壓力源(分離焦慮、失去控制力、疼痛、未知或陌生的事件、害怕)",
+      "natural_key": "住院兒童的壓力反應>住院兒童常見的壓力源",
+      "title": "住院兒童常見的壓力源",
       "coverage": "primary",
       "items": [
         {
@@ -162,8 +162,8 @@
       "key": "t-8029",
       "parent": "t-6269",
       "order": 1,
-      "natural_key": "協助兒童及家庭因應住院壓力>促進兒童因應住院壓力的方法(建立信任關係、溝通技巧、治療性遊戲)",
-      "title": "促進兒童因應住院壓力的方法(建立信任關係、溝通技巧、治療性遊戲)",
+      "natural_key": "協助兒童及家庭因應住院壓力>促進兒童因應住院壓力的方法",
+      "title": "促進兒童因應住院壓力的方法",
       "coverage": "primary",
       "items": [
         {
@@ -233,8 +233,8 @@
       "key": "t-8031",
       "parent": "t-6270",
       "order": 1,
-      "natural_key": "住院過程中的護理>入院護理(評估、身體評估、環境介紹)",
-      "title": "入院護理(評估、身體評估、環境介紹)",
+      "natural_key": "住院過程中的護理>入院護理",
+      "title": "入院護理",
       "coverage": "primary",
       "items": [
         {
@@ -318,7 +318,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "5296fd2d0fd74ac9395b410d0f1562700c273fcdd26878b7f5ccd211158adb34",
+  "sourceDigest": "6e843dc23ef96ac25a0e1436712a0dc503a9ab416d0bc8b74f31c199beeeb42d",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

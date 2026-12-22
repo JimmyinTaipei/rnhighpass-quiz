@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 414,
-  "version": 5,
-  "revision": "rev-414-5",
+  "version": 6,
+  "revision": "rev-414-6",
   "status": "approved",
   "intro": "414/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-7574",
       "parent": "t-6109",
       "order": 1,
-      "natural_key": "體液與電解質不平衡>電解質不平衡（鈉、鉀、鈣、鎂、磷）",
-      "title": "電解質不平衡（鈉、鉀、鈣、鎂、磷）",
+      "natural_key": "體液與電解質不平衡>電解質不平衡",
+      "title": "電解質不平衡",
       "coverage": "primary",
       "items": [
         {
@@ -101,8 +101,8 @@
       "key": "t-7575",
       "parent": "t-6109",
       "order": 2,
-      "natural_key": "體液與電解質不平衡>體液容積不平衡（容積缺失、容積過量）",
-      "title": "體液容積不平衡（容積缺失、容積過量）",
+      "natural_key": "體液與電解質不平衡>體液容積不平衡",
+      "title": "體液容積不平衡",
       "coverage": "primary",
       "items": [
         {
@@ -367,7 +367,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "b2359acbd675b9958223c50df66429042ceacb722c01571adc51aa72170f720c",
+  "sourceDigest": "66c043ec4dd663eb3444cd0aa1e86524b301b75dde3157acc7c9e1a0e9dcf1fc",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

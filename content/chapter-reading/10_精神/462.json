@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 462,
-  "version": 4,
-  "revision": "rev-462-4",
+  "version": 5,
+  "revision": "rev-462-5",
   "status": "approved",
-  "sourceDigest": "6dca7322b436dc454b746a3070aedcfefe761dd59ceee55944c13f67898ebebb",
+  "sourceDigest": "247fc4ccdff24a6c1e6e6737a5bb4688d65291000b99558c479d67852b0f53b3",
   "intro": "462/intro.md",
   "sections": [
     {
@@ -130,8 +130,8 @@
       "key": "t-8215",
       "parent": "t-6333",
       "order": 2,
-      "natural_key": "治療性人際關係>建立治療性人際關係的要素與護理師應具備的特質",
-      "title": "建立治療性人際關係的要素與護理師應具備的特質",
+      "natural_key": "治療性人際關係>治療性人際關係與護理師特質",
+      "title": "治療性人際關係與護理師特質",
       "coverage": "primary",
       "items": [
         {

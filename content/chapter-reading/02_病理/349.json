@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 349,
-  "version": 2,
-  "revision": "rev-349-2",
+  "version": 3,
+  "revision": "rev-349-3",
   "status": "approved",
   "intro": "349/intro.md",
   "sections": [
@@ -141,8 +141,8 @@
       "key": "t-6832",
       "parent": "t-5818",
       "order": 3,
-      "natural_key": "下呼吸道與肺實質疾病>感染性肺疾病（肺炎、肺膿瘍）",
-      "title": "感染性肺疾病（肺炎、肺膿瘍）",
+      "natural_key": "下呼吸道與肺實質疾病>感染性肺疾病",
+      "title": "感染性肺疾病",
       "coverage": "primary",
       "items": [
         {
@@ -347,7 +347,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "da12fa3ab59201c5a4ea6ba9210cce1156d8d42d8d65b7fd94c981c1b5a395b0",
+  "sourceDigest": "f9bfcecae5421939624edfea206afecacaa4d40e1d3a462538ca0d281c30cfcc",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

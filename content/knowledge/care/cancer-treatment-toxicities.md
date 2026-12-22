@@ -6,7 +6,7 @@ dzTags: [骨髓抑制, 腫瘤溶解症候群, 上腔靜脈症候群, 口腔炎, 
 system: oncology
 alsoIn: [hematology-immunology, fundamentals]
 chapters:
-  - 內外-Ch03癌症護理 > 癌症常見問題照護 > 常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）
+  - 內外-Ch03癌症護理 > 癌症常見問題照護 > 常見腫瘤急症
 reviewed: false
 updated: 2026-09-27
 references:

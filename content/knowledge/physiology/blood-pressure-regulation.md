@@ -6,7 +6,7 @@ dzTags: []
 system: cardiovascular
 group: cardiac-physiology
 chapters:
-  - 生解-Ch07血液、心血管與淋巴系統 > 血管與循環路線 > 循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）
+  - 生解-Ch07血液、心血管與淋巴系統 > 血管與循環路線 > 循環生理學
   - 基護-Ch10生命徵象 > 血壓
 alsoIn: [renal]
 reviewed: false

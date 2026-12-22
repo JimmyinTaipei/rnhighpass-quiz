@@ -13,7 +13,7 @@ system: obstetrics
 group: fetal-assessment
 method: function
 chapters:
-  - 產科-Ch07待產及分娩期之護理評估及護理 > 分娩期護理評估 > 胎兒的評估（胎心率評估、胎心率基準線與變異性、子宮收縮與胎心率變化）
+  - 產科-Ch07待產及分娩期之護理評估及護理 > 分娩期護理評估 > 胎兒的評估
 reviewed: false
 updated: 2026-10-27
 references:

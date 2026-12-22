@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 476,
-  "version": 4,
-  "revision": "rev-476-4",
+  "version": 5,
+  "revision": "rev-476-5",
   "status": "approved",
-  "sourceDigest": "cb45d96f9f5d259d2fcec6f1464e84793b3c518b18fd1395e0dda9ac8292b521",
+  "sourceDigest": "98e3ec4413ba55f7dbc9f37e3a694759de72a773ed9d5ca357fa56f897d9d506",
   "intro": "476/intro.md",
   "sections": [
     {
@@ -166,8 +166,8 @@
       "key": "t-8422",
       "parent": "t-6407",
       "order": 2,
-      "natural_key": "社區健康評估>整體性社區健康評估方法（擋風玻璃式調查、重要人物訪談、參與式觀察等）",
-      "title": "整體性社區健康評估方法（擋風玻璃式調查、重要人物訪談、參與式觀察等）",
+      "natural_key": "社區健康評估>整體性社區健康評估方法",
+      "title": "整體性社區健康評估方法",
       "coverage": "primary",
       "items": [
         {
@@ -189,8 +189,8 @@
       "key": "t-8423",
       "parent": "t-6407",
       "order": 3,
-      "natural_key": "社區健康評估>特定社區健康議題評估方法（焦點團體訪談、德爾菲法、影像發聲法）",
-      "title": "特定社區健康議題評估方法（焦點團體訪談、德爾菲法、影像發聲法）",
+      "natural_key": "社區健康評估>特定社區健康議題評估方法",
+      "title": "特定社區健康議題評估方法",
       "coverage": "primary",
       "items": [
         {
@@ -241,8 +241,8 @@
       "key": "t-8424",
       "parent": "t-6408",
       "order": 2,
-      "natural_key": "以社區為對象之護理過程>護理過程步驟（評估、問題確立、計畫、執行、評值）",
-      "title": "護理過程步驟（評估、問題確立、計畫、執行、評值）",
+      "natural_key": "以社區為對象之護理過程>護理過程步驟",
+      "title": "護理過程步驟",
       "coverage": "primary",
       "items": [
         {

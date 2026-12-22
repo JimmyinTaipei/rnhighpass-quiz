@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 472,
-  "version": 5,
-  "revision": "rev-472-5",
+  "version": 6,
+  "revision": "rev-472-6",
   "status": "approved",
-  "sourceDigest": "5e5bce12de9997e3f9a70884faeddbc5c4e31744583d0b02d8ced320c029a7ac",
+  "sourceDigest": "cf2626ef5bfbdf54a3480ef028fef6c8cd2e847ada184a5ae358bcdbdc00c680",
   "intro": "472/intro.md",
   "sections": [
     {
@@ -279,8 +279,8 @@
       "key": "t-8374",
       "parent": "t-6386",
       "order": 2,
-      "natural_key": "臺灣健康照護體系>特殊照護體系（安寧緩和、成癮防治、口腔健康照護）",
-      "title": "特殊照護體系（安寧緩和、成癮防治、口腔健康照護）",
+      "natural_key": "臺灣健康照護體系>特殊照護體系",
+      "title": "特殊照護體系",
       "coverage": "primary",
       "items": [
         {

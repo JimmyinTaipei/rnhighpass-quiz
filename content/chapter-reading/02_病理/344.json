@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 344,
-  "version": 4,
-  "revision": "rev-344-4",
+  "version": 5,
+  "revision": "rev-344-5",
   "status": "approved",
   "intro": "344/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-6777",
       "parent": "t-5796",
       "order": 1,
-      "natural_key": "染色體異常疾病>體染色體異常（如唐氏症）",
-      "title": "體染色體異常（如唐氏症）",
+      "natural_key": "染色體異常疾病>體染色體異常",
+      "title": "體染色體異常",
       "coverage": "primary",
       "items": [
         {
@@ -59,8 +59,8 @@
       "key": "t-6778",
       "parent": "t-5796",
       "order": 2,
-      "natural_key": "染色體異常疾病>性染色體異常（如透納氏症、科林菲特氏症）",
-      "title": "性染色體異常（如透納氏症、科林菲特氏症）",
+      "natural_key": "染色體異常疾病>性染色體異常",
+      "title": "性染色體異常",
       "coverage": "primary",
       "items": [
         {
@@ -143,8 +143,8 @@
       "key": "t-6780",
       "parent": "t-5797",
       "order": 2,
-      "natural_key": "單一基因與非典型遺傳疾病>性聯遺傳（X染色體顯性與隱性）",
-      "title": "性聯遺傳（X染色體顯性與隱性）",
+      "natural_key": "單一基因與非典型遺傳疾病>性聯遺傳",
+      "title": "性聯遺傳",
       "coverage": "primary",
       "items": [
         {
@@ -279,8 +279,8 @@
       "key": "t-6784",
       "parent": "t-5798",
       "order": 2,
-      "natural_key": "多因素遺傳疾病與腫瘤遺傳>多因素遺傳疾病（如糖尿病）",
-      "title": "多因素遺傳疾病（如糖尿病）",
+      "natural_key": "多因素遺傳疾病與腫瘤遺傳>多因素遺傳疾病",
+      "title": "多因素遺傳疾病",
       "coverage": "primary",
       "items": [
         {
@@ -371,7 +371,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "027472dcd4f857b69b93b904621d1762c1839857033166e7713eb70c68c087be",
+  "sourceDigest": "0b37f394081bc004877fb3d960e07f3c54453016183cf5afb5c1eb0b373474d6",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

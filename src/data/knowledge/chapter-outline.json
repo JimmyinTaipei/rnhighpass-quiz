@@ -316,7 +316,7 @@
        "block": false
       },
       {
-       "title": "肩帶（鎖骨、肩胛骨）",
+       "title": "肩帶",
        "count": 0,
        "block": false
       },
@@ -368,7 +368,7 @@
      "count": 9,
      "children": [
       {
-       "title": "滑液性關節（結構、移動、類型）",
+       "title": "滑液性關節",
        "count": 6,
        "block": false
       },
@@ -561,7 +561,7 @@
      "count": 2,
      "children": [
       {
-       "title": "神經系統之分類（中樞與周邊）",
+       "title": "神經系統之分類",
        "count": 1,
        "block": false
       },
@@ -769,7 +769,7 @@
        "block": false
       },
       {
-       "title": "本體感覺（作用、接受體種類、傳導）",
+       "title": "本體感覺",
        "count": 0,
        "block": false
       }
@@ -874,7 +874,7 @@
        "block": false
       },
       {
-       "title": "血液之成分（成形成分、血漿、血球之形成）",
+       "title": "血液之成分",
        "count": 24,
        "block": false
       },
@@ -900,7 +900,7 @@
      "count": 64,
      "children": [
       {
-       "title": "心臟之構造（心臟壁、心腔、心臟對外之交通、心臟骨架、瓣膜）",
+       "title": "心臟之構造",
        "count": 10,
        "block": false
       },
@@ -910,7 +910,7 @@
        "block": false
       },
       {
-       "title": "心動週期（收縮期與舒張期、心音、法蘭克－史達林定律）",
+       "title": "心動週期",
        "count": 17,
        "block": true
       },
@@ -936,17 +936,17 @@
      "count": 91,
      "children": [
       {
-       "title": "血管之構造與分類（動脈、小動脈、微血管、小靜脈、靜脈）",
+       "title": "血管之構造與分類",
        "count": 2,
        "block": false
       },
       {
-       "title": "循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）",
+       "title": "循環生理學",
        "count": 38,
        "block": true
       },
       {
-       "title": "循環檢查（脈搏、血壓）",
+       "title": "循環檢查",
        "count": 11,
        "block": false
       },
@@ -956,7 +956,7 @@
        "block": true
       },
       {
-       "title": "循環路線（體循環、肝門脈循環、肺循環、冠狀循環、胎兒循環）",
+       "title": "循環路線",
        "count": 17,
        "block": true
       },
@@ -972,12 +972,12 @@
      "count": 10,
      "children": [
       {
-       "title": "淋巴結（構造、位置、功能）",
+       "title": "淋巴結",
        "count": 2,
        "block": false
       },
       {
-       "title": "淋巴器官（扁桃腺、脾臟、胸腺）",
+       "title": "淋巴器官",
        "count": 6,
        "block": false
       },
@@ -1878,7 +1878,7 @@
        "block": false
       },
       {
-       "title": "胎膜（羊膜、絨毛膜）",
+       "title": "胎膜",
        "count": 1,
        "block": false
       },
@@ -2068,7 +2068,7 @@
      "count": 25,
      "children": [
       {
-       "title": "急性發炎（定義、徵候與機轉）",
+       "title": "急性發炎",
        "count": 8,
        "block": false
       },
@@ -2078,7 +2078,7 @@
        "block": false
       },
       {
-       "title": "發炎之種類（漿液性、化膿性、肉芽腫性等）",
+       "title": "發炎之種類",
        "count": 5,
        "block": false
       }
@@ -2089,12 +2089,12 @@
      "count": 5,
      "children": [
       {
-       "title": "傷口修復（一期與二期癒合）",
+       "title": "傷口修復",
        "count": 2,
        "block": false
       },
       {
-       "title": "修復併發症（瘢痕形成、癒合不良）",
+       "title": "修復併發症",
        "count": 2,
        "block": false
       },
@@ -2214,7 +2214,7 @@
        "block": false
       },
       {
-       "title": "治療通則（手術、化學治療、放射治療）",
+       "title": "治療通則",
        "count": 3,
        "block": false
       }
@@ -2267,7 +2267,7 @@
        "block": false
       },
       {
-       "title": "致癌因子（化學、物理、病毒）",
+       "title": "致癌因子",
        "count": 11,
        "block": false
       }
@@ -2320,7 +2320,7 @@
        "block": false
       },
       {
-       "title": "續發性免疫不全症（含後天免疫缺乏症候群）",
+       "title": "續發性免疫不全症",
        "count": 4,
        "block": false
       }
@@ -2389,12 +2389,12 @@
      "count": 8,
      "children": [
       {
-       "title": "體染色體異常（如唐氏症）",
+       "title": "體染色體異常",
        "count": 5,
        "block": false
       },
       {
-       "title": "性染色體異常（如透納氏症、科林菲特氏症）",
+       "title": "性染色體異常",
        "count": 3,
        "block": false
       }
@@ -2410,7 +2410,7 @@
        "block": false
       },
       {
-       "title": "性聯遺傳（X染色體顯性與隱性）",
+       "title": "性聯遺傳",
        "count": 12,
        "block": false
       },
@@ -2436,7 +2436,7 @@
        "block": false
       },
       {
-       "title": "多因素遺傳疾病（如糖尿病）",
+       "title": "多因素遺傳疾病",
        "count": 1,
        "block": false
       }
@@ -2489,7 +2489,7 @@
        "block": false
       },
       {
-       "title": "溫度性傷害（燒傷、體溫過高、凍瘡）",
+       "title": "溫度性傷害",
        "count": 1,
        "block": false
       },
@@ -2505,7 +2505,7 @@
      "count": 18,
      "children": [
       {
-       "title": "中毒（酒精、一氧化碳、鉛等重金屬）",
+       "title": "中毒",
        "count": 12,
        "block": false
       },
@@ -2521,7 +2521,7 @@
      "count": 5,
      "children": [
       {
-       "title": "營養不足（含維生素缺乏症）",
+       "title": "營養不足",
        "count": 5,
        "block": false
       },
@@ -2558,12 +2558,12 @@
      "count": 10,
      "children": [
       {
-       "title": "細菌致病機轉總論（內毒素與外毒素）",
+       "title": "細菌致病機轉總論",
        "count": 2,
        "block": false
       },
       {
-       "title": "分枝桿菌與螺旋體感染（結核病、梅毒）",
+       "title": "分枝桿菌與螺旋體感染",
        "count": 7,
        "block": false
       },
@@ -2641,7 +2641,7 @@
        "block": false
       },
       {
-       "title": "風濕性與感染性心臟病（細菌性心內膜炎、梅毒性心臟病）",
+       "title": "風濕性與感染性心臟病",
        "count": 4,
        "block": false
       },
@@ -2677,7 +2677,7 @@
        "block": false
       },
       {
-       "title": "靜脈疾病（靜脈曲張、血栓靜脈炎）",
+       "title": "靜脈疾病",
        "count": 1,
        "block": false
       }
@@ -2709,7 +2709,7 @@
      "count": 23,
      "children": [
       {
-       "title": "溶血性貧血（含海洋性貧血、鐮狀細胞貧血）",
+       "title": "溶血性貧血",
        "count": 8,
        "block": false
       },
@@ -2846,7 +2846,7 @@
        "block": false
       },
       {
-       "title": "感染性肺疾病（肺炎、肺膿瘍）",
+       "title": "感染性肺疾病",
        "count": 9,
        "block": false
       },
@@ -2904,7 +2904,7 @@
      "count": 6,
      "children": [
       {
-       "title": "口腔疾病（先天性畸形、感染、口腔癌）",
+       "title": "口腔疾病",
        "count": 6,
        "block": false
       },
@@ -3004,7 +3004,7 @@
        "block": false
       },
       {
-       "title": "肝腫瘤（良性與惡性）",
+       "title": "肝腫瘤",
        "count": 1,
        "block": false
       }
@@ -3015,7 +3015,7 @@
      "count": 8,
      "children": [
       {
-       "title": "膽道疾病（含阻塞性黃疸）",
+       "title": "膽道疾病",
        "count": 7,
        "block": false
       },
@@ -3362,7 +3362,7 @@
        "block": false
       },
       {
-       "title": "皮膚腫瘤（表皮層與真皮層）",
+       "title": "皮膚腫瘤",
        "count": 0,
        "block": false
       }
@@ -3420,12 +3420,12 @@
        "block": false
       },
       {
-       "title": "腦血管疾病（腦出血、腦梗塞）",
+       "title": "腦血管疾病",
        "count": 3,
        "block": false
       },
       {
-       "title": "顱內外傷（硬腦膜上、下出血）",
+       "title": "顱內外傷",
        "count": 3,
        "block": false
       }
@@ -3452,7 +3452,7 @@
      "count": 15,
      "children": [
       {
-       "title": "神經退化性疾病（阿茲海默症、巴金森氏症等）",
+       "title": "神經退化性疾病",
        "count": 11,
        "block": false
       },
@@ -3558,7 +3558,7 @@
      "count": 23,
      "children": [
       {
-       "title": "藥物動力學參數評估（半衰期、清除率等）",
+       "title": "藥物動力學參數評估",
        "count": 2,
        "block": false
       },
@@ -4641,7 +4641,7 @@
        "block": false
       },
       {
-       "title": "Quinolone（Fluoroquinolone）類",
+       "title": "Quinolone類",
        "count": 2,
        "block": false
       },
@@ -5160,12 +5160,12 @@
      "count": 33,
      "children": [
       {
-       "title": "過敏反應之分類（即發型與遲發型）",
+       "title": "過敏反應之分類",
        "count": 27,
        "block": false
       },
       {
-       "title": "常見過敏性疾病（氣喘、異位性皮膚炎、過敏性休克）",
+       "title": "常見過敏性疾病",
        "count": 6,
        "block": false
       }
@@ -5176,12 +5176,12 @@
      "count": 7,
      "children": [
       {
-       "title": "全身性自體免疫疾病（全身性紅斑性狼瘡、類風濕性關節炎）",
+       "title": "全身性自體免疫疾病",
        "count": 3,
        "block": false
       },
       {
-       "title": "器官特異性自體免疫疾病（葛瑞夫茲氏病、第一型糖尿病、惡性貧血）",
+       "title": "器官特異性自體免疫疾病",
        "count": 4,
        "block": false
       }
@@ -5234,7 +5234,7 @@
        "block": true
       },
       {
-       "title": "兒童及特殊族群（懷孕婦女等）預防接種",
+       "title": "兒童及特殊族群預防接種",
        "count": 23,
        "block": true
       }
@@ -5297,12 +5297,12 @@
      "count": 2,
      "children": [
       {
-       "title": "外毒素引起之疾病（白喉、破傷風、肉毒桿菌中毒）",
+       "title": "外毒素引起之疾病",
        "count": 2,
        "block": false
       },
       {
-       "title": "內毒素相關感染（敗血症、泌尿道感染）",
+       "title": "內毒素相關感染",
        "count": 0,
        "block": false
       }
@@ -5313,7 +5313,7 @@
      "count": 1,
      "children": [
       {
-       "title": "局部與全身性細菌感染（肺炎、腹膜炎）",
+       "title": "局部與全身性細菌感染",
        "count": 1,
        "block": false
       }
@@ -5334,7 +5334,7 @@
      "count": 24,
      "children": [
       {
-       "title": "金黃色葡萄球菌與相關疾病（食物中毒、毒性休克症候群、骨髓炎、蜂窩性組織炎）",
+       "title": "金黃色葡萄球菌與相關疾病",
        "count": 24,
        "block": false
       },
@@ -5350,7 +5350,7 @@
      "count": 21,
      "children": [
       {
-       "title": "A族鏈球菌與相關疾病（猩紅熱、風濕熱、急性腎絲球腎炎、扁桃腺炎）",
+       "title": "A族鏈球菌與相關疾病",
        "count": 14,
        "block": false
       },
@@ -5360,7 +5360,7 @@
        "block": false
       },
       {
-       "title": "鏈球菌分類與通性（Lancefield分類、溶血性）",
+       "title": "鏈球菌分類與通性",
        "count": 3,
        "block": false
       }
@@ -5371,7 +5371,7 @@
      "count": 5,
      "children": [
       {
-       "title": "肺炎鏈球菌與相關疾病（肺炎、細菌性腦膜炎、感染性心內膜炎）",
+       "title": "肺炎鏈球菌與相關疾病",
        "count": 5,
        "block": false
       }
@@ -5403,7 +5403,7 @@
      "count": 14,
      "children": [
       {
-       "title": "結核分枝桿菌與結核病（肺結核、結核性心包炎）",
+       "title": "結核分枝桿菌與結核病",
        "count": 12,
        "block": false
       },
@@ -5715,7 +5715,7 @@
        "block": false
       },
       {
-       "title": "疏螺旋體屬（回歸熱、萊姆病）",
+       "title": "疏螺旋體屬",
        "count": 6,
        "block": false
       },
@@ -5757,7 +5757,7 @@
        "block": false
       },
       {
-       "title": "斑疹傷寒群（流行性、地方性斑疹傷寒）",
+       "title": "斑疹傷寒群",
        "count": 0,
        "block": false
       }
@@ -5937,7 +5937,7 @@
        "block": false
       },
       {
-       "title": "冠狀病毒（含SARS）",
+       "title": "冠狀病毒",
        "count": 0,
        "block": false
       }
@@ -6118,7 +6118,7 @@
      ]
     },
     {
-     "title": "深部性黴菌病（伺機性/全身性感染）",
+     "title": "深部性黴菌病",
      "count": 25,
      "children": [
       {
@@ -6163,12 +6163,12 @@
      "count": 13,
      "children": [
       {
-       "title": "腸道原蟲（痢疾阿米巴、梨形鞭毛蟲、陰道滴蟲）",
+       "title": "腸道原蟲",
        "count": 8,
        "block": false
       },
       {
-       "title": "血液與組織原蟲（弓漿蟲、瘧原蟲、錐蟲、利什曼原蟲）",
+       "title": "血液與組織原蟲",
        "count": 5,
        "block": false
       }
@@ -6179,17 +6179,17 @@
      "count": 17,
      "children": [
       {
-       "title": "線蟲（蟯蟲、鉤蟲等腸道線蟲）",
+       "title": "線蟲",
        "count": 8,
        "block": false
       },
       {
-       "title": "吸蟲（肝吸蟲、血吸蟲、肺吸蟲）",
+       "title": "吸蟲",
        "count": 6,
        "block": false
       },
       {
-       "title": "絛蟲（腸絛蟲與囊尾蚴病）",
+       "title": "絛蟲",
        "count": 3,
        "block": false
       }
@@ -6205,7 +6205,7 @@
        "block": false
       },
       {
-       "title": "病媒節肢動物（蚊、蜱、蝨、蚤）",
+       "title": "病媒節肢動物",
        "count": 4,
        "block": false
       }
@@ -8695,7 +8695,7 @@
        "block": false
       },
       {
-       "title": "老年人常見健康問題與護理（譫妄、用藥安全）",
+       "title": "老年人常見健康問題與護理",
        "count": 5,
        "block": false
       }
@@ -8769,22 +8769,22 @@
      "count": 57,
      "children": [
       {
-       "title": "第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）",
+       "title": "第三型過敏反應",
        "count": 36,
        "block": true
       },
       {
-       "title": "第一型過敏反應（過敏性休克、異位性過敏）",
+       "title": "第一型過敏反應",
        "count": 14,
        "block": false
       },
       {
-       "title": "第二型過敏反應（溶血性輸血反應、自體免疫疾病）",
+       "title": "第二型過敏反應",
        "count": 5,
        "block": false
       },
       {
-       "title": "第四型過敏反應（接觸性皮膚炎、肉芽腫）",
+       "title": "第四型過敏反應",
        "count": 2,
        "block": false
       }
@@ -8795,7 +8795,7 @@
      "count": 26,
      "children": [
       {
-       "title": "繼發性免疫缺陷症（人類免疫缺乏病毒感染）",
+       "title": "繼發性免疫缺陷症",
        "count": 26,
        "block": false
       },
@@ -8863,7 +8863,7 @@
        "block": false
       },
       {
-       "title": "一級與二級預防（早期發現與篩檢）",
+       "title": "一級與二級預防",
        "count": 4,
        "block": false
       }
@@ -8910,7 +8910,7 @@
        "block": true
       },
       {
-       "title": "常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）",
+       "title": "常見腫瘤急症",
        "count": 16,
        "block": true
       },
@@ -8952,12 +8952,12 @@
      "count": 77,
      "children": [
       {
-       "title": "電解質不平衡（鈉、鉀、鈣、鎂、磷）",
+       "title": "電解質不平衡",
        "count": 42,
        "block": true
       },
       {
-       "title": "體液容積不平衡（容積缺失、容積過量）",
+       "title": "體液容積不平衡",
        "count": 27,
        "block": true
       },
@@ -9041,22 +9041,22 @@
      "count": 42,
      "children": [
       {
-       "title": "病媒傳染疾病（登革熱等）",
+       "title": "病媒傳染疾病",
        "count": 13,
        "block": false
       },
       {
-       "title": "呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）",
+       "title": "呼吸道傳染病",
        "count": 12,
        "block": false
       },
       {
-       "title": "人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）",
+       "title": "人畜共通與其他傳染病",
        "count": 10,
        "block": false
       },
       {
-       "title": "腸道傳染病（痢疾、霍亂、傷寒）",
+       "title": "腸道傳染病",
        "count": 7,
        "block": false
       }
@@ -9098,7 +9098,7 @@
        "block": false
       },
       {
-       "title": "常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）",
+       "title": "常見急症處置",
        "count": 82,
        "block": true
       },
@@ -9177,7 +9177,7 @@
      "count": 31,
      "children": [
       {
-       "title": "食道癌與食道其他疾病（憩室、弛緩不能、裂孔疝氣）",
+       "title": "食道癌與食道其他疾病",
        "count": 13,
        "block": false
       },
@@ -9219,7 +9219,7 @@
      "count": 57,
      "children": [
       {
-       "title": "血管障礙性與機械障礙性腸道疾病（缺血性疾病、腸阻塞、腸套疊、痔瘡）",
+       "title": "血管障礙性與機械障礙性腸道疾病",
        "count": 14,
        "block": false
       },
@@ -9229,7 +9229,7 @@
        "block": true
       },
       {
-       "title": "腸道感染與發炎性腸道疾病（含闌尾炎、腹膜炎）",
+       "title": "腸道感染與發炎性腸道疾病",
        "count": 18,
        "block": true
       }
@@ -9293,12 +9293,12 @@
      "count": 39,
      "children": [
       {
-       "title": "腦下垂體後葉疾病（尿崩症、抗利尿激素分泌不當症候群）",
+       "title": "腦下垂體後葉疾病",
        "count": 24,
        "block": false
       },
       {
-       "title": "腦下垂體前葉疾病（機能亢進、機能低下）",
+       "title": "腦下垂體前葉疾病",
        "count": 15,
        "block": false
       }
@@ -9330,7 +9330,7 @@
      "count": 30,
      "children": [
       {
-       "title": "腎上腺皮質功能亢進（庫欣氏症候群、多醛固酮症）",
+       "title": "腎上腺皮質功能亢進",
        "count": 15,
        "block": false
       },
@@ -9414,7 +9414,7 @@
      "count": 44,
      "children": [
       {
-       "title": "慢性阻塞性肺病（慢性支氣管炎、肺氣腫）",
+       "title": "慢性阻塞性肺病",
        "count": 28,
        "block": true
       },
@@ -9534,17 +9534,17 @@
        "block": true
       },
       {
-       "title": "腎臟免疫性疾病（腎絲球腎炎、腎病症候群）",
+       "title": "腎臟免疫性疾病",
        "count": 18,
        "block": true
       },
       {
-       "title": "腎臟感染性疾病（腎盂腎炎、腎結核）",
+       "title": "腎臟感染性疾病",
        "count": 6,
        "block": false
       },
       {
-       "title": "腎臟先天性與退化性疾病（多囊性腎病、腎硬化症、糖尿病腎病變）",
+       "title": "腎臟先天性與退化性疾病",
        "count": 4,
        "block": false
       }
@@ -9555,17 +9555,17 @@
      "count": 77,
      "children": [
       {
-       "title": "泌尿道阻塞（尿石症、腎盂積水）",
+       "title": "泌尿道阻塞",
        "count": 27,
        "block": true
       },
       {
-       "title": "泌尿道感染（尿道炎、膀胱炎）",
+       "title": "泌尿道感染",
        "count": 14,
        "block": false
       },
       {
-       "title": "泌尿系統腫瘤（腎細胞癌、膀胱癌）",
+       "title": "泌尿系統腫瘤",
        "count": 17,
        "block": true
       },
@@ -9607,7 +9607,7 @@
      "count": 3,
      "children": [
       {
-       "title": "女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等）",
+       "title": "女性生殖系統惡性腫瘤",
        "count": 2,
        "block": false
       },
@@ -9633,17 +9633,17 @@
      "count": 6,
      "children": [
       {
-       "title": "男性生殖系統惡性腫瘤（前列腺癌、睪丸癌、陰莖癌）",
+       "title": "男性生殖系統惡性腫瘤",
        "count": 4,
        "block": false
       },
       {
-       "title": "感染性疾病（睪丸炎、副睪丸炎、攝護腺炎）",
+       "title": "感染性疾病",
        "count": 0,
        "block": false
       },
       {
-       "title": "良性前列腺肥大與其他男性生殖器疾病（包莖、精索扭轉、精索靜脈曲張）",
+       "title": "良性前列腺肥大與其他男性生殖器疾病",
        "count": 2,
        "block": false
       }
@@ -9654,7 +9654,7 @@
      "count": 1,
      "children": [
       {
-       "title": "常見性傳染疾病（梅毒、淋病、生殖器疱疹、尖型濕疣等）",
+       "title": "常見性傳染疾病",
        "count": 1,
        "block": false
       },
@@ -9723,12 +9723,12 @@
      "count": 27,
      "children": [
       {
-       "title": "感染性皮膚疾病（細菌、病毒、黴菌、寄生蟲感染）",
+       "title": "感染性皮膚疾病",
        "count": 22,
        "block": false
       },
       {
-       "title": "皮膚炎（分泌性、過敏性、非感染發炎性皮膚疾病）",
+       "title": "皮膚炎",
        "count": 5,
        "block": false
       }
@@ -9871,7 +9871,7 @@
      "count": 53,
      "children": [
       {
-       "title": "靜脈及淋巴疾病（靜脈栓塞、靜脈曲張、淋巴水腫）",
+       "title": "靜脈及淋巴疾病",
        "count": 29,
        "block": true
       },
@@ -9881,7 +9881,7 @@
        "block": true
       },
       {
-       "title": "周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病）",
+       "title": "周邊動脈血管疾病",
        "count": 6,
        "block": false
       }
@@ -9929,7 +9929,7 @@
      "count": 26,
      "children": [
       {
-       "title": "貧血（缺鐵性、惡性、鐮刀型、海洋性、再生不良性）",
+       "title": "貧血",
        "count": 20,
        "block": false
       },
@@ -9950,7 +9950,7 @@
        "block": false
       },
       {
-       "title": "惡性淋巴瘤（何杰金氏病、非何杰金氏淋巴瘤）",
+       "title": "惡性淋巴瘤",
        "count": 10,
        "block": false
       },
@@ -9966,7 +9966,7 @@
      "count": 17,
      "children": [
       {
-       "title": "遺傳性與後天性凝血疾病（血友病、瀰漫性血管內凝血）",
+       "title": "遺傳性與後天性凝血疾病",
        "count": 8,
        "block": false
       },
@@ -10199,12 +10199,12 @@
      "count": 59,
      "children": [
       {
-       "title": "感染及發炎性疾病（骨髓炎、關節炎、類風濕性關節炎、痛風）",
+       "title": "感染及發炎性疾病",
        "count": 35,
        "block": true
       },
       {
-       "title": "器質性病變（骨質疏鬆症、佩吉特氏病）",
+       "title": "器質性病變",
        "count": 19,
        "block": true
       },
@@ -10261,7 +10261,7 @@
        "block": false
       },
       {
-       "title": "視網膜病變（視網膜剝離、糖尿病視網膜病變、黃斑部病變）",
+       "title": "視網膜病變",
        "count": 10,
        "block": false
       },
@@ -10282,12 +10282,12 @@
      "count": 26,
      "children": [
       {
-       "title": "外耳與中耳疾病（外耳炎、中耳炎、耳硬化症）",
+       "title": "外耳與中耳疾病",
        "count": 8,
        "block": false
       },
       {
-       "title": "內耳疾病（動暈症、美尼爾氏症、聽神經瘤）",
+       "title": "內耳疾病",
        "count": 10,
        "block": false
       },
@@ -10303,12 +10303,12 @@
      "count": 21,
      "children": [
       {
-       "title": "鼻部外傷與構造異常（鼻出血、鼻骨折、鼻中隔彎曲、鼻息肉）",
+       "title": "鼻部外傷與構造異常",
        "count": 2,
        "block": false
       },
       {
-       "title": "鼻部感染性疾病（鼻炎、鼻竇炎）與鼻咽癌",
+       "title": "鼻部感染性疾病與鼻咽癌",
        "count": 19,
        "block": false
       }
@@ -10550,7 +10550,7 @@
      "count": 14,
      "children": [
       {
-       "title": "妊娠徵象與症狀（主觀性、客觀性、診斷性）",
+       "title": "妊娠徵象與症狀",
        "count": 3,
        "block": false
       },
@@ -10576,12 +10576,12 @@
      "count": 20,
      "children": [
       {
-       "title": "產前實驗室檢查（血液、尿液）",
+       "title": "產前實驗室檢查",
        "count": 10,
        "block": false
       },
       {
-       "title": "產前檢查內容（視診、觸診、聽診與胎心音、骨盆檢查）",
+       "title": "產前檢查內容",
        "count": 7,
        "block": false
       },
@@ -10767,12 +10767,12 @@
      "count": 7,
      "children": [
       {
-       "title": "第二及第三妊娠期不適（心灼熱感、下肢水腫、靜脈曲張、痔瘡、便秘、背痛、小腿抽痛、眩暈與昏厥、呼吸短促、腹股溝疼痛、腕隧道症候群）",
+       "title": "第二及第三妊娠期不適",
        "count": 5,
        "block": false
       },
       {
-       "title": "第一妊娠期不適（噁心嘔吐、鼻塞流鼻血、頻尿尿急、乳房壓痛、陰道分泌物增加）",
+       "title": "第一妊娠期不適",
        "count": 2,
        "block": false
       }
@@ -10814,7 +10814,7 @@
      "count": 25,
      "children": [
       {
-       "title": "熱量與營養素需求（蛋白質、脂肪、碳水化合物、礦物質、維生素）",
+       "title": "熱量與營養素需求",
        "count": 14,
        "block": false
       },
@@ -10893,12 +10893,12 @@
      "count": 18,
      "children": [
       {
-       "title": "產道（骨性骨盆構造、假骨盆與真骨盆、利於分娩的骨盆類型）",
+       "title": "產道",
        "count": 1,
        "block": false
       },
       {
-       "title": "娩出物（胎頭、胎勢、胎兒軸位、先露部位、胎產式、胎位）",
+       "title": "娩出物",
        "count": 11,
        "block": false
       },
@@ -10908,7 +10908,7 @@
        "block": false
       },
       {
-       "title": "分娩力量（子宮收縮力、子宮收縮與陣痛的名稱、腹壓）",
+       "title": "分娩力量",
        "count": 4,
        "block": false
       },
@@ -10940,7 +10940,7 @@
      "count": 10,
      "children": [
       {
-       "title": "產兆（假陣痛、腹輕感、現血、子宮頸變化、胎膜破裂、體重減輕）",
+       "title": "產兆",
        "count": 9,
        "block": false
       },
@@ -10987,12 +10987,12 @@
      "count": 56,
      "children": [
       {
-       "title": "胎兒的評估（胎心率評估、胎心率基準線與變異性、子宮收縮與胎心率變化）",
+       "title": "胎兒的評估",
        "count": 31,
        "block": true
       },
       {
-       "title": "產程進展的評估（陰道檢查、宮縮的評估）",
+       "title": "產程進展的評估",
        "count": 20,
        "block": true
       },
@@ -11034,7 +11034,7 @@
        "block": false
       },
       {
-       "title": "產科麻醉（全身麻醉、區域性麻醉）",
+       "title": "產科麻醉",
        "count": 11,
        "block": false
       },
@@ -11049,7 +11049,7 @@
        "block": false
       },
       {
-       "title": "全身性用藥（鎮靜劑、精神安定劑、麻醉性鎮痛劑及其拮抗劑）",
+       "title": "全身性用藥",
        "count": 2,
        "block": false
       }
@@ -11122,7 +11122,7 @@
      "count": 117,
      "children": [
       {
-       "title": "餵奶（不同階段的母乳、母乳哺餵、母乳哺餵常見問題及處理、母乳哺餵禁忌、配方奶）",
+       "title": "餵奶",
        "count": 47,
        "block": true
       },
@@ -11178,7 +11178,7 @@
        "block": false
       },
       {
-       "title": "產後心理轉變過程（接受期、掌握期、放手期）",
+       "title": "產後心理轉變過程",
        "count": 9,
        "block": false
       },
@@ -11303,12 +11303,12 @@
      "count": 28,
      "children": [
       {
-       "title": "新生兒餵食（營養需要、餵食種類）",
+       "title": "新生兒餵食",
        "count": 11,
        "block": false
       },
       {
-       "title": "父母的衛教（沐浴、皮膚護理、衣物、姿勢、抱持法）",
+       "title": "父母的衛教",
        "count": 9,
        "block": false
       },
@@ -11386,7 +11386,7 @@
        "block": false
       },
       {
-       "title": "陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
+       "title": "陰道感染與TORCH",
        "count": 13,
        "block": false
       },
@@ -11401,12 +11401,12 @@
        "block": false
       },
       {
-       "title": "性病（梅毒、淋病、後天免疫缺乏症候群）",
+       "title": "性病",
        "count": 5,
        "block": false
       },
       {
-       "title": "甲狀腺機能異常（低下、亢進）",
+       "title": "甲狀腺機能異常",
        "count": 1,
        "block": false
       }
@@ -11417,12 +11417,12 @@
      "count": 20,
      "children": [
       {
-       "title": "第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
+       "title": "第三妊娠期異常出血",
        "count": 10,
        "block": false
       },
       {
-       "title": "第一、二妊娠期異常出血（流產、子宮外孕、水泡狀胎塊、滋養層細胞腫瘤、子宮頸閉鎖不全）",
+       "title": "第一、二妊娠期異常出血",
        "count": 9,
        "block": false
       },
@@ -11658,7 +11658,7 @@
      "count": 23,
      "children": [
       {
-       "title": "引產適應症與方法（羊膜切開術、催產素引產、前列腺素引產）",
+       "title": "引產適應症與方法",
        "count": 16,
        "block": false
       },
@@ -11736,7 +11736,7 @@
        "block": false
       },
       {
-       "title": "席漢氏症候群（Sheehan's syndrome）",
+       "title": "席漢氏症候群",
        "count": 1,
        "block": false
       },
@@ -11903,7 +11903,7 @@
        "block": false
       },
       {
-       "title": "其他女陰疾病（老年性女陰變化、藥物過敏性女陰炎、巴氏腺炎）",
+       "title": "其他女陰疾病",
        "count": 0,
        "block": false
       }
@@ -11961,7 +11961,7 @@
        "block": false
       },
       {
-       "title": "良性子宮頸疾病（子宮頸炎、子宮頸糜爛及子宮頸外翻）",
+       "title": "良性子宮頸疾病",
        "count": 1,
        "block": false
       }
@@ -11972,7 +11972,7 @@
      "count": 17,
      "children": [
       {
-       "title": "其他子宮方面的問題（子宮脫垂、子宮移位）",
+       "title": "其他子宮方面的問題",
        "count": 6,
        "block": false
       },
@@ -12234,7 +12234,7 @@
        "block": false
       },
       {
-       "title": "兒童發展之特殊問題(如唐氏症)",
+       "title": "兒童發展之特殊問題",
        "count": 4,
        "block": false
       }
@@ -12287,7 +12287,7 @@
      "count": 42,
      "children": [
       {
-       "title": "新生兒評估(初期、過渡期、身體各系統、妊娠週數、行為評估)",
+       "title": "新生兒評估",
        "count": 35,
        "block": true
       },
@@ -12324,12 +12324,12 @@
      "count": 23,
      "children": [
       {
-       "title": "生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)",
+       "title": "生產損傷",
        "count": 6,
        "block": false
       },
       {
-       "title": "新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)",
+       "title": "新生兒感染",
        "count": 9,
        "block": false
       },
@@ -12355,7 +12355,7 @@
        "block": false
       },
       {
-       "title": "篩檢之疾病種類(苯酮尿症、半乳糖血症、高胱胺酸尿症等)",
+       "title": "篩檢之疾病種類",
        "count": 17,
        "block": false
       }
@@ -12408,7 +12408,7 @@
      "count": 51,
      "children": [
       {
-       "title": "早產兒常見問題與處置(呼吸窘迫症候群、呼吸暫停、開放性動脈導管、腦室內出血、壞死性腸炎、視網膜病變)",
+       "title": "早產兒常見問題與處置",
        "count": 24,
        "block": true
       },
@@ -12481,7 +12481,7 @@
      "count": 19,
      "children": [
       {
-       "title": "住院兒童常見的壓力源(分離焦慮、失去控制力、疼痛、未知或陌生的事件、害怕)",
+       "title": "住院兒童常見的壓力源",
        "count": 9,
        "block": false
       },
@@ -12497,7 +12497,7 @@
      "count": 13,
      "children": [
       {
-       "title": "促進兒童因應住院壓力的方法(建立信任關係、溝通技巧、治療性遊戲)",
+       "title": "促進兒童因應住院壓力的方法",
        "count": 10,
        "block": false
       },
@@ -12513,7 +12513,7 @@
      "count": 36,
      "children": [
       {
-       "title": "入院護理(評估、身體評估、環境介紹)",
+       "title": "入院護理",
        "count": 7,
        "block": false
       },
@@ -12539,7 +12539,7 @@
      "count": 9,
      "children": [
       {
-       "title": "兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論)",
+       "title": "兒童死亡概念的發展",
        "count": 4,
        "block": false
       },
@@ -12560,7 +12560,7 @@
      "count": 6,
      "children": [
       {
-       "title": "兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應)",
+       "title": "兒童對瀕死的反應",
        "count": 6,
        "block": false
       },
@@ -12633,7 +12633,7 @@
      "count": 53,
      "children": [
       {
-       "title": "出疹性病毒感染(麻疹、德國麻疹、嬰兒玫瑰疹、水痘、傳染性紅斑)",
+       "title": "出疹性病毒感染",
        "count": 18,
        "block": true
       },
@@ -12648,7 +12648,7 @@
        "block": false
       },
       {
-       "title": "其他病毒感染(腮腺炎、脊髓灰白質炎、日本腦炎、巨細胞病毒感染)",
+       "title": "其他病毒感染",
        "count": 7,
        "block": false
       }
@@ -12801,7 +12801,7 @@
      "count": 13,
      "children": [
       {
-       "title": "心臟構造與傳導系統、出生後心臟血管系統的改變",
+       "title": "心臟構造與出生後循環改變",
        "count": 7,
        "block": false
       },
@@ -12822,12 +12822,12 @@
        "block": true
       },
       {
-       "title": "發紺型心臟缺損(法洛氏四重畸形、三尖瓣閉鎖、大血管轉位、動脈幹)",
+       "title": "發紺型心臟缺損",
        "count": 15,
        "block": true
       },
       {
-       "title": "非發紺型心臟缺損(心房中隔缺損、心室中隔缺損、開放性動脈導管、瓣膜狹窄)",
+       "title": "非發紺型心臟缺損",
        "count": 13,
        "block": false
       }
@@ -12864,7 +12864,7 @@
      "count": 4,
      "children": [
       {
-       "title": "評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
+       "title": "評估與檢查",
        "count": 2,
        "block": false
       },
@@ -12959,7 +12959,7 @@
        "block": false
       },
       {
-       "title": "評估與檢查、常見技術(鼻胃管插入、灌腸、人工肛門造瘻護理)",
+       "title": "評估與檢查、常見技術",
        "count": 5,
        "block": false
       }
@@ -13085,12 +13085,12 @@
        "block": false
       },
       {
-       "title": "先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
+       "title": "先天性尿道缺陷",
        "count": 9,
        "block": false
       },
       {
-       "title": "腎衰竭(急性腎損傷、慢性腎衰竭)",
+       "title": "腎衰竭",
        "count": 5,
        "block": false
       }
@@ -13111,12 +13111,12 @@
      "count": 8,
      "children": [
       {
-       "title": "解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
+       "title": "解剖生理特徵",
        "count": 0,
        "block": false
       },
       {
-       "title": "評估與檢查(意識程度、生命徵象、特殊測試)",
+       "title": "評估與檢查",
        "count": 8,
        "block": false
       }
@@ -13189,12 +13189,12 @@
        "block": false
       },
       {
-       "title": "過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
+       "title": "過敏反應",
        "count": 0,
        "block": false
       },
       {
-       "title": "免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
+       "title": "免疫功能缺失疾病",
        "count": 0,
        "block": false
       }
@@ -13205,27 +13205,27 @@
      "count": 30,
      "children": [
       {
-       "title": "骨折、脫位與骨骼炎症(骨髓炎、化膿性關節炎)",
+       "title": "骨折、脫位與骨骼炎症",
        "count": 8,
        "block": false
       },
       {
-       "title": "先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
+       "title": "先天性骨骼結構異常",
        "count": 9,
        "block": false
       },
       {
-       "title": "神經肌肉疾病(重症肌無力、肌肉失養症、肌肉炎症/皮肌炎)",
+       "title": "神經肌肉疾病",
        "count": 7,
        "block": false
       },
       {
-       "title": "脊柱異常彎曲(脊柱側彎、前彎及後彎)",
+       "title": "脊柱異常彎曲",
        "count": 3,
        "block": false
       },
       {
-       "title": "其他常見問題(扁平足、兒童特發性關節炎、生長痛)",
+       "title": "其他常見問題",
        "count": 3,
        "block": false
       },
@@ -13278,7 +13278,7 @@
      "count": 46,
      "children": [
       {
-       "title": "腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
+       "title": "腎上腺、性腺與胰島素分泌異常",
        "count": 21,
        "block": true
       },
@@ -13293,7 +13293,7 @@
        "block": false
       },
       {
-       "title": "腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
+       "title": "腦下腺分泌異常",
        "count": 2,
        "block": false
       },
@@ -13309,7 +13309,7 @@
      "count": 9,
      "children": [
       {
-       "title": "慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
+       "title": "慢性疾病兒童照護的趨勢",
        "count": 4,
        "block": false
       },
@@ -13356,7 +13356,7 @@
      "count": 34,
      "children": [
       {
-       "title": "中毒(水楊酸、乙醯胺基酚、鐵劑、腐蝕性物質、碳氫化合物、鉛中毒)",
+       "title": "中毒",
        "count": 15,
        "block": false
       },
@@ -13512,7 +13512,7 @@
        "block": false
       },
       {
-       "title": "醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
+       "title": "醫療與護理處置",
        "count": 15,
        "block": false
       },
@@ -13554,7 +13554,7 @@
      "count": 9,
      "children": [
       {
-       "title": "症狀處置(疼痛、感染、出血)",
+       "title": "症狀處置",
        "count": 9,
        "block": false
       }
@@ -13981,7 +13981,7 @@
        "block": false
       },
       {
-       "title": "建立治療性人際關係的要素與護理師應具備的特質",
+       "title": "治療性人際關係與護理師特質",
        "count": 12,
        "block": false
       },
@@ -14106,7 +14106,7 @@
        "block": false
       },
       {
-       "title": "抗焦慮藥物及鎮靜安眠藥物：BZD類與非BZD類",
+       "title": "抗焦慮與鎮靜安眠藥物",
        "count": 7,
        "block": false
       }
@@ -14227,7 +14227,7 @@
        "block": false
       },
       {
-       "title": "常見技巧：系統減敏感法、代幣制度、肯定訓練、社交技巧訓練",
+       "title": "常見行為治療技巧",
        "count": 7,
        "block": false
       },
@@ -14284,7 +14284,7 @@
        "block": false
       },
       {
-       "title": "治療型態：心理演劇、娛樂團體、職能治療團體、懷舊團體",
+       "title": "團體治療型態",
        "count": 5,
        "block": false
       },
@@ -14515,7 +14515,7 @@
      "count": 63,
      "children": [
       {
-       "title": "躁症病人護理措施：環境安全、生理需求、活動安排",
+       "title": "躁症病人護理措施",
        "count": 15,
        "block": true
       },
@@ -14530,7 +14530,7 @@
        "block": true
       },
       {
-       "title": "鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
+       "title": "鬱症病人護理措施",
        "count": 11,
        "block": false
       }
@@ -14673,7 +14673,7 @@
        "block": false
       },
       {
-       "title": "轉化症（功能性神經症狀障礙症）",
+       "title": "轉化症",
        "count": 4,
        "block": false
       },
@@ -15194,7 +15194,7 @@
        "block": false
       },
       {
-       "title": "特殊照護體系（安寧緩和、成癮防治、口腔健康照護）",
+       "title": "特殊照護體系",
        "count": 2,
        "block": false
       },
@@ -15336,17 +15336,17 @@
      "count": 26,
      "children": [
       {
-       "title": "分析流行病學（前瞻法、回溯法、橫斷法、生態研究法）",
+       "title": "分析流行病學",
        "count": 17,
        "block": false
       },
       {
-       "title": "描述流行病學（人、時、地）",
+       "title": "描述流行病學",
        "count": 8,
        "block": false
       },
       {
-       "title": "實驗流行病學（臨床試驗法、社區試驗法）",
+       "title": "實驗流行病學",
        "count": 1,
        "block": false
       }
@@ -15420,7 +15420,7 @@
        "block": false
       },
       {
-       "title": "標準化比率（直接標準法、間接標準法）",
+       "title": "標準化比率",
        "count": 2,
        "block": false
       }
@@ -15541,7 +15541,7 @@
        "block": true
       },
       {
-       "title": "學習範圍（認知、情意、技能的學習）",
+       "title": "學習範圍",
        "count": 3,
        "block": false
       }
@@ -15600,12 +15600,12 @@
        "block": true
       },
       {
-       "title": "整體性社區健康評估方法（擋風玻璃式調查、重要人物訪談、參與式觀察等）",
+       "title": "整體性社區健康評估方法",
        "count": 14,
        "block": false
       },
       {
-       "title": "特定社區健康議題評估方法（焦點團體訪談、德爾菲法、影像發聲法）",
+       "title": "特定社區健康議題評估方法",
        "count": 2,
        "block": false
       }
@@ -15616,7 +15616,7 @@
      "count": 15,
      "children": [
       {
-       "title": "護理過程步驟（評估、問題確立、計畫、執行、評值）",
+       "title": "護理過程步驟",
        "count": 15,
        "block": false
       },
@@ -15695,12 +15695,12 @@
      "count": 37,
      "children": [
       {
-       "title": "家庭評估需收集的資料（結構、發展、功能、壓力與資源）",
+       "title": "家庭評估需收集的資料",
        "count": 29,
        "block": false
       },
       {
-       "title": "家庭功能評估工具（PRACTICE、APGAR、FAMLIS、SCREEEM）",
+       "title": "家庭功能評估工具",
        "count": 7,
        "block": false
       },
@@ -15726,7 +15726,7 @@
        "block": false
       },
       {
-       "title": "家庭訪視（目的、流程與家庭賦權）",
+       "title": "家庭訪視",
        "count": 8,
        "block": false
       }
@@ -15837,7 +15837,7 @@
      "count": 22,
      "children": [
       {
-       "title": "常見健康問題（肥胖、視力、聽力、口腔保健）",
+       "title": "常見健康問題",
        "count": 10,
        "block": false
       },
@@ -15999,7 +15999,7 @@
        "block": false
       },
       {
-       "title": "慢性呼吸道疾病（氣喘與COPD）",
+       "title": "慢性呼吸道疾病",
        "count": 2,
        "block": false
       },
@@ -16041,12 +16041,12 @@
      "count": 3,
      "children": [
       {
-       "title": "身體功能評估（ADLs、IADLs、修正版柯氏量表）",
+       "title": "身體功能評估",
        "count": 2,
        "block": false
       },
       {
-       "title": "其他長期照護相關評估工具（多元評估量表、衰弱評估量表）",
+       "title": "其他長期照護相關評估工具",
        "count": 1,
        "block": false
       },
@@ -16067,7 +16067,7 @@
        "block": false
       },
       {
-       "title": "長期照護的現況與發展（先進國家與臺灣）",
+       "title": "長期照護的現況與發展",
        "count": 3,
        "block": false
       }
@@ -16078,12 +16078,12 @@
      "count": 23,
      "children": [
       {
-       "title": "機構住宿式照顧類型（護理之家等）",
+       "title": "機構住宿式照顧類型",
        "count": 10,
        "block": false
       },
       {
-       "title": "社區式照顧類型（日間照護等）",
+       "title": "社區式照顧類型",
        "count": 7,
        "block": false
       },
@@ -16301,7 +16301,7 @@
        "block": false
       },
       {
-       "title": "健康促進學校（三大動力、三大內容）",
+       "title": "健康促進學校",
        "count": 2,
        "block": false
       }
@@ -16392,7 +16392,7 @@
      "count": 13,
      "children": [
       {
-       "title": "職業病（定義、種類與預防）",
+       "title": "職業病",
        "count": 8,
        "block": false
       },
@@ -16413,12 +16413,12 @@
        "block": false
       },
       {
-       "title": "健康照護與工作現場訪視（物理性、化學性、生物性、人因、心理危害因子）",
+       "title": "健康照護與工作現場訪視",
        "count": 13,
        "block": false
       },
       {
-       "title": "健康管理活動（職業傷病追蹤、慢性病防治、特殊族群管理）",
+       "title": "健康管理活動",
        "count": 7,
        "block": false
       },
@@ -16471,12 +16471,12 @@
        "block": false
       },
       {
-       "title": "傳染病之發生與傳播（潛伏期、傳染期、帶原者）",
+       "title": "傳染病之發生與傳播",
        "count": 10,
        "block": false
       },
       {
-       "title": "致病的三角模式（病原體、宿主、環境）",
+       "title": "致病的三角模式",
        "count": 7,
        "block": false
       }
@@ -16498,17 +16498,17 @@
      "count": 47,
      "children": [
       {
-       "title": "慢性及性傳染病（結核病、B型肝炎、梅毒、淋病、後天免疫缺乏症候群、麻疹）",
+       "title": "慢性及性傳染病",
        "count": 17,
        "block": true
       },
       {
-       "title": "病媒傳染病（登革熱、日本腦炎、狂犬病、漢他病毒症候群、茲卡病毒感染症）",
+       "title": "病媒傳染病",
        "count": 19,
        "block": true
       },
       {
-       "title": "呼吸道及新興傳染病（流感、新型A型流感、SARS、MERS、COVID-19）",
+       "title": "呼吸道及新興傳染病",
        "count": 11,
        "block": false
       }
@@ -16598,12 +16598,12 @@
        "block": false
       },
       {
-       "title": "氣候變遷對健康可能的影響（熱危害、傳染性疾病、空氣污染）",
+       "title": "氣候變遷對健康可能的影響",
        "count": 5,
        "block": false
       },
       {
-       "title": "氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
+       "title": "氣候變遷下社區的挑戰",
        "count": 0,
        "block": false
       },

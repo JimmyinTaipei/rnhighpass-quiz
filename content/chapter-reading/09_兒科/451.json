@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 451,
-  "version": 4,
-  "revision": "rev-451-4",
+  "version": 5,
+  "revision": "rev-451-5",
   "status": "approved",
   "sections": [
     {
@@ -40,8 +40,8 @@
       "key": "t-8083",
       "parent": "t-6291",
       "order": 2,
-      "natural_key": "兒童消化系統之解剖生理與評估>評估與檢查、常見技術(鼻胃管插入、灌腸、人工肛門造瘻護理)",
-      "title": "評估與檢查、常見技術(鼻胃管插入、灌腸、人工肛門造瘻護理)",
+      "natural_key": "兒童消化系統之解剖生理與評估>評估與檢查、常見技術",
+      "title": "評估與檢查、常見技術",
       "coverage": "primary",
       "items": [
         {
@@ -443,7 +443,7 @@
     }
   ],
   "intro": "451/intro.md",
-  "sourceDigest": "2cfacffade4c521fb877eb7408a7d78e1670df7bbc06ac89b6ec64850e7b00ef",
+  "sourceDigest": "d2d66b9819086d3c2fd2d1f8498a234a67c93b2ad3824399d8fc9058c3beeddd",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

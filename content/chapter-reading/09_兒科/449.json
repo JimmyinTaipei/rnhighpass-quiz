@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 449,
-  "version": 5,
-  "revision": "rev-449-5",
+  "version": 6,
+  "revision": "rev-449-6",
   "status": "approved",
   "sections": [
     {
@@ -21,8 +21,8 @@
       "key": "t-8065",
       "parent": "t-6283",
       "order": 1,
-      "natural_key": "兒童循環系統之解剖生理與評估>心臟構造與傳導系統、出生後心臟血管系統的改變",
-      "title": "心臟構造與傳導系統、出生後心臟血管系統的改變",
+      "natural_key": "兒童循環系統之解剖生理與評估>心臟構造與出生後循環改變",
+      "title": "心臟構造與出生後循環改變",
       "coverage": "primary",
       "items": [
         {
@@ -150,8 +150,8 @@
       "key": "t-8068",
       "parent": "t-6284",
       "order": 2,
-      "natural_key": "先天性心臟病>發紺型心臟缺損(法洛氏四重畸形、三尖瓣閉鎖、大血管轉位、動脈幹)",
-      "title": "發紺型心臟缺損(法洛氏四重畸形、三尖瓣閉鎖、大血管轉位、動脈幹)",
+      "natural_key": "先天性心臟病>發紺型心臟缺損",
+      "title": "發紺型心臟缺損",
       "coverage": "primary",
       "items": [
         {
@@ -194,8 +194,8 @@
       "key": "t-8069",
       "parent": "t-6284",
       "order": 1,
-      "natural_key": "先天性心臟病>非發紺型心臟缺損(心房中隔缺損、心室中隔缺損、開放性動脈導管、瓣膜狹窄)",
-      "title": "非發紺型心臟缺損(心房中隔缺損、心室中隔缺損、開放性動脈導管、瓣膜狹窄)",
+      "natural_key": "先天性心臟病>非發紺型心臟缺損",
+      "title": "非發紺型心臟缺損",
       "coverage": "primary",
       "items": [
         {
@@ -312,7 +312,7 @@
     }
   ],
   "intro": "449/intro.md",
-  "sourceDigest": "19bf9963a32764bb4b02c60073750ea7fd575acd4e1ce1a2003b87adc2dbac95",
+  "sourceDigest": "052b9097dcf6e690611343ef4f463a18e935867364a906a6ae3ae7cffdde2c32",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

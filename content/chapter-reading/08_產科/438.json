@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 438,
-  "version": 6,
-  "revision": "rev-438-6",
+  "version": 7,
+  "revision": "rev-438-7",
   "status": "approved",
   "intro": "438/intro.md",
   "sections": [
@@ -595,8 +595,8 @@
       "key": "t-7922",
       "parent": "t-6230",
       "order": 1,
-      "natural_key": "引產與產科手術處置>引產適應症與方法（羊膜切開術、催產素引產、前列腺素引產）",
-      "title": "引產適應症與方法（羊膜切開術、催產素引產、前列腺素引產）",
+      "natural_key": "引產與產科手術處置>引產適應症與方法",
+      "title": "引產適應症與方法",
       "coverage": "primary",
       "items": [
         {
@@ -700,7 +700,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "106fd580b77a489ea1bddd64fa0bfb1fe0a2c9efa83fd76d176c4cf278b0c446",
+  "sourceDigest": "5b4fa60dd13ef9dbb15c02ca951a1f6fd9544ab56474e78a22cc5c546d1a0465",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

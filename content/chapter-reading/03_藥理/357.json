@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 357,
-  "version": 3,
-  "revision": "rev-357-3",
+  "version": 4,
+  "revision": "rev-357-4",
   "status": "approved",
   "intro": "357/intro.md",
   "sections": [
@@ -222,8 +222,8 @@
       "key": "t-6914",
       "parent": "t-5855",
       "order": 1,
-      "natural_key": "藥物動力學>藥物動力學參數評估（半衰期、清除率等）",
-      "title": "藥物動力學參數評估（半衰期、清除率等）",
+      "natural_key": "藥物動力學>藥物動力學參數評估",
+      "title": "藥物動力學參數評估",
       "coverage": "primary",
       "items": [
         {
@@ -358,7 +358,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "382f30befab339e5915c311da1589b8e2ce2e14ef2383281c69b0cefc208d2af",
+  "sourceDigest": "2f01eb9d97f9eb88f6dcccc001f7d5a7937a443ecd40bc652f080f5a18fed7c8",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

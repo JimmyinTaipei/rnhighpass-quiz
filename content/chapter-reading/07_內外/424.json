@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 424,
-  "version": 6,
-  "revision": "rev-424-6",
+  "version": 7,
+  "revision": "rev-424-7",
   "status": "approved",
   "intro": "424/intro.md",
   "sections": [
@@ -131,8 +131,8 @@
       "key": "t-7693",
       "parent": "t-6156",
       "order": 1,
-      "natural_key": "紅血球疾病>貧血（缺鐵性、惡性、鐮刀型、海洋性、再生不良性）",
-      "title": "貧血（缺鐵性、惡性、鐮刀型、海洋性、再生不良性）",
+      "natural_key": "紅血球疾病>貧血",
+      "title": "貧血",
       "coverage": "primary",
       "items": [
         {
@@ -264,8 +264,8 @@
       "key": "t-7696",
       "parent": "t-6157",
       "order": 2,
-      "natural_key": "白血球與淋巴系統疾病>惡性淋巴瘤（何杰金氏病、非何杰金氏淋巴瘤）",
-      "title": "惡性淋巴瘤（何杰金氏病、非何杰金氏淋巴瘤）",
+      "natural_key": "白血球與淋巴系統疾病>惡性淋巴瘤",
+      "title": "惡性淋巴瘤",
       "coverage": "primary",
       "items": [
         {
@@ -377,8 +377,8 @@
       "key": "t-7698",
       "parent": "t-6158",
       "order": 1,
-      "natural_key": "血小板與凝血疾病>遺傳性與後天性凝血疾病（血友病、瀰漫性血管內凝血）",
-      "title": "遺傳性與後天性凝血疾病（血友病、瀰漫性血管內凝血）",
+      "natural_key": "血小板與凝血疾病>遺傳性與後天性凝血疾病",
+      "title": "遺傳性與後天性凝血疾病",
       "coverage": "primary",
       "items": [
         {
@@ -561,7 +561,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4ad8640a71b3207fb981def952bff098a45d60f4fbf87dc52bff6e0d810b1ec0",
+  "sourceDigest": "6817059c2fb2c3edfdba2c22574df4596530406de29e96adcc071cec62495260",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

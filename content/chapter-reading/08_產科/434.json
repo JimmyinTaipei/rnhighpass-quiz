@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 434,
-  "version": 5,
-  "revision": "rev-434-5",
+  "version": 6,
+  "revision": "rev-434-6",
   "status": "approved",
-  "sourceDigest": "1a6cfd563676200e315b056fb8b93b6ee9714b2c4201f093c1a304a290661603",
+  "sourceDigest": "847197d45628a347c520b6f572d4856ba36d4426e028df8a5568053556a08c5c",
   "intro": "434/intro.md",
   "sections": [
     {
@@ -53,8 +53,8 @@
       "key": "t-7828",
       "parent": "t-6204",
       "order": 2,
-      "natural_key": "分娩期護理評估>產程進展的評估（陰道檢查、宮縮的評估）",
-      "title": "產程進展的評估（陰道檢查、宮縮的評估）",
+      "natural_key": "分娩期護理評估>產程進展的評估",
+      "title": "產程進展的評估",
       "coverage": "primary",
       "items": [
         {
@@ -90,8 +90,8 @@
       "key": "t-7827",
       "parent": "t-6204",
       "order": 3,
-      "natural_key": "分娩期護理評估>胎兒的評估（胎心率評估、胎心率基準線與變異性、子宮收縮與胎心率變化）",
-      "title": "胎兒的評估（胎心率評估、胎心率基準線與變異性、子宮收縮與胎心率變化）",
+      "natural_key": "分娩期護理評估>胎兒的評估",
+      "title": "胎兒的評估",
       "coverage": "primary",
       "items": [
         {
@@ -358,8 +358,8 @@
       "key": "t-7837",
       "parent": "t-6206",
       "order": 3,
-      "natural_key": "分娩期間疼痛的處理>全身性用藥（鎮靜劑、精神安定劑、麻醉性鎮痛劑及其拮抗劑）",
-      "title": "全身性用藥（鎮靜劑、精神安定劑、麻醉性鎮痛劑及其拮抗劑）",
+      "natural_key": "分娩期間疼痛的處理>全身性用藥",
+      "title": "全身性用藥",
       "coverage": "primary",
       "items": [
         {
@@ -380,8 +380,8 @@
       "key": "t-7834",
       "parent": "t-6206",
       "order": 4,
-      "natural_key": "分娩期間疼痛的處理>產科麻醉（全身麻醉、區域性麻醉）",
-      "title": "產科麻醉（全身麻醉、區域性麻醉）",
+      "natural_key": "分娩期間疼痛的處理>產科麻醉",
+      "title": "產科麻醉",
       "coverage": "primary",
       "items": [
         {

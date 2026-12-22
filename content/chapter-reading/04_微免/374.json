@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 374,
-  "version": 3,
-  "revision": "rev-374-3",
+  "version": 4,
+  "revision": "rev-374-4",
   "status": "approved",
   "intro": "374/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-7138",
       "parent": "t-5936",
       "order": 1,
-      "natural_key": "葡萄球菌屬>金黃色葡萄球菌與相關疾病（食物中毒、毒性休克症候群、骨髓炎、蜂窩性組織炎）",
-      "title": "金黃色葡萄球菌與相關疾病（食物中毒、毒性休克症候群、骨髓炎、蜂窩性組織炎）",
+      "natural_key": "葡萄球菌屬>金黃色葡萄球菌與相關疾病",
+      "title": "金黃色葡萄球菌與相關疾病",
       "coverage": "primary",
       "items": [
         {
@@ -117,8 +117,8 @@
       "key": "t-7140",
       "parent": "t-5937",
       "order": 1,
-      "natural_key": "鏈球菌屬>A族鏈球菌與相關疾病（猩紅熱、風濕熱、急性腎絲球腎炎、扁桃腺炎）",
-      "title": "A族鏈球菌與相關疾病（猩紅熱、風濕熱、急性腎絲球腎炎、扁桃腺炎）",
+      "natural_key": "鏈球菌屬>A族鏈球菌與相關疾病",
+      "title": "A族鏈球菌與相關疾病",
       "coverage": "primary",
       "items": [
         {
@@ -163,8 +163,8 @@
       "key": "t-7142",
       "parent": "t-5937",
       "order": 3,
-      "natural_key": "鏈球菌屬>鏈球菌分類與通性（Lancefield分類、溶血性）",
-      "title": "鏈球菌分類與通性（Lancefield分類、溶血性）",
+      "natural_key": "鏈球菌屬>鏈球菌分類與通性",
+      "title": "鏈球菌分類與通性",
       "coverage": "primary",
       "items": [
         {
@@ -203,8 +203,8 @@
       "key": "t-7143",
       "parent": "t-5938",
       "order": 1,
-      "natural_key": "肺炎鏈球菌>肺炎鏈球菌與相關疾病（肺炎、細菌性腦膜炎、感染性心內膜炎）",
-      "title": "肺炎鏈球菌與相關疾病（肺炎、細菌性腦膜炎、感染性心內膜炎）",
+      "natural_key": "肺炎鏈球菌>肺炎鏈球菌與相關疾病",
+      "title": "肺炎鏈球菌與相關疾病",
       "coverage": "primary",
       "items": [
         {
@@ -222,7 +222,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "d695c41290a23c5f839b09f00d9a96759c383ad16bf0c9d24d09f335a3a567e5",
+  "sourceDigest": "1082434a5e770ee72546a832aaec5cc867b06fcdf97851bf9424219aa219603a",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

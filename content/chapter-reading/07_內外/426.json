@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 426,
-  "version": 5,
-  "revision": "rev-426-5",
+  "version": 6,
+  "revision": "rev-426-6",
   "status": "approved",
   "intro": "426/intro.md",
   "sections": [
@@ -239,8 +239,8 @@
       "key": "t-7725",
       "parent": "t-6171",
       "order": 1,
-      "natural_key": "特定肌肉骨骼疾病>感染及發炎性疾病（骨髓炎、關節炎、類風濕性關節炎、痛風）",
-      "title": "感染及發炎性疾病（骨髓炎、關節炎、類風濕性關節炎、痛風）",
+      "natural_key": "特定肌肉骨骼疾病>感染及發炎性疾病",
+      "title": "感染及發炎性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -304,8 +304,8 @@
       "key": "t-7726",
       "parent": "t-6171",
       "order": 2,
-      "natural_key": "特定肌肉骨骼疾病>器質性病變（骨質疏鬆症、佩吉特氏病）",
-      "title": "器質性病變（骨質疏鬆症、佩吉特氏病）",
+      "natural_key": "特定肌肉骨骼疾病>器質性病變",
+      "title": "器質性病變",
       "coverage": "primary",
       "items": [
         {
@@ -545,7 +545,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "929ae563913adba2b475fcebb1c102c490b03a5a24bafa74112fcd278c04260c",
+  "sourceDigest": "94476d777b357be9969aa18286f9dfbbf3d012180d8094bb7e2f378df32509f0",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

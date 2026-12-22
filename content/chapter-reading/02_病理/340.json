@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 340,
-  "version": 3,
-  "revision": "rev-340-3",
+  "version": 4,
+  "revision": "rev-340-4",
   "status": "approved",
   "intro": "340/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-6740",
       "parent": "t-5780",
       "order": 1,
-      "natural_key": "發炎現象>急性發炎（定義、徵候與機轉）",
-      "title": "急性發炎（定義、徵候與機轉）",
+      "natural_key": "發炎現象>急性發炎",
+      "title": "急性發炎",
       "coverage": "primary",
       "items": [
         {
@@ -110,8 +110,8 @@
       "key": "t-6742",
       "parent": "t-5780",
       "order": 3,
-      "natural_key": "發炎現象>發炎之種類（漿液性、化膿性、肉芽腫性等）",
-      "title": "發炎之種類（漿液性、化膿性、肉芽腫性等）",
+      "natural_key": "發炎現象>發炎之種類",
+      "title": "發炎之種類",
       "coverage": "primary",
       "items": [
         {
@@ -158,8 +158,8 @@
       "key": "t-6743",
       "parent": "t-5781",
       "order": 1,
-      "natural_key": "再生與修復作用>傷口修復（一期與二期癒合）",
-      "title": "傷口修復（一期與二期癒合）",
+      "natural_key": "再生與修復作用>傷口修復",
+      "title": "傷口修復",
       "coverage": "primary",
       "items": [
         {
@@ -186,8 +186,8 @@
       "key": "t-6744",
       "parent": "t-5781",
       "order": 2,
-      "natural_key": "再生與修復作用>修復併發症（瘢痕形成、癒合不良）",
-      "title": "修復併發症（瘢痕形成、癒合不良）",
+      "natural_key": "再生與修復作用>修復併發症",
+      "title": "修復併發症",
       "coverage": "primary",
       "items": [
         {
@@ -255,7 +255,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "eee42dc80244fb11052d26281a4075b1e49fcb8e0b15db261b2f0e4f64b0d703",
+  "sourceDigest": "f0478a9acd3b01d3b1c5c4eff25126a873614f375f461dffd10cd3186c54fe8f",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

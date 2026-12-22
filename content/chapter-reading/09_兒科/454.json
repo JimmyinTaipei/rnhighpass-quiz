@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 454,
-  "version": 4,
-  "revision": "rev-454-4",
+  "version": 5,
+  "revision": "rev-454-5",
   "status": "approved",
   "sections": [
     {
@@ -103,8 +103,8 @@
       "key": "t-8111",
       "parent": "t-6301",
       "order": 3,
-      "natural_key": "兒童免疫系統疾病>過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
-      "title": "過敏反應(過敏性鼻炎、食物過敏、類過敏性紫斑、溼疹)",
+      "natural_key": "兒童免疫系統疾病>過敏反應",
+      "title": "過敏反應",
       "coverage": "primary",
       "items": [
         {
@@ -136,8 +136,8 @@
       "key": "t-8112",
       "parent": "t-6301",
       "order": 4,
-      "natural_key": "兒童免疫系統疾病>免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
-      "title": "免疫功能缺失疾病(X性聯低γ球蛋白血症、選擇性IgA缺乏症、狄喬治氏症候群、嚴重複合性免疫缺失病)",
+      "natural_key": "兒童免疫系統疾病>免疫功能缺失疾病",
+      "title": "免疫功能缺失疾病",
       "coverage": "primary",
       "items": [
         {
@@ -173,8 +173,8 @@
       "key": "t-8113",
       "parent": "t-6302",
       "order": 1,
-      "natural_key": "兒童肌肉骨骼系統疾病>骨折、脫位與骨骼炎症(骨髓炎、化膿性關節炎)",
-      "title": "骨折、脫位與骨骼炎症(骨髓炎、化膿性關節炎)",
+      "natural_key": "兒童肌肉骨骼系統疾病>骨折、脫位與骨骼炎症",
+      "title": "骨折、脫位與骨骼炎症",
       "coverage": "primary",
       "items": [
         {
@@ -217,8 +217,8 @@
       "key": "t-8114",
       "parent": "t-6302",
       "order": 2,
-      "natural_key": "兒童肌肉骨骼系統疾病>先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
-      "title": "先天性骨骼結構異常(成骨不全、發展性髖關節發育不良、馬蹄內翻足)",
+      "natural_key": "兒童肌肉骨骼系統疾病>先天性骨骼結構異常",
+      "title": "先天性骨骼結構異常",
       "coverage": "primary",
       "items": [
         {
@@ -261,8 +261,8 @@
       "key": "t-8115",
       "parent": "t-6302",
       "order": 3,
-      "natural_key": "兒童肌肉骨骼系統疾病>神經肌肉疾病(重症肌無力、肌肉失養症、肌肉炎症/皮肌炎)",
-      "title": "神經肌肉疾病(重症肌無力、肌肉失養症、肌肉炎症/皮肌炎)",
+      "natural_key": "兒童肌肉骨骼系統疾病>神經肌肉疾病",
+      "title": "神經肌肉疾病",
       "coverage": "primary",
       "items": [
         {
@@ -291,8 +291,8 @@
       "key": "t-8116",
       "parent": "t-6302",
       "order": 4,
-      "natural_key": "兒童肌肉骨骼系統疾病>脊柱異常彎曲(脊柱側彎、前彎及後彎)",
-      "title": "脊柱異常彎曲(脊柱側彎、前彎及後彎)",
+      "natural_key": "兒童肌肉骨骼系統疾病>脊柱異常彎曲",
+      "title": "脊柱異常彎曲",
       "coverage": "primary",
       "items": [
         {
@@ -314,8 +314,8 @@
       "key": "t-8117",
       "parent": "t-6302",
       "order": 5,
-      "natural_key": "兒童肌肉骨骼系統疾病>其他常見問題(扁平足、兒童特發性關節炎、生長痛)",
-      "title": "其他常見問題(扁平足、兒童特發性關節炎、生長痛)",
+      "natural_key": "兒童肌肉骨骼系統疾病>其他常見問題",
+      "title": "其他常見問題",
       "coverage": "primary",
       "items": [
         {
@@ -488,7 +488,7 @@
     }
   ],
   "intro": "454/intro.md",
-  "sourceDigest": "41ea28d3c59528a64be5951ef02fca5ca7e93167e1a7de87dfa4d848ac2a7045",
+  "sourceDigest": "16580d34c48afad3a9939f4d2978fc52065e61a32226a54c38074de4f8ad01e6",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

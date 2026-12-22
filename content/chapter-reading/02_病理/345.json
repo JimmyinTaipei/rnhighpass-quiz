@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 345,
-  "version": 3,
-  "revision": "rev-345-3",
+  "version": 4,
+  "revision": "rev-345-4",
   "status": "approved",
   "intro": "345/intro.md",
   "sections": [
@@ -45,8 +45,8 @@
       "key": "t-6789",
       "parent": "t-5801",
       "order": 2,
-      "natural_key": "物理性傷害>溫度性傷害（燒傷、體溫過高、凍瘡）",
-      "title": "溫度性傷害（燒傷、體溫過高、凍瘡）",
+      "natural_key": "物理性傷害>溫度性傷害",
+      "title": "溫度性傷害",
       "coverage": "primary",
       "items": [
         {
@@ -103,8 +103,8 @@
       "key": "t-6791",
       "parent": "t-5802",
       "order": 1,
-      "natural_key": "化學性傷害>中毒（酒精、一氧化碳、鉛等重金屬）",
-      "title": "中毒（酒精、一氧化碳、鉛等重金屬）",
+      "natural_key": "化學性傷害>中毒",
+      "title": "中毒",
       "coverage": "primary",
       "items": [
         {
@@ -188,8 +188,8 @@
       "key": "t-6793",
       "parent": "t-5803",
       "order": 1,
-      "natural_key": "營養疾病>營養不足（含維生素缺乏症）",
-      "title": "營養不足（含維生素缺乏症）",
+      "natural_key": "營養疾病>營養不足",
+      "title": "營養不足",
       "coverage": "primary",
       "items": [
         {
@@ -241,7 +241,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "315b6b178f1be5c5f6d15aebc9e2ad269bf9022b6afbbc275a1cb7c6a60609fd",
+  "sourceDigest": "c5f4ff99a9dc2bc78f785c0ec6539c9c3b3adafe16a485ba222c0d57cd0a6725",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

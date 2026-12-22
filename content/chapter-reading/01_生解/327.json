@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 327,
-  "version": 4,
-  "revision": "rev-327-4",
+  "version": 5,
+  "revision": "rev-327-5",
   "status": "approved",
   "intro": "327/intro.md",
   "sections": [
@@ -370,8 +370,8 @@
       "key": "t-6502",
       "parent": "t-5708",
       "order": 1,
-      "natural_key": "上肢骨骼>肩帶（鎖骨、肩胛骨）",
-      "title": "肩帶（鎖骨、肩胛骨）",
+      "natural_key": "上肢骨骼>肩帶",
+      "title": "肩帶",
       "coverage": "primary",
       "items": [
         {
@@ -672,8 +672,8 @@
       "key": "t-6510",
       "parent": "t-5710",
       "order": 4,
-      "natural_key": "關節系統>滑液性關節（結構、移動、類型）",
-      "title": "滑液性關節（結構、移動、類型）",
+      "natural_key": "關節系統>滑液性關節",
+      "title": "滑液性關節",
       "coverage": "primary",
       "items": [
         {
@@ -743,7 +743,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "396a609a4fca55ce550b5142f9f7a6f6b44a65aadefbf63eab36cc82fdfe74c5",
+  "sourceDigest": "e46d96cbe66a3c8cafd9ed5627772a502335f9607fff406dd2382a6491d032fa",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

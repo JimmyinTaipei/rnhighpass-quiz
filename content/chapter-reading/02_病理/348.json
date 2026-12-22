@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 348,
-  "version": 6,
-  "revision": "rev-348-6",
+  "version": 7,
+  "revision": "rev-348-7",
   "status": "approved",
   "intro": "348/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-6815",
       "parent": "t-5811",
       "order": 1,
-      "natural_key": "貧血>溶血性貧血（含海洋性貧血、鐮狀細胞貧血）",
-      "title": "溶血性貧血（含海洋性貧血、鐮狀細胞貧血）",
+      "natural_key": "貧血>溶血性貧血",
+      "title": "溶血性貧血",
       "coverage": "primary",
       "items": [
         {
@@ -409,7 +409,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "8d406a481a0eaa78a49d31109ccfbdb80562c70d909f6d8c782a494418164bc6",
+  "sourceDigest": "fc90c4b46c2faf952899e9237222822bf373093e9f61a9f6fd527623a2876c87",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

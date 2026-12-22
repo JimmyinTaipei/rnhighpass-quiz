@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 350,
-  "version": 4,
-  "revision": "rev-350-4",
+  "version": 5,
+  "revision": "rev-350-5",
   "status": "approved",
   "intro": "350/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-6838",
       "parent": "t-5821",
       "order": 1,
-      "natural_key": "口腔與唾液腺疾病>口腔疾病（先天性畸形、感染、口腔癌）",
-      "title": "口腔疾病（先天性畸形、感染、口腔癌）",
+      "natural_key": "口腔與唾液腺疾病>口腔疾病",
+      "title": "口腔疾病",
       "coverage": "primary",
       "items": [
         {
@@ -368,7 +368,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "58965e4df7111bb66864d98e5035fa40ca8e1e6bc19a056f97870ea30e6748cc",
+  "sourceDigest": "e5d89879a1381ddb3cb57f066e36519e8882de68ba133e44fb4e4c20ae8eb556",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

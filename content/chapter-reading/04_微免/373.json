@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 373,
-  "version": 3,
-  "revision": "rev-373-3",
+  "version": 4,
+  "revision": "rev-373-4",
   "status": "approved",
   "intro": "373/intro.md",
   "sections": [
@@ -172,8 +172,8 @@
       "key": "t-7135",
       "parent": "t-5934",
       "order": 1,
-      "natural_key": "毒素相關疾病舉隅>外毒素引起之疾病（白喉、破傷風、肉毒桿菌中毒）",
-      "title": "外毒素引起之疾病（白喉、破傷風、肉毒桿菌中毒）",
+      "natural_key": "毒素相關疾病舉隅>外毒素引起之疾病",
+      "title": "外毒素引起之疾病",
       "coverage": "shared",
       "items": [
         {
@@ -194,8 +194,8 @@
       "key": "t-7136",
       "parent": "t-5934",
       "order": 2,
-      "natural_key": "毒素相關疾病舉隅>內毒素相關感染（敗血症、泌尿道感染）",
-      "title": "內毒素相關感染（敗血症、泌尿道感染）",
+      "natural_key": "毒素相關疾病舉隅>內毒素相關感染",
+      "title": "內毒素相關感染",
       "coverage": "primary",
       "items": [
         {
@@ -231,8 +231,8 @@
       "key": "t-7137",
       "parent": "t-5935",
       "order": 1,
-      "natural_key": "感染症之發生與宿主反應>局部與全身性細菌感染（肺炎、腹膜炎）",
-      "title": "局部與全身性細菌感染（肺炎、腹膜炎）",
+      "natural_key": "感染症之發生與宿主反應>局部與全身性細菌感染",
+      "title": "局部與全身性細菌感染",
       "coverage": "primary",
       "items": [
         {
@@ -254,7 +254,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "eb698a9951743b4e266ce5b3e881ba8f9624be5fe54d1ca6357d8eaed04bffc2",
+  "sourceDigest": "3d8c86d03344b40d968b541fc56d1c937ec2c88b7305d8b79a62ac30e634d7cd",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

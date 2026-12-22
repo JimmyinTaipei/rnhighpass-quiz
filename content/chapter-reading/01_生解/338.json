@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 338,
-  "version": 5,
-  "revision": "rev-338-5",
+  "version": 6,
+  "revision": "rev-338-6",
   "status": "approved",
   "intro": "338/intro.md",
   "sections": [
@@ -220,8 +220,8 @@
       "key": "t-6718",
       "parent": "t-5770",
       "order": 2,
-      "natural_key": "胎兒附屬構造>胎膜（羊膜、絨毛膜）",
-      "title": "胎膜（羊膜、絨毛膜）",
+      "natural_key": "胎兒附屬構造>胎膜",
+      "title": "胎膜",
       "coverage": "primary",
       "items": [
         {
@@ -452,7 +452,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4edeed3efb8d78f30b1a1e14f99cf4ac3e535177b56f6acbfd272875a05407a6",
+  "sourceDigest": "e8bed30404f40f5c80214e37dd268e1e5e33ed0b09a556620198bd20289bea77",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

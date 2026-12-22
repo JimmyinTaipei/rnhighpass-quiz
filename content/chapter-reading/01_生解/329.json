@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 329,
-  "version": 5,
-  "revision": "rev-329-5",
+  "version": 6,
+  "revision": "rev-329-6",
   "status": "approved",
   "intro": "329/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-6535",
       "parent": "t-5718",
       "order": 1,
-      "natural_key": "神經系統總論>神經系統之分類（中樞與周邊）",
-      "title": "神經系統之分類（中樞與周邊）",
+      "natural_key": "神經系統總論>神經系統之分類",
+      "title": "神經系統之分類",
       "coverage": "primary",
       "items": [
         {
@@ -990,7 +990,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "d82fd751aa5e0198d39e64d4835e2fa0b062e1f75eb5f3b69102763840915f9b",
+  "sourceDigest": "883aba93a3134e73eba468c0f847972bfe7d39ed07ae456d32f321a50dd451d6",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 331,
-  "version": 6,
-  "revision": "rev-331-6",
+  "version": 7,
+  "revision": "rev-331-7",
   "status": "approved",
   "intro": "331/intro.md",
   "sections": [
@@ -59,8 +59,8 @@
       "key": "t-6578",
       "parent": "t-5731",
       "order": 2,
-      "natural_key": "血液>血液之成分（成形成分、血漿、血球之形成）",
-      "title": "血液之成分（成形成分、血漿、血球之形成）",
+      "natural_key": "血液>血液之成分",
+      "title": "血液之成分",
       "coverage": "primary",
       "items": [
         {
@@ -181,8 +181,8 @@
       "key": "t-6582",
       "parent": "t-5732",
       "order": 1,
-      "natural_key": "心臟>心臟之構造（心臟壁、心腔、心臟對外之交通、心臟骨架、瓣膜）",
-      "title": "心臟之構造（心臟壁、心腔、心臟對外之交通、心臟骨架、瓣膜）",
+      "natural_key": "心臟>心臟之構造",
+      "title": "心臟之構造",
       "coverage": "primary",
       "items": [
         {
@@ -262,8 +262,8 @@
       "key": "t-6584",
       "parent": "t-5732",
       "order": 3,
-      "natural_key": "心臟>心動週期（收縮期與舒張期、心音、法蘭克－史達林定律）",
-      "title": "心動週期（收縮期與舒張期、心音、法蘭克－史達林定律）",
+      "natural_key": "心臟>心動週期",
+      "title": "心動週期",
       "coverage": "primary",
       "items": [
         {
@@ -413,8 +413,8 @@
       "key": "t-6588",
       "parent": "t-5733",
       "order": 1,
-      "natural_key": "血管與循環路線>血管之構造與分類（動脈、小動脈、微血管、小靜脈、靜脈）",
-      "title": "血管之構造與分類（動脈、小動脈、微血管、小靜脈、靜脈）",
+      "natural_key": "血管與循環路線>血管之構造與分類",
+      "title": "血管之構造與分類",
       "coverage": "primary",
       "items": [
         {
@@ -435,8 +435,8 @@
       "key": "t-6589",
       "parent": "t-5733",
       "order": 2,
-      "natural_key": "血管與循環路線>循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）",
-      "title": "循環生理學（血量、血壓與血流、微血管物質交換、靜脈回流）",
+      "natural_key": "血管與循環路線>循環生理學",
+      "title": "循環生理學",
       "coverage": "primary",
       "items": [
         {
@@ -493,8 +493,8 @@
       "key": "t-6590",
       "parent": "t-5733",
       "order": 3,
-      "natural_key": "血管與循環路線>循環檢查（脈搏、血壓）",
-      "title": "循環檢查（脈搏、血壓）",
+      "natural_key": "血管與循環路線>循環檢查",
+      "title": "循環檢查",
       "coverage": "primary",
       "items": [
         {
@@ -567,8 +567,8 @@
       "key": "t-6592",
       "parent": "t-5733",
       "order": 5,
-      "natural_key": "血管與循環路線>循環路線（體循環、肝門脈循環、肺循環、冠狀循環、胎兒循環）",
-      "title": "循環路線（體循環、肝門脈循環、肺循環、冠狀循環、胎兒循環）",
+      "natural_key": "血管與循環路線>循環路線",
+      "title": "循環路線",
       "coverage": "primary",
       "items": [
         {
@@ -652,8 +652,8 @@
       "key": "t-6594",
       "parent": "t-5734",
       "order": 1,
-      "natural_key": "淋巴系統>淋巴結（構造、位置、功能）",
-      "title": "淋巴結（構造、位置、功能）",
+      "natural_key": "淋巴系統>淋巴結",
+      "title": "淋巴結",
       "coverage": "primary",
       "items": [
         {
@@ -674,8 +674,8 @@
       "key": "t-6595",
       "parent": "t-5734",
       "order": 2,
-      "natural_key": "淋巴系統>淋巴器官（扁桃腺、脾臟、胸腺）",
-      "title": "淋巴器官（扁桃腺、脾臟、胸腺）",
+      "natural_key": "淋巴系統>淋巴器官",
+      "title": "淋巴器官",
       "coverage": "shared",
       "items": [
         {
@@ -776,7 +776,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "56f2b58d74d5ac0a0571bb607476f1ff9bdfcf7542db0018294bbb66c27f2d1e",
+  "sourceDigest": "2faacdf90269d2f043b786e057e1834d6e30a6ae5554d1004810964367ab14c8",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

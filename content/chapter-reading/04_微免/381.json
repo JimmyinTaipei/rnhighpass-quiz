@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 381,
-  "version": 5,
-  "revision": "rev-381-5",
+  "version": 6,
+  "revision": "rev-381-6",
   "status": "approved",
   "intro": "381/intro.md",
   "sections": [
@@ -159,8 +159,8 @@
       "key": "t-7205",
       "parent": "t-5969",
       "order": 2,
-      "natural_key": "德國麻疹病毒與冠狀病毒>冠狀病毒（含SARS）",
-      "title": "冠狀病毒（含SARS）",
+      "natural_key": "德國麻疹病毒與冠狀病毒>冠狀病毒",
+      "title": "冠狀病毒",
       "coverage": "primary",
       "items": [
         {
@@ -461,7 +461,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "bf824dc8ab78a1eba4e2523fab7bfc2f5c94b208adc4f93c2ca35dbc75a3af47",
+  "sourceDigest": "d78ff89b5a5cbf07712e176d1468253602f20bd8c7f6bc2b51084b1b7a83ccb5",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

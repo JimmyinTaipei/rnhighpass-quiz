@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 437,
-  "version": 8,
-  "revision": "rev-437-8",
+  "version": 9,
+  "revision": "rev-437-9",
   "status": "approved",
   "intro": "437/intro.md",
   "sections": [
@@ -197,8 +197,8 @@
       "key": "t-7888",
       "parent": "t-6218",
       "order": 4,
-      "natural_key": "妊娠前的內科疾病>甲狀腺機能異常（低下、亢進）",
-      "title": "甲狀腺機能異常（低下、亢進）",
+      "natural_key": "妊娠前的內科疾病>甲狀腺機能異常",
+      "title": "甲狀腺機能異常",
       "coverage": "primary",
       "items": [
         {
@@ -238,8 +238,8 @@
       "key": "t-7884",
       "parent": "t-6218",
       "order": 6,
-      "natural_key": "妊娠前的內科疾病>陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
-      "title": "陰道感染與TORCH（弓形蟲病、德國麻疹、巨細胞病毒、第二型皰疹病毒、水痘、B型肝炎、結核病）",
+      "natural_key": "妊娠前的內科疾病>陰道感染與TORCH",
+      "title": "陰道感染與TORCH",
       "coverage": "primary",
       "items": [
         {
@@ -275,8 +275,8 @@
       "key": "t-7887",
       "parent": "t-6218",
       "order": 7,
-      "natural_key": "妊娠前的內科疾病>性病（梅毒、淋病、後天免疫缺乏症候群）",
-      "title": "性病（梅毒、淋病、後天免疫缺乏症候群）",
+      "natural_key": "妊娠前的內科疾病>性病",
+      "title": "性病",
       "coverage": "primary",
       "items": [
         {
@@ -342,8 +342,8 @@
       "key": "t-7890",
       "parent": "t-6219",
       "order": 2,
-      "natural_key": "伴隨懷孕發生的內科疾病>第一、二妊娠期異常出血（流產、子宮外孕、水泡狀胎塊、滋養層細胞腫瘤、子宮頸閉鎖不全）",
-      "title": "第一、二妊娠期異常出血（流產、子宮外孕、水泡狀胎塊、滋養層細胞腫瘤、子宮頸閉鎖不全）",
+      "natural_key": "伴隨懷孕發生的內科疾病>第一、二妊娠期異常出血",
+      "title": "第一、二妊娠期異常出血",
       "coverage": "primary",
       "items": [
         {
@@ -386,8 +386,8 @@
       "key": "t-7889",
       "parent": "t-6219",
       "order": 3,
-      "natural_key": "伴隨懷孕發生的內科疾病>第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
-      "title": "第三妊娠期異常出血（前置胎盤、胎盤早期剝離）",
+      "natural_key": "伴隨懷孕發生的內科疾病>第三妊娠期異常出血",
+      "title": "第三妊娠期異常出血",
       "coverage": "primary",
       "items": [
         {
@@ -651,7 +651,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4fd84b4d3453c5275554512f1dfad90ba855f3d22418db749d58236d1b79e484",
+  "sourceDigest": "cb84b1452e6d89dfb6368f3ebde18b5178dc41534de8329136bce826c8baab1e",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

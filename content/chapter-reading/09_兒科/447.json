@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 447,
-  "version": 6,
-  "revision": "rev-447-6",
+  "version": 7,
+  "revision": "rev-447-7",
   "status": "approved",
   "sections": [
     {
@@ -145,8 +145,8 @@
       "key": "t-8045",
       "parent": "t-6275",
       "order": 1,
-      "natural_key": "病毒性感染>出疹性病毒感染(麻疹、德國麻疹、嬰兒玫瑰疹、水痘、傳染性紅斑)",
-      "title": "出疹性病毒感染(麻疹、德國麻疹、嬰兒玫瑰疹、水痘、傳染性紅斑)",
+      "natural_key": "病毒性感染>出疹性病毒感染",
+      "title": "出疹性病毒感染",
       "coverage": "primary",
       "items": [
         {
@@ -290,8 +290,8 @@
       "key": "t-8048",
       "parent": "t-6275",
       "order": 4,
-      "natural_key": "病毒性感染>其他病毒感染(腮腺炎、脊髓灰白質炎、日本腦炎、巨細胞病毒感染)",
-      "title": "其他病毒感染(腮腺炎、脊髓灰白質炎、日本腦炎、巨細胞病毒感染)",
+      "natural_key": "病毒性感染>其他病毒感染",
+      "title": "其他病毒感染",
       "coverage": "primary",
       "items": [
         {
@@ -426,7 +426,7 @@
     }
   ],
   "intro": "447/intro.md",
-  "sourceDigest": "604039738943f3a90e6ecb8af500819a85e71f1f4a61fcd9090e91ac1e95cdb7",
+  "sourceDigest": "4fb1c59a8905a83eb9e579c24bcb10c3615f59c326b1a6eed69595fc40bf46d5",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

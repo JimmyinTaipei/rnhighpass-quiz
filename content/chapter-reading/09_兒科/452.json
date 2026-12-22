@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 452,
-  "version": 5,
-  "revision": "rev-452-5",
+  "version": 6,
+  "revision": "rev-452-6",
   "status": "approved",
   "sections": [
     {
@@ -179,8 +179,8 @@
       "key": "t-8099",
       "parent": "t-6297",
       "order": 2,
-      "natural_key": "常見泌尿生殖系統疾病及其護理>先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
-      "title": "先天性尿道缺陷(隱睪症、尿道下裂、尿道上裂、包莖)",
+      "natural_key": "常見泌尿生殖系統疾病及其護理>先天性尿道缺陷",
+      "title": "先天性尿道缺陷",
       "coverage": "primary",
       "items": [
         {
@@ -223,8 +223,8 @@
       "key": "t-8100",
       "parent": "t-6297",
       "order": 3,
-      "natural_key": "常見泌尿生殖系統疾病及其護理>腎衰竭(急性腎損傷、慢性腎衰竭)",
-      "title": "腎衰竭(急性腎損傷、慢性腎衰竭)",
+      "natural_key": "常見泌尿生殖系統疾病及其護理>腎衰竭",
+      "title": "腎衰竭",
       "coverage": "primary",
       "items": [
         {
@@ -258,7 +258,7 @@
     }
   ],
   "intro": "452/intro.md",
-  "sourceDigest": "de0bf3767d59031ff8f443d4bba4be6919d0f8060da396712a41b1024f6795da",
+  "sourceDigest": "985ce9f8e574544556939a6e65017c60c34cca92e62862315719f334e2ae737b",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

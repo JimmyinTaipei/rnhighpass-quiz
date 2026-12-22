@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 466,
-  "version": 1,
-  "revision": "rev-466-1",
+  "version": 2,
+  "revision": "rev-466-2",
   "status": "approved",
   "intro": "466/intro.md",
   "sections": [
@@ -255,8 +255,8 @@
       "key": "t-8285",
       "parent": "t-6357",
       "order": 1,
-      "natural_key": "護理處置>躁症病人護理措施：環境安全、生理需求、活動安排",
-      "title": "躁症病人護理措施：環境安全、生理需求、活動安排",
+      "natural_key": "護理處置>躁症病人護理措施",
+      "title": "躁症病人護理措施",
       "coverage": "primary",
       "items": [
         {
@@ -366,8 +366,8 @@
       "key": "t-8288",
       "parent": "t-6357",
       "order": 4,
-      "natural_key": "護理處置>鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
-      "title": "鬱症病人護理措施：建立信任關係、溝通方式與家屬參與",
+      "natural_key": "護理處置>鬱症病人護理措施",
+      "title": "鬱症病人護理措施",
       "coverage": "primary",
       "items": [
         {
@@ -426,7 +426,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c5e23eb7c313e64fefc747bc7f7fb9e8e59b2a31dea479ce5836424ba3fcf593",
+  "sourceDigest": "f26991952bda137aa9bb7025a51f1c5db32f69163e0ffb4ff502e6913a461672",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

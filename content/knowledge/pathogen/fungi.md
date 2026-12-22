@@ -8,7 +8,7 @@ group: fungi-parasites
 chapters:
   - 微免-Ch14真菌學 > 真菌學總論
   - 微免-Ch14真菌學 > 表淺性黴菌病
-  - 微免-Ch14真菌學 > 深部性黴菌病（伺機性/全身性感染）
+  - 微免-Ch14真菌學 > 深部性黴菌病
 alsoIn: [integumentary, respiratory]
 pathogens:
   - id: dermatophytes

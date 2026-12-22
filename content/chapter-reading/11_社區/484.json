@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 484,
-  "version": 5,
-  "revision": "rev-484-5",
+  "version": 6,
+  "revision": "rev-484-6",
   "status": "approved",
   "intro": "484/intro.md",
   "sections": [
@@ -114,8 +114,8 @@
       "key": "t-8514",
       "parent": "t-6449",
       "order": 1,
-      "natural_key": "職業或工作相關傷病>職業病（定義、種類與預防）",
-      "title": "職業病（定義、種類與預防）",
+      "natural_key": "職業或工作相關傷病>職業病",
+      "title": "職業病",
       "coverage": "primary",
       "items": [
         {
@@ -193,8 +193,8 @@
       "key": "t-8517",
       "parent": "t-6450",
       "order": 2,
-      "natural_key": "職業健康護理工作內容>健康照護與工作現場訪視（物理性、化學性、生物性、人因、心理危害因子）",
-      "title": "健康照護與工作現場訪視（物理性、化學性、生物性、人因、心理危害因子）",
+      "natural_key": "職業健康護理工作內容>健康照護與工作現場訪視",
+      "title": "健康照護與工作現場訪視",
       "coverage": "primary",
       "items": [
         {
@@ -216,8 +216,8 @@
       "key": "t-8518",
       "parent": "t-6450",
       "order": 3,
-      "natural_key": "職業健康護理工作內容>健康管理活動（職業傷病追蹤、慢性病防治、特殊族群管理）",
-      "title": "健康管理活動（職業傷病追蹤、慢性病防治、特殊族群管理）",
+      "natural_key": "職業健康護理工作內容>健康管理活動",
+      "title": "健康管理活動",
       "coverage": "primary",
       "items": [
         {
@@ -320,7 +320,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "8ac2121f73fee59a2530b5793863a27cfb8edbf5a7e5b19f84acefd7a3a8c501",
+  "sourceDigest": "17fd79356c2ced4f9dcb05e454d0d23e6ccf5a094ede744372a492eb72a52778",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

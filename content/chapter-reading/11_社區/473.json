@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 473,
-  "version": 2,
-  "revision": "rev-473-2",
+  "version": 3,
+  "revision": "rev-473-3",
   "status": "approved",
-  "sourceDigest": "4548497557bddd7c609ba9d554654ad71851edfecb75051981c673b05c3bf75b",
+  "sourceDigest": "89bae89c4b61e5ff47c57c2eb4e80c88be3b9e5100e5b932754485c7bbf19dcd",
   "intro": "473/intro.md",
   "sections": [
     {
@@ -143,8 +143,8 @@
       "key": "t-8393",
       "parent": "t-6393",
       "order": 1,
-      "natural_key": "流行病學研究方法>描述流行病學（人、時、地）",
-      "title": "描述流行病學（人、時、地）",
+      "natural_key": "流行病學研究方法>描述流行病學",
+      "title": "描述流行病學",
       "coverage": "primary",
       "items": [
         {
@@ -166,8 +166,8 @@
       "key": "t-8392",
       "parent": "t-6393",
       "order": 2,
-      "natural_key": "流行病學研究方法>分析流行病學（前瞻法、回溯法、橫斷法、生態研究法）",
-      "title": "分析流行病學（前瞻法、回溯法、橫斷法、生態研究法）",
+      "natural_key": "流行病學研究方法>分析流行病學",
+      "title": "分析流行病學",
       "coverage": "primary",
       "items": [
         {
@@ -196,8 +196,8 @@
       "key": "t-8394",
       "parent": "t-6393",
       "order": 3,
-      "natural_key": "流行病學研究方法>實驗流行病學（臨床試驗法、社區試驗法）",
-      "title": "實驗流行病學（臨床試驗法、社區試驗法）",
+      "natural_key": "流行病學研究方法>實驗流行病學",
+      "title": "實驗流行病學",
       "coverage": "primary",
       "items": [
         {

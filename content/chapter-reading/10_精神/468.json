@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 468,
-  "version": 2,
-  "revision": "rev-468-2",
+  "version": 3,
+  "revision": "rev-468-3",
   "status": "approved",
   "intro": "468/intro.md",
   "sections": [
@@ -44,8 +44,8 @@
       "key": "t-8303",
       "parent": "t-6365",
       "order": 2,
-      "natural_key": "身體症狀及相關障礙症>轉化症（功能性神經症狀障礙症）",
-      "title": "轉化症（功能性神經症狀障礙症）",
+      "natural_key": "身體症狀及相關障礙症>轉化症",
+      "title": "轉化症",
       "coverage": "shared",
       "items": [
         {
@@ -307,7 +307,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "28be0fde51c17307daf988792c3317a65eee628bc4fd8fd41bcff979f5ee9180",
+  "sourceDigest": "cd1d4cd650a49c6e9b587584e1bb30df6d06606fe917eb00d1fe172c602f7bb7",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

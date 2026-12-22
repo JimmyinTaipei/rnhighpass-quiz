@@ -6,7 +6,7 @@ dzTags: [敗血症, 敗血性休克, 全身性發炎反應症候群]
 system: infection
 chapters:
   - 病理-Ch03代謝、體液與循環障礙 > 循環障礙 > 休克
-  - 內外-Ch06急重症與疼痛護理 > 急症護理 > 常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）
+  - 內外-Ch06急重症與疼痛護理 > 急症護理 > 常見急症處置
 alsoIn: [cardiovascular, hematology-immunology]
 reviewed: false
 updated: 2026-12-20

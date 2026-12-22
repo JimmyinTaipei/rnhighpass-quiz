@@ -7,7 +7,7 @@ system: cardiovascular
 group: cardiac-physiology
 chapters:
   - 藥理-Ch08心血管藥物 > 心臟前後負荷與心衰竭/休克用藥綜合應用
-  - 生解-Ch07血液、心血管與淋巴系統 > 心臟 > 心動週期（收縮期與舒張期、心音、法蘭克－史達林定律）
+  - 生解-Ch07血液、心血管與淋巴系統 > 心臟 > 心動週期
 reviewed: false
 updated: 2026-10-26
 references:

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 347,
-  "version": 4,
-  "revision": "rev-347-4",
+  "version": 5,
+  "revision": "rev-347-5",
   "status": "approved",
   "intro": "347/intro.md",
   "sections": [
@@ -103,8 +103,8 @@
       "key": "t-6807",
       "parent": "t-5808",
       "order": 3,
-      "natural_key": "心臟疾病>風濕性與感染性心臟病（細菌性心內膜炎、梅毒性心臟病）",
-      "title": "風濕性與感染性心臟病（細菌性心內膜炎、梅毒性心臟病）",
+      "natural_key": "心臟疾病>風濕性與感染性心臟病",
+      "title": "風濕性與感染性心臟病",
       "coverage": "primary",
       "items": [
         {
@@ -316,8 +316,8 @@
       "key": "t-6813",
       "parent": "t-5809",
       "order": 4,
-      "natural_key": "血管疾病>靜脈疾病（靜脈曲張、血栓靜脈炎）",
-      "title": "靜脈疾病（靜脈曲張、血栓靜脈炎）",
+      "natural_key": "血管疾病>靜脈疾病",
+      "title": "靜脈疾病",
       "coverage": "primary",
       "items": [
         {
@@ -361,7 +361,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6d16390bb7fbfe6121476b82a931058c9a95c2baaa786d2a0f3596174621ec67",
+  "sourceDigest": "b88ee5c46fbe58d67e04b343232a9cc948a7f01e955502be17c1bcf0890c17b6",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

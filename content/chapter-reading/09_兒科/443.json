@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 443,
-  "version": 4,
-  "revision": "rev-443-4",
+  "version": 5,
+  "revision": "rev-443-5",
   "status": "approved",
   "intro": "443/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-8003",
       "parent": "t-6259",
       "order": 1,
-      "natural_key": "新生兒特徵與評估>新生兒評估(初期、過渡期、身體各系統、妊娠週數、行為評估)",
-      "title": "新生兒評估(初期、過渡期、身體各系統、妊娠週數、行為評估)",
+      "natural_key": "新生兒特徵與評估>新生兒評估",
+      "title": "新生兒評估",
       "coverage": "primary",
       "items": [
         {
@@ -276,8 +276,8 @@
       "key": "t-8008",
       "parent": "t-6261",
       "order": 1,
-      "natural_key": "新生兒常見健康問題及其護理>生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)",
-      "title": "生產損傷(軟組織損傷、頭部損傷、骨折、神經損傷)",
+      "natural_key": "新生兒常見健康問題及其護理>生產損傷",
+      "title": "生產損傷",
       "coverage": "primary",
       "items": [
         {
@@ -306,8 +306,8 @@
       "key": "t-8009",
       "parent": "t-6261",
       "order": 2,
-      "natural_key": "新生兒常見健康問題及其護理>新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)",
-      "title": "新生兒感染(鵝口瘡、膿疱病、梅毒、尿布性皮膚炎、臍炎)",
+      "natural_key": "新生兒常見健康問題及其護理>新生兒感染",
+      "title": "新生兒感染",
       "coverage": "primary",
       "items": [
         {
@@ -461,8 +461,8 @@
       "key": "t-8013",
       "parent": "t-6262",
       "order": 2,
-      "natural_key": "先天性代謝異常之篩檢及護理>篩檢之疾病種類(苯酮尿症、半乳糖血症、高胱胺酸尿症等)",
-      "title": "篩檢之疾病種類(苯酮尿症、半乳糖血症、高胱胺酸尿症等)",
+      "natural_key": "先天性代謝異常之篩檢及護理>篩檢之疾病種類",
+      "title": "篩檢之疾病種類",
       "coverage": "primary",
       "items": [
         {
@@ -499,7 +499,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "1e1048872db13e424c510f47f83f381d4ba3242fcc6d18240424dde63cbc5ffa",
+  "sourceDigest": "e197d59654eb7f62a65dac14638d07ec390bcc32e1ef92779e3688d7cf8a3699",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

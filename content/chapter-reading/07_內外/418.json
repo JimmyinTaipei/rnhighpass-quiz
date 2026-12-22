@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 418,
-  "version": 5,
-  "revision": "rev-418-5",
+  "version": 6,
+  "revision": "rev-418-6",
   "status": "approved",
   "intro": "418/intro.md",
   "sections": [
@@ -90,8 +90,8 @@
       "key": "t-7615",
       "parent": "t-6125",
       "order": 1,
-      "natural_key": "腦下垂體與下視丘疾病>腦下垂體後葉疾病（尿崩症、抗利尿激素分泌不當症候群）",
-      "title": "腦下垂體後葉疾病（尿崩症、抗利尿激素分泌不當症候群）",
+      "natural_key": "腦下垂體與下視丘疾病>腦下垂體後葉疾病",
+      "title": "腦下垂體後葉疾病",
       "coverage": "primary",
       "items": [
         {
@@ -190,8 +190,8 @@
       "key": "t-7616",
       "parent": "t-6125",
       "order": 2,
-      "natural_key": "腦下垂體與下視丘疾病>腦下垂體前葉疾病（機能亢進、機能低下）",
-      "title": "腦下垂體前葉疾病（機能亢進、機能低下）",
+      "natural_key": "腦下垂體與下視丘疾病>腦下垂體前葉疾病",
+      "title": "腦下垂體前葉疾病",
       "coverage": "primary",
       "items": [
         {
@@ -499,8 +499,8 @@
       "key": "t-7620",
       "parent": "t-6127",
       "order": 1,
-      "natural_key": "腎上腺疾病>腎上腺皮質功能亢進（庫欣氏症候群、多醛固酮症）",
-      "title": "腎上腺皮質功能亢進（庫欣氏症候群、多醛固酮症）",
+      "natural_key": "腎上腺疾病>腎上腺皮質功能亢進",
+      "title": "腎上腺皮質功能亢進",
       "coverage": "primary",
       "items": [
         {
@@ -1073,7 +1073,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "9069fd385ef6c8bde26a3edaa2bc0867696f8d2d4dbf146406ee4733e97a0bd5",
+  "sourceDigest": "ccf6b495bd3e5581cf9658c658c11e1cca56dcd46e5b107a1d6160055a967561",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 346,
-  "version": 4,
-  "revision": "rev-346-4",
+  "version": 5,
+  "revision": "rev-346-5",
   "status": "approved",
   "intro": "346/intro.md",
   "sections": [
@@ -61,8 +61,8 @@
       "key": "t-6796",
       "parent": "t-5805",
       "order": 1,
-      "natural_key": "細菌性感染>細菌致病機轉總論（內毒素與外毒素）",
-      "title": "細菌致病機轉總論（內毒素與外毒素）",
+      "natural_key": "細菌性感染>細菌致病機轉總論",
+      "title": "細菌致病機轉總論",
       "coverage": "primary",
       "items": [
         {
@@ -83,8 +83,8 @@
       "key": "t-6797",
       "parent": "t-5805",
       "order": 2,
-      "natural_key": "細菌性感染>分枝桿菌與螺旋體感染（結核病、梅毒）",
-      "title": "分枝桿菌與螺旋體感染（結核病、梅毒）",
+      "natural_key": "細菌性感染>分枝桿菌與螺旋體感染",
+      "title": "分枝桿菌與螺旋體感染",
       "coverage": "primary",
       "items": [
         {
@@ -338,7 +338,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "17355d00b5f697121bc96e8ec5ad56e2416a50948813285cb663f8acc7ef69b6",
+  "sourceDigest": "78a8e5f4693009758ed757f244c70279db59426c461b304d59b4a7833394b427",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }
