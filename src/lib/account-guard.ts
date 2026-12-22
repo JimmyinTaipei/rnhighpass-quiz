@@ -8,6 +8,8 @@
 export const ACCOUNT_CHANGED_REASON = "account_changed" as const;
 export const NOT_LOGGED_IN_REASON = "not_logged_in" as const;
 
+/** 登入服務暫時失敗，不是使用者沒登入 */
+export const AUTH_UNAVAILABLE_COPY = "暫時無法確認登入，請稍後再試";
 export const ACCOUNT_CHANGED_FORM_COPY = "登入帳號已變更，請切回原帳號再送出";
 export const ACCOUNT_CHANGED_DELETE_COPY = "登入帳號已變更，請重新整理後再操作";
 export const ACCOUNT_CHANGED_ANSWER_COPY = "登入帳號已變更，這次作答會在原帳號重新登入後補送";

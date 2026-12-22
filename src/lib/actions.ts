@@ -46,7 +46,9 @@ import {
   runGuardedDeleteMyData,
   runGuardedSubmitAnswers,
   type DeleteMyDataResult,
+  AUTH_UNAVAILABLE_COPY,
 } from "./account-guard";
+import { readAuthUser } from "./auth-user";
 import {
   deleteUserDataWithRpc,
   hideDbError,
@@ -609,8 +611,9 @@ async function requireFavoriteUser(
   expectedUserId: string | null | undefined,
 ): Promise<{ ok: true; supabase: SupabaseServer; userId: string } | { ok: false; reason: string }> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  const guard = verifyExpectedFormUser(userData.user?.id, expectedUserId);
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") return { ok: false, reason: AUTH_UNAVAILABLE_COPY };
+  const guard = verifyExpectedFormUser(auth.user?.id, expectedUserId);
   return guard.ok ? { ok: true, supabase, userId: guard.userId } : guard;
 }
 
@@ -829,15 +832,16 @@ export async function submitReport(input: {
     typeof pagePath === "string" && pagePath.startsWith("/") ? pagePath.slice(0, 300) : null;
 
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return { ok: false, reason: "not_logged_in" };
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") return { ok: false, reason: AUTH_UNAVAILABLE_COPY };
+  if (!auth.user) return { ok: false, reason: "not_logged_in" };
 
-  if (!verifyExpectedFormUser(userData.user.id, input.expectedUserId).ok) {
+  if (!verifyExpectedFormUser(auth.user.id, input.expectedUserId).ok) {
     return { ok: false, reason: ACCOUNT_CHANGED_FORM_COPY };
   }
 
   const { error } = await supabase.from("error_reports").insert({
-    user_id: userData.user.id,
+    user_id: auth.user.id,
     category: category as ReportCategory,
     message,
     question_id: questionId ?? null,
@@ -938,11 +942,13 @@ export async function deleteMyData(
   expectedUserId?: string | null,
 ): Promise<DeleteMyDataResult> {
   let supabase: SupabaseServer | null = null;
+  let authUnavailable = false;
   const result = await runGuardedDeleteMyData(confirmText, expectedUserId, {
     async getActualUserId() {
       supabase = await createClient();
-      const { data: userData } = await supabase.auth.getUser();
-      return userData.user?.id ?? null;
+      const auth = await readAuthUser(supabase);
+      authUnavailable = auth.status === "unavailable";
+      return auth.user?.id ?? null;
     },
     async deleteForUser(userId) {
       const { canClearMyNotes, clearMyNotes } = await import("./notes/db");
@@ -960,6 +966,7 @@ export async function deleteMyData(
       return notes;
     },
   });
+  if (authUnavailable) return { ok: false, reason: AUTH_UNAVAILABLE_COPY };
   if (!result.ok) return result;
 
   revalidatePath("/");

@@ -5,6 +5,7 @@ import { Star } from "lucide-react";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
 import { Button, FOCUS } from "@/components/ui/primitives";
 import { Dialog, useToast } from "@/components/ui/overlays";
+import { AUTH_UNAVAILABLE_COPY } from "@/lib/account-guard";
 import { useFavorites, type FavoriteKind } from "./FavoritesProvider";
 
 interface FavoriteButtonProps {
@@ -54,6 +55,7 @@ export function FavoriteButton({ questionId, guestQuiz = false, kind = "question
     if (failure === "not_logged_in") openLoginDialog();
     else if (failure === "favorites_limit") setHint("收藏已達上限");
     else if (failure === "account_changed") setHint("登入帳號已變更，請重新整理");
+    else if (failure === "auth_unavailable") setHint(AUTH_UNAVAILABLE_COPY);
     else if (failure) setHint("收藏失敗，請再試一次");
     else if (active) {
       // 取消收藏可以復原（批次 D 37-2）：toast 約 6 秒，按了走同一個 toggle 函式、指定變回「已收藏」；
