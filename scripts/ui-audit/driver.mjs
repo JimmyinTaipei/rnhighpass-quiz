@@ -185,8 +185,8 @@ export async function launch() {
         await cdp("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       },
       type: (text) => cdp("Input.insertText", { text }),
-      async back() { await js("history.back()"); await sleep(150); await ready(); },
-      async forward() { await js("history.forward()"); await sleep(150); await ready(); },
+      async back() { await js("history.back()").catch(() => {}); await sleep(150); await ready(); },
+      async forward() { await js("history.forward()").catch(() => {}); await sleep(150); await ready(); },
       async reload() { await cdp("Page.reload"); await sleep(200); await ready(); },
       async offline(on) { await cdp("Network.emulateNetworkConditions", { offline: on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }); },
       async shot(file) {
