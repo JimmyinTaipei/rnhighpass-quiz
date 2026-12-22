@@ -67,8 +67,8 @@
 
 - [ ] 105a 閱讀介面與焦點
   （12-21 Astra：已合併，分支 astra-reader-105a，commit a86effe8，main 以 0a7a0374 併入，含前置 259f740b。[報告](reports/report-astra-105a.md)）
-- [ ] 105b 歷年考題、整卷練習與作答提示精簡
-  （12-22 Astra：待審，分支 astra-exams-105b，commit 見分支 HEAD，請 Neon／A 複核兩種入口與作答後限制。[報告](reports/report-astra-105b.md)／[整批](reports/report-batch-105.md)）
+- [x] 105b 歷年考題、整卷練習與作答提示精簡
+  （12-22 A 審過並合併 main，尚未部署。[報告](reports/report-astra-105b.md)／[整批](reports/report-batch-105.md)）
 
 ## 二、發布前檢查（launch-plan 第三節）
   （12-20 深夜 Opus：預覽 `983b5f50` 使用者看過、已切正式；R3 審過合併 main 未部署；42 章節頁調整、38 科目頁章節卡改派 Neon）
