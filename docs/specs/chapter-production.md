@@ -16,7 +16,7 @@
 | 補缺口 | **混合版（12-20 定）**：Helium high 分流並補概念類；缺口多的科由 Muse＋Gemini 起稿、Helium high 審稿放入；**Neon high 只核數字、劑量、切點、法規與現行指引的行**；Helium xhigh 每科抽查約 2 成。見第三節「補缺口分流」 |
 | 工具與試跑 | **Astra medium**（腳本、行政試跑與格式維護） |
 | 第二審 | **Helium xhigh**，每科一次 |
-| 收尾 | Opus 審 → 預覽站 → 使用者看過 → 整科加入開放名單 |
+| 收尾 | **Opus 5.6 high** 審（不必 max）→ 預覽站 → 使用者看過 → 整科加入開放名單 |
 
 ## 二、每章交付
 
@@ -37,7 +37,7 @@
 | 1 選段排序 | Helium high | 修骨架：選段、排序、sharedAt、精選題、導讀 |
 | 2 補缺口 | Helium high＋（Muse＋Gemini）＋Neon high 核源 | 分流後補在知識頁（一個內容一個來源），章節檔改成 primary |
 | 3 第二審 | Helium xhigh | 整科抽查：漏節、重複、題目與段落對不上、導讀語氣 |
-| 4 收尾 | Opus | 審 diff、跑檢查、上預覽 |
+| 4 收尾 | Opus 5.6 high | 審 diff、跑檢查、上預覽 |
 | 5 開放 | 使用者 | 預覽站看過 → 整科加入 `approved.json` |
 
 流水線：A 科在步驟 1 時，B 科可先跑步驟 0、2；但 B 科不會先開放。

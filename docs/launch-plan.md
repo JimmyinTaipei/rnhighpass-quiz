@@ -19,7 +19,7 @@
 | 正式網址 | `quiz.rnhighpass.com`；封測期間 noindex（第四節發布當天拿掉） |
 | 資料庫 | Supabase 18 MB（上限 500 MB），migration 到 0030；D1 notes 到 0008；筆記在 D1、AI 不經伺服器，都不增加 Supabase 用量（[capacity-tiers](specs/capacity-tiers.md)） |
 | 已上線的大項 | S1 題目靜態化、D 線國考模式、R1–R3 總檢查與修正、W1 錯題標記、作答事件化（0028）、U1 個人筆記（四種來源）與題目 AI 問答、G-1 訪客臨時測驗、39 疾病索引、F-1 整卷作答方式、知識／表格 AI（12-16；螢光筆 12-16 公開、12-19 暫停，知識庫大調整完再開）、題目留言 U3～U3c（12-17 公開） |
-| 交辦方式 | Opus（A）規劃審核，可小改文案／文件／單行設定；程式與測試主力交 Codex Astra（最高 high，每 session 1～2 任務）；Neon 只派可等額度重置的任務；Duet／Muse 輪流（共用一個測試帳號）；提示詞在 [交辦提示詞](specs/交辦提示詞.md) |
+| 交辦方式 | Opus 5.6（A）規劃審核，日常 medium、收尾與碰資料的審查 high；程式與測試主力交 Codex Astra（最高 high，每 session 1～2 任務），額度不夠時另開 Opus 5.6 medium 製作對話；醫學內容交 Neon high（只派可等額度重置的任務）；各檔位見 [agent-workflow 第一節](agent-workflow.md)；Duet／Muse 輪流（共用一個測試帳號）；提示詞在 [交辦提示詞](specs/交辦提示詞.md) |
 
 ## 二、接下來（依序）
 

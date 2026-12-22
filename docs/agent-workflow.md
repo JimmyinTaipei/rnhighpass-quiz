@@ -3,24 +3,47 @@
 > 建立：2026-12-06（從 round-2026-12-06-plan 拆出長期有效的部分；該檔已刪，全文見 git 歷史 da8ce04 之前）
 > 用途：寫交辦 prompt、開工作環境、寫回報、審核合併部署時照這份。**要做什麼**看 [launch-plan](launch-plan.md) 第二節與 [feature-backlog](feature-backlog.md)
 
-## 一、分工（12-20 依 AA Index v5.1 重排，Helium 上線後）
+## 一、分工（12-22 依 AA Index v5.1 更新，Opus 5.6、Sonnet 5.6 上線後）
 
-| 誰（建議檔） | 做什麼 | 為什麼 |
+分數是 AA Index，費用是 AA 的每任務成本（美元），只用來比較消耗，不等於訂閱方案實際扣的額度
+
+### 什麼時候用誰
+
+| 情況 | 用誰、開哪一檔 | 為什麼 |
 |---|---|---|
-| Opus（A） | 規劃、寫規格與提示詞、審核、合併 main、部署；可小改文案／文件／單行設定，**不寫程式主力** | 全局與交接；Opus max 很貴，A 用平常檔即可 |
-| Codex Astra **medium**（54） | 程式主力：規格寫死、有範例可抄的包；測試腳本、E3 回歸 | 全表最便宜的中高分檔 |
-| Codex Astra **high**（58） | 新路由、資料讀寫、登入與個人資料、多頁共用元件、要自己取捨的包 | 每 session 只排 1～2 個任務 |
-| Antigravity Neon **high**（57） | **醫學內容正確度**：知識頁改寫、指引核對、C-2／C-3 類審查 | 知識可靠性比 Helium 好；看圖慢，只派可以等額度重置的 |
-| Antigravity Neon **medium**（51） | 中等的內容判斷（分類、對照、表格合併判斷） | 與 Helium high 同池同價，內容判斷較穩 |
-| Antigravity Helium **high**（50，預設） | 機械性大量修改（出處、標點、格式、改名）、文件整理、截圖巡檢 E-2、連結檢查 E-3、規格寫死的小元件 | 速度約 Neon 2 倍；**取代 hydrogen** |
-| Antigravity Helium **xhigh**（55） | Opus 額度吃緊時的第二審查者（程式 diff、規格一致性），或當 A 的備援（第八節） | 分數約等於 Opus max，消耗約 1/3；醫學內容仍交 Neon |
-| Codex（外包檢測） | 外部檢測、文件盤點 | — |
-| Duet／Muse | 看不到 repo 的走站測試，輪流（共用一個測試帳號） | — |
-| 網頁版 Gemini | 只審 GitHub 上的程式 | — |
+| 小改文案／文件／單行設定、更新交辦檔 | Opus 5.6 **low**（59，$1.42） | 和 medium 同分 |
+| A 的日常：規劃、寫規格與提示詞、分派、一般審查 | Opus 5.6 **medium**（59，$1.62） | 低檔就超過 Neon high（57）與 Astra high（58） |
+| 審資料讀寫／登入／權限的 diff、架構決定、整科收尾、切正式前最後審查 | Opus 5.6 **high**（61，$2.20） | 分數同 Astra max，費用約 1/4 |
+| high 審不出結論、關鍵程式跨很多檔、詳解爭議裁決 | Opus 5.6 **xhigh**（62，$3.35） | 實際使用的最高檔 |
+| 使用者指定的最關鍵裁決 | Opus 5.6 **max**（65，$11.56） | 費用是 xhigh 的 3.5 倍、只多 3 分，A 不自行開 |
+| 程式主力：規格寫死、有範例可抄的包；測試腳本、E3 回歸 | Codex Astra **medium**（54，$1.20） | 同分帶最便宜，用 Codex 額度 |
+| 新路由、資料讀寫、登入與個人資料、多頁共用元件 | Codex Astra **high**（58，$2.39） | 每 session 只排 1～2 個任務；Codex 額度不夠或最關鍵的包改派 Opus 5.6 high |
+| Codex 額度不夠時的日常程式 | Opus 5.6 **medium**，另開製作對話 | 不和 A 用同一個對話，審查才獨立 |
+| **醫學內容正確度**：知識頁改寫、指引核對、數字法規逐行核源、詳解查核 | Antigravity Neon **high**（57，$4.39） | 看幻覺率，不看智力分：Neon xhigh 14%、Helium xhigh 18%；Opus 5.6 還沒有公開數據（5.5 max 是 50%），有數據前不換。看圖慢，只派可以等額度重置的 |
+| 中等的內容判斷（分類、對照、表格合併判斷） | Antigravity Neon **medium**（51，$2.18） | 與 Helium high 費用相近，內容判斷較穩 |
+| 章節頁主製作、機械性大量修改、文件整理、截圖巡檢 E-2、連結檢查 E-3、規格寫死的小元件 | Antigravity Helium **high**（50，$2.28） | 速度約 Neon 2 倍 |
+| Gemini 額度不夠時的大量機械修改 | Sonnet 5.6 **high**（54，$1.40） | 用 Claude 額度；醫學內容照樣交 Neon 核 |
+| 整科第二審、可用檔案逐項驗證的複查 | Antigravity Helium **xhigh**（55，$3.80） | 和主製作不同檔位、不用 Claude 額度；醫學內容不交它 |
+| 外部檢測、文件盤點 | Codex | — |
+| 看不到 repo 的走站測試 | Duet／Muse 輪流 | 共用一個測試帳號 |
+| 審 GitHub 上的程式、審查包 | 網頁版 Gemini（Muse 操作） | — |
 
-不再派：hydrogen（被 Helium 取代）、Sonnet（high 38 不划算，xhigh 才有競爭力但消耗接近 Opus；後醫既有工作除外）；**Helium low／medium 只做分類、路由這種粗活**
+### 不要開的檔
 
-effort：**low** 只改文字或設定；**medium** 照規格做、有範例可抄；**high** 要自己找元件與資料、需要取捨；**extra high** 跨很多頁、含個人資料與邊界情況（未登入、過期、刪除）
+- Sonnet 5.6 low／medium（46／49）：要用就開 high；xhigh／max 不如直接用 Opus 5.6 medium
+- Astra xhigh／max、Neon xhigh：分數約等於 Opus 5.6 low～high，費用高很多
+- Helium low／medium（25／40）：只做分類、路由、單字卡這種粗活
+- hydrogen、Opus 5.5：不再派
+
+### 選檔原則
+
+1. 先看工作性質：**醫學內容看幻覺率 → Neon high**；其他看分數與哪個額度池有餘裕
+2. 高階模型開 low／medium，通常贏過低階開 high／max。例外是 Helium，high → xhigh 多 5 分，需要第二審時值得開
+3. Claude Code 換到 5.6 後 effort 會重設為 medium，5.5 的設定不沿用；開對話先確認檔位
+4. 安全機制可能把部分生物、醫學請求轉到舊模型；跑後醫或詳解裁決時看一下實際顯示的模型
+5. 一個對話只開一個檔位，檔位不同就換對話
+
+工作難度對照（製作者用）：**low** 只改文字或設定；**medium** 照規格做、有範例可抄；**high** 要自己找元件與資料、需要取捨；**xhigh** 跨很多頁、含個人資料與邊界情況（未登入、過期、刪除）。Opus 5.6 可以比這個對照低一檔
 
 ## 交辦提示詞怎麼維護（A 必做，12-20 使用者再次強調）
 
@@ -127,8 +150,8 @@ Opus 額度吃緊時，審查與進度管理可以交給 Neon 的一個對話。
 
 | 角色 | 誰可以當 | 負責 |
 | --- | --- | --- |
-| **A 審查與進度** | Opus，或使用者指定的一個 Neon high／Helium xhigh 對話 | 寫或確認規格、分派、審查、在 checklist 打勾、合併 main、部署、更新 launch-plan 版本 |
-| **B／C／D 製作** | Astra、Neon、Helium、Codex 的各個對話（Opus 例外自己做時也算） | 照規格做、commit、寫 report、在 checklist 寫一行狀態 |
+| **A 審查與進度** | Opus 5.6（日常 medium，整科收尾與碰資料的審查 high），或使用者指定的一個 Neon high／Helium xhigh 對話 | 寫或確認規格、分派、審查、在 checklist 打勾、合併 main、部署、更新 launch-plan 版本 |
+| **B／C／D 製作** | Astra、Neon、Helium、Codex、Sonnet 的各個對話，以及另開的 Opus 製作對話 | 照規格做、commit、寫 report、在 checklist 寫一行狀態 |
 
 - **同一時間只有一個 A**。checklist 頁首寫「目前 A：Opus」或「目前 A：Neon-A（對話名稱）」，換人時改這行
 - 只有 A 能合併 main、部署、套 migration、在 checklist 打勾 ✅；製作者只寫狀態，不打勾
