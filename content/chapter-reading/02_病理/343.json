@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 343,
-  "version": 6,
-  "revision": "rev-343-6",
+  "version": 7,
+  "revision": "rev-343-7",
   "status": "approved",
   "intro": "343/intro.md",
   "sections": [
@@ -153,8 +153,8 @@
       "key": "t-6770",
       "parent": "t-5792",
       "order": 2,
-      "natural_key": "免疫不全疾病>續發性免疫不全症（含後天免疫缺乏症候群）",
-      "title": "續發性免疫不全症（含後天免疫缺乏症候群）",
+      "natural_key": "免疫不全疾病>續發性免疫不全症",
+      "title": "續發性免疫不全症",
       "coverage": "primary",
       "items": [
         {
@@ -432,7 +432,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "23b20a60085b0950cfef4536f6feea64e939901d98a99ee34f8e86e4103957f5",
+  "sourceDigest": "47e4f632158bb36d2e752855f8ecef2dfa937ba6fc71aa99addd2b8591a30848",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

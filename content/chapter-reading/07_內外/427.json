@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 427,
-  "version": 4,
-  "revision": "rev-427-4",
+  "version": 5,
+  "revision": "rev-427-5",
   "status": "approved",
   "intro": "427/intro.md",
   "sections": [
@@ -51,8 +51,8 @@
       "key": "t-7733",
       "parent": "t-6173",
       "order": 2,
-      "natural_key": "眼睛疾病與護理>視網膜病變（視網膜剝離、糖尿病視網膜病變、黃斑部病變）",
-      "title": "視網膜病變（視網膜剝離、糖尿病視網膜病變、黃斑部病變）",
+      "natural_key": "眼睛疾病與護理>視網膜病變",
+      "title": "視網膜病變",
       "coverage": "primary",
       "items": [
         {
@@ -143,8 +143,8 @@
       "key": "t-7736",
       "parent": "t-6174",
       "order": 1,
-      "natural_key": "耳朵疾病與護理>外耳與中耳疾病（外耳炎、中耳炎、耳硬化症）",
-      "title": "外耳與中耳疾病（外耳炎、中耳炎、耳硬化症）",
+      "natural_key": "耳朵疾病與護理>外耳與中耳疾病",
+      "title": "外耳與中耳疾病",
       "coverage": "primary",
       "items": [
         {
@@ -179,8 +179,8 @@
       "key": "t-7737",
       "parent": "t-6174",
       "order": 2,
-      "natural_key": "耳朵疾病與護理>內耳疾病（動暈症、美尼爾氏症、聽神經瘤）",
-      "title": "內耳疾病（動暈症、美尼爾氏症、聽神經瘤）",
+      "natural_key": "耳朵疾病與護理>內耳疾病",
+      "title": "內耳疾病",
       "coverage": "primary",
       "items": [
         {
@@ -250,8 +250,8 @@
       "key": "t-7739",
       "parent": "t-6175",
       "order": 1,
-      "natural_key": "鼻科疾病與護理>鼻部外傷與構造異常（鼻出血、鼻骨折、鼻中隔彎曲、鼻息肉）",
-      "title": "鼻部外傷與構造異常（鼻出血、鼻骨折、鼻中隔彎曲、鼻息肉）",
+      "natural_key": "鼻科疾病與護理>鼻部外傷與構造異常",
+      "title": "鼻部外傷與構造異常",
       "coverage": "primary",
       "items": [
         {
@@ -272,8 +272,8 @@
       "key": "t-7740",
       "parent": "t-6175",
       "order": 2,
-      "natural_key": "鼻科疾病與護理>鼻部感染性疾病（鼻炎、鼻竇炎）與鼻咽癌",
-      "title": "鼻部感染性疾病（鼻炎、鼻竇炎）與鼻咽癌",
+      "natural_key": "鼻科疾病與護理>鼻部感染性疾病與鼻咽癌",
+      "title": "鼻部感染性疾病與鼻咽癌",
       "coverage": "primary",
       "items": [
         {
@@ -377,7 +377,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "626145318308e9f9de5784d7145cdeb10656907755fee22b8983b0d1e9626149",
+  "sourceDigest": "c9f73e87b0f3815d5e478683f12454a60562570155afb637c9e4040d90ca3f3f",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

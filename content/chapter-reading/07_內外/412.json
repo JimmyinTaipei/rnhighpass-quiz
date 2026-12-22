@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 412,
-  "version": 5,
-  "revision": "rev-412-5",
+  "version": 6,
+  "revision": "rev-412-6",
   "status": "approved",
   "intro": "412/intro.md",
   "sections": [
@@ -121,8 +121,8 @@
       "key": "t-7551",
       "parent": "t-6101",
       "order": 1,
-      "natural_key": "過敏反應疾病>第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）",
-      "title": "第三型過敏反應（全身性紅斑性狼瘡、類風濕性關節炎）",
+      "natural_key": "過敏反應疾病>第三型過敏反應",
+      "title": "第三型過敏反應",
       "coverage": "primary",
       "items": [
         {
@@ -178,8 +178,8 @@
       "key": "t-7552",
       "parent": "t-6101",
       "order": 2,
-      "natural_key": "過敏反應疾病>第一型過敏反應（過敏性休克、異位性過敏）",
-      "title": "第一型過敏反應（過敏性休克、異位性過敏）",
+      "natural_key": "過敏反應疾病>第一型過敏反應",
+      "title": "第一型過敏反應",
       "coverage": "primary",
       "items": [
         {
@@ -229,8 +229,8 @@
       "key": "t-7553",
       "parent": "t-6101",
       "order": 3,
-      "natural_key": "過敏反應疾病>第二型過敏反應（溶血性輸血反應、自體免疫疾病）",
-      "title": "第二型過敏反應（溶血性輸血反應、自體免疫疾病）",
+      "natural_key": "過敏反應疾病>第二型過敏反應",
+      "title": "第二型過敏反應",
       "coverage": "primary",
       "items": [
         {
@@ -251,8 +251,8 @@
       "key": "t-7554",
       "parent": "t-6101",
       "order": 4,
-      "natural_key": "過敏反應疾病>第四型過敏反應（接觸性皮膚炎、肉芽腫）",
-      "title": "第四型過敏反應（接觸性皮膚炎、肉芽腫）",
+      "natural_key": "過敏反應疾病>第四型過敏反應",
+      "title": "第四型過敏反應",
       "coverage": "primary",
       "items": [
         {
@@ -305,8 +305,8 @@
       "key": "t-7555",
       "parent": "t-6102",
       "order": 1,
-      "natural_key": "免疫缺陷症>繼發性免疫缺陷症（人類免疫缺乏病毒感染）",
-      "title": "繼發性免疫缺陷症（人類免疫缺乏病毒感染）",
+      "natural_key": "免疫缺陷症>繼發性免疫缺陷症",
+      "title": "繼發性免疫缺陷症",
       "coverage": "primary",
       "items": [
         {
@@ -456,7 +456,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6176c5ca6f53afdbbd77cfa1bdcd0d967275c92be09b50beeb9a5a10bb3070bc",
+  "sourceDigest": "f956f2409160c42d5df3124833e76e5c317b40d3314888f99bac333feb553835",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

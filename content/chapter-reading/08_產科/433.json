@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 433,
-  "version": 4,
-  "revision": "rev-433-4",
+  "version": 5,
+  "revision": "rev-433-5",
   "status": "approved",
-  "sourceDigest": "9e1fb1c5f91d565f82a37207e71fb2d6d638ee33544401a571b9fe62795e537b",
+  "sourceDigest": "5d3ff4dc06ad93318c27219b8db7df65ed141bee133a5d4678acedbe67fdc1aa",
   "intro": "433/intro.md",
   "sections": [
     {
@@ -23,8 +23,8 @@
       "key": "t-7815",
       "parent": "t-6200",
       "order": 1,
-      "natural_key": "影響分娩的因素>產道（骨性骨盆構造、假骨盆與真骨盆、利於分娩的骨盆類型）",
-      "title": "產道（骨性骨盆構造、假骨盆與真骨盆、利於分娩的骨盆類型）",
+      "natural_key": "影響分娩的因素>產道",
+      "title": "產道",
       "coverage": "primary",
       "items": [
         {
@@ -44,8 +44,8 @@
       "key": "t-7816",
       "parent": "t-6200",
       "order": 2,
-      "natural_key": "影響分娩的因素>娩出物（胎頭、胎勢、胎兒軸位、先露部位、胎產式、胎位）",
-      "title": "娩出物（胎頭、胎勢、胎兒軸位、先露部位、胎產式、胎位）",
+      "natural_key": "影響分娩的因素>娩出物",
+      "title": "娩出物",
       "coverage": "primary",
       "items": [
         {
@@ -74,8 +74,8 @@
       "key": "t-7818",
       "parent": "t-6200",
       "order": 3,
-      "natural_key": "影響分娩的因素>分娩力量（子宮收縮力、子宮收縮與陣痛的名稱、腹壓）",
-      "title": "分娩力量（子宮收縮力、子宮收縮與陣痛的名稱、腹壓）",
+      "natural_key": "影響分娩的因素>分娩力量",
+      "title": "分娩力量",
       "coverage": "primary",
       "items": [
         {
@@ -168,8 +168,8 @@
       "key": "t-7822",
       "parent": "t-6202",
       "order": 2,
-      "natural_key": "分娩開始與產兆>產兆（假陣痛、腹輕感、現血、子宮頸變化、胎膜破裂、體重減輕）",
-      "title": "產兆（假陣痛、腹輕感、現血、子宮頸變化、胎膜破裂、體重減輕）",
+      "natural_key": "分娩開始與產兆>產兆",
+      "title": "產兆",
       "coverage": "primary",
       "items": [
         {

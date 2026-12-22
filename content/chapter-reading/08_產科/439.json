@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 439,
-  "version": 5,
-  "revision": "rev-439-5",
+  "version": 6,
+  "revision": "rev-439-6",
   "status": "approved",
   "intro": "439/intro.md",
   "sections": [
@@ -185,8 +185,8 @@
       "key": "t-7932",
       "parent": "t-6233",
       "order": 8,
-      "natural_key": "產後出血>席漢氏症候群（Sheehan's syndrome）",
-      "title": "席漢氏症候群（Sheehan's syndrome）",
+      "natural_key": "產後出血>席漢氏症候群",
+      "title": "席漢氏症候群",
       "coverage": "primary",
       "items": [
         {
@@ -506,7 +506,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "162749afc215085965ffb5292810b90626ccdab354aaeb57223e88c5b980bc68",
+  "sourceDigest": "a167e090f356ee3e6d7a855b2365de0f7e3e6a576bd65a1823358fce0076f7e8",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

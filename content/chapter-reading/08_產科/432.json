@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 432,
-  "version": 5,
-  "revision": "rev-432-5",
+  "version": 6,
+  "revision": "rev-432-6",
   "status": "approved",
-  "sourceDigest": "0e1a56bd04af362334239f61615beef6ea8efb22f4e3b2a90f59dd06897bf2f6",
+  "sourceDigest": "ac3b74010f00a6885a788b66ba78a1b31de6f3e2ab319fd7bdc764dd84effbd3",
   "intro": "432/intro.md",
   "sections": [
     {
@@ -23,8 +23,8 @@
       "key": "t-7800",
       "parent": "t-6194",
       "order": 1,
-      "natural_key": "懷孕時常見不適之處理>第一妊娠期不適（噁心嘔吐、鼻塞流鼻血、頻尿尿急、乳房壓痛、陰道分泌物增加）",
-      "title": "第一妊娠期不適（噁心嘔吐、鼻塞流鼻血、頻尿尿急、乳房壓痛、陰道分泌物增加）",
+      "natural_key": "懷孕時常見不適之處理>第一妊娠期不適",
+      "title": "第一妊娠期不適",
       "coverage": "primary",
       "items": [
         {
@@ -45,8 +45,8 @@
       "key": "t-7799",
       "parent": "t-6194",
       "order": 2,
-      "natural_key": "懷孕時常見不適之處理>第二及第三妊娠期不適（心灼熱感、下肢水腫、靜脈曲張、痔瘡、便秘、背痛、小腿抽痛、眩暈與昏厥、呼吸短促、腹股溝疼痛、腕隧道症候群）",
-      "title": "第二及第三妊娠期不適（心灼熱感、下肢水腫、靜脈曲張、痔瘡、便秘、背痛、小腿抽痛、眩暈與昏厥、呼吸短促、腹股溝疼痛、腕隧道症候群）",
+      "natural_key": "懷孕時常見不適之處理>第二及第三妊娠期不適",
+      "title": "第二及第三妊娠期不適",
       "coverage": "primary",
       "items": [
         {
@@ -213,8 +213,8 @@
       "key": "t-7806",
       "parent": "t-6196",
       "order": 1,
-      "natural_key": "妊娠期的營養>熱量與營養素需求（蛋白質、脂肪、碳水化合物、礦物質、維生素）",
-      "title": "熱量與營養素需求（蛋白質、脂肪、碳水化合物、礦物質、維生素）",
+      "natural_key": "妊娠期的營養>熱量與營養素需求",
+      "title": "熱量與營養素需求",
       "coverage": "primary",
       "items": [
         {

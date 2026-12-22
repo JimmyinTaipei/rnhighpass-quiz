@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 423,
-  "version": 4,
-  "revision": "rev-423-4",
+  "version": 5,
+  "revision": "rev-423-5",
   "status": "approved",
   "intro": "423/intro.md",
   "sections": [
@@ -619,8 +619,8 @@
       "key": "t-7687",
       "parent": "t-6153",
       "order": 1,
-      "natural_key": "周圍血管疾病>靜脈及淋巴疾病（靜脈栓塞、靜脈曲張、淋巴水腫）",
-      "title": "靜脈及淋巴疾病（靜脈栓塞、靜脈曲張、淋巴水腫）",
+      "natural_key": "周圍血管疾病>靜脈及淋巴疾病",
+      "title": "靜脈及淋巴疾病",
       "coverage": "primary",
       "items": [
         {
@@ -734,8 +734,8 @@
       "key": "t-7689",
       "parent": "t-6153",
       "order": 3,
-      "natural_key": "周圍血管疾病>周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病）",
-      "title": "周邊動脈血管疾病（動脈瘤、周邊動脈阻塞疾病、雷諾氏病、伯格氏病）",
+      "natural_key": "周圍血管疾病>周邊動脈血管疾病",
+      "title": "周邊動脈血管疾病",
       "coverage": "primary",
       "items": [
         {
@@ -822,7 +822,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "491c8953ab71d52a59f099d15486a33894dc6f8dd8f76b7985ede8814924be70",
+  "sourceDigest": "a891078410a1e54dfef2eb894f6ebe2bae99ca4b0c9c330b147e046e22453f4e",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

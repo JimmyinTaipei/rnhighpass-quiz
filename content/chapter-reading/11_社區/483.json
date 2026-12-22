@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 483,
-  "version": 6,
-  "revision": "rev-483-6",
+  "version": 7,
+  "revision": "rev-483-7",
   "status": "approved",
   "intro": "483/intro.md",
   "sections": [
@@ -98,8 +98,8 @@
       "key": "t-8505",
       "parent": "t-6443",
       "order": 2,
-      "natural_key": "學校衛生工作模式>健康促進學校（三大動力、三大內容）",
-      "title": "健康促進學校（三大動力、三大內容）",
+      "natural_key": "學校衛生工作模式>健康促進學校",
+      "title": "健康促進學校",
       "coverage": "shared",
       "items": [
         {
@@ -279,7 +279,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "fd416beea227504db63601abcd6377ff648e71ce64871cc3a2a260c0ba35f451",
+  "sourceDigest": "ad989c12fdb4b0b393d0b7982911677febd3b3092fb5c6ef344097af83f8befe",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

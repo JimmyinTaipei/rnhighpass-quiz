@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 442,
-  "version": 4,
-  "revision": "rev-442-4",
+  "version": 5,
+  "revision": "rev-442-5",
   "status": "approved",
   "intro": "442/intro.md",
   "sections": [
@@ -361,8 +361,8 @@
       "key": "t-7998",
       "parent": "t-6256",
       "order": 3,
-      "natural_key": "氣質、發展篩檢與特殊問題>兒童發展之特殊問題(如唐氏症)",
-      "title": "兒童發展之特殊問題(如唐氏症)",
+      "natural_key": "氣質、發展篩檢與特殊問題>兒童發展之特殊問題",
+      "title": "兒童發展之特殊問題",
       "coverage": "primary",
       "items": [
         {
@@ -505,7 +505,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "deadfede3b16fda8a32582b959b3d742c8290efb7770049bd05df585d757df8d",
+  "sourceDigest": "a44d8563cab53335a1aa6c36381786693ea0b5d0ed44436d8aa10eca0fa13445",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

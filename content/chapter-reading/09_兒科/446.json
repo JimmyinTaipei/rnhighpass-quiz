@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 446,
-  "version": 4,
-  "revision": "rev-446-4",
+  "version": 5,
+  "revision": "rev-446-5",
   "status": "approved",
   "intro": "446/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-8033",
       "parent": "t-6271",
       "order": 1,
-      "natural_key": "兒童對死亡的概念>兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論)",
-      "title": "兒童死亡概念的發展(皮亞傑、娜姬、克恩、艾瑞克森理論)",
+      "natural_key": "兒童對死亡的概念>兒童死亡概念的發展",
+      "title": "兒童死亡概念的發展",
       "coverage": "primary",
       "items": [
         {
@@ -98,8 +98,8 @@
       "key": "t-8036",
       "parent": "t-6272",
       "order": 1,
-      "natural_key": "兒童及家庭對瀕死的反應>兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應)",
-      "title": "兒童對瀕死的反應(自覺、庫柏勒羅斯瀕死過程理論、心理與生理反應)",
+      "natural_key": "兒童及家庭對瀕死的反應>兒童對瀕死的反應",
+      "title": "兒童對瀕死的反應",
       "coverage": "primary",
       "items": [
         {
@@ -250,7 +250,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "5df240149f3cc56a13f957d4a7cd10ab1005bbb692ba11456cdcb0569a853e17",
+  "sourceDigest": "c08b0fd3e46fefecb91147034bda44a1dd9f5ca7eef21dc456c401f0b7a9c96a",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

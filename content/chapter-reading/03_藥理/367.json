@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 367,
-  "version": 4,
-  "revision": "rev-367-4",
+  "version": 5,
+  "revision": "rev-367-5",
   "status": "approved",
   "intro": "367/intro.md",
   "sections": [
@@ -254,8 +254,8 @@
       "key": "t-7053",
       "parent": "t-5903",
       "order": 6,
-      "natural_key": "抗生素類藥物>Quinolone（Fluoroquinolone）類",
-      "title": "Quinolone（Fluoroquinolone）類",
+      "natural_key": "抗生素類藥物>Quinolone類",
+      "title": "Quinolone類",
       "coverage": "primary",
       "items": [
         {
@@ -861,7 +861,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4317c2ba72813a1b45ad0034279988c041d3e1431ba737a6833dce60c1d46292",
+  "sourceDigest": "0d9afbc350eca3c65f6b94c94e7219434f438bee5ef4ea13a32ce75f8211c6ad",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

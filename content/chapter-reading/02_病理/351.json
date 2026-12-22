@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 351,
-  "version": 4,
-  "revision": "rev-351-4",
+  "version": 5,
+  "revision": "rev-351-5",
   "status": "approved",
   "intro": "351/intro.md",
   "sections": [
@@ -110,8 +110,8 @@
       "key": "t-6850",
       "parent": "t-5826",
       "order": 3,
-      "natural_key": "肝臟疾病>肝腫瘤（良性與惡性）",
-      "title": "肝腫瘤（良性與惡性）",
+      "natural_key": "肝臟疾病>肝腫瘤",
+      "title": "肝腫瘤",
       "coverage": "primary",
       "items": [
         {
@@ -142,8 +142,8 @@
       "key": "t-6851",
       "parent": "t-5827",
       "order": 1,
-      "natural_key": "膽道系統疾病>膽道疾病（含阻塞性黃疸）",
-      "title": "膽道疾病（含阻塞性黃疸）",
+      "natural_key": "膽道系統疾病>膽道疾病",
+      "title": "膽道疾病",
       "coverage": "primary",
       "items": [
         {
@@ -279,7 +279,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "08f9e1f946e5188c5cdc6f146e251804aa0381fc3be918e4c7fa6ff94913c0fc",
+  "sourceDigest": "b2bd17380d3cb3a7a3bd76e582dc7bfe784f9069a1430c0e976ad674778fb5ac",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

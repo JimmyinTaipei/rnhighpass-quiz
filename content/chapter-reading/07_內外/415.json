@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 415,
-  "version": 3,
-  "revision": "rev-415-3",
+  "version": 4,
+  "revision": "rev-415-4",
   "status": "approved",
   "intro": "415/intro.md",
   "sections": [
@@ -112,8 +112,8 @@
       "key": "t-7585",
       "parent": "t-6113",
       "order": 1,
-      "natural_key": "常見傳染病與護理>病媒傳染疾病（登革熱等）",
-      "title": "病媒傳染疾病（登革熱等）",
+      "natural_key": "常見傳染病與護理>病媒傳染疾病",
+      "title": "病媒傳染疾病",
       "coverage": "primary",
       "items": [
         {
@@ -142,8 +142,8 @@
       "key": "t-7586",
       "parent": "t-6113",
       "order": 2,
-      "natural_key": "常見傳染病與護理>呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）",
-      "title": "呼吸道傳染病（嚴重急性呼吸道症候群、新型流感、COVID-19）",
+      "natural_key": "常見傳染病與護理>呼吸道傳染病",
+      "title": "呼吸道傳染病",
       "coverage": "primary",
       "items": [
         {
@@ -207,8 +207,8 @@
       "key": "t-7587",
       "parent": "t-6113",
       "order": 3,
-      "natural_key": "常見傳染病與護理>人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）",
-      "title": "人畜共通與其他傳染病（漢生病、狂犬病、肉毒桿菌中毒、庫賈氏病等）",
+      "natural_key": "常見傳染病與護理>人畜共通與其他傳染病",
+      "title": "人畜共通與其他傳染病",
       "coverage": "primary",
       "items": [
         {
@@ -272,8 +272,8 @@
       "key": "t-7588",
       "parent": "t-6113",
       "order": 4,
-      "natural_key": "常見傳染病與護理>腸道傳染病（痢疾、霍亂、傷寒）",
-      "title": "腸道傳染病（痢疾、霍亂、傷寒）",
+      "natural_key": "常見傳染病與護理>腸道傳染病",
+      "title": "腸道傳染病",
       "coverage": "primary",
       "items": [
         {
@@ -415,7 +415,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "f643f1b091417b15ddd808153534194c94b4aadc39019d2dfea1be22a4b4fee2",
+  "sourceDigest": "eb2255be86ef7d0152a80f4b25adf064047d7efee6ecc5bc3c27121fae5d9959",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

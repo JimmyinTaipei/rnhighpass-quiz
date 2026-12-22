@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 355,
-  "version": 4,
-  "revision": "rev-355-4",
+  "version": 5,
+  "revision": "rev-355-5",
   "status": "approved",
   "intro": "355/intro.md",
   "sections": [
@@ -288,8 +288,8 @@
       "key": "t-6892",
       "parent": "t-5844",
       "order": 3,
-      "natural_key": "皮膚疾病>皮膚腫瘤（表皮層與真皮層）",
-      "title": "皮膚腫瘤（表皮層與真皮層）",
+      "natural_key": "皮膚疾病>皮膚腫瘤",
+      "title": "皮膚腫瘤",
       "coverage": "primary",
       "items": [
         {
@@ -365,7 +365,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c76f1678da1ae1dfe6729115509b97dacff2d073636027fe1fd869bcf2aa879a",
+  "sourceDigest": "9a9d21f8231e74aa12cbad4bf43a0f022a307a4fda907c2f56c0b9ba4ce6906b",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

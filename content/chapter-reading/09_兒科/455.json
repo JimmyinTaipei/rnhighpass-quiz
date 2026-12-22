@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 455,
-  "version": 5,
-  "revision": "rev-455-5",
+  "version": 6,
+  "revision": "rev-455-6",
   "status": "approved",
   "sections": [
     {
@@ -21,8 +21,8 @@
       "key": "t-8122",
       "parent": "t-6305",
       "order": 1,
-      "natural_key": "常見內分泌系統疾病>腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
-      "title": "腎上腺、性腺與胰島素分泌異常(先天性腎上腺增生症、性早熟、糖尿病)",
+      "natural_key": "常見內分泌系統疾病>腎上腺、性腺與胰島素分泌異常",
+      "title": "腎上腺、性腺與胰島素分泌異常",
       "coverage": "primary",
       "items": [
         {
@@ -111,8 +111,8 @@
       "key": "t-8125",
       "parent": "t-6305",
       "order": 4,
-      "natural_key": "常見內分泌系統疾病>腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
-      "title": "腦下腺分泌異常(生長素缺乏/過多、尿崩症、抗利尿素分泌不良症候群)",
+      "natural_key": "常見內分泌系統疾病>腦下腺分泌異常",
+      "title": "腦下腺分泌異常",
       "coverage": "primary",
       "items": [
         {
@@ -213,8 +213,8 @@
       "key": "t-8127",
       "parent": "t-6306",
       "order": 1,
-      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
-      "title": "慢性疾病兒童照護的趨勢(以發展概念、以家庭為中心、正常化)",
+      "natural_key": "慢性疾病兒童及其家庭之護理>慢性疾病兒童照護的趨勢",
+      "title": "慢性疾病兒童照護的趨勢",
       "coverage": "primary",
       "items": [
         {
@@ -284,7 +284,7 @@
     }
   ],
   "intro": "455/intro.md",
-  "sourceDigest": "83a2f4185a543f060f08a3dfbabfe45e6e8743e8987a9ccc2a7cd4987477d032",
+  "sourceDigest": "ef3c597b3d6b7ac968fc0c3ccd06823b5159fd9691fbb5bb07a965c86e6563d4",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

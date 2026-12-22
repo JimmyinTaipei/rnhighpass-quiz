@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 417,
-  "version": 5,
-  "revision": "rev-417-5",
+  "version": 6,
+  "revision": "rev-417-6",
   "status": "approved",
   "intro": "417/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-7601",
       "parent": "t-6119",
       "order": 1,
-      "natural_key": "口腔與食道疾病>食道癌與食道其他疾病（憩室、弛緩不能、裂孔疝氣）",
-      "title": "食道癌與食道其他疾病（憩室、弛緩不能、裂孔疝氣）",
+      "natural_key": "口腔與食道疾病>食道癌與食道其他疾病",
+      "title": "食道癌與食道其他疾病",
       "coverage": "primary",
       "items": [
         {
@@ -307,8 +307,8 @@
       "key": "t-7607",
       "parent": "t-6121",
       "order": 1,
-      "natural_key": "腸道疾病>血管障礙性與機械障礙性腸道疾病（缺血性疾病、腸阻塞、腸套疊、痔瘡）",
-      "title": "血管障礙性與機械障礙性腸道疾病（缺血性疾病、腸阻塞、腸套疊、痔瘡）",
+      "natural_key": "腸道疾病>血管障礙性與機械障礙性腸道疾病",
+      "title": "血管障礙性與機械障礙性腸道疾病",
       "coverage": "primary",
       "items": [
         {
@@ -465,8 +465,8 @@
       "key": "t-7609",
       "parent": "t-6121",
       "order": 3,
-      "natural_key": "腸道疾病>腸道感染與發炎性腸道疾病（含闌尾炎、腹膜炎）",
-      "title": "腸道感染與發炎性腸道疾病（含闌尾炎、腹膜炎）",
+      "natural_key": "腸道疾病>腸道感染與發炎性腸道疾病",
+      "title": "腸道感染與發炎性腸道疾病",
       "coverage": "primary",
       "items": [
         {
@@ -782,7 +782,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "ebf59bd803be608dcf09f361f7368d3a53251c30bcce2cd1defc11d9719a2392",
+  "sourceDigest": "b50d8489c1947bcde393b77891d42ecc8af3988063b8232d80b95c7f5ce3a99e",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

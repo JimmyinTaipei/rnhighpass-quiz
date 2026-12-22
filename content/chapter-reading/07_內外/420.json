@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 420,
-  "version": 5,
-  "revision": "rev-420-5",
+  "version": 6,
+  "revision": "rev-420-6",
   "status": "approved",
   "intro": "420/intro.md",
   "sections": [
@@ -350,8 +350,8 @@
       "key": "t-7646",
       "parent": "t-6136",
       "order": 4,
-      "natural_key": "腎臟疾病>腎臟免疫性疾病（腎絲球腎炎、腎病症候群）",
-      "title": "腎臟免疫性疾病（腎絲球腎炎、腎病症候群）",
+      "natural_key": "腎臟疾病>腎臟免疫性疾病",
+      "title": "腎臟免疫性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -436,8 +436,8 @@
       "key": "t-7647",
       "parent": "t-6136",
       "order": 5,
-      "natural_key": "腎臟疾病>腎臟感染性疾病（腎盂腎炎、腎結核）",
-      "title": "腎臟感染性疾病（腎盂腎炎、腎結核）",
+      "natural_key": "腎臟疾病>腎臟感染性疾病",
+      "title": "腎臟感染性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -480,8 +480,8 @@
       "key": "t-7648",
       "parent": "t-6136",
       "order": 6,
-      "natural_key": "腎臟疾病>腎臟先天性與退化性疾病（多囊性腎病、腎硬化症、糖尿病腎病變）",
-      "title": "腎臟先天性與退化性疾病（多囊性腎病、腎硬化症、糖尿病腎病變）",
+      "natural_key": "腎臟疾病>腎臟先天性與退化性疾病",
+      "title": "腎臟先天性與退化性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -520,8 +520,8 @@
       "key": "t-7649",
       "parent": "t-6137",
       "order": 1,
-      "natural_key": "泌尿道疾病>泌尿道阻塞（尿石症、腎盂積水）",
-      "title": "泌尿道阻塞（尿石症、腎盂積水）",
+      "natural_key": "泌尿道疾病>泌尿道阻塞",
+      "title": "泌尿道阻塞",
       "coverage": "primary",
       "items": [
         {
@@ -599,8 +599,8 @@
       "key": "t-7650",
       "parent": "t-6137",
       "order": 2,
-      "natural_key": "泌尿道疾病>泌尿道感染（尿道炎、膀胱炎）",
-      "title": "泌尿道感染（尿道炎、膀胱炎）",
+      "natural_key": "泌尿道疾病>泌尿道感染",
+      "title": "泌尿道感染",
       "coverage": "primary",
       "items": [
         {
@@ -671,8 +671,8 @@
       "key": "t-7651",
       "parent": "t-6137",
       "order": 3,
-      "natural_key": "泌尿道疾病>泌尿系統腫瘤（腎細胞癌、膀胱癌）",
-      "title": "泌尿系統腫瘤（腎細胞癌、膀胱癌）",
+      "natural_key": "泌尿道疾病>泌尿系統腫瘤",
+      "title": "泌尿系統腫瘤",
       "coverage": "primary",
       "items": [
         {
@@ -822,7 +822,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "49a2d774d55923dbd8761fe2c3bc9b79e62fb6caacd6d983f773e10ea741bd3e",
+  "sourceDigest": "46c4ca358935c9f46a8d7fa4d4137785c59a5b43410c7eebe295cfcf8a428a3c",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

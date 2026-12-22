@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 383,
-  "version": 3,
-  "revision": "rev-383-3",
+  "version": 4,
+  "revision": "rev-383-4",
   "status": "approved",
   "intro": "383/intro.md",
   "sections": [
@@ -137,8 +137,8 @@
       "key": "t-5979",
       "parent": null,
       "order": 3,
-      "natural_key": "深部性黴菌病（伺機性/全身性感染）",
-      "title": "深部性黴菌病（伺機性/全身性感染）",
+      "natural_key": "深部性黴菌病",
+      "title": "深部性黴菌病",
       "coverage": "primary",
       "items": [],
       "practiceIds": [],
@@ -148,7 +148,7 @@
       "key": "t-7226",
       "parent": "t-5979",
       "order": 1,
-      "natural_key": "深部性黴菌病（伺機性/全身性感染）>念珠菌病",
+      "natural_key": "深部性黴菌病>念珠菌病",
       "title": "念珠菌病",
       "coverage": "primary",
       "items": [
@@ -192,7 +192,7 @@
       "key": "t-7227",
       "parent": "t-5979",
       "order": 2,
-      "natural_key": "深部性黴菌病（伺機性/全身性感染）>隱球菌病與隱球菌性腦膜炎",
+      "natural_key": "深部性黴菌病>隱球菌病與隱球菌性腦膜炎",
       "title": "隱球菌病與隱球菌性腦膜炎",
       "coverage": "primary",
       "items": [
@@ -215,7 +215,7 @@
       "key": "t-7228",
       "parent": "t-5979",
       "order": 3,
-      "natural_key": "深部性黴菌病（伺機性/全身性感染）>麴菌病與肺麴黴菌病",
+      "natural_key": "深部性黴菌病>麴菌病與肺麴黴菌病",
       "title": "麴菌病與肺麴黴菌病",
       "coverage": "primary",
       "items": [
@@ -238,7 +238,7 @@
       "key": "t-7229",
       "parent": "t-5979",
       "order": 4,
-      "natural_key": "深部性黴菌病（伺機性/全身性感染）>肺囊蟲肺炎",
+      "natural_key": "深部性黴菌病>肺囊蟲肺炎",
       "title": "肺囊蟲肺炎",
       "coverage": "primary",
       "items": [
@@ -261,7 +261,7 @@
       "key": "t-7230",
       "parent": "t-5979",
       "order": 5,
-      "natural_key": "深部性黴菌病（伺機性/全身性感染）>接合菌病與毛黴菌病",
+      "natural_key": "深部性黴菌病>接合菌病與毛黴菌病",
       "title": "接合菌病與毛黴菌病",
       "coverage": "primary",
       "items": [
@@ -286,7 +286,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "750832319814fd32a0597fea9f9fcae108edbba6e74978bcc56e3aa6a1857d64",
+  "sourceDigest": "a4c98013a62bfb91a7a969c863a42e3d7bf447bf13734508f725df901169f845",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 486,
-  "version": 5,
-  "revision": "rev-486-5",
+  "version": 6,
+  "revision": "rev-486-6",
   "status": "approved",
   "intro": "486/intro.md",
   "sections": [
@@ -293,8 +293,8 @@
       "key": "t-8538",
       "parent": "t-6460",
       "order": 2,
-      "natural_key": "氣候變遷與健康調適>氣候變遷對健康可能的影響（熱危害、傳染性疾病、空氣污染）",
-      "title": "氣候變遷對健康可能的影響（熱危害、傳染性疾病、空氣污染）",
+      "natural_key": "氣候變遷與健康調適>氣候變遷對健康可能的影響",
+      "title": "氣候變遷對健康可能的影響",
       "coverage": "shared",
       "items": [
         {
@@ -316,8 +316,8 @@
       "key": "t-8539",
       "parent": "t-6460",
       "order": 3,
-      "natural_key": "氣候變遷與健康調適>氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
-      "title": "氣候變遷下社區的挑戰（溫度監測預警、社區綠化、弱勢族群健康照護）",
+      "natural_key": "氣候變遷與健康調適>氣候變遷下社區的挑戰",
+      "title": "氣候變遷下社區的挑戰",
       "coverage": "primary",
       "items": [
         {
@@ -381,7 +381,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "162f034a19830935ad2ca5b0564061df4eb6f04d73e11fb8986a7a06cdfccb42",
+  "sourceDigest": "ba4bfaf69aed799d505015edac60d6bb934370ffd78f35cac96279fe033b06b1",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

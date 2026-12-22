@@ -6,7 +6,7 @@ dzTags: [產後乳房脹痛, 乳腺管阻塞, 乳汁分泌不足, 母乳哺育�
 system: obstetrics
 group: perinatal-care
 chapters:
-  - 產科-Ch08產後期之護理 > 產後護理措施 > 餵奶（不同階段的母乳、母乳哺餵、母乳哺餵常見問題及處理、母乳哺餵禁忌、配方奶）
+  - 產科-Ch08產後期之護理 > 產後護理措施 > 餵奶
 reviewed: false
 updated: 2026-10-27
 references:

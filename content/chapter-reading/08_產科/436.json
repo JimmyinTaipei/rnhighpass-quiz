@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 436,
-  "version": 5,
-  "revision": "rev-436-5",
+  "version": 6,
+  "revision": "rev-436-6",
   "status": "approved",
   "intro": "436/intro.md",
   "sections": [
@@ -477,8 +477,8 @@
       "key": "t-7873",
       "parent": "t-6215",
       "order": 1,
-      "natural_key": "新生兒篩檢與日常照護>新生兒餵食（營養需要、餵食種類）",
-      "title": "新生兒餵食（營養需要、餵食種類）",
+      "natural_key": "新生兒篩檢與日常照護>新生兒餵食",
+      "title": "新生兒餵食",
       "coverage": "primary",
       "items": [
         {
@@ -500,8 +500,8 @@
       "key": "t-7874",
       "parent": "t-6215",
       "order": 2,
-      "natural_key": "新生兒篩檢與日常照護>父母的衛教（沐浴、皮膚護理、衣物、姿勢、抱持法）",
-      "title": "父母的衛教（沐浴、皮膚護理、衣物、姿勢、抱持法）",
+      "natural_key": "新生兒篩檢與日常照護>父母的衛教",
+      "title": "父母的衛教",
       "coverage": "primary",
       "items": [
         {
@@ -643,7 +643,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "fbd191e8afb1bd06799d347960436eb8bbd9af3f5074056128bc6bffeacb989a",
+  "sourceDigest": "edd44766af6107491ce4e0e8bca656206cb1ca425a10002378ff92938e3da5a4",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 453,
-  "version": 6,
-  "revision": "rev-453-6",
+  "version": 7,
+  "revision": "rev-453-7",
   "status": "approved",
   "sections": [
     {
@@ -21,8 +21,8 @@
       "key": "t-8101",
       "parent": "t-6298",
       "order": 1,
-      "natural_key": "兒童神經系統之解剖生理與評估>解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
-      "title": "解剖生理特徵(腦、腦神經、脊髓、腦脊髓膜、循環與灌流)",
+      "natural_key": "兒童神經系統之解剖生理與評估>解剖生理特徵",
+      "title": "解剖生理特徵",
       "coverage": "primary",
       "items": [
         {
@@ -61,8 +61,8 @@
       "key": "t-8102",
       "parent": "t-6298",
       "order": 2,
-      "natural_key": "兒童神經系統之解剖生理與評估>評估與檢查(意識程度、生命徵象、特殊測試)",
-      "title": "評估與檢查(意識程度、生命徵象、特殊測試)",
+      "natural_key": "兒童神經系統之解剖生理與評估>評估與檢查",
+      "title": "評估與檢查",
       "coverage": "primary",
       "items": [
         {
@@ -315,7 +315,7 @@
     }
   ],
   "intro": "453/intro.md",
-  "sourceDigest": "dfc1f6ee5a4f499a4f915d0fce86f8786845a4270b4df8c94b347f0f3f21a87d",
+  "sourceDigest": "eafdba921a554afb4b316951314274c49420fe018e48c3161f430f8771fcd14d",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

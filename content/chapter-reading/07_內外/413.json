@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 413,
-  "version": 6,
-  "revision": "rev-413-6",
+  "version": 7,
+  "revision": "rev-413-7",
   "status": "approved",
   "intro": "413/intro.md",
   "sections": [
@@ -165,8 +165,8 @@
       "key": "t-7563",
       "parent": "t-6105",
       "order": 3,
-      "natural_key": "癌症預防、診斷與分期>一級與二級預防（早期發現與篩檢）",
-      "title": "一級與二級預防（早期發現與篩檢）",
+      "natural_key": "癌症預防、診斷與分期>一級與二級預防",
+      "title": "一級與二級預防",
       "coverage": "primary",
       "items": [
         {
@@ -460,8 +460,8 @@
       "key": "t-7570",
       "parent": "t-6107",
       "order": 2,
-      "natural_key": "癌症常見問題照護>常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）",
-      "title": "常見腫瘤急症（上腔靜脈症候群、脊髓壓迫、腫瘤溶解症候群）",
+      "natural_key": "癌症常見問題照護>常見腫瘤急症",
+      "title": "常見腫瘤急症",
       "coverage": "primary",
       "items": [
         {
@@ -614,7 +614,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "ac570f0050bb0583a063f3723d5b208a08df8ab5ff4c1e74398f5a04166b3e14",
+  "sourceDigest": "c75898ca1a294eeaea5dfd2f5be3f9741752ffbe0f1bea562419d6718097570b",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 478,
-  "version": 5,
-  "revision": "rev-478-5",
+  "version": 6,
+  "revision": "rev-478-6",
   "status": "approved",
-  "sourceDigest": "2f98c24fe9fd17714542668d600b4d2dbc7ea8aee03c8bf6c1e5468353fee833",
+  "sourceDigest": "2d7d02e8a85bea44ac0a2c51341a8bbdd7e2b26fca0073e5b084001d43446ebe",
   "intro": "478/intro.md",
   "sections": [
     {
@@ -363,8 +363,8 @@
       "key": "t-8451",
       "parent": "t-6419",
       "order": 2,
-      "natural_key": "兒童及青少年健康照護>常見健康問題（肥胖、視力、聽力、口腔保健）",
-      "title": "常見健康問題（肥胖、視力、聽力、口腔保健）",
+      "natural_key": "兒童及青少年健康照護>常見健康問題",
+      "title": "常見健康問題",
       "coverage": "primary",
       "items": [
         {

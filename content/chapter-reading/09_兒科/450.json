@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 450,
-  "version": 6,
-  "revision": "rev-450-6",
+  "version": 7,
+  "revision": "rev-450-7",
   "status": "approved",
   "sections": [
     {
@@ -21,8 +21,8 @@
       "key": "t-8072",
       "parent": "t-6286",
       "order": 2,
-      "natural_key": "兒童血液系統之解剖生理與評估>評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
-      "title": "評估與檢查(血液檢驗、骨髓抽吸、腰椎穿刺)",
+      "natural_key": "兒童血液系統之解剖生理與評估>評估與檢查",
+      "title": "評估與檢查",
       "coverage": "primary",
       "items": [
         {
@@ -394,7 +394,7 @@
     }
   ],
   "intro": "450/intro.md",
-  "sourceDigest": "38c3843ce8455a2a2565b0f57694d1b798a69b6c2d33f6d1dcc638e75ec31bb1",
+  "sourceDigest": "a50f884861f4b0c47fb4cee95ac1bbe1ce08740b23a0d56c9a9b580c1524cc65",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

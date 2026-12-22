@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 421,
-  "version": 4,
-  "revision": "rev-421-4",
+  "version": 5,
+  "revision": "rev-421-5",
   "status": "approved",
   "intro": "421/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-7655",
       "parent": "t-6139",
       "order": 1,
-      "natural_key": "女性生殖系統疾病>女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等）",
-      "title": "女性生殖系統惡性腫瘤（子宮頸癌、卵巢癌、子宮內膜癌、絨毛膜癌等）",
+      "natural_key": "女性生殖系統疾病>女性生殖系統惡性腫瘤",
+      "title": "女性生殖系統惡性腫瘤",
       "coverage": "primary",
       "items": [
         {
@@ -281,8 +281,8 @@
       "key": "t-7659",
       "parent": "t-6140",
       "order": 1,
-      "natural_key": "男性生殖系統疾病>男性生殖系統惡性腫瘤（前列腺癌、睪丸癌、陰莖癌）",
-      "title": "男性生殖系統惡性腫瘤（前列腺癌、睪丸癌、陰莖癌）",
+      "natural_key": "男性生殖系統疾病>男性生殖系統惡性腫瘤",
+      "title": "男性生殖系統惡性腫瘤",
       "coverage": "primary",
       "items": [
         {
@@ -318,8 +318,8 @@
       "key": "t-7660",
       "parent": "t-6140",
       "order": 2,
-      "natural_key": "男性生殖系統疾病>感染性疾病（睪丸炎、副睪丸炎、攝護腺炎）",
-      "title": "感染性疾病（睪丸炎、副睪丸炎、攝護腺炎）",
+      "natural_key": "男性生殖系統疾病>感染性疾病",
+      "title": "感染性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -344,8 +344,8 @@
       "key": "t-7661",
       "parent": "t-6140",
       "order": 3,
-      "natural_key": "男性生殖系統疾病>良性前列腺肥大與其他男性生殖器疾病（包莖、精索扭轉、精索靜脈曲張）",
-      "title": "良性前列腺肥大與其他男性生殖器疾病（包莖、精索扭轉、精索靜脈曲張）",
+      "natural_key": "男性生殖系統疾病>良性前列腺肥大與其他男性生殖器疾病",
+      "title": "良性前列腺肥大與其他男性生殖器疾病",
       "coverage": "primary",
       "items": [
         {
@@ -404,8 +404,8 @@
       "key": "t-7662",
       "parent": "t-6141",
       "order": 1,
-      "natural_key": "性學、性健康與性傳染疾病>常見性傳染疾病（梅毒、淋病、生殖器疱疹、尖型濕疣等）",
-      "title": "常見性傳染疾病（梅毒、淋病、生殖器疱疹、尖型濕疣等）",
+      "natural_key": "性學、性健康與性傳染疾病>常見性傳染疾病",
+      "title": "常見性傳染疾病",
       "coverage": "primary",
       "items": [
         {
@@ -648,7 +648,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "ecdbf84fd2d946398eca01d8170d2b68fea41824af346dac7459923c56d7e931",
+  "sourceDigest": "720661a2fd8117abae25cca6bf75578bc83513baa826e2061fc2562437ef87d0",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

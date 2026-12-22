@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 464,
-  "version": 1,
-  "revision": "rev-464-1",
+  "version": 2,
+  "revision": "rev-464-2",
   "status": "approved",
-  "sourceDigest": "a1ae5bb0e0f6804c7596072fda91133d7a24424f0b9a633a0dcfc74583e4bd93",
+  "sourceDigest": "083fc4bb75b0e1a3e846f075dee69b90809803f60fa81f82be57229dafe049ba",
   "intro": "464/intro.md",
   "sections": [
     {
@@ -173,8 +173,8 @@
       "key": "t-8247",
       "parent": "t-6344",
       "order": 2,
-      "natural_key": "行為治療與認知治療>常見技巧：系統減敏感法、代幣制度、肯定訓練、社交技巧訓練",
-      "title": "常見技巧：系統減敏感法、代幣制度、肯定訓練、社交技巧訓練",
+      "natural_key": "行為治療與認知治療>常見行為治療技巧",
+      "title": "常見行為治療技巧",
       "coverage": "primary",
       "items": [
         {
@@ -434,8 +434,8 @@
       "key": "t-8256",
       "parent": "t-6346",
       "order": 2,
-      "natural_key": "團體治療>治療型態：心理演劇、娛樂團體、職能治療團體、懷舊團體",
-      "title": "治療型態：心理演劇、娛樂團體、職能治療團體、懷舊團體",
+      "natural_key": "團體治療>團體治療型態",
+      "title": "團體治療型態",
       "coverage": "primary",
       "items": [
         {

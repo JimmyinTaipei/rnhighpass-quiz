@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 379,
-  "version": 4,
-  "revision": "rev-379-4",
+  "version": 5,
+  "revision": "rev-379-5",
   "status": "approved",
   "intro": "379/intro.md",
   "sections": [
@@ -59,8 +59,8 @@
       "key": "t-7179",
       "parent": "t-5957",
       "order": 2,
-      "natural_key": "螺旋體>疏螺旋體屬（回歸熱、萊姆病）",
-      "title": "疏螺旋體屬（回歸熱、萊姆病）",
+      "natural_key": "螺旋體>疏螺旋體屬",
+      "title": "疏螺旋體屬",
       "coverage": "primary",
       "items": [
         {
@@ -246,8 +246,8 @@
       "key": "t-7185",
       "parent": "t-5959",
       "order": 3,
-      "natural_key": "立克次體屬>斑疹傷寒群（流行性、地方性斑疹傷寒）",
-      "title": "斑疹傷寒群（流行性、地方性斑疹傷寒）",
+      "natural_key": "立克次體屬>斑疹傷寒群",
+      "title": "斑疹傷寒群",
       "coverage": "primary",
       "items": [
         {
@@ -374,7 +374,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "1dac29ad644e4e5e2de414c578170c28e31c3d015a1fe84fbaa4245682a55cef",
+  "sourceDigest": "d780d885fe52288fd8b9ca01db420e2967f9fca5833cf458588735f0d1f398ce",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

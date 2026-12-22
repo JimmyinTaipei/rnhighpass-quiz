@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 416,
-  "version": 5,
-  "revision": "rev-416-5",
+  "version": 6,
+  "revision": "rev-416-6",
   "status": "approved",
   "intro": "416/intro.md",
   "sections": [
@@ -66,8 +66,8 @@
       "key": "t-7592",
       "parent": "t-6115",
       "order": 2,
-      "natural_key": "急症護理>常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）",
-      "title": "常見急症處置（休克、敗血症、急性創傷、中毒、咬傷、環境傷害）",
+      "natural_key": "急症護理>常見急症處置",
+      "title": "常見急症處置",
       "coverage": "primary",
       "items": [
         {
@@ -443,7 +443,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "63ebf717e32b72283a0e0f9032a627d00aa63afc6ca75b3d79b48bfd6a4983d5",
+  "sourceDigest": "8f2802a00c3890a71dd933498fc8e4c703f2f493432e4da78886055999edcb51",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

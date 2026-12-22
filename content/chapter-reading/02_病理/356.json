@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 356,
-  "version": 5,
-  "revision": "rev-356-5",
+  "version": 6,
+  "revision": "rev-356-6",
   "status": "approved",
   "intro": "356/intro.md",
   "sections": [
@@ -106,8 +106,8 @@
       "key": "t-6898",
       "parent": "t-5847",
       "order": 2,
-      "natural_key": "中樞神經系統血管與外傷性疾病>腦血管疾病（腦出血、腦梗塞）",
-      "title": "腦血管疾病（腦出血、腦梗塞）",
+      "natural_key": "中樞神經系統血管與外傷性疾病>腦血管疾病",
+      "title": "腦血管疾病",
       "coverage": "primary",
       "items": [
         {
@@ -128,8 +128,8 @@
       "key": "t-6899",
       "parent": "t-5847",
       "order": 3,
-      "natural_key": "中樞神經系統血管與外傷性疾病>顱內外傷（硬腦膜上、下出血）",
-      "title": "顱內外傷（硬腦膜上、下出血）",
+      "natural_key": "中樞神經系統血管與外傷性疾病>顱內外傷",
+      "title": "顱內外傷",
       "coverage": "primary",
       "items": [
         {
@@ -244,8 +244,8 @@
       "key": "t-6902",
       "parent": "t-5849",
       "order": 1,
-      "natural_key": "去髓鞘與神經退化性疾病>神經退化性疾病（阿茲海默症、巴金森氏症等）",
-      "title": "神經退化性疾病（阿茲海默症、巴金森氏症等）",
+      "natural_key": "去髓鞘與神經退化性疾病>神經退化性疾病",
+      "title": "神經退化性疾病",
       "coverage": "primary",
       "items": [
         {
@@ -433,7 +433,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "b008a597df87277c18313c938a680c5e3f519315295e8783af3a43de4b9c4664",
+  "sourceDigest": "260f7496a241b27cdd0d20e9fa03991cf50b45139481eac0c3a830d6bb4a5ac6",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 422,
-  "version": 6,
-  "revision": "rev-422-6",
+  "version": 7,
+  "revision": "rev-422-7",
   "status": "approved",
   "intro": "422/intro.md",
   "sections": [
@@ -183,8 +183,8 @@
       "key": "t-7669",
       "parent": "t-6145",
       "order": 1,
-      "natural_key": "皮膚感染與發炎性疾病>感染性皮膚疾病（細菌、病毒、黴菌、寄生蟲感染）",
-      "title": "感染性皮膚疾病（細菌、病毒、黴菌、寄生蟲感染）",
+      "natural_key": "皮膚感染與發炎性疾病>感染性皮膚疾病",
+      "title": "感染性皮膚疾病",
       "coverage": "primary",
       "items": [
         {
@@ -248,8 +248,8 @@
       "key": "t-7670",
       "parent": "t-6145",
       "order": 2,
-      "natural_key": "皮膚感染與發炎性疾病>皮膚炎（分泌性、過敏性、非感染發炎性皮膚疾病）",
-      "title": "皮膚炎（分泌性、過敏性、非感染發炎性皮膚疾病）",
+      "natural_key": "皮膚感染與發炎性疾病>皮膚炎",
+      "title": "皮膚炎",
       "coverage": "primary",
       "items": [
         {
@@ -629,7 +629,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "b6658f2298acf8c8a3b64e21f5f6fe2c159c70691fecf1e81f1c509190dfb688",
+  "sourceDigest": "bf7e444e1b41e048c7090562d82db1f557c2d85e93ee01579f33f439c79aefa2",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

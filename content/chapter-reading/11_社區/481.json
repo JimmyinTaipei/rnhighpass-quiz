@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 481,
-  "version": 5,
-  "revision": "rev-481-5",
+  "version": 6,
+  "revision": "rev-481-6",
   "status": "approved",
   "intro": "481/intro.md",
   "sections": [
@@ -59,8 +59,8 @@
       "key": "t-8479",
       "parent": "t-6429",
       "order": 2,
-      "natural_key": "長期照護概論>長期照護的現況與發展（先進國家與臺灣）",
-      "title": "長期照護的現況與發展（先進國家與臺灣）",
+      "natural_key": "長期照護概論>長期照護的現況與發展",
+      "title": "長期照護的現況與發展",
       "coverage": "primary",
       "items": [
         {
@@ -92,8 +92,8 @@
       "key": "t-8475",
       "parent": "t-6428",
       "order": 1,
-      "natural_key": "長期照護需求評估>身體功能評估（ADLs、IADLs、修正版柯氏量表）",
-      "title": "身體功能評估（ADLs、IADLs、修正版柯氏量表）",
+      "natural_key": "長期照護需求評估>身體功能評估",
+      "title": "身體功能評估",
       "coverage": "primary",
       "items": [
         {
@@ -114,8 +114,8 @@
       "key": "t-8476",
       "parent": "t-6428",
       "order": 2,
-      "natural_key": "長期照護需求評估>其他長期照護相關評估工具（多元評估量表、衰弱評估量表）",
-      "title": "其他長期照護相關評估工具（多元評估量表、衰弱評估量表）",
+      "natural_key": "長期照護需求評估>其他長期照護相關評估工具",
+      "title": "其他長期照護相關評估工具",
       "coverage": "shared",
       "items": [
         {
@@ -172,8 +172,8 @@
       "key": "t-8480",
       "parent": "t-6430",
       "order": 1,
-      "natural_key": "長期照護服務的模式及類型>機構住宿式照顧類型（護理之家等）",
-      "title": "機構住宿式照顧類型（護理之家等）",
+      "natural_key": "長期照護服務的模式及類型>機構住宿式照顧類型",
+      "title": "機構住宿式照顧類型",
       "coverage": "primary",
       "items": [
         {
@@ -202,8 +202,8 @@
       "key": "t-8481",
       "parent": "t-6430",
       "order": 2,
-      "natural_key": "長期照護服務的模式及類型>社區式照顧類型（日間照護等）",
-      "title": "社區式照顧類型（日間照護等）",
+      "natural_key": "長期照護服務的模式及類型>社區式照顧類型",
+      "title": "社區式照顧類型",
       "coverage": "primary",
       "items": [
         {
@@ -560,7 +560,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "d97e57b442361fea7a8f5d174434b15aa5f5035632bfb8986c04bdfce33faa29",
+  "sourceDigest": "5b8f560602f75d39852cf6a07825a631508d96d3bcd6af284d1263a0268a27d5",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

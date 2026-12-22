@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "09_兒科",
   "chapterId": 458,
-  "version": 5,
-  "revision": "rev-458-5",
+  "version": 6,
+  "revision": "rev-458-6",
   "status": "approved",
   "sections": [
     {
@@ -57,8 +57,8 @@
       "key": "t-8152",
       "parent": "t-6314",
       "order": 2,
-      "natural_key": "兒童癌症概論>醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
-      "title": "醫療與護理處置(外科手術、化學治療、放射線治療、造血幹細胞移植)",
+      "natural_key": "兒童癌症概論>醫療與護理處置",
+      "title": "醫療與護理處置",
       "coverage": "primary",
       "items": [
         {
@@ -302,8 +302,8 @@
       "key": "t-8158",
       "parent": "t-6316",
       "order": 1,
-      "natural_key": "癌症兒童及其家庭之護理>症狀處置(疼痛、感染、出血)",
-      "title": "症狀處置(疼痛、感染、出血)",
+      "natural_key": "癌症兒童及其家庭之護理>症狀處置",
+      "title": "症狀處置",
       "coverage": "primary",
       "items": [
         {
@@ -344,7 +344,7 @@
     }
   ],
   "intro": "458/intro.md",
-  "sourceDigest": "cfb6aaecfcb5c30139ac88431257a02e4cedeeebfa769d84866f9cf90bc52d47",
+  "sourceDigest": "b6867f920045ff65e8e999801ce15d32afda499f81268f83085518d5a7b15d5b",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

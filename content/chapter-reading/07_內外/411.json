@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 411,
-  "version": 3,
-  "revision": "rev-411-3",
+  "version": 4,
+  "revision": "rev-411-4",
   "status": "approved",
   "intro": "411/intro.md",
   "sections": [
@@ -162,8 +162,8 @@
       "key": "t-7543",
       "parent": "t-6097",
       "order": 2,
-      "natural_key": "老年人護理>老年人常見健康問題與護理（譫妄、用藥安全）",
-      "title": "老年人常見健康問題與護理（譫妄、用藥安全）",
+      "natural_key": "老年人護理>老年人常見健康問題與護理",
+      "title": "老年人常見健康問題與護理",
       "coverage": "primary",
       "items": [
         {
@@ -376,7 +376,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "af35335e9b268d7107a3b6e858fa1b4ad9e418439575eae43bdf08fa39bd43fb",
+  "sourceDigest": "21b568207a96e0b295299aec290ef5582f3bc9be99c6bb843d7d3a28d5dd339e",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

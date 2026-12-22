@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 463,
-  "version": 3,
-  "revision": "rev-463-3",
+  "version": 4,
+  "revision": "rev-463-4",
   "status": "approved",
-  "sourceDigest": "4239aa2a78654bf2c281f0e2f534107376f10c2d5f0e96d85ec0ff2ebd546e46",
+  "sourceDigest": "d61588fdc477d15f4eab5b9b4b446f060577a55c41aa22bbec2654a79f6af856",
   "intro": "463/intro.md",
   "sections": [
     {
@@ -190,8 +190,8 @@
       "key": "t-8232",
       "parent": "t-6338",
       "order": 5,
-      "natural_key": "精神科藥物治療>抗焦慮藥物及鎮靜安眠藥物：BZD類與非BZD類",
-      "title": "抗焦慮藥物及鎮靜安眠藥物：BZD類與非BZD類",
+      "natural_key": "精神科藥物治療>抗焦慮與鎮靜安眠藥物",
+      "title": "抗焦慮與鎮靜安眠藥物",
       "coverage": "primary",
       "items": [
         {

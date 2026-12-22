@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 384,
-  "version": 4,
-  "revision": "rev-384-4",
+  "version": 5,
+  "revision": "rev-384-5",
   "status": "approved",
   "intro": "384/intro.md",
   "sections": [
@@ -22,8 +22,8 @@
       "key": "t-7231",
       "parent": "t-5980",
       "order": 1,
-      "natural_key": "原蟲>腸道原蟲（痢疾阿米巴、梨形鞭毛蟲、陰道滴蟲）",
-      "title": "腸道原蟲（痢疾阿米巴、梨形鞭毛蟲、陰道滴蟲）",
+      "natural_key": "原蟲>腸道原蟲",
+      "title": "腸道原蟲",
       "coverage": "primary",
       "items": [
         {
@@ -59,8 +59,8 @@
       "key": "t-7232",
       "parent": "t-5980",
       "order": 2,
-      "natural_key": "原蟲>血液與組織原蟲（弓漿蟲、瘧原蟲、錐蟲、利什曼原蟲）",
-      "title": "血液與組織原蟲（弓漿蟲、瘧原蟲、錐蟲、利什曼原蟲）",
+      "natural_key": "原蟲>血液與組織原蟲",
+      "title": "血液與組織原蟲",
       "coverage": "primary",
       "items": [
         {
@@ -114,8 +114,8 @@
       "key": "t-7233",
       "parent": "t-5981",
       "order": 1,
-      "natural_key": "蠕蟲>線蟲（蟯蟲、鉤蟲等腸道線蟲）",
-      "title": "線蟲（蟯蟲、鉤蟲等腸道線蟲）",
+      "natural_key": "蠕蟲>線蟲",
+      "title": "線蟲",
       "coverage": "primary",
       "items": [
         {
@@ -193,8 +193,8 @@
       "key": "t-7234",
       "parent": "t-5981",
       "order": 2,
-      "natural_key": "蠕蟲>吸蟲（肝吸蟲、血吸蟲、肺吸蟲）",
-      "title": "吸蟲（肝吸蟲、血吸蟲、肺吸蟲）",
+      "natural_key": "蠕蟲>吸蟲",
+      "title": "吸蟲",
       "coverage": "primary",
       "items": [
         {
@@ -230,8 +230,8 @@
       "key": "t-7235",
       "parent": "t-5981",
       "order": 3,
-      "natural_key": "蠕蟲>絛蟲（腸絛蟲與囊尾蚴病）",
-      "title": "絛蟲（腸絛蟲與囊尾蚴病）",
+      "natural_key": "蠕蟲>絛蟲",
+      "title": "絛蟲",
       "coverage": "primary",
       "items": [
         {
@@ -291,8 +291,8 @@
       "key": "t-7237",
       "parent": "t-5982",
       "order": 2,
-      "natural_key": "醫用昆蟲學>病媒節肢動物（蚊、蜱、蝨、蚤）",
-      "title": "病媒節肢動物（蚊、蜱、蝨、蚤）",
+      "natural_key": "醫用昆蟲學>病媒節肢動物",
+      "title": "病媒節肢動物",
       "coverage": "primary",
       "items": [
         {
@@ -347,7 +347,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "cab815d8ec836860903ac2b57f821be35541ce9892fc622f492d7892367cd36c",
+  "sourceDigest": "2c8abf7a44003d69cac463a02b03431f15e85646188daf1d6be36afbf435ab7b",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }
