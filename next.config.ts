@@ -53,7 +53,8 @@ const nextConfig: NextConfig = {
       ...(supabase ? [supabase.origin, (supabase.protocol === "https:" ? "wss://" : "ws://") + supabase.host] : []),
       GEMINI_ORIGIN,
     ].join(" ");
-    const frame = "frame-ancestors 'self'";
+    // 站內沒有 <object>、<base>，表單都送回本站；登入與綠界贊助是換頁，不受 form-action 影響
+    const frame = "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
     // 同名標頭會互相覆蓋。切到強制時把兩個指令放在同一條。
     const csp = "Content-Security-Policy";
     return [
