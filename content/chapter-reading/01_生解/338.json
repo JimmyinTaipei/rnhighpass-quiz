@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 338,
-  "version": 3,
-  "revision": "rev-338-3",
-  "status": "review",
+  "version": 5,
+  "revision": "rev-338-5",
+  "status": "approved",
   "intro": "338/intro.md",
   "sections": [
     {
@@ -29,6 +29,13 @@
         {
           "readingItemId": "t-6726-1",
           "source": "fertilization-embryology#fertilization",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6726-2",
+          "source": "female-reproductive-system#oogenesis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -283,7 +290,7 @@
       "order": 1,
       "natural_key": "各系統的胚胎發育起源>心血管系統之胚胎發育",
       "title": "心血管系統之胚胎發育",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-6722-1",
@@ -291,6 +298,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-6728-1"
+        },
+        {
+          "readingItemId": "t-6722-2",
+          "source": "fertilization-embryology#fetal-development",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -338,8 +352,7 @@
       ],
       "practiceIds": [
         "114-1_BM_005",
-        "115-2_BM_006",
-        "109-1_OP_078"
+        "115-2_BM_006"
       ],
       "extensions": []
     },
@@ -397,7 +410,7 @@
           "source": "fertilization-embryology#fetal-development",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-6722-2"
         },
         {
           "readingItemId": "t-6724-2",
@@ -439,5 +452,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "82e4bf05efbcd27fa97d530e6e4330b2939c4cd7dde58b2533ec8d5f449ee852"
+  "sourceDigest": "4edeed3efb8d78f30b1a1e14f99cf4ac3e535177b56f6acbfd272875a05407a6",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

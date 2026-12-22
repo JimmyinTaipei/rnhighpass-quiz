@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 329,
-  "version": 2,
-  "revision": "rev-329-2",
-  "status": "review",
+  "version": 4,
+  "revision": "rev-329-4",
+  "status": "approved",
   "intro": "329/intro.md",
   "sections": [
     {
@@ -525,6 +525,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6548-5",
+          "source": "brain-anatomy#limbic-system",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -950,7 +957,7 @@
           "source": "brain-anatomy#limbic-system",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-6548-5"
         }
       ],
       "practiceIds": [
@@ -978,11 +985,12 @@
       "coverage": "practice-only",
       "items": [],
       "practiceIds": [
-        "108-1_FA_054",
-        "109-2_FA_046"
+        "108-1_FA_054"
       ],
       "extensions": []
     }
   ],
-  "sourceDigest": "ac3ca13ae171febd74d92369bd7dda921f3fd75eeea385eb4a1231743d308089"
+  "sourceDigest": "ca7aa608010f8ddbe6d27e2e5cbe30fed53dd2f390d72d6abdfd63bee8225128",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

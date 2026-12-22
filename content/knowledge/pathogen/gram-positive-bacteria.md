@@ -207,7 +207,7 @@ references:
 
 ## 紅斑丹毒絲菌 Erysipelothrix rhusiopathiae {#erysipelothrix-rhusiopathiae}
 
-- 分類注意：題庫章節雖將本菌列於革蘭氏陰性致病菌小節下，實為**革蘭氏陽性**、不產芽孢、兼性厭氧的細長桿菌
+- 常見混淆提醒：本菌常被誤記為革蘭氏陰性桿菌，實為**革蘭氏陽性**、不產芽孢、兼性厭氧的細長桿菌
 - **宿主與傳染途徑**：人畜共通病原，常見於豬、家禽與魚類；人類多經職業接觸（屠宰、肉品處理、漁業、獸醫）由皮膚小傷口進入感染，不常見人傳人
 - **主要臨床型態**
   1. **類丹毒**（局部皮膚型，最常見）：多發生於手指或手背，呈邊界清楚、微隆起的紫紅色紅斑病灶，全身症狀通常輕微或缺乏，須與鏈球菌引起的丹毒區分（[[streptococci#streptococcus-pyogenes]]）
@@ -216,7 +216,7 @@ references:
 - **治療重點**
   - **首選藥物為青黴素**（如局部感染使用口服 penicillin V 或 ampicillin；重症使用靜脈 penicillin G）（[[beta-lactams#penicillins]]）
   - **天生對 vancomycin 具抗藥性**，與多數革蘭氏陽性菌經驗性用藥習慣不同，臨床需特別留意（[[glycopeptides#mechanism]]）
-  - 青黴素過敏者可依藥敏結果改用 cephalosporin、ciprofloxacin 或 clindamycin
+  - 青黴素過敏者可依藥物敏感性試驗結果與感染嚴重度選用第三代 cephalosporin（無嚴重 β-lactam 過敏史者）、ciprofloxacin 或 clindamycin（多用於輕中度皮膚感染；[DermNet: Erysipeloid](https://dermnetnz.org/topics/erysipeloid)）
 
 ## 綜合考題 {#questions}
 

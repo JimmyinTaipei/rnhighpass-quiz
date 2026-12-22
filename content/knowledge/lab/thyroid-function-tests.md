@@ -55,6 +55,7 @@ references:
 ## 判讀表 {#interpretation}
 
 - 成人參考值（各院報告為準）：**國考約略 TSH 0.4–4.0 mIU/L、FT4 0.8–1.8 ng/dL**；**[MedlinePlus](https://medlineplus.gov/ency/article/003684.htm) 區間 TSH 0.4–4.8 mIU/L、FT4 0.8–1.9 ng/dL**
+- **TSH** 受負回饋放大調控，變化早於 T3、T4，是早期篩檢原發性甲狀腺功能亢進或低下**最敏感的第一線指標**
 
 :::table{#kb-thyroid-function-tests-interpretation-cfc4b91c title="甲狀腺功能檢驗｜TSH FT4 判讀"}
 

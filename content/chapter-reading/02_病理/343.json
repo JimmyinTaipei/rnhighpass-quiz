@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 343,
-  "version": 3,
-  "revision": "rev-343-3",
-  "status": "review",
+  "version": 5,
+  "revision": "rev-343-5",
+  "status": "approved",
   "intro": "343/intro.md",
   "sections": [
     {
@@ -432,5 +432,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "35ab371488cf85cea4bd622a8752e57a2e2038642f71b7919ed122abb1ddda9f"
+  "sourceDigest": "d48848deba7442970487d5e0f8be6e33eafa3ff2334657cffed3831b250e5185",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

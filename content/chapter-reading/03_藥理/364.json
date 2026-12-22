@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 364,
-  "version": 1,
-  "revision": "rev-364-1",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-364-3",
+  "status": "approved",
   "intro": "364/intro.md",
   "sections": [
     {
@@ -57,7 +57,6 @@
       ],
       "practiceIds": [
         "114-1_BM_035",
-        "105-1_BM_058",
         "110-1_FA_021"
       ],
       "extensions": []
@@ -87,6 +86,13 @@
         {
           "readingItemId": "t-7004-3",
           "source": "inotropes#milrinone",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7004-4",
+          "source": "inotropes#dobutamine",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -323,6 +329,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7011-2",
+          "source": "beta-blockers#mechanism",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7008-1"
+        },
+        {
+          "readingItemId": "t-7011-3",
+          "source": "beta-blockers#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -436,6 +456,20 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7015-4",
+          "source": "ace-inhibitors#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7015-5",
+          "source": "arb#agents",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -465,7 +499,7 @@
           "source": "beta-blockers#adverse-effects",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-7011-3"
         },
         {
           "readingItemId": "t-7016-3",
@@ -477,6 +511,13 @@
         {
           "readingItemId": "t-7016-4",
           "source": "alpha-blockers#adverse-effects",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7016-5",
+          "source": "alpha-blockers#agents",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -617,6 +658,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-7020-3",
+          "source": "inotropes#dopamine",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-7004-2"
         }
       ],
       "practiceIds": [
@@ -737,5 +785,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "0224694a29c2e5804e7ed82df68ab19052be54e3893b5477da65bbc5f54b0cf7"
+  "sourceDigest": "53c945f2ffd71db75ec2b1f0d016d035f98383e6ea7f78fbd0421c59f062836a",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

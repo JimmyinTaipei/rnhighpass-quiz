@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 336,
-  "version": 2,
-  "revision": "rev-336-2",
-  "status": "review",
+  "version": 4,
+  "revision": "rev-336-4",
+  "status": "approved",
   "intro": "336/intro.md",
   "sections": [
     {
@@ -55,6 +55,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6677-2",
+          "source": "endocrine-overview#glands",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6676-1"
         }
       ],
       "practiceIds": [
@@ -346,6 +353,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6684-3",
+          "source": "thyroid-parathyroid#synthesis",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6686-2"
         }
       ],
       "practiceIds": [
@@ -399,6 +413,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6685-2",
+          "source": "thyroid-parathyroid#calcium-regulation",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6687-1"
         }
       ],
       "practiceIds": [
@@ -582,6 +603,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6692-4",
+          "source": "glucose-homeostasis#secretion-regulators",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -676,8 +704,7 @@
         }
       ],
       "practiceIds": [
-        "108-1_BM_028",
-        "111-2_OP_036"
+        "108-1_BM_028"
       ],
       "extensions": []
     },
@@ -729,5 +756,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "2e11a9bf99e29662e43dc0c970077a4dd6e4df0d4ff326ffe6aeffb87b1c42cc"
+  "sourceDigest": "768f65913667988e4a3f9e258bdf1a8d39cb2066dc09add414778763a6dee2e2",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 481,
-  "version": 3,
-  "revision": "rev-481-3",
+  "version": 4,
+  "revision": "rev-481-4",
   "status": "approved",
   "intro": "481/intro.md",
   "sections": [
@@ -560,7 +560,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "ef9d3c6ecf91a821e942e892eb0a529bcf6a923d03f69f5b2b051e32f900939d",
+  "sourceDigest": "8f40e0470da4d633a52e870d0af2bdf887661f3b3efded20d8a4e59f16de7c83",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

@@ -3,7 +3,7 @@ title: 兒童事故傷害
 subtitle: Unintentional injuries in children
 aliases: [兒童事故傷害, 事故傷害, 意外傷害, Unintentional injury, Childhood injury, 事故傷害預防, 兒童安全座椅, 汽車安全座椅, Child car seat, 後向式安全座椅, 嬰兒用臥床, 洗澡水溫, 先放冷水, 兒童中毒, 誤食, 兒童誤食, 吐根糖漿, Ipecac, 催吐, 洗胃, 活性碳, Activated charcoal, 水楊酸中毒, Salicylate poisoning, 乙醯胺基酚中毒, Acetaminophen poisoning, N-acetylcysteine, NAC, 鐵劑中毒, Iron poisoning, Deferoxamine, 去鐵胺, 腐蝕性物質, 強鹼, 鹼水, 漂白水, 清潔劑, 碳氫化合物, 鉛中毒, Lead poisoning, 齒齦鉛線, EDTA, DMSA, BAL, 流鼻血, 鼻出血, Epistaxis, 牙齒損傷, 牙齒脫落, 多發性創傷, 兒童創傷指數, Pediatric trauma score, PTS, 嬰兒搖晃症候群, Shaken baby syndrome, SBS, 受虐性腦傷, Abusive head trauma]
 summary: |
-  事故傷害是 1–14 歲第一大死因，嬰幼兒靠環境改善與監督，學齡前起加上安全教育
+  事故傷害長年是 1–14 歲第一大死因（114 年統計改為癌症居首），嬰幼兒靠環境改善與監督，學齡前起加上安全教育
   安全座椅一律後座，2 歲以下後向式；洗澡先放冷水再放熱水
   腐蝕性物質、碳氫化合物、意識不清、小於 6 個月不可催吐；活性碳不吸附鐵與強酸強鹼
   解毒劑：乙醯胺基酚用 NAC、鐵用 deferoxamine、鉛用螯合劑
@@ -40,7 +40,7 @@ references:
 
 ## 重點摘要 {#summary}
 
-- **流行病學**：事故傷害是 **1–14 歲**的**第一大死因**、嬰兒的第四位；死因前三：機動車事故、窒息等呼吸威脅、溺水；最常發生的地點是**家裡**
+- **流行病學**：事故傷害長年是 **1–14 歲**的**第一大死因**（國考答案；114 年統計改為癌症居首，來源：[衛福部《114 年死因統計結果分析》](https://www.mohw.gov.tw/dl-100895-54a44151-2be8-48d7-a1b7-6914bb0ad75d.html)）、嬰兒的第四位；死因前三：機動車事故、窒息等呼吸威脅、溺水；最常發生的地點是**家裡**
 - **預防依年齡**
    1. 嬰幼兒：口腔期，什麼都放進嘴裡 → 窒息、異物、中毒、**鉛中毒**；靠**環境改善與大人監督**
    2. 學齡前：運動能力超過認知 → 可用**玩偶與遊戲**做安全教育

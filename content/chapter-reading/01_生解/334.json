@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 334,
-  "version": 2,
-  "revision": "rev-334-2",
-  "status": "review",
+  "version": 4,
+  "revision": "rev-334-4",
+  "status": "approved",
   "intro": "334/intro.md",
   "sections": [
     {
@@ -188,6 +188,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6652-3",
+          "source": "kidney-urinary-physiology#tubular-function",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -226,14 +233,14 @@
       "order": 4,
       "natural_key": "腎臟生理學>腎元各部分於尿液形成中之功能",
       "title": "腎元各部分於尿液形成中之功能",
-      "coverage": "primary",
+      "coverage": "shared",
       "items": [
         {
           "readingItemId": "t-6654-1",
           "source": "kidney-urinary-physiology#tubular-function",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-6652-3"
         }
       ],
       "practiceIds": [
@@ -304,7 +311,7 @@
       "order": 1,
       "natural_key": "腎臟之恆定調節功能>恆定現象",
       "title": "恆定現象",
-      "coverage": "shared",
+      "coverage": "primary",
       "items": [
         {
           "readingItemId": "t-6657-1",
@@ -312,6 +319,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": "t-6656-1"
+        },
+        {
+          "readingItemId": "t-6657-2",
+          "source": "blood-pressure-regulation#raas",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -409,8 +423,7 @@
       ],
       "practiceIds": [
         "114-1_FA_021",
-        "112-3_FA_018",
-        "108-1_OP_004"
+        "112-3_FA_018"
       ],
       "extensions": []
     },
@@ -478,11 +491,12 @@
       "items": [],
       "practiceIds": [
         "112-1_BM_019",
-        "106-1_OP_006",
         "109-2_MS_073"
       ],
       "extensions": []
     }
   ],
-  "sourceDigest": "e3df6696630bffcc1ea00524778dbd6920d2f779ae7db0dae270815f6121e7e1"
+  "sourceDigest": "087c655ce6d860e0236ad96f7d911c9fcfd033b74d41dddbd17050416013c707",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

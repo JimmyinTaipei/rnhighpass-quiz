@@ -4,7 +4,7 @@
   "chapterId": 349,
   "version": 1,
   "revision": "rev-349-1",
-  "status": "review",
+  "status": "approved",
   "intro": "349/intro.md",
   "sections": [
     {
@@ -347,5 +347,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "0c92cb65a8b487305c65c8f2f340ce1358a6a1d35b7ddc4223d825b3eacf2b50"
+  "sourceDigest": "0c92cb65a8b487305c65c8f2f340ce1358a6a1d35b7ddc4223d825b3eacf2b50",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

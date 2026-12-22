@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 362,
-  "version": 1,
-  "revision": "rev-362-1",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-362-3",
+  "status": "approved",
   "intro": "362/intro.md",
   "sections": [
     {
@@ -111,6 +111,20 @@
         {
           "readingItemId": "t-6984-1",
           "source": "helicobacter-pylori#treatment",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6984-2",
+          "source": "helicobacter-pylori#transmission",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6984-3",
+          "source": "helicobacter-pylori#diagnosis",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -371,5 +385,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "2ceb34124325d681bc0c5934fa49c6e711505dda592a559d2de7c7bb948437d5"
+  "sourceDigest": "0f79f0af348e7182f4b4f513247794c7f3fea57369e4a1dc21a4c99bf019aca1",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

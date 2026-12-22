@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 358,
-  "version": 1,
-  "revision": "rev-358-1",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-358-3",
+  "status": "approved",
   "intro": "358/intro.md",
   "sections": [
     {
@@ -111,6 +111,13 @@
         {
           "readingItemId": "t-6923-2",
           "source": "autonomic-nervous-system#receptor-types",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6923-3",
+          "source": "autonomic-nervous-system#fibers",
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
@@ -285,6 +292,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6927-2",
+          "source": "beta-blockers#classification",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6925-2"
         }
       ],
       "practiceIds": [
@@ -406,5 +420,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "55458a0ce6ac32ff8c9fbb7782854bf239cfd176e63982d6a2585074afc8d380"
+  "sourceDigest": "89c0d45c4e57885ff75a298a38dd47e4dd555d3b387579970b4777f590dd7111",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

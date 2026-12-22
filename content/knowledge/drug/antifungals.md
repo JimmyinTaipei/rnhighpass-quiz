@@ -52,7 +52,7 @@ references:
 | 作用部位 | 類別 | 代表藥 | 機轉 |
 |---|---|---|---|
 | **細胞膜**：結合麥角固醇 | **多烯類** | amphotericin B、nystatin | 與麥角固醇結合形成孔洞 → 細胞內容物漏出 → 殺菌 |
-| **細胞膜**：抑制麥角固醇合成 | **唑類** | fluconazole、itraconazole、voriconazole、posaconazole、ketoconazole、clotrimazole、miconazole | 抑制黴菌的 CYP450 酵素（羊毛固醇 14α-去甲基酶），麥角固醇做不出來 → 多為抑菌 |
+| **細胞膜**：抑制麥角固醇合成 | **唑類**(azoles) | fluconazole、itraconazole、voriconazole、posaconazole、ketoconazole、clotrimazole、miconazole | 抑制黴菌的 CYP450 酵素（羊毛固醇 14α-去甲基酶），麥角固醇做不出來 → 多為抑菌 |
 | 細胞膜：抑制麥角固醇合成（較上游） | 丙烯胺類 | terbinafine | 抑制角鯊烯環氧酶 |
 | **細胞壁** | **棘白菌素** | caspofungin、micafungin、anidulafungin | 抑制 **β-(1,3)-D-葡聚醣**合成 |
 | 核酸 | 嘧啶類似物 | flucytosine(5-FC) | 在黴菌內轉成 5-FU，抑制 DNA、RNA 合成；單用易抗藥，與 amphotericin B 併用 |

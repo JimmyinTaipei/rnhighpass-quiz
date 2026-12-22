@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 374,
-  "version": 1,
-  "revision": "rev-374-1",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-374-3",
+  "status": "approved",
   "intro": "374/intro.md",
   "sections": [
     {
@@ -217,11 +217,12 @@
       ],
       "practiceIds": [
         "109-1_BM_069",
-        "113-1_BM_025",
-        "106-1_BM_072"
+        "113-1_BM_025"
       ],
       "extensions": []
     }
   ],
-  "sourceDigest": "f098a206efa261381d9d567c58188dc54d43a3245c7dbf961d285ebf1c8d2fe4"
+  "sourceDigest": "d695c41290a23c5f839b09f00d9a96759c383ad16bf0c9d24d09f335a3a567e5",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

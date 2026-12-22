@@ -1,7 +1,7 @@
 ---
 title: 產後生理調適
 subtitle: Postpartum physiological adaptation
-aliases: [產後生理變化, 產後生理, 產褥期, Puerperium, 第四孕期, 第四妊娠期, Fourth trimester, 產後期, Postpartum period, 復舊, Involution, 子宮復舊, Uterine involution, 子宮底高度, 產後子宮底, 自體溶解, Autolysis, 退行性變化, 進行性變化, 胎盤剝離部位, 產後痛, After pain, Afterpains, 惡露, Lochia, 紅惡露, Lochia rubra, 漿液惡露, 漿惡露, Lochia serosa, 白惡露, Lochia alba, 惡露量, 子宮頸復舊, 處女膜痕, 產後月經, 產後排卵, 產後心跳過緩, 產後生命徵象, 產後白血球, 產後高凝血, 產後利尿, Puerperal diuresis, 產後尿瀦留原因, 產後便秘原因, 產後出汗, 產後寒顫, 腹直肌分離, Diastasis recti, 產後體重]
+aliases: [產後生理變化, 產後生理, 產褥期, Puerperium, 第四孕期, 第四妊娠期, Fourth trimester, 產後期, Postpartum period, 復舊, Involution, 子宮復舊, Uterine involution, 子宮底高度, 產後子宮底, 自體溶解, Autolysis, 退行性變化, 進行性變化, 胎盤剝離部位, 產後痛, After pain, Afterpains, 惡露, Lochia, 紅惡露, Lochia rubra, 漿液惡露, 漿惡露, Lochia serosa, 白惡露, Lochia alba, 惡露量, 子宮頸復舊, 處女膜痕, 產後月經, 產後排卵, 產後心跳過緩, 產後生命徵象, 產後白血球, 產後高凝血, 產後利尿, Puerperal diuresis, 產後尿滯留原因, 產後便秘原因, 產後出汗, 產後寒顫, 腹直肌分離, Diastasis recti, 產後體重]
 dzTags: [產後惡露, 產後痛, 產後子宮復舊, 心搏過緩, 多尿]
 system: obstetrics
 group: pregnancy-physiology
@@ -33,7 +33,7 @@ references:
 - 惡露：**紅**（1–3 天） → **漿液**（4–10 天，粉紅或棕色） → **白**（10 天後到約 3–6 週）；有**血腥味**、不應有惡臭與大血塊；**活動時量會暫時增加**
 - 產後 **6–10 天**常見**心跳過緩**（50–70 次/分）；**心跳變快**要先想到**出血、感染**
 - **白血球升高**（可達 20,000–30,000/mm³）、**凝血因子維持高**（高凝血狀態）；**產後利尿**每天可達 **3,000 mL**
-- 產後尿瀦留主因：胎頭通過產道**壓迫膀胱與尿道**，膀胱黏膜水腫、**對漲尿不敏感**
+- 產後尿滯留主因：胎頭通過產道**壓迫膀胱與尿道**，膀胱黏膜水腫、**對漲尿不敏感**
 
 ### 國考常考點 {#exam-points}
 
@@ -200,7 +200,7 @@ references:
 
 ### 泌尿系統 {#urinary}
 
-- **產後尿瀦留**的原因
+- **產後尿滯留**的原因
    1. 胎頭通過產道**壓迫膀胱與尿道** → 黏膜**充血水腫**、張力下降
    2. **會陰傷口痛**、尿道周圍腫脹，產婦不敢解
    3. 麻醉（硬膜外、脊髓）使**膀胱漲滿的感覺變鈍**

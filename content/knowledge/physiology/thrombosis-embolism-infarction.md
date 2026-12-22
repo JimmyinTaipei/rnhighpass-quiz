@@ -71,6 +71,8 @@ references:
 
 ![Virchow 三要素：血流異常、內皮細胞受傷、高凝血狀態，各舉臨床例子](/knowledge-images/virchow-triad.svg)
 
+血栓形成的三大要素稱 **Virchow 氏三元素**(Virchow's triad)
+
 :::table{#kb-thrombosis-embolism-infarction-thrombosis-4c5cfcf2 title="止血、血栓、栓塞與梗塞｜血栓：要素／機轉／臨床例子"}
 
 | 要素 | 機轉 | 臨床例子 |

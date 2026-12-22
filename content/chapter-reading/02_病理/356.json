@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 356,
-  "version": 2,
-  "revision": "rev-356-2",
-  "status": "review",
+  "version": 4,
+  "revision": "rev-356-4",
+  "status": "approved",
   "intro": "356/intro.md",
   "sections": [
     {
@@ -120,7 +120,6 @@
       ],
       "practiceIds": [
         "113-2_BM_030",
-        "108-1_BM_044",
         "109-1_BM_040"
       ],
       "extensions": []
@@ -359,7 +358,7 @@
       "practiceIds": [
         "106-2_BM_047",
         "110-2_BM_043",
-        "108-2_MS_007"
+        "111-1_BM_041"
       ],
       "extensions": []
     },
@@ -434,5 +433,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "828cc8de4a4ebe20c8a5bca492ad32a0e3093544dec6a89fdbb684941b7f9299"
+  "sourceDigest": "76916736a2c7dd4651d3db758e36d137330fc2a9a428715b90860301eddb941f",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

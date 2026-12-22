@@ -80,7 +80,7 @@ references:
    2. **Gi**：抑制 adenylyl cyclase（α2、M2）
    3. **Gq**：活化 **phospholipase C** → IP3 與 DAG → 細胞內鈣上升（α1、M1、M3、H1）
    4. Guanylyl cyclase 由一氧化氮或心房利鈉胜肽活化，不是 Gs
-2. **去敏感化**：受體被**致效劑**持續刺激而反應變差；拮抗劑不活化受體，不會造成去敏感化（反而可能使受體增加）
+2. **去敏感化**：受體被**致效劑**（如 terbutaline、norepinephrine、isoproterenol）持續刺激而反應變差；拮抗劑（如 **propranolol**）不活化受體，不會造成去敏感化（反而可能使受體增加）
 3. 自主神經受體的分布見 [[autonomic-nervous-system]]
 
 ::questions{ids="115-1_BM_033,112-2_BM_031,105-1_BM_049,108-2_BM_057"}

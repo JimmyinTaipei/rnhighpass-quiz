@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 332,
-  "version": 1,
-  "revision": "rev-332-1",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-332-3",
+  "status": "approved",
   "intro": "332/intro.md",
   "sections": [
     {
@@ -76,6 +76,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6601-4",
+          "source": "respiratory-anatomy#bronchial-tree",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": null
         }
       ],
       "practiceIds": [
@@ -98,7 +105,7 @@
           "source": "respiratory-anatomy#bronchial-tree",
           "includeChildren": false,
           "prerequisites": [],
-          "sharedAt": null
+          "sharedAt": "t-6601-4"
         }
       ],
       "practiceIds": [
@@ -245,6 +252,13 @@
           "includeChildren": false,
           "prerequisites": [],
           "sharedAt": null
+        },
+        {
+          "readingItemId": "t-6607-3",
+          "source": "respiratory-anatomy#alveoli",
+          "includeChildren": false,
+          "prerequisites": [],
+          "sharedAt": "t-6601-2"
         }
       ],
       "practiceIds": [
@@ -424,12 +438,11 @@
       "title": "綜合題型",
       "coverage": "practice-only",
       "items": [],
-      "practiceIds": [
-        "107-2_FA_031",
-        "112-1_MS_054"
-      ],
+      "practiceIds": [],
       "extensions": []
     }
   ],
-  "sourceDigest": "635d2c515954be8c629073dc4e4d2577628344ab83d13655ff96f9a4d5bbac7a"
+  "sourceDigest": "a3b6a54513f280aa06c83f18592f832a51f23c15a55afca657b7c3158e119009",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }
