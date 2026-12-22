@@ -37,13 +37,26 @@ export function isSchoolPlansLimitError(error: DbErrorLike | null | undefined): 
   return (error.message ?? "").includes("school_plans_limit");
 }
 
+/**
+ * 資料庫、登入服務與網路錯誤的原文只寫進伺服器 log（可能含資料表、欄位或連線資訊），
+ * 回給前端的一律是固定文字或代碼。
+ */
+export function hideDbError(where: string, error: unknown, reply: string): string {
+  const detail = (error ?? {}) as { code?: unknown; name?: unknown; message?: unknown };
+  console.error(`[${where}]`, detail.code ?? detail.name ?? "", detail.message ?? error);
+  return reply;
+}
+
 /** 刪除完成後核對 RPC 回傳的帳號，供前端清理該帳號的本機資料。 */
 export async function deleteUserDataWithRpc(
   userId: string,
   callRpc: () => PromiseLike<{ data: unknown; error: DbErrorLike | null }>,
 ): Promise<{ ok: true; userId: string } | { ok: false; reason: string }> {
   const { data, error } = await callRpc();
-  if (error) return { ok: false, reason: error.message || "delete_failed" };
+  if (error) {
+    const reply = error.message === "not_logged_in" ? "not_logged_in" : "delete_failed";
+    return { ok: false, reason: hideDbError("delete_my_data", error, reply) };
+  }
   if (data !== userId) return { ok: false, reason: "delete_failed" };
   return { ok: true, userId };
 }

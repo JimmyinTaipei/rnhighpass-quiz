@@ -50,7 +50,7 @@ export function SeeAlso({ citing, group, siblings, alsoIn, showDraft = false }: 
   if (citingCount === 0 && siblings.length === 0 && alsoIn.length === 0) return null;
 
   return (
-    <section id="see-also" aria-label="參見" className="scroll-mt-4">
+    <section id="see-also" aria-label="參見" className="scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-4">
       <div className="space-y-4">
         {citingCount > 0 && (
           <div>

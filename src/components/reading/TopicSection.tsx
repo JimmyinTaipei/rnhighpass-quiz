@@ -72,7 +72,7 @@ export function TopicSection({
     <details
       data-topic
       id={topicId}
-      className={`group scroll-mt-4 ${depth === 0 ? "mb-6" : "mb-2"}`}
+      className={`group scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-4 ${depth === 0 ? "mb-6" : "mb-2"}`}
     >
       <summary
         className={`-mx-2 flex cursor-pointer list-none items-center gap-2 rounded-btn px-2 py-2 transition-colors hover:bg-surface-hover/60 ${

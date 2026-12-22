@@ -3,6 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "./supabase-server";
+import { readAllRows } from "./db-pages";
 import { getAnswerData, getCurrentUser, getCurrentUserStatus } from "./data";
 import type { FavoriteIdsCategoryResult } from "./favorites-state";
 import type { AuthStatus } from "./viewer-auth";
@@ -19,7 +20,6 @@ import {
   REPORT_CATEGORIES,
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
-  REPORT_STATUS_LABELS,
   ADMIN_SETTABLE_REPORT_STATUSES,
   type ReportCategory,
   type ReportStatus,
@@ -47,7 +47,12 @@ import {
   runGuardedSubmitAnswers,
   type DeleteMyDataResult,
 } from "./account-guard";
-import { deleteUserDataWithRpc, isFavoritesLimitError, isMissingRpcFunctionError } from "./db-errors";
+import {
+  deleteUserDataWithRpc,
+  hideDbError,
+  isFavoritesLimitError,
+  isMissingRpcFunctionError,
+} from "./db-errors";
 import {
   applyQuestionEdit,
   applyTableEdit,
@@ -137,13 +142,13 @@ export async function submitAnswers(
             status === 0 ||
             (status !== null && status >= 500)
           ) {
-            transientAuthError = error.message || "auth_service_unavailable";
+            transientAuthError = hideDbError("auth.getUser", error, "auth_service_unavailable");
             return null;
           }
         }
         return userData.user?.id ?? null;
       } catch (err) {
-        transientAuthError = err instanceof Error ? err.message : "auth_service_unavailable";
+        transientAuthError = hideDbError("auth.getUser", err, "auth_service_unavailable");
         return null;
       }
     },
@@ -225,13 +230,13 @@ export async function setAnswerMarks(
             status === 0 ||
             (status !== null && status >= 500)
           ) {
-            transientAuthError = error.message || "auth_service_unavailable";
+            transientAuthError = hideDbError("auth.getUser", error, "auth_service_unavailable");
             return null;
           }
         }
         return userData.user?.id ?? null;
       } catch (err) {
-        transientAuthError = err instanceof Error ? err.message : "auth_service_unavailable";
+        transientAuthError = hideDbError("auth.getUser", err, "auth_service_unavailable");
         return null;
       }
     },
@@ -266,7 +271,7 @@ export async function setAnswerMarks(
                 : "bad_marks",
             };
           }
-          return { ok: false, retryable: true, reason: msg || "rpc_error" };
+          return { ok: false, retryable: true, reason: hideDbError("set_answer_marks", error, "rpc_error") };
         }
         return {
           ok: true,
@@ -276,7 +281,7 @@ export async function setAnswerMarks(
         return {
           ok: false,
           retryable: true,
-          reason: err instanceof Error ? err.message : "rpc_network_error",
+          reason: hideDbError("set_answer_marks", err, "rpc_network_error"),
         };
       }
     },
@@ -314,6 +319,8 @@ async function requireAdmin(): Promise<
   return { ok: true, supabase, userId: userData.user.id };
 }
 
+const ADMIN_WRITE_FAILED = "資料庫沒有接受這次修改，請稍後再試（原因在伺服器 log）";
+
 /**
  * 寫一筆 admin 編輯紀錄(migration 0010)。紀錄失敗就中止編輯：
  * 寧可改不了，也不要留下無法追溯的修改。
@@ -333,7 +340,7 @@ async function logAdminEdit(
     before,
     after,
   });
-  return error ? error.message : null;
+  return error ? hideDbError("admin_edit_log", error, ADMIN_WRITE_FAILED) : null;
 }
 
 /**
@@ -387,7 +394,7 @@ async function readPendingContentEdit(
     if (isContentEditsTableMissingError(error)) {
       return { ok: false, reason: CONTENT_EDITS_TABLE_MISSING_REASON };
     }
-    return { ok: false, reason: error.message };
+    return { ok: false, reason: hideDbError("content_edits", error, "讀不到待套用修改，請稍後再試") };
   }
   if (!data) return { ok: true, pending: null };
   return {
@@ -427,7 +434,7 @@ async function writePendingContentEdit(
       if (isContentEditsTableMissingError(error)) {
         return { ok: false, reason: CONTENT_EDITS_TABLE_MISSING_REASON };
       }
-      return { ok: false, reason: error.message };
+      return { ok: false, reason: hideDbError("content_edits", error, ADMIN_WRITE_FAILED) };
     }
     // RLS 擋下的 update 不會回錯誤，只會是 0 列——要自己檢查
     if (!updated || updated.length === 0) return { ok: false, reason: "沒有寫入權限" };
@@ -447,7 +454,7 @@ async function writePendingContentEdit(
     if (isContentEditsTableMissingError(error)) {
       return { ok: false, reason: CONTENT_EDITS_TABLE_MISSING_REASON };
     }
-    return { ok: false, reason: error.message };
+    return { ok: false, reason: hideDbError("content_edits", error, ADMIN_WRITE_FAILED) };
   }
   if (!inserted || inserted.length === 0) return { ok: false, reason: "沒有寫入權限" };
   return { ok: true };
@@ -595,6 +602,8 @@ export async function updateTable(
 
 // ===== 收藏(migration 0009) =====
 
+const FAVORITE_FAILED = "收藏沒有儲存，請稍後再試";
+
 /** 題目 id 的形狀(如 '114-3_FA_032')。擋掉奇怪的輸入，實際存在與否交給 FK。 */
 const QUESTION_ID_RE = /^[\w-]{1,64}$/;
 
@@ -628,7 +637,7 @@ export async function setFavorite(
         .eq("question_id", questionId);
   if (error) {
     if (isFavoritesLimitError(error)) return { ok: false, reason: "favorites_limit" };
-    return { ok: false, reason: error.message };
+    return { ok: false, reason: hideDbError("favorites", error, FAVORITE_FAILED) };
   }
   return { ok: true };
 }
@@ -690,23 +699,29 @@ export async function listFavoriteIds(): Promise<ListFavoriteIdsResult> {
   }
   const supabase = await createClient();
   const [questions, knowledge, tables] = await Promise.all([
-    supabase.from("user_favorites").select("question_id").eq("user_id", auth.user.id).limit(5000),
-    supabase.from("user_knowledge_favorites").select("target").eq("user_id", auth.user.id).limit(5000),
-    supabase.from("user_table_favorites").select("table_id").eq("user_id", auth.user.id).limit(5000),
+    readAllRows<{ question_id: string }>(
+      (from, to) => supabase.from("user_favorites").select("question_id")
+        .eq("user_id", auth.user.id).order("question_id").range(from, to),
+      (row) => row.question_id,
+    ),
+    readAllRows<{ target: string }>(
+      (from, to) => supabase.from("user_knowledge_favorites").select("target")
+        .eq("user_id", auth.user.id).order("target").range(from, to),
+      (row) => row.target,
+    ),
+    readAllRows<{ table_id: string }>(
+      (from, to) => supabase.from("user_table_favorites").select("table_id")
+        .eq("user_id", auth.user.id).order("table_id").range(from, to),
+      (row) => row.table_id,
+    ),
   ]);
   return {
     status: "authenticated",
     loggedIn: true,
     userId: auth.user.id,
-    questions: questions.error
-      ? { ok: false, ids: [] }
-      : { ok: true, ids: (questions.data ?? []).map((r) => r.question_id) },
-    knowledge: knowledge.error
-      ? { ok: false, ids: [] }
-      : { ok: true, ids: (knowledge.data ?? []).map((r) => r.target) },
-    tables: tables.error
-      ? { ok: false, ids: [] }
-      : { ok: true, ids: (tables.data ?? []).map((r) => r.table_id) },
+    questions: { ok: questions.ok, ids: questions.items.map((r) => r.question_id) },
+    knowledge: { ok: knowledge.ok, ids: knowledge.items.map((r) => r.target) },
+    tables: { ok: tables.ok, ids: tables.items.map((r) => r.table_id) },
   };
 }
 
@@ -729,7 +744,7 @@ export async function setTableFavorite(
     : await supabase.from("user_table_favorites").delete().eq("user_id", userId).eq("table_id", tableId);
   if (error) {
     if (isFavoritesLimitError(error)) return { ok: false, reason: "favorites_limit" };
-    return { ok: false, reason: error.message };
+    return { ok: false, reason: hideDbError("favorites", error, FAVORITE_FAILED) };
   }
   // Refresh dynamic notebook data, including a previously visited favorites tab.
   refresh();
@@ -767,7 +782,7 @@ export async function setKnowledgeFavorite(
     : await supabase.from("user_knowledge_favorites").delete().eq("user_id", userId).eq("target", target);
   if (error) {
     if (isFavoritesLimitError(error)) return { ok: false, reason: "favorites_limit" };
-    return { ok: false, reason: error.message };
+    return { ok: false, reason: hideDbError("favorites", error, FAVORITE_FAILED) };
   }
   return { ok: true };
 }
@@ -784,7 +799,7 @@ export async function submitReport(input: {
 }): Promise<{ ok: boolean; reason?: string; code?: "rate_limited" }> {
   if (!input || typeof input !== "object") return { ok: false, reason: "格式錯誤" };
   const { category, questionId, tableId, pagePath } = input;
-  if (typeof category !== "string" || !(category in REPORT_CATEGORIES)) {
+  if (typeof category !== "string" || !Object.hasOwn(REPORT_CATEGORIES, category)) {
     return { ok: false, reason: "請選擇回報類型" };
   }
   const message = typeof input.message === "string" ? input.message.trim() : "";
@@ -840,7 +855,6 @@ export async function updateReportStatus(
   if (!auth.ok) return { ok: false, reason: auth.reason };
   if (
     !Number.isInteger(reportId) ||
-    !(status in REPORT_STATUS_LABELS) ||
     !ADMIN_SETTABLE_REPORT_STATUSES.includes(status as ReportStatus)
   ) {
     return { ok: false, reason: "格式錯誤" };
@@ -857,7 +871,7 @@ export async function updateReportStatus(
     // 管理者頁面沒重整時按儲存，不能把學生剛撤回的回報改成別的狀態
     .neq("status", "withdrawn")
     .select("id");
-  if (error) return { ok: false, reason: error.message };
+  if (error) return { ok: false, reason: hideDbError("error_reports", error, ADMIN_WRITE_FAILED) };
   if (!data || data.length === 0) {
     // 0 列：可能是學生剛撤回（只在這條少見的路徑多查一次），也可能是沒有寫入權限
     const { data: current } = await auth.supabase

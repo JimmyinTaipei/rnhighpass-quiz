@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { noteLoginPath } from "./login-return";
-import dynamic from "next/dynamic";
 import { ChevronDown, Plus, Sparkles } from "lucide-react";
 import { ACCOUNT_CHANGED_NOTE_COPY, ACCOUNT_UNKNOWN_NOTE_COPY } from "@/lib/account-guard";
 import { permissions } from "@/lib/notes/permissions";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { GoogleLoginButton } from "@/components/ui/GoogleLoginButton";
 import { Button, LinkButton } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { useToast } from "@/components/ui/overlays";
 import { deleteNote, restoreNote, saveNote, updateNoteMeta } from "@/lib/notes/actions";
 import type { NoteType } from "@/lib/notes/sources";
@@ -23,7 +23,7 @@ import type { Question } from "@/lib/types";
 import { AskAI } from "./AskAI";
 import { Quota } from "./Quota";
 
-const Editor = dynamic(() => import("./Editor"), { ssr: false, loading: () => <p>載入編輯器中…</p> });
+const Editor = lazyPart(() => import("./Editor").then((m) => m.default), <p>載入編輯器中…</p>);
 
 export default function QuestionNotes({
   store,

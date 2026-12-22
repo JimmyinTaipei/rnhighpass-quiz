@@ -13,7 +13,7 @@ interface RelatedCardsProps {
 export function RelatedCards({ groups, usedBy, showDraft }: RelatedCardsProps) {
   if (groups.length === 0 && usedBy.length === 0) return null;
   return (
-    <section id="related" aria-label="相關知識" className="scroll-mt-4 space-y-4">
+    <section id="related" aria-label="相關知識" className="scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-4 space-y-4">
       {groups.map((g) => (
         <div key={g.key}>
           <h3 className="mb-1 text-base font-semibold text-deep">

@@ -3,6 +3,28 @@ import { staticSource } from "@/lib/content/static-source";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 import { isValidQuestionId, MAX_RESUME_QUESTIONS } from "@/lib/quiz-resume";
 
+/** 2,500 題的題號約 41 KB（最長題號算到 55 KB）。公開端點，先擋過大的 body 再解析，避免佔滿 Worker 記憶體 */
+const MAX_BODY_BYTES = 64 * 1024;
+
+async function readLimitedText(req: NextRequest): Promise<string | null> {
+  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return null;
+  if (!req.body) return "";
+  const reader = req.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    bytes += value.byteLength;
+    if (bytes > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 /**
  * 同組續答（UT-0 / D2）按指定題號取回原組題目與相關知識頁。
  *
@@ -13,7 +35,14 @@ import { isValidQuestionId, MAX_RESUME_QUESTIONS } from "@/lib/quiz-resume";
 export async function POST(req: NextRequest) {
   let body: unknown;
   try {
-    body = await req.json();
+    const text = await readLimitedText(req);
+    if (text === null) {
+      return Response.json(
+        { error: "too_large" },
+        { status: 413, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    body = JSON.parse(text);
   } catch {
     return Response.json(
       { error: "invalid_json" },

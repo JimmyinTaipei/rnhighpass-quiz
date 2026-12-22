@@ -72,7 +72,7 @@ export default function GuideIndexPage() {
         </a>
       </nav>
 
-      <section id="device" aria-labelledby="device-h" className="scroll-mt-6">
+      <section id="device" aria-labelledby="device-h" className="scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
         <SectionTitle id="device-h" className="px-1">裝置與環境</SectionTitle>
         <ListCard label="使用說明列表">
           {GUIDES.map((g) => {
@@ -94,7 +94,7 @@ export default function GuideIndexPage() {
         </ListCard>
       </section>
 
-      <section id="data-location" aria-labelledby="data-location-h" className="mt-8 scroll-mt-6">
+      <section id="data-location" aria-labelledby="data-location-h" className="mt-8 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
         <SectionTitle id="data-location-h" className="px-1">
           哪些資料會跟著帳號
         </SectionTitle>

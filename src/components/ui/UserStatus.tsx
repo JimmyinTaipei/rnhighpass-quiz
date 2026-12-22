@@ -5,7 +5,7 @@ import { useViewer } from '@/components/viewer/ViewerProvider'
 import { DevToggle } from '@/components/admin/DevToggle'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { LogoutButton } from './LogoutButton'
-import { GoogleLoginButton } from './GoogleLoginButton'
+import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
 
 // 登入狀態。未登入時直接給登入鈕，不能只顯示文字。
 // sidebar:電腦版側邊欄底部(名稱、登出、dev 開關)。
@@ -19,7 +19,7 @@ export function UserStatus({ variant = 'sidebar' }: { variant?: 'sidebar' | 'mob
     return variant === 'mobile' ? null : <Skeleton className="h-9 w-full rounded-btn" />
   }
   if (!viewer.loggedIn) {
-    return <GoogleLoginButton compact />
+    return <CurrentPageLogin compact />
   }
   if (variant === 'mobile') return null
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { takeNoteReturn } from "./login-return";
-import dynamic from "next/dynamic";
 import { NotebookPen, Plus } from "lucide-react";
 import { useEffect, createContext, useCallback, useContext, useMemo, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useViewer } from "@/components/viewer/ViewerProvider";
@@ -14,10 +13,11 @@ import type { TocNode } from "@/components/learn/toc";
 import { Sheet } from "@/components/ui/overlays";
 import { Segmented } from "@/components/ui/controls";
 import { Button, IconButton, ListCard, ListRow, Notice } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { DiscardDraftDialog } from "./DraftGuards";
 import { usePageNotes, type Store } from "./NotesProvider";
 
-const TargetNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
+const TargetNotes = lazyPart(() => import("./QuestionNotes").then((m) => m.default), <p>讀取筆記中…</p>);
 
 function NoteButton({ label, count, open }: { label: string; count: number; open: (button: HTMLButtonElement) => void }) {
   return (

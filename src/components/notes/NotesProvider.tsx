@@ -16,10 +16,10 @@ import {
 } from "react";
 import { Sparkles } from "lucide-react";
 import { usePathname } from "next/navigation";
-import dynamic from "next/dynamic";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 import { Tabs } from "@/components/ui/controls";
 import { Button, Notice } from "@/components/ui/primitives";
+import { lazyPart } from "@/components/ui/lazy-part";
 import { keyStatus, subscribeKey } from "@/lib/ai/key-store";
 import { getChapterKbNoteTargets, getMyNotedQuestionIds, getPageNoteTargets, getTargetNotes } from "@/lib/notes/actions";
 import type { Question } from "@/lib/types";
@@ -27,10 +27,10 @@ import { noteSourceKey as keyOf, type NoteType } from "@/lib/notes/sources";
 import type { Note } from "@/lib/notes/repo";
 import type { Usage } from "@/lib/notes/quota";
 
-const QuestionNotes = dynamic(() => import("./QuestionNotes"), { loading: () => <p>讀取筆記中…</p> });
+const QuestionNotes = lazyPart(() => import("./QuestionNotes").then((m) => m.default), <p>讀取筆記中…</p>);
 
-const QuestionComments = dynamic(() => import("@/components/comments/QuestionComments").then(m => m.QuestionComments),
-  { loading: () => <p>讀取留言中…</p> });
+const QuestionComments = lazyPart(() => import("@/components/comments/QuestionComments").then(m => m.QuestionComments),
+  <p>讀取留言中…</p>);
 const noSubscription = () => () => {};
 const emptySnapshot = () => 0;
 

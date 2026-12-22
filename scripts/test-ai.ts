@@ -137,13 +137,10 @@ for (const [id, title, answer, question] of [
     assert.equal(data.題幹, item.stem);
     assert.equal(data.考選部答案, answer);
     assert(data.現有詳解.length > 0);
-    if (id === "105-2_BM_024") {
-      assert.deepEqual(data.選項, { A: "", B: "", C: "", D: "" });
-      assert.equal(data.附圖, "系統未提供圖片");
-    } else {
-      assert.deepEqual(data.選項, { A: item.option_a, B: item.option_b, C: item.option_c, D: item.option_d });
-      assert(!("附圖" in data));
-    }
+    // 105-2_BM_024 的選項已補回文字（70156575），題幹仍寫「如圖」，所以還是要提示缺圖
+    assert(item.option_a && item.option_b && item.option_c && item.option_d);
+    assert.deepEqual(data.選項, { A: item.option_a, B: item.option_b, C: item.option_c, D: item.option_d });
+    assert.equal(data.附圖, id === "105-2_BM_024" ? "系統未提供圖片" : undefined);
   });
 }
 test("如圖、下圖或全空白選項各自觸發缺圖提示，單一空白不觸發", () => {

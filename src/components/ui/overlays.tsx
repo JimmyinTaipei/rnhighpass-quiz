@@ -31,6 +31,8 @@ export function lockScroll() {
 }
 
 const EXIT_MS = 200;
+/** 連點兩下開啟鈕時，第二下會落在剛出現的背景上；這段時間內點背景不算關閉 */
+const DOUBLE_TAP_MS = 400;
 
 /**
  * open 變 false 時先播出場動畫再卸載。回傳的 close 給元件內部(Esc、點背景、關閉鈕)用，
@@ -38,6 +40,7 @@ const EXIT_MS = 200;
  */
 function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () => HTMLElement | null, onUnlocked?: () => boolean) {
   const ref = useRef<HTMLDialogElement>(null);
+  const openedAt = useRef(0);
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
 
@@ -91,6 +94,7 @@ function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () 
       }
     };
     dialog.showModal();
+    openedAt.current = performance.now();
     const unlock = lockScroll();
     return () => {
       dialog.close();
@@ -142,7 +146,7 @@ function useNativeDialog(open: boolean, onClose: () => void, restoreTarget?: () 
     },
     onMouseDown(e: React.MouseEvent<HTMLDialogElement>) {
       // 點在 dialog 方框外 = 點背景
-      if (e.target !== e.currentTarget) return;
+      if (e.target !== e.currentTarget || performance.now() - openedAt.current < DOUBLE_TAP_MS) return;
       const r = e.currentTarget.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose();
     },

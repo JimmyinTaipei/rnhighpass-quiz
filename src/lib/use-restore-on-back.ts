@@ -38,7 +38,7 @@ export function isBackToCurrentPage() {
   return typeof window !== "undefined" && backUrl === currentUrl();
 }
 
-function isSiteLinkClick(event: MouseEvent) {
+export function isSiteLinkClick(event: MouseEvent) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return false;
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
   return !!link && (!link.target || link.target === "_self") && !link.hasAttribute("download")

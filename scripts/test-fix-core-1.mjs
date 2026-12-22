@@ -1,13 +1,5 @@
-// 先開 3400，執行 node scripts/test-fix-core-1.mjs。使用 shot.mjs 的獨立 Chrome、假帳號及訪客。
-import assert from "node:assert/strict";
+// 先開 3400（或用 BASE 指定網址），執行 node scripts/test-fix-core-1.mjs。使用 shot.mjs 的獨立 Chrome、假帳號及訪客。
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
-
-const dir = "public/content-data/papers";
-const scans = readdirSync(dir).flatMap((file) => JSON.parse(readFileSync(`${dir}/${file}`, "utf8")).questions)
-  .filter((q) => q.images.length && ![q.option_a, q.option_b, q.option_c, q.option_d].some(Boolean));
-assert.equal(scans.length, 10);
-assert.ok(scans.some((q) => q.id === "115-1_OP_013"));
 
 const preview = "/dev/quiz?chapter=435&demo-login=1";
 const countWrites = `
@@ -90,18 +82,7 @@ const submit = {
   })()`,
 };
 
-const print = {
-  name: "fix-core-1-print", url: "/print/questions?source=ids&ans=none&ids=" + scans.map(q => q.id).join(","),
-  evalAfter: `(() => {
-    const cards = [...document.querySelectorAll("article")];
-    if (cards.length !== 10 || cards.some(card =>
-      !card.querySelector("img")?.naturalWidth ||
-      [...card.querySelectorAll("li")].map(li => li.innerText.trim()).join("") !== "(A)(B)(C)(D)"
-    )) throw new Error("列印缺圖或缺選項");
-    return "10 題列印均有圖和四個字母";
-  })()`,
-};
-
+// 原本還有「只有掃描圖、選項空白」的 10 題列印檢查；選項已補成文字，現在沒有這種題
 const scan = {
   name: "fix-core-1-key", url: "/dev/quiz?chapter=435&q=24", clearLs: true,
   ls: { "prefs:v1": { feedback: "end", shuffleOptions: true, timer: true } },
@@ -114,13 +95,13 @@ const scan = {
       window.dispatchEvent(new KeyboardEvent("keydown", {key}));
       await wait(100);
       const row = radios[i % 4];
-      check(row.innerText.startsWith("(" + "ABCD"[i % 4] + ")") && row.ariaChecked === "true", "快捷鍵 " + key);
+      check(row.innerText.startsWith("ABCD"[i % 4]) && row.ariaChecked === "true", "快捷鍵 " + key);
     }
     radios[0].click();
     await wait(200);
     check(radios[0].ariaChecked === "true", "無法點選");
     card.querySelector("img").scrollIntoView({block:"start"});
-    return "掃描圖點選及 8 個快捷鍵通過";
+    return "附圖題點選及 8 個快捷鍵通過";
   })()`,
 };
 
@@ -153,6 +134,6 @@ const refresh = {
 };
 
 const result = execFileSync(process.execPath, [
-  "scripts/shot.mjs", "--base", "http://127.0.0.1:3400", "--out", "docs/specs/reports", "--shots", "-",
-], { input: JSON.stringify([back, submit, scan, print, refresh]), encoding: "utf8" });
+  "scripts/shot.mjs", "--base", process.env.BASE ?? "http://127.0.0.1:3400", "--out", "docs/specs/reports", "--shots", "-",
+], { input: JSON.stringify([back, submit, scan, refresh]), encoding: "utf8" });
 for (const shot of JSON.parse(result).shots) console.log(shot.evalOutput);

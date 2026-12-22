@@ -21,7 +21,8 @@
     "clean": "rm -rf .next .open-next .wrangler tsconfig.tsbuildinfo",
     "knowledge:build": "node scripts/build-knowledge.mjs",
     "docs:status": "node scripts/knowledge-status.mjs",
-    "check:ui": "node scripts/check-ui.mjs"
+    "check:ui": "node scripts/check-ui.mjs",
+    "test": "node scripts/test-all.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

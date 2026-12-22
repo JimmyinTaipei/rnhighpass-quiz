@@ -1,6 +1,12 @@
 // node scripts/test-reader-header.mjs --base http://localhost:3500 --out docs/specs/reports
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { runShots } from "./shot.mjs";
+
+// 還沒開放讀本章的那一章由資料挑，全部開放後就略過這個案例
+const read=(path)=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
+const approved=read("../content/chapter-reading/approved.json").chapters;
+const closed=read("../public/content-data/meta.json").chapters.find(c=>!approved[c.id]);
 
 const prefix = "astra-105a-header-";
 const jobs = [];
@@ -24,7 +30,7 @@ add("tools","/chapters/390?view=quiz",390,"dark");
 add("practice","/chapters/390");
 add("range","/chapters/390?view=quiz&from=110-1&to=115-1&xchap=1&legacy=1&reveal=1");
 add("source","/chapters/390?view=quiz&readFrom=6006&xchap=1#topic-6006");
-for(const [id,subj] of [[472,"11_社區"],[428,"08_產科"],[441,"09_兒科"],[385,"05_基護"],[403,"06_行政"]]){
+for(const [id,subj] of [[472,"11_社區"],[428,"08_產科"],...(closed?[[closed.id,encodeURIComponent(closed.subject_id)]]:[]),[385,"05_基護"],[403,"06_行政"]]){
   add("subject-"+id,"/subjects/"+subj,id===403?1440:390);
   if([385,403].includes(id))continue;
   add("read-"+id,"/chapters/"+id);
@@ -68,7 +74,7 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
  const result={};
  await until(q("h1"));
  if(name.startsWith('subject-')){
-   const id=Number(name.slice(8)),ready=id!==441;
+   const id=Number(name.slice(8)),ready=id!==closed?.id;
    const first=q("main a[href^='/chapters/']");
    const card=q('[data-chapter-card="'+id+'"] a');
    await until(card);
@@ -96,7 +102,7 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
    result.before=await state();
    assert.equal(result.before.tools[0],"建議改進");
    assert.equal(result.before.tools[1],"本章筆記");
-   if (result.before.mode==="quiz" && name!=="quiz-441") {
+   if (result.before.mode==="quiz" && name!=="quiz-"+closed?.id) {
      assert.equal(result.before.label,"讀本章");
      assert.equal(await js("!!document.querySelector('[aria-label=章節檢視]')"), false);
      const controls = await js(`[...document.querySelectorAll('main [aria-label="直接顯示答案"],main [aria-label="匯出本章 PDF"],main a[href^="/chapters/"][href*="/quiz"]')].slice(0,3).map(n=>[n.innerText.trim(),n.getBoundingClientRect().top])`);
@@ -148,7 +154,7 @@ await runShots(process.argv.slice(2),subset,async({evalJs:js,send},job)=>{
      result.sourceTop=await js("document.querySelector('#cr-390-section-t-6006-questions').getBoundingClientRect().top");
    }
    if(name.startsWith("quiz-")||name==="range"){
-     const ready=name!=="quiz-441";
+     const ready=name!=="quiz-"+closed?.id;
      await tap(q('[data-chapter-heading] a[href^="/chapters/"],[aria-label=章節檢視] a'));
      await until(q(ready?"[data-chapter-reading]":"[data-chapter-map]"));
      await sleep(650);

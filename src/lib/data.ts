@@ -2,6 +2,7 @@ import { cache } from "react";
 import { buildTreeNodesFromRefs, type TreeNode } from "./reading-nav";
 import { crossIdsByTopic } from "./cross-placement";
 import { createClient } from "./supabase-server";
+import { readAllRows } from "./db-pages";
 import { isMissingRpcFunctionError } from "./db-errors";
 import { classifyAuthUserResponse, type AuthUserLookupResult } from "./viewer-auth";
 import type { FavoriteCategoryResult } from "./favorites-state";
@@ -359,14 +360,16 @@ export async function getFavorites(): Promise<FavoriteCategoryResult<FavoriteRow
   if (auth.status === "unavailable") return { ok: false, items: [] };
   if (auth.status === "unauthenticated") return { ok: true, items: [] };
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("user_favorites")
-    .select("question_id, created_at")
-    .eq("user_id", auth.user.id)
-    .order("created_at", { ascending: false })
-    .limit(5000);
-  if (error) return { ok: false, items: [] };
-  return { ok: true, items: data ?? [] };
+  return readAllRows<FavoriteRow>(
+    (from, to) => supabase
+      .from("user_favorites")
+      .select("question_id, created_at")
+      .eq("user_id", auth.user.id)
+      .order("created_at", { ascending: false })
+      .order("question_id")
+      .range(from, to),
+    (row) => row.question_id,
+  );
 }
 
 // ===== 知識頁收藏(migration 0014) =====
@@ -379,14 +382,16 @@ export async function getKnowledgeFavorites(): Promise<
   if (auth.status === "unavailable") return { ok: false, items: [] };
   if (auth.status === "unauthenticated") return { ok: true, items: [] };
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("user_knowledge_favorites")
-    .select("target, created_at")
-    .eq("user_id", auth.user.id)
-    .order("created_at", { ascending: false })
-    .limit(5000);
-  if (error) return { ok: false, items: [] };
-  return { ok: true, items: data ?? [] };
+  return readAllRows<{ target: string; created_at: string }>(
+    (from, to) => supabase
+      .from("user_knowledge_favorites")
+      .select("target, created_at")
+      .eq("user_id", auth.user.id)
+      .order("created_at", { ascending: false })
+      .order("target")
+      .range(from, to),
+    (row) => row.target,
+  );
 }
 
 export async function getTableFavorites(): Promise<
@@ -396,11 +401,16 @@ export async function getTableFavorites(): Promise<
   if (auth.status === "unavailable") return { ok: false, items: [] };
   if (auth.status === "unauthenticated") return { ok: true, items: [] };
   const supabase = await createClient();
-  const { data, error } = await supabase.from("user_table_favorites")
-    .select("table_id, created_at").eq("user_id", auth.user.id)
-    .order("created_at", { ascending: false }).limit(5000);
-  if (error) return { ok: false, items: [] };
-  return { ok: true, items: data ?? [] };
+  return readAllRows<{ table_id: string; created_at: string }>(
+    (from, to) => supabase
+      .from("user_table_favorites")
+      .select("table_id, created_at")
+      .eq("user_id", auth.user.id)
+      .order("created_at", { ascending: false })
+      .order("table_id")
+      .range(from, to),
+    (row) => row.table_id,
+  );
 }
 
 // ===== 站長匿名統計(migration 0012) =====
