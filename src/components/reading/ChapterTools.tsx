@@ -429,10 +429,10 @@ export function ChapterHeading({ chapterId, title, subjectId, subjectName, badge
           <span className="min-w-0">{title}</span>
         </h1>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-ui text-ink-muted">
-          <Anchor href={`/subjects/${encodeURIComponent(subjectId)}`} className="hover:text-subj-deep">
+          <Anchor href={`/subjects/${encodeURIComponent(subjectId)}`} className="relative after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] hover:text-subj-deep">
             科目・{subjectName}
           </Anchor>
-          {readerHref && <Link href={readerHref} className="inline-flex items-center gap-1 font-medium text-subj-deep hover:underline">
+          {readerHref && <Link href={readerHref} className="relative after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] inline-flex items-center gap-1 font-medium text-subj-deep hover:underline">
             <BookOpen size={15} aria-hidden />讀本章
           </Link>}
           {badge}

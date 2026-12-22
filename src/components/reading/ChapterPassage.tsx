@@ -141,7 +141,7 @@ export function ChapterPassage({
       <div className="group/heading flex items-center justify-between gap-1">
         <a
           href={sourceUrl(block.source)}
-          className="my-1 inline-flex items-center gap-1 text-meta text-ink-muted hover:text-subj-deep hover:underline"
+          className="relative after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] my-1 inline-flex items-center gap-1 text-meta text-ink-muted hover:text-subj-deep hover:underline"
         >
           回原篇 · {block.title}
           <ArrowUpRight size={14} aria-hidden />
