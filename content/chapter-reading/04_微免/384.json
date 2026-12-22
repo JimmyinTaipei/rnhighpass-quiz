@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 384,
-  "version": 3,
-  "revision": "rev-384-3",
+  "version": 4,
+  "revision": "rev-384-4",
   "status": "approved",
   "intro": "384/intro.md",
   "sections": [
@@ -347,7 +347,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "b4e80dc12c718db4905aab9dd34fb43e03feeb8ef1dd4bf7b18bbbf69625c6e1",
+  "sourceDigest": "cab815d8ec836860903ac2b57f821be35541ce9892fc622f492d7892367cd36c",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

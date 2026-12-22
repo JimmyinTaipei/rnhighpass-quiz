@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 330,
-  "version": 3,
-  "revision": "rev-330-3",
+  "version": 4,
+  "revision": "rev-330-4",
   "status": "approved",
   "intro": "330/intro.md",
   "sections": [
@@ -414,7 +414,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "2d7d997f0e8488fd2d4b4d178094eec7d3afaebf90a47378a2d1a59e45ee9a1a",
+  "sourceDigest": "9bb081789ee67b46e53fa8b85b3d14124d8b6e7b7dc0894701db151d7e69e5b9",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }
