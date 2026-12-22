@@ -71,7 +71,7 @@ const MTN_SNOW = "var(--hb-mtn-snow)";
 const R = 60;
 const DX = 120;
 const DY = 30;
-const WAVE_WIDTH = 3000; // 夠寬的超寬螢幕也蓋得住(再加一個週期給動畫)
+const WAVE_WIDTH = 3840; // 夠寬的超寬螢幕也蓋得住(再加一個週期給動畫)
 const WAVE_ROWS = 8;
 const WAVE_TOP = R + 2; // 第一排圓心：圓弧頂端（含金邊）剛好在海浪區上緣，不會被切平
 
