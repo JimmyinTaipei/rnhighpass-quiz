@@ -65,7 +65,7 @@ export default function SettingsPage() {
       />
 
       {/* 平板與電腦（md 以上）：頂部精簡雙欄協助與資源捷徑卡，讓首屏同時看到協助入口與常用設定；手機版維持由「我的」進入協助，不重複 */}
-      <section id="help" aria-labelledby="help-h" className="mb-6 hidden scroll-mt-6 md:block">
+      <section id="help" aria-labelledby="help-h" className="mb-6 hidden scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6 md:block">
         <SectionTitle id="help-h" className="px-1">協助與資源</SectionTitle>
         <div className="grid grid-cols-2 gap-2.5">
           {HELP_SHORTCUTS.map((item) => {
@@ -96,7 +96,7 @@ export default function SettingsPage() {
         </p>
       </section>
 
-      <section id="appearance" className="mb-6 scroll-mt-6">
+      <section id="appearance" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
         <SectionTitle className="px-1">外觀</SectionTitle>
         <Card as="div" padding="none" className="overflow-hidden">
           <ThemeSetting />
@@ -106,7 +106,7 @@ export default function SettingsPage() {
 
       <SettingsQuota />
 
-      <section id="scope" className="mb-6 scroll-mt-6">
+      <section id="scope" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
         <SectionTitle className="px-1">題目範圍</SectionTitle>
         <Card as="div" padding="none" className="overflow-hidden">
           <GlobalScopeSetting />
@@ -119,7 +119,7 @@ export default function SettingsPage() {
         </p>
       </section>
 
-      <section id="progress" className="mb-6 scroll-mt-6">
+      <section id="progress" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
         <SectionTitle className="px-1">學習進度</SectionTitle>
         <Card as="div" padding="none" className="overflow-hidden">
           <OverallProgressSetting />
@@ -129,7 +129,7 @@ export default function SettingsPage() {
         </p>
       </section>
 
-      <section id="reading" className="mb-6 scroll-mt-6">
+      <section id="reading" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
         <SectionTitle className="px-1">閱讀</SectionTitle>
         <Card as="div" padding="none" className="overflow-hidden">
           <BasicsModeSetting />
@@ -145,7 +145,7 @@ export default function SettingsPage() {
       </div>
 
       {/* 手機（< md）保留底部「其他網站」區塊；md 以上已整合至頂部「協助與資源」 */}
-      <section id="sites" className="mb-6 scroll-mt-6 md:hidden">
+      <section id="sites" className="mb-6 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6 md:hidden">
         <SectionTitle className="px-1">其他網站</SectionTitle>
         <Card as="div" padding="sm">
           <p className="text-ui text-ink-muted">之後會放多保命的其他網站與學習資源</p>

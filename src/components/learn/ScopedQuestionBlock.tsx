@@ -62,7 +62,7 @@ export function QuestionBlockFrame({
               onToggle?.(e.currentTarget.open);
             }
       }
-      className={`kb-questions surface-white group scroll-mt-4 rounded-card ${className}`}
+      className={`kb-questions surface-white group scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-4 rounded-card ${className}`}
     >
       <summary
         data-practice={summaryDataPractice}

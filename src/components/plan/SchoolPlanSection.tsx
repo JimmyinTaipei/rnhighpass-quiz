@@ -294,7 +294,7 @@ export function SchoolPlanCard({
       : 0;
 
   return (
-    <div id={`school-plan-${plan.id}`} data-group={group} className="scroll-mt-6">
+    <div id={`school-plan-${plan.id}`} data-group={group} className="scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-6">
       <Card padding="md" className="space-y-4">
         {/* 卡片頁首 */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

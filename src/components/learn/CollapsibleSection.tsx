@@ -78,7 +78,7 @@ export function CollapsibleSection({
         <Heading
           id={id}
           data-kb-heading=""
-          className={`kb-heading group flex min-w-0 flex-1 flex-wrap items-start gap-x-2 gap-y-1 scroll-mt-4 ${HEADING_STYLE[depth] ?? HEADING_STYLE[5]}`}
+          className={`kb-heading group flex min-w-0 flex-1 flex-wrap items-start gap-x-2 gap-y-1 scroll-mt-[calc(4rem+var(--chrome-top))] lg:scroll-mt-4 ${HEADING_STYLE[depth] ?? HEADING_STYLE[5]}`}
         >
           <button
             type="button"
