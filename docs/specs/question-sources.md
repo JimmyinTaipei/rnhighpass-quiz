@@ -19,8 +19,8 @@
 | 科目頁 | 科目卡右側 | 「刷題」鈕 → `/quiz?subject=` | — | `SubjectGrid` |
 | 科目總覽 `/subjects/[id]` | 標題列右側 | 「繼續讀」（soft）＋「前往刷題」；**不再寫章數與題數** | — | `ContinueSubject` |
 | 科目總覽 | 章節格 | 只寫 `47 題`（滑過提示「主章 47 題」）＋說明句 `MAIN_COUNT_NOTE` | S2 | `ChapterGrid` |
-| 章節頁 `/chapters/[id]` | 頁首統計 | `主章 47 題・跨章收錄 103 題`；沒有跨章時只寫 `主章 47 題` | S2、S3 | `chapterCountText` |
-| 章節頁 | 頁首統計（篩梯次後） | `範圍內：主章 8 題・跨章收錄 23 題`（兩個數都是篩過的，不附全部的數字；2026-12-04 使用者決定） | S2、S3 | `rangeChapterCountText` |
+| 章節頁 `/chapters/[id]` | 範圍列下方（看全部歷年） | 不顯示題數行（2026-12-22） | — | `SittingFilterBar` 不傳 `label` |
+| 章節頁 | 範圍列下方（範圍較窄時） | 讀本章 `本章題目 17 題 · 指定梯次`；看考題 `範圍內 17 題／歷年 62 題（本章題目）・跨章收錄 0／8 題` | S2、S3 | `chapterCountText`、`scopeChapterCountText` |
 | 章節頁 | 標題列右側 | 「開始測驗」＋勾選「含跨章收錄」（預設不勾，勾了網址加 `xchap=1`） | — | `ChapterActions` |
 | 章節頁 | 下方工具列 | 「匯出本章 PDF」，與上面共用勾選狀態 | — | `ChapterActions` |
 | 章節頁 | 每個小節標題右側 | `N 題`（主章題；只有跨章題時寫 `跨章收錄 N 題`）；滑過提示兩段寫法 | S2、S3 | `TopicSection` |

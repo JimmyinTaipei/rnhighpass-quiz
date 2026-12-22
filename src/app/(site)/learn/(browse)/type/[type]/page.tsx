@@ -25,12 +25,12 @@ export async function generateMetadata(props: PageProps<"/learn/type/[type]">): 
   };
 }
 
-/** 檢驗列:依題數排序,小標籤標出所屬系統(不依系統分組) */
+/** 檢驗列:依題數排序,右側標籤標出所屬系統(不依系統分組) */
 function LabRows({ articles, showDraft }: { articles: ArticleSummary[]; showDraft: boolean }) {
   return (
     <ArticleRowList>
       {[...articles].sort(byExamCount).map((a) => (
-        <ArticleRow key={a.slug} article={a} showDraft={showDraft} typeLabel={getDomain(a.system)?.name} />
+        <ArticleRow key={a.slug} article={a} showDraft={showDraft} systemLabel={getDomain(a.system)?.name} />
       ))}
     </ArticleRowList>
   );

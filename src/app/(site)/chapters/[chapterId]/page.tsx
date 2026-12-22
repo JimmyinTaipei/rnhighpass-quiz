@@ -120,7 +120,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
           <div key="scope" className="contents">
             {chapterTrend && <ChapterTrendBar trend={chapterTrend} />}
             <SittingFilterBar sittings={sittings} shown={main + cross}
-              label={chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source]}
+              label={isScopeNarrowerThan(filter, sittings) ? chapterCountText(main, cross) + " · " + ({ all: "全部歷年", global: "跟隨全域", url: "指定梯次" })[source] : undefined}
               effectiveFrom={filter.from} effectiveTo={filter.to} hasGlobalScope={!!globalScope}
               isNarrowed={isScopeNarrowerThan(filter, sittings)}
               inlineTrailing={<CrossChapterToggle />} exportAction={!preview && <ExportChapterPdf />} />
@@ -247,7 +247,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   const prune = (nodes: typeof content.tree): typeof content.tree =>
     nodes.filter(hasContent).map((n) => ({ ...n, children: prune(n.children) }));
   const topicNumbers = numberTopics(prune(buildChapterContent(topics, questions, fullCross).tree), (n) => n.topic.id);
-  // 頁首：主章 47 題・跨章收錄 103 題；套用梯次範圍時顯示範圍內／歷年兩個數字
+  // 套用梯次範圍時才顯示範圍內／歷年兩個數字；看全部歷年時不顯示題數行
   const countLabel = isNarrowed
     ? scopeChapterCountText(
         shownQuestions.length,
@@ -255,7 +255,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         shownCross.length,
         crossQuestions.length,
       )
-    : chapterCountText(questions.length, crossQuestions.length);
+    : undefined;
   const visibleTopics = content.tree.filter(hasContent);
 
   const readingLinks = quizReadingLinks(readingAccess, sectionLinks);

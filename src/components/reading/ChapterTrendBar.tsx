@@ -17,7 +17,7 @@ interface ChapterTrendBarProps {
 export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
   if (trend.total <= 0) return null;
 
-  const { total, recent5, prev5, recentYears, prevYears, yearly } = trend;
+  const { recent5, prev5, recentYears, prevYears, yearly } = trend;
   const maxFive = Math.max(recent5, prev5, 1);
   const recentPct = recent5 > 0 ? Math.max(4, Math.round((recent5 / maxFive) * 100)) : 0;
   const prevPct = prev5 > 0 ? Math.max(4, Math.round((prev5 / maxFive) * 100)) : 0;
@@ -44,9 +44,6 @@ export function ChapterTrendBar({ trend }: ChapterTrendBarProps) {
             <p className="text-ui font-semibold text-ink-strong tabular-nums">
               {summaryText}
             </p>
-            <span className="text-meta text-ink-muted tabular-nums">
-              本章題目共 {total.toLocaleString("zh-TW")} 題，不含跨章收錄
-            </span>
           </div>
 
           <div className="space-y-1.5" aria-hidden>

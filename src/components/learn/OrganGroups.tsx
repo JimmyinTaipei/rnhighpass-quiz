@@ -43,11 +43,13 @@ export function OrganGroups({
             {g.name} <span className="ml-1 text-meta font-normal tabular-nums">{g.items.length}</span>
           </SectionTitle>
           <ExpandableRows key={selected ?? "all"} defaultExpanded={selected !== null}>
-            {g.items.map(({ article, note }) => (
+            {g.items.map(({ article, note, systemLabel, organLabel }) => (
               <ArticleRow
                 key={article.slug}
                 article={article}
                 note={note}
+                systemLabel={systemLabel}
+                organLabel={organLabel}
                 showDraft={showDraft}
                 related={article.category === "disease" ? relatedCountsFor(article.slug) : null}
               />
