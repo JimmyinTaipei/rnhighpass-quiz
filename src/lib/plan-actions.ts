@@ -25,6 +25,14 @@ import {
   type UserPlan,
 } from "./plans";
 
+const PLAN_ID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** 目標識別碼不是 UUID 就當作沒有，不送進資料庫（uuid 欄位會直接報型別錯誤） */
+function planIdOf(value: unknown): string {
+  const id = typeof value === "string" ? value.trim() : "";
+  return PLAN_ID_RE.test(id) ? id : "";
+}
+
 export interface SaveNationalPlanInput {
   expectedUserId: string;
   /** 有值＝修改該筆既有目標；省略或 null＝建立新的進行中國考目標 */
@@ -54,9 +62,13 @@ export async function saveNationalPlan(
     return { ok: false, code: "not_logged_in", reason: "請先登入再儲存國考目標" };
   }
   const userId = userData.user.id;
-  const targetId = typeof input.planId === "string" && input.planId.trim() ? input.planId.trim() : null;
-  if (!targetId && !verifyExpectedFormUser(userId, input.expectedUserId).ok) {
+  // 新增與修改都要核對：換帳號後送出舊表單，要說明原因，不是回「找不到這個目標」
+  if (!verifyExpectedFormUser(userId, input.expectedUserId).ok) {
     return { ok: false, code: "invalid", reason: ACCOUNT_CHANGED_FORM_COPY };
+  }
+  const targetId = planIdOf(input.planId);
+  if (input.planId && !targetId) {
+    return { ok: false, code: "invalid", reason: "找不到這個目標，請重新整理後再試" };
   }
 
   const examDate = typeof input.examDate === "string" ? input.examDate.trim() : "";
@@ -193,7 +205,7 @@ export async function archiveNationalPlan(
   if (!userData.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再封存國考目標" };
   }
-  const targetId = typeof planId === "string" ? planId.trim() : "";
+  const targetId = planIdOf(planId);
   if (!targetId) {
     return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
   }
@@ -249,7 +261,7 @@ export async function reactivateNationalPlan(
     return { ok: false, code: "not_logged_in", reason: "請先登入再重新啟用國考目標" };
   }
   const userId = userData.user.id;
-  const targetId = typeof planId === "string" ? planId.trim() : "";
+  const targetId = planIdOf(planId);
   if (!targetId) {
     return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
   }
@@ -338,7 +350,7 @@ export async function deleteNationalPlan(planId: string): Promise<DeleteNational
   if (!userData.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再刪除國考目標" };
   }
-  const targetId = typeof planId === "string" ? planId.trim() : "";
+  const targetId = planIdOf(planId);
   if (!targetId) {
     return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
   }
@@ -384,7 +396,7 @@ export async function updateNationalPlanDate(
   if (!userData.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再更新考試日期" };
   }
-  const targetId = typeof planId === "string" ? planId.trim() : "";
+  const targetId = planIdOf(planId);
   const cleanDate = typeof examDate === "string" ? examDate.trim() : "";
   if (!targetId) {
     return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
@@ -507,8 +519,10 @@ export async function saveSchoolPlan(
 
   const todayIso = todayTaipeiIso();
   const nextStatus = isExamDatePast(examDate, todayIso) ? "archived" : "active";
-  const targetId =
-    typeof input.planId === "string" && input.planId.trim() ? input.planId.trim() : null;
+  const targetId = planIdOf(input.planId);
+  if (input.planId && !targetId) {
+    return { ok: false, code: "invalid", reason: "找不到這場學校考試，請重新整理後再試" };
+  }
 
   // 先查目前進行中的學校考試，順手把已過期的歸檔並檢查 12 筆上限
   const { data: activeRows, error: activeError } = await supabase
@@ -662,7 +676,7 @@ export async function deleteSchoolPlan(planId: string): Promise<DeleteSchoolPlan
   if (!userData.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再刪除學校考試目標" };
   }
-  const targetId = typeof planId === "string" ? planId.trim() : "";
+  const targetId = planIdOf(planId);
   if (!targetId) {
     return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
   }
