@@ -854,6 +854,7 @@ function ExamRunner({
   }, [canSaveToAccount, adoptedFromGuest, userId, saveStatus, session, finishedAt, questions, paperSlug, groupId, storageScope]);
 
   // 只有持鎖分頁能交卷。背景分頁恢復時按絕對截止時間重排，避免計時器節流。
+  // 電腦睡眠時 setTimeout 不走，前景分頁醒來也不一定有 visibilitychange，所以每秒對一次時鐘。
   useEffect(() => {
     if (!inProgress || !ownsLock || startedAt === undefined) return;
     const deadline = startedAt + EXAM_DURATION_MS;
@@ -862,7 +863,7 @@ function ExamRunner({
       clearTimeout(timer);
       const delay = deadline - Date.now();
       if (delay <= 0) finish();
-      else timer = setTimeout(schedule, delay);
+      else timer = setTimeout(schedule, Math.min(delay, 1000));
     };
     schedule();
     document.addEventListener("visibilitychange", schedule);
