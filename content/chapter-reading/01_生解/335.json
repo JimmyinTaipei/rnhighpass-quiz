@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 335,
-  "version": 2,
-  "revision": "rev-335-2",
-  "status": "review",
+  "version": 3,
+  "revision": "rev-335-3",
+  "status": "approved",
   "intro": "335/intro.md",
   "sections": [
     {
@@ -369,5 +369,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6784da7808cd757fd85d075e594f63fae03a917d04989fbc6a72bee7514b152f"
+  "sourceDigest": "2f6b5932af30cefdff1bd31d47c7cd0675da119db69922390b107fdc24672eb7",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

@@ -4,7 +4,7 @@
   "chapterId": 377,
   "version": 2,
   "revision": "rev-377-2",
-  "status": "review",
+  "status": "approved",
   "intro": "377/intro.md",
   "sections": [
     {
@@ -419,5 +419,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4a32d12d7df7002b0c630615b901a43954f0aed3d559a2cfda1048b7b2dad829"
+  "sourceDigest": "4a32d12d7df7002b0c630615b901a43954f0aed3d559a2cfda1048b7b2dad829",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

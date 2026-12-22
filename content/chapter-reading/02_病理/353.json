@@ -4,7 +4,7 @@
   "chapterId": 353,
   "version": 3,
   "revision": "rev-353-3",
-  "status": "review",
+  "status": "approved",
   "intro": "353/intro.md",
   "sections": [
     {
@@ -343,5 +343,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "f226bcbbd87233eef2c946af05c717ec3491bee0f32488e0bbd625b44652c0f6"
+  "sourceDigest": "f226bcbbd87233eef2c946af05c717ec3491bee0f32488e0bbd625b44652c0f6",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

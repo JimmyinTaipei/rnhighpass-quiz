@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "02_病理",
   "chapterId": 348,
-  "version": 4,
-  "revision": "rev-348-4",
-  "status": "review",
+  "version": 5,
+  "revision": "rev-348-5",
+  "status": "approved",
   "intro": "348/intro.md",
   "sections": [
     {
@@ -409,5 +409,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "d8041c7fcdfb042ab033b97baa11122fa9ac0db8fa7a92b546edbc0d88b95ae6"
+  "sourceDigest": "4a0bdac444f9302f98ea1b6fab3188177e5da6f35644f041e0fe7008284be645",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

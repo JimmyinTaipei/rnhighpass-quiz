@@ -4,7 +4,7 @@
   "chapterId": 361,
   "version": 2,
   "revision": "rev-361-2",
-  "status": "review",
+  "status": "approved",
   "intro": "361/intro.md",
   "sections": [
     {
@@ -428,5 +428,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "3cefa1d0ee32a03f2a1b4b8c756d9f1e256a4986205f17617ab16d29a14e41aa"
+  "sourceDigest": "3cefa1d0ee32a03f2a1b4b8c756d9f1e256a4986205f17617ab16d29a14e41aa",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

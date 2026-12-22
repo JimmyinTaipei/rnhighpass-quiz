@@ -4,7 +4,7 @@
   "chapterId": 378,
   "version": 3,
   "revision": "rev-378-3",
-  "status": "review",
+  "status": "approved",
   "intro": "378/intro.md",
   "sections": [
     {
@@ -197,5 +197,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "5c23c24254773e86be61d664ddf5ac9bd5ce0118785ef09a628800479bd5b4dd"
+  "sourceDigest": "5c23c24254773e86be61d664ddf5ac9bd5ce0118785ef09a628800479bd5b4dd",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

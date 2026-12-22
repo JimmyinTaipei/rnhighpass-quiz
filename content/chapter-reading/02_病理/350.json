@@ -4,7 +4,7 @@
   "chapterId": 350,
   "version": 4,
   "revision": "rev-350-4",
-  "status": "review",
+  "status": "approved",
   "intro": "350/intro.md",
   "sections": [
     {
@@ -368,5 +368,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "58965e4df7111bb66864d98e5035fa40ca8e1e6bc19a056f97870ea30e6748cc"
+  "sourceDigest": "58965e4df7111bb66864d98e5035fa40ca8e1e6bc19a056f97870ea30e6748cc",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

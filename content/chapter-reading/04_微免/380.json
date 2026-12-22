@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 380,
-  "version": 3,
-  "revision": "rev-380-3",
-  "status": "review",
+  "version": 4,
+  "revision": "rev-380-4",
+  "status": "approved",
   "intro": "380/intro.md",
   "sections": [
     {
@@ -428,5 +428,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "05e4a2360f836038a17c14ba9c34016a3ccb57b74328c1cb2c1767cd0a9216d7"
+  "sourceDigest": "52ccd17d2ffdf4eb4c04396518fc7abb2a7e0acace62f68ae7e656293eda17a8",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

@@ -4,7 +4,7 @@
   "chapterId": 376,
   "version": 2,
   "revision": "rev-376-2",
-  "status": "review",
+  "status": "approved",
   "intro": "376/intro.md",
   "sections": [
     {
@@ -224,5 +224,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "58a5149ae3b19d2c07feabf1ecdddd89f79bf10f33ed389e323406b26e275b05"
+  "sourceDigest": "58a5149ae3b19d2c07feabf1ecdddd89f79bf10f33ed389e323406b26e275b05",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }

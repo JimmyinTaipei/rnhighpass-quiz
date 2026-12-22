@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 365,
-  "version": 3,
-  "revision": "rev-365-3",
-  "status": "review",
+  "version": 4,
+  "revision": "rev-365-4",
+  "status": "approved",
   "intro": "365/intro.md",
   "sections": [
     {
@@ -320,5 +320,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "b8f40026f807db8b123f2a3298323c00f2071a68fc9f8a084ebefec3c5946eec"
+  "sourceDigest": "c74b02ff411dea0f449bc4a7a9995ff4bd67006020bdcca50f0a8768a000410f",
+  "reviewedBy": "章節審核者",
+  "reviewedAt": "2026-12-22"
 }
