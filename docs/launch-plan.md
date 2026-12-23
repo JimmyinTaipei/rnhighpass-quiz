@@ -57,7 +57,7 @@
    - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
    - `curl -sI https://rnhighpass-quiz.jimmyni312.workers.dev` 與 `curl -sI https://exam.rnhighpass.com` **仍維持** `x-robots-tag: noindex, nofollow`（由 `src/proxy.ts` 動態加上），且 `https://exam.rnhighpass.com/robots.txt` 回傳 `Disallow: /`
 5. Search Console 送出網站地圖 `https://quiz.rnhighpass.com/sitemap.xml`（rnhighpass.com 網域已驗證）
-6. 多保命網站加連結、貼文公開
+6. 多保命網站加連結、貼文公開；同時上線換好前言的兩套 PDF 清單（交辦第 133 節，12/29～30 先把檔案傳上 R2，當晚只切清單）
 
 **發布後第 1、3、7 天**：Supabase Database size 與 Egress、D1 用量、Cloudflare CPU 與錯誤
 
