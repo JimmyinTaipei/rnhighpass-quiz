@@ -42,6 +42,18 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-23-4",
+    date: "2026-12-23",
+    items: [
+      { text: "從考題點「讀本章」後按返回，會回到剛才那一題的位置" },
+      {
+        text: "手機與 iPad 刷題更順手",
+        href: "/quiz",
+        detail: "刷題設定的「開始刷題」固定在畫面最下方；iPad 作答時「上一題、下一題」也固定在最下方；按下開始後會顯示正在出題。",
+      },
+    ],
+  },
+  {
     id: "2026-12-23-3",
     date: "2026-12-23",
     items: [
