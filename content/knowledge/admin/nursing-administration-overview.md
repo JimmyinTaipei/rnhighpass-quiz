@@ -35,7 +35,7 @@ references:
     url: https://www.patientsafety.mohw.gov.tw/
   - title: 全國法規資料庫：醫療法(第 12 條、第 28 條、第 102-1 條)
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020021
-  - title: 全國法規資料庫：醫療機構設置標準(第 12-1 條)
+  - title: 全國法規資料庫：醫療機構設置標準(第 12-1 條、第 23 條；2026-12-11 修正發布)
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020025
   - title: 全國法規資料庫：護理人員法(第 7-1 條、第 24 條)
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020166
@@ -170,7 +170,7 @@ references:
    3. 國家整備政策：行政院 2024 年 7 月核定「**護理人力政策整備中長程計畫（2025–2028 年）**」，4 年投入 **275 億元**推動 **12 項策略**，涵蓋人才培育、正向職場與薪資制度，重點包含**護理友善職場典範獎勵、護理教考用協力整合平臺、護理新手臨床導師制度**、夜班直接獎勵與擴大住院整合照護；原則為獎勵先行、逐步推動，**非即刻強制實施三班護病比**（來源：[衛生福利部 2024-09-30 新聞稿](https://www.mohw.gov.tw/cp-16-80120-1.html)、[衛生福利部 2026-05-09 新聞稿](https://www.mohw.gov.tw/cp-7399-86309-1.html)）
    4. 組織留任策略：營造國際護理協會(ICN)**正向執業環境(PPE)**、運用人力彈性策略與自主排班，詳見 [[nurse-staffing-policy#shortage]]、[[hr-management-recruitment#concepts]]
 2. **護病比與相關法規**
-   1. 雙軌現況：現行法定基準仍為《[醫療機構設置標準](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020025)》第 12-1 條之**全日平均護病比**（醫學中心 9、區域 12、地區 15）；**三班護病比**自 2024 年 3 月以獎勵先行推動，並於 2026 年 5 月修正納入《[醫療法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020021)》第 12 條與第 102-1 條
+   1. 雙軌與分階段施行：衛福部已於 **2026 年 12 月 11 日(115-12-11)**修正《[醫療機構設置標準](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020025)》第 12-1 條，正式納入一般醫院急性一般病床**三班護病比**（原自 2024 年 3 月獎勵先行推動，2026 年 5 月入《[醫療法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020021)》第 12 條、第 102-1 條），分階段施行日為醫學中心 **116-05-01**、區域醫院 **117-01-01**、地區醫院與花東、離島、原住民族地區及公告醫療資源不足地區 **117-05-01**；施行前沿用**全日平均護病比**（醫學中心 9、區域 12、地區 15），**精神科醫院**新條文仍採全日平均(12／15)
    2. 各層級三班比例、算法、罰鍰與施行進度詳見 [[nurse-staffing-policy]]；執業登記、6 年 120 點繼續教育與業務界線詳見 [[nursing-personnel-act]]
 3. **護理職涯與進階角色**
    1. **專科護理師(NP)**：依《[護理人員法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020166)》第 7-1 條與第 24 條經中央甄審合格，現行分 **7 科**，2006 至 2025 年累計甄審及格 **15,911 人**（來源：[衛生福利部護理及健康照護司](https://dep.mohw.gov.tw/DONAHC/cp-1044-85066-104.html)）；可在**醫師監督下**執行醫療業務，但**不可獨立開立醫療處方**，資格與規範詳見 [[nursing-personnel-act#nurse-practitioner]]、[[hr-management-recruitment#nurse-practitioner]]
