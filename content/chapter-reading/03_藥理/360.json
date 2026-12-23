@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 360,
-  "version": 6,
-  "revision": "rev-360-6",
+  "version": 7,
+  "revision": "rev-360-7",
   "status": "approved",
   "intro": "360/intro.md",
   "sections": [
@@ -465,7 +465,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "4db91d5f3645101c162d57e3010a9708dca7a619ce7c4e7c9a2a0488e92a82a2",
+  "sourceDigest": "191630a4143a587a4a0634b5c391128dea027df26e083e33b168a388622bcc3e",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

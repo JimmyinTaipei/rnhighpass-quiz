@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "07_內外",
   "chapterId": 418,
-  "version": 7,
-  "revision": "rev-418-7",
+  "version": 8,
+  "revision": "rev-418-8",
   "status": "approved",
   "intro": "418/intro.md",
   "sections": [
@@ -1073,7 +1073,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "c10bc8cea028ffb7d4bccdd587b4bf7bc4aa22cc154beea7d4c4d63ad76a06d0",
+  "sourceDigest": "45168223b8e5bc56df22630f85eebeaff7e24cc3c26eb4649fd4e2bf8735b878",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

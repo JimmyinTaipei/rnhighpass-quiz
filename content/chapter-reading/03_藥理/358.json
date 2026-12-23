@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "03_藥理",
   "chapterId": 358,
-  "version": 5,
-  "revision": "rev-358-5",
+  "version": 6,
+  "revision": "rev-358-6",
   "status": "approved",
   "intro": "358/intro.md",
   "sections": [
@@ -420,7 +420,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "6f672baf56c8601d69ef21c341c0b20fed3accf7b123ee4f7350b406ee90c810",
+  "sourceDigest": "f12e136b10d1495628aeac80d22fddead88afebaee39e2c47064701e18392f14",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

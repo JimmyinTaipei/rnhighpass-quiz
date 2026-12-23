@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "10_精神",
   "chapterId": 460,
-  "version": 5,
-  "revision": "rev-460-5",
+  "version": 6,
+  "revision": "rev-460-6",
   "status": "approved",
-  "sourceDigest": "8cb9bbbf365acf7c250171ebbbd15c9d421cacf90aa34ec3ebd98999f45f6ada",
+  "sourceDigest": "0538a308729e38967f86e6d2d0a652c7bc3cd8f4dc86118d622cd9a46844f01e",
   "intro": "460/intro.md",
   "sections": [
     {

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "06_行政",
   "chapterId": 404,
-  "version": 4,
-  "revision": "rev-404-4",
+  "version": 5,
+  "revision": "rev-404-5",
   "status": "approved",
   "sections": [
     {
@@ -335,7 +335,7 @@
     }
   ],
   "intro": "404/intro.md",
-  "sourceDigest": "18a7ccdc62b7dbbd46269c6142e1cac758a27f3fd76095b9396c792e81544afe",
+  "sourceDigest": "66452cec91c8e2e42e9725dea1dc0beae3ad67f137e78fd56f180a27fa1d11e0",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }
