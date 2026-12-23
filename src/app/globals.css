@@ -669,8 +669,8 @@ button,
 @media (min-width: 48rem) and (max-width: 63.99rem), (min-width: 64rem) and (pointer: coarse) {
   .quiz-answer-bar.quiz-answer-bar {
     position: fixed; inset: auto 0 0 var(--quiz-bar-left, 0px); z-index: 30; margin: 0;
-    padding: 0.5rem max(1rem, env(safe-area-inset-right), calc((100% - 54rem) / 2))
-      calc(0.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left), calc((100% - 54rem) / 2));
+    padding: 0.5rem max(1rem, env(safe-area-inset-right), calc((100vw - var(--quiz-bar-left, 0px) - 54rem) / 2))
+      calc(0.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left), calc((100vw - var(--quiz-bar-left, 0px) - 54rem) / 2));
     background: var(--color-card);
   }
   /* 作答列不佔版面：留出它的高度，最後一行詳解、留言才捲得上來 */
