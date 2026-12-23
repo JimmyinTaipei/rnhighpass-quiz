@@ -42,6 +42,16 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-23-2",
+    date: "2026-12-23",
+    items: [
+      {
+        text: "修正 700 多題詳解",
+        detail: "105～115 年的詳解：更正內容錯誤與錯字，補上現行指引、法規和公費疫苗的最新規定；另外依原卷更正 6 題的題目或選項文字。考選部公布的答案沒有變動。",
+      },
+    ],
+  },
+  {
     id: "2026-12-23-1",
     date: "2026-12-23",
     items: [
