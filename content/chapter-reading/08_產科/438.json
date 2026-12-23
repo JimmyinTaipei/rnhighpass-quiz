@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 438,
-  "version": 10,
-  "revision": "rev-438-10",
+  "version": 11,
+  "revision": "rev-438-11",
   "status": "approved",
   "intro": "438/intro.md",
   "sections": [
@@ -700,7 +700,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "450000c985861ed942c5503eaf18a36ba845a464a10efd19016deb4902361ff8",
+  "sourceDigest": "4877ff164e99304549bc69d8ee019fd87c8d061d71c1dd7cbbfa6c21ddac12ef",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-21"
 }

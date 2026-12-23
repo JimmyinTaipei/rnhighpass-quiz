@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "chapters": {
     "390": {
-      "version": 4,
-      "revision": "rev-390-4"
+      "version": 5,
+      "revision": "rev-390-5"
     },
     "403": {
-      "version": 5,
-      "revision": "rev-403-5"
+      "version": 6,
+      "revision": "rev-403-6"
     }
   }
 }

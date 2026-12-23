@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "08_產科",
   "chapterId": 428,
-  "version": 6,
-  "revision": "rev-428-6",
+  "version": 7,
+  "revision": "rev-428-7",
   "status": "approved",
-  "sourceDigest": "369e69de4578ace8ce88bf7d9b819f18a0fcdbdfa1022003a936d6ba25562a03",
+  "sourceDigest": "7be4313e8d577359db6580365194d7fe9c8d16e28c04c8b356e92ddbc09de362",
   "intro": "428/intro.md",
   "sections": [
     {

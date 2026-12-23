@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "01_生解",
   "chapterId": 329,
-  "version": 9,
-  "revision": "rev-329-9",
+  "version": 10,
+  "revision": "rev-329-10",
   "status": "approved",
   "intro": "329/intro.md",
   "sections": [
@@ -990,7 +990,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "48b9877c55f573c8aedd90d11da24a6c2ce4a0c4f7c160b01f1179e40f4368a8",
+  "sourceDigest": "0ed283a7a3e00cc99cc927dd15b7031d94378e517d4e4898bc9a3dd33d97a7d2",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }

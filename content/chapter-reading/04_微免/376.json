@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "subject": "04_微免",
   "chapterId": 376,
-  "version": 5,
-  "revision": "rev-376-5",
+  "version": 6,
+  "revision": "rev-376-6",
   "status": "approved",
   "intro": "376/intro.md",
   "sections": [
@@ -224,7 +224,7 @@
       "extensions": []
     }
   ],
-  "sourceDigest": "0a2e4c2ec9055ce148c494d8cadcea42d74cd6f97548823fd6da672d9ba3d1db",
+  "sourceDigest": "26e7592e2ec45621f41bd20f86a4a266b2c12963a380aba6121e1fd22be4825d",
   "reviewedBy": "章節審核者",
   "reviewedAt": "2026-12-22"
 }
