@@ -19,6 +19,9 @@ references:
     url: https://www.cancer.gov/types/myeloma/patient/myeloma-treatment-pdq
   - title: International Myeloma Working Group. Updated criteria for the diagnosis of multiple myeloma. Lancet Oncol 2014;15:e538
     url: https://doi.org/10.1016/S1470-2045(14)70442-5
+  - title: "Hwang JP, et al. Hepatitis B Virus Screening and Management for Patients With Cancer Prior to Therapy: ASCO Provisional Clinical Opinion Update. J Clin Oncol 2020;38(31):3698–3715"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11828660/
+    note: 系統性抗癌治療前應同時篩檢 HBsAg、anti-HBc、anti-HBs；預防 B 肝再活化首選 entecavir 或 tenofovir，lamivudine 抗藥性較高
   - title: OpenStax. Medical-Surgical Nursing(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -27,7 +30,7 @@ references:
 ## 重點摘要 {#summary}
 
 - **何杰金氏淋巴瘤**：有 **Reed-Sternberg 細胞**，頸部無痛淋巴結腫大、搔癢、B 症狀；**非何杰金氏**較常侵犯多處與結外，最常見為瀰漫性大 B 細胞淋巴瘤
-- 淋巴瘤分期用 **Ann Arbor**；非何杰金氏的預後看 **IPI**；化療前驗 **HBsAg**
+- 淋巴瘤分期用 **Ann Arbor**；非何杰金氏的預後看 **IPI**；化療前驗 **HBsAg**(hepatitis B surface antigen)，現行 ASCO(American Society of Clinical Oncology)建議同時篩檢 HBsAg、anti-HBc(hepatitis B core antibody)與 anti-HBs(hepatitis B surface antibody)
 - **多發性骨髓瘤**是漿細胞惡性增生，表現為 **CRAB**（高血鈣、腎功能不全、貧血、骨病變）
 - 護理：鼓勵**多喝水**保護腎臟、預防病理性骨折、感染預防
 
@@ -37,7 +40,7 @@ references:
 - **非何杰金氏**：多個周邊淋巴結、**瀰漫性**、**常侵犯骨髓**；**B 症狀較何杰金氏少**。最常見 **瀰漫性大 B 細胞淋巴瘤**；**濾泡性 t(14;18)**；**胃 MALT 是 B 細胞**
 - Ann Arbor **第 II 期 = 橫膈膜同側 2 個以上**淋巴結區
 - NHL 預後不佳：**身體功能差、結外侵犯、血紅素低**、年齡 > 60、LDH 高；**性別不是**指標
-- NHL 化療前驗 **HBsAg**、預防性 **lamivudine**
+- NHL 化療前驗 **HBsAg**、預防性 **lamivudine**（國考答案；現行首選 entecavir 或 tenofovir）
 - 骨髓瘤：**漿細胞惡性增生**；**骨痛、腎功能不全、貧血**，**不會腹瀉**；確診看**骨髓漿細胞比例**；類澱粉來自**免疫球蛋白輕鏈**；**鼓勵喝水、不要避免運動**、可穿背架
 
 ## 何杰金氏與非何杰金氏淋巴瘤 {#hodgkin-vs-nhl}
@@ -114,7 +117,7 @@ references:
 
 - 何杰金氏：ABVD 等化療 ± 放療；早期治癒率高。**Bleomycin** 注意**肺纖維化**、doxorubicin 注意心臟毒性
 - NHL：**R-CHOP**（rituximab、cyclophosphamide、doxorubicin、vincristine、prednisolone）
-  - **Rituximab** 可能使 **B 型肝炎再活化** → 化療前驗 **HBsAg**，帶原者預防性使用抗病毒藥（如 lamivudine、entecavir）
+  - **Rituximab** 可能使 **B 型肝炎再活化** → 國考重點為化療前驗 **HBsAg**，帶原者預防性使用抗病毒藥（國考答案如 **lamivudine**）；現行 ASCO 建議同時篩檢 **HBsAg、anti-HBc、anti-HBs**，預防用藥首選 **entecavir 或 tenofovir**，lamivudine 抗藥性較高（來源：[ASCO 2020 HBV 篩檢與處置指引更新](https://pmc.ncbi.nlm.nih.gov/articles/PMC11828660/)）
   - 首次 rituximab 注意**輸注反應**
 - 復發或高風險：**自體造血幹細胞移植**、CAR-T
 - 護理：感染與出血預防、放療皮膚照護、營養、生育保存諮詢（年輕病人）、長期追蹤續發性癌症與心肺毒性

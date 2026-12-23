@@ -25,6 +25,9 @@ references:
     note: PMID 38857482；診斷 3 項中 2 項、中度積極乳酸林格氏液、輕症 24–48 小時早期由口進食低脂固體飲食
   - title: "Banks PA, et al. Classification of acute pancreatitis — 2012: revision of the Atlanta classification. Gut 2013;62:102–111"
     note: 輕度、中重度、重度分級
+  - title: "Arvanitakis M, et al. ESPEN practical guideline on clinical nutrition in acute and chronic pancreatitis. Clin Nutr 2024;43(2):395–412"
+    url: https://pubmed.ncbi.nlm.nih.gov/38169174/
+    note: 胰臟炎營養治療建議蛋白質足量，不需刻意限制蛋白質
 ---
 膽汁由肝臟製造、膽囊儲存濃縮，經總膽管與胰管會合在壺腹部進入十二指腸；這條共同出口一阻塞，膽道與胰臟都會出問題。本頁整理膽結石與膽囊炎、膽管炎與阻塞性黃疸、膽囊手術與 T 型管照護、膽囊癌、急慢性胰臟炎與胰臟癌；膽汁、膽紅素與胰液的生理見 [[liver-biliary-pancreas]]，ERCP 與膽囊檢查見 [[gi-diagnostic-procedures#ercp]]，肝功能與胰臟酵素見 [[liver-function]]
 
@@ -147,7 +150,7 @@ references:
    2. **禁食**讓胰臟休息、**鼻胃管**（課本與國考寫抽出胃液以減少胰液分泌；ACG 2024 只在持續嘔吐或腸阻塞時放）
    3. **中度積極輸液**（ACG 2024 建議優先選**乳酸林格氏液**，避免過度積極輸液導致液體過荷），監測輸出入量、血壓、尿量
    4. 監測**血鈣**（Chvostek、Trousseau）、血糖、呼吸
-   5. 恢復期**低脂**、少量多餐、**戒酒**；國考 114-1 視「低脂肪、低蛋白、高醣」為正確，康復期「高脂」一定錯
+   5. 恢復期**低脂**、少量多餐、**戒酒**；國考 114-1 視「低脂肪、低蛋白、高醣」為正確，康復期「高脂」一定錯；現行 ESPEN(European Society for Clinical Nutrition and Metabolism)指引建議蛋白質要足量，不需刻意限制（來源：[ESPEN 2024 胰臟炎臨床營養指引](https://pubmed.ncbi.nlm.nih.gov/38169174/)）
 - 新舊說法：國考與課本強調腹痛未緩解前禁食；ACG 2024 建議輕症在可耐受下於 **24–48 小時內**早期由口進食**低脂固體飲食**（不需先從清流質漸進，也不需等到澱粉酶正常；來源：[ACG 2024 指引](https://doi.org/10.14309/ajg.0000000000002645)）
 
 ::questions{ids="115-3_MS_008,115-1_MS_006,114-1_MS_009,113-3_MS_010,112-3_MS_011,110-1_MS_015,107-2_MS_016,105-2_MS_011"}

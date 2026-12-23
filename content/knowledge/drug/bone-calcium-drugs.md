@@ -18,6 +18,9 @@ references:
   - title: 郭綜合醫院 藥品資訊：FORTEO 骨穩注射液(teriparatide)
     url: https://www.ktgh.com.tw/ktgh/Home/WesternMedDetail?CatID=65&ModuleType=&NewsID=1155&Ordid=30218
   - title: Buckley L, et al. 2022 American College of Rheumatology Guideline for the Prevention and Treatment of Glucocorticoid-Induced Osteoporosis
+  - title: 衛生福利部食品藥物管理署：含 calcitonin 成分藥品之療效及安全性再評估結果(102-11-29)
+    url: https://www.mohw.gov.tw/cp-3218-22738-1.html
+    note: 102 年 12 月 1 日起鼻噴劑型下市，針劑亦刪除停經後婦女骨質疏鬆適應症，維持用於高血鈣危象並限縮於帕哲特氏病
   - title: OpenStax. Pharmacology for Nurses(CC BY-NC-SA 4.0)；藥理學(國考書)
     note: 僅作為撰寫與核對考點參考，本頁文字為重新整理撰寫
 ---
@@ -35,7 +38,7 @@ references:
 | **teriparatide** | **PTH 類似物**，間歇給 → **促進骨形成** | **每天皮下注射 20 μg**（不是鼻噴）；冷藏 | 高血鈣、**姿位性低血壓**；最長 2 年，之後接續抗骨吸收藥 |
 | romosozumab | 抑制硬骨素(sclerostin)，促進骨形成 | 皮下，每月一次共 12 個月 | 可能增加心肌梗塞與中風 |
 | **raloxifene** | **SERM**：骨促效、乳房拮抗 | 口服 | **靜脈血栓**、熱潮紅 |
-| **calcitonin** | 抑制蝕骨細胞 | 注射（鼻噴劑台灣 2013 年起停用於骨鬆） | 國考舊題常見；長期使用有癌症疑慮 |
+| **calcitonin** | 抑制蝕骨細胞 | 注射（台灣 2013 年起鼻噴劑下市，針劑亦已刪除停經後婦女骨質疏鬆適應症） | 國考舊題常見；長期使用有癌症疑慮 |
 | **鈣片** | 補充原料 | **碳酸鈣隨餐**；檸檬酸鈣不限 | 便秘、腎結石 |
 | **維生素 D** | 增加腸道鈣吸收 | 口服補充為主；日曬 | 過量高血鈣 |
 
@@ -98,7 +101,7 @@ references:
    3. 副作用：**靜脈血栓**（長期臥床、長途旅行前要停）、熱潮紅、腿抽筋
    4. 其他 SERM 見 [[sex-hormones#serm]]
 - **calcitonin**（降鈣素）
-   1. 抑制蝕骨細胞；過去用**鼻噴劑**治療骨鬆，**台灣已在 2013 年停止**鼻噴劑用於骨鬆的適應症（長期使用與惡性腫瘤的疑慮，2025 台灣骨鬆指引）
+   1. 抑制蝕骨細胞；過去用**鼻噴劑**治療骨鬆，台灣已於 **2013 年（102 年 12 月 1 日）**將鼻噴劑下市，**針劑亦已刪除「停經後婦女骨質疏鬆」適應症**，僅維持用於高血鈣危象並限縮用於骨骼帕哲特氏病（長期使用與惡性腫瘤的疑慮；來源：[衛福部食藥署 102-11-29 公告](https://www.mohw.gov.tw/cp-3218-22738-1.html)、2025 台灣骨鬆指引）
    2. 國考舊題仍會出現；有**止痛**效果，曾用於急性脊椎壓迫性骨折疼痛
    3. 注射劑作用快但短，可用於高血鈣急性處理
    4. 副作用：噁心、臉潮紅、注射處反應

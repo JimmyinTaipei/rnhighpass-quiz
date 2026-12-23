@@ -30,6 +30,9 @@ references:
   - title: ACOG Practice Bulletin No. 181：Prevention of Rh D Alloimmunization. Obstet Gynecol 2017;130:e57–e70
     url: https://doi.org/10.1097/AOG.0000000000002232
     note: 28 週與產後 72 小時內給抗 D 免疫球蛋白、其他致敏事件
+  - title: "SMFM Consult Series #50: The role of activity restriction in obstetric management. Am J Obstet Gynecol 2020;223(2):B2–B10"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8081556/
+    note: SMFM 與 ACOG 不建議為了預防早產常規限制活動或臥床(GRADE 1B)
   - title: 國考歷屆題與 AI 詳解
     note: 只用來判斷考點
 ---
@@ -68,7 +71,7 @@ references:
 - HELLP：**H＝溶血**（不是血尿）、**EL＝肝指數上升**、**LP＝血小板 < 10 萬**；多在**第三孕期**，不是第一孕期；與 ABO 血型不合無關
 - 重度子癇前症的危險徵候：**嚴重頭痛、視力模糊**；4 小時 400 mL 尿量正常；肌酸酐是**上升**不是下降
 - Rh 陰性初產下 Rh 陽性女嬰：**此胎產後 72 小時內**注射
-- 早產高危險孕婦：每天**喝水 2,000–3,000 mL**；**不要**按摩乳頭（會引起宮縮）；安胎穩定後仍要限制活動；避免咖啡因
+- 早產高危險孕婦：每天**喝水 2,000–3,000 mL**；**不要**按摩乳頭（會引起宮縮）；安胎穩定後仍要限制活動（國考舊說法；現行 SMFM(Society for Maternal-Fetal Medicine)與 ACOG(American College of Obstetricians and Gynecologists)不建議為了預防早產常規限制活動或臥床，來源：[SMFM Consult Series #50](https://pmc.ncbi.nlm.nih.gov/articles/PMC8081556/)）；避免咖啡因
 
 ## 高危險因素 {#risk-factors}
 
@@ -296,7 +299,7 @@ references:
 - 早產徵兆：37 週前**規則宮縮**（每 10 分鐘 1 次以上）、下腹悶痛或經痛樣痛、**下背痛**、骨盆壓迫感、陰道分泌物增加或帶血、**破水**
 - 自我照顧
    1. 每天**喝水 2,000–3,000 mL**（脫水會刺激宮縮）、**排空膀胱**
-   2. 減少活動、避免提重物與性交；**不要刺激乳頭**（會釋放催產素）
+   2. 國考說法為減少活動、避免提重物與性交；**不要刺激乳頭**（會釋放催產素）；現行 SMFM、ACOG 不建議為了預防早產常規限制活動或臥床（來源：[SMFM Consult Series #50](https://pmc.ncbi.nlm.nih.gov/articles/PMC8081556/)）
    3. 學會自己摸宮縮、記錄；有徵兆立即就醫
    4. 避免含咖啡因飲料；治療泌尿道與陰道感染
 - 安胎藥與早產的處置見 [[labor-complications#preterm-labor]]

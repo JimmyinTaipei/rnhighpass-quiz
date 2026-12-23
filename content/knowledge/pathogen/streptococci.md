@@ -33,6 +33,9 @@ updated: 2026-09-28
 references:
   - title: 衛生福利部疾病管制署：侵襲性肺炎鏈球菌感染症
     url: https://www.cdc.gov.tw/Disease/SubIndex/oAznsrFTsYK-p12_juf0kw
+  - title: 衛生福利部疾病管制署：成人公費肺炎鏈球菌疫苗自 2026 年 8 月 10 日起全面升級為 20 價或 21 價新型疫苗(2026-07-28 新聞稿)
+    url: https://www.cdc.gov.tw/Bulletin/Detail/vwMq9VkXIaV7FHyJgpk-5w?typeid=9
+    note: 115 年 1 月 15 日起改單劑 PCV20、同年 8 月 10 日起新增 PCV21，取代 PCV13＋PPV23
   - title: 衛生福利部疾病管制署：第二型豬鏈球菌感染症
     url: https://www.cdc.gov.tw/Disease/SubIndex/v1aYuhcLOrC17Cn6o4rVAw
   - title: "UpToDate：Group B streptococcal infection in pregnant individuals；Neonatal GBS infection(2026)"
@@ -85,7 +88,7 @@ references:
 |---|---|---|---|---|
 | **A 族**（化膿性鏈球菌） | β | 咽喉（部分人帶菌）、皮膚 | 咽喉炎、**扁桃腺炎**、**猩紅熱**、膿痂疹、丹毒、蜂窩性組織炎、**壞死性筋膜炎**、鏈球菌毒性休克；後遺症**風濕熱**、**急性腎絲球腎炎** | **青黴素首選**；過敏用 macrolide |
 | **B 族**（無乳鏈球菌） | β | **女性生殖道**、直腸 | **新生兒**敗血症、肺炎、**腦膜炎**；產婦產褥感染 | 孕期 **35–37 週篩檢**、產時青黴素 |
-| **肺炎鏈球菌** | α | 鼻咽 | **社區型肺炎（最常見）**、**中耳炎**、鼻竇炎、**腦膜炎**、菌血症 | 疫苗（PCV、PPV23）；青黴素、第三代頭孢菌素 |
+| **肺炎鏈球菌** | α | 鼻咽 | **社區型肺炎（最常見）**、**中耳炎**、鼻竇炎、**腦膜炎**、菌血症 | 疫苗（PCV；成人公費已升級為單劑 PCV20／PCV21，舊制含 PPV23）；青黴素、第三代頭孢菌素 |
 | 草綠色鏈球菌 | α | **口腔** | **齲齒**（變形鏈球菌）、**亞急性心內膜炎**（牙科處置後） | 心內膜炎預防性抗生素 |
 | 豬鏈球菌 | α | 豬 | 腦膜炎（**聽力喪失**）、敗血症 | 處理生豬肉戴手套、豬肉煮熟 |
 
@@ -163,7 +166,7 @@ references:
 - 治療：青黴素（高劑量）；抗藥菌株或腦膜炎用**第三代頭孢菌素**(ceftriaxone)加 vancomycin
 - **疫苗**：
   - **結合型疫苗**（PCV13、PCV15、PCV20）：嬰幼兒**常規公費接種**（2、4 個月與 12–15 個月）
-  - **多醣體疫苗**(PPV23)與結合型疫苗：**65 歲以上**長者公費接種，常與**流感疫苗**一起推廣
+  - **成人公費接種**：國考舊題常考 **65 歲以上**長者公費接種多醣體疫苗(PPV23, 23-valent pneumococcal polysaccharide vaccine)或併用結合型疫苗(PCV, pneumococcal conjugate vaccine)，並常與**流感疫苗**一起推廣；疾管署自 **115 年 1 月 15 日**起全面升級為**單劑 PCV20**（同年 **8 月 10 日**起新增 **PCV21**）取代原「PCV13＋PPV23」2 劑舊制，公費對象為 **65 歲以上**、**55–64 歲原住民**及 **19–64 歲**侵襲性肺炎鏈球菌感染症(IPD, invasive pneumococcal disease)高風險者（來源：[疾管署 2026-07-28 新聞稿](https://www.cdc.gov.tw/Bulletin/Detail/vwMq9VkXIaV7FHyJgpk-5w?typeid=9)）
 - 微生物學史：**Griffith 實驗**以肺炎鏈球菌證明**轉形作用**：無毒的活菌吸收死亡有毒菌的 **DNA** 後變成有毒株（[[microbial-pathogenesis#gene-transfer]]）
 
 ::questions{ids="113-1_BM_025,111-1_BM_036,114-3_FA_032,113-1_MS_035,108-2_BM_065,107-1_PC_060"}
