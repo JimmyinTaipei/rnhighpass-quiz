@@ -96,6 +96,17 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
   const knowledgeByQuestion = knowledgeForQuestions(questionIds);
   const reveal = searchParams.reveal === "1";
   const paperTitle = `${sittingLabel(sitting)} ${EXAM_GROUP_FULL_NAMES[group]}`;
+  // 未登入只有「寫整卷」（仿真國考）能直接用，當主要按鈕放右邊；登入後主要是補做還沒做的題
+  const attemptButton = (
+    <PaperAttemptButton
+      sitting={sitting}
+      group={group}
+      total={items.length}
+      answered={answeredCount}
+      isLoggedIn={Boolean(user)}
+      variant={user ? "gray" : "primary"}
+    />
+  );
 
   return (
     <main data-group={group} className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
@@ -114,23 +125,17 @@ export default async function ExamPaperPage(props: PageProps<"/exams/[paper]/[gr
         }
         actions={
           <>
-            <PaperAttemptButton
-              sitting={sitting}
-              group={group}
-              total={items.length}
-              answered={answeredCount}
-              isLoggedIn={Boolean(user)}
-              variant="gray"
-            />
+            {user && attemptButton}
             <LinkButton
               href={paperUnansweredQuizHref(sitting, group)}
               prefetch={false}
-              variant="primary"
+              variant={user ? "primary" : "gray"}
               size="lg"
               icon={Play}
             >
               只做還沒做的題{!user && "（登入後可用）"}
             </LinkButton>
+            {!user && attemptButton}
           </>
         }
       />
