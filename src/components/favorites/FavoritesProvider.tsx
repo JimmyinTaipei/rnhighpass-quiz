@@ -18,6 +18,7 @@ import {
   type FavoriteKind,
   type PartialFavoriteSnapshot,
 } from "@/lib/favorites-state";
+import { AUTH_UNAVAILABLE_COPY } from "@/lib/account-guard";
 import { useViewer } from "@/components/viewer/ViewerProvider";
 
 export type { FavoriteKind, PartialFavoriteSnapshot };
@@ -38,7 +39,7 @@ interface FavoritesContextValue {
     kind?: FavoriteKind,
     /** 指定要變成的狀態（復原用）；不給就是反轉目前狀態 */
     to?: boolean,
-  ) => Promise<"not_logged_in" | "favorites_limit" | "failed" | null>;
+  ) => Promise<"not_logged_in" | "favorites_limit" | "account_changed" | "auth_unavailable" | "failed" | null>;
   /** 重新抓取目前帳號的收藏狀態（供「刪除我的所有紀錄」與讀取失敗重試等情境立即同步） */
   refresh: () => Promise<void>;
   /**
@@ -280,6 +281,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       const key = favoriteKeyOf(id, kind);
       if (pendingRef.current.has(key)) return null;
       const capturedViewerKey = activeKeyRef.current;
+      if (capturedViewerKey === "unavailable") return "auth_unavailable" as const;
       if (!isUserScopeKey(capturedViewerKey)) return "failed" as const;
       pendingRef.current.add(key);
       setPending(new Set(pendingRef.current));
@@ -297,8 +299,8 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       apply(next); // optimistic
       try {
         const res = kind === "table"
-          ? await setTableFavorite(id, next)
-          : kind === "knowledge" ? await setKnowledgeFavorite(id, next) : await setFavorite(id, next);
+          ? await setTableFavorite(id, next, capturedViewerKey)
+          : kind === "knowledge" ? await setKnowledgeFavorite(id, next, capturedViewerKey) : await setFavorite(id, next, capturedViewerKey);
         if (activeKeyRef.current !== capturedViewerKey) return null;
         if (!res.ok) {
           apply(!next);
@@ -309,6 +311,10 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           if (res.reason === "favorites_limit") {
             return "favorites_limit" as const;
           }
+          if (res.reason === "account_changed") {
+            return "account_changed" as const;
+          }
+          if (res.reason === AUTH_UNAVAILABLE_COPY) return "auth_unavailable" as const;
           return "failed" as const;
         }
         return null;

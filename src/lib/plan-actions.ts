@@ -1,6 +1,7 @@
 "use server";
 
-import { ACCOUNT_CHANGED_FORM_COPY, verifyExpectedFormUser } from "./account-guard";
+import { ACCOUNT_CHANGED_FORM_COPY, AUTH_UNAVAILABLE_COPY, verifyExpectedFormUser } from "./account-guard";
+import { readAuthUser } from "./auth-user";
 import { revalidatePath } from "next/cache";
 import { todayTaipeiIso } from "@/data/exam-calendar";
 import { getChapters, getSubject } from "./data";
@@ -57,11 +58,14 @@ export async function saveNationalPlan(
   input: SaveNationalPlanInput,
 ): Promise<SaveNationalPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再儲存國考目標" };
   }
-  const userId = userData.user.id;
+  const userId = auth.user.id;
   // 新增與修改都要核對：換帳號後送出舊表單，要說明原因，不是回「找不到這個目標」
   if (!verifyExpectedFormUser(userId, input.expectedUserId).ok) {
     return { ok: false, code: "invalid", reason: ACCOUNT_CHANGED_FORM_COPY };
@@ -201,8 +205,11 @@ export async function archiveNationalPlan(
   planId: string,
 ): Promise<ArchiveNationalPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再封存國考目標" };
   }
   const targetId = planIdOf(planId);
@@ -214,7 +221,7 @@ export async function archiveNationalPlan(
     .from("user_plans")
     .update({ status: "archived" })
     .eq("id", targetId)
-    .eq("user_id", userData.user.id)
+    .eq("user_id", auth.user.id)
     .eq("kind", "national")
     .eq("status", "active")
     .select("id")
@@ -256,11 +263,14 @@ export async function reactivateNationalPlan(
   planId: string,
 ): Promise<ReactivateNationalPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再重新啟用國考目標" };
   }
-  const userId = userData.user.id;
+  const userId = auth.user.id;
   const targetId = planIdOf(planId);
   if (!targetId) {
     return { ok: false, code: "invalid", reason: "找不到目標識別碼" };
@@ -346,8 +356,11 @@ export type DeleteNationalPlanResult =
  */
 export async function deleteNationalPlan(planId: string): Promise<DeleteNationalPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再刪除國考目標" };
   }
   const targetId = planIdOf(planId);
@@ -359,7 +372,7 @@ export async function deleteNationalPlan(planId: string): Promise<DeleteNational
     .from("user_plans")
     .delete()
     .eq("id", targetId)
-    .eq("user_id", userData.user.id)
+    .eq("user_id", auth.user.id)
     .eq("kind", "national")
     .select("id")
     .maybeSingle();
@@ -392,8 +405,11 @@ export async function updateNationalPlanDate(
   examDate: string,
 ): Promise<SaveNationalPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再更新考試日期" };
   }
   const targetId = planIdOf(planId);
@@ -409,7 +425,7 @@ export async function updateNationalPlanDate(
     .from("user_plans")
     .update({ exam_date: cleanDate })
     .eq("id", targetId)
-    .eq("user_id", userData.user.id)
+    .eq("user_id", auth.user.id)
     .eq("kind", "national")
     .eq("status", "active")
     .select("id, kind, title, exam_date, scope, status, created_at, updated_at")
@@ -484,11 +500,14 @@ export async function saveSchoolPlan(
   input: SaveSchoolPlanInput,
 ): Promise<SaveSchoolPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再儲存學校考試目標" };
   }
-  const userId = userData.user.id;
+  const userId = auth.user.id;
   if (!verifyExpectedFormUser(userId, input.expectedUserId).ok) {
     return { ok: false, code: "invalid", reason: ACCOUNT_CHANGED_FORM_COPY };
   }
@@ -672,8 +691,11 @@ export type DeleteSchoolPlanResult =
 /** 刪除單筆學校考試目標（進行中或已結束皆可刪；作答紀錄保留） */
 export async function deleteSchoolPlan(planId: string): Promise<DeleteSchoolPlanResult> {
   const supabase = await createClient();
-  const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) {
+  const auth = await readAuthUser(supabase);
+  if (auth.status === "unavailable") {
+    return { ok: false, code: "db_error", reason: AUTH_UNAVAILABLE_COPY };
+  }
+  if (!auth.user) {
     return { ok: false, code: "not_logged_in", reason: "請先登入再刪除學校考試目標" };
   }
   const targetId = planIdOf(planId);
@@ -685,7 +707,7 @@ export async function deleteSchoolPlan(planId: string): Promise<DeleteSchoolPlan
     .from("user_plans")
     .delete()
     .eq("id", targetId)
-    .eq("user_id", userData.user.id)
+    .eq("user_id", auth.user.id)
     .eq("kind", "school")
     .select("id")
     .maybeSingle();

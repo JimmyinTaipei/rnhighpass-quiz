@@ -40,6 +40,17 @@ export function markFirstVisitDismissed(choice: FirstVisitChoice): void {
   notify();
 }
 
+/** 選了目標又先去看說明：不算選過，返回首頁時小卡還在 */
+function undoFirstVisitDismissed(): void {
+  inMemoryDismissed = false;
+  try {
+    window.localStorage.removeItem(FIRST_VISIT_STORAGE_KEY);
+  } catch {
+    // 無法讀寫時本來就沒存
+  }
+  notify();
+}
+
 function subscribeFirstVisit(listener: () => void) {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
@@ -100,7 +111,9 @@ export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
             登入後就能設定{label}目標
           </h2>
           <p className="mt-0.5 text-meta text-ink-muted">
-            登入後換裝置也能接著用
+            {guestChoice === "national"
+              ? "登入後選考試日期、題目範圍和考科，首頁就會顯示倒數和進度"
+              : "登入後換裝置也能接著用"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
@@ -108,6 +121,11 @@ export function FirstVisitCardView({ hasServerPlan }: FirstVisitCardViewProps) {
           <Button variant="gray" size="md" onClick={() => setGuestChoice(null)}>
             先逛逛
           </Button>
+          {guestChoice === "national" && (
+            <LinkButton href="/guide/start" variant="plain" size="md" onClick={undoFirstVisitDismissed}>
+              先看怎麼開始
+            </LinkButton>
+          )}
         </div>
       </Card>
     );

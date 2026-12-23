@@ -32,6 +32,7 @@ export interface ContinueCandidate {
 /**
  * 首頁「繼續上次」要去哪（H-5，D2 / UT-0 更新）：
  * 依最近一次活動時間挑選：知識頁閱讀、做到一半的考卷（國考目標繼續算法）、同帳號最近一輪章節／自選刷題；三者皆無則 resume 為 null。另列零作答的國考入口，避免蓋掉本機續答。
+ * 有未完成的刷題時另外列出閱讀與刷題（alongside）：看過考題分頁或往下捲都會更新閱讀時間，不能因此找不到還沒做完的那一輪。
  * 資料都在瀏覽器（localStorage）或首頁已經讀到的作答紀錄，不新增 Supabase 查詢。
  */
 export function useContinueCandidate(
@@ -121,5 +122,10 @@ export function useContinueCandidate(
     (c): c is ContinueCandidate => c !== null,
   );
   candidates.sort((a, b) => b.updatedAt - a.updatedAt);
-  return { resume: candidates[0] ?? null, firstPaper };
+  const resume = candidates[0] ?? null;
+  const alongside =
+    chapterQuizCandidate && !chapterQuizCandidate.complete
+      ? candidates.filter((c) => c !== resume && (c === readingCandidate || c === chapterQuizCandidate))
+      : [];
+  return { resume, alongside, firstPaper };
 }
