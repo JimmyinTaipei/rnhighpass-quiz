@@ -42,6 +42,15 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-23-1",
+    date: "2026-12-23",
+    items: [
+      { text: "沒做完的刷題會固定留在首頁，看過別的章節後也能從原本那一題接著做", href: "/" },
+      { text: "修正交卷時連點兩下，會跳到成績頁某一題的問題" },
+      { text: "再修正 340 題詳解：更正錯誤與過時的內容、錯字，答案不變" },
+    ],
+  },
+  {
     id: "2026-12-22-4",
     date: "2026-12-22",
     items: [
