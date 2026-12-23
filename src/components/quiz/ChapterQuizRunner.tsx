@@ -2103,7 +2103,7 @@ function ChapterQuizRunnerInner({
   })();
 
   return (
-    <div>
+    <div className="quiz-run">
       {/* 工具列：離開｜範圍｜計時｜作答情形｜設定。手機隱藏網站頂欄後黏在最上方（批次 30） */}
       {/* 頂列（含上方的安全區域與進度條）整塊實底不透明、貼在視窗最上緣（top-0＋pt-(--chrome-top)），
           捲動的詳解不會從狀態列或霧化帶透出來；進度條放在裡面，不跟內容捲走（批次 sA-2 #3） */}
@@ -2207,7 +2207,8 @@ function ChapterQuizRunnerInner({
       )}
 
       {/* 作答列（Muse #11 實底不透明，避免深色模式文字透出疊影）。手機固定在螢幕底部(取代底部頁籤的位置，見 globals.css 的 .quiz-answer-bar)，
-          三顆一樣大、至少 44px 高，詳解再長都按得到；md 以上接在題卡下方，
+          三顆一樣大、至少 44px 高，詳解再長都按得到；iPad(含橫向)也一律固定在底部，
+          有沒有詳解都在同一個位置(12-23，見 globals.css)；只有電腦版接在題卡下方，
           題卡＋詳解比視窗長時黏在視窗底部(2026-12-04，原本要捲到最下面才按得到) */}
       <div className="quiz-answer-bar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] md:sticky md:-mx-4 md:mt-1 md:z-20 md:border-line md:bg-page md:pt-3 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <button

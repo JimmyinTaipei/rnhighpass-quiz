@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { AlertCircle, AlertTriangle, Check, CheckCircle2, ChevronRight, Filter, Info, X, type LucideIcon } from "lucide-react";
+import { LinkPending } from "./LinkPending";
 import { NativeSelect } from "./NativeSelect";
 import { cn } from "@/lib/utils";
 
@@ -93,6 +94,7 @@ export function LinkButton({ variant, size = "md", icon: IconStart, iconEnd: Ico
       {IconStart && <IconStart size={iconSize} aria-hidden />}
       {children}
       {IconEnd && <IconEnd size={iconSize} aria-hidden />}
+      <LinkPending size={iconSize} />
     </Link>
   );
 }

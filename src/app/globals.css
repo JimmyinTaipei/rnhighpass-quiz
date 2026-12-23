@@ -662,6 +662,34 @@ button,
   }
 }
 
+/* iPad、橫向手機：作答列固定在畫面最下方(12-23)。以前 768px 以上一律 sticky，沒有詳解時內容短，
+   作答列就跟著題卡跑到畫面中間。
+   沒有側欄(<1024px)一律固定；有側欄時只有觸控為主的裝置固定，滑鼠操作的電腦維持 sticky。
+   左緣用 --quiz-bar-left 讓開側欄，內容對齊作答頁的 56rem 欄寬 */
+@media (min-width: 48rem) and (max-width: 63.99rem), (min-width: 64rem) and (pointer: coarse) {
+  .quiz-answer-bar.quiz-answer-bar {
+    position: fixed; inset: auto 0 0 var(--quiz-bar-left, 0px); z-index: 30; margin: 0;
+    padding: 0.5rem max(1rem, env(safe-area-inset-right), calc((100% - 54rem) / 2))
+      calc(0.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left), calc((100% - 54rem) / 2));
+    background: var(--color-card);
+  }
+  /* 作答列不佔版面：留出它的高度，最後一行詳解、留言才捲得上來 */
+  .quiz-run { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  :root:has(.quiz-answer-bar) #site-floats { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 64rem) and (pointer: coarse) {
+  :root:has(aside[data-sidebar="wide"]) { --quiz-bar-left: 15rem; }
+  :root:has(aside[data-sidebar="narrow"]) { --quiz-bar-left: 68px; }
+}
+
+/* 刷題設定的「符合 N 題＋開始刷題」：直向手機與平板黏在底部頁籤上方(12-23)。
+   橫向手機或鍵盤打開時高度不夠，留在頁面裡 */
+@media (max-width: 63.99rem) and (min-height: 32rem) {
+  .practice-start-bar { position: sticky; bottom: var(--chrome-bottom); z-index: 20; }
+  :root:has(.practice-start-bar) { scroll-padding-bottom: calc(var(--chrome-bottom) + 5.5rem); }
+  :root:has(.practice-start-bar) #site-floats { bottom: calc(var(--chrome-bottom) + 5.5rem); }
+}
+
 /* 知識頁「相關考題」在手機上不包框(只留上下分隔線)，題目卡直接排在裡面，少一層框 */
 @media (max-width: 47.99rem) {
   /* 要蓋過後面的 [data-ui="apple"] .surface-white(權重相同時後寫的贏)，所以多帶一個 class */
@@ -758,9 +786,11 @@ nav[aria-label="麵包屑"] a {
   [data-ui="apple"] :is(.transition-transform, .transition-all, .transition) {
     transition-duration: 0s !important;
   }
-  [data-ui="apple"] *:not(.icon-pop, .fade-in, .kb-questions > summary + *) {
+  [data-ui="apple"] *:not(.icon-pop, .fade-in, .kb-questions > summary + *, .animate-spin, .animate-pulse, .ui-morph-square) {
     animation-duration: 0s !important;
   }
+  /* 等待中的指示不能停：停住就像壞掉。不旋轉、不變形，改成淡入淡出(12-23) */
+  .animate-spin, .animate-pulse, .ui-morph-square { animation: ui-wait 1.6s ease-in-out infinite; }
   [data-ui="apple"] .icon-pop {
     animation: icon-fade var(--dur-fast) var(--ease-out);
   }
@@ -944,13 +974,14 @@ nav[aria-label="麵包屑"] a {
 @keyframes ui-sheet-left { from { transform: translateX(100%); } }
 @keyframes ui-sheet-right { to { transform: translateX(100%); } }
 @keyframes ui-pop-in { from { opacity: 0; transform: scale(0.95); } }
+@keyframes ui-wait { 50% { opacity: 0.35; } }
 @keyframes ui-morph-square {
   0%, 100% { border-radius: 6%; transform: rotate(0deg); }
   50% { border-radius: 50%; transform: rotate(180deg); }
 }
 .ui-morph-square { animation: ui-morph-square 2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .ui-morph-square { animation: none; border-radius: 25%; }
+  .ui-morph-square { animation: ui-wait 1.6s ease-in-out infinite; border-radius: 25%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
