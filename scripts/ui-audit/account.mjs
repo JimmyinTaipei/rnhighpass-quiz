@@ -12,7 +12,7 @@ export const catchLogin = `navigation.addEventListener("navigate",e=>{if(new URL
 export async function loginNext(page) {
   await page.js("window.__login=null");
   // 閱讀頁在電腦版預設收合側欄，登入鈕要展開才看得到
-  if (!(await page.exists("button::=登入")) && await page.exists("button::側邊欄")) {
+  if (await page.js("(()=>{const n=__ui.all('nav[aria-label=主選單]')[0];return Boolean(n)&&n.getBoundingClientRect().width<120})()")) {
     await page.click("button::側邊欄");
     await page.settle();
   }
