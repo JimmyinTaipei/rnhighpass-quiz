@@ -96,6 +96,7 @@ export function HomeTodayCard({
   const activeUserId = isLoggedIn ? (userIdProp ?? viewer.userId) : null;
   const detected = useContinueCandidate(plan, answerEntries, activeUserId);
   const resume = demoContinue === undefined ? detected.resume : demoContinue;
+  const alongside = demoContinue === undefined ? detected.alongside : [];
   const firstPaper = demoContinue === undefined ? detected.firstPaper : null;
 
   type Row = {
@@ -120,7 +121,7 @@ export function HomeTodayCard({
       cta: "開始複習",
     });
   }
-  for (const candidate of [firstPaper, resume]) {
+  for (const candidate of [firstPaper, resume, ...alongside]) {
     if (!candidate) continue;
     const resumePrefix =
       candidate.kind === "quiz"
@@ -131,7 +132,7 @@ export function HomeTodayCard({
           ? "繼續讀｜"
           : candidate.kind === "firstPaper" ? "開始第一份：" : "繼續上次：";
     rows.push({
-      key: candidate === firstPaper && resume ? "firstPaper" : "resume",
+      key: candidate === resume || !resume ? "resume" : (candidate.kind ?? "resume"),
       icon: BookOpen,
       title: `${resumePrefix}${candidate.label}`,
       titleSuffix: candidate.progressLabel ? `・${candidate.progressLabel}` : undefined,
