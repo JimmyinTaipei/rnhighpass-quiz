@@ -129,7 +129,11 @@ export function shouldShowSearchBack(): boolean {
 
 /** 目前這頁之前還有站內頁面(可以 router.back() 而不會離開網站) */
 export function canGoBackInSite(): boolean {
-  return load().length > 1 && window.history.length > 1;
+  if (window.history.length <= 1) return false;
+  const stack = load();
+  if (stack.length !== 1) return stack.length > 1;
+  // 新頁還在載入、還沒記進紀錄：唯一一筆就是上一頁。取代當頁的換頁(換章)沒有上一頁，不算
+  return stack[0] !== pageKey(window.location) && window.sessionStorage.getItem(REPLACE_KEY) !== "1";
 }
 
 /**

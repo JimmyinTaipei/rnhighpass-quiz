@@ -6,7 +6,7 @@ import { answerEventKey, type AnswerEventResult } from "../src/lib/answer-gradin
 import { enqueueOutbox, flushOutbox, submitAnswersChunked } from "../src/lib/answer-outbox";
 import { reviewFilter, reviewReturnHref } from "../src/lib/notebook";
 import { mistakesForRetry } from "../src/lib/quiz-utils";
-import { hasQuizSource, markNextVisitReplace, pageKey, recordVisit } from "../src/lib/nav-history";
+import { canGoBackInSite, hasQuizSource, markNextVisitReplace, pageKey, recordVisit } from "../src/lib/nav-history";
 
 const uid = "user-a";
 const questionId = "114-3_FA_001";
@@ -190,4 +190,20 @@ test("讀本章與看考題之間返回，站內紀錄不會越堆越多", () =>
   assert.deepEqual(stack(), ["/subjects/a", "/chapters/1"]);
   recordVisit("/subjects/a");
   assert.deepEqual(stack(), ["/subjects/a"]);
+});
+
+test("新頁還沒記進紀錄就按返回，仍回上一頁；取代當頁的換章不算", () => {
+  const store = new Map([["nav:stack", '["/chapters/411?view=quiz"]']]);
+  const at = (pathname: string, search = "", length = 2) => Object.assign(globalThis, { window: {
+    location: { pathname, search }, history: { length }, sessionStorage: { getItem: (k: string) => store.get(k) ?? null },
+  } });
+  at("/chapters/401");
+  assert.equal(canGoBackInSite(), true);
+  at("/chapters/411", "?view=quiz");
+  assert.equal(canGoBackInSite(), false);
+  at("/chapters/401", "", 1);
+  assert.equal(canGoBackInSite(), false);
+  store.set("nav:replace-next", "1");
+  at("/chapters/412", "?view=quiz");
+  assert.equal(canGoBackInSite(), false);
 });
