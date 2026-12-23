@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { TocHeader } from "@/components/shell/TocHeader";
-import { selectedAnchor } from "@/lib/reader-anchor";
+import { selectedAnchor, lastPassed, SECTION_SELECTORS } from "@/lib/reader-anchor";
 import { setAllTopics } from "./ReadingControls";
 import { ChapterPicker } from "./ChapterPicker";
 import { TopicNavContext } from "./TopicTree";
@@ -147,18 +147,10 @@ function useTopicScrollSpy(pathname: string): {
       frame = 0;
       setCanExpand(Boolean(document.querySelector("[data-cr-toggle], details[data-topic][id^=topic-]")));
       const pinned = selectedAnchor();
-      const crSections = document.querySelectorAll<HTMLElement>("[data-cr-section]");
+      const crSections = document.querySelectorAll<HTMLElement>(SECTION_SELECTORS.reading);
       if (crSections.length > 0) {
-        let currentSection: HTMLElement | null = null;
-        for (const el of crSections) {
-          if (el.getBoundingClientRect().top > 140) break;
-          if (el.offsetParent !== null) currentSection = el;
-        }
-        let currentItem: HTMLElement | null = null;
-        for (const el of document.querySelectorAll<HTMLElement>("[data-cr-item]")) {
-          if (el.getBoundingClientRect().top > 140) break;
-          if (el.offsetParent !== null) currentItem = el;
-        }
+        const currentSection = lastPassed(crSections);
+        const currentItem = lastPassed(document.querySelectorAll<HTMLElement>("[data-cr-item]"));
         const activeSectionKey = pinned?.dataset.crSection ?? currentSection?.dataset.crSection ?? null;
         const activeItemId = currentItem?.dataset.crItem ?? null;
         const rawTopic = currentSection?.dataset.readingTopic;
@@ -173,17 +165,13 @@ function useTopicScrollSpy(pathname: string): {
         return;
       }
 
-      const topicNodes = document.querySelectorAll<HTMLElement>("details[data-topic][id^='topic-']");
+      const topicNodes = document.querySelectorAll<HTMLElement>(SECTION_SELECTORS.quiz);
       const mapNodes = topicNodes.length
         ? null
-        : document.querySelectorAll<HTMLElement>("section[data-map-topic][id^='map-']");
+        : document.querySelectorAll<HTMLElement>(SECTION_SELECTORS.map);
       const nodes = mapNodes ?? topicNodes;
       const prefix = mapNodes ? "map-" : "topic-";
-      let current: string | null = null;
-      for (const el of nodes) {
-        if (el.getBoundingClientRect().top > 140) break;
-        if (el.offsetParent !== null) current = el.id;
-      }
+      let current = lastPassed(nodes)?.id ?? null;
       // 還沒捲過任何一節時反白第一節(同知識頁)
       if (pinned?.id.startsWith(prefix)) current = pinned.id;
       current ??= nodes[0]?.id ?? null;

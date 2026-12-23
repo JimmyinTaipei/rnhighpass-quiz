@@ -11,6 +11,7 @@
 | [sol-fix-list-109a](sol-fix-list-109a.md)、[109b](sol-fix-list-109b.md) | 已修完（112）；下一批 109c 的格式範本 |
 | [sol-fix-list-107](sol-fix-list-107.md) | 已修完；`scripts/export-sol-review-pack.mjs` 用來排除題目 |
 | [long-section-titles-audit](long-section-titles-audit.md) | 已做完（115）；部署後可封存 |
+| [report-login-return-127](report-login-return-127.md) | 待 A 審；部署後請使用者確認登入回到同一段 |
 | [report-opus-audit-1222](report-opus-audit-1222.md) | 健檢低優先項目 |
 | [report-db-a03-a05](report-db-a03-a05.md) | 發布後：A03、A04 |
 | [report-helium-textbook-sources](report-helium-textbook-sources.md) | 發布後：疑似照課本編排 121 筆 |

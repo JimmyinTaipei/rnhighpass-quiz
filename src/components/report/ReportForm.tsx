@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { ExternalLink, Send } from "lucide-react";
+import { AuthUnavailable } from "@/components/auth/AuthUnavailable";
 import { CurrentPageLogin } from "@/components/auth/CurrentPageLogin";
 import { EmptyState, Button, Chip, FOCUS, Notice, Textarea } from "@/components/ui/primitives";
 import { submitReport } from "@/lib/actions";
@@ -31,6 +32,8 @@ interface ReportFormProps {
   pagePath?: string;
   /** undefined 表示身分尚未載入 */
   userId: string | null | undefined;
+  /** 登入服務暫時失敗，不能當成沒登入 */
+  authUnavailable?: boolean;
   /** 頁面已載入的使用者既有回報時間（ISO 字串），用於達 24 小時限額時在瀏覽器本地時間推算最早可再回報時刻 */
   recentReportTimestamps?: readonly string[];
   onDone?: () => void;
@@ -39,6 +42,7 @@ interface ReportFormProps {
 /** 錯誤回報表單。modal(題目卡、比較表)與 /report 頁共用。 */
 export function ReportForm(props: ReportFormProps) {
   if (props.userId === undefined) return <p className="text-ui text-ink-muted">確認登入狀態中…</p>;
+  if (props.authUnavailable) return <AuthUnavailable />;
   return <ReportFields key={props.userId ? "member" : "guest"} {...props} />;
 }
 

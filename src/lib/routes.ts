@@ -61,6 +61,21 @@ export function safeNextPath(raw: string | null | undefined): string {
   return raw;
 }
 
+/**
+ * 從目前頁面登入時的回跳路徑。
+ * section：null = 這一頁沒有段落，照網址原樣；空字串 = 還在第一段之前，不帶段落；
+ * 其他 = 目前看到的段落 id，取代網址上可能已經過時的 #
+ */
+export function currentPageNext(
+  { pathname, search, hash }: Pick<Location, "pathname" | "search" | "hash">,
+  section: string | null,
+): string {
+  // 首頁的參數是登入流程自己留的（next、error），回到真正要去的那一頁
+  if (pathname === "/") return safeNextPath(new URLSearchParams(search).get("next"));
+  const anchor = section === null ? hash : section && `#${encodeURIComponent(section)}`;
+  return safeNextPath(pathname + search + anchor);
+}
+
 /** 未登入時要導向的位置(首頁 + 記住原本想去哪) */
 export function loginRedirectPath(nextPath: string): string {
   const safe = safeNextPath(nextPath);

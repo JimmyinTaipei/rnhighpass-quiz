@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { canWithdrawReports, getCurrentUser, getMyReports } from "@/lib/data";
+import { canWithdrawReports, getCurrentUserStatus, getMyReports } from "@/lib/data";
 import { PageHeader } from "@/components/ui/page";
 import { Card, FOCUS, SectionTitle } from "@/components/ui/primitives";
 import { ReportForm } from "@/components/report/ReportForm";
@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 export default async function ReportPage() {
-  const user = await getCurrentUser();
+  const { user, status } = await getCurrentUserStatus();
   const reports = user ? await getMyReports() : [];
   // 有待處理的回報才需要知道「撤回」功能有沒有上線（migration 0024）；其他情況不多問一次
   const canWithdraw = reports.some((r) => r.status === "new") ? await canWithdrawReports() : false;
@@ -27,6 +27,7 @@ export default async function ReportPage() {
         />
         <ReportForm
           userId={user?.id ?? null}
+          authUnavailable={status === "unavailable"}
           defaultCategory="site"
           // 已撤回的不計入 24 小時 20 筆限額（0024），所以也不放進推算最早可再回報時間的清單
           recentReportTimestamps={reports.filter((r) => r.status !== "withdrawn").map((r) => r.created_at)}

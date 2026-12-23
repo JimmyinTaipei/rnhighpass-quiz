@@ -15,7 +15,7 @@ import { TocDrawer } from "@/components/shell/TocDrawer";
 import { usePreferences } from "@/lib/preferences";
 import { isFiltering, parseSittingFilter, type SittingFilter } from "@/lib/sitting-filter";
 import { ArticleNotes } from "@/components/notes/TargetNotesDrawer";
-import { locateReaderAnchor, selectedAnchor } from "@/lib/reader-anchor";
+import { locateReaderAnchor, selectedAnchor, lastPassed, SECTION_SELECTORS } from "@/lib/reader-anchor";
 import { isSiteLinkClick } from "@/lib/use-restore-on-back";
 import { TocHeader } from "@/components/shell/TocHeader";
 import type { TocNode } from "./toc";
@@ -259,13 +259,8 @@ export function ArticleShell({
     let frame = 0;
     const update = () => {
       frame = 0;
-      const headings = document.querySelectorAll<HTMLElement>("[data-kb-heading]");
-      let current: string | null = null;
-      for (const h of headings) {
-        if (h.getBoundingClientRect().top > 140) break;
-        if (h.offsetParent !== null) current = h.id;
-      }
-      setActiveId(selectedAnchor()?.id ?? current ?? headings[0]?.id ?? null);
+      const headings = document.querySelectorAll<HTMLElement>(SECTION_SELECTORS.article);
+      setActiveId(selectedAnchor()?.id ?? lastPassed(headings)?.id ?? headings[0]?.id ?? null);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

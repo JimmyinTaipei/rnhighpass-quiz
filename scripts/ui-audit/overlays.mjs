@@ -289,8 +289,7 @@ export const cases = [
       await page.settle();
       check((await page.js("document.querySelector('main input').value")) === "", "清除後還有文字");
       await page.goto("/search?q=zzzz不存在的字");
-      await page.sleep(1200);
-      check(await page.js("/沒有|找不到/.test(document.querySelector('main').innerText)"), "沒有結果時沒有說明");
+      await page.until("/沒有|找不到/.test(document.querySelector('main')?.innerText)", "沒有結果時的說明", 10000);
     },
   },
   {
