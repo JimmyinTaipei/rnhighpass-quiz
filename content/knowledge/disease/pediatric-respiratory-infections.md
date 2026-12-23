@@ -23,6 +23,9 @@ references:
   - title: IDSA Clinical Practice Guideline for Acute Bacterial Rhinosinusitis (2012)
     url: https://pubmed.ncbi.nlm.nih.gov/22438350/
     note: 無併發症成人抗生素療程 5–7 天、兒童 10–14 天；台灣國考多採 ≥ 7 天
+  - title: 台灣兒童感染症醫學會、國家衛生研究院兒童醫學及健康研究中心《兒童發燒處置建議》(2018-06-30 修訂)
+    url: https://www.pids.org.tw/index.php?route=education/education&path=92
+    note: 退燒藥用於減輕發燒不適；溫水拭浴等物理退燒法不宜作為單一退燒治療法；禁用酒精拭浴
   - title: OpenStax. Maternal-Newborn Nursing; Medical-Surgical Nursing(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -223,7 +226,7 @@ references:
   2. **不可**強行撬開嘴巴或塞壓舌板等物品入口；**不可約束**抽搐的肢體；發作中不需要口對口人工呼吸，也不要餵食
   3. 記錄發作時間與型態
 - **衛教**：
-  - 退燒可用退燒藥與溫水擦拭，**不用酒精拭浴**
+  - 退燒藥是為了讓病童舒服，不建議單獨用溫水拭浴退燒，**不用酒精拭浴**（來源：[台灣兒童感染症醫學會《兒童發燒處置建議》](https://www.pids.org.tw/index.php?route=education/education&path=92)）
   - 退燒藥**不能預防**熱性痙攣
   - 單純型熱性痙攣**不需要終身服用抗痙攣藥**
   - 床欄加護墊

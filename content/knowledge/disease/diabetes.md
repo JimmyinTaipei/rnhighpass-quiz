@@ -32,6 +32,9 @@ references:
     url: https://doi.org/10.2337/dc26-S002
   - title: ADA. 5. Facilitating Positive Health Behaviors (nutrition, physical activity). Standards of Care—2026
     url: https://doi.org/10.2337/dc26-S005
+  - title: U.S. Department of Agriculture & U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020–2025 (9th ed.)
+    url: https://www.dietaryguidelines.gov/sites/default/files/2021-03/Dietary_Guidelines_for_Americans-2020-2025.pdf
+    note: 飲食指引取消每日 300 mg 膽固醇上限，改強調減少飽和脂肪（< 10% 總熱量）與整體健康飲食型態
   - title: ADA. 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises. Standards of Care—2026
     url: https://doi.org/10.2337/dc26-S006
   - title: ADA. 9. Pharmacologic Approaches to Glycemic Treatment. Standards of Care—2026
@@ -682,7 +685,7 @@ references:
 | 醣類 | 約 **45–60%**（傳統建議） | 個別化；以全穀、蔬菜、豆類為主，限制精製糖與含糖飲料；**不需要完全禁止澱粉**；使用 SGLT2 抑制劑者避免極低醣/生酮飲食（酮酸中毒風險）（ADA 第 5 章） |
 | 蛋白質 | 約 **15–20%**（傳統建議） | CKD 第 3 期以上約 0.8 g/kg/天（ADA 第 11 章；DAROC:GFR < 30 時 ≤ 0.8,PDF 第 68 頁）；鼓勵植物性蛋白 |
 | 脂肪 | 約 **20–35%**（傳統建議） | 脂肪的「種類」比總量重要；**飽和脂肪 < 7–10%**（DAROC 第 1 型：< 7%,PDF 第 13 頁），避免反式脂肪 |
-| 膽固醇 | < 200–300 mg/天 | 國考常見「< 300 mg」；DAROC 第 1 型：< 200 mg（PDF 第 13 頁） |
+| 膽固醇 | < 200–300 mg/天（國考與 DAROC 說法） | 國考常見「< 300 mg」；DAROC 第 1 型：< 200 mg（PDF 第 13 頁）；現行飲食指引已不設每日上限，改強調少吃飽和脂肪與整體飲食型態（來源：[Dietary Guidelines for Americans 2020–2025](https://www.dietaryguidelines.gov/sites/default/files/2021-03/Dietary_Guidelines_for_Americans-2020-2025.pdf)、[ADA Standards of Care 2026 第 5 章](https://doi.org/10.2337/dc26-S005)） |
 | 膳食纖維 | 每天 25–35 g | ADA：至少每 1,000 大卡 14 g（建議 5.24） |
 | 鈉 | < 2,300 mg/天 | ADA 建議 5.20；合併高血壓者更嚴格 |
 

@@ -23,6 +23,9 @@ references:
     url: https://www.uptodate.com/contents/bronchiolitis-in-infants-and-children-treatment-outcome-and-prevention
   - title: 衛生福利部疾病管制署：流感抗病毒藥劑
     url: https://www.cdc.gov.tw/Category/MPage/JNTC4KFrWtHY5H3_KNi4Fg
+  - title: "Hwang JP, et al. Hepatitis B Virus Screening and Management for Patients With Cancer Prior to Therapy: ASCO Provisional Clinical Opinion Update. J Clin Oncol 2020;38(31):3698–3715"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11828660/
+    note: 系統性抗癌治療前應同時篩檢 HBsAg、anti-HBc、anti-HBs；預防 B 肝再活化首選 entecavir 或 tenofovir，lamivudine 抗藥性較高
   - title: OpenStax. Pharmacology(CC BY-NC-SA 4.0)
     note: 僅作為撰寫參考，本頁文字與表格為重新整理撰寫
 ---
@@ -43,7 +46,7 @@ references:
 - H1N1 新型流感原本是**豬**流感；治療藥為 Tamiflu、Relenza；病原是 A 型流感病毒（不是「H 型」）
 - **foscarnet**：CMV 視網膜炎與**對 acyclovir 無效**的疱疹；CMV 不是用 Zovirax(acyclovir)治療
 - **adefovir** 不用於 HIV（是 B 肝藥）
-- B 肝用**干擾素 α**；化療前 HBsAg 陽性要用 **lamivudine** 等預防 B 肝發作；母親 HBsAg、HBeAg 陽性，新生兒 24 小時內打 **HBIG**
+- B 肝用**干擾素 α**；化療前 HBsAg(hepatitis B surface antigen)陽性要用 **lamivudine** 等預防 B 肝發作（國考答案；現行首選 entecavir 或 tenofovir）；母親 HBsAg、HBeAg 陽性，新生兒 24 小時內打 **HBIG**
 - **干擾素**最常見副作用：**類流感症狀**
 - **輪狀病毒、腺病毒**沒有特定抗病毒藥可以治療；病毒性腦膜炎採症狀療法
 - ribavirin **不可以靜脈推注**；吸入 ribavirin 可治 RSV；RSV 不是罕見病毒
@@ -134,7 +137,7 @@ references:
 :::
 
 - **不可自行停藥**：停藥可能導致 B 肝**急性發作**甚至肝衰竭
-- **化學治療、免疫抑制劑、rituximab**前要篩檢 HBsAg，陽性者**預防性**使用抗病毒藥（如 entecavir、lamivudine），避免 B 肝再活化（[[lymphoma-myeloma]]）
+- **化學治療、免疫抑制劑、rituximab**前避免 B 肝再活化：國考重點為篩檢 **HBsAg**，帶原者預防性使用抗病毒藥（國考答案如 **lamivudine**）；現行 ASCO(American Society of Clinical Oncology)建議同時篩檢 **HBsAg**、**anti-HBc**(hepatitis B core antibody)、**anti-HBs**(hepatitis B surface antibody)，預防用藥首選 **entecavir 或 tenofovir**，lamivudine 抗藥性較高（來源：[ASCO 2020 HBV 篩檢與處置指引更新](https://pmc.ncbi.nlm.nih.gov/articles/PMC11828660/)；見 [[lymphoma-myeloma]]）
 - 母親 HBsAg、HBeAg 皆陽性：新生兒出生 **24 小時內**（越快越好）注射 **B 型肝炎免疫球蛋白**(HBIG)與**第一劑 B 肝疫苗**；高病毒量孕婦在**懷孕第三孕期**服用 tenofovir 降低垂直傳染
 
 ::questions{ids="108-1_MS_042,107-2_BM_064,112-3_MS_007"}
