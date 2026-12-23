@@ -8,7 +8,7 @@
     "tables": 395,
     "topics": 2847
   },
-  "exported_at": "2026-12-23T01:51:59Z",
+  "exported_at": "2026-12-23T02:06:34Z",
   "files": {
     "chapters/325.json": "a182d55898590862f1fa0b81b78fb148f1661e7e94bdb08c1fa6e54197ebaab3",
     "chapters/326.json": "4628a89307a3581a86c18f68be9cea83cde8469a82c32fa7b6d0f829f497287d",
@@ -309,7 +309,7 @@
     "papers/115-3_MS.json": "c55aedbef7209dbad13d205a00ca86da5b7e0d9e61aefef2aad032af23aee88e",
     "papers/115-3_OP.json": "3a1d7158d1e9447c090f8251d7305dfda38008f1727cb6568d0c03a84e77b0f0",
     "papers/115-3_PC.json": "0c53cb9b9afce5a948df9df1415ecc05a2be64415ec3640a0b85824dd646785d",
-    "tables.json": "9e4b87ab84cc612707c1e4980cae173552b211d0e69480a9f9ec54f03b2f3700",
+    "tables.json": "8a306fe6c29c460947b65ffd40e4ef24145368b6624fe1f7d7c3fc47a537d553",
     "tags.json": "787a5f990e1c4972f05aecbf4484c690168781798efff8cd4ff61f2ba0afab65",
     "trends.json": "8adbb35d9dac1c0aec01bb6a0a78abf1a71e809976effb16daf63d973969c0c9"
   },

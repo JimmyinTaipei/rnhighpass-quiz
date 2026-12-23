@@ -11,5 +11,5 @@ export const SEARCH_INDEX_VERSIONS: Record<string, string> = {
   "q-09.json": "3f60bc01f8",
   "q-10.json": "f9c3ddce54",
   "q-11.json": "8109199441",
-  "tables.json": "598dd6b486"
+  "tables.json": "74e5c6d956"
 };

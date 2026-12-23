@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subject": "11_社區",
   "chapterId": 478,
-  "version": 8,
-  "revision": "rev-478-8",
+  "version": 9,
+  "revision": "rev-478-9",
   "status": "approved",
-  "sourceDigest": "b8e104b21e876be50c0539e761469998e1fa3779db74449dc5a562a91af487fd",
+  "sourceDigest": "30bd64b95eea3d1666223474fa8687b34888222d8a6beec9e10f8257f7c6e6b6",
   "intro": "478/intro.md",
   "sections": [
     {
