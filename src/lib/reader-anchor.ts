@@ -1,4 +1,9 @@
-// 140px 是跟讀判斷線。點選時量實際遮擋高度，包含頂欄既有的安全區。
+import { safeDecodeURIComponent } from "./routes";
+
+/** 跟讀判斷線 */
+const READ_LINE = 140;
+
+// 點選時量實際遮擋高度，包含頂欄既有的安全區。
 function inset() {
   const bar = document.querySelector("[data-mobile-top-bar]");
   return (bar?.getBoundingClientRect().bottom ?? 0) + 16;
@@ -12,6 +17,47 @@ export function selectedAnchor() {
     selected = undefined;
   }
   return selected?.node;
+}
+
+/** 跟讀判斷：最後一個捲過判斷線、而且沒被收合的節點（目錄反白與登入回跳共用） */
+export function lastPassed<T extends HTMLElement>(nodes: Iterable<T>): T | null {
+  let current: T | null = null;
+  for (const node of nodes) {
+    if (node.getBoundingClientRect().top > READ_LINE) break;
+    if (node.offsetParent !== null) current = node;
+  }
+  return current;
+}
+
+/** 目錄追蹤的段落：讀本章、考題、考點總覽、知識頁，一頁只會有一種 */
+export const SECTION_SELECTORS = {
+  reading: "[data-cr-section]",
+  quiz: "details[data-topic][id^='topic-']",
+  map: "section[data-map-topic][id^='map-']",
+  article: "[data-kb-heading]",
+} as const;
+
+/**
+ * 目前看到的段落 id。null = 這一頁沒有段落；空字串 = 還在第一段之前。
+ * 剛從目錄或網址定位時以定位的目標為準，和目錄反白一致。
+ */
+export function currentSectionId(): string | null {
+  const nodes = Object.values(SECTION_SELECTORS)
+    .map((selector) => document.querySelectorAll<HTMLElement>(selector))
+    .find((list) => list.length > 0);
+  if (!nodes) return null;
+  const pinned = selectedAnchor();
+  if (pinned?.id) return pinned.id;
+  const current = lastPassed(nodes);
+  if (!current) return "";
+  // 網址指到段落裡更細的位置（例如某一題），而且還停在那裡，就保留原本的
+  const target = document.getElementById(safeDecodeURIComponent(location.hash.slice(1)) ?? "");
+  if (target && target !== current && target.offsetParent !== null &&
+      current.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) {
+    const { top, bottom } = target.getBoundingClientRect();
+    if (top <= READ_LINE && bottom > READ_LINE) return target.id;
+  }
+  return current.id;
 }
 
 // 定位完頁面還會長高（標題旁的筆記鈕要等登入狀態、圖片、分段載入），瀏覽器也可能晚一步

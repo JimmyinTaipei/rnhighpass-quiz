@@ -91,6 +91,7 @@ export function ReportButton({
                 categories={categories}
                 pagePath={pagePath}
                 userId={viewer.loading ? undefined : viewer.userId}
+                authUnavailable={viewer.authStatus === "unavailable"}
                 onDone={() => setOpen(false)}
               />
             )}
