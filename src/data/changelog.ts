@@ -42,6 +42,17 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-23-3",
+    date: "2026-12-23",
+    items: [
+      {
+        text: "10 個知識頁補上現行做法，國考的舊說法仍保留",
+        href: "/learn",
+        detail: "胃殘餘量、胰臟炎飲食、兒童退燒、成人肺炎鏈球菌疫苗、降鈣素、安胎活動限制、膽固醇、兒童塗氟、化療前 B 肝篩檢等，都附上來源；另外補正 8 題詳解。",
+      },
+    ],
+  },
+  {
     id: "2026-12-23-2",
     date: "2026-12-23",
     items: [
