@@ -12,7 +12,7 @@ chapters:
 reviewed: false
 updated: 2026-10-01
 references:
-  - title: 全國法規資料庫：醫療機構設置標準(第 12-1 條：全日平均護病比)
+  - title: 全國法規資料庫：醫療機構設置標準(第 12-1 條：一般醫院三班護病比分階段施行，施行前及精神科醫院採全日平均護病比；2026-12-11 修正)
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0020025
   - title: 王淑卿、林笑。新護理師捷徑：護理行政(華杏)
     note: 手邊複習書，僅用於核對公式與分類，本頁敘述、例題與表格為自行整理撰寫

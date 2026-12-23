@@ -170,7 +170,7 @@ references:
 
 1. **Cromolyn（色甘酸鈉）**：穩定肥大細胞膜，**抑制去顆粒**，**預防用**，**不能治療急性發作**，**口服幾乎不吸收**，所以用**吸入或鼻噴**
 2. **需要規則使用**（**在接觸過敏原或運動前**使用，例如運動前 20 分鐘吸入）
-3. **副作用輕微**（咳嗽、喉嚨刺激）；目前**使用較少**，被 ICS 取代
+3. **副作用輕微**（咳嗽、喉嚨刺激）；現行 **GINA 不建議常規使用**（抗發炎效果遠弱於低劑量 ICS，已被 ICS 取代；來源：[GINA 指引](https://ginasthma.org/reports/)）
 4. 與抗組織胺的比較見 [[antihistamines-autacoids#mast-cell-stabilizers]]
 
 ::questions{ids="106-2_makeup_BM_060"}

@@ -37,8 +37,8 @@ references:
     url: https://www.cdc.gov.tw/Category/Page/WoiRKxtgg-dIuUTbUmt-aA
   - title: 衛生福利部疾病管制署：腸病毒感染併發重症(疾病介紹)
     url: https://www.cdc.gov.tw/Category/Page/FgfRlDl6XxDkuqaOghuNfQ
-  - title: 衛生福利部疾病管制署：流行性腮腺炎
-    url: https://www.cdc.gov.tw/Disease/SubIndex/RzOCJlOb68o5g0TEg873DQ
+  - title: 衛生福利部疾病管制署：流行性腮腺炎(疾病介紹)
+    url: https://www.cdc.gov.tw/Category/Page/OnLGtaBwDqahd-rABVBWgg
   - title: 衛生福利部疾病管制署：水痘併發症；百日咳(疾病介紹)
     url: https://www.cdc.gov.tw/Disease/SubIndex/ipoIA74yjikLAewcRSjXjw
   - title: "UpToDate：Measles; Enterovirus and parechovirus infections; Overview of TORCH infections(2026)"
@@ -64,7 +64,7 @@ references:
 - 德國麻疹：**耳後、枕部淋巴結腫大**；臉部開始的粉紅斑丘疹，**3 天消退**；**不留色素**；年紀越小症狀越輕
 - 先天性德國麻疹：**第一孕期**感染 → **白內障、耳聾、先天性心臟病**；可經**胎盤**垂直感染；TORCH 不包括麻疹
 - 孕婦德國麻疹 **IgG 陰性**：最優先衛教；**懷孕中不可接種**（活性減毒），**產後**接種；第一孕期避免接觸病人
-- 腮腺炎：**不會出疹**；最常見併發症**無菌性腦膜炎**；**避免酸性食物**；腮腺腫大起飛沫隔離約 9 天；不需腸道隔離、非病媒傳染
+- 腮腺炎：**不會出疹**；最常見併發症**無菌性腦膜炎**；**避免酸性食物**；現行疾管署為**自腮腺開始腫大隔離 5 日**（來源：[疾管署流行性腮腺炎疾病介紹](https://www.cdc.gov.tw/Category/Page/OnLGtaBwDqahd-rABVBWgg)；國考舊考點常見 9 天）；不需腸道隔離、非病媒傳染
 - 腸病毒：**RNA** 病毒；糞口、飛沫、接觸；**發病前就有傳染力，發病後 1 週最強**；成人無症狀也會傳染；可重複感染；重症以 **71 型**為主；舊答案是「除小兒麻痺外尚無疫苗」（2023 年起有自費 71 型疫苗），預防以**勤洗手**最重要；**酒精無效**，用漂白水；是國小校園最常見的傳染病，請假人數異常增加時要優先處理
 - 腸病毒重症前兆：**嗜睡意識不清、肌躍型抽搐、持續嘔吐、呼吸急促或心跳加快**；持續 38°C 發燒不是
 - 嬰兒玫瑰疹：6 個月–2 歲、**高燒 3–5 天退燒後出疹**、HHV-6、熱痙攣；**不癢**
@@ -149,7 +149,7 @@ references:
 - 表現：發燒、食慾不振、**耳下腮腺腫痛**（咀嚼或吃酸的食物時更痛）、耳朵痛；**不會出疹**
 - 併發症：**無菌性腦膜炎最常見**；青春期後男性**睪丸炎**（可能影響生育）；胰臟炎、**聽力喪失**
 - **護理**：
-  1. **飛沫防護**，腮腺腫大起約 **9 天**（美國 CDC 現行建議 5 天）
+  1. **飛沫防護**：疾管署現行規範為**自腮腺開始腫大隔離 5 日**，應戴口罩進行呼吸道隔離（來源：[疾管署流行性腮腺炎疾病介紹](https://www.cdc.gov.tw/Category/Page/OnLGtaBwDqahd-rABVBWgg)；國考舊考點常見腫大起 9 天）
   2. 頸部腫脹處**冷敷或溫敷**增加舒適
   3. acetaminophen 緩解疼痛與發燒
   4. 提供**軟質、溫和**食物，**避免酸性食物**（檸檬汁會刺激唾液分泌，使疼痛加劇）
