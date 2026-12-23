@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { parseQuestionIdMeta, allSittingsRange } from "@/lib/plans";
 import { useEffect, useState } from "react";
 import { locateReaderAnchor } from "@/lib/reader-anchor";
+import { isRestoringView, poppedFromPath } from "@/lib/use-restore-on-back";
 
 export function setAllTopics(open: boolean) {
   document.querySelector("[data-chapter-reading]")?.dispatchEvent(new CustomEvent("cr:toggle-all", { detail: open }));
@@ -93,13 +94,20 @@ export function ChapterHash({ view, focus }: Destination) {
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
     }
-    const frame = requestAnimationFrame(navigate);
-    window.addEventListener("hashchange", navigate);
-    window.addEventListener("popstate", navigate);
+    // 返回時已恢復離開時的位置與展開的小節，不再依 # 或預設重新定位
+    const frame = requestAnimationFrame(() => { if (!isRestoringView()) navigate(); });
+    // 關閉知識面板：畫面沒動過，不要跳去網址上的 #。瀏覽器這時 popstate、hashchange 都會送
+    const pop = () => { if (poppedFromPath() === location.pathname) navigate(); };
+    const hashchange = (event: Event) => {
+      if (event instanceof HashChangeEvent && event.oldURL && new URL(event.oldURL).pathname !== location.pathname) return;
+      navigate();
+    };
+    window.addEventListener("hashchange", hashchange);
+    window.addEventListener("popstate", pop);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", navigate);
-      window.removeEventListener("popstate", navigate);
+      window.removeEventListener("hashchange", hashchange);
+      window.removeEventListener("popstate", pop);
     };
   }, [view, focus, router]);
   const all = allSittingsRange();

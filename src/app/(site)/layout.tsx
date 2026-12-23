@@ -11,7 +11,7 @@ import { ChainReturnPill } from "@/components/chain/ChainReturnPill";
 import { ChangelogBanner } from "@/components/shell/ChangelogBanner";
 import { MobileTabBar } from "@/components/shell/MobileTabBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
-import { NavHistoryTracker } from "@/components/shell/NavHistoryTracker";
+import { BackNavigationTracker, NavHistoryTracker } from "@/components/shell/NavHistoryTracker";
 import { ScopeCookieSync } from "@/components/shell/ScopeCookieSync";
 import { ScrollTopButton } from "@/components/shell/ScrollTopButton";
 import { UserStatus } from "@/components/ui/UserStatus";
@@ -68,6 +68,7 @@ export default function SiteLayout({
               <PersonalBackground><ChainReturnPill /></PersonalBackground>
               <ScrollTopButton />
             </div>
+            <BackNavigationTracker />
             <PersonalBackground><NavHistoryTracker /></PersonalBackground>
             <PersonalBackground><ScopeCookieSync /></PersonalBackground>
             {panel}

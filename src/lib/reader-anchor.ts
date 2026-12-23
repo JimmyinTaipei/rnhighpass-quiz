@@ -63,7 +63,8 @@ export function currentSectionId(): string | null {
 // 定位完頁面還會長高（標題旁的筆記鈕要等登入狀態、圖片、分段載入），瀏覽器也可能晚一步
 // 才還原捲動。使用者自己動之前把標題留在原位，最多 HOLD_MS。
 const HOLD_MS = 4000;
-const USER_INPUT = ["wheel", "touchstart", "touchmove", "pointerdown", "keydown", "click", "popstate"];
+/** 使用者自己動了的事件：自動定位與恢復位置都要立刻放手 */
+export const USER_INPUT = ["wheel", "touchstart", "touchmove", "pointerdown", "keydown", "click", "popstate"];
 let release = () => {};
 
 function hold(node: HTMLElement, heading: HTMLElement) {

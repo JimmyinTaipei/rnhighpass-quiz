@@ -13,7 +13,7 @@ import { launch } from "./driver.mjs";
 
 const { values: opt } = parseArgs({ options: {
   base: { type: "string", default: "http://localhost:3200" },
-  suite: { type: "string", default: "toc,overlays,pages,quiz,account,errors" },
+  suite: { type: "string", default: "toc,overlays,pages,quiz,account,errors,back" },
   size: { type: "string", default: "mobile,desktop" },
   case: { type: "string", default: "" },
   theme: { type: "string", default: "light" },

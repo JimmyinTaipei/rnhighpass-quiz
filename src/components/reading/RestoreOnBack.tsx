@@ -7,9 +7,9 @@ import { writeChapterPosition, writePosition } from "@/lib/reading-position";
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 import { RestoredQuestionsContext, useRestoreOnBack } from "@/lib/use-restore-on-back";
 
-export function RestoreOnBack({ path, ...props }: ComponentPropsWithoutRef<"div"> & { path: string }) {
+export function RestoreOnBack({ page, ...props }: ComponentPropsWithoutRef<"div"> & { page: string }) {
   const root = useRef<HTMLDivElement>(null);
-  const questions = useRestoreOnBack(path, root);
+  const questions = useRestoreOnBack(page, root);
 
   return (
     <RestoredQuestionsContext.Provider value={questions}>

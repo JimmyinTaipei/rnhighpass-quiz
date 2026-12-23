@@ -7,6 +7,20 @@
  * 於是站內點了好幾頁之後,返回鍵仍以為沒有上一頁、改去上一層。
  * 換頁時:新網址等於倒數第二筆 → 視為上一頁(彈出最後一筆);否則推入。
  */
+/**
+ * 返回鍵眼中的「一頁」。章節頁的讀本章、看考題、考點總覽路徑相同，只差 query，但對使用者是不同頁：
+ * 只比路徑時，考題頁點「讀本章」再按返回會略過考題頁，直接退到科目頁(12-23)。
+ * 其他 query(範圍、跨章、顯示答案)與錨點仍算同一頁。
+ */
+export function pageKey(url: { pathname: string; search: string }): string {
+  if (!/^\/chapters\/\d+\/?$/.test(url.pathname)) return url.pathname;
+  const params = new URLSearchParams(url.search);
+  const view = params.get("view");
+  if (view === "quiz" || (!view && params.get("reveal") === "1")) return url.pathname + "?view=quiz";
+  if (view === "map" && params.get("legacy") === "1") return url.pathname + "?view=map";
+  return url.pathname;
+}
+
 const KEY = "nav:stack";
 const REPLACE_KEY = "nav:replace-next";
 const SEARCH_DIRECT_KEY = "search:direct-entry";
@@ -59,7 +73,11 @@ export function recordVisit(path: string): void {
     documentPath = path;
   }
   // 取代目前這頁（router.replace／<Link replace>）：瀏覽器紀錄沒有多一筆，這裡也只換掉最後一筆
-  if (replacing && stack.length > 0) stack[stack.length - 1] = path;
+  if (replacing && stack.length > 0) {
+    stack[stack.length - 1] = path;
+    // 考題頁退回同章的讀本章：前一筆就是讀本章，合成一筆
+    if (stack.at(-2) === path) stack.pop();
+  }
   else if (stack.at(-2) === path) stack.pop();
   else if (stack.at(-1) !== path) stack.push(path);
   try {
@@ -122,12 +140,12 @@ export function cameFromSite(): boolean {
   return load().length > 0 && window.history.length > 1;
 }
 
-/** 退回網址路徑不同的上一頁（略過同頁的 query／hash 紀錄） */
+/** 退回上一頁（略過同頁的 query／hash 紀錄，同頁的定義見 pageKey） */
 export function backToPreviousPage(fallback: () => void): void {
-  const start = window.location.pathname;
+  const start = pageKey(window.location);
   let steps = 0;
   const onPop = () => {
-    if (window.location.pathname !== start) {
+    if (pageKey(window.location) !== start) {
       window.removeEventListener("popstate", onPop);
       return;
     }
