@@ -1,5 +1,6 @@
 "use client";
 
+import { LinkPending } from "@/components/ui/LinkPending";
 import { createContext, useContext, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -81,7 +82,7 @@ export function StartChapterQuiz({ variant = "subject", alignEnd }: { variant?: 
   const quizHref = `/chapters/${ctx.chapterId}/quiz${qs.size ? `?${qs}` : ""}`;
   return (
     <Link href={quizHref} className={buttonClass({ variant, size: "md", className: alignEnd ? "ml-auto px-2.5 after:-inset-y-2" : "px-2.5 after:-inset-y-2" })}>
-      <ListChecks size={15} /> 刷本章
+      <ListChecks size={15} /> 刷本章 <LinkPending />
     </Link>
   );
 }

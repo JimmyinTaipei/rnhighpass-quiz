@@ -1,5 +1,6 @@
 "use client";
 
+import { markNextVisitReplace, pageKey } from "@/lib/nav-history";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BookOpen, Eye, LayoutGrid, List } from "lucide-react";
 import { VIEW_MODES, type ViewMode } from "@/lib/view-mode";
@@ -57,6 +58,8 @@ export function ViewControls({
     }
     const query = params.toString();
     const hash = "reveal" in patch ? window.location.hash : "";
+    // 換檢視是取代目前這頁：站內紀錄也只換最後一筆
+    if (pageKey({ pathname: location.pathname, search: query }) !== pageKey(location)) markNextVisitReplace();
     router.replace((query ? `?${query}` : "?") + hash, { scroll: false });
   };
 

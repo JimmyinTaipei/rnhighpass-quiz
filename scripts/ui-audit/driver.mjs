@@ -11,6 +11,9 @@ export const SIZES = {
   mobile: { width: 390, height: 844, touch: true },
   tablet: { width: 820, height: 1180, touch: true },
   desktop: { width: 1440, height: 900, touch: false },
+  landscape: { width: 844, height: 390, touch: true },
+  ipadLandscape: { width: 1180, height: 820, touch: true },
+  ipad13: { width: 1024, height: 1366, touch: true },
 };
 
 // 每一頁都注入：找得到、看得到、點得到，用同一套判斷

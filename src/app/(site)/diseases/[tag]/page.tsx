@@ -114,7 +114,7 @@ export default async function DiseaseTagPage(props: PageProps<"/diseases/[tag]">
     : questionCountText("S5", questions.length);
 
   return (
-    <RestoreOnBack key={`${tag}|${viewQuery}`} path={path} className="min-w-0">
+    <RestoreOnBack key={`${tag}|${viewQuery}`} page={path} className="min-w-0">
       <div className="mb-4 flex items-start gap-2">
         <div className="min-w-0 flex-1">
           {/* 刷題一律在標題同一行右上角（同科目總覽、章節頁） */}

@@ -127,6 +127,7 @@ export function AppSidebar({ account }: AppSidebarProps) {
   return (
     <>
       <aside
+        data-sidebar={mode === "lg" ? "wide" : "narrow"}
         className={`sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sidebar transition-[width] duration-200 ease-out motion-reduce:transition-none lg:block ${
           WIDTH[mode]
         }`}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Play } from "lucide-react";
 import type { Chapter, Subject } from "@/lib/types";
@@ -15,6 +15,7 @@ import { SubjectPicker } from "@/components/subjects/SubjectPicker";
 import { subjectGroup } from "@/lib/subject-groups";
 import { Button, Card, Checkbox, Disclosure, LinkButton, Notice, TextField } from "@/components/ui/primitives";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { SlowHint } from "@/components/ui/SlowHint";
 import { Segmented } from "@/components/ui/controls";
 
 /**
@@ -169,7 +170,9 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   const [pool, setPoolState] = useState<Pool>(saved.pool ?? DEFAULTS.pool);
   const [status, setStatus] = useState<{ loggedIn: boolean; answered: Set<string>; wrong: Set<string> } | null>(null);
   const [statusError, setStatusError] = useState(false);
-  const [starting, setStarting] = useState(false);
+  // 換頁完成、失敗或返回時會自己變回 false，按鈕不會卡在等待
+  const [starting, startNavigation] = useTransition();
+  const [offline, setOffline] = useState(false);
 
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -311,8 +314,9 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   };
 
   const start = () => {
-    if (!willPick) return;
-    setStarting(true);
+    if (!willPick || starting) return;
+    setOffline(!navigator.onLine);
+    if (!navigator.onLine) return;
     const params = new URLSearchParams();
     // 沒勾章節＝整科
     params.set("chapters", (chosen.length ? chosen : subjectChapters.map((c) => c.id)).join(","));
@@ -321,7 +325,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     if (limit != null) params.set("count", String(limit));
     params.set("order", order);
     if (pool !== "all") params.set("pool", pool);
-    router.push(`/quiz/${encodeURIComponent(subject)}/run?${params}`);
+    startNavigation(() => router.push(`/quiz/${encodeURIComponent(subject)}/run?${params}`));
   };
 
   const rangeSummary = fromKey && toKey ? `${sittingLabel(fromKey)} – ${sittingLabel(toKey)}` : "";
@@ -400,8 +404,8 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
           value={prefs.shuffleOptions ? "on" : "off"}
           onChange={(v) => setPreference("shuffleOptions", v === "on")}
           options={[
-            { value: "on", label: "打亂" },
             { value: "off", label: "原始順序" },
+            { value: "on", label: "打亂" },
           ]}
         />
       </div>
@@ -421,19 +425,25 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
     </div>
   );
 
-  const startButton = (block?: boolean) => (
+  const startButton = (className?: string) => (
     <Button
       variant="primary"
       size="lg"
-      block={block}
+      block={!className}
+      className={className}
       icon={isCalculating ? undefined : Play}
       disabled={isCalculating || !willPick}
       loading={starting || isCalculating}
       onClick={start}
     >
-      {isCalculating ? "計算中…" : `開始刷題（${willPick} 題）`}
+      {starting ? "正在出題…" : isCalculating ? "計算中…" : `開始刷題（${willPick} 題）`}
     </Button>
   );
+  const startStatus = offline ? (
+    <Notice tone="incorrect">目前沒有網路，連上後再按一次「開始刷題」</Notice>
+  ) : starting ? (
+    <SlowHint className="text-meta text-ink-muted empty:hidden" />
+  ) : null;
 
   if (indexError)
     return (
@@ -446,7 +456,7 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
   if (!index || !inRange) return <PracticeSetupSkeleton />;
 
   return (
-    <>
+    <div>
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-4">
           <Card padding="sm" className="divide-y divide-line [&>details]:py-1">
@@ -540,7 +550,8 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
               allTimeTotal={poolReady && isNarrowed ? allTimeTotal : null}
             />
             {extras}
-            {startButton(true)}
+            {startButton()}
+            {startStatus}
             <Button variant="plain" size="lg" block onClick={reset}>
               還原預設條件
             </Button>
@@ -548,21 +559,29 @@ function PracticeSetupForm({ subjects, chapters, initialSubject, initialFilter }
         </aside>
       </div>
 
-      {/* 窄螢幕：摘要、其他設定與開始按鈕留在正常文流卡片中，避免底部固定列蓋住章節勾選框（R2-08 / UT-2 #3） */}
-      <div className="mt-4 space-y-4 lg:hidden">
-        <Card padding="sm" className="space-y-4 p-4 sm:p-5">
+      {/* 窄螢幕：「符合 N 題＋開始刷題」黏在畫面最下方，捲到題目設定下面它原本的位置就停住（12-23）。
+          是 sticky 不是 fixed，頁尾仍佔自己的高度，最後幾章與設定都捲得到列的上方；
+          sticky 只在父層範圍內有效，所以要和上面的章節卡放在同一層 */}
+      <Card padding="sm" className="mt-4 space-y-4 p-4 sm:p-5 lg:hidden">
+        {total === 0 && poolReady && <NoMatch />}
+        {extras}
+        <Button variant="plain" size="lg" block onClick={reset}>
+          還原預設條件
+        </Button>
+      </Card>
+      {/* -mb-8 抵掉頁尾留白：停住時列的上緣仍低於浮動按鈕(#site-floats)，兩者不重疊 */}
+      <div className="practice-start-bar -mx-4 mt-4 -mb-8 border-y border-line bg-card px-4 py-2 lg:hidden">
+        {startStatus}
+        <div className="flex items-center justify-between gap-3">
           <Summary
+            compact
             total={poolReady ? total : null}
             allTimeTotal={poolReady && isNarrowed ? allTimeTotal : null}
           />
-          {extras}
-          {startButton(true)}
-          <Button variant="plain" size="lg" block onClick={reset}>
-            還原預設條件
-          </Button>
-        </Card>
+          {startButton("shrink-0")}
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -590,11 +609,15 @@ function Summary({
           {scopeCountText(total, allTimeTotal)}
         </p>
       )}
-      {!compact && total === 0 && (
-        <Notice tone="warning" className="mt-2">
-          沒有符合的題目，請放寬範圍或多選幾章
-        </Notice>
-      )}
+      {!compact && total === 0 && <NoMatch className="mt-2" />}
     </div>
+  );
+}
+
+function NoMatch({ className }: { className?: string }) {
+  return (
+    <Notice tone="warning" className={className}>
+      沒有符合的題目，請放寬範圍或多選幾章
+    </Notice>
   );
 }

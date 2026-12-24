@@ -129,7 +129,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         </ChapterReader>
       </ChapterActionsProvider>;
       return preview ? <div data-group={group}>{reader}</div> :
-        <RestoreOnBack data-group={group} path={"/chapters/" + chapter.id} data-legacy-chapter={chapter.id}>
+        <RestoreOnBack data-group={group} page={"/chapters/" + chapter.id} data-legacy-chapter={chapter.id}>
           {reader}
           {await chapterNext(query)}
         </RestoreOnBack>;
@@ -297,7 +297,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
   return (
     <RestoreOnBack
       key={`${chapterId}|${view}|${reveal}|${sittingFilter.from}|${sittingFilter.to}|${withCross}|${focus}`}
-      path={`/chapters/${chapterId}`}
+      page={`/chapters/${chapterId}?view=${view}`}
       data-group={group}
       data-legacy-chapter={chapterId}
       className="min-w-0"
