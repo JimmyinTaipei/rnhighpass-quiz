@@ -42,8 +42,8 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
-    id: "2026-12-23-pdf",
-    date: "2026-12-23",
+    id: "2026-12-24-pdf",
+    date: "2026-12-24",
     items: [
       {
         text: "章節頁可以直接下載多保命 PDF",
