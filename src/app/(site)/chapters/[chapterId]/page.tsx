@@ -52,6 +52,7 @@ import { crossIdsByTopic } from "@/lib/cross-placement";
 import { chapterCountText, scopeChapterCountText } from "@/lib/question-sets";
 import type { Question } from "@/lib/types";
 import { chapterMapFor, topicKnowledgeFor } from "@/lib/knowledge/chapter-map";
+import { chapterPdfs } from "@/lib/pdf-downloads";
 import { knowledgeForQuestions } from "@/lib/knowledge/exam";
 
 export async function generateMetadata(props: PageProps<"/chapters/[chapterId]">): Promise<Metadata> {
@@ -111,7 +112,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
       const main = new Set(groups.flatMap(s => s.main)).size;
       const cross = new Set(groups.flatMap(s => s.cross)).size;
       const query = scopeQuery(filter, withCross);
-      const reader = <ChapterActionsProvider chapterId={chapter.id} hasMain={main > 0} crossCount={cross} from={filter.from} to={filter.to}>
+      const reader = <ChapterActionsProvider chapterId={chapter.id} hasMain={main > 0} crossCount={cross} from={filter.from} to={filter.to} pdfs={chapterPdfs(chapter.id)}>
         <ChapterReader key={manifest.sourceDigest + query + preview} manifest={manifest} first={first}
           preview={preview} subjectId={chapter.subject_id} subjectName={subject?.name ?? ""}
           title={chapter.chapter_no + " " + chapter.title} query={query}
@@ -309,6 +310,7 @@ export default async function ChapterPage(props: PageProps<"/chapters/[chapterId
         crossCount={shownCross.length}
         from={sittingFilter.from}
         to={sittingFilter.to}
+        pdfs={chapterPdfs(chapter.id)}
       >
         <ChapterToolsProvider chapterId={chapter.id} title={chapterTitle} preview={false} passages={[]}>
           <ChapterHeading chapterId={chapter.id} title={chapterTitle}

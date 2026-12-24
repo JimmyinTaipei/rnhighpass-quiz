@@ -42,6 +42,17 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    id: "2026-12-23-pdf",
+    date: "2026-12-23",
+    items: [
+      {
+        text: "章節頁可以直接下載多保命 PDF",
+        href: "/chapters",
+        detail: "在章節頁按「匯出 PDF」，可選 105–115 年或 110–115 年的題本與詳解，旁邊標了 PDF 日期與檔案大小。原本依目前範圍匯出的列印版仍在同一個視窗下方。",
+      },
+    ],
+  },
+  {
     id: "2026-12-23-4",
     date: "2026-12-23",
     items: [
