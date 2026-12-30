@@ -1,4 +1,7 @@
-# 【發布當天刪除這個檔案】封測期間不讓搜尋引擎收錄靜態檔（圖片、JSON）
-# 網頁本身的 noindex 在 next.config.ts 的 headers()，要一起拿掉
-/*
+# 靜態檔（圖片、JSON）：workers.dev（含預覽網址）與考場站不給搜尋引擎收錄，正式站 quiz.rnhighpass.com 不加
+# 網頁本身的 noindex 在 next.config.ts 的 headers() 與 src/proxy.ts
+https://:sub.jimmyni312.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://exam.rnhighpass.com/*
   X-Robots-Tag: noindex, nofollow

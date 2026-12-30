@@ -69,9 +69,14 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
           { key: csp, value: CSP_ENFORCE ? frame + "; " + connect : frame },
           ...(CSP_ENFORCE ? [] : [{ key: csp + "-Report-Only", value: connect }]),
-          // 【發布當天拿掉】封測期間不讓搜尋引擎收錄（public/_headers 也要一起刪）
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
+      },
+      // workers.dev（含預覽網址）與考場站不給搜尋引擎收錄。src/proxy.ts 也會加，
+      // 但 /learn/<slug>、sitemap.xml 等路徑不經過 proxy，要靠這裡；靜態檔在 public/_headers
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:.+\\.workers\\.dev|exam\\.rnhighpass\\.com)" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

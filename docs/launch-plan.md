@@ -52,10 +52,10 @@
 2. **確認筆記與 AI 公開狀態**：
    - 個人筆記四種來源（`question`、`kb`、`table`、`free`）已於 `7dcd4065` 正式公開；題目 AI（`AI_PUBLIC`、`AI_SCOPE_PUBLIC.question`）與 `CSP_ENFORCE = true` 已核准於下一個版本提前開啟
    - 螢光筆 12-16 已公開（`e5fb4a1e`），**12-19 使用者決定暫停**（`highlight: false`）：發布前關，知識庫大調整（章節閱讀、Muse＋Gemini 擴充檢驗頁等）完成後才開；知識庫／表格 AI 12-16 深夜公開（`1ffdc434`）；題目留言 12-17 公開（`9927627d`，`COMMENTS_PUBLIC = true`）
-3. **拿掉 noindex**：`next.config.ts` 的 `X-Robots-Tag` 那一行，並刪除 `public/_headers`（ab3467a 加的）
+3. **正式站開放收錄**：分支 `opus-launch-0101` 已備好（12-30）。`next.config.ts` 與 `public/_headers` 改成只對 workers.dev（含預覽網址）與 `exam.rnhighpass.com` 加 noindex。**不可以整行、整檔刪掉**：`/learn/<slug>`、sitemap 與靜態檔不經過 `src/proxy.ts`，刪掉後 workers.dev 的知識頁會被收錄
 4. 部署（主站 `pnpm cf:deploy`；如有變動再部署考場站 `pnpm cf:deploy:exam`）→ 確認：
    - `curl -sI https://quiz.rnhighpass.com` **沒有** `x-robots-tag`
-   - `curl -sI https://rnhighpass-quiz.jimmyni312.workers.dev` 與 `curl -sI https://exam.rnhighpass.com` **仍維持** `x-robots-tag: noindex, nofollow`（由 `src/proxy.ts` 動態加上），且 `https://exam.rnhighpass.com/robots.txt` 回傳 `Disallow: /`
+   - `curl -sI https://rnhighpass-quiz.jimmyni312.workers.dev` 與 `curl -sI https://exam.rnhighpass.com` **仍維持** `x-robots-tag: noindex, nofollow`，知識頁 `/learn/accreditation-evaluation` 也要各查一次，且 `https://exam.rnhighpass.com/robots.txt` 回傳 `Disallow: /`
 5. Search Console 送出網站地圖 `https://quiz.rnhighpass.com/sitemap.xml`（rnhighpass.com 網域已驗證）
 6. 多保命網站加連結、貼文公開；同時上線換好前言的兩套 PDF 清單（交辦第 133 節，12/29～30 先把檔案傳上 R2，當晚只切清單）
 

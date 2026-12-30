@@ -42,18 +42,13 @@ export function latestChangelogEntry(): ChangelogEntry | null {
  */
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
-    id: "2026-12-24-early",
-    date: "2026-12-24",
+    id: "2027-01-01-launch",
+    date: "2027-01-01",
     items: [
       {
-        text: "聖誕搶先開放：105–115 年護理師國考題，11 科 162 章，不登入也能刷",
+        text: "正式上線：105–115 年護理師國考題，11 科 162 章，不登入也能刷",
         href: "/guide/start",
-        detail: "第一次使用可以先看「怎麼開始」。登入後會記錄作答進度、錯題與收藏。2027/01/01 正式公開。",
-      },
-      {
-        text: "章節頁可以直接下載多保命 PDF",
-        href: "/subjects",
-        detail: "在章節頁按「匯出 PDF」，可選 105–115 年或 110–115 年的題本與詳解。",
+        detail: "第一次使用可以先看「怎麼開始」。登入後會記錄作答進度、錯題與收藏。",
       },
     ],
   },
